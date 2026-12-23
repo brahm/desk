@@ -90,6 +90,7 @@ fn password_hash(password: &str, salt: &[u8]) -> [u8; 64] {
 
 /// A string of UTF-16 with its length in bytes before it, padded to four
 /// bytes (UNICODE-LP-P4 of [MS-OFFCRYPTO] 2.1.2).
+///
 /// The texts are the few names of the data spaces, far shorter than a
 /// `u32`.
 fn unicode_lp_p4(out: &mut Vec<u8>, text: &str) {

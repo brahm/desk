@@ -1362,7 +1362,6 @@ impl ChartGroups {
         });
     }
 
-    /// Shows the selected chart.
     /// The pictures of the chart styles, with the one the chart looks
     /// like chosen; drawn again only when they change.
     fn show_styles(&self, editor: &TextEditor) {

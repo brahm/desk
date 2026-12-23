@@ -370,7 +370,6 @@ impl TextEditor {
         }
     }
 
-    /// The size a table takes on the page, in points.
     /// A table resized by a handle of its frame: its columns and rows
     /// grow or shrink in proportion, and the frame takes the size of the
     /// table (TAB-03).
@@ -399,6 +398,7 @@ impl TextEditor {
         object.kind = ObjectKind::Table(std::sync::Arc::new(table));
     }
 
+    /// The size a table takes on the page, in points.
     pub(super) fn table_size(&self, table: &Table) -> (f64, f64) {
         let document = self.document();
         let (w, h) =

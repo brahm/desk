@@ -64,6 +64,7 @@ pub mod import_warnings;
 mod inspector;
 mod language_region;
 mod layout_pane;
+mod line_store;
 mod links;
 mod links_pane;
 mod lists_pane;

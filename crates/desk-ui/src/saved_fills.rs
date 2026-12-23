@@ -18,14 +18,10 @@ use std::path::{Path, PathBuf};
 
 use desk_model::{Fill, Gradient, GradientStop, Rgba};
 
-/// The most fills kept, the most colors of a saved gradient, and the
-/// largest file read.
-pub(crate) const MAX_SAVED: usize = 100;
-const MAX_STOPS: usize = 64;
-const MAX_FILE: u64 = 1024 * 1024;
+use crate::line_store::{self, Entry};
 
-/// The first line of the file.
-const HEADER: &str = "# Desk Saved Fills 1";
+/// The most colors of a saved gradient.
+const MAX_STOPS: usize = 64;
 
 /// A saved fill.
 #[derive(Clone, Debug, PartialEq)]
@@ -71,6 +67,7 @@ fn angle(text: &str) -> Option<i32> {
 
 /// A fill in words, or none for one that is not saved, such as a
 /// picture.
+///
 /// It writes only what it reads back: the limits of [`fill_of_text`].
 pub(crate) fn fill_to_text(fill: &Fill) -> Option<String> {
     let turn = |a: i32| (-36_000..=36_000).contains(&a);
@@ -164,88 +161,28 @@ pub(crate) fn fill_of_text(text: &str) -> Option<Fill> {
     words.next().is_none().then_some(fill)
 }
 
-/// A line of the file: a fill this version reads, or one it does not,
-/// kept as it is.
-enum Line {
-    Fill(Saved),
-    Other(String),
-}
+impl Entry for Saved {
+    const HEADER: &'static str = "# Desk Saved Fills 1";
+    const MAX_SAVED: usize = 100;
+    const MAX_FILE: u64 = 1024 * 1024;
 
-/// The lines of the file: none when there is none; an error when it
-/// cannot be read whole, so that it is not written over.
-fn read_lines(file: &Path) -> std::io::Result<Vec<Line>> {
-    let size = match std::fs::metadata(file) {
-        Ok(metadata) => metadata.len(),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-        Err(error) => return Err(error),
-    };
-    if size > MAX_FILE {
-        return Err(std::io::Error::other(
-            "the file of saved fills is too large",
-        ));
+    fn read(id: u64, words: &str) -> Option<Self> {
+        fill_of_text(words).map(|fill| Self { id, fill })
     }
-    let text = std::fs::read_to_string(file)?;
-    let mut lines = Vec::new();
-    let mut ids = std::collections::HashSet::new();
-    for line in text.lines().filter(|l| !l.is_empty() && *l != HEADER) {
-        let read = line.split_once('\t').and_then(|(id, fill)| {
-            let id = u64::from_str_radix(id, 16).ok()?;
-            if ids.len() >= MAX_SAVED || ids.contains(&id) {
-                return None;
-            }
-            Some(Saved {
-                id,
-                fill: fill_of_text(fill)?,
-            })
-        });
-        match read {
-            Some(saved) => {
-                ids.insert(saved.id);
-                lines.push(Line::Fill(saved));
-            }
-            None => lines.push(Line::Other(line.to_owned())),
-        }
-    }
-    Ok(lines)
-}
 
-/// Writes the lines to the file, all at once.
-fn write_lines(file: &Path, lines: &[Line]) -> std::io::Result<()> {
-    if let Some(folder) = file.parent() {
-        std::fs::create_dir_all(folder)?;
+    fn id(&self) -> u64 {
+        self.id
     }
-    let mut text = format!("{HEADER}\n");
-    for line in lines {
-        match line {
-            Line::Fill(saved) => {
-                let Some(fill) = fill_to_text(&saved.fill) else {
-                    continue;
-                };
-                text.push_str(&format!("{:x}\t{fill}", saved.id));
-            }
-            Line::Other(other) => text.push_str(other),
-        }
-        text.push('\n');
+
+    fn words(&self) -> String {
+        // Only what has words is saved.
+        fill_to_text(&self.fill).unwrap_or_default()
     }
-    // Written beside it first, so that a failure leaves the old file; by
-    // a name of this process, so that two never write the same one.
-    let mut part = file.as_os_str().to_owned();
-    part.push(format!(".{}.part", std::process::id()));
-    let part = PathBuf::from(part);
-    std::fs::write(&part, text)?;
-    std::fs::rename(&part, file)
 }
 
 /// The saved fills in a file, in the order they were saved.
 pub(crate) fn read_saved(file: &Path) -> Vec<Saved> {
-    read_lines(file)
-        .unwrap_or_default()
-        .into_iter()
-        .filter_map(|line| match line {
-            Line::Fill(saved) => Some(saved),
-            Line::Other(_) => None,
-        })
-        .collect()
+    line_store::read(file)
 }
 
 /// Why a fill was not saved.
@@ -271,62 +208,28 @@ pub(crate) fn add_saved(file: &Path, fill: &Fill) -> Result<Saved, SaveError> {
             _ => SaveError::Unsupported,
         });
     }
-    let mut lines = read_lines(file).map_err(SaveError::File)?;
-    let saved: Vec<&Saved> = lines
-        .iter()
-        .filter_map(|l| match l {
-            Line::Fill(s) => Some(s),
-            Line::Other(_) => None,
-        })
-        .collect();
-    if let Some(same) = saved.iter().find(|s| s.fill == *fill) {
-        return Ok((*same).clone());
-    }
-    if saved.len() >= MAX_SAVED {
-        return Err(SaveError::Full);
-    }
-    let taken = |id: u64| {
-        lines.iter().any(|l| match l {
-            Line::Fill(s) => s.id == id,
-            Line::Other(text) => {
-                text.split('\t')
-                    .next()
-                    .and_then(|i| u64::from_str_radix(i, 16).ok())
-                    == Some(id)
-            }
-        })
-    };
-    let mut id = gtk::glib::real_time().unsigned_abs();
-    while taken(id) {
-        id = id.wrapping_add(1);
-    }
-    let added = Saved {
-        id,
-        fill: fill.clone(),
-    };
-    lines.push(Line::Fill(added.clone()));
-    write_lines(file, &lines).map_err(SaveError::File)?;
-    Ok(added)
+    line_store::change(file, |lines| {
+        if let Some(same) = lines.entries().find(|s: &&Saved| s.fill == *fill) {
+            return Some(same.clone());
+        }
+        if lines.is_full() {
+            return None;
+        }
+        let added = Saved {
+            id: lines.free_id(),
+            fill: fill.clone(),
+        };
+        lines.push(added.clone());
+        Some(added)
+    })
+    .map_err(SaveError::File)?
+    .ok_or(SaveError::Full)
 }
 
 /// Takes a saved fill out of a file; returns whether it was there and the
 /// file was written.
 pub(crate) fn delete_saved(file: &Path, id: u64) -> bool {
-    let Ok(mut lines) = read_lines(file) else {
-        return false;
-    };
-    let count = lines.len();
-    lines.retain(|l| !matches!(l, Line::Fill(s) if s.id == id));
-    if lines.len() == count {
-        return false;
-    }
-    match write_lines(file, &lines) {
-        Ok(()) => true,
-        Err(error) => {
-            gtk::glib::g_warning!("desk", "cannot write the saved fills: {error}");
-            false
-        }
-    }
+    line_store::changed::<Saved>(file, |lines| lines.remove(id).then_some(()))
 }
 
 #[cfg(test)]

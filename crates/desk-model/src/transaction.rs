@@ -373,10 +373,6 @@ impl Edit {
         Ok(at)
     }
 
-    /// Deletes the text between two positions as a tracked change
-    /// (W148): text the author added in this way goes, text already
-    /// deleted stays as it is, and the rest stays, marked as deleted, with
-    /// the breaks between the paragraphs.
     /// Deletes the text between two positions, as the Delete key does,
     /// and gives the position after what stays of it: while the edit
     /// tracks changes, the text deleted stays, so the cursor goes past it.
@@ -392,6 +388,10 @@ impl Edit {
         }
     }
 
+    /// Deletes the text between two positions as a tracked change
+    /// (W148): text the author added in this way goes, text already
+    /// deleted stays as it is, and the rest stays, marked as deleted, with
+    /// the breaks between the paragraphs.
     fn delete_tracked(&mut self, start: Position, end: Position) -> Result<Position, ModelError> {
         Ok(self.delete_tracked_at(start, end)?.0)
     }

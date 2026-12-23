@@ -1560,7 +1560,6 @@ fn list_levels(style: &odf::ListStyle, source: &Source<'_>) -> [ListLevel; LIST_
     })
 }
 
-/// A list style of the model as one of ODF.
 /// The name of the automatic list style of an item whose level `own` is
 /// its own, made the first time (LST-02).
 fn override_name(
@@ -1591,6 +1590,7 @@ fn override_name(
     Some(name.clone())
 }
 
+/// A list style of the model as one of ODF.
 fn odf_list_style(
     style: &ListStyle,
     name: String,
@@ -5393,10 +5393,6 @@ pub fn export(document: &Document) -> odf::TextDocument {
     out
 }
 
-/// The guides fixed on the pages, from the settings of the document
-/// (OBJ-28): `h` or `v`, the distance from the edge of the paper, and the
-/// page from 1, which a guide on every page has not. One that cannot be
-/// read is left out.
 /// A style of drop caps from its line in the settings: words of a name,
 /// `=` and a value, as `lines=3 weight=700 color=#000000`, which
 /// [`odf_drop_cap_style`] writes.
@@ -5515,6 +5511,10 @@ fn fixed_guide(guide: &desk_model::FixedGuide) -> String {
     }
 }
 
+/// The guides fixed on the pages, from the settings of the document
+/// (OBJ-28): `h` or `v`, the distance from the edge of the paper, and the
+/// page from 1, which a guide on every page has not. One that cannot be
+/// read is left out.
 fn fixed_guides(guides: &[String]) -> Vec<desk_model::FixedGuide> {
     let mut out: Vec<desk_model::FixedGuide> = guides
         .iter()

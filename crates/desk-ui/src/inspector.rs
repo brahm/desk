@@ -500,7 +500,6 @@ impl Levels {
         this
     }
 
-    /// The widget to put at the side of the window.
     /// Lets the titles of the tabs shrink while `breakpoint` applies: in
     /// a window too narrow for the Inspector to widen (B-173).
     pub fn shrink_tabs_in(&self, breakpoint: &adw::Breakpoint) {
@@ -509,6 +508,7 @@ impl Levels {
         }
     }
 
+    /// The widget to put at the side of the window.
     pub fn widget(&self) -> &gtk::Box {
         &self.root
     }

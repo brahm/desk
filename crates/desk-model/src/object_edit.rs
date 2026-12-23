@@ -638,6 +638,7 @@ impl Edit {
     /// (W106). Each copy shares its origin with the
     /// object it copies, which takes one if it has none and is in the
     /// document (IOP-33).
+    ///
     /// A copy copies no object of a page template, so that Reapply Page
     /// Template leaves it (W095).
     pub fn add_copies(&mut self, objects: &[Object]) -> Result<Vec<NodeId>, ModelError> {

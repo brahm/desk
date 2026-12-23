@@ -645,15 +645,15 @@ impl TextEditor {
     }
 }
 
-/// Whether an object goes in the lines of the text of a text box or a
-/// shape when it is pasted there: a picture, a shape or an equation, as
-/// Pages 15.4 nests them (W106).
 /// Whether copied objects go in a cell: some, and each one that goes in
 /// a line of text (W106).
 fn in_cell(copied: &CopiedObjects) -> bool {
     !copied.objects.is_empty() && copied.objects.iter().all(nests_in_text)
 }
 
+/// Whether an object goes in the lines of the text of a text box or a
+/// shape when it is pasted there: a picture, a shape or an equation, as
+/// Pages 15.4 nests them (W106).
 fn nests_in_text(object: &Object) -> bool {
     matches!(
         object.kind,

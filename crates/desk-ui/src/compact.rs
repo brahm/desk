@@ -326,7 +326,6 @@ impl Group {
         self.card.remove(row.row_widget());
     }
 
-    /// Sets the title.
     /// Sets the title, which is markup as in Libadwaita.
     pub fn set_title(&self, title: &str) {
         self.title.set_markup(title);

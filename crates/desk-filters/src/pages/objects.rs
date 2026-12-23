@@ -28,6 +28,7 @@ fn part(v: f64) -> u16 {
 
 /// The shape of the model for an outline of Pages, in an object of
 /// natural size `natural`.
+///
 /// A line that Pages draws from right to left is drawn from left to right
 /// by the model: the second is whether the ends of its line swap.
 fn shape(path: &ShapePath, natural: (f64, f64)) -> (Shape, bool) {

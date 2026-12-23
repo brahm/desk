@@ -647,15 +647,71 @@ fn parametric_shape(shape: &Shape, w: f64, h: f64) -> odf::DrawKind {
     }
 }
 
-/// A shape drawn with the pen from an `draw:enhanced-path` in the units
+/// A piece of a path: a command or a number.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum PathToken {
+    Command(char),
+    Number(f64),
+}
+
+/// The commands and the numbers of a path. A sign or a second point starts
+/// another number, and nothing has to stand between a number and a command:
+/// `M0 0L10-5.5.5Z` is `M 0 0 L 10 -5.5 .5 Z`. None when there is anything
+/// else in it, such as an equation.
+fn path_tokens(path: &str) -> Option<Vec<PathToken>> {
+    let bytes = path.as_bytes();
+    let mut tokens = Vec::new();
+    let mut i = 0;
+    while let Some(&byte) = bytes.get(i) {
+        match byte {
+            b',' => i += 1,
+            _ if byte.is_ascii_whitespace() => i += 1,
+            _ if byte.is_ascii_alphabetic() => {
+                tokens.push(PathToken::Command(char::from(byte)));
+                i += 1;
+            }
+            _ => {
+                let start = i;
+                let digits = |mut i: usize| {
+                    while bytes.get(i).is_some_and(u8::is_ascii_digit) {
+                        i += 1;
+                    }
+                    i
+                };
+                let sign = |i: usize| i + usize::from(matches!(bytes.get(i), Some(b'+' | b'-')));
+                i = digits(sign(i));
+                if bytes.get(i) == Some(&b'.') {
+                    i = digits(i + 1);
+                }
+                if matches!(bytes.get(i), Some(b'e' | b'E')) {
+                    let power = sign(i + 1);
+                    // An `e` with no digits is no power.
+                    if digits(power) > power {
+                        i = digits(power);
+                    }
+                }
+                let number: f64 = path.get(start..i)?.parse().ok()?;
+                if !number.is_finite() {
+                    return None;
+                }
+                tokens.push(PathToken::Number(number));
+            }
+        }
+    }
+    Some(tokens)
+}
+
+/// A shape drawn with the pen from a `draw:enhanced-path` in the units
 /// of its view box, or none when the path is not one of plain numbers in
 /// `M`, `L`, `C` and `Z`, or has fewer than two points (OBJ-09).
 pub(crate) fn path_shape(path: &str, view_box: Option<(f64, f64, f64, f64)>) -> Option<Shape> {
-    let tokens: Vec<&str> = path.split_whitespace().collect();
+    let tokens = path_tokens(path)?;
     let mut flat: Vec<(char, Vec<f64>)> = Vec::new();
     let mut i = 0;
     while i < tokens.len() {
-        let command = tokens[i].chars().next()?;
+        let PathToken::Command(command) = tokens[i] else {
+            return None;
+        };
         i += 1;
         let count = match command {
             'M' | 'L' => 2,
@@ -668,12 +724,14 @@ pub(crate) fn path_shape(path: &str, view_box: Option<(f64, f64, f64, f64)>) -> 
             let values: Vec<f64> = tokens
                 .get(i..i + count)?
                 .iter()
-                .map(|t| t.parse().ok())
+                .map(|token| match token {
+                    PathToken::Number(number) => Some(*number),
+                    PathToken::Command(_) => None,
+                })
                 .collect::<Option<_>>()?;
             i += count;
             flat.push((command, values));
-            let more = tokens.get(i).is_some_and(|t| t.parse::<f64>().is_ok());
-            if count == 0 || !more {
+            if count == 0 || !matches!(tokens.get(i), Some(PathToken::Number(_))) {
                 break;
             }
         }
@@ -1703,14 +1761,12 @@ fn import_one(
     Ok(Some(built))
 }
 
-/// Adds the objects in the text of the body, each with the identifier
-/// that its mark names, and takes out the marks of those that Desk cannot
-/// hold (OBJ-01).
 /// The object in a frame that Desk wrote around it for its title and
 /// caption, standing where the frame stands, and the parts of the text
 /// of the frame in order: a title (`Some(true)`) or a caption
 /// (`Some(false)`), each with whether it shows, and its number of
 /// paragraphs, and the object (`None`).
+///
 /// None for any other frame, or one whose parts do not match its text
 /// (W122).
 #[allow(clippy::type_complexity)]
@@ -1825,6 +1881,9 @@ fn title_after_object(object: &odf::DrawObject) -> bool {
         || matches!((object_at, title_at), (Some(o), Some(t)) if t > o)
 }
 
+/// Adds the objects in the text of the body, each with the identifier
+/// that its mark names, and takes out the marks of those that Desk cannot
+/// hold (OBJ-01).
 fn import_inline_objects(
     source: &Source<'_>,
     document: &mut Document,
@@ -4118,6 +4177,29 @@ mod tests {
         };
         assert_eq!(parts[1][0].at, (0, 0));
         assert_eq!(parts[1].len(), 3);
+    }
+
+    #[test]
+    fn b216_the_numbers_of_a_path_need_no_blank_between_them() {
+        let view = Some((-10.0, -10.0, 20.0, 20.0));
+        let read = |path: &str| path_shape(path, view);
+        let spaced = read("M -10 -5 L 5 -5 C 6 -4 7.5 .5 1e1 10 L -10 10 Z N");
+        assert!(matches!(&spaced, Some(Shape::Path { points, closed: true }) if points.len() == 4));
+        for glued in [
+            "M-10-5L5-5C6-4 7.5.5 1e1 10L-10 10ZN",
+            "M-10,-5L+5,-5C6,-4,7.5,.5,1E+1,10L-10,10Z",
+        ] {
+            assert_eq!(read(glued), spaced, "{glued}");
+        }
+        for bad in [
+            "M 0 0 L ?f0 1",
+            "M 0 0 L 1",
+            "M 0 0 L 1e999 0",
+            "0 0",
+            "M 0 0 L 1 é",
+        ] {
+            assert_eq!(read(bad), None, "{bad}");
+        }
     }
 
     #[test]

@@ -89,6 +89,7 @@ pub fn read_records(source: &MergeSource) -> Result<Records, SourceError> {
 /// The datum that a field of a record shows: a recipient field takes
 /// that of the record, or nothing when it has none; a sender field that
 /// of the person's own card, once the desktop gave it (MAL-01).
+///
 /// A recipient field takes the field of the source that Populate With
 /// chose for it, and, unless Substitute closest match is off, that of the
 /// closest field when its own has none (B-080).

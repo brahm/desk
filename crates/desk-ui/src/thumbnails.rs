@@ -139,7 +139,6 @@ impl Thumbnails {
         this
     }
 
-    /// The widget.
     /// Cuts, copies, pastes or duplicates the pages selected, when the
     /// thumbnails have the keyboard: the shortcuts of the window come
     /// here first. Whether they did.
@@ -152,6 +151,7 @@ impl Thumbnails {
             .is_ok()
     }
 
+    /// The widget.
     pub fn widget(&self) -> &gtk::ScrolledWindow {
         &self.root
     }
