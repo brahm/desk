@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Show the shapes in one list with a title for each category (#547)
 * Show the styles of an object six a page (#546)
 * Offer the fourteen picture frames of the mockup (#545)
 * Offer ready fills beside the Fill row (#544)
