@@ -4350,6 +4350,55 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Adjust an image in the window that the mockup draws (#554)
+
+##### What this changes
+
+The window Adjust Image and the Image tab now follow mockups 270 and 17, in Desk Writer, Desk Tables and Desk Slides.
+
+- The window shows the histogram of the red, the green and the blue of the image over three markers: the black, the middle and the white. A drag or the arrow keys move them.
+- It has ten sliders: Exposure, Brightness, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature and Tint. Highlights, Shadows, De-noise and the middle marker are new, also in the page, the PDF, the print and the file.
+- Each slider has a field beside it that takes a typed number.
+- The window follows the image, so it shows what Undo and the Image tab change.
+- The moves of one slider in a row are one step to undo. Before, each was a step.
+- The Image tab uses the rows of Libadwaita (D-065).
+- Brightness is of iWork '09 alone. The maker asked for its row, and mockup 270 is drawn again with it.
+
+It also fixes two bugs. The wheel over a slider changed its value while the tab scrolled. An image shown larger than its pixels faded out at its edges, and now it ends at them.
+
+This is the second pull request of part 6 of C2.
+
+##### Inventory rows and decisions
+
+- T157 and S097 are done, and W110 has new tests. In the surveys, 2 rows of Pages, 4 of Keynote and 8 of Numbers are now the same as the original.
+- `docs/specs/B-124-images.md` has AC-16 to AC-20.
+- `docs/odf-extensions.md` has `desk:image-tone`, for the three values that ODF has no place for. The middle marker is in `draw:gamma`, which ODF has.
+
+##### Decisions assumed
+
+- D-133: what Highlights, Shadows, De-noise and the middle marker do to a color, and what Reset Image takes off. The Mac was off, so B-286 reads what iWork 16.0 does.
+
+##### How it was tested
+
+- New tests cover the window, the row of a slider, the markers, the histogram, the tone, the noise, the edge of an enlarged image and the file. The test of the edge failed before the fix.
+- The new scenario `adjust_the_image` runs in Desk Writer: it turns the wheel over a slider, opens the window, moves two sliders and a marker, saves, and resets the image.
+- The window and the tab were captured and compared with mockups 270 and 17.
+- The unit tests, the 58 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The new values are zero in every existing file, and an image without them is drawn as before.
+
+##### Left undone
+
+- The reading of Adjust Image in iWork 16.0 is B-286, in C2.
+- A photo of 12 million pixels takes about a second to show each move of a slider, as Exposure did before. B-287 makes the screen adjust a smaller copy, in C2.
+- The name of the file in the Image tab, the key of the media placeholder and the image gallery come in the next pull requests of part 6, in C2 (B-124, B-203).
+
+##### Records updated
+
+`docs/decisions.md`, `docs/mockups`, the specification, the backlog, the inventory, the three surveys, the shared functions, the component table, the manual in both languages, five strings in 39 languages, and the records of the pull request before.
+
 #### Change the mask of an image on the page (#553)
 
 The part of an image that shows is now chosen on the page, in Desk Writer, Desk Tables and Desk Slides.
