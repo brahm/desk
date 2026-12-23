@@ -708,6 +708,7 @@ def main():
     artistic_line(work)
     shape_library(work)
     mask_from_the_menu(work)
+    mask_on_the_page(work)
     different_objects(work)
     gnome_window(work)
     two_level_inspector(work)
@@ -2688,8 +2689,6 @@ def mask_and_frame(work):
         {"Pictures/gray.png": png(16, 16, (128, 128, 128))},
     )
     try:
-        toggle_switch_row(app, "Mask", "the Image group of the Inspector")
-        time.sleep(1)
         # The third shape of the list is the oval.
         choose_in_list(app, "Mask Shape", "Masked.odt", ["Home", "Down", "Down", "Return"])
         # The picture frame is the last of the lines.
@@ -2843,7 +2842,7 @@ def shape_library(work):
 
 def mask_from_the_menu(work):
     """Mask with Shape of the Arrange menu masks the selected picture with
-    a star, and Unmask takes the mask off again (OBJ-04)."""
+    a star, and Reset Mask takes the mask off again (OBJ-04)."""
     picture = (
         b'<draw:frame text:anchor-type="page" text:anchor-page-number="1" '
         b'svg:x="96pt" svg:y="200pt" svg:width="200pt" svg:height="200pt">'
@@ -2872,11 +2871,129 @@ def mask_from_the_menu(work):
             lambda: saved_content(letter, r"<draw:image")
             and not saved_content(letter, r"desk:mask"),
         )
-        check("Unmask takes the mask off the picture (OBJ-04)", True)
+        check("Reset Mask takes the mask off the picture (OBJ-04)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
 
+
+# Where the whole image lies from the corner of its frame, in points.
+MASK = r'desk:mask="(-?[\d.]+)(?:pt)? (-?[\d.]+)(?:pt)? ([\d.]+)(?:pt)? ([\d.]+)(?:pt)?"'
+
+
+def window_origin(name):
+    """The top left corner of a window on the screen."""
+    geometry = subprocess.run(
+        ["xdotool", "search", "--name", name, "getwindowgeometry", "--shell"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    window = dict(line.split("=", 1) for line in geometry.split() if "=" in line)
+    return int(window["X"]), int(window["Y"])
+
+
+def drag(start, end):
+    """Drags the pointer from a point of the screen to another."""
+    subprocess.run(["xdotool", "mousemove", "--sync", *map(str, start), "mousedown", "1"], check=True)
+    for step in range(1, 11):
+        at = [str(a + (b - a) * step // 10) for a, b in zip(start, end)]
+        subprocess.run(["xdotool", "mousemove", "--sync", *at], check=True)
+        time.sleep(0.05)
+    subprocess.run(["xdotool", "mouseup", "1"], check=True)
+    time.sleep(0.5)
+
+
+def mask_on_the_page(work):
+    """Edit Mask changes, on the page, the part of an image that shows
+    (B-124, D-132): handles and drags for the mask and for the image, a
+    bar that follows the page, its slider, Reset and Done."""
+    picture = (
+        b'<draw:frame text:anchor-type="page" text:anchor-page-number="1" '
+        b'svg:x="96pt" svg:y="200pt" svg:width="300pt" svg:height="200pt">'
+        b'<draw:image xlink:href="Pictures/gray.png" xlink:type="simple"/></draw:frame>'
+    )
+    writer, app, letter = open_with_a_shape(
+        work,
+        "Masked.odt",
+        picture,
+        {"Pictures/gray.png": png(24, 16, (128, 128, 128))},
+    )
+
+    def saved(pattern):
+        """The file says so after a save."""
+        press("ctrl+s")
+        return wait_for(pattern, lambda: saved_content(letter, pattern))
+
+    def bar(name):
+        return wait_for(name, lambda: showing_named(app, name))
+
+    try:
+        wait_for("the title of the image", lambda: context_title(app, "Image"))
+        press("ctrl+shift+m")
+        done = bar("Done")
+        check(
+            "Edit Mask shows its bar below the image (B-124)",
+            all(bar(n) for n in ("Move the Mask", "Move the Image", "Size of the Image", "Reset")),
+        )
+        before = extents(done).y
+        # The wheel moves the pages, and the bar with them.
+        box = extents(scroll_pane_of(find(app, Atspi.Role.TEXT, "Masked.odt")))
+        x, y = window_origin("Masked.odt")
+        subprocess.run(
+            ["xdotool", "mousemove", "--sync", str(x + box.x + 20), str(y + box.y + box.height // 2)]
+            + ["click", "5"],
+            check=True,
+        )
+        wait_for("the bar higher than before", lambda: extents(done).y < before)
+        check("the bar follows the page when it scrolls (B-124)", True)
+        Atspi.Action.do_action(done, 0)
+        wait_for("the end of the mode", lambda: showing_named(app, "Move the Mask") is None)
+        press("ctrl+s")
+        time.sleep(1)
+        check("an image whose mask did not change has none (B-124)", not saved_content(letter, "desk:mask"))
+
+        press("ctrl+shift+m")
+        # A drag inside the mask moves it off the image a little, and the
+        # image stays: more of its right side shows.
+        box = extents(bar("Move the Mask"))
+        right = extents(bar("Done"))
+        x += (box.x + right.x + right.width) // 2
+        y += box.y - 120
+        drag((x, y), (x + 40, y))
+        first = saved(MASK).groups()
+        check("a drag moves the mask over the image (B-124)", float(first[0]) < 0)
+        press("ctrl+z")
+        press("ctrl+s")
+        wait_for("the image without its mask", lambda: not saved_content(letter, "desk:mask"))
+        check("a drag is one step to undo (B-124)", True)
+        press("ctrl+shift+z")
+        Atspi.Action.do_action(bar("Move the Image"), 0)
+        drag((x, y), (x + 60, y))
+        wait_for("the image moved", lambda: saved(MASK).groups()[0] != first[0])
+        check("with Move the Image a drag moves the image (B-124)", True)
+        slider = wait_for("the slider", lambda: next(
+                (
+                    n
+                    for n in walk(app)
+                    if n.get_role() == Atspi.Role.SLIDER and n.get_name() == "Size of the Image"
+                ),
+                None,
+            ))
+        wide = saved(MASK).groups()[2]
+        Atspi.Value.set_current_value(slider, Atspi.Value.get_current_value(slider) + 0.3)
+        wait_for("a larger image", lambda: float(saved(MASK).groups()[2]) > float(wide) * 1.9)
+        check("the slider doubles the image (B-124)", True)
+        Atspi.Action.do_action(bar("Reset"), 0)
+        press("ctrl+s")
+        wait_for("the whole image", lambda: not saved_content(letter, "desk:mask"))
+        check("Reset takes the mask off (B-124)", True)
+        press("Escape")
+        wait_for("the end of the mode", lambda: showing_named(app, "Move the Mask") is None)
+        check("Escape ends the mode (B-124)", context_title(app, "Image"))
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
 
 
 def different_objects(work):

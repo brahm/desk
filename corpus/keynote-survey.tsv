@@ -199,11 +199,11 @@ KS-0162	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	I
 KS-0163	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	KOBJ-01 S102	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 KS-0164	Format	Shapes and Lines > Change Line Type	-	In	KXVI-39 S103	added	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 KS-0165	Format	Image > Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
-KS-0166	Format	Image > Edit Mask, Reset Mask	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Arrange > Mask with Shape (Shift+Ctrl+M) and Unmask	planned	rule	-	-
-KS-0167	Format	Image > Mask with Shape (submenu)	-	In	KXVI-34 S095	added	C2	Arrange > Mask with Shape	planned	rule	-	-
+KS-0166	Format	Image > Edit Mask, Reset Mask	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Arrange > Edit Mask (Shift+Ctrl+M) and Reset Mask	same	test	-	B-124-images AC-1 and AC-9
+KS-0167	Format	Image > Mask with Shape (submenu)	-	In	KXVI-34 S095	added	C2	Arrange > Mask with Shape, with the same twelve shapes	same	test	-	B-124-images AC-11
 KS-0168	Format	Image > Generate from Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0169	Format	Image > Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
-KS-0170	Format	Image > Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Instant Alpha, in Search Commands	planned	rule	-	-
+KS-0170	Format	Image > Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Image tab > Instant Alpha; Restore Colors in the context menu	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 KS-0171	Format	Movie > Optimize for iPhone and iPad	-	In	KXVI-49 S121	added	C2	Preferences > Objects > Optimize Movies and Sounds	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0172	Format	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
 KS-0173	Format	Copy Style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Copy Paragraph Style (Ctrl+Alt+C) and Copy Character Style (Shift+Ctrl+Alt+C)	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
@@ -385,10 +385,10 @@ KS-0348	Format: image	Style: Title, with its place, and Caption	-	In	KXVI-43 S10
 KS-0349	Format: image	Image: File Info with the name of the file and Replace	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
 KS-0350	Format: image	Image: Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
 KS-0351	Format: image	Image: Generate from Image	-	Out	S099	-	-	-	out	rule	-	-
-KS-0352	Format: image	Image: Edit Mask	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
+KS-0352	Format: image	Image: Edit Mask	-	In	KOBJ-01 S095	mapped	C2	Image tab > Edit Mask	same	test	-	B-124-images AC-14
 KS-0353	Format: image	Image: Auto Crop	-	Out	S099	-	-	-	out	rule	-	Marked with the sign of AI
 KS-0354	Format: image	Image: Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
-KS-0355	Format: image	Image: Remove Background	-	In	KOBJ-01 S096	mapped	C2	-	planned	rule	-	-
+KS-0355	Format: image	Image: Remove Background	-	In	KOBJ-01 S096	mapped	C2	Image tab > Instant Alpha	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 KS-0356	Format: image	Image: Adjustments, with Exposure, Saturation, Enhance, the button of the Adjust Image window and Reset	-	In	KOBJ-01 S097	mapped	C2	-	planned	rule	-	-
 KS-0357	Format: image	Image: Description, the alternative text	-	In	KXVI-33 S095	added	C2	-	planned	rule	-	-
 KS-0358	Format: image	Arrange: the same as the shape, and Original Size	-	In	KOBJ-04 KOBJ-02 S110 S112	mapped	C2	The Arrange tab of a shape, and Original Size	same	test	-	B-124
@@ -822,10 +822,10 @@ KS-0785	Context menu: text box and shape	Add to Playground…	-	Out	S100	-	-	-	o
 KS-0786	Context menu: image	The items of order, alignment and editing of the shape	-	In	KOBJ-04 S110 S111	mapped	C2	Context menu > Arrange	planned	rule	-	-
 KS-0787	Context menu: image	Add Link (submenu)	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	-
 KS-0788	Context menu: image	Reapply Slide Layout to Object	-	In	KMES-02 S055	mapped	S1	-	planned	rule	-	-
-KS-0789	Context menu: image	Edit Mask, Reset Mask, Replace (submenu)	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	Replace Image… is in the context menu of objects of Desk Slides since B-248; Edit Mask and Reset Mask come with this row
+KS-0789	Context menu: image	Edit Mask, Reset Mask, Replace (submenu)	-	In	KOBJ-01 S095	mapped	C2	Context menu of objects: Edit Mask, Reset Mask and Replace Image…	same	test	-	B-124-images AC-1 and AC-9
 KS-0790	Context menu: image	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
 KS-0791	Context menu: image	Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
-KS-0792	Context menu: image	Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	-	planned	rule	-	-
+KS-0792	Context menu: image	Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 KS-0793	Context menu: image	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
 KS-0794	Context menu: image gallery	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object	-	In	KOBJ-04 KXVI-32 S098	added	C2	-	planned	rule	-	-
 KS-0795	Context menu: movie	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object; Replace (submenu)	-	In	KOBJ-09 KOBJ-04 S114	mapped	C2	-	planned	rule	-	Read on the Mac on 21 December 2026: also Lock, and the items of the iPhone (Take Photo, Scan Documents, Add Sketch), which are out of scope (D-005); Use Siri leads it (D-004); no Undo or Redo
@@ -1224,9 +1224,9 @@ KS-1187	Keys: Objects	Rotate the object 45°	Press Shift while rotating	In	KOBJ-
 KS-1188	Keys: Objects	Rotate the object around the opposite handle (instead of the center)	Option-Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Ctrl+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 KS-1189	Keys: Objects	Rotate the object 45° around the opposite handle (instead of the center)	Option-Shift-Cmd-drag a selection handle	In	KOBJ-04 S110	mapped	C2	Ctrl+Shift+Alt and drag a handle	same	test	-	B-124, tested on a sheet and on a slide
 KS-1190	Keys: Objects	Turn off alignment guides while moving an object	Cmd-drag	In	KOBJ-04 S110	mapped	C2	Ctrl+drag	same	test	-	B-124, tested on a sheet and on a slide
-KS-1191	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Shift+Ctrl+M	planned	rule	-	-
-KS-1192	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
-KS-1193	Keys: Objects	Show mask controls	Double-click the masked image	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
+KS-1191	Keys: Objects	Mask or unmask the object	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Shift+Ctrl+M	same	test	-	B-124-images AC-1
+KS-1192	Keys: Objects	Hide mask controls	Return, Enter, or double-click	In	KOBJ-01 S095	mapped	C2	Return, Escape, a double click or Done	same	test	-	B-124-images AC-7
+KS-1193	Keys: Objects	Show mask controls	Double-click the masked image	In	KOBJ-01 S095	mapped	C2	A double click on any image, masked or not	same	test	-	B-124-images AC-1
 KS-1194	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click the item	In	KINT-17 S001	mapped	B1	Menu and Shift+F10, listed in Keyboard Shortcuts	same	test	-	-
 KS-1195	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	KOBJ-04 S110	mapped	C2	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 KS-1196	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-

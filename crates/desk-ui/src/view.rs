@@ -81,6 +81,8 @@ struct State {
     /// What a drag of objects tells next to the pointer (OBJ-23).
     drag_label: Option<DragLabel>,
     paths: Vec<PathMark>,
+    /// The image whose mask is changed on the page (OBJ-04).
+    mask: Option<MaskMark>,
     /// The rectangle a drag draws to select the objects it touches
     /// (OBJ-21).
     marquee: Option<Marquee>,
@@ -197,6 +199,30 @@ pub struct ObjectMark {
     pub turn: Option<(f64, f64)>,
     /// Where the green controls of a selected shape are (OBJ-11).
     pub controls: Vec<(f64, f64)>,
+}
+
+/// An image whose mask is changed on the page, as the mockups draw it:
+/// the whole picture faint outside the mask, the dashed outline of the mask
+/// and the black handles of what the drags move (OBJ-04). All in points on
+/// the page.
+#[derive(Clone, Debug)]
+pub struct MaskMark {
+    /// The page it is on.
+    pub page: usize,
+    /// The whole picture, and where its corner is.
+    pub picture: DisplayList,
+    pub at: (f64, f64),
+    /// How opaque it is outside the mask.
+    pub faint: f64,
+    /// The outline of the mask.
+    pub outline: Vec<desk_model::PathSegment>,
+    /// The corners of the picture, and those of the mask, in order around.
+    pub corners: [(f64, f64); 4],
+    pub mask: [(f64, f64); 4],
+    /// Where the handles are.
+    pub handles: Vec<(f64, f64)>,
+    /// Whether they are those of the picture, which then has a line around.
+    pub picture_held: bool,
 }
 
 /// A shape being drawn with the pen or having its points edited: its
@@ -331,6 +357,7 @@ impl DocumentView {
             guide_color: crate::preferences::GUIDE_COLOR,
             drag_label: None,
             paths: Vec::new(),
+            mask: None,
             marquee: None,
             list_drop: None,
             threads: Vec::new(),
@@ -671,6 +698,15 @@ impl DocumentView {
             vy + self.scrolled.vadjustment().value(),
         )?;
         Some((page, px, py, inside))
+    }
+
+    /// Shows the image whose mask is changed on the page.
+    pub fn set_mask_mark(&self, mark: Option<MaskMark>) {
+        if mark.is_none() && self.state.borrow().mask.is_none() {
+            return;
+        }
+        self.state.borrow_mut().mask = mark;
+        self.area.queue_draw();
     }
 
     /// Shows the shapes being drawn with the pen or edited.
@@ -1016,6 +1052,11 @@ impl DocumentView {
     /// selected objects, or else the selected text (B-027).
     pub fn selection_bounds(&self) -> Option<(usize, (f64, f64, f64, f64))> {
         let state = self.state.borrow();
+        if let Some(mask) = &state.mask {
+            // All of the picture under a mask that is being changed.
+            let points = mask.corners.iter().chain(&mask.mask).copied();
+            return geometry::bounds(points).map(|b| (mask.page, b));
+        }
         if let Some(page) = state.objects.first().map(|o| o.page) {
             let points = state
                 .objects
@@ -1365,6 +1406,7 @@ impl DocumentView {
                     cr.rotate(std::f64::consts::FRAC_PI_2);
                     cr.translate(-rect.x, -rect.y);
                 }
+                draw_masked(cr, &mut state, index, rect, scale);
                 draw_marks(cr, &state, index, rect, scale, area.has_focus());
                 cr.restore().ok();
             }
@@ -1647,6 +1689,78 @@ fn draw_drag_label(
     cr.restore().ok();
 }
 
+/// An image whose mask is changed on the page: see `MaskMark`.
+fn draw_masked(
+    cr: &gtk::cairo::Context,
+    state: &mut State,
+    page: usize,
+    rect: &PageRect,
+    scale: f64,
+) {
+    let State { mask, painter, .. } = state;
+    let (Some(mark), Some(painter)) = (mask.as_ref().filter(|m| m.page == page), painter) else {
+        return;
+    };
+    let mask_path = |cr: &gtk::cairo::Context| trace(cr, &mark.outline, |p| p);
+    cr.save().ok();
+    cr.translate(rect.x, rect.y);
+    cr.scale(scale, scale);
+    // The picture, but where the mask shows it.
+    cr.save().ok();
+    cr.rectangle(0.0, 0.0, rect.width / scale, rect.height / scale);
+    mask_path(cr);
+    cr.set_fill_rule(gtk::cairo::FillRule::EvenOdd);
+    cr.clip();
+    cr.set_fill_rule(gtk::cairo::FillRule::Winding);
+    cr.push_group();
+    cr.translate(mark.at.0, mark.at.1);
+    let painted = painter.paint(cr, &mark.picture);
+    cr.pop_group_to_source().ok();
+    cr.paint_with_alpha(mark.faint).ok();
+    cr.restore().ok();
+    if let Err(error) = painted {
+        glib::g_warning!("desk", "cannot draw the picture under the mask: {error}");
+    }
+    let pixel = 1.0 / scale;
+    cr.set_source_rgb(0.1, 0.1, 0.1);
+    cr.set_line_width(1.2 * pixel);
+    if mark.picture_held {
+        for (x, y) in mark.corners {
+            cr.line_to(x, y);
+        }
+        cr.close_path();
+        cr.stroke().ok();
+    }
+    mask_path(cr);
+    cr.set_dash(&[4.0 * pixel, 3.0 * pixel], 0.0);
+    cr.stroke().ok();
+    cr.set_dash(&[], 0.0);
+    let half = 3.5 * pixel;
+    for &(x, y) in &mark.handles {
+        cr.rectangle(x - half, y - half, 2.0 * half, 2.0 * half);
+    }
+    cr.fill().ok();
+    cr.restore().ok();
+}
+
+/// Adds an outline to the path of a context, with its points placed by
+/// `at`.
+fn trace(
+    cr: &gtk::cairo::Context,
+    outline: &[desk_model::PathSegment],
+    at: impl Fn((f64, f64)) -> (f64, f64),
+) {
+    use desk_model::PathSegment;
+    for segment in outline {
+        match segment.moved(|x, y| at((x, y))) {
+            PathSegment::Move(x, y) => cr.move_to(x, y),
+            PathSegment::Line(x, y) => cr.line_to(x, y),
+            PathSegment::Curve(ax, ay, bx, by, x, y) => cr.curve_to(ax, ay, bx, by, x, y),
+            PathSegment::Close => cr.close_path(),
+        }
+    }
+}
+
 /// The selected objects, with their outline in the accent color and
 /// white handles, or grey crosses when they are locked, as Pages draws
 /// them; and the guides, in yellow unless the preferences say otherwise.
@@ -1841,7 +1955,6 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         }
     }
     for mark in state.paths.iter().filter(|m| m.page == page) {
-        use desk_model::PathSegment;
         cr.set_source_rgb(0.21, 0.52, 0.89);
         cr.set_line_width(1.4);
         if let Some((color, width)) = mark.ink {
@@ -1855,25 +1968,7 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
             cr.set_line_cap(gtk::cairo::LineCap::Round);
             cr.set_line_join(gtk::cairo::LineJoin::Round);
         }
-        for segment in &mark.outline {
-            match *segment {
-                PathSegment::Move(x, y) => {
-                    let (x, y) = at((x, y));
-                    cr.move_to(x, y);
-                }
-                PathSegment::Line(x, y) => {
-                    let (x, y) = at((x, y));
-                    cr.line_to(x, y);
-                }
-                PathSegment::Curve(ax, ay, bx, by, x, y) => {
-                    let (ax, ay) = at((ax, ay));
-                    let (bx, by) = at((bx, by));
-                    let (x, y) = at((x, y));
-                    cr.curve_to(ax, ay, bx, by, x, y);
-                }
-                PathSegment::Close => cr.close_path(),
-            }
-        }
+        trace(cr, &mark.outline, at);
         cr.stroke().ok();
         cr.set_line_width(1.0);
         cr.set_line_cap(gtk::cairo::LineCap::Butt);

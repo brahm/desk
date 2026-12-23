@@ -1,0 +1,73 @@
+# B-124: the images
+
+Part 6 of [phase C2](../phases/C2.md). The rows of B-124 in the three
+surveys say what iWork 16.0 does, and the mockups `*-format-image`,
+`*-object-mask` and `*-object-instant-alpha` of
+[docs/mockups](../mockups/README.md) draw it. Each pull request of the part
+adds its criteria here.
+
+## Goal
+
+The part of an image that shows is chosen on the page, by hand, in the same
+way in the three apps. What an image offers follows its kind, never the app.
+
+## Acceptance criteria
+
+The mask on the page (D-132):
+
+- AC-1. Edit Mask shows the mask of the selected image on the page: the
+  whole image is faint outside the mask, and the mask has a dashed outline
+  and eight black handles. Edit Mask is in the Arrange menu, in the context
+  menu and in the Image tab, with the key Shift+Ctrl+M. A double click on an
+  image does the same.
+- AC-2. A bar below the image has Move the Mask, Move the Image, a slider
+  for the size of the image, Reset and Done.
+- AC-3. With Move the Mask, a handle changes the size of the mask and a drag
+  inside moves it, while the image stays where it is on the page. Shift keeps
+  the proportions of the mask.
+- AC-4. With Move the Image, the handles are those of the image. A handle
+  changes its size and a drag moves it, while the mask stays. The image keeps
+  its proportions.
+- AC-5. The slider goes from a tenth of the width of the mask to ten times
+  it, with the width of the mask in the middle. The middle of the mask keeps
+  the same point of the image.
+- AC-6. The arrow keys move the mask or the image by a point, or by ten with
+  Shift. Tab goes to the bar.
+- AC-7. Done, Return, Escape, a second double click and Shift+Ctrl+M end the
+  mode. So does a click outside the image, which also selects what is there.
+- AC-8. Each drag, each run of the slider and each key is one step to undo,
+  with the name Edit Mask. An image whose mask was not changed has no mask.
+- AC-9. Reset Mask, in the menus and in the bar, takes the mask off, and the
+  image shows whole where it was. It is off without a mask.
+- AC-10. A rotated or a flipped image is masked as it shows.
+
+The shape of the mask:
+
+- AC-11. Mask with Shape gives the image the shape and shows the mask on the
+  page. The green points of the shape show there, and also after Done, and
+  change the shape of the mask.
+- AC-12. With one image and one shape selected, Edit Mask is Mask with
+  Selection. The shape becomes the mask of the image, where the shape is and
+  turned as it is, and is no longer an object. The mask shows on the page.
+  One Undo brings both back.
+
+Instant Alpha:
+
+- AC-13. Instant Alpha has a bar below the image with what to do, Reset and
+  Done. Reset puts the colors back, and so does Restore Colors of the
+  context menu, which is off when no color was taken out.
+
+The Image tab and the menu:
+
+- AC-14. The Image tab has the groups of the mockup: Image, Mask and
+  Transparency, Adjustments, Description and File Size.
+- AC-15. The context menu of an object in the text has no order, no
+  alignment, no Duplicate, no Lock and no Add Link (PS-3282).
+
+## Out of this item
+
+- The name of the file, the window Adjust Image and the image gallery come
+  in the next pull requests of the part.
+- What Pages does with the slider, the handles of the image and a mask
+  outside the image is read with B-285, where D-132 chose.
+- Auto-Crop asks for a subscription, so it is out of scope (D-004).

@@ -440,6 +440,7 @@ pub(crate) fn object_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let picture = gio::Menu::new();
     picture.append_item(&commands::item("win.instant-alpha"));
+    picture.append_item(&commands::item("win.restore-colors"));
     picture.append_item(&commands::item("win.unmask"));
     menu.append_section(None, &picture);
     let copy = gio::Menu::new();

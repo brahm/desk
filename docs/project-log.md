@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Say which values the selected objects do not share (#552)
+
+With several objects selected, the Style tab says which values they do not share, in Desk Writer, Desk Tables and Desk Slides.
+
+- A list or a switch shows Different Values, a number shows an empty field with "…", and a color shows none. What you choose or type goes to all the objects.
+- A row changes only its own part. Before, a new width for two lines also gave the second one the color of the first.
+- A shape and an image together have the line Multiple Object Types in place of the styles, and no Fill, as in mockup 221.
+- A line selected with a shape leaves the shape its Fill and its Text tab.
+- Save to My Shapes saves the selected shapes, all of them or none. It saved one alone before.
+- The context menu of a line has the items of a shape, which are off.
+- Escape in a search field closes the shapes, the fonts and the functions. The field kept the key for itself.
+
+This is the thirteenth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- OBJ-35, OBJ-37, W125 and W113 have new tests, and five rows of the survey of Pages change to the same as Pages.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-45 to AC-50.
+
+##### Decisions assumed
+
+- D-131: how the rows show values that differ, and that Save to My Shapes saves each shape on its own with no dialog. The Mac was off, so B-283 reads what Pages 16.0 does.
+
+##### How it was tested
+
+- A unit test selects two shapes with different fills, lines, shadows and opacities, and checks what each row shows and changes, with one step to undo.
+- The scenarios `different_objects` and `shape_library` run in Desk Writer. The second failed before Escape closed the library.
+- The panes were captured and compared with mockups 221 and 222.
+- The unit tests of the changed crates, the interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Medium. Every row of the Graphic group sets the style in a new way, for one object too.
+
+##### Left undone
+
+- The rows of the Text tab still show the values of the first object (B-124, C2).
+- The curved shadow (B-115) and the menu of a drawing (B-158) stay in part 5, in C2. Both need a reading on the Mac.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the matrix, the manual, 2 strings in 39 languages, and the records of the pull request before.
+
 #### Point the tail of a balloon anywhere and change its width (#551)
 
 ##### What this changes

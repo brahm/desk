@@ -274,7 +274,7 @@ the Mac on 2026-11-16. Where the two agree, the table gives one column.
 | Zoom to selection, fit slide | ⇧⌘0 and ⌥⌘0 in 16.0 | Ctrl+Shift+0 and Ctrl+Alt+0 | 2 | Fit slide in Slides |
 | Previous, next, first and last slide | PageUp, PageDown, Home and End | The same | 2 | With no text being edited; also in a page layout document of Writer |
 | Search results in the sidebar | ⌥⌘F in '09; gone in 15.4 | Ctrl+Alt+F | 2 | |
-| Mask | ⇧⌘M | Ctrl+Shift+M | 2 | |
+| Edit Mask, Mask with Selection | ⇧⌘M | Ctrl+Shift+M | 2 | In the three apps |
 | Search commands | ⇧⌘? (search of the Help menu) | Ctrl+/ | 3 | In GTK text fields, Ctrl+/ selects all. In GTK 4.24.1 the shortcut of the app wins, and select all stays on Ctrl+A |
 | Play the slideshow | ⌥⌘P | F5 | 3 | Ctrl+Alt+P is already Choose, and F5 is the custom for presentations on Linux |
 | New slide | ⇧⌘N | Ctrl+M | 3 | Ctrl+Shift+N is already New window in Desk |

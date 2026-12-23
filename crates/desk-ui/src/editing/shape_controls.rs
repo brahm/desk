@@ -202,16 +202,35 @@ fn dragged(shape: &Shape, control: Control, at: (f32, f32), w: f32, h: f32) -> D
     (shape, Some(frame))
 }
 
+/// The shape that the controls of an object change: its own, or that of
+/// the mask of an image (B-124-images AC-11).
+fn shape_of(object: &Object) -> Option<&Shape> {
+    match &object.kind {
+        ObjectKind::Shape(shape) => Some(shape),
+        ObjectKind::Image(_) => object.picture.mask_shape.as_ref(),
+        _ => None,
+    }
+}
+
 /// An object with the shape that a control gives it. It is framed on its
-/// page.
+/// page. The picture under a mask stays where it is.
 fn with_dragged(object: &Object, (shape, frame): &Dragged) -> Object {
-    match frame {
+    let mut changed = match frame {
         Some(frame) => paths::with_shape(object, *frame, shape.clone()),
         None => Object {
             kind: ObjectKind::Shape(shape.clone()),
             ..object.clone()
         },
+    };
+    if let ObjectKind::Image(_) = object.kind {
+        changed.kind = object.kind.clone();
+        changed.picture.mask_shape = Some(shape.clone());
+        if let (Some(mask), Some((x, y, _, _))) = (&mut changed.picture.mask, frame) {
+            mask.x = mask.x - Length::from_pt(*x);
+            mask.y = mask.y - Length::from_pt(*y);
+        }
     }
+    changed
 }
 
 /// A point of the frame as it is drawn, flipped as the object is, and
@@ -263,7 +282,7 @@ pub(super) type PlacedControl = (Control, (f32, f32), (f32, f32));
 /// The controls of a placed shape at a scale of the view: each with the
 /// point of the shape it stands for, and where it shows on the page.
 pub(super) fn shape_controls(placed: &PlacedObject, scale: f64) -> Vec<PlacedControl> {
-    let ObjectKind::Shape(shape) = &placed.object.kind else {
+    let Some(shape) = shape_of(&placed.object) else {
         return Vec::new();
     };
     let (w, h) = (placed.width, placed.height);
@@ -333,7 +352,7 @@ impl TextEditor {
         let Some((_, placed)) = find(&state.layout, id) else {
             return false;
         };
-        let ObjectKind::Shape(shape) = placed.object.kind.clone() else {
+        let Some(shape) = shape_of(&placed.object).cloned() else {
             return false;
         };
         let pressed = flipped(&placed, placed.to_frame(x, y));
@@ -363,7 +382,7 @@ impl TextEditor {
         let placed = &drag.placed;
         let (fx, fy) = flipped(placed, placed.to_frame(px as f32, py as f32));
         let at = (fx + drag.grab.0, fy + drag.grab.1);
-        let ObjectKind::Shape(shape) = &placed.object.kind else {
+        let Some(shape) = shape_of(&placed.object) else {
             return true;
         };
         let shape = dragged(shape, drag.control, at, placed.width, placed.height);
@@ -378,6 +397,7 @@ impl TextEditor {
             for page in &mut state.layout.pages {
                 for shown in page.objects.iter_mut().filter_map(|o| o.inner_mut(drag.id)) {
                     shown.object.kind = object.kind.clone();
+                    shown.object.picture = object.picture.clone();
                     shown.object.frame = is;
                     shown.x = placed.x + by(was.x, is.x);
                     shown.y = placed.y + by(was.y, is.y);
@@ -406,7 +426,7 @@ impl TextEditor {
                 *shown = drag.placed.clone();
             }
         }
-        if ObjectKind::Shape(drag.shape.0.clone()) != drag.placed.object.kind {
+        if Some(&drag.shape.0) != shape_of(&drag.placed.object) {
             self.change_shape("Adjust Shape", drag.id, |_, _, _| Some(drag.shape));
         }
     }
@@ -421,7 +441,7 @@ impl TextEditor {
     ) {
         let mut change = Some(change);
         self.change_objects(name, &[id], |object, (x, y, w, h)| {
-            let ObjectKind::Shape(shape) = &object.kind else {
+            let Some(shape) = shape_of(object) else {
                 return;
             };
             let Some(changed) = change.take().and_then(|change| change(shape, w, h)) else {
