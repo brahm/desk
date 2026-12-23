@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Keep saved fills and My Shapes in one store with a lock (#540)
+
+##### What this changes
+
+Saved fills and My Shapes are kept in one store, and more shapes of ODF files are read.
+
+- Two Desk apps that save a fill or a shape at the same time now keep both. Before, the last one to write lost what the other had saved.
+- The file is flushed to the disk before it takes the place of the old one, so a power cut does not leave it empty.
+- The two copies of the code that read and wrote these files are now one module, `crates/desk-ui/src/line_store.rs`. The files keep their format.
+- A path in an ODF file is read when its numbers have no blank between them, as in `M0 0L10-5.5.5Z`. Before, such a shape opened as a rectangle.
+- Fourteen doc comments of the code stood over the wrong function, because another one had been put between them. They are back in their places, and `ci/check-comments.py` finds the next one (L-012).
+
+This is the first pull request of part 5 of C2, the shapes and the lines.
+
+##### Inventory rows and decisions
+
+- B-204 and B-216 of the backlog are closed.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- `b204_what_is_saved_at_once_is_all_kept` saves a hundred lines from four threads. Without the lock, 30 of them were left.
+- `b216_the_numbers_of_a_path_need_no_blank_between_them` reads one path written in three ways, and refuses five that are wrong.
+- The tests of the saved fills, of My Shapes and of the ODF files pass, with clippy, the documentation and the checks of the kit. The new check has its own cases of what to catch and what to let pass. The CI runs the interface tests.
+
+##### Risk of merging
+
+Low. A small `.lock` file now stays beside each of the two files. On a network folder without locks, the save goes on as it did before.
+
+##### Left undone
+
+Nothing of these two rows. The rest of part 5 follows: connection lines, line ends, styles, the shape library and the editing of points.
+
+##### Records updated
+
+The backlog, the lessons and the records of the pull request before.
+
 #### Show rulers and guides on a sheet (#539)
 
 Desk Tables gets the rulers and the guides of Numbers 16.0, and the rulers of the three apps mark the text of a box where it is.
