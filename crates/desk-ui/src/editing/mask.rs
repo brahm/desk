@@ -585,6 +585,13 @@ impl TextEditor {
         }
     }
 
+    /// Gives the keyboard to the bar under the object.
+    pub(super) fn go_to_bar(&self) {
+        if let Some(root) = self.view.area().root() {
+            root.child_focus(gtk::DirectionType::TabForward);
+        }
+    }
+
     /// The keys while the mask shows: the arrow keys move the mask or the
     /// picture by a point, or by ten with Shift, Tab goes to the bar, and
     /// Escape and Return hide the mask. Returns whether the key is used.
@@ -595,27 +602,19 @@ impl TextEditor {
         let Some((edit, _, placed)) = self.masked() else {
             return false;
         };
-        let step = if modifiers.contains(gdk::ModifierType::SHIFT_MASK) {
-            10.0
-        } else {
-            1.0
-        };
-        let (dx, dy) = match key {
+        match key {
             gdk::Key::Escape | gdk::Key::Return | gdk::Key::KP_Enter => {
                 self.stop_editing_mask();
                 return true;
             }
             gdk::Key::Tab | gdk::Key::KP_Tab => {
-                if let Some(root) = self.view.area().root() {
-                    root.child_focus(gtk::DirectionType::TabForward);
-                }
+                self.go_to_bar();
                 return true;
             }
-            gdk::Key::Left | gdk::Key::KP_Left => (-step, 0.0),
-            gdk::Key::Right | gdk::Key::KP_Right => (step, 0.0),
-            gdk::Key::Up | gdk::Key::KP_Up => (0.0, -step),
-            gdk::Key::Down | gdk::Key::KP_Down => (0.0, step),
-            _ => return false,
+            _ => {}
+        }
+        let Some((dx, dy)) = arrow_step(key, modifiers) else {
+            return false;
         };
         // Across and down the page, however the image is turned.
         let (sin, cos) = f64::from(placed.angle()).sin_cos();
@@ -633,6 +632,23 @@ impl TextEditor {
         }
         true
     }
+}
+
+/// How far an arrow key moves what a bar places on the page, in points: one,
+/// or ten with Shift. None for other keys.
+pub(super) fn arrow_step(key: gdk::Key, modifiers: gdk::ModifierType) -> Option<(f64, f64)> {
+    let step = if modifiers.contains(gdk::ModifierType::SHIFT_MASK) {
+        10.0
+    } else {
+        1.0
+    };
+    Some(match key {
+        gdk::Key::Left | gdk::Key::KP_Left => (-step, 0.0),
+        gdk::Key::Right | gdk::Key::KP_Right => (step, 0.0),
+        gdk::Key::Up | gdk::Key::KP_Up => (0.0, -step),
+        gdk::Key::Down | gdk::Key::KP_Down => (0.0, step),
+        _ => return None,
+    })
 }
 
 /// Whether a point of a page is in the frame of a placed object.

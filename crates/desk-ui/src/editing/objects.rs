@@ -259,6 +259,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
         points: false,
         master: placed.object.anchor.is_master(),
         arrows: Vec::new(),
+        dots: Vec::new(),
         turn: None,
         controls: Vec::new(),
     }
@@ -868,6 +869,7 @@ fn connection_marks(
                 points: false,
                 master: false,
                 arrows: Vec::new(),
+                dots: Vec::new(),
                 turn: None,
                 controls: Vec::new(),
             });
@@ -1241,9 +1243,15 @@ impl TextEditor {
                             // The arrows of a gallery selected alone, which
                             // step through it (W111).
                             if state.objects.len() == 1 && !placed.object.locked {
-                                marked.arrows = super::gallery::gallery_arrows(&placed)
-                                    .into_iter()
-                                    .map(|(x, y)| (f64::from(x), f64::from(y)))
+                                let steps = super::gallery::steps(&placed, scale);
+                                let shown = placed.object.gallery().map(|g| g.shown_index());
+                                marked.arrows = (steps.arrows.into_iter())
+                                    .map(|(x, y, on)| ((f64::from(x), f64::from(y)), on))
+                                    .collect();
+                                marked.dots = (steps.dots.into_iter())
+                                    .map(|(x, y, i)| {
+                                        ((f64::from(x), f64::from(y)), Some(i) == shown)
+                                    })
                                     .collect();
                                 // The handle that turns a 3D object (W116).
                                 marked.turn = super::model3d::model_handle(&placed)
@@ -2576,7 +2584,9 @@ impl TextEditor {
     pub(super) fn object_pointer(&self, x: f64, y: f64, turning: bool) -> Option<&'static str> {
         let (page, px, py) = self.view.page_at(x, y)?;
         let (px, py) = (px as f32, py as f32);
-        if self.gallery_arrow_at(page, px, py).is_some() {
+        if self.gallery_step_at(page, px, py).is_some()
+            || self.gallery_add_at(page, px, py).is_some()
+        {
             return Some("default");
         }
         if self.model_turn_at(page, px, py).is_some() || self.control_at(page, px, py).is_some() {
@@ -2672,7 +2682,11 @@ impl TextEditor {
         let control = modifiers.contains(gdk::ModifierType::CONTROL_MASK);
         // The arrows of a selected gallery come before its handles (W111),
         // and so does the handle that turns a 3D object (W116).
-        if presses >= 1 && !shift && !control && self.press_gallery_arrow(page, px, py) {
+        if presses >= 1 && !shift && !control && self.press_gallery_step(page, px, py) {
+            return true;
+        }
+        // The button of an empty one asks for its images.
+        if presses == 1 && !shift && !control && self.press_gallery_add(page, px, py) {
             return true;
         }
         if presses == 1 && !shift && !control && self.press_model_handle(page, px, py) {
@@ -2815,6 +2829,14 @@ impl TextEditor {
                 self.edit_mask();
                 return true;
             }
+            // One on a gallery places its image (B-124-images AC-29).
+            if self.object_by_id(id).gallery().is_some() {
+                if self.selected_objects() != [id] {
+                    self.select_objects(vec![id]);
+                }
+                self.place_gallery_image();
+                return true;
+            }
             // One on the border of a shape edits its points (W114).
             if self.press_border(id, (f64::from(px), f64::from(py))) {
                 return true;
@@ -2891,7 +2913,7 @@ impl TextEditor {
     }
 
     /// An object, as it shows on the page.
-    fn object_by_id(&self, id: NodeId) -> Object {
+    pub(super) fn object_by_id(&self, id: NodeId) -> Object {
         self.state
             .borrow()
             .editor
@@ -3287,6 +3309,8 @@ impl TextEditor {
                 };
                 match (found, &ids[..]) {
                     (Some((id, page, true)), _) => self.edit_text_box(id, page, None),
+                    // Of a gallery it places the image (B-124-images AC-29).
+                    _ if self.place_gallery_image() => {}
                     // On a sheet it goes into the first cell of a table.
                     (_, &[id])
                         if self.is_spreadsheet()

@@ -16,6 +16,7 @@ use gtk::{gdk, glib};
 
 use crate::area::DocumentArea;
 use crate::geometry::{self, PIXELS_PER_POINT, PageRect};
+use crate::i18n::tr;
 use crate::reference_tabs::ReferenceTabs;
 use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
 
@@ -83,6 +84,8 @@ struct State {
     paths: Vec<PathMark>,
     /// The image whose mask is changed on the page (OBJ-04).
     mask: Option<MaskMark>,
+    /// The galleries with no images.
+    empty_galleries: Vec<EmptyGallery>,
     /// The rectangle a drag draws to select the objects it touches
     /// (OBJ-21).
     marquee: Option<Marquee>,
@@ -192,13 +195,33 @@ pub struct ObjectMark {
     /// Whether it is an object of a master, whose handles are blue
     /// (EST-21).
     pub master: bool,
-    /// Where the arrows of a selected image gallery are, back then
-    /// forward (W111).
-    pub arrows: Vec<(f64, f64)>,
+    /// Where the arrows of a selected image gallery are, and whether each
+    /// goes forward (W111).
+    pub arrows: Vec<((f64, f64), bool)>,
+    /// Where the dots below it are, one for each image, and whether each is
+    /// of the image shown.
+    pub dots: Vec<((f64, f64), bool)>,
     /// Where the handle that turns a selected 3D object is (W116).
     pub turn: Option<(f64, f64)>,
     /// Where the green controls of a selected shape are (OBJ-11).
     pub controls: Vec<(f64, f64)>,
+}
+
+/// An image gallery with no images, which the view says to drag images to
+/// (B-124-images AC-27). In points on its page.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct EmptyGallery {
+    /// The page it is on.
+    pub page: usize,
+    /// The gallery.
+    pub id: desk_model::NodeId,
+    /// The middle of its frame, its width and height, and the angle it is
+    /// turned by, in radians, counterclockwise.
+    pub center: (f64, f64),
+    pub size: (f64, f64),
+    pub angle: f64,
+    /// Whether it has the button that adds images: a locked one has none.
+    pub button: bool,
 }
 
 /// An image whose mask is changed on the page, as the mockups draw it:
@@ -358,6 +381,7 @@ impl DocumentView {
             drag_label: None,
             paths: Vec::new(),
             mask: None,
+            empty_galleries: Vec::new(),
             marquee: None,
             list_drop: None,
             threads: Vec::new(),
@@ -698,6 +722,16 @@ impl DocumentView {
             vy + self.scrolled.vadjustment().value(),
         )?;
         Some((page, px, py, inside))
+    }
+
+    /// Shows the galleries with no images, as `set_pages` draws the pages.
+    pub fn set_empty_galleries(&self, empty: Vec<EmptyGallery>) {
+        self.state.borrow_mut().empty_galleries = empty;
+    }
+
+    /// The galleries with no images.
+    pub fn empty_galleries(&self) -> Vec<EmptyGallery> {
+        self.state.borrow().empty_galleries.clone()
     }
 
     /// Shows the image whose mask is changed on the page.
@@ -1062,7 +1096,8 @@ impl DocumentView {
                 .objects
                 .iter()
                 .filter(|o| o.page == page)
-                .flat_map(|o| o.outline.iter().copied());
+                .flat_map(|o| o.outline.iter().chain(o.dots.iter().map(|(at, _)| at)))
+                .copied();
             return geometry::bounds(points).map(|b| (page, b));
         }
         let page = state.selection.first()?.page;
@@ -1406,6 +1441,7 @@ impl DocumentView {
                     cr.rotate(std::f64::consts::FRAC_PI_2);
                     cr.translate(-rect.x, -rect.y);
                 }
+                draw_empty_galleries(cr, &state, area, index, rect, scale);
                 draw_masked(cr, &mut state, index, rect, scale);
                 draw_marks(cr, &state, index, rect, scale, area.has_focus());
                 cr.restore().ok();
@@ -1689,6 +1725,109 @@ fn draw_drag_label(
     cr.restore().ok();
 }
 
+/// What an empty gallery shows on the page, as the mockup draws it: an
+/// image, Drag images here and the button that adds them, which keeps its
+/// size at every zoom.
+fn draw_empty_galleries(
+    cr: &gtk::cairo::Context,
+    state: &State,
+    area: &gtk::DrawingArea,
+    page: usize,
+    rect: &PageRect,
+    scale: f64,
+) {
+    /// The image and the text, in points.
+    const IMAGE: (f64, f64) = (34.0, 25.0);
+    const TEXT: f64 = 9.0;
+    const APART: f64 = 6.0;
+    for empty in state.empty_galleries.iter().filter(|e| e.page == page) {
+        cr.save().ok();
+        cr.translate(
+            rect.x + empty.center.0 * scale,
+            rect.y + empty.center.1 * scale,
+        );
+        cr.rotate(-empty.angle);
+        let (w, h) = (empty.size.0 * scale, empty.size.1 * scale);
+        cr.rectangle(-w / 2.0, -h / 2.0, w, h);
+        cr.clip();
+        let layout = area.create_pango_layout(Some(&tr("Drag images here")));
+        let font = area.pango_context().font_description();
+        let mut font = font.unwrap_or_default();
+        font.set_absolute_size(TEXT * scale * f64::from(gtk::pango::SCALE));
+        layout.set_font_description(Some(&font));
+        layout.set_alignment(gtk::pango::Alignment::Center);
+        layout.set_width((w * f64::from(gtk::pango::SCALE)) as i32);
+        layout.set_wrap(gtk::pango::WrapMode::WordChar);
+        let text = f64::from(layout.pixel_size().1);
+        let (iw, ih) = (IMAGE.0 * scale, IMAGE.1 * scale);
+        let whole = ih + APART * scale + text;
+        // A small frame has the button alone.
+        if whole <= h && iw <= w {
+            // A little above the middle, as in the mockup.
+            let top = (h * 0.24).min((h - whole) / 2.0) - h / 2.0;
+            cr.save().ok();
+            cr.translate(-iw / 2.0, top);
+            draw_landscape(cr, (iw, ih), 4.0 * scale);
+            cr.restore().ok();
+            let snapshot = gtk::Snapshot::new();
+            snapshot.append_layout(&layout, &gdk::RGBA::new(0.35, 0.35, 0.35, 1.0));
+            if let Some(node) = snapshot.to_node() {
+                cr.save().ok();
+                cr.translate(-w / 2.0, top + ih + APART * scale);
+                node.draw(cr);
+                cr.restore().ok();
+            }
+        }
+        if empty.button {
+            let r = crate::editing::GALLERY_BUTTON_RADIUS;
+            let inset = crate::editing::GALLERY_BUTTON_INSET;
+            let (x, y) = (w / 2.0 - inset.min(w / 2.0), h / 2.0 - inset.min(h / 2.0));
+            cr.arc(x, y, r, 0.0, std::f64::consts::TAU);
+            cr.set_source_rgb(0.21, 0.52, 0.89);
+            cr.fill().ok();
+            cr.set_source_rgb(1.0, 1.0, 1.0);
+            cr.rectangle(x - 5.0, y - 1.0, 10.0, 2.0);
+            cr.rectangle(x - 1.0, y - 5.0, 2.0, 10.0);
+            cr.fill().ok();
+        }
+        cr.restore().ok();
+    }
+}
+
+/// A small landscape with round corners, which stands for an image.
+fn draw_landscape(cr: &gtk::cairo::Context, (w, h): (f64, f64), round: f64) {
+    let quarter = std::f64::consts::FRAC_PI_2;
+    for (x, y, from) in [
+        (round, round, 2.0),
+        (w - round, round, 3.0),
+        (w - round, h - round, 0.0),
+        (round, h - round, 1.0),
+    ] {
+        cr.arc(x, y, round, from * quarter, (from + 1.0) * quarter);
+    }
+    cr.close_path();
+    cr.clip();
+    cr.scale(w, h);
+    cr.set_source_rgb(0.71, 0.84, 0.95);
+    cr.paint().ok();
+    cr.set_source_rgb(0.98, 0.88, 0.55);
+    cr.save().ok();
+    cr.translate(0.74, 0.3);
+    cr.scale(0.1, 0.136);
+    cr.arc(0.0, 0.0, 1.0, 0.0, std::f64::consts::TAU);
+    cr.restore().ok();
+    cr.fill().ok();
+    for (y, (r, g, b)) in [(0.65, (0.45, 0.65, 0.5)), (0.85, (0.33, 0.55, 0.42))] {
+        cr.move_to(0.0, y);
+        cr.curve_to(0.3, y - 0.2, 0.55, y + 0.12, 1.0, y - 0.1);
+        cr.line_to(1.0, 1.0);
+        cr.line_to(0.0, 1.0);
+        cr.close_path();
+        cr.set_source_rgb(r, g, b);
+        cr.fill().ok();
+    }
+}
+
 /// An image whose mask is changed on the page: see `MaskMark`.
 fn draw_masked(
     cr: &gtk::cairo::Context,
@@ -1883,27 +2022,31 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
             }
         }
     }
-    // The arrows of a selected gallery, a white disc with a chevron each
-    // (W111).
+    // The arrows of a selected gallery, a dark disc with a chevron each,
+    // and its dots (W111).
     for mark in state.objects.iter().filter(|m| m.page == page) {
-        for (i, &point) in mark.arrows.iter().enumerate() {
+        for &(point, forward) in &mark.arrows {
             let (x, y) = at(point);
-            let r = crate::editing::GALLERY_ARROW_RADIUS;
+            let r = crate::editing::GALLERY_BUTTON_RADIUS;
             cr.new_sub_path();
             cr.arc(x, y, r, 0.0, std::f64::consts::TAU);
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.9);
-            cr.fill_preserve().ok();
-            cr.set_source_rgba(0.0, 0.0, 0.0, 0.25);
-            cr.set_line_width(1.0);
-            cr.stroke().ok();
-            let d = if i == 0 { -1.0 } else { 1.0 };
-            cr.move_to(x - d * r * 0.15, y - r * 0.4);
-            cr.line_to(x + d * r * 0.25, y);
-            cr.line_to(x - d * r * 0.15, y + r * 0.4);
-            cr.set_source_rgb(0.2, 0.2, 0.2);
+            cr.set_source_rgba(0.1, 0.1, 0.1, 0.8);
+            cr.fill().ok();
+            let d = if forward { 1.0 } else { -1.0 };
+            cr.move_to(x - d * r * 0.2, y - r * 0.45);
+            cr.line_to(x + d * r * 0.3, y);
+            cr.line_to(x - d * r * 0.2, y + r * 0.45);
+            cr.set_source_rgb(1.0, 1.0, 1.0);
             cr.set_line_width(2.0);
             cr.stroke().ok();
             cr.set_line_width(1.0);
+        }
+        for &(point, shown) in &mark.dots {
+            let (x, y) = at(point);
+            cr.new_sub_path();
+            cr.arc(x, y, 2.4, 0.0, std::f64::consts::TAU);
+            cr.set_source_rgba(0.2, 0.2, 0.2, if shown { 0.85 } else { 0.3 });
+            cr.fill().ok();
         }
     }
     // The handle of a selected 3D object: a white disc with an orbit

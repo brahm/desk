@@ -483,11 +483,12 @@ impl TextEditor {
         self.state.borrow().points_edit.is_some()
     }
 
-    /// Done of the bar under an object: ends the points, the mask or
-    /// Instant Alpha, and the keyboard goes back to the document.
+    /// Done of the bar under an object: ends the points, the mask,
+    /// the place of an image in a gallery or Instant Alpha, and the keyboard goes back to the document.
     pub fn finish_mode(&self) {
         self.stop_editing_points();
         self.stop_editing_mask();
+        self.stop_placing_image();
         self.stop_instant_alpha();
         self.view.area().grab_focus();
     }

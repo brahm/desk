@@ -111,6 +111,30 @@ The Gallery tab (D-135):
 - AC-25. Image Description is of the image shown. What was typed for one
   image never goes to another, as when the arrows change the image first.
 
+The gallery on the page (mockups 242 and 243):
+
+- AC-27. An empty gallery shows a drawing of an image, Drag images here and
+  a round button with a plus sign at the bottom right corner, on a page, a
+  sheet and a slide, also when it is not selected. The button chooses images
+  for it. What is printed, exported or shown in a slideshow has none of the
+  three.
+- AC-28. A gallery selected alone has a round arrow only on a side that has
+  another image: none before the first and none after the last. Below its
+  caption there is a dot for each image, and the dot of the one shown is
+  darker. A click on an arrow or a dot shows its image. When the dots do not
+  fit the width of the gallery, those around the image shown are there.
+- AC-29. A double click on the image, or Return with the gallery selected,
+  shows a bar below it with a slider and Done. The slider goes from the image
+  whole in the frame, 100 percent, to 500 percent. A drag on the image or the
+  arrow keys move it, by a point, or by ten with Shift. The image never
+  leaves a part of the frame empty that it could fill.
+- AC-30. Escape, Return, Done, another double click and a press off the
+  gallery end it. The arrows still change the image while the bar is there,
+  and the handles still change the size of the frame.
+- AC-31. The size and the place are of each image. They follow the size of
+  the frame, are kept in the file, and one move of the slider is one step to
+  undo.
+
 Files to insert (B-203):
 
 - AC-26. A file that is chosen or dropped is read once, and what it holds,
@@ -118,8 +142,6 @@ Files to insert (B-203):
 
 ## Out of this item
 
-- An empty gallery on the page, its arrows and dots, and the scale of an
-  image in it come in the next pull request of the part.
 - What Pages does with a click in the list, the minus button and the caption of
   a new image is read with B-289, where D-135 chose.
 - What each slider of iWork 16.0 does to a color is read with B-286, where

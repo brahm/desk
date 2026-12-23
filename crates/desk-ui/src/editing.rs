@@ -35,7 +35,9 @@ mod comments;
 pub use changes::ChangeBubble;
 pub use comments::{CommentTarget, ReviewItem};
 pub use drawing::{DRAWING_WIDTHS, DrawingPick, DrawingTools};
-pub(crate) use gallery::ARROW_RADIUS as GALLERY_ARROW_RADIUS;
+pub(crate) use gallery::{
+    BUTTON_INSET as GALLERY_BUTTON_INSET, BUTTON_RADIUS as GALLERY_BUTTON_RADIUS,
+};
 pub(crate) use model3d::HANDLE_RADIUS as MODEL_HANDLE_RADIUS;
 pub(crate) use shape_controls::CONTROL_RADIUS;
 mod connections;
@@ -508,6 +510,8 @@ struct State {
     points_edit: Option<points::PointsEdit>,
     /// The image whose mask shows on the page (OBJ-04).
     mask_edit: Option<mask::MaskEdit>,
+    /// The gallery whose image is placed in its frame (B-124-images AC-29).
+    image_edit: Option<gallery::ImageEdit>,
     /// The last adjustment of an image: its name, the image, and how many
     /// steps the history had taken. The next move of the same slider is
     /// part of that step when the history has taken no other.
@@ -872,6 +876,7 @@ impl TextEditor {
                 connection_drag: None,
                 points_edit: None,
                 mask_edit: None,
+                image_edit: None,
                 adjusted: None,
                 typing: false,
                 pending: None,
@@ -925,6 +930,13 @@ impl TextEditor {
         this.start_blinking();
         this.show_link_addresses();
         this.follow_pointer();
+        // What shows over the objects keeps its size at every zoom.
+        let weak = this.downgrade();
+        view.connect_zoom_changed(move |_| {
+            if let Some(this) = weak.upgrade().filter(Self::has_selected_objects) {
+                this.show_objects();
+            }
+        });
         view.access().set_places(Rc::new(this.downgrade()));
         this.view.area().grab_focus();
         this
@@ -3472,6 +3484,7 @@ impl TextEditor {
     fn changed(&self) {
         self.follow_points();
         self.follow_mask();
+        self.follow_placing();
         let callbacks = self.state.borrow().on_change.clone();
         for callback in callbacks {
             callback();
@@ -3532,6 +3545,7 @@ impl TextEditor {
             self.view.set_alone(self.is_presentation());
         }
         self.view.set_pages(pages);
+        self.view.set_empty_galleries(self.empty_galleries());
         // They are drawn with the names of the tables in their places.
         self.state.borrow_mut().raised_name = None;
         self.show_reference_tabs();
@@ -3569,6 +3583,7 @@ impl TextEditor {
     fn selection_changed(&self) {
         self.follow_points();
         self.follow_mask();
+        self.follow_placing();
         // An animation plays while its drawing alone is selected (W117).
         let playing = self.state.borrow().playing.as_ref().map(|p| p.id());
         if let Some(id) = playing
@@ -4702,6 +4717,7 @@ impl TextEditor {
                 || this.pen_key(key)
                 || this.points_key(key, modifiers)
                 || this.mask_key(key, modifiers)
+                || this.placing_key(key, modifiers)
             {
                 return glib::Propagation::Stop;
             }
@@ -4918,6 +4934,7 @@ impl TextEditor {
                 || this.press_drawing(x, y)
                 || this.press_pen(presses, x, y)
                 || this.press_mask(presses, x, y)
+                || this.press_placing(presses, x, y)
                 || (this.editing_points()
                     && this.press_points(presses, x, y, gesture.current_event_state()))
             {
@@ -5068,6 +5085,7 @@ impl TextEditor {
                 || this.drag_pen(dx, dy)
                 || this.drag_points(x + dx, y + dy)
                 || this.drag_mask(x + dx, y + dy, gesture.current_event_state())
+                || this.drag_placing(x + dx, y + dy)
                 || this.drag_connection(x + dx, y + dy)
             {
                 return;
@@ -5118,6 +5136,7 @@ impl TextEditor {
             this.end_drawing_drag();
             this.end_points_drag();
             this.end_mask_drag();
+            this.end_placing_drag();
             this.end_connection_drag();
             this.end_item_drag();
             {
