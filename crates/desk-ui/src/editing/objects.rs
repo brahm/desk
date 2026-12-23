@@ -2094,6 +2094,9 @@ impl TextEditor {
     /// the page in sight, and selects it (W113).
     pub(crate) fn insert_library_shape(&self, made: crate::shape_library::Made) {
         match made {
+            crate::shape_library::Made::New(NewShape::Connection(kind)) => {
+                self.insert_connection(kind);
+            }
             crate::shape_library::Made::New(shape) => self.insert_shape(shape),
             crate::shape_library::Made::Shape(outline, size) => {
                 self.insert_new_object(NewShape::Rectangle, Some((outline, size, true)));

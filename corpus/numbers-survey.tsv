@@ -234,7 +234,7 @@ NS-0200	Format	Chart > Show Series Names, Show Series Value Labels	-	In	NGRF-14 
 NS-0201	Format	Shapes and Lines > Make Editable	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-0202	Format	Shapes and Lines > Reset Text and Object Handles	-	In	NOBJ-10 T160	mapped	C2	-	planned	rule	-	Active with a shape selected
 NS-0203	Format	Shapes and Lines > Break Apart	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
-NS-0204	Format	Shapes and Lines > Save to My Shapes	-	In	NXVI-73 T160	added	C2	-	planned	rule	-	-
+NS-0204	Format	Shapes and Lines > Save to My Shapes	-	In	NXVI-73 T160	added	C2	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-23
 NS-0205	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
 NS-0206	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-0207	Format	Shapes and Lines > Change Line Type	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3. In Numbers it is active with a connection line selected, has no submenu, and each use turns the line from curved to angled and back

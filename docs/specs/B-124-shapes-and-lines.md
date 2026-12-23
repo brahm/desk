@@ -94,10 +94,32 @@ The styles of an object:
   style of the look of the object. The dots, a drag to the side, or the Tab
   key turn the page (D-125).
 
+The library of shapes, in the popover of the Shape button:
+
+- AC-20. Under Search Shapes there is a row of categories that scrolls to the
+  sides, and then one list that scrolls, with a title for each category and
+  six shapes a row. A click on a category takes the list to its title. The
+  category at the top of the list is the one marked.
+- AC-21. The Suggestions come first: the shapes of the library used last, the
+  newest first, and after them those that Desk starts with, twelve in all.
+  Reset goes back to these. The three apps share them.
+- AC-22. Basic has the sixteen of iWork in its order, with the text box, the
+  line, the line with an arrowhead and the connection line among them.
+- AC-23. My Shapes is the last category, with the name of each shape under
+  it, and is there only while a shape is saved. Save to My Shapes saves the
+  shape at once with the name Shape, asks for another name, and then shows
+  it in the library. The dialog that deletes a shape asks first.
+- AC-24. The context menu of a shape has Insert, and that of a shape of My
+  Shapes has Rename and Delete too. The Menu key and a long press open it.
+- AC-25. A search shows one grid with no titles. The shapes with the term in
+  their name come before those with it in the other words kept for them.
+- AC-26. The arrow keys go from shape to shape and from category to category,
+  Down leaves the search field for the first shape, and Tab leaves the list.
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the library
-  of shapes, and the points of a path.
+- The rest of part 5 comes in the next pull requests: the drawings of the
+  sixteen categories, and the points of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

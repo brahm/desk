@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:49+0000\n"
+"POT-Creation-Date: 2026-12-23 04:15+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Punjabi\n"
@@ -37,7 +37,7 @@ msgstr "ਨਵੀਂ ਪੇਸ਼ਕਾਰੀ ਸ਼ੁਰੂ ਕਰੋ, ਜਾ�
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:49 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "ਮੁੱਢਲਾ"
@@ -188,7 +188,7 @@ msgstr "ਸ਼ੀਟ ਦਾ ਨਾਂ ਬਦਲੋ"
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
 #: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:247
 #: crates/desk-ui/src/window/format_actions.rs:424
-#: crates/desk-ui/src/window/objects.rs:447
+#: crates/desk-ui/src/window/objects.rs:473
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
 msgstr "ਨਾਂ"
@@ -214,14 +214,15 @@ msgstr "ਨਾਂ"
 #: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:5166
 #: crates/desk-ui/src/window/format_actions.rs:430
 #: crates/desk-ui/src/window/format_actions.rs:567
-#: crates/desk-ui/src/window/objects.rs:449
+#: crates/desk-ui/src/window/objects.rs:444
+#: crates/desk-ui/src/window/objects.rs:475
 msgid "_Cancel"
 msgstr "ਰੱਦ ਕਰੋ (_C)"
 
 #: crates/desk-tables/src/area.rs:521 crates/desk-ui/src/styles_drawer.rs:685
 #: crates/desk-ui/src/window.rs:3115
 #: crates/desk-ui/src/window/format_actions.rs:431
-#: crates/desk-ui/src/window/objects.rs:410
+#: crates/desk-ui/src/window/objects.rs:476
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "ਨਾਂ ਬਦਲੋ (_R)"
@@ -336,7 +337,7 @@ msgstr "ਸਿਰਫ਼ ਨਿਯਮਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀ�
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:63
+#: crates/desk-ui/src/shape_popover.rs:118
 msgid "Categories"
 msgstr "ਸ਼੍ਰੇਣੀਆਂ"
 
@@ -360,7 +361,7 @@ msgstr "ਚਾਰਟ"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "ਦਸਤਾਵੇਜ਼"
@@ -468,9 +469,9 @@ msgstr "ਸੱਜੇ ਲਿਜਾਓ (_R)"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
-#: crates/desk-ui/src/window.rs:3916
+#: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
 msgstr "ਮਿਟਾਓ (_D)"
 
@@ -1019,6 +1020,7 @@ msgstr "ਪੂਰਾ ਦਸਤਾਵੇਜ਼"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
+#: crates/desk-ui/src/shape_popover.rs:716
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "ਪਾਓ (_I)"
@@ -1044,7 +1046,7 @@ msgid "Gray Ball"
 msgstr "ਸਲੇਟੀ ਗੇਂਦ"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:415
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "Check Mark"
 msgstr "ਸਹੀ ਦਾ ਨਿਸ਼ਾਨ"
 
@@ -1953,7 +1955,6 @@ msgid "Save"
 msgstr "ਸੰਭਾਲੋ"
 
 #: crates/desk-ui/src/commands.rs:497 crates/desk-ui/src/window.rs:4163
-#: crates/desk-ui/src/window/objects.rs:368
 msgid "_Save"
 msgstr "ਸੰਭਾਲੋ (_S)"
 
@@ -2728,7 +2729,7 @@ msgstr "ਛੋਟਾ (_S)"
 msgid "_Table"
 msgstr "ਟੇਬਲ (_T)"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
 msgid "Te_xt Box"
 msgstr "ਟੈਕਸਟ ਬਾਕਸ (_X)"
 
@@ -2744,7 +2745,7 @@ msgstr "ਆਡੀਓ ਰਿਕਾਰਡ ਕਰੋ (_A)…"
 msgid "Image _Gallery"
 msgstr "ਚਿੱਤਰ ਗੈਲਰੀ (_G)"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:104
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
 msgid "Dra_wing"
 msgstr "ਡਰਾਇੰਗ (_W)"
 
@@ -2858,7 +2859,7 @@ msgstr "ਜੁੜਿਆ ਟੈਕਸਟ ਬਾਕਸ ਜੋੜੋ (_L)"
 msgid "Draw with Pen"
 msgstr "ਪੈੱਨ ਨਾਲ ਵਾਹੋ"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:103
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
 msgid "Pe_n"
 msgstr "ਪੈੱਨ (_N)"
 
@@ -2866,7 +2867,7 @@ msgstr "ਪੈੱਨ (_N)"
 msgid "S_traight Connection Line"
 msgstr "ਸਿੱਧੀ ਕਨੈਕਸ਼ਨ ਲਾਈਨ (_T)"
 
-#: crates/desk-ui/src/commands.rs:1288
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
 msgid "C_urved Connection Line"
 msgstr "ਵਿੰਗੀ ਕਨੈਕਸ਼ਨ ਲਾਈਨ (_U)"
 
@@ -3613,7 +3614,7 @@ msgstr "ਨੰਬਰ"
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
-#: crates/desk-ui/src/editing/objects.rs:2202 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/editing/objects.rs:2205 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/formatting.rs:464
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
@@ -3853,7 +3854,7 @@ msgstr "ਨੋਟ"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:561
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Bookmark"
 msgstr "ਬੁੱਕਮਾਰਕ"
 
@@ -4192,8 +4193,11 @@ msgid "Open at _Once"
 msgstr "ਤੁਰੰਤ ਖੋਲ੍ਹੋ (_O)"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_pane.rs:177
-#: crates/desk-ui/src/undo_names.rs:161 crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
+#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/window/objects.rs:378
 msgid "Shape"
 msgstr "ਆਕਾਰ"
 
@@ -4790,7 +4794,7 @@ msgid "Music"
 msgstr "ਸੰਗੀਤ"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:51
 msgid "Nature"
 msgstr "ਕੁਦਰਤ"
 
@@ -5473,7 +5477,7 @@ msgid "4 Columns"
 msgstr "4 ਕਾਲਮ"
 
 #: crates/desk-ui/src/format_pane.rs:447
-#: crates/desk-ui/src/window/objects.rs:649
+#: crates/desk-ui/src/window/objects.rs:676
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "ਡੁਪਲੀਕੇਟ ਬਣਾਓ (_I)"
@@ -5963,7 +5967,7 @@ msgid "3D Object"
 msgstr "3D ਵਸਤੂ"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:54 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "ਵਸਤੂਆਂ"
@@ -6531,39 +6535,39 @@ msgstr ""
 "ਫ਼ੌਂਟ {requested} ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ {used} ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ; ਲਾਈਨਾਂ ਕਿਤੇ ਹੋਰ ਟੁੱਟ ਸਕਦੀਆਂ "
 "ਹਨ।"
 
-#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1011 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "ਬੇਨਾਮ"
 
-#: crates/desk-ui/src/lib.rs:1012
+#: crates/desk-ui/src/lib.rs:1014
 msgid "Recover Unsaved Changes?"
 msgstr "ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਮੁੜ ਹਾਸਲ ਕਰਨੀਆਂ ਹਨ?"
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਸ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
 
-#: crates/desk-ui/src/lib.rs:1020
+#: crates/desk-ui/src/lib.rs:1022
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਿਆ। ਇਹਨਾਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖੀਆਂ ਗਈਆਂ: {names}।"
 
-#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1028 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "ਛੱਡ ਦਿਓ (_D)"
 
-#: crates/desk-ui/src/lib.rs:1027
+#: crates/desk-ui/src/lib.rs:1029
 msgid "_Recover"
 msgstr "ਮੁੜ ਹਾਸਲ ਕਰੋ (_R)"
 
-#: crates/desk-ui/src/lib.rs:1062
+#: crates/desk-ui/src/lib.rs:1064
 msgid "Open a Document"
 msgstr "ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹੋ"
 
-#: crates/desk-ui/src/lib.rs:1084
+#: crates/desk-ui/src/lib.rs:1086
 msgid "All Documents"
 msgstr "ਸਾਰੇ ਦਸਤਾਵੇਜ਼"
 
@@ -7412,7 +7416,7 @@ msgstr ""
 "ਲਾਗੂ ਹੋਣ ’ਤੇ ਸਫ਼ਾ ਸਮੱਗਰੀ ਰੱਖਦਾ ਹੈ"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "Tag"
 msgstr "ਟੈਗ"
 
@@ -8073,7 +8077,7 @@ msgstr "ਕੋਈ ਪਰਛਾਵਾਂ ਨਹੀਂ"
 msgid "Frames"
 msgstr "ਫ਼ਰੇਮ"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:338
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
 msgid "Frame"
 msgstr "ਫ਼ਰੇਮ"
 
@@ -8121,7 +8125,7 @@ msgstr "ਗੋਲ"
 msgid "Open Arrow"
 msgstr "ਖੁੱਲ੍ਹਾ ਤੀਰ"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
 msgid "Notched Arrow"
 msgstr "ਖਾਂਚੇ ਵਾਲਾ ਤੀਰ"
 
@@ -8329,8 +8333,8 @@ msgid "Replace the 3D Object"
 msgstr "3D ਵਸਤੂ ਬਦਲੋ"
 
 #: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1603
-#: crates/desk-ui/src/window/objects.rs:302
-#: crates/desk-ui/src/window/objects.rs:335
+#: crates/desk-ui/src/window/objects.rs:287
+#: crates/desk-ui/src/window/objects.rs:320
 msgid "Cannot open {name}"
 msgstr "{name} ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ"
 
@@ -8343,7 +8347,7 @@ msgid "The file is not a movie or sound that Desk can read."
 msgstr "ਫ਼ਾਈਲ ਅਜਿਹੀ ਫ਼ਿਲਮ ਜਾਂ ਧੁਨੀ ਨਹੀਂ ਜੋ Desk ਪੜ੍ਹ ਸਕੇ।"
 
 #: crates/desk-ui/src/replace_file.rs:94
-#: crates/desk-ui/src/window/objects.rs:308
+#: crates/desk-ui/src/window/objects.rs:293
 msgid "The file is not a 3D object that Desk can read."
 msgstr "ਫ਼ਾਈਲ ਅਜਿਹੀ 3D ਵਸਤੂ ਨਹੀਂ ਜੋ Desk ਪੜ੍ਹ ਸਕੇ।"
 
@@ -8421,473 +8425,477 @@ msgstr "ਹਾਸ਼ੀਆ ਛੱਡਣਾ"
 msgid "Margins"
 msgstr "ਹਾਸ਼ੀਏ"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:49
 msgid "Geometry"
 msgstr "ਜਿਓਮੈਟਰੀ"
 
-#: crates/desk-ui/src/shape_library.rs:51 crates/desk-ui/src/tab_stops.rs:54
-msgid "Arrows"
-msgstr "ਤੀਰ"
-
-#: crates/desk-ui/src/shape_library.rs:52
+#: crates/desk-ui/src/shape_library.rs:50
 msgid "Symbols"
 msgstr "ਚਿੰਨ੍ਹ"
 
-#: crates/desk-ui/src/shape_library.rs:55
+#: crates/desk-ui/src/shape_library.rs:53
 msgid "My Shapes"
 msgstr "ਮੇਰੇ ਆਕਾਰ"
 
-#: crates/desk-ui/src/shape_library.rs:199
-#: crates/desk-ui/src/window/objects.rs:545
-msgid "_Rectangle"
-msgstr "ਆਇਤ (_R)"
-
-#: crates/desk-ui/src/shape_library.rs:200
-msgid "square box"
-msgstr "ਵਰਗ ਡੱਬਾ"
-
-#: crates/desk-ui/src/shape_library.rs:205
-#: crates/desk-ui/src/window/objects.rs:546
-msgid "Rounded Re_ctangle"
-msgstr "ਗੋਲ ਕੋਨਿਆਂ ਵਾਲਾ ਆਇਤ (_C)"
+#: crates/desk-ui/src/shape_library.rs:203
+msgid "words write"
+msgstr "ਸ਼ਬਦ ਲਿਖਣਾ"
 
 #: crates/desk-ui/src/shape_library.rs:206
-msgid "square box button"
-msgstr "ਵਰਗ ਡੱਬਾ ਬਟਨ"
-
-#: crates/desk-ui/src/shape_library.rs:211
-#: crates/desk-ui/src/window/objects.rs:547
-msgid "_Oval"
-msgstr "ਅੰਡਾਕਾਰ (_O)"
-
-#: crates/desk-ui/src/shape_library.rs:212
-msgid "circle ellipse round"
-msgstr "ਚੱਕਰ ਦੀਰਘ-ਵਿਰਤ ਗੋਲ"
-
-#: crates/desk-ui/src/shape_library.rs:217
-#: crates/desk-ui/src/window/objects.rs:548
-msgid "Tr_iangle"
-msgstr "ਤਿਕੋਣ (_I)"
-
-#: crates/desk-ui/src/shape_library.rs:218
-msgid "pyramid"
-msgstr "ਪਿਰਾਮਿਡ"
-
-#: crates/desk-ui/src/shape_library.rs:223
-#: crates/desk-ui/src/window/objects.rs:549
-msgid "Ri_ght Triangle"
-msgstr "ਸਮਕੋਣ ਤਿਕੋਣ (_G)"
-
-#: crates/desk-ui/src/shape_library.rs:224
-msgid "triangle"
-msgstr "ਤਿਕੋਣ"
-
-#: crates/desk-ui/src/shape_library.rs:229
-#: crates/desk-ui/src/window/objects.rs:550
-msgid "_Diamond"
-msgstr "ਹੀਰਾ (_D)"
-
-#: crates/desk-ui/src/shape_library.rs:230
-msgid "rhombus lozenge"
-msgstr "ਸਮਚਤੁਰਭੁਜ ਰੌਂਬਸ"
-
-#: crates/desk-ui/src/shape_library.rs:233
-#: crates/desk-ui/src/window/objects.rs:551
-msgid "_Arrow"
-msgstr "ਤੀਰ (_A)"
-
-#: crates/desk-ui/src/shape_library.rs:233
-msgid "right"
-msgstr "ਸੱਜੇ"
-
-#: crates/desk-ui/src/shape_library.rs:236
-#: crates/desk-ui/src/window/objects.rs:552
-msgid "Dou_ble Arrow"
-msgstr "ਦੂਹਰਾ ਤੀਰ (_B)"
-
-#: crates/desk-ui/src/shape_library.rs:237
-msgid "left right"
-msgstr "ਖੱਬੇ ਸੱਜੇ"
-
-#: crates/desk-ui/src/shape_library.rs:240
-#: crates/desk-ui/src/window/objects.rs:553
-msgid "_Star"
-msgstr "ਤਾਰਾ (_S)"
-
-#: crates/desk-ui/src/shape_library.rs:240
-msgid "favorite"
-msgstr "ਮਨਪਸੰਦ"
-
-#: crates/desk-ui/src/shape_library.rs:241
-#: crates/desk-ui/src/window/objects.rs:554
-msgid "_Polygon"
-msgstr "ਬਹੁਭੁਜ (_P)"
-
-#: crates/desk-ui/src/shape_library.rs:241
-msgid "pentagon"
-msgstr "ਪੰਜਭੁਜ"
-
-#: crates/desk-ui/src/shape_library.rs:244
-#: crates/desk-ui/src/window/objects.rs:555
-msgid "_Quote Bubble"
-msgstr "ਹਵਾਲਾ ਬੁਲਬੁਲਾ (_Q)"
-
-#: crates/desk-ui/src/shape_library.rs:245
-msgid "speech talk comic balloon"
-msgstr "ਬੋਲ ਗੱਲ ਕਾਮਿਕ ਗੁਬਾਰਾ"
-
-#: crates/desk-ui/src/shape_library.rs:250
-#: crates/desk-ui/src/window/objects.rs:556
-msgid "Call_out"
-msgstr "ਕਾਲਆਊਟ (_O)"
-
-#: crates/desk-ui/src/shape_library.rs:251
-msgid "speech talk balloon"
-msgstr "ਬੋਲ ਗੱਲ ਗੁਬਾਰਾ"
-
-#: crates/desk-ui/src/shape_library.rs:254
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "ਲਾਈਨ (_L)"
 
-#: crates/desk-ui/src/shape_library.rs:254
+#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:210
 msgid "stroke rule"
 msgstr "ਸਟ੍ਰੋਕ ਲਕੀਰ"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/window/header.rs:792
+msgid "Line with _Arrowhead"
+msgstr "ਤੀਰ ਵਾਲੀ ਲਾਈਨ (_A)"
+
+#: crates/desk-ui/src/shape_library.rs:216
+msgid "join connector link"
+msgstr "ਜੋੜਨਾ ਕਨੈਕਟਰ ਕੜੀ"
+
+#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/window/objects.rs:572
+msgid "_Rectangle"
+msgstr "ਆਇਤ (_R)"
+
+#: crates/desk-ui/src/shape_library.rs:222
+msgid "square box"
+msgstr "ਵਰਗ ਡੱਬਾ"
+
+#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/window/objects.rs:573
+msgid "Rounded Re_ctangle"
+msgstr "ਗੋਲ ਕੋਨਿਆਂ ਵਾਲਾ ਆਇਤ (_C)"
+
+#: crates/desk-ui/src/shape_library.rs:228
+msgid "square box button"
+msgstr "ਵਰਗ ਡੱਬਾ ਬਟਨ"
+
+#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/window/objects.rs:574
+msgid "_Oval"
+msgstr "ਅੰਡਾਕਾਰ (_O)"
+
+#: crates/desk-ui/src/shape_library.rs:234
+msgid "circle ellipse round"
+msgstr "ਚੱਕਰ ਦੀਰਘ-ਵਿਰਤ ਗੋਲ"
+
+#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/window/objects.rs:575
+msgid "Tr_iangle"
+msgstr "ਤਿਕੋਣ (_I)"
+
+#: crates/desk-ui/src/shape_library.rs:240
+msgid "pyramid"
+msgstr "ਪਿਰਾਮਿਡ"
+
+#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/window/objects.rs:576
+msgid "Ri_ght Triangle"
+msgstr "ਸਮਕੋਣ ਤਿਕੋਣ (_G)"
+
+#: crates/desk-ui/src/shape_library.rs:246
+msgid "triangle"
+msgstr "ਤਿਕੋਣ"
+
+#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/window/objects.rs:578
+msgid "_Arrow"
+msgstr "ਤੀਰ (_A)"
+
+#: crates/desk-ui/src/shape_library.rs:249
+msgid "right"
+msgstr "ਸੱਜੇ"
+
+#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/window/objects.rs:579
+msgid "Dou_ble Arrow"
+msgstr "ਦੂਹਰਾ ਤੀਰ (_B)"
+
+#: crates/desk-ui/src/shape_library.rs:253
+msgid "left right"
+msgstr "ਖੱਬੇ ਸੱਜੇ"
+
+#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/window/objects.rs:577
+msgid "_Diamond"
+msgstr "ਹੀਰਾ (_D)"
+
+#: crates/desk-ui/src/shape_library.rs:259
+msgid "rhombus lozenge"
+msgstr "ਸਮਚਤੁਰਭੁਜ ਰੌਂਬਸ"
+
+#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/window/objects.rs:582
+msgid "_Quote Bubble"
+msgstr "ਹਵਾਲਾ ਬੁਲਬੁਲਾ (_Q)"
+
+#: crates/desk-ui/src/shape_library.rs:265
+msgid "speech talk comic balloon"
+msgstr "ਬੋਲ ਗੱਲ ਕਾਮਿਕ ਗੁਬਾਰਾ"
+
+#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/window/objects.rs:583
+msgid "Call_out"
+msgstr "ਕਾਲਆਊਟ (_O)"
+
+#: crates/desk-ui/src/shape_library.rs:271
+msgid "speech talk balloon"
+msgstr "ਬੋਲ ਗੱਲ ਗੁਬਾਰਾ"
+
+#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/window/objects.rs:581
+msgid "_Polygon"
+msgstr "ਬਹੁਭੁਜ (_P)"
+
+#: crates/desk-ui/src/shape_library.rs:274
+msgid "pentagon"
+msgstr "ਪੰਜਭੁਜ"
+
+#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/window/objects.rs:580
+msgid "_Star"
+msgstr "ਤਾਰਾ (_S)"
+
+#: crates/desk-ui/src/shape_library.rs:275
+msgid "favorite"
+msgstr "ਮਨਪਸੰਦ"
+
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "Hexagon"
 msgstr "ਛੇਭੁਜ"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "polygon six"
 msgstr "ਬਹੁਭੁਜ ਛੇ"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "Octagon"
 msgstr "ਅੱਠਭੁਜ"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "polygon eight stop"
 msgstr "ਬਹੁਭੁਜ ਅੱਠ ਰੁਕੋ"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:285
 msgid "Four-Pointed Star"
 msgstr "ਚਾਰ ਨੋਕਾਂ ਵਾਲਾ ਤਾਰਾ"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:286
 msgid "sparkle twinkle"
 msgstr "ਚਮਕ ਟਿਮਟਿਮਾਹਟ"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "Six-Pointed Star"
 msgstr "ਛੇ ਨੋਕਾਂ ਵਾਲਾ ਤਾਰਾ"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "hexagram"
 msgstr "ਛੇ-ਨੋਕੀ ਤਾਰਾ ਹੈਕਸਾਗ੍ਰਾਮ"
 
-#: crates/desk-ui/src/shape_library.rs:279
+#: crates/desk-ui/src/shape_library.rs:300
 msgid "Burst"
 msgstr "ਧਮਾਕਾ"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:301
 msgid "starburst seal badge explosion"
 msgstr "ਤਾਰਾ-ਧਮਾਕਾ ਮੋਹਰ ਬਿੱਲਾ ਵਿਸਫੋਟ"
 
-#: crates/desk-ui/src/shape_library.rs:289
+#: crates/desk-ui/src/shape_library.rs:310
 msgid "Trapezoid"
 msgstr "ਸਮਲੰਬ"
 
-#: crates/desk-ui/src/shape_library.rs:290
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "quadrilateral"
 msgstr "ਚਤੁਰਭੁਜ"
 
-#: crates/desk-ui/src/shape_library.rs:296
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "Parallelogram"
 msgstr "ਸਮਾਂਤਰ ਚਤੁਰਭੁਜ"
 
-#: crates/desk-ui/src/shape_library.rs:297
+#: crates/desk-ui/src/shape_library.rs:318
 msgid "quadrilateral slanted"
 msgstr "ਚਤੁਰਭੁਜ ਤਿਰਛਾ"
 
-#: crates/desk-ui/src/shape_library.rs:303
+#: crates/desk-ui/src/shape_library.rs:324
 msgid "Cross"
 msgstr "ਕਰਾਸ"
 
-#: crates/desk-ui/src/shape_library.rs:304
+#: crates/desk-ui/src/shape_library.rs:325
 msgid "plus add"
 msgstr "ਜਮ੍ਹਾਂ ਜੋੜੋ"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:332
 msgid "Semicircle"
 msgstr "ਅਰਧ-ਚੱਕਰ"
 
-#: crates/desk-ui/src/shape_library.rs:312
+#: crates/desk-ui/src/shape_library.rs:333
 msgid "half circle arch dome"
 msgstr "ਅੱਧਾ ਚੱਕਰ ਮਹਿਰਾਬ ਗੁੰਬਦ"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:339
 msgid "Quarter Circle"
 msgstr "ਚੌਥਾਈ ਚੱਕਰ"
 
-#: crates/desk-ui/src/shape_library.rs:319
+#: crates/desk-ui/src/shape_library.rs:340
 msgid "pie wedge sector"
 msgstr "ਪਾਈ ਫਾੜੀ ਖੰਡ"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:346
 msgid "Ring"
 msgstr "ਛੱਲਾ"
 
-#: crates/desk-ui/src/shape_library.rs:326
+#: crates/desk-ui/src/shape_library.rs:347
 msgid "donut circle hole"
 msgstr "ਡੋਨਟ ਚੱਕਰ ਮੋਰੀ"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:360
 msgid "border square hole"
 msgstr "ਬਾਰਡਰ ਵਰਗ ਮੋਰੀ"
 
-#: crates/desk-ui/src/shape_library.rs:345
+#: crates/desk-ui/src/shape_library.rs:366
 msgid "Chevron"
 msgstr "ਸ਼ੈਵਰਾਨ"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "arrow next step"
 msgstr "ਤੀਰ ਅਗਲਾ ਕਦਮ"
 
-#: crates/desk-ui/src/shape_library.rs:353
+#: crates/desk-ui/src/shape_library.rs:374
 msgid "Up Arrow"
 msgstr "ਉੱਪਰ ਤੀਰ"
 
-#: crates/desk-ui/src/shape_library.rs:354
+#: crates/desk-ui/src/shape_library.rs:375
 msgid "north top"
 msgstr "ਉੱਤਰ ਸਿਖਰ"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Down Arrow"
 msgstr "ਹੇਠਾਂ ਤੀਰ"
 
-#: crates/desk-ui/src/shape_library.rs:361
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "south bottom"
 msgstr "ਦੱਖਣ ਹੇਠਲਾ"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Left Arrow"
 msgstr "ਖੱਬਾ ਤੀਰ"
 
-#: crates/desk-ui/src/shape_library.rs:368
+#: crates/desk-ui/src/shape_library.rs:389
 msgid "west back previous"
 msgstr "ਪੱਛਮ ਪਿੱਛੇ ਪਿਛਲਾ"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:395
 msgid "Four-Way Arrow"
 msgstr "ਚਾਰ-ਪਾਸੀ ਤੀਰ"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "move cross directions"
 msgstr "ਹਿਲਾਓ ਕਰਾਸ ਦਿਸ਼ਾਵਾਂ"
 
-#: crates/desk-ui/src/shape_library.rs:384
+#: crates/desk-ui/src/shape_library.rs:405
 msgid "right forward"
 msgstr "ਸੱਜੇ ਅੱਗੇ"
 
-#: crates/desk-ui/src/shape_library.rs:390
+#: crates/desk-ui/src/shape_library.rs:411
 msgid "Pointed Box"
 msgstr "ਨੋਕਦਾਰ ਡੱਬਾ"
 
-#: crates/desk-ui/src/shape_library.rs:391
+#: crates/desk-ui/src/shape_library.rs:412
 msgid "pentagon arrow label step"
 msgstr "ਪੰਜਭੁਜ ਤੀਰ ਲੇਬਲ ਕਦਮ"
 
-#: crates/desk-ui/src/shape_library.rs:397
+#: crates/desk-ui/src/shape_library.rs:418
 msgid "U-Turn Arrow"
 msgstr "ਯੂ-ਮੋੜ ਤੀਰ"
 
-#: crates/desk-ui/src/shape_library.rs:398
+#: crates/desk-ui/src/shape_library.rs:419
 msgid "back return curved"
 msgstr "ਪਿੱਛੇ ਵਾਪਸ ਮੁੜਿਆ"
 
-#: crates/desk-ui/src/shape_library.rs:407
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Heart"
 msgstr "ਦਿਲ"
 
-#: crates/desk-ui/src/shape_library.rs:408
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "love like valentine"
 msgstr "ਪਿਆਰ ਪਸੰਦ ਵੈਲੇਨਟਾਈਨ"
 
-#: crates/desk-ui/src/shape_library.rs:416
+#: crates/desk-ui/src/shape_library.rs:437
 msgid "tick yes done right correct"
 msgstr "ਸਹੀ ਹਾਂ ਹੋ-ਗਿਆ ਠੀਕ ਦਰੁਸਤ"
 
-#: crates/desk-ui/src/shape_library.rs:422
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "X Mark"
 msgstr "X ਨਿਸ਼ਾਨ"
 
-#: crates/desk-ui/src/shape_library.rs:423
+#: crates/desk-ui/src/shape_library.rs:444
 msgid "cross no wrong close cancel"
 msgstr "ਕਰਾਸ ਨਹੀਂ ਗ਼ਲਤ ਬੰਦ ਰੱਦ"
 
-#: crates/desk-ui/src/shape_library.rs:430
+#: crates/desk-ui/src/shape_library.rs:451
 msgid "Lightning Bolt"
 msgstr "ਬਿਜਲੀ"
 
-#: crates/desk-ui/src/shape_library.rs:431
+#: crates/desk-ui/src/shape_library.rs:452
 msgid "flash thunder power energy"
 msgstr "ਚਮਕ ਗਰਜ ਸ਼ਕਤੀ ਊਰਜਾ"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:458
 msgid "Warning"
 msgstr "ਚੇਤਾਵਨੀ"
 
-#: crates/desk-ui/src/shape_library.rs:438
+#: crates/desk-ui/src/shape_library.rs:459
 msgid "caution alert exclamation triangle"
 msgstr "ਸਾਵਧਾਨ ਸੁਚੇਤ ਵਿਸਮਿਕ ਤਿਕੋਣ"
 
-#: crates/desk-ui/src/shape_library.rs:445
+#: crates/desk-ui/src/shape_library.rs:466
 msgid "Music Notes"
 msgstr "ਸੰਗੀਤ ਸੁਰਾਂ"
 
-#: crates/desk-ui/src/shape_library.rs:446
+#: crates/desk-ui/src/shape_library.rs:467
 msgid "song sound melody"
 msgstr "ਗੀਤ ਧੁਨੀ ਧੁਨ"
 
-#: crates/desk-ui/src/shape_library.rs:455
+#: crates/desk-ui/src/shape_library.rs:476
 msgid "Speech Bubble"
 msgstr "ਬੋਲ ਬੁਲਬੁਲਾ"
 
-#: crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/shape_library.rs:477
 msgid "talk chat comment balloon"
 msgstr "ਗੱਲ ਚੈਟ ਟਿੱਪਣੀ ਗੁਬਾਰਾ"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "Sun"
 msgstr "ਸੂਰਜ"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "sunny weather day light"
 msgstr "ਧੁੱਪ ਮੌਸਮ ਦਿਨ ਰੋਸ਼ਨੀ"
 
-#: crates/desk-ui/src/shape_library.rs:465
+#: crates/desk-ui/src/shape_library.rs:486
 msgid "Moon"
 msgstr "ਚੰਨ"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:487
 msgid "crescent night"
 msgstr "ਅੱਧਾ-ਚੰਨ ਰਾਤ"
 
-#: crates/desk-ui/src/shape_library.rs:473
+#: crates/desk-ui/src/shape_library.rs:494
 msgid "Cloud"
 msgstr "ਬੱਦਲ"
 
-#: crates/desk-ui/src/shape_library.rs:474
+#: crates/desk-ui/src/shape_library.rs:495
 msgid "weather sky"
 msgstr "ਮੌਸਮ ਅਸਮਾਨ"
 
-#: crates/desk-ui/src/shape_library.rs:481
+#: crates/desk-ui/src/shape_library.rs:502
 msgid "Drop"
 msgstr "ਬੂੰਦ"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:503
 msgid "water rain teardrop liquid"
 msgstr "ਪਾਣੀ ਮੀਂਹ ਅੱਥਰੂ ਤਰਲ"
 
-#: crates/desk-ui/src/shape_library.rs:489
+#: crates/desk-ui/src/shape_library.rs:510
 msgid "Leaf"
 msgstr "ਪੱਤਾ"
 
-#: crates/desk-ui/src/shape_library.rs:490
+#: crates/desk-ui/src/shape_library.rs:511
 msgid "plant green"
 msgstr "ਪੌਦਾ ਹਰਾ"
 
-#: crates/desk-ui/src/shape_library.rs:496
+#: crates/desk-ui/src/shape_library.rs:517
 msgid "Tree"
 msgstr "ਰੁੱਖ"
 
-#: crates/desk-ui/src/shape_library.rs:497
+#: crates/desk-ui/src/shape_library.rs:518
 msgid "pine fir forest christmas"
 msgstr "ਚੀਲ੍ਹ ਦੇਵਦਾਰ ਜੰਗਲ ਕ੍ਰਿਸਮਸ"
 
-#: crates/desk-ui/src/shape_library.rs:504
+#: crates/desk-ui/src/shape_library.rs:525
 msgid "Flower"
 msgstr "ਫੁੱਲ"
 
-#: crates/desk-ui/src/shape_library.rs:505
+#: crates/desk-ui/src/shape_library.rs:526
 msgid "blossom petals plant"
 msgstr "ਖਿੜਨਾ ਪੱਤੀਆਂ ਪੌਦਾ"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:532
 msgid "Mountains"
 msgstr "ਪਹਾੜ"
 
-#: crates/desk-ui/src/shape_library.rs:512
+#: crates/desk-ui/src/shape_library.rs:533
 msgid "hills peak landscape"
 msgstr "ਪਹਾੜੀਆਂ ਚੋਟੀ ਨਜ਼ਾਰਾ"
 
-#: crates/desk-ui/src/shape_library.rs:519
+#: crates/desk-ui/src/shape_library.rs:540
 msgid "House"
 msgstr "ਘਰ"
 
-#: crates/desk-ui/src/shape_library.rs:520
+#: crates/desk-ui/src/shape_library.rs:541
 msgid "home building"
 msgstr "ਘਰ ਇਮਾਰਤ"
 
-#: crates/desk-ui/src/shape_library.rs:527
+#: crates/desk-ui/src/shape_library.rs:548
 msgid "page paper file sheet"
 msgstr "ਸਫ਼ਾ ਕਾਗ਼ਜ਼ ਫ਼ਾਈਲ ਸ਼ੀਟ"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:554
 msgid "Folder"
 msgstr "ਫ਼ੋਲਡਰ"
 
-#: crates/desk-ui/src/shape_library.rs:534
+#: crates/desk-ui/src/shape_library.rs:555
 msgid "directory files"
 msgstr "ਡਾਇਰੈਕਟਰੀ ਫ਼ਾਈਲਾਂ"
 
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "label price"
 msgstr "ਲੇਬਲ ਕੀਮਤ"
 
-#: crates/desk-ui/src/shape_library.rs:546
+#: crates/desk-ui/src/shape_library.rs:567
 msgid "Light Bulb"
 msgstr "ਬੱਲਬ"
 
-#: crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/shape_library.rs:568
 msgid "idea lamp"
 msgstr "ਵਿਚਾਰ ਲੈਂਪ"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:575
 msgid "Shield"
 msgstr "ਢਾਲ"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:576
 msgid "security protection badge"
 msgstr "ਸੁਰੱਖਿਆ ਬਚਾਅ ਬਿੱਲਾ"
 
-#: crates/desk-ui/src/shape_library.rs:562
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "ribbon save"
 msgstr "ਰਿਬਨ ਸੰਭਾਲੋ"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "Gear"
 msgstr "ਗੀਅਰ"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "settings cog wheel"
 msgstr "ਸੈਟਿੰਗਾਂ ਦੰਦਾ ਪਹੀਆ"
 
-#: crates/desk-ui/src/shape_library.rs:569
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Padlock"
 msgstr "ਤਾਲਾ"
 
-#: crates/desk-ui/src/shape_library.rs:570
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "lock security closed"
 msgstr "ਲਾਕ ਸੁਰੱਖਿਆ ਬੰਦ"
-
-#: crates/desk-ui/src/shape_library.rs:1051
-#: crates/desk-ui/src/shape_library.rs:1310
-#: crates/desk-ui/src/window/objects.rs:367
-msgid "My Shape"
-msgstr "ਮੇਰਾ ਆਕਾਰ"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8925,24 +8933,37 @@ msgstr "ਪੂਛ ਦੀ ਥਾਂ"
 msgid "Tail Length"
 msgstr "ਪੂਛ ਦੀ ਲੰਬਾਈ"
 
-#: crates/desk-ui/src/shape_popover.rs:49
-#: crates/desk-ui/src/shape_popover.rs:51
+#: crates/desk-ui/src/shape_popover.rs:100
+#: crates/desk-ui/src/shape_popover.rs:102
 msgid "Search Shapes"
 msgstr "ਆਕਾਰ ਖੋਜੋ"
 
-#: crates/desk-ui/src/shape_popover.rs:105
-msgid "Connection L_ine"
-msgstr "ਜੋੜਨ ਵਾਲੀ ਲਾਈਨ (_I)"
+#: crates/desk-ui/src/shape_popover.rs:129
+msgid "Shapes"
+msgstr "ਆਕਾਰ"
 
-#: crates/desk-ui/src/shape_popover.rs:266
-msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
-msgstr "ਤਰਤੀਬ > ਆਕਾਰ > ਮੇਰੇ ਆਕਾਰਾਂ ਵਿੱਚ ਸੰਭਾਲੋ ਨਾਲ ਇੱਥੇ ਆਕਾਰ ਸੰਭਾਲੋ"
-
-#: crates/desk-ui/src/shape_popover.rs:268
+#: crates/desk-ui/src/shape_popover.rs:137
 msgid "No Shapes Found"
 msgstr "ਕੋਈ ਆਕਾਰ ਨਹੀਂ ਲੱਭਿਆ"
 
-#: crates/desk-ui/src/shape_popover.rs:299 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:144
+msgid "Connection L_ine"
+msgstr "ਜੋੜਨ ਵਾਲੀ ਲਾਈਨ (_I)"
+
+#: crates/desk-ui/src/shape_popover.rs:566
+msgid "Suggestions"
+msgstr "ਸੁਝਾਅ"
+
+#: crates/desk-ui/src/shape_popover.rs:573
+msgid "Reset"
+msgstr "ਰੀਸੈੱਟ ਕਰੋ"
+
+#: crates/desk-ui/src/shape_popover.rs:574
+#: crates/desk-ui/src/shape_popover.rs:578
+msgid "Reset Suggestions"
+msgstr "ਸੁਝਾਅ ਰੀਸੈੱਟ ਕਰੋ"
+
+#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "ਨਾਂ ਬਦਲੋ (_R)…"
 
@@ -9140,6 +9161,7 @@ msgid "Cannot Delete the Style"
 msgstr "ਸ਼ੈਲੀ ਮਿਟਾਈ ਨਹੀਂ ਜਾ ਸਕਦੀ"
 
 #: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window/objects.rs:439
 msgid "Delete “{name}”?"
 msgstr "“{name}” ਮਿਟਾਉਣੀ ਹੈ?"
 
@@ -9205,6 +9227,10 @@ msgstr "ਫ਼ਾਰਮੈਟਿੰਗ ਸ਼ੈਲੀ ਤੋਂ ਵੱਖਰੀ
 #: crates/desk-ui/src/tab_stops.rs:51
 msgid "Dots"
 msgstr "ਬਿੰਦੀਆਂ"
+
+#: crates/desk-ui/src/tab_stops.rs:54
+msgid "Arrows"
+msgstr "ਤੀਰ"
 
 #: crates/desk-ui/src/tab_stops.rs:108
 msgid "Tabs"
@@ -10609,10 +10635,6 @@ msgstr "ਅਗਲੀ ਮੌਜੂਦਗੀ ਤੱਕ (_N)"
 msgid "C_hoose…"
 msgstr "ਚੁਣੋ (_H)…"
 
-#: crates/desk-ui/src/window/header.rs:792
-msgid "Line with _Arrowhead"
-msgstr "ਤੀਰ ਵਾਲੀ ਲਾਈਨ (_A)"
-
 #: crates/desk-ui/src/window/header.rs:793
 msgid "Line with T_wo Arrowheads"
 msgstr "ਦੋ ਤੀਰਾਂ ਵਾਲੀ ਲਾਈਨ (_W)"
@@ -10629,72 +10651,72 @@ msgstr "ਤੁਹਾਡਾ ਆਪਣਾ ਕੋਈ ਕਾਰਡ ਨਹੀਂ"
 msgid "Contacts has no card with your name."
 msgstr "ਸੰਪਰਕਾਂ ਵਿੱਚ ਤੁਹਾਡੇ ਨਾਂ ਵਾਲਾ ਕੋਈ ਕਾਰਡ ਨਹੀਂ।"
 
-#: crates/desk-ui/src/window/objects.rs:286
+#: crates/desk-ui/src/window/objects.rs:271
 msgid "Choose a 3D Object"
 msgstr "3D ਵਸਤੂ ਚੁਣੋ"
 
-#: crates/desk-ui/src/window/objects.rs:320
+#: crates/desk-ui/src/window/objects.rs:305
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "ਚਿੱਤਰ, ਫ਼ਿਲਮ, ਧੁਨੀ ਜਾਂ 3D ਵਸਤੂ ਚੁਣੋ"
 
-#: crates/desk-ui/src/window/objects.rs:341
+#: crates/desk-ui/src/window/objects.rs:326
 msgid "The file is not an image, movie, sound or 3D object that Desk can read."
 msgstr "ਫ਼ਾਈਲ ਅਜਿਹਾ ਚਿੱਤਰ, ਫ਼ਿਲਮ, ਧੁਨੀ ਜਾਂ 3D ਵਸਤੂ ਨਹੀਂ ਜੋ Desk ਪੜ੍ਹ ਸਕੇ।"
 
-#: crates/desk-ui/src/window/objects.rs:359
-#: crates/desk-ui/src/window/objects.rs:388
+#: crates/desk-ui/src/window/objects.rs:370
+#: crates/desk-ui/src/window/objects.rs:399
 msgid "Cannot Save the Shape"
 msgstr "ਆਕਾਰ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ"
 
-#: crates/desk-ui/src/window/objects.rs:360
+#: crates/desk-ui/src/window/objects.rs:371
 msgid "Select one shape to save it to My Shapes. Lines are not saved."
 msgstr "ਮੇਰੇ ਆਕਾਰਾਂ ਵਿੱਚ ਸੰਭਾਲਣ ਲਈ ਇੱਕ ਆਕਾਰ ਚੁਣੋ। ਲਾਈਨਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾਂਦੀਆਂ।"
 
-#: crates/desk-ui/src/window/objects.rs:366
-msgid "Save to My Shapes"
-msgstr "ਮੇਰੇ ਆਕਾਰਾਂ ਵਿੱਚ ਸੰਭਾਲੋ"
-
-#: crates/desk-ui/src/window/objects.rs:378
+#: crates/desk-ui/src/window/objects.rs:389
 msgid "This shape cannot be saved to My Shapes."
 msgstr "ਇਹ ਆਕਾਰ ਮੇਰੇ ਆਕਾਰਾਂ ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।"
 
-#: crates/desk-ui/src/window/objects.rs:381
+#: crates/desk-ui/src/window/objects.rs:392
 msgid "My Shapes is full. Delete a shape of it to save another."
 msgstr "ਮੇਰੇ ਆਕਾਰ ਭਰ ਗਏ ਹਨ। ਹੋਰ ਸੰਭਾਲਣ ਲਈ ਇਸ ਦਾ ਕੋਈ ਆਕਾਰ ਮਿਟਾਓ।"
 
-#: crates/desk-ui/src/window/objects.rs:385
+#: crates/desk-ui/src/window/objects.rs:396
 msgid "The file of My Shapes cannot be read or written."
 msgstr "ਮੇਰੇ ਆਕਾਰਾਂ ਦੀ ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਜਾਂ ਲਿਖੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।"
 
-#: crates/desk-ui/src/window/objects.rs:408
+#: crates/desk-ui/src/window/objects.rs:441
+msgid "The shape is deleted from My Shapes. This cannot be undone."
+msgstr "ਆਕਾਰ “ਮੇਰੇ ਆਕਾਰ” ਵਿੱਚੋਂ ਹਟਾਇਆ ਜਾਵੇਗਾ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
+
+#: crates/desk-ui/src/window/objects.rs:468
 msgid "Rename Shape"
 msgstr "ਆਕਾਰ ਦਾ ਨਾਂ ਬਦਲੋ"
 
-#: crates/desk-ui/src/window/objects.rs:586
+#: crates/desk-ui/src/window/objects.rs:613
 msgid "_Left"
 msgstr "ਖੱਬੇ (_L)"
 
-#: crates/desk-ui/src/window/objects.rs:587
+#: crates/desk-ui/src/window/objects.rs:614
 msgid "_Center"
 msgstr "ਵਿਚਕਾਰ (_C)"
 
-#: crates/desk-ui/src/window/objects.rs:588
+#: crates/desk-ui/src/window/objects.rs:615
 msgid "_Right"
 msgstr "ਸੱਜੇ (_R)"
 
-#: crates/desk-ui/src/window/objects.rs:589
+#: crates/desk-ui/src/window/objects.rs:616
 msgid "_Top"
 msgstr "ਉੱਪਰ (_T)"
 
-#: crates/desk-ui/src/window/objects.rs:590
+#: crates/desk-ui/src/window/objects.rs:617
 msgid "_Middle"
 msgstr "ਮੱਧ (_M)"
 
-#: crates/desk-ui/src/window/objects.rs:591
+#: crates/desk-ui/src/window/objects.rs:618
 msgid "_Bottom"
 msgstr "ਹੇਠਾਂ (_B)"
 
-#: crates/desk-ui/src/window/objects.rs:601
+#: crates/desk-ui/src/window/objects.rs:628
 msgid "_Distribute Objects"
 msgstr "ਵਸਤੂਆਂ ਵੰਡੋ (_D)"
 
@@ -10932,6 +10954,19 @@ msgid ""
 msgstr ""
 "Desk Writer OpenDocument ਟੈਕਸਟ (.odt), Pages ਦਸਤਾਵੇਜ਼ (.pages) ਅਤੇ Word ਦਸਤਾਵੇਜ਼ "
 "(.docx) ਖੋਲ੍ਹਦਾ ਹੈ।"
+
+#, fuzzy
+#~ msgid "stroke right"
+#~ msgstr "ਸਟ੍ਰੋਕ ਲਕੀਰ"
+
+#~ msgid "My Shape"
+#~ msgstr "ਮੇਰਾ ਆਕਾਰ"
+
+#~ msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
+#~ msgstr "ਤਰਤੀਬ > ਆਕਾਰ > ਮੇਰੇ ਆਕਾਰਾਂ ਵਿੱਚ ਸੰਭਾਲੋ ਨਾਲ ਇੱਥੇ ਆਕਾਰ ਸੰਭਾਲੋ"
+
+#~ msgid "Save to My Shapes"
+#~ msgstr "ਮੇਰੇ ਆਕਾਰਾਂ ਵਿੱਚ ਸੰਭਾਲੋ"
 
 #~ msgid "changed"
 #~ msgstr "ਬਦਲੀ"

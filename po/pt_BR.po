@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:49+0000\n"
+"POT-Creation-Date: 2026-12-23 04:15+0000\n"
 "PO-Revision-Date: 2026-11-02 00:54+0000\n"
 "Last-Translator: Desk contributors\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -36,7 +36,7 @@ msgstr "Comece uma nova apresentação ou abra uma apresentação OpenDocument."
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:49 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Básico"
@@ -187,7 +187,7 @@ msgstr "Renomear planilha"
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
 #: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:247
 #: crates/desk-ui/src/window/format_actions.rs:424
-#: crates/desk-ui/src/window/objects.rs:447
+#: crates/desk-ui/src/window/objects.rs:473
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
 msgstr "Nome"
@@ -213,14 +213,15 @@ msgstr "Nome"
 #: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:5166
 #: crates/desk-ui/src/window/format_actions.rs:430
 #: crates/desk-ui/src/window/format_actions.rs:567
-#: crates/desk-ui/src/window/objects.rs:449
+#: crates/desk-ui/src/window/objects.rs:444
+#: crates/desk-ui/src/window/objects.rs:475
 msgid "_Cancel"
 msgstr "_Cancelar"
 
 #: crates/desk-tables/src/area.rs:521 crates/desk-ui/src/styles_drawer.rs:685
 #: crates/desk-ui/src/window.rs:3115
 #: crates/desk-ui/src/window/format_actions.rs:431
-#: crates/desk-ui/src/window/objects.rs:410
+#: crates/desk-ui/src/window/objects.rs:476
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "_Renomear"
@@ -335,7 +336,7 @@ msgstr "Mostra só as linhas que atendem a regras."
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:63
+#: crates/desk-ui/src/shape_popover.rs:118
 msgid "Categories"
 msgstr "Categorias"
 
@@ -359,7 +360,7 @@ msgstr "Gráficos"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Documento"
@@ -467,9 +468,9 @@ msgstr "_Mover para a direita"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
-#: crates/desk-ui/src/window.rs:3916
+#: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
 msgstr "E_xcluir"
 
@@ -1019,6 +1020,7 @@ msgstr "Documento inteiro"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
+#: crates/desk-ui/src/shape_popover.rs:716
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "_Inserir"
@@ -1044,7 +1046,7 @@ msgid "Gray Ball"
 msgstr "Bola cinza"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:415
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "Check Mark"
 msgstr "Visto"
 
@@ -1955,7 +1957,6 @@ msgid "Save"
 msgstr "Salvar"
 
 #: crates/desk-ui/src/commands.rs:497 crates/desk-ui/src/window.rs:4163
-#: crates/desk-ui/src/window/objects.rs:368
 msgid "_Save"
 msgstr "_Salvar"
 
@@ -2730,7 +2731,7 @@ msgstr "Me_nor"
 msgid "_Table"
 msgstr "_Tabela"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
 msgid "Te_xt Box"
 msgstr "Cai_xa de texto"
 
@@ -2746,7 +2747,7 @@ msgstr "Gra_var Áudio…"
 msgid "Image _Gallery"
 msgstr "_Galeria de imagens"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:104
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
 msgid "Dra_wing"
 msgstr "_Desenho"
 
@@ -2860,7 +2861,7 @@ msgstr "Adicionar caixa d_e texto ligada"
 msgid "Draw with Pen"
 msgstr "Desenhar com a caneta"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:103
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
 msgid "Pe_n"
 msgstr "_Caneta"
 
@@ -2868,7 +2869,7 @@ msgstr "_Caneta"
 msgid "S_traight Connection Line"
 msgstr "L_inha de Conexão Reta"
 
-#: crates/desk-ui/src/commands.rs:1288
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
 msgid "C_urved Connection Line"
 msgstr "Lin_ha de Conexão Curva"
 
@@ -3615,7 +3616,7 @@ msgstr "Número"
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
-#: crates/desk-ui/src/editing/objects.rs:2202 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/editing/objects.rs:2205 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/formatting.rs:464
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
@@ -3855,7 +3856,7 @@ msgstr "Nota"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:561
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Bookmark"
 msgstr "Marcador"
 
@@ -4195,8 +4196,11 @@ msgid "Open at _Once"
 msgstr "Abrir na _hora"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_pane.rs:177
-#: crates/desk-ui/src/undo_names.rs:161 crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
+#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/window/objects.rs:378
 msgid "Shape"
 msgstr "Forma"
 
@@ -4794,7 +4798,7 @@ msgid "Music"
 msgstr "Música"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:51
 msgid "Nature"
 msgstr "Natureza"
 
@@ -5479,7 +5483,7 @@ msgid "4 Columns"
 msgstr "4 colunas"
 
 #: crates/desk-ui/src/format_pane.rs:447
-#: crates/desk-ui/src/window/objects.rs:649
+#: crates/desk-ui/src/window/objects.rs:676
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "Dupl_icar"
@@ -5973,7 +5977,7 @@ msgid "3D Object"
 msgstr "Objeto 3D"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:54 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "Objetos"
@@ -6542,43 +6546,43 @@ msgstr ""
 "A fonte {requested} não está instalada, então é usada a {used}; as linhas "
 "podem quebrar em outros pontos."
 
-#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1011 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Sem título"
 
-#: crates/desk-ui/src/lib.rs:1012
+#: crates/desk-ui/src/lib.rs:1014
 msgid "Recover Unsaved Changes?"
 msgstr "Recuperar alterações não salvas?"
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} fechou inesperadamente. As alterações deste documento foram mantidas: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1020
+#: crates/desk-ui/src/lib.rs:1022
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} fechou inesperadamente. As alterações destes documentos foram "
 "mantidas: {names}."
 
-#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1028 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Descartar"
 
-#: crates/desk-ui/src/lib.rs:1027
+#: crates/desk-ui/src/lib.rs:1029
 msgid "_Recover"
 msgstr "_Recuperar"
 
-#: crates/desk-ui/src/lib.rs:1062
+#: crates/desk-ui/src/lib.rs:1064
 msgid "Open a Document"
 msgstr "Abrir um documento"
 
-#: crates/desk-ui/src/lib.rs:1084
+#: crates/desk-ui/src/lib.rs:1086
 msgid "All Documents"
 msgstr "Todos os documentos"
 
@@ -7434,7 +7438,7 @@ msgstr ""
 "substitui; a página mantém o conteúdo quando o modelo é reaplicado"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "Tag"
 msgstr "Etiqueta"
 
@@ -8101,7 +8105,7 @@ msgstr "Sem Sombra"
 msgid "Frames"
 msgstr "Molduras"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:338
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
 msgid "Frame"
 msgstr "Moldura"
 
@@ -8149,7 +8153,7 @@ msgstr "Arredondada"
 msgid "Open Arrow"
 msgstr "Seta aberta"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
 msgid "Notched Arrow"
 msgstr "Seta Entalhada"
 
@@ -8361,8 +8365,8 @@ msgid "Replace the 3D Object"
 msgstr "Substituir o objeto 3D"
 
 #: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1603
-#: crates/desk-ui/src/window/objects.rs:302
-#: crates/desk-ui/src/window/objects.rs:335
+#: crates/desk-ui/src/window/objects.rs:287
+#: crates/desk-ui/src/window/objects.rs:320
 msgid "Cannot open {name}"
 msgstr "Não foi possível abrir {name}"
 
@@ -8375,7 +8379,7 @@ msgid "The file is not a movie or sound that Desk can read."
 msgstr "O arquivo não é um filme ou som que o Desk consiga ler."
 
 #: crates/desk-ui/src/replace_file.rs:94
-#: crates/desk-ui/src/window/objects.rs:308
+#: crates/desk-ui/src/window/objects.rs:293
 msgid "The file is not a 3D object that Desk can read."
 msgstr "O arquivo não é um objeto 3D que o Desk consiga ler."
 
@@ -8453,473 +8457,477 @@ msgstr "Recuo"
 msgid "Margins"
 msgstr "Margens"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:49
 msgid "Geometry"
 msgstr "Geometria"
 
-#: crates/desk-ui/src/shape_library.rs:51 crates/desk-ui/src/tab_stops.rs:54
-msgid "Arrows"
-msgstr "Setas"
-
-#: crates/desk-ui/src/shape_library.rs:52
+#: crates/desk-ui/src/shape_library.rs:50
 msgid "Symbols"
 msgstr "Símbolos"
 
-#: crates/desk-ui/src/shape_library.rs:55
+#: crates/desk-ui/src/shape_library.rs:53
 msgid "My Shapes"
 msgstr "Minhas Formas"
 
-#: crates/desk-ui/src/shape_library.rs:199
-#: crates/desk-ui/src/window/objects.rs:545
-msgid "_Rectangle"
-msgstr "Retâng_ulo"
-
-#: crates/desk-ui/src/shape_library.rs:200
-msgid "square box"
-msgstr "quadrado caixa"
-
-#: crates/desk-ui/src/shape_library.rs:205
-#: crates/desk-ui/src/window/objects.rs:546
-msgid "Rounded Re_ctangle"
-msgstr "Retângulo a_rredondado"
+#: crates/desk-ui/src/shape_library.rs:203
+msgid "words write"
+msgstr "palavras escrever"
 
 #: crates/desk-ui/src/shape_library.rs:206
-msgid "square box button"
-msgstr "quadrado caixa botão"
-
-#: crates/desk-ui/src/shape_library.rs:211
-#: crates/desk-ui/src/window/objects.rs:547
-msgid "_Oval"
-msgstr "_Oval"
-
-#: crates/desk-ui/src/shape_library.rs:212
-msgid "circle ellipse round"
-msgstr "círculo elipse redondo"
-
-#: crates/desk-ui/src/shape_library.rs:217
-#: crates/desk-ui/src/window/objects.rs:548
-msgid "Tr_iangle"
-msgstr "_Triângulo"
-
-#: crates/desk-ui/src/shape_library.rs:218
-msgid "pyramid"
-msgstr "pirâmide"
-
-#: crates/desk-ui/src/shape_library.rs:223
-#: crates/desk-ui/src/window/objects.rs:549
-msgid "Ri_ght Triangle"
-msgstr "Triâ_ngulo retângulo"
-
-#: crates/desk-ui/src/shape_library.rs:224
-msgid "triangle"
-msgstr "triângulo"
-
-#: crates/desk-ui/src/shape_library.rs:229
-#: crates/desk-ui/src/window/objects.rs:550
-msgid "_Diamond"
-msgstr "Losan_go"
-
-#: crates/desk-ui/src/shape_library.rs:230
-msgid "rhombus lozenge"
-msgstr "losango"
-
-#: crates/desk-ui/src/shape_library.rs:233
-#: crates/desk-ui/src/window/objects.rs:551
-msgid "_Arrow"
-msgstr "_Seta"
-
-#: crates/desk-ui/src/shape_library.rs:233
-msgid "right"
-msgstr "direita"
-
-#: crates/desk-ui/src/shape_library.rs:236
-#: crates/desk-ui/src/window/objects.rs:552
-msgid "Dou_ble Arrow"
-msgstr "S_eta dupla"
-
-#: crates/desk-ui/src/shape_library.rs:237
-msgid "left right"
-msgstr "esquerda direita"
-
-#: crates/desk-ui/src/shape_library.rs:240
-#: crates/desk-ui/src/window/objects.rs:553
-msgid "_Star"
-msgstr "Estrel_a"
-
-#: crates/desk-ui/src/shape_library.rs:240
-msgid "favorite"
-msgstr "favorito"
-
-#: crates/desk-ui/src/shape_library.rs:241
-#: crates/desk-ui/src/window/objects.rs:554
-msgid "_Polygon"
-msgstr "_Polígono"
-
-#: crates/desk-ui/src/shape_library.rs:241
-msgid "pentagon"
-msgstr "pentágono"
-
-#: crates/desk-ui/src/shape_library.rs:244
-#: crates/desk-ui/src/window/objects.rs:555
-msgid "_Quote Bubble"
-msgstr "_Balão de fala"
-
-#: crates/desk-ui/src/shape_library.rs:245
-msgid "speech talk comic balloon"
-msgstr "fala conversa quadrinhos balão"
-
-#: crates/desk-ui/src/shape_library.rs:250
-#: crates/desk-ui/src/window/objects.rs:556
-msgid "Call_out"
-msgstr "Balã_o retangular"
-
-#: crates/desk-ui/src/shape_library.rs:251
-msgid "speech talk balloon"
-msgstr "fala conversa balão"
-
-#: crates/desk-ui/src/shape_library.rs:254
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "_Linha"
 
-#: crates/desk-ui/src/shape_library.rs:254
+#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:210
 msgid "stroke rule"
 msgstr "traço régua reta"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/window/header.rs:792
+msgid "Line with _Arrowhead"
+msgstr "Linha com Ponta de _Seta"
+
+#: crates/desk-ui/src/shape_library.rs:216
+msgid "join connector link"
+msgstr "unir conector ligação"
+
+#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/window/objects.rs:572
+msgid "_Rectangle"
+msgstr "Retâng_ulo"
+
+#: crates/desk-ui/src/shape_library.rs:222
+msgid "square box"
+msgstr "quadrado caixa"
+
+#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/window/objects.rs:573
+msgid "Rounded Re_ctangle"
+msgstr "Retângulo a_rredondado"
+
+#: crates/desk-ui/src/shape_library.rs:228
+msgid "square box button"
+msgstr "quadrado caixa botão"
+
+#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/window/objects.rs:574
+msgid "_Oval"
+msgstr "_Oval"
+
+#: crates/desk-ui/src/shape_library.rs:234
+msgid "circle ellipse round"
+msgstr "círculo elipse redondo"
+
+#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/window/objects.rs:575
+msgid "Tr_iangle"
+msgstr "_Triângulo"
+
+#: crates/desk-ui/src/shape_library.rs:240
+msgid "pyramid"
+msgstr "pirâmide"
+
+#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/window/objects.rs:576
+msgid "Ri_ght Triangle"
+msgstr "Triâ_ngulo retângulo"
+
+#: crates/desk-ui/src/shape_library.rs:246
+msgid "triangle"
+msgstr "triângulo"
+
+#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/window/objects.rs:578
+msgid "_Arrow"
+msgstr "_Seta"
+
+#: crates/desk-ui/src/shape_library.rs:249
+msgid "right"
+msgstr "direita"
+
+#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/window/objects.rs:579
+msgid "Dou_ble Arrow"
+msgstr "S_eta dupla"
+
+#: crates/desk-ui/src/shape_library.rs:253
+msgid "left right"
+msgstr "esquerda direita"
+
+#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/window/objects.rs:577
+msgid "_Diamond"
+msgstr "Losan_go"
+
+#: crates/desk-ui/src/shape_library.rs:259
+msgid "rhombus lozenge"
+msgstr "losango"
+
+#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/window/objects.rs:582
+msgid "_Quote Bubble"
+msgstr "_Balão de fala"
+
+#: crates/desk-ui/src/shape_library.rs:265
+msgid "speech talk comic balloon"
+msgstr "fala conversa quadrinhos balão"
+
+#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/window/objects.rs:583
+msgid "Call_out"
+msgstr "Balã_o retangular"
+
+#: crates/desk-ui/src/shape_library.rs:271
+msgid "speech talk balloon"
+msgstr "fala conversa balão"
+
+#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/window/objects.rs:581
+msgid "_Polygon"
+msgstr "_Polígono"
+
+#: crates/desk-ui/src/shape_library.rs:274
+msgid "pentagon"
+msgstr "pentágono"
+
+#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/window/objects.rs:580
+msgid "_Star"
+msgstr "Estrel_a"
+
+#: crates/desk-ui/src/shape_library.rs:275
+msgid "favorite"
+msgstr "favorito"
+
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "Hexagon"
 msgstr "Hexágono"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "polygon six"
 msgstr "polígono seis"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "Octagon"
 msgstr "Octógono"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "polygon eight stop"
 msgstr "polígono oito pare"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:285
 msgid "Four-Pointed Star"
 msgstr "Estrela de Quatro Pontas"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:286
 msgid "sparkle twinkle"
 msgstr "brilho cintilante"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "Six-Pointed Star"
 msgstr "Estrela de Seis Pontas"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "hexagram"
 msgstr "hexagrama"
 
-#: crates/desk-ui/src/shape_library.rs:279
+#: crates/desk-ui/src/shape_library.rs:300
 msgid "Burst"
 msgstr "Explosão"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:301
 msgid "starburst seal badge explosion"
 msgstr "estouro selo emblema explosão"
 
-#: crates/desk-ui/src/shape_library.rs:289
+#: crates/desk-ui/src/shape_library.rs:310
 msgid "Trapezoid"
 msgstr "Trapézio"
 
-#: crates/desk-ui/src/shape_library.rs:290
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "quadrilateral"
 msgstr "quadrilátero"
 
-#: crates/desk-ui/src/shape_library.rs:296
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "Parallelogram"
 msgstr "Paralelogramo"
 
-#: crates/desk-ui/src/shape_library.rs:297
+#: crates/desk-ui/src/shape_library.rs:318
 msgid "quadrilateral slanted"
 msgstr "quadrilátero inclinado"
 
-#: crates/desk-ui/src/shape_library.rs:303
+#: crates/desk-ui/src/shape_library.rs:324
 msgid "Cross"
 msgstr "Cruz"
 
-#: crates/desk-ui/src/shape_library.rs:304
+#: crates/desk-ui/src/shape_library.rs:325
 msgid "plus add"
 msgstr "mais adicionar"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:332
 msgid "Semicircle"
 msgstr "Semicírculo"
 
-#: crates/desk-ui/src/shape_library.rs:312
+#: crates/desk-ui/src/shape_library.rs:333
 msgid "half circle arch dome"
 msgstr "meio círculo arco cúpula"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:339
 msgid "Quarter Circle"
 msgstr "Quarto de Círculo"
 
-#: crates/desk-ui/src/shape_library.rs:319
+#: crates/desk-ui/src/shape_library.rs:340
 msgid "pie wedge sector"
 msgstr "pizza fatia setor"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:346
 msgid "Ring"
 msgstr "Anel"
 
-#: crates/desk-ui/src/shape_library.rs:326
+#: crates/desk-ui/src/shape_library.rs:347
 msgid "donut circle hole"
 msgstr "rosquinha círculo furo"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:360
 msgid "border square hole"
 msgstr "borda quadrado furo"
 
-#: crates/desk-ui/src/shape_library.rs:345
+#: crates/desk-ui/src/shape_library.rs:366
 msgid "Chevron"
 msgstr "Divisa"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "arrow next step"
 msgstr "seta próximo passo"
 
-#: crates/desk-ui/src/shape_library.rs:353
+#: crates/desk-ui/src/shape_library.rs:374
 msgid "Up Arrow"
 msgstr "Seta para Cima"
 
-#: crates/desk-ui/src/shape_library.rs:354
+#: crates/desk-ui/src/shape_library.rs:375
 msgid "north top"
 msgstr "norte topo"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Down Arrow"
 msgstr "Seta para Baixo"
 
-#: crates/desk-ui/src/shape_library.rs:361
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "south bottom"
 msgstr "sul fundo"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Left Arrow"
 msgstr "Seta para a Esquerda"
 
-#: crates/desk-ui/src/shape_library.rs:368
+#: crates/desk-ui/src/shape_library.rs:389
 msgid "west back previous"
 msgstr "oeste voltar anterior"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:395
 msgid "Four-Way Arrow"
 msgstr "Seta de Quatro Direções"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "move cross directions"
 msgstr "mover cruz direções"
 
-#: crates/desk-ui/src/shape_library.rs:384
+#: crates/desk-ui/src/shape_library.rs:405
 msgid "right forward"
 msgstr "direita avançar"
 
-#: crates/desk-ui/src/shape_library.rs:390
+#: crates/desk-ui/src/shape_library.rs:411
 msgid "Pointed Box"
 msgstr "Caixa Pontuda"
 
-#: crates/desk-ui/src/shape_library.rs:391
+#: crates/desk-ui/src/shape_library.rs:412
 msgid "pentagon arrow label step"
 msgstr "pentágono seta rótulo passo"
 
-#: crates/desk-ui/src/shape_library.rs:397
+#: crates/desk-ui/src/shape_library.rs:418
 msgid "U-Turn Arrow"
 msgstr "Seta de Retorno"
 
-#: crates/desk-ui/src/shape_library.rs:398
+#: crates/desk-ui/src/shape_library.rs:419
 msgid "back return curved"
 msgstr "voltar retorno curva"
 
-#: crates/desk-ui/src/shape_library.rs:407
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Heart"
 msgstr "Coração"
 
-#: crates/desk-ui/src/shape_library.rs:408
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "love like valentine"
 msgstr "amor curtir namorados"
 
-#: crates/desk-ui/src/shape_library.rs:416
+#: crates/desk-ui/src/shape_library.rs:437
 msgid "tick yes done right correct"
 msgstr "visto sim feito certo correto"
 
-#: crates/desk-ui/src/shape_library.rs:422
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "X Mark"
 msgstr "Marca X"
 
-#: crates/desk-ui/src/shape_library.rs:423
+#: crates/desk-ui/src/shape_library.rs:444
 msgid "cross no wrong close cancel"
 msgstr "xis não errado fechar cancelar"
 
-#: crates/desk-ui/src/shape_library.rs:430
+#: crates/desk-ui/src/shape_library.rs:451
 msgid "Lightning Bolt"
 msgstr "Raio"
 
-#: crates/desk-ui/src/shape_library.rs:431
+#: crates/desk-ui/src/shape_library.rs:452
 msgid "flash thunder power energy"
 msgstr "relâmpago trovão força energia"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:458
 msgid "Warning"
 msgstr "Aviso"
 
-#: crates/desk-ui/src/shape_library.rs:438
+#: crates/desk-ui/src/shape_library.rs:459
 msgid "caution alert exclamation triangle"
 msgstr "cuidado alerta exclamação triângulo"
 
-#: crates/desk-ui/src/shape_library.rs:445
+#: crates/desk-ui/src/shape_library.rs:466
 msgid "Music Notes"
 msgstr "Notas Musicais"
 
-#: crates/desk-ui/src/shape_library.rs:446
+#: crates/desk-ui/src/shape_library.rs:467
 msgid "song sound melody"
 msgstr "música som melodia canção"
 
-#: crates/desk-ui/src/shape_library.rs:455
+#: crates/desk-ui/src/shape_library.rs:476
 msgid "Speech Bubble"
 msgstr "Balão de Fala"
 
-#: crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/shape_library.rs:477
 msgid "talk chat comment balloon"
 msgstr "conversa bate-papo comentário balão"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "Sun"
 msgstr "Sol"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "sunny weather day light"
 msgstr "ensolarado tempo dia luz"
 
-#: crates/desk-ui/src/shape_library.rs:465
+#: crates/desk-ui/src/shape_library.rs:486
 msgid "Moon"
 msgstr "Lua"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:487
 msgid "crescent night"
 msgstr "crescente noite"
 
-#: crates/desk-ui/src/shape_library.rs:473
+#: crates/desk-ui/src/shape_library.rs:494
 msgid "Cloud"
 msgstr "Nuvem"
 
-#: crates/desk-ui/src/shape_library.rs:474
+#: crates/desk-ui/src/shape_library.rs:495
 msgid "weather sky"
 msgstr "tempo céu"
 
-#: crates/desk-ui/src/shape_library.rs:481
+#: crates/desk-ui/src/shape_library.rs:502
 msgid "Drop"
 msgstr "Gota"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:503
 msgid "water rain teardrop liquid"
 msgstr "água chuva lágrima líquido"
 
-#: crates/desk-ui/src/shape_library.rs:489
+#: crates/desk-ui/src/shape_library.rs:510
 msgid "Leaf"
 msgstr "Folha"
 
-#: crates/desk-ui/src/shape_library.rs:490
+#: crates/desk-ui/src/shape_library.rs:511
 msgid "plant green"
 msgstr "planta verde"
 
-#: crates/desk-ui/src/shape_library.rs:496
+#: crates/desk-ui/src/shape_library.rs:517
 msgid "Tree"
 msgstr "Árvore"
 
-#: crates/desk-ui/src/shape_library.rs:497
+#: crates/desk-ui/src/shape_library.rs:518
 msgid "pine fir forest christmas"
 msgstr "pinheiro floresta natal"
 
-#: crates/desk-ui/src/shape_library.rs:504
+#: crates/desk-ui/src/shape_library.rs:525
 msgid "Flower"
 msgstr "Flor"
 
-#: crates/desk-ui/src/shape_library.rs:505
+#: crates/desk-ui/src/shape_library.rs:526
 msgid "blossom petals plant"
 msgstr "florescer pétalas planta"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:532
 msgid "Mountains"
 msgstr "Montanhas"
 
-#: crates/desk-ui/src/shape_library.rs:512
+#: crates/desk-ui/src/shape_library.rs:533
 msgid "hills peak landscape"
 msgstr "morros pico paisagem"
 
-#: crates/desk-ui/src/shape_library.rs:519
+#: crates/desk-ui/src/shape_library.rs:540
 msgid "House"
 msgstr "Casa"
 
-#: crates/desk-ui/src/shape_library.rs:520
+#: crates/desk-ui/src/shape_library.rs:541
 msgid "home building"
 msgstr "lar prédio construção"
 
-#: crates/desk-ui/src/shape_library.rs:527
+#: crates/desk-ui/src/shape_library.rs:548
 msgid "page paper file sheet"
 msgstr "página papel arquivo folha"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:554
 msgid "Folder"
 msgstr "Pasta"
 
-#: crates/desk-ui/src/shape_library.rs:534
+#: crates/desk-ui/src/shape_library.rs:555
 msgid "directory files"
 msgstr "diretório arquivos"
 
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "label price"
 msgstr "rótulo preço"
 
-#: crates/desk-ui/src/shape_library.rs:546
+#: crates/desk-ui/src/shape_library.rs:567
 msgid "Light Bulb"
 msgstr "Lâmpada"
 
-#: crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/shape_library.rs:568
 msgid "idea lamp"
 msgstr "ideia luz"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:575
 msgid "Shield"
 msgstr "Escudo"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:576
 msgid "security protection badge"
 msgstr "segurança proteção emblema"
 
-#: crates/desk-ui/src/shape_library.rs:562
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "ribbon save"
 msgstr "fita salvar"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "Gear"
 msgstr "Engrenagem"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "settings cog wheel"
 msgstr "ajustes configurações roda"
 
-#: crates/desk-ui/src/shape_library.rs:569
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Padlock"
 msgstr "Cadeado"
 
-#: crates/desk-ui/src/shape_library.rs:570
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "lock security closed"
 msgstr "trancar segurança fechado"
-
-#: crates/desk-ui/src/shape_library.rs:1051
-#: crates/desk-ui/src/shape_library.rs:1310
-#: crates/desk-ui/src/window/objects.rs:367
-msgid "My Shape"
-msgstr "Minha Forma"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8957,24 +8965,37 @@ msgstr "Posição do rabicho"
 msgid "Tail Length"
 msgstr "Comprimento do rabicho"
 
-#: crates/desk-ui/src/shape_popover.rs:49
-#: crates/desk-ui/src/shape_popover.rs:51
+#: crates/desk-ui/src/shape_popover.rs:100
+#: crates/desk-ui/src/shape_popover.rs:102
 msgid "Search Shapes"
 msgstr "Buscar Formas"
 
-#: crates/desk-ui/src/shape_popover.rs:105
-msgid "Connection L_ine"
-msgstr "L_inha de conexão"
+#: crates/desk-ui/src/shape_popover.rs:129
+msgid "Shapes"
+msgstr "Formas"
 
-#: crates/desk-ui/src/shape_popover.rs:266
-msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
-msgstr "Salve uma forma aqui com Organizar > Forma > Salvar em Minhas Formas"
-
-#: crates/desk-ui/src/shape_popover.rs:268
+#: crates/desk-ui/src/shape_popover.rs:137
 msgid "No Shapes Found"
 msgstr "Nenhuma Forma Encontrada"
 
-#: crates/desk-ui/src/shape_popover.rs:299 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:144
+msgid "Connection L_ine"
+msgstr "L_inha de conexão"
+
+#: crates/desk-ui/src/shape_popover.rs:566
+msgid "Suggestions"
+msgstr "Sugestões"
+
+#: crates/desk-ui/src/shape_popover.rs:573
+msgid "Reset"
+msgstr "Redefinir"
+
+#: crates/desk-ui/src/shape_popover.rs:574
+#: crates/desk-ui/src/shape_popover.rs:578
+msgid "Reset Suggestions"
+msgstr "Redefinir Sugestões"
+
+#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "_Renomear…"
 
@@ -9172,6 +9193,7 @@ msgid "Cannot Delete the Style"
 msgstr "Não é possível excluir o estilo"
 
 #: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window/objects.rs:439
 msgid "Delete “{name}”?"
 msgstr "Excluir “{name}”?"
 
@@ -9240,6 +9262,10 @@ msgstr "A formatação difere do estilo"
 #: crates/desk-ui/src/tab_stops.rs:51
 msgid "Dots"
 msgstr "Pontos"
+
+#: crates/desk-ui/src/tab_stops.rs:54
+msgid "Arrows"
+msgstr "Setas"
 
 #: crates/desk-ui/src/tab_stops.rs:108
 msgid "Tabs"
@@ -10656,10 +10682,6 @@ msgstr "Até a _próxima ocorrência"
 msgid "C_hoose…"
 msgstr "Escol_her…"
 
-#: crates/desk-ui/src/window/header.rs:792
-msgid "Line with _Arrowhead"
-msgstr "Linha com Ponta de _Seta"
-
 #: crates/desk-ui/src/window/header.rs:793
 msgid "Line with T_wo Arrowheads"
 msgstr "Linha com Duas Pontas _de Seta"
@@ -10676,74 +10698,74 @@ msgstr "Nenhum cartão seu"
 msgid "Contacts has no card with your name."
 msgstr "Contatos não tem um cartão com o seu nome."
 
-#: crates/desk-ui/src/window/objects.rs:286
+#: crates/desk-ui/src/window/objects.rs:271
 msgid "Choose a 3D Object"
 msgstr "Escolha um objeto 3D"
 
-#: crates/desk-ui/src/window/objects.rs:320
+#: crates/desk-ui/src/window/objects.rs:305
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "Escolher uma imagem, filme, som ou objeto 3D"
 
-#: crates/desk-ui/src/window/objects.rs:341
+#: crates/desk-ui/src/window/objects.rs:326
 msgid "The file is not an image, movie, sound or 3D object that Desk can read."
 msgstr ""
 "O arquivo não é uma imagem, filme, som ou objeto 3D que o Desk consiga ler."
 
-#: crates/desk-ui/src/window/objects.rs:359
-#: crates/desk-ui/src/window/objects.rs:388
+#: crates/desk-ui/src/window/objects.rs:370
+#: crates/desk-ui/src/window/objects.rs:399
 msgid "Cannot Save the Shape"
 msgstr "Não É Possível Salvar a Forma"
 
-#: crates/desk-ui/src/window/objects.rs:360
+#: crates/desk-ui/src/window/objects.rs:371
 msgid "Select one shape to save it to My Shapes. Lines are not saved."
 msgstr ""
 "Selecione uma forma para salvá-la em Minhas Formas. Linhas não são salvas."
 
-#: crates/desk-ui/src/window/objects.rs:366
-msgid "Save to My Shapes"
-msgstr "Salvar em Minhas Formas"
-
-#: crates/desk-ui/src/window/objects.rs:378
+#: crates/desk-ui/src/window/objects.rs:389
 msgid "This shape cannot be saved to My Shapes."
 msgstr "Esta forma não pode ser salva em Minhas Formas."
 
-#: crates/desk-ui/src/window/objects.rs:381
+#: crates/desk-ui/src/window/objects.rs:392
 msgid "My Shapes is full. Delete a shape of it to save another."
 msgstr "Minhas Formas está cheio. Exclua uma forma dele para salvar outra."
 
-#: crates/desk-ui/src/window/objects.rs:385
+#: crates/desk-ui/src/window/objects.rs:396
 msgid "The file of My Shapes cannot be read or written."
 msgstr "O arquivo de Minhas Formas não pode ser lido ou gravado."
 
-#: crates/desk-ui/src/window/objects.rs:408
+#: crates/desk-ui/src/window/objects.rs:441
+msgid "The shape is deleted from My Shapes. This cannot be undone."
+msgstr "A forma é excluída de Minhas Formas. Isso não pode ser desfeito."
+
+#: crates/desk-ui/src/window/objects.rs:468
 msgid "Rename Shape"
 msgstr "Renomear Forma"
 
-#: crates/desk-ui/src/window/objects.rs:586
+#: crates/desk-ui/src/window/objects.rs:613
 msgid "_Left"
 msgstr "_Esquerda"
 
-#: crates/desk-ui/src/window/objects.rs:587
+#: crates/desk-ui/src/window/objects.rs:614
 msgid "_Center"
 msgstr "_Centro"
 
-#: crates/desk-ui/src/window/objects.rs:588
+#: crates/desk-ui/src/window/objects.rs:615
 msgid "_Right"
 msgstr "_Direita"
 
-#: crates/desk-ui/src/window/objects.rs:589
+#: crates/desk-ui/src/window/objects.rs:616
 msgid "_Top"
 msgstr "_Topo"
 
-#: crates/desk-ui/src/window/objects.rs:590
+#: crates/desk-ui/src/window/objects.rs:617
 msgid "_Middle"
 msgstr "_Meio"
 
-#: crates/desk-ui/src/window/objects.rs:591
+#: crates/desk-ui/src/window/objects.rs:618
 msgid "_Bottom"
 msgstr "_Base"
 
-#: crates/desk-ui/src/window/objects.rs:601
+#: crates/desk-ui/src/window/objects.rs:628
 msgid "_Distribute Objects"
 msgstr "Distribuir ob_jetos"
 
@@ -10987,6 +11009,20 @@ msgid ""
 msgstr ""
 "O Desk Writer abre textos OpenDocument (.odt), documentos do Pages (.pages) "
 "e documentos do Word (.docx)."
+
+#, fuzzy
+#~ msgid "stroke right"
+#~ msgstr "traço régua reta"
+
+#~ msgid "My Shape"
+#~ msgstr "Minha Forma"
+
+#~ msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
+#~ msgstr ""
+#~ "Salve uma forma aqui com Organizar > Forma > Salvar em Minhas Formas"
+
+#~ msgid "Save to My Shapes"
+#~ msgstr "Salvar em Minhas Formas"
 
 #~ msgid "changed"
 #~ msgstr "alterado"
