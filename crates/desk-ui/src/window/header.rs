@@ -751,7 +751,7 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
 }
 
 /// The menu of the Shape button: the shapes, the pen and the connection
-/// line (OBJ-08).
+/// lines (OBJ-08).
 pub(super) fn shape_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let shapes = gio::Menu::new();
@@ -765,17 +765,32 @@ pub(super) fn shape_menu() -> gio::Menu {
     let drawn = gio::Menu::new();
     drawn.append_item(&commands::item("win.draw-with-pen"));
     drawn.append_item(&commands::item("win.insert-drawing"));
-    drawn.append_item(&commands::item("win.insert-connection"));
     menu.append_section(None, &drawn);
+    menu.append_section(None, &connection_items());
     menu
 }
 
-/// The Line submenu of Insert: the line, the connection line and the pen.
+/// The three kinds of connection lines (OBJ-31).
+fn connection_items() -> gio::Menu {
+    let menu = gio::Menu::new();
+    for action in [
+        "win.insert-connection",
+        "win.insert-curved-connection",
+        "win.insert-corner-connection",
+    ] {
+        menu.append_item(&commands::item(action));
+    }
+    menu
+}
+
+/// The Line submenu of Insert: the line, the pen and the connection lines.
 pub fn line_menu() -> gio::Menu {
     let menu = gio::Menu::new();
-    menu.append(Some(&tr("_Line")), Some("win.insert-shape('line')"));
-    menu.append_item(&commands::item("win.insert-connection"));
-    menu.append_item(&commands::item("win.draw-with-pen"));
+    let drawn = gio::Menu::new();
+    drawn.append(Some(&tr("_Line")), Some("win.insert-shape('line')"));
+    drawn.append_item(&commands::item("win.draw-with-pen"));
+    menu.append_section(None, &drawn);
+    menu.append_section(None, &connection_items());
     menu
 }
 

@@ -197,7 +197,7 @@ fn full_table() -> (Document, NodeId) {
                 end: Some(end),
                 from: (0, 0),
                 to: (desk_model::POLYGON_SCALE, 0),
-                bend: desk_model::Length::ZERO,
+                ..desk_model::Connection::default()
             }));
             edit.add_object(line)?;
             let mut object = edit.document().objects().get(table).unwrap().clone();

@@ -1994,7 +1994,8 @@ def editable_shape(work):
 
 def connection_line(work):
     """A connection line follows the shape it joins when the shape moves,
-    and is saved joined to it (OBJ-31)."""
+    and is saved joined to it; a new one with corners becomes a curve
+    (OBJ-31)."""
     joined = SHAPE.replace(b"<draw:rect ", b'<draw:rect draw:id="a" ', 1) + (
         b'<draw:rect draw:id="b" draw:style-name="Filled" text:anchor-type="page" '
         b'text:anchor-page-number="1" '
@@ -2024,6 +2025,17 @@ def connection_line(work):
 
         wait_for("the saved connection line, moved with its shape", start)
         check("a connection line follows the shape it joins (OBJ-31)", True)
+
+        activate("insert-corner-connection")
+        spin_of(app, "End Offset")
+        check("the Arrange tab has the offsets of a new line (B-124 AC-3)", True)
+        press("ctrl+s")
+        kind = r'<draw:connector[^>]*draw:type="%s"'
+        wait_for("the saved line with corners", lambda: saved_content(letter, kind % "standard"))
+        activate("change-line-type")
+        press("ctrl+s")
+        wait_for("the saved curve", lambda: saved_content(letter, kind % "curve"))
+        check("Change Line Type makes a curve of a line with corners (OBJ-31)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

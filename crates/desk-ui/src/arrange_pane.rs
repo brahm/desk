@@ -10,12 +10,12 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Anchor, Frame, Length, ObjectKind, Wrap, bounding_box};
+use desk_model::{Anchor, ConnectionKind, Frame, Length, ObjectKind, Wrap, bounding_box};
 
 use crate::compact::Unit;
 use crate::editing::ObjectInfo;
 use crate::formatting::{EditorOf, labelled};
-use crate::i18n::{tr, trc};
+use crate::i18n::{n_, tr, trc};
 use crate::inspector::Context;
 use crate::preferences::Units;
 use crate::rows::{self, NumberRow};
@@ -55,6 +55,11 @@ pub struct ArrangePane {
     grouping: adw::ActionRow,
     locked: adw::SwitchRow,
     metrics: adw::PreferencesGroup,
+    /// Which way a connection line goes, and how far it keeps from what it
+    /// joins (OBJ-31).
+    connection_group: adw::PreferencesGroup,
+    connection: adw::ToggleGroup,
+    offsets: [Rc<NumberRow>; 2],
     /// The top left corner of the box that holds the object as it is
     /// turned (OBJ-29).
     x: Rc<NumberRow>,
@@ -92,6 +97,18 @@ pub struct ArrangePane {
     units: Cell<Units>,
     updating: Cell<bool>,
 }
+
+/// The ways of a connection line, in the order of their buttons, with the
+/// names of these.
+const CONNECTIONS: [(ConnectionKind, &str, &str); 3] = [
+    (ConnectionKind::Straight, "straight", n_("Straight")),
+    (ConnectionKind::Curved, "curved", n_("Curved")),
+    (
+        ConnectionKind::Corner { down: false },
+        "corner",
+        n_("Corner"),
+    ),
+];
 
 /// What a row of the Metrics group sets.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -158,14 +175,26 @@ pub(crate) fn picture_original_size(
     Some(Frame::from_pt(frame.0, frame.1, w, h))
 }
 
-/// The start and the end of a line on the page, with its flips and its
-/// rotation, or `None` when the object is no line.
+/// The start and the end of a line or a connection line on the page, with
+/// its flips and its rotation, or `None` when the object is neither.
 pub(crate) fn line_ends(
     object: &desk_model::Object,
     frame: (f64, f64, f64, f64),
 ) -> Option<((f64, f64), (f64, f64))> {
     let (_, _, w, h) = frame;
-    let (start, end) = object.line_ends_in(w, h)?;
+    let (start, end) = match &object.kind {
+        ObjectKind::Shape(desk_model::Shape::Connection(line)) => {
+            let (start, end) = line.ends_in(w, h);
+            let flipped = |(x, y): (f64, f64)| {
+                (
+                    if object.flip_horizontal { w - x } else { x },
+                    if object.flip_vertical { h - y } else { y },
+                )
+            };
+            (flipped(start), flipped(end))
+        }
+        _ => object.line_ends_in(w, h)?,
+    };
     Some((
         frame_to_page(frame, object.rotation, start),
         frame_to_page(frame, object.rotation, end),
@@ -235,6 +264,31 @@ impl ArrangePane {
             arrange.add(row);
         }
         arrange.add(&locked);
+
+        let connection_group = group(&tr("Connection"));
+        let connection = adw::ToggleGroup::builder()
+            .css_classes(["round"])
+            .valign(gtk::Align::Center)
+            .build();
+        for (_, name, label) in CONNECTIONS {
+            let label = tr(label);
+            connection.add(
+                adw::Toggle::builder()
+                    .name(name)
+                    .label(&label)
+                    .tooltip(&label)
+                    .build(),
+            );
+        }
+        let connection_row = adw::ActionRow::builder().title(tr("Connection")).build();
+        connection_row.add_suffix(&connection);
+        connection_group.add(&connection_row);
+        let offsets = [tr("Start Offset"), tr("End Offset")].map(|title| {
+            let row = NumberRow::new(&title, 0.0, LARGEST);
+            row.set_unit(Unit::Points, &tr("Points from the object the line joins"));
+            row.add_to(&connection_group);
+            row
+        });
 
         let metrics = group(&tr("Metrics"));
         let x = NumberRow::new(&tr("X"), -LARGEST, LARGEST);
@@ -346,6 +400,9 @@ impl ArrangePane {
             grouping,
             locked,
             metrics,
+            connection_group,
+            connection,
+            offsets,
             x,
             y,
             width,
@@ -464,11 +521,36 @@ impl ArrangePane {
                 });
             });
         }
-        for row in &self.ends {
-            self.on_value(row, editor, |this, editor, _| {
+        let (weak, kind_editor) = (Rc::downgrade(self), editor.clone());
+        self.connection.connect_active_name_notify(move |group| {
+            if weak.upgrade().is_none_or(|this| this.updating.get()) {
+                return;
+            }
+            let chosen = CONNECTIONS
+                .iter()
+                .find(|(_, name, _)| group.active_name().as_deref() == Some(name));
+            if let (Some((kind, ..)), Some(editor)) = (chosen, kind_editor()) {
+                editor.set_connection_kind(*kind);
+            }
+        });
+        for (i, row) in self.offsets.iter().enumerate() {
+            let editor = editor.clone();
+            row.connect_changed(move |points| {
+                if let Some(editor) = editor() {
+                    editor.set_connection_offset(i == 1, points);
+                }
+            });
+        }
+        for (i, row) in self.ends.iter().enumerate() {
+            self.on_value(row, editor, move |this, editor, _| {
                 let units = this.units.get();
                 let points = |row: &adw::SpinRow| tab_stops::from_units(row.value(), units).to_pt();
                 let [sx, sy, ex, ey] = this.ends.each_ref().map(points);
+                if this.connection_group.get_visible() {
+                    let end = i >= 2;
+                    editor.move_connection_end(end, if end { (ex, ey) } else { (sx, sy) });
+                    return;
+                }
                 editor.set_object("Move", |object| {
                     set_line_ends(object, (sx, sy), (ex, ey));
                 });
@@ -544,9 +626,10 @@ impl ArrangePane {
 
     /// The groups, in their order; that of the placeholder goes between
     /// the link and the captions.
-    pub fn groups(&self) -> [&gtk::Widget; 5] {
+    pub fn groups(&self) -> [&gtk::Widget; 6] {
         [
             self.arrange.upcast_ref(),
+            self.connection_group.upcast_ref(),
             self.metrics.upcast_ref(),
             self.wrap_group.upcast_ref(),
             self.link.upcast_ref(),
@@ -613,7 +696,21 @@ impl ArrangePane {
         let units = self.units.get();
         let in_units = |points: f64| tab_stops::in_units(Length::from_pt(points), units);
         let measures = &info.measures;
-        let line = context == Context::Line;
+        let connects = context == Context::Connection;
+        self.connection_group.set_visible(connects);
+        if connects {
+            let shown = CONNECTIONS
+                .iter()
+                .find(|(kind, ..)| Some(*kind) == measures.connection);
+            self.connection
+                .set_active_name(shown.map(|(_, name, _)| *name));
+            for (row, value) in self.offsets.iter().zip(measures.offsets) {
+                row.show(value);
+                row.set_sensitive(editable);
+            }
+            self.connection.set_sensitive(editable);
+        }
+        let line = connects || context == Context::Line;
         self.metrics
             .set_title(&if line { tr("Position") } else { tr("Metrics") });
         // A sound is a speaker, with a place and no size.
@@ -892,6 +989,37 @@ mod tests {
             assert_eq!(pane.metrics.title(), "Position");
             assert!(pane.ends.iter().all(WidgetExt::get_visible));
             assert!(!pane.x.spin().get_visible() && !pane.proportions.get_visible());
+
+            // Typed the other way up, it rises: the start stays the start.
+            let ends = || {
+                let info = editor.object_info().unwrap();
+                line_ends(&info.object, info.frame).unwrap()
+            };
+            let (start, end) = ends();
+            editor.set_object("Move", |object| {
+                set_line_ends(object, start, (end.0, start.1 - 50.0));
+            });
+            assert!(close(ends().1, (end.0, start.1 - 50.0)));
+
+            editor.select_objects(Vec::new());
+            editor.insert_connection(ConnectionKind::Curved);
+            let connection = |around| {
+                let info = editor.object_info();
+                let context = Context::of(info.as_ref());
+                assert_eq!(context, Context::Connection);
+                pane.show(info.as_ref(), context, around);
+            };
+            connection(Around::Body);
+            assert!(pane.connection_group.get_visible() && pane.ends[0].get_visible());
+            assert_eq!(pane.connection.active_name().as_deref(), Some("curved"));
+            pane.connection.set_active_name(Some("corner"));
+            pane.offsets[1].spin().set_value(12.0);
+            connection(Around::Body);
+            assert_eq!(pane.connection.active_name().as_deref(), Some("corner"));
+            assert_eq!(pane.offsets[1].spin().value(), 12.0);
+            let before = ends();
+            pane.ends[3].set_value(pane.ends[3].value() + 1.0);
+            assert!(ends().1.1 > before.1.1 && close(ends().0, before.0));
 
             // Two objects: the number they do not share goes to both, and
             // the choice of their proportions too.

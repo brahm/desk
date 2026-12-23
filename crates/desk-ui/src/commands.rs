@@ -98,6 +98,8 @@ pub struct State {
     pub shapes: usize,
     /// The shapes of several parts among them.
     pub compound: usize,
+    /// The connection lines among the objects selected.
+    pub connections: usize,
     /// The images among them, and the masked images.
     pub images: usize,
     /// The masked images among them.
@@ -201,6 +203,8 @@ pub enum When {
     OnlyShapes,
     /// A shape of several parts is selected: Break Apart.
     Compound,
+    /// A connection line is selected: Change Line Type.
+    Connection,
     /// One image and nothing else is selected: Mask with Shape.
     Image,
     /// A masked image is selected: Unmask.
@@ -292,6 +296,7 @@ impl When {
             When::Shapes => !state.inside && state.shapes > 1 && state.shapes == state.objects,
             When::OnlyShapes => state.shapes > 0 && state.shapes == state.objects,
             When::Compound => !state.inside && state.compound > 0,
+            When::Connection => state.connections > 0,
             When::Image => state.objects == 1 && state.images == 1,
             When::Masked => state.masked > 0,
             When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
@@ -1277,8 +1282,17 @@ pub const SHARED: &[Command] = &[
         .when(When::Text),
     Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")).needs(Words),
     Command::menu("win.draw-with-pen", n_("Pe_n")).iwork(n_("Draw with Pen")),
-    Command::menu("win.insert-connection", n_("Connection L_ine"))
-        .iwork(n_("Straight Connection Line")),
+    Command::menu("win.insert-connection", n_("S_traight Connection Line")),
+    Command::menu(
+        "win.insert-curved-connection",
+        n_("C_urved Connection Line"),
+    ),
+    Command::menu(
+        "win.insert-corner-connection",
+        n_("Corn_er Connection Line"),
+    )
+    .iwork(n_("Right Angle Connection Line")),
+    Command::menu("win.change-line-type", n_("Change Line Type")).when(When::Connection),
     Command::menu("win.save-as-template", n_("Save as _Template…")),
     Command::menu("win.convert-to-page-layout", n_("Convert to Page _Layout…")).needs(Words),
     Command::menu(

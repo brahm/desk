@@ -176,9 +176,9 @@ PS-0147	Insert	Shape > Star	-	In	OBJ-08 W112	Insert > Shape > Star	same	test	-	-
 PS-0148	Insert	Line > Line	-	In	OBJ-08 W115	Insert > Shape > Line	same	test	-	-
 PS-0149	Insert	Line > Line with Arrowhead	-	In	OBJ-08 W115	Style tab of a line > End of the Line	moved	test	-	No ready-made arrow in the menu
 PS-0150	Insert	Line > Line with Two Arrowheads	-	In	OBJ-08 W115	Style tab of a line > Start of the Line, End of the Line	moved	test	-	No ready-made arrow in the menu
-PS-0151	Insert	Line > Straight Connection Line	-	In	OBJ-31 W115	Insert > Shape > Connection Line	same	test	-	-
-PS-0152	Insert	Line > Curved Connection Line	-	In	OBJ-31 W115	-	absent	screen	B-124	Desk has one kind of connection line in the menu; no control for curved was found
-PS-0153	Insert	Line > Right Angle Connection Line	-	In	OBJ-31 W115	-	absent	screen	B-124	See Curved Connection Line
+PS-0151	Insert	Line > Straight Connection Line	-	In	OBJ-31 W115	Insert > Line and Insert > Shape > Straight Connection Line	same	test	-	B-124-shapes-and-lines AC-1
+PS-0152	Insert	Line > Curved Connection Line	-	In	OBJ-31 W115	Insert > Line and Insert > Shape > Curved Connection Line	same	test	-	B-124-shapes-and-lines AC-1
+PS-0153	Insert	Line > Right Angle Connection Line	-	In	OBJ-31 W115	Insert > Line and Insert > Shape > Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1; named as the button Corner of the Arrange tab
 PS-0154	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	OBJ-09 W113	Insert > Shape > Pen	differs	screen	B-124	No key in Desk
 PS-0155	Insert	Highlight	Shift-Cmd-H	In	PXV-19 W059	Insert > Highlight (Shift+Ctrl+H)	same	test	-	-
 PS-0156	Insert	Comment	Shift-Cmd-K	In	REV-08 W149	Insert > Comment (Shift+Ctrl+K); Comment button	same	test	-	-
@@ -288,7 +288,7 @@ PS-0259	Format	Shapes and Lines > Exclude Shapes	-	In	PXV-27 W113	Search Command
 PS-0260	Format	Shapes and Lines > Make Sharp Point	-	In	OBJ-10 W114	Search Commands > Sharpen Path	differs	screen	B-124	Desk sharpens the whole path; Pages changes the selected point
 PS-0261	Format	Shapes and Lines > Make Smooth Point	-	In	OBJ-10 W114	Search Commands > Smooth Path	differs	screen	B-124	Desk smooths the whole path; Pages changes the selected point
 PS-0262	Format	Shapes and Lines > Make Bézier Point	-	In	OBJ-10 W114	-	absent	screen	B-124	-
-PS-0263	Format	Shapes and Lines > Change Line Type	-	In	OBJ-31 W115	-	absent	screen	B-124	For connection lines; not opened on the Mac yet
+PS-0263	Format	Shapes and Lines > Change Line Type	-	In	OBJ-31 W115	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 PS-0264	Format	Image > Edit in Pixelmator Pro	-	Out	W112	-	out	rule	-	New in 16.0
 PS-0265	Format	Image > Edit Mask	Shift-Cmd-M	In	OBJ-04 W108	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	-
 PS-0266	Format	Image > Reset Mask	-	In	OBJ-04 W108	Search Commands > Unmask	same	test	-	-
@@ -1189,7 +1189,7 @@ PS-1160	Menu state with a shape selected: Format > Shapes and Lines	Exclude Shap
 PS-1161	Menu state with a shape selected: Format > Shapes and Lines	Make Sharp Point (off: only while editing points)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	differs	screen	B-124	Desk has no editing of points: Make Sharp Point changes the whole path of the one shape selected, where Pages waits for a point (B-124)
 PS-1162	Menu state with a shape selected: Format > Shapes and Lines	Make Smooth Point (off: only while editing points)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	differs	screen	B-124	Desk has no editing of points: Make Smooth Point changes the whole path of the one shape selected, where Pages waits for a point (B-124)
 PS-1163	Menu state with a shape selected: Format > Shapes and Lines	Make Bézier Point (off: only while editing points)	-	In	OBJ-10 W114	-	absent	screen	B-124	-
-PS-1164	Menu state with a shape selected: Format > Shapes and Lines	Change Line Type (off: only for a connection line)	-	In	OBJ-31 W115	-	absent	screen	B-124	-
+PS-1164	Menu state with a shape selected: Format > Shapes and Lines	Change Line Type (off: only for a connection line)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-1165	Menu state with a shape selected: Format > Advanced	Create Shape Style (on; the title follows the selection)	-	In	STY-03 PXV-10 W081	Style tab > Style Commands > New Style from Selection	same	screen	-	Seen on 16 December: the action new-object-style is on with a shape and off with text
 PS-1166	Menu state with a shape selected: Format > Advanced	Create Page Template from Current Page (off)	-	In	PXV-20 W095	Add Page > Page Templates…	unchecked	none	B-133	The Page Templates dialog of Desk was not opened yet; its action is off in a word processing document
 PS-1167	Menu state with a shape selected: Format > Advanced	Define as Text Placeholder (off for a shape)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Off	same	test	-	-
@@ -1290,7 +1290,7 @@ PS-1261	Menu state with the pointer in the text: Format > Shapes and Lines	Exclu
 PS-1262	Menu state with the pointer in the text: Format > Shapes and Lines	Make Sharp Point (off: no shape is selected)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1263	Menu state with the pointer in the text: Format > Shapes and Lines	Make Smooth Point (off: no shape is selected)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1264	Menu state with the pointer in the text: Format > Shapes and Lines	Make Bézier Point (off: no shape is selected)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk to turn off
-PS-1265	Menu state with the pointer in the text: Format > Shapes and Lines	Change Line Type (off: no shape is selected)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk to turn off
+PS-1265	Menu state with the pointer in the text: Format > Shapes and Lines	Change Line Type (off: no shape is selected)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-1266	Menu state with the pointer in the text: Format > Image	Edit in Pixelmator Pro (off: no image is selected)	-	Out	W112	-	out	rule	-	The row of the menu says why
 PS-1267	Menu state with the pointer in the text: Format > Image	Edit Mask (off: no image is selected)	Shift-Cmd-M	In	OBJ-04 W108 PXV-62	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1268	Menu state with the pointer in the text: Format > Image	Reset Mask (off: no image is selected)	-	In	OBJ-04 W108 PXV-62	Search Commands > Unmask	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1446,10 +1446,10 @@ PS-1417	Shape > Arrange	Lock is on with Stay on Page and off with Move with Text
 PS-1418	Shape > Arrange	Locked object: the eight handles turn to gray crosses	-	In	OBJ-32	Gray crosses in place of the handles	same	code	-	Code (view.rs, the marks of a locked object)
 PS-1419	Shape > Arrange	Locked object: the pane shows only the Arrange tab, all off but Unlock	-	In	OBJ-32	A locked object leaves the Arrange tab alone, with Locked on	same	test	-	B-124 AC-5
 PS-1420	Line > Style	Endpoints: None and ten ends (filled arrow, filled circle, filled diamond, open arrow, notched arrow, filled square, open square, open circle, reversed arrow, bar)	-	In	OBJ-09	None, Arrow, Open Arrow, Circle, Square, Bar	differs	code	B-124	Code (graphic_pane.rs): five ends against ten; no diamond, notched arrow, open square, open circle or reversed arrow (B-105)
-PS-1421	Connection line	Insert > Line > Curved Connection Line: two square handles at the ends and a green dot in the middle that changes the curve	-	In	OBJ-31	Insert > Shape > Connection Line, with a bend that the middle handle sets	unchecked	none	B-133	Code (connection.rs, bend); the handles were not seen on screen in this pass
-PS-1422	Connection line	Arrange: Connection, three buttons (Straight, Curved, Corner)	-	In	OBJ-31	-	absent	code	B-124	Code (connection.rs): one kind of connection line, a curve with its bend; no straight or corner kind
-PS-1423	Connection line	Arrange: Offset of the Start and of the End	-	In	OBJ-31	-	absent	code	B-124	Code (connection.rs): the ends touch the objects; no offset
-PS-1424	Connection line	Arrange: Start (X, Y) and End (X, Y); the angle of Rotate is empty	-	In	OBJ-31 OBJ-29	Start X, Start Y, End X, End Y	unchecked	none	B-133	Not tried with a connection line on screen
+PS-1421	Connection line	Insert > Line > Curved Connection Line: two square handles at the ends and a green dot in the middle that changes the curve	-	In	OBJ-31	Three handles: one at each end and one in the middle that bends the line	same	test	-	B-124-shapes-and-lines AC-4
+PS-1422	Connection line	Arrange: Connection, three buttons (Straight, Curved, Corner)	-	In	OBJ-31	Arrange tab > Connection: Straight, Curved, Corner	same	test	-	B-124-shapes-and-lines AC-3
+PS-1423	Connection line	Arrange: Offset of the Start and of the End	-	In	OBJ-31	Arrange tab > Connection: Start Offset, End Offset	same	test	-	B-124-shapes-and-lines AC-3 and AC-5
+PS-1424	Connection line	Arrange: Start (X, Y) and End (X, Y); the angle of Rotate is empty	-	In	OBJ-31 OBJ-29	Arrange tab > Position: Start X, Start Y, End X, End Y; Rotate shows the angle	differs	test	B-281	B-124-shapes-and-lines AC-3; what Rotate does to a connection line in Pages is read with B-281
 PS-1425	Connection line	Context menu: Bring to Front, Send to Back, Align Objects, Distribute Objects, Cut, Copy, Paste, Duplicate, Lock, Add Link, Make Editable (off), Break Apart (off), Save to My Shapes (off)	-	In	OBJ-31 OBJ-08	The one context menu of Desk	differs	screen	B-124	See the rows of the context menu of the shape: Desk has one menu for every object
 PS-1426	Table > Cell > Data Format	Number: Decimals, a field that starts at Auto	-	In	TAB-28	Decimals	unchecked	none	B-133	Whether Decimals of Desk has an automatic value was not tried
 PS-1427	Table > Cell > Data Format	Number: menu of the negative numbers (-100, red 100, (100), red (100))	-	In	TAB-28	-	absent	code	B-122	Code (table_pane.rs): Decimals and Thousands Separator only
@@ -1883,7 +1883,7 @@ PS-1854	Menu state with two shapes selected: Format > Shapes and Lines	Exclude S
 PS-1855	Menu state with two shapes selected: Format > Shapes and Lines	Make Sharp Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1856	Menu state with two shapes selected: Format > Shapes and Lines	Make Smooth Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1857	Menu state with two shapes selected: Format > Shapes and Lines	Make Bézier Point (off)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk for it
-PS-1858	Menu state with two shapes selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk for it
+PS-1858	Menu state with two shapes selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-1859	Menu state with two shapes selected: Arrange	Bring Forward (off)	Option-Shift-Cmd-F	In	OBJ-24 W125 PXV-62	Search Commands > Bring Forward (Ctrl+])	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1860	Menu state with two shapes selected: Arrange	Bring to Front (off)	Shift-Cmd-F	In	OBJ-24 W125 PXV-62	Search Commands > Bring to Front (Shift+Ctrl+]); Arrange tab	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1861	Menu state with two shapes selected: Arrange	Send Backward (on)	Option-Shift-Cmd-B	In	OBJ-24 W125	Search Commands > Send Backward (Ctrl+[)	same	screen	-	Seen on 16 December: the action send-backward is on
@@ -2759,7 +2759,7 @@ PS-2730	Menu state with a shape and a chart selected: Format > Shapes and Lines	
 PS-2731	Menu state with a shape and a chart selected: Format > Shapes and Lines	Make Sharp Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2732	Menu state with a shape and a chart selected: Format > Shapes and Lines	Make Smooth Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2733	Menu state with a shape and a chart selected: Format > Shapes and Lines	Make Bézier Point (off)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk for it
-PS-2734	Menu state with a shape and a chart selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk for it
+PS-2734	Menu state with a shape and a chart selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-2735	Menu state with a shape and a chart selected: Format > Image	Edit in Pixelmator Pro (off)	-	Out	W112	-	out	rule	-	The row of the menu says why
 PS-2736	Menu state with a shape and a chart selected: Format > Image	Edit Mask (off)	Shift-Cmd-M	In	OBJ-04 W108 PXV-62	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2737	Menu state with a shape and a chart selected: Format > Image	Reset Mask (off)	-	In	OBJ-04 W108 PXV-62	Search Commands > Unmask	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -2922,7 +2922,7 @@ PS-2893	Menu state with a table, a chart and a shape selected: Format > Shapes a
 PS-2894	Menu state with a table, a chart and a shape selected: Format > Shapes and Lines	Make Sharp Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2895	Menu state with a table, a chart and a shape selected: Format > Shapes and Lines	Make Smooth Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2896	Menu state with a table, a chart and a shape selected: Format > Shapes and Lines	Make Bézier Point (off)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk for it
-PS-2897	Menu state with a table, a chart and a shape selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk for it
+PS-2897	Menu state with a table, a chart and a shape selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-2898	Menu state with a table, a chart and a shape selected: Format > Image	Edit in Pixelmator Pro (off)	-	Out	W112	-	out	rule	-	The row of the menu says why
 PS-2899	Menu state with a table, a chart and a shape selected: Format > Image	Edit Mask (off)	Shift-Cmd-M	In	OBJ-04 W108 PXV-62	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2900	Menu state with a table, a chart and a shape selected: Format > Image	Reset Mask (off)	-	In	OBJ-04 W108 PXV-62	Search Commands > Unmask	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -2972,7 +2972,7 @@ PS-2943	Menu state with a shape and an image gallery selected: Format > Shapes a
 PS-2944	Menu state with a shape and an image gallery selected: Format > Shapes and Lines	Make Sharp Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2945	Menu state with a shape and an image gallery selected: Format > Shapes and Lines	Make Smooth Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2946	Menu state with a shape and an image gallery selected: Format > Shapes and Lines	Make Bézier Point (off)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk for it
-PS-2947	Menu state with a shape and an image gallery selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk for it
+PS-2947	Menu state with a shape and an image gallery selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-2948	Menu state with a shape and an image gallery selected: Format > Image	Edit in Pixelmator Pro (off)	-	Out	W112	-	out	rule	-	The row of the menu says why
 PS-2949	Menu state with a shape and an image gallery selected: Format > Image	Edit Mask (off)	Shift-Cmd-M	In	OBJ-04 W108 PXV-62	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2950	Menu state with a shape and an image gallery selected: Format > Image	Reset Mask (off)	-	In	OBJ-04 W108 PXV-62	Search Commands > Unmask	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -3097,7 +3097,7 @@ PS-3068	Menu state with a table, a chart, a shape and an image gallery selected 
 PS-3069	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Shapes and Lines	Make Sharp Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3070	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Shapes and Lines	Make Smooth Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3071	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Shapes and Lines	Make Bézier Point (off)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk for it
-PS-3072	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk for it
+PS-3072	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-3073	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Image	Edit in Pixelmator Pro (off)	-	Out	W112	-	out	rule	-	The row of the menu says why
 PS-3074	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Image	Edit Mask (off)	Shift-Cmd-M	In	OBJ-04 W108 PXV-62	Image tab > Mask; Mask with Shape > Rectangle (Shift+Ctrl+M)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3075	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format > Image	Reset Mask (off)	-	In	OBJ-04 W108 PXV-62	Search Commands > Unmask	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -3156,7 +3156,7 @@ PS-3127	Menu state with a shape and an image selected: Format > Shapes and Lines
 PS-3128	Menu state with a shape and an image selected: Format > Shapes and Lines	Make Sharp Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Sharpen Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3129	Menu state with a shape and an image selected: Format > Shapes and Lines	Make Smooth Point (off)	-	In	OBJ-10 W114 PXV-62	Search Commands > Smooth Path	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3130	Menu state with a shape and an image selected: Format > Shapes and Lines	Make Bézier Point (off)	-	In	OBJ-10 W114	-	absent	screen	B-124	No command of Desk for it
-PS-3131	Menu state with a shape and an image selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	-	absent	screen	B-124	No command of Desk for it
+PS-3131	Menu state with a shape and an image selected: Format > Shapes and Lines	Change Line Type (off)	-	In	OBJ-31 W115	Change Line Type, in Search Commands, off	same	test	-	B-124-shapes-and-lines AC-3
 PS-3132	Menu state with a shape and an image selected: Format > Image	Edit in Pixelmator Pro (off)	-	Out	W112	-	out	rule	-	The row of the menu says why
 PS-3133	Menu state with a shape and an image selected: Format > Image	Mask with Selection (on; it takes the place of Edit Mask)	Shift-Cmd-M	In	OBJ-04 W108	-	absent	screen	B-124	Seen on screen (b12-shape-image-mask): Mask with Shape does nothing with a shape and an image selected. Code (objects.rs, mask_picture): Desk masks one picture with a shape chosen by name, and no command masks it with the selected shape
 PS-3134	Menu state with a shape and an image selected: Format > Image	Reset Mask (off)	-	In	OBJ-04 W108 PXV-62	Search Commands > Unmask	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)

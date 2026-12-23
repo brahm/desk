@@ -28,6 +28,8 @@ pub enum Context {
     Shape,
     /// A line, which holds no text.
     Line,
+    /// A line that joins two objects (OBJ-31).
+    Connection,
     TextBox,
     Movie,
     Sound,
@@ -66,6 +68,7 @@ impl Context {
     fn of_kind(kind: &ObjectKind) -> Self {
         match kind {
             ObjectKind::Image(_) => Self::Image,
+            ObjectKind::Shape(desk_model::Shape::Connection(_)) => Self::Connection,
             ObjectKind::Shape(shape) if shape.is_line() => Self::Line,
             ObjectKind::Shape(_) => Self::Shape,
             ObjectKind::TextBox(_) => Self::TextBox,
@@ -88,7 +91,7 @@ impl Context {
     pub fn of_different<'a>(objects: impl Iterator<Item = &'a Object>) -> Option<Self> {
         let mut kinds: Vec<Self> = objects
             .map(|object| match Self::of_kind(&object.kind) {
-                Self::Line | Self::TextBox => Self::Shape,
+                Self::Line | Self::Connection | Self::TextBox => Self::Shape,
                 kind => kind,
             })
             .collect();
@@ -109,6 +112,7 @@ impl Context {
             Self::Image => tr("Image"),
             Self::Shape => tr("Shape"),
             Self::Line => tr("Line"),
+            Self::Connection => tr("Connection Line"),
             Self::TextBox => tr("Text Box"),
             Self::Movie => tr("Movie"),
             Self::Sound => tr("Sound"),
@@ -822,6 +826,7 @@ mod tests {
             Context::Image,
             Context::Shape,
             Context::Line,
+            Context::Connection,
             Context::TextBox,
             Context::Movie,
             Context::Sound,

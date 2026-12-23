@@ -356,12 +356,26 @@ These sit on the `style:graphic-properties` of the graphic style of a
 
 #### `desk:bend`
 
-- **Feature:** a connection line bent by its middle handle (OBJ-31).
-- **On:** `draw:connector`.
-- **Value:** a length: how far the middle of the line is pulled aside, to
-  the left of the way from the start to the end; negative to the right.
-- **Fallback:** `svg:d` draws the bent line, so other programs show it as
-  it is, without the handle.
+- Feature: a connection line whose middle handle was moved (OBJ-31).
+- On: `draw:connector`.
+- Value: a length. Of a curve (`draw:type="curve"`), how far the middle
+  of the line is pulled aside, to the left of the way from the start to the
+  end; negative to the right. Of a line with corners
+  (`draw:type="standard"`), how far the piece in the middle is from halfway
+  between the ends, to the right or down the page; negative to the left or
+  up.
+- Fallback: `svg:d` draws the line, so other programs show it as it is,
+  without the handle.
+
+#### `desk:start-offset`, `desk:end-offset`
+
+- Feature: how far a connection line keeps from the objects it joins
+  (OBJ-31).
+- On: `draw:connector`.
+- Value: a length, zero or more, from the outline of the object to the
+  end of the line. Absent, the line touches the object.
+- Fallback: `svg:x1` to `svg:y2` and `svg:d` are those of the line as it
+  is drawn.
 
 #### `desk:chart`
 

@@ -182,7 +182,7 @@ fn w095_templates_keep_their_connectors_and_leave_what_the_user_copied() {
             end: Some(b.id),
             from: (0, 0),
             to: (10_000, 10_000),
-            bend: Length::ZERO,
+            ..Connection::default()
         })),
         Frame::from_pt(72.0, 72.0, 100.0, 100.0),
     );

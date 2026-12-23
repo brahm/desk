@@ -123,7 +123,7 @@ NS-0089	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	NGRF
 NS-0090	Insert	Text	-	In	NOBJ-02 T132	mapped	C3	The Text Box button	same	test	-	-
 NS-0091	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	NOBJ-10 T160	mapped	C2	The Shape button > the 12 shapes and the line	same	test	-	-
 NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	Insert > Line > Line; Format > Style of a line > Start and End of the Line	moved	test	-	No ready-made arrow in the menu, as in Desk Writer (PS-0149)
-NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line > Connection Line	differs	screen	B-124	Desk has one kind of connection line, as in Desk Writer (PS-0152)
+NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen	same	test	-	-
 NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	-	planned	rule	-	-
 NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
@@ -237,7 +237,7 @@ NS-0203	Format	Shapes and Lines > Break Apart	-	In	NXVI-72 T160	added	C2	-	plann
 NS-0204	Format	Shapes and Lines > Save to My Shapes	-	In	NXVI-73 T160	added	C2	-	planned	rule	-	-
 NS-0205	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
 NS-0206	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
-NS-0207	Format	Shapes and Lines > Change Line Type	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	Active with a connection line selected; it has no submenu, and each use turns the line from curved to angled and back
+NS-0207	Format	Shapes and Lines > Change Line Type	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3. In Numbers it is active with a connection line selected, has no submenu, and each use turns the line from curved to angled and back
 NS-0208	Format	Image > Edit in Pixelmator Pro	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0209	Format	Image > Edit Mask, Reset Mask, Mask with Shape	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
 NS-0210	Format	Image > Generate from Image	-	Out	T159	-	-	-	out	rule	-	New in 16.0
@@ -356,7 +356,7 @@ NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape
 NS-0323	Menus: an image	Format > Image > Mask with Shape: Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Star, Polygon	-	In	NXVI-70 T155	added	C2	-	planned	rule	-	-
 NS-0324	Menus: an image	Format > Movie: Optimize for iPhone and iPad is inactive with an image	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
 NS-0325	Menus: an image	Format > Advanced: Create Image Style; Define as Media Placeholder (active)	-	In	NMOD-06 NXVI-77 T026 T169	added	C2	-	planned	rule	-	The media placeholder is on. The style of an image waits for the styles of objects (T169)
-NS-0326	Menus: a connection line	Format > Shapes and Lines: Change Line Type alone is active	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
+NS-0326	Menus: a connection line	Format > Shapes and Lines: Change Line Type alone is active	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 NS-0327	Menus: a connection line	Format gains the Sheet submenu when the object is on a sheet	-	In	NTAB-04 T039	mapped	done	The context menu of the tab of the sheet (Rename…, Duplicate, Move Left, Move Right, Delete)	moved	screen	B-136	Desk has no Format menu (D-022); Tab Color and Hide are rows of their own
 NS-0328	Menus: a pivot table	Edit, a value cell: Copy, Copy Snapshot, Paste, Paste and Match Style, Duplicate Selection, Select All, Deselect All and Select Parent are active; Cut, Delete, Clear All, Paste Formula Results and Edit Cell as Formula are not	-	In	NGNM-10 NXVI-42 T001 T101	added	C1 T3	-	planned	rule	-	-
 NS-0329	Menus: a pivot table	Insert: Comment and Equation… are inactive	-	In	NGNM-10 NXVI-42 T001 T101	added	C1 T3	-	planned	rule	-	-
@@ -613,7 +613,7 @@ NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; w
 NS-0561	Format: line	Style: Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	-	planned	rule	-	-
 NS-0562	Format: line	Arrange: Start X and Y, End X and Y in place of Size and Position	-	In	NOBJ-12 T171	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
 NS-0563	Format: line	Arrange: Rotate has the two Flip buttons, and Angle is inactive	-	In	NOBJ-12 T162	mapped	C2	Rotate and the two Flip buttons	by decision	test	-	Rotate turns a line in the three apps, as Keynote does (KS-0336, D-114)
-NS-0564	Format: line	Arrange: Connection with three buttons (Straight, Curved, Angled) and Offset of the Start and of the End	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
+NS-0564	Format: line	Arrange: Connection with three buttons (Straight, Curved, Angled) and Offset of the Start and of the End	-	In	NOBJ-12 T162	mapped	C2	Arrange tab > Connection: Straight, Curved, Corner, Start Offset, End Offset	same	test	-	B-124-shapes-and-lines AC-3 and AC-5
 NS-0565	Format: line	Arrange: Back, Front, Backward, Forward; Align; Distribute; Lock, Unlock; Group, Ungroup	-	In	NOBJ-12 T172	mapped	C2	The same tab	same	test	-	B-124 AC-1
 NS-0566	Format: a shape in point editing	Format > Shapes and Lines > Make Editable shows the points of the shape and a hint at the foot of the window (double-click a point to change between straight and curved lines; drag a midpoint to split a line and add a point)	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
 NS-0567	Format: a shape in point editing	The points are squares for a corner and circles for a curve; the one selected is red	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-

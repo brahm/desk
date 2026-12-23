@@ -2455,13 +2455,10 @@ mod tests {
         assert_eq!(object_at(&objects, 110.0, 118.0, 2.0, false), Some(0));
         assert_eq!(object_at(&objects, 10.0, 10.0, 2.0, false), None);
         // A bent connection line is hit along its curve (OBJ-31).
-        let (frame, bent) = desk_model::Connection::between(
-            (100.0, 120.0),
-            (200.0, 120.0),
-            desk_model::Length::from_points(20),
-            None,
-            None,
-        );
+        let (from, to) = ((100.0, 120.0), (200.0, 120.0));
+        let (frame, bent) = desk_model::Connection::default()
+            .pulled(from, to, (150.0, 100.0))
+            .between(from, to);
         let bent = PlacedObject::new(
             &Object::new(
                 NodeId::new(4).unwrap(),

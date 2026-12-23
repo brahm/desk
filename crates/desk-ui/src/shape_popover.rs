@@ -102,7 +102,7 @@ impl ShapePopover {
         for (label, action) in [
             (tr("Pe_n"), "win.draw-with-pen"),
             (tr("Dra_wing"), "win.insert-drawing"),
-            (tr("Connection L_ine"), "win.insert-connection"),
+            (tr("Connection L_ine"), "win.insert-curved-connection"),
         ] {
             let button = gtk::Button::builder()
                 .label(label)

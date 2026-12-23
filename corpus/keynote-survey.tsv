@@ -124,7 +124,7 @@ KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF
 KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	planned	rule	-	-
 KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	planned	rule	-	-
 KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	KOBJ-01 S103	mapped	C2	Insert > Shape > Line, one kind	planned	rule	-	-
-KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Shape > Connection Line, one kind	planned	rule	-	-
+KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 KS-0092	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Shape > Pen	planned	rule	-	-
 KS-0093	Insert	Highlight	-	In	KXVI-14 S160	added	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0094	Insert	Comment	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
@@ -197,7 +197,7 @@ KS-0160	Format	Shapes and Lines > Break Apart	-	In	KXVI-35 S101	added	C2	Arrange
 KS-0161	Format	Shapes and Lines > Save to My Shapes	-	In	KXVI-36 S101	added	C2	Arrange > Save to My Shapes…	planned	rule	-	-
 KS-0162	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	KXVI-35 S101	added	C2	Unite Shapes, Intersect Shapes, Subtract Shapes, Exclude Shapes, in Search Commands	planned	rule	-	-
 KS-0163	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	KOBJ-01 S102	mapped	C2	Arrange > Sharpen Path, Smooth Path	planned	rule	-	-
-KS-0164	Format	Shapes and Lines > Change Line Type	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
+KS-0164	Format	Shapes and Lines > Change Line Type	-	In	KXVI-39 S103	added	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 KS-0165	Format	Image > Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
 KS-0166	Format	Image > Edit Mask, Reset Mask	Shift-Cmd-M	In	KOBJ-01 S095	mapped	C2	Arrange > Mask with Shape (Shift+Ctrl+M) and Unmask	planned	rule	-	-
 KS-0167	Format	Image > Mask with Shape (submenu)	-	In	KXVI-34 S095	added	C2	Arrange > Mask with Shape	planned	rule	-	-
@@ -364,14 +364,14 @@ KS-0327	Format: shape	Style: Reflection and Opacity	-	In	KOBJ-01 S106	mapped	C2	
 KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
 KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	-	planned	rule	-	-
-KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
+KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	The tabs Style and Arrange	same	test	-	B-124-shapes-and-lines AC-3
 KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	-	planned	rule	-	-
 KS-0334	Format: connection line	Style: Shadow, Reflection, Opacity	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
 KS-0335	Format: connection line	Arrange: Start (X, Y) and End (X, Y)	-	In	KOBJ-04 S110	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
 KS-0336	Format: connection line	Arrange: Rotate (Angle, Flip)	-	In	KOBJ-04 S112	mapped	C2	Rotate and Flip	same	test	-	B-124 AC-3
-KS-0337	Format: connection line	Arrange: Connection, with Straight, Curved and Angled	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
-KS-0338	Format: connection line	Arrange: Offset of the start and of the end	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
+KS-0337	Format: connection line	Arrange: Connection, with Straight, Curved and Angled	-	In	KXVI-39 S103	added	C2	Arrange tab > Connection: Straight, Curved, Corner	same	test	-	B-124-shapes-and-lines AC-3
+KS-0338	Format: connection line	Arrange: Offset of the start and of the end	-	In	KXVI-39 S103	added	C2	Arrange tab > Connection: Start Offset, End Offset	same	test	-	B-124-shapes-and-lines AC-3 and AC-5
 KS-0339	Format: connection line	Ten stroke styles: solid, three kinds of dashes, round dots, chalk, three brushes and a pen cut on the slant; and the same eleven choices for each endpoint: none, triangle, circle, diamond, open arrow, notched arrow, square, open square, open circle, inverted triangle and bar	-	In	KOBJ-01 S103	mapped	C2	Style tab > Border and Endpoints: eight patterns and five line ends	differs	code	B-124	Read on the Mac on 22 December 2026
 KS-0340	Format: equation	The dialog Edit Equation: a field for LaTeX or MathML, a preview, Help, Cancel and Insert	Option-Cmd-E	In	KXVI-45 S113	added	C2	-	planned	rule	-	-
 KS-0341	Format: equation	Style: Size (48 pt) and Color	-	In	KXVI-45 S113	added	C2	-	planned	rule	-	-
@@ -843,7 +843,7 @@ KS-0806	Context menu: not read	The context menu of a drawing	-	In	KINT-17 S105	m
 KS-0807	Context menu: not read	The rows of the object list have no context menu	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0808	Handles	An object: eight white handles	-	In	KOBJ-04 S112	mapped	C2	A text box shows its handles when selected	planned	rule	-	-
 KS-0809	Handles	A selected table: the bar of the columns (A, B, C) and of the rows (1, 2, 3), the handle of the corner that selects the table, and the handles that add a column and a row	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-0810	Handles	A connection line: a handle at each end and a green handle for the curve	-	In	KXVI-39 S103	added	C2	-	planned	rule	-	-
+KS-0810	Handles	A connection line: a handle at each end and a green handle for the curve	-	In	KXVI-39 S103	added	C2	Three handles: one at each end and one in the middle that bends the line	same	test	-	B-124-shapes-and-lines AC-4
 KS-0811	Handles	A media placeholder and an image gallery: the media button at the corner	-	In	KMES-08 KXVI-32 S057 S098	added	S1 C2	-	planned	rule	-	-
 KS-0812	Handles	A movie: the play button over the frame; a sound: the speaker icon	-	In	KOBJ-09 KOBJ-06 S114 S115	mapped	C2	-	planned	rule	-	-
 KS-0813	Handles	The action Move: a red line to a transparent copy of the object, with a red diamond	-	In	KCMP-02 S139	mapped	S3	-	planned	rule	-	-

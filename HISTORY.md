@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Keep saved fills and My Shapes in one store with a lock (#540)
 * Show rulers and guides on a sheet (#539)
 * Snap what is resized, to sizes and spaces too (#538)
 * Give the guides their menu, and one to page templates (#537)
