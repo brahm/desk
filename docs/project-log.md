@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Point the tail of a balloon anywhere and change its width (#551)
+
+##### What this changes
+
+A quote bubble and a callout have the three green controls of iWork, in Desk Writer, Desk Tables and Desk Slides: the corners, the point of the tail and the width of its base.
+
+- The point of the tail goes anywhere around the body. The tail comes out of the edge nearest to it, also at a corner and at a round end.
+- The body stays where it is while the tail moves, and the frame of the object goes around both. This holds for a rotated balloon too.
+- With its point in the body, a balloon has no tail, and the point can be dragged out again.
+- The Inspector has Tail Angle, Tail Length and Tail Width. They take the place of Tail Position and of a length in percent.
+
+This is the twelfth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- W113 has new tests, and its reading on the Mac no longer has a gap.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-41 to AC-44.
+- B-114 is done. B-284 is new.
+
+##### Decisions assumed
+
+- D-130: where the tail comes out of the body, how the frame follows it, and what the Inspector shows. The Mac was off, so B-283 reads where Pages 16.0 puts the base.
+
+##### How it was tested
+
+- Tests of the geometry put the point on each side, at the corners and in the body, and check the outline, the frame, the angle, the length and the width.
+- Other tests drag the point of a balloon, rotated or not, and check that the body stays and that one step undoes it.
+- A file keeps the tail, and a balloon of an older file reads as before.
+- The controls were dragged with the mouse in Desk Writer, and each step was captured.
+- The unit tests of the changed crates, the interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Medium. The setting of a balloon in ODF has more numbers. An older Desk opens a balloon of a new file as a drawn shape, with the same look and without its controls.
+
+##### Left undone
+
+- The tail of a balloon in the files of iWork and of Word is B-284, in C6.
+- The curved shadow (B-115) and the menu of a drawing (B-158) stay in part 5, in C2. Both need a reading on the Mac.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the extensions of ODF, the backlog, the matrix, the manual, and the records of the pull request before.
+
 #### Draw curves with the pen and go on from an open shape (#550)
 
 ##### What this changes
