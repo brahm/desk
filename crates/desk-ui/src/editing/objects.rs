@@ -22,8 +22,8 @@ use std::sync::Arc;
 
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{
-    Anchor, Connection, ConnectionKind, Distribution, Document, Edit, Fill, Frame, GraphicStyle,
-    Layer, Length, LineEnd, ModelError, NodeId, Object, ObjectAlignment, ObjectKind,
+    Adjustments, Anchor, Connection, ConnectionKind, Distribution, Document, Edit, Fill, Frame,
+    GraphicStyle, Layer, Length, LineEnd, ModelError, NodeId, Object, ObjectAlignment, ObjectKind,
     ObjectStyleKind, Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
 };
 use gtk::gdk;
@@ -1667,6 +1667,29 @@ impl TextEditor {
             object.picture.alpha = std::sync::Arc::from([]);
             object.picture.alpha_kept = None;
         });
+    }
+
+    /// Changes one adjustment of the selected image, named `what` (OBJ-07).
+    /// The moves of one slider in a row are one step to undo.
+    pub fn adjust_image(&self, what: &'static str, change: impl FnOnce(&mut Adjustments)) {
+        let ids = self.selected_objects();
+        let [id] = ids[..] else { return };
+        let Some(mut object) = self.shown_object(id) else {
+            return;
+        };
+        let before = object.picture.adjust;
+        change(&mut object.picture.adjust);
+        if !matches!(object.kind, ObjectKind::Image(_))
+            || object.locked
+            || object.picture.adjust == before
+        {
+            return;
+        }
+        let steps = || self.state.borrow().editor.recorded();
+        let going_on = self.state.borrow().adjusted == Some((what, id, steps()));
+        self.edit_objects("Adjust Image", vec![object], going_on);
+        let steps = steps();
+        self.state.borrow_mut().adjusted = Some((what, id, steps));
     }
 
     /// Whether Instant Alpha is on.

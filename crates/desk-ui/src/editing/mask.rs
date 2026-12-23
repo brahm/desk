@@ -441,7 +441,7 @@ impl TextEditor {
     }
 
     /// An object of the document, framed on its page also in a group.
-    fn shown_object(&self, id: NodeId) -> Option<Object> {
+    pub(super) fn shown_object(&self, id: NodeId) -> Option<Object> {
         let state = self.state.borrow();
         state.editor.document().objects().shown(id)
     }

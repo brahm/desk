@@ -709,6 +709,7 @@ def main():
     shape_library(work)
     mask_from_the_menu(work)
     mask_on_the_page(work)
+    adjust_the_image(work)
     different_objects(work)
     gnome_window(work)
     two_level_inspector(work)
@@ -1474,7 +1475,8 @@ def instant_alpha_of_a_picture(work):
             lambda: inspector_node(app, "Take Out a Color"),
         )
         check("a selected picture offers Instant Alpha", True)
-        Atspi.Action.do_action(button, 0)
+        reveal(button, "Alpha.odt")
+        click_node(button, "Alpha.odt")
         time.sleep(0.5)
         geometry = subprocess.run(
             ["xdotool", "search", "--name", "Alpha.odt", "getwindowgeometry", "--shell"],
@@ -2902,6 +2904,76 @@ def drag(start, end):
         time.sleep(0.05)
     subprocess.run(["xdotool", "mouseup", "1"], check=True)
     time.sleep(0.5)
+
+
+def adjust_the_image(work):
+    """The Adjust Image window opens from the Image tab, its sliders and
+    the markers of its levels change the image, and Reset Image takes the
+    adjustments away (B-124, W110)."""
+    picture = (
+        b'<draw:frame text:anchor-type="page" text:anchor-page-number="1" '
+        b'svg:x="96pt" svg:y="200pt" svg:width="300pt" svg:height="200pt">'
+        b'<draw:image xlink:href="Pictures/gray.png" xlink:type="simple"/></draw:frame>'
+    )
+    name = "Adjusted.odt"
+    writer, app, letter = open_with_a_shape(
+        work, name, picture, {"Pictures/gray.png": png(24, 16, (128, 128, 128))}
+    )
+
+    def slider(title):
+        """The slider of a title in the window, which is drawn last."""
+        def look():
+            found = [
+                n for n in walk(app)
+                if n.get_role() == Atspi.Role.SLIDER and n.get_name() == title and showing(n)
+            ]
+            return found[-1] if found else None
+        return wait_for(f"the {title} slider", look)
+
+    def saved(pattern):
+        press("ctrl+s")
+        return wait_for(pattern, lambda: saved_content(letter, pattern))
+
+    try:
+        row = wait_for("the Adjust Image row", lambda: inspector_node(app, "Adjust Image…"))
+        exposure = extents(slider("Exposure"))
+        x, y = window_origin(name)
+        # The wheel over a slider scrolls the tab and leaves its value.
+        place = (str(x + exposure.x + exposure.width // 2), str(y + exposure.y + exposure.height // 2))
+        subprocess.run(["xdotool", "mousemove", "--sync", *place, "click", "5"], check=True)
+        time.sleep(0.5)
+        check(
+            "the wheel over a slider leaves its value (B-124)",
+            Atspi.Value.get_current_value(slider("Exposure")) == 0,
+        )
+        reveal(row, name)
+        click_node(row, name)
+        wait_for("the window", lambda: showing_named(app, "Auto Levels"))
+        check("Adjust Image opens its window (W110)", True)
+        Atspi.Value.set_current_value(slider("Shadows"), 40.0)
+        Atspi.Value.set_current_value(slider("Exposure"), -20.0)
+        middle = slider("Middle Point")
+        box = extents(middle)
+        x, y = window_origin(name)
+        click(x + box.x + box.width // 2, y + box.y + box.height // 2)
+        press("Right", "Right", "Right", "Right", "Right")
+        press("Escape")
+        wait_for("the window closed", lambda: showing_named(app, "Auto Levels") is None)
+        saved(r'desk:image-tone="0 40 0"')
+        check("a slider of the window is saved (W110)", True)
+        gamma = saved(r'draw:gamma="([\d.]+)%"').group(1)
+        check("the middle marker moves with the arrow keys (W110)", float(gamma) != 100)
+        check("the Exposure is saved (W110)", saved_content(letter, r'desk:[a-z-]+="[^"]*-20'))
+        reset = wait_for("the Reset Image row", lambda: inspector_node(app, "Reset Image"))
+        reveal(reset, name)
+        click_node(reset, name)
+        time.sleep(0.5)
+        press("ctrl+s")
+        wait_for("the image as it was", lambda: not saved_content(letter, "desk:image-tone|draw:gamma"))
+        check("Reset Image takes the adjustments away (B-124)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
 
 
 def mask_on_the_page(work):

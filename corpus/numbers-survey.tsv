@@ -285,7 +285,7 @@ NS-0251	View	Show / Hide Participant Cursors	-	Out	T180	-	-	-	out	rule	-	-
 NS-0252	View	Show Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0253	View	Show Sort & Filter Tools	-	In	NTAB-24 T009	mapped	T3	Inspector > Data	moved	screen	B-138	The tabs are there and inactive until phase T3
 NS-0254	View	Show Colors	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
-NS-0255	View	Show Adjust Image	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
+NS-0255	View	Show Adjust Image	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…	same	test	-	B-124-images AC-16
 NS-0256	View	Show Music Browser	-	In	NINT-14 T011	mapped	C2	Media button > Music	same	test	-	-
 NS-0257	View	Show Photo and Video Browser	-	In	NINT-14 T011	mapped	C2	Media button > Photos, Movies	same	test	-	-
 NS-0258	View	Zoom > Zoom In	Shift-Cmd-.	In	NINT-04 T014	mapped	B1	The + of the zoom control (Ctrl++)	same	test	-	GNOME key (D-022)
@@ -568,8 +568,8 @@ NS-0531	Format: image	Image: File Info with the name and Replace	-	In	NOBJ-09 T1
 NS-0532	Format: image	Image: Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	T159	-	-	-	out	rule	-	New in 16.0; inactive with no subscription
 NS-0533	Format: image	Image: Edit Mask	-	In	NOBJ-09 T155	mapped	C2	Image tab > Edit Mask	same	test	-	B-124-images AC-14
 NS-0534	Format: image	Image: Remove Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
-NS-0535	Format: image	Image: Adjustments (Exposure, Saturation, Enhance, the advanced button, Reset)	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
-NS-0536	Format: image	Image: Description	-	In	NXVI-69 T155	added	C2	-	planned	rule	-	-
+NS-0535	Format: image	Image: Adjustments (Exposure, Saturation, Enhance, the advanced button, Reset)	-	In	NOBJ-09 T157	mapped	C2	Image tab: Exposure and Saturation, each with a slider and a field, Enhance, Adjust Image… and Reset Image	same	test	-	B-124-images AC-16 and AC-18
+NS-0536	Format: image	Image: Description	-	In	NXVI-69 T155	added	C2	Image tab > Description	same	test	-	B-124-images AC-14
 NS-0537	Format: equation	Edit Equation: the field for LaTeX or MathML, the live preview, help, Cancel, Insert	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
 NS-0538	Format: equation	The equation is an object with two handles	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
 NS-0539	Format: equation	Style: Size, Color, Border, Shadow, Reflection, Opacity, Title, Caption	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
@@ -619,11 +619,11 @@ NS-0566	Format: a shape in point editing	Format > Shapes and Lines > Make Editab
 NS-0567	Format: a shape in point editing	The points are squares for a corner and circles for a curve; the one selected is red	-	In	NOBJ-10 T161	mapped	C2	The same	same	test	-	B-124-shapes-and-lines AC-31
 NS-0568	Format: a shape in point editing	Make Smooth Point, Make Sharp Point and Make Bézier Point act on the point selected	-	In	NOBJ-10 T161	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 NS-0569	Format: a shape in point editing	In point editing the sidebar shows Style and Text, with no Arrange tab	-	In	NOBJ-10 T161	mapped	C2	Style, Text and Arrange stay	by decision	screen	-	The approved mockup 246 keeps the three tabs (D-064)
-NS-0570	Adjust Image window	The histogram with Levels, from 0% to 100%, and three handles	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
-NS-0571	Adjust Image window	Exposure, Contrast, Saturation	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
-NS-0572	Adjust Image window	Highlights, Shadows, Sharpness, De-noise	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
-NS-0573	Adjust Image window	Temperature, Tint	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
-NS-0574	Adjust Image window	Enhance and Reset	-	In	NOBJ-09 T157	mapped	C2	-	planned	rule	-	-
+NS-0570	Adjust Image window	The histogram with Levels, from 0% to 100%, and three handles	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…: the histogram and three markers	same	test	-	B-124-images AC-17
+NS-0571	Adjust Image window	Exposure, Contrast, Saturation	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…: Exposure, Contrast and Saturation	same	test	-	B-124-images AC-16
+NS-0572	Adjust Image window	Highlights, Shadows, Sharpness, De-noise	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…: Highlights, Shadows, Sharpness and De-noise	same	test	-	B-124-images AC-16. What each slider does to a color is read with B-286 (D-133)
+NS-0573	Adjust Image window	Temperature, Tint	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…: Temperature and Tint	same	test	-	B-124-images AC-16
+NS-0574	Adjust Image window	Enhance and Reset	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…: Enhance and Reset Image	same	test	-	B-124-images AC-16 and AC-19
 NS-0575	Insert > Record Audio	A floating panel named Record Audio at the foot of the sheet, with a close button and the red record button	-	In	NXVI-71 T165	added	C2	-	planned	rule	-	Read again on 17 December with the microphone; macOS asked nothing before the recording started
 NS-1750	Insert > Record Audio	While it records: the time beside the name of the panel, a waveform that grows with a playhead, and a stop button in place of the record button	-	In	NXVI-71 T165	added	C2	-	planned	rule	-	Read on 17 December
 NS-0576	Insert > Record Audio	The panel after a recording: play, trim, Insert	-	In	NXVI-71 T165	added	C2	-	planned	rule	-	Read on 17 December after a recording of seven seconds: Edit at the top, the waveform, Play, the record button and Insert. The trimming is in the sheet that Edit opens

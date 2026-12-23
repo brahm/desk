@@ -114,7 +114,7 @@ impl MediaGroup {
             .title(tr("Movie and Sound"))
             .header_suffix(&play)
             .build();
-        group.add(&crate::replace_file::row(
+        group.add(&crate::replace_file::compact_row(
             editor.clone(),
             crate::replace_file::Replaced::Media,
         ));

@@ -64,10 +64,35 @@ The Image tab and the menu:
 - AC-15. The context menu of an object in the text has no order, no
   alignment, no Duplicate, no Lock and no Add Link (PS-3282).
 
+The adjustments (D-133):
+
+- AC-16. Adjust Image… opens a window with the Levels and a slider for each
+  of Exposure, Brightness, Contrast, Saturation, Highlights, Shadows,
+  Sharpness, De-noise, Temperature and Tint, then Enhance and Reset Image.
+  It follows the selected image, with Undo too. The Image tab has Exposure
+  and Saturation. Highlights, Shadows, Sharpness and De-noise start at the
+  left, at 0. An image of a file whose sharpness is below zero shows that
+  number, and its slider goes down to -100.
+- AC-17. The Levels show the histogram of the red, the green and the blue of
+  the image over three markers: the black, the middle and the white. A drag
+  or the arrow keys move them. The middle keeps its part of the way between
+  the two others when one of them moves. Auto Levels sets the black and the
+  white from the image.
+- AC-18. A slider and the field beside it say the same number. A typed
+  number is held within the ends of the slider. The wheel over a slider
+  scrolls the tab and leaves the value.
+- AC-19. The moves of one slider in a row are one step to undo, named Adjust
+  Image. Reset Image takes the adjustments off and is off when there are
+  none.
+- AC-20. The middle, Highlights, Shadows and De-noise are saved in the file
+  and read back within their ends. The page, the PDF and the print show them.
+
 ## Out of this item
 
-- The name of the file, the window Adjust Image and the image gallery come
-  in the next pull requests of the part.
+- The name of the file and the image gallery come in the next pull requests
+  of the part.
+- What each slider of iWork 16.0 does to a color is read with B-286, where
+  D-133 chose.
 - What Pages does with the slider, the handles of the image and a mask
   outside the image is read with B-285, where D-132 chose.
 - Auto-Crop asks for a subscription, so it is out of scope (D-004).

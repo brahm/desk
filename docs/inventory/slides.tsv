@@ -98,7 +98,7 @@ S093	3.7 Paragraph, lists and columns	Reorder items by dragging	Different	15.4	D
 S094	3.7 Paragraph, lists and columns	Text columns	Equal	Equal in both	-	In	Started	-	C3	Columns of Writer
 S095	3.8 Objects: images and shapes	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Started	-	C2	Images of Writer (without SVG and HEIC)
 S096	3.8 Objects: images and shapes	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed	C2	That of the 15 uses AI; the Instant Alpha of Writer holds
-S097	3.8 Objects: images and shapes	Image adjustments	Different	15.4	D-001	In	Started	-	C2	Adjust Image of Writer
+S097	3.8 Objects: images and shapes	Image adjustments	Different	15.4	D-001	In	Done	-	C2	Adjust Image of Writer
 S098	3.8 Objects: images and shapes	Image gallery	Only 15	15.4	D-001	In	Missing	-	C2	Image gallery
 S099	3.8 Objects: images and shapes	AI for images 🤖🌐💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	AI for images
 S100	3.8 Objects: images and shapes	Image Playground 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Image Playground

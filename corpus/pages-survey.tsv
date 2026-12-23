@@ -528,7 +528,7 @@ PS-0499	Image > Image	Adjustments: Exposure, Saturation, Enhance, the button of 
 PS-0500	Image > Image	Description (for assistive technology)	-	In	GNM-04	Description	same	presence	B-133	-
 PS-0501	Image > Image (Desk only)	Reduce File Size button	-	In	OBJ-05	Image tab	same	test	-	Pages has it in File > Reduce File Size
 PS-0502	Image > Arrange	As the shape, with Original Size	-	In	OBJ-33	As the shape, with Original Size	same	test	-	-
-PS-0503	Adjust Image window	Histogram with the three markers of Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature, Tint; Enhance and Reset	-	In	OBJ-07	Adjust Image dialog: Black Point, White Point, Auto Levels, Brightness, Contrast, Temperature, Tint, Sharpness	differs	screen	B-124	Seen on screen (z2-adjust): no histogram; Highlights, Shadows and De-noise are absent; Exposure and Saturation are in the pane only
+PS-0503	Adjust Image window	Histogram with the three markers of Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature, Tint; Enhance and Reset	-	In	OBJ-07	Image tab > Adjust Image…: the histogram of the three colors, the three markers and Auto Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature and Tint; Enhance and Reset Image	same	test	-	B-124-images AC-16 to AC-19. What each slider does to a color is read with B-286 (D-133)
 PS-0504	Image gallery > Gallery	List of the images with + to add one and an Image Description for each	-	In	PXV-23	Gallery tab: Add Images…, Image Description; "Add images with +, or drop them on the gallery"	same	screen	-	Seen on screen (z-gallery). The pane of Pages was not read on the Mac (00-cobertura); its side comes from the guide
 PS-0505	Image gallery > Gallery	Reorder the images by dragging them in the list	-	In	PXV-23	Gallery tab: Move Up and Move Down on each row	differs	code	B-124	Code (gallery_pane.rs): the rows move with two buttons and are not dragged. The list of Pages was not dragged on the Mac
 PS-0506	Image gallery > Gallery	Captions: Individual caption per image, or Same caption for all images	-	In	PXV-23	Caption for Each Image switch	same	screen	-	Seen on screen (z-gallery)
@@ -724,7 +724,7 @@ PS-0695	View	Zoom menu of the View menu: One Page, Two Pages, Zoom In, Zoom Out,
 PS-0696	View	Zoom button menu: One Page, Two Pages, 25% to 400%, Fit Width, Fit Page	-	In	INT-07	Menu of the zoom level	same	test	-	-
 PS-0697	View: windows	Arrange Tools window	-	In	OBJ-24 OBJ-26	Arrange tab of the pane	same	test	-	GNOME form (INT-13, path C: one inspector)
 PS-0698	View: windows	Colors window	-	In	INT-16	Color buttons of the pane; Ctrl+Shift+C	same	test	-	GNOME form (INT-16, path D)
-PS-0699	View: windows	Adjust Image window	-	In	OBJ-07	Image tab > Adjust Image…: Levels (Black Point, White Point, Auto Levels), Brightness, Contrast, Temperature, Tint, Sharpness	differs	screen	B-124	Seen on screen (z2-adjust): no histogram, no Exposure, Saturation, Highlights, Shadows or De-noise in the window
+PS-0699	View: windows	Adjust Image window	-	In	OBJ-07	Image tab > Adjust Image…, a window over the document	same	test	-	B-124-images AC-16
 PS-0700	View: windows	Music browser; Photos and Videos browser	-	In	INT-14	Media button: Media Browser with folders	by decision	rule	-	Folders of the user in place of the libraries of the Apple apps (D-005, D-103)
 PS-0701	View: windows	Content Hub	-	Out	-	-	out	rule	-	D-004
 PS-0702	View: windows	Activity pane; Sync Status	-	Out	-	-	out	rule	-	Collaboration and iCloud (D-004)

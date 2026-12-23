@@ -267,6 +267,18 @@ pub struct Adjustments {
     pub black: u8,
     /// The value that becomes white: the right handle of the levels.
     pub white: u8,
+    /// The value that becomes the middle gray, in percent of the way from
+    /// the black to the white: the middle handle of the levels, from 1 to
+    /// 99.
+    pub middle: u8,
+    /// How much detail comes back to the light parts, which darken, from 0
+    /// to 100.
+    pub highlights: u8,
+    /// How much detail comes back to the dark parts, which lighten, from 0
+    /// to 100.
+    pub shadows: u8,
+    /// How much of the grain is smoothed, from 0 to 100.
+    pub denoise: u8,
 }
 
 impl Default for Adjustments {
@@ -281,6 +293,10 @@ impl Default for Adjustments {
             sharpness: 0,
             black: 0,
             white: 255,
+            middle: 50,
+            highlights: 0,
+            shadows: 0,
+            denoise: 0,
         }
     }
 }
@@ -291,18 +307,19 @@ impl Adjustments {
         *self == Self::default()
     }
 
-    /// Whether the colors of each pixel change, apart from the sharpness,
-    /// which takes its neighbors.
+    /// Whether the colors of each pixel change, apart from the sharpness
+    /// and the grain, which take its neighbors.
     pub fn changes_colors(&self) -> bool {
         Self {
             sharpness: 0,
+            denoise: 0,
             ..*self
         } != Self::default()
     }
 
     /// The color of a pixel, adjusted, in straight (not premultiplied)
-    /// red, green and blue from 0 to 1. The sharpness is not applied: it
-    /// takes the pixels around.
+    /// red, green and blue from 0 to 1. The sharpness and the grain are not
+    /// applied: they take the pixels around.
     pub fn apply(&self, [r, g, b]: [f32; 3]) -> [f32; 3] {
         let unit = |v: i8| f32::from(v) / 100.0;
         // The levels first, as the histogram of the window shows the
@@ -311,7 +328,12 @@ impl Adjustments {
         let black = self.black.min(254);
         let low = f32::from(black) / 255.0;
         let high = f32::from(self.white.max(black + 1)) / 255.0;
-        let level = |v: f32| ((v - low) / (high - low)).clamp(0.0, 1.0);
+        // One over the gamma that takes the middle to one half.
+        let power = 1.0 / self.gamma();
+        let level = |v: f32| {
+            let v = ((v - low) / (high - low)).clamp(0.0, 1.0);
+            if self.middle == 50 { v } else { v.powf(power) }
+        };
         let (r, g, b) = (level(r), level(g), level(b));
         let exposure = 2f32.powf(unit(self.exposure) * 2.0);
         let (warm, tint) = (unit(self.temperature) * 0.15, unit(self.tint) * 0.15);
@@ -325,9 +347,37 @@ impl Adjustments {
         for v in &mut rgb {
             *v = (*v - 0.5) * contrast + 0.5 + brightness;
         }
+        if self.highlights > 0 || self.shadows > 0 {
+            rgb = self.toned(rgb.map(|v| v.clamp(0.0, 1.0)));
+        }
         let gray = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
         let saturation = 1.0 + unit(self.saturation);
         rgb.map(|v| (gray + (v - gray) * saturation).clamp(0.0, 1.0))
+    }
+
+    /// The gamma of the levels: the exponent over one that takes the middle
+    /// to one half, as `draw:gamma` of ODF gives it.
+    pub fn gamma(&self) -> f32 {
+        (f32::from(self.middle.clamp(1, 99)) / 100.0).ln() / 0.5f32.ln()
+    }
+
+    /// The middle of the levels for a gamma, the inverse of `gamma`.
+    pub fn middle_of(gamma: f32) -> u8 {
+        (0.5f32.powf(gamma) * 100.0).round().clamp(1.0, 99.0) as u8
+    }
+
+    /// A color with the light parts darker and the dark parts lighter, by
+    /// Highlights and Shadows. Black and white stay, and a lighter color
+    /// stays lighter.
+    fn toned(&self, rgb: [f32; 3]) -> [f32; 3] {
+        let part = |v: u8| f32::from(v.min(100)) / 100.0 * 2.0;
+        let y = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        if y <= 0.0 {
+            return rgb;
+        }
+        let lifted = y + part(self.shadows) * y * (1.0 - y).powi(3);
+        let toned = lifted - part(self.highlights) * (1.0 - lifted) * lifted.powi(3);
+        rgb.map(|v| v * toned / y)
     }
 
     /// Enhance (W110): the exposure and the saturation that bring a
@@ -1820,6 +1870,49 @@ mod tests {
             ..Adjustments::default()
         };
         assert!(!sharp.is_none() && !sharp.changes_colors());
+    }
+
+    #[test]
+    fn obj_07_the_middle_the_highlights_and_the_shadows() {
+        let gray = |a: Adjustments, v: f32| a.apply([v; 3])[0];
+        // The middle handle goes to one half, and the ends stay.
+        let a = Adjustments {
+            middle: 25,
+            ..Adjustments::default()
+        };
+        assert!((gray(a, 0.25) - 0.5).abs() < 0.001);
+        assert!(gray(a, 0.0) == 0.0 && gray(a, 1.0) == 1.0);
+        for middle in 1..100 {
+            let a = Adjustments {
+                middle,
+                ..Adjustments::default()
+            };
+            assert_eq!(Adjustments::middle_of(a.gamma()), middle);
+        }
+        let shadows = Adjustments {
+            shadows: 100,
+            ..Adjustments::default()
+        };
+        let highlights = Adjustments {
+            highlights: 100,
+            ..Adjustments::default()
+        };
+        assert!(gray(shadows, 0.1) > 0.2 && gray(shadows, 0.9) < 0.91);
+        assert!(gray(highlights, 0.9) < 0.8 && gray(highlights, 0.1) > 0.09);
+        // A lighter gray stays lighter, with both at the most.
+        let both = Adjustments {
+            highlights: 100,
+            ..shadows
+        };
+        let steps: Vec<f32> = (0..=255).map(|v| gray(both, v as f32 / 255.0)).collect();
+        assert!(steps.windows(2).all(|w| w[1] > w[0]), "{steps:?}");
+        assert!(steps[0] == 0.0 && (steps[255] - 1.0).abs() < 1e-6);
+        // The grain takes the pixels around.
+        let grain = Adjustments {
+            denoise: 50,
+            ..Adjustments::default()
+        };
+        assert!(!grain.is_none() && !grain.changes_colors());
     }
 
     #[test]

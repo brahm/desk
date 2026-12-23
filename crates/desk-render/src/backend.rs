@@ -498,16 +498,7 @@ impl Painter {
                         continue;
                     };
                     let surface = self.limited(cr, surface, (*width, *height));
-                    cr.save()?;
-                    cr.translate(f64::from(*x), f64::from(*y));
-                    cr.scale(
-                        f64::from(*width) / f64::from(surface.width().max(1)),
-                        f64::from(*height) / f64::from(surface.height().max(1)),
-                    );
-                    cr.set_source_surface(&surface, 0.0, 0.0)?;
-                    cr.source().set_filter(cairo::Filter::Good);
-                    cr.paint()?;
-                    cr.restore()?;
+                    paint_surface(cr, &surface, (*x, *y, *width, *height))?;
                 }
                 Item::Model { model, rect } => {
                     let (x, y, width, height) = *rect;
@@ -1348,7 +1339,21 @@ fn paint_surface(
     );
     cr.set_source_surface(surface, 0.0, 0.0)?;
     cr.source().set_filter(cairo::Filter::Good);
-    cr.paint()?;
+    if matches!(cr.target().type_(), cairo::SurfaceType::Image) {
+        // An enlarged picture ends at its edge, and does not fade out
+        // into what is around it. A PDF keeps the file of the picture,
+        // and its reader draws the edge.
+        cr.source().set_extend(cairo::Extend::Pad);
+        cr.rectangle(
+            0.0,
+            0.0,
+            f64::from(surface.width()),
+            f64::from(surface.height()),
+        );
+        cr.fill()?;
+    } else {
+        cr.paint()?;
+    }
     cr.restore()?;
     Ok(())
 }
@@ -1405,6 +1410,12 @@ pub fn adjusted_surface(
             pixel[3] = (a * 255.0).round() as u8;
         }
     }
+    if adjust.denoise > 0 {
+        let mut data = surface
+            .data()
+            .map_err(|_| RenderError::Cairo(cairo::Error::SurfaceFinished))?;
+        smooth_grain(&mut data, w, h, stride, adjust.denoise);
+    }
     if adjust.sharpness != 0 {
         let mut data = surface
             .data()
@@ -1415,6 +1426,46 @@ pub fn adjusted_surface(
     match kept {
         Some(kept) => keep_inside(&surface, kept),
         None => Ok(surface),
+    }
+}
+
+/// Smooths the grain of premultiplied pixels: each becomes the mean of
+/// those around it that are close to it, so that an edge stays (OBJ-07).
+fn smooth_grain(data: &mut [u8], w: usize, h: usize, stride: usize, denoise: u8) {
+    const REACH: usize = 2;
+    let near = 6 + i32::from(denoise.min(100)) * 42 / 100;
+    let source = data.to_vec();
+    let row = |y: usize| source.get(y * stride..).and_then(|r| r.get(..w * 4));
+    for y in 0..h {
+        let rows: Vec<&[[u8; 4]]> = (y.saturating_sub(REACH)..(y + REACH + 1).min(h))
+            .filter_map(row)
+            .map(|r| r.as_chunks::<4>().0)
+            .collect();
+        let (Some(own), Some(out)) = (
+            row(y).map(|r| r.as_chunks::<4>().0),
+            data.get_mut(y * stride..).and_then(|r| r.get_mut(..w * 4)),
+        ) else {
+            continue;
+        };
+        for (x, (pixel, out)) in own.iter().zip(out.as_chunks_mut::<4>().0).enumerate() {
+            let own = pixel.map(i32::from);
+            let (mut sums, mut count) = ([0i32; 4], 0i32);
+            for row in &rows {
+                let around = row.get(x.saturating_sub(REACH)..(x + REACH + 1).min(w));
+                for other in around.unwrap_or_default() {
+                    let other = other.map(i32::from);
+                    let close = (0..4).all(|c| (other[c] - own[c]).abs() <= near);
+                    if close {
+                        for (sum, v) in sums.iter_mut().zip(other) {
+                            *sum += v;
+                        }
+                        count += 1;
+                    }
+                }
+            }
+            // The pixel itself is always close.
+            *out = sums.map(|sum| ((sum + count / 2) / count.max(1)) as u8);
+        }
     }
 }
 
@@ -2121,6 +2172,26 @@ mod picture_tests {
         "0014010100000000000000000000000000000005ffc400141101000000000000",
         "00000000000000000000ffda000c03010002110311003f009005997fffd9",
     );
+
+    #[test]
+    fn obj_01_an_enlarged_picture_ends_at_its_edge() {
+        let solid = |side: i32| {
+            let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, side, side).unwrap();
+            let cr = Context::new(&surface).unwrap();
+            cr.set_source_rgb(0.0, 0.0, 0.0);
+            cr.paint().unwrap();
+            surface
+        };
+        let mut page = cairo::ImageSurface::create(cairo::Format::ARgb32, 60, 60).unwrap();
+        {
+            let cr = Context::new(&page).unwrap();
+            paint_surface(&cr, &solid(2), (10.0, 10.0, 40.0, 40.0)).unwrap();
+        }
+        let stride = page.stride() as usize;
+        let data = page.data().unwrap();
+        let opacity = |x: usize| data[30 * stride + x * 4 + 3];
+        assert_eq!([9, 10, 30, 49, 50].map(opacity), [0, 255, 255, 255, 0]);
+    }
 
     #[test]
     fn the_pictures_used_least_lately_are_left_out_first() {

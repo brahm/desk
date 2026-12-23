@@ -349,7 +349,7 @@ Double-click a shape to type text in it. Double-click its border, or choose *Mak
 
 *Media* in the header bar, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>, adds a picture, a movie or a sound. You can also drop a file on the page. Desk Writer takes PNG, JPEG, GIF, TIFF, HEIC, SVG (kept as vectors) and PDF.
 
-- Adjust. The *Image* tab has *Exposure*, *Saturation* and *Enhance*; *Adjust Image* adds levels with their histogram, contrast, temperature and sharpness.
+- Adjust. The *Image* tab has *Exposure*, *Saturation* and *Enhance*; *Adjust Image* opens a window with the other adjustments: the levels under the histogram of the picture, brightness, contrast, highlights, shadows, sharpness, noise, temperature and tint. *Reset Image* takes them all off.
 - Mask. *Edit Mask* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>), or a double click on the picture, shows on the page which part of it shows. Drag the handles to change the mask, or press *Move the Image* in the bar below to move the picture under it, and set its size with the slider. *Done* ends it, and *Reset Mask* shows the whole picture again.
 - Mask with a shape. *Mask with Shape* crops the picture to a star, an oval or another shape, whose green points still work. With a picture and a shape selected, *Mask with Selection* uses that shape.
 - Instant Alpha. Drag over a colour of the picture to make it transparent, such as the sky behind a building. *Reset*, in the bar below the picture, brings the colours back.

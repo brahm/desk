@@ -682,9 +682,9 @@ def _markers(cr, w, _h):
 
 def adjust_dialog(win):
     """Adjust Image: the histogram of the three colours, the three markers
-    of the levels, and the nine adjustments."""
+    of the levels, and the ten adjustments."""
     levels = vbox(drawing(380, 110, _histogram, hexpand=True), drawing(380, 16, _markers, hexpand=True), spacing=2)
-    middle = [slider(n, 50, '0') for n in ('Exposure', 'Contrast', 'Saturation')]
+    middle = [slider(n, 50, '0') for n in ('Exposure', 'Brightness', 'Contrast', 'Saturation')]
     left = [slider(n, 0, '0') for n in ('Highlights', 'Shadows', 'Sharpness', 'De-noise')]
     tone = [slider(n, 50, '0') for n in ('Temperature', 'Tint')]
     page = Adw.PreferencesPage()

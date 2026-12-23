@@ -22,18 +22,33 @@ pub enum Replaced {
     Model,
 }
 
-/// The row with the Replace button of a tab of the Inspector.
-pub fn row(editor: EditorOf, replaced: Replaced) -> crate::compact::ActionRow {
+/// The Replace button of a tab of the Inspector.
+fn button(editor: EditorOf, replaced: Replaced) -> gtk::Button {
     let button = gtk::Button::builder()
         .label(tr("Replace…"))
         .valign(gtk::Align::Center)
         .build();
+    button.connect_clicked(move |button| choose(button, editor.clone(), replaced));
+    button
+}
+
+/// The row with the Replace button of a tab of compact rows.
+pub fn compact_row(editor: EditorOf, replaced: Replaced) -> crate::compact::ActionRow {
     let row = crate::compact::ActionRow::builder()
         .title(tr("File"))
         .subtitle(tr("Another file, in the same place"))
         .build();
-    row.add_suffix(&button);
-    button.connect_clicked(move |button| choose(button, editor.clone(), replaced));
+    row.add_suffix(&button(editor, replaced));
+    row
+}
+
+/// The row with the Replace button of a tab.
+pub fn row(editor: EditorOf, replaced: Replaced) -> adw::ActionRow {
+    let row = adw::ActionRow::builder()
+        .title(tr("File"))
+        .subtitle(tr("Another file, in the same place"))
+        .build();
+    row.add_suffix(&button(editor, replaced));
     row
 }
 
