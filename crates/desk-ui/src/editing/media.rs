@@ -145,10 +145,10 @@ impl TextEditor {
             Some(FileContent::Media(media)) => {
                 // A movie stands for itself with its first frame.
                 let weak = self.downgrade();
-                crate::media::probe(&media.clone(), 0, move |poster, duration| {
+                crate::media::probe(&media.clone(), 0, move |found| {
                     let mut media = media;
-                    media.poster = poster;
-                    media.duration = duration;
+                    media.poster = found.poster;
+                    media.duration = found.duration;
                     if let Some(this) = weak.upgrade() {
                         this.insert_media(media, at);
                     }
@@ -229,39 +229,69 @@ impl TextEditor {
         }
     }
 
-    /// Takes the poster frame of the selected movie at `at` milliseconds,
-    /// once the player has found it.
-    pub fn set_poster_time(&self, at: u32) {
-        let [id] = self.selected_objects()[..] else {
-            return;
-        };
-        let Some(Object {
-            kind: ObjectKind::Media(media),
-            ..
-        }) = self
-            .state
-            .borrow()
-            .editor
-            .document()
-            .objects()
-            .get(id)
-            .cloned()
-        else {
+    /// The selected movie or sound, when one is selected.
+    pub fn selected_media(&self) -> Option<(NodeId, Media)> {
+        let info = self.object_info().filter(|info| info.count == 1)?;
+        match info.object.kind {
+            ObjectKind::Media(media) => Some((info.object.id, media)),
+            _ => None,
+        }
+    }
+
+    /// Changes the selected movie or sound.
+    pub fn change_media(&self, name: &str, change: impl FnOnce(&mut Media)) {
+        self.set_object(name, |object| {
+            if let ObjectKind::Media(media) = &mut object.kind {
+                change(media);
+            }
+        });
+    }
+
+    /// Changes how the selected movie or sound plays, from a slider: the
+    /// values it goes through are one step to undo.
+    pub fn slide_media(&self, name: &'static str, change: impl FnOnce(&mut Media)) {
+        self.slide_object(name, name, |object| {
+            if let ObjectKind::Media(media) = &mut object.kind {
+                change(media);
+            }
+        });
+    }
+
+    /// Takes the poster frame of the movie `id` at `at` milliseconds, once
+    /// the player has found it and while the movie is still selected.
+    pub fn set_poster_time(&self, id: NodeId, at: u32) {
+        let selected = self.selected_media().filter(|(now, _)| *now == id);
+        let Some((_, media)) = selected else {
             return;
         };
         let weak = self.downgrade();
-        crate::media::probe(&media, at, move |poster, _| {
+        crate::media::probe(&media, at, move |found| {
             let Some(this) = weak.upgrade() else { return };
-            if this.selected_objects() != [id] {
+            if this.selected_media().is_none_or(|(now, _)| now != id) {
                 return;
             }
-            this.set_object("Poster Frame", move |object| {
-                if let ObjectKind::Media(media) = &mut object.kind {
-                    media.poster_time = at;
-                    if poster.is_some() {
-                        media.poster = poster;
-                    }
+            this.slide_media("Poster Frame", |media| {
+                media.poster_time = at;
+                if found.poster.is_some() {
+                    media.poster = found.poster;
                 }
+            });
+        });
+    }
+
+    /// Original Size of the selected movie: as large as its file says, at 72
+    /// pixels to the inch, from the corner where it is.
+    pub fn set_movie_original_size(&self) {
+        let Some((id, media)) = self.selected_media() else {
+            return;
+        };
+        let weak = self.downgrade();
+        crate::media::probe(&media, media.poster_time, move |found| {
+            let (Some(this), Some((w, h))) = (weak.upgrade(), found.size) else {
+                return;
+            };
+            this.change_objects("Original Size", &[id], |object, (x, y, _, _)| {
+                object.frame = desk_model::Frame::from_pt(x, y, f64::from(w), f64::from(h));
             });
         });
     }
@@ -371,13 +401,13 @@ impl TextEditor {
         }
         let id = info.object.id;
         let weak = self.downgrade();
-        crate::media::probe(&media.clone(), 0, move |poster, duration| {
+        crate::media::probe(&media.clone(), 0, move |found| {
             let Some(this) = weak.upgrade() else {
                 return;
             };
             let mut media = media;
-            media.poster = poster;
-            media.duration = duration;
+            media.poster = found.poster;
+            media.duration = found.duration;
             this.replace_file_of(id, move |object| {
                 let ObjectKind::Media(old) = &object.kind else {
                     return;

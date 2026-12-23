@@ -1600,7 +1600,7 @@ SWITCHES = {Atspi.Role.CHECK_BOX, getattr(Atspi.Role, "SWITCH", Atspi.Role.CHECK
 # The levels of the Inspector, and the tabs under them, by the names of
 # their toggles (INT-13).
 LEVELS = ("Format", "Document")
-TABS = ("Style", "Layout", "More", "Image", "Text", "Media", "Arrange", "Document",
+TABS = ("Style", "Layout", "More", "Image", "Text", "Movie", "Sound", "Arrange", "Document",
         "Section", "Info", "Table", "Cell", "Chart", "Axis", "Series",
         "Equation")
 
@@ -1771,7 +1771,7 @@ def chosen_movie(work):
     writer, app, letter = opened_without_portals(work, "Movie.odt")
     try:
         choose_file(app, movie)
-        wait_for("the Media tab of the Inspector", lambda: tab_shown(app, "media", "Poster Frame"))
+        wait_for("the Movie tab of the Inspector", lambda: tab_shown(app, "movie", "Edit Movie"))
         check("the chosen movie is on the page and selected (OBJ-18)", True)
         wait_for("the name in the File row", lambda: showing_named(app, "movie.mp4"))
         check("the Movie tab names the file (B-124)", True)
@@ -1787,7 +1787,7 @@ def chosen_movie(work):
             "its first frame is saved as its poster (OBJ-19)",
             saved_content(letter, r'</draw:plugin><draw:image xlink:href="Pictures/object\d+\.png"'),
         )
-        play = wait_for("the Play button of the Inspector", lambda: tab_shown(app, "media", "Play"))
+        play = wait_for("the Play button of the Inspector", lambda: tab_shown(app, "movie", "Play"))
         play.do_action(0)
         # The Inspector is titled Movie too; the window is a frame.
         wait_for(
@@ -1811,24 +1811,39 @@ def reduced_movie(work):
     writer, app, letter = opened_without_portals(work, "Reduced.odt")
     try:
         choose_file(app, movie)
-        row = wait_for("the Stop row of the Inspector", lambda: tab_shown(app, "media", "Stop"))
-        spin = next(node for node in walk(row) if node.get_role() == Atspi.Role.SPIN_BUTTON)
-        Atspi.Value.set_current_value(spin, 0.5)
-        time.sleep(1)
-        reduce = wait_for(
-            "the Reduce button",
+        edit = wait_for("Edit Movie in the Inspector", lambda: tab_shown(app, "movie", "Edit Movie"))
+        reveal(edit, "Reduced.odt")
+        click_node(edit, "Reduced.odt")
+        stop = wait_for(
+            "the field of Stop in Edit Movie",
             lambda: next(
                 (
                     n
                     for n in walk(app)
-                    if n.get_role() == Atspi.Role.PUSH_BUTTON
-                    and n.get_name() == "Reduce Media"
-                    and showing(n)
+                    if n.get_name() == "Stop" and n.get_role() == Atspi.Role.TEXT and showing(n)
                 ),
                 None,
             ),
         )
-        Atspi.Action.do_action(reduce, 0)
+        reveal(stop, "Reduced.odt")
+        # The extents count from inside the borders of the window, and the
+        # field is only as high as its text.
+        box, (left, top) = extents(stop), window_origin("Reduced.odt")
+        click(left + box.x + box.width // 2, top + box.y + box.height // 2 + 10)
+        press("ctrl+a")
+        press("ctrl+x")
+        wait_for("the time to be cut", lambda: Atspi.Text.get_text(stop, 0, -1) == "")
+        check("Select All and Cut in a field leave the movie alone (B-124)", showing_named(app, "Edit Movie"))
+        type_text("0:00.5")
+        press("Return")
+        wait_for(
+            "the time that was typed, as the field says times",
+            lambda: Atspi.Text.get_text(stop, 0, -1) == "00:00:00.500",
+        )
+        check("a time typed in Stop trims the movie (B-124)", True)
+        reduce = wait_for("the Reduce Media row", lambda: showing_named(app, "Reduce Media"))
+        reveal(reduce, "Reduced.odt")
+        click_node(reduce, "Reduced.odt")
         time.sleep(1)
         press("ctrl+s")
         wait_for(

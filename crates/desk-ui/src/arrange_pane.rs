@@ -308,7 +308,7 @@ impl ArrangePane {
             .build();
         original_size.add_suffix(
             &gtk::Label::builder()
-                .label(tr("The size the picture was made at"))
+                .label(tr("The size it was made at"))
                 .css_classes(["dimmed"])
                 .wrap(true)
                 .xalign(1.0)
@@ -574,6 +574,10 @@ impl ArrangePane {
         let size_editor = editor.clone();
         self.original_size.connect_activated(move |_| {
             if let Some(editor) = size_editor() {
+                if editor.selected_media().is_some() {
+                    editor.set_movie_original_size();
+                    return;
+                }
                 editor.set_each_object("Original Size", |object, frame| {
                     if let Some(original) = picture_original_size(object, frame) {
                         object.frame = original;
@@ -753,8 +757,11 @@ impl ArrangePane {
             .set_visible(!line && sized && proportions.is_none());
         self.different_proportions.set_selected(0);
         self.different_proportions.set_sensitive(chooses);
-        self.original_size.set_visible(context == Context::Image);
-        self.original_size.set_sensitive(editable);
+        self.original_size
+            .set_visible(matches!(context, Context::Image | Context::Movie));
+        // The player finds the size of one movie at a time.
+        let one = context == Context::Image || info.count == 1;
+        self.original_size.set_sensitive(editable && one);
         if sized {
             let degrees = |hundredths: i32| f64::from(hundredths) / 100.0;
             self.rotation.show(measures.rotation.map(degrees));

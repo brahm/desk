@@ -465,7 +465,7 @@ pub(crate) mod tests {
     use super::*;
 
     /// Runs the main loop until `until` holds, for ten seconds at most.
-    fn wait(until: impl Fn() -> bool) {
+    pub(crate) fn wait(until: impl Fn() -> bool) {
         let context = glib::MainContext::default();
         let end = std::time::Instant::now() + std::time::Duration::from_secs(30);
         while !until() && std::time::Instant::now() < end {
@@ -670,8 +670,8 @@ pub(crate) mod tests {
             let played: Rc<RefCell<Option<Option<u32>>>> = Rc::default();
             {
                 let played = played.clone();
-                crate::media::probe(&movie, 0, move |_, length| {
-                    played.replace(Some(length));
+                crate::media::probe(&movie, 0, move |found| {
+                    played.replace(Some(found.duration));
                 });
             }
             let coded: Rc<RefCell<Option<Option<Media>>>> = Rc::default();

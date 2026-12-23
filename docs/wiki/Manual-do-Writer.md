@@ -358,7 +358,7 @@ Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda
 
 ### Som, filmes e objetos 3D
 
-Filmes e sons tocam no documento. A aba *Mídia* os corta com alças, escolhe o quadro de pôster e os repete; *Gravar Áudio* grava pelo seu microfone. Um objeto 3D (USDZ, glTF ou OBJ) pode ser girado com o ponteiro e toca a sua animação.
+Filmes e sons tocam no documento. A aba *Filme*, ou a aba *Som*, ajusta o volume, os repete e abre *Editar filme*, que corta com duas alças ou com tempos digitados e escolhe o quadro de pôster; *Gravar Áudio* grava pelo seu microfone. Um objeto 3D (USDZ, glTF ou OBJ) pode ser girado com o ponteiro e toca a sua animação.
 
 ### Ajuste do texto
 

@@ -136,10 +136,9 @@ impl ObjectGroups {
     }
 
     /// The groups, to put at the top of the Inspector.
-    pub fn groups(&self) -> [&compact::Group; 6] {
+    pub fn groups(&self) -> [&compact::Group; 5] {
         [
             self.shape.group(),
-            self.media.group(),
             self.drawing.group(),
             self.model.group(),
             self.graphic.group(),
@@ -150,6 +149,11 @@ impl ObjectGroups {
     /// The groups of the Image tab.
     pub fn picture_groups(&self) -> Vec<gtk::Widget> {
         self.picture.groups()
+    }
+
+    /// The groups of the Movie tab and of the Sound tab.
+    pub fn media_groups(&self) -> Vec<gtk::Widget> {
+        self.media.groups()
     }
 
     /// The groups of the Gallery tab.

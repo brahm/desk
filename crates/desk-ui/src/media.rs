@@ -5,7 +5,7 @@
 //! player reads, the poster frame and length that it finds, and playing
 //! from the start to the stop that the QuickTime inspector sets.
 
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::os::fd::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -104,28 +104,41 @@ fn picture_of(paintable: &gdk::Paintable) -> Option<Picture> {
     Picture::from_png(png)
 }
 
-/// What is called with the poster frame and length that a probe found.
-type Probed = dyn FnOnce(Option<Picture>, Option<u32>);
+/// What a probe finds in a movie or a sound.
+#[derive(Clone, Debug, Default)]
+pub struct Found {
+    /// The frame of a movie at the time asked for.
+    pub poster: Option<Picture>,
+    /// How long it lasts, in milliseconds.
+    pub duration: Option<u32>,
+    /// The size of a movie, in pixels.
+    pub size: Option<(i32, i32)>,
+}
 
-/// Finds how long a movie or a sound lasts and, for a movie, its frame
-/// at `at` milliseconds, then calls `done` with them; with none of them
-/// when GTK cannot play the file.
-pub fn probe(media: &Media, at: u32, done: impl FnOnce(Option<Picture>, Option<u32>) + 'static) {
+/// Finds how long a movie or a sound lasts and, for a movie, its size and
+/// its frame at `at` milliseconds, then calls `done` with them; with none of
+/// them when GTK cannot play the file.
+pub fn probe(media: &Media, at: u32, done: impl FnOnce(Found) + 'static) {
     let Some(stream) = stream_of(media) else {
-        done(None, None);
+        done(Found::default());
         return;
     };
     stream.set_muted(true);
-    let done: Rc<RefCell<Option<Box<Probed>>>> = Rc::new(RefCell::new(Some(Box::new(done))));
+    let done = Rc::new(Cell::new(Some(done)));
     let duration = Rc::new(Cell::new(None::<u32>));
     let finish = {
         let done = done.clone();
         let duration = duration.clone();
         let stream = stream.clone();
         Rc::new(move |poster: Option<Picture>| {
-            if let Some(done) = done.borrow_mut().take() {
+            if let Some(done) = done.take() {
                 stream.pause();
-                done(poster, duration.get());
+                let size = (stream.intrinsic_width(), stream.intrinsic_height());
+                done(Found {
+                    poster,
+                    duration: duration.get(),
+                    size: Some(size).filter(|(w, h)| *w > 0 && *h > 0),
+                });
             }
         })
     };

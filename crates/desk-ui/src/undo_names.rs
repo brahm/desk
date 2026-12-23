@@ -242,6 +242,7 @@ const NAMES: &[&str] = &[
     n_("Page Setup"),
     n_("Paragraph Background"),
     n_("Poster Frame"),
+    n_("Volume"),
     n_("Reduce File Size"),
     n_("Reduce Media"),
     n_("Reflection"),
