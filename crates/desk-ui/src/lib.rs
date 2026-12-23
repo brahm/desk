@@ -64,6 +64,7 @@ pub mod import_warnings;
 mod inspector;
 mod language_region;
 mod layout_pane;
+mod levels_bar;
 mod line_store;
 mod links;
 mod links_pane;
@@ -817,6 +818,9 @@ fn load_css() {
          .desk-shapes > row { padding: 0; background: none; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-object-bar { border-radius: 12px; padding: 6px 10px; }\n\
+         .desk-histogram { border-radius: 8px; \
+         background-color: color-mix(in srgb, currentColor 6%, transparent); }\n\
+         .desk-level:focus-visible { outline: 2px solid var(--accent-color); border-radius: 4px; }\n\
          .desk-template { padding: 9px; }\n\
          .desk-templates > flowboxchild { padding: 0; }\n\
          .desk-template-page { background-color: white; border-radius: 3px; \

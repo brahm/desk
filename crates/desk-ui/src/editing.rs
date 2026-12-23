@@ -508,6 +508,10 @@ struct State {
     points_edit: Option<points::PointsEdit>,
     /// The image whose mask shows on the page (OBJ-04).
     mask_edit: Option<mask::MaskEdit>,
+    /// The last adjustment of an image: its name, the image, and how many
+    /// steps the history had taken. The next move of the same slider is
+    /// part of that step when the history has taken no other.
+    adjusted: Option<(&'static str, desk_model::NodeId, u64)>,
     /// Whether the last action was typing at the cursor, which the next
     /// letter typed continues as one step of the history.
     typing: bool,
@@ -868,6 +872,7 @@ impl TextEditor {
                 connection_drag: None,
                 points_edit: None,
                 mask_edit: None,
+                adjusted: None,
                 typing: false,
                 pending: None,
                 on_select: Vec::new(),

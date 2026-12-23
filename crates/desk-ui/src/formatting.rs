@@ -361,7 +361,7 @@ impl Inspector {
             Context::Image,
             vec![
                 Tab::new("style", n_("Style"), &[styles, graphic]),
-                Tab::new("image", n_("Image"), &objects.picture_groups()),
+                Tab::of("image", n_("Image"), objects.picture_groups()),
                 arrange(),
             ],
         );

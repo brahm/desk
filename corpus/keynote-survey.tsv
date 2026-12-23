@@ -261,7 +261,7 @@ KS-0224	View	Show Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
 KS-0225	View	Show Arrange Tools	-	In	KINT-14 S009	mapped	B1	Arrange, in the context menu of an object and in Search Commands	moved	screen	-	The Arrange tab of the Inspector comes with the objects of the slide (S110)
 KS-0226	View	Show Build Order	-	In	KCMP-05 S005 S140	mapped	S3	-	planned	rule	-	-
 KS-0227	View	Show Colors	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Colors… (Shift+Ctrl+C), in Search Commands	same	test	-	A pop-up on the Text tab of the Inspector, in place of the window of macOS (D-024). It is off with nothing to color, where Keynote opens the window all the same
-KS-0228	View	Show Adjust Image	-	In	KOBJ-01 S008 S097	mapped	B1 C2	The Adjust Image dialog opens from the Image tab of an image	planned	rule	-	-
+KS-0228	View	Show Adjust Image	-	In	KOBJ-01 S008 S097	mapped	B1 C2	Image tab > Adjust Image…	same	test	-	B-124-images AC-16
 KS-0229	View	Show Music Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Music	moved	screen	-	-
 KS-0230	View	Show Photo and Video Browser	-	In	KINT-15 S006	mapped	B1	The Media button > Photos and Movies, with Add Folder… and Choose File…	moved	screen	-	-
 KS-0231	View	Show Video Preview	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	Belongs to live video; read in Portuguese on the screen (Mostrar Pré-visualização de Vídeo)
@@ -389,10 +389,10 @@ KS-0352	Format: image	Image: Edit Mask	-	In	KOBJ-01 S095	mapped	C2	Image tab > E
 KS-0353	Format: image	Image: Auto Crop	-	Out	S099	-	-	-	out	rule	-	Marked with the sign of AI
 KS-0354	Format: image	Image: Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0355	Format: image	Image: Remove Background	-	In	KOBJ-01 S096	mapped	C2	Image tab > Instant Alpha	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
-KS-0356	Format: image	Image: Adjustments, with Exposure, Saturation, Enhance, the button of the Adjust Image window and Reset	-	In	KOBJ-01 S097	mapped	C2	-	planned	rule	-	-
-KS-0357	Format: image	Image: Description, the alternative text	-	In	KXVI-33 S095	added	C2	-	planned	rule	-	-
+KS-0356	Format: image	Image: Adjustments, with Exposure, Saturation, Enhance, the button of the Adjust Image window and Reset	-	In	KOBJ-01 S097	mapped	C2	Image tab: Exposure and Saturation, each with a slider and a field, Enhance, Adjust Image… and Reset Image	same	test	-	B-124-images AC-16 and AC-18
+KS-0357	Format: image	Image: Description, the alternative text	-	In	KXVI-33 S095	added	C2	Image tab > Description	same	test	-	B-124-images AC-14
 KS-0358	Format: image	Arrange: the same as the shape, and Original Size	-	In	KOBJ-04 KOBJ-02 S110 S112	mapped	C2	The Arrange tab of a shape, and Original Size	same	test	-	B-124
-KS-0359	Format: image	The Adjust Image window: a histogram of the three colors; Levels with three markers; Exposure, Contrast and Saturation from the middle; Highlights, Shadows, Sharpness and De-noise from the left; Temperature and Tint from the middle; Enhance and Reset, which is off with nothing adjusted	-	In	KOBJ-01 S008	mapped	C2	Image tab > Adjust Image…: no histogram, Highlights, Shadows or De-noise, and two points of Levels	differs	code	B-124	Read on the Mac on 22 December 2026. The window is that of Pages (PS-0503)
+KS-0359	Format: image	The Adjust Image window: a histogram of the three colors; Levels with three markers; Exposure, Contrast and Saturation from the middle; Highlights, Shadows, Sharpness and De-noise from the left; Temperature and Tint from the middle; Enhance and Reset, which is off with nothing adjusted	-	In	KOBJ-01 S008	mapped	C2	Image tab > Adjust Image…: the histogram, the three markers and Auto Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature and Tint; Enhance and Reset Image, off with nothing adjusted	same	test	-	B-124-images AC-16 to AC-19. The window is that of Pages (PS-0503). What each slider does to a color is read with B-286 (D-133)
 KS-0360	Format: image gallery	The tabs Gallery and Arrange	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
 KS-0361	Format: image gallery	Gallery, Appearance: Title; Caption, with Individual Caption for Each Image or Same Caption for All Images	-	In	KXVI-32 KXVI-43 S098 S108	added	C2	-	planned	rule	-	-
 KS-0362	Format: image gallery	Gallery, Images: the list with the + and − buttons	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-

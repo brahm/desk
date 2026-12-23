@@ -73,6 +73,8 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             image_adjust,
             image_sharpness,
             image_levels,
+            image_tone,
+            gamma,
             instant_alpha,
             alpha_kept,
             marker_start,
@@ -459,6 +461,12 @@ fn odf_picture_settings(
         if (a.black, a.white) != (0, 255) {
             g.image_levels = Some(format!("{} {}", a.black, a.white));
         }
+        if a.middle != 50 {
+            g.gamma = Some((f64::from(a.gamma()) * 1e4).round() / 100.0);
+        }
+        if (a.highlights, a.shadows, a.denoise) != (0, 0, 0) {
+            g.image_tone = Some(format!("{} {} {}", a.highlights, a.shadows, a.denoise));
+        }
     }
 }
 
@@ -652,6 +660,19 @@ fn model_picture_settings(
         let white = white.round().clamp(0.0, 255.0) as u8;
         settings.adjust.black = black;
         settings.adjust.white = white.max(black + 1);
+    }
+    if let Some(gamma) = g.gamma {
+        settings.adjust.middle = desk_model::Adjustments::middle_of((gamma / 100.0) as f32);
+    }
+    let tone: Option<Vec<f64>> = g
+        .image_tone
+        .as_deref()
+        .and_then(|v| v.split_whitespace().map(number).collect());
+    if let Some(&[highlights, shadows, denoise]) = tone.as_deref() {
+        let part = |v: f64| v.round().clamp(0.0, 100.0) as u8;
+        settings.adjust.highlights = part(highlights);
+        settings.adjust.shadows = part(shadows);
+        settings.adjust.denoise = part(denoise);
     }
     settings
 }
@@ -4441,6 +4462,45 @@ mod tests {
         assert_eq!(g.image_adjust.as_deref(), Some("0 0 0 0 0 0"));
         assert_eq!(g.image_sharpness.as_deref(), Some("-20"));
         assert_eq!(g.image_levels.as_deref(), Some("5 250"));
+    }
+
+    #[test]
+    fn obj_07_the_middle_and_the_tone_are_read_within_their_bounds() {
+        let picture = crate::picture::picture_within(&png(8, 8), MAX_SIDE).unwrap();
+        let frame = Frame::from_pt(0.0, 0.0, 6.0, 6.0);
+        let read = |gamma: f64, tone: &str| {
+            let g = odf::GraphicProperties {
+                gamma: Some(gamma),
+                image_tone: Some(tone.into()),
+                ..odf::GraphicProperties::default()
+            };
+            let a = model_picture_settings(&g, &picture, frame).adjust;
+            (a.middle, a.highlights, a.shadows, a.denoise)
+        };
+        // A gamma of 2 takes a quarter to one half.
+        assert_eq!(read(200.0, "10 20 30"), (25, 10, 20, 30));
+        assert_eq!(read(-5.0, "900 -3 1e9"), (99, 100, 0, 100));
+        assert_eq!(read(1e300, "1 2"), (1, 0, 0, 0));
+        // Written back the same way, for every place of the middle.
+        for middle in 1..100 {
+            let mut g = odf::GraphicProperties::default();
+            let mut object = Object::new(
+                desk_model::NodeId::new(1).unwrap(),
+                ObjectKind::Image(picture.clone()),
+                frame,
+            );
+            object.picture.adjust = desk_model::Adjustments {
+                middle,
+                highlights: 1,
+                shadows: 2,
+                denoise: 3,
+                ..desk_model::Adjustments::default()
+            };
+            odf_picture_settings(&mut g, &object, &picture);
+            assert_eq!(g.gamma.is_some(), middle != 50);
+            let back = model_picture_settings(&g, &picture, frame).adjust;
+            assert_eq!(back, object.picture.adjust);
+        }
     }
 
     #[test]

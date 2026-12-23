@@ -1589,6 +1589,41 @@ fn w110_sharpness_and_the_histogram_of_a_picture() {
 }
 
 #[test]
+fn obj_07_de_noise_smooths_the_grain_and_keeps_the_edges() {
+    // Dark grain on the left half, light grain on the right.
+    let mut source = cairo::ImageSurface::create(cairo::Format::ARgb32, 16, 8).unwrap();
+    let stride = source.stride() as usize;
+    {
+        let mut data = source.data().unwrap();
+        for y in 0..8 {
+            for x in 0..16 {
+                let grain = if (x + y) % 2 == 0 { 8 } else { 0 };
+                let v = if x < 8 { 40 + grain } else { 200 + grain };
+                data[y * stride + x * 4..][..4].copy_from_slice(&[v, v, v, 255]);
+            }
+        }
+    }
+    let smoothed = |denoise: u8| {
+        let adjust = desk_model::Adjustments {
+            denoise,
+            ..desk_model::Adjustments::default()
+        };
+        let mut surface = desk_render::adjusted_surface(&source, &[], None, adjust).unwrap();
+        let data = surface.data().unwrap();
+        (0..16)
+            .map(|x| data[4 * stride + x * 4])
+            .collect::<Vec<u8>>()
+    };
+    let plain = smoothed(0);
+    assert_eq!((plain[2], plain[3]), (48, 40));
+    let smooth = smoothed(100);
+    for (x, v) in smooth.iter().enumerate() {
+        let mean = if x < 8 { 44 } else { 204 };
+        assert!(v.abs_diff(mean) <= 1, "{smooth:?}");
+    }
+}
+
+#[test]
 fn w111_a_gallery_shows_the_picture_shown_fitted_in_its_frame() {
     use desk_model::{
         Document, Editor, Frame, Gallery, GalleryImage, Object, ObjectKind, Picture, Wrap,

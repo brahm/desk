@@ -35,6 +35,8 @@ pub struct GraphicProperties {
     pub luminance: Option<f64>,
     /// `draw:contrast`, in percent.
     pub contrast: Option<f64>,
+    /// `draw:gamma`, in percent: 100 is no change.
+    pub gamma: Option<f64>,
     /// `desk:mask`: where the whole picture lies from the top left corner
     /// of its frame, as `x y width height` in points.
     pub mask: Option<String>,
@@ -52,6 +54,9 @@ pub struct GraphicProperties {
     /// `desk:image-levels`: the levels of Adjust Image, as the values from
     /// 0 to 255 that become black and white (W110).
     pub image_levels: Option<String>,
+    /// `desk:image-tone`: the highlights, the shadows and the grain of
+    /// Adjust Image, as three numbers from 0 to 100.
+    pub image_tone: Option<String>,
     /// `desk:instant-alpha`: where Instant Alpha clicked a picture, in
     /// order, each as `x y tolerance` with `x` and `y` in ten-thousandths
     /// of its width and height, separated by commas.
@@ -802,11 +807,13 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         clip: text(FO, "clip"),
         luminance: e.attr(DRAW, "luminance").and_then(parse_percent),
         contrast: e.attr(DRAW, "contrast").and_then(parse_percent),
+        gamma: e.attr(DRAW, "gamma").and_then(parse_percent),
         mask: text(DESK, "mask"),
         mask_shape: text(DESK, "mask-shape"),
         image_adjust: text(DESK, "image-adjust"),
         image_sharpness: text(DESK, "image-sharpness"),
         image_levels: text(DESK, "image-levels"),
+        image_tone: text(DESK, "image-tone"),
         instant_alpha: text(DESK, "instant-alpha"),
         alpha_kept: text(DESK, "alpha-kept"),
         stroke: text(DRAW, "stroke"),
@@ -881,6 +888,7 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
     for (name, value) in [
         ("draw:luminance", g.luminance),
         ("draw:contrast", g.contrast),
+        ("draw:gamma", g.gamma),
     ] {
         if let Some(value) = value {
             w.attr(name, &format!("{}%", decimal(value)));
@@ -891,6 +899,7 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
     w.attr_opt("desk:image-adjust", g.image_adjust.as_deref());
     w.attr_opt("desk:image-sharpness", g.image_sharpness.as_deref());
     w.attr_opt("desk:image-levels", g.image_levels.as_deref());
+    w.attr_opt("desk:image-tone", g.image_tone.as_deref());
     w.attr_opt("desk:instant-alpha", g.instant_alpha.as_deref());
     w.attr_opt("desk:alpha-kept", g.alpha_kept.as_deref());
     w.attr_opt("draw:stroke", g.stroke.as_deref());

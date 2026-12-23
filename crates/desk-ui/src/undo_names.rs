@@ -192,6 +192,7 @@ const NAMES: &[&str] = &[
     n_("Reject All Changes"),
     // Formatting, objects, fields and the rest of the window (DOC-12).
     n_("Adjust Image"),
+    n_("Auto Levels"),
     n_("Alignment"),
     n_("Author Color"),
     n_("Auto Page Numbers"),

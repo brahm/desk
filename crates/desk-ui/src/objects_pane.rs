@@ -149,7 +149,7 @@ impl ObjectGroups {
     }
 
     /// The groups of the Image tab.
-    pub fn picture_groups(&self) -> [&compact::Group; 5] {
+    pub fn picture_groups(&self) -> Vec<gtk::Widget> {
         self.picture.groups()
     }
 

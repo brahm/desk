@@ -37,7 +37,7 @@ pub struct ModelGroup {
 impl ModelGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let group = compact::Group::builder().title(tr("3D Object")).build();
-        group.add(&crate::replace_file::row(
+        group.add(&crate::replace_file::compact_row(
             editor.clone(),
             crate::replace_file::Replaced::Model,
         ));

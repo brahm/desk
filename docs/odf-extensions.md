@@ -128,11 +128,19 @@ These sit on the `style:graphic-properties` of the graphic style of a
 
 #### `desk:image-levels`
 
-- **Feature:** the levels of Adjust Image (OBJ-07, W110).
-- **Value:** two whole numbers separated by a space: the value, from 0 to
+- Feature: the levels of Adjust Image (OBJ-07, W110).
+- Value: two whole numbers separated by a space: the value, from 0 to
   254, that becomes black, and the one above it, up to 255, that becomes
-  white. Absent is `0 255`, no change.
-- **Fallback:** none; other programs show the picture as it is.
+  white. Absent is `0 255`, no change. The middle of the levels is
+  `draw:gamma` of ODF.
+- Fallback: none; other programs show the picture as it is.
+
+#### `desk:image-tone`
+
+- Feature: Highlights, Shadows and De-noise of Adjust Image (OBJ-07).
+- Value: three whole numbers from 0 to 100 separated by spaces, in that
+  order. Zero is no change. Any other count of numbers is ignored.
+- Fallback: none; other programs show the picture as it is.
 
 #### `desk:instant-alpha`
 
