@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Offer ready fills beside the Fill row (#544)
 * Offer ready lines, line ends and shadows beside their rows (#543)
 * Give lines the ten ends and the ten patterns of iWork (#542)
 * Join objects with straight, curved and corner lines (#541)
