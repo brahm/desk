@@ -74,10 +74,20 @@ The ready choices, in a button beside the row that they set:
   is off for a picture. A right click on a saved fill, or the Delete key,
   offers to delete it.
 
+The picture frames:
+
+- AC-16. With Picture Frame in Stroke, the row Frame shows the name of the
+  frame, and its button has the fourteen, each drawn around a small picture
+  over its name: Photo, Gallery, Classic, Metal, Tape, Thin, Double, Oak,
+  Walnut, Linen, Stamp, Corners, Film and Rounded. Another frame keeps the
+  thickness in percent.
+- AC-17. A frame is drawn out from the edges of the object, as thick as the
+  model says (D-124). An ODF file keeps the frame and its thickness.
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the picture frames,
-  the pages of styles, the library of shapes, and the points of a path.
+- The rest of part 5 comes in the next pull requests: the pages of
+  styles, the library of shapes, and the points of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

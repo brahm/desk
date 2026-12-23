@@ -157,9 +157,10 @@ These sit on the `style:graphic-properties` of the graphic style of a
 
 - **Feature:** a picture frame of the library of Desk around an object
   (OBJ-36).
-- **Value:** the name of the frame: `photo`, `gallery`, `classic`,
-  `metal` or `tape` (`FrameStyle::name` in `desk-model`). An unknown name
-  is ignored.
+- Value: the name of the frame: `photo`, `gallery`, `classic`,
+  `metal`, `tape`, `thin`, `double`, `oak`, `walnut`, `linen`, `stamp`,
+  `corners`, `film` or `rounded` (`FrameStyle::name` in `desk-model`). An
+  unknown name is ignored.
 - **Fallback:** the stroke of the object, as `svg:stroke-color` and
   `svg:stroke-width`, when it has one; otherwise none.
 
