@@ -84,6 +84,10 @@ python3 ci/check-app-names.py
 step 'Only desk-ui builds the window'
 python3 ci/check-app-frame.py
 
+# Each doc comment stands over what it describes (L-012).
+step 'Doc comments in their places'
+python3 ci/check-comments.py
+
 # Every approved mockup of docs/mockups has its row of screens.tsv, and
 # every change a row names is in changes.tsv (D-064).
 step 'Approved mockups'

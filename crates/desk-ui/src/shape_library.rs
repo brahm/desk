@@ -18,6 +18,7 @@ use desk_model::{MAX_SHAPE_PARTS, POLYGON_SCALE, PathPoint, PathSegment, Shape};
 
 use crate::editing::NewShape;
 use crate::i18n::{n_, tr};
+use crate::line_store;
 
 /// The categories of the library, in their order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -969,22 +970,35 @@ impl Saved {
     pub(crate) fn matches(&self, query: &str) -> bool {
         matches(&self.name, query)
     }
+}
 
-    /// Its line in the file.
-    fn line(&self) -> String {
-        format!("{:x}\t{}\t{}", self.id, clean_name(&self.name), self.path)
+impl line_store::Entry for Saved {
+    const HEADER: &'static str = "# Desk My Shapes 1";
+    const MAX_SAVED: usize = 1_000;
+    const MAX_FILE: u64 = 16 * 1024 * 1024;
+
+    fn read(id: u64, words: &str) -> Option<Self> {
+        let (name, path) = words.split_once('\t')?;
+        shape_of_path(path)?;
+        Some(Self {
+            id,
+            name: clean_name(name),
+            path: path.to_owned(),
+        })
+    }
+
+    fn id(&self) -> u64 {
+        self.id
+    }
+
+    fn words(&self) -> String {
+        format!("{}\t{}", clean_name(&self.name), self.path)
     }
 }
 
-/// The first line of the file of My Shapes.
-const HEADER: &str = "# Desk My Shapes 1";
-
-/// The most shapes My Shapes keeps, and the largest file it reads.
-pub(crate) const MAX_SAVED: usize = 1_000;
-const MAX_FILE: u64 = 16 * 1024 * 1024;
 /// The longest outline of one shape: what is written must still be read,
 /// and a path of a document may have a hundred thousand points (S-025).
-const MAX_PATH: usize = (MAX_FILE / 16) as usize;
+const MAX_PATH: usize = (<Saved as line_store::Entry>::MAX_FILE / 16) as usize;
 
 /// Where My Shapes are kept.
 pub(crate) fn saved_path() -> PathBuf {
@@ -993,91 +1007,10 @@ pub(crate) fn saved_path() -> PathBuf {
         .join("my-shapes.txt")
 }
 
-/// A line of the file of My Shapes: a shape this version reads, or one it
-/// does not, kept as it is so that changing the others never loses it.
-enum Line {
-    Shape(Saved),
-    Other(String),
-}
-
-/// The lines of a file of My Shapes: none when there is no file; an
-/// error when it cannot be read whole, so that it is not written over.
-fn read_lines(file: &Path) -> std::io::Result<Vec<Line>> {
-    let size = match std::fs::metadata(file) {
-        Ok(metadata) => metadata.len(),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-        Err(error) => return Err(error),
-    };
-    if size > MAX_FILE {
-        return Err(std::io::Error::other("the file of My Shapes is too large"));
-    }
-    let text = std::fs::read_to_string(file)?;
-    let mut lines = Vec::new();
-    let mut shapes = 0usize;
-    let mut ids = std::collections::HashSet::new();
-    for line in text.lines().filter(|l| !l.is_empty() && *l != HEADER) {
-        let mut fields = line.splitn(3, '\t');
-        let read = match (fields.next(), fields.next(), fields.next()) {
-            (Some(id), Some(name), Some(path)) if shapes < MAX_SAVED => u64::from_str_radix(id, 16)
-                .ok()
-                .filter(|id| !ids.contains(id) && shape_of_path(path).is_some())
-                .map(|id| Saved {
-                    id,
-                    name: clean_name(name),
-                    path: path.to_owned(),
-                }),
-            _ => None,
-        };
-        match read {
-            Some(saved) => {
-                shapes += 1;
-                ids.insert(saved.id);
-                lines.push(Line::Shape(saved));
-            }
-            None => lines.push(Line::Other(line.to_owned())),
-        }
-    }
-    Ok(lines)
-}
-
 /// The shapes of My Shapes in a file, in the order they were saved;
 /// lines that are not shapes are left out.
 pub(crate) fn read_saved(file: &Path) -> Vec<Saved> {
-    read_lines(file)
-        .unwrap_or_default()
-        .into_iter()
-        .filter_map(|line| match line {
-            Line::Shape(saved) => Some(saved),
-            Line::Other(_) => None,
-        })
-        .collect()
-}
-
-/// Writes the lines of My Shapes to a file, all at once.
-fn write_lines(file: &Path, lines: &[Line]) -> std::io::Result<()> {
-    if let Some(folder) = file.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    let mut text = format!("{HEADER}\n");
-    for line in lines {
-        match line {
-            Line::Shape(saved) => text.push_str(&saved.line()),
-            Line::Other(other) => text.push_str(other),
-        }
-        text.push('\n');
-    }
-    // A file over MAX_FILE would not be read again, and every shape in it
-    // would be lost from view (S-025).
-    if text.len() as u64 > MAX_FILE {
-        return Err(std::io::ErrorKind::FileTooLarge.into());
-    }
-    // Written beside it first, so that a failure leaves the old file; by
-    // a name of this process, so that two never write the same one.
-    let mut part = file.as_os_str().to_owned();
-    part.push(format!(".{}.part", std::process::id()));
-    let part = PathBuf::from(part);
-    std::fs::write(&part, text)?;
-    std::fs::rename(&part, file)
+    line_store::read(file)
 }
 
 /// A name on one line, of at most 200 letters.
@@ -1113,73 +1046,26 @@ pub(crate) fn add_saved(
     let path = path_of_shape(shape, size.0, size.1, flip)
         .filter(|path| path.len() <= MAX_PATH)
         .ok_or(SaveError::Unsupported)?;
-    let mut lines = read_lines(file).map_err(SaveError::File)?;
-    let saved: Vec<&Saved> = lines
-        .iter()
-        .filter_map(|l| match l {
-            Line::Shape(s) => Some(s),
-            Line::Other(_) => None,
-        })
-        .collect();
-    if saved.len() >= MAX_SAVED {
-        return Err(SaveError::Full);
-    }
-    let mut id = gtk::glib::real_time().unsigned_abs();
-    while saved.iter().any(|s| s.id == id) || lines.iter().any(|l| taken(l, id)) {
-        id = id.wrapping_add(1);
-    }
     let name = clean_name(name);
-    let shape = Saved {
-        id,
-        name: if name.is_empty() {
-            tr("My Shape")
-        } else {
-            name
-        },
-        path,
+    let name = if name.is_empty() {
+        tr("My Shape")
+    } else {
+        name
     };
-    lines.push(Line::Shape(shape.clone()));
-    write_lines(file, &lines).map_err(|error| match error.kind() {
+    line_store::change(file, |lines| {
+        if lines.is_full() {
+            return None;
+        }
+        let id = lines.free_id();
+        let shape = Saved { id, name, path };
+        lines.push(shape.clone());
+        Some(shape)
+    })
+    .map_err(|error| match error.kind() {
         std::io::ErrorKind::FileTooLarge => SaveError::Full,
         _ => SaveError::File(error),
-    })?;
-    Ok(shape)
-}
-
-/// Whether a line not read as a shape still holds `id`, so that a new
-/// shape does not take it.
-fn taken(line: &Line, id: u64) -> bool {
-    match line {
-        Line::Shape(_) => false,
-        Line::Other(text) => {
-            text.split('\t')
-                .next()
-                .and_then(|i| u64::from_str_radix(i, 16).ok())
-                == Some(id)
-        }
-    }
-}
-
-/// Changes a shape of My Shapes in a file, leaving the other lines as
-/// they are; returns whether it was there and the file was written.
-fn change_saved(file: &Path, id: u64, change: impl FnOnce(&mut Vec<Line>, usize)) -> bool {
-    let Ok(mut lines) = read_lines(file) else {
-        return false;
-    };
-    let Some(index) = lines
-        .iter()
-        .position(|l| matches!(l, Line::Shape(s) if s.id == id))
-    else {
-        return false;
-    };
-    change(&mut lines, index);
-    match write_lines(file, &lines) {
-        Ok(()) => true,
-        Err(error) => {
-            gtk::glib::g_warning!("desk", "cannot write My Shapes: {error}");
-            false
-        }
-    }
+    })?
+    .ok_or(SaveError::Full)
 }
 
 /// Renames a shape of My Shapes in a file.
@@ -1188,18 +1074,16 @@ pub(crate) fn rename_saved(file: &Path, id: u64, name: &str) -> bool {
     if name.is_empty() {
         return false;
     }
-    change_saved(file, id, |lines, index| {
-        if let Line::Shape(shape) = &mut lines[index] {
-            shape.name = name;
-        }
+    line_store::changed(file, |lines| {
+        let shape: &mut Saved = lines.entry(id)?;
+        shape.name = name;
+        Some(())
     })
 }
 
 /// Takes a shape out of My Shapes in a file.
 pub(crate) fn delete_saved(file: &Path, id: u64) -> bool {
-    change_saved(file, id, |lines, index| {
-        lines.remove(index);
-    })
+    line_store::changed::<Saved>(file, |lines| lines.remove(id).then_some(()))
 }
 
 #[cfg(test)]
@@ -1391,7 +1275,7 @@ mod tests {
             }
         }
         assert!(refused);
-        assert!(std::fs::metadata(&file).unwrap().len() <= MAX_FILE);
+        assert!(std::fs::metadata(&file).unwrap().len() <= <Saved as line_store::Entry>::MAX_FILE);
         assert!(read_saved(&file).iter().any(|s| s.id == mine.id));
         assert!(delete_saved(&file, mine.id));
         let _ = std::fs::remove_dir_all(&folder);

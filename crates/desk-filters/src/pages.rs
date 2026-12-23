@@ -1610,6 +1610,7 @@ fn note_settings(properties: iwork::NoteProperties) -> NoteSettings {
 
 /// The header or footer of the model that a header or footer of Pages is,
 /// by its name.
+///
 /// Pages names those of the first section as `SFWPDefaultOddHeaderIdentifier`
 /// and those of a later section after its style, as
 /// `section-style-16-first-page-footer`.

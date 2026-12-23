@@ -1391,8 +1391,6 @@ impl Edit {
         Ok(())
     }
 
-    /// The style of the document with the name of a style, or the style
-    /// itself added with a new identifier.
     /// Objects copied from another document, with the styles that their
     /// text names taken by name: those this document has, and the others
     /// brought in with every attribute they resolve to there (IOP-27,
@@ -1493,6 +1491,8 @@ impl Edit {
         Ok(object)
     }
 
+    /// The style of the document with the name of a style, or the style
+    /// itself added with a new identifier.
     fn style_by_name_or_add(&mut self, style: Style) -> Result<StyleId, ModelError> {
         if let Some(found) = self
             .document()

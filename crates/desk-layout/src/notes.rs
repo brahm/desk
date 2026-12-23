@@ -541,6 +541,7 @@ impl NotePlan {
 }
 
 /// The index of the page whose line holds an offset of a paragraph.
+///
 /// A line that holds it comes first: a mark that starts a line is on the
 /// page of that line, not of the line before, which ends where it starts;
 /// only an offset at the end of the paragraph is held by none.

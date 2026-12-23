@@ -599,7 +599,6 @@ fn tuple_of(items: Vec<Option<Value>>) -> Value {
     )
 }
 
-/// An array of the values of a list.
 /// A value as its declared type makes it: an array of whole numbers
 /// written for a type of numbers that are not, as `float[] a = [0, 1]`,
 /// is an array of numbers.
@@ -614,6 +613,7 @@ fn typed(ty: &str, value: Value) -> Value {
     }
 }
 
+/// An array of the values of a list.
 fn list_of(items: Vec<Option<Value>>) -> Option<Value> {
     let first = items.iter().flatten().next();
     Some(match first {

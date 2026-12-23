@@ -92,8 +92,6 @@ impl Kind {
     }
 }
 
-/// Makes the selection a list of the kind that the List menu names (`none`, `bullets`, `numbers` or `tiered`), with the
-/// list style of Pages for it (INT-12).
 /// The target of the List menu (`none`, `bullets`, `numbers` or
 /// `tiered`) that a list style's first level is.
 pub(crate) fn list_target(list: Option<&ListStyle>) -> &'static str {
@@ -109,6 +107,9 @@ pub(crate) fn list_target(list: Option<&ListStyle>) -> &'static str {
     }
 }
 
+/// Makes the selection a list of the kind that the List menu names
+/// (`none`, `bullets`, `numbers` or `tiered`), with the list style of
+/// Pages for it (INT-12).
 pub(crate) fn set_list(editor: &crate::editing::TextEditor, kind: &str) {
     let kind = match kind {
         "bullets" => Kind::Bullets,

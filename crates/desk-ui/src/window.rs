@@ -77,10 +77,10 @@ const OVERLAY_INSPECTOR: f64 = 520.0;
 /// Add button of the profile, down to 360 px (D-070).
 const HEADER_TINY: f64 = 400.0;
 
-/// What an action of the window does.
 /// An action of a window on a file that its target names.
 type PathAction = fn(&Rc<DocumentWindow>, PathBuf);
 
+/// What an action of the window does.
 type WindowAction = fn(&Rc<DocumentWindow>);
 /// What an action of the menus does to the editor of a window.
 type EditorAction = fn(&TextEditor);

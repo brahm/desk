@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Show rulers and guides on a sheet (#539)
 * Snap what is resized, to sizes and spaces too (#538)
 * Give the guides their menu, and one to page templates (#537)
 * Select and change an object inside a group (#536)
