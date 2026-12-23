@@ -318,7 +318,7 @@ impl Inspector {
         document.add(&facing_pages);
         // The tabs of Format for each kind of selection, and those of
         // Document (INT-13, the Inspector of interface B).
-        let [shape, media, gallery, drawing, model, graphic, text_box] = objects.groups();
+        let [shape, media, drawing, model, graphic, text_box] = objects.groups();
         let [font, alignment] = object_text.groups();
         let [character, text_shadow, borders] = effects.groups();
         let [page, layout, section] = layouts.groups();
@@ -385,12 +385,11 @@ impl Inspector {
                 ],
             );
         }
-        // The Gallery tab of Pages 15.4 (W111).
+        // A gallery has no Style tab, as in Pages 16.0 (PS-1641).
         contexts.insert(
             Context::Gallery,
             vec![
-                Tab::new("style", n_("Style"), &[styles, graphic]),
-                Tab::new("gallery", n_("Gallery"), &[gallery]),
+                Tab::of("gallery", n_("Gallery"), objects.gallery_groups()),
                 arrange(),
             ],
         );

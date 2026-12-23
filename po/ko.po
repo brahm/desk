@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 13:54+0000\n"
+"POT-Creation-Date: 2026-12-23 13:55+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -49,7 +49,7 @@ msgstr "흰색"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:567
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:165
-#: crates/desk-tables/src/main.rs:174 crates/desk-ui/src/formatting.rs:429
+#: crates/desk-tables/src/main.rs:174 crates/desk-ui/src/formatting.rs:428
 #: crates/desk-ui/src/inspector.rs:131 crates/desk-ui/src/inspector.rs:170
 #: crates/desk-writer/src/main.rs:235
 msgid "Sheet"
@@ -59,7 +59,7 @@ msgstr "시트"
 #: crates/desk-tables/src/main.rs:165 crates/desk-tables/src/main.rs:174
 #: crates/desk-ui/src/editing/sheets.rs:63
 #: crates/desk-ui/src/editing/tables.rs:285
-#: crates/desk-ui/src/formatting.rs:453 crates/desk-ui/src/inspector.rs:121
+#: crates/desk-ui/src/formatting.rs:452 crates/desk-ui/src/inspector.rs:121
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:271
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:235
 msgid "Table"
@@ -358,14 +358,14 @@ msgstr "차트"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
-#: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:510
+#: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:509
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
 #: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "문서"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:523
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:522
 msgid "Info"
 msgstr "정보"
 
@@ -607,7 +607,7 @@ msgstr "복제(_D)"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:356
 #: crates/desk-ui/src/editing/tables.rs:782
-#: crates/desk-ui/src/formatting.rs:477 crates/desk-ui/src/inspector.rs:122
+#: crates/desk-ui/src/formatting.rs:476 crates/desk-ui/src/inspector.rs:122
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "차트"
@@ -915,8 +915,8 @@ msgstr "제목 및 캡션"
 
 #: crates/desk-ui/src/arrange_pane.rs:389 crates/desk-ui/src/chart_pane.rs:49
 #: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1187
-#: crates/desk-ui/src/graphic_pane.rs:251 crates/desk-ui/src/properties.rs:100
-#: crates/desk-ui/src/table_pane.rs:250
+#: crates/desk-ui/src/gallery_pane.rs:56 crates/desk-ui/src/graphic_pane.rs:251
+#: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/table_pane.rs:250
 msgid "Title"
 msgstr "제목"
 
@@ -937,7 +937,7 @@ msgstr "제목 위치"
 msgid "Top"
 msgstr "위"
 
-#: crates/desk-ui/src/arrange_pane.rs:391
+#: crates/desk-ui/src/arrange_pane.rs:391 crates/desk-ui/src/gallery_pane.rs:57
 #: crates/desk-ui/src/graphic_pane.rs:253
 msgid "Caption"
 msgstr "캡션"
@@ -1033,55 +1033,56 @@ msgstr "문서 전체"
 msgid "_Insert"
 msgstr "삽입(_I)"
 
-#: crates/desk-ui/src/bullet_pictures.rs:37
+#: crates/desk-ui/src/bullet_pictures.rs:38
 msgid "Blue Ball"
 msgstr "파란 공"
 
-#: crates/desk-ui/src/bullet_pictures.rs:38
+#: crates/desk-ui/src/bullet_pictures.rs:39
 msgid "Red Ball"
 msgstr "빨간 공"
 
-#: crates/desk-ui/src/bullet_pictures.rs:39
+#: crates/desk-ui/src/bullet_pictures.rs:40
 msgid "Green Ball"
 msgstr "초록 공"
 
-#: crates/desk-ui/src/bullet_pictures.rs:40
+#: crates/desk-ui/src/bullet_pictures.rs:41
 msgid "Orange Ball"
 msgstr "주황 공"
 
-#: crates/desk-ui/src/bullet_pictures.rs:41
+#: crates/desk-ui/src/bullet_pictures.rs:42
 msgid "Gray Ball"
 msgstr "회색 공"
 
-#: crates/desk-ui/src/bullet_pictures.rs:42
+#: crates/desk-ui/src/bullet_pictures.rs:43
 #: crates/desk-ui/src/shape_library.rs:591
 msgid "Check Mark"
 msgstr "체크 표시"
 
-#: crates/desk-ui/src/bullet_pictures.rs:43
+#: crates/desk-ui/src/bullet_pictures.rs:44
 msgid "Blue Square"
 msgstr "파란 사각형"
 
-#: crates/desk-ui/src/bullet_pictures.rs:44
+#: crates/desk-ui/src/bullet_pictures.rs:45
 #: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
 msgid "Arrow"
 msgstr "화살표"
 
-#: crates/desk-ui/src/bullet_pictures.rs:298
+#: crates/desk-ui/src/bullet_pictures.rs:342
 msgid "3D Objects"
 msgstr "3D 개체"
 
-#: crates/desk-ui/src/bullet_pictures.rs:307
-#: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
+#: crates/desk-ui/src/bullet_pictures.rs:351
+#: crates/desk-ui/src/gallery_pane.rs:102 crates/desk-ui/src/lists_pane.rs:515
+#: crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "이미지"
 
-#: crates/desk-ui/src/bullet_pictures.rs:312
+#: crates/desk-ui/src/bullet_pictures.rs:356
 #: crates/desk-ui/src/replace_file.rs:73
 msgid "Movies and Sounds"
 msgstr "동영상 및 소리"
 
-#: crates/desk-ui/src/bullet_pictures.rs:318
+#: crates/desk-ui/src/bullet_pictures.rs:362
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "이미지, 동영상, 소리 및 3D 개체"
 
@@ -1181,12 +1182,12 @@ msgid "{n} Paragraph"
 msgid_plural "{n} Paragraphs"
 msgstr[0] "문단 {n}개"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:456
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:455
 #: crates/desk-ui/src/table_pane.rs:334
 msgid "Cell"
 msgstr "셀"
 
-#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:413
+#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:412
 msgid "Object"
 msgstr "개체"
 
@@ -1685,7 +1686,7 @@ msgstr "-1이면 자동"
 msgid "Axis Title"
 msgstr "축 제목"
 
-#: crates/desk-ui/src/chart_pane.rs:465 crates/desk-ui/src/formatting.rs:480
+#: crates/desk-ui/src/chart_pane.rs:465 crates/desk-ui/src/formatting.rs:479
 msgid "Axis"
 msgstr "축"
 
@@ -1758,7 +1759,7 @@ msgid "Reference Lines"
 msgstr "참조선"
 
 #: crates/desk-ui/src/chart_pane.rs:551 crates/desk-ui/src/chart_pane.rs:586
-#: crates/desk-ui/src/formatting.rs:481
+#: crates/desk-ui/src/formatting.rs:480
 msgid "Series"
 msgstr "계열"
 
@@ -3664,7 +3665,7 @@ msgstr "숫자"
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
 #: crates/desk-ui/src/editing/objects.rs:2283 crates/desk-ui/src/fonts.rs:524
-#: crates/desk-ui/src/formatting.rs:373 crates/desk-ui/src/formatting.rs:457
+#: crates/desk-ui/src/formatting.rs:373 crates/desk-ui/src/formatting.rs:456
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
 #: crates/desk-ui/src/page_templates_pane.rs:30
@@ -3801,12 +3802,10 @@ msgid "Click a piece to put it in the format"
 msgstr "조각을 누르면 형식에 넣습니다"
 
 #: crates/desk-ui/src/custom_format.rs:249
-#: crates/desk-ui/src/gallery_pane.rs:256
 msgid "Move Up"
 msgstr "위로 이동"
 
 #: crates/desk-ui/src/custom_format.rs:254
-#: crates/desk-ui/src/gallery_pane.rs:262
 msgid "Move Down"
 msgstr "아래로 이동"
 
@@ -3878,14 +3877,14 @@ msgid_plural "{n} pages"
 msgstr[0] "{n}쪽"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:436 crates/desk-ui/src/inspector.rs:130
+#: crates/desk-ui/src/formatting.rs:435 crates/desk-ui/src/inspector.rs:130
 #: crates/desk-ui/src/layout_pane.rs:251 crates/desk-ui/src/layout_pane.rs:600
 #: crates/desk-ui/src/links_pane.rs:87
 msgid "Page"
 msgstr "페이지"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:520 crates/desk-ui/src/layout_pane.rs:600
+#: crates/desk-ui/src/formatting.rs:519 crates/desk-ui/src/layout_pane.rs:600
 #: crates/desk-ui/src/links_pane.rs:612 crates/desk-ui/src/undo_names.rs:250
 msgid "Section"
 msgstr "구역"
@@ -4048,7 +4047,7 @@ msgstr "포인터나 스타일러스로 그립니다"
 msgid "_Edit Drawing"
 msgstr "그림 편집(_E)"
 
-#: crates/desk-ui/src/drawing_pane.rs:39 crates/desk-ui/src/formatting.rs:403
+#: crates/desk-ui/src/drawing_pane.rs:39 crates/desk-ui/src/formatting.rs:402
 #: crates/desk-ui/src/inspector.rs:125
 msgid "Drawing"
 msgstr "그림"
@@ -4109,7 +4108,7 @@ msgid "Lines"
 msgstr "줄"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:57 crates/desk-ui/src/effects.rs:360
-#: crates/desk-ui/src/formatting.rs:986 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:985 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "글자"
 
@@ -4249,8 +4248,8 @@ msgstr "도형"
 #: crates/desk-ui/src/editing/objects.rs:2086
 #: crates/desk-ui/src/formatting.rs:334 crates/desk-ui/src/formatting.rs:341
 #: crates/desk-ui/src/formatting.rs:363 crates/desk-ui/src/formatting.rs:382
-#: crates/desk-ui/src/formatting.rs:392 crates/desk-ui/src/formatting.rs:402
-#: crates/desk-ui/src/formatting.rs:412 crates/desk-ui/src/formatting.rs:424
+#: crates/desk-ui/src/formatting.rs:401 crates/desk-ui/src/formatting.rs:411
+#: crates/desk-ui/src/formatting.rs:423
 #: crates/desk-ui/src/object_text_pane.rs:136
 msgid "Style"
 msgstr "스타일"
@@ -4652,7 +4651,7 @@ msgid "Insert Equation"
 msgstr "수식 삽입"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/formatting.rs:488 crates/desk-ui/src/undo_names.rs:273
+#: crates/desk-ui/src/formatting.rs:487 crates/desk-ui/src/undo_names.rs:273
 msgid "Edit Equation"
 msgstr "수식 편집"
 
@@ -4661,7 +4660,7 @@ msgid "Write the equation in LaTeX or MathML."
 msgstr "수식을 LaTeX이나 MathML로 쓰세요."
 
 #: crates/desk-ui/src/equation_editor.rs:97
-#: crates/desk-ui/src/formatting.rs:486 crates/desk-ui/src/formatting.rs:502
+#: crates/desk-ui/src/formatting.rs:485 crates/desk-ui/src/formatting.rs:501
 #: crates/desk-ui/src/inspector.rs:123
 msgid "Equation"
 msgstr "수식"
@@ -5604,45 +5603,45 @@ msgstr "더 보기"
 msgid "Media"
 msgstr "미디어"
 
-#: crates/desk-ui/src/formatting.rs:393
+#: crates/desk-ui/src/formatting.rs:392
 #: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:635
 msgid "Gallery"
 msgstr "갤러리"
 
-#: crates/desk-ui/src/formatting.rs:489
+#: crates/desk-ui/src/formatting.rs:488
 msgid "Write it again in LaTeX or MathML"
 msgstr "LaTeX이나 MathML로 다시 쓰기"
 
-#: crates/desk-ui/src/formatting.rs:493
+#: crates/desk-ui/src/formatting.rs:492
 msgid "Edit…"
 msgstr "편집…"
 
-#: crates/desk-ui/src/formatting.rs:522 crates/desk-ui/src/links_pane.rs:133
+#: crates/desk-ui/src/formatting.rs:521 crates/desk-ui/src/links_pane.rs:133
 #: crates/desk-ui/src/links_pane.rs:291
 msgid "Bookmarks"
 msgstr "책갈피"
 
-#: crates/desk-ui/src/formatting.rs:977 crates/desk-ui/src/writing_tools.rs:121
+#: crates/desk-ui/src/formatting.rs:976 crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "통계"
 
-#: crates/desk-ui/src/formatting.rs:979
+#: crates/desk-ui/src/formatting.rs:978
 msgid "Show All"
 msgstr "모두 표시"
 
-#: crates/desk-ui/src/formatting.rs:985 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:984 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "단어"
 
-#: crates/desk-ui/src/formatting.rs:987 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:986 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "문단"
 
-#: crates/desk-ui/src/formatting.rs:988 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:987 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "구역"
 
-#: crates/desk-ui/src/formatting.rs:989 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:988 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "그래픽"
 
@@ -5682,61 +5681,67 @@ msgstr "함수 검색"
 msgid "Function Browser"
 msgstr "함수 탐색기"
 
-#: crates/desk-ui/src/gallery_pane.rs:53 crates/desk-ui/src/gallery_pane.rs:57
+#: crates/desk-ui/src/gallery_pane.rs:58
+msgid "One for Each Image"
+msgstr "이미지마다 하나씩"
+
+#: crates/desk-ui/src/gallery_pane.rs:58
+msgid "Same for All Images"
+msgstr "모든 이미지에 동일하게"
+
+#: crates/desk-ui/src/gallery_pane.rs:60
+msgid "Caption Text"
+msgstr "캡션 텍스트"
+
+#: crates/desk-ui/src/gallery_pane.rs:71
 msgid "Add Images…"
 msgstr "이미지 추가…"
 
-#: crates/desk-ui/src/gallery_pane.rs:59 crates/desk-ui/src/inspector.rs:124
-msgid "Image Gallery"
-msgstr "이미지 갤러리"
+#: crates/desk-ui/src/gallery_pane.rs:72
+msgid "Remove the Image Shown"
+msgstr "표시된 이미지 제거"
 
-#: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/undo_names.rs:117
-msgid "Caption for Each Image"
-msgstr "이미지마다 캡션"
-
-#: crates/desk-ui/src/gallery_pane.rs:65
-msgid "Each image has a caption of its own, instead of one for all"
-msgstr "모든 이미지에 하나가 아니라 이미지마다 캡션을 답니다"
-
-#: crates/desk-ui/src/gallery_pane.rs:74 crates/desk-ui/src/undo_names.rs:116
+#: crates/desk-ui/src/gallery_pane.rs:82 crates/desk-ui/src/gallery_pane.rs:103
+#: crates/desk-ui/src/undo_names.rs:116
 msgid "Image Description"
 msgstr "이미지 설명"
 
-#: crates/desk-ui/src/gallery_pane.rs:76
+#: crates/desk-ui/src/gallery_pane.rs:83
 msgid "Describes the image shown for those who cannot see it"
 msgstr "볼 수 없는 사람에게 보이는 이미지를 설명합니다"
 
-#: crates/desk-ui/src/gallery_pane.rs:147 crates/desk-ui/src/undo_names.rs:112
-msgid "Add Images"
-msgstr "이미지 추가"
+#: crates/desk-ui/src/gallery_pane.rs:95
+msgid "Appearance"
+msgstr "모양"
 
-#: crates/desk-ui/src/gallery_pane.rs:208
-msgid "No Images"
-msgstr "이미지 없음"
+#: crates/desk-ui/src/gallery_pane.rs:216
+msgid "Drag to move the image, or press Alt+Up or Alt+Down"
+msgstr "드래그하여 이미지를 옮기거나 Alt+위쪽 또는 Alt+아래쪽을 누르십시오"
 
-#: crates/desk-ui/src/gallery_pane.rs:209
-msgid "Add images with +, or drop them on the gallery"
-msgstr "+로 이미지를 추가하거나 갤러리에 끌어다 놓으세요"
-
-#: crates/desk-ui/src/gallery_pane.rs:214
-msgid "Image {number}"
-msgstr "이미지 {number}"
-
-#: crates/desk-ui/src/gallery_pane.rs:217
+#: crates/desk-ui/src/gallery_pane.rs:220
 msgid "Shown"
 msgstr "표시됨"
 
-#: crates/desk-ui/src/gallery_pane.rs:249
-msgid "Show"
-msgstr "표시"
+#: crates/desk-ui/src/gallery_pane.rs:329
+msgid "Image {number}"
+msgstr "이미지 {number}"
 
-#: crates/desk-ui/src/gallery_pane.rs:268
-#: crates/desk-ui/src/preferences.rs:1671
-#: crates/desk-ui/src/preferences.rs:1675
-#: crates/desk-ui/src/preferences.rs:1735
-#: crates/desk-ui/src/preferences.rs:1739
-msgid "Remove"
-msgstr "제거"
+#: crates/desk-ui/src/gallery_pane.rs:337
+msgid "No Images"
+msgstr "이미지 없음"
+
+#: crates/desk-ui/src/gallery_pane.rs:339
+msgid "Add images with +, or drop them on the gallery"
+msgstr "+로 이미지를 추가하거나 갤러리에 끌어다 놓으세요"
+
+#: crates/desk-ui/src/gallery_pane.rs:341
+msgid "{n} image"
+msgid_plural "{n} images"
+msgstr[0] "이미지 {n}개"
+
+#: crates/desk-ui/src/gallery_pane.rs:393 crates/desk-ui/src/undo_names.rs:112
+msgid "Add Images"
+msgstr "이미지 추가"
 
 #: crates/desk-ui/src/graphic_pane.rs:199 crates/desk-ui/src/layout_pane.rs:345
 msgid "No Fill"
@@ -6003,6 +6008,10 @@ msgstr "동영상"
 #: crates/desk-ui/src/inspector.rs:118 crates/desk-ui/src/media.rs:243
 msgid "Sound"
 msgstr "소리"
+
+#: crates/desk-ui/src/inspector.rs:124
+msgid "Image Gallery"
+msgstr "이미지 갤러리"
 
 #: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
 msgid "3D Object"
@@ -8060,6 +8069,13 @@ msgstr "바꿀 내용 목록"
 msgid "Ignored Words"
 msgstr "무시한 단어"
 
+#: crates/desk-ui/src/preferences.rs:1671
+#: crates/desk-ui/src/preferences.rs:1675
+#: crates/desk-ui/src/preferences.rs:1735
+#: crates/desk-ui/src/preferences.rs:1739
+msgid "Remove"
+msgstr "제거"
+
 #: crates/desk-ui/src/preferences.rs:1686
 msgid "Add a Word"
 msgstr "단어 추가"
@@ -9969,6 +9985,10 @@ msgstr "이미지 이동"
 msgid "Remove Image"
 msgstr "이미지 제거"
 
+#: crates/desk-ui/src/undo_names.rs:117
+msgid "Caption for Each Image"
+msgstr "이미지마다 캡션"
+
 #: crates/desk-ui/src/undo_names.rs:119
 msgid "Unite"
 msgstr "합치기"
@@ -11173,6 +11193,12 @@ msgid ""
 msgstr ""
 "Desk Writer는 OpenDocument 텍스트(.odt), Pages 문서(.pages), Word 문서(.docx)"
 "를 엽니다."
+
+#~ msgid "Each image has a caption of its own, instead of one for all"
+#~ msgstr "모든 이미지에 하나가 아니라 이미지마다 캡션을 답니다"
+
+#~ msgid "Show"
+#~ msgstr "표시"
 
 #~ msgid "Sets the exposure and the saturation from the picture"
 #~ msgstr "그림에 맞게 노출과 채도를 설정합니다"

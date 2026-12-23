@@ -118,6 +118,26 @@ impl Edit {
         Ok(id)
     }
 
+    /// The paragraph that a new title or caption holds: its name, in the
+    /// caption style.
+    pub(crate) fn new_caption(&mut self, title: bool) -> Result<Paragraph, ModelError> {
+        let style = self.caption_style()?;
+        let name = if title { "Title" } else { "Caption" };
+        // Centered on the object, also where the Caption style of the
+        // document is not, as that of the Blank template (D-042).
+        let centered = self
+            .document()
+            .styles()
+            .resolve_paragraph(style, &ParaAttrs::default())
+            .alignment
+            == Alignment::Center;
+        let attrs = ParaAttrs {
+            alignment: (!centered).then_some(Alignment::Center),
+            ..ParaAttrs::default()
+        };
+        Paragraph::from_runs(self.new_id(), style, attrs, [Run::new(name)])
+    }
+
     /// Turns the title or the caption of an object on or off, as the
     /// Style tab does (W122). Turned on the first time, it holds one
     /// paragraph of the caption style with its name, as in Pages 15.4.
@@ -133,21 +153,7 @@ impl Edit {
             return Ok(());
         }
         if shown && captions.get(title).paragraphs.is_empty() {
-            let style = self.caption_style()?;
-            let name = if title { "Title" } else { "Caption" };
-            // Centered on the object, also where the Caption style of the
-            // document is not, as that of the Blank template (D-042).
-            let centered = self
-                .document()
-                .styles()
-                .resolve_paragraph(style, &ParaAttrs::default())
-                .alignment
-                == Alignment::Center;
-            let attrs = ParaAttrs {
-                alignment: (!centered).then_some(Alignment::Center),
-                ..ParaAttrs::default()
-            };
-            let paragraph = Paragraph::from_runs(self.new_id(), style, attrs, [Run::new(name)])?;
+            let paragraph = self.new_caption(title)?;
             captions.get_mut(title).paragraphs = Arc::from([paragraph]);
         }
         captions.get_mut(title).shown = shown;

@@ -11,6 +11,7 @@ use gtk::{gdk, gio};
 
 use super::TextEditor;
 use super::objects::find;
+use crate::bullet_pictures::FileContent;
 
 /// How large a sound stands on the page, as a speaker, in points.
 const SPEAKER: f64 = 48.0;
@@ -139,31 +140,24 @@ impl TextEditor {
     /// `at` or in the middle of the page shown (OBJ-01, OBJ-18). Returns
     /// false when the file is none that Desk reads.
     pub fn insert_file(&self, file: &gio::File, at: Option<(usize, f64, f64)>) -> bool {
-        // A 3D model is a zip, which no movie or picture is (W116).
-        if let Some(model) = crate::bullet_pictures::model_from_file(file) {
-            self.insert_model(model, at);
-            return true;
-        }
-        if let Some(media) = crate::bullet_pictures::media_from_file(file) {
-            // A movie stands for itself with its first frame.
-            let weak = self.downgrade();
-            crate::media::probe(&media.clone(), 0, move |poster, duration| {
-                let mut media = media;
-                media.poster = poster;
-                media.duration = duration;
-                if let Some(this) = weak.upgrade() {
-                    this.insert_media(media, at);
-                }
-            });
-            return true;
-        }
-        match crate::bullet_pictures::document_picture_from_file(file) {
-            Some(picture) => {
-                self.insert_picture_at(picture, at);
-                true
+        match crate::bullet_pictures::content_from_file(file) {
+            Some(FileContent::Model(model)) => self.insert_model(model, at),
+            Some(FileContent::Media(media)) => {
+                // A movie stands for itself with its first frame.
+                let weak = self.downgrade();
+                crate::media::probe(&media.clone(), 0, move |poster, duration| {
+                    let mut media = media;
+                    media.poster = poster;
+                    media.duration = duration;
+                    if let Some(this) = weak.upgrade() {
+                        this.insert_media(media, at);
+                    }
+                });
             }
-            None => false,
+            Some(FileContent::Picture(picture)) => self.insert_picture_at(picture, at),
+            None => return false,
         }
+        true
     }
 
     /// Takes files dropped on the pages, from the file manager or the

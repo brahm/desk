@@ -132,7 +132,7 @@ KS-0095	Insert	Browse Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	Content onlin
 KS-0096	Insert	Generate Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0097	Insert	Generate Shape	-	Out	S099 S101	-	-	-	out	rule	-	-
 KS-0098	Insert	Image Playground…	-	Out	S100	-	-	-	out	rule	-	-
-KS-0099	Insert	Image Gallery	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
+KS-0099	Insert	Image Gallery	-	In	KXVI-32 S098	added	C2	Insert > Image Gallery	same	test	-	B-124-images AC-22
 KS-0100	Insert	Web Video…	-	Out	S119	-	-	-	out	rule	-	-
 KS-0101	Insert	Live Video	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	-
 KS-0102	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	S095	-	-	-	n/a	rule	-	Continuity Camera of Apple (D-005); the header of the submenu names the device
@@ -393,11 +393,11 @@ KS-0356	Format: image	Image: Adjustments, with Exposure, Saturation, Enhance, th
 KS-0357	Format: image	Image: Description, the alternative text	-	In	KXVI-33 S095	added	C2	Image tab > Description	same	test	-	B-124-images AC-14
 KS-0358	Format: image	Arrange: the same as the shape, and Original Size	-	In	KOBJ-04 KOBJ-02 S110 S112	mapped	C2	The Arrange tab of a shape, and Original Size	same	test	-	B-124
 KS-0359	Format: image	The Adjust Image window: a histogram of the three colors; Levels with three markers; Exposure, Contrast and Saturation from the middle; Highlights, Shadows, Sharpness and De-noise from the left; Temperature and Tint from the middle; Enhance and Reset, which is off with nothing adjusted	-	In	KOBJ-01 S008	mapped	C2	Image tab > Adjust Image…: the histogram, the three markers and Auto Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature and Tint; Enhance and Reset Image, off with nothing adjusted	same	test	-	B-124-images AC-16 to AC-19. The window is that of Pages (PS-0503). What each slider does to a color is read with B-286 (D-133)
-KS-0360	Format: image gallery	The tabs Gallery and Arrange	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
-KS-0361	Format: image gallery	Gallery, Appearance: Title; Caption, with Individual Caption for Each Image or Same Caption for All Images	-	In	KXVI-32 KXVI-43 S098 S108	added	C2	-	planned	rule	-	-
-KS-0362	Format: image gallery	Gallery, Images: the list with the + and − buttons	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
-KS-0363	Format: image gallery	Gallery: Image Description	-	In	KXVI-32 KXVI-33 S098 S095	added	C2	-	planned	rule	-	-
-KS-0364	Format: image gallery	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 KXVI-32 S098 S110	added	C2	-	planned	rule	-	-
+KS-0360	Format: image gallery	The tabs Gallery and Arrange	-	In	KXVI-32 S098	added	C2	Gallery and Arrange	same	test	-	B-124-images AC-22
+KS-0361	Format: image gallery	Gallery, Appearance: Title; Caption, with Individual Caption for Each Image or Same Caption for All Images	-	In	KXVI-32 KXVI-43 S098 S108	added	C2	Gallery tab: Title, Caption, and Caption Text with One for Each Image or Same for All Images	same	test	-	B-124-images AC-22
+KS-0362	Format: image gallery	Gallery, Images: the list with the + and − buttons	-	In	KXVI-32 S098	added	C2	Gallery tab: Images, with plus and minus buttons	same	test	-	B-124-images AC-23. What a click on a row and the minus button do in Pages is read with B-289 (D-135)
+KS-0363	Format: image gallery	Gallery: Image Description	-	In	KXVI-32 KXVI-33 S098 S095	added	C2	Gallery tab: Image Description, of the image shown	same	test	-	B-124-images AC-25
+KS-0364	Format: image gallery	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 KXVI-32 S098 S110	added	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
 KS-0365	Format: image gallery	On the slide: the placeholder that reads Drag images here, and the media button at its corner	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
 KS-0366	Format: movie	The tabs Style, Movie and Arrange	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	Read on the Mac on 21 December 2026 with a test movie: Style, Movie and Arrange, as KS-0367 to KS-0376 list them
 KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
@@ -827,7 +827,7 @@ KS-0790	Context menu: image	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
 KS-0791	Context menu: image	Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0792	Context menu: image	Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 KS-0793	Context menu: image	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
-KS-0794	Context menu: image gallery	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object	-	In	KOBJ-04 KXVI-32 S098	added	C2	-	planned	rule	-	-
+KS-0794	Context menu: image gallery	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object	-	In	KOBJ-04 KXVI-32 S098	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-124	Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
 KS-0795	Context menu: movie	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object; Replace (submenu)	-	In	KOBJ-09 KOBJ-04 S114	mapped	C2	-	planned	rule	-	Read on the Mac on 21 December 2026: also Lock, and the items of the iPhone (Take Photo, Scan Documents, Add Sketch), which are out of scope (D-005); Use Siri leads it (D-004); no Undo or Redo
 KS-0796	Context menu: chart	Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-0797	Context menu: chart	The items of order, alignment and editing; Reapply Slide Layout to Object	-	In	KOBJ-04 S110 S132	mapped	C2 C5	-	planned	rule	-	-
@@ -931,7 +931,7 @@ KS-0894	Guide: slides	Change a theme	-	In	KSLD-09 S021	mapped	S1	-	planned	rule	
 KS-0895	Guide: slides	Clean up a slide	-	Out	S062	-	-	-	out	rule	-	-
 KS-0896	Guide: slides	Create and manage custom themes	-	In	KDOC-10 KMES-05 KMES-20 S022	mapped	S1	-	planned	rule	-	-
 KS-0897	Guide: images, shapes and media	Add an image	-	In	KOBJ-01 KMES-08 S095	mapped	C2	-	planned	rule	-	In 16.0 the topic adds the images of the Content Hub and the image generation, both out of scope (S099)
-KS-0898	Guide: images, shapes and media	Add an image gallery	-	In	KXVI-32 S098	added	C2	-	planned	rule	-	-
+KS-0898	Guide: images, shapes and media	Add an image gallery	-	In	KXVI-32 S098	added	C2	Insert > Image Gallery, and the Gallery tab	same	test	-	B-124-images AC-22 to AC-25
 KS-0899	Guide: images, shapes and media	Edit an image	-	In	KOBJ-01 KXVI-34 KXVI-33 S095 S096 S097	added	C2	-	planned	rule	-	Edit in Pixelmator Pro, image generation and Super Resolution are out of scope (S099)
 KS-0900	Guide: images, shapes and media	Add and edit a shape	-	In	KOBJ-01 KXVI-37 S101 S102	added	C2	-	planned	rule	-	Shape generation is out of scope (S099)
 KS-0901	Guide: images, shapes and media	Combine or break apart shapes	-	In	KXVI-35 S101	added	C2	-	planned	rule	-	-
