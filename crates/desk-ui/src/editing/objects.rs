@@ -880,8 +880,11 @@ fn connection_marks(
 #[derive(Clone, Debug, PartialEq)]
 pub struct ObjectInfo {
     /// The first selected object, as it shows on the page when it is
-    /// inside a group, and else as the document has it.
+    /// inside a group, and else as the document has it. A line comes after
+    /// the other objects, which have all that a line has and more.
     pub object: Object,
+    /// All the selected objects, as they show on the page.
+    pub objects: Vec<Object>,
     /// Its frame as placed on its page, in points.
     pub frame: (f64, f64, f64, f64),
     /// How many objects are selected.
@@ -987,19 +990,35 @@ pub struct ObjectStylesInfo {
     pub current: Option<desk_model::StyleId>,
     /// Whether the object no longer looks as its style.
     pub modified: bool,
+    /// Whether the selected objects took different styles.
+    pub different: bool,
+}
+
+/// The first of some objects that object styles apply to, with its kind of
+/// styles. A line comes after the others, as its styles are for lines alone.
+fn styled<'a>(document: &'a Document, ids: &[NodeId]) -> Option<(&'a Object, ObjectStyleKind)> {
+    ids.iter()
+        .filter_map(|id| {
+            let object = document.objects().get(*id)?;
+            Some((object, ObjectStyleKind::of(&object.kind)?))
+        })
+        .min_by_key(|(_, kind)| *kind == ObjectStyleKind::Line)
 }
 
 impl ObjectStylesInfo {
     fn of(document: &Document, ids: &[NodeId]) -> Self {
-        let Some((object, kind)) = ids.iter().find_map(|id| {
-            let object = document.objects().get(*id)?;
-            Some((object, ObjectStyleKind::of(&object.kind)?))
-        }) else {
+        let Some((object, kind)) = styled(document, ids) else {
             return Self::default();
         };
         let styles = document.object_styles();
-        let current = document.object_style_of(object);
+        let taken = |object| document.object_style_of(object).map(|(s, _)| s.id);
+        let different = ids
+            .iter()
+            .filter_map(|id| document.objects().get(*id))
+            .any(|o| ObjectStyleKind::of(&o.kind) == Some(kind) && taken(o) != taken(object));
+        let current = document.object_style_of(object).filter(|_| !different);
         Self {
+            different,
             styles: styles.of_kind(kind).cloned().collect(),
             default: styles.default_for(kind).map(|s| s.id),
             current: current.map(|(s, _)| s.id),
@@ -1062,6 +1081,7 @@ impl TextEditor {
             into.flippable += count(o.kind.turns());
             into.inline += count(!o.locked && o.anchor == Anchor::InText);
             into.text_box |= selected.len() == 1 && matches!(o.kind, ObjectKind::TextBox(_));
+            into.lines += count(ObjectStyleKind::of(&o.kind) == Some(ObjectStyleKind::Line));
             match &o.kind {
                 ObjectKind::Shape(Shape::Connection(_)) => into.connections += count(!o.locked),
                 ObjectKind::Shape(shape) if !shape.is_line() => {
@@ -1252,7 +1272,16 @@ impl TextEditor {
         let state = self.state.borrow();
         let first = *state.objects.first()?;
         let document = state.editor.document();
-        let object = document.objects().shown(first)?;
+        let shown: Vec<Object> = state
+            .objects
+            .iter()
+            .filter_map(|id| document.objects().shown(*id))
+            .collect();
+        let object = shown
+            .iter()
+            .find(|o| !matches!(&o.kind, ObjectKind::Shape(shape) if shape.is_line()))
+            .or(shown.first())?
+            .clone();
         let placed = |object: &Object| {
             find(&state.layout, object.id).map_or(
                 (
@@ -1273,11 +1302,6 @@ impl TextEditor {
         };
         let frame = placed(&object);
         // X and Y are those of the box that holds the object as turned.
-        let shown: Vec<Object> = state
-            .objects
-            .iter()
-            .filter_map(|id| document.objects().shown(*id))
-            .collect();
         let selected: Vec<(&Object, Bounds)> = shown
             .iter()
             .map(|o| {
@@ -1297,6 +1321,7 @@ impl TextEditor {
             measures: Measures::of(&selected),
             styles,
             object,
+            objects: shown,
         })
     }
 
@@ -1994,10 +2019,7 @@ impl TextEditor {
     fn styled_object(&self) -> Option<(Object, ObjectStyleKind)> {
         let state = self.state.borrow();
         let document = state.editor.document();
-        state.objects.iter().find_map(|id| {
-            let object = document.objects().get(*id)?;
-            Some((object.clone(), ObjectStyleKind::of(&object.kind)?))
-        })
+        styled(document, &state.objects).map(|(object, kind)| (object.clone(), kind))
     }
 
     /// Gives the style of the selected object its look, and so the look
@@ -2121,24 +2143,27 @@ impl TextEditor {
         }
     }
 
-    /// The outline of the selected shape, the size of its frame in points
+    /// The outline of each selected shape, the size of its frame in points
     /// and whether it is flipped across and up and down, to save it to My
     /// Shapes as it shows; none for a line or a connection line (W113).
-    pub fn shape_to_save(&self) -> Option<ShapeToSave> {
-        let info = self.object_info()?;
-        let ObjectKind::Shape(shape) = &info.object.kind else {
-            return None;
-        };
-        if info.count != 1 || shape.is_line() || matches!(shape, Shape::Connection(_)) {
-            return None;
-        }
-        let object = &info.object;
-        let frame = object.frame;
-        Some((
-            shape.clone(),
-            (frame.width.to_pt(), frame.height.to_pt()),
-            (object.flip_horizontal, object.flip_vertical),
-        ))
+    pub fn shapes_to_save(&self) -> Vec<ShapeToSave> {
+        let objects = self.object_info().map_or(Vec::new(), |info| info.objects);
+        objects
+            .into_iter()
+            .filter_map(|object| {
+                let ObjectKind::Shape(shape) = object.kind else {
+                    return None;
+                };
+                if shape.is_line() || matches!(shape, Shape::Connection(_)) {
+                    return None;
+                }
+                Some((
+                    shape,
+                    (object.frame.width.to_pt(), object.frame.height.to_pt()),
+                    (object.flip_horizontal, object.flip_vertical),
+                ))
+            })
+            .collect()
     }
 
     /// Puts a new shape or text box on the page: `outline` and its size in

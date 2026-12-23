@@ -336,7 +336,7 @@ Os objetos ou ficam soltos na página, onde você os arrasta e o texto corre em 
 
 ### Formas
 
-*Forma*, na barra de cabeçalho, abre a biblioteca de formas, por categoria e com busca. As formas que você salva vão para *Minhas Formas*. No mesmo lugar, *Caneta* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) desenha uma forma sua ponto a ponto, *Desenho* desenha à mão livre e *Linha de conexão* liga dois objetos com uma linha que os acompanha.
+*Forma*, na barra de cabeçalho, abre a biblioteca de formas, por categoria e com busca. As formas que você salva com *Salvar em Minhas Formas*, uma ou várias de cada vez, vão para *Minhas Formas*. No mesmo lugar, *Caneta* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) desenha uma forma sua ponto a ponto, *Desenho* desenha à mão livre e *Linha de conexão* liga dois objetos com uma linha que os acompanha.
 
 [<img src="clips/pt-BR/writer/shape.webp" width="640" alt="Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo." />](clips/pt-BR/writer/shape.mp4)  
 *Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo.*
@@ -368,6 +368,7 @@ Na aba *Organizar*, *Ajuste do texto* escolhe como o texto corre em volta de um 
 - Arraste um objeto para movê-lo, e as suas alças para mudar o tamanho; segure <kbd>Shift</kbd> para manter as proporções. As setas o deslocam aos poucos.
 - Guias aparecem enquanto você arrasta, para alinhar os objetos com a página e entre si. Arraste a partir da régua para criar uma guia sua.
 - A aba *Organizar* define o tamanho e a posição exatos, a rotação e o espelhamento; ela alinha e distribui vários objetos.
+- Com vários objetos selecionados, um controle cujo valor eles não têm em comum mostra *Valores diferentes* ou “…”. O que você escolhe ou digita ali vale para todos, e cada um mantém o resto da sua aparência.
 - Traga um objeto para a frente ou mande-o para trás com <kbd>Ctrl</kbd>+<kbd>\]</kbd> e <kbd>Ctrl</kbd>+<kbd>\[</kbd>; agrupe objetos com <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> e trave um com <kbd>Ctrl</kbd>+<kbd>L</kbd> para que não seja movido sem querer.
 - Qualquer objeto pode ter um título e uma legenda, definidos na sua aba Estilo e editados na página.
 

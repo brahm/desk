@@ -449,6 +449,7 @@ impl FontsWindow {
             .hexpand(true)
             .build();
         labelled(&search, &tr("Search Fonts"));
+        crate::formatting::escape_closes(&search);
         let favorite = gtk::ToggleButton::builder()
             .icon_name("starred-symbolic")
             .tooltip_text(tr("Add to Favorites"))

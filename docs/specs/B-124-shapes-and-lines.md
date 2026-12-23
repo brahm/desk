@@ -188,13 +188,36 @@ The balloons, a quote bubble and a callout (D-130):
   Length and Tail Width. An ODF file keeps them, and a balloon of an older
   file looks as it did.
 
+Several objects selected (D-131):
+
+- AC-45. A row of the Graphic group whose value the objects do not share says
+  so. A list and a switch show Different Values and then their choices, a
+  number is an empty field with "…", and a color shows none, with Different
+  Values under its title. The rows under a list or a switch that differs do
+  not show.
+- AC-46. A row changes only its own part of the look of each object: a width
+  typed for two lines of different colors leaves their colors. The value
+  goes to every object that is not locked, also when it is that of the first
+  one, as one step to undo.
+- AC-47. A shape and an image together have the title Objects. Object Styles
+  has the line Multiple Object Types with No styles, and there is no Fill
+  (PS-3192, PS-3193). Shapes with different styles have Different Values as
+  the name of the style.
+- AC-48. A line selected with other shapes leaves them the Fill and the Text
+  tab, which are not for the line.
+- AC-49. Save to My Shapes saves each selected shape on its own, from back to
+  front, with the name Shape, and shows them in the library (PS-1850). It is
+  off with a line or another object among them.
+- AC-50. Escape in a search field closes the popover or the dialog it is in.
+
 ## Out of this item
 
 - The rest of part 5 comes in the next pull requests: the curved shadow and
   the menu of a drawing.
 - The tail of a balloon in the files of iWork and of Word comes in C6
   (B-284).
-- What Pages does with a point where D-128 chose is read with B-283.
+- What Pages does with a point where D-128 chose is read with B-283, and
+  with several objects where D-131 chose.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

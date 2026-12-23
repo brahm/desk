@@ -75,6 +75,21 @@ impl Kind {
     }
 }
 
+/// What a color button shows for objects of different colors: none, so that
+/// any color chosen is another.
+pub const DIFFERENT: gtk::gdk::RGBA = gtk::gdk::RGBA::TRANSPARENT;
+
+/// Says under the title of a color row that the objects have different
+/// colors.
+pub fn say_different(row: &compact::ActionRow, differs: bool) {
+    let text = if differs {
+        tr("Different Values")
+    } else {
+        String::new()
+    };
+    row.set_subtitle(&text);
+}
+
 /// A row with a color button at its end: the row, the holder of the color
 /// and the button of the Colors popover.
 pub fn color_row(title: &str) -> (compact::ActionRow, gtk::ColorDialogButton, gtk::MenuButton) {
@@ -130,6 +145,11 @@ pub struct FillRows {
     _ready: Rc<ReadyFills>,
     /// Whether the Fill row is offered at all: a line has no fill.
     shown: Cell<bool>,
+    /// Whether the selected objects have fills of different kinds.
+    different: Cell<bool>,
+    /// The color of the first of them, while they have different ones and
+    /// the button shows none.
+    first_color: Cell<Option<Rgba>>,
     updating: Cell<bool>,
     /// Called when the rows ask for another fill.
     on_change: RefCell<Option<Rc<dyn Fn()>>>,
@@ -232,6 +252,8 @@ impl FillRows {
                 center_y,
                 _ready: ready,
                 shown: Cell::new(true),
+                different: Cell::new(false),
+                first_color: Cell::new(None),
                 updating: Cell::new(false),
                 on_change: RefCell::new(None),
             }
@@ -389,17 +411,17 @@ impl FillRows {
     /// The fill in use, as the ready fills show it: the color of the
     /// letters when they have no fill of their own.
     fn shown_fill(&self) -> Option<Fill> {
-        let color = || Fill::Color(from_gdk(&self.fill_color.rgba()));
+        let color = || Fill::Color(self.color());
         let letters = !self.kinds.contains(&Kind::Color);
         self.value().or_else(|| letters.then(color))
     }
 
     /// Fills with one of the ready fills, or with none.
     fn choose(&self, fill: Option<Fill>) {
-        if fill == self.value() {
+        if fill == self.value() && !self.different.get() {
             return;
         }
-        let color = from_gdk(&self.fill_color.rgba());
+        let color = self.color();
         self.show(fill.as_ref(), color);
         self.changed();
     }
@@ -449,8 +471,16 @@ impl FillRows {
             .unwrap_or(Kind::Plain)
     }
 
+    /// The color that the rows ask for: that of the first object, until one
+    /// is chosen for objects of different colors.
+    fn color(&self) -> Rgba {
+        let shown = self.fill_color.rgba();
+        let first = self.first_color.get().filter(|_| shown == DIFFERENT);
+        first.unwrap_or_else(|| from_gdk(&shown))
+    }
+
     /// Chooses a kind in the Fill list, when it offers it.
-    fn select(&self, kind: Kind) {
+    pub fn select(&self, kind: Kind) {
         if let Some(index) = self.kinds.iter().position(|k| *k == kind)
             && self.fill.selected() != index as u32
         {
@@ -464,9 +494,20 @@ impl FillRows {
         self.show_rows();
     }
 
-    /// Whether the rows are offered.
-    pub fn is_shown(&self) -> bool {
-        self.shown.get()
+    /// Says which of the fills shown the selected objects do not share: the
+    /// kind, whose list then has Different Values, or only the color.
+    pub fn set_different(&self, kind: bool, color: bool) {
+        self.different.set(kind);
+        self.fill.set_different(kind);
+        say_different(&self.fill_color_row, color);
+        let first = color.then(|| from_gdk(&self.fill_color.rgba()));
+        self.first_color.set(first);
+        if color {
+            let updating = self.updating.replace(true);
+            self.fill_color.set_rgba(&DIFFERENT);
+            self.updating.set(updating);
+        }
+        self.show_rows();
     }
 
     /// The window the rows are in, for the file dialog.
@@ -510,7 +551,7 @@ impl FillRows {
             |row: &compact::SpinRow| (row.value() * 10.0).round().clamp(0.0, 1000.0) as u16;
         self.gradient_bar.set_current(GradientStop {
             at: percent(&self.stop_position),
-            color: from_gdk(&self.fill_color.rgba()),
+            color: self.color(),
             blend: percent(&self.stop_blend),
         });
     }
@@ -536,7 +577,7 @@ impl FillRows {
 
     /// The fill that the rows ask for; none for the plain kind.
     pub fn value(&self) -> Option<Fill> {
-        let from = from_gdk(&self.fill_color.rgba());
+        let from = self.color();
         let angle = (self.gradient_angle.value() * 100.0).round() as i32;
         match self.kind() {
             Kind::Plain => None,
@@ -582,6 +623,8 @@ impl FillRows {
         let kind = self.kind();
         let shown = self.shown.get();
         self.fill.set_visible(shown);
+        // The rows of a kind wait for one of all the objects.
+        let shown = shown && !self.different.get();
         self.fill_color_row.set_visible(
             shown
                 && matches!(

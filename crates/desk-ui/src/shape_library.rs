@@ -18,8 +18,8 @@ use std::sync::LazyLock;
 
 use desk_model::{ConnectionKind, MAX_SHAPE_PARTS, PathSegment, Shape};
 
-use crate::editing::NewShape;
 use crate::editing::paths::{parts_of_outline, shape_in};
+use crate::editing::{NewShape, ShapeToSave};
 use crate::i18n::{n_, tr};
 use crate::line_store;
 
@@ -1236,28 +1236,40 @@ pub(crate) enum SaveError {
     File(std::io::Error),
 }
 
-/// Adds a shape, flipped as `flip` says, to My Shapes in a file, and
-/// returns it.
+/// Adds shapes to My Shapes in a file, all of them or none, and returns
+/// them.
 pub(crate) fn add_saved(
     file: &Path,
     name: &str,
-    shape: &Shape,
-    size: (f64, f64),
-    flip: (bool, bool),
-) -> Result<Saved, SaveError> {
-    let path = path_of_shape(shape, size.0, size.1, flip)
-        .filter(|path| path.len() <= MAX_PATH)
+    shapes: &[ShapeToSave],
+) -> Result<Vec<Saved>, SaveError> {
+    let paths: Option<Vec<String>> = shapes
+        .iter()
+        .map(|(shape, size, flip)| {
+            path_of_shape(shape, size.0, size.1, *flip).filter(|path| path.len() <= MAX_PATH)
+        })
+        .collect();
+    let paths = paths
+        .filter(|paths| !paths.is_empty())
         .ok_or(SaveError::Unsupported)?;
     let name = clean_name(name);
     let name = if name.is_empty() { tr("Shape") } else { name };
     line_store::change(file, |lines| {
-        if lines.is_full() {
-            return None;
-        }
-        let id = lines.free_id();
-        let shape = Saved { id, name, path };
-        lines.push(shape.clone());
-        Some(shape)
+        paths
+            .into_iter()
+            .map(|path| {
+                if lines.is_full() {
+                    return None;
+                }
+                let shape = Saved {
+                    id: lines.free_id(),
+                    name: name.clone(),
+                    path,
+                };
+                lines.push(shape.clone());
+                Some(shape)
+            })
+            .collect()
     })
     .map_err(|error| match error.kind() {
         std::io::ErrorKind::FileTooLarge => SaveError::Full,
@@ -1289,6 +1301,17 @@ mod tests {
     use super::*;
     use desk_model::{POLYGON_SCALE, PathPoint};
     use std::sync::Arc;
+
+    /// Adds a shape alone to My Shapes.
+    fn add_one(
+        file: &Path,
+        name: &str,
+        shape: &Shape,
+        size: (f64, f64),
+        flip: (bool, bool),
+    ) -> Result<Saved, SaveError> {
+        add_saved(file, name, &[(shape.clone(), size, flip)]).map(|mut saved| saved.remove(0))
+    }
 
     /// How many times the parts of a shape go around a point of its frame,
     /// through their corners and ends of curves.
@@ -1536,7 +1559,7 @@ mod tests {
         let file = folder.join("my-shapes.txt");
         let _ = std::fs::remove_dir_all(&folder);
         let none = (false, false);
-        let mine = add_saved(&file, "Mine", &Shape::Ellipse, (60.0, 30.0), none).unwrap();
+        let mine = add_one(&file, "Mine", &Shape::Ellipse, (60.0, 30.0), none).unwrap();
         // A path of a document, with points far apart in a large frame.
         let path = |count: i64| Shape::Path {
             points: (0..count)
@@ -1550,7 +1573,7 @@ mod tests {
         };
         let size = (999_999.0, 999_998.0);
         assert!(matches!(
-            add_saved(&file, "Large", &path(99_000), size, none),
+            add_one(&file, "Large", &path(99_000), size, none),
             Err(SaveError::Unsupported)
         ));
         // Outlines just under the limit of one fill the file, and then
@@ -1559,7 +1582,7 @@ mod tests {
         assert!(path_of_shape(&near, size.0, size.1, none).unwrap().len() <= MAX_PATH);
         let mut refused = false;
         for _ in 0..20 {
-            match add_saved(&file, "Near", &near, size, none) {
+            match add_one(&file, "Near", &near, size, none) {
                 Ok(_) => {}
                 Err(SaveError::Full) => {
                     refused = true;
@@ -1582,7 +1605,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&folder);
         assert!(read_saved(&file).is_empty());
         let none = (false, false);
-        let oval = add_saved(&file, "Oval\tone\n", &Shape::Ellipse, (60.0, 30.0), none).unwrap();
+        let oval = add_one(&file, "Oval\tone\n", &Shape::Ellipse, (60.0, 30.0), none).unwrap();
         assert_eq!(oval.name, "Oval one");
         let Some(Made::Saved(Shape::Path { points, closed }, (w, h))) = oval.made() else {
             panic!("{oval:?}");
@@ -1593,14 +1616,28 @@ mod tests {
         // A line is no shape to keep.
         let line = Shape::Line { rising: false };
         assert!(matches!(
-            add_saved(&file, "Line", &line, (10.0, 10.0), none),
+            add_one(&file, "Line", &line, (10.0, 10.0), none),
             Err(SaveError::Unsupported)
         ));
+        // Several are saved together, or none of them is.
+        let two = [
+            (Shape::Rectangle, (10.0, 10.0), none),
+            (line, (10.0, 10.0), none),
+        ];
+        assert!(matches!(
+            add_saved(&file, "Two", &two),
+            Err(SaveError::Unsupported)
+        ));
+        assert!(matches!(
+            add_saved(&file, "None", &[]),
+            Err(SaveError::Unsupported)
+        ));
+        assert_eq!(read_saved(&file).len(), 1);
         let ring = entry("ring").and_then(Entry::made);
         let Some(Made::Shape(ring, size)) = ring else {
             panic!();
         };
-        let kept = add_saved(&file, "", &ring, size, none).unwrap();
+        let kept = add_one(&file, "", &ring, size, none).unwrap();
         assert_eq!(kept.name, tr("Shape"));
         assert!(matches!(
             kept.made(),
@@ -1634,7 +1671,7 @@ mod tests {
         assert_eq!(read[1].name, "Same");
         assert!(rename_saved(&file, 1, "Other"));
         assert!(delete_saved(&file, kept.id));
-        let added = add_saved(&file, "New", &Shape::Rectangle, (10.0, 10.0), none).unwrap();
+        let added = add_one(&file, "New", &Shape::Rectangle, (10.0, 10.0), none).unwrap();
         assert_ne!(added.id, 2);
         let text = std::fs::read_to_string(&file).unwrap();
         for line in unread {
@@ -1648,7 +1685,7 @@ mod tests {
         let right = desk_model::Shape::Polygon(Arc::from(
             &[(0, 0), (POLYGON_SCALE, POLYGON_SCALE), (0, POLYGON_SCALE)][..],
         ));
-        let flipped = add_saved(&file, "Flipped", &right, (10.0, 10.0), (true, false)).unwrap();
+        let flipped = add_one(&file, "Flipped", &right, (10.0, 10.0), (true, false)).unwrap();
         assert!(flipped.path.starts_with("M 10 0 "), "{}", flipped.path);
         // A curve whose handles reach out of it is as large as it draws.
         let (_, size) = shape_of_path("M 0 0 C 0 -10 10 -10 10 0 L 10 10 L 0 10 Z").unwrap();
@@ -1676,7 +1713,7 @@ mod tests {
             let (ring, frame) = shape(&editor);
             assert!(matches!(ring, Shape::Compound(ref parts) if parts.len() == 2));
             assert!((frame.width.to_pt() - 100.0).abs() < 0.01);
-            let (saved, size, flip) = editor.shape_to_save().unwrap();
+            let (saved, size, flip) = editor.shapes_to_save().remove(0);
             assert_eq!(flip, (false, false));
             assert_eq!(saved, ring);
             assert!((size.0 - 100.0).abs() < 0.01);
@@ -1695,7 +1732,13 @@ mod tests {
             assert!((frame.height.to_pt() - 50.0).abs() < 0.01);
             // A line is not saved to My Shapes.
             editor.insert_library_shape(entry("line").and_then(Entry::made).unwrap());
-            assert!(editor.shape_to_save().is_none());
+            assert!(editor.shapes_to_save().is_empty());
+            // Several shapes are saved from back to front, without the line.
+            editor.select_all();
+            let saved: Vec<_> = editor.shapes_to_save().into_iter().map(|s| s.0).collect();
+            assert_eq!(saved.len(), 3);
+            assert_eq!(saved[0], ring);
+            assert!(matches!(saved[1], Shape::Star { .. }));
         });
     }
 }

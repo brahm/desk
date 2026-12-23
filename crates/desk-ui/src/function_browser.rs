@@ -38,6 +38,7 @@ pub fn open(parent: Option<&gtk::Window>, insert: impl Fn(&str) + 'static) {
         .placeholder_text(tr("Search Functions"))
         .hexpand(true)
         .build();
+    crate::formatting::escape_closes(&search);
     let names: Vec<String> = CATEGORIES.iter().map(|(_, n)| tr(n)).collect();
     let names: Vec<&str> = names.iter().map(String::as_str).collect();
     let category = gtk::DropDown::from_strings(&names);

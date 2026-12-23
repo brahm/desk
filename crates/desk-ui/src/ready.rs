@@ -537,6 +537,8 @@ pub struct ChoiceRow<T> {
     ready: Rc<Ready<T>>,
     name: fn(T) -> String,
     value: Cell<T>,
+    /// Whether the selected objects do not share the choice.
+    different: Cell<bool>,
 }
 
 impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
@@ -551,6 +553,7 @@ impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
             ready,
             name,
             value: Cell::new(value),
+            different: Cell::new(false),
         });
         this.set_value(value);
         this
@@ -575,8 +578,16 @@ impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
     /// Shows a choice.
     pub fn set_value(&self, value: T) {
         self.value.set(value);
+        self.different.set(false);
         self.label.set_label(&(self.name)(value));
         self.ready.mark(value);
+    }
+
+    /// Says that the selected objects do not share the choice, until one
+    /// is shown again.
+    pub fn set_different(&self) {
+        self.different.set(true);
+        self.label.set_label(&tr("Different Values"));
     }
 
     /// Calls `f` when another is chosen.
@@ -584,7 +595,7 @@ impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
         let weak = Rc::downgrade(self);
         self.ready.connect_chosen(move |value| {
             let Some(this) = weak.upgrade() else { return };
-            if this.value() != value {
+            if this.different.get() || this.value() != value {
                 this.set_value(value);
                 f();
             }

@@ -363,15 +363,7 @@ pub(crate) fn present(
         });
         entry.add_controller(keys);
     }
-    {
-        // Escape in the field closes the search, as it would the dialog.
-        let dialog = dialog.downgrade();
-        entry.connect_stop_search(move |_| {
-            if let Some(dialog) = dialog.upgrade() {
-                dialog.close();
-            }
-        });
-    }
+    crate::formatting::escape_closes(&entry);
     if let Some((row, _)) = first_shown() {
         list.select_row(Some(&row));
     }

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Point the tail of a balloon anywhere and change its width (#551)
 * Draw curves with the pen and go on from an open shape (#550)
 * Edit the points of several shapes and parts (#549)
 * Fill the sixteen categories of the shape library (#548)

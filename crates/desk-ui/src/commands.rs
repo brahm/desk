@@ -96,6 +96,8 @@ pub struct State {
     pub text_box: bool,
     /// The shapes among the objects selected, not counting lines.
     pub shapes: usize,
+    /// The lines among them, with the connection lines.
+    pub lines: usize,
     /// The shapes of several parts among them.
     pub compound: usize,
     /// The points of shapes selected, while they are edited.
@@ -1417,7 +1419,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
     Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),
     Command::menu("win.break-apart", n_("Break Apart")).when(When::Compound),
-    Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::Shape),
+    Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::OnlyShapes),
     Command::menu("win.move-to-master", n_("Move to Section _Master"))
         .needs(Words)
         .iwork(n_("Move Object to Section Layout"))

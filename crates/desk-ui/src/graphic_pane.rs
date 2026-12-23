@@ -12,14 +12,15 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::{
-    BorderStyle, FrameStyle, GraphicStyle, Length, LineEnd, ObjectKind, ObjectShadow, PictureFrame,
-    Rgba, ShadowKind, Stroke,
+    BorderStyle, Fill, FrameStyle, GraphicStyle, Length, LineEnd, ObjectKind, ObjectShadow,
+    PictureFrame, Rgba, ShadowKind, Stroke,
 };
 
 use crate::editing::ObjectInfo;
-use crate::fill_rows::{FillRows, Kind, color_row, combo, spin};
+use crate::fill_rows::{DIFFERENT, FillRows, Kind, color_row, combo, say_different, spin};
 use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::tr;
+use crate::inspector::Context;
 use crate::ready::{ChoiceRow, Ready, end_row, frame_row};
 
 /// The styles of a line, after "None" in its list: the plain ones and
@@ -75,7 +76,67 @@ pub struct GraphicGroup {
     title: compact::SwitchRow,
     title_position: compact::ComboRow,
     caption: compact::SwitchRow,
+    /// The rows of the selected objects that show Different Values.
+    differs: Cell<Differs>,
+    /// Whether lines alone are selected.
+    lines: Cell<bool>,
     updating: Cell<bool>,
+}
+
+/// The rows whose own rows wait while the selected objects differ.
+#[derive(Clone, Copy, Default)]
+struct Differs {
+    stroke: bool,
+    shadow: bool,
+    shadow_kind: bool,
+    reflection: bool,
+    title: bool,
+}
+
+/// Sets a part of the style of an object, `true` for a line, to that of
+/// the rows.
+type SetPart = fn(&mut GraphicStyle, &GraphicStyle, bool);
+
+/// Changes something that an object has by that of the rows.
+fn with<T>(own: &mut Option<T>, rows: Option<T>, set: fn(&mut T, T)) {
+    if let (Some(own), Some(rows)) = (own, rows) {
+        set(own, rows);
+    }
+}
+
+/// Gives an object the line or the frame that the Stroke list asks for. A
+/// line that the object has keeps its color, its width and its ends.
+fn set_stroke(style: &mut GraphicStyle, rows: &GraphicStyle, line: bool) {
+    // A line has no frame; the line of another object stays, for when its
+    // frame goes.
+    style.frame = rows.frame.filter(|_| !line);
+    if rows.frame.is_some() {
+        return;
+    }
+    style.stroke = rows.stroke.map(|new| match style.stroke {
+        Some(own) => Stroke {
+            style: new.style,
+            ..own
+        },
+        None if line => new,
+        None => Stroke {
+            start: LineEnd::None,
+            end: LineEnd::None,
+            ..new
+        },
+    });
+}
+
+/// The percentage that a row shows.
+fn percent(row: &compact::SpinRow) -> u8 {
+    row.value().round().clamp(0.0, 100.0) as u8
+}
+
+/// The first of some values, and whether another is different.
+fn first<T: PartialEq>(mut values: impl Iterator<Item = T>) -> (Option<T>, bool) {
+    let first = values.next();
+    let differs = values.any(|v| Some(v) != first);
+    (first, differs)
 }
 
 /// Whether an object is a line, which has ends and no fill.
@@ -88,6 +149,22 @@ fn set_color(button: &gtk::ColorDialogButton, color: Rgba) {
     let color = to_gdk(color);
     if button.rgba() != color {
         button.set_rgba(&color);
+    }
+}
+
+/// Shows a color in the button of a row, or that the objects have different
+/// ones.
+fn show_color(
+    row: &compact::ActionRow,
+    button: &gtk::ColorDialogButton,
+    color: Rgba,
+    differs: bool,
+) {
+    say_different(row, differs);
+    if differs {
+        button.set_rgba(&DIFFERENT);
+    } else {
+        set_color(button, color);
     }
 }
 
@@ -234,6 +311,8 @@ impl GraphicGroup {
             title,
             title_position,
             caption,
+            differs: Cell::default(),
+            lines: Cell::new(false),
             updating: Cell::new(false),
         });
         this.show(None);
@@ -267,50 +346,28 @@ impl GraphicGroup {
             this.title_position.connect_selected_notify(move |_| on());
         }
 
-        // Every row sets the part of the style it shows, from all the rows
-        // of that part.
+        // Every row sets the part of the style that it shows, and leaves
+        // each object the rest of its own.
         let changed = {
             let weak = Rc::downgrade(&this);
-            move |name: &'static str, part: Part| {
+            move |name: &'static str, set: SetPart| {
                 let Some(this) = weak.upgrade() else { return };
                 if this.updating.get() {
                     return;
                 }
                 let Some(editor) = editor() else { return };
-                let fill = this.fill.value();
-                let stroke = this.stroke_value();
-                let frame = this.frame_value();
-                let shadow = this.shadow_value();
-                let reflection = this
-                    .reflection
-                    .is_active()
-                    .then(|| this.reflection_opacity.value().round().clamp(0.0, 100.0) as u8);
-                let opacity = this.opacity.value().round().clamp(0.0, 100.0) as u8;
-                editor.style_objects(name, move |style, line| match part {
-                    Part::Fill => {
-                        if !line {
-                            style.fill.clone_from(&fill);
-                        }
-                    }
-                    Part::Stroke => {
-                        // A line has no frame; the line of another
-                        // object stays, for when its frame goes.
-                        style.frame = frame.filter(|_| !line);
-                        if frame.is_some() {
-                            return;
-                        }
-                        style.stroke = stroke.map(|mut s| {
-                            if !line {
-                                s.start = LineEnd::None;
-                                s.end = LineEnd::None;
-                            }
-                            s
-                        });
-                    }
-                    Part::Shadow => style.shadow = shadow,
-                    Part::Reflection => style.reflection = reflection,
-                    Part::Opacity => style.opacity = opacity,
-                });
+                let rows = GraphicStyle {
+                    fill: this.fill.value(),
+                    stroke: this.stroke_value(),
+                    frame: this.frame_value(),
+                    shadow: this.shadow_value(),
+                    reflection: this
+                        .reflection
+                        .is_active()
+                        .then(|| percent(&this.reflection_opacity)),
+                    opacity: percent(&this.opacity),
+                };
+                editor.style_objects(name, move |style, line| set(style, &rows, line));
                 this.show_rows();
             }
         };
@@ -329,20 +386,40 @@ impl GraphicGroup {
         crate::color_popover::add_none(&stroke_colors, none(|this| this.stroke.set_selected(0)));
         crate::color_popover::add_none(&shadow_colors, none(|this| this.shadow.set_active(false)));
         let on = changed.clone();
-        this.fill.connect_changed(move || on("Fill", Part::Fill));
-        let on = changed.clone();
-        this.frame_scale
-            .connect_value_notify(move |_| on("Stroke", Part::Stroke));
+        this.fill.connect_changed(move || {
+            on("Fill", |style, rows, line| {
+                if !line {
+                    style.fill.clone_from(&rows.fill);
+                }
+            });
+        });
         let on = changed.clone();
         this.stroke
-            .connect_selected_notify(move |_| on("Stroke", Part::Stroke));
+            .connect_selected_notify(move |_| on("Stroke", set_stroke));
         let on = changed.clone();
-        this.frame_style
-            .connect_changed(move || on("Stroke", Part::Stroke));
-        for row in [&this.start, &this.end] {
-            let on = changed.clone();
-            row.connect_changed(move || on("Stroke", Part::Stroke));
-        }
+        this.frame_style.connect_changed(move || {
+            on("Stroke", |style, rows, _| {
+                with(&mut style.frame, rows.frame, |f, to| f.style = to.style);
+            });
+        });
+        let on = changed.clone();
+        this.frame_scale.connect_value_notify(move |_| {
+            on("Stroke", |style, rows, _| {
+                with(&mut style.frame, rows.frame, |f, to| f.scale = to.scale);
+            });
+        });
+        let on = changed.clone();
+        this.start.connect_changed(move || {
+            on("Stroke", |style, rows, _| {
+                with(&mut style.stroke, rows.stroke, |s, to| s.start = to.start);
+            });
+        });
+        let on = changed.clone();
+        this.end.connect_changed(move || {
+            on("Stroke", |style, rows, _| {
+                with(&mut style.stroke, rows.stroke, |s, to| s.end = to.end);
+            });
+        });
         let weak = Rc::downgrade(&this);
         this.line_styles.connect_chosen(move |style| {
             if let Some(this) = weak.upgrade() {
@@ -361,7 +438,10 @@ impl GraphicGroup {
                 None => this.stroke.set_selected(0),
             }
             this.updating.set(false);
-            on("Stroke", Part::Stroke);
+            on("Stroke", |style, rows, line| {
+                set_stroke(style, rows, line);
+                with(&mut style.stroke, rows.stroke, |s, to| s.width = to.width);
+            });
         });
         let (weak, on) = (Rc::downgrade(&this), changed.clone());
         this.ready_shadows.connect_chosen(move |chosen| {
@@ -369,43 +449,80 @@ impl GraphicGroup {
             this.updating.set(true);
             this.show_shadow(chosen);
             this.updating.set(false);
-            on("Shadow", Part::Shadow);
+            on("Shadow", |style, rows, _| style.shadow = rows.shadow);
         });
         let on = changed.clone();
-        this.stroke_color
-            .connect_rgba_notify(move |_| on("Stroke", Part::Stroke));
+        this.stroke_color.connect_rgba_notify(move |_| {
+            on("Stroke", |style, rows, _| {
+                with(&mut style.stroke, rows.stroke, |s, to| s.color = to.color);
+            });
+        });
         let on = changed.clone();
-        this.stroke_width
-            .connect_value_notify(move |_| on("Stroke", Part::Stroke));
+        this.stroke_width.connect_value_notify(move |_| {
+            on("Stroke", |style, rows, _| {
+                with(&mut style.stroke, rows.stroke, |s, to| s.width = to.width);
+            });
+        });
         let on = changed.clone();
-        this.shadow
-            .connect_active_notify(move |_| on("Shadow", Part::Shadow));
+        this.shadow.connect_active_notify(move |_| {
+            on("Shadow", |style, rows, _| {
+                style.shadow = rows.shadow.map(|new| style.shadow.unwrap_or(new));
+            });
+        });
         let on = changed.clone();
-        this.shadow_color
-            .connect_rgba_notify(move |_| on("Shadow", Part::Shadow));
+        this.shadow_color.connect_rgba_notify(move |_| {
+            on("Shadow", |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.color = to.color);
+            });
+        });
         let on = changed.clone();
-        this.shadow_kind
-            .connect_selected_notify(move |_| on("Shadow", Part::Shadow));
-        for row in [
-            &this.shadow_angle,
-            &this.shadow_offset,
-            &this.shadow_blur,
-            &this.shadow_opacity,
-            &this.shadow_perspective,
-            &this.shadow_curvature,
-        ] {
+        this.shadow_kind.connect_selected_notify(move |_| {
+            on("Shadow", |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.kind = to.kind);
+            });
+        });
+        let shadow_rows: [(&compact::SpinRow, SetPart); 6] = [
+            (&this.shadow_angle, |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.angle = to.angle);
+            }),
+            (&this.shadow_offset, |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.offset = to.offset);
+            }),
+            (&this.shadow_blur, |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.blur = to.blur);
+            }),
+            (&this.shadow_opacity, |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| {
+                    s.opacity = to.opacity;
+                });
+            }),
+            (&this.shadow_perspective, |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.kind = to.kind);
+            }),
+            (&this.shadow_curvature, |style, rows, _| {
+                with(&mut style.shadow, rows.shadow, |s, to| s.kind = to.kind);
+            }),
+        ];
+        for (row, set) in shadow_rows {
             let on = changed.clone();
-            row.connect_value_notify(move |_| on("Shadow", Part::Shadow));
+            row.connect_value_notify(move |_| on("Shadow", set));
         }
         let on = changed.clone();
-        this.reflection
-            .connect_active_notify(move |_| on("Reflection", Part::Reflection));
+        this.reflection.connect_active_notify(move |_| {
+            on("Reflection", |style, rows, _| {
+                style.reflection = rows.reflection.map(|new| style.reflection.unwrap_or(new));
+            });
+        });
         let on = changed.clone();
-        this.reflection_opacity
-            .connect_value_notify(move |_| on("Reflection", Part::Reflection));
+        this.reflection_opacity.connect_value_notify(move |_| {
+            on("Reflection", |style, rows, _| {
+                with(&mut style.reflection, rows.reflection, |r, to| *r = to);
+            });
+        });
         let on = changed;
-        this.opacity
-            .connect_value_notify(move |_| on("Opacity", Part::Opacity));
+        this.opacity.connect_value_notify(move |_| {
+            on("Opacity", |style, rows, _| style.opacity = rows.opacity);
+        });
         this
     }
 
@@ -461,18 +578,21 @@ impl GraphicGroup {
 
     /// Shows the rows that the choices of the others call for.
     fn show_rows(&self) {
-        let framed = self.stroke.selected() == PICTURE_FRAME;
-        let stroked = self.stroke.selected() > 0 && !framed;
+        // The rows under one that shows Different Values wait for a value
+        // of all the objects.
+        let differs = self.differs.get();
+        let framed = self.stroke.selected() == PICTURE_FRAME && !differs.stroke;
+        let stroked = self.stroke.selected() > 0 && !framed && !differs.stroke;
         self.stroke_color_row.set_visible(stroked);
         self.stroke_width.set_visible(stroked);
         self.frame_style.row().set_visible(framed);
         self.frame_scale.set_visible(framed);
-        let line = !self.fill.is_shown();
+        let line = self.lines.get();
         self.start.row().set_visible(stroked && line);
         self.end.row().set_visible(stroked && line);
         self.line_styles.button().set_visible(line);
         self.ready_strokes.button().set_visible(!line);
-        let shadow = self.shadow.is_active();
+        let shadow = self.shadow.is_active() && !differs.shadow;
         for row in [
             self.shadow_angle.upcast_ref(),
             self.shadow_offset.upcast_ref(),
@@ -484,11 +604,13 @@ impl GraphicGroup {
         }
         let kind = self.shadow_kind.selected();
         self.shadow_kind.set_visible(shadow);
+        let shadow = shadow && !differs.shadow_kind;
         self.shadow_perspective.set_visible(shadow && kind == 1);
         self.shadow_curvature.set_visible(shadow && kind == 2);
         self.reflection_opacity
-            .set_visible(self.reflection.is_active());
-        self.title_position.set_visible(self.title.is_active());
+            .set_visible(self.reflection.is_active() && !differs.reflection);
+        self.title_position
+            .set_visible(self.title.is_active() && !differs.title);
     }
 
     /// Shows a shadow, or none, in the rows.
@@ -520,51 +642,127 @@ impl GraphicGroup {
             return;
         };
         self.group.set_visible(true);
-        self.group.set_sensitive(!info.object.locked);
+        self.group.set_sensitive(!info.all_locked);
         self.updating.set(true);
-        let style: &GraphicStyle = &info.object.style;
-        let line = is_line(&info.object.kind);
-        self.fill.set_shown(!line);
-        self.fill.show(style.fill.as_ref(), BLUE);
-        let frame = style.frame.unwrap_or(PictureFrame::new(FrameStyle::Photo));
+        let objects = &info.objects;
+        let styles = || objects.iter().map(|o| &o.style);
+        let lines = objects.iter().all(|o| is_line(&o.kind));
+        self.lines.set(lines);
+        // Shapes and images together have no Fill, as in Pages (PS-3193).
+        let alike = Context::of_different(objects.iter()).is_none();
+        self.fill.set_shown(!lines && alike);
+        let fills = objects.iter().filter(|o| !is_line(&o.kind));
+        let (fill, fills_differ) = first(fills.clone().map(|o| &o.style.fill));
+        self.fill.show(fill.and_then(Option::as_ref), BLUE);
+        let colors = fills
+            .clone()
+            .all(|o| matches!(o.style.fill, Some(Fill::Color(_))));
+        self.fill
+            .set_different(fills_differ && !colors, fills_differ && colors);
+
+        let mut differs = Differs::default();
+        let kinds = objects.iter().map(|o| match o.style.stroke {
+            _ if o.style.frame.is_some() && !is_line(&o.kind) => PICTURE_FRAME,
+            Some(stroke) => stroke_index(stroke.style),
+            None => 0,
+        });
+        let (kind, stroke_differs) = first(kinds);
+        differs.stroke = stroke_differs;
+        select(&self.stroke, kind.unwrap_or(0));
+        self.stroke.set_different(stroke_differs);
+        let frames = || styles().filter_map(|s| s.frame);
+        let (frame, _) = first(frames());
+        let frame = frame.unwrap_or(PictureFrame::new(FrameStyle::Photo));
         self.frame_style.set_value(frame.style);
+        if first(frames().map(|f| f.style)).1 {
+            self.frame_style.set_different();
+        }
         set_spin(&self.frame_scale, f64::from(frame.scale));
-        match style.stroke {
-            _ if style.frame.is_some() && !line => select(&self.stroke, PICTURE_FRAME),
-            Some(stroke) => {
-                select(&self.stroke, stroke_index(stroke.style));
-                self.line_styles.mark(stroke.style);
-                set_color(&self.stroke_color, stroke.color);
-                set_spin(&self.stroke_width, stroke.width.to_pt());
-                self.start.set_value(stroke.start);
-                self.end.set_value(stroke.end);
-            }
-            None => {
-                select(&self.stroke, 0);
-                set_color(&self.stroke_color, Rgba::BLACK);
-                set_spin(&self.stroke_width, 1.0);
-                self.start.set_value(LineEnd::None);
-                self.end.set_value(LineEnd::None);
-            }
-        }
-        self.show_shadow(style.shadow);
-        if self.reflection.is_active() != style.reflection.is_some() {
-            self.reflection.set_active(style.reflection.is_some());
-        }
-        set_spin(
-            &self.reflection_opacity,
-            f64::from(style.reflection.unwrap_or(GraphicStyle::REFLECTION)),
+        self.frame_scale
+            .set_different(first(frames().map(|f| f.scale)).1);
+        let strokes = || styles().filter_map(|s| s.stroke);
+        let stroke = strokes()
+            .next()
+            .unwrap_or(Stroke::new(Rgba::BLACK, Length::from_points(1)));
+        self.line_styles.mark(stroke.style);
+        let colors_differ = first(strokes().map(|s| s.color)).1 && !stroke_differs;
+        show_color(
+            &self.stroke_color_row,
+            &self.stroke_color,
+            stroke.color,
+            colors_differ,
         );
-        set_spin(&self.opacity, f64::from(style.opacity));
-        let shown = |title| info.object.shown_caption(title).is_some();
-        if self.title.is_active() != shown(true) {
-            self.title.set_active(shown(true));
+        set_spin(&self.stroke_width, stroke.width.to_pt());
+        self.stroke_width
+            .set_different(first(strokes().map(|s| s.width)).1);
+        self.start.set_value(stroke.start);
+        if first(strokes().map(|s| s.start)).1 {
+            self.start.set_different();
         }
-        if self.caption.is_active() != shown(false) {
-            self.caption.set_active(shown(false));
+        self.end.set_value(stroke.end);
+        if first(strokes().map(|s| s.end)).1 {
+            self.end.set_different();
         }
-        let below = info.object.captions.as_ref().is_some_and(|c| c.title_below);
-        select(&self.title_position, u32::from(below));
+
+        let shadows = || styles().filter_map(|s| s.shadow);
+        differs.shadow = first(styles().map(|s| s.shadow.is_some())).1;
+        self.show_shadow(shadows().next());
+        self.shadow.set_different(differs.shadow);
+        differs.shadow_kind = first(shadows().map(|s| std::mem::discriminant(&s.kind))).1;
+        self.shadow_kind.set_different(differs.shadow_kind);
+        let shadow = shadows().next().unwrap_or_default();
+        let colors_differ = first(shadows().map(|s| s.color)).1 && !differs.shadow;
+        show_color(
+            &self.shadow_color_row,
+            &self.shadow_color,
+            shadow.color,
+            colors_differ,
+        );
+        let bends = first(shadows().map(|s| s.kind)).1;
+        for (row, different) in [
+            (&self.shadow_angle, first(shadows().map(|s| s.angle)).1),
+            (&self.shadow_offset, first(shadows().map(|s| s.offset)).1),
+            (&self.shadow_blur, first(shadows().map(|s| s.blur)).1),
+            (&self.shadow_opacity, first(shadows().map(|s| s.opacity)).1),
+            (&self.shadow_perspective, bends),
+            (&self.shadow_curvature, bends),
+        ] {
+            row.set_different(different);
+        }
+
+        let reflections = || styles().filter_map(|s| s.reflection);
+        differs.reflection = first(styles().map(|s| s.reflection.is_some())).1;
+        let reflection = reflections().next();
+        self.reflection.set_active(reflection.is_some());
+        self.reflection.set_different(differs.reflection);
+        let shown = reflection.unwrap_or(GraphicStyle::REFLECTION);
+        set_spin(&self.reflection_opacity, f64::from(shown));
+        self.reflection_opacity
+            .set_different(first(reflections()).1);
+        let (opacity, opacity_differs) = first(styles().map(|s| s.opacity));
+        set_spin(&self.opacity, f64::from(opacity.unwrap_or(100)));
+        self.opacity.set_different(opacity_differs);
+
+        let shown = |title: bool| {
+            let shown = objects
+                .iter()
+                .map(move |o| o.shown_caption(title).is_some());
+            first(shown)
+        };
+        let (title, title_differs) = shown(true);
+        self.title.set_active(title == Some(true));
+        self.title.set_different(title_differs);
+        differs.title = title_differs;
+        let (caption, caption_differs) = shown(false);
+        self.caption.set_active(caption == Some(true));
+        self.caption.set_different(caption_differs);
+        let below = objects
+            .iter()
+            .map(|o| o.captions.as_ref().is_some_and(|c| c.title_below));
+        let (below, position_differs) = first(below);
+        select(&self.title_position, u32::from(below == Some(true)));
+        self.title_position.set_different(position_differs);
+        self.differs.set(differs);
         self.show_rows();
         self.updating.set(false);
     }
@@ -576,16 +774,6 @@ enum CaptionPart {
     Title,
     Caption,
     Position,
-}
-
-/// The part of the style that a row sets.
-#[derive(Clone, Copy)]
-enum Part {
-    Fill,
-    Stroke,
-    Shadow,
-    Reflection,
-    Opacity,
 }
 
 #[cfg(test)]
@@ -656,6 +844,125 @@ mod tests {
                 (stroke.start, stroke.end),
                 (LineEnd::Bar, LineEnd::OpenCircle)
             );
+        });
+    }
+
+    /// AC-45 to AC-47 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_35_obj_37_w125_objects_with_different_values_say_so_and_take_one_alone() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_page_layout();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let held = editor.clone();
+            let pane = GraphicGroup::new(Rc::new(move || Some(held.clone())));
+            let show = || pane.show(editor.object_info().as_ref());
+            let red = Rgba::rgb(200, 0, 0);
+            let shadow = ObjectShadow::default();
+            let stroke = |color, points| Stroke::new(color, Length::from_points(points));
+
+            editor.insert_shape(NewShape::Rectangle);
+            let first = editor.selected_objects()[0];
+            editor.style_objects("Look", |style, _| {
+                style.fill = Some(Fill::Color(red));
+                style.stroke = Some(stroke(red, 2));
+                style.shadow = Some(shadow);
+                style.opacity = 40;
+            });
+            editor.insert_shape(NewShape::Ellipse);
+            let second = editor.selected_objects()[0];
+            editor.style_objects("Look", |style, _| {
+                style.fill = Some(Fill::Color(BLUE));
+                style.stroke = Some(stroke(BLUE, 5));
+                style.shadow = None;
+            });
+            let both = vec![first, second];
+            editor.select_objects(both.clone());
+            show();
+            let looks = || {
+                let info = editor.object_info().unwrap();
+                let [a, b] = &info.objects[..] else { panic!() };
+                (a.style.clone(), b.style.clone())
+            };
+            // Both have a color and a line, of different colors and widths.
+            assert!(pane.fill.kind() == Kind::Color && pane.stroke.get_visible());
+            assert_eq!(pane.stroke_color.rgba(), DIFFERENT);
+            assert!(pane.stroke_color_row.is_visible());
+            assert!(!pane.stroke_width.get_visible() && !pane.opacity.get_visible());
+            // One of them has a shadow, whose rows wait.
+            assert!(!pane.shadow.get_visible() && !pane.shadow_angle.is_visible());
+
+            // Another kind of fill starts from the color of the first.
+            pane.fill.select(Kind::Gradient);
+            let from = |style: &GraphicStyle| match style.fill {
+                Some(Fill::Gradient { from, .. }) => from,
+                _ => panic!("{:?}", style.fill),
+            };
+            assert_eq!((from(&looks().0), from(&looks().1)), (red, red));
+            editor.undo();
+            editor.select_objects(both.clone());
+            show();
+
+            // A width goes to both, which keep their colors, also when it
+            // is that of the first.
+            pane.stroke_width.type_different("2");
+            let (a, b) = looks();
+            assert_eq!(a.stroke, Some(stroke(red, 2)));
+            assert_eq!(b.stroke, Some(stroke(BLUE, 2)));
+            show();
+            assert!(pane.stroke_width.get_visible());
+            pane.opacity.type_different("nothing");
+            assert_eq!(looks().0.opacity, 40);
+            pane.opacity.type_different("250");
+            assert_eq!((looks().0.opacity, looks().1.opacity), (100, 100));
+
+            // On gives a shadow to the one without, in one step to undo.
+            pane.shadow.choose_different(1);
+            assert_eq!(looks().1.shadow, Some(shadow));
+            assert_eq!(looks().0.shadow, Some(shadow));
+            show();
+            assert!(pane.shadow.get_visible() && pane.shadow_angle.is_visible());
+            editor.undo();
+            assert_eq!(looks().1.shadow, None);
+            editor.select_objects(both.clone());
+            show();
+            pane.shadow.choose_different(2);
+            assert_eq!(looks().0.shadow, None);
+
+            // A line gone from one of them is another kind.
+            editor.select_objects(vec![second]);
+            editor.style_objects("Look", |style, _| style.stroke = None);
+            editor.select_objects(both.clone());
+            show();
+            assert!(!pane.stroke.get_visible() && !pane.stroke_width.is_visible());
+            pane.stroke
+                .choose_different(1 + stroke_index(BorderStyle::Dashed));
+            let (a, b) = looks();
+            let style = BorderStyle::Dashed;
+            assert_eq!(
+                a.stroke,
+                Some(Stroke {
+                    style,
+                    ..stroke(red, 2)
+                })
+            );
+            assert_eq!(
+                b.stroke,
+                Some(Stroke {
+                    style,
+                    ..stroke(red, 2)
+                })
+            );
+
+            // A line with a shape leaves the shape its rows.
+            let fill_shown = || pane.fill.rows()[0].row_widget().is_visible();
+            editor.insert_shape(NewShape::Line);
+            let line = editor.selected_objects()[0];
+            editor.select_objects(vec![line, first]);
+            show();
+            assert!(fill_shown() && !pane.start.row().is_visible());
+            editor.select_objects(vec![line]);
+            show();
+            assert!(!fill_shown());
         });
     }
 }

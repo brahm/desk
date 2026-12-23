@@ -384,20 +384,19 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         action.connect_activate(move |_, _| {
             let Some(this) = weak.upgrade() else { return };
-            let Some((shape, size, flip)) = this.editor().and_then(|e| e.shape_to_save()) else {
-                this.alert(
-                    &tr("Cannot Save the Shape"),
-                    &tr("Select one shape to save it to My Shapes. Lines are not saved."),
-                );
-                return;
-            };
-            // It is saved at once, and the dialog names it: Cancel leaves
-            // the name it has, as in Pages.
+            let shapes = this.editor().map_or(Vec::new(), |e| e.shapes_to_save());
+            // They are saved at once. The dialog names one alone: Cancel
+            // leaves the name it has, as in Pages. Several are renamed in
+            // the library.
             let file = shape_library::saved_path();
-            let why = match shape_library::add_saved(&file, &tr("Shape"), &shape, size, flip) {
+            let why = match shape_library::add_saved(&file, &tr("Shape"), &shapes) {
                 Ok(saved) => {
+                    let [saved] = &saved[..] else {
+                        this.shape_library.open_on_mine();
+                        return;
+                    };
                     let target = Rc::downgrade(&this);
-                    this.ask_shape_name(&saved, move || {
+                    this.ask_shape_name(saved, move || {
                         if let Some(this) = target.upgrade() {
                             this.shape_library.open_on_mine();
                         }

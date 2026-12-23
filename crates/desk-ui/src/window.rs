@@ -6187,7 +6187,7 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
     for section in [&edit, &grouping, &layers, &placing, &link] {
         menu.append_section(None, section);
     }
-    if state.shapes > 0 || state.text_box {
+    if state.shapes + state.lines > 0 || state.text_box {
         let shape = gio::Menu::new();
         shape.append_item(&commands::item("win.make-editable"));
         shape.append_item(&commands::item("win.break-apart"));
@@ -6977,6 +6977,18 @@ mod tests {
         let objects = objects_menu(&shapes);
         assert!(has(&objects, "win.duplicate-objects") && has(&objects, "win.bring-to-front"));
         assert!(has(&objects, "win.make-editable") && !has(&objects, "win.unmask"));
+        // A line has the items of a shape, which its rules turn off
+        // (PS-1425, PS-2580).
+        let line = commands::State {
+            objects: 1,
+            lines: 1,
+            connections: 1,
+            ..Default::default()
+        };
+        assert!(has(&objects_menu(&line), "win.save-to-my-shapes"));
+        for action in ["make-editable", "break-apart", "save-to-my-shapes"] {
+            assert!(!PAGES.rules()[action].holds(&line), "{action}");
+        }
         let page = page_menu(&PAGES);
         assert!(has(&page, "win.select-all") && !has(&page, "win.cut"));
         // Desk Slides has no comments on text until phase C3 (S158).
