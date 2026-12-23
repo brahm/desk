@@ -116,10 +116,24 @@ The library of shapes, in the popover of the Shape button:
 - AC-26. The arrow keys go from shape to shape and from category to category,
   Down leaves the search field for the first shape, and Tab leaves the list.
 
+The shapes of the library:
+
+- AC-27. The categories are the sixteen of iWork 16.0 in its order: Basic,
+  Geometry, Objects, Animals, Nature, Food, Symbols, Education, Arts,
+  Science, People, Places, Activities, Transportation, Work and Ornaments. My
+  Shapes comes after them. Each has as many shapes as that of iWork or more,
+  and a shape can be in more than one.
+- AC-28. The pictograms come from a set under a free licence (D-127). They
+  are shapes as the others: they take a fill, a border and effects, and Make
+  Editable gives their points. Geometry has the solids, with a gap between
+  the faces in sight.
+- AC-29. A drawing shows its name in the language of the interface, and the
+  search finds it by that name and by other words for it. In Esperanto and
+  Occitan the names are in English (B-282).
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the drawings of the
-  sixteen categories, and the points of a path.
+- The rest of part 5 comes in the next pull requests: the points of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

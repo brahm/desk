@@ -1,0 +1,1085 @@
+drawn:chair	Крэсла	месца сядзець
+drawn:couch-and-lamp	Канапа з лямпай	гасцініца гатэль канапа лямпа
+drawn:bed	Ложак	гасцініца гатэль сон
+drawn:bathtub	Ванна	вада купанне
+drawn:shower	Душ	вада
+drawn:toilet	Унітаз	туалет
+drawn:door	Дзверы	
+drawn:window	Акно	адчыняць від празрысты рама свежае паветра
+drawn:mirror	Люстэрка	адбітак адлюстраванне
+drawn:elevator	Ліфт	даступнасць пад’ёмнік
+drawn:ladder	Драбіны	караскацца лесвіца прыступка
+drawn:basket	Кошык	мыццё пікнік фермерства
+drawn:bucket	Вядро	бітон бочачка ёмістасць
+drawn:broom	Мятла	ведзьма падмятаць прыбіраць
+drawn:sponge	Мачалка	ачышчэнне мыццё порысты
+drawn:soap	Мыла	купанне мыльніца мыццё пена
+drawn:bubbles	Бурбалкі	газы мыла пад вадой чысціня
+drawn:toothbrush	Зубная шчотка	ванны пакой гігіена зубны зубы чысціць шчотка
+drawn:lotion-bottle	Бутэлька з ласьёнам	ахова ад сонца крэм ласьён шампунь
+drawn:razor	Брытва	востры галіцца
+drawn:roll-of-paper	Рулон паперы	папяровыя ручнікі туалетная папера
+drawn:plunger	Вантуз	адпампоўваць сантэхнік туалет
+drawn:mouse-trap	Пастка	мышыная пастка прынада сіло
+drawn:safety-pin	Шпілька	панк-рок
+drawn:umbrella	Парасон	аксесуар дождж надвор’е
+drawn:closed-umbrella	Закрыты парасон	аксесуар дождж надвор’е парасон
+drawn:umbrella-with-rain-drops	Парасон з кроплямі дажджу	аксесуар дождж кропля надвор’е парасон
+drawn:umbrella-on-ground	Пляжны парасон	дождж надвор’е парасон сонца
+drawn:glasses	Акуляры	аксесуар вочы зрок
+drawn:sunglasses	Сонечныя акуляры	аксесуар акуляры вочы цёмны
+drawn:goggles	Ахоўныя акуляры	ахова вачэй зварка плаванне
+drawn:t-shirt	Футболка	адзенне кашуля майка саколка
+drawn:womans-clothes	Жаночае адзенне	адзенне жанчына
+drawn:running-shirt	Саколка для бегу	атлетыка бег майка паласа саколка
+drawn:jeans	Джынсы	адзенне штаны
+drawn:shorts	Шорты	купальны касцюм ніжняя бялізна трусы
+drawn:dress	Сукенка	адзенне
+drawn:coat	Паліто	куртка
+drawn:lab-coat	Лабараторны халат	вучоны доктар эксперымент
+drawn:safety-vest	Сігнальная камізэлька	засцерагальная камізэлька сігнальная
+drawn:scarf	Шалік	шыя
+drawn:gloves	Пальчаткі	рука
+drawn:socks	Шкарпэткі	панчохі
+drawn:necktie	Гальштук	адзенне
+drawn:kimono	Кімано	адзенне
+drawn:sari	Сары	адзенне сукенка
+drawn:martial-arts-uniform	Уніформа для адзінаборстваў	баявыя мастацтва дзюдо каратэ тэквандо форма
+drawn:one-piece-swimsuit	Закрыты купальнік	купальны касцюм
+drawn:bikini	Бікіні	адзенне купальнік
+drawn:briefs	Плаўкі	закрыты купальнік купальны касцюм ніжняя бялізна
+drawn:mans-shoe	Мужчынскі туфель	абутак мужчына туфель
+drawn:running-shoe	Красовак	абутак бег спорт
+drawn:hiking-boot	Паходны бот	бот паход пешы турызм турызм
+drawn:flat-shoe	Балетка	без шнуркоў тапак
+drawn:high-heeled-shoe	Туфель на абцасе	абутак абцас жанчына
+drawn:womans-sandal	Жаночая сандаля	абутак жанчына сандалі
+drawn:womans-boot	Жаночы бот	абутак боты жанчына
+drawn:ballet-shoes	Пуанты	балет танец
+drawn:thong-sandal	В’етнамка	в’етнамкі дзоры пляжныя сандалі сандалі
+drawn:crown	Карона	аксесуар каралева кароль
+drawn:womans-hat	Жаночы капялюш	адзенне аксесуар жанчына капялюш
+drawn:top-hat	Цыліндр	адзенне аксесуар капялюш мужчына
+drawn:graduation-cap	Акадэмічная шапачка	выпуск свята шапачка шапка
+drawn:billed-cap	Кепка	бейсболка
+drawn:military-helmet	Ваенная каска	армія баец ваенны каска салдат
+drawn:rescue-workers-helmet	Каска з белым крыжам	дапамога каска крыж шлем
+drawn:purse	Кашалёк	аксесуар капейка манета
+drawn:handbag	Дамская сумачка	аксесуар сумка торба
+drawn:clutch-bag	Сумачка	аксесуар сумка торба
+drawn:shopping-bags	Пакеты для шопінгу	гатэль пакет шопінг
+drawn:backpack	Школьны ранец	кніжная сумка сумка школа
+drawn:luggage	Багаж	падарожжа чамадан
+drawn:lipstick	Памада	касметыка макіяж
+drawn:nail-polish	Лак для ногцяў	догляд касметыка ногці рука
+drawn:hair-pick	Грэбень	афра валасы заколка
+drawn:ring	Кальцо	дыямент
+drawn:gem-stone	Каштоўны самацвет	дыямент самацвет ювелірны выраб
+drawn:folding-hand-fan	Веер	веяць горача прахалода сарамлівасць танец
+drawn:prayer-beads	Ружанец	аксесуар малітва пацеркі рэлігія
+drawn:kitchen-knife	Кухонны нож	гатаванне зброя інструмент нож
+drawn:spoon	Лыжка	сталовы прыбор
+drawn:fork-and-knife	Відэлец і нож	відэлец гатаванне нож
+drawn:fork-and-knife-with-plate	Талерка, відэлец і нож	відэлец вячэра гатаванне ежа нож талерка
+drawn:chopsticks	Палачкі	хашы
+drawn:jar	Слоік	ёмістасць крама прыправа пустая соус
+drawn:amphora	Амфара	вадаліў задыяк збан напой
+drawn:teapot	Чайнік	імбрык імбрычак піць чай
+drawn:hot-beverage	Гарачы напой	гарачы гарбата кава напой чай
+drawn:wine-glass	Келіх віна	бар віно келіх напой
+drawn:cocktail-glass	Келіх кактэйлю	бар кактэйль келіх напой
+drawn:coin	Манета	грошы золата метал скарб срэбра
+drawn:money-bag	Мяшок з грашыма	грошы долар мяшок
+drawn:dollar-banknote	Банкнот долара	Аўстралія валюта грошы долар ЗША Канада купюра
+drawn:euro-banknote	Банкнот еўра	валюта грошы еўра купюра
+drawn:pound-banknote	Банкнот фунта	валюта Вялікабрытанія грошы купюра фунт
+drawn:yen-banknote	Банкнот іены	валюта грошы іена купюра Японія
+drawn:money-with-wings	Грошы з крыламі	грошы долар крылы купюра палёт
+drawn:credit-card	Крэдытная карта	банк грошы картка крэдыт крэдытка
+drawn:receipt	Чэк	бухгалтэрыя доказ пацвярджэнне разлікі
+drawn:shopping-cart	Каляска для тавараў	каляска пакупкі тавары
+drawn:watch	Наручны гадзіннік	гадзіннік рука
+drawn:alarm-clock	Будзільнік	звон сігнал час
+drawn:stopwatch	Секундамер	гадзіннік замер
+drawn:timer-clock	Таймер	адлік гадзіннік
+drawn:mantelpiece-clock	Камінны гадзіннік	гадзіннік камін
+drawn:three-oclock	Тры гадзіны	15:00 3:00 гадзіна дня ночы тры
+drawn:ten-oclock	Дзесяць гадзін	10:00 22:00 вечара гадзіна дзесяць раніцы
+drawn:hourglass-done	Пясочны гадзіннік адлічыў час	гадзіннік пясок пясочны гадзіннік час
+drawn:hourglass-not-done	Пясочны гадзіннік лічыць час	адлік часу гадзіннік пясок таймер час ідзе
+drawn:mobile-phone	Мабільны тэлефон	мабільнік мабільны смартфон сотавы тэлефон
+drawn:telephone	Хатні тэлефон	тэлефон
+drawn:telephone-receiver	Тэлефонная трубка	трубка тэлефон
+drawn:pager	Пэйджар	паведамленне радок
+drawn:fax-machine	Факсімільны апарат	факс
+drawn:battery	Батарэйка	акумулятар батарэя
+drawn:low-battery	Нізкі зарад	электроніка
+drawn:electric-plug	Вілка	разетка штэкер электрычнасць
+drawn:light-bulb	Лямпачка	ідэя комікс лямпа святло электрычнасць эўрыка
+drawn:flashlight	Ліхтарык	інструмент святло электрычнасць
+drawn:candle	Свечка	агонь святло
+drawn:diya-lamp	Лямпа дыя	алейная дыя каганец лямпа
+drawn:red-paper-lantern	Чырвоны папяровы ліхтар	ідзакая святло чырвоны японскі
+drawn:laptop	Ноўтбук	камп’ютар персанальны ПК
+drawn:desktop-computer	Стацыянарны камп’ютар	камп’ютар стацыянарны
+drawn:printer	Прынтар	друк камп’ютар папера перыферыя
+drawn:keyboard	Клавіятура	камп’ютар клавішы перыферыя
+drawn:computer-mouse	Камп’ютарная мыш	камп’ютар кнопкі мыш перыферыя тры
+drawn:floppy-disk	Дыскета	гібкі дыск камп’ютар носьбіт
+drawn:optical-disk	Аптычны дыск	CD аптычны камп’ютар кампакт-дыск носьбіт
+drawn:television	Тэлевізар	відэа ТБ тэлебачанне
+drawn:radio	Радыё	відэа перадача прыёмнік хваля
+drawn:camera	Камера	відэа здымка фота
+drawn:camera-with-flash	Камера з успышкай	здымка камера успышка фота
+drawn:video-camera	Відэакамера	відэа здымка камера
+drawn:movie-camera	Кінакамера	камера кіно фільм
+drawn:film-projector	Кінапраектар	відэа кіно праектар фільм
+drawn:videocassette	Відэакасета	відэа касета плёнка
+drawn:hammer	Малаток	інструмент
+drawn:axe	Сякера	дрэва рассякаць сячы
+drawn:pick	Кірка	здабыча інструмент шахта
+drawn:hammer-and-pick	Малаток і кірка	інструмент кірка малаток шахта
+drawn:hammer-and-wrench	Малаток і гаечны ключ	гаечны інструмент ключ малаток
+drawn:wrench	Гаечны ключ	інструмент
+drawn:screwdriver	Адвёртка	інструмент
+drawn:nut-and-bolt	Ніт і гайка	болт гайка інструмент шруба
+drawn:carpentry-saw	Піла	драўніна інструмент нажоўка цясляр
+drawn:clamp	Ціскі	інструмент сцісканне
+drawn:hook	Кручок	абыход гак крук лавіць прынада чапляць
+drawn:toolbox	Скрыня з інструментамі	інструменты механік скрыня
+drawn:magnet	Магніт	магнетызм падкова прыцяжэнне
+drawn:link	Злучаныя звёны	ланцуг сувязь
+drawn:broken-chain	Зламаны ланцуг	аковы зламаць ланцуг разарваць свабода
+drawn:chains	Ланцугі	ланцуг
+drawn:key	Ключ	замок пароль
+drawn:old-key	Стары ключ	замок ключ стары
+drawn:locked	Замкнёны замок	заблакіравана закрыта замок
+drawn:unlocked	Адамкнёны замок	адкрыта замок разблакіравана
+drawn:locked-with-key	Замкнёны замок з ключом	бяспека закрыта замок ключ
+drawn:locked-with-pen	Замкнёны замок з пяром	бяспека замок канфідэнцыяльнасць пяро
+drawn:shield	Шчыт	абарона зброя рыштунак
+drawn:dagger	Кінжал	зброя корцік нож
+drawn:crossed-swords	Скрыжаваныя мячы	зброя мячы скрыжаваныя
+drawn:bow-and-arrow	Лук са стралой	задыяк стралец
+drawn:boomerang	Бумеранг	Аўстралія вяртанне зварот
+drawn:bomb	Бомба	камічны
+drawn:fire-extinguisher	Вогнетушыцель	гасіць пажар тушыць
+drawn:magnifying-glass-tilted-left	Лупа павернута ўлева	інструмент павелічэнне пошук шкло
+drawn:magnifying-glass-tilted-right	Лупа павернута ўправа	інструмент павелічэнне пошук шкло
+drawn:scissors	Нажніцы	выразанне інструмент
+drawn:bell	Званочак	
+drawn:bellhop-bell	Званок у гатэлі	выклік гатэль званок
+drawn:envelope	Канверт	ліст пошта электронная пошта
+drawn:package	Пасылка	каробка пакет
+drawn:postbox	Паштовая скрынка	пошта скрынка
+drawn:closed-mailbox-with-raised-flag	Закрытая паштовая скрынка з паднятым флажком	закрытая пошта скрынка флажок
+drawn:open-mailbox-with-lowered-flag	Адкрытая паштовая скрынка з апушчаным флажком	адкрытая апушчаны пошта скрынка флажок
+drawn:label	Бірка	цэтлік ярлык
+drawn:placard	Плакат	дэманстрацыя знак пікет пратэст
+drawn:identification-card	Пасведчанне асобы	бяспека дакумент пасведчанне
+drawn:wrapped-gift	Запакаваны падарунак	загорнуты каробка падарунак свята
+drawn:balloon	Паветраны шарык	святкаванне
+drawn:teddy-bear	Плюшавы мядзведзь	забава мяккі плюш цацка
+drawn:nesting-dolls	Матрошка	лялька Расія
+drawn:crystal-ball	Крыштальны шар	казачны крыштальны магія прадказанне шар
+drawn:magic-wand	Чароўная палачка	вядзьмак вядзьмарка магія
+drawn:sewing-needle	Швейная іголка	вышыўка іголка пашыў швы шыўкі шыццё
+drawn:thread	Нітка	іголка шпулька шыццё
+drawn:yarn	Пража	вязанне клубок кручок
+drawn:knot	Вузел	вяроўка завязаны закручаны шнурок
+drawn:cigarette	Курэнне	дым цыгарэта
+drawn:coffin	Труна	дамавіна смерць
+drawn:headstone	Надмагільны помнік	магіла магільны камень могілкі могільнік
+drawn:funeral-urn	Урна з прахам	прах смерць урна
+drawn:moai	Мааі	востраў Пасхі Рапануі статуя твар
+drawn:barber-pole	Каляровы слуп	барбершоп знак цырульні слуп цырульнік цырульня
+drawn:oil-drum	Бочка з нафтай	бочка нафта
+drawn:fuel-pump	Бензакалонка	азс бензін запраўка паліва паліўная станцыя салярка
+drawn:wood	Драўніна	бервяно дрэва лесаматэрыял
+drawn:brick	Цагліна	гліна сцяна цэгла цэмент
+drawn:seat	Месца	крэсла
+drawn:dog	Сабака	дамашні пястун
+drawn:dog-face	Сабачая пыска	дамашні пястун пыска сабака
+drawn:poodle	Пудзель	сабака
+drawn:guide-dog	Сабака-павадыр	асаблівыя фізічныя патрэбы інваліднасць павадыр сляпы
+drawn:service-dog	Службовы сабака	асаблівыя фізічныя патрэбы дапамога інваліднасць сабака служба
+drawn:wolf	Воўк	пыска
+drawn:fox	Ліс	ліса пыска
+drawn:raccoon	Янот	хітры цікаўны
+drawn:cat	Кот	дамашні пястун
+drawn:cat-face	Каціная пыска	дамашні пястун кот пыска
+drawn:black-cat	Чорны кот	кот няўдача чорны
+drawn:lion	Леў	задыяк пыска
+drawn:tiger	Тыгр	
+drawn:tiger-face	Пыска тыгра	пыска тыгр
+drawn:leopard	Леапард	
+drawn:horse	Конь	гонкі скакавы конь
+drawn:horse-face	Пыска каня	конь пыска
+drawn:unicorn	Пыска аднарога	аднарог пыска
+drawn:donkey	Асёл	вослік жывёла млекакормячыя мул упарты
+drawn:zebra	Зебра	палоскі
+drawn:deer	Алень	
+drawn:moose	Лось	алень жывёла млекакормячыя рогі
+drawn:bison	Зубр	бізон буйвал статак
+drawn:cow	Карова	
+drawn:cow-face	Пыска каровы	карова пыска
+drawn:ox	Бык	задыяк цялец
+drawn:water-buffalo	Вадзяны буйвал	буйвал вада
+drawn:pig	Свіння	
+drawn:pig-face	Пыска свінні	пыска свіння
+drawn:boar	Дзік	свіння
+drawn:ram	Баран	авен авечка задыяк
+drawn:ewe	Авечка	
+drawn:goat	Казёл	задыяк казярог
+drawn:camel	Вярблюд	аднагорбы горб драмадэр пустыня
+drawn:two-hump-camel	Двухгорбы вярблюд	вярблюд горб двухгорбы пустыня
+drawn:llama	Лама	альпака вікунья воўна гуанака
+drawn:giraffe	Жыраф	плямы
+drawn:elephant	Слон	
+drawn:mammoth	Мамант	бівень вымерлы вялікі поўсць
+drawn:rhinoceros	Насарог	жывёла
+drawn:hippopotamus	Гіпапатам	бегемот
+drawn:mouse	Мыш	
+drawn:mouse-face	Мышыная пыска	мыш пыска
+drawn:rat	Пацук	
+drawn:hamster	Пыска хамяка	дамашні пястун пыска хамяк
+drawn:rabbit	Трус	дамашні пястун заяц
+drawn:rabbit-face	Заечая пыска	дамашні пястун заяц пыска трус
+drawn:chipmunk	Бурундук	вавёрка
+drawn:beaver	Бабёр	плаціна
+drawn:hedgehog	Вожык	калючкі
+drawn:bat	Кажан	вупар лятак
+drawn:bear	Мядзведжая пыска	мядзведзь пыска
+drawn:polar-bear	Белы мядзведзь	арктыка мядзведзь палярны
+drawn:koala	Каала	мядзведзь
+drawn:panda	Панда	пыска пыска панды
+drawn:sloth	Лянівец	лянівы павольны
+drawn:otter	Выдра	гуллівая ловіць рыбу
+drawn:skunk	Скунс	смурод
+drawn:kangaroo	Кенгуру	Аўстралія кенгуронак скачок сумчатае
+drawn:badger	Барсук	медаед
+drawn:monkey	Малпа	
+drawn:monkey-face	Пыска малпы	малпа твар
+drawn:gorilla	Гарыла	
+drawn:orangutan	Арангутан	малпа
+drawn:paw-prints	Сляды лап	адбітак лапа след
+drawn:turkey	Індычка	птушка
+drawn:chicken	Курыца	птушка
+drawn:rooster	Певень	птушка
+drawn:hatching-chick	Кураня вылупліваецца	вылупліванне дзіцяня кураня
+drawn:baby-chick	Кураня	дзіцяня
+drawn:front-facing-baby-chick	Кураня спераду	дзіцяня кураня
+drawn:bird	Птушка	
+drawn:penguin	Пінгвін	птушка
+drawn:dove	Голуб	мір палёт птушка
+drawn:eagle	Арол	птушка
+drawn:duck	Качка	птушка
+drawn:swan	Лебедзь	агіднае качаня птушка
+drawn:goose	Гусь	бязглузды гагатанне курыца птушка
+drawn:owl	Сава	мудрасць птушка
+drawn:dodo	Дадо	вялікі маўрыкійскі дронт чырвоная кніга
+drawn:flamingo	Фламінга	трапічны яркі яскравы
+drawn:peacock	Паўлін	ганарлівы пава пафасны птушка
+drawn:parrot	Папугай	гаворка птушка
+drawn:blackbird	Дрозд	груган крумкач птушка чорны
+drawn:phoenix-bird	Фенікс	жар-птушка рэінкарнацыя уваскрашэнне фантастыка
+drawn:feather	Пяро	лёгкі палёт пер’е птушка
+drawn:wing	Крыло	авіяцыя анёл міфалогія палёт птушка
+drawn:frog	Жаба	пыска
+drawn:crocodile	Кракадзіл	
+drawn:turtle	Чарапаха	
+drawn:lizard	Яшчарка	рэптылія
+drawn:snake	Змяя	задыяк змеяносец спакушальнік яд
+drawn:dragon-face	Галава цмока	дракон казачны пыска цмок
+drawn:dragon	Цмок	дракон казачны
+drawn:sauropod	Заўрапод	брантазаўр брахіязаўр дыпладок
+drawn:t-rex	Тыраназаўр	тыраназаўр рэкс тырэкс
+drawn:spouting-whale	Фантануючы кіт	кіт пыска фантан фантанаванне
+drawn:whale	Кіт	
+drawn:dolphin	Дэльфін	акіян плаўнік
+drawn:seal	Цюлень	марскі леў
+drawn:fish	Рыба	задыяк рыбы
+drawn:tropical-fish	Трапічная рыба	рыба тропікі
+drawn:blowfish	Іголкабрухавая рыба	рыба фугу
+drawn:shark	Акула	рыба
+drawn:octopus	Васьміног	
+drawn:spiral-shell	Спіральная ракушка	ракушка спіраль
+drawn:coral	Карал	акіян рыф
+drawn:jellyfish	Медуза	апёк беспазваночны вой жала марскі студзяністы
+drawn:crab	Краб	задыяк рак
+drawn:lobster	Амар	клюшні морапрадукты ракавы суп
+drawn:shrimp	Крэветка	ежа маленькая морапрадукты
+drawn:squid	Кальмар	ежа малюск
+drawn:oyster	Вустрыца	жэмчуг ныранне
+drawn:snail	Смоўж	
+drawn:butterfly	Матылёк	насякомае прыгожы
+drawn:bug	Кузурка	насякомае
+drawn:ant	Мураш	насякомае
+drawn:honeybee	Пчала	меданосная пчала насякомае
+drawn:beetle	Жук	кузурка насякомае
+drawn:lady-beetle	Божая кароўка	жук насякомае
+drawn:cricket	Цвыркун	конік
+drawn:cockroach	Таракан	насякомае паразіт прусак
+drawn:spider	Павук	насякомае
+drawn:spider-web	Павуцінне	павук
+drawn:scorpion	Скарпіён	задыяк
+drawn:mosquito	Камар	вірус ліхаманка малярыя насякомае хвароба
+drawn:fly	Муха	гніенне лічынка хвароба шкоднік
+drawn:worm	Чарвяк	дажджавы чарвяк кольчаты чарвяк паразіт
+drawn:microbe	Мікроб	амёба бактэрыя вірус
+drawn:empty-nest	Пустое гняздо	гнездаванне
+drawn:nest-with-eggs	Гняздо з яйкамі	гнездаванне
+drawn:sun	Сонца	космас надвор’е промні
+drawn:new-moon	Маладзік	космас новы месяц ноч перакрой пусты месяц
+drawn:first-quarter-moon	Першая чвэрць	квадра космас маладзік месяц ноч палова чвэрць
+drawn:full-moon	Поўня	космас ноч поўны месяц
+drawn:crescent-moon	Паўмесяц	космас месяц ноч
+drawn:star	Звычайная зорка	зорка
+drawn:glowing-star	Бліскучая зорка	бліскучы ззянне зорка іскра
+drawn:shooting-star	Знічка	зорка космас мара метэор
+drawn:comet	Камета	космас
+drawn:cloud-with-rain	Хмара і дождж	ападкі дождж надвор’е хмара
+drawn:cloud-with-snow	Хмара і снег	ападкі надвор’е снег хмара
+drawn:cloud-with-lightning	Хмара з маланкай	бліскавіца маланка надвор’е хмара
+drawn:cloud-with-lightning-and-rain	Хмара з маланкай і дажджом	гром дождж навальніца хмара
+drawn:sun-behind-cloud	Сонца за воблакам	воблака надвор’е неба сонца
+drawn:sun-behind-rain-cloud	Сонца за дажджавой хмарай	дождж надвор’е сонца хмара
+drawn:tornado	Тарнада	віхор надвор’е смерч хмара
+drawn:cyclone	Цыклон	завіхрэнне надвор’е тайфун ураган
+drawn:wind-face	Твар ветру	вецер надвор’е твар
+drawn:rainbow	Вясёлка	дождж надвор’е
+drawn:snowflake	Сняжынка	надвор’е снег халодны
+drawn:snowman-without-snow	Снегавік без снегападу	снегавая баба без снегападу снегавік снегавы балван холад
+drawn:fire	Агонь	інструмент полымя
+drawn:droplet	Кропелька	вада надвор’е пот халодны
+drawn:water-wave	Хваля	акіян вада надвор’е
+drawn:mountain	Гара	
+drawn:snow-capped-mountain	Заснежаная гара	гара снег халодны
+drawn:volcano	Вулкан	вывяржэнне гара лава надвор’е
+drawn:rock	Камень	валун моцны трывалы цяжкі
+drawn:evergreen-tree	Вечназялёнае дрэва	дрэва расліна хвоя
+drawn:deciduous-tree	Ліставое дрэва	ападанне дрэва ліставы расліна
+drawn:palm-tree	Пальма	дрэва пальмавае дрэва расліна
+drawn:cactus	Кактус	расліна
+drawn:seedling	Расада	малады расліна саджанец флянс
+drawn:herb	Лекавая трава	лекавы ліст расліна
+drawn:shamrock	Трыліснік	расліна
+drawn:four-leaf-clover	Чатырохлістая канюшына	4 канюшына ліст расліна
+drawn:maple-leaf	Кляновы ліст	ападанне клён ліст расліна
+drawn:fallen-leaf	Апалы ліст	ападанне восень ліст расліна
+drawn:leaf-fluttering-in-wind	Ліст кружыцца ў паветры	ападанне вецер ліст расліна
+drawn:sheaf-of-rice	Колас рыса	зерне колас расліна рыс
+drawn:potted-plant	Вазон	бескарысны вырошчванне вырошчваць дом нудна расліна
+drawn:bouquet	Букет	кветка расліна
+drawn:cherry-blossom	Вішнёвая квецень	вішня кветка квецень расліна
+drawn:rosette	Разетка	расліна
+drawn:lotus	Лотас	будызм В’етнам індуізм індыя кветка чысціня
+drawn:rose	Ружа	кветка расліна
+drawn:wilted-flower	Завялая кветка	завялая кветка
+drawn:hibiscus	Гібіскус	кветка расліна
+drawn:sunflower	Сланечнік	кветка расліна сонца
+drawn:blossom	Квецень	кветка расліна
+drawn:tulip	Цюльпан	кветка расліна
+drawn:hyacinth	Гіяцынт	кветка лаванда лубін львіны зеў
+drawn:mushroom	Грыб	мухамор
+drawn:red-apple	Чырвоны яблык	расліна садавіна чырвоны яблык
+drawn:pear	Груша	расліна садавіна
+drawn:peach	Персік	расліна садавіна
+drawn:cherries	Вішні	вішня расліна садавіна чарэшня
+drawn:strawberry	Клубніцы	расліна суніцы ягада
+drawn:blueberries	Буякі	дурніцы сінія чарніцы ягады
+drawn:grapes	Вінаград	расліна садавіна
+drawn:melon	Дыня	расліна садавіна
+drawn:watermelon	Кавун	расліна садавіна
+drawn:tangerine	Мандарын	апельсін аранжавы расліна садавіна
+drawn:lemon	Лімон	расліна садавіна цытрусавы
+drawn:lime	Лайм	садавіна трапічны цытрусавы
+drawn:banana	Банан	расліна садавіна
+drawn:pineapple	Ананас	расліна садавіна
+drawn:mango	Манга	трапічны фрукт
+drawn:kiwi-fruit	Ківі	садавіна фрукт
+drawn:coconut	Какос	пальма піна калада
+drawn:olive	Аліва	ежа масліна
+drawn:tomato	Памідор	гародніна плод тамат
+drawn:avocado	Авакада	садавіна фрукт
+drawn:eggplant	Баклажан	гародніна расліна
+drawn:potato	Бульба	гародніна ежа
+drawn:carrot	Морква	гародніна ежа
+drawn:ear-of-corn	Катах кукурузы	катах кукуруза пачатак расліна
+drawn:hot-pepper	Востры перац	востры перац расліна
+drawn:bell-pepper	Балгарскі перац	агародніна перац чырвоны перац
+drawn:cucumber	Агурок	гародніна ежа саленне
+drawn:leafy-green	Зеляніна	бок-чой кале капуста латук
+drawn:broccoli	Брокалі	дзікая капуста
+drawn:garlic	Часнок	прыправа
+drawn:onion	Цыбуля	прыправа
+drawn:peanuts	Арахіс	арэх гародніна ежа
+drawn:beans	Боб	бабовыя ежа нырка
+drawn:chestnut	Каштан	расліна
+drawn:ginger-root	Корань імбіру	корань піва спецыя
+drawn:pea-pod	Гарохавы стручок	боб гародніна гарох стручок фасоля эдамамэ
+drawn:brown-mushroom	Карычневы грыб	гародніна грыб ежа прырода
+drawn:bread	Хлеб	бохан
+drawn:croissant	Круасан	ежа рагалік французскі хлеб
+drawn:baguette-bread	Багет	батон ежа французскі
+drawn:flatbread	Праснак	арэпа лаваш наан піта
+drawn:pretzel	Крэндзель	плеценая булка
+drawn:bagel	Пышка	выпечка масла
+drawn:pancakes	Бліны	ежа
+drawn:waffle	Вафля	вафельніца няпэўнасць
+drawn:cheese-wedge	Кавалак сыру	сыр
+drawn:butter	Масла	малочны прадукт
+drawn:egg	Яйка	ежа
+drawn:cooking	Гатаванне	патэльня скаварада смажанне яйка
+drawn:meat-on-bone	Мяса на косці	косць мяса
+drawn:poultry-leg	Курыная ножка	косць курыца мяса птушкі нага
+drawn:cut-of-meat	Кавалак мяса	адбіўная свініна стэйк ягняціна
+drawn:bacon	Бекон	ежа мяса
+drawn:hamburger	Гамбургер	бургер фаст-фуд
+drawn:french-fries	Бульба фры	бульба фаст-фуд фры
+drawn:pizza	Піца	кавалак сыр фаст-фуд
+drawn:hot-dog	Хот-дог	булка сасіска фаст-фуд
+drawn:sandwich	Сандвіч	хлеб
+drawn:taco	Така	мексіканскі
+drawn:burrito	Бурыта	мексіканскі
+drawn:tamale	Тамале	мексіканскі
+drawn:stuffed-flatbread	Піта	златка кебаб лаваш шаўрма
+drawn:falafel	Фалафель	нут фрыкадэлька шарык
+drawn:shallow-pan-of-food	Рагу ў патэльні	ежа патэльня паэлья рагу
+drawn:pot-of-food	Гаршчок з ежай	гаршчок тушэнне
+drawn:fondue	Фандзю	каструля расплаўлены сыр шакалад швейцарскі
+drawn:bowl-with-spoon	Міска з лыжкай	каша сняданак шматкі
+drawn:green-salad	Салата з зеляніны	гародніна ежа зеляніна салата
+drawn:popcorn	Папкорн	
+drawn:salt	Соль	прыправы сальніца
+drawn:canned-food	Кансерваваная ежа	кансервы
+drawn:honey-pot	Гаршчок мёду	гаршчок мёд салодкі
+drawn:bento-box	Бэнто	скрыначка
+drawn:rice-ball	Рысавы шарык	рыс шарык японскі
+drawn:rice-cracker	Рысавае пячэнне	печыва пячэнне рыс рысавае печыва
+drawn:cooked-rice	Згатаваны рыс	згатаваны правараны рыс
+drawn:curry-rice	Рыс і кары	кары рыс
+drawn:steaming-bowl	Міска з гарачай ежай	гарачы локшына міска рамэн
+drawn:spaghetti	Спагеці	макароны паста
+drawn:sushi	Сушы	сусі
+drawn:fried-shrimp	Смажаная крэветка	крэветка смажаны тэмпура
+drawn:fish-cake-with-swirl	Рыбны пірог з завітком	выпечка завіток пірог рыба
+drawn:oden	Одэн	кебаб марскія прадукты палка шампур
+drawn:dango	Данга	дэсерт палачка салодкі японскі
+drawn:dumpling	Пельмені	варэнікі гёдза цяоцзы эмпанада
+drawn:fortune-cookie	Пячэнне з прадказаннем	прадказанне
+drawn:takeout-box	Ежа на вынас	каробка для кітайскай ежы
+drawn:roasted-sweet-potato	Запечаная салодкая бульба	бульба запечаны салодкі
+drawn:moon-cake	Месяцовы пернік	восень фестываль юэбін
+drawn:soft-ice-cream	Мяккае марожанае	дэсерт марожанае марозіва мяккі пламбір салодкі
+drawn:shaved-ice	Фруктовы лёд	дэсерт лёд салодкі фруктовы
+drawn:ice-cream	Марожанае	дэсерт марозіва салодкі
+drawn:doughnut	Пончык	дэсерт салодкі
+drawn:cookie	Пячэнне	дэсерт салодкі
+drawn:birthday-cake	Імянінны торт	дзень нараджэння дэсерт салодкі свята торт
+drawn:shortcake	Слоены пірог	выпечка дэсерт пірог салодкі торт
+drawn:cupcake	Кекс	выпечка салодкае
+drawn:pie	Торт	выпечка начынка пірог
+drawn:chocolate-bar	Плітка шакаладу	дэсерт плітка салодкі шакалад
+drawn:candy	Цукерка	дэсерт салодкі
+drawn:lollipop	Ледзянец	дэсерт салодкі цукерка
+drawn:custard	Карамельны пудынг	дэсерт пудынг салодкі
+drawn:glass-of-milk	Шклянка малака	малако пітво шклянка
+drawn:baby-bottle	Дзіцячая бутэлечка	бутэлечка малако напой немаўля
+drawn:teacup-without-handle	Кубачак чаю без ручкі	гарбата кубачак напой піяла чай шклянка
+drawn:mate	Матэ	напой
+drawn:bubble-tea	Чай з шарыкамі	жамчужны малако чай шарыкі
+drawn:beverage-box	Пачак з напоем	пачак соку
+drawn:cup-with-straw	Шклянка з саломінкай	газіроўка сок
+drawn:tumbler-glass	Шклянка для віна	віно віскі кактэйль лікёр шклянка
+drawn:pouring-liquid	Ліць вадкасць	напой пустая разліваць шклянка
+drawn:tropical-drink	Трапічны напой	бар напой трапічны
+drawn:beer-mug	Куфель піва	бар куфель напой піва
+drawn:clinking-beer-mugs	Чоканне куфляў	бар куфель кухаль напой піва чоканне
+drawn:clinking-glasses	Чоканне келіхаў	дзынкаць келіх напітак свята чокацца
+drawn:bottle-with-popping-cork	Шампанскае адкаркавана	алкаголь бар бутэлька корак напой
+drawn:sake	Саке	алкаголь бар бутэлька кубак напой
+drawn:ice	Кубік лёду	ледзяны халодны
+drawn:plus	Знак складання	+ матэматыка плюс складанне
+drawn:minus	Знак аднімання	- − адніманне матэматыка мінус
+drawn:multiply	Знак множання	множанне скасаванне х
+drawn:divide	Знак дзялення	÷ дзяленне матэматыка
+drawn:heavy-equals-sign	Тоўсты знак роўнасці	матэматыка роўнасць
+drawn:infinity	Бясконцасць	безгранічны вечны універсальны
+drawn:check-mark-button	Вялікая белая птушка	белая знак птушка
+drawn:check-box-with-check	Квадрат з птушкай	адзнака клетка птушка
+drawn:cross-mark-button	Кнопка з крыжыкам	× знак квадрат крыжык х
+drawn:hollow-red-circle	Чырвонае кольца	вялікае кола о
+drawn:red-question-mark	Пытальнік	? знак пунктуацыя пытанне
+drawn:red-exclamation-mark	Чырвоны клічнік	! вокліч знак клічнік пунктуацыя
+drawn:double-exclamation-mark	Два клічнікі	! !! вокліч знак клічнікі пунктуацыя шум
+drawn:exclamation-question-mark	Клічнік з пытальнікам	! !? ? знак клічнік пунктуацыя пытальнік
+drawn:information	Крыніца інфармацыі	даведка інфармацыя
+drawn:warning	Папярэджанне	увага
+drawn:no-entry	Уезд забаронены	дарожны забаронены знак рух уезд
+drawn:prohibited	Забаронена	знак нельга няма ўваходу
+drawn:no-smoking	Курэнне забаронена	забаронена курэнне не курыць
+drawn:no-littering	Смеціць забаронена	забаронена нельга смецце
+drawn:no-bicycles	Рух на веласіпедзе забаронены	веласіпед дарожны забаронена знак ровар рух
+drawn:no-pedestrians	Рух пешаходаў забаронены	дарожны забаронена знак нельга пешаход рух
+drawn:no-mobile-phones	Карыстацца мабільнымі тэлефонамі забаронена	забаронена мабільнік мабільны сотавы тэлефон
+drawn:no-one-under-eighteen	Толькі для паўналетніх	18 забаронена паўналетнія узроставае абмежаванне
+drawn:non-potable-water	Непрыдатная для піцця вада	вада забаронена непітны непрыдатная піццё
+drawn:children-crossing	Дзеці на дарозе	дарожны дарожны рух дзеці знак пешаход
+drawn:radioactive	Радыяцыя	знак небяспека радыеактыўны
+drawn:biohazard	Біялагічная небяспека	біялагічны знак небяспека
+drawn:stop-sign	Знак “стоп”	васьмівугольнік знак стоп
+drawn:construction	Будаўнічыя работы	агароджа бар’ер перашкода
+drawn:up-arrow	Стрэлка ўверх	кірунак поўнач стрэлка уверх
+drawn:up-right-arrow	Стрэлка ўверх-управа	кірунак паўночны ўсход стрэлка уверх-управа
+drawn:right-arrow	Стрэлка ўправа	кірунак стрэлка управа усход
+drawn:down-right-arrow	Стрэлка ўніз-управа	кірунак паўднёвы ўсход стрэлка уніз-управа
+drawn:down-arrow	Стрэлка ўніз	кірунак поўдзень стрэлка уніз
+drawn:down-left-arrow	Стрэлка ўніз-улева	кірунак паўднёвы захад стрэлка уніз-улева
+drawn:left-arrow	Стрэлка ўлева	захад кірунак стрэлка улева
+drawn:up-left-arrow	Стрэлка ўверх-улева	кірунак паўночны захад стрэлка уверх-улева
+drawn:up-down-arrow	Стрэлка ўверх-уніз	падвоеная стрэлка
+drawn:left-right-arrow	Стрэлка ўлева-ўправа	падвоеная стрэлка
+drawn:right-arrow-curving-left	Стрэлка ўправа з паваротам улева	кірунак рух стрэлка
+drawn:left-arrow-curving-right	Стрэлка ўлева з паваротам управа	кірунак рух стрэлка
+drawn:right-arrow-curving-up	Стрэлка ўправа з паваротам уверх	кірунак стрэлка уверх
+drawn:right-arrow-curving-down	Стрэлка ўправа з паваротам уніз	кірунак стрэлка уніз
+drawn:clockwise-vertical-arrows	Вертыкальныя стрэлкі па гадзіннікавай стрэлцы	па гадзіннікавай стрэлцы перазагрузіць стрэлка
+drawn:counterclockwise-arrows-button	Кнопка са стрэлкамі супраць гадзіннікавай стрэлкі	абнавіць кнопка стрэлка супраць гадзіннікавай стрэлкі
+drawn:recycling-symbol	Сімвал перапрацоўкі	перапрацоўка утылізацыя
+drawn:currency-exchange	Абмен валют	абмен банк валюта грошы
+drawn:play-button	Кнопка «прайграць»	кнопка прайграванне трохвугольнік управа
+drawn:pause-button	Кнопка «прыпыніць»	вертыкальная падвоеная палоска паўза прыпыненне
+drawn:stop-button	Кнопка «спыніць»	квадрат кнопка спыненне стоп
+drawn:record-button	Кнопка «запіс»	запіс кнопка круг
+drawn:eject-button	Кнопка «выняць»	выманне кнопка
+drawn:play-or-pause-button	Кнопка «прайграць» і «прыпыніць»	кнопка паўза прайграванне трохвугольнік управа
+drawn:fast-forward-button	Кнопка перамоткі наперад	кнопка падвоены перамотка трохвугольнік
+drawn:next-track-button	Кнопка «наступны трэк»	кнопка наступны трохвугольнік трэк
+drawn:reverse-button	Кнопка «прайграць назад»	кнопка назад прайграць трохвугольнік улева
+drawn:fast-reverse-button	Кнопка перамоткі назад	кнопка падвоеная перамотка стрэлка
+drawn:last-track-button	Кнопка «папярэдні трэк»	кнопка папярэдні трохвугольнік трэк
+drawn:upwards-button	Кнопка «уверх»	кнопка стрэлка уверх чырвоная
+drawn:fast-up-button	Кнопка «хутка ўверх»	падвоеная стрэлка уверх
+drawn:downwards-button	Кнопка «ўніз»	кнопка стрэлка уніз чырвоная
+drawn:fast-down-button	Кнопка «хутка ўніз»	падвоеная стрэлка уніз
+drawn:shuffle-tracks-button	Кнопка «перамяшаць трэкі»	кнопка перакрыжаваныя стрэлкі
+drawn:repeat-button	Кнопка «паўтарыць»	кнопка па гадзіннікавай стрэлцы паўтарэнне стрэлкі
+drawn:repeat-single-button	Кнопка «паўтараць адзін трэк»	кнопка па гадзіннікавай стрэлцы паўтор стрэлка трэк
+drawn:cinema	Кіно	зала камера стужка фільм
+drawn:dim-button	Кнопка змяншэння яркасці	нізкі узровень цёмна яркасць
+drawn:bright-button	Кнопка павелічэння яркасці	высокі узровень ярка яркасць
+drawn:antenna-bars	Узровень сігналу сеткі	антэна мабільны палоска сетка сігнал сотавы тэлефон
+drawn:wireless	Бесправадны	інтэрнэт камп’ютар сетка
+drawn:vibration-mode	Рэжым вібрацыі	вібрацыя мабільны рэжым сотавы тэлефон
+drawn:mobile-phone-off	Мабільны тэлефон выключаны	выключаны мабільны сотавы тэлефон
+drawn:speaker-low-volume	Дынамік	гучнасць
+drawn:speaker-medium-volume	Ціха	гучнасць дынамік нізкая
+drawn:speaker-high-volume	Гучна	высокая гучнасць дынамік
+drawn:muted-speaker	Без гуку	бязгучнасць гучнасць дынамік ціха
+drawn:bell-with-slash	Перакрэслены званочак	без гуку бязгучны забаронена званочак ціха
+drawn:loudspeaker	Гучнагаварыцель	вяшчанне гучны публічны зварот рупар
+drawn:megaphone	Мегафон	мітынг падбадзёрванне
+drawn:mens-room	Мужчынскі туалет	мужчына прыбіральня туалет
+drawn:womens-room	Жаночы туалет	жанчына прыбіральня туалет
+drawn:restroom	Прыбіральня	туалет
+drawn:baby-symbol	Знак «немаўля»	дзіця спавіванне
+drawn:wheelchair-symbol	Знак «для інвалідаў»	доступ інвалід каляска
+drawn:potable-water	Пітная вада	вада пітная піццё
+drawn:litter-in-bin-sign	Знак «кідайце смецце ў урну»	знак сметніца урна
+drawn:passport-control	Пашпартны кантроль	кантроль пашпарт праверка
+drawn:customs	Мытня	кантроль мытнік праверка
+drawn:baggage-claim	Атрыманне багажу	атрыманне багаж
+drawn:left-luggage	Камера для хавання	багаж камера хаванне шафа
+drawn:p-button	Знак «паркоўка»	знак паркінг паркоўка стаянка
+drawn:atm-sign	Знак банкамата	банкамат гатоўка знак наяўныя тэрмінал
+drawn:water-closet	Туалет	грамадская прыбіральня
+drawn:place-of-worship	Культавае памяшканне	культ пакланенне рэлігія
+drawn:female-sign	Жаночы сімвал	жанчына
+drawn:male-sign	Мужчынскі сімвал	мужчына
+drawn:transgender-symbol	Сімвал трансгендара	трансгендар
+drawn:medical-symbol	Медыцынскі сімвал	Асклепій медыцына посах эскулап
+drawn:atom-symbol	Сімвал атама	атам атэізм фізіка
+drawn:latin-cross	Каталіцкі крыж	каталіцтва крыж рэлігія хрысціянства
+drawn:orthodox-cross	Праваслаўны крыж	крыж праваслаўе рэлігія хрысціянства
+drawn:star-of-david	Зорка Давіда	Давід зорка іудаізм рэлігія яўрэй
+drawn:menorah	Сямісвечнік	падсвечнік рэлігія свечка Ханука
+drawn:star-and-crescent	Зорка і паўмесяц	іслам мусульманскі рэлігія
+drawn:om	Ом	індуізм мантра рэлігія
+drawn:wheel-of-dharma	Кола дхармы	будызм дхарма кола рэлігія
+drawn:yin-yang	Інь і ян	даасізм інь рэлігія ян
+drawn:khanda	Кханда	рэлігія сікх
+drawn:dotted-six-pointed-star	Шасціканцовая зорка з кропкай	Давід зорка шасціканцовая
+drawn:peace-symbol	Пацыфік	мір сімвал
+drawn:aries	Знак задыяка Авен	авен задыяк
+drawn:taurus	Знак задыяка Цялец	бык задыяк цялец
+drawn:gemini	Знак задыяка Блізняты	блізняты задыяк
+drawn:cancer	Знак задыяка Рак	задыяк краб рак
+drawn:leo	Знак задыяка Леў	задыяк леў
+drawn:virgo	Знак задыяка Дзева	дзева задыяк
+drawn:libra	Знак задыяка Шалі	баланс задыяк правасуддзе шалі
+drawn:scorpio	Знак задыяка Скарпіён	задыяк скарпіён
+drawn:sagittarius	Знак задыяка Стралец	задыяк стралец
+drawn:capricorn	Знак задыяка Казярог	задыяк казёл казярог
+drawn:aquarius	Знак задыяка Вадалей	вада вадаліў задыяк
+drawn:pisces	Знак задыяка Рыбы	задыяк рыба рыбы
+drawn:ophiuchus	Знак задыяка Змеяносец	задыяк змеяносец змяя спакушальнік
+drawn:heart-suit	Чырвы	гульня карты
+drawn:spade-suit	Віны	азарт гульня карты масць пікі
+drawn:club-suit	Трэфы	гульня карта хрэсці
+drawn:diamond-suit	Звонкі	гульня карты
+drawn:broken-heart	Разбітае сэрца	разбітае расчараванне сэрца
+drawn:growing-heart	Сэрца, якое павялічваецца	біццё захапленне сэрца хваляванне якое павялічваецца
+drawn:beating-heart	Пульсуючае сэрца	біццё сэрца сэрцабіцце хваляванне
+drawn:revolving-hearts	Сэрцы, якія круцяцца	кручэнне сэрцы якія круцяцца
+drawn:two-hearts	Два сэрцы	каханне сэрцы
+drawn:sparkling-heart	Бліскучае сэрца	бляск захапленне зіхаценне сэрца
+drawn:heart-with-arrow	Страла ў сэрцы	купідон страла сэрца
+drawn:heart-with-ribbon	Сэрца са стужачкай	валянцінка стужка сэрца
+drawn:heart-decoration	Стылізаванае сэрца	сэрца
+drawn:heart-exclamation	Клічнік у форме сэрца	знак знак прыпынку клічнік сэрца
+drawn:heart-on-fire	Сэрца ў агні	агонь жаданне каханне святое сэрца сэрца
+drawn:mending-heart	Сэрца загойваецца	аднаўленне выздараўленне загойванне лепей паляпшэнне папраўленне
+drawn:love-letter	Любоўны ліст	каханне ліст пошта сэрца
+drawn:kiss-mark	След ад пацалунку	губы пацалунак
+drawn:heavy-dollar-sign	Знак долара	валюта грошы долар
+drawn:hundred-points	Сто ачкоў	100 ачкоў максімум сто
+drawn:anger-symbol	Сімвал злосці	злы камічны раздражненне шалёны
+drawn:collision	Выбух	бабах бум камічны
+drawn:dizzy	Галавакружэнне	зоркі камічны прытомнасць
+drawn:zzz	Сон	камічны храп
+drawn:sweat-droplets	Пырскі поту	камічны пот пырскі
+drawn:dashing-away	Знікненне	бег камічны рывок
+drawn:hole	Дзірка	
+drawn:speech-balloon	Воблачка з тэкстам	бурбалка воблачка дыялог камічны
+drawn:left-speech-bubble	Бурбалка з тэкстам злева	дыялог маўленне
+drawn:right-anger-bubble	Бурбалка з абурэннем справа	бурбалка воблачка злы шалёны
+drawn:thought-balloon	Воблачка з думкамі	бурбалка воблачка думкі камічны
+drawn:eye-in-speech-bubble	Вока ў бурбалцы	бурбалка з тэкстам вока сведка
+drawn:musical-note	Музычная нота	музыка музычны нота
+drawn:musical-notes	Музычныя ноты	музыка музычны ноты
+drawn:high-voltage	Высокае напружанне	маланка напружанне небяспека электрычнасць
+drawn:sparkles	Іскры	* зорка іскра
+drawn:sparkle	Іскра	*
+drawn:eight-spoked-asterisk	Васьміканцовая зорачка	* астэрыск васьміканцовая зорачка
+drawn:eight-pointed-star	Васьміканцовая зорка	* зорка
+drawn:trident-emblem	Трызубец	карабель сімвал эмблема якар
+drawn:fleur-de-lis	Геральдычная лілея	лілея флёр-дэ-ліс Францыя эмблема
+drawn:name-badge	Бэйдж з імем	бірка бэйдж імя
+drawn:part-alternation-mark	Знак змены партыі	знак іарытэн песенны японскі
+drawn:curly-loop	Звілістая пятля	звілісты пятля
+drawn:double-curly-loop	Падвойная звілістая пятля	звілістая падвойная пятля
+drawn:wavy-dash	Хвалісты працяжнік	працяжнік пунктуацыя хвалісты
+drawn:diamond-with-a-dot	Ромб з кропкай	аб’ект геаметрычны кропка ромб
+drawn:triangular-flag	Трохвугольны сцяг	гольф лунка поле
+drawn:black-flag	Чорны сцяг развяваецца	лунанне сцяг чорны
+drawn:white-flag	Белы сцяг развяваецца	белы лунанне сцяг
+drawn:chequered-flag	Клятчасты сцяг	гонкі у клетку фініш Формула адзін Формула-1
+drawn:crossed-flags	Скрыжаваныя сцягі	свята скрыжаванне сцяг японскі
+drawn:pirate-flag	Пірацкі сцяг	Вясёлы Роджар пірат разбой скарбы
+drawn:trophy	Кубак	прыз
+drawn:military-medal	Ваенны медаль	ваенны медаль свята
+drawn:sports-medal	Спартыўны медаль	медаль
+drawn:1st-place-medal	Залаты медаль	золата медаль першае месца
+drawn:2nd-place-medal	Сярэбраны медаль	другое месца медаль серабро
+drawn:3rd-place-medal	Бронзавы медаль	бронза медаль трэцяе месца
+drawn:thumbs-up	Вялікі палец уверх	+1 лайк падабайка палец уверх
+drawn:thumbs-down	Вялікі палец уніз	-1 дызлайк палец уніз
+drawn:victory-hand	Жэст перамогі	жэст рука
+drawn:ok-hand	Жэст «ОК»	добра жэст ок рука
+drawn:raised-hand	Паднятая рука	рука стоп цела
+drawn:backhand-index-pointing-left	Рука з указальным пальцам улева	налева палец рука указальны палец улева цела
+drawn:backhand-index-pointing-up	Рука з указальным пальцам уверх	палец рука угару указальны палец уверх цела
+drawn:backhand-index-pointing-down	Рука з указальным пальцам уніз	палец рука указальны палец уніз уніз цела
+drawn:index-pointing-at-the-viewer	Указальны палец накіраваны на гледача	ты указанне
+drawn:skull	Чэрап	казачны монстр смерць
+drawn:skull-and-crossbones	Чэрап і косці	косці монстр пірат смерць
+drawn:ghost	Прывід	бу казачны монстр стварэнне
+drawn:alien	Іншапланецянін	космас НЛА пазаземны стварэнне
+drawn:robot	Робат	монстр паўстанне машын
+drawn:slightly-smiling-face	Злёгку ўсміхаецца	усмешка
+drawn:grinning-face	Шырока ўсміхаецца	зубы усмешка
+drawn:winking-face	Падморгвае	падморгванне твар
+drawn:neutral-face	Нейтральны твар	абыякавы нейтральны
+drawn:slightly-frowning-face	Злёгку засмучаны твар	засмучэнне нахмураны
+drawn:crying-face	Плача	плач слёзы сумны
+drawn:face-with-tears-of-joy	Слёзы шчасця	зубы слёзы смех шчасце
+drawn:smiling-face-with-heart-eyes	Закаханы твар	каханне сэрца усмешка
+drawn:smiling-face-with-sunglasses	Усміхаецца ў сонечных акулярах	акуляры круты сонца усмешка
+drawn:thinking-face	У роздуме	гм развага роздум
+drawn:astonished-face	Здзіўлены твар	здзіўлены цалкам шакіраваны
+drawn:sleeping-face	Спіць	сон хррр
+drawn:angry-face	Злуецца	злы люты шалёны
+drawn:school	Школа	адукацыя будынак установа
+drawn:open-book	Адкрытая кніга	адкрытая кніга
+drawn:closed-book	Закрытая кніга	закрытая кніга
+drawn:books	Кнігі	кніга
+drawn:notebook	Нататнік	блакнот запіс нататка
+drawn:notebook-with-decorative-cover	Нататнік з дэкаратыўнай вокладкай	вокладка дэкаратыўны кніга нататнік
+drawn:ledger	Бухгалтарская кніга	запіс справаводства улік
+drawn:bookmark	Закладка	маркер метка
+drawn:bookmark-tabs	Закладкі	закладка маркер метка укладка
+drawn:scroll	Скрутак	папера пергамент
+drawn:page-facing-up	Старонка	аркуш дакумент ліст
+drawn:page-with-curl	Старонка з загібам	дакумент завіток загіб старонка
+drawn:spiral-notepad	Перакідны нататнік	блакнот лісты нататнік перакідны
+drawn:memo	Памятка	аловак запіс нататка папера
+drawn:pencil	Аловак	карандаш
+drawn:crayon	Пастэль	аловак жывапіс маляванне мяккі
+drawn:pen	Аўтаручка	асадка ручка шарыкавая
+drawn:fountain-pen	Пёравая ручка	асадка пёравая пяро ручка
+drawn:black-nib	Чорнае пяро	асадка вастрыё пісьмо пяро
+drawn:paintbrush	Пэндзаль	жывапіс маляванне
+drawn:writing-hand	Пішучая рука	асадка пісьмо рука ручка
+drawn:straight-ruler	Лінейка	вымярэнне край прамы
+drawn:triangular-ruler	Трохвугольная лінейка	вымярэнне лінейка трохвугольнік
+drawn:paperclip	Сашчэпка	канцылярыя папера
+drawn:linked-paperclips	Злучаныя сашчэпкі	папера сашчэпка
+drawn:pushpin	Канцылярская кнопка	кнопка
+drawn:round-pushpin	Круглая канцылярская кнопка	кнопка круглая
+drawn:clipboard	Планшэт з заціскам	заціск папера планшэт
+drawn:abacus	Лічыльнікі	разлік
+drawn:input-numbers	Увод лічбаў	1234 лічбы увод
+drawn:input-latin-letters	Увод лацінскіх літар	алфавіт лацінскі літары увод
+drawn:input-latin-uppercase	Увод лацінскіх літар верхнім рэгістрам	верхні рэгістр вялікі лацінскі літары увод
+drawn:input-latin-lowercase	Увод лацінскіх літар ніжнім рэгістрам	лацінскі літары малы ніжні рэгістр увод
+drawn:input-symbols	Увод сімвалаў	сімвалы увод
+drawn:globe-showing-americas	Зямны шар (паўночная і паўднёвая амерыкі)	зямля паўднёвая амерыка паўночная амерыка свет
+drawn:globe-showing-europe-africa	Зямны шар (еўропа і афрыка)	афрыка еўропа зямля свет
+drawn:globe-showing-asia-australia	Зямны шар (аўстралія і азія)	азія аўстралія зямля свет
+drawn:world-map	Карта свету	карта мапа свет
+drawn:compass	Компас	арыентаванне магнетызм навігацыя
+drawn:microscope	Мікраскоп	інструмент прыбор
+drawn:telescope	Тэлескоп	інструмент прыбор
+drawn:test-tube	Прабірка	лабараторыя навука хімік хімія эксперымент
+drawn:alembic	Перагонны куб	алхімія інструмент пасудзіна хімія
+drawn:dna	ДНК	біёлаг ген генетыка жыццё эвалюцыя
+drawn:artist-palette	Палітра мастака	карціна мастацтва музей палітра
+drawn:musical-score	Партытура	запіс музыка музычны нота
+drawn:performing-arts	Выканальніцкія віды мастацтва	ігра маска мастацтва тэатр
+drawn:classical-building	Будынак у класічным стылі	будынак класічны
+drawn:brain	Мозг	разумны
+drawn:puzzle-piece	Частка пазла	ключ мазаіка пазл частка
+drawn:game-die	Ігральная косць	азарт гульня косць кубік
+drawn:student	Навучэнец	выпускнік студэнт
+drawn:teacher	Выкладчык	настаўнік прафесар
+drawn:bus	Аўтобус	транспарт
+drawn:calendar	Каляндар	дата чысло
+drawn:framed-picture	Карціна ў рамцы	карціна мастацтва музей рамка
+drawn:artist	Жывапісец	мастак палітра
+drawn:musical-keyboard	Музычная клавіятура	інструмент клавішны клавіятура музыка піяніна
+drawn:guitar	Гітара	інструмент музыка музычны шчыпковы
+drawn:violin	Скрыпка	інструмент музыка музычны смычковы
+drawn:banjo	Банджа	музыка струнныя
+drawn:saxophone	Саксафон	духавы інструмент музыка музычны
+drawn:trumpet	Труба	духавы інструмент музыка музычны
+drawn:postal-horn	Паштовая труба	паштовы пошта труба
+drawn:accordion	Акардэон	гармонік канцэрціна
+drawn:flute	Флейта	блокфлётэ драўляны дудачка дудка духавы інструмент музыка
+drawn:drum	Барабан	музыка палачкі
+drawn:long-drum	Выцягнуты барабан	барабан біт конга рытм
+drawn:maracas	Маракасы	інструмент музыка трэсці ударны шумавы
+drawn:microphone	Мікрафон	караоке музыка
+drawn:studio-microphone	Студыйны мікрафон	мікрафон музыка музычная студыя
+drawn:headphone	Навушнікі	вушы гук музыка
+drawn:singer	Пяюн	зорка рок спеў спявак эстраднік
+drawn:level-slider	Паўзунок	музыка узровень
+drawn:control-knobs	Рэгулятары	музыка рэгуляванне рэгулятар
+drawn:clapper-board	Нумаратар з хлапушкай	здымка фільм хлапушка
+drawn:film-frames	Кінаплёнка	кадры кіно плёнка фільм
+drawn:ticket	Білет	уваход
+drawn:admission-tickets	Уваходныя білеты	білет уваход
+drawn:woman-dancing	Танцорка	жанчына танцы
+drawn:circus-tent	Цыркавая палатка	палатка цырк шапіто
+drawn:carousel-horse	Конік з каруселі	карусель конік конь
+drawn:statue-of-liberty	Статуя свабоды	свабода статуя
+drawn:satellite-antenna	Спадарожнікавая антэна	антэна спадарожнік талерка
+drawn:satellite	Спадарожнік	космас
+drawn:rocket	Ракета	космас
+drawn:flying-saucer	Лятаючая талерка	НЛА
+drawn:astronaut	Астранаўт	касманаўт ракета
+drawn:ringed-planet	Планета з кальцом	сатурн
+drawn:milky-way	Млечны шлях	космас надвор’е ноч
+drawn:globe-with-meridians	Зямны шар з мерыдыянамі	зямля мерыдыяны свет
+drawn:petri-dish	Чашка Петры	бактэрыя біёлаг біялогія культура лабараторыя
+drawn:thermometer	Тэрмометр	надвор’е тэмпература
+drawn:stethoscope	Стэтаскоп	доктар медыцына сэрца
+drawn:syringe	Шпрыц	доктар іголка ін’екцыя лекі укол
+drawn:pill	Таблетка	доктар лекі хворы
+drawn:drop-of-blood	Кропля крыві	донарства крыві медыцына менструацыя
+drawn:adhesive-bandage	Пластыр	бінт
+drawn:crutch	Мыліца	апора для хадзьбы інваліднасць калецтва кастыль кій палка
+drawn:x-ray	Рэнтген	доктар косткі медыцына шкілет
+drawn:anatomical-heart	Сэрца	кардыялогія орган пульс сэрцабіцце цэнтр
+drawn:lungs	Лёгкія	выдых дыханне орган подых удых
+drawn:tooth	Зуб	стаматолаг
+drawn:bone	Косць	шкілет
+drawn:eye	Вока	зрок
+drawn:ear	Вуха	слых цела
+drawn:nose	Нос	нюх цела
+drawn:scientist	Навуковец	біёлаг фізік хімік
+drawn:health-worker	Медыцынскі работнік	ахова здароўя доктар медсястра тэрапеўт
+drawn:gear	Шасцярня	дэталь інструмент шасцярэнька
+drawn:balance-scale	Шалі	задыяк
+drawn:bust-in-silhouette	Сілуэт бюста	бюст сілуэт
+drawn:busts-in-silhouette	Сілуэты бюстаў	бюст сілуэт
+drawn:speaking-head	Гаворачая галава	гаворачы галава сілуэт твар
+drawn:baby	Немаўля	малеча
+drawn:child	Дзіця	малады невядомы пол нявызначаны пол
+drawn:boy	Хлопчык	дзіця мужчына
+drawn:girl	Дзяўчынка	дзева дзіця жанчына задыяк малышка
+drawn:person	Дарослы	дарослы чалавек няпэўнага полу
+drawn:man	Мужчына	
+drawn:woman	Жанчына	
+drawn:person-beard	Чалавек з барадой	барада
+drawn:older-person	У гадах	няпэўнага полу чалавек сталага ўзросту
+drawn:old-man	Дзядуля	мужчына стары
+drawn:old-woman	Бабуля	жанчына старая
+drawn:person-standing	Чалавек стаіць	стаяць стойма
+drawn:person-walking	Чалавек ідзе	пешшу хадзьба шпацыраваць
+drawn:person-running	Чалавек бяжыць	бег марафон
+drawn:person-in-manual-wheelchair	Чалавек у калясцы з ручным прывадам	асаблівыя фізічныя патрэбы інваліднасць інвалідная каляска
+drawn:person-with-white-cane	Чалавек з палкай	асаблівыя фізічныя патрэбы інваліднасць сляпы
+drawn:people-hugging	Людзі абдымаюцца	абдымкі бывай вітаю дзякуй
+drawn:handshake	Поціск рук	дамовіліся рукапацісканне сустрэча
+drawn:pregnant-woman	Цяжарная	
+drawn:person-feeding-baby	Чалавек корміць дзіця	дзіця кармленне чалавек
+drawn:person-raising-hand	Чалавек цягне руку	жэст паднятая рука радасны рука
+drawn:person-shrugging	Паціскае плячыма	не ведаю
+drawn:person-in-lotus-position	Чалавек у позе лотаса	ёга медытацыя
+drawn:footprints	Сляды ног	адбітак сляды цела
+drawn:judge	Суддзя	шалі
+drawn:farmer	Аграрый	агароднік фермер
+drawn:cook	Повар	кухар шэф
+drawn:mechanic	Механік	майстар сантэхнік электрык
+drawn:factory-worker	Завадчанін	завод мужчына прамыслоўца працаўнік
+drawn:office-worker	Службовец	белы каўнер бізнес менеджар офіс
+drawn:technologist	Тэхнік	камп’ютаршчык праграміст распрацоўшчык
+drawn:pilot	Пілот	самалёт
+drawn:firefighter	Пажарны	пажарная машына
+drawn:police-officer	Паліцыянт	афіцэр паліцыя
+drawn:detective	Дэтэктыў	сышчык шпіён
+drawn:guard	Варта	ахоўнік ганаровая варта гвардыя
+drawn:construction-worker	Будаўнік	будаўніцтва каска рабочы
+drawn:ninja	Ніндзя	баец нябачны схаваны
+drawn:person-with-crown	Чалавек з каронай	вялікасць знаць кароль манарх цар
+drawn:person-superhero	Супергерой	гераіня герой дабро суперсіла
+drawn:person-mage	Чараўнік	ведзьма вядзьмак чараўніца
+drawn:santa-claus	Санта Клаус	дзед мароз каляды раство свята
+drawn:waving-hand	Махае рукой	вітаю маханне рука
+drawn:clapping-hands	Пляскае ў ладкі	авацыі апладысменты плясканне рука
+drawn:raising-hands	Чалавек паднімае рукі	жэст рукі свята ура
+drawn:heart-hands	Рукі ў форме сэрца	каханне любоў
+drawn:open-hands	Адкрытыя рукі	адкрытыя бяспека рукі
+drawn:folded-hands	Складзеныя рукі	жэст калі ласка малітва просьба рукі
+drawn:flexed-biceps	Дэманстрацыя біцэпса	біцэпс мышцы спорт цела
+drawn:foot	Ступня	выспятак
+drawn:eyes	Вочы	вока твар
+drawn:mouth	Рот	губы
+drawn:house	Дом	будынак хата
+drawn:house-with-garden	Дом з садам	будынак дом сад хата
+drawn:houses	Дамы	будынкі хаты
+drawn:derelict-house	Закінуты дом	будынак дом закінуты занядбаны
+drawn:hut	Хата	дом юрта
+drawn:office-building	Офісны будынак	будынак офіс
+drawn:department-store	Універмаг	будынак крама магазін
+drawn:convenience-store	Кругласутачная крама	будынак крама магазін начнік
+drawn:factory	Завод	будынак вытворчасць прамысловасць
+drawn:hospital	Бальніца	будынак доктар медыцына паліклініка
+drawn:bank	Банк	будынак валюта грошы
+drawn:hotel	Гатэль	адпачынак будынак
+drawn:post-office	Паштамт	будынак еўрапейскі пошта
+drawn:stadium	Стадыён	
+drawn:building-construction	Будаўніцтва	будынак
+drawn:church	Царква	касцёл рэлігія хрысціянства
+drawn:mosque	Мячэць	іслам мусульманскі рэлігія
+drawn:synagogue	Сінагога	іудаізм рэлігія храм яўрэй
+drawn:hindu-temple	Індуісцкі храм	індуісцкі храм
+drawn:shinto-shrine	Сінтаісцкі храм	рэлігія сінтаізм храм
+drawn:kaaba	Кааба	іслам мусульманскі рэлігія
+drawn:wedding	Вяселле	капліца касцёл царква шлюб
+drawn:castle	Замак	будынак еўрапейскі
+drawn:japanese-castle	Японскі замак	будынак замак японскі
+drawn:tokyo-tower	Такійская тэлевежа	вежа токіа
+drawn:fountain	Фантан	
+drawn:tent	Палатка	кемпінг
+drawn:camping	Кемпінг	
+drawn:ferris-wheel	Кола агляду	забаўляльны парк
+drawn:roller-coaster	Амерыканскія горкі	атракцыён горка забаўляльны парк
+drawn:playground-slide	Дзіцячая горка	гульня парк адпачынку
+drawn:cityscape	Гарадскі краявід	будынкі горад
+drawn:cityscape-at-dusk	Гарадскі краявід у змярканні	будынак вечар горад захад змярканне
+drawn:night-with-stars	Зорная ноч	зорка надвор’е ноч
+drawn:bridge-at-night	Мост уначы	мост надвор’е ноч
+drawn:foggy	Туманнае надвор’е	надвор’е туман
+drawn:sunrise	Узыход сонца	надвор’е раніца світанне сонца
+drawn:sunrise-over-mountains	Узыход сонца над гарамі	гара надвор’е раніца сонца
+drawn:sunset	Захад сонца	будынак змярканне надвор’е сонца
+drawn:beach-with-umbrella	Пляж і парасон	парасон пляж
+drawn:desert	Пустыня	
+drawn:desert-island	Ненаселены востраў	бязлюдны востраў ненаселены
+drawn:national-park	Нацыянальны парк	парк
+drawn:mount-fuji	Гара фудзі	гара фудзі фудзіяма японія
+drawn:hot-springs	Гарачыя крыніцы	гарачы крыніцы пара
+drawn:motorway	Аўтамагістраль	дарога траса шаша
+drawn:railway-track	Чыгунка	рэйкі цягнік шпалы
+drawn:station	Станцыя	прыпынак цягнік чыгунка
+drawn:map-of-japan	Карта японіі	карта мапа японія
+drawn:soccer-ball	Футбольны мяч	мяч футбол
+drawn:basketball	Баскетбол	кальцо мяч
+drawn:american-football	Амерыканскі футбол	амерыканскі мяч футбол
+drawn:baseball	Бейсбольны мяч	бейсбол
+drawn:softball	Софтбол	мяч падача пальчатка
+drawn:volleyball	Валейбол	гульня мяч
+drawn:rugby-football	Рэгбі	мяч футбол
+drawn:tennis	Тэніс	мяч ракетка
+drawn:badminton	Бадмінтон	валан валанчык гульня ракетка
+drawn:ping-pong	Пінг-понг	гульня мяч настольны ракетка тэніс
+drawn:lacrosse	Лакрос	гол клюшка мяч
+drawn:cricket-game	Крыкет	біта гульня мяч
+drawn:field-hockey	Хакей на траве	гульня клюшка мяч поле хакей
+drawn:ice-hockey	Хакей з шайбай	гульня клюшка лёд хакей хакей на лёдзе шайба
+drawn:curling-stone	Шайба для кёрлінгу	гульня камень шайба
+drawn:bowling	Боўлінг	гульня шар
+drawn:pool-8-ball	Більярд	8 восем гульня кій шар
+drawn:flying-disc	Фрысбі	алцімат лятучы дыск
+drawn:boxing-glove	Баксёрская пальчатка	бокс
+drawn:goal-net	Футбольныя вароты	вароты
+drawn:flag-in-hole	Флажок у лунцы	гольф лунка сцяжок флажок
+drawn:bullseye	Прамое пападанне	гульня дартс дроцік мішэнь цэль
+drawn:fishing-pole	Вуда для рыбалкі	рыба рыбалка
+drawn:diving-mask	Маска для падводнага плавання	ныранне падводнае плаванне скуба
+drawn:ice-skate	Канёк	лёд
+drawn:roller-skate	Ролікавы канёк	канёк ролік
+drawn:skateboard	Скейтборд	дошка
+drawn:skis	Лыжы	лыжныя палкі снег
+drawn:sled	Санкі	сані
+drawn:kite	Паветраны змей	лётаць лунаць лятаць
+drawn:person-biking	Чалавек на веласіпедзе	веласіпед педалі ровар
+drawn:person-mountain-biking	Чалавек на горным веласіпедзе	веласіпед гара горнік ровар
+drawn:person-swimming	Чалавек плыве	плаванне
+drawn:person-surfing	Сёрфінг	дошка хвалі
+drawn:person-rowing-boat	Веславанне	вёслы лодка човен
+drawn:person-playing-water-polo	Воднае пола	воднае пола спорт чалавек
+drawn:person-lifting-weights	Чалавек са штангай	атлетыка цяжкая штанга
+drawn:person-climbing	Чалавек падымаецца на гару	альпініст
+drawn:person-golfing	Чалавек гуляе ў гольф	гольф мяч
+drawn:person-fencing	Фехтавальшчык	рапіра спорт фехтаванне чалавек
+drawn:person-wrestling	Барцы	барацьба спорт чалавек
+drawn:person-cartwheeling	Ходзіць колам	акрабатыка гімнастыка кола спорт чалавек
+drawn:person-bouncing-ball	Чалавек з мячом	гульня мяч
+drawn:person-playing-handball	Гандбол	мяч спорт чалавек
+drawn:person-juggling	Жанглёр	раўнавага умельства шматзадачнасць
+drawn:horse-racing	Скачкі	бегавы конь гонкі жакей конь
+drawn:skier	Лыжнік	лыжныя палкі лыжы снег спорт
+drawn:snowboarder	Снаўбардыст	снаўборд снег спорт
+drawn:man-dancing	Танцор	
+drawn:canoe	Каноэ	лодка
+drawn:sailboat	Паруснік	ветразь курорт лодка мора яхта
+drawn:parachute	Парашут	дэльтаплан парасэйлінг скайдайвінг
+drawn:video-game	Відэагульня	геймпад гульня кантролер
+drawn:joystick	Джойсцік	відэагульня гульня кантролер
+drawn:slot-machine	Гульнявы аўтамат	аўтамат гульня жэтон
+drawn:chess-pawn	Пешка	дробязь шахматы
+drawn:joker	Джокер	азарт гульня карта
+drawn:mahjong-red-dragon	Чырвоны дракон у маджонгу	гульня маджонг цмок чырвоны
+drawn:flower-playing-cards	Ігральныя карты ханафуда	гульня кветка ханафуда японская
+drawn:yo-yo	Ё-ё	матляцца цацка
+drawn:water-pistol	Вадзяны пісталет	зброя пісталет пушка рэвальвер
+drawn:mirror-ball	Люстраны шар	блікі вечарына гулянка дыскатэка танцы
+drawn:piata	Піньята	вечарына гулянка святкаванне
+drawn:party-popper	Хлапушка	вечарына віншую свята
+drawn:confetti-ball	Шарык з канфеці	канфеці свята шар
+drawn:fireworks	Феерверк	святкаванне
+drawn:sparkler	Бенгальскі агонь	іскра свята феерверк
+drawn:firecracker	Петарда	выбуховы дынаміт узрыўчатка феерверк
+drawn:christmas-tree	Навагодняя ёлка	ёлка Каляды ялінка
+drawn:jack-o-lantern	Гарбузны ліхтар	гарбуз ліхтар свята Хэлоўін
+drawn:pine-decoration	Кадамацу	бамбук свята хвоя японскае
+drawn:tanabata-tree	Дрэва танабата	дрэва свята тандзаку японскае
+drawn:carp-streamer	Каінаборы	карп свята
+drawn:japanese-dolls	Японскія лялькі	лялька свята фестываль японскі
+drawn:wind-chime	Музычная падвеска	вецер званок свята
+drawn:moon-viewing-ceremony	Цукімі	любаванне месяцам месяц свята цырымонія
+drawn:red-envelope	Чырвоны канверт	грошы падарунак прэзент удача хунбаа чаявыя
+drawn:reminder-ribbon	Памятная стужка	напамін свята стужка
+drawn:automobile	Аўтамабіль	машына транспарт
+drawn:oncoming-automobile	Набліжаецца аўтамабіль	аўтамабіль машына набліжэнне транспарт
+drawn:sport-utility-vehicle	Джып	адпачынак машына пазадарожнік уседарожнік
+drawn:pickup-truck	Пікап	грузавік
+drawn:taxi	Таксі	транспарт
+drawn:oncoming-taxi	Набліжаецца таксі	набліжэнне таксі транспарт
+drawn:police-car	Паліцэйская машына	102 мігалка міліцыя паліцыя патруль
+drawn:oncoming-police-car	Набліжаецца паліцэйская машына	102 мігалка міліцыя набліжэнне паліцыя
+drawn:ambulance	Хуткая дапамога	103 мігалка транспарт
+drawn:fire-engine	Пажарная машына	101 грузавік мігалка пажар
+drawn:oncoming-bus	Набліжаецца аўтобус	аўтобус набліжэнне транспарт
+drawn:trolleybus	Тралейбус	тралік транспарт электрычнасць
+drawn:minibus	Мікрааўтобус	аўтобус маршрутка
+drawn:delivery-truck	Грузавік	дастаўка развоз
+drawn:articulated-lorry	Аўтапоезд	грузавік дальнабойшчык перавозка фура
+drawn:tractor	Трактар	беларус ммвз мтз транспарт
+drawn:racing-car	Гоначны аўтамабіль	аўтамабіль балід гонкі формула
+drawn:motorcycle	Матацыкл	байк гонкі хуткасць
+drawn:motor-scooter	Скутар	
+drawn:auto-rickshaw	Аўтарыкша	тук-тук
+drawn:bicycle	Веласіпед	аіст горнік ровар
+drawn:kick-scooter	Самакат	
+drawn:manual-wheelchair	Інвалідная каляска з ручным прывадам	асаблівыя фізічныя патрэбы інваліднасць
+drawn:motorized-wheelchair	Інвалідная каляска з маторам	асаблівыя фізічныя патрэбы інваліднасць
+drawn:locomotive	Лакаматыў	пара рухавік цягнік чыгунка
+drawn:railway-car	Чыгуначны вагон	вагон чыгунка электрычка
+drawn:high-speed-train	Высакаскорасны цягнік	сінкансэн хуткасць цягнік чыгунка
+drawn:bullet-train	Цягнік-пуля	пуля сінкансэн хуткасць цягнік чыгунка
+drawn:train	Цягнік	бч рэйкі чыгунка
+drawn:metro	Метро	м метрапалітэн рэйкі цягнік
+drawn:light-rail	Электрычка	бч рэйкі чыгунка
+drawn:tram	Трамвай	рэйкі цягнік
+drawn:tram-car	Трамвайны вагон	вагон рэйкі трамвай
+drawn:monorail	Манарэйка	метро рэйкі
+drawn:mountain-railway	Чыгунка ў гарах	гара рэйкі цягнік чыгунка
+drawn:suspension-railway	Падвесная чыгунка	вагон падвесны чыгунка
+drawn:mountain-cableway	Горны фунікулёр	вагон гара трос
+drawn:aerial-tramway	Канатная дарога	вагон паветраны трамвай трос
+drawn:airplane	Самалёт	пералёт транспарт
+drawn:small-airplane	Невялікі самалёт	лёгкаматорны самалёт транспарт
+drawn:airplane-departure	Узлёт	адбыццё вылет рэгістрацыя самалёт
+drawn:airplane-arrival	Пасадка	прыбыццё прылёт самалёт
+drawn:helicopter	Верталёт	лопасці транспарт
+drawn:speedboat	Быстраходны катар	вада лодка хуткасць
+drawn:motor-boat	Маторная лодка	вада лодка матор
+drawn:ferry	Паром	карабель
+drawn:passenger-ship	Пасажырскі лайнер	карабель круіз падарожжа судна
+drawn:ship	Карабель	параход перавозкі транспарт
+drawn:anchor	Якар	інструмент карабель
+drawn:ring-buoy	Ратавальны круг	бяспека круг ратавальны сродак ратаванне сродак ратавання
+drawn:wheel	Кола	абарот круг пакрышка шына
+drawn:horizontal-traffic-light	Гарызантальны святлафор	рух рэгуляванне сігнал
+drawn:vertical-traffic-light	Вертыкальны святлафор	рух рэгуляванне сігнал
+drawn:police-car-light	Паліцэйская мігалка	аўтамабіль маячок міліцыя паліцыя трывога
+drawn:bus-stop	Аўтобусны прыпынак	аўтобус знак прыпынак
+drawn:briefcase	Партфель	дакументы паперы
+drawn:file-folder	Папка для файлаў	папка файл
+drawn:open-file-folder	Адкрытая папка для файлаў	адкрытая папка файл
+drawn:card-index-dividers	Раздзяляльнікі для картатэкі	карта картатэка раздзяляльнікі сартаванне
+drawn:card-file-box	Каробка для картатэкі	каробка карта файл
+drawn:file-cabinet	Архіўная шафа	архіў файл шафа
+drawn:wastebasket	Кошык для смецця	кошык сметніца смецце
+drawn:card-index	Картатэка	картка каталог паказальнік
+drawn:tear-off-calendar	Адрыўны каляндар	адрыўны каляндар
+drawn:spiral-calendar	Перакідны каляндар	каляндар лісты перакідны
+drawn:newspaper	Газета	навіны папера прэса
+drawn:rolled-up-newspaper	Скручаная газета	газета навіны папера скручаная
+drawn:chart-increasing	Дыяграма росту	графік дыяграма рост тэндэнцыя
+drawn:chart-decreasing	Дыяграма зніжэння	графік дыяграма зніжэнне тэндэнцыя
+drawn:bar-chart	Лінейчастая дыяграма	графік дыяграма лінейчастая слупок
+drawn:chart-increasing-with-yen	Дыяграма росту са знакам іены	валюта графік грошы дыяграма іена рост рынак тэндэнцыя
+drawn:e-mail	Электронны ліст	ліст пошта электронная пошта
+drawn:incoming-envelope	Уваходны ліст	атрыманы канверт пошта уваходны электронная пошта
+drawn:envelope-with-arrow	Выходны ліст	адпраўленая выходная канверт ліст пошта стрэлка электронная пошта
+drawn:outbox-tray	Латок для выходнай пошты	адпраўленыя выходныя латок ліст пошта
+drawn:inbox-tray	Латок для ўваходнай пошты	атрыманыя латок ліст пошта уваходныя
+drawn:ballot-box-with-ballot	Урна для галасавання	выбары галасаванне урна
+drawn:ribbon	Стужка	свята святкаванне
+drawn:nazar-amulet	Назар	бірулька вока Фатымы пацерка сурокі талісман
+drawn:hamsa	Хамса	амулет ахова Марыя Мірыям рука Фатыма

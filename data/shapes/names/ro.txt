@@ -1,0 +1,1085 @@
+drawn:chair	Scaun	loc mobilă mobilier șezut stat jos
+drawn:couch-and-lamp	Canapea și lampă	canapea hotel lampă lumină veioză
+drawn:bed	Pat	cazare hotel somn
+drawn:bathtub	Cadă	baie
+drawn:shower	Duș	apă
+drawn:toilet	Toaletă	baie budă wc
+drawn:door	Ușă	dulap ușa de la intrare
+drawn:window	Fereastră	aer proaspăt casă deschidere geam obiect ramă transparent vedere
+drawn:mirror	Oglindă	obiect oglindire reflectare reflexie
+drawn:elevator	Lift	accesibilitate ascensor elevator
+drawn:ladder	Scară	obiect treaptă urca
+drawn:basket	Coș	agricultură picnic recoltă rufe
+drawn:bucket	Găleată	căldare obiect recipient vas
+drawn:broom	Mătură	curățat curățenie măturat vrăjitoare zbor
+drawn:sponge	Burete	absorbant curățare curățat curățenie poros stoarcere
+drawn:soap	Săpun	baie clăbuc curat curățare curățat curățenie îmbăiere săpunieră spălare spumă
+drawn:bubbles	Balonașe	baloane de săpun bule clăbuci curat săpun subacvatic
+drawn:toothbrush	Periuță de dinți	baie curățare dantură dentară dinte igienă obiect periaj periere
+drawn:lotion-bottle	Flacon de loțiune	anti-UV cremă cremă hidratantă loțiune loțiune UV protecție solară șampon unguent
+drawn:razor	Brici	ascuțit bărbierit lamă de ras ras
+drawn:roll-of-paper	Sul de hârtie	hârtie de toaletă hârtie igienică prosop de hârtie rolă de hârtie
+drawn:plunger	Pompă de aspirare	chiuvetă desfundare instalator obiect pompă pompă de desfundat toaletă ventuză
+drawn:mouse-trap	Cursă de șoareci	ademeni capcană capcană de șoareci momeală
+drawn:safety-pin	Ac de siguranță	agrafă clamă scutec
+drawn:umbrella	Umbrelă	accesoriu deschis ploaie
+drawn:closed-umbrella	Umbrelă închisă	accesoriu ploaie strâns umbrelă
+drawn:umbrella-with-rain-drops	Umbrelă cu picături de ploaie	meteo picături ploaie stropi de ploaie umbrelă umbrelă cu stopi de ploaie vreme
+drawn:umbrella-on-ground	Umbrelă pe sol	ploaie soare umbrelă
+drawn:glasses	Ochelari	ochelari de soare ochelari de vedere ochi vedere
+drawn:sunglasses	Ochelari de soare	întunecat ochelari ochi protecție soare
+drawn:goggles	Ochelari de protecție	înot ochelari protecția vederii protecție oculară schi scuba scufundări sudură
+drawn:t-shirt	Tricou	albastru cumpărături haine îmbrăcăminte polo shopping t-shirt
+drawn:womans-clothes	Haine de damă	bluză cămașă cumpărături damă femeie feminin guler haine îmbrăcăminte shopping
+drawn:running-shirt	Tricou de alegare	alergare alergări atletism maiou sport tricou
+drawn:jeans	Blugi	albastru casual cumpărături haine îmbrăcăminte jeans jeanși pantalon pantaloni shopping weekend
+drawn:shorts	Șort	boxeri costum de baie îmbrăcăminte lenjerie slip de baie
+drawn:dress	Rochie	cumpărături damă elegant haine îmbrăcăminte shopping
+drawn:coat	Palton	frig geacă ger haină înfofolit jachetă pardesiu
+drawn:lab-coat	Halat de laborator	cămașă doctor dr. experiment haină halat halat alb îmbrăcăminte medic om de știință
+drawn:safety-vest	Vestă de siguranță	îmbrăcăminte reflectorizant siguranță urgență vestă vestă reflectorizantă
+drawn:scarf	Eșarfă	frig fular gât ger înfofolit
+drawn:gloves	Mănuși	mână mănușă mânuși
+drawn:socks	Șosete	ciorapi
+drawn:necktie	Cravată	angajat birou cămașă haine îmbrăcăminte muncă seriozitate
+drawn:kimono	Chimono	comod haine îmbrăcăminte japonez japonia kimono tradițional
+drawn:sari	Sari	îmbrăcăminte rochie
+drawn:martial-arts-uniform	Costum arte marțiale	arte marțiale costum judo karate sport taekwondo uniformă
+drawn:one-piece-swimsuit	Costum de înot întreg	costum de baie costum de baie întreg dres de baie dres de baie întreg îmbrăcăminte
+drawn:bikini	Costum de baie	bikini feminin haine îmbrăcăminte înot piscină plajă soare
+drawn:briefs	Slip	chilot chiloți costum de baie îmbrăcăminte lenjerie slip de baie
+drawn:mans-shoe	Pantof bărbătesc	bărbat haine îmbrăcăminte încălțăminte maro masculin pantofi picioare picior șut
+drawn:running-shoe	Pantof sport	adidași alergare atletic atletism îmbrăcăminte încălțăminte masculin pantofi rapid repede sport șut teniși
+drawn:hiking-boot	Bocanc	camping cizmă cizme maro drumeție expediție gheată în aer liber încălțăminte pantof
+drawn:flat-shoe	Pantof fără toc	balerin balerini balet cipici confortabil încălțăminte mocasin pantofi papuc tălpici
+drawn:high-heeled-shoe	Pantof cu toc	cumpărături damă eleganță femeie feminin haine încălțăminte modă pantofi rochie shopping stiletto toc toc înalt tocuri
+drawn:womans-sandal	Sanda de damă	căldură damă femeie feminin încălțăminte pantof pantofi sandale
+drawn:womans-boot	Cizmă de damă	cizmă cumpărături femeie feminin încălțăminte pantof pantofi shopping
+drawn:ballet-shoes	Pantofi de balet	balet dans încălțăminte poante
+drawn:thong-sandal	Șlap	încălțăminte obiect papuci de plajă sandale sandale de plajă șlapi
+drawn:crown	Coroană	evul mediu familie regală îmbrăcăminte încoronat învingător medieval regal regalitate rege regină
+drawn:womans-hat	Pălărie de damă	accesorii damă femeie feminin haine îmbrăcăminte pălărie pălărie cu panglică
+drawn:top-hat	Joben	accesorii eleganță formal haine îmbrăcăminte magie pălărie patru ace
+drawn:graduation-cap	Tichie de absolvent	absolvent absolvire educație festiv învățământ pălărie pălărie de absolvent sărbătorire student
+drawn:billed-cap	Șapcă	șapcă cu cozoroc șapcă de baseball
+drawn:military-helmet	Cască militară	armată cască luptător militar război soldat
+drawn:rescue-workers-helmet	Cască de pompier salvator	ajutor cască cruce față prim ajutor
+drawn:purse	Poșetă	accesorii accesoriu cumpărături elegant feminin geantă haine îmbrăcăminte monede shopping
+drawn:handbag	Geantă de mână	accesoriu cumpărături damă feminin geantă haine îmbrăcăminte poșetă shopping
+drawn:clutch-bag	Gentuță	accesoriu clutch geantă haine îmbrăcăminte poșetă
+drawn:shopping-bags	Sacoșe de cumpărături	cumpărături plasă plase de cumpărături pungă shopping transport
+drawn:backpack	Rucsac	drumeție educație geantă ghiozdan rechizite școală transport
+drawn:luggage	Bagaj	călătorie geamantan geantă de voiaj geantă roller împachetare împachetat troler valiză voiaj
+drawn:lipstick	Ruj	cosmetice farduri întâlnire machiaj ruj de buze
+drawn:nail-polish	Ojă pe unghii	cosmetice lac de unghii lăcuit manichiură ojă plictiseală sunt gata unghie unghii
+drawn:hair-pick	Pieptene cu dinți lungi	afro creț păr pieptene
+drawn:ring	Inel	briliant căsătorie diamant logodnă nuntă romantic scânteietor strălucitor
+drawn:gem-stone	Piatră prețioasă	bani bijuterie căsătorie diamant logodnă nestemată nuntă romantic valoare
+drawn:folding-hand-fan	Eventai pliabil	caniculă dans evantai evantai pliabil fâlfâit răcire răcorire timiditate
+drawn:prayer-beads	Mătănii	îmbrăcăminte lanț mărgele meditație religie rugăciune
+drawn:kitchen-knife	Cuțit de bucătărie	armă bucătar bucătărie chef cuțit gătit instrument unealtă
+drawn:spoon	Lingură	mâncare tacâmuri
+drawn:fork-and-knife	Furculiță și cuțit	cină cuțit foame furculiță gătit gustare hrană mâncare masă mi-e foame mic dejun pap restaurant tacâmuri
+drawn:fork-and-knife-with-plate	Furculiță și cuțit cu farfurie	cuțit farfurie furculiță gătit mâncare mâncat tacâmuri
+drawn:chopsticks	Bețișoare japoneze	bețe pentru sushi bețigașe bețișoare bețișoare de mâncat hashi jeotgarak kuaizi
+drawn:jar	Borcan	condiment depozitare gol recipient sos
+drawn:amphora	Amforă	băut gătit horoscop ulcior urcior vărsător Vărsător vas vază zodiac zodie
+drawn:teapot	Ceainic	băutură ceai mâncare obiect
+drawn:hot-beverage	Băutură fierbinte	băutură cafea cafenea ceai ceai cald ceașcă cofeină dimineață fierbinte
+drawn:wine-glass	Pahar de vin	alcool bar băut băutură club pahar restaurant vin
+drawn:cocktail-glass	Pahar de cocktail	alcool bar băutură băuturi club cocktail mad men martini pahar
+drawn:coin	Monedă	argint aur bani bogăție comoară dolar euro metal
+drawn:money-bag	Sac cu bani	bancă bani bogat bogăție cash câștig câștigat dolar dolari miliard milion numerar pariu plată plătit preț pungă pungă cu bani sac
+drawn:dollar-banknote	Bancnotă dolar	bancă bancnotă bani dolar dolari hârtie monedă monedă de schimb valută
+drawn:euro-banknote	Bancnotă euro	100 bancă bancnotă bani bogat cash euro hârtie monedă o sută valută
+drawn:pound-banknote	Bancnotă liră sterlină	bancă bancnotă bancnotă lire sterline bani cash hârtie liră liră sterlină lire lire sterline miliard milion monedă valută
+drawn:yen-banknote	Bancnotă yen	bancnotă bani cash hârtie monedă monedă de schimb valută yen
+drawn:money-with-wings	Bani înaripați	aripi bancă bancnotă bani bani cu aripi cash hârtie miliard milion numerar plată zbor
+drawn:credit-card	Card de credit	bancă bani card card bancar cash credit numerar plată plătit taxă
+drawn:receipt	Chitanță	contabilitate dovadă evidență evidențe factură proces-verbal recipisă
+drawn:shopping-cart	Cărucior de cumpărături	cărucior coș cumpărături
+drawn:watch	Ceas de mână	ceas timp
+drawn:alarm-clock	Ceas deșteptător	alarmă așteptare ceas oră târziu
+drawn:stopwatch	Cronometru	ceas oră timp
+drawn:timer-clock	Temporizator	ceas cronometru
+drawn:mantelpiece-clock	Ceas pentru etajeră	ceas ceas de șemineu oră timp
+drawn:three-oclock	Ora trei fix	15:00 3:00 ceas oră ora trei trei trei fix
+drawn:ten-oclock	Ora zece fix	00 10:00 22:00 ceas fix oră ora zece zece
+drawn:hourglass-done	Clepsidră cu nisipul scurs	clepsidră cronometru nisip temporizator timp
+drawn:hourglass-not-done	Clepsidră cu nisip care se scurge	așteptare clepsidră clepsidră în care curge nisipul cronometru curgere nisip ore temporizator timp
+drawn:mobile-phone	Telefon mobil	celular comunicare dispozitiv mobil mobilitate telefon
+drawn:telephone	Telefon	fix
+drawn:telephone-receiver	Receptor de telefon	comunicare receptor telefon voip
+drawn:pager	Pager	comunicare dispozitiv
+drawn:fax-machine	Echipament fax	comunicare dispozitiv fax
+drawn:battery	Baterie	energie
+drawn:low-battery	Baterie slabă	baterie cosumată electronic energie scăzută
+drawn:electric-plug	Fișă electrică	electric electricitate fișă priză ștecher
+drawn:light-bulb	Bec	bandă desenată benzi desenate comic desene electric electricitate idee lumină
+drawn:flashlight	Lanternă	baterie electric instrument lumină
+drawn:candle	Lumânare	flacără lumină
+drawn:diya-lamp	Lampă diya	diya lampă ulei
+drawn:red-paper-lantern	Felinar din hârtie roșie	bar felinar hârtie lampion lumină restaurant roșu
+drawn:laptop	Computer laptop	birou calculator computer computer personal laptop notebook pc PC portabil
+drawn:desktop-computer	Computer desktop	birou calculator computer computer de birou desktop monitor
+drawn:printer	Imprimantă	calculator computer imprimare printa printer tipărire
+drawn:keyboard	Tastatură	calculator computer taste
+drawn:computer-mouse	Maus	calculator computer dispozitiv mouse periferic
+drawn:floppy-disk	Dischetă	calculator computer floppy floppy disk stocare
+drawn:optical-disk	Cd	blu-ray calculator compact computer date disc dvd optic unitate optică
+drawn:television	Televizor	tv video
+drawn:radio	Radio	divertisment tbt video
+drawn:camera	Cameră foto	aparat de fotografiat călătorie cameră excursie fotografie poză selfie video
+drawn:camera-with-flash	Cameră foto cu bliț	aparat de fotografiat bliț cameră fotografie video
+drawn:video-camera	Cameră video	amator cameră filmare video
+drawn:movie-camera	Aparat de filmat	a filma bollywood cameră cameră video profesională cameră video profesionistă cinema film filmare hollywood înregistrare
+drawn:film-projector	Proiector de film	cinema cinematograf film imagini proiector video
+drawn:videocassette	Casetă video	casetă modă veche vhs VHS video vintage
+drawn:hammer	Ciocan	bricolaj construcții cui instrument reparații unealtă
+drawn:axe	Topor	despica lemn reteza secure tăiat toporișcă
+drawn:pick	Târnăcop	ciocan instrument minerit pământ săpat unealtă
+drawn:hammer-and-pick	Ciocan și daltă	cheie ciocan daltă instrument târnăcop
+drawn:hammer-and-wrench	Ciocan și cheie fixă	cheie de piulițe cheie fixă cheie franceză ciocan ciocan și cheie instrument unealtă
+drawn:wrench	Cheie fixă	bricolaj cheie de piulițe cheie franceză instrument piuliță reparare reparații
+drawn:screwdriver	Șurubelniță	instrument meșter priceput repara sculă șurub unealtă
+drawn:nut-and-bolt	Șurub și piuliță	bricolaj instrument piuliță șurub unealtă
+drawn:carpentry-saw	Fierăstrău pentru tămplărie	cherestea dulgher ferăstrău fierăstrău instrument lemne obiect sculă tăiat tăiere tâmplar unealtă
+drawn:clamp	Menghină	comprimare instrument strânsoare unealtă
+drawn:hook	Cârlig	ademenit agățat argument de vânzare captură momeală obiect pescuit
+drawn:toolbox	Trusă de scule	cufăr cutie cutie de scule cutie roșie instrument ladă mecanic sculă unealtă unelte
+drawn:magnet	Magnet	atracție formă de u magnetic potcoavă pozitiv negativ
+drawn:link	Za	conexiune lanț legătură link verigă zale
+drawn:broken-chain	Lanț rupt	cătușe lanț libertate rupere rupt
+drawn:chains	Lanț	lanțuri zale
+drawn:key	Cheie	descuia încuia lacăt parolă
+drawn:old-key	Cheie veche	cheie închis încuiat indiciu lacăt vechi vechime
+drawn:locked	Lacăt închis	blocat închis încuiat lacăt privat siguranță
+drawn:unlocked	Lacăt deschis	debloca deblocat deschide deschis descuia descuiat lacăt spart
+drawn:locked-with-key	Lacăt închis cu cheie	cheie închis încuiat lacăt lacăt de bicicletă securizat sigur siguranță
+drawn:locked-with-pen	Lacăt cu stilou	cerneală confidențialitate lacăt peniță stilou
+drawn:shield	Scut	armă protecție
+drawn:dagger	Pumnal	armă cuțit
+drawn:crossed-swords	Săbii încrucișate	arme bătălie încrucișare încrucișate luptă spade
+drawn:bow-and-arrow	Arc și săgeată	arc arc cu săgeată arcaș armă instrument săgeată Săgetător zodiac zodie
+drawn:boomerang	Bumerang	armă înapoi recuperare repercusiune revenire
+drawn:bomb	Bombă	bandă desenată benzi desenate bum desen desene explozie fierbinte fitil periculos
+drawn:fire-extinguisher	Stingător de incendiu	anti-incendiu extinctor foc înăbușire incendiu stingător stinge stingere
+drawn:magnifying-glass-tilted-left	Lupă înclinată spre stânga	căutare instrument laborator lupă lupă orientată spre stânga mărire sticlă știință unealtă
+drawn:magnifying-glass-tilted-right	Lupă înclinată spre dreapta	căutare contact instrument laborator lupă lupă orientată spre dreapta mărire sticlă știință unealtă
+drawn:scissors	Foarfece	a tăia croitorie foarfecă hârtie instrument tăiere
+drawn:bell	Clopoțel	biserică clopot pauză sonerie sunet
+drawn:bellhop-bell	Sonerie de recepție	clopoțel hotel recepție sonerie
+drawn:envelope	Plic	e-mail email scrisoare
+drawn:package	Pachet	colet comunicare cutie livrare poștă transport vamă
+drawn:postbox	Cutie poștală	corespondență poștă
+drawn:closed-mailbox-with-raised-flag	Cutie poștală închisă cu steagul sus	căsuță poștală închisă cu steagul sus corespondență cutie poștală închis poștă
+drawn:open-mailbox-with-lowered-flag	Cutie poștală deschisă cu steagul jos	căsuță poștală căsuță poștală goală corespondență cutie poștală cutie poștală goală deschis poștă
+drawn:label	Etichetă	
+drawn:placard	Placardă	anunț demonstrație grevă pancartă picheta protest semn tablă
+drawn:identification-card	Carte de identitate	act de identitate buletin ID legitimație permis securitate
+drawn:wrapped-gift	Cadou împachetat	aniversare cadou crăciun cutie cutie cu fundă fundă fundiță împachetat petrecere sărbătoare surpriză zi de naștere
+drawn:balloon	Balon	aer festiv petrecere sărbătoare zi de naștere
+drawn:teddy-bear	Ursuleț de pluș	jucărie pluș urs ursuleț
+drawn:nesting-dolls	Matrioșka	jucărie lemn păpușă rusească rusesc Rusia
+drawn:crystal-ball	Glob de cristal	a ghici basm cristal fantezie glob instrument magie noroc poveste soartă viitor
+drawn:magic-wand	Baghetă magică	magician magie scamatorie vrajă vrăjitoare vrăjitor vrăjitorie
+drawn:sewing-needle	Ac de cusut	ac ac și ață activitate ață broderie croitorie cusut
+drawn:thread	Ață	ac ac de cusut bobină coardă croitorie cusut fir mosor
+drawn:yarn	Fir textil	croșeta croșetat ghem împletit lână tricot tricota tricotat
+drawn:knot	Nod	ață fir frânghie încurcătură infinit lega sfoară
+drawn:cigarette	Țigară	fum fumat scrum
+drawn:coffin	Coșciug	înmormântare moarte mort sicriu vampir
+drawn:headstone	Piatră funerară	cimitir groapă înmormântare loc de veci mormânt mort odihnească-se în pace rip somn de veci
+drawn:funeral-urn	Urnă funerară	cenușă incinerare înmormântare moarte urnă
+drawn:moai	Statuie moai	călătorie față față de piatră insula paștelui statuie voiaj
+drawn:barber-pole	Semn de frizerie	bărbier bărbierit culoare indicator ras semn de bărbier stâlp de bărbier tuns tunsoare
+drawn:oil-drum	Butoi de combustibil	butoi combustibil petrol
+drawn:fuel-pump	Pompă de combustibil	alimentare benzină benzinărie combustibil diesel pompă pompă de alimentare la benzinărie
+drawn:wood	Lemn	buștean buturugă cherestea masă lemnoasă
+drawn:brick	Cărămidă	argilă cărămizi mortar perete zid zidărie
+drawn:seat	Loc în mijloc de transport	loc loc liber scaun transport
+drawn:dog	Câine	animal de companie animal domestic animale câini
+drawn:dog-face	Față de câine	adorabil animal animal de companie câine cățel cățeluș companie cuțu domestic față pui pui de cățel
+drawn:poodle	Pudel	animal câine caniș pufos rasă
+drawn:guide-dog	Câine ghid	accesibilitate animal câine însoțitor ghid nevăzător orb
+drawn:service-dog	Câine de asistență	accesibilitate animal asistență câine servicii utilitar
+drawn:wolf	Lup	animal față sălbatic
+drawn:fox	Vulpe	animal față față de vulpe
+drawn:raccoon	Raton	animal curios șiret șmecher ursuleț spălător viclean
+drawn:cat	Pisică	animal de companie animal domestic animale pisici pisicuță pisoi
+drawn:cat-face	Față de pisică	animal animal de companie cap cap de pisică companie domestic față pisică pisicuță pisoi
+drawn:black-cat	Pisică neagră	animal felină ghinion mâță miau miorlăit motan neagră negru pisică
+drawn:lion	Leu	animal cap de leu coamă față față de leu horoscop Leu puternic răget rege sălbatic zodiac zodie
+drawn:tiger	Tigru	animal animal de pradă animale felină grădină zoologică sălbatic zoo
+drawn:tiger-face	Față de tigru	animal animal de pradă cap de tigru față felină tigru
+drawn:leopard	Leopard	animal animal de pradă animale felină grădină zoologică sălbatic zoo
+drawn:horse	Cal	animal animal domestic armăsar cal de curse curse echitație ecvestru fermă întrecere
+drawn:horse-face	Față de cal	animal cal căluț cap domestic echitație față fermă mânz
+drawn:unicorn	Unicorn	animal cap de unicorn fantastic fantezie față față de inorog față de unicorn inorog licornă
+drawn:donkey	Măgar	animal asin catâr încăpățânat mamifer
+drawn:zebra	Zebră	animal sălbatic dungi zebra
+drawn:deer	Cerb	animal animal sălbatic
+drawn:moose	Elan	animal cerb cornut mamifer
+drawn:bison	Bizon	animal bour bufal cireadă zimbru
+drawn:cow	Vacă	animal domestic animale fermă lapte mu
+drawn:cow-face	Cap de vacă	animal domestic față fermă lapte mu vacă
+drawn:ox	Bou	animal domestic animale horoscop taur zodiac zodie
+drawn:water-buffalo	Bivol	animal domestic animale apă bizon grădina zoologică zoo
+drawn:pig	Porc	animal domestic animale fermă purcel scroafă slănină
+drawn:pig-face	Cap de porc	animal animal domestic față fermă porc purceluș slănină șuncă
+drawn:boar	Mistreț	animal animal sălbatic porc vier
+drawn:ram	Berbec	animal animal domestic animale coarne horoscop oaie zodiac zoo
+drawn:ewe	Oaie	animal animal domestic berbec fermă lână miel mioară pufos
+drawn:goat	Capră	animal animal domestic animale capricorn Capricorn fermă lapte țap zodiac
+drawn:camel	Dromader	animal cămilă cocoașă deșert
+drawn:two-hump-camel	Cămilă	animal cocoașă cocoașe deșert
+drawn:llama	Lamă	alpaca animal blană guanaco lama lână vicuna
+drawn:giraffe	Girafă	pete
+drawn:elephant	Elefant	animal sălbatic junglă savană
+drawn:mammoth	Mamut	animal colți dispariție extincție fildeș lânos mare
+drawn:rhinoceros	Rinocer	animal animal sălbatic
+drawn:hippopotamus	Hipopotam	animal hipo
+drawn:mouse	Șoarece	animal animale rozător șoricel
+drawn:mouse-face	Față de șoarece	animal cap de șoarece față șoarece șoricel
+drawn:rat	Șobolan	animal rozător
+drawn:hamster	Hamster	animal animal de companie cap de hamster față față de hamster
+drawn:rabbit	Iepure	animal animal de companie iepuraș rozător
+drawn:rabbit-face	Față de iepure	animal animal de companie cap de iepure față iepuraș iepure
+drawn:chipmunk	Veveriță	animal rozător
+drawn:beaver	Castor	animal baraj dinți ronțăit
+drawn:hedgehog	Arici	ace țepi țepos
+drawn:bat	Liliac	animal vampir
+drawn:bear	Urs	animal cap de urs față grizzly miere ursuleț
+drawn:polar-bear	Urs polar	alb arctic urs
+drawn:koala	Koala	animal australia marsupial urs ursuleț
+drawn:panda	Panda	animal bambus cap de panda față față de panda urs
+drawn:sloth	Leneș	animal lent puturos trândav
+drawn:otter	Vidră	alunecos animal jucăuș pescuit
+drawn:skunk	Sconcs	împuțit miros urât mirositor puți urât mirositor
+drawn:kangaroo	Cangur	animal australia Australia marsupial salt săritură țopăit
+drawn:badger	Bursuc	animal pacoste viezure viezure melivor
+drawn:monkey	Maimuță	animal banană
+drawn:monkey-face	Față de maimuță	animal banană cap de maimuță față maimuță
+drawn:gorilla	Gorilă	animal animal sălbatic
+drawn:orangutan	Urangutan	animal maimuță primat primate
+drawn:paw-prints	Urme de lăbuțe	labe lăbuțe picioare urme
+drawn:turkey	Curcan	pasăre ziua recunoștinței
+drawn:chicken	Găină	animal cloșcă galinacee ornitologie pasăre pui
+drawn:rooster	Cocoș	animal animale galinacee masculin ornitologie pasăre
+drawn:hatching-chick	Pui în găoace	animal eclozare ou pasăre pui puișor
+drawn:baby-chick	Pui de găină	animal galinacee ornitologie pasăre pui puișor
+drawn:front-facing-baby-chick	Pui de găină din față	animal nou-născut pasăre pui puișor
+drawn:bird	Pasăre	animal ornitologie
+drawn:penguin	Pinguin	animal antartica frig gheață ornitologie pasăre
+drawn:dove	Porumbiță	pace pasăre porumbel zbor
+drawn:eagle	Vultur	acvilă animal ornitologie pasăre șoim
+drawn:duck	Rață	animal ornitologie pasăre
+drawn:swan	Lebădă	animal grație ornitologie pasăre rățușca cea urâtă
+drawn:goose	Gâscă	gâgâit gânsac gâsculiță pasăre prostuț
+drawn:owl	Bufniță	animal de noapte înțelepciune înțelept ornitologie pasăre
+drawn:dodo	Dodo	animal dispariție extincție mare Mauritius ornitologie pasăre
+drawn:flamingo	Flamingo	colorat flamboaiant ornitologie pasăre roz tropical viu colorat
+drawn:peacock	Păun	animal colorat fiță fițe mândră mândrie mândru orgoliu ornitologie ostentație ostentativ paradă pasăre pasăre frumoasă
+drawn:parrot	Papagal mare	animal imitație ornitologie papagal pasăre pirat vorbit vorbitor
+drawn:blackbird	Pasăre neagră	cioară corb mierlă neagră pasăre
+drawn:phoenix-bird	Phoenix	ascensiune fantezie glorie nemurire pasăre de foc regenerare reîncarnare reinventare renaștere transformare
+drawn:feather	Pană	pasăre penaj ușor zbor
+drawn:wing	Aripă	angelic aviație mitologie pasăre zbor
+drawn:frog	Broască	animal batracian broscoi
+drawn:crocodile	Crocodil	animal animale grădina zoologică reptilă zoo
+drawn:turtle	Broască țestoasă	animal broască carapace țestoasă
+drawn:lizard	Șopârlă	animal reptilă târâtoare
+drawn:snake	Șarpe	animal ofiucus reptilă târâtoare zodiac
+drawn:dragon-face	Față de dragon	animal balaur basm cap cap de dragon dragon fantastic față poveste
+drawn:dragon	Dragon	animal balaur basm cavaler cavaleri poveste
+drawn:sauropod	Sauropod	brahiozaur brontozaur dinozaur diplodoc diplodocus
+drawn:t-rex	T-Rex	dinozaur t rex tiranozaur Rex Tyrannosaurus Rex
+drawn:spouting-whale	Balenă împroșcând apă	animal apă balenă jet ocean plajă
+drawn:whale	Balenă	acvatic animal mamifer ocean plajă uriaș
+drawn:dolphin	Delfin	animal mamifer acvatic ocean
+drawn:seal	Focă	animal leu de mare ocean
+drawn:fish	Pește	animal cină horoscop pescuit pești zodiac zodie
+drawn:tropical-fish	Pește tropical	animal exotic pește pești tropical
+drawn:blowfish	Pește balon	animal pește pește țepos țepi
+drawn:shark	Rechin	animal pește
+drawn:octopus	Caracatiță	animal ocean tentacule
+drawn:spiral-shell	Cochilie spiralată	animal cochilie plajă scoică spirală
+drawn:coral	Coral	ocean recif
+drawn:jellyfish	Meduză	au gelatină înțepătură marină nevertebrată urzicătură
+drawn:crab	Rac	crab horoscop Rac zodiac zodie
+drawn:lobster	Homar	animal bisque clești fructe de mare homar european homar roșu supă cremă de crustacee
+drawn:shrimp	Crevete	fructe de mare mâncare mic
+drawn:squid	Calmar	animal calamar mâncare moluscă
+drawn:oyster	Stridie	mâncare perlă scoică scufundare
+drawn:snail	Melc	animal cochilie codobelc escargot grădină natură
+drawn:butterfly	Fluture	fluturaș frumos insectă
+drawn:bug	Gândac	animal grădină insectă
+drawn:ant	Furnică	animal colonie grădină insectă
+drawn:honeybee	Albină	animal aripi bondar insectă miere natură polen primăvară
+drawn:beetle	Cărăbuș	animal gândac insectă
+drawn:lady-beetle	Buburuză	animal buline cărăbuș gărgăriță grădină insectă natură
+drawn:cricket	Greier	greiere insectă lăcustă
+drawn:cockroach	Gândac de bucătărie	animal cărăbuș insectă parazit
+drawn:spider	Păianjen	arahnidă insectă pânză
+drawn:spider-web	Pânză de păianjen	capcană păianjen pânză
+drawn:scorpion	Scorpion	horoscop insectă venin zodiac zodie
+drawn:mosquito	Țânțar	boală ciupitură febră insectă înțepătură malarie pișcătură virus
+drawn:fly	Muscă	animal boală dăunător descompunere insectă putrezire
+drawn:worm	Vierme	anelid animal parazit râmă
+drawn:microbe	Microb	amibă bacterie bacterii biologie știință virus
+drawn:empty-nest	Cuib gol	cuibărire
+drawn:nest-with-eggs	Cuib cu ouă	cuib cuibăreală cuibărit
+drawn:sun	Soare	însorit lumină luminos meteo raze spațiu strălucitor vreme
+drawn:new-moon	Lună nouă	întunecat întuneric lună spațiu
+drawn:first-quarter-moon	Lună în primul pătrar	lună pătrar spațiu unu
+drawn:full-moon	Lună plină	lumină lună plin rotund spațiu
+drawn:crescent-moon	Semilună	creștere islam lună lună crescătoare ramadan spațiu
+drawn:star	Stea	astronomie stele steluță
+drawn:glowing-star	Stea strălucitoare	noapte sclipici sclipicios sclipitor stea strălucire victorie
+drawn:shooting-star	Stea căzătoare	cădere cer cometă meteor noapte spațiu stea
+drawn:comet	Cometă	spațiu
+drawn:cloud-with-rain	Nor cu ploaie	meteo nor norișor ploaie vreme
+drawn:cloud-with-snow	Nor de ninsoare	fulgi ninsoare nor vreme zăpadă
+drawn:cloud-with-lightning	Nor cu fulger	fulger nor vreme
+drawn:cloud-with-lightning-and-rain	Nor cu fulger și ploaie	fulger furtună nor ploaie poaie cu fulger soare trăsnet tunet vreme
+drawn:sun-behind-cloud	Soare în nori	înnorat meteo nor soare vreme
+drawn:sun-behind-rain-cloud	Soare după nor cu ploaie	meteo nor norișor ploaie soare vreme
+drawn:tornado	Tornadă	meteo nor vânt vârtej vreme
+drawn:cyclone	Ciclon	amețeală amețit meteo taifun tornadă uragan vârtej vortex vreme
+drawn:wind-face	Față suflând vânt	față nor suflă suflare suflu vânt
+drawn:rainbow	Curcubeu	cer culori gay glbt homosexual lesbiane lgbt lgbtq lgbtqia natură pride queer trans transsexual vreme
+drawn:snowflake	Fulg de nea	frig fulg ger meteo nea omăt rece vreme zăpadă
+drawn:snowman-without-snow	Om de zăpadă fără zăpadă	frig ger om om de zăpadă zăpadă
+drawn:fire	Foc	arde arsură căldură fierbinte flacără flamă lumină
+drawn:droplet	Picătură	apă bandă desenată benzi desenate comic desene lacrimă lichid natură rece transpirație trist tristețe vreme
+drawn:water-wave	Val	apă mare natură ocean surf surfer
+drawn:mountain	Munte	masiv pisc stâncă vârf
+drawn:snow-capped-mountain	Vârf de munte înzăpezit	culme frig munte vârf vârf înzăpezit versant zăpadă
+drawn:volcano	Vulcan	erupție lavă munte natură
+drawn:rock	Piatră	bolovan greu rocă solid stâncă tare
+drawn:evergreen-tree	Arbore conifer	brad conifer copac crăciun pom de crăciun
+drawn:deciduous-tree	Arbore foios	copac frunze căzătoare pădure verde
+drawn:palm-tree	Palmier	copac exotic plajă tropical
+drawn:cactus	Cactus	arid deșert natură plantă secetă țepi
+drawn:seedling	Răsad	înmuguri lăstar mugur muguri plantă
+drawn:herb	Plantă aromatică	condiment frunză plantă
+drawn:shamrock	Trifoi	irlandez noroc plantă
+drawn:four-leaf-clover	Trifoi cu patru foi	frunze irlandez noroc norocos patru patru foi plantă trifoi
+drawn:maple-leaf	Frunză de arțar	arțar frunză frunză în cădere roșu
+drawn:fallen-leaf	Frunză în cădere	cădere frunză frunze frunze căzătoare toamnă
+drawn:leaf-fluttering-in-wind	Frunză plutind în aer	frunză frunză în aer plutire vânt
+drawn:sheaf-of-rice	Snop de orez	apă cereală grâne orez plantă snop spic
+drawn:potted-plant	Plantă în ghiveci	casă crește cultiva decor ghiveci plantă
+drawn:bouquet	Buchet de flori	aniversare buchet dragoste flori întâlnire iubire plante romantic zi de naștere
+drawn:cherry-blossom	Floare de cireș	cireș floare parfum plantă pom primăvară
+drawn:rosette	Rozetă	floare plantă
+drawn:lotus	Lotus	budism floare hinduism India nufăr puritate Vietnam
+drawn:rose	Trandafir	elegant floare frumusețe iubire plantă roșu
+drawn:wilted-flower	Floare ofilită	floare ofilire ofilit trandafir
+drawn:hibiscus	Hibiscus	floare plantă
+drawn:sunflower	Floarea soarelui	câmp floare galben plantă soare
+drawn:blossom	Boboc	eforescență floare înflorire păpădie plantă
+drawn:tulip	Lalea	floare mugur plantă primăvară
+drawn:hyacinth	Zambilă	floare gura leului hyacinthus iacint lavandă lila lupin primăvară violet
+drawn:mushroom	Ciupercă	ciupercă otrăvitoare fungi plantă
+drawn:red-apple	Măr roșu	copt dietă fruct fructe măr roșu sănătate sănătos
+drawn:pear	Pară	fruct fructe
+drawn:peach	Piersică	fruct fructe
+drawn:cherries	Cireșe	cireașă fruct fructe lux roșu scump
+drawn:strawberry	Căpșună	bacă fruct fructe
+drawn:blueberries	Afine	afină albastru fructe fructe de pădure mâncare
+drawn:grapes	Struguri	boabe dionis fruct fructe vin viță de vie
+drawn:melon	Pepene galben	cantalup fruct fructe galben pepene
+drawn:watermelon	Pepene verde	fruct fructe pepene pepene roșu
+drawn:tangerine	Mandarină	citrice fruct fructe portocală vitamina c
+drawn:lemon	Lămâie	amar citrice fruct fructe
+drawn:lime	Limetă	acru astringent citrice cocktail fruct lămâie verde margarita mojito salsa tequila tropical verde
+drawn:banana	Banană	exotic fruct fructe mâncare potasiu
+drawn:pineapple	Ananas	colada exotic fruct fructe pina tropical
+drawn:mango	Mango	fruct fructe mâncare tropical
+drawn:kiwi-fruit	Kiwi	fruct fructe mâncare
+drawn:coconut	Nucă de cocos	cocotier palmier piña colada
+drawn:olive	Măslină	mâncare
+drawn:tomato	Roșie	fruct fructe legumă mâncare tomată
+drawn:avocado	Avocado	fruct fructe mâncare
+drawn:eggplant	Vânătă	legumă
+drawn:potato	Cartof	cartofi legumă legume mâncare
+drawn:carrot	Morcov	legumă legume mâncare
+drawn:ear-of-corn	Știulete de porumb	cereală cereale fermă porumb recoltă știulete
+drawn:hot-pepper	Ardei iute	ardei iute legumă mâncare picant
+drawn:bell-pepper	Ardei gras	ardei ardei capia ardei iute gogoșar legumă mâncare
+drawn:cucumber	Castravete	legume mâncare murătură murături
+drawn:leafy-green	Verdețuri	bok choi burger frunze de salată kale lăptucă mâncare salată salată verde varză varză chinezească varză furajeră
+drawn:broccoli	Broccoli	brocoli conopidă
+drawn:garlic	Usturoi	aromă cățel de usturoi condiment mâncare
+drawn:onion	Ceapă	aromă condiment mâncare
+drawn:peanuts	Arahide	alune legumă legume mâncare nuci
+drawn:beans	Fasole	fasole boabe fasole roșie legumă mâncare
+drawn:chestnut	Castană	alună de pământ migdală migdale plantă
+drawn:ginger-root	Rădăcină de ghimbir	bere condiment rădăcină
+drawn:pea-pod	Păstaie de mazăre	boabe edamame legumă leguminoasă mazăre păstaie
+drawn:brown-mushroom	Ciupercă maro	aliment ciupercă fungi legumă natură portobello shiitake topping pentru pizza trufe
+drawn:bread	Pâine	aliment carbohidrați făină franzelă glucide mâncare restaurant toast
+drawn:croissant	Croasant	corn cornuleț croissant franțuzesc mâncare pâine
+drawn:baguette-bread	Baghetă de pâine	baghetă franțuzească franzelă mâncare pâine
+drawn:flatbread	Pită	lipie mâncare pâine
+drawn:pretzel	Covrig	covrigei covrigel covrigi împletit
+drawn:bagel	Bagel	brutărie covrig covrig cu brânză topită covrig moale mâncare mic dejun pâine patiserie
+drawn:pancakes	Clătite	clătită crepe mâncare
+drawn:waffle	Gofră	fier de călcat mâncare mic dejun nehotărât vafă waffle
+drawn:cheese-wedge	Bucată de brânză	brânză cașcaval mâncare
+drawn:butter	Unt	lactate mâncare
+drawn:egg	Ou	mâncare mic-dejun
+drawn:cooking	Gătit	mic dejun ou prăjit ouă ouă ochiuri prăjit restaurant tigaie
+drawn:meat-on-bone	Os cu carne	carne os
+drawn:poultry-leg	Pulpă de pasăre	aliment ciocănel copan de pui copănele curcan foame os pasăre pui pulpă pulpă de pui
+drawn:cut-of-meat	Bucată de carne	antricot carne roșie cotlet friptură halcă de carne
+drawn:bacon	Bacon	carne costiță mâncare mic-dejun șuncă
+drawn:hamburger	Hamburger	burger carne fast food foame mâncare
+drawn:french-fries	Cartofi prăjiți	cartofi fast food french fries mâncare
+drawn:pizza	Pizza	brânză fast food felie foame mâncare pepperoni
+drawn:hot-dog	Hot dog	cârnat fast food muștar
+drawn:sandwich	Sandvici	fast food pâine sandviș
+drawn:taco	Taco	fast food lipie mâncare mexican
+drawn:burrito	Burrito	lipie mâncare mexican ruladă sandvici rulat sandviș rulat
+drawn:tamale	Tamale	colțunaș mâncare mâncare mexicană pamonha
+drawn:stuffed-flatbread	Lipie umplută	falafel giros gyro kebab lipie lipii umplute mâncare șaorma
+drawn:falafel	Falafel	chifteluță mâncare năut
+drawn:shallow-pan-of-food	Cratiță cu mâncare	cratiță mâncare oală cu mâncare paella tigaie tigaie cu mâncare
+drawn:pot-of-food	Oală cu mâncare	bol castron ciorbă mâncare oală supă tocană
+drawn:fondue	Fondue	brânză ciocolată Elveția mâncare mâncare elvețiană ski topită vas de gătit
+drawn:bowl-with-spoon	Castron cu lingură	bol cereale mic dejun terci
+drawn:green-salad	Salată verde	legume mâncare salată verde
+drawn:popcorn	Popcorn	cinematograf film floricele floricele de porumb pop-corn porumb
+drawn:salt	Sare	condiment gust mâncare sărat savoare solniță
+drawn:canned-food	Mâncare la conservă	conservă
+drawn:honey-pot	Borcan cu miere	borcan borcan de miere dulce mâncare miere miere de albine urs
+drawn:bento-box	Mâncare japoneză la pachet	bento japonia mâncare pachet
+drawn:rice-ball	Chifteluțe de orez	chifteluțe gălușcă de orez găluște de orez japonez japonia Japonia mâncare orez perișoare
+drawn:rice-cracker	Biscuit de orez	biscuit mâncare orez
+drawn:cooked-rice	Orez gătit	mâncare orez preparare
+drawn:curry-rice	Orez cu curry	condiment curry mâncare orez
+drawn:steaming-bowl	Castron aburind	bețișoare bol castron fierbinte mâncare pho ramen supă tăiței
+drawn:spaghetti	Spaghete	chiftele italia mâncare mâncare italienească paste restaurant
+drawn:sushi	Sushi	mâncare
+drawn:fried-shrimp	Crevete prăjit	crevete prăjire prăjit tempura
+drawn:fish-cake-with-swirl	Ruladă japoneză cu pește	desert mâncare paste pateu patiserie pește restaurant ruladă
+drawn:oden	Frigăruie japoneză	băț frigărui frigăruie fructe de mare kebab mâncare oden restaurant
+drawn:dango	Găluște japoneze pe băț	băț desert dulce dulciuri frigărui frigăruie gălușcă japoneză dango japonia Japonia
+drawn:dumpling	Găluște chinezești	empanada gălușcă gyōza jiaozi pierogi potsticker umplutură
+drawn:fortune-cookie	Prăjiturele cu răvaș	prăjitură cu răvaș profeție viitor
+drawn:takeout-box	Mâncare la pachet	bețișoare livrare mâncare chinezească mâncare chinezească la pachet mâncare livrată la domiciliu
+drawn:roasted-sweet-potato	Cartof dulce copt	cartof copt dulce mâncare
+drawn:moon-cake	Prăjitura lunii	festival mâncare mooncake prăjitură chinezească prăjitură cu dovleac toamnă
+drawn:soft-ice-cream	Înghețată cremă	cornet desert dulce înghețată mâncare restaurant
+drawn:shaved-ice	Desert din fulgi de gheață	desert dulce gheață înghețată restaurant
+drawn:ice-cream	Înghețată	cremă desert dulce mâncare restaurant
+drawn:doughnut	Gogoașă americană	desert dulce glazură gogoașă mâncare
+drawn:cookie	Fursec	bucăți de ciocolată chocolate chip cookie desert dulce
+drawn:birthday-cake	Tort aniversar	aluat aniversare cofetărie desert dulce la mulți ani lma petrecere sărbătoare tort zi de naștere
+drawn:shortcake	Tartă	aluat desert dulce felie patiserie prăjitură tort
+drawn:cupcake	Brioșă	bunătate cofetărie cupcake desert dulce mâncare patiserie prăjitură zahăr
+drawn:pie	Plăcintă	aluat fruct fructe patiserie plăcintă de dovleac plăcintă de mere umplutură
+drawn:chocolate-bar	Baton de ciocolată	baton ciocolată desert dulce
+drawn:candy	Bomboană	carii desert dulce halloween
+drawn:lollipop	Acadea	băț bomboană bomboană pe băț desert dulce mâncare
+drawn:custard	Șarlotă	budincă desert dulce
+drawn:glass-of-milk	Pahar cu lapte	băutură lapte pahar
+drawn:baby-bottle	Biberon	băutură bebe bebeluș lapte nou-născut sticlă suzetă
+drawn:teacup-without-handle	Ceașcă fără mâner	băutură cană ceai ceașcă oolong
+drawn:mate	Mate	băutură yerba mate
+drawn:bubble-tea	Ceai cu perle	băutură boba ceai lapte mâncare perle taiwan tapioca
+drawn:beverage-box	Cutie de băutură	băutură la cutie cutie de suc dulce pai suc suc la cutie
+drawn:cup-with-straw	Pahar cu pai	apă băutură răcoritoare fresh sifon suc
+drawn:tumbler-glass	Pahar de whisky	lichior pahar pahar de whiskey scotch shot spirtoase tărie whiskey whisky
+drawn:pouring-liquid	Lichid turnat	băutură gol pahar vărsa
+drawn:tropical-drink	Băutură tropicală	alcool bar băut băutură băuturi beat club cocktail exotic mai tai petrecere tropical
+drawn:beer-mug	Halbă de bere	alcool bar băutură bere german germania halbă octoberfest oktoberfest stein
+drawn:clinking-beer-mugs	Halbe de bere ciocnite	alcool bar băut băutură băuturi bere ciocnit ciocnit halbe de bere halbă halbe noroc până la fund
+drawn:clinking-glasses	Pahare ciocnite	băutură ciocnit ciocnit de pahare noroc pahar sărbătoare sărbătorire sărbătorit
+drawn:bottle-with-popping-cork	Sticlă căreia îi sare dopul	bar băutură dop șampanie sărbătoare sticlă
+drawn:sake	Sake	alcool bar băutură cană ceașcă restaurant sticlă
+drawn:ice	Cub de gheață	aisberg băutură gheață înghețat rece sloi de gheață
+drawn:plus	Plus	+ adunare matematică semn
+drawn:minus	Minus	- – liniuță mate matematică scădere semn minus semn minus îngroșat
+drawn:multiply	Înmulțire	anulare înmulți semn semnul înmulțirii îngroșat x
+drawn:divide	Împărțire	÷ matematică semn semnul împărțirii îngroșat
+drawn:heavy-equals-sign	Semn gros de egal	egalitate matematică
+drawn:infinity	Infinit	etern nelimitat universal
+drawn:check-mark-button	Buton de bifă	✓ bifă bifare bifat buton completat finalizat gata semn de bifare terminat
+drawn:check-box-with-check	Casetă de votare bifată	bifa bifă bifat casetă căsuță gata vot
+drawn:cross-mark-button	Buton x	× buton înmulțire pătrat semnul înmulțirii x
+drawn:hollow-red-circle	Cerc roșu gol	cerc cerc mare îngroșat mare o roșu
+drawn:red-question-mark	Semnul întrebării roșu	? întrebare punctuație semn semnul întrebării
+drawn:red-exclamation-mark	Semnul exclamării	! exclamare exclamație mirare punctuație semn
+drawn:double-exclamation-mark	Semn dublu de exclamare	! dublă exclamare dublu exclamare exclamație punctuație semn
+drawn:exclamation-question-mark	Semn de exclamare și întrebare	! !? ? exclamare exclamare și întrebare exclamație întrebare punctuație semn de punctuație semnul exclamării semnul întrebării
+drawn:information	Informații	i punct de informații sursă de informații
+drawn:warning	Avertisment	atenție avertizare
+drawn:no-entry	Acces interzis	acces interdicție interzis nu nu treceți pe aici nu se trece trafic
+drawn:prohibited	Interzis	fum interdicție intrare nu
+drawn:no-smoking	Fumatul interzis	fumat interdicție interzis fumatul nu nu se fumează
+drawn:no-littering	Nu aruncați gunoi pe jos	gunoi interdicție interzis nu
+drawn:no-bicycles	Interzis accesul cu bicicleta	bicicletă biclă fără biciclete interdicție interzis nu
+drawn:no-pedestrians	Interzis accesul pietonilor	interdicție interzis interzis pietonilor nu pietoni
+drawn:no-mobile-phones	Telefoanele mobile sunt interzise	celular fără telefoane interdicție interzis mobil nu telefon
+drawn:no-one-under-eighteen	Interzis sub 18 ani	18 interdicție interzis interzis minorilor minor minori nu restricție vârstă
+drawn:non-potable-water	Apă nepotabilă	apă interdicție interzis nepotabilă uscat
+drawn:children-crossing	Trecere copii	copii copii traversează pietonal pietoni trafic traversa traversare trecere
+drawn:radioactive	Radioactiv	pericol radiații radioactivitate simbol
+drawn:biohazard	Risc biologic	biologic pericol risc simbol
+drawn:stop-sign	Semnul stop	indicator octogon oprire semn stop
+drawn:construction	Șantier	barieră construcție indicator
+drawn:up-arrow	Săgeată orientată în sus	cardinal direcție indicator nord săgeată săgeată în sus sus
+drawn:up-right-arrow	Săgeată orientată în dreapta-sus	direcție dreapta indicator intercardinal nord-est săgeată sus
+drawn:right-arrow	Săgeată orientată în dreapta	cardinal direcție dreapta est indicator punct cardinal săgeată
+drawn:down-right-arrow	Săgeată orientată în dreapta-jos	direcție dreapta indicator intercardinal jos săgeată sud-est
+drawn:down-arrow	Săgeată orientată în jos	cardinal direcție indicator jos săgeată săgeată în jos sud
+drawn:down-left-arrow	Săgeată orientată în stânga jos	direcție indicator intercardinal jos săgeată stânga sud-vest
+drawn:left-arrow	Săgeată orientată în stânga	cardinal direcție indicator săgeată stânga vest
+drawn:up-left-arrow	Săgeată orientată în stânga-sus	direcție indicator intercardinal nord-vest săgeată stânga sus
+drawn:up-down-arrow	Săgeată sus-jos	indicator săgeată sus
+drawn:left-right-arrow	Săgeată dreapta-stânga	indicator săgeată săgeată stânga-dreapta
+drawn:right-arrow-curving-left	Săgeată dreapta curbată spre stânga	curbă indicator săgeată săgeată întoarcere spre stânga stânga
+drawn:left-arrow-curving-right	Săgeată stânga curbată spre dreapta	curbă dreapta indicator săgeată săgeată întoarcere spre dreapta
+drawn:right-arrow-curving-up	Săgeată dreapta curbată în sus	curbă indicator săgeată săgeată îndreptată în sus sus
+drawn:right-arrow-curving-down	Săgeată dreapta curbată în jos	curbă indicator jos săgeată săgeată întoarcere în jos
+drawn:clockwise-vertical-arrows	Săgeți verticale în sens orar	refresh reîncărcare săgeți săgeți verticale orientate în sensul acelor de ceasornic sensul acelor de ceasornic sincronizare
+drawn:counterclockwise-arrows-button	Buton cu săgeți în sens antiorar	antiorar buton cu săgeți în sens invers acelor de ceasornic dejavu din nou iar încă o dată invers invers acelor de ceasornic repeta săgeată sens sens invers acelor de ceasornic
+drawn:recycling-symbol	Simbolul pentru reciclare	reciclare simbol reciclare
+drawn:currency-exchange	Schimb valutar	bancă bani schimb valută
+drawn:play-button	Buton de redare	buton play dreapta redare săgeată triunghi
+drawn:pause-button	Buton de suspendare	bare buton de întrerupere buton de pauză două întrerupere pauză vertical
+drawn:stop-button	Buton de oprire	buton oprire pătrat stop
+drawn:record-button	Buton de înregistrare	buton cerc înregistrare
+drawn:eject-button	Buton de ejectare	buton ejectare
+drawn:play-or-pause-button	Buton de redare sau suspendare	bare buton play sau pauză buton redare sau întrerupere dreapta pauză play săgeată triunghi
+drawn:fast-forward-button	Buton de derulare rapidă înainte	buton repede înainte dublu înainte repede înainte săgeată triunghi
+drawn:next-track-button	Buton pentru melodia următoare	buton buton melodia următoare înainte melodia următoare săgeată scena următoare triunghi următorul
+drawn:reverse-button	Buton de inversare	buton înapoi buton inversare derulare înapoi inversare săgeată stânga triunghi
+drawn:fast-reverse-button	Buton de derulare rapidă înapoi	derulare înapoi dublu înapoi săgeată triunghi
+drawn:last-track-button	Buton pentru melodia anterioară	cântecul anterior derulare înapoi melodia anterioară săgeată scena anterioară triunghi ultima
+drawn:upwards-button	Buton pentru sus	buton mai sus săgeată sus triunghi
+drawn:fast-up-button	Buton pentru repede sus	buton repede mai sus dublu repede săgeată sus triunghi
+drawn:downwards-button	Buton pentru jos	buton mai jos jos săgeată triunghi
+drawn:fast-down-button	Buton pentru repede jos	buton repede mai jos dublu jos repede săgeată triunghi
+drawn:shuffle-tracks-button	Buton de redare aleatorie	amestecare încrucișare săgeți
+drawn:repeat-button	Buton de repetare	buton repetare pe repeat repetare săgeți sens orar sensul acelor de ceasornic
+drawn:repeat-single-button	Buton de repetare unică	buton repetare unică o dată pe repeat repetare sens orar sensul acelor de ceasornic unic
+drawn:cinema	Cinema	cameră cameră video cinematograf film filmare peliculă
+drawn:dim-button	Buton de scădere a luminozității	diminuare lumină întunecare luminozitate reducere scădere
+drawn:bright-button	Buton de creștere a luminozității	buton de luminozitate buton luminozitate creștere lumină luminos luminozitate
+drawn:antenna-bars	Bare de semnal	antenă bară bare bare de rețea celular comunicare mobil rețea semnal telefon
+drawn:wireless	Wireless	bandă largă computer conectivitate fără fir internet punct de acces rețea router smartphone Wi-Fi wlan
+drawn:vibration-mode	Modul vibrare	celular mobil telefon vibrare vibrație
+drawn:mobile-phone-off	Închidere telefoane mobile	celular dezactivare închis mobil oprit telefon
+drawn:speaker-low-volume	Volum scăzut al difuzorului	boxă dat încet difuzor sunet sunet slab volum volum mic
+drawn:speaker-medium-volume	Volum mediu al difuzorului	difuzor activat difuzor pornit sunet sunet mediu volum mediu
+drawn:speaker-high-volume	Volum ridicat al difuzorului	dat tare difuzor difuzor cu sunet puternic gălăgie muzică sunet sunet puternic volum mare volum ridicat
+drawn:muted-speaker	Difuzor fără sunet	difuzor difuzor dezactivat fără sunet liniște mut oprit silențios sonor tăiat
+drawn:bell-with-slash	Clopoțel tăiat	clopot clopot tăiat clopoțel dezactivat interzis liniște mut mute nu oprit silențios sonerie sonerie dezactivată sunet
+drawn:loudspeaker	Portavoce	comunicare difuzare difuzor mesaj public sunet
+drawn:megaphone	Megafon	difuzare difuzor galerie sunet
+drawn:mens-room	Toaletă bărbați	baie bărbați closet toaletă wc
+drawn:womens-room	Toaletă femei	baie closet femei toaletă wc
+drawn:restroom	Toaletă mixtă	baie closet toaletă wc
+drawn:baby-symbol	Simbol bebeluș	bebeluș loc pentru schimbatul bebelușilor scutece
+drawn:wheelchair-symbol	Simbol pentru scaun cu rotile	acces accesibil accesibilitate handicap roți scaun cu rotile simbol pentru cărucior cu rotile simbol scaun cu rotile
+drawn:potable-water	Apă potabilă	apă băut bea hidratare potabil potabilă
+drawn:litter-in-bin-sign	Simbol pentru folosiți coșul de gunoi	coș de gunoi deșeuri folosiți coșul de gunoi gunoi semn gunoi simbol pentru folosirea coșului de gunoi
+drawn:passport-control	Control pașapoarte	control graniță pașaport verificare pașapoarte
+drawn:customs	Vamă	bagaj graniță împachetare împachetat pachet punct vamal
+drawn:baggage-claim	Recuperare bagaje	ajuns aterizat avion bagaje călătorie checkin gata împachetat recuperare vacanță valiză valize voiaj
+drawn:left-luggage	Depozitare bagaje	bagaje dulap păstrare bagaje stocare bagaje valiză valize
+drawn:p-button	Buton P	buton P parcare
+drawn:atm-sign	Simbol pentru bancomat	atm automat automat bancar bancă bancomat bani cash indicator ATM
+drawn:water-closet	Wc	baie bărbați closet toaletă
+drawn:place-of-worship	Lăcaș de cult	altar cult lăcaș loc de rugăciune religie rugăciune
+drawn:female-sign	Semn feminin	femeie feminin
+drawn:male-sign	Semn masculin	bărbat masculin
+drawn:transgender-symbol	Transgender	simbol transgender
+drawn:medical-symbol	Simbol medical	Asclepios Esculap medicamente medicină personal
+drawn:atom-symbol	Simbol pentru atom	ateu atom simbol atom simbol de atom
+drawn:latin-cross	Cruce latină	creștin creștinism cristos cruce hristos religie
+drawn:orthodox-cross	Cruce ortodoxă	creștin Creștin creștinism cruce ortodoxie religie
+drawn:star-of-david	Steaua lui David	david David evreu iudaism religie stea steaua lui david
+drawn:menorah	Menorah	brațe Hanuca iudaism lumânare nouă religie sfeșnic
+drawn:star-and-crescent	Stea și semilună	islam islamism musulman musulmană ramadan religie semilună stea
+drawn:om	Simbol hindus om	hindusă religie
+drawn:wheel-of-dharma	Roata dharmei	budism budist dharma religie roată roata dharma
+drawn:yin-yang	Yin yang	dificil religie tao taoism total vieți yang yin yin și yang ying
+drawn:khanda	Khanda	religie sikh
+drawn:dotted-six-pointed-star	Stea cu șase colțuri și punct în centru	evreu iudaism noroc stea
+drawn:peace-symbol	Semnul păcii	pace pașnic simbol vindecare
+drawn:aries	Zodia Berbec	berbec horoscop zodia berbec zodiac zodie
+drawn:taurus	Zodia Taur	horoscop taur Taur zodia taur zodiac zodie
+drawn:gemini	Zodia Gemeni	gemeni horoscop zodia gemeni zodiac zodie
+drawn:cancer	Zodia Rac	horoscop rac zodia rac zodiac zodie
+drawn:leo	Zodia Leu	horoscop leu zodia leu zodiac zodie
+drawn:virgo	Zodia Fecioară	fecioară horoscop zodia fecioară zodiac zodie
+drawn:libra	Zodia Balanță	balanță horoscop justiție taler zodia balanță zodiac zodie
+drawn:scorpio	Zodia Scorpion	horoscop scorpion Scorpion zodia scorpion zodiac zodie
+drawn:sagittarius	Zodia Săgetător	arcaș horoscop săgetător zodia săgetător zodiac zodie
+drawn:capricorn	Zodia Capricorn	capră capricorn horoscop zodia capricorn zodiac zodie
+drawn:aquarius	Zodia Vărsător	apă horoscop vărsător zodia vărsător zodiac zodie
+drawn:pisces	Zodia Pești	horoscop pești zodia pești zodiac zodie
+drawn:ophiuchus	Zodia Ofiucus	ofiucus Ofiucus șarpe zodia ophicus zodiac zodie
+drawn:heart-suit	Cupă	cărți dragoste inimă inimă roșie inimă roșie la cărți iubire joc roșu
+drawn:spade-suit	Pică	cărți inimă inimă neagră inimă neagră la cărți joc negru
+drawn:club-suit	Treflă	cărți joc treflă la cărți
+drawn:diamond-suit	Caro	carou cărți joc romb romb la cărți
+drawn:broken-heart	Inimă zdrobită	distrus durere fărâmată frânt inimă inimă frântă inimă rănită sentiment singur singurătate trist tristețe zdrobit
+drawn:growing-heart	Inimă care crește	dragoste emoție entuziasm inimă iubire neliniște sărut
+drawn:beating-heart	Inimă palpitând	bătaie cardio dragoste emoție inimă inimă bătând inimă care bate iubire palpitații puls sentiment sport te iubesc viață
+drawn:revolving-hearts	Inimi învârtindu-se în cerc	cerc dragoste emoție inimă învârtire iubire
+drawn:two-hearts	Două inimioare	afecțiune amor aniversare cuplu dragoste inimă inimi inimioare întâlnire iubire pupici romantic sentiment te iubesc xoxo
+drawn:sparkling-heart	Inimă strălucitoare	dimineață dragoste entuziasm fericire inimă inimioară iubire noapte bună pupici sărut sentiment strălucire xoxo
+drawn:heart-with-arrow	Inimă săgetată	cupidon dragoste inimă întâlnire iubire săgeată suferință
+drawn:heart-with-ribbon	Inimă cu fundiță	aniversare cadou dragoste îndrăgostit inimă iubire panglică
+drawn:heart-decoration	Decorațiune inimă	decor dragoste inimă inimă albă iubire
+drawn:heart-exclamation	Semnul exclamării cu inimioară	dragoste inimă iubire punctuație roșu semnul exclamării
+drawn:heart-on-fire	Inimă în flăcări	arde dorință inimă inimă sacră iubire pasiune
+drawn:mending-heart	Inimă în convalescență	ameliorare bine însănătoșire mai sănătos recuperare
+drawn:love-letter	Scrisoare de dragoste	dragoste inimă inimioară iubire plic romantic scrisoare
+drawn:kiss-mark	Urme de buze	buze emoție inimă întâlnire romantic roșu sărut sentiment sexy urmă de sărut
+drawn:heavy-dollar-sign	Semnul dolar îngroșat	bani cash dolar miliard milion numerar plată valută
+drawn:hundred-points	O sută de puncte	100 adevărat clar complet corect de acord exact maxim notă notă maximă scor scor perfect soto suntă-n sută sută la sută
+drawn:anger-symbol	Simbol mânie	bandă desenată benzi desenate comic desen desene furie furios semn al furiei simbol furie supărare supărat
+drawn:collision	Coliziune	a exploda bandă desenată benzi desenate bombă bum ciocnire comic desen desene explozie impact izbitură lovitură
+drawn:dizzy	Amețit	amețeală bandă desenată benzi desenate comic desene stea căzătoare stele steluțe strălucire strălucitor
+drawn:zzz	Sfor	adormit bandă desenată benzi desenate comic desen desene doarme dormit noapte bună oboseală obosit sfoorrrrr sforăit somn somn ușor somnic somnoros zzzz
+drawn:sweat-droplets	Picături de transpirație	amuzant apă bandă desenată benzi desenate comic desene efort picătură picături sală sport stropi stropit sudoare transpirație
+drawn:dashing-away	Ștergând-o rapid	alergare am șters-o bandă desenată dispar dispărut dus fug fugă fum grabă nor nor de praf pârț praf rapid vânt viteză
+drawn:hole	Gaură	groapă hău
+drawn:speech-balloon	Balon de dialog	balon bandă desenată comic desen dialog discuție mesaj scriere sms text vorbire
+drawn:left-speech-bubble	Balon de dialog la stânga	balon desen dialog stânga vorbire
+drawn:right-anger-bubble	Balon de dialog furios la dreapta	balon desen furie furios nervi nervos supărare supărat
+drawn:thought-balloon	Balon de gândire	balon balon de gânduri bandă desenată decizii gând gândire gânduri idee idei inventa invenție nor reverie vis visare visuri
+drawn:eye-in-speech-bubble	Ochi în balon de dialog	balon de dialog martor ochi
+drawn:musical-note	Notă muzicală	muzică notă sunet
+drawn:musical-notes	Note muzicale	muzică notă note sunet
+drawn:high-voltage	Înaltă tensiune	curent electric electricitate fulger natură pericol tunet voltaj voltaj mare
+drawn:sparkles	Steluțe	* luminițe magic magie scântei sclipici stea steluță strălucire
+drawn:sparkle	Strălucire	* lumină sclipire
+drawn:eight-spoked-asterisk	Asterisc cu opt colțuri	asterisc
+drawn:eight-pointed-star	Stea cu opt colțuri	stea stea albă cu opt colțuri
+drawn:trident-emblem	Emblemă trident	ancoră corabie furcă instrument maritim poseidon trident
+drawn:fleur-de-lis	Floare de crin stilizată	cavaleri crin fleur de lis floare de crin
+drawn:name-badge	Ecuson cu nume	ecuson legitimație nume
+drawn:part-alternation-mark	Alternare cântăreț	cântăreț marcaj schimbare semn
+drawn:curly-loop	Buclă ondulată	buclă cârlionț onduleu
+drawn:double-curly-loop	Buclă ondulată dublă	buclă buclă dublă dublu onduleu
+drawn:wavy-dash	Liniuță ondulată	în valuri liniuță ondulat vălurit
+drawn:diamond-with-a-dot	Romb cu punct în centru	bandă desenată benzi desenate comic desene diamant figură geometrică geometric interior punct romb
+drawn:triangular-flag	Steag triunghiular	fanion golf steag steguleț triunghi
+drawn:black-flag	Steag negru	fluturând steag
+drawn:white-flag	Steag alb	alb fluturând pace steag
+drawn:chequered-flag	Steag cu pătrățele	câștigător cursă curse final finish pătrățele steag steag în carouri
+drawn:crossed-flags	Steaguri încrucișate	încrucișare încrucișat japonez japonia Japonia sărbătorire steag
+drawn:pirate-flag	Steagul piraților	comoară pirați pradă steag cu cap de mort
+drawn:trophy	Trofeu	campion campionii cupă premiu sport victorie
+drawn:military-medal	Medalie militară	decorație medalie militară onoare premiu sărbătoare
+drawn:sports-medal	Medalie sportivă	aur câștigător învingător medalie performanță premiu sport
+drawn:1st-place-medal	Medalie locul I	aur locul întâi medalie primul primul loc
+drawn:2nd-place-medal	Medalie locul II	al doilea argint locul doi medalie
+drawn:3rd-place-medal	Medalie locul III	al treilea bronz locul trei medalie
+drawn:thumbs-up	Semn de aprobare	+1 am înțeles apreciere aprobare bine bun da de acord deget fain like mână mișto ok pozitiv super
+drawn:thumbs-down	Semn de dezaprobare	-1 așa nu deget degetul mare dezaprobare jos mână negativ nu nu e bine prost rău
+drawn:victory-hand	Semnul victoriei	degete învingător mână pace v victorie
+drawn:ok-hand	Semnul ok	am înțeles bine bun ca lumea ciupi ciupitură de acord fain gest mână mișto ok super
+drawn:raised-hand	Mână ridicată	bate palma cinci deget mână oprește-te oprire palmă stai stop sus
+drawn:backhand-index-pointing-left	Dos de mână cu arătătorul spre stânga	arătător deget deget indicând spre stânga dosul palmei indica mână stânga
+drawn:backhand-index-pointing-up	Dos de mână cu arătătorul în sus	arătător deget dos de mână cu degetul arătător îndreptat în sus dosul palmei indica mână sus
+drawn:backhand-index-pointing-down	Dos de mână cu arătătorul în jos	arătător deget dos de mână cu degetul arătător îndreptat în jos dosul palmei indica jos mână
+drawn:index-pointing-at-the-viewer	Deget arătător îndreptat spre privitor	arăta indica tu
+drawn:skull	Craniu	am murit basm cap corp față moarte monstru mor mort poveste
+drawn:skull-and-crossbones	Craniu cu oase încrucișate	craniu față moarte monstru mort oase oase încrucișate os
+drawn:ghost	Fantomă	bântui basm bau creatură entuziasm entuziast fantezie față fericire fericit glumeț halloween înspăimântător monstru poveste spaimă stafie
+drawn:alien	Extraterestru	basm cap creatură fantezie farfurie zburătoare față marțian monstru ozn poveste skrillex spațiu
+drawn:robot	Robot	cap cap de robot față față de robot monstru
+drawn:slightly-smiling-face	Față ușor zâmbitoare	față fericire fericit zâmbet zâmbet discret zâmbitor
+drawn:grinning-face	Față încântată	bucurie bucuros dinți drăguț față față zâmbitoare fericire fericit încântare râs râset vesel veselie zâmbet larg
+drawn:winking-face	Față care face cu ochiul	față flirt glumeț mișto miștocar player semn cu ochiul sexy șmecher tachinare
+drawn:neutral-face	Față neutră	aiurea direct expresie goală fără expresie față gelos invidie invidios mă rog mască mda nasol neimpresionat neplăcut neutru rău să zicem serios stânjenitor
+drawn:slightly-frowning-face	Față ușor tristă	față față ușor încruntată încruntare încruntat nehotărâre supărare supărat trist tristețe
+drawn:crying-face	Față plângând	dor față față care plânge față cu lacrimi groaznic lacrimă lacrimi nefericit plânge plâns plânset tristețe
+drawn:face-with-tears-of-joy	Față cu lacrimi de bucurie	amuzant bucurie față fericire haha hazliu hehe hilar lacrimi leșin lmao lmfao lololol mortal plâns râde râs cu lacrimi râset roflmao veselie
+drawn:smiling-face-with-heart-eyes	Față zâmbitoare cu inimioare la ochi	drăgăstos dragoste față îndrăgostit inimă inimioare iubi iubire ochi pupici romantic sărut sentiment xoxo zâmbet
+drawn:smiling-face-with-sunglasses	Față zâmbitoare cu ochelari de soare	boss bro chill cool față însorit mișto mortal ochelari ochelari de soare relaxare relaxat senin soare stil stilat strălucitor super tare zâmbet
+drawn:thinking-face	Față gânditoare	cugetare față gând gândire gânduri hmm mirare mirat reflecție
+drawn:astonished-face	Față uimită	față fugi de aici mirare mirat nu se poate omfg omg șoc șocat surprins uimire uimit uluire wtf
+drawn:sleeping-face	Față adormită	căscat culcare față mă rog mda noapte bună oboseală obosit ora de culcare pat plictiseală să zicem sforăit somn somn ușor somnic somnoros zzzz
+drawn:angry-face	Față furioasă	enervare față față nervoasă față supărată frustrare frustrat furie înfuriat nefericire nefericit nervi nervos sentiment supărare supărat vină vinovăție
+drawn:school	Școală	clădire educație învățământ
+drawn:open-book	Carte deschisă	bibliotecă carte citit cunoaștere cunoștiințe deschis educație facultate învățământ roman școală
+drawn:closed-book	Carte închisă	carte educație închis învățământ
+drawn:books	Cărți	bibliotecă carte cunoștiințe educație facultate învățat învățătură romane școală studii studiu
+drawn:notebook	Carnet	caiet
+drawn:notebook-with-decorative-cover	Caiet cu copertă decorativă	caiet carnet carte copertă decorațiune educație învățământ notițe școală scriere scris
+drawn:ledger	Registru	caiet de notițe carnet date
+drawn:bookmark	Semn de carte	carte marcator pagină semn
+drawn:bookmark-tabs	Marcatoare de pagini	hârtie marcaj marcator semn semn de carte
+drawn:scroll	Pergament	hârtie rulou scriere sul
+drawn:page-facing-up	Pagină cu fața în sus	coală document pagină
+drawn:page-with-curl	Pagină rulată	coală document pagină pagină îndoită pagină răsucită rulare
+drawn:spiral-notepad	Blocnotes cu spirală	caiet cu spirală carnet notițe spirală
+drawn:memo	Notă	comunicare creion informații media memo notiță scriere
+drawn:pencil	Creion	
+drawn:crayon	Creion colorat	creion creion cerat
+drawn:pen	Pix	cariocă mină pastă stilou
+drawn:fountain-pen	Stilou	cerneală peniță rezervor
+drawn:black-nib	Peniță neagră	peniță stilou
+drawn:paintbrush	Pensulă	pictat pictură
+drawn:writing-hand	Mână scriind	mână mână care scrie scriere scris
+drawn:straight-ruler	Riglă	linie margine dreaptă măsurare matematică
+drawn:triangular-ruler	Echer	linie măsurare matematică riglă triunghi unghi unghi drept
+drawn:paperclip	Agrafă de hârtie	agrafă agrafă de birou
+drawn:linked-paperclips	Agrafe de hârtie înlănțuite	agrafă agrafe agrafe de birou unite agrafe unite înlănțuire unire
+drawn:pushpin	Piuneză	ac colaj fixare pioneză
+drawn:round-pushpin	Ac cu gămălie	ac cu gămălie rotundă bold hartă indicator locație pin piuneză
+drawn:clipboard	Planșetă	listă cu lucruri de făcut listă cu notițe notițe
+drawn:abacus	Abac	calcul calculator calcule numărătoare socotitoare
+drawn:input-numbers	Introducere numere	123 1234 cifre introducere numere
+drawn:input-latin-letters	Introducere litere latine	abc alfabet introducere latin latină latine litere text
+drawn:input-latin-uppercase	Introducere majuscule latine	ABCD caracter introducere latin latine litere litere mari majuscule
+drawn:input-latin-lowercase	Introducere minuscule latine	abcd caracter introducere introducere caracter latin mic latin latină latine litere litere mici minuscule text
+drawn:input-symbols	Introducere simboluri	〒♪&% introducere simboluri
+drawn:globe-showing-americas	Americile pe glob	Americi glob glob pământesc lume pământ Pământ planetă Terra
+drawn:globe-showing-europe-africa	Europa și Africa pe glob	africa Africa europa Europa glob glob pământesc globul pământesc lume pământ Pământ planetă Terra
+drawn:globe-showing-asia-australia	Asia și Australia pe glob	asia Asia australia Australia glob glob pământesc globul pământesc lume pământ planetă Terra
+drawn:world-map	Harta lumii	hartă lume
+drawn:compass	Busolă	compas direcție magnetic navigație orientare pol
+drawn:microscope	Microscop	cercetare experiment instrument laborator medical știință
+drawn:telescope	Telescop	cercetare contact extratereștri extraterestru instrument spațiu stele știință
+drawn:test-tube	Eprubetă	chimie chimist experiment farmacist laborator știință
+drawn:alembic	Alambic	chimie instrument
+drawn:dna	ADN	biolog biologă biologie evoluție evoluționism genă gene genetică viață
+drawn:artist-palette	Paletă de pictor	artă artist artistic colorat creativ culori desen divertisment muzeu paletă pictor pictură
+drawn:musical-score	Partitură	cheia sol cheie sol muzică notă muzicală portativ
+drawn:performing-arts	Arte interpretative	actor actriță artă divertisment mască măști shakespeare spectacol teatru
+drawn:classical-building	Clădire clasică	antic arhitectură clădire clasic stil
+drawn:brain	Creier	deștept inteligent inteligență
+drawn:puzzle-piece	Piesă de puzzle	componentă indiciu joc de puzzle logică mozaic piesă potrivire puzzle
+drawn:game-die	Zar	divertisment joc noroc
+drawn:student	Student sau studentă	absolvent absolventă student studentă
+drawn:teacher	Profesor sau profesoară	instructor învățător profesoară profesor
+drawn:bus	Autobuz	școală transport vehicul
+drawn:calendar	Calendar	dată
+drawn:framed-picture	Tablou înrămat	artă înrămat muzeu pictură ramă tablou tablou cu ramă
+drawn:artist	Artist sau artistă	artist artistă paletă
+drawn:musical-keyboard	Claviatură muzicală	clape claviatură instrument instrument muzical muzică pian
+drawn:guitar	Chitară	instrument instrument muzical muzică strat
+drawn:violin	Vioară	instrument instrument muzical muzică
+drawn:banjo	Banjo	coarde corzi instrument muzică strune
+drawn:saxophone	Saxofon	instrument jazz muzică
+drawn:trumpet	Trompetă	instrument muzică
+drawn:postal-horn	Corn poștal	corn goarnă poștă trâmbiță trompetă
+drawn:accordion	Acordeon	armonică burduf concertină instrument muzică
+drawn:flute	Flaut	fluier instrument de suflat din lemn muzică tub
+drawn:drum	Tobă	bețe de tobă muzică
+drawn:long-drum	Tobă înaltă	bătaie conga instrument muzică ritm tobă
+drawn:maracas	Maracas	instrument muzică percuție scuturat zornăit
+drawn:microphone	Microfon	cântec karaoke muzică sunet voce
+drawn:studio-microphone	Microfon de studio	microfon muzică studio
+drawn:headphone	Cască audio	cască cască extraauriculară cască intraauriculară căști sunet
+drawn:singer	Cântăreț sau cântăreață	actor actriță cântăreață cântăreț comediant comediantă rock solist solistă vedetă
+drawn:level-slider	Glisor de nivel	ajustare ajustare volum glisor muzică nivel
+drawn:control-knobs	Butoane de control	butoane butoane de volum muzică reglaj reglare
+drawn:clapper-board	Clachetă	acțiune film filmare motor
+drawn:film-frames	Peliculă de film	cadre cinema cinematograf clișeu film negative de film peliculă rolă de film
+drawn:ticket	Bilet	cotor intrare tichet
+drawn:admission-tickets	Bilete de intrare	acces bilet intrare tichet
+drawn:woman-dancing	Dansatoare	dans dansator elegant femeie festiv flamenco hai la dans pasiune persoană ritm salsa tango
+drawn:circus-tent	Cort de circ	circ cort
+drawn:carousel-horse	Căluț de carusel	cal căluț carousel carusel distracție divertisment
+drawn:statue-of-liberty	Statuia Libertății	libertate new york ny nyc statuia libertății statuie
+drawn:satellite-antenna	Antenă satelit	antenă comunicare contact extratereștri satelit știință
+drawn:satellite	Satelit	cosmos spațiu
+drawn:rocket	Rachetă	călătorie cosmos lansare rachete spațiu
+drawn:flying-saucer	Farfurie zburătoare	extratereștrii extraterestru OZN
+drawn:astronaut	Astronaut sau astronaută	astronaut astronaută rachetă
+drawn:ringed-planet	Planetă cu inele	saturn saturnian spațiu
+drawn:milky-way	Calea Lactee	calea lactee constelație spațiu stele
+drawn:globe-with-meridians	Glob cu meridiane	glob glob cu meridianele glob pământesc internet lume meridiane pământ Pământ web
+drawn:petri-dish	Vas Petri	bacterie bacterii biolog biologă biologie cultură laborator pipetă
+drawn:thermometer	Termometru	mercur meteo temperatură vreme
+drawn:stethoscope	Stetoscop	doctor inimă medicină
+drawn:syringe	Seringă	ac antigripal boală bolnav doctor injecție medicament siringă tratament vaccin vaccinare
+drawn:pill	Pastilă	boală bolnav doctor doctorie doctorii farmacie medic medicament medicamente pastile pilulă tratament vitamine
+drawn:drop-of-blood	Picătură de sânge	ciclu donare de sânge medicină menstruație rană sânge sângerare
+drawn:adhesive-bandage	Leucoplast	bandaj bandaj adeziv plasture
+drawn:crutch	Cârjă	accidentare baston dizabilitate sprijin susținerea mersului
+drawn:x-ray	Radiografie	doctor medical oase raze x schelet
+drawn:anatomical-heart	Inimă	anatomic cardiologie cord organ puls
+drawn:lungs	Plămâni	expirare inhalare inspirare organ respirare respirație
+drawn:tooth	Dinte	alb dentist dinți măsele stomatolog
+drawn:bone	Os	câine iadeș mâncare oase schelet
+drawn:eye	Un ochi	1 ochi corp ochi vedere
+drawn:ear	Ureche	asculta auz cap corp sunet trage cu urechea urechi
+drawn:nose	Nas	bagă nasul băgăcios corp curios miroase miros nări
+drawn:scientist	Om de știință	biolog chimist fizician inginer
+drawn:health-worker	Persoană lucrătoare în domeniul sănătății	asistentă doctor medic soră medicală terapeut
+drawn:gear	Rotiță zimțată	instrument roată roată dințată roată zimțată rotiță rotiță dințată setări zimți
+drawn:balance-scale	Balanță	cântar cântărit dreptate egalitate greutate instrument justiție zodiac zodie
+drawn:bust-in-silhouette	Siluetă bust	bust mister misterios siluetă umbră
+drawn:busts-in-silhouette	Siluete busturi	amici bust oameni prieten siluetă toată lumea
+drawn:speaking-head	Cap vorbitor	cap față profil siluetă vorbește vorbi vorbire vorbitor
+drawn:baby	Bebeluș	bebe bebeluși copii copil copilaș însărcinată mic nou-născut prunc sugar tânăr
+drawn:child	Copil	neutru tânăr
+drawn:boy	Băiat	băiețandru copil flăcăiandru mic persoană puștan puști tânăr
+drawn:girl	Fată	breton codițe copil Fecioară fetișcană fiică persoană puștoaică tânără tinerețe zodiac
+drawn:person	Adult	neutru persoană
+drawn:man	Bărbat	adult amic băiat bro prieten
+drawn:woman	Femeie	adultă blondă blondină coafură doamnă tunosare tunsoare
+drawn:person-beard	Bărbat cu barbă	barbă bărbat bărbos păros persoană persoană cu barbă
+drawn:older-person	Persoană în vârstă	adult bătrân în vârstă neutru pensionar vârstnic
+drawn:old-man	Bătrân	adult bărbat bunic chel chelie în vârstă inteligență pensionar
+drawn:old-woman	Bătrână	adultă blond blondină bunică bunicuță coc doamnă femeie femeie în vârstă inteligență pensionară
+drawn:person-standing	Persoană în picioare	a sta drept a sta în picioare drepți în picioare ridicat
+drawn:person-walking	Persoană care merge	agale bărbat care merge deplasare drumeție la pas merge mers pe jos persoană pieton plimbare ritm
+drawn:person-running	Persoană care aleargă	alergare cursă fugă grabă grăbește-te maraton persoană rapid repede sport vin viteză
+drawn:person-in-manual-wheelchair	Persoană în scaun cu rotile manual	accesibilitate scaun cu rotile
+drawn:person-with-white-cane	Persoană cu baston pentru nevăzători	accesibilitate nevăzător orb
+drawn:people-hugging	Persoane îmbrățișate	adio îmbrățișare iubire la revedere mulțumesc persoană prietenie salut
+drawn:handshake	Strângere de mână	a da mâna acord hai noroc întâlnire înțelegere mâini mână noroc
+drawn:pregnant-woman	Femeie însărcinată	femeie gravidă însărcinată persoană
+drawn:person-feeding-baby	Persoană hrănind un bebeluș	alăptare bărbat bebeluș biberon bonă femeie hrănire îngrijire mama nou‑născut persoană tata
+drawn:person-raising-hand	Persoană care ridică mâna	eu femeie cu mâna sus gest întrebare mâini mână pe mine persoană cu mâna sus ridicat știu sunt aici sus veselie
+drawn:person-shrugging	Persoană care ridică din umeri	idk ignoranță indiferență îndoială nu știu persoană poate ridicare din umeri
+drawn:person-in-lotus-position	Persoană în poziția lotus	meditație personă în poziția lotus yoga zen
+drawn:footprints	Urme de pași	desculț haine pe drum picioarele goale talpă urmă
+drawn:judge	Judecător sau judecătoare	balanță judecătoare judecător
+drawn:farmer	Fermier sau fermieră	crescător de vite fermier fermieră grădinar
+drawn:cook	Bucătar sau bucătăreasă	bucătar bucătăreasă chef
+drawn:mechanic	Mecanic	electrician instalator meseriaș
+drawn:factory-worker	Muncitor sau muncitoare în fabrică	colectiv fabrică industrial muncitoare muncitor
+drawn:office-worker	Funcționar sau funcționară	arhitect director funcționar funcționară guler alb manager
+drawn:technologist	Specialist sau specialistă IT	dezvoltator inventatoare inventator programatoare programator software specialist IT specialistă IT tehnic tehnolog tehnologă
+drawn:pilot	Pilot	avion
+drawn:firefighter	Pompier	mașină de pompieri
+drawn:police-officer	Polițist sau polițistă	citație justiție ofițer persoană poliție polițist polițist sub acoperire polițistă tras pe dreapta
+drawn:detective	Detectiv	agent secret bărbat investigație lupă pălărie spion
+drawn:guard	Gardian	căciulă gardă gardă regală londra om palatul buckingham pază paznic protecție soldat
+drawn:construction-worker	Constructor	cască cască de protecție construcții muncă muncitor persoană reparații șantier
+drawn:ninja	Ninja	asasin ascuns invizibil luptător persoană războinic secret
+drawn:person-with-crown	Persoană cu coroană	monarh monarhie nobil regal regalitate
+drawn:person-superhero	Supererou	bine bun eroină erou supereroină superputere superputeri
+drawn:person-mage	Mag	magician vraci vrăjitor
+drawn:santa-claus	Moș Crăciun	basm crăciun Crăciun moș moș gerilă moșul poveste sărbătoare
+drawn:waving-hand	Mână fluturată	adio alo am plecat bună ciao despărțire face cu mâna la revedere mână pa pa pe mai încolo salut sărumâna semn servus
+drawn:clapping-hands	Mâini care aplaudă	aplauda aplauze aprobare bine așa bravo felicitări fericire foarte bine încântare încântat mâini rugă rugăciune super tare
+drawn:raising-hands	Mâini ridicate	bravo celebrare elogiere exclamare felicitări laudă mâini persoană cu mâinile sus ridicat sărbătoare sărbătorit ura
+drawn:heart-hands	Mâini care formează o inimă	dragoste iubire
+drawn:open-hands	Palme deschise	cu mâinile curate deschis deschise îmbrățișare jazz mâini mână nevinovăție palme
+drawn:folded-hands	Mâini unite	apreciez bate cupa bate palma binecuvântat cere cupa hai mâini merci mersi mulțumesc mulțumiri plecăciune ruga rugăciune te rog
+drawn:flexed-biceps	Biceps flexat	a flexa bandă desenată biceps braț corp culturism culturist fitness flexat forță forțos greutate haltere încorda încordat mușchi musculos pătrățele sală
+drawn:foot	Laba piciorului	călcat gleznă labă picior strivire șut
+drawn:eyes	Doi ochi	căsca ochii corp doamne ferește doi față mă uit ochi ochi căscați omg poftim privire trage cu ochiul uita văd vedea
+drawn:mouth	Gură	buze corp dinți frumusețe pupic ruj sărut
+drawn:house	Casă	acasă casă dulce casă casă la țară casă pe pământ clădire locuință suburbie
+drawn:house-with-garden	Casă cu grădină	acasă casă casă cu curte casă dulce casă casă la țară clădire grădină locuință suburbie verdeață
+drawn:houses	Case	cartier de case casă construcție
+drawn:derelict-house	Casă părăsită	abandon abandonată casă părăsit
+drawn:hut	Colibă	adăpost casă căsuță cocioabă iurtă loc
+drawn:office-building	Clădire de birouri	birouri bloc bloc de birouri clădire corporatiști job muncă office slujbă
+drawn:department-store	Magazin universal	clădire etaj magazin magazin general mare raioane universal
+drawn:convenience-store	Magazin non-stop	24 24 de ore clădire magazin mic magazin de cartier mixt non-stop nonstop program nonstop supermarket
+drawn:factory	Fabrică	clădire producție uzină
+drawn:hospital	Spital	clădire doctor medic medicină sănătate
+drawn:bank	Bancă	clădire
+drawn:hotel	Hotel	cazare clădire
+drawn:post-office	Oficiu poștal	clădire europa Europa european poștă
+drawn:stadium	Stadion	arenă public sport
+drawn:building-construction	Clădire în construcție	clădire construcție macara șantier
+drawn:church	Biserică	binecuvântare capelă clădire creștin creștinism Creștinism cruce religie rugăciune
+drawn:mosque	Moschee	cult islam masjid musulman religie
+drawn:synagogue	Sinagogă	cult evreiesc evreu iudaism iudeic religie templu
+drawn:hindu-temple	Templu hindus	clădire hinduism hindus templu
+drawn:shinto-shrine	Altar shinto	altar cult religie sanctuar shinto templu
+drawn:kaaba	Lăcaș de cult islamic kaaba	cult hajj islam kaaba musulman religie umrah
+drawn:wedding	Nuntă	biserică capelă ceremonie nupțială inimă religie romantic
+drawn:castle	Castel	clădire europa Europa european
+drawn:japanese-castle	Castel japonez	castel clădire japonez japonia Japonia
+drawn:tokyo-tower	Turnul Tokio	tokio Tokio Tokyo turn
+drawn:fountain	Fântână arteziană	apă fântână
+drawn:tent	Cort	a merge cu cortul camping
+drawn:camping	Camping	a merge cu cortul cort la cort
+drawn:ferris-wheel	Roata mare	bâlci carnaval distracție parc de distracții parc tematic roată roata mare de carnaval
+drawn:roller-coaster	Montagne russe	adrenalină parc de distracție parc de distracții
+drawn:playground-slide	Tobogan pentru joacă	joacă parc de distracții parc tematic tobogan
+drawn:cityscape	Peisaj urban	clădiri oraș orizont orizont citadin zgârie-nori
+drawn:cityscape-at-dusk	Peisaj urban la apus	apus clădire clădiri înserare oraș panoramă urbană la apus seară soare zgârie-nori
+drawn:night-with-stars	Noapte înstelată	noapte oraș stele
+drawn:bridge-at-night	Pod luminat noaptea	lumină noapte pod
+drawn:foggy	Încețoșat	ceață meteo vreme
+drawn:sunrise	Răsărit	dimineață natură soare
+drawn:sunrise-over-mountains	Răsărit după munți	dimineață munte munți răsărit soare
+drawn:sunset	Apus	amurg clădire clădiri crepuscul înserare soare
+drawn:beach-with-umbrella	Umbrelă pe plajă	apă plajă umbrelă
+drawn:desert	Deșert	nisip
+drawn:desert-island	Insulă pustie	deșert insulă pustiu
+drawn:national-park	Parc național	parc rezervație rezervație naturală
+drawn:mount-fuji	Muntele Fuji	fuji Fuji munte muntele fuji natură
+drawn:hot-springs	Izvoare termale	aburi apă căldură fierbinte izvor izvor termal
+drawn:motorway	Autostradă	autovehicule drum șosea
+drawn:railway-track	Cale ferată	șină șine șine de tren tren
+drawn:station	Gară	cale ferată haltă stație tren
+drawn:map-of-japan	Harta Japoniei	hartă harta japoniei japonia Japonia
+drawn:soccer-ball	Minge de fotbal	fotbal minge sport
+drawn:basketball	Baschet	coș minge sport
+drawn:american-football	Fotbal american	american balon oval fotbal minge sport super bowl
+drawn:baseball	Baseball	minge sport
+drawn:softball	Softball	baseball mănușă minge oină sport subraț
+drawn:volleyball	Volei	joc mână meci minge sport
+drawn:rugby-football	Rugby	balon oval fotbal minge sport
+drawn:tennis	Tenis	minge rachetă sport
+drawn:badminton	Badminton	fluturaș rachetă sport
+drawn:ping-pong	Ping pong	joc minge paletă pingpong sport tenis de masă
+drawn:lacrosse	Lacrosse	băț crosă gol minge plasă poartă sport
+drawn:cricket-game	Crichet	bâtă joc meci minge sport
+drawn:field-hockey	Hochei de câmp	câmp crosă gazon hochei meci minge sport
+drawn:ice-hockey	Hochei pe gheață	crosă crosă și puc de hochei gheață hochei meci puc sport
+drawn:curling-stone	Piatră de curling	curling joc piatră sport
+drawn:bowling	Bowling	bilă joc minge popice sport strike
+drawn:pool-8-ball	Biliard	8 bilă gaură joc opt
+drawn:flying-disc	Disc zburător	disc frisbee
+drawn:boxing-glove	Mănușă de box	box mănușă mănuși pugilism sport
+drawn:goal-net	Plasa porții	gol plasă poartă sport
+drawn:flag-in-hole	Steag în gaură la golf	gaură golf joc sport steag
+drawn:bullseye	Fix la țintă	aruncare centru darts divertisment reușită țintă
+drawn:fishing-pole	Undiță	agrement pescuit pește sport
+drawn:diving-mask	Mască de scufundări	mască pentru scufundări scuba scufundare cu tub de respirat scufundări snorkeling
+drawn:ice-skate	Patină de gheață	gheață patină patinaj patinaj pe gheață patinoar
+drawn:roller-skate	Patină cu rotile	călătorii patină patinaj patinat rotile sport
+drawn:skateboard	Skateboard	board placă roți skate skater sport
+drawn:skis	Schiuri	nea omăt pârtie schi sport zăpadă
+drawn:sled	Sanie	nea omăt pârtie săniuș săniuță zăpadă
+drawn:kite	Zmeu	înălța plana pluti zbura
+drawn:person-biking	Persoană pe bicicletă	bicicletă biciclist biclă ciclism ciclist sport
+drawn:person-mountain-biking	Persoană pe bicicletă montană	bicicletă biciclist biclă ciclism ciclist montan munte persoană pe mountain bike sport
+drawn:person-swimming	Persoană care înoată	craul înot înotător natație sport stilul liber triatlon
+drawn:person-surfing	Persoană care practică surfing	ocean persoană care face surf placă plajă sport surfer surfing valuri
+drawn:person-rowing-boat	Persoană care vâslește în barcă	barcă barcă cu vâsle canoe croazieră lac persoană care vâslește pescuit rafting râu vâsle vâslit
+drawn:person-playing-water-polo	Persoană care joacă polo pe apă	apă om persoană polo polo pe apă sport sport acvatic sport nautic
+drawn:person-lifting-weights	Persoană care ridică greutăți	antrenament bărbat care ridică greutăți culturism culturist greutăți haltere halterofil persoană sală sport
+drawn:person-climbing	Persoană care se cațără	cățărare cățărător munte
+drawn:person-golfing	Persoană care joacă golf	băiat de mingi golf jucător de golf minge sport
+drawn:person-fencing	Persoană care practică scrima	sabie scrimă scrimer scrimeră spadă spadasin sport
+drawn:person-wrestling	Persoane care practică wrestling	luptă luptător luptători lupte meci om ring sport
+drawn:person-cartwheeling	Persoană care face roata	activă dat peste cap entuziastă face roata gimnastică om persoană sport
+drawn:person-bouncing-ball	Persoană care bate mingea	baschet dribling jucător de baschet minge om persoană cu minge sport
+drawn:person-playing-handball	Persoană care joacă handbal	aruncă mingea handbal minge om persoană prinde mingea sport
+drawn:person-juggling	Persoană care jonglează	abilitate echilibru jongla jongler jonglerie multitasking persoană
+drawn:horse-racing	Curse de cai	cai cal cal de cursă călăreț călărit concurs cursă echitație jocheu sport
+drawn:skier	Persoană care schiază	nea omăt schi schior zăpadă
+drawn:snowboarder	Persoană care practică snow-board	placă practicant de snow-board snow-boarder snowboard sport zăpadă
+drawn:man-dancing	Dansator	bărbat bărbat care dansează dans elegant femeie festiv flamenco hai la dans ritm salsa tango
+drawn:canoe	Canoe	barcă
+drawn:sailboat	Barcă cu pânze	barcă iaht navigație pânze stațiune yacht
+drawn:parachute	Parașută	deltaplanorism parasailing parașutism salt cu parașuta sport
+drawn:video-game	Joc video	controller divertisment joc playstation
+drawn:joystick	Joystick	joc manetă video
+drawn:slot-machine	Jocuri mecanice	cazinou joc joc de noroc manetă noroc păcănele slots
+drawn:chess-pawn	Pion de șah	consumabil de sacrificiu șah
+drawn:joker	Joker	carte cărți joc păcălici
+drawn:mahjong-red-dragon	Dragon roșu la mahjong	joc mahjong roșu
+drawn:flower-playing-cards	Cărți de joc cu flori	carte carte de joc japoneză pentru august cărți de joc floare japonia Japonia joc
+drawn:yo-yo	Yo-yo	fluctua jucărie yoyo
+drawn:water-pistol	Pistol cu apă	armă armă de foc pistol pistolet revolver
+drawn:mirror-ball	Glob cu oglinzi	dans disco glob disco petrecere sclipici strălucire
+drawn:piata	Piñata	bomboane cinco de mayo mexican petrecere sărbătoare sărbătorire
+drawn:party-popper	Tun cu confetti	aniversare bravo con confeti confetti entuziasm entuziasmat felicitări petrecere sărbătoare super zi de naștere
+drawn:confetti-ball	Minge cu confetti	aniversare confeti confetti petrecere sărbătoare
+drawn:fireworks	Artificii	bum cer divertisment sărbătoare
+drawn:sparkler	Foc bengal	artificii petrecere sărbătoare scântei
+drawn:firecracker	Petardă	artificii bum dinamită explozibil exploziv foc lumină pocnet pocnitoare scânteie
+drawn:christmas-tree	Brad de Crăciun	brad Crăciun pom de crăciun sărbătoare
+drawn:jack-o-lantern	Dovleac cu felinar	bostan dovleac față felinar halloween Halloween jack-o-lantern lanternă din dovleac lumânare sărbătoare
+drawn:pine-decoration	Decorațiune japoneză de pin	bambus decor decorațiune de pin japonez japoneză pin plantă sărbătoare
+drawn:tanabata-tree	Copac tanabata	copac japonez japonia Japonia sărbătoare steag
+drawn:carp-streamer	Crap decorativ în vânt	crap sărbătoare vânt
+drawn:japanese-dolls	Păpuși japoneze	festival japonez Japonia păpușă păpuși sărbătoare
+drawn:wind-chime	Clopoței de vânt	clopoțel vânt
+drawn:moon-viewing-ceremony	Ceremonia lunii	ceremonie lună sărbătoare
+drawn:red-envelope	Plic roșu	bani cadou dar noroc
+drawn:reminder-ribbon	Panglică „in memoriam”	comemorare panglică susținere
+drawn:automobile	Automobil	condus mașină șofat vehicul
+drawn:oncoming-automobile	Automobil care se apropie	a conduce automobile condus mașină mașini șofat sosire vehicul
+drawn:sport-utility-vehicle	Vehicul recreațional	călătorie călătorii jeep mașină SUV vacanță vehicul
+drawn:pickup-truck	Camionetă	automobil camion mașină mașină papuc transport
+drawn:taxi	Taxi	autovehicul mașină taxi galben taximetrie taximetrist
+drawn:oncoming-taxi	Taxi care se apropie	apropiere autovehicul condus mașină șofat taxi galben taximetrie taximetrist uber
+drawn:police-car	Mașină de poliție	autovehicul gardă miliție patrula patrulă poliție
+drawn:oncoming-police-car	Mașină de poliție care se apropie	autovehicul mașină poliție sosire
+drawn:ambulance	Ambulanță	urgență vehicul
+drawn:fire-engine	Mașină de pompieri	incendiu pompieri vehicul
+drawn:oncoming-bus	Autobuz care se apropie	autobuz autoturism autovehicul mașini sosire vehicul
+drawn:trolleybus	Troleibuz	autobuz tramvai transport transport în comun troleu vehicul
+drawn:minibus	Microbuz	autobuz condus furgonetă șofat transport vehicul
+drawn:delivery-truck	Camion de marfă	camion condus livrare marfă șofat vehicul
+drawn:articulated-lorry	Camion articulat	articulat camion condus șofat vehicul
+drawn:tractor	Tractor	agricultură vehicul
+drawn:racing-car	Mașină de curse	cursă curse întrecere mașină
+drawn:motorcycle	Motocicletă	curse motor transport
+drawn:motor-scooter	Scuter	motocicletă motor motoretă motoscuter scooter
+drawn:auto-rickshaw	Autoricșă	transport tuk tuk
+drawn:bicycle	Bicicletă	biclă ciclism ciclist spinning vehicul
+drawn:kick-scooter	Trotinetă	scooter scuter
+drawn:manual-wheelchair	Scaun cu rotile manual	accesibilitate scaun rulant scaun rulant manual transport
+drawn:motorized-wheelchair	Scaun cu rotile motorizat	accesibilitate scaun cu rotile electric scaun rulant electric scaun rulant motorizat transport
+drawn:locomotive	Locomotivă	aburi călătorie cale ferată motor transport tren tren cu aburi
+drawn:railway-car	Vagon feroviar	electric șină tramvai transport troleibuz troleu vagon vagon de tramvai
+drawn:high-speed-train	Tren de mare viteză	cale ferată tren viteză
+drawn:bullet-train	Tren de mare viteză cu vârf aerodinamic	aerodinamic cale ferată tren viteză
+drawn:train	Tren	cale ferată șine sosire sosit
+drawn:metro	Metrou	călătorie tren tunel
+drawn:light-rail	Tren ușor	cale ferată monorai șină șine sosire sosit
+drawn:tram	Tramvai	transport troleibuz troleu
+drawn:tram-car	Vagon de tramvai	autobuz tramvai troleibuz troleu vagon
+drawn:monorail	Monorai	monoșină tren vehicul
+drawn:mountain-railway	Cale ferată montană	călătorie cale ferată excursie munte șină montană vagon
+drawn:suspension-railway	Cale ferată suspendată	cabluri cale ferată șine
+drawn:mountain-cableway	Telecabină montană	cablu gondolă munte schi telegondolă transport
+drawn:aerial-tramway	Tramvai aerian	cablu gondolă telecabină telegondolă transport
+drawn:airplane	Avion	aeronavă călătorie voiaj zbor
+drawn:small-airplane	Aeronavă mică	avion avion de mici dimensiuni avion mic ușor
+drawn:airplane-departure	Plecare avion	aeronavă avion călătorie check in check-in decolare îmbarcare plecare plecări
+drawn:airplane-arrival	Sosire avion	aeronavă aterizare avion pistă sosire sosiri
+drawn:helicopter	Elicopter	călătorie elice vehicul zbor
+drawn:speedboat	Barcă de viteză	barcă barcă cu motor călătorie iaht lac lux miliardar milionar motor șalupă vară viteză
+drawn:motor-boat	Barcă cu motor	barcă iaht motonavă motor șalupă vapor viteză
+drawn:ferry	Feribot	ambarcațiune navă pasageri transport vapor
+drawn:passenger-ship	Vas de pasageri	croazieră navă pasageri vapor
+drawn:ship	Vapor	călătorie maritim navă naval navigație pasageri vas
+drawn:anchor	Ancoră	ancorare instrument navă vapor vas
+drawn:ring-buoy	Colac de salvare	plută pluti plutire salvare siguranță
+drawn:wheel	Roată	anvelopă cauciuc cerc învârti
+drawn:horizontal-traffic-light	Semafor orizontal	intersecție lumini semafor semnal stop trafic
+drawn:vertical-traffic-light	Semafor vertical	condus intersecție semafor semnal șofat stop trafic
+drawn:police-car-light	Girofar de poliție	alertă far girofar lumină mașină mașină de poliție poliție semnal luminos sirenă sirene urgență
+drawn:bus-stop	Stație de autobuz	autobuz oprire
+drawn:briefcase	Servietă	birou documente
+drawn:file-folder	Dosar de arhivare	dosar dosar cu fișiere fișier fișiere
+drawn:open-file-folder	Dosar de arhivare deschis	deschis director dosar dosar cu fișiere deschis fișier fișiere
+drawn:card-index-dividers	Separatoare de dosare	dosare index organizare separatoare
+drawn:card-file-box	Cutie de îndosariere	cutie dosar fișiere îndosariere organizare
+drawn:file-cabinet	Fișet	arhivă birou dulap îndosariere sertare
+drawn:wastebasket	Coș de gunoi	coș gunoi
+drawn:card-index	Repertoriu	cărți de vizită fișier rotativ index index de carduri modă veche rolodex vintage
+drawn:tear-off-calendar	Calendar cu file detașabile	calendar
+drawn:spiral-calendar	Calendar cu spirală	calendar spirală
+drawn:newspaper	Ziar	comunicare gazetă hârtie presă publicație știri
+drawn:rolled-up-newspaper	Ziar rulat	gazetă hârtie publicație rulat știre știri ziar ziar înfășurat
+drawn:chart-increasing	Grafic ascendent	creștere date diagramă tendință
+drawn:chart-decreasing	Grafic descendent	curbă negativă diagramă scădere tendință
+drawn:bar-chart	Diagramă cu bare	bare coloane diagramă grafic
+drawn:chart-increasing-with-yen	Grafic ascendent cu yen	bancă bani creștere grafic în sus piață piață valutară valută yen
+drawn:e-mail	E-mail	corespondență electronic email mail mesaj plic scrisoare
+drawn:incoming-envelope	Sosire plic	e-mail email mail mesaj plic poștă primit recepționat scrisoare sosire trimis trimit vine
+drawn:envelope-with-arrow	Plic cu săgeată	comunicare e-mail email expediat jos mail mesaj plecare plic poștă primit recepționat săgeată scrisoare trimis
+drawn:outbox-tray	Tăviță de ieșire	corespondență cutie cutie poștală e-mail email expediere mail mesaj scrisoare tavă trimise trimitere
+drawn:inbox-tray	Tăviță de intrare	corespondență cutie cutie poștală e-mail email inbox inbox gol inbox zero mesaj primire recepționare scrisoare
+drawn:ballot-box-with-ballot	Urnă de votare cu vot	cutie formular de vot urnă de votare vot
+drawn:ribbon	Fundă	aniversare festiv fundiță panglică sărbătoare
+drawn:nazar-amulet	Amuletă nazar	albastru amuletă deochi farmec mărgea mărgică noroc ochiul magic ochiul răului talisman
+drawn:hamsa	Hamsa	amuletă Fatima Fecioara Maria mână Miriam protecție

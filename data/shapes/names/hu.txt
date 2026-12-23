@@ -1,0 +1,1085 @@
+drawn:chair	Szék	ül ülés
+drawn:couch-and-lamp	Kanapé és lámpa	kanapé lámpa szálloda
+drawn:bed	Ágy	alvás hotel szálloda
+drawn:bathtub	Fürdőkád	fürdés
+drawn:shower	Zuhanyzó	víz vízsugár zuhany zuhanyzik
+drawn:toilet	Vécé	mosdó toalett wc
+drawn:door	Ajtó	
+drawn:window	Ablak	átlátszó friss levegő keret kilátás nyílás
+drawn:mirror	Tükör	smink tükröződés visszaverődés
+drawn:elevator	Lift	akadálymentesítés felvonó
+drawn:ladder	Létra	fok létrafok mászás
+drawn:basket	Kosár	gazdálkodás mosás növénytermesztés piknik szennyes tanya
+drawn:bucket	Vödör	felmosó felmosóvödör
+drawn:broom	Seprű	boszorkány seper sepreget seprés söpör takarítás tisztítás
+drawn:sponge	Szivacs	felszív lyukacsos nedvszívó porózus takarít tisztít tisztítás
+drawn:soap	Szappan	buborék darab fürdés szappanhab szappantartó tiszta tisztálkodás tisztaság zuhany
+drawn:bubbles	Buborékok	böfi szappan szappanbuborékok tiszta víz alatti
+drawn:toothbrush	Fogkefe	fogak fogászat fogmosás fürdőszoba higiénia kefe tisztítás
+drawn:lotion-bottle	Krémes flakon	hidratáló krém naptej napvédő krém sampon testápoló
+drawn:razor	Borotva	borotvál borotválkozik éles leborotvál megborotválkozik
+drawn:roll-of-paper	Papírtekercs	papír papírhenger papírtörlő papírtörölköző vécépapír WC WC-papír
+drawn:plunger	Vécépumpa	dugulás kaki pumpa vécé vízvezeték-szerelő wc WC-pumpa
+drawn:mouse-trap	Egércsapda	csalétek csali csapda egérfogó sajt
+drawn:safety-pin	Biztosítótű	biztostű pelenka punk rock
+drawn:umbrella	Esernyő	eső időjárás kiegészítő
+drawn:closed-umbrella	Becsukott esernyő	ernyő esernyő eső időjárás kiegészítő
+drawn:umbrella-with-rain-drops	Esernyő esőcseppekkel	csepp ernyő esernyő eső időjárás kiegészítő
+drawn:umbrella-on-ground	Ernyő a földön	ernyő eső időjárás nap napernyő nyár strand
+drawn:glasses	Szemüveg	kiegészítő szem viselet
+drawn:sunglasses	Napszemüveg	kiegészítő sötét szem szemüveg
+drawn:goggles	Védőszemüveg	búvár búvárszemüveg hegeszt hegesztés hegesztőszemüveg merülés szemüveg szemvédelem szemvédő úszás
+drawn:t-shirt	Póló	alkalmi gallér galléros póló ing kék póló ruha ruházat
+drawn:womans-clothes	Női ruha	blúz ing nők ruha ruházat
+drawn:running-shirt	Futómez	atlétika futás mez trikó
+drawn:jeans	Farmer	farmernadrág nadrág ruha ruházat vásárlás
+drawn:shorts	Rövidnadrág	alsó fürdőgatya fürdőnadrág gatya
+drawn:dress	Ruha	ruházat vásárlás
+drawn:coat	Kabát	dzseki hideg ruházat télikabát
+drawn:lab-coat	Laborköpeny	doktor dr fehér köpeny kísérlet köpeny laboratóriumi köpeny orvos orvosi köpeny ruha tudós
+drawn:safety-vest	Mentőmellény	biztonság láthatósági mellény mellény mentő vészhelyzet
+drawn:scarf	Sál	hideg nyak ruházat
+drawn:gloves	Kesztyű	kesztyű, kék kesztyű, kéz kéz
+drawn:socks	Zokni	harisnya
+drawn:necktie	Nyakkendő	elegancia hivatalos ing ing nyakkendővel komoly ruházat
+drawn:kimono	Kimonó	japán ruha ruházat
+drawn:sari	Szári	indiai ruha ruha ruházat
+drawn:martial-arts-uniform	Karateruha	cselgáncs dzsúdó egyenruha harcművészet judo karate ruha sport taekwondo
+drawn:one-piece-swimsuit	Egyrészes fürdőruha	fürdőruha
+drawn:bikini	Bikini	fürdő fürdőruha medence ruha ruházat úszás
+drawn:briefs	Fürdőnadrág	alsó alsónadrág egyrészes fürdőgatya
+drawn:mans-shoe	Férfi cipő	cipő férfi ruha ruházat vásárlás
+drawn:running-shoe	Futócipő	atlétika cipő edzőcipő futás ruha ruházat sportcipő tornacipő
+drawn:hiking-boot	Túrabakancs	bakancs barna cipő cipő erdő hátizsákos túra hegymászás kemping szabad levegő túra túrázás vadon
+drawn:flat-shoe	Lapos sarkú cipő	balenira balerina balerinacipő balettcipő belebújós cipő kényelmes mamusz mokaszin papucs
+drawn:high-heeled-shoe	Magas sarkú cipő	cipő divat kiegészítő magas sarkú magassarkú nők ruha ruházat sarok vásárlás
+drawn:womans-sandal	Női szandál	cipő kiegészítő nők ruha ruházat szandál
+drawn:womans-boot	Női csizma	csizma kiegészítő lábbeli nők ruha ruházat
+drawn:ballet-shoes	Balettcipő	balett tánc
+drawn:thong-sandal	Tangapapucs	flip-flop lábbeli lábujjközes papucs papucs strandpapucs szandál
+drawn:crown	Korona	fejdísz kiegészítő király királynő királyság középkori
+drawn:womans-hat	Női kalap	kalap nők ruha ruházat
+drawn:top-hat	Cilinder	bűvész elegáns kalap ruha ruházat
+drawn:graduation-cap	Diplomaosztón használt kalap	diplomaosztó diplomázás diplomázik egyetem kalap oktatás ruha ruházat ünneplés
+drawn:billed-cap	Sildes sapka	baseball sapka baseballsapka kiegészítő ruházat sapka
+drawn:military-helmet	Katonai sisak	hadsereg harcos katona katonaság sisak
+drawn:rescue-workers-helmet	Sisak vörös kereszttel	elsősegély kereszt ment segítség sisak védősisak vöröskereszt
+drawn:purse	Pénztárca	kiegészítő női pénztárca pénz vásárlás
+drawn:handbag	Női táska	kézitáska kiegészítő táska vásárlás
+drawn:clutch-bag	Táska	kézitáska kiegészítő pénztárca retikül
+drawn:shopping-bags	Bevásárlótáskák	bevásárlótáska táska vásárlás
+drawn:backpack	Iskolatáska	hátizsák iskola kiegészítő táska
+drawn:luggage	Bőrönd	csomag csomagolás gurulós poggyász utazás
+drawn:lipstick	Ajakrúzs	kozmetikum randevú randi rúzs smink szépségápolás
+drawn:nail-polish	Körömlakk	kéz kifestés körmös köröm körömápolás körömfestés lakk lakkoz manikűr testrész
+drawn:hair-pick	Hosszú fogú fésű	afro fésű fogú haj hosszú
+drawn:ring	Gyűrű	ékszer eljegyez eljegyzési gyűrű gyémánt házasság jegyben jár jegyes lánykérés megkéri a kezét romantika
+drawn:gem-stone	Ékkő	drágakő ékszer eljegyzés érték értékes esküvő gyémánt romantika
+drawn:folding-hand-fan	Összecsukható kézi legyező	félénk forróság hűtés legyez legyező tánc
+drawn:prayer-beads	Imafüzér	gyöngyök ima nyaklánc rózsafüzér vallás
+drawn:kitchen-knife	Konyhakés	eszköz fegyver felszerelés főzés kés konyha séf szakács
+drawn:spoon	Kanál	eszik evés evőeszköz
+drawn:fork-and-knife	Kés és villa	ebéd ebédszünet éhes evőeszköz kaja kés tálalás vacsora villa
+drawn:fork-and-knife-with-plate	Kés és villa tányérral	kés tálalás tányér villa
+drawn:chopsticks	Evőpálcikák	evés evőpálcika hashi pálcika
+drawn:jar	Befőttesüveg	fűszer szósz tárolás tároló üres
+drawn:amphora	Amfora	antik váza edény váza vízöntő
+drawn:teapot	Teáskanna	bögre ital kanna tea
+drawn:hot-beverage	Forró ital	forró gőzölgő ital kávé koffein reggel reggeli ital tea
+drawn:wine-glass	Borospohár	alkohol bár bor étterem ital pohár vörösbor
+drawn:cocktail-glass	Koktélos pohár	alkohol bár ital koktél pohár
+drawn:coin	Érme	arany dollár euró ezüst fém kincs pénz
+drawn:money-bag	Pénzeszsák	bank dollár drága fizet gazdag nyer pénz zsák
+drawn:dollar-banknote	Dollár bankjegy	bank bankjegy bankó dollár köteg papírpénz pénz pénznem valuta
+drawn:euro-banknote	Euró bankjegy	bank bankjegy bankó euró gazdag papírpénz pénz pénznem valuta
+drawn:pound-banknote	Font bankjegy	bank bankjegy bankó font gazdag készpénz papírpénz pénz pénznem valuta
+drawn:yen-banknote	Jen bankjegy	bank bankjegy bankó jen köteg papírpénz pénz pénznem valuta
+drawn:money-with-wings	Pénz szárnyakkal	bank bankjegy bankó dollár fizet készpénz kifizet papírpénz pénz repülés szárnyak
+drawn:credit-card	Hitelkártya	bank bankkártya fizet kártya
+drawn:receipt	Nyugta	bizonyíték bizonylat könyvelés pénzügyek számla számvitel
+drawn:shopping-cart	Bevásárlókocsi	bevásárlás bevásárló élelmiszer áruház kocsi közért shopping szupermarket vásárlás
+drawn:watch	Óra	idő karóra
+drawn:alarm-clock	Ébresztőóra	ébresztés idő óra vekker
+drawn:stopwatch	Stopperóra	óra stopper
+drawn:timer-clock	Visszaszámláló óra	időzítő óra visszaszámlálás
+drawn:mantelpiece-clock	Régies óra	óra
+drawn:three-oclock	Három óra	00 3 3:00 egész óra három idő óra
+drawn:ten-oclock	Tíz óra	00 10 10:00 egész óra idő óra tíz
+drawn:hourglass-done	Lejárt homokóra	homok homokóra idő letelt óra
+drawn:hourglass-not-done	Nem lejárt homokóra	homok homokóra homokóra csordogáló homokkal idő lejár letelik telik várakozás
+drawn:mobile-phone	Mobiltelefon	kommunikáció mobil rádiótelefon telefon
+drawn:telephone	Telefon	
+drawn:telephone-receiver	Telefonkagyló	kagyló telefon
+drawn:pager	Személyhívó	
+drawn:fax-machine	Faxkészülék	fax
+drawn:battery	Elem	akkumulátor
+drawn:low-battery	Alacsony töltöttség	akkumulátor alacsony elektronikus energiaszint lemerült töltöttség
+drawn:electric-plug	Elektromos dugó	dugó elektronika hálózati csatlakozó villamosság
+drawn:light-bulb	Villanykörte	fény képregény ötlet világítás
+drawn:flashlight	Zseblámpa	elektronikus elemlámpa fény világítás
+drawn:candle	Gyertya	világítás
+drawn:diya-lamp	Olajlámpa	diya lámpa olaj
+drawn:red-paper-lantern	Piros papírlámpa	bár étterem fény japán lámpa lámpás piros
+drawn:laptop	Laptop	munka notebook pc számítógép
+drawn:desktop-computer	Asztali számítógép	asztali monitor pc számítógép
+drawn:printer	Nyomtató	számítógép
+drawn:keyboard	Billentyűzet	számítógép
+drawn:computer-mouse	Számítógépes egér	egér számítógép
+drawn:floppy-disk	Floppylemez	floppy hajlékonylemez lemez számítógép
+drawn:optical-disk	Optikai lemez	blu-ray CD dvd DVD lemez optikai számítógép
+drawn:television	Televízió	tévé tévékészülék tv
+drawn:radio	Rádió	rádiókészülék
+drawn:camera	Fényképezőgép	fotó kamera utazás
+drawn:camera-with-flash	Fényképező vakuval	fényképezőgép kamera vaku videó
+drawn:video-camera	Videokamera	kamera videó videók
+drawn:movie-camera	Kamera	felvétel felvevő film mozi
+drawn:film-projector	Filmvetítő	film mozi vetítő vetítőgép videó
+drawn:videocassette	Videokazetta	kazetta szalag vhs videó
+drawn:hammer	Kalapács	javít szerel szerszám
+drawn:axe	Balta	fa favágás fejsze szekerce vágás
+drawn:pick	Csákány	bányász bányászat szerszám
+drawn:hammer-and-pick	Kalapács és csákány	csákány kalapács szerszám
+drawn:hammer-and-wrench	Kalapács és csavarkulcs	csavarkulcs javít kalapács szerel szerszám villáskulcs
+drawn:wrench	Csavarkulcs	szerel szerszám villáskulcs
+drawn:screwdriver	Csavarhúzó	ezermester laposfejű szerszám
+drawn:nut-and-bolt	Csavar és anya	anya csavar szerel szerszám
+drawn:carpentry-saw	Rókafarkú fűrész	ács asztalos fa fűrész rókafarkú szerszám vágás
+drawn:clamp	Satu	szerszám
+drawn:hook	Kampó	csapda fogás horog
+drawn:toolbox	Szerszámosláda	barkácsolás doboz láda piros doboz szerelő szerszám szerszámok szerszámos doboz szerszámos láda
+drawn:magnet	Mágnes	mágneses negatív patkó patkómágnes pozitív vonz vonzás vonzódás
+drawn:link	Kapocs	láncszem
+drawn:broken-chain	Elszakadt lánc	bilincs elszakít lánc szabadság szakítás
+drawn:chains	Lánc	láncszemek
+drawn:key	Kulcs	jelszó
+drawn:old-key	Régi kulcs	kulcs öreg kulcs zár
+drawn:locked	Lakat	zárt zárva
+drawn:unlocked	Nyitott lakat	kinyitás lakat nyitva
+drawn:locked-with-key	Zárt lakat kulccsal	biztonságos kulcs lakat zár zárt zárva
+drawn:locked-with-pen	Lakat tollal	adatvédelem tinta toll töltőtoll zár
+drawn:shield	Pajzs	fegyver
+drawn:dagger	Tőr	fegyver kés szúrás
+drawn:crossed-swords	Keresztezett kardok	fegyver kardok keresztbe tett keresztezett lovag
+drawn:bow-and-arrow	Íj és nyíl	fegyver íj nyíl nyilas sport
+drawn:boomerang	Bumeráng	ausztrália fegyver visszajön visszarepül
+drawn:bomb	Bomba	képregény robban robbanás veszélyes
+drawn:fire-extinguisher	Tűzoltó készülék	elfojt elolt tűz tüzet olt tűzoltó
+drawn:magnifying-glass-tilted-left	Balra mutató nagyító	keresés lencse nagyító nyomozó
+drawn:magnifying-glass-tilted-right	Jobbra mutató nagyító	keresés lencse nagyító
+drawn:scissors	Olló	eszköz papírvágó olló vág
+drawn:bell	Harang	csengő szünet templom
+drawn:bellhop-bell	Londinerhívó csengő	csengő szálloda
+drawn:envelope	Boríték	e-mail levél üzenet
+drawn:package	Csomag	doboz szállítás
+drawn:postbox	Postaláda	doboz levél levelesláda
+drawn:closed-mailbox-with-raised-flag	Csukott levelesláda felemelt zászlóval	csukott levél levelesláda postaláda
+drawn:open-mailbox-with-lowered-flag	Nyitott levelesláda leengedett zászlóval	leengedett levél levelesláda nyitott posta postaláda postás
+drawn:label	Címke	árcédula cédula
+drawn:placard	Transzparens	demonstráció sztrájk tábla tüntetés
+drawn:identification-card	Személyi igazolvány	azonosító biztonság engedély hitelesítő adatok igazolvány
+drawn:wrapped-gift	Becsomagolt ajándék	ajándék becsomagolt doboz karácsony meglepetés születésnap ünnep ünnepi hangulat ünneplés
+drawn:balloon	Léggömb	lufi, születésnap, ünnepel ünnep ünnepi hangulat ünneplés
+drawn:teddy-bear	Plüssmaci	játék játékmackó játszótárs mackó medve plüss plüssmackó tömött
+drawn:nesting-dolls	Matrjoska	baba bábuska egymásba rakható orosz
+drawn:crystal-ball	Kristálygömb	gömb jós jóslás jósnő jövendő jövendőmondás jövő mese
+drawn:magic-wand	Varázspálca	boszi boszorkány mágus pálca varázslat varázsló
+drawn:sewing-needle	Varrótű	cérna hímzés öltés szabászat tű varrás varrat
+drawn:thread	Cérna	fonal madzag orsó tű varrás
+drawn:yarn	Fonál	fonal gombolyag horgol horgolás köt kötés kötöget
+drawn:knot	Csomó	hurok kötél madzag tengerészcsomó zsineg
+drawn:cigarette	Dohányzás	cigaretta cigi
+drawn:coffin	Koporsó	halál temetés vámpír
+drawn:headstone	Sírkő	fejfa halál rip sír temető
+drawn:funeral-urn	Halotti urna	halál hamvak hamvasztás temetés urna
+drawn:moai	Moai	arc japán kő kőarc szobor
+drawn:barber-pole	Fodrászcégér	borbély cégér fodrász hajvágás
+drawn:oil-drum	Olajoshordó	hordó olaj
+drawn:fuel-pump	Benzinkút	benzin dízel kút tank tankol tankolás töltőállomás üzemanyag
+drawn:wood	Fa	faanyag farönk rönk
+drawn:brick	Tégla	agyag fal habarcs malter téglafal téglák
+drawn:seat	Ülés	szék
+drawn:dog	Kutya	állat háziállat kisállat
+drawn:dog-face	Kutyafej	állat fej kedvenc kisállat kiskutya kutya
+drawn:poodle	Pudli	állat háziállat kedvenc kisállat kutya uszkár
+drawn:guide-dog	Vakvezető kutya	akadálymentesség vak vakvezető
+drawn:service-dog	Segítőkutya	akadálymentesség kutya segítő segítség
+drawn:wolf	Farkasfej	állat farkas fej
+drawn:fox	Rókafej	állat fej róka
+drawn:raccoon	Mosómedve	állat kíváncsi mosómaci ravasz
+drawn:cat	Macska	állat cica kedvenc kisállat
+drawn:cat-face	Macskafej	állat cica fej kedvenc kisállat macska
+drawn:black-cat	Fekete macska	állat balszerencse fekete halloween macska nyávog
+drawn:lion	Oroszlánfej	állat állatöv csillagjegy fej oroszlán
+drawn:tiger	Tigris	állat nagymacska ragadozó
+drawn:tiger-face	Tigrisfej	állat fej nagymacska ragadozó tigris
+drawn:leopard	Leopárd	állat nagymacska párduc ragadozó
+drawn:horse	Ló	állat derbi fogadás lovaglás lovassport lóverseny lovi sport sportfogadás versenyló versenyzés
+drawn:horse-face	Lófej	állat farm fej ló
+drawn:unicorn	Unikornisfej	egyszarvú fej unikornis
+drawn:donkey	Szamár	állat csacsi emlős makacs öszvér
+drawn:zebra	Zebra	állat csíkos
+drawn:deer	Szarvas	agancs állat
+drawn:moose	Jávorszarvas	agancs állat emlős
+drawn:bison	Bölény	állat csorda
+drawn:cow	Tehén	állat tej
+drawn:cow-face	Tehénfej	állat fej tehén tej
+drawn:ox	Ökör	állat állatöv bika csillagjegy
+drawn:water-buffalo	Vízibölény	állat bölény víz
+drawn:pig	Disznó	állat koca kövér malac
+drawn:pig-face	Malacfej	állat disznó disznófej fej malac
+drawn:boar	Vaddisznó	állat disznó
+drawn:ram	Kos	állat állatöv csillagjegy
+drawn:ewe	Birka	állat anyajuh bárány gyapjú juh
+drawn:goat	Kecske	állat állatöv bak bakkecske csillagjegy sajt
+drawn:camel	Teve	állat dromedár egypúpú teve púposteve sivatag
+drawn:two-hump-camel	Kétpúpú teve	állat púp púposteve sivatag teve
+drawn:llama	Láma	állat alpaka guanako guanakó gyapjas gyapjú vicuña
+drawn:giraffe	Zsiráf	állat foltos
+drawn:elephant	Elefánt	állat
+drawn:mammoth	Mamut	állat gyapjas kihalt nagy ormányos
+drawn:rhinoceros	Orrszarvú	állat rinocérosz
+drawn:hippopotamus	Víziló	állat
+drawn:mouse	Egér	állat
+drawn:mouse-face	Egérfej	állat egér fej
+drawn:rat	Patkány	állat
+drawn:hamster	Hörcsögfej	állat fej hörcsög kedvenc kisállat
+drawn:rabbit	Nyúl	állat háziállat kedvenc kisállat nyuszi
+drawn:rabbit-face	Nyúlfej	állat fej kedvenc kisállat nyúl nyuszi
+drawn:chipmunk	Mókus	állat mogyoró
+drawn:beaver	Hód	állat fog gát
+drawn:hedgehog	Sün	állat sündisznó tüskés
+drawn:bat	Denevér	állat drakula vámpír
+drawn:bear	Medvefej	állat fej maci medve
+drawn:polar-bear	Jegesmedve	fehér medve sarkvidék
+drawn:koala	Koala	állat fej koalamaci maci medve
+drawn:panda	Pandafej	állat fej maci panda pandamaci
+drawn:sloth	Lajhár	lassú lusta
+drawn:otter	Vidra	halászó játékos
+drawn:skunk	Bűzösborz	borz büdös bűz bűzborz bűzös borz
+drawn:kangaroo	Kenguru	állat Ausztrália erszényes kengu ugrás ugrik
+drawn:badger	Borz	állat méhészborz
+drawn:monkey	Majom	állat banán
+drawn:monkey-face	Majomfej	állat fej majom
+drawn:gorilla	Gorilla	állat
+drawn:orangutan	Orangután	állat emberszabású majom majom
+drawn:paw-prints	Mancsnyomok	lábak lábnyomok
+drawn:turkey	Pulyka	állat hálaadás madár mérges szárnyas
+drawn:chicken	Tyúk	állat madár
+drawn:rooster	Kakas	állat madár
+drawn:hatching-chick	Kikelő kiscsibe	állat csibe kikel kikelés kiscsibe kiscsirke madár naposcsibe tojás
+drawn:baby-chick	Naposcsibe	állat csibe kiscsibe madár
+drawn:front-facing-baby-chick	Előre néző kiscsibe	állat csibe kiscsibe madár naposcsibe
+drawn:bird	Madár	állat
+drawn:penguin	Pingvin	állat madár
+drawn:dove	Galamb	állat béke békegalamb madár olajág
+drawn:eagle	Sas	állat madár
+drawn:duck	Kacsa	állat madár
+drawn:swan	Hattyú	állat fiatal hattyú madár rút kiskacsa
+drawn:goose	Liba	bolondos gágog madár szárnyas
+drawn:owl	Bagoly	állat bölcs madár
+drawn:dodo	Dodó	állat kihalt madár Mauritius nagy
+drawn:flamingo	Flamingó	színpompás trópusi
+drawn:peacock	Páva	állat büszke hivalkodó madár pávakakas pávatyúk szép madár színes színpompás
+drawn:parrot	Papagáj	állat beszél kalóz lóri madár
+drawn:blackbird	Fekete madár	fekete holló madár varjú vetési varjú
+drawn:phoenix-bird	Főnix	fantasy feltámad halhatatlan reinkarnáció tűzmadár újjászületés
+drawn:feather	Madártoll	madár repülés toll tollazat
+drawn:wing	Szárny	angyal angyalszárny madár mitológia repül repülés
+drawn:frog	Békafej	állat béka fej
+drawn:crocodile	Krokodil	állat
+drawn:turtle	Teknős	állat teknőc teknősbéka
+drawn:lizard	Gyík	állat hüllő
+drawn:snake	Kígyó	állat állatöv csillagjegy zodiákus
+drawn:dragon-face	Sárkányfej	állat fantasy fej mese sárkány tündérmese
+drawn:dragon	Sárkány	állat mese
+drawn:sauropod	Sauropoda	állat brachiosaurus brontosaurus dínó dinoszaurusz diplodocus kihalt őslény
+drawn:t-rex	T. rex	állat dínó dinoszaurusz kihalt őslény T-rex T.-rex Tyrannosaurus Tyrannosaurus rex
+drawn:spouting-whale	Fröcskölő bálna	állat bálna fej fröcskölés
+drawn:whale	Bálna	állat óceán tengerpart
+drawn:dolphin	Delfin	állat flipper óceán tengerpart
+drawn:seal	Fóka	állat oroszlánfóka tenger
+drawn:fish	Hal	állat állatöv csillagjegy étel halak halászat halászik horoszkóp
+drawn:tropical-fish	Trópusi hal	állat díszhal hal trópusi
+drawn:blowfish	Gömbhal	állat hal
+drawn:shark	Cápa	állat hal
+drawn:octopus	Polip	állat óceán oktopusz
+drawn:spiral-shell	Tengeri csiga	kagyló spirális tengerpart
+drawn:coral	Korall	korallzátony óceán zátony
+drawn:jellyfish	Medúza	csíp gerinctelen jaj kocsonyás szúrószerv tengeri
+drawn:crab	Rák	állatöv csillagjegy
+drawn:lobster	Homár	állat ollók rák rákleves tenger gyümölcsei tengeri étel
+drawn:shrimp	Garnélarák	étel kicsi rák tengeri
+drawn:squid	Tintahal	állat étel
+drawn:oyster	Osztriga	búvárkodás gyöngy
+drawn:snail	Csiga	állat lassú
+drawn:butterfly	Pillangó	állat lepke rovar szép
+drawn:bug	Rovar	állat bogár hernyó kukac százlábú
+drawn:ant	Hangya	állat kert rovar
+drawn:honeybee	Méh	állat darázs dongó háziméh méhecske rovar tavasz természet
+drawn:beetle	Bogár	állat cserebogár rovar
+drawn:lady-beetle	Katica	állat bogár katicabogár rovar
+drawn:cricket	Tücsök	állat bogár ciripel rovar szöcske ugrik
+drawn:cockroach	Csótány	állat kártevő rovar svábbogár undi undorító
+drawn:spider	Pók	állat rovar
+drawn:spider-web	Pókháló	háló pók
+drawn:scorpion	Skorpió	állat állatöv csillagjegy
+drawn:mosquito	Szúnyog	betegség csípés láz malária rovar vírus
+drawn:fly	Légy	állat betegség féreg kártevő rohadás rovar
+drawn:worm	Kukac	állat féreg földigiliszta giliszta gyűrűs féreg gyűrűsféreg parazita
+drawn:microbe	Mikróba	amőba baktérium tudomány vírus
+drawn:empty-nest	Üres fészek	fészek fészekrakás
+drawn:nest-with-eggs	Fészek tojásokkal	fészek fészekrakás tojások
+drawn:sun	Nap	fényes sugarak időjárás napos napsugarak
+drawn:new-moon	Újhold	ég éjszaka hold holdfázisok sötétség űr
+drawn:first-quarter-moon	Első negyedben lévő hold	ég éjszaka hold holdfázisok negyed
+drawn:full-moon	Telihold	ég éjszaka hold holdfázisok űr
+drawn:crescent-moon	Növekvő hold	ég éjszaka hold holdfázisok kifli kifli alakú hold sarló
+drawn:star	Csillag	közepes fehér csillag
+drawn:glowing-star	Fénylő csillag	csillag csillog csillogás éjszaka fény fényes
+drawn:shooting-star	Hullócsillag	csillag csillaghullás ég
+drawn:comet	Üstökös	meteor űr
+drawn:cloud-with-rain	Felhő esővel	esik eső esőfelhő felhő felhőszakadás időjárás
+drawn:cloud-with-snow	Felhő hóval	felhő havazik hideg hó időjárás
+drawn:cloud-with-lightning	Felhő villámmal	felhő időjárás villám villámlik
+drawn:cloud-with-lightning-and-rain	Felhő villámmal és esővel	eső felhő felhőszakadás időjárás mennydörgés villámlás
+drawn:sun-behind-cloud	Nap egy felhő mögött	felhő felhős időjárás nap
+drawn:sun-behind-rain-cloud	Nap a felhő mögött esővel	eső felhő időjárás nap
+drawn:tornado	Tornádó	felhő forgószél hurrikán időjárás szél
+drawn:cyclone	Ciklon	hurrikán időjárás tájfun
+drawn:wind-face	Szélarc	arc fúj időjárás szél szeles
+drawn:rainbow	Szivárvány	aszexuális biszexuális büszke büszkeség eső homoszexuális időjárás interszexuális kérdéses kíváncsi leszbikus LGBT LMBT meleg omniszexuális pánszexuális természet transznemű transzszexuális
+drawn:snowflake	Hópehely	hideg hó időjárás tél zúzmara
+drawn:snowman-without-snow	Hóember hó nélkül	hideg hó hóember időjárás tél
+drawn:fire	Tűz	ég felgyullad forró gyúlékony gyullad láng meleg perzsel
+drawn:droplet	Csepp	hideg időjárás izzadság képregény könny könnycsepp szomorú vicces víz
+drawn:water-wave	Vízhullám	hullám hullám a vízen időjárás óceán tenger víz
+drawn:mountain	Hegy	hegység
+drawn:snow-capped-mountain	Hegy hótakaróval	hegy hideg hó
+drawn:volcano	Vulkán	katasztrófa kitörés természet tűzhányó vulkánkitörés
+drawn:rock	Szikla	kemény kő kőszikla nehéz
+drawn:evergreen-tree	Örökzöld	fa fenyő fenyőfa karácsonyfa növény
+drawn:deciduous-tree	Lombhullató fa	erdő fa lombhullató növény zöld
+drawn:palm-tree	Pálmafa	fa növény pálma strand tengerpart
+drawn:cactus	Kaktusz	növény sivatag szárazság természet
+drawn:seedling	Palánta	hajtás kihajt növény
+drawn:herb	Gyógynövény	levél növény
+drawn:shamrock	Lóhere	növény
+drawn:four-leaf-clover	Négylevelű lóhere	lóhere négylevelű növény szerencse szerencsés
+drawn:maple-leaf	Juharlevél	falevél juhar levél növény ősz
+drawn:fallen-leaf	Lehullott levél	avar falevél lehullott levél növény ősz
+drawn:leaf-fluttering-in-wind	Szélfútta levél	hulló lebegő levél növény szél
+drawn:sheaf-of-rice	Rizs	gabona gabonaféle növény
+drawn:potted-plant	Cserepes növény	cserepes virág gondozás hasztalan növény szoba szobanövény unalmas
+drawn:bouquet	Csokor	évforduló növény randevú randi romantika születésnap virág virágcsokor
+drawn:cherry-blossom	Cseresznyevirág	cseresznye növény virág
+drawn:rosette	Rozetta	növény virág
+drawn:lotus	Lótusz	buddhizmus hinduizmus India lótuszvirág tisztaság Vietnam virág
+drawn:rose	Rózsa	növény romantika szenvedély szerelem szerelmes virág vörös rózsa
+drawn:wilted-flower	Hervadt virág	hervadt rózsa virág
+drawn:hibiscus	Hibiszkusz	növény virág
+drawn:sunflower	Napraforgó	nap növény virág
+drawn:blossom	Virágzás	növény virág
+drawn:tulip	Tulipán	növény virág
+drawn:hyacinth	Jácint	búzavirág csillagfürt levendula tátika virág
+drawn:mushroom	Gomba	növény
+drawn:red-apple	Piros alma	alma egészség érett étel gyümölcs növény piros
+drawn:pear	Körte	étel gyümölcs növény
+drawn:peach	Őszibarack	barack étel gyümölcs növény
+drawn:cherries	Cseresznye	étel gyümölcs meggy növény
+drawn:strawberry	Eper	étel gyümölcs növény szamóca
+drawn:blueberries	Áfonya	bogyó bogyós gyümölcs étel fekete áfonya gyümölcs
+drawn:grapes	Szőlő	étel gyümölcs növény
+drawn:melon	Sárgadinnye	étel gyümölcs növény
+drawn:watermelon	Görögdinnye	dinnye étel gyümölcs növény
+drawn:tangerine	Mandarin	c-vitamin gyümölcs narancs nektarin növény
+drawn:lemon	Citrom	citrusféle étel gyümölcs keserű növény
+drawn:lime	Lime	citrus friss gyümölcs koktél lé margarita mojito salsa tequila trópusi zöld
+drawn:banana	Banán	gyümölcs kálium
+drawn:pineapple	Ananász	étel gyümölcs növény
+drawn:mango	Mangó	déligyümölcs étel gyümölcs trópusi
+drawn:kiwi-fruit	Kivi	étel gyümölcs
+drawn:coconut	Kókuszdió	étel gyümölcs kókusz növény pálma piña colada
+drawn:olive	Olajbogyó	étel növény olajág olíva olívabogyó olívaolaj
+drawn:tomato	Paradicsom	étel növény zöldség
+drawn:avocado	Avokádó	étel gyümölcs
+drawn:eggplant	Padlizsán	étel növény zöldség
+drawn:potato	Krumpli	burgonya étel zöldség
+drawn:carrot	Sárgarépa	étel répa zöldség
+drawn:ear-of-corn	Kukoricacső	cső csöves kukorica étel kukorica növény
+drawn:hot-pepper	Erőspaprika	csípős erős étel növény paprika
+drawn:bell-pepper	Kaliforniai paprika	paprika pritamin pritaminpaprika zöldség
+drawn:cucumber	Uborka	étel kígyóuborka kovászosuborka zöldség
+drawn:leafy-green	Leveles zöldség	burger fodros kel hamburger káposzta kel kelkáposzta kínai kel saláta zöldség
+drawn:broccoli	Brokkoli	étel vadkáposzta zöldség
+drawn:garlic	Fokhagyma	ízesítés
+drawn:onion	Hagyma	ízesítés vöröshagyma
+drawn:peanuts	Földimogyoró	allergia étel mogyoró
+drawn:beans	Bab	étel hüvelyes növény vese vesebab vörösbab
+drawn:chestnut	Gesztenye	étel mogyoró növény
+drawn:ginger-root	Gyömbérgyökér	fűszer gyökér gyömbér sör
+drawn:pea-pod	Borsóhüvely	bab borsó edamame hüvely hüvelyes zöldség
+drawn:brown-mushroom	Barna gomba	étel gomba portobello szarvasgomba természet vega vegán vegetariánus
+drawn:bread	Kenyér	étel vekni
+drawn:croissant	Croissant	étel francia kifli péksütemény péksüti reggeli
+drawn:baguette-bread	Bagett	étel francia kenyér
+drawn:flatbread	Laposkenyér	étel kenyér lapos kenyér lepénykenyér naan pita
+drawn:pretzel	Perec	csavart perec, étel, csavart
+drawn:bagel	Bagel	kenyér pékáru pékség reggeli szendvics vajkrém zsemle
+drawn:pancakes	Palacsinta	étel
+drawn:waffle	Gofri	gofrisütő határozatlan vas waffle
+drawn:cheese-wedge	Sajtdarab	ementáli étel lyukas sajt sajt
+drawn:butter	Vaj	tejtermék
+drawn:egg	Tojás	étel
+drawn:cooking	Sütés-főzés	étel reggeli serpenyő tojás tükörtojás
+drawn:meat-on-bone	Csontos hús	csont étel hús
+drawn:poultry-leg	Csirkecomb	baromfi comb csirke csontos étel hús kacsacomb libacomb
+drawn:cut-of-meat	Húsdarab	bárányszelet étel hús hússzelet nyers hús sertésszelet steak szelet hús
+drawn:bacon	Szalonna	bacon étel hús
+drawn:hamburger	Hamburger	burger étel gyorskaja hambi sajtburger
+drawn:french-fries	Sült krumpli	étel gyorsétel gyorskaja hasábburgonya krumpli sültkrumpli
+drawn:pizza	Pizza	étel pepperoni sajtos szelet
+drawn:hot-dog	Hot dog	étel hotdog kifli kolbász mustár virsli
+drawn:sandwich	Szendvics	kenyér
+drawn:taco	Taco	étel mexikói
+drawn:burrito	Burrito	étel mexikói
+drawn:tamale	Tamale	étel felcsavart mexikói
+drawn:stuffed-flatbread	Pita	étel falafel gírosz gyros kebab töltött
+drawn:falafel	Falafel	csicseriborsó húsgolyó
+drawn:shallow-pan-of-food	Serpenyős étel	étel paella serpenyő
+drawn:pot-of-food	Egy tál étel	ebéd ennivaló étel tál
+drawn:fondue	Fondü	csokoládé étel lábas olvasztott sajt sí svájci
+drawn:bowl-with-spoon	Tál kanállal	ebéd étel gabonapehely leves paradicsomleves reggeli rizskása tál
+drawn:green-salad	Zöld saláta	étel saláta zöld zöldsaláta
+drawn:popcorn	Pattogatott kukorica	étel kukorica mozi
+drawn:salt	Só	dühös fűszer íz sós sószóró
+drawn:canned-food	Konzerv	étel
+drawn:honey-pot	Mézes csupor	bödön csupor édes méz mézes bödön
+drawn:bento-box	Japán ételdoboz	bento doboz étel ételdoboz
+drawn:rice-ball	Rizsgolyó	étel golyó japán rizs
+drawn:rice-cracker	Rizskeksz	étel japán keksz rizs
+drawn:cooked-rice	Főtt rizs	étel főzött rizs
+drawn:curry-rice	Currys rizs	curry étel rizs
+drawn:steaming-bowl	Gőzölgő tál	étel evőpálcika forró gőzölög tál tészta
+drawn:spaghetti	Spagetti	étel makaróni milánói olasz étel tészta
+drawn:sushi	Szusi	étel japán
+drawn:fried-shrimp	Sült garnélarák	étel garnélarák rák sült tenger gyümölcsei
+drawn:fish-cake-with-swirl	Csavart haltorta	csavart étel hal haltorta japán torta
+drawn:oden	Oden	étel grillezés japán kebab nyárs saslik
+drawn:dango	Dango	desszert édesség étel gombóc japán nyárs pálca
+drawn:dumpling	Gombóc	batyu étel gyoza japán jiaozi kínai pierogi tészta töltött
+drawn:fortune-cookie	Szerencsesüti	desszert édesség étel jóslás jóslat
+drawn:takeout-box	Elviteles doboz	doboz elviteles papírdoboz elvitelre étel étel házhozszállítás evőpálcika kínai pálcika
+drawn:roasted-sweet-potato	Sült édesburgonya	burgonya édesburgonya étel krumpli
+drawn:moon-cake	Holdsütemény	fesztivál ősz őszközép yuèbǐng
+drawn:soft-ice-cream	Lágyfagylalt	desszert édesség étel fagyi fagylalt gépi fagylalt tölcséres fagylalt
+drawn:shaved-ice	Fagylalt öntettel	desszert édesség étel fagyi fagylalt öntet
+drawn:ice-cream	Fagylalt	desszert édesség étel fagyi fagylaltkehely
+drawn:doughnut	Fánk	desszert édesség étel
+drawn:cookie	Sütemény	desszert édesség étel keksz süti
+drawn:birthday-cake	Születésnapi torta	desszert édesség étel sütemény süti születésnap szülinap torta
+drawn:shortcake	Gyümölcstorta	desszert édesség étel sütemény süti szelet torta tortaszelet
+drawn:cupcake	Cupcake	cukor desszert édesség finomság pékáru pékség
+drawn:pie	Pite	almáspite desszert édesség étel gyümölcsös sütemény süti tészta töltelék töltött
+drawn:chocolate-bar	Csokoládé	csoki desszert édesség tábla csoki táblás csokoládé
+drawn:candy	Cukorka	bonbon desszert édesség
+drawn:lollipop	Nyalóka	cukorka desszert édesség
+drawn:custard	Puding	desszert édesség étel
+drawn:glass-of-milk	Egy pohár tej	ital pohár tej
+drawn:baby-bottle	Cumisüveg	baba cumi ital tej újszülött
+drawn:teacup-without-handle	Fül nélküli teáscsésze	csésze ital tea teáscsésze
+drawn:mate	Maté	ital
+drawn:bubble-tea	Buborékos tea	bubble tea buborék étel gyöngy ital tajvan tea tej
+drawn:beverage-box	Italos doboz	édes gyümölcslé gyümölcsleves doboz ivólé juice szívószál
+drawn:cup-with-straw	Pohár szívószállal	dzsúz ital ivólé papírpohár pohár szénsavas ital szívószál szóda üdítő üdítőital
+drawn:tumbler-glass	Feles pohár	alkohol feles ital pia pohár szeszes ital tömény whisky
+drawn:pouring-liquid	Ömlő folyadék	ital kiönt pohár üres
+drawn:tropical-drink	Trópusi ital	alkohol bár ital koktél trópusi
+drawn:beer-mug	Söröskorsó	alkohol bár ital korsó sör
+drawn:clinking-beer-mugs	Összekoccanó söröskorsók	alkohol bár ital koccintás korsó sör söröskorsó
+drawn:clinking-glasses	Koccintó poharak	ivás koccint koccintás koccintó pohár ünneplés
+drawn:bottle-with-popping-cork	Üveg kiugró dugóval	bár dugó ital kiugrik kupak pezsgő pezsgőt pukkaszt születésnap ünneplés
+drawn:sake	Szaké	alkohol bár csésze ital japán üveg
+drawn:ice	Jégkocka	hideg jég jéghegy
+drawn:plus	Plusz	+ jel matek matematika meg pluszjel vastag pluszjel
+drawn:minus	Mínusz	- − gondolatjel jel kivonás jel matematika vastag mínuszjel
+drawn:multiply	Szorzás	× jel mégse vastag szorzásjel x
+drawn:divide	Osztás	÷ jel matematika vastag osztásjel
+drawn:heavy-equals-sign	Vastag egyenlőségjel	egyenlőség egyenlőségjel matematika
+drawn:infinity	Végtelen	korlátlan örökké univerzális
+drawn:check-mark-button	Vastag fehér pipa	jel kész pipa
+drawn:check-box-with-check	Jelölőnégyzet pipával	kész kipipál négyzet pipa szavazás
+drawn:cross-mark-button	Áthúzásjel gomb	bekeretezett jel négyzet szoroz szorzás x
+drawn:hollow-red-circle	Nagy, vastag kör	alakzat kör nagy o piros kör vastag kör
+drawn:red-question-mark	Piros kérdőjel	írásjel kérdés kérdőjel központozás
+drawn:red-exclamation-mark	Piros felkiáltójel	felkiáltás felkiáltójel írásjel központozás
+drawn:double-exclamation-mark	Dupla felkiáltójel	felkiáltás felkiáltójel írásjel központozás
+drawn:exclamation-question-mark	Felkiáltójel kérdőjellel	felkiáltás írásjel kérdés kérdőjel központozás
+drawn:information	Információforrás	i információ tájékoztatás
+drawn:warning	Figyelmeztetés	figyelem
+drawn:no-entry	Behajtani tilos	behajtás forgalom közlekedési tábla KRESZ-tábla nincs behajtás tilos tiltott
+drawn:prohibited	Tilos	behajtani tilos behajtás frogalom közlekedési tábla KRESZ-tábla nincs behajtás tábla tiltott
+drawn:no-smoking	Dohányozni tilos	cigaretta dohányzás tilos tiltott
+drawn:no-littering	Szemetelni tilos	szemét szemetelés tilos tiltott
+drawn:no-bicycles	Kerékpározni tilos	bicikli kerékpár tilos tiltott
+drawn:no-pedestrians	Nem gyalogos zóna	gyalog gyalogos tilos tiltott
+drawn:no-mobile-phones	Mobiltelefon használata tilos	mobil mobiltelefon telefon tilos tiltott
+drawn:no-one-under-eighteen	18 év alatt tilos	18-as karika kiskorú korhatár szám tilos tiltás tiltott tizennyolc
+drawn:non-potable-water	Nem ivóvíz	ivás ivóvíz nem nem iható tilos tiltott víz
+drawn:children-crossing	Átkelő gyermekek	gyalogos-átkelőhely gyalogosok gyermekek iskola közlekedési tábla KRESZ-tábla
+drawn:radioactive	Radioaktív	jel nukleáris veszély sugárzás veszély
+drawn:biohazard	Biológiai veszély	biológiai jel veszély
+drawn:stop-sign	Stoptábla	nyolcszög stop
+drawn:construction	Útépítés	közlekedés sorompó
+drawn:up-arrow	Felfelé mutató nyíl	égtáj észak felfelé gomb irány nyíl
+drawn:up-right-arrow	Jobbra felfelé mutató nyíl	égtáj északkelet felfelé irány nyíl
+drawn:right-arrow	Jobbra mutató nyíl	égtáj irány jobbra kelet nyíl
+drawn:down-right-arrow	Jobbra lefelé mutató nyíl	délkelet égtáj irány nyíl
+drawn:down-arrow	Lefelé mutató nyíl	dél égtáj irány lefelé nyíl
+drawn:down-left-arrow	Balra lefelé mutató nyíl	délnyugat égtáj irány nyíl
+drawn:left-arrow	Balra mutató nyíl	balra égtáj irány nyíl nyugat
+drawn:up-left-arrow	Balra felfelé mutató nyíl	égtáj északnyugat irány nyíl
+drawn:up-down-arrow	Fel-le mutató nyíl	kétirányú nyíl nyíl
+drawn:left-right-arrow	Balra-jobbra mutató nyíl	kétirányú nyíl nyíl
+drawn:right-arrow-curving-left	Balra görbülő jobb nyíl	nyíl
+drawn:left-arrow-curving-right	Jobbra görbülő bal nyíl	nyíl
+drawn:right-arrow-curving-up	Felfelé görbülő jobb nyíl	nyíl
+drawn:right-arrow-curving-down	Lefelé görbülő jobb nyíl	lefelé nyíl
+drawn:clockwise-vertical-arrows	Óramutató járásával megegyező irányú függőleges nyilak	frissítés gomb nyíl óramutató járásával megegyező újratöltés
+drawn:counterclockwise-arrows-button	Óramutató járásával ellentétes irányú nyilak gombja	csavar frissítés frissítés gomb megint nyíl óramutató járásával ellentétes teker újból
+drawn:recycling-symbol	Újrahasznosítás szimbólum	újra újrahasznosítás
+drawn:currency-exchange	Pénzváltás	átváltás bank pénz pénzváltó valuta
+drawn:play-button	Lejátszás gomb	jobbra nyíl lejátszás nyíl
+drawn:pause-button	Szüneteltetés gomb	dupla vonal függőleges gomb szünet
+drawn:stop-button	Leállítás gomb	gomb leállítás négyzet stop
+drawn:record-button	Felvétel gomb	felvétel gomb kör
+drawn:eject-button	Lemez kiadása gomb	gomb kiadás
+drawn:play-or-pause-button	Lejátszás vagy szünet gomb	lejátszás szüneteltetés
+drawn:fast-forward-button	Előretekerés gomb	dupla nyíl előre gyors tekerés
+drawn:next-track-button	Következő szám gomb	gomb következő jelenet következő szám nyíl
+drawn:reverse-button	Visszajátszás gomb	balra nyíl gomb háromszög nyíl vissza
+drawn:fast-reverse-button	Visszatekerés gomb	dupla nyíl gyors tekerés vissza
+drawn:last-track-button	Legutóbbi szám gomb	előző jelenet előző szám nyíl
+drawn:upwards-button	Felfelé gomb	gomb nyíl piros
+drawn:fast-up-button	Gyors felfelé gomb	dupla gomb nyíl
+drawn:downwards-button	Lefelé gomb	gomb lefelé nyíl piros
+drawn:fast-down-button	Gyors lefelé gomb	gomb lefelé nyíl piros
+drawn:shuffle-tracks-button	Véletlenszerű lejátszás gomb	egymást keresztező nyilak nyíl nyilak
+drawn:repeat-button	Ismétlés gomb	ismétlés megint nyíl nyilak óra járásának megfelelően újból újra
+drawn:repeat-single-button	Egy szám ismétlése gomb	ismétlés egyszer még egyszer nyíl nyilak óra járásának irányában óra járásának megegyezően óra járásának megfelelően újra
+drawn:cinema	Mozi	film kamera
+drawn:dim-button	Sötétítés gomb	fényerő sötétítés
+drawn:bright-button	Világosítás gomb	fényerő világosítás
+drawn:antenna-bars	Antennasávok	antenna mobil mobiltelefon térerő
+drawn:wireless	Vezeték nélküli	hálózat hotspot internet kapcsolat okostelefon router számítógép szélessávú wi-fi wifi wlan
+drawn:vibration-mode	Rezgő mód	mobil mobiltelefon rádiótelefon rezgés telefon tiltott
+drawn:mobile-phone-off	Mobiltelefon kikapcsolva	kikapcsolva mobil mobiltelefon rádiótelefon telefon tiltott
+drawn:speaker-low-volume	Hangszóró	hangerő
+drawn:speaker-medium-volume	Bekapcsolt hangszóró	hang hangerő hangszóró közepes
+drawn:speaker-high-volume	Hangos hangszóró	hangos hangszóró nagy hangerő zene
+drawn:muted-speaker	Elnémított hangszóró	csendes hangerő hangszóró néma némított
+drawn:bell-with-slash	Áthúzott harang	csengő harang nem nem csörög néma némítás némított tilos tiltott
+drawn:loudspeaker	Hangosbeszélő	hangos kikiált közhírré tesz közlemények megafon
+drawn:megaphone	Megafon	hangosbeszélő szurkolás
+drawn:mens-room	Férfimosdó	férfi mosdó férfiak mosdó toalett vécé wc WC
+drawn:womens-room	Női mosdó	mosdó nők toalett vécé wc WC
+drawn:restroom	Mosdó	toalett vécé WC
+drawn:baby-symbol	Baba szimbólum	kisbaba pelenkázó
+drawn:wheelchair-symbol	Kerekesszék	akadálymentesség mozgássérült rokkant
+drawn:potable-water	Ivóvíz	fogyasztható víz iható víz
+drawn:litter-in-bin-sign	Szemét a kukában szimbólum	környezettudatosság szemét szemetes
+drawn:passport-control	Útlevél-ellenőrzés	ellenőrzés utazás útlevél
+drawn:customs	Vám	ellenőrzés poggyász átvizsgálása vizsgálat
+drawn:baggage-claim	Poggyászfelvétel	csomag felvétel poggyász repülő utazás
+drawn:left-luggage	Csomagmegőrző	csomag megőrzés poggyász poggyászmegőrző
+drawn:p-button	P gomb	p gomb parkolás parkoló
+drawn:atm-sign	ATM-jel	atm ATM automata bank bankautomata készpénz kiadó pénzfelvétel
+drawn:water-closet	Toalett	mellékhelyiség mosdó vécé wc WC
+drawn:place-of-worship	Imahely	ima imád imádkozik vallás
+drawn:female-sign	Női nem jelképe	nem női
+drawn:male-sign	Férfi nem jelképe	férfi nem
+drawn:transgender-symbol	Transznemű szimbólum	transznemű
+drawn:medical-symbol	Orvosi szimbólum	Aszklépiosz bot gyógyszer gyógyszertár kígyó orvos orvoslás patika
+drawn:atom-symbol	Atom szimbólum	ateista atom
+drawn:latin-cross	Latin kereszt	kereszt kereszténység vallás
+drawn:orthodox-cross	Ortodox kereszt	kereszt keresztény kereszténység vallás
+drawn:star-of-david	Dávid-csillag	csillag Dávid Izrael vallás zsidó
+drawn:menorah	Menóra	gyertyatartó hanuka judaizmus vallás zsidó
+drawn:star-and-crescent	Csillag és félhold	iszlám muszlim vallás
+drawn:om	Om	hindu vallás
+drawn:wheel-of-dharma	Dharma-kerék	buddha Buddha buddhista buddhizmus kerék vallás
+drawn:yin-yang	Jin-jang	jang jin tao taoizmus vallás
+drawn:khanda	Khanda	szikh vallás
+drawn:dotted-six-pointed-star	Hatágú csillag ponttal	csillag judaizmus szerencse vallás zsidó
+drawn:peace-symbol	Békejel	béke békés szimbólum
+drawn:aries	Kos csillagjegy	horoszkóp kos
+drawn:taurus	Bika csillagjegy	bika horoszkóp
+drawn:gemini	Ikrek csillagjegy	horoszkóp ikrek
+drawn:cancer	Rák csillagjegy	csillagjegy horoszkóp rák
+drawn:leo	Oroszlán csillagjegy	horoszkóp oroszlán
+drawn:virgo	Szűz csillagjegy	horoszkóp szűz
+drawn:libra	Mérleg csillagjegy	horoszkóp mérleg
+drawn:scorpio	Skorpió csillagjegy	horoszkóp skorpió
+drawn:sagittarius	Nyilas csillagjegy	horoszkóp nyilas
+drawn:capricorn	Bak csillagjegy	bak horoszkóp
+drawn:aquarius	Vízöntő csillagjegy	horoszkóp vízöntő
+drawn:pisces	Halak csillagjegy	halak horoszkóp
+drawn:ophiuchus	Kígyótartó	csillagjegy horoszkóp kígyó
+drawn:heart-suit	Kőr szín	francia kártya játék kőr szín szív
+drawn:spade-suit	Pikk szín	francia kártya játék kártya pikk szín
+drawn:club-suit	Treff szín	francia kártya játék szín treff
+drawn:diamond-suit	Káró szín	francia kártya játék káró piros rombusz rombusz szín
+drawn:broken-heart	Összetört szív	egyedül megszakad a szíve összetört szakít szakítani szív szomorú
+drawn:growing-heart	Növekvő szív	idegesség izgalom szív szívdobogás
+drawn:beating-heart	Dobogó szív	érted dobog a szívem szerelem szív szívdobogás
+drawn:revolving-hearts	Forgó szívek	évforduló forgás szerelem szeretlek szív
+drawn:two-hearts	Két szív	évforduló randevú randi szerelem szerelmes szívek szeretlek szív szívek
+drawn:sparkling-heart	Ragyogó szív	csillog izgatott ragyogás szív
+drawn:heart-with-arrow	Nyíllal átlőtt szív	Ámor nyila Cupido nyíl romantika szerelem szív
+drawn:heart-with-ribbon	Szív szalaggal	ajándék csók puszi szalag szerelem szív valentin-nap
+drawn:heart-decoration	Szív formájú dekoráció	dekoráció dísz fehér szív lila szív szív
+drawn:heart-exclamation	Nagy szív alakú felkiáltójel	írásjel központozás szív
+drawn:heart-on-fire	Lángoló szív	égő lángoló szerelem szív vágy
+drawn:mending-heart	Gyógyuló szív	egészségesebb felépülő gyógyuló javuló jól van meggyógyuló
+drawn:love-letter	Szerelmes levél	levél romantika szerelem szív
+drawn:kiss-mark	Csóknyom	ajkak csók romantika rúzs rúzsfolt rúzsnyom szenvedély
+drawn:heavy-dollar-sign	Vastag dollárjel	dollár fizet pénz pénznem
+drawn:hundred-points	Száz pont	100 a+ aha egyértelműen egyetértés hűséges IGAZ igazság megtartás mindenképpen mutatás remek száz találat teljes tökéletes
+drawn:anger-symbol	A düh szimbóluma	dühös képregény mérges
+drawn:collision	Ütközés	bumm csattanás képregény robbanás
+drawn:dizzy	Szédülés	csillag csillagokat lát fényes hullócsillag képregény
+drawn:zzz	Alvás	álmos alszik éjszaka fáradt jó éjszakát képregény zzz
+drawn:sweat-droplets	Izzadságcseppek	csepp cseppek csobbanás edzés fröccsenés izzadság képregény víz
+drawn:dashing-away	Rohanás	elillan ereget ereszt felhő füst futás gyors képregény puki pukizik púzik szellent
+drawn:hole	Lyuk	
+drawn:speech-balloon	Szövegbuborék	beszéd buborék gépel képregény párbeszéd sms üzenet
+drawn:left-speech-bubble	Balra nyíló szövegbuborék	beszéd buborék párbeszéd szövegbuborék
+drawn:right-anger-bubble	Jobbra nyíló dühös szövegbuborék	buborék dühös jobbra nyíló szövegbuborék mérges szövegbuborék
+drawn:thought-balloon	Gondolatbuborék	álmodozik álom buborék felhő gondol gondolat gondolkozik képregény ötlet
+drawn:eye-in-speech-bubble	Szem szövegbuborékban	párbeszéd szem szövegbuborék tanú
+drawn:musical-note	Hangjegy	dallam hang zene
+drawn:musical-notes	Hangjegyek	hangjegy zene
+drawn:high-voltage	Magasfeszültség	nagyfeszültség veszély vihar villám villámlás
+drawn:sparkles	Szikrák	csillag csillog szikra varázslat
+drawn:sparkle	Szikra	
+drawn:eight-spoked-asterisk	Nyolcágú csillag	csillag
+drawn:eight-pointed-star	Nyolcas csillag	csillag nyolcágú csillag
+drawn:trident-emblem	Háromágú szigony	embléma hajó horgony jel szigony vasmacska
+drawn:fleur-de-lis	Anjou-liliom	Anjou liliom lovag lovagok
+drawn:name-badge	Kitűző	jelvény név névjegytábla
+drawn:part-alternation-mark	Részelválasztó	jel rész választó
+drawn:curly-loop	Hurok	
+drawn:double-curly-loop	Dupla hurok	dupla hurok
+drawn:wavy-dash	Hullámos gondolatjel	gondolatjel hullám hullámos központozás víz
+drawn:diamond-with-a-dot	Rombusz ponttal	alakzat geometriai gyémánt ponttal képregény rombusz
+drawn:triangular-flag	Háromszög alakú zászló	építkezés golf piros zászló posta zászló zászlórúd
+drawn:black-flag	Lengő fekete zászló	halál lengő zászló
+drawn:white-flag	Lengő fehér zászló	fegyverszünet leng lengő megadás zászló
+drawn:chequered-flag	Kockás zászló	autóverseny cél Forma-1 kockás sport versenyzés zászló
+drawn:crossed-flags	Keresztbe tett zászlók	japán keresztbe tett ünnep ünnepi hangulat ünneplés zászlók
+drawn:pirate-flag	Kalózzászló	fosztogató Jolly Roger kalóz kincs
+drawn:trophy	Kupa	díj győzelem győzni győztes sport trófea verseny
+drawn:military-medal	Katonai kitüntetés	érem katonai kitüntetés medál megemlékezés
+drawn:sports-medal	Sportérem	aranyérem érem győztes medál
+drawn:1st-place-medal	Aranyérem	arany első érem medál
+drawn:2nd-place-medal	Ezüstérem	érem ezüst második
+drawn:3rd-place-medal	Bronzérem	bronz érem harmadik medál
+drawn:thumbs-up	Felfelé mutató hüvelykujj	cool hüvelykujj hüvelykujj felfelé jó kéz like megbeszéltük ok oké rendben test ujj
+drawn:thumbs-down	Lefelé mutató hüvelykujj	elvetés hüvelykujj lefelé kéz nem rossz test
+drawn:victory-hand	Győzelmi jelet mutató kéz	béke betű győzelem jel kéz kézjel test ujj v
+drawn:ok-hand	Ok jel	kéz oké perfekt rendben szuper test ujj
+drawn:raised-hand	Felemelt kéz	állj fel kéz ne tovább pacsi stop tenyér test
+drawn:backhand-index-pointing-left	Kéz balra mutató ujjal	kéz kézfej mutat mutatóujj tenyér test ujj
+drawn:backhand-index-pointing-up	Tenyér felfelé mutató ujjal	felfelé kéz kézfej kézfej felfelé mutató ujjal mutat mutatóujj tenyér test ujj
+drawn:backhand-index-pointing-down	Tenyér lefelé mutató ujjal	kéz kézfej kézfej lefelé mutató ujjal lefelé mutat mutatóujj tenyér test ujj
+drawn:index-pointing-at-the-viewer	Felhasználóra mutató ujj	mutat te
+drawn:skull	Koponya	csont halál halálfej halott szörny
+drawn:skull-and-crossbones	Koponya csontokkal	arc csont csontok halál halálfej kalóz koponya
+drawn:ghost	Szellem	arc fél félelmetes ijesztő kísértet lény mese szörny
+drawn:alien	Földönkívüli	idegen marslakó ufó űrlény
+drawn:robot	Robot	arc robotarc szörny
+drawn:slightly-smiling-face	Finoman mosolygó arc	arc boldog mosoly szmájli
+drawn:grinning-face	Nevető arc	arc boldog fogak nevetés szmájli vidám
+drawn:winking-face	Kacsintó arc	arc flörtöl húz kacsintás szmájli ugrat
+drawn:neutral-face	Semleges arc	arc flegma kifejezéstelen közömbös meh nem nevet nem vicces pókerarc rezzenéstelen semleges szmájli unott
+drawn:slightly-frowning-face	Kissé komor arc	arc rosszallás szmájli szomorú
+drawn:crying-face	Síró arc	arc boldogtalan hiányzik könnycsepp sírás szmájli szomorúság
+drawn:face-with-tears-of-joy	Arc örömkönnyekkel	arc haha könnyek nevetés öröm röhög sírva nevet sírva nevetős szmájli vicces
+drawn:smiling-face-with-heart-eyes	Mosolygó arc szív alakú szemmel	arc mosoly szem szerelem szerelmes szívek szmájli
+drawn:smiling-face-with-sunglasses	Mosolygó arc napszemüveggel	arc laza menő mosoly nap napszemüveg nyár strand szmájli
+drawn:thinking-face	Gondolkodó arc	arc elgondolkodó gondolkozik megfontol szmájli tűnődő
+drawn:astonished-face	Lenyűgözött arc	arc csodálkozó döbbent elcsodálkozott elképedt lenyűgözött megdöbbent szmájli
+drawn:sleeping-face	Alvó arc	álmos alszik alvás arc fáradt jó éjszakát jó éjt lefekvés lefekvés ideje szmájli szundi zzz
+drawn:angry-face	Mérges arc	arc dühös mérges szmájli
+drawn:school	Iskola	épület
+drawn:open-book	Nyitott könyv	iskola könyv könyvtár nyitott oktatás olvas tanul tudás
+drawn:closed-book	Becsukott könyv	csukott egyetem iskola könyv oktatás olvas olvasás piros könyv tanul tanulás tudás
+drawn:books	Könyvek	iskola könyv könyvtár oktatás olvas olvasás regény tanul tanulás tanulmányok tudás
+drawn:notebook	Jegyzetfüzet	füzet jegyzetek
+drawn:notebook-with-decorative-cover	Jegyzetfüzet díszkötésben	borító díszes díszkötés egyetem füzet iskola jegyzet jegyzetfüzet könyv oktatás olvas olvasás tanul tanulás
+drawn:ledger	Főkönyv	füzet jegyzetfüzet könyv notesz spirálos füzet
+drawn:bookmark	Könyvjelző	
+drawn:bookmark-tabs	Könyvjelzők	fülek jelzés könyvjelző
+drawn:scroll	Tekercs	papír papírtekercs pergamen
+drawn:page-facing-up	Felfelé néző oldal	dokumentum lap oldal
+drawn:page-with-curl	Kunkorodó lap	csavarodik csavarodó dokumentum kunkorodik lap oldal
+drawn:spiral-notepad	Spirálfüzet	jegyzetfüzet jegyzettömb notesz spirál tömb üzenet
+drawn:memo	Feljegyzés	ceruza jegyzet lap üzenet
+drawn:pencil	Ceruza	írószer iskola
+drawn:crayon	Zsírkréta	rajz
+drawn:pen	Toll	golyóstoll írószer
+drawn:fountain-pen	Töltőtoll	írószer toll
+drawn:black-nib	Fekete tollhegy	fekete toll írószer toll tollhegy töltőtoll
+drawn:paintbrush	Ecset	festés írószer toll töltőtoll
+drawn:writing-hand	Író kéz	írás kéz test
+drawn:straight-ruler	Egyenes vonalzó	egyenes felszerelés iskola matek matematika mérés vonalzó
+drawn:triangular-ruler	Háromszögvonalzó	derékszögű háromszög matek matematika szög vonalzó
+drawn:paperclip	Gemkapocs	irodaszer papírkapocs
+drawn:linked-paperclips	Összekapcsolt gemkapcsok	gemkapcsok kapcsolódás
+drawn:pushpin	Rajzszög	irodaszer iskola
+drawn:round-pushpin	Kerek rajzszög	cím helyzet kitűz rajzszög térkép
+drawn:clipboard	Írótábla	jegyzetek
+drawn:abacus	Abakusz	számítás számolás számológép
+drawn:input-numbers	Számbevitel	1234 bevitel számok
+drawn:input-latin-letters	Latin betűk bevitele	abc betűk bevitel gomb latin
+drawn:input-latin-uppercase	Latin nagybetűs bevitel	abcd ABCD betűk bevitel latin nagybetűs
+drawn:input-latin-lowercase	Latin kisbetűs bevitel	abcd betűk bevitel kisbetűs latin
+drawn:input-symbols	Szimbólumok bevitele	bevitel szimbólum
+drawn:globe-showing-americas	Amerikát mutató földgömb	Amerika föld földgömb földrajz világ
+drawn:globe-showing-europe-africa	Európát és Afrikát mutató földgömb	Afrika Európa föld földgömb világ
+drawn:globe-showing-asia-australia	Ázsiát és Ausztráliát mutató földgömb	Ausztrália Ázsia föld földgömb földrajz világ
+drawn:world-map	Világtérkép	föld térkép világ
+drawn:compass	Iránytű	irány mágneses navigáció tájékozódás
+drawn:microscope	Mikroszkóp	biológia eszköz felszerelés kísérlet laboratórium tudomány
+drawn:telescope	Távcső	csillagászat eszköz felszerelés
+drawn:test-tube	Kémcső	kémia kísérlet labor laboratórium tudomány vegyész vegyészet vegyi anyag vegyipar
+drawn:alembic	Lombik	eszköz felszerelés kémia
+drawn:dna	DNS	biológia biológus dns élet evolúció fejlődés gén gének genetika tudomány
+drawn:artist-palette	Festőpaletta	festészet festő galéria hobbi kreatív művészet múzeum paletta színes
+drawn:musical-score	Zenei kotta	G-kulcs hangjegy kotta violinkulcs zene
+drawn:performing-arts	Előadóművészetek	előadás játék kikapcsolódás maszkok művészet színész színház szórakozás
+drawn:classical-building	Klasszikus épület	épület klasszikus múzeum régi
+drawn:brain	Agy	intelligens okos
+drawn:puzzle-piece	Kirakó	darab illeszkedik illeszkedő nyom összekapcsolódó puzzle
+drawn:game-die	Dobókocka	játék kocka társas társasjáték
+drawn:student	Diák	végzős
+drawn:teacher	Tanár / tanárnő	oktató professzor tanár
+drawn:bus	Busz	jármű közlekedés
+drawn:calendar	Naptár	dátum
+drawn:framed-picture	Kép kerettel	bekeretezett kép festmény galéria kép keret műalkotás művészet múzeum
+drawn:artist	Művész	festő paletta
+drawn:musical-keyboard	Zenei billentyűzet	billentyűzet hangszer szintetizátor zene zongora
+drawn:guitar	Gitár	elektromos gitár hangszer zene
+drawn:violin	Hegedű	hangszer zene
+drawn:banjo	Bendzsó	húros zene
+drawn:saxophone	Szaxofon	hangszer szaxi zene
+drawn:trumpet	Trombita	hangszer zene
+drawn:postal-horn	Postakürt	kürt posta postai
+drawn:accordion	Harmonika	hangszer tangóharmonika zene
+drawn:flute	Fuvola	blockflöte fafúvós fife furulya zene
+drawn:drum	Dob	dobol dobverő hangszer zene
+drawn:long-drum	Hosszú dob	dob hangszer konga ritmus ütem
+drawn:maracas	Rumbatök	csörgő hangszer ráz ütőhangszer zene
+drawn:microphone	Mikrofon	hangjegyek karaoke zene
+drawn:studio-microphone	Stúdiómikrofon	mikrofon stúdió zene
+drawn:headphone	Fülhallgató	zenehallgatás
+drawn:singer	Énekes	előadóművész rock színés sztár
+drawn:level-slider	Csúszka	hangerő zene
+drawn:control-knobs	Vezérlőgombok	gombok irányítás kontroller poti potméter zene
+drawn:clapper-board	Csapó	film filmfelvétel filmforgatás forgatás mozi
+drawn:film-frames	Filmkockák	film filmtekercs kocka kockák mozi
+drawn:ticket	Jegy	belépő belépőjegy
+drawn:admission-tickets	Belépőjegyek	belépő belépőjegy jegy
+drawn:woman-dancing	Táncoló nő	nő salsa tánc táncol táncoló táncos táncosnő tangó
+drawn:circus-tent	Cirkuszsátor	cirkusz sátor
+drawn:carousel-horse	Ló a körhintáról	játék körhinta szórakozás vidámpark
+drawn:statue-of-liberty	Szabadság-szobor	New York szabadság szobor
+drawn:satellite-antenna	Parabolaantenna	antenna műhold parabola antenna tányér
+drawn:satellite	Műhold	jármű szatelit szatellit űr
+drawn:rocket	Rakéta	jármű közlekedés űr űrutazás
+drawn:flying-saucer	Repülő csészealj	földönkívüli idegenek marslakó UFO ufó
+drawn:astronaut	Űrhajós / űrhajósnő	rakéta űrhajós
+drawn:ringed-planet	Gyűrűs bolygó	bolygó szaturnusz Szaturnusz
+drawn:milky-way	Tejút	csillagrendszer Tejút Tejútrendszer űr világűr
+drawn:globe-with-meridians	Földgömb délkörökkel	délkörök föld földgömb földrajz internet világ
+drawn:petri-dish	Petri-csésze	baktérium biológia biológus labor laboratórium petri-csésze tenyészet tenyésztés
+drawn:thermometer	Hőmérő	időjárás
+drawn:stethoscope	Sztetoszkóp	gyógyszer orvos szív szívhang
+drawn:syringe	Fecskendő	eszköz injekciós tű orvos véradás vérvétel
+drawn:pill	Tabletta	betegség doktor gyógyszer kapszula orvos pirula vitamin
+drawn:drop-of-blood	Vércsepp	gyógyszer menstruáció seb sebesülés sérülés véradás vérvétel vérzés
+drawn:adhesive-bandage	Ragtapasz	kötszer seb tapasz
+drawn:crutch	Mankó	bot fogyatékosság mozgássegítő sérülés sétapálca
+drawn:x-ray	Röntgen	csontok csontváz orvos orvosi röntgenkép
+drawn:anatomical-heart	Szív	anatómia kardiológia középpont piros pulzus szerv szívdobogás szívverés
+drawn:lungs	Tüdő	belégzés kilégzés légzés lélegzet levegő oxigén szerv
+drawn:tooth	Fog	fehér fogak fogász fogorvos
+drawn:bone	Csont	csontok csontváz kutya
+drawn:eye	Szem	test testrész
+drawn:ear	Fül	fej hall hallás hallgat test testrész
+drawn:nose	Orr	fej szag szaglás szagol test testrész
+drawn:scientist	Tudás	biológus fizikus mérnök tudós vegyész
+drawn:health-worker	Egészségügyi dolgozó	ápolónő egészségügy orvos terapeuta
+drawn:gear	Fogaskerék	beállítások szerszám
+drawn:balance-scale	Kétkarú mérleg	eszköz felszerelés igazság jog mérleg súly tömeg
+drawn:bust-in-silhouette	Ember sziluettje melltől felfelé	árnyék ember mellszobor sziluett
+drawn:busts-in-silhouette	Két ember sziluettje melltől felfelé	ember emberek mellszobor sziluett
+drawn:speaking-head	Beszélő fej	arc beszéd beszél fej sziluett
+drawn:baby	Baba	kisbaba kisfiú kisgyerek újszülött
+drawn:child	Gyerek	fiatal gyermek kisgyerek kölyök
+drawn:boy	Fiú	kisfiú srác
+drawn:girl	Lány	copf fiatal lány kislány lányka
+drawn:person	Felnőtt	
+drawn:man	Férfi	barát báty férj fiú haver öcs társ testvér
+drawn:woman	Nő	felnőtt hölgy
+drawn:person-beard	Szakállas ember	szakáll szakállas
+drawn:older-person	Idősebb felnőtt	idős nemi szempontból semleges öreg
+drawn:old-man	Idős férfi	bácsi idős kopasz nagyapa nagypapa öreg öregember
+drawn:old-woman	Idős nő	anyóka idős hölgy nagyi nagymama néni öreg néni
+drawn:person-standing	Álló ember	áll álló
+drawn:person-walking	Gyalogos	férfi gyaloglás séta sétáló túra
+drawn:person-running	Futó	fut futás gyors maraton siet sport
+drawn:person-in-manual-wheelchair	Kerekesszékes ember	akadálymentesség kerekesszék
+drawn:person-with-white-cane	Ember fehér bottal	akadálymentesség vak
+drawn:people-hugging	Egymást ölelő emberek	barátság helló köszönet ölel ölelés ölelkezés ölelkező emberek szerelem üdv viszlát
+drawn:handshake	Kézfogás	alku alkut köt kéz kezet ráz megállapodás megegyezés találkozás üdvözlés
+drawn:pregnant-woman	Terhes nő	nő terhes várandós
+drawn:person-feeding-baby	Kisbabát etető személy	anya anyu ember etetés gondozás kisbaba kisbabát etető ember mami személy szoptatás újszülött
+drawn:person-raising-hand	Vidáman intő ember	boldog én tudom felemeli a kezét integet intés jelentkezik kézmozdulat vidám
+drawn:person-shrugging	Vállrándítás	közömbös nem érdekel rándít váll
+drawn:person-in-lotus-position	Ember lótuszülésben	jóga jógázik lótuszülés meditáció meditál nő lótuszülésben relaxáció relaxál
+drawn:footprints	Lábnyomok	lábnyom mezítláb nyom nyomok úton
+drawn:judge	Bíró / bírónő	bíró mérleg
+drawn:farmer	Gazda / női gazda	földműves gazda növénytermesztő
+drawn:cook	Szakács / szakácsnő	séf szakács
+drawn:mechanic	Szerelő / szerelőnő	szaki szerelő villanyszerelő vízvezeték-szerelő
+drawn:factory-worker	Munkás	dolgozó gyári
+drawn:office-worker	Irodai dolgozó	építész értelmiségi menedzser üzletember
+drawn:technologist	Informatikus	fejlesztő feltaláló programozó szoftver
+drawn:pilot	Pilóta / pilótanő	pilóta repülőgép
+drawn:firefighter	Tűzoltó / tűzoltónő	tűzoltó tűzoltóautó
+drawn:police-officer	Zsaru	foglalkozás letartóztat rendőr rendőrség rendőrtiszt tiszt törvény
+drawn:detective	Detektív	foglalkozás kém kopó nyomozó
+drawn:guard	Gárdista	Buckingham-palota London őrség őrségváltás sisak
+drawn:construction-worker	Építőmunkás	építkezés férfi foglalkozás munkás sisak védősisak
+drawn:ninja	Nindzsa	ember harcos ninja rejtett rejtőzködés
+drawn:person-with-crown	Koronás személy	király méltóság nemes uralkodó uralkodói
+drawn:person-superhero	Szuperhős	hős jó szupererő szuperképesség
+drawn:person-mage	Varázsló	boszorkány boszorkánymester bűbáj férfi boszorkány mágia mágus mese varázsige varázslás varázslat
+drawn:santa-claus	Mikulás	arc fej karácsony télapó ünnep ünneplés
+drawn:waving-hand	Integető kéz	hello integet integetés kéz szia viszlát
+drawn:clapping-hands	Tapsoló kéz	gratulál kéz szép munka volt taps tapsol test
+drawn:raising-hands	Kezét felemelő ember	felemelt kezek hurrá kéz test ünneplés vidámság
+drawn:heart-hands	Szívet formázó kezek	szeretet szív
+drawn:open-hands	Széttárt kéz	kéz kitárva test
+drawn:folded-hands	Összetett kéz	ima imádkozik kér kérés kérlek kéz könyörög köszi köszönet köszönöm
+drawn:flexed-biceps	Befeszített bicepsz	bicepsz edzés edzőterem erős izom kar karizom képregény kéz test
+drawn:foot	Lábfej	boka dobogás láb rúg rúgás tapos tipor topog toporog
+drawn:eyes	Szemek	arc les néz szem test testrész
+drawn:mouth	Száj	ajkak rúzs test testrész
+drawn:house	Lakóház	családi ház épület ház hétvégi ház lak otthon vidéki ház
+drawn:house-with-garden	Ház kerttel	családi ház épület ház hétvégi ház kert kertes ház lak nyaraló otthon vidéki ház
+drawn:houses	Lakóházak	családi ház épület ház
+drawn:derelict-house	Elhagyatott ház	elhagyatott épület ház romos
+drawn:hut	Kunyhó	ház jurta lak otthon
+drawn:office-building	Irodaépület	épület iroda munka munkahely
+drawn:department-store	Áruház	boltok épület
+drawn:convenience-store	Kisbolt	bolt éjjel-nappali épület non-stop
+drawn:factory	Gyár	épület
+drawn:hospital	Kórház	doktor épület gyógyítás orvos
+drawn:bank	Bank	épület
+drawn:hotel	Hotel	épület
+drawn:post-office	Postahivatal	épület európai posta
+drawn:stadium	Stadion	sportlétesítmény
+drawn:building-construction	Építkezés	daru építés
+drawn:church	Templom	épület kereszt keresztény vallás
+drawn:mosque	Mecset	iszlám mohamedán muszlim vallás
+drawn:synagogue	Zsinagóga	judaizmus szentély templom vallás zsidó
+drawn:hindu-temple	Hindu templom	hindu templom
+drawn:shinto-shrine	Sintó szentély	japán sintó szentély vallás
+drawn:kaaba	Kába	fekete iszlám Kába kő kocka mohamedán muszlim vallás
+drawn:wedding	Esküvő	épület kápolna romantika
+drawn:castle	Vár	épület európai kastély
+drawn:japanese-castle	Japán kastély	épület japán kastély
+drawn:tokyo-tower	Tokiói torony	tokió Tokió tokiói torony torony
+drawn:fountain	Szökőkút	
+drawn:tent	Sátor	kempingezés szállás
+drawn:camping	Sátorozás	kemping kempingezés sátor
+drawn:ferris-wheel	Óriáskerék	játék kerék vidámpark
+drawn:roller-coaster	Hullámvasút	hullámnvasút játék vidámpark
+drawn:playground-slide	Játszótéri csúszda	csúszda játék vidámpark
+drawn:cityscape	Városkép	éjszaka épületek város
+drawn:cityscape-at-dusk	Városkép alkonyatkor	alkonyat épület este nap naplemente napnyugta város városkép
+drawn:night-with-stars	Éjszaka csillagokkal	csillag derült idő éjszaka épület város
+drawn:bridge-at-night	Híd éjszaka	éjszaka híd
+drawn:foggy	Ködös	időjárás köd
+drawn:sunrise	Napfelkelte	felkelő nap hajnal nap napkelte reggel
+drawn:sunrise-over-mountains	Hegyek mögött felkelő nap	hajnal hegyek nap napfelkelte napkelte reggel
+drawn:sunset	Naplemente	alkonyat épületek lemenő nap nap város
+drawn:beach-with-umbrella	Strand napernyővel	homok napernyő strand tengerpart
+drawn:desert	Sivatag	kaktusz
+drawn:desert-island	Lakatlan sziget	pálmafa sivatag sziget
+drawn:national-park	Nemzeti park	park védett terület
+drawn:mount-fuji	Fudzsi-hegy	fudzsi Fudzsi hegy
+drawn:hot-springs	Hőforrás	forrás forró gőz gőzölgő
+drawn:motorway	Autópálya	autóút főút országút pálya út
+drawn:railway-track	Vasúti sín	sín vágány vasút vonat
+drawn:station	Állomás	jármű közlekedés vasút vonat
+drawn:map-of-japan	Japán térképe	földrajz Japán térkép
+drawn:soccer-ball	Foci	focilabda futball labda labdarúgás sport
+drawn:basketball	Kosárlabda	kosár labda sport
+drawn:american-football	Amerikai foci	amerikai foci, sport, Super Bowl amerikai futball amerikaifoci-labda labda
+drawn:baseball	Baseball	baseball-labda labda sport
+drawn:softball	Softball	baseball kar alatti dobás kesztyű labda sport sportok
+drawn:volleyball	Röplabda	játék labda röpi sport
+drawn:rugby-football	Rögbi	labda rögbilabda sport
+drawn:tennis	Tenisz	labda sport teniszlabda
+drawn:badminton	Tollaslabda	játék labda sport tollas ütő
+drawn:ping-pong	Pingpong	asztalitenisz labda sport ütő
+drawn:lacrosse	Lacrosse	bot gól kapu labda labdajáték sport ütő
+drawn:cricket-game	Krikett	játék labda sport ütő
+drawn:field-hockey	Gyeplabda	bot hoki játék labda sport ütő
+drawn:ice-hockey	Hokiütő és korong	hoki jéghoki jégkorong korong labda sport ütő
+drawn:curling-stone	Curlingkő	csapatjáték csúszókorong curling játék jégteke kő sport téli sport
+drawn:bowling	Bowling	golyó játék sport
+drawn:pool-8-ball	Biliárd	8-as biliárdgolyó golyó játék
+drawn:flying-disc	Frizbi	korong repül ultimate
+drawn:boxing-glove	Bokszkesztyű	boksz box boxkesztyű kesztyű sport
+drawn:goal-net	Kapu	háló sport
+drawn:flag-in-hole	Zászló a lyuknál	golf lyuk sport
+drawn:bullseye	Telitalálat	bullseye cél céltábla darts játék szórakozás találat
+drawn:fishing-pole	Horgászbot	bot hal hobbi horgászik horogra akadt pecabot pecázik sport szabadidő
+drawn:diving-mask	Búvármaszk	búvár búvárkodás búvárszemüveg merülés szabadtüdős merülés
+drawn:ice-skate	Jégkorcsolya	jég korcsolya korcsolyázik kori sport téli sport
+drawn:roller-skate	Görkorcsolya	görkori kori sport
+drawn:skateboard	Gördeszka	deszka deszkás kerék kerekek
+drawn:skis	Sílécek	hó síel síelés sport téli sportok
+drawn:sled	Szán	szán, szánkó, szánkózás, szánkózik, tobogán, lesiklás, hó, sport szánkó
+drawn:kite	Papírsárkány	repül sárkányrepülő szárnyal
+drawn:person-biking	Kerékpáros	bicikli biciklis biciklista biciklizik kerékpár kerékpározik sport sportoló teker
+drawn:person-mountain-biking	Hegyikerékpáros	bicikli biciklis biciklista hegy kerékpár mountain bike sport sportoló
+drawn:person-swimming	Úszó	sport triatlon úszás úszik
+drawn:person-surfing	Szörföző	hullám sport szörf szörfös szörfözik vízi sport
+drawn:person-rowing-boat	Evező ember	csónak evez evezés evező hajó kenu tutaj vízi jármű
+drawn:person-playing-water-polo	Vízilabda	póló sport víz
+drawn:person-lifting-weights	Súlyemelő	edzés sport sportoló súly súlyemelés súlyzó
+drawn:person-climbing	Mászó ember	hegy hegymászás mászás mászó megmászik sziklamászás sziklamászó
+drawn:person-golfing	Golfozó	golf golflabda golfozik golfütő labda sport tee
+drawn:person-fencing	Vívó	kard sport sportoló vív vívás
+drawn:person-wrestling	Birkózók	birkózás birkózó harc sport sportoló
+drawn:person-cartwheeling	Cigánykerék	sport sportoló torna
+drawn:person-bouncing-ball	Ember labdával	kosarazik kosarazó kosárlabda kosárlabdázik kosárlabdázó labda pattogtat sport sportoló
+drawn:person-playing-handball	Kézilabda	dob labda sport sportoló
+drawn:person-juggling	Zsonglőr	egyensúly egyszerre kézügyesség multitask ügyes zsonglőrködik
+drawn:horse-racing	Lóverseny	ló lovaglás lovi sport versenyló zsoké
+drawn:skier	Síelő	hó síel síelés téli sportok
+drawn:snowboarder	Snowboardozó	hó hódeszka snowboard téli sportok
+drawn:man-dancing	Táncoló férfi	férfi flamenco salsa tánc táncol táncos tangó
+drawn:canoe	Kenu	csónak evezés evezőlapát közlekedés lapát sport
+drawn:sailboat	Vitorlás hajó	hajó jacht közlekedés tenger vitorlás vitorlázik vízi jármű
+drawn:parachute	Ejtőernyő	siklóernyő
+drawn:video-game	Videojáték	játék kontroller konzol playstation szórakozás xbox
+drawn:joystick	Joystick	játék videojáték
+drawn:slot-machine	Nyerőgép	félkarú rabló játékgép pénzbedobós szerencsejáték szerencsejátékot űz
+drawn:chess-pawn	Gyalog	feláldozható paraszt sakk
+drawn:joker	Dzsóker	francia kártya játék joker kártya
+drawn:mahjong-red-dragon	Madzsong vörös sárkány	játék kínai madzsong vörös
+drawn:flower-playing-cards	Virágos kártyajáték	japán játék kártya virág
+drawn:yo-yo	Jojó	játék jojózik
+drawn:water-pistol	Vízipisztoly	fegyver játékpisztoly kézifegyver pisztoly revolver
+drawn:mirror-ball	Tükörgömb	buli csillám diszkó diszkógömb tánc
+drawn:piata	Pinyáta	buli cukor édesség mexikó ünnepség
+drawn:party-popper	Partikellékek	buli bulizik konfetti partizik party szerpentin szilveszter születésnap ünnep ünnepel ünnepi hangulat ünneplés
+drawn:confetti-ball	Konfetti	buli parti party születésnap ünnep ünnepi hangulat ünneplés
+drawn:fireworks	Tűzijáték	ünnep ünnepi hangulat ünneplés
+drawn:sparkler	Csillagszóró	tűzijáték ünnep ünnepi hangulat ünneplés
+drawn:firecracker	Petárda	dinamit fény pukkan robban robbanószer szikra tűz tüzijáték tűzijáték
+drawn:christmas-tree	Karácsonyfa	fa fenyő fenyőfa karácsony ünnep ünnepi hangulat ünneplés
+drawn:jack-o-lantern	Töklámpás	halloween töklámpa ünnep ünnepi hangulat ünneplés
+drawn:pine-decoration	Fenyődekoráció	bambusz fenyő japán növény ünnep ünnepi hangulat ünneplés
+drawn:tanabata-tree	Tanabata ünnepi fa	fa japán ünnep ünnepi hangulat ünneplés
+drawn:carp-streamer	Rizspapír pontyok	hal lobogó ponty rizspapír ünnep ünnepi hangulat ünneplés
+drawn:japanese-dolls	Japán babák	baba figura japán ünnep ünnepi hangulat ünneplés
+drawn:wind-chime	Szélharang	csengő harang harangjáték szél szélcsengő ünnep ünnepi hangulat ünneplés
+drawn:moon-viewing-ceremony	Holdünnep	hold ünnep ünnepi hangulat ünneplés
+drawn:red-envelope	Piros boríték	ajándék hong bao hóngbāo lai see pénz szerencse szerencsehozó
+drawn:reminder-ribbon	Emlékező szalag	emlékezés megemlékezés sárga szalag szalag
+drawn:automobile	Autó	jármű kocsi közlekedés vezet vezetés
+drawn:oncoming-automobile	Érkező autó	autó érkező jármű kocsi közlekedés vezet
+drawn:sport-utility-vehicle	Szabadidőautó	autó jármű közlekedés lakókocsi suv SUV szabadidő-autó terepjáró utcai terepjáró városi terepjáró vezet
+drawn:pickup-truck	Kisteherautó	autó furgon kocsi pick-up pickup szállítás
+drawn:taxi	Taxi	autó jármű közlekedés személyszállítás
+drawn:oncoming-taxi	Érkező taxi	érkező jármű közlekedés személyszállítás taxi
+drawn:police-car	Rendőrautó	autó jármű járőrautó közlekedés rendőr rendőrség
+drawn:oncoming-police-car	Érkező rendőrautó	autó érkező jármű járőrautó közlekedés rendőrautó rendőrség
+drawn:ambulance	Mentő	jármű közlekedés mentőautó
+drawn:fire-engine	Tűzoltóautó	jármű közlekedés tűz tűzoltó tűzoltóság
+drawn:oncoming-bus	Érkező busz	busz érkezés jármű közlekedés
+drawn:trolleybus	Trolibusz	busz jármű közlekedés troli
+drawn:minibus	Mikrobusz	busz jármű kisbusz közlekedés minibusz teherautó vezet
+drawn:delivery-truck	Teherautó	autó jármű költözés költöztetés közlekedés szállítás teherfuvarozás
+drawn:articulated-lorry	Billenős teherautó	autó fuvar fuvaroz jármű kamion költözik költöztetés közlekedés szállít szállítás teherautó teherfuvarozás vezet
+drawn:tractor	Traktor	jármű
+drawn:racing-car	Versenyautó	autó Forma-1 közlekedés verseny versenyzés
+drawn:motorcycle	Motorkerékpár	közlekedési eszköz motor sport verseny versenyzés
+drawn:motor-scooter	Robogó	jármű közlekedés motor Vespa
+drawn:auto-rickshaw	Motoros riksa	riksa tuk tuk
+drawn:bicycle	Kerékpár	bicikli biciklis biciklizik jármű kerékpáros kerékpározik közlekedés spinning sport teker tekerés
+drawn:kick-scooter	Roller	közlekedés
+drawn:manual-wheelchair	Kézi hajtású kerekesszék	akadálymentesség kerekesszék tolókocsi tolószék
+drawn:motorized-wheelchair	Motoros kerekesszék	akadálymentesség kerekesszék
+drawn:locomotive	Mozdony	gőz gőzmozdony jármű játékmozdony játékvasút közlekedés utazás vasút vonat
+drawn:railway-car	Vasúti kocsi	elektromos kocsi közlekedés vasút villamos vonat
+drawn:high-speed-train	Gyorsvasút	gyorsvonat jármű közlekedés személyszállítás vasút
+drawn:bullet-train	Golyóorrú gyorsvasút	golyóorrú gyorsvonat jármű közlekedés nagysebességű sebes személyszállítás vasút vonat
+drawn:train	Vonat	jármű közlekedés vasút
+drawn:metro	Metró	földalatti jármű közlekedés utazás
+drawn:light-rail	Hév	jármű közlekedés metró vasút
+drawn:tram	Villamos	hév jármű közlekedés közlekedési eszköz metró nagyvárosi közlekedés személyszállítás
+drawn:tram-car	Villamoskocsi	jármű kocsi közlekedés villamos
+drawn:monorail	Egysínű vasút	jármű közlekedés közlekedési eszköz személyszállítás vasút vonat
+drawn:mountain-railway	Hegyi vasút	jármű kocsi közlekedés vasút
+drawn:suspension-railway	Függővasút	függő jármű közlekedés vasút
+drawn:mountain-cableway	Hegyi felvonó	hegyi jármű kábelvasút közlekedés sílift
+drawn:aerial-tramway	Kötélpályás felvonó	jármű kábelvasút kötélpálya közlekedés levegő
+drawn:airplane	Repülőgép	közlekedés légi jármű repül repülő utazás
+drawn:small-airplane	Kisrepülő	közlekedés légi jármű repülő repülőgép személyszállítás
+drawn:airplane-departure	Repülőgép indulása	felszállás indulás jármű közlekedés légi jármű repülő repülőgép utasfelvétel
+drawn:airplane-arrival	Repülőgép érkezése	érkezés közlekedés légi jármű leszállás repülőgép
+drawn:helicopter	Helikopter	jármű közlekedés légi jármű utazás
+drawn:speedboat	Motoros siklócsónak	csónak hajó kishajó közlekedés motorcsónak vízi jármű
+drawn:motor-boat	Motorcsónak	csónak hajó jacht közlekedés utasszállítás
+drawn:ferry	Komp	hajó közlekedés utasszállítás
+drawn:passenger-ship	Utasszállító hajó	csónak hajó jármű közlekedés utasszállítás vízi jármű
+drawn:ship	Hajó	közlekedés óceánjáró utasszállítás utazás vízi jármű
+drawn:anchor	Vasmacska	hajózás horgony kikötés lehorgonyoz
+drawn:ring-buoy	Mentőöv	biztonság életmentő lebeg megment
+drawn:wheel	Kerék	abroncs felni fordul gumiabroncs kör
+drawn:horizontal-traffic-light	Vízszintes közlekedési lámpa	kereszteződés közlekedési lámpa
+drawn:vertical-traffic-light	Függőleges közlekedési lámpa	kereszteződés közlekedési lámpa
+drawn:police-car-light	Rendőrautó villogója	autó forgó jármű lámpa mentő rendőr riaszt sziréna tűzoltó vészhelyzet villogó
+drawn:bus-stop	Buszmegálló	busz megálló
+drawn:briefcase	Aktatáska	iroda
+drawn:file-folder	Fájlmappa	fájl mappa
+drawn:open-file-folder	Nyitott fájlmappa	dosszié fájl mappa nyitott
+drawn:card-index-dividers	Kartotékelválasztók	elválasztók kartoték katalógus
+drawn:card-file-box	Kartotékdoboz	akták doboz kartoték
+drawn:file-cabinet	Iratszekrény	akták iratok irattár iroda szekrény
+drawn:wastebasket	Papírkosár	szemeteskosár
+drawn:card-index	Forgó névjegykártyatartó	forgó kártya névjegykártya névjegykártyatartó rolodex tartó
+drawn:tear-off-calendar	Fali naptár	falinaptár naptár
+drawn:spiral-calendar	Spirálos naptár	naptár spirál tömb
+drawn:newspaper	Újság	hírek újságos
+drawn:rolled-up-newspaper	Feltekert újság	feltekert papír újság
+drawn:chart-increasing	Növekvő diagram	adat diagram emelkedés emelkedő felfelé gráf növekedés trend
+drawn:chart-decreasing	Csökkenő diagram	adat csökkenés diagram esik gráf lefelé negatív trend
+drawn:bar-chart	Oszlopdiagram	ábra adat diagram grafikon oszlop sáv
+drawn:chart-increasing-with-yen	Növekvő jendiagram	bank diagram emelkedés felfelé jen növekedés pénz pénznem piac trend valuta
+drawn:e-mail	E-mail	email levél
+drawn:incoming-envelope	Beérkező boríték	beérkező bejövő boríték e-mail fogadás kézbesíteni küldött levél posta
+drawn:envelope-with-arrow	Boríték nyíllal	boríték e-mail elküldött kimenő levél nyíl posta
+drawn:outbox-tray	Kimenő tálca	doboz e-mail elküldött email kimenő levél posta tálca
+drawn:inbox-tray	Beérkező tálca	beérkező doboz e-mail email fogadás levél posta tálca
+drawn:ballot-box-with-ballot	Urna szavazólappal	doboz szavazás urna
+drawn:ribbon	Szalag	masni ünnep ünnepi hangulat ünneplés
+drawn:nazar-amulet	Nazar amulett	amulett bűbáj gonoszűző gyöngy kék nazar rontás szem talizmán
+drawn:hamsa	Hamsza	amulett Fatima kéz Mária Mirjam védelem

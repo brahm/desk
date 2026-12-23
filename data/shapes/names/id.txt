@@ -1,0 +1,1085 @@
+drawn:chair	Bangku	duduk kursi kursi kayu
+drawn:couch-and-lamp	Sofa dan lampu	hotel istirahat lampu santai sofa
+drawn:bed	Tempat tidur	hotel kasur tidur
+drawn:bathtub	Bathtub	bak mandi
+drawn:shower	Shower	air mandi
+drawn:toilet	Toilet	kakus kamar kecil kamar mandi
+drawn:door	Pintu	
+drawn:window	Jendela	bingkai bukaan dinding kaca kosen lubang pemadangan transparan udara segar
+drawn:mirror	Cermin	berias bersolek dandan kaca pantulan refleksi reflektor rias wajah spekulum
+drawn:elevator	Elevator	aksesibilitas alat transportasi kerekan lift lift penumpang transportasi vertikal
+drawn:ladder	Tangga	alat panjat anak tangga panjat tangga kayu
+drawn:basket	Keranjang	berkebun cucian pertanian piknik
+drawn:bucket	Ember	angkut air cuci baju ember biru tempat air tong wadah
+drawn:broom	Sapu	bersih-bersih membersihkan menyapu penyihir sapu terbang tukang sihir
+drawn:sponge	Spons	berpori bersih-bersih membersihkan menyerap merendam
+drawn:soap	Sabun	batang bersih buih busa mandi membersihkan menyabuni sabun batangan sabun padat wadah sabun
+drawn:bubbles	Gelembung	bawah air bersih buih busa mutiara sabun sendawa
+drawn:toothbrush	Sikat gigi	bersih gigi gigi dan mulut gosok gigi higienis kamar mandi mandi pembersih perlengkapan mandi sikat
+drawn:lotion-bottle	Botol losion	krim losion lotion moisturizer pelembap sampo shampo tabir surya
+drawn:razor	Pisau cukur	bercukur cukur silet tajam
+drawn:roll-of-paper	Gulungan kertas	lap tisu tisu rol tisu toilet
+drawn:plunger	Penyedot wc	alat mampet penyedot toilet tukang ledeng wc
+drawn:mouse-trap	Perangkap tikus	jebakan jepretan jerat keju menjebak penjebak perangkap umpan
+drawn:safety-pin	Peniti	popok punk rock
+drawn:umbrella	Payung	cuaca hujan pakaian
+drawn:closed-umbrella	Payung tertutup	cuaca hujan pakaian payung
+drawn:umbrella-with-rain-drops	Payung dengan tetesan hujan	cuaca hujan pakaian payung
+drawn:umbrella-on-ground	Payung di tanah	cuaca hujan matahari payung
+drawn:glasses	Kacamata	kaca mata pakaian
+drawn:sunglasses	Kacamata hitam	gelap kacamata mata
+drawn:goggles	Kacamata renang	berenang diving las mata mengelas menyelam pelindung scuba selam
+drawn:t-shirt	Kaos	akhir pekan baju belanja biru kasual kaus kerah pakaian t-shirt
+drawn:womans-clothes	Pakaian wanita	baju belanja blus pakaian perempuan wanita
+drawn:running-shirt	Kaos lari	kaos lari selempang
+drawn:jeans	Celana jeans	akhir pekan baju belanja biru celana celana panjang denim jeans jins kasual pakaian
+drawn:shorts	Celana pendek	baju renang berenang celana pakaian dalam pakaian renang renang
+drawn:dress	Gaun	baju belanja mewah pakaian
+drawn:coat	Mantel	berlapis dingin jaket tebal
+drawn:lab-coat	Jas laboratorium	baju dokter dr eksperimen ilmuwan jaket lab pakaian percobaan putih
+drawn:safety-vest	Rompi pengaman	darurat keamanan keselamatan pengaman rompi
+drawn:scarf	Syal	dingin leher
+drawn:gloves	Sarung tangan	tangan
+drawn:socks	Kaus kaki	kaki kaos stocking stoking
+drawn:necktie	Dasi	baju bekerja karyawan kemeja kerja serius
+drawn:kimono	Kimono	baju nyaman pakaian
+drawn:sari	Sari	baju gaun pakaian
+drawn:martial-arts-uniform	Seragam beladiri	bela diri judo karate olahraga seragam seragam bela diri silat taekwondo
+drawn:one-piece-swimsuit	Pakaian renang one-piece	baju renang berenang one-piece pakaian renang renang
+drawn:bikini	Bikini	baju renang kolam renang pakaian pantai renang
+drawn:briefs	Celana renang	baju renang one-piece pakaian dalam pakaian renang
+drawn:mans-shoe	Sepatu pria	aksesoris belanja kaki pakaian pria sepatu sepatu coklat
+drawn:running-shoe	Sepatu lari	atletik kets olah raga pakaian sepatu sepatu olah raga
+drawn:hiking-boot	Sepatu boot untuk mendaki	backpacking boot bot camping cokelat hiking kemping luar ruangan mendaki sepatu
+drawn:flat-shoe	Sepatu flat	flats nyaman sandal selop selop sepatu sepatu balet sepatu datar teplek
+drawn:high-heeled-shoe	Sepatu hak tinggi	belanja hak mode pakaian sepatu wanita
+drawn:womans-sandal	Sandal wanita	belanja pakaian perempuan sandal sepatu wanita
+drawn:womans-boot	Sepatu bot wanita	belanja bot pakaian perempuan sepatu bot wanita
+drawn:ballet-shoes	Sepatu balet	balet menari tari tarian
+drawn:thong-sandal	Sandal jepit	alas kaki benda karet murah pantai sandal sendal sepatu zōri
+drawn:crown	Mahkota	bangsawan darah biru keluarga raja ningrat pakaian raja ratu tahta topi
+drawn:womans-hat	Topi wanita	pakaian pesta kebun pita topi wanita
+drawn:top-hat	Topi tinggi	baju formal mewah pakaian sulap tophat topi
+drawn:graduation-cap	Topi wisuda	lulus pakaian perayaan toga topi topi sarjana wisuda
+drawn:billed-cap	Topi berlidah	topi topi bisbol
+drawn:military-helmet	Helm tentara	angkatan darat helm helm baja militer pejuang pelindung prajurit topi baja topi perang
+drawn:rescue-workers-helmet	Helm dengan palang putih	bantuan helm muka P3K palang pekerja penyelamatan pertolongan salib topi wajah
+drawn:purse	Dompet	belanja koin pakaian tas tas kecil
+drawn:handbag	Tas jinjing	aksesoris belanja pakaian tas tas tangan wanita
+drawn:clutch-bag	Kantung	dompet wanita pakaian tas tas baju tas tangan tas wanita
+drawn:shopping-bags	Tas belanja	belanja hotel tas
+drawn:backpack	Tas sekolah	pakaian ransel sekolah tas
+drawn:luggage	Koper	bepergian berkemas jalan-jalan mengepak roda tas
+drawn:lipstick	Lipstik	dandan kencan kosmetik pacaran
+drawn:nail-polish	Poles kuku	badan cat kuku kosmetik kuku kuteks manikur perawatan salon tubuh
+drawn:hair-pick	Sisir garpu	afro Afro jepit rambut rambut sisir
+drawn:ring	Cincin	berlian romantis
+drawn:gem-stone	Batu permata	berlian perkawinan permata pernikahan romantis tunangan uang
+drawn:folding-hand-fan	Kipas tangan lipat	adem angin kepakan kipas kipas tangan malu menari panas penyejuk sejuk tari tarian
+drawn:prayer-beads	Tasbih	agama berdoa doa kalung pakaian rosario
+drawn:kitchen-knife	Pisau dapur	alat hocho masak pisau senjata
+drawn:spoon	Sendok	alat makan makan peralatan makan
+drawn:fork-and-knife	Garpu dan pisau	alat makan garpu lapar makan masak pisau
+drawn:fork-and-knife-with-plate	Garpu dan pisau dengan piring	garpu makan makan malam masak memasak piring pisau
+drawn:chopsticks	Sumpit	hashi
+drawn:jar	Toples	bumbu habis kosong menyimpan saus wadah
+drawn:amphora	Amphora	akuarius Aquarius kendi memasak minuman vas zodiak
+drawn:teapot	Teko	makanan minum seduh teh
+drawn:hot-beverage	Minuman hangat	kafein kopi mengepul minuman panas teh
+drawn:wine-glass	Gelas anggur	alkohol bar gelas klub minum minuman minuman keras restoran wine
+drawn:cocktail-glass	Gelas cocktail	bar gelas koktail minuman
+drawn:coin	Koin	dinar dolar duit emas euro harta karun kaya logam perak uang
+drawn:money-bag	Kantung uang	bayar dolar kantong kas pembayaran uang
+drawn:dollar-banknote	Uang kertas dolar	bank dolar kas mata uang uang uang kertas
+drawn:euro-banknote	Uang kertas euro	duit eropa euro kas mata uang mata uang eropa uang uang kertas uang kertas eropa
+drawn:pound-banknote	Uang kertas pound	duit inggris mata uang mata uang inggris pound uang uang kertas uang kertas inggris
+drawn:yen-banknote	Uang kertas yen	bank kas mata uang uang uang kertas yen
+drawn:money-with-wings	Uang bersayap	dolar mata uang amerika sayap terbang uang uang kertas uang kertas amerika
+drawn:credit-card	Kartu kredit	bank kartu kredit uang
+drawn:receipt	Kuitansi	akuntansi bon bukti bukti pembayaran faktur kwitansi pembukuan resi tagihan tanda terima
+drawn:shopping-cart	Troli belanja	belanja troli
+drawn:watch	Jam tangan	arloji jam waktu
+drawn:alarm-clock	Jam weker	alarm jam
+drawn:stopwatch	Stopwatch	jam
+drawn:timer-clock	Penghitung waktu	jam pewaktu
+drawn:mantelpiece-clock	Jam perapian	jam
+drawn:three-oclock	Jam tiga tepat	00 3 3:00 3.00 jam tepat tiga
+drawn:ten-oclock	Jam sepuluh tepat	00 10 10:00 10.00 jam sepuluh tepat
+drawn:hourglass-done	Jam pasir	pasir pewaktu waktu
+drawn:hourglass-not-done	Jam pasir yang bergerak	jam pasir pewaktu waktu
+drawn:mobile-phone	Ponsel	seluler telepon
+drawn:telephone	Telepon	telefon
+drawn:telephone-receiver	Gagang telepon	komunikasi penerima telepon
+drawn:pager	Pager	komunikasi
+drawn:fax-machine	Mesin faks	faksimili komunikasi
+drawn:battery	Baterai	
+drawn:low-battery	Baterai lemah	baterai baterai hampir habis daya lemah elektronik energi lemah
+drawn:electric-plug	Steker	listrik
+drawn:light-bulb	Bohlam	bola lampu cahaya elektrik ide komik lampu
+drawn:flashlight	Lampu senter	alat cahaya listrik senter
+drawn:candle	Lilin	cahaya
+drawn:diya-lamp	Lampu diya	diya lampu lentera minyak
+drawn:red-paper-lantern	Lampion merah	bar cahaya jepang lentera lentera kertas merah merah
+drawn:laptop	Komputer laptop	komputer PC personal
+drawn:desktop-computer	Komputer desktop	desktop komputer monitor
+drawn:printer	Printer	komputer
+drawn:keyboard	Keyboard	komputer papan ketik
+drawn:computer-mouse	Mouse komputer	komputer mouse tetikus
+drawn:floppy-disk	Disket	disk komputer
+drawn:optical-disk	Disk optik	blu-ray cd disk dvd komputer optik
+drawn:television	Televisi	layar tv tv tv tabung video
+drawn:radio	Radio	hiburan video
+drawn:camera	Kamera	video
+drawn:camera-with-flash	Kamera dengan flash	flash kamera video
+drawn:video-camera	Kamera video	kamera merekam rekam video
+drawn:movie-camera	Kamera film	film kamera sinema
+drawn:film-projector	Proyektor film	film proyektor sinema video
+drawn:videocassette	Kaset video	pita vhs video
+drawn:hammer	Palu	alat
+drawn:axe	Kapak	belah kampak kayu potong
+drawn:pick	Beliung	alat tambang
+drawn:hammer-and-pick	Palu dan beliung	alat beliung palu
+drawn:hammer-and-wrench	Palu dan kunci inggris	alat kunci inggris palu
+drawn:wrench	Kunci inggris	alat
+drawn:screwdriver	Obeng	alat obeng lurus obeng minus peralatan perkakas
+drawn:nut-and-bolt	Mur dan baut	alat baut mur
+drawn:carpentry-saw	Gergaji kayu	alat benda gergaji kayu pangkas perkakas potong tajam tukang kayu
+drawn:clamp	Klem	alat pengompres penjepit
+drawn:hook	Kait	cantelan cantolan kail kaitan kurva pengait titik jual
+drawn:toolbox	Kotak perkakas	kotak kotak merah mekanik perkakas peti
+drawn:magnet	Magnet	bentuk u daya tarik ketertarikan ladam magnetik magnetis positif negatif tapal kuda tarik-menarik tarikan tertarik
+drawn:link	Tautan	rangkaian
+drawn:broken-chain	Rantai putus	ikatan lepas putus rantai
+drawn:chains	Rantai	
+drawn:key	Kunci	buka kunci kata sandi sandi
+drawn:old-key	Kunci antik	antik gembok kunci petunjuk
+drawn:locked	Gembok	privasi terkunci tutup
+drawn:unlocked	Gembok terbuka	buka gembok terbuka tidak digembok tidak terkunci
+drawn:locked-with-key	Gembok terkunci dengan kunci	aman gembok kunci tutup
+drawn:locked-with-pen	Gembok terkunci dengan pena	gembok pena privasi tinta ujung pena
+drawn:shield	Perisai	senjata
+drawn:dagger	Belati	pisau senjata
+drawn:crossed-swords	Pedang bersilang	pedang senjata silang
+drawn:bow-and-arrow	Busur dan panah	busur olahraga panah pemanah sagitarius Sagitarius senjata zodiak
+drawn:boomerang	Bumerang	aborigin australia berbalik melambung senjata senjata lempar senjata tradisional
+drawn:bomb	Bom	bahaya komik ledakan
+drawn:fire-extinguisher	Alat pemadam api ringan	alat pemadam alat pemadam kebakaran api padam pemadam pemadam kebakaran
+drawn:magnifying-glass-tilted-left	Kaca pembesar arah kiri	alat kaca pembesar penelusuran
+drawn:magnifying-glass-tilted-right	Kaca pembesar arah kanan	alat kaca pembesar penelusuran
+drawn:scissors	Gunting	alat potong
+drawn:bell	Lonceng	bunyi gereja istirahat suara
+drawn:bellhop-bell	Bel meja	bel hotel lonceng
+drawn:envelope	Amplop	email surat
+drawn:package	Paket	kiriman kotak parsel pengiriman
+drawn:postbox	Kotak pos	kotak surat surat
+drawn:closed-mailbox-with-raised-flag	Kotak surat tertutup dengan bendera terangkat	kotak surat surat tertutup
+drawn:open-mailbox-with-lowered-flag	Kotak surat terbuka dengan bendera turun	kotak surat surat terbuka turun
+drawn:label	Label	
+drawn:placard	Plakat	demonstrasi kartu papan penanda papan tanda pemberitahuan pengumuman protes
+drawn:identification-card	Kartu identitas	identitas kartu keamanan kredensial KTP paspor pengenal SIM
+drawn:wrapped-gift	Kado	bungkusan hadiah kotak perayaan
+drawn:balloon	Balon	perayaan ulang tahun
+drawn:teddy-bear	Boneka beruang	beruang boneka empuk mainan teddy bear
+drawn:nesting-dolls	Boneka bersarang	babushka bersarang boneka boneka kayu boneka matryoshka rusia
+drawn:crystal-ball	Bola kristal	alat bola dongeng fantasi kristal ramalan
+drawn:magic-wand	Tongkat ajaib	penyihir pesulap sihir sulap tongkat sihir
+drawn:sewing-needle	Jarum jahit	benang jahit jahitan jarum lancip menjahit penjahit runcing sulaman tajam
+drawn:thread	Benang	gulungan jahit jarum kelos menjahit tali
+drawn:yarn	Gulungan benang	benang bola crochet menyulam merajut rajut sulam
+drawn:knot	Simpul	belitan buhul ikatan kusut puntiran tali tambang
+drawn:cigarette	Rokok	merokok
+drawn:coffin	Peti mati	kematian vampir
+drawn:headstone	Batu nisan	kuburan makam mati meninggal nisan pekuburan pemakaman wafat
+drawn:funeral-urn	Guci abu	abu guci kematian kendi penguburan
+drawn:moai	Moai	moyai patung wajah
+drawn:barber-pole	Tanda salon	potong rambut salon tiang
+drawn:oil-drum	Drum minyak	drum minyak
+drawn:fuel-pump	Pompa bahan bakar	bahan bakar bensin pompa SPBU stasiun
+drawn:wood	Kayu	batang kayu batang pohon gelondong kayu bakar kayu bulat kayu pohon potongan kayu
+drawn:brick	Batu bata	bata dinding lempung mortar semen tanah liat tanah merah
+drawn:seat	Kursi	bangku duduk tempat duduk
+drawn:dog	Anjing	binatang hewan peliharaan
+drawn:dog-face	Wajah anjing	anjing binatang hewan mamalia muka wajah
+drawn:poodle	Pudel	anjing binatang bulu lembut hewan
+drawn:guide-dog	Anjing pemandu	aksesibilitas buta memandu panduan pemandu tunanetra
+drawn:service-dog	Anjing pembimbing	aksesibilitas anjing bantuan bimbingan layanan pemandu pembimbing
+drawn:wolf	Serigala	binatang hewan muka wajah
+drawn:fox	Rubah	hewan muka wajah
+drawn:raccoon	Rakun	binatang cekatan cerdik hewan licik lihai pandai penasaran pintar
+drawn:cat	Kucing	anak kucing binatang hewan peliharaan
+drawn:cat-face	Wajah kucing	anak kucing binatang hewan kucing muka peliharaan wajah
+drawn:black-cat	Kucing hitam	binatang hewan hitam kesialan kucing meong mitos nasib buruk sial takhayul
+drawn:lion	Singa	alfa aum binatang hewan kuat Leo muka safari surai wajah zodiak
+drawn:tiger	Harimau	besar binatang hewan kebun binatang kucing macan predator
+drawn:tiger-face	Wajah harimau	besar binatang harimau hewan kucing macan muka predator wajah
+drawn:leopard	Macan tutul	besar binatang hewan kebun binatang predator
+drawn:horse	Kuda	balap binatang hewan pacuan
+drawn:horse-face	Wajah kuda	binatang hewan kuda mamalia muka wajah
+drawn:unicorn	Unicorn	muka wajah
+drawn:donkey	Keledai	binatang bodoh hewan himar kedelai kelede keras kepala mamalia tendang
+drawn:zebra	Zebra	belang binatang hewan
+drawn:deer	Rusa	binatang hewan
+drawn:moose	Rusa besar	binatang elk hewan mamalia moose rusa tanduk
+drawn:bison	Bison	bison Eropa hewan kawanan kerbau
+drawn:cow	Sapi	binatang hewan moo susu
+drawn:cow-face	Wajah sapi	binatang hewan moo muka peternakan sapi susu wajah
+drawn:ox	Lembu	banteng binatang hewan taurus zodiak
+drawn:water-buffalo	Kerbau	air binatang hewan
+drawn:pig	Babi	babi betina binatang hewan peternakan
+drawn:pig-face	Wajah babi	babi bakon binatang hewan muka wajah
+drawn:boar	Babi hutan	babi binatang hewan
+drawn:ram	Domba jantan	aries binatang domba hewan kebun binatang mamalia tanduk zodiak
+drawn:ewe	Domba betina	betina binatang bulu lembut domba hewan peternakan wol
+drawn:goat	Kambing	binatang capricorn hewan peternakan susu zodiak
+drawn:camel	Unta	binatang dromedari gurun hewan punuk satu
+drawn:two-hump-camel	Unta berpunuk dua	baktrian binatang dua gurun hewan punuk unta
+drawn:llama	Llama	alpaca alpaka binatang guanaco guanako hewan vikuna wol
+drawn:giraffe	Jerapah	binatang bintik hewan
+drawn:elephant	Gajah	binatang hewan
+drawn:mammoth	Mamut	berbulu besar binatang gading hewan punah raksasa
+drawn:rhinoceros	Badak	binatang hewan
+drawn:hippopotamus	Kuda nil	binatang hewan nil
+drawn:mouse	Tikus putih	binatang hewan tikus
+drawn:mouse-face	Wajah tikus	binatang hewan muka tikus wajah
+drawn:rat	Tikus	binatang hewan
+drawn:hamster	Hamster	binatang hewan hewan peliharaan muka wajah
+drawn:rabbit	Kelinci	binatang hewan hewan peliharaan
+drawn:rabbit-face	Wajah kelinci	binatang hewan hewan peliharaan kelinci muka wajah
+drawn:chipmunk	Tupai	binatang hewan
+drawn:beaver	Biwara	bendungan berang-berang binatang gigi hewan
+drawn:hedgehog	Landak	berduri binatang hewan
+drawn:bat	Kelelawar	binatang hewan vampir
+drawn:bear	Beruang	binatang grizzly hewan madu muka wajah
+drawn:polar-bear	Beruang kutub	arktika beruang putih
+drawn:koala	Koala	australia bawah beruang binatang hewan marsupial muka wajah
+drawn:panda	Panda	bambu binatang hewan muka wajah
+drawn:sloth	Kungkang	lamban lambat lelet malas pelan
+drawn:otter	Berang-berang	bahagia ceria gembira memancing ikan menangkap ikan
+drawn:skunk	Sigung	bau busuk
+drawn:kangaroo	Kanguru	anak kanguru berkantung binatang hewan kangguru lompat loncat marsupial
+drawn:badger	Musang	binatang hewan luak luwak madu pengganggu
+drawn:monkey	Monyet	binatang hewan pisang
+drawn:monkey-face	Wajah monyet	binatang hewan monyet muka wajah
+drawn:gorilla	Gorila	binatang hewan kingkong
+drawn:orangutan	Orangutan	beruk binatang hewan kera monyet
+drawn:paw-prints	Jejak kaki hewan	cakar jejak jejak hewan kaki
+drawn:turkey	Kalkun	binatang burung hewan thanksgiving
+drawn:chicken	Ayam	binatang burung hewan ornitologi
+drawn:rooster	Ayam jago	ayam binatang burung hewan ornitologi
+drawn:hatching-chick	Itik menetas	anak ayam ayam bayi binatang hewan menetas telur
+drawn:baby-chick	Itik bayi	anak ayam ayam bayi binatang burung hewan ornitologi
+drawn:front-facing-baby-chick	Itik bayi menghadap ke depan	anak ayam ayam bayi binatang hewan ornitologi
+drawn:bird	Burung	binatang hewan ornitologi
+drawn:penguin	Pinguin	antarktika binatang burung hewan ornitologi
+drawn:dove	Merpati	binatang burung damai hewan ornitologi terbang
+drawn:eagle	Elang	binatang burung hewan ornitologi
+drawn:duck	Bebek	binatang burung hewan ornitologi
+drawn:swan	Angsa leher panjang	anak angsa angsa angsa muda binatang buruk rupa burung hewan itik ornitologi soang
+drawn:goose	Angsa leher pendek	angsa binatang burung gericau hewan konyol ornitologi
+drawn:owl	Burung hantu	bijaksana binatang burung hewan ornitologi
+drawn:dodo	Dodo	besar binatang burung hewan Mauritius ornitologi punah
+drawn:flamingo	Flamingo	anggun binatang burung flamboyan hewan ornitologi tropikal tropis
+drawn:peacock	Merak	bangga binatang burung cantik hewan merak betina ornitologi pamer sok sombong warna-warni
+drawn:parrot	Nuri	bajak laut bicara binatang burung hewan kakatua ornitologi
+drawn:blackbird	Burung hitam	binatang burung gagak hewan hitam ornitologi paruh
+drawn:phoenix-bird	Phoenix	abadi bangkit burung api fantasi hidup kembali kekal kelahiran kembali lahir kembali reinkarnasi
+drawn:feather	Bulu	bulu ayam burung pena bulu penerbangan ringan
+drawn:wing	Sayap	bidadari bulu burung malaikat melayang mitologi mitos penerbangan terbang
+drawn:frog	Katak	binatang hewan kodok muka wajah
+drawn:crocodile	Buaya	binatang hewan kebun binatang
+drawn:turtle	Kura-kura	binatang hewan penyu reptil terrapin
+drawn:lizard	Kadal	binatang cicak hewan reptil
+drawn:snake	Ular	binatang hewan ofiukus pembawa reptil zodiak
+drawn:dragon-face	Wajah naga	binatang dongeng hewan mistis muka naga wajah
+drawn:dragon	Naga	binatang dongeng hewan kisah ksatria peri
+drawn:sauropod	Sauropod	brachiosaurus brontosaurus dinosaur diplodocus
+drawn:t-rex	T-Rex	dinosaurus Rex T Tyrannosaurus
+drawn:spouting-whale	Ikan paus menyembur	binatang hewan laut muka pantai paus samudra sembur wajah
+drawn:whale	Ikan paus	binatang hewan laut pantai paus samudra
+drawn:dolphin	Lumba-lumba	binatang hewan laut pantai samudra
+drawn:seal	Anjing laut	binatang hewan laut samudra singa
+drawn:fish	Ikan	binatang hewan makan malam memancing pisces zodiak
+drawn:tropical-fish	Ikan tropis	binatang hewan ikan tropis
+drawn:blowfish	Ikan gembung	binatang hewan ikan
+drawn:shark	Hiu	binatang hewan ikan
+drawn:octopus	Gurita	binatang hewan laut mahluk samudra
+drawn:spiral-shell	Cangkang spiral	cangkang kerang laut pantai spiral
+drawn:coral	Terumbu karang	karang koral laut lautan perubahan iklim samudra
+drawn:jellyfish	Ubur-ubur	akuarium binatang hewan invertebrata jeli kehidupan laut lautan penyengat plankton samudra sengat tentakel
+drawn:crab	Kepiting	Cancer zodiak
+drawn:lobster	Lobster	binatang bisque boga bahari capit hewan seafood
+drawn:shrimp	Udang	binatang hewan ikan bercangkang makanan
+drawn:squid	Cumi-cumi	binatang cumi hewan makanan moluska
+drawn:oyster	Tiram	menyelam mutiara selam
+drawn:snail	Siput	alam binatang hewan keong
+drawn:butterfly	Kupu-kupu	cantik serangga
+drawn:bug	Serangga kecil	binatang hewan kebun serangga taman
+drawn:ant	Semut	binatang hewan kebun serangga taman
+drawn:honeybee	Lebah madu	alam binatang hewan lebah madu musim semi serangga
+drawn:beetle	Kumbang	binatang hewan serangga
+drawn:lady-beetle	Kumbang betina	alam binatang hewan kebun kepik perempuan serangga taman wanita
+drawn:cricket	Jangkrik	belalang hama insek serangga
+drawn:cockroach	Kecoak	binatang coro hama hewan kecoa lipas serangga sungut
+drawn:spider	Laba-laba	binatang hewan serangga
+drawn:spider-web	Jaring laba-laba	laba-laba sarang
+drawn:scorpion	Kalajengking	Scorpio Scorpius zodiak
+drawn:mosquito	Nyamuk	demam gigitan nyamuk malaria penyakit sakit panas serangga virus
+drawn:fly	Lalat	belatung bersayap binatang busuk hama hewan penyakit serangga terbang
+drawn:worm	Cacing	annelida binatang cacing tanah hermafrodit hewan melata parasit
+drawn:microbe	Mikroba	ameba amuba bakteri ilmu pengetahuan sains virus
+drawn:empty-nest	Sarang burung kosong	bersarang cabang ranting rumah sarang sarang burung
+drawn:nest-with-eggs	Sarang dengan telur	bersarang bertelur burung cabang ranting sarang telur telur biru
+drawn:sun	Matahari	angkasa cerah cuaca sinar terang
+drawn:new-moon	Bulan baru	angkasa bulan cuaca gelap
+drawn:first-quarter-moon	Bulan perbani awal	antariksa bulan kuartal luar angkasa perbani pertama
+drawn:full-moon	Bulan purnama	angkasa bulan cuaca purnama
+drawn:crescent-moon	Bulan sabit	angkasa bulan cuaca sabit
+drawn:star	Bintang medium putih	astronomi bintang medium putih
+drawn:glowing-star	Bintang bersinar	berkilau bersinar bintang cemerlang malam
+drawn:shooting-star	Bintang jatuh	angkasa bintang jatuh
+drawn:comet	Komet	antariksa luar angkasa meteor
+drawn:cloud-with-rain	Awan hujan	awan cuaca hujan
+drawn:cloud-with-snow	Awan salju	awan cuaca dingin salju
+drawn:cloud-with-lightning	Awan petir	awan cuaca kilat petir
+drawn:cloud-with-lightning-and-rain	Awan dengan petir dan hujan	awan cuaca hujan petir
+drawn:sun-behind-cloud	Matahari di balik awan	awan berawan cuaca matahari mendung
+drawn:sun-behind-rain-cloud	Matahari di balik awan hujan	awan cuaca hujan matahari
+drawn:tornado	Tornado	angin angin puyuh awan cuaca pusaran
+drawn:cyclone	Topan	berputar-putar cuaca pusaran pusing
+drawn:wind-face	Wajah tertiup angin	angin awan embusan muka tiupan wajah
+drawn:rainbow	Pelangi	cuaca hujan
+drawn:snowflake	Serpihan salju	cuaca dingin keping salju salju
+drawn:snowman-without-snow	Boneka salju tanpa salju	boneka cuaca dingin salju
+drawn:fire	Api	alat bakar kobaran panas
+drawn:droplet	Tetesan air	air alam cuaca dingin keringat komik tetesan
+drawn:water-wave	Ombak	air alam berselancar gelombang laut peselancar samudra selancar
+drawn:mountain	Gunung	
+drawn:snow-capped-mountain	Gunung dengan puncak bersalju	dingin gunung salju
+drawn:volcano	Gunung berapi	alam erupsi gunung gunung api
+drawn:rock	Batu	batu besar batu kali berat cadas keras padat solid
+drawn:evergreen-tree	Pohon hijau abadi	hijau pohon pohon pinus tanaman
+drawn:deciduous-tree	Pohon meranggas	gugur hijau pohon tanaman
+drawn:palm-tree	Pohon palem	palem pohon tanaman tropis
+drawn:cactus	Kaktus	padang pasir pohon tanaman
+drawn:seedling	Semai	daun muda tanaman tumbuhan tunas
+drawn:herb	Herba	daun herbal tanaman
+drawn:shamrock	Semanggi	clover daun irlandia shamrock tanaman tumbuhan
+drawn:four-leaf-clover	Empat daun semanggi	4 beruntung daun empat semanggi tanaman
+drawn:maple-leaf	Daun maple	daun gugur maple tanaman
+drawn:fallen-leaf	Daun berguguran	daun gugur tanaman
+drawn:leaf-fluttering-in-wind	Daun tertiup angin	angin daun tanaman terbang tiup
+drawn:sheaf-of-rice	Seikat padi	bulir gandum nasi padi tanaman
+drawn:potted-plant	Tanaman pot	dalam pot dekorasi menanam merawat pot rumah tumbuh tumbuhan
+drawn:bouquet	Karangan bunga	buket bunga romantis tanaman
+drawn:cherry-blossom	Sakura	bunga mekar musim semi tanaman
+drawn:rosette	Hiasan mawar	bros mawar tanaman
+drawn:lotus	Teratai	Buddhisme bunga damai Hinduisme kecantikan kembang kesucian ketenangan tenang
+drawn:rose	Mawar	bunga tanaman
+drawn:wilted-flower	Bunga layu	bunga bunga kering kecewa layu tanaman
+drawn:hibiscus	Kembang sepatu	bunga tanaman tumbuhan
+drawn:sunflower	Bunga matahari	bunga matahari tanaman
+drawn:blossom	Mekar	bunga bunga sitrus tanaman
+drawn:tulip	Tulip	bunga mekar tanaman tumbuhan
+drawn:hyacinth	Hyacinthus	bunga indigo kembang lavender lembayung lupin lupin biru mulut singa tanaman tumbuhan ungu violet
+drawn:mushroom	Jamur	mario bros tanaman
+drawn:red-apple	Apel merah	apel buah diet kesehatan makanan matang merah sehat
+drawn:pear	Pir	buah
+drawn:peach	Persik	buah peach
+drawn:cherries	Ceri	beri buah merah
+drawn:strawberry	Stroberi	beri buah
+drawn:blueberries	Blueberry	beri bilberry biru bluberi buah makanan
+drawn:grapes	Anggur	buah Dionysus
+drawn:melon	Melon	buah
+drawn:watermelon	Semangka	buah tanaman
+drawn:tangerine	Buah jeruk	buah c jeruk oranye vitamin
+drawn:lemon	Lemon	asam buah jeruk masam
+drawn:lime	Jeruk limau	asam buah jeruk jeruk nipis kecut koktail mojito salsa segar sitrus tequila tropis
+drawn:banana	Pisang	buah kalium potasium
+drawn:pineapple	Nanas	buah colada nenas pina tropikal tropis
+drawn:mango	Mangga	buah makanan tropis
+drawn:kiwi-fruit	Buah kiwi	buah kiwi makanan
+drawn:coconut	Kelapa	colada palem piña
+drawn:olive	Zaitun	makanan
+drawn:tomato	Tomat	buah makanan sayur
+drawn:avocado	Alpukat	alpuket avokad avokado buah makanan
+drawn:eggplant	Terung	sayuran terong
+drawn:potato	Kentang	makanan sayur sayuran
+drawn:carrot	Wortel	makanan sayur
+drawn:ear-of-corn	Bonggol jagung	jagung kebun labirin panen perkebunan telinga
+drawn:hot-pepper	Cabai pedas	cabai panas pedas
+drawn:bell-pepper	Paprika	bel cabai makanan sayuran
+drawn:cucumber	Ketimun	acar makanan sayuran timun
+drawn:leafy-green	Selada hijau	bok choy burger daun hijau kale kubis salad selada
+drawn:broccoli	Brokoli	kubis liar
+drawn:garlic	Bawang putih	perisa
+drawn:onion	Bawang bombay	bawang bawang bombai perisa
+drawn:peanuts	Kacang tanah	kacang makanan sayur sayuran
+drawn:beans	Kacang merah	biji-bijian ginjal kacang-kacangan kecil legume makanan
+drawn:chestnut	Kastanye	almon tanaman
+drawn:ginger-root	Akar jahe	akar bir bir pletok hangat herba herbal jahe jamu rempah
+drawn:pea-pod	Kacang polong	edamame kacang kedelai kulit kacang legum polong sayuran soya
+drawn:brown-mushroom	Jamur cokelat	alam jamur makanan organik portobello sayuran shitake topping topping piza vegetarian
+drawn:bread	Roti	biji-bijian gandum karbo makanan restoran roti bakar roti panggang
+drawn:croissant	Croissant	bulan sabit gulung makanan prancis roti sarapan
+drawn:baguette-bread	Roti baguette	baget baguette makanan perancis roti
+drawn:flatbread	Roti pipih	arepa gordita lavash makanan naan pita roti
+drawn:pretzel	Pretzel	berkeluk simpul
+drawn:bagel	Bagel	roti sarapan schmear toko roti
+drawn:pancakes	Panekuk	crepe makanan pancake sarapan serabi
+drawn:waffle	Wafel	besi bingung sarapan waffle
+drawn:cheese-wedge	Irisan keju	irisan keju potongan
+drawn:butter	Mentega	produk susu
+drawn:egg	Telur	makanan telor
+drawn:cooking	Memasak	goreng makanan menggoreng sarapan telur wajan
+drawn:meat-on-bone	Daging pada tulang	daging tulang
+drawn:poultry-leg	Kaki ayam	ayam kaki kalkun lapar paha ayam tulang unggas
+drawn:cut-of-meat	Potongan daging	daging daging babi daging domba irisan merah potongan steak
+drawn:bacon	Babi asap	bacon bakon daging makanan
+drawn:hamburger	Hamburger	burger lapar makan makanan roti
+drawn:french-fries	Kentang goreng	goreng kentang makanan
+drawn:pizza	Pizza	keju makanan potongan roti
+drawn:hot-dog	Hot dog	hotdog makanan roti sosis
+drawn:sandwich	Roti lapis	roti sandwich
+drawn:taco	Taco	khas meksiko
+drawn:burrito	Burrito	bungkus meksiko
+drawn:tamale	Tamale	dibungkus makanan meksiko pamonha
+drawn:stuffed-flatbread	Roti tawar isi	falafel kebab makanan roti isi
+drawn:falafel	Falafel	bakso baso bebola kacang arab
+drawn:shallow-pan-of-food	Wajan dangkal	kaserol makanan seafood wajan
+drawn:pot-of-food	Panci makanan	makanan mangkuk rebus rebusan
+drawn:fondue	Fondue	cokelat keju makanan meleleh panci ski
+drawn:bowl-with-spoon	Mangkuk dengan sendok	bubur mangkok mangkuk oat oatmeal sarapan sendok sereal
+drawn:green-salad	Salad hijau	hijau salad sayuran
+drawn:popcorn	Popcorn	berondong bioskop film jagung nonton
+drawn:salt	Garam	asin bumbu kecewa kesal marah perisa rasa sebal wadah garam
+drawn:canned-food	Makanan kaleng	kaleng makanan
+drawn:honey-pot	Toples madu	beruang kendi madu makanan manis toples
+drawn:bento-box	Kotak bento	bento kotak makanan nasi kotak
+drawn:rice-ball	Nasi kepal	bola jepang makanan nasi
+drawn:rice-cracker	Kerupuk beras	beras biskuit keripik makanan
+drawn:cooked-rice	Nasi matang	makanan masak nasi putih
+drawn:curry-rice	Nasi kari	kari makanan nasi
+drawn:steaming-bowl	Mangkuk mengepul	indomie makanan mangkuk mie ramen rebusan
+drawn:spaghetti	Spageti	italia makanan pasta spaghetti
+drawn:sushi	Sushi	makanan
+drawn:fried-shrimp	Udang goreng	goreng tempura udang
+drawn:fish-cake-with-swirl	Kue ikan dengan desain pusaran	ikan kue makanan pastri pusaran
+drawn:oden	Oden	kebab laut makanan otak-otak sate tempura tusuk sate udang
+drawn:dango	Dango	jepang makanan manis penutup sate stik
+drawn:dumpling	Dumpling	empanada gyoza jiaozi pangsit pierogi
+drawn:fortune-cookie	Kue keberuntungan	kue ramalan
+drawn:takeout-box	Kotak makanan	bungkus ember kotak makanan pesan antar sumpit tiram
+drawn:roasted-sweet-potato	Ubi panggang	kentang makanan manis panggang ubi ubi bakar
+drawn:moon-cake	Kue bulan	festival musim gugur perayaan yuèbǐng
+drawn:soft-ice-cream	Es krim lembut	es krim lembut makanan manis penutup
+drawn:shaved-ice	Es serut	es makanan manis penutup serut
+drawn:ice-cream	Es krim	es krim makanan manis penutup
+drawn:doughnut	Donat	makanan makanan penutup manis sarapan
+drawn:cookie	Biskuit	cokelat keping kue kering makanan penutup manis
+drawn:birthday-cake	Kue ulang tahun	bahagia kue makanan penutup manis pastri perayaan selebrasi ulang tahun
+drawn:shortcake	Kue	makanan manis pastri penutup potongan
+drawn:cupcake	Kue mangkuk	camilan cupcake gula kue mangkok makanan penutup manis pugasan taburan toko roti
+drawn:pie	Pai	apel buah daging irisan isian labu kuning pastri
+drawn:chocolate-bar	Sebatang cokelat	batangan cemilan cokelat makanan manis penutup
+drawn:candy	Permen	makanan manis penutup
+drawn:lollipop	Permen lolipop	lolipop makanan makanan penutup manis permen restoran
+drawn:custard	Puding susu	custard makanan penutup manis puding
+drawn:glass-of-milk	Gelas susu	gelas minum susu
+drawn:baby-bottle	Botol bayi	bayi botol minuman susu
+drawn:teacup-without-handle	Cangkir teh tanpa gagang	cangkir cawan gagang minum minuman oolong teh
+drawn:mate	Teh mate	mate minuman
+drawn:bubble-tea	Teh bubble	boba bubble makanan minuman mutiara susu teh
+drawn:beverage-box	Kotak minuman	jus kotak manis minuman sedotan
+drawn:cup-with-straw	Cangkir dengan sedotan	air jus minuman soda
+drawn:tumbler-glass	Gelas tumbler	alkohol gelas minum-minum minuman whisky wiski
+drawn:pouring-liquid	Menuang cairan	air gelas kosong minum tumpah
+drawn:tropical-drink	Minuman tropis	alkohol bar cocktail klub mai tai minum minuman minuman keras pesta tropis
+drawn:beer-mug	Mug bir	alkohol bar bir minuman minuman keras mug musim panas octoberfest oktoberfest
+drawn:clinking-beer-mugs	Mug bir berdenting	alkohol bar berbenturan bir minuman mug tos
+drawn:clinking-glasses	Mendentingkan gelas	alkohol cling gelas hore minuman perayaan pesta selamat tos
+drawn:bottle-with-popping-cork	Botol dengan penyumbat terlepas	bar botol gabus minuman sumbat
+drawn:sake	Sake	bar botol cangkir cawan minum minuman restoran
+drawn:ice	Es batu	dingin es gunung es
+drawn:plus	Tambah	+ plus
+drawn:minus	Kurang	- − matematika minus operator pengurangan tanda
+drawn:multiply	Kali	batal matematika operator perkalian tanda x
+drawn:divide	Bagi	÷ matematika operator pembagian tanda
+drawn:heavy-equals-sign	Tanda sama dengan tebal	jawaban matematika persamaan sama dengan tanda sama dengan
+drawn:infinity	Tak terhingga	selamanya tak terbatas universal
+drawn:check-mark-button	Tanda centang putih tebal	✓ centang diperbaiki lengkap selesai tanda tombol
+drawn:check-box-with-check	Kotak bercentang	✓ centang kotak mati selesai suara
+drawn:cross-mark-button	Tombol tanda silang	kotak salah tanda
+drawn:hollow-red-circle	Lingkaran besar tebal	besar kosong lingkaran merah o tebal
+drawn:red-question-mark	Tanda tanya merah	? pertanyaan tanda tanda baca tanda tanya
+drawn:red-exclamation-mark	Tanda seru merah	tanda tanda baca tanda seru
+drawn:double-exclamation-mark	Tanda seru ganda	bangbang tanda tanda baca tanda seru
+drawn:exclamation-question-mark	Tanda seru dan tanya	! !? ? pertanyaan tanda tanda baca tanda seru tanda seru tanda tanya
+drawn:information	Informasi	I
+drawn:warning	Peringatan	hati-hati
+drawn:no-entry	Dilarang masuk	dilarang lalu lintas masuk terlarang tidak tidak boleh
+drawn:prohibited	Dilarang	masuk merokok rokok terlarang tidak tidak boleh
+drawn:no-smoking	Dilarang merokok	dilarang lambang merokok simbol tanda terlarang tidak
+drawn:no-littering	Dilarang membuang sampah sembarangan	dilarang membuang sampah sampah terlarang tidak boleh
+drawn:no-bicycles	Dilarang bersepeda	dilarang kendaraan sepeda tanda terlarang tidak tidak boleh
+drawn:no-pedestrians	Pejalan kaki dilarang masuk	dilarang lambang larangan pejalan kaki simbol tanda terlarang tidak
+drawn:no-mobile-phones	Dilarang menggunakan ponsel	dilarang lambang mobile ponsel seluler simbol tanda telepon terlarang tidak
+drawn:no-one-under-eighteen	Di bawah 18 tahun dilarang	18 batasan usia delapan belas di bawah umur dilarang lambang simbol tanda terlarang
+drawn:non-potable-water	Air tidak dapat diminum	air bukan air minum dilarang kering lambang simbol tanda terlarang
+drawn:children-crossing	Anak-anak menyeberang	anak anak-anak lalu lintas menyeberang trotoar
+drawn:radioactive	Radioaktif	berbahaya lambang simbol tanda
+drawn:biohazard	Biohazard	bahaya lambang simbol tanda
+drawn:stop-sign	Rambu stop	berhenti oktagon rambu segi delapan stop tanda
+drawn:construction	Konstruksi	batasan pembatas
+drawn:up-arrow	Tanda panah atas	arah atas kardinal lambang panah simbol tanda utara
+drawn:up-right-arrow	Tanda panah kanan atas	arah interkardinal kanan atas panah timur laut
+drawn:right-arrow	Tanda panah kanan	arah kardinal lambang panah simbol tanda timur
+drawn:down-right-arrow	Tanda panah kanan bawah	arah interkardinal kanan bawah panah tenggara
+drawn:down-arrow	Tanda panah bawah	arah bawah kardinal panah selatan
+drawn:down-left-arrow	Tanda panah kiri bawah	arah barat daya interkardinal kiri bawah panah
+drawn:left-arrow	Tanda panah kiri	arah barat kardinal kiri panah
+drawn:up-left-arrow	Tanda panah kiri atas	arah barat laut interkardinal kiri atas panah
+drawn:up-down-arrow	Tanda panah atas bawah	atas bawah panah
+drawn:left-right-arrow	Tanda panah kiri kanan	kanan kiri panah
+drawn:right-arrow-curving-left	Tanda panah kanan melengkung ke kiri	kanan kiri lengkung melengkung panah
+drawn:left-arrow-curving-right	Tanda panah kanan melengkung ke kanan	kanan kiri lengkung melengkung panah
+drawn:right-arrow-curving-up	Tanda panah kanan melengkung ke atas	atas kanan lengkung melengkung panah
+drawn:right-arrow-curving-down	Tanda panah kanan melengkung ke bawah	bawah kanan lengkung melengkung panah
+drawn:clockwise-vertical-arrows	Tanda panah searah jarum jam	muat ulang panah searah jarum jam tanda
+drawn:counterclockwise-arrows-button	Tanda panah berlawanan arah jarum jam	berlawan arah matahari berlawanan jarum jam kebalikan arah jarum jam lambang mengulang panah simbol tanda ulang
+drawn:recycling-symbol	Simbol daur ulang	daur ulang lambang simbol tanda
+drawn:currency-exchange	Kurs	bank mata uang pertukaran uang
+drawn:play-button	Tombol putar	kanan mainkan panah putar segitiga tombol
+drawn:pause-button	Tombol jeda	batang dobel dua kali jeda tombol vertikal
+drawn:stop-button	Tombol berhenti	berhenti kotak persegi tombol
+drawn:record-button	Tombol rekam	lingkaran rekam
+drawn:eject-button	Tombol keluarkan	keluarkan
+drawn:play-or-pause-button	Tombol putar atau jeda	jeda kanan mainkan panah putar segitiga tombol
+drawn:fast-forward-button	Tombol maju cepat	cepat dobel dua kali maju panah percepat tombol
+drawn:next-track-button	Tombol lagu berikutnya	adegan berikutnya lagu panah segitiga selanjutnya tombol trek
+drawn:reverse-button	Tombol mundur	kiri mundur panah segitiga terbalik tombol
+drawn:fast-reverse-button	Tombol mundur cepat	cepat dobel dua kali mundur panah putar balik tombol
+drawn:last-track-button	Tombol lagu terakhir	adegan lagu panah sebelumnya segitiga terakhir tombol trek
+drawn:upwards-button	Tombol naik	atas merah naik panah tombol
+drawn:fast-up-button	Tombol naik cepat	atas cepat dobel dua kali panah tombol
+drawn:downwards-button	Tombol turun	bawah merah panah tombol turun
+drawn:fast-down-button	Tombol turun cepat	bawah cepat dobel dua kali panah tombol turun
+drawn:shuffle-tracks-button	Tombol acak lagu	acak bersilangan lagu panah tombol trek
+drawn:repeat-button	Tombol ulangi	panah searah jarum jam ulangi
+drawn:repeat-single-button	Tombol ulangi satu lagu	panah satu kali searah jarum jam sekali tombol ulang ulangi
+drawn:cinema	Film	bioskop kamera sinema
+drawn:dim-button	Tombol redupkan	kecerahan redup rendah tombol
+drawn:bright-button	Tombol cerahkan	cahaya cerah kecerahan
+drawn:antenna-bars	Batang antena	antena batang lambang ponsel seluler simbol sinyal tanda telepon
+drawn:wireless	Nirkabel	daring data hotspot internet jaringan komputer koneksi kuota online router wifi
+drawn:vibration-mode	Mode getar	bergetar getar mode ponsel seluler telepon
+drawn:mobile-phone-off	Ponsel nonaktif	mati nonaktif ponsel seluler telepon
+drawn:speaker-low-volume	Volume speaker rendah	kecil lembut speaker volume
+drawn:speaker-medium-volume	Volume speaker medium	bunyi medium speaker suara volume
+drawn:speaker-high-volume	Volume speaker tinggi	berisik bising bunyi kencang keras musik speaker suara tinggi volume
+drawn:muted-speaker	Speaker mati	bisu bunyi diam hening senyap speaker suara
+drawn:bell-with-slash	Lonceng dicoret	bisu diam lonceng senyap sunyi terlarang
+drawn:loudspeaker	Pengeras suara	keras pengumuman
+drawn:megaphone	Megafon	bersorak suara
+drawn:mens-room	Toilet pria	kamar kecil kamar mandi lavatory pria toilet WC
+drawn:womens-room	Toilet wanita	kamar kecil kamar mandi lavatory toilet wanita WC
+drawn:restroom	Kamar kecil	tanda toilet wc WC
+drawn:baby-symbol	Simbol bayi	bayi ganti lambang simbol tanda
+drawn:wheelchair-symbol	Simbol kursi roda	akses difabel disabilitas kursi roda
+drawn:potable-water	Air dapat diminum	air dapat diminum keran minum
+drawn:litter-in-bin-sign	Tanda membuang sampah	keranjang sampah sampah tanda tempat sampah tanda tong sampah tempat sampah tong sampah
+drawn:passport-control	Kontrol paspor	kontrol paspor
+drawn:customs	Bea cukai	berkemas paket
+drawn:baggage-claim	Pengambilan bagasi	bagasi jalan-jalan klaim koper lambang pengambilan pengambilan barang perjalanan simbol tanda
+drawn:left-luggage	Koper tertinggal	bagasi barang koper loker tertinggal
+drawn:p-button	Tombol P	P parkir tombol
+drawn:atm-sign	Tanda ATM	ATM bank cash otomatis teller tunai uang
+drawn:water-closet	Kloset air	air kamar kecil kloset lambang simbol tanda toilet wc
+drawn:place-of-worship	Tempat ibadah	agama doa ibadah pemujaan tempat
+drawn:female-sign	Simbol wanita	perempuan
+drawn:male-sign	Simbol pria	laki-laki
+drawn:transgender-symbol	Simbol transgender	transgender
+drawn:medical-symbol	Simbol kedokteran	aesculapius apotek kedokteran kesehatan lambang simbol tanda tongkat
+drawn:atom-symbol	Simbol atom	ateis atom lambang simbol tanda
+drawn:latin-cross	Salib latin	agama Kristen kristiani kristus latin salib
+drawn:orthodox-cross	Salib ortodoks	agama Kristen kristiani ortodoks salib
+drawn:star-of-david	Bintang Daud	agama bintang Daud David judaisme Yahudi
+drawn:menorah	Menorah	agama candelabra hanukkah judaisme lilin tempat lilin Yahudi
+drawn:star-and-crescent	Bintang dan bulan	agama bintang bulan sabit Islam muslim ramadan
+drawn:om	Om	agama aum hindu Hindu
+drawn:wheel-of-dharma	Roda dharma	agama Buddha dharma roda
+drawn:yin-yang	Yin yang	agama sulit susah tao taoisme total yang yin yinyang
+drawn:khanda	Khanda	agama Deg Fateh Khalsa Khanda Sikh Sikhisme Tegh
+drawn:dotted-six-pointed-star	Bintang sudut enam bertitik	bertitik bertitik enam bintang Ibrani judaisme keberuntungan ramalan
+drawn:peace-symbol	Simbol damai	damai lambang simbol tanda
+drawn:aries	Aries	aries domba horoskop zodiak
+drawn:taurus	Taurus	banteng horoskop taurus zodiak
+drawn:gemini	Gemini	gemini horoskop kembar zodiak
+drawn:cancer	Cancer	cancer horoskop kepiting zodiak
+drawn:leo	Leo	horoskop leo singa zodiak
+drawn:virgo	Virgo	horoskop virgo zodiak
+drawn:libra	Libra	adil horoskop keadilan lambang libra seimbang timbangan zodiak
+drawn:scorpio	Scorpio	horoskop kalajengking scorpio zodiak
+drawn:sagittarius	Sagitarius	horoskop pemanah sagittarius zodiak
+drawn:capricorn	Capricorn	capricorn horoskop kambing zodiak
+drawn:aquarius	Aquarius	air aquarius horoskop pembawa zodiak
+drawn:pisces	Pisces	horoskop ikan pisces zodiak
+drawn:ophiuchus	Ophiuchus	pembawa ular zodiak
+drawn:heart-suit	Hati	kartu perasaan permainan
+drawn:spade-suit	Waru	kartu permainan sekop
+drawn:club-suit	Keriting	kartu klub permainan
+drawn:diamond-suit	Wajik	kartu merah permainan
+drawn:broken-heart	Patah hati	hati kecewa patah perasaan putus sedih
+drawn:growing-heart	Hati membesar	bahagia deg deg-degan detak gembira gugup hati jantung semangat senang
+drawn:beating-heart	Hati berdetak	cinta denyut detak hati jantung perasaan sayang
+drawn:revolving-hearts	Hati berputar	berputar cinta hati kangen perasaan rindu sayang
+drawn:two-hearts	Dua hati	cinta hati mesra perasaan sayang
+drawn:sparkling-heart	Hati bersinar	bahagia bersinar gemerlap hati perasaan senang
+drawn:heart-with-arrow	Hati terpanah	asmara cinta hati jatuh cinta panah romantis sayang valentine
+drawn:heart-with-ribbon	Hati berpita	hati pita valentine
+drawn:heart-decoration	Dekorasi hati	emosi hati
+drawn:heart-exclamation	Tanda seru berbentuk hati	hati seru tanda
+drawn:heart-on-fire	Hati berapi-api	cinta hati hati suci nafsu terbakar
+drawn:mending-heart	Mengobati hati terluka	lebih sehat memperbaiki memulihkan memulihkan diri
+drawn:love-letter	Surat cinta	cinta hati romantis surat valentine
+drawn:kiss-mark	Tanda ciuman	bibir cium hati romantis seksi
+drawn:heavy-dollar-sign	Tanda dolar tebal	dolar kas lambang mata uang simbol tanda tanda dollar tebal uang
+drawn:hundred-points	Nilai seratus	100 A+ benar bercanda penuh selamat ultah seratus seratus poin skor sempurna tentunya
+drawn:anger-symbol	Marah	kesel komik ngotot sebel
+drawn:collision	Tabrakan	duar komik meledak meletus nabrak
+drawn:dizzy	Pusing	bintang bintang jatuh komik
+drawn:zzz	Zzz	cape istirahat komik lelah letih malam mengantuk ngantuk ngorok tidur
+drawn:sweat-droplets	Keringat	air ciprat komik olah raga
+drawn:dashing-away	Berlari	asap kabur kentut komik lari
+drawn:hole	Lubang	lobang
+drawn:speech-balloon	Balon ucapan	balon bicara dialog gelembung komik mengetik pesan sms teks ucapan
+drawn:left-speech-bubble	Gelembung ucapan kiri	dialog ucapan
+drawn:right-anger-bubble	Gelembung marah kanan	balon gelembung marah
+drawn:thought-balloon	Gelembung pikiran	balon berkhayal berpikir gelembung ide khayal komik mikir pikir pikiran
+drawn:eye-in-speech-bubble	Mata di dalam gelembung ucapan	gelembung mata saksi mata ucapan
+drawn:musical-note	Not musik	lambang musik not simbol tanda
+drawn:musical-notes	Not-not musik	bunyi lagu lambang musik not simbol suara tanda
+drawn:high-voltage	Tegangan tinggi	bahaya kilat listrik petir sambaran tegangan
+drawn:sparkles	Berkilau	* bintang kilauan majik
+drawn:sparkle	Kilauan	* berkilau
+drawn:eight-spoked-asterisk	Bintang berujung lancip delapan	* asterisk berujung lancip delapan bintang
+drawn:eight-pointed-star	Bintang berujung delapan	* asterisk berujung lancip delapan bintang
+drawn:trident-emblem	Emblem trisula	alat emblem galah jangkar kapal lambang lembing simbol tombak trisula
+drawn:fleur-de-lis	Fleur-de-lis	kesatria prajurit
+drawn:name-badge	Lencana nama	lencana nama
+drawn:part-alternation-mark	Tanda alternasi bagian	bagian tanda
+drawn:curly-loop	Untaian bergelombang	gelombang keriting putaran
+drawn:double-curly-loop	Untaian bergelombang ganda	dobel ganda gelombang keriting putaran
+drawn:wavy-dash	Garis bergelombang	gelombang tanda baca tanda pisah
+drawn:diamond-with-a-dot	Wajik bertitik	berlian geometri komik titik wajik
+drawn:triangular-flag	Bendera segitiga	bendera golf konstruksi tiang
+drawn:black-flag	Bendera hitam	bendera hitam berkibar berkibar
+drawn:white-flag	Bendera putih	bendera putih berkibar berkibar
+drawn:chequered-flag	Bendera kotak-kotak	balapan kotak-kotak petak-petak
+drawn:crossed-flags	Bendera menyilang	Jepang menyilang perayaan silang
+drawn:pirate-flag	Bendera bajak laut	bajak bajak laut harta karun Jolly Roger
+drawn:trophy	Piala	hadiah juara kemenangan menang olahraga pemenang trofi
+drawn:military-medal	Medali militer	medali militer penghargaan perayaan
+drawn:sports-medal	Medali olahraga	emas medali menang olahraga penghargaan
+drawn:1st-place-medal	Medali emas	emas juara medali peringkat pertama posisi satu
+drawn:2nd-place-medal	Medali perak	dua juara kedua medali perak peringkat posisi
+drawn:3rd-place-medal	Medali perunggu	juara ketiga medali peringkat perunggu posisi tiga
+drawn:thumbs-up	Jempol ke atas	+1 atas badan bagus baik hebat jempol keren ok oke tangan tubuh ya
+drawn:thumbs-down	Jempol ke bawah	-1 badan bawah buruk jelek jempol parah payah tangan tidak tubuh
+drawn:victory-hand	Isyarat kemenangan	damai menang tangan v
+drawn:ok-hand	Oke	badan bagus baiklah cubit ok pasti setuju sip tangan tentu tubuh
+drawn:raised-hand	Telapak tangan terbuka dengan jari rapat	badan berhenti lima jari rapat stop tangan telapak tangan tubuh
+drawn:backhand-index-pointing-left	Menunjuk ke arah kiri	badan jari kiri organ tangan telunjuk tubuh tunjuk
+drawn:backhand-index-pointing-up	Menunjuk ke atas (dibalik)	arah atas badan jari tangan telunjuk tubuh tunjuk
+drawn:backhand-index-pointing-down	Menunjuk ke bawah	arah badan bawah di sini jari sini tangan tengah tubuh tunjuk tunjuk ke bawah
+drawn:index-pointing-at-the-viewer	Jari telunjuk menunjuk penonton	Anda jari kamu menunjuk telunjuk tunjuk
+drawn:skull	Tengkorak	dongeng kematian mati mati aku mayat monster muka orang mati wajah
+drawn:skull-and-crossbones	Tengkorak dan tulang	kematian mati monster muka tengkorak tulang wajah
+drawn:ghost	Hantu	arwah dongeng fantasi halloween konyol monster muka seram wajah
+drawn:alien	Alien	angkasa dongeng ekstraterestrial et fantasi luar makhluk monster ufo wajah
+drawn:robot	Robot	monster muka wajah
+drawn:slightly-smiling-face	Wajah agak tersenyum	muka senyum wajah wajah tersenyum
+drawn:grinning-face	Wajah gembira	bahagia gembira muka senang senyum tertawa wajah
+drawn:winking-face	Wajah berkedip	berkedip mata kedip mengedipi muka wajah
+drawn:neutral-face	Wajah netral	buruk canggung datar iri kosong meh muka datar netral tanpa ekspresi terserah tidak lucu tidak terkesan tidak tertawa wajah
+drawn:slightly-frowning-face	Wajah agak cemberut	cemberut muka sedih wajah
+drawn:crying-face	Wajah menangis	air cengeng mata muka nangis sedih wajah
+drawn:face-with-tears-of-joy	Wajah gembira berurai air mata	air mata bahagia gembira haha kocak lucu ngakak senang tawa terbahak tertawa wajah wajah dengan air mata bahagia
+drawn:smiling-face-with-heart-eyes	Wajah tersenyum lebar bermata hati	cinta hati jatuh cinta mata muka sayang senyum wajah
+drawn:smiling-face-with-sunglasses	Wajah berkacamata hitam	cerah gaya kacamata hitam keren matahari menang pantai pintar relaks rileks senyum wajah wajah tersenyum memakai kacamata
+drawn:thinking-face	Wajah berpikir	berpikir mikir muka pikir wajah
+drawn:astonished-face	Wajah terpukau	kaget muka takjub terkejut terpukau wajah
+drawn:sleeping-face	Wajah tidur	istirahat kantuk lelap letih menguap muka ngantuk rehat tidur wajah zzz
+drawn:angry-face	Wajah marah	keki kesel marah muka sebel wajah
+drawn:school	Sekolah	bangunan gedung
+drawn:open-book	Buku terbuka	baca buku membaca pendidikan pengetahuan perpustakaan terbuka
+drawn:closed-book	Buku tertutup	buku merah pelajaran perpustakaan tertutup
+drawn:books	Buku	bahan pelajaran cerita pengetahuan
+drawn:notebook	Buku catatan	buku catatan
+drawn:notebook-with-decorative-cover	Buku catatan bersampul	buku buku catatan dekorasi pendidikan sampul sekolah
+drawn:ledger	Buku besar	buku buku catatan
+drawn:bookmark	Pembatas buku	tanda
+drawn:bookmark-tabs	Penanda halaman buku	penanda penanda halaman tab tanda
+drawn:scroll	Gulungan	kertas
+drawn:page-facing-up	Halaman tampak depan	dokumen halaman
+drawn:page-with-curl	Halaman tergulung	dokumen gulung halaman
+drawn:spiral-notepad	Catatan spiral	catatan kertas spiral
+drawn:memo	Memo	catatan pensil
+drawn:pencil	Pensil	tulis
+drawn:crayon	Krayon	
+drawn:pen	Pena	bolpoin tulis
+drawn:fountain-pen	Pena tinta	bolpoin pen tinta pena tinta
+drawn:black-nib	Ujung pena	pena tulis
+drawn:paintbrush	Kuas	lukisan melukis
+drawn:writing-hand	Tangan menulis	badan menulis nulis tangan tubuh tulis
+drawn:straight-ruler	Penggaris lurus	matematika penggaris ujung lurus
+drawn:triangular-ruler	Penggaris segitiga	penggaris rangkaian segitiga
+drawn:paperclip	Klip kertas	klip penjepit kertas
+drawn:linked-paperclips	Klip kertas tertaut	klip kertas penjepit kertas tautan
+drawn:pushpin	Paku penanda	pin
+drawn:round-pushpin	Paku penanda bulat	lokasi paku peta pin
+drawn:clipboard	Papan klip	alas tulis catatan
+drawn:abacus	Sempoa	abakus hitung kalkulasi kalkulator perhitungan swipoa
+drawn:input-numbers	Masukan angka	1234 angka input masukan
+drawn:input-latin-letters	Masukan huruf latin	abc alfabet huruf latin masukan
+drawn:input-latin-uppercase	Masukan huruf kapital latin	ABCD alfabet huruf huruf besar input kapital latin masukan
+drawn:input-latin-lowercase	Masukan huruf kecil latin	abcd alfabet huruf huruf kecil input latin masukan
+drawn:input-symbols	Masukan simbol	& % ♪ 〒 lambang masukan simbol tanda
+drawn:globe-showing-americas	Bola dunia Amerika	Amerika bola dunia bumi dunia globe
+drawn:globe-showing-europe-africa	Bola dunia Eropa-Afrika	Afrika bola dunia bumi dunia Eropa Eropa-Afrika globe
+drawn:globe-showing-asia-australia	Bola dunia Asia-Australia	Asia Asia-Australia Australia bola dunia bumi dunia globe
+drawn:world-map	Peta dunia	dunia peta
+drawn:compass	Kompas	arah magnetik magnetis navigasi orientasi pedoman arah penunjuk arah
+drawn:microscope	Mikroskop	alat eksperimen percobaan sains
+drawn:telescope	Teleskop	alat sains
+drawn:test-tube	Tabung uji	ahli kimia eksperimen ilmu pasti ilmu pengetahuan kimia lab laboratorium pakar kimia percobaan sains tabung reaksi
+drawn:alembic	Alembic	alat kimia
+drawn:dna	Dna	ahli biologi biologi evolusi gen genetik genetika hidup kehidupan pakar biologi
+drawn:artist-palette	Palet pelukis	lukisan museum palet seni
+drawn:musical-score	Naskah musik	musik nada skor
+drawn:performing-arts	Seni drama	seni tampil teater topeng
+drawn:classical-building	Bangunan klasik	bangunan gedung klasik
+drawn:brain	Otak	cerdas genius kecerdasan pintar
+drawn:puzzle-piece	Keping puzzle	jigsaw keping kepingan petunjuk puzzle saling terkait
+drawn:game-die	Dadu	game hiburan permainan
+drawn:student	Murid	kelulusan
+drawn:teacher	Guru	dosen instruktur
+drawn:bus	Bus	bis kendaraan sekolah
+drawn:calendar	Kalender	tanggal
+drawn:framed-picture	Bingkai bergambar	bingkai gambar lukisan museum seni
+drawn:artist	Seniman	palet
+drawn:musical-keyboard	Keyboard musik	instrumen keyboard musik piano
+drawn:guitar	Gitar	instrumen musik
+drawn:violin	Biola	instrumen musik
+drawn:banjo	Banjo	musik senar
+drawn:saxophone	Saksofon	instrumen musik
+drawn:trumpet	Trompet	instrumen musik
+drawn:postal-horn	Trompet pos	pos terompet trompet
+drawn:accordion	Akordeon	alat musik concertina instrumen kotak remas musik tuts
+drawn:flute	Seruling	alat musik tiup band instrumen musik orkestra piccolo pipa rekorder suling
+drawn:drum	Drum	musik stik drum
+drawn:long-drum	Gendang	beat conga drum instrumen irama ketukan panjang ritme
+drawn:maracas	Marakas	alat musik cha cha gemerisik goyang instrumen joget kerincingan menari musik perkusi tarian
+drawn:microphone	Mikrofon	karaoke lagu mik musik nyanyi suara
+drawn:studio-microphone	Mikrofon studio	mik mikrofon musik studio
+drawn:headphone	Headphone	bunyi earbud suara
+drawn:singer	Penyanyi	aktor bintang penghibur rock
+drawn:level-slider	Penggeser tingkat	level musik penggeser
+drawn:control-knobs	Kenop kontrol	kenop kontrol musik
+drawn:clapper-board	Papan sutradara	film
+drawn:film-frames	Frame film	film frame sinema
+drawn:ticket	Tiket	masuk potongan tiket
+drawn:admission-tickets	Tiket masuk	karcis masuk tiket
+drawn:woman-dancing	Wanita menari	dansa elegan festival menari perempuan pesta tari wanita
+drawn:circus-tent	Tenda sirkus	sirkus tenda
+drawn:carousel-horse	Komidi putar	hiburan karosel kuda
+drawn:statue-of-liberty	Patung Liberty	liberty patung
+drawn:satellite-antenna	Antena satelit	antena piring satelit
+drawn:satellite	Satelit	antariksa luar angkasa
+drawn:rocket	Roket	angkasa kendaraan
+drawn:flying-saucer	Piring terbang	alien cawan ekstra piring terbang terestrial UFO
+drawn:astronaut	Astronaut	roket
+drawn:ringed-planet	Planet bercincin	saturnus
+drawn:milky-way	Bima sakti	antariksa bima luar angkasa sakti
+drawn:globe-with-meridians	Bola dunia dengan garis meridian	bola dunia bumi dunia garis tengah globe internet meridian seluruh dunia web
+drawn:petri-dish	Cawan petri	ahli biologi bakteri biakan biologi kultur lab laboratorium pakar biologi
+drawn:thermometer	Termometer	cuaca
+drawn:stethoscope	Stetoskop	dokter jantung obat
+drawn:syringe	Suntikan	alat dokter jarum obat sakit vaksin vaksinasi
+drawn:pill	Pil	dokter obat sakit
+drawn:drop-of-blood	Tetesan darah	berdarah darah donor darah luka menstruasi obat
+drawn:adhesive-bandage	Plester luka	perban plester
+drawn:crutch	Kruk	bantuan bantuan mobilitas cedera disabilitas sakit tongkat tongkat jalan
+drawn:x-ray	Sinar-x	dokter kerangka medis radiologi rontgen sinar X tengkorak tulang
+drawn:anatomical-heart	Organ jantung	anatomi debar denyut detak jantung kardiologi merah nadi organ tengah
+drawn:lungs	Paru-paru	buang napas ekshalasi inhalasi napas organ pernapasan respirasi tarik napas tubuh
+drawn:tooth	Gigi	dokter gigi mutiara putih
+drawn:bone	Tulang	anjing tengkorak tulang belulang tulang garpu
+drawn:eye	Satu mata	badan mata organ tubuh tubuh
+drawn:ear	Telinga	badan dengar kuping mendengar organ tubuh suara tubuh
+drawn:nose	Hidung	badan bau cium tubuh wangi
+drawn:scientist	Ilmuwan	ahli biologi ahli fisika ahli kimia insinyur
+drawn:health-worker	Petugas kesehatan	dokter perawat perawatan kesehatan terapis
+drawn:gear	Roda gigi	alat
+drawn:balance-scale	Timbangan gantung	adil alat imbang keadilan kejaksaan libra Libra seimbang skala timbangan zodiak
+drawn:bust-in-silhouette	Siluet foto setengah badan	bayangan misteri siluet
+drawn:busts-in-silhouette	Beberapa siluet foto setengah badan	bayangan kawan orang semua orang setiap orang siluet teman
+drawn:speaking-head	Kepala berbicara	bayangan berbicara bicara kepala muka ngomong siluet wajah
+drawn:baby	Bayi	muda
+drawn:child	Anak	anak kecil gender tak tentu muda netral gender
+drawn:boy	Anak laki-laki	anak anak kecil cowok laki-laki lelaki muda pria rambut pirang
+drawn:girl	Anak perempuan	anak cewek gadis muda perempuan poni rambut rambut pirang virgo zodiak
+drawn:person	Dewasa	cowok gender tak tentu laki-laki lelaki netral gender orang pria remaja
+drawn:man	Pria	bapak laki-laki lelaki orang dewasa pacar teman
+drawn:woman	Wanita	bule cewek bule ibu perempuan pirang potong rambut rambut pirang
+drawn:person-beard	Orang: janggut	janggut jenggot laki-laki lelaki muka orang pria wajah
+drawn:older-person	Lanjut usia	kakek netral gender orang dewasa tua
+drawn:old-man	Pria tua	bijaksana botak kakek laki-laki lelaki opa pria tua
+drawn:old-woman	Wanita tua	nenek nenek berambut pirang oma perempuan pirang rambut pirang tua wanita
+drawn:person-standing	Orang berdiri	berdiri diri
+drawn:person-walking	Orang berjalan kaki	jalan kaki lelaki melangkah melenggang pria
+drawn:person-running	Orang berlari	buru-buru cepat kabur kejar lari marathon maraton olahraga pergi
+drawn:person-in-manual-wheelchair	Orang dengan kursi roda manual	aksesibilitas kursi roda
+drawn:person-with-white-cane	Orang dengan tongkat	aksesibilitas buta
+drawn:people-hugging	Orang berpelukan	halo hangat kasih sayang nyaman orang peluk perpisahan rangkul sahabat selamat tinggal terima kasih
+drawn:handshake	Jabat tangan	kenalan pertemuan salaman sepakat setuju tangan
+drawn:pregnant-woman	Wanita hamil	hamil ibu hamil perempuan wanita
+drawn:person-feeding-baby	Orang menyusui bayi	ayah bapak bayi ibu laki-laki mengasuh menyusui orang perempuan pria susu wanita
+drawn:person-raising-hand	Orang mengangkat tangan	angkat bertanya gerakan hai perempuan saya tahu sebelah sini senang tangan tanya wanita
+drawn:person-shrugging	Orang mengangkat bahu	angkat bahu bingung bisa jadi entah masa bodo nggak tahu siapa tahu tau deh terserah tidak tahu wanita mengangkat bahu
+drawn:person-in-lotus-position	Orang dalam posisi teratai	damai duduk sila kaki silang meditasi perempuan rileks santai tenang wanita yoga
+drawn:footprints	Jejak kaki	badan jejak kaki tubuh
+drawn:judge	Hakim	timbangan
+drawn:farmer	Petani	pekebun peternak
+drawn:cook	Koki	chef
+drawn:mechanic	Mekanik	pekerja terlatih tukang ledeng tukang listrik
+drawn:factory-worker	Pekerja pabrik	industri pabrik pekerja perakitan
+drawn:office-worker	Pekerja kantoran	arsitek bisnis kerah putih manajer
+drawn:technologist	Ahli teknologi	pemrogram penemu pengembang perangkat lunak
+drawn:pilot	Pilot	pesawat
+drawn:firefighter	Pemadam kebakaran	truk pemadam kebakaran
+drawn:police-officer	Polisi	hukum penegak hukum petugas polantas pria
+drawn:detective	Detektif	mata-mata spionase
+drawn:guard	Penjaga	garda helm inggris istana buckingham london pengawal penjaga istana
+drawn:construction-worker	Pekerja konstruksi	helm helm proyek konstruksi kontraktor laki-laki pekerja perbaikan pria topi
+drawn:ninja	Ninja	kelahi penyusup perang petarung rahasia samurai sembunyi-sembunyi tersembunyi
+drawn:person-with-crown	Orang mengenakan mahkota	agung bangsawan kaisar kerajaan monarki mulia raja ratu sultan
+drawn:person-superhero	Pahlawan super	baik kekuatan super pahlawan pahlawan super wanita pahlawan wanita
+drawn:person-mage	Magi	jampi kakek main peran mantra penyihir pria tua sihir sulap tukang sihir
+drawn:santa-claus	Sinterklas	ayah bapak dongeng fantasi laki-laki mitos natal perayaan pria santa sinterklas
+drawn:waving-hand	Tangan melambai	badan dadah dah hai halo jari lambai sampai jumpa tangan tubuh
+drawn:clapping-hands	Tepuk tangan	badan keren mantap selamat tangan tepuk tubuh
+drawn:raising-hands	Mengangkat tangan	angkat gerakan hore perayaan tangan
+drawn:heart-hands	Tangan membentuk hati	<3 cinta cinta kamu hati tanda cinta tangan hati
+drawn:open-hands	Tangan terbuka	badan peluk tangan terbuka tubuh
+drawn:folded-hands	Melipat tangan	berdoa bungkuk doa gerakan lipat makasih minta mohon tangan terima kasih tolong tubuh
+drawn:flexed-biceps	Lengan berotot	badan berotot bisep biseps kekar kuat lengan otot tangan tubuh
+drawn:foot	Telapak kaki	injak kaki menendang menginjak tendang tumit
+drawn:eyes	Dua mata	badan lihat lirik mata melihat mengintip muka tubuh wajah
+drawn:mouth	Mulut	badan bibir cantik cium ciuman kecantikan lipstik tubuh
+drawn:house	Rumah	bangunan gedung
+drawn:house-with-garden	Rumah dengan taman	bangunan gedung kebun pinggir kota rumah rumah berpohon
+drawn:houses	Perumahan	bangunan rumah
+drawn:derelict-house	Rumah terlantar	bangunan rumah terlantar
+drawn:hut	Pondok	gubuk penampungan perlindungan pondok kayu rumah rumah bundar rumah tradisional yurt
+drawn:office-building	Gedung perkantoran	bangunan gedung kantor kota kubikel pekerjaan perkantoran
+drawn:department-store	Toserba	bangunan departemen gedung mol swalayan toko
+drawn:convenience-store	Minimarket	24 jam bangunan toko
+drawn:factory	Pabrik	bangunan gedung
+drawn:hospital	Rumah sakit	bangunan dokter gedung obat
+drawn:bank	Bank	bangunan gedung
+drawn:hotel	Hotel	bangunan gedung
+drawn:post-office	Kantor pos	bangunan Eropa gedung kantor pos
+drawn:stadium	Stadion	
+drawn:building-construction	Konstruksi bangunan	bangunan crane derek konstruksi pembangunan
+drawn:church	Gereja	agama berkah berkat kapel Kristen Kristiani salib
+drawn:mosque	Masjid	agama Islam mushalla Muslim musola
+drawn:synagogue	Sinagog	agama bait suci judaisme kuil Yahudi
+drawn:hindu-temple	Pura	candi hindu kuil
+drawn:shinto-shrine	Kuil Shinto	agama kuil shinto
+drawn:kaaba	Ka’bah	agama islam muslim
+drawn:wedding	Pernikahan	bangunan gedung kapel romantis
+drawn:castle	Kastel	bangunan Eropa gedung kastil puri
+drawn:japanese-castle	Kastel Jepang	bangunan gedung Jepang kastel kastil
+drawn:tokyo-tower	Menara Tokyo	menara tokyo
+drawn:fountain	Air mancur	air pancuran
+drawn:tent	Tenda	berkemah
+drawn:camping	Berkemah	kemah tenda
+drawn:ferris-wheel	Kincir ria	hiburan kincir permainan roda taman
+drawn:roller-coaster	Roller coaster	coaster hiburan permainan roller taman
+drawn:playground-slide	Perosotan	bermain hiburan main meluncur seluncuran taman
+drawn:cityscape	Panorama kota	bangunan kota
+drawn:cityscape-at-dusk	Panorama kota di sore hari	bangunan gedung kota matahari matahari terbenam panorama kota pemandangan senja sore
+drawn:night-with-stars	Malam berbintang	bintang malam
+drawn:bridge-at-night	Jembatan di malam hari	cuaca jembatan malam
+drawn:foggy	Berkabut	cuaca kabut
+drawn:sunrise	Matahari terbit	alam matahari pagi terbit
+drawn:sunrise-over-mountains	Matahari terbit di antara gunung	cuaca gunung matahari pagi terbit
+drawn:sunset	Matahari terbenam	bangunan gedung matahari senja
+drawn:beach-with-umbrella	Pantai dan payung	pantai payung
+drawn:desert	Gurun	
+drawn:desert-island	Pulau terpencil	gurun pulau
+drawn:national-park	Taman nasional	nasional taman
+drawn:mount-fuji	Gunung Fuji	alam fuji gunung
+drawn:hot-springs	Sumber air panas	beruap mata air mata air panas mengepul panas sumber air
+drawn:motorway	Jalan raya	jalan jalan tol jalanan raya
+drawn:railway-track	Rel kereta	jalan kereta rel
+drawn:station	Stasiun	kendaraan kereta rel
+drawn:map-of-japan	Peta Jepang	jepang peta
+drawn:soccer-ball	Bola sepak	bola olahraga sepak
+drawn:basketball	Bola basket	basket bola keranjang loncat olahraga
+drawn:american-football	American football	american bola bowl football olahraga super
+drawn:baseball	Bisbol	bola olahraga
+drawn:softball	Sofbol	bola kasti olahraga sarung tangan softball
+drawn:volleyball	Bola voli	bola game voli
+drawn:rugby-football	Sepak bola rugbi	bola football olahraga rugbi rugby
+drawn:tennis	Tenis	bola game olahraga raket
+drawn:badminton	Bulu tangkis	game kok olahraga raket
+drawn:ping-pong	Ping pong	bet bola game olahraga pemukul permainan tenis meja
+drawn:lacrosse	Lacrosse	bola gawang gol olahraga tongkat
+drawn:cricket-game	Kriket	bola game olahraga pemukul permainan
+drawn:field-hockey	Hoki lapangan	bola game hoki lapangan olahraga permainan stik
+drawn:ice-hockey	Hoki es	bola karet es game hoki olahraga permainan stik
+drawn:curling-stone	Batu curling	batu permainan
+drawn:bowling	Bowling	bola game olahraga strike
+drawn:pool-8-ball	Biliar 8 bola	8 biliar bola delapan game
+drawn:flying-disc	Lempar cakram	cakram disk frisbee piringan terbang
+drawn:boxing-glove	Sarung tinju	olahraga sarung tangan tinju
+drawn:goal-net	Gawang	gol jaring olahraga
+drawn:flag-in-hole	Bendera di lubang golf	bendera golf lubang olahraga
+drawn:bullseye	Dart	anak panah game lempar mata olahraga papan sasaran permainan sasaran target
+drawn:fishing-pole	Tongkat pancing	ikan mancing olahraga tongkat
+drawn:diving-mask	Kacamata selam	diving kacamata menyelam scuba snorkeling
+drawn:ice-skate	Seluncur es	es olahraga seluncur
+drawn:roller-skate	Sepatu roda	olahraga roda roller skate sepatu sepatu luncur
+drawn:skateboard	Papan luncur	papan roda skateboard skater skating
+drawn:skis	Ski	olahraga salju
+drawn:sled	Kereta luncur	meluncur salju toboggan
+drawn:kite	Layang-layang	layangan melayang terbang
+drawn:person-biking	Orang bersepeda	laki-laki mengendarai sepeda olahraga pesepeda cowok pria sepeda
+drawn:person-mountain-biking	Orang bersepeda gunung	gunung laki-laki olahraga pesepeda pria sepeda
+drawn:person-swimming	Orang berenang	berenang laki-laki olahraga perenang pria renang triatlon
+drawn:person-surfing	Orang berselancar	laki-laki laut olahraga ombak pantai pria selancar seluncur
+drawn:person-rowing-boat	Orang mendayung perahu	danau dayung kano kayuh kendaraan mendayung olahraga perahu rakit sungai
+drawn:person-playing-water-polo	Orang bermain polo air	air atlet polo air berenang laki-laki olahraga orang polo pria
+drawn:person-lifting-weights	Orang mengangkat beban	angkat angkat besi atlet barbel beban binaraga latihan olahraga angkat besi pria
+drawn:person-climbing	Orang memanjat	gunung panjat pemanjat tebing
+drawn:person-golfing	Orang bermain golf	bola caddy golf hijau lapangan rumput latihan golf pukulan golf tempat latihan golf turnamen golf turnamen pga
+drawn:person-fencing	Orang berolahraga anggar	anggar atlet anggar olahraga orang pedang
+drawn:person-wrestling	Orang bergulat	adu gulat arena gulat gulat laki-laki olahraga orang pegulat pertandingan gulat pertarungan gulat pria turnamen gulat
+drawn:person-cartwheeling	Orang melakukan gerakan meroda	aktif gembira gimnastik jumpalitan koprol olahraga orang perempuan salto senam senang wanita
+drawn:person-bouncing-ball	Orang memantulkan bola	atlet basket bola dribble kejuaraan olahraga pria
+drawn:person-playing-handball	Orang bermain bola tangan	atlet bola bola tangan laki-laki lempar lempar keras olahraga oper orang
+drawn:person-juggling	Orang melempar	atraksi banyak kerjaan banyak tugas juggling laki-laki lempar bola lempar tangkap bola menyeimbangkan multitasking pria repot sibuk
+drawn:horse-racing	Balap kuda	balapan joki kuda olahraga pacuan
+drawn:skier	Pemain ski	olahraga salju ski
+drawn:snowboarder	Peselancar salju	olahraga papan salju seluncur ski
+drawn:man-dancing	Pria menari	berdansa dansa laki-laki lelaki menari penari pria tango
+drawn:canoe	Kano	getek perahu sampan
+drawn:sailboat	Perahu layar	kapal kendaraan laut perahu pesiar resor
+drawn:parachute	Parasut	hang-glide paralayar parasail terjun payung
+drawn:video-game	Video game	game hiburan kontrol pengontrol permainan video
+drawn:joystick	Joystick	game tuas video videogame
+drawn:slot-machine	Mesin slot	game judi kasino slot
+drawn:chess-pawn	Pion catur	anak buah catur pion
+drawn:joker	Joker	kartu permainan
+drawn:mahjong-red-dragon	Naga merah mahyong	game mahyong merah permainan
+drawn:flower-playing-cards	Kartu bunga	bunga game jepang kartu permainan
+drawn:yo-yo	Yo-yo	fluktuasi mainan naik-turun yoyo
+drawn:water-pistol	Pistol air	alat pistol revolver senjata
+drawn:mirror-ball	Bola disko	bola cermin dansa disko glitter kerlip pesta
+drawn:piata	Pinata	festival Meksiko meriah perayaan perayaan 5 mei permen pesta rayakan ulang tahun
+drawn:party-popper	Party popper	jreng perayaan pesta popper selamat trompet ulang tahun
+drawn:confetti-ball	Bola konfeti	bola confetti perayaan pesta woohoo
+drawn:fireworks	Kembang api	bum hiburan meledak perayaan
+drawn:sparkler	Kembang api batang	api berkilau kembang perayaan
+drawn:firecracker	Petasan	api bahan peledak bunga api dinamit kembang api ledakan mercon percikan sinar
+drawn:christmas-tree	Pohon Natal	Natal perayaan pohon
+drawn:jack-o-lantern	Jack-o-lantern	dekorasi halloween horor jack labu lentera perayaan
+drawn:pine-decoration	Dekorasi pinus	bambu dekorasi bambu jepang perayaan pinus tanaman tumbuhan
+drawn:tanabata-tree	Pohon tanabata	Jepang perayaan pohon] spanduk tanabata
+drawn:carp-streamer	Bendera ikan koi	koi panji perayaan
+drawn:japanese-dolls	Boneka Jepang	boneka festival jepang perayaan
+drawn:wind-chime	Lonceng angin	angin gemerincing lonceng perayaan
+drawn:moon-viewing-ceremony	Perayaan bulan	bulan perayaan upacara
+drawn:red-envelope	Amplop merah	amplop angpau baik beruntung hadiah hóngbāo keberuntungan merah uang
+drawn:reminder-ribbon	Pita pengingat	pengingat perayaan pita
+drawn:automobile	Mobil	berkendara kendaraan mengemudi
+drawn:oncoming-automobile	Mobil datang	datang kendaraan mobil
+drawn:sport-utility-vehicle	Kendaraan rekreasi	kendaraan mobil rekreasi RV
+drawn:pickup-truck	Truk pikap	angkutan barang bak terbuka mobil mobil bak pick-up pikap transportasi truk
+drawn:taxi	Taksi	berkendara kendaraan kuning mengemudi mobil
+drawn:oncoming-taxi	Taksi datang	datang kendaraan mobil taksi
+drawn:police-car	Mobil polisi	kendaraan mobil patroli polisi
+drawn:oncoming-police-car	Mobil polisi datang	datang kendaraan mobil polisi
+drawn:ambulance	Ambulans	ambulan darurat kendaraan
+drawn:fire-engine	Mobil pemadam kebakaran	api mesin truk
+drawn:oncoming-bus	Bus datang	bis bus datang mobil
+drawn:trolleybus	Bus listrik	bis bis trolley bus kendaraan listrik trem
+drawn:minibus	Minibus	bis bus kendaraan van
+drawn:delivery-truck	Truk pengiriman	kendaraan pengiriman truk
+drawn:articulated-lorry	Lori gandeng	kendaraan lori semi truk
+drawn:tractor	Traktor	kendaraan
+drawn:racing-car	Mobil balap	balap balapan kendaraan mobil
+drawn:motorcycle	Sepeda motor	balap balapan motor
+drawn:motor-scooter	Motor skuter	motor sepeda motor skuter
+drawn:auto-rickshaw	Bajaj	becak bemo tuk tuk
+drawn:bicycle	Sepeda	bersepeda kendaraan
+drawn:kick-scooter	Otoped	skuter
+drawn:manual-wheelchair	Kursi roda manual	aksesibilitas
+drawn:motorized-wheelchair	Kursi roda bermotor	aksesibilitas bermotor kursi roda
+drawn:locomotive	Lokomotif	kendaraan kereta kereta api mesin rel uap
+drawn:railway-car	Gerbong	bus listrik elektrik kendaraan kereta kereta api listrik mobil rel trem
+drawn:high-speed-train	Kereta ekspres	cepat kendaraan kereta rel shinkansen
+drawn:bullet-train	Kereta ekspres peluru	cepat kendaraan kereta peluru rel shinkansen
+drawn:train	Kereta	kendaraan rel
+drawn:metro	Kereta bawah tanah	bepergian metro perjalanan
+drawn:light-rail	Light rail	light monorail monorel rail tiba
+drawn:tram	Trem	kendaraan kereta listrik
+drawn:tram-car	Gerbong trem	kendaraan kereta mobil trem
+drawn:monorail	Monorel	kendaraan
+drawn:mountain-railway	Jalur kereta pegunungan	gunung kendaraan kereta mobil rel
+drawn:suspension-railway	Kereta suspensi	kendaraan rel suspensi
+drawn:mountain-cableway	Kereta gantung	gondola gunung kabel kendaraan
+drawn:aerial-tramway	Trem gantung	gondola jalur trem kabel kendaraan trem
+drawn:airplane	Pesawat	kendaraan
+drawn:small-airplane	Pesawat kecil	kendaraan pesawat
+drawn:airplane-departure	Pesawat lepas landas	berangkat check-in kapal terbang keberangkatan pesawat
+drawn:airplane-arrival	Pesawat mendarat	datang kedatangan kendaraan mendarat pesawat
+drawn:helicopter	Helikopter	kendaraan
+drawn:speedboat	Perahu cepat	kapal kapal cepat kendaraan perahu
+drawn:motor-boat	Perahu bermotor	bermotor kapal kendaraan perahu
+drawn:ferry	Kapal feri	feri kapal penumpang perahu
+drawn:passenger-ship	Kapal penumpang	kapal penumpang
+drawn:ship	Kapal	kendaraan
+drawn:anchor	Jangkar	alat kapal
+drawn:ring-buoy	Ban pelampung	berenang keamanan mengapung pelampung penyelamat penyelamat hidup penyelamatan
+drawn:wheel	Roda	ban belok kendaraan lingkaran mobil
+drawn:horizontal-traffic-light	Lampu lalu lintas horizontal	lalu lampu lintas sinyal
+drawn:vertical-traffic-light	Lampu lalu lintas vertikal	lalu lampu lintas perempatan sinyal
+drawn:police-car-light	Lampu mobil polisi	berputar darurat kendaraan lampu mobil polisi sirine suar
+drawn:bus-stop	Halte bus	bus halte perhentian
+drawn:briefcase	Tas kantor	kantor koper tas
+drawn:file-folder	Folder file	file folder map
+drawn:open-file-folder	Folder file terbuka	file folder map terbuka
+drawn:card-index-dividers	Pembagi indeks kartu	indeks kartu pembagi
+drawn:card-file-box	Kotak file kartu	file kartu kotak
+drawn:file-cabinet	Lemari file	arsip berkas file kabinet lemari pemberkasan surat
+drawn:wastebasket	Keranjang sampah	keranjang sampah tong sampah
+drawn:card-index	Indeks kartu	indeks kartu rolodex
+drawn:tear-off-calendar	Kalender sobek	kalender tanggal
+drawn:spiral-calendar	Kalender spiral	kalender kertas spiral tanggal
+drawn:newspaper	Koran	berita kertas
+drawn:rolled-up-newspaper	Gulungan koran	berita kertas koran tergulung
+drawn:chart-increasing	Bagan meningkat	bagan data grafik meningkat naik pertumbuhan tren
+drawn:chart-decreasing	Bagan menurun	bagan data grafik menurun tren turun
+drawn:bar-chart	Diagram batang	bagan batang diagram grafik
+drawn:chart-increasing-with-yen	Bagan meningkat dengan yen	bagan bank grafik mata uang pasar pertumbuhan tren uang yen
+drawn:e-mail	Email	surat
+drawn:incoming-envelope	Amplop datang	amplop email kotak surat masuk surat terima
+drawn:envelope-with-arrow	Amplop dengan panah	amplop email keluar komunikasi menerima panah surat terkirim
+drawn:outbox-tray	Baki kotak keluar	baki keluar kirim kotak pengiriman kotak surat surat terkirim
+drawn:inbox-tray	Baki kotak masuk	baki kotak kotak masuk penerimaan kotak surat surat terima
+drawn:ballot-box-with-ballot	Kotak dengan surat suara	kotak kotak suara surat suara
+drawn:ribbon	Pita	perayaan
+drawn:nazar-amulet	Jimat nazar	azimat biru jimat manik-manik mantra mata setan nazar penolak bala tolak bala
+drawn:hamsa	Hamsa	Fatima jimat keberuntungan Maria Mariam perlindungan petunjuk tangan telapak tangan

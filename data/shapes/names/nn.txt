@@ -1,0 +1,1085 @@
+drawn:chair	Sete	sitje sitjeplass stol
+drawn:couch-and-lamp	Sofa og lampe	hotell lampe sofa
+drawn:bed	Seng	hotell sove
+drawn:bathtub	Badekar	bad badestamp
+drawn:shower	Dusj	vatn
+drawn:toilet	Dass	do toalett vassklosett wc
+drawn:door	Dør	bakdør inngangsdør skapdør ytterdør
+drawn:window	Vindauge	frisk luft gjennomsiktig opning ramme utsikt
+drawn:mirror	Spegel	refleksjon spegelbilete
+drawn:elevator	Heis	tilgjenge
+drawn:ladder	Stige	klatre steg trinn
+drawn:basket	Korg	jordbruk klesvask piknik
+drawn:bucket	Behaldar	bøtte kar spann
+drawn:broom	Feie	feiekost heks reingjere
+drawn:sponge	Absorberande	porøs reingjere svamp vaske
+drawn:soap	Såpe	bad såpeskål såpestykke skum vaske
+drawn:bubbles	Bobler	rap reingjere reinse såpe under vatn vaske
+drawn:toothbrush	Bad	baderom børste dental hygiene rein tannbørste tenner
+drawn:lotion-bottle	Fuktigheitskrem	lotion lotionflaske shampoo sjampo solkrem
+drawn:razor	Barberkniv	barbere barbering skarp
+drawn:roll-of-paper	Rull med papir	toalettpapir tørkepapir tørkerull
+drawn:plunger	Avløpsopnar	avløp mekanisk toalett vask
+drawn:mouse-trap	Musefelle	åte fange felle mus ost snare
+drawn:safety-pin	Sikkerheitsnål	bleie punk
+drawn:umbrella	Klede	paraply regn vêr
+drawn:closed-umbrella	Lukka paraply	regn regnvêr
+drawn:umbrella-with-rain-drops	Paraply med regndropar	drope klede paraply regn vêr
+drawn:umbrella-on-ground	Paraply	parasoll på bakken regn sol vÊr
+drawn:glasses	Briller	klede lesebriller
+drawn:sunglasses	Auge	briller mørkt solbriller
+drawn:goggles	Vernebriller	augevern sveising symjing
+drawn:t-shirt	Klede	skjorte t-skjorte
+drawn:womans-clothes	Dameklede	klede
+drawn:running-shirt	Treningstrøye	singlet sport t-skjorte treningstopp
+drawn:jeans	Bukser	jeans klede
+drawn:shorts	Shorts	badeshorts badetøy bukse underbukse undertøy
+drawn:dress	Kjole	klede
+drawn:coat	Frakk	jakke kåpe klede
+drawn:lab-coat	Dokter	eksperiment forskar labfrakk lege
+drawn:safety-vest	Naudsituasjon	refleks refleksvest tryggleik vest
+drawn:scarf	Hals	klede skjerf
+drawn:gloves	Hanskar	hand klede
+drawn:socks	Sokkar	klede labbar strømper
+drawn:necktie	Klede	slips
+drawn:kimono	Kimono	kjole klede
+drawn:sari	Kjole	klede sari
+drawn:martial-arts-uniform	Drakt	judo kampkunst kampsport kampsportdrakt karate sjølvforsvar taekwondo
+drawn:one-piece-swimsuit	Badedrakt	badetøy
+drawn:bikini	Badedrakt	badetøy bikini klede
+drawn:briefs	Truse	badebukse badetøy bikinitruse undertøy
+drawn:mans-shoe	Herresko	klede sko
+drawn:running-shoe	Fritidssko	joggesko klede sko tennissko
+drawn:hiking-boot	Turstøvel	fjelltur gåtur støvel telttur tur
+drawn:flat-shoe	Flate sko	pumps utan hæl
+drawn:high-heeled-shoe	Høghæla sko	klede sko
+drawn:womans-sandal	Dame	damesandal klede sandal sko
+drawn:womans-boot	Dame	damestøvlett klede sko støvlett
+drawn:ballet-shoes	Ballettsko	ballett dans
+drawn:thong-sandal	Flipflops	flippflopp flippfloppar havalanas sandalar strandsandalar zoori
+drawn:crown	Dronning	klede konge krone
+drawn:womans-hat	Damehatt	hatt klede
+drawn:top-hat	Flosshatt	hatt klede
+drawn:graduation-cap	Feiring	hatt klede studentlue uteksaminering
+drawn:billed-cap	Caps	kaps skyggelue
+drawn:military-helmet	Hær	hjelm krigar militær militærhjelm soldat
+drawn:rescue-workers-helmet	Hjelm med kvit kross	fjes hatt hjelm hjelp kross
+drawn:purse	Klede	portemoné pung
+drawn:handbag	Handveske	klede veske
+drawn:clutch-bag	Clutch-veske	klede lita veske
+drawn:shopping-bags	Handleposar	hotell pose shopping
+drawn:backpack	Skulesekk	ransel ryggsekk
+drawn:luggage	Bagasje	pakking reise
+drawn:lipstick	Leppestift	kosmetikk sminke
+drawn:nail-polish	Naglelakk	kosmetikk manikyr nagl
+drawn:hair-pick	Afrokam	afro hår kam stelle
+drawn:ring	Ring	diamant romantikk
+drawn:gem-stone	Diamant	edelstein romantikk smykkestein
+drawn:folding-hand-fan	Handvifte	avkjøling blafra blafre blyg dans varmt vifte
+drawn:prayer-beads	Bønekrans	bøn halssmykke klede perler religion
+drawn:kitchen-knife	Kokkekniv	kniv matlaging våpen verktøy
+drawn:spoon	Skei	bestikk
+drawn:fork-and-knife	Kniv og gaffel	bestikk frokost gaffel kniv lunsj mat matlaging middag nam restaurant spise sulten
+drawn:fork-and-knife-with-plate	Tallerken med kniv og gaffel	gaffel kniv matlaging tallerken
+drawn:chopsticks	Spisepinnar	hashi
+drawn:jar	Behaldar	krukke mos oppbevare pålegg syltetøy tom
+drawn:amphora	Amfora	drikke krukke matlaging stjernebilete stjerneteikn vassmannen
+drawn:teapot	Tekanne	drikke kanne te teselskap
+drawn:hot-beverage	Drikke	kaffi rykande te varm
+drawn:wine-glass	Vinglas	drikke glas raudvin vin
+drawn:cocktail-glass	Cocktailglas	bar cocktaildrink drink
+drawn:coin	Gull	metall mynt pengar skatt sølv
+drawn:money-bag	Dollar	pengar pengesekk sekk
+drawn:dollar-banknote	Dollarsetel	dollar pengar setel
+drawn:euro-banknote	Eurosetel	euro pengar setel
+drawn:pound-banknote	Pundsetel	pengar pund setel
+drawn:yen-banknote	Yensetel	pengar setel yen
+drawn:money-with-wings	Pengar med venger	bank flygande setel pengar setel
+drawn:credit-card	Kredittkort	bankkort betalingskort kort kreditt visa
+drawn:receipt	Arkiv	bilag dokumentasjon kvittering rekneskap
+drawn:shopping-cart	Handlevogn	handle innkjøp tralle vogn
+drawn:watch	Armbandsur	ur
+drawn:alarm-clock	Vekkjarklokke	alarm klokke
+drawn:stopwatch	Stoppeklokke	klokke
+drawn:timer-clock	Tidtakar	klokke nedteljing
+drawn:mantelpiece-clock	Peisur	klokke
+drawn:three-oclock	Klokka tre	15:00 3:00 klokka tre
+drawn:ten-oclock	Klokka ti	10:00 22:00 klokka ti
+drawn:hourglass-done	Ferdig timeglas	sand tidtakar
+drawn:hourglass-not-done	Starta timeglas	sand tidtakar
+drawn:mobile-phone	Mobiltelefon	mobil telefon
+drawn:telephone	Fasttelefon	ringje telefon
+drawn:telephone-receiver	Telefonrøyr	kommunikasjon telefon
+drawn:pager	Personsøkjar	kommunikasjon telefon
+drawn:fax-machine	Faksmaskin	kommunikasjon telefon
+drawn:battery	Batteri	energilagring straum
+drawn:low-battery	Elektronikk	lågt batteri lite batteri lite energi
+drawn:electric-plug	Støpsel	elektrisitet elektrisk plugg
+drawn:light-bulb	Elektrisitet	idé lys lyspære pære teikneserie
+drawn:flashlight	Lommelykt	elektrisk lykt lys
+drawn:candle	Stearinlys	lys stearin
+drawn:diya-lamp	Open oljelampe	diya lampe olje
+drawn:red-paper-lantern	Raud papirlykt	bar izakaya lampe lanterne lykt raud
+drawn:laptop	Berbar datamaskin	datamaskin maskin PC
+drawn:desktop-computer	Stasjonær datamaskin	datamaskin monitor PC skjerm stasjonær
+drawn:printer	Skrivar	datamaskin printer
+drawn:keyboard	Tastatur	datamaskin
+drawn:computer-mouse	Datamus	datamaskin knapp mus
+drawn:floppy-disk	Diskett	datamaskin disk lagring
+drawn:optical-disk	Optisk plate	blu-ray CD disk DVD lagring
+drawn:television	TV	fjernsyn video
+drawn:radio	Radio	radiosignal teknologi
+drawn:camera	Kamera	foto kamerateknikk video
+drawn:camera-with-flash	Kamera med blits	blits foto kamera video
+drawn:video-camera	Videokamera	kamera video
+drawn:movie-camera	Film	filmkamera kamera kino underhaldning
+drawn:film-projector	Filmframvisar	film kino projektor video
+drawn:videocassette	Videokassett	kassett opptak vhs video
+drawn:hammer	Hammar	verktøy
+drawn:axe	Dele	hogge kløyve øks ved
+drawn:pick	Hakke	gruvedrift verktøy
+drawn:hammer-and-pick	Hammar og hakke	hakke hammar verktøy
+drawn:hammer-and-wrench	Hammar og fastnøkkel	hammar skiftenøkkel verktøy
+drawn:wrench	Fastnøkkel	skrunøkkel verktøy
+drawn:screwdriver	Skrutrekkjar	skrue skrujern verktøy
+drawn:nut-and-bolt	Mutter og skrue	mutter skrue verktøy
+drawn:carpentry-saw	Handsag	sag snikkar tømrar tre verktøy
+drawn:clamp	Skrutvinge	klemme skruetvinge skrustikke verktøy
+drawn:hook	Boga	fange krok løfte løftekrok salspunkt
+drawn:toolbox	Verktøykasse	kasse rød boks skrin verktøy
+drawn:magnet	Hestesko	magnet magnetisk tiltrekking
+drawn:link	Lenkje	link to ringar
+drawn:broken-chain	Broten lenke	broten lekke lekkje lenke lenkje ødelagt
+drawn:chains	Kjetting	kjede
+drawn:key	Nøkkel	lås passord
+drawn:old-key	Gamaldags nøkkel	gamal lås leietråd nøkkel
+drawn:locked	Låst	hengelås lås privat
+drawn:unlocked	Hengjelås	lås open ulåst
+drawn:locked-with-key	Låst med nøkkel	lås med nøkkel sikker
+drawn:locked-with-pen	Låst med penn	penn personvern
+drawn:shield	Skjold	våpen
+drawn:dagger	Dolk	kniv våpen
+drawn:crossed-swords	Sverd i kryss	kryss sverd våpen
+drawn:bow-and-arrow	Pil og boge	boge bogeskyttar pil Skyttaren stjernebilete stjerneteikn våpen
+drawn:boomerang	Bumerang	aboriginer australia boomerang retur tilbake våpen
+drawn:bomb	Bombe	kjensle teikneserie
+drawn:fire-extinguisher	Brannsløkkingsapparat	brann sløkke sløkkje
+drawn:magnifying-glass-tilted-left	Forstørringsglas mot venstre	forstørring glas lupe søk
+drawn:magnifying-glass-tilted-right	Forstørringsglas mot høgre	forstørring glas lupe søk
+drawn:scissors	Saks	klippe verktøy
+drawn:bell	Bjølle	klokke ringing
+drawn:bellhop-bell	Resepsjonsklokke	hotell klokke pikkolo
+drawn:envelope	Konvolutt	brev e-post
+drawn:package	Pakke	eske levering
+drawn:postbox	Postkasse	post
+drawn:closed-mailbox-with-raised-flag	Lukka postkasse med flagget oppe	flagg post
+drawn:open-mailbox-with-lowered-flag	Open postkasse med flagget nede	flagg post
+drawn:label	Etikett	merke
+drawn:placard	Plakat	demonstrasjon informasjon protest skilt tekst
+drawn:identification-card	Førarkort	ID ID-kort identifikasjon inngangskort leg legitimasjon sikkerheit tilgangskort tryggleik
+drawn:wrapped-gift	Gåve	bursdag feiring innpakka julegåve presang
+drawn:balloon	Ballong	feiring
+drawn:teddy-bear	Bamse	leike teddybjørn
+drawn:nesting-dolls	Dokke	hol matrjosjka matruska russisk russland
+drawn:crystal-ball	Krystallkule	spådom spådomar
+drawn:magic-wand	Tryllestav	heks magi magiker trollmann trylle tryllekunster tryllekunstner
+drawn:sewing-needle	Broderi	skreddar sting sutur sy synål
+drawn:thread	Tråd	nål snelle sy trådsnelle
+drawn:yarn	Garn	ball nøste
+drawn:knot	Knop	knute knyte reip samanfletta tau tvinne
+drawn:cigarette	Røyking	røyking tillate sigarett skilt
+drawn:coffin	Død	gravferd kiste
+drawn:headstone	Grav	gravplass gravstein kyrkjegard
+drawn:funeral-urn	Død	gravferd kremasjon urne
+drawn:moai	Andletsstatue	moai moai-statue påskeøya statue
+drawn:barber-pole	Barberarsøyle	barberer barberskilt frisør frisørsalong
+drawn:oil-drum	Oljefat	fat olje tønne
+drawn:fuel-pump	Bensinpumpe	bensin bensinstasjon diesel stasjon
+drawn:wood	Tre	hoggestabbe hogst huggestabbe kubbe stokk tømmer trelast
+drawn:brick	Murstein	mørtel mur mursteiner sement vegg
+drawn:seat	Sete	stol
+drawn:dog	Dyr	hund kvalp
+drawn:dog-face	Hundefjes	dyr fjes hund
+drawn:poodle	Puddel	dyr hund
+drawn:guide-dog	Førarhund	blind hund tilgjenge
+drawn:service-dog	Hjelp	hund servicehund tilgjenge
+drawn:wolf	Ulv	dyr fjes
+drawn:fox	Rev	dyr fjes
+drawn:raccoon	Vaskebjørn	nysgjerrig sky
+drawn:cat	Katt	dyr
+drawn:cat-face	Kattefjes	dyr fjes katt
+drawn:black-cat	Svart katt	dyr katt mjau pus svart uhell ulykke
+drawn:lion	Fjes	løva løve stjernebilete stjerneteikn
+drawn:tiger	Tiger	dyr
+drawn:tiger-face	Tigerfjes	dyr fjes tiger
+drawn:leopard	Leopard	dyr
+drawn:horse	Hest	dyr galopp trav
+drawn:horse-face	Hestefjes	dyr fjes hest
+drawn:unicorn	Einhjørning	fjes
+drawn:donkey	Asen	dyr esel muldyr pattedyr sta
+drawn:zebra	Sebra	dyr striper zebra
+drawn:deer	Hjort	dyr
+drawn:moose	Elg	dyr gevir pattedyr
+drawn:bison	Bison	bøffel dyr horn okse stor visent
+drawn:cow	Ku	dyr
+drawn:cow-face	Kufjes	dyr fjes ku
+drawn:ox	Dyr	okse stjernebilete stjerneteikn tyren
+drawn:water-buffalo	Vassbøffel	bøffel dyr
+drawn:pig	Gris	dyr
+drawn:pig-face	Grisefjes	dyr fjes gris
+drawn:boar	Villsvin	dyr
+drawn:ram	Bukk	dyr stjernebilete stjerneteikn veren
+drawn:ewe	Søye	dyr sau
+drawn:goat	Dyr	geit steinbukken stjernebilete stjerneteikn
+drawn:camel	Dromedar	dyr kamel pukkel
+drawn:two-hump-camel	Kamel	dyr pukkel
+drawn:llama	Lama	alpakka dyr guanaco ull
+drawn:giraffe	Sjiraff	dyr flekker
+drawn:elephant	Elefant	dyr
+drawn:mammoth	Dyr	mammut stor støyttenner ull utdøydd
+drawn:rhinoceros	Nashorn	dyr horn nase
+drawn:hippopotamus	Flodhest	
+drawn:mouse	Mus	dyr
+drawn:mouse-face	Musefjes	dyr fjes mus
+drawn:rat	Rotte	dyr
+drawn:hamster	Hamster	dyr fjes
+drawn:rabbit	Kanin	dyr hare
+drawn:rabbit-face	Kaninfjes	dyr fjes kanin
+drawn:chipmunk	Ekorn	dyr jordekorn
+drawn:beaver	Bever	dam dyr tenner
+drawn:hedgehog	Piggsvin	dyr piggar
+drawn:bat	Flaggermus	dyr vampyr
+drawn:bear	Bjørn	dyr fjes
+drawn:polar-bear	Arktis	bjørn dyr isbjørn kvit
+drawn:koala	Koala	dyr koalabjørn
+drawn:panda	Panda	dyr fjes
+drawn:sloth	Dovendyr	dyr henge lat treg
+drawn:otter	Dyr	fiskar leikande oter
+drawn:skunk	Stinkdyr	dyr stank stinke
+drawn:kangaroo	Kenguru	Australia dyr hoppe pungdyr
+drawn:badger	Grevling	skadedyr
+drawn:monkey	Ape	dyr
+drawn:monkey-face	Apefjes	ape dyr fjes
+drawn:gorilla	Dyr	gorilla
+drawn:orangutan	Orangutang	ape
+drawn:paw-prints	Avtrykk	dyr potar poteavtrykk spor
+drawn:turkey	Kalkun	fugl
+drawn:chicken	Høne	dyr fugl
+drawn:rooster	Hane	dyr fugl
+drawn:hatching-chick	Nyklekt kylling	dyr fugl klekking kylling
+drawn:baby-chick	Kylling	baby dyr fugl
+drawn:front-facing-baby-chick	Kylling framanfrå	baby dyr fugl kylling
+drawn:bird	Fugl	dyr
+drawn:penguin	Pingvin	dyr fugl
+drawn:dove	Fredsdue	due dyr fly fred fugl
+drawn:eagle	Ørn	dyr fugl
+drawn:duck	And	dyr fugl
+drawn:swan	Svane	den stygge andungen dyr fugl ornitologi vakker
+drawn:goose	Dum	fjørfe fugl gås tuta tute
+drawn:owl	Ugle	dyr fugl vis
+drawn:dodo	Dodo	dronte Mauritius stor utdøydd
+drawn:flamingo	Flamingo	prangande tropisk
+drawn:peacock	Fugl	påfugl prangande stolt
+drawn:parrot	Dyr	fugl papegøye pirat snakkande snakkar
+drawn:blackbird	Svart fugl	dyr fugl kra kråke nebb ravn svart
+drawn:phoenix-bird	Føniks	dyr fantasy fugl gjenopplive gjenoppstå ildfugl reinkarnasjon udødelig
+drawn:feather	Fjør	fjørdrakt fugl lett
+drawn:wing	Venge	engleaktig fly flyg flyga flyr fugl mytologi
+drawn:frog	Frosk	dyr fjes
+drawn:crocodile	Krokodille	dyr
+drawn:turtle	Skjelpadde	dyr
+drawn:lizard	Firfisle	dyr øgle reptil
+drawn:snake	Dyr	orm slange slangeberaren stjernebilete stjerneteikn
+drawn:dragon-face	Drakefjes	drake dyr eventyr fjes
+drawn:dragon	Drake	dyr eventyr
+drawn:sauropod	Sauropod	brachiosaurus brontosaurus dinosaur diplodocus
+drawn:t-rex	T-Rex	dinosaur Tyrannosaurus Rex
+drawn:spouting-whale	Sprutande kval	dyr kval sprutar
+drawn:whale	Kval	dyr
+drawn:dolphin	Delfin	dyr flipper hav strand
+drawn:seal	Sel	dyr hav sjøløve
+drawn:fish	Dyr	fisk fiskane stjernebilete stjerneteikn
+drawn:tropical-fish	Tropisk fisk	dyr fisk tropisk
+drawn:blowfish	Kulefisk	dyr fisk
+drawn:shark	Fisk	hai
+drawn:octopus	Blautdyr	blekksprut dyr
+drawn:spiral-shell	Spiralskjel	dyr skjel
+drawn:coral	Korall	dyr hav klimaendringer korallrev rev
+drawn:jellyfish	Manet	au brennmanet dyr glassmanet hav havdyr plankton sjø tentakler
+drawn:crab	Dyr	krabbe krepsen stjernebilete stjerneteikn
+drawn:lobster	Hummar	bisque klør sjømat skaldyr
+drawn:shrimp	Reke	dyr liten mat
+drawn:squid	Akkar	blautdyr blekk blekksprut dyr sprut
+drawn:oyster	Østers	dykking perle
+drawn:snail	Snigel	dyr
+drawn:butterfly	Sommarfugl	dyr insekt pen sommar
+drawn:bug	Insekt	åme dyr kryp larve
+drawn:ant	Maur	dyr insekt
+drawn:honeybee	Honningbie	bie dyr insekt
+drawn:beetle	Bille	bug dyr insekt
+drawn:lady-beetle	Marihøne	bille dyr insekt
+drawn:cricket	Grashoppe	dyr insekt
+drawn:cockroach	Kakerlakk	dyr ekkel insekt skadedyr utøy
+drawn:spider	Edderkopp	dyr insekt
+drawn:spider-web	Edderkopp	nett spindelvev
+drawn:scorpion	Dyr	skorpion skorpionen stjernebilete stjerneteikn
+drawn:mosquito	Feber	insekt malaria mygg sjukdom virus
+drawn:fly	Floge	dyr forrotning insekt larvar rotne sjukdom
+drawn:worm	Mark	agn dyr leddorm makk meitemakk meitemark parasitt
+drawn:microbe	Mikrobe	amøbe bakterie virus
+drawn:empty-nest	Tomt reir	byggje reir slå seg ned
+drawn:nest-with-eggs	Reir med egg	byggje reir slå seg ned
+drawn:sun	Lys	lyst sol solfylt strålar vêr verdsrommet
+drawn:new-moon	Nymåne	måne mørk
+drawn:first-quarter-moon	Veksande halvmåne	første kvarter halvmåne måne månefase ny
+drawn:full-moon	Full	fullmåne heil måne måne
+drawn:crescent-moon	Månesigd	måne
+drawn:star	Stjerne	verdsrommet
+drawn:glowing-star	Lysande stjerne	glitrande skinande stjerne verdsrommet
+drawn:shooting-star	Stjerneskot	fallande stjerne fell stjerne verdsrommet
+drawn:comet	Komet	verdsrommet
+drawn:cloud-with-rain	Regn	sky sky med regn vêr
+drawn:cloud-with-snow	Kaldt	sky sky med snø vêr
+drawn:cloud-with-lightning	Lyn	sky sky med lyn vêr
+drawn:cloud-with-lightning-and-rain	Regn	sky sky med lyn og regn torevêr vêr
+drawn:sun-behind-cloud	Sol bak sky	sky sol sol og sky
+drawn:sun-behind-rain-cloud	Regn	sky sol sol bak sky med regn vêr
+drawn:tornado	Sky	tornado vêr
+drawn:cyclone	Syklon	orkan svimmel tornado
+drawn:wind-face	Vindandlet	blåse fjes sky vêr vind
+drawn:rainbow	Regnboge	regn vêr
+drawn:snowflake	Kaldt	snø snøfnugg vêr
+drawn:snowman-without-snow	Snømann utan snø	snø
+drawn:fire	Eld	flamme
+drawn:droplet	Drope	drypp teikneserie vatn
+drawn:water-wave	Bølgje	hav vatn
+drawn:mountain	Fjell	berg
+drawn:snow-capped-mountain	Snødekt fjell	fjell kaldt snø
+drawn:volcano	Utbrot	vulkan vulkanutbrot
+drawn:rock	Stein	berg blokk hard kampestein steinblokk steinrøys tung ur
+drawn:evergreen-tree	Bartre	barnåler eviggrønt tre gran juletre tre
+drawn:deciduous-tree	Lauvtre	blad tre
+drawn:palm-tree	Palme	palmetre tre
+drawn:cactus	Kaktus	plante
+drawn:seedling	Spire	plante ung
+drawn:herb	Urteblad	blad plante urt
+drawn:shamrock	Trekløver	kløver plante
+drawn:four-leaf-clover	Firkløver	4 flaks hell kløver plante
+drawn:maple-leaf	Blad	haustblad lønn lønneblad
+drawn:fallen-leaf	Haustblad	blad fallande lauv
+drawn:leaf-fluttering-in-wind	Blad i vind	blåse blåser lauv i vind vind
+drawn:sheaf-of-rice	Risplante	aks plante ris siv strå
+drawn:potted-plant	Dyrke	hus keisamt plante potteplante ubrukeleg vatne
+drawn:bouquet	Blomster	blomstrar bukett romantikk
+drawn:cherry-blossom	Kirsebærblomster	blomster kirsebær
+drawn:rosette	Rosett	plante
+drawn:lotus	Lotusblomster	blomster buddhisme hinduisme India reinleik Vietnam
+drawn:rose	Blomster	rose
+drawn:wilted-flower	Vissen blomster	blomster tørka vissen
+drawn:hibiscus	Blomster	hibiskus
+drawn:sunflower	Blomster	sol solsikke
+drawn:blossom	Blomster	plante
+drawn:tulip	Blomster	tulipan
+drawn:hyacinth	Blome	blomster hyasint klokkeblåstjerne lavendel lupin svibel
+drawn:mushroom	Flugesopp	sopp
+drawn:red-apple	Raudt eple	eple frukt raud raudt
+drawn:pear	Pære	frukt
+drawn:peach	Fersken	frukt
+drawn:cherries	Bær	kirsebær morellar
+drawn:strawberry	Jordbær	bær
+drawn:blueberries	Blåbær	bær blå frukt mat
+drawn:grapes	Druer	drueklase frukt
+drawn:melon	Melon	cantaloupe frukt honningmelon
+drawn:watermelon	Vassmelon	frukt melon
+drawn:tangerine	Mandarin	appelsin c frukt klementin sitrus vitamin
+drawn:lemon	Sitron	frukt sitrus
+drawn:lime	Lime	cocktail frukt garnityr margarita mojito salsa sitrus syrlig tequila tropisk zest
+drawn:banana	Banan	frukt
+drawn:pineapple	Ananas	frukt
+drawn:mango	Mango	frukt tropisk
+drawn:kiwi-fruit	Kiwi	frukt mat
+drawn:coconut	Kokosnøtt	kokos palme piña colada
+drawn:olive	Oliven	mat
+drawn:tomato	Frukt	grønsak tomat
+drawn:avocado	Avokado	frukt mat
+drawn:eggplant	Aubergine	grønsak
+drawn:potato	Grønsak	mat potet
+drawn:carrot	Grønsak	gulrot mat rot
+drawn:ear-of-corn	Maiskolbe	mais
+drawn:hot-pepper	Raud chili	chili plante raud sterk
+drawn:bell-pepper	Capsicum	chili grønsak paprika
+drawn:cucumber	Agurk	grønsak mat sylteagurk
+drawn:leafy-green	Bladgrønsaker	bladsalat grønkål kål kinakål pak choy
+drawn:broccoli	Brokkoli	grønsak
+drawn:garlic	Kvitlauk	smakstilsetjing
+drawn:onion	Lauk	smakstilsetjing
+drawn:peanuts	Grønsak	mat nøtt peanøtt peanøtter
+drawn:beans	Bønner	belgfrukt kidneybønner mat små
+drawn:chestnut	Kastanje	kastanjenøtt nøtt
+drawn:ginger-root	Ingefærrot	helse ingefær krydder naturlig øl rot sunn urt
+drawn:pea-pod	Ertebelg	belg bønne bønner erter grønnsak soyabønne sukkerert
+drawn:brown-mushroom	Brun sopp	mat matsopp natur pizzafyll portobello sjampinjong sopp trøffel vegetar vegetarianer
+drawn:bread	Brød	loff
+drawn:croissant	Croissant	brød fransk mat
+drawn:baguette-bread	Bagett	baguette brød fransk mat
+drawn:flatbread	Pitabrød	arepa brød lavash mat nan pita
+drawn:pretzel	Saltkringle	saltstenger snacks
+drawn:bagel	Bagel	bakst frokost påsmurt
+drawn:pancakes	Pannekaker	crêpe mat pannekake
+drawn:waffle	Belgisk vaffel	jern vaffel
+drawn:cheese-wedge	Ostestykke	ost
+drawn:butter	Smør	margarin meieriprodukt
+drawn:egg	Egg	mat
+drawn:cooking	Egg	matlaging steike steikepanne
+drawn:meat-on-bone	Kjøt med bein	kjøtbein restaurant
+drawn:poultry-leg	Fjørfe	fjørkre kyllingklubbe kyllinglår restaurant
+drawn:cut-of-meat	Kjøtstykke	biff lammekotelett lammeskank svinekotelett
+drawn:bacon	Bacon	kjøt mat
+drawn:hamburger	Hamburgar	burgar restaurant
+drawn:french-fries	Chips	pommes frites restaurant steikte poteter
+drawn:pizza	Pizzastykke	pizza pizzabit restaurant
+drawn:hot-dog	Pølse med brød	hot dog hotdog pølse
+drawn:sandwich	Sandwich	brød brødskive smørbrød
+drawn:taco	Taco	meksikansk
+drawn:burrito	Burrito	meksikansk wrap
+drawn:tamale	Tamal	latinamerikansk mat meksikansk wrap
+drawn:stuffed-flatbread	Fylt pitabrød	falafel gyro kebab mat pita
+drawn:falafel	Falafel	kikerter kjøtbollar
+drawn:shallow-pan-of-food	Låg gryte med mat	mat paella steikepanne
+drawn:pot-of-food	Gryterett	gryte middag middagsmat panne
+drawn:fondue	Fondue	fondy gryte ost sjokolade smelta sveitsisk
+drawn:bowl-with-spoon	Bolle med skei	congee frukost frukostblanding graut
+drawn:green-salad	Grøn salat	grøn mat salat
+drawn:popcorn	Popkorn	kino popcorn
+drawn:salt	Salt	bøsse krydder
+drawn:canned-food	Hermetikk	boks hermetisk mat
+drawn:honey-pot	Honningkrukke	honning krukke
+drawn:bento-box	Bento-boks	bento boks matboks
+drawn:rice-ball	Risball	japansk onigiri restaurant ris
+drawn:rice-cracker	Riskjeks	kjeks ris
+drawn:cooked-rice	Kokt ris	kokt mat ris
+drawn:curry-rice	Karriris	curry karri restaurant ris
+drawn:steaming-bowl	Matbolle som dampar	matbolle nudelbolle restaurant
+drawn:spaghetti	Spagetti	pasta restaurant
+drawn:sushi	Sushi	restaurant
+drawn:fried-shrimp	Fritert reke	grilla scampi kongereke restaurant scampi tempura
+drawn:fish-cake-with-swirl	Fiskekake med mønster	fisk restaurant
+drawn:oden	Oden	restaurant sjømat sjømat på pinne sjømatspyd
+drawn:dango	Dango	japansk restaurant riskonfekt
+drawn:dumpling	Dumpling	empanada gyoza jiaozi melbolle pirog
+drawn:fortune-cookie	Lykkekake	fortune cookie spådom
+drawn:takeout-box	Takeaway-eske	bestille boks eske hentemat kinesisk mat spisepinner takeaway
+drawn:roasted-sweet-potato	Bakt søtpotet	bakt potet restaurant søtpotet
+drawn:moon-cake	Festival	haust månekake yuebing
+drawn:soft-ice-cream	Softis	
+drawn:shaved-ice	Slush-is	dessert is restaurant shave-ice
+drawn:ice-cream	Iskrem	dessert is restaurant
+drawn:doughnut	Donut	dessert restaurant smultring
+drawn:cookie	Kjeks	cookie dessert restaurant
+drawn:birthday-cake	Bursdagskake	bløtkake bursdag dessert feiring fødselsdag gebursdag gratulerer kake nam selskap
+drawn:shortcake	Kakestykke	dessert formkake kake
+drawn:cupcake	Cupcake	bakst søt
+drawn:pie	Pai	butterdeig fyll
+drawn:chocolate-bar	Sjokoladeplate	
+drawn:candy	Godteri	karamell smågodt søtsaker sukkertøy
+drawn:lollipop	Slikkepinne	sukkertøy
+drawn:custard	Pudding	dessert karamellpudding
+drawn:glass-of-milk	Mjølkeglas	drikke glas mjølk
+drawn:baby-bottle	Babyflaske	drikke mjølk tåteflaske
+drawn:teacup-without-handle	Tekopp	drikke suppe te
+drawn:mate	Mate	drikke krukke
+drawn:bubble-tea	Boble-te	bobler kuler mjølk perler te
+drawn:beverage-box	Drikkekartong	juicekartong juskartong
+drawn:cup-with-straw	Kopp med sugerøyr	brus juice jus
+drawn:tumbler-glass	Whiskyglas	brennevin glas shot sprit whisky
+drawn:pouring-liquid	Drikke	glas helle ut helle væske søle tomt
+drawn:tropical-drink	Bar	drink jus tropisk drink
+drawn:beer-mug	Bar	halvliter ølglas ølkrus pils pilsner
+drawn:clinking-beer-mugs	Bar	halvliter øl ølglas ølkrus ølkrus som skåler pils
+drawn:clinking-glasses	Glas som skåler	drink feiring glas skål
+drawn:bottle-with-popping-cork	Flaske med sprettkork	bar drikke flaske kork sprette
+drawn:sake	Sake	drikke flaske karaffel mugge og kopp
+drawn:ice	Isterning	chill isbit kald
+drawn:plus	+	addisjon forteikn matte pluss plussteikn positivt
+drawn:minus	-	– forteikn matte minus minusteikn negativt subtraksjon
+drawn:multiply	Gonge	× avbryt gongetegn matte multiplikasjon multiplisere x
+drawn:divide	÷	dele deleteikn deling divisjon divisjonsteikn matte
+drawn:heavy-equals-sign	Likskapsteikn i feit skrift	feitt likskapsteikn likskapsteikn matematikk
+drawn:infinity	Uendeleg	for alltid grenselaus universal universell
+drawn:check-mark-button	Hakemerke i firkant	✓ avkryssing avmerking hake hakemerke utført
+drawn:check-box-with-check	✓	avkryssa boks boks boks med hakemerke hakemerke
+drawn:cross-mark-button	Kryss i firkant	× kryss kvadrat x
+drawn:hollow-red-circle	Tjukk raud sirkel	o raud sirkel stor tjukk
+drawn:red-question-mark	Raudt spørsmålsteikn	? spørsmål spørsmålsteikn
+drawn:red-exclamation-mark	Raudt utropsteikn	! teikn teiknsetjing utrop utropsteikn
+drawn:double-exclamation-mark	Dobbelt utropsteikn	! !! bangbang teikn teiknsetjing utropsteikn
+drawn:exclamation-question-mark	Utropsteikn og spørsmålsteikn	! !? ? spørsmål spørsmålsteikn teikn teiknsetjing utrop utropsteikn
+drawn:information	Informasjon	i info
+drawn:warning	Åtvaring	OBS
+drawn:no-entry	Ingen tilgang	einvegskøyring skilt stopp tilgang forbode
+drawn:prohibited	Forbode	ikkje nei skilt tilgang forbode
+drawn:no-smoking	Røyking forbode	forbode ikkje ikkje tillate nei røyking skilt
+drawn:no-littering	Forsøpling ikkje tillate	ikkje avfall inga kasting skilt
+drawn:no-bicycles	Syklar forbode	ikkje ingen syklar nei sykkel sykkel ikkje tillate
+drawn:no-pedestrians	Fotgjengarar forbode	fotgjengar fotgjengarar gåande ikkje ikkje tillate nei
+drawn:no-mobile-phones	Mobiltelefon ikkje tillate	forbode ikkje ikkje tillate ingen telefonsamtalar mobil mobiltelefon nei telefon
+drawn:no-one-under-eighteen	Aldersgrense 18 år	18 attenårsgrense ingen under 18 under 18
+drawn:non-potable-water	Ikkje drikkevatn	ikkje drikkande vatn
+drawn:children-crossing	Barn kryssar vegen	barn kryssar skilt
+drawn:radioactive	Radioaktivt	radioaktiv radioaktivitet
+drawn:biohazard	Farleg biologisk materiale	åtvaring biologisk fare skilt
+drawn:stop-sign	Åttekanta	skilt stopp stoppskilt
+drawn:construction	Anleggsarbeid	byggeplass byggeskilt skilt
+drawn:up-arrow	Pil opp	nord oppoverpil pil retning
+drawn:up-right-arrow	Pil opp-høgre	nordaust pil retning
+drawn:right-arrow	Pil høgre	aust høgrepil pil retning
+drawn:down-right-arrow	Pil ned -høgre	pil pil ned-høgre retning søraust
+drawn:down-arrow	Pil ned	nedoverpil pil retning sør
+drawn:down-left-arrow	Pil ned-venstre	pil retning sørvest
+drawn:left-arrow	Pil venstre	pil retning venstrepil vest
+drawn:up-left-arrow	Pil opp-venstre	nordvest pil retning
+drawn:up-down-arrow	Pil opp og ned	pil
+drawn:left-right-arrow	Pil venstre-høgre	pil
+drawn:right-arrow-curving-left	Pil som bøyer mot venstre	pil
+drawn:left-arrow-curving-right	Pil som bøyer mot høgre	pil
+drawn:right-arrow-curving-up	Pil som bøyer opp	pil
+drawn:right-arrow-curving-down	Pil som bøyer ned	ned pil
+drawn:clockwise-vertical-arrows	Vertikale piler med klokka	last inn på nytt piler
+drawn:counterclockwise-arrows-button	Piler mot klokka	mot klokka piler
+drawn:recycling-symbol	Resirkuleringssymbol	resirkulering symbol universelt
+drawn:currency-exchange	Bank	pengar valuta valutaveksling veksling
+drawn:play-button	Avspelingsknapp	høgre pil trekant
+drawn:pause-button	Pause-knapp	dobbel strek vertikal
+drawn:stop-button	Stopp-knapp	firkant stopp
+drawn:record-button	Spel inn-knapp	innspeling sirkel ta opp
+drawn:eject-button	Eject	knapp løyse ut mat ut-knapp mate ut
+drawn:play-or-pause-button	Spel av / pause-knapp	høgre pause pil spel av trekant
+drawn:fast-forward-button	Dobbel pil	høgre spol framover-knapp spoling
+drawn:next-track-button	Neste spor-knapp	knapp neste pil scene spor trekant
+drawn:reverse-button	Bakover-knapp	pil tilbake trekant venstre
+drawn:fast-reverse-button	Spol tilbake-knapp	dobbel pil spoling venstre
+drawn:last-track-button	Førre spor-knapp	førre scene pil trekant
+drawn:upwards-button	Oppover-knapp	oppover pil
+drawn:fast-up-button	Raskt opp-knapp	dobbel opp pil
+drawn:downwards-button	Nedover-knapp	ned nedover
+drawn:fast-down-button	Raskt ned-knapp	dobbel pil ned ned pil
+drawn:shuffle-tracks-button	Bland spor-symbol	kryssa piler mot høgre piler
+drawn:repeat-button	Gjenta-knapp	med klokka piler
+drawn:repeat-single-button	Gjenta eitt spor-knapp	1 gong éin gong med klokka piler
+drawn:cinema	Film	filmkamera kamera kino underhaldning
+drawn:dim-button	Låg	lite lys-knapp lysstsyrke
+drawn:bright-button	Mykje lys-knapp	høg lysstyrke
+drawn:antenna-bars	Mobilsignal	antenne mobil signal signalstyrke telefon
+drawn:wireless	Trådlaust	datamaskin internett nettverk
+drawn:vibration-mode	Vibreringsmodus	mobil mobiltelefon modus vibrasjon vibrering
+drawn:mobile-phone-off	Mobiltelefon av	av mobil mobiltelefon
+drawn:speaker-low-volume	Høgtalar med lågt volum	låg lyd ropert
+drawn:speaker-medium-volume	Høgtalar med middels volum	lyd middels ropert
+drawn:speaker-high-volume	Høgtalar med høgt volum	høg lyd ropert
+drawn:muted-speaker	Dempa høgtalar	dempa høgtalar med strek over inga prating stille
+drawn:bell-with-slash	Overstreka bjølle	bjølle med strek over ingen lyd klokke lydlaus stille
+drawn:loudspeaker	Høgtalar	høg kommunikasjon megafon ropert
+drawn:megaphone	Megafon	heiing kommunikasjon ropert
+drawn:mens-room	Do	herrar herretoalett mannesymbol toalett wc
+drawn:womens-room	Dametoalett	damer do kvinnesymbol toalett wc
+drawn:restroom	Toalettskilt	do toalett WC
+drawn:baby-symbol	Babyskilt	babysymbol stellestasjon
+drawn:wheelchair-symbol	Handikaptilgang	rullestol rullestolbrukar rullestolsymbol
+drawn:potable-water	Drikkevatn	drikke vatn
+drawn:litter-in-bin-sign	Avfallsskilt	avfall skilt søppel
+drawn:passport-control	Passkontroll	kontroll pass
+drawn:customs	Toll	grense
+drawn:baggage-claim	Bagasjeband	bagasje rulleband
+drawn:left-luggage	Bagasjeoppbevaring	bagasje oppbevaring oppbevaringsboks
+drawn:p-button	P-knapp	parkering parkeringsplass
+drawn:atm-sign	Automatisk	bank minibank minibankskilt pengar
+drawn:water-closet	Do	toalett WC
+drawn:place-of-worship	Religiøs samlingsstad	religion tilbeding
+drawn:female-sign	Kvinnesymbol	kvinne
+drawn:male-sign	Mannssymbol	mann
+drawn:transgender-symbol	Transperson-symbol	transperson
+drawn:medical-symbol	Legesymbol	asklepiosstav lege medisin
+drawn:atom-symbol	Atomsymbol	ateist atom
+drawn:latin-cross	Latinsk kross	kristen kross religion
+drawn:orthodox-cross	Ortodoks kross	kristen ortodoks kross religion
+drawn:star-of-david	Davidstjerne	David jøde jødisk religion stjerne
+drawn:menorah	Menora	lysestake religion
+drawn:star-and-crescent	Stjerne og halvmåne	islam muslim religion
+drawn:om	Om	hindu religion
+drawn:wheel-of-dharma	Dharmahjulet	buddhist dharma hjul religion
+drawn:yin-yang	Yin yang	balanse helhet liv religion tao taoist total vanskelig yang yin yinyang
+drawn:khanda	Khanda	Deg Tegh Fateh khalsa religion sikh sikhisme tro
+drawn:dotted-six-pointed-star	Sekstagga stjerne med prikk	magi sekskanta stjerne
+drawn:peace-symbol	Fredssymbol	fred
+drawn:aries	Vêren	stjerneteikn vêr
+drawn:taurus	Okse	stjerneteikn tyr Tyren
+drawn:gemini	Tvillingane	stjerneteikn tvillingar
+drawn:cancer	Krabbe	kreps Krepsen stjerneteikn
+drawn:leo	Løva	løve stjerneteikn
+drawn:virgo	Jomfrua	stjerneteikn
+drawn:libra	Vekta	rettferd stjerneteikn vekt
+drawn:scorpio	Skorpion	Skorpionen stjerneteikn
+drawn:sagittarius	Skyttaren	bogeskyttar stjerneteikn
+drawn:capricorn	Geit	Steinbukken stjerneteikn
+drawn:aquarius	Vassmannen	stjerneteikn vatn
+drawn:pisces	Fiskane	fisk stjerneteikn
+drawn:ophiuchus	Slangeberaren	berar slange stjerneteikn
+drawn:heart-suit	Hjarter	farge kort spel
+drawn:spade-suit	Farge	kort spar spel
+drawn:club-suit	Farge	kløver kort spel
+drawn:diamond-suit	Diamant	farge kort ruter spel
+drawn:broken-heart	Knust hjarte	brot hjarte kjensler
+drawn:growing-heart	Veksande hjarte	kjærleik kjensler nervøs spent
+drawn:beating-heart	Bankande hjarte	bankande hjarte kjærleik kjensler
+drawn:revolving-hearts	Snurrande hjarte	hjarte kjærleik kjensler snurrande søtt
+drawn:two-hearts	To hjarte	elskarar kjærleik kjensler
+drawn:sparkling-heart	Skinande hjarte	kjærleik kjensler skinande
+drawn:heart-with-arrow	Hjarte med pil	hjarte kjærleik kjensler pil
+drawn:heart-with-ribbon	Hjarte med band	band hjarte kjensler valentine
+drawn:heart-decoration	Hjartedekorasjon	hjarte
+drawn:heart-exclamation	Utropsteikn med hjarte	teikn teiknsetjing utrop utropsteikn
+drawn:heart-on-fire	Hjarte i brann	brann eld heilagt hjarte hjarte kjærleik lidenskap
+drawn:mending-heart	Lindra hjarte	betre bra forbetring kome seg lindring sterkare
+drawn:love-letter	Kjærleiksbrev	brev brev med hjarte hjarte romantikk
+drawn:kiss-mark	Kyssemerke	kyss lepper romantikk
+drawn:heavy-dollar-sign	Dollarteikn	dollar pengar stort dollarteikn
+drawn:hundred-points	Hundre poeng	100 full pott poeng
+drawn:anger-symbol	Kjensle	sinne sinnesymbol sint teikneserie
+drawn:collision	Kjensle	kollisjon krasj smell teikneserie
+drawn:dizzy	Sjå stjerner	stjerner svimmel teikneserie
+drawn:zzz	Kjensle	snorkar søv soving teikneserie zzz
+drawn:sweat-droplets	Sveittedropar	dropar sprut sprutande sveitte teikneserie
+drawn:dashing-away	Stikk av	forsvinne springe teikneserie
+drawn:hole	Hol i bakken	hol
+drawn:speech-balloon	Ballong	boble dialog dialogboble snakkeboble teikneserie
+drawn:left-speech-bubble	Snakkeboble mot venstre	dialog tale
+drawn:right-anger-bubble	Sint snakkeboble mot høgre	ballong boble sint sur
+drawn:thought-balloon	Boble	tanke tankeboble teikneserie
+drawn:eye-in-speech-bubble	Auge i snakkeboble	auge snakkeboble
+drawn:musical-note	Note	musikk musikknote
+drawn:musical-notes	Notar	musikk musikknotar
+drawn:high-voltage	Høgspenning	fare høg høgspent lyn spenning
+drawn:sparkles	Glitrande	skinande stjerner
+drawn:sparkle	Gnist	*
+drawn:eight-spoked-asterisk	Asterisk med åtte spissar	* asterisk stjerne
+drawn:eight-pointed-star	Åttetagga stjerne	* stjerne
+drawn:trident-emblem	Anker	emblem treeining trefork treforkemblem tridentsymbol
+drawn:fleur-de-lis	Fransk lilje	fleur-de-lis
+drawn:name-badge	Namneskilt	namn skilt
+drawn:part-alternation-mark	Merke for nytt parti	merke nytt parti
+drawn:curly-loop	Løkke	løkketeikn
+drawn:double-curly-loop	Dobbel løkke	dobbel løkke-teikn
+drawn:wavy-dash	Bølgjestrek	bølgja bindestrek bølgje teikn for lang lyd
+drawn:diamond-with-a-dot	Diamant med prikk	blomst diamant søtt
+drawn:triangular-flag	Golf	posisjon trekanta vimpel
+drawn:black-flag	Svart flagg	flagg flagging svart
+drawn:white-flag	Kvitt flagg	flagg flagring kvitt
+drawn:chequered-flag	Rutete flagg	1 flagg formel mål motorsport racingflagg rutete
+drawn:crossed-flags	Kryssa flagg	feiring flagg kryssa kryssa japanske flagg
+drawn:pirate-flag	Sjørøvarflagg	Kaptein Sabeltann pirat plyndre skatt
+drawn:trophy	Trofé	premie
+drawn:military-medal	Militærmedalje	feiring medalje militæret
+drawn:sports-medal	Idrettsmedalje	medalje
+drawn:1st-place-medal	Gullmedalje	førsteplass gull medalje
+drawn:2nd-place-medal	Sølvmedalje	andreplass medalje sølv
+drawn:3rd-place-medal	Bronsemedalje	bronse medalje tredjeplass
+drawn:thumbs-up	Hand	teikn tommel tommel opp
+drawn:thumbs-down	Hand	teikn tommel tommel ned
+drawn:victory-hand	Seiersteikn	hand peaceteikn
+drawn:ok-hand	OK-hand	hand OK teikn
+drawn:raised-hand	Heva hand	flat hand handflate
+drawn:backhand-index-pointing-left	Peikar mot venstre – bakhand	finger hand peikande finger peikar venstre
+drawn:backhand-index-pointing-up	Peikar opp – bakhand	finger hand peikande finger peikar opp
+drawn:backhand-index-pointing-down	Peikar ned – bakhand	finger hand peikande finger peikar ned
+drawn:index-pointing-at-the-viewer	Peikefinger peiker på lesaren	deg peiker peiker på deg uncle sam
+drawn:skull	Hovudskalle	daudinghovud død fjes
+drawn:skull-and-crossbones	Daudinghovud	bein død fjes hovudskalle monster
+drawn:ghost	Spøkelse	eventyr fjes skapning
+drawn:alien	Fjes	romvesen sci-fi UFO ujordisk
+drawn:robot	Robot	fjes monster
+drawn:slightly-smiling-face	Fjes som smiler litt	fjes smil
+drawn:grinning-face	Glisefjes	fint fjes flir glad glis latter smilefjes smiler tenner
+drawn:winking-face	Blunkande fjes	blunk fjes
+drawn:neutral-face	Nøytral	fjes ingen kommentar stum
+drawn:slightly-frowning-face	Litt surt fjes	fjes litt surt trist
+drawn:crying-face	Græt	fjes tårer trist
+drawn:face-with-tears-of-joy	Gledestårer	fjes flire glede gøy haha hoho latter le lol morsomt tårer
+drawn:smiling-face-with-heart-eyes	Smilefjes med hjarteauge	auge fjes hjarte hjarteauge kjærleik
+drawn:smiling-face-with-sunglasses	Smilefjes med solbriller	fjes kul lyst sol solbriller
+drawn:thinking-face	Tenkjefjes	fjes tankefull tenkjer
+drawn:astonished-face	Fjes	overraska sjokkert stum
+drawn:sleeping-face	Søv	fjes gjesp god natt godnatt natt snork sove søvn svevn trøytt
+drawn:angry-face	Sint	fjes raseri sinna sur
+drawn:school	Skule	bygning skulebygning
+drawn:open-book	Open bok	bok open
+drawn:closed-book	Lukka bok	bok lukka
+drawn:books	Bøker	bok
+drawn:notebook	Notatbok	kladdebok kontorrekvisita
+drawn:notebook-with-decorative-cover	Dekorert notatbok	notatbok omslag
+drawn:ledger	Spiralblokk	kontorrekvisita notatbok
+drawn:bookmark	Bokmerke	merke
+drawn:bookmark-tabs	Bokmerke	bokmerkefane faner markør merke
+drawn:scroll	Pergamentrull	papir papirrull papyrus pergament rull
+drawn:page-facing-up	Side som vender opp	ark papir side
+drawn:page-with-curl	Ark	opprulla side side med bøy
+drawn:spiral-notepad	Spiralhefte	blokk notat spiral
+drawn:memo	Notat	blyant bok kommunikasjon
+drawn:pencil	Blyant	
+drawn:crayon	Fargestift	teikning
+drawn:pen	Penn	kulepenn
+drawn:fountain-pen	Fyllepenn	blekk penn
+drawn:black-nib	Svart pennesplitt	penn pennespiss
+drawn:paintbrush	Måling	pensel
+drawn:writing-hand	Skrivande hand	hand kropp skrive
+drawn:straight-ruler	Linjal	rett
+drawn:triangular-ruler	Trekantlinjal	linjal trekant vinkel
+drawn:paperclip	Binders	kontorrekvisita
+drawn:linked-paperclips	Samanlenka binders	binders kjede
+drawn:pushpin	Stift	kontorrekvisita
+drawn:round-pushpin	Rund stift	kontorrekvisita markørnål
+drawn:clipboard	Skriveplate	ordrebrett tavle utklippstavle
+drawn:abacus	Abakus	kuleramme rekning
+drawn:input-numbers	Tal	1234 inndata numeriske data
+drawn:input-latin-letters	ABC	bokstavar inndata latinsk latinsk alfabet
+drawn:input-latin-uppercase	Store bokstavar	ABCD bokstavar inndata
+drawn:input-latin-lowercase	Små bokstavar	abcd bokstavar inndata
+drawn:input-symbols	Symbol	〒♪&% inndata
+drawn:globe-showing-americas	Amerika	jorda jordklode med Amerika USA
+drawn:globe-showing-europe-africa	Afrika	Europa jorda jordklode med Europa og Afrika
+drawn:globe-showing-asia-australia	Asia	Australia jorda jordklode med Asia og Australia
+drawn:world-map	Verdskart	kart verda
+drawn:compass	Kompass	magnetisk navigasjon orientering
+drawn:microscope	Forsking	mikroskop verktøy vitskap
+drawn:telescope	Astronomi	forsking teleskop verktøy vitskap
+drawn:test-tube	Prøverøyr	eksperiment forsking kjemi kjemikar lab reagensrøyr
+drawn:alembic	Destillerkolbe	destillasjonskolbe kjemi verktøy
+drawn:dna	Biolog	dna evolusjon gen genetikk liv
+drawn:artist-palette	Målarpalett	kunst måling
+drawn:musical-score	G-nøkkel	musikk noteteikn
+drawn:performing-arts	Kunst	scenekunst teater teatermasker underhaldning
+drawn:classical-building	Klassisk bygning	bygning klassisk
+drawn:brain	Hjerne	intelligent smart
+drawn:puzzle-piece	Puslespelbrikke	bit brikke del peikepinn puslespel
+drawn:game-die	Spel	terning terningskast terningspel
+drawn:student	Skule	student universitet
+drawn:teacher	Lærar	skule undervisning
+drawn:bus	Buss	framkomstmiddel
+drawn:calendar	Kalender	dato
+drawn:framed-picture	Innramma bilete	bilete kunst måleri museum ramme
+drawn:artist	Kunstnar	målar
+drawn:musical-keyboard	Instrument	keyboard musikk musikkinstrument piano tangentar
+drawn:guitar	Gitar	instrument musikk musikkinstrument
+drawn:violin	Fiolin	fele instrument musikk musikkinstrument
+drawn:banjo	Banjo	musikk strengeinstrument
+drawn:saxophone	Saksofon	instrument musikk musikkinstrument sax
+drawn:trumpet	Trompet	instrument musikk musikkinstrument
+drawn:postal-horn	Posthorn	horn post
+drawn:accordion	Trekkspel	accordeon concertina
+drawn:flute	Blokkfløyte	fløyte musikk treblåsar
+drawn:drum	Tromme	musikk trommestikker
+drawn:long-drum	Langtromme	beat conga musikk perkusjon rytme tromme
+drawn:maracas	Instrument	marakas musikk perkusjon rista riste rytmeinstrument
+drawn:microphone	Karaoke	mik mikrofon musikk underhaldning
+drawn:studio-microphone	Studiomikrofon	mik mikrofon musikk studio
+drawn:headphone	Hovudtelefonar	headset øyretelefonar underhaldning
+drawn:singer	Artist	konsert rock songar
+drawn:level-slider	Glidebrytar	musikk nivå skuveknapp
+drawn:control-knobs	Kontrollbrytarar	brytarar knottar kontroll musikk
+drawn:clapper-board	Filmklappar	action film filming klappar underhaldning
+drawn:film-frames	Bilete	film filmruter kino ruter
+drawn:ticket	Billett	inngang tilgang underhaldning
+drawn:admission-tickets	Inngangsbillettar	billett inngang tilgang
+drawn:woman-dancing	Dansande kvinne	dans kvinne
+drawn:circus-tent	Sirkus	sirkustelt telt underhaldning
+drawn:carousel-horse	Hest	karusell karusellhest moropark tivoli
+drawn:statue-of-liberty	Fridomsgudinna	fridom statur
+drawn:satellite-antenna	Satellittantenne	antenne kommunikasjon parabol parabolantenne satellitt
+drawn:satellite	Satelitt	satellitt verdsrommet
+drawn:rocket	Framkomstmiddel	rakett verdsrommet
+drawn:flying-saucer	Flygande tallerken	UFO
+drawn:astronaut	Astronaut	romfart verdsrommet
+drawn:ringed-planet	Planet med ringar	saturn verdsrommet
+drawn:milky-way	Mjølkevegen	galakse verdsrommet
+drawn:globe-with-meridians	Jordklode med meridianar	jorda lengde- og breiddegrader
+drawn:petri-dish	Petriskål	bakterie biolog biologi kultur lab
+drawn:thermometer	Temperatur	termometer vêr
+drawn:stethoscope	Hjarte	lege medisin stetoskop
+drawn:syringe	Medisin	nål sjuk sprøyte vaksine
+drawn:pill	Pille	lege medisin tablett
+drawn:drop-of-blood	Bloddrope	blodgjevar medisin mens menstruasjon
+drawn:adhesive-bandage	Plaster	behandling sår
+drawn:crutch	Hjelpemiddel	kjepp krykke skadd stokk ufør
+drawn:x-ray	Bein	doktor lege ribbein røntgen skjelett undersøking
+drawn:anatomical-heart	Hjartemuskel	hjarte-kar hjarteslag kardiologi muskel organ puls senter
+drawn:lungs	Lunger	åndedrett innpust organ pust puste respirasjon utpust
+drawn:tooth	Tann	tannlege
+drawn:bone	Knokkel	bein hund hundebein skjelett
+drawn:eye	Auga	auge kropp
+drawn:ear	Øyre	kropp
+drawn:nose	Nase	fjes kropp
+drawn:scientist	Forskar	biologi forsking kjemi lab laboratorium medisin vitskap
+drawn:health-worker	Helsearbeidar	dokter doktor helsevesen lege sjukepleiar terapeut
+drawn:gear	Tannhjul	del tann verktøy
+drawn:balance-scale	Likearma skålvekt	balanse rettferd stjerneteiikn vekt Vekta verktøy
+drawn:bust-in-silhouette	Silhuett av byste	byste menneske silhuett
+drawn:busts-in-silhouette	Silhuett av byster	byste menneske silhuett
+drawn:speaking-head	Snakkande hovud i profil	fjes hovud profil silhuett snakkar snakke
+drawn:baby	Baby	menneske ung
+drawn:child	Barn	kjønnsnøytral menneske ung
+drawn:boy	Gut	menneske ung
+drawn:girl	Jente	Jomfrua menneske stjernebilete stjerneteikn ung
+drawn:person	Vaksen	kjønnsnøytral menneske person
+drawn:man	Mann	menneske vaksen
+drawn:woman	Kvinne	menneske vaksen
+drawn:person-beard	Person: skjegg	mann mann med skjegg mann: skjegg person skjegg
+drawn:older-person	Eldre vaksen	gamal kjønnsnøytral menneske vaksen
+drawn:old-man	Eldre mann	bestefar eldre fyr gubbe klok mann mister håret morfar
+drawn:old-woman	Eldre kvinne	bestemor dame eldre gammel kjerring klok kvinne mormor
+drawn:person-standing	Person som står	person stå
+drawn:person-walking	Fotgjengar	gå gåande
+drawn:person-running	Løpar	joggar jogging løping maraton sport
+drawn:person-in-manual-wheelchair	Person i manuell rullestol	rullestol tilgjenge
+drawn:person-with-white-cane	Blind	person med blindestokk tilgjenge
+drawn:people-hugging	Farvel	hadet hei klem takk
+drawn:handshake	Handhelse	avtale hand handtrykk møte
+drawn:pregnant-woman	Gravid kvinne	gravid kvinne
+drawn:person-feeding-baby	Person som matar baby	baby mat person tåteflaske
+drawn:person-raising-hand	Rekker opp handa	hand helsing person rekker opp
+drawn:person-shrugging	Trekkjer på skuldrene	likesæle skuldretrekning tvil
+drawn:person-in-lotus-position	Lotusstilling	avslapning bena i kryss fredfull meditasjon meditering slappe av yoga zen
+drawn:footprints	Fotavtrykk	avtrykk fot fotspor kropp spor
+drawn:judge	Dommar	jus juss
+drawn:farmer	Gardbrukar	bonde jordbruk
+drawn:cook	Kokk	matlaging restaurant
+drawn:mechanic	Mekanikar	elektrikar handverkar røyrleggar røyrleggjar
+drawn:factory-worker	Industriarbeidar	arbeidar fabrikk industri produksjon
+drawn:office-worker	Kontorarbeidar	kontor leiar næringsliv
+drawn:technologist	IT-ekspert	data IT koding programvare teknologi
+drawn:pilot	Pilot	fly
+drawn:firefighter	Brannkonstabel	brannbil brannmann brannvesenet
+drawn:police-officer	Politibetjent	arrest arrestere betjent menneske pågripe politi purk spaner
+drawn:detective	Detektiv	etterforsker spion
+drawn:guard	Gardist	menneske vakt
+drawn:construction-worker	Anleggsarbeidar	anlegg arbeidar hjelm ingeniør menneske
+drawn:ninja	Gøymd	kampkunst krigar ninja
+drawn:person-with-crown	Adel	kongeleg majestetisk monark person med krone
+drawn:person-superhero	Superhelt	helt person super superkraft superkrefter
+drawn:person-mage	Trollperson	fantasy heks magi magiker person rollespill stav trolldom trollkvinne trollmann
+drawn:santa-claus	Julenissen	feiring jul nissefar nissen
+drawn:waving-hand	Vinkande hand	hand vinke vinking
+drawn:clapping-hands	Klappande hender	hand hender klapping
+drawn:raising-hands	Heva hender	begge hender feirar feiring hand rekkjer begge armane i vêret
+drawn:heart-hands	Hjartehender	hender som lagar hjarte kjærleik
+drawn:open-hands	Opne hender	hand hender opne
+drawn:folded-hands	Falda hender	be ber bøn hand rørsle
+drawn:flexed-biceps	Biceps	fleks muskel muskelfleksing sterk teikneserie
+drawn:foot	Fot	sparke trakke
+drawn:eyes	Auge	fjes
+drawn:mouth	Munn	fjes kropp lepper
+drawn:house	Bygning	heim hus
+drawn:house-with-garden	Bygning	heim hus hus med hage
+drawn:houses	Bustader	bygning hus
+drawn:derelict-house	Bygning	falleferdig forlate hus
+drawn:hut	Hytte	heim hjem hus jurt jurte overnatting rundhus
+drawn:office-building	Kontorbygg	bygning kontor
+drawn:department-store	Kjøpesenter	butikk varehus
+drawn:convenience-store	Daglegvarebutikk	butikk bygning daglegvare storkiosl
+drawn:factory	Fabrikk	bygning
+drawn:hospital	Sjukehus	lege medisin
+drawn:bank	Bank	bygning
+drawn:hotel	Hotell	bygning
+drawn:post-office	Postkontor	bygning europeisk post
+drawn:stadium	Stadion	arena
+drawn:building-construction	Bygning under konstruksjon	bygg byggearbeid bygging bygning
+drawn:church	Kyrkje	bygning kristen kross religion
+drawn:mosque	Moské	bygning islam muslim religion
+drawn:synagogue	Synagoge	bygning jøde jødisk religion tempel
+drawn:hindu-temple	Hindu	hindutempel tempel
+drawn:shinto-shrine	Shinto-alter	alter religion shinto
+drawn:kaaba	Kaba	islam muslim religion
+drawn:wedding	Bryllaup	kapell romantikk
+drawn:castle	Slott	borg bygning europeisk slott festning
+drawn:japanese-castle	Japansk slott	bygning japansk slott
+drawn:tokyo-tower	Tokyo-tårnet	tårn Tokyo
+drawn:fountain	Fontene	
+drawn:tent	Telt	camping telttur
+drawn:camping	Telttur	camping
+drawn:ferris-wheel	Moropark	pariserhjul tivoli
+drawn:roller-coaster	Berg-og-dal-bane	moropark tivoli
+drawn:playground-slide	Fornøyelsespark	leike leikeplass sklie
+drawn:cityscape	Bylandskap	by
+drawn:cityscape-at-dusk	Bylandskap i skumring	by bygning byhorisont skumring sol solnedgang
+drawn:night-with-stars	Stjernenatt	natt stjerner
+drawn:bridge-at-night	Bru om natta	bru natt
+drawn:foggy	Tåke	tåkete vêr
+drawn:sunrise	Morgon	morgonsol sol soloppgang
+drawn:sunrise-over-mountains	Fjell	fjellsol morgon morgonsol sol soloppgang over fjell
+drawn:sunset	Solnedgang	bygning skumring sol solnedgang over byhorisont
+drawn:beach-with-umbrella	Strand med parasoll	parasoll strand
+drawn:desert	Ørken	
+drawn:desert-island	Aude øy	aude øy
+drawn:national-park	Nasjonalpark	park
+drawn:mount-fuji	Fuji-fjellet	fjell fuji
+drawn:hot-springs	Varme kjelder	kjelder rykande varm
+drawn:motorway	Motorveg	veg
+drawn:railway-track	Jernbanespor	jernbane tog
+drawn:station	Togstasjon	jernbane stasjon tog
+drawn:map-of-japan	Kart over Japan	Japan kart
+drawn:soccer-ball	Fotball	ball
+drawn:basketball	Ball	basketball korg sport
+drawn:american-football	Amerikansk fotball	amerikansk ball oval sport
+drawn:baseball	Baseball	ball sydd
+drawn:softball	Softball	ball hanske kasteball sport underarm
+drawn:volleyball	Ball	kamp spel volleyball
+drawn:rugby-football	Rugby	rugbyball sport
+drawn:tennis	Tennis	ball racket sport tenninsball
+drawn:badminton	Badminton	birdle fjørball kamp racket
+drawn:ping-pong	Bordtennis	ball balltre bord kamp racket tennis
+drawn:lacrosse	Lacrosse	ball kølle mål
+drawn:cricket-game	Cricket	ball balltre kamp
+drawn:field-hockey	Landhockey	ball hockey kamp kølle land
+drawn:ice-hockey	Ishockey	hockey is kamp kølle puck
+drawn:curling-stone	Curlingstein	sport stein
+drawn:bowling	Bowling	bowlingkule kule spel
+drawn:pool-8-ball	Biljardkule	8 åttarkule åtte biljard spel
+drawn:flying-disc	Frisbee	ultimate
+drawn:boxing-glove	Boksehanske	bokse boksing hanske sport
+drawn:goal-net	Målnett	mål nett sport
+drawn:flag-in-hole	Golf	golfflagg golfhol hol
+drawn:bullseye	Blink	dart mål midt i blinken pilspel treff
+drawn:fishing-pole	Fiskestong	fisk fisking fritid natur
+drawn:diving-mask	Dykkarmaske	dykkar dykking froskemann snorkling
+drawn:ice-skate	Skøyter	is skøyte
+drawn:roller-skate	Rulleskøyter	gøy hjul rulle skøyter sport
+drawn:skateboard	Skateboard	brett rullebrett
+drawn:skis	Ski	ski og stavar snø stavar vintersport
+drawn:sled	Kjelke	slede
+drawn:kite	Papirdrake	fly sveve
+drawn:person-biking	Syklist	sport sykkel sykkelløp sykle
+drawn:person-mountain-biking	Terrengsyklist	atletisk mountainbike sport sykkel sykle syklist terrengsykkel
+drawn:person-swimming	Symjar	sport symje symjing
+drawn:person-surfing	Surfar	sport surfing
+drawn:person-rowing-boat	Person i robåt	åre båt elv fartøy fiske innsjø kano padle rafting ro robåt transport vann
+drawn:person-playing-water-polo	Vasspolo	person polo sport vatn
+drawn:person-lifting-weights	Vektløftar	løftar vekt
+drawn:person-climbing	Klatrar	klatring
+drawn:person-golfing	Golfspelar	ball golf
+drawn:person-fencing	Fektar	fekte fekting person sport sverd
+drawn:person-wrestling	Brytarar	brytar bryting person sport
+drawn:person-cartwheeling	Slå hjul	aktiv flikkflakk glad gym gymnastikk hjul person slå sport turn
+drawn:person-bouncing-ball	Person med ball	atletisk ball basket basketball drible kaste kurv mesterskap person spiller
+drawn:person-playing-handball	Handball	ball person sport
+drawn:person-juggling	Balanse	ferdigheit multitasking sjonglering
+drawn:horse-racing	Hesteveddeløp	galopp hest jockey løp sport veddeløpshest
+drawn:skier	Skiløpar	ski snø
+drawn:snowboarder	Snøbrettkøyrar	snøbrett snøbrettkøyring snowboard snowboardar snowboarding vintersport
+drawn:man-dancing	Dansande mann	dans mann
+drawn:canoe	Kano	båt
+drawn:sailboat	Seglbåt	båt
+drawn:parachute	Fallskjerm	fallskjermhopp hangglider hengeglidar paragliding
+drawn:video-game	Videospel	konsoll kontrollar spel spelkonsoll spelkontrollar TV-spel
+drawn:joystick	Joystick	spel styrespak styrespake videospel
+drawn:slot-machine	Speleautomat	spel
+drawn:chess-pawn	Bonde	brikke sjakk
+drawn:joker	Joker	jokerkort kort spelkort
+drawn:mahjong-red-dragon	Mahjongbrikke med raud drake	mahjong raud spel
+drawn:flower-playing-cards	Spelkort	kort kortspel
+drawn:yo-yo	Jojo	leike opp og ned yo-yo yoyo
+drawn:water-pistol	Vasspistol	leiketøysvåpen pistol
+drawn:mirror-ball	Spegelkule	dans disco diskokule diskotek fest glitter
+drawn:piata	Piñata	cinco de feiring fest godteri mayo meksikansk pinada pinata sukkertøy
+drawn:party-popper	Smellbongbong	feiring fest serpentin
+drawn:confetti-ball	Konfettiball	ball feiring fest konfettikule wohoo
+drawn:fireworks	Fyrverkeri	feiring nyttår
+drawn:sparkler	Stjerneskot på pinne	feiring fyrverkeri nyttår
+drawn:firecracker	Dynamitt	eksplosiv fyrverkeri kinaputt
+drawn:christmas-tree	Høgtid	jul julefeiring juletre tre
+drawn:jack-o-lantern	Graskarlykt	graskar Halloween halloweenlykt
+drawn:pine-decoration	Feiring	furudekorasjon japansk høgtid nyttår
+drawn:tanabata-tree	Tanabatatre	feiring papirremser stjernefestival tanabata tre
+drawn:carp-streamer	Feiring	japansk høgtid karpe koinobori papirfisk
+drawn:japanese-dolls	Japanske dokker	festival japansk høgtid
+drawn:wind-chime	Vindspel	bjølle draumefangar feiring vind
+drawn:moon-viewing-ceremony	Månekikkingsseremoni	feiring høgtid måne månefeiring måneseremoni
+drawn:red-envelope	Raud konvolutt	flaks gåve hell og lykke hong bao lai see pengar
+drawn:reminder-ribbon	Band	feiring minne minnesløyfe påminning
+drawn:automobile	Bil	køyretøy
+drawn:oncoming-automobile	Motgåande bil	bil køyretøy motgåande
+drawn:sport-utility-vehicle	Bil	køyretøy SUV
+drawn:pickup-truck	Pickup	bil frakt lastebil liten transport vare varetransport
+drawn:taxi	Bil	køyretøy taxi
+drawn:oncoming-taxi	Motgåande taxi	bil køyretøy motgåande taxi
+drawn:police-car	Bil	køyretøy politibil
+drawn:oncoming-police-car	Motgåande politibil	bil køyretøy
+drawn:ambulance	Ambulanse	bil køyretøy
+drawn:fire-engine	Bil	brannbil køyretøy
+drawn:oncoming-bus	Motgåande buss	buss framkomstmiddel motgåande
+drawn:trolleybus	Buss	framkomstmiddel trolleybuss
+drawn:minibus	Buss	køyretøy minibuss van
+drawn:delivery-truck	Bil	køyretøy varebil
+drawn:articulated-lorry	Bil	køyretøy lastebil trailer trekkvogn
+drawn:tractor	Køyretøy	traktor
+drawn:racing-car	Bil	milløp motorsport racerbil
+drawn:motorcycle	Motorsykkel	motorsport motorsyklist
+drawn:motor-scooter	Scooter	motor motorsykkel
+drawn:auto-rickshaw	Autorickshaw	mototaxi trehjuling tuk-tuk
+drawn:bicycle	Køyretøy	sykkel
+drawn:kick-scooter	Sparkesykkel	spark sykkel
+drawn:manual-wheelchair	Manuell rullestol	tilgjenge
+drawn:motorized-wheelchair	Motorisert rullestol	tilgjenge
+drawn:locomotive	Framkomstmiddel	lokomotiv tog
+drawn:railway-car	Elektrisk	framkomstmiddel tog togvogn trikk
+drawn:high-speed-train	Høgfartstog	framkomstmiddel lyntog tog
+drawn:bullet-train	Høgfartstog med kulenase	framkomstmiddel lyntog shinkansen tog
+drawn:train	Framkomstmiddel	jernbane tog
+drawn:metro	Framkomstmiddel	metro t-bane tunnelbane undergrunnsbane
+drawn:light-rail	Framkomstmiddel	jernbane lokaltog
+drawn:tram	Framkomstmiddel	trikk
+drawn:tram-car	Framkomstmiddel	trikk trikkevogn vogn
+drawn:monorail	Framkomstmiddel	monorail
+drawn:mountain-railway	Bane	fjell fjellbane framkomstmiddel
+drawn:suspension-railway	Framkomstmiddel	svevebane
+drawn:mountain-cableway	Framkomstmiddel	kabelbane
+drawn:aerial-tramway	Framkomstmiddel	gondolbane taubane
+drawn:airplane	Fly	framkomstmiddel
+drawn:small-airplane	Fly	framkomstmiddel lite fly
+drawn:airplane-departure	Fly som tek av	avgang avgangar fly flyavgang framkomstmiddel innsjekk
+drawn:airplane-arrival	Fly som landar	fly framkomstmiddel innkomst innkomstar kome lande landing
+drawn:helicopter	Framkomstmiddel	helikopter
+drawn:speedboat	Speedbåt	båt fartøy
+drawn:motor-boat	Båt	framkomstmiddel motorbåt
+drawn:ferry	Ferje	båt passasjer
+drawn:passenger-ship	Båt	framkomstmiddel passasjer passasjerskip skip
+drawn:ship	Båt	fartøy framkomstmiddel skip
+drawn:anchor	Anker	båt skip verktøy
+drawn:ring-buoy	Livbøye	badering flyte livredder livredning redde redde liv redningsbøye svømme
+drawn:wheel	Hjul	bil bildekk dekk dreie felg kjøretøy rulle sirkel
+drawn:horizontal-traffic-light	Horisontale trafikklys	horisontale lys trafikk
+drawn:vertical-traffic-light	Vertikale trafiklys	trafikk vertikale lys
+drawn:police-car-light	Bil	køyretøy lys politi politilys roterande signal
+drawn:bus-stop	Buss	busstopp haldeplass
+drawn:briefcase	Dokumentmappe	stresskoffert
+drawn:file-folder	Arkivmappe	arkiv fil mappe
+drawn:open-file-folder	Open arkivmappe	arkivmappe fil filmappe mappe open
+drawn:card-index-dividers	Skiljekort	faner indeks kort skiljarar
+drawn:card-file-box	Kartotekboks	arkiv boks fil kort
+drawn:file-cabinet	Arkivskap	arkiv fil kabinett mapper
+drawn:wastebasket	Papirkorg	boskorg søppelkasse søppelkorg
+drawn:card-index	Kartotek	indeks register
+drawn:tear-off-calendar	Veggkalender	kalender riv-av-kalender
+drawn:spiral-calendar	Spiralkalender	blokk kalender spiral
+drawn:newspaper	Avis	nyhende publikasjon
+drawn:rolled-up-newspaper	Samanrulla avis	avis nyhende opprulla papir
+drawn:chart-increasing	Diagram som peikar oppover	chart graf opp positiv stigande
+drawn:chart-decreasing	Diagram som peikar nedover	chart fallande graf ned negativ synkande
+drawn:bar-chart	Stolpediagram	diagram histogram søylediagram
+drawn:chart-increasing-with-yen	Stigande diagram med yen	graf marknad oppover pengar stigande trend yen
+drawn:e-mail	E-post	brev kommunikasjon post
+drawn:incoming-envelope	Innkomande konvolutt	brev e-post epost få innkomande konvolutt
+drawn:envelope-with-arrow	Brev	e-post epost konvolutt konvolutt med pil sende sendt utgåande
+drawn:outbox-tray	Utboks	brev e-post kommunikasjon sendt skuff
+drawn:inbox-tray	Brev	e-post fått innboks kommunikasjon motteke skuff
+drawn:ballot-box-with-ballot	Urne med røystesetel	boks røystesetel stemmesetel
+drawn:ribbon	Band	gåveband sløyfe
+drawn:nazar-amulet	Amulett	charm nazar talisman vondt auge
+drawn:hamsa	Amulett	beskyttelse Fatima hamsa hand lykkebringar Maria Miriam vern

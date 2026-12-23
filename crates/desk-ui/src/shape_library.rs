@@ -3,8 +3,9 @@
 
 //! The shape library of Pages (W113): shapes by category, found by their
 //! names and words, the shapes used last, and My Shapes, which the user
-//! saves from the page. The shapes are drawn for Desk: none comes from
-//! Pages (D-011).
+//! saves from the page. None comes from Pages (D-011): some are drawn for
+//! Desk, here and in [`solids`], and the others are the free set of
+//! [`drawings`].
 //!
 //! A shape of the library is written as a path of absolute commands,
 //! `M x y`, `L x y`, `C x1 y1 x2 y2 x y` and `Z`, in any units: its box
@@ -13,7 +14,7 @@
 
 use std::f64::consts::PI;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 
 use desk_model::{ConnectionKind, MAX_SHAPE_PARTS, POLYGON_SCALE, PathPoint, PathSegment, Shape};
 
@@ -21,37 +22,99 @@ use crate::editing::NewShape;
 use crate::i18n::{n_, tr};
 use crate::line_store;
 
+mod drawings;
+mod solids;
+
 /// The categories of the library, in their order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Category {
     Basic,
     Geometry,
     Objects,
+    Animals,
     Nature,
+    Food,
     Symbols,
+    Education,
+    Arts,
+    Science,
+    People,
+    Places,
+    Activities,
+    Transportation,
+    Work,
+    Ornaments,
     Mine,
 }
 
 impl Category {
-    pub(crate) const ALL: [Self; 6] = [
+    pub(crate) const ALL: [Self; 17] = [
         Self::Basic,
         Self::Geometry,
         Self::Objects,
+        Self::Animals,
         Self::Nature,
+        Self::Food,
         Self::Symbols,
+        Self::Education,
+        Self::Arts,
+        Self::Science,
+        Self::People,
+        Self::Places,
+        Self::Activities,
+        Self::Transportation,
+        Self::Work,
+        Self::Ornaments,
         Self::Mine,
     ];
 
-    /// The name of the category, translated.
-    pub(crate) fn name(self) -> String {
-        tr(match self {
+    /// Its name in English, to translate.
+    const fn message(self) -> &'static str {
+        match self {
             Self::Basic => n_("Basic"),
             Self::Geometry => n_("Geometry"),
-            Self::Symbols => n_("Symbols"),
-            Self::Nature => n_("Nature"),
             Self::Objects => n_("Objects"),
+            Self::Animals => n_("Animals"),
+            Self::Nature => n_("Nature"),
+            Self::Food => n_("Food"),
+            Self::Symbols => n_("Symbols"),
+            Self::Education => n_("Education"),
+            Self::Arts => n_("Arts"),
+            Self::Science => n_("Science"),
+            Self::People => n_("People"),
+            Self::Places => n_("Places"),
+            Self::Activities => n_("Activities"),
+            Self::Transportation => n_("Transportation"),
+            Self::Work => n_("Work"),
+            Self::Ornaments => n_("Ornaments"),
             Self::Mine => n_("My Shapes"),
-        })
+        }
+    }
+
+    /// The name of the category, translated.
+    pub(crate) fn name(self) -> String {
+        tr(self.message())
+    }
+}
+
+/// The categories of a shape: it may be in more than one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Categories(u32);
+
+impl Categories {
+    const fn one(category: Category) -> Self {
+        Self(1 << category as u32)
+    }
+
+    /// Those that a file names in English, with spaces between them.
+    fn read(names: &str) -> Self {
+        let named = |name| Category::ALL.into_iter().find(|c| c.message() == name);
+        let of = names.split(' ').filter_map(named).map(Self::one);
+        Self(of.fold(0, |all, one| all | one.0))
+    }
+
+    fn has(self, category: Category) -> bool {
+        self.0 & Self::one(category).0 != 0
     }
 }
 
@@ -66,13 +129,16 @@ enum Outline {
     Path(&'static str),
     /// A path worked out, for shapes of many equal parts.
     Built(fn() -> String),
+    /// A path of a drawing of [`drawings`], which has its name.
+    Drawn(&'static str),
 }
 
 /// A shape of the library.
+#[derive(Clone, Copy)]
 pub(crate) struct Entry {
     /// What names it in the action that inserts it.
     pub id: &'static str,
-    pub category: Category,
+    categories: Categories,
     /// Its name, to translate.
     name: &'static str,
     /// Other words that find it, to translate.
@@ -92,14 +158,32 @@ pub(crate) enum Made {
 }
 
 impl Entry {
+    /// The same shape, in one more category.
+    const fn also(mut self, category: Category) -> Self {
+        self.categories.0 |= Categories::one(category).0;
+        self
+    }
+
+    pub(crate) fn is_in(&self, category: Category) -> bool {
+        self.categories.has(category)
+    }
+
     /// Its name, translated, without the mnemonic of a menu.
     pub(crate) fn name(&self) -> String {
-        crate::i18n::without_mnemonic(&tr(self.name))
+        match self.outline {
+            Outline::Drawn(_) => drawings::name(self.id).0.to_owned(),
+            _ => crate::i18n::without_mnemonic(&tr(self.name)),
+        }
     }
 
     /// Whether it is found with `query`, by its name or its words.
     pub(crate) fn matches(&self, query: &str) -> bool {
-        matches(&format!("{} {}", self.name(), tr(self.words)), query)
+        let words = match self.outline {
+            Outline::Drawn(_) => drawings::name(self.id).1.to_owned(),
+            _ if self.words.is_empty() => String::new(),
+            _ => tr(self.words),
+        };
+        matches(&format!("{} {words}", self.name()), query)
     }
 
     /// Whether its name alone is found with `query`.
@@ -113,7 +197,7 @@ impl Entry {
         let (shape, (w, h)) = match self.outline {
             Outline::New(shape) => return Some(Made::New(shape)),
             Outline::Parametric(shape, size) => (shape(), size),
-            Outline::Path(path) => shape_of_path(path)?,
+            Outline::Path(path) | Outline::Drawn(path) => shape_of_path(path)?,
             Outline::Built(path) => shape_of_path(&path())?,
         };
         Some(Made::Shape(shape, fitted(w, h, 100.0)))
@@ -126,20 +210,31 @@ fn fitted(w: f64, h: f64, side: f64) -> (f64, f64) {
     (w / longer * side, h / longer * side)
 }
 
-/// The shapes of the library, by category.
+/// The shapes of the library: those drawn for Desk, and then the set.
 pub(crate) fn entries() -> &'static [Entry] {
-    &ENTRIES
+    static ALL: LazyLock<Vec<Entry>> = LazyLock::new(|| {
+        let set = drawings::all().into_iter();
+        let set = set.map(|(id, categories, path)| Entry {
+            id,
+            categories,
+            name: "",
+            words: "",
+            outline: Outline::Drawn(path),
+        });
+        ENTRIES.iter().copied().chain(set).collect()
+    });
+    &ALL
 }
 
 /// The shape of the library that `id` names.
 pub(crate) fn entry(id: &str) -> Option<&'static Entry> {
-    ENTRIES.iter().find(|e| e.id == id)
+    entries().iter().find(|e| e.id == id)
 }
 
 const fn new(id: &'static str, name: &'static str, words: &'static str, shape: NewShape) -> Entry {
     Entry {
         id,
-        category: Category::Basic,
+        categories: Categories::one(Category::Basic),
         name,
         words,
         outline: Outline::New(shape),
@@ -155,7 +250,7 @@ const fn path(
 ) -> Entry {
     Entry {
         id,
-        category,
+        categories: Categories::one(category),
         name,
         words,
         outline: Outline::Path(path),
@@ -171,7 +266,7 @@ const fn built(
 ) -> Entry {
     Entry {
         id,
-        category,
+        categories: Categories::one(category),
         name,
         words,
         outline: Outline::Built(path),
@@ -186,16 +281,16 @@ const fn parametric(
 ) -> Entry {
     Entry {
         id,
-        category: Category::Geometry,
+        categories: Categories::one(Category::Geometry),
         name,
         words,
         outline: Outline::Parametric(shape, (100.0, 100.0)),
     }
 }
 
-use Category::{Geometry, Nature, Objects, Symbols};
+use Category::{Geometry, Nature, Objects, Ornaments, Symbols};
 
-static ENTRIES: [Entry; 60] = [
+static ENTRIES: [Entry; 88] = [
     // The shapes of Insert, in the order that Basic has in Pages.
     new(
         "text-box",
@@ -258,7 +353,8 @@ static ENTRIES: [Entry; 60] = [
         n_("_Diamond"),
         n_("rhombus lozenge"),
         NewShape::Diamond,
-    ),
+    )
+    .also(Category::Geometry),
     new(
         "quote-bubble",
         n_("_Quote Bubble"),
@@ -366,6 +462,64 @@ static ENTRIES: [Entry; 60] = [
         n_("Chevron"),
         n_("arrow next step"),
         "M 0 0 L 70 0 L 100 50 L 70 100 L 0 100 L 30 50 Z",
+    ),
+    // The solids.
+    path(
+        "brace",
+        Geometry,
+        n_("Brace"),
+        "",
+        "M 60 0 C 40 0 35 8 35 22 L 35 36 C 35 45 30 50 18 50 C 30 50 35 55 35 64 L 35 78 \
+         C 35 92 40 100 60 100 L 60 93 C 48 93 43 88 43 78 L 43 64 C 43 56 39 52 32 50 \
+         C 39 48 43 44 43 36 L 43 22 C 43 12 48 7 60 7 Z",
+    ),
+    built("cylinder", Geometry, n_("Cylinder"), "", solids::cylinder),
+    built("cube", Geometry, n_("Cube"), "", solids::cube),
+    built("cuboid", Geometry, n_("Cuboid"), "", solids::cuboid),
+    built("prism", Geometry, n_("Prism"), "", solids::prism),
+    built("pyramid", Geometry, n_("Pyramid"), "", solids::pyramid),
+    built("cone", Geometry, n_("Cone"), "", solids::cone),
+    built(
+        "truncated-cone",
+        Geometry,
+        n_("Truncated Cone"),
+        "",
+        solids::truncated_cone,
+    ),
+    built(
+        "tetrahedron",
+        Geometry,
+        n_("Tetrahedron"),
+        "",
+        solids::tetrahedron,
+    ),
+    built(
+        "octahedron",
+        Geometry,
+        n_("Octahedron"),
+        "",
+        solids::octahedron,
+    ),
+    built(
+        "decahedron",
+        Geometry,
+        n_("Decahedron"),
+        "",
+        solids::decahedron,
+    ),
+    built(
+        "dodecahedron",
+        Geometry,
+        n_("Dodecahedron"),
+        "",
+        solids::dodecahedron,
+    ),
+    built(
+        "icosahedron",
+        Geometry,
+        n_("Icosahedron"),
+        "",
+        solids::icosahedron,
     ),
     // Arrows.
     path(
@@ -593,6 +747,82 @@ static ENTRIES: [Entry; 60] = [
          C 65 0 78 13 78 30 L 78 45 L 66 45 L 66 30 C 66 20 59 12 50 12 \
          C 41 12 34 20 34 30 L 34 45 Z",
     ),
+    // Ornaments.
+    built(
+        "quatrefoil",
+        Ornaments,
+        n_("Quatrefoil"),
+        "",
+        solids::quatrefoil,
+    ),
+    built("trefoil", Ornaments, n_("Trefoil"), "", solids::trefoil),
+    built(
+        "scalloped-circle",
+        Ornaments,
+        n_("Scalloped Circle"),
+        "",
+        solids::scalloped_circle,
+    ),
+    built(
+        "beaded-ring",
+        Ornaments,
+        n_("Beaded Ring"),
+        "",
+        solids::beaded_ring,
+    ),
+    built("petals", Ornaments, n_("Petals"), "", solids::petals),
+    built(
+        "laurel-branch",
+        Ornaments,
+        n_("Laurel Branch"),
+        "",
+        solids::laurel_branch,
+    ),
+    built(
+        "laurel-wreath",
+        Ornaments,
+        n_("Laurel Wreath"),
+        "",
+        solids::laurel_wreath,
+    ),
+    built("banner", Ornaments, n_("Banner"), "", solids::banner),
+    built("plaque", Ornaments, n_("Plaque"), "", solids::plaque),
+    built(
+        "diamond-divider",
+        Ornaments,
+        n_("Divider with Diamonds"),
+        "",
+        solids::diamond_divider,
+    ),
+    built(
+        "dotted-divider",
+        Ornaments,
+        n_("Divider with Dots"),
+        "",
+        solids::dotted_divider,
+    ),
+    built(
+        "corner-ornament",
+        Ornaments,
+        n_("Corner Ornament"),
+        "",
+        solids::corner_ornament,
+    ),
+    built(
+        "interlaced-rings",
+        Ornaments,
+        n_("Interlaced Rings"),
+        "",
+        solids::interlaced_rings,
+    ),
+    built(
+        "compass-rose",
+        Ornaments,
+        n_("Compass Rose"),
+        "",
+        solids::compass_rose,
+    ),
+    built("sunburst", Ornaments, n_("Sunburst"), "", solids::sunburst),
 ];
 
 /// How far the control points of a Bézier curve that draws a quarter of a
@@ -1237,7 +1467,9 @@ mod tests {
         let mut ids = std::collections::HashSet::new();
         for entry in entries() {
             assert!(ids.insert(entry.id), "{} twice", entry.id);
-            assert_ne!(entry.category, Category::Mine);
+            assert!(!entry.is_in(Category::Mine));
+            assert!(entry.categories.0 != 0, "{}", entry.id);
+            assert!(!entry.name().is_empty(), "{}", entry.id);
             let made = entry.made().unwrap_or_else(|| panic!("{}", entry.id));
             if let Made::Shape(shape, (w, h)) = made {
                 assert!((w.max(h) - 100.0).abs() < 1e-6, "{}", entry.id);
@@ -1263,12 +1495,39 @@ mod tests {
                 }
             }
         }
-        for category in Category::ALL {
-            assert!(
-                category == Category::Mine || entries().iter().any(|e| e.category == category),
-                "{category:?}"
-            );
-        }
+    }
+
+    #[test]
+    fn w113_the_categories_come_in_the_order_of_pages_with_their_shapes() {
+        let counts = Category::ALL.map(|category| {
+            (
+                category,
+                entries().iter().filter(|e| e.is_in(category)).count(),
+            )
+        });
+        assert_eq!(
+            counts,
+            [
+                (Category::Basic, 16),
+                (Category::Geometry, 27),
+                (Category::Objects, 209),
+                (Category::Animals, 131),
+                (Category::Nature, 61),
+                (Category::Food, 128),
+                (Category::Symbols, 231),
+                (Category::Education, 72),
+                (Category::Arts, 46),
+                (Category::Science, 53),
+                (Category::People, 64),
+                (Category::Places, 59),
+                (Category::Activities, 106),
+                (Category::Transportation, 76),
+                (Category::Work, 81),
+                (Category::Ornaments, 27),
+                (Category::Mine, 0)
+            ],
+        );
+        assert_eq!(entries().len(), 1173);
     }
 
     #[test]
@@ -1294,6 +1553,34 @@ mod tests {
     }
 
     #[test]
+    fn w113_the_drawings_have_names_in_the_languages_of_desk() {
+        use crate::i18n::{in_language, languages};
+        let name = |id: &str| entry(id).unwrap().name();
+        let names = || -> Vec<String> {
+            let set = entries().iter().filter(|e| e.id.starts_with("drawn:"));
+            set.map(Entry::name).collect()
+        };
+        let english = in_language(None, names);
+        assert!(english.len() > 1_000);
+        for language in languages() {
+            let names = in_language(Some(language), names);
+            assert!(names.iter().all(|n| !n.is_empty()), "{language}");
+            // The CLDR has no names in these two (B-282).
+            let missing = ["eo", "oc"].contains(&language);
+            let same = names.iter().zip(&english).filter(|(a, b)| a == b).count();
+            if missing {
+                assert_eq!(names, english, "{language}");
+            } else if language != "en_GB" {
+                assert!(same < names.len() / 4, "{language}: {same}");
+            }
+        }
+        assert_eq!(in_language(Some("pt_BR"), || name("drawn:cat")), "Gato");
+        assert!(in_language(Some("pt_BR"), || {
+            entry("drawn:cat").unwrap().matches("gato")
+        }));
+    }
+
+    #[test]
     fn w113_shapes_are_found_by_their_names_and_words() {
         let found = |query: &str| -> Vec<&str> {
             entries()
@@ -1302,12 +1589,14 @@ mod tests {
                 .map(|e| e.id)
                 .collect()
         };
-        assert_eq!(found("hea"), ["heart"]);
+        assert_eq!(found("hea")[0], "heart");
+        assert!(found("cat").contains(&"drawn:cat"));
+        assert!(!found("hea").contains(&"star"));
         assert!(found("arrow").contains(&"arrow-up"));
         assert!(found("ARROW up").contains(&"arrow-up"));
         assert!(!found("arrow up").contains(&"arrow-down"));
         assert!(found("circle").contains(&"ellipse"));
-        assert!(found("zzz").is_empty());
+        assert!(found("qqq").is_empty());
         assert!(matches("Coração", "coracao"));
         assert!(matches("ice cream", "cre"));
         assert!(!matches("ice cream", "ream"));
@@ -1329,7 +1618,7 @@ mod tests {
         add_used(&file, "gear");
         assert_eq!(ids()[..4], ["gear", "heart", "rectangle", "star"]);
         // More than twelve: the oldest leaves.
-        for entry in entries().iter().filter(|e| e.category == Category::Basic) {
+        for entry in entries().iter().filter(|e| e.is_in(Category::Basic)) {
             add_used(&file, entry.id);
         }
         assert_eq!(ids().len(), 12);

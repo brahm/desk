@@ -697,7 +697,7 @@ fn rows_to_show(query: &str, suggested: Vec<&'static Entry>, saved: Vec<Saved>) 
     let library = |tiles: Vec<&'static Entry>| tiles.into_iter().map(Tile::Library).collect();
     let mut sections = vec![(None, library(suggested))];
     for category in Category::ALL {
-        let of = entries.iter().filter(|e| e.category == category).collect();
+        let of = entries.iter().filter(|e| e.is_in(category)).collect();
         let mut tiles: Vec<Tile> = library(of);
         if category == Category::Mine {
             tiles.extend(saved.iter().cloned().map(Tile::Mine));
@@ -874,13 +874,15 @@ mod tests {
     fn w113_a_search_puts_the_names_first() {
         // Every category is searched, and there are no titles.
         let found = names(&rows_to_show("box", Vec::new(), vec![mine()]));
-        assert_eq!(found[..3], ["Text Box", "Pointed Box", "Rectangle"]);
+        assert_eq!(found[..3], ["Text Box", "Pointed Box", "Bento box"]);
+        let place = |name: &str| found.iter().position(|n| n == name).unwrap();
+        assert!(place("Ballot box with ballot") < place("Rectangle"));
         let found = names(&rows_to_show("circle", Vec::new(), vec![mine()]));
         let place = |name: &str| found.iter().position(|n| n == name).unwrap();
         assert!(place("Quarter Circle") < place("Oval"), "{found:?}");
         let found = names(&rows_to_show("arrow", Vec::new(), vec![mine()]));
         assert_eq!(found.last().unwrap(), "Broad arrow");
-        assert!(rows_to_show("zzz", Vec::new(), vec![mine()]).is_empty());
+        assert!(rows_to_show("qqq", Vec::new(), vec![mine()]).is_empty());
     }
 
     #[test]

@@ -1,0 +1,244 @@
+# SPDX-FileCopyrightText: 2026 Desk contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The drawings of Fluent Emoji High Contrast that the shape library of Desk
+# takes, in the categories of iWork 16.0 and in their order there. A drawing
+# may be in more than one category. make.py reads this file.
+
+Objects: chair couch-and-lamp bed bathtub shower toilet door window mirror
+Objects: elevator ladder basket bucket broom sponge soap bubbles toothbrush
+Objects: lotion-bottle razor roll-of-paper plunger mouse-trap safety-pin
+Objects: umbrella closed-umbrella umbrella-with-rain-drops umbrella-on-ground
+Objects: glasses sunglasses goggles t-shirt womans-clothes running-shirt jeans
+Objects: shorts dress coat lab-coat safety-vest scarf gloves socks necktie kimono sari
+Objects: martial-arts-uniform one-piece-swimsuit bikini briefs mans-shoe
+Objects: running-shoe hiking-boot flat-shoe high-heeled-shoe womans-sandal
+Objects: womans-boot ballet-shoes thong-sandal crown womans-hat top-hat
+Objects: graduation-cap billed-cap military-helmet rescue-workers-helmet purse
+Objects: handbag clutch-bag shopping-bags backpack luggage lipstick nail-polish
+Objects: hair-pick ring gem-stone folding-hand-fan prayer-beads
+Objects: kitchen-knife spoon fork-and-knife fork-and-knife-with-plate chopsticks
+Objects: jar amphora teapot hot-beverage wine-glass cocktail-glass
+Objects: coin money-bag dollar-banknote euro-banknote pound-banknote yen-banknote
+Objects: money-with-wings credit-card receipt shopping-cart
+Objects: watch alarm-clock stopwatch timer-clock mantelpiece-clock three-oclock
+Objects: ten-oclock hourglass-done hourglass-not-done
+Objects: mobile-phone telephone telephone-receiver pager fax-machine battery
+Objects: low-battery electric-plug light-bulb flashlight candle diya-lamp
+Objects: red-paper-lantern laptop desktop-computer printer keyboard
+Objects: computer-mouse floppy-disk optical-disk television radio camera
+Objects: camera-with-flash video-camera movie-camera film-projector videocassette
+Objects: hammer axe pick hammer-and-pick hammer-and-wrench wrench screwdriver
+Objects: nut-and-bolt carpentry-saw clamp hook toolbox magnet link broken-chain chains
+Objects: key old-key locked unlocked locked-with-key locked-with-pen shield dagger
+Objects: crossed-swords bow-and-arrow boomerang bomb fire-extinguisher
+Objects: magnifying-glass-tilted-left magnifying-glass-tilted-right scissors
+Objects: bell bellhop-bell envelope package postbox closed-mailbox-with-raised-flag
+Objects: open-mailbox-with-lowered-flag label placard identification-card
+Objects: wrapped-gift balloon teddy-bear nesting-dolls crystal-ball magic-wand
+Objects: sewing-needle thread yarn knot cigarette coffin headstone funeral-urn moai
+Objects: barber-pole oil-drum fuel-pump wood brick seat
+
+Animals: dog dog-face poodle guide-dog service-dog wolf fox raccoon cat cat-face
+Animals: black-cat lion tiger tiger-face leopard horse horse-face unicorn donkey zebra
+Animals: deer moose bison cow cow-face ox water-buffalo pig pig-face boar ram ewe
+Animals: goat camel two-hump-camel llama giraffe elephant mammoth rhinoceros
+Animals: hippopotamus mouse mouse-face rat hamster rabbit rabbit-face chipmunk
+Animals: beaver hedgehog bat bear polar-bear koala panda sloth otter skunk
+Animals: kangaroo badger monkey monkey-face gorilla orangutan paw-prints turkey
+Animals: chicken rooster hatching-chick baby-chick front-facing-baby-chick bird
+Animals: penguin dove eagle duck swan goose owl dodo flamingo peacock parrot
+Animals: blackbird phoenix-bird feather wing frog crocodile turtle lizard snake
+Animals: dragon-face dragon sauropod t-rex spouting-whale whale dolphin seal fish
+Animals: tropical-fish blowfish shark octopus spiral-shell coral jellyfish crab
+Animals: lobster shrimp squid oyster snail butterfly bug ant honeybee beetle
+Animals: lady-beetle cricket cockroach spider spider-web scorpion mosquito fly worm
+Animals: microbe empty-nest nest-with-eggs
+
+Nature: sun new-moon first-quarter-moon full-moon crescent-moon star
+Nature: glowing-star shooting-star comet cloud-with-rain cloud-with-snow
+Nature: cloud-with-lightning cloud-with-lightning-and-rain sun-behind-cloud
+Nature: sun-behind-rain-cloud tornado cyclone wind-face rainbow snowflake
+Nature: snowman-without-snow fire droplet water-wave mountain snow-capped-mountain
+Nature: volcano rock evergreen-tree deciduous-tree palm-tree cactus seedling herb
+Nature: shamrock four-leaf-clover maple-leaf fallen-leaf leaf-fluttering-in-wind
+Nature: sheaf-of-rice potted-plant bouquet cherry-blossom rosette lotus rose
+Nature: wilted-flower hibiscus sunflower blossom tulip hyacinth mushroom
+
+Food: red-apple pear peach cherries strawberry blueberries grapes melon watermelon
+Food: tangerine lemon lime banana pineapple mango kiwi-fruit coconut olive tomato
+Food: avocado eggplant potato carrot ear-of-corn hot-pepper bell-pepper cucumber
+Food: leafy-green broccoli garlic onion peanuts beans chestnut ginger-root pea-pod
+Food: brown-mushroom bread croissant baguette-bread flatbread pretzel bagel pancakes
+Food: waffle cheese-wedge butter egg cooking meat-on-bone poultry-leg cut-of-meat
+Food: bacon hamburger french-fries pizza hot-dog sandwich taco burrito tamale
+Food: stuffed-flatbread falafel shallow-pan-of-food pot-of-food fondue
+Food: bowl-with-spoon green-salad popcorn salt canned-food honey-pot jar bento-box
+Food: rice-ball rice-cracker cooked-rice curry-rice steaming-bowl spaghetti sushi
+Food: fried-shrimp fish-cake-with-swirl oden dango dumpling fortune-cookie
+Food: takeout-box roasted-sweet-potato moon-cake soft-ice-cream shaved-ice ice-cream
+Food: doughnut cookie birthday-cake shortcake cupcake pie chocolate-bar candy
+Food: lollipop custard glass-of-milk baby-bottle hot-beverage teapot
+Food: teacup-without-handle mate bubble-tea beverage-box cup-with-straw
+Food: tumbler-glass pouring-liquid wine-glass cocktail-glass tropical-drink beer-mug
+Food: clinking-beer-mugs clinking-glasses bottle-with-popping-cork sake ice
+Food: fork-and-knife fork-and-knife-with-plate spoon kitchen-knife chopsticks
+
+Symbols: plus minus multiply divide heavy-equals-sign infinity check-mark-button
+Symbols: check-box-with-check cross-mark-button hollow-red-circle
+Symbols: red-question-mark red-exclamation-mark double-exclamation-mark
+Symbols: exclamation-question-mark information warning no-entry prohibited no-smoking
+Symbols: no-littering no-bicycles no-pedestrians no-mobile-phones
+Symbols: no-one-under-eighteen non-potable-water children-crossing radioactive
+Symbols: biohazard stop-sign construction
+Symbols: up-arrow up-right-arrow right-arrow down-right-arrow down-arrow
+Symbols: down-left-arrow left-arrow up-left-arrow up-down-arrow left-right-arrow
+Symbols: right-arrow-curving-left left-arrow-curving-right right-arrow-curving-up
+Symbols: right-arrow-curving-down clockwise-vertical-arrows
+Symbols: counterclockwise-arrows-button recycling-symbol currency-exchange
+Symbols: play-button pause-button stop-button record-button eject-button
+Symbols: play-or-pause-button fast-forward-button next-track-button reverse-button
+Symbols: fast-reverse-button last-track-button upwards-button fast-up-button
+Symbols: downwards-button fast-down-button shuffle-tracks-button repeat-button
+Symbols: repeat-single-button cinema dim-button bright-button antenna-bars wireless
+Symbols: vibration-mode mobile-phone-off speaker-low-volume speaker-medium-volume
+Symbols: speaker-high-volume muted-speaker bell-with-slash loudspeaker megaphone
+Symbols: mens-room womens-room restroom baby-symbol wheelchair-symbol potable-water
+Symbols: litter-in-bin-sign passport-control customs baggage-claim left-luggage
+Symbols: p-button atm-sign water-closet place-of-worship
+Symbols: female-sign male-sign transgender-symbol medical-symbol atom-symbol
+Symbols: latin-cross orthodox-cross star-of-david menorah star-and-crescent om
+Symbols: wheel-of-dharma yin-yang khanda dotted-six-pointed-star peace-symbol
+Symbols: aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn
+Symbols: aquarius pisces ophiuchus
+Symbols: heart-suit spade-suit club-suit diamond-suit broken-heart growing-heart
+Symbols: beating-heart revolving-hearts two-hearts sparkling-heart heart-with-arrow
+Symbols: heart-with-ribbon heart-decoration heart-exclamation heart-on-fire
+Symbols: mending-heart love-letter kiss-mark
+Symbols: heavy-dollar-sign hundred-points anger-symbol collision dizzy zzz
+Symbols: sweat-droplets dashing-away hole speech-balloon left-speech-bubble
+Symbols: right-anger-bubble thought-balloon eye-in-speech-bubble musical-note
+Symbols: musical-notes high-voltage sparkles sparkle star glowing-star
+Symbols: eight-spoked-asterisk eight-pointed-star trident-emblem fleur-de-lis
+Symbols: name-badge part-alternation-mark curly-loop double-curly-loop wavy-dash
+Symbols: diamond-with-a-dot link locked unlocked key magnifying-glass-tilted-left
+Symbols: triangular-flag black-flag white-flag chequered-flag crossed-flags
+Symbols: pirate-flag trophy military-medal sports-medal 1st-place-medal
+Symbols: 2nd-place-medal 3rd-place-medal thumbs-up thumbs-down victory-hand ok-hand
+Symbols: raised-hand backhand-index-pointing-left
+Symbols: backhand-index-pointing-up backhand-index-pointing-down
+Symbols: index-pointing-at-the-viewer skull skull-and-crossbones ghost alien robot
+Symbols: slightly-smiling-face grinning-face winking-face neutral-face
+Symbols: slightly-frowning-face crying-face face-with-tears-of-joy
+Symbols: smiling-face-with-heart-eyes smiling-face-with-sunglasses thinking-face
+Symbols: astonished-face sleeping-face angry-face
+
+Education: school graduation-cap backpack open-book closed-book books notebook
+Education: notebook-with-decorative-cover ledger bookmark bookmark-tabs scroll
+Education: page-facing-up page-with-curl spiral-notepad memo pencil crayon pen
+Education: fountain-pen black-nib paintbrush writing-hand scissors straight-ruler
+Education: triangular-ruler paperclip linked-paperclips pushpin round-pushpin
+Education: clipboard abacus input-numbers input-latin-letters
+Education: input-latin-uppercase input-latin-lowercase input-symbols plus minus
+Education: multiply divide heavy-equals-sign infinity globe-showing-americas
+Education: globe-showing-europe-africa globe-showing-asia-australia world-map compass
+Education: microscope telescope test-tube alembic magnet dna atom-symbol
+Education: artist-palette musical-score performing-arts classical-building
+Education: light-bulb brain puzzle-piece game-die trophy student teacher bus red-apple
+Education: alarm-clock calendar laptop owl
+
+Arts: artist-palette paintbrush crayon framed-picture performing-arts artist
+Arts: musical-score musical-note musical-notes musical-keyboard guitar violin banjo
+Arts: saxophone trumpet postal-horn accordion flute drum long-drum maracas
+Arts: microphone studio-microphone headphone radio singer level-slider control-knobs
+Arts: movie-camera clapper-board film-frames film-projector camera television ticket
+Arts: admission-tickets ballet-shoes woman-dancing circus-tent carousel-horse amphora
+Arts: scissors sewing-needle thread yarn statue-of-liberty
+
+Science: microscope telescope satellite-antenna satellite rocket flying-saucer
+Science: astronaut ringed-planet comet milky-way globe-with-meridians
+Science: globe-showing-americas full-moon first-quarter-moon sun star alembic
+Science: test-tube petri-dish dna microbe atom-symbol magnet high-voltage battery
+Science: thermometer stethoscope syringe pill drop-of-blood adhesive-bandage crutch
+Science: x-ray brain anatomical-heart lungs tooth bone eye ear nose
+Science: scientist health-worker radioactive biohazard recycling-symbol gear
+Science: balance-scale fire droplet sauropod t-rex volcano
+
+People: bust-in-silhouette busts-in-silhouette speaking-head baby child boy girl
+People: person man woman person-beard older-person old-man old-woman person-standing
+People: person-walking person-running person-in-manual-wheelchair
+People: person-with-white-cane people-hugging handshake pregnant-woman
+People: person-feeding-baby person-raising-hand person-shrugging
+People: person-in-lotus-position footprints
+People: health-worker student teacher judge farmer cook mechanic factory-worker
+People: office-worker scientist technologist singer artist pilot astronaut
+People: firefighter police-officer detective guard construction-worker ninja
+People: person-with-crown person-superhero person-mage santa-claus
+People: waving-hand raised-hand clapping-hands raising-hands heart-hands open-hands
+People: folded-hands flexed-biceps foot ear eyes mouth
+
+Places: house house-with-garden houses derelict-house hut office-building
+Places: department-store convenience-store factory hospital school bank hotel
+Places: post-office stadium classical-building building-construction church mosque
+Places: synagogue hindu-temple shinto-shrine kaaba wedding castle japanese-castle
+Places: tokyo-tower statue-of-liberty moai fountain tent camping circus-tent
+Places: ferris-wheel roller-coaster carousel-horse playground-slide cityscape
+Places: cityscape-at-dusk night-with-stars bridge-at-night foggy sunrise
+Places: sunrise-over-mountains sunset beach-with-umbrella desert desert-island
+Places: national-park mountain mount-fuji volcano hot-springs motorway
+Places: railway-track station world-map map-of-japan round-pushpin
+
+Activities: soccer-ball basketball american-football baseball softball volleyball
+Activities: rugby-football tennis badminton ping-pong lacrosse cricket-game
+Activities: field-hockey ice-hockey curling-stone bowling pool-8-ball flying-disc
+Activities: boxing-glove martial-arts-uniform goal-net flag-in-hole bullseye
+Activities: fishing-pole diving-mask ice-skate roller-skate skateboard skis sled kite
+Activities: person-running person-biking person-mountain-biking person-swimming
+Activities: person-surfing person-rowing-boat person-playing-water-polo
+Activities: person-lifting-weights person-climbing person-golfing person-fencing
+Activities: person-wrestling person-cartwheeling person-bouncing-ball
+Activities: person-playing-handball person-juggling person-in-lotus-position
+Activities: horse-racing skier snowboarder woman-dancing man-dancing
+Activities: running-shoe hiking-boot backpack camping tent canoe sailboat parachute
+Activities: trophy military-medal sports-medal 1st-place-medal 2nd-place-medal
+Activities: 3rd-place-medal chequered-flag video-game joystick slot-machine game-die
+Activities: puzzle-piece chess-pawn joker spade-suit heart-suit club-suit
+Activities: diamond-suit mahjong-red-dragon flower-playing-cards yo-yo
+Activities: water-pistol magic-wand crystal-ball mirror-ball piata party-popper
+Activities: confetti-ball balloon wrapped-gift birthday-cake fireworks sparkler
+Activities: firecracker christmas-tree jack-o-lantern pine-decoration
+Activities: tanabata-tree carp-streamer japanese-dolls wind-chime
+Activities: moon-viewing-ceremony red-envelope reminder-ribbon bottle-with-popping-cork
+
+Transportation: automobile oncoming-automobile sport-utility-vehicle pickup-truck
+Transportation: taxi oncoming-taxi police-car oncoming-police-car ambulance
+Transportation: fire-engine bus oncoming-bus trolleybus minibus delivery-truck
+Transportation: articulated-lorry tractor racing-car motorcycle motor-scooter
+Transportation: auto-rickshaw bicycle kick-scooter skateboard roller-skate
+Transportation: manual-wheelchair motorized-wheelchair locomotive railway-car
+Transportation: high-speed-train bullet-train train metro light-rail station tram
+Transportation: tram-car monorail mountain-railway suspension-railway
+Transportation: mountain-cableway aerial-tramway airplane small-airplane
+Transportation: airplane-departure airplane-arrival helicopter parachute seat
+Transportation: rocket flying-saucer satellite sailboat canoe speedboat motor-boat
+Transportation: ferry passenger-ship ship anchor ring-buoy wheel fuel-pump oil-drum
+Transportation: horizontal-traffic-light vertical-traffic-light police-car-light
+Transportation: stop-sign construction bus-stop motorway railway-track luggage
+Transportation: compass world-map p-button
+
+Work: briefcase office-building desktop-computer laptop printer fax-machine telephone
+Work: mobile-phone keyboard computer-mouse floppy-disk file-folder open-file-folder
+Work: card-index-dividers card-file-box file-cabinet wastebasket card-index calendar
+Work: tear-off-calendar spiral-calendar spiral-notepad memo page-facing-up newspaper
+Work: rolled-up-newspaper clipboard chart-increasing chart-decreasing bar-chart
+Work: chart-increasing-with-yen envelope e-mail incoming-envelope envelope-with-arrow
+Work: outbox-tray inbox-tray package ballot-box-with-ballot pen fountain-pen
+Work: paperclip pushpin scissors label identification-card name-badge handshake
+Work: necktie office-worker technologist construction-worker mechanic factory-worker
+Work: farmer cook hammer wrench screwdriver gear toolbox carpentry-saw ladder
+Work: safety-vest rescue-workers-helmet balance-scale coin money-bag dollar-banknote
+Work: credit-card receipt magnifying-glass-tilted-left light-bulb key locked
+Work: loudspeaker megaphone hourglass-done ten-oclock factory bank
+
+Ornaments: fleur-de-lis rosette cherry-blossom lotus ribbon reminder-ribbon crown
+Ornaments: sparkles eight-pointed-star trident-emblem nazar-amulet hamsa

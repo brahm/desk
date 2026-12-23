@@ -1,0 +1,1085 @@
+drawn:chair	כיסא	ישיבה כסא לשבת
+drawn:couch-and-lamp	ספה ומנורה	מלון מנורה סלון ספה
+drawn:bed	מיטה	לינה לישון מלון
+drawn:bathtub	אמבטיה	מקלחת
+drawn:shower	מקלחת	ברז דוש מים
+drawn:toilet	אסלה	בית שימוש נוחיות שירותים
+drawn:door	דלת	פתח
+drawn:window	חלון	מסגרת פתח
+drawn:mirror	מראה	בבואה השתקפות ראי
+drawn:elevator	מעלית	בניין גבוה לעלות נגישות
+drawn:ladder	סולם	טיפוס לטפס עלייה
+drawn:basket	סל	כביסה פיקניק
+drawn:bucket	דלי	מיכל ספונג׳ה
+drawn:broom	מטאטא	לטאטא לנקות מכשפה
+drawn:sponge	ספוג	לנקות לספוג לרחוץ מקלחת נקבובי
+drawn:soap	סבון	להתרחץ לרחוץ סבון גוף ספוג
+drawn:bubbles	בועות	גיהוק מתחת למים נקי סבון פנינים צדפה קונכייה תת-ימי
+drawn:toothbrush	מברשת שיניים	דנטלי היגיינת הפה לצחצח מברשת צחצוח שיניים
+drawn:lotion-bottle	קרם לחות	לחות קרם קרם הגנה שמפו תחליב
+drawn:razor	סכין גילוח	גילוח חד להתגלח סכין תער
+drawn:roll-of-paper	גליל נייר	בית שימוש מגבות נייר נייר טואלט שירותים
+drawn:plunger	פומפה	אינסטלטור סתום סתימה פמפמת פתיחת סתימות שירותים שרברב
+drawn:mouse-trap	מלכודת עכברים	להפיל בפח מלכודת פח
+drawn:safety-pin	סיכת ביטחון	חיתול סיכה פאנק רוק
+drawn:umbrella	מטריה	גשם חורף מטרייה
+drawn:closed-umbrella	מטריה סגורה	גשם חורף מטריה
+drawn:umbrella-with-rain-drops	מטריה עם טיפות גשם	גשם חורף מטריה
+drawn:umbrella-on-ground	שמשיה	חוף ים צל קיץ
+drawn:glasses	משקפיים	עיניים
+drawn:sunglasses	משקפי שמש	משקפיים שמש
+drawn:goggles	משקפי שחייה	משקפי מגן משקפיים משקפת סקי
+drawn:t-shirt	חולצת טי	בגד חולצה חולצת טריקו טי שירט טי-שירט קצרה
+drawn:womans-clothes	חולצת אישה	אישה בגד חולצה
+drawn:running-shirt	חולצת ריצה	ג׳וגינג חולצה ספורט ריצה
+drawn:jeans	מכנסי ג׳ינס	בגד ג׳ינס מכנסיים
+drawn:shorts	מכנסיים קצרים	בגד ים בגד רחצה הלבשה תחתונה מכנס קצר תחתונים
+drawn:dress	שמלה	בגד חגיגית יפה
+drawn:coat	מעיל	ג׳קט ז׳קט חורף קר
+drawn:lab-coat	חלוק מעבדה	חוקר מדען רופא
+drawn:safety-vest	אפוד בטיחות	אפוד בטיחות חירום חליפת הצלה
+drawn:scarf	צעיף	חורף צוואר
+drawn:gloves	כפפות	יד כפפה
+drawn:socks	גרביים	
+drawn:necktie	חולצה עם עניבה	בגד חולצה מחויט עניבה עסקי
+drawn:kimono	קימונו	בגד יפן יפני מסורתי
+drawn:sari	סארי	בגד הודו
+drawn:martial-arts-uniform	חליפת אומנויות לחימה	אמנויות לחימה ג’ודו חגורה שחורה חליפה טקוואנדו ספורט קראטה
+drawn:one-piece-swimsuit	בגד ים שלם	בגד ים בגד רחצה ים שחייה שלם
+drawn:bikini	ביקיני	בגד ים קיץ
+drawn:briefs	תחתונים	בגד ים בגד רחצה הלבשה תחתונה תחתון
+drawn:mans-shoe	נעל של גבר	גבר נעל
+drawn:running-shoe	נעל ריצה	אצן נעל סניקרס ספורט ריצה
+drawn:hiking-boot	נעלי הליכה	הליכה טיול טרק מחנאות נעליים נעליים גבוהות
+drawn:flat-shoe	נעל שטוחה	נעלי בובה נעלי בלט נעלי סירה
+drawn:high-heeled-shoe	נעל עקב גבוה	אופנה אישה נעל עקב
+drawn:womans-sandal	סנדל של אישה	אישה סנדל עקב קיץ
+drawn:womans-boot	מגף של אישה	אישה חורף מגף נעליים קניות
+drawn:ballet-shoes	נעלי בלט	בלט בלרינה נעליים ריקוד
+drawn:thong-sandal	כפכפי אצבע	כפכפים נעלי אצבע קיץ
+drawn:crown	כתר	מלך מלכה
+drawn:womans-hat	כובע של אישה	אישה כובע קיץ קיצי
+drawn:top-hat	מגבעת צילינדר	ביגוד גבר כובע מגבעת מהודר צילינדר קוסם
+drawn:graduation-cap	כובע סיום לימודים	אוניברסיטה אקדמיה דיפלומה כובע תעודה
+drawn:billed-cap	כובע מצחייה	בייסבול כובע מצחיה
+drawn:military-helmet	קסדה צבאית	חייל חיילים צבא צה״ל קסדה קפלס״ט קפלסט
+drawn:rescue-workers-helmet	קסדה עם צלב לבן	בטיחות קסדה קסדת בטיחות
+drawn:purse	ארנק	כסף מטבעות
+drawn:handbag	תיק יד	אקססוריז ארנק ביגוד
+drawn:clutch-bag	תיק ערב	אקססוריז פאוץ׳ תיק תיק קלאץ׳
+drawn:shopping-bags	שקיות קניות	קניות שופינג שקיות
+drawn:backpack	ילקוט	בית ספר לימודים תיק תיק גב
+drawn:luggage	מזוודה	כבודה מזוודות מטען נסיעות
+drawn:lipstick	שפתון	איפור אישה טיפוח יופי קוסמטיקה
+drawn:nail-polish	מריחת לק	טיפוח לק מניקור מריחת לק על ציפורניים ציפורניים קוסמטיקה
+drawn:hair-pick	מסרק שיער	אפרו טיפוח מסרק סידור שיער שיער תלתלים
+drawn:ring	טבעת	אירוסין חתונה יהלום נישואין רומנטיקה תכשיט
+drawn:gem-stone	יהלום	רומנטיקה תכשיט
+drawn:folding-hand-fan	מניפת יד מתקפלת	חם לפלרטט לקרר לרקוד מאוורר מניפה מניפת יד קירור
+drawn:prayer-beads	מחרוזת תפילה	דת מחרוזת מסבחה סביחה שרשרת תפילה
+drawn:kitchen-knife	סכין מטבח	בישול כלי נשק סכין שף
+drawn:spoon	כפית	כלי שולחן סכו״ם
+drawn:fork-and-knife	סכין ומזלג	אוכל ארוחה מזלג סכו״ם סכין
+drawn:fork-and-knife-with-plate	סכין ומזלג עם צלחת	אוכל ארוחה מזלג סכו״ם סכין צלחת
+drawn:chopsticks	מקלות אכילה	מקלות סיני סיניים צ׳ופסטיק
+drawn:jar	צנצנת	אחסון מיכל ריק
+drawn:amphora	כד עתיק	ארכאולוגיה ארכיאולוגיה יין כד משקה עתיק עתיקות
+drawn:teapot	קנקן תה	משקה חם קנקן תה
+drawn:hot-beverage	משקה חם	הפוך חם משקה ספל קפה תה
+drawn:wine-glass	כוס יין	אלכוהול בר הרמת כוסית יין יין אדום כוס קידוש
+drawn:cocktail-glass	כוס קוקטייל	אלכוהול בר מרטיני משקה קוקטייל
+drawn:coin	מטבע	אוצר זהב כסף מטבעות
+drawn:money-bag	שק כסף	בנק דולר זכיתי טחון כסף לשלם מליין עשיר שק
+drawn:dollar-banknote	שטר דולר	דולר כסף מטבע שטר
+drawn:euro-banknote	שטר אירו	אירו טחון כסף מטבע עשיר שטר
+drawn:pound-banknote	שטר לירה שטרלינג	כסף לירה שטרלינג מטבע סטפה פאונד שטר
+drawn:yen-banknote	שטר ין	ין כסף מטבע שטר
+drawn:money-with-wings	כסף עם כנפיים	דולר כנפיים כסף עף
+drawn:credit-card	כרטיס אשראי	אשראי כסף כרטיס תשלום
+drawn:receipt	קבלה	הוכחה הנהלת חשבונות חשבונית ראיית חשבון
+drawn:shopping-cart	עגלת קניות	מכולת סופרמרקט סל קניות עגלה קניות
+drawn:watch	שעון יד	יד שעון
+drawn:alarm-clock	שעון מעורר	מעורר שעון
+drawn:stopwatch	שעון עצר	סטופר עצר שעון
+drawn:timer-clock	טיימר	בישול זמן קצוב שעון
+drawn:mantelpiece-clock	שעון דקורטיבי	דקורטיבי שעון
+drawn:three-oclock	שלוש	03:00 15:00 שלוש בצהריים שלוש לפנות בוקר
+drawn:ten-oclock	עשר	10:00 22:00
+drawn:hourglass-done	שעון חול	זמן
+drawn:hourglass-not-done	חול זורם בשעון חול	זורם חול שעון
+drawn:mobile-phone	טלפון נייד	טלפון נייד סלולרי
+drawn:telephone	טלפון רגיל	דבר איתי דברי איתי טלפון לחייג לצלצל שיחה
+drawn:telephone-receiver	שפופרת טלפון	אפרכסת בשיחה טלפון שיחה שפופרת
+drawn:pager	איתורית	ביפר זימונית
+drawn:fax-machine	מכשיר פקס	פקס פקסימיליה
+drawn:battery	סוללה	בטריה טעינה לטעון מצבר
+drawn:low-battery	סוללה נמוכה	אנרגיה בטריה חשמל מעט אנרגיה מרוקן סוללה
+drawn:electric-plug	תקע חשמלי	חשמל מתח תקע
+drawn:light-bulb	נורה	אור חשמל רעיון
+drawn:flashlight	פנס	אור תאורה
+drawn:candle	נר	אור להבה
+drawn:diya-lamp	מנורת דייה	דייה הודו מנורה מנורת שמן
+drawn:red-paper-lantern	פנס נייר אדום	אדום יפני נייר סיני פנס
+drawn:laptop	מחשב נייד	אישי לפטופ מחשב נייד פי סי
+drawn:desktop-computer	מחשב שולחני	מחשב מסך נייח
+drawn:printer	מדפסת	מחשב
+drawn:keyboard	מקלדת	לוח מקשים מחשב
+drawn:computer-mouse	עכבר למחשב	מחשב עכבר
+drawn:floppy-disk	דיסקט	מחשב פלופי
+drawn:optical-disk	דיסק אופטי	אופטי דיסק מחשב תקליטור
+drawn:television	טלוויזיה	TV וידאו מסך
+drawn:radio	רדיו	מוזיקה מוסיקה
+drawn:camera	מצלמה	וידאו מצלמת כיס צילום
+drawn:camera-with-flash	מצלמה עם פלאש	הבזק לצלם מבזק מצלמה פלאש צילום
+drawn:video-camera	מצלמת וידאו	וידאו מצלמה צילום
+drawn:movie-camera	מצלמת קולנוע	מסרטה מצלמה סרט פילם צילום קולנוע
+drawn:film-projector	מקרן קולנוע	וידאו מסרטה מקרן סרט קולנוע
+drawn:videocassette	קלטת וידאו	VHS וידאו קלטת קסטה
+drawn:hammer	פטיש	בנייה כלי עבודה
+drawn:axe	גרזן	לבקע לחתוך לקצוץ עץ
+drawn:pick	מכוש	חופר חפירה כלי עבודה לחפור
+drawn:hammer-and-pick	פטיש ומכוש	בנייה חפירה כלי עבודה מכוש עבודה פטיש
+drawn:hammer-and-wrench	פטיש ומפתח ברגים	כלי עבודה כלים מפתח ברגים עבודה פטיש
+drawn:wrench	מפתח ברגים	כלי עבודה תיקון
+drawn:screwdriver	מברג	הברגה כלי עבודה
+drawn:nut-and-bolt	בורג ואום	אום בורג הרכבה
+drawn:carpentry-saw	מסור	כלי עבודה מנסר מסור ידני נגר נגרייה ניסור
+drawn:clamp	מלחציים	כלי עבודה
+drawn:hook	קרס	אנקול וו
+drawn:toolbox	ארגז כלים	ארגז כלי עבודה כלים תיבה תיקונים
+drawn:magnet	מגנט	מגנוט מגנטי משיכה פרסה
+drawn:link	חוליות משולבות	חוליות קישור שילוב שרשרת
+drawn:broken-chain	שרשרת שבורה	חירות קטיעה שבירה שלשלאות שרשרת
+drawn:chains	שרשראות	שלשלאות שרשרת
+drawn:key	מפתח	לנעול סיסמה רמז
+drawn:old-key	מפתח ישן	ישן לנעול מנעול מפתח רמז
+drawn:locked	מנעול	לסגור סגור
+drawn:unlocked	מנעול פתוח	לסגור מנעול פתוח
+drawn:locked-with-key	מנעול סגור עם מפתח	מאובטח מנעול מפתח נעול עם מפתח סגור
+drawn:locked-with-pen	מנעול עם עט	מנעול סגור עט פרטיות
+drawn:shield	מגן	אביר כלי נשק
+drawn:dagger	פגיון	חרב כלי נשק סכין
+drawn:crossed-swords	חרבות מוצלבות	חרבות כלי נשק מוצלבות
+drawn:bow-and-arrow	חץ וקשת	גלגל המזלות חץ כלי נשק קשת
+drawn:boomerang	בומרנג	אוסטרליה חרב פיפיות לחזור כבומרנג
+drawn:bomb	פצצה	בום קומיקס רימון
+drawn:fire-extinguisher	מטף אש	אש כיבוי לכבות אש מטף כיבוי
+drawn:magnifying-glass-tilted-left	זכוכית מגדלת נוטה שמאלה	בלש זכוכית חיפוש מגדלת שרלוק
+drawn:magnifying-glass-tilted-right	זכוכית מגדלת נוטה ימינה	בלש זכוכית חוקר חיפוש מגדלת
+drawn:scissors	מספריים	גזירה יצירה לגזור
+drawn:bell	פעמון	הפסקה צליל צלצול
+drawn:bellhop-bell	פעמון קבלה	מלון פעמון קבלה
+drawn:envelope	מעטפה	אימייל דוא״ל דואר דואר אלקטרוני מכתב
+drawn:package	חבילה	אריזה מעבר משלוח צרור
+drawn:postbox	תיבת דואר	דואר מכתב
+drawn:closed-mailbox-with-raised-flag	תיבת דואר סגורה עם דגלון למעלה	דואר סגורה תיבת דואר
+drawn:open-mailbox-with-lowered-flag	תיבת דואר פתוחה עם דגלון למטה	דואר פתוחה תיבת דואר
+drawn:label	תווית	סימון תג תוויות תיוג
+drawn:placard	כרזה	הודעה הפגנה מודעה פלקט שלט
+drawn:identification-card	תעודת זהות	אבטחה דרכון זיהוי כרטיס רישיון רשמי ת״ז תעודה מזהה תעודת זהות ביומטרית
+drawn:wrapped-gift	קופסת מתנה	אריזה יום הולדת מסיבה מתנה עטוף קופסה שי
+drawn:balloon	בלון	חגיגה יום הולדת לחגוג מסיבה
+drawn:teddy-bear	דובי	בובה דובון ילדים צעצוע
+drawn:nesting-dolls	בבושקה	בובה בובות בבושקה מטריושקה רוסית
+drawn:crystal-ball	כדור בדולח	מזל נבואה ניבוי עתידות קריסטל ראיית הנולד
+drawn:magic-wand	שרביט קסמים	מכשף מכשפה קוסם קוסמים קסם קסמים שרביט
+drawn:sewing-needle	מחט	לרקום לתפור רקמה תפירה
+drawn:thread	חוט	מחט סליל תפירה
+drawn:yarn	צמר	כדור צמר סריגה קרושה
+drawn:knot	קשר	חבל לקשור עניבה קשירה
+drawn:cigarette	סיגריה דולקת	דולקת סיגריה עישון
+drawn:coffin	ארון קבורה	לוויה מוות ערפד
+drawn:headstone	מצבה	אזכרה בית עלמין בית קברות מוות מציבה קבורה קבר
+drawn:funeral-urn	כד אפר	לוויה מוות
+drawn:moai	פסל מאיי הפסחא	איי הפסחא פנים פסל פרה היסטורי פרצוף
+drawn:barber-pole	עמוד מספרה	מספרה תספורת
+drawn:oil-drum	חבית נפט	חבית נפט
+drawn:fuel-pump	משאבת דלק	דלק תדלוק תחנת דלק
+drawn:wood	בול עץ	בולי עץ גזע עץ עץ עצים עצים לאח
+drawn:brick	לבנה	בלוקים בריק חומה לבנים מלט קירות
+drawn:seat	מושב	כיסא
+drawn:dog	כלב	חיית מחמד
+drawn:dog-face	פני כלב	חיית מחמד כלב כלבלב פנים
+drawn:poodle	פודל	בעל חיים חיית מחמד כלב
+drawn:guide-dog	כלב נחייה	נגישות נחייה עיוורים
+drawn:service-dog	כלב שירות	כלב נגישות נחייה עיוורים שירות
+drawn:wolf	זאב	בעל חיים פנים
+drawn:fox	שועל	פני שועל פנים
+drawn:raccoon	רקון	בעל חיים דביבון סקרן ערמומי
+drawn:cat	חתול	בעל חיים חיית מחמד
+drawn:cat-face	פני חתול	חיית מחמד חתול חתלתול פנים
+drawn:black-cat	חתול שחור	חתול חתלתול מיאו שחור
+drawn:lion	אריה	בעל חיים ספארי פני אריה פנים פרצוף אריה
+drawn:tiger	טיגריס	בעל חיים טורף טייגר יונק
+drawn:tiger-face	פני טיגריס	חמוד טיגריס טייגר פנים
+drawn:leopard	נמר	בעל חיים ברדלס טורף
+drawn:horse	סוס	דוהר מרוצי סוסים סוס מרוץ
+drawn:horse-face	פני סוס	בעל חיים סוס פנים
+drawn:unicorn	חד קרן	פני חד קרן פני חד-קרן פנים
+drawn:donkey	חמור	אתון בועט בעל חיים חיה עקשנות
+drawn:zebra	זברה	בעל חיים פסים
+drawn:deer	אייל	איילים איל בעל חיים
+drawn:moose	אייל קורא	אייל בעל חיים חיה מוס קרניים
+drawn:bison	ביזון	בופאלו בעל חיים בפאלו חיה עדר תאו
+drawn:cow	פרה	בעל חיים חווה רפת
+drawn:cow-face	פני פרה	בעל חיים חווה חלב פנים פרה
+drawn:ox	שור	בעל חיים בקר פר
+drawn:water-buffalo	תאו המים	באפלו בעל חיים מים תאו
+drawn:pig	חזיר	בעל חיים חזירה
+drawn:pig-face	פני חזיר	בעל חיים חזיר פנים
+drawn:boar	חזיר בר	בעל חיים חזיר
+drawn:ram	אַיִל	אייל איל גלגל המזלות טלה כבש מזל טלה
+drawn:ewe	כבשה	בעל חיים כבש
+drawn:goat	תיש	בעל חיים גדי עז צאן
+drawn:camel	גמל	דבשת מדבר
+drawn:two-hump-camel	גמל דו-דבשתי	גמל דבשת דו-דבשתי מדבר
+drawn:llama	למה	אלפקה בעל חיים גואניקו צמר
+drawn:giraffe	ג׳ירף	בעל חיים בעלי חיים ג׳ירפה נקודות
+drawn:elephant	פיל	בעל חיים
+drawn:mammoth	ממותה	בעל חיים חט נכחד ענק פרה היסטורי צמרי
+drawn:rhinoceros	קרנף	בעל חיים
+drawn:hippopotamus	היפופוטם	בעל חיים היפו
+drawn:mouse	עכבר	בעל חיים
+drawn:mouse-face	פני עכבר	בעל חיים עכבר פנים
+drawn:rat	חולדה	עכבר עכברוש
+drawn:hamster	אוגר	בעל חיים חיית מחמד פני אוגר פנים
+drawn:rabbit	ארנב	ארנבון ארנבת בעל חיים שפן
+drawn:rabbit-face	פני ארנב	ארנב בעל חיים חיית מחמד פנים שפן שפנפן
+drawn:chipmunk	סנאי	בעל חיים
+drawn:beaver	בונה	בעל חיים סכר סכרים
+drawn:hedgehog	קיפוד	קוצים קוצני
+drawn:bat	עטלף	בעל חיים מעופף ערפד
+drawn:bear	דוב	בעל חיים דב דובי פני דוב פנים
+drawn:polar-bear	דוב קוטב	ארקטי דוב לבן קוטב
+drawn:koala	קואלה	אוסטרליה בעל חיים חיית כיס פנים קוואלה
+drawn:panda	פנדה	בעל חיים פני פנדה פנים
+drawn:sloth	עצלן	איטי
+drawn:otter	לוטרה	כלב נהר שעשוע
+drawn:skunk	בואש	מסריח סירחון
+drawn:kangaroo	קנגורו	אוסטרליה בעל חיים חיית כיס קפיצות
+drawn:badger	גירית	בעל חיים גירית הדבש סמוריים
+drawn:monkey	קוף	בעל חיים קופיף
+drawn:monkey-face	פני קוף	בעל חיים פנים קוף
+drawn:gorilla	גורילה	בעל חיים
+drawn:orangutan	אורנגאוטן	אורנג-אוטן אורנג-אוטנג בעל חיים קוף
+drawn:paw-prints	טביעות רגל של חיה	טביעות רגל כפות רגל עקבות
+drawn:turkey	תרנגול הודו	בעל חיים עוף
+drawn:chicken	תרנגולת	בעל חיים עוף ציפור תרנגול
+drawn:rooster	תרנגול	בעל חיים עוף ציפור
+drawn:hatching-chick	אפרוח בוקע	אפרוח בוקע ביצה
+drawn:baby-chick	אפרוח	בעל חיים גוזל ציפור
+drawn:front-facing-baby-chick	אפרוח מלפנים	אפרוח גוזל
+drawn:bird	ציפור	אפרוח בעל חיים גוזל
+drawn:penguin	פינגווין	בעל חיים ציפור
+drawn:dove	יונה	עלה זית שלום
+drawn:eagle	נשר	בעל חיים עוף דורס ציפור
+drawn:duck	ברווז	בעל חיים עוף
+drawn:swan	ברבור	בעל חיים הברווזון המכוער עופות מים ציפור
+drawn:goose	אווז	טפשות עוף ציפור
+drawn:owl	ינשוף	בעל חיים דורס לילה דורסי לילה חוכמה ציפור
+drawn:dodo	ציפור דודו	דודו זן נכחד מאוריציוס ציפור גדולה
+drawn:flamingo	פלמינגו	בעל חיים ורוד טרופי עוף מים צבעוני
+drawn:peacock	טווס	בעל חיים גאוותן צבעוני ציפור ראוותני
+drawn:parrot	תוכי	בעל חיים ג׳ונגל ציפור ציפור מדברת
+drawn:blackbird	ציפור שחורה	בעל חיים מקור עורב עורבני ציפור קרקור שחור
+drawn:phoenix-bird	עוף החול	התחדשות חירום להשתנות לידה מחדש נצחי פנטזיה פניקס ציפור האש תפארת
+drawn:feather	נוצה	לעוף נוצות ציפורים
+drawn:wing	כנף	טיסה כנפיים מיתולוגיה מלאכים עופות ציפורים תעופה
+drawn:frog	פני צפרדע	פנים צפרדע
+drawn:crocodile	תנין	אליגטור קרוקודיל תמסח
+drawn:turtle	צב	בעל חיים שלחופה
+drawn:lizard	לטאה	בעל חיים זוחל
+drawn:snake	נחש	ארסי בעל חיים זוחל קוברה
+drawn:dragon-face	פני דרקון	אגדה אגדי בעל חיים דרקון סין סיני פרצוף דרקון
+drawn:dragon	דרקון	אגדה אגדי משחקי הכס סיני
+drawn:sauropod	סרופוד	ברונטוזאורוס ברכיוזאורוס דינוזאור דיפלודוקוס
+drawn:t-rex	טי-רקס	דינוזאור טי רקס טירנוזאורוס-רקס
+drawn:spouting-whale	לווייתן מתיז סילון מים	בעל חיים לווייתן מים מתיז סילון
+drawn:whale	לוויתן	בעל חיים לווייתן
+drawn:dolphin	דולפין	פליפר קופץ
+drawn:seal	כלב ים	אריה ים
+drawn:fish	דג	גלגל המזלות מזל דגים
+drawn:tropical-fish	דג טרופי	דג דגים טרופי
+drawn:blowfish	אבו נפחא	בעל חיים דג קוצים
+drawn:shark	כריש	דג
+drawn:octopus	תמנון	אוקטופוס בעל חיים
+drawn:spiral-shell	צדף מסולסל	מסולסל צדף קונכיה
+drawn:coral	אלמוג	אוקיינוס ים שונית אלמוגים שינוי אקלים
+drawn:jellyfish	מדוזה	אאוץ׳ אוקיאנוס אקווריום בעל חיים ג׳לי ים כוויה עקיצה
+drawn:crab	סרטן	בעל חיים גלגל המזלות מזל סרטן
+drawn:lobster	לובסטר	בעל חיים מאכלי ים מרק סרטנים סרטנים
+drawn:shrimp	שרימפ	בעל חיים חסילון פירות ים
+drawn:squid	דיונון	בעל חיים פירות ים קלמרי תמנון
+drawn:oyster	צדפה	אויסטר חלזונות פירות ים צדפות שבלולים
+drawn:snail	חלזון	בעל חיים ברלה חילזון שבלול
+drawn:butterfly	פרפר	בעל חיים חרק יופי מעופף
+drawn:bug	זחל	חרק תולעת
+drawn:ant	נמלה	בעל חיים חרק
+drawn:honeybee	דבורה	בעל חיים דבש חרק צרעה
+drawn:beetle	חיפושית	בעל חיים חרק
+drawn:lady-beetle	פרת משה רבנו	באגים בעל חיים חיפושית משה רבנו
+drawn:cricket	צרצר	חגב חרק
+drawn:cockroach	תיקן	איכס בעל חיים ג׳וק חרק מקק
+drawn:spider	עכביש	בעל חיים חרק
+drawn:spider-web	קורי עכביש	עכביש קורים
+drawn:scorpion	עקרב	ארסי בעל חיים מזל עקרב צהוב שחור
+drawn:mosquito	יתוש	בעל חיים וירוס חרק מחלות מלריה
+drawn:fly	זבוב	זבוב הבית זבוב הסוס טסה טסה מחלות צה-צה
+drawn:worm	תולעת	בעל חיים טפיל שלשול תולעים תולעת פרקים
+drawn:microbe	מיקרוב	אמבה וירוס חיידק מיקרואורגניזם
+drawn:empty-nest	קן ריק	בית בית ריק ציפורים קינון קן
+drawn:nest-with-eggs	קן עם ביצים	ביצים גוזלים ציפורים קינון קן לציפור
+drawn:sun	שמש	אור חום חם קיץ
+drawn:new-moon	ירח חדש	חושך חלל חשוך ירח מולד
+drawn:first-quarter-moon	חצי ירח מתמלא	ירח ירח רבעון ראשון רבעון שבוע ראשון
+drawn:full-moon	ירח מלא	חלל ירח מילוא שמיים
+drawn:crescent-moon	סהר	ירח
+drawn:star	כוכב	
+drawn:glowing-star	כוכב זוהר	זוהר כוכב מנצנץ
+drawn:shooting-star	כוכב שביט	חלל כוכב כוכב נופל שביט
+drawn:comet	שביט	חלל כוכב שביט מטאור
+drawn:cloud-with-rain	ענן עם גשם	גשום גשם חורף ענן
+drawn:cloud-with-snow	ענן עם שלג	חורף ענן שלג
+drawn:cloud-with-lightning	ענן עם ברק	ברק חורף ענן
+drawn:cloud-with-lightning-and-rain	ענן עם ברק וגשם	ברק גשם חורף סופה ענן
+drawn:sun-behind-cloud	שמש מאחורי ענן	מעונן ענן שמש
+drawn:sun-behind-rain-cloud	שמש מאחורי ענן עם גשם	גשם חורף מעונן חלקית ענן שמש
+drawn:tornado	טורנדו	סופה סערה רוח
+drawn:cyclone	הוריקן	מסתובב מסתלסל ספירלה ציקלון
+drawn:wind-face	פני רוח נושבת	נושבת פנים רוח
+drawn:rainbow	קשת בענן	בי גאווה גיי גשם טרנס להט״ב לסבית קשת
+drawn:snowflake	פתית שלג	חורף פתית שלג
+drawn:snowman-without-snow	איש שלג בלי שלג	איש שלג חורף
+drawn:fire	אש	דליקה להבה שלהבת שריפה
+drawn:droplet	טיפה	דמעה מזג אוויר מזג האוויר מים קור קר
+drawn:water-wave	גל	ים סערה
+drawn:mountain	הר	גבוה
+drawn:snow-capped-mountain	הר עם פסגה מושלגת	גבוה הר פסגות קר שלג
+drawn:volcano	הר געש	התפרצות לבה
+drawn:rock	סלע	אבן בולדר סלעים קשה
+drawn:evergreen-tree	עץ ירוק-עד	אשוח ירוק-עד עץ עץ חג המולד צמח
+drawn:deciduous-tree	עץ נשיר	ירוק משיר עץ צל צמח
+drawn:palm-tree	עץ דקל	טרופי עץ צמח
+drawn:cactus	קקטוס	מדבר צבר צמח קוצים קוצני קישקשתא
+drawn:seedling	נבט	צמח שתיל
+drawn:herb	צמח תבלין	גבעול עלה ענף צמח
+drawn:shamrock	תלתן	אירלנד עלה צמח
+drawn:four-leaf-clover	תלתן ארבעה עלים	אירלנד מזל עלה צמח תלתן
+drawn:maple-leaf	עלה מייפל	מייפל סירופ סתיו עלים נושרים פנקייק קנדה שלכת
+drawn:fallen-leaf	עלי שלכת	סתיו עלים צמח שלכת
+drawn:leaf-fluttering-in-wind	עלה עף ברוח	סתיו עלה נידף עלים עלים עפים ברוח צמח רוח שלכת
+drawn:sheaf-of-rice	שיבולי אורז	אורז צמח שיבולים
+drawn:potted-plant	צמח בעציץ	משעמם סוקולנט עציץ עציץ לבית צמח
+drawn:bouquet	זר פרחים	זר מזל טוב פרחים רומנטי רומנטיקה
+drawn:cherry-blossom	פריחת דובדבן	דובדבן פרח פריחה פריחת הדובדבן
+drawn:rosette	פרח צהוב	פרח צהוב
+drawn:lotus	לוטוס	בודהיזם הודו הינדואיזם פרח שלווה
+drawn:rose	ורד	פרח רומנטי רומנטיקה שושנה
+drawn:wilted-flower	פרח נובל	נגמרה האהבה נובל פרח קומל קמל
+drawn:hibiscus	היביסקוס	פרח
+drawn:sunflower	חמניה	אור פרח שמש
+drawn:blossom	פריחה	אביב חרצית פרח שינן
+drawn:tulip	צבעוני	הולנד טוליפ פרח
+drawn:hyacinth	יקינתון	זר פרחים לבנדר סגול עמוד פרח פריחה צמח שיח תפרחת
+drawn:mushroom	פטריה	ירק
+drawn:red-apple	תפוח אדום	אדום אוכל מזון פרי תפוח
+drawn:pear	אגס	פרי
+drawn:peach	אפרסק	פרי
+drawn:cherries	דובדבנים	דובדבן פרי
+drawn:strawberry	תות שדה	פרי תות
+drawn:blueberries	אוכמניות	כחול פירות פירות יער פרי יער
+drawn:grapes	ענבים	פרי קיץ
+drawn:melon	מלון	פרי קיץ
+drawn:watermelon	אבטיח	פרי קיץ
+drawn:tangerine	קלמנטינה	חורף פרי פרי הדר תפוז
+drawn:lemon	לימון	פרי פרי הדר
+drawn:lime	ליים	חמוץ טקילה טרופי מוחיטו מיץ מרגריטה פרי פרי הדר קוקטייל
+drawn:banana	בננה	פרי
+drawn:pineapple	אננס	טרופי פרי
+drawn:mango	מנגו	טרופי פרי
+drawn:kiwi-fruit	קיווי	אוכל פרי
+drawn:coconut	קוקוס	דקל פינה קולדה
+drawn:olive	זית	זיתים עלה זית שלום
+drawn:tomato	עגבנייה	ירק עגבניה פרי
+drawn:avocado	אבוקדו	אוכל מאכל פרי
+drawn:eggplant	חציל	ירק
+drawn:potato	תפוח אדמה	אוכל ארוחה מזון תוספת תפו״א תפוד
+drawn:carrot	גזר	ירק סלט
+drawn:ear-of-corn	קלח תירס	ירק תירס
+drawn:hot-pepper	פלפל חריף	חריף ירק סחוג פלפל צ׳ילי
+drawn:bell-pepper	פלפל אדום	גמבה ירק פלפל פלפל ירוק
+drawn:cucumber	מלפפון	ירק סלט
+drawn:leafy-green	עלים ירוקים	באק צ׳וי באק-צ׳וי חסה ירוקים כרוב מנגולד קייל
+drawn:broccoli	ברוקולי	ירק
+drawn:garlic	שום	תבלין
+drawn:onion	בצל	תבלין
+drawn:peanuts	בוטנים	בוטן נשנוש פיצוחים
+drawn:beans	שעועית	אוכל קטניות
+drawn:chestnut	ערמון	ערמונים
+drawn:ginger-root	שורש ג׳ינג׳ר	אוכל בירה ג׳ינג׳ר זנגוויל משקה שורש תבלין
+drawn:pea-pod	אפונה	אדממה ירקות צמח קטניות שעועית
+drawn:brown-mushroom	פטרייה חומה	אוכל טבע טבעונות ירקות פורטובלו פטריה פטריות שיטקי תוספת לפיצה
+drawn:bread	לחם	אוכל כיכר מזון
+drawn:croissant	קרואסון	מאפה צרפתי קוראסון קורסון
+drawn:baguette-bread	באגט	בגט לחם צרפתי
+drawn:flatbread	פיתה	אוכל ארפה לאפה לוואשי לחם מאפה נאן
+drawn:pretzel	בייגלה	פרצל צורת 8
+drawn:bagel	בייגל	ארוחת בוקר לחם מאפה
+drawn:pancakes	פנקייקס	חביתיות חביתית חם פנקייק קרפ
+drawn:waffle	וופל	אפיפית ופל ופל בלגי
+drawn:cheese-wedge	חריץ גבינה	גבינה
+drawn:butter	חמאה	מוצרי חלב מרגרינה
+drawn:egg	ביצה	אוכל ביצה קשה מזון
+drawn:cooking	בישול	אוכל ארוחת בוקר ביצת עין חביתה טיגון מזון
+drawn:meat-on-bone	בשר על עצם	בשר עצם
+drawn:poultry-leg	שוק	כרעיים עוף פולקע
+drawn:cut-of-meat	נתח בשר	אומצה בשר אדום סטייק צלע כבש
+drawn:bacon	בייקון	חזיר טרף לא כשר קותלי חזיר
+drawn:hamburger	המבורגר	בשר לחמניה
+drawn:french-fries	צ׳יפס	טוגנים ציפס
+drawn:pizza	פיצה	משולש
+drawn:hot-dog	נקניקייה בלחמניה	לחמניה נקניקיה נקניקייה
+drawn:sandwich	סנדביץ׳	כריך
+drawn:taco	טאקו	מקסיקני
+drawn:burrito	בוריטו	לאפה מקסיקני שווארמה
+drawn:tamale	טמלה	אוכל מקסיקני ראפ
+drawn:stuffed-flatbread	פיתה עם פלאפל	אוכל רחוב לאפה פיתה פלאפל שווארמה
+drawn:falafel	פלאפל	אוכל רחוב חומוס כדורים
+drawn:shallow-pan-of-food	תבשיל קדרה	קאסרול קדרה תבשיל
+drawn:pot-of-food	סיר אוכל	אדים אוכל מרק נזיד סיר
+drawn:fondue	פונדו	אוכל גבינות סיר שוקולד
+drawn:bowl-with-spoon	קערה עם כף	ארוחת בוקר דגני בוקר דייסה
+drawn:green-salad	סלט ירקות	סלט סלט בריאות סלט ירוק
+drawn:popcorn	פופקורן	סרט קולנוע
+drawn:salt	מלח	תבלין תבלינים
+drawn:canned-food	שימורים	פחית שימורים קופסת שימורים
+drawn:honey-pot	צנצנת דבש	דבש כד דבש מתוק
+drawn:bento-box	חמגשית עם אוכל	אוכל בנטו חמגשית סושי קופסה
+drawn:rice-ball	כדור אורז	אורז יפני כדור
+drawn:rice-cracker	פריכית אורז	אורז פריכיות
+drawn:cooked-rice	אורז מבושל	אוכל אורז מבושל מזון קערת אורז
+drawn:curry-rice	אורז קארי	אורז קארי
+drawn:steaming-bowl	קערה מהבילה	אוכל אטריות מוקפץ נודלס סיני ראמן תאילנדי
+drawn:spaghetti	ספגטי	מקרוני פסטה
+drawn:sushi	סושי	אוכל יפני
+drawn:fried-shrimp	שרימפ מטוגן	טמפורה מטוגן פירות ים שרימפס
+drawn:fish-cake-with-swirl	עוגיית אורז עם עיטור	מאפה עוגייה עיטור קישוט
+drawn:oden	שיפוד	אוכל מנגל על האש קבב
+drawn:dango	שיפוד כופתאות	יפני מתוק קינוח שיפוד
+drawn:dumpling	דים-סאם	גיוזה דים סאם כופתאות מומו פירוגי
+drawn:fortune-cookie	עוגיית מזל	מזל עוגיה עוגייה סינית
+drawn:takeout-box	קופסת משלוח	טייק-אוויי משלוח ערימת צדפות
+drawn:roasted-sweet-potato	בטטה צלויה	בטטה צלויה תפו״א תפוח אדמה
+drawn:moon-cake	עוגת ירח סינית	חג סיני סין פסטיבל אמצע הסתיו
+drawn:soft-ice-cream	גלידה בגביע	גביע גלידה גלידה אמריקאית מתוק
+drawn:shaved-ice	קערית ברד	ברד ממותק קינוח קרח
+drawn:ice-cream	גלידה	מתוק קינוח קיץ קר
+drawn:doughnut	סופגניה	דונט מאפה מתוק
+drawn:cookie	עוגיה	מאפה מתוק שבבי שוקולד שוקולד צ׳יפס
+drawn:birthday-cake	עוגת יום הולדת	חגיגה יום הולדת מאפה מזל טוב מסיבה עוגה
+drawn:shortcake	פרוסת עוגה	מאפה מתוק עוגה פרוסה קינוח
+drawn:cupcake	קפקייק	מאפה מאפין מתוק עוגה עוגה אישית
+drawn:pie	פשטידה	מאפה פאי
+drawn:chocolate-bar	חפיסת שוקולד	חטיף מתוק שוקולד
+drawn:candy	סוכריה	ממתק מתוק קינוח
+drawn:lollipop	סוכריה על מקל	ממתק מקל מתוק סוכריה
+drawn:custard	פודינג	מתוק קינוח
+drawn:glass-of-milk	כוס חלב	חלב כוס
+drawn:baby-bottle	בקבוק של תינוק	בקבוק חלב תינוק תמ״ל
+drawn:teacup-without-handle	ספל תה בלי ידית	חם משקה ספל תה תה ירוק
+drawn:mate	מאטה	משקאות קפאין
+drawn:bubble-tea	באבל טי	אייס קפה בועות חלב טאיוואן משקה תה
+drawn:beverage-box	קופסת מיץ	משקאות קופסת משקה
+drawn:cup-with-straw	כוס עם קש	כוס חד-פעמית מיץ סודה
+drawn:tumbler-glass	כוס ויסקי	אלכוהול ויסקי כוס כוסית משקה חריף
+drawn:pouring-liquid	מוזגים משקה	כוס כוס נופלת מזיגה משקה משקה נשפך שתייה
+drawn:tropical-drink	קוקטייל טרופי	אלכוהול בר טרופי מרגריטה משקה קוקטייל
+drawn:beer-mug	כוס בירה	אלכוהול בירה בר כוס משקה
+drawn:clinking-beer-mugs	השקת כוסות בירה	אלכוהול בירה בר כוס לחיים משקה
+drawn:clinking-glasses	השקת כוסות לחיים	הרמת כוסית השקה חוגגים יין כוסות לחיים משקה שמפניה
+drawn:bottle-with-popping-cork	בקבוק שמפניה עם פקק עף	אלכוהול בקבוק בר הרמת כוסית מסיבה משקה פקק שמפניה
+drawn:sake	סאקה	אלכוהול בר יפן משקה
+drawn:ice	קוביית קרח	קר קרח
+drawn:plus	סימן חיבור	חשבון מתמטיקה פלוס
+drawn:minus	סימן חיסור	חשבון מינוס מתמטיקה
+drawn:multiply	סימן כפל	איקס עבה ביטול כפול X פסילה
+drawn:divide	סימן חילוק	חילוק חלקי חשבון מתמטיקה סימן חילוק עבה
+drawn:heavy-equals-sign	סימן שווה עבה	אלגברה חשבון מתמטיקה שווה שני קווים מקבילים
+drawn:infinity	אינסוף	אוניברסלי אין-סוף בלתי מוגבל
+drawn:check-mark-button	סימן אישור	אישור בחירה וי כפתור אישור לחצן אישור סימן ביקורת
+drawn:check-box-with-check	סימן אישור בתוך משבצת	וי לסמן סימון סימן ביקורת בתוך משבצת סימן וי קלפי תיבה תיבת קלפי עם סימן ביקורת
+drawn:cross-mark-button	סימן איקס	x איקס כפתור סימן איקס לחצן עם איקס לסמן ריבוע
+drawn:hollow-red-circle	עיגול אדום חלול	0 אדום גדול חישוק עיגול
+drawn:red-question-mark	סימן שאלה אדום	למה מדוע סימן שאלה שאלה
+drawn:red-exclamation-mark	סימן קריאה אדום	הדגשה סימן קריאה
+drawn:double-exclamation-mark	סימן קריאה כפול	הדגשה כפול סימן קריאה פיסוק
+drawn:exclamation-question-mark	סימן שאלה וסימן קריאה	הדגשה סימן קריאה סימן שאלה פיסוק שאלה
+drawn:information	סמל מידע	מודיעין מידע
+drawn:warning	שלט אזהרה	אזהרה זהירות סכנה
+drawn:no-entry	אין כניסה	אסור לא תמרור
+drawn:prohibited	אסור	אין כניסה איסור לא
+drawn:no-smoking	אסור לעשן	איסור אסור לא לעשן עישון
+drawn:no-littering	אין להשליך פסולת	איסור אסור אסור להשליך פסולת לא ללכלך פסולת
+drawn:no-bicycles	אין כניסה לאופניים	אופניים אין כניסה איסור אסור
+drawn:no-pedestrians	אין כניסה להולכי רגל	אין כניסה איסור אסור הולך רגל הולכי רגל
+drawn:no-mobile-phones	אין להשתמש במכשירים ניידים	אין להשתמש במכשירים סלולריים איסור אסור בלי טלפונים טלפון לסגור את הטלפון נייד סלולרי
+drawn:no-one-under-eighteen	מגיל שמונה-עשרה בלבד	18 איסור אסור הגבלת גיל לא שמונה עשרה
+drawn:non-potable-water	אין לשתות את המים	אסור לשתות ברז זיהום לא לשתות מזוהם מים
+drawn:children-crossing	ילדים חוצים	הולכי רגל זהירות בדרכים חוצים ילדים כביש מעבר חצייה
+drawn:radioactive	רדיואקטיבי	אזהרה גרעיני זיהום מסוכן סכנה
+drawn:biohazard	סכנה ביולוגית	אזהרה ביולוגי זיהום מסוכן סכנה שלט
+drawn:stop-sign	תמרור עצור	מתומן אדום עצור תמרור
+drawn:construction	מחסום עבודות בכביש	כביש חסום מחסום עבודות עבודות בכביש
+drawn:up-arrow	חץ למעלה	חץ כיוון למעלה צפון
+drawn:up-right-arrow	חץ למעלה וימינה	חץ כיוון צפון-מזרח
+drawn:right-arrow	חץ ימינה	חץ ימינה כיוון מזרח
+drawn:down-right-arrow	חץ למטה וימינה	דרום-מזרח חץ חץ מטה וימינה ימינה כיוון למטה
+drawn:down-arrow	חץ למטה	דרום חץ כיוון למטה
+drawn:down-left-arrow	חץ למטה ושמאלה	דרום-מערב חץ כיוון למטה שמאלה
+drawn:left-arrow	חץ שמאלה	חץ כיוון מערב שמאלה
+drawn:up-left-arrow	חץ למעלה ושמאלה	חץ כיוון למעלה צפון-מערב שמאלה
+drawn:up-down-arrow	חץ מעלה ומטה	חץ למטה למעלה
+drawn:left-right-arrow	חץ שמאלה וימינה	חץ חץ ימינה ושמאלה ימינה לשני הכיוונים שמאלה
+drawn:right-arrow-curving-left	חץ ימינה מתעקל שמאלה	חץ מתעקל פרסה שמאלה
+drawn:left-arrow-curving-right	חץ שמאלה מתעקל ימינה	חץ
+drawn:right-arrow-curving-up	חץ ימינה מתעקל מעלה	חץ למעלה מתעקל
+drawn:right-arrow-curving-down	חץ ימינה מתעקל מטה	חץ למטה מתעקל
+drawn:clockwise-vertical-arrows	חצים אנכיים מתעקלים בכיוון השעון	חצים טעינה מחדש מעגל
+drawn:counterclockwise-arrows-button	לחצן חצים נגד כיוון השעון	אחורה חץ לחצן נגד כיוון השעון
+drawn:recycling-symbol	סמל מיחזור	אקולוגיה מחזור מיחזור סביבה
+drawn:currency-exchange	המרת מטבעות	בנק המרה כסף מטבעות
+drawn:play-button	לחצן השמעה	הפעלה השמעה חץ
+drawn:pause-button	לחצן השהייה	הפסק השהה השהייה עצור
+drawn:stop-button	לחצן עצירה	הפסקה לעצור עצירה ריבוע
+drawn:record-button	לחצן הקלטה	הקלט הקלטה עיגול
+drawn:eject-button	לחצן הוצאה	הוצאה חץ להוציא
+drawn:play-or-pause-button	לחצן הפעלה/השהייה	השהה השהייה חץ
+drawn:fast-forward-button	לחצן הרצה קדימה	הרצה חץ מהר קדימה
+drawn:next-track-button	לחצן מעבר לשיר הבא	דילוג השיר הבא חץ מעבר
+drawn:reverse-button	לחצן השמעה לאחור	השמעה חץ לאחור משולש
+drawn:fast-reverse-button	לחצן הרצה לאחור	אחורה הרצה חץ מהר
+drawn:last-track-button	לחצן מעבר לשיר הקודם	דילוג השיר הקודם חץ מעבר
+drawn:upwards-button	לחצן מעלה	חץ למעלה
+drawn:fast-up-button	לחצן מעלה במהירות	חץ כפול
+drawn:downwards-button	לחצן מטה	חץ למטה
+drawn:fast-down-button	לחצן מטה במהירות	חץ כפול
+drawn:shuffle-tracks-button	סמל השמעה אקראית	חצים ערבוב
+drawn:repeat-button	סמל השמעה חוזרת	בכיוון השעון חזרה חצים
+drawn:repeat-single-button	סמל חזרה על שיר אחד	חזרה חצים פעם אחת
+drawn:cinema	קולנוע	מסרטה סרט צילום
+drawn:dim-button	לחצן עמעום תאורה	בהירות עמעום תאורה
+drawn:bright-button	כפתור הגברת עוצמת תאורה	בהירות עצמת תאורה
+drawn:antenna-bars	סמל עצמת קליטה	אות אנטנה טלפון נייד סלולרי קליטה
+drawn:wireless	אלחוטי	אינטרנט וויפי חיבור מודם מחשב נתב פס רחב ראוטר רשת
+drawn:vibration-mode	מצב רטט	מושתק נייד סלולרי רטט
+drawn:mobile-phone-off	נייד כבוי	כבוי לכבות לכבות טלפונים נייד סלולרי
+drawn:speaker-low-volume	ווליום נמוך	ווליום נמוך של הרמקול נמוך
+drawn:speaker-medium-volume	ווליום בינוני	בינוני ווליום בינוני של הרמקול
+drawn:speaker-high-volume	ווליום חזק	ווליום חזק רמקול
+drawn:muted-speaker	רמקול מושתק	השתקה ווליום להשתיק מושתק קול מושתק רמקול שקט
+drawn:bell-with-slash	פעמון מושתק	מושתק פעמון שקט
+drawn:loudspeaker	מגפון	דובר הודעה הפגנה חזק כרוז
+drawn:megaphone	מגפון בלי ידית	כרוז מגפון עידוד
+drawn:mens-room	שלט שירותי גברים	WC גברים ציבוריים שירותי גברים שירותים
+drawn:womens-room	שלט שירותי נשים	בית שימוש נוחיות נשים ציבוריים שירותי נשים שירותים
+drawn:restroom	שלט שירותים	WC נוחיות ציבוריים שירותים
+drawn:baby-symbol	סמל של תינוק	החתלה להחליף חיתול תינוק
+drawn:wheelchair-symbol	שלט לנכים בלבד	גישה לנכים בלבד נגיש נכה נכים
+drawn:potable-water	שלט מי שתייה	ברז מים שתייה
+drawn:litter-in-bin-sign	שלט פסולת לפח	זבל פח פסולת
+drawn:passport-control	שלט עמדת דרכונים	ביקורת גבולות דלפק דרכונים דרכון דרכונים
+drawn:customs	שלט עמדת מכס	בדיקה ביקורת גבולות בית המכס דלפק מכס מכס
+drawn:baggage-claim	שלט איסוף כבודה	איסוף כבודה מזוודות מטוס מטען נסיעה
+drawn:left-luggage	שלט אחסון כבודה	אחסון כבודה מזוודות תיקים
+drawn:p-button	לחצן P	P חניה חניון חנייה
+drawn:atm-sign	שלט כספומט	בנק כסף כספומט למשוך כסף מזומן
+drawn:water-closet	שלט WC	WC בית שימוש נוחיות ציבוריים שירותים
+drawn:place-of-worship	בית תפילה	דת תפילה
+drawn:female-sign	סמל אישה	אישה נשים
+drawn:male-sign	סמל גבר	איש גבר גברים
+drawn:transgender-symbol	סמל לטרנסג׳נדר	טרנסג׳נדר
+drawn:medical-symbol	סמל הרפואה	אל הרפואה במיתולוגיה היוונית והרומית אסקלפיוס רפואה
+drawn:atom-symbol	סמל האטום	אטום אתאיזם אתאיסט גרעיני כור סמל אטום
+drawn:latin-cross	צלב	דת נוצרי נצרות
+drawn:orthodox-cross	צלב אורתודוכסי	אורתודוכסי דת נוצרי נצרות צלב
+drawn:star-of-david	מגן דוד	דוד דת יהדות יהודי
+drawn:menorah	חנוכיה	דת חנוכה יהדות מנורה
+drawn:star-and-crescent	כוכב וסהר	איסלם דת כוכב מוסלמי סהר
+drawn:om	אום	דת הינדו הינדי
+drawn:wheel-of-dharma	גלגל הדהרמה	בודהיזם בודהיסט גלגל דהרמה דת
+drawn:yin-yang	יין-יאנג	דאו דאואיזם דאואיסט דת טאו יין ויאנג
+drawn:khanda	סמל סיקי	אמונה דת סיקים סמל קהלסה קהנדה
+drawn:dotted-six-pointed-star	מגן דוד עם נקודה באמצע	דת יהדות יהודי מגן דוד
+drawn:peace-symbol	סמל השלום	peace היפי היפים שלום
+drawn:aries	מזל טלה	גלגל המזלות טלה מזל
+drawn:taurus	מזל שור	גלגל המזלות מזל שור
+drawn:gemini	מזל תאומים	גלגל המזלות מזל תאומים
+drawn:cancer	מזל סרטן	גלגל המזלות מזל סרטן
+drawn:leo	מזל אריה	אריה גלגל המזלות מזל
+drawn:virgo	מזל בתולה	בתולה גלגל המזלות מזל
+drawn:libra	מזל מאזניים	גלגל המזלות מאזניים מזל משפט צדק
+drawn:scorpio	מזל עקרב	גלגל המזלות מזל עקרב
+drawn:sagittarius	מזל קשת	גלגל המזלות מזל קשת
+drawn:capricorn	מזל גדי	גדי גלגל המזלות מזל
+drawn:aquarius	מזל דלי	גלגל המזלות דלי מזל מים
+drawn:pisces	מזל דגים	גלגל המזלות דגים מזל
+drawn:ophiuchus	נושא הנחש	גלגל המזלות מזל
+drawn:heart-suit	קלף לב	אהבה לב משחק קלף
+drawn:spade-suit	קלף עלה	משחק עלה קלף קלפים
+drawn:club-suit	קלף תלתן	משחק קלף קלפים תלתן
+drawn:diamond-suit	קלף יהלום	יהלום משחק קלף
+drawn:broken-heart	לב שבור	אכזבה לב שבור
+drawn:growing-heart	לב גדל	אהבה גדל לב מתרגש מתרחב
+drawn:beating-heart	לב פועם	אהבה לב פועם פעימות
+drawn:revolving-hearts	לבבות נעים במעגל	אהבה לבבות לבבות מסתובבים מעגל
+drawn:two-hearts	שני לבבות	אהבה אוהבת לבבות
+drawn:sparkling-heart	לב מנצנץ	אהבה לב מנצנץ
+drawn:heart-with-arrow	לב עם חץ	אהבה ולנטיין חץ יום האהבה לב רומנטיקה
+drawn:heart-with-ribbon	לב עם סרט מתנה	ולנטיין חג האהבה ט״ו באב לב מתנה סרט
+drawn:heart-decoration	לב בריבוע ורוד	לב
+drawn:heart-exclamation	סימן קריאה בצורת לב	אהבה לב סימן קריאה
+drawn:heart-on-fire	לב בלהבות	לב עולה באש שורף תשוקה
+drawn:mending-heart	לב שמשתקם	בריא יותר מחלים משתפר נרפא
+drawn:love-letter	מכתב אהבה	אהבה דואר לב מכתב מכתב חתום בלב רומנטיקה
+drawn:kiss-mark	סימן נשיקה	אהבה נשיקה שפתיים
+drawn:heavy-dollar-sign	סימן דולר	דולר כסף לשלם מטבע
+drawn:hundred-points	ציון 100	100 לגמרי מבחן מעולה מצויין ניקוד ציון
+drawn:anger-symbol	סמל כעס	כעס פיצוץ
+drawn:collision	פיצוץ	בום פצצה
+drawn:dizzy	כוכב נע במעגל	כוכב כוכב במעגל סחרחורת קומיקס
+drawn:zzz	סימן נחירה	zzz ישן ישנה לילה לישון נוחר נחירה נחירות שינה
+drawn:sweat-droplets	טיפות זיעה	זיעה טיפה טיפות מים
+drawn:dashing-away	ענן בתנועה מהירה	מהר ענן ענן עשן פלוץ רוח ריצה
+drawn:hole	חור	בור
+drawn:speech-balloon	בועת דיבור	בועה בלון דו-שיח דיאלוג שיחה
+drawn:left-speech-bubble	בועת דיבור משמאל	בועה דו-שיח דיאלוג דיבור ענן
+drawn:right-anger-bubble	בועת דיבור כועס מימין	בועה דו-שיח דיאלוג דיבור כועס ענן
+drawn:thought-balloon	בועת מחשבה	בועה מחשבה רעיון
+drawn:eye-in-speech-bubble	עין בבועת דיבור	בועת דיבור עד עין
+drawn:musical-note	תו מוזיקלי	מוזיקה תו תווים
+drawn:musical-notes	תווים מוזיקליים	מוזיקה מוסיקה תווים
+drawn:high-voltage	ברק	חשמל מתח גבוה סכנה
+drawn:sparkles	נצנוץ	כוכב כוכבים נצנוצים
+drawn:sparkle	נוצץ	כוכב כוכבית נצנוץ
+drawn:eight-spoked-asterisk	כוכבית עם שמונה פינות	אסטריסק כוכבית לחצן כוכבית
+drawn:eight-pointed-star	כוכב עם שמונה פינות	כוכב
+drawn:trident-emblem	סמל קילשון	סמל ספינה עוגן קילשון קלשון שיבה שיווה
+drawn:fleur-de-lis	שושן צחור	חבצלת מלוכה פלר דה ליס
+drawn:name-badge	תג שם	שם תג
+drawn:part-alternation-mark	סמל יפני מתחום המוזיקה	מוזיקה סימון תחילת שיר
+drawn:curly-loop	לולאה	תלתל
+drawn:double-curly-loop	לולאה כפולה	כפולה לולאה תלתל
+drawn:wavy-dash	קו גלי	גלי סימני פיסוק קו מפריד
+drawn:diamond-with-a-dot	מעוין כחול עם נקודה	גאומטריה יהלום כחול מעויין מעוין צורה
+drawn:triangular-flag	דגל משולש אדום	אדום דגל משולש
+drawn:black-flag	דגל שחור	דגל מתנפנף שחור
+drawn:white-flag	דגל לבן	דגל כניעה לבן מתנפנף נכנע
+drawn:chequered-flag	דגל מירוצים	דגל התחלה מירוץ מירוצים סיום
+drawn:crossed-flags	דגלים מוצלבים	דגלים יפן מוצלבים
+drawn:pirate-flag	דגל פירטים	מטמון פיראטים שודדי ים תיבת אוצר
+drawn:trophy	גביע	אלוף מקום ראשון ניצחון ספורט
+drawn:military-medal	מדליה צבאית	גבורה גיבור מדליה עיטור צבא
+drawn:sports-medal	מדליית ספורט	מדליה ניצחון ספורט
+drawn:1st-place-medal	מדליית זהב	הצטיינות מקום ראשון
+drawn:2nd-place-medal	מדליית כסף	מקום שני
+drawn:3rd-place-medal	מדליית ארד	מקום שלישי
+drawn:thumbs-up	אגודל למעלה	אגודל אהבתי אישור טוב כן לייק למעלה מעולה מצוין סבבה
+drawn:thumbs-down	אגודל למטה	בוז לא אהבתי לא טוב למטה ממש לא נגד רע
+drawn:victory-hand	אצבעות מסמנות ניצחון	אצבעות וי יד ניצחון פיס
+drawn:ok-hand	יד מסמנת שהכל בסדר	ok אוקיי אחלה אישור בסדר הבנתי יד מעולה סבבה צביטה
+drawn:raised-hand	כף יד מורמת	חמסה יד כיף מורמת עצור
+drawn:backhand-index-pointing-left	גב יד מצביעה שמאלה	אצבע יד להצביע מצביעה צד שמאל שמאלה
+drawn:backhand-index-pointing-up	גב יד מצביעה למעלה	אצבע יד להצביע למעלה מצביעה מקום ראשון
+drawn:backhand-index-pointing-down	גב יד מצביעה למטה	אצבע יד כאן להצביע למטה מצביעה
+drawn:index-pointing-at-the-viewer	אצבע מצביעה	אצבע את אתה הצבעה עליך להצביע מצביע
+drawn:skull	גולגולת	מוות מפחיד פרצוף שלד
+drawn:skull-and-crossbones	סמל פיראטים	גולגולת מוות מסוכן מפחיד שלד
+drawn:ghost	רוח רפאים	יצור לשון מוות מחייך פרצוף
+drawn:alien	חייזר	חוצן חלל יצור עב״מ פרצוף
+drawn:robot	רובוט	פרצוף פרצוף של רובוט
+drawn:slightly-smiling-face	פרצוף עם חיוך קטן	חיוך נחמד פנים מחייכות פרצוף פרצוף עם חיוך קל
+drawn:grinning-face	חיוך רחב	חיוך מחייך פרצוף שמח
+drawn:winking-face	פרצוף קורץ	פרצוף קורץ קריצה
+drawn:neutral-face	פרצוף חסר הבעה	חסר הבעה לא מצחיק לא משנה פרצוף
+drawn:slightly-frowning-face	פרצוף עם מבט עצוב	באסה מבט עצוב עצוב פרצוף
+drawn:crying-face	פרצוף בוכה	בוכה דמעה מבואס מתגעגע עצוב פרצוף
+drawn:face-with-tears-of-joy	פרצוף עם דמעות שמחה	LOL דמעות חחח מצחיק מתפקע מצחוק פרצוף צחוק שמח שמחה
+drawn:smiling-face-with-heart-eyes	פרצוף מחייך עם עיני לבבות	אהבה חולה עליך חיוך לבבות מאוהב מחייך עיניים פרצוף
+drawn:smiling-face-with-sunglasses	פרצוף מחייך עם משקפי שמש	חיוך מגניב מחייך משקפיים פרצוף שמח שמש
+drawn:thinking-face	פרצוף חושב	חושב מהרהר פרצוף תוהה
+drawn:astonished-face	פרצוף נדהם	המום נדהם פה פה פעור פרצוף פתוח
+drawn:sleeping-face	פרצוף ישן	zzz ישן ישנה לילה טוב נוחר עייף פרצוף שינה
+drawn:angry-face	פרצוף כועס	זועם זועף כועס פרצוף
+drawn:school	בית ספר	בניין לימודים מבנה
+drawn:open-book	ספר פתוח	ספר פתוח קורא
+drawn:closed-book	ספר סגור	לימודים סגור ספר
+drawn:books	ספרים	לימודים ספר קריאה
+drawn:notebook	מחברת	יומן ספרון
+drawn:notebook-with-decorative-cover	מחברת עם כריכה מעוטרת	יומן כריכה כתיבה מחברת ספר
+drawn:ledger	יומן	מחברת
+drawn:bookmark	סימנייה	סימון
+drawn:bookmark-tabs	תוויות סימניה	דפים מסמכים ניירות סימון סימניה סימניות תוויות
+drawn:scroll	מגילה	נייר קלף
+drawn:page-facing-up	דף עם הפנים כלפי מעלה	דף דף כתוב מסמך נייר
+drawn:page-with-curl	דף עם קצה מגולגל	דף מגולגל מסמך נייר
+drawn:spiral-notepad	פנקס עם ספירלה	ספירלה פנקס
+drawn:memo	פתק תזכורת	עיפרון
+drawn:pencil	עיפרון	כלי כתיבה לכתוב עפרון עפרונות
+drawn:crayon	צבע פנדה	פנדה צבע ציור קריון
+drawn:pen	עט	כדורי
+drawn:fountain-pen	עט נובע	נובע עט
+drawn:black-nib	עט ציפורן שחור	דיו עט עט נובע ציפורן
+drawn:paintbrush	מכחול	ציור
+drawn:writing-hand	יד כותבת	יד כותבת כתב יד כתיבה לכתוב
+drawn:straight-ruler	סרגל	ישר למדוד מדידה
+drawn:triangular-ruler	סרגל משולש	הנדסה משולש סרגל
+drawn:paperclip	אטב נייר	מהדק
+drawn:linked-paperclips	אטבי נייר מחוברים	אטבי נייר מהדקים מחוברים
+drawn:pushpin	נעץ	סיכה
+drawn:round-pushpin	סיכה	מיקום נעץ
+drawn:clipboard	לוח כתיבה	כתיבה לוח משימות רשימה
+drawn:abacus	חשבונייה	אבקוס חישוב חשבון חשבוניה
+drawn:input-numbers	לחצן מספרים	הזנה לוח ספרות מספרים מקשים ספרות קלט
+drawn:input-latin-letters	לחצן אותיות לטיניות	abc הזנה לחצן לטינית מקש קלט
+drawn:input-latin-uppercase	לחצן אותיות גדולות	אותיות גדולות לטינית מקשים קלט רישיות
+drawn:input-latin-lowercase	לחצן אותיות קטנות	אותיות הזנה לטינית קטנות קלט
+drawn:input-symbols	לחצן סמלים	הזנה סימנים סמלים קלט
+drawn:globe-showing-americas	גלובוס עם אמריקה	אמריקה גלובוס כדור הארץ עולם
+drawn:globe-showing-europe-africa	גלובוס עם אירופה ואפריקה	אירופה אפריקה גלובוס כדור הארץ עולם
+drawn:globe-showing-asia-australia	גלובוס עם אסיה ואוסטרליה	אוסטרליה אסיה גלובוס כדור הארץ
+drawn:world-map	מפת העולם	מפה עולם
+drawn:compass	מצפן	התמצאות כיוון מגנטי ניווט צפון
+drawn:microscope	מיקרוסקופ	מדע מחקר
+drawn:telescope	טלסקופ	כוכבים מדע מחקר מצפה כוכבים צפייה
+drawn:test-tube	מבחנה	כימיה מדע מעבדה ניסויים
+drawn:alembic	מבחנת כימיה	כימיה מבחנה מעבדה ניסוי
+drawn:dna	די אנ איי	DNA אבולוציה ביולוגיה גנטיקה גנים חיים
+drawn:artist-palette	פלטת צבעים	אמן אמנות מוזיאון צבעים ציור
+drawn:musical-score	מפתח סול	מוזיקה מוסיקה תווים
+drawn:performing-arts	אמנויות הבמה	במה דרמה מסיכות משחק פורים תיאטרון
+drawn:classical-building	מבנה קלאסי	אקרופוליס ארכיאולוגיה בניין העת העתיקה יוון העתיקה מבנה קלאסי
+drawn:brain	מוח	אינטליגנציה שכל
+drawn:puzzle-piece	חלק בפאזל	התאמה חתיכה מהפאזל פאזל קשר רמז
+drawn:game-die	קוביית משחק	מהמר מזל משחק קובייה
+drawn:student	סטודנט/ית	בוגר בוגרת סטודנט סטודנטית
+drawn:teacher	מצוות המורים	מדריך מדריכה מורה מלמדת מרצה עוזר הוראה צוות הוראה
+drawn:bus	אוטובוס	כלי תחבורה תחבורה תחבורה ציבורית
+drawn:calendar	לוח שנה	יומן תאריך
+drawn:framed-picture	מסגרת עם תמונה	אמנות מוזיאון מסגרת ציור תמונה
+drawn:artist	אומן/ית	אומן אומנות אומנית אמן אמנות אמנית צבעים
+drawn:musical-keyboard	קלידים	אורגן כלי נגינה מוזיקה פסנתר
+drawn:guitar	גיטרה	חשמלית כלי נגינה מוזיקה מוסיקה רוק
+drawn:violin	כינור	כלי נגינה מוזיקה מוסיקה
+drawn:banjo	בנג׳ו	כלי מיתר כלי מיתרים כלי נגינה מוזיקה מוסיקה
+drawn:saxophone	סקסופון	כלי נגינה מוזיקה מוסיקה
+drawn:trumpet	חצוצרה	כלי נגינה מוזיקה מוסיקה
+drawn:postal-horn	קרן דואר	דואר חצוצרה קרן
+drawn:accordion	אקורדיון	אקורדיאון מוסיקה קונצרטינה
+drawn:flute	חליל	חליל עץ חלילית כלי נשיפה מוזיקה נגינה
+drawn:drum	תוף	מוזיקה מוסיקה מקלות תיפוף סנר קצב
+drawn:long-drum	תוף גבוה	לתופף מתופף קונגה קצב תוף תופים תיפוף
+drawn:maracas	מאראקס	חגיגה כלי הקשה לטינית מוזיקה מסיבה מרקה נגינה צ׳ה צ׳ה ריקוד תיפוף
+drawn:microphone	מיקרופון	הקלטה לשיר מוזיקה קריוקי שירה
+drawn:studio-microphone	מיקרופון אולפן	אולפן הקלטה מוזיקה מיקרופון שירה
+drawn:headphone	אוזניה	אוזניות אוזנייה אזניות מוזיקה
+drawn:singer	זמר/ת	אומן אמן אמנית זמר זמרת שחקן שחקנית
+drawn:level-slider	מחוון עוצמת קול	מחוון סאונד סליידר עוצמה צליל קול רמה
+drawn:control-knobs	כפתורי עוצמת קול	ווליום כפתורים מוזיקה מוסיקה סינתי עוצמת קול שליטה
+drawn:clapper-board	קלאפר	סרט צילום קולנוע
+drawn:film-frames	פילם	סרט צילום קולנוע
+drawn:ticket	כרטיס	כניסה
+drawn:admission-tickets	כרטיס כניסה	כניסה כרטיס
+drawn:woman-dancing	רקדנית	אישה רוקדת טנגו לרקוד מסיבה סלסה פלמנקו רוקדת
+drawn:circus-tent	אוהל קרקס	אוהל קרקס
+drawn:carousel-horse	סוס בקרוסלה	לונה פארק סוס פארק שעשועים קרוסלה
+drawn:statue-of-liberty	פסל החירות	אמריקה ניו יורק ניו-יורק
+drawn:satellite-antenna	צלחת לוויין	אנטנה לוויין צלחת תקשורת
+drawn:satellite	לוויין	חלל
+drawn:rocket	טיל	חלל רקטה
+drawn:flying-saucer	צלחת מעופפת	חוצן חוצנים חייזרים עב״מ
+drawn:astronaut	אסטרונאוט/ית	אסטרונאוט אסטרונאוטית חלל חללית
+drawn:ringed-planet	כוכב לכת עם טבעות	כוכב לכת כוכבים שבתאי
+drawn:milky-way	שביל החלב	אסטרונומיה חלל כוכבים שמיים
+drawn:globe-with-meridians	גלובוס עם קווי אורך ורוחב	גלובוס כדור הארץ קווי אורך קווי רוחב
+drawn:petri-dish	צלחת פטרי	ביולוגיה חיידקים מעבדה ניסויים תרבית
+drawn:thermometer	מדחום	מזג אוויר תרמומטר
+drawn:stethoscope	סטתוסקופ	מַסְכֵּת רופא
+drawn:syringe	מזרק	זריקה חולה חיסון מחט תרופה
+drawn:pill	כדור	חולה כמוסה רופא תרופה
+drawn:drop-of-blood	טיפת דם	דם רפואה תרומת דם
+drawn:adhesive-bandage	פלסטר	חבישה פצע
+drawn:crutch	קביים	מגבלה מקל נכות עזרה פצוע פציעה צליעה קב
+drawn:x-ray	רנטגן	בדיקה עצמות קרינה קרני רנטגן רופא רופאה שיקוף שלד
+drawn:anatomical-heart	לב	דופק מרכז פעימות לב
+drawn:lungs	ריאות	מערכת הנשימה נשימה ריאה
+drawn:tooth	שן	רופא שיניים שיניים
+drawn:bone	עצם	כלב עצמות שלד
+drawn:eye	עין	גוף האדם להסתכל לצפות לראות
+drawn:ear	אוזן	הקשבה כולי אוזן להקשיב לשמוע צליל
+drawn:nose	אף	להריח ריח
+drawn:scientist	מדען/ית	ביולוג ביולוגית מדען מדענית מהנדס מהנדסת
+drawn:health-worker	עובד בשירותי הבריאות	אח דוקטור מטפל רופא תרפיסט
+drawn:gear	גלגל שיניים	מנגנון
+drawn:balance-scale	מאזניים	בית משפט גלגל המזלות משפט משקל צדק
+drawn:bust-in-silhouette	צללית ראש וחזה	חזה צל צללית ראש
+drawn:busts-in-silhouette	שתי צלליות ראש וחזה	חברים חזה צללית ראש
+drawn:speaking-head	צללית ראש מדבר	דיבור מדבר פרצוף צללית ראש שיעול
+drawn:baby	תינוק	פעוט קטן
+drawn:child	ילד	א-בינארי ילדה צעיר
+drawn:boy	בן	ילד ינוקא נער פעוט צעיר
+drawn:girl	בת	ילדה נערה פעוטה צעירה
+drawn:person	אדם	בגיר ללא מגדר מבוגר מגדר נייטרלי
+drawn:man	איש	בחור בן אדם גבר חבר נער
+drawn:woman	אישה	בחורה בלונדינית בת נערה עלמה תספורת
+drawn:person-beard	אדם מזוקן	אדם גבר היפסטר זקן מזוקן
+drawn:older-person	איש מבוגר	זקן זקנה מבוגר מבוגרת מגדר נייטרלי
+drawn:old-man	איש זקן	אדם איש בן גבר זקן מבוגר
+drawn:old-woman	אישה זקנה	אדם אישה בת גברת זקנה מבוגרת סבתא
+drawn:person-standing	אדם עומד	עומד עמידה
+drawn:person-walking	איש הולך	אדם הולך הליכה טיול טיול רגלי משוטט צעידה
+drawn:person-running	רץ	אדם רץ איש רץ במהירות לרוץ מהר מרוץ מרתון ריצה תנועה
+drawn:person-in-manual-wheelchair	אדם בכסא גלגלים ידני	כסא גלגלים נגישות נכה
+drawn:person-with-white-cane	אדם עם מקל נחייה	לקוי ראייה נגישות עיוור
+drawn:people-hugging	אנשים מתחבקים	אהבה חיבוק ניחום פרידה תודה
+drawn:handshake	לחיצת יד	הסכם עסקה פגישה
+drawn:pregnant-woman	אישה בהיריון	אישה היריון הרה הריונית
+drawn:person-feeding-baby	הנקה של תינוק	אבא איש אישה בקבוק האכלה הנקה חלב תינוק
+drawn:person-raising-hand	אישה מרימה את היד	אדם אני יודעת אני יכולה לעזור היי הרמת יד יד מורמת שאלה שלום שמחה
+drawn:person-shrugging	מישהי מושכת בכתפיה	אדישה אולי אין לי מושג אני מנחשת לא יודעת לא משנה תעזבו אותי
+drawn:person-in-lotus-position	מישהי בתנוחת לוטוס	אישה משלבת רגליים זן יוגה ישיבת לוטוס ישיבת מדיטציה לוטוס מדיטציה מנוחה רגליים משולבות שילוב רגליים
+drawn:footprints	טביעות רגל	כפות רגליים עקבות
+drawn:judge	שופט/ת	מאזני הצדק מאזניים משפט משפטים שופט שופטת
+drawn:farmer	חקלאי/ת	גנן גננת חווה חקלאות חקלאי חקלאית
+drawn:cook	טבח/ית	טבח טבחית שף שפית
+drawn:mechanic	מכונאי/ת	אינסטלטור אינסטלטורית חשמלאי חשמלאית מכונאי מכונאית שרברב
+drawn:factory-worker	פועל/ת	בית חרושת מפעל פועל פועלת תעשייה
+drawn:office-worker	עובד/ת משרד	אדריכל אדריכלית מנהל מנהלת עבודה משרדית עסק צווארון לבן
+drawn:technologist	טכנולוג/ית	טכנולוג טכנולוגית ממציא מפתח מפתחת מתכנת מתכנתת
+drawn:pilot	טייס/ת	טייס טייסת טיסה מטוס
+drawn:firefighter	לוחם/ת אש	כבאות כבאי כבאית כיבוי לוחם אש לוחמת אש מכבי אש
+drawn:police-officer	שוטר	אדם זימון לבית משפט חוק חוק וסדר מעצר משטרה סוכן חשאי קצין משטרה
+drawn:detective	בלש	מרגל
+drawn:guard	שומר	אבטחה אנגליה ארמון בקינגהאם באקינגהאם לונדון מאבטח משמר המלכה שמירה
+drawn:construction-worker	פועל בניין	אדם איש בטיחות מהנדס עובד בבניין עובד בניין פועל קסדה
+drawn:ninja	נינג׳ה	אומנויות לחימה לוחם
+drawn:person-with-crown	פרצוף עם כתר	אציל מלך מלכה מלכותי נסיך נסיכה
+drawn:person-superhero	גיבור על	גיבורה גיבורת על טוב כוחות על
+drawn:person-mage	קוסם	אדם אשף כישוף מכשף משחק תפקידים פנטזיה קסם
+drawn:santa-claus	סנטה קלאוס	חג המולד כריסמס מתנות סנטה
+drawn:waving-hand	יד מנופפת	ביי היי יד כיף להתראות מנופפת שלום
+drawn:clapping-hands	מחיאות כפיים	הדרן ידיים כל הכבוד כפיים
+drawn:raising-hands	כפות ידיים מורמות	ברכה הידד כפות ידיים נחת סימן שמחה
+drawn:heart-hands	סימן לב עם הידיים	אהבה אוהבים ידיים לב לב
+drawn:open-hands	כפות ידיים פתוחות	חיבוק ידיים פתוחות קבלה
+drawn:folded-hands	כפות ידיים מוצמדות	בבקשה כפות ידיים מתחנן נמסטה נמסקר סימן ידיים תודה תפילה
+drawn:flexed-biceps	יד עושה שריר	זרוע חזק יד כוח כושר לעשות שריר שריר
+drawn:foot	כף רגל	בעיטה רגל
+drawn:eyes	עיניים	חיפוש להסתכל לחפש לצפות לראות מחפש
+drawn:mouth	פה	ליפסטיק נשיקה שפתיים
+drawn:house	בית	בית פרטי בניין וילה מבנה צמוד קרקע קוטג׳
+drawn:house-with-garden	בית עם גינה	בית בית פרטי גינה וילה צמוד קרקע קוטג׳
+drawn:houses	בתים	בית מבנים שכונה
+drawn:derelict-house	בית מוזנח	ישן מוזנח נטוש
+drawn:hut	בקתה	ביקתה ביתן עגול יורט צריף
+drawn:office-building	בניין משרדים	בניין משרדים
+drawn:department-store	כלבו	חנות סופר קניון קניות
+drawn:convenience-store	חנות נוחות	24 שעות חנות מכולת פיצוציה
+drawn:factory	מפעל	בית חרושת ייצור עבודה תעשייה
+drawn:hospital	בית חולים	רופא רפואה
+drawn:bank	בנק	בניין
+drawn:hotel	בית מלון	מלון מלונאות מלונות
+drawn:post-office	בית דואר	בניין דואר סניף דואר
+drawn:stadium	איצטדיון	אצטדיון ספורט
+drawn:building-construction	עבודות בניין	בנייה בניין מנוף עבודות עגורן
+drawn:church	כנסייה	דת נוצרי נצרות
+drawn:mosque	מסגד	איסלם דת מוסלמי
+drawn:synagogue	בית כנסת	דת יהדות יהודי
+drawn:hindu-temple	מקדש הינדי	דת הודו הינדואיזם מקדש
+drawn:shinto-shrine	מקדש שינטו	דת יפן מקדש שינטו
+drawn:kaaba	כעבה	איסלם דת חאג׳ מוסלמי מכה
+drawn:wedding	חתונה	אהבה אולם אירוע רומנטיקה
+drawn:castle	טירה	ארמון טירה אירופית
+drawn:japanese-castle	טירה יפנית	אחוזה יפנית ארמון טירה יפן
+drawn:tokyo-tower	מגדל טוקיו	טוקיו מגדל
+drawn:fountain	מזרקה	מים
+drawn:tent	אוהל	מחנה קמפינג
+drawn:camping	מחנאות	אוהל טיול מחנה קמפינג
+drawn:ferris-wheel	גלגל ענק	לונה פארק פארק שעשועים
+drawn:roller-coaster	רכבת הרים	לונה פארק
+drawn:playground-slide	מגלשה	גן משחקים גן שעשועים מגלשות משחקי ילדים
+drawn:cityscape	נוף עירוני	בניינים גורדי שחקים מבנים מגדלים עיר
+drawn:cityscape-at-dusk	נוף עירוני בשעת בין-ערביים	בין-ערביים בניינים גורדי שחקים מגדלים עיר שקיעה
+drawn:night-with-stars	לילה עם כוכבים	בניינים גורדי שחקים לילה עיר
+drawn:bridge-at-night	גשר בלילה	גשר לילה עיר
+drawn:foggy	מזג אוויר ערפילי	מזג אוויר ערפל
+drawn:sunrise	זריחה	בוקר ים שמש
+drawn:sunrise-over-mountains	זריחה בהרים	בוקר הרים זריחה נוף
+drawn:sunset	שקיעה	בניינים גורדי שחקים מגדלים עיר ערב שמש
+drawn:beach-with-umbrella	חוף עם שמשיה	חוף חופשה ים קיץ שמשיה
+drawn:desert	מדבר	חם יבש צחיח קקטוס
+drawn:desert-island	אי בודד	דקל הישרדות חופש ים
+drawn:national-park	שמורת טבע	טבע טיול פארק
+drawn:mount-fuji	הר פוג׳י	הר געש יפן פוג׳י
+drawn:hot-springs	מעיינות חמים	אדים חם מעיינות קיטור
+drawn:motorway	כביש מהיר	אוטוסטרדה בינעירוני כביש מהיר
+drawn:railway-track	מסילת רכבת	מסילה רכבת
+drawn:station	תחנה	רכבת תחבורה תחנת רכבת
+drawn:map-of-japan	מפת יפן	יפן מפה
+drawn:soccer-ball	כדורגל	כדור ספורט
+drawn:basketball	כדור סל	כדור כדורסל ספורט
+drawn:american-football	פוטבול אמריקאי	אמריקאי כדור ספורט פוטבול
+drawn:baseball	כדור בסיס	בייסבול כדור ספורט
+drawn:softball	סופטבול	בייסבול כדור כפפה
+drawn:volleyball	כדורעף	כדור משחק ספורט
+drawn:rugby-football	כדור רוגבי	כדור ספורט רוגבי
+drawn:tennis	כדור טניס	טניס כדור מחבט ספורט
+drawn:badminton	בדמינטון	כדור נוצה מחבט רקטה
+drawn:ping-pong	פינג פונג	טניס שולחן כדור מחבט משחק
+drawn:lacrosse	לקרוס	כדור מקל משחק רשת
+drawn:cricket-game	קריקט	כדור מחבט משחק ספורט
+drawn:field-hockey	הוקי שדה	הוקי מחבט ספורט שדה
+drawn:ice-hockey	מקל ודיסקית של הוקי קרח	הוקי מחבט ספורט קרח
+drawn:curling-stone	אבן קרלינג	אבן משחק
+drawn:bowling	כדור באולינג	באולינג כדור כדורת משחק פינים
+drawn:pool-8-ball	כדור ביליארד	ביליארד כדור משחק סנוקר
+drawn:flying-disc	פריזבי	דיסק צלחת מעופפת
+drawn:boxing-glove	כפפת אגרוף	אגרוף איגרוף בוקס כפפה
+drawn:goal-net	שער כדורגל	גול מטרה שער רשת
+drawn:flag-in-hole	דגל גולף	גולף גומה דגל משחק
+drawn:bullseye	פגיעה בול	בול בול פגיעה חץ מטרה משחק קליעה
+drawn:fishing-pole	חכת דיג	דג דיג דייג חכה
+drawn:diving-mask	מסיכת צלילה	לצלול צלילה שנורקל
+drawn:ice-skate	נעל החלקה על קרח	החלקה נעל קרח
+drawn:roller-skate	גלגיליות	החלקה סקטים
+drawn:skateboard	סקייטבורד	גלגשת סקטבורד
+drawn:skis	מגלשי סקי	מגלשיים ספורט סקי שלג
+drawn:sled	מִזְחֶלֶת	מזחלת שלג
+drawn:kite	עפיפון	להעיף מתעופף מתרומם
+drawn:person-biking	רוכב אופניים	אדם אדם רוכב על אופניים אופניים ספורט רוכב על אופניים רכיבה רכיבה על אופניים רכיבת אופניים
+drawn:person-mountain-biking	רוכב אופני הרים	אדם אופני הרים אופניים ספורט ספורטאי רוכב אופניים רכיבה רכיבה על אופני הרים רכיבה על אופניים
+drawn:person-swimming	שחיין	אדם שוחה בריכה גבר שוחה טריאתלון ים סגנון חופשי שוחה שחייה
+drawn:person-surfing	גולש גלים	אדם גולש על גלשן גולש גלים גלישה גלישת גלים גלשן חוף ים ספורט
+drawn:person-rowing-boat	סירת משוטים	אגם אדם בסירה אדם חותר בסירת משוטים דייג חתירה ים משוטים נהר סירה שייט
+drawn:person-playing-water-polo	כדורמים	אדם משחק כדור-מים בריכה כדור מים כדור-מים ספורט ספורט במים ספורט מים פולו מים שחייה
+drawn:person-lifting-weights	מרים משקולות	אימון בודי בילדר כושר מרים משקולות משקולת משקל פיתוח גוף
+drawn:person-climbing	מישהו מטפס	אדם הר טיפוס טיפוס הרים טיפוס סלעים טיפוס על הר מטפס מטפסת
+drawn:person-golfing	שחקן גולף	גולף הנפה ירוק מחבט מסלול גולף משחק נושא כלים ספורט שחקן
+drawn:person-fencing	סייף	דקירה סיף ספורט
+drawn:person-wrestling	מתאבקים	גברים בזירת היאבקות היאבקות זירה טורניר היאבקות מתאבק ספורט קרב
+drawn:person-cartwheeling	גלגלון	גלגול הנאה התעמלות ילדה עושה גלגלון ספורט פעילות גופנית שמחה
+drawn:person-bouncing-ball	הקפצת כדור	ילד מכדרר כדורסל ילד מקפיץ כדור כדור כדורסל מקפיץ כדור ספורט
+drawn:person-playing-handball	כדוריד	אדם הדיפת כדור הטלת כדור זריקת כדור כדור כדור יד משחק כדור ספורט ספורטאי
+drawn:person-juggling	להטוטן	אדם עושה ג׳גלינג איזון ג׳גלינג זריקת כדורים באוויר להטוט מולטי-טסק מולטיטסקינג מיומנות ריבוי משימות
+drawn:horse-racing	מירוצי סוסים	מירוץ מרוץ סוסים מרוצי סוסים סוס פרש רוכב
+drawn:skier	גולש סקי	גולש ספורט סקי שלג
+drawn:snowboarder	גולש סנובורד	גולש סנובורד ספורט סקי שלג
+drawn:man-dancing	איש רוקד	אדם איש דיסקו סלסה פלמנקו רוקד ריקוד רקדן
+drawn:canoe	קאנו	חתירה לחתור סירה
+drawn:sailboat	סירת מפרש	יאכטה ים מפרש מפרשית סירה
+drawn:parachute	מצנח	גלישה גלשן אוויר צניחה רחיפה
+drawn:video-game	משחק וידאו	ג׳ויסטיק וידאו מחשב משחק קונסולה שלט משחק
+drawn:joystick	ג׳ויסטיק	מחשב משחק משחקי וידאו
+drawn:slot-machine	מכונת מזל	הימורים מהמר מזל משחק קזינו
+drawn:chess-pawn	פיון בשחמט	פיון רגלי שח שחמט
+drawn:joker	ג׳וקר	משחק קלף
+drawn:mahjong-red-dragon	דרקון אדום מה-ג׳ונג	אדום דרקון דרקון אדום במה-ג׳ונג מה-ג׳ונג משחק
+drawn:flower-playing-cards	קלפי פרחים	יפני משחק קלף
+drawn:yo-yo	יו-יו	יויו עולה ויורד צעצוע
+drawn:water-pistol	אקדח מים	אקדח ירי יריות ירייה כלי נשק נשק
+drawn:mirror-ball	כדור מראה	בילויים דיסקו כדור דיסקו מסיבות נצנצים ריקודים
+drawn:piata	פיניאטה	חגיגה מסיבה פינייטה
+drawn:party-popper	פצצת קונפטי	חגיגה מסיבה קונפטי
+drawn:confetti-ball	כדור קונפטי	חגיגה מסיבה קונפטי
+drawn:fireworks	זיקוקים	זיקוקין חגיגה יום העצמאות
+drawn:sparkler	זיקוק על מקל	זיקוקי דינור זיקוקים חגיגה
+drawn:firecracker	זיקוקין די נור	דינמיט זיקוקים חזיז
+drawn:christmas-tree	עץ אשוח מקושט	אשוח חג המולד כריסמס מקושט
+drawn:jack-o-lantern	מנורת דלעת	אור דלעת האלווין ליל כל הקדושים מנורה
+drawn:pine-decoration	קישוט אצטרובלים	אצטרובלים במבוק יפני קישוט
+drawn:tanabata-tree	קישוט חג יפני	חג חגיגה יפני קישוט
+drawn:carp-streamer	דגלים בצורת דגי קוי	דגל חג חגיגה יפני קוי
+drawn:japanese-dolls	בובות יפניות	בובות חג יפני פסטיבל
+drawn:wind-chime	פעמון רוח	חג חגיגה יפני פעמון רוח
+drawn:moon-viewing-ceremony	טקס ירח	חג חגיגה טקס יפני ירח
+drawn:red-envelope	מעטפה אדומה	כסף מזל טוב מתנה סין
+drawn:reminder-ribbon	סרט הזדהות	זיכרון
+drawn:automobile	מכונית	אוטו ניסע רכב תחבורה
+drawn:oncoming-automobile	מכונית מלפנים	אוטו מכונית מכונית מקדימה רכב תחבורה
+drawn:sport-utility-vehicle	ג׳יפ	4 על 4 4*4 SUV רכב תחבורה
+drawn:pickup-truck	טנדר	אוטו כלי רכב מכונית משאית קטנה צעצוע תחבורה
+drawn:taxi	מונית	טקסי כלי תחבורה תחבורה תחבורה ציבורית
+drawn:oncoming-taxi	מונית מלפנים	מונית תחבורה
+drawn:police-car	ניידת משטרה	חירום משטרה ניידת פשע
+drawn:oncoming-police-car	ניידת משטרה מלפנים	הצלה חירום משטרה ניידת פשע רכב חירום
+drawn:ambulance	אמבולנס	הצלה חירום מגן דוד אדום מד״א
+drawn:fire-engine	כבאית	הצלה חירום כיבוי אש מכבי אש שריפה
+drawn:oncoming-bus	אוטובוס מלפנים	אוטובוס כלי תחבורה תחבורה תחבורה ציבורית
+drawn:trolleybus	אוטובוס חשמלי	אוטובוס חשמלי טראם טרולי תחבורה
+drawn:minibus	מיניבוס	ואן כלי תחבורה מונית שירות תחבורה
+drawn:delivery-truck	משאית	ואן משלוח רכב מסחרי תחבורה
+drawn:articulated-lorry	משאית מפרקית	העברות טנדר מובילים משאית משאית קטנה סמי
+drawn:tractor	טרקטור	כלי רכב
+drawn:racing-car	מכונית מירוץ	מירוץ מכונית מרוץ פורמולה
+drawn:motorcycle	אופנוע	דו גלגלי דו-גלגלי כלי רכב תחרות
+drawn:motor-scooter	קטנוע	וספה
+drawn:auto-rickshaw	ריקשה ממונעת	אוטו ריקשה טוק טוק טוק-טוק
+drawn:bicycle	אופניים	אפניים דו גלגלי כלי רכב
+drawn:kick-scooter	קורקינט	
+drawn:manual-wheelchair	כסא גלגלים ידני	כיסא גלגלים כסא גלגלים נגישות
+drawn:motorized-wheelchair	כסא גלגלים ממונע	כיסא גלגלים כסא גלגלים נגישות
+drawn:locomotive	קטר	מנוע קיטור רכבת תחבורה
+drawn:railway-car	קרון רכבת	חשמלית טרוליבוס מכונית נסיעה רכבת
+drawn:high-speed-train	רכבת מהירה	מהירות גבוהה רכבת שינקנסן
+drawn:bullet-train	רכבת מהירה עם חרטום בצורת קליע	מהירה מהירות רכבת תחבורה
+drawn:train	רכבת	פסי רכבת תחבורה תחבורה ציבורית
+drawn:metro	רכבת תחתית	מטרו סאבוויי תחבורה
+drawn:light-rail	רכבת קלה	חדפס קלה רכבת תחבורה
+drawn:tram	חשמלית	רכבת תחבורה
+drawn:tram-car	קרון חשמלית	חשמלית קרון רכבת תחבורה
+drawn:monorail	רכבת עילית	עילית רכבת תחבורה
+drawn:mountain-railway	רכבת בהרים	הרים רכבת רכבת הררית תחבורה
+drawn:suspension-railway	רכבל	כבל כלי רכב כלי תחבורה תלוי
+drawn:mountain-cableway	קרון רכבל	סקי רכבל
+drawn:aerial-tramway	קרון רכבל קטן	רכבל
+drawn:airplane	מטוס	אווירון ג׳מבו טיסה
+drawn:small-airplane	מטוס קטן	טיסה מטוס קל
+drawn:airplane-departure	מטוס ממריא	המראה המראות המראנו חופשה מטוס ממריא
+drawn:airplane-arrival	מטוס נוחת	אווירון בנחיתה מטוס נוחת נוחתים נחיתה
+drawn:helicopter	מסוק	הליקופטר כלי תעופה
+drawn:speedboat	סירת מירוץ	הפלגה ים מירוץ סירה
+drawn:motor-boat	סירת מנוע	יאכטה מנוע סירה סירת פאר קרוז
+drawn:ferry	מעבורת	אוניה אונייה אניה נוסעים ספינה
+drawn:passenger-ship	ספינת נוסעים	נוסעים ספינה קרוז שיט שיט תענוגות
+drawn:ship	ספינה	אוניה אונייה כלי שיט קרוז שיט תענוגות
+drawn:anchor	עוגן	אוניה אונייה ספינה
+drawn:ring-buoy	גלגל הצלה	בטיחות גלגל הצילו הצלה מצוף
+drawn:wheel	גלגל	אוטו מכונית מעגל סיבוב עיגול צמיג רכב
+drawn:horizontal-traffic-light	רמזור אופקי	רמזור
+drawn:vertical-traffic-light	רמזור אנכי	רמזור תנועה
+drawn:police-car-light	פנס של ניידת משטרה	אורות משטרה חירום פנס משטרה צ׳קלקה קוז׳אק
+drawn:bus-stop	תחנת אוטובוס	אוטובוס תחבורה תחנה תמרור
+drawn:briefcase	תיק מסמכים	מזוודה מסמכים עסקים תיק
+drawn:file-folder	תיקיית מסמכים	מסמכים תיקייה
+drawn:open-file-folder	תיקיית מסמכים פתוחה	מסמכים פתוחה תיקיה תיקייה
+drawn:card-index-dividers	כרטסת עם חוצצים	חוצצים כרטיסיות כרטסת
+drawn:card-file-box	קופסת תיוק כרטיסיות	כרטיסיות קופסה תיוק
+drawn:file-cabinet	מגירות מסמכים	ארון מגירות מסמכים תיוק
+drawn:wastebasket	סל ניירות	אשפה סל פח
+drawn:card-index	כרטסת	כרטיסיות רולודקס
+drawn:tear-off-calendar	לוח שנה לתלישת דפים	יומן לוח שנה תאריך
+drawn:spiral-calendar	לוח שנה עם ספירלה	לוח שנה ספירלה
+drawn:newspaper	עיתון	חדשות תקשורת
+drawn:rolled-up-newspaper	עיתון מגולגל	חדשות מגולגל עיתון
+drawn:chart-increasing	גרף עולה	גידול גרף למעלה מגמה נתונים עולה תרשים
+drawn:chart-decreasing	גרף יורד	גרף יורד ירידה מגמה תרשים
+drawn:bar-chart	תרשים עמודות	גרף נתונים עמודות תרשים
+drawn:chart-increasing-with-yen	גרף עולה עם סימן ין	גרף יואן ין יפן כלכלה כסף סין עולה צמיחה
+drawn:e-mail	אימייל	דוא״ל דואר דואר אלקטרוני מכתב מעטפה
+drawn:incoming-envelope	מעטפה נכנסת	אימייל דוא״ל נכנס דואר מכתב מעטפה נכנס קבלה
+drawn:envelope-with-arrow	מעטפה עם חץ	אימייל דוא״ל דואר אלקטרוני חץ מכתב מעטפה נשלח
+drawn:outbox-tray	מגש דואר יוצא	דואר יוצא מגש מכתב נשלח תיבה
+drawn:inbox-tray	מגש דואר נכנס	דואר מגש מכתב נכנס קבלה תיבה
+drawn:ballot-box-with-ballot	קלפי עם פתק הצבעה	בחירות הצבעה פתק קלפי
+drawn:ribbon	סרט מתנה	חגיגה מסיבה מתנה סרט
+drawn:nazar-amulet	קמע	אבן טובה מזל נגד עין הרע
+drawn:hamsa	חמסה	הגנה כף יד מזל סמל עין הרע קמע

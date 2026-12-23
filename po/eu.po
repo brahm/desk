@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 04:15+0000\n"
+"POT-Creation-Date: 2026-12-23 04:54+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Basque\n"
@@ -37,7 +37,7 @@ msgstr "Hasi aurkezpen berria, edo ireki OpenDocument aurkezpena."
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:74 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Oinarrizkoa"
@@ -337,7 +337,7 @@ msgstr "Erakutsi arauekin bat datozen errenkadak soilik."
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:118
+#: crates/desk-ui/src/shape_popover.rs:120
 msgid "Categories"
 msgstr "Kategoriak"
 
@@ -361,7 +361,7 @@ msgstr "Diagramak"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:701
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumentua"
@@ -469,7 +469,7 @@ msgstr "Eraman _eskuinera"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:734 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
 #: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
@@ -1021,7 +1021,7 @@ msgstr "Dokumentu osoa"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
-#: crates/desk-ui/src/shape_popover.rs:716
+#: crates/desk-ui/src/shape_popover.rs:730
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "T_xertatu"
@@ -1047,7 +1047,7 @@ msgid "Gray Ball"
 msgstr "Bola grisa"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:436
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Check Mark"
 msgstr "Markatze-ikurra"
 
@@ -1528,7 +1528,7 @@ msgstr "Ertz alakatuak"
 msgid "Bar Shape"
 msgstr "Barren forma"
 
-#: crates/desk-ui/src/chart_pane.rs:378
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/shape_library.rs:476
 msgid "Cylinder"
 msgstr "Zilindroa"
 
@@ -2732,7 +2732,7 @@ msgstr "_Txikiagoa"
 msgid "_Table"
 msgstr "Ta_ula"
 
-#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:297
 msgid "Te_xt Box"
 msgstr "Testu-k_oadroa"
 
@@ -2748,7 +2748,7 @@ msgstr "G_rabatu audioa…"
 msgid "Image _Gallery"
 msgstr "Iru_di-galeria"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:148
 msgid "Dra_wing"
 msgstr "Marra_zkia"
 
@@ -2862,7 +2862,7 @@ msgstr "Gehitu _testu-koadro estekatua"
 msgid "Draw with Pen"
 msgstr "Marraztu lumarekin"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:147
 msgid "Pe_n"
 msgstr "_Luma"
 
@@ -2870,7 +2870,7 @@ msgstr "_Luma"
 msgid "S_traight Connection Line"
 msgstr "_Konexio-marra zuzena"
 
-#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:310
 msgid "C_urved Connection Line"
 msgstr "Kone_xio-marra kurbatua"
 
@@ -3857,7 +3857,7 @@ msgstr "Oharra"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:582
+#: crates/desk-ui/src/shape_library.rs:736
 msgid "Bookmark"
 msgstr "Laster-marka"
 
@@ -4197,8 +4197,8 @@ msgid "Open at _Once"
 msgstr "Ireki _berehala"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
-#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1396
+#: crates/desk-ui/src/shape_library.rs:1711
 #: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:378
@@ -4755,6 +4755,7 @@ msgid "Economics"
 msgstr "Ekonomia"
 
 #: crates/desk-ui/src/export_dialog.rs:72
+#: crates/desk-ui/src/shape_library.rs:81
 msgid "Education"
 msgstr "Hezkuntza"
 
@@ -4800,7 +4801,7 @@ msgid "Music"
 msgstr "Musika"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:51
+#: crates/desk-ui/src/shape_library.rs:78
 msgid "Nature"
 msgstr "Natura"
 
@@ -4825,6 +4826,7 @@ msgid "Religion"
 msgstr "Erlijioa"
 
 #: crates/desk-ui/src/export_dialog.rs:89
+#: crates/desk-ui/src/shape_library.rs:83
 msgid "Science"
 msgstr "Zientzia"
 
@@ -5983,7 +5985,7 @@ msgid "3D Object"
 msgstr "3D objektua"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:76 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "Objektuak"
@@ -7449,7 +7451,7 @@ msgstr ""
 "txantiloia berriro aplikatzean"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/shape_library.rs:712
 msgid "Tag"
 msgstr "Etiketa"
 
@@ -8120,7 +8122,7 @@ msgstr "Itzalik ez"
 msgid "Frames"
 msgstr "Markoak"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:455
 msgid "Frame"
 msgstr "Markoa"
 
@@ -8168,7 +8170,7 @@ msgstr "Biribildua"
 msgid "Open Arrow"
 msgstr "Gezi irekia"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:558
 msgid "Notched Arrow"
 msgstr "Gezi koskaduna"
 
@@ -8475,477 +8477,621 @@ msgstr "Koska"
 msgid "Margins"
 msgstr "Marjinak"
 
-#: crates/desk-ui/src/shape_library.rs:49
+#: crates/desk-ui/src/shape_library.rs:75
 msgid "Geometry"
 msgstr "Geometria"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:77
+msgid "Animals"
+msgstr "Animaliak"
+
+#: crates/desk-ui/src/shape_library.rs:79
+msgid "Food"
+msgstr "Janaria"
+
+#: crates/desk-ui/src/shape_library.rs:80
 msgid "Symbols"
 msgstr "Ikurrak"
 
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:82
+msgid "Arts"
+msgstr "Arteak"
+
+#: crates/desk-ui/src/shape_library.rs:84
+msgid "People"
+msgstr "Jendea"
+
+#: crates/desk-ui/src/shape_library.rs:85
+msgid "Places"
+msgstr "Lekuak"
+
+#: crates/desk-ui/src/shape_library.rs:86
+msgid "Activities"
+msgstr "Jarduerak"
+
+#: crates/desk-ui/src/shape_library.rs:87
+msgid "Transportation"
+msgstr "Garraioa"
+
+#: crates/desk-ui/src/shape_library.rs:88
+msgid "Work"
+msgstr "Lana"
+
+#: crates/desk-ui/src/shape_library.rs:89
+msgid "Ornaments"
+msgstr "Apaingarriak"
+
+#: crates/desk-ui/src/shape_library.rs:90
 msgid "My Shapes"
 msgstr "Nire formak"
 
-#: crates/desk-ui/src/shape_library.rs:203
+#: crates/desk-ui/src/shape_library.rs:298
 msgid "words write"
 msgstr "hitzak idatzi"
 
-#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:301
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "Le_rroa"
 
-#: crates/desk-ui/src/shape_library.rs:206
-#: crates/desk-ui/src/shape_library.rs:210
+#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:305
 msgid "stroke rule"
 msgstr "trazua erregela zuzena"
 
-#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/shape_library.rs:304
 #: crates/desk-ui/src/window/header.rs:792
 msgid "Line with _Arrowhead"
 msgstr "Marra _gezi-puntarekin"
 
-#: crates/desk-ui/src/shape_library.rs:216
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "join connector link"
 msgstr "elkartu konektorea lotura"
 
-#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/shape_library.rs:316
 #: crates/desk-ui/src/window/objects.rs:572
 msgid "_Rectangle"
 msgstr "La_ukizuzena"
 
-#: crates/desk-ui/src/shape_library.rs:222
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "square box"
 msgstr "karratua kutxa"
 
-#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/shape_library.rs:322
 #: crates/desk-ui/src/window/objects.rs:573
 msgid "Rounded Re_ctangle"
 msgstr "Laukizuzen biribil_dua"
 
-#: crates/desk-ui/src/shape_library.rs:228
+#: crates/desk-ui/src/shape_library.rs:323
 msgid "square box button"
 msgstr "karratua kutxa botoia"
 
-#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/shape_library.rs:328
 #: crates/desk-ui/src/window/objects.rs:574
 msgid "_Oval"
 msgstr "_Obaloa"
 
-#: crates/desk-ui/src/shape_library.rs:234
+#: crates/desk-ui/src/shape_library.rs:329
 msgid "circle ellipse round"
 msgstr "zirkulua elipsea biribila"
 
-#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/shape_library.rs:334
 #: crates/desk-ui/src/window/objects.rs:575
 msgid "Tr_iangle"
 msgstr "_Triangelua"
 
-#: crates/desk-ui/src/shape_library.rs:240
+#: crates/desk-ui/src/shape_library.rs:335
 msgid "pyramid"
 msgstr "piramidea"
 
-#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/shape_library.rs:340
 #: crates/desk-ui/src/window/objects.rs:576
 msgid "Ri_ght Triangle"
 msgstr "Tr_iangelu zuzena"
 
-#: crates/desk-ui/src/shape_library.rs:246
+#: crates/desk-ui/src/shape_library.rs:341
 msgid "triangle"
 msgstr "triangelua"
 
-#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/shape_library.rs:344
 #: crates/desk-ui/src/window/objects.rs:578
 msgid "_Arrow"
 msgstr "G_ezia"
 
-#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/shape_library.rs:344
 msgid "right"
 msgstr "eskuina"
 
-#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/shape_library.rs:347
 #: crates/desk-ui/src/window/objects.rs:579
 msgid "Dou_ble Arrow"
 msgstr "_Gezi bikoitza"
 
-#: crates/desk-ui/src/shape_library.rs:253
+#: crates/desk-ui/src/shape_library.rs:348
 msgid "left right"
 msgstr "ezkerra eskuina"
 
-#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/shape_library.rs:353
 #: crates/desk-ui/src/window/objects.rs:577
 msgid "_Diamond"
 msgstr "Erro_nboa"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:354
 msgid "rhombus lozenge"
 msgstr "erronboa diamantea"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:360
 #: crates/desk-ui/src/window/objects.rs:582
 msgid "_Quote Bubble"
 msgstr "Aipu-_burbuila"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:361
 msgid "speech talk comic balloon"
 msgstr "hitz egin solasa komikia globoa"
 
-#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/shape_library.rs:366
 #: crates/desk-ui/src/window/objects.rs:583
 msgid "Call_out"
 msgstr "Bunbuil_oa"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "speech talk balloon"
 msgstr "hitz egin solasa globoa"
 
-#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/shape_library.rs:370
 #: crates/desk-ui/src/window/objects.rs:581
 msgid "_Polygon"
 msgstr "_Poligonoa"
 
-#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/shape_library.rs:370
 msgid "pentagon"
 msgstr "pentagonoa"
 
-#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/shape_library.rs:371
 #: crates/desk-ui/src/window/objects.rs:580
 msgid "_Star"
 msgstr "Iz_arra"
 
-#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/shape_library.rs:371
 msgid "favorite"
 msgstr "gogokoa"
 
-#: crates/desk-ui/src/shape_library.rs:277
+#: crates/desk-ui/src/shape_library.rs:373
 msgid "Hexagon"
 msgstr "Hexagonoa"
 
-#: crates/desk-ui/src/shape_library.rs:277
+#: crates/desk-ui/src/shape_library.rs:373
 msgid "polygon six"
 msgstr "poligonoa sei"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:376
 msgid "Octagon"
 msgstr "Oktogonoa"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:376
 msgid "polygon eight stop"
 msgstr "poligonoa zortzi stop"
 
-#: crates/desk-ui/src/shape_library.rs:285
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Four-Pointed Star"
 msgstr "Lau puntako izarra"
 
-#: crates/desk-ui/src/shape_library.rs:286
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "sparkle twinkle"
 msgstr "distira dirdira"
 
-#: crates/desk-ui/src/shape_library.rs:292
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Six-Pointed Star"
 msgstr "Sei puntako izarra"
 
-#: crates/desk-ui/src/shape_library.rs:292
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "hexagram"
 msgstr "hexagrama"
 
-#: crates/desk-ui/src/shape_library.rs:300
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "Burst"
 msgstr "Leherketa"
 
-#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:397
 msgid "starburst seal badge explosion"
 msgstr "izar-leherketa zigilua txapa eztanda"
 
-#: crates/desk-ui/src/shape_library.rs:310
+#: crates/desk-ui/src/shape_library.rs:406
 msgid "Trapezoid"
 msgstr "Trapezioa"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:407
 msgid "quadrilateral"
 msgstr "laukia"
 
-#: crates/desk-ui/src/shape_library.rs:317
+#: crates/desk-ui/src/shape_library.rs:413
 msgid "Parallelogram"
 msgstr "Paralelogramoa"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:414
 msgid "quadrilateral slanted"
 msgstr "laukia okertua"
 
-#: crates/desk-ui/src/shape_library.rs:324
+#: crates/desk-ui/src/shape_library.rs:420
 msgid "Cross"
 msgstr "Gurutzea"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:421
 msgid "plus add"
 msgstr "gehi gehitu"
 
-#: crates/desk-ui/src/shape_library.rs:332
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Semicircle"
 msgstr "Zirkuluerdia"
 
-#: crates/desk-ui/src/shape_library.rs:333
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "half circle arch dome"
 msgstr "zirkulu erdia arkua kupula"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:435
 msgid "Quarter Circle"
 msgstr "Zirkulu-laurdena"
 
-#: crates/desk-ui/src/shape_library.rs:340
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "pie wedge sector"
 msgstr "tarta ziria sektorea"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:442
 msgid "Ring"
 msgstr "Eraztuna"
 
-#: crates/desk-ui/src/shape_library.rs:347
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "donut circle hole"
 msgstr "donuta zirkulua zuloa"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:456
 msgid "border square hole"
 msgstr "ertza karratua zuloa"
 
-#: crates/desk-ui/src/shape_library.rs:366
+#: crates/desk-ui/src/shape_library.rs:462
 msgid "Chevron"
 msgstr "Galoia"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:463
 msgid "arrow next step"
 msgstr "gezia hurrengoa urratsa"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:470
+msgid "Brace"
+msgstr "Giltza"
+
+#: crates/desk-ui/src/shape_library.rs:477
+msgid "Cube"
+msgstr "Kuboa"
+
+#: crates/desk-ui/src/shape_library.rs:478
+msgid "Cuboid"
+msgstr "Ortoedroa"
+
+#: crates/desk-ui/src/shape_library.rs:479
+msgid "Prism"
+msgstr "Prisma"
+
+#: crates/desk-ui/src/shape_library.rs:480
+msgid "Pyramid"
+msgstr "Piramidea"
+
+#: crates/desk-ui/src/shape_library.rs:481
+msgid "Cone"
+msgstr "Konoa"
+
+#: crates/desk-ui/src/shape_library.rs:485
+msgid "Truncated Cone"
+msgstr "Kono moztua"
+
+#: crates/desk-ui/src/shape_library.rs:492
+msgid "Tetrahedron"
+msgstr "Tetraedroa"
+
+#: crates/desk-ui/src/shape_library.rs:499
+msgid "Octahedron"
+msgstr "Oktaedroa"
+
+#: crates/desk-ui/src/shape_library.rs:506
+msgid "Decahedron"
+msgstr "Dekaedroa"
+
+#: crates/desk-ui/src/shape_library.rs:513
+msgid "Dodecahedron"
+msgstr "Dodekaedroa"
+
+#: crates/desk-ui/src/shape_library.rs:520
+msgid "Icosahedron"
+msgstr "Ikosaedroa"
+
+#: crates/desk-ui/src/shape_library.rs:528
 msgid "Up Arrow"
 msgstr "Gezia gora"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:529
 msgid "north top"
 msgstr "iparra goia"
 
-#: crates/desk-ui/src/shape_library.rs:381
+#: crates/desk-ui/src/shape_library.rs:535
 msgid "Down Arrow"
 msgstr "Gezia behera"
 
-#: crates/desk-ui/src/shape_library.rs:382
+#: crates/desk-ui/src/shape_library.rs:536
 msgid "south bottom"
 msgstr "hegoa behea"
 
-#: crates/desk-ui/src/shape_library.rs:388
+#: crates/desk-ui/src/shape_library.rs:542
 msgid "Left Arrow"
 msgstr "Gezia ezkerrera"
 
-#: crates/desk-ui/src/shape_library.rs:389
+#: crates/desk-ui/src/shape_library.rs:543
 msgid "west back previous"
 msgstr "mendebaldea atzera aurrekoa"
 
-#: crates/desk-ui/src/shape_library.rs:395
+#: crates/desk-ui/src/shape_library.rs:549
 msgid "Four-Way Arrow"
 msgstr "Lau norabideko gezia"
 
-#: crates/desk-ui/src/shape_library.rs:396
+#: crates/desk-ui/src/shape_library.rs:550
 msgid "move cross directions"
 msgstr "mugitu gurutzea norabideak"
 
-#: crates/desk-ui/src/shape_library.rs:405
+#: crates/desk-ui/src/shape_library.rs:559
 msgid "right forward"
 msgstr "eskuina aurrera"
 
-#: crates/desk-ui/src/shape_library.rs:411
+#: crates/desk-ui/src/shape_library.rs:565
 msgid "Pointed Box"
 msgstr "Kutxa puntaduna"
 
-#: crates/desk-ui/src/shape_library.rs:412
+#: crates/desk-ui/src/shape_library.rs:566
 msgid "pentagon arrow label step"
 msgstr "pentagonoa gezia etiketa urratsa"
 
-#: crates/desk-ui/src/shape_library.rs:418
+#: crates/desk-ui/src/shape_library.rs:572
 msgid "U-Turn Arrow"
 msgstr "U-bira gezia"
 
-#: crates/desk-ui/src/shape_library.rs:419
+#: crates/desk-ui/src/shape_library.rs:573
 msgid "back return curved"
 msgstr "atzera itzuli kurba"
 
-#: crates/desk-ui/src/shape_library.rs:428
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Heart"
 msgstr "Bihotza"
 
-#: crates/desk-ui/src/shape_library.rs:429
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "love like valentine"
 msgstr "maitasuna atsegin valentin"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "tick yes done right correct"
 msgstr "marka bai eginda ondo zuzena"
 
-#: crates/desk-ui/src/shape_library.rs:443
+#: crates/desk-ui/src/shape_library.rs:597
 msgid "X Mark"
 msgstr "X marka"
 
-#: crates/desk-ui/src/shape_library.rs:444
+#: crates/desk-ui/src/shape_library.rs:598
 msgid "cross no wrong close cancel"
 msgstr "gurutzea ez gaizki itxi utzi"
 
-#: crates/desk-ui/src/shape_library.rs:451
+#: crates/desk-ui/src/shape_library.rs:605
 msgid "Lightning Bolt"
 msgstr "Tximista"
 
-#: crates/desk-ui/src/shape_library.rs:452
+#: crates/desk-ui/src/shape_library.rs:606
 msgid "flash thunder power energy"
 msgstr "distira trumoia indarra energia"
 
-#: crates/desk-ui/src/shape_library.rs:458
+#: crates/desk-ui/src/shape_library.rs:612
 msgid "Warning"
 msgstr "Abisua"
 
-#: crates/desk-ui/src/shape_library.rs:459
+#: crates/desk-ui/src/shape_library.rs:613
 msgid "caution alert exclamation triangle"
 msgstr "kontuz alerta harridura triangelua"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:620
 msgid "Music Notes"
 msgstr "Musika-notak"
 
-#: crates/desk-ui/src/shape_library.rs:467
+#: crates/desk-ui/src/shape_library.rs:621
 msgid "song sound melody"
 msgstr "abestia soinua melodia"
 
-#: crates/desk-ui/src/shape_library.rs:476
+#: crates/desk-ui/src/shape_library.rs:630
 msgid "Speech Bubble"
 msgstr "Hizketa-burbuila"
 
-#: crates/desk-ui/src/shape_library.rs:477
+#: crates/desk-ui/src/shape_library.rs:631
 msgid "talk chat comment balloon"
 msgstr "hitz egin txata iruzkina globoa"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:636
 msgid "Sun"
 msgstr "Eguzkia"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:636
 msgid "sunny weather day light"
 msgstr "eguzkitsua eguraldia eguna argia"
 
-#: crates/desk-ui/src/shape_library.rs:486
+#: crates/desk-ui/src/shape_library.rs:640
 msgid "Moon"
 msgstr "Ilargia"
 
-#: crates/desk-ui/src/shape_library.rs:487
+#: crates/desk-ui/src/shape_library.rs:641
 msgid "crescent night"
 msgstr "ilargierdia gaua"
 
-#: crates/desk-ui/src/shape_library.rs:494
+#: crates/desk-ui/src/shape_library.rs:648
 msgid "Cloud"
 msgstr "Hodeia"
 
-#: crates/desk-ui/src/shape_library.rs:495
+#: crates/desk-ui/src/shape_library.rs:649
 msgid "weather sky"
 msgstr "eguraldia zerua"
 
-#: crates/desk-ui/src/shape_library.rs:502
+#: crates/desk-ui/src/shape_library.rs:656
 msgid "Drop"
 msgstr "Tanta"
 
-#: crates/desk-ui/src/shape_library.rs:503
+#: crates/desk-ui/src/shape_library.rs:657
 msgid "water rain teardrop liquid"
 msgstr "ura euria malko likidoa"
 
-#: crates/desk-ui/src/shape_library.rs:510
+#: crates/desk-ui/src/shape_library.rs:664
 msgid "Leaf"
 msgstr "Hostoa"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:665
 msgid "plant green"
 msgstr "landarea berdea"
 
-#: crates/desk-ui/src/shape_library.rs:517
+#: crates/desk-ui/src/shape_library.rs:671
 msgid "Tree"
 msgstr "Zuhaitza"
 
-#: crates/desk-ui/src/shape_library.rs:518
+#: crates/desk-ui/src/shape_library.rs:672
 msgid "pine fir forest christmas"
 msgstr "pinua izeia basoa gabonak"
 
-#: crates/desk-ui/src/shape_library.rs:525
+#: crates/desk-ui/src/shape_library.rs:679
 msgid "Flower"
 msgstr "Lorea"
 
-#: crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/shape_library.rs:680
 msgid "blossom petals plant"
 msgstr "loraldia petaloak landarea"
 
-#: crates/desk-ui/src/shape_library.rs:532
+#: crates/desk-ui/src/shape_library.rs:686
 msgid "Mountains"
 msgstr "Mendiak"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:687
 msgid "hills peak landscape"
 msgstr "muinoak gailurra paisaia"
 
-#: crates/desk-ui/src/shape_library.rs:540
+#: crates/desk-ui/src/shape_library.rs:694
 msgid "House"
 msgstr "Etxea"
 
-#: crates/desk-ui/src/shape_library.rs:541
+#: crates/desk-ui/src/shape_library.rs:695
 msgid "home building"
 msgstr "etxea eraikina"
 
-#: crates/desk-ui/src/shape_library.rs:548
+#: crates/desk-ui/src/shape_library.rs:702
 msgid "page paper file sheet"
 msgstr "orrialdea papera fitxategia orria"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:708
 msgid "Folder"
 msgstr "Karpeta"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:709
 msgid "directory files"
 msgstr "direktorioa fitxategiak"
 
-#: crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/shape_library.rs:712
 msgid "label price"
 msgstr "etiketa prezioa"
 
-#: crates/desk-ui/src/shape_library.rs:567
+#: crates/desk-ui/src/shape_library.rs:721
 msgid "Light Bulb"
 msgstr "Bonbilla"
 
-#: crates/desk-ui/src/shape_library.rs:568
+#: crates/desk-ui/src/shape_library.rs:722
 msgid "idea lamp"
 msgstr "ideia lanpara"
 
-#: crates/desk-ui/src/shape_library.rs:575
+#: crates/desk-ui/src/shape_library.rs:729
 msgid "Shield"
 msgstr "Ezkutua"
 
-#: crates/desk-ui/src/shape_library.rs:576
+#: crates/desk-ui/src/shape_library.rs:730
 msgid "security protection badge"
 msgstr "segurtasuna babesa txapa"
 
-#: crates/desk-ui/src/shape_library.rs:583
+#: crates/desk-ui/src/shape_library.rs:737
 msgid "ribbon save"
 msgstr "zinta gorde"
 
-#: crates/desk-ui/src/shape_library.rs:586
+#: crates/desk-ui/src/shape_library.rs:740
 msgid "Gear"
 msgstr "Engranajea"
 
-#: crates/desk-ui/src/shape_library.rs:586
+#: crates/desk-ui/src/shape_library.rs:740
 msgid "settings cog wheel"
 msgstr "ezarpenak hortza gurpila"
 
-#: crates/desk-ui/src/shape_library.rs:590
+#: crates/desk-ui/src/shape_library.rs:744
 msgid "Padlock"
 msgstr "Giltzarrapoa"
 
-#: crates/desk-ui/src/shape_library.rs:591
+#: crates/desk-ui/src/shape_library.rs:745
 msgid "lock security closed"
 msgstr "blokeoa segurtasuna itxita"
+
+#: crates/desk-ui/src/shape_library.rs:754
+msgid "Quatrefoil"
+msgstr "Lau hostokoa"
+
+#: crates/desk-ui/src/shape_library.rs:758
+msgid "Trefoil"
+msgstr "Hiru hostokoa"
+
+#: crates/desk-ui/src/shape_library.rs:762
+msgid "Scalloped Circle"
+msgstr "Zirkulu uhindua"
+
+#: crates/desk-ui/src/shape_library.rs:769
+msgid "Beaded Ring"
+msgstr "Aleen eraztuna"
+
+#: crates/desk-ui/src/shape_library.rs:773
+msgid "Petals"
+msgstr "Petaloak"
+
+#: crates/desk-ui/src/shape_library.rs:777
+msgid "Laurel Branch"
+msgstr "Ereinotz-adarra"
+
+#: crates/desk-ui/src/shape_library.rs:784
+msgid "Laurel Wreath"
+msgstr "Ereinotz-koroa"
+
+#: crates/desk-ui/src/shape_library.rs:788
+msgid "Banner"
+msgstr "Zinta"
+
+#: crates/desk-ui/src/shape_library.rs:789
+msgid "Plaque"
+msgstr "Plaka"
+
+#: crates/desk-ui/src/shape_library.rs:793
+msgid "Divider with Diamonds"
+msgstr "Erronboen bereizlea"
+
+#: crates/desk-ui/src/shape_library.rs:800
+msgid "Divider with Dots"
+msgstr "Puntuen bereizlea"
+
+#: crates/desk-ui/src/shape_library.rs:807
+msgid "Corner Ornament"
+msgstr "Izkinako apaingarria"
+
+#: crates/desk-ui/src/shape_library.rs:814
+msgid "Interlaced Rings"
+msgstr "Eraztun gurutzatuak"
+
+#: crates/desk-ui/src/shape_library.rs:821
+msgid "Compass Rose"
+msgstr "Haize-arrosa"
+
+#: crates/desk-ui/src/shape_library.rs:825
+msgid "Sunburst"
+msgstr "Eguzki-izpiak"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8983,37 +9129,37 @@ msgstr "Isatsaren kokapena"
 msgid "Tail Length"
 msgstr "Isatsaren luzera"
 
-#: crates/desk-ui/src/shape_popover.rs:100
 #: crates/desk-ui/src/shape_popover.rs:102
+#: crates/desk-ui/src/shape_popover.rs:104
 msgid "Search Shapes"
 msgstr "Bilatu formak"
 
-#: crates/desk-ui/src/shape_popover.rs:129
+#: crates/desk-ui/src/shape_popover.rs:131
 msgid "Shapes"
 msgstr "Formak"
 
-#: crates/desk-ui/src/shape_popover.rs:137
+#: crates/desk-ui/src/shape_popover.rs:139
 msgid "No Shapes Found"
 msgstr "Ez da formarik aurkitu"
 
-#: crates/desk-ui/src/shape_popover.rs:144
+#: crates/desk-ui/src/shape_popover.rs:146
 msgid "Connection L_ine"
 msgstr "Kone_xio-lerroa"
 
-#: crates/desk-ui/src/shape_popover.rs:566
+#: crates/desk-ui/src/shape_popover.rs:580
 msgid "Suggestions"
 msgstr "Iradokizunak"
 
-#: crates/desk-ui/src/shape_popover.rs:573
+#: crates/desk-ui/src/shape_popover.rs:587
 msgid "Reset"
 msgstr "Berrezarri"
 
-#: crates/desk-ui/src/shape_popover.rs:574
-#: crates/desk-ui/src/shape_popover.rs:578
+#: crates/desk-ui/src/shape_popover.rs:588
+#: crates/desk-ui/src/shape_popover.rs:592
 msgid "Reset Suggestions"
 msgstr "Berrezarri iradokizunak"
 
-#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:733 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "Alda_tu izena…"
 

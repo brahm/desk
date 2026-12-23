@@ -1,0 +1,1085 @@
+drawn:chair	Krzesło	siadać siedzenie
+drawn:couch-and-lamp	Kanapa i lampa	hotel kanapa lampa wypoczynek
+drawn:bed	Łóżko	hotel nocleg sen spać
+drawn:bathtub	Wanna	kąpiel
+drawn:shower	Prysznic	łazienka woda
+drawn:toilet	Muszla klozetowa	dolnopłuk sedes toaleta ubikacja
+drawn:door	Drzwi	
+drawn:window	Okno	framuga powietrze przezroczyste świeże szyba widok witryna
+drawn:mirror	Lustro	akcesoria do domu makijaż odbicie przeglądać się rama lustra stroić się wiszące lustro wystrój wnętrza zwierciadło
+drawn:elevator	Winda	dostępność dźwig osobowy podnośnik wyciąg pionowy
+drawn:ladder	Drabina	do góry hierarchia ranking stopnie szczebel wspinać się
+drawn:basket	Kosz	grzybobranie grzyby koszyk ogród piknik pranie rolnictwo wiklina
+drawn:bucket	Wiadro	ceber czerpak kubeł nabierać wodę naczynie na ciecz pojemnik skopek sprzątanie wiaderko
+drawn:broom	Miotła	czarownica sprzątać sprzątanie wiedźma zamiatać zamiatanie
+drawn:sponge	Gąbka	myć myć się mycie porowata porowaty sprzątać sprzątanie wchłanianie wsiąka wsiąkać
+drawn:soap	Mydło	kąpać się kąpiel kostka kostka mydła myć myć się mycie mydelniczka piana pienić
+drawn:bubbles	Bąbelki	mycie mydło piana plusk pod wodą
+drawn:toothbrush	Szczoteczka do zębów	czyszczenie do zębów higiena jama ustna łazienka myć zęby mycie zębów szczoteczka szczotka zębów zęby
+drawn:lotion-bottle	Butelka z płynem	balsam butelka krem do opalania mleczko szampon
+drawn:razor	Brzytwa	golarka golarka ręczna golenie ostre narzędzie żyletka
+drawn:roll-of-paper	Rolka papieru	papier toaletowy ręczniki papierowe toaleta ubikacja
+drawn:plunger	Przepychacz	hydrauliczne hydraulik narzędzie odetkać przepychać przepychacz do toalety przyssawka toaleta udrażnianie rur udrożnić
+drawn:mouse-trap	Pułapka na myszy	łapka na gryzonie na myszy na szczury na szkodniki potrzask przynęta pułapka ser sidła zasadzka
+drawn:safety-pin	Agrafka	pielucha punk punk rock
+drawn:umbrella	Parasol	deszcz opady pada pogoda
+drawn:closed-umbrella	Złożony parasol	deszcz parasolka pogoda złożona
+drawn:umbrella-with-rain-drops	Parasol z kroplami deszczu	deszcz opady pada parasol parasolka pogoda
+drawn:umbrella-on-ground	Parasol plażowy wbity w ziemię	deszcz parasol plaża pogoda słońce wakacje
+drawn:glasses	Okulary	oczy szkła
+drawn:sunglasses	Okulary słoneczne	ciemne okulary oczy okulary przeciwsłoneczne słoneczne
+drawn:goggles	Okulary ochronne	gogle narciarstwo narty nurkowanie ochronne okulary pływanie snorkeling snorkling snowboard spawanie zjazd
+drawn:t-shirt	Koszulka	krótkie rękawy męska t-shirt z krótkimi rękawami
+drawn:womans-clothes	Ubranie damskie	bluzka damska ubiór ubranie
+drawn:running-shirt	Koszulka do biegania	bieganie do biegania koszulka sport szarfa t-shirt
+drawn:jeans	Dżinsy	jeansy spodnie ubiór ubranie
+drawn:shorts	Szorty	bermudy bielizna spodenki strój do kąpieli
+drawn:dress	Sukienka	lato suknia ubiór ubranie
+drawn:coat	Płaszcz	kurtka zima zimno
+drawn:lab-coat	Biały fartuch	biały biały płaszcz doktor dr eksperyment kitel laboratorium lekarz naukowiec płaszcz laboratoryjny ubrania ubranie
+drawn:safety-vest	Kamizelka ratunkowa	bezpieczeństwo kamizelka ratowanie sytuacja awaryjna
+drawn:scarf	Szalik	szyja ubranie zima zimno
+drawn:gloves	Rękawiczki	ręka rękawiczka
+drawn:socks	Skarpetki	skarpety stopy ubranie
+drawn:necktie	Krawat	koszula męski ozdoba praca
+drawn:kimono	Kimono	ubiór ubranie
+drawn:sari	Sari	odzież sukienka suknia ubranie
+drawn:martial-arts-uniform	Strój do sztuk walki	judo karate martial arts sport sztuki walki taekwondo zawody
+drawn:one-piece-swimsuit	Strój kąpielowy jednoczęściowy	jednoczęściowy strój kąpielowy kostium do kąpieli kostium kąpielowy strój kąpielowy
+drawn:bikini	Bikini	do pływania strój kąpielowy ubiór ubranie
+drawn:briefs	Kąpielówki	bielizna majtki do kąpieli slipy strój do kąpieli
+drawn:mans-shoe	But męski	but męski
+drawn:running-shoe	But do biegania	bieganie but sport trampek
+drawn:hiking-boot	But turystyczny	biwak brązowe brązowy but buty dzicz kemping obuwie spacer szlak trapery turystyczny wędrówka wyprawa
+drawn:flat-shoe	Baleriny	baletki but wsuwany buty obuwie pantofelek płaskie obuwie wygodne
+drawn:high-heeled-shoe	But na wysokim obcasie	but buty na obcasie na szpilkach na wysokim obcasie obcas obcasy obuwie odzież szpilka wysoki wysokie
+drawn:womans-sandal	Sandał damski	but buty damski obuwie odzież sandał
+drawn:womans-boot	Kozak damski	but buty damski kozaczek kozak obuwie odzież ubranie
+drawn:ballet-shoes	Baletki	balet taniec
+drawn:thong-sandal	Japonka	buty japonki klapek klapki na basen na lato na plażę obuwie plaża sandał sandały z jednym paskiem
+drawn:crown	Korona	król królowa
+drawn:womans-hat	Kapelusz damski	damski kapelusz nakrycie głowy ze wstążką
+drawn:top-hat	Cylinder	kapelusz męskie nakrycie głowy
+drawn:graduation-cap	Biret	absolwenta czapka edukacja nakrycie głowy studia ubiór uczony uniwersytet uroczystość
+drawn:billed-cap	Bejsbolówka	czapeczka czapka czapka z daszkiem
+drawn:military-helmet	Hełm wojskowy	armia hełm kask militaria ochrona głowy wojownik wojsko wojskowy żołnierz
+drawn:rescue-workers-helmet	Kask z krzyżykiem	hełm kask krzyż krzyżyk medyk pomoc praca ratownik z krzyżykiem
+drawn:purse	Portmonetka	monety na monety pieniądze różowa torebka
+drawn:handbag	Torebka	bagaż damska torba
+drawn:clutch-bag	Saszetka	damska portmonetka torba torebka
+drawn:shopping-bags	Torby na zakupy	na zakupy torby torebki zakupy
+drawn:backpack	Tornister	edukacja plecak szkoła
+drawn:luggage	Bagaż	na kółkach pakować się pakowanie podróż wakacje walizka
+drawn:lipstick	Szminka	kosmetyki makijaż malować usta pomadka
+drawn:nail-polish	Lakier do paznokci	ciało kosmetyki lakierować paznokcie manicure paznokcie pielęgnacja
+drawn:hair-pick	Grzebień fryzjerski	afro czesanie fryzjerski grzebień rozczesywanie włosy
+drawn:ring	Pierścionek	diament miłość zaręczyny
+drawn:gem-stone	Kamień szlachetny	diament kamień klejnot miłość szlachetny
+drawn:folding-hand-fan	Wachlarz	flirt gorąco nieśmiałość ochłoda taniec wachlować wachlowanie
+drawn:prayer-beads	Sznur modlitewny	korale koraliki modlitwa naszyjnik religia różaniec
+drawn:kitchen-knife	Nóż kuchenny	broń gotowanie kuchenny kuchnia narzędzie nóż
+drawn:spoon	Łyżka	łyżeczka sztućce
+drawn:fork-and-knife	Widelec i nóż	gotowanie jedzenie kolacja nóż obiad posiłek restauracja śniadanie sztućce widelec
+drawn:fork-and-knife-with-plate	Talerz z nożem i widelcem	gotowanie jedzenie kolacja naczynia nóż obiad sztućce talerz widelec z nożem i widelcem
+drawn:chopsticks	Pałeczki	
+drawn:jar	Słoik	pojemnik przechowywanie przyprawa pusty słój sos zapas
+drawn:amphora	Amfora	dzban puchar stągiew waza wodnik zodiak
+drawn:teapot	Czajniczek	czajnik dzbanek herbata imbryk na herbatę napój picie
+drawn:hot-beverage	Gorący napój	filiżanka gorąca gorący herbata kawa napój parująca picie
+drawn:wine-glass	Kieliszek wina	alkohol kieliszek restauracja wina wino
+drawn:cocktail-glass	Kieliszek z koktajlem	alkohol bar drink impreza kieliszek koktajl z koktajlem
+drawn:coin	Moneta	bogactwo dolar euro metalowa pieniądze skarb srebrna złota
+drawn:money-bag	Worek z pieniędzmi	bogaty dolary kasa pieniądze pieniędzy worek z pieniędzmi
+drawn:dollar-banknote	Banknot dolara	bank banknot dolary pieniądze płacić rachunek waluta
+drawn:euro-banknote	Banknot euro	bank banknot euro pieniądze płacić rachunek waluta
+drawn:pound-banknote	Banknot funta	bank banknot funty pieniądze płacić rachunek waluta
+drawn:yen-banknote	Banknot jena	bank banknot jeny pieniądze płacić rachunek waluta
+drawn:money-with-wings	Uskrzydlone pieniądze	bank banknot dolary gotówka pieniądze rachunek skrzydła uskrzydlone waluta ze skrzydłami
+drawn:credit-card	Karta kredytowa	bank karta kredyt pieniądze
+drawn:receipt	Paragon	dowód faktura księgowość kwitek pokwitowanie rachunek rachunkowość
+drawn:shopping-cart	Wózek sklepowy	koszyk sklep wózek zakupy
+drawn:watch	Zegarek	godzina
+drawn:alarm-clock	Budzik	zegar
+drawn:stopwatch	Stoper	czasomierz
+drawn:timer-clock	Minutnik	czasomierz zegar
+drawn:mantelpiece-clock	Zegar kominkowy	czas czasomierz kominkowy zegar
+drawn:three-oclock	Godzina 3:00	00 3 3:00 czas godzina piętnasta trzecia zegar
+drawn:ten-oclock	Godzina 10:00	00 10 10:00 czas dwudziesta druga dziesiąta godzina zegar
+drawn:hourglass-done	Klepsydra	czas odmierzać piasek
+drawn:hourglass-not-done	Klepsydra z przesypującym się piaskiem	czas klepsydra odmierzać piasek
+drawn:mobile-phone	Telefon komórkowy	komóra komórka smartfon telefon
+drawn:telephone	Telefon	aparat telefoniczny
+drawn:telephone-receiver	Słuchawka telefoniczna	rozmawiać słuchawka telefon telefoniczna
+drawn:pager	Pager	
+drawn:fax-machine	Faks	biuro
+drawn:battery	Bateria	akumulator akumulatorek energia
+drawn:low-battery	Słaba bateria	bateria elektronika niski poziom energii słaba
+drawn:electric-plug	Wtyczka elektryczna	elektryczna podłączyć prąd wtyczka
+drawn:light-bulb	Żarówka	idea pomysł prąd światło
+drawn:flashlight	Latarka	elektryczna lampka światło
+drawn:candle	Świeca	płomień światło świeczka
+drawn:diya-lamp	Dipa	lampka oliwna
+drawn:red-paper-lantern	Czerwony lampion	bar izakaya izakaya japonia lampa lampion
+drawn:laptop	Laptop	komputer notebook osobisty wyświetlacz
+drawn:desktop-computer	Komputer	biurkowy ekran monitor stacjonarny wyświetlacz
+drawn:printer	Drukarka	komputer
+drawn:keyboard	Klawiatura	komputer pisać
+drawn:computer-mouse	Mysz komputerowa	komputer komputerowa mysz myszka trójprzyciskowa trzyprzyciskowa
+drawn:floppy-disk	Dyskietka	dysk komputer
+drawn:optical-disk	Dysk optyczny	Blu-ray CD DVD dysk komputer płyta
+drawn:television	Telewizja	kineskop kineskopowy odbiornik stary telewizor telewizor z anteną
+drawn:radio	Radio	odbiornik radioodbiornik radiowy
+drawn:camera	Aparat fotograficzny	aparat fotografia fotograficzny robić zdjęcie wideo zdjęcie
+drawn:camera-with-flash	Aparat fotograficzny z lampą błyskową	aparat błyskowa błyskową flesz fotograficzny lampa z lampą zdjęcie
+drawn:video-camera	Kamera wideo	kamera nagrywać wideo
+drawn:movie-camera	Kamera filmowa	film kamera kinematografia kino
+drawn:film-projector	Projektor filmowy	film filmowy kino projekcja projektor
+drawn:videocassette	Kaseta wideo	taśma VHS
+drawn:hammer	Młotek	młot naprawa narzędzia narzędzie
+drawn:axe	Siekiera	drewno rąbać rozłupywać topór
+drawn:pick	Kilof	górnicze górnik narzędzia narzędzie
+drawn:hammer-and-pick	Młoty	kilof młot narzędzia
+drawn:hammer-and-wrench	Młot i klucz	klucz młot młotek narzędzia warsztat warsztatowy
+drawn:wrench	Klucz warsztatowy	klucz mechanik narzędzia narzędzie warsztat
+drawn:screwdriver	Śrubokręt	narzędzie śruba wkręt wkrętak
+drawn:nut-and-bolt	Śruba i nakrętka	gwint mocowanie nakrętka narzędzia śruba
+drawn:carpentry-saw	Piła do drewna	majsterkowanie narzędzie piła przecinarka przycinać stolarz tarcica zębate ostrze
+drawn:clamp	Ścisk	kompresja nacisk narzędzia prasa prasowanie presja ściskanie
+drawn:hook	Hak	haczyk połknąć zaczep zahaczyć zakrzywiony zawiesić złapać złowić
+drawn:toolbox	Skrzynka na narzędzia	czerwona klucze kombinerki mechanik na narzędzia narzędzia narzędzie skrzynka z narzędziami
+drawn:magnet	Magnes	kształt u magnetyczny magnetyzm odpychanie podkowa przyciąganie
+drawn:link	Ogniwa	hiperłącze link ogniwo połączenie
+drawn:broken-chain	Zerwany łańcuch	kajdany łańcuch wolność zerwać zerwanie
+drawn:chains	Łańcuchy	łańcuch ogniwa
+drawn:key	Klucz	hasło zamek zamknąć
+drawn:old-key	Staroświecki klucz	kłódka klucz staroświecki stary zamek zamknąć
+drawn:locked	Zamknięta kłódka	kłódka zablokowane zamknięta zamknięte
+drawn:unlocked	Otwarta kłódka	kłódka odblokować otwarta
+drawn:locked-with-key	Zamknięta kłódka z kluczem	blokada kłódka kluczyk z kluczem zamknięcie zamknięta
+drawn:locked-with-pen	Zamknięta kłódka z piórem	atrament kłódka niejawne pióro podpis prywatność z piórem zamknięta
+drawn:shield	Tarcza	ochrona osłona
+drawn:dagger	Sztylet	broń nóż
+drawn:crossed-swords	Skrzyżowane miecze	broń broń biała miecz miecze skrzyżowane
+drawn:bow-and-arrow	Łuk i strzała	broń łucznik łuk narzędzie strzała strzelec zodiak
+drawn:boomerang	Bumerang	broń pocisk wracający
+drawn:bomb	Bomba	bum eksplozja komiks niebezpieczeństwo wybuch
+drawn:fire-extinguisher	Gaśnica	gasić ogień pożar ugasić zgasić
+drawn:magnifying-glass-tilted-left	Lupa pochylona w lewo	detektyw lupa pochylona skierowana szukaj w lewo
+drawn:magnifying-glass-tilted-right	Lupa pochylona w prawo	detektyw lupa pochylona skierowana szukaj w prawo
+drawn:scissors	Nożyczki	ciąć narzędzie ostre przeciąć
+drawn:bell	Dzwonek	dzwon
+drawn:bellhop-bell	Dzwonek w recepcji	dzwonek hotel przywołać recepcja
+drawn:envelope	Koperta	e-mail email list mail wiadomość
+drawn:package	Paczka	pakunek przesyłka pudełko
+drawn:postbox	Skrzynka na listy	listy na listy pocztowa skrzynka
+drawn:closed-mailbox-with-raised-flag	Zamknięta skrzynka pocztowa z podniesioną flagą	listy poczta pocztowa skrzynka z podniesioną flagą zamknięta
+drawn:open-mailbox-with-lowered-flag	Otwarta skrzynka pocztowa z opuszczoną flagą	listy otwarta poczta pocztowa skrzynka z opuszczoną flagą
+drawn:label	Przywieszka do kluczy	breloczek etykieta plakietka przywieszka
+drawn:placard	Tabliczka	demonstracja manifa manifestacja pikieta protest sprzeciw transparent wiec znak
+drawn:identification-card	Dowód tożsamości	bezpieczeństwo dane osobowe dokument dowód osobisty identyfikator prawo jazdy
+drawn:wrapped-gift	Zapakowany prezent	kokarda kokardka paczka podarunek prezent
+drawn:balloon	Balon	balonik impreza uroczystość urodziny
+drawn:teddy-bear	Miś pluszowy	miś niedźwiadek niedźwiedź plusz pluszak pluszowa pluszowy przytulanka wypchana wypchany zabawka
+drawn:nesting-dolls	Matrioszki	drewniana kolekcja laleczka lalka matrioszka rękodzieło rosyjska w lalce zabawka
+drawn:crystal-ball	Kryształowa kula	fortuna kryształowa kula przepowiadać wróżka wróżyć
+drawn:magic-wand	Czarodziejska różdżka	abrakadabra czarodziej czarodziejka czarodziejska czary czary-mary hokus-pokus magia magik różdżka zaklęcie
+drawn:sewing-needle	Igła krawiecka	cerówka haft igła krawiecka krawiectwo szwy szycie z nitką zszywać
+drawn:thread	Nić	dratwa igła nawlekać nitka szpulka szyć szycie
+drawn:yarn	Włóczka	dziergać dzierganie kłębek na drutach przędza robótki szydełkować szydełkowanie wełna
+drawn:knot	Węzeł	łączyć lina makrama połączenie splot supeł sznur sznurek wiązać wiązanie
+drawn:cigarette	Papieros	dla palących dym dymek palacz palić
+drawn:coffin	Trumna	pogrzeb śmierć
+drawn:headstone	Nagrobek	cmentarz epitafium grób kamień nagrobny miejsce pamięci mogiła płyta nagrobna pomnik spoczywać w pokoju
+drawn:funeral-urn	Urna na prochy	pogrzeb śmierć urna
+drawn:moai	Moai	głowa posąg twarz wyspa wielkanocna
+drawn:barber-pole	Słup fryzjerski	fryzjer
+drawn:oil-drum	Beczka oleju	beczka olej
+drawn:fuel-pump	Dystrybutor paliwa	benzyna dystrybutor stacja benzynowa stacja paliw tankować
+drawn:wood	Drewno	kłoda pień polano tarcica
+drawn:brick	Cegła	beton cegły cement glina mur murek płot ściana zaprawa
+drawn:seat	Fotel	krzesło samolot siedzenie
+drawn:dog	Pies	piesek psiaczek psinka zwierzę
+drawn:dog-face	Głowa psa	buźka głowa pies piesek psiaczek pysk pyszczek szczeniaczek zwierzę
+drawn:poodle	Pudel	biały ostrzyżony pies piesek pudelek zwierzę
+drawn:guide-dog	Pies przewodnik	dostępność niewidomi pies przewodnik zwierzę
+drawn:service-dog	Pies pomocnik	dostępność opiekun pies pomoc pomocnik zwierzę
+drawn:wolf	Głowa wilka	buźka dziki głowa las pysk wilk wilka zwierzę
+drawn:fox	Głowa lisa	buźka chytrość chytry głowa lis lisa przebiegły rudy zwierzę
+drawn:raccoon	Szop	buźka ciekawość ciekawski pracz zwierzę
+drawn:cat	Kot	kotek zwierzę
+drawn:cat-face	Głowa kota	buźka głowa kicia kot kota kotek pyszczek zwierzę
+drawn:black-cat	Czarny kot	czarny kot nieszczęście pech przesąd zabobon zwierzę
+drawn:lion	Głowa lwa	buźka dziki głowa grzywa kot lew lwa pysk zodiak zwierzę
+drawn:tiger	Tygrys	paski tygrysek zwierzę
+drawn:tiger-face	Głowa tygrysa	buźka głowa kot paski pyszczek tygrys tygrysa tygrysek zwierzę
+drawn:leopard	Lampart	cętki drapieżnik dziki kot zwierzę
+drawn:horse	Koń	konne wierzchowiec wyścigi wyścigowy zwierzę
+drawn:horse-face	Głowa konia	głowa koń konia konik końska koński łeb zwierzę
+drawn:unicorn	Głowa jednorożca	głowa jednorożca jednorożec kucyk magia różowy zwierzę
+drawn:donkey	Osioł	muł osiołek ssak uparty zwierzę
+drawn:zebra	Zebra	koń paski sawanna zwierzę
+drawn:deer	Jeleń	rogacz rogi zwierzę
+drawn:moose	Łoś	poroże ssak zwierzę
+drawn:bison	Żubr	bizon puszcza stado wół zwierzę
+drawn:cow	Krowa	krówka łaty mleko zwierzę
+drawn:cow-face	Głowa krowy	buźka głowa krowa krówka krowy łaty mleko zwierzę
+drawn:ox	Wół	byk krowa zodiak zwierzę
+drawn:water-buffalo	Wół domowy	bawół wół zwierzę
+drawn:pig	Świnia	świnka zwierzę
+drawn:pig-face	Głowa świni	buźka głowa ryjek świni świnia świnka zwierzę
+drawn:boar	Dzik	dzika głowa knur las świnia zwierzę
+drawn:ram	Biały baran	baran baranek owca rogaty rogi zodiak zwierzę
+drawn:ewe	Owca	baran baranek biały owieczka rogaty rogi Wielkanoc zwierzę
+drawn:goat	Koza	koziorożec kózka rogi zodiak zwierzę
+drawn:camel	Wielbłąd	dromader garb jednogarbny pustynia zwierzę
+drawn:two-hump-camel	Wielbłąd dwugarbny	baktrian dwugarbny garb garby pustynia wielbłąd zwierzę
+drawn:llama	Lama	alpaka gwanako wełna wikunia zwierzę
+drawn:giraffe	Żyrafa	głowa sawanna zwierzę
+drawn:elephant	Słoń	trąba zwierzę
+drawn:mammoth	Mamut	epoka lodowcowa kieł ogromny prehistoria słoniowaty włochaty wymarły zwierzę
+drawn:rhinoceros	Nosorożec	róg zwierzę
+drawn:hippopotamus	Hipopotam	hipcio zwierzę
+drawn:mouse	Mysz	myszka zwierzę
+drawn:mouse-face	Głowa myszy	buźka głowa mysz myszka zwierzę
+drawn:rat	Szczur	gryzoń mysz szczurek zwierzę
+drawn:hamster	Głowa chomika	buźka chomik chomika głowa gryzoń mysz zwierzę
+drawn:rabbit	Królik	króliczek zając zwierzę
+drawn:rabbit-face	Głowa królika	buźka futrzak głowa króliczek królik królika zając zająca zwierzę
+drawn:chipmunk	Pręgowiec	gryzoń orzeszki wiewiórka zwierzę
+drawn:beaver	Bóbr	gryzoń tama zęby zwierzę
+drawn:hedgehog	Jeż	jeżyk kolce zwierzę
+drawn:bat	Nietoperz	wampir zwierzę
+drawn:bear	Głowa niedźwiedzia	buźka głowa miś niedźwiedź niedźwiedzia zwierzę
+drawn:polar-bear	Niedźwiedź polarny	arktyczny biały buźka miś niedźwiedź polarny
+drawn:koala	Koala	australia buźka eukaliptus głowa miś zwierzę
+drawn:panda	Głowa pandy	buźka głowa miś panda pandy zwierzę
+drawn:sloth	Leniwiec	leniwy powolny
+drawn:otter	Wydra	bystre łapanie ryb zabawne zwierzę
+drawn:skunk	Skunks	smród zwierzę
+drawn:kangaroo	Kangur	skakać skoczny skok torbacz zwierzę
+drawn:badger	Borsuk	ratel ratel miodożerny zwierzę
+drawn:monkey	Małpa	małpka zwierzę
+drawn:monkey-face	Głowa małpy	buźka głowa małpka zwierzę
+drawn:gorilla	Goryl	zwierzę
+drawn:orangutan	Orangutan	człekokształtna goryl małpa zwierzę
+drawn:paw-prints	Ślady łap	łapki łapy odciski ślady tropy
+drawn:turkey	Indyk	ptak zwierzę
+drawn:chicken	Kura	głowa kogut kurczak ptak zwierzę
+drawn:rooster	Kogut	ornitologia ptak zwierzę
+drawn:hatching-chick	Wykluwające się kurczątko	kura kurczaczek kurczak kurczątko pisklak ptak wykluwać się zwierzę
+drawn:baby-chick	Kurczątko	kura kurczaczek kurczak pisklak ptak zwierzę
+drawn:front-facing-baby-chick	Kurczątko od przodu	kura kurczaczek kurczak pisklak pisklę ptak zwierzę
+drawn:bird	Ptak	ornitologia zwierzę
+drawn:penguin	Pingwin	antarktyda ptak zwierzę
+drawn:dove	Gołąb	biały gołąbek miłość pokój ptak skrzydła ślub zwierzę
+drawn:eagle	Orzeł	Bielik ptak zwierzę
+drawn:duck	Kaczka	kaczor ptak woda zwierzę
+drawn:swan	Łabędź	biały brzydkie kaczątko łabędziątko ptak zwierzę
+drawn:goose	Gęś	drób gąsior gęganie gęsi głuptas kaczka ptak stado zwierzę
+drawn:owl	Sowa	mądrość mądry noc oczy ptak sówka zwierzę
+drawn:dodo	Dodo	duży Mauritius ptak ptaszysko wymarły zwierzę
+drawn:flamingo	Flaming	ekstrawagancja tropikalny zwierzę
+drawn:peacock	Paw	dumna dumne dumny kolorowy ładny ptak ostentacyjna ostentacyjne ostentacyjny pawica piękny ptak ptak śliczny ptak zwierzę
+drawn:parrot	Papuga	gadająca mowa mówić pirat ptak zwierzę
+drawn:blackbird	Czarny ptak	czarny dziób gawron krakanie kruk krukowate ptak wrona zwierzę
+drawn:phoenix-bird	Feniks	mityczny nieśmiertelność odrodzenie ognisty powstać ptak reinkarnacja z popiołów
+drawn:feather	Pióro	fruwać latanie lekkość pierze pióra pióro do pisania upierzenie
+drawn:wing	Skrzydło	anielskie latający latanie lotnictwo mitologia niebiańskie ptak wznosić się
+drawn:frog	Głowa żaby	buźka głowa płaz ropucha traszka żaba żabka zwierzę
+drawn:crocodile	Krokodyl	aligator gad jaszczur zwierzę
+drawn:turtle	Żółw	powolny skorupa zwierzę
+drawn:lizard	Jaszczurka	gad zwierzę
+drawn:snake	Wąż	dusiciel jadowity żmija zwierzę
+drawn:dragon-face	Głowa smoka	bajka baśń fantasy głowa magia smok smoka zwierzę
+drawn:dragon	Smok	bajka baśń fantasy legenda zwierzę
+drawn:sauropod	Zauropod	dinozaur głowa zwierzę
+drawn:t-rex	T-rex	dinozaur głowa tyranozaur zwierzę
+drawn:spouting-whale	Wieloryb tryskający wodą	fontanna morze ocean strumień tryskający wodą wieloryb woda wody zwierzę
+drawn:whale	Wieloryb	morze ocean zwierzę
+drawn:dolphin	Delfin	morze ocean zwierzę
+drawn:seal	Foka	foczka lew morski ssak zwierzę
+drawn:fish	Ryba	morze ocean rybka ryby woda zodiak zwierzę
+drawn:tropical-fish	Ryba tropikalna	morze ryba rybka tropikalna tropiki woda zwierzę
+drawn:blowfish	Ryba rozdymka	morze ocean rozdymka ryba zwierzę
+drawn:shark	Rekin	morze ocean ryba zwierzę
+drawn:octopus	Ośmiornica	macki morze ocean osiem zwierzę
+drawn:spiral-shell	Muszla spiralna	morze muszelka muszla plaża spirala zwierzę
+drawn:coral	Koralowiec	koralowa ocean rafa
+drawn:jellyfish	Meduza	akwarium bezkręgowiec galareta macki morski morskie morze ocean parzyć plankton zwierzę
+drawn:crab	Krab	morze ocean plaża rak zodiak zwierzę
+drawn:lobster	Homar	czerwony owoce morza rak szczypce zwierzę
+drawn:shrimp	Krewetka	jedzenie morze ocean owoce morza zwierzę
+drawn:squid	Kałamarnica	atrament jedzenie mątwa mięczak morze ocean ośmiornica owoce morza sepia tusz zwierzę
+drawn:oyster	Ostryga	małże nurkowanie perła perły zwierzę
+drawn:snail	Ślimak	mięczak muszla powolny wolny zwierzę
+drawn:butterfly	Motyl	kolorowy owad zwierzę
+drawn:bug	Gąsienica	owad robak zwierzę
+drawn:ant	Mrówka	owad zwierzę
+drawn:honeybee	Pszczoła	owad pszczółka wiosna zwierzę
+drawn:beetle	Chrząszcz	chrabąszcz owad żuk zwierzę
+drawn:lady-beetle	Biedronka	chrabąszcz chrząszcz kropki owad w kropki żuk zwierzę
+drawn:cricket	Świerszcz	konik owad polny zwierzę
+drawn:cockroach	Karaluch	karaczan owad prusak szkodnik zwierzę
+drawn:spider	Pająk	czarna wdowa owad pajączek pajęczak zwierzę
+drawn:spider-web	Pajęczyna	sieć sieć pająka
+drawn:scorpion	Brązowy skorpion	pajęczak skorpion trucizna zodiak zwierzę
+drawn:mosquito	Komar	choroba gorączka insekt malaria owad ugryzienie wirus zwierzę
+drawn:fly	Mucha	choroby giez gnicie insekt owad szkodnik tse-tse zwierzę
+drawn:worm	Robak	dżdżownica glista kompostowanie pasożyt pierścienice zwierzę
+drawn:microbe	Zarazek	ameba ameby bakteria bakterie drobnoustrój mikrob mikroby nauka wirus
+drawn:empty-nest	Puste gniazdo	gniazdo gniazdowanie gnieżdżenie ptasie puste
+drawn:nest-with-eggs	Gniazdo z jajkami	gniazdo gniazdowanie gnieżdżenie jajka ptasie z jajkami zniesione jaja
+drawn:sun	Słońce	jasne kosmos pogoda promienie słonecznie
+drawn:new-moon	Nów	ciemny księżyc księżyc noc
+drawn:first-quarter-moon	Pierwsza kwadra księżyca	księżyc kwadra noc
+drawn:full-moon	Pełnia	jasny księżyc księżyc noc pełny księżyc
+drawn:crescent-moon	Półksiężyc	księżyc noc sierp sierp księżyca
+drawn:star	Gwiazda	gwiazdka noc
+drawn:glowing-star	Błyszcząca gwiazda	błyszcząca gwiazda gwiazdka lśniąca świecąca gwiazdka
+drawn:shooting-star	Spadająca gwiazda	gwiazda kometa noc spadająca życzenie
+drawn:comet	Kometa	kosmos meteoryt ogon
+drawn:cloud-with-rain	Chmura i deszcz	chmura deszcz pogoda
+drawn:cloud-with-snow	Chmura i śnieg	chmura pogoda śnieg zima zimno
+drawn:cloud-with-lightning	Chmura i piorun	błyskawica burza chmura piorun pogoda
+drawn:cloud-with-lightning-and-rain	Chmura z piorunem i deszczem	błyskawica burza chmura deszcz piorun pogoda z piorunem i deszczem
+drawn:sun-behind-cloud	Słońce zza chmury	chmura pogoda słońce
+drawn:sun-behind-rain-cloud	Słońce za chmurą i deszcz	chmura deszcz pogoda przejaśnienie słońce
+drawn:tornado	Tornado	chmura lej pogoda wir powietrzny
+drawn:cyclone	Cyklon	pogoda spirala tajfun
+drawn:wind-face	Dmuchająca twarz wiatru	bajka baśń chmura pogoda twarz wiać wiatr
+drawn:rainbow	Tęcza	deszcz gej geje kolory les lesbijki lgbt lgbtq lgbtqia nadzieja pogoda pride słońce transpłciowość
+drawn:snowflake	Płatek śniegu	pogoda śnieg śnieżynka zima zimno
+drawn:snowman-without-snow	Bałwanek bez śniegu	bałwan bałwan bez śniegu bałwanek pogoda śnieg zabawa na śniegu zimno
+drawn:fire	Ogień	płomień pożar
+drawn:droplet	Kropla	kropelka łza pot woda
+drawn:water-wave	Fala	fale hokusai kanagawa morze obraz ocean tsunami wielka fala
+drawn:mountain	Góra	góry wycieczka
+drawn:snow-capped-mountain	Góra z czapą lodową	góra góry śnieg wycieczka z czapą lodową zima
+drawn:volcano	Wulkan	erupcja góra lawa
+drawn:rock	Skała	blok skalny bryła ciężki głaz kamień minerał odłamek opoka twardy
+drawn:evergreen-tree	Wiecznie zielone drzewo	choinka drzewo iglaste igły las roślina wiecznie zielone
+drawn:deciduous-tree	Drzewo liściaste	drzewo liściaste roślina
+drawn:palm-tree	Palma	drzewo roślina tropiki wyspa
+drawn:cactus	Kaktus	kłuje kolce pustynia roślina
+drawn:seedling	Sadzonka	kiełek młoda pęd roślina roślinka
+drawn:herb	Zioło	liście roślina zioła
+drawn:shamrock	Koniczyna	Irlandia koniczynka roślina
+drawn:four-leaf-clover	Czterolistna koniczyna	czterolistna koniczyna koniczynka roślina szczęście
+drawn:maple-leaf	Liść klonowy	jesień jesienny klon klonowy klonu liść
+drawn:fallen-leaf	Spadające liście	jesień jesienne liście roślina spadające
+drawn:leaf-fluttering-in-wind	Liście na wietrze	liście na wietrze podmuch roślina wiatr wicher
+drawn:sheaf-of-rice	Pędy ryżu	roślina ryż ziarno żniwa
+drawn:potted-plant	Roślina doniczkowa	doniczka doniczkowa doniczkowy kwiat roślina
+drawn:bouquet	Bukiet kwiatów	bukiet kwiaty miłość roślina
+drawn:cherry-blossom	Kwiat wiśni	kwiat kwiatek kwitnąca wiśnia sakura wiśnia
+drawn:rosette	Rozeta	kwiat roślina
+drawn:lotus	Lotos	buddyzm czystość hinduizm kwiat lotosu piękno spokój
+drawn:rose	Róża	czerwony kwiat miłość roślina
+drawn:wilted-flower	Zwiędły kwiat	kwiat płatki roślina róża smutek smutny więdnąć zwiędły
+drawn:hibiscus	Kwiat hibiskusa	hibiskus hibiskusa kwiat roślina
+drawn:sunflower	Słonecznik	kwiat roślina słońce
+drawn:blossom	Kwiat	kwiatek kwitnie roślina
+drawn:tulip	Tulipan	kwiat pąk roślina
+drawn:hyacinth	Hiacynt	bławatek chaber fioletowy indygo krzew kwiat kwitnienie lawenda lilak łubin lwia paszcza purpurowy wiosna
+drawn:mushroom	Grzyb	muchomor muchomorek trujący
+drawn:red-apple	Czerwone jabłko	czerwone jabłko jedzenie owoc słodkie
+drawn:pear	Gruszka	jedzenie owoc
+drawn:peach	Brzoskwinia	jedzenie owoc
+drawn:cherries	Wiśnie	czereśnie jedzenie owoce
+drawn:strawberry	Truskawka	jedzenie owoc
+drawn:blueberries	Borówka amerykańska	antyoksydanty borówka jagoda jedzenie owoc owoce leśne rośliny
+drawn:grapes	Winogrona	jedzenie owoce
+drawn:melon	Melon	jedzenie owoc
+drawn:watermelon	Arbuz	arbuza jedzenie kawałek lato owoc
+drawn:tangerine	Mandarynka	cytrus jedzenie owoc pomarańcza
+drawn:lemon	Cytryna	cytrus jedzenie kwaśny owoc żółty
+drawn:lime	Limonka	cytrus kwaśne limetka mojito owoc soczysty tequila tropikalny
+drawn:banana	Banan	egzotyczny jedzenie owoc
+drawn:pineapple	Ananas	egzotyczny jedzenie owoc
+drawn:mango	Mango	jedzenie owoc shaker tropikalna tropikalne tropikalny
+drawn:kiwi-fruit	Owoc kiwi	jedzenie kiwi owoc
+drawn:coconut	Kokos	orzech tropiki
+drawn:olive	Oliwka	drzewo oliwne gałązka oliwna jedzenie oliwki roślina
+drawn:tomato	Pomidor	jedzenie szklarniowe warzywo
+drawn:avocado	Awokado	jedzenie owoc roślina
+drawn:eggplant	Bakłażan	jedzenie oberżyna warzywo
+drawn:potato	Ziemniak	jedzenie kartofel pyra warzywo
+drawn:carrot	Marchew	jedzenie marchewka warzywo
+drawn:ear-of-corn	Kolba kukurydzy	jedzenie kolba kukurydza kukurydzy warzywo
+drawn:hot-pepper	Ostra papryka	chili jedzenie ostra ostry papryczka papryka przyprawa roślina
+drawn:bell-pepper	Papryka	paprykowy roślina słodka warzywo witaminy zielona
+drawn:cucumber	Ogórek	jedzenie korniszon pikle warzywo
+drawn:leafy-green	Warzywo liściaste	bok choy burger jarmuż jedzenie kapusta kapusta chińska kapusta pekińska liść pak choy sałata sałatka warzywo zielenina zielony
+drawn:broccoli	Brokuł	jedzenie warzywo zielone
+drawn:garlic	Czosnek	aromatyczny jedzenie warzywo
+drawn:onion	Cebula	aromatyczna jedzenie warzywo
+drawn:peanuts	Orzeszki ziemne	fistaszki jedzenie orzech orzeszki
+drawn:beans	Fasola	fasolka jedzenie nerkowata strąk
+drawn:chestnut	Kasztan	jedzenie kasztan jadalny orzech orzeszek
+drawn:ginger-root	Korzeń imbiru	imbir imbiru korzeń naturalne przyprawa zdrowie zioła zioło
+drawn:pea-pod	Strąk grochu	edamame fasola groch grochu łuskać roślina soja sojowa strączek strączkowa strąk warzywo
+drawn:brown-mushroom	Brązowy grzyb	borowik brązowy grzyb jedzenie natura shiitake warzywo
+drawn:bread	Chleb	bochenek chleba jedzenie kawałek pieczywo
+drawn:croissant	Rogalik	croissant francuski jedzenie pieczywo rogal
+drawn:baguette-bread	Bagietka	bułka chleb jedzenie pieczywo
+drawn:flatbread	Pita	arepa chlebek jedzenie lawasz naan placek podpłomyk
+drawn:pretzel	Precel	ciastko jedzenie
+drawn:bagel	Bajgiel	chleb jedzenie pączek pieczywo piekarnia posmarować śniadanie
+drawn:pancakes	Naleśniki	jedzenie placki
+drawn:waffle	Gofr	gofrownica jedzenie śniadanie
+drawn:cheese-wedge	Kawałek sera	jedzenie ser szwajcarski z dziurami żółty
+drawn:butter	Masło	jedzenie nabiał
+drawn:egg	Jajko	jajo jedzenie kura kurczak nabiał
+drawn:cooking	Gotowanie	jajko jedzenie patelnia smażyć
+drawn:meat-on-bone	Mięso z kością	jedzenie kość mięso
+drawn:poultry-leg	Udko kurczaka	jedzenie kurczak mięso nóżka udko
+drawn:cut-of-meat	Kawałek mięsa	jedzenie kawałek mięsa mięso schabowy stek wieprzowina wołowina
+drawn:bacon	Boczek	bekon jedzenie mięso
+drawn:hamburger	Hamburger	bułka burger fast food jedzenie
+drawn:french-fries	Frytki	fast food jedzenie
+drawn:pizza	Pizza	fast food jedzenie kawałek pizzy
+drawn:hot-dog	Hot dog	frankfurterka hotdog parówka
+drawn:sandwich	Kanapka	jedzenie śniadanie
+drawn:taco	Taco	jedzenie meksykańskie
+drawn:burrito	Burrito	burito jedzenie meksykańskie wrap
+drawn:tamale	Tamales	danie jedzenie meksykańskie pamonha przekąska zawijane
+drawn:stuffed-flatbread	Wrap	bułka falafel gyros jedzenie kebab tortilla
+drawn:falafel	Falafel	ciecierzyca jedzenie kotlecik kotlecik z ciecierzycy
+drawn:shallow-pan-of-food	Danie z patelni	jedzenie paella patelnia rondel wok
+drawn:pot-of-food	Garnek z jedzeniem	danie garnek jednogarnkowe jedzenie potrawka z jedzeniem zupa
+drawn:fondue	Fondue	czekolada garnek jedzenie na ciepło roztopione ser szwajcarskie
+drawn:bowl-with-spoon	Miska z łyżką	jedzenie miska zupa
+drawn:green-salad	Sałatka	jedzenie sałata surówka
+drawn:popcorn	Popcorn	jedzenie kino kukurydza
+drawn:salt	Sól	przyprawa słona słone słony smak solniczka
+drawn:canned-food	Jedzenie w puszce	jedzenie puszka w puszce
+drawn:honey-pot	Garnek miodu	beczka garnek jedzenie miód miodu słoik z miodem
+drawn:bento-box	Pudełko bento	bento jedzenie pudełko ryż
+drawn:rice-ball	Kulka ryżowa	jedzenie kulka onigiri ryż ryżowa
+drawn:rice-cracker	Krakers ryżowy	jedzenie krakers ryż ryżowy
+drawn:cooked-rice	Gotowany ryż	gotowany jedzenie miseczka ryż z ryżem
+drawn:curry-rice	Ryż curry	curry jedzenie ryż sos z sosem
+drawn:steaming-bowl	Miska parującego jedzenia	jedzenie kluski miska parująca parujące pho ramen zupa
+drawn:spaghetti	Spaghetti	jedzenie kluski makaron pasta spagetti
+drawn:sushi	Sushi	jedzenie suszi
+drawn:fried-shrimp	Smażona krewetka	jedzenie krewetka smażona tempura
+drawn:fish-cake-with-swirl	Ciastko rybne	ciastko jedzenie Narutomaki ramen ryba rybne spirala
+drawn:oden	Oden	jedzenie na patyku owoce morza szaszłyk
+drawn:dango	Dango	deser jedzenie kulki mochi mochi
+drawn:dumpling	Pieróg	gyoza jedzenie pierogi
+drawn:fortune-cookie	Ciastko z wróżbą	ciasteczko ciastko przepowiednia szczęście wróżba z wróżbą
+drawn:takeout-box	Pudełko na wynos	jedzenie na wynos pałeczki pudełko ryż
+drawn:roasted-sweet-potato	Pieczony batat	batat jedzenie pieczony słodki ziemniak ziemniak
+drawn:moon-cake	Ciasteczko księżycowe	biszkopt ciasto ciasto księżycowe jedzenie jesień placek święto yuèbǐng
+drawn:soft-ice-cream	Lody włoskie	jedzenie lody śmietankowe świderek w kubku włoskie
+drawn:shaved-ice	Lody hawajskie	deser hawajskie jedzenie lody
+drawn:ice-cream	Lody	deser jedzenie
+drawn:doughnut	Pączek z dziurką	ciasto deser jedzenie pączek słodki z dziurką
+drawn:cookie	Ciastko	deser jedzenie słodki słodkie
+drawn:birthday-cake	Tort urodzinowy	ciasto jedzenie przyjęcie słodki słodkie świeczki święto świętowanie tort urodzinowy urodziny zdmuchnąć
+drawn:shortcake	Tort	ciasto deser jedzenie przyjęcie słodycze
+drawn:cupcake	Babeczka	ciastko cukier cukiernia deser jedzenie piekarnia podjadać posypka słodycze
+drawn:pie	Ciasto	jedzenie placek szarlotka
+drawn:chocolate-bar	Tabliczka czekolady	czekolada deser jedzenie słodycze
+drawn:candy	Cukierek	deser jedzenie słodki słodycze
+drawn:lollipop	Lizak	deser jedzenie słodki słodycze
+drawn:custard	Deser typu krem angielski	ciastko kremowe creme brulee custard deser jedzenie krem krem angielski słodkie
+drawn:glass-of-milk	Szklanka mleka	biały jedzenie mleka mleko napój szklanka
+drawn:baby-bottle	Butelka ze smoczkiem	bobas butelka dzidziuś mleko napój niemowlęca smoczek ze smoczkiem
+drawn:teacup-without-handle	Filiżanka bez uszka	bez uszka filiżanka herbata miseczka spodek
+drawn:mate	Yerba mate	napój
+drawn:bubble-tea	Napój bubble tea	bubble tea herbata herbata bąbelkowa kuleczka kulki tapioki mleko na słodko tapioka z tapioką
+drawn:beverage-box	Napój w kartoniku	kartonik napój słodki słomka sok w kartoniku
+drawn:cup-with-straw	Szklanka ze słomką	drink napój oranżada picie słomka soda
+drawn:tumbler-glass	Szklanka z grubym dnem	alkohol drink grube dno impreza szklanka whiskey whisky z grubym dnem
+drawn:pouring-liquid	Nalewanie płynu	napój pusty rozlanie szklanka wylewanie
+drawn:tropical-drink	Drink tropikalny	alkohol bar drink impreza palemka tropikalny wakacje z palemką
+drawn:beer-mug	Kufel piwa	alkohol bar impreza kufel piwa piwo pub z piwem
+drawn:clinking-beer-mugs	Stukające się kufle piwa	alkohol bar kufel kufle na zdrowie piwiarnia piwo pub z piwem
+drawn:clinking-glasses	Stukające się kieliszki	alkohol impreza kieliszki na zdrowie nowy rok przyjęcie świętowanie sylwester toast
+drawn:bottle-with-popping-cork	Butelka z wystrzelającym korkiem	alkohol bar butelka impreza korek nowy rok przyjecie strzelający korek sylwester szampan toast
+drawn:sake	Sake	alkohol butelka i kubek
+drawn:ice	Kostka lodu	kostka lód lodu zimno zimny
+drawn:plus	Znak plus	+ dodać dodawać dodawanie matematyka plus znak
+drawn:minus	Znak minus	- − matematyka minus odejmowanie odjąć znak
+drawn:multiply	Znak mnożenia	× anuluj iks matematyka mnożenie x znak
+drawn:divide	Znak dzielenia	÷ dzielenie matematyka znak
+drawn:heavy-equals-sign	Gruby znak równości	matematyka równa się równość znak równości
+drawn:infinity	Nieskończoność	bezgraniczność wieczność
+drawn:check-mark-button	Przycisk ze znacznikiem wyboru	parafka ptaszek tak zaznaczenie znacznik wyboru
+drawn:check-box-with-check	Pole ze znacznikiem wyboru	parafka przycisk ptaszek tak zaznaczenie
+drawn:cross-mark-button	Przycisk z krzyżykiem	anuluj iks iks w kwadracie krzyżyk w kwadracie mnożenie x
+drawn:hollow-red-circle	Gruby czerwony okrąg	czerwone kółko koło o okrąg
+drawn:red-question-mark	Czerwony znak zapytania	? co? o co chodzi o co chodzi? pytajnik pytanie znak zapytania
+drawn:red-exclamation-mark	Czerwony wykrzyknik	! krzyk okrzyk wykrzyknik
+drawn:double-exclamation-mark	Podwójny wykrzyknik	! !! krzyk okrzyk wykrzykniki
+drawn:exclamation-question-mark	Wykrzyknik ze znakiem zapytania	! !? ? nie rozumiem pytajnik pytanie wykrzyknik zaskoczenie znak zapytania
+drawn:information	Informacja	i informacje punkt informacyjny źródło informacji
+drawn:warning	Ostrzeżenie	uwaga wykrzyknik znak ostrzegawczy
+drawn:no-entry	Zakaz wjazdu	wejście wstęp zabroniony zakaz
+drawn:prohibited	Zakaz	brak przejścia wejście zabronione znak
+drawn:no-smoking	Zakaz palenia	nie wolno palenie palenie wzbronione papieros zabronione zakaz
+drawn:no-littering	Zakaz śmiecenia	nie śmiecić nie wolno nie wyrzucać śmieci zabronione zakaz
+drawn:no-bicycles	Zakaz wjazdu rowerów	nie wolno pojazd rower zabroniony zakaz
+drawn:no-pedestrians	Zakaz ruchu pieszych	nie wolno pieszy przejście wzbronione zabronione zakaz zakaz dla pieszych
+drawn:no-mobile-phones	Zakaz korzystania z telefonów komórkowych	komórka nie wnosić nie wolno telefon komórkowy zabroniony zakaz
+drawn:no-one-under-eighteen	Zakaz poniżej osiemnastego roku życia	18 niedozwolone niepełnoletni od lat ograniczenie osiemnastego osiemnastu poniżej roku życia wiekowe zabronione zakaz
+drawn:non-potable-water	Woda niezdatna do picia	nie pić nie wolno niezdatna woda zabronione zakaz
+drawn:children-crossing	Dzieci przechodzące przez jezdnię	dla dzieci dla pieszych dzieci dziecko przechodzące przejście przez jezdnię uwaga
+drawn:radioactive	Promieniowanie radioaktywne	ostrzeżenie promieniowanie radiacja radioaktywne
+drawn:biohazard	Zagrożenie ze strony organizmów żywych	biozagrożenie niebezpieczeństwo organizm zagrożenie żywy
+drawn:stop-sign	Znak stopu	stop znak znak drogowy
+drawn:construction	Prace drogowe	bariera znak drogowy
+drawn:up-arrow	Strzałka w górę	kierunek północ strzałka strzałka do góry
+drawn:up-right-arrow	Strzałka w górę w prawo	kierunek północny wschód strzałka strzałka do góry w prawo
+drawn:right-arrow	Strzałka w prawo	kierunek strzałka wschód
+drawn:down-right-arrow	Strzałka w dół w prawo	kierunek południowy wschód strzałka
+drawn:down-arrow	Strzałka w dół	kierunek południe strzałka strzałka na dół
+drawn:down-left-arrow	Strzałka w dół w lewo	kierunek południowy zachód strzałka strzałka na dół w lewo
+drawn:left-arrow	Strzałka w lewo	kierunek strzałka zachód
+drawn:up-left-arrow	Strzałka w górę w lewo	kierunek północny zachód strzałka strzałka do góry w lewo
+drawn:up-down-arrow	Strzałka w górę i w dół	dwukierunkowa góra-dół strzałka
+drawn:left-right-arrow	Strzałka w lewo i w prawo	dwukierunkowa lewo-prawo na boki strzałka
+drawn:right-arrow-curving-left	Strzałka zakręcona w lewo	strzałka zakręt zawróć
+drawn:left-arrow-curving-right	Strzałka zakręcona w prawo	strzałka zakręt zawróć
+drawn:right-arrow-curving-up	Strzałka w prawo skręcająca w górę	strzałka w górę zakręt
+drawn:right-arrow-curving-down	Strzałka w prawo skręcająca w dół	strzałka strzałka w prawo skręcająca dół w dół zakręt
+drawn:clockwise-vertical-arrows	Pionowe strzałki zgodne z ruchem wskazówek zegara	odśwież okrężny pionowe strzałki zgodnie z ruchem wskazówek zegara strzałka
+drawn:counterclockwise-arrows-button	Przycisk ze strzałkami przeciwnie do ruchu wskazówek zegara	dookoła okrężny przycisk ze strzałkami w kierunku przeciwnym do ruchu wskazówek zegara strzałka
+drawn:recycling-symbol	Recykling	odpady surowce wtórne
+drawn:currency-exchange	Wymiana walut	kantor waluta wymiana wymiana waluty
+drawn:play-button	Odtwórz	odtwarzaj odtwarzanie przycisk strzałka trójkąt w prawo
+drawn:pause-button	Pauza	dwie pionowe kreski przycisk wstrzymaj
+drawn:stop-button	Zatrzymaj	kwadrat przycisk stop
+drawn:record-button	Nagraj	kółko nagrywanie przycisk
+drawn:eject-button	Wysuń	kreska trójkąt
+drawn:play-or-pause-button	Odtwórz lub wstrzymaj	odtwarzaj odtwarzanie odtwórz pauza przycisk strzałka trójkąt w prawo wstrzymaj wstrzymanie
+drawn:fast-forward-button	Przycisk szybkiego przewijania do przodu	do przodu podwójna przewiń strzałka szybkie przewijanie trójkąt
+drawn:next-track-button	Następny utwór	następny strzałka trójkąt
+drawn:reverse-button	Wstecz	strzałka trójkąt w lewo
+drawn:fast-reverse-button	Przycisk szybkiego przewijania do tyłu	do tyłu podwójna przewiń strzałka szybkie przewijanie trójkąt w lewo wstecz
+drawn:last-track-button	Poprzedni utwór	poprzedni strzałka trójkąt
+drawn:upwards-button	Przycisk „w górę”	do góry strzałka trójkąt w górę
+drawn:fast-up-button	Przycisk „szybko w górę”	do góry podwójna strzałka w górę
+drawn:downwards-button	Przycisk „w dół”	na dół strzałka trójkąt w dół
+drawn:fast-down-button	Przycisk „szybko w dół”	na dół podwójna strzałka w dół
+drawn:shuffle-tracks-button	Przycisk losowego odtwarzania utworów	krzyżujące się losowe losowego losowo mieszanie odtwarzania odtwarzanie przecinające się przycisk skrzyżowane strzałki utworów
+drawn:repeat-button	Przycisk powtarzania	dookoła okrężny ponów powtórz strzałki w prawo
+drawn:repeat-single-button	Przycisk powtarzania jednokrotnego	dookoła jednokrotnego okrężny ponów raz powtarzania powtarzanie powtórz raz przycisk strzałki w prawo
+drawn:cinema	Kino	film kamera kręcić film
+drawn:dim-button	Przycisk małej jasności	jasność mała niska przyciemnić słońce
+drawn:bright-button	Przycisk dużej jasności	duża jasność rozjaśnić słońce wysoka
+drawn:antenna-bars	Siła sygnału	sieć komórkowa zasięg
+drawn:wireless	Bezprzewodowy	bezprzewodowe hotspot internet komputer łączność router sieć szerokopasmowe wi-fi wifi wlan
+drawn:vibration-mode	Tryb wibracji	komórka telefon komórkowy wibracje znak
+drawn:mobile-phone-off	Wyłączony telefon komórkowy	komórka telefon komórkowy wyłącz wyłącz telefon wyłączony
+drawn:speaker-low-volume	Niska głośność głośnika	dźwięk głośnik głośność niska głośność
+drawn:speaker-medium-volume	Średnia głośność głośnika	dźwięk głośnik głośność mała głośność średnia głośność
+drawn:speaker-high-volume	Wysoka głośność głośnika	duża głośność dźwięk głośnik głośność wysoka głośność
+drawn:muted-speaker	Wyciszony głośnik	cicho cisza głośnik głośność wyciszyć
+drawn:bell-with-slash	Przekreślony dzwonek	cicho cisza dzwonek nie wolno zabroniony zakazany
+drawn:loudspeaker	Głośnik	głośno komunikat komunikaty publiczne tuba głośnikowa
+drawn:megaphone	Megafon	kibicować
+drawn:mens-room	Toaleta męska	dla mężczyzn męska męski szalet toaleta ubikacja ustęp WC
+drawn:womens-room	Toaleta damska	damska damski dla kobiet szalet toaleta ubikacja ustęp WC
+drawn:restroom	Toalety	łazienka szalet toaleta ubikacja WC
+drawn:baby-symbol	Symbol niemowlęcia	dziecko niemowlę niemowlęcia przewijak symbol znak
+drawn:wheelchair-symbol	Symbol wózka inwalidzkiego	dostępność inwalida inwalidzki inwalidzkiego na wózku niepełnosprawność niepełnosprawny symbol wózek wózka znak
+drawn:potable-water	Woda pitna	kran pić pitna szklanka woda
+drawn:litter-in-bin-sign	Znak kosza na śmieci	kosz nie śmiecić śmieci śmiecić
+drawn:passport-control	Kontrola paszportowa	granica graniczna kontrola paszport
+drawn:customs	Kontrola celna	celna komora celna kontrola lotnisko
+drawn:baggage-claim	Odbiór bagażu	bagaż bagażu lotnisko odbiór
+drawn:left-luggage	Przechowalnia bagażu	bagaż bagażu kluczyk pozostawiony przechowalnia skrytka walizka zamknięcie
+drawn:p-button	Parking	postój znak
+drawn:atm-sign	Znak bankomatu	ATM bankomat pieniądze
+drawn:water-closet	WC	szalet toaleta ubikacja ustęp
+drawn:place-of-worship	Miejsce kultu	kaplica kościół kult modlitwa religia świątynia
+drawn:female-sign	Znak kobiety	kobieta żeński znak
+drawn:male-sign	Znak mężczyzny	męski mężczyzna znak
+drawn:transgender-symbol	Symbol transpłciowości	transpłciowość
+drawn:medical-symbol	Symbol medycyny	eskulap laska medycyna symbol
+drawn:atom-symbol	Symbol atomu	atom
+drawn:latin-cross	Krzyż łaciński	chrześcijaństwo krzyż krzyżyk religia
+drawn:orthodox-cross	Krzyż prawosławny	chrześcijaństwo krzyż krzyżyk ortodoksyjny religia
+drawn:star-of-david	Gwiazda Dawida	Dawid gwiazda gwiazda dawidowa judaizm religia żyd żydowska
+drawn:menorah	Menora	Chanuka Chanukija judaizm kandelabr religia świecznik żydowska
+drawn:star-and-crescent	Gwiazda i półksiężyc	islam muzułmanin religia
+drawn:om	Om	hinduizm religia
+drawn:wheel-of-dharma	Koło dharmy	buddysta buddyzm dharma koło religia
+drawn:yin-yang	Yin-yang	religia tao taoizm yang yin
+drawn:khanda	Khanda	deg fateh khalsa religia sikh sikhizm tegh wiara
+drawn:dotted-six-pointed-star	Gwiazda sześcioramienna z kropką	gwiazda szczęście żydowska
+drawn:peace-symbol	Symbol pokoju	pacyfa pacyfizm pacyfka pokój znak
+drawn:aries	Baran	baran znak zodiaku zodiak
+drawn:taurus	Byk	byk znak zodiaku zodiak
+drawn:gemini	Bliźnięta	bliźnięta znak zodiaku zodiak
+drawn:cancer	Rak	rak znak zodiaku zodiak
+drawn:leo	Lew	lew znak zodiaku zodiak
+drawn:virgo	Panna	panna znak zodiaku zodiak
+drawn:libra	Waga	waga znak zodiaku zodiak
+drawn:scorpio	Skorpion	skorpion znak zodiaku zodiak
+drawn:sagittarius	Strzelec	strzelec znak zodiaku zodiak
+drawn:capricorn	Koziorożec	koziorożec znak zodiaku zodiak
+drawn:aquarius	Wodnik	wodnik znak zodiaku zodiak
+drawn:pisces	Ryby	ryby znak zodiaku zodiak
+drawn:ophiuchus	Wężownik	wężownik znak zodiaku zodiak
+drawn:heart-suit	Kier	gra karta kocham talia
+drawn:spade-suit	Pik	gra karta talia
+drawn:club-suit	Trefl	gra karta talia
+drawn:diamond-suit	Karo	gra karta talia
+drawn:broken-heart	Złamane serce	kocham pęknięte serce
+drawn:growing-heart	Rosnące serce	bicie serca kocham puls serce serce rośnie tętno zdenerwowany
+drawn:beating-heart	Bijące serce	kocham kocham cię miłość serce
+drawn:revolving-hearts	Wirujące serca	kocham miłość para serca dwa tańczące serca
+drawn:two-hearts	Dwa serca	kocham miłość serca
+drawn:sparkling-heart	Migoczące serce	błyszczące serce kocham lśniące serce miłość serce
+drawn:heart-with-arrow	Serce przebite strzałą	kocham przebite serce przebite strzałą serce serce ze strzałą
+drawn:heart-with-ribbon	Serce ze wstążką	kocham różowe serce walentynki wstążka
+drawn:heart-decoration	Dekoracja z sercem	dekoracja kocham ozdoba serce
+drawn:heart-exclamation	Wykrzyknik w kształcie serca	czerwony wykrzyknik kocham serce wykrzyknik znak interpunkcyjny
+drawn:heart-on-fire	Serce w płomieniach	miłość płomienie płonąć serce święte serce
+drawn:mending-heart	Uleczone serce	dobrze lepiej lepsze samopoczucie zdrowsze
+drawn:love-letter	List miłosny	kocham liścik list miłość serce wiadomość
+drawn:kiss-mark	Ślad po pocałunku	odcisk ust pocałunek usta
+drawn:heavy-dollar-sign	Gruby symbol dolara	dolar dolary pieniądze usd waluta
+drawn:hundred-points	Sto punktów	100 setka sto stówa stówka
+drawn:anger-symbol	Symbol gniewu	gniew komiks złość
+drawn:collision	Kolizja	komiks wybuch zderzenie
+drawn:dizzy	Zawroty głowy	gwiazda gwiazdka kosmos noc orbita spadająca gwiazda
+drawn:zzz	Chrapanie	dobranoc komiks nuda sen senny spanie śpiący zabawny żartobliwy zmęczenie znudzenie zzz
+drawn:sweat-droplets	Krople potu	deszcz krople pot wilgoć woda
+drawn:dashing-away	Szybkie poruszanie się	pęd pędzić podmuch wiatru pogoda szybkość wiatr wieje wietrznie
+drawn:hole	Otwór	dziura
+drawn:speech-balloon	Dymek	dialog rozmowa
+drawn:left-speech-bubble	Lewostronny dymek	dialog dymek rozmowa
+drawn:right-anger-bubble	Prawostronny dymek złości	dymek krzyczeć zdenerwowany złość
+drawn:thought-balloon	Dymek myśli	chmurka dymek myśl myśleć
+drawn:eye-in-speech-bubble	Oko w dymku	dymek oko patrzeć wzrok
+drawn:musical-note	Nuta	muzyka
+drawn:musical-notes	Nuty	muzyka nuta
+drawn:high-voltage	Wysokie napięcie	błysk błyskawica elektryczność napięcie niebezpieczeństwo piorun prąd
+drawn:sparkles	Gwiazdki	* błysk gwiazda gwiazdy iskry noc świecący świeci
+drawn:sparkle	Iskra	*
+drawn:eight-spoked-asterisk	Gwiazdka ośmioramienna	* gwiazdka
+drawn:eight-pointed-star	Gwiazda ośmioramienna	* gwiazda gwiazdka
+drawn:trident-emblem	Emblemat z trójzębem	emblemat kotwica okręt posejdon statek trójząb tryton z trójzębem
+drawn:fleur-de-lis	Lilijka	fleur-de-lis harcerze rycerz
+drawn:name-badge	Plakietka	z imieniem
+drawn:part-alternation-mark	Początek partii wokalnej	m znak zygzak
+drawn:curly-loop	Pętla	zawijas znak
+drawn:double-curly-loop	Podwójna pętla	pętla podwójna zawijas
+drawn:wavy-dash	Falista kreska	fala linia pofalowana znak
+drawn:diamond-with-a-dot	Romb z kropką	diament klejnot kryształ romb
+drawn:triangular-flag	Flaga trójkątna	chorągiewka czerwona flaga flaga słupek trójkątna chorągiewka
+drawn:black-flag	Czarna flaga	flaga na wietrze żałoba
+drawn:white-flag	Biała flaga	biały flaga kapitulacja na wietrze poddaję się powiewająca biała flaga
+drawn:chequered-flag	Flaga w szachownicę	flaga flaga w kratkę sport wyścigi
+drawn:crossed-flags	Skrzyżowane flagi	japońskie japońskie flagi skrzyżowane uroczystość
+drawn:pirate-flag	Piracka flaga	czaszka i kości Jolly Roger piraci pirat skarb
+drawn:trophy	Puchar	nagroda sport trofeum zwycięstwo
+drawn:military-medal	Order wojskowy	medal order uroczystość wojsko
+drawn:sports-medal	Medal sportowy	medal nagroda sport zawody
+drawn:1st-place-medal	Medal za 1. miejsce	medal pierwsze miejsce sport zawody złoto złoty medal zwycięstwo
+drawn:2nd-place-medal	Medal za 2. miejsce	drugie miejsce medal sport srebrny medal srebro zawody
+drawn:3rd-place-medal	Medal za 3. miejsce	brąz brązowy medal medal sport trzecie miejsce zawody
+drawn:thumbs-up	Kciuk w górę	brawo kciuk lubię lubię to OK okej podoba mi się ręka tak w porządku zgoda
+drawn:thumbs-down	Kciuk w dół	brzydkie nie nie lubię nie podoba mi się ręka
+drawn:victory-hand	Gest V	gest pokój pokoju ręka V victoria victorii znak zwycięstwa zwycięstwo
+drawn:ok-hand	Dłoń z gestem OK	dłoń dobre idealnie ok okej potwierdzenie racja ręka super tak w porządku zgoda znak OK
+drawn:raised-hand	Wzniesiona dłoń	dłoń ręka stop uwaga
+drawn:backhand-index-pointing-left	Dłoń z palcem wskazującym w lewo	lewa strona palec palec w lewo ręka tam w lewo wskazujący
+drawn:backhand-index-pointing-up	Dłoń z palcem wskazującym w górę	do góry góra palec palec w górę ręka w górę wskazujący
+drawn:backhand-index-pointing-down	Dłoń z palcem wskazującym w dół	dół na dół palec palec w dół ręka w dół wskazujący
+drawn:index-pointing-at-the-viewer	Palec wskazujący skierowany na patrzącego	ty wskazywanie
+drawn:skull	Czaszka	duch kościotrup potwór śmierć szkielet trupia czaszka
+drawn:skull-and-crossbones	Czaszka z piszczelami	czaszka duch kościotrup piraci piszczele potwór śmierć szkielet toksyczne trupia czaszka
+drawn:ghost	Duch	biały buźka duszek halloween język potwór wesoły duch
+drawn:alien	Ufoludek	bajka buźka fantasy kosmita kosmos obcy pozaziemski sci-fi szarak twarz ufo
+drawn:robot	Głowa robota	monstrum potwór robot twarz
+drawn:slightly-smiling-face	Lekko uśmiechnięta twarz	buźka haha hehe miły śmiech uśmiech wesoły
+drawn:grinning-face	Szeroko uśmiechnięta twarz	haha hehe roześmiana buźka śmiech uśmiech
+drawn:winking-face	Twarz puszczająca oko	buźka mrugnięcie oczko puszczać oko puszczenie oka zaczepka
+drawn:neutral-face	Neutralna twarz	buźka buźka bez wyrazu hm nic nie mam zdania nie obchodzi mnie wtf
+drawn:slightly-frowning-face	Lekko zachmurzona twarz	buźka ech grymas meh niezadowolenie niezadowolony smutek smutny
+drawn:crying-face	Płacząca twarz	buźka buźka ze łzą w oku łezka płacz przykro mi smutek
+drawn:face-with-tears-of-joy	Twarz ze łzami radości	absurd buźka haha hehe lol łza łzy łzy radości płacz śmiech śmieszne wesoły
+drawn:smiling-face-with-heart-eyes	Uśmiechnięta twarz z oczami w kształcie serca	buźka kocham miłość serca uśmiech zachwyt zakochany
+drawn:smiling-face-with-sunglasses	Uśmiechnięta twarz w okularach przeciwsłonecznych	buźka cool haha hehe lato luzak na luzie okulary szpaner uśmiech zadowolony
+drawn:thinking-face	Myśląca twarz	buźka hm hmm myślę zamyślony zastanawiam się zastanowienie
+drawn:astonished-face	Zadziwiona twarz	buźka och! zaskoczenie zaskoczona buźka zdziwienie
+drawn:sleeping-face	Śpiąca twarz	buźka chrapanie dobranoc drzemka noc nuda sen spać spanie śpiący twarz ziew zmęczenie zzz
+drawn:angry-face	Zagniewana twarz	buźka gniew rozgniewana buźka złość
+drawn:school	Szkoła	budynek zegar
+drawn:open-book	Otwarta książka	czytać książka nauka otwarta uczyć się
+drawn:closed-book	Zamknięta książka	książka zamknięta
+drawn:books	Książki	biblioteka czytać książka nauka
+drawn:notebook	Notes	notatnik szary zeszyt
+drawn:notebook-with-decorative-cover	Notes z dekoracyjną okładką	książka notatnik notes okładka ozdobna
+drawn:ledger	Skoroszyt	notatki notatnik zeszyt żółty
+drawn:bookmark	Zakładka	zaznaczenie
+drawn:bookmark-tabs	Karty zakładek	dokument indeksujące karta karty przekładka przekładki zakładek zakładka zakładki
+drawn:scroll	Zwój	edykt papier pergamin pismo
+drawn:page-facing-up	Strona	dokument kartka maszynopis pismo
+drawn:page-with-curl	Zawinięta strona	dokument kartka maszynopis strona zawinięta
+drawn:spiral-notepad	Kołonotatnik	na spirali notatki notatnik notes spirala
+drawn:memo	Notatka	kartka notatki ołówek papier pisać zapiski
+drawn:pencil	Ołówek	pisak rysować
+drawn:crayon	Kredka	rysować
+drawn:pen	Długopis	pióro
+drawn:fountain-pen	Wieczne pióro	pióro pisać stalówka wieczne
+drawn:black-nib	Pióro z czarną stalówką	pióro pisać stalówka z czarną stalówką ze stalówką
+drawn:paintbrush	Pędzel	malarstwo malować
+drawn:writing-hand	Pisząca dłoń	dłoń długopis pisać pisać odręcznie piszę ręka
+drawn:straight-ruler	Linijka	krawędź linia prosta
+drawn:triangular-ruler	Ekierka	linia linijka prosta trójkąt
+drawn:paperclip	Spinacz	biuro do papieru druciany spinać
+drawn:linked-paperclips	Złączone spinacze	biuro do papieru druciane papier spinać spinacz spinacze złączone
+drawn:pushpin	Pinezka	przypiąć
+drawn:round-pushpin	Okrągła pinezka	miejsce pinezka przypiąć szpilka z główką
+drawn:clipboard	Podkładka do pisania	do pisania kartka notes pisać pisanie podkładka referat
+drawn:abacus	Liczydło	abakus kalkulator liczyć obliczać obliczanie obliczenia
+drawn:input-numbers	Cyfry	1234 kalkulator liczby wprowadzać
+drawn:input-latin-letters	Litery (alfabet łaciński)	abc abecadło alfabet alfabet łaciński litery małe litery pierwsze litery wprowadzać
+drawn:input-latin-uppercase	Wielkie litery (alfabet łaciński)	abcd alfabet łaciński duże litery kapitaliki łacińskie litery pisać wielkie litery wielkimi literami wprowadzać
+drawn:input-latin-lowercase	Małe litery (alfabet łaciński)	abcd alfabet łaciński łacińskie litery małe litery małymi literami pisać wprowadzać
+drawn:input-symbols	Symbole	pisać wprowadzać znaki
+drawn:globe-showing-americas	Kula ziemska przedstawiająca Ameryki	Ameryka Ameryka Północna i Południowa Ameryki kula ziemska planeta świat Ziemia
+drawn:globe-showing-europe-africa	Kula ziemska przedstawiająca Europę i Afrykę	Afryka Europa kula ziemska planeta świat Ziemia
+drawn:globe-showing-asia-australia	Kula ziemska przedstawiająca Azję i Australię	Australia Azja kula ziemska planeta świat Ziemia
+drawn:world-map	Mapa świata	mapa świat
+drawn:compass	Kompas	kierunek magnetyczny magnetyzm nawigacja orientacja orientacja w terenie strony świata
+drawn:microscope	Mikroskop	laboratorium nauka obserwacja powiększenie
+drawn:telescope	Teleskop	luneta obserwacja powiększenie
+drawn:test-tube	Probówka	chemia chemik eksperyment laboratorium nauka
+drawn:alembic	Alembik	chemia kolba menzurka naczynie probówka szklane
+drawn:dna	Dna	biolog ewolucja gen genetyka geny życie
+drawn:artist-palette	Paleta malarska	farby kolory malarska malarz muzeum paleta sztuka
+drawn:musical-score	Partytura	klucz muzyka nuty pięciolinia wiolinowy
+drawn:performing-arts	Maski teatralne	maski teatr teatralne występ występować
+drawn:classical-building	Klasyczna budowla	budowla budynek klasyczny klasyka świątynia
+drawn:brain	Mózg	inteligentny myśleć
+drawn:puzzle-piece	Element układanki	element łączenie łamigłówka puzzle rebus układanka
+drawn:game-die	Kostka do gry	gra hazard kości kostka w kości
+drawn:student	Student	absolwent
+drawn:teacher	Nauczyciel	instruktor pedagog profesor
+drawn:bus	Autobus	autokar pojazd
+drawn:calendar	Kalendarz	data
+drawn:framed-picture	Obrazek w ramce	malarstwo muzeum obraz obrazek ramka sztuka w ramce
+drawn:artist	Artysta	malarz paleta
+drawn:musical-keyboard	Klawisze	fortepian instrument keyboard klawiatura muzyka pianino
+drawn:guitar	Gitara	instrument muzyka
+drawn:violin	Skrzypce	altówka grać instrument muzyczny muzyk muzyka orkiestra smyczek strunowy
+drawn:banjo	Banjo	instrument muzyka strunowy
+drawn:saxophone	Saksofon	instrument muzyka orkiestra
+drawn:trumpet	Trąbka	grać instrument muzyka orkiestra
+drawn:postal-horn	Trąbka pocztowa	poczta pocztowa pocztyliona róg trąbka
+drawn:accordion	Akordeon	bajan harmonia instrument klawisze koncertyna muzyka
+drawn:flute	Flet	dęty drewniany fujarka grać gwizdać instrument muzyka na flecie orkiestra piccolo pikolo piszczałka prosty
+drawn:drum	Bęben	bębenek grać muzyka
+drawn:long-drum	Konga	bęben bębenek bębnić instrument muzyka rytm tamburyn
+drawn:maracas	Marakasy	cza cza grzechotać grzechotki impreza instrument muzyka perkusja perkusyjny potrząsać taniec
+drawn:microphone	Mikrofon	karaoke muzyka śpiewać
+drawn:studio-microphone	Mikrofon studyjny	mikrofon muzyka nagrywać studio studyjny
+drawn:headphone	Słuchawki	muzyka słuchawka
+drawn:singer	Piosenkarz	aktor artysta gwiazda muzyka
+drawn:level-slider	Suwak miksera dźwięku	dźwięk dźwięku mikser miksera muzyka poziom suwak
+drawn:control-knobs	Pokrętła	gałki muzyka
+drawn:clapper-board	Klaps	film kino
+drawn:film-frames	Taśma filmowa	film filmowa kino klatki taśma
+drawn:ticket	Bilet	wstęp
+drawn:admission-tickets	Bilety wstępu	bilet wstęp
+drawn:woman-dancing	Tańcząca kobieta	impreza kobieta tancerka tańcząca tańczyć taniec zabawa zawód
+drawn:circus-tent	Namiot cyrkowy	cyrk namiot
+drawn:carousel-horse	Koń z karuzeli	karuzela konik
+drawn:statue-of-liberty	Statua Wolności	Stany Zjednoczone statua USA wolności
+drawn:satellite-antenna	Antena satelitarna	antena czasza kosmici nauka obcy satelita talerz
+drawn:satellite	Satelita	kosmos statek kosmiczny
+drawn:rocket	Rakieta	kosmiczny kosmos pojazd statek
+drawn:flying-saucer	Latający talerz	fantastyka kosmici kosmita latający sci-fi sf spodek talerz ufo
+drawn:astronaut	Astronauta	rakieta statek kosmiczny
+drawn:ringed-planet	Planeta z pierścieniami	pierścienie planeta saturn saturnowy
+drawn:milky-way	Droga Mleczna	gwiazdy niebo noc
+drawn:globe-with-meridians	Kula ziemska z południkami	glob globus kula ziemska z meridianami południki równoleżniki ziemia
+drawn:petri-dish	Płytka Petriego	badania bakteria bakterie biolog biologia kultura laboratorium szalka Petriego
+drawn:thermometer	Termometr	pogoda temperatura
+drawn:stethoscope	Stetoskop	lekarz medycyna praca serce
+drawn:syringe	Strzykawka	chory doktor lekarstwo lekarz pielęgniarka szczepienie szczepionka zastrzyk
+drawn:pill	Kapsułka	lek lekarstwo pigułka tabletka
+drawn:drop-of-blood	Kropla krwi	krew krwawienie krwiodawstwo medycyna menstruacja oddawanie krwi rana
+drawn:adhesive-bandage	Plaster	opatrunek
+drawn:crutch	Kula	ból kij laska niepełnosprawność pomoc w chodzeniu
+drawn:x-ray	Zdjęcie rentgenowskie	klatka piersiowa kości lekarz medycyna prześwietlenie rentgen szkielet
+drawn:anatomical-heart	Serce	anatomia bicie serca kardiologia mięsień sercowy narząd organ puls
+drawn:lungs	Płuca	klatka piersiowa narząd oddech oddychanie organ układ oddechowy wdech wydech
+drawn:tooth	Ząb	białe dentysta stomatolog zęby
+drawn:bone	Kość	kości pies szkielet
+drawn:eye	Oko	ciało
+drawn:ear	Ucho	ciało słyszeć
+drawn:nose	Nos	ciało
+drawn:scientist	Naukowiec	biolog chemik fizyk inżynier
+drawn:health-worker	Pracownik służby zdrowia	lekarz opieka zdrowotna terapeuta
+drawn:gear	Koło zębate	kółko skrzynia biegów zębate zębatka
+drawn:balance-scale	Waga szalkowa	ciężar narzędzie równowaga sprawiedliwość szalki waga ważyć zodiak
+drawn:bust-in-silhouette	Sylwetka popiersia	osoba sylwetka
+drawn:busts-in-silhouette	Sylwetki popiersi	osoby sylwetki
+drawn:speaking-head	Mówiąca głowa	głos mówić powiedzieć profil sylwetka
+drawn:baby	Niemowlę	bobas dziecko głowa
+drawn:child	Dziecko	głowa młoda młody osoba
+drawn:boy	Chłopiec	dziecko głowa młody
+drawn:girl	Dziewczynka	dziecko głowa młoda panna znak zodiaku zodiak
+drawn:person	Dorosły	człowiek głowa osoba płeć neutralna twarz
+drawn:man	Mężczyzna	głowa
+drawn:woman	Kobieta	głowa
+drawn:person-beard	Osoba z brodą	broda osoba
+drawn:older-person	Starsza osoba	babcia dziadek osoba siwa siwy stara starsza staruszek staruszka stary starzec
+drawn:old-man	Starszy mężczyzna	dziadek mężczyzna siwy starszy staruszek stary starzec
+drawn:old-woman	Starsza kobieta	babcia kobieta siwa stara starsza staruszka
+drawn:person-standing	Stojąca osoba	stać stoi
+drawn:person-walking	Idąca osoba	chodzenie idąca iść na piechotę osoba piechur pieszo spacer
+drawn:person-running	Biegnąca osoba	bieg biegacz biegaczka bieganie biegnąca maraton osoba pośpiech sport szybko w ruchu
+drawn:person-in-manual-wheelchair	Osoba na wózku inwalidzkim	dostępność wózek inwalidzki
+drawn:person-with-white-cane	Osoba z białą laską	dostępność niewidoma niewidomy
+drawn:people-hugging	Obejmujące się osoby	cześć do widzenia dzięki objęcia osoby pocieszenie przyjaźń przytulenie uścisk wsparcie
+drawn:handshake	Uścisk dłoni	cześć dłonie powitanie ręce ręka spotkanie tak uścisk zgoda
+drawn:pregnant-woman	Kobieta w ciąży	ciąża ciężarna kobieta w ciąży
+drawn:person-feeding-baby	Osoba karmiąca niemowlę	karmienie karmienie butelką karmienie piersią mama mężczyzna niemowlę osoba rodzic tata
+drawn:person-raising-hand	Osoba podnosząca rękę	gest halo hej osoba powitanie pozdrowienie ręka do góry witaj zgłaszać się zgłaszająca się
+drawn:person-shrugging	Osoba wzruszająca ramionami	bezradność nie wiem obojętność osoba osoba rozkładająca ręce wątpliwość wszystko jedno wzruszenie ramion
+drawn:person-in-lotus-position	Osoba w pozycji lotosu	joga medytacja osoba relaks siedząca siedzący siedzieć spokój w pozycji lotosu zen
+drawn:footprints	Ślady stóp	odciski stóp ślady stopy
+drawn:judge	Sędzia	orzekać
+drawn:farmer	Rolnik	farmer ogrodnik
+drawn:cook	Kucharz	szef kuchni
+drawn:mechanic	Mechanik	elektryk hydraulik
+drawn:factory-worker	Pracownik fabryki	fabryka montażysta pracownik
+drawn:office-worker	Pracownik biurowy	architekt biznesmen menedżer praca biurowa
+drawn:technologist	Technolog	deweloper oprogramowanie programista wynalazca
+drawn:pilot	Pilot	pilotować samolot
+drawn:firefighter	Strażak	straż pożarna wóz strażacki
+drawn:police-officer	Policjant	areszt gliniarz mężczyzna oficer osoba policja praca zawód
+drawn:detective	Detektyw	mężczyzna praca śledczy szpieg zawód
+drawn:guard	Gwardzista	Anglia Londyn strażnik
+drawn:construction-worker	Budowlaniec	kask osoba praca robotnik w kasku zawód
+drawn:ninja	Ninja	najemnik niewidoczny osoba skradać się tajny agent ukryty wojna wojownik żołnierz
+drawn:person-with-crown	Osoba w koronie	korona król królewski monarcha szlachta
+drawn:person-superhero	Superbohater	bohater bohaterka dobro moc pozytywny siła superbohaterka superman supermoc supermoce
+drawn:person-mage	Mag	czarnoksiężnik czarnownica czarodziej fantasy magia
+drawn:santa-claus	Święty Mikołaj	boże narodzenie głowa gwiazdor legenda mężczyzna mikołaj praca święta święty mikołaj zawód
+drawn:waving-hand	Machająca dłoń	cześć dłoń halo hej machać pa papa powitanie pożegnanie ręka witaj
+drawn:clapping-hands	Klaskanie	brawa brawo klaskać oklaski ręce ręka
+drawn:raising-hands	Wzniesione ręce	dłonie hura hurra ręce super wzniesione
+drawn:heart-hands	Dłonie tworzące serce	<3 miłość serce
+drawn:open-hands	Otwarte dłonie	puste ręce ręce ręka złapać
+drawn:folded-hands	Złożone ręce	dziękuję modlitwa prosić ręka
+drawn:flexed-biceps	Napięty biceps	biceps ćwiczyć mięśnie muskularny muskuły ręka siła siłka silny siłownia
+drawn:foot	Stopa	kopnąć kopniak kostka nadepnąć stopy tupanie zdeptać
+drawn:eyes	Oczy	obserwacja obserwowanie oko twarz wow
+drawn:mouth	Usta	ciało wargi
+drawn:house	Dom	budynek mieszkalny
+drawn:house-with-garden	Dom z ogrodem	budynek dom drzewo ogród
+drawn:houses	Domki	domy osiedle
+drawn:derelict-house	Stary dom	budynek dom podupadły ruina stary zniszczony zrujnowany
+drawn:hut	Chata	chatka dom domek jurta okrągły przytulny schronienie strzecha
+drawn:office-building	Biurowiec	blok budynek
+drawn:department-store	Dom towarowy	budynek sklep supermarket
+drawn:convenience-store	Sklep całodobowy	budynek sklep
+drawn:factory	Fabryka	budynek produkcyjny zakład pracy
+drawn:hospital	Szpital	budynek lecznica lekarz medycyna
+drawn:bank	Bank	budynek
+drawn:hotel	Hotel	budynek
+drawn:post-office	Urząd pocztowy	budynek poczta
+drawn:stadium	Stadion	boisko mecz
+drawn:building-construction	Dźwig budowlany	budowa dźwig roboty budowlane
+drawn:church	Kościół	chrześcijański krzyż religia świątynia
+drawn:mosque	Meczet	islam muzułmanin religia świątynia
+drawn:synagogue	Synagoga	religia świątynia żyd żydowski
+drawn:hindu-temple	Świątynia hinduistyczna	hinduizm świątynia
+drawn:shinto-shrine	Świątynia shinto	japońska religia shinto świątynia
+drawn:kaaba	Kaaba	islam muzułmanin religia
+drawn:wedding	Ślub	kaplica kościół miłość serce uroczystość
+drawn:castle	Zamek	budynek europejski średniowiecze
+drawn:japanese-castle	Japoński zamek	budynek japoński zamek
+drawn:tokyo-tower	Tokyo Tower	tokio tokyo wieża
+drawn:fountain	Fontanna	
+drawn:tent	Namiot	kemping obóz pole namiotowe
+drawn:camping	Kemping	kamping namiot obóz wakacje
+drawn:ferris-wheel	Diabelski młyn	diabelski karuzela młyn park rozrywki wesołe miasteczko
+drawn:roller-coaster	Kolejka górska	park rozrywki rollercoaster wesołe miasteczko
+drawn:playground-slide	Zjeżdżalnia	park rozrywki plac zabaw ślizgawka wesołe miasteczko zabawa
+drawn:cityscape	Drapacze chmur	miasto wieżowce
+drawn:cityscape-at-dusk	Miasto o zmierzchu	budynki miasto wieżowce zachód słońca zmierzch
+drawn:night-with-stars	Noc z gwiazdami	gwiazdy miasto noc rozgwieżdżone niebo
+drawn:bridge-at-night	Most nocą	most most w nocy
+drawn:foggy	Zamglenie	mgła mglisto most podróż pogoda zamglone
+drawn:sunrise	Wschód słońca	brzask słońce
+drawn:sunrise-over-mountains	Wschód słońca zza gór	góry ranek słońce świt wschód
+drawn:sunset	Zachód słońca	budynki miasto zmierzch
+drawn:beach-with-umbrella	Parasol na plaży	lato morze parasol piasek plaża wakacje
+drawn:desert	Pustynia	
+drawn:desert-island	Bezludna wyspa	bezludna palma pusta pustynia samotna tropiki wyspa
+drawn:national-park	Park narodowy	natura park przyroda
+drawn:mount-fuji	Góra Fudżi	Fudżi góra natura
+drawn:hot-springs	Gorące źródła	gorące para woda źródło
+drawn:motorway	Autostrada	droga szybkiego ruchu
+drawn:railway-track	Tor kolejowy	kolej pociąg szyny tor tory
+drawn:station	Stacja	dworzec kolej kolejowa pociąg podróż pojazd
+drawn:map-of-japan	Mapa Japonii	japonia mapa
+drawn:soccer-ball	Piłka nożna	futbolówka mecz nożna piłka sport
+drawn:basketball	Koszykówka	do kosza do koszykówki kosz koszykowa piłka sport
+drawn:american-football	Futbol amerykański	amerykański do futbolu amerykańskiego futbol piłka sport
+drawn:baseball	Baseball	mecz piłka sport
+drawn:softball	Softball	piłka sport tenis
+drawn:volleyball	Siatkówka	do siatki do siatkówki piłka siatka siatkowa sport
+drawn:rugby-football	Piłka do rugby	do rugby piłka rugby sport
+drawn:tennis	Tenis	do tenisa piłka rakieta sport tenisowa
+drawn:badminton	Badminton	gra lotka paletki rakieta sport zabawa
+drawn:ping-pong	Tenis stołowy	paletka piłeczka ping pingpong pong rakietka sport stołowy tenis
+drawn:lacrosse	Lacrosse	bramka kij piłka sport
+drawn:cricket-game	Krykiet	do krykieta kij piłka sport
+drawn:field-hockey	Hokej na trawie	boisko hokej kijek mecz na trawie piłka sport
+drawn:ice-hockey	Hokej na lodzie	hokej kijek krążek lód na lodzie sport zima
+drawn:curling-stone	Kamień do curlingu	curling do curlingu gra kamień sport
+drawn:bowling	Kręgle	bowling kula sport
+drawn:pool-8-ball	Bila 8	8 bila bilard gra kula kula bilardowa
+drawn:flying-disc	Frisbee	dysk frizbi sport
+drawn:boxing-glove	Rękawica bokserska	boks rękawica sport zawody
+drawn:goal-net	Bramka	gol mecz sport zawody
+drawn:flag-in-hole	Flaga w dołku	golf otwór pole golfowe sport
+drawn:bullseye	Strzał w 10	cel dziesiątka gra lotki strzał trafienie w 10 w dziesiątkę zabawa
+drawn:fishing-pole	Wędka	łowienie ryb wędka z rybą złowić
+drawn:diving-mask	Maska do nurkowania	akwalung do nurkowania maska nurkowanie snorkeling snurkowanie sport z rurką
+drawn:ice-skate	But z łyżwą	figurówki lód lodowisko łyżwa łyżwiarstwo sport zawody
+drawn:roller-skate	Wrotka	jazda na rolkach łyżworolki rolki sport wrotkarstwo wrotki
+drawn:skateboard	Deskorolka	deska kółka skate skateboard skater
+drawn:skis	Narty	śnieg sport stok zima
+drawn:sled	Sanie	sanki śnieg sport zabawa zima
+drawn:kite	Latawiec	latanie na wietrze wiatr
+drawn:person-biking	Osoba na rowerze	kolarka kolarz na rowerze osoba rower rowerzysta rowerzystka sport wyścig
+drawn:person-mountain-biking	Osoba na rowerze górskim	górska górski kolarka kolarz na rowerze górskim osoba rower rowerzysta rowerzystka sport wyścig
+drawn:person-swimming	Pływająca osoba	basen kraulem na basenie osoba pływak pływanie sport triathlon woda zawody
+drawn:person-surfing	Surfująca osoba	deska fala morze ocean osoba sport surfer surferka surfing surfująca
+drawn:person-rowing-boat	Osoba wiosłująca w łodzi	łódka łódź osoba w łodzi wiosłowanie wiosłująca zawody
+drawn:person-playing-water-polo	Osoba grająca w piłkę wodną	grająca osoba piłka piłkarka piłkarz sport w piłkę wodną woda wodna wodny
+drawn:person-lifting-weights	Osoba podnosząca ciężary	atleta atletka ciężarów ciężarowiec osoba podnosząca ciężary podnoszenie siłowy sport sztanga trening zawody
+drawn:person-climbing	Osoba wspinająca się	osoba skałki sport wspinacz wspinaczka wspinająca się
+drawn:person-golfing	Osoba grająca w golfa	golf golfista golfistka grająca w golfa osoba
+drawn:person-fencing	Osoba uprawiająca szermierkę	sport szermierka szermierz szpada zawody
+drawn:person-wrestling	Osoby uprawiające zapasy	na ringu osoby sport uprawiające zapasy walka wrestlerki wrestlerzy wrestling zapaśnicy zapaśniczka zapaśniczki zapaśnik zapasy
+drawn:person-cartwheeling	Osoba robiąca gwiazdę	akrobatyka gimnastyczka gimnastyk gimnastyka gwiazda osoba przerzut bokiem robiąca gwiazdę robić gwiazdę sport
+drawn:person-bouncing-ball	Osoba kozłująca piłkę	koszykarka koszykarz koszykówka kozłować kozłująca piłkę mecz osoba piłka sport
+drawn:person-playing-handball	Osoba grająca w piłkę ręczną	grająca osoba piłka piłką piłkarka piłkarz ręczna ręczny rzut sport szczypiorniak szczypiornista szczypiornistka w piłkę ręczną
+drawn:person-juggling	Żonglująca osoba	cyrk osoba spryt wielozadaniowość zarządzanie żongler żonglerka żonglowanie żonglująca
+drawn:horse-racing	Wyścigi konne	dżokej jeździec koń konne sport wyścigi zawody
+drawn:skier	Narciarz	narty śnieg sport stok zawody zima
+drawn:snowboarder	Snowboardzista	snowboard sport zima
+drawn:man-dancing	Tańczący mężczyzna	impreza mężczyzna tancerz tańczący tańczyć taniec zabawa zawód
+drawn:canoe	Kajak	biwak jezioro łódka łódź wakacje
+drawn:sailboat	Żaglówka	jacht łódka łódź morze statek wakacje
+drawn:parachute	Spadochron	lotnia lotniarstwo motorową paralotnia parasailing skydiving spadochroniarstwo sport za łodzią
+drawn:video-game	Gra wideo	do gier gamepad gra konsola kontroler pad
+drawn:joystick	Dżojstik	gra gra komputerowa gra wideo joystick
+drawn:slot-machine	Automat do gier	automat do gry gra hazard jednoręki bandyta kasyno
+drawn:chess-pawn	Pionek	szachy
+drawn:joker	Dżoker	gra joker karta
+drawn:mahjong-red-dragon	Madżong: czerwony smok	czerwony gra kafelek madżong mahjong smok
+drawn:flower-playing-cards	Gra karciana hanafuda	gra hanafuda japońska karciana karta kwiat
+drawn:yo-yo	Jojo	zabawka
+drawn:water-pistol	Pistolet na wodę	broń broń palna pistolet rewolwer
+drawn:mirror-ball	Kula dyskotekowa	dyskoteka migotanie przyjęcie taniec
+drawn:piata	Piniata	cinco de mayo cukierki meksyk pinata święto tradycja zabawa
+drawn:party-popper	Tuba z konfetti	bal impreza konfetti uroczystość
+drawn:confetti-ball	Kula z konfetti	bal impreza konfetti uroczystość
+drawn:fireworks	Fajerwerki	nowy rok obchody ognie petardy święta sylwester sztuczne zimne
+drawn:sparkler	Zimne ognie	fajerwerki nowy rok obchody ognie petardy święta sylwester sztuczne zimne
+drawn:firecracker	Petarda	dynamit fajerwerki iskra materiał materiały ogień petardy trotyl wybuch wybuchowe wybuchowy
+drawn:christmas-tree	Choinka bożonarodzeniowa	bombki boże narodzenie choinka drzewko święta
+drawn:jack-o-lantern	Dynia na halloween	dynia halloween
+drawn:pine-decoration	Japońska dekoracja kadomatsu	bambus roślina sosna
+drawn:tanabata-tree	Drzewko na Tanabata	bambus drzewo drzewo życzeń japońskie tanabata życzenia
+drawn:carp-streamer	Flaga w kształcie karpia	flaga ryby
+drawn:japanese-dolls	Japońskie lalki	Japonia lalki
+drawn:wind-chime	Dzwonek wietrzny	dzwonek dzwonki wietrzny
+drawn:moon-viewing-ceremony	Ceremonia oglądania księżyca	Jugoya księżyc podziwiać święto podziwiania księżyca świętować tsukimi
+drawn:red-envelope	Czerwona koperta	chiny hong bao hóngbāo lai see na szczęście pieniądze podarunek prezent szczęście wdzięczność
+drawn:reminder-ribbon	Wstążka pamięci	upamiętnić uroczystość wstążka
+drawn:automobile	Samochód	auto pojazd
+drawn:oncoming-automobile	Nadjeżdżający samochód	auto nadjeżdżające auto nadjeżdżający pojazd pojazd samochód
+drawn:sport-utility-vehicle	Samochód SUV	auto pojazd samochód sport SUV wypoczynkowy
+drawn:pickup-truck	Pick-up	auto furgonetka pikap półciężarówka półtonówka przewozić samochód
+drawn:taxi	Taksówka	auto pojazd samochód taryfa taxi żółta żółty
+drawn:oncoming-taxi	Nadjeżdżająca taksówka	auto nadjeżdżać nadjeżdżająca pojazd samochód taksówka taryfa taxi żółta żółty
+drawn:police-car	Samochód policyjny	auto patrol pojazd policja radiowóz
+drawn:oncoming-police-car	Nadjeżdżający radiowóz	auto patrol pojazd policja radiowóz samochód samochód policyjny
+drawn:ambulance	Karetka pogotowia	ambulans auto erka karetka pogotowie pojazd samochód
+drawn:fire-engine	Samochód strażacki	auto pojazd pożar samochód straż pożarna wóz strażacki
+drawn:oncoming-bus	Nadjeżdżający autobus	autobus nadjeżdżać nadjeżdżający pojazd przód samochód
+drawn:trolleybus	Trolejbus	autobus elektryczny pojazd
+drawn:minibus	Minibus	auto bus busik pojazd samochód
+drawn:delivery-truck	Samochód dostawczy	auto ciężarówka dostawa dostawczy pojazd samochód
+drawn:articulated-lorry	Samochód ciężarowy	auto ciężarówka dostawczy pojazd samochód tir
+drawn:tractor	Ciągnik	pojazd rolniczy rolnik traktor
+drawn:racing-car	Samochód wyścigowy	auto formuła 1 pojazd samochód wyścigi
+drawn:motorcycle	Motocykl	motor wyścigi
+drawn:motor-scooter	Skuter	motor pojazd
+drawn:auto-rickshaw	Autoriksza	tuk-tuk
+drawn:bicycle	Rower	pojazd rowerek
+drawn:kick-scooter	Hulajnoga	pojazd
+drawn:manual-wheelchair	Wózek inwalidzki ręczny	dostępność wózek inwalidzki
+drawn:motorized-wheelchair	Wózek inwalidzki elektryczny	dostępność elektryczny wózek inwalidzki
+drawn:locomotive	Lokomotywa	ciuchcia kolej pociąg podróż pojazd stara lokomotywa
+drawn:railway-car	Wagon kolejowy	elektryczny kolejowy pociąg pojazd szynowy tramwaj wagon
+drawn:high-speed-train	Szybki pociąg	kolej pendolino pociąg pojazd shinkansen szybki szynowy
+drawn:bullet-train	Szybki pociąg z zaokrąglonym przodem	kolej pendolino pociąg pojazd shinkansen szybki szynowy
+drawn:train	Pociąg	kolej podróż pojazd
+drawn:metro	Metro	kolejka pociąg pojazd tunel
+drawn:light-rail	Kolej miejska	kolej kolejka metro miejska pociąg podmiejska podmiejski pojazd
+drawn:tram	Tramwaj	pociąg pojazd szynowy trolejbus
+drawn:tram-car	Wagon tramwajowy	pojazd szynowy tramwaj tramwajowy trolejbus wagon
+drawn:monorail	Kolej jednoszynowa	jednoszynowa kolej pojazd szynowy
+drawn:mountain-railway	Kolej górska	górska górski góry kolej kolejka pojazd wagon
+drawn:suspension-railway	Kolej podwieszana	kolej pociąg podwieszana pojazd
+drawn:mountain-cableway	Górska kolej linowa	gondola gondolowa górska góry kolej kolejka linowa podwieszana wagonik wyciąg
+drawn:aerial-tramway	Kolej linowa	gondola gondolowa kolej kolejka linowa podwieszana wagonik
+drawn:airplane	Samolot	podróż pojazd
+drawn:small-airplane	Mały samolot	awionetka mały samolot
+drawn:airplane-departure	Odlot samolotu	odlot odprawa podróż pojazd samolot samolotu start wylot
+drawn:airplane-arrival	Przylot samolotu	lądowanie podróż pojazd przylot samolot samolotu
+drawn:helicopter	Helikopter	pojazd śmigłowiec
+drawn:speedboat	Ścigacz wodny	łódka łódź motorówka ścigacz wodny
+drawn:motor-boat	Motorówka	łódka łódź motorowa statek
+drawn:ferry	Prom	łódka łódź pasażerski statek
+drawn:passenger-ship	Statek pasażerski	łódka łódź pasażerski statek
+drawn:ship	Statek	łódka łódź pasażerski
+drawn:anchor	Kotwica	morze ocean okręt przyrząd statek
+drawn:ring-buoy	Koło ratunkowe	bezpieczeństwo pływak pływanie ratunek
+drawn:wheel	Koło pojazdu	koło kręcić opona samochód
+drawn:horizontal-traffic-light	Pozioma sygnalizacja uliczna	drogowe pozioma światła świetlna sygnalizacja uliczna
+drawn:vertical-traffic-light	Pionowa sygnalizacja uliczna	drogowe pionowa światła świetlna sygnalizacja uliczna
+drawn:police-car-light	Kogut policyjny	kogut lampa obrotowa policja policyjny sygnalizator świetlny
+drawn:bus-stop	Przystanek autobusowy	przystanek
+drawn:briefcase	Teczka	aktówka biuro neseser
+drawn:file-folder	Folder	dokumenty katalog teczka
+drawn:open-file-folder	Otwarty folder	dokumenty folder katalog otwarty teczka
+drawn:card-index-dividers	Rozdzielacze kartoteki	dokumenty kartoteka kartoteki karty podział rozdzielacze teczki
+drawn:card-file-box	Pudełko-kartoteka	dokumenty indeks kartoteka karty pudełko
+drawn:file-cabinet	Szafka-kartoteka	dokumenty indeks kartoteka karty szafka szuflady
+drawn:wastebasket	Kosz na śmieci	kosz na śmieci odpadki śmieci śmietnik
+drawn:card-index	Wizytownik	wizytówka wizytówki
+drawn:tear-off-calendar	Kalendarz z wyrywanymi kartkami	data kalendarz spirala z wyrywanymi kartkami zdzierany
+drawn:spiral-calendar	Kalendarz na spirali	kalendarz na spirali notatnik notes spirala
+drawn:newspaper	Gazeta	wiadomości
+drawn:rolled-up-newspaper	Zwinięta gazeta	gazeta papier rulon zrolowana zwinięta zwitek
+drawn:chart-increasing	Wykres wzrostu	akcje hossa rosnący rynek byka tendencja trend wykres wzrost wzrostowa wzrostu zwyżkowa zwyżkowy
+drawn:chart-decreasing	Wykres spadku	akcje bessa malejący rynek niedźwiedzia spadek spadkowa spadku strata tendencja trend wykres zniżkowa zniżkowy
+drawn:bar-chart	Wykres słupkowy	diagram słupek słupkowy wykres
+drawn:chart-increasing-with-yen	Wykres wzrostu z symbolem jena	bank jen pieniądze rynek trend wzrostowy waluta wykres wzrost
+drawn:e-mail	E-mail	email list mail poczta elektroniczna
+drawn:incoming-envelope	Koperta przychodząca	e-mail email koperta list mail poczta przychodząca wiadomość
+drawn:envelope-with-arrow	Koperta ze strzałką	e-mail email koperta list mail odebrać poczta przychodząca wiadomość ze strzałką
+drawn:outbox-tray	Skrzynka nadawcza	e-mail email list mail na listy nadawać nadawcza pocztowa skrzynka wysyłać ze strzałką
+drawn:inbox-tray	Skrzynka odbiorcza	e-mail email list mail na listy odbierać odbiorcza otrzymywać pocztowa skrzynka ze strzałką
+drawn:ballot-box-with-ballot	Urna wyborcza z głosem	głos głosować urna wyborcza wybory z głosem
+drawn:ribbon	Wstążka	kokarda kokardka ozdoba podarunek prezent
+drawn:nazar-amulet	Amulet nazar	amulet błękitne charms fatimy koralik nazar niebieski oko paciorek proroka talizman złe oko
+drawn:hamsa	Chamsa	amulet dłoń dłoń Fatimy dłoń z okiem Fatima Miriam ochrona ręka Fatimy ręka Miriam ręka z okiem

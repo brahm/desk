@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Show the shapes in one list with a title for each category (#547)
+
+##### What this changes
+
+The popover of the Shape button has the form of the approved mockup, in Desk Writer, Desk Tables and Desk Slides.
+
+- A search, a row of categories and one list that scrolls take the place of a page for each category. A click on a category goes to its title.
+- The Suggestions come first: the twelve shapes used last, and Reset.
+- Basic has the sixteen shapes of iWork in its order. The text box, the line, the line with an arrowhead and the connection line are now among them.
+- My Shapes is at the end, with the names of the shapes, and only while one is saved.
+- Save to My Shapes saves at once, then asks for a name and shows the shape in the library. Delete asks first.
+- The arrow keys go from shape to shape. The Menu key and a long press open the menu that only a right click opened.
+
+This is the eighth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- Eighteen rows of the surveys of the three apps have a new text or verdict, about OBJ-08, W113, T160 and S101.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-20 to AC-26.
+
+##### Decisions assumed
+
+- D-126: the shapes that the Suggestions start with, that the three apps share them, and that the arrows are in Symbols. The dialog of the name opens before the library, since a popover closes when a dialog opens.
+
+##### How it was tested
+
+- Four tests cover the Suggestions, the titles of the list, the order of a search and the arrow keys.
+- `tests/ui/writer.py` searches, goes to a category, inserts a shape and finds it first in the Suggestions. Then it saves a shape, names it and deletes it.
+- The popover was captured in Desk Writer and compared with mockup 64.
+- The unit tests of the apps, all the interface tests except the other scenarios of Desk Writer, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The file of My Shapes does not change. The shapes used last have a new file beside it.
+
+##### Left undone
+
+- The drawings of the sixteen categories are the next pull request of part 5, in C2.
+- The points of a path come after it, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the inventory of Desk Writer, the manual, the surveys of the three apps, and the records of the pull request before.
+
 #### Show the styles of an object six a page (#546)
 
 ##### What this changes

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 04:15+0000\n"
+"POT-Creation-Date: 2026-12-23 04:54+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Croatian\n"
@@ -38,7 +38,7 @@ msgstr "Započnite novu prezentaciju ili otvorite OpenDocument prezentaciju."
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:74 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Osnovni"
@@ -339,7 +339,7 @@ msgstr "Prikaži samo retke koji odgovaraju pravilima."
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:118
+#: crates/desk-ui/src/shape_popover.rs:120
 msgid "Categories"
 msgstr "Kategorije"
 
@@ -363,7 +363,7 @@ msgstr "Grafikoni"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:701
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokument"
@@ -471,7 +471,7 @@ msgstr "Pomakni _desno"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:734 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
 #: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
@@ -1024,7 +1024,7 @@ msgstr "Cijeli dokument"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
-#: crates/desk-ui/src/shape_popover.rs:716
+#: crates/desk-ui/src/shape_popover.rs:730
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "_Umetni"
@@ -1050,7 +1050,7 @@ msgid "Gray Ball"
 msgstr "Siva kugla"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:436
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Check Mark"
 msgstr "Kvačica"
 
@@ -1532,7 +1532,7 @@ msgstr "Zakošeni rubovi"
 msgid "Bar Shape"
 msgstr "Oblik trake"
 
-#: crates/desk-ui/src/chart_pane.rs:378
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/shape_library.rs:476
 msgid "Cylinder"
 msgstr "Valjak"
 
@@ -2736,7 +2736,7 @@ msgstr "_Manji"
 msgid "_Table"
 msgstr "_Tablica"
 
-#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:297
 msgid "Te_xt Box"
 msgstr "T_ekstno polje"
 
@@ -2752,7 +2752,7 @@ msgstr "Snimi z_vuk…"
 msgid "Image _Gallery"
 msgstr "_Galerija slika"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:148
 msgid "Dra_wing"
 msgstr "_Crtež"
 
@@ -2866,7 +2866,7 @@ msgstr "Dodaj pove_zano tekstno polje"
 msgid "Draw with Pen"
 msgstr "Crtaj perom"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:147
 msgid "Pe_n"
 msgstr "_Pero"
 
@@ -2874,7 +2874,7 @@ msgstr "_Pero"
 msgid "S_traight Connection Line"
 msgstr "Ra_vna spojna linija"
 
-#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:310
 msgid "C_urved Connection Line"
 msgstr "Za_krivljena spojna linija"
 
@@ -3866,7 +3866,7 @@ msgstr "Bilješka"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:582
+#: crates/desk-ui/src/shape_library.rs:736
 msgid "Bookmark"
 msgstr "Knjižna oznaka"
 
@@ -4206,8 +4206,8 @@ msgid "Open at _Once"
 msgstr "O_tvori odmah"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
-#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1396
+#: crates/desk-ui/src/shape_library.rs:1711
 #: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:378
@@ -4764,6 +4764,7 @@ msgid "Economics"
 msgstr "Ekonomija"
 
 #: crates/desk-ui/src/export_dialog.rs:72
+#: crates/desk-ui/src/shape_library.rs:81
 msgid "Education"
 msgstr "Obrazovanje"
 
@@ -4809,7 +4810,7 @@ msgid "Music"
 msgstr "Glazba"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:51
+#: crates/desk-ui/src/shape_library.rs:78
 msgid "Nature"
 msgstr "Priroda"
 
@@ -4834,6 +4835,7 @@ msgid "Religion"
 msgstr "Religija"
 
 #: crates/desk-ui/src/export_dialog.rs:89
+#: crates/desk-ui/src/shape_library.rs:83
 msgid "Science"
 msgstr "Znanost"
 
@@ -5989,7 +5991,7 @@ msgid "3D Object"
 msgstr "3D objekt"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:76 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "Objekti"
@@ -7449,7 +7451,7 @@ msgstr ""
 "primijeni"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/shape_library.rs:712
 msgid "Tag"
 msgstr "Etiketa"
 
@@ -8114,7 +8116,7 @@ msgstr "Bez sjene"
 msgid "Frames"
 msgstr "Okviri"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:455
 msgid "Frame"
 msgstr "Okvir"
 
@@ -8162,7 +8164,7 @@ msgstr "Zaobljeni"
 msgid "Open Arrow"
 msgstr "Otvorena strelica"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:558
 msgid "Notched Arrow"
 msgstr "Zarezana strelica"
 
@@ -8468,477 +8470,621 @@ msgstr "Uvlaka"
 msgid "Margins"
 msgstr "Margine"
 
-#: crates/desk-ui/src/shape_library.rs:49
+#: crates/desk-ui/src/shape_library.rs:75
 msgid "Geometry"
 msgstr "Geometrija"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:77
+msgid "Animals"
+msgstr "Životinje"
+
+#: crates/desk-ui/src/shape_library.rs:79
+msgid "Food"
+msgstr "Hrana"
+
+#: crates/desk-ui/src/shape_library.rs:80
 msgid "Symbols"
 msgstr "Simboli"
 
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:82
+msgid "Arts"
+msgstr "Umjetnost"
+
+#: crates/desk-ui/src/shape_library.rs:84
+msgid "People"
+msgstr "Ljudi"
+
+#: crates/desk-ui/src/shape_library.rs:85
+msgid "Places"
+msgstr "Mjesta"
+
+#: crates/desk-ui/src/shape_library.rs:86
+msgid "Activities"
+msgstr "Aktivnosti"
+
+#: crates/desk-ui/src/shape_library.rs:87
+msgid "Transportation"
+msgstr "Prijevoz"
+
+#: crates/desk-ui/src/shape_library.rs:88
+msgid "Work"
+msgstr "Posao"
+
+#: crates/desk-ui/src/shape_library.rs:89
+msgid "Ornaments"
+msgstr "Ukrasi"
+
+#: crates/desk-ui/src/shape_library.rs:90
 msgid "My Shapes"
 msgstr "Moji oblici"
 
-#: crates/desk-ui/src/shape_library.rs:203
+#: crates/desk-ui/src/shape_library.rs:298
 msgid "words write"
 msgstr "riječi pisati"
 
-#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:301
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "_Linija"
 
-#: crates/desk-ui/src/shape_library.rs:206
-#: crates/desk-ui/src/shape_library.rs:210
+#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:305
 msgid "stroke rule"
 msgstr "potez ravnalo crta"
 
-#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/shape_library.rs:304
 #: crates/desk-ui/src/window/header.rs:792
 msgid "Line with _Arrowhead"
 msgstr "Linija sa _strelicom"
 
-#: crates/desk-ui/src/shape_library.rs:216
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "join connector link"
 msgstr "spojiti poveznik veza"
 
-#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/shape_library.rs:316
 #: crates/desk-ui/src/window/objects.rs:572
 msgid "_Rectangle"
 msgstr "Pr_avokutnik"
 
-#: crates/desk-ui/src/shape_library.rs:222
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "square box"
 msgstr "kvadrat kutija"
 
-#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/shape_library.rs:322
 #: crates/desk-ui/src/window/objects.rs:573
 msgid "Rounded Re_ctangle"
 msgstr "_Zaobljeni pravokutnik"
 
-#: crates/desk-ui/src/shape_library.rs:228
+#: crates/desk-ui/src/shape_library.rs:323
 msgid "square box button"
 msgstr "kvadrat kutija gumb"
 
-#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/shape_library.rs:328
 #: crates/desk-ui/src/window/objects.rs:574
 msgid "_Oval"
 msgstr "_Elipsa"
 
-#: crates/desk-ui/src/shape_library.rs:234
+#: crates/desk-ui/src/shape_library.rs:329
 msgid "circle ellipse round"
 msgstr "krug elipsa okruglo"
 
-#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/shape_library.rs:334
 #: crates/desk-ui/src/window/objects.rs:575
 msgid "Tr_iangle"
 msgstr "_Trokut"
 
-#: crates/desk-ui/src/shape_library.rs:240
+#: crates/desk-ui/src/shape_library.rs:335
 msgid "pyramid"
 msgstr "piramida"
 
-#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/shape_library.rs:340
 #: crates/desk-ui/src/window/objects.rs:576
 msgid "Ri_ght Triangle"
 msgstr "Pravokutni t_rokut"
 
-#: crates/desk-ui/src/shape_library.rs:246
+#: crates/desk-ui/src/shape_library.rs:341
 msgid "triangle"
 msgstr "trokut"
 
-#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/shape_library.rs:344
 #: crates/desk-ui/src/window/objects.rs:578
 msgid "_Arrow"
 msgstr "_Strelica"
 
-#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/shape_library.rs:344
 msgid "right"
 msgstr "desno"
 
-#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/shape_library.rs:347
 #: crates/desk-ui/src/window/objects.rs:579
 msgid "Dou_ble Arrow"
 msgstr "_Dvostruka strelica"
 
-#: crates/desk-ui/src/shape_library.rs:253
+#: crates/desk-ui/src/shape_library.rs:348
 msgid "left right"
 msgstr "lijevo desno"
 
-#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/shape_library.rs:353
 #: crates/desk-ui/src/window/objects.rs:577
 msgid "_Diamond"
 msgstr "Rom_b"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:354
 msgid "rhombus lozenge"
 msgstr "romb dijamant"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:360
 #: crates/desk-ui/src/window/objects.rs:582
 msgid "_Quote Bubble"
 msgstr "_Oblačić govora"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:361
 msgid "speech talk comic balloon"
 msgstr "govor razgovor strip oblačić"
 
-#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/shape_library.rs:366
 #: crates/desk-ui/src/window/objects.rs:583
 msgid "Call_out"
 msgstr "Oblačić s _natpisom"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "speech talk balloon"
 msgstr "govor razgovor oblačić"
 
-#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/shape_library.rs:370
 #: crates/desk-ui/src/window/objects.rs:581
 msgid "_Polygon"
 msgstr "_Mnogokut"
 
-#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/shape_library.rs:370
 msgid "pentagon"
 msgstr "peterokut"
 
-#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/shape_library.rs:371
 #: crates/desk-ui/src/window/objects.rs:580
 msgid "_Star"
 msgstr "Zv_ijezda"
 
-#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/shape_library.rs:371
 msgid "favorite"
 msgstr "omiljeno"
 
-#: crates/desk-ui/src/shape_library.rs:277
+#: crates/desk-ui/src/shape_library.rs:373
 msgid "Hexagon"
 msgstr "Šesterokut"
 
-#: crates/desk-ui/src/shape_library.rs:277
+#: crates/desk-ui/src/shape_library.rs:373
 msgid "polygon six"
 msgstr "mnogokut šest"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:376
 msgid "Octagon"
 msgstr "Osmerokut"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:376
 msgid "polygon eight stop"
 msgstr "mnogokut osam stop"
 
-#: crates/desk-ui/src/shape_library.rs:285
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Four-Pointed Star"
 msgstr "Četverokraka zvijezda"
 
-#: crates/desk-ui/src/shape_library.rs:286
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "sparkle twinkle"
 msgstr "iskra svjetlucanje"
 
-#: crates/desk-ui/src/shape_library.rs:292
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Six-Pointed Star"
 msgstr "Šesterokraka zvijezda"
 
-#: crates/desk-ui/src/shape_library.rs:292
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "hexagram"
 msgstr "heksagram"
 
-#: crates/desk-ui/src/shape_library.rs:300
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "Burst"
 msgstr "Prasak"
 
-#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:397
 msgid "starburst seal badge explosion"
 msgstr "prasak pečat značka eksplozija"
 
-#: crates/desk-ui/src/shape_library.rs:310
+#: crates/desk-ui/src/shape_library.rs:406
 msgid "Trapezoid"
 msgstr "Trapez"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:407
 msgid "quadrilateral"
 msgstr "četverokut"
 
-#: crates/desk-ui/src/shape_library.rs:317
+#: crates/desk-ui/src/shape_library.rs:413
 msgid "Parallelogram"
 msgstr "Paralelogram"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:414
 msgid "quadrilateral slanted"
 msgstr "četverokut kosi"
 
-#: crates/desk-ui/src/shape_library.rs:324
+#: crates/desk-ui/src/shape_library.rs:420
 msgid "Cross"
 msgstr "Križ"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:421
 msgid "plus add"
 msgstr "plus dodaj"
 
-#: crates/desk-ui/src/shape_library.rs:332
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Semicircle"
 msgstr "Polukrug"
 
-#: crates/desk-ui/src/shape_library.rs:333
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "half circle arch dome"
 msgstr "pola kruga luk kupola"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:435
 msgid "Quarter Circle"
 msgstr "Četvrtina kruga"
 
-#: crates/desk-ui/src/shape_library.rs:340
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "pie wedge sector"
 msgstr "pita kriška isječak"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:442
 msgid "Ring"
 msgstr "Prsten"
 
-#: crates/desk-ui/src/shape_library.rs:347
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "donut circle hole"
 msgstr "krafna krug rupa"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:456
 msgid "border square hole"
 msgstr "obrub kvadrat rupa"
 
-#: crates/desk-ui/src/shape_library.rs:366
+#: crates/desk-ui/src/shape_library.rs:462
 msgid "Chevron"
 msgstr "Ševron"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:463
 msgid "arrow next step"
 msgstr "strelica sljedeće korak"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:470
+msgid "Brace"
+msgstr "Vitičasta zagrada"
+
+#: crates/desk-ui/src/shape_library.rs:477
+msgid "Cube"
+msgstr "Kocka"
+
+#: crates/desk-ui/src/shape_library.rs:478
+msgid "Cuboid"
+msgstr "Kvadar"
+
+#: crates/desk-ui/src/shape_library.rs:479
+msgid "Prism"
+msgstr "Prizma"
+
+#: crates/desk-ui/src/shape_library.rs:480
+msgid "Pyramid"
+msgstr "Piramida"
+
+#: crates/desk-ui/src/shape_library.rs:481
+msgid "Cone"
+msgstr "Stožac"
+
+#: crates/desk-ui/src/shape_library.rs:485
+msgid "Truncated Cone"
+msgstr "Krnji stožac"
+
+#: crates/desk-ui/src/shape_library.rs:492
+msgid "Tetrahedron"
+msgstr "Tetraedar"
+
+#: crates/desk-ui/src/shape_library.rs:499
+msgid "Octahedron"
+msgstr "Oktaedar"
+
+#: crates/desk-ui/src/shape_library.rs:506
+msgid "Decahedron"
+msgstr "Dekaedar"
+
+#: crates/desk-ui/src/shape_library.rs:513
+msgid "Dodecahedron"
+msgstr "Dodekaedar"
+
+#: crates/desk-ui/src/shape_library.rs:520
+msgid "Icosahedron"
+msgstr "Ikosaedar"
+
+#: crates/desk-ui/src/shape_library.rs:528
 msgid "Up Arrow"
 msgstr "Strelica gore"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:529
 msgid "north top"
 msgstr "sjever vrh"
 
-#: crates/desk-ui/src/shape_library.rs:381
+#: crates/desk-ui/src/shape_library.rs:535
 msgid "Down Arrow"
 msgstr "Strelica dolje"
 
-#: crates/desk-ui/src/shape_library.rs:382
+#: crates/desk-ui/src/shape_library.rs:536
 msgid "south bottom"
 msgstr "jug dno"
 
-#: crates/desk-ui/src/shape_library.rs:388
+#: crates/desk-ui/src/shape_library.rs:542
 msgid "Left Arrow"
 msgstr "Strelica lijevo"
 
-#: crates/desk-ui/src/shape_library.rs:389
+#: crates/desk-ui/src/shape_library.rs:543
 msgid "west back previous"
 msgstr "zapad natrag prethodno"
 
-#: crates/desk-ui/src/shape_library.rs:395
+#: crates/desk-ui/src/shape_library.rs:549
 msgid "Four-Way Arrow"
 msgstr "Strelica u četiri smjera"
 
-#: crates/desk-ui/src/shape_library.rs:396
+#: crates/desk-ui/src/shape_library.rs:550
 msgid "move cross directions"
 msgstr "pomakni križ smjerovi"
 
-#: crates/desk-ui/src/shape_library.rs:405
+#: crates/desk-ui/src/shape_library.rs:559
 msgid "right forward"
 msgstr "desno naprijed"
 
-#: crates/desk-ui/src/shape_library.rs:411
+#: crates/desk-ui/src/shape_library.rs:565
 msgid "Pointed Box"
 msgstr "Šiljasti okvir"
 
-#: crates/desk-ui/src/shape_library.rs:412
+#: crates/desk-ui/src/shape_library.rs:566
 msgid "pentagon arrow label step"
 msgstr "peterokut strelica natpis korak"
 
-#: crates/desk-ui/src/shape_library.rs:418
+#: crates/desk-ui/src/shape_library.rs:572
 msgid "U-Turn Arrow"
 msgstr "Strelica polukružnog okreta"
 
-#: crates/desk-ui/src/shape_library.rs:419
+#: crates/desk-ui/src/shape_library.rs:573
 msgid "back return curved"
 msgstr "natrag povratak zakrivljeno"
 
-#: crates/desk-ui/src/shape_library.rs:428
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Heart"
 msgstr "Srce"
 
-#: crates/desk-ui/src/shape_library.rs:429
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "love like valentine"
 msgstr "ljubav sviđa valentinovo"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "tick yes done right correct"
 msgstr "kvačica da gotovo točno ispravno"
 
-#: crates/desk-ui/src/shape_library.rs:443
+#: crates/desk-ui/src/shape_library.rs:597
 msgid "X Mark"
 msgstr "Oznaka X"
 
-#: crates/desk-ui/src/shape_library.rs:444
+#: crates/desk-ui/src/shape_library.rs:598
 msgid "cross no wrong close cancel"
 msgstr "križić ne pogrešno zatvori odustani"
 
-#: crates/desk-ui/src/shape_library.rs:451
+#: crates/desk-ui/src/shape_library.rs:605
 msgid "Lightning Bolt"
 msgstr "Munja"
 
-#: crates/desk-ui/src/shape_library.rs:452
+#: crates/desk-ui/src/shape_library.rs:606
 msgid "flash thunder power energy"
 msgstr "bljesak grom snaga energija"
 
-#: crates/desk-ui/src/shape_library.rs:458
+#: crates/desk-ui/src/shape_library.rs:612
 msgid "Warning"
 msgstr "Upozorenje"
 
-#: crates/desk-ui/src/shape_library.rs:459
+#: crates/desk-ui/src/shape_library.rs:613
 msgid "caution alert exclamation triangle"
 msgstr "oprez uzbuna uskličnik trokut"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:620
 msgid "Music Notes"
 msgstr "Glazbene note"
 
-#: crates/desk-ui/src/shape_library.rs:467
+#: crates/desk-ui/src/shape_library.rs:621
 msgid "song sound melody"
 msgstr "pjesma zvuk melodija"
 
-#: crates/desk-ui/src/shape_library.rs:476
+#: crates/desk-ui/src/shape_library.rs:630
 msgid "Speech Bubble"
 msgstr "Oblačić za razgovor"
 
-#: crates/desk-ui/src/shape_library.rs:477
+#: crates/desk-ui/src/shape_library.rs:631
 msgid "talk chat comment balloon"
 msgstr "razgovor čavrljanje komentar oblačić"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:636
 msgid "Sun"
 msgstr "Sunce"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:636
 msgid "sunny weather day light"
 msgstr "sunčano vrijeme dan svjetlo"
 
-#: crates/desk-ui/src/shape_library.rs:486
+#: crates/desk-ui/src/shape_library.rs:640
 msgid "Moon"
 msgstr "Mjesec"
 
-#: crates/desk-ui/src/shape_library.rs:487
+#: crates/desk-ui/src/shape_library.rs:641
 msgid "crescent night"
 msgstr "polumjesec noć"
 
-#: crates/desk-ui/src/shape_library.rs:494
+#: crates/desk-ui/src/shape_library.rs:648
 msgid "Cloud"
 msgstr "Oblak"
 
-#: crates/desk-ui/src/shape_library.rs:495
+#: crates/desk-ui/src/shape_library.rs:649
 msgid "weather sky"
 msgstr "vrijeme nebo"
 
-#: crates/desk-ui/src/shape_library.rs:502
+#: crates/desk-ui/src/shape_library.rs:656
 msgid "Drop"
 msgstr "Kap"
 
-#: crates/desk-ui/src/shape_library.rs:503
+#: crates/desk-ui/src/shape_library.rs:657
 msgid "water rain teardrop liquid"
 msgstr "voda kiša suza tekućina"
 
-#: crates/desk-ui/src/shape_library.rs:510
+#: crates/desk-ui/src/shape_library.rs:664
 msgid "Leaf"
 msgstr "List biljke"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:665
 msgid "plant green"
 msgstr "biljka zeleno"
 
-#: crates/desk-ui/src/shape_library.rs:517
+#: crates/desk-ui/src/shape_library.rs:671
 msgid "Tree"
 msgstr "Stablo"
 
-#: crates/desk-ui/src/shape_library.rs:518
+#: crates/desk-ui/src/shape_library.rs:672
 msgid "pine fir forest christmas"
 msgstr "bor jela šuma božić"
 
-#: crates/desk-ui/src/shape_library.rs:525
+#: crates/desk-ui/src/shape_library.rs:679
 msgid "Flower"
 msgstr "Cvijet"
 
-#: crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/shape_library.rs:680
 msgid "blossom petals plant"
 msgstr "cvat latice biljka"
 
-#: crates/desk-ui/src/shape_library.rs:532
+#: crates/desk-ui/src/shape_library.rs:686
 msgid "Mountains"
 msgstr "Planine"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:687
 msgid "hills peak landscape"
 msgstr "brda vrh krajolik"
 
-#: crates/desk-ui/src/shape_library.rs:540
+#: crates/desk-ui/src/shape_library.rs:694
 msgid "House"
 msgstr "Kuća"
 
-#: crates/desk-ui/src/shape_library.rs:541
+#: crates/desk-ui/src/shape_library.rs:695
 msgid "home building"
 msgstr "dom zgrada"
 
-#: crates/desk-ui/src/shape_library.rs:548
+#: crates/desk-ui/src/shape_library.rs:702
 msgid "page paper file sheet"
 msgstr "stranica papir datoteka list"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:708
 msgid "Folder"
 msgstr "Mapa"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:709
 msgid "directory files"
 msgstr "direktorij datoteke"
 
-#: crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/shape_library.rs:712
 msgid "label price"
 msgstr "oznaka cijena"
 
-#: crates/desk-ui/src/shape_library.rs:567
+#: crates/desk-ui/src/shape_library.rs:721
 msgid "Light Bulb"
 msgstr "Žarulja"
 
-#: crates/desk-ui/src/shape_library.rs:568
+#: crates/desk-ui/src/shape_library.rs:722
 msgid "idea lamp"
 msgstr "ideja svjetiljka"
 
-#: crates/desk-ui/src/shape_library.rs:575
+#: crates/desk-ui/src/shape_library.rs:729
 msgid "Shield"
 msgstr "Štit"
 
-#: crates/desk-ui/src/shape_library.rs:576
+#: crates/desk-ui/src/shape_library.rs:730
 msgid "security protection badge"
 msgstr "sigurnost zaštita značka"
 
-#: crates/desk-ui/src/shape_library.rs:583
+#: crates/desk-ui/src/shape_library.rs:737
 msgid "ribbon save"
 msgstr "vrpca spremi"
 
-#: crates/desk-ui/src/shape_library.rs:586
+#: crates/desk-ui/src/shape_library.rs:740
 msgid "Gear"
 msgstr "Zupčanik"
 
-#: crates/desk-ui/src/shape_library.rs:586
+#: crates/desk-ui/src/shape_library.rs:740
 msgid "settings cog wheel"
 msgstr "postavke kotačić"
 
-#: crates/desk-ui/src/shape_library.rs:590
+#: crates/desk-ui/src/shape_library.rs:744
 msgid "Padlock"
 msgstr "Lokot"
 
-#: crates/desk-ui/src/shape_library.rs:591
+#: crates/desk-ui/src/shape_library.rs:745
 msgid "lock security closed"
 msgstr "zaključaj sigurnost zatvoreno"
+
+#: crates/desk-ui/src/shape_library.rs:754
+msgid "Quatrefoil"
+msgstr "Četverolist"
+
+#: crates/desk-ui/src/shape_library.rs:758
+msgid "Trefoil"
+msgstr "Trolist"
+
+#: crates/desk-ui/src/shape_library.rs:762
+msgid "Scalloped Circle"
+msgstr "Valoviti krug"
+
+#: crates/desk-ui/src/shape_library.rs:769
+msgid "Beaded Ring"
+msgstr "Prsten od perli"
+
+#: crates/desk-ui/src/shape_library.rs:773
+msgid "Petals"
+msgstr "Latice"
+
+#: crates/desk-ui/src/shape_library.rs:777
+msgid "Laurel Branch"
+msgstr "Lovorova grančica"
+
+#: crates/desk-ui/src/shape_library.rs:784
+msgid "Laurel Wreath"
+msgstr "Lovorov vijenac"
+
+#: crates/desk-ui/src/shape_library.rs:788
+msgid "Banner"
+msgstr "Vrpca"
+
+#: crates/desk-ui/src/shape_library.rs:789
+msgid "Plaque"
+msgstr "Pločica"
+
+#: crates/desk-ui/src/shape_library.rs:793
+msgid "Divider with Diamonds"
+msgstr "Razdjelnik s rombovima"
+
+#: crates/desk-ui/src/shape_library.rs:800
+msgid "Divider with Dots"
+msgstr "Razdjelnik s točkama"
+
+#: crates/desk-ui/src/shape_library.rs:807
+msgid "Corner Ornament"
+msgstr "Kutni ukras"
+
+#: crates/desk-ui/src/shape_library.rs:814
+msgid "Interlaced Rings"
+msgstr "Isprepleteni prstenovi"
+
+#: crates/desk-ui/src/shape_library.rs:821
+msgid "Compass Rose"
+msgstr "Ruža vjetrova"
+
+#: crates/desk-ui/src/shape_library.rs:825
+msgid "Sunburst"
+msgstr "Sunčeve zrake"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8976,37 +9122,37 @@ msgstr "Položaj repa"
 msgid "Tail Length"
 msgstr "Duljina repa"
 
-#: crates/desk-ui/src/shape_popover.rs:100
 #: crates/desk-ui/src/shape_popover.rs:102
+#: crates/desk-ui/src/shape_popover.rs:104
 msgid "Search Shapes"
 msgstr "Traži oblike"
 
-#: crates/desk-ui/src/shape_popover.rs:129
+#: crates/desk-ui/src/shape_popover.rs:131
 msgid "Shapes"
 msgstr "Oblici"
 
-#: crates/desk-ui/src/shape_popover.rs:137
+#: crates/desk-ui/src/shape_popover.rs:139
 msgid "No Shapes Found"
 msgstr "Nije pronađen nijedan oblik"
 
-#: crates/desk-ui/src/shape_popover.rs:144
+#: crates/desk-ui/src/shape_popover.rs:146
 msgid "Connection L_ine"
 msgstr "Linija _veze"
 
-#: crates/desk-ui/src/shape_popover.rs:566
+#: crates/desk-ui/src/shape_popover.rs:580
 msgid "Suggestions"
 msgstr "Prijedlozi"
 
-#: crates/desk-ui/src/shape_popover.rs:573
+#: crates/desk-ui/src/shape_popover.rs:587
 msgid "Reset"
 msgstr "Vrati izvorno"
 
-#: crates/desk-ui/src/shape_popover.rs:574
-#: crates/desk-ui/src/shape_popover.rs:578
+#: crates/desk-ui/src/shape_popover.rs:588
+#: crates/desk-ui/src/shape_popover.rs:592
 msgid "Reset Suggestions"
 msgstr "Vrati izvorne prijedloge"
 
-#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:733 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "_Preimenuj…"
 

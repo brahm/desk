@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 04:15+0000\n"
+"POT-Creation-Date: 2026-12-23 04:54+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Ukrainian\n"
@@ -38,7 +38,7 @@ msgstr "Почніть нову презентацію або відкрийте
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:74 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Основний"
@@ -339,7 +339,7 @@ msgstr "Показувати лише рядки, що відповідають 
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:118
+#: crates/desk-ui/src/shape_popover.rs:120
 msgid "Categories"
 msgstr "Категорії"
 
@@ -363,7 +363,7 @@ msgstr "Діаграми"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:701
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Документ"
@@ -471,7 +471,7 @@ msgstr "Пе_ресунути праворуч"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:734 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
 #: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
@@ -1025,7 +1025,7 @@ msgstr "Увесь документ"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
-#: crates/desk-ui/src/shape_popover.rs:716
+#: crates/desk-ui/src/shape_popover.rs:730
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "Вс_тавити"
@@ -1051,7 +1051,7 @@ msgid "Gray Ball"
 msgstr "Сіра куля"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:436
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Check Mark"
 msgstr "Позначка"
 
@@ -1533,7 +1533,7 @@ msgstr "Скошені краї"
 msgid "Bar Shape"
 msgstr "Форма стовпчиків"
 
-#: crates/desk-ui/src/chart_pane.rs:378
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/shape_library.rs:476
 msgid "Cylinder"
 msgstr "Циліндр"
 
@@ -2737,7 +2737,7 @@ msgstr "_Менший"
 msgid "_Table"
 msgstr "_Таблиця"
 
-#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:297
 msgid "Te_xt Box"
 msgstr "Текстове _поле"
 
@@ -2753,7 +2753,7 @@ msgstr "Запи_сати звук…"
 msgid "Image _Gallery"
 msgstr "_Галерея зображень"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:148
 msgid "Dra_wing"
 msgstr "_Малюнок"
 
@@ -2867,7 +2867,7 @@ msgstr "Додати пов’_язане текстове поле"
 msgid "Draw with Pen"
 msgstr "Малювати пером"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:147
 msgid "Pe_n"
 msgstr "_Перо"
 
@@ -2875,7 +2875,7 @@ msgstr "_Перо"
 msgid "S_traight Connection Line"
 msgstr "Пряма _з’єднувальна лінія"
 
-#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:310
 msgid "C_urved Connection Line"
 msgstr "_Крива з’єднувальна лінія"
 
@@ -3867,7 +3867,7 @@ msgstr "Примітка"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:582
+#: crates/desk-ui/src/shape_library.rs:736
 msgid "Bookmark"
 msgstr "Закладка"
 
@@ -4207,8 +4207,8 @@ msgid "Open at _Once"
 msgstr "Відкривати _одразу"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
-#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1396
+#: crates/desk-ui/src/shape_library.rs:1711
 #: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:378
@@ -4764,6 +4764,7 @@ msgid "Economics"
 msgstr "Економіка"
 
 #: crates/desk-ui/src/export_dialog.rs:72
+#: crates/desk-ui/src/shape_library.rs:81
 msgid "Education"
 msgstr "Освіта"
 
@@ -4809,7 +4810,7 @@ msgid "Music"
 msgstr "Музика"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:51
+#: crates/desk-ui/src/shape_library.rs:78
 msgid "Nature"
 msgstr "Природа"
 
@@ -4834,6 +4835,7 @@ msgid "Religion"
 msgstr "Релігія"
 
 #: crates/desk-ui/src/export_dialog.rs:89
+#: crates/desk-ui/src/shape_library.rs:83
 msgid "Science"
 msgstr "Наука"
 
@@ -5990,7 +5992,7 @@ msgid "3D Object"
 msgstr "3D-об’єкт"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:76 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "Об’єкти"
@@ -7445,7 +7447,7 @@ msgstr ""
 "сторінка зберігає вміст, коли її шаблон застосовують знову"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/shape_library.rs:712
 msgid "Tag"
 msgstr "Мітка"
 
@@ -8110,7 +8112,7 @@ msgstr "Без тіні"
 msgid "Frames"
 msgstr "Рамки"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:455
 msgid "Frame"
 msgstr "Рамка"
 
@@ -8158,7 +8160,7 @@ msgstr "Заокруглена"
 msgid "Open Arrow"
 msgstr "Відкрита стрілка"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:558
 msgid "Notched Arrow"
 msgstr "Стрілка з вирізом"
 
@@ -8463,477 +8465,621 @@ msgstr "Відступ"
 msgid "Margins"
 msgstr "Поля"
 
-#: crates/desk-ui/src/shape_library.rs:49
+#: crates/desk-ui/src/shape_library.rs:75
 msgid "Geometry"
 msgstr "Геометрія"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:77
+msgid "Animals"
+msgstr "Тварини"
+
+#: crates/desk-ui/src/shape_library.rs:79
+msgid "Food"
+msgstr "Їжа"
+
+#: crates/desk-ui/src/shape_library.rs:80
 msgid "Symbols"
 msgstr "Символи"
 
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:82
+msgid "Arts"
+msgstr "Мистецтво"
+
+#: crates/desk-ui/src/shape_library.rs:84
+msgid "People"
+msgstr "Люди"
+
+#: crates/desk-ui/src/shape_library.rs:85
+msgid "Places"
+msgstr "Місця"
+
+#: crates/desk-ui/src/shape_library.rs:86
+msgid "Activities"
+msgstr "Заняття"
+
+#: crates/desk-ui/src/shape_library.rs:87
+msgid "Transportation"
+msgstr "Транспорт"
+
+#: crates/desk-ui/src/shape_library.rs:88
+msgid "Work"
+msgstr "Робота"
+
+#: crates/desk-ui/src/shape_library.rs:89
+msgid "Ornaments"
+msgstr "Орнаменти"
+
+#: crates/desk-ui/src/shape_library.rs:90
 msgid "My Shapes"
 msgstr "Мої фігури"
 
-#: crates/desk-ui/src/shape_library.rs:203
+#: crates/desk-ui/src/shape_library.rs:298
 msgid "words write"
 msgstr "слова писати"
 
-#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:301
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "_Лінія"
 
-#: crates/desk-ui/src/shape_library.rs:206
-#: crates/desk-ui/src/shape_library.rs:210
+#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:305
 msgid "stroke rule"
 msgstr "риска лінія"
 
-#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/shape_library.rs:304
 #: crates/desk-ui/src/window/header.rs:792
 msgid "Line with _Arrowhead"
 msgstr "Лінія зі _стрілкою"
 
-#: crates/desk-ui/src/shape_library.rs:216
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "join connector link"
 msgstr "з’єднати з’єднувач зв’язок"
 
-#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/shape_library.rs:316
 #: crates/desk-ui/src/window/objects.rs:572
 msgid "_Rectangle"
 msgstr "Пр_ямокутник"
 
-#: crates/desk-ui/src/shape_library.rs:222
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "square box"
 msgstr "квадрат коробка"
 
-#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/shape_library.rs:322
 #: crates/desk-ui/src/window/objects.rs:573
 msgid "Rounded Re_ctangle"
 msgstr "З_аокруглений прямокутник"
 
-#: crates/desk-ui/src/shape_library.rs:228
+#: crates/desk-ui/src/shape_library.rs:323
 msgid "square box button"
 msgstr "квадрат коробка кнопка"
 
-#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/shape_library.rs:328
 #: crates/desk-ui/src/window/objects.rs:574
 msgid "_Oval"
 msgstr "О_вал"
 
-#: crates/desk-ui/src/shape_library.rs:234
+#: crates/desk-ui/src/shape_library.rs:329
 msgid "circle ellipse round"
 msgstr "коло еліпс круглий"
 
-#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/shape_library.rs:334
 #: crates/desk-ui/src/window/objects.rs:575
 msgid "Tr_iangle"
 msgstr "_Трикутник"
 
-#: crates/desk-ui/src/shape_library.rs:240
+#: crates/desk-ui/src/shape_library.rs:335
 msgid "pyramid"
 msgstr "піраміда"
 
-#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/shape_library.rs:340
 #: crates/desk-ui/src/window/objects.rs:576
 msgid "Ri_ght Triangle"
 msgstr "Прямокутний т_рикутник"
 
-#: crates/desk-ui/src/shape_library.rs:246
+#: crates/desk-ui/src/shape_library.rs:341
 msgid "triangle"
 msgstr "трикутник"
 
-#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/shape_library.rs:344
 #: crates/desk-ui/src/window/objects.rs:578
 msgid "_Arrow"
 msgstr "_Стрілка"
 
-#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/shape_library.rs:344
 msgid "right"
 msgstr "праворуч"
 
-#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/shape_library.rs:347
 #: crates/desk-ui/src/window/objects.rs:579
 msgid "Dou_ble Arrow"
 msgstr "По_двійна стрілка"
 
-#: crates/desk-ui/src/shape_library.rs:253
+#: crates/desk-ui/src/shape_library.rs:348
 msgid "left right"
 msgstr "ліворуч праворуч"
 
-#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/shape_library.rs:353
 #: crates/desk-ui/src/window/objects.rs:577
 msgid "_Diamond"
 msgstr "Р_омб"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:354
 msgid "rhombus lozenge"
 msgstr "ромб"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:360
 #: crates/desk-ui/src/window/objects.rs:582
 msgid "_Quote Bubble"
 msgstr "Бульбашка _цитати"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:361
 msgid "speech talk comic balloon"
 msgstr "мова розмова комікс бульбашка"
 
-#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/shape_library.rs:366
 #: crates/desk-ui/src/window/objects.rs:583
 msgid "Call_out"
 msgstr "_Виноска-фігура"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "speech talk balloon"
 msgstr "мова розмова бульбашка"
 
-#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/shape_library.rs:370
 #: crates/desk-ui/src/window/objects.rs:581
 msgid "_Polygon"
 msgstr "_Багатокутник"
 
-#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/shape_library.rs:370
 msgid "pentagon"
 msgstr "п’ятикутник"
 
-#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/shape_library.rs:371
 #: crates/desk-ui/src/window/objects.rs:580
 msgid "_Star"
 msgstr "З_ірка"
 
-#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/shape_library.rs:371
 msgid "favorite"
 msgstr "улюблене"
 
-#: crates/desk-ui/src/shape_library.rs:277
+#: crates/desk-ui/src/shape_library.rs:373
 msgid "Hexagon"
 msgstr "Шестикутник"
 
-#: crates/desk-ui/src/shape_library.rs:277
+#: crates/desk-ui/src/shape_library.rs:373
 msgid "polygon six"
 msgstr "багатокутник шість"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:376
 msgid "Octagon"
 msgstr "Восьмикутник"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:376
 msgid "polygon eight stop"
 msgstr "багатокутник вісім стоп"
 
-#: crates/desk-ui/src/shape_library.rs:285
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Four-Pointed Star"
 msgstr "Чотирипроменева зірка"
 
-#: crates/desk-ui/src/shape_library.rs:286
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "sparkle twinkle"
 msgstr "іскра мерехтіння"
 
-#: crates/desk-ui/src/shape_library.rs:292
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Six-Pointed Star"
 msgstr "Шестипроменева зірка"
 
-#: crates/desk-ui/src/shape_library.rs:292
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "hexagram"
 msgstr "гексаграма"
 
-#: crates/desk-ui/src/shape_library.rs:300
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "Burst"
 msgstr "Вибух"
 
-#: crates/desk-ui/src/shape_library.rs:301
+#: crates/desk-ui/src/shape_library.rs:397
 msgid "starburst seal badge explosion"
 msgstr "зірка печатка значок вибух"
 
-#: crates/desk-ui/src/shape_library.rs:310
+#: crates/desk-ui/src/shape_library.rs:406
 msgid "Trapezoid"
 msgstr "Трапеція"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:407
 msgid "quadrilateral"
 msgstr "чотирикутник"
 
-#: crates/desk-ui/src/shape_library.rs:317
+#: crates/desk-ui/src/shape_library.rs:413
 msgid "Parallelogram"
 msgstr "Паралелограм"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:414
 msgid "quadrilateral slanted"
 msgstr "чотирикутник похилий"
 
-#: crates/desk-ui/src/shape_library.rs:324
+#: crates/desk-ui/src/shape_library.rs:420
 msgid "Cross"
 msgstr "Хрест"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:421
 msgid "plus add"
 msgstr "плюс додати"
 
-#: crates/desk-ui/src/shape_library.rs:332
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Semicircle"
 msgstr "Півколо"
 
-#: crates/desk-ui/src/shape_library.rs:333
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "half circle arch dome"
 msgstr "півкола арка купол"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:435
 msgid "Quarter Circle"
 msgstr "Чверть кола"
 
-#: crates/desk-ui/src/shape_library.rs:340
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "pie wedge sector"
 msgstr "сектор клин"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:442
 msgid "Ring"
 msgstr "Кільце"
 
-#: crates/desk-ui/src/shape_library.rs:347
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "donut circle hole"
 msgstr "бублик коло отвір"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:456
 msgid "border square hole"
 msgstr "межа квадрат отвір"
 
-#: crates/desk-ui/src/shape_library.rs:366
+#: crates/desk-ui/src/shape_library.rs:462
 msgid "Chevron"
 msgstr "Шеврон"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:463
 msgid "arrow next step"
 msgstr "стрілка далі крок"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:470
+msgid "Brace"
+msgstr "Фігурна дужка"
+
+#: crates/desk-ui/src/shape_library.rs:477
+msgid "Cube"
+msgstr "Куб"
+
+#: crates/desk-ui/src/shape_library.rs:478
+msgid "Cuboid"
+msgstr "Прямокутний паралелепіпед"
+
+#: crates/desk-ui/src/shape_library.rs:479
+msgid "Prism"
+msgstr "Призма"
+
+#: crates/desk-ui/src/shape_library.rs:480
+msgid "Pyramid"
+msgstr "Піраміда"
+
+#: crates/desk-ui/src/shape_library.rs:481
+msgid "Cone"
+msgstr "Конус"
+
+#: crates/desk-ui/src/shape_library.rs:485
+msgid "Truncated Cone"
+msgstr "Зрізаний конус"
+
+#: crates/desk-ui/src/shape_library.rs:492
+msgid "Tetrahedron"
+msgstr "Тетраедр"
+
+#: crates/desk-ui/src/shape_library.rs:499
+msgid "Octahedron"
+msgstr "Октаедр"
+
+#: crates/desk-ui/src/shape_library.rs:506
+msgid "Decahedron"
+msgstr "Декаедр"
+
+#: crates/desk-ui/src/shape_library.rs:513
+msgid "Dodecahedron"
+msgstr "Додекаедр"
+
+#: crates/desk-ui/src/shape_library.rs:520
+msgid "Icosahedron"
+msgstr "Ікосаедр"
+
+#: crates/desk-ui/src/shape_library.rs:528
 msgid "Up Arrow"
 msgstr "Стрілка вгору"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:529
 msgid "north top"
 msgstr "північ верх"
 
-#: crates/desk-ui/src/shape_library.rs:381
+#: crates/desk-ui/src/shape_library.rs:535
 msgid "Down Arrow"
 msgstr "Стрілка вниз"
 
-#: crates/desk-ui/src/shape_library.rs:382
+#: crates/desk-ui/src/shape_library.rs:536
 msgid "south bottom"
 msgstr "південь низ"
 
-#: crates/desk-ui/src/shape_library.rs:388
+#: crates/desk-ui/src/shape_library.rs:542
 msgid "Left Arrow"
 msgstr "Стрілка ліворуч"
 
-#: crates/desk-ui/src/shape_library.rs:389
+#: crates/desk-ui/src/shape_library.rs:543
 msgid "west back previous"
 msgstr "захід назад попередній"
 
-#: crates/desk-ui/src/shape_library.rs:395
+#: crates/desk-ui/src/shape_library.rs:549
 msgid "Four-Way Arrow"
 msgstr "Стрілка в чотири боки"
 
-#: crates/desk-ui/src/shape_library.rs:396
+#: crates/desk-ui/src/shape_library.rs:550
 msgid "move cross directions"
 msgstr "перемістити хрест напрямки"
 
-#: crates/desk-ui/src/shape_library.rs:405
+#: crates/desk-ui/src/shape_library.rs:559
 msgid "right forward"
 msgstr "праворуч вперед"
 
-#: crates/desk-ui/src/shape_library.rs:411
+#: crates/desk-ui/src/shape_library.rs:565
 msgid "Pointed Box"
 msgstr "Поле з вістрям"
 
-#: crates/desk-ui/src/shape_library.rs:412
+#: crates/desk-ui/src/shape_library.rs:566
 msgid "pentagon arrow label step"
 msgstr "п’ятикутник стрілка мітка крок"
 
-#: crates/desk-ui/src/shape_library.rs:418
+#: crates/desk-ui/src/shape_library.rs:572
 msgid "U-Turn Arrow"
 msgstr "Стрілка розвороту"
 
-#: crates/desk-ui/src/shape_library.rs:419
+#: crates/desk-ui/src/shape_library.rs:573
 msgid "back return curved"
 msgstr "назад повернення вигнута"
 
-#: crates/desk-ui/src/shape_library.rs:428
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Heart"
 msgstr "Серце"
 
-#: crates/desk-ui/src/shape_library.rs:429
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "love like valentine"
 msgstr "любов вподобання валентинка"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "tick yes done right correct"
 msgstr "галочка так готово правильно"
 
-#: crates/desk-ui/src/shape_library.rs:443
+#: crates/desk-ui/src/shape_library.rs:597
 msgid "X Mark"
 msgstr "Знак X"
 
-#: crates/desk-ui/src/shape_library.rs:444
+#: crates/desk-ui/src/shape_library.rs:598
 msgid "cross no wrong close cancel"
 msgstr "хрестик ні неправильно закрити скасувати"
 
-#: crates/desk-ui/src/shape_library.rs:451
+#: crates/desk-ui/src/shape_library.rs:605
 msgid "Lightning Bolt"
 msgstr "Блискавка"
 
-#: crates/desk-ui/src/shape_library.rs:452
+#: crates/desk-ui/src/shape_library.rs:606
 msgid "flash thunder power energy"
 msgstr "спалах грім сила енергія"
 
-#: crates/desk-ui/src/shape_library.rs:458
+#: crates/desk-ui/src/shape_library.rs:612
 msgid "Warning"
 msgstr "Попередження"
 
-#: crates/desk-ui/src/shape_library.rs:459
+#: crates/desk-ui/src/shape_library.rs:613
 msgid "caution alert exclamation triangle"
 msgstr "увага тривога знак оклику трикутник"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:620
 msgid "Music Notes"
 msgstr "Ноти"
 
-#: crates/desk-ui/src/shape_library.rs:467
+#: crates/desk-ui/src/shape_library.rs:621
 msgid "song sound melody"
 msgstr "пісня звук мелодія"
 
-#: crates/desk-ui/src/shape_library.rs:476
+#: crates/desk-ui/src/shape_library.rs:630
 msgid "Speech Bubble"
 msgstr "Бульбашка мовлення"
 
-#: crates/desk-ui/src/shape_library.rs:477
+#: crates/desk-ui/src/shape_library.rs:631
 msgid "talk chat comment balloon"
 msgstr "розмова чат коментар бульбашка"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:636
 msgid "Sun"
 msgstr "Сонце"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:636
 msgid "sunny weather day light"
 msgstr "сонячно погода день світло"
 
-#: crates/desk-ui/src/shape_library.rs:486
+#: crates/desk-ui/src/shape_library.rs:640
 msgid "Moon"
 msgstr "Місяць"
 
-#: crates/desk-ui/src/shape_library.rs:487
+#: crates/desk-ui/src/shape_library.rs:641
 msgid "crescent night"
 msgstr "півмісяць ніч"
 
-#: crates/desk-ui/src/shape_library.rs:494
+#: crates/desk-ui/src/shape_library.rs:648
 msgid "Cloud"
 msgstr "Хмара"
 
-#: crates/desk-ui/src/shape_library.rs:495
+#: crates/desk-ui/src/shape_library.rs:649
 msgid "weather sky"
 msgstr "погода небо"
 
-#: crates/desk-ui/src/shape_library.rs:502
+#: crates/desk-ui/src/shape_library.rs:656
 msgid "Drop"
 msgstr "Крапля"
 
-#: crates/desk-ui/src/shape_library.rs:503
+#: crates/desk-ui/src/shape_library.rs:657
 msgid "water rain teardrop liquid"
 msgstr "вода дощ сльоза рідина"
 
-#: crates/desk-ui/src/shape_library.rs:510
+#: crates/desk-ui/src/shape_library.rs:664
 msgid "Leaf"
 msgstr "Листок"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:665
 msgid "plant green"
 msgstr "рослина зелений"
 
-#: crates/desk-ui/src/shape_library.rs:517
+#: crates/desk-ui/src/shape_library.rs:671
 msgid "Tree"
 msgstr "Дерево"
 
-#: crates/desk-ui/src/shape_library.rs:518
+#: crates/desk-ui/src/shape_library.rs:672
 msgid "pine fir forest christmas"
 msgstr "сосна ялина ліс ялинка"
 
-#: crates/desk-ui/src/shape_library.rs:525
+#: crates/desk-ui/src/shape_library.rs:679
 msgid "Flower"
 msgstr "Квітка"
 
-#: crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/shape_library.rs:680
 msgid "blossom petals plant"
 msgstr "цвіт пелюстки рослина"
 
-#: crates/desk-ui/src/shape_library.rs:532
+#: crates/desk-ui/src/shape_library.rs:686
 msgid "Mountains"
 msgstr "Гори"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:687
 msgid "hills peak landscape"
 msgstr "пагорби вершина краєвид"
 
-#: crates/desk-ui/src/shape_library.rs:540
+#: crates/desk-ui/src/shape_library.rs:694
 msgid "House"
 msgstr "Будинок"
 
-#: crates/desk-ui/src/shape_library.rs:541
+#: crates/desk-ui/src/shape_library.rs:695
 msgid "home building"
 msgstr "дім будівля"
 
-#: crates/desk-ui/src/shape_library.rs:548
+#: crates/desk-ui/src/shape_library.rs:702
 msgid "page paper file sheet"
 msgstr "сторінка папір файл аркуш"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:708
 msgid "Folder"
 msgstr "Тека"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:709
 msgid "directory files"
 msgstr "каталог файли"
 
-#: crates/desk-ui/src/shape_library.rs:558
+#: crates/desk-ui/src/shape_library.rs:712
 msgid "label price"
 msgstr "мітка ціна"
 
-#: crates/desk-ui/src/shape_library.rs:567
+#: crates/desk-ui/src/shape_library.rs:721
 msgid "Light Bulb"
 msgstr "Лампочка"
 
-#: crates/desk-ui/src/shape_library.rs:568
+#: crates/desk-ui/src/shape_library.rs:722
 msgid "idea lamp"
 msgstr "ідея лампа"
 
-#: crates/desk-ui/src/shape_library.rs:575
+#: crates/desk-ui/src/shape_library.rs:729
 msgid "Shield"
 msgstr "Щит"
 
-#: crates/desk-ui/src/shape_library.rs:576
+#: crates/desk-ui/src/shape_library.rs:730
 msgid "security protection badge"
 msgstr "безпека захист значок"
 
-#: crates/desk-ui/src/shape_library.rs:583
+#: crates/desk-ui/src/shape_library.rs:737
 msgid "ribbon save"
 msgstr "стрічка зберегти"
 
-#: crates/desk-ui/src/shape_library.rs:586
+#: crates/desk-ui/src/shape_library.rs:740
 msgid "Gear"
 msgstr "Шестерня"
 
-#: crates/desk-ui/src/shape_library.rs:586
+#: crates/desk-ui/src/shape_library.rs:740
 msgid "settings cog wheel"
 msgstr "налаштування зубчасте колесо"
 
-#: crates/desk-ui/src/shape_library.rs:590
+#: crates/desk-ui/src/shape_library.rs:744
 msgid "Padlock"
 msgstr "Навісний замок"
 
-#: crates/desk-ui/src/shape_library.rs:591
+#: crates/desk-ui/src/shape_library.rs:745
 msgid "lock security closed"
 msgstr "замок безпека закрито"
+
+#: crates/desk-ui/src/shape_library.rs:754
+msgid "Quatrefoil"
+msgstr "Чотирилисник"
+
+#: crates/desk-ui/src/shape_library.rs:758
+msgid "Trefoil"
+msgstr "Трилисник"
+
+#: crates/desk-ui/src/shape_library.rs:762
+msgid "Scalloped Circle"
+msgstr "Фестончасте коло"
+
+#: crates/desk-ui/src/shape_library.rs:769
+msgid "Beaded Ring"
+msgstr "Кільце з намистин"
+
+#: crates/desk-ui/src/shape_library.rs:773
+msgid "Petals"
+msgstr "Пелюстки"
+
+#: crates/desk-ui/src/shape_library.rs:777
+msgid "Laurel Branch"
+msgstr "Лаврова гілка"
+
+#: crates/desk-ui/src/shape_library.rs:784
+msgid "Laurel Wreath"
+msgstr "Лавровий вінок"
+
+#: crates/desk-ui/src/shape_library.rs:788
+msgid "Banner"
+msgstr "Стрічка"
+
+#: crates/desk-ui/src/shape_library.rs:789
+msgid "Plaque"
+msgstr "Табличка"
+
+#: crates/desk-ui/src/shape_library.rs:793
+msgid "Divider with Diamonds"
+msgstr "Роздільник із ромбами"
+
+#: crates/desk-ui/src/shape_library.rs:800
+msgid "Divider with Dots"
+msgstr "Роздільник із крапками"
+
+#: crates/desk-ui/src/shape_library.rs:807
+msgid "Corner Ornament"
+msgstr "Кутовий орнамент"
+
+#: crates/desk-ui/src/shape_library.rs:814
+msgid "Interlaced Rings"
+msgstr "Переплетені кільця"
+
+#: crates/desk-ui/src/shape_library.rs:821
+msgid "Compass Rose"
+msgstr "Роза вітрів"
+
+#: crates/desk-ui/src/shape_library.rs:825
+msgid "Sunburst"
+msgstr "Сонячні промені"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8971,37 +9117,37 @@ msgstr "Положення хвоста"
 msgid "Tail Length"
 msgstr "Довжина хвоста"
 
-#: crates/desk-ui/src/shape_popover.rs:100
 #: crates/desk-ui/src/shape_popover.rs:102
+#: crates/desk-ui/src/shape_popover.rs:104
 msgid "Search Shapes"
 msgstr "Шукати фігури"
 
-#: crates/desk-ui/src/shape_popover.rs:129
+#: crates/desk-ui/src/shape_popover.rs:131
 msgid "Shapes"
 msgstr "Фігури"
 
-#: crates/desk-ui/src/shape_popover.rs:137
+#: crates/desk-ui/src/shape_popover.rs:139
 msgid "No Shapes Found"
 msgstr "Фігур не знайдено"
 
-#: crates/desk-ui/src/shape_popover.rs:144
+#: crates/desk-ui/src/shape_popover.rs:146
 msgid "Connection L_ine"
 msgstr "Лінія _з’єднання"
 
-#: crates/desk-ui/src/shape_popover.rs:566
+#: crates/desk-ui/src/shape_popover.rs:580
 msgid "Suggestions"
 msgstr "Пропозиції"
 
-#: crates/desk-ui/src/shape_popover.rs:573
+#: crates/desk-ui/src/shape_popover.rs:587
 msgid "Reset"
 msgstr "Скинути"
 
-#: crates/desk-ui/src/shape_popover.rs:574
-#: crates/desk-ui/src/shape_popover.rs:578
+#: crates/desk-ui/src/shape_popover.rs:588
+#: crates/desk-ui/src/shape_popover.rs:592
 msgid "Reset Suggestions"
 msgstr "Скинути пропозиції"
 
-#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:733 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "_Перейменувати…"
 

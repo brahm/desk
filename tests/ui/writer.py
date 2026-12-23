@@ -2728,8 +2728,9 @@ def artistic_line(work):
 def shape_library(work):
     """The popover of the Shape button is one list with a title for each
     category, found by the row of categories and by the arrow keys. The
-    shape used last comes first in the Suggestions. A shape is saved to My
-    Shapes at once, and named after (OBJ-08, W113)."""
+    shape used last, a drawing of the free set, comes first in the
+    Suggestions. A shape is saved to My Shapes at once, and named after
+    (OBJ-08, W113)."""
     writer, app, letter = open_with_a_shape(work, "Library.odt")
 
     def node(name, role):
@@ -2768,24 +2769,24 @@ def shape_library(work):
         subprocess.run(["xdotool", "type", "arrow"], check=True)
         wait_for("the shapes found", lambda: not showing_named(app, "Suggestions"))
         check("a search shows one grid with no titles (W113)", not marked("Basic"))
-        Atspi.Action.do_action(category("Symbols"), 0)
-        wait_for("the category Symbols", lambda: marked("Symbols") and shape("X Mark"))
+        Atspi.Action.do_action(category("Animals"), 0)
+        wait_for("the category Animals", lambda: marked("Animals") and shape("Dog"))
         # The search field tells of its change a moment after.
         time.sleep(0.5)
         check(
             "a category takes the list to its title, and the Suggestions go out of sight (W113)",
             not showing_named(app, "Suggestions"),
         )
-        Atspi.Action.do_action(shape("X Mark"), 0)
-        wait_for("the closed library", lambda: not category("Symbols"))
+        Atspi.Action.do_action(shape("Dog"), 0)
+        wait_for("the closed library", lambda: not category("Animals"))
         open_library()
         # Down goes from the search field to the first shape.
         press("Down")
         first = wait_for("the focus on a shape", focused_shape)
-        check("the shape used last is the first of the Suggestions (W113)", first == "X Mark")
+        check("the shape used last is the first of the Suggestions (W113)", first == "Dog")
         press("Right")
         press("Return")
-        wait_for("the closed library", lambda: not category("Symbols"))
+        wait_for("the closed library", lambda: not category("Animals"))
         press("ctrl+s")
         wait_for(
             "the two shapes of the library in the file",

@@ -1,0 +1,1085 @@
+drawn:chair	Aulki	eserleku jarleku
+drawn:couch-and-lamp	Sofa eta lanpara	hotel lanpara sofa
+drawn:bed	Ohea	hotel lo
+drawn:bathtub	Bainuontzia	bainu
+drawn:shower	Dutxa	ur
+drawn:toilet	Bainugela	komuna
+drawn:door	Atea	ate
+drawn:window	Leihoa	gardena ikuspegia irekidura irekiera markoa
+drawn:mirror	Ispilua	erreflektorea isla islagailua islatzailea
+drawn:elevator	Igogailua	irisgarritasuna karga-jasogailua
+drawn:ladder	Esku-eskailera	eskailera igo maila
+drawn:basket	Saski	gobada nekazaritza piknik
+drawn:bucket	Perrail	baldea perraila treska uhoitza
+drawn:broom	Erratz	errazte garbitze sorgin
+drawn:sponge	Belaki	garbitze porotsu xurgatze
+drawn:soap	Xaboi	apar bainu garbitze pastilla xaboi-ontzi
+drawn:bubbles	Burbuilak	garbi haizea urpean xaboi
+drawn:toothbrush	Hortzetako eskuila	eskuila eskuilatu garbi higienea hortzak komuna
+drawn:lotion-bottle	Lozio-botila	eguzki-babes hidratatzaile lozio xanpu
+drawn:razor	Bizar-labana	bizarra kendu zorrotz
+drawn:roll-of-paper	Paper-bilkari	komuneko paper paperezko zapi
+drawn:plunger	Libragailu	libragailua libratu
+drawn:mouse-trap	Sagu-arte	amua sagu-artea sagutegia satartea tranpa zepoa
+drawn:safety-pin	Kateorratz	pixoihal punk
+drawn:umbrella	Aterki	babes eguraldi euri
+drawn:closed-umbrella	Aterki itxia	arropa aterki eguraldi euri
+drawn:umbrella-with-rain-drops	Aterkia euri-tantekin	aterki babes eguraldi euri tanta
+drawn:umbrella-on-ground	Aterkia hondartzan	aterki eguraldi eguzki euri
+drawn:glasses	Betaurrekoak	arropa begi betaurreko
+drawn:sunglasses	Eguzkitako betaurrekoak	begi betaurreko ilun
+drawn:goggles	Igeriketako betaurrekoak	begien babes igeriketa soldadura
+drawn:t-shirt	Elastikoa	alkandora arropa elastiko
+drawn:womans-clothes	Emakumeentzako arropa	arropa emakume
+drawn:running-shirt	Dortsala	bizkarraldeko elastiko korrika
+drawn:jeans	Galtza bakeroak	arropa galtzak prakak
+drawn:shorts	Galtzamotzak	azpiko arropa bainujantzi galtzak
+drawn:dress	Soinekoa	arropa
+drawn:coat	Berokia	jaka
+drawn:lab-coat	Laborategiko jantzia	esperimentu mediku zientzialari
+drawn:safety-vest	Segurtasun-jaka	jaka larrialdi segurtasun
+drawn:scarf	Zapi	lepoa
+drawn:gloves	Eskularruak	esku
+drawn:socks	Galtzerdiak	galtzeta
+drawn:necktie	Gorbata	arropa
+drawn:kimono	Kimonoa	arropa
+drawn:sari	Saria	arropa soineko
+drawn:martial-arts-uniform	Arte martzialetako kimonoa	arte martzial judo karate kimono taekwondo
+drawn:one-piece-swimsuit	Bainujantzi osoa	bainujantzi
+drawn:bikini	Bikinia	arropa igeri
+drawn:briefs	Galtzontzilloak	azpiko arropa bainujantzi osoa
+drawn:mans-shoe	Gizonentzako oinetakoa	arropa gizon oinetako
+drawn:running-shoe	Korrika egiteko oinetakoa	arropa kirol oinetako
+drawn:hiking-boot	Mendiko bota	bota kanpin motxila xendazaletasun
+drawn:flat-shoe	Zapata laua	mokasin zapata lau zapatila
+drawn:high-heeled-shoe	Oinetako takoidunak	arropa emakume oinetako takoi
+drawn:womans-sandal	Emakumeentzako sandalia	arropa emakume oinetako sandalia
+drawn:womans-boot	Emakumeentzako bota	arropa bota emakume oinetako
+drawn:ballet-shoes	Balleteko oin-puntak	ballet dantza
+drawn:thong-sandal	Hondartzarako sandalia	hondartzako sandaliak sandalia uhaldunak sandaliak zōri
+drawn:crown	Koroa	arropa errege erregina
+drawn:womans-hat	Emakumeentzako kapelua	arropa emakume kapelu
+drawn:top-hat	Kapelu altua	altu arropa kapelu
+drawn:graduation-cap	Graduatu-txanoa	arropa graduazio ospakizun txano
+drawn:billed-cap	Bixera	
+drawn:military-helmet	Kasko militarra	armada ejerzito gudari kasko soldadu
+drawn:rescue-workers-helmet	Kaskoa gurutze zuriarekin	aurpegi gurutze kasko laguntza
+drawn:purse	Diru-zorroa	arropa txanpon
+drawn:handbag	Eskuko poltsa	arropa poltsa
+drawn:clutch-bag	Zorroa	arropa poltsa
+drawn:shopping-bags	Erosketa-poltsak	erosketa hotel poltsa
+drawn:backpack	Bizkar-zorroa	bizkar-zorro eskola eskolako bizkar-zorroa poltsa
+drawn:luggage	Ekipaje	bidaia ekipajea prestatze
+drawn:lipstick	Ezpain-margoa	kosmetika makillaje
+drawn:nail-polish	Azazkaletako esmaltea	azazkal edertasun esmalte gorputz kosmetika manikura
+drawn:hair-pick	Apain-orrazia	afroa apaindu apaingarria flamenkoa ilea orrazia orraztu
+drawn:ring	Eraztuna	diamante
+drawn:gem-stone	Harribitxia	bitxi diamante
+drawn:folding-hand-fan	Eskuko haizemaile tolesgarria	abanikoa astindu beroa dantza flamenkoa freskatu haizemailea ligatu lotsatia
+drawn:prayer-beads	Arrosarioa	arrosario erlijio lepoko otoitz
+drawn:kitchen-knife	Sukaldeko labana	arma hocho janari labana
+drawn:spoon	Koilara	mahai-tresneria
+drawn:fork-and-knife	Sardeska eta labana	janari labana prestatu sardeska
+drawn:fork-and-knife-with-plate	Platera, sardeska eta labanarekin	janaria labana platera sardeska sardeska eta labanarekin
+drawn:chopsticks	Zotzak	hashi
+drawn:jar	Pitxerra	edukiontzi gorde hutsik osagarri saltsa
+drawn:amphora	Anfora	aquarius edari janari pitxer
+drawn:teapot	Teontzi	edan edaria ontzia tea teontzia
+drawn:hot-beverage	Edari beroa	bero edari kafe ke te
+drawn:wine-glass	Ardo-kopa	ardo edari kopa taberna
+drawn:cocktail-glass	Koktel-kopa	edari koktel kopa taberna
+drawn:coin	Txanpon	altxorra dirua metala urrea zilarra
+drawn:money-bag	Poltsa bete diru	diru-poltsa dirua dolarra poltsa
+drawn:dollar-banknote	Dolar billetea	bankua billetea dirua dolarra moneta
+drawn:euro-banknote	Euro billetea	bankua billetea dirua euroa moneta
+drawn:pound-banknote	Libera billetea	banku billete diru faktura libera moneta
+drawn:yen-banknote	Yen billetea	billetea dirua moneta yena
+drawn:money-with-wings	Dirua hegoekin	billetea dirua dolarra hegan
+drawn:credit-card	Kreditu-txartela	banku diru kreditu txartel
+drawn:receipt	Ordainagiri	froga kontabilitate
+drawn:shopping-cart	Erosketa-orga	erosketa orga orgatxoa
+drawn:watch	Erlojua	ordularia
+drawn:alarm-clock	Alarma	erloju
+drawn:stopwatch	Kronometroa	erloju
+drawn:timer-clock	Tenporizadorea	erloju tenporizadore
+drawn:mantelpiece-clock	Mahai gaineko erlojua	erloju
+drawn:three-oclock	Hirurak	00 3 3:00 erloju hiru puntuan
+drawn:ten-oclock	Hamarrak	00 10 10:00 erloju hamar puntuan
+drawn:hourglass-done	Harea-erloju	harea tenporizadore
+drawn:hourglass-not-done	Harea-erlojua harea dariola	erloju harea tenporizadore
+drawn:mobile-phone	Telefono mugikorra	mugikor sare telefono
+drawn:telephone	Telefonoa	telefono
+drawn:telephone-receiver	Telefono-hargailua	hargailu telefono
+drawn:pager	Bilagailua	bilagailu
+drawn:fax-machine	Faxa	fax
+drawn:battery	Bateria	
+drawn:low-battery	Bateria gutxi	elektronika energia gutxi
+drawn:electric-plug	Entxufea	argindar elektriko entxufe
+drawn:light-bulb	Bonbilla	argi elektriko ideia komiki
+drawn:flashlight	Linterna	argi elektriko tresna
+drawn:candle	Kandela	argi
+drawn:diya-lamp	Diya lanpara	diya lanpara olio
+drawn:red-paper-lantern	Paper gorrizko faroltxoa	argi faroltxo gorri japonia taberna
+drawn:laptop	Ordenagailu eramangarria	ordenagailu pc pertsonal
+drawn:desktop-computer	Mahaigaineko ordenagailua	mahaigain ordenagailu
+drawn:printer	Inprimagailua	ordenagailua
+drawn:keyboard	Teklatua	ordenagailua
+drawn:computer-mouse	Ordenagailuko sagua	3 botoi hiru ordenagailu sagu
+drawn:floppy-disk	Disketea	diskete disko ordenagailu
+drawn:optical-disk	Disko optikoa	blu-ray CDa diskoa optikoa ordenagailua
+drawn:television	Telebista	bideo
+drawn:radio	Irratia	bideo
+drawn:camera	Kamera	bideo
+drawn:camera-with-flash	Kamera flasharekin	bideo flash kamera
+drawn:video-camera	Bideokamera	bideoa kamera
+drawn:movie-camera	Bideokamera profesionala	film kamera zinema
+drawn:film-projector	Film-proiektorea	bideo film proiektore zinema
+drawn:videocassette	Bideo-kasetea	bideo vhs zinta
+drawn:hammer	Mailua	tresna
+drawn:axe	Aizkora	aizkorakada arrakala zur
+drawn:pick	Pikotxa	meatzaritza tresna
+drawn:hammer-and-pick	Mailua eta pikotxa	mailu pikotx tresna
+drawn:hammer-and-wrench	Mailua eta giltza ingelesa	giltza ingeles mailu tresna
+drawn:wrench	Giltza ingelesa	tresna
+drawn:screwdriver	Bihurkin	torlojua tresna
+drawn:nut-and-bolt	Torloju eta azkoina	azkoin torloju trsna
+drawn:carpentry-saw	Zerra	arotza egurra tresna
+drawn:clamp	Konprimatzea	tresna
+drawn:hook	Amu	bihurritu harrapatu makurra okerra saltokia
+drawn:toolbox	Erreminta-kutxa	erreminta kutxa mekaniko
+drawn:magnet	Iman	erakarpen ferra magnetiko
+drawn:link	Kate-maila	
+drawn:broken-chain	Kate hautsia	apurtu apurtzen askatasuna bilurrak eskuburdinak hausten hautsi katea puskatu puskatzen
+drawn:chains	Kateak	kate
+drawn:key	Giltza	blokeo pasahitza
+drawn:old-key	Giltza zaharra	blokeo giltza itxi pista zahar
+drawn:locked	Giltzarrapoa	itxita
+drawn:unlocked	Giltzarrapo irekia	giltzarrapo ireki irekita
+drawn:locked-with-key	Giltzarrapo itxia giltzarekin	giltz giltzarrapo itxita seguru
+drawn:locked-with-pen	Giltzarrapoa lumarekin	giltzarrapo luma pribatutasun tinta
+drawn:shield	Ezkutua	arma
+drawn:dagger	Daga	aizto arma
+drawn:crossed-swords	Ezpata gurutzatuak	arma ezpatak gurutzatu
+drawn:bow-and-arrow	Arkua eta gezia	arkua arkularia arma gezia sagittarius zodiakoa
+drawn:boomerang	Bumeran	aurkakoa bumerana errebotea itzulera kontrakoa
+drawn:bomb	Lehergailua	komiki
+drawn:fire-extinguisher	Su-itzalgailu	amatatu itzali su
+drawn:magnifying-glass-tilted-left	Ezkerrera begira dagoen lupa	beira bilatu lupa tresna
+drawn:magnifying-glass-tilted-right	Eskuinera begira dagoen lupa	beira bilatu lupa tresna
+drawn:scissors	Guraizeak	tresna
+drawn:bell	Kanpaia	kanpai
+drawn:bellhop-bell	Mahai gaineko txirrina	hotel kanpai txirrin
+drawn:envelope	Gutun-azal	elektroniko mezu posta
+drawn:package	Paketea	fardel ontzi
+drawn:postbox	Postontzia	posta postontzi
+drawn:closed-mailbox-with-raised-flag	Bandera igota duen postontzi itxia	itxita ontzi posta postontzi
+drawn:open-mailbox-with-lowered-flag	Bandera jaitsita duen postontzi irekia	irekita jaitsita ontzi posta postontzi
+drawn:label	Etiketa	
+drawn:placard	Idazkun	afixa idazkuna kartela manifestazioa seinalea tantaia zutoina
+drawn:identification-card	Nortasun-agiria	ID kredentzial lizentzia segurtasun
+drawn:wrapped-gift	Paperez inguratutako oparia	inguratuta kaxa opari ospakizun
+drawn:balloon	Puxika	ospakizun
+drawn:teddy-bear	Hartzatxo	jostailu peluxe
+drawn:nesting-dolls	Matrioxka	errusia panpina
+drawn:crystal-ball	Kristalezko bola	bola fantasia ipuin kristal zorte
+drawn:magic-wand	Makiltxo magiko	azti magia sorgin
+drawn:sewing-needle	Jostorratz	brodatua josi joskintza jostura orratza puntada
+drawn:thread	Hari	haril joste lokarri orratz
+drawn:yarn	Harilko	bola kakorratz puntu
+drawn:knot	Korapilo	korapilatu lotu soka tolestu
+drawn:cigarette	Erre	
+drawn:coffin	Hilkutxa	heriotza hil
+drawn:headstone	Hilarri	goian bego hilarria hilerria hilobia hobia kanposantua
+drawn:funeral-urn	Errautsak gordetzeko kutxa	errautsak heriotza hileta kutxa
+drawn:moai	Moaia	aurpegi estatua moai moyai
+drawn:barber-pole	Bizarginaren adierazle birakaria	adierazle bizar bizargin moztu
+drawn:oil-drum	Olio-upela	olio upel
+drawn:fuel-pump	Gasolina-bonba	bonba erregai gasolina gasolindegi
+drawn:wood	Egurra	egur enbor zur
+drawn:brick	Adreilu	buztin horma mortero
+drawn:seat	Eserlekua	aulki
+drawn:dog	Txakur	maskota
+drawn:dog-face	Txakur-aurpegia	aurpegia maskota txakurra
+drawn:poodle	Canichea	txakur
+drawn:guide-dog	Itsu-txakurra	gida irisgarritasuna itsua
+drawn:service-dog	Laguntza-txakurra	irisgarritasun laguntza txakur
+drawn:wolf	Otso	aurpegia otsoa
+drawn:fox	Azeria	aurpegia
+drawn:raccoon	Mapatxe	kuxkuxero maltzur
+drawn:cat	Katua	maskota
+drawn:cat-face	Katu-aurpegia	aurpegia katua maskota
+drawn:black-cat	Katu beltza	
+drawn:lion	Lehoi	aurpegia lehoia leo zodiakoa
+drawn:tiger	Tigrea	
+drawn:tiger-face	Tigre-aurpegia	aurpegia tigrea
+drawn:leopard	Lehoinabarra	lehoinabar
+drawn:horse	Zaldia	lasterketa zaldi
+drawn:horse-face	Zaldi-aurpegia	aurpegia zaldia
+drawn:unicorn	Adarbakar	adarbakarra aurpegia
+drawn:donkey	Astoa	animalia astakiloa astarra astokoa burugogorra mandoa tematia ugaztuna
+drawn:zebra	Zebra	marra
+drawn:deer	Oreina	animalia orein
+drawn:moose	Altzea	adarrak animalia orein kanadarra ugaztuna wapitia
+drawn:bison	Bisonte	bisontea bufaloa taldea
+drawn:cow	Behia	behi
+drawn:cow-face	Behi-aurpegi	aurpegia behia
+drawn:ox	Idia	taurus zezen zodiako
+drawn:water-buffalo	Ur-bufaloa	bufaloa ura
+drawn:pig	Txerria	eme txerri
+drawn:pig-face	Txerri-aurpegia	aurpegia txerria
+drawn:boar	Basurdea	ar txerri
+drawn:ram	Zikiroa	ardi aries zodiako
+drawn:ewe	Ardi	ardia eme
+drawn:goat	Ahuntza	capricornus zodiako
+drawn:camel	Gamelua	dromedario tontor
+drawn:two-hump-camel	Bi tontorreko gamelua	bactria gamelu tontor
+drawn:llama	Llama	alpaka artile bikuina guanako
+drawn:giraffe	Jirafa	orbanak
+drawn:elephant	Elefantea	elefante
+drawn:mammoth	Mamut	desagerpena handia hortza iletsua
+drawn:rhinoceros	Errinozeroa	animalia errinozero
+drawn:hippopotamus	Hipopotamo	
+drawn:mouse	Sagua	sagu
+drawn:mouse-face	Sagu-aurpegia	aurpegia sagua
+drawn:rat	Arratoia	arratoi
+drawn:hamster	Hamsterra	aurpegia hamster maskota
+drawn:rabbit	Untxia	maskota untxi
+drawn:rabbit-face	Untxi-aurpegia	aurpegia maskota untxia
+drawn:chipmunk	Lurreko urtxintxa	urtxintxa
+drawn:beaver	Kastore	kastorea presa
+drawn:hedgehog	Triku	eztendun
+drawn:bat	Saguzarra	animalia banpiro saguzar
+drawn:bear	Hartz	aurpegia hartza
+drawn:polar-bear	Hartz zuria	artikoa hartza zuria
+drawn:koala	Koala	aurpegia martsupiala
+drawn:panda	Panda	aurpegia
+drawn:sloth	Nagia	alferra motela
+drawn:otter	Igaraba	arrantzatu jolastia
+drawn:skunk	Mofeta	kiratsa
+drawn:kangaroo	Kanguru	jauzi egin jauzia kangurua kangurukumea martsupiala saltatu saltoa
+drawn:badger	Azkonar	azkonar eztijale gogaitu
+drawn:monkey	Tximua	tximu
+drawn:monkey-face	Tximu-aurpegia	aurpegia tximua
+drawn:gorilla	Gorila	animalia
+drawn:orangutan	Orangutana	tximinoa
+drawn:paw-prints	Atzapar-aztarnak	atzapar aztarna oin
+drawn:turkey	Indioilarra	indioilar
+drawn:chicken	Oiloa	oilo
+drawn:rooster	Oilarra	oilar
+drawn:hatching-chick	Arrautzetik irten berri den txita	arrautzatik irtetea kumea txita txoria
+drawn:baby-chick	Txita	kumea txoria
+drawn:front-facing-baby-chick	Aurrera begira dagoen txita	kume txita
+drawn:bird	Txoria	txori
+drawn:penguin	Pinguinoa	pinguino
+drawn:dove	Uxoa	bake hegan txori
+drawn:eagle	Arranoa	arrano hegazti
+drawn:duck	Ahatea	ahate hegazti
+drawn:swan	Zisne	ahatetxo itsusi txori zisne txiki
+drawn:goose	Antzara	ahatea etxeko hegaztia hegaztia karran-karran karranka ornitologia samalda txoria
+drawn:owl	Hontza	hontz jakitun
+drawn:dodo	Dodoa	desagerpena dodo handia Maurizio
+drawn:flamingo	Flamenkoa	ikusgarria tropikala
+drawn:peacock	Hegazterren	arranditsu harro txori
+drawn:parrot	Loro	hitz egin pirata txori
+drawn:blackbird	Txori beltza	belatxiki belea beltza erroi txori
+drawn:phoenix-bird	Fenixa	berpiztea berraragiztatzea birsortzea biziberritzea fantasia haragitzea suzko hegaztia
+drawn:feather	Luma	arina hegaldia lumajea
+drawn:wing	Hegoa	abiazioa aingerua hegan hegaz hegazkinta igo mitologia txoria
+drawn:frog	Igel-aurpegia	aurpegia igela
+drawn:crocodile	Krokodiloa	krokodilo
+drawn:turtle	Dortoka	dortokoa
+drawn:lizard	Sugandila	narrasti
+drawn:snake	Sugea	mezulari ofiuko suge zodiako
+drawn:dragon-face	Herensuge-aurpegia	aurpegia herensugea ipuina
+drawn:dragon	Herensugea	ipuin
+drawn:sauropod	Sauropodo	brankiosaurio brontosaurio diplodoko
+drawn:t-rex	T-Rex	tiranosaurio rex
+drawn:spouting-whale	Ura jaurtitzen ari den balea	aurpegia balea ura jaurti
+drawn:whale	Balea	bale
+drawn:dolphin	Izurdea	flipper
+drawn:seal	Itsas txakur	foka itsas lehoia itsas txakurra
+drawn:fish	Arrain	pisces zodiako
+drawn:tropical-fish	Arrain tropikala	arraina tropikala
+drawn:blowfish	Globo-arraina	arrain
+drawn:shark	Marrazoa	arrain marrazo
+drawn:octopus	Olagarroa	olagarro
+drawn:spiral-shell	Oskol espirala	eskola espirala
+drawn:coral	Korala	arrezifea ozeanoa
+drawn:jellyfish	Marmoka	erroak eztena garroak gelatina itsasokoa itsastarra mina ornogabea tentakuluak ziztada
+drawn:crab	Karramarroa	cancer zodiako
+drawn:lobster	Otarrain	itsaski itsaski-krema matxarda
+drawn:shrimp	Ganba	itsaski janari txiki
+drawn:squid	Txibia	janari molusku
+drawn:oyster	Ostra	perla urpekaritza
+drawn:snail	Barraskiloa	barraskilo
+drawn:butterfly	Pinpilinpauxa	intsektu polit
+drawn:bug	Zomorroa	intsektu
+drawn:ant	Inurria	intsektu
+drawn:honeybee	Erlea	erle intsektu
+drawn:beetle	Kakalardo	intsektua kakalardoa mamorroa zomorroa
+drawn:lady-beetle	Amona mantangorri	amona intsektu mantangorri
+drawn:cricket	Kilker	matxinsalto
+drawn:cockroach	Labezomorro	intsektua labezomorroa mokotarroa
+drawn:spider	Armiarma	intsektu
+drawn:spider-web	Armiarma-sarea	armiarma sarea
+drawn:scorpion	Eskorpioia	eskorpioi scorpius zodiako
+drawn:mosquito	Eltxo	birus gaixotasun intsektu malaria sukar
+drawn:fly	Euli	eulia gaixotasuna harra intsektua usteldu
+drawn:worm	Zizare	anelidoa bizioa harra parasitoa zizarea
+drawn:microbe	Mikrobio	ameba bakterio birus
+drawn:empty-nest	Habi hutsa	habia
+drawn:nest-with-eggs	Habia arrautzekin	habia
+drawn:sun	Eguzkia	argi eguraldi eguzkitsu espazio izpi
+drawn:new-moon	Ilargi berria	eguraldi espazio ilargi ilun
+drawn:first-quarter-moon	Ilgora-erdia	eguraldi espazio ilargi
+drawn:full-moon	Ilargi betea	bete eguraldi espazio ilargi
+drawn:crescent-moon	Ilargi-adarra	ilargia ilgora
+drawn:star	Izarra	izar izar zuri ertaina
+drawn:glowing-star	Izar distiratsua	distira distiratsu izar txinparta
+drawn:shooting-star	Izar-uxoa	espazio iheskor izar uxo
+drawn:comet	Kometa	espazioa
+drawn:cloud-with-rain	Hodeia euriarekin	eguraldi euri hodei
+drawn:cloud-with-snow	Hodeia elurrarekin	eguraldi elur hodei hotz
+drawn:cloud-with-lightning	Hodeia tximistarekin	eguraldi hodei tximista
+drawn:cloud-with-lightning-and-rain	Hodeia tximista eta euriarekin	eguraldi euri hodei trumoi
+drawn:sun-behind-cloud	Eguzkia hodei baten atzean	eguraldi eguzki hodei
+drawn:sun-behind-rain-cloud	Eguzkia hodei baten atzean euriarekin	eguraldi eguzki euri hodei
+drawn:tornado	Tornadoa	eguraldi hodei tornado zurrunbilo
+drawn:cyclone	Zikloia	eguraldi tifoi tornado zorabio
+drawn:wind-face	Haize-aurpegia	aurpegia eguraldia haizea hodeia putz
+drawn:rainbow	Ortzadarra	eguraldi euri
+drawn:snowflake	Elur-maluta	eguraldi elur hotz
+drawn:snowman-without-snow	Elurrezko gizona elurrik gabe	eguraldi elur elurrezko gizon hotz
+drawn:fire	Sua	sugar tresna
+drawn:droplet	Tantatxoa	eguraldi hotz izerdi komiki tanta
+drawn:water-wave	Olatua	eguraldi olatu ozeano ur
+drawn:mountain	Mendia	mendi
+drawn:snow-capped-mountain	Tontorrean elurra duen mendia	elur hotz mendi
+drawn:volcano	Sumendia	eguraldi erupzio mendi
+drawn:rock	Harria	astun harri harritzar koskor pisutsu solido
+drawn:evergreen-tree	Hosto iraukorreko zuhaitza	landare zuhaitz
+drawn:deciduous-tree	Hosto erorkorreko zuhaitza	erorkor hosto landare zuhaitz
+drawn:palm-tree	Palmondoa	zuhaitza
+drawn:cactus	Kaktusa	landare
+drawn:seedling	Kimua	gazte landare
+drawn:herb	Belarra	hosto landare
+drawn:shamrock	Hirusta	landare
+drawn:four-leaf-clover	Lau hostoko hirusta	hirusta hosto landare lau
+drawn:maple-leaf	Astigarraren hostoa	astigarra erori hostoa
+drawn:fallen-leaf	Eroritako hostoa	erori hosto landare
+drawn:leaf-fluttering-in-wind	Haizeaz hegan ari den hostoa	haize hosto korronte
+drawn:sheaf-of-rice	Arroz-zurtointxoak	arroz landare pikor
+drawn:potted-plant	Loreontziko landare	etxea hazi landarea zaindu
+drawn:bouquet	Lore sorta	lore sorta
+drawn:cherry-blossom	Gereziondo-lorea	gereziondoa loratu lorea
+drawn:rosette	Kondekorazioa	landare saria
+drawn:lotus	Lotoa	araztasuna budismoa garbitasuna hinduismoa lorea purutasuna
+drawn:rose	Arrosa	landare lore
+drawn:wilted-flower	Lore zimela	lorea zimela
+drawn:hibiscus	Hibiskoa	landare lore
+drawn:sunflower	Ekilorea	eguzki landare lore
+drawn:blossom	Lorea	landare lore
+drawn:tulip	Tulipa	landare lore
+drawn:hyacinth	Hiazintoa	anila dragoi-muturra izpilikua lorea lupinus nabar-lorea
+drawn:mushroom	Barrengorria	landare
+drawn:red-apple	Sagar gorria	fruitu gorri landare sagar
+drawn:pear	Udarea	fruitu landare
+drawn:peach	Muxika	fruitu landare
+drawn:cherries	Gereziak	fruitu gerezi landare
+drawn:strawberry	Marrubia	baia fruitu landare
+drawn:blueberries	Ahabiak	ahabia baia urdina
+drawn:grapes	Mahatsa	fruitu landare mahats
+drawn:melon	Meloia	fruitu landare
+drawn:watermelon	Sandia	fruitu landare
+drawn:tangerine	Mandarina	fruitu landare laranja
+drawn:lemon	Limoia	fruitu landare limoi
+drawn:lime	Lima	azidoa freskagarria fruta koktela margarita mojitoa tropikala zitrikoa
+drawn:banana	Banana	fruitu landare
+drawn:pineapple	Anana	fruitu landare
+drawn:mango	Mango	fruta tropikal
+drawn:kiwi-fruit	Kiwia	fruitu janari
+drawn:coconut	Koko	palmondo piña colada
+drawn:olive	Oliba	janaria
+drawn:tomato	Tomatea	barazki landare
+drawn:avocado	Ahuakatea	ahuakate fruitu janari
+drawn:eggplant	Alberjinia	barazki landare
+drawn:potato	Patata	barazki janari
+drawn:carrot	Azenarioa	azenario barazki janari
+drawn:ear-of-corn	Artaburua	arto buru landare
+drawn:hot-pepper	Txilea	bizi landare piper txile
+drawn:bell-pepper	Piper	barazkia piperra
+drawn:cucumber	Pepinoa	barazki janari ozpinetako pepino pepino
+drawn:leafy-green	Barazki hostodun	aza bok choy kale letxuga
+drawn:broccoli	Brokoli	aza basati
+drawn:garlic	Baratxuria	ongailua
+drawn:onion	Tipula	gozagarria
+drawn:peanuts	Kakahuetea	barazki intxaur janari kakahuete
+drawn:beans	Babarrunak	giltzurrun janari lekale
+drawn:chestnut	Gaztaina	landare
+drawn:ginger-root	Jengibrea	errizoma espezia garagardoa osasuna sustraia zurtoina
+drawn:pea-pod	Ilar-zorroa	babak babarrunak barazkia edamamea ilarra leka lekalea zorroa
+drawn:brown-mushroom	Perretxiko marroia	barazkia janaria natura onddoa pizza portobelloa shiitakea
+drawn:bread	Ogi	xerra
+drawn:croissant	Croissanta	croissant Frantzia janari opil
+drawn:baguette-bread	Baguettea	baguette Francia janari ogi
+drawn:flatbread	Ogi zapal	arepa lavash naan pita
+drawn:pretzel	Pretzel	biribilki
+drawn:bagel	Bagel	okindegi schmear
+drawn:pancakes	Opil txikiak	janari krepe opil bero opil txiki
+drawn:waffle	Gofrea	burdina zalantzatia
+drawn:cheese-wedge	Gazta zatia	gazta
+drawn:butter	Gurina	esnekia
+drawn:egg	Arrautza	janari
+drawn:cooking	Janaria prestatu	arrautz frijitu zartagin
+drawn:meat-on-bone	Hezurra haragiarekin	haragi hezur
+drawn:poultry-leg	Izterra	hanka hegazti hezur izter oilasko
+drawn:cut-of-meat	Haragi-mozketa	bildots-saiheski saiheski txerri-saiheski xerra
+drawn:bacon	Hirugiharra	haragi hirugihar janari
+drawn:hamburger	Hanburgesa	
+drawn:french-fries	Patata frijituak	frijitu patata
+drawn:pizza	Pizza	gazta zati
+drawn:hot-dog	Hot dog	frankfurt hotdog saltxitxa
+drawn:sandwich	Ogitartekoa	ogia
+drawn:taco	Takoa	mexiko
+drawn:burrito	Burritoa	mexiko
+drawn:tamale	Tamal	bilkaria kiribilkia mexikarra
+drawn:stuffed-flatbread	Ogitarteko betea	falafel gyro janari kebab ogitarteko bete
+drawn:falafel	Falafela	haragi-bola txitxirioa
+drawn:shallow-pan-of-food	Sakonera txikiko zartagina	janari kazola paella-ontzi sakonera txikiko zartagin zartagin
+drawn:pot-of-food	Janari bete eltzea	eltze erregosi
+drawn:fondue	Fonduea	eltzea gazta ontzia suitzarra txokolatea urtua
+drawn:bowl-with-spoon	Katilua eta koilara	congee gosari zereal
+drawn:green-salad	Entsalada berdea	berde entsalada janari
+drawn:popcorn	Krispetak	krispeta
+drawn:salt	Gatz	gatzontzi ongailu
+drawn:canned-food	Janaria latetan	lata
+drawn:honey-pot	Ezti-potoa	ezti gozo poto
+drawn:bento-box	Bento kutxa	bento kaxa kutxa
+drawn:rice-ball	Arroz-bola	arroz bola japonia
+drawn:rice-cracker	Arroz-mokadua	arroz mokadu
+drawn:cooked-rice	Arroz egosia	arroz egosi
+drawn:curry-rice	Arroza curryarekin	arroz curry
+drawn:steaming-bowl	Kea darion katilua	fideo katilu kea ramen
+drawn:spaghetti	Espagetiak	pasta
+drawn:sushi	Sushi	
+drawn:fried-shrimp	Gabardina-ganba	frijitu ganba langostino tenpura
+drawn:fish-cake-with-swirl	Arrain-pastela zurrunbiloarekin	arrain gozogintza pastel zurrunbilo
+drawn:oden	Oden	broxeta itsaski kebab makil
+drawn:dango	Dango	gozo japonia makila postre
+drawn:dumpling	Dumpling	enpanada gyōza jiaozi pierogi potsticker
+drawn:fortune-cookie	Zortearen gaileta	prophecy
+drawn:takeout-box	Eramateko kaxa	janari txinatarra eramateko ontzi
+drawn:roasted-sweet-potato	Batata errea	batata erre
+drawn:moon-cake	Ilargi-pastel	ilargi-pastela jaialdia udazkena yuèbǐng
+drawn:soft-ice-cream	Izozki krematsua	esne gozo izotz izozki postre
+drawn:shaved-ice	Izotz arraspatua	arraspatu gozo izotz postre
+drawn:ice-cream	Izozkia	esne gozo izotz postre
+drawn:doughnut	Donuta	donut gozo postre
+drawn:cookie	Gaileta	gozo postre
+drawn:birthday-cake	Urtebetetze-tarta	ospakizun pastel postre tarta urtebetetze
+drawn:shortcake	Opiltxoa	gozo opiltxo postre tarta zati
+drawn:cupcake	Cupcake	gozo okindegi
+drawn:pie	Tarta	betegarri hostore
+drawn:chocolate-bar	Txokolatina	gozo postre txokolate zati
+drawn:candy	Gozokia	gozo postre
+drawn:lollipop	Piruleta	gozo gozoki postre
+drawn:custard	Natillak	budin gozo postre
+drawn:glass-of-milk	Edalontzi bat esne	edalontzi edan esne
+drawn:baby-bottle	Biberoia	botila edan esne haurtxo
+drawn:teacup-without-handle	Giderrik gabeko kikara	edari kikara kopa te
+drawn:mate	Matea	edaria
+drawn:bubble-tea	Te burbuiladun	burbuila esnea perla tea
+drawn:beverage-box	Edari-tetrabrika	zuku-tetrabrika
+drawn:cup-with-straw	Kopa eta lastotxoa	soda zuku
+drawn:tumbler-glass	Edalontzi zabala	alkohol edalontzi txupito whiski zabal
+drawn:pouring-liquid	Likidoa isurtzen	edalontzi edari erori hutsik
+drawn:tropical-drink	Edari tropikala	edan edari taberna tropikal
+drawn:beer-mug	Garagardo-pitxerra	edari garagardo garagardo-pitxer pitxer taberna
+drawn:clinking-beer-mugs	Topa egiten ari diren garagardo-pitxerrak	edari garagardo pitxer taberna topa
+drawn:clinking-glasses	Kopak topa egiten	edalontzi edan ospatu topa
+drawn:bottle-with-popping-cork	Kortxoa kanpoan duen botila	bar botila edari kortxo
+drawn:sake	Sake	botila edari kopa taberna
+drawn:ice	Izotz zatia	hotza iceberga izotza
+drawn:plus	Plus	+ ikur matematika
+drawn:minus	Minus	− ikurra matematika
+drawn:multiply	Biderkatu	× biderketa ikur utzi x
+drawn:divide	Zatitu	÷ ikur matematika zatiketa
+drawn:heavy-equals-sign	Berdin-ikur lodia	berdintasuna matematika
+drawn:infinity	Infinitu	beti mugagabe unibertsal
+drawn:check-mark-button	Tiletaren botoia	✓ botoi markatu tilet
+drawn:check-box-with-check	Tileta duen koadroa	✓ koadro tilet
+drawn:cross-mark-button	Gurutze-ikurraren botoia	× ikur karratu x
+drawn:hollow-red-circle	Zirkulu gorri hutsa	gorri handi o zirkulu
+drawn:red-question-mark	Galdera-marka gorria	? galdera galdera-marka puntuazioa
+drawn:red-exclamation-mark	Harridura-marka gorria	harridura harridura-marka marka puntuazioa
+drawn:double-exclamation-mark	Harridura-marka bikoitza	! !! marka
+drawn:exclamation-question-mark	Harridura- eta galdera-ikurra	! !? ? marka
+drawn:information	Informazio-iturburua	i informazio
+drawn:warning	Abisua	
+drawn:no-entry	Sarrera debekatuta	debekatuta ez galarazita sarrera trafiko
+drawn:prohibited	Debekatuta	ez sarrera
+drawn:no-smoking	Ezin da erre	debekatuta erretzea ez
+drawn:no-littering	Ezin da bota zaborra lurrera	debekatuta ez galarazita zabor
+drawn:no-bicycles	Bizikletarik ez	bizikleta debekatuta ez galarazita
+drawn:no-pedestrians	Oinezkorik ez	debekatuta ez galarazita oinezko
+drawn:no-mobile-phones	Telefono mugikorrik ez	debekatuta ez mugikorra sarea telefonoa
+drawn:no-one-under-eighteen	Adingaberik ez	18 adin-muga adingabe debekatuta galarazita hemezortzi
+drawn:non-potable-water	Edateko ez den ura	debekatuta edan edateko ez galarazita ur
+drawn:children-crossing	Haurrek zeharkatzen duten errepidea	haur oinezko trafiko zeharkatu
+drawn:radioactive	Erradioaktiboa	erradioaktibo ikur
+drawn:biohazard	Arrisku biologikoa	arrisku biologiko ikur
+drawn:stop-sign	Stop ikurra	ikur oktogonal stop
+drawn:construction	Lanak	hesi
+drawn:up-arrow	Gora gezia	gezi ipar kardinal norabide
+drawn:up-right-arrow	Gora eta eskuinera gezia	gezi ipar-ekialde kardinal arteko norabide
+drawn:right-arrow	Eskuinera gezia	ekialde gezi kardinal norabide
+drawn:down-right-arrow	Behera eta eskuinera gezia	gezi hego-ekialde kardinal arteko norabide
+drawn:down-arrow	Behera gezia	behera gezia hegoa kardinala norabidea
+drawn:down-left-arrow	Behera eta ezkerrera gezia	gezi hego-mendebalde kardinal arteko norabide
+drawn:left-arrow	Ezkerrera gezia	gezi kardinal mendebalde norabide
+drawn:up-left-arrow	Gora eta ezkerrera gezia	gezi ipar-mendebalde kardinal arteko norabide
+drawn:up-down-arrow	Gora eta behera gezia	gezi
+drawn:left-right-arrow	Ezkerrera eta eskuinera gezia	gezi
+drawn:right-arrow-curving-left	Ezkerrera okertzen den eskuinera gezia	gezi
+drawn:left-arrow-curving-right	Eskuinera okertzen den ezkerrera gezia	gezi
+drawn:right-arrow-curving-up	Gora okertzen den eskuinera gezia	gezi
+drawn:right-arrow-curving-down	Behera okertzen den eskuinera gezia	behera gezi
+drawn:clockwise-vertical-arrows	Eskuinera gezi bertikalak	berriro eskuinera gezi kargatu
+drawn:counterclockwise-arrows-button	Ezkerrera gezien botoia	ezkerrera gezi
+drawn:recycling-symbol	Birziklatzeko ikurra	birziklatu
+drawn:currency-exchange	Truke-tasa	banku diru moneta truke
+drawn:play-button	Erreproduzitzeko botoia	erreproduzitu eskuin gezi hiruki triangelu
+drawn:pause-button	Pausatzeko botoia	barra bertikal bikoitz pausatu
+drawn:stop-button	Gelditzeko botoia	gelditu karratu stop
+drawn:record-button	Grabatzeko botoia	biribil grabatu
+drawn:eject-button	Ateratzeko botoia	atera
+drawn:play-or-pause-button	Erreproduzitzeko edo pausatzeko botoia	erreproduzitu eskuin gezi hiruki pausatu triangelu
+drawn:fast-forward-button	Aurrera egiteko botoia	aurrera bikoitz bizkor gezi
+drawn:next-track-button	Hurrengo abestira joateko botoia	gezi hiruki hurrengo abestia hurrengo eszena triangelu
+drawn:reverse-button	Alderantziz erreproduzitzeko botoia	atzera ezker gezi hiruki triangelu
+drawn:fast-reverse-button	Atzera egiteko botoia	atzera bikoitz gezi
+drawn:last-track-button	Azken abestia erreproduzitzeko botoia	aurreko abestia aurreko eszena gezi hiruki triangelu
+drawn:upwards-button	Gora egiteko botoia	botoia gezia
+drawn:fast-up-button	Gora bizkor egiteko botoia	bikoitz gezi
+drawn:downwards-button	Behera egiteko botoia	behera beherantz botoia gezia
+drawn:fast-down-button	Behera bizkor egiteko botoia	behera bikoitz gezi
+drawn:shuffle-tracks-button	Abestiak ausaz erreproduzitzeko botoia	gezi gurutzatu
+drawn:repeat-button	Errepikatzeko botoia	errepikatu eskuinera gezi
+drawn:repeat-single-button	Behin errepikatzeko botoia	behin eskuinera gezi
+drawn:cinema	Zinema	film kamera
+drawn:dim-button	Argitasuna ahultzeko botoia	ahul argitasun txiki
+drawn:bright-button	Argitasuna igotzeko botoia	argi argitasun
+drawn:antenna-bars	Antenen barrak	antena barra mugikor sare seinale telefono
+drawn:wireless	Hari gabe	banda zabala internet kablerik gabekoa ordenagailua routerra sarea wifia wlan
+drawn:vibration-mode	Bibrazio modua	bibrazio modu mugikor sare telefono
+drawn:mobile-phone-off	Telefono mugikorra itzalita	itzali mugikor sare telefono
+drawn:speaker-low-volume	Bozgorailua bolumen txikian	bolumen
+drawn:speaker-medium-volume	Bozgorailua piztuta	baxu bolumen bozgorailu uhin
+drawn:speaker-high-volume	Bozgorailua ozen	3 altu bolumen bozgorailu hiru
+drawn:muted-speaker	Bozgorailua itzalita	audio bolumen borgorailu desaktibatu isilarazi isilik
+drawn:bell-with-slash	Kanpai marratua	debekatu galarazi isilarazi isilik isiltasuna kanpaia
+drawn:loudspeaker	Bozgorailu	altu publiko
+drawn:megaphone	Megafonoa	animatu
+drawn:mens-room	Gizonen komuna	bainugela garbigela gizona gizonezkoa gizonezkoen komuna komun-ontzia komuna WC
+drawn:womens-room	Emakumeen komuna	bainugela emakumea emakumezkoa emakumezkoen komuna garbigela komun-ontzia komuna WC
+drawn:restroom	Komuna	bainugela garbigela komun-ontzia WC
+drawn:baby-symbol	Haurtxoen aldagela	aldatu haurtxo
+drawn:wheelchair-symbol	Gurpil-aulkia	erabilerraztasun
+drawn:potable-water	Edateko ura	edan edateko ur
+drawn:litter-in-bin-sign	Zaborra ontzira botatzeko seinalea	zabor zaborrontzi zakarrontzi
+drawn:passport-control	Pasaporte-kontrola	kontrol pasaporte
+drawn:customs	Aduanak	
+drawn:baggage-claim	Maletak jasotzeko eremua	ekipajea jaso
+drawn:left-luggage	Ahaztutako maletak	ekipaje maleta
+drawn:p-button	“p” botoia	"p" letra aparkalekua botoia P
+drawn:atm-sign	Kutxazainaren seinalea	ATM automatikoa automatizatua bankua kutxazain automatikoa kutxazain automatikoaren seinalea kutxazaina
+drawn:water-closet	Komunak	bainugela garbigela komun-ontzia komuna WC
+drawn:place-of-worship	Otoizlekua	erlijio otoitz
+drawn:female-sign	Emakumeen ikurra	emakume emakumezko
+drawn:male-sign	Gizonen ikurra	gizon gizonezko
+drawn:transgender-symbol	Transgeneroen ikurra	transgeneroa
+drawn:medical-symbol	Ikur medikoa	Asklepio medizina sendagile
+drawn:atom-symbol	Atomoaren ikurra	ateista atomo
+drawn:latin-cross	Gurutze latindarra	erlijio gurutze kristau
+drawn:orthodox-cross	Gurutze ortodoxoa	erlijio gurutze kristau
+drawn:star-of-david	Daviden izarra	david erlijio izar judaismo judu
+drawn:menorah	Menorah	erlijio zutargi
+drawn:star-and-crescent	Izarra eta ilargierdia	erlijio islam musulman
+drawn:om	Om	erlijio hindu
+drawn:wheel-of-dharma	Dharmaren gurpila	budista dharma erlijio gurpil
+drawn:yin-yang	Yin eta yang	erlijio tao taoista yang yin
+drawn:khanda	Khanda	erlijioa sikh sikismoa
+drawn:dotted-six-pointed-star	Erdian puntu bat duen sei puntako izarra	izar zorte
+drawn:peace-symbol	Bakearen ikurra	bake
+drawn:aries	Aries	zikiro zodiako
+drawn:taurus	Taurus	idi zezen zodiako
+drawn:gemini	Gemini	biki zodiako
+drawn:cancer	Cancer	karramarro zodiako
+drawn:leo	Leo	leoi zodiako
+drawn:virgo	Virgo	birjina ezkongabe zodiako
+drawn:libra	Libra	balantza justizia oreka zodiako
+drawn:scorpio	Scorpio	eskorpioi zodiako
+drawn:sagittarius	Sagittarius	arkulari zodiako
+drawn:capricorn	Capricornus	ahuntz zodiako
+drawn:aquarius	Aquarius	berri-ekarle ur zodiako
+drawn:pisces	Pisces	arrain zodiako
+drawn:ophiuchus	Ofiuko	berri-ekarle suge zodiako
+drawn:heart-suit	Bihotza	bihotz joko karta palo
+drawn:spade-suit	Pika	joko karta palo
+drawn:club-suit	Hirustak	hirusta joko karta klub palo
+drawn:diamond-suit	Diamanteak	diamante joko karta palo
+drawn:broken-heart	Bihotz hautsia	bihotz hautsi hautsita
+drawn:growing-heart	Handitzen ari den bihotza	bihotz handitu taupada urduri urduritasun
+drawn:beating-heart	Bihotz-taupada	bihotz taupada
+drawn:revolving-hearts	Biraka ari diren bihotzak	bihotz biraka
+drawn:two-hearts	Bi bihotz	bihotz maitasun
+drawn:sparkling-heart	Bihotz distiratsua	bihotz distira urduri
+drawn:heart-with-arrow	Bihotza geziarekin	bihotz gezi kupido
+drawn:heart-with-ribbon	Bihotza begiztarekin	begizta bihotz valentin
+drawn:heart-decoration	Bihotz apaindua	bihotz
+drawn:heart-exclamation	Bihotz-itxurako harridura-marka	bihotz harridura marka puntuazioa
+drawn:heart-on-fire	Sutan dagoen bihotza	bihotz sakratua bihotza erre lizunkeria maitasuna
+drawn:mending-heart	Sendatzen ari den bihotza	hobetzen leheneratzen ondo osasuntsuago sendatzen suspertzen
+drawn:love-letter	Maitasun-gutuna	bihotz gutun maitasun posta
+drawn:kiss-mark	Musu-aztarna	ezpainak musu
+drawn:heavy-dollar-sign	Dolar-ikur lodia	diru dolar moneta
+drawn:hundred-points	Ehun puntu	100 ehun oso puntuazio
+drawn:anger-symbol	Amorruaren ikurra	haserre komiki sutan
+drawn:collision	Eztanda	bum komiki
+drawn:dizzy	Zorabiatuta	izar komiki
+drawn:zzz	Zzz	gabon komikia lo
+drawn:sweat-droplets	Izerdi-tantatxoak	izerdi komiki zipriztin
+drawn:dashing-away	Ziztu bizian	bizi komiki korrika lasterka
+drawn:hole	Zuloa	zulo
+drawn:speech-balloon	Bunbuiloa	elkarrizketa hizketa
+drawn:left-speech-bubble	Ezkerrera doan bunbuiloa	bunbuiloa burbuila elkarrizketa hizketa puxika
+drawn:right-anger-bubble	Eskuinera doan sumindura-bunbuiloa	bunbuilo haserre sumindu
+drawn:thought-balloon	Burutazio-bunbuiloa	bunbuilo burutazio komiki pentsamendu
+drawn:eye-in-speech-bubble	Begi bat duen bunbuiloa	begia bunbuiloa burbuila hizketa lekukoa puxika
+drawn:musical-note	Nota musikala	musika nota
+drawn:musical-notes	Nota musikalak	musika nota notak
+drawn:high-voltage	Tentsio handia	argindar arrisku elektriko tentsio tximista
+drawn:sparkles	Distira	izar
+drawn:sparkle	Txinparta	*
+drawn:eight-spoked-asterisk	Zortzi puntako izartxoa	izartxo
+drawn:eight-pointed-star	Zortzi puntako izarra	izar
+drawn:trident-emblem	Hiruhortza	aingura enblema itsasontzia tresna
+drawn:fleur-de-lis	Lis-lore	
+drawn:name-badge	Izen-bereizgarria	bereizgarri izen
+drawn:part-alternation-mark	Txanda-markatzailea	markatu txanda
+drawn:curly-loop	Malgukia	malguki
+drawn:double-curly-loop	Malguki bikoitza	bikoitz malguki
+drawn:wavy-dash	Marratxo ondulatua	marratxo ondulatu puntuazio
+drawn:diamond-with-a-dot	Puntu bat duen diamantea	barnealde diamante geometriko komiki
+drawn:triangular-flag	Triangelu-itxurako bandera	posta
+drawn:black-flag	Dantzatzen ari den bandera beltza	dantzan
+drawn:white-flag	Dantzatzen ari den bandera zuria	dantzan
+drawn:chequered-flag	Bandera laukiduna	karratu lasterketa lauki laukidun
+drawn:crossed-flags	Bandera gurutzatuak	gurutzatuta gurutze japoniar ospakizuna
+drawn:pirate-flag	Piraten bandera	altxor arpilatze Jolly Roger pirata
+drawn:trophy	Trofeoa	sari
+drawn:military-medal	Domina militarra	domina militar ospakizun
+drawn:sports-medal	Kirol-domina	domina
+drawn:1st-place-medal	1. postuaren domina	domina lehen urre
+drawn:2nd-place-medal	2. postuaren domina	bigarren domina zilar
+drawn:3rd-place-medal	3. postuaren domina	brontze domina hirugarren
+drawn:thumbs-up	Erpurua gora	erpurua eskua gora gorputza
+drawn:thumbs-down	Erpurua behera	behera erpurua eskua gorputza
+drawn:victory-hand	Garaipena adierazten duen eskua	eskua garaipena gorputza v
+drawn:ok-hand	Adostasuna adierazten duen eskua	ados eskua gorputza ok
+drawn:raised-hand	Esku altxatua	eskua
+drawn:backhand-index-pointing-left	Ezkerrera seinalatzen ari den hatz erakuslea	erakusle esku hatz seinalatu
+drawn:backhand-index-pointing-up	Gora seinalatzen ari den hatza	erakusle esku gora seinalatzen ari den hatz erakuslearen atzealdea hatz seinalatu
+drawn:backhand-index-pointing-down	Behera seinalatzen ari den hatza	behera seinalatzen ari den hatz erakuslearen atzealdea erakusle esku hatz seinalatu
+drawn:index-pointing-at-the-viewer	Ikusleari seinalatzen dion erakuslea	seinalatu zu
+drawn:skull	Buru-hezurra	aurpegi gorputz heriotz hil ipuin munstro
+drawn:skull-and-crossbones	Buru-hezurra eta hezur gurutzatuak	aurpegi buru-hezur gorputz heriotza hezur gurutzatuak hil munstro
+drawn:ghost	Mamua	aurpegi fantasia ipuin izaki munstro
+drawn:alien	Estralurtarra	aurpegia espazioa fantasia izakia munstroa ohe
+drawn:robot	Robot-aurpegia	aurpegi munstro robot
+drawn:slightly-smiling-face	Apur bat irribarre egiten ari den aurpegia	aurpegi irribarre
+drawn:grinning-face	Barre egiten ari den aurpegia	aurpegi irribarre
+drawn:winking-face	Begiaz keinu egiten ari den aurpegia	aurpegi keinu
+drawn:neutral-face	Aurpegi neutrala	aurpegi espresiorik gabe neutrala
+drawn:slightly-frowning-face	Aurpegi apur bat kopetiluna	aurpegi kopetilun
+drawn:crying-face	Negarrez ari den aurpegia	aurpegi malko negar triste
+drawn:face-with-tears-of-joy	Pozez negar egiten ari den aurpegia	aurpegi barre malko poz
+drawn:smiling-face-with-heart-eyes	Aurpegia barreka, bihotz-itxurako begiekin	143 amodioa amz aurpegia begia bihotza bihotzak erromantikoa irribarre egiten ari den aurpegia, bihotz-itxurako begiekin irribarrea laztana maitasuna maitekorra maiteminduta musuak mz sentimenduak
+drawn:smiling-face-with-sunglasses	Aurpegia barreka, eguzkitako betaurrekoekin	argitsua atseden hartzen aurpegia bai horixe betaurrekoak bikaina eguzkia eguzkitako betaurrekoak erlaxatzen estiloa ezin hobe hondartza irabazi irabazlea irribarre egin irribarre egiten ari den eta eguzkitako betaurrekoak dituen aurpegia irribarrea oso ondo oso ongi primeran
+drawn:thinking-face	Pentsatzen ari den aurpegia	aurpegi pentsatzen
+drawn:astonished-face	Harritu-aurpegia	aurpegi guztiz harridura sorpresa
+drawn:sleeping-face	Lo dagoen aurpegia	aurpegi lo zzz
+drawn:angry-face	Haserre-aurpegia	aurpegi ero haserre
+drawn:school	Eskola	eraikin
+drawn:open-book	Liburu irekia	irekita liburua
+drawn:closed-book	Liburu itxia	itxita liburua
+drawn:books	Liburuak	liburu
+drawn:notebook	Koadernoa	koaderno
+drawn:notebook-with-decorative-cover	Estalki apaingarria duen koadernoa	apaindu estalki koaderno liburu
+drawn:ledger	Kontabilitate-liburua	koaderno
+drawn:bookmark	Laster-marka	marka
+drawn:bookmark-tabs	Laster-markak	laster marka markatu markatzaile
+drawn:scroll	Paper-biribilkia	paper
+drawn:page-facing-up	Gora begira dagoen orria	dokumentu orri
+drawn:page-with-curl	Orri tolestua	dokumentu orri tolestu
+drawn:spiral-notepad	Koaderno kiribilduna	blok kiribil ohar
+drawn:memo	Oharra	bolaluma
+drawn:pencil	Arkatza	arkatz
+drawn:crayon	Margoa	margo
+drawn:pen	Bolaluma	boligrafo
+drawn:fountain-pen	Luma estilografikoa	estilografikoa luma
+drawn:black-nib	Luma beltza	luma punta
+drawn:paintbrush	Brotxa	margotu
+drawn:writing-hand	Idazten ari den eskua	esku gorputz idatzi
+drawn:straight-ruler	Erregela zuzena	erregela zuzen
+drawn:triangular-ruler	Kartaboia	erregela kartaboi triangelu
+drawn:paperclip	Klipa	klip
+drawn:linked-paperclips	Elkarri lotutako klipak	klip lotu
+drawn:pushpin	Txintxeta	
+drawn:round-pushpin	Txintxeta biribila	biribil txintxeta
+drawn:clipboard	Ohar-bloka	ohar-blok
+drawn:abacus	Abakoa	kalkulua
+drawn:input-numbers	Zenbakiak	1234 idazkera
+drawn:input-latin-letters	Hizki latindarrak	abc alfabetoa latindarra letrak sarrera
+drawn:input-latin-uppercase	Alfabeto latindarra maiuskulaz	ABCD latindarra letrak maiuskula sarrera
+drawn:input-latin-lowercase	Alfabeto latindarra minuskulaz	abcd alfabeto hizki latindar letra minuskula
+drawn:input-symbols	Ikurrak	idazketa
+drawn:globe-showing-americas	America ikusgai duen lur-globoa	amerika globo lur mundu
+drawn:globe-showing-europe-africa	Europa eta afrika ikusgai dituen lur-globoa	afrika europa globo lur mundu
+drawn:globe-showing-asia-australia	Asia eta australia ikusgai dituen lur-globoa	asia australia globo lur mundu
+drawn:world-map	Munduko mapa	mapa mundu
+drawn:compass	Iparrorratz	magnetiko nabigazio orientazio
+drawn:microscope	Mikroskopioa	tresna
+drawn:telescope	Teleskopioa	tresna
+drawn:test-tube	Saio-hodi	esperimentu kimika kimikari laborategi zientzia
+drawn:alembic	Alanbikea	kimika tresna
+drawn:dna	DNA	biologo bizitza eboluzio gene genetika
+drawn:artist-palette	Margolari-paleta	arte margo museo paleta
+drawn:musical-score	Notazio musikala	musika notazio
+drawn:performing-arts	Arte eszenikoak	antzoki areto arte eszeniko maskara
+drawn:classical-building	Eraikin historikoa	eraikin historiko
+drawn:brain	Burmuin	adimentsua argia azkarra burmuina
+drawn:puzzle-piece	Buru-hausgarri	arrasto lotura pieza
+drawn:game-die	Dadoa	jokoa
+drawn:student	Ikaslea	graduatu ikasle
+drawn:teacher	Irakaslea	irakasle
+drawn:bus	Autobusa	ibilgailu
+drawn:calendar	Egutegi	data
+drawn:framed-picture	Koadroa markoarekin	arte koadro margolan marko museo
+drawn:artist	Artista	paleta
+drawn:musical-keyboard	Musika-teklatua	musika piano tresna
+drawn:guitar	Gitarra	musika tresna
+drawn:violin	Biolina	musika tresna
+drawn:banjo	Banjoa	hari-instrumentu musika
+drawn:saxophone	Saxofoia	musika saxofoi tresna
+drawn:trumpet	Tronpeta	musika tresna
+drawn:postal-horn	Adarra	adar posta
+drawn:accordion	Akordeoi	akordeoia kontzertina
+drawn:flute	Txirula	grabagailua musika piccoloa tutua zurezko haize-instrumentua
+drawn:drum	Danborra	danbor makilak musika
+drawn:long-drum	Danbor luze	bongoa danborra erritmoa konga
+drawn:maracas	Marakak	astindu festa instrumentua jaia musika musika-tresna perkusioa
+drawn:microphone	Mikrofonoa	karaoke mikrofono
+drawn:studio-microphone	Estudioko mikrofonoa	estudio mikrofono musika
+drawn:headphone	Entzungailuak	entzungailu
+drawn:singer	Abeslaria	abeslari aisia aktore izar rock
+drawn:level-slider	Graduatzailea	maila musika
+drawn:control-knobs	Kontrolak	kontrol musika
+drawn:clapper-board	Klaketa	film
+drawn:film-frames	Filmeko fotogramak	film fotograma zinema
+drawn:ticket	Txartela	sarrera
+drawn:admission-tickets	Sarrera-txartelak	sarbide sarrera txartel
+drawn:woman-dancing	Dantzan ari den emakumea	dantza emakume
+drawn:circus-tent	Zirkoaren karpa	karpa zirkua
+drawn:carousel-horse	Karrusela	zaldia
+drawn:statue-of-liberty	Askatasunaren estatua	askatasun estatua
+drawn:satellite-antenna	Satelite bidezko antena	antena parabolikoa
+drawn:satellite	Satelitea	espazio ibilgailu
+drawn:rocket	Suziria	espazio ibilgailu
+drawn:flying-saucer	Plater hegalari	OHE
+drawn:astronaut	Astronauta	suziri
+drawn:ringed-planet	Planeta eraztunduna	goibel Saturno
+drawn:milky-way	Esne-bidea	eguraldi espazio
+drawn:globe-with-meridians	Globoa eta meridianoak	globo lur meridiano mundu
+drawn:petri-dish	Petriren kaxa	bakterio biologia biologo kultura laborategi
+drawn:thermometer	Termometro	eguraldi
+drawn:stethoscope	Estetoskopioa	bihotz mediku medikuntza
+drawn:syringe	Xiringa	gaixo medikuntza orratz sendagile tresna ziztada
+drawn:pill	Pilula	gaixo medikuntza sendagile
+drawn:drop-of-blood	Odol tanta	hileroko medikuntza odol-emate
+drawn:adhesive-bandage	Lotura itsaskorra	lotura
+drawn:crutch	Makulua	bastoi desgaitasun makil min mugitzeko laguntza
+drawn:x-ray	Z izpiak	doktore hezurdura hezurrak mediku
+drawn:anatomical-heart	Bihotza organoa	erdigunea kardiologia organoa pultsua taupada
+drawn:lungs	Birikak	arnas hartzea arnasa arnastu hasperena inhalazioa organoa
+drawn:tooth	Hortz	dentista hagina hortza
+drawn:bone	Hezur	eskeletoa hezurra
+drawn:eye	Begi	begia gorputza
+drawn:ear	Belarri	belarria gorputza
+drawn:nose	Sudur	gorputza sudurra
+drawn:scientist	Zientzialaria	biologo fisikari ingeniari kimikari zientzialari
+drawn:health-worker	Sendagilea	erizain osasun sendagile terapeuta
+drawn:gear	Engranajea	tresna
+drawn:balance-scale	Balantzak	balantza justizia libra oreka zodiakoa
+drawn:bust-in-silhouette	Soinaren silueta	silueta soin
+drawn:busts-in-silhouette	Soinen siluetak	silueta soin
+drawn:speaking-head	Aurrera hitz egiten ari den burua	aurpegi buru hitz egin hizketan ari den burua silueta
+drawn:baby	Haurtxoa	haurtxo
+drawn:child	Haur	gazte genero neutroko
+drawn:boy	Mutila	gizona
+drawn:girl	Neska	emakume
+drawn:person	Pertsona	genero neutroko heldu
+drawn:man	Gizona	gizon gizonezko
+drawn:woman	Emakumea	emakume emakumezko
+drawn:person-beard	Pertsona bizarduna	bizar
+drawn:older-person	Agure	adineko genero neutroko
+drawn:old-man	Aitona	agure gizon gizonezko zahar
+drawn:old-woman	Amona	agure emakume emakumezko zahar
+drawn:person-standing	Zutik dagoen pertsona	zutik zutitu
+drawn:person-walking	Oinez ari den pertsona	ibili oinez
+drawn:person-running	Korrika ari den pertsona	korrika maratoi
+drawn:person-in-manual-wheelchair	Eskuzko gurpil-aulkian doan pertsona	gurpil-aulkia irisgarritasuna
+drawn:person-with-white-cane	Itsu-makila daraman pertsona	irisgarritasuna itsu-makila zuria daraman pertsona itsua
+drawn:people-hugging	Elkar besarkatzen ari den jendea	agur besarkada eskerrik asko kaixo
+drawn:handshake	Esku-ematea	adostasuna bilera eskua
+drawn:pregnant-woman	Emakumea haurdun	emakumea haurdun
+drawn:person-feeding-baby	Haurra elikatzen	edoskitzen elikatzen haurtxoa pertsona
+drawn:person-raising-hand	Eskua altxatzen ari den pertsona	altxatuta esku keinu pozik
+drawn:person-shrugging	Sorbaldak altxatu	altxatu axolagabekeria ezjakintasun sorbalda zalantza
+drawn:person-in-lotus-position	Pertsona bat loto-posizioan	meditazio yoga
+drawn:footprints	Oin-aztarnak	arropa aztarna gorputz oin
+drawn:judge	Epailea	balantzak epaile
+drawn:farmer	Nekazaria	baserritar lorezain nekazari
+drawn:cook	Sukaldaria	chef sukaldari
+drawn:mechanic	Mekanikaria	elektrikari iturgin mekanikari saltzaile
+drawn:factory-worker	Fabrikako langilea	fabrika industria langile mihiztatu
+drawn:office-worker	Bulegaria	alkandora arkitekto enpresa kudeatzaile
+drawn:technologist	Teknologialaria	asmatzaile garatzaile kodetzaile software teknologialari
+drawn:pilot	Pilotua	hegazkin pilotu
+drawn:firefighter	Suhiltzailea	suhiltzaile suhiltzaile-kamioi
+drawn:police-officer	Polizia	aginte
+drawn:detective	Detektibea	detektibe espia
+drawn:guard	Zaindaria	
+drawn:construction-worker	Eskulangilea	eraikuntza kasko langile
+drawn:ninja	Ninja	borrokalari ezkutu isil-gorde
+drawn:person-with-crown	Koroa bat duen pertsona	erregea erregetasuna erregetza jauntxoa monarka noblea
+drawn:person-superhero	Superheroi	heroi on superbotere
+drawn:person-mage	Mago	azti sorgin
+drawn:santa-claus	Aita noel	Bizarzuri fantasia gabonak ospakizuna
+drawn:waving-hand	Mugitzen ari den eskua	eskua gorputza mugitu
+drawn:clapping-hands	Txaloka ari diren eskuak	esku gorputz txalo
+drawn:raising-hands	Eskuak altxatzen ari den pertsona	altxatu esku keinu ospakizun
+drawn:heart-hands	Bihotz-forma egiten ari diren eskuak	maitasuna
+drawn:open-hands	Esku irekiak	esku gorputz ireki
+drawn:folded-hands	Erregutzen ari diren eskuak	eskatu eskerrak mesedez otoitz
+drawn:flexed-biceps	Bizepsak	bizepsa flexioa giharra gorputza komikia
+drawn:foot	Oin	oina ostikada zanpatu
+drawn:eyes	Begiak	aurpegia begia gorputza
+drawn:mouth	Aho	ahoa ezpainak gorputza
+drawn:house	Etxebizitza	eraikin etxe
+drawn:house-with-garden	Etxea eta lorategia	eraikin etxe lorategi
+drawn:houses	Etxebizitzak	eraikin etxe
+drawn:derelict-house	Etxe abandonatua	abandonatu eraikin etxe
+drawn:hut	Etxola	eraikin biribil etxe yurta
+drawn:office-building	Bulego-eraikina	eraikin
+drawn:department-store	Merkataritza-zentroa	eraikin gune merkataritza zentro
+drawn:convenience-store	Supermerkatua	denda eraikin supermerkatu
+drawn:factory	Fabrika	eraikin
+drawn:hospital	Ospitala	eraikin medikuntza sendagile
+drawn:bank	Bankua	eraikin
+drawn:hotel	Hotela	eraikin
+drawn:post-office	Postetxea	eraikin europa posta
+drawn:stadium	Estadioa	estadio
+drawn:building-construction	Eraikuntza-lanak	eraikin eraikuntza lanak
+drawn:church	Eliza	eraikin erlijio gurutze kristau
+drawn:mosque	Meskita	erlijio islam musulman
+drawn:synagogue	Sinagoga	erlijio judu judutar tenplu
+drawn:hindu-temple	Tenplu hindua	hindu tenplu
+drawn:shinto-shrine	Shinto santutegia	erlijio santutegi shinto
+drawn:kaaba	Kaaba	erlijio islam musulman
+drawn:wedding	Ezkontza	erromantze kapera
+drawn:castle	Gaztelua	eraikin europa
+drawn:japanese-castle	Gaztelu japoniarra	eraikin gaztu japoniar
+drawn:tokyo-tower	Tokioko dorrea	dorrea tokio
+drawn:fountain	Iturria	iturri
+drawn:tent	Denda	kanpin
+drawn:camping	Kanpina	kanpin
+drawn:ferris-wheel	Noria	gurpil jolas parke
+drawn:roller-coaster	Errusiar mendia	errusiar jolas mendi parke
+drawn:playground-slide	Txirrista	jolas-parke jolastu
+drawn:cityscape	Hiri-paisaia	eraikin hiri
+drawn:cityscape-at-dusk	Hiri-paisaia ilunabarrean	arratsaldea eguraldia eraikina hiria ilunabarra paisaia
+drawn:night-with-stars	Gaua eta izarrak	eguraldi gau izar
+drawn:bridge-at-night	Zubia gauez	eguraldi gau zubi
+drawn:foggy	Lainotu	eguraldi laino
+drawn:sunrise	Egunsentia	eguraldi eguzki goiz
+drawn:sunrise-over-mountains	Egunsentia mendien artean	egunsenti eguraldi eguzki goiz mendi
+drawn:sunset	Ilunabarra	eguraldi eguzki eraikin ilunabar
+drawn:beach-with-umbrella	Eguzkitakoa hondartzan	eguzkitako hondartza
+drawn:desert	Basamortua	basamortu
+drawn:desert-island	Uharte bakartia	basamortu uharte
+drawn:national-park	Parke nazionala	parke
+drawn:mount-fuji	Fuji mendia	fuji mendi
+drawn:hot-springs	Iturri termalak	bero iturri ke termal
+drawn:motorway	Autobidea	autobide errepide
+drawn:railway-track	Trenbidearen erraila	tren trenbide
+drawn:station	Geltokia	ibilgailu trenbide
+drawn:map-of-japan	Japoniako mapa	japonia mapa
+drawn:soccer-ball	Futboleko baloia	baloi futbol
+drawn:basketball	Saskibaloia	baloi uztai
+drawn:american-football	Futbol amerikarra	amerikar baloi futbol
+drawn:baseball	Beisbola	baloi
+drawn:softball	Sofbol-pilota	eskularru jaurtiketa baxu pilota
+drawn:volleyball	Boleibola	baloi joko
+drawn:rugby-football	Errugbia	baloi errugbi futbol
+drawn:tennis	Tenisa	erraketa pilota
+drawn:badminton	Badmintona	erraketa hegalari joko pilota
+drawn:ping-pong	Ping-pong	bola erraketa joko tenis
+drawn:lacrosse	Lacrosse	baloi gol makila
+drawn:cricket-game	Kriketa	bate joko pilota
+drawn:field-hockey	Belar-hockeya	belar hockey joko makila pilota
+drawn:ice-hockey	Izotz-hockeyko makila eta pilota	hockey izotz joko makila
+drawn:curling-stone	Curling-eko harri	eskalada
+drawn:bowling	Boloak	bola joko
+drawn:pool-8-ball	Billarra	8 billar bola joko zortzi
+drawn:flying-disc	Frisbee	ultimate
+drawn:boxing-glove	Boxeoko eskularrua	boxeo eskularru kirol
+drawn:goal-net	Ateko sarea	ate kirol sare
+drawn:flag-in-hole	Bandera zuloan	golf zulo
+drawn:bullseye	Itua	dardo diana helburu itu joko
+drawn:fishing-pole	Arrantza egiteko kanabera	arrain kanabera
+drawn:diving-mask	Urpekari-maskara	esnorkela urpekaritza
+drawn:ice-skate	Izotz-patinajea	izotz patinaje
+drawn:roller-skate	Gurpil-lerroko irristailu	gurpil-lerroa irristailua
+drawn:skateboard	Skateboard	patinete
+drawn:skis	Eskiak	elur eski
+drawn:sled	Lera	
+drawn:kite	Haize-parpaila	hegaldarazi hegaldatu kometa
+drawn:person-biking	Txirrindularia	bizikleta txirringa
+drawn:person-mountain-biking	Mendiko bizikletan dabilen pertsona	bizikleta mendi txirrindulari txirringa
+drawn:person-swimming	Igerilaria	igeri
+drawn:person-surfing	Surflaria	surf
+drawn:person-rowing-boat	Arraunlaria	arraun ibilgailu ontzi
+drawn:person-playing-water-polo	Waterpoloa	kirol pertsona waterpolo
+drawn:person-lifting-weights	Pisuak altxatzen ari den pertsona	jasotzaile pisu
+drawn:person-climbing	Pertsona bat eskalatzen	eskalatzailea
+drawn:person-golfing	Golflaria	golf pilota
+drawn:person-fencing	Eskrimalaria	eskrima ezpata kirola pertsona
+drawn:person-wrestling	Borrokalariak	borroka borrokalari kirol pertsona
+drawn:person-cartwheeling	Alboko gurpila	gimnasia kirola pertsona
+drawn:person-bouncing-ball	Baloi bat duen pertsona	baloi
+drawn:person-playing-handball	Eskubaloia	baloia kirola pertsona
+drawn:person-juggling	Malabarismoa	oreka trebetasuna zeregin ugari
+drawn:horse-racing	Zaldi-lasterketa	lasterketa zaldi zaldizko
+drawn:skier	Eskiatzailea	elur eski
+drawn:snowboarder	Snowboardlaria	elur eski snowboard
+drawn:man-dancing	Gizona dantzan	dantza gizon
+drawn:canoe	Kanoa	ontzi
+drawn:sailboat	Belaontzia	ibilgailu itsaso itsasontzi resort
+drawn:parachute	Paraxuta	delta hegal parasail paraxut
+drawn:video-game	Bideo-jokoa	joko kontroladore
+drawn:joystick	Joko-palanka	bideo joko
+drawn:slot-machine	Txanpon-makina	joko txanpon
+drawn:chess-pawn	Peoi	ez nahitaezko trikimailu xake
+drawn:joker	Komodina	joko jolastu karta
+drawn:mahjong-red-dragon	Mahjong dragoi gorria	gorri joko mahjong
+drawn:flower-playing-cards	Loreak dituzten kartak	japonia joko karta lore
+drawn:yo-yo	Yoyoa	gora eta behera jostailua yo-yoa
+drawn:water-pistol	Pistola	arma errebolber tresna
+drawn:mirror-ball	Beirazko bola	dantza diskoteka distira festa
+drawn:piata	Gozo-eltze	festa ospakizun
+drawn:party-popper	Aire-serpentina	festa ospakizuna serpentina
+drawn:confetti-ball	Konfetiz betetako bola	bola konfeti ospakizun
+drawn:fireworks	Su artifizialak	ospakizun
+drawn:sparkler	Bengala	ospakizun su artifizialak
+drawn:firecracker	Petardo	dinamita lehergai su artifizial
+drawn:christmas-tree	Gabonetako zuhaitza	gabonak ospakizun zuhaitz
+drawn:jack-o-lantern	Halloweeneko kuia	halloween kuia ospakizun
+drawn:pine-decoration	Pinurako dekorazioa	banbu japonia ospakizun pinu
+drawn:tanabata-tree	Tanabata zuhaitza	japonia ospakizun paper zuhaitz
+drawn:carp-streamer	Karpa-itxurako banderatxoak	banderatxo haizea neurtzeko karpa itxurako banderatxoak karpa ospakizun
+drawn:japanese-dolls	Panpin japoniarrak	ospakizun pan
+drawn:wind-chime	Haize-kanpaia	haize kanpai ospakizun
+drawn:moon-viewing-ceremony	Ilargiaren ospakizuna	ilargi ospakizun zeremonia
+drawn:red-envelope	Gutun-azal gorri	diru hóngbāo lai see opari zorte on
+drawn:reminder-ribbon	Xingola	gogorarazle ospakizun
+drawn:automobile	Autoa	auto ibilgailu
+drawn:oncoming-automobile	Heldu den autoa	auto heldu ibilgailu
+drawn:sport-utility-vehicle	Aisiarako ibilgailua	aisia ibilgailu
+drawn:pickup-truck	Kamioneta	kamioi
+drawn:taxi	Taxia	ibilgailu
+drawn:oncoming-taxi	Heldu den taxia	heldu taxia
+drawn:police-car	Poliziaren autoa	auto ibilgailu polizia
+drawn:oncoming-police-car	Heldu den poliziaren autoa	autoa heldu polizia
+drawn:ambulance	Anbulantzia	ibilgailu
+drawn:fire-engine	Suhiltzaileen kamioia	ibilgailu kamioi su
+drawn:oncoming-bus	Heldu den autobusa	autobusa heldu
+drawn:trolleybus	Trolebusa	autobus ibilgailu tranbia trolebus
+drawn:minibus	Minibusa	autobus ibilgailu
+drawn:delivery-truck	Garraiatzeko kamioia	garraio ibilgailu kamioi
+drawn:articulated-lorry	Kamioi artikulatua	ibilgailu kamioi semi
+drawn:tractor	Traktorea	ibilgailu
+drawn:racing-car	Lasterketa-autoa	autoa lasterketa
+drawn:motorcycle	Motozikleta	lasterketa
+drawn:motor-scooter	Motoa	scooter
+drawn:auto-rickshaw	Rickshaw motorduna	tuk tuk
+drawn:bicycle	Ziklomotorra	ibilgailu ziklomotor
+drawn:kick-scooter	Patinetea	kick scooter
+drawn:manual-wheelchair	Eskuzko gurpil-aulkia	irisgarritasun
+drawn:motorized-wheelchair	Gurpil-aulki motorduna	irisgarritasun
+drawn:locomotive	Tren-makina	ibilgailu lurrun motor tren trenbide
+drawn:railway-car	Bagoia	bagoi elektriko ibilgailu tranbia tren trenbide
+drawn:high-speed-train	Abiadura handiko trena	abiadura ibilgailu shinkansen tren trenbide
+drawn:bullet-train	Bala-trena	abiadura abiadura handiko trena mutur biribilduarekin biribildu ibilgailu shinkansen tren trenbide
+drawn:train	Trena	ibilgailu trenbide
+drawn:metro	Metroa	ibilgailu metro
+drawn:light-rail	Tren arina	ibilgailu trenbide
+drawn:tram	Tranbia	ibilgailu trolebus
+drawn:tram-car	Tranbiaren bagoi	auto ibilgailu tranbia trolebus
+drawn:monorail	Monoraila	ibilgailu
+drawn:mountain-railway	Mendiko trenbidea	auto ibilgailu mendi trenbide
+drawn:suspension-railway	Monorrail esekia	eseki ibilgailu trenbide
+drawn:mountain-cableway	Teleferikoa	bagoi ibilgailu kable mendi
+drawn:aerial-tramway	Mendiko teleferikoa	bagoia ibilgailua kablea teleferikoa
+drawn:airplane	Hegazkina	ibilgailu
+drawn:small-airplane	Hegazkin txikia	hegazkin ibilgailu
+drawn:airplane-departure	Aireratzen ari den hegazkina	check-in fakturazioa hegazkina ibilgailua irteera irteerak
+drawn:airplane-arrival	Lur hartzen ari den hegazkina	hegazkin ibilgailu iritsiera iritsierak lur hartu lurreratu
+drawn:helicopter	Helikopteroa	ibilgailu
+drawn:speedboat	Abiadura handiko txalupa	ibilgailu itsasontzi
+drawn:motor-boat	Motordun txalupa	ibilgailu itsasontzi motorra
+drawn:ferry	Ferrya	itsasontzi
+drawn:passenger-ship	Gurutzaontzia	bidaiari ibilgailu itsasontzi
+drawn:ship	Itsasontzia	ibilgailu
+drawn:anchor	Aingura	ontzi tresna
+drawn:ring-buoy	Sirena	erreskate flotatu salbamendu-jaka segurtasun
+drawn:wheel	Gurpila	bira pneumatiko zirkulu
+drawn:horizontal-traffic-light	Semaforo horizontala	argi seinale trafiko
+drawn:vertical-traffic-light	Semaforo bertikala	argi seinale trafiko
+drawn:police-car-light	Poliziaren autoko argia	argia autoa birakaria ibilgailua polizia
+drawn:bus-stop	Autobus-geltokia	autobusa geltokia geralekua
+drawn:briefcase	Maleta	
+drawn:file-folder	Fitxategi-sailkatzailea	fitxategi sailkatzaile
+drawn:open-file-folder	Fitxategi-sailkatzaile irekia	fitxategi irekita karpeta
+drawn:card-index-dividers	Artxibo-bereizleak	artxibo bereizle txartel
+drawn:card-file-box	Artxibatzeko kaxa	artxibatu fitxategi kaxa
+drawn:file-cabinet	Artxibategia	artxibategi artxibo
+drawn:wastebasket	Zakarrontzia	zakarrontzi
+drawn:card-index	Txartel-euskarria	euskarri txartel
+drawn:tear-off-calendar	Orriak kentzeko egutegia	egutegi
+drawn:spiral-calendar	Egutegi kiribilduna	egutegi kiribil koaderno
+drawn:newspaper	Egunkaria	albisteak egunkari
+drawn:rolled-up-newspaper	Egunkari bildua	albisteak bildu egunkari
+drawn:chart-increasing	Diagrama gorakorra	diagrama gora grafiko hazkuntza joera
+drawn:chart-decreasing	Diagrama beherakorra	behera diagrama grafiko joera
+drawn:bar-chart	Barra-diagrama	barra diagrama grafiko
+drawn:chart-increasing-with-yen	Diagrama gorakorra yen-ikurrarekin	diagrama dirua grafikoa hazkuntza yena
+drawn:e-mail	Mezu elektronikoa	elektroniko mezu posta
+drawn:incoming-envelope	Sarrerako gutun-azala	gutun-azala gutuna jaso mezu elektronikoa posta elektronikoa
+drawn:envelope-with-arrow	Gutun-azala gezi batekin	bidali gezia mezu elektronikoa posta elektronikoa
+drawn:outbox-tray	Irteerako erretilua	bidalitako erretilu gutun irteerako ontzi posta
+drawn:inbox-tray	Sarrerako erretilua	erretilu gutun jaso ontzi posta sarrerako
+drawn:ballot-box-with-ballot	Kutxa eta txartela	kutxa txartel
+drawn:ribbon	Begizta	ospakizun
+drawn:nazar-amulet	Nazar	begizko bihi sorginkeria talisman
+drawn:hamsa	Hamsa	babes esku Fatima kutun Maria Miriam
