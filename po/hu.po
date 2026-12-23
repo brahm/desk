@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:49+0000\n"
+"POT-Creation-Date: 2026-12-23 04:15+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hungarian\n"
@@ -37,7 +37,7 @@ msgstr "Kezdjen új bemutatót, vagy nyisson meg egy OpenDocument bemutatót."
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:49 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Alap"
@@ -189,7 +189,7 @@ msgstr "Munkalap átnevezése"
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
 #: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:247
 #: crates/desk-ui/src/window/format_actions.rs:424
-#: crates/desk-ui/src/window/objects.rs:447
+#: crates/desk-ui/src/window/objects.rs:473
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
 msgstr "Név"
@@ -215,14 +215,15 @@ msgstr "Név"
 #: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:5166
 #: crates/desk-ui/src/window/format_actions.rs:430
 #: crates/desk-ui/src/window/format_actions.rs:567
-#: crates/desk-ui/src/window/objects.rs:449
+#: crates/desk-ui/src/window/objects.rs:444
+#: crates/desk-ui/src/window/objects.rs:475
 msgid "_Cancel"
 msgstr "Mé_gse"
 
 #: crates/desk-tables/src/area.rs:521 crates/desk-ui/src/styles_drawer.rs:685
 #: crates/desk-ui/src/window.rs:3115
 #: crates/desk-ui/src/window/format_actions.rs:431
-#: crates/desk-ui/src/window/objects.rs:410
+#: crates/desk-ui/src/window/objects.rs:476
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "Át_nevezés"
@@ -337,7 +338,7 @@ msgstr "Csak a szabályoknak megfelelő sorok megjelenítése."
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:63
+#: crates/desk-ui/src/shape_popover.rs:118
 msgid "Categories"
 msgstr "Kategóriák"
 
@@ -362,7 +363,7 @@ msgstr "Diagramok"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumentum"
@@ -470,9 +471,9 @@ msgstr "Mozgatás _jobbra"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
-#: crates/desk-ui/src/window.rs:3916
+#: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
 msgstr "Törlé_s"
 
@@ -1023,6 +1024,7 @@ msgstr "Teljes dokumentum"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
+#: crates/desk-ui/src/shape_popover.rs:716
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "_Beszúrás"
@@ -1048,7 +1050,7 @@ msgid "Gray Ball"
 msgstr "Szürke golyó"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:415
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "Check Mark"
 msgstr "Pipa"
 
@@ -1959,7 +1961,6 @@ msgid "Save"
 msgstr "Mentés"
 
 #: crates/desk-ui/src/commands.rs:497 crates/desk-ui/src/window.rs:4163
-#: crates/desk-ui/src/window/objects.rs:368
 msgid "_Save"
 msgstr "Men_tés"
 
@@ -2734,7 +2735,7 @@ msgstr "_Kisebb"
 msgid "_Table"
 msgstr "_Táblázat"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
 msgid "Te_xt Box"
 msgstr "Szö_vegdoboz"
 
@@ -2750,7 +2751,7 @@ msgstr "_Hangfelvétel…"
 msgid "Image _Gallery"
 msgstr "Kép_galéria"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:104
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
 msgid "Dra_wing"
 msgstr "_Rajz"
 
@@ -2864,7 +2865,7 @@ msgstr "_Csatolt szövegdoboz hozzáadása"
 msgid "Draw with Pen"
 msgstr "Rajzolás tollal"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:103
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
 msgid "Pe_n"
 msgstr "_Toll"
 
@@ -2872,7 +2873,7 @@ msgstr "_Toll"
 msgid "S_traight Connection Line"
 msgstr "_Egyenes összekötő vonal"
 
-#: crates/desk-ui/src/commands.rs:1288
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
 msgid "C_urved Connection Line"
 msgstr "_Íves összekötő vonal"
 
@@ -3620,7 +3621,7 @@ msgstr "Szám"
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
-#: crates/desk-ui/src/editing/objects.rs:2202 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/editing/objects.rs:2205 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/formatting.rs:464
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
@@ -3861,7 +3862,7 @@ msgstr "Jegyzet"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:561
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Bookmark"
 msgstr "Könyvjelző"
 
@@ -4202,8 +4203,11 @@ msgid "Open at _Once"
 msgstr "_Azonnal"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_pane.rs:177
-#: crates/desk-ui/src/undo_names.rs:161 crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
+#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/window/objects.rs:378
 msgid "Shape"
 msgstr "Alakzat"
 
@@ -4800,7 +4804,7 @@ msgid "Music"
 msgstr "Zene"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:51
 msgid "Nature"
 msgstr "Természet"
 
@@ -5487,7 +5491,7 @@ msgid "4 Columns"
 msgstr "4 hasáb"
 
 #: crates/desk-ui/src/format_pane.rs:447
-#: crates/desk-ui/src/window/objects.rs:649
+#: crates/desk-ui/src/window/objects.rs:676
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "Ke_ttőzés"
@@ -5979,7 +5983,7 @@ msgid "3D Object"
 msgstr "3D objektum"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:54 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "Objektumok"
@@ -6550,43 +6554,43 @@ msgstr ""
 "A(z) {requested} betűkészlet nincs telepítve, ezért a(z) {used} használatos; "
 "a sorok máshol törhetnek."
 
-#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1011 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Névtelen"
 
-#: crates/desk-ui/src/lib.rs:1012
+#: crates/desk-ui/src/lib.rs:1014
 msgid "Recover Unsaved Changes?"
 msgstr "Visszaállítja a nem mentett módosításokat?"
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "A(z) {app} váratlanul bezárult. A dokumentum módosításai megmaradtak: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1020
+#: crates/desk-ui/src/lib.rs:1022
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "A(z) {app} váratlanul bezárult. A dokumentumok módosításai megmaradtak: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1028 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Eldobás"
 
-#: crates/desk-ui/src/lib.rs:1027
+#: crates/desk-ui/src/lib.rs:1029
 msgid "_Recover"
 msgstr "_Visszaállítás"
 
-#: crates/desk-ui/src/lib.rs:1062
+#: crates/desk-ui/src/lib.rs:1064
 msgid "Open a Document"
 msgstr "Dokumentum megnyitása"
 
-#: crates/desk-ui/src/lib.rs:1084
+#: crates/desk-ui/src/lib.rs:1086
 msgid "All Documents"
 msgstr "Minden dokumentum"
 
@@ -7443,7 +7447,7 @@ msgstr ""
 "az oldal megtartja a tartalmat, amikor a sablonját újra alkalmazzák"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "Tag"
 msgstr "Címke"
 
@@ -8113,7 +8117,7 @@ msgstr "Nincs árnyék"
 msgid "Frames"
 msgstr "Keretek"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:338
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
 msgid "Frame"
 msgstr "Keret"
 
@@ -8161,7 +8165,7 @@ msgstr "Lekerekített"
 msgid "Open Arrow"
 msgstr "Nyitott nyíl"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
 msgid "Notched Arrow"
 msgstr "Bevágott nyíl"
 
@@ -8376,8 +8380,8 @@ msgid "Replace the 3D Object"
 msgstr "A 3D objektum cseréje"
 
 #: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1603
-#: crates/desk-ui/src/window/objects.rs:302
-#: crates/desk-ui/src/window/objects.rs:335
+#: crates/desk-ui/src/window/objects.rs:287
+#: crates/desk-ui/src/window/objects.rs:320
 msgid "Cannot open {name}"
 msgstr "A(z) {name} nem nyitható meg"
 
@@ -8390,7 +8394,7 @@ msgid "The file is not a movie or sound that Desk can read."
 msgstr "A fájl nem olyan film vagy hang, amelyet a Desk be tud olvasni."
 
 #: crates/desk-ui/src/replace_file.rs:94
-#: crates/desk-ui/src/window/objects.rs:308
+#: crates/desk-ui/src/window/objects.rs:293
 msgid "The file is not a 3D object that Desk can read."
 msgstr "A fájl nem olyan 3D objektum, amelyet a Desk be tud olvasni."
 
@@ -8468,473 +8472,477 @@ msgstr "Behúzás"
 msgid "Margins"
 msgstr "Margók"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:49
 msgid "Geometry"
 msgstr "Geometria"
 
-#: crates/desk-ui/src/shape_library.rs:51 crates/desk-ui/src/tab_stops.rs:54
-msgid "Arrows"
-msgstr "Nyilak"
-
-#: crates/desk-ui/src/shape_library.rs:52
+#: crates/desk-ui/src/shape_library.rs:50
 msgid "Symbols"
 msgstr "Szimbólumok"
 
-#: crates/desk-ui/src/shape_library.rs:55
+#: crates/desk-ui/src/shape_library.rs:53
 msgid "My Shapes"
 msgstr "Saját alakzatok"
 
-#: crates/desk-ui/src/shape_library.rs:199
-#: crates/desk-ui/src/window/objects.rs:545
-msgid "_Rectangle"
-msgstr "Té_glalap"
-
-#: crates/desk-ui/src/shape_library.rs:200
-msgid "square box"
-msgstr "négyzet doboz"
-
-#: crates/desk-ui/src/shape_library.rs:205
-#: crates/desk-ui/src/window/objects.rs:546
-msgid "Rounded Re_ctangle"
-msgstr "_Lekerekített téglalap"
+#: crates/desk-ui/src/shape_library.rs:203
+msgid "words write"
+msgstr "szavak írás"
 
 #: crates/desk-ui/src/shape_library.rs:206
-msgid "square box button"
-msgstr "négyzet doboz gomb"
-
-#: crates/desk-ui/src/shape_library.rs:211
-#: crates/desk-ui/src/window/objects.rs:547
-msgid "_Oval"
-msgstr "_Ovális"
-
-#: crates/desk-ui/src/shape_library.rs:212
-msgid "circle ellipse round"
-msgstr "kör ellipszis kerek"
-
-#: crates/desk-ui/src/shape_library.rs:217
-#: crates/desk-ui/src/window/objects.rs:548
-msgid "Tr_iangle"
-msgstr "_Háromszög"
-
-#: crates/desk-ui/src/shape_library.rs:218
-msgid "pyramid"
-msgstr "piramis"
-
-#: crates/desk-ui/src/shape_library.rs:223
-#: crates/desk-ui/src/window/objects.rs:549
-msgid "Ri_ght Triangle"
-msgstr "_Derékszögű háromszög"
-
-#: crates/desk-ui/src/shape_library.rs:224
-msgid "triangle"
-msgstr "háromszög"
-
-#: crates/desk-ui/src/shape_library.rs:229
-#: crates/desk-ui/src/window/objects.rs:550
-msgid "_Diamond"
-msgstr "Ro_mbusz"
-
-#: crates/desk-ui/src/shape_library.rs:230
-msgid "rhombus lozenge"
-msgstr "rombusz gyémánt"
-
-#: crates/desk-ui/src/shape_library.rs:233
-#: crates/desk-ui/src/window/objects.rs:551
-msgid "_Arrow"
-msgstr "_Nyíl"
-
-#: crates/desk-ui/src/shape_library.rs:233
-msgid "right"
-msgstr "jobbra"
-
-#: crates/desk-ui/src/shape_library.rs:236
-#: crates/desk-ui/src/window/objects.rs:552
-msgid "Dou_ble Arrow"
-msgstr "_Kettős nyíl"
-
-#: crates/desk-ui/src/shape_library.rs:237
-msgid "left right"
-msgstr "balra jobbra"
-
-#: crates/desk-ui/src/shape_library.rs:240
-#: crates/desk-ui/src/window/objects.rs:553
-msgid "_Star"
-msgstr "_Csillag"
-
-#: crates/desk-ui/src/shape_library.rs:240
-msgid "favorite"
-msgstr "kedvenc"
-
-#: crates/desk-ui/src/shape_library.rs:241
-#: crates/desk-ui/src/window/objects.rs:554
-msgid "_Polygon"
-msgstr "_Sokszög"
-
-#: crates/desk-ui/src/shape_library.rs:241
-msgid "pentagon"
-msgstr "ötszög"
-
-#: crates/desk-ui/src/shape_library.rs:244
-#: crates/desk-ui/src/window/objects.rs:555
-msgid "_Quote Bubble"
-msgstr "S_zövegbuborék"
-
-#: crates/desk-ui/src/shape_library.rs:245
-msgid "speech talk comic balloon"
-msgstr "beszéd szöveg képregény buborék"
-
-#: crates/desk-ui/src/shape_library.rs:250
-#: crates/desk-ui/src/window/objects.rs:556
-msgid "Call_out"
-msgstr "Szöveg_felhő"
-
-#: crates/desk-ui/src/shape_library.rs:251
-msgid "speech talk balloon"
-msgstr "beszéd szöveg buborék"
-
-#: crates/desk-ui/src/shape_library.rs:254
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "_Vonal"
 
-#: crates/desk-ui/src/shape_library.rs:254
+#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:210
 msgid "stroke rule"
 msgstr "kontúr vonalzó"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/window/header.rs:792
+msgid "Line with _Arrowhead"
+msgstr "Vonal _nyílheggyel"
+
+#: crates/desk-ui/src/shape_library.rs:216
+msgid "join connector link"
+msgstr "összekötés összekötő kapcsolat"
+
+#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/window/objects.rs:572
+msgid "_Rectangle"
+msgstr "Té_glalap"
+
+#: crates/desk-ui/src/shape_library.rs:222
+msgid "square box"
+msgstr "négyzet doboz"
+
+#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/window/objects.rs:573
+msgid "Rounded Re_ctangle"
+msgstr "_Lekerekített téglalap"
+
+#: crates/desk-ui/src/shape_library.rs:228
+msgid "square box button"
+msgstr "négyzet doboz gomb"
+
+#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/window/objects.rs:574
+msgid "_Oval"
+msgstr "_Ovális"
+
+#: crates/desk-ui/src/shape_library.rs:234
+msgid "circle ellipse round"
+msgstr "kör ellipszis kerek"
+
+#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/window/objects.rs:575
+msgid "Tr_iangle"
+msgstr "_Háromszög"
+
+#: crates/desk-ui/src/shape_library.rs:240
+msgid "pyramid"
+msgstr "piramis"
+
+#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/window/objects.rs:576
+msgid "Ri_ght Triangle"
+msgstr "_Derékszögű háromszög"
+
+#: crates/desk-ui/src/shape_library.rs:246
+msgid "triangle"
+msgstr "háromszög"
+
+#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/window/objects.rs:578
+msgid "_Arrow"
+msgstr "_Nyíl"
+
+#: crates/desk-ui/src/shape_library.rs:249
+msgid "right"
+msgstr "jobbra"
+
+#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/window/objects.rs:579
+msgid "Dou_ble Arrow"
+msgstr "_Kettős nyíl"
+
+#: crates/desk-ui/src/shape_library.rs:253
+msgid "left right"
+msgstr "balra jobbra"
+
+#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/window/objects.rs:577
+msgid "_Diamond"
+msgstr "Ro_mbusz"
+
+#: crates/desk-ui/src/shape_library.rs:259
+msgid "rhombus lozenge"
+msgstr "rombusz gyémánt"
+
+#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/window/objects.rs:582
+msgid "_Quote Bubble"
+msgstr "S_zövegbuborék"
+
+#: crates/desk-ui/src/shape_library.rs:265
+msgid "speech talk comic balloon"
+msgstr "beszéd szöveg képregény buborék"
+
+#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/window/objects.rs:583
+msgid "Call_out"
+msgstr "Szöveg_felhő"
+
+#: crates/desk-ui/src/shape_library.rs:271
+msgid "speech talk balloon"
+msgstr "beszéd szöveg buborék"
+
+#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/window/objects.rs:581
+msgid "_Polygon"
+msgstr "_Sokszög"
+
+#: crates/desk-ui/src/shape_library.rs:274
+msgid "pentagon"
+msgstr "ötszög"
+
+#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/window/objects.rs:580
+msgid "_Star"
+msgstr "_Csillag"
+
+#: crates/desk-ui/src/shape_library.rs:275
+msgid "favorite"
+msgstr "kedvenc"
+
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "Hexagon"
 msgstr "Hatszög"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "polygon six"
 msgstr "sokszög hat"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "Octagon"
 msgstr "Nyolcszög"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "polygon eight stop"
 msgstr "sokszög nyolc stop"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:285
 msgid "Four-Pointed Star"
 msgstr "Négyágú csillag"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:286
 msgid "sparkle twinkle"
 msgstr "szikra csillogás"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "Six-Pointed Star"
 msgstr "Hatágú csillag"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "hexagram"
 msgstr "hexagram"
 
-#: crates/desk-ui/src/shape_library.rs:279
+#: crates/desk-ui/src/shape_library.rs:300
 msgid "Burst"
 msgstr "Robbanás"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:301
 msgid "starburst seal badge explosion"
 msgstr "csillagrobbanás pecsét jelvény robbanás"
 
-#: crates/desk-ui/src/shape_library.rs:289
+#: crates/desk-ui/src/shape_library.rs:310
 msgid "Trapezoid"
 msgstr "Trapéz"
 
-#: crates/desk-ui/src/shape_library.rs:290
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "quadrilateral"
 msgstr "négyszög"
 
-#: crates/desk-ui/src/shape_library.rs:296
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "Parallelogram"
 msgstr "Paralelogramma"
 
-#: crates/desk-ui/src/shape_library.rs:297
+#: crates/desk-ui/src/shape_library.rs:318
 msgid "quadrilateral slanted"
 msgstr "négyszög ferde"
 
-#: crates/desk-ui/src/shape_library.rs:303
+#: crates/desk-ui/src/shape_library.rs:324
 msgid "Cross"
 msgstr "Kereszt"
 
-#: crates/desk-ui/src/shape_library.rs:304
+#: crates/desk-ui/src/shape_library.rs:325
 msgid "plus add"
 msgstr "plusz hozzáadás"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:332
 msgid "Semicircle"
 msgstr "Félkör"
 
-#: crates/desk-ui/src/shape_library.rs:312
+#: crates/desk-ui/src/shape_library.rs:333
 msgid "half circle arch dome"
 msgstr "fél kör ív kupola"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:339
 msgid "Quarter Circle"
 msgstr "Negyedkör"
 
-#: crates/desk-ui/src/shape_library.rs:319
+#: crates/desk-ui/src/shape_library.rs:340
 msgid "pie wedge sector"
 msgstr "torta cikk szektor"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:346
 msgid "Ring"
 msgstr "Gyűrű"
 
-#: crates/desk-ui/src/shape_library.rs:326
+#: crates/desk-ui/src/shape_library.rs:347
 msgid "donut circle hole"
 msgstr "fánk kör lyuk"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:360
 msgid "border square hole"
 msgstr "szegély négyzet lyuk"
 
-#: crates/desk-ui/src/shape_library.rs:345
+#: crates/desk-ui/src/shape_library.rs:366
 msgid "Chevron"
 msgstr "Szárnyas nyíl"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "arrow next step"
 msgstr "nyíl következő lépés"
 
-#: crates/desk-ui/src/shape_library.rs:353
+#: crates/desk-ui/src/shape_library.rs:374
 msgid "Up Arrow"
 msgstr "Felfelé nyíl"
 
-#: crates/desk-ui/src/shape_library.rs:354
+#: crates/desk-ui/src/shape_library.rs:375
 msgid "north top"
 msgstr "észak fent"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Down Arrow"
 msgstr "Lefelé nyíl"
 
-#: crates/desk-ui/src/shape_library.rs:361
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "south bottom"
 msgstr "dél lent"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Left Arrow"
 msgstr "Balra nyíl"
 
-#: crates/desk-ui/src/shape_library.rs:368
+#: crates/desk-ui/src/shape_library.rs:389
 msgid "west back previous"
 msgstr "nyugat vissza előző"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:395
 msgid "Four-Way Arrow"
 msgstr "Négyirányú nyíl"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "move cross directions"
 msgstr "mozgatás kereszt irányok"
 
-#: crates/desk-ui/src/shape_library.rs:384
+#: crates/desk-ui/src/shape_library.rs:405
 msgid "right forward"
 msgstr "jobbra előre"
 
-#: crates/desk-ui/src/shape_library.rs:390
+#: crates/desk-ui/src/shape_library.rs:411
 msgid "Pointed Box"
 msgstr "Hegyes doboz"
 
-#: crates/desk-ui/src/shape_library.rs:391
+#: crates/desk-ui/src/shape_library.rs:412
 msgid "pentagon arrow label step"
 msgstr "ötszög nyíl címke lépés"
 
-#: crates/desk-ui/src/shape_library.rs:397
+#: crates/desk-ui/src/shape_library.rs:418
 msgid "U-Turn Arrow"
 msgstr "U alakú nyíl"
 
-#: crates/desk-ui/src/shape_library.rs:398
+#: crates/desk-ui/src/shape_library.rs:419
 msgid "back return curved"
 msgstr "vissza visszatérés ívelt"
 
-#: crates/desk-ui/src/shape_library.rs:407
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Heart"
 msgstr "Szív"
 
-#: crates/desk-ui/src/shape_library.rs:408
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "love like valentine"
 msgstr "szerelem tetszik valentin"
 
-#: crates/desk-ui/src/shape_library.rs:416
+#: crates/desk-ui/src/shape_library.rs:437
 msgid "tick yes done right correct"
 msgstr "pipa igen kész helyes jó"
 
-#: crates/desk-ui/src/shape_library.rs:422
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "X Mark"
 msgstr "X jel"
 
-#: crates/desk-ui/src/shape_library.rs:423
+#: crates/desk-ui/src/shape_library.rs:444
 msgid "cross no wrong close cancel"
 msgstr "kereszt nem hibás bezárás mégse"
 
-#: crates/desk-ui/src/shape_library.rs:430
+#: crates/desk-ui/src/shape_library.rs:451
 msgid "Lightning Bolt"
 msgstr "Villám"
 
-#: crates/desk-ui/src/shape_library.rs:431
+#: crates/desk-ui/src/shape_library.rs:452
 msgid "flash thunder power energy"
 msgstr "vaku mennydörgés áram energia"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:458
 msgid "Warning"
 msgstr "Figyelmeztetés"
 
-#: crates/desk-ui/src/shape_library.rs:438
+#: crates/desk-ui/src/shape_library.rs:459
 msgid "caution alert exclamation triangle"
 msgstr "vigyázat riasztás felkiáltójel háromszög"
 
-#: crates/desk-ui/src/shape_library.rs:445
+#: crates/desk-ui/src/shape_library.rs:466
 msgid "Music Notes"
 msgstr "Hangjegyek"
 
-#: crates/desk-ui/src/shape_library.rs:446
+#: crates/desk-ui/src/shape_library.rs:467
 msgid "song sound melody"
 msgstr "dal hang dallam"
 
-#: crates/desk-ui/src/shape_library.rs:455
+#: crates/desk-ui/src/shape_library.rs:476
 msgid "Speech Bubble"
 msgstr "Beszédbuborék"
 
-#: crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/shape_library.rs:477
 msgid "talk chat comment balloon"
 msgstr "beszéd csevegés megjegyzés buborék"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "Sun"
 msgstr "Nap"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "sunny weather day light"
 msgstr "napos időjárás nappal fény"
 
-#: crates/desk-ui/src/shape_library.rs:465
+#: crates/desk-ui/src/shape_library.rs:486
 msgid "Moon"
 msgstr "Hold"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:487
 msgid "crescent night"
 msgstr "félhold éjszaka"
 
-#: crates/desk-ui/src/shape_library.rs:473
+#: crates/desk-ui/src/shape_library.rs:494
 msgid "Cloud"
 msgstr "Felhő"
 
-#: crates/desk-ui/src/shape_library.rs:474
+#: crates/desk-ui/src/shape_library.rs:495
 msgid "weather sky"
 msgstr "időjárás ég"
 
-#: crates/desk-ui/src/shape_library.rs:481
+#: crates/desk-ui/src/shape_library.rs:502
 msgid "Drop"
 msgstr "Csepp"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:503
 msgid "water rain teardrop liquid"
 msgstr "víz eső könnycsepp folyadék"
 
-#: crates/desk-ui/src/shape_library.rs:489
+#: crates/desk-ui/src/shape_library.rs:510
 msgid "Leaf"
 msgstr "Levél"
 
-#: crates/desk-ui/src/shape_library.rs:490
+#: crates/desk-ui/src/shape_library.rs:511
 msgid "plant green"
 msgstr "növény zöld"
 
-#: crates/desk-ui/src/shape_library.rs:496
+#: crates/desk-ui/src/shape_library.rs:517
 msgid "Tree"
 msgstr "Fa"
 
-#: crates/desk-ui/src/shape_library.rs:497
+#: crates/desk-ui/src/shape_library.rs:518
 msgid "pine fir forest christmas"
 msgstr "fenyő erdő karácsony"
 
-#: crates/desk-ui/src/shape_library.rs:504
+#: crates/desk-ui/src/shape_library.rs:525
 msgid "Flower"
 msgstr "Virág"
 
-#: crates/desk-ui/src/shape_library.rs:505
+#: crates/desk-ui/src/shape_library.rs:526
 msgid "blossom petals plant"
 msgstr "virágzás szirmok növény"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:532
 msgid "Mountains"
 msgstr "Hegyek"
 
-#: crates/desk-ui/src/shape_library.rs:512
+#: crates/desk-ui/src/shape_library.rs:533
 msgid "hills peak landscape"
 msgstr "dombok csúcs táj"
 
-#: crates/desk-ui/src/shape_library.rs:519
+#: crates/desk-ui/src/shape_library.rs:540
 msgid "House"
 msgstr "Ház"
 
-#: crates/desk-ui/src/shape_library.rs:520
+#: crates/desk-ui/src/shape_library.rs:541
 msgid "home building"
 msgstr "otthon épület"
 
-#: crates/desk-ui/src/shape_library.rs:527
+#: crates/desk-ui/src/shape_library.rs:548
 msgid "page paper file sheet"
 msgstr "oldal papír fájl lap"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:554
 msgid "Folder"
 msgstr "Mappa"
 
-#: crates/desk-ui/src/shape_library.rs:534
+#: crates/desk-ui/src/shape_library.rs:555
 msgid "directory files"
 msgstr "könyvtár fájlok"
 
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "label price"
 msgstr "címke ár"
 
-#: crates/desk-ui/src/shape_library.rs:546
+#: crates/desk-ui/src/shape_library.rs:567
 msgid "Light Bulb"
 msgstr "Villanykörte"
 
-#: crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/shape_library.rs:568
 msgid "idea lamp"
 msgstr "ötlet lámpa"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:575
 msgid "Shield"
 msgstr "Pajzs"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:576
 msgid "security protection badge"
 msgstr "biztonság védelem jelvény"
 
-#: crates/desk-ui/src/shape_library.rs:562
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "ribbon save"
 msgstr "szalag mentés"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "Gear"
 msgstr "Fogaskerék"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "settings cog wheel"
 msgstr "beállítások fogaskerék kerék"
 
-#: crates/desk-ui/src/shape_library.rs:569
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Padlock"
 msgstr "Lakat"
 
-#: crates/desk-ui/src/shape_library.rs:570
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "lock security closed"
 msgstr "zár biztonság zárt"
-
-#: crates/desk-ui/src/shape_library.rs:1051
-#: crates/desk-ui/src/shape_library.rs:1310
-#: crates/desk-ui/src/window/objects.rs:367
-msgid "My Shape"
-msgstr "Saját alakzat"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8972,26 +8980,37 @@ msgstr "Csücsök helyzete"
 msgid "Tail Length"
 msgstr "Csücsök hossza"
 
-#: crates/desk-ui/src/shape_popover.rs:49
-#: crates/desk-ui/src/shape_popover.rs:51
+#: crates/desk-ui/src/shape_popover.rs:100
+#: crates/desk-ui/src/shape_popover.rs:102
 msgid "Search Shapes"
 msgstr "Alakzatok keresése"
 
-#: crates/desk-ui/src/shape_popover.rs:105
-msgid "Connection L_ine"
-msgstr "Össz_ekötő vonal"
+#: crates/desk-ui/src/shape_popover.rs:129
+msgid "Shapes"
+msgstr "Alakzatok"
 
-#: crates/desk-ui/src/shape_popover.rs:266
-msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
-msgstr ""
-"Mentsen ide egy alakzatot az Elrendezés > Alakzat > Mentés a saját "
-"alakzatokhoz menüponttal"
-
-#: crates/desk-ui/src/shape_popover.rs:268
+#: crates/desk-ui/src/shape_popover.rs:137
 msgid "No Shapes Found"
 msgstr "Nem található alakzat"
 
-#: crates/desk-ui/src/shape_popover.rs:299 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:144
+msgid "Connection L_ine"
+msgstr "Össz_ekötő vonal"
+
+#: crates/desk-ui/src/shape_popover.rs:566
+msgid "Suggestions"
+msgstr "Javaslatok"
+
+#: crates/desk-ui/src/shape_popover.rs:573
+msgid "Reset"
+msgstr "Visszaállítás"
+
+#: crates/desk-ui/src/shape_popover.rs:574
+#: crates/desk-ui/src/shape_popover.rs:578
+msgid "Reset Suggestions"
+msgstr "Javaslatok visszaállítása"
+
+#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "Át_nevezés…"
 
@@ -9189,6 +9208,7 @@ msgid "Cannot Delete the Style"
 msgstr "A stílus nem törölhető"
 
 #: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window/objects.rs:439
 msgid "Delete “{name}”?"
 msgstr "Törli: „{name}”?"
 
@@ -9257,6 +9277,10 @@ msgstr "A formázás eltér a stílustól"
 #: crates/desk-ui/src/tab_stops.rs:51
 msgid "Dots"
 msgstr "Pontok"
+
+#: crates/desk-ui/src/tab_stops.rs:54
+msgid "Arrows"
+msgstr "Nyilak"
 
 #: crates/desk-ui/src/tab_stops.rs:108
 msgid "Tabs"
@@ -10676,10 +10700,6 @@ msgstr "A _következő előfordulásig"
 msgid "C_hoose…"
 msgstr "K_iválasztás…"
 
-#: crates/desk-ui/src/window/header.rs:792
-msgid "Line with _Arrowhead"
-msgstr "Vonal _nyílheggyel"
-
 #: crates/desk-ui/src/window/header.rs:793
 msgid "Line with T_wo Arrowheads"
 msgstr "Vonal _két nyílheggyel"
@@ -10696,77 +10716,77 @@ msgstr "Nincs saját névjegy"
 msgid "Contacts has no card with your name."
 msgstr "A Névjegyekben nincs az Ön nevével névjegy."
 
-#: crates/desk-ui/src/window/objects.rs:286
+#: crates/desk-ui/src/window/objects.rs:271
 msgid "Choose a 3D Object"
 msgstr "3D objektum kiválasztása"
 
-#: crates/desk-ui/src/window/objects.rs:320
+#: crates/desk-ui/src/window/objects.rs:305
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "Kép, film, hang vagy 3D objektum kiválasztása"
 
-#: crates/desk-ui/src/window/objects.rs:341
+#: crates/desk-ui/src/window/objects.rs:326
 msgid "The file is not an image, movie, sound or 3D object that Desk can read."
 msgstr ""
 "A fájl nem olyan kép, film, hang vagy 3D objektum, amelyet a Desk be tud "
 "olvasni."
 
-#: crates/desk-ui/src/window/objects.rs:359
-#: crates/desk-ui/src/window/objects.rs:388
+#: crates/desk-ui/src/window/objects.rs:370
+#: crates/desk-ui/src/window/objects.rs:399
 msgid "Cannot Save the Shape"
 msgstr "Az alakzat nem menthető"
 
-#: crates/desk-ui/src/window/objects.rs:360
+#: crates/desk-ui/src/window/objects.rs:371
 msgid "Select one shape to save it to My Shapes. Lines are not saved."
 msgstr ""
 "Jelöljön ki egyetlen alakzatot a saját alakzatokhoz mentéshez. A vonalak nem "
 "menthetők."
 
-#: crates/desk-ui/src/window/objects.rs:366
-msgid "Save to My Shapes"
-msgstr "Mentés a saját alakzatokhoz"
-
-#: crates/desk-ui/src/window/objects.rs:378
+#: crates/desk-ui/src/window/objects.rs:389
 msgid "This shape cannot be saved to My Shapes."
 msgstr "Ez az alakzat nem menthető a saját alakzatokhoz."
 
-#: crates/desk-ui/src/window/objects.rs:381
+#: crates/desk-ui/src/window/objects.rs:392
 msgid "My Shapes is full. Delete a shape of it to save another."
 msgstr ""
 "A saját alakzatok megteltek. Töröljön egyet közülük egy másik mentéséhez."
 
-#: crates/desk-ui/src/window/objects.rs:385
+#: crates/desk-ui/src/window/objects.rs:396
 msgid "The file of My Shapes cannot be read or written."
 msgstr "A saját alakzatok fájlja nem olvasható vagy írható."
 
-#: crates/desk-ui/src/window/objects.rs:408
+#: crates/desk-ui/src/window/objects.rs:441
+msgid "The shape is deleted from My Shapes. This cannot be undone."
+msgstr "Az alakzat törlődik a Saját alakzatok közül. Ez nem vonható vissza."
+
+#: crates/desk-ui/src/window/objects.rs:468
 msgid "Rename Shape"
 msgstr "Alakzat átnevezése"
 
-#: crates/desk-ui/src/window/objects.rs:586
+#: crates/desk-ui/src/window/objects.rs:613
 msgid "_Left"
 msgstr "_Bal"
 
-#: crates/desk-ui/src/window/objects.rs:587
+#: crates/desk-ui/src/window/objects.rs:614
 msgid "_Center"
 msgstr "_Közép"
 
-#: crates/desk-ui/src/window/objects.rs:588
+#: crates/desk-ui/src/window/objects.rs:615
 msgid "_Right"
 msgstr "_Jobb"
 
-#: crates/desk-ui/src/window/objects.rs:589
+#: crates/desk-ui/src/window/objects.rs:616
 msgid "_Top"
 msgstr "_Felső"
 
-#: crates/desk-ui/src/window/objects.rs:590
+#: crates/desk-ui/src/window/objects.rs:617
 msgid "_Middle"
 msgstr "Kö_zépső"
 
-#: crates/desk-ui/src/window/objects.rs:591
+#: crates/desk-ui/src/window/objects.rs:618
 msgid "_Bottom"
 msgstr "_Alsó"
 
-#: crates/desk-ui/src/window/objects.rs:601
+#: crates/desk-ui/src/window/objects.rs:628
 msgid "_Distribute Objects"
 msgstr "Ob_jektumok elosztása"
 
@@ -11006,6 +11026,21 @@ msgid ""
 msgstr ""
 "A Desk Writer OpenDocument szövegeket (.odt), Pages-dokumentumokat (.pages) "
 "és Word-dokumentumokat (.docx) nyit meg."
+
+#, fuzzy
+#~ msgid "stroke right"
+#~ msgstr "kontúr vonalzó"
+
+#~ msgid "My Shape"
+#~ msgstr "Saját alakzat"
+
+#~ msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
+#~ msgstr ""
+#~ "Mentsen ide egy alakzatot az Elrendezés > Alakzat > Mentés a saját "
+#~ "alakzatokhoz menüponttal"
+
+#~ msgid "Save to My Shapes"
+#~ msgstr "Mentés a saját alakzatokhoz"
 
 #~ msgid "changed"
 #~ msgstr "módosítva"

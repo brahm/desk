@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The shape library of Pages 15.4 (W113): shapes by category, found by
-//! their names and words, and My Shapes, which the user saves from the
-//! page. The shapes are drawn for Desk: none comes from Pages (D-011).
+//! The shape library of Pages (W113): shapes by category, found by their
+//! names and words, the shapes used last, and My Shapes, which the user
+//! saves from the page. The shapes are drawn for Desk: none comes from
+//! Pages (D-011).
 //!
 //! A shape of the library is written as a path of absolute commands,
 //! `M x y`, `L x y`, `C x1 y1 x2 y2 x y` and `Z`, in any units: its box
@@ -14,7 +15,7 @@ use std::f64::consts::PI;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use desk_model::{MAX_SHAPE_PARTS, POLYGON_SCALE, PathPoint, PathSegment, Shape};
+use desk_model::{ConnectionKind, MAX_SHAPE_PARTS, POLYGON_SCALE, PathPoint, PathSegment, Shape};
 
 use crate::editing::NewShape;
 use crate::i18n::{n_, tr};
@@ -25,21 +26,19 @@ use crate::line_store;
 pub(crate) enum Category {
     Basic,
     Geometry,
-    Arrows,
-    Symbols,
-    Nature,
     Objects,
+    Nature,
+    Symbols,
     Mine,
 }
 
 impl Category {
-    pub(crate) const ALL: [Self; 7] = [
+    pub(crate) const ALL: [Self; 6] = [
         Self::Basic,
         Self::Geometry,
-        Self::Arrows,
-        Self::Symbols,
-        Self::Nature,
         Self::Objects,
+        Self::Nature,
+        Self::Symbols,
         Self::Mine,
     ];
 
@@ -48,7 +47,6 @@ impl Category {
         tr(match self {
             Self::Basic => n_("Basic"),
             Self::Geometry => n_("Geometry"),
-            Self::Arrows => n_("Arrows"),
             Self::Symbols => n_("Symbols"),
             Self::Nature => n_("Nature"),
             Self::Objects => n_("Objects"),
@@ -102,6 +100,11 @@ impl Entry {
     /// Whether it is found with `query`, by its name or its words.
     pub(crate) fn matches(&self, query: &str) -> bool {
         matches(&format!("{} {}", self.name(), tr(self.words)), query)
+    }
+
+    /// Whether its name alone is found with `query`.
+    pub(crate) fn is_named(&self, query: &str) -> bool {
+        matches(&self.name(), query)
     }
 
     /// What it puts on the page, with the longer side of its frame 100
@@ -190,10 +193,29 @@ const fn parametric(
     }
 }
 
-use Category::{Arrows, Geometry, Nature, Objects, Symbols};
+use Category::{Geometry, Nature, Objects, Symbols};
 
-static ENTRIES: [Entry; 57] = [
-    // The shapes of Insert > Shape, as Basic is in Pages.
+static ENTRIES: [Entry; 60] = [
+    // The shapes of Insert, in the order that Basic has in Pages.
+    new(
+        "text-box",
+        n_("Te_xt Box"),
+        n_("words write"),
+        NewShape::TextBox,
+    ),
+    new("line", n_("_Line"), n_("stroke rule"), NewShape::Line),
+    new(
+        "arrow-line",
+        n_("Line with _Arrowhead"),
+        n_("stroke rule"),
+        NewShape::ArrowLine { both: false },
+    ),
+    new(
+        "connection",
+        n_("C_urved Connection Line"),
+        n_("join connector link"),
+        NewShape::Connection(ConnectionKind::Curved),
+    ),
     new(
         "rectangle",
         n_("_Rectangle"),
@@ -224,12 +246,6 @@ static ENTRIES: [Entry; 57] = [
         n_("triangle"),
         NewShape::RightTriangle,
     ),
-    new(
-        "diamond",
-        n_("_Diamond"),
-        n_("rhombus lozenge"),
-        NewShape::Diamond,
-    ),
     new("arrow", n_("_Arrow"), n_("right"), NewShape::Arrow),
     new(
         "double-arrow",
@@ -237,8 +253,12 @@ static ENTRIES: [Entry; 57] = [
         n_("left right"),
         NewShape::DoubleArrow,
     ),
-    new("star", n_("_Star"), n_("favorite"), NewShape::Star),
-    new("polygon", n_("_Polygon"), n_("pentagon"), NewShape::Polygon),
+    new(
+        "diamond",
+        n_("_Diamond"),
+        n_("rhombus lozenge"),
+        NewShape::Diamond,
+    ),
     new(
         "quote-bubble",
         n_("_Quote Bubble"),
@@ -251,7 +271,8 @@ static ENTRIES: [Entry; 57] = [
         n_("speech talk balloon"),
         NewShape::Callout,
     ),
-    new("line", n_("_Line"), n_("stroke rule"), NewShape::Line),
+    new("polygon", n_("_Polygon"), n_("pentagon"), NewShape::Polygon),
+    new("star", n_("_Star"), n_("favorite"), NewShape::Star),
     // Geometry.
     parametric("hexagon", n_("Hexagon"), n_("polygon six"), || {
         Shape::RegularPolygon { sides: 6 }
@@ -349,28 +370,28 @@ static ENTRIES: [Entry; 57] = [
     // Arrows.
     path(
         "arrow-up",
-        Arrows,
+        Symbols,
         n_("Up Arrow"),
         n_("north top"),
         "M 50 0 L 100 45 L 70 45 L 70 100 L 30 100 L 30 45 L 0 45 Z",
     ),
     path(
         "arrow-down",
-        Arrows,
+        Symbols,
         n_("Down Arrow"),
         n_("south bottom"),
         "M 30 0 L 70 0 L 70 55 L 100 55 L 50 100 L 0 55 L 30 55 Z",
     ),
     path(
         "arrow-left",
-        Arrows,
+        Symbols,
         n_("Left Arrow"),
         n_("west back previous"),
         "M 0 50 L 45 0 L 45 30 L 100 30 L 100 70 L 45 70 L 45 100 Z",
     ),
     path(
         "arrow-four",
-        Arrows,
+        Symbols,
         n_("Four-Way Arrow"),
         n_("move cross directions"),
         "M 50 0 L 65 15 L 57 15 L 57 43 L 85 43 L 85 35 L 100 50 L 85 65 L 85 57 \
@@ -379,21 +400,21 @@ static ENTRIES: [Entry; 57] = [
     ),
     path(
         "arrow-notched",
-        Arrows,
+        Symbols,
         n_("Notched Arrow"),
         n_("right forward"),
         "M 0 25 L 60 25 L 60 0 L 100 50 L 60 100 L 60 75 L 0 75 L 15 50 Z",
     ),
     path(
         "arrow-pentagon",
-        Arrows,
+        Symbols,
         n_("Pointed Box"),
         n_("pentagon arrow label step"),
         "M 0 0 L 75 0 L 100 50 L 75 100 L 0 100 Z",
     ),
     path(
         "arrow-u-turn",
-        Arrows,
+        Symbols,
         n_("U-Turn Arrow"),
         n_("back return curved"),
         "M 0 100 L 0 40 C 0 18 18 0 40 0 C 62 0 80 18 80 40 L 80 55 L 100 55 \
@@ -1023,6 +1044,101 @@ fn clean_name(name: &str) -> String {
     name.trim().to_owned()
 }
 
+/// The shapes that the Suggestions start with: a few of each category.
+const SUGGESTIONS: [&str; 12] = [
+    "rectangle",
+    "star",
+    "heart",
+    "arrow",
+    "quote-bubble",
+    "sun",
+    "ellipse",
+    "arrow-line",
+    "check",
+    "cloud",
+    "house",
+    "hexagon",
+];
+
+/// A shape of the library that was used, in the file of the Suggestions.
+#[derive(Clone, Debug, PartialEq)]
+struct Used {
+    id: u64,
+    shape: String,
+}
+
+impl line_store::Entry for Used {
+    const HEADER: &'static str = "# Desk shapes used 1";
+    const MAX_SAVED: usize = SUGGESTIONS.len();
+    const MAX_FILE: u64 = 64 * 1024;
+
+    fn read(id: u64, words: &str) -> Option<Self> {
+        entry(words)?;
+        let shape = words.to_owned();
+        Some(Self { id, shape })
+    }
+
+    fn id(&self) -> u64 {
+        self.id
+    }
+
+    fn words(&self) -> String {
+        self.shape.clone()
+    }
+}
+
+/// Where the shapes used last are kept.
+pub(crate) fn used_path() -> PathBuf {
+    gtk::glib::user_data_dir()
+        .join("desk")
+        .join("shapes-used.txt")
+}
+
+/// The Suggestions of the library: the shapes used last, the newest
+/// first, and then those it starts with, twelve in all.
+pub(crate) fn suggestions(file: &Path) -> Vec<&'static Entry> {
+    let used: Vec<Used> = line_store::read(file);
+    let mut found: Vec<&Entry> = Vec::new();
+    let ids = used.iter().rev().map(|u| u.shape.as_str());
+    for entry in ids.chain(SUGGESTIONS).filter_map(entry) {
+        if found.len() < SUGGESTIONS.len() && found.iter().all(|e| e.id != entry.id) {
+            found.push(entry);
+        }
+    }
+    found
+}
+
+/// Puts a shape of the library first in the Suggestions.
+pub(crate) fn add_used(file: &Path, shape: &str) {
+    if entry(shape).is_none() {
+        return;
+    }
+    line_store::changed::<Used>(file, |lines| {
+        let old: Vec<(u64, bool)> = lines.entries().map(|u| (u.id, u.shape == shape)).collect();
+        for (id, _) in old.iter().filter(|(_, same)| *same) {
+            lines.remove(*id);
+        }
+        if lines.is_full() {
+            lines.remove(old.first()?.0);
+        }
+        let id = lines.free_id();
+        let shape = shape.to_owned();
+        lines.push(Used { id, shape });
+        Some(())
+    });
+}
+
+/// Takes the shapes used out of the Suggestions.
+pub(crate) fn reset_suggestions(file: &Path) {
+    line_store::changed::<Used>(file, |lines| {
+        let ids: Vec<u64> = lines.entries().map(|u| u.id).collect();
+        for id in ids {
+            lines.remove(id);
+        }
+        Some(())
+    });
+}
+
 /// Why a shape was not added to My Shapes.
 #[derive(Debug)]
 pub(crate) enum SaveError {
@@ -1047,11 +1163,7 @@ pub(crate) fn add_saved(
         .filter(|path| path.len() <= MAX_PATH)
         .ok_or(SaveError::Unsupported)?;
     let name = clean_name(name);
-    let name = if name.is_empty() {
-        tr("My Shape")
-    } else {
-        name
-    };
+    let name = if name.is_empty() { tr("Shape") } else { name };
     line_store::change(file, |lines| {
         if lines.is_full() {
             return None;
@@ -1202,6 +1314,33 @@ mod tests {
     }
 
     #[test]
+    fn w113_the_suggestions_change_with_use() {
+        let folder = std::env::temp_dir().join(format!("desk-shapes-used-{}", std::process::id()));
+        let file = folder.join("shapes-used.txt");
+        let _ = std::fs::remove_dir_all(&folder);
+        let ids = || -> Vec<&str> { suggestions(&file).iter().map(|e| e.id).collect() };
+        assert_eq!(ids(), SUGGESTIONS);
+        add_used(&file, "gear");
+        add_used(&file, "heart");
+        add_used(&file, "no such shape");
+        assert_eq!(ids()[..4], ["heart", "gear", "rectangle", "star"]);
+        assert_eq!(ids().len(), 12);
+        // One used again comes first, and is there once.
+        add_used(&file, "gear");
+        assert_eq!(ids()[..4], ["gear", "heart", "rectangle", "star"]);
+        // More than twelve: the oldest leaves.
+        for entry in entries().iter().filter(|e| e.category == Category::Basic) {
+            add_used(&file, entry.id);
+        }
+        assert_eq!(ids().len(), 12);
+        assert_eq!(ids()[0], "star");
+        assert!(!ids().contains(&"gear"));
+        reset_suggestions(&file);
+        assert_eq!(ids(), SUGGESTIONS);
+        let _ = std::fs::remove_dir_all(&folder);
+    }
+
+    #[test]
     fn w113_paths_are_read_with_care() {
         assert!(shape_of_path("").is_none());
         assert!(shape_of_path("L 0 0").is_none());
@@ -1307,7 +1446,7 @@ mod tests {
             panic!();
         };
         let kept = add_saved(&file, "", &ring, size, none).unwrap();
-        assert_eq!(kept.name, tr("My Shape"));
+        assert_eq!(kept.name, tr("Shape"));
         assert!(matches!(
             kept.made(),
             Some(Made::Saved(Shape::Compound(_), _))

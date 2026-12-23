@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 03:49+0000\n"
+"POT-Creation-Date: 2026-12-23 04:15+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Dutch\n"
@@ -37,7 +37,7 @@ msgstr "Begin een nieuwe presentatie of open een OpenDocument-presentatie."
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
 #: crates/desk-ui/src/object_styles_pane.rs:31
-#: crates/desk-ui/src/shape_library.rs:49 crates/desk-ui/src/table_styles.rs:20
+#: crates/desk-ui/src/shape_library.rs:48 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
 msgstr "Basis"
@@ -188,7 +188,7 @@ msgstr "Blad hernoemen"
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
 #: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:247
 #: crates/desk-ui/src/window/format_actions.rs:424
-#: crates/desk-ui/src/window/objects.rs:447
+#: crates/desk-ui/src/window/objects.rs:473
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
 msgstr "Naam"
@@ -214,14 +214,15 @@ msgstr "Naam"
 #: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:5166
 #: crates/desk-ui/src/window/format_actions.rs:430
 #: crates/desk-ui/src/window/format_actions.rs:567
-#: crates/desk-ui/src/window/objects.rs:449
+#: crates/desk-ui/src/window/objects.rs:444
+#: crates/desk-ui/src/window/objects.rs:475
 msgid "_Cancel"
 msgstr "Ann_uleren"
 
 #: crates/desk-tables/src/area.rs:521 crates/desk-ui/src/styles_drawer.rs:685
 #: crates/desk-ui/src/window.rs:3115
 #: crates/desk-ui/src/window/format_actions.rs:431
-#: crates/desk-ui/src/window/objects.rs:410
+#: crates/desk-ui/src/window/objects.rs:476
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "He_rnoemen"
@@ -336,7 +337,7 @@ msgstr "Toon alleen de rijen die aan regels voldoen."
 
 #: crates/desk-tables/src/inspector.rs:104
 #: crates/desk-ui/src/export_dialog.rs:361
-#: crates/desk-ui/src/shape_popover.rs:63
+#: crates/desk-ui/src/shape_popover.rs:118
 msgid "Categories"
 msgstr "Categorieën"
 
@@ -360,7 +361,7 @@ msgstr "Diagrammen"
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:517
 #: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:526
+#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:547
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Document"
@@ -468,9 +469,9 @@ msgstr "Naar _rechts"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:958 crates/desk-ui/src/commands.rs:1503
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/shape_popover.rs:303 crates/desk-ui/src/templates.rs:562
+#: crates/desk-ui/src/shape_popover.rs:720 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3177
-#: crates/desk-ui/src/window.rs:3916
+#: crates/desk-ui/src/window.rs:3916 crates/desk-ui/src/window/objects.rs:445
 msgid "_Delete"
 msgstr "Ver_wijderen"
 
@@ -1022,6 +1023,7 @@ msgstr "Hele document"
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
 #: crates/desk-ui/src/record_dialog.rs:225
+#: crates/desk-ui/src/shape_popover.rs:716
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "_Invoegen"
@@ -1047,7 +1049,7 @@ msgid "Gray Ball"
 msgstr "Grijze bal"
 
 #: crates/desk-ui/src/bullet_pictures.rs:42
-#: crates/desk-ui/src/shape_library.rs:415
+#: crates/desk-ui/src/shape_library.rs:436
 msgid "Check Mark"
 msgstr "Vinkje"
 
@@ -1958,7 +1960,6 @@ msgid "Save"
 msgstr "Opslaan"
 
 #: crates/desk-ui/src/commands.rs:497 crates/desk-ui/src/window.rs:4163
-#: crates/desk-ui/src/window/objects.rs:368
 msgid "_Save"
 msgstr "Op_slaan"
 
@@ -2733,7 +2734,7 @@ msgstr "_Kleiner"
 msgid "_Table"
 msgstr "Tabe_l"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1230 crates/desk-ui/src/shape_library.rs:202
 msgid "Te_xt Box"
 msgstr "Tek_stvak"
 
@@ -2749,7 +2750,7 @@ msgstr "A_udio opnemen…"
 msgid "Image _Gallery"
 msgstr "A_fbeeldingengalerij"
 
-#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:104
+#: crates/desk-ui/src/commands.rs:1234 crates/desk-ui/src/shape_popover.rs:146
 msgid "Dra_wing"
 msgstr "_Tekening"
 
@@ -2863,7 +2864,7 @@ msgstr "_Gekoppeld tekstvak toevoegen"
 msgid "Draw with Pen"
 msgstr "Tekenen met de pen"
 
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:103
+#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/shape_popover.rs:145
 msgid "Pe_n"
 msgstr "Pe_n"
 
@@ -2871,7 +2872,7 @@ msgstr "Pe_n"
 msgid "S_traight Connection Line"
 msgstr "R_echte verbindingslijn"
 
-#: crates/desk-ui/src/commands.rs:1288
+#: crates/desk-ui/src/commands.rs:1288 crates/desk-ui/src/shape_library.rs:215
 msgid "C_urved Connection Line"
 msgstr "Gebogen verbin_dingslijn"
 
@@ -3618,7 +3619,7 @@ msgstr "Getal"
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
-#: crates/desk-ui/src/editing/objects.rs:2202 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/editing/objects.rs:2205 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/formatting.rs:464
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
@@ -3858,7 +3859,7 @@ msgstr "Noot"
 #: crates/desk-ui/src/document_controls.rs:156
 #: crates/desk-ui/src/editing.rs:2405 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
-#: crates/desk-ui/src/shape_library.rs:561
+#: crates/desk-ui/src/shape_library.rs:582
 msgid "Bookmark"
 msgstr "Bladwijzer"
 
@@ -4199,8 +4200,11 @@ msgid "Open at _Once"
 msgstr "Meteen _openen"
 
 #: crates/desk-ui/src/editing/comments.rs:1628
-#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_pane.rs:177
-#: crates/desk-ui/src/undo_names.rs:161 crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1166
+#: crates/desk-ui/src/shape_library.rs:1449
+#: crates/desk-ui/src/shape_pane.rs:177 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/window/header.rs:101
+#: crates/desk-ui/src/window/objects.rs:378
 msgid "Shape"
 msgstr "Vorm"
 
@@ -4799,7 +4803,7 @@ msgid "Music"
 msgstr "Muziek"
 
 #: crates/desk-ui/src/export_dialog.rs:83
-#: crates/desk-ui/src/shape_library.rs:53
+#: crates/desk-ui/src/shape_library.rs:51
 msgid "Nature"
 msgstr "Natuur"
 
@@ -5486,7 +5490,7 @@ msgid "4 Columns"
 msgstr "4 kolommen"
 
 #: crates/desk-ui/src/format_pane.rs:447
-#: crates/desk-ui/src/window/objects.rs:649
+#: crates/desk-ui/src/window/objects.rs:676
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "Dupl_iceren"
@@ -5982,7 +5986,7 @@ msgid "3D Object"
 msgstr "3D-object"
 
 #: crates/desk-ui/src/inspector.rs:127 crates/desk-ui/src/outline_view.rs:733
-#: crates/desk-ui/src/shape_library.rs:54 crates/desk-ui/src/shortcuts.rs:18
+#: crates/desk-ui/src/shape_library.rs:52 crates/desk-ui/src/shortcuts.rs:18
 #: crates/desk-ui/src/window.rs:4487
 msgid "Objects"
 msgstr "Objecten"
@@ -6552,43 +6556,43 @@ msgstr ""
 "Het lettertype {requested} is niet geïnstalleerd, dus wordt {used} gebruikt; "
 "regels kunnen elders afbreken."
 
-#: crates/desk-ui/src/lib.rs:1009 crates/desk-ui/src/window.rs:1611
+#: crates/desk-ui/src/lib.rs:1011 crates/desk-ui/src/window.rs:1611
 #: crates/desk-ui/src/window.rs:3399
 msgid "Untitled"
 msgstr "Naamloos"
 
-#: crates/desk-ui/src/lib.rs:1012
+#: crates/desk-ui/src/lib.rs:1014
 msgid "Recover Unsaved Changes?"
 msgstr "Niet-opgeslagen wijzigingen herstellen?"
 
-#: crates/desk-ui/src/lib.rs:1018
+#: crates/desk-ui/src/lib.rs:1020
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} is onverwacht gesloten. De wijzigingen in dit document zijn bewaard: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1020
+#: crates/desk-ui/src/lib.rs:1022
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} is onverwacht gesloten. De wijzigingen in deze documenten zijn "
 "bewaard: {names}."
 
-#: crates/desk-ui/src/lib.rs:1026 crates/desk-ui/src/window.rs:4162
+#: crates/desk-ui/src/lib.rs:1028 crates/desk-ui/src/window.rs:4162
 #: crates/desk-ui/src/window.rs:4216
 msgid "_Discard"
 msgstr "_Verwerpen"
 
-#: crates/desk-ui/src/lib.rs:1027
+#: crates/desk-ui/src/lib.rs:1029
 msgid "_Recover"
 msgstr "He_rstellen"
 
-#: crates/desk-ui/src/lib.rs:1062
+#: crates/desk-ui/src/lib.rs:1064
 msgid "Open a Document"
 msgstr "Een document openen"
 
-#: crates/desk-ui/src/lib.rs:1084
+#: crates/desk-ui/src/lib.rs:1086
 msgid "All Documents"
 msgstr "Alle documenten"
 
@@ -7447,7 +7451,7 @@ msgstr ""
 "pagina behoudt de inhoud als het sjabloon opnieuw wordt toegepast"
 
 #: crates/desk-ui/src/page_templates_pane.rs:165
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "Tag"
 msgstr "Label"
 
@@ -8121,7 +8125,7 @@ msgstr "Geen schaduw"
 msgid "Frames"
 msgstr "Lijsten"
 
-#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:338
+#: crates/desk-ui/src/ready.rs:617 crates/desk-ui/src/shape_library.rs:359
 msgid "Frame"
 msgstr "Lijst"
 
@@ -8169,7 +8173,7 @@ msgstr "Afgerond"
 msgid "Open Arrow"
 msgstr "Open pijl"
 
-#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:383
+#: crates/desk-ui/src/ready.rs:648 crates/desk-ui/src/shape_library.rs:404
 msgid "Notched Arrow"
 msgstr "Ingekeepte pijl"
 
@@ -8385,8 +8389,8 @@ msgid "Replace the 3D Object"
 msgstr "Het 3D-object vervangen"
 
 #: crates/desk-ui/src/replace_file.rs:90 crates/desk-ui/src/window.rs:1603
-#: crates/desk-ui/src/window/objects.rs:302
-#: crates/desk-ui/src/window/objects.rs:335
+#: crates/desk-ui/src/window/objects.rs:287
+#: crates/desk-ui/src/window/objects.rs:320
 msgid "Cannot open {name}"
 msgstr "Kan {name} niet openen"
 
@@ -8399,7 +8403,7 @@ msgid "The file is not a movie or sound that Desk can read."
 msgstr "Het bestand is geen film of geluid dat Desk kan lezen."
 
 #: crates/desk-ui/src/replace_file.rs:94
-#: crates/desk-ui/src/window/objects.rs:308
+#: crates/desk-ui/src/window/objects.rs:293
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Het bestand is geen 3D-object dat Desk kan lezen."
 
@@ -8477,473 +8481,477 @@ msgstr "Inspringing"
 msgid "Margins"
 msgstr "Marges"
 
-#: crates/desk-ui/src/shape_library.rs:50
+#: crates/desk-ui/src/shape_library.rs:49
 msgid "Geometry"
 msgstr "Geometrie"
 
-#: crates/desk-ui/src/shape_library.rs:51 crates/desk-ui/src/tab_stops.rs:54
-msgid "Arrows"
-msgstr "Pijlen"
-
-#: crates/desk-ui/src/shape_library.rs:52
+#: crates/desk-ui/src/shape_library.rs:50
 msgid "Symbols"
 msgstr "Symbolen"
 
-#: crates/desk-ui/src/shape_library.rs:55
+#: crates/desk-ui/src/shape_library.rs:53
 msgid "My Shapes"
 msgstr "Mijn vormen"
 
-#: crates/desk-ui/src/shape_library.rs:199
-#: crates/desk-ui/src/window/objects.rs:545
-msgid "_Rectangle"
-msgstr "_Rechthoek"
-
-#: crates/desk-ui/src/shape_library.rs:200
-msgid "square box"
-msgstr "vierkant doos"
-
-#: crates/desk-ui/src/shape_library.rs:205
-#: crates/desk-ui/src/window/objects.rs:546
-msgid "Rounded Re_ctangle"
-msgstr "Afgeronde re_chthoek"
+#: crates/desk-ui/src/shape_library.rs:203
+msgid "words write"
+msgstr "woorden schrijven"
 
 #: crates/desk-ui/src/shape_library.rs:206
-msgid "square box button"
-msgstr "vierkant doos knop"
-
-#: crates/desk-ui/src/shape_library.rs:211
-#: crates/desk-ui/src/window/objects.rs:547
-msgid "_Oval"
-msgstr "_Ovaal"
-
-#: crates/desk-ui/src/shape_library.rs:212
-msgid "circle ellipse round"
-msgstr "cirkel ellips rond"
-
-#: crates/desk-ui/src/shape_library.rs:217
-#: crates/desk-ui/src/window/objects.rs:548
-msgid "Tr_iangle"
-msgstr "Dr_iehoek"
-
-#: crates/desk-ui/src/shape_library.rs:218
-msgid "pyramid"
-msgstr "piramide"
-
-#: crates/desk-ui/src/shape_library.rs:223
-#: crates/desk-ui/src/window/objects.rs:549
-msgid "Ri_ght Triangle"
-msgstr "Rechthoeki_ge driehoek"
-
-#: crates/desk-ui/src/shape_library.rs:224
-msgid "triangle"
-msgstr "driehoek"
-
-#: crates/desk-ui/src/shape_library.rs:229
-#: crates/desk-ui/src/window/objects.rs:550
-msgid "_Diamond"
-msgstr "R_uit"
-
-#: crates/desk-ui/src/shape_library.rs:230
-msgid "rhombus lozenge"
-msgstr "ruit wybertje"
-
-#: crates/desk-ui/src/shape_library.rs:233
-#: crates/desk-ui/src/window/objects.rs:551
-msgid "_Arrow"
-msgstr "_Pijl"
-
-#: crates/desk-ui/src/shape_library.rs:233
-msgid "right"
-msgstr "rechts"
-
-#: crates/desk-ui/src/shape_library.rs:236
-#: crates/desk-ui/src/window/objects.rs:552
-msgid "Dou_ble Arrow"
-msgstr "Du_bbele pijl"
-
-#: crates/desk-ui/src/shape_library.rs:237
-msgid "left right"
-msgstr "links rechts"
-
-#: crates/desk-ui/src/shape_library.rs:240
-#: crates/desk-ui/src/window/objects.rs:553
-msgid "_Star"
-msgstr "_Ster"
-
-#: crates/desk-ui/src/shape_library.rs:240
-msgid "favorite"
-msgstr "favoriet"
-
-#: crates/desk-ui/src/shape_library.rs:241
-#: crates/desk-ui/src/window/objects.rs:554
-msgid "_Polygon"
-msgstr "_Veelhoek"
-
-#: crates/desk-ui/src/shape_library.rs:241
-msgid "pentagon"
-msgstr "vijfhoek"
-
-#: crates/desk-ui/src/shape_library.rs:244
-#: crates/desk-ui/src/window/objects.rs:555
-msgid "_Quote Bubble"
-msgstr "Cit_aatballon"
-
-#: crates/desk-ui/src/shape_library.rs:245
-msgid "speech talk comic balloon"
-msgstr "spraak praten strip ballon"
-
-#: crates/desk-ui/src/shape_library.rs:250
-#: crates/desk-ui/src/window/objects.rs:556
-msgid "Call_out"
-msgstr "T_oelichting"
-
-#: crates/desk-ui/src/shape_library.rs:251
-msgid "speech talk balloon"
-msgstr "spraak praten ballon"
-
-#: crates/desk-ui/src/shape_library.rs:254
 #: crates/desk-ui/src/window/header.rs:760
 #: crates/desk-ui/src/window/header.rs:791
 msgid "_Line"
 msgstr "_Lijn"
 
-#: crates/desk-ui/src/shape_library.rs:254
+#: crates/desk-ui/src/shape_library.rs:206
+#: crates/desk-ui/src/shape_library.rs:210
 msgid "stroke rule"
 msgstr "streek regel"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:209
+#: crates/desk-ui/src/window/header.rs:792
+msgid "Line with _Arrowhead"
+msgstr "Lijn met _pijlpunt"
+
+#: crates/desk-ui/src/shape_library.rs:216
+msgid "join connector link"
+msgstr "verbinden verbinding koppeling"
+
+#: crates/desk-ui/src/shape_library.rs:221
+#: crates/desk-ui/src/window/objects.rs:572
+msgid "_Rectangle"
+msgstr "_Rechthoek"
+
+#: crates/desk-ui/src/shape_library.rs:222
+msgid "square box"
+msgstr "vierkant doos"
+
+#: crates/desk-ui/src/shape_library.rs:227
+#: crates/desk-ui/src/window/objects.rs:573
+msgid "Rounded Re_ctangle"
+msgstr "Afgeronde re_chthoek"
+
+#: crates/desk-ui/src/shape_library.rs:228
+msgid "square box button"
+msgstr "vierkant doos knop"
+
+#: crates/desk-ui/src/shape_library.rs:233
+#: crates/desk-ui/src/window/objects.rs:574
+msgid "_Oval"
+msgstr "_Ovaal"
+
+#: crates/desk-ui/src/shape_library.rs:234
+msgid "circle ellipse round"
+msgstr "cirkel ellips rond"
+
+#: crates/desk-ui/src/shape_library.rs:239
+#: crates/desk-ui/src/window/objects.rs:575
+msgid "Tr_iangle"
+msgstr "Dr_iehoek"
+
+#: crates/desk-ui/src/shape_library.rs:240
+msgid "pyramid"
+msgstr "piramide"
+
+#: crates/desk-ui/src/shape_library.rs:245
+#: crates/desk-ui/src/window/objects.rs:576
+msgid "Ri_ght Triangle"
+msgstr "Rechthoeki_ge driehoek"
+
+#: crates/desk-ui/src/shape_library.rs:246
+msgid "triangle"
+msgstr "driehoek"
+
+#: crates/desk-ui/src/shape_library.rs:249
+#: crates/desk-ui/src/window/objects.rs:578
+msgid "_Arrow"
+msgstr "_Pijl"
+
+#: crates/desk-ui/src/shape_library.rs:249
+msgid "right"
+msgstr "rechts"
+
+#: crates/desk-ui/src/shape_library.rs:252
+#: crates/desk-ui/src/window/objects.rs:579
+msgid "Dou_ble Arrow"
+msgstr "Du_bbele pijl"
+
+#: crates/desk-ui/src/shape_library.rs:253
+msgid "left right"
+msgstr "links rechts"
+
+#: crates/desk-ui/src/shape_library.rs:258
+#: crates/desk-ui/src/window/objects.rs:577
+msgid "_Diamond"
+msgstr "R_uit"
+
+#: crates/desk-ui/src/shape_library.rs:259
+msgid "rhombus lozenge"
+msgstr "ruit wybertje"
+
+#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/window/objects.rs:582
+msgid "_Quote Bubble"
+msgstr "Cit_aatballon"
+
+#: crates/desk-ui/src/shape_library.rs:265
+msgid "speech talk comic balloon"
+msgstr "spraak praten strip ballon"
+
+#: crates/desk-ui/src/shape_library.rs:270
+#: crates/desk-ui/src/window/objects.rs:583
+msgid "Call_out"
+msgstr "T_oelichting"
+
+#: crates/desk-ui/src/shape_library.rs:271
+msgid "speech talk balloon"
+msgstr "spraak praten ballon"
+
+#: crates/desk-ui/src/shape_library.rs:274
+#: crates/desk-ui/src/window/objects.rs:581
+msgid "_Polygon"
+msgstr "_Veelhoek"
+
+#: crates/desk-ui/src/shape_library.rs:274
+msgid "pentagon"
+msgstr "vijfhoek"
+
+#: crates/desk-ui/src/shape_library.rs:275
+#: crates/desk-ui/src/window/objects.rs:580
+msgid "_Star"
+msgstr "_Ster"
+
+#: crates/desk-ui/src/shape_library.rs:275
+msgid "favorite"
+msgstr "favoriet"
+
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "Hexagon"
 msgstr "Zeshoek"
 
-#: crates/desk-ui/src/shape_library.rs:256
+#: crates/desk-ui/src/shape_library.rs:277
 msgid "polygon six"
 msgstr "veelhoek zes"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "Octagon"
 msgstr "Achthoek"
 
-#: crates/desk-ui/src/shape_library.rs:259
+#: crates/desk-ui/src/shape_library.rs:280
 msgid "polygon eight stop"
 msgstr "veelhoek acht stop"
 
-#: crates/desk-ui/src/shape_library.rs:264
+#: crates/desk-ui/src/shape_library.rs:285
 msgid "Four-Pointed Star"
 msgstr "Vierpuntige ster"
 
-#: crates/desk-ui/src/shape_library.rs:265
+#: crates/desk-ui/src/shape_library.rs:286
 msgid "sparkle twinkle"
 msgstr "schittering fonkeling"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "Six-Pointed Star"
 msgstr "Zespuntige ster"
 
-#: crates/desk-ui/src/shape_library.rs:271
+#: crates/desk-ui/src/shape_library.rs:292
 msgid "hexagram"
 msgstr "hexagram"
 
-#: crates/desk-ui/src/shape_library.rs:279
+#: crates/desk-ui/src/shape_library.rs:300
 msgid "Burst"
 msgstr "Explosie"
 
-#: crates/desk-ui/src/shape_library.rs:280
+#: crates/desk-ui/src/shape_library.rs:301
 msgid "starburst seal badge explosion"
 msgstr "sterexplosie zegel badge ontploffing"
 
-#: crates/desk-ui/src/shape_library.rs:289
+#: crates/desk-ui/src/shape_library.rs:310
 msgid "Trapezoid"
 msgstr "Trapezium"
 
-#: crates/desk-ui/src/shape_library.rs:290
+#: crates/desk-ui/src/shape_library.rs:311
 msgid "quadrilateral"
 msgstr "vierhoek"
 
-#: crates/desk-ui/src/shape_library.rs:296
+#: crates/desk-ui/src/shape_library.rs:317
 msgid "Parallelogram"
 msgstr "Parallellogram"
 
-#: crates/desk-ui/src/shape_library.rs:297
+#: crates/desk-ui/src/shape_library.rs:318
 msgid "quadrilateral slanted"
 msgstr "vierhoek schuin"
 
-#: crates/desk-ui/src/shape_library.rs:303
+#: crates/desk-ui/src/shape_library.rs:324
 msgid "Cross"
 msgstr "Kruis"
 
-#: crates/desk-ui/src/shape_library.rs:304
+#: crates/desk-ui/src/shape_library.rs:325
 msgid "plus add"
 msgstr "plus toevoegen"
 
-#: crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/shape_library.rs:332
 msgid "Semicircle"
 msgstr "Halve cirkel"
 
-#: crates/desk-ui/src/shape_library.rs:312
+#: crates/desk-ui/src/shape_library.rs:333
 msgid "half circle arch dome"
 msgstr "halfrond boog koepel"
 
-#: crates/desk-ui/src/shape_library.rs:318
+#: crates/desk-ui/src/shape_library.rs:339
 msgid "Quarter Circle"
 msgstr "Kwartcirkel"
 
-#: crates/desk-ui/src/shape_library.rs:319
+#: crates/desk-ui/src/shape_library.rs:340
 msgid "pie wedge sector"
 msgstr "taart punt sector"
 
-#: crates/desk-ui/src/shape_library.rs:325
+#: crates/desk-ui/src/shape_library.rs:346
 msgid "Ring"
 msgstr "Ring"
 
-#: crates/desk-ui/src/shape_library.rs:326
+#: crates/desk-ui/src/shape_library.rs:347
 msgid "donut circle hole"
 msgstr "donut cirkel gat"
 
-#: crates/desk-ui/src/shape_library.rs:339
+#: crates/desk-ui/src/shape_library.rs:360
 msgid "border square hole"
 msgstr "rand vierkant gat"
 
-#: crates/desk-ui/src/shape_library.rs:345
+#: crates/desk-ui/src/shape_library.rs:366
 msgid "Chevron"
 msgstr "Chevron"
 
-#: crates/desk-ui/src/shape_library.rs:346
+#: crates/desk-ui/src/shape_library.rs:367
 msgid "arrow next step"
 msgstr "pijl volgende stap"
 
-#: crates/desk-ui/src/shape_library.rs:353
+#: crates/desk-ui/src/shape_library.rs:374
 msgid "Up Arrow"
 msgstr "Pijl omhoog"
 
-#: crates/desk-ui/src/shape_library.rs:354
+#: crates/desk-ui/src/shape_library.rs:375
 msgid "north top"
 msgstr "noord boven"
 
-#: crates/desk-ui/src/shape_library.rs:360
+#: crates/desk-ui/src/shape_library.rs:381
 msgid "Down Arrow"
 msgstr "Pijl omlaag"
 
-#: crates/desk-ui/src/shape_library.rs:361
+#: crates/desk-ui/src/shape_library.rs:382
 msgid "south bottom"
 msgstr "zuid onder"
 
-#: crates/desk-ui/src/shape_library.rs:367
+#: crates/desk-ui/src/shape_library.rs:388
 msgid "Left Arrow"
 msgstr "Pijl naar links"
 
-#: crates/desk-ui/src/shape_library.rs:368
+#: crates/desk-ui/src/shape_library.rs:389
 msgid "west back previous"
 msgstr "west terug vorige"
 
-#: crates/desk-ui/src/shape_library.rs:374
+#: crates/desk-ui/src/shape_library.rs:395
 msgid "Four-Way Arrow"
 msgstr "Vierrichtingspijl"
 
-#: crates/desk-ui/src/shape_library.rs:375
+#: crates/desk-ui/src/shape_library.rs:396
 msgid "move cross directions"
 msgstr "verplaatsen kruis richtingen"
 
-#: crates/desk-ui/src/shape_library.rs:384
+#: crates/desk-ui/src/shape_library.rs:405
 msgid "right forward"
 msgstr "rechts vooruit"
 
-#: crates/desk-ui/src/shape_library.rs:390
+#: crates/desk-ui/src/shape_library.rs:411
 msgid "Pointed Box"
 msgstr "Puntig vak"
 
-#: crates/desk-ui/src/shape_library.rs:391
+#: crates/desk-ui/src/shape_library.rs:412
 msgid "pentagon arrow label step"
 msgstr "vijfhoek pijl label stap"
 
-#: crates/desk-ui/src/shape_library.rs:397
+#: crates/desk-ui/src/shape_library.rs:418
 msgid "U-Turn Arrow"
 msgstr "Keerpijl"
 
-#: crates/desk-ui/src/shape_library.rs:398
+#: crates/desk-ui/src/shape_library.rs:419
 msgid "back return curved"
 msgstr "terug keren gebogen"
 
-#: crates/desk-ui/src/shape_library.rs:407
+#: crates/desk-ui/src/shape_library.rs:428
 msgid "Heart"
 msgstr "Hart"
 
-#: crates/desk-ui/src/shape_library.rs:408
+#: crates/desk-ui/src/shape_library.rs:429
 msgid "love like valentine"
 msgstr "liefde leuk valentijn"
 
-#: crates/desk-ui/src/shape_library.rs:416
+#: crates/desk-ui/src/shape_library.rs:437
 msgid "tick yes done right correct"
 msgstr "vinkje ja klaar goed juist"
 
-#: crates/desk-ui/src/shape_library.rs:422
+#: crates/desk-ui/src/shape_library.rs:443
 msgid "X Mark"
 msgstr "X-teken"
 
-#: crates/desk-ui/src/shape_library.rs:423
+#: crates/desk-ui/src/shape_library.rs:444
 msgid "cross no wrong close cancel"
 msgstr "kruis nee fout sluiten annuleren"
 
-#: crates/desk-ui/src/shape_library.rs:430
+#: crates/desk-ui/src/shape_library.rs:451
 msgid "Lightning Bolt"
 msgstr "Bliksemschicht"
 
-#: crates/desk-ui/src/shape_library.rs:431
+#: crates/desk-ui/src/shape_library.rs:452
 msgid "flash thunder power energy"
 msgstr "flits donder kracht energie"
 
-#: crates/desk-ui/src/shape_library.rs:437
+#: crates/desk-ui/src/shape_library.rs:458
 msgid "Warning"
 msgstr "Waarschuwing"
 
-#: crates/desk-ui/src/shape_library.rs:438
+#: crates/desk-ui/src/shape_library.rs:459
 msgid "caution alert exclamation triangle"
 msgstr "let op alarm uitroepteken driehoek"
 
-#: crates/desk-ui/src/shape_library.rs:445
+#: crates/desk-ui/src/shape_library.rs:466
 msgid "Music Notes"
 msgstr "Muzieknoten"
 
-#: crates/desk-ui/src/shape_library.rs:446
+#: crates/desk-ui/src/shape_library.rs:467
 msgid "song sound melody"
 msgstr "lied geluid melodie"
 
-#: crates/desk-ui/src/shape_library.rs:455
+#: crates/desk-ui/src/shape_library.rs:476
 msgid "Speech Bubble"
 msgstr "Tekstballon"
 
-#: crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/shape_library.rs:477
 msgid "talk chat comment balloon"
 msgstr "praten chat opmerking ballon"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "Sun"
 msgstr "Zon"
 
-#: crates/desk-ui/src/shape_library.rs:461
+#: crates/desk-ui/src/shape_library.rs:482
 msgid "sunny weather day light"
 msgstr "zonnig weer dag licht"
 
-#: crates/desk-ui/src/shape_library.rs:465
+#: crates/desk-ui/src/shape_library.rs:486
 msgid "Moon"
 msgstr "Maan"
 
-#: crates/desk-ui/src/shape_library.rs:466
+#: crates/desk-ui/src/shape_library.rs:487
 msgid "crescent night"
 msgstr "sikkel nacht"
 
-#: crates/desk-ui/src/shape_library.rs:473
+#: crates/desk-ui/src/shape_library.rs:494
 msgid "Cloud"
 msgstr "Wolk"
 
-#: crates/desk-ui/src/shape_library.rs:474
+#: crates/desk-ui/src/shape_library.rs:495
 msgid "weather sky"
 msgstr "weer lucht"
 
-#: crates/desk-ui/src/shape_library.rs:481
+#: crates/desk-ui/src/shape_library.rs:502
 msgid "Drop"
 msgstr "Druppel"
 
-#: crates/desk-ui/src/shape_library.rs:482
+#: crates/desk-ui/src/shape_library.rs:503
 msgid "water rain teardrop liquid"
 msgstr "water regen traan vloeistof"
 
-#: crates/desk-ui/src/shape_library.rs:489
+#: crates/desk-ui/src/shape_library.rs:510
 msgid "Leaf"
 msgstr "Blad"
 
-#: crates/desk-ui/src/shape_library.rs:490
+#: crates/desk-ui/src/shape_library.rs:511
 msgid "plant green"
 msgstr "plant groen"
 
-#: crates/desk-ui/src/shape_library.rs:496
+#: crates/desk-ui/src/shape_library.rs:517
 msgid "Tree"
 msgstr "Boom"
 
-#: crates/desk-ui/src/shape_library.rs:497
+#: crates/desk-ui/src/shape_library.rs:518
 msgid "pine fir forest christmas"
 msgstr "den spar bos kerst"
 
-#: crates/desk-ui/src/shape_library.rs:504
+#: crates/desk-ui/src/shape_library.rs:525
 msgid "Flower"
 msgstr "Bloem"
 
-#: crates/desk-ui/src/shape_library.rs:505
+#: crates/desk-ui/src/shape_library.rs:526
 msgid "blossom petals plant"
 msgstr "bloesem bloemblaadjes plant"
 
-#: crates/desk-ui/src/shape_library.rs:511
+#: crates/desk-ui/src/shape_library.rs:532
 msgid "Mountains"
 msgstr "Bergen"
 
-#: crates/desk-ui/src/shape_library.rs:512
+#: crates/desk-ui/src/shape_library.rs:533
 msgid "hills peak landscape"
 msgstr "heuvels top landschap"
 
-#: crates/desk-ui/src/shape_library.rs:519
+#: crates/desk-ui/src/shape_library.rs:540
 msgid "House"
 msgstr "Huis"
 
-#: crates/desk-ui/src/shape_library.rs:520
+#: crates/desk-ui/src/shape_library.rs:541
 msgid "home building"
 msgstr "thuis gebouw"
 
-#: crates/desk-ui/src/shape_library.rs:527
+#: crates/desk-ui/src/shape_library.rs:548
 msgid "page paper file sheet"
 msgstr "pagina papier bestand vel"
 
-#: crates/desk-ui/src/shape_library.rs:533
+#: crates/desk-ui/src/shape_library.rs:554
 msgid "Folder"
 msgstr "Map"
 
-#: crates/desk-ui/src/shape_library.rs:534
+#: crates/desk-ui/src/shape_library.rs:555
 msgid "directory files"
 msgstr "directory bestanden"
 
-#: crates/desk-ui/src/shape_library.rs:537
+#: crates/desk-ui/src/shape_library.rs:558
 msgid "label price"
 msgstr "label prijs"
 
-#: crates/desk-ui/src/shape_library.rs:546
+#: crates/desk-ui/src/shape_library.rs:567
 msgid "Light Bulb"
 msgstr "Gloeilamp"
 
-#: crates/desk-ui/src/shape_library.rs:547
+#: crates/desk-ui/src/shape_library.rs:568
 msgid "idea lamp"
 msgstr "idee lamp"
 
-#: crates/desk-ui/src/shape_library.rs:554
+#: crates/desk-ui/src/shape_library.rs:575
 msgid "Shield"
 msgstr "Schild"
 
-#: crates/desk-ui/src/shape_library.rs:555
+#: crates/desk-ui/src/shape_library.rs:576
 msgid "security protection badge"
 msgstr "beveiliging bescherming badge"
 
-#: crates/desk-ui/src/shape_library.rs:562
+#: crates/desk-ui/src/shape_library.rs:583
 msgid "ribbon save"
 msgstr "lint opslaan"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "Gear"
 msgstr "Tandwiel"
 
-#: crates/desk-ui/src/shape_library.rs:565
+#: crates/desk-ui/src/shape_library.rs:586
 msgid "settings cog wheel"
 msgstr "instellingen tandrad wiel"
 
-#: crates/desk-ui/src/shape_library.rs:569
+#: crates/desk-ui/src/shape_library.rs:590
 msgid "Padlock"
 msgstr "Hangslot"
 
-#: crates/desk-ui/src/shape_library.rs:570
+#: crates/desk-ui/src/shape_library.rs:591
 msgid "lock security closed"
 msgstr "slot beveiliging gesloten"
-
-#: crates/desk-ui/src/shape_library.rs:1051
-#: crates/desk-ui/src/shape_library.rs:1310
-#: crates/desk-ui/src/window/objects.rs:367
-msgid "My Shape"
-msgstr "Mijn vorm"
 
 #: crates/desk-ui/src/shape_pane.rs:124
 msgid "Star Points"
@@ -8981,24 +8989,37 @@ msgstr "Staartpositie"
 msgid "Tail Length"
 msgstr "Staartlengte"
 
-#: crates/desk-ui/src/shape_popover.rs:49
-#: crates/desk-ui/src/shape_popover.rs:51
+#: crates/desk-ui/src/shape_popover.rs:100
+#: crates/desk-ui/src/shape_popover.rs:102
 msgid "Search Shapes"
 msgstr "Vormen zoeken"
 
-#: crates/desk-ui/src/shape_popover.rs:105
-msgid "Connection L_ine"
-msgstr "Verb_indingslijn"
+#: crates/desk-ui/src/shape_popover.rs:129
+msgid "Shapes"
+msgstr "Vormen"
 
-#: crates/desk-ui/src/shape_popover.rs:266
-msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
-msgstr "Sla hier een vorm op met Ordenen > Vorm > Opslaan in Mijn vormen"
-
-#: crates/desk-ui/src/shape_popover.rs:268
+#: crates/desk-ui/src/shape_popover.rs:137
 msgid "No Shapes Found"
 msgstr "Geen vormen gevonden"
 
-#: crates/desk-ui/src/shape_popover.rs:299 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:144
+msgid "Connection L_ine"
+msgstr "Verb_indingslijn"
+
+#: crates/desk-ui/src/shape_popover.rs:566
+msgid "Suggestions"
+msgstr "Suggesties"
+
+#: crates/desk-ui/src/shape_popover.rs:573
+msgid "Reset"
+msgstr "Herstellen"
+
+#: crates/desk-ui/src/shape_popover.rs:574
+#: crates/desk-ui/src/shape_popover.rs:578
+msgid "Reset Suggestions"
+msgstr "Suggesties herstellen"
+
+#: crates/desk-ui/src/shape_popover.rs:719 crates/desk-ui/src/templates.rs:561
 msgid "_Rename…"
 msgstr "He_rnoemen…"
 
@@ -9196,6 +9217,7 @@ msgid "Cannot Delete the Style"
 msgstr "Kan de stijl niet verwijderen"
 
 #: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window/objects.rs:439
 msgid "Delete “{name}”?"
 msgstr "“{name}” verwijderen?"
 
@@ -9264,6 +9286,10 @@ msgstr "De opmaak wijkt af van de stijl"
 #: crates/desk-ui/src/tab_stops.rs:51
 msgid "Dots"
 msgstr "Puntjes"
+
+#: crates/desk-ui/src/tab_stops.rs:54
+msgid "Arrows"
+msgstr "Pijlen"
 
 #: crates/desk-ui/src/tab_stops.rs:108
 msgid "Tabs"
@@ -10686,10 +10712,6 @@ msgstr "Tot volge_nde voorkomen"
 msgid "C_hoose…"
 msgstr "_Kiezen…"
 
-#: crates/desk-ui/src/window/header.rs:792
-msgid "Line with _Arrowhead"
-msgstr "Lijn met _pijlpunt"
-
 #: crates/desk-ui/src/window/header.rs:793
 msgid "Line with T_wo Arrowheads"
 msgstr "Lijn met _twee pijlpunten"
@@ -10706,76 +10728,76 @@ msgstr "Geen eigen kaart"
 msgid "Contacts has no card with your name."
 msgstr "Contactpersonen heeft geen kaart met uw naam."
 
-#: crates/desk-ui/src/window/objects.rs:286
+#: crates/desk-ui/src/window/objects.rs:271
 msgid "Choose a 3D Object"
 msgstr "Kies een 3D-object"
 
-#: crates/desk-ui/src/window/objects.rs:320
+#: crates/desk-ui/src/window/objects.rs:305
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "Kies een afbeelding, film, geluid of 3D-object"
 
-#: crates/desk-ui/src/window/objects.rs:341
+#: crates/desk-ui/src/window/objects.rs:326
 msgid "The file is not an image, movie, sound or 3D object that Desk can read."
 msgstr ""
 "Het bestand is geen afbeelding, film, geluid of 3D-object dat Desk kan lezen."
 
-#: crates/desk-ui/src/window/objects.rs:359
-#: crates/desk-ui/src/window/objects.rs:388
+#: crates/desk-ui/src/window/objects.rs:370
+#: crates/desk-ui/src/window/objects.rs:399
 msgid "Cannot Save the Shape"
 msgstr "Kan de vorm niet opslaan"
 
-#: crates/desk-ui/src/window/objects.rs:360
+#: crates/desk-ui/src/window/objects.rs:371
 msgid "Select one shape to save it to My Shapes. Lines are not saved."
 msgstr ""
 "Selecteer één vorm om hem op te slaan in Mijn vormen. Lijnen worden niet "
 "opgeslagen."
 
-#: crates/desk-ui/src/window/objects.rs:366
-msgid "Save to My Shapes"
-msgstr "Opslaan in Mijn vormen"
-
-#: crates/desk-ui/src/window/objects.rs:378
+#: crates/desk-ui/src/window/objects.rs:389
 msgid "This shape cannot be saved to My Shapes."
 msgstr "Deze vorm kan niet worden opgeslagen in Mijn vormen."
 
-#: crates/desk-ui/src/window/objects.rs:381
+#: crates/desk-ui/src/window/objects.rs:392
 msgid "My Shapes is full. Delete a shape of it to save another."
 msgstr ""
 "Mijn vormen is vol. Verwijder er een vorm uit om een andere op te slaan."
 
-#: crates/desk-ui/src/window/objects.rs:385
+#: crates/desk-ui/src/window/objects.rs:396
 msgid "The file of My Shapes cannot be read or written."
 msgstr "Het bestand van Mijn vormen kan niet worden gelezen of geschreven."
 
-#: crates/desk-ui/src/window/objects.rs:408
+#: crates/desk-ui/src/window/objects.rs:441
+msgid "The shape is deleted from My Shapes. This cannot be undone."
+msgstr "De vorm wordt verwijderd uit Mijn vormen. Dit kan niet ongedaan worden gemaakt."
+
+#: crates/desk-ui/src/window/objects.rs:468
 msgid "Rename Shape"
 msgstr "Vorm hernoemen"
 
-#: crates/desk-ui/src/window/objects.rs:586
+#: crates/desk-ui/src/window/objects.rs:613
 msgid "_Left"
 msgstr "_Links"
 
-#: crates/desk-ui/src/window/objects.rs:587
+#: crates/desk-ui/src/window/objects.rs:614
 msgid "_Center"
 msgstr "_Centreren"
 
-#: crates/desk-ui/src/window/objects.rs:588
+#: crates/desk-ui/src/window/objects.rs:615
 msgid "_Right"
 msgstr "_Rechts"
 
-#: crates/desk-ui/src/window/objects.rs:589
+#: crates/desk-ui/src/window/objects.rs:616
 msgid "_Top"
 msgstr "_Boven"
 
-#: crates/desk-ui/src/window/objects.rs:590
+#: crates/desk-ui/src/window/objects.rs:617
 msgid "_Middle"
 msgstr "Midd_en"
 
-#: crates/desk-ui/src/window/objects.rs:591
+#: crates/desk-ui/src/window/objects.rs:618
 msgid "_Bottom"
 msgstr "_Onder"
 
-#: crates/desk-ui/src/window/objects.rs:601
+#: crates/desk-ui/src/window/objects.rs:628
 msgid "_Distribute Objects"
 msgstr "_Objecten verdelen"
 
@@ -11020,6 +11042,19 @@ msgid ""
 msgstr ""
 "Desk Writer opent OpenDocument-teksten (.odt), Pages-documenten (.pages) en "
 "Word-documenten (.docx)."
+
+#, fuzzy
+#~ msgid "stroke right"
+#~ msgstr "streek regel"
+
+#~ msgid "My Shape"
+#~ msgstr "Mijn vorm"
+
+#~ msgid "Save a shape here with Arrange > Shape > Save to My Shapes"
+#~ msgstr "Sla hier een vorm op met Ordenen > Vorm > Opslaan in Mijn vormen"
+
+#~ msgid "Save to My Shapes"
+#~ msgstr "Opslaan in Mijn vormen"
 
 #~ msgid "changed"
 #~ msgstr "gewijzigd"

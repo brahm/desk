@@ -706,6 +706,7 @@ def main():
     advanced_gradient(work)
     mask_and_frame(work)
     artistic_line(work)
+    shape_library(work)
     mask_from_the_menu(work)
     gnome_window(work)
     two_level_inspector(work)
@@ -2719,6 +2720,91 @@ def artistic_line(work):
             and saved_content(letter, r'draw:fill="bitmap"[^>]*style:repeat="repeat"'),
         )
         check("a ready line, shadow and fill are saved (OBJ-35, OBJ-37, OBJ-42)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def shape_library(work):
+    """The popover of the Shape button is one list with a title for each
+    category, found by the row of categories and by the arrow keys. The
+    shape used last comes first in the Suggestions. A shape is saved to My
+    Shapes at once, and named after (OBJ-08, W113)."""
+    writer, app, letter = open_with_a_shape(work, "Library.odt")
+
+    def node(name, role):
+        return next(
+            (
+                n
+                for n in walk(app)
+                if n.get_name() == name and n.get_role() == role and showing(n)
+            ),
+            None,
+        )
+
+    def shape(name):
+        return node(name, Atspi.Role.PUSH_BUTTON)
+
+    def category(name):
+        return node(name, Atspi.Role.TOGGLE_BUTTON)
+
+    def marked(name):
+        button = category(name)
+        return button and button.get_state_set().contains(Atspi.StateType.PRESSED)
+
+    def focused_shape():
+        buttons = (n for n in walk(app) if n.get_role() == Atspi.Role.PUSH_BUTTON)
+        focused = (n for n in buttons if n.get_state_set().contains(Atspi.StateType.FOCUSED))
+        return next((n.get_name() for n in focused), None)
+
+    def open_library():
+        button = wait_for("the Shape button", lambda: category("Shape"))
+        Atspi.Action.do_action(button, 0)
+        wait_for("the Suggestions", lambda: showing_named(app, "Suggestions"))
+
+    try:
+        open_library()
+        check("My Shapes is not there while no shape is saved (W113)", not category("My Shapes"))
+        subprocess.run(["xdotool", "type", "arrow"], check=True)
+        wait_for("the shapes found", lambda: not showing_named(app, "Suggestions"))
+        check("a search shows one grid with no titles (W113)", not marked("Basic"))
+        Atspi.Action.do_action(category("Symbols"), 0)
+        wait_for("the category Symbols", lambda: marked("Symbols") and shape("X Mark"))
+        # The search field tells of its change a moment after.
+        time.sleep(0.5)
+        check(
+            "a category takes the list to its title, and the Suggestions go out of sight (W113)",
+            not showing_named(app, "Suggestions"),
+        )
+        Atspi.Action.do_action(shape("X Mark"), 0)
+        wait_for("the closed library", lambda: not category("Symbols"))
+        open_library()
+        # Down goes from the search field to the first shape.
+        press("Down")
+        first = wait_for("the focus on a shape", focused_shape)
+        check("the shape used last is the first of the Suggestions (W113)", first == "X Mark")
+        press("Right")
+        press("Return")
+        wait_for("the closed library", lambda: not category("Symbols"))
+        press("ctrl+s")
+        wait_for(
+            "the two shapes of the library in the file",
+            lambda: saved_content(letter, r"(?s)<draw:rect.*<draw:custom-shape.*<draw:rect"),
+        )
+        activate("save-to-my-shapes")
+        wait_for("the dialog of the name", lambda: showing_named(app, "Rename Shape"))
+        subprocess.run(["xdotool", "type", "Seal"], check=True)
+        press("Return")
+        wait_for("My Shapes with the shape", lambda: marked("My Shapes") and shape("Seal"))
+        check("a shape is saved to My Shapes, named and shown (W113)", True)
+        saved = Path(os.environ["XDG_DATA_HOME"]) / "desk" / "my-shapes.txt"
+        activate("delete-my-shape", saved.read_text().splitlines()[-1].split("\t")[0])
+        delete = wait_for("the question", lambda: shape("Delete"))
+        check("a shape of My Shapes is not deleted before the answer", "Seal" in saved.read_text())
+        Atspi.Action.do_action(delete, 0)
+        wait_for("the deleted shape", lambda: "Seal" not in saved.read_text())
+        wait_for("the library again", lambda: showing_named(app, "Suggestions"))
+        check("My Shapes leaves the library with its last shape (W113)", not category("My Shapes"))
     finally:
         writer.terminate()
         writer.wait(timeout=10)

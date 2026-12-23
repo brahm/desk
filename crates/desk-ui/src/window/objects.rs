@@ -213,22 +213,7 @@ impl DocumentWindow {
         self.add_media_browser_action();
         self.add_selectable_actions();
         self.add_my_shapes_actions();
-        let with_string: [(&str, ChoiceAction); 6] = [
-            // A shape of the library of Pages 15.4, or of My Shapes (W113).
-            ("insert-library-shape", |e, value| {
-                let made = match value.strip_prefix("mine:") {
-                    Some(id) => u64::from_str_radix(id, 16).ok().and_then(|id| {
-                        shape_library::read_saved(&shape_library::saved_path())
-                            .into_iter()
-                            .find(|s| s.id == id)?
-                            .made()
-                    }),
-                    None => shape_library::entry(value).and_then(shape_library::Entry::made),
-                };
-                if let Some(made) = made {
-                    e.insert_library_shape(made);
-                }
-            }),
+        let with_string: [(&str, ChoiceAction); 5] = [
             // Unite, Intersect, Subtract and Exclude of Pages 15.4 (W113).
             ("combine-shapes", |e, value| {
                 e.combine_shapes(match value {
@@ -347,9 +332,33 @@ impl DocumentWindow {
 }
 
 impl DocumentWindow {
-    /// Save to My Shapes of Format > Shapes and Lines of Pages 15.4, and
-    /// Rename and Delete of the shapes of My Shapes (W113).
+    /// The shapes of the library and of My Shapes, Save to My Shapes of
+    /// Format > Shapes and Lines of Pages, and Rename and Delete of the
+    /// shapes of My Shapes (W113).
     fn add_my_shapes_actions(self: &Rc<Self>) {
+        let action = gio::SimpleAction::new("insert-library-shape", Some(glib::VariantTy::STRING));
+        let weak = Rc::downgrade(self);
+        action.connect_activate(move |_, parameter| {
+            let (Some(this), Some(value)) = (weak.upgrade(), parameter.and_then(|p| p.str()))
+            else {
+                return;
+            };
+            this.shape_library.popover().popdown();
+            let made = match value.strip_prefix("mine:") {
+                Some(id) => u64::from_str_radix(id, 16).ok().and_then(|id| {
+                    shape_library::read_saved(&shape_library::saved_path())
+                        .into_iter()
+                        .find(|s| s.id == id)?
+                        .made()
+                }),
+                None => shape_library::entry(value).and_then(shape_library::Entry::made),
+            };
+            if let (Some(editor), Some(made)) = (this.editor(), made) {
+                editor.insert_library_shape(made);
+                shape_library::add_used(&shape_library::used_path(), value);
+            }
+        });
+        self.actions.add_action(&action);
         let action = gio::SimpleAction::new("save-to-my-shapes", None);
         let weak = Rc::downgrade(self);
         action.connect_activate(move |_, _| {
@@ -361,33 +370,31 @@ impl DocumentWindow {
                 );
                 return;
             };
-            let target = Rc::downgrade(&this);
-            this.ask_shape_name(
-                &tr("Save to My Shapes"),
-                &tr("My Shape"),
-                &tr("_Save"),
-                move |name| {
-                    let Some(this) = target.upgrade() else { return };
-                    let file = shape_library::saved_path();
-                    let why = match shape_library::add_saved(&file, name, &shape, size, flip) {
-                        Ok(_) => {
-                            this.shape_library.show_mine();
-                            return;
+            // It is saved at once, and the dialog names it: Cancel leaves
+            // the name it has, as in Pages.
+            let file = shape_library::saved_path();
+            let why = match shape_library::add_saved(&file, &tr("Shape"), &shape, size, flip) {
+                Ok(saved) => {
+                    let target = Rc::downgrade(&this);
+                    this.ask_shape_name(&saved, move || {
+                        if let Some(this) = target.upgrade() {
+                            this.shape_library.open_on_mine();
                         }
-                        Err(shape_library::SaveError::Unsupported) => {
-                            tr("This shape cannot be saved to My Shapes.")
-                        }
-                        Err(shape_library::SaveError::Full) => {
-                            tr("My Shapes is full. Delete a shape of it to save another.")
-                        }
-                        Err(shape_library::SaveError::File(error)) => {
-                            glib::g_warning!("desk", "cannot save to My Shapes: {error}");
-                            tr("The file of My Shapes cannot be read or written.")
-                        }
-                    };
-                    this.alert(&tr("Cannot Save the Shape"), &why);
-                },
-            );
+                    });
+                    return;
+                }
+                Err(shape_library::SaveError::Unsupported) => {
+                    tr("This shape cannot be saved to My Shapes.")
+                }
+                Err(shape_library::SaveError::Full) => {
+                    tr("My Shapes is full. Delete a shape of it to save another.")
+                }
+                Err(shape_library::SaveError::File(error)) => {
+                    glib::g_warning!("desk", "cannot save to My Shapes: {error}");
+                    tr("The file of My Shapes cannot be read or written.")
+                }
+            };
+            this.alert(&tr("Cannot Save the Shape"), &why);
         });
         self.actions.add_action(&action);
         let action = gio::SimpleAction::new("rename-my-shape", Some(glib::VariantTy::STRING));
@@ -404,18 +411,12 @@ impl DocumentWindow {
                 return;
             };
             let target = Rc::downgrade(&this);
-            this.ask_shape_name(
-                &tr("Rename Shape"),
-                &shape.name,
-                &tr("_Rename"),
-                move |name| {
-                    if let Some(this) = target.upgrade()
-                        && shape_library::rename_saved(&shape_library::saved_path(), id, name)
-                    {
-                        this.shape_library.refresh();
-                    }
-                },
-            );
+            this.shape_library.popover().popdown();
+            this.ask_shape_name(&shape, move || {
+                if let Some(this) = target.upgrade() {
+                    this.shape_library.open_on_mine();
+                }
+            });
         });
         self.actions.add_action(&action);
         let action = gio::SimpleAction::new("delete-my-shape", Some(glib::VariantTy::STRING));
@@ -424,41 +425,65 @@ impl DocumentWindow {
             let (Some(this), Some(id)) = (weak.upgrade(), saved_id(parameter)) else {
                 return;
             };
-            if shape_library::delete_saved(&shape_library::saved_path(), id) {
-                this.shape_library.refresh();
-            }
+            let file = shape_library::saved_path();
+            let Some(shape) = shape_library::read_saved(&file)
+                .into_iter()
+                .find(|s| s.id == id)
+            else {
+                return;
+            };
+            this.shape_library.popover().popdown();
+            let dialog = adw::AlertDialog::new(
+                Some(&tr("Delete “{name}”?").replace("{name}", &shape.name)),
+                Some(&tr(
+                    "The shape is deleted from My Shapes. This cannot be undone.",
+                )),
+            );
+            dialog.add_response("cancel", &tr("_Cancel"));
+            dialog.add_response("delete", &tr("_Delete"));
+            dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+            dialog.set_default_response(Some("cancel"));
+            dialog.set_close_response("cancel");
+            let target = Rc::downgrade(&this);
+            dialog.choose(
+                Some(&this.window()),
+                gio::Cancellable::NONE,
+                move |response| {
+                    let Some(this) = target.upgrade() else { return };
+                    if response == "delete" {
+                        shape_library::delete_saved(&file, id);
+                    }
+                    this.shape_library.open_on_mine();
+                },
+            );
         });
         self.actions.add_action(&action);
     }
 
-    /// Asks for the name of a shape of My Shapes, in a dialog.
-    fn ask_shape_name(
-        self: &Rc<Self>,
-        title: &str,
-        name: &str,
-        verb: &str,
-        then: impl Fn(&str) + 'static,
-    ) {
-        let dialog = adw::AlertDialog::new(Some(title), None);
+    /// Renames a shape of My Shapes in a dialog, and then goes on whether
+    /// it was renamed or not.
+    fn ask_shape_name(self: &Rc<Self>, shape: &shape_library::Saved, then: impl Fn() + 'static) {
+        let dialog = adw::AlertDialog::new(Some(&tr("Rename Shape")), None);
         let entry = gtk::Entry::builder()
-            .text(name)
+            .text(&shape.name)
             .activates_default(true)
             .build();
         crate::formatting::labelled(&entry, &tr("Name"));
         dialog.set_extra_child(Some(&entry));
         dialog.add_response("cancel", &tr("_Cancel"));
-        dialog.add_response("done", verb);
+        dialog.add_response("done", &tr("_Rename"));
         dialog.set_response_appearance("done", adw::ResponseAppearance::Suggested);
         dialog.set_default_response(Some("done"));
         dialog.set_close_response("cancel");
-        let field = entry.clone();
+        let (field, id) = (entry.clone(), shape.id);
         dialog.choose(
             Some(&self.window()),
             gio::Cancellable::NONE,
             move |response| {
                 if response == "done" {
-                    then(&field.text());
+                    shape_library::rename_saved(&shape_library::saved_path(), id, &field.text());
                 }
+                then();
             },
         );
         entry.grab_focus();

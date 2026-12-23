@@ -194,7 +194,7 @@ KS-0157	Format	Shapes and Lines > Make Editable	-	In	KOBJ-01 S102	mapped	C2	Arra
 KS-0158	Format	Shapes and Lines > Make Motion Path from Shape	-	In	KXVI-63 S139	added	S3	-	planned	rule	-	Read in Portuguese on the screen (Criar Trajetória de Animação da Forma); the English name is that of the guide
 KS-0159	Format	Shapes and Lines > Reset Text and Object Handles	-	In	KTXT-06 S101	mapped	C2	Arrange > Reset Text and Object Handles	planned	rule	-	-
 KS-0160	Format	Shapes and Lines > Break Apart	-	In	KXVI-35 S101	added	C2	Arrange > Break Apart	planned	rule	-	-
-KS-0161	Format	Shapes and Lines > Save to My Shapes	-	In	KXVI-36 S101	added	C2	Arrange > Save to My Shapes…	planned	rule	-	-
+KS-0161	Format	Shapes and Lines > Save to My Shapes	-	In	KXVI-36 S101	added	C2	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-23
 KS-0162	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	KXVI-35 S101	added	C2	Unite Shapes, Intersect Shapes, Subtract Shapes, Exclude Shapes, in Search Commands	planned	rule	-	-
 KS-0163	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	KOBJ-01 S102	mapped	C2	Arrange > Sharpen Path, Smooth Path	planned	rule	-	-
 KS-0164	Format	Shapes and Lines > Change Line Type	-	In	KXVI-39 S103	added	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
@@ -670,7 +670,7 @@ KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-
 KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
 KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	planned	rule	-	-
 KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	planned	rule	-	-
-KS-0637	Toolbar	Shape: the library by category, with a search field, which 15.4 had in this popover, is in the Content Hub in 16.0	-	In	KXVI-37 S101	added	C2	The Shape button has Search Shapes and Categories	planned	rule	-	The Content Hub asks for an account and the network; the shapes of Desk follow D-052
+KS-0637	Toolbar	Shape: the library by category, with a search field, which 15.4 had in this popover, is in the Content Hub in 16.0	-	In	KXVI-37 S101	added	C2	The popover of the Shape button: Search Shapes, the categories, the Suggestions and My Shapes	same	test	-	B-124-shapes-and-lines AC-20 to AC-26; the drawings that are missing are in the rows of Pages (B-124)
 KS-0638	Toolbar	Shape: Generate Shape and Browse Content Hub	-	Out	S099 S006	-	-	-	out	rule	-	-
 KS-0639	Toolbar	Media: Choose Photo or Video, Choose Music, Add Image Gallery, Record Audio, Add Live Video, Choose File…	-	In	KINT-15 KOBJ-01 KXVI-32 KXVI-47 KXVI-48 S006 S095 S098 S118 S120	added	B1 C2 S2	The Media button: Photos, Music, Movies, Add Folder… and Choose File…	planned	rule	-	-
 KS-0640	Toolbar	Media: Browse Content Hub, Generate Image, Generate Shape, Image Playground, Add Web Video	-	Out	S006 S099 S100 S119	-	-	-	out	rule	-	-
