@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Fill the sixteen categories of the shape library (#548)
+
+##### What this changes
+
+The library of shapes has the sixteen categories of iWork 16.0, with 1,173 shapes where it had 60, in Desk Writer, Desk Tables and Desk Slides.
+
+- 1,085 pictograms come from Fluent Emoji High Contrast of Microsoft, under the MIT licence. They fill Objects, Animals, Food, People, Places and the other categories.
+- Geometry gains a brace and twelve solids, from the cylinder to the icosahedron. Ornaments has fifteen shapes drawn for Desk, among them a laurel wreath, a banner and dividers.
+- Each pictogram is a shape as the others. It takes a fill, a border and effects, and its points can be edited.
+- The names of the pictograms, and the words that find them, come from the Unicode CLDR in the language of the interface.
+
+This is the ninth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- Eighteen rows of the survey of Pages, about OBJ-08 and W113, have a new verdict: seventeen are the same as in Pages, and one differs by decision.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-27 to AC-29.
+
+##### Decisions assumed
+
+- D-127: the set and the source of the names, as D-052 asks for a free set. Desk sorted the drawings by its own reading of the subjects. Nothing comes from Pages (D-011).
+
+##### How it was tested
+
+- A test makes every shape of the library, saves it and reads it again. Another reads the name of every drawing in all the languages. A third holds the order of the categories and how many shapes each has.
+- `tests/ui/writer.py` inserts a drawing and finds it in the saved file.
+- The drawings that `data/shapes/make.py` writes were compared by pixels with those of the set. The largest difference is 8% of the area, in thin lines, and no pair looks different.
+- The popover was captured in Desk Writer with each category and compared with mockup 64.
+- The unit tests of the apps, all the interface tests except the other scenarios of Desk Writer, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. Each app grows by 1.9 MB, as it holds the drawings and the names compressed.
+
+##### Left undone
+
+- The names of the drawings show in English in Esperanto and Occitan, as the CLDR has none. That is B-282, moved to phase W7.
+- The points of a path are the next pull requests of part 5, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the manual, the survey of Pages, the licences, and the records of the pull request before.
+
 #### Show the shapes in one list with a title for each category (#547)
 
 ##### What this changes
