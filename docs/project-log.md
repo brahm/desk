@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Show the styles of an object six a page (#546)
+
+##### What this changes
+
+Object Styles, at the top of the Style tab, has the form of the approved mockups in Desk Writer, Desk Tables and Desk Slides.
+
+- The name of the style has a row of its own, with the commands. An asterisk says that the object was changed since it took the style.
+- The styles are under the row in one line, six a page, on two pages at least. They were in two lines of three.
+- The place after the last style is a button that makes a style of the look of the object.
+- A click on the dots, a drag to the side or the Tab key turns the page.
+- Each style is drawn by the code that draws the page, on a line, a rectangle or a small landscape. A picture frame, a shadow and a pattern now look as they are.
+
+This is the seventh pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- Ten rows of the surveys of the three apps have a new verdict, about STY-02, S086 and T169. S086 and T169 stay open: tables, charts and movies still have no such styles.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-18 and AC-19.
+
+##### Decisions assumed
+
+- D-125: each kind has its own styles, drawn in their look, where the mockup draws the same six colors for all. A third page comes when the styles do not fit in two.
+
+##### How it was tested
+
+- A test counts the pages and the places with two, six, seven and twelve styles.
+- `tests/ui/writer.py` makes a style with the new button and finds it among the others.
+- The pane was captured with a shape, a line and a picture, and compared with mockups 13, 16 and 201.
+- The unit tests of the apps, the interface tests except the long one of Desk Writer, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The styles in the files do not change.
+
+##### Left undone
+
+- Movies have no styles yet (B-126, phase C3).
+- The library of shapes and the points of a path are the next pull requests of part 5, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the surveys of the three apps, and the records of the pull request before.
+
 #### Offer the fourteen picture frames of the mockup (#545)
 
 ##### What this changes
