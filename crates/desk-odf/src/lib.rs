@@ -63,8 +63,8 @@ pub use budget::{MAX_CHART_CELLS, MAX_CHART_VALUES, MAX_DOCUMENT_BYTES, MAX_DOCU
 pub use chart::{CHART_TYPE, ChartDocument, ChartSeries};
 pub use crypt::{PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint};
 pub use draw::{
-    DrawKind, DrawObject, FillImage, GalleryImage, Gradient, GradientStop, GraphicProperties,
-    Marker, parse_transform,
+    DashLength, DrawKind, DrawObject, FillImage, GalleryImage, Gradient, GradientStop,
+    GraphicProperties, Marker, StrokeDash, parse_transform,
 };
 pub use error::OdfError;
 pub use formula::{FORMULA_TYPE, MATHML, read_formula};

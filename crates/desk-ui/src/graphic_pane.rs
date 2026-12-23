@@ -21,19 +21,9 @@ use crate::fill_rows::{FillRows, Kind, color_row, combo, spin};
 use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::tr;
 
-/// The ends of a line, in the order of their lists.
-const LINE_ENDS: [LineEnd; 6] = [
-    LineEnd::None,
-    LineEnd::Arrow,
-    LineEnd::OpenArrow,
-    LineEnd::Circle,
-    LineEnd::Square,
-    LineEnd::Bar,
-];
-
 /// The styles of a line, after "None" in its list: the plain ones and
 /// the artistic ones (B-044).
-const STROKES: [BorderStyle; 8] = BorderStyle::ALL;
+const STROKES: [BorderStyle; 10] = BorderStyle::ALL;
 
 /// Where Picture Frame is in the list of the line, after its styles.
 const PICTURE_FRAME: u32 = STROKES.len() as u32 + 1;
@@ -93,9 +83,14 @@ fn line_end_name(end: LineEnd) -> String {
     match end {
         LineEnd::None => tr("None"),
         LineEnd::Arrow => tr("Arrow"),
-        LineEnd::OpenArrow => tr("Open Arrow"),
         LineEnd::Circle => tr("Circle"),
+        LineEnd::Diamond => tr("Diamond"),
+        LineEnd::OpenArrow => tr("Open Arrow"),
+        LineEnd::NotchedArrow => tr("Notched Arrow"),
         LineEnd::Square => tr("Square"),
+        LineEnd::OpenSquare => tr("Open Square"),
+        LineEnd::OpenCircle => tr("Open Circle"),
+        LineEnd::ReversedArrow => tr("Reversed Arrow"),
         LineEnd::Bar => tr("Bar"),
     }
 }
@@ -137,7 +132,7 @@ impl GraphicGroup {
         let stroke_width = spin(&tr("Stroke Width"), 0.5, 100.0, 0.5);
         stroke_width.set_digits(1);
         stroke_width.set_unit(compact::Unit::Points, &tr("Points"));
-        let ends: Vec<String> = LINE_ENDS.iter().map(|e| line_end_name(*e)).collect();
+        let ends: Vec<String> = LineEnd::ALL.iter().map(|e| line_end_name(*e)).collect();
         let start = combo(&tr("Start of the Line"), &ends);
         let end = combo(&tr("End of the Line"), &ends);
         let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
@@ -378,7 +373,7 @@ impl GraphicGroup {
         let selected = self.stroke.selected() as usize;
         let style = *STROKES.get(selected.checked_sub(1)?)?;
         let end = |row: &compact::ComboRow| {
-            LINE_ENDS
+            LineEnd::ALL
                 .get(row.selected() as usize)
                 .copied()
                 .unwrap_or_default()
@@ -501,7 +496,8 @@ impl GraphicGroup {
                 select(&self.stroke, index as u32 + 1);
                 set_color(&self.stroke_color, stroke.color);
                 set(&self.stroke_width, stroke.width.to_pt());
-                let end = |e: LineEnd| LINE_ENDS.iter().position(|x| *x == e).unwrap_or(0) as u32;
+                let end =
+                    |e: LineEnd| LineEnd::ALL.iter().position(|x| *x == e).unwrap_or(0) as u32;
                 select(&self.start, end(stroke.start));
                 select(&self.end, end(stroke.end));
             }

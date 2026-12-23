@@ -1083,11 +1083,13 @@ fn obj_35_obj_40_obj_41_strokes_and_fills_saved_by_pages_are_read() {
     let strokes: Vec<desk_model::Stroke> = objects.iter().filter_map(|o| o.style.stroke).collect();
     assert_eq!(strokes[0].color, Rgba::rgb(255, 0, 0));
     assert_eq!(strokes[0].width, Length::from_points(4));
-    assert_eq!(strokes[1].style, BorderStyle::Dashed);
+    // Dots as long as the line is wide, and dashes of six widths.
+    assert_eq!(strokes[1].style, BorderStyle::Dotted);
+    assert_eq!(strokes[2].style, BorderStyle::LongDashed);
     // The line goes right to left in Pages, its arrow at the left.
     assert_eq!(
         (strokes[3].start, strokes[3].end),
-        (LineEnd::Arrow, LineEnd::Circle)
+        (LineEnd::Arrow, LineEnd::OpenCircle)
     );
 }
 

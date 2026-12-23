@@ -246,8 +246,8 @@ fn run_props(attrs: &CharAttrs, resolved: &CharFormat) -> w::RunProps {
 fn border(width: Length, color: Rgba, style: BorderStyle, offset: Length) -> w::Border {
     w::Border {
         style: match style {
-            BorderStyle::Dashed => w::BorderStyle::Dashed,
-            BorderStyle::Dotted => w::BorderStyle::Dotted,
+            BorderStyle::Dashed | BorderStyle::LongDashed => w::BorderStyle::Dashed,
+            BorderStyle::Dotted | BorderStyle::RoundDots => w::BorderStyle::Dotted,
             _ => w::BorderStyle::Single,
         },
         size: (width.to_pt() * 8.0).round().clamp(2.0, 96.0) as u32,

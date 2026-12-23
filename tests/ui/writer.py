@@ -2686,10 +2686,8 @@ def artistic_line(work):
     chalk, one of the artistic lines, and it is saved (B-044)."""
     writer, app, letter = open_with_a_shape(work, "Chalk.odt")
     try:
-        # After None, Solid, Dashed and Dotted comes Chalk.
-        choose_in_list(
-            app, "Stroke", "Chalk.odt", ["Home", "Down", "Down", "Down", "Down", "Return"]
-        )
+        # After None and the five plain patterns comes Chalk.
+        choose_in_list(app, "Stroke", "Chalk.odt", ["Home"] + ["Down"] * 6 + ["Return"])
         press("ctrl+s")
         wait_for(
             "the saved line of chalk",

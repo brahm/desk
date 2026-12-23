@@ -2581,6 +2581,122 @@ fn obj_35_obj_37_obj_41_effects_of_other_programs_are_read() {
     assert_eq!(line.end, desk_model::LineEnd::OpenArrow);
 }
 
+/// AC-9 of docs/specs/B-124-shapes-and-lines.md.
+#[test]
+fn obj_35_s103_t162_the_ends_and_the_patterns_of_a_line_are_kept_in_odt() {
+    use desk_model::{Frame, LineEnd, Object, ObjectKind, Shape, Stroke};
+    let mut editor = desk_model::Editor::new(Document::new_word_processing());
+    editor
+        .edit("Lines", |edit| {
+            for (i, end) in LineEnd::ALL.into_iter().enumerate() {
+                let mut line = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(Shape::Line { rising: false }),
+                    Frame::from_pt(100.0, 100.0 + 30.0 * i as f64, 200.0, 0.0),
+                );
+                line.style.stroke = Some(Stroke {
+                    end,
+                    start: LineEnd::ALL[(i + 3) % LineEnd::ALL.len()],
+                    style: BorderStyle::ALL[i % BorderStyle::ALL.len()],
+                    ..Stroke::new(Rgba::BLACK, Length::from_points(3))
+                });
+                line.anchor = desk_model::Anchor::Page(0);
+                edit.add_object(line)?;
+            }
+            Ok(())
+        })
+        .unwrap();
+    let strokes = |document: &Document| -> Vec<Stroke> {
+        let objects = document.objects().iter();
+        objects.map(|o| o.style.stroke.unwrap()).collect()
+    };
+    let sent = strokes(editor.document());
+    let bytes = write_odt(editor.document()).unwrap();
+    keep("lines.odt", &bytes);
+    assert_eq!(strokes(&read_odt(&bytes).unwrap()), sent);
+    let mut file = export(editor.document());
+    // The four plain patterns are the dashes of ODF, so they are kept by a
+    // program that keeps nothing of Desk.
+    assert_eq!(file.stroke_dashes.len(), 4);
+    for style in &mut file.automatic_styles {
+        style.properties.graphic.stroke_style = None;
+    }
+    let plain: Vec<Stroke> = sent
+        .into_iter()
+        .map(|s| Stroke {
+            style: match s.style {
+                BorderStyle::Artistic(_) => BorderStyle::Solid,
+                style => style,
+            },
+            ..s
+        })
+        .collect();
+    assert_eq!(strokes(&import(&file).unwrap()), plain);
+}
+
+/// The dashes and the markers that LibreOffice names, on lines 2 points
+/// wide.
+#[test]
+fn obj_35_the_lines_of_other_programs_look_alike() {
+    use desk_model::LineEnd;
+    let read = |dash: &str, marker: &str| {
+        let styles = format!(
+            r##"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3">
+ <office:styles><draw:stroke-dash draw:name="Dash" draw:dots1="1" {dash}/></office:styles>
+</office:document-styles>"##
+        );
+        let content = format!(
+            r##"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+  xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+  xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+  xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+ <office:automatic-styles><style:style style:name="gr" style:family="graphic">
+  <style:graphic-properties draw:stroke="dash" draw:stroke-dash="Dash" svg:stroke-width="2pt"
+    draw:marker-end="{marker}"/></style:style></office:automatic-styles>
+ <office:body><office:text><text:p><draw:line text:anchor-type="paragraph" draw:style-name="gr"
+   svg:x1="0cm" svg:y1="0cm" svg:x2="2cm" svg:y2="1cm"/></text:p></office:text></office:body>
+</office:document-content>"##
+        );
+        let source = odf::read_streams(&content, Some(&styles), None).unwrap();
+        let document = import(&source).unwrap();
+        let stroke = document.objects().iter().next().unwrap().style.stroke;
+        stroke.unwrap()
+    };
+    let gap = r#"draw:distance="100%""#;
+    for (dash, style) in [
+        (r#"draw:style="rect""#, BorderStyle::Dotted),
+        (r#"draw:style="round""#, BorderStyle::RoundDots),
+        (
+            r#"draw:style="round" draw:dots1-length="1%""#,
+            BorderStyle::RoundDots,
+        ),
+        (r#"draw:dots1-length="300%""#, BorderStyle::Dashed),
+        (r#"draw:dots1-length="0.4cm""#, BorderStyle::LongDashed),
+        (r#"draw:dots1-length="4pt""#, BorderStyle::Dashed),
+    ] {
+        assert_eq!(read(&format!("{dash} {gap}"), "").style, style, "{dash}");
+    }
+    for (marker, end) in [
+        ("Arrow", LineEnd::Arrow),
+        ("Arrow_20_short", LineEnd::Arrow),
+        ("Arrow_20_concave", LineEnd::NotchedArrow),
+        ("Reversed_20_Arrow", LineEnd::ReversedArrow),
+        ("Line_20_Arrow", LineEnd::OpenArrow),
+        ("Triangle_20_unfilled", LineEnd::OpenArrow),
+        ("Square_20_45", LineEnd::Diamond),
+        ("Diamond", LineEnd::Diamond),
+        ("Square_20_unfilled", LineEnd::OpenSquare),
+        ("Circle_20_unfilled", LineEnd::OpenCircle),
+        ("Dimension_20_Lines", LineEnd::Bar),
+    ] {
+        assert_eq!(read("", marker).end, end, "{marker}");
+    }
+}
+
 #[test]
 fn obj_01_objects_in_the_text_are_kept_in_odt() {
     use desk_model::{FIELD_CHARACTER, Frame, Object, Picture, Position, Shape};

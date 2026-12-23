@@ -122,7 +122,7 @@ NS-0088	Insert	Table > Stocks	-	Out	T091	-	-	-	out	rule	-	A table of stock quote
 NS-0089	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	NGRF-01 NXVI-46 T116 T117	added	C5	The Chart button puts a chart in the colors chosen; Format > Chart > Type has the kinds	moved	test	-	In a narrow window Insert > Chart lists the 26 kinds
 NS-0090	Insert	Text	-	In	NOBJ-02 T132	mapped	C3	The Text Box button	same	test	-	-
 NS-0091	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	NOBJ-10 T160	mapped	C2	The Shape button > the 12 shapes and the line	same	test	-	-
-NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	Insert > Line > Line; Format > Style of a line > Start and End of the Line	moved	test	-	No ready-made arrow in the menu, as in Desk Writer (PS-0149)
+NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen	same	test	-	-
 NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	-	planned	rule	-	-

@@ -191,15 +191,18 @@ These sit on the `style:graphic-properties` of the graphic style of a
 
 #### `desk:stroke-style`
 
-- **Feature:** a dashed or dotted line in the two patterns of Desk
-  (OBJ-35), or one of the artistic lines that Desk draws as a pen or a
-  brush would (B-044).
-- **Value:** `dashed` or `dotted`; or `chalk`, `thick-brush`,
-  `chisel-pen`, `dry-brush` or `uneven-ink`. Absent, or a name Desk does
-  not know, means solid, or the dash of `draw:stroke` read as dashed.
-- **Fallback:** `draw:stroke="dash"` for a dashed or dotted line, which
-  other programs draw with their default dash; `draw:stroke="solid"` for
-  an artistic line, which they draw solid.
+Feature: which of the patterns of Desk a dashed line has (OBJ-35), or one
+of the artistic lines that Desk draws as a pen or a brush would (B-044).
+
+Value: `dotted` (Square Dots), `dashed` (Dashes), `long-dashed` (Long
+Dashes) or `round-dots` (Round Dots); or `chalk`, `thick-brush`,
+`chisel-pen`, `dry-brush` or `uneven-ink`. Absent, or a name Desk does not
+know, means the pattern nearest to `draw:stroke-dash`, or solid with
+`draw:stroke="solid"`.
+
+Fallback: `draw:stroke="dash"` with a `draw:stroke-dash` of the same dashes
+and gaps, in widths of the line; `draw:stroke="solid"` for an artistic line,
+which other programs draw solid.
 
 #### `desk:shadow-blur`
 
@@ -775,12 +778,13 @@ options of Pages 15.4 (PXV-06), written by `paragraph_children` in
 
 #### `desk:drop-cap-border-style`
 
-- **Feature:** how the line around the shape of a drop cap is drawn
-  (PXV-06).
-- **Value:** `solid`, `dashed` or `dotted`, as `fo:border` names them,
-  or an artistic line as `desk:stroke-style` names it (B-044); solid when
-  absent or not known.
-- **Fallback:** no line.
+Feature: how the line around the shape of a drop cap is drawn
+(PXV-06).
+
+Value: `solid`, or a line as `desk:stroke-style` names it (B-044); solid when
+absent or not known.
+
+Fallback: no line.
 
 #### `desk:drop-cap-scale`
 

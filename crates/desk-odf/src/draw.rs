@@ -67,9 +67,11 @@ pub struct GraphicProperties {
     pub stroke_color: Option<Color>,
     /// `svg:stroke-width`.
     pub stroke_width: Option<Length>,
-    /// `desk:stroke-style`: how Desk draws a dashed line, `dashed` or
-    /// `dotted`, which `draw:stroke-dash` would need a named style for, or
-    /// the name of an artistic line, as `chalk` (docs/odf-extensions.md).
+    /// `draw:stroke-dash`: the name of its [`StrokeDash`].
+    pub stroke_dash: Option<String>,
+    /// `desk:stroke-style`: the pattern of Desk of a dashed line, as
+    /// `dashed`, or the name of an artistic line, as `chalk`
+    /// (docs/odf-extensions.md).
     pub stroke_style: Option<String>,
     /// `draw:marker-start`: the marker at the start of a line.
     pub marker_start: Option<String>,
@@ -251,6 +253,29 @@ pub struct Marker {
     pub d: String,
 }
 
+/// How long a dash or the gap after it is.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum DashLength {
+    /// So many times the width of the line, from a percentage.
+    Widths(f64),
+    /// The same for a line of any width.
+    Length(Length),
+}
+
+/// How a dashed line goes (`draw:stroke-dash`, in `office:styles`). Of
+/// one with two kinds of dashes, only the first is read.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct StrokeDash {
+    /// `draw:name`.
+    pub name: String,
+    /// `draw:style`: whether it is `round`, with round ends.
+    pub round: bool,
+    /// `draw:dots1-length`: how long a dash is; none for a dot.
+    pub length: Option<DashLength>,
+    /// `draw:distance`: how long a gap is.
+    pub distance: Option<DashLength>,
+}
+
 /// An angle of ODF: a number of tenths of a degree, or a number with a
 /// unit, `deg`, `grad` or `rad`; in degrees.
 pub(crate) fn parse_angle(value: &str) -> Option<f64> {
@@ -312,6 +337,42 @@ pub(crate) fn marker(e: &Element) -> Option<Marker> {
         view_box: e.attr(SVG, "viewBox").unwrap_or_default().to_owned(),
         d: e.attr(SVG, "d").unwrap_or_default().to_owned(),
     })
+}
+
+pub(crate) fn stroke_dash(e: &Element) -> Option<StrokeDash> {
+    if !e.name.is(DRAW, "stroke-dash") {
+        return None;
+    }
+    let long = |name| {
+        let value = e.attr(DRAW, name)?;
+        parse_percent(value)
+            .map(|percent| DashLength::Widths(percent / 100.0))
+            .or_else(|| Length::parse(value).map(DashLength::Length))
+    };
+    Some(StrokeDash {
+        name: e.attr(DRAW, "name")?.to_owned(),
+        round: e.attr(DRAW, "style") == Some("round"),
+        length: long("dots1-length"),
+        distance: long("distance"),
+    })
+}
+
+pub(crate) fn write_stroke_dash(w: &mut Writer, dash: &StrokeDash) {
+    let long = |length: DashLength| match length {
+        DashLength::Widths(widths) => format!("{}%", decimal(widths * 100.0)),
+        DashLength::Length(length) => length.to_string(),
+    };
+    w.start("draw:stroke-dash")
+        .attr("draw:name", &dash.name)
+        .attr("draw:style", if dash.round { "round" } else { "rect" })
+        .attr("draw:dots1", "1");
+    if let Some(length) = dash.length {
+        w.attr("draw:dots1-length", &long(length));
+    }
+    if let Some(distance) = dash.distance {
+        w.attr("draw:distance", &long(distance));
+    }
+    w.end();
 }
 
 pub(crate) fn write_gradient(w: &mut Writer, g: &Gradient) {
@@ -751,6 +812,7 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         stroke: text(DRAW, "stroke"),
         stroke_color: e.attr(SVG, "stroke-color").and_then(Color::parse),
         stroke_width: length(SVG, "stroke-width"),
+        stroke_dash: text(DRAW, "stroke-dash"),
         stroke_style: text(DESK, "stroke-style"),
         marker_start: text(DRAW, "marker-start"),
         marker_start_width: length(DRAW, "marker-start-width"),
@@ -838,6 +900,7 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
     if let Some(width) = g.stroke_width {
         w.attr("svg:stroke-width", &width.to_string());
     }
+    w.attr_opt("draw:stroke-dash", g.stroke_dash.as_deref());
     w.attr_opt("desk:stroke-style", g.stroke_style.as_deref());
     for (name, marker, width) in [
         ("start", &g.marker_start, g.marker_start_width),

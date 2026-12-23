@@ -76,7 +76,7 @@ W055	pages	Done	done	SF-35	Text	0	1	0	0	adjust	Differ or are absent: PS-0210 Fon
 W056	pages	Done	done	SF-35	Text	1	1	0	0	adjust	Differ or are absent: PS-0208 Font > Character Spacing > Tighten, Loosen, Use Default.	B-125	Character spacing and ligatures
 W058	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Character and paragraph background color
 W059	pages	Done	W2	SF-45	Text	16	0	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-169	Review highlight
-W060	pages	Done	done	SF-37	Text	12	1	1	0	adjust	Differ or are absent: PS-1373 Options: Border menu of line styles (None, solid, square dots, dashes,.	B-125 B-133	Drop cap
+W060	pages	Done	done	SF-37	Text	13	0	1	0	review	Not run on screen: PS-1377 Menu of a saved drop cap style: Apply, Redefine Style from Selection, .	B-133	Drop cap
 W061	pages	Done	W1	SF-40	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Automatic fractions
 W062	pages	Done	W1	SF-40	Text	7	3	0	0	adjust	Differ or are absent: PS-0077 Substitutions > Smart Quotes; PS-0078 Substitutions > Smart Dashes; PS-2027 Two menus of quote styles, each with eight styles, double and single.	B-125	Smart quotes and dashes
 W063	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Hyphenation
@@ -276,7 +276,7 @@ T156	numbers	Started	C2	SF-26	Canvas	0	0	0	5	adjust	The app does not use it yet,
 T157	numbers	Started	C2	SF-26	Canvas	0	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 14 rows of Pages differ or are absent: the mask on the page, the name of the file (B-124).	B-124	Image adjustments
 T160	numbers	Started	C2	SF-21	Canvas	1	0	0	13	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
 T161	numbers	Started	C2	SF-23	Canvas	1	1	0	21	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124 B-139	Edit points and curves
-T162	numbers	Started	C2	SF-25	Canvas	6	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent: curved and right angle connections, line ends (B-124, B-105).	B-105 B-124	Lines and connections
+T162	numbers	Done	C2	SF-25	Canvas	6	0	0	3	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
 T163	numbers	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 T164	numbers	Done	C2	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
 T165	numbers	Started	C2	SF-28	Canvas	2	0	3	25	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-139	Sound and video
@@ -358,7 +358,7 @@ S096	keynote	Started	C2	SF-26	Canvas	0	0	0	4	adjust	The app does not use it yet,
 S097	keynote	Started	C2	SF-26	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 14 rows of Pages differ or are absent: the mask on the page, the name of the file (B-124).	B-124	Image adjustments
 S101	keynote	Started	C2	SF-21	Canvas	0	0	0	13	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
 S102	keynote	Started	C2	SF-23	Canvas	0	0	0	17	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124	Edit points and curves
-S103	keynote	Started	C2	SF-25	Canvas	6	2	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent: curved and right angle connections, line ends (B-124, B-105).	B-105 B-124	Lines and connections
+S103	keynote	Done	C2	SF-25	Canvas	8	1	0	2	adjust	Differ or are absent: KS-1411 Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, .	B-124	Lines and connections
 S104	keynote	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 S105	keynote	Started	C2	SF-32	Canvas	0	0	1	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-101 B-104 B-158	Drawings (Apple Pencil)
 S106	keynote	Started	C2	SF-21	Canvas	0	0	0	11	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Borders, picture frames, shadow, reflection, opacity

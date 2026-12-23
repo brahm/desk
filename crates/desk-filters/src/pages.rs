@@ -464,16 +464,14 @@ fn para_border(chain: &[&IworkStyle], own: usize) -> Option<ParaBorder> {
     };
     border.width = Length::from_pt(stroke.width);
     border.color = rgba(stroke.color);
-    border.style = match &stroke.pattern {
-        StrokePattern::Solid => BorderStyle::Solid,
-        StrokePattern::Empty => {
-            border.sides = BorderSides::None;
-            BorderStyle::Solid
-        }
-        StrokePattern::Dashes(dashes) if dashes.first().is_some_and(|d| *d <= 1.0) => {
-            BorderStyle::Dotted
-        }
-        StrokePattern::Dashes(_) => BorderStyle::Dashed,
+    if stroke.pattern == StrokePattern::Empty {
+        border.sides = BorderSides::None;
+    }
+    // A paragraph has only the two patterns that ODF has for it.
+    border.style = match objects::pattern(&stroke.pattern) {
+        BorderStyle::LongDashed => BorderStyle::Dashed,
+        BorderStyle::RoundDots => BorderStyle::Dotted,
+        style => style,
     };
     Some(border)
 }

@@ -783,11 +783,17 @@ fn connection_items() -> gio::Menu {
     menu
 }
 
-/// The Line submenu of Insert: the line, the pen and the connection lines.
+/// The Line submenu of Insert: the lines, the pen and the connection lines.
 pub fn line_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let drawn = gio::Menu::new();
-    drawn.append(Some(&tr("_Line")), Some("win.insert-shape('line')"));
+    for (label, value) in [
+        (tr("_Line"), "line"),
+        (tr("Line with _Arrowhead"), "arrow-line"),
+        (tr("Line with T_wo Arrowheads"), "double-arrow-line"),
+    ] {
+        drawn.append(Some(&label), Some(&format!("win.insert-shape('{value}')")));
+    }
     drawn.append_item(&commands::item("win.draw-with-pen"));
     menu.append_section(None, &drawn);
     menu.append_section(None, &connection_items());

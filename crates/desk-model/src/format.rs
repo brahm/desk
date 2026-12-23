@@ -810,8 +810,12 @@ pub enum BorderStyle {
     Solid,
     /// Dashes as long as twice the width, with gaps as long.
     Dashed,
-    /// Dots as long as the width, with gaps as long.
+    /// Square dots, as long as the width, with gaps as long.
     Dotted,
+    /// Dashes as long as four times the width, with gaps half as long.
+    LongDashed,
+    /// Round dots, as wide as the line, with gaps as long.
+    RoundDots,
     /// The line of a pen or a brush (B-044).
     Artistic(Brush),
 }
@@ -819,10 +823,12 @@ pub enum BorderStyle {
 impl BorderStyle {
     /// Every style of line, the plain ones first, in the order of their
     /// menus.
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 10] = [
         Self::Solid,
-        Self::Dashed,
         Self::Dotted,
+        Self::Dashed,
+        Self::LongDashed,
+        Self::RoundDots,
         Self::Artistic(Brush::Chalk),
         Self::Artistic(Brush::ThickBrush),
         Self::Artistic(Brush::ChiselPen),
@@ -837,6 +843,26 @@ impl BorderStyle {
             Self::Solid | Self::Artistic(_) => Vec::new(),
             Self::Dashed => vec![2.0 * width, 2.0 * width],
             Self::Dotted => vec![width, width],
+            Self::LongDashed => vec![4.0 * width, 2.0 * width],
+            // A dash as long as nothing, which its round ends draw.
+            Self::RoundDots => vec![0.0, 2.0 * width],
+        }
+    }
+
+    /// Whether each dash has round ends.
+    pub fn is_round(self) -> bool {
+        self == Self::RoundDots
+    }
+
+    /// The pattern most like dashes and gaps given as multiples of the
+    /// width of the line, with round ends or not, from another program.
+    pub fn like_dashes(dashes: &[f64], round: bool) -> Self {
+        match dashes.first() {
+            Some(dash) if *dash < 0.5 => Self::RoundDots,
+            Some(dash) if *dash <= 1.5 && round => Self::RoundDots,
+            Some(dash) if *dash <= 1.5 => Self::Dotted,
+            Some(dash) if *dash > 3.0 => Self::LongDashed,
+            _ => Self::Dashed,
         }
     }
 
@@ -854,6 +880,8 @@ impl BorderStyle {
             Self::Solid => "solid",
             Self::Dashed => "dashed",
             Self::Dotted => "dotted",
+            Self::LongDashed => "long-dashed",
+            Self::RoundDots => "round-dots",
             Self::Artistic(Brush::Chalk) => "chalk",
             Self::Artistic(Brush::ThickBrush) => "thick-brush",
             Self::Artistic(Brush::ChiselPen) => "chisel-pen",
@@ -1261,6 +1289,25 @@ mod tests {
         );
         assert_eq!(BorderStyle::from_name("crayon"), None);
         assert_eq!(BorderStyle::Dashed.brush(), None);
+    }
+
+    #[test]
+    fn obj_35_dashes_of_other_programs_find_the_nearest_pattern() {
+        for style in BorderStyle::ALL {
+            let dashes = style.dashes(1.0);
+            if !dashes.is_empty() {
+                assert_eq!(BorderStyle::like_dashes(&dashes, style.is_round()), style);
+            }
+        }
+        for (dashes, round, style) in [
+            (&[1.0, 1.0][..], true, BorderStyle::RoundDots),
+            (&[0.001, 2.0], false, BorderStyle::RoundDots),
+            (&[3.0, 1.0], true, BorderStyle::Dashed),
+            (&[8.0, 3.0], false, BorderStyle::LongDashed),
+            (&[], false, BorderStyle::Dashed),
+        ] {
+            assert_eq!(BorderStyle::like_dashes(dashes, round), style, "{dashes:?}");
+        }
     }
 
     #[test]

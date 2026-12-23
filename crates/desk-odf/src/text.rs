@@ -105,6 +105,8 @@ pub struct TextDocument {
     pub gradients: Vec<crate::draw::Gradient>,
     /// The markers at the ends of lines, by name.
     pub markers: Vec<crate::draw::Marker>,
+    /// The patterns of dashed lines, by name.
+    pub stroke_dashes: Vec<crate::draw::StrokeDash>,
     /// The pictures that graphic styles fill with, by name.
     pub fill_images: Vec<crate::draw::FillImage>,
     /// The tracked changes of the body (`text:tracked-changes`): the

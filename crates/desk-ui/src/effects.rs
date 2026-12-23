@@ -161,7 +161,18 @@ const SIDES: [BorderSides; 5] = [
 
 /// The styles of the lines of paragraphs in the order of their menu.
 pub(crate) const STYLES: [BorderStyle; 3] =
-    [BorderStyle::Solid, BorderStyle::Dashed, BorderStyle::Dotted];
+    [BorderStyle::Solid, BorderStyle::Dotted, BorderStyle::Dashed];
+
+/// Sets the pattern of a line `width` wide in a small picture of it. A
+/// brush draws a solid line there.
+pub(crate) fn set_pattern(cr: &gtk::cairo::Context, style: BorderStyle, width: f64) {
+    cr.set_dash(&style.dashes(width), 0.0);
+    cr.set_line_cap(if style.is_round() {
+        gtk::cairo::LineCap::Round
+    } else {
+        gtk::cairo::LineCap::Butt
+    });
+}
 
 /// The name of a choice of ligatures.
 pub fn ligatures_name(ligatures: Ligatures) -> String {
@@ -185,8 +196,10 @@ fn sides_name(sides: BorderSides) -> String {
 pub(crate) fn style_name(style: BorderStyle) -> String {
     match style {
         BorderStyle::Solid => tr("Solid"),
-        BorderStyle::Dashed => tr("Dashed"),
-        BorderStyle::Dotted => tr("Dotted"),
+        BorderStyle::Dotted => tr("Square Dots"),
+        BorderStyle::Dashed => tr("Dashes"),
+        BorderStyle::LongDashed => tr("Long Dashes"),
+        BorderStyle::RoundDots => tr("Round Dots"),
         BorderStyle::Artistic(Brush::Chalk) => tr("Chalk"),
         BorderStyle::Artistic(Brush::ThickBrush) => tr("Thick Brush"),
         BorderStyle::Artistic(Brush::ChiselPen) => tr("Chisel Pen"),
