@@ -341,7 +341,7 @@ Os objetos ou ficam soltos na página, onde você os arrasta e o texto corre em 
 [<img src="clips/pt-BR/writer/shape.webp" width="640" alt="Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo." />](clips/pt-BR/writer/shape.mp4)  
 *Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo.*
 
-Clique duas vezes numa forma para digitar texto nela. Os seus pontos podem ser editados com *Tornar editável*, e várias formas combinadas com *Unir*, *Interseção*, *Subtrair* e *Excluir*. A aba *Estilo* define o preenchimento (cor, degradê ou imagem), o traço, com as linhas artísticas do Pages, a sombra, o reflexo e a opacidade.
+Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda, ou escolha *Tornar editável*, para editar os pontos: arraste um ponto para movê-lo, clique duas vezes nele para trocar entre canto e curva, e arraste o ponto pequeno do meio de uma linha para adicionar outro. O menu de contexto de um ponto divide, junta e fecha o caminho. Várias formas podem ser combinadas com *Unir*, *Interseção*, *Subtrair* e *Excluir*. A aba *Estilo* define o preenchimento (cor, degradê ou imagem), o traço, com as linhas artísticas do Pages, a sombra, o reflexo e a opacidade.
 
 ### Imagens
 

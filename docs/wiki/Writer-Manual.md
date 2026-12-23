@@ -341,7 +341,7 @@ Objects either float on the page, where you drag them and the text wraps around 
 [<img src="clips/en/writer/shape.webp" width="640" alt="A star from the library, dragged into the text, which wraps around it, and given another style." />](clips/en/writer/shape.mp4)  
 *A star from the library, dragged into the text, which wraps around it, and given another style.*
 
-Double-click a shape to type text in it. Its points can be edited with *Make Editable*, and several shapes combined with *Unite*, *Intersect*, *Subtract* and *Exclude*. The *Style* tab sets the fill (colour, gradient or picture), the stroke, including the artistic lines of Pages, the shadow, the reflection and the opacity.
+Double-click a shape to type text in it. Double-click its border, or choose *Make Editable*, to edit its points: drag a point to move it, double-click it to change between a corner and a curve, and drag the small point in the middle of a line to add one. The context menu of a point splits, joins and closes the path. Several shapes can be combined with *Unite*, *Intersect*, *Subtract* and *Exclude*. The *Style* tab sets the fill (colour, gradient or picture), the stroke, including the artistic lines of Pages, the shadow, the reflection and the opacity.
 
 ### Pictures
 

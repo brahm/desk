@@ -876,14 +876,16 @@ pub(crate) fn path_shape(path: &str, view_box: Option<(f64, f64, f64, f64)>) -> 
         }
     }
     parts.retain(|(points, _)| points.len() >= 2);
-    // Several closed parts are a shape of several parts; otherwise the
-    // first part is a shape drawn with the pen.
-    if parts.len() > 1 && parts.iter().all(|(p, closed)| *closed && p.len() >= 3) {
+    // One part is a shape drawn with the pen.
+    if parts.len() > 1 {
         return Some(Shape::Compound(
             parts
                 .into_iter()
                 .take(desk_model::MAX_SHAPE_PARTS)
-                .map(|(p, _)| Arc::from(p))
+                .map(|(points, closed)| desk_model::PathPart {
+                    points: points.into(),
+                    closed,
+                })
                 .collect(),
         ));
     }
@@ -4320,8 +4322,19 @@ mod tests {
         ) else {
             panic!("two parts");
         };
-        assert_eq!(parts[1][0].at, (0, 0));
-        assert_eq!(parts[1].len(), 3);
+        assert_eq!(parts[1].points[0].at, (0, 0));
+        assert_eq!(parts[1].points.len(), 3);
+        // A part may be open, as a path that was split has them.
+        let Some(Shape::Compound(parts)) = path_shape(
+            "M 0 0 L 100 0 M 0 100 L 100 100 L 50 50 Z",
+            Some((0.0, 0.0, 100.0, 100.0)),
+        ) else {
+            panic!("an open part and a closed one");
+        };
+        assert_eq!(
+            parts.iter().map(|p| p.closed).collect::<Vec<_>>(),
+            [false, true]
+        );
     }
 
     #[test]

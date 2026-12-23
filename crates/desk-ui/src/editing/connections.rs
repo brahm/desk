@@ -12,7 +12,7 @@ use desk_model::{Connection, ConnectionKind, Length, NodeId, Object, ObjectKind,
 
 use super::TextEditor;
 use super::objects::{Handle, default_style, find, hit};
-use crate::view::PathMark;
+use crate::view::{PathMark, PointMark};
 
 /// A drag of an end or of the middle of a connection line.
 #[derive(Clone, Debug)]
@@ -249,13 +249,14 @@ impl TextEditor {
             dragged(drag, None)
         };
         if let Some((a, b, line)) = shown {
-            self.view.set_path_mark(Some(PathMark {
+            self.view.set_path_marks(vec![PathMark {
                 page,
                 outline: line.route(a, b),
-                points: vec![(a, false), (b, false)],
+                points: [a, b].map(PointMark::corner).into(),
                 handles: Vec::new(),
+                middles: Vec::new(),
                 ink: None,
-            }));
+            }]);
         }
         true
     }
@@ -266,7 +267,7 @@ impl TextEditor {
         let Some(drag) = self.state.borrow_mut().connection_drag.take() else {
             return;
         };
-        self.view.set_path_mark(None);
+        self.view.set_path_marks(Vec::new());
         let Some((x, y)) = drag.at else {
             return;
         };

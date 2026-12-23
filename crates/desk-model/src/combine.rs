@@ -13,8 +13,9 @@ use i_overlay::core::overlay_rule::OverlayRule;
 use i_overlay::float::single::SingleFloatOverlay;
 
 use crate::{
-    Anchor, Edit, Frame, Length, ModelError, NodeId, Object, ObjectKind, POLYGON_SCALE, PathPoint,
-    PathSegment, Shape,
+    Anchor, Edit, Frame, Length, ModelError, NodeId, Object, ObjectKind, POLYGON_SCALE, PathPart,
+    PathPoint, PathSegment, Shape,
+    shape_path::{drawn_box, path_outline},
 };
 
 /// How shapes are combined.
@@ -40,21 +41,59 @@ const CURVE_STEPS: usize = 16;
 /// Closed outlines, each a list of points.
 type Contours = Vec<Vec<[f64; 2]>>;
 
-/// The outline of a shape as closed lists of points on the page, as it is
-/// placed, flipped and rotated.
-fn page_contours(object: &Object, shape: &Shape) -> Contours {
+/// Where a point of the frame of an object is on the page, turned and
+/// flipped as the object is.
+fn place_of(object: &Object) -> impl Fn((f64, f64)) -> [f64; 2] {
     let frame = object.frame;
-    let (x, y) = (frame.x.to_pt(), frame.y.to_pt());
     let (w, h) = (frame.width.to_pt(), frame.height.to_pt());
-    let (cx, cy) = (x + w / 2.0, y + h / 2.0);
+    let (cx, cy) = (frame.x.to_pt() + w / 2.0, frame.y.to_pt() + h / 2.0);
     let angle = -f64::from(object.rotation) / 100.0 * std::f64::consts::PI / 180.0;
     let (sin, cos) = angle.sin_cos();
     let sx = if object.flip_horizontal { -1.0 } else { 1.0 };
     let sy = if object.flip_vertical { -1.0 } else { 1.0 };
-    let place = |(px, py): (f64, f64)| {
-        let (dx, dy) = ((x + px - cx) * sx, (y + py - cy) * sy);
+    move |(px, py)| {
+        let (dx, dy) = ((px - w / 2.0) * sx, (py - h / 2.0) * sy);
         [cx + cos * dx - sin * dy, cy + sin * dx + cos * dy]
+    }
+}
+
+/// A part of a shape of several as a shape of its own, where it is on the
+/// page, with its points and curves.
+fn part_alone(object: &Object, part: &PathPart) -> (Frame, Shape) {
+    let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+    let place = place_of(object);
+    let scale = f64::from(POLYGON_SCALE);
+    let on_page = |(x, y): (i32, i32)| place((f64::from(x) / scale * w, f64::from(y) / scale * h));
+    let turned = |x: f64, y: f64| place((x, y)).into();
+    let outline = path_outline(&part.points, part.closed, w, h);
+    let outline: Vec<_> = outline.iter().map(|s| s.moved(turned)).collect();
+    let (x0, y0, x1, y1) = drawn_box(&outline).unwrap_or_default();
+    // A straight line along an edge still has a frame to scale in.
+    let (w, h) = ((x1 - x0).max(1.0), (y1 - y0).max(1.0));
+    let within = |at: (i32, i32)| {
+        let [x, y] = on_page(at);
+        (
+            ((x - x0) / w * scale).round() as i32,
+            ((y - y0) / h * scale).round() as i32,
+        )
     };
+    let points = part.points.iter().map(|p| PathPoint {
+        at: within(p.at),
+        before: p.before.map(within),
+        after: p.after.map(within),
+    });
+    let shape = Shape::Path {
+        points: points.collect(),
+        closed: part.closed,
+    };
+    (Frame::from_pt(x0, y0, w, h), shape)
+}
+
+/// The outline of a shape as closed lists of points on the page, as it is
+/// placed, flipped and rotated.
+fn page_contours(object: &Object, shape: &Shape) -> Contours {
+    let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+    let place = place_of(object);
     let mut contours: Contours = Vec::new();
     let mut current: Vec<[f64; 2]> = Vec::new();
     let mut at = (0.0, 0.0);
@@ -143,7 +182,7 @@ fn shape_of(contours: &[Vec<[f64; 2]>]) -> Option<(Frame, Shape)> {
             points: one.clone(),
             closed: true,
         },
-        _ => Shape::Compound(parts.into()),
+        _ => Shape::Compound(parts.into_iter().map(PathPart::closed).collect()),
     };
     Some((frame, shape))
 }
@@ -151,8 +190,10 @@ fn shape_of(contours: &[Vec<[f64; 2]>]) -> Option<(Frame, Shape)> {
 /// Whether an object is a shape that combines: one with an inside.
 fn combinable(object: &Object) -> Option<&Shape> {
     match &object.kind {
-        // An open path has no inside either.
+        // An open path has no inside either, and a shape with one among
+        // its parts would lose it.
         ObjectKind::Shape(Shape::Path { closed: false, .. }) => None,
+        ObjectKind::Shape(Shape::Compound(parts)) if parts.iter().any(|p| !p.closed) => None,
         ObjectKind::Shape(shape) if !shape.is_line() => Some(shape),
         _ => None,
     }
@@ -262,21 +303,7 @@ impl Edit {
             if object.locked || object.anchor == Anchor::InText || parts.len() < 2 {
                 continue;
             }
-            let mut pieces = Vec::new();
-            for part in parts.iter() {
-                let single = Shape::Path {
-                    points: part.clone(),
-                    closed: true,
-                };
-                let contours = page_contours(&object, &single);
-                if let Some((frame, piece)) = shape_of(&contours) {
-                    pieces.push((frame, piece));
-                }
-            }
-            // A shape none of whose parts makes one stays as it is.
-            if pieces.is_empty() {
-                continue;
-            }
+            let pieces: Vec<_> = parts.iter().map(|part| part_alone(&object, part)).collect();
             self.remove_object(id)?;
             for (i, (frame, piece)) in pieces.into_iter().enumerate() {
                 let new = self.new_id();
@@ -428,6 +455,59 @@ mod tests {
         assert!(editor.document().objects().get(id).is_some());
         editor.undo().unwrap();
         assert_eq!(editor.document().objects().len(), 2);
+    }
+
+    #[test]
+    fn w114_parts_that_break_apart_keep_their_points_and_stay_open() {
+        let curve = PathPart {
+            points: [
+                PathPoint::corner(0, 0),
+                PathPoint {
+                    at: (5_000, 5_000),
+                    before: Some((4_000, 5_000)),
+                    after: Some((6_000, 5_000)),
+                },
+                PathPoint::corner(10_000, 0),
+            ]
+            .as_slice()
+            .into(),
+            closed: false,
+        };
+        let line = PathPart {
+            points: [(0, 10_000), (10_000, 10_000)]
+                .map(|(x, y)| PathPoint::corner(x, y))
+                .as_slice()
+                .into(),
+            closed: false,
+        };
+        let mut editor = Editor::new(Document::new_word_processing());
+        let (id, other) = editor
+            .edit("Draw", |edit| {
+                let id = square(edit, 0.0, 0.0, 100.0)?;
+                let mut open = edit.document().objects().get(id).cloned().unwrap();
+                open.kind = Shape::Compound([curve, line].into()).into();
+                edit.replace_object(open)?;
+                Ok((id, square(edit, 50.0, 50.0, 100.0)?))
+            })
+            .unwrap();
+        // It would lose its open parts, so it does not combine.
+        let united = editor.edit("Unite", |edit| {
+            edit.combine_shapes(&[id, other], Combine::Unite)
+        });
+        assert_eq!(united.unwrap(), None);
+        let parts = editor
+            .edit("Break Apart", |edit| edit.break_apart_shapes(&[id]))
+            .unwrap();
+        let part = |i: usize| editor.document().objects().get(parts[i]).unwrap();
+        assert_eq!(part(0).frame, Frame::from_pt(0.0, 0.0, 100.0, 50.0));
+        let ObjectKind::Shape(Shape::Path { points, closed }) = &part(0).kind else {
+            panic!("a path");
+        };
+        assert!(!closed);
+        assert_eq!(points[1].before, Some((4_000, 10_000)));
+        assert_eq!(points[1].after, Some((6_000, 10_000)));
+        // A straight line has a frame of a point at least.
+        assert_eq!(part(1).frame, Frame::from_pt(0.0, 100.0, 100.0, 1.0));
     }
 
     #[test]

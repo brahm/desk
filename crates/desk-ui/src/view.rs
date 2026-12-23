@@ -80,7 +80,7 @@ struct State {
     guide_color: desk_model::Rgba,
     /// What a drag of objects tells next to the pointer (OBJ-23).
     drag_label: Option<DragLabel>,
-    path: Option<PathMark>,
+    paths: Vec<PathMark>,
     /// The rectangle a drag draws to select the objects it touches
     /// (OBJ-21).
     marquee: Option<Marquee>,
@@ -185,6 +185,8 @@ pub struct ObjectMark {
     /// Whether it is the group that the selected objects are inside of,
     /// which has a thin gray outline alone (B-124 AC-18).
     pub holder: bool,
+    /// Whether its points show, and not its frame (W114).
+    pub points: bool,
     /// Whether it is an object of a master, whose handles are blue
     /// (EST-21).
     pub master: bool,
@@ -205,14 +207,37 @@ pub struct PathMark {
     pub page: usize,
     /// The outline, in points on the page.
     pub outline: Vec<desk_model::PathSegment>,
-    /// Where its points are, and whether each is selected.
-    pub points: Vec<((f64, f64), bool)>,
+    /// Its points.
+    pub points: Vec<PointMark>,
     /// The handles of its curves, from their point.
     pub handles: Vec<((f64, f64), (f64, f64))>,
+    /// The middles of its lines, which a drag makes into points.
+    pub middles: Vec<(f64, f64)>,
     /// The colour and the width, in points, of a line being drawn in a
     /// drawing, which shows as it will be (W117); none for the thin blue
     /// line of a shape.
     pub ink: Option<(desk_model::Rgba, f64)>,
+}
+
+/// A point of a shape over the page.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PointMark {
+    /// Where it is, in points on the page.
+    pub at: (f64, f64),
+    pub selected: bool,
+    /// Whether it is on a curve and not a corner.
+    pub curve: bool,
+}
+
+impl PointMark {
+    /// A corner that is not selected.
+    pub fn corner(at: (f64, f64)) -> Self {
+        Self {
+            at,
+            selected: false,
+            curve: false,
+        }
+    }
 }
 
 /// How far the stroke at the end of the line of a size goes to each side,
@@ -305,7 +330,7 @@ impl DocumentView {
             guides: Vec::new(),
             guide_color: crate::preferences::GUIDE_COLOR,
             drag_label: None,
-            path: None,
+            paths: Vec::new(),
             marquee: None,
             list_drop: None,
             threads: Vec::new(),
@@ -648,12 +673,12 @@ impl DocumentView {
         Some((page, px, py, inside))
     }
 
-    /// Shows a shape being drawn with the pen or edited, or none.
-    pub fn set_path_mark(&self, mark: Option<PathMark>) {
-        if self.state.borrow().path == mark {
+    /// Shows the shapes being drawn with the pen or edited.
+    pub fn set_path_marks(&self, marks: Vec<PathMark>) {
+        if self.state.borrow().paths == marks {
             return;
         }
-        self.state.borrow_mut().path = mark;
+        self.state.borrow_mut().paths = marks;
         self.area.queue_draw();
     }
 
@@ -1702,7 +1727,7 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         cr.set_source_rgb(0.21, 0.52, 0.89);
         cr.stroke().ok();
     }
-    for mark in state.objects.iter().filter(|m| m.page == page) {
+    for mark in state.objects.iter().filter(|m| m.page == page && !m.points) {
         if mark.holder {
             cr.set_source_rgb(0.6, 0.6, 0.62);
         } else {
@@ -1815,9 +1840,10 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
             cr.stroke().ok();
         }
     }
-    if let Some(mark) = state.path.as_ref().filter(|m| m.page == page) {
+    for mark in state.paths.iter().filter(|m| m.page == page) {
         use desk_model::PathSegment;
         cr.set_source_rgb(0.21, 0.52, 0.89);
+        cr.set_line_width(1.4);
         if let Some((color, width)) = mark.ink {
             cr.set_source_rgba(
                 f64::from(color.r) / 255.0,
@@ -1852,31 +1878,44 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         cr.set_line_width(1.0);
         cr.set_line_cap(gtk::cairo::LineCap::Butt);
         cr.set_line_join(gtk::cairo::LineJoin::Miter);
-        // The handles, in gray, with a dot at their end.
-        cr.set_source_rgb(0.45, 0.45, 0.45);
+        cr.set_source_rgb(0.21, 0.52, 0.89);
+        const TAU: f64 = std::f64::consts::TAU;
+        const BLUE: (f64, f64, f64) = (0.21, 0.52, 0.89);
+        let filled = |fill: (f64, f64, f64), border: (f64, f64, f64)| {
+            cr.set_source_rgb(fill.0, fill.1, fill.2);
+            cr.fill_preserve().ok();
+            cr.set_source_rgb(border.0, border.1, border.2);
+            cr.stroke().ok();
+        };
         for &(from, to) in &mark.handles {
             let (x0, y0) = at(from);
             let (x1, y1) = at(to);
             cr.move_to(x0, y0);
             cr.line_to(x1, y1);
             cr.stroke().ok();
-            cr.arc(x1, y1, 2.5, 0.0, std::f64::consts::TAU);
+            cr.arc(x1, y1, 3.0, 0.0, TAU);
+            filled((1.0, 1.0, 1.0), BLUE);
+        }
+        // The small points in the middle of the lines.
+        for &middle in &mark.middles {
+            let (x, y) = at(middle);
+            cr.arc(x, y, 2.4, 0.0, TAU);
             cr.fill().ok();
         }
-        // The points, in red as Pages shows them, filled when selected.
-        const HALF: f64 = 3.0;
-        for &(point, selected) in &mark.points {
-            let (x, y) = at(point);
-            let (x, y) = (x.round() + 0.5, y.round() + 0.5);
-            cr.rectangle(x - HALF, y - HALF, 2.0 * HALF, 2.0 * HALF);
-            if selected {
-                cr.set_source_rgb(0.88, 0.11, 0.14);
+        // The points: squares, and circles on a curve; the selected ones
+        // in red.
+        for point in &mark.points {
+            let (x, y) = at(point.at);
+            if point.curve {
+                cr.arc(x, y, 4.5, 0.0, TAU);
             } else {
-                cr.set_source_rgb(1.0, 1.0, 1.0);
+                cr.rectangle(x - 4.0, y - 4.0, 8.0, 8.0);
             }
-            cr.fill_preserve().ok();
-            cr.set_source_rgb(0.88, 0.11, 0.14);
-            cr.stroke().ok();
+            if point.selected {
+                filled((0.88, 0.11, 0.14), (0.65, 0.05, 0.1));
+            } else {
+                filled((1.0, 1.0, 1.0), BLUE);
+            }
         }
     }
     cr.restore().ok();

@@ -131,9 +131,39 @@ The shapes of the library:
   search finds it by that name and by other words for it. In Esperanto and
   Occitan the names are in English (B-282).
 
+The points of a shape:
+
+- AC-30. Make Editable, or a double click on the border of a shape, shows
+  its points in place of its frame. It does so for all the shapes selected,
+  and for each part of a shape of several.
+- AC-31. A point is sharp, smooth or a Bézier point (D-128). A square is a
+  sharp one and a circle is on a curve, and the selected ones are red. A
+  Bézier point shows its handles while it is selected. The document keeps the
+  kind of each point.
+- AC-32. A drag of the small point in the middle of a line adds a smooth
+  point there. With Ctrl it adds a sharp one, and with Alt a Bézier one. A
+  drag of a line beside a curve bends it, and a line between two corners
+  does not bend.
+- AC-33. The context menu of a point has Make Sharp Point, Make Smooth
+  Point, Make Bézier Point, Delete, Join, Split Path and Close Path, each on
+  only when it applies. The first three are in the Arrange menu and in
+  Search Commands too.
+- AC-34. Split Path cuts the path at each selected point: a closed path
+  opens there, and an open one makes two parts of the same shape. Join puts
+  two ends together, with a line between them when they are apart. Close Path
+  joins the last point of a path with its first.
+- AC-35. A dark bar under the shape says what the mouse does and has Done.
+  It follows the shape and stays in sight. Done, Esc, Return and a click
+  away from the points end the editing.
+- AC-36. Tab goes from point to point and through the shapes. The arrow keys
+  move the selected points by one point, or by ten with Shift, and Delete
+  removes them. After Undo, no point is selected when the shape has others.
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the points of a path.
+- The rest of part 5 comes in the next pull requests: the pen and the
+  balloon.
+- What Pages does with a point where D-128 chose is read with B-283.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

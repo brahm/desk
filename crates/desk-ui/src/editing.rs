@@ -53,6 +53,7 @@ mod navigate;
 mod objects;
 mod outline;
 mod page_templates;
+pub(crate) mod paths;
 mod pen;
 mod pointers;
 mod points;
@@ -75,6 +76,7 @@ pub use navigate::Navigate;
 pub(crate) use objects::refresh_contour;
 pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo};
 pub use outline::OutlineRow;
+pub use points::PointChange;
 pub use sections::has_sections_clip;
 pub use tables::CellSelection;
 
@@ -3458,6 +3460,7 @@ impl TextEditor {
     }
 
     fn changed(&self) {
+        self.follow_points();
         let callbacks = self.state.borrow().on_change.clone();
         for callback in callbacks {
             callback();
@@ -3553,6 +3556,7 @@ impl TextEditor {
     }
 
     fn selection_changed(&self) {
+        self.follow_points();
         // An animation plays while its drawing alone is selected (W117).
         let playing = self.state.borrow().playing.as_ref().map(|p| p.id());
         if let Some(id) = playing
@@ -4682,7 +4686,7 @@ impl TextEditor {
             }
             // Esc takes the cursor from a header, footer or note back to
             // the body.
-            if this.drawing_key(key) || this.pen_key(key) || this.points_key(key) {
+            if this.drawing_key(key) || this.pen_key(key) || this.points_key(key, modifiers) {
                 return glib::Propagation::Stop;
             }
             if key == gdk::Key::Escape && this.instant_alpha_on() {
@@ -5182,6 +5186,9 @@ impl TextEditor {
     /// `follow_pointer`.
     fn pointer_at(&self, x: f64, y: f64, state: gdk::ModifierType) -> &'static str {
         let turning = state.contains(gdk::ModifierType::CONTROL_MASK);
+        if let Some(name) = self.points_pointer(x, y) {
+            return name;
+        }
         if let Some(name) = self.object_pointer(x, y, turning) {
             return name;
         }

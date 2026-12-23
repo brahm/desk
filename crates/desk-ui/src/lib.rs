@@ -75,6 +75,7 @@ mod media_pane;
 mod model_pane;
 mod nav_sidebar;
 mod notes_pane;
+mod object_bar;
 mod object_styles_pane;
 mod object_text_pane;
 mod objects_pane;
@@ -815,6 +816,7 @@ fn load_css() {
          .desk-shapes { background: none; }\n\
          .desk-shapes > row { padding: 0; background: none; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
+         .desk-object-bar { border-radius: 12px; padding: 6px 10px; }\n\
          .desk-template { padding: 9px; }\n\
          .desk-templates > flowboxchild { padding: 0; }\n\
          .desk-template-page { background-color: white; border-radius: 3px; \

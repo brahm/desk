@@ -13,12 +13,12 @@ use desk_model::{ConnectionKind, Distribution, Layer, ObjectAlignment, Placehold
 use gtk::{gio, glib};
 
 use super::DocumentWindow;
-use crate::editing::{NewShape, TextEditor};
+use crate::editing::{NewShape, PointChange, TextEditor};
 use crate::i18n::{tr, trc};
 use crate::shape_library;
 
 /// The actions of these menus, which need a document.
-pub(super) const OBJECT_ACTIONS: [&str; 54] = [
+pub(super) const OBJECT_ACTIONS: [&str; 62] = [
     "insert-equation",
     "insert-model",
     "reset-model-rotation",
@@ -52,6 +52,14 @@ pub(super) const OBJECT_ACTIONS: [&str; 54] = [
     "change-line-type",
     "draw-with-pen",
     "make-editable",
+    "make-sharp-point",
+    "make-smooth-point",
+    "make-bezier-point",
+    "delete-points",
+    "join-points",
+    "split-path",
+    "close-path",
+    "finish-points",
     "smooth-path",
     "sharpen-path",
     "insert-shape",
@@ -82,7 +90,7 @@ type ChoiceAction = fn(&TextEditor, &str);
 
 impl DocumentWindow {
     pub(super) fn add_object_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 39] = [
+        let simple: [(&str, EditorAction); 47] = [
             // Insert > Drawing of Pages 15.4, and Edit Drawing, Done and
             // Play of the Drawing tab (W117).
             ("insert-drawing", TextEditor::start_drawing),
@@ -129,6 +137,19 @@ impl DocumentWindow {
             ("make-editable", |e| {
                 e.make_editable();
             }),
+            // The menu of a point of a shape, and Done of its bar (W114).
+            ("make-sharp-point", |e| e.change_points(PointChange::Sharp)),
+            ("make-smooth-point", |e| {
+                e.change_points(PointChange::Smooth);
+            }),
+            ("make-bezier-point", |e| {
+                e.change_points(PointChange::Bezier);
+            }),
+            ("delete-points", |e| e.change_points(PointChange::Delete)),
+            ("join-points", |e| e.change_points(PointChange::Join)),
+            ("split-path", |e| e.change_points(PointChange::Split)),
+            ("close-path", |e| e.change_points(PointChange::Close)),
+            ("finish-points", TextEditor::finish_points),
             ("smooth-path", |e| e.reshape_path(false)),
             ("sharpen-path", |e| e.reshape_path(true)),
             ("add-linked-text-box", TextEditor::add_linked_text_box),
@@ -652,6 +673,10 @@ pub(crate) fn arrange_menu() -> gio::Menu {
     placing.append_item(&commands::item("win.flip-vertical"));
     let shape = gio::Menu::new();
     shape.append_item(&commands::item("win.make-editable"));
+    // Format > Shapes and Lines of Pages 16.0 (W114).
+    for kind in ["sharp", "smooth", "bezier"] {
+        shape.append_item(&commands::item(&format!("win.make-{kind}-point")));
+    }
     shape.append_item(&commands::item("win.smooth-path"));
     shape.append_item(&commands::item("win.sharpen-path"));
     shape.append_item(&commands::item("win.reset-text-handles"));

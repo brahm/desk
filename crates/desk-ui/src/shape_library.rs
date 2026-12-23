@@ -14,11 +14,12 @@
 
 use std::f64::consts::PI;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, LazyLock};
+use std::sync::LazyLock;
 
-use desk_model::{ConnectionKind, MAX_SHAPE_PARTS, POLYGON_SCALE, PathPoint, PathSegment, Shape};
+use desk_model::{ConnectionKind, MAX_SHAPE_PARTS, PathSegment, Shape};
 
 use crate::editing::NewShape;
+use crate::editing::paths::{parts_of_outline, shape_in};
 use crate::i18n::{n_, tr};
 use crate::line_store;
 
@@ -963,201 +964,56 @@ pub(crate) fn matches(text: &str, query: &str) -> bool {
 /// The most points of a path that the library reads.
 const MAX_POINTS: usize = 100_000;
 
-/// A point of a path while it is read.
-#[derive(Clone, Copy)]
-struct Point {
-    at: (f64, f64),
-    before: Option<(f64, f64)>,
-    after: Option<(f64, f64)>,
-}
-
-/// A part of a path while it is read.
-struct Part {
-    points: Vec<Point>,
-    closed: bool,
-}
-
-/// Reads the parts of a path, or none when it is not one the library
+/// Reads the outline of a path, or none when it is not one the library
 /// writes.
-fn parts_of_path(data: &str) -> Option<Vec<Part>> {
+fn outline_of_path(data: &str) -> Option<Vec<PathSegment>> {
     let mut tokens = data.split_ascii_whitespace();
-    let mut parts: Vec<Part> = Vec::new();
-    let mut count = 0usize;
-    let next = |tokens: &mut std::str::SplitAsciiWhitespace| -> Option<(f64, f64)> {
+    let mut outline = Vec::new();
+    let mut parts = 0;
+    let mut open = false;
+    while let Some(command) = tokens.next() {
         let mut value = || {
             let v: f64 = tokens.next()?.parse().ok()?;
             (v.is_finite() && v.abs() <= 1.0e6).then_some(v)
         };
-        Some((value()?, value()?))
-    };
-    while let Some(command) = tokens.next() {
-        match command {
-            "M" => {
-                if parts.len() >= MAX_SHAPE_PARTS {
-                    return None;
-                }
-                let at = next(&mut tokens)?;
-                parts.push(Part {
-                    points: vec![Point {
-                        at,
-                        before: None,
-                        after: None,
-                    }],
-                    closed: false,
-                });
+        let segment = match command {
+            "M" => PathSegment::Move(value()?, value()?),
+            // Nothing is drawn before a part starts or after it closes.
+            "L" if open => PathSegment::Line(value()?, value()?),
+            "C" if open => {
+                let (ax, ay, bx, by) = (value()?, value()?, value()?, value()?);
+                PathSegment::Curve(ax, ay, bx, by, value()?, value()?)
             }
-            "L" | "C" => {
-                let part = parts.last_mut().filter(|p| !p.closed)?;
-                let point = if command == "L" {
-                    Point {
-                        at: next(&mut tokens)?,
-                        before: None,
-                        after: None,
-                    }
-                } else {
-                    let a = next(&mut tokens)?;
-                    let b = next(&mut tokens)?;
-                    let at = next(&mut tokens)?;
-                    if let Some(last) = part.points.last_mut() {
-                        last.after = Some(a);
-                    }
-                    Point {
-                        at,
-                        before: Some(b),
-                        after: None,
-                    }
-                };
-                part.points.push(point);
-            }
-            "Z" => {
-                let part = parts.last_mut().filter(|p| !p.closed)?;
-                part.closed = true;
-                // A part that comes back to its start ends on its first
-                // point.
-                let n = part.points.len();
-                let (first, last) = (part.points[0].at, part.points[n - 1].at);
-                if n > 1 && (first.0 - last.0).hypot(first.1 - last.1) < 1e-6 {
-                    let last = part.points.pop()?;
-                    part.points[0].before = last.before;
-                }
-            }
+            "Z" if open => PathSegment::Close,
             _ => return None,
-        }
-        count += 1;
-        if count > MAX_POINTS {
+        };
+        parts += usize::from(command == "M");
+        open = command != "Z";
+        outline.push(segment);
+        if parts > MAX_SHAPE_PARTS || outline.len() > MAX_POINTS {
             return None;
         }
     }
-    (!parts.is_empty()).then_some(parts)
-}
-
-/// Where a cubic Bézier curve turns back along an axis, from its ends
-/// and control points along it: the values of `t` between 0 and 1 where
-/// its derivative is nothing.
-fn turns(p0: f64, p1: f64, p2: f64, p3: f64) -> Vec<f64> {
-    let a = -p0 + 3.0 * p1 - 3.0 * p2 + p3;
-    let b = 2.0 * (p0 - 2.0 * p1 + p2);
-    let c = p1 - p0;
-    let roots = if a.abs() < 1e-12 {
-        if b.abs() < 1e-12 {
-            Vec::new()
-        } else {
-            vec![-c / b]
-        }
-    } else {
-        let d = b * b - 4.0 * a * c;
-        if d < 0.0 {
-            Vec::new()
-        } else {
-            let d = d.sqrt();
-            vec![(-b + d) / (2.0 * a), (-b - d) / (2.0 * a)]
-        }
-    };
-    roots.into_iter().filter(|t| *t > 0.0 && *t < 1.0).collect()
-}
-
-/// The point of a cubic Bézier curve at `t`.
-fn bezier(p0: f64, p1: f64, p2: f64, p3: f64, t: f64) -> f64 {
-    let u = 1.0 - t;
-    u * u * u * p0 + 3.0 * u * u * t * p1 + 3.0 * u * t * t * p2 + t * t * t * p3
-}
-
-/// The box of what the parts draw, as left, top, right and bottom: their
-/// points and the furthest their curves go, not their handles, which may
-/// reach beyond.
-fn drawn_box(parts: &[Part]) -> (f64, f64, f64, f64) {
-    let (mut x0, mut y0, mut x1, mut y1) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
-    let mut take = |(x, y): (f64, f64)| {
-        (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x), y1.max(y));
-    };
-    for part in parts {
-        let n = part.points.len();
-        let pairs = (0..n.saturating_sub(1)).map(|i| (i, i + 1));
-        let back = (part.closed && n > 1).then_some((n - 1, 0));
-        for point in &part.points {
-            take(point.at);
-        }
-        for (i, j) in pairs.chain(back) {
-            let (from, to) = (part.points[i], part.points[j]);
-            if from.after.is_none() && to.before.is_none() {
-                continue;
-            }
-            let a = from.after.unwrap_or(from.at);
-            let b = to.before.unwrap_or(to.at);
-            let xs = (from.at.0, a.0, b.0, to.at.0);
-            let ys = (from.at.1, a.1, b.1, to.at.1);
-            for t in turns(xs.0, xs.1, xs.2, xs.3)
-                .into_iter()
-                .chain(turns(ys.0, ys.1, ys.2, ys.3))
-            {
-                take((
-                    bezier(xs.0, xs.1, xs.2, xs.3, t),
-                    bezier(ys.0, ys.1, ys.2, ys.3, t),
-                ));
-            }
-        }
-    }
-    (x0, y0, x1, y1)
+    Some(outline)
 }
 
 /// The shape that a path draws, as a pen shape of one part or a shape of
 /// several parts, with the size of the box of what it draws in the units
 /// of the path.
 pub(crate) fn shape_of_path(data: &str) -> Option<(Shape, (f64, f64))> {
-    let parts = parts_of_path(data)?;
-    if parts.iter().any(|p| p.points.len() < 2) {
-        return None;
-    }
-    let (x0, y0, x1, y1) = drawn_box(&parts);
+    let outline = outline_of_path(data)?;
+    let (x0, y0, x1, y1) = desk_model::drawn_box(&outline)?;
     let (w, h) = (x1 - x0, y1 - y0);
     if w < 1e-3 || h < 1e-3 {
         return None;
     }
-    let scale = f64::from(POLYGON_SCALE);
-    let place = |(x, y): (f64, f64)| {
-        (
-            ((x - x0) / w * scale).round() as i32,
-            ((y - y0) / h * scale).round() as i32,
-        )
-    };
-    let points = |part: &Part| -> Arc<[PathPoint]> {
-        part.points
-            .iter()
-            .map(|p| PathPoint {
-                at: place(p.at),
-                before: p.before.map(place),
-                after: p.after.map(place),
-            })
-            .collect()
-    };
-    let shape = match &parts[..] {
-        [part] => Shape::Path {
-            points: points(part),
-            closed: part.closed,
-        },
-        _ if parts.iter().all(|p| p.closed) => Shape::Compound(parts.iter().map(points).collect()),
-        _ => return None,
-    };
+    let parts = parts_of_outline(&outline);
+    let starts = |s: &&PathSegment| matches!(s, PathSegment::Move(..));
+    // A part of one point draws nothing, and the box counts it.
+    if parts.len() != outline.iter().filter(starts).count() {
+        return None;
+    }
+    let shape = shape_in(&parts, (x0, y0, w, h));
     Some((shape, (w, h)))
 }
 
@@ -1431,13 +1287,15 @@ pub(crate) fn delete_saved(file: &Path, id: u64) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use desk_model::{POLYGON_SCALE, PathPoint};
+    use std::sync::Arc;
 
     /// How many times the parts of a shape go around a point of its frame,
     /// through their corners and ends of curves.
     fn winding(shape: &Shape, (x, y): (i32, i32)) -> i32 {
         let parts: Vec<Arc<[PathPoint]>> = match shape {
             Shape::Path { points, .. } => vec![points.clone()],
-            Shape::Compound(parts) => parts.to_vec(),
+            Shape::Compound(parts) => parts.iter().map(|p| p.points.clone()).collect(),
             _ => panic!("{shape:?}"),
         };
         let mut winding = 0;
@@ -1639,8 +1497,16 @@ mod tests {
         assert!(shape_of_path("M 0 0 L 1e9 10 L 0 10 Z").is_none());
         // A line of no height makes no shape.
         assert!(shape_of_path("M 0 0 L 10 0").is_none());
-        // Parts of a shape of several are closed.
-        assert!(shape_of_path("M 0 0 L 10 0 L 10 10 Z M 20 0 L 30 10").is_none());
+        // A part of one point draws nothing.
+        assert!(shape_of_path("M 0 0 M 10 10").is_none());
+        assert!(shape_of_path("M 0 0 L 10 10 M 20 20").is_none());
+        // The parts of a shape of several may be open, as Split Path
+        // leaves them (W114).
+        let (shape, _) = shape_of_path("M 0 0 L 10 0 L 10 10 Z M 20 0 L 30 10").unwrap();
+        let Shape::Compound(parts) = &shape else {
+            panic!("a shape of two parts");
+        };
+        assert_eq!([parts[0].closed, parts[1].closed], [true, false]);
         // Nothing is drawn on from a closed part.
         assert!(shape_of_path("M 0 0 L 10 0 L 10 10 Z L 5 5").is_none());
         let many = "M 0 0 L 1 0 L 1 1 Z ".repeat(MAX_SHAPE_PARTS + 1);
