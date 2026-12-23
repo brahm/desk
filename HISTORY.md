@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Edit the points of several shapes and parts (#549)
 * Fill the sixteen categories of the shape library (#548)
 * Show the shapes in one list with a title for each category (#547)
 * Show the styles of an object six a page (#546)
