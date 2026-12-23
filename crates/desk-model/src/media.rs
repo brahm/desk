@@ -145,6 +145,8 @@ pub struct Media {
     /// the Description of the Movie tab of Pages 15.4 (W118); none when
     /// it has none.
     pub description: Option<Arc<str>>,
+    /// The name of its file, as that of a [`Picture`].
+    pub name: Option<Arc<str>>,
 }
 
 impl Media {
@@ -164,12 +166,13 @@ impl Media {
             repeat: Repeat::None,
             volume: 100,
             description: None,
+            name: None,
         })
     }
 
     /// The movie or sound of another file, as an optimized one, that
     /// plays as this one does: the same start, stop, poster frame, repeat,
-    /// volume and description (W119). None when Desk does not know the
+    /// volume, description and name (W119). None when Desk does not know the
     /// format of the file.
     pub fn with_data(&self, data: impl Into<Arc<[u8]>>) -> Option<Self> {
         let other = Self::from_bytes(data)?;

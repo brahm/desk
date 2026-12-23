@@ -1781,6 +1781,7 @@ impl<'a> Converter<'a> {
                     description: Some(drawing.description.trim())
                         .filter(|d| !d.is_empty())
                         .map(str::to_owned),
+                    file_name: None,
                 })
             }
             w::DrawingContent::Shape(shape) => {

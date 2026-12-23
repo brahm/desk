@@ -1767,7 +1767,9 @@ pub fn reduced_picture(
     if png.len() >= picture.data().len() {
         return None;
     }
-    desk_model::Picture::from_png(png)
+    let mut reduced = desk_model::Picture::from_png(png)?;
+    reduced.name = picture.name.clone();
+    Some(reduced)
 }
 
 /// The largest side of a PDF drawn as pixels, in pixels.

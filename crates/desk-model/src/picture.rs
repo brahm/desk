@@ -69,6 +69,11 @@ pub struct Picture {
     format: PictureFormat,
     width: u32,
     height: u32,
+    /// The name of the file it came from, which the File row of the
+    /// Inspector shows; none for one that came from no file, or whose
+    /// document does not say. Two pictures that differ only in it are the
+    /// same.
+    pub name: Option<Arc<str>>,
 }
 
 impl Picture {
@@ -92,6 +97,7 @@ impl Picture {
             format: PictureFormat::Png,
             width,
             height,
+            name: None,
         })
     }
 
@@ -133,6 +139,7 @@ impl Picture {
                     format: PictureFormat::Jpeg,
                     width,
                     height,
+                    name: None,
                 });
             }
             if marker == 0xDA || length < 2 {
@@ -157,6 +164,7 @@ impl Picture {
             format: PictureFormat::Pdf,
             width: side(width),
             height: side(height),
+            name: None,
         })
     }
 
@@ -174,6 +182,7 @@ impl Picture {
             format: PictureFormat::Svg,
             width: side(width),
             height: side(height),
+            name: None,
         })
     }
 
@@ -190,6 +199,7 @@ impl Picture {
             format: PictureFormat::Heic,
             width,
             height,
+            name: None,
         })
     }
 
@@ -238,6 +248,15 @@ impl Picture {
     pub fn same_data(&self, other: &Self) -> bool {
         Arc::ptr_eq(&self.png, &other.png)
     }
+}
+
+/// The name of a file as a document keeps it: one line with no folder, as
+/// long as a file system takes. None when nothing is left.
+pub fn file_name(name: &str) -> Option<Arc<str>> {
+    let name = name.rsplit('/').next().unwrap_or_default();
+    let name: String = name.chars().filter(|c| !c.is_control()).take(255).collect();
+    let name = name.trim();
+    (!name.is_empty()).then(|| Arc::from(name))
 }
 
 /// Whether bytes look like an SVG file: an XML document, after a byte
@@ -315,11 +334,12 @@ impl std::fmt::Debug for Picture {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "Picture({:?} {}x{}, {} bytes)",
+            "Picture({:?} {}x{}, {} bytes, {:?})",
             self.format,
             self.width,
             self.height,
-            self.png.len()
+            self.png.len(),
+            self.name
         )
     }
 }
@@ -355,6 +375,18 @@ mod tests {
         bytes.extend_from_slice(&height.to_be_bytes());
         bytes.extend_from_slice(&[8, 6, 0, 0, 0]);
         bytes
+    }
+
+    #[test]
+    fn b124_images_ac21_the_name_of_a_file_is_one_line_with_no_folder() {
+        let name = |s: &str| file_name(s).map(|n| n.to_string());
+        assert_eq!(
+            name("praia do sul.jpg").as_deref(),
+            Some("praia do sul.jpg")
+        );
+        assert_eq!(name("../a/b\n\u{1b}.png").as_deref(), Some("b.png"));
+        assert_eq!(name(&"é".repeat(400)).map(|n| n.chars().count()), Some(255));
+        assert_eq!((name(" "), name("folder/")), (None, None));
     }
 
     #[test]

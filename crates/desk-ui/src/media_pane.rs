@@ -19,6 +19,7 @@ use std::sync::Arc;
 use crate::editing::ObjectInfo;
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
+use crate::replace_file;
 use crate::trim_bar::{Mark, Times, TrimBar};
 
 /// The longest a movie is taken to last when its length is not known, in
@@ -28,6 +29,8 @@ const LONGEST: f64 = 24.0 * 3600.0;
 /// The Media group of the Inspector.
 pub struct MediaGroup {
     group: compact::Group,
+    /// The name of the file, and Replace.
+    file: compact::ActionRow,
     trim: Rc<TrimBar>,
     start: compact::SpinRow,
     stop: compact::SpinRow,
@@ -114,10 +117,8 @@ impl MediaGroup {
             .title(tr("Movie and Sound"))
             .header_suffix(&play)
             .build();
-        group.add(&crate::replace_file::compact_row(
-            editor.clone(),
-            crate::replace_file::Replaced::Media,
-        ));
+        let file = replace_file::compact_row(editor.clone(), replace_file::Replaced::Media);
+        group.add(&file);
         let trim = TrimBar::new();
         group.add_widget(trim.widget());
         let poster_picture = gtk::Picture::builder()
@@ -163,6 +164,7 @@ impl MediaGroup {
         group.add(&optimize);
         let this = Rc::new(Self {
             group,
+            file,
             trim,
             start,
             stop,
@@ -337,6 +339,9 @@ impl MediaGroup {
         self.group
             .set_sensitive(info.count == 1 && !info.object.locked);
         self.updating.set(true);
+        let extension = media.format().extension();
+        self.file
+            .set_subtitle(&replace_file::said(media.name.as_deref(), extension));
         let length = media.duration.map_or(LONGEST, |d| f64::from(d) / 1000.0);
         for row in [&self.start, &self.stop, &self.poster] {
             row.adjustment().set_upper(length);

@@ -520,7 +520,7 @@ PS-0491	Equation: pane	Selected equation: tabs Text and Arrange	-	In	PXV-22	Tabs
 PS-0492	Equation: pane	Arrange has only Object Placement and Text Wrap	-	In	PXV-22	Arrange tab as for a shape	differs	screen	B-124	Seen on screen (z5-eq-pane): the tab also offers rotation, flip, link and placeholder
 PS-0493	Image: tabs	Tabs Style, Image, Arrange	-	In	INT-13	Tabs Style, Image, Arrange	same	test	-	Read on the Mac on 16 December
 PS-0494	Image > Style	Image Styles, Border, Shadow, Reflection, Opacity, Title and Caption	-	In	OBJ-35 OBJ-36 OBJ-37 OBJ-38 OBJ-39 PXV-24	Object Styles (Plain, Thin Border, Shadow, Reflection, Photo, Gallery), Fill, Stroke, Shadow, Reflection, Opacity, Title, Caption	same	test	-	Read on the Mac on 16 December: each part has its own row
-PS-0495	Image > Image	File name and Replace	-	In	OBJ-02	File > Replace…	differs	screen	B-124	Desk does not show the name of the file
+PS-0495	Image > Image	File name and Replace	-	In	OBJ-02	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 PS-0496	Image > Image	Edit Mask	-	In	OBJ-04	Mask switch; Arrange > Mask with Shape	same	test	-	Read on the Mac on 16 December; the bar of the mask has its own row
 PS-0497	Image > Image	Instant Alpha	-	In	OBJ-06	Image tab > Instant Alpha; Restore Colors	same	test	-	-
 PS-0498	Image > Image	Remove Background	-	In	OBJ-06	Instant Alpha	same	test	-	D-003: the Remove Background of Pages uses machine learning; Instant Alpha holds
@@ -948,8 +948,8 @@ PS-0919	Keys: Objects	Show the mask controls	double click the masked image	In	OB
 PS-0920	Keys: Objects	Open the context menu	Ctrl-click	In	INT-21	right click, Menu key or Shift+F10	same	test	-	-
 PS-0921	Keys: Objects	Leave the text and select the object	Cmd-Return	In	OBJ-12	Ctrl+Return, or Esc	same	test	-	B-124 AC-14
 PS-0922	Keys: Objects	Choose an object to insert	Shift-Cmd-V	In	OBJ-02	Ctrl+Alt+P	same	test	-	GNOME key (D-022)
-PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Arrange tab > Placeholder	differs	code	B-124	No key; the command is a menu of the Arrange tab
-PS-0924	Keys: Objects	Define the image or the movie as a media placeholder	Ctrl-Option-Cmd-I	In	OBJ-03	Arrange tab > Placeholder > Media	differs	code	B-124	No key
+PS-0923	Keys: Objects	Define the text as a placeholder	Ctrl-Option-Cmd-T	In	INT-04	Ctrl+Shift+Alt+T, for a text box or the text of a shape	differs	test	B-275	The key is there. A word of the body cannot be a placeholder (PS-0285)
+PS-0924	Keys: Objects	Define the image or the movie as a media placeholder	Ctrl-Option-Cmd-I	In	OBJ-03	Ctrl+Shift+Alt+I, as in the list of the keys	same	test	-	The key of the command, as NS-1566
 PS-0925	Keys: Editable shapes	Make the shape editable	double click the border of the shape	In	OBJ-10	double click the border of the shape	same	test	-	B-124-shapes-and-lines AC-30
 PS-0926	Keys: Editable shapes	Draw with the Pen	Option-Shift-Cmd-P	In	OBJ-09	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 PS-0927	Keys: Editable shapes	Move a point	drag the point	In	OBJ-10	drag the point	same	test	-	Read in the code (editing/points.rs)
@@ -1602,7 +1602,7 @@ PS-1573	Image > Style	Border: No Border, Line (line style, color, thickness) or 
 PS-1574	Image > Style	Shadow: No Shadow, Drop Shadow, Contact Shadow, Curved Shadow	-	In	OBJ-37	Shadow switch; Shadow Kind: Drop Shadow, Contact Shadow, Curved Shadow	same	code	-	Code (graphic_pane.rs)
 PS-1575	Image > Style	Reflection; Opacity, a slider and a field	-	In	OBJ-38 OBJ-39	Reflection, Reflection Opacity, Opacity	same	code	-	Code (graphic_pane.rs)
 PS-1576	Image > Style	Title, with its position (Top, Bottom), on with the box checked; Caption	-	In	PXV-24	Title, Title Position (Top, Bottom), Caption	same	code	-	Code (graphic_pane.rs)
-PS-1577	Image > Image	File Info: the name of the file and a folder button with Choose File	-	In	OBJ-02	File > Replace…	differs	screen	B-124	See the row of File name and Replace: the pane of Desk does not name the file
+PS-1577	Image > Image	File Info: the name of the file and a folder button with Choose File	-	In	OBJ-02	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 PS-1578	Image > Image	File Info, folder button: Search Content Hub	-	Out	-	-	out	rule	-	Content online of 16.0 (D-004)
 PS-1579	Image > Image	Edit in Pixelmator Pro	-	Out	-	-	out	rule	-	Another app, paid (D-004)
 PS-1580	Image > Image	Generate from Image	-	Out	-	-	out	rule	-	AI, new in 16.0 (D-004, D-045)
@@ -1633,7 +1633,7 @@ PS-1604	Sheet: document of an older version	Do you want to update this document?
 PS-1605	Movie: pane	Tabs of the pane: Style, Movie, Arrange	-	In	OBJ-19	Style, Media, Arrange, under the title Movie	differs	screen	B-124	Seen on screen (movie-1-style): the second tab is named Media, for a movie and for a sound
 PS-1606	Movie > Style	Movie Styles: six samples a page, two pages	-	In	STY-02 OBJ-19	-	absent	screen	B-126	Seen on screen (movie-1-style): the Style tab of a movie has no Object Styles
 PS-1607	Movie > Style	Border, Shadow, Reflection, Opacity, Title with its position, Caption	-	In	OBJ-19 PXV-24	Stroke, Shadow, Reflection, Opacity, Title, Caption	same	screen	-	Seen on screen (movie-1-style): Desk also has a Fill and Saved Fills, which Pages does not have for a movie
-PS-1608	Movie > Movie	File Info: the name of the file and a folder button with Choose File	-	In	OBJ-19	File row with a Replace… button	differs	screen	B-124	Seen on screen (movie-2-media): the pane does not name the file
+PS-1608	Movie > Movie	File Info: the name of the file and a folder button with Choose File	-	In	OBJ-19	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 PS-1609	Movie > Movie	File Info, folder button: Search Content Hub	-	Out	-	-	out	rule	-	Content online of 16.0 (D-004)
 PS-1610	Movie > Movie	Controls: rewind, play and fast forward; play turns into pause while the movie plays	-	In	OBJ-19	One Play button, beside the title Movie and Sound	differs	screen	B-124	Seen on screen (movie-2-media): no rewind, no fast forward and no pause
 PS-1611	Movie > Movie	Volume: a slider between a quiet and a loud button	-	In	OBJ-19	Volume, a field in percent	same	screen	-	Seen on screen (movie-2-media): a field with − and + in place of the slider
@@ -1654,7 +1654,7 @@ PS-1625	Context: movie	On the page: Cut, Copy, Paste, Duplicate	-	In	OBJ-22	Cut,
 PS-1626	Context: movie	On the page: Lock	-	In	OBJ-32	Arrange tab > Locked; Search Commands > Lock	moved	test	-	Not in the context menu
 PS-1627	Context: movie	Continuity Camera block: Take Photo, Scan Documents, Add Sketch	-	NA	-	-	n/a	rule	-	Devices of Apple (D-005)
 PS-1628	Audio: pane	Tabs of the pane: Audio, Arrange; no Style tab	-	In	OBJ-18	Style, Media, Arrange, under the title Sound	differs	screen	B-124	Seen on screen (audio-1-style): Desk gives a sound a Style tab with Fill, Stroke, Shadow, Reflection, Opacity, Title and Caption
-PS-1629	Audio > Audio	File Info: the name of the file and a folder button	-	In	OBJ-18	File row with a Replace… button	differs	screen	B-124	Seen on screen (audio-2-media): the pane does not name the file
+PS-1629	Audio > Audio	File Info: the name of the file and a folder button	-	In	OBJ-18	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 PS-1630	Audio > Audio	Controls: rewind, play and fast forward	-	In	OBJ-18	One Play button	differs	screen	B-124	Seen on screen (audio-2-media): no rewind and no fast forward
 PS-1631	Audio > Audio	Volume: a slider	-	In	OBJ-18	Volume, a field in percent	same	screen	-	Seen on screen (audio-2-media)
 PS-1632	Audio > Audio	Edit Audio, a section that opens and closes, closed at first: Trim, a slider with two ends and two time fields; no Poster Frame	-	In	OBJ-18 OBJ-20	Start and Stop, fields in seconds, always shown; no Poster Frame	differs	screen	B-124	Seen on screen (audio-2-media): no section to open, and seconds in place of a time

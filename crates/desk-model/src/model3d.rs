@@ -48,6 +48,8 @@ pub struct Model3d {
     /// What it shows, for those who cannot see it, as the Description of
     /// the Object tab of Pages 15.4; none when it has none.
     pub description: Option<Arc<str>>,
+    /// The name of its file, as that of a [`crate::Picture`].
+    pub name: Option<Arc<str>>,
     /// Where its animation is shown while it plays, in milliseconds from
     /// its start; none at rest. The view sets it as it plays the model:
     /// it is never saved, and two models that differ only in it are the
@@ -74,6 +76,7 @@ impl Model3d {
             pitch: 0,
             roll: 0,
             description: None,
+            name: None,
             moment: None,
         })
     }

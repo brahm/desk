@@ -455,6 +455,16 @@ which other programs draw solid.
 - **Fallback:** none needed; other programs read the length from the
   file.
 
+#### `desk:file-name`
+
+- Feature: the name of the file that a picture, a movie, a sound or a 3D
+  object came from, which the File row of the Inspector shows (B-124).
+- On: `draw:plugin`, `desk:gallery-image` and the first `draw:image` of a
+  frame.
+- Value: the name, with no folder. Desk reads what follows the last `/`, at
+  most 255 characters, and no control character.
+- Fallback: none; the package gives the file a name of its own.
+
 #### `desk:latex`
 
 - **Feature:** the LaTeX that an equation was written in, which Edit

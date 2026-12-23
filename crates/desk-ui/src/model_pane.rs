@@ -17,10 +17,13 @@ use crate::compact;
 use crate::editing::ObjectInfo;
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
+use crate::replace_file;
 
 /// The 3D Object group of the Inspector.
 pub struct ModelGroup {
     group: compact::Group,
+    /// The name of the file, and Replace.
+    file: compact::ActionRow,
     yaw: compact::SpinRow,
     pitch: compact::SpinRow,
     roll: compact::SpinRow,
@@ -37,10 +40,8 @@ pub struct ModelGroup {
 impl ModelGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let group = compact::Group::builder().title(tr("3D Object")).build();
-        group.add(&crate::replace_file::compact_row(
-            editor.clone(),
-            crate::replace_file::Replaced::Model,
-        ));
+        let file = replace_file::compact_row(editor.clone(), replace_file::Replaced::Model);
+        group.add(&file);
         let yaw = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
         yaw.set_title(&tr("Turn"));
         yaw.set_unit(
@@ -100,6 +101,7 @@ impl ModelGroup {
         group.add(&description);
         let this = Rc::new(Self {
             group,
+            file,
             yaw,
             pitch,
             roll,
@@ -179,6 +181,9 @@ impl ModelGroup {
             .widget()
             .set_sensitive(info.count == 1 && !info.object.locked);
         self.updating.set(true);
+        let extension = model.format().extension();
+        self.file
+            .set_subtitle(&replace_file::said(model.name.as_deref(), extension));
         self.yaw.set_value(f64::from(model.yaw) / 100.0);
         self.pitch.set_value(f64::from(model.pitch) / 100.0);
         self.roll.set_value(f64::from(model.roll) / 100.0);

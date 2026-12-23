@@ -675,17 +675,17 @@ msgid "Levels"
 msgstr "Levels"
 
 #: crates/desk-ui/src/adjust_dialog.rs:186
-#: crates/desk-ui/src/picture_pane.rs:132
+#: crates/desk-ui/src/picture_pane.rs:134
 msgid "Adjustments"
 msgstr "Adjustments"
 
 #: crates/desk-ui/src/adjust_dialog.rs:192
-#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:247
 msgid "Reset Image"
 msgstr "Reset Image"
 
 #: crates/desk-ui/src/adjust_dialog.rs:194
-#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/picture_pane.rs:106 crates/desk-ui/src/undo_names.rs:213
 msgid "Enhance"
 msgstr "Enhance"
 
@@ -787,19 +787,19 @@ msgstr "Start Y"
 msgid "Constrain Proportions"
 msgstr "Constrain Proportions"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:254
-#: crates/desk-ui/src/compact.rs:546 crates/desk-ui/src/fill_rows.rs:86
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:256
+#: crates/desk-ui/src/compact.rs:548 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:314 crates/desk-ui/src/ready.rs:590
 #: crates/desk-ui/src/rows.rs:79
 msgid "Different Values"
 msgstr "Different Values"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:83
 msgid "Off"
 msgstr "Off"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:648
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
 #: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
 msgid "On"
 msgstr "On"
@@ -1065,25 +1065,25 @@ msgid "Blue Square"
 msgstr "Blue Square"
 
 #: crates/desk-ui/src/bullet_pictures.rs:44
-#: crates/desk-ui/src/picture_pane.rs:86 crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
 msgid "Arrow"
 msgstr "Arrow"
 
-#: crates/desk-ui/src/bullet_pictures.rs:283
+#: crates/desk-ui/src/bullet_pictures.rs:298
 msgid "3D Objects"
 msgstr "3D Objects"
 
-#: crates/desk-ui/src/bullet_pictures.rs:292
+#: crates/desk-ui/src/bullet_pictures.rs:307
 #: crates/desk-ui/src/lists_pane.rs:515 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Images"
 
-#: crates/desk-ui/src/bullet_pictures.rs:297
-#: crates/desk-ui/src/replace_file.rs:63
+#: crates/desk-ui/src/bullet_pictures.rs:312
+#: crates/desk-ui/src/replace_file.rs:73
 msgid "Movies and Sounds"
 msgstr "Movies and Sounds"
 
-#: crates/desk-ui/src/bullet_pictures.rs:303
+#: crates/desk-ui/src/bullet_pictures.rs:318
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Images, Movies, Sounds and 3D Objects"
 
@@ -1125,7 +1125,7 @@ msgstr "Delete"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
 #: crates/desk-ui/src/lib.rs:214 crates/desk-ui/src/page_templates.rs:106
-#: crates/desk-ui/src/replace_file.rs:112
+#: crates/desk-ui/src/replace_file.rs:122
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2587
 #: crates/desk-ui/src/window.rs:3815 crates/desk-ui/src/window.rs:5784
 #: crates/desk-ui/src/window/format_actions.rs:452
@@ -1347,7 +1347,7 @@ msgstr "Textures"
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
 #: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
@@ -1468,7 +1468,7 @@ msgstr "Gap Between Bars"
 #: crates/desk-ui/src/graphic_pane.rs:241
 #: crates/desk-ui/src/graphic_pane.rs:247
 #: crates/desk-ui/src/graphic_pane.rs:249 crates/desk-ui/src/lists_pane.rs:261
-#: crates/desk-ui/src/media_pane.rs:105
+#: crates/desk-ui/src/media_pane.rs:108
 msgid "Percent"
 msgstr "Percent"
 
@@ -1540,7 +1540,7 @@ msgstr "Bar Shape"
 msgid "Cylinder"
 msgstr "Cylinder"
 
-#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:80
+#: crates/desk-ui/src/chart_pane.rs:378 crates/desk-ui/src/picture_pane.rs:82
 msgid "Rectangle"
 msgstr "Rectangle"
 
@@ -1792,7 +1792,7 @@ msgstr "Data Symbol"
 msgid "Circle"
 msgstr "Circle"
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:83
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:85
 msgid "Triangle"
 msgstr "Triangle"
 
@@ -1800,7 +1800,7 @@ msgstr "Triangle"
 msgid "Square"
 msgstr "Square"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:85
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:87
 #: crates/desk-ui/src/ready.rs:657
 msgid "Diamond"
 msgstr "Diamond"
@@ -4082,11 +4082,11 @@ msgstr "Its lines are drawn again, in the order they were drawn"
 msgid "Duration"
 msgstr "Duration"
 
-#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:90
+#: crates/desk-ui/src/drawing_pane.rs:61 crates/desk-ui/src/media_pane.rs:93
 msgid "Seconds"
 msgstr "Seconds"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:100
 msgid "Loop"
 msgstr "Loop"
 
@@ -4095,7 +4095,7 @@ msgid "Starts again when it ends"
 msgstr "Starts again when it ends"
 
 #: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
-#: crates/desk-ui/src/model_pane.rs:84 crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:85 crates/desk-ui/src/model_pane.rs:204
 msgid "_Play"
 msgstr "_Play"
 
@@ -5049,7 +5049,7 @@ msgstr "Fill"
 
 #: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
-#: crates/desk-ui/src/picture_pane.rs:122
+#: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "Image"
 
@@ -6022,7 +6022,7 @@ msgstr "Movie"
 msgid "Sound"
 msgstr "Sound"
 
-#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:39
+#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
 msgid "3D Object"
 msgstr "3D Object"
 
@@ -6797,7 +6797,7 @@ msgid "Bookmark in the Document"
 msgstr "Bookmark in the Document"
 
 #: crates/desk-ui/src/links_pane.rs:486 crates/desk-ui/src/properties.rs:110
-#: crates/desk-ui/src/replace_file.rs:38 crates/desk-ui/src/replace_file.rs:48
+#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:48
 msgid "File"
 msgstr "File"
 
@@ -7094,139 +7094,139 @@ msgstr "Media Browser"
 msgid "Add a Folder"
 msgstr "Add a Folder"
 
-#: crates/desk-ui/src/media_pane.rs:94
+#: crates/desk-ui/src/media_pane.rs:97
 msgid "Start"
 msgstr "Start"
 
-#: crates/desk-ui/src/media_pane.rs:95
+#: crates/desk-ui/src/media_pane.rs:98
 msgid "Stop"
 msgstr "Stop"
 
-#: crates/desk-ui/src/media_pane.rs:96 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/media_pane.rs:99 crates/desk-ui/src/undo_names.rs:243
 msgid "Poster Frame"
 msgstr "Poster Frame"
 
-#: crates/desk-ui/src/media_pane.rs:97
+#: crates/desk-ui/src/media_pane.rs:100
 msgid "Loop Back and Forth"
 msgstr "Loop Back and Forth"
 
-#: crates/desk-ui/src/media_pane.rs:100
+#: crates/desk-ui/src/media_pane.rs:103
 msgid "Repeat"
 msgstr "Repeat"
 
-#: crates/desk-ui/src/media_pane.rs:104
+#: crates/desk-ui/src/media_pane.rs:107
 msgid "Volume"
 msgstr "Volume"
 
-#: crates/desk-ui/src/media_pane.rs:108 crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:111 crates/desk-ui/src/media_pane.rs:115
 #: crates/desk-ui/src/window.rs:4464 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "Play"
 
-#: crates/desk-ui/src/media_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:117
 msgid "Movie and Sound"
 msgstr "Movie and Sound"
 
-#: crates/desk-ui/src/media_pane.rs:136 crates/desk-ui/src/model_pane.rs:97
-#: crates/desk-ui/src/picture_pane.rs:109
-#: crates/desk-ui/src/picture_pane.rs:141 crates/desk-ui/src/undo_names.rs:43
+#: crates/desk-ui/src/media_pane.rs:137 crates/desk-ui/src/model_pane.rs:98
+#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "Description"
 
-#: crates/desk-ui/src/media_pane.rs:139
+#: crates/desk-ui/src/media_pane.rs:140
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "Says what it shows or plays, for those who cannot see or hear it"
 
-#: crates/desk-ui/src/media_pane.rs:143 crates/desk-ui/src/picture_pane.rs:114
+#: crates/desk-ui/src/media_pane.rs:144 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "Reduce"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:245
 msgid "Reduce Media"
 msgstr "Reduce Media"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/media_pane.rs:376
+#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/media_pane.rs:381
 msgid "Removes the parts outside the start and stop"
 msgstr "Removes the parts outside the start and stop"
 
-#: crates/desk-ui/src/media_pane.rs:154
+#: crates/desk-ui/src/media_pane.rs:155
 msgid "Optimize"
 msgstr "Optimise"
 
-#: crates/desk-ui/src/media_pane.rs:158
+#: crates/desk-ui/src/media_pane.rs:159
 msgid "Optimize for Phones and Tablets"
 msgstr "Optimise for Phones and Tablets"
 
-#: crates/desk-ui/src/media_pane.rs:159 crates/desk-ui/src/media_pane.rs:381
+#: crates/desk-ui/src/media_pane.rs:160 crates/desk-ui/src/media_pane.rs:386
 msgid "Makes the file smaller, in a format they play"
 msgstr "Makes the file smaller, in a format they play"
 
-#: crates/desk-ui/src/media_pane.rs:285
+#: crates/desk-ui/src/media_pane.rs:287
 msgid "This file cannot be reduced"
 msgstr "This file cannot be reduced"
 
-#: crates/desk-ui/src/media_pane.rs:298
+#: crates/desk-ui/src/media_pane.rs:300
 msgid "Optimizing…"
 msgstr "Optimising…"
 
-#: crates/desk-ui/src/media_pane.rs:306
+#: crates/desk-ui/src/media_pane.rs:308
 msgid "Optimized"
 msgstr "Optimised"
 
-#: crates/desk-ui/src/media_pane.rs:308
+#: crates/desk-ui/src/media_pane.rs:310
 msgid "It cannot be made smaller"
 msgstr "It cannot be made smaller"
 
-#: crates/desk-ui/src/model_pane.rs:45
+#: crates/desk-ui/src/model_pane.rs:46
 msgid "Turn"
 msgstr "Turn"
 
-#: crates/desk-ui/src/model_pane.rs:48
+#: crates/desk-ui/src/model_pane.rs:49
 msgid "Degrees about the vertical axis"
 msgstr "Degrees about the vertical axis"
 
-#: crates/desk-ui/src/model_pane.rs:54
+#: crates/desk-ui/src/model_pane.rs:55
 msgid "Tip"
 msgstr "Tip"
 
-#: crates/desk-ui/src/model_pane.rs:57
+#: crates/desk-ui/src/model_pane.rs:58
 msgid "Degrees about the horizontal axis"
 msgstr "Degrees about the horizontal axis"
 
-#: crates/desk-ui/src/model_pane.rs:63
+#: crates/desk-ui/src/model_pane.rs:64
 msgid "Roll"
 msgstr "Roll"
 
-#: crates/desk-ui/src/model_pane.rs:66
+#: crates/desk-ui/src/model_pane.rs:67
 msgid "Degrees about the axis toward you"
 msgstr "Degrees about the axis toward you"
 
-#: crates/desk-ui/src/model_pane.rs:71 crates/desk-ui/src/object_bar.rs:129
+#: crates/desk-ui/src/model_pane.rs:72 crates/desk-ui/src/object_bar.rs:129
 msgid "_Reset"
 msgstr "_Reset"
 
-#: crates/desk-ui/src/model_pane.rs:77 crates/desk-ui/src/undo_names.rs:111
+#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/undo_names.rs:111
 msgid "Reset Rotation"
 msgstr "Reset Rotation"
 
-#: crates/desk-ui/src/model_pane.rs:78
+#: crates/desk-ui/src/model_pane.rs:79
 msgid "Or drag the handle in the middle to turn it"
 msgstr "Or drag the handle in the middle to turn it"
 
-#: crates/desk-ui/src/model_pane.rs:90
+#: crates/desk-ui/src/model_pane.rs:91
 msgid "Animation"
 msgstr "Animation"
 
-#: crates/desk-ui/src/model_pane.rs:91
+#: crates/desk-ui/src/model_pane.rs:92
 msgid "Plays how the object moves, over and over"
 msgstr "Plays how the object moves, over and over"
 
-#: crates/desk-ui/src/model_pane.rs:99
+#: crates/desk-ui/src/model_pane.rs:100
 msgid "Says what it shows, for those who cannot see it"
 msgstr "Says what it shows, for those who cannot see it"
 
-#: crates/desk-ui/src/model_pane.rs:199
+#: crates/desk-ui/src/model_pane.rs:204
 msgid "_Pause"
 msgstr "_Pause"
 
@@ -7615,93 +7615,93 @@ msgstr "Require _Password to Open"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "The file opens only with this password, which cannot be recovered"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/window.rs:4483
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/window.rs:4483
 #: crates/desk-ui/src/window.rs:4484
 msgid "Edit"
 msgstr "Edit"
 
-#: crates/desk-ui/src/picture_pane.rs:76 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/undo_names.rs:210
 msgid "Edit Mask"
 msgstr "Edit Mask"
 
-#: crates/desk-ui/src/picture_pane.rs:77
+#: crates/desk-ui/src/picture_pane.rs:79
 msgid "Shows only a part of the picture"
 msgstr "Shows only a part of the picture"
 
-#: crates/desk-ui/src/picture_pane.rs:81
+#: crates/desk-ui/src/picture_pane.rs:83
 msgid "Rounded Rectangle"
 msgstr "Rounded Rectangle"
 
-#: crates/desk-ui/src/picture_pane.rs:82
+#: crates/desk-ui/src/picture_pane.rs:84
 msgid "Oval"
 msgstr "Oval"
 
-#: crates/desk-ui/src/picture_pane.rs:84
+#: crates/desk-ui/src/picture_pane.rs:86
 msgid "Right Triangle"
 msgstr "Right Triangle"
 
-#: crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/picture_pane.rs:89
 msgid "Double Arrow"
 msgstr "Double Arrow"
 
-#: crates/desk-ui/src/picture_pane.rs:88
+#: crates/desk-ui/src/picture_pane.rs:90
 msgid "Star"
 msgstr "Star"
 
-#: crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/picture_pane.rs:91
 msgid "Polygon"
 msgstr "Polygon"
 
-#: crates/desk-ui/src/picture_pane.rs:90
+#: crates/desk-ui/src/picture_pane.rs:92
 msgid "Quote Bubble"
 msgstr "Quote Bubble"
 
-#: crates/desk-ui/src/picture_pane.rs:91
+#: crates/desk-ui/src/picture_pane.rs:93
 msgid "Callout"
 msgstr "Callout"
 
-#: crates/desk-ui/src/picture_pane.rs:93
+#: crates/desk-ui/src/picture_pane.rs:95
 msgid "Other Shape"
 msgstr "Other Shape"
 
-#: crates/desk-ui/src/picture_pane.rs:97
+#: crates/desk-ui/src/picture_pane.rs:99
 msgid "Mask Shape"
 msgstr "Mask Shape"
 
-#: crates/desk-ui/src/picture_pane.rs:100 crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/picture_pane.rs:102 crates/desk-ui/src/undo_names.rs:130
 msgid "Instant Alpha"
 msgstr "Instant Alpha"
 
-#: crates/desk-ui/src/picture_pane.rs:100
+#: crates/desk-ui/src/picture_pane.rs:102
 msgid "Take Out a Color"
 msgstr "Take Out a Colour"
 
-#: crates/desk-ui/src/picture_pane.rs:105
+#: crates/desk-ui/src/picture_pane.rs:107
 msgid "Adjust Image…"
 msgstr "Adjust Image…"
 
-#: crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/picture_pane.rs:113
 msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Says what the picture shows, for those who cannot see it"
 
-#: crates/desk-ui/src/picture_pane.rs:114 crates/desk-ui/src/reduce.rs:500
+#: crates/desk-ui/src/picture_pane.rs:116 crates/desk-ui/src/reduce.rs:500
 #: crates/desk-ui/src/undo_names.rs:244 crates/desk-ui/src/window.rs:2502
 msgid "Reduce File Size"
 msgstr "Reduce File Size"
 
-#: crates/desk-ui/src/picture_pane.rs:115
+#: crates/desk-ui/src/picture_pane.rs:117
 msgid "Removes what the mask hides"
 msgstr "Removes what the mask hides"
 
-#: crates/desk-ui/src/picture_pane.rs:117
+#: crates/desk-ui/src/picture_pane.rs:119
 msgid "Keeps only the part of the picture that shows, at the size it is shown"
 msgstr "Keeps only the part of the picture that shows, at the size it is shown"
 
-#: crates/desk-ui/src/picture_pane.rs:124
+#: crates/desk-ui/src/picture_pane.rs:126
 msgid "Mask and Transparency"
 msgstr "Mask and Transparency"
 
-#: crates/desk-ui/src/picture_pane.rs:142
+#: crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "File Size"
 
@@ -8410,37 +8410,37 @@ msgstr "Reducing File Size…"
 msgid "Replace…"
 msgstr "Replace…"
 
-#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:49
+#: crates/desk-ui/src/replace_file.rs:29
 msgid "Another file, in the same place"
 msgstr "Another file, in the same place"
 
-#: crates/desk-ui/src/replace_file.rs:79
+#: crates/desk-ui/src/replace_file.rs:89
 msgid "Replace the Image"
 msgstr "Replace the Image"
 
-#: crates/desk-ui/src/replace_file.rs:80
+#: crates/desk-ui/src/replace_file.rs:90
 msgid "Replace the Movie or Sound"
 msgstr "Replace the Movie or Sound"
 
-#: crates/desk-ui/src/replace_file.rs:81
+#: crates/desk-ui/src/replace_file.rs:91
 msgid "Replace the 3D Object"
 msgstr "Replace the 3D Object"
 
-#: crates/desk-ui/src/replace_file.rs:105 crates/desk-ui/src/window.rs:1607
+#: crates/desk-ui/src/replace_file.rs:115 crates/desk-ui/src/window.rs:1607
 #: crates/desk-ui/src/window/objects.rs:314
 #: crates/desk-ui/src/window/objects.rs:347
 msgid "Cannot open {name}"
 msgstr "Cannot open {name}"
 
-#: crates/desk-ui/src/replace_file.rs:107
+#: crates/desk-ui/src/replace_file.rs:117
 msgid "The file is not an image that Desk can read."
 msgstr "The file is not an image that Desk can read."
 
-#: crates/desk-ui/src/replace_file.rs:108
+#: crates/desk-ui/src/replace_file.rs:118
 msgid "The file is not a movie or sound that Desk can read."
 msgstr "The file is not a movie or sound that Desk can read."
 
-#: crates/desk-ui/src/replace_file.rs:109
+#: crates/desk-ui/src/replace_file.rs:119
 #: crates/desk-ui/src/window/objects.rs:320
 msgid "The file is not a 3D object that Desk can read."
 msgstr "The file is not a 3D object that Desk can read."

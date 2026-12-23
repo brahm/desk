@@ -49,6 +49,8 @@ pub(crate) fn whole_mask(frame: Frame) -> Frame {
 /// `format-image-image` draws them.
 pub struct PictureGroup {
     groups: [adw::PreferencesGroup; 5],
+    /// The name of the file, and Replace.
+    file: adw::ActionRow,
     /// The shape of the mask: Mask with Shape (OBJ-04).
     mask_shape: adw::ComboRow,
     /// Exposure and Saturation, as the Image tab of Pages 15.4 shows
@@ -141,6 +143,7 @@ impl PictureGroup {
                 group(tr("Description"), &[description.upcast_ref()]),
                 group(tr("File Size"), &[reduce.upcast_ref()]),
             ],
+            file,
             mask_shape,
             exposure,
             saturation,
@@ -207,16 +210,23 @@ impl PictureGroup {
     /// Shows the selected picture, or hides the groups when no picture is
     /// selected.
     pub fn show(&self, info: Option<&ObjectInfo>) {
-        let info = info.filter(|i| matches!(i.object.kind, ObjectKind::Image(_)));
+        let shown = info.and_then(|info| match &info.object.kind {
+            ObjectKind::Image(picture) => Some((info, picture)),
+            _ => None,
+        });
         for group in &self.groups {
-            group.set_visible(info.is_some());
+            group.set_visible(shown.is_some());
         }
-        let Some(info) = info else { return };
+        let Some((info, picture)) = shown else { return };
         let editable = info.count == 1 && !info.object.locked;
         for group in &self.groups {
             group.set_sensitive(editable);
         }
         self.updating.set(true);
+        let name = picture.name.as_deref();
+        self.file
+            .set_subtitle(&replace_file::said(name, picture.format().extension()));
+        self.file.set_tooltip_text(name);
         let settings = &info.object.picture;
         let description = settings.description.as_deref().unwrap_or_default();
         if self.description.text() != description {
@@ -264,4 +274,78 @@ fn reduce_picture(editor: &TextEditor) {
                 .then(|| whole_mask(object.frame));
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::view::DocumentView;
+    use desk_model::Document;
+
+    /// A PNG file of `side` pixels in noisy colors, in a folder of its own.
+    fn picture_file(name: &str, side: i32) -> std::path::PathBuf {
+        let mut surface =
+            gtk::cairo::ImageSurface::create(gtk::cairo::Format::Rgb24, side, side).unwrap();
+        let mut noise = 1u32;
+        for byte in surface.data().unwrap().iter_mut() {
+            noise ^= noise << 13;
+            noise ^= noise >> 17;
+            noise ^= noise << 5;
+            *byte = noise as u8;
+        }
+        let folder = std::env::temp_dir().join(format!("desk-names-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let path = folder.join(name);
+        surface
+            .write_to_png(&mut std::fs::File::create(&path).unwrap())
+            .unwrap();
+        path
+    }
+
+    #[test]
+    fn b124_images_ac21_the_file_row_names_the_file() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
+            let of = editor.clone();
+            let pane = PictureGroup::new(Rc::new(move || Some(of.clone())));
+            let said = || {
+                pane.show(editor.object_info().as_ref());
+                pane.file.subtitle().unwrap().to_string()
+            };
+            let path = picture_file("sun & sea.png", 200);
+            let file = gtk::gio::File::for_path(&path);
+            assert!(editor.insert_file(&file, Some((0, 100.0, 100.0))));
+            assert_eq!(said(), "sun &amp; sea.png");
+            assert_eq!(pane.file.tooltip_text().as_deref(), Some("sun & sea.png"));
+            // Fewer pixels, from the same file.
+            editor.set_object("Size", |object| {
+                object.frame.width = desk_model::Length::from_pt(20.0);
+                object.frame.height = desk_model::Length::from_pt(20.0);
+            });
+            reduce_picture(&editor);
+            let info = editor.object_info().unwrap();
+            let ObjectKind::Image(reduced) = &info.object.kind else {
+                panic!("an image");
+            };
+            assert_eq!(
+                (reduced.width(), said().as_str()),
+                (40, "sun &amp; sea.png")
+            );
+            // Another file, and one that came from none.
+            let other = picture_file("moon.png", 30);
+            let mut picture = crate::bullet_pictures::document_picture_from_file(
+                &gtk::gio::File::for_path(other),
+            )
+            .unwrap();
+            editor.replace_picture(picture.clone());
+            assert_eq!(said(), "moon.png");
+            editor.undo();
+            assert_eq!(said(), "sun &amp; sea.png");
+            picture.name = None;
+            editor.replace_picture(picture);
+            assert_eq!(said(), "PNG");
+            assert_eq!(pane.file.tooltip_text(), None);
+            std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
+        });
+    }
 }

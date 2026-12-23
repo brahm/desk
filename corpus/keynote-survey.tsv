@@ -382,7 +382,7 @@ KS-0345	Format: image	The tabs Style, Image and Arrange	-	In	KOBJ-01 S095	mapped
 KS-0346	Format: image	Style: Image Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 KS-0347	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	-	planned	rule	-	-
 KS-0348	Format: image	Style: Title, with its place, and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
-KS-0349	Format: image	Image: File Info with the name of the file and Replace	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
+KS-0349	Format: image	Image: File Info with the name of the file and Replace	-	In	KOBJ-01 S095	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 KS-0350	Format: image	Image: Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
 KS-0351	Format: image	Image: Generate from Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0352	Format: image	Image: Edit Mask	-	In	KOBJ-01 S095	mapped	C2	Image tab > Edit Mask	same	test	-	B-124-images AC-14
@@ -403,7 +403,7 @@ KS-0366	Format: movie	The tabs Style, Movie and Arrange	-	In	KOBJ-09 KOBJ-11 S11
 KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0368	Format: movie	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-10 S106 S114	mapped	C2	-	planned	rule	-	-
 KS-0369	Format: movie	Style: Title and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
-KS-0370	Format: movie	Movie: File Info with the name of the file and Replace	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
+KS-0370	Format: movie	Movie: File Info with the name of the file and Replace	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 KS-0371	Format: movie	Movie: Controls (rewind, play, fast forward) and Volume	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
 KS-0372	Format: movie	Movie: Edit Movie, with Trim (a start and an end) and Poster Frame	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
 KS-0373	Format: movie	Movie: Repeat, with None, Loop and Loop Back and Forth	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-

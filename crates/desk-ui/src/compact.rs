@@ -119,6 +119,8 @@ impl Line {
         let subtitle = gtk::Label::builder()
             .xalign(0.0)
             .wrap(true)
+            // The name of a file can be one long word.
+            .wrap_mode(gtk::pango::WrapMode::WordChar)
             .visible(false)
             .css_classes(["dim-label", "caption"])
             .build();
