@@ -125,7 +125,7 @@ KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box o
 KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	planned	rule	-	-
 KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	KOBJ-01 S103	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
-KS-0092	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Shape > Pen	planned	rule	-	-
+KS-0092	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 KS-0093	Insert	Highlight	-	In	KXVI-14 S160	added	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0094	Insert	Comment	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
 KS-0095	Insert	Browse Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	Content online (D-004)
@@ -713,7 +713,7 @@ KS-0676	Theme chooser	My Themes, where a theme saved with Add to Theme Chooser s
 KS-0677	Theme chooser	The themes of Apple, their names, pictures and fonts	-	NA	S017	-	-	-	n/a	rule	-	Not copied to Desk (D-011); the themes of Desk are made for it
 KS-0678	Settings: General	For New Presentations: Show Theme Chooser, or Use theme with Change Theme…	-	In	KDOC-02 S020	mapped	C1	-	planned	rule	-	-
 KS-0679	Settings: General	Editing: Scale placed images to fit on slide	-	In	KOBJ-02 S095	mapped	C2	-	planned	rule	-	-
-KS-0680	Settings: General	Editing: Curves default to Bézier	-	In	KXVI-38 S102	added	C2	-	planned	rule	-	-
+KS-0680	Settings: General	Editing: Curves default to Bézier	-	In	KXVI-38 S102	added	C2	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
 KS-0681	Settings: General	Editing: Show smaller thumbnails in the object list	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0682	Settings: General	Editing: Show slide layout names	-	In	KMES-03 S054	mapped	S1	-	planned	rule	-	-
 KS-0683	Settings: General	Outline View Font: a size, 12 at first	-	In	KINT-08 S037 S015	mapped	done S4	-	planned	rule	-	-
@@ -1232,7 +1232,7 @@ KS-1195	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	KOBJ
 KS-1196	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-1197	Keys: Objects	Define the selected text as a text placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
 KS-1198	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	KOBJ-01 S102	mapped	C2	double click the border of the shape	same	test	-	B-124-shapes-and-lines AC-30
-KS-1199	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	-	planned	rule	-	-
+KS-1199	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 KS-1200	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	KOBJ-01 S102	mapped	C2	drag the point	same	test	-	B-124-shapes-and-lines AC-32
 KS-1201	Keys: Editable shapes	Delete a point of an editable shape	Click the point, then press Delete on your keyboard	In	KOBJ-01 S102	mapped	C2	click the point and Delete	same	test	-	B-124-shapes-and-lines AC-36
 KS-1202	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	Ctrl-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32

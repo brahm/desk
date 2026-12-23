@@ -124,7 +124,7 @@ NS-0090	Insert	Text	-	In	NOBJ-02 T132	mapped	C3	The Text Box button	same	test	-	
 NS-0091	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	NOBJ-10 T160	mapped	C2	The Shape button > the 12 shapes and the line	same	test	-	-
 NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
-NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen	same	test	-	-
+NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	-	planned	rule	-	-
 NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
 NS-0097	Insert	Browse Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
@@ -695,7 +695,7 @@ NS-0639	Settings: General	For New Spreadsheets: Show Template Chooser or Use tem
 NS-0640	Settings: General	Default Zoom menu: 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014 T018	mapped	B1	Preferences > Rulers > Default Zoom, 125%	same	test	-	Desk adds Automatic, which Pages has. A new window of Desk Tables opened at 100% with the setting at 125%: see the next row
 NS-0641	Settings: General	A new window opens at the Default Zoom	-	In	NINT-04 T014	mapped	B1	A new window opens at the Default Zoom	same	test	-	Automatic, which has no width of a page to fit, opens it at 100%
 NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	In	NCEL-02 T076	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
-NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	-	absent	screen	B-139	No such switch in the Preferences (the same gap as in Desk Writer, B-128)
+NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
 NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-10 T108	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
 NS-0645	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	T165	-	-	-	out	rule	-	Online
 NS-0646	Settings: General	Adding Media: Optimize media for iPhone and iPad; Optimize media for older devices	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	moved	presence	B-139	One switch in Desk
@@ -1638,7 +1638,7 @@ NS-1564	Keys: Objects	Open the shortcut menu for the selected item	Ctrl-click th
 NS-1565	Keys: Objects	Exit text editing and select the object	Cmd-Return	In	NOBJ-01 T132	mapped	C3	Ctrl+Return, or Esc	same	test	-	B-124, tested on a sheet and on a slide
 NS-1566	Keys: Objects	Define the object as a media placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	Ctrl+Shift+Alt+I	same	test	-	-
 NS-1567	Keys: Editable shapes	Make a custom shape editable	Double-click the edge of the shape	In	NOBJ-10 T161	mapped	C2	double click the border of the shape	same	test	-	B-124-shapes-and-lines AC-30
-NS-1568	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	-
+NS-1568	Keys: Editable shapes	Draw a custom shape with the Pen tool	Option-Shift-Cmd-P	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 NS-1569	Keys: Editable shapes	Move a point of an editable shape	Drag the point to another location	In	NOBJ-10 T161	mapped	C2	drag the point	same	test	-	B-124-shapes-and-lines AC-32
 NS-1570	Keys: Editable shapes	Delete a point of an editable shape	Click the point, then press Delete on your keyboard	In	NOBJ-10 T161	mapped	C2	click the point and Delete	same	test	-	B-124-shapes-and-lines AC-36
 NS-1571	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag the midpoint of a line	In	NOBJ-10 T161	mapped	C2	Ctrl-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32

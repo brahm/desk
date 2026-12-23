@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 05:35+0000\n"
+"POT-Creation-Date: 2026-12-23 06:03+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hungarian\n"
@@ -456,7 +456,7 @@ msgstr "M_unkalap"
 msgid "_Duplicate Sheet"
 msgstr "Munkalap _kettőzése"
 
-#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1226
+#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1236
 msgid "Re_name…"
 msgstr "Át_nevezés…"
 
@@ -469,7 +469,7 @@ msgid "Move _Right"
 msgstr "Mozgatás _jobbra"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/commands.rs:1539
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/shape_popover.rs:734 crates/desk-ui/src/templates.rs:562
 #: crates/desk-ui/src/thumbnails.rs:717 crates/desk-ui/src/window.rs:3182
@@ -514,7 +514,7 @@ msgid "Start a new spreadsheet, or open an OpenDocument spreadsheet."
 msgstr ""
 "Kezdjen új munkafüzetet, vagy nyisson meg egy OpenDocument munkafüzetet."
 
-#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1372
+#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1387
 #: crates/desk-ui/src/templates.rs:231 crates/desk-ui/src/window/slides.rs:417
 msgid "Blank"
 msgstr "Üres"
@@ -836,7 +836,7 @@ msgid "Moves with the text, as a character"
 msgstr "A szöveggel együtt mozog, karakterként"
 
 #: crates/desk-ui/src/arrange_pane.rs:345 crates/desk-ui/src/format_pane.rs:48
-#: crates/desk-ui/src/preferences.rs:1026 crates/desk-ui/src/table_pane.rs:27
+#: crates/desk-ui/src/preferences.rs:1041 crates/desk-ui/src/table_pane.rs:27
 #: crates/desk-ui/src/table_pane.rs:374
 msgid "Automatic"
 msgstr "Automatikus"
@@ -971,7 +971,7 @@ msgstr "Fejléc"
 msgid "_Position"
 msgstr "_Pozíció"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1557
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1566
 msgid "_Alignment"
 msgstr "_Igazítás"
 
@@ -1109,7 +1109,7 @@ msgstr "Rögzítve"
 msgid "Insert"
 msgstr "Beszúrás"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1348
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1357
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
@@ -1577,7 +1577,7 @@ msgstr "Dőlt"
 
 #: crates/desk-ui/src/chart_pane.rs:411
 #: crates/desk-ui/src/object_text_pane.rs:96
-#: crates/desk-ui/src/preferences.rs:1473 crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/preferences.rs:1488 crates/desk-ui/src/table_pane.rs:364
 msgid "Font"
 msgstr "Betűkészlet"
 
@@ -2037,7 +2037,7 @@ msgstr "Következő vagy előző dokumentum"
 msgid "First to ninth document"
 msgstr "Első–kilencedik dokumentum"
 
-#: crates/desk-ui/src/commands.rs:591 crates/desk-ui/src/preferences.rs:890
+#: crates/desk-ui/src/commands.rs:591 crates/desk-ui/src/preferences.rs:901
 msgid "Preferences"
 msgstr "Beállítások"
 
@@ -2230,7 +2230,7 @@ msgstr "Mégis"
 msgid "Cut"
 msgstr "Kivágás"
 
-#: crates/desk-ui/src/commands.rs:793 crates/desk-ui/src/commands.rs:1526
+#: crates/desk-ui/src/commands.rs:793 crates/desk-ui/src/commands.rs:1535
 msgid "Cu_t"
 msgstr "Kivá_gás"
 
@@ -2238,7 +2238,7 @@ msgstr "Kivá_gás"
 msgid "Copy"
 msgstr "Másolás"
 
-#: crates/desk-ui/src/commands.rs:796 crates/desk-ui/src/commands.rs:1527
+#: crates/desk-ui/src/commands.rs:796 crates/desk-ui/src/commands.rs:1536
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "Más_olás"
@@ -2247,7 +2247,7 @@ msgstr "Más_olás"
 msgid "Paste"
 msgstr "Beillesztés"
 
-#: crates/desk-ui/src/commands.rs:799 crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:799 crates/desk-ui/src/commands.rs:1537
 msgid "_Paste"
 msgstr "Beilleszt_és"
 
@@ -2263,7 +2263,7 @@ msgstr "Beillesztés st_ílusillesztéssel"
 msgid "Select all"
 msgstr "Összes kijelölése"
 
-#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/commands.rs:1531
+#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/commands.rs:1540
 msgid "Select _All"
 msgstr "Öss_zes kijelölése"
 
@@ -2415,1103 +2415,1107 @@ msgid "_Equation…"
 msgstr "Eg_yenlet…"
 
 #: crates/desk-ui/src/commands.rs:1007
+msgid "Draw with the pen"
+msgstr "Rajzolás tollal"
+
+#: crates/desk-ui/src/commands.rs:1012 crates/desk-ui/src/shape_popover.rs:147
+msgid "Pe_n"
+msgstr "_Toll"
+
+#: crates/desk-ui/src/commands.rs:1013
+msgid "Draw with Pen"
+msgstr "Rajzolás tollal"
+
+#: crates/desk-ui/src/commands.rs:1017
 msgid "Mask the picture"
 msgstr "A kép maszkolása"
 
-#: crates/desk-ui/src/commands.rs:1015
+#: crates/desk-ui/src/commands.rs:1025
 msgid "Bring to front"
 msgstr "Előrehozás legfelülre"
 
-#: crates/desk-ui/src/commands.rs:1020
+#: crates/desk-ui/src/commands.rs:1030
 msgid "Bring to _Front"
 msgstr "Előrehoz_ás legfelülre"
 
-#: crates/desk-ui/src/commands.rs:1024
+#: crates/desk-ui/src/commands.rs:1034
 msgid "Bring forward"
 msgstr "Előrehozás"
 
-#: crates/desk-ui/src/commands.rs:1029
+#: crates/desk-ui/src/commands.rs:1039
 msgid "Bring _Forward"
 msgstr "Előrehoz_ás"
 
-#: crates/desk-ui/src/commands.rs:1033
+#: crates/desk-ui/src/commands.rs:1043
 msgid "Send backward"
 msgstr "Hátraküldés"
 
-#: crates/desk-ui/src/commands.rs:1038
+#: crates/desk-ui/src/commands.rs:1048
 msgid "Send _Backward"
 msgstr "_Hátraküldés"
 
-#: crates/desk-ui/src/commands.rs:1042
+#: crates/desk-ui/src/commands.rs:1052
 msgid "Send to back"
 msgstr "Hátraküldés legalulra"
 
-#: crates/desk-ui/src/commands.rs:1047
+#: crates/desk-ui/src/commands.rs:1057
 msgid "Send to Bac_k"
 msgstr "Hátrakül_dés legalulra"
 
-#: crates/desk-ui/src/commands.rs:1051 crates/desk-ui/src/undo_names.rs:274
+#: crates/desk-ui/src/commands.rs:1061 crates/desk-ui/src/undo_names.rs:274
 msgid "Group"
 msgstr "Csoportosítás"
 
-#: crates/desk-ui/src/commands.rs:1056
+#: crates/desk-ui/src/commands.rs:1066
 msgid "_Group"
 msgstr "_Csoportosítás"
 
-#: crates/desk-ui/src/commands.rs:1060 crates/desk-ui/src/undo_names.rs:293
+#: crates/desk-ui/src/commands.rs:1070 crates/desk-ui/src/undo_names.rs:293
 msgid "Ungroup"
 msgstr "Csoportbontás"
 
-#: crates/desk-ui/src/commands.rs:1065
+#: crates/desk-ui/src/commands.rs:1075
 msgid "_Ungroup"
 msgstr "Csoport_bontás"
 
-#: crates/desk-ui/src/commands.rs:1067
+#: crates/desk-ui/src/commands.rs:1077
 msgid "Lock"
 msgstr "Zárolás"
 
-#: crates/desk-ui/src/commands.rs:1068
+#: crates/desk-ui/src/commands.rs:1078
 msgid "_Lock"
 msgstr "_Zárolás"
 
-#: crates/desk-ui/src/commands.rs:1072
+#: crates/desk-ui/src/commands.rs:1082
 msgid "Unlock"
 msgstr "Zárolás feloldása"
 
-#: crates/desk-ui/src/commands.rs:1077
+#: crates/desk-ui/src/commands.rs:1087
 msgid "U_nlock"
 msgstr "Zárolás _feloldása"
 
-#: crates/desk-ui/src/commands.rs:1083
+#: crates/desk-ui/src/commands.rs:1093
 msgid "Define as text placeholder"
 msgstr "Megadás szöveghelyőrzőként"
 
-#: crates/desk-ui/src/commands.rs:1091
+#: crates/desk-ui/src/commands.rs:1101
 msgid "Define as media placeholder"
 msgstr "Megadás médiahelyőrzőként"
 
-#: crates/desk-ui/src/commands.rs:1098
+#: crates/desk-ui/src/commands.rs:1108
 msgid "Nudge the selected objects"
 msgstr "A kijelölt objektumok finom mozgatása"
 
-#: crates/desk-ui/src/commands.rs:1103
+#: crates/desk-ui/src/commands.rs:1113
 msgid "Deselect the objects"
 msgstr "Az objektumok kijelölésének megszüntetése"
 
-#: crates/desk-ui/src/commands.rs:1107
+#: crates/desk-ui/src/commands.rs:1117
 msgid "Show ruler"
 msgstr "Vonalzó megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1112
+#: crates/desk-ui/src/commands.rs:1122
 msgid "_Ruler"
 msgstr "_Vonalzó"
 
-#: crates/desk-ui/src/commands.rs:1113
+#: crates/desk-ui/src/commands.rs:1123
 msgid "Show Rulers"
 msgstr "Vonalzók megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1116
+#: crates/desk-ui/src/commands.rs:1126
 msgid "Show invisibles (breaks and spaces)"
 msgstr "Rejtett karakterek megjelenítése (törések és szóközök)"
 
-#: crates/desk-ui/src/commands.rs:1121
+#: crates/desk-ui/src/commands.rs:1131
 msgid "_Invisibles"
 msgstr "_Rejtett karakterek"
 
-#: crates/desk-ui/src/commands.rs:1124
+#: crates/desk-ui/src/commands.rs:1134
 msgid "Show layout"
 msgstr "Tördelés megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1129
+#: crates/desk-ui/src/commands.rs:1139
 msgid "_Layout"
 msgstr "Tör_delés"
 
-#: crates/desk-ui/src/commands.rs:1132
+#: crates/desk-ui/src/commands.rs:1142
 msgid "Screen View"
 msgstr "Képernyőnézet"
 
-#: crates/desk-ui/src/commands.rs:1137
+#: crates/desk-ui/src/commands.rs:1147
 msgid "Scr_een View"
 msgstr "Ké_pernyőnézet"
 
-#: crates/desk-ui/src/commands.rs:1138
+#: crates/desk-ui/src/commands.rs:1148
 msgid "Enter Screen View"
 msgstr "Képernyőnézet"
 
-#: crates/desk-ui/src/commands.rs:1142
+#: crates/desk-ui/src/commands.rs:1152
 msgid "Comment on the selection or the word"
 msgstr "Megjegyzés a kijelöléshez vagy a szóhoz"
 
-#: crates/desk-ui/src/commands.rs:1147 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1157 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "_Megjegyzés"
 
-#: crates/desk-ui/src/commands.rs:1151
+#: crates/desk-ui/src/commands.rs:1161
 msgid "Next comment"
 msgstr "Következő megjegyzés"
 
-#: crates/desk-ui/src/commands.rs:1156 crates/desk-ui/src/comments_page.rs:209
+#: crates/desk-ui/src/commands.rs:1166 crates/desk-ui/src/comments_page.rs:209
 msgid "Next Comment"
 msgstr "Következő megjegyzés"
 
-#: crates/desk-ui/src/commands.rs:1157
+#: crates/desk-ui/src/commands.rs:1167
 msgid "Show Next Comment or Change"
 msgstr "Következő megjegyzés vagy módosítás"
 
-#: crates/desk-ui/src/commands.rs:1161
+#: crates/desk-ui/src/commands.rs:1171
 msgid "Previous comment"
 msgstr "Előző megjegyzés"
 
-#: crates/desk-ui/src/commands.rs:1166 crates/desk-ui/src/comments_page.rs:207
+#: crates/desk-ui/src/commands.rs:1176 crates/desk-ui/src/comments_page.rs:207
 msgid "Previous Comment"
 msgstr "Előző megjegyzés"
 
-#: crates/desk-ui/src/commands.rs:1167
+#: crates/desk-ui/src/commands.rs:1177
 msgid "Show Previous Comment or Change"
 msgstr "Előző megjegyzés vagy módosítás"
 
-#: crates/desk-ui/src/commands.rs:1173
+#: crates/desk-ui/src/commands.rs:1183
 msgid "New slide"
 msgstr "Új dia"
 
-#: crates/desk-ui/src/commands.rs:1178
+#: crates/desk-ui/src/commands.rs:1188
 msgid "_New Slide"
 msgstr "Ú_j dia"
 
-#: crates/desk-ui/src/commands.rs:1181
+#: crates/desk-ui/src/commands.rs:1191
 msgid "Skip slide"
 msgstr "Dia kihagyása"
 
-#: crates/desk-ui/src/commands.rs:1186
+#: crates/desk-ui/src/commands.rs:1196
 msgid "_Skip Slide"
 msgstr "D_ia kihagyása"
 
-#: crates/desk-ui/src/commands.rs:1189 crates/desk-ui/src/window/slides.rs:137
+#: crates/desk-ui/src/commands.rs:1199 crates/desk-ui/src/window/slides.rs:137
 #: crates/desk-ui/src/window/slides.rs:146
 msgid "Presenter Notes"
 msgstr "Előadói jegyzetek"
 
-#: crates/desk-ui/src/commands.rs:1194
+#: crates/desk-ui/src/commands.rs:1204
 msgid "Presenter _Notes"
 msgstr "Elő_adói jegyzetek"
 
-#: crates/desk-ui/src/commands.rs:1195
+#: crates/desk-ui/src/commands.rs:1205
 msgid "Show Presenter Notes"
 msgstr "Előadói jegyzetek megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1197
+#: crates/desk-ui/src/commands.rs:1207
 msgid "Previous or next slide"
 msgstr "Előző vagy következő dia"
 
-#: crates/desk-ui/src/commands.rs:1203
+#: crates/desk-ui/src/commands.rs:1213
 msgid "First or last slide"
 msgstr "Első vagy utolsó dia"
 
-#: crates/desk-ui/src/commands.rs:1210
+#: crates/desk-ui/src/commands.rs:1220
 msgid "Play the presentation"
 msgstr "A bemutató lejátszása"
 
-#: crates/desk-ui/src/commands.rs:1215
+#: crates/desk-ui/src/commands.rs:1225
 msgid "Play from _Start"
 msgstr "_Lejátszás az elejétől"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1227
 msgid "Browse All Versions…"
 msgstr "Összes verzió böngészése…"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1227
 msgid "_Browse Versions…"
 msgstr "_Verziók böngészése…"
 
-#: crates/desk-ui/src/commands.rs:1218
+#: crates/desk-ui/src/commands.rs:1228
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/commands.rs:1219
+#: crates/desk-ui/src/commands.rs:1229
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/commands.rs:1220
+#: crates/desk-ui/src/commands.rs:1230
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/commands.rs:1221
+#: crates/desk-ui/src/commands.rs:1231
 msgid "_Lock Document"
 msgstr "Dokumentum _zárolása"
 
-#: crates/desk-ui/src/commands.rs:1222
+#: crates/desk-ui/src/commands.rs:1232
 msgid "_Language and Region…"
 msgstr "Nyelv és _régió…"
 
-#: crates/desk-ui/src/commands.rs:1223
+#: crates/desk-ui/src/commands.rs:1233
 msgid "Language & Region…"
 msgstr "Nyelv és régió…"
 
-#: crates/desk-ui/src/commands.rs:1224
+#: crates/desk-ui/src/commands.rs:1234
 msgid "Reduce File _Size…"
 msgstr "Fájlméret _csökkentése…"
 
-#: crates/desk-ui/src/commands.rs:1225
+#: crates/desk-ui/src/commands.rs:1235
 msgid "Save a _Copy…"
 msgstr "_Másolat mentése…"
 
-#: crates/desk-ui/src/commands.rs:1227
+#: crates/desk-ui/src/commands.rs:1237
 msgid "_Move To…"
 msgstr "Áthelye_zés ide…"
 
-#: crates/desk-ui/src/commands.rs:1228
+#: crates/desk-ui/src/commands.rs:1238
 msgid "Revert to _Last Opened"
 msgstr "Visszaállítás a _legutóbbi megnyitásra"
 
-#: crates/desk-ui/src/commands.rs:1229
+#: crates/desk-ui/src/commands.rs:1239
 msgid "_Import Styles…"
 msgstr "Stílusok _importálása…"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1240
 msgid "Page _Thumbnails"
 msgstr "Oldal_bélyegképek"
 
-#: crates/desk-ui/src/commands.rs:1231
+#: crates/desk-ui/src/commands.rs:1241
 msgid "Table of C_ontents"
 msgstr "T_artalomjegyzék"
 
-#: crates/desk-ui/src/commands.rs:1232
+#: crates/desk-ui/src/commands.rs:1242
 msgid "Show Comments Pane"
 msgstr "Megjegyzések paneljének megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1232
+#: crates/desk-ui/src/commands.rs:1242
 msgid "_Comments"
 msgstr "Meg_jegyzések"
 
-#: crates/desk-ui/src/commands.rs:1233
+#: crates/desk-ui/src/commands.rs:1243
 msgid "Edit Page _Templates"
 msgstr "Oldalsa_blonok szerkesztése"
 
-#: crates/desk-ui/src/commands.rs:1235
+#: crates/desk-ui/src/commands.rs:1245
 msgid "Show _Guides"
 msgstr "Segédvonalak _megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1236
+#: crates/desk-ui/src/commands.rs:1246
 msgid "Show Page _Template Guides"
 msgstr "Az _oldalsablon segédvonalainak megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1237
+#: crates/desk-ui/src/commands.rs:1247
 msgid "_Clear All Guides"
 msgstr "Minden segédvonal _törlése"
 
-#: crates/desk-ui/src/commands.rs:1238
+#: crates/desk-ui/src/commands.rs:1248
 msgid "C_opy Guides"
 msgstr "Segédvonalak má_solása"
 
-#: crates/desk-ui/src/commands.rs:1241
+#: crates/desk-ui/src/commands.rs:1251
 msgid "_Paste Guides"
 msgstr "Segédvonalak _beillesztése"
 
-#: crates/desk-ui/src/commands.rs:1244
+#: crates/desk-ui/src/commands.rs:1254
 msgid "Document _Warnings"
 msgstr "Dokumentum_figyelmeztetések"
 
-#: crates/desk-ui/src/commands.rs:1244
+#: crates/desk-ui/src/commands.rs:1254
 msgid "Show Warnings"
 msgstr "Dokumentumfigyelmeztetések megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1245
+#: crates/desk-ui/src/commands.rs:1255
 msgid "As _Outline"
 msgstr "Vázl_atként"
 
-#: crates/desk-ui/src/commands.rs:1246
+#: crates/desk-ui/src/commands.rs:1256
 msgid "_Auto"
 msgstr "_Automatikus"
 
-#: crates/desk-ui/src/commands.rs:1247
+#: crates/desk-ui/src/commands.rs:1257
 msgid "_Bigger"
 msgstr "_Nagyobb"
 
-#: crates/desk-ui/src/commands.rs:1248
+#: crates/desk-ui/src/commands.rs:1258
 msgid "_Smaller"
 msgstr "_Kisebb"
 
-#: crates/desk-ui/src/commands.rs:1249
+#: crates/desk-ui/src/commands.rs:1259
 msgid "_Table"
 msgstr "_Táblázat"
 
-#: crates/desk-ui/src/commands.rs:1250 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1260 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "Szö_vegdoboz"
 
-#: crates/desk-ui/src/commands.rs:1251
+#: crates/desk-ui/src/commands.rs:1261
 msgid "3D _Object…"
 msgstr "3D _objektum…"
 
-#: crates/desk-ui/src/commands.rs:1252
+#: crates/desk-ui/src/commands.rs:1262
 msgid "Record _Audio…"
 msgstr "_Hangfelvétel…"
 
-#: crates/desk-ui/src/commands.rs:1253
+#: crates/desk-ui/src/commands.rs:1263
 msgid "Image _Gallery"
 msgstr "Kép_galéria"
 
-#: crates/desk-ui/src/commands.rs:1254 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1264 crates/desk-ui/src/shape_popover.rs:148
 msgid "Dra_wing"
 msgstr "_Rajz"
 
-#: crates/desk-ui/src/commands.rs:1257
+#: crates/desk-ui/src/commands.rs:1267
 msgid "_Blank Page"
 msgstr "Ür_es oldal"
 
-#: crates/desk-ui/src/commands.rs:1258 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1268 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:72 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:667
 msgid "Add Page"
 msgstr "Oldal hozzáadása"
 
-#: crates/desk-ui/src/commands.rs:1260
+#: crates/desk-ui/src/commands.rs:1270
 msgid "_Page Break"
 msgstr "_Oldaltörés"
 
-#: crates/desk-ui/src/commands.rs:1261
+#: crates/desk-ui/src/commands.rs:1271
 msgid "Insert page break"
 msgstr "Oldaltörés beszúrása"
 
-#: crates/desk-ui/src/commands.rs:1264
+#: crates/desk-ui/src/commands.rs:1274
 msgid "_Column Break"
 msgstr "_Hasábtörés"
 
-#: crates/desk-ui/src/commands.rs:1265
+#: crates/desk-ui/src/commands.rs:1275
 msgid "Insert column break"
 msgstr "Hasábtörés beszúrása"
 
-#: crates/desk-ui/src/commands.rs:1268
+#: crates/desk-ui/src/commands.rs:1278
 msgid "_Layout Break"
 msgstr "_Tördelési törés"
 
-#: crates/desk-ui/src/commands.rs:1269
+#: crates/desk-ui/src/commands.rs:1279
 msgid "Insert layout break"
 msgstr "Tördelési törés beszúrása"
 
-#: crates/desk-ui/src/commands.rs:1271
+#: crates/desk-ui/src/commands.rs:1281
 msgid "_Section Break"
 msgstr "_Szakasztörés"
 
-#: crates/desk-ui/src/commands.rs:1272
+#: crates/desk-ui/src/commands.rs:1282
 msgid "Insert section break"
 msgstr "Szakasztörés beszúrása"
 
-#: crates/desk-ui/src/commands.rs:1275
+#: crates/desk-ui/src/commands.rs:1285
 msgid "_Captured Pages…"
 msgstr "_Rögzített oldalak…"
 
-#: crates/desk-ui/src/commands.rs:1276
+#: crates/desk-ui/src/commands.rs:1286
 msgid "_Auto Page Numbers…"
 msgstr "_Automatikus oldalszámok…"
 
-#: crates/desk-ui/src/commands.rs:1277
+#: crates/desk-ui/src/commands.rs:1287
 msgid "Page _Number"
 msgstr "Oldal_szám"
 
-#: crates/desk-ui/src/commands.rs:1280
+#: crates/desk-ui/src/commands.rs:1290
 msgid "Page Co_unt"
 msgstr "Oldalak s_záma"
 
-#: crates/desk-ui/src/commands.rs:1283
+#: crates/desk-ui/src/commands.rs:1293
 msgid "_Date"
 msgstr "_Dátum"
 
-#: crates/desk-ui/src/commands.rs:1284
+#: crates/desk-ui/src/commands.rs:1294
 msgid "Date & Time"
 msgstr "Dátum és idő"
 
-#: crates/desk-ui/src/commands.rs:1286
+#: crates/desk-ui/src/commands.rs:1296
 msgid "_File Name"
 msgstr "_Fájlnév"
 
-#: crates/desk-ui/src/commands.rs:1287
+#: crates/desk-ui/src/commands.rs:1297
 msgid "Foot_note"
 msgstr "Lá_bjegyzet"
 
-#: crates/desk-ui/src/commands.rs:1290
+#: crates/desk-ui/src/commands.rs:1300
 msgid "Ne_xt Note"
 msgstr "Kö_vetkező jegyzet"
 
-#: crates/desk-ui/src/commands.rs:1291
+#: crates/desk-ui/src/commands.rs:1301
 msgid "Pre_vious Note"
 msgstr "E_lőző jegyzet"
 
-#: crates/desk-ui/src/commands.rs:1292
+#: crates/desk-ui/src/commands.rs:1302
 msgid "Update Table of C_ontents"
 msgstr "Tartalomjegyzék _frissítése"
 
-#: crates/desk-ui/src/commands.rs:1293
+#: crates/desk-ui/src/commands.rs:1303
 msgid "_Bookmark"
 msgstr "_Könyvjelző"
 
-#: crates/desk-ui/src/commands.rs:1298
+#: crates/desk-ui/src/commands.rs:1308
 msgid "Manage Bookmark _Suggestions"
 msgstr "Könyvjelző-_javaslatok kezelése"
 
-#: crates/desk-ui/src/commands.rs:1300
+#: crates/desk-ui/src/commands.rs:1310
 msgid "_Hyperlink"
 msgstr "H_iperhivatkozás"
 
-#: crates/desk-ui/src/commands.rs:1301
+#: crates/desk-ui/src/commands.rs:1311
 msgid "Add Link…"
 msgstr "Hivatkozás beszúrása…"
 
-#: crates/desk-ui/src/commands.rs:1303
+#: crates/desk-ui/src/commands.rs:1313
 msgid "Add _Linked Text Box"
 msgstr "_Csatolt szövegdoboz hozzáadása"
 
-#: crates/desk-ui/src/commands.rs:1304
-msgid "Draw with Pen"
-msgstr "Rajzolás tollal"
-
-#: crates/desk-ui/src/commands.rs:1304 crates/desk-ui/src/shape_popover.rs:147
-msgid "Pe_n"
-msgstr "_Toll"
-
-#: crates/desk-ui/src/commands.rs:1305
+#: crates/desk-ui/src/commands.rs:1314
 msgid "S_traight Connection Line"
 msgstr "_Egyenes összekötő vonal"
 
-#: crates/desk-ui/src/commands.rs:1308 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1317 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "_Íves összekötő vonal"
 
-#: crates/desk-ui/src/commands.rs:1312
+#: crates/desk-ui/src/commands.rs:1321
 msgid "Corn_er Connection Line"
 msgstr "Sarkos _összekötő vonal"
 
-#: crates/desk-ui/src/commands.rs:1314
+#: crates/desk-ui/src/commands.rs:1323
 msgid "Right Angle Connection Line"
 msgstr "Derékszögű összekötő vonal"
 
-#: crates/desk-ui/src/commands.rs:1315 crates/desk-ui/src/undo_names.rs:99
+#: crates/desk-ui/src/commands.rs:1324 crates/desk-ui/src/undo_names.rs:99
 msgid "Change Line Type"
 msgstr "Vonal típusának módosítása"
 
-#: crates/desk-ui/src/commands.rs:1316
+#: crates/desk-ui/src/commands.rs:1325
 msgid "Save as _Template…"
 msgstr "Mentés s_ablonként…"
 
-#: crates/desk-ui/src/commands.rs:1317
+#: crates/desk-ui/src/commands.rs:1326
 msgid "Convert to Page _Layout…"
 msgstr "Átalakítás oldalelrende_zéssé…"
 
-#: crates/desk-ui/src/commands.rs:1320
+#: crates/desk-ui/src/commands.rs:1329
 msgid "Convert to _Word Processing"
 msgstr "_Átalakítás szövegszerkesztéssé"
 
-#: crates/desk-ui/src/commands.rs:1323
+#: crates/desk-ui/src/commands.rs:1332
 msgid "_Find…"
 msgstr "Keres_és…"
 
-#: crates/desk-ui/src/commands.rs:1324
+#: crates/desk-ui/src/commands.rs:1333
 msgid "Play from _This Slide"
 msgstr "Lejátszás _ettől a diától"
 
-#: crates/desk-ui/src/commands.rs:1325
+#: crates/desk-ui/src/commands.rs:1334
 msgid "_Rehearse Slideshow"
 msgstr "Vetítés _próbája"
 
-#: crates/desk-ui/src/commands.rs:1326
+#: crates/desk-ui/src/commands.rs:1335
 msgid "Re_cord Slideshow…"
 msgstr "Vetítés _felvétele…"
 
-#: crates/desk-ui/src/commands.rs:1327
+#: crates/desk-ui/src/commands.rs:1336
 msgid "_Presenter Display"
 msgstr "Előadói _kijelző"
 
-#: crates/desk-ui/src/commands.rs:1328
+#: crates/desk-ui/src/commands.rs:1337
 msgid "Play in a _Window"
 msgstr "Lejátszás _ablakban"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1338
 msgid "_Outline"
 msgstr "Vá_zlat"
 
-#: crates/desk-ui/src/commands.rs:1330
+#: crates/desk-ui/src/commands.rs:1339
 msgid "_Master Slides"
 msgstr "_Mintadiák"
 
-#: crates/desk-ui/src/commands.rs:1331
+#: crates/desk-ui/src/commands.rs:1340
 msgid "Light _Table"
 msgstr "Fé_nyasztal"
 
-#: crates/desk-ui/src/commands.rs:1332 crates/desk-ui/src/commands.rs:1562
+#: crates/desk-ui/src/commands.rs:1341 crates/desk-ui/src/commands.rs:1571
 msgid "C_hart"
 msgstr "_Diagram"
 
-#: crates/desk-ui/src/commands.rs:1333
+#: crates/desk-ui/src/commands.rs:1342
 msgid "_Duplicate Slide"
 msgstr "Dia _kettőzése"
 
-#: crates/desk-ui/src/commands.rs:1334
+#: crates/desk-ui/src/commands.rs:1343
 msgid "_Delete Slide"
 msgstr "Dia _törlése"
 
-#: crates/desk-ui/src/commands.rs:1337
+#: crates/desk-ui/src/commands.rs:1346
 msgid "_Horizontally"
 msgstr "_Vízszintesen"
 
-#: crates/desk-ui/src/commands.rs:1340
+#: crates/desk-ui/src/commands.rs:1349
 msgid "_Vertically"
 msgstr "_Függőlegesen"
 
-#: crates/desk-ui/src/commands.rs:1341
+#: crates/desk-ui/src/commands.rs:1350
 msgid "_Evenly"
 msgstr "_Egyenletesen"
 
-#: crates/desk-ui/src/commands.rs:1342
+#: crates/desk-ui/src/commands.rs:1351
 msgid "Flip _Horizontally"
 msgstr "Tü_krözés vízszintesen"
 
-#: crates/desk-ui/src/commands.rs:1343
+#: crates/desk-ui/src/commands.rs:1352
 msgid "Flip _Vertically"
 msgstr "Tük_rözés függőlegesen"
 
-#: crates/desk-ui/src/commands.rs:1344
+#: crates/desk-ui/src/commands.rs:1353
 msgid "Make _Editable"
 msgstr "Szerkeszthet_ővé tétel"
 
-#: crates/desk-ui/src/commands.rs:1345 crates/desk-ui/src/undo_names.rs:225
+#: crates/desk-ui/src/commands.rs:1354 crates/desk-ui/src/undo_names.rs:225
 msgid "Make Sharp Point"
 msgstr "Átalakítás sarokponttá"
 
-#: crates/desk-ui/src/commands.rs:1346 crates/desk-ui/src/undo_names.rs:226
+#: crates/desk-ui/src/commands.rs:1355 crates/desk-ui/src/undo_names.rs:226
 msgid "Make Smooth Point"
 msgstr "Átalakítás sima ponttá"
 
-#: crates/desk-ui/src/commands.rs:1347 crates/desk-ui/src/undo_names.rs:227
+#: crates/desk-ui/src/commands.rs:1356 crates/desk-ui/src/undo_names.rs:227
 msgid "Make Bézier Point"
 msgstr "Átalakítás Bézier-ponttá"
 
-#: crates/desk-ui/src/commands.rs:1349 crates/desk-ui/src/undo_names.rs:228
+#: crates/desk-ui/src/commands.rs:1358 crates/desk-ui/src/undo_names.rs:228
 msgid "Join"
 msgstr "Egyesítés"
 
-#: crates/desk-ui/src/commands.rs:1350 crates/desk-ui/src/undo_names.rs:229
+#: crates/desk-ui/src/commands.rs:1359 crates/desk-ui/src/undo_names.rs:229
 msgid "Split Path"
 msgstr "Útvonal felosztása"
 
-#: crates/desk-ui/src/commands.rs:1351 crates/desk-ui/src/undo_names.rs:230
+#: crates/desk-ui/src/commands.rs:1360 crates/desk-ui/src/undo_names.rs:230
 msgid "Close Path"
 msgstr "Útvonal lezárása"
 
-#: crates/desk-ui/src/commands.rs:1352
+#: crates/desk-ui/src/commands.rs:1361
 msgid "Smoo_th Path"
 msgstr "Útvonal _simítása"
 
-#: crates/desk-ui/src/commands.rs:1353
+#: crates/desk-ui/src/commands.rs:1362
 msgid "Sha_rpen Path"
 msgstr "Út_vonal élesítése"
 
-#: crates/desk-ui/src/commands.rs:1356
+#: crates/desk-ui/src/commands.rs:1365
 msgid "_Reset Text and Object Handles"
 msgstr "Szöve_g- és objektumfogantyúk visszaállítása"
 
-#: crates/desk-ui/src/commands.rs:1359
+#: crates/desk-ui/src/commands.rs:1368
 msgid "Un_mask"
 msgstr "_Maszk eltávolítása"
 
-#: crates/desk-ui/src/commands.rs:1366
+#: crates/desk-ui/src/commands.rs:1375
 msgid "Add row above"
 msgstr "Sor hozzáadása fölé"
 
-#: crates/desk-ui/src/commands.rs:1371
+#: crates/desk-ui/src/commands.rs:1380
 msgid "Add Row _Above"
 msgstr "Sor hozzáadása _fölé"
 
-#: crates/desk-ui/src/commands.rs:1375
+#: crates/desk-ui/src/commands.rs:1384
 msgid "Add row below"
 msgstr "Sor hozzáadása alá"
 
-#: crates/desk-ui/src/commands.rs:1380
+#: crates/desk-ui/src/commands.rs:1389
 msgid "Add Row _Below"
 msgstr "_Sor hozzáadása alá"
 
-#: crates/desk-ui/src/commands.rs:1382
+#: crates/desk-ui/src/commands.rs:1391
 msgid "_Delete Row"
 msgstr "Sor _törlése"
 
-#: crates/desk-ui/src/commands.rs:1385
+#: crates/desk-ui/src/commands.rs:1394
 msgid "Add column before"
 msgstr "Oszlop hozzáadása elé"
 
-#: crates/desk-ui/src/commands.rs:1390
+#: crates/desk-ui/src/commands.rs:1399
 msgid "Add Column B_efore"
 msgstr "Oszlop _hozzáadása elé"
 
-#: crates/desk-ui/src/commands.rs:1394
+#: crates/desk-ui/src/commands.rs:1403
 msgid "Add column after"
 msgstr "Oszlop hozzáadása mögé"
 
-#: crates/desk-ui/src/commands.rs:1399
+#: crates/desk-ui/src/commands.rs:1408
 msgid "Add Column A_fter"
 msgstr "Oszlop hozzáadása _mögé"
 
-#: crates/desk-ui/src/commands.rs:1401
+#: crates/desk-ui/src/commands.rs:1410
 msgid "Delete Co_lumn"
 msgstr "Os_zlop törlése"
 
-#: crates/desk-ui/src/commands.rs:1402
+#: crates/desk-ui/src/commands.rs:1411
 msgid "C_lear"
 msgstr "_Kiürítés"
 
-#: crates/desk-ui/src/commands.rs:1403
+#: crates/desk-ui/src/commands.rs:1412
 msgid "Clear All"
 msgstr "Az összes törlése"
 
-#: crates/desk-ui/src/commands.rs:1405
+#: crates/desk-ui/src/commands.rs:1414
 msgid "Sort _Ascending"
 msgstr "_Rendezés növekvő sorrendbe"
 
-#: crates/desk-ui/src/commands.rs:1406
+#: crates/desk-ui/src/commands.rs:1415
 msgid "Sort _Descending"
 msgstr "Rendezés _csökkenő sorrendbe"
 
-#: crates/desk-ui/src/commands.rs:1407
+#: crates/desk-ui/src/commands.rs:1416
 msgid "_Merge Cells"
 msgstr "Cellák _egyesítése"
 
-#: crates/desk-ui/src/commands.rs:1408
+#: crates/desk-ui/src/commands.rs:1417
 msgid "Autofill _Down"
 msgstr "Kitöltés _lefelé"
 
-#: crates/desk-ui/src/commands.rs:1409
+#: crates/desk-ui/src/commands.rs:1418
 msgid "Autofill _Right"
 msgstr "Kitöltés _jobbra"
 
-#: crates/desk-ui/src/commands.rs:1410 crates/desk-ui/src/undo_names.rs:123
+#: crates/desk-ui/src/commands.rs:1419 crates/desk-ui/src/undo_names.rs:123
 msgid "Break Apart"
 msgstr "Szétbontás"
 
-#: crates/desk-ui/src/commands.rs:1411
+#: crates/desk-ui/src/commands.rs:1420
 msgid "Save to My Shapes…"
 msgstr "Mentés a saját alakzatokhoz…"
 
-#: crates/desk-ui/src/commands.rs:1412
+#: crates/desk-ui/src/commands.rs:1421
 msgid "Move to Section _Master"
 msgstr "Mozgatás a szakasz _mintájára"
 
-#: crates/desk-ui/src/commands.rs:1414
+#: crates/desk-ui/src/commands.rs:1423
 msgid "Move Object to Section Layout"
 msgstr "Objektum áthelyezése a szakasz elrendezésébe"
 
-#: crates/desk-ui/src/commands.rs:1416
+#: crates/desk-ui/src/commands.rs:1425
 msgid "Move to _Page"
 msgstr "Mozgatás az _oldalra"
 
-#: crates/desk-ui/src/commands.rs:1419
+#: crates/desk-ui/src/commands.rs:1428
 msgid "Make Background Objects _Selectable"
 msgstr "Háttérobjekt_umok kijelölhetővé tétele"
 
-#: crates/desk-ui/src/commands.rs:1424
+#: crates/desk-ui/src/commands.rs:1433
 msgid "Make Master _Objects Selectable"
 msgstr "Mi_ntaobjektumok kijelölhetővé tétele"
 
-#: crates/desk-ui/src/commands.rs:1427
+#: crates/desk-ui/src/commands.rs:1436
 msgid "Make Layout Objects Selectable"
 msgstr "Az elrendezés objektumai legyenek kijelölhetők"
 
-#: crates/desk-ui/src/commands.rs:1429 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1438 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "K_iemelés"
 
-#: crates/desk-ui/src/commands.rs:1432
+#: crates/desk-ui/src/commands.rs:1441
 msgid "_Remove Highlights and Comments"
 msgstr "Kiemelé_sek és megjegyzések eltávolítása"
 
-#: crates/desk-ui/src/commands.rs:1435
+#: crates/desk-ui/src/commands.rs:1444
 msgid "Delete _Page…"
 msgstr "Ol_dal törlése…"
 
-#: crates/desk-ui/src/commands.rs:1436
+#: crates/desk-ui/src/commands.rs:1445
 msgid "No Guesses Found"
 msgstr "Nincs javaslat"
 
-#: crates/desk-ui/src/commands.rs:1437
+#: crates/desk-ui/src/commands.rs:1446
 msgid "_Automatically Update on Open"
 msgstr "Automatikus frissítés meg_nyitáskor"
 
-#: crates/desk-ui/src/commands.rs:1438
+#: crates/desk-ui/src/commands.rs:1447
 msgid "Show _Directory Path"
 msgstr "Ma_ppa útvonalának megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1441
+#: crates/desk-ui/src/commands.rs:1450
 msgid "Always Show File_name Extension"
 msgstr "Fájlnév-kiterjesztés _mindig látható"
 
-#: crates/desk-ui/src/commands.rs:1443
+#: crates/desk-ui/src/commands.rs:1452
 msgid "Use as _Sender Field"
 msgstr "Hasz_nálat feladómezőként"
 
-#: crates/desk-ui/src/commands.rs:1444
+#: crates/desk-ui/src/commands.rs:1453
 msgid "Fill With _My Card"
 msgstr "Kitöltés a sa_ját névjegyemmel"
 
-#: crates/desk-ui/src/commands.rs:1445
+#: crates/desk-ui/src/commands.rs:1454
 msgid "Single _Line Address"
 msgstr "Egysoros _cím"
 
-#: crates/desk-ui/src/commands.rs:1446
+#: crates/desk-ui/src/commands.rs:1455
 msgid "_Fonts…"
 msgstr "Betűkés_zletek…"
 
-#: crates/desk-ui/src/commands.rs:1447
+#: crates/desk-ui/src/commands.rs:1456
 msgid "P_honetic Guide Text…"
 msgstr "_Fonetikus segédszöveg…"
 
-#: crates/desk-ui/src/commands.rs:1450
+#: crates/desk-ui/src/commands.rs:1459
 msgid "_Remove Phonetic Guide Text"
 msgstr "F_onetikus segédszöveg eltávolítása"
 
-#: crates/desk-ui/src/commands.rs:1453 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:1462 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "Mó_dosítások követése"
 
-#: crates/desk-ui/src/commands.rs:1454
+#: crates/desk-ui/src/commands.rs:1463
 msgid "Acc_ept Change"
 msgstr "Mó_dosítás elfogadása"
 
-#: crates/desk-ui/src/commands.rs:1457
+#: crates/desk-ui/src/commands.rs:1466
 msgid "Re_ject Change"
 msgstr "Módosít_ás elutasítása"
 
-#: crates/desk-ui/src/commands.rs:1460 crates/desk-ui/src/window.rs:5177
+#: crates/desk-ui/src/commands.rs:1469 crates/desk-ui/src/window.rs:5177
 msgid "_Accept All Changes"
 msgstr "_Minden módosítás elfogadása"
 
-#: crates/desk-ui/src/commands.rs:1461 crates/desk-ui/src/window.rs:5176
+#: crates/desk-ui/src/commands.rs:1470 crates/desk-ui/src/window.rs:5176
 msgid "_Reject All Changes"
 msgstr "Minden módosítás _elutasítása"
 
-#: crates/desk-ui/src/commands.rs:1462
+#: crates/desk-ui/src/commands.rs:1471
 msgid "_Save a Copy as Final…"
 msgstr "Másol_at mentése véglegesként…"
 
-#: crates/desk-ui/src/commands.rs:1463
+#: crates/desk-ui/src/commands.rs:1472
 msgid "Convert _Quotes"
 msgstr "_Idézőjelek átalakítása"
 
-#: crates/desk-ui/src/commands.rs:1464
+#: crates/desk-ui/src/commands.rs:1473
 msgid "Make _Upper Case"
 msgstr "_Nagybetűssé alakítás"
 
-#: crates/desk-ui/src/commands.rs:1465
+#: crates/desk-ui/src/commands.rs:1474
 msgid "Make _Lower Case"
 msgstr "Kis_betűssé alakítás"
 
-#: crates/desk-ui/src/commands.rs:1466
+#: crates/desk-ui/src/commands.rs:1475
 msgid "_Capitalize"
 msgstr "N_agy kezdőbetű"
 
-#: crates/desk-ui/src/commands.rs:1469
+#: crates/desk-ui/src/commands.rs:1478
 msgid "Check Spelling While _Typing"
 msgstr "Helyesírás-ellenőrzés _gépelés közben"
 
-#: crates/desk-ui/src/commands.rs:1473
+#: crates/desk-ui/src/commands.rs:1482
 msgid "Check _Grammar While Typing"
 msgstr "_Nyelvtan-ellenőrzés gépelés közben"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1486
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Keresés a _szótárban és a szinonimaszótárban"
 
-#: crates/desk-ui/src/commands.rs:1479
+#: crates/desk-ui/src/commands.rs:1488
 msgid "Search the _Web"
 msgstr "Keresés a _weben"
 
-#: crates/desk-ui/src/commands.rs:1480
+#: crates/desk-ui/src/commands.rs:1489
 msgid "Search in Wi_kipedia"
 msgstr "K_eresés a Wikipédiában"
 
-#: crates/desk-ui/src/commands.rs:1481
+#: crates/desk-ui/src/commands.rs:1490
 msgid "Show _Statistics"
 msgstr "St_atisztika megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1491
 msgid "_Strikethrough"
 msgstr "Áth_úzás"
 
-#: crates/desk-ui/src/commands.rs:1483
+#: crates/desk-ui/src/commands.rs:1492
 msgid "_Right to Left"
 msgstr "_Jobbról balra"
 
-#: crates/desk-ui/src/commands.rs:1484
+#: crates/desk-ui/src/commands.rs:1493
 msgid "_Instant Alpha"
 msgstr "_Azonnali alfa"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1494
 msgid "Reapply _Defaults to Selection"
 msgstr "A_lapértékek újra a kijelölésre"
 
-#: crates/desk-ui/src/commands.rs:1488
+#: crates/desk-ui/src/commands.rs:1497
 msgid "Set as Default _Text Box Appearance"
 msgstr "_Beállítás alapértelmezett szövegdoboz-megjelenésként"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1500
 msgid "Show Co_nnection Lines"
 msgstr "Összekötő _vonalak megjelenítése"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1501
 msgid "_First Slide"
 msgstr "_Első dia"
 
-#: crates/desk-ui/src/commands.rs:1493
+#: crates/desk-ui/src/commands.rs:1502
 msgid "_Last Slide"
 msgstr "_Utolsó dia"
 
-#: crates/desk-ui/src/commands.rs:1494
+#: crates/desk-ui/src/commands.rs:1503
 msgid "_First Page"
 msgstr "Első _oldal"
 
-#: crates/desk-ui/src/commands.rs:1497
+#: crates/desk-ui/src/commands.rs:1506
 msgid "_Last Page"
 msgstr "Utolsó ol_dal"
 
-#: crates/desk-ui/src/commands.rs:1500
+#: crates/desk-ui/src/commands.rs:1509
 msgid "Zoom to Fit _Content"
 msgstr "Nagyítás a _tartalomhoz"
 
-#: crates/desk-ui/src/commands.rs:1501
+#: crates/desk-ui/src/commands.rs:1510
 msgid "_Auto-Center"
 msgstr "_Automatikus középre igazítás"
 
-#: crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:1513
 msgid "_Update Style from Selection"
 msgstr "Stílus _frissítése a kijelölésből"
 
-#: crates/desk-ui/src/commands.rs:1506 crates/desk-ui/src/commands.rs:1551
+#: crates/desk-ui/src/commands.rs:1515 crates/desk-ui/src/commands.rs:1560
 msgid "_New Style from Selection"
 msgstr "Új _stílus a kijelölésből"
 
-#: crates/desk-ui/src/commands.rs:1507
+#: crates/desk-ui/src/commands.rs:1516
 msgid "Define as _Default Style"
 msgstr "Beállítás _alapértelmezett stílusként"
 
-#: crates/desk-ui/src/commands.rs:1508 crates/desk-ui/src/commands.rs:1524
+#: crates/desk-ui/src/commands.rs:1517 crates/desk-ui/src/commands.rs:1533
 msgid "_Rename Style…"
 msgstr "Stílus át_nevezése…"
 
-#: crates/desk-ui/src/commands.rs:1509
+#: crates/desk-ui/src/commands.rs:1518
 msgid "De_lete Style"
 msgstr "Stílus _törlése"
 
-#: crates/desk-ui/src/commands.rs:1512
+#: crates/desk-ui/src/commands.rs:1521
 msgid "New _Paragraph Style from Selection…"
 msgstr "Új _bekezdésstílus a kijelölésből…"
 
-#: crates/desk-ui/src/commands.rs:1516
+#: crates/desk-ui/src/commands.rs:1525
 msgid "New _Character Style from Selection…"
 msgstr "Új _karakterstílus a kijelölésből…"
 
-#: crates/desk-ui/src/commands.rs:1518
+#: crates/desk-ui/src/commands.rs:1527
 msgid "New _List Style from Selection…"
 msgstr "Új _listastílus a kijelölésből…"
 
-#: crates/desk-ui/src/commands.rs:1519
+#: crates/desk-ui/src/commands.rs:1528
 msgid "Re_define Style from Selection"
 msgstr "Stílus újra_definiálása a kijelölésből"
 
-#: crates/desk-ui/src/commands.rs:1520
+#: crates/desk-ui/src/commands.rs:1529
 msgid "Re_vert to Defined Style"
 msgstr "_Visszaállítás a definiált stílusra"
 
-#: crates/desk-ui/src/commands.rs:1521
+#: crates/desk-ui/src/commands.rs:1530
 msgid "_Select All Uses"
 msgstr "Minden _használat kijelölése"
 
-#: crates/desk-ui/src/commands.rs:1522
+#: crates/desk-ui/src/commands.rs:1531
 msgid "Re_place All Uses…"
 msgstr "Minden használat _cseréje…"
 
-#: crates/desk-ui/src/commands.rs:1523
+#: crates/desk-ui/src/commands.rs:1532
 msgid "_Following Paragraph Style…"
 msgstr "_Következő bekezdés stílusa…"
 
-#: crates/desk-ui/src/commands.rs:1525
+#: crates/desk-ui/src/commands.rs:1534
 msgid "_Delete Style…"
 msgstr "Stílus _törlése…"
 
-#: crates/desk-ui/src/commands.rs:1529
+#: crates/desk-ui/src/commands.rs:1538
 msgid "D_uplicate"
 msgstr "K_ettőzés"
 
-#: crates/desk-ui/src/commands.rs:1532
+#: crates/desk-ui/src/commands.rs:1541
 msgid "_One Page"
 msgstr "_Egy oldal"
 
-#: crates/desk-ui/src/commands.rs:1533
+#: crates/desk-ui/src/commands.rs:1542
 msgid "_Two Pages"
 msgstr "_Két oldal"
 
-#: crates/desk-ui/src/commands.rs:1534
+#: crates/desk-ui/src/commands.rs:1543
 msgid "Unite Shapes"
 msgstr "Alakzatok egyesítése"
 
-#: crates/desk-ui/src/commands.rs:1535
+#: crates/desk-ui/src/commands.rs:1544
 msgid "Intersect Shapes"
 msgstr "Alakzatok metszete"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1545
 msgid "Subtract Shapes"
 msgstr "Alakzatok kivonása"
 
-#: crates/desk-ui/src/commands.rs:1537
+#: crates/desk-ui/src/commands.rs:1546
 msgid "Exclude Shapes"
 msgstr "Alakzatok kizárása"
 
-#: crates/desk-ui/src/commands.rs:1538
+#: crates/desk-ui/src/commands.rs:1547
 msgid "_Ignore Spelling"
 msgstr "Helyesírás _figyelmen kívül hagyása"
 
-#: crates/desk-ui/src/commands.rs:1539
+#: crates/desk-ui/src/commands.rs:1548
 msgid "_Learn Spelling"
 msgstr "_Helyesírás megtanulása"
 
-#: crates/desk-ui/src/commands.rs:1540
+#: crates/desk-ui/src/commands.rs:1549
 msgid "Never _Hyphenate"
 msgstr "Soha ne legyen _elválasztva"
 
-#: crates/desk-ui/src/commands.rs:1541
+#: crates/desk-ui/src/commands.rs:1550
 msgid "Allow _Hyphenation"
 msgstr "_Elválasztás engedélyezése"
 
-#: crates/desk-ui/src/commands.rs:1542
+#: crates/desk-ui/src/commands.rs:1551
 msgid "Set Pass_word…"
 msgstr "_Jelszó beállítása…"
 
-#: crates/desk-ui/src/commands.rs:1543
+#: crates/desk-ui/src/commands.rs:1552
 msgid "Change Pass_word…"
 msgstr "_Jelszó módosítása…"
 
-#: crates/desk-ui/src/commands.rs:1544
+#: crates/desk-ui/src/commands.rs:1553
 msgid "Page _Templates…"
 msgstr "Ol_dalsablonok…"
 
-#: crates/desk-ui/src/commands.rs:1545
+#: crates/desk-ui/src/commands.rs:1554
 msgid "_Reapply Page Template"
 msgstr "_Oldalsablon újraalkalmazása"
 
-#: crates/desk-ui/src/commands.rs:1548
+#: crates/desk-ui/src/commands.rs:1557
 msgid "_Mail Merge…"
 msgstr "_Körlevél…"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1562
 msgid "_About {app}"
 msgstr "A(z) {app} névjeg_ye"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1565
 msgid "_Zoom"
 msgstr "Nag_yítás"
 
-#: crates/desk-ui/src/commands.rs:1558
+#: crates/desk-ui/src/commands.rs:1567
 msgid "_Align Objects"
 msgstr "Obj_ektumok igazítása"
 
-#: crates/desk-ui/src/commands.rs:1559
+#: crates/desk-ui/src/commands.rs:1568
 msgid "Mask with S_hape"
 msgstr "Masz_kolás alakzattal"
 
-#: crates/desk-ui/src/commands.rs:1560
+#: crates/desk-ui/src/commands.rs:1569
 msgid "_Author Color"
 msgstr "Szerző szí_ne"
 
-#: crates/desk-ui/src/commands.rs:1561
+#: crates/desk-ui/src/commands.rs:1570
 msgid "Change _Markup"
 msgstr "Jelölések _módosítása"
 
-#: crates/desk-ui/src/commands.rs:1563
+#: crates/desk-ui/src/commands.rs:1572
 msgid "S_hape"
 msgstr "_Alakzat"
 
-#: crates/desk-ui/src/commands.rs:1564
+#: crates/desk-ui/src/commands.rs:1573
 msgid "_Table of Contents"
 msgstr "_Tartalomjegyzék"
 
-#: crates/desk-ui/src/commands.rs:1567
+#: crates/desk-ui/src/commands.rs:1576
 msgid "Previous or Next Place"
 msgstr "Előző vagy következő hely"
 
-#: crates/desk-ui/src/commands.rs:1570
+#: crates/desk-ui/src/commands.rs:1579
 msgid "Navigate _By"
 msgstr "Navi_gálás eszerint"
 
-#: crates/desk-ui/src/commands.rs:1571
+#: crates/desk-ui/src/commands.rs:1580
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Szavak száma"
 
-#: crates/desk-ui/src/commands.rs:1572
+#: crates/desk-ui/src/commands.rs:1581
 msgid "_Wrap"
 msgstr "Kö_rbefuttatás"
 
-#: crates/desk-ui/src/commands.rs:1573
+#: crates/desk-ui/src/commands.rs:1582
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:117 crates/desk-ui/src/format_pane.rs:127
 #: crates/desk-ui/src/styles_drawer.rs:585 crates/desk-ui/src/undo_names.rs:148
 msgid "Paragraph Style"
 msgstr "Bekezdésstílus"
 
-#: crates/desk-ui/src/commands.rs:1574
+#: crates/desk-ui/src/commands.rs:1583
 msgid "C_haracter Style"
 msgstr "Ka_rakterstílus"
 
-#: crates/desk-ui/src/commands.rs:1575
+#: crates/desk-ui/src/commands.rs:1584
 msgid "L_ist"
 msgstr "List_a"
 
-#: crates/desk-ui/src/commands.rs:1576
+#: crates/desk-ui/src/commands.rs:1585
 msgid "_Line Spacing"
 msgstr "_Sorköz"
 
-#: crates/desk-ui/src/commands.rs:1577
+#: crates/desk-ui/src/commands.rs:1586
 msgid "Col_umns"
 msgstr "_Hasábok"
 
-#: crates/desk-ui/src/commands.rs:1578 crates/desk-ui/src/spelling_window.rs:55
+#: crates/desk-ui/src/commands.rs:1587 crates/desk-ui/src/spelling_window.rs:55
 msgid "Guesses"
 msgstr "Javaslatok"
 
-#: crates/desk-ui/src/commands.rs:1579
+#: crates/desk-ui/src/commands.rs:1588
 msgid "Number _Format"
 msgstr "Szá_mformátum"
 
-#: crates/desk-ui/src/commands.rs:1580
+#: crates/desk-ui/src/commands.rs:1589
 msgid "Date and Time _Format"
 msgstr "Dátu_m- és időformátum"
 
-#: crates/desk-ui/src/commands.rs:1581
+#: crates/desk-ui/src/commands.rs:1590
 msgid "Change _Field"
 msgstr "Mező _módosítása"
 
-#: crates/desk-ui/src/commands.rs:1582
+#: crates/desk-ui/src/commands.rs:1591
 msgid "_Sender Field"
 msgstr "_Feladó mező"
 
-#: crates/desk-ui/src/commands.rs:1583
+#: crates/desk-ui/src/commands.rs:1592
 msgid "_Mail Merge Field"
 msgstr "_Körlevélmező"
 
-#: crates/desk-ui/src/commands.rs:1584 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:1593 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:151
 msgid "Populate With"
 msgstr "Kitöltés ezzel"
 
-#: crates/desk-ui/src/commands.rs:1585
+#: crates/desk-ui/src/commands.rs:1594
 msgid "_Shortcut"
 msgstr "_Gyorsbillentyű"
 
-#: crates/desk-ui/src/commands.rs:1733 crates/desk-ui/src/window.rs:5833
+#: crates/desk-ui/src/commands.rs:1742 crates/desk-ui/src/window.rs:5833
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Oldalak"
 
-#: crates/desk-ui/src/commands.rs:1734
+#: crates/desk-ui/src/commands.rs:1743
 msgid "Sheets and Tables"
 msgstr "Munkalapok és táblázatok"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1744
 msgid "Slides"
 msgstr "Diák"
 
@@ -3598,7 +3602,7 @@ msgid "Highlight"
 msgstr "Kiemelés"
 
 #: crates/desk-ui/src/compact.rs:55 crates/desk-ui/src/preferences.rs:79
-#: crates/desk-ui/src/preferences.rs:1049
+#: crates/desk-ui/src/preferences.rs:1064
 msgid "pt"
 msgstr "pt"
 
@@ -3836,7 +3840,7 @@ msgid ","
 msgstr " "
 
 #: crates/desk-ui/src/document_controls.rs:136
-#: crates/desk-ui/src/preferences.rs:1606
+#: crates/desk-ui/src/preferences.rs:1621
 msgid "{n} word"
 msgid_plural "{n} words"
 msgstr[0] "{n} szó"
@@ -4021,7 +4025,7 @@ msgstr "Rajzeszközök"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1169
+#: crates/desk-ui/src/fill_rows.rs:593 crates/desk-ui/src/preferences.rs:1184
 msgid "Color"
 msgstr "Szín"
 
@@ -5337,7 +5341,7 @@ msgstr "Gyűjtemény"
 msgid "Typeface"
 msgstr "Betűstílus"
 
-#: crates/desk-ui/src/fonts.rs:446 crates/desk-ui/src/preferences.rs:1477
+#: crates/desk-ui/src/fonts.rs:446 crates/desk-ui/src/preferences.rs:1492
 #: crates/desk-ui/src/undo_names.rs:214
 msgid "Font Size"
 msgstr "Betűméret"
@@ -5496,8 +5500,8 @@ msgid "A web page, an email or a bookmark"
 msgstr "Weboldal, e-mail vagy könyvjelző"
 
 #: crates/desk-ui/src/format_pane.rs:326 crates/desk-ui/src/format_pane.rs:329
-#: crates/desk-ui/src/object_styles_pane.rs:155
-#: crates/desk-ui/src/object_styles_pane.rs:158
+#: crates/desk-ui/src/object_styles_pane.rs:173
+#: crates/desk-ui/src/object_styles_pane.rs:176
 msgid "New Style from Selection"
 msgstr "Új stílus a kijelölésből"
 
@@ -5730,10 +5734,10 @@ msgid "Show"
 msgstr "Megjelenítés"
 
 #: crates/desk-ui/src/gallery_pane.rs:268
-#: crates/desk-ui/src/preferences.rs:1656
-#: crates/desk-ui/src/preferences.rs:1660
-#: crates/desk-ui/src/preferences.rs:1720
-#: crates/desk-ui/src/preferences.rs:1724
+#: crates/desk-ui/src/preferences.rs:1671
+#: crates/desk-ui/src/preferences.rs:1675
+#: crates/desk-ui/src/preferences.rs:1735
+#: crates/desk-ui/src/preferences.rs:1739
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -7297,20 +7301,20 @@ msgstr "Vékony szegély"
 msgid "Photo"
 msgstr "Fénykép"
 
-#: crates/desk-ui/src/object_styles_pane.rs:243
-#: crates/desk-ui/src/object_styles_pane.rs:247
+#: crates/desk-ui/src/object_styles_pane.rs:250
+#: crates/desk-ui/src/object_styles_pane.rs:254
 msgid "Style Commands"
 msgstr "Stílusparancsok"
 
-#: crates/desk-ui/src/object_styles_pane.rs:250
+#: crates/desk-ui/src/object_styles_pane.rs:257
 msgid "Object Styles"
 msgstr "Objektumstílusok"
 
-#: crates/desk-ui/src/object_styles_pane.rs:277
+#: crates/desk-ui/src/object_styles_pane.rs:284
 msgid "default"
 msgstr "alapértelmezett"
 
-#: crates/desk-ui/src/object_styles_pane.rs:280
+#: crates/desk-ui/src/object_styles_pane.rs:287
 msgid "No style"
 msgstr "Nincs stílus"
 
@@ -7712,332 +7716,332 @@ msgstr "Azonnal"
 msgid "Never Open"
 msgstr "Soha"
 
-#: crates/desk-ui/src/preferences.rs:911
+#: crates/desk-ui/src/preferences.rs:922
 msgid "General"
 msgstr "Általános"
 
-#: crates/desk-ui/src/preferences.rs:916
+#: crates/desk-ui/src/preferences.rs:927
 msgid "For New Documents"
 msgstr "Új dokumentumokhoz"
 
-#: crates/desk-ui/src/preferences.rs:917
+#: crates/desk-ui/src/preferences.rs:928
 msgid "For New Spreadsheets"
 msgstr "Új munkafüzetekhez"
 
-#: crates/desk-ui/src/preferences.rs:918
+#: crates/desk-ui/src/preferences.rs:929
 msgid "For New Presentations"
 msgstr "Új bemutatókhoz"
 
-#: crates/desk-ui/src/preferences.rs:930
+#: crates/desk-ui/src/preferences.rs:941
 msgid "Editing"
 msgstr "Szerkesztés"
 
-#: crates/desk-ui/src/preferences.rs:932
+#: crates/desk-ui/src/preferences.rs:943
 msgid "Show Size and Position When Moving Objects"
 msgstr "Méret és helyzet megjelenítése objektumok mozgatásakor"
 
-#: crates/desk-ui/src/preferences.rs:938
+#: crates/desk-ui/src/preferences.rs:949
 msgid "Curves Default to Bézier"
 msgstr "Alapértelmezetten Bézier-görbék"
 
-#: crates/desk-ui/src/preferences.rs:941
+#: crates/desk-ui/src/preferences.rs:956
 msgid "Show Word Count"
 msgstr "Szavak számának megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:949
+#: crates/desk-ui/src/preferences.rs:964
 msgid "Use Header Names as Labels"
 msgstr "Fejlécek nevének használata címkeként"
 
-#: crates/desk-ui/src/preferences.rs:953
+#: crates/desk-ui/src/preferences.rs:968
 msgid "Show Suggestions When Editing Cells"
 msgstr "Javaslatok megjelenítése cellák szerkesztésekor"
 
-#: crates/desk-ui/src/preferences.rs:957
+#: crates/desk-ui/src/preferences.rs:972
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr "Elrendezések megjelenítése dia hozzáadásakor"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:976
 msgid "Move Objects Aside as Tables Grow"
 msgstr "Objektumok félretolása a táblázatok növekedésekor"
 
-#: crates/desk-ui/src/preferences.rs:962
+#: crates/desk-ui/src/preferences.rs:977
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr ""
 "A táblázathoz adott sorok és oszlopok eltolják a mellette és alatta lévő "
 "objektumokat"
 
-#: crates/desk-ui/src/preferences.rs:968
+#: crates/desk-ui/src/preferences.rs:983
 msgid "Optimize Movies and Sounds"
 msgstr "Filmek és hangok optimalizálása"
 
-#: crates/desk-ui/src/preferences.rs:969
+#: crates/desk-ui/src/preferences.rs:984
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr ""
 "Beszúráskor kisebbé teszi őket, ahogy a telefonok és táblagépek lejátsszák"
 
-#: crates/desk-ui/src/preferences.rs:977 crates/desk-ui/src/window.rs:4466
+#: crates/desk-ui/src/preferences.rs:992 crates/desk-ui/src/window.rs:4466
 msgid "View"
 msgstr "Nézet"
 
-#: crates/desk-ui/src/preferences.rs:981
+#: crates/desk-ui/src/preferences.rs:996
 msgid "Invisibles"
 msgstr "Rejtett karakterek"
 
-#: crates/desk-ui/src/preferences.rs:989
+#: crates/desk-ui/src/preferences.rs:1004
 msgid "Open New Documents in Screen View"
 msgstr "Új dokumentumok megnyitása képernyőnézetben"
 
-#: crates/desk-ui/src/preferences.rs:990
+#: crates/desk-ui/src/preferences.rs:1005
 msgid "The text flows to the width of the window, without pages"
 msgstr "A szöveg az ablak szélességéhez igazodik, oldalak nélkül"
 
-#: crates/desk-ui/src/preferences.rs:996
+#: crates/desk-ui/src/preferences.rs:1011
 msgid "Show Document Warnings"
 msgstr "Dokumentumfigyelmeztetések megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:997
+#: crates/desk-ui/src/preferences.rs:1012
 msgid "When a document opens with problems"
 msgstr "Ha egy dokumentum problémákkal nyílik meg"
 
-#: crates/desk-ui/src/preferences.rs:1003
+#: crates/desk-ui/src/preferences.rs:1018
 msgid "Include Preview in Document"
 msgstr "Előnézet a dokumentumban"
 
-#: crates/desk-ui/src/preferences.rs:1004
+#: crates/desk-ui/src/preferences.rs:1019
 msgid "A picture of the first page, which file managers show"
 msgstr "Kép az első oldalról, amelyet a fájlkezelők mutatnak"
 
-#: crates/desk-ui/src/preferences.rs:1032
+#: crates/desk-ui/src/preferences.rs:1047
 msgid "Default Zoom"
 msgstr "Alapértelmezett nagyítás"
 
-#: crates/desk-ui/src/preferences.rs:1051
+#: crates/desk-ui/src/preferences.rs:1066
 msgid "Text Size"
 msgstr "Szövegméret"
 
-#: crates/desk-ui/src/preferences.rs:1081
+#: crates/desk-ui/src/preferences.rs:1096
 msgid "Slideshow"
 msgstr "Diavetítés"
 
-#: crates/desk-ui/src/preferences.rs:1085
+#: crates/desk-ui/src/preferences.rs:1100
 msgid "Playing"
 msgstr "Lejátszás"
 
-#: crates/desk-ui/src/preferences.rs:1086
+#: crates/desk-ui/src/preferences.rs:1101
 msgid "Scale Slideshow to Fit the Display"
 msgstr "Vetítés igazítása a kijelzőhöz"
 
-#: crates/desk-ui/src/preferences.rs:1087
+#: crates/desk-ui/src/preferences.rs:1102
 msgid "Play Movies and Sounds Across Slides"
 msgstr "Filmek és hangok lejátszása több dián át"
 
-#: crates/desk-ui/src/preferences.rs:1089
+#: crates/desk-ui/src/preferences.rs:1104
 msgid "Show the Pointer Only on a Link or a Movie"
 msgstr "Mutató megjelenítése csak hivatkozás vagy film fölött"
 
-#: crates/desk-ui/src/preferences.rs:1093
+#: crates/desk-ui/src/preferences.rs:1108
 msgid "Pointer"
 msgstr "Mutató"
 
-#: crates/desk-ui/src/preferences.rs:1094
+#: crates/desk-ui/src/preferences.rs:1109
 msgid "Always Show"
 msgstr "Mindig látható"
 
-#: crates/desk-ui/src/preferences.rs:1094
+#: crates/desk-ui/src/preferences.rs:1109
 msgid "Hide When Idle"
 msgstr "Elrejtés tétlenség esetén"
 
-#: crates/desk-ui/src/preferences.rs:1098
+#: crates/desk-ui/src/preferences.rs:1113
 msgid "Exiting"
 msgstr "Kilépés"
 
-#: crates/desk-ui/src/preferences.rs:1099
+#: crates/desk-ui/src/preferences.rs:1114
 msgid "Require a Password to Exit"
 msgstr "Jelszó kérése a kilépéshez"
 
-#: crates/desk-ui/src/preferences.rs:1100
+#: crates/desk-ui/src/preferences.rs:1115
 msgid "Exit After the Last Slide"
 msgstr "Kilépés az utolsó dia után"
 
-#: crates/desk-ui/src/preferences.rs:1102
+#: crates/desk-ui/src/preferences.rs:1117
 msgid "Presenter Display"
 msgstr "Előadói kijelző"
 
-#: crates/desk-ui/src/preferences.rs:1104
+#: crates/desk-ui/src/preferences.rs:1119
 msgid "Show On"
 msgstr "Megjelenítés itt"
 
-#: crates/desk-ui/src/preferences.rs:1105
+#: crates/desk-ui/src/preferences.rs:1120
 msgid "Second Display"
 msgstr "Második kijelző"
 
-#: crates/desk-ui/src/preferences.rs:1105
+#: crates/desk-ui/src/preferences.rs:1120
 msgid "This Display"
 msgstr "Ez a kijelző"
 
-#: crates/desk-ui/src/preferences.rs:1108
+#: crates/desk-ui/src/preferences.rs:1123
 msgid "Show the Presenter Notes"
 msgstr "Előadói jegyzetek megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:1117
+#: crates/desk-ui/src/preferences.rs:1132
 msgid "Rulers"
 msgstr "Vonalzók"
 
-#: crates/desk-ui/src/preferences.rs:1122
+#: crates/desk-ui/src/preferences.rs:1137
 msgid "Ruler Units"
 msgstr "Vonalzó mértékegységei"
 
-#: crates/desk-ui/src/preferences.rs:1144
+#: crates/desk-ui/src/preferences.rs:1159
 msgid "Units"
 msgstr "Mértékegységek"
 
-#: crates/desk-ui/src/preferences.rs:1147
+#: crates/desk-ui/src/preferences.rs:1162
 msgid "Show Units as Percentage"
 msgstr "Egységek megjelenítése százalékban"
 
-#: crates/desk-ui/src/preferences.rs:1153
+#: crates/desk-ui/src/preferences.rs:1168
 msgid "Place Origin at Center of Ruler"
 msgstr "Kezdőpont a vonalzó közepén"
 
-#: crates/desk-ui/src/preferences.rs:1160
+#: crates/desk-ui/src/preferences.rs:1175
 msgid "Show Vertical Ruler"
 msgstr "Függőleges vonalzó megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:1167
+#: crates/desk-ui/src/preferences.rs:1182
 msgid "Alignment Guides"
 msgstr "Igazítási segédvonalak"
 
-#: crates/desk-ui/src/preferences.rs:1176
+#: crates/desk-ui/src/preferences.rs:1191
 msgid "Page Template Guides"
 msgstr "Az oldalsablon segédvonalai"
 
-#: crates/desk-ui/src/preferences.rs:1183
+#: crates/desk-ui/src/preferences.rs:1198
 msgid "Show Guides at Object Center"
 msgstr "Segédvonalak az objektumok közepén"
 
-#: crates/desk-ui/src/preferences.rs:1189
+#: crates/desk-ui/src/preferences.rs:1204
 msgid "Show Guides at Object Edges"
 msgstr "Segédvonalak az objektumok szélén"
 
-#: crates/desk-ui/src/preferences.rs:1195
+#: crates/desk-ui/src/preferences.rs:1210
 msgid "Show Guides for Relative Sizing"
 msgstr "Relatív méret segédvonalainak megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:1201
+#: crates/desk-ui/src/preferences.rs:1216
 msgid "Show Guides for Relative Spacing"
 msgstr "Relatív térköz segédvonalainak megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:1217
+#: crates/desk-ui/src/preferences.rs:1232
 msgid "Auto-Correction"
 msgstr "Automatikus javítás"
 
-#: crates/desk-ui/src/preferences.rs:1221
+#: crates/desk-ui/src/preferences.rs:1236
 msgid "Spelling"
 msgstr "Helyesírás"
 
-#: crates/desk-ui/src/preferences.rs:1223
+#: crates/desk-ui/src/preferences.rs:1238
 msgid "Correct Spelling Automatically"
 msgstr "Helyesírás automatikus javítása"
 
-#: crates/desk-ui/src/preferences.rs:1229
+#: crates/desk-ui/src/preferences.rs:1244
 msgid "Capitalize Words Automatically"
 msgstr "Automatikus nagybetűk"
 
-#: crates/desk-ui/src/preferences.rs:1236
+#: crates/desk-ui/src/preferences.rs:1251
 msgid "Formatting"
 msgstr "Formázás"
 
-#: crates/desk-ui/src/preferences.rs:1238
+#: crates/desk-ui/src/preferences.rs:1253
 msgid "Use Smart Quotes and Dashes"
 msgstr "Okos idézőjelek és gondolatjelek"
 
-#: crates/desk-ui/src/preferences.rs:1244
+#: crates/desk-ui/src/preferences.rs:1259
 msgid "Double Quotes"
 msgstr "Dupla idézőjelek"
 
-#: crates/desk-ui/src/preferences.rs:1250
+#: crates/desk-ui/src/preferences.rs:1265
 msgid "Single Quotes"
 msgstr "Szimpla idézőjelek"
 
-#: crates/desk-ui/src/preferences.rs:1256
+#: crates/desk-ui/src/preferences.rs:1271
 msgid "Automatically Detect Lists"
 msgstr "Listák automatikus felismerése"
 
-#: crates/desk-ui/src/preferences.rs:1262
+#: crates/desk-ui/src/preferences.rs:1277
 msgid "Make Links of Web Pages and Emails"
 msgstr "Hivatkozás készítése weboldalakból és e-mail-címekből"
 
-#: crates/desk-ui/src/preferences.rs:1268
+#: crates/desk-ui/src/preferences.rs:1283
 msgid "Make Links of Phone Numbers"
 msgstr "Hivatkozás készítése telefonszámokból"
 
-#: crates/desk-ui/src/preferences.rs:1269
+#: crates/desk-ui/src/preferences.rs:1284
 msgid "Apply Link Style"
 msgstr "Hivatkozásstílus alkalmazása"
 
-#: crates/desk-ui/src/preferences.rs:1271
+#: crates/desk-ui/src/preferences.rs:1286
 msgid "Superscript Numerical Suffixes"
 msgstr "Számok utótagja felső indexben"
 
-#: crates/desk-ui/src/preferences.rs:1277
+#: crates/desk-ui/src/preferences.rs:1292
 msgid "Format Fractions Automatically"
 msgstr "Törtek automatikus formázása"
 
-#: crates/desk-ui/src/preferences.rs:1278
+#: crates/desk-ui/src/preferences.rs:1293
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "Az 1/2-ből ½ lesz, ahol van ilyen karakter"
 
-#: crates/desk-ui/src/preferences.rs:1283
+#: crates/desk-ui/src/preferences.rs:1298
 msgid "Replacement"
 msgstr "Csere"
 
-#: crates/desk-ui/src/preferences.rs:1285
+#: crates/desk-ui/src/preferences.rs:1300
 msgid "Symbol and Text Substitution"
 msgstr "Szimbólum- és szövegcsere"
 
-#: crates/desk-ui/src/preferences.rs:1310 crates/desk-ui/src/properties.rs:101
+#: crates/desk-ui/src/preferences.rs:1325 crates/desk-ui/src/properties.rs:101
 msgid "Author"
 msgstr "Szerző"
 
-#: crates/desk-ui/src/preferences.rs:1332
+#: crates/desk-ui/src/preferences.rs:1347
 msgid "Comments and Changes"
 msgstr "Megjegyzések és módosítások"
 
-#: crates/desk-ui/src/preferences.rs:1349
+#: crates/desk-ui/src/preferences.rs:1364
 msgid "When Creating One"
 msgstr "Létrehozáskor"
 
-#: crates/desk-ui/src/preferences.rs:1351 crates/desk-ui/src/templates.rs:189
+#: crates/desk-ui/src/preferences.rs:1366 crates/desk-ui/src/templates.rs:189
 msgid "Show the Template Chooser"
 msgstr "A sablonválasztó megjelenítése"
 
-#: crates/desk-ui/src/preferences.rs:1352
+#: crates/desk-ui/src/preferences.rs:1367
 msgid "Use a Template"
 msgstr "Sablon kiválasztása"
 
-#: crates/desk-ui/src/preferences.rs:1357
-#: crates/desk-ui/src/preferences.rs:1396
+#: crates/desk-ui/src/preferences.rs:1372
+#: crates/desk-ui/src/preferences.rs:1411
 msgid "Template"
 msgstr "Sablon"
 
-#: crates/desk-ui/src/preferences.rs:1450
+#: crates/desk-ui/src/preferences.rs:1465
 msgid "Default Font"
 msgstr "Alapértelmezett betűkészlet"
 
-#: crates/desk-ui/src/preferences.rs:1451
+#: crates/desk-ui/src/preferences.rs:1466
 msgid "Of new documents from the Blank templates"
 msgstr "Az üres sablonokból készült új dokumentumokhoz"
 
-#: crates/desk-ui/src/preferences.rs:1496
+#: crates/desk-ui/src/preferences.rs:1511
 msgid "Choose at the First Link"
 msgstr "Választás az első hivatkozásnál"
 
-#: crates/desk-ui/src/preferences.rs:1499
+#: crates/desk-ui/src/preferences.rs:1514
 msgid "Links to the Web"
 msgstr "Webes hivatkozások"
 
-#: crates/desk-ui/src/preferences.rs:1501
+#: crates/desk-ui/src/preferences.rs:1516
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
@@ -8045,21 +8049,21 @@ msgstr ""
 "Mit tesz egy kattintás a dokumentum hivatkozásán. A más dokumentumokra "
 "mutató hivatkozások mindig megnyílnak"
 
-#: crates/desk-ui/src/preferences.rs:1555
-#: crates/desk-ui/src/preferences.rs:1580
+#: crates/desk-ui/src/preferences.rs:1570
+#: crates/desk-ui/src/preferences.rs:1595
 msgid "Replacements"
 msgstr "Cserék"
 
-#: crates/desk-ui/src/preferences.rs:1598
-#: crates/desk-ui/src/preferences.rs:1618
+#: crates/desk-ui/src/preferences.rs:1613
+#: crates/desk-ui/src/preferences.rs:1633
 msgid "Ignored Words"
 msgstr "Figyelmen kívül hagyott szavak"
 
-#: crates/desk-ui/src/preferences.rs:1671
+#: crates/desk-ui/src/preferences.rs:1686
 msgid "Add a Word"
 msgstr "Szó hozzáadása"
 
-#: crates/desk-ui/src/preferences.rs:1739
+#: crates/desk-ui/src/preferences.rs:1754
 msgid "Add: text, a space and its replacement"
 msgstr "Hozzáadás: szöveg, egy szóköz és a helyettesítése"
 
@@ -10713,7 +10717,9 @@ msgstr "Szerkesztés"
 
 #: crates/desk-ui/src/window.rs:5028
 msgid "Double-click a point to change its line. Drag a small point to add one."
-msgstr "Kattintson duplán egy pontra a vonala módosításához. Húzzon egy kis pontot új pont hozzáadásához."
+msgstr ""
+"Kattintson duplán egy pontra a vonala módosításához. Húzzon egy kis pontot "
+"új pont hozzáadásához."
 
 #: crates/desk-ui/src/window.rs:5170
 msgid "Turn Off Change Tracking"

@@ -1938,7 +1938,7 @@ def drawn_with_the_pen(work):
     writer, app, letter = open_with_a_shape(work, "Pen.odt")
     try:
         press("Escape")
-        activate("draw-with-pen")
+        press("ctrl+shift+alt+p")
         geometry = subprocess.run(
             ["xdotool", "search", "--name", "Pen.odt", "getwindowgeometry", "--shell"],
             capture_output=True,

@@ -267,6 +267,7 @@ the Mac on 2026-11-16. Where the two agree, the table gives one column.
 | Paragraph styles | F1 to F8 in '09 | Ctrl+1 to Ctrl+8 | 3 | GNOME reserves F1, F9 and F10 |
 | Duplicate, Lock, Group, Ungroup | ⌘D, ⌘L, ⌥⌘G, ⌥⇧⌘G | Ctrl+D, Ctrl+L, Ctrl+Alt+G, Ctrl+Shift+Alt+G | 2 | |
 | Bring to front, send to back | ⇧⌘F, ⇧⌘B | Ctrl+Shift+] and Ctrl+Shift+[ | 3 | What Desk Writer already uses. One layer at a time: Ctrl+] and Ctrl+[. On text, the same keys align it, as the keyboard sends the same symbol (D-102) |
+| Draw with Pen | ⌥⇧⌘P in 16.0 | Ctrl+Shift+Alt+P | 2 | In the three apps |
 | Page thumbnails, presenter notes | ⌥⌘P, ⇧⌘P in 16.0 | Ctrl+Shift+P | 3 | Page thumbnails in Writer and the notes in Slides. Ctrl+Alt+P is already Choose |
 | Go to page, go to slide | ⌃⌘G in 16.0 | Ctrl+Shift+J | 3 | Ctrl+Alt+G is already Group |
 | Next and previous tab of the Inspector | ⌃` and ⌃⇧` in 16.0 | Ctrl+` and Ctrl+Shift+`, or Ctrl+Alt+PageDown and Ctrl+Alt+PageUp | 2 | The first is a dead key on the Brazilian keyboard |

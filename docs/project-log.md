@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Edit the points of several shapes and parts (#549)
+
+##### What this changes
+
+The points of a shape are edited as in iWork 16.0, in Desk Writer, Desk Tables and Desk Slides, and as mockup 246 draws it.
+
+- Make Editable, or a double click on the border, shows the points of every shape selected and of each part of a shape.
+- A point is sharp, smooth or a Bézier point. Squares are sharp, circles are on a curve, and the selected ones are red.
+- A drag of the small point in the middle of a line adds a point: smooth, sharp with Ctrl, or Bézier with Alt. A drag of a line beside a curve bends it.
+- The context menu of a point has the three kinds, Delete, Join, Split Path and Close Path.
+- A bar under the shape says what the mouse does and has Done.
+- Tab goes from point to point, and the arrow keys move the selected ones.
+
+Alt and a click on the outline, which added a point before, is gone. This is the tenth pull request of part 5 of C2.
+
+##### Inventory rows and decisions
+
+- W114, T161 and S102 have new tests. 64 rows of the surveys of Pages, Numbers and Keynote have a new verdict.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-30 to AC-36.
+
+##### Decisions assumed
+
+- D-128: how the three kinds of point are told apart in a file, what a bent line does to its points, and what Split Path and Join make. The Mac was off, so B-283 reads what Pages 16.0 does in each.
+
+##### How it was tested
+
+- Tests of the geometry cover each kind of point, the drags, the cuts, the joins, and what a document keeps.
+- Other tests press, drag and double-click over a document, use the keys, and undo.
+- `tests/ui/writer.py` edits the points of a shape in the app and reads the saved file.
+- The points, the menu and the bar were captured in Desk Writer and compared with mockup 246.
+- The unit tests of the apps and of the changed crates, the interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Medium. The editing of points was written again, and a shape of several parts can now have open ones. An older Desk opens such a file with the first part alone.
+
+##### Left undone
+
+- The pen with Bézier curves by default (B-238) and the controls of the balloon (B-114) are the next pull requests of part 5, in C2.
+- Save to My Shapes with two shapes selected stays in B-124, in C2.
+- What Pages does with the points, where D-128 chose, is B-283, in C2. It needs the Mac.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the extensions of ODF, the backlog, the manual, the three surveys, and the records of the pull request before.
+
 #### Fill the sixteen categories of the shape library (#548)
 
 ##### What this changes

@@ -256,6 +256,9 @@ pub struct Preferences {
     /// Whether a drag of objects shows where they go, how big they get or
     /// how far they turn, next to the pointer (OBJ-23).
     pub show_size_and_position: bool,
+    /// Whether a curve drawn with the pen or added to a shape has handles
+    /// of its own, and not those that the points beside it give (B-238).
+    pub curves_default_to_bezier: bool,
     /// Whether a table that grows moves the objects beside and under it
     /// aside, as Pages '09 did (TAB-09).
     pub move_objects_aside: bool,
@@ -355,6 +358,7 @@ impl Default for Preferences {
             guides_relative_sizing: true,
             guides_relative_spacing: true,
             show_size_and_position: true,
+            curves_default_to_bezier: false,
             move_objects_aside: true,
             open_links: None,
             author: String::new(),
@@ -536,6 +540,8 @@ impl Preferences {
             out.template_guide_color = color;
         }
         out.show_size_and_position = editing("show-size-and-position", out.show_size_and_position);
+        out.curves_default_to_bezier =
+            editing("curves-default-to-bezier", out.curves_default_to_bezier);
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
         out.guides_at_edges = editing("guides-at-edges", out.guides_at_edges);
         out.guides_relative_sizing = editing("guides-relative-sizing", out.guides_relative_sizing);
@@ -633,6 +639,11 @@ impl Preferences {
             &color_key(self.template_guide_color),
         );
         file.set_boolean(EDITING, "guides-at-center", self.guides_at_center);
+        file.set_boolean(
+            EDITING,
+            "curves-default-to-bezier",
+            self.curves_default_to_bezier,
+        );
         file.set_boolean(EDITING, "guides-at-edges", self.guides_at_edges);
         file.set_boolean(
             EDITING,
@@ -934,8 +945,12 @@ fn general_page(
         current.show_size_and_position,
         |p, on| p.show_size_and_position = on,
     ));
-    // TODO(B-238): no tool draws curves yet.
-    editing.add(&later(&tr("Curves Default to Bézier"), false));
+    editing.add(&switch(
+        &tr("Curves Default to Bézier"),
+        "",
+        current.curves_default_to_bezier,
+        |p, on| p.curves_default_to_bezier = on,
+    ));
     if has(Setting::WordCount) {
         editing.add(&switch(
             &tr("Show Word Count"),
@@ -1882,6 +1897,7 @@ mod tests {
             guides_relative_sizing: false,
             guides_relative_spacing: false,
             show_size_and_position: false,
+            curves_default_to_bezier: true,
             move_objects_aside: false,
             open_links: Some(OpenLinks::Never),
             author: "Ana Souza".into(),
@@ -1917,6 +1933,7 @@ mod tests {
         assert!(Preferences::read(&empty).guides_relative_sizing);
         assert!(Preferences::read(&empty).guides_relative_spacing);
         assert!(Preferences::read(&empty).show_size_and_position);
+        assert!(!Preferences::read(&empty).curves_default_to_bezier);
         assert!(Preferences::read(&empty).move_objects_aside);
         assert_eq!(Preferences::read(&empty).open_links, None);
         // Second review of RV batch 5: not chosen yet, the row showed Ask

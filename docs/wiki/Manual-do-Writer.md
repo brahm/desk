@@ -336,10 +336,12 @@ Os objetos ou ficam soltos na página, onde você os arrasta e o texto corre em 
 
 ### Formas
 
-*Forma*, na barra de cabeçalho, abre a biblioteca de formas, por categoria e com busca. As formas que você salva vão para *Minhas Formas*. No mesmo lugar, *Caneta* desenha uma forma sua ponto a ponto, *Desenho* desenha à mão livre e *Linha de conexão* liga dois objetos com uma linha que os acompanha.
+*Forma*, na barra de cabeçalho, abre a biblioteca de formas, por categoria e com busca. As formas que você salva vão para *Minhas Formas*. No mesmo lugar, *Caneta* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) desenha uma forma sua ponto a ponto, *Desenho* desenha à mão livre e *Linha de conexão* liga dois objetos com uma linha que os acompanha.
 
 [<img src="clips/pt-BR/writer/shape.webp" width="640" alt="Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo." />](clips/pt-BR/writer/shape.mp4)  
 *Uma estrela da biblioteca, arrastada para o texto, que a contorna, e com outro estilo.*
+
+Com a caneta, cada clique adiciona um canto, e arrastar faz uma curva. Um clique no primeiro ponto fecha a forma, <kbd>Esc</kbd> a deixa aberta e <kbd>Delete</kbd> desfaz o último ponto. Para continuar uma forma aberta, selecione-a, escolha *Caneta* e clique numa das pontas. *Curvas Bézier por padrão*, em *Preferências*, dá às curvas alças para arrastar.
 
 Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda, ou escolha *Tornar editável*, para editar os pontos: arraste um ponto para movê-lo, clique duas vezes nele para trocar entre canto e curva, e arraste o ponto pequeno do meio de uma linha para adicionar outro. O menu de contexto de um ponto divide, junta e fecha o caminho. Várias formas podem ser combinadas com *Unir*, *Interseção*, *Subtrair* e *Excluir*. A aba *Estilo* define o preenchimento (cor, degradê ou imagem), o traço, com as linhas artísticas do Pages, a sombra, o reflexo e a opacidade.
 
@@ -512,6 +514,7 @@ As teclas das tarefas mais comuns. O Desk Writer segue os atalhos do GNOME onde 
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                                        | Adicionar um comentário                   |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>                                        | Realce                                    |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>                                          | Escolher uma imagem, um filme ou um som   |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>                         | Desenhar com a caneta                     |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                          | Inserir uma equação                       |
 | <kbd>Ctrl</kbd>+<kbd>.</kbd>                                                             | Emojis e caracteres especiais             |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd>                                                        | Quebra de linha                           |
