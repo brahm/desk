@@ -52,10 +52,23 @@ The ends and the patterns of a line:
   brushes. An ODF file keeps the ends and the patterns. The dashes and the
   ends of LibreOffice open as the nearest of these.
 
+The ready choices, in a button beside the row that they set:
+
+- AC-10. The lists of patterns draw each one beside its name. Beside the
+  Stroke of a line, Line Styles has the ten patterns. Start and End of the
+  Line show the name of the end, and their button has the eleven, each drawn.
+  The one in use has a check mark.
+- AC-11. Beside the Stroke of any other object, Ready Strokes has six
+  borders and No Stroke. One sets the pattern and the width in one step to
+  undo, keeps the color, and takes a picture frame off (D-122).
+- AC-12. Beside the Shadow of every object, Ready Shadows has six shadows
+  and No Shadow (D-122).
+
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the ready styles
-  beside each control, the library of shapes, and the points of a path.
+- The rest of part 5 comes in the next pull requests: the ready fills, the
+  picture frames, the pages of styles, the library of shapes, and the points
+  of a path.
 - A line with corners has three pieces. It does not go around the objects
   that it joins, or around others in its way. Whether iWork does is read
   with B-281.

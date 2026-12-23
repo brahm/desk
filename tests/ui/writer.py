@@ -2681,9 +2681,22 @@ def mask_and_frame(work):
         writer.terminate()
         writer.wait(timeout=10)
 
+def choose_ready(app, title, choice):
+    """Opens the ready choices named `title` and clicks one."""
+    button = wait_for(
+        f"the {title} button",
+        lambda: inspector_node(app, title, lambda n: n.get_role() == Atspi.Role.TOGGLE_BUTTON),
+    )
+    Atspi.Action.do_action(button, 0)
+    found = wait_for(f"{choice} in {title}", lambda: showing_named(app, choice))
+    Atspi.Action.do_action(found, 0)
+    time.sleep(0.5)
+
+
 def artistic_line(work):
     """The Stroke row of the Graphic group draws the line of a shape with
-    chalk, one of the artistic lines, and it is saved (B-044)."""
+    chalk, one of the artistic lines, and it is saved (B-044). The buttons
+    beside the rows open ready lines and shadows (OBJ-35, OBJ-37)."""
     writer, app, letter = open_with_a_shape(work, "Chalk.odt")
     try:
         # After None and the five plain patterns comes Chalk.
@@ -2695,6 +2708,15 @@ def artistic_line(work):
             and saved_content(letter, r'draw:stroke="solid"'),
         )
         check("a shape drawn with a line of chalk is saved (B-044)", True)
+        choose_ready(app, "Ready Strokes", "Round Dots")
+        choose_ready(app, "Ready Shadows", "Contact Shadow")
+        press("ctrl+s")
+        wait_for(
+            "the saved dots and shadow",
+            lambda: saved_content(letter, r'desk:stroke-style="round-dots"')
+            and saved_content(letter, r'desk:shadow-kind="contact"'),
+        )
+        check("a ready line and a ready shadow are saved (OBJ-35, OBJ-37)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

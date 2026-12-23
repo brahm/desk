@@ -383,6 +383,7 @@ impl Effects {
             .title(tr("Line Style"))
             .model(&string_list(STYLES.map(style_name)))
             .build();
+        crate::ready::draw_patterns(&style, |i| STYLES.get(i as usize).copied());
         let width = compact::SpinRow::with_range(0.25, 20.0, 0.25);
         width.set_title(&tr("Line Width"));
         width.set_unit(compact::Unit::Points, &tr("Points"));

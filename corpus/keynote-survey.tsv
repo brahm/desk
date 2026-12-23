@@ -358,16 +358,16 @@ KS-0321	Format: text box	Arrange tab: Lock, Unlock, Group, Ungroup	-	In	KOBJ-04 
 KS-0322	Format: shape	Style: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
 KS-0323	Format: shape	Style: Fill, with No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	KOBJ-01 KXVI-16 S107	added	C2	-	planned	rule	-	-
 KS-0324	Format: shape	Style: Advanced Gradient Fill has a bar of colour stops, linear or radial, a button that reverses it and Angle	-	In	KXVI-16 S107	added	C2	-	planned	rule	-	-
-KS-0325	Format: shape	Style: Border, with No Border, Line and Picture Frame; a line has a stroke style, a colour and a width	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	-	planned	rule	-	-
-KS-0326	Format: shape	Style: Shadow, with No Shadow, Drop Shadow, Contact Shadow and Curved Shadow; a drop shadow has Blur, Offset, Opacity, Angle and a colour	-	In	KOBJ-01 KXVI-42 S106	added	C2	-	planned	rule	-	-
+KS-0325	Format: shape	Style: Border, with No Border, Line and Picture Frame; a line has a stroke style, a colour and a width	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	Stroke: None, Solid, Square Dots, Dashes, Long Dashes, Round Dots, Chalk, Thick Brush, Chisel Pen, Dry Brush, Uneven Ink, Picture Frame; Stroke Color; Stroke Width	same	test	-	B-124-shapes-and-lines AC-9 to AC-11
+KS-0326	Format: shape	Style: Shadow, with No Shadow, Drop Shadow, Contact Shadow and Curved Shadow; a drop shadow has Blur, Offset, Opacity, Angle and a colour	-	In	KOBJ-01 KXVI-42 S106	added	C2	Shadow switch; Shadow Kind: Drop Shadow, Contact Shadow, Curved Shadow; Blur, Offset, Opacity, Angle and Color	same	test	-	B-124-shapes-and-lines AC-12
 KS-0327	Format: shape	Style: Reflection and Opacity	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
 KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
 KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	-	planned	rule	-	-
 KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	The tabs Style and Arrange	same	test	-	B-124-shapes-and-lines AC-3
 KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
-KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	-	planned	rule	-	-
-KS-0334	Format: connection line	Style: Shadow, Reflection, Opacity	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
+KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
+KS-0334	Format: connection line	Style: Shadow, Reflection, Opacity	-	In	KOBJ-01 S106	mapped	C2	Shadow, Reflection, Opacity	same	test	-	The Style tab is the same in the three apps
 KS-0335	Format: connection line	Arrange: Start (X, Y) and End (X, Y)	-	In	KOBJ-04 S110	mapped	C2	Position: Start X, Start Y, End X, End Y	same	test	-	B-124 AC-3
 KS-0336	Format: connection line	Arrange: Rotate (Angle, Flip)	-	In	KOBJ-04 S112	mapped	C2	Rotate and Flip	same	test	-	B-124 AC-3
 KS-0337	Format: connection line	Arrange: Connection, with Straight, Curved and Angled	-	In	KXVI-39 S103	added	C2	Arrange tab > Connection: Straight, Curved, Corner	same	test	-	B-124-shapes-and-lines AC-3

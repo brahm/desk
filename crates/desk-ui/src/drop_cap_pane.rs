@@ -77,6 +77,7 @@ impl DropCapGroup {
             .title(tr("Border Style"))
             .model(&string_list(BorderStyle::ALL.map(style_name)))
             .build();
+        crate::ready::draw_patterns(&border_style, |i| BorderStyle::ALL.get(i as usize).copied());
         let scale = spin(&tr("Letter Size"), 10.0, 100.0);
         scale.set_unit(compact::Unit::Percent, &tr("Percent of the shape"));
         let radius = spin(&tr("Corner Radius"), 0.0, 100.0);
