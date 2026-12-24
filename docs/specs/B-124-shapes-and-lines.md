@@ -85,6 +85,14 @@ The ready choices, in a button beside the row that they set:
   undo, keeps the color, and takes a picture frame off (D-122).
 - AC-12. Beside the Shadow of every object, Ready Shadows has six shadows
   and No Shadow (D-122).
+- AC-58. A new shadow starts from the values that the menu of Pages 16.0
+  gives to its kind, in black, and so does another kind, which keeps the
+  color. A drop shadow has an offset of 2 points, a blur of 5 and an opacity
+  of 50 %, a contact shadow 0, 28 and 75 %, and a curved one 1 and 100 %, all
+  straight down. Shadow Blur does not show for a curved shadow, nor Shadow
+  Angle for a contact one (D-169).
+- AC-59. A curved shadow shows under the edges that face down. Beside the
+  others there is a light line, and over those that face up nothing (B-115).
 - AC-13. Beside Fill, Ready Fills shows the fill in use, and offers three
   shades of each hue of the palette, six gradients, six textures and the
   saved fills. Under them is No Fill. It offers only the kinds of fill that
@@ -264,8 +272,6 @@ The scale of a picture that repeats (PS-1390, D-146, D-161):
 
 ## Out of this item
 
-- The rest of part 5 comes in the next pull requests: the curved shadow and
-  the menu of a drawing.
 - The tail of a balloon in the files of iWork and of Word comes in C6
   (B-284).
 - A line with corners does not go around the other objects in its way, as

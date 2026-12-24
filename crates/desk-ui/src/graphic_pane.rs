@@ -466,7 +466,13 @@ impl GraphicGroup {
         let on = changed.clone();
         this.shadow_kind.connect_selected_notify(move |_| {
             on("Shadow", |style, rows, _| {
-                with(&mut style.shadow, rows.shadow, |s, to| s.kind = to.kind);
+                // Another kind starts from its own values, as in Pages.
+                with(&mut style.shadow, rows.shadow, |s, to| {
+                    *s = ObjectShadow {
+                        color: s.color,
+                        ..ObjectShadow::of_kind(to.kind)
+                    };
+                });
             });
         });
         let shadow_rows: [(&rows::SpinRow, SetPart); 6] = [
@@ -582,17 +588,15 @@ impl GraphicGroup {
         self.ready_strokes.button().set_visible(!line);
         let shadow = self.shadow.is_active() && !differs.shadow;
         self.shadow_color_row.set_visible(shadow);
-        for row in [
-            &self.shadow_angle,
-            &self.shadow_offset,
-            &self.shadow_blur,
-            &self.shadow_opacity,
-        ] {
+        for row in [&self.shadow_offset, &self.shadow_opacity] {
             row.set_visible(shadow);
         }
         let kind = self.shadow_kind.selected();
         self.shadow_kind.set_visible(shadow);
         let shadow = shadow && !differs.shadow_kind;
+        // Each kind has the controls it has in Pages.
+        self.shadow_angle.set_visible(shadow && kind != 1);
+        self.shadow_blur.set_visible(shadow && kind != 2);
         self.shadow_perspective.set_visible(shadow && kind == 1);
         self.shadow_curvature.set_visible(shadow && kind == 2);
         self.reflection_opacity
@@ -603,7 +607,7 @@ impl GraphicGroup {
 
     /// Shows a shadow, or none, in the rows.
     fn show_shadow(&self, chosen: Option<ObjectShadow>) {
-        let shadow = chosen.unwrap_or_default();
+        let shadow = chosen.unwrap_or(ObjectShadow::of_kind(ShadowKind::Drop));
         if self.shadow.is_active() != chosen.is_some() {
             self.shadow.set_active(chosen.is_some());
         }
@@ -836,6 +840,50 @@ mod tests {
                 (stroke.start, stroke.end),
                 (LineEnd::Bar, LineEnd::OpenCircle)
             );
+        });
+    }
+
+    /// AC-58 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_37_each_kind_of_shadow_starts_from_its_values_and_has_its_rows() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_page_layout();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let held = editor.clone();
+            let pane = GraphicGroup::new(Rc::new(move || Some(held.clone())));
+            editor.insert_shape(NewShape::Rectangle);
+            let red = Rgba::rgb(200, 0, 0);
+            pane.show(editor.object_info().as_ref());
+            pane.shadow.set_active(true);
+            editor.style_objects("Shadow", |style, _| {
+                style.shadow.as_mut().unwrap().color = red;
+            });
+            let points = Length::from_points;
+            // The kind, its offset, blur and opacity, and whether the blur
+            // and the angle show.
+            for (kind, offset, blur, opacity, blurs, turns) in [
+                (0, 2, 5, 50, true, true),
+                (1, 0, 28, 75, true, false),
+                (2, 1, 5, 100, false, true),
+            ] {
+                pane.show(editor.object_info().as_ref());
+                pane.shadow_kind.set_selected(kind);
+                pane.show(editor.object_info().as_ref());
+                let shadow = editor.object_info().unwrap().objects[0].style.shadow;
+                let shadow = shadow.unwrap();
+                assert_eq!(
+                    (shadow.offset, shadow.blur, shadow.opacity, shadow.angle),
+                    (points(offset), points(blur), opacity, 27_000),
+                    "{kind}"
+                );
+                assert_eq!(shadow.color, red);
+                assert_eq!(pane.shadow_blur.get_visible(), blurs, "{kind}");
+                assert_eq!(pane.shadow_angle.get_visible(), turns, "{kind}");
+                assert!(pane.shadow_offset.get_visible());
+            }
+            editor.undo();
+            let shadow = editor.object_info().unwrap().objects[0].style.shadow;
+            assert_eq!(shadow.unwrap().kind, ShadowKind::CONTACT);
         });
     }
 

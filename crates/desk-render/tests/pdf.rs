@@ -406,6 +406,57 @@ fn b124_ac18_the_text_of_the_objects_of_a_flipped_group_is_not_mirrored() {
     assert!(*x0 > 300.0 && *x1 < 200.0, "{found:?}");
 }
 
+/// B-115: the curved shadow of a star is under the edges that face down, and
+/// not over those that face up, with the values Pages 16.0 gives it.
+#[test]
+fn obj_37_a_curved_shadow_falls_under_the_edges_that_face_down() {
+    use desk_model::{
+        Document, Editor, Fill, Frame, Object, ObjectKind, ObjectShadow, ShadowKind, Shape, Wrap,
+    };
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Star", |edit| {
+            edit.set_page_setup(PageSetup {
+                width: Length::from_points(200),
+                height: Length::from_points(200),
+                ..PageSetup::default()
+            })?;
+            let mut star = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::star()),
+                Frame::from_pt(20.0, 20.0, 160.0, 160.0),
+            );
+            star.style.fill = Some(Fill::Color(Rgba::rgb(0, 0, 255)));
+            star.style.shadow = Some(ObjectShadow::of_kind(ShadowKind::Curved { curvature: -12 }));
+            star.wrap = Wrap::Through;
+            edit.add_object(star)
+        })
+        .unwrap();
+    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+    let list = &DisplayList::pages(&layout)[0];
+    let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 200).unwrap();
+    {
+        let cr = cairo::Context::new(&surface).unwrap();
+        cr.set_source_rgb(1.0, 1.0, 1.0);
+        cr.paint().unwrap();
+        Painter::new().unwrap().paint(&cr, list).unwrap();
+    }
+    surface.flush();
+    let stride = surface.stride() as usize;
+    let data = surface.data().unwrap();
+    // How dark the page is at a point outside the star.
+    let dark = |x: usize, y: usize| 255 - data[y * stride + x * 4 + 2];
+    // Under the left arm, for some 10 points, and less under a leg and
+    // between the legs.
+    assert!(dark(40, 89) > 150 && dark(40, 93) > 40, "{}", dark(40, 93));
+    assert_eq!(dark(40, 100), 0);
+    assert!(dark(66, 157) > 20 && dark(66, 164) == 0);
+    assert!(dark(100, 134) > 20 && dark(100, 141) == 0);
+    // A light line beside the top point, and nothing over the arms.
+    assert!((1..30).contains(&dark(120, 71)), "{}", dark(120, 71));
+    assert!(dark(40, 72) < 3 && dark(60, 72) < 3);
+}
+
 #[test]
 fn obj_35_obj_37_obj_41_gradients_line_ends_and_shadows_are_painted() {
     use desk_model::{

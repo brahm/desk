@@ -344,7 +344,10 @@ pub fn shadows() -> Rc<Ready<Option<ObjectShadow>>> {
         (drop(315, 0, 10), tr("Shadow All Around")),
         (
             ObjectShadow {
-                kind: ShadowKind::Contact { perspective: 1000 },
+                // As small as the others, and straight down: this kind has
+                // no angle to change.
+                kind: ShadowKind::CONTACT,
+                angle: 27_000,
                 ..ObjectShadow::default()
             },
             tr("Contact Shadow"),
