@@ -313,7 +313,7 @@ impl CommentsPage {
         let weak = Rc::downgrade(&this);
         this.list.set_header_func(move |row, _| {
             let Some(this) = weak.upgrade() else { return };
-            row.set_header(this.heading_of(row).as_ref());
+            row.set_header(heading_over(&this.places.borrow(), row).as_ref());
         });
         let weak = Rc::downgrade(&this);
         this.list.connect_row_activated(move |_, row| {
@@ -534,25 +534,6 @@ impl CommentsPage {
         self.menu.append_section(None, &sort);
         self.menu.append_section(Some(&tr("Show")), &show);
         *self.listed.borrow_mut() = names;
-    }
-
-    /// The name of the page, the sheet or the slide over its first card.
-    fn heading_of(&self, row: &gtk::ListBoxRow) -> Option<gtk::Label> {
-        let index = usize::try_from(row.index()).ok()?;
-        let places = self.places.borrow();
-        let place = places.get(index)?.as_ref()?;
-        let before = index.checked_sub(1).and_then(|i| places.get(i)?.as_ref());
-        (before != Some(place)).then(|| {
-            gtk::Label::builder()
-                .label(place)
-                .xalign(0.0)
-                .ellipsize(gtk::pango::EllipsizeMode::End)
-                .margin_start(6)
-                .margin_top(6)
-                .margin_bottom(6)
-                .css_classes(["heading", "dim-label", "caption"])
-                .build()
-        })
     }
 
     /// The card of a new comment, with its text being written.
@@ -876,6 +857,25 @@ fn card_box() -> gtk::Box {
 }
 
 /// The line of a card that names who wrote it and when, with its buttons.
+/// The name of the page, the sheet or the slide over the first row of it in
+/// a list, with the place of each row.
+pub(crate) fn heading_over(places: &[Option<String>], row: &gtk::ListBoxRow) -> Option<gtk::Label> {
+    let index = usize::try_from(row.index()).ok()?;
+    let place = places.get(index)?.as_ref()?;
+    let before = index.checked_sub(1).and_then(|i| places.get(i)?.as_ref());
+    (before != Some(place)).then(|| {
+        gtk::Label::builder()
+            .label(place)
+            .xalign(0.0)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .margin_start(6)
+            .margin_top(6)
+            .margin_bottom(6)
+            .css_classes(["heading", "dim-label", "caption"])
+            .build()
+    })
+}
+
 /// The heading of a comment or a reply: a dot in the colour of its author
 /// (W150), the author and the date, and its buttons.
 pub(crate) fn heading(

@@ -547,9 +547,7 @@ def main():
             ),
         )
         type_text("hi")
-        Atspi.Action.do_action(
-            next(n for n in walk(bar) if n.get_name() == "Show Replace"), 0
-        )
+        press("ctrl+h")
         wait_for("the Replace field", lambda: showing(find_named(bar, "Replace All")))
         type_text("hello")
         replace_all = next(
@@ -3373,7 +3371,7 @@ def gnome_window(work):
         press("Escape")
 
         press("ctrl+h")
-        wait_for("the replacement field", lambda: showing_named(app, "Show Replace"))
+        wait_for("the replacement field", lambda: showing_named(app, "Find Options"))
         wait_for("Replace All", lambda: showing_named(app, "Replace All"))
         check("Ctrl+H shows Find & Replace with the replacement (TXT-12)", True)
         press("Escape")
@@ -3497,10 +3495,10 @@ def header_and_menus(work):
 
         # Find shows the find bar, and is down while it shows.
         Atspi.Action.do_action(showing_named(app, "Find"), 0)
-        wait_for("the find bar", lambda: showing_named(app, "Show Replace"))
+        wait_for("the find bar", lambda: showing_named(app, "Find Options"))
         check("Find in the header bar shows the find bar (INT-11)", True)
         press("Escape")
-        wait_for("the find bar to hide", lambda: showing_named(app, "Show Replace") is None)
+        wait_for("the find bar to hide", lambda: showing_named(app, "Find Options") is None)
 
         # The button inside the menu button of Media has the action.
         media = next(

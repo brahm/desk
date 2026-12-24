@@ -165,7 +165,7 @@ S159	3.14 Review and writing tools	Author name and color	Only 15	15.4	D-001	In	D
 S160	3.14 Review and writing tools	Review highlight	Only 15	15.4	D-001	In	Done	-	C3	Highlight in Search Commands, on the text of a box or a shape (B-169, D-151)
 S161	3.14 Review and writing tools	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer
 S162	3.14 Review and writing tools	Autocorrection	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Autocorrection of Writer, with fractions and the quote style
-S163	3.14 Review and writing tools	Find and replace	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Live search bar of Writer
+S163	3.14 Review and writing tools	Find and replace	Different	15.4	D-001	In	Done	-	C3	Live search bar of Writer
 S164	3.14 Review and writing tools	Dictionary 🌐 (in 15, partial)	Equal	Equal in both	-	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictionary (online part)
 S165	3.14 Review and writing tools	Writing Tools 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Writing Tools
 S166	3.15 Print, export and send	Print	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	the window changes (D-008)	S5	Print (phase 8)

@@ -115,7 +115,7 @@ find.field	Find, notices and commands	Find field	Find	GtkSearchEntry	GtkSearchEn
 find.counter	Find, notices and commands	Counter	-	GtkLabel	Position of the current result (2 of 7)	-	Counter	exists	-	writer	writer-m-plus-find	no
 find.previous	Find, notices and commands	Previous	Previous	GtkButton	Previous result	Previous button	Arrow	exists	Ctrl+Shift+G	writer	writer-m-plus-find	no
 find.next	Find, notices and commands	Next	Next	GtkButton	Next result	Next button	Arrow	exists	Ctrl+G	writer	writer-m-plus-find	no
-find.options	Find, notices and commands	Find options	Find Options	GtkMenuButton	Match case, whole words, paragraph style, only in the selection, insert a tab or a break, show all in the sidebar	Advanced tab	Options menu	changes	Ctrl+Alt+F	writer	writer-m-plus-find	no
+find.options	Find, notices and commands	Find options	Find Options	GtkMenuButton	Find or Find and Replace, match case, whole words, insert a tab or a break, show all in the sidebar	Menu of the gear	Options menu	exists	Ctrl+Alt+F	writer	writer-m-plus-find	no
 find.replace-field	Find, notices and commands	Replace with	Replace	GtkEntry	Field of the new text	Replace field	Replace field	exists	Ctrl+H	writer	writer-m-plus-find	no
 find.replace	Find, notices and commands	Replace	Replace	GtkButton	Replaces the current result	Replace button	Replace button	exists	-	writer	writer-m-plus-find	no
 find.replace-all	Find, notices and commands	Replace all	Replace All	GtkButton	Replaces all of them	Replace All button	Replace All button	exists	-	writer	writer-m-plus-find	no

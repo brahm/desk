@@ -265,7 +265,7 @@ Turn on *Drop Cap* in the Style tab to set the first letters of a paragraph as t
 
 ### Finding and replacing
 
-Press <kbd>Ctrl</kbd>+<kbd>F</kbd> to find text: the matches light up as you type, and <kbd>Ctrl</kbd>+<kbd>G</kbd> goes to the next one. <kbd>Ctrl</kbd>+<kbd>H</kbd> shows the replace field. *Advanced* matches whole words and case, and finds and replaces paragraph and character styles too. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> lists every match in the sidebar.
+Press <kbd>Ctrl</kbd>+<kbd>F</kbd> to find text: the matches light up as you type, and <kbd>Ctrl</kbd>+<kbd>G</kbd> goes to the next one. <kbd>Ctrl</kbd>+<kbd>H</kbd> shows the replace field. The menu of the gear has *Match Case* and *Whole Words*, and puts a tab or a line break in the field. The magnifier opens your last searches. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> lists every match in the sidebar.
 
 [<img src="clips/en/writer/find-replace.webp" width="640" alt="Every match of a word replaced at once." />](clips/en/writer/find-replace.mp4)  
 *Every match of a word replaced at once.*

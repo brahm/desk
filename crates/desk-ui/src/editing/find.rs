@@ -19,6 +19,7 @@ use desk_layout::PlacedObject;
 use desk_model::table::{Content, parse_input, share_work};
 use desk_model::{NodeId, Object, ObjectKind, Query, Story, StyleId, Table};
 
+use crate::i18n::tr;
 use crate::text_nav::{self, Selection, Spot};
 
 use super::{TextEditor, Unit, stories};
@@ -337,6 +338,38 @@ impl TextEditor {
             }
         };
         text.unwrap_or_default()
+    }
+
+    /// What a match outside the text of the page is in: a cell of a table,
+    /// the presenter notes or a comment.
+    pub fn holder_name(&self, found: &Match) -> Option<String> {
+        let state = self.state.borrow();
+        let document = Self::main_document(&state);
+        match found {
+            Match::Text(_) => None,
+            Match::Cell { table, cell, .. } => {
+                let object = document.objects().get(*table).map(|o| &o.kind);
+                let name = match object {
+                    Some(ObjectKind::Table(table)) if table.options.show_name => {
+                        table.name.as_str()
+                    }
+                    _ => "",
+                };
+                let holder = if name.is_empty() {
+                    tr("Table, cell {cell}")
+                } else {
+                    tr("Table “{name}”, cell {cell}").replace("{name}", name)
+                };
+                Some(holder.replace("{cell}", &super::tables::cell_name(cell.0, cell.1)))
+            }
+            Match::Notes { .. } => Some(tr("Presenter Notes")),
+            Match::Comment { id, part, .. } => {
+                let comment = document.comments().get(*id)?;
+                let reply = part.checked_sub(1).and_then(|at| comment.replies.get(at));
+                let author = reply.map_or(&comment.author, |reply| &reply.author);
+                Some(tr("Comment by {author}").replace("{author}", author))
+            }
+        }
     }
 
     /// The headers, footers, notes, text boxes and shapes with text that
