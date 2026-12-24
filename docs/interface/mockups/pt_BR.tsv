@@ -1520,3 +1520,167 @@ Fixed cost by month	Custo fixo por mês	plan
 Chart, title	Gráfico, título	plan
 Table, cell A1	Tabela, célula A1	plan
 360 px, Insert	360 px, Inserir	plan
+Spacing Between Lines	Espaço entre as linhas	
+No Bullets	Sem marcadores	
+Bullet Indent	Recuo do marcador	
+Text Indent	Recuo do texto	
+Scale with Text	Acompanhar o tamanho do texto	
+Text Bullets	Marcadores de texto	
+Image Bullets	Marcadores de imagem	
+Gradient Angle	Ângulo do degradê	
+Gradient End Color	Cor final do degradê	
+Reverse Colors	Inverter cores	
+Sides	Lados	
+Column 1	Coluna 1	
+Gap 1	Medianiz 1	
+Column 2	Coluna 2	
+Pagination and Breaks	Paginação e quebras	
+Following Paragraph	Parágrafo seguinte	
+Redefine from Selection	Redefinir pela seleção	
+Clear Override	Limpar alterações	
+Rename Style…	Renomear estilo…	
+Delete Style…	Apagar estilo…	
+Character Styles	Estilos de caractere	
+New Style from Selection	Novo estilo pela seleção	
+List Styles	Estilos de lista	
+Change Back to “recieve”	Voltar para “recebr”	
+Never Correct “recieve”	Nunca Corrigir “recebr”	
+Phonetic Guide…	Guia fonético…	
+Never Hyphenate	Nunca hifenizar	
+Africa	África	
+Americas	Américas	
+Asia	Ásia	
+Europe	Europa	
+Language & Region	Idioma e região	
+Double Quotes	Aspas duplas	
+Single Quotes	Aspas simples	
+Decrease Indent	Diminuir recuo	
+Increase Indent	Aumentar recuo	
+Bullet*	Marcador*	
+List Style	Estilo de lista	
+Kind	Tipo	
+Down	Para baixo	
+Above	Acima	
+Shortcut	Atalho	
+Ready Bullets	Marcadores prontos	
+Ready Images	Imagens prontas	
+Character Spacing	Espaço entre caracteres	
+Transformations	Transformações	
+Phonetic Guide	Guia fonético	
+Brazil	Brasil	
+Mozambique	Moçambique	
+Regions of Portuguese	Regiões do português	
+Other Regions	Outras regiões	
+receive	receber	
+relieve	recebe	
+deceive	recebi	
+Find Next	Buscar seguinte	
+Guess	Sugerir	
+Ignore	Ignorar	
+Learn	Aprender	
+Forget	Esquecer	
+“recieve” is not in the dictionary	“recebr” não está no dicionário	
+Use smart quotes	Usar aspas curvas	
+Use smart dashes	Usar travessões	
+Outline Style	Estilo do contorno	
+Outline Color	Cor do contorno	
+Outline Width	Largura do contorno	
+Indent Level	Nível do recuo	
+Gradient Fill	Degradê	
+Width of Column 1	Largura da coluna 1	
+Width, cm	Largura, cm	
+Gap After Column 1	Medianiz depois da coluna 1	
+Width of Column 2	Largura da coluna 2	
+Keep Lines on the Same Page	Manter as linhas na mesma página	
+Keep with Next Paragraph	Manter com o próximo parágrafo	
+Start Paragraph on a New Page	Começar em uma página nova	
+Prevent Widow and Orphan Lines	Evitar linhas viúvas e órfãs	
+<b>Emphasis</b>	<b>Ênfase</b>	
+<i>Italic</i>	<i>Itálico</i>	
+<span foreground="#1c71d8"><u>Link</u></span>	<span foreground="#1c71d8"><u>Link</u></span>	
+<span foreground="#c01c28"><b>Red Bold</b></span>	<span foreground="#c01c28"><b>Vermelho Negrito</b></span>	
+<s>Strikethrough</s>	<s>Tachado</s>	
+<u>Underline</u>	<u>Sublinhado</u>	
+<span background="#5e5c64" foreground="#ffffff"> White </span>	<span background="#5e5c64" foreground="#ffffff"> Branco </span>	
+•  Bullet*	•  Marcador*	
+<big><b>•</b></big>  Big Bullet	<big><b>•</b></big>  Marcador Grande	
+–  Dash	–  Travessão	
+◆  Image	◆  Imagem	
+1.  Numbered	1.  Numerada	
+A.  Lettered	A.  Com letras	
+I.  Harvard	I.  Harvard	
+▸  Note Taking	▸  Anotações	
+Example	Exemplo	
+Check Grammar	Verificar gramática	
+Label Color	Cor do marcador	
+Number Format	Formato do número	
+Tiered Numbers	Números em níveis	
+Continue from Previous	Continuar da anterior	
+Start At	Começar em	
+Decimal Character	Caractere decimal	
+Choose Image…	Escolher imagem…	
+Tighten	Apertar	
+Loosen	Afrouxar	
+Use None	Nenhum	
+Use Default	Usar o padrão	
+Raise	Subir	
+Lower	Descer	
+Make Upper Case	Tudo em maiúsculas	
+Make Lower Case	Tudo em minúsculas	
+Capitalize	Iniciais maiúsculas	
+Rotate to Horizontal	Girar para a horizontal	
+Make Characters Full Width	Caracteres de largura inteira	
+Make Characters Half Width	Caracteres de meia largura	
+Remove Phonetic Guide	Remover guia fonético	
+Portuguese	Português	
+System	Sistema	
+Arabic	Árabe	
+Chinese (Simplified)	Chinês (simplificado)	
+As in 1.1 and 1.2	Como em 1.1 e 1.2	
+With a border around	Com a borda em volta	
+Same Style	Mesmo estilo	
+Paragraph Styles	Estilos de parágrafo	
+Apply Gradient to Entire Page	Aplicar degradê à página inteira	
+Add Bookmark	Adicionar marcador	texts
+Add Tab Stop	Adicionar tabulação	texts
+Background and Borders	Fundo e bordas	texts
+Bullets & Numbering	Marcadores e numeração	texts
+Character Style	Estilo de caractere	texts
+Copy Style	Copiar estilo	texts
+Equal Column Width	Colunas de largura igual	texts
+Fill Color	Cor do preenchimento	texts
+Gap Between Columns	Medianiz entre colunas	texts
+Line Color	Cor da linha	texts
+Line Color: Color	Cor da linha: Cor	texts
+Line Spacing	Espaçamento entre linhas	texts
+Line Width	Espessura da linha	texts
+Lines	Linhas	texts
+Offset	Distância	texts
+Outline	Contorno	texts
+Paragraph Style	Estilo de parágrafo	texts
+Paste Style	Colar estilo	texts
+Rounded Corners	Cantos Arredondados	texts
+Solid	Contínua	texts
+Style Commands	Comandos de estilo	texts
+Tab Stops	Tabulações	texts
+Text Box	Caixa de texto	texts
+Text Color	Cor do texto	texts
+Vertical Text	Texto vertical	texts
+Add Comment	Adicionar comentário	texts
+Add Link…	Adicionar link…	texts
+Apply link style	Aplicar estilo de link	texts
+Automatically detect lists	Detectar listas automaticamente	texts
+Bigger	Maior	texts
+Bullet	Marcador	texts
+Copy	Copiar	texts
+Cut	Recortar	texts
+Done	Concluído	texts
+Look Up	Pesquisar	texts
+Make links of phone numbers	Criar links de números de telefone	texts
+Make links of web pages and emails	Criar links de páginas da web e e-mails	texts
+Paste	Colar	texts
+Paste and Match Style	Colar e igualar estilo	texts
+Superscript numerical suffixes	Sufixos numéricos sobrescritos	texts
+Numbers	Números	texts
+Change	Trocar	texts
+Spelling and Grammar	Ortografia e gramática	
