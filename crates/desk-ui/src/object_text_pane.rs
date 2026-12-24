@@ -13,7 +13,7 @@
 //! place of the format bar of interface B; [`ObjectTextGroups::show_text`]
 //! shows them for selected text.
 //!
-//! The Font group has the Typeface row under Family, which lists the faces
+//! The Font group has the Type row under Family, which lists the faces
 //! of the family, and, in the Format pane of text, the Advanced Options
 //! that the Inspector fills ([`ObjectTextGroups::add_advanced`]), as the
 //! scene of window M+ draws them (INT-15, B-019).
@@ -26,7 +26,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{CharAttrs, Length};
+use desk_model::{CharAttrs, CharFormat, Length, TextOutline};
 
 use crate::fonts::{Face, face_name, family_faces, nearest_face};
 
@@ -67,8 +67,8 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 pub struct ObjectTextGroups {
     font: rows::Group,
     alignment: rows::Group,
-    /// The family, on the button that opens the Fonts popover.
-    family: gtk::Button,
+    /// The family, whose row opens the Fonts popover.
+    family: adw::ActionRow,
     family_label: gtk::Label,
     /// The faces of the family shown.
     typeface: rows::ComboRow,
@@ -89,6 +89,8 @@ pub struct ObjectTextGroups {
     fill_page: rows::SwitchRow,
     /// Whether the selected objects differ in what fills their letters.
     fills_differ: Cell<bool>,
+    /// The outline of the letters shown, which No Fill leaves alone.
+    outline: Cell<Option<TextOutline>>,
     list: rows::ComboRow,
     updating: Cell<bool>,
 }
@@ -96,22 +98,14 @@ pub struct ObjectTextGroups {
 impl ObjectTextGroups {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let font = rows::Group::builder().title(tr("Font")).build();
-        let family_label = gtk::Label::builder()
-            .ellipsize(gtk::pango::EllipsizeMode::End)
-            .max_width_chars(16)
-            .build();
-        let family = gtk::Button::builder()
-            .child(&family_label)
-            .action_name("win.fonts")
-            .valign(gtk::Align::Center)
-            .tooltip_text(tr("Fonts"))
-            .build();
-        labelled(&family, &tr("Font Family"));
-        let family_row = rows::ActionRow::builder().title(tr("Family")).build();
-        family_row.add_suffix(&family);
-        font.add(&family_row);
+        let (family, family_label) = rows::command_saying(&tr("Family"), "");
+        family_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        family_label.set_max_width_chars(16);
+        family.set_action_name(Some("win.fonts"));
+        family.set_tooltip_text(Some(&tr("Fonts")));
+        font.add(&family);
         let typeface = rows::ComboRow::builder()
-            .title(tr("Typeface"))
+            .title(tr("Type"))
             .model(&gtk::StringList::new(&[]))
             .build();
         font.add(&typeface);
@@ -123,7 +117,7 @@ impl ObjectTextGroups {
         font.add(&size);
 
         let toggles = gtk::Box::builder()
-            .css_classes(["linked"])
+            .spacing(2)
             .valign(gtk::Align::Center)
             .build();
         for (icon, action, name) in STYLES {
@@ -161,6 +155,7 @@ impl ObjectTextGroups {
                 Kind::Advanced,
                 Kind::Image,
                 Kind::TintedImage,
+                Kind::Hollow,
             ],
             &tr("Color Fill"),
         );
@@ -177,6 +172,9 @@ impl ObjectTextGroups {
             .subtitle(tr("The gradient stretches across the page"))
             .build();
         font.add(&fill_page);
+        if let Some(ready) = fill.ready_row() {
+            font.add(ready);
+        }
         let advanced = rows::ExpanderRow::builder()
             .title(tr("Advanced Options"))
             .build();
@@ -185,7 +183,7 @@ impl ObjectTextGroups {
 
         let alignment = rows::Group::builder().title(tr("Alignment")).build();
         let alignments = gtk::Box::builder()
-            .css_classes(["linked"])
+            .spacing(2)
             .valign(gtk::Align::Center)
             .build();
         for (icon, target, name) in ALIGNMENTS {
@@ -203,14 +201,12 @@ impl ObjectTextGroups {
         let direction = gtk::ToggleButton::builder()
             .icon_name("format-text-direction-rtl-symbolic")
             .tooltip_text(tr("Right to Left"))
-            .margin_start(6)
-            .valign(gtk::Align::Center)
             .build();
         labelled(&direction, &tr("Right to Left"));
         direction.set_action_name(Some("win.text-direction"));
+        alignments.append(&direction);
         let horizontal = rows::ActionRow::builder().title(tr("Horizontal")).build();
         horizontal.add_suffix(&alignments);
-        horizontal.add_suffix(&direction);
         alignment.add(&horizontal);
         let names: Vec<String> = crate::format_pane::LISTS
             .iter()
@@ -222,6 +218,13 @@ impl ObjectTextGroups {
             .model(&gtk::StringList::new(&names))
             .build();
         alignment.add(&list);
+        alignment.add(&rows::buttons(
+            &tr("Indent"),
+            &[
+                ("format-indent-less-symbolic", "win.decrease-indent"),
+                ("format-indent-more-symbolic", "win.increase-indent"),
+            ],
+        ));
 
         let this = Rc::new(Self {
             font,
@@ -238,6 +241,7 @@ impl ObjectTextGroups {
             fill,
             fill_page,
             fills_differ: Cell::new(false),
+            outline: Cell::new(None),
             list,
             updating: Cell::new(false),
         });
@@ -325,10 +329,21 @@ impl ObjectTextGroups {
                 return;
             }
             if let Some(editor) = of() {
+                // No Fill keeps the fill, for when the letters have one again.
+                // Only that choice and the way back change the outline, so
+                // that letters with none beside those shown stay so.
+                let hollow = this.fill.kind() == Kind::Hollow;
+                let turned = this.outline.get().filter(|o| o.filled == hollow);
                 editor.set_character_attrs(
                     "Text Color",
                     &CharAttrs {
-                        fill: Some(this.fill.value()),
+                        fill: (!hollow).then(|| this.fill.value()),
+                        outline: turned.map(|outline| {
+                            Some(TextOutline {
+                                filled: !hollow,
+                                ..outline
+                            })
+                        }),
                         ..CharAttrs::default()
                     },
                 );
@@ -345,6 +360,7 @@ impl ObjectTextGroups {
             };
             let _ = row.activate_action("win.list-style", Some(&target.to_variant()));
         });
+        this.show_fill_rows();
         this
     }
 
@@ -353,9 +369,8 @@ impl ObjectTextGroups {
         [&self.font, &self.alignment]
     }
 
-    /// The button of the family, which the Fonts popover opens on while
-    /// an object is selected.
-    pub fn family_button(&self) -> &gtk::Button {
+    /// The row of the family, which the Fonts popover opens on.
+    pub fn family_row(&self) -> &adw::ActionRow {
         &self.family
     }
 
@@ -413,7 +428,7 @@ impl ObjectTextGroups {
 
     /// Lists the faces of the family at the selection, and chooses the one
     /// nearest to its weight and slant, as the Fonts popover does.
-    fn show_typeface(&self, character: &desk_model::CharFormat) {
+    fn show_typeface(&self, character: &CharFormat) {
         let family = &*character.font_family;
         if self.faces.borrow().0 != family {
             let faces = family_faces(&self.font.widget().pango_context(), family);
@@ -455,8 +470,14 @@ impl ObjectTextGroups {
         if self.color.rgba() != color {
             self.color.set_rgba(&color);
         }
+        self.outline.set(character.outline);
+        self.fill.offer_hollow(character.outline.is_some());
         self.fill.show(character.fill.as_ref(), character.color);
-        let fills_differ = format.characters_differ(|c| c.fill.clone());
+        let hollow = |c: &CharFormat| c.outline.is_some_and(|outline| !outline.filled);
+        if hollow(character) {
+            self.fill.show_hollow();
+        }
+        let fills_differ = format.characters_differ(|c| (c.fill.clone(), hollow(c)));
         self.fills_differ.set(fills_differ);
         self.fill.set_different(fills_differ, false);
         if self.fill_page.is_active() != character.fill_page {
@@ -487,5 +508,86 @@ impl ObjectTextGroups {
     #[cfg(test)]
     pub fn type_size(&self, text: &str) {
         self.size.type_different(text);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use desk_model::{Fill, Rgba};
+
+    use crate::text_nav::{Selection, Spot};
+
+    /// B-125-text-panes AC-8 (S066, T134): the letters of an outlined text
+    /// can have nothing inside, and get their fill back.
+    #[test]
+    fn fmt_04_no_fill_is_there_for_outlined_letters_only() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+                let held = editor.clone();
+                let groups = ObjectTextGroups::new(Rc::new(move || Some(held.clone())));
+                let character = || {
+                    groups.show_text(&editor.format());
+                    editor.format().character
+                };
+                let kinds = || groups.fill.kinds_offered();
+                let set = |attrs: &CharAttrs| {
+                    editor.set_character_attrs("Look", attrs);
+                    character()
+                };
+                let gradient = Fill::Gradient {
+                    from: Rgba::rgb(200, 0, 0),
+                    to: Rgba::rgb(0, 0, 200),
+                    angle: 0,
+                };
+                set(&CharAttrs {
+                    fill: Some(Some(gradient.clone())),
+                    ..CharAttrs::default()
+                });
+                assert_eq!(kinds(), 5, "on a {surface}");
+                let line = TextOutline::default();
+                set(&CharAttrs {
+                    outline: Some(Some(line)),
+                    ..CharAttrs::default()
+                });
+                assert_eq!(kinds(), 6, "on a {surface}");
+                groups.fill.select(Kind::Hollow);
+                let hollow = TextOutline {
+                    filled: false,
+                    ..line
+                };
+                let shown = character();
+                assert_eq!(shown.outline, Some(hollow), "on a {surface}");
+                assert_eq!(shown.fill, Some(gradient.clone()));
+                assert_eq!(groups.fill.kind(), Kind::Hollow);
+                assert!(!groups.color_row.is_visible());
+                groups.fill.select(Kind::Gradient);
+                let shown = character();
+                assert_eq!((shown.outline, shown.fill), (Some(line), Some(gradient)));
+                // Without an outline there is nothing else to see.
+                groups.fill.select(Kind::Hollow);
+                set(&CharAttrs {
+                    outline: Some(None),
+                    ..CharAttrs::default()
+                });
+                assert_eq!((kinds(), groups.fill.kind()), (5, Kind::Gradient));
+                // Another fill leaves letters with no outline beside those
+                // with one as they are.
+                let (start, end) = editor.selection().ordered();
+                let second = Spot::new(start.paragraph, start.offset + 1);
+                let select = |anchor, focus| editor.select(Selection { anchor, focus });
+                select(start, second);
+                set(&CharAttrs {
+                    outline: Some(Some(line)),
+                    ..CharAttrs::default()
+                });
+                select(start, end);
+                character();
+                groups.fill.select(Kind::Color);
+                select(second, end);
+                assert_eq!(character().outline, None, "on a {surface}");
+            });
+        });
     }
 }

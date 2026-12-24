@@ -378,7 +378,7 @@ def main():
         press("Return")
         wait_for("the list to end", lambda: not showing(find_named(app, "Indent Level")))
         check("Return on an empty item ends the list", True)
-        # The Font group has the Typeface row, and its Advanced Options
+        # The Font group has the Type row, and its Advanced Options
         # hold character spacing, the baseline and capitalization (B-019).
         advanced = wait_for(
             "the Advanced Options of the Font group",
@@ -406,7 +406,7 @@ def main():
         wait_for("None to turn the background off", lambda: not checked(switch) or None)
         check("None takes the background of the characters away (B-026)", True)
         for name in (
-            "Typeface",
+            "Type",
             "Character Spacing",
             "Baseline Shift",
             "Capitalization",
@@ -3389,9 +3389,9 @@ def gnome_window(work):
         press("Escape")
         # The popover opens on the Family row of the Format pane, which
         # stays open after it (step 2 of M+).
-        check("win.fonts opens the Format pane", inspector_node(app, "Font Family") is not None)
+        check("win.fonts opens the Format pane", inspector_node(app, "Family") is not None)
         show_inspector(app, False)
-        wait_for("the Inspector to close", lambda: inspector_node(app, "Font Family") is None)
+        wait_for("the Inspector to close", lambda: inspector_node(app, "Family") is None)
 
         document = find(app, Atspi.Role.TEXT, name)
         start = extents(document).x
@@ -3595,7 +3595,7 @@ def header_and_menus(work):
 
 # What the Format pane of text shows in its Style tab, and what the Arrange
 # tab of an object shows, in place of the format bar (step 2 of M+).
-TEXT_PANE = ("Paragraph Style", "Font Family", "Size", "Bold", "Italic", "Underline",
+TEXT_PANE = ("Paragraph Style", "Family", "Size", "Bold", "Italic", "Underline",
              "Strikethrough", "Text Color", "Character Style", "Align Left")
 ARRANGE_PANE = ("Bring to Front", "Bring Forward", "Send Backward", "Send to Back",
                 "Align, Distribute and Flip", "Group", "Ungroup")
@@ -3718,17 +3718,18 @@ def add_page_and_new_style(work):
         press("Escape")
 
         def style_shown():
-            return next(
-                (n.get_name() for n in walk(styles) if n.get_role() == Atspi.Role.LABEL),
-                None,
-            )
+            # The name is that of the row the button is in.
+            row = styles
+            while row is not None and row.get_role() != Atspi.Role.LIST_ITEM:
+                row = row.get_parent()
+            return row and row.get_name()
 
         before = style_shown()
         # The items of GTK's menus have no names: the item at place 3
         # applies its style through its action (STY-02).
         activate("paragraph-style", 3)
-        after = wait_for("another style on the button", lambda: style_shown() != before and style_shown())
-        check(f"a style chosen in the menu shows on its button (STY-02): {before} to {after}", True)
+        after = wait_for("another style on the card", lambda: style_shown() != before and style_shown())
+        check(f"a style chosen in the menu shows on its card (STY-02): {before} to {after}", True)
         subprocess.run(
             ["xdotool", "search", "--sync", "--name", name, "windowfocus", "--sync"],
             check=True,
@@ -4207,7 +4208,7 @@ def text_of_a_shape(work):
     writer, app, letter = open_with_a_shape(work, "ShapeText.odt", SHAPE_WITH_TEXT)
     try:
         activate("inspector-tab", "text")
-        wait_for("the font of the shape", lambda: inspector_node(app, "Font Family"))
+        wait_for("the font of the shape", lambda: inspector_node(app, "Family"))
         check("the Text tab of a shape has its font (OBJ-13)", True)
         activate("bold")
         activate("align", "right")

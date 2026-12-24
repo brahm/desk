@@ -23,7 +23,7 @@ use crate::view::DocumentView;
 
 /// An editor of each kind of document, with the words for a test that
 /// fails.
-fn on_every_surface(test: impl Fn(&TextEditor, &str)) {
+pub(crate) fn on_every_surface(test: impl Fn(&TextEditor, &str)) {
     for (surface, document) in [
         ("page", Document::new_page_layout()),
         ("sheet", Document::new_spreadsheet("Sheet", "Table")),
@@ -31,6 +31,19 @@ fn on_every_surface(test: impl Fn(&TextEditor, &str)) {
     ] {
         test(&TextEditor::new(&DocumentView::new(), document), surface);
     }
+}
+
+/// The same, with the words of a text box selected, and the box.
+pub(crate) fn with_words(text: &str, test: impl Fn(&TextEditor, &str, NodeId)) {
+    on_every_surface(|editor, surface| {
+        editor.insert_shape(NewShape::TextBox);
+        let id = last(editor);
+        editor.edit_text_box(id, 0, None);
+        editor.select_all();
+        editor.replace_selection("Typing", text);
+        editor.select_all();
+        test(editor, surface, id);
+    });
 }
 
 /// The surface in sight, as it is drawn.
@@ -2008,5 +2021,123 @@ fn b315_the_links_of_the_objects_go_in_the_pdf() {
         let expected = ["body", "header", "note"]
             .map(|name| LinkTarget::Uri(format!("https://{name}.example")));
         assert_eq!(links, expected.iter().collect::<Vec<_>>());
+    });
+}
+
+/// S067 and T133 (B-125-text-panes AC-7): the line of an outline shows
+/// around the letters, which keep their fill or have none, and a shadow
+/// shows beside them.
+#[test]
+fn s067_t133_the_outline_and_the_shadow_of_the_letters_show() {
+    crate::with_gtk(|| {
+        with_words("Outline", |editor, surface, _| {
+            let (red, blue) = (Rgba::rgb(255, 0, 0), Rgba::rgb(0, 0, 255));
+            let set = |outline, shadow| {
+                editor.set_character_attrs(
+                    "Outline",
+                    &CharAttrs {
+                        font_size: Some(Length::from_points(48)),
+                        color: Some(blue),
+                        outline: Some(outline),
+                        shadow: Some(shadow),
+                        ..CharAttrs::default()
+                    },
+                );
+                // The letters alone, with no selection behind them.
+                let page = editor.view.current_page().unwrap_or(0);
+                let pages = editor.view.drawn_pages();
+                let png = editor
+                    .view
+                    .with_painter(|painter| painter.thumbnail_png(&pages[page], 1200))
+                    .unwrap()
+                    .unwrap();
+                let picture =
+                    gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).unwrap();
+                use gtk::prelude::{TextureExt, TextureExtManual};
+                let (width, height) = (picture.width() as usize, picture.height() as usize);
+                let mut pixels = vec![0; width * height * 4];
+                picture.download(&mut pixels, width * 4);
+                let count = |color: Rgba| {
+                    let close = |p: &&[u8]| {
+                        // Blue comes first in memory.
+                        p[2].abs_diff(color.r) < 40
+                            && p[1].abs_diff(color.g) < 40
+                            && p[0].abs_diff(color.b) < 40
+                    };
+                    pixels.chunks(4).filter(close).count() > 20
+                };
+                (count(red), count(blue))
+            };
+            let line = desk_model::TextOutline {
+                color: desk_model::LineColor::Custom(red),
+                width: Some(Length::from_points(3)),
+                ..desk_model::TextOutline::default()
+            };
+            let hollow = desk_model::TextOutline {
+                filled: false,
+                ..line
+            };
+            assert_eq!(set(None, None), (false, true), "on a {surface}");
+            assert_eq!(set(Some(line), None), (true, true), "on a {surface}");
+            assert_eq!(set(Some(hollow), None), (true, false), "on a {surface}");
+            let shadow = desk_model::Shadow {
+                angle: 315,
+                offset: Length::from_points(6),
+                blur: Length::ZERO,
+                opacity: 100,
+                color: red,
+            };
+            assert_eq!(set(None, Some(shadow)), (true, true), "on a {surface}");
+        });
+    });
+}
+
+/// T140 and S088 (B-125-text-panes AC-5): Increase and Decrease Indent, on
+/// the text being edited and on that of a selected box.
+#[test]
+fn t140_s088_the_indents_move_the_text_of_a_box() {
+    crate::with_gtk(|| {
+        with_words("One\nTwo", |editor, surface, id| {
+            let indents = || {
+                let document = editor.document();
+                let paragraphs = document.story_paragraphs(Story::TextBox(id)).to_vec();
+                let left = |p: &desk_model::Paragraph| {
+                    let format = document.styles().resolve_paragraph(p.style(), p.attrs());
+                    format.left_indent.to_pt()
+                };
+                paragraphs.iter().map(left).collect::<Vec<_>>()
+            };
+            assert!(!editor.can_outdent(), "on a {surface}");
+            changes(editor, surface, || editor.indent(false));
+            assert_eq!(indents(), [36.0, 36.0], "on a {surface}");
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            assert!(editor.can_outdent(), "on a {surface}");
+            editor.indent(false);
+            assert_eq!(indents(), [72.0, 72.0], "on a {surface}");
+            editor.indent(true);
+            editor.indent(true);
+            assert_eq!(indents(), [0.0, 0.0], "on a {surface}");
+            assert!(!editor.can_outdent(), "on a {surface}");
+            // An indent leaves 18 points of the box, not of the page
+            // (AC-6), with the box selected and with its text edited.
+            for edited in [false, true] {
+                if edited {
+                    editor.edit_text_box(id, 0, None);
+                    editor.select_all();
+                }
+                (0..30).for_each(|_| editor.indent(false));
+                let state = editor.state.borrow();
+                let placed = super::objects::find(TextEditor::main_layout(&state), id);
+                let (_, width) = desk_layout::text_columns(&placed.unwrap().1)[0];
+                drop(state);
+                assert_eq!(
+                    indents()[0].round(),
+                    f64::from(width - 18.0).round(),
+                    "on a {surface}, {edited}"
+                );
+                (0..30).for_each(|_| editor.indent(true));
+            }
+        });
     });
 }

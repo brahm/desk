@@ -20,7 +20,7 @@ use desk_model::{
     LabelFollow, Language, Length, Ligatures, LineColor, LineSpacing, LineStyle, ListLabel,
     ListLevel, ListStyle, Metadata, ModelError, NumberFormat, Op, PageSetup, ParaAttrs, ParaBorder,
     ParaFormat, Paragraph, ParagraphSpacing, ParagraphStyle, Rgba, Run, Shadow, Style, StyleId,
-    TabAlignment, TabLeader, TabStop, TabStops, TextSettings,
+    TabAlignment, TabLeader, TabStop, TabStops, TextOutline, TextSettings,
 };
 use desk_model::{
     FIELD_CHARACTER, Field, Layout, MarginField, MarginKind, MarginPages, MarginPlace, NodeId,
@@ -601,7 +601,7 @@ fn char_attrs(source: &Source<'_>, t: &odf::TextProperties, size: f64) -> CharAt
             t.letter_spacing
                 .map(|l| (l.0 / size.max(1.0) * 1000.0).round() as i32)
         }),
-        outline: t.outline,
+        outline: outline(t),
         shadow: t.shadow.map(|s| shadow(s, t.shadow_opacity)),
         emphasis: t.emphasis.as_deref().map(emphasis),
         ligatures,
@@ -616,6 +616,47 @@ fn char_attrs(source: &Source<'_>, t: &odf::TextProperties, size: f64) -> CharAt
         formatted: None,
         former: None,
     }
+}
+
+/// The line around the letters: the one of `desk:text-outline`, or the
+/// fine one of ODF.
+fn outline(t: &odf::TextProperties) -> Option<Option<TextOutline>> {
+    let line = t.outline_line.as_deref().and_then(|line| {
+        let mut words = line.split_whitespace();
+        let width = words.next()?;
+        Some(TextOutline {
+            width: match width {
+                "auto" => None,
+                // As wide as the pane lets a line be.
+                width => Some(length(odf::Length(
+                    odf::Length::parse(width)?.0.clamp(0.1, 100.0),
+                ))),
+            },
+            style: BorderStyle::from_name(words.next()?)?,
+            color: match words.next()? {
+                "text" => LineColor::Text,
+                color => LineColor::Custom(rgba(odf::Color::parse(color)?)),
+            },
+            filled: words.next()? == "filled",
+        })
+    });
+    line.map(Some)
+        .or_else(|| t.outline.map(|on| on.then_some(TextOutline::HOLLOW)))
+}
+
+/// `desk:text-outline` of an outline, none for the fine one that ODF has.
+fn odf_outline(outline: TextOutline) -> Option<String> {
+    (outline != TextOutline::HOLLOW).then(|| {
+        let width = outline
+            .width
+            .map_or("auto".to_owned(), |width| odf_length(width).to_string());
+        let color = match outline.color {
+            LineColor::Text => "text".to_owned(),
+            LineColor::Custom(color) => odf_color(color).to_string(),
+        };
+        let fill = if outline.filled { "filled" } else { "hollow" };
+        format!("{width} {} {color} {fill}", outline.style.name())
+    })
 }
 
 /// The gradient or picture that fills the letters of ODF text
@@ -936,7 +977,10 @@ fn text_properties(
             .tracking
             .map(|t| odf::Length(f64::from(t) / 1000.0 * resolved.font_size.to_pt())),
         tracking: a.tracking,
-        outline: a.outline,
+        outline: a
+            .outline
+            .map(|outline| outline.is_some_and(|line| !line.filled)),
+        outline_line: a.outline.flatten().and_then(odf_outline),
         shadow: a.shadow.map(odf_shadow),
         emphasis: a.emphasis.map(odf_emphasis),
         shadow_opacity: a

@@ -68,7 +68,7 @@ S063	3.5 Text and characters	Text selection	Different	15.4	D-001	In	Done	-	C3	Th
 S064	3.5 Text and characters	Font, size, bold, italic, underline, strikethrough	Different (place)	15.4	D-001	In	Started	-	C3	Formatting of Writer
 S065	3.5 Text and characters	Shrink text to fit	Equal	Equal in both	-	In	Missing	-	S2	Shrink text to fit (KTXT-03)
 S066	3.5 Text and characters	Text color	Different	15.4	D-001	In	Started	-	C3	Solid color of Writer; gradient and image are missing
-S067	3.5 Text and characters	Outline and shadow	Equal	Equal in both	-	In	Started	-	C3	Outline and shadow of Writer
+S067	3.5 Text and characters	Outline and shadow	Equal	Equal in both	-	In	Done	-	C3	Outline and shadow of Writer
 S068	3.5 Text and characters	Capitalization	Different	15.4	D-001	In	Started	-	C3	Capitalization of the '09 in Writer
 S069	3.5 Text and characters	Superscript, subscript, baseline	Equal	Equal in both	-	In	Started	-	C3	Superscript of Writer
 S070	3.5 Text and characters	Character spacing and ligatures	Equal	Equal in both	-	In	Started	-	C3	Spacing and ligatures of Writer

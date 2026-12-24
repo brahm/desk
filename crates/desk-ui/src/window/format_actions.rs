@@ -523,16 +523,16 @@ impl DocumentWindow {
             // popover has its row to open on.
             let object = editor.has_selected_objects();
             this.reveal_format(if object { "text" } else { "style" });
-            let button = if object {
-                this.inspector.object_font_button()
+            let row = if object {
+                this.inspector.object_font_row()
             } else {
-                this.inspector.text_font_button()
+                this.inspector.text_font_row()
             };
             let weak = Rc::downgrade(&this);
-            when_shown(button, move |button| {
+            when_shown(row, move |row| {
                 let Some(this) = weak.upgrade() else { return };
                 let Some(editor) = this.editor() else { return };
-                let window = this.fonts.present(button, editor_of);
+                let window = this.fonts.present(row, editor_of);
                 let format = editor.format();
                 window.show(&format.character, &format.paragraph);
             });

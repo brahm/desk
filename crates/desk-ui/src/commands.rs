@@ -171,6 +171,8 @@ pub struct State {
     pub text_overrides: bool,
     /// An object with text is selected.
     pub object_text: bool,
+    /// The text selected, or that of the objects, has an indent to lose.
+    pub indented: bool,
     /// Objects of different kinds are selected, whose pane is Arrange
     /// (OBJ-30).
     pub mixed: bool,
@@ -333,6 +335,10 @@ pub enum When {
     /// The cursor is in text, or an object with text is selected: Fonts
     /// and Colors, which open on the rows of the Inspector for that text.
     Letters,
+    /// It is, and no object of another kind: Increase Indent.
+    Paragraphs,
+    /// Those paragraphs have an indent to lose too: Decrease Indent.
+    Indented,
 }
 
 impl State {
@@ -418,6 +424,8 @@ impl When {
             When::MergeFields => state.merge_fields,
             When::TextOverrides => state.text_overrides,
             When::Letters => state.in_text || state.object_text,
+            When::Paragraphs => When::Letters.holds(state) && !state.mixed,
+            When::Indented => When::Paragraphs.holds(state) && state.indented,
         }
     }
 }
@@ -1619,6 +1627,12 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.statistics", n_("Show _Statistics")).needs(Words),
     Command::menu("win.strikethrough", n_("_Strikethrough")),
     Command::menu("win.text-direction", n_("_Right to Left")),
+    Command::menu("win.decrease-indent", n_("_Decrease Indent"))
+        .iwork(n_("Decrease Indent Level"))
+        .when(When::Indented),
+    Command::menu("win.increase-indent", n_("_Increase Indent"))
+        .iwork(n_("Increase Indent Level"))
+        .when(When::Paragraphs),
     Command::menu("win.instant-alpha", n_("_Instant Alpha")).when(When::Image),
     Command::menu("win.restore-colors", n_("Restore _Colors")).when(When::Cleared),
     Command::menu("win.reapply-defaults", n_("Reapply _Defaults to Selection")),

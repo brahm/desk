@@ -543,6 +543,43 @@ pub fn detect_marker(text: &str) -> Option<Marker> {
     Some(Marker { len, kind })
 }
 
+impl Styles {
+    /// Whether a paragraph of this formatting is an item of a list.
+    pub fn in_list(&self, format: &ParaFormat) -> bool {
+        format
+            .list_style
+            .and_then(|id| self.list(id))
+            .is_some_and(ListStyle::has_labels)
+    }
+
+    /// Whether a paragraph of this formatting can go a step out: an item
+    /// of a list that is not at its first level, or another paragraph that
+    /// has an indent to lose.
+    pub fn can_outdent(&self, format: &ParaFormat) -> bool {
+        if self.in_list(format) {
+            format.list_level > 0
+        } else {
+            format.start_indent() > format.least_indent()
+        }
+    }
+}
+
+impl ParaFormat {
+    /// The indent of the side that its lines start at.
+    fn start_indent(&self) -> Length {
+        if self.direction.is_rtl() {
+            self.right_indent
+        } else {
+            self.left_indent
+        }
+    }
+
+    /// The least that indent can be with a first line that hangs from it.
+    fn least_indent(&self) -> Length {
+        (-self.first_line_indent).max(Length::ZERO)
+    }
+}
+
 impl Document {
     /// The level of the paragraph at `index` in its list, or none when it
     /// is not a list item.
@@ -550,11 +587,7 @@ impl Document {
         let styles = self.styles();
         let p = self.body().get(index)?;
         let format = styles.resolve_paragraph(p.style(), p.attrs());
-        format
-            .list_style
-            .and_then(|id| styles.list(id))
-            .is_some_and(ListStyle::has_labels)
-            .then_some(format.list_level)
+        styles.in_list(&format).then_some(format.list_level)
     }
 
     /// The paragraphs of the list item at `index` and of the items under
@@ -668,11 +701,7 @@ impl Edit {
         let styles = document.styles();
         let body = document.body();
         let format = |p: &Paragraph| styles.resolve_paragraph(p.style(), p.attrs());
-        let in_list = |f: &ParaFormat| {
-            f.list_style
-                .and_then(|id| styles.list(id))
-                .is_some_and(ListStyle::has_labels)
-        };
+        let in_list = |f: &ParaFormat| styles.in_list(f);
         let mut ids = Vec::new();
         let mut top = None;
         for id in self.paragraph_ids(start, end)? {
@@ -698,9 +727,12 @@ impl Edit {
         }
         let levels: Vec<(NodeId, u8, Option<Arc<ListLevel>>)> = ids
             .iter()
-            .map(|&id| {
+            .filter_map(|&id| {
                 let f = format(document.paragraph(id).expect("found above"));
                 let new = (i32::from(f.list_level) + by).clamp(0, LIST_LEVELS as i32 - 1) as u8;
+                if new == f.list_level {
+                    return None;
+                }
                 // An item with a level of its own keeps its label, at the
                 // indents of the level it goes to.
                 let moved = f.list_override.as_ref().and_then(|own| {
@@ -712,7 +744,7 @@ impl Edit {
                         ..(**own).clone()
                     }))
                 });
-                (id, new, moved)
+                Some((id, new, moved))
             })
             .collect();
         for (id, level, moved) in levels {
@@ -722,6 +754,48 @@ impl Edit {
                     attrs.list_override = Some(Some(moved));
                 }
             })?;
+        }
+        Ok(())
+    }
+
+    /// Moves the paragraphs between two positions one step in, or out when
+    /// `out`, as Increase and Decrease Indent Level of iWork do: an item of
+    /// a list goes a level deeper or back, with the items under it, and
+    /// another paragraph moves by one default tab from the side it starts
+    /// at, its first line with it (D-180). It stops at that side, and where
+    /// `widest` is the widest indent.
+    pub fn indent_paragraphs(
+        &mut self,
+        start: Position,
+        end: Position,
+        out: bool,
+        widest: Length,
+    ) -> Result<(), ModelError> {
+        self.change_list_level(start, end, if out { -1 } else { 1 }, true)?;
+        for id in self.paragraph_ids(start, end)? {
+            let styles = self.document().styles();
+            let paragraph = self.document().paragraph(id)?;
+            let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+            if styles.in_list(&format) {
+                continue;
+            }
+            let side = format.start_indent();
+            let new = if out {
+                (side - format.default_tab_interval)
+                    .max(format.least_indent())
+                    .min(side)
+            } else {
+                (side + format.default_tab_interval).min(widest).max(side)
+            };
+            if new != side {
+                let mut attrs = ParaAttrs::default();
+                if format.direction.is_rtl() {
+                    attrs.right_indent = Some(new);
+                } else {
+                    attrs.left_indent = Some(new);
+                }
+                self.merge_paragraph_attrs(id, &attrs)?;
+            }
         }
         Ok(())
     }
@@ -895,11 +969,7 @@ impl Edit {
         let document = self.document();
         let p = document.paragraph(paragraph)?;
         let format = document.styles().resolve_paragraph(p.style(), p.attrs());
-        if format
-            .list_style
-            .and_then(|id| document.styles().list(id))
-            .is_some_and(ListStyle::has_labels)
-        {
+        if document.styles().in_list(&format) {
             return Ok(None);
         }
         let Some(marker) = detect_marker(&p.text()) else {

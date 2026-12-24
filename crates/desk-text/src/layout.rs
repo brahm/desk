@@ -94,8 +94,8 @@ pub struct GlyphRun {
     pub advance: f32,
     /// The baseline of the run, shifted for superscripts and subscripts.
     pub baseline: f32,
-    /// Drawn as an outline (FMT-04).
-    pub outline: bool,
+    /// The line around the glyphs (FMT-04).
+    pub outline: Option<desk_model::TextOutline>,
     /// The shadow under the run (FMT-03).
     pub shadow: Option<Shadow>,
     /// The color behind the run, over the height of the line (FMT-20).

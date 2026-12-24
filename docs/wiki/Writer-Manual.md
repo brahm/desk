@@ -239,14 +239,14 @@ Drag over text, or double-click a word and triple-click a paragraph. Hold <kbd>S
 
 ### Fonts, size and style
 
-Select the text, then use the *Font* group of the *Style* tab: *Family* opens the font chooser, with your collections and a preview; *Typeface* picks the weight and width; *Size* sets the size in points; and the four buttons make the text **bold** (<kbd>Ctrl</kbd>+<kbd>B</kbd>), *italic* (<kbd>Ctrl</kbd>+<kbd>I</kbd>), underlined (<kbd>Ctrl</kbd>+<kbd>U</kbd>) or struck through.
+Select the text, then use the *Font* group of the *Style* tab: *Family* opens the font chooser, with your collections and a preview; *Type* picks the weight and width; *Size* sets the size in points; and the four buttons make the text **bold** (<kbd>Ctrl</kbd>+<kbd>B</kbd>), *italic* (<kbd>Ctrl</kbd>+<kbd>I</kbd>), underlined (<kbd>Ctrl</kbd>+<kbd>U</kbd>) or struck through.
 
 [<img src="clips/en/writer/format-text.webp" width="640" alt="Words made bold and italic, and a heading centred, from the Inspector." />](clips/en/writer/format-text.mp4)  
 *Words made bold and italic, and a heading centred, from the Inspector.*
 
 ### Colour and fills
 
-*Fill* gives text a colour, a gradient that runs across the whole selection, an advanced gradient of several colours, or a picture. *Saved Fills* keeps the fills you use often. Under *Advanced Options* are a character background colour, the outline of the letters, the text shadow, and the baseline, character spacing, ligatures and capitalization.
+*Fill* gives text a colour, a gradient that runs across the whole selection, an advanced gradient of several colours, or a picture. *Saved Fills* keeps the fills you use often. Under *Advanced Options* are a character background colour, the baseline, character spacing, ligatures and capitalization. *Outline*, further down, draws a line around the letters, with its style, its colour and its width; an outlined text also has *No Fill*, which leaves the line alone.
 
 Capitalization has *All Caps*, *Small Caps*, *Title Case* (which leaves short joining words in lower case) and *Start Case*. Unlike typing the text again, it can be turned off and leaves the letters as you typed them.
 
@@ -309,7 +309,7 @@ Alignment, spacing, tabs and borders, lists of every kind, and columns.
 
 ### Alignment, spacing and indents
 
-The *Alignment* group of the Style tab aligns paragraphs to the left, centre or right, or justifies them; the button beside them sets the direction of the paragraph, right to left or left to right. *Spacing* sets the line spacing and the space before and after. The *Layout* tab has the indents, the tab stops, and the borders, rules and background of paragraphs. You can also drag the indents and tabs on the ruler.
+The *Alignment* group of the Style tab aligns paragraphs to the left, centre or right, or justifies them; the button beside them sets the direction of the paragraph, right to left or left to right. The buttons of *Indent* move the paragraph, or the item of a list, one step in or out. *Spacing* sets the line spacing, in lines or in points with *At Least*, *Exactly* and *Between*, and the space before and after. The *Layout* tab has the indents, the tab stops, and the borders, rules and background of paragraphs. You can also drag the indents and tabs on the ruler.
 
 ### Lists
 

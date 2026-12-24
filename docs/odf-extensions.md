@@ -804,6 +804,19 @@ document.
 - **Value:** `true` or `false`; `false` when absent.
 - **Fallback:** as `desk:text-fill`.
 
+#### `desk:text-outline`
+
+- Feature: the line around the letters of outlined text, with its width,
+  its style and its color, and whether the letters keep their fill
+  (B-125-text-panes AC-7).
+- Value: four words: a length, or `auto` for a hundredth of the size of the
+  text; a style, as `desk:drop-cap-border-style`; `#rrggbb`, or `text` for
+  the color of the letters; and `filled` or `hollow`. It is written only
+  when the outline is another than that of ODF.
+- Fallback: `style:text-outline`, true for a hollow outline, which other
+  programs draw as a fine line around empty letters. They show the letters
+  of a filled one without the line.
+
 ### Text: drop caps (`style:drop-cap`)
 
 The drop cap is the standard `style:drop-cap` of the paragraph
@@ -1470,7 +1483,7 @@ specified here, by the rules above, in the phase that implements it.
 | Image gallery (several pictures in one frame, with captions) | All | No standard element | The picture shown, with its caption (`desk:gallery`, above, for Writer) |
 | Captions and titles tied to an object | All | ODF captions are free text frames | A text frame around the object (`desk:captions`, above, for Writer) |
 | 3D objects (models with a view angle) | All | No standard element for a model with a camera | A rendered picture |
-| Text fill with gradient or image, text outline options | All | ODF text properties have a colour only | The main colour |
+| Text fill with gradient or image | All | ODF text properties have a colour only | The main colour |
 | Drop caps beyond the ODF model, automatic fractions, phonetic guide details | Writer | ODF covers part of each | The ODF drop cap, the literal characters, ODF ruby |
 | Placeholder text and media placeholders | All | ODF has a placeholder field for text only | Ordinary content |
 | Replies of comments in Tables and Slides | Tables, Slides | ODF 1.3 annotations have no reply relation; Writer uses `desk:parent-name` (above) | Flat annotations, in order |

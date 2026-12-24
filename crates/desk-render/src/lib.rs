@@ -49,7 +49,7 @@ pub use backend::{
 pub use brush::outline as brush_outline;
 pub use contour::{object_contour, object_contours, trace_contour};
 pub use display::{
-    DisplayList, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph,
+    DisplayList, GlyphOutline, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph,
 };
 pub use links::Links;
 pub use object_items::{SOUND_BUTTON, drawing_items, shape_path};

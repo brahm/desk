@@ -118,9 +118,9 @@ fn fmt_03_fmt_04_shadows_and_outlines_are_drawn() {
         .iter()
         .filter_map(|item| match item {
             Item::Glyphs {
-                outline: Some(width),
+                outline: Some(outline),
                 ..
-            } => Some(*width),
+            } => Some(outline.width),
             _ => None,
         })
         .collect();
