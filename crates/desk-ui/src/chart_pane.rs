@@ -213,6 +213,7 @@ pub struct ChartGroups {
     three_d: rows::SwitchRow,
     title_on: rows::SwitchRow,
     title: rows::EntryRow,
+    pub(crate) caption: rows::SwitchRow,
     legend: rows::SwitchRow,
     colors: rows::ComboRow,
     gap: rows::SpinRow,
@@ -327,6 +328,8 @@ impl ChartGroups {
         let three_d = switch(n_("3D"));
         let title_on = switch(n_("Title"));
         let title = rows::EntryRow::builder().title(tr("Title Text")).build();
+        // A line of text below the chart (PXV-24).
+        let caption = switch(n_("Caption"));
         let legend = switch(n_("Legend"));
         let colors = combo(n_("Chart Colors"), &COLLECTIONS);
         let gap = spin(n_("Gap Between Bars"), 0.0, 500.0, 5.0);
@@ -359,6 +362,7 @@ impl ChartGroups {
         chart.add(&data);
         chart.add(&title_on);
         chart.add(&title);
+        chart.add(&caption);
         chart.add(&legend);
         chart.add(&colors);
         chart.add(&gap);
@@ -676,6 +680,7 @@ impl ChartGroups {
             three_d,
             title_on,
             title,
+            caption,
             legend,
             colors,
             gap,
@@ -904,6 +909,16 @@ impl ChartGroups {
         self.text_italic.connect_toggled(move |_| f());
         let f = make(self, |this, t| t.color = from_gdk(&this.text_color.rgba()));
         self.text_color.connect_rgba_notify(move |_| f());
+        // The caption is of the object, and not of its chart.
+        let weak = Rc::downgrade(self);
+        let editor_of = editor.clone();
+        self.caption.connect_active_notify(move |row| {
+            if weak.upgrade().is_some_and(|this| !this.updating.get())
+                && let Some(editor) = editor_of()
+            {
+                editor.show_captions(false, row.is_active());
+            }
+        });
         // The size of the whole chart scales the parts of their own.
         let weak = Rc::downgrade(self);
         let editor_of = editor.clone();
@@ -1420,6 +1435,7 @@ impl ChartGroups {
         self.scene.set_visible(chart.three_d);
         set_switch(&self.title_on, chart.title.is_some());
         set_entry(&self.title, chart.title.as_deref().unwrap_or_default());
+        set_switch(&self.caption, editor.caption_shown());
         set_switch(&self.legend, chart.legend);
         let bars =
             chart.kind.has_bars() || matches!(chart.kind, ChartKind::Mixed | ChartKind::TwoAxis);

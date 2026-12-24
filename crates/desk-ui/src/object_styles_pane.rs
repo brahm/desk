@@ -216,6 +216,24 @@ impl StylePicker {
     }
 }
 
+/// The menu of a style: the commands on it, whichever style the object
+/// has (PXV-48).
+pub(crate) fn one_style_menu(style: &str) -> gio::Menu {
+    let menu = gio::Menu::new();
+    for (label, action) in [
+        (tr("_Apply"), "apply-one-object-style"),
+        (
+            tr("Re_define Style from Selection"),
+            "redefine-one-object-style",
+        ),
+        (tr("_Rename Style…"), "rename-one-object-style"),
+        (tr("De_lete Style"), "delete-one-object-style"),
+    ] {
+        menu.append(Some(&label), Some(&format!("win.{action}('{style}')")));
+    }
+    menu
+}
+
 /// The button of a style, drawn in its look.
 fn preview(style: &ObjectStyle) -> gtk::ToggleButton {
     let name = style_name(&style.name);
@@ -229,7 +247,9 @@ fn preview(style: &ObjectStyle) -> gtk::ToggleButton {
         .build();
     labelled(&button, &name);
     button.set_action_name(Some("win.object-style"));
-    button.set_action_target_value(Some(&style_target(style.id).to_variant()));
+    let target = style_target(style.id);
+    button.set_action_target_value(Some(&target.to_variant()));
+    crate::item_menu::connect(&button, move || one_style_menu(&target));
     button
 }
 
@@ -397,5 +417,28 @@ mod tests {
             picker.show(&info);
             assert_eq!(names(&picker, 2), ["New Style from Selection"]);
         });
+    }
+
+    #[test]
+    fn pxv_48_nxvi_77_a_style_has_a_menu_of_its_own() {
+        let menu = one_style_menu("7");
+        let actions: Vec<String> = (0..menu.n_items())
+            .map(|i| {
+                let value = |name| menu.item_attribute_value(i, name, None);
+                let action = value("action").and_then(|v| v.get::<String>()).unwrap();
+                let target = value("target").and_then(|v| v.get::<String>()).unwrap();
+                assert_eq!(target, "7");
+                action
+            })
+            .collect();
+        assert_eq!(
+            actions,
+            [
+                "win.apply-one-object-style",
+                "win.redefine-one-object-style",
+                "win.rename-one-object-style",
+                "win.delete-one-object-style",
+            ]
+        );
     }
 }

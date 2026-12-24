@@ -537,7 +537,7 @@ PS-0508	Image gallery > Arrange	Arrange tab as for any object	-	In	PXV-23	Arrang
 PS-0509	Table: tabs	Tabs Table, Cell, Text, Arrange	-	In	INT-13	Tabs Table, Cell, Text, Arrange	same	test	-	-
 PS-0510	Table > Table	Table Styles: 6 samples a page, 2 pages	-	In	PXV-14	Table Styles: Basic, Plain, Blue, Green, Orange, Striped; Copy Style, Paste Style, Create Style	differs	screen	B-122	Six styles on one page
 PS-0511	Table > Table	Table Options: Title checkbox	-	In	PXV-15	Title switch	same	test	-	-
-PS-0512	Table > Table	Table Options: Caption checkbox	-	In	PXV-24	-	absent	screen	B-124	A table of Desk has a title and no caption
+PS-0512	Table > Table	Table Options: Caption checkbox	-	In	PXV-24	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 PS-0513	Table > Table	Headers & Footer: three menus (header rows, header columns, footer rows; 0 to 5)	-	In	TAB-12	Header Rows, Header Columns, Footer Rows	same	test	-	-
 PS-0514	Table > Table	Rows and Columns fields	-	In	TAB-10 TAB-11	Rows, Columns	same	test	-	-
 PS-0515	Table > Table	Table Font Size: smaller and bigger buttons	-	In	TAB-17	Table Font Size (pt)	same	test	-	A field in place of the two buttons
@@ -576,7 +576,7 @@ PS-0547	Chart: tabs	Pie and donut: tabs Chart, Wedges (Segments), Arrange	-	In	G
 PS-0548	Chart: on the page	Edit Chart Data button below the selected chart	-	In	GRF-03 GRF-05	Chart tab > Chart Data > Edit Data	moved	test	-	No button on the page
 PS-0549	Chart > Chart	Chart Styles: 6 samples a page, 2 pages	-	In	GRF-11	Chart Styles 1 to 6; Copy Style, Paste Style, Create Style	differs	screen	B-123	Six styles on one page
 PS-0550	Chart > Chart	Chart Options: Title	-	In	GRF-07	Title switch and Title Text	same	test	-	-
-PS-0551	Chart > Chart	Chart Options: Caption	-	In	PXV-24	-	absent	screen	B-124	-
+PS-0551	Chart > Chart	Chart Options: Caption	-	In	PXV-24	Chart tab > Chart: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 PS-0552	Chart > Chart	Chart Options: Border	-	In	GRF-07	-	absent	screen	B-123	Show Border is absent from the menus of Desk too
 PS-0553	Chart > Chart	Chart Options: Legend	-	In	GRF-07	Legend switch	same	test	-	-
 PS-0554	Chart > Chart	Chart Font: family, typeface, smaller and bigger buttons	-	In	GRF-08	Chart Font: Text Of (Whole Chart, Value Axis, Category Axis, each series), Font, Bold, Italic, Size	same	test	-	-
@@ -1589,7 +1589,7 @@ PS-1560	Chart: 3D pie	Chart tab: Title, Legend, Caption; 3D Scene (Depth, Lighti
 PS-1561	Chart > Arrange	No Rotate and no Flip for a chart	-	In	GRF-09	Rotate, Flip Horizontally, Flip Vertically	differs	screen	B-123	Seen on 16 December (D-g1): Desk offers Rotate and Flip for a chart; GRF-09, from Pages 15.4, says a 2D chart rotates
 PS-1562	Chart: a part selected	Legend: tabs Style and Arrange; Font (family, typeface, size, B I U S, color), Background Fill, Fill, Stroke, Shadow; Width and Position	-	In	GRF-07 GRF-08	Chart Font > Text Of > Legend; Font, Bold, Italic, Size	differs	screen	B-123	Seen on 16 December (D-g1): no part of the chart is selected with a click; the font only, with no color, fill, stroke, shadow or position
 PS-1563	Chart: a part selected	Title: tabs Chart, Title, Arrange; Font, Alignment (four buttons), Background Fill, Shadow	-	In	GRF-07 GRF-08	Chart Font > Text Of > Title; Font, Bold, Italic, Size	differs	screen	B-123	Seen on 16 December (D-g1): the font only
-PS-1564	Chart: a part selected	Caption: the whole text pane, with the paragraph style Object Caption	-	In	PXV-24	-	absent	screen	B-124	See the row of the Caption of a chart
+PS-1564	Chart: a part selected	Caption: the whole text pane, with the paragraph style Object Caption	-	In	PXV-24	A click on the caption edits it, and the Text tab formats it	same	test	-	w122 of editing/stories.rs, and editing/surfaces_test.rs for a chart
 PS-1565	Chart: a part selected	Labels of the category axis: Category Labels, Label Angle, Font, Background Fill, Shadow	-	In	GRF-08 GRF-10	Chart Font > Text Of > Category Axis	differs	screen	B-123	Seen on 16 December (D-g1): the font only
 PS-1566	Chart: a part selected	Labels of the value axis: the format and its fields, Show Minimum Value, Label Angle, Font, Background Fill, Shadow	-	In	GRF-08 GRF-12	Chart Font > Text Of > Value Axis	differs	screen	B-123	Seen on 16 December (D-g1): the font only
 PS-1567	Chart: a part selected	Value labels of a series: the format, Location, Auto-Fit, Font, Background Fill, Shadow	-	In	GRF-08 GRF-12	Chart Font > Text Of > the series	differs	screen	B-123	Seen on 16 December (D-g1): the font only

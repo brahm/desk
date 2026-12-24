@@ -482,6 +482,7 @@ mod tests {
         state.player.as_ref().unwrap().stream.timestamp() / 1000
     }
 
+    /// T165, S114.
     #[test]
     fn b124_media_ac9_to_ac12_t165_s114_a_movie_plays_in_its_place() {
         each_kind(|editor| {
@@ -577,6 +578,7 @@ mod tests {
         });
     }
 
+    /// T165, S115.
     #[test]
     fn b124_media_ac13_t165_s115_a_sound_is_a_button_that_plays_it() {
         each_kind(|editor| {

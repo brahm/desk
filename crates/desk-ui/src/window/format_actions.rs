@@ -21,7 +21,7 @@ use crate::formatting;
 use crate::tr;
 
 /// The formatting actions, which need a document.
-pub(super) const FORMAT_BAR_ACTIONS: [&str; 21] = [
+pub(super) const FORMAT_BAR_ACTIONS: [&str; 25] = [
     "paragraph-style",
     "new-paragraph-style",
     "update-paragraph-style",
@@ -43,6 +43,10 @@ pub(super) const FORMAT_BAR_ACTIONS: [&str; 21] = [
     "default-text-box",
     "rename-object-style",
     "delete-object-style",
+    "apply-one-object-style",
+    "redefine-one-object-style",
+    "rename-one-object-style",
+    "delete-one-object-style",
 ];
 
 /// How opaque a reflection starts, in percent, as Pages makes it.
@@ -286,12 +290,11 @@ impl DocumentWindow {
         );
         /// A command on the style of the selected objects.
         type StyleCommand = fn(&TextEditor);
-        let style_commands: [(&str, StyleCommand); 5] = [
+        let style_commands: [(&str, StyleCommand); 4] = [
             ("update-object-style", TextEditor::update_object_style),
             ("new-object-style", TextEditor::new_object_style),
             ("default-object-style", TextEditor::set_default_object_style),
             ("default-text-box", TextEditor::set_default_text_box),
-            ("delete-object-style", TextEditor::delete_object_style),
         ];
         for (name, run) in style_commands {
             let action = gio::SimpleAction::new(name, None);
@@ -303,14 +306,39 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
-        let rename = gio::SimpleAction::new("rename-object-style", None);
-        let weak = Rc::downgrade(self);
-        rename.connect_activate(move |_, _| {
-            if let Some(this) = weak.upgrade() {
-                this.rename_object_style();
-            }
-        });
-        self.actions.add_action(&rename);
+        /// A command on one of the object styles.
+        type OneStyle = fn(&Rc<DocumentWindow>, &TextEditor, desk_model::StyleId);
+        let apply: OneStyle = |_, editor, style| editor.apply_object_style(style);
+        let redefine: OneStyle = |_, editor, style| editor.redefine_object_style(style);
+        let rename: OneStyle = |this, editor, style| this.rename_object_style(editor, style);
+        let delete: OneStyle = |_, editor, style| editor.delete_object_style(style);
+        // On the style of the selected object, and on the one whose menu
+        // is open, which the target names. Apply is not `object-style`,
+        // whose state would draw a radio button in the menu.
+        for (name, of_target, run) in [
+            ("rename-object-style", false, rename),
+            ("delete-object-style", false, delete),
+            ("apply-one-object-style", true, apply),
+            ("redefine-one-object-style", true, redefine),
+            ("rename-one-object-style", true, rename),
+            ("delete-one-object-style", true, delete),
+        ] {
+            let target = of_target.then_some(glib::VariantTy::STRING);
+            let action = gio::SimpleAction::new(name, target);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, target| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                let style = match target.and_then(|t| t.get::<String>()) {
+                    Some(target) => crate::object_styles_pane::style_of_target(&target),
+                    None => editor.current_object_style(),
+                };
+                if let Some(style) = style {
+                    run(&this, &editor, style);
+                }
+            });
+            self.actions.add_action(&action);
+        }
 
         let alpha = gio::SimpleAction::new("instant-alpha", None);
         let weak = Rc::downgrade(self);
@@ -387,6 +415,13 @@ impl DocumentWindow {
             ),
             ("new-object-style", has_styles && !locked),
             ("default-object-style", has_styles),
+            ("apply-one-object-style", has_styles && !locked),
+            ("redefine-one-object-style", has_styles && !locked),
+            ("rename-one-object-style", has_styles),
+            (
+                "delete-one-object-style",
+                styles.is_some_and(|s| s.styles.len() > 1),
+            ),
             ("rename-object-style", current.is_some()),
             (
                 "delete-object-style",
@@ -399,20 +434,13 @@ impl DocumentWindow {
         }
     }
 
-    /// Asks for a new name of the style of the selected object, and
-    /// renames it; a name that another style of its kind has is refused,
-    /// and an alert says so.
-    fn rename_object_style(self: &Rc<Self>) {
+    /// Asks for a new name of an object style, and renames it; a name
+    /// that another style of its kind has is refused, and an alert says
+    /// so.
+    fn rename_object_style(self: &Rc<Self>, editor: &TextEditor, id: desk_model::StyleId) {
         use adw::prelude::*;
-        let Some(editor) = self.editor() else { return };
-        let Some(info) = editor.object_info() else {
-            return;
-        };
-        let Some(style) = info
-            .styles
-            .current
-            .and_then(|id| info.styles.styles.iter().find(|s| s.id == id))
-        else {
+        let document = editor.document();
+        let Some(style) = document.object_styles().get(id) else {
             return;
         };
         let dialog = adw::AlertDialog::new(Some(&crate::i18n::tr("Rename Style")), None);
@@ -433,13 +461,14 @@ impl DocumentWindow {
         dialog.set_default_response(Some("rename"));
         dialog.set_close_response("cancel");
         let weak = Rc::downgrade(self);
+        let editor = editor.clone();
         dialog.connect_response(None, move |_, response| {
             let Some(this) = weak.upgrade() else { return };
             if response != "rename" {
                 return;
             }
             if let Err(desk_model::ModelError::DuplicateStyleName(name)) =
-                editor.rename_object_style(&entry.text())
+                editor.rename_object_style(id, &entry.text())
             {
                 let body = if name.is_empty() {
                     crate::i18n::tr("A style needs a name.")

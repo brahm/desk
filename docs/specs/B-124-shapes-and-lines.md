@@ -93,6 +93,9 @@ The styles of an object:
   their look, on two pages at least. The place after the last one makes a
   style of the look of the object. The dots, a drag to the side, or the Tab
   key turn the page (D-125).
+- AC-51. The right button, a long press or the Menu key on a style opens its
+  menu: Apply, Redefine Style from Selection, Rename Style… and Delete
+  Style. They act on that style, whichever the object has (PXV-48, D-144).
 
 The library of shapes, in the popover of the Shape button:
 

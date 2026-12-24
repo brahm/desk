@@ -33,8 +33,8 @@ The Preferences dialog:
   - Editing: Show Size and Position When Moving Objects, Curves Default
     to Bézier, then the rows of the profile. Desk Writer: Show Word
     Count. Desk Tables: Use Header Names as Labels and Show Suggestions
-    When Editing Cells. Desk Slides: Show Slide Layouts When Adding a
-    Slide.
+    When Editing Cells. Desk Slides: Scale Placed Images to Fit on
+    Slide (D-144) and Show Slide Layouts When Adding a Slide.
   - Comments and Changes: Author and Text Size (Small, Medium, Large).
   - View: Default Zoom, and in Desk Writer the color of the invisibles.
 - AC-3. Rulers has Units (Ruler Units, Show Units as Percentage, Place

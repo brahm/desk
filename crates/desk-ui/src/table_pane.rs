@@ -165,6 +165,7 @@ pub struct TableGroups {
     text: rows::Group,
     name: rows::EntryRow,
     show_name: rows::SwitchRow,
+    pub(crate) caption: rows::SwitchRow,
     outline_name: rows::SwitchRow,
     header_rows: rows::SpinRow,
     header_cols: rows::SpinRow,
@@ -229,6 +230,8 @@ impl TableGroups {
         // Title of the table options of Pages 15: the name centered
         // above the table, with a line around it when asked (PXV-15).
         let show_name = switch(n_("Title"));
+        // A line of text below the table (PXV-24).
+        let caption = switch(n_("Caption"));
         let outline_name = switch(n_("Outline Table Title"));
         let header_rows = spin(n_("Header Rows"), 0.0, 5.0);
         let header_cols = spin(n_("Header Columns"), 0.0, 5.0);
@@ -252,6 +255,7 @@ impl TableGroups {
         let table = rows::Group::builder().title(tr("Table")).build();
         table.add(&name);
         table.add(&show_name);
+        table.add(&caption);
         table.add(&outline_name);
         table.add(&header_rows);
         table.add(&header_cols);
@@ -424,6 +428,7 @@ impl TableGroups {
             text,
             name,
             show_name,
+            caption,
             outline_name,
             header_rows,
             header_cols,
@@ -521,6 +526,13 @@ impl TableGroups {
                 Box::new(|this, editor| editor.show_table_title(this.show_name.is_active())),
             );
             self.show_name.connect_active_notify(move |_| f());
+        }
+        {
+            let f = run(
+                self,
+                Box::new(|this, editor| editor.show_captions(false, this.caption.is_active())),
+            );
+            self.caption.connect_active_notify(move |_| f());
         }
         let switches: [(&rows::SwitchRow, &'static str, TableChange); 6] = [
             (&self.outline_name, "Outline Table Title", |this, t| {
@@ -904,6 +916,7 @@ impl TableGroups {
             self.name.set_text(&table.name);
         }
         set_switch(&self.show_name, table.options.show_name);
+        set_switch(&self.caption, editor.caption_shown());
         set_switch(&self.outline_name, table.options.name_outline);
         self.outline_name.set_sensitive(table.options.show_name);
         set_spin(&self.header_rows, f64::from(table.header_rows()));

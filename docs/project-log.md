@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Adjust a large photo as fast as the slider moves (#567)
+
+##### What this changes
+
+Adjusting a large photo now follows the slider. Before, each move of Exposure on a photo of 12 million pixels took 0.7 s, and of De-noise 1.1 s, because every pixel of the file was adjusted before the page was drawn.
+
+- The screen adjusts a copy of the photo that has about the pixels of its place there. The copy is made once, and each move changes only the copy.
+- Sharpness and De-noise work on the pixels around each one, so on a copy they would look stronger. They count for less there, as much as is seen when the whole photo is adjusted and then made smaller.
+- A PDF, a print and an exported image still adjust every pixel, now on all the processors.
+- The thumbnails of the sidebar draw with the painter of the page, so a large photo is decoded once and not again after each change.
+
+##### Inventory rows and decisions
+
+- B-287 is done. It belongs to W110, T157 and S097, which were done already.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A new test compares the copy with the whole photo for six adjustments, with and without Instant Alpha. They differ by about one level of 255 on average, which is what two ways of making a photo smaller differ by. With the full strength of Sharpness on the copy they would differ by 2.4.
+- On a photo of 4000 by 3000 pixels in a release build, a move takes 6 ms for Exposure and 7 to 11 ms for De-noise, where the photo covers 600 by 450 pixels of the screen. On a screen with three times the pixels it takes 62 ms and 74 to 109 ms. The whole photo takes 0.2 s and 0.4 s.
+- The unit tests, the interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low to medium. What is saved, printed and exported goes through the same arithmetic as before. On the screen a color may differ by a level or two from the export.
+
+##### Left undone
+
+Nothing of this row. When a photo shows at more than half of its size, it is adjusted whole, which takes 0.2 s at 12 million pixels.
+
+##### Records updated
+
+The backlog, and the records of the pull request before.
+
 #### Draw the thumbnails at the scale of the screen (#566)
 
 ##### What this changes

@@ -1933,6 +1933,12 @@ impl TextEditor {
         });
     }
 
+    /// Whether the caption of the selected object shows.
+    pub fn caption_shown(&self) -> bool {
+        let info = self.object_info();
+        info.is_some_and(|info| info.object.shown_caption(false).is_some())
+    }
+
     /// Puts the titles of the selected objects below them, or above
     /// (W122).
     pub fn set_titles_below(&self, below: bool) {
@@ -2109,14 +2115,26 @@ impl TextEditor {
     /// of the other objects that still look as the style did: Update
     /// Style (MOD-04).
     pub fn update_object_style(&self) {
+        if let Some(style) = self.current_object_style() {
+            self.redefine_object_style(style);
+        }
+    }
+
+    /// The style that the selected object took, if any.
+    pub fn current_object_style(&self) -> Option<desk_model::StyleId> {
+        self.styled_object().and_then(|(o, _)| o.object_style)
+    }
+
+    /// Gives a style of the kind of the selected object the look of this,
+    /// which takes it: Redefine Style from Selection of the menu of a
+    /// style (PXV-48).
+    pub fn redefine_object_style(&self, style: desk_model::StyleId) {
         let Some((object, _)) = self.styled_object() else {
-            return;
-        };
-        let Some(style) = object.object_style else {
             return;
         };
         self.arrange_objects("Update Style", |edit, _| {
             edit.redefine_object_style(style, object.style.clone())?;
+            edit.apply_object_style(&[object.id], style)?;
             Ok(None)
         });
     }
@@ -2177,12 +2195,13 @@ impl TextEditor {
         });
     }
 
-    /// Renames the style of the selected object. A name that another
-    /// style of its kind has is refused, with the error.
-    pub fn rename_object_style(&self, name: &str) -> Result<(), ModelError> {
-        let Some(style) = self.styled_object().and_then(|(o, _)| o.object_style) else {
-            return Ok(());
-        };
+    /// Renames an object style. A name that another style of its kind has
+    /// is refused, with the error.
+    pub fn rename_object_style(
+        &self,
+        style: desk_model::StyleId,
+        name: &str,
+    ) -> Result<(), ModelError> {
         let mut result = Ok(());
         self.arrange_objects("Rename Style", |edit, _| {
             result = edit.rename_object_style(style, name);
@@ -2191,12 +2210,9 @@ impl TextEditor {
         result
     }
 
-    /// Deletes the style of the selected object; the objects that took it
-    /// keep their look. The last style of a kind stays.
-    pub fn delete_object_style(&self) {
-        let Some(style) = self.styled_object().and_then(|(o, _)| o.object_style) else {
-            return;
-        };
+    /// Deletes an object style; the objects that took it keep their look.
+    /// The last style of a kind stays.
+    pub fn delete_object_style(&self, style: desk_model::StyleId) {
         self.arrange_objects("Delete Style", |edit, _| {
             edit.remove_object_style(style)?;
             Ok(None)
@@ -2422,12 +2438,16 @@ impl TextEditor {
         let room_w = (width - setup.margin_left.to_pt() - setup.margin_right.to_pt()).max(36.0);
         let room_h = (height - setup.margin_top.to_pt() - setup.margin_bottom.to_pt()).max(36.0);
         let (w, h) = size((room_w, room_h));
+        // Inside the page, or over all of it when it is larger.
+        let kept = |at: f64, size: f64, page: f64| {
+            at.clamp((page - size).min(0.0), (page - size).max(0.0))
+        };
         match at {
             Some((page, x, y)) => (
                 page,
                 Frame::from_pt(
-                    (x - w / 2.0).clamp(0.0, (width - w).max(0.0)),
-                    (y - h / 2.0).clamp(0.0, (height - h).max(0.0)),
+                    kept(x - w / 2.0, w, width),
+                    kept(y - h / 2.0, h, height),
                     w,
                     h,
                 ),
@@ -2437,8 +2457,7 @@ impl TextEditor {
             None => (
                 self.view.current_page().unwrap_or(0),
                 Frame::from_pt(
-                    (setup.margin_left.to_pt() + (room_w - w) / 2.0)
-                        .clamp(0.0, (width - w).max(0.0)),
+                    kept(setup.margin_left.to_pt() + (room_w - w) / 2.0, w, width),
                     (height - h) / 2.0,
                     w,
                     h,
@@ -2456,7 +2475,13 @@ impl TextEditor {
             self.insert_picture_in_line(picture);
             return;
         }
-        let (page, frame) = self.placed_frame(|room| picture_size(&picture, room), at);
+        // As large as it is on a slide when the preference asks (KOBJ-02).
+        let whole = self.is_presentation() && !crate::preferences::get().scale_placed_images;
+        let fitted = |room| match whole {
+            true => (f64::from(picture.width()), f64::from(picture.height())),
+            false => picture_size(&picture, room),
+        };
+        let (page, frame) = self.placed_frame(fitted, at);
         self.leave_story(None);
         let selection = self.selection();
         let result = self.state.borrow_mut().editor.edit("Insert Image", |edit| {
@@ -3584,6 +3609,7 @@ mod tests {
         });
     }
 
+    /// T171, S045.
     #[test]
     fn b124_t171_s045_the_order_is_that_of_the_page_the_sheet_or_the_slide() {
         crate::with_gtk(|| {
@@ -3636,6 +3662,7 @@ mod tests {
         });
     }
 
+    /// S110, S111, S112.
     #[test]
     fn b124_s110_s111_s112_objects_are_lined_up_spread_grouped_flipped_and_locked_on_every_surface()
     {
@@ -3885,6 +3912,7 @@ mod tests {
         });
     }
 
+    /// T172, S111, S112.
     #[test]
     fn b124_t172_s111_s112_the_keys_and_the_drags_of_the_objects_on_every_surface() {
         use gdk::ModifierType as M;
@@ -4063,6 +4091,7 @@ mod tests {
         });
     }
 
+    /// T171.
     #[test]
     fn b124_t171_the_measures_are_those_that_all_the_objects_share() {
         crate::with_gtk(|| {
