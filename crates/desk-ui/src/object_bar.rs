@@ -34,8 +34,8 @@ pub enum Mode {
     Points,
     /// The colors that Instant Alpha takes out.
     Alpha,
-    /// The mask of an image: whether the drags move the image, and its
-    /// size in percent of the width of the mask.
+    /// The mask of an image: whether the handles are those of the image, and
+    /// its size in percent of the one that shows it whole.
     Mask(bool, f64),
     /// The image of a gallery, and its size in percent of the one that
     /// shows it whole.
@@ -67,8 +67,8 @@ pub struct ObjectBar {
     hint: gtk::Label,
     /// Move the Mask and Move the Image.
     held: adw::ToggleGroup,
-    /// The size of the image under a mask, and of the one of a gallery, from
-    /// the smallest to the largest by the same part at each step.
+    /// The size of the image under a mask, and of the one of a gallery, in
+    /// percent of the one that shows it whole.
     size: gtk::Scale,
     scale: gtk::Scale,
     /// Reset of the mask, and of Instant Alpha.
@@ -122,19 +122,14 @@ impl ObjectBar {
             }
         });
         let slider = |(least, most): (f64, f64), resize: fn(&TextEditor, f64)| {
-            let size = gtk::Scale::with_range(
-                gtk::Orientation::Horizontal,
-                least.log10(),
-                most.log10(),
-                0.02,
-            );
+            let size = gtk::Scale::with_range(gtk::Orientation::Horizontal, least, most, 5.0);
             size.set_width_request(110);
             size.set_tooltip_text(Some(&tr("Size of the Image")));
             size.update_property(&[gtk::accessible::Property::Label(&tr("Size of the Image"))]);
             let (setting, of) = (updating.clone(), editor.clone());
             size.connect_value_changed(move |size| {
                 if let Some(editor) = of().filter(|_| !setting.get()) {
-                    resize(&editor, 10_f64.powf(size.value()));
+                    resize(&editor, size.value());
                 }
             });
             size
@@ -231,8 +226,9 @@ impl ObjectBar {
 
 /// Shows a size, in percent, on a slider of the bar.
 fn show_size(slider: &gtk::Scale, size: f64) {
-    let at = size.max(1.0).log10();
-    if (slider.value() - at).abs() > 0.001 {
+    // A size past an end of the slider leaves it at the end.
+    let at = size.clamp(slider.adjustment().lower(), slider.adjustment().upper());
+    if (slider.value() - at).abs() > 0.01 {
         slider.set_value(at);
     }
     let percent = format!("{size:.0}\u{a0}%");

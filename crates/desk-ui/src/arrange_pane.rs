@@ -522,6 +522,10 @@ impl ArrangePane {
                     Metric::X | Metric::Y => "Move",
                     Metric::Width | Metric::Height => "Resize",
                 };
+                let of = |wanted| (metric == wanted).then_some(points);
+                if editor.size_mask(of(Metric::Width), of(Metric::Height)) {
+                    return;
+                }
                 // Each of the objects selected, as Pages sizes several
                 // at once (OBJ-33).
                 editor.set_each_object(name, |object, frame| {

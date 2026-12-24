@@ -22,19 +22,23 @@ The mask on the page (D-132):
   image does the same.
 - AC-2. A bar below the image has Move the Mask, Move the Image, a slider
   for the size of the image, Reset and Done.
-- AC-3. With Move the Mask, a handle changes the size of the mask and a drag
-  inside moves it, while the image stays where it is on the page. Shift keeps
-  the proportions of the mask.
+- AC-3. With Move the Mask, a handle changes the size of the mask, while the
+  image stays where it is on the page. Shift keeps the proportions of the
+  mask. A width or a height typed in the Arrange tab changes the mask alone,
+  and Constrain Proportions is off and cannot change (D-162).
 - AC-4. With Move the Image, the handles are those of the image. A handle
-  changes its size and a drag moves it, while the mask stays. The image keeps
-  its proportions.
-- AC-5. The slider goes from a tenth of the width of the mask to ten times
-  it, with the width of the mask in the middle. The middle of the mask keeps
-  the same point of the image.
+  changes its size, and the mask stays. The image keeps its proportions.
+  With either button a drag inside moves the image under the mask, from the
+  faint part too (D-162).
+- AC-5. The slider goes from the size that shows the whole image in the mask
+  to three times that size, by equal steps. The middle of the image stays
+  where it is (D-162).
 - AC-6. The arrow keys move the mask or the image by a point, or by ten with
   Shift. Tab goes to the bar.
 - AC-7. Done, Return, Escape, a second double click and Shift+Ctrl+M end the
-  mode. So does a click outside the image, which also selects what is there.
+  mode and keep the change. So does a click outside the image, which also
+  selects what is there. The image stays selected, but not after Escape
+  (D-162).
 - AC-8. Each drag, each run of the slider and each key is one step to undo,
   with the name Edit Mask. An image whose mask was not changed has no mask.
 - AC-9. Reset Mask, in the menus and in the bar, takes the mask off, and the
@@ -75,16 +79,19 @@ The adjustments (D-133):
   number, and its slider goes down to -100.
 - AC-17. The Levels show the histogram of the red, the green and the blue of
   the image over three markers: the black, the middle and the white. A drag
-  or the arrow keys move them. The middle keeps its part of the way between
-  the two others when one of them moves. Auto Levels sets the black and the
-  white from the image.
+  or the arrow keys move them. The middle stays where it is when one of the
+  two others moves, and the black may pass over it (D-162). Auto Levels sets
+  the black and the white from the image.
 - AC-18. A slider and the field beside it say the same number. A typed
   number is held within the ends of the slider. The wheel over a slider
   scrolls the tab and leaves the value.
 - AC-19. The moves of one slider in a row are one step to undo, named Adjust
   Image. Reset Image takes the adjustments off and is off when there are
   none.
-- AC-20. The middle, Highlights, Shadows and De-noise are saved in the file
+- AC-32. Enhance goes on and off. While it is on, its row has a check mark,
+  and the image is brighter or darker and more colorful by its own colors.
+  The values of the sliders stay as they are (D-162).
+- AC-20. The middle, Enhance, Highlights, Shadows and De-noise are saved in the file
   and read back within their ends. The page, the PDF and the print show them.
 
 The file (D-134):
@@ -144,8 +151,4 @@ Files to insert (B-203):
 
 - What Pages does with a click in the list, the minus button and the caption of
   a new image is read with B-289, where D-135 chose.
-- What each slider of iWork 16.0 does to a color is read with B-286, where
-  D-133 chose.
-- What Pages does with the slider, the handles of the image and a mask
-  outside the image is read with B-285, where D-132 chose.
 - Auto-Crop asks for a subscription, so it is out of scope (D-004).

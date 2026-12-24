@@ -1731,7 +1731,7 @@ fn w110_t157_s097_a_large_photo_looks_the_same_adjusted_for_the_screen() {
         Adjustments {
             black: 40,
             white: 200,
-            middle: 35,
+            middle: 96,
             ..none
         },
         Adjustments {

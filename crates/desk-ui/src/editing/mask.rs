@@ -18,9 +18,9 @@ use crate::view::MaskMark;
 /// How near a handle a press takes it, in pixels.
 const REACH: f64 = 6.0;
 
-/// The size of the picture that the slider reaches, in percent of the
-/// width of the mask (D-132).
-pub const PICTURE_SIZES: (f64, f64) = (10.0, 1000.0);
+/// The sizes of the picture that the slider reaches, in percent of the one
+/// that shows it whole in the mask (D-162).
+pub const PICTURE_SIZES: (f64, f64) = (100.0, 300.0);
 
 /// How opaque the picture is outside the mask, as the mockups draw it.
 const FAINT: f64 = 0.38;
@@ -55,19 +55,23 @@ impl Areas {
         }
     }
 
-    /// The size of the picture, in percent of the width of the mask.
+    /// The size of the picture, in percent of the one that shows it whole in
+    /// the mask.
     fn percent(&self) -> f64 {
-        self.picture.2 / self.mask.2.max(f64::from(SMALLEST)) * 100.0
+        let least = f64::from(SMALLEST);
+        let ((.., w, h), (.., pw, ph)) = (self.mask, self.picture);
+        let fits = (w.max(least) / pw.max(least)).min(h.max(least) / ph.max(least));
+        100.0 / fits
     }
 
-    /// The picture at a size, with the same point of it in the middle of
-    /// the mask.
+    /// The picture at a size, with its middle where it is.
     fn scaled(self, percent: f64) -> Self {
         let k = percent.clamp(PICTURE_SIZES.0, PICTURE_SIZES.1) / self.percent().max(0.01);
-        let (cx, cy) = middle(self.mask);
-        let (x, y, w, h) = self.picture;
+        let (cx, cy) = middle(self.picture);
+        let (.., w, h) = self.picture;
+        let (w, h) = (w * k, h * k);
         Self {
-            picture: (cx + (x - cx) * k, cy + (y - cy) * k, w * k, h * k),
+            picture: (cx - w / 2.0, cy - h / 2.0, w, h),
             ..self
         }
     }
@@ -163,7 +167,7 @@ fn mask_of(shape: &PlacedObject, picture: &PlacedObject) -> Option<(Shape, Area)
 /// A drag in the mask mode.
 #[derive(Clone, Debug)]
 struct MaskDrag {
-    /// The handle it holds, or none to move the whole.
+    /// The handle it holds, or none to move the picture.
     handle: Option<Handle>,
     page: usize,
     from: (f32, f32),
@@ -178,8 +182,8 @@ struct MaskDrag {
 #[derive(Clone, Debug)]
 pub(super) struct MaskEdit {
     pub(super) id: NodeId,
-    /// Whether the handles and the drags are of the picture.
-    picture: bool,
+    /// Whether the handles and the arrow keys are of the picture.
+    pub(super) picture: bool,
     drag: Option<MaskDrag>,
     /// How many steps the history had taken when the slider last moved: its
     /// next move is part of the last one when it has taken no other.
@@ -245,8 +249,9 @@ impl TextEditor {
         self.state.borrow().mask_edit.is_some()
     }
 
-    /// Whether the mask mode moves the picture, and the size of the picture
-    /// in percent of the width of the mask, for the bar; none out of it.
+    /// Whether the handles of the mask mode are those of the picture, and the
+    /// size of the picture in percent of the one that shows it whole, for the
+    /// bar; none out of it.
     pub fn mask_state(&self) -> Option<(bool, f64)> {
         let (edit, _, placed) = self.masked()?;
         Some((edit.picture, Areas::of(&placed).percent()))
@@ -314,7 +319,7 @@ impl TextEditor {
         }
     }
 
-    /// Makes the handles and the drags those of the picture, or of the
+    /// Makes the handles and the arrow keys those of the picture, or of the
     /// mask.
     pub fn hold_masked_picture(&self, picture: bool) {
         if let Some(edit) = self.state.borrow_mut().mask_edit.as_mut() {
@@ -420,8 +425,8 @@ impl TextEditor {
         );
     }
 
-    /// Gives the picture under the mask a size, in percent of the width of
-    /// the mask, as the slider of the bar does.
+    /// Gives the picture under the mask a size, in percent of the one that
+    /// shows it whole, as the slider of the bar does.
     pub fn scale_masked_picture(&self, percent: f64) {
         let Some((edit, _, placed)) = self.masked() else {
             return;
@@ -440,14 +445,34 @@ impl TextEditor {
         }
     }
 
+    /// Gives the mask a width or a height, in points, while its handles show,
+    /// and leaves the picture under it. Returns whether they do.
+    pub fn size_mask(&self, width: Option<f64>, height: Option<f64>) -> bool {
+        let Some((edit, _, placed)) = self.masked() else {
+            return false;
+        };
+        if edit.picture || (width, height) == (None, None) {
+            return false;
+        }
+        let mut areas = Areas::of(&placed);
+        let least = f64::from(SMALLEST);
+        areas.mask.2 = width.unwrap_or(areas.mask.2).max(least);
+        areas.mask.3 = height.unwrap_or(areas.mask.3).max(least);
+        if let Some(object) = self.shown_object(edit.id) {
+            self.change_mask(&object, &placed, areas, false);
+        }
+        true
+    }
+
     /// An object of the document, framed on its page also in a group.
     pub(super) fn shown_object(&self, id: NodeId) -> Option<Object> {
         let state = self.state.borrow();
         state.editor.document().objects().shown(id)
     }
 
-    /// What a press on a point of a page holds in the mask mode: a handle,
-    /// or the whole of the mask or the picture. None off them.
+    /// What a press on a point of a page holds in the mask mode: a handle of
+    /// the mask or of the picture, or the picture itself, inside either. None
+    /// off them.
     fn mask_hold(&self, at: (usize, f32, f32)) -> Option<Option<Handle>> {
         let (edit, on, placed) = self.masked()?;
         let (page, x, y) = at;
@@ -470,7 +495,8 @@ impl TextEditor {
         if let Some((handle, _)) = handle {
             return Some(Some(handle));
         }
-        on_frame(&held, x, y).then_some(None)
+        let whole = placed_at(&placed, areas.picture);
+        (on_frame(&whole, x, y) || on_frame(&placed, x, y)).then_some(None)
     }
 
     /// The pointer over the mask, or none when it does not show.
@@ -488,11 +514,11 @@ impl TextEditor {
         })
     }
 
-    /// A press while the mask shows: it takes a handle, or the whole of the
-    /// mask or the picture, to drag. A double click, or a press off the
-    /// image, hides the mask. Returns whether the press is used.
+    /// A press while the mask shows: it takes a handle, or the picture, to
+    /// drag. A double click, or a press off the image, hides the mask. Returns
+    /// whether the press is used.
     pub(super) fn press_mask(&self, presses: i32, x: f64, y: f64) -> bool {
-        let Some((edit, on, placed)) = self.masked() else {
+        let Some((edit, _, placed)) = self.masked() else {
             return false;
         };
         let Some((page, px, py)) = self.view.page_at(x, y) else {
@@ -501,9 +527,7 @@ impl TextEditor {
         };
         let (px, py) = (px as f32, py as f32);
         let hold = self.mask_hold((page, px, py));
-        let whole = placed_at(&placed, Areas::of(&placed).picture);
-        let on_image = page == on && (on_frame(&whole, px, py) || on_frame(&placed, px, py));
-        if hold.is_none() && !on_image {
+        if hold.is_none() {
             self.stop_editing_mask();
             return false;
         }
@@ -545,7 +569,7 @@ impl TextEditor {
         };
         let to = (px as f32, py as f32);
         let mut areas = Areas::of(&drag.placed);
-        let held = if edit.picture {
+        let held = if edit.picture || drag.handle.is_none() {
             &mut areas.picture
         } else {
             &mut areas.mask
@@ -594,7 +618,8 @@ impl TextEditor {
 
     /// The keys while the mask shows: the arrow keys move the mask or the
     /// picture by a point, or by ten with Shift, Tab goes to the bar, and
-    /// Escape and Return hide the mask. Returns whether the key is used.
+    /// Escape and Return hide the mask. Escape takes the selection off too,
+    /// as in Pages 16.0. Returns whether the key is used.
     pub(super) fn mask_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
         if modifiers.intersects(gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::ALT_MASK) {
             return false;
@@ -603,8 +628,13 @@ impl TextEditor {
             return false;
         };
         match key {
-            gdk::Key::Escape | gdk::Key::Return | gdk::Key::KP_Enter => {
+            gdk::Key::Return | gdk::Key::KP_Enter => {
                 self.stop_editing_mask();
+                return true;
+            }
+            gdk::Key::Escape => {
+                self.stop_editing_mask();
+                self.select_objects(Vec::new());
                 return true;
             }
             gdk::Key::Tab | gdk::Key::KP_Tab => {
@@ -748,12 +778,20 @@ mod tests {
                 let near = |a: Length, b: f64| (a.to_pt() - b).abs() < 0.5;
                 assert!(near(masked.frame.width, 100.0) && near(masked.frame.height, 50.0));
                 assert_eq!(points(&editor), before.1, "{rotation} {across} {down}");
-                // A drag inside moves the mask alone.
-                let from = corner(&editor, id, 0.5, 0.5);
-                drag(&editor, from, (from.0 + 30.0, from.1 + 10.0));
-                assert_eq!(points(&editor), before.1);
-                let (x, y) = corner(&editor, id, 0.5, 0.5);
-                assert!((x - from.0 - 30.0).abs() < 0.5 && (y - from.1 - 10.0).abs() < 0.5);
+                // A drag inside moves the picture under the mask, and so does
+                // one of the faint part.
+                for part in [0.5, 1.4] {
+                    let at = points(&editor);
+                    let from = corner(&editor, id, part, part);
+                    drag(&editor, from, (from.0 + 30.0, from.1 + 10.0));
+                    let moved = at.map(|(x, y)| (x + 30, y + 10));
+                    for (got, want) in points(&editor).into_iter().zip(moved) {
+                        let far = (got.0 - want.0).abs().max((got.1 - want.1).abs());
+                        assert!(far <= 1, "{got:?} {want:?}");
+                    }
+                    assert_eq!(object(&editor, id).frame, masked.frame);
+                }
+                editor.undo();
                 // Each drag is a step to undo.
                 editor.undo();
                 editor.undo();
@@ -822,16 +860,20 @@ mod tests {
             assert_eq!(spot(&editor, id, 1.0, 1.0), (500, 350));
             drag(&editor, (300.0, 250.0), (280.0, 245.0));
             assert_eq!(spot(&editor, id, 0.0, 0.0), (180, 195));
-            // The slider keeps the point in the middle of the mask, and is
-            // one step while it moves.
+            // The slider keeps the middle of the picture, and is one step
+            // while it moves. It goes from the whole picture to three times
+            // that.
             let steps = editor.state.borrow().editor.undo_depth();
             assert!((editor.mask_state().unwrap().1 - 150.0).abs() < 0.1);
-            for percent in [160.0, 200.0, 300.0] {
+            let middle = spot(&editor, id, 0.5, 0.5);
+            editor.scale_masked_picture(20.0);
+            assert_eq!(spot(&editor, id, 0.5, 0.5), middle);
+            assert!((editor.mask_state().unwrap().1 - 100.0).abs() < 0.1);
+            for percent in [160.0, 200.0, 900.0] {
                 editor.scale_masked_picture(percent);
             }
             assert_eq!(editor.state.borrow().editor.undo_depth(), steps + 1);
-            let (u, v) = (120.0 / 300.0, 55.0 / 150.0);
-            assert_eq!(spot(&editor, id, u, v), (300, 250));
+            assert_eq!(spot(&editor, id, 0.5, 0.5), middle);
             assert!((editor.mask_state().unwrap().1 - 300.0).abs() < 0.1);
             // The keys, however the image is turned.
             let at = spot(&editor, id, 0.0, 0.0);
@@ -865,11 +907,14 @@ mod tests {
             assert!(editor.press_mask(2, x, y));
             assert!(!editor.editing_mask());
             assert_eq!(object(&editor, id), before, "not masked");
-            for key in [gdk::Key::Return, gdk::Key::Escape] {
+            // Return keeps the image selected, and Escape does not.
+            for (key, left) in [(gdk::Key::Return, vec![id]), (gdk::Key::Escape, vec![])] {
                 assert!(editor.edit_mask());
                 assert!(editor.mask_key(key, none));
                 assert!(!editor.editing_mask());
+                assert_eq!(editor.selected_objects(), left);
             }
+            editor.select_objects(vec![id]);
             // A press off the image ends it too, and so does another
             // selection.
             editor.edit_mask();
@@ -997,8 +1042,25 @@ mod tests {
         crate::with_gtk(|| {
             let (editor, id) = with_a_picture(|_| {});
             editor.edit_mask();
+            // While the mask shows, it changes alone and with no proportions.
+            let proportions = |editor: &TextEditor| {
+                let measures = editor.object_info().unwrap().measures;
+                (measures.proportions, measures.chooses_proportions)
+            };
+            assert_eq!(proportions(&editor), (Some(false), false));
+            let at = spot(&editor, id, 1.0, 1.0);
+            assert!(editor.size_mask(Some(120.0), None));
+            let f = object(&editor, id).frame;
+            assert_eq!((f.width.to_pt(), f.height.to_pt()), (120.0, 100.0));
+            assert_eq!(spot(&editor, id, 1.0, 1.0), at);
+            editor.undo();
+            editor.hold_masked_picture(true);
+            assert_eq!(proportions(&editor), (Some(true), true));
+            assert!(!editor.size_mask(Some(120.0), None));
+            editor.hold_masked_picture(false);
             drag(&editor, (400.0, 300.0), (300.0, 250.0));
             editor.stop_editing_mask();
+            assert_eq!(proportions(&editor), (Some(true), true));
             editor.set_object("Width", |object| {
                 object.frame.width = Length::from_pt(200.0);
                 object.frame.height = Length::from_pt(100.0);

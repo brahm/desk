@@ -142,6 +142,13 @@ These sit on the `style:graphic-properties` of the graphic style of a
   order. Zero is no change. Any other count of numbers is ignored.
 - Fallback: none; other programs show the picture as it is.
 
+#### `desk:image-enhance`
+
+- Feature: Enhance of Adjust Image (OBJ-07), which is on or off.
+- Value: the exposure and the saturation that it adds, as two whole numbers
+  from -100 to 100 separated by a space. Without the attribute it is off.
+- Fallback: none; other programs show the picture as it is.
+
 #### `desk:instant-alpha`
 
 - **Feature:** Instant Alpha, the colors removed by clicking a picture
