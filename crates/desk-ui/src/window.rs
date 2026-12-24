@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 119] = [
+const DOCUMENT_ACTIONS: [&str; 120] = [
     "outline",
     "screen-view",
     "text-size",
@@ -411,6 +411,7 @@ const DOCUMENT_ACTIONS: [&str; 119] = [
     "fullscreen",
     "select-all",
     "deselect-all",
+    "next-object",
     "rename",
     "move-to",
     "connection-lines",
@@ -4719,6 +4720,7 @@ impl DocumentWindow {
             ("paste-match-style", TextEditor::paste_matching_style),
             ("select-all", TextEditor::select_all),
             ("deselect-all", TextEditor::deselect_all),
+            ("next-object", TextEditor::go_to_next_object),
             ("special-characters", TextEditor::special_characters),
             ("make-upper-case", |e: &TextEditor| {
                 e.change_case(desk_model::CaseChange::Upper);

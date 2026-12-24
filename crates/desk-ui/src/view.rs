@@ -547,6 +547,30 @@ impl DocumentView {
         Some((x0, y0, x1, y1))
     }
 
+    /// The pages of which some part is in sight.
+    pub fn pages_in_sight(&self) -> Vec<usize> {
+        let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
+        let sees = |at: &gtk::Adjustment, start: f64, length: f64| {
+            start < at.value() + at.page_size() && start + length > at.value()
+        };
+        let (rects, _, _) = self.layout();
+        rects
+            .iter()
+            .filter(|(_, r)| sees(&h, r.x, r.width) && sees(&v, r.y, r.height))
+            .map(|(page, _)| *page)
+            .collect()
+    }
+
+    /// Puts a widget over the area, which scrolls with it, and under the
+    /// input method and the player, whose layer `WeakView::upgrade` finds
+    /// as the last one.
+    pub fn add_over(&self, widget: &impl IsA<gtk::Widget>) {
+        if let Some(overlay) = self.area.parent().and_downcast::<gtk::Overlay>() {
+            overlay.add_overlay(widget);
+            widget.insert_before(&overlay, Some(&self.fixed));
+        }
+    }
+
     /// A point near the middle of the part in sight, on the area.
     pub fn middle_in_sight(&self) -> (f64, f64) {
         let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());

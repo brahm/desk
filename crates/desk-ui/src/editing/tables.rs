@@ -748,44 +748,24 @@ impl TextEditor {
     /// the description of the page area, which changes with the cell, and
     /// an announcement of it.
     pub(super) fn describe_table_or_chart(&self) {
-        let text = if let Some((table, area)) = self.table_selection() {
-            let locale = self.locale();
+        let cells = self.selected_cells().zip(self.table_selection());
+        let text = if let Some((cells, (table, area))) = cells {
             let values = table.values(desk_layout::today());
-            match self.selected_cells() {
-                Some(cells) => {
-                    let (r, c) = cells.focus;
-                    let name = cell_name(r, c);
-                    let shown = table.shown(&values, r, c, &locale).text;
-                    let cells = area.rows * area.cols;
-                    if cells > 1 {
-                        format!(
-                            "{}, {name}: {shown} ({})",
-                            table.name,
-                            crate::i18n::tr("%d cells selected").replace("%d", &cells.to_string())
-                        )
-                    } else {
-                        format!("{}, {name}: {shown}", table.name)
-                    }
-                }
-                None => format!(
-                    "{}, {}",
+            let (r, c) = cells.focus;
+            let name = cell_name(r, c);
+            let shown = table.shown(&values, r, c, &self.locale()).text;
+            let cells = area.rows * area.cols;
+            if cells > 1 {
+                format!(
+                    "{}, {name}: {shown} ({})",
                     table.name,
-                    crate::i18n::tr("%r rows, %c columns")
-                        .replace("%r", &table.rows().to_string())
-                        .replace("%c", &table.cols().to_string())
-                ),
+                    crate::i18n::tr("%d cells selected").replace("%d", &cells.to_string())
+                )
+            } else {
+                format!("{}, {name}: {shown}", table.name)
             }
-        } else if let Some(chart) = self.selected_chart() {
-            let title = chart.title.clone().unwrap_or_default();
-            let series =
-                crate::i18n::tr("%d series").replace("%d", &chart.series_count().to_string());
-            [crate::i18n::tr("Chart"), title, series]
-                .into_iter()
-                .filter(|s| !s.is_empty())
-                .collect::<Vec<_>>()
-                .join(", ")
         } else if let Some(&first) = self.selected_objects().first() {
-            // Another object: what it is and what it shows (W163).
+            // An object: what it is and what it shows (W163).
             // The objects selected are those of the story being edited.
             let count = self.selected_objects().len();
             let spoken = {

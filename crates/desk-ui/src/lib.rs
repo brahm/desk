@@ -23,6 +23,7 @@ mod area;
 mod arrange_pane;
 mod auto_numbers;
 mod bullet_pictures;
+mod canvas_objects;
 mod captured_pages;
 mod change_bubble;
 mod chart_data;

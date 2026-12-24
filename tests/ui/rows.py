@@ -331,6 +331,42 @@ def text_on_the_screen():
         check("and Desk Writer goes on", app.process.poll() is None)
 
 
+def objects_on_the_canvas():
+    """A screen reader finds the objects in sight of a page, a sheet and a
+    slide, and selects one (SF-69 AC-1 to AC-6, W163, T185, S185)."""
+    window = Atspi.CoordType.WINDOW
+
+    def node(app, role, name, says=""):
+        return next((n for n in walk(app.tree) if n.get_role() == role and (n.get_name() or "").startswith(name)
+                     and says in (n.get_description() or "") and n.get_state_set().contains(Atspi.StateType.SHOWING)), None)
+
+    for name in ("Writer", "Tables", "Slides"):
+        with App(name) as app:
+            start_blank(name)
+            app.focus()
+            app.act("insert-shape", "rectangle")
+            shape = wait_for("the shape in the tree", lambda: node(app, Atspi.Role.IMAGE, "Shape"))
+            press("ctrl+shift+a")
+            wait_for("nothing selected", lambda: app.shown("Arrange") is None)
+            chosen = [i for i in range(shape.get_n_actions()) if shape.get_action_name(i) == "object.select"]
+            shape.do_action(chosen[0])
+            wait_for("the shape selected", lambda: app.shown("Arrange"))
+            check(f"Desk {name} selects a shape for a screen reader (SF-69 AC-5)", True)
+            # Selected, the shape is in sight.
+            place = Atspi.Component.get_extents(shape, window)
+            middle = place.y + place.height // 2
+            inner, outer = (app.colors(x, middle, 1, 1)[0][0] for x in (place.x + place.width // 2, place.x - 12))
+            check("and says where it is (SF-69 AC-3)", place.width > 20 and inner != outer)
+            app.act("insert-table")
+            wait_for("the table in the tree", lambda: node(app, Atspi.Role.TABLE, "Table ", "rows, "))
+            check(f"Desk {name} says a table with its size (SF-69 AC-2)", True)
+            press("ctrl+shift+a")
+            wait_for("nothing selected again", lambda: app.shown("Arrange") is None)
+            press("shift+F4")
+            wait_for("an object selected", lambda: app.shown("Arrange"))
+            check(f"Shift+F4 goes to the objects of Desk {name} (SF-69 AC-6)", True)
+
+
 def slides_window():
     """The main menu, and Undo and Redo, of Desk Slides."""
     with App("Slides") as app:
@@ -370,6 +406,7 @@ def main():
         dark_style()
         writer_window()
         text_on_the_screen()
+        objects_on_the_canvas()
         my_templates()
         writer_views(work)
         slides_window()
