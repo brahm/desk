@@ -102,16 +102,20 @@ The file (D-134):
   One that came from no file, or from a document that does not say, shows the
   kind of its file, as PNG.
 
-The Gallery tab (D-135):
+The Gallery tab (D-164):
 
 - AC-22. A selected gallery has the tabs Gallery and Arrange. Gallery starts
   with Title, off in a new gallery, Caption, on, and Caption Text, which is
   One for Each Image or Same for All Images.
 - AC-23. The list has a row for each image: its picture and the name of its
   file, or its number when it has none. The row of the image on the page
-  says Shown, and a click on another row shows that one. The plus button
-  adds images after the one shown, and the minus button takes out the one
-  shown. A drag moves a row, and so do Alt+Up and Alt+Down.
+  says Shown. A click chooses a row and shows its image, and so do the
+  arrow keys. Ctrl and a click adds a row to those chosen, or takes it from
+  them. Shift and a click or an arrow key chooses all up to a row. The page
+  stays as it is in these two. The plus button adds images after the last
+  one: all of them are chosen, and the page shows the first. The minus
+  button takes out all the chosen images. A drag moves a row, and so do
+  Alt+Up and Alt+Down.
 - AC-24. With a caption for each image, a new image starts with a caption
   that says Caption. The first image takes the caption that the empty
   gallery had.
@@ -128,11 +132,12 @@ The gallery on the page (mockups 242 and 243):
 - AC-28. A gallery selected alone has a round arrow only on a side that has
   another image: none before the first and none after the last. Below its
   caption there is a dot for each image, and the dot of the one shown is
-  darker. A click on an arrow or a dot shows its image. When the dots do not
-  fit the width of the gallery, those around the image shown are there.
+  darker. A click on an arrow or a dot shows its image. The dots are there
+  when the gallery has 12 points of width for each, and 30 more. When it is
+  narrower, none is there and the arrows stay.
 - AC-29. A double click on the image, or Return with the gallery selected,
   shows a bar below it with a slider and Done. The slider goes from the image
-  whole in the frame, 100 percent, to 500 percent. A drag on the image or the
+  whole in the frame, 100 percent, to 300 percent. A drag on the image or the
   arrow keys move it, by a point, or by ten with Shift. The image never
   leaves a part of the frame empty that it could fill.
 - AC-30. Escape, Return, Done, another double click and a press off the
@@ -141,6 +146,11 @@ The gallery on the page (mockups 242 and 243):
 - AC-31. The size and the place are of each image. They follow the size of
   the frame, are kept in the file, and one move of the slider is one step to
   undo.
+- AC-33. A new gallery is 396 by 264 points on a page and on a sheet. On a
+  slide of 1024 by 768 points it is 874 by 533, and it takes as much of a
+  slide of another size. No handle and no number typed in the Arrange tab
+  makes a gallery narrower than 220 points or lower than 100. A gallery that
+  is smaller already keeps its size.
 
 Files to insert (B-203):
 
@@ -149,6 +159,4 @@ Files to insert (B-203):
 
 ## Out of this item
 
-- What Pages does with a click in the list, the minus button and the caption of
-  a new image is read with B-289, where D-135 chose.
 - Auto-Crop asks for a subscription, so it is out of scope (D-004).

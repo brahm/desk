@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Take a connection line through the point its handle is dropped at (#587)
+
+##### What this changes
+
+A second reading of Pages and Keynote 16.0 showed more of the connection lines, and this change follows it.
+
+- A line with corners goes through the point where its handle is dropped, in three or four pieces, and keeps it when an object moves.
+- A new curve leaves the object above across the page and comes down on the other one.
+- A line in a group follows the objects beside it, also in a copy of the group, after Ungroup and in an ODF file.
+- When two joined objects go in a group without the line, it lets them go.
+
+A connection line in a group no longer follows another connection line that a file names as its end.
+
+It also fixes a freeze: a player that was dropped while it opened its file could stop the app. Now it is kept until it is ready.
+
+##### Inventory rows and decisions
+
+- B-305 is closed (W115, W125, S103, T162). `docs/specs/B-124-shapes-and-lines.md` has AC-55 to AC-57.
+
+##### Decisions assumed
+
+- D-163 replaces D-160. One difference is by choice: Pages starts the handle of a new line with corners at one place of the page, wherever the objects are. Desk starts it by the objects.
+
+##### How it was tested
+
+- Tests check the ways through a point on each side of the objects and inside them, the curve in each direction, and the lines of a group in a copy, after Ungroup and in a file that is saved and opened.
+- A test for the player drops it while it opens its file.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low to medium. The way of the lines is new code, and it runs at each edit of a joined object.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Mask and adjust an image as Pages 16.0 does (#586)
 
 ##### What this changes

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Take a connection line through the point its handle is dropped at (#587)
 * Mask and adjust an image as Pages 16.0 does (#586)
 * Edit points, draw and point a balloon as Pages 16.0 does (#585)
 * Take a line with corners around the objects it joins (#584)

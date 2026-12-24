@@ -3136,11 +3136,11 @@ def images_of_a_gallery(work):
         press("alt+Up")
         wait_for("the image moved back", lambda: saved(1, "south", "team", "harbor"))
         check("Alt and an arrow move an image of the list (W111)", True)
-        remove = wait_for("the - button", lambda: inspector_node(app, "Remove the Image Shown"))
+        remove = wait_for("the - button", lambda: inspector_node(app, "Remove the Chosen Images"))
         reveal(remove, name)
         click_node(remove, name)
         wait_for("the image gone", lambda: showing_named(app, "team.png") is None)
-        check("the - button takes out the image shown (W111)", showing_named(app, "2 images"))
+        check("the - button takes out the image chosen (W111)", showing_named(app, "2 images"))
 
         # On the page: the frame starts 96 and 200 points from the corner of
         # the page, which is 24 pixels inside the view, and the extents count

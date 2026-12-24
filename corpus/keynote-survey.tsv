@@ -132,7 +132,7 @@ KS-0095	Insert	Browse Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	Content onlin
 KS-0096	Insert	Generate Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0097	Insert	Generate Shape	-	Out	S099 S101	-	-	-	out	rule	-	-
 KS-0098	Insert	Image Playground…	-	Out	S100	-	-	-	out	rule	-	-
-KS-0099	Insert	Image Gallery	-	In	KXVI-32 S098	added	C2	Insert > Image Gallery	same	test	-	B-124-images AC-22
+KS-0099	Insert	Image Gallery	-	In	KXVI-32 S098	added	C2	Insert > Image Gallery	same	test	-	B-124-images AC-22 and AC-33: 874 by 533 points on a slide of 1024 by 768
 KS-0100	Insert	Web Video…	-	Out	S119	-	-	-	out	rule	-	-
 KS-0101	Insert	Live Video	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	-
 KS-0102	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	S095	-	-	-	n/a	rule	-	Continuity Camera of Apple (D-005); the header of the submenu names the device
@@ -395,10 +395,10 @@ KS-0358	Format: image	Arrange: the same as the shape, and Original Size	-	In	KOB
 KS-0359	Format: image	The Adjust Image window: a histogram of the three colors; Levels with three markers; Exposure, Contrast and Saturation from the middle; Highlights, Shadows, Sharpness and De-noise from the left; Temperature and Tint from the middle; Enhance and Reset, which is off with nothing adjusted	-	In	KOBJ-01 S008	mapped	C2	Image tab > Adjust Image…: the histogram, the three markers and Auto Levels; Exposure, Contrast, Saturation, Highlights, Shadows, Sharpness, De-noise, Temperature and Tint; Enhance and Reset Image, off with nothing adjusted	same	test	-	B-124-images AC-16 to AC-19. The window is that of Pages (PS-0503). As read in Pages 16.0 on 24 December 2026 (D-162)
 KS-0360	Format: image gallery	The tabs Gallery and Arrange	-	In	KXVI-32 S098	added	C2	Gallery and Arrange	same	test	-	B-124-images AC-22
 KS-0361	Format: image gallery	Gallery, Appearance: Title; Caption, with Individual Caption for Each Image or Same Caption for All Images	-	In	KXVI-32 KXVI-43 S098 S108	added	C2	Gallery tab: Title, Caption, and Caption Text with One for Each Image or Same for All Images	same	test	-	B-124-images AC-22
-KS-0362	Format: image gallery	Gallery, Images: the list with the + and − buttons	-	In	KXVI-32 S098	added	C2	Gallery tab: Images, with plus and minus buttons	same	test	-	B-124-images AC-23. What a click on a row and the minus button do in Pages is read with B-289 (D-135)
+KS-0362	Format: image gallery	Gallery, Images: the list with the + and − buttons	-	In	KXVI-32 S098	added	C2	Gallery tab: Images, with plus and minus buttons	same	test	-	B-124-images AC-23, as read in Pages 16.0 (D-164)
 KS-0363	Format: image gallery	Gallery: Image Description	-	In	KXVI-32 KXVI-33 S098 S095	added	C2	Gallery tab: Image Description, of the image shown	same	test	-	B-124-images AC-25
 KS-0364	Format: image gallery	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 KXVI-32 S098 S110	added	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
-KS-0365	Format: image gallery	On the slide: the placeholder that reads Drag images here, and the media button at its corner	-	In	KXVI-32 S098	added	C2	An empty gallery has a drawing of an image, Drag images here and a round button with a plus sign at its corner, which chooses the images	same	test	-	The window shows them and paper does not (D-136). B-124-images AC-27
+KS-0365	Format: image gallery	On the slide: the placeholder that reads Drag images here, and the media button at its corner	-	In	KXVI-32 S098	added	C2	An empty gallery has a drawing of an image, Drag images here and a round button with a plus sign at its corner, which chooses the images	same	test	-	The window shows them and paper does not (D-164). B-124-images AC-27
 KS-0366	Format: movie	The tabs Style, Movie and Arrange	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Style, Movie and Arrange	same	test	-	B-124-media AC-1
 KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	absent	code	B-126	A movie has no Movie Styles, as in Desk Writer (PS-1606); they come with the styles, in C3
 KS-0368	Format: movie	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-10 S106 S114	mapped	C2	Stroke, Shadow, Reflection and Opacity, with no Fill	same	test	-	B-233-inspector-panes AC-5

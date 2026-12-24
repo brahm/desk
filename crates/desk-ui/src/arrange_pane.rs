@@ -10,7 +10,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Anchor, ConnectionKind, Frame, Length, ObjectKind, Wrap, bounding_box};
+use desk_model::{Anchor, ConnectionKind, Frame, Gallery, Length, ObjectKind, Wrap, bounding_box};
 
 use crate::editing::ObjectInfo;
 use crate::formatting::{EditorOf, labelled};
@@ -171,6 +171,25 @@ fn metric_frame(
         }
     }
     Frame::from_pt(x, y, w, h)
+}
+
+/// The width or the height that a gallery takes for one typed in: no less
+/// than its least size.
+fn gallery_points(
+    (_, _, w, h): (f64, f64, f64, f64),
+    metric: Metric,
+    points: f64,
+    keep: bool,
+) -> f64 {
+    let (least_w, least_h) = Gallery::LEAST;
+    let kept = keep && w > 0.0 && h > 0.0;
+    match metric {
+        Metric::X | Metric::Y => points,
+        Metric::Width if kept => points.max(least_w).max(least_h * w / h),
+        Metric::Width => points.max(least_w),
+        Metric::Height if kept => points.max(least_h).max(least_w * h / w),
+        Metric::Height => points.max(least_h),
+    }
 }
 
 /// The size of a picture as it was made, at 72 pixels to the inch, from
@@ -530,6 +549,10 @@ impl ArrangePane {
                 // at once (OBJ-33).
                 editor.set_each_object(name, |object, frame| {
                     let keep = object.keeps_proportions();
+                    let points = match object.gallery() {
+                        Some(_) => gallery_points(frame, metric, points, keep),
+                        None => points,
+                    };
                     object.frame = metric_frame(frame, object.rotation, metric, points, keep);
                 });
             });
