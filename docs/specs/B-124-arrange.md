@@ -44,9 +44,10 @@ The Arrange tab:
 Constrain Proportions:
 
 - AC-9. Each object keeps its own setting, and the file keeps it. An
-  image, a movie, a drawing and a 3D object start with it on. Any other
-  object starts with it off. An equation always keeps its proportions, and
-  a table never does: their switch is off.
+  image, a movie, a drawing and a 3D object start with it on, and so does
+  a group with one of them inside. Any other object starts with it off. An
+  equation and a 3D object always keep their proportions, and a table never
+  does: their switch cannot be changed. Rotate is off for a 3D object too.
 - AC-10. With it on, a handle keeps the proportions as it is dragged. A
   side handle does so about the middle of the side across from it.
 
@@ -131,15 +132,20 @@ its switch in the preferences:
   not run along the page. Ctrl pressed after the drag started turns the
   guides off.
 - AC-28. With Show Guides for Relative Sizing, an object snaps to the
-  width or the height of another on the page. A line with a stroke at
-  each end shows the size under or beside each of the objects that have
-  it.
+  width or the height of another on the page: one that is locked and a
+  group count, and one inside a group or turned does not. A line with an
+  arrow and a stroke at each end shows the size above each of the objects
+  that have it, or at its left for a height. A corner dragged with the
+  proportions kept shows a dotted line from the corner that stays, and
+  stops when either size matches, with the lines of that one alone.
 - AC-29. With Show Guides for Relative Spacing, an object moved between
   two others snaps to where the two spaces are the same, and beside
-  others to a space that two of them have between them. A line with a
-  stroke at each end shows each of the equal spaces. The objects that
+  others to a space that two of them have between them. The same line shows
+  each of the equal spaces. A turned object counts by the box around it. The objects that
   count are those the object would meet if it went straight across or
   down. Lines count for neither the sizes nor the spaces.
+  Pages 16.0 has neither of these two guides. Desk Writer keeps them, with
+  their switches, as its approved mockup draws them (D-158).
 - AC-30. An object inside a group snaps to the others of the group, not to
   the group.
 

@@ -596,7 +596,7 @@ impl ArrangePane {
             if let Some(editor) = rotate_editor() {
                 let rotation = (value * 100.0).round() as i32;
                 editor.set_each_object("Rotate", |object, _| {
-                    if object.kind.turns() {
+                    if object.kind.rotates() {
                         object.rotation = rotation;
                     }
                 });
@@ -780,7 +780,7 @@ impl ArrangePane {
         } else {
             self.rotation.hide();
         }
-        self.rotation.set_sensitive(editable && info.turns);
+        self.rotation.set_sensitive(editable && info.rotates);
         self.flip.set_visible(sized);
         self.flip.set_sensitive(editable && info.turns);
     }

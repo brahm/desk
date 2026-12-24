@@ -193,7 +193,7 @@ pub(super) fn handles(placed: &PlacedObject) -> Vec<(Handle, (f32, f32))> {
 /// Whether a drag of a handle with Ctrl turns the object: of the frame of
 /// what can be turned, and not of the ends of a line.
 fn turns_by(object: &Object, handle: Handle) -> bool {
-    object.kind.turns() && BOX_HANDLES.contains(&handle)
+    object.kind.rotates() && BOX_HANDLES.contains(&handle)
 }
 
 /// The pointer over a handle (OBJ-33): over a handle of the frame, the
@@ -942,6 +942,8 @@ pub struct ObjectInfo {
     /// Whether a selected object can be turned and flipped: a table, a
     /// chart, an image gallery and a sound stay upright, as in iWork.
     pub turns: bool,
+    /// Whether some of the objects can be turned to an angle.
+    pub rotates: bool,
     /// The measures of the selected objects.
     pub measures: Measures,
 }
@@ -957,8 +959,8 @@ pub struct Measures {
     pub rotation: Option<i32>,
     /// Constrain Proportions.
     pub proportions: Option<bool>,
-    /// Whether Constrain Proportions can change: not that of a table or of
-    /// equations alone.
+    /// Whether Constrain Proportions can change: not that of a table, nor of
+    /// equations and 3D objects alone.
     pub chooses_proportions: bool,
     /// The way that the connection lines among them go, whichever way a
     /// corner turns.
@@ -1004,9 +1006,9 @@ impl Measures {
             chooses_proportions: !objects
                 .iter()
                 .any(is(|k| matches!(k, ObjectKind::Table(_))))
-                && !objects
-                    .iter()
-                    .all(is(|k| matches!(k, ObjectKind::Equation(_)))),
+                && !objects.iter().all(is(|k| {
+                    matches!(k, ObjectKind::Equation(_) | ObjectKind::Model(_))
+                })),
             connection: same(lines().map(|line| line.kind.any_way()), |a, b| a == b),
             offsets: [
                 same(lines().map(|line| line.start_offset.to_pt()), |a, b| a == b),
@@ -1394,6 +1396,7 @@ impl TextEditor {
                 .then(|| moves_with_text(&object)),
             all_locked: selected.iter().all(|(o, _)| o.locked),
             turns: selected.iter().any(|(o, _)| o.kind.turns()),
+            rotates: selected.iter().any(|(o, _)| o.kind.rotates()),
             measures: Measures::of(&selected),
             styles,
             object,
@@ -3933,7 +3936,7 @@ mod tests {
                     .borrow()
                     .guides
                     .iter()
-                    .filter(|g| g.measure)
+                    .filter(|g| g.look == crate::view::GuideLook::Measure)
                     .count();
                 editor.end_object_drag();
                 (shown(ids[0]).1, lines)

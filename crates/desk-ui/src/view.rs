@@ -401,6 +401,22 @@ impl PointMark {
 /// in pixels.
 const MEASURE_END: f64 = 3.5;
 
+/// How long the arrow at the end of that line is, and how far it goes to
+/// each side, in pixels.
+const MEASURE_ARROW: (f64, f64) = (5.0, 2.5);
+
+/// What a guide shows, and so how it is drawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GuideLook {
+    /// An alignment: a line.
+    Alignment,
+    /// A size or a space: a line with an arrow and a stroke at each end,
+    /// as in Keynote 16.0 (D-159).
+    Measure,
+    /// The way of a corner that keeps the proportions: a dotted line.
+    Diagonal,
+}
+
 /// An alignment guide, from one point of a page to another.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Guide {
@@ -410,9 +426,8 @@ pub struct Guide {
     pub from: (f64, f64),
     /// Where it ends.
     pub to: (f64, f64),
-    /// Whether it shows a size or a space, with a stroke at each end
-    /// (B-238), instead of an alignment.
-    pub measure: bool,
+    /// What it shows.
+    pub look: GuideLook,
 }
 
 /// A line under text that the spelling checker or the proofreader marks.
@@ -2376,21 +2391,46 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
     for guide in state.guides.iter().filter(|g| g.page == page) {
         let (x0, y0) = at(guide.from);
         let (x1, y1) = at(guide.to);
-        cr.move_to(x0.round() + 0.5, y0.round() + 0.5);
-        cr.line_to(x1.round() + 0.5, y1.round() + 0.5);
-        if guide.measure {
-            let (across, down) = if guide.from.1 == guide.to.1 {
-                (0.0, MEASURE_END)
-            } else {
-                (MEASURE_END, 0.0)
-            };
-            for (x, y) in [(x0, y0), (x1, y1)] {
-                cr.move_to(x.round() + 0.5 - across, y.round() + 0.5 - down);
-                cr.line_to(x.round() + 0.5 + across, y.round() + 0.5 + down);
+        let (x0, y0) = (x0.round() + 0.5, y0.round() + 0.5);
+        let (x1, y1) = (x1.round() + 0.5, y1.round() + 0.5);
+        cr.move_to(x0, y0);
+        cr.line_to(x1, y1);
+        match guide.look {
+            GuideLook::Alignment => {}
+            GuideLook::Measure => {
+                let down = guide.from.0 == guide.to.0;
+                // A point beside an end: `inside` along the line, `side`
+                // across it.
+                let beside = |(x, y): (f64, f64), inside: f64, side: f64| {
+                    if down {
+                        (x + side, y + inside)
+                    } else {
+                        (x + inside, y + side)
+                    }
+                };
+                let (long, wide) = MEASURE_ARROW;
+                for (end, inside) in [((x0, y0), long), ((x1, y1), -long)] {
+                    let line = [
+                        beside(end, 0.0, -MEASURE_END),
+                        beside(end, 0.0, MEASURE_END),
+                    ];
+                    let arrow = [beside(end, inside, -wide), end, beside(end, inside, wide)];
+                    for points in [&line[..], &arrow[..]] {
+                        for (i, (x, y)) in points.iter().enumerate() {
+                            if i == 0 {
+                                cr.move_to(*x, *y);
+                            } else {
+                                cr.line_to(*x, *y);
+                            }
+                        }
+                    }
+                }
             }
+            GuideLook::Diagonal => cr.set_dash(&[1.0, 3.0], 0.0),
         }
+        cr.stroke().ok();
+        cr.set_dash(&[], 0.0);
     }
-    cr.stroke().ok();
     // The outlines of the layout view, in grey (INT-09).
     cr.set_source_rgb(0.7, 0.7, 0.7);
     for outline in state.outlines.iter().filter(|o| o.page == page) {

@@ -10,7 +10,7 @@ use desk_layout::{DocumentLayout, PlacedObject};
 use desk_model::{NodeId, ObjectKind};
 
 use super::objects::{Handle, Resized, SMALLEST, resize};
-use crate::view::Guide;
+use crate::view::{Guide, GuideLook};
 
 /// A box on a page: left, top, right and bottom.
 type Bounds = (f32, f32, f32, f32);
@@ -188,25 +188,25 @@ impl Snaps {
         } else {
             ((at, 0.0), (at, self.height))
         };
-        self.line(from, to, false)
+        self.line(from, to, GuideLook::Alignment)
     }
 
-    fn line(&self, from: (f32, f32), to: (f32, f32), measure: bool) -> Guide {
+    fn line(&self, from: (f32, f32), to: (f32, f32), look: GuideLook) -> Guide {
         let point = |(x, y): (f32, f32)| (f64::from(x), f64::from(y));
         Guide {
             page: self.page,
             from: point(from),
             to: point(to),
-            measure,
+            look,
         }
     }
 
     /// The line of a size or a space along an axis, at a place beside it.
     fn measure(&self, (from, to): Span, beside: f32, down: bool) -> Guide {
         if down {
-            self.line((beside, from), (beside, to), true)
+            self.line((beside, from), (beside, to), GuideLook::Measure)
         } else {
-            self.line((from, beside), (to, beside), true)
+            self.line((from, beside), (to, beside), GuideLook::Measure)
         }
     }
 
@@ -351,11 +351,26 @@ impl Snaps {
             return (resize((x + dx, y + dy)), guides);
         }
         let free = resize(point);
+        let sides = handle.sides();
+        // A corner that keeps the proportions goes along the diagonal.
+        let diagonal = |(x, y, width, height, _): &Resized| {
+            let (right, down) = (sides.0?, sides.1?);
+            (keep && self.sizes).then(|| {
+                let mut now = placed.clone();
+                (now.x, now.y, now.width, now.height) = (*x, *y, *width, *height);
+                let corner = |right: bool, down: bool| {
+                    let at = |far: bool, size: &f32| if far { *size } else { 0.0 };
+                    now.to_page(at(right, width), at(down, height))
+                };
+                let across = corner(!right, !down);
+                self.line(across, corner(right, down), GuideLook::Diagonal)
+            })
+        };
         // The sides of a turned object do not run along the page.
         if placed.object.rotation != 0 {
-            return (free, Vec::new());
+            let guides = diagonal(&free).into_iter().collect();
+            return (free, guides);
         }
-        let sides = handle.sides();
         let axis = |side: Option<bool>, down: bool| {
             let was = Placed::new(placed.bounds(), down).along;
             let now = Placed::new(bounds_of(&free), down).along;
@@ -366,7 +381,8 @@ impl Snaps {
             |side: Option<Side>, down: bool| side.and_then(|side| self.nearest(side, reach, down));
         let (x, y) = (near(across, false), near(down, true));
         if x.is_none() && y.is_none() {
-            return (free, Vec::new());
+            let guides = diagonal(&free).into_iter().collect();
+            return (free, guides);
         }
         let to = if keep && placed.width > 0.0 && placed.height > 0.0 {
             // The side that is nearer takes the other along, on the line
@@ -388,7 +404,8 @@ impl Snaps {
             (x.unwrap_or(point.0), y.unwrap_or(point.1))
         };
         let out = resize(to);
-        let guides = self.met(bounds_of(&out), sides, from_center, AWAY * reach);
+        let mut guides = self.met(bounds_of(&out), sides, from_center, AWAY * reach);
+        guides.extend(diagonal(&out));
         (out, guides)
     }
 
@@ -456,7 +473,7 @@ impl Snaps {
                 guides.extend(
                     std::iter::once(own)
                         .chain(same)
-                        .map(|b| self.measure(b.along, b.beside.1 + away, down)),
+                        .map(|b| self.measure(b.along, b.beside.0 - away, down)),
                 );
             }
         }
@@ -625,7 +642,7 @@ mod tests {
     fn measures(guides: &[Guide]) -> Vec<(f64, f64)> {
         let mut out: Vec<_> = guides
             .iter()
-            .filter(|g| g.measure && g.from.1 == g.to.1)
+            .filter(|g| g.look == GuideLook::Measure && g.from.1 == g.to.1)
             .map(|g| (g.from.0.round(), g.to.0.round()))
             .collect();
         out.sort_by(|a, b| a.0.total_cmp(&b.0));
@@ -710,6 +727,8 @@ mod tests {
         let ((_, _, width, ..), guides) = snaps.resized(&placed[0], Handle::Right, near, FREE, 5.0);
         assert_eq!(width, 110.0);
         assert_eq!(measures(&guides), [(100.0, 210.0), (300.0, 410.0)]);
+        // The lines are above the objects.
+        assert!(guides[0].from.1 < 100.0 && guides[1].from.1 < 400.0);
         // About its middle, each side goes half as far.
         let ((x, _, width, ..), _) = snaps.resized(
             &placed[0],
@@ -722,6 +741,47 @@ mod tests {
         let off = snaps.relative(false, true);
         let ((_, _, width, ..), guides) = off.resized(&placed[0], Handle::Right, near, FREE, 5.0);
         assert_eq!((width, guides.len()), (107.0, 0));
+    }
+
+    /// AC-28 of docs/specs/B-124-arrange.md: what a corner that
+    /// keeps the proportions shows.
+    #[test]
+    fn obj_27_a_corner_in_proportion_shows_its_diagonal() {
+        let (layout, placed) =
+            page_with(&[(100.0, 100.0, 60.0, 40.0), (300.0, 400.0, 110.0, 50.0)]);
+        let snaps = Snaps::new(&layout, 0, &[placed[0].object.id]).at(false, false);
+        let corner = |snaps: &Snaps, placed: &PlacedObject, at, keep| {
+            let ((_, _, width, height, _), guides) =
+                snaps.resized(placed, Handle::BottomRight, at, (keep, false), 5.0);
+            (width.round(), height.round(), guides)
+        };
+        let diagonals = |guides: &[Guide]| -> Vec<_> {
+            let of = guides.iter().filter(|g| g.look == GuideLook::Diagonal);
+            of.map(|g| [g.from.0, g.from.1, g.to.0, g.to.1].map(f64::round))
+                .collect()
+        };
+        // It stops at the width of the other, which alone shows its line.
+        let (width, height, guides) = corner(&snaps, &placed[0], (207.0, 171.0), true);
+        assert_eq!((width, height), (110.0, 73.0));
+        assert_eq!(measures(&guides).len(), 2);
+        assert_eq!(guides.len(), 3);
+        assert_eq!(diagonals(&guides), [[100.0, 100.0, 210.0, 173.0]]);
+        // Away from every size, the diagonal is alone.
+        let far = (250.0, 200.0);
+        let (.., guides) = corner(&snaps, &placed[0], far, true);
+        assert_eq!((guides.len(), diagonals(&guides).len()), (1, 1));
+        // A turned object has it between its own corners.
+        let mut turned = placed[0].clone();
+        turned.object.rotation = 9_000;
+        let (width, height, guides) = corner(&snaps, &turned, (170.0, 60.0), true);
+        assert!(width > 60.0 && height > 40.0);
+        let [x0, y0, x1, y1] = diagonals(&guides)[0];
+        assert_eq!((x1 - x0).abs(), f64::from(height));
+        assert_eq!((y1 - y0).abs(), f64::from(width));
+        // None with the proportions free, nor with the switch off.
+        assert!(diagonals(&corner(&snaps, &placed[0], far, false).2).is_empty());
+        let page = snaps.relative(false, false);
+        assert!(corner(&page, &placed[0], far, true).2.is_empty());
     }
 
     /// AC-29 of docs/specs/B-124-arrange.md, and KS-0709.

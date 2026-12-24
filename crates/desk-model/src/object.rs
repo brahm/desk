@@ -612,11 +612,11 @@ impl Object {
     }
 
     /// Whether its sizes change together: always those of an equation, whose
-    /// glyphs would be stretched, never those of a table, and otherwise as
-    /// Constrain Proportions says.
+    /// glyphs would be stretched, and of a 3D object, never those of a
+    /// table, and otherwise as Constrain Proportions says.
     pub fn keeps_proportions(&self) -> bool {
         match self.kind {
-            ObjectKind::Equation(_) => true,
+            ObjectKind::Equation(_) | ObjectKind::Model(_) => true,
             ObjectKind::Table(_) => false,
             _ => self.keep_proportions,
         }
@@ -949,11 +949,13 @@ pub enum ObjectKind {
 
 impl ObjectKind {
     /// Whether a new object of the kind has Constrain Proportions on: what
-    /// was made elsewhere, or drawn as a whole, looks wrong stretched.
+    /// was made elsewhere, or drawn as a whole, looks wrong stretched, and
+    /// so does a group with some of it inside.
     pub fn starts_in_proportion(&self) -> bool {
         match self {
             Self::Image(_) | Self::Model(_) | Self::Drawing(_) => true,
             Self::Media(media) => !media.is_sound(),
+            Self::Group(members) => members.iter().any(|m| m.kind.starts_in_proportion()),
             _ => false,
         }
     }
@@ -966,6 +968,12 @@ impl ObjectKind {
             Self::Media(media) => !media.is_sound(),
             _ => true,
         }
+    }
+
+    /// Whether an object of the kind can be turned to an angle: a 3D object
+    /// is turned in its own space instead, as in iWork.
+    pub fn rotates(&self) -> bool {
+        self.turns() && !matches!(self, Self::Model(_))
     }
 }
 
@@ -2011,6 +2019,13 @@ mod tests {
         )));
         equation.keep_proportions = false;
         assert!(equation.keeps_proportions());
+        // A group keeps them from the start when an object in it does.
+        let shapes = object(ObjectKind::Group(vec![shape.clone()].into()));
+        assert!(!shapes.keeps_proportions());
+        let drawing = object(ObjectKind::Drawing(Arc::default()));
+        let mixed = object(ObjectKind::Group(vec![shape, drawing].into()));
+        assert!(mixed.keeps_proportions());
+        assert!(object(ObjectKind::Group(vec![mixed].into())).keeps_proportions());
     }
 
     #[test]
