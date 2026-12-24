@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Play media and place objects as Pages 16.0 was read to (#579)
+
+##### What this changes
+
+The Mac came back, and Pages and Keynote 16.0 were read where phase C2 had assumed. This change builds what the readings of movies, sounds and the place of objects say.
+
+- Rewind and Fast Forward go while the pointer holds them, twice as fast as the movie or the sound plays. Let go, it plays on if it played. A click goes nowhere. The keyboard, which cannot hold them, keeps the steps of five seconds.
+- The button of a sound has a light arc on its edge, which says how much has played.
+- Duplicate puts the copy of a sound 30 points away, as it is a small round button.
+- A new object of a text document goes under the line of the cursor, in the middle of the page across. Before, it went to the middle of the page in sight.
+- The objects that stay on a page go with it when its section is moved, copied, pasted, duplicated, captured or deleted. The objects of the other pages stay on theirs, and Undo brings all back.
+
+##### Inventory rows and decisions
+
+- B-257, B-292 and B-294 are closed. B-310 keeps what the reading left out.
+- `docs/specs/B-124-media.md` (AC-11, AC-13, AC-23) and `docs/specs/B-124-arrange.md` (AC-34, AC-35, AC-39, AC-42) say what was read.
+
+##### Decisions assumed
+
+- D-153: the steps of the keyboard, the same place for every kind of new object, and the same copy of a sound in the three apps. The reading saw these with a shape in Pages, and with a sound there and in Keynote.
+
+##### How it was tested
+
+- Holding, clicking and letting go of Rewind and Fast Forward are tested with a movie, on a page, a sheet and a slide.
+- Sections that are moved, copied, duplicated, captured and deleted are tested in the model with a locked object and a section of two pages, and in Desk Writer with its own layout. A captured page keeps its shape in the file and when it is inserted again.
+- The unit tests of the apps, the formats, the layout and the drawing pass, and so do the 13 interface tests and the 60 scenarios of the Writer.
+
+##### Risk of merging
+
+Medium. A new object of a text document has another place than before, and sections change more objects than before.
+
+##### Left undone
+
+- Pages keeps the place of an object that moves with the text from a line, and Desk from the start of its paragraph. This moves from C2 to C3 (B-313), with the other work on the text.
+- B-310 stays in C2 with what was not read: columns, new tables and charts, and what happens when the text around an object is cut.
+
+##### Records updated
+
+The specifications, the decisions, the surveys, the backlog, the plan of C2, and the records of the pull request before.
+
 #### Put comments on the sheet or the slide itself (#578)
 
 ##### What this changes

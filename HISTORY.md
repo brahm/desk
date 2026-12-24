@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Play media and place objects as Pages 16.0 was read to (#579)
 * Put comments on the sheet or the slide itself (#578)
 * Bring the comments to Desk Tables and Desk Slides (#577)
 * Clear the code under the text for phase C3 (#576)
