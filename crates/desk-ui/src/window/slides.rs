@@ -1113,6 +1113,32 @@ impl DocumentWindow {
         self.controls.set_zoom_visible(!on);
     }
 
+    /// Shows the slide in the place of the light table, when that shows.
+    pub(super) fn leave_light_table(&self) {
+        if self.slides().is_some() && self.action_state("light-table") {
+            self.actions
+                .change_action_state("light-table", &false.to_variant());
+        }
+    }
+
+    /// Selects a piece of the notes of the slide in sight, by its bytes,
+    /// and shows it, with the keyboard where it is.
+    pub(super) fn show_found_notes(&self, range: &std::ops::Range<usize>) {
+        let Some(slides) = self.slides() else { return };
+        self.actions
+            .change_action_state("presenter-notes", &true.to_variant());
+        self.show_slide();
+        let buffer = slides.notes.buffer();
+        let text = buffer.text(&buffer.start_iter(), &buffer.end_iter(), false);
+        let at = |byte: usize| {
+            let before = text.get(..byte).unwrap_or(&text).chars().count();
+            buffer.iter_at_offset(i32::try_from(before).unwrap_or(i32::MAX))
+        };
+        let (start, end) = (at(range.start), at(range.end));
+        buffer.select_range(&end, &start);
+        slides.notes.scroll_mark_onscreen(&buffer.get_insert());
+    }
+
     /// Shows what goes with the slide in sight: its notes, its position
     /// and whether it is skipped.
     pub(super) fn show_slide(&self) {

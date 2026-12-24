@@ -104,6 +104,39 @@ the assumed decision D-174. They hold in the tables of the three apps.
   several links, written by another program, Desk keeps the first, over all
   of the text (B-317).
 
+## Find and Replace (T173, S163)
+
+The reference is the guides of
+[Numbers](https://support.apple.com/guide/numbers/tan71c6a7a38/mac),
+[Keynote](https://support.apple.com/guide/keynote/tan9e2c0593f/mac) and
+[Pages](https://support.apple.com/guide/pages/tan72486d0d/mac), read on
+24 December 2026, with the assumed decision D-175.
+
+- AC-19. Find, Replace, Find Next, Find Previous, Use Selection for Find,
+  Use Selection for Replace and the Search Results are in the three apps,
+  with the same keys. A search goes through all the sheets, slides or
+  pages, skipped slides too: the text, the headers and notes, the text
+  boxes, shapes and captions, inside groups too, then the cells of the
+  tables, the presenter notes and the comments with their replies.
+- AC-20. A cell matches by the text that it shows, so the result of a
+  formula is found and the formula is not. Each piece counts, also when a
+  cell has several.
+- AC-21. Find Next goes from one to the next in the order of the sheets,
+  slides or pages, and goes round. It starts at the selection, or at the
+  sheet or the slide in use with nothing selected. It selects the text or
+  the cell, and shows its sheet or slide. In the presenter notes it opens
+  the notes with the text selected, and a comment shows in the sidebar.
+  The keyboard stays in the field.
+- AC-22. Replace changes the piece selected, and Replace All all of them
+  in one step to undo. What is left of the text in a cell is read again,
+  as if it were typed, and the cell keeps its link. Replace passes over
+  a cell with a formula, a number or a date that shows less than it has,
+  such as 3.14159 with two decimals, a locked object and a comment, and
+  the count of Replace All leaves them out.
+- AC-23. Use Selection for Find and for Replace take the selected text, or
+  what the selected cell shows. Jump to Selection scrolls to the text, the
+  object or the cell that is selected.
+
 ## Not known
 
 How iWork 16.0 shows the text of a turned object while it is edited, and
@@ -114,3 +147,7 @@ Slideshow, which Keynote '09 has (B-160, D-173).
 
 What Add Link does in Numbers 16.0 with a whole cell selected, and what a
 click on a link in a cell does there, were not read either (D-174).
+
+The guides do not say whether Replace changes a comment. Whether the name
+of a table is found, and in which order iWork 16.0 goes through the objects
+of a page, were not read (D-175).

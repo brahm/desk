@@ -92,13 +92,13 @@ KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in 
 KS-0056	Edit	Deselect All	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Deselect All (Shift+Ctrl+A), in the context menu and in Search Commands	same	screen	-	-
 KS-0057	Edit	Select Parent	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Read in Portuguese on the screen and named by the same command of Numbers; inactive with nothing selected. Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0058	Edit	Remove Highlights and Comments	-	In	KSLD-14 KXVI-14 S158 S160	added	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
-KS-0059	Edit	Find > Find…	Cmd-F	In	KTXT-11 S163	mapped	C3	The Find button of the header bar (Ctrl+F)	planned	rule	-	-
-KS-0060	Edit	Find > Find Next	Cmd-G	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-0061	Edit	Find > Find Previous	Shift-Cmd-G	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-0062	Edit	Find > Hide Search Panel	-	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-0063	Edit	Find > Use Selection for Find	Cmd-E	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-0064	Edit	Find > Use Selection for Replace	-	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-0065	Edit	Find > Jump to Selection	Cmd-J	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
+KS-0059	Edit	Find > Find…	Cmd-F	In	KTXT-11 S163	mapped	C3	The Find button of the header bar (Ctrl+F)	same	test	-	-
+KS-0060	Edit	Find > Find Next	Cmd-G	In	KTXT-11 S163	mapped	C3	Ctrl+G; Search Commands > Find next	same	test	-	-
+KS-0061	Edit	Find > Find Previous	Shift-Cmd-G	In	KTXT-11 S163	mapped	C3	Shift+Ctrl+G; Search Commands > Find previous	same	test	-	-
+KS-0062	Edit	Find > Hide Search Panel	-	In	KTXT-11 S163	mapped	C3	View > Search Results (Ctrl+Alt+F)	same	test	-	-
+KS-0063	Edit	Find > Use Selection for Find	Cmd-E	In	KTXT-11 S163	mapped	C3	Ctrl+E; Search Commands	same	test	-	-
+KS-0064	Edit	Find > Use Selection for Replace	-	In	KTXT-11 S163	mapped	C3	Search Commands > Use Selection for Replace	same	test	-	-
+KS-0065	Edit	Find > Jump to Selection	Cmd-J	In	KTXT-11 S163	mapped	C3	Ctrl+J; Search Commands	same	test	-	-
 KS-0066	Edit	Writing Tools (11 items)	-	Out	S165	-	-	-	out	rule	-	Show Writing Tools, Proofread, Rewrite, Friendly, Professional, Concise, Summary, Key Points, List, Table, Compose…; AI of macOS
 KS-0067	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	KTXT-09 S161	mapped	C3	View > Spelling and Grammar (Ctrl+:)	planned	rule	-	-
 KS-0068	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
@@ -883,7 +883,7 @@ KS-0846	Set Password	Password, Verify, Password Hint (Recommended), Cancel and S
 KS-0847	Set Password	Open with Touch ID	-	NA	S028	-	-	-	n/a	rule	-	Touch ID of Apple (D-005)
 KS-0848	Save Theme	The question Create a custom Keynote theme?, with Add to Theme Chooser, Save… and Cancel	-	In	KDOC-10 S022	mapped	S1	-	planned	rule	-	-
 KS-0849	Add Web Video	A field for the address of a video of YouTube or Vimeo, with Cancel and Insert	-	Out	S119	-	-	-	out	rule	-	An online service (D-004)
-KS-0850	Find & Replace	A floating panel with a gear menu (Find, or Find & Replace; Whole Words; Match Case), the field and the arrows of previous and next	Cmd-F	In	KTXT-11 S163	mapped	C3	The Find button of the header bar (Ctrl+F), Replace (Ctrl+H) and Search Results in the sidebar (Ctrl+Alt+F)	planned	rule	-	-
+KS-0850	Find & Replace	A floating panel with a gear menu (Find, or Find & Replace; Whole Words; Match Case), the field and the arrows of previous and next	Cmd-F	In	KTXT-11 S163	mapped	C3	The bar under the header bar: the field, Previous, Next, Show Replace, Advanced	by decision	rule	-	A search bar of the window, as GNOME has it (D-022)
 KS-0851	Guide: basics	Welcome; Keyboard shortcut symbols; Copyright	-	NA	-	-	-	-	n/a	rule	-	Pages of the guide with no feature
 KS-0852	Guide: basics	What's new	-	In	KINT-18 S001	mapped	B1	-	absent	code	B-154	The list of 16.0: the Keynote Interchange Format for everyone, and the assistant, the external agents, the premium themes and the premium videos for subscribers; each has its row in this survey. Desk Slides has no guide yet
 KS-0853	Guide: basics	Get started with Keynote	-	In	KINT-01 KINT-05 S017	mapped	C1	-	planned	rule	-	-
@@ -1027,7 +1027,7 @@ KS-0990	Guide: presenting	Rehearse on your Mac	-	In	KAPR-06 S151	mapped	S4	-	pla
 KS-0991	Guide: presenting	Record presentations	-	In	KOBJ-08 S117	mapped	S2	-	planned	rule	-	-
 KS-0992	Guide: review	Check spelling	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
 KS-0993	Guide: review	Look up words	-	Out	S164	-	-	-	out	rule	-	-
-KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
+KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	The bar of Find & Replace; Search Results in the sidebar	same	test	-	-
 KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	-	planned	rule	-	-
 KS-0996	Guide: review	Set author name and comment color	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 KS-0997	Guide: review	Highlight text	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
@@ -1102,8 +1102,8 @@ KS-1065	Keys: Moving in text	Move to the beginning of the current line	Cmd-Left 
 KS-1066	Keys: Moving in text	Move to the end of the current line	Cmd-Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1067	Keys: Moving in text	Move to the beginning of the current paragraph	Option-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1068	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1069	Keys: Moving in text	Find the selected item in the presentation	Cmd-E	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-1070	Keys: Moving in text	Jump to a selection in a presentation	Cmd-J	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
+KS-1069	Keys: Moving in text	Find the selected item in the presentation	Cmd-E	In	KTXT-11 S163	mapped	C3	Ctrl+E	same	test	-	-
+KS-1070	Keys: Moving in text	Jump to a selection in a presentation	Cmd-J	In	KTXT-11 S163	mapped	C3	Ctrl+J	same	test	-	-
 KS-1071	Keys: Moving in text	Scroll to the beginning of the slide	Home or Fn-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1072	Keys: Moving in text	Scroll to the end of the slide	End or Fn-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
 KS-1073	Keys: Moving in text	Center the insertion point in the app window	Ctrl-L	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
@@ -1171,13 +1171,13 @@ KS-1134	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O
 KS-1135	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	KTXT-12 S076	mapped	C3	Ctrl+.	planned	rule	-	-
 KS-1136	Keys: Formatting text	Transpose the characters on either side of the insertion point	Ctrl-T	NA	-	-	-	-	n/a	rule	-	A key of the text system of macOS
 KS-1137	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	Assign a shortcut key	In	KXVI-20 S084	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	planned	rule	-	-
-KS-1138	Keys: Finding and reviewing	Find	Cmd-F	In	KTXT-11 S163	mapped	C3	Ctrl+F	planned	rule	-	-
-KS-1139	Keys: Finding and reviewing	Find next (while in the Find window)	Cmd-G	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-1140	Keys: Finding and reviewing	Find previous (while in the Find window)	Shift-Cmd-G	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-1141	Keys: Finding and reviewing	Place the selected text in the Find & Replace text field	Cmd-E	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-1142	Keys: Finding and reviewing	Replace text	Return	In	KTXT-11 S163	mapped	C3	Ctrl+H	planned	rule	-	-
-KS-1143	Keys: Finding and reviewing	Scroll the window to show the selected text or object	Cmd-J	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
-KS-1144	Keys: Finding and reviewing	Hide the Find window	Esc	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
+KS-1138	Keys: Finding and reviewing	Find	Cmd-F	In	KTXT-11 S163	mapped	C3	Ctrl+F	same	test	-	-
+KS-1139	Keys: Finding and reviewing	Find next (while in the Find window)	Cmd-G	In	KTXT-11 S163	mapped	C3	Ctrl+G	same	test	-	-
+KS-1140	Keys: Finding and reviewing	Find previous (while in the Find window)	Shift-Cmd-G	In	KTXT-11 S163	mapped	C3	Shift+Ctrl+G	same	test	-	-
+KS-1141	Keys: Finding and reviewing	Place the selected text in the Find & Replace text field	Cmd-E	In	KTXT-11 S163	mapped	C3	Ctrl+E	same	test	-	-
+KS-1142	Keys: Finding and reviewing	Replace text	Return	In	KTXT-11 S163	mapped	C3	Return in the Replace field	same	test	-	-
+KS-1143	Keys: Finding and reviewing	Scroll the window to show the selected text or object	Cmd-J	In	KTXT-11 S163	mapped	C3	Ctrl+J	same	test	-	-
+KS-1144	Keys: Finding and reviewing	Hide the Find window	Esc	In	KTXT-11 S163	mapped	C3	Escape	same	test	-	-
 KS-1145	Keys: Finding and reviewing	Look up the word at the insertion point	Ctrl-Cmd-D	Out	S164	-	-	-	out	rule	-	-
 KS-1146	Keys: Finding and reviewing	Display a list of words to complete the selected word	Option-Esc	NA	-	-	-	-	n/a	rule	-	A key of the text system of macOS
 KS-1147	Keys: Finding and reviewing	Check spelling and grammar	Cmd-Semicolon (;)	In	KTXT-09 S161	mapped	C3	Ctrl+;	planned	rule	-	-

@@ -53,7 +53,7 @@ pub enum Needs {
     NoFiles,
     /// The pages or the slides of a document, which a spreadsheet does not
     /// have: their views, breaks, notes and tracked changes, and the
-    /// commands that come to a spreadsheet in a later phase, such as Find.
+    /// commands that come to a spreadsheet in a later phase.
     Pages,
     /// A document of text in pages, which a presentation and a
     /// spreadsheet are not: its views and its layout.
@@ -754,35 +754,41 @@ pub const SHARED: &[Command] = &[
         n_("Find & Replace"),
         &["<Control>f"],
         Panes,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.find-replace",
         n_("Replace"),
         &["<Control>h"],
         Panes,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.find-next",
         n_("Find next"),
         &["<Control>g"],
         Panes,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.find-previous",
         n_("Find previous"),
         &["<Control><Shift>g"],
         Panes,
-        Pages,
+        Nothing,
     ),
     Command::run(
         "win.use-selection-for-find",
         n_("Use selection for Find"),
         &["<Control>e"],
         Panes,
-        Pages,
+        Nothing,
+    )
+    .when(When::Text),
+    // No key, as in iWork 16.0.
+    Command::menu(
+        "win.use-selection-for-replace",
+        n_("Use Selection for Replace"),
     )
     .when(When::Text),
     Command::run(

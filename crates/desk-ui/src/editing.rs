@@ -103,6 +103,7 @@ pub(crate) use clipboard::clipboard_text;
 use clipboard::{clipboard_bytes, forget_copied_text};
 pub use fields::FieldKind;
 use fields::note_at;
+pub use find::{Hit, Match, Place};
 pub use links::default_toc;
 use links::{bookmarks, detect_link, link_at};
 use list_items::{ItemDrag, in_list};
@@ -138,6 +139,9 @@ fn at_spot(document: &Document, spot: Spot) -> Result<desk_model::Position, Mode
 /// [`desk_model::MAX_UNDO`], which drops the oldest beyond that.
 #[derive(Debug, Default)]
 pub(crate) struct Selections(Vec<Selected>);
+
+/// What to call when what a search found is shown.
+type OnFound = Rc<dyn Fn(&Match)>;
 
 /// The selections of an action, as [`Selections`] keeps them.
 type Selected = (Selection, Selection, u64, Option<CellSelection>);
@@ -213,6 +217,11 @@ struct State {
     /// What to call when the mark of a comment in the margin is clicked
     /// (W149).
     on_comment: Vec<Rc<dyn Fn(desk_model::NodeId)>>,
+    /// What to call when what a search found is shown (W153).
+    on_found: Vec<OnFound>,
+    /// Where the last search found something, with the slide when it is in
+    /// its notes, until the selection changes.
+    found: Option<(Option<usize>, find::Place, find::Place)>,
     /// The text of a word or paragraph that a double or triple click
     /// selected, which a drag then extends by whole words or paragraphs.
     unit: Unit,
@@ -543,6 +552,8 @@ impl TextEditor {
                 outside_changes: 0,
                 on_change: Vec::new(),
                 on_comment: Vec::new(),
+                on_found: Vec::new(),
+                found: None,
                 unit: Unit::Character,
                 drag_from: None,
                 item_drag: None,
@@ -1173,6 +1184,7 @@ impl TextEditor {
     }
 
     fn selection_changed(&self) {
+        self.state.borrow_mut().found = None;
         self.follow_points();
         self.follow_mask();
         self.follow_placing();
