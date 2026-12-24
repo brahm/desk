@@ -216,6 +216,11 @@ pub struct PageFill {
     pub repeat: Option<String>,
     /// `desk:fill-image-mode`: how Pages sizes the picture.
     pub image_mode: Option<String>,
+    /// `draw:fill-image-width`: how wide the picture is when it repeats,
+    /// when it is given as a length.
+    pub image_width: Option<Length>,
+    /// `draw:fill-image-height`.
+    pub image_height: Option<Length>,
     /// `desk:fill-tint`: a color laid over the picture.
     pub tint: Option<Color>,
     /// `desk:fill-tint-opacity`, in percent.
@@ -733,6 +738,9 @@ pub struct TextProperties {
     /// letters, `scale-to-fill`, `scale-to-fit`, `stretch`,
     /// `original-size` or `tile`.
     pub fill_image_mode: Option<String>,
+    /// `desk:text-fill-image-scale`: the size of the picture that repeats,
+    /// in percent of its own.
+    pub fill_image_scale: Option<f64>,
     /// `desk:text-fill-tint`: a color laid over the picture.
     pub fill_tint: Option<Color>,
     /// `desk:text-fill-tint-opacity`, in percent.

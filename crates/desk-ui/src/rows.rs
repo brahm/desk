@@ -330,6 +330,15 @@ impl SliderRow {
         self.updating.set(false);
     }
 
+    /// Lets the slider go further than usual, for a value that a file gave.
+    pub fn reach_to(&self, value: f64) {
+        self.updating.set(true);
+        let reach = self.scale.adjustment();
+        reach.set_lower(reach.lower().min(value));
+        reach.set_upper(reach.upper().max(value));
+        self.updating.set(false);
+    }
+
     /// Leaves the field alone, in the color of a value.
     pub fn without_slider(&self) {
         self.scale.set_visible(false);

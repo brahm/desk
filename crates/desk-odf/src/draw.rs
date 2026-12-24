@@ -28,6 +28,11 @@ pub struct GraphicProperties {
     /// `desk:fill-image-mode`: `scale-to-fill` or `scale-to-fit`, the
     /// ways of Pages to size a picture that ODF has no value for.
     pub fill_image_mode: Option<String>,
+    /// `draw:fill-image-width`: how wide the picture is when it repeats,
+    /// when it is given as a length.
+    pub fill_image_width: Option<Length>,
+    /// `draw:fill-image-height`.
+    pub fill_image_height: Option<Length>,
     /// `fo:clip`: the part of a picture that shows, as
     /// `rect(top, right, bottom, left)` cut from its own size.
     pub clip: Option<String>,
@@ -233,6 +238,18 @@ pub(crate) fn fill_image(e: &Element) -> Option<FillImage> {
         name: e.attr(DRAW, "name")?.to_owned(),
         href: e.attr(XLINK, "href")?.to_owned(),
     })
+}
+
+/// The size of a picture that repeats, on a graphic style or on a page.
+pub(crate) fn write_fill_image_size(w: &mut Writer, width: Option<Length>, height: Option<Length>) {
+    for (name, side) in [
+        ("draw:fill-image-width", width),
+        ("draw:fill-image-height", height),
+    ] {
+        if let Some(side) = side {
+            w.attr(name, &side.to_string());
+        }
+    }
 }
 
 pub(crate) fn write_fill_image(w: &mut Writer, image: &FillImage) {
@@ -817,6 +834,8 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         fill_image_name: text(DRAW, "fill-image-name"),
         repeat: text(STYLE, "repeat"),
         fill_image_mode: text(DESK, "fill-image-mode"),
+        fill_image_width: length(DRAW, "fill-image-width"),
+        fill_image_height: length(DRAW, "fill-image-height"),
         clip: text(FO, "clip"),
         luminance: e.attr(DRAW, "luminance").and_then(parse_percent),
         contrast: e.attr(DRAW, "contrast").and_then(parse_percent),
@@ -897,6 +916,7 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
     w.attr_opt("draw:fill-image-name", g.fill_image_name.as_deref());
     w.attr_opt("style:repeat", g.repeat.as_deref());
     w.attr_opt("desk:fill-image-mode", g.fill_image_mode.as_deref());
+    write_fill_image_size(w, g.fill_image_width, g.fill_image_height);
     w.attr_opt("fo:clip", g.clip.as_deref());
     for (name, value) in [
         ("draw:luminance", g.luminance),

@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Give the threads of text boxes the marks and the menu of Pages (#569)
+
+##### What this changes
+
+The threads of linked text boxes look and work as the approved mockups 247 and 268 of Desk Writer draw them.
+
+- The number of a box is on a tablet at its top left corner, with an arrow while the box is selected. The other boxes of its thread have a thin outline. The first thread is green.
+- A square with a plus sign on the bottom edge shows the text that does not fit in a text box or a shape.
+- A click on the empty circle of a box puts it in the last thread of the document, or starts the first one. The word that a new box is made with no longer goes in the thread.
+- The menu of the number has the threads by their first words, New Thread, a Layout Order submenu with the places, Select All Text Boxes in the Thread and Remove from the Thread. The same commands are in Search Commands.
+- Starting a thread shows the Style tab of the box.
+
+##### Inventory rows and decisions
+
+- W091 (linked text boxes): 11 of the 12 rows of the survey that this touches have their verdict. The other one is in B-303.
+- `docs/specs/B-124-threads.md` has the acceptance criteria.
+
+##### Decisions assumed
+
+- D-145: the number is at the corner of the box, as mockup 247 draws it, where Pages has it in the middle of the top edge. The decision also says what a drag from it does, which thread a box joins and where the square with a plus sign shows.
+
+##### How it was tested
+
+- Eight tests of the threads cover the criteria, and `tests/ui/windows.py` checks the Style tab.
+- The marks, the join and the menu were used in Desk Writer under Xvfb and compared with the two mockups.
+- The unit tests, the tests of the formats, the layout and the drawing, the 13 interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Low. Layout Order was a command that put the boxes in the order of the pages. It is now a submenu that gives the selected box a place, as in Pages 16.0. The file format does not change.
+
+##### Left undone
+
+- B-303 stays in C2, for the Mac. It asks Pages 16.0 which thread a box joins when the document has several, whether the square with a plus sign shows on an object that is not selected, and whether a line joins the linked boxes.
+
+##### Records updated
+
+The survey of Pages, `docs/decisions.md`, a new specification, the plan of C2, the backlog, the translations, and the records of the pull request before.
+
 #### Prove the objects of C2 on a sheet and on a slide (#568)
 
 ##### What this changes

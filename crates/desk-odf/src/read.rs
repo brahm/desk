@@ -499,6 +499,9 @@ impl Reader {
             fill_gradient_name: e.attr(DESK, "text-fill-gradient-name").map(str::to_owned),
             fill_image_name: e.attr(DESK, "text-fill-image-name").map(str::to_owned),
             fill_image_mode: e.attr(DESK, "text-fill-image-mode").map(str::to_owned),
+            fill_image_scale: e
+                .attr(DESK, "text-fill-image-scale")
+                .and_then(parse_percent),
             fill_tint: e.attr(DESK, "text-fill-tint").and_then(Color::parse),
             fill_tint_opacity: e
                 .attr(DESK, "text-fill-tint-opacity")
@@ -1135,6 +1138,8 @@ fn page_fill(p: &Element) -> Option<PageFill> {
         image_name: text(DRAW, "fill-image-name"),
         repeat: text(STYLE, "repeat"),
         image_mode: text(DESK, "fill-image-mode"),
+        image_width: p.attr(DRAW, "fill-image-width").and_then(Length::parse),
+        image_height: p.attr(DRAW, "fill-image-height").and_then(Length::parse),
         tint: p.attr(DESK, "fill-tint").and_then(Color::parse),
         tint_opacity: p
             .attr(DESK, "fill-tint-opacity")

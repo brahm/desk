@@ -587,7 +587,7 @@ fn text_fill(source: &Source<'_>, t: &odf::TextProperties) -> Option<Option<Fill
                 Some("scale-to-fit") => ImageFill::ScaleToFit,
                 Some("stretch") => ImageFill::Stretch,
                 Some("original-size") => ImageFill::OriginalSize,
-                Some("tile") => ImageFill::Tile,
+                Some("tile") => ImageFill::Tile(objects::percent_of_tile(t.fill_image_scale)),
                 _ => ImageFill::ScaleToFill,
             };
             let tint = t.fill_tint.map(|color| Rgba {
@@ -612,7 +612,7 @@ fn image_mode_name(mode: ImageFill) -> &'static str {
         ImageFill::ScaleToFit => "scale-to-fit",
         ImageFill::Stretch => "stretch",
         ImageFill::OriginalSize => "original-size",
-        ImageFill::Tile => "tile",
+        ImageFill::Tile(_) => "tile",
     }
 }
 
@@ -633,7 +633,9 @@ fn page_fill(source: &Source<'_>, fill: &odf::PageFill) -> Option<Fill> {
                 (Some("scale-to-fit"), _) => ImageFill::ScaleToFit,
                 (Some("original-size"), _) | (None, Some("no-repeat")) => ImageFill::OriginalSize,
                 // Repeat is what ODF does when it names neither.
-                (Some("tile"), _) | (None, Some("repeat") | None) => ImageFill::Tile,
+                (Some("tile"), _) | (None, Some("repeat") | None) => {
+                    objects::tile(&picture, fill.image_width)
+                }
                 _ => ImageFill::Stretch,
             };
             let tint = fill.tint.map(|color| Rgba {
@@ -739,13 +741,15 @@ impl TextFills {
                 image_name: Some(self.image(picture)),
                 repeat: Some(
                     match mode {
-                        ImageFill::Tile => "repeat",
+                        ImageFill::Tile(_) => "repeat",
                         ImageFill::OriginalSize => "no-repeat",
                         _ => "stretch",
                     }
                     .into(),
                 ),
                 image_mode: Some(image_mode_name(*mode).into()),
+                image_width: objects::tile_size(picture, *mode).map(|(width, _)| width),
+                image_height: objects::tile_size(picture, *mode).map(|(_, height)| height),
                 tint: tint.map(odf_color),
                 tint_opacity: tint.map(|t| (f64::from(t.a) / 2.55 * 10.0).round() / 10.0),
                 ..odf::PageFill::default()
@@ -780,6 +784,11 @@ impl TextFills {
                 t.fill = Some("bitmap".into());
                 t.fill_image_name = Some(self.image(picture));
                 t.fill_image_mode = Some(image_mode_name(*mode).into());
+                if let ImageFill::Tile(percent) = *mode
+                    && percent != 100
+                {
+                    t.fill_image_scale = Some(f64::from(percent));
+                }
                 if let Some(tint) = *tint {
                     t.fill_tint = Some(odf_color(tint));
                     t.fill_tint_opacity = Some((f64::from(tint.a) / 2.55 * 10.0).round() / 10.0);

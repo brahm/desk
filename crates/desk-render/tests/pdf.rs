@@ -581,7 +581,7 @@ fn obj_42_pictures_fill_objects_as_their_mode_says() {
                 height: Length::from_points(200),
                 ..PageSetup::default()
             })?;
-            for (y, mode) in [(20.0, ImageFill::ScaleToFit), (120.0, ImageFill::Tile)] {
+            for (y, mode) in [(20.0, ImageFill::ScaleToFit), (120.0, ImageFill::Tile(100))] {
                 let mut square = Object::new(
                     edit.new_id(),
                     ObjectKind::Shape(Shape::Rectangle),

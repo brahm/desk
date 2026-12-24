@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-24 05:43+0000\n"
+"POT-Creation-Date: 2026-12-24 06:29+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -798,7 +798,7 @@ msgstr "비율 유지"
 
 #: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:329 crates/desk-ui/src/ready.rs:586
-#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:370
+#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:379
 #: crates/desk-ui/src/rows/pane.rs:174
 msgid "Different Values"
 msgstr "서로 다른 값"
@@ -828,7 +828,7 @@ msgstr "회전"
 
 #: crates/desk-ui/src/arrange_pane.rs:311 crates/desk-ui/src/chart_pane.rs:478
 #: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/graphic_pane.rs:227
+#: crates/desk-ui/src/fill_rows.rs:189 crates/desk-ui/src/graphic_pane.rs:227
 #: crates/desk-ui/src/shape_pane.rs:170
 msgid "Degrees, counterclockwise"
 msgstr "도, 시계 반대 방향"
@@ -1368,7 +1368,7 @@ msgid "None"
 msgstr "없음"
 
 #: crates/desk-ui/src/chart_pane.rs:66 crates/desk-ui/src/chart_pane.rs:462
-#: crates/desk-ui/src/fill_rows.rs:186
+#: crates/desk-ui/src/fill_rows.rs:190
 msgid "Linear"
 msgstr "선형"
 
@@ -1470,8 +1470,8 @@ msgstr "막대 사이 간격"
 #: crates/desk-ui/src/chart_pane.rs:342 crates/desk-ui/src/chart_pane.rs:347
 #: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:85 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fill_rows.rs:213
-#: crates/desk-ui/src/fill_rows.rs:220 crates/desk-ui/src/fill_rows.rs:222
+#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fill_rows.rs:217
+#: crates/desk-ui/src/fill_rows.rs:224 crates/desk-ui/src/fill_rows.rs:226
 #: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:224
 #: crates/desk-ui/src/graphic_pane.rs:233 crates/desk-ui/src/lists_pane.rs:258
 msgid "Percent"
@@ -1672,6 +1672,7 @@ msgid "0 for automatic"
 msgstr "0이면 자동"
 
 #: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/custom_format.rs:51
+#: crates/desk-ui/src/fill_rows.rs:184
 msgid "Scale"
 msgstr "배율"
 
@@ -2426,7 +2427,7 @@ msgstr "이미지, 동영상 또는 소리 선택"
 msgid "_Image, Movie or Sound…"
 msgstr "이미지, 동영상 또는 소리(_I)…"
 
-#: crates/desk-ui/src/commands.rs:1052 crates/desk-ui/src/fill_rows.rs:175
+#: crates/desk-ui/src/commands.rs:1052 crates/desk-ui/src/fill_rows.rs:177
 msgid "Choose…"
 msgstr "선택…"
 
@@ -4073,7 +4074,7 @@ msgstr "그리기 도구"
 
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:635
+#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:648
 #: crates/desk-ui/src/preferences.rs:1231
 msgid "Color"
 msgstr "색상"
@@ -5040,104 +5041,104 @@ msgstr "늘이기"
 msgid "Tile"
 msgstr "바둑판식"
 
-#: crates/desk-ui/src/fill_rows.rs:166
+#: crates/desk-ui/src/fill_rows.rs:168
 #: crates/desk-ui/src/object_text_pane.rs:163
 #: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "색상 채우기"
 
-#: crates/desk-ui/src/fill_rows.rs:167 crates/desk-ui/src/ready_fills.rs:408
+#: crates/desk-ui/src/fill_rows.rs:169 crates/desk-ui/src/ready_fills.rs:408
 msgid "Gradient Fill"
 msgstr "그라디언트 채우기"
 
-#: crates/desk-ui/src/fill_rows.rs:168 crates/desk-ui/src/ready_fills.rs:410
+#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/ready_fills.rs:410
 msgid "Image Fill"
 msgstr "이미지 채우기"
 
-#: crates/desk-ui/src/fill_rows.rs:169
+#: crates/desk-ui/src/fill_rows.rs:171
 msgid "Tinted Image Fill"
 msgstr "색조 이미지 채우기"
 
-#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/ready_fills.rs:409
+#: crates/desk-ui/src/fill_rows.rs:172 crates/desk-ui/src/ready_fills.rs:409
 msgid "Advanced Gradient Fill"
 msgstr "고급 그라디언트 채우기"
 
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/table_pane.rs:286
+#: crates/desk-ui/src/fill_rows.rs:175 crates/desk-ui/src/table_pane.rs:286
 #: crates/desk-ui/src/table_pane.rs:303 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "채우기"
 
-#: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
+#: crates/desk-ui/src/fill_rows.rs:180 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:240
 #: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "이미지"
 
-#: crates/desk-ui/src/fill_rows.rs:181
+#: crates/desk-ui/src/fill_rows.rs:183
 msgid "Image Size"
 msgstr "이미지 크기"
 
-#: crates/desk-ui/src/fill_rows.rs:182 crates/desk-ui/src/fill_rows.rs:637
+#: crates/desk-ui/src/fill_rows.rs:186 crates/desk-ui/src/fill_rows.rs:650
 msgid "Fill Color"
 msgstr "채우기 색상"
 
-#: crates/desk-ui/src/fill_rows.rs:183
+#: crates/desk-ui/src/fill_rows.rs:187
 msgid "Gradient End Color"
 msgstr "그라디언트 끝 색상"
 
-#: crates/desk-ui/src/fill_rows.rs:184
+#: crates/desk-ui/src/fill_rows.rs:188
 msgid "Gradient Angle"
 msgstr "그라디언트 각도"
 
-#: crates/desk-ui/src/fill_rows.rs:186
+#: crates/desk-ui/src/fill_rows.rs:190
 msgid "Gradient Type"
 msgstr "그라디언트 종류"
 
-#: crates/desk-ui/src/fill_rows.rs:186
+#: crates/desk-ui/src/fill_rows.rs:190
 msgid "Radial"
 msgstr "방사형"
 
-#: crates/desk-ui/src/fill_rows.rs:189 crates/desk-ui/src/gradient_bar.rs:47
+#: crates/desk-ui/src/fill_rows.rs:193 crates/desk-ui/src/gradient_bar.rs:47
 msgid "Gradient Colors"
 msgstr "그라디언트 색상"
 
-#: crates/desk-ui/src/fill_rows.rs:190
+#: crates/desk-ui/src/fill_rows.rs:194
 msgid "Click to add a color, drag to move it"
 msgstr "눌러서 색상을 추가하고, 끌어서 옮깁니다"
 
-#: crates/desk-ui/src/fill_rows.rs:202
+#: crates/desk-ui/src/fill_rows.rs:206
 msgid "Add Color"
 msgstr "색상 추가"
 
-#: crates/desk-ui/src/fill_rows.rs:203
+#: crates/desk-ui/src/fill_rows.rs:207
 msgid "Remove Color"
 msgstr "색상 제거"
 
-#: crates/desk-ui/src/fill_rows.rs:205 crates/desk-ui/src/fill_rows.rs:206
+#: crates/desk-ui/src/fill_rows.rs:209 crates/desk-ui/src/fill_rows.rs:210
 msgid "Reverse Colors"
 msgstr "색상 뒤집기"
 
-#: crates/desk-ui/src/fill_rows.rs:212
+#: crates/desk-ui/src/fill_rows.rs:216
 msgid "Color Position"
 msgstr "색상 위치"
 
-#: crates/desk-ui/src/fill_rows.rs:214
+#: crates/desk-ui/src/fill_rows.rs:218
 msgid "Blend Point"
 msgstr "혼합 지점"
 
-#: crates/desk-ui/src/fill_rows.rs:217
+#: crates/desk-ui/src/fill_rows.rs:221
 msgid "Percent of the way to the next color"
 msgstr "다음 색상까지 거리의 백분율"
 
-#: crates/desk-ui/src/fill_rows.rs:219
+#: crates/desk-ui/src/fill_rows.rs:223
 msgid "Horizontal Center"
 msgstr "가로 중심"
 
-#: crates/desk-ui/src/fill_rows.rs:221
+#: crates/desk-ui/src/fill_rows.rs:225
 msgid "Vertical Center"
 msgstr "세로 중심"
 
-#: crates/desk-ui/src/fill_rows.rs:522
+#: crates/desk-ui/src/fill_rows.rs:530
 msgid "Choose an Image to Fill With"
 msgstr "채울 이미지 선택"
 

@@ -443,7 +443,10 @@ fn image_paint(picture: Picture, mode: ImageFill, frame: (f32, f32, f32, f32)) -
             (centered(pw * scale, ph * scale), false)
         }
         ImageFill::OriginalSize => (centered(pw, ph), false),
-        ImageFill::Tile => ((x, y, pw, ph), true),
+        ImageFill::Tile(percent) => {
+            let scale = f32::from(percent.max(1)) / 100.0;
+            ((x, y, pw * scale, ph * scale), true)
+        }
     };
     Paint::Image {
         picture,
@@ -2867,6 +2870,30 @@ mod tests {
     use super::*;
 
     const IDENTITY: [f32; 6] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+
+    #[test]
+    fn b124_shapes_ac52_a_picture_repeats_at_the_scale_of_its_fill() {
+        let picture = {
+            let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 10, 20).unwrap();
+            let mut png = Vec::new();
+            surface.write_to_png(&mut png).unwrap();
+            Picture::from_png(png).unwrap()
+        };
+        let size = |percent| {
+            let fill = Fill::Image {
+                picture: picture.clone(),
+                mode: ImageFill::Tile(percent),
+                tint: None,
+            };
+            match fill_paint(fill, (5.0, 6.0, 100.0, 40.0)) {
+                Paint::Image { rect, tile, .. } => (rect, tile),
+                other => panic!("a picture, not {other:?}"),
+            }
+        };
+        assert_eq!(size(100), ((5.0, 6.0, 10.0, 20.0), true));
+        assert_eq!(size(250), ((5.0, 6.0, 25.0, 50.0), true));
+        assert_eq!(size(50), ((5.0, 6.0, 5.0, 10.0), true));
+    }
 
     #[test]
     fn b098_a_contact_shadow_lies_flat_at_the_foot_of_the_object() {
