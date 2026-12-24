@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Play a movie or a sound in its place on the page (#559)
+
+##### What this changes
+
+A movie and a sound now play in their place on the page, as mockups 206 and 208 draw them, in Desk Writer, Desk Tables and Desk Slides. This is the second pull request of part 7 of C2.
+
+- A selected movie shows its first frame and a round button in its middle. A press on the button plays it, turned and flipped as it is, under the objects that are over it. A click pauses it.
+- A sound is a round dark button with a speaker. Selected, it has a blue ring and no handles. A click plays it, and the next one pauses it.
+- Controls in the Inspector has Rewind, Play or Pause, and Fast Forward.
+- A movie that moves with the text has three handles, as in iWork.
+- The window that played a movie before is gone.
+
+It also fixes a rare crash. When a movie or a sound that had just played was let go, the program stopped with a memory error about once in a hundred times. A search for a poster frame also kept the whole file in memory until the program closed.
+
+##### Inventory rows and decisions
+
+- T165 and S114 have new tests. In the surveys, 7 rows of Pages, 3 of Numbers and 2 of Keynote are now the same as the original.
+- `docs/specs/B-124-media.md` gains AC-9 to AC-14.
+- B-292 and L-013 are new.
+
+##### Decisions assumed
+
+- D-138: a movie or a sound plays only while it is selected, Rewind and Fast Forward go five seconds, and a sound that played shows a triangle until it is selected again.
+
+##### How it was tested
+
+- New tests play a movie and a sound, also inside a group, and check the button, the pause, the end, the repeat and the handles.
+- A new test checks that a player stays for a moment and that its file then goes. The test that crashed twice in 260 runs passed 200 times in a row after the fix.
+- The scenario `chosen_movie` of Desk Writer plays and pauses on the page.
+- The page was captured with a movie and a sound, and compared with mockups 206 and 208.
+- The unit tests, the 59 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Medium. The player is new on the page, and the crash that it showed was rare. The CI has no sound device, so the tests there run without one.
+
+##### Left undone
+
+- What iWork 16.0 does where its guides do not say waits for the Mac, still in C2 (B-292).
+- Loop Back and Forth plays forward again, as before, because GTK cannot play a movie backwards.
+- Record Audio and the context menus come next in part 7, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, `docs/lessons.md`, the specification, the component table, the backlog, the three surveys, the shared functions, the manual in both languages, three strings in 39 languages, and the records of the pull request before.
+
 #### Set up a movie or a sound in its own tab (#558)
 
 ##### What this changes

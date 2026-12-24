@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Play a movie or a sound in its place on the page (#559)
 * Set up a movie or a sound in its own tab (#558)
 * Work with the images of a gallery on the page (#557)
 * List the images of a gallery by name in the Gallery tab (#556)
