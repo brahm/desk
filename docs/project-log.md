@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Plan phase C3, text and comments (#575)
+
+##### What this changes
+
+The plan of phase C3, text and comments, in `docs/phases/C3.md`.
+
+- It lists the 59 rows of the phase and how each is checked.
+- It says what the code has since phase C2.
+- It gives the order of the work in nine parts.
+- The phase shows as in progress in the dashboard.
+
+##### Inventory rows and decisions
+
+- No row changes. The plan covers W079, 25 rows of Desk Tables and 33 of Desk Slides.
+
+##### Decisions assumed
+
+None. Phase C3 starts before C2 closes. What is left of C2 waits for the Mac of the maker, who asked on 23 December for the work to go on without it.
+
+##### How it was tested
+
+- The rows of the plan were compared with the inventory by a script: the 59 rows of the phase are there, and no other.
+- The checks of the kit pass here.
+
+##### Risk of merging
+
+None. Only documents change.
+
+##### Left undone
+
+- C2 stays open until the readings on the Mac are made.
+- The pictures of the text panes (B-270) wait for the approval of the maker.
+
+##### Records updated
+
+The plan of the phase, the state of the phases, and the records of the pull request before.
+
 #### Say in the Text tab what several objects do not share (#574)
 
 ##### What this changes

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Plan phase C3, text and comments (#575)
 * Say in the Text tab what several objects do not share (#574)
 * Build Stay on Page and Move with Text (#573)
 * Fix what the security audit of phase C2 found (#572)
