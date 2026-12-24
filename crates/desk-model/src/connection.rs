@@ -26,10 +26,10 @@ pub enum ConnectionKind {
     Straight,
     /// A curve, bent at its middle.
     Curved,
-    /// In three pieces, across and down the page.
+    /// In pieces across and down the page: three, or four with
+    /// [`Connection::outs`].
     Corner {
-        /// Whether its first and last pieces go down the page, and not
-        /// across it.
+        /// Whether its first piece goes down the page, and not across it.
         down: bool,
     },
 }
@@ -61,8 +61,19 @@ pub struct Connection {
     /// How far its middle is pulled aside. Of a curve, to the left of the
     /// way from its start to its end, or to the right when below zero. Of
     /// a corner, the piece in the middle, from halfway between the ends to
-    /// the right or down the page.
+    /// the right or down the page. Of a corner in four pieces, how far the
+    /// handle is from the corner in the middle: before it when below zero,
+    /// and else after it.
     pub bend: Length,
+    /// Of a curve, how far its middle is from halfway, on the way from its
+    /// start to its end. Of a corner in three pieces, how far the handle is
+    /// from the middle of its piece, to the right or down the page.
+    pub slide: Length,
+    /// Of a corner in four pieces, which leaves one object across the page
+    /// and comes to the other down it, or the other way around: how far
+    /// from its start its first corner is, and from its end its last one,
+    /// to the right or down the page.
+    pub outs: Option<(Length, Length)>,
     /// How far from the object it starts at it keeps, while joined to one.
     pub start_offset: Length,
     /// How far from the object it ends at.
@@ -80,8 +91,16 @@ pub type ConnectionEnd<'a> = (Option<&'a Object>, Point);
 /// points.
 const AROUND: f64 = 20.0;
 
-/// How many times the ends of a curve pulled to a point are put again.
-const STEPS_TO_POINT: usize = 8;
+/// How near a line with corners goes to the point it is pulled to, in
+/// points, when a way with fewer corners does.
+const NEAR: f64 = 5.0;
+
+/// How many times a curve is put again at most, to bring its middle to a
+/// point.
+const STEPS_TO_POINT: usize = 16;
+
+/// In how many pieces a curve is searched for where it leaves an object.
+const PIECES: usize = 64;
 
 /// How far apart two placements of an end can be and still be taken as
 /// the same, in points, so that an edit leaves a line that has not moved
@@ -135,8 +154,10 @@ impl Connection {
 
     /// The line as another kind, with where it starts and ends. A curve and
     /// a line with corners go through the same middle, where it lets them
-    /// go around what they join. A curve that would show as straight, as
-    /// that of a straight line, bends by a fifth of its way (D-160).
+    /// go around what they join. A curve that nothing pulled leaves the
+    /// object above across the page and comes down on the other one, as in
+    /// Pages 16.0, or is straight between two that are level or plumb
+    /// (D-160).
     #[must_use]
     pub fn turned_into(
         &self,
@@ -149,8 +170,7 @@ impl Connection {
         let middle = self.middle(from, to);
         let unbent = Self {
             kind,
-            bend: Length::ZERO,
-            ..*self
+            ..self.unbent()
         };
         match (self.kind, kind) {
             (Curved, Curved) | (Corner { .. }, Corner { .. }) => self.reaching(start, end),
@@ -159,19 +179,41 @@ impl Connection {
                 let kind = Corner { down };
                 Self { kind, ..unbent }.pulled_to(start, end, middle)
             }
-            (_, Curved) if bend_through(from, to, middle).abs() < 1.0 => {
-                let bend = Length::from_pt((to.0 - from.0).hypot(to.1 - from.1) / 5.0);
-                Self { bend, ..unbent }.reaching(start, end)
+            (_, Curved) if self.pulled() == (0.0, 0.0) && self.outs.is_none() => {
+                let (a, b) = (middle_of(start), middle_of(end));
+                let bent = (a.0 - b.0).abs() > SAME && (a.1 - b.1).abs() > SAME;
+                let corner = if bent {
+                    // From the one above, down onto the other.
+                    (if a.1 < b.1 { b.0 } else { a.0 }, a.1.min(b.1))
+                } else {
+                    ((a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0)
+                };
+                unbent.curved_by(start, end, corner)
             }
             (_, Curved) => unbent.pulled_to(start, end, middle),
             _ => unbent.reaching(start, end),
         }
     }
 
+    /// The line with its middle at rest.
+    fn unbent(&self) -> Self {
+        Self {
+            bend: Length::ZERO,
+            slide: Length::ZERO,
+            outs: None,
+            ..*self
+        }
+    }
+
+    /// How far its middle is from halfway: aside, and on its way.
+    fn pulled(&self) -> Point {
+        (self.bend.to_pt(), self.slide.to_pt())
+    }
+
     /// The line with its middle pulled to a point, which makes a curve of a
-    /// straight one. One with corners turns the way that brings its piece in
-    /// the middle to the point, and stays as it is when that would cross
-    /// what it joins.
+    /// straight one. One with corners goes through the point around what it
+    /// joins, or through the object that the point is in, as in Pages 16.0,
+    /// and stays as it is when there is no such way.
     #[must_use]
     pub fn pulled_to(
         &self,
@@ -179,31 +221,186 @@ impl Connection {
         end: ConnectionEnd<'_>,
         point: Point,
     ) -> (Point, Point, Self) {
-        let (from, to) = (start.1, end.1);
         let ConnectionKind::Corner { down } = self.kind else {
-            // The ends go along the objects as the curve bends, and the
-            // bend counts from them: a few steps bring its middle there.
-            let curve = |from, to| {
-                let line = Self {
-                    kind: ConnectionKind::Curved,
-                    bend: Length::from_pt(bend_through(from, to, point)),
-                    ..*self
-                };
-                line.reaching(start, end)
-            };
-            let steps = 0..STEPS_TO_POINT;
-            return steps.fold(curve(from, to), |(from, to, _), _| curve(from, to));
+            return self.curve_through(start, end, point);
         };
-        let within = |a: f64, b: f64, p: f64| p >= a.min(b) && p <= a.max(b);
-        let down = match (within(from.0, to.0, point.0), within(from.1, to.1, point.1)) {
-            (true, false) => true,
-            (false, true) => false,
-            _ => down,
-        };
-        let at = along(point, down);
-        let far = |end: ConnectionEnd<'_>| at >= along(end.0.map_or(end.1, center), down);
-        self.corners_by(start, end, down, [far(start), far(end)], Some(at))
+        self.corner_through(start, end, down, point)
             .unwrap_or_else(|| self.reaching(start, end))
+    }
+
+    /// The curve between the objects at two ends whose middle is at a
+    /// point.
+    fn curve_through(
+        &self,
+        start: ConnectionEnd<'_>,
+        end: ConnectionEnd<'_>,
+        point: Point,
+    ) -> (Point, Point, Self) {
+        let (a, b) = (middle_of(start), middle_of(end));
+        let mut corner = (
+            2.0 * point.0 - (a.0 + b.0) / 2.0,
+            2.0 * point.1 - (a.1 + b.1) / 2.0,
+        );
+        let mut curve = self.curved_by(start, end, corner);
+        // The objects cover as much of the curve as they are big, so its
+        // middle is not that of what shows: a few steps bring that one there.
+        for _ in 0..STEPS_TO_POINT {
+            let middle = curve.2.middle(curve.0, curve.1);
+            let (dx, dy) = (point.0 - middle.0, point.1 - middle.1);
+            if dx.hypot(dy) < SAME / 10.0 {
+                break;
+            }
+            corner = (corner.0 + 2.0 * dx, corner.1 + 2.0 * dy);
+            curve = self.curved_by(start, end, corner);
+        }
+        curve
+    }
+
+    /// The curve from the middle of one object to that of the other, with
+    /// its control point at `corner`, as much of it as the two leave to
+    /// show.
+    fn curved_by(
+        &self,
+        start: ConnectionEnd<'_>,
+        end: ConnectionEnd<'_>,
+        corner: Point,
+    ) -> (Point, Point, Self) {
+        let (a, b) = (middle_of(start), middle_of(end));
+        let at = |t: f64| quadratic(a, corner, b, t);
+        let first = start.0.map_or(0.0, |o| leaves_at(o, at, self.start_offset));
+        let last = end
+            .0
+            .map_or(0.0, |o| leaves_at(o, |t| at(1.0 - t), self.end_offset));
+        // One over the other hides all of it but its middle.
+        let (first, last) = if first + last < 1.0 {
+            (first, 1.0 - last)
+        } else {
+            (0.0, 1.0)
+        };
+        let (from, to) = (at(first), at(last));
+        let (bend, slide) = bend_through(from, to, at((first + last) / 2.0));
+        let line = Self {
+            kind: ConnectionKind::Curved,
+            bend: Length::from_pt(bend),
+            slide: Length::from_pt(slide),
+            outs: None,
+            ..self.joining(start, end)
+        };
+        (from, to, line)
+    }
+
+    /// The line with corners through a point, with as few as let it, or
+    /// else the one nearest to it; none when each would cross what the line
+    /// joins.
+    fn corner_through(
+        &self,
+        start: ConnectionEnd<'_>,
+        end: ConnectionEnd<'_>,
+        down: bool,
+        point: Point,
+    ) -> Option<(Point, Point, Self)> {
+        let plain = |down: bool| {
+            let at = along(point, down);
+            let far = |end: ConnectionEnd<'_>| at >= along(middle_of(end), down);
+            let ends = [far(start), far(end)];
+            let (from, to, mut line) =
+                self.unbent().corners_by(start, end, down, ends, Some(at))?;
+            // The handle stays at the point, or as near to it as the piece
+            // in the middle goes.
+            let (a, b) = (along(from, !down), along(to, !down));
+            let near = along(point, !down).clamp(a.min(b), a.max(b));
+            line.slide = Length::from_pt(near - (a + b) / 2.0);
+            Some((from, to, line))
+        };
+        let ways = [plain(down), plain(!down)];
+        let fewest = ways.iter().flatten().find(|way| goes_by(way, point, NEAR));
+        fewest
+            .copied()
+            .or_else(|| self.in_four(start, end, point))
+            .or_else(|| ways.into_iter().flatten().next())
+    }
+
+    /// The shortest line with corners in four pieces through a point: it
+    /// leaves an object toward the point, turns there, goes back beside the
+    /// objects and comes to the other one from that side.
+    fn in_four(
+        &self,
+        start: ConnectionEnd<'_>,
+        end: ConnectionEnd<'_>,
+        point: Point,
+    ) -> Option<(Point, Point, Self)> {
+        let ways = [(false, false), (false, true), (true, false), (true, true)];
+        ways.into_iter()
+            .flat_map(|(from_end, down)| {
+                let (one, other) = if from_end { (end, start) } else { (start, end) };
+                let far = along(point, down) > along(middle_of(one), down);
+                let side = leaves(one, down, far, self.offset(from_end));
+                let turn = along(point, down) - along(side, down);
+                // Where it goes back: at the point, or beside the objects, or
+                // beside the one that the point is in.
+                let at = along(point, !down);
+                let edge = |of, last| reach_of(of, !down, last).1;
+                let beside = if holds(other, point) { other } else { one };
+                let above = edge(other, false).min(edge(beside, false)) - AROUND;
+                let under = edge(other, true).max(edge(beside, true)) + AROUND;
+                let lanes = if far == down {
+                    [at, above, under]
+                } else {
+                    [at, under, above]
+                };
+                lanes.into_iter().filter_map(move |lane| {
+                    let last = lane > along(middle_of(other), !down);
+                    let side = leaves(other, !down, last, self.offset(!from_end));
+                    let back = lane - along(side, !down);
+                    if turn == 0.0 || (turn > 0.0) != far || back == 0.0 || (back > 0.0) != last {
+                        return None;
+                    }
+                    let (turn, back) = (Length::from_pt(turn), Length::from_pt(back));
+                    let handle = (lane - at).abs();
+                    let line = Self {
+                        kind: ConnectionKind::Corner {
+                            down: down != from_end,
+                        },
+                        bend: Length::from_pt(if from_end { handle } else { -handle }),
+                        slide: Length::ZERO,
+                        outs: Some(if from_end { (back, turn) } else { (turn, back) }),
+                        ..*self
+                    };
+                    line.four_by(start, end)
+                        .filter(|way| goes_by(way, point, SAME))
+                })
+            })
+            .min_by(|a, b| way_length(a).total_cmp(&way_length(b)))
+    }
+
+    /// The offset of its end, or of its start.
+    fn offset(&self, end: bool) -> Length {
+        if end {
+            self.end_offset
+        } else {
+            self.start_offset
+        }
+    }
+
+    /// The line with corners in four pieces between the objects as they
+    /// are, or none when it would cross one that its handle is not in.
+    fn four_by(
+        &self,
+        start: ConnectionEnd<'_>,
+        end: ConnectionEnd<'_>,
+    ) -> Option<(Point, Point, Self)> {
+        let (ConnectionKind::Corner { down }, Some((first, last))) = (self.kind, self.outs) else {
+            return None;
+        };
+        let from = leaves(start, down, first > Length::ZERO, self.start_offset);
+        let to = leaves(end, !down, last > Length::ZERO, self.end_offset);
+        let line = self.joining(start, end);
+        let turns = line.turns(from, to);
+        let handle = line.middle(from, to);
+        let clear = |end: ConnectionEnd<'_>, pieces: &[Point]| {
+            holds(end, handle) || !crosses(end.0, pieces)
+        };
+        (clear(start, &turns[1..]) && clear(end, &turns[..4])).then_some((from, to, line))
     }
 
     /// Where the line starts and ends with each end joined to an object, or
@@ -214,42 +411,60 @@ impl Connection {
         start: ConnectionEnd<'_>,
         end: ConnectionEnd<'_>,
     ) -> (Point, Point, Self) {
-        let (a, b) = (start.0.map_or(start.1, center), end.0.map_or(end.1, center));
-        let line = Self {
-            start: start.0.map(|o| o.id),
-            end: end.0.map(|o| o.id),
-            ..*self
-        };
+        let line = self.joining(start, end);
         if let ConnectionKind::Corner { .. } = self.kind {
             return line.corners(start, end);
         }
-        // The middle of the line between the middles of the objects, which
-        // the ends are on the way to.
-        let middle = line.middle(a, b);
+        if line.kind == ConnectionKind::Curved {
+            // Its middle stays as far aside from its ends, which move with
+            // the objects: halfway there again brings it to rest.
+            let mut middle = line.middle(start.1, end.1);
+            let mut curve = line.curve_through(start, end, middle);
+            for _ in 0..STEPS_TO_POINT {
+                let next = line.middle(curve.0, curve.1);
+                let (dx, dy) = (next.0 - middle.0, next.1 - middle.1);
+                if dx.hypot(dy) < SAME {
+                    break;
+                }
+                middle = (middle.0 + dx / 2.0, middle.1 + dy / 2.0);
+                curve = line.curve_through(start, end, middle);
+            }
+            return curve;
+        }
+        // A straight line goes on the way from middle to middle.
+        let (a, b) = (middle_of(start), middle_of(end));
         let reach =
-            |end: ConnectionEnd<'_>, offset| end.0.map_or(end.1, |o| away_from(o, middle, offset));
-        let (from, to) = (reach(start, line.start_offset), reach(end, line.end_offset));
-        (from, to, line)
+            |end: ConnectionEnd<'_>, to, offset| end.0.map_or(end.1, |o| away_from(o, to, offset));
+        let halfway = ((a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0);
+        let from = reach(start, halfway, line.start_offset);
+        (from, reach(end, halfway, line.end_offset), line)
+    }
+
+    /// The line joined to the objects at two ends.
+    fn joining(&self, start: ConnectionEnd<'_>, end: ConnectionEnd<'_>) -> Self {
+        Self {
+            start: start.0.map(|o| o.id),
+            end: end.0.map(|o| o.id),
+            ..*self
+        }
     }
 
     /// The way of a line with corners that goes around the objects it joins:
-    /// the one it was pulled to while that crosses neither, then through the
-    /// room between them, along the longer way first, then around both.
+    /// the one through the point it was pulled to, or else through the room
+    /// between them, along the longer way first, then around both.
     fn corners(&self, start: ConnectionEnd<'_>, end: ConnectionEnd<'_>) -> (Point, Point, Self) {
-        let (a, b) = (start.0.map_or(start.1, center), end.0.map_or(end.1, center));
+        let (a, b) = (middle_of(start), middle_of(end));
+        let pulled = self.pulled() != (0.0, 0.0) || self.outs.is_some();
         if let ConnectionKind::Corner { down } = self.kind
-            && self.bend != Length::ZERO
+            && pulled
         {
-            let at = along(self.middle(start.1, end.1), down);
-            let far = |end: ConnectionEnd<'_>| at >= along(end.1, down);
-            if let Some(kept) = self.corners_by(start, end, down, [far(start), far(end)], None) {
+            // Its handle stays where it is on the page.
+            let point = self.middle(start.1, end.1);
+            if let Some(kept) = self.corner_through(start, end, down, point) {
                 return kept;
             }
         }
-        let unbent = Self {
-            bend: Length::ZERO,
-            ..*self
-        };
+        let unbent = self.unbent();
         let longer = (b.1 - a.1).abs() > (b.0 - a.0).abs();
         let between = [longer, !longer].into_iter().find_map(|down| {
             let ahead = along(b, down) >= along(a, down);
@@ -262,11 +477,6 @@ impl Connection {
                 (!longer, true),
                 (!longer, false),
             ];
-            let length = |(from, to, line): &(Point, Point, Self)| -> f64 {
-                let points = line.turns(*from, *to);
-                let piece = |w: &[Point]| (w[1].0 - w[0].0).abs() + (w[1].1 - w[0].1).abs();
-                points.windows(2).map(piece).sum()
-            };
             ways.into_iter()
                 .filter_map(|(down, far)| {
                     let (_, one) = reach_of(start, down, far);
@@ -278,7 +488,7 @@ impl Connection {
                     };
                     unbent.corners_by(start, end, down, [far, far], Some(at))
                 })
-                .min_by(|a, b| length(a).total_cmp(&length(b)))
+                .min_by(|a, b| way_length(a).total_cmp(&way_length(b)))
         };
         between.or_else(around).unwrap_or_else(|| {
             // One object on the other leaves no way around: from middle to
@@ -336,27 +546,25 @@ impl Connection {
         let line = Self {
             kind: ConnectionKind::Corner { down },
             bend,
-            start: start.0.map(|o| o.id),
-            end: end.0.map(|o| o.id),
-            ..*self
+            ..self.joining(start, end)
         };
         // The first piece leaves its object, and the last one comes to its.
         let points = line.turns(from, to);
-        let crosses = |object: Option<&Object>, pieces: &[Point]| {
-            object.is_some_and(|o| {
-                let bounds = page_box(o);
-                pieces.windows(2).any(|w| goes_through(w[0], w[1], bounds))
-            })
-        };
         let clear = !crosses(start.0, &points[1..]) && !crosses(end.0, &points[..3]);
         clear.then_some((from, to, line))
     }
 
     /// The points of a line with corners.
-    fn turns(&self, from: Point, to: Point) -> [Point; 4] {
+    fn turns(&self, from: Point, to: Point) -> Vec<Point> {
         let down = matches!(self.kind, ConnectionKind::Corner { down: true });
+        if let Some((first, last)) = self.outs {
+            let first = put_along(from, down, along(from, down) + first.to_pt());
+            let last = put_along(to, !down, along(to, !down) + last.to_pt());
+            let corner = put_along(first, !down, along(last, !down));
+            return vec![from, first, corner, last, to];
+        }
         let at = along(self.middle(from, to), down);
-        [from, put_along(from, down, at), put_along(to, down, at), to]
+        vec![from, put_along(from, down, at), put_along(to, down, at), to]
     }
 
     /// The middle of the line between two points.
@@ -365,9 +573,24 @@ impl Connection {
         let halfway = ((from.0 + to.0) / 2.0, (from.1 + to.1) / 2.0);
         match self.kind {
             ConnectionKind::Straight => halfway,
-            ConnectionKind::Curved => bent_middle(from, to, bend),
-            ConnectionKind::Corner { down: false } => (halfway.0 + bend, halfway.1),
-            ConnectionKind::Corner { down: true } => (halfway.0, halfway.1 + bend),
+            ConnectionKind::Curved => bent_middle(from, to, self.pulled()),
+            ConnectionKind::Corner { .. } if self.outs.is_some() => {
+                let turns = self.turns(from, to);
+                let (corner, next) = (turns[2], turns[if bend < 0.0 { 1 } else { 3 }]);
+                let (dx, dy) = (next.0 - corner.0, next.1 - corner.1);
+                let length = dx.hypot(dy);
+                let part = if length > 0.0 {
+                    (bend.abs() / length).min(1.0)
+                } else {
+                    0.0
+                };
+                (corner.0 + dx * part, corner.1 + dy * part)
+            }
+            ConnectionKind::Corner { down } => {
+                let slide = self.slide.to_pt();
+                let (dx, dy) = if down { (slide, bend) } else { (bend, slide) };
+                (halfway.0 + dx, halfway.1 + dy)
+            }
         }
     }
 
@@ -378,17 +601,16 @@ impl Connection {
         match self.kind {
             ConnectionKind::Straight => path.push(straight),
             ConnectionKind::Curved => {
-                path.push(match bent_controls(from, to, self.bend.to_pt()) {
+                path.push(match bent_controls(from, to, self.pulled()) {
                     Some((c1, c2)) => PathSegment::Curve(c1.0, c1.1, c2.0, c2.1, to.0, to.1),
                     None => straight,
                 });
             }
             ConnectionKind::Corner { .. } => {
-                let [_, turns @ ..] = self.turns(from, to);
                 // A piece with no length would have no way for an arrow to
                 // point.
                 let mut at = from;
-                for next in turns {
+                for next in self.turns(from, to) {
                     if next != at {
                         path.push(PathSegment::Line(next.0, next.1));
                         at = next;
@@ -405,7 +627,7 @@ impl Connection {
     /// The box of the line between two points.
     fn bounds(&self, from: Point, to: Point) -> (f64, f64, f64, f64) {
         if self.kind == ConnectionKind::Curved {
-            return bounds(from, to, self.bend.to_pt());
+            return bounds(from, to, self.pulled());
         }
         let box_of = (from.0, from.1, from.0, from.1);
         self.route(from, to)
@@ -420,8 +642,9 @@ impl Connection {
 }
 
 /// The control point of the curve of a quadratic Bézier curve from
-/// `from` to `to` whose middle is pulled `bend` points to the left.
-fn control(from: Point, to: Point, bend: f64) -> Point {
+/// `from` to `to` whose middle is pulled `bend` points to the left and
+/// `slide` points on the way.
+fn control(from: Point, to: Point, (bend, slide): Point) -> Point {
     let (dx, dy) = (to.0 - from.0, to.1 - from.1);
     let length = dx.hypot(dy);
     let (mx, my) = ((from.0 + to.0) / 2.0, (from.1 + to.1) / 2.0);
@@ -430,12 +653,15 @@ fn control(from: Point, to: Point, bend: f64) -> Point {
     }
     // To the left of the way, on a page whose heights go down; twice as
     // far as the middle of the curve.
-    let (nx, ny) = (dy / length, -dx / length);
-    (mx + 2.0 * bend * nx, my + 2.0 * bend * ny)
+    let (ux, uy) = (dx / length, dy / length);
+    (
+        mx + 2.0 * (bend * uy + slide * ux),
+        my + 2.0 * (slide * uy - bend * ux),
+    )
 }
 
 /// The middle of a line from `from` to `to` bent by `bend` points.
-fn bent_middle(from: Point, to: Point, bend: f64) -> Point {
+fn bent_middle(from: Point, to: Point, bend: Point) -> Point {
     let q = control(from, to, bend);
     (
         (from.0 + 2.0 * q.0 + to.0) / 4.0,
@@ -444,21 +670,26 @@ fn bent_middle(from: Point, to: Point, bend: f64) -> Point {
 }
 
 /// How far the middle of a line from `from` to `to` is from `point`
-/// aside, to the left, as the bend that puts it there.
-fn bend_through(from: Point, to: Point, point: Point) -> f64 {
+/// aside, to the left, and on the way, as the bend and the slide that put
+/// it there.
+fn bend_through(from: Point, to: Point, point: Point) -> Point {
     let (dx, dy) = (to.0 - from.0, to.1 - from.1);
     let length = dx.hypot(dy);
     if length == 0.0 {
-        return 0.0;
+        return (0.0, 0.0);
     }
-    let (nx, ny) = (dy / length, -dx / length);
-    (point.0 - (from.0 + to.0) / 2.0) * nx + (point.1 - (from.1 + to.1) / 2.0) * ny
+    let (ux, uy) = (dx / length, dy / length);
+    let (x, y) = (
+        point.0 - (from.0 + to.0) / 2.0,
+        point.1 - (from.1 + to.1) / 2.0,
+    );
+    (x * uy - y * ux, x * ux + y * uy)
 }
 
 /// The two control points of the cubic Bézier curve of a bent line, or
 /// none for a straight one.
-fn bent_controls(from: Point, to: Point, bend: f64) -> Option<(Point, Point)> {
-    if bend == 0.0 {
+fn bent_controls(from: Point, to: Point, bend: Point) -> Option<(Point, Point)> {
+    if bend == (0.0, 0.0) {
         return None;
     }
     let q = control(from, to, bend);
@@ -467,7 +698,7 @@ fn bent_controls(from: Point, to: Point, bend: f64) -> Option<(Point, Point)> {
 }
 
 /// The box of a line from `from` to `to` bent by `bend` points.
-fn bounds(from: Point, to: Point, bend: f64) -> (f64, f64, f64, f64) {
+fn bounds(from: Point, to: Point, bend: Point) -> (f64, f64, f64, f64) {
     let q = control(from, to, bend);
     let mut points = vec![from, to];
     // Where the curve turns back, across and down.
@@ -549,34 +780,33 @@ impl Object {
         };
         let (from, to) = line.ends_on(&self.frame);
         let (from, to) = (shown(from), shown(to));
-        let (kind, back) = match line.kind {
-            ConnectionKind::Corner { down: along_down } => {
-                // The way of its first piece, on the page.
-                let (x, y) = if along_down {
-                    let y = if down { -1.0 } else { 1.0 };
-                    (y * sin, y * cos)
-                } else {
-                    let x = if across { -1.0 } else { 1.0 };
-                    (x * cos, -x * sin)
-                };
-                let down = y.abs() > x.abs();
-                (
-                    ConnectionKind::Corner { down },
-                    if down { y } else { x } < 0.0,
-                )
+        // Whether a piece goes down the page once turned, and whether it
+        // goes back, up it or to the left.
+        let turned = |along_down: bool| {
+            let (x, y) = if along_down {
+                let y = if down { -1.0 } else { 1.0 };
+                (y * sin, y * cos)
+            } else {
+                let x = if across { -1.0 } else { 1.0 };
+                (x * cos, -x * sin)
+            };
+            let down = y.abs() > x.abs();
+            (down, if down { y } else { x } < 0.0)
+        };
+        let signed = |length: Length, back: bool| if back { Length::ZERO - length } else { length };
+        let mut line = *line;
+        if let ConnectionKind::Corner { down: first } = line.kind {
+            let ((down, back), (_, last_back)) = (turned(first), turned(!first));
+            line.kind = ConnectionKind::Corner { down };
+            match &mut line.outs {
+                Some((first, last)) => {
+                    (*first, *last) = (signed(*first, back), signed(*last, last_back));
+                }
+                None => line.bend = signed(line.bend, back),
             }
-            kind => (kind, across != down),
-        };
-        let bend = if back {
-            Length::ZERO - line.bend
         } else {
-            line.bend
-        };
-        let line = Connection {
-            kind,
-            bend,
-            ..*line
-        };
+            line.bend = signed(line.bend, across != down);
+        }
         let (frame, line) = line.between(from, to);
         Some(Self {
             frame,
@@ -642,6 +872,42 @@ fn put_along(point: Point, down: bool, at: f64) -> Point {
     if down { (point.0, at) } else { (at, point.1) }
 }
 
+/// The middle of what a line is joined to at an end, or where it is loose.
+fn middle_of(end: ConnectionEnd<'_>) -> Point {
+    end.0.map_or(end.1, center)
+}
+
+/// Whether a point is inside the object at an end.
+fn holds(end: ConnectionEnd<'_>, point: Point) -> bool {
+    end.0
+        .is_some_and(|o| goes_through(point, point, page_box(o)))
+}
+
+/// Whether pieces across and down the page cross an object.
+fn crosses(object: Option<&Object>, pieces: &[Point]) -> bool {
+    object.is_some_and(|o| {
+        let bounds = page_box(o);
+        pieces.windows(2).any(|w| goes_through(w[0], w[1], bounds))
+    })
+}
+
+/// Whether a line with corners goes through a point, or as near to it.
+fn goes_by((from, to, line): &(Point, Point, Connection), point: Point, near: f64) -> bool {
+    line.turns(*from, *to).windows(2).any(|w| {
+        let (x, y) = (
+            point.0.clamp(w[0].0.min(w[1].0), w[0].0.max(w[1].0)),
+            point.1.clamp(w[0].1.min(w[1].1), w[0].1.max(w[1].1)),
+        );
+        (x - point.0).hypot(y - point.1) <= near
+    })
+}
+
+/// How far a line with corners goes from its start to its end.
+fn way_length((from, to, line): &(Point, Point, Connection)) -> f64 {
+    let piece = |w: &[Point]| (w[1].0 - w[0].0).abs() + (w[1].1 - w[0].1).abs();
+    line.turns(*from, *to).windows(2).map(piece).sum()
+}
+
 /// The box that holds an object as it is turned, on its page.
 fn page_box(object: &Object) -> (f64, f64, f64, f64) {
     let f = &object.frame;
@@ -662,6 +928,17 @@ fn reach_of(end: ConnectionEnd<'_>, down: bool, far: bool) -> (Point, f64) {
     let middle = center(object);
     let out = along(middle, down) + if far { 1.0 } else { -1.0 };
     (edge_toward(object, put_along(middle, down, out)), side)
+}
+
+/// Where a line leaves an end by its far or its near side, as far from the
+/// object as its offset says.
+fn leaves(end: ConnectionEnd<'_>, down: bool, far: bool, offset: Length) -> Point {
+    let side = reach_of(end, down, far).0;
+    if end.0.is_none() {
+        return side;
+    }
+    let out = offset.to_pt().max(0.0);
+    put_along(side, down, along(side, down) + if far { out } else { -out })
 }
 
 /// Whether a piece across or down the page goes through the inside of a
@@ -697,46 +974,80 @@ fn edge_toward(object: &Object, toward: Point) -> Point {
     if length < 1e-9 {
         return (cx, cy);
     }
+    let dir = (px / length, py / length);
+    let t = page_outline(object)
+        .into_iter()
+        .filter_map(|segment| meets((cx, cy), dir, segment))
+        .fold(0.0, f64::max);
+    (cx + dir.0 * t, cy + dir.1 * t)
+}
+
+/// The outline of an object on its page, as it is rotated and flipped, in
+/// short lines.
+fn page_outline(object: &Object) -> Vec<(Point, Point)> {
     let (w, h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
-    let (sin, cos) = (f64::from(object.rotation) / 100.0).to_radians().sin_cos();
-    // The way in the terms of the frame, as if it were not rotated or
-    // flipped.
-    let mut dir = (
-        (cos * px - sin * py) / length,
-        (sin * px + cos * py) / length,
-    );
-    if object.flip_horizontal {
-        dir.0 = -dir.0;
-    }
-    if object.flip_vertical {
-        dir.1 = -dir.1;
-    }
-    let origin = (w / 2.0, h / 2.0);
-    let rectangle = || flattened(&Shape::Rectangle.outline(w, h));
     let outline = match &object.kind {
         ObjectKind::Shape(shape) => flattened(&shape.outline(w, h)),
-        _ => rectangle(),
+        _ => Vec::new(),
     };
-    let farthest = |segments: Vec<(Point, Point)>| {
-        segments
-            .into_iter()
-            .filter_map(|s| meets(origin, dir, s))
-            .fold(None, |best: Option<f64>, t| {
-                Some(best.map_or(t, |b| b.max(t)))
-            })
+    let outline = if outline.is_empty() {
+        flattened(&Shape::Rectangle.outline(w, h))
+    } else {
+        outline
     };
-    let t = farthest(outline)
-        .or_else(|| farthest(rectangle()))
-        .unwrap_or(0.0);
-    let (mut fx, mut fy) = (dir.0 * t, dir.1 * t);
-    if object.flip_horizontal {
-        fx = -fx;
+    let (cx, cy) = center(object);
+    let (sin, cos) = (f64::from(object.rotation) / 100.0).to_radians().sin_cos();
+    let shown = |(x, y): Point| {
+        let (x, y) = (x - w / 2.0, y - h / 2.0);
+        let x = if object.flip_horizontal { -x } else { x };
+        let y = if object.flip_vertical { -y } else { y };
+        (cx + x * cos + y * sin, cy - x * sin + y * cos)
+    };
+    outline
+        .into_iter()
+        .map(|(p, q)| (shown(p), shown(q)))
+        .collect()
+}
+
+/// A point of the quadratic curve from `a` to `b` with its control point at
+/// `corner`.
+fn quadratic(a: Point, corner: Point, b: Point, t: f64) -> Point {
+    let u = 1.0 - t;
+    let mix = |a: f64, q: f64, b: f64| u * u * a + 2.0 * u * t * q + t * t * b;
+    (mix(a.0, corner.0, b.0), mix(a.1, corner.1, b.1))
+}
+
+/// Where a curve that starts in the middle of an object leaves its outline,
+/// as a part of it from 0 to 1, and then goes `offset` farther, up to half
+/// of what shows.
+fn leaves_at(object: &Object, at: impl Fn(f64) -> Point, offset: Length) -> f64 {
+    let outline = page_outline(object);
+    let part = |i: usize| i as f64 / PIECES as f64;
+    let out = (0..PIECES).find_map(|i| {
+        let (p, q) = (at(part(i)), at(part(i + 1)));
+        let length = (q.0 - p.0).hypot(q.1 - p.1);
+        let dir = ((q.0 - p.0) / length, (q.1 - p.1) / length);
+        outline
+            .iter()
+            .filter_map(|segment| meets(p, dir, *segment))
+            .filter(|t| *t <= length)
+            .reduce(f64::max)
+            .map(|t| part(i) + t / length / PIECES as f64)
+    });
+    let out = out.unwrap_or(0.0);
+    let (mut left, mut t) = (offset.to_pt(), out);
+    let half = (1.0 + out) / 2.0;
+    while left > 0.0 && t < half {
+        let next = (t + part(1)).min(half);
+        let (p, q) = (at(t), at(next));
+        let length = (q.0 - p.0).hypot(q.1 - p.1);
+        if length >= left {
+            return t + (next - t) * left / length;
+        }
+        left -= length;
+        t = next;
     }
-    if object.flip_vertical {
-        fy = -fy;
-    }
-    // Back to the page, turned as the object is.
-    (cx + fx * cos + fy * sin, cy - fx * sin + fy * cos)
+    t
 }
 
 /// The point `offset` out of the outline of an object on the way toward
@@ -754,8 +1065,8 @@ fn away_from(object: &Object, toward: Point, offset: Length) -> Point {
     (edge.0 + dx * out, edge.1 + dy * out)
 }
 
-/// Whether an object can be at an end of a connection line: one with the
-/// same anchor, not in the text, and not a connection line itself.
+/// Whether an object can be at an end of a connection line of the page: one
+/// with the same anchor, not in the text, and not a connection line itself.
 fn joinable(line: &Object, object: &Object) -> bool {
     object.id != line.id
         && object.anchor == line.anchor
@@ -763,40 +1074,88 @@ fn joinable(line: &Object, object: &Object) -> bool {
         && !matches!(object.kind, ObjectKind::Shape(Shape::Connection(_)))
 }
 
-/// A connection line moved to the objects it joins, from `objects`, or
-/// none when it stays as it is.
-pub(crate) fn followed(
-    line: &Object,
-    objects: impl Fn(NodeId) -> Option<Object>,
-) -> Option<Object> {
+/// What a connection line finds of an object that it joins.
+enum Joined {
+    /// The object, which it follows.
+    Object(Box<Object>),
+    /// It is in a group that the line is not in: the end stays in its
+    /// middle, loose, as in Pages 16.0.
+    Grouped(Point),
+    /// Nothing, so the end stays loose where it is.
+    Gone,
+}
+
+/// A connection line moved to the objects it joins, or none when it stays
+/// as it is.
+fn followed(line: &Object, find: impl Fn(NodeId) -> Joined) -> Option<Object> {
+    let turned = line.upright_line();
+    let upright = turned.is_none();
+    let line = turned.as_ref().unwrap_or(line);
     let ObjectKind::Shape(Shape::Connection(connection)) = &line.kind else {
         return None;
     };
     if connection.start.is_none() && connection.end.is_none() {
         return None;
     }
-    let find = |id: Option<NodeId>| {
-        id.and_then(&objects)
-            .filter(|object| joinable(line, object))
-    };
-    let (start, end) = (find(connection.start), find(connection.end));
     let (old_from, old_to) = connection.ends_on(&line.frame);
-    let (from, to, moved) = connection.reaching((start.as_ref(), old_from), (end.as_ref(), old_to));
+    let end = |id: Option<NodeId>, old| match id.map_or(Joined::Gone, &find) {
+        Joined::Object(object) => (Some(*object), old),
+        Joined::Grouped(middle) => (None, middle),
+        Joined::Gone => (None, old),
+    };
+    let (start, end) = (end(connection.start, old_from), end(connection.end, old_to));
+    let (from, to, moved) =
+        connection.reaching((start.0.as_ref(), start.1), (end.0.as_ref(), end.1));
     let near = |p: Point, q: Point| (p.0 - q.0).abs() < SAME && (p.1 - q.1).abs() < SAME;
     let same =
         (moved.kind, moved.start, moved.end) == (connection.kind, connection.start, connection.end);
-    let upright = line.rotation == 0 && !line.flip_horizontal && !line.flip_vertical;
     if same && upright && near(from, old_from) && near(to, old_to) {
         return None;
     }
-    let (frame, moved) = moved.between(from, to);
     let mut followed = line.clone();
+    let (frame, moved) = moved.between(from, to);
     followed.frame = frame;
-    followed.rotation = 0;
-    followed.flip_horizontal = false;
-    followed.flip_vertical = false;
     followed.kind = ObjectKind::Shape(Shape::Connection(moved));
     Some(followed)
+}
+
+/// A group with the connection lines in it moved to the objects beside them
+/// that they join, or none when each stays as it is (B-305).
+fn followed_in(group: &Object) -> Option<Object> {
+    let mut members = group.members().to_vec();
+    let mut changed = false;
+    for i in 0..members.len() {
+        let moved = followed_in(&members[i]).or_else(|| {
+            followed(&members[i], |id| {
+                // Not another line, which a file may name.
+                let line = |m: &Object| matches!(m.kind, ObjectKind::Shape(Shape::Connection(_)));
+                let beside = members.iter().find(|m| m.id == id && !line(m));
+                beside.map_or(Joined::Gone, |m| Joined::Object(Box::new(m.clone())))
+            })
+        });
+        if let Some(moved) = moved {
+            members[i] = moved;
+            changed = true;
+        }
+    }
+    changed.then(|| group.framed(members))
+}
+
+/// Makes the connection lines among copies join the copies of the objects
+/// that they joined, in the order of what they copy.
+pub(crate) fn join_copies(copies: &mut [Object], sources: &[&Object]) {
+    let ids: Vec<NodeId> = copies.iter().map(|o| o.id).collect();
+    let copied = |id: Option<NodeId>| {
+        let at = sources.iter().position(|o| Some(o.id) == id)?;
+        Some(ids[at])
+    };
+    for (copy, source) in copies.iter_mut().zip(sources) {
+        if let ObjectKind::Shape(Shape::Connection(of)) = &source.kind
+            && let ObjectKind::Shape(Shape::Connection(line)) = &mut copy.kind
+        {
+            (line.start, line.end) = (copied(of.start), copied(of.end));
+        }
+    }
 }
 
 /// A connection line of a kind from one object to another, with the frame
@@ -822,21 +1181,31 @@ pub fn connect(from: &Object, to: &Object, kind: ConnectionKind) -> Option<(Fram
 }
 
 impl Edit {
-    /// Moves the connection lines to the objects they join, after the
-    /// edits of a transaction.
+    /// Moves the connection lines to the objects they join, those of groups
+    /// too, after the edits of a transaction.
     pub fn follow_connections(&mut self) -> Result<(), ModelError> {
-        let lines: Vec<Object> = self
-            .document()
-            .objects()
-            .iter()
-            .filter(|o| matches!(o.kind, ObjectKind::Shape(Shape::Connection(_))))
-            .cloned()
-            .collect();
+        let connected = |o: &&Object| {
+            matches!(
+                o.kind,
+                ObjectKind::Shape(Shape::Connection(_)) | ObjectKind::Group(_)
+            )
+        };
+        let objects = self.document().objects();
+        let held: Vec<Object> = objects.iter().filter(connected).cloned().collect();
         // Following their shapes, they are in no tracked change (W148).
         self.untracked(|edit| {
-            for line in lines {
+            for object in held {
                 let objects = edit.document().objects();
-                if let Some(moved) = followed(&line, |id| objects.get(id).cloned()) {
+                let find = |id| match objects.of_page(id) {
+                    Some(other) if joinable(&object, other) => {
+                        Joined::Object(Box::new(other.clone()))
+                    }
+                    Some(_) => Joined::Gone,
+                    None => objects
+                        .shown(id)
+                        .map_or(Joined::Gone, |o| Joined::Grouped(center(&o))),
+                };
+                if let Some(moved) = followed_in(&object).or_else(|| followed(&object, find)) {
                     edit.replace_object(moved)?;
                 }
             }
@@ -854,6 +1223,11 @@ mod tests {
         let mut o = Object::new(id, shape.into(), Frame::from_pt(x, y, 100.0, 100.0));
         o.anchor = Anchor::Page(0);
         o
+    }
+
+    fn among(objects: &[&Object], id: NodeId) -> Joined {
+        let object = objects.iter().find(|o| o.id == id);
+        object.map_or(Joined::Gone, |o| Joined::Object(Box::new((*o).clone())))
     }
 
     fn ends(editor: &Editor, id: NodeId) -> (Point, Point) {
@@ -932,9 +1306,10 @@ mod tests {
         assert_eq!(frame, Frame::from_pt(0.0, -20.0, 100.0, 20.0));
         let (a, b) = line.ends_on(&frame);
         assert_eq!((a, b), ((0.0, 0.0), (100.0, 0.0)));
-        let middle = bent_middle(a, b, 20.0);
-        assert_eq!(middle, (50.0, -20.0));
-        assert!((bend_through(a, b, middle) - 20.0).abs() < 1e-9);
+        let middle = bent_middle(a, b, (20.0, 5.0));
+        assert_eq!(middle, (55.0, -20.0));
+        let (bend, slide) = bend_through(a, b, middle);
+        assert!((bend - 20.0).abs() < 1e-9 && (slide - 5.0).abs() < 1e-9);
         let path = outline(&line, 100.0, 20.0);
         assert!(matches!(path[1], PathSegment::Curve(..)), "{path:?}");
     }
@@ -962,10 +1337,10 @@ mod tests {
             points(&line, from, to),
             [(100.0, 50.0), (200.0, 50.0), (200.0, 250.0), (300.0, 250.0)]
         );
-        // Its middle goes across the page alone, and the box with it.
+        // Its middle goes to the point, and the box with it.
         let (start, end) = ((Some(&left), from), (Some(&right), to));
         let (_, _, pulled) = line.pulled_to(start, end, (250.0, 90.0));
-        assert_eq!(pulled.middle(from, to), (250.0, 150.0));
+        assert_eq!(pulled.middle(from, to), (250.0, 90.0));
         let (pulled_frame, _) = pulled.between(from, to);
         assert_eq!(pulled_frame, Frame::from_pt(100.0, 50.0, 200.0, 200.0));
         // Farther down than across, it leaves downward, unless it was
@@ -974,7 +1349,7 @@ mod tests {
         let follow = |line: Connection, frame| {
             let mut held = object(id(3), Shape::Connection(line), 0.0, 0.0);
             held.frame = frame;
-            let find = |i| [&left, &right].into_iter().find(|o| o.id == i).cloned();
+            let find = |i| among(&[&left, &right], i);
             let moved = followed(&held, find).unwrap();
             let ObjectKind::Shape(Shape::Connection(line)) = moved.kind else {
                 panic!();
@@ -1045,13 +1420,16 @@ mod tests {
             held
         };
         let follow = |line: &Object, objects: [&Object; 2]| {
-            let moved = followed(line, |i| objects.into_iter().find(|o| o.id == i).cloned());
+            let moved = followed(line, |i| among(&objects, i));
             let moved = moved.unwrap_or_else(|| line.clone());
             let ObjectKind::Shape(Shape::Connection(c)) = moved.kind else {
                 panic!();
             };
             let (from, to) = c.ends_on(&moved.frame);
-            c.turns(from, to).map(|(x, y)| (x.round(), y.round()))
+            let turns = c.turns(from, to).into_iter();
+            turns
+                .map(|(x, y)| (x.round(), y.round()))
+                .collect::<Vec<_>>()
         };
         let below = held(under, from_a, to_b);
         assert_eq!(
@@ -1064,8 +1442,18 @@ mod tests {
             follow(&below, [&a, &deep]),
             [(100.0, 50.0), (150.0, 50.0), (150.0, 200.0), (200.0, 200.0)]
         );
-        // Pulled to a point that crosses one of them, it stays as it was.
-        assert_eq!(pull(line, (150.0, 80.0)).2, line);
+        // Pulled between them, it comes to one of them from below.
+        let (from_a, to_b, looped) = pull(line, (150.0, 80.0));
+        assert_eq!(
+            looped.turns(from_a, to_b),
+            [
+                (100.0, 50.0),
+                (150.0, 50.0),
+                (150.0, 80.0),
+                (250.0, 80.0),
+                (250.0, 60.0)
+            ]
+        );
         // A curve pulled below both goes through the point, and so does the
         // line with corners made of it, and the curve made of that one.
         let b = at(2, 200.0, 0.0, 100.0, 100.0);
@@ -1098,6 +1486,120 @@ mod tests {
         assert!(connect(&a, &inside, corner).is_some());
     }
 
+    /// AC-4 of docs/specs/B-124-shapes-and-lines.md: a line with corners
+    /// goes through the point it is pulled to, as read in Pages 16.0.
+    #[test]
+    fn obj_31_a_corner_goes_through_the_point_it_is_pulled_to() {
+        let id = |n| NodeId::new(n).unwrap();
+        let a = object(id(1), Shape::Rectangle, 0.0, 0.0);
+        let b = object(id(2), Shape::Rectangle, 200.0, 0.0);
+        let corner = ConnectionKind::Corner { down: false };
+        let joining = |from: &Object, to: &Object| {
+            let (frame, line) = connect(from, to, corner).unwrap();
+            let (start, end) = line.ends_on(&frame);
+            (start, end, line)
+        };
+        let pull = |from: &Object, to: &Object, point| {
+            let (start, end, line) = joining(from, to);
+            let (start, end, line) = line.pulled_to((Some(from), start), (Some(to), end), point);
+            assert_eq!(line.middle(start, end), point, "the handle stays there");
+            line.turns(start, end)
+        };
+        // At the right of both: out of the right one, and back below them.
+        let right = [
+            (300.0, 50.0),
+            (340.0, 50.0),
+            (340.0, 120.0),
+            (50.0, 120.0),
+            (50.0, 100.0),
+        ];
+        assert_eq!(pull(&b, &a, (340.0, 60.0)), right);
+        let back: Vec<Point> = right.into_iter().rev().collect();
+        assert_eq!(pull(&a, &b, (340.0, 60.0)), back);
+        // As far down as the point, when it is below them too.
+        assert_eq!(
+            pull(&b, &a, (340.0, 200.0))[2..4],
+            [(340.0, 200.0), (50.0, 200.0)]
+        );
+        // At the left of both: back above them.
+        assert_eq!(
+            pull(&a, &b, (-40.0, 50.0)),
+            [
+                (0.0, 50.0),
+                (-40.0, 50.0),
+                (-40.0, -20.0),
+                (250.0, -20.0),
+                (250.0, 0.0)
+            ]
+        );
+        // In one of them: through it, and back to the edge the point is
+        // nearer to.
+        assert_eq!(
+            pull(&a, &b, (230.0, 20.0)),
+            [
+                (100.0, 50.0),
+                (230.0, 50.0),
+                (230.0, -20.0),
+                (250.0, -20.0),
+                (250.0, 0.0)
+            ]
+        );
+        assert_eq!(
+            pull(&a, &b, (230.0, 70.0))[3..],
+            [(250.0, 120.0), (250.0, 100.0)]
+        );
+        // One above the other, the ways are the same turned.
+        let under = object(id(2), Shape::Rectangle, 0.0, 200.0);
+        assert_eq!(
+            pull(&a, &under, (140.0, 150.0)),
+            [(100.0, 50.0), (140.0, 50.0), (140.0, 250.0), (100.0, 250.0)]
+        );
+
+        // The point stays on the page when they move.
+        let (start, end, line) = joining(&b, &a);
+        let (start, end, line) = line.pulled_to((Some(&b), start), (Some(&a), end), (340.0, 60.0));
+        for (x, y) in [(-30.0, 30.0), (0.0, -90.0), (500.0, 0.0), (300.0, 300.0)] {
+            let moved = object(id(1), Shape::Rectangle, x, y);
+            let (from, to, line) = line.reaching((Some(&b), start), (Some(&moved), end));
+            assert_eq!(line.middle(from, to), (340.0, 60.0), "with one at {x}, {y}");
+        }
+        // Another kind of line forgets the corners.
+        let curve = line.turned_into(ConnectionKind::Curved, (Some(&b), start), (Some(&a), end));
+        assert_eq!(curve.2.outs, None);
+        let (from, to, curve) = curve;
+        let middle = curve.middle(from, to);
+        assert!(
+            (middle.0 - 340.0).hypot(middle.1 - 60.0) < 1.0,
+            "{middle:?}"
+        );
+
+        // Turned or flipped with a group, its corners go with it.
+        let (frame, line) = line.between(start, end);
+        let mut held = object(id(3), Shape::Connection(line), 0.0, 0.0);
+        held.frame = frame;
+        let shown = |o: &Object| {
+            let o = o.upright_line().unwrap_or_else(|| o.clone());
+            let ObjectKind::Shape(Shape::Connection(line)) = o.kind else {
+                panic!();
+            };
+            let (from, to) = line.ends_on(&o.frame);
+            line.turns(from, to)
+        };
+        let (cx, cy) = center(&held);
+        let before = shown(&held);
+        let near = |points: Vec<Point>, by: &dyn Fn(Point) -> Point| {
+            points
+                .iter()
+                .zip(before.iter().copied().map(by))
+                .all(|(p, q)| (p.0 - q.0).hypot(p.1 - q.1) < 0.1)
+        };
+        held.flip_horizontal = true;
+        assert!(near(shown(&held), &|(x, y)| (2.0 * cx - x, y)));
+        held.flip_horizontal = false;
+        held.rotation = 9_000;
+        assert!(near(shown(&held), &|(x, y)| (cx + y - cy, cy - (x - cx))));
+    }
+
     /// AC-5 of docs/specs/B-124-shapes-and-lines.md.
     #[test]
     fn obj_31_the_offsets_keep_the_ends_from_the_objects() {
@@ -1110,7 +1612,7 @@ mod tests {
             line.end_offset = Length::from_points(end);
             let mut held = object(id(3), Shape::Connection(line), 0.0, 0.0);
             held.frame = frame;
-            let find = |i| [&left, &right].into_iter().find(|o| o.id == i).cloned();
+            let find = |i| among(&[&left, &right], i);
             let moved = followed(&held, find).unwrap();
             assert!(followed(&moved, find).is_none());
             let ObjectKind::Shape(Shape::Connection(line)) = &moved.kind else {
@@ -1126,8 +1628,187 @@ mod tests {
             // No farther than the middle of the line.
             assert_eq!(with(kind, 500, 0), ((200.0, 50.0), (300.0, 50.0)));
         }
-        // Along the way a curve leaves by.
+        // Along the way a curve goes.
         let ((x, y), _) = with(ConnectionKind::Curved, 10, 0);
-        assert!(x > 105.0 && y < 50.0, "{x} {y}");
+        assert!((x - 110.0).abs() < 0.1 && y == 50.0, "{x} {y}");
+    }
+
+    /// AC-1 and AC-4 of docs/specs/B-124-shapes-and-lines.md: a curve as
+    /// read in Pages 16.0, which has these two shapes.
+    #[test]
+    fn obj_31_a_curve_leaves_across_the_page_and_comes_down_it() {
+        let id = |n| NodeId::new(n).unwrap();
+        let at = |n, x: f64, y: f64| {
+            let mut o = object(id(n), Shape::Rectangle, 0.0, 0.0);
+            o.frame = Frame::from_pt(x, y, 90.0, 70.0);
+            o
+        };
+        let (a, b) = (at(1, 120.0, 150.0), at(2, 340.0, 400.0));
+        let apart = |p: Point, q: Point| (p.0 - q.0).hypot(p.1 - q.1);
+        let (frame, line) = connect(&a, &b, ConnectionKind::Curved).unwrap();
+        let (from, to) = line.ends_on(&frame);
+        assert!(apart(from, (210.0, 188.0)) < 8.0, "{from:?}");
+        assert!(apart(to, (384.0, 400.0)) < 2.0, "{to:?}");
+        let middle = line.middle(from, to);
+        assert!(apart(middle, (334.0, 250.0)) < 5.0, "{middle:?}");
+        // With one of them moved, it bends as much.
+        let (lower, last) = (at(2, 440.0, 400.0), at(2, 440.0, 480.0));
+        let (from, to, line) = line.reaching((Some(&a), from), (Some(&lower), to));
+        let middle = line.middle(from, to);
+        assert!(apart(middle, (370.0, 240.0)) < 6.0, "{middle:?}");
+        let (from, to, line) = line.reaching((Some(&a), from), (Some(&last), to));
+        let middle = line.middle(from, to);
+        assert!(apart(middle, (379.0, 285.0)) < 8.0, "{middle:?}");
+        // On the other diagonal it goes over them too, whichever is first.
+        let (low, high) = (at(1, 120.0, 400.0), at(2, 340.0, 150.0));
+        for (one, other) in [(&low, &high), (&high, &low)] {
+            let (frame, line) = connect(one, other, ConnectionKind::Curved).unwrap();
+            let (from, to) = line.ends_on(&frame);
+            let middle = line.middle(from, to);
+            assert!(apart(middle, (217.0, 237.0)) < 15.0, "{middle:?}");
+        }
+        // Pulled anywhere, its middle is there.
+        let point = (250.0, 330.0);
+        let (from, to, line) = line.pulled_to((Some(&a), from), (Some(&last), to), point);
+        assert!(apart(line.middle(from, to), point) < 0.01);
+        assert!(!goes_through(from, from, page_box(&a)));
+        assert!(!goes_through(to, to, page_box(&last)));
+        let again = line.reaching((Some(&a), from), (Some(&last), to));
+        assert!(apart(again.0, from) < SAME && apart(again.1, to) < SAME);
+        // Between two that are level it is straight.
+        let level = at(2, 340.0, 150.0);
+        let (_, line) = connect(&a, &level, ConnectionKind::Curved).unwrap();
+        assert_eq!((line.bend, line.slide), (Length::ZERO, Length::ZERO));
+        // One in the other leaves nothing to hide.
+        let inside = at(2, 130.0, 160.0);
+        assert!(connect(&a, &inside, ConnectionKind::Curved).is_some());
+    }
+
+    /// AC-57 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_30_obj_31_a_line_in_a_group_follows_the_objects_beside_it() {
+        let new = || {
+            let mut editor = Editor::new(Document::new_word_processing());
+            let ids = editor
+                .edit("Insert", |edit| {
+                    let mut ids = Vec::new();
+                    for x in [100.0, 300.0] {
+                        let mut o = object(edit.new_id(), Shape::Rectangle, x, 100.0);
+                        o.anchor = Anchor::Page(0);
+                        ids.push(o.id);
+                        edit.add_object(o)?;
+                    }
+                    let objects = edit.document().objects();
+                    let [a, b] = [0, 1].map(|i| objects.get(ids[i]).unwrap().clone());
+                    let (frame, line) = connect(&a, &b, ConnectionKind::Straight).unwrap();
+                    let mut o = object(edit.new_id(), Shape::Connection(line), 0.0, 0.0);
+                    (o.frame, o.anchor) = (frame, Anchor::Page(0));
+                    ids.push(o.id);
+                    edit.add_object(o)?;
+                    Ok(ids)
+                })
+                .unwrap();
+            (editor, ids)
+        };
+        // The ends of a line as they show, and what it joins.
+        let shown = |editor: &Editor, id: NodeId| {
+            let line = editor.document().objects().shown(id).unwrap();
+            let ObjectKind::Shape(Shape::Connection(c)) = &line.kind else {
+                panic!();
+            };
+            let ((ax, ay), (bx, by)) = c.ends_on(&line.frame);
+            ([ax, ay, bx, by].map(f64::round), [c.start, c.end])
+        };
+        let down = |editor: &mut Editor, id: NodeId| {
+            let by = Length::from_points(100);
+            editor
+                .edit("Move", |edit| edit.move_objects(&[id], Length::ZERO, by))
+                .unwrap();
+        };
+        let (mut editor, ids) = new();
+        let (a, b, line) = (ids[0], ids[1], ids[2]);
+        let joined = [Some(a), Some(b)];
+        assert_eq!(shown(&editor, line), ([200.0, 150.0, 300.0, 150.0], joined));
+        let group = editor
+            .edit("Group", |edit| edit.group_objects(&ids))
+            .unwrap()
+            .unwrap();
+        down(&mut editor, b);
+        let follows = ([200.0, 175.0, 300.0, 225.0], joined);
+        assert_eq!(shown(&editor, line), follows);
+        editor.undo().unwrap();
+        assert_eq!(shown(&editor, line).0, [200.0, 150.0, 300.0, 150.0]);
+        editor.redo().unwrap();
+        // In a copy it joins the copies.
+        let copy = editor
+            .edit("Duplicate", |edit| {
+                let source = edit.document().objects().get(group).unwrap().clone();
+                edit.add_copies(&[source])
+            })
+            .unwrap()[0];
+        let copies: Vec<NodeId> = {
+            let objects = editor.document().objects();
+            let members = objects.get(copy).unwrap().members();
+            members.iter().map(|m| m.id).collect()
+        };
+        down(&mut editor, copies[0]);
+        assert_eq!(
+            shown(&editor, copies[2]),
+            (
+                [200.0, 250.0, 300.0, 250.0],
+                [Some(copies[0]), Some(copies[1])]
+            )
+        );
+        assert_eq!(shown(&editor, line), follows);
+        // In a group that is turned too.
+        editor
+            .edit("Rotate", |edit| edit.rotate_objects(&[group], 9_000))
+            .unwrap();
+        let before = shown(&editor, line).0;
+        down(&mut editor, a);
+        let after = shown(&editor, line);
+        assert_eq!(after.1, joined);
+        assert_ne!(after.0, before);
+        editor.undo().unwrap();
+        editor.undo().unwrap();
+        // Ungrouped, it still follows them.
+        editor
+            .edit("Ungroup", |edit| edit.ungroup_objects(&[group]))
+            .unwrap();
+        down(&mut editor, a);
+        assert_eq!(shown(&editor, line).1, joined);
+        assert_eq!(shown(&editor, line).0, [200.0, 250.0, 300.0, 250.0]);
+
+        // A line of a file that names another line joins nothing.
+        let mut group = editor.document().objects().get(copy).unwrap().clone();
+        let mut members = group.members().to_vec();
+        let mut other = members[2].clone();
+        other.id = NodeId::new(9_000).unwrap();
+        if let ObjectKind::Shape(Shape::Connection(line)) = &mut other.kind {
+            line.start = Some(members[2].id);
+        }
+        members.push(other);
+        group.kind = ObjectKind::Group(members.into());
+        let moved = followed_in(&group).unwrap();
+        let ObjectKind::Shape(Shape::Connection(line)) = &moved.members()[3].kind else {
+            panic!();
+        };
+        assert_eq!((line.start, line.end), (None, Some(copies[1])));
+
+        // With the two objects grouped without it, it lets them go: its ends
+        // stay in their middles, whatever happens to the group.
+        let (mut editor, ids) = new();
+        let group = editor
+            .edit("Group", |edit| edit.group_objects(&ids[..2]))
+            .unwrap()
+            .unwrap();
+        let loose = ([150.0, 150.0, 350.0, 150.0], [None, None]);
+        assert_eq!(shown(&editor, ids[2]), loose);
+        down(&mut editor, group);
+        editor
+            .edit("Ungroup", |edit| edit.ungroup_objects(&[group]))
+            .unwrap();
+        down(&mut editor, ids[0]);
+        assert_eq!(shown(&editor, ids[2]), loose);
     }
 }

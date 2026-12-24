@@ -742,30 +742,9 @@ impl Edit {
             }
             copies.push(copy);
         }
-        let copied = |id: Option<NodeId>| {
-            let id = id?;
-            objects
-                .iter()
-                .position(|o| o.id == id)
-                .map(|i| copies[i].id)
-        };
-        let joined: Vec<Option<(Option<NodeId>, Option<NodeId>)>> = objects
-            .iter()
-            .map(|o| match &o.kind {
-                ObjectKind::Shape(crate::Shape::Connection(line)) => {
-                    Some((copied(line.start), copied(line.end)))
-                }
-                _ => None,
-            })
-            .collect();
+        crate::connection::join_copies(&mut copies, &objects);
         let mut ids = Vec::with_capacity(copies.len());
-        for ((mut copy, joined), source) in copies.into_iter().zip(joined).zip(&objects) {
-            if let (Some((start, end)), ObjectKind::Shape(crate::Shape::Connection(line))) =
-                (joined, &mut copy.kind)
-            {
-                line.start = start;
-                line.end = end;
-            }
+        for (mut copy, source) in copies.into_iter().zip(&objects) {
             self.copy_text_objects(&mut copy, given, &mut vec![source.id])?;
             self.copy_cell_objects(&mut copy, source, given)?;
             ids.push(copy.id);
@@ -990,6 +969,18 @@ impl Edit {
         }
         self.replace_object(group.framed(members))?;
         Ok(ids)
+    }
+
+    /// Adds an object, given as the group that holds `beside` would hold it,
+    /// to that group, in front of its objects; or to the page, when no group
+    /// holds `beside`.
+    pub fn add_object_beside(&mut self, object: Object, beside: NodeId) -> Result<(), ModelError> {
+        let Some(group) = self.document().objects().holder_of(beside).cloned() else {
+            return self.add_object(object);
+        };
+        let mut members = group.members().to_vec();
+        members.push(object);
+        self.replace_object(group.framed(members))
     }
 
     /// Groups objects into one, where the frontmost of them was, and

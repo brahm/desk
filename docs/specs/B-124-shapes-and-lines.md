@@ -18,11 +18,13 @@ The connection lines:
 
 - AC-1. Insert > Line and Insert > Shape have the Straight, the Curved and
   the Corner Connection Line. A straight one goes from end to end. A curved
-  one bends to a side. One with corners has three pieces, across and down
-  the page, and goes around the two objects that it joins: through the room
-  between them, along the longer of the two ways first, and around both
-  when there is none. It does not go around a third object. When an object
-  that it joins moves, the line changes sides as it needs to.
+  one goes across the page out of the object above and comes down on the
+  other one, or is straight between two that are level or plumb. It bends as
+  much when one of them moves. One with corners has three or four pieces,
+  across and down the page, and goes around the two objects that it joins.
+  It takes the room between them, along the longer of the two ways first. It
+  goes around both when there is no room. It does not go around a third object. When
+  an object that it joins moves, the line changes sides as it needs to.
 - AC-2. With two objects selected that can be joined, a new line joins
   them, from the outline of one to that of the other, and follows them.
   With anything else selected, or nothing, it goes in the middle of the
@@ -35,9 +37,12 @@ The connection lines:
   Change Line Type makes a curve of a line with corners, and gives corners
   to any other. It is off when no connection line is selected.
 - AC-4. The handle in the middle bends a curve, and makes a curve of a
-  straight line. It takes the middle piece of a line with corners to the
-  pointer, and the line leaves the objects by the sides that let it go
-  there. Where it would cross one of them, the line stays as it was. A
+  straight line. The line goes through the place where the handle is
+  dropped, and the handle stays there. A line with corners goes there by the
+  sides of the objects that let it, and comes back to the other object 20
+  points beside them. With the handle inside one of the two objects, it goes
+  through that one. When an object moves, the handle of a line with corners
+  stays in its place on the page. That of a curve goes with the line. A
   curve that gets corners, and the other way around, keeps its middle.
   While an end is dragged over an object, a blue outline shows the object
   and the end goes to its edge.
@@ -45,6 +50,12 @@ The connection lines:
   the line leaves by. The field takes up to 32,000 points, but the end goes
   no farther than the middle of the line. It does nothing at an end that is
   joined to no object.
+- AC-57. A connection line in a group follows the objects beside it in the
+  group, in a copy of the group and after Ungroup too, and an ODF file keeps
+  what it joins. With two objects of a group selected, a new one goes in the
+  group. When the two objects that a line joins go in a group without it,
+  the line lets them go: its ends stay in their middles, and Ungroup does not
+  join it again.
 - AC-6. An ODF file keeps the kind, the middle and the offsets. A connector
   with corners that LibreOffice wrote turns where LibreOffice drew it.
 

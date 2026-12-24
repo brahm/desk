@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Mask and adjust an image as Pages 16.0 does (#586)
 * Edit points, draw and point a balloon as Pages 16.0 does (#585)
 * Take a line with corners around the objects it joins (#584)
 * Draw the guides of sizes and spaces as Keynote 16.0 does (#583)

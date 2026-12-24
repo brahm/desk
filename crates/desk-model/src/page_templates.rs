@@ -400,27 +400,7 @@ impl Edit {
             objects.push(object);
         }
         // Connectors join the copies of the shapes they joined.
-        let copy = |id: Option<NodeId>| {
-            let at = sources.iter().position(|o| Some(o.id) == id)?;
-            Some(objects[at].id)
-        };
-        let joined: Vec<Option<(Option<NodeId>, Option<NodeId>)>> = sources
-            .iter()
-            .map(|o| match &o.kind {
-                ObjectKind::Shape(crate::Shape::Connection(line)) => {
-                    Some((copy(line.start), copy(line.end)))
-                }
-                _ => None,
-            })
-            .collect();
-        for (object, joined) in objects.iter_mut().zip(joined) {
-            if let (Some((start, end)), ObjectKind::Shape(crate::Shape::Connection(line))) =
-                (joined, &mut object.kind)
-            {
-                line.start = start;
-                line.end = end;
-            }
-        }
+        crate::connection::join_copies(&mut objects, &sources.iter().collect::<Vec<_>>());
         // A template made again keeps its background and its guides.
         let (background, guides) = self
             .document()

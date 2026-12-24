@@ -83,11 +83,19 @@ const LINGER: Duration = Duration::from_secs(1);
 /// Lets go of what plays a movie or a sound. The player of GStreamer that is
 /// under it reports from a thread of its own, and one that goes while it
 /// reports takes the program with it, so it is paused, and goes once it has
-/// nothing more to say (L-013).
+/// nothing more to say (L-013). One that is still opening its file waits for
+/// itself when it goes, and stops the program: it goes once it has opened it
+/// or could not.
 pub fn let_go(stream: &gtk::MediaFile) {
     stream.pause();
     let stream = stream.clone();
-    glib::timeout_add_local_once(LINGER, move || drop(stream));
+    glib::timeout_add_local(LINGER, move || {
+        if stream.is_prepared() || stream.error().is_some() {
+            glib::ControlFlow::Break
+        } else {
+            glib::ControlFlow::Continue
+        }
+    });
 }
 
 /// A frame of a movie as a picture in PNG.
@@ -280,6 +288,24 @@ mod tests {
             assert_eq!(own.len(), 1, "its thread may still report");
             crate::optimize::tests::wait(|| own.is_disjoint(&open_files()));
             assert!(own.is_disjoint(&open_files()), "and its file goes with it");
+        });
+    }
+
+    #[test]
+    fn l013_a_player_that_is_still_opening_is_kept() {
+        crate::with_gtk(|| {
+            // One with no file is never open.
+            let stream = gtk::MediaFile::new();
+            let kept = stream.downgrade();
+            let_go(&stream);
+            drop(stream);
+            let after = std::time::Instant::now() + 2 * LINGER;
+            crate::optimize::tests::wait(|| std::time::Instant::now() > after);
+            let stream = kept.upgrade().expect("it is still opening");
+            stream.set_filename(Some("/no/such/file.mp3"));
+            drop(stream);
+            crate::optimize::tests::wait(|| kept.upgrade().is_none());
+            assert!(kept.upgrade().is_none(), "it could not open its file");
         });
     }
 }

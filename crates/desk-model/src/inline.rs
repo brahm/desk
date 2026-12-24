@@ -510,10 +510,14 @@ impl Edit {
             copy.kind = crate::ObjectKind::Gallery(std::sync::Arc::new(gallery));
         }
         if let crate::ObjectKind::Group(members) = &copy.kind {
-            let members = members
+            let mut members = members
                 .iter()
                 .map(|m| self.renumbered_object(m))
                 .collect::<Result<Vec<_>, _>>()?;
+            crate::connection::join_copies(
+                &mut members,
+                &object.members().iter().collect::<Vec<_>>(),
+            );
             copy.kind = crate::ObjectKind::Group(members.into());
         }
         Ok(copy)

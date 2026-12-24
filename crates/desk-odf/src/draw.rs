@@ -730,6 +730,9 @@ pub enum DrawKind {
         /// `desk:bend`: how far its middle is pulled aside, to the left of
         /// the way from start to end, as Desk bends it.
         bend: Option<Length>,
+        /// `desk:slide`: how far its middle is moved along the way, as Desk
+        /// moves it.
+        slide: Option<Length>,
         /// `desk:start-offset` and `desk:end-offset`: how far from the
         /// shapes it joins it starts and ends.
         offsets: [Option<Length>; 2],
@@ -1138,6 +1141,7 @@ fn draw_object_at(
                 end_shape: text(DRAW, "end-shape"),
                 line_type: text(DRAW, "type"),
                 bend: e.attr(DESK, "bend").and_then(Length::parse),
+                slide: e.attr(DESK, "slide").and_then(Length::parse),
                 offsets: ["start-offset", "end-offset"]
                     .map(|name| e.attr(DESK, name).and_then(Length::parse)),
                 view_box: match numbers(e.attr(SVG, "viewBox").unwrap_or_default())[..] {
@@ -1606,6 +1610,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             end_shape,
             line_type,
             bend,
+            slide,
             offsets,
             view_box,
             path,
@@ -1622,8 +1627,10 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                 .attr("svg:y2", &y2.to_string());
             w.attr_opt("draw:start-shape", start_shape.as_deref());
             w.attr_opt("draw:end-shape", end_shape.as_deref());
-            if let Some(bend) = bend {
-                w.attr("desk:bend", &bend.to_string());
+            for (name, pulled) in [("desk:bend", bend), ("desk:slide", slide)] {
+                if let Some(pulled) = pulled {
+                    w.attr(name, &pulled.to_string());
+                }
             }
             for (name, offset) in ["desk:start-offset", "desk:end-offset"].iter().zip(offsets) {
                 if let Some(offset) = offset {

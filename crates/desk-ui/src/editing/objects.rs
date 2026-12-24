@@ -682,7 +682,7 @@ pub(super) fn hit(
 /// one inside a group: the group that holds the selected objects gives its
 /// own, and a double click, `deeper`, goes into one group more. A locked
 /// group is not entered (B-124 AC-18).
-fn pressed(
+pub(super) fn pressed(
     state: &super::State,
     (page, x, y): (usize, f32, f32),
     reach: f32,

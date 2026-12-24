@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Mask and adjust an image as Pages 16.0 does (#586)
+
+##### What this changes
+
+The mask of an image and Adjust Image follow Pages 16.0, read on 24 December.
+
+- The slider of the mask goes from the whole image to three times it, around the middle of the image.
+- A drag inside the mask moves the image with either button.
+- The middle marker of the Levels stays where it is when the others move.
+- Highlights turns white to gray, and half of Shadows is hardly seen.
+- Enhance goes on and off without changing the sliders.
+
+##### Inventory rows and decisions
+
+- B-285 and B-286 are closed (W108, W110, T155, T157, S095, S097). `docs/specs/B-124-images.md` says what was read.
+
+##### Decisions assumed
+
+- D-162. How far each adjustment changes a color was read by eye, so its numbers are of Desk. Reset of the mask, Auto Levels and Brightness stay, because the approved mockups draw them. Pages 16.0 has none of the three.
+
+##### How it was tested
+
+- Tests check the slider, the drag of both buttons, the Levels, Highlights at both ends and Enhance with its undo.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. An image that was adjusted before looks a little different, because the measure of Highlights and Shadows changed.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before. The row of D-170 comes in here, because the record of pull request 585 cites it.
+
 #### Edit points, draw and point a balloon as Pages 16.0 does (#585)
 
 ##### What this changes
