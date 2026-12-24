@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Put comments on the sheet or the slide itself (#578)
+
+##### What this changes
+
+The comments on the sheet or the slide itself, the last ones of part 3 of phase C3, by `docs/specs/B-169-comments.md` (AC-11 to AC-13).
+
+- Comment with nothing selected in Desk Tables or Desk Slides puts a comment on the sheet or the slide itself. It is a box over the objects, always open, in the color of its author.
+- The text is written in the box. The heading moves it and the corner resizes it, with the pointer or the arrow keys. Undo takes each step back.
+- The menu of a slide in the navigator has Add Comment, as the approved screen `slides/69` draws it (B-227).
+- The Comments page lists these comments with the others, and Next Comment and Previous Comment stop at them.
+- A presentation keeps them as LibreOffice Impress writes them, so each program shows those of the other. A spreadsheet keeps them in an extension, as ODF has no place for them.
+- Save, Close and Undo take the text being written in a box, or in the presenter notes, at once. Before, what was typed in the last half second of the notes stayed out.
+
+##### Inventory rows and decisions
+
+- T174 and S158 are done. B-227 is closed. B-169 stays open for the text of the shapes on every surface, part 4 of the phase.
+- The rows of the surveys of Numbers and Keynote about comments say what Desk does now.
+
+##### Decisions assumed
+
+- D-152: a new box is 180 by 100 points, near the top left corner of what is in sight. It takes no replies. Its Delete button shows under the pointer or with the keyboard in the box.
+
+##### How it was tested
+
+- The box is written in, moved, resized, undone and deleted in the tests of the interface of Desk Tables and Desk Slides, and in unit tests on the page, the sheet and the slide.
+- An ODS and an ODP with these comments are written, read and valid against the schema of ODF 1.3 once the extensions are off. LibreOffice 24.2 opened both, and saved the comments of the slides again.
+- A comment of a file with a place no slide has is brought near, with a test.
+- The unit tests of the apps, the formats, the layout and the drawing pass, and so do the 13 interface tests and the 60 scenarios of the Writer.
+
+##### Risk of merging
+
+Low. An older Desk leaves these comments out when it opens the file.
+
+##### Left undone
+
+- The box has no approved mockup. Brahm gets a picture of it, and a scene for the approved screens comes with those of B-270.
+- The comments of slides on the presenter display stay in S4 (S149), and in print and PDF in S5 (S166, S167). Printing the comments of a spreadsheet moves from C3 to T5 with Print (T035).
+- The place and the size of a new box wait for a reading of Numbers and Keynote on the Mac.
+
+##### Records updated
+
+The decisions, the inventory, the surveys, the backlog, the extensions of ODF, the components of Desk, the translations, and the records of the pull request before.
+
 #### Bring the comments to Desk Tables and Desk Slides (#577)
 
 ##### What this changes
