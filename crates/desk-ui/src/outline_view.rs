@@ -23,6 +23,7 @@ use gtk::{gdk, glib};
 use crate::editing::OutlineRow;
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{tr, trc};
+use crate::thumbnails::{follow_scale, miniature, screen_scale};
 
 /// How far each level is indented, in pixels.
 const INDENT: i32 = 24;
@@ -30,9 +31,9 @@ const INDENT: i32 = 24;
 /// The largest side of an object in miniature, in pixels.
 const MINIATURE: u32 = 48;
 
-/// The levels that show, and whether only first lines and miniatures
-/// do.
-type Settings = (u8, bool, bool);
+/// The levels that show, whether only first lines and miniatures do, and
+/// the scale of the screen, in its bits.
+type Settings = (u8, bool, bool, u64);
 
 /// The outline of a document window.
 pub struct OutlineView {
@@ -223,6 +224,12 @@ impl OutlineView {
                 }
             });
         });
+        let weak = Rc::downgrade(&this);
+        follow_scale(&this.root, move || {
+            if let Some(this) = weak.upgrade() {
+                this.document_changed();
+            }
+        });
         this
     }
 
@@ -294,6 +301,7 @@ impl OutlineView {
             visible,
             self.truncate.is_active(),
             self.miniatures.is_active(),
+            screen_scale(&self.root).to_bits(),
         ));
         // The same rows but for their text: set only the text that changed
         // (B-059).
@@ -493,7 +501,7 @@ impl OutlineView {
                 .hexpand(true)
                 .build();
             column.append(&text);
-            column.append(&miniatures(&row.objects));
+            column.append(&miniatures(&row.objects, screen_scale(&self.root)));
             line.append(&column);
         } else {
             line.append(&text);
@@ -724,7 +732,7 @@ fn cursor_bytes(buffer: &gtk::TextBuffer, at: &gtk::TextIter) -> usize {
 }
 
 /// The objects of a row in miniature, side by side (TXT-14).
-fn miniatures(objects: &[desk_render::DisplayList]) -> gtk::Box {
+fn miniatures(objects: &[desk_render::DisplayList], scale: f64) -> gtk::Box {
     let strip = gtk::Box::builder()
         .spacing(6)
         .margin_bottom(4)
@@ -737,13 +745,10 @@ fn miniatures(objects: &[desk_render::DisplayList]) -> gtk::Box {
             .can_shrink(false)
             .css_classes(["card"])
             .build();
-        if let Some(png) = painter
+        let drawn = painter
             .as_mut()
-            .and_then(|p| p.thumbnail_png(object, MINIATURE).ok())
-            && let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
-        {
-            picture.set_paintable(Some(&texture));
-        }
+            .and_then(|p| miniature(p, object, MINIATURE, scale));
+        picture.set_paintable(drawn.as_ref());
         strip.append(&picture);
     }
     strip

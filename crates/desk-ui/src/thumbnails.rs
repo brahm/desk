@@ -31,6 +31,70 @@ const WIDTH: u32 = 112;
 const SPREAD_PAGE_WIDTH: u32 = 58;
 const SLIDE_WIDTH: u32 = 132;
 
+/// The longer side of a thumbnail in pixels of a screen of that scale.
+fn pixels(width: u32, scale: f64) -> u32 {
+    (f64::from(width) * scale).round() as u32
+}
+
+/// A page drawn with its longer side at `pixels` of the screen, as an image
+/// that takes `size` in the interface.
+fn sharp(
+    painter: &mut desk_render::Painter,
+    page: &desk_render::DisplayList,
+    pixels: u32,
+    size: (i32, i32),
+) -> Option<gdk::Paintable> {
+    let png = painter.thumbnail_png(page, pixels).ok()?;
+    let texture = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)).ok()?;
+    at_size(&texture, size)
+}
+
+/// The size in the interface of a page whose longer side is `width`.
+fn size_of(page: &desk_render::DisplayList, width: u32) -> (i32, i32) {
+    let (w, h) = (page.width.max(1.0), page.height.max(1.0));
+    let scale = width as f32 / w.max(h);
+    let side = |points: f32| ((points * scale).round() as i32).max(1);
+    (side(w), side(h))
+}
+
+/// A page in miniature, its longer side at `width` in the interface, as sharp
+/// as a screen of that scale shows it (B-228).
+pub(crate) fn miniature(
+    painter: &mut desk_render::Painter,
+    page: &desk_render::DisplayList,
+    width: u32,
+    scale: f64,
+) -> Option<gdk::Paintable> {
+    sharp(painter, page, pixels(width, scale), size_of(page, width))
+}
+
+/// How many pixels of the screen a pixel of the interface has where a widget
+/// is.
+pub(crate) fn screen_scale(widget: &impl IsA<gtk::Widget>) -> f64 {
+    let surface = widget.native().and_then(|native| native.surface());
+    surface.map_or(1.0, |surface| surface.scale())
+}
+
+/// Calls `changed` when the scale of the screen changes, or when the window
+/// of a widget goes to a screen of another scale (B-228).
+pub(crate) fn follow_scale(widget: &impl IsA<gtk::Widget>, changed: impl Fn() + Clone + 'static) {
+    widget.connect_realize(move |widget| {
+        let changed = changed.clone();
+        if let Some(surface) = widget.native().and_then(|native| native.surface()) {
+            surface.connect_scale_notify(move |_| changed());
+        }
+    });
+}
+
+/// An image that takes `size` in the interface and keeps all its pixels, for
+/// a screen that has more than one for each of the interface.
+fn at_size(texture: &gdk::Texture, size: (i32, i32)) -> Option<gdk::Paintable> {
+    let (w, h) = (size.0 as f32, size.1 as f32);
+    let snapshot = gtk::Snapshot::new();
+    snapshot.append_texture(texture, &gtk::graphene::Rect::new(0.0, 0.0, w, h));
+    snapshot.to_paintable(Some(&gtk::graphene::Size::new(w, h)))
+}
+
 /// A page as its thumbnail shows it: what it draws, its picture and
 /// whether the picture shows it yet (B-059).
 struct Thumb {
@@ -39,8 +103,9 @@ struct Thumb {
     item: gtk::Box,
     section: usize,
     picture: gtk::Picture,
-    /// The width the page is drawn at.
-    width: u32,
+    /// The longer side the page is drawn at, in pixels of the screen
+    /// (B-228).
+    pixels: u32,
     drawn: bool,
     /// How many times drawing it failed since it changed: it is tried
     /// again, up to three times.
@@ -136,6 +201,12 @@ impl Thumbnails {
         this.add_actions();
         this.connect_keys();
         this.connect_menu();
+        let weak = Rc::downgrade(&this);
+        follow_scale(&this.root, move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
         this
     }
 
@@ -213,13 +284,15 @@ impl Thumbnails {
         } else {
             WIDTH
         };
+        let pixels = pixels(width, screen_scale(&self.root));
         // The same frames and rows: only the pages that changed are drawn
         // again (B-059).
         if self.shape.borrow().as_ref() == Some(&shape) && self.thumbs.borrow().len() == pages.len()
         {
             for (thumb, page) in self.thumbs.borrow_mut().iter_mut().zip(pages) {
-                if thumb.page != page {
+                if thumb.page != page || thumb.pixels != pixels {
                     thumb.page = page;
+                    thumb.pixels = pixels;
                     thumb.drawn = false;
                     thumb.failed = 0;
                 }
@@ -258,15 +331,14 @@ impl Thumbnails {
                 .build();
             // Its size before it is drawn, so that the list does not move
             // as the pages are drawn.
-            let (w, h) = (page.width.max(1.0), page.height.max(1.0));
-            let scale = width as f32 / w.max(h);
-            picture.set_size_request((w * scale).round() as i32, (h * scale).round() as i32);
+            let (w, h) = size_of(&page, width);
+            picture.set_size_request(w, h);
             // A page drawn before, here or where pages added before it
             // moved it, keeps its picture.
             let before = [Some(index), index.checked_add_signed(-shift)];
             let kept = before.into_iter().flatten().find_map(|at| {
                 old.get(at)
-                    .filter(|t| t.drawn && t.width == width && t.page == page)
+                    .filter(|t| t.drawn && t.pixels == pixels && t.page == page)
             });
             let drawn = kept.is_some_and(|t| {
                 picture.set_paintable(t.picture.paintable().as_ref());
@@ -325,7 +397,7 @@ impl Thumbnails {
                 item: item.clone(),
                 section,
                 picture,
-                width,
+                pixels,
                 drawn,
                 failed: 0,
             });
@@ -404,10 +476,9 @@ impl Thumbnails {
                 };
                 let mut thumbs = this.thumbs.borrow_mut();
                 let thumb = &mut thumbs[index];
-                if let Ok(png) = painter.thumbnail_png(&thumb.page, thumb.width)
-                    && let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
-                {
-                    thumb.picture.set_paintable(Some(&texture));
+                let size = thumb.picture.size_request();
+                if let Some(image) = sharp(painter, &thumb.page, thumb.pixels, size) {
+                    thumb.picture.set_paintable(Some(&image));
                     thumb.drawn = true;
                 } else {
                     thumb.failed += 1;
@@ -886,4 +957,60 @@ pub(crate) fn thumbnails_menu(presentation: bool) -> gio::Menu {
     }
     menu.append_section(None, &more);
     menu
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn w040_s004_a_thumbnail_is_drawn_at_the_scale_of_the_screen() {
+        assert_eq!(pixels(WIDTH, 1.0), 112);
+        assert_eq!(pixels(WIDTH, 1.5), 168);
+        assert_eq!(pixels(SLIDE_WIDTH, 2.0), 264);
+        let page = |width, height| desk_render::DisplayList {
+            width,
+            height,
+            ..desk_render::DisplayList::default()
+        };
+        assert_eq!(size_of(&page(595.0, 842.0), WIDTH), (79, 112));
+        assert_eq!(size_of(&page(1920.0, 1080.0), SLIDE_WIDTH), (132, 74));
+        // A line with no height is still seen.
+        assert_eq!(size_of(&page(200.0, 0.0), 48), (48, 1));
+        let found = crate::with_gtk(|| {
+            use gtk::gsk;
+            use gtk::gsk::prelude::*;
+            // A black and white checkerboard of 4 by 4 pixels, shown at 2
+            // by 2 on a screen of scale 2.
+            let board: Vec<u8> = (0..16)
+                .flat_map(|i| {
+                    let light = if (i + i / 4) % 2 == 0 { 255 } else { 0 };
+                    [light, light, light, 255]
+                })
+                .collect();
+            let bytes = glib::Bytes::from(&board);
+            let format = gdk::MemoryFormat::B8g8r8a8Premultiplied;
+            let texture = gdk::MemoryTexture::new(4, 4, format, &bytes, 16);
+            let shown = at_size(texture.upcast_ref(), (2, 2)).unwrap();
+            let size = (shown.intrinsic_width(), shown.intrinsic_height());
+            let screen = gtk::Snapshot::new();
+            screen.scale(2.0, 2.0);
+            shown.snapshot(&screen, 2.0, 2.0);
+            let renderer = gsk::CairoRenderer::new();
+            renderer
+                .realize_for_display(&gdk::Display::default().unwrap())
+                .unwrap();
+            let drawn = renderer.render_texture(
+                screen.to_node().unwrap(),
+                Some(&gtk::graphene::Rect::new(0.0, 0.0, 4.0, 4.0)),
+            );
+            renderer.unrealize();
+            let mut pixels = vec![0; 64];
+            drawn.download(&mut pixels, 16);
+            (size, pixels == board)
+        });
+        if let Some(found) = found {
+            assert_eq!(found, ((2, 2), true));
+        }
+    }
 }
