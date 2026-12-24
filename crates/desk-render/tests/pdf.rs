@@ -1625,6 +1625,123 @@ fn obj_07_de_noise_smooths_the_grain_and_keeps_the_edges() {
     }
 }
 
+/// A photo with light, colors, edges and grain, as a JPEG of a camera has.
+fn photo(width: i32, height: i32) -> cairo::ImageSurface {
+    let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, width, height).unwrap();
+    let stride = surface.stride() as usize;
+    let (w, h) = (width as usize, height as usize);
+    {
+        let mut data = surface.data().unwrap();
+        let mut seed = 7u32;
+        for y in 0..h {
+            for x in 0..w {
+                seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                let grain = (seed >> 24) as usize % 24;
+                let wall = if (x * 5 / w + y * 4 / h) % 2 == 0 {
+                    60
+                } else {
+                    0
+                };
+                let rgb = [30 + x * 110 / w, 30 + y * 110 / h, 90].map(|v| v + wall + grain);
+                let pixel = [rgb[2] as u8, rgb[1] as u8, rgb[0] as u8, 255];
+                data[y * stride + x * 4..][..4].copy_from_slice(&pixel);
+            }
+        }
+    }
+    surface
+}
+
+#[test]
+fn w110_t157_s097_a_large_photo_looks_the_same_adjusted_for_the_screen() {
+    use desk_model::{Adjustments, AlphaSeed, Picture};
+    let mut png = Vec::new();
+    photo(1200, 800).write_to_png(&mut png).unwrap();
+    let picture = Picture::from_png(png).unwrap();
+    let none = Adjustments::default();
+    let changes = [
+        Adjustments {
+            exposure: 40,
+            ..none
+        },
+        Adjustments {
+            saturation: -60,
+            contrast: 30,
+            ..none
+        },
+        Adjustments {
+            black: 40,
+            white: 200,
+            middle: 35,
+            ..none
+        },
+        Adjustments {
+            denoise: 100,
+            ..none
+        },
+        Adjustments {
+            sharpness: 100,
+            ..none
+        },
+        Adjustments {
+            sharpness: -100,
+            temperature: 30,
+            ..none
+        },
+    ];
+    // The place on the screen is of 200 by 133 pixels, six to one: 100 by
+    // 66 units of a context, on a screen with two pixels for each.
+    let seed = AlphaSeed {
+        x: 500,
+        y: 500,
+        tolerance: 20,
+    };
+    let drawn = |screen: Option<f64>, adjust: Adjustments, alpha: &Arc<[AlphaSeed]>| {
+        let page = DisplayList {
+            items: vec![Item::AdjustedImage {
+                picture: picture.clone(),
+                alpha: alpha.clone(),
+                kept: None,
+                adjust,
+                rect: (0.0, 0.0, 100.0, 66.5),
+            }],
+            ..DisplayList::default()
+        };
+        let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 133).unwrap();
+        {
+            // The view records what it draws, and the screen scales it.
+            let recorded =
+                cairo::RecordingSurface::create(cairo::Content::ColorAlpha, None).unwrap();
+            let mut painter = Painter::new().unwrap();
+            painter.set_screen(screen);
+            painter
+                .paint(&cairo::Context::new(&recorded).unwrap(), &page)
+                .unwrap();
+            let cr = cairo::Context::new(&surface).unwrap();
+            cr.scale(2.0, 2.0);
+            cr.set_source_surface(&recorded, 0.0, 0.0).unwrap();
+            cr.paint().unwrap();
+        }
+        surface.data().unwrap().to_vec()
+    };
+    // As it is, and with its first corner taken out by Instant Alpha.
+    for (alpha, adjust) in [Arc::from([]), Arc::from([seed])]
+        .iter()
+        .flat_map(|alpha| changes.map(|adjust| (alpha, adjust)))
+    {
+        let whole = drawn(None, adjust, alpha);
+        let copy = drawn(Some(2.0), adjust, alpha);
+        let apart = whole
+            .iter()
+            .zip(&copy)
+            .map(|(a, b)| u32::from(a.abs_diff(*b)));
+        let mean = f64::from(apart.sum::<u32>()) / whole.len() as f64;
+        // The two ways of making the photo smaller are one level of 255
+        // apart. A copy as sharp as the whole photo would be 2.4 apart.
+        assert!(mean < 1.3, "{adjust:?}: {mean}");
+        assert_ne!(whole, copy, "the copy was not used");
+    }
+}
+
 #[test]
 fn w111_b124_images_ac29_a_gallery_shows_a_picture_at_its_size_in_its_frame() {
     use desk_model::{

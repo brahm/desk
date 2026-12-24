@@ -87,6 +87,9 @@ pub struct Painter {
     /// The most pixels a point that pictures are drawn with, none for as
     /// many as they have: the Image Quality of a PDF (EXP-05, W173).
     image_resolution: Option<f64>,
+    /// How many pixels a unit of the context has on the screen, none when
+    /// what is drawn is not only looked at: a file or a print (B-287).
+    screen: Option<f64>,
     /// The pictures made smaller for the image resolution, by the picture
     /// they come from, held so that it stays the same, and their pixels:
     /// a picture drawn many times is embedded once.
@@ -135,9 +138,18 @@ impl Painter {
             scenes: Vec::new(),
             models: Vec::new(),
             image_resolution: None,
+            screen: None,
             reduced: Vec::new(),
             structure: None,
         })
+    }
+
+    /// Draws for a screen that has `pixels` for each unit of the context:
+    /// the colors of a picture with more pixels than its place there are
+    /// adjusted on a smaller copy, which looks the same and is ready while a
+    /// slider moves (B-287). None, as at first, adjusts every pixel.
+    pub fn set_screen(&mut self, pixels: Option<f64>) {
+        self.screen = pixels.filter(|p| p.is_finite() && *p > 0.0);
     }
 
     /// Draws pictures with at most `pixels` a point of the page, or with
@@ -314,28 +326,83 @@ impl Painter {
     }
 
     /// A picture with a color taken out and its colors adjusted
-    /// (OBJ-06, OBJ-07), made once.
+    /// (OBJ-06, OBJ-07), made once, to draw into `size`: with all its
+    /// pixels, or on a screen with about those of its place (B-287).
     fn adjusted_picture(
         &mut self,
+        cr: &Context,
         picture: &desk_model::Picture,
         alpha: &[desk_model::AlphaSeed],
         kept: Option<&desk_model::AlphaOutline>,
         adjust: desk_model::Adjustments,
+        size: (f32, f32),
     ) -> Option<cairo::ImageSurface> {
+        let source = self.picture(picture)?;
+        let shrunk = if adjust.is_none() {
+            1
+        } else {
+            self.screen_step(cr, &source, size)
+        };
         let key = AdjustedKey {
             picture: picture.clone(),
             alpha: alpha.to_vec(),
             kept: kept.cloned(),
             adjust,
+            shrunk,
         };
         if let Some(at) = self.adjusted.iter().position(|(k, _)| *k == key) {
             return Some(used(&mut self.adjusted, at));
         }
-        let source = self.picture(picture)?;
-        let surface = adjusted_surface(&source, alpha, kept, adjust).ok()?;
+        let surface = if shrunk > 1 {
+            // Instant Alpha looks at every pixel, once for all the moves
+            // of a slider.
+            let cut = if alpha.is_empty() && kept.is_none() {
+                source
+            } else {
+                let plain = desk_model::Adjustments::default();
+                self.adjusted_picture(cr, picture, alpha, kept, plain, size)?
+            };
+            let small = self.shrunk(cut, shrunk)?;
+            adjusted_pixels(&small, &[], None, adjust, shrunk).ok()?
+        } else {
+            adjusted_surface(&source, alpha, kept, adjust).ok()?
+        };
         evict(&mut self.adjusted, 16, surface_bytes(&surface));
         self.adjusted.push((key, surface.clone()));
         Some(surface)
+    }
+
+    /// How many pixels of a picture, along each side, one of its copy for
+    /// the screen stands for: as many as leave the copy no smaller than its
+    /// place of `size` there, and 1 where every pixel counts.
+    fn screen_step(&self, cr: &Context, picture: &cairo::ImageSurface, size: (f32, f32)) -> usize {
+        let Some(pixels) = self.screen else {
+            return 1;
+        };
+        let along = |dx: f64, dy: f64| {
+            cr.user_to_device_distance(dx, dy)
+                .map_or(f64::INFINITY, |(a, b)| (a.hypot(b) * pixels).max(1.0))
+        };
+        let across = f64::from(picture.width()) / along(f64::from(size.0), 0.0);
+        let down = f64::from(picture.height()) / along(0.0, f64::from(size.1));
+        (across.min(down) as usize).max(1)
+    }
+
+    /// The copy of a picture with a pixel for each `step` by `step` of its
+    /// own, made once.
+    fn shrunk(&mut self, surface: cairo::ImageSurface, step: usize) -> Option<cairo::ImageSurface> {
+        let small = |side: i32| (side as usize).div_ceil(step).max(1) as i32;
+        let (w, h) = (small(surface.width()), small(surface.height()));
+        let same = |(kept, kw, kh): &(cairo::ImageSurface, i32, i32)| {
+            kept.to_raw_none() == surface.to_raw_none() && (*kw, *kh) == (w, h)
+        };
+        if let Some(at) = self.reduced.iter().position(|(key, _)| same(key)) {
+            return Some(used(&mut self.reduced, at));
+        }
+        let smaller = mean_of_steps(&surface, step).ok()?;
+        evict(&mut self.reduced, 64, surface_bytes(&smaller));
+        self.reduced.push(((surface, w, h), smaller.clone()));
+        Some(smaller)
     }
 
     fn face(&mut self, font: &FontData) -> Result<FontFace, RenderError> {
@@ -639,9 +706,14 @@ impl Painter {
                     adjust,
                     rect,
                 } => {
-                    let Some(surface) =
-                        self.adjusted_picture(picture, alpha, kept.as_ref(), *adjust)
-                    else {
+                    let Some(surface) = self.adjusted_picture(
+                        cr,
+                        picture,
+                        alpha,
+                        kept.as_ref(),
+                        *adjust,
+                        (rect.2, rect.3),
+                    ) else {
                         continue;
                     };
                     let surface = self.limited(cr, surface, (rect.2, rect.3));
@@ -993,7 +1065,11 @@ impl Painter {
             cr.set_source_rgb(1.0, 1.0, 1.0);
             cr.paint()?;
             cr.scale(scale, scale);
-            self.paint(&cr, page)?;
+            // Each unit of the device is a pixel here.
+            let before = self.screen.replace(1.0);
+            let painted = self.paint(&cr, page);
+            self.screen = before;
+            painted?;
         }
         let mut png = Vec::new();
         surface.write_to_png(&mut png).map_err(|e| match e {
@@ -1276,6 +1352,8 @@ struct AdjustedKey {
     alpha: Vec<desk_model::AlphaSeed>,
     kept: Option<desk_model::AlphaOutline>,
     adjust: desk_model::Adjustments,
+    /// How many pixels along each side one of the copy stands for.
+    shrunk: usize,
 }
 
 /// Whether a line of a width draws anything: a width of 0, negative or
@@ -1366,6 +1444,20 @@ pub fn adjusted_surface(
     kept: Option<&desk_model::AlphaOutline>,
     adjust: desk_model::Adjustments,
 ) -> Result<cairo::ImageSurface, RenderError> {
+    adjusted_pixels(source, alpha, kept, adjust, 1)
+}
+
+/// [`adjusted_surface`] for a copy whose pixels stand for `step` by `step` of
+/// the picture. The sharpness and the grain take the pixels around, so on
+/// the copy they count for less, as much as is seen of them when the whole
+/// picture is adjusted and then made smaller (B-287).
+fn adjusted_pixels(
+    source: &cairo::ImageSurface,
+    alpha: &[desk_model::AlphaSeed],
+    kept: Option<&desk_model::AlphaOutline>,
+    adjust: desk_model::Adjustments,
+    step: usize,
+) -> Result<cairo::ImageSurface, RenderError> {
     let (width, height) = (source.width(), source.height());
     let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, width, height)?;
     {
@@ -1376,51 +1468,48 @@ pub fn adjusted_surface(
     surface.flush();
     let stride = surface.stride() as usize;
     let (w, h) = (width as usize, height as usize);
+    let seen = 1.0 / (step * step) as f32;
     {
         let mut data = surface
             .data()
             .map_err(|_| RenderError::Cairo(cairo::Error::SurfaceFinished))?;
-        // Straight colors and opacity, from premultiplied BGRA as Cairo
-        // keeps it in memory on little-endian machines.
-        let mut pixels: Vec<([f32; 3], f32)> = Vec::with_capacity(w * h);
-        for row in 0..h {
-            for p in data[row * stride..][..w * 4].as_chunks::<4>().0 {
-                let a = f32::from(p[3]) / 255.0;
-                let rgb = if a > 0.0 {
-                    [p[2], p[1], p[0]].map(|v| (f32::from(v) / 255.0 / a).min(1.0))
-                } else {
-                    [0.0; 3]
-                };
-                pixels.push((rgb, a));
+        let keep = if alpha.is_empty() {
+            Vec::new()
+        } else {
+            let mut pixels: Vec<([f32; 3], f32)> = Vec::with_capacity(w * h);
+            for row in 0..h {
+                pixels.extend(
+                    data[row * stride..][..w * 4]
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .map(straight),
+                );
             }
+            instant_alpha(&pixels, w, h, alpha)
+        };
+        if !keep.is_empty() || adjust.changes_colors() {
+            by_rows(&mut data, stride, |y, row| {
+                for (x, pixel) in row[..w * 4].as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                    let (rgb, a) = straight(pixel);
+                    let a = a * keep.get(y * w + x).copied().unwrap_or(1.0);
+                    let rgb = if adjust.changes_colors() {
+                        adjust.apply(rgb)
+                    } else {
+                        rgb
+                    };
+                    let byte = |v: f32| (v.clamp(0.0, 1.0) * a * 255.0).round() as u8;
+                    let [r, g, b] = rgb.map(byte);
+                    *pixel = [b, g, r, (a * 255.0).round() as u8];
+                }
+            });
         }
-        let keep = instant_alpha(&pixels, w, h, alpha);
-        for (i, (rgb, a)) in pixels.into_iter().enumerate() {
-            let a = a * keep[i];
-            let rgb = if adjust.changes_colors() {
-                adjust.apply(rgb)
-            } else {
-                rgb
-            };
-            let byte = |v: f32| (v.clamp(0.0, 1.0) * a * 255.0).round() as u8;
-            let pixel = &mut data[(i / w) * stride + (i % w) * 4..][..4];
-            pixel[0] = byte(rgb[2]);
-            pixel[1] = byte(rgb[1]);
-            pixel[2] = byte(rgb[0]);
-            pixel[3] = (a * 255.0).round() as u8;
+        if adjust.denoise > 0 {
+            smooth_grain(&mut data, (w, h), stride, adjust.denoise, seen);
         }
-    }
-    if adjust.denoise > 0 {
-        let mut data = surface
-            .data()
-            .map_err(|_| RenderError::Cairo(cairo::Error::SurfaceFinished))?;
-        smooth_grain(&mut data, w, h, stride, adjust.denoise);
-    }
-    if adjust.sharpness != 0 {
-        let mut data = surface
-            .data()
-            .map_err(|_| RenderError::Cairo(cairo::Error::SurfaceFinished))?;
-        sharpen(&mut data, w, h, stride, adjust.sharpness);
+        if adjust.sharpness != 0 {
+            sharpen(&mut data, (w, h), stride, adjust.sharpness, seen);
+        }
     }
     surface.mark_dirty();
     match kept {
@@ -1429,23 +1518,101 @@ pub fn adjusted_surface(
     }
 }
 
+/// The straight color and the opacity of a pixel, from premultiplied BGRA
+/// as Cairo keeps it in memory on little-endian machines.
+fn straight(p: &[u8; 4]) -> ([f32; 3], f32) {
+    let a = f32::from(p[3]) / 255.0;
+    let rgb = if a > 0.0 {
+        [p[2], p[1], p[0]].map(|v| (f32::from(v) / 255.0 / a).min(1.0))
+    } else {
+        [0.0; 3]
+    };
+    (rgb, a)
+}
+
+/// Runs `change` on each row of the pixels, with its number, on all the
+/// processors.
+fn by_rows(data: &mut [u8], stride: usize, change: impl Fn(usize, &mut [u8]) + Sync) {
+    let rows = data.len() / stride.max(1);
+    let workers = std::thread::available_parallelism().map_or(1, usize::from);
+    let band = rows.div_ceil(workers).max(1);
+    std::thread::scope(|scope| {
+        for (at, part) in data.chunks_mut((band * stride).max(1)).enumerate() {
+            let change = &change;
+            scope.spawn(move || {
+                for (y, row) in part.chunks_exact_mut(stride.max(1)).enumerate() {
+                    change(at * band + y, row);
+                }
+            });
+        }
+    });
+}
+
+/// A copy of a picture with the mean of each `step` by `step` pixels.
+fn mean_of_steps(
+    source: &cairo::ImageSurface,
+    step: usize,
+) -> Result<cairo::ImageSurface, RenderError> {
+    let finished = || RenderError::Cairo(cairo::Error::SurfaceFinished);
+    let small = |side: i32| (side as usize).div_ceil(step).max(1) as i32;
+    let (width, height) = (source.width() as usize, source.height() as usize);
+    let format = cairo::Format::ARgb32;
+    let mut out =
+        cairo::ImageSurface::create(format, small(source.width()), small(source.height()))?;
+    let stride = out.stride() as usize;
+    // A picture without opacity leaves the fourth byte of its pixels unset.
+    let opaque = source.format() == cairo::Format::Rgb24;
+    let source_stride = source.stride() as usize;
+    let mut data = out.data().map_err(|_| finished())?;
+    source
+        .with_data(|pixels| {
+            by_rows(&mut data, stride, |y, row| {
+                let rows = y * step..((y + 1) * step).min(height);
+                for (x, mean) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                    let (from, to) = (x * step, ((x + 1) * step).min(width));
+                    let (mut sums, mut count) = ([0u32; 4], 0u32);
+                    for line in rows.clone() {
+                        let line = pixels.get(line * source_stride..).unwrap_or_default();
+                        for pixel in line
+                            .get(from * 4..to * 4)
+                            .unwrap_or_default()
+                            .as_chunks::<4>()
+                            .0
+                        {
+                            for (sum, v) in sums.iter_mut().zip(pixel) {
+                                *sum += u32::from(*v);
+                            }
+                            count += 1;
+                        }
+                    }
+                    *mean = sums.map(|sum| ((sum + count / 2) / count.max(1)) as u8);
+                    if opaque {
+                        mean[3] = 255;
+                    }
+                }
+            });
+        })
+        .map_err(|_| finished())?;
+    drop(data);
+    out.mark_dirty();
+    Ok(out)
+}
+
 /// Smooths the grain of premultiplied pixels: each becomes the mean of
 /// those around it that are close to it, so that an edge stays (OBJ-07).
-fn smooth_grain(data: &mut [u8], w: usize, h: usize, stride: usize, denoise: u8) {
+/// `seen` is how much of the change is seen, from 0 to 1.
+fn smooth_grain(data: &mut [u8], (w, h): (usize, usize), stride: usize, denoise: u8, seen: f32) {
     const REACH: usize = 2;
     let near = 6 + i32::from(denoise.min(100)) * 42 / 100;
     let source = data.to_vec();
     let row = |y: usize| source.get(y * stride..).and_then(|r| r.get(..w * 4));
-    for y in 0..h {
+    by_rows(data, stride, |y, out| {
         let rows: Vec<&[[u8; 4]]> = (y.saturating_sub(REACH)..(y + REACH + 1).min(h))
             .filter_map(row)
             .map(|r| r.as_chunks::<4>().0)
             .collect();
-        let (Some(own), Some(out)) = (
-            row(y).map(|r| r.as_chunks::<4>().0),
-            data.get_mut(y * stride..).and_then(|r| r.get_mut(..w * 4)),
-        ) else {
-            continue;
+        let Some(own) = row(y).map(|r| r.as_chunks::<4>().0) else {
+            return;
         };
         for (x, (pixel, out)) in own.iter().zip(out.as_chunks_mut::<4>().0).enumerate() {
             let own = pixel.map(i32::from);
@@ -1464,15 +1631,20 @@ fn smooth_grain(data: &mut [u8], w: usize, h: usize, stride: usize, denoise: u8)
                 }
             }
             // The pixel itself is always close.
-            *out = sums.map(|sum| ((sum + count / 2) / count.max(1)) as u8);
+            let count = count.max(1) as f32;
+            *out = std::array::from_fn(|c| {
+                let own = own[c] as f32;
+                (own + (sums[c] as f32 / count - own) * seen).round() as u8
+            });
         }
-    }
+    });
 }
 
 /// Sharpens premultiplied pixels by the difference from the mean of their
-/// neighbors, or softens them toward it below zero (W110).
-fn sharpen(data: &mut [u8], w: usize, h: usize, stride: usize, sharpness: i8) {
-    let amount = f32::from(sharpness) / 100.0 * if sharpness > 0 { 1.5 } else { 1.0 };
+/// neighbors, or softens them toward it below zero (W110). `seen` is how
+/// much of the change is seen, from 0 to 1.
+fn sharpen(data: &mut [u8], (w, h): (usize, usize), stride: usize, sharpness: i8, seen: f32) {
+    let amount = f32::from(sharpness) / 100.0 * if sharpness > 0 { 1.5 } else { 1.0 } * seen;
     let source = data.to_vec();
     // Premultiplied ARGB in a word of the machine's order.
     let word = |x: usize, y: usize| {
@@ -1482,8 +1654,8 @@ fn sharpen(data: &mut [u8], w: usize, h: usize, stride: usize, sharpness: i8) {
             .map_or(0, |p| u32::from_ne_bytes([p[0], p[1], p[2], p[3]]))
     };
     let channel = |word: u32, shift: u32| ((word >> shift) & 0xFF) as f32;
-    for y in 0..h {
-        for x in 0..w {
+    by_rows(data, stride, |y, row| {
+        for (x, p) in row.as_chunks_mut::<4>().0.iter_mut().take(w).enumerate() {
             let own = word(x, y);
             let alpha = channel(own, 24);
             let mut out = own & 0xFF00_0000;
@@ -1503,14 +1675,9 @@ fn sharpen(data: &mut [u8], w: usize, h: usize, stride: usize, sharpness: i8) {
                     .clamp(0.0, alpha);
                 out |= (sharp as u32) << shift;
             }
-            if let Some(p) = data
-                .get_mut(y * stride + x * 4..)
-                .and_then(|p| p.get_mut(..4))
-            {
-                p.copy_from_slice(&out.to_ne_bytes());
-            }
+            *p = out.to_ne_bytes();
         }
-    }
+    });
 }
 
 /// The histogram of a picture with the colors of `adjust` applied, from

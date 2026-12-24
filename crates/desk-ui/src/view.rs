@@ -621,6 +621,12 @@ impl DocumentView {
         self.area.queue_draw();
     }
 
+    /// Runs `draw` with the painter of the pages, which has their pictures
+    /// ready, for what else shows them (B-287).
+    pub(crate) fn with_painter<R>(&self, draw: impl FnOnce(&mut Painter) -> R) -> Option<R> {
+        self.state.borrow_mut().painter.as_mut().map(draw)
+    }
+
     /// The widget that takes the keyboard and the pointer.
     pub fn area(&self) -> &gtk::DrawingArea {
         &self.area
@@ -1574,6 +1580,7 @@ impl DocumentView {
             let (rects, _, _) = place(&sizes, &state, room);
             let (top, bottom) = (vadj.value(), vadj.value() + vadj.page_size());
             let scale = state.zoom * PIXELS_PER_POINT;
+            let screen = crate::thumbnails::screen_scale(area);
             let dark = adw_is_dark(area);
             if let Some(color) = state.backdrop {
                 cr.set_source_rgba(
@@ -1606,6 +1613,7 @@ impl DocumentView {
                     ..
                 } = &mut *state;
                 if let Some(painter) = painter.as_mut() {
+                    painter.set_screen(Some(screen));
                     cr.save().ok();
                     cr.translate(rect.x, rect.y);
                     cr.scale(scale, scale);
