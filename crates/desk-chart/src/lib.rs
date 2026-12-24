@@ -13,8 +13,7 @@ mod model;
 mod stats;
 
 pub use draw::{
-    Align, Controls, Drawing, Hit, Mark, Measure, Paint, PathOp, draw, rough_width,
-    value_axis_values,
+    Align, Controls, Drawing, Hit, Mark, Measure, PathOp, draw, rough_width, value_axis_values,
 };
 pub use model::{
     BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartPart, ChartText, Collection,

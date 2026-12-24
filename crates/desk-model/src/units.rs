@@ -89,42 +89,6 @@ impl fmt::Display for Length {
     }
 }
 
-/// A color in sRGB with straight alpha.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct Rgba {
-    /// Red, from 0 to 255.
-    pub r: u8,
-    /// Green, from 0 to 255.
-    pub g: u8,
-    /// Blue, from 0 to 255.
-    pub b: u8,
-    /// Opacity, from 0 (transparent) to 255 (opaque).
-    pub a: u8,
-}
-
-impl Rgba {
-    /// Opaque black.
-    pub const BLACK: Self = Self::rgb(0, 0, 0);
-    /// Opaque white.
-    pub const WHITE: Self = Self::rgb(255, 255, 255);
-
-    /// Makes an opaque color.
-    pub const fn rgb(r: u8, g: u8, b: u8) -> Self {
-        Self { r, g, b, a: 255 }
-    }
-
-    /// The color halfway between this one and another.
-    pub fn mix(self, other: Self) -> Self {
-        let half = |a: u8, b: u8| ((u16::from(a) + u16::from(b)).div_ceil(2)) as u8;
-        Self {
-            r: half(self.r, other.r),
-            g: half(self.g, other.g),
-            b: half(self.b, other.b),
-            a: half(self.a, other.a),
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

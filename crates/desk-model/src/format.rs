@@ -11,12 +11,13 @@
 
 use std::sync::Arc;
 
+use crate::Rgba;
 use crate::header::Field;
 use crate::list::ListLevel;
 use crate::object::Fill;
 use crate::section::Start;
 use crate::style::StyleId;
-use crate::units::{Length, Rgba};
+use crate::units::Length;
 
 /// Declares an attribute set with optional fields and its resolved format,
 /// with the same fields always set.

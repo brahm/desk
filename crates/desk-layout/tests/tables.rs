@@ -5,7 +5,7 @@
 //! rows, text that does not fit in its cell, comments and sizes.
 
 use desk_layout::{TableLayout, lay_out_table, table_size};
-use desk_model::table::{Color, Locale};
+use desk_model::table::{Locale, Rgba};
 use desk_model::{Document, Table};
 use desk_text::TextSystem;
 
@@ -31,7 +31,7 @@ fn cell(layout: &TableLayout, row: u32, col: u32) -> &desk_layout::CellLayout {
 #[test]
 fn tab_14_alternating_rows_take_their_color() {
     let mut table = Table::new(5, 3);
-    let gray = Color::rgb(0xee, 0xee, 0xee);
+    let gray = Rgba::rgb(0xee, 0xee, 0xee);
     table.style.alternating = Some(gray);
     let layout = lay_out(&table);
     // The first row of the body keeps its fill, the second takes the
@@ -94,21 +94,21 @@ fn tab_04_each_part_of_the_table_takes_the_fill_of_its_style() {
     let mut table = Table::new(5, 3);
     table.set_footer_rows(1).unwrap();
     let (header_row, header_col, footer, body) = (
-        Color::rgb(0x10, 0x20, 0x30),
-        Color::rgb(0x40, 0x50, 0x60),
-        Color::rgb(0x70, 0x80, 0x90),
-        Color::rgb(0xa0, 0xb0, 0xc0),
+        Rgba::rgb(0x10, 0x20, 0x30),
+        Rgba::rgb(0x40, 0x50, 0x60),
+        Rgba::rgb(0x70, 0x80, 0x90),
+        Rgba::rgb(0xa0, 0xb0, 0xc0),
     );
     table.style.header_row_fill = Some(header_row);
     table.style.header_column_fill = Some(header_col);
     table.style.footer_fill = Some(footer);
     table.style.body_fill = Some(body);
     // A cell with a fill of its own keeps it over the style.
-    let own = Color::rgb(0xff, 0x00, 0x00);
+    let own = Rgba::rgb(0xff, 0x00, 0x00);
     table.cell_mut(2, 2).style.fill = Some(desk_model::table::CellFill::Color(own));
     let layout = lay_out(&table);
     let fill = |r, c| cell(&layout, r, c).fill.map(|f| (f.r, f.g, f.b));
-    let rgb = |c: Color| Some((c.r, c.g, c.b));
+    let rgb = |c: Rgba| Some((c.r, c.g, c.b));
     assert_eq!(fill(0, 1), rgb(header_row));
     assert_eq!(fill(2, 0), rgb(header_col));
     assert_eq!(fill(4, 1), rgb(footer));

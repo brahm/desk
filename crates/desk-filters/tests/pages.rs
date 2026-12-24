@@ -1808,7 +1808,7 @@ fn tab_01_tab_27_the_tables_of_pages_09_open_with_their_cells_and_comments() {
 #[test]
 fn tab_04_14_21_28_the_tables_of_pages_09_keep_their_styles_formats_and_rules() {
     use desk_model::ObjectKind;
-    use desk_model::table::{CellFill, Color, Condition, Format, HAlign, Num, Operand};
+    use desk_model::table::{CellFill, Condition, Format, HAlign, Num, Operand, Rgba};
     let table_of = |name: &str| {
         let (_, objects) = fixture_objects(name);
         objects
@@ -1822,7 +1822,7 @@ fn tab_04_14_21_28_the_tables_of_pages_09_keep_their_styles_formats_and_rules() 
     // The table style: the grey header row, text of 12 points, and the header
     // text bold and centred.
     let look = table_of("tab-04-22-25-appearance.pages");
-    assert_eq!(look.style.header_row_fill, Some(Color::rgb(176, 179, 178)));
+    assert_eq!(look.style.header_row_fill, Some(Rgba::rgb(176, 179, 178)));
     assert_eq!(look.style.body_fill, None);
     assert_eq!(look.style.font_size, 12_000);
     let header = &look.cell(0, 0).style;

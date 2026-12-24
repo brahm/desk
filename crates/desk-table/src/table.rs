@@ -6,7 +6,7 @@
 
 use desk_formula::{Axis, Formula};
 
-use crate::cell::{Cell, CellText, Color, Content};
+use crate::cell::{Cell, CellText, Content, Rgba};
 
 /// The most header rows, header columns or footer rows a table has
 /// (TAB-12).
@@ -126,14 +126,14 @@ pub struct Border {
     /// The width, in thousandths of a point.
     pub width: u32,
     /// The color.
-    pub color: Color,
+    pub color: Rgba,
     /// The style.
     pub style: LineStyle,
 }
 
 impl Border {
     /// A solid line.
-    pub const fn solid(width: u32, color: Color) -> Self {
+    pub const fn solid(width: u32, color: Rgba) -> Self {
         Self {
             width,
             color,
@@ -146,15 +146,15 @@ impl Border {
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct TableStyle {
     /// The fill of the header rows.
-    pub header_row_fill: Option<Color>,
+    pub header_row_fill: Option<Rgba>,
     /// The fill of the header columns.
-    pub header_column_fill: Option<Color>,
+    pub header_column_fill: Option<Rgba>,
     /// The fill of the footer rows.
-    pub footer_fill: Option<Color>,
+    pub footer_fill: Option<Rgba>,
     /// The fill of the body.
-    pub body_fill: Option<Color>,
+    pub body_fill: Option<Rgba>,
     /// The color of every other body row, when rows alternate (TAB-14).
-    pub alternating: Option<Color>,
+    pub alternating: Option<Rgba>,
     /// The font family of the cells.
     pub font: String,
     /// The size of the text, in thousandths of a point.
@@ -167,10 +167,10 @@ pub struct TableStyle {
 impl Default for TableStyle {
     fn default() -> Self {
         Self {
-            header_row_fill: Some(Color::rgb(0xd5, 0xdb, 0xe3)),
-            header_column_fill: Some(Color::rgb(0xe6, 0xea, 0xef)),
-            footer_fill: Some(Color::rgb(0xe6, 0xea, 0xef)),
-            body_fill: Some(Color::WHITE),
+            header_row_fill: Some(Rgba::rgb(0xd5, 0xdb, 0xe3)),
+            header_column_fill: Some(Rgba::rgb(0xe6, 0xea, 0xef)),
+            footer_fill: Some(Rgba::rgb(0xe6, 0xea, 0xef)),
+            body_fill: Some(Rgba::WHITE),
             alternating: None,
             font: "Helvetica Neue".to_owned(),
             font_size: 10_000,
@@ -293,7 +293,7 @@ pub struct Table<T> {
 }
 
 /// The default border of new tables: a thin gray line.
-pub const DEFAULT_BORDER: Border = Border::solid(1_000, Color::rgb(0xa6, 0xa6, 0xa6));
+pub const DEFAULT_BORDER: Border = Border::solid(1_000, Rgba::rgb(0xa6, 0xa6, 0xa6));
 
 impl<T: CellText> Table<T> {
     /// A table of empty cells, with one header row and one header column
@@ -1295,7 +1295,7 @@ mod tests {
     #[test]
     fn tab_25_borders_of_an_area() {
         let mut table = t(3, 3);
-        let red = Border::solid(2_000, Color::rgb(255, 0, 0));
+        let red = Border::solid(2_000, Rgba::rgb(255, 0, 0));
         table.set_borders(Area::between((0, 0), (1, 1)), BorderSet::Outside, Some(red));
         assert_eq!(table.h_border(0, 0), Some(red));
         assert_eq!(table.h_border(2, 1), Some(red));

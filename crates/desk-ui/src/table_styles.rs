@@ -7,7 +7,7 @@
 //! tab of the Format pane, where a click gives the style to the selected
 //! table.
 
-use desk_model::table::Color;
+use desk_model::table::Rgba;
 use desk_model::{StyleId, TableLook, TableStyleEntry};
 use gtk::prelude::*;
 
@@ -32,14 +32,14 @@ const HEIGHT: i32 = 46;
 const ROWS: usize = 4;
 const COLUMNS: usize = 4;
 
-fn rgb(c: Color) -> (f64, f64, f64) {
+fn rgb(c: Rgba) -> (f64, f64, f64) {
     let part = |v: u8| f64::from(v) / 255.0;
     (part(c.r), part(c.g), part(c.b))
 }
 
 /// The fill of a cell of the picture: the header row, the header column,
 /// every other body row, or the body.
-fn cell_fill(look: &TableLook, row: usize, col: usize) -> Option<Color> {
+fn cell_fill(look: &TableLook, row: usize, col: usize) -> Option<Rgba> {
     let s = &look.style;
     if row == 0 {
         s.header_row_fill

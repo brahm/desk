@@ -4,6 +4,7 @@
 //! The display list: what a page draws, in page coordinates.
 
 use desk_layout::{DocumentLayout, Page, PlacedBlock, PlacedLine, PlacedObject};
+pub use desk_model::chart::PathOp;
 use desk_model::{
     BorderSides, Fill, FrameStyle, Gradient, ImageFill, LineEnd, LineStyle, NodeId, ObjectKind,
     Picture, PictureFrame, Rgba, ShadowKind, Shape, Wrap,
@@ -450,19 +451,6 @@ fn image_paint(picture: Picture, mode: ImageFill, frame: (f32, f32, f32, f32)) -
         tile,
         tint: None,
     }
-}
-
-/// One step of a path.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum PathOp {
-    /// Starts a part of the path at a point.
-    Move(f32, f32),
-    /// A straight line to a point.
-    Line(f32, f32),
-    /// A cubic Bézier curve, by its two control points and its end.
-    Curve(f32, f32, f32, f32, f32, f32),
-    /// Closes the part of the path, back to where it started.
-    Close,
 }
 
 /// The line along a path.
@@ -2524,28 +2512,10 @@ const KAPPA: f32 = 0.552_284_8;
 
 /// The path of a shape in a frame.
 pub fn shape_path(shape: &Shape, x: f32, y: f32, w: f32, h: f32) -> Vec<PathOp> {
-    use desk_model::PathSegment;
-    let at = |px: f64, py: f64| (x + px as f32, y + py as f32);
     shape
         .outline(f64::from(w), f64::from(h))
         .into_iter()
-        .map(|segment| match segment {
-            PathSegment::Move(px, py) => {
-                let (px, py) = at(px, py);
-                PathOp::Move(px, py)
-            }
-            PathSegment::Line(px, py) => {
-                let (px, py) = at(px, py);
-                PathOp::Line(px, py)
-            }
-            PathSegment::Curve(ax, ay, bx, by, cx, cy) => {
-                let (ax, ay) = at(ax, ay);
-                let (bx, by) = at(bx, by);
-                let (cx, cy) = at(cx, cy);
-                PathOp::Curve(ax, ay, bx, by, cx, cy)
-            }
-            PathSegment::Close => PathOp::Close,
-        })
+        .map(|segment| segment.moved(|px, py| (x + px as f32, y + py as f32)))
         .collect()
 }
 
@@ -2559,15 +2529,6 @@ fn moved_lines(lines: &[PlacedLine], dx: f32, dy: f32) -> Vec<PlacedLine> {
             ..l.clone()
         })
         .collect()
-}
-
-fn table_color(c: desk_model::table::Color) -> Rgba {
-    Rgba {
-        r: c.r,
-        g: c.g,
-        b: c.b,
-        a: c.a,
-    }
 }
 
 /// What a table draws: the fills of its cells, their borders and their
@@ -2610,7 +2571,7 @@ fn table_items(
             points: vec![a, z],
             closed: false,
             width,
-            color: table_color(b.color),
+            color: b.color,
             dashes: match b.style {
                 desk_model::table::LineStyle::Solid => Vec::new(),
                 desk_model::table::LineStyle::Dashed => {
@@ -2742,22 +2703,22 @@ fn table_items(
     list.items
 }
 
-fn chart_paint(paint: &desk_model::chart::Paint, bounds: (f32, f32, f32, f32)) -> Paint {
+fn chart_paint(paint: &desk_model::chart::SeriesFill, bounds: (f32, f32, f32, f32)) -> Paint {
     match paint {
-        desk_model::chart::Paint::Color(c) => Paint::Color(table_color(*c)),
-        desk_model::chart::Paint::Gradient(a, b) => Paint::Linear {
+        desk_model::chart::SeriesFill::Color(c) => Paint::Color(*c),
+        desk_model::chart::SeriesFill::Gradient(a, b) => Paint::Linear {
             start: (bounds.0, bounds.1),
             end: (bounds.0, bounds.3),
-            stops: vec![(0.0, table_color(*a)), (1.0, table_color(*b))],
+            stops: vec![(0.0, *a), (1.0, *b)],
         },
-        desk_model::chart::Paint::Texture(t) => Paint::Linear {
+        desk_model::chart::SeriesFill::Texture(t) => Paint::Linear {
             // The grain of a texture, as bands of its two colors.
             start: (bounds.0, bounds.1),
             end: (bounds.2, bounds.3),
             stops: (0..=8)
                 .map(|i| {
                     let c = if i % 2 == 0 { t.base() } else { t.grain() };
-                    (i as f32 / 8.0, table_color(c))
+                    (i as f32 / 8.0, c)
                 })
                 .collect(),
         },
@@ -2811,7 +2772,7 @@ fn equation_items(laid: &desk_layout::EquationLayout, x: f32, y: f32, w: f32, h:
 
 /// What a chart draws, at a place on the page (GRF-01).
 fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
-    use desk_model::chart::{Mark, PathOp as ChartOp};
+    use desk_model::chart::Mark;
     let mut items = Vec::new();
     let mut labels = laid.labels.iter();
     for mark in &laid.drawing.marks {
@@ -2825,14 +2786,7 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
             } => {
                 let ops: Vec<PathOp> = path
                     .iter()
-                    .map(|op| match *op {
-                        ChartOp::Move(a, b) => PathOp::Move(x + a, y + b),
-                        ChartOp::Line(a, b) => PathOp::Line(x + a, y + b),
-                        ChartOp::Curve(a, b, c, d, e, f) => {
-                            PathOp::Curve(x + a, y + b, x + c, y + d, x + e, y + f)
-                        }
-                        ChartOp::Close => PathOp::Close,
-                    })
+                    .map(|op| op.moved(|a, b| (x + a, y + b)))
                     .collect();
                 let points: Vec<(f32, f32)> = ops
                     .iter()
@@ -2853,7 +2807,7 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
                     fill: fill.as_ref().map(|f| chart_paint(f, bounds)),
                     stroke: stroke.as_ref().map(|(w, c, d)| PathStroke {
                         width: *w,
-                        color: table_color(*c),
+                        color: *c,
                         dashes: d.clone(),
                         brush: None,
                         round: false,

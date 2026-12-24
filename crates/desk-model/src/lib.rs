@@ -187,7 +187,7 @@ pub use table_style::{TableLook, TableStyleEntry, TableStyles};
 pub use text::{LINE_BREAK, NO_BREAK_SPACE, Paragraph, Position, Run, TextFlow};
 pub use toc::{TocEntry, TocLevel, TocScope, TocSettings, tables_of_contents};
 pub use transaction::{Edit, Editor, MAX_UNDO, Signer, Tracker, Transaction, now};
-pub use units::{Length, Rgba};
+pub use units::Length;
 
 /// A table of a document: the table model shared by the apps, with the
 /// text of each cell as plain text that takes the formatting of its cell
@@ -196,3 +196,4 @@ pub type Table = desk_table::Table<String>;
 
 pub use desk_chart::{self as chart, Chart};
 pub use desk_table as table;
+pub use desk_table::Rgba;

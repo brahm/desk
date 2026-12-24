@@ -20,7 +20,7 @@ use crate::object::ObjectKind;
 use crate::op::Op;
 use crate::style::StyleId;
 use crate::transaction::Edit;
-use desk_table::{Area, Border, BorderSet, Color, DEFAULT_BORDER, TableStyle};
+use desk_table::{Area, Border, BorderSet, DEFAULT_BORDER, Rgba, TableStyle};
 
 /// The look of a table, as a table style keeps it and Copy Table Style
 /// takes it.
@@ -93,10 +93,10 @@ pub struct TableStyles(Vec<TableStyleEntry>);
 /// A look of the library: the fills of the header row, the header column
 /// and the body, the color of every other row, and the color of the lines.
 fn library_look(
-    header_row: Option<Color>,
-    header_column: Option<Color>,
-    alternating: Option<Color>,
-    line: Option<Color>,
+    header_row: Option<Rgba>,
+    header_column: Option<Rgba>,
+    alternating: Option<Rgba>,
+    line: Option<Rgba>,
 ) -> TableLook {
     TableLook {
         style: TableStyle {
@@ -113,7 +113,7 @@ fn library_look(
 /// The six table styles of a new document, by name: the look of new
 /// tables first, then plain, blue, green, orange and striped.
 pub fn library() -> [(&'static str, TableLook); 6] {
-    let rgb = Color::rgb;
+    let rgb = Rgba::rgb;
     [
         ("Basic", TableLook::default()),
         (
@@ -372,7 +372,7 @@ mod tests {
         // Create Table Style adds one with the look of a table, named
         // with the first free number.
         let mut striped = look(&editor, b);
-        striped.style.alternating = Some(Color::rgb(1, 2, 3));
+        striped.style.alternating = Some(Rgba::rgb(1, 2, 3));
         editor
             .edit("Look", |e| e.apply_table_look(&[b], &striped))
             .unwrap();

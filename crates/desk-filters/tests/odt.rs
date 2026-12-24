@@ -519,8 +519,8 @@ fn sample() -> Document {
                     styles.push(desk_model::ChartStyle {
                         fills: vec![
                             SeriesFill::Gradient(
-                                desk_model::table::Color::rgb(1, 2, 3),
-                                desk_model::table::Color::rgb(200, 100, 50),
+                                desk_model::table::Rgba::rgb(1, 2, 3),
+                                desk_model::table::Rgba::rgb(200, 100, 50),
                             ),
                             SeriesFill::Texture(Texture::Wood),
                         ],
@@ -4647,7 +4647,7 @@ fn pxv_14_table_styles_are_kept_as_table_templates() {
     let id = editor
         .edit("Insert Table", |edit| {
             let mut table = desk_model::Table::new(3, 3);
-            table.style.alternating = Some(desk_table::Color::rgb(0xee, 0xf4, 0xfa));
+            table.style.alternating = Some(desk_table::Rgba::rgb(0xee, 0xf4, 0xfa));
             table.style.font = "Noto Sans".into();
             table.style.font_size = 12_000;
             let id = edit.new_id();

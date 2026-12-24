@@ -1177,13 +1177,13 @@ fn cell(editor: &Editor, id: NodeId, r: u32, c: u32) -> desk_model::table::Cell<
 
 #[test]
 fn rev_05_a_cell_changed_keeps_what_it_was() {
-    use desk_model::table::{CellFill, Color, Content};
+    use desk_model::table::{CellFill, Content, Rgba};
     let (mut editor, _) = typed("ab");
     let table = table_object(&mut editor);
     track(&mut editor, Tracking::On);
     change_table(&mut editor, table, |t| {
         t.cell_mut(0, 0).content = Content::Text("b".into());
-        t.cell_mut(1, 1).style.fill = Some(CellFill::Color(Color::rgb(255, 0, 0)));
+        t.cell_mut(1, 1).style.fill = Some(CellFill::Color(Rgba::rgb(255, 0, 0)));
     });
     // Each cell changed is a change of its own, by the author.
     assert_eq!(editor.document().changes().len(), 2);

@@ -1115,7 +1115,7 @@ fn b098_contact_and_curved_shadows_are_read() {
 fn w169_tables_have_the_look_of_their_styles() {
     use desk_iwork::iwa::pages::{object, table};
     use desk_model::ObjectKind;
-    use desk_model::table::{CellFill, Color, VAlign};
+    use desk_model::table::{CellFill, Rgba, VAlign};
     let rgb = |r: f32, g: f32, b: f32| Writer::new().float(3, r).float(4, g).float(5, b);
     let fill = |r, g, b| Writer::new().message(1, &rgb(r, g, b));
     // A table of three rows and two columns with a header row. Its body
@@ -1272,14 +1272,14 @@ fn w169_tables_have_the_look_of_their_styles() {
     let ObjectKind::Table(table) = &objects.iter().next().unwrap().kind else {
         panic!("{objects:?}")
     };
-    assert_eq!(table.style.body_fill, Some(Color::rgb(0, 255, 0)));
-    assert_eq!(table.style.header_row_fill, Some(Color::rgb(0, 0, 255)));
-    assert_eq!(table.style.alternating, Some(Color::rgb(255, 255, 0)));
+    assert_eq!(table.style.body_fill, Some(Rgba::rgb(0, 255, 0)));
+    assert_eq!(table.style.header_row_fill, Some(Rgba::rgb(0, 0, 255)));
+    assert_eq!(table.style.alternating, Some(Rgba::rgb(255, 255, 0)));
     assert!(table.options.right_to_left);
     assert!(table.cell(0, 0).style.text.bold);
     assert!(!table.cell(1, 0).style.text.bold);
     let last = &table.cell(2, 1).style;
-    assert_eq!(last.fill, Some(CellFill::Color(Color::rgb(255, 0, 0))));
+    assert_eq!(last.fill, Some(CellFill::Color(Rgba::rgb(255, 0, 0))));
     assert_eq!(last.v_align, VAlign::Middle);
     assert_eq!(table.h_border(1, 1).map(|b| b.width), Some(3000));
     assert_eq!(table.h_border(2, 0), None);

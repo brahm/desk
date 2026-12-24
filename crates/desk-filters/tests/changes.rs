@@ -1537,7 +1537,7 @@ fn rev_01_objects_moved_or_resized_are_kept_in_odt() {
 
 #[test]
 fn rev_05_cells_changed_are_kept_in_odt() {
-    use desk_model::table::{CellFill, Color, Content};
+    use desk_model::table::{CellFill, Content, Rgba};
     use desk_model::{Anchor, Frame, Object, ObjectKind, Table, TextSettings, Tracking};
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     let start = editor.document().start();
@@ -1573,7 +1573,7 @@ fn rev_05_cells_changed_are_kept_in_odt() {
             };
             let t = std::sync::Arc::make_mut(t);
             t.cell_mut(0, 0).content = Content::Text("b".into());
-            t.cell_mut(1, 1).style.fill = Some(CellFill::Color(Color::rgb(255, 0, 0)));
+            t.cell_mut(1, 1).style.fill = Some(CellFill::Color(Rgba::rgb(255, 0, 0)));
             edit.replace_object(object)
         })
         .unwrap();

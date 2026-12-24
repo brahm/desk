@@ -25,7 +25,7 @@ mod table;
 mod words;
 
 pub use cell::{
-    Cell, CellFill, CellStyle, CellText, Color, Content, HAlign, Num, TextStyle, Tracked, VAlign,
+    Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, TextStyle, Tracked, VAlign,
 };
 pub use conditional::{Condition, Operand, Rule, RuleStyle};
 pub use eval::{Values, WorkScope, header_range, share_work};

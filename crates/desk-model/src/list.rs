@@ -20,6 +20,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::Arc;
 
+use crate::Rgba;
 use crate::document::Document;
 use crate::error::ModelError;
 use crate::format::{ParaAttrs, ParaFormat};
@@ -29,7 +30,7 @@ use crate::picture::Picture;
 use crate::style::{Style, StyleFamily, StyleId, Styles};
 use crate::text::{Paragraph, Position};
 use crate::transaction::Edit;
-use crate::units::{Length, Rgba};
+use crate::units::Length;
 
 /// How many levels a list has, as in Pages.
 pub const LIST_LEVELS: usize = 9;

@@ -1053,25 +1053,14 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
     table
 }
 
-/// A color of iWork as a color of tables.
-fn table_color(color: desk_iwork::sf::Color) -> desk_model::table::Color {
-    let c = rgba(color);
-    desk_model::table::Color {
-        r: c.r,
-        g: c.g,
-        b: c.b,
-        a: c.a,
-    }
-}
-
 /// The fill of a cell style: none when it says none or does not say.
 fn cell_fill(look: &iwork::CellLook) -> Option<desk_model::table::CellFill> {
     use desk_model::table::CellFill;
     match look.cell.get("fill")? {
-        Value::Color(color) => Some(CellFill::Color(table_color(*color))),
+        Value::Color(color) => Some(CellFill::Color(rgba(*color))),
         Value::Gradient { angle, stops, .. } if stops.len() >= 2 => Some(CellFill::Gradient {
-            start: table_color(stops[0].1),
-            end: table_color(stops[stops.len() - 1].1),
+            start: rgba(stops[0].1),
+            end: rgba(stops[stops.len() - 1].1),
             angle: (angle.to_degrees().round() as i64).rem_euclid(360) as i16,
         }),
         _ => None,
@@ -1158,12 +1147,12 @@ fn cell_rule(rule: &iwork::CellRule) -> Option<desk_model::table::Rule> {
     Some(Rule {
         condition,
         style: RuleStyle {
-            text_color: rule.font_color.map(table_color),
+            text_color: rule.font_color.map(rgba),
             bold: rule.bold,
             italic: rule.italic,
             underline: rule.underline,
             strike: rule.strike,
-            fill: rule.fill.map(table_color),
+            fill: rule.fill.map(rgba),
         },
     })
 }
@@ -1184,7 +1173,7 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
         table.style.footer_fill = color_of(footer);
         table.style.body_fill = color_of(body);
     }
-    table.style.alternating = source.banded.map(table_color);
+    table.style.alternating = source.banded.map(rgba);
     let body_look = look(body);
     let (font, size) = match body_look {
         Some(l) => (
@@ -1227,7 +1216,7 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
                 // page through it, which is white: the fill of a cell of
                 // the model is none for that of its part.
                 style.fill = fill.or_else(|| {
-                    area_fill.map(|_| CellFill::Color(desk_model::table::Color::rgb(255, 255, 255)))
+                    area_fill.map(|_| CellFill::Color(desk_model::table::Rgba::rgb(255, 255, 255)))
                 });
             }
             let text = &look.text;
@@ -1251,8 +1240,8 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
                 style.text.size = Some((s * 1000.0).round() as u32);
             }
             if let Some(Value::Color(color)) = text.get("fontColor") {
-                let color = table_color(*color);
-                if color != desk_model::table::Color::rgb(0, 0, 0) {
+                let color = rgba(*color);
+                if color != desk_model::table::Rgba::rgb(0, 0, 0) {
                     style.text.color = Some(color);
                 }
             }
@@ -1297,7 +1286,7 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
             };
             Some(Border {
                 width: (s.width * 1000.0).round().clamp(1.0, 100_000.0) as u32,
-                color: table_color(s.color),
+                color: rgba(s.color),
                 style,
             })
         })

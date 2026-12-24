@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use desk_table::{Color, Num};
+use desk_table::{Num, Rgba};
 
 /// What a chart draws (GRF-01).
 #[derive(
@@ -290,9 +290,9 @@ impl ChartData {
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub enum SeriesFill {
     /// One color.
-    Color(Color),
+    Color(Rgba),
     /// A gradient from the top to the bottom of the bar or slice.
-    Gradient(Color, Color),
+    Gradient(Rgba, Rgba),
     /// A texture, by name, drawn in its main color with its grain.
     Texture(Texture),
 }
@@ -314,24 +314,24 @@ pub enum Texture {
 
 impl Texture {
     /// The main color of the texture.
-    pub fn base(self) -> Color {
+    pub fn base(self) -> Rgba {
         match self {
-            Self::Marble => Color::rgb(0xe8, 0xe4, 0xdc),
-            Self::Wood => Color::rgb(0xa8, 0x6f, 0x3e),
-            Self::Metal => Color::rgb(0xb4, 0xb9, 0xbf),
-            Self::Stone => Color::rgb(0x8c, 0x87, 0x7e),
-            Self::Fabric => Color::rgb(0x4a, 0x6b, 0x8a),
+            Self::Marble => Rgba::rgb(0xe8, 0xe4, 0xdc),
+            Self::Wood => Rgba::rgb(0xa8, 0x6f, 0x3e),
+            Self::Metal => Rgba::rgb(0xb4, 0xb9, 0xbf),
+            Self::Stone => Rgba::rgb(0x8c, 0x87, 0x7e),
+            Self::Fabric => Rgba::rgb(0x4a, 0x6b, 0x8a),
         }
     }
 
     /// The color of its grain.
-    pub fn grain(self) -> Color {
+    pub fn grain(self) -> Rgba {
         match self {
-            Self::Marble => Color::rgb(0xb8, 0xb0, 0xa2),
-            Self::Wood => Color::rgb(0x7a, 0x4a, 0x24),
-            Self::Metal => Color::rgb(0x8f, 0x95, 0x9c),
-            Self::Stone => Color::rgb(0x6a, 0x65, 0x5e),
-            Self::Fabric => Color::rgb(0x33, 0x4d, 0x66),
+            Self::Marble => Rgba::rgb(0xb8, 0xb0, 0xa2),
+            Self::Wood => Rgba::rgb(0x7a, 0x4a, 0x24),
+            Self::Metal => Rgba::rgb(0x8f, 0x95, 0x9c),
+            Self::Stone => Rgba::rgb(0x6a, 0x65, 0x5e),
+            Self::Fabric => Rgba::rgb(0x33, 0x4d, 0x66),
         }
     }
 }
@@ -367,30 +367,30 @@ impl Collection {
 
     /// The fill of the nth series.
     pub fn fill(self, n: usize) -> SeriesFill {
-        const DEFAULT: [Color; 8] = [
-            Color::rgb(0x35, 0x84, 0xe4),
-            Color::rgb(0x33, 0xd1, 0x7a),
-            Color::rgb(0xf6, 0xd3, 0x2d),
-            Color::rgb(0xff, 0x78, 0x00),
-            Color::rgb(0xe0, 0x1b, 0x24),
-            Color::rgb(0x91, 0x41, 0xac),
-            Color::rgb(0x98, 0x6a, 0x44),
-            Color::rgb(0x77, 0x76, 0x7b),
+        const DEFAULT: [Rgba; 8] = [
+            Rgba::rgb(0x35, 0x84, 0xe4),
+            Rgba::rgb(0x33, 0xd1, 0x7a),
+            Rgba::rgb(0xf6, 0xd3, 0x2d),
+            Rgba::rgb(0xff, 0x78, 0x00),
+            Rgba::rgb(0xe0, 0x1b, 0x24),
+            Rgba::rgb(0x91, 0x41, 0xac),
+            Rgba::rgb(0x98, 0x6a, 0x44),
+            Rgba::rgb(0x77, 0x76, 0x7b),
         ];
-        const PASTEL: [Color; 6] = [
-            Color::rgb(0x99, 0xc1, 0xf1),
-            Color::rgb(0x8f, 0xf0, 0xa4),
-            Color::rgb(0xf9, 0xf0, 0x6b),
-            Color::rgb(0xff, 0xbe, 0x6f),
-            Color::rgb(0xf6, 0x61, 0x51),
-            Color::rgb(0xdc, 0x8a, 0xdd),
+        const PASTEL: [Rgba; 6] = [
+            Rgba::rgb(0x99, 0xc1, 0xf1),
+            Rgba::rgb(0x8f, 0xf0, 0xa4),
+            Rgba::rgb(0xf9, 0xf0, 0x6b),
+            Rgba::rgb(0xff, 0xbe, 0x6f),
+            Rgba::rgb(0xf6, 0x61, 0x51),
+            Rgba::rgb(0xdc, 0x8a, 0xdd),
         ];
-        const GRAY: [Color; 5] = [
-            Color::rgb(0x3d, 0x38, 0x46),
-            Color::rgb(0x5e, 0x5c, 0x64),
-            Color::rgb(0x77, 0x76, 0x7b),
-            Color::rgb(0x9a, 0x99, 0x96),
-            Color::rgb(0xc0, 0xbf, 0xbc),
+        const GRAY: [Rgba; 5] = [
+            Rgba::rgb(0x3d, 0x38, 0x46),
+            Rgba::rgb(0x5e, 0x5c, 0x64),
+            Rgba::rgb(0x77, 0x76, 0x7b),
+            Rgba::rgb(0x9a, 0x99, 0x96),
+            Rgba::rgb(0xc0, 0xbf, 0xbc),
         ];
         const TEXTURES: [Texture; 5] = [
             Texture::Fabric,
@@ -413,17 +413,17 @@ impl Collection {
 }
 
 /// A color mixed with white, by a third.
-pub fn lighter(c: Color) -> Color {
+pub fn lighter(c: Rgba) -> Rgba {
     let mix = |v: u8| (u16::from(v) + (255 - u16::from(v)) / 3) as u8;
-    Color::rgb(mix(c.r), mix(c.g), mix(c.b))
+    Rgba::rgb(mix(c.r), mix(c.g), mix(c.b))
 }
 
 /// A color mixed with black, by a quarter.
-pub fn darker(c: Color) -> Color {
+pub fn darker(c: Rgba) -> Rgba {
     let mix = |v: u8| (u16::from(v) * 3 / 4) as u8;
-    Color {
+    Rgba {
         a: c.a,
-        ..Color::rgb(mix(c.r), mix(c.g), mix(c.b))
+        ..Rgba::rgb(mix(c.r), mix(c.g), mix(c.b))
     }
 }
 
@@ -613,7 +613,7 @@ pub struct Trendline {
     /// A label of its own, shown beside it when not empty.
     pub label: String,
     /// Its color; none for that of the series.
-    pub color: Option<Color>,
+    pub color: Option<Rgba>,
 }
 
 /// The look of a series (GRF-11, GRF-12, GRF-16, GRF-17).
@@ -625,7 +625,7 @@ pub struct SeriesStyle {
     pub opacity: u8,
     /// The outline: width in thousandths of a point and color; none for
     /// no outline.
-    pub stroke: Option<(u32, Color)>,
+    pub stroke: Option<(u32, Rgba)>,
     /// Whether it casts a shadow.
     pub shadow: bool,
     /// The mark of its points.
@@ -638,7 +638,7 @@ pub struct SeriesStyle {
     pub line_width: u32,
     /// For a scatter chart: the color of the points, apart from the line
     /// (GRF-18); none for that of the fill.
-    pub point_color: Option<Color>,
+    pub point_color: Option<Rgba>,
     /// Whether points of a scatter chart are joined by a line.
     pub connect: bool,
     /// The value labels.
@@ -681,7 +681,7 @@ impl SeriesStyle {
     }
 
     /// The main color of the fill.
-    pub fn color(&self) -> Color {
+    pub fn color(&self) -> Rgba {
         match &self.fill {
             SeriesFill::Color(c) => *c,
             SeriesFill::Gradient(_, c) => *c,
@@ -982,7 +982,7 @@ pub struct ChartText {
     /// The size, in thousandths of a point.
     pub size: u32,
     /// The color.
-    pub color: Color,
+    pub color: Rgba,
     /// Bold.
     pub bold: bool,
     /// Italic.
@@ -994,7 +994,7 @@ impl Default for ChartText {
         Self {
             font: "Helvetica Neue".to_owned(),
             size: 10_000,
-            color: Color::rgb(0x24, 0x1f, 0x31),
+            color: Rgba::rgb(0x24, 0x1f, 0x31),
             bold: false,
             italic: false,
         }

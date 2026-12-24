@@ -17,6 +17,7 @@ use std::sync::Arc;
 
 use imbl::OrdMap;
 
+use crate::Rgba;
 use crate::error::ModelError;
 use crate::format::{BorderStyle, CharAttrs, ParaAttrs};
 use crate::id::NodeId;
@@ -27,7 +28,7 @@ use crate::object::{
 use crate::op::Op;
 use crate::style::StyleId;
 use crate::transaction::Edit;
-use crate::units::{Length, Rgba};
+use crate::units::Length;
 
 /// The kind of object that an object style is for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

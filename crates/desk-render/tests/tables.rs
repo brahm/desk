@@ -6,7 +6,7 @@
 use std::process::Command;
 use std::sync::Arc;
 
-use desk_model::table::{Area, Border, BorderSet, Color, Format, Locale, Negative};
+use desk_model::table::{Area, Border, BorderSet, Format, Locale, Negative, Rgba};
 use desk_model::{
     Anchor, Chart, Document, Editor, Frame, Metadata, Object, ObjectKind, PageSetup, Table, Wrap,
 };
@@ -50,9 +50,9 @@ fn document() -> Editor {
     table.set_borders(
         Area::between((0, 0), (3, 2)),
         BorderSet::Outside,
-        Some(Border::solid(2_000, Color::BLACK)),
+        Some(Border::solid(2_000, Rgba::BLACK)),
     );
-    table.style.alternating = Some(Color::rgb(0xee, 0xee, 0xee));
+    table.style.alternating = Some(Rgba::rgb(0xee, 0xee, 0xee));
     let mut chart = Chart::new(desk_model::chart::ChartKind::Column);
     chart.title = Some("Vendas por região".into());
     let mut editor = Editor::new(Document::new_word_processing());

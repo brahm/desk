@@ -13,11 +13,10 @@ use desk_chart::{BarShape, Chart, ChartData, ChartKind};
 use desk_model::{CharAttrs, Document, NodeId};
 use desk_odf as odf;
 use desk_table::{
-    Area, Border, CellFill, CellText, Color, Content, Format, HAlign, LineStyle, Locale, Num,
-    VAlign,
+    Area, Border, CellFill, CellText, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
 };
 
-use super::Source;
+use super::{Source, odf_color, rgba};
 
 /// A table of the model.
 pub(crate) type Table = desk_model::Table;
@@ -72,18 +71,6 @@ fn thousandths(length: odf::Length) -> u32 {
     (length.0 * 1000.0).round().clamp(0.0, f64::from(u32::MAX)) as u32
 }
 
-fn odf_color(c: Color) -> odf::Color {
-    odf::Color {
-        r: c.r,
-        g: c.g,
-        b: c.b,
-    }
-}
-
-fn model_color(c: odf::Color) -> Color {
-    Color::rgb(c.r, c.g, c.b)
-}
-
 fn odf_border(b: Option<Border>) -> Option<odf::Border> {
     let b = b?;
     Some(odf::Border::Line {
@@ -106,7 +93,7 @@ fn model_border(b: Option<odf::Border>) -> Option<Border> {
             color,
         } => Some(Border {
             width: thousandths(width),
-            color: model_color(color),
+            color: rgba(color),
             style: match style {
                 odf::BorderLine::Solid => LineStyle::Solid,
                 odf::BorderLine::Dashed => LineStyle::Dashed,
@@ -592,7 +579,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             let p = &style.properties;
             let t = &p.text;
             let look = &mut target.style;
-            look.fill = p.table.background.map(|c| CellFill::Color(model_color(c)));
+            look.fill = p.table.background.map(|c| CellFill::Color(rgba(c)));
             look.v_align = match p.table.vertical_align.as_deref() {
                 Some("middle") => VAlign::Middle,
                 Some("bottom") => VAlign::Bottom,
@@ -614,7 +601,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                 matches!(t.underline, Some(odf::Line::Single | odf::Line::Double));
             look.text.strike =
                 matches!(t.line_through, Some(odf::Line::Single | odf::Line::Double));
-            look.text.color = t.color.map(model_color);
+            look.text.color = t.color.map(rgba);
             let tp = &p.table;
             table.set_h_border(r, c, model_border(tp.border_top));
             table.set_v_border(r, c, model_border(tp.border_left));
@@ -801,7 +788,7 @@ pub(crate) fn import_chart(
             series.push(chart.style(series.len()));
         }
         if let Some(c) = s.color {
-            series[index].fill = desk_chart::SeriesFill::Color(model_color(c));
+            series[index].fill = desk_chart::SeriesFill::Color(rgba(c));
         }
     }
     chart.series = series;
@@ -812,7 +799,7 @@ pub(crate) fn import_chart(
 /// room in its cells and the font of its text.
 fn template_cell_style(
     name: String,
-    fill: Option<Color>,
+    fill: Option<Rgba>,
     look: &desk_model::TableLook,
 ) -> odf::Style {
     let mut properties = odf::Properties::default();
@@ -842,7 +829,7 @@ pub(crate) fn export_table_styles(document: &Document, out: &mut odf::TextDocume
         let look = &entry.look;
         let s = &look.style;
         let prefix = format!("Desk_Table_Style_{}", i + 1);
-        let mut part = |suffix: &str, fill: Option<Color>| {
+        let mut part = |suffix: &str, fill: Option<Rgba>| {
             let name = format!("{prefix}.{suffix}");
             out.styles
                 .push(template_cell_style(name.clone(), fill, look));
@@ -883,7 +870,7 @@ pub(super) fn import_table_styles(
             continue;
         }
         let fill = |name: &Option<String>| {
-            cell(name).and_then(|s| s.properties.table.background.map(model_color))
+            cell(name).and_then(|s| s.properties.table.background.map(rgba))
         };
         let mut look = desk_model::TableLook::default();
         let s = &mut look.style;

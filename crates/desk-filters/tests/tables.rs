@@ -10,7 +10,7 @@ use desk_chart::{Chart, ChartKind};
 use desk_filters::{read_odt, write_odt};
 use desk_model::{Anchor, Document, Editor, Frame, Object, ObjectKind};
 use desk_odf as odf;
-use desk_table::{Area, CellFill, Color, Content, Format, Negative, Num};
+use desk_table::{Area, CellFill, Content, Format, Negative, Num, Rgba};
 
 fn document() -> Document {
     document_with(|_| {})
@@ -40,7 +40,7 @@ fn document_with(change: impl FnOnce(&mut desk_model::Table)) -> Document {
         thousands: true,
         negative: Negative::Minus,
     };
-    table.cell_mut(1, 0).style.fill = Some(CellFill::Color(Color::rgb(200, 30, 30)));
+    table.cell_mut(1, 0).style.fill = Some(CellFill::Color(Rgba::rgb(200, 30, 30)));
     table.cell_mut(1, 0).style.text.bold = true;
     // A cell whose text does not wrap, kept as fo:wrap-option (B-092).
     table.cell_mut(2, 0).style.wrap = false;
@@ -211,7 +211,7 @@ fn iop_01_other_programs_read_the_cells_and_the_chart() {
     assert!(table.cell(1, 0).style.text.bold);
     assert_eq!(
         table.cell(1, 0).style.fill,
-        Some(CellFill::Color(Color::rgb(200, 30, 30)))
+        Some(CellFill::Color(Rgba::rgb(200, 30, 30)))
     );
     // The comment of the cell is its annotation, and the reply is in it.
     let comment = cell_comment(&after, 2, 2).unwrap();
