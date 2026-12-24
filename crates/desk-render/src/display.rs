@@ -2348,9 +2348,9 @@ pub fn drawing_items(
     items
 }
 
-/// An image gallery (W111): the picture shown, fitted whole into the
-/// frame and centered, over the fill of the object; a light gray frame
-/// while it has no pictures yet.
+/// An image gallery (W111): the picture shown, at its size and its place
+/// in the frame, over the fill of the object; a light gray frame while it
+/// has no pictures yet.
 fn gallery_items(
     gallery: &desk_model::Gallery,
     fill: Option<Paint>,
@@ -2359,7 +2359,7 @@ fn gallery_items(
     let mut items = Vec::new();
     let back = match (&fill, gallery.shown_image()) {
         (Some(fill), _) => Some(fill.clone()),
-        (None, None) => Some(Paint::Color(Rgba::rgb(0xe8, 0xe8, 0xe8))),
+        (None, None) => Some(Paint::Color(Rgba::rgb(0xde, 0xe0, 0xe3))),
         (None, Some(_)) => None,
     };
     if let Some(back) = back {
@@ -2370,20 +2370,17 @@ fn gallery_items(
         });
     }
     if let Some(image) = gallery.shown_image() {
-        let (pw, ph) = (
-            image.picture.width().max(1) as f32,
-            image.picture.height().max(1) as f32,
-        );
-        let scale = (w / pw).min(h / ph);
-        let (iw, ih) = (pw * scale, ph * scale);
+        let (ix, iy, iw, ih) = image
+            .place
+            .area(&image.picture, (f64::from(w), f64::from(h)));
         items.push(Item::Clipped {
             rect: (x, y, w, h),
             items: vec![Item::Image {
                 picture: image.picture.clone(),
-                x: x + (w - iw) / 2.0,
-                y: y + (h - ih) / 2.0,
-                width: iw,
-                height: ih,
+                x: x + ix as f32,
+                y: y + iy as f32,
+                width: iw as f32,
+                height: ih as f32,
             }],
         });
     }

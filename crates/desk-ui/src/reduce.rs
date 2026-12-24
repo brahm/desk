@@ -81,16 +81,6 @@ fn change_objects(object: &mut Object, change: &mut impl FnMut(&mut Object) -> b
     changed
 }
 
-/// The size of a picture that shows whole in a frame of `size`.
-fn fitted(picture: &Picture, size: (f64, f64)) -> (f64, f64) {
-    let (w, h) = (
-        f64::from(picture.width().max(1)),
-        f64::from(picture.height().max(1)),
-    );
-    let scale = (size.0 / w).min(size.1 / h);
-    (w * scale, h * scale)
-}
-
 /// Makes the picture, or the pictures of the gallery, no larger than the
 /// frame shows them.
 fn scale_down(object: &mut Object) -> bool {
@@ -117,8 +107,10 @@ fn scale_down(object: &mut Object) -> bool {
                 .iter()
                 .map(|image| {
                     let mut image = image.clone();
-                    let size = fitted(&image.picture, size);
-                    if let Some(reduced) = desk_render::reduced_picture(&image.picture, None, size)
+                    // Whole, as large as it shows: its place may change.
+                    let (_, _, w, h) = image.place.area(&image.picture, size);
+                    if let Some(reduced) =
+                        desk_render::reduced_picture(&image.picture, None, (w, h))
                     {
                         image.picture = reduced;
                         changed = true;
@@ -771,6 +763,20 @@ mod tests {
                     images: vec![GalleryImage::new(large.clone()); 2].into(),
                     ..Gallery::default()
                 };
+                // One that shows at three times the size of its frame is
+                // left as sharp (B-124-images AC-31).
+                let mut close = GalleryImage::new(large.clone());
+                close.place.scale = 300;
+                let close = Gallery {
+                    images: vec![close].into(),
+                    ..Gallery::default()
+                };
+                put(
+                    &mut document,
+                    anchor,
+                    ObjectKind::Gallery(Arc::new(close)),
+                    50.0,
+                );
                 put(&mut document, anchor, image(), 50.0);
                 let mut inner = Object::new(
                     document.new_id(),

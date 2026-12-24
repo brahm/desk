@@ -57,7 +57,7 @@ pub use drawing::{
     ANIMATION_DURATION, Drawing, DrawingAnimation, DrawingStroke, DrawingTool, FramedStrokes,
     MAX_DRAWING_STROKES, MAX_STROKE_POINTS, NewStroke, drawing_frame,
 };
-pub use gallery::{Gallery, GalleryImage};
+pub use gallery::{Gallery, GalleryImage, ImagePlace};
 pub use model3d::{MAX_PITCH, Model3d, ModelFormat, ModelImport, import_model, pack_gltf};
 mod case_change;
 mod change;

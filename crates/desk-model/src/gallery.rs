@@ -17,6 +17,85 @@ pub struct GalleryImage {
     /// Its own caption, when the gallery gives each picture one; that of
     /// the picture shown is in the captions of the object instead.
     pub caption: Arc<[Paragraph]>,
+    /// Its size and its place in the frame.
+    pub place: ImagePlace,
+}
+
+/// The size and the place of a picture in the frame of its gallery, which
+/// hides what is outside it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ImagePlace {
+    /// The size, in percent of the one that shows the whole picture.
+    pub scale: u16,
+    /// How far the middle of the picture is to the right of that of the
+    /// frame, in ten-thousandths of the width of the frame.
+    pub x: i32,
+    /// How far down it is, in ten-thousandths of the height.
+    pub y: i32,
+}
+
+impl Default for ImagePlace {
+    fn default() -> Self {
+        Self {
+            scale: Self::SCALES.0,
+            x: 0,
+            y: 0,
+        }
+    }
+}
+
+impl ImagePlace {
+    /// The smallest and the largest scale (D-136).
+    pub const SCALES: (u16, u16) = (100, 500);
+
+    /// What `x` and `y` count: this many are the side of the frame.
+    pub const SIDE: f64 = 10_000.0;
+
+    /// Where the picture is, from the top left corner of a frame of `w` by
+    /// `h`: its left, its top, its width and its height. It stays inside
+    /// the frame where it is smaller, and covers it where it is larger.
+    pub fn area(self, picture: &Picture, (w, h): (f64, f64)) -> (f64, f64, f64, f64) {
+        let (pw, ph) = (
+            f64::from(picture.width().max(1)),
+            f64::from(picture.height().max(1)),
+        );
+        let scale = f64::from(self.scale.clamp(Self::SCALES.0, Self::SCALES.1)) / 100.0;
+        let fit = (w / pw).min(h / ph) * scale;
+        let along = |side: f64, frame: f64, moved: i32| {
+            let slack = (side - frame).abs() / 2.0;
+            let moved = f64::from(moved) / Self::SIDE * frame;
+            (frame - side) / 2.0 + moved.clamp(-slack, slack)
+        };
+        let (iw, ih) = (pw * fit, ph * fit);
+        (along(iw, w, self.x), along(ih, h, self.y), iw, ih)
+    }
+
+    /// The same size with the top left corner of the picture at a point of
+    /// the frame, or as near as it goes.
+    pub fn moved_to(self, picture: &Picture, (w, h): (f64, f64), (x, y): (f64, f64)) -> Self {
+        let (_, _, iw, ih) = self.area(picture, (w, h));
+        let part = |at: f64, side: f64, frame: f64| {
+            let slack = (side - frame).abs() / 2.0;
+            let moved = (at - (frame - side) / 2.0).clamp(-slack, slack);
+            (moved / frame.max(f64::MIN_POSITIVE) * Self::SIDE).round() as i32
+        };
+        Self {
+            x: part(x, iw, w),
+            y: part(y, ih, h),
+            ..self
+        }
+    }
+
+    /// The picture at another scale, with the same point of it in the
+    /// middle of the frame where it can be.
+    pub fn scaled(self, picture: &Picture, (w, h): (f64, f64), scale: u16) -> Self {
+        let scale = scale.clamp(Self::SCALES.0, Self::SCALES.1);
+        let (x, y, iw, _) = self.area(picture, (w, h));
+        let to = Self { scale, ..self };
+        let k = to.area(picture, (w, h)).2 / iw.max(f64::MIN_POSITIVE);
+        let (cx, cy) = (w / 2.0, h / 2.0);
+        to.moved_to(picture, (w, h), (cx + (x - cx) * k, cy + (y - cy) * k))
+    }
 }
 
 impl GalleryImage {
@@ -26,6 +105,7 @@ impl GalleryImage {
             picture,
             description: String::new(),
             caption: Arc::from([]),
+            place: ImagePlace::default(),
         }
     }
 }
@@ -538,5 +618,40 @@ mod tests {
             editor.document().story_paragraphs(story)[0].text(),
             "The second"
         );
+    }
+
+    #[test]
+    fn b124_images_ac29_ac31_a_picture_has_a_size_and_a_place_in_the_frame() {
+        let picture = picture(200);
+        let whole = ImagePlace::default();
+        let frame = (300.0, 100.0);
+        // To a hundredth of a point, as a place counts in parts of the side.
+        let at = |place: ImagePlace, frame, (x, y, w, h): (f64, f64, f64, f64)| {
+            let (ax, ay, aw, ah) = place.area(&picture, frame);
+            let far = [ax - x, ay - y, aw - w, ah - h];
+            assert!(far.iter().all(|d| d.abs() < 0.02), "{place:?} {far:?}");
+        };
+        at(whole, frame, (100.0, 0.0, 100.0, 100.0));
+        // Smaller than the frame across, it moves inside it and no further.
+        let left = whole.moved_to(&picture, frame, (-40.0, 30.0));
+        at(left, frame, (0.0, 0.0, 100.0, 100.0));
+        // Larger, it covers the frame.
+        let large = whole.scaled(&picture, frame, 400);
+        at(large, frame, (-50.0, -150.0, 400.0, 400.0));
+        let corner = large.moved_to(&picture, frame, (20.0, 20.0));
+        at(corner, frame, (0.0, 0.0, 400.0, 400.0));
+        // The point in the middle stays there as the size changes, and the
+        // place follows the size of the frame.
+        let near = large.moved_to(&picture, frame, (-100.0, -100.0));
+        let half = near.scaled(&picture, frame, 200);
+        at(half, frame, (25.0, -25.0, 200.0, 200.0));
+        at(near, (600.0, 200.0), (-200.0, -200.0, 800.0, 800.0));
+        // A size out of range is the nearest in it.
+        let huge = ImagePlace {
+            scale: u16::MAX,
+            x: i32::MIN,
+            y: i32::MAX,
+        };
+        at(huge, frame, (-200.0, 0.0, 500.0, 500.0));
     }
 }

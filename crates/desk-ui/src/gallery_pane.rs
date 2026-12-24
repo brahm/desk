@@ -10,7 +10,7 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::{Gallery, NodeId, ObjectKind, Picture};
-use gtk::{gdk, gio, glib};
+use gtk::{gdk, glib};
 
 use crate::bullet_pictures;
 use crate::editing::ObjectInfo;
@@ -137,9 +137,9 @@ impl GalleryGroup {
             }
         });
         let weak = Rc::downgrade(&this);
-        add.connect_clicked(move |button| {
-            if let Some(this) = weak.upgrade() {
-                choose(button, this.editor.clone());
+        add.connect_clicked(move |_| {
+            if let Some(editor) = weak.upgrade().and_then(|this| (this.editor)()) {
+                editor.choose_gallery_images();
             }
         });
         let weak = Rc::downgrade(&this);
@@ -385,26 +385,6 @@ impl GalleryGroup {
 fn dropped_at(from: usize, on: usize, after: bool) -> usize {
     let before = on + usize::from(after);
     if before > from { before - 1 } else { before }
-}
-
-/// Asks for images, and adds them to the selected gallery.
-fn choose(button: &gtk::Button, editor: EditorOf) {
-    let dialog = gtk::FileDialog::builder()
-        .title(tr("Add Images"))
-        .modal(true)
-        .filters(&bullet_pictures::document_picture_filters(false))
-        .build();
-    let window = button.root().and_downcast::<gtk::Window>();
-    dialog.open_multiple(window.as_ref(), gio::Cancellable::NONE, move |result| {
-        let Ok(files) = result else { return };
-        let pictures: Vec<Picture> = (0..files.n_items())
-            .filter_map(|i| files.item(i).and_downcast::<gio::File>())
-            .filter_map(|file| bullet_pictures::document_picture_from_file(&file))
-            .collect();
-        if let Some(editor) = editor() {
-            editor.add_gallery_pictures(pictures);
-        }
-    });
 }
 
 #[cfg(test)]

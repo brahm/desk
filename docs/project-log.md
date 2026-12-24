@@ -4348,6 +4348,57 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-24
+
+#### List the images of a gallery by name in the Gallery tab (#556)
+
+##### What this changes
+
+The Gallery tab of a selected image gallery now follows mockup 212, in Desk Writer, Desk Tables and Desk Slides.
+
+- A gallery has the tabs Gallery and Arrange, as in iWork 16.0. The Style tab goes, and Title and Caption are in Gallery.
+- Caption Text chooses one caption for each image or the same for all.
+- The list has a row for each image, with its picture and the name of its file. The row of the image on the page says Shown.
+- A click on a row shows its image. A drag, or Alt+Up and Alt+Down, moves it.
+- Below the list, the plus button adds images and the minus button takes out the one shown.
+- A new gallery has its caption on. Each new image starts with a caption that says Caption.
+
+A file that is chosen or dropped is now read once. It was read up to three times before Desk knew what it holds (B-203).
+
+This is the fourth pull request of part 6 of C2.
+
+##### Inventory rows and decisions
+
+- W111, T158 and S098 have new tests, on a page, a sheet and a slide. In the surveys, 7 rows of Pages, 7 of Keynote and 4 of Numbers are now the same as the original.
+- `docs/specs/B-124-images.md` has AC-22 to AC-26.
+- B-203 is done. B-289 is new.
+- `docs/phases/C2.md` says what waits for the Mac of the maker, which is not available until about 30 December. No item changes phase.
+
+##### Decisions assumed
+
+- D-135: what a click on a row and the minus button do, the keys that move an image, and the caption of a new image. The Mac was off, so B-289 reads what iWork 16.0 does. The border or the shadow that a gallery of an earlier Desk has stays, with no row to change it.
+
+##### How it was tested
+
+- New tests cover the tab on the three kinds of document, the place of a dropped row, the captions, and the kind of a file by what it holds.
+- The new scenario `images_of_a_gallery` runs in Desk Writer: it shows an image by its row, moves it with the keys, takes it out, and reads the order in the saved file.
+- The tab was captured and compared with mockup 212.
+- The unit tests, the 59 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The file of a gallery does not change.
+
+##### Left undone
+
+- The empty gallery with its drawing and its button, the dots, the arrows at the ends and the scale of an image come in the next pull request of part 6, in C2 (B-124).
+- The reading of the gallery in iWork 16.0 is B-289, in C2.
+- Reapply Slide Layout to Object, in the menu of a gallery on a slide, comes in S1 with the layouts.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the plan of C2, the backlog, the three surveys, the shared functions, the manual in both languages, seven strings in 39 languages, and the records of the pull request before.
+
 ### 2026-12-23
 
 #### Say the name of the file of an image, a movie, a sound and a 3D object (#555)

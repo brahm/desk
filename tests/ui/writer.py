@@ -2985,7 +2985,8 @@ def adjust_the_image(work):
 def images_of_a_gallery(work):
     """The Gallery tab lists the images of a gallery by the names of their
     files: a click shows one, Alt and an arrow move it, and the - button
-    takes it out (B-124, W111)."""
+    takes it out. On the page an arrow steps, and a double click shows a
+    bar that sizes the image in its frame (B-124, W111)."""
     colors = {"south": (60, 120, 180), "team": (180, 90, 60), "harbor": (90, 160, 90)}
     images = b"".join(
         f'<desk:gallery-image xlink:href="Pictures/{n}.png" desk:file-name="{n}.png"/>'.encode()
@@ -3032,6 +3033,37 @@ def images_of_a_gallery(work):
         click_node(remove, name)
         wait_for("the image gone", lambda: showing_named(app, "team.png") is None)
         check("the - button takes out the image shown (W111)", showing_named(app, "2 images"))
+
+        # On the page: the frame starts 96 and 200 points from the corner of
+        # the page, which is 24 pixels inside the view, and the extents count
+        # from inside the borders of the window, 10 more.
+        box = extents(scroll_pane_of(find(app, Atspi.Role.TEXT, name)))
+        left, top = window_origin(name)
+        left += box.x + 34 + 128
+        middle = top + box.y + 34 + 267 + 133
+        click(left + 200, middle, count=2)
+        wait_for("the bar of the gallery", lambda: showing_named(app, "Done"))
+        slider = wait_for("the slider", lambda: showing_named(app, "Size of the Image"))
+        Atspi.Value.set_current_value(slider, Atspi.Value.get_current_value(slider) + 0.301)
+
+        def placed(pattern):
+            press("ctrl+s")
+            return wait_for(pattern, lambda: saved_content(letter, pattern))
+
+        placed('desk:file-name="harbor.png" desk:image-scale="200%"')
+        check("a double click and the slider size the image in its frame (B-124)", True)
+        drag((left + 200, middle), (left + 260, middle))
+        placed('desk:image-scale="200%" desk:image-x="1[0-9.]+%"')
+        check("a drag moves the image in its frame (B-124)", True)
+        press("Escape")
+        wait_for("the end of the mode", lambda: showing_named(app, "Done") is None)
+        check(
+            "the last image has no arrow forward (B-124)",
+            not click(left + 385, middle) and saved(1, "south", "harbor"),
+        )
+        click(left + 15, middle)
+        wait_for("the image before", lambda: saved(0, "south", "harbor"))
+        check("the arrow back shows the image before (B-124)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

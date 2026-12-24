@@ -524,6 +524,26 @@ which other programs draw solid.
   caption of the picture shown is that of the object (`desk:captions`).
   A picture that Desk cannot read is left out.
 
+#### `desk:image-scale`
+
+- Feature: the size of a picture in the frame of its gallery, as the slider
+  under the gallery sets it (PXV-23, B-124).
+- On: `desk:gallery-image`.
+- Value: a percent, from 100, where the frame shows the whole picture, to
+  500. Desk takes the nearest of the two for a value out of them. Absent is
+  100.
+- Fallback: none; other programs show the whole picture.
+
+#### `desk:image-x`, `desk:image-y`
+
+- Feature: the place of the picture in the frame of its gallery.
+- On: `desk:gallery-image`.
+- Value: how far the middle of the picture is to the right of the middle of
+  the frame, and below it, in percent of the width and of the height of the
+  frame. A picture stays inside the frame where it is smaller than it, and
+  covers it where it is larger. Absent is 0.
+- Fallback: none.
+
 #### `desk:shown`
 
 - **On:** `desk:gallery`.

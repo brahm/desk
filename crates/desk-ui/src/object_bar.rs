@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The bar under an object while something in it is edited over the page:
-//! what the pointer does there, or the modes of the mask of an image and
-//! the size of the image, Reset and Done, as the mockups draw it (W114,
-//! B-124-images). It follows the object as the document scrolls and stays
-//! in sight.
+//! what the pointer does there, or the modes of the mask of an image, the
+//! size of the image, also in the frame of a gallery, Reset and Done, as the
+//! mockups draw it (W114, B-124-images). It follows the object as the
+//! document scrolls and stays in sight.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -34,6 +34,9 @@ pub enum Mode {
     /// The mask of an image: whether the drags move the image, and its
     /// size in percent of the width of the mask.
     Mask(bool, f64),
+    /// The image of a gallery, and its size in percent of the one that
+    /// shows it whole.
+    Gallery(u16),
 }
 
 impl Mode {
@@ -45,6 +48,9 @@ impl Mode {
         if editor.instant_alpha_on() {
             return Some(Self::Alpha);
         }
+        if let Some(scale) = editor.gallery_scale() {
+            return Some(Self::Gallery(scale));
+        }
         let (picture, size) = editor.mask_state()?;
         Some(Self::Mask(picture, size))
     }
@@ -55,9 +61,10 @@ pub struct ObjectBar {
     hint: gtk::Label,
     /// Move the Mask and Move the Image.
     held: adw::ToggleGroup,
-    /// The size of the image, from the smallest to the largest by the same
-    /// part at each step.
+    /// The size of the image under a mask, and of the one of a gallery, from
+    /// the smallest to the largest by the same part at each step.
     size: gtk::Scale,
+    scale: gtk::Scale,
     /// Reset of the mask, and of Instant Alpha.
     unmask: gtk::Button,
     restore: gtk::Button,
@@ -108,22 +115,30 @@ impl ObjectBar {
                 editor.hold_masked_picture(held.active_name().as_deref() == Some("image"));
             }
         });
-        let (least, most) = PICTURE_SIZES;
-        let size = gtk::Scale::with_range(
-            gtk::Orientation::Horizontal,
-            least.log10(),
-            most.log10(),
-            0.02,
+        let slider = |(least, most): (f64, f64), resize: fn(&TextEditor, f64)| {
+            let size = gtk::Scale::with_range(
+                gtk::Orientation::Horizontal,
+                least.log10(),
+                most.log10(),
+                0.02,
+            );
+            size.set_width_request(110);
+            size.set_tooltip_text(Some(&tr("Size of the Image")));
+            size.update_property(&[gtk::accessible::Property::Label(&tr("Size of the Image"))]);
+            let (setting, of) = (updating.clone(), editor.clone());
+            size.connect_value_changed(move |size| {
+                if let Some(editor) = of().filter(|_| !setting.get()) {
+                    resize(&editor, 10_f64.powf(size.value()));
+                }
+            });
+            size
+        };
+        let size = slider(PICTURE_SIZES, TextEditor::scale_masked_picture);
+        let (least, most) = desk_model::ImagePlace::SCALES;
+        let scale = slider(
+            (f64::from(least), f64::from(most)),
+            TextEditor::scale_gallery_image,
         );
-        size.set_width_request(110);
-        size.set_tooltip_text(Some(&tr("Size of the Image")));
-        size.update_property(&[gtk::accessible::Property::Label(&tr("Size of the Image"))]);
-        let setting = updating.clone();
-        size.connect_value_changed(move |size| {
-            if let Some(editor) = editor().filter(|_| !setting.get()) {
-                editor.scale_masked_picture(10_f64.powf(size.value()));
-            }
-        });
         let reset = |action: &str| {
             gtk::Button::builder()
                 .label(tr("_Reset"))
@@ -136,6 +151,7 @@ impl ObjectBar {
         bar.append(&hint);
         bar.append(&held);
         bar.append(&size);
+        bar.append(&scale);
         bar.append(&unmask);
         bar.append(&restore);
         bar.append(&done);
@@ -161,6 +177,7 @@ impl ObjectBar {
             hint,
             held,
             size,
+            scale,
             unmask,
             restore,
             updating,
@@ -176,7 +193,7 @@ impl ObjectBar {
                 tr("Double-click a point to change its line. Drag a small point to add one.")
             }
             Mode::Alpha => tr("Click a color, and drag to take out more or less"),
-            Mode::Mask(..) => String::new(),
+            Mode::Mask(..) | Mode::Gallery(_) => String::new(),
         };
         self.hint.set_label(&hint);
         self.hint.set_visible(!hint.is_empty());
@@ -185,24 +202,33 @@ impl ObjectBar {
         self.held.set_visible(masking);
         self.size.set_visible(masking);
         self.unmask.set_visible(masking);
-        if let Mode::Mask(picture, size) = mode {
-            self.updating.set(true);
-            let held = if picture { "image" } else { "mask" };
-            self.held.set_active_name(Some(held));
-            let at = size.max(1.0).log10();
-            if (self.size.value() - at).abs() > 0.001 {
-                self.size.set_value(at);
+        self.scale.set_visible(matches!(mode, Mode::Gallery(_)));
+        self.updating.set(true);
+        match mode {
+            Mode::Mask(picture, size) => {
+                let held = if picture { "image" } else { "mask" };
+                self.held.set_active_name(Some(held));
+                show_size(&self.size, size);
             }
-            let percent = format!("{size:.0}\u{a0}%");
-            self.size
-                .update_property(&[gtk::accessible::Property::ValueText(&percent)]);
-            self.updating.set(false);
+            Mode::Gallery(scale) => show_size(&self.scale, f64::from(scale)),
+            Mode::Points | Mode::Alpha => {}
         }
+        self.updating.set(false);
         // The object may have moved or changed its size.
         if let Some(overlay) = self.bar.parent() {
             overlay.queue_allocate();
         }
     }
+}
+
+/// Shows a size, in percent, on a slider of the bar.
+fn show_size(slider: &gtk::Scale, size: f64) {
+    let at = size.max(1.0).log10();
+    if (slider.value() - at).abs() > 0.001 {
+        slider.set_value(at);
+    }
+    let percent = format!("{size:.0}\u{a0}%");
+    slider.update_property(&[gtk::accessible::Property::ValueText(&percent)]);
 }
 
 /// Where the bar goes: under the middle of what is selected.

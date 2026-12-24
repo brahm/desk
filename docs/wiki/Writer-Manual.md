@@ -354,7 +354,7 @@ Double-click a shape to type text in it. Double-click its border, or choose *Mak
 - Mask with a shape. *Mask with Shape* crops the picture to a star, an oval or another shape, whose green points still work. With a picture and a shape selected, *Mask with Selection* uses that shape.
 - Instant Alpha. Drag over a colour of the picture to make it transparent, such as the sky behind a building. *Reset*, in the bar below the picture, brings the colours back.
 - Description. Type what the picture shows, for those who use a screen reader. It is kept when you save and export.
-- Image gallery. *Insert › Image Gallery* holds several pictures in one place, with arrows to go through them and a caption for each. The *Gallery* tab lists them: click one to show it, drag it to another place, and use *+* and *−* to add pictures or take out the one shown.
+- Image gallery. *Insert › Image Gallery* holds several pictures in one place, with a caption for each. Drop pictures on it, or click its *+* button. While it is selected, the arrows and the dots go through the pictures. Double-click it to size the picture in the frame with the slider and drag it to its place, then click *Done*. The *Gallery* tab lists them: click one to show it, drag it to another place, and use *+* and *−* to add pictures or take out the one shown.
 
 ### Sound, movies and 3D objects
 

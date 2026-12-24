@@ -630,6 +630,13 @@ pub struct GalleryImage {
     pub file_name: Option<String>,
     /// The `text:p` children: its own caption.
     pub caption: Vec<Paragraph>,
+    /// `desk:image-scale`, in percent of the size that shows it whole.
+    pub scale: Option<f64>,
+    /// `desk:image-x`: how far its middle is to the right of that of the
+    /// frame, in percent of the width of the frame.
+    pub x: Option<f64>,
+    /// `desk:image-y`: how far down it is, in percent of the height.
+    pub y: Option<f64>,
 }
 
 /// The most pictures of a gallery that are read, against hostile files.
@@ -1182,6 +1189,9 @@ fn draw_object_at(
                             .filter(|p| p.name.is(TEXT, "p") || p.name.is(TEXT, "h"))
                             .map(paragraph)
                             .collect(),
+                        scale: i.attr(DESK, "image-scale").and_then(parse_percent),
+                        x: i.attr(DESK, "image-x").and_then(parse_percent),
+                        y: i.attr(DESK, "image-y").and_then(parse_percent),
                     });
                 }
                 DrawKind::Gallery {
@@ -1667,6 +1677,15 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                     w.attr("desk:description", &image.description);
                 }
                 w.attr_opt("desk:file-name", image.file_name.as_deref());
+                for (name, value) in [
+                    ("desk:image-scale", image.scale),
+                    ("desk:image-x", image.x),
+                    ("desk:image-y", image.y),
+                ] {
+                    if let Some(value) = value {
+                        w.attr(name, &format!("{}%", decimal(value)));
+                    }
+                }
                 for p in &image.caption {
                     paragraph(w, p);
                 }

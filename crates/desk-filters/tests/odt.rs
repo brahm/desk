@@ -6463,6 +6463,23 @@ fn w111_a_gallery_keeps_its_pictures_descriptions_and_captions() {
         .edit("Next", |edit| edit.show_gallery_image(id, 1))
         .unwrap();
     caption(&mut editor, "Second");
+    // The size and the place of the picture in the frame (B-124-images AC-31).
+    let place = desk_model::ImagePlace {
+        scale: 250,
+        x: -1_234,
+        y: 5_005,
+    };
+    editor
+        .edit("Place", |edit| {
+            let mut object = edit.document().objects().get(id).unwrap().clone();
+            let mut gallery = object.gallery().unwrap().clone();
+            let mut images = gallery.images.to_vec();
+            images[1].place = place;
+            gallery.images = images.into();
+            object.kind = ObjectKind::Gallery(gallery.into());
+            edit.replace_object(object)
+        })
+        .unwrap();
     let bytes = write_odt(editor.document()).unwrap();
     keep("w111-gallery.odt", &bytes);
     let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
@@ -6486,6 +6503,31 @@ fn w111_a_gallery_keeps_its_pictures_descriptions_and_captions() {
     assert_eq!(gallery.images[1].picture.name, svg.name);
     assert_eq!(gallery.images[0].picture.name, None);
     assert_eq!(gallery.images[1].description, "A blue square");
+    assert_eq!(gallery.images[1].place, place);
+    assert_eq!(gallery.images[0].place, desk_model::ImagePlace::default());
+    assert_eq!(content.matches("desk:image-scale").count(), 1);
+    // A size and a place that are not ones are the nearest that are.
+    for (scale, of_scale, x, of_x) in [
+        ("9e9%", 500, "-9e9%", -100_000),
+        ("0%", 100, "NaN%", 0),
+        ("wide", 100, "", 0),
+    ] {
+        let odd = content
+            .replace(
+                r#"desk:image-scale="250%""#,
+                &format!(r#"desk:image-scale="{scale}""#),
+            )
+            .replace(
+                r#"desk:image-x="-12.34%""#,
+                &format!(r#"desk:image-x="{x}""#),
+            );
+        assert_ne!(odd, content);
+        let bytes = with_stream(&bytes, "content.xml", |_| odd.clone());
+        let read = read_odt(&bytes).unwrap();
+        let object = read.objects().iter().next().unwrap();
+        let read = object.gallery().unwrap().images[1].place;
+        assert_eq!((read.scale, read.x, read.y), (of_scale, of_x, 5_005));
+    }
     assert_eq!(gallery.images[0].caption[0].text(), "First");
     let id = object.id;
     let story = Story::Caption {

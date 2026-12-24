@@ -999,6 +999,21 @@ fn custom_shape(shape: &str) -> Shape {
     }
 }
 
+/// The size and the place that a file gives a picture of a gallery.
+fn gallery_place(image: &odf::GalleryImage) -> desk_model::ImagePlace {
+    let whole = desk_model::ImagePlace::default();
+    let (least, most) = desk_model::ImagePlace::SCALES;
+    let part =
+        |at: Option<f64>| (at.unwrap_or(0.0).clamp(-1_000.0, 1_000.0) * 100.0).round() as i32;
+    desk_model::ImagePlace {
+        scale: image.scale.map_or(whole.scale, |scale| {
+            scale.round().clamp(f64::from(least), f64::from(most)) as u16
+        }),
+        x: part(image.x),
+        y: part(image.y),
+    }
+}
+
 /// The kind of an object, or none when Desk cannot hold it, as a picture
 /// that it cannot read.
 fn kind(
@@ -1134,6 +1149,7 @@ fn kind(
                     picture,
                     description: image.description.clone(),
                     caption: Arc::from(caption),
+                    place: gallery_place(image),
                 });
             }
             let gallery = desk_model::Gallery {
@@ -3159,6 +3175,11 @@ impl Exporter<'_> {
                             Some(caption) if i == shown => caption,
                             _ => &image.caption,
                         };
+                        // Only what is not as in a new gallery is written.
+                        let (place, whole) = (image.place, desk_model::ImagePlace::default());
+                        let part = |at: i32, usual: i32, of: f64| {
+                            (at != usual).then(|| f64::from(at) / of)
+                        };
                         odf::GalleryImage {
                             href: self.picture(&image.picture),
                             description: image.description.clone(),
@@ -3171,6 +3192,9 @@ impl Exporter<'_> {
                             } else {
                                 Vec::new()
                             },
+                            scale: part(place.scale.into(), whole.scale.into(), 1.0),
+                            x: part(place.x, whole.x, 100.0),
+                            y: part(place.y, whole.y, 100.0),
                         }
                     })
                     .collect();

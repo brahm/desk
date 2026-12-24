@@ -122,7 +122,7 @@ W107	pages	Done	W4	SF-20	Canvas	0	0	0	0	refactor	It works on a page, which serve
 W108	pages	Done	W4	SF-26	Canvas	44	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Images 🌐💲 (in 15)
 W109	pages	Done	W4	SF-26	Canvas	18	0	4	0	review	Not run on screen: PS-1926 Reset Background (off); PS-3139 Reset Background (off); PS-3178 Reset Background (off); and 1 more.	B-133	Remove background 🤖 (in 15)
 W110	pages	Done	W4	SF-26	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Image adjustments
-W111	pages	Done	W4	SF-27	Canvas	7	2	1	0	adjust	Differ or are absent: PS-1645 Empty: a grey rectangle with a drawing of an image, the text Drag imag; PS-1646 With images: one image at a time, a round arrow on each side that has .	B-124 B-133	Image gallery
+W111	pages	Done	W4	SF-27	Canvas	9	0	1	0	review	Not run on screen: PS-0162 Image Gallery.	B-133	Image gallery
 W113	pages	Done	W4	SF-22	Canvas	103	1	7	0	adjust	Differ or are absent: PS-2638 The search of the window on the Shapes tab: what it matches and how it.	B-124 B-133	Shapes 🤖💲 (in 15)
 W114	pages	Done	done	SF-23	Canvas	36	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Edit points and curves
 W115	pages	Done	done	SF-25	Canvas	20	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lines and connections
@@ -274,6 +274,7 @@ T154	numbers	Started	C3	SF-43	Text	2	2	0	18	adjust	The app does not use it yet, 
 T155	numbers	Started	C2	SF-26	Canvas	9	0	1	5	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-127 B-133	Images 🌐💲 (in 15)
 T156	numbers	Started	C2	SF-26	Canvas	4	0	0	1	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-127 B-133	Remove background 🤖 (in 15)
 T157	numbers	Done	C2	SF-26	Canvas	7	0	0	2	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
+T158	numbers	Done	C2	SF-27	Canvas	4	0	1	1	review	Not run on screen: NS-0101 Image Gallery.	-	Image gallery
 T160	numbers	Started	C2	SF-21	Canvas	2	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
 T161	numbers	Started	C2	SF-23	Canvas	18	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124	Edit points and curves
 T162	numbers	Done	C2	SF-25	Canvas	7	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
@@ -356,6 +357,7 @@ S094	keynote	Started	C3	SF-35	Text	0	0	0	3	adjust	The app does not use it yet, s
 S095	keynote	Started	C2	SF-26	Canvas	10	0	0	10	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-127 B-133	Images 🌐💲 (in 15)
 S096	keynote	Started	C2	SF-26	Canvas	3	0	0	1	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-127 B-133	Remove background 🤖 (in 15)
 S097	keynote	Done	C2	SF-26	Canvas	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
+S098	keynote	Done	C2	SF-27	Canvas	8	1	0	2	adjust	Differ or are absent: KS-0794 The items of order, alignment and editing; Add Link; Reapply Slide Lay.	B-124	Image gallery
 S101	keynote	Started	C2	SF-21	Canvas	2	0	0	11	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
 S102	keynote	Started	C2	SF-23	Canvas	14	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124	Edit points and curves
 S103	keynote	Done	C2	SF-25	Canvas	9	1	0	1	adjust	Differ or are absent: KS-1411 Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, .	B-124	Lines and connections

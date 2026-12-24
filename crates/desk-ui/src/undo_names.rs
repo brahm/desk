@@ -112,6 +112,7 @@ const NAMES: &[&str] = &[
     n_("Add Images"),
     n_("Show Image"),
     n_("Move Image"),
+    n_("Place Image"),
     n_("Remove Image"),
     n_("Image Description"),
     n_("Caption for Each Image"),
