@@ -13,92 +13,72 @@ use std::sync::Arc;
 use adw::prelude::*;
 use desk_model::{MAX_PITCH, ObjectKind};
 
-use crate::compact;
 use crate::editing::ObjectInfo;
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
 use crate::replace_file;
+use crate::rows;
 
 /// The 3D Object group of the Inspector.
 pub struct ModelGroup {
-    group: compact::Group,
+    group: rows::Group,
     /// The name of the file, and Replace.
-    file: compact::ActionRow,
-    yaw: compact::SpinRow,
-    pitch: compact::SpinRow,
-    roll: compact::SpinRow,
-    animation: compact::ActionRow,
-    play: gtk::Button,
+    file: adw::ActionRow,
+    yaw: rows::SpinRow,
+    pitch: rows::SpinRow,
+    roll: rows::SpinRow,
+    animation: adw::ActionRow,
+    /// What a press of Animation does now.
+    play: gtk::Label,
     /// The file last shown, and whether its model moves, so that it is
     /// read once.
     moves: RefCell<Option<(Arc<[u8]>, bool)>>,
-    description: compact::EntryRow,
+    description: rows::EntryRow,
+    description_group: rows::Group,
     editor: EditorOf,
     updating: Cell<bool>,
 }
 
 impl ModelGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let group = compact::Group::builder().title(tr("3D Object")).build();
-        let file = replace_file::compact_row(editor.clone(), replace_file::Replaced::Model);
+        let group = rows::Group::builder().title(tr("3D Object")).build();
+        let file = replace_file::row(editor.clone(), replace_file::Replaced::Model);
         group.add(&file);
-        let yaw = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
+        let yaw = rows::SpinRow::with_range(-180.0, 180.0, 5.0);
         yaw.set_title(&tr("Turn"));
-        yaw.set_unit(
-            compact::Unit::Degrees,
-            &tr("Degrees about the vertical axis"),
-        );
+        yaw.set_unit(rows::Unit::Degrees, &tr("Degrees about the vertical axis"));
         yaw.set_digits(1);
         group.add(&yaw);
         let most = f64::from(MAX_PITCH) / 100.0;
-        let pitch = compact::SpinRow::with_range(-most, most, 5.0);
+        let pitch = rows::SpinRow::with_range(-most, most, 5.0);
         pitch.set_title(&tr("Tip"));
         pitch.set_unit(
-            compact::Unit::Degrees,
+            rows::Unit::Degrees,
             &tr("Degrees about the horizontal axis"),
         );
         pitch.set_digits(1);
         group.add(&pitch);
         // Z-Axis of the 3D Object tab of Pages 15.4.
-        let roll = compact::SpinRow::with_range(-180.0, 180.0, 5.0);
+        let roll = rows::SpinRow::with_range(-180.0, 180.0, 5.0);
         roll.set_title(&tr("Roll"));
         roll.set_unit(
-            compact::Unit::Degrees,
+            rows::Unit::Degrees,
             &tr("Degrees about the axis toward you"),
         );
         roll.set_digits(1);
         group.add(&roll);
-        let reset = gtk::Button::builder()
-            .label(tr("_Reset"))
-            .use_underline(true)
-            .action_name("win.reset-model-rotation")
-            .valign(gtk::Align::Center)
-            .build();
-        let rotation = compact::ActionRow::builder()
-            .title(tr("Reset Rotation"))
-            .subtitle(tr("Or drag the handle in the middle to turn it"))
-            .activatable_widget(&reset)
-            .build();
-        rotation.add_suffix(&reset);
+        let rotation = rows::command(&tr("Reset Rotation"), &tr("Reset"));
+        rotation.set_tooltip_text(Some(&tr("Or drag the handle in the middle to turn it")));
+        rotation.set_action_name(Some("win.reset-model-rotation"));
         group.add(&rotation);
-        let play = gtk::Button::builder()
-            .label(tr("_Play"))
-            .use_underline(true)
-            .action_name("win.play-model-animation")
-            .valign(gtk::Align::Center)
-            .build();
-        let animation = compact::ActionRow::builder()
-            .title(tr("Animation"))
-            .subtitle(tr("Plays how the object moves, over and over"))
-            .activatable_widget(&play)
-            .build();
-        animation.add_suffix(&play);
+        let (animation, play) = rows::command_saying(&tr("Animation"), &tr("Play"));
+        animation.set_subtitle(&tr("Plays how the object moves, over and over"));
+        animation.set_action_name(Some("win.play-model-animation"));
         group.add(&animation);
-        let description = compact::EntryRow::builder()
-            .title(tr("Description"))
-            .build();
+        let description = rows::EntryRow::builder().title(tr("Description")).build();
         description.set_subtitle(&tr("Says what it shows, for those who cannot see it"));
-        group.add(&description);
+        let description_group = rows::Group::builder().title(tr("Description")).build();
+        description_group.add(&description);
         let this = Rc::new(Self {
             group,
             file,
@@ -109,6 +89,7 @@ impl ModelGroup {
             play,
             moves: RefCell::new(None),
             description,
+            description_group,
             editor,
             updating: Cell::new(false),
         });
@@ -149,9 +130,9 @@ impl ModelGroup {
         this
     }
 
-    /// The group, to put in the Inspector.
-    pub fn group(&self) -> &compact::Group {
-        &self.group
+    /// The groups, to put in the Inspector.
+    pub fn groups(&self) -> [&rows::Group; 2] {
+        [&self.group, &self.description_group]
     }
 
     /// Turns the selected model as the rows say.
@@ -159,7 +140,7 @@ impl ModelGroup {
         if self.updating.get() {
             return;
         }
-        let centi = |row: &compact::SpinRow| (row.value() * 100.0).round() as i32;
+        let centi = |row: &rows::SpinRow| (row.value() * 100.0).round() as i32;
         if let Some(editor) = (self.editor)() {
             editor.turn_selected_model(
                 "Rotate 3D Object",
@@ -173,13 +154,15 @@ impl ModelGroup {
     /// Shows the selected 3D object, or hides the group when none is.
     pub fn show(&self, info: Option<&ObjectInfo>) {
         let model = info.and_then(|i| i.object.model()).cloned();
-        self.group.set_visible(model.is_some());
+        for group in self.groups() {
+            group.set_visible(model.is_some());
+        }
         let (Some(info), Some(model)) = (info, model) else {
             return;
         };
-        self.group
-            .widget()
-            .set_sensitive(info.count == 1 && !info.object.locked);
+        for group in self.groups() {
+            group.set_sensitive(info.count == 1 && !info.object.locked);
+        }
         self.updating.set(true);
         let extension = model.format().extension();
         self.file
@@ -201,7 +184,7 @@ impl ModelGroup {
         self.animation.set_visible(moves);
         let playing = (self.editor)().is_some_and(|e| e.model_playing());
         self.play
-            .set_label(&if playing { tr("_Pause") } else { tr("_Play") });
+            .set_label(&if playing { tr("Pause") } else { tr("Play") });
         let description = model.description.as_deref().unwrap_or_default();
         if self.description.text() != description {
             self.description.set_text(description);

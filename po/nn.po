@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-24 01:28+0000\n"
+"POT-Creation-Date: 2026-12-24 02:50+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Norwegian Nynorsk\n"
@@ -91,7 +91,7 @@ msgid "Tables and Charts"
 msgstr "Tabellar og diagram"
 
 #: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:746
-#: crates/desk-ui/src/table_pane.rs:414 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/table_pane.rs:412 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "Tabellstilar"
 
@@ -319,7 +319,7 @@ msgid_plural "{n} cells"
 msgstr[0] "{n} celle"
 msgstr[1] "{n} celler"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:302
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:300
 #: crates/desk-ui/src/undo_names.rs:164
 msgid "Sort"
 msgstr "Sorter"
@@ -361,8 +361,8 @@ msgstr "Diagram"
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:624 crates/desk-ui/src/export.rs:636
 #: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:500
-#: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:85
-#: crates/desk-ui/src/links_pane.rs:611 crates/desk-ui/src/shape_library.rs:702
+#: crates/desk-ui/src/inspector.rs:171 crates/desk-ui/src/links_pane.rs:84
+#: crates/desk-ui/src/links_pane.rs:601 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokument"
@@ -615,14 +615,14 @@ msgstr "_Dupliser"
 msgid "Chart"
 msgstr "Diagram"
 
-#: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/arrange_pane.rs:255
+#: crates/desk-ui/src/access.rs:38 crates/desk-ui/src/arrange_pane.rs:254
 #: crates/desk-ui/src/inspector.rs:120
 msgctxt "inspector title"
 msgid "Group"
 msgstr "Gruppe"
 
 #: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:116
-#: crates/desk-ui/src/objects_pane.rs:62
+#: crates/desk-ui/src/objects_pane.rs:63
 #: crates/desk-ui/src/window/header.rs:106
 msgid "Text Box"
 msgstr "Tekstboks"
@@ -695,42 +695,42 @@ msgstr "Forbetra"
 msgid "Adjust Image"
 msgstr "Juster biletet"
 
-#: crates/desk-ui/src/arrange_pane.rs:104
+#: crates/desk-ui/src/arrange_pane.rs:103
 msgid "Straight"
 msgstr "Rett"
 
-#: crates/desk-ui/src/arrange_pane.rs:105
+#: crates/desk-ui/src/arrange_pane.rs:104
 msgid "Curved"
 msgstr "Boga"
 
-#: crates/desk-ui/src/arrange_pane.rs:109
+#: crates/desk-ui/src/arrange_pane.rs:108
 msgid "Corner"
 msgstr "Vinkla"
 
-#: crates/desk-ui/src/arrange_pane.rs:232 crates/desk-ui/src/formatting.rs:331
+#: crates/desk-ui/src/arrange_pane.rs:231 crates/desk-ui/src/formatting.rs:331
 #: crates/desk-ui/src/inspector.rs:128 crates/desk-ui/src/window.rs:4507
 msgid "Arrange"
 msgstr "Ordna"
 
-#: crates/desk-ui/src/arrange_pane.rs:234
+#: crates/desk-ui/src/arrange_pane.rs:233
 msgid "Order"
 msgstr "Rekkjefølgje"
 
-#: crates/desk-ui/src/arrange_pane.rs:245
-#: crates/desk-ui/src/arrange_pane.rs:248
-#: crates/desk-ui/src/arrange_pane.rs:250
+#: crates/desk-ui/src/arrange_pane.rs:244
+#: crates/desk-ui/src/arrange_pane.rs:247
+#: crates/desk-ui/src/arrange_pane.rs:249
 msgid "Align, Distribute and Flip"
 msgstr "Juster, fordel og spegelvend"
 
-#: crates/desk-ui/src/arrange_pane.rs:261
+#: crates/desk-ui/src/arrange_pane.rs:260
 msgid "Locked"
 msgstr "Låst"
 
-#: crates/desk-ui/src/arrange_pane.rs:262
+#: crates/desk-ui/src/arrange_pane.rs:261
 msgid "Cannot be moved, resized or deleted"
 msgstr "Kan ikkje flyttast, endrast i storleik eller slettast"
 
-#: crates/desk-ui/src/arrange_pane.rs:268
+#: crates/desk-ui/src/arrange_pane.rs:267
 #: crates/desk-ui/src/arrange_pane.rs:283
 msgid "Connection"
 msgstr "Samband"
@@ -748,7 +748,7 @@ msgid "Points from the object the line joins"
 msgstr "Punkt frå objektet linja knyter til"
 
 #: crates/desk-ui/src/arrange_pane.rs:293
-#: crates/desk-ui/src/arrange_pane.rs:719
+#: crates/desk-ui/src/arrange_pane.rs:712
 msgid "Metrics"
 msgstr "Mål"
 
@@ -789,20 +789,20 @@ msgstr "Start Y"
 msgid "Constrain Proportions"
 msgstr "Behald proporsjonar"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:256
-#: crates/desk-ui/src/compact.rs:548 crates/desk-ui/src/fill_rows.rs:86
-#: crates/desk-ui/src/object_styles_pane.rs:314 crates/desk-ui/src/ready.rs:590
-#: crates/desk-ui/src/rows.rs:79
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/fill_rows.rs:86
+#: crates/desk-ui/src/object_styles_pane.rs:309 crates/desk-ui/src/ready.rs:586
+#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:370
+#: crates/desk-ui/src/rows/pane.rs:174
 msgid "Different Values"
 msgstr "Ulike verdiar"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
-#: crates/desk-ui/src/export.rs:83
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/export.rs:83
+#: crates/desk-ui/src/rows/pane.rs:448
 msgid "Off"
 msgstr "Av"
 
-#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/compact.rs:650
-#: crates/desk-ui/src/export.rs:82 crates/desk-ui/src/review_bar.rs:146
+#: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/export.rs:82
+#: crates/desk-ui/src/review_bar.rs:146 crates/desk-ui/src/rows/pane.rs:448
 msgid "On"
 msgstr "På"
 
@@ -811,99 +811,99 @@ msgstr "På"
 msgid "Original Size"
 msgstr "Opphavleg storleik"
 
-#: crates/desk-ui/src/arrange_pane.rs:311
+#: crates/desk-ui/src/arrange_pane.rs:307
 msgid "The size it was made at"
 msgstr "Storleiken den vart laga i"
 
-#: crates/desk-ui/src/arrange_pane.rs:317 crates/desk-ui/src/undo_names.rs:294
+#: crates/desk-ui/src/arrange_pane.rs:310 crates/desk-ui/src/undo_names.rs:294
 msgid "Rotate"
 msgstr "Roter"
 
-#: crates/desk-ui/src/arrange_pane.rs:318 crates/desk-ui/src/chart_pane.rs:473
+#: crates/desk-ui/src/arrange_pane.rs:311 crates/desk-ui/src/chart_pane.rs:473
 #: crates/desk-ui/src/chart_pane.rs:504 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/graphic_pane.rs:235
-#: crates/desk-ui/src/shape_pane.rs:172
+#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/graphic_pane.rs:227
+#: crates/desk-ui/src/shape_pane.rs:170
 msgid "Degrees, counterclockwise"
 msgstr "Grader, mot klokka"
 
-#: crates/desk-ui/src/arrange_pane.rs:321
+#: crates/desk-ui/src/arrange_pane.rs:314
 msgid "Flip"
 msgstr "Spegelvend"
 
-#: crates/desk-ui/src/arrange_pane.rs:339
-#: crates/desk-ui/src/arrange_pane.rs:343
+#: crates/desk-ui/src/arrange_pane.rs:332
+#: crates/desk-ui/src/arrange_pane.rs:336
 msgid "Wrap"
 msgstr "Tekstbryting"
 
-#: crates/desk-ui/src/arrange_pane.rs:340
+#: crates/desk-ui/src/arrange_pane.rs:333
 msgid "Inline with Text"
 msgstr "På linje med tekst"
 
-#: crates/desk-ui/src/arrange_pane.rs:341
+#: crates/desk-ui/src/arrange_pane.rs:334
 msgid "Moves with the text, as a character"
 msgstr "Flyttar seg med teksten, som eit teikn"
 
-#: crates/desk-ui/src/arrange_pane.rs:345 crates/desk-ui/src/format_pane.rs:48
+#: crates/desk-ui/src/arrange_pane.rs:338 crates/desk-ui/src/format_pane.rs:48
 #: crates/desk-ui/src/preferences.rs:1072 crates/desk-ui/src/table_pane.rs:27
-#: crates/desk-ui/src/table_pane.rs:374
+#: crates/desk-ui/src/table_pane.rs:372
 msgid "Automatic"
 msgstr "Automatisk"
 
-#: crates/desk-ui/src/arrange_pane.rs:346
+#: crates/desk-ui/src/arrange_pane.rs:339
 msgid "Both Sides"
 msgstr "Begge sider"
 
-#: crates/desk-ui/src/arrange_pane.rs:347 crates/desk-ui/src/format_pane.rs:50
+#: crates/desk-ui/src/arrange_pane.rs:340 crates/desk-ui/src/format_pane.rs:50
 msgid "Largest Side"
 msgstr "Største side"
 
-#: crates/desk-ui/src/arrange_pane.rs:348 crates/desk-ui/src/format_pane.rs:51
+#: crates/desk-ui/src/arrange_pane.rs:341 crates/desk-ui/src/format_pane.rs:51
 msgid "Left Side"
 msgstr "Venstre side"
 
-#: crates/desk-ui/src/arrange_pane.rs:349 crates/desk-ui/src/format_pane.rs:52
+#: crates/desk-ui/src/arrange_pane.rs:342 crates/desk-ui/src/format_pane.rs:52
 msgid "Right Side"
 msgstr "Høgre side"
 
-#: crates/desk-ui/src/arrange_pane.rs:350 crates/desk-ui/src/format_pane.rs:53
+#: crates/desk-ui/src/arrange_pane.rs:343 crates/desk-ui/src/format_pane.rs:53
 msgid "Above and Below"
 msgstr "Over og under"
 
-#: crates/desk-ui/src/arrange_pane.rs:351
+#: crates/desk-ui/src/arrange_pane.rs:344
 msgid "In Front of the Text"
 msgstr "Framfor teksten"
 
-#: crates/desk-ui/src/arrange_pane.rs:352
+#: crates/desk-ui/src/arrange_pane.rs:345
 msgid "Behind the Text"
 msgstr "Bak teksten"
 
-#: crates/desk-ui/src/arrange_pane.rs:355
+#: crates/desk-ui/src/arrange_pane.rs:348
 msgid "Tight"
 msgstr "Tett"
 
-#: crates/desk-ui/src/arrange_pane.rs:357
+#: crates/desk-ui/src/arrange_pane.rs:350
 msgid "Around the outline of a shape or the opaque part of a picture"
 msgstr ""
 "Rundt omrisset av ein figur eller den ugjennomsiktige delen av eit bilete"
 
-#: crates/desk-ui/src/arrange_pane.rs:359
+#: crates/desk-ui/src/arrange_pane.rs:352
 msgid "Alpha"
 msgstr "Alfa"
 
-#: crates/desk-ui/src/arrange_pane.rs:363
+#: crates/desk-ui/src/arrange_pane.rs:356
 msgid "How opaque the picture must be for the text to go around it, in percent"
 msgstr ""
 "Kor ugjennomsiktig biletet må vera for at teksten skal gå rundt det, i "
 "prosent"
 
-#: crates/desk-ui/src/arrange_pane.rs:365
+#: crates/desk-ui/src/arrange_pane.rs:358
 msgid "Extra Space"
 msgstr "Ekstra mellomrom"
 
-#: crates/desk-ui/src/arrange_pane.rs:372
-#: crates/desk-ui/src/arrange_pane.rs:375
-#: crates/desk-ui/src/arrange_pane.rs:378
-#: crates/desk-ui/src/arrange_pane.rs:381
+#: crates/desk-ui/src/arrange_pane.rs:365
+#: crates/desk-ui/src/arrange_pane.rs:368
+#: crates/desk-ui/src/arrange_pane.rs:371
+#: crates/desk-ui/src/arrange_pane.rs:374
 #: crates/desk-ui/src/document_controls.rs:155
 #: crates/desk-ui/src/format_pane.rs:154 crates/desk-ui/src/format_pane.rs:157
 #: crates/desk-ui/src/format_pane.rs:159 crates/desk-ui/src/format_pane.rs:163
@@ -911,44 +911,44 @@ msgstr "Ekstra mellomrom"
 msgid "Link"
 msgstr "Lenkje"
 
-#: crates/desk-ui/src/arrange_pane.rs:382
+#: crates/desk-ui/src/arrange_pane.rs:375
 msgid "Where a click on the object goes"
 msgstr "Kvar eit klikk på objektet fører"
 
-#: crates/desk-ui/src/arrange_pane.rs:388
+#: crates/desk-ui/src/arrange_pane.rs:381
 msgid "Title and Caption"
 msgstr "Tittel og bilettekst"
 
-#: crates/desk-ui/src/arrange_pane.rs:389 crates/desk-ui/src/chart_pane.rs:49
-#: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1187
-#: crates/desk-ui/src/gallery_pane.rs:56 crates/desk-ui/src/graphic_pane.rs:251
+#: crates/desk-ui/src/arrange_pane.rs:382 crates/desk-ui/src/chart_pane.rs:49
+#: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1185
+#: crates/desk-ui/src/gallery_pane.rs:56 crates/desk-ui/src/graphic_pane.rs:239
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/table_pane.rs:250
 msgid "Title"
 msgstr "Tittel"
 
-#: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:252 crates/desk-ui/src/objects_pane.rs:53
-#: crates/desk-ui/src/table_pane.rs:383
+#: crates/desk-ui/src/arrange_pane.rs:383
+#: crates/desk-ui/src/graphic_pane.rs:240 crates/desk-ui/src/objects_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:381
 msgid "Bottom"
 msgstr "Nedst"
 
-#: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:252 crates/desk-ui/src/undo_names.rs:296
+#: crates/desk-ui/src/arrange_pane.rs:383
+#: crates/desk-ui/src/graphic_pane.rs:240 crates/desk-ui/src/undo_names.rs:296
 msgid "Title Position"
 msgstr "Titelplassering"
 
-#: crates/desk-ui/src/arrange_pane.rs:390
-#: crates/desk-ui/src/graphic_pane.rs:252 crates/desk-ui/src/objects_pane.rs:53
-#: crates/desk-ui/src/table_pane.rs:383
+#: crates/desk-ui/src/arrange_pane.rs:383
+#: crates/desk-ui/src/graphic_pane.rs:240 crates/desk-ui/src/objects_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:381
 msgid "Top"
 msgstr "Øvst"
 
-#: crates/desk-ui/src/arrange_pane.rs:391 crates/desk-ui/src/gallery_pane.rs:57
-#: crates/desk-ui/src/graphic_pane.rs:253
+#: crates/desk-ui/src/arrange_pane.rs:384 crates/desk-ui/src/gallery_pane.rs:57
+#: crates/desk-ui/src/graphic_pane.rs:241
 msgid "Caption"
 msgstr "Bilettekst"
 
-#: crates/desk-ui/src/arrange_pane.rs:719 crates/desk-ui/src/tab_stops.rs:245
+#: crates/desk-ui/src/arrange_pane.rs:712 crates/desk-ui/src/tab_stops.rs:245
 #: crates/desk-ui/src/waveform.rs:56
 msgid "Position"
 msgstr "Plassering"
@@ -987,19 +987,19 @@ msgid "_Alignment"
 msgstr "_Justering"
 
 #: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:250
-#: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:375
+#: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:373
 msgid "Left"
 msgstr "Venstre"
 
 #: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:930
 #: crates/desk-ui/src/format_pane.rs:61
 #: crates/desk-ui/src/object_text_pane.rs:61 crates/desk-ui/src/tab_stops.rs:42
-#: crates/desk-ui/src/table_pane.rs:376
+#: crates/desk-ui/src/table_pane.rs:374
 msgid "Center"
 msgstr "Midtstilt"
 
 #: crates/desk-ui/src/auto_numbers.rs:59 crates/desk-ui/src/formatting.rs:251
-#: crates/desk-ui/src/tab_stops.rs:43 crates/desk-ui/src/table_pane.rs:377
+#: crates/desk-ui/src/tab_stops.rs:43 crates/desk-ui/src/table_pane.rs:375
 msgid "Right"
 msgstr "Høgre"
 
@@ -1007,7 +1007,7 @@ msgstr "Høgre"
 msgid "Inside"
 msgstr "Innside"
 
-#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:563
+#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:561
 msgid "Outside"
 msgstr "Utside"
 
@@ -1070,7 +1070,7 @@ msgid "Blue Square"
 msgstr "Blått kvadrat"
 
 #: crates/desk-ui/src/bullet_pictures.rs:45
-#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/picture_pane.rs:88 crates/desk-ui/src/ready.rs:651
 msgid "Arrow"
 msgstr "Pil"
 
@@ -1079,13 +1079,13 @@ msgid "3D Objects"
 msgstr "3D-objekt"
 
 #: crates/desk-ui/src/bullet_pictures.rs:351
-#: crates/desk-ui/src/gallery_pane.rs:102 crates/desk-ui/src/lists_pane.rs:515
+#: crates/desk-ui/src/gallery_pane.rs:102 crates/desk-ui/src/lists_pane.rs:512
 #: crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Bilete"
 
 #: crates/desk-ui/src/bullet_pictures.rs:356
-#: crates/desk-ui/src/replace_file.rs:73
+#: crates/desk-ui/src/replace_file.rs:64
 msgid "Movies and Sounds"
 msgstr "Filmar og lydar"
 
@@ -1131,8 +1131,8 @@ msgid "Delete"
 msgstr "Slett"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:200
-#: crates/desk-ui/src/lib.rs:217 crates/desk-ui/src/page_templates.rs:106
-#: crates/desk-ui/src/replace_file.rs:122
+#: crates/desk-ui/src/lib.rs:216 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2608
 #: crates/desk-ui/src/window.rs:3836 crates/desk-ui/src/window.rs:5808
 #: crates/desk-ui/src/window/format_actions.rs:452
@@ -1193,7 +1193,7 @@ msgstr[0] "{n} avsnitt"
 msgstr[1] "{n} avsnitt"
 
 #: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:461
-#: crates/desk-ui/src/table_pane.rs:334
+#: crates/desk-ui/src/table_pane.rs:332
 msgid "Cell"
 msgstr "Celle"
 
@@ -1255,7 +1255,7 @@ msgstr "Diagramdata"
 msgid "Stacked Column"
 msgstr "Stabla søyler"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:664
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/ready.rs:660
 #: crates/desk-ui/src/window/tables.rs:150
 #: crates/desk-ui/src/window/tables.rs:178
 msgid "Bar"
@@ -1344,7 +1344,7 @@ msgid "Textures"
 msgstr "Teksturar"
 
 #: crates/desk-ui/src/chart_pane.rs:64 crates/desk-ui/src/chart_pane.rs:107
-#: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:572
+#: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:570
 #: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:85
 #: crates/desk-ui/src/effects.rs:109 crates/desk-ui/src/effects.rs:188
 #: crates/desk-ui/src/export_dialog.rs:240
@@ -1352,16 +1352,16 @@ msgstr "Teksturar"
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:101
 #: crates/desk-ui/src/format_pane.rs:137 crates/desk-ui/src/format_pane.rs:249
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
-#: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
+#: crates/desk-ui/src/graphic_pane.rs:191 crates/desk-ui/src/links_pane.rs:367
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:137
+#: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/ready.rs:650 crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:345 crates/desk-ui/src/window/slides.rs:418
+#: crates/desk-ui/src/table_pane.rs:343 crates/desk-ui/src/window/slides.rs:418
 msgid "None"
 msgstr "Ingen"
 
@@ -1390,7 +1390,7 @@ msgstr "Eksponentiell"
 msgid "Moving Average"
 msgstr "Glidande gjennomsnitt"
 
-#: crates/desk-ui/src/chart_pane.rs:76 crates/desk-ui/src/chart_pane.rs:779
+#: crates/desk-ui/src/chart_pane.rs:76 crates/desk-ui/src/chart_pane.rs:777
 msgid "Average"
 msgstr "Gjennomsnitt"
 
@@ -1467,14 +1467,11 @@ msgstr "Mellomrom mellom stolpane"
 #: crates/desk-ui/src/chart_pane.rs:332 crates/desk-ui/src/chart_pane.rs:336
 #: crates/desk-ui/src/chart_pane.rs:338 crates/desk-ui/src/chart_pane.rs:343
 #: crates/desk-ui/src/chart_pane.rs:375 crates/desk-ui/src/custom_format.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:437 crates/desk-ui/src/fill_rows.rs:213
+#: crates/desk-ui/src/drop_cap_pane.rs:85 crates/desk-ui/src/effects.rs:338
+#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fill_rows.rs:213
 #: crates/desk-ui/src/fill_rows.rs:220 crates/desk-ui/src/fill_rows.rs:222
-#: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:211
-#: crates/desk-ui/src/graphic_pane.rs:232
-#: crates/desk-ui/src/graphic_pane.rs:241
-#: crates/desk-ui/src/graphic_pane.rs:247
-#: crates/desk-ui/src/graphic_pane.rs:249 crates/desk-ui/src/lists_pane.rs:261
+#: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:224
+#: crates/desk-ui/src/graphic_pane.rs:233 crates/desk-ui/src/lists_pane.rs:258
 msgid "Percent"
 msgstr "Prosent"
 
@@ -1482,7 +1479,7 @@ msgstr "Prosent"
 msgid "Values as Percentages"
 msgstr "Verdiar i prosent"
 
-#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:140
+#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:138
 msgid "Inner Radius"
 msgstr "Indre radius"
 
@@ -1576,42 +1573,42 @@ msgstr "Tekst for"
 
 #: crates/desk-ui/src/chart_pane.rs:405 crates/desk-ui/src/commands.rs:911
 #: crates/desk-ui/src/fonts.rs:180 crates/desk-ui/src/object_text_pane.rs:44
-#: crates/desk-ui/src/table_pane.rs:359
+#: crates/desk-ui/src/table_pane.rs:357
 msgid "Bold"
 msgstr "Feit"
 
 #: crates/desk-ui/src/chart_pane.rs:406 crates/desk-ui/src/commands.rs:912
 #: crates/desk-ui/src/fonts.rs:175 crates/desk-ui/src/object_text_pane.rs:45
-#: crates/desk-ui/src/table_pane.rs:360
+#: crates/desk-ui/src/table_pane.rs:358
 msgid "Italic"
 msgstr "Kursiv"
 
 #: crates/desk-ui/src/chart_pane.rs:411
 #: crates/desk-ui/src/object_text_pane.rs:96
-#: crates/desk-ui/src/preferences.rs:1519 crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/preferences.rs:1519 crates/desk-ui/src/table_pane.rs:362
 msgid "Font"
 msgstr "Skrift"
 
-#: crates/desk-ui/src/chart_pane.rs:416 crates/desk-ui/src/equation_pane.rs:38
+#: crates/desk-ui/src/chart_pane.rs:416 crates/desk-ui/src/equation_pane.rs:37
 #: crates/desk-ui/src/fonts.rs:442 crates/desk-ui/src/fonts.rs:500
-#: crates/desk-ui/src/lists_pane.rs:260
+#: crates/desk-ui/src/lists_pane.rs:257
 #: crates/desk-ui/src/object_text_pane.rs:118
-#: crates/desk-ui/src/properties.rs:66 crates/desk-ui/src/table_pane.rs:369
+#: crates/desk-ui/src/properties.rs:66 crates/desk-ui/src/table_pane.rs:367
 msgid "Size"
 msgstr "Storleik"
 
-#: crates/desk-ui/src/chart_pane.rs:417 crates/desk-ui/src/drop_cap_pane.rs:70
-#: crates/desk-ui/src/drop_cap_pane.rs:75 crates/desk-ui/src/effects.rs:349
-#: crates/desk-ui/src/effects.rs:389 crates/desk-ui/src/effects.rs:425
-#: crates/desk-ui/src/effects.rs:431 crates/desk-ui/src/equation_pane.rs:39
+#: crates/desk-ui/src/chart_pane.rs:417 crates/desk-ui/src/drop_cap_pane.rs:71
+#: crates/desk-ui/src/drop_cap_pane.rs:76 crates/desk-ui/src/effects.rs:349
+#: crates/desk-ui/src/effects.rs:389 crates/desk-ui/src/effects.rs:421
+#: crates/desk-ui/src/effects.rs:422 crates/desk-ui/src/equation_pane.rs:38
 #: crates/desk-ui/src/fonts.rs:564 crates/desk-ui/src/fonts.rs:572
-#: crates/desk-ui/src/formatting.rs:246 crates/desk-ui/src/graphic_pane.rs:215
-#: crates/desk-ui/src/graphic_pane.rs:237
-#: crates/desk-ui/src/graphic_pane.rs:239
+#: crates/desk-ui/src/formatting.rs:246 crates/desk-ui/src/graphic_pane.rs:207
+#: crates/desk-ui/src/graphic_pane.rs:229
+#: crates/desk-ui/src/graphic_pane.rs:231
 #: crates/desk-ui/src/object_text_pane.rs:119
-#: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:130
-#: crates/desk-ui/src/shape_pane.rs:182 crates/desk-ui/src/shape_pane.rs:192
-#: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:329
+#: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
+#: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
+#: crates/desk-ui/src/table_pane.rs:258 crates/desk-ui/src/table_pane.rs:327
 msgid "Points"
 msgstr "Punkt"
 
@@ -1628,7 +1625,7 @@ msgstr "Diagramskrift"
 msgid "Interactive Chart"
 msgstr "Interaktivt diagram"
 
-#: crates/desk-ui/src/chart_pane.rs:433 crates/desk-ui/src/media_pane.rs:122
+#: crates/desk-ui/src/chart_pane.rs:433 crates/desk-ui/src/media_pane.rs:121
 msgid "Controls"
 msgstr "Kontrollar"
 
@@ -1680,11 +1677,11 @@ msgstr "Skala"
 msgid "Gridlines"
 msgstr "Rutenettlinjer"
 
-#: crates/desk-ui/src/chart_pane.rs:460 crates/desk-ui/src/chart_pane.rs:559
+#: crates/desk-ui/src/chart_pane.rs:460 crates/desk-ui/src/chart_pane.rs:557
 msgid "Value Labels"
 msgstr "Verdietikettar"
 
-#: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/table_pane.rs:318
+#: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/table_pane.rs:316
 msgid "Decimals"
 msgstr "Desimalar"
 
@@ -1748,7 +1745,7 @@ msgstr "Fjern referanselinja"
 msgid "Type"
 msgstr "Type"
 
-#: crates/desk-ui/src/chart_pane.rs:530 crates/desk-ui/src/table_pane.rs:349
+#: crates/desk-ui/src/chart_pane.rs:530 crates/desk-ui/src/table_pane.rs:347
 msgid "Value"
 msgstr "Verdi"
 
@@ -1764,108 +1761,108 @@ msgstr "Vis verdi"
 msgid "Add Reference Line"
 msgstr "Legg til referanselinje"
 
-#: crates/desk-ui/src/chart_pane.rs:540
+#: crates/desk-ui/src/chart_pane.rs:539
 msgid "Reference Lines"
 msgstr "Referanselinjer"
 
-#: crates/desk-ui/src/chart_pane.rs:551 crates/desk-ui/src/chart_pane.rs:586
+#: crates/desk-ui/src/chart_pane.rs:549 crates/desk-ui/src/chart_pane.rs:584
 #: crates/desk-ui/src/formatting.rs:486
 msgid "Series"
 msgstr "Seriar"
 
-#: crates/desk-ui/src/chart_pane.rs:561 crates/desk-ui/src/undo_names.rs:283
+#: crates/desk-ui/src/chart_pane.rs:559 crates/desk-ui/src/undo_names.rs:283
 msgid "Label Position"
 msgstr "Etikettplassering"
 
-#: crates/desk-ui/src/chart_pane.rs:564
+#: crates/desk-ui/src/chart_pane.rs:562
 msgid "Inside End"
 msgstr "Innanfor enden"
 
-#: crates/desk-ui/src/chart_pane.rs:565 crates/desk-ui/src/objects_pane.rs:53
-#: crates/desk-ui/src/table_pane.rs:383
+#: crates/desk-ui/src/chart_pane.rs:563 crates/desk-ui/src/objects_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:381
 msgid "Middle"
 msgstr "Midten"
 
-#: crates/desk-ui/src/chart_pane.rs:566
+#: crates/desk-ui/src/chart_pane.rs:564
 msgid "Inside Base"
 msgstr "Innanfor basen"
 
-#: crates/desk-ui/src/chart_pane.rs:570
+#: crates/desk-ui/src/chart_pane.rs:568
 msgid "Data Symbol"
 msgstr "Datasymbol"
 
-#: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/effects.rs:90
-#: crates/desk-ui/src/ready.rs:656
+#: crates/desk-ui/src/chart_pane.rs:571 crates/desk-ui/src/effects.rs:90
+#: crates/desk-ui/src/ready.rs:652
 msgid "Circle"
 msgstr "Sirkel"
 
-#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:85
+#: crates/desk-ui/src/chart_pane.rs:572 crates/desk-ui/src/picture_pane.rs:85
 msgid "Triangle"
 msgstr "Trekant"
 
-#: crates/desk-ui/src/chart_pane.rs:575 crates/desk-ui/src/ready.rs:660
+#: crates/desk-ui/src/chart_pane.rs:573 crates/desk-ui/src/ready.rs:656
 msgid "Square"
 msgstr "Kvadrat"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/picture_pane.rs:87
-#: crates/desk-ui/src/ready.rs:657
+#: crates/desk-ui/src/chart_pane.rs:574 crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/ready.rs:653
 msgid "Diamond"
 msgstr "Rute"
 
-#: crates/desk-ui/src/chart_pane.rs:579
+#: crates/desk-ui/src/chart_pane.rs:577
 msgid "Trendline"
 msgstr "Trendlinje"
 
-#: crates/desk-ui/src/chart_pane.rs:580
+#: crates/desk-ui/src/chart_pane.rs:578
 msgid "Order or Period"
 msgstr "Orden eller periode"
 
-#: crates/desk-ui/src/chart_pane.rs:581
+#: crates/desk-ui/src/chart_pane.rs:579
 msgid "Show Equation"
 msgstr "Vis likning"
 
-#: crates/desk-ui/src/chart_pane.rs:582
+#: crates/desk-ui/src/chart_pane.rs:580
 msgid "Show R²"
 msgstr "Vis R²"
 
-#: crates/desk-ui/src/chart_pane.rs:583
+#: crates/desk-ui/src/chart_pane.rs:581
 msgid "Error Bars"
 msgstr "Feilfelt"
 
-#: crates/desk-ui/src/chart_pane.rs:584
+#: crates/desk-ui/src/chart_pane.rs:582
 msgid "Amount"
 msgstr "Mengd"
 
-#: crates/desk-ui/src/chart_pane.rs:612 crates/desk-ui/src/table_pane.rs:405
+#: crates/desk-ui/src/chart_pane.rs:610 crates/desk-ui/src/table_pane.rs:403
 msgid "Copy Style"
 msgstr "Kopier stil"
 
-#: crates/desk-ui/src/chart_pane.rs:613 crates/desk-ui/src/table_pane.rs:406
+#: crates/desk-ui/src/chart_pane.rs:611 crates/desk-ui/src/table_pane.rs:404
 #: crates/desk-ui/src/undo_names.rs:151
 msgid "Paste Style"
 msgstr "Lim inn stil"
 
-#: crates/desk-ui/src/chart_pane.rs:614 crates/desk-ui/src/table_pane.rs:407
+#: crates/desk-ui/src/chart_pane.rs:612 crates/desk-ui/src/table_pane.rs:405
 msgid "Create Style"
 msgstr "Lag stil"
 
-#: crates/desk-ui/src/chart_pane.rs:615
+#: crates/desk-ui/src/chart_pane.rs:613
 msgid "Copy Chart Style"
 msgstr "Kopier diagramstil"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/undo_names.rs:59
+#: crates/desk-ui/src/chart_pane.rs:614 crates/desk-ui/src/undo_names.rs:59
 msgid "Paste Chart Style"
 msgstr "Lim inn diagramstil"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/undo_names.rs:37
+#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/undo_names.rs:37
 msgid "Create Chart Style"
 msgstr "Lag diagramstil"
 
-#: crates/desk-ui/src/chart_pane.rs:621 crates/desk-ui/src/chart_styles.rs:100
+#: crates/desk-ui/src/chart_pane.rs:619 crates/desk-ui/src/chart_styles.rs:100
 msgid "Chart Styles"
 msgstr "Diagramstilar"
 
-#: crates/desk-ui/src/chart_pane.rs:1659
+#: crates/desk-ui/src/chart_pane.rs:1657
 msgid "Line {number}"
 msgstr "Linje {number}"
 
@@ -2343,7 +2340,7 @@ msgstr "Kurs_iv"
 #: crates/desk-ui/src/commands.rs:915 crates/desk-ui/src/fonts.rs:507
 #: crates/desk-ui/src/fonts.rs:508 crates/desk-ui/src/fonts.rs:522
 #: crates/desk-ui/src/object_text_pane.rs:49
-#: crates/desk-ui/src/table_pane.rs:361
+#: crates/desk-ui/src/table_pane.rs:359
 msgid "Underline"
 msgstr "Understreking"
 
@@ -3564,7 +3561,7 @@ msgstr "I går {time}"
 #: crates/desk-ui/src/comments_page.rs:403
 #: crates/desk-ui/src/comments_page.rs:479
 #: crates/desk-ui/src/document_controls.rs:154
-#: crates/desk-ui/src/editing/speech.rs:26 crates/desk-ui/src/table_pane.rs:333
+#: crates/desk-ui/src/editing/speech.rs:26 crates/desk-ui/src/table_pane.rs:331
 #: crates/desk-ui/src/undo_names.rs:208 crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Kommentar"
@@ -3633,16 +3630,7 @@ msgstr "Ukjend forfattar"
 msgid "Highlight"
 msgstr "Utheving"
 
-#: crates/desk-ui/src/compact.rs:59 crates/desk-ui/src/preferences.rs:80
-#: crates/desk-ui/src/preferences.rs:1095
-msgid "pt"
-msgstr "pt"
-
-#: crates/desk-ui/src/compact.rs:62
-msgid "s"
-msgstr "s"
-
-#: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:654
+#: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:644
 #: crates/desk-ui/src/undo_names.rs:255 crates/desk-ui/src/window.rs:5862
 msgid "Table of Contents"
 msgstr "Innhaldsliste"
@@ -3803,10 +3791,10 @@ msgid "Format"
 msgstr "Format"
 
 #: crates/desk-ui/src/custom_format.rs:119
-#: crates/desk-ui/src/drawing_pane.rs:76
+#: crates/desk-ui/src/drawing_pane.rs:60
 #: crates/desk-ui/src/equation_editor.rs:110
 #: crates/desk-ui/src/language_region.rs:273
-#: crates/desk-ui/src/mail_merge.rs:279
+#: crates/desk-ui/src/mail_merge.rs:277
 msgid "Preview"
 msgstr "Førehandsvising"
 
@@ -3900,14 +3888,14 @@ msgstr[1] "{n} sider"
 
 #: crates/desk-ui/src/document_controls.rs:151
 #: crates/desk-ui/src/formatting.rs:441 crates/desk-ui/src/inspector.rs:130
-#: crates/desk-ui/src/layout_pane.rs:251 crates/desk-ui/src/layout_pane.rs:600
-#: crates/desk-ui/src/links_pane.rs:87
+#: crates/desk-ui/src/layout_pane.rs:252 crates/desk-ui/src/layout_pane.rs:601
+#: crates/desk-ui/src/links_pane.rs:86
 msgid "Page"
 msgstr "Side"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:510 crates/desk-ui/src/layout_pane.rs:600
-#: crates/desk-ui/src/links_pane.rs:612 crates/desk-ui/src/undo_names.rs:253
+#: crates/desk-ui/src/formatting.rs:510 crates/desk-ui/src/layout_pane.rs:601
+#: crates/desk-ui/src/links_pane.rs:602 crates/desk-ui/src/undo_names.rs:253
 msgid "Section"
 msgstr "Inndeling"
 
@@ -3917,8 +3905,8 @@ msgid "Note"
 msgstr "Note"
 
 #: crates/desk-ui/src/document_controls.rs:156
-#: crates/desk-ui/src/editing.rs:2436 crates/desk-ui/src/links_pane.rs:86
-#: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
+#: crates/desk-ui/src/editing.rs:2436 crates/desk-ui/src/links_pane.rs:85
+#: crates/desk-ui/src/links_pane.rs:478 crates/desk-ui/src/links_pane.rs:565
 #: crates/desk-ui/src/shape_library.rs:737
 msgid "Bookmark"
 msgstr "Bokmerke"
@@ -4053,7 +4041,7 @@ msgstr "Teikneverktøy"
 
 #: crates/desk-ui/src/drawing_bar.rs:97 crates/desk-ui/src/drawing_bar.rs:99
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/equation_pane.rs:41 crates/desk-ui/src/fill_rows.rs:636
+#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:635
 #: crates/desk-ui/src/preferences.rs:1215
 msgid "Color"
 msgstr "Farge"
@@ -4066,128 +4054,134 @@ msgstr "_Breidd"
 msgid "Draw with the pointer or a stylus"
 msgstr "Teikn med peikaren eller ein peikepenn"
 
-#: crates/desk-ui/src/drawing_pane.rs:34
-msgid "_Edit Drawing"
-msgstr "_Rediger teikning"
-
-#: crates/desk-ui/src/drawing_pane.rs:39 crates/desk-ui/src/formatting.rs:408
+#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:408
 #: crates/desk-ui/src/inspector.rs:125
 msgid "Drawing"
 msgstr "Teikning"
 
-#: crates/desk-ui/src/drawing_pane.rs:41
-msgid "Draw on It"
-msgstr "Teikn på henne"
+#: crates/desk-ui/src/drawing_pane.rs:35
+msgid "_Edit Drawing"
+msgstr "_Rediger teikning"
 
-#: crates/desk-ui/src/drawing_pane.rs:42
+#: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:78
+#: crates/desk-ui/src/window.rs:4504 crates/desk-ui/src/window.rs:4505
+msgid "Edit"
+msgstr "Rediger"
+
+#: crates/desk-ui/src/drawing_pane.rs:37
 msgid "Or double click the drawing"
 msgstr "Eller dobbeltklikk på teikninga"
 
-#: crates/desk-ui/src/drawing_pane.rs:48 crates/desk-ui/src/undo_names.rs:106
+#: crates/desk-ui/src/drawing_pane.rs:41 crates/desk-ui/src/undo_names.rs:106
 msgid "Animate Drawing"
 msgstr "Animer teikning"
 
-#: crates/desk-ui/src/drawing_pane.rs:50
+#: crates/desk-ui/src/drawing_pane.rs:44
 msgid "Its lines are drawn again, in the order they were drawn"
 msgstr "Linjene vert teikna på nytt, i den rekkjefølgja dei vart teikna"
 
-#: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/table_pane.rs:32
+#: crates/desk-ui/src/drawing_pane.rs:53 crates/desk-ui/src/table_pane.rs:32
 msgid "Duration"
 msgstr "Varigheit"
 
-#: crates/desk-ui/src/drawing_pane.rs:61
+#: crates/desk-ui/src/drawing_pane.rs:54
 msgid "Seconds"
 msgstr "Sekund"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:137
+#: crates/desk-ui/src/drawing_pane.rs:57 crates/desk-ui/src/media_pane.rs:136
 msgid "Loop"
 msgstr "Løkkje"
 
-#: crates/desk-ui/src/drawing_pane.rs:66
+#: crates/desk-ui/src/drawing_pane.rs:58
 msgid "Starts again when it ends"
 msgstr "Byrjar på nytt når han sluttar"
 
-#: crates/desk-ui/src/drawing_pane.rs:70 crates/desk-ui/src/drawing_pane.rs:160
-#: crates/desk-ui/src/model_pane.rs:85 crates/desk-ui/src/model_pane.rs:204
-msgid "_Play"
-msgstr "_Spel av"
+#: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
+#: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:401
+#: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
+#: crates/desk-ui/src/record_dialog.rs:251 crates/desk-ui/src/window.rs:4485
+#: crates/desk-ui/src/window/slides.rs:309
+#: crates/desk-ui/src/window/slides.rs:312
+msgid "Play"
+msgstr "Spel av"
 
-#: crates/desk-ui/src/drawing_pane.rs:160
-msgid "_Stop"
-msgstr "St_opp"
+#: crates/desk-ui/src/drawing_pane.rs:142 crates/desk-ui/src/media_pane.rs:127
+#: crates/desk-ui/src/waveform.rs:57
+msgid "Stop"
+msgstr "Slutt"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:47
-#: crates/desk-ui/src/drop_cap_pane.rs:88 crates/desk-ui/src/undo_names.rs:66
+#: crates/desk-ui/src/drop_cap_pane.rs:48
+#: crates/desk-ui/src/drop_cap_pane.rs:89 crates/desk-ui/src/undo_names.rs:66
 msgid "Drop Cap"
 msgstr "Initial"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:48
+#: crates/desk-ui/src/drop_cap_pane.rs:49
 msgid "The first letters as tall as several lines"
 msgstr "Dei første bokstavane like høge som fleire linjer"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:56 crates/desk-ui/src/formatting.rs:242
+#: crates/desk-ui/src/drop_cap_pane.rs:57 crates/desk-ui/src/formatting.rs:242
 #: crates/desk-ui/src/writing_tools.rs:80
 msgid "Lines"
 msgstr "Linjer"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:57 crates/desk-ui/src/effects.rs:360
+#: crates/desk-ui/src/drop_cap_pane.rs:58 crates/desk-ui/src/effects.rs:360
 #: crates/desk-ui/src/formatting.rs:976 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Teikn"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:58
+#: crates/desk-ui/src/drop_cap_pane.rs:59
 msgid "Raised Lines"
 msgstr "Heva linjer"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:59
+#: crates/desk-ui/src/drop_cap_pane.rs:60
 msgid "Above the first line of the text"
 msgstr "Over den første tekstlinja"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:61
+#: crates/desk-ui/src/drop_cap_pane.rs:62
 msgid "Follow the Shape"
 msgstr "Følg forma"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:62
+#: crates/desk-ui/src/drop_cap_pane.rs:63
 msgid "The text beside the letters follows their outline"
 msgstr "Teksten ved sida av bokstavane følgjer omrisset deira"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:64
+#: crates/desk-ui/src/drop_cap_pane.rs:65
 msgid "Outdent"
 msgstr "Utrykk"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:67
+#: crates/desk-ui/src/drop_cap_pane.rs:68
 msgid "Percent of the width of the letters, in the margin"
 msgstr "Prosent av breidda til bokstavane, i margen"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/formatting.rs:281
+#: crates/desk-ui/src/drop_cap_pane.rs:70 crates/desk-ui/src/formatting.rs:281
 msgid "Spacing"
 msgstr "Avstand"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:72
+#: crates/desk-ui/src/drop_cap_pane.rs:73
 msgid "Background Shape"
 msgstr "Bakgrunnsfigur"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:73
+#: crates/desk-ui/src/drop_cap_pane.rs:74
 msgid "Border"
 msgstr "Kantlinje"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:74 crates/desk-ui/src/table_pane.rs:328
+#: crates/desk-ui/src/drop_cap_pane.rs:75 crates/desk-ui/src/table_pane.rs:326
 msgid "Border Width"
 msgstr "Kantlinjebreidd"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:77
+#: crates/desk-ui/src/drop_cap_pane.rs:78
 msgid "Border Style"
 msgstr "Kantlinjestil"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:81
+#: crates/desk-ui/src/drop_cap_pane.rs:82
 msgid "Letter Size"
 msgstr "Bokstavstorleik"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:82
+#: crates/desk-ui/src/drop_cap_pane.rs:83
 msgid "Percent of the shape"
 msgstr "Prosent av figuren"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:83 crates/desk-ui/src/shape_pane.rs:129
+#: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/shape_pane.rs:127
 msgid "Corner Radius"
 msgstr "Hjørneradius"
 
@@ -4262,7 +4256,7 @@ msgstr "Opna _med ein gong"
 #: crates/desk-ui/src/editing/comments.rs:1628
 #: crates/desk-ui/src/inspector.rs:113 crates/desk-ui/src/shape_library.rs:1256
 #: crates/desk-ui/src/shape_library.rs:1641
-#: crates/desk-ui/src/shape_pane.rs:199 crates/desk-ui/src/undo_names.rs:162
+#: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:162
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:404
 msgid "Shape"
@@ -4521,11 +4515,11 @@ msgstr "Firkanta prikkar"
 msgid "Dashes"
 msgstr "Strekar"
 
-#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:310
+#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/ready.rs:306
 msgid "Long Dashes"
 msgstr "Lange strekar"
 
-#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:311
+#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:307
 msgid "Round Dots"
 msgstr "Runde prikkar"
 
@@ -4541,7 +4535,7 @@ msgstr "Tjukk pensel"
 msgid "Chisel Pen"
 msgstr "Meiselpenn"
 
-#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:315
+#: crates/desk-ui/src/effects.rs:206 crates/desk-ui/src/ready.rs:311
 msgid "Dry Brush"
 msgstr "Tørr pensel"
 
@@ -4621,28 +4615,28 @@ msgstr "Punkt frå teksten"
 msgid "Background and Borders"
 msgstr "Bakgrunn og kantlinjer"
 
-#: crates/desk-ui/src/effects.rs:408 crates/desk-ui/src/effects.rs:439
+#: crates/desk-ui/src/effects.rs:408 crates/desk-ui/src/effects.rs:429
 #: crates/desk-ui/src/undo_names.rs:257
 msgid "Text Shadow"
 msgstr "Tekstskugge"
 
 #: crates/desk-ui/src/effects.rs:416 crates/desk-ui/src/fonts.rs:578
-#: crates/desk-ui/src/graphic_pane.rs:234
+#: crates/desk-ui/src/graphic_pane.rs:226
 msgid "Shadow Angle"
 msgstr "Skuggevinkel"
 
-#: crates/desk-ui/src/effects.rs:422 crates/desk-ui/src/fonts.rs:570
-#: crates/desk-ui/src/graphic_pane.rs:236
+#: crates/desk-ui/src/effects.rs:421 crates/desk-ui/src/fonts.rs:570
+#: crates/desk-ui/src/graphic_pane.rs:228
 msgid "Shadow Offset"
 msgstr "Skuggeforskyving"
 
-#: crates/desk-ui/src/effects.rs:428 crates/desk-ui/src/fonts.rs:562
-#: crates/desk-ui/src/graphic_pane.rs:238
+#: crates/desk-ui/src/effects.rs:422 crates/desk-ui/src/fonts.rs:562
+#: crates/desk-ui/src/graphic_pane.rs:230
 msgid "Shadow Blur"
 msgstr "Skuggeuskarpheit"
 
-#: crates/desk-ui/src/effects.rs:434 crates/desk-ui/src/fonts.rs:554
-#: crates/desk-ui/src/graphic_pane.rs:240
+#: crates/desk-ui/src/effects.rs:424 crates/desk-ui/src/fonts.rs:554
+#: crates/desk-ui/src/graphic_pane.rs:232
 msgid "Shadow Opacity"
 msgstr "Skuggedekkevne"
 
@@ -4680,7 +4674,7 @@ msgid "Insert Equation"
 msgstr "Set inn likning"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/equation_pane.rs:36 crates/desk-ui/src/undo_names.rs:276
+#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:276
 msgid "Edit Equation"
 msgstr "Rediger likning"
 
@@ -4689,7 +4683,7 @@ msgid "Write the equation in LaTeX or MathML."
 msgstr "Skriv likninga i LaTeX eller MathML."
 
 #: crates/desk-ui/src/equation_editor.rs:97
-#: crates/desk-ui/src/equation_pane.rs:52 crates/desk-ui/src/inspector.rs:123
+#: crates/desk-ui/src/equation_pane.rs:51 crates/desk-ui/src/inspector.rs:123
 msgid "Equation"
 msgstr "Likning"
 
@@ -4697,7 +4691,7 @@ msgstr "Likning"
 msgid "_Update"
 msgstr "_Oppdater"
 
-#: crates/desk-ui/src/equation_pane.rs:36 crates/desk-ui/src/media_pane.rs:149
+#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/media_pane.rs:148
 msgid "Edit…"
 msgstr "Rediger…"
 
@@ -4931,7 +4925,7 @@ msgstr ""
 
 #: crates/desk-ui/src/export_dialog.rs:135
 #: crates/desk-ui/src/export_dialog.rs:267
-#: crates/desk-ui/src/object_text_pane.rs:181
+#: crates/desk-ui/src/object_text_pane.rs:179
 msgid "Advanced Options"
 msgstr "Avanserte val"
 
@@ -5043,7 +5037,7 @@ msgid "Tile"
 msgstr "Flislegg"
 
 #: crates/desk-ui/src/fill_rows.rs:166
-#: crates/desk-ui/src/object_text_pane.rs:165
+#: crates/desk-ui/src/object_text_pane.rs:163
 #: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Fargefyll"
@@ -5064,13 +5058,13 @@ msgstr "Tona biletfyll"
 msgid "Advanced Gradient Fill"
 msgstr "Avansert fargeovergangsfyll"
 
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/table_pane.rs:303
-#: crates/desk-ui/src/table_pane.rs:320 crates/desk-ui/src/undo_names.rs:86
+#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/table_pane.rs:301
+#: crates/desk-ui/src/table_pane.rs:318 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "Fyll"
 
 #: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
-#: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:243
+#: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:240
 #: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "Bilete"
@@ -5079,7 +5073,7 @@ msgstr "Bilete"
 msgid "Image Size"
 msgstr "Biletstorleik"
 
-#: crates/desk-ui/src/fill_rows.rs:182 crates/desk-ui/src/fill_rows.rs:638
+#: crates/desk-ui/src/fill_rows.rs:182 crates/desk-ui/src/fill_rows.rs:637
 msgid "Fill Color"
 msgstr "Fyllfarge"
 
@@ -5288,7 +5282,7 @@ msgstr "Fast breidd"
 msgid "Recently Used"
 msgstr "Nyleg brukt"
 
-#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:639
+#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:635
 msgid "Thin"
 msgstr "Tynn"
 
@@ -5357,7 +5351,7 @@ msgid "Single"
 msgstr "Enkel"
 
 #: crates/desk-ui/src/fonts.rs:193 crates/desk-ui/src/format_pane.rs:35
-#: crates/desk-ui/src/ready.rs:640
+#: crates/desk-ui/src/ready.rs:636
 msgid "Double"
 msgstr "Dobbel"
 
@@ -5385,7 +5379,7 @@ msgstr "Skriftstorleik"
 msgid "Search Fonts"
 msgstr "Søk etter skrifter"
 
-#: crates/desk-ui/src/fonts.rs:455 crates/desk-ui/src/fonts.rs:709
+#: crates/desk-ui/src/fonts.rs:455 crates/desk-ui/src/fonts.rs:706
 msgid "Add to Favorites"
 msgstr "Legg til i favorittar"
 
@@ -5399,15 +5393,15 @@ msgstr "Handsam skrifter…"
 
 #: crates/desk-ui/src/fonts.rs:513 crates/desk-ui/src/fonts.rs:514
 #: crates/desk-ui/src/fonts.rs:523 crates/desk-ui/src/object_text_pane.rs:54
-#: crates/desk-ui/src/table_pane.rs:362
+#: crates/desk-ui/src/table_pane.rs:360
 msgid "Strikethrough"
 msgstr "Gjennomstreking"
 
 #: crates/desk-ui/src/fonts.rs:516 crates/desk-ui/src/fonts.rs:517
 #: crates/desk-ui/src/fonts.rs:519 crates/desk-ui/src/object_text_pane.rs:142
 #: crates/desk-ui/src/object_text_pane.rs:148
-#: crates/desk-ui/src/object_text_pane.rs:150
-#: crates/desk-ui/src/object_text_pane.rs:153
+#: crates/desk-ui/src/object_text_pane.rs:149
+#: crates/desk-ui/src/object_text_pane.rs:151
 #: crates/desk-ui/src/undo_names.rs:256
 msgid "Text Color"
 msgstr "Tekstfarge"
@@ -5424,13 +5418,13 @@ msgstr "Elles fargen til teksten"
 msgid "Strikethrough Color"
 msgstr "Gjennomstrekingsfarge"
 
-#: crates/desk-ui/src/fonts.rs:545 crates/desk-ui/src/graphic_pane.rs:222
+#: crates/desk-ui/src/fonts.rs:545 crates/desk-ui/src/graphic_pane.rs:214
 #: crates/desk-ui/src/object_styles_pane.rs:48
 #: crates/desk-ui/src/undo_names.rs:254
 msgid "Shadow"
 msgstr "Skugge"
 
-#: crates/desk-ui/src/fonts.rs:580 crates/desk-ui/src/graphic_pane.rs:230
+#: crates/desk-ui/src/fonts.rs:580 crates/desk-ui/src/graphic_pane.rs:222
 msgid "Degrees"
 msgstr "Grader"
 
@@ -5450,11 +5444,11 @@ msgstr "Eigenskapar ved skrifta, der ho har dei"
 msgid "Font Features"
 msgstr "Skrifteigenskapar"
 
-#: crates/desk-ui/src/fonts.rs:647 crates/desk-ui/src/object_text_pane.rs:105
+#: crates/desk-ui/src/fonts.rs:644 crates/desk-ui/src/object_text_pane.rs:105
 msgid "Fonts"
 msgstr "Skrifter"
 
-#: crates/desk-ui/src/fonts.rs:707
+#: crates/desk-ui/src/fonts.rs:704
 msgid "Remove from Favorites"
 msgstr "Fjern frå favorittar"
 
@@ -5626,7 +5620,7 @@ msgstr "Dokumenttekst"
 msgid "Text that flows from page to page; off, a page layout document"
 msgstr "Tekst som flyt frå side til side; av gjev eit sideoppsettdokument"
 
-#: crates/desk-ui/src/formatting.rs:354 crates/desk-ui/src/layout_pane.rs:285
+#: crates/desk-ui/src/formatting.rs:354 crates/desk-ui/src/layout_pane.rs:286
 #: crates/desk-ui/src/undo_names.rs:223
 msgid "Layout"
 msgstr "Oppsett"
@@ -5636,22 +5630,22 @@ msgid "More"
 msgstr "Meir"
 
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/inspector.rs:117
-#: crates/desk-ui/src/media_pane.rs:385
+#: crates/desk-ui/src/media_pane.rs:384
 msgid "Movie"
 msgstr "Film"
 
 #: crates/desk-ui/src/formatting.rs:390 crates/desk-ui/src/inspector.rs:118
-#: crates/desk-ui/src/media_pane.rs:385
+#: crates/desk-ui/src/media_pane.rs:384
 msgid "Sound"
 msgstr "Lyd"
 
 #: crates/desk-ui/src/formatting.rs:398
-#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:635
+#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:631
 msgid "Gallery"
 msgstr "Galleri"
 
-#: crates/desk-ui/src/formatting.rs:512 crates/desk-ui/src/links_pane.rs:133
-#: crates/desk-ui/src/links_pane.rs:291
+#: crates/desk-ui/src/formatting.rs:512 crates/desk-ui/src/links_pane.rs:125
+#: crates/desk-ui/src/links_pane.rs:283
 msgid "Bookmarks"
 msgstr "Bokmerke"
 
@@ -5774,81 +5768,81 @@ msgid_plural "{n} images"
 msgstr[0] "{n} bilete"
 msgstr[1] "{n} bilete"
 
-#: crates/desk-ui/src/graphic_pane.rs:199 crates/desk-ui/src/layout_pane.rs:345
+#: crates/desk-ui/src/graphic_pane.rs:189 crates/desk-ui/src/layout_pane.rs:346
 msgid "No Fill"
 msgstr "Utan fyll"
 
-#: crates/desk-ui/src/graphic_pane.rs:203
+#: crates/desk-ui/src/graphic_pane.rs:193
 msgid "Picture Frame"
 msgstr "Biletramme"
 
-#: crates/desk-ui/src/graphic_pane.rs:205
+#: crates/desk-ui/src/graphic_pane.rs:195
 msgid "Stroke"
 msgstr "Strek"
 
-#: crates/desk-ui/src/graphic_pane.rs:210
+#: crates/desk-ui/src/graphic_pane.rs:203
 msgid "Frame Thickness"
 msgstr "Rammetjukkleik"
 
-#: crates/desk-ui/src/graphic_pane.rs:212
+#: crates/desk-ui/src/graphic_pane.rs:204
 msgid "Stroke Color"
 msgstr "Strekfarge"
 
-#: crates/desk-ui/src/graphic_pane.rs:213
+#: crates/desk-ui/src/graphic_pane.rs:205
 msgid "Stroke Width"
 msgstr "Strekbreidd"
 
-#: crates/desk-ui/src/graphic_pane.rs:220
+#: crates/desk-ui/src/graphic_pane.rs:212
 msgid "Start of the Line"
 msgstr "Start på linja"
 
-#: crates/desk-ui/src/graphic_pane.rs:221
+#: crates/desk-ui/src/graphic_pane.rs:213
 msgid "End of the Line"
 msgstr "Slutt på linja"
 
-#: crates/desk-ui/src/graphic_pane.rs:226
+#: crates/desk-ui/src/graphic_pane.rs:218
 msgid "Shadow Kind"
 msgstr "Skuggetype"
 
-#: crates/desk-ui/src/graphic_pane.rs:227 crates/desk-ui/src/ready.rs:354
+#: crates/desk-ui/src/graphic_pane.rs:219 crates/desk-ui/src/ready.rs:350
 msgid "Contact Shadow"
 msgstr "Kontaktskugge"
 
-#: crates/desk-ui/src/graphic_pane.rs:227
+#: crates/desk-ui/src/graphic_pane.rs:219
 msgid "Curved Shadow"
 msgstr "Boga skugge"
 
-#: crates/desk-ui/src/graphic_pane.rs:227
+#: crates/desk-ui/src/graphic_pane.rs:219
 msgid "Drop Shadow"
 msgstr "Slagskugge"
 
-#: crates/desk-ui/src/graphic_pane.rs:229
+#: crates/desk-ui/src/graphic_pane.rs:221
 msgid "Shadow Perspective"
 msgstr "Skuggeperspektiv"
 
-#: crates/desk-ui/src/graphic_pane.rs:231
+#: crates/desk-ui/src/graphic_pane.rs:223
 msgid "Shadow Curvature"
 msgstr "Skuggekrumming"
 
-#: crates/desk-ui/src/graphic_pane.rs:233
+#: crates/desk-ui/src/graphic_pane.rs:225
 msgid "Shadow Color"
 msgstr "Skuggefarge"
 
-#: crates/desk-ui/src/graphic_pane.rs:244
+#: crates/desk-ui/src/graphic_pane.rs:235
 #: crates/desk-ui/src/object_styles_pane.rs:49
 #: crates/desk-ui/src/undo_names.rs:249
 msgid "Reflection"
 msgstr "Refleksjon"
 
-#: crates/desk-ui/src/graphic_pane.rs:246
+#: crates/desk-ui/src/graphic_pane.rs:236
 msgid "Reflection Opacity"
 msgstr "Refleksjonsdekkevne"
 
-#: crates/desk-ui/src/graphic_pane.rs:248
+#: crates/desk-ui/src/graphic_pane.rs:237
 msgid "Opacity"
 msgstr "Dekkevne"
 
-#: crates/desk-ui/src/graphic_pane.rs:254
+#: crates/desk-ui/src/graphic_pane.rs:242
 msgid "Graphic"
 msgstr "Grafikk"
 
@@ -6038,7 +6032,7 @@ msgstr "Sambandslinje"
 msgid "Image Gallery"
 msgstr "Biletgalleri"
 
-#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:42
+#: crates/desk-ui/src/inspector.rs:126 crates/desk-ui/src/model_pane.rs:44
 msgid "3D Object"
 msgstr "3D-objekt"
 
@@ -6390,193 +6384,193 @@ msgstr "Klokkeslett"
 msgid "_Apply"
 msgstr "_Bruk"
 
-#: crates/desk-ui/src/layout_pane.rs:59
+#: crates/desk-ui/src/layout_pane.rs:60
 msgid "US Letter"
 msgstr "US Letter"
 
-#: crates/desk-ui/src/layout_pane.rs:60
+#: crates/desk-ui/src/layout_pane.rs:61
 msgid "US Legal"
 msgstr "US Legal"
 
-#: crates/desk-ui/src/layout_pane.rs:61
+#: crates/desk-ui/src/layout_pane.rs:62
 msgid "Tabloid"
 msgstr "Tabloid"
 
-#: crates/desk-ui/src/layout_pane.rs:62
+#: crates/desk-ui/src/layout_pane.rs:63
 msgid "A3"
 msgstr "A3"
 
-#: crates/desk-ui/src/layout_pane.rs:63
+#: crates/desk-ui/src/layout_pane.rs:64
 msgid "A4"
 msgstr "A4"
 
-#: crates/desk-ui/src/layout_pane.rs:64
+#: crates/desk-ui/src/layout_pane.rs:65
 msgid "A5"
 msgstr "A5"
 
-#: crates/desk-ui/src/layout_pane.rs:65
+#: crates/desk-ui/src/layout_pane.rs:66
 msgid "JIS B5"
 msgstr "JIS B5"
 
-#: crates/desk-ui/src/layout_pane.rs:66
+#: crates/desk-ui/src/layout_pane.rs:67
 msgid "Other Size"
 msgstr "Anna storleik"
 
-#: crates/desk-ui/src/layout_pane.rs:238
+#: crates/desk-ui/src/layout_pane.rs:239
 msgid "Paper"
 msgstr "Papir"
 
-#: crates/desk-ui/src/layout_pane.rs:241
+#: crates/desk-ui/src/layout_pane.rs:242
 msgid "Landscape"
 msgstr "Liggjande"
 
-#: crates/desk-ui/src/layout_pane.rs:245
+#: crates/desk-ui/src/layout_pane.rs:246
 msgid "Vertical Text"
 msgstr "Loddrett tekst"
 
-#: crates/desk-ui/src/layout_pane.rs:247
+#: crates/desk-ui/src/layout_pane.rs:248
 msgid "Top Margin"
 msgstr "Toppmarg"
 
-#: crates/desk-ui/src/layout_pane.rs:248
+#: crates/desk-ui/src/layout_pane.rs:249
 msgid "Bottom Margin"
 msgstr "Botnmarg"
 
-#: crates/desk-ui/src/layout_pane.rs:249 crates/desk-ui/src/layout_pane.rs:639
+#: crates/desk-ui/src/layout_pane.rs:250 crates/desk-ui/src/layout_pane.rs:640
 msgid "Left Page Margin"
 msgstr "Marg på venstre side"
 
-#: crates/desk-ui/src/layout_pane.rs:250 crates/desk-ui/src/layout_pane.rs:639
+#: crates/desk-ui/src/layout_pane.rs:251 crates/desk-ui/src/layout_pane.rs:640
 msgid "Right Page Margin"
 msgstr "Marg på høgre side"
 
-#: crates/desk-ui/src/layout_pane.rs:258 crates/desk-ui/src/objects_pane.rs:61
+#: crates/desk-ui/src/layout_pane.rs:259 crates/desk-ui/src/objects_pane.rs:62
 #: crates/desk-ui/src/ruler.rs:648 crates/desk-ui/src/ruler.rs:670
 #: crates/desk-ui/src/undo_names.rs:31
 msgid "Columns"
 msgstr "Kolonnar"
 
-#: crates/desk-ui/src/layout_pane.rs:259
+#: crates/desk-ui/src/layout_pane.rs:260
 msgid "Gap Between Columns"
 msgstr "Mellomrom mellom spalter"
 
-#: crates/desk-ui/src/layout_pane.rs:261
+#: crates/desk-ui/src/layout_pane.rs:262
 msgid "Equal Column Width"
 msgstr "Lik spaltebreidd"
 
-#: crates/desk-ui/src/layout_pane.rs:265
+#: crates/desk-ui/src/layout_pane.rs:266
 msgid "Column Widths"
 msgstr "Spaltebreidder"
 
-#: crates/desk-ui/src/layout_pane.rs:271
+#: crates/desk-ui/src/layout_pane.rs:272
 msgid "Column {n}"
 msgstr "Spalte {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:275
+#: crates/desk-ui/src/layout_pane.rs:276
 msgid "Gap After Column {n}"
 msgstr "Mellomrom etter spalte {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:280
+#: crates/desk-ui/src/layout_pane.rs:281
 msgid "Before Layout"
 msgstr "Før oppsett"
 
-#: crates/desk-ui/src/layout_pane.rs:281
+#: crates/desk-ui/src/layout_pane.rs:282
 msgid "After Layout"
 msgstr "Etter oppsett"
 
-#: crates/desk-ui/src/layout_pane.rs:282
+#: crates/desk-ui/src/layout_pane.rs:283
 msgid "Left Margin"
 msgstr "Venstre marg"
 
-#: crates/desk-ui/src/layout_pane.rs:283
+#: crates/desk-ui/src/layout_pane.rs:284
 msgid "Right Margin"
 msgstr "Høgre marg"
 
-#: crates/desk-ui/src/layout_pane.rs:286
+#: crates/desk-ui/src/layout_pane.rs:287
 msgid "The columns and margins of the layout at the cursor"
 msgstr "Spaltene og margane i oppsettet der markøren står"
 
-#: crates/desk-ui/src/layout_pane.rs:296
+#: crates/desk-ui/src/layout_pane.rs:297
 msgid "Section Starts On"
 msgstr "Inndelinga byrjar på"
 
-#: crates/desk-ui/src/layout_pane.rs:298
+#: crates/desk-ui/src/layout_pane.rs:299
 msgid "Any Page"
 msgstr "Kva side som helst"
 
-#: crates/desk-ui/src/layout_pane.rs:299
+#: crates/desk-ui/src/layout_pane.rs:300
 msgid "Left Page"
 msgstr "Venstre side"
 
-#: crates/desk-ui/src/layout_pane.rs:300
+#: crates/desk-ui/src/layout_pane.rs:301
 msgid "Right Page"
 msgstr "Høgre side"
 
-#: crates/desk-ui/src/layout_pane.rs:304
+#: crates/desk-ui/src/layout_pane.rs:305
 msgid "Continue Page Numbers"
 msgstr "Hald fram med sidetal"
 
-#: crates/desk-ui/src/layout_pane.rs:305
+#: crates/desk-ui/src/layout_pane.rs:306
 msgid "From the section before"
 msgstr "Frå førre inndeling"
 
-#: crates/desk-ui/src/layout_pane.rs:307
+#: crates/desk-ui/src/layout_pane.rs:308
 msgid "Start Page Numbers At"
 msgstr "Byrj sidetal på"
 
-#: crates/desk-ui/src/layout_pane.rs:309
+#: crates/desk-ui/src/layout_pane.rs:310
 msgid "Page Number Format"
 msgstr "Format for sidetal"
 
-#: crates/desk-ui/src/layout_pane.rs:319
+#: crates/desk-ui/src/layout_pane.rs:320
 msgid "Hide on First Page"
 msgstr "Gøym på første side"
 
-#: crates/desk-ui/src/layout_pane.rs:320
+#: crates/desk-ui/src/layout_pane.rs:321
 msgid "No header and footer on the first page of the section"
 msgstr "Ingen topptekst og botntekst på den første sida i inndelinga"
 
-#: crates/desk-ui/src/layout_pane.rs:323
+#: crates/desk-ui/src/layout_pane.rs:324
 msgid "Different First Page"
 msgstr "Annleis første side"
 
-#: crates/desk-ui/src/layout_pane.rs:324
+#: crates/desk-ui/src/layout_pane.rs:325
 msgid "With a header and footer of its own"
 msgstr "Med eigen topptekst og botntekst"
 
-#: crates/desk-ui/src/layout_pane.rs:327
+#: crates/desk-ui/src/layout_pane.rs:328
 msgid "Different Left and Right Pages"
 msgstr "Ulike venstre- og høgresider"
 
-#: crates/desk-ui/src/layout_pane.rs:328
+#: crates/desk-ui/src/layout_pane.rs:329
 msgid "Left pages have a header and footer of their own"
 msgstr "Venstresider har eigen topptekst og botntekst"
 
-#: crates/desk-ui/src/layout_pane.rs:331
+#: crates/desk-ui/src/layout_pane.rs:332
 msgid "Use Previous Headers and Footers"
 msgstr "Bruk førre topptekstar og botntekstar"
 
-#: crates/desk-ui/src/layout_pane.rs:332
+#: crates/desk-ui/src/layout_pane.rs:333
 msgid "Those of the section before, rather than its own"
 msgstr "Dei frå førre inndeling, i staden for eigne"
 
-#: crates/desk-ui/src/layout_pane.rs:350
+#: crates/desk-ui/src/layout_pane.rs:351
 msgid "New Section"
 msgstr "Ny inndeling"
 
-#: crates/desk-ui/src/layout_pane.rs:351
+#: crates/desk-ui/src/layout_pane.rs:352
 msgid "A section break at the cursor"
 msgstr "Eit inndelingsskift ved markøren"
 
-#: crates/desk-ui/src/layout_pane.rs:354
+#: crates/desk-ui/src/layout_pane.rs:355
 msgid "Create"
 msgstr "Lag"
 
-#: crates/desk-ui/src/layout_pane.rs:637
+#: crates/desk-ui/src/layout_pane.rs:638
 msgid "Inside Margin"
 msgstr "Indre marg"
 
-#: crates/desk-ui/src/layout_pane.rs:637
+#: crates/desk-ui/src/layout_pane.rs:638
 msgid "Outside Margin"
 msgstr "Ytre marg"
 
@@ -6596,15 +6590,15 @@ msgstr "Kvitpunkt"
 msgid "Histogram of the colors of the picture"
 msgstr "Histogram over fargane i biletet"
 
-#: crates/desk-ui/src/lib.rs:212
+#: crates/desk-ui/src/lib.rs:211
 msgid "Cannot Open Help"
 msgstr "Kan ikkje opna hjelp"
 
-#: crates/desk-ui/src/lib.rs:214
+#: crates/desk-ui/src/lib.rs:213
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Hjelpelesaren til skrivebordet, Yelp, trengst for å lesa rettleiinga."
 
-#: crates/desk-ui/src/lib.rs:667
+#: crates/desk-ui/src/lib.rs:666
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6612,7 +6606,7 @@ msgstr ""
 "Skrifta {requested} er ikkje installert, så {used} vert brukt, som har dei "
 "same måla."
 
-#: crates/desk-ui/src/lib.rs:670
+#: crates/desk-ui/src/lib.rs:669
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6620,7 +6614,7 @@ msgstr ""
 "Skrifta {requested} er ikkje installert, så den liknande {used} vert brukt; "
 "linjer kan brytast andre stader."
 
-#: crates/desk-ui/src/lib.rs:673
+#: crates/desk-ui/src/lib.rs:672
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6628,43 +6622,43 @@ msgstr ""
 "Skrifta {requested} er ikkje installert, så {used} vert brukt; linjer kan "
 "brytast andre stader."
 
-#: crates/desk-ui/src/lib.rs:1020 crates/desk-ui/src/window.rs:1636
+#: crates/desk-ui/src/lib.rs:1017 crates/desk-ui/src/window.rs:1636
 #: crates/desk-ui/src/window.rs:3425
 msgid "Untitled"
 msgstr "Utan namn"
 
-#: crates/desk-ui/src/lib.rs:1023
+#: crates/desk-ui/src/lib.rs:1020
 msgid "Recover Unsaved Changes?"
 msgstr "Gjenoppretta ulagra endringar?"
 
-#: crates/desk-ui/src/lib.rs:1029
+#: crates/desk-ui/src/lib.rs:1026
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} avslutta uventa. Endringane i dette dokumentet vart tekne vare på: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1031
+#: crates/desk-ui/src/lib.rs:1028
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} avslutta uventa. Endringane i desse dokumenta vart tekne vare på: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1037 crates/desk-ui/src/window.rs:4188
+#: crates/desk-ui/src/lib.rs:1034 crates/desk-ui/src/window.rs:4188
 #: crates/desk-ui/src/window.rs:4242
 msgid "_Discard"
 msgstr "_Forkast"
 
-#: crates/desk-ui/src/lib.rs:1038
+#: crates/desk-ui/src/lib.rs:1035
 msgid "_Recover"
 msgstr "_Gjenopprett"
 
-#: crates/desk-ui/src/lib.rs:1073
+#: crates/desk-ui/src/lib.rs:1070
 msgid "Open a Document"
 msgstr "Opna eit dokument"
 
-#: crates/desk-ui/src/lib.rs:1095
+#: crates/desk-ui/src/lib.rs:1092
 msgid "All Documents"
 msgstr "Alle dokument"
 
@@ -6696,66 +6690,66 @@ msgstr "Går til lysbiletet som vart vist sist"
 msgid "Ends the slideshow"
 msgstr "Avsluttar lysbiletframsyninga"
 
-#: crates/desk-ui/src/links_pane.rs:82
+#: crates/desk-ui/src/links_pane.rs:81
 msgid "Webpage"
 msgstr "Nettside"
 
-#: crates/desk-ui/src/links_pane.rs:83
+#: crates/desk-ui/src/links_pane.rs:82
 msgid "Email Message"
 msgstr "E-postmelding"
 
-#: crates/desk-ui/src/links_pane.rs:84 crates/desk-ui/src/links_pane.rs:485
+#: crates/desk-ui/src/links_pane.rs:83 crates/desk-ui/src/links_pane.rs:476
 msgid "Phone Number"
 msgstr "Telefonnummer"
 
-#: crates/desk-ui/src/links_pane.rs:91
+#: crates/desk-ui/src/links_pane.rs:90
 msgid "Link To"
 msgstr "Lenkje til"
 
-#: crates/desk-ui/src/links_pane.rs:94
+#: crates/desk-ui/src/links_pane.rs:93
 msgid "Follow Link"
 msgstr "Følg lenkje"
 
-#: crates/desk-ui/src/links_pane.rs:95
+#: crates/desk-ui/src/links_pane.rs:94
 msgid "Remove Link"
 msgstr "Fjern lenkje"
 
-#: crates/desk-ui/src/links_pane.rs:99 crates/desk-ui/src/links_pane.rs:489
+#: crates/desk-ui/src/links_pane.rs:97 crates/desk-ui/src/links_pane.rs:480
 msgid "Address"
 msgstr "Adresse"
 
-#: crates/desk-ui/src/links_pane.rs:102 crates/desk-ui/src/links_pane.rs:555
+#: crates/desk-ui/src/links_pane.rs:98 crates/desk-ui/src/links_pane.rs:546
 msgid "Choose Document"
 msgstr "Vel dokument"
 
-#: crates/desk-ui/src/links_pane.rs:107 crates/desk-ui/src/links_pane.rs:110
+#: crates/desk-ui/src/links_pane.rs:103 crates/desk-ui/src/links_pane.rs:105
 msgid "Choose Bookmark"
 msgstr "Vel bokmerke"
 
-#: crates/desk-ui/src/links_pane.rs:113 crates/desk-ui/src/links_pane.rs:484
+#: crates/desk-ui/src/links_pane.rs:107 crates/desk-ui/src/links_pane.rs:475
 msgid "Subject"
 msgstr "Emne"
 
-#: crates/desk-ui/src/links_pane.rs:117
+#: crates/desk-ui/src/links_pane.rs:109
 msgid "Make Links Inactive"
 msgstr "Gjer lenkjer inaktive"
 
-#: crates/desk-ui/src/links_pane.rs:119
+#: crates/desk-ui/src/links_pane.rs:111
 msgid "A click puts the cursor in a link instead of following it"
 msgstr "Eit klikk set markøren i ei lenkje i staden for å følgja henne"
 
-#: crates/desk-ui/src/links_pane.rs:123
+#: crates/desk-ui/src/links_pane.rs:115
 msgid "Hyperlinks"
 msgstr "Hyperlenkjer"
 
-#: crates/desk-ui/src/links_pane.rs:125
+#: crates/desk-ui/src/links_pane.rs:117
 msgid ""
 "Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #."
 msgstr ""
 "Set inn ▸ Hyperlenkje gjer det merkte til ei lenkje. Ei lenkje til eit "
 "bokmerke byrjar med #."
 
-#: crates/desk-ui/src/links_pane.rs:135
+#: crates/desk-ui/src/links_pane.rs:127
 msgid ""
 "Add Bookmark marks the selection, or the word at the cursor. An empty name "
 "takes a bookmark away."
@@ -6763,108 +6757,108 @@ msgstr ""
 "Legg til bokmerke merkar det merkte, eller ordet der markøren står. Eit tomt "
 "namn fjernar eit bokmerke."
 
-#: crates/desk-ui/src/links_pane.rs:138
+#: crates/desk-ui/src/links_pane.rs:130
 msgid "By Name"
 msgstr "Etter namn"
 
-#: crates/desk-ui/src/links_pane.rs:138
+#: crates/desk-ui/src/links_pane.rs:130
 msgid "By Page"
 msgstr "Etter side"
 
-#: crates/desk-ui/src/links_pane.rs:140 crates/desk-ui/src/links_pane.rs:141
+#: crates/desk-ui/src/links_pane.rs:132 crates/desk-ui/src/links_pane.rs:133
 msgid "Sort Bookmarks"
 msgstr "Sorter bokmerke"
 
-#: crates/desk-ui/src/links_pane.rs:143
+#: crates/desk-ui/src/links_pane.rs:135
 msgid "Add Bookmark"
 msgstr "Legg til bokmerke"
 
-#: crates/desk-ui/src/links_pane.rs:152
+#: crates/desk-ui/src/links_pane.rs:144
 msgid "Styles to Suggest"
 msgstr "Stilar å føreslå"
 
-#: crates/desk-ui/src/links_pane.rs:155 crates/desk-ui/src/undo_names.rs:25
+#: crates/desk-ui/src/links_pane.rs:147 crates/desk-ui/src/undo_names.rs:25
 msgid "Bookmark Suggestions"
 msgstr "Bokmerkeforslag"
 
-#: crates/desk-ui/src/links_pane.rs:157
+#: crates/desk-ui/src/links_pane.rs:149
 msgid "A link to a bookmark also suggests the paragraphs of these styles."
 msgstr "Ei lenkje til eit bokmerke føreslår òg avsnitta med desse stilane."
 
-#: crates/desk-ui/src/links_pane.rs:309
+#: crates/desk-ui/src/links_pane.rs:301
 msgid "Suggested"
 msgstr "Føreslått"
 
-#: crates/desk-ui/src/links_pane.rs:328
+#: crates/desk-ui/src/links_pane.rs:320
 msgid "No Bookmarks"
 msgstr "Ingen bokmerke"
 
-#: crates/desk-ui/src/links_pane.rs:377 crates/desk-ui/src/links_pane.rs:777
+#: crates/desk-ui/src/links_pane.rs:369 crates/desk-ui/src/links_pane.rs:767
 msgid "{n} styles"
 msgstr "{n} stilar"
 
-#: crates/desk-ui/src/links_pane.rs:477
+#: crates/desk-ui/src/links_pane.rs:468
 msgid "Link of a Presentation"
 msgstr "Lenkje i ein presentasjon"
 
-#: crates/desk-ui/src/links_pane.rs:484
+#: crates/desk-ui/src/links_pane.rs:475
 msgid "To"
 msgstr "Til"
 
-#: crates/desk-ui/src/links_pane.rs:486
+#: crates/desk-ui/src/links_pane.rs:477
 msgid "Bookmark in the Document"
 msgstr "Bokmerke i dokumentet"
 
-#: crates/desk-ui/src/links_pane.rs:486 crates/desk-ui/src/properties.rs:110
-#: crates/desk-ui/src/replace_file.rs:39 crates/desk-ui/src/replace_file.rs:48
+#: crates/desk-ui/src/links_pane.rs:477 crates/desk-ui/src/properties.rs:110
+#: crates/desk-ui/src/replace_file.rs:39
 msgid "File"
 msgstr "Fil"
 
-#: crates/desk-ui/src/links_pane.rs:488
+#: crates/desk-ui/src/links_pane.rs:479
 msgid "Page to Go To"
 msgstr "Side å gå til"
 
-#: crates/desk-ui/src/links_pane.rs:578
+#: crates/desk-ui/src/links_pane.rs:568
 msgid "Go to Bookmark"
 msgstr "Gå til bokmerke"
 
-#: crates/desk-ui/src/links_pane.rs:579
+#: crates/desk-ui/src/links_pane.rs:569
 msgid "Remove Bookmark"
 msgstr "Fjern bokmerke"
 
-#: crates/desk-ui/src/links_pane.rs:613
+#: crates/desk-ui/src/links_pane.rs:603
 msgid "To Next Occurrence"
 msgstr "Til neste førekomst"
 
-#: crates/desk-ui/src/links_pane.rs:635
+#: crates/desk-ui/src/links_pane.rs:625
 msgid "Make Page Numbers Links"
 msgstr "Gjer sidetal til lenkjer"
 
-#: crates/desk-ui/src/links_pane.rs:639
+#: crates/desk-ui/src/links_pane.rs:629
 msgid "Styles to Include"
 msgstr "Stilar som vert tekne med"
 
-#: crates/desk-ui/src/links_pane.rs:642
+#: crates/desk-ui/src/links_pane.rs:632
 msgid "Range"
 msgstr "Område"
 
-#: crates/desk-ui/src/links_pane.rs:643
+#: crates/desk-ui/src/links_pane.rs:633
 msgid "The paragraphs that the table at the cursor lists"
 msgstr "Avsnitta som innhaldslista ved markøren viser"
 
-#: crates/desk-ui/src/links_pane.rs:650
+#: crates/desk-ui/src/links_pane.rs:640
 msgid "Update Now"
 msgstr "Oppdater no"
 
-#: crates/desk-ui/src/links_pane.rs:656
+#: crates/desk-ui/src/links_pane.rs:646
 msgid "Insert ▸ Table of Contents adds one before the paragraph of the cursor."
 msgstr "Set inn ▸ Innhaldsliste legg til ei før avsnittet der markøren står."
 
-#: crates/desk-ui/src/links_pane.rs:732
+#: crates/desk-ui/src/links_pane.rs:722
 msgid "Show Page Number"
 msgstr "Vis sidetal"
 
-#: crates/desk-ui/src/links_pane.rs:775
+#: crates/desk-ui/src/links_pane.rs:765
 msgid "Headings, once a table is inserted"
 msgstr "Overskrifter, når ei innhaldsliste er sett inn"
 
@@ -6881,7 +6875,7 @@ msgid "Bullets & Numbering"
 msgstr "Punktteikn og nummerering"
 
 #: crates/desk-ui/src/lists_pane.rs:228
-#: crates/desk-ui/src/object_text_pane.rs:223
+#: crates/desk-ui/src/object_text_pane.rs:219
 #: crates/desk-ui/src/undo_names.rs:135
 msgid "List"
 msgstr "Liste"
@@ -6890,55 +6884,55 @@ msgstr "Liste"
 msgid "Indent Level"
 msgstr "Innrykksnivå"
 
-#: crates/desk-ui/src/lists_pane.rs:234 crates/desk-ui/src/undo_names.rs:268
+#: crates/desk-ui/src/lists_pane.rs:233 crates/desk-ui/src/undo_names.rs:268
 msgid "Bullet"
 msgstr "Punktteikn"
 
-#: crates/desk-ui/src/lists_pane.rs:241
+#: crates/desk-ui/src/lists_pane.rs:238
 msgid "Choose the Picture of the Bullets"
 msgstr "Vel biletet for punktteikna"
 
-#: crates/desk-ui/src/lists_pane.rs:247 crates/desk-ui/src/undo_names.rs:287
+#: crates/desk-ui/src/lists_pane.rs:244 crates/desk-ui/src/undo_names.rs:287
 msgid "Number Format"
 msgstr "Talformat"
 
-#: crates/desk-ui/src/lists_pane.rs:251
+#: crates/desk-ui/src/lists_pane.rs:248
 msgid "Continue from Previous"
 msgstr "Hald fram frå førre"
 
-#: crates/desk-ui/src/lists_pane.rs:254
+#: crates/desk-ui/src/lists_pane.rs:251
 msgid "Start At"
 msgstr "Byrj på"
 
-#: crates/desk-ui/src/lists_pane.rs:256
+#: crates/desk-ui/src/lists_pane.rs:253
 msgid "Bullet Indent"
 msgstr "Innrykk for punktteikn"
 
-#: crates/desk-ui/src/lists_pane.rs:258
+#: crates/desk-ui/src/lists_pane.rs:255
 msgid "Text Indent"
 msgstr "Innrykk for tekst"
 
-#: crates/desk-ui/src/lists_pane.rs:263
+#: crates/desk-ui/src/lists_pane.rs:260
 msgid "Scale with Text"
 msgstr "Skaler med teksten"
 
-#: crates/desk-ui/src/lists_pane.rs:266 crates/desk-ui/src/undo_names.rs:267
+#: crates/desk-ui/src/lists_pane.rs:263 crates/desk-ui/src/undo_names.rs:267
 msgid "Align"
 msgstr "Juster"
 
-#: crates/desk-ui/src/lists_pane.rs:267
+#: crates/desk-ui/src/lists_pane.rs:264
 msgid "Points above the baseline"
 msgstr "Punkt over grunnlinja"
 
-#: crates/desk-ui/src/lists_pane.rs:269 crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/lists_pane.rs:266 crates/desk-ui/src/undo_names.rs:282
 msgid "Label Color"
 msgstr "Etikettfarge"
 
-#: crates/desk-ui/src/lists_pane.rs:505
+#: crates/desk-ui/src/lists_pane.rs:502
 msgid "Choose Image…"
 msgstr "Vel bilete…"
 
-#: crates/desk-ui/src/lists_pane.rs:520
+#: crates/desk-ui/src/lists_pane.rs:517
 msgid "Choose an Image for the Bullets"
 msgstr "Vel eit bilete for punktteikna"
 
@@ -6954,7 +6948,7 @@ msgstr "Fullt namn"
 msgid "Choose where the data come from first."
 msgstr "Vel først kvar dataa kjem frå."
 
-#: crates/desk-ui/src/mail_merge.rs:128 crates/desk-ui/src/mail_merge.rs:763
+#: crates/desk-ui/src/mail_merge.rs:128 crates/desk-ui/src/mail_merge.rs:761
 msgid "The source has no records."
 msgstr "Kjelda har ingen postar."
 
@@ -7002,91 +6996,91 @@ msgstr "Legg til flettefelt"
 msgid "Match…"
 msgstr "Kopla…"
 
-#: crates/desk-ui/src/mail_merge.rs:276 crates/desk-ui/src/mail_merge.rs:724
+#: crates/desk-ui/src/mail_merge.rs:275 crates/desk-ui/src/mail_merge.rs:722
 msgid "Match Fields"
 msgstr "Kopla felt"
 
-#: crates/desk-ui/src/mail_merge.rs:282 crates/desk-ui/src/mail_merge.rs:293
+#: crates/desk-ui/src/mail_merge.rs:280 crates/desk-ui/src/mail_merge.rs:291
 msgid "Previous Record"
 msgstr "Førre post"
 
-#: crates/desk-ui/src/mail_merge.rs:288 crates/desk-ui/src/mail_merge.rs:294
+#: crates/desk-ui/src/mail_merge.rs:286 crates/desk-ui/src/mail_merge.rs:292
 msgid "Next Record"
 msgstr "Neste post"
 
-#: crates/desk-ui/src/mail_merge.rs:301
+#: crates/desk-ui/src/mail_merge.rs:299
 msgid "Record"
 msgstr "Post"
 
-#: crates/desk-ui/src/mail_merge.rs:306 crates/desk-ui/src/table_pane.rs:301
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:299
 msgid "Merge"
 msgstr "Flett"
 
-#: crates/desk-ui/src/mail_merge.rs:311
+#: crates/desk-ui/src/mail_merge.rs:309
 msgid "Mail Merge"
 msgstr "Brevfletting"
 
-#: crates/desk-ui/src/mail_merge.rs:429
+#: crates/desk-ui/src/mail_merge.rs:427
 msgid "vCard Files"
 msgstr "vCard-filer"
 
-#: crates/desk-ui/src/mail_merge.rs:434
+#: crates/desk-ui/src/mail_merge.rs:432
 msgid "Spreadsheets"
 msgstr "Rekneark"
 
-#: crates/desk-ui/src/mail_merge.rs:445
+#: crates/desk-ui/src/mail_merge.rs:443
 msgid "Choose a vCard File"
 msgstr "Vel ei vCard-fil"
 
-#: crates/desk-ui/src/mail_merge.rs:447
+#: crates/desk-ui/src/mail_merge.rs:445
 msgid "Choose a Spreadsheet"
 msgstr "Vel eit rekneark"
 
-#: crates/desk-ui/src/mail_merge.rs:532
+#: crates/desk-ui/src/mail_merge.rs:530
 msgid "Only the first records of the source are used."
 msgstr "Berre dei første postane i kjelda vert brukte."
 
-#: crates/desk-ui/src/mail_merge.rs:632
+#: crates/desk-ui/src/mail_merge.rs:630
 msgid "Same Name"
 msgstr "Same namn"
 
-#: crates/desk-ui/src/mail_merge.rs:668
+#: crates/desk-ui/src/mail_merge.rs:666
 msgid "The document has no merge fields."
 msgstr "Dokumentet har ingen flettefelt."
 
-#: crates/desk-ui/src/mail_merge.rs:673 crates/desk-ui/src/undo_names.rs:167
+#: crates/desk-ui/src/mail_merge.rs:671 crates/desk-ui/src/undo_names.rs:167
 msgid "Substitute Closest Match"
 msgstr "Bruk næraste treff i staden"
 
-#: crates/desk-ui/src/mail_merge.rs:675
+#: crates/desk-ui/src/mail_merge.rs:673
 msgid "A field with no data takes that of the field closest to it"
 msgstr "Eit felt utan data tek dataa frå feltet nærast det"
 
-#: crates/desk-ui/src/mail_merge.rs:697
+#: crates/desk-ui/src/mail_merge.rs:695
 msgid "Choose the field of the source that fills each merge field."
 msgstr "Vel feltet i kjelda som fyller kvart flettefelt."
 
-#: crates/desk-ui/src/mail_merge.rs:778
+#: crates/desk-ui/src/mail_merge.rs:776
 msgid "{n} of {count}"
 msgstr "{n} av {count}"
 
-#: crates/desk-ui/src/mail_merge.rs:847
+#: crates/desk-ui/src/mail_merge.rs:845
 msgid "_All Contacts"
 msgstr "_Alle kontaktar"
 
-#: crates/desk-ui/src/mail_merge.rs:851
+#: crates/desk-ui/src/mail_merge.rs:849
 msgid "Contacts"
 msgstr "Kontaktar"
 
-#: crates/desk-ui/src/mail_merge.rs:853
+#: crates/desk-ui/src/mail_merge.rs:851
 msgid "_vCard File…"
 msgstr "_vCard-fil…"
 
-#: crates/desk-ui/src/mail_merge.rs:854
+#: crates/desk-ui/src/mail_merge.rs:852
 msgid "_Spreadsheet…"
 msgstr "_Rekneark…"
 
-#: crates/desk-ui/src/mail_merge.rs:857
+#: crates/desk-ui/src/mail_merge.rs:855
 msgid "_Remove Source"
 msgstr "_Fjern kjelde"
 
@@ -7112,126 +7106,117 @@ msgstr "Medielesar"
 msgid "Add a Folder"
 msgstr "Legg til ei mappe"
 
-#: crates/desk-ui/src/media_pane.rs:115
+#: crates/desk-ui/src/media_pane.rs:114
 msgid "Rewind"
 msgstr "Spol tilbake"
 
-#: crates/desk-ui/src/media_pane.rs:116 crates/desk-ui/src/media_pane.rs:402
-#: crates/desk-ui/src/record_dialog.rs:251 crates/desk-ui/src/window.rs:4485
-#: crates/desk-ui/src/window/slides.rs:309
-#: crates/desk-ui/src/window/slides.rs:312
-msgid "Play"
-msgstr "Spel av"
-
-#: crates/desk-ui/src/media_pane.rs:117
+#: crates/desk-ui/src/media_pane.rs:116
 msgid "Fast Forward"
 msgstr "Spol framover"
 
-#: crates/desk-ui/src/media_pane.rs:125
+#: crates/desk-ui/src/media_pane.rs:124
 msgid "Trim"
 msgstr "Klipp"
 
-#: crates/desk-ui/src/media_pane.rs:128 crates/desk-ui/src/waveform.rs:55
+#: crates/desk-ui/src/media_pane.rs:127 crates/desk-ui/src/waveform.rs:55
 msgid "Start"
 msgstr "Start"
 
-#: crates/desk-ui/src/media_pane.rs:128 crates/desk-ui/src/waveform.rs:57
-msgid "Stop"
-msgstr "Slutt"
-
-#: crates/desk-ui/src/media_pane.rs:133 crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:244
 msgid "Poster Frame"
 msgstr "Plakatbilete"
 
-#: crates/desk-ui/src/media_pane.rs:137
+#: crates/desk-ui/src/media_pane.rs:136
 msgid "Loop Back and Forth"
 msgstr "Løkkje fram og tilbake"
 
-#: crates/desk-ui/src/media_pane.rs:139
+#: crates/desk-ui/src/media_pane.rs:138
 msgid "Repeat"
 msgstr "Gjenta"
 
-#: crates/desk-ui/src/media_pane.rs:143 crates/desk-ui/src/media_pane.rs:165
-#: crates/desk-ui/src/model_pane.rs:98 crates/desk-ui/src/picture_pane.rs:111
+#: crates/desk-ui/src/media_pane.rs:142 crates/desk-ui/src/media_pane.rs:164
+#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/model_pane.rs:80
+#: crates/desk-ui/src/picture_pane.rs:111
 #: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "Skildring"
 
-#: crates/desk-ui/src/media_pane.rs:145
+#: crates/desk-ui/src/media_pane.rs:144
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr ""
 "Seier kva han viser eller spelar, for dei som ikkje kan sjå eller høyra han"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:245
 msgid "Volume"
 msgstr "Volum"
 
-#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/record_dialog.rs:112
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/record_dialog.rs:112
 #: crates/desk-ui/src/undo_names.rs:248
 msgid "Edit Recording"
 msgstr "Rediger opptak"
 
-#: crates/desk-ui/src/media_pane.rs:151 crates/desk-ui/src/picture_pane.rs:116
+#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "Kort ned"
 
-#: crates/desk-ui/src/media_pane.rs:151 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:247
 msgid "Reduce Media"
 msgstr "Kort ned media"
 
-#: crates/desk-ui/src/media_pane.rs:152
+#: crates/desk-ui/src/media_pane.rs:151
 msgid "Optimize"
 msgstr "Optimaliser"
 
-#: crates/desk-ui/src/media_pane.rs:152
+#: crates/desk-ui/src/media_pane.rs:151
 msgid "Optimize for Phones and Tablets"
 msgstr "Optimaliser for telefonar og nettbrett"
 
-#: crates/desk-ui/src/media_pane.rs:164 crates/desk-ui/src/preferences.rs:1131
+#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1131
 msgid "Playing"
 msgstr "Avspeling"
 
-#: crates/desk-ui/src/media_pane.rs:167 crates/desk-ui/src/picture_pane.rs:144
+#: crates/desk-ui/src/media_pane.rs:166 crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "Filstorleik"
 
-#: crates/desk-ui/src/media_pane.rs:291
+#: crates/desk-ui/src/media_pane.rs:290
 msgid "This file cannot be reduced"
 msgstr "Denne fila kan ikkje kortast ned"
 
-#: crates/desk-ui/src/media_pane.rs:302
+#: crates/desk-ui/src/media_pane.rs:301
 msgid "Optimizing…"
 msgstr "Optimaliserer…"
 
-#: crates/desk-ui/src/media_pane.rs:310
+#: crates/desk-ui/src/media_pane.rs:309
 msgid "Optimized"
 msgstr "Optimalisert"
 
-#: crates/desk-ui/src/media_pane.rs:312
+#: crates/desk-ui/src/media_pane.rs:311
 msgid "It cannot be made smaller"
 msgstr "Ho kan ikkje gjerast mindre"
 
-#: crates/desk-ui/src/media_pane.rs:387
+#: crates/desk-ui/src/media_pane.rs:386
 msgid "Edit Sound"
 msgstr "Rediger lyd"
 
-#: crates/desk-ui/src/media_pane.rs:389
+#: crates/desk-ui/src/media_pane.rs:388
 msgid "Edit Movie"
 msgstr "Rediger film"
 
-#: crates/desk-ui/src/media_pane.rs:400 crates/desk-ui/src/record_dialog.rs:249
+#: crates/desk-ui/src/media_pane.rs:399 crates/desk-ui/src/model_pane.rs:187
+#: crates/desk-ui/src/record_dialog.rs:249
 msgid "Pause"
 msgstr "Pause"
 
-#: crates/desk-ui/src/media_pane.rs:430
+#: crates/desk-ui/src/media_pane.rs:429
 msgid "Removes the parts outside the start and stop"
 msgstr "Fjernar delane utanfor start og stopp"
 
-#: crates/desk-ui/src/media_pane.rs:435
+#: crates/desk-ui/src/media_pane.rs:434
 msgid "Makes the file smaller, in a format they play"
 msgstr "Gjer fila mindre, i eit format dei spelar av"
 
-#: crates/desk-ui/src/model_pane.rs:46
+#: crates/desk-ui/src/model_pane.rs:48
 msgid "Turn"
 msgstr "Drei"
 
@@ -7239,49 +7224,45 @@ msgstr "Drei"
 msgid "Degrees about the vertical axis"
 msgstr "Gradar rundt den loddrette aksen"
 
-#: crates/desk-ui/src/model_pane.rs:55
+#: crates/desk-ui/src/model_pane.rs:54
 msgid "Tip"
 msgstr "Vipp"
 
-#: crates/desk-ui/src/model_pane.rs:58
+#: crates/desk-ui/src/model_pane.rs:57
 msgid "Degrees about the horizontal axis"
 msgstr "Gradar rundt den vassrette aksen"
 
-#: crates/desk-ui/src/model_pane.rs:64
+#: crates/desk-ui/src/model_pane.rs:63
 msgid "Roll"
 msgstr "Rull"
 
-#: crates/desk-ui/src/model_pane.rs:67
+#: crates/desk-ui/src/model_pane.rs:66
 msgid "Degrees about the axis toward you"
 msgstr "Gradar rundt aksen mot deg"
 
-#: crates/desk-ui/src/model_pane.rs:72 crates/desk-ui/src/object_bar.rs:144
-msgid "_Reset"
-msgstr "_Tilbakestill"
+#: crates/desk-ui/src/model_pane.rs:70 crates/desk-ui/src/shape_popover.rs:588
+msgid "Reset"
+msgstr "Tilbakestill"
 
-#: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/undo_names.rs:111
+#: crates/desk-ui/src/model_pane.rs:70 crates/desk-ui/src/undo_names.rs:111
 msgid "Reset Rotation"
 msgstr "Tilbakestill rotasjon"
 
-#: crates/desk-ui/src/model_pane.rs:79
+#: crates/desk-ui/src/model_pane.rs:71
 msgid "Or drag the handle in the middle to turn it"
 msgstr "Eller dra handtaket i midten for å dreia han"
 
-#: crates/desk-ui/src/model_pane.rs:91
+#: crates/desk-ui/src/model_pane.rs:74
 msgid "Animation"
 msgstr "Animasjon"
 
-#: crates/desk-ui/src/model_pane.rs:92
+#: crates/desk-ui/src/model_pane.rs:75
 msgid "Plays how the object moves, over and over"
 msgstr "Spelar av korleis objektet rører seg, om og om att"
 
-#: crates/desk-ui/src/model_pane.rs:100
+#: crates/desk-ui/src/model_pane.rs:79
 msgid "Says what it shows, for those who cannot see it"
 msgstr "Seier kva han viser, for dei som ikkje kan sjå han"
-
-#: crates/desk-ui/src/model_pane.rs:204
-msgid "_Pause"
-msgstr "_Pause"
 
 #: crates/desk-ui/src/nav_sidebar.rs:55
 msgid "Sidebar Content"
@@ -7327,15 +7308,15 @@ msgstr "Mellomrom mellom notar"
 msgid "Note at the Cursor"
 msgstr "Note ved markøren"
 
-#: crates/desk-ui/src/notes_pane.rs:164
+#: crates/desk-ui/src/notes_pane.rs:163
 msgid "Mark of Its Own"
 msgstr "Eige merke"
 
-#: crates/desk-ui/src/notes_pane.rs:168
+#: crates/desk-ui/src/notes_pane.rs:166
 msgid "Footnotes and Endnotes"
 msgstr "Fotnotar og sluttnotar"
 
-#: crates/desk-ui/src/notes_pane.rs:170
+#: crates/desk-ui/src/notes_pane.rs:168
 msgid "Insert ▸ Footnote adds a note at the cursor. Its text is edited here."
 msgstr ""
 "Set inn ▸ Fotnote legg til ei note ved markøren. Teksten vert redigert her."
@@ -7351,6 +7332,10 @@ msgstr "Flytt biletet"
 #: crates/desk-ui/src/object_bar.rs:126 crates/desk-ui/src/object_bar.rs:127
 msgid "Size of the Image"
 msgstr "Storleiken på biletet"
+
+#: crates/desk-ui/src/object_bar.rs:144
+msgid "_Reset"
+msgstr "_Tilbakestill"
 
 #: crates/desk-ui/src/object_bar.rs:193
 msgid "Double-click a point to change its line. Drag a small point to add one."
@@ -7395,32 +7380,32 @@ msgstr "Kort"
 msgid "Thin Border"
 msgstr "Tynn kantlinje"
 
-#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:634
+#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:630
 msgid "Photo"
 msgstr "Foto"
 
 #: crates/desk-ui/src/object_styles_pane.rs:254
-#: crates/desk-ui/src/object_styles_pane.rs:258
+#: crates/desk-ui/src/object_styles_pane.rs:257
 msgid "Style Commands"
 msgstr "Stilkommandoar"
 
-#: crates/desk-ui/src/object_styles_pane.rs:265
+#: crates/desk-ui/src/object_styles_pane.rs:260
 msgid "No styles"
 msgstr "Ingen stilar"
 
-#: crates/desk-ui/src/object_styles_pane.rs:270
+#: crates/desk-ui/src/object_styles_pane.rs:265
 msgid "Object Styles"
 msgstr "Objektstilar"
 
-#: crates/desk-ui/src/object_styles_pane.rs:301
+#: crates/desk-ui/src/object_styles_pane.rs:296
 msgid "Multiple Object Types"
 msgstr "Fleire objekttypar"
 
-#: crates/desk-ui/src/object_styles_pane.rs:311
+#: crates/desk-ui/src/object_styles_pane.rs:306
 msgid "default"
 msgstr "standard"
 
-#: crates/desk-ui/src/object_styles_pane.rs:315
+#: crates/desk-ui/src/object_styles_pane.rs:310
 msgid "No style"
 msgstr "Ingen stil"
 
@@ -7428,39 +7413,39 @@ msgstr "Ingen stil"
 msgid "Font Family"
 msgstr "Skriftfamilie"
 
-#: crates/desk-ui/src/object_text_pane.rs:176
+#: crates/desk-ui/src/object_text_pane.rs:174
 msgid "Apply Gradient to Entire Page"
 msgstr "Bruk fargeovergang på heile sida"
 
-#: crates/desk-ui/src/object_text_pane.rs:177
+#: crates/desk-ui/src/object_text_pane.rs:175
 msgid "The gradient stretches across the page"
 msgstr "Fargeovergangen strekkjer seg over sida"
 
-#: crates/desk-ui/src/object_text_pane.rs:186
-#: crates/desk-ui/src/tab_stops.rs:248 crates/desk-ui/src/table_pane.rs:372
+#: crates/desk-ui/src/object_text_pane.rs:184
+#: crates/desk-ui/src/tab_stops.rs:248 crates/desk-ui/src/table_pane.rs:370
 #: crates/desk-ui/src/undo_names.rs:197
 msgid "Alignment"
 msgstr "Justering"
 
-#: crates/desk-ui/src/object_text_pane.rs:205
-#: crates/desk-ui/src/object_text_pane.rs:209
+#: crates/desk-ui/src/object_text_pane.rs:203
+#: crates/desk-ui/src/object_text_pane.rs:207
 #: crates/desk-ui/src/table_pane.rs:262
 msgid "Right to Left"
 msgstr "Høgre mot venstre"
 
-#: crates/desk-ui/src/object_text_pane.rs:212
+#: crates/desk-ui/src/object_text_pane.rs:209
 msgid "Horizontal"
 msgstr "Vassrett"
 
-#: crates/desk-ui/src/object_text_pane.rs:392
+#: crates/desk-ui/src/object_text_pane.rs:388
 msgid "Type in the shape to format its text"
 msgstr "Skriv i figuren for å formatera teksten i han"
 
-#: crates/desk-ui/src/objects_pane.rs:52 crates/desk-ui/src/undo_names.rs:222
+#: crates/desk-ui/src/objects_pane.rs:53 crates/desk-ui/src/undo_names.rs:222
 msgid "Inset"
 msgstr "Innfelt"
 
-#: crates/desk-ui/src/objects_pane.rs:56 crates/desk-ui/src/table_pane.rs:382
+#: crates/desk-ui/src/objects_pane.rs:57 crates/desk-ui/src/table_pane.rs:380
 #: crates/desk-ui/src/undo_names.rs:263
 msgid "Vertical Alignment"
 msgstr "Loddrett justering"
@@ -7674,11 +7659,6 @@ msgid "The file opens only with this password, which cannot be recovered"
 msgstr ""
 "Fila kan berre opnast med dette passordet, som ikkje kan gjenopprettast"
 
-#: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/window.rs:4504
-#: crates/desk-ui/src/window.rs:4505
-msgid "Edit"
-msgstr "Rediger"
-
 #: crates/desk-ui/src/picture_pane.rs:78 crates/desk-ui/src/undo_names.rs:211
 msgid "Edit Mask"
 msgstr "Rediger maske"
@@ -7780,6 +7760,11 @@ msgstr "cm"
 #: crates/desk-ui/src/preferences.rs:79
 msgid "in"
 msgstr "in"
+
+#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1095
+#: crates/desk-ui/src/rows/pane.rs:61
+msgid "pt"
+msgstr "pt"
 
 #: crates/desk-ui/src/preferences.rs:81
 msgid "pc"
@@ -8177,123 +8162,123 @@ msgstr "Nøkkelord, skilde med komma"
 msgid "Document Info"
 msgstr "Dokumentinfo"
 
-#: crates/desk-ui/src/ready.rs:271
+#: crates/desk-ui/src/ready.rs:270
 msgid "Line Styles"
 msgstr "Linjestilar"
 
-#: crates/desk-ui/src/ready.rs:307
+#: crates/desk-ui/src/ready.rs:303
 msgid "Thin Line"
 msgstr "Tynn linje"
 
-#: crates/desk-ui/src/ready.rs:308
+#: crates/desk-ui/src/ready.rs:304
 msgid "Medium Line"
 msgstr "Middels linje"
 
-#: crates/desk-ui/src/ready.rs:309
+#: crates/desk-ui/src/ready.rs:305
 msgid "Thick Line"
 msgstr "Tjukk linje"
 
-#: crates/desk-ui/src/ready.rs:330
+#: crates/desk-ui/src/ready.rs:326
 msgid "Ready Strokes"
 msgstr "Ferdige strekar"
 
-#: crates/desk-ui/src/ready.rs:332
+#: crates/desk-ui/src/ready.rs:328
 msgid "No Stroke"
 msgstr "Ingen strek"
 
-#: crates/desk-ui/src/ready.rs:345
+#: crates/desk-ui/src/ready.rs:341
 msgid "Shadow at the Bottom Right"
 msgstr "Skugge nede til høgre"
 
-#: crates/desk-ui/src/ready.rs:346
+#: crates/desk-ui/src/ready.rs:342
 msgid "Shadow Below"
 msgstr "Skugge under"
 
-#: crates/desk-ui/src/ready.rs:347
+#: crates/desk-ui/src/ready.rs:343
 msgid "Shadow at the Bottom Left"
 msgstr "Skugge nede til venstre"
 
-#: crates/desk-ui/src/ready.rs:348
+#: crates/desk-ui/src/ready.rs:344
 msgid "Shadow All Around"
 msgstr "Skugge rundt"
 
-#: crates/desk-ui/src/ready.rs:356
+#: crates/desk-ui/src/ready.rs:352
 msgid "Sharp Shadow"
 msgstr "Skarp skugge"
 
-#: crates/desk-ui/src/ready.rs:367
+#: crates/desk-ui/src/ready.rs:363
 msgid "Ready Shadows"
 msgstr "Ferdige skuggar"
 
-#: crates/desk-ui/src/ready.rs:369
+#: crates/desk-ui/src/ready.rs:365
 msgid "No Shadow"
 msgstr "Ingen skugge"
 
-#: crates/desk-ui/src/ready.rs:625
+#: crates/desk-ui/src/ready.rs:621
 msgid "Frames"
 msgstr "Rammer"
 
-#: crates/desk-ui/src/ready.rs:628 crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/ready.rs:624 crates/desk-ui/src/shape_library.rs:456
 msgid "Frame"
 msgstr "Ramme"
 
-#: crates/desk-ui/src/ready.rs:636
+#: crates/desk-ui/src/ready.rs:632
 msgid "Classic"
 msgstr "Klassisk"
 
-#: crates/desk-ui/src/ready.rs:637
+#: crates/desk-ui/src/ready.rs:633
 msgid "Metal"
 msgstr "Metall"
 
-#: crates/desk-ui/src/ready.rs:638
+#: crates/desk-ui/src/ready.rs:634
 msgid "Tape"
 msgstr "Teip"
 
-#: crates/desk-ui/src/ready.rs:641
+#: crates/desk-ui/src/ready.rs:637
 msgid "Oak"
 msgstr "Eik"
 
-#: crates/desk-ui/src/ready.rs:642
+#: crates/desk-ui/src/ready.rs:638
 msgid "Walnut"
 msgstr "Valnøtt"
 
-#: crates/desk-ui/src/ready.rs:643 crates/desk-ui/src/ready_fills.rs:46
+#: crates/desk-ui/src/ready.rs:639 crates/desk-ui/src/ready_fills.rs:46
 msgid "Linen"
 msgstr "Lin"
 
-#: crates/desk-ui/src/ready.rs:644
+#: crates/desk-ui/src/ready.rs:640
 msgid "Stamp"
 msgstr "Frimerke"
 
-#: crates/desk-ui/src/ready.rs:645
+#: crates/desk-ui/src/ready.rs:641
 msgid "Corners"
 msgstr "Hjørne"
 
-#: crates/desk-ui/src/ready.rs:646
+#: crates/desk-ui/src/ready.rs:642
 msgid "Film"
 msgstr "Film"
 
-#: crates/desk-ui/src/ready.rs:647
+#: crates/desk-ui/src/ready.rs:643
 msgid "Rounded"
 msgstr "Avrunda"
 
-#: crates/desk-ui/src/ready.rs:658
+#: crates/desk-ui/src/ready.rs:654
 msgid "Open Arrow"
 msgstr "Open pil"
 
-#: crates/desk-ui/src/ready.rs:659 crates/desk-ui/src/shape_library.rs:559
+#: crates/desk-ui/src/ready.rs:655 crates/desk-ui/src/shape_library.rs:559
 msgid "Notched Arrow"
 msgstr "Pil med hakk"
 
-#: crates/desk-ui/src/ready.rs:661
+#: crates/desk-ui/src/ready.rs:657
 msgid "Open Square"
 msgstr "Open firkant"
 
-#: crates/desk-ui/src/ready.rs:662
+#: crates/desk-ui/src/ready.rs:658
 msgid "Open Circle"
 msgstr "Open sirkel"
 
-#: crates/desk-ui/src/ready.rs:663
+#: crates/desk-ui/src/ready.rs:659
 msgid "Reversed Arrow"
 msgstr "Omvend pil"
 
@@ -8479,33 +8464,33 @@ msgstr "Byt ut…"
 msgid "Another file, in the same place"
 msgstr "Ei anna fil, på same staden"
 
-#: crates/desk-ui/src/replace_file.rs:89
+#: crates/desk-ui/src/replace_file.rs:80
 msgid "Replace the Image"
 msgstr "Byt ut biletet"
 
-#: crates/desk-ui/src/replace_file.rs:90
+#: crates/desk-ui/src/replace_file.rs:81
 msgid "Replace the Movie or Sound"
 msgstr "Byt ut filmen eller lyden"
 
-#: crates/desk-ui/src/replace_file.rs:91
+#: crates/desk-ui/src/replace_file.rs:82
 msgid "Replace the 3D Object"
 msgstr "Byt ut 3D-objektet"
 
-#: crates/desk-ui/src/replace_file.rs:115 crates/desk-ui/src/window.rs:1628
+#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1628
 #: crates/desk-ui/src/window/objects.rs:320
 #: crates/desk-ui/src/window/objects.rs:353
 msgid "Cannot open {name}"
 msgstr "Kan ikkje opna {name}"
 
-#: crates/desk-ui/src/replace_file.rs:117
+#: crates/desk-ui/src/replace_file.rs:108
 msgid "The file is not an image that Desk can read."
 msgstr "Fila er ikkje eit bilete som Desk kan lesa."
 
-#: crates/desk-ui/src/replace_file.rs:118
+#: crates/desk-ui/src/replace_file.rs:109
 msgid "The file is not a movie or sound that Desk can read."
 msgstr "Fila er ikkje ein film eller lyd som Desk kan lesa."
 
-#: crates/desk-ui/src/replace_file.rs:119
+#: crates/desk-ui/src/replace_file.rs:110
 #: crates/desk-ui/src/window/objects.rs:326
 msgid "The file is not a 3D object that Desk can read."
 msgstr "Fila er ikkje eit 3D-objekt som Desk kan lesa."
@@ -8561,6 +8546,10 @@ msgstr "Forfattar_farge"
 #: crates/desk-ui/src/review_bar.rs:210
 msgid "Turn _Off Tracking"
 msgstr "Slå _av sporing"
+
+#: crates/desk-ui/src/rows/pane.rs:64
+msgid "s"
+msgstr "s"
 
 #: crates/desk-ui/src/ruler.rs:128
 msgid "Vertical Ruler"
@@ -9200,43 +9189,43 @@ msgstr "Kompassrose"
 msgid "Sunburst"
 msgstr "Solstrålar"
 
-#: crates/desk-ui/src/shape_pane.rs:136
+#: crates/desk-ui/src/shape_pane.rs:134
 msgid "Star Points"
 msgstr "Stjernetaggar"
 
-#: crates/desk-ui/src/shape_pane.rs:141
+#: crates/desk-ui/src/shape_pane.rs:139
 msgid "Percent of the outer radius"
 msgstr "Prosent av ytre radius"
 
-#: crates/desk-ui/src/shape_pane.rs:147
+#: crates/desk-ui/src/shape_pane.rs:145
 msgid "Sides"
 msgstr "Talet på kantar"
 
-#: crates/desk-ui/src/shape_pane.rs:151
+#: crates/desk-ui/src/shape_pane.rs:149
 msgid "Arrow Head"
 msgstr "Pilhovud"
 
-#: crates/desk-ui/src/shape_pane.rs:152
+#: crates/desk-ui/src/shape_pane.rs:150
 msgid "Percent of the width"
 msgstr "Prosent av breidda"
 
-#: crates/desk-ui/src/shape_pane.rs:161
+#: crates/desk-ui/src/shape_pane.rs:159
 msgid "Arrow Tail"
 msgstr "Pilhale"
 
-#: crates/desk-ui/src/shape_pane.rs:162
+#: crates/desk-ui/src/shape_pane.rs:160
 msgid "Percent of the height"
 msgstr "Prosent av høgda"
 
-#: crates/desk-ui/src/shape_pane.rs:171
+#: crates/desk-ui/src/shape_pane.rs:169
 msgid "Tail Angle"
 msgstr "Halevinkel"
 
-#: crates/desk-ui/src/shape_pane.rs:181
+#: crates/desk-ui/src/shape_pane.rs:179
 msgid "Tail Length"
 msgstr "Halelengd"
 
-#: crates/desk-ui/src/shape_pane.rs:191
+#: crates/desk-ui/src/shape_pane.rs:189
 msgid "Tail Width"
 msgstr "Halebreidd"
 
@@ -9260,10 +9249,6 @@ msgstr "_Koplingslinje"
 #: crates/desk-ui/src/shape_popover.rs:581
 msgid "Suggestions"
 msgstr "Forslag"
-
-#: crates/desk-ui/src/shape_popover.rs:588
-msgid "Reset"
-msgstr "Tilbakestill"
 
 #: crates/desk-ui/src/shape_popover.rs:589
 #: crates/desk-ui/src/shape_popover.rs:593
@@ -9684,67 +9669,67 @@ msgctxt "table"
 msgid "Columns"
 msgstr "Kolonnar"
 
-#: crates/desk-ui/src/table_pane.rs:292
+#: crates/desk-ui/src/table_pane.rs:291
 msgid "Rows and Columns"
 msgstr "Rader og kolonnar"
 
-#: crates/desk-ui/src/table_pane.rs:313 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/table_pane.rs:311 crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "Dataformat"
 
-#: crates/desk-ui/src/table_pane.rs:315
+#: crates/desk-ui/src/table_pane.rs:313
 msgid "Edit Custom Format…"
 msgstr "Rediger eigendefinert format…"
 
-#: crates/desk-ui/src/table_pane.rs:319
+#: crates/desk-ui/src/table_pane.rs:317
 msgid "Thousands Separator"
 msgstr "Tusenskilje"
 
-#: crates/desk-ui/src/table_pane.rs:323
+#: crates/desk-ui/src/table_pane.rs:321
 msgid "Wrap Text in Cell"
 msgstr "Bryt tekst i cella"
 
-#: crates/desk-ui/src/table_pane.rs:324
+#: crates/desk-ui/src/table_pane.rs:322
 msgid "No Borders"
 msgstr "Ingen kantlinjer"
 
-#: crates/desk-ui/src/table_pane.rs:327 crates/desk-ui/src/undo_names.rs:202
+#: crates/desk-ui/src/table_pane.rs:325 crates/desk-ui/src/undo_names.rs:202
 msgid "Borders"
 msgstr "Kantlinjer"
 
-#: crates/desk-ui/src/table_pane.rs:348
+#: crates/desk-ui/src/table_pane.rs:346
 msgid "Highlight When"
 msgstr "Uthev når"
 
-#: crates/desk-ui/src/table_pane.rs:354 crates/desk-ui/src/undo_names.rs:269
+#: crates/desk-ui/src/table_pane.rs:352 crates/desk-ui/src/undo_names.rs:269
 msgid "Conditional Highlighting"
 msgstr "Vilkårsbunden utheving"
 
-#: crates/desk-ui/src/table_pane.rs:370
+#: crates/desk-ui/src/table_pane.rs:368
 msgid "Points; 0 for that of the table"
 msgstr "Punkt; 0 for tabellen sitt"
 
-#: crates/desk-ui/src/table_pane.rs:378
+#: crates/desk-ui/src/table_pane.rs:376
 msgid "Justified"
 msgstr "Blokkjustert"
 
-#: crates/desk-ui/src/table_pane.rs:385
+#: crates/desk-ui/src/table_pane.rs:383
 msgid "Cell Text"
 msgstr "Celletekst"
 
-#: crates/desk-ui/src/table_pane.rs:408
+#: crates/desk-ui/src/table_pane.rs:406
 msgid "Copy Table Style"
 msgstr "Kopier tabellstil"
 
-#: crates/desk-ui/src/table_pane.rs:409 crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/table_pane.rs:407 crates/desk-ui/src/undo_names.rs:60
 msgid "Paste Table Style"
 msgstr "Lim inn tabellstil"
 
-#: crates/desk-ui/src/table_pane.rs:410 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/table_pane.rs:408 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Table Style"
 msgstr "Lag tabellstil"
 
-#: crates/desk-ui/src/table_pane.rs:883
+#: crates/desk-ui/src/table_pane.rs:881
 msgid "Create Custom Format…"
 msgstr "Lag eigendefinert format…"
 
@@ -11296,6 +11281,18 @@ msgid ""
 msgstr ""
 "Desk Writer opnar OpenDocument-tekstar (.odt), Pages-dokument (.pages) og "
 "Word-dokument (.docx)."
+
+#~ msgid "Draw on It"
+#~ msgstr "Teikn på henne"
+
+#~ msgid "_Play"
+#~ msgstr "_Spel av"
+
+#~ msgid "_Stop"
+#~ msgstr "St_opp"
+
+#~ msgid "_Pause"
+#~ msgstr "_Pause"
 
 #~ msgid "Write it again in LaTeX or MathML"
 #~ msgstr "Skriv det på nytt i LaTeX eller MathML"

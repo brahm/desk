@@ -17,11 +17,11 @@ use std::sync::Arc;
 use adw::prelude::*;
 use desk_model::PlaceholderKind;
 
-use crate::compact;
 use crate::editing::Format;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr};
 use crate::inspector::Context;
+use crate::rows;
 use crate::tab_stops::string_list;
 
 /// The kinds of placeholder of the Placeholder row, in its order.
@@ -33,8 +33,8 @@ const PLACEHOLDERS: [(Option<PlaceholderKind>, &str); 3] = [
 
 /// The Page Template group of the Section tab.
 pub struct TemplateGroup {
-    group: compact::Group,
-    template: compact::ComboRow,
+    group: rows::Group,
+    template: rows::ComboRow,
     /// The names in the list, after None.
     names: RefCell<Vec<Arc<str>>>,
     /// The row of the template of the page shown.
@@ -46,7 +46,7 @@ pub struct TemplateGroup {
 impl TemplateGroup {
     /// The group for the editor of a window.
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let template = compact::ComboRow::builder()
+        let template = rows::ComboRow::builder()
             .title(tr("Page Template"))
             .subtitle(tr("The template of the page of the selection or in sight"))
             .build();
@@ -65,11 +65,11 @@ impl TemplateGroup {
             .valign(gtk::Align::Center)
             .css_classes(["flat"])
             .build();
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(tr("Page Template"))
             .header_suffix(&templates)
             .build();
-        let row = compact::ActionRow::builder()
+        let row = rows::ActionRow::builder()
             .title(tr("Reapply Page Template"))
             .build();
         row.add_suffix(&reapply);
@@ -108,7 +108,7 @@ impl TemplateGroup {
     }
 
     /// The group.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &rows::Group {
         &self.group
     }
 
@@ -260,5 +260,32 @@ impl PlaceholderGroup {
         self.tag
             .set_sensitive(!info.all_locked && placeholder.is_some());
         self.updating.set(false);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn w024_return_keeps_the_tag_of_a_placeholder() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_page_layout();
+            let editor = crate::editing::TextEditor::new(&crate::DocumentView::new(), document);
+            let held = editor.clone();
+            let pane = PlaceholderGroup::new(Rc::new(move || Some(held.clone())));
+            let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+            editor.insert_picture_at(picture, None);
+            assert!(editor.set_placeholder_kind(Some(PlaceholderKind::Media)));
+            pane.show(&editor.format(), Context::Image);
+            crate::rows::type_and_return(&pane.tag, "cover");
+            let info = editor.object_info().unwrap();
+            let tag = info
+                .object
+                .placeholder
+                .as_ref()
+                .and_then(|p| p.tag.as_deref());
+            assert_eq!(tag, Some("cover"));
+        });
     }
 }

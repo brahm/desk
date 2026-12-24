@@ -107,7 +107,6 @@ impl MediaGroup {
                 .icon_name(icon)
                 .tooltip_text(&label)
                 .valign(gtk::Align::Center)
-                .css_classes(["flat"])
                 .build();
             labelled(&button, &label);
             button
@@ -467,7 +466,7 @@ impl MediaGroup {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::optimize::tests::wait;
     use crate::view::DocumentView;
@@ -492,7 +491,7 @@ mod tests {
     }
 
     /// A movie of two seconds, 64 by 48 pixels.
-    fn movie() -> Media {
+    pub(crate) fn movie() -> Media {
         let bytes = crate::optimize::tests::made(
             "videotestsrc num-buffers=30 ! video/x-raw,width=64,height=48,framerate=15/1 \
              ! jpegenc ! qtmux",

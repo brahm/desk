@@ -6,7 +6,7 @@
 //! the ends of a line, their shadow and reflection and how opaque they
 //! are.
 
-use crate::compact;
+use crate::rows::{self, SliderRow};
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -40,16 +40,16 @@ const BLUE: Rgba = Rgba::rgb(0x46, 0x82, 0xb4);
 
 /// The Graphic group of the Inspector.
 pub struct GraphicGroup {
-    group: compact::Group,
+    group: rows::Group,
     fill: Rc<FillRows>,
-    stroke: compact::ComboRow,
+    stroke: rows::ComboRow,
     stroke_color: gtk::ColorDialogButton,
-    stroke_color_row: compact::ActionRow,
-    stroke_width: compact::SpinRow,
+    stroke_color_row: rows::ActionRow,
+    stroke_width: rows::SpinRow,
     /// The picture frame, which the Stroke list offers after the lines
     /// (OBJ-36).
     frame_style: Rc<ChoiceRow<FrameStyle>>,
-    frame_scale: compact::SpinRow,
+    frame_scale: Rc<SliderRow>,
     start: Rc<ChoiceRow<LineEnd>>,
     end: Rc<ChoiceRow<LineEnd>>,
     /// The ready ones beside the rows: the patterns for a line, and the
@@ -57,25 +57,25 @@ pub struct GraphicGroup {
     line_styles: Rc<Ready<BorderStyle>>,
     ready_strokes: Rc<Ready<Option<(BorderStyle, Length)>>>,
     ready_shadows: Rc<Ready<Option<ObjectShadow>>>,
-    shadow: compact::SwitchRow,
+    shadow: rows::SwitchRow,
     /// Drop, contact or curved, as in Pages 15.4 (B-098), with the angle
     /// a contact shadow is seen from and how far a curved one bends.
-    shadow_kind: compact::ComboRow,
-    shadow_perspective: compact::SpinRow,
-    shadow_curvature: compact::SpinRow,
+    shadow_kind: rows::ComboRow,
+    shadow_perspective: rows::SpinRow,
+    shadow_curvature: rows::SpinRow,
     shadow_color: gtk::ColorDialogButton,
-    shadow_color_row: compact::ActionRow,
-    shadow_angle: compact::SpinRow,
-    shadow_offset: compact::SpinRow,
-    shadow_blur: compact::SpinRow,
-    shadow_opacity: compact::SpinRow,
-    reflection: compact::SwitchRow,
-    reflection_opacity: compact::SpinRow,
-    opacity: compact::SpinRow,
+    shadow_color_row: rows::ActionRow,
+    shadow_angle: rows::SpinRow,
+    shadow_offset: rows::SpinRow,
+    shadow_blur: rows::SpinRow,
+    shadow_opacity: rows::SpinRow,
+    reflection: rows::SwitchRow,
+    reflection_opacity: Rc<SliderRow>,
+    opacity: Rc<SliderRow>,
     /// The title above or below the object, and its caption (W122).
-    title: compact::SwitchRow,
-    title_position: compact::ComboRow,
-    caption: compact::SwitchRow,
+    title: rows::SwitchRow,
+    title_position: rows::ComboRow,
+    caption: rows::SwitchRow,
     /// The rows of the selected objects that show Different Values.
     differs: Cell<Differs>,
     /// Whether lines alone are selected.
@@ -127,11 +127,6 @@ fn set_stroke(style: &mut GraphicStyle, rows: &GraphicStyle, line: bool) {
     });
 }
 
-/// The percentage that a row shows.
-fn percent(row: &compact::SpinRow) -> u8 {
-    row.value().round().clamp(0.0, 100.0) as u8
-}
-
 /// The first of some values, and whether another is different.
 fn first<T: PartialEq>(mut values: impl Iterator<Item = T>) -> (Option<T>, bool) {
     let first = values.next();
@@ -154,12 +149,7 @@ fn set_color(button: &gtk::ColorDialogButton, color: Rgba) {
 
 /// Shows a color in the button of a row, or that the objects have different
 /// ones.
-fn show_color(
-    row: &compact::ActionRow,
-    button: &gtk::ColorDialogButton,
-    color: Rgba,
-    differs: bool,
-) {
+fn show_color(row: &rows::ActionRow, button: &gtk::ColorDialogButton, color: Rgba, differs: bool) {
     say_different(row, differs);
     if differs {
         button.set_rgba(&DIFFERENT);
@@ -169,14 +159,14 @@ fn show_color(
 }
 
 /// Shows a value in a row, when it shows another.
-fn set_spin(row: &compact::SpinRow, value: f64) {
+fn set_spin(row: &rows::SpinRow, value: f64) {
     if (row.value() - value).abs() > 0.001 {
         row.set_value(value);
     }
 }
 
 /// Chooses an item of a list, when it has another.
-fn select(row: &compact::ComboRow, index: u32) {
+fn select(row: &rows::ComboRow, index: u32) {
     if row.selected() != index {
         row.set_selected(index);
     }
@@ -207,19 +197,21 @@ impl GraphicGroup {
             STROKES.get((i as usize).checked_sub(1)?).copied()
         });
         let frame_style = frame_row();
-        let frame_scale = spin(&tr("Frame Thickness"), 10.0, 400.0, 5.0);
-        frame_scale.set_unit(compact::Unit::Percent, &tr("Percent"));
+        let percent = |title: String, least: f64, most: f64| {
+            SliderRow::written(&title, least, most, rows::PERCENT)
+        };
+        let frame_scale = percent(tr("Frame Thickness"), 10.0, 400.0);
         let (stroke_color_row, stroke_color, stroke_colors) = color_row(&tr("Stroke Color"));
         let stroke_width = spin(&tr("Stroke Width"), 0.5, 100.0, 0.5);
         stroke_width.set_digits(1);
-        stroke_width.set_unit(compact::Unit::Points, &tr("Points"));
+        stroke_width.set_unit(rows::Unit::Points, &tr("Points"));
         let line_styles = crate::ready::line_styles();
         let ready_strokes = crate::ready::strokes();
         stroke.add_suffix(line_styles.button());
         stroke.add_suffix(ready_strokes.button());
         let start = end_row(&tr("Start of the Line"));
         let end = end_row(&tr("End of the Line"));
-        let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
+        let shadow = rows::SwitchRow::builder().title(tr("Shadow")).build();
         let ready_shadows = crate::ready::shadows();
         shadow.add_suffix(ready_shadows.button());
         let shadow_kind = combo(
@@ -227,57 +219,53 @@ impl GraphicGroup {
             &[tr("Drop Shadow"), tr("Contact Shadow"), tr("Curved Shadow")],
         );
         let shadow_perspective = spin(&tr("Shadow Perspective"), 0.0, 90.0, 1.0);
-        shadow_perspective.set_unit(compact::Unit::Degrees, &tr("Degrees"));
+        shadow_perspective.set_unit(rows::Unit::Degrees, &tr("Degrees"));
         let shadow_curvature = spin(&tr("Shadow Curvature"), -100.0, 100.0, 1.0);
-        shadow_curvature.set_unit(compact::Unit::Percent, &tr("Percent"));
+        shadow_curvature.set_unit(rows::Unit::Percent, &tr("Percent"));
         let (shadow_color_row, shadow_color, shadow_colors) = color_row(&tr("Shadow Color"));
         let shadow_angle = spin(&tr("Shadow Angle"), 0.0, 359.0, 1.0);
-        shadow_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
+        shadow_angle.set_unit(rows::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let shadow_offset = spin(&tr("Shadow Offset"), 0.0, 100.0, 1.0);
-        shadow_offset.set_unit(compact::Unit::Points, &tr("Points"));
+        shadow_offset.set_unit(rows::Unit::Points, &tr("Points"));
         let shadow_blur = spin(&tr("Shadow Blur"), 0.0, 100.0, 1.0);
-        shadow_blur.set_unit(compact::Unit::Points, &tr("Points"));
+        shadow_blur.set_unit(rows::Unit::Points, &tr("Points"));
         let shadow_opacity = spin(&tr("Shadow Opacity"), 0.0, 100.0, 1.0);
-        shadow_opacity.set_unit(compact::Unit::Percent, &tr("Percent"));
+        shadow_opacity.set_unit(rows::Unit::Percent, &tr("Percent"));
         // A reflection below the object, as in Pages (OBJ-38).
-        let reflection = compact::SwitchRow::builder()
-            .title(tr("Reflection"))
-            .build();
-        let reflection_opacity = spin(&tr("Reflection Opacity"), 0.0, 100.0, 1.0);
-        reflection_opacity.set_unit(compact::Unit::Percent, &tr("Percent"));
-        let opacity = spin(&tr("Opacity"), 0.0, 100.0, 1.0);
-        opacity.set_unit(compact::Unit::Percent, &tr("Percent"));
+        let reflection = rows::SwitchRow::builder().title(tr("Reflection")).build();
+        let reflection_opacity = percent(tr("Reflection Opacity"), 0.0, 100.0);
+        let opacity = percent(tr("Opacity"), 0.0, 100.0);
         // A title and a caption of its own, as in Pages 15.4 (W122).
-        let title = compact::SwitchRow::builder().title(tr("Title")).build();
+        let title = rows::SwitchRow::builder().title(tr("Title")).build();
         let title_position = combo(&tr("Title Position"), &[tr("Top"), tr("Bottom")]);
-        let caption = compact::SwitchRow::builder().title(tr("Caption")).build();
-        let group = compact::Group::builder().title(tr("Graphic")).build();
+        let caption = rows::SwitchRow::builder().title(tr("Caption")).build();
+        let group = rows::Group::builder().title(tr("Graphic")).build();
         for row in fill.rows() {
             group.add(row);
         }
         for row in [
-            stroke.upcast_ref(),
-            stroke_color_row.upcast_ref(),
-            stroke_width.upcast_ref(),
-            frame_style.row().upcast_ref(),
-            frame_scale.upcast_ref(),
-            start.row().upcast_ref(),
-            end.row().upcast_ref(),
-            shadow.upcast_ref(),
-            shadow_kind.upcast_ref(),
-            shadow_perspective.upcast_ref(),
-            shadow_curvature.upcast_ref(),
-            shadow_color_row.upcast_ref(),
-            shadow_angle.upcast_ref(),
-            shadow_offset.upcast_ref(),
-            shadow_blur.upcast_ref(),
-            shadow_opacity.upcast_ref(),
-            reflection.upcast_ref(),
-            reflection_opacity.upcast_ref(),
-            opacity.upcast_ref(),
-            title.upcast_ref(),
-            title_position.upcast_ref(),
-            caption.upcast_ref(),
+            &stroke as &dyn rows::Row,
+            &stroke_color_row,
+            &stroke_width,
+            frame_style.row(),
+            frame_scale.row(),
+            start.row(),
+            end.row(),
+            &shadow,
+            &shadow_kind,
+            &shadow_perspective,
+            &shadow_curvature,
+            &shadow_color_row,
+            &shadow_angle,
+            &shadow_offset,
+            &shadow_blur,
+            &shadow_opacity,
+            &reflection,
+            reflection_opacity.row(),
+            opacity.row(),
+            &title,
+            &title_position,
+            &caption,
         ] {
             group.add(row);
         }
@@ -364,8 +352,8 @@ impl GraphicGroup {
                     reflection: this
                         .reflection
                         .is_active()
-                        .then(|| percent(&this.reflection_opacity)),
-                    opacity: percent(&this.opacity),
+                        .then(|| this.reflection_opacity.value() as u8),
+                    opacity: this.opacity.value() as u8,
                 };
                 editor.style_objects(name, move |style, line| set(style, &rows, line));
                 this.show_rows();
@@ -403,7 +391,7 @@ impl GraphicGroup {
             });
         });
         let on = changed.clone();
-        this.frame_scale.connect_value_notify(move |_| {
+        this.frame_scale.connect_changed(move |_| {
             on("Stroke", |style, rows, _| {
                 with(&mut style.frame, rows.frame, |f, to| f.scale = to.scale);
             });
@@ -481,7 +469,7 @@ impl GraphicGroup {
                 with(&mut style.shadow, rows.shadow, |s, to| s.kind = to.kind);
             });
         });
-        let shadow_rows: [(&compact::SpinRow, SetPart); 6] = [
+        let shadow_rows: [(&rows::SpinRow, SetPart); 6] = [
             (&this.shadow_angle, |style, rows, _| {
                 with(&mut style.shadow, rows.shadow, |s, to| s.angle = to.angle);
             }),
@@ -514,20 +502,20 @@ impl GraphicGroup {
             });
         });
         let on = changed.clone();
-        this.reflection_opacity.connect_value_notify(move |_| {
+        this.reflection_opacity.connect_changed(move |_| {
             on("Reflection", |style, rows, _| {
                 with(&mut style.reflection, rows.reflection, |r, to| *r = to);
             });
         });
         let on = changed;
-        this.opacity.connect_value_notify(move |_| {
+        this.opacity.connect_changed(move |_| {
             on("Opacity", |style, rows, _| style.opacity = rows.opacity);
         });
         this
     }
 
     /// The group, to put in the Inspector.
-    pub fn group(&self) -> &compact::Group {
+    pub fn group(&self) -> &rows::Group {
         &self.group
     }
 
@@ -593,12 +581,12 @@ impl GraphicGroup {
         self.line_styles.button().set_visible(line);
         self.ready_strokes.button().set_visible(!line);
         let shadow = self.shadow.is_active() && !differs.shadow;
+        self.shadow_color_row.set_visible(shadow);
         for row in [
-            self.shadow_angle.upcast_ref(),
-            self.shadow_offset.upcast_ref(),
-            self.shadow_blur.upcast_ref(),
-            self.shadow_opacity.upcast_ref(),
-            self.shadow_color_row.upcast_ref(),
+            &self.shadow_angle,
+            &self.shadow_offset,
+            &self.shadow_blur,
+            &self.shadow_opacity,
         ] {
             row.set_visible(shadow);
         }
@@ -648,11 +636,14 @@ impl GraphicGroup {
         let styles = || objects.iter().map(|o| &o.style);
         let lines = objects.iter().all(|o| is_line(&o.kind));
         self.lines.set(lines);
-        // Shapes and images together have no Fill, as in Pages (PS-3193),
-        // nor does an equation (PS-2525).
+        // Only a shape and a text box have a Fill, as in Pages (PS-0494,
+        // PS-2525); with an image among them, none (PS-3193).
         let alike = Context::of_different(objects.iter()).is_none();
-        let equation = matches!(info.object.kind, ObjectKind::Equation(_));
-        self.fill.set_shown(!lines && alike && !equation);
+        let filled = matches!(
+            info.object.kind,
+            ObjectKind::Shape(_) | ObjectKind::TextBox(_)
+        );
+        self.fill.set_shown(!lines && alike && filled);
         let fills = objects.iter().filter(|o| !is_line(&o.kind));
         let (fill, fills_differ) = first(fills.clone().map(|o| &o.style.fill));
         self.fill.show(fill.and_then(Option::as_ref), BLUE);
@@ -679,9 +670,8 @@ impl GraphicGroup {
         if first(frames().map(|f| f.style)).1 {
             self.frame_style.set_different();
         }
-        set_spin(&self.frame_scale, f64::from(frame.scale));
-        self.frame_scale
-            .set_different(first(frames().map(|f| f.scale)).1);
+        let shared = !first(frames().map(|f| f.scale)).1;
+        self.frame_scale.show_shared(f64::from(frame.scale), shared);
         let strokes = || styles().filter_map(|s| s.stroke);
         let stroke = strokes()
             .next()
@@ -738,12 +728,12 @@ impl GraphicGroup {
         self.reflection.set_active(reflection.is_some());
         self.reflection.set_different(differs.reflection);
         let shown = reflection.unwrap_or(GraphicStyle::REFLECTION);
-        set_spin(&self.reflection_opacity, f64::from(shown));
+        let shared = !first(reflections()).1;
         self.reflection_opacity
-            .set_different(first(reflections()).1);
+            .show_shared(f64::from(shown), shared);
         let (opacity, opacity_differs) = first(styles().map(|s| s.opacity));
-        set_spin(&self.opacity, f64::from(opacity.unwrap_or(100)));
-        self.opacity.set_different(opacity_differs);
+        let opacity = f64::from(opacity.unwrap_or(100));
+        self.opacity.show_shared(opacity, !opacity_differs);
 
         let shown = |title: bool| {
             let shown = objects
@@ -810,7 +800,7 @@ mod tests {
             show();
             // The frame chosen is around the object, as thick as it was.
             pane.stroke.set_selected(PICTURE_FRAME);
-            pane.frame_scale.set_value(150.0);
+            pane.frame_scale.slide(150.0);
             for (name, style) in [("Oak", FrameStyle::Oak), ("Film", FrameStyle::Film)] {
                 pane.frame_style.choose(name);
                 assert_eq!(look().frame, Some(PictureFrame { style, scale: 150 }));
@@ -889,7 +879,7 @@ mod tests {
             assert!(pane.fill.kind() == Kind::Color && pane.stroke.get_visible());
             assert_eq!(pane.stroke_color.rgba(), DIFFERENT);
             assert!(pane.stroke_color_row.is_visible());
-            assert!(!pane.stroke_width.get_visible() && !pane.opacity.get_visible());
+            assert!(!pane.stroke_width.get_visible() && pane.opacity.text() == "");
             // One of them has a shadow, whose rows wait.
             assert!(!pane.shadow.get_visible() && !pane.shadow_angle.is_visible());
 
@@ -912,9 +902,12 @@ mod tests {
             assert_eq!(b.stroke, Some(stroke(BLUE, 2)));
             show();
             assert!(pane.stroke_width.get_visible());
-            pane.opacity.type_different("nothing");
+            pane.opacity.type_text("nothing");
             assert_eq!(looks().0.opacity, 40);
-            pane.opacity.type_different("250");
+            // The value of the first is a new one of the other.
+            pane.opacity.type_text("40");
+            assert_eq!((looks().0.opacity, looks().1.opacity), (40, 40));
+            pane.opacity.type_text("250");
             assert_eq!((looks().0.opacity, looks().1.opacity), (100, 100));
 
             // On gives a shadow to the one without, in one step to undo.
@@ -956,7 +949,7 @@ mod tests {
             );
 
             // A line with a shape leaves the shape its rows.
-            let fill_shown = || pane.fill.rows()[0].row_widget().is_visible();
+            let fill_shown = || pane.fill.rows()[0].lines()[0].is_visible();
             editor.insert_shape(NewShape::Line);
             let line = editor.selected_objects()[0];
             editor.select_objects(vec![line, first]);
@@ -965,6 +958,21 @@ mod tests {
             editor.select_objects(vec![line]);
             show();
             assert!(!fill_shown());
+
+            // Only a shape and a text box have a Fill (AC-5 of
+            // docs/specs/B-233-inspector-panes.md).
+            let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+            editor.insert_picture_at(picture, None);
+            show();
+            assert!(!fill_shown());
+            // A new text box is edited at once: select it as an object.
+            editor.insert_shape(NewShape::TextBox);
+            let Some(desk_model::Story::TextBox(text_box)) = editor.story() else {
+                panic!("the new text box is not being edited");
+            };
+            editor.select_objects(vec![text_box]);
+            show();
+            assert!(fill_shown());
         });
     }
 }

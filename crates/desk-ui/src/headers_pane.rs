@@ -13,7 +13,7 @@
 //! paragraph and of the first text of the header or footer, and its date
 //! and file name fields, whose values stay.
 
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -154,14 +154,14 @@ pub fn paragraphs(
 
 /// The Headers and Footers group of the Inspector.
 pub struct HeadersGroup {
-    group: compact::Group,
-    headers: compact::SwitchRow,
-    footers: compact::SwitchRow,
-    header_margin: compact::SpinRow,
-    footer_margin: compact::SpinRow,
+    group: rows::Group,
+    headers: rows::SwitchRow,
+    footers: rows::SwitchRow,
+    header_margin: rows::SpinRow,
+    footer_margin: rows::SpinRow,
     /// The rows of the text of each header and footer, as
     /// [`MarginPlace::MARGINS`] lists them.
-    texts: Vec<compact::EntryRow>,
+    texts: Vec<rows::EntryRow>,
     units: Cell<Units>,
     shown: RefCell<(PageSetup, Section, HeadersFooters)>,
     updating: Cell<bool>,
@@ -182,15 +182,15 @@ fn title(place: MarginPlace) -> String {
 impl HeadersGroup {
     /// The group for the editor of a window.
     pub fn new(editor: EditorOf, units: Units) -> Rc<Self> {
-        let headers = compact::SwitchRow::builder().title(tr("Headers")).build();
-        let footers = compact::SwitchRow::builder().title(tr("Footers")).build();
-        let header_margin = compact::SpinRow::with_range(0.0, 1.0, 1.0);
+        let headers = rows::SwitchRow::builder().title(tr("Headers")).build();
+        let footers = rows::SwitchRow::builder().title(tr("Footers")).build();
+        let header_margin = rows::SpinRow::with_range(0.0, 1.0, 1.0);
         header_margin.set_title(&tr("Header Margin"));
         header_margin.set_subtitle(&tr("From the top of the paper"));
-        let footer_margin = compact::SpinRow::with_range(0.0, 1.0, 1.0);
+        let footer_margin = rows::SpinRow::with_range(0.0, 1.0, 1.0);
         footer_margin.set_title(&tr("Footer Margin"));
         footer_margin.set_subtitle(&tr("From the bottom of the paper"));
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(tr("Headers and Footers"))
             .description(tr(
                 "Fields: {page} for the page number, {pages} for the page count, {date} and {file}",
@@ -200,13 +200,10 @@ impl HeadersGroup {
         group.add(&header_margin);
         group.add(&footers);
         group.add(&footer_margin);
-        let texts: Vec<compact::EntryRow> = MarginPlace::MARGINS
+        let texts: Vec<rows::EntryRow> = MarginPlace::MARGINS
             .iter()
             .map(|&place| {
-                let row = compact::EntryRow::builder()
-                    .title(title(place))
-                    .show_apply_button(true)
-                    .build();
+                let row = rows::EntryRow::builder().title(title(place)).build();
                 group.add(&row);
                 row
             })
@@ -262,7 +259,7 @@ impl HeadersGroup {
     }
 
     /// The group.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &rows::Group {
         &self.group
     }
 
@@ -329,7 +326,7 @@ impl HeadersGroup {
     fn setup_changed(&self) {
         let (shown, _, _) = *self.shown.borrow();
         let units = self.units.get();
-        let length = |row: &compact::SpinRow| tab_stops::from_units(row.value(), units);
+        let length = |row: &rows::SpinRow| tab_stops::from_units(row.value(), units);
         let setup = PageSetup {
             headers: self.headers.is_active(),
             footers: self.footers.is_active(),

@@ -6,7 +6,8 @@
 //! a polygon, the head and tail of an arrow and the tail of a balloon
 //! (OBJ-11, B-114).
 
-use crate::compact;
+use crate::rows;
+use adw::prelude::*;
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -32,8 +33,8 @@ enum Setting {
 
 /// The Shape group of the Inspector.
 pub struct ShapeGroup {
-    group: compact::Group,
-    rows: Vec<(Setting, compact::SpinRow)>,
+    group: rows::Group,
+    rows: Vec<(Setting, rows::SpinRow)>,
     updating: Cell<bool>,
 }
 
@@ -108,26 +109,23 @@ fn changed(shape: &Shape, setting: Setting, value: f64) -> Shape {
 
 impl ShapeGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let row = |title: String,
-                   unit: Option<(compact::Unit, String)>,
-                   min: f64,
-                   max: f64,
-                   digits: u32| {
-            let row = compact::SpinRow::with_range(min, max, 1.0);
-            row.set_title(&title);
-            if let Some((unit, hint)) = unit {
-                row.set_unit(unit, &hint);
-            }
-            row.set_digits(digits);
-            row
-        };
+        let row =
+            |title: String, unit: Option<(rows::Unit, String)>, min: f64, max: f64, digits: u32| {
+                let row = rows::SpinRow::with_range(min, max, 1.0);
+                row.set_title(&title);
+                if let Some((unit, hint)) = unit {
+                    row.set_unit(unit, &hint);
+                }
+                row.set_digits(digits);
+                row
+            };
         let sides = f64::from(MAX_SHAPE_SIDES);
         let rows = vec![
             (
                 Setting::Radius,
                 row(
                     tr("Corner Radius"),
-                    Some((compact::Unit::Points, tr("Points"))),
+                    Some((rows::Unit::Points, tr("Points"))),
                     0.0,
                     1000.0,
                     1,
@@ -138,7 +136,7 @@ impl ShapeGroup {
                 Setting::Inner,
                 row(
                     tr("Inner Radius"),
-                    Some((compact::Unit::Percent, tr("Percent of the outer radius"))),
+                    Some((rows::Unit::Percent, tr("Percent of the outer radius"))),
                     0.0,
                     100.0,
                     0,
@@ -149,7 +147,7 @@ impl ShapeGroup {
                 Setting::Head,
                 row(
                     tr("Arrow Head"),
-                    Some((compact::Unit::Percent, tr("Percent of the width"))),
+                    Some((rows::Unit::Percent, tr("Percent of the width"))),
                     0.0,
                     100.0,
                     0,
@@ -159,7 +157,7 @@ impl ShapeGroup {
                 Setting::Tail,
                 row(
                     tr("Arrow Tail"),
-                    Some((compact::Unit::Percent, tr("Percent of the height"))),
+                    Some((rows::Unit::Percent, tr("Percent of the height"))),
                     0.0,
                     100.0,
                     0,
@@ -169,7 +167,7 @@ impl ShapeGroup {
                 Setting::TailAngle,
                 row(
                     tr("Tail Angle"),
-                    Some((compact::Unit::Degrees, tr("Degrees, counterclockwise"))),
+                    Some((rows::Unit::Degrees, tr("Degrees, counterclockwise"))),
                     0.0,
                     359.0,
                     0,
@@ -179,7 +177,7 @@ impl ShapeGroup {
                 Setting::TailLength,
                 row(
                     tr("Tail Length"),
-                    Some((compact::Unit::Points, tr("Points"))),
+                    Some((rows::Unit::Points, tr("Points"))),
                     0.0,
                     1000.0,
                     0,
@@ -189,14 +187,14 @@ impl ShapeGroup {
                 Setting::TailWidth,
                 row(
                     tr("Tail Width"),
-                    Some((compact::Unit::Points, tr("Points"))),
+                    Some((rows::Unit::Points, tr("Points"))),
                     1.0,
                     1000.0,
                     0,
                 ),
             ),
         ];
-        let group = compact::Group::builder().title(tr("Shape")).build();
+        let group = rows::Group::builder().title(tr("Shape")).build();
         for (_, row) in &rows {
             group.add(row);
         }
@@ -234,7 +232,7 @@ impl ShapeGroup {
     }
 
     /// The group, to put in the Inspector.
-    pub fn group(&self) -> &compact::Group {
+    pub fn group(&self) -> &rows::Group {
         &self.group
     }
 

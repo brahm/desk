@@ -16,9 +16,9 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{Object, ObjectKind};
 
-use crate::compact;
 use crate::editing::ObjectInfo;
 use crate::i18n::{n_, tr, trc};
+use crate::rows;
 
 /// What is selected, which chooses the tabs of Format.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -187,7 +187,7 @@ pub struct Tab {
 }
 
 impl Tab {
-    pub fn new(name: &'static str, title: &'static str, groups: &[&compact::Group]) -> Self {
+    pub fn new(name: &'static str, title: &'static str, groups: &[&rows::Group]) -> Self {
         let groups = groups.iter().map(|g| g.widget().clone().upcast());
         Self::of(name, title, groups.collect())
     }

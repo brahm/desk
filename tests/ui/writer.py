@@ -382,9 +382,11 @@ def main():
         # hold character spacing, the baseline and capitalization (B-019).
         advanced = wait_for(
             "the Advanced Options of the Font group",
-            lambda: inspector_node(app, "Advanced Options", has_action),
+            lambda: inspector_node(app, "Advanced Options", lambda n: n.get_role() == Atspi.Role.LIST_ITEM),
         )
-        Atspi.Action.do_action(advanced, 0)
+        # A row that unfolds has no action in the tree, so it is clicked.
+        reveal(advanced, "Letter.odt")
+        click_node(advanced, "Letter.odt")
         # None in the Colors popover of a color that can be off turns it
         # off, as its switch does (B-026).
         toggle_switch_row(app, "Character Background", "the background of the characters")

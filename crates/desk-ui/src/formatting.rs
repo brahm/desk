@@ -10,7 +10,7 @@
 //! also run; the rest calls the editor through `editor`.
 
 use crate::arrange_pane::{Around, ArrangePane};
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -88,24 +88,24 @@ pub struct Inspector {
     /// The font and alignment of selected text, in its Style tab.
     text_font: Rc<crate::object_text_pane::ObjectTextGroups>,
     editor: EditorOf,
-    line_spacing: compact::SpinRow,
-    before: compact::SpinRow,
-    after: compact::SpinRow,
-    first_line: compact::SpinRow,
-    left: compact::SpinRow,
-    right: compact::SpinRow,
+    line_spacing: rows::SpinRow,
+    before: rows::SpinRow,
+    after: rows::SpinRow,
+    first_line: rows::SpinRow,
+    left: rows::SpinRow,
+    right: rows::SpinRow,
     /// Whether words break with hyphens (TXT-09).
-    hyphenate: compact::SwitchRow,
+    hyphenate: rows::SwitchRow,
     /// The drop cap of the paragraphs (PXV-06).
     drop_cap: Rc<crate::drop_cap_pane::DropCapGroup>,
     /// Whether the document is hyphenated and has ligatures at all.
-    document_hyphenation: compact::SwitchRow,
-    document_ligatures: compact::SwitchRow,
+    document_hyphenation: rows::SwitchRow,
+    document_ligatures: rows::SwitchRow,
     /// Whether pages face each other (EST-11).
-    facing_pages: compact::SwitchRow,
+    facing_pages: rows::SwitchRow,
     /// Whether the document has a body: a word processing document, or
     /// off, a page layout document (W017).
-    document_body: compact::SwitchRow,
+    document_body: rows::SwitchRow,
     tabs: Rc<TabStopsGroup>,
     layouts: Rc<LayoutGroups>,
     headers: Rc<crate::headers_pane::HeadersGroup>,
@@ -233,7 +233,7 @@ impl Inspector {
     /// An Inspector for the editor of a window.
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let row = |title: &str, subtitle: &str, min: f64, max: f64, step: f64, digits: u32| {
-            let row = compact::SpinRow::with_range(min, max, step);
+            let row = rows::SpinRow::with_range(min, max, step);
             row.set_title(title);
             row.set_subtitle(subtitle);
             row.set_digits(digits);
@@ -243,7 +243,7 @@ impl Inspector {
         let before = row(&tr("Before Paragraph"), "", 0.0, 1584.0, 1.0, 0);
         let after = row(&tr("After Paragraph"), "", 0.0, 1584.0, 1.0, 0);
         for row in [&before, &after] {
-            row.set_unit(compact::Unit::Points, &tr("Points"));
+            row.set_unit(rows::Unit::Points, &tr("Points"));
         }
         let units = preferences::get().units;
         let first_line = row(&tr("First Line"), "", 0.0, 1.0, 1.0, 0);
@@ -278,47 +278,47 @@ impl Inspector {
         let table = crate::table_pane::TableGroups::new(editor.clone());
         let chart = crate::chart_pane::ChartGroups::new(editor.clone());
 
-        let spacing = compact::Group::builder().title(tr("Spacing")).build();
+        let spacing = rows::Group::builder().title(tr("Spacing")).build();
         spacing.add(&line_spacing);
         spacing.add(&before);
         spacing.add(&after);
-        let indents = compact::Group::builder().title(tr("Indents")).build();
+        let indents = rows::Group::builder().title(tr("Indents")).build();
         indents.add(&first_line);
         indents.add(&left);
         indents.add(&right);
-        let hyphenate = compact::SwitchRow::builder()
+        let hyphenate = rows::SwitchRow::builder()
             .title(tr("Hyphenate Words"))
             .subtitle(tr("At the ends of lines, in the language of the text"))
             .build();
-        let hyphenation = compact::Group::builder().title(tr("Hyphenation")).build();
+        let hyphenation = rows::Group::builder().title(tr("Hyphenation")).build();
         let drop_cap = crate::drop_cap_pane::DropCapGroup::new(editor.clone());
         hyphenation.add(&hyphenate);
-        let document_hyphenation = compact::SwitchRow::builder()
+        let document_hyphenation = rows::SwitchRow::builder()
             .title(tr("Hyphenate the Document"))
             .subtitle(tr("In every paragraph that allows it"))
             .build();
-        let document_ligatures = compact::SwitchRow::builder()
+        let document_ligatures = rows::SwitchRow::builder()
             .title(tr("Use Ligatures"))
             .subtitle(tr("In the whole document"))
             .build();
-        let facing_pages = compact::SwitchRow::builder()
+        let facing_pages = rows::SwitchRow::builder()
             .title(tr("Facing Pages"))
             .subtitle(tr("Left and right pages swap their margins, as in a book"))
             .build();
-        let document_body = compact::SwitchRow::builder()
+        let document_body = rows::SwitchRow::builder()
             .title(tr("Document Body"))
             .subtitle(tr(
                 "Text that flows from page to page; off, a page layout document",
             ))
             .build();
-        let document = compact::Group::builder().title(tr("Document")).build();
+        let document = rows::Group::builder().title(tr("Document")).build();
         document.add(&document_body);
         document.add(&document_hyphenation);
         document.add(&document_ligatures);
         document.add(&facing_pages);
         // The tabs of Format for each kind of selection, and those of
         // Document (INT-13, the Inspector of interface B).
-        let [shape, drawing, model, graphic, text_box] = objects.groups();
+        let [shape, drawing, model, model_description, graphic, text_box] = objects.groups();
         let [font, alignment] = object_text.groups();
         let [character, text_shadow, borders] = effects.groups();
         let [page, layout, section] = layouts.groups();
@@ -415,7 +415,7 @@ impl Inspector {
             Context::Model,
             vec![
                 Tab::new("style", n_("Style"), &[graphic]),
-                Tab::new("object", n_("Object"), &[model]),
+                Tab::new("object", n_("Object"), &[model, model_description]),
                 arrange(),
             ],
         );
@@ -887,7 +887,7 @@ impl Inspector {
         self.show_statistics();
         self.updating.set(true);
         let paragraph = &format.paragraph;
-        let set = |row: &compact::SpinRow, value: f64| {
+        let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
             }
@@ -958,13 +958,13 @@ impl Inspector {
 
 /// The counts of the document in the Info tab of Document.
 struct InfoRows {
-    group: compact::Group,
+    group: rows::Group,
     values: Vec<gtk::Label>,
 }
 
 impl InfoRows {
     fn new() -> Self {
-        let group = compact::Group::builder().title(tr("Statistics")).build();
+        let group = rows::Group::builder().title(tr("Statistics")).build();
         let all = gtk::Button::builder()
             .label(tr("Show All"))
             .action_name("win.statistics")
@@ -980,7 +980,7 @@ impl InfoRows {
         ]
         .into_iter()
         .map(|title| {
-            let row = compact::ActionRow::builder().title(tr(title)).build();
+            let row = rows::ActionRow::builder().title(tr(title)).build();
             let value = gtk::Label::builder()
                 .css_classes(["numeric"])
                 .selectable(true)
@@ -1026,7 +1026,7 @@ pub fn share_popover(button: &gtk::MenuButton, popover: &gtk::Popover) {
 
 /// A popover that holds the group of the hyperlink, as the Link
 /// inspector of Pages became in interface B.
-fn link_popover(groups: &[&compact::Group]) -> gtk::Popover {
+fn link_popover(groups: &[&rows::Group]) -> gtk::Popover {
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(18)
@@ -1218,6 +1218,122 @@ mod tests {
             assert_eq!(width(FORMAT, Context::Table), Some(404));
             assert_eq!(width(FORMAT, Context::Chart), Some(404));
             assert_eq!(width(DOCUMENT, Context::Text), Some(404));
+        });
+    }
+
+    /// The Inspector over a document with one object of each kind, and
+    /// calls `show` with each kind selected.
+    fn with_each_object(document: desk_model::Document, show: &dyn Fn(&str, &Inspector)) {
+        use crate::editing::NewShape;
+        let view = crate::DocumentView::new();
+        let editor = TextEditor::new(&view, document);
+        let shown = editor.clone();
+        let inspector = Inspector::new(Rc::new(move || Some(shown.clone())));
+        let data = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../desk-3d/tests/data/animated.glb"
+        );
+        let kinds: [(&str, &dyn Fn()); 15] = [
+            ("shape", &|| editor.insert_shape(NewShape::Star)),
+            ("effects", &|| {
+                editor.style_objects("Look", |style, _| {
+                    style.shadow = Some(desk_model::ObjectShadow::default());
+                    style.reflection = Some(50);
+                    style.frame = Some(desk_model::PictureFrame {
+                        style: desk_model::FrameStyle::ALL[0],
+                        scale: 100,
+                    });
+                });
+                editor.show_captions(true, true);
+                editor.show_captions(false, true);
+            }),
+            ("line", &|| editor.insert_shape(NewShape::Line)),
+            ("connection", &|| {
+                editor.insert_connection(desk_model::ConnectionKind::Straight)
+            }),
+            ("text box", &|| editor.insert_shape(NewShape::TextBox)),
+            ("image", &|| {
+                let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+                editor.insert_picture_at(picture, None);
+            }),
+            ("movie", &|| {
+                editor.insert_media(crate::media_pane::tests::movie(), None)
+            }),
+            ("sound", &|| {
+                let sound = crate::record_dialog::recorded(&[1_000; 44_100]).unwrap();
+                editor.insert_media(sound, None);
+            }),
+            ("equation", &|| {
+                editor.insert_equation(desk_model::Equation {
+                    mathml: "<math><mi>x</mi></math>".into(),
+                    latex: Some("x".into()),
+                });
+            }),
+            ("gallery", &|| editor.insert_gallery()),
+            ("drawing", &|| {
+                editor.start_drawing();
+                editor.draw_line(&[(100.0, 100.0), (150.0, 140.0)]);
+                editor.finish_drawing();
+            }),
+            ("model", &|| {
+                let model = desk_model::Model3d::from_bytes(std::fs::read(data).unwrap());
+                editor.insert_model(model.unwrap(), None);
+            }),
+            ("table", &|| editor.insert_table()),
+            ("chart", &|| {
+                editor.insert_chart(desk_model::chart::ChartKind::Column)
+            }),
+            ("text", &|| editor.select_objects(Vec::new())),
+        ];
+        for (name, make) in kinds {
+            make();
+            inspector.show(&editor.format());
+            show(name, &inspector);
+        }
+    }
+
+    /// AC-6 of docs/specs/B-233-inspector-panes.md. The titles of the tabs
+    /// are never cut short, so long ones may widen the pane (D-080); its
+    /// rows never do.
+    #[test]
+    fn b232_the_rows_fit_the_width_of_the_pane_in_every_language() {
+        use crate::inspector::{DOCUMENT, FORMAT};
+        // The room at each side of the groups.
+        const MARGINS: i32 = 24;
+        fn check(widget: &gtk::Widget, room: i32, at: &str) {
+            if !widget.get_visible() {
+                return;
+            }
+            if let Some(row) = widget.downcast_ref::<adw::PreferencesRow>() {
+                let (min, ..) = row.measure(gtk::Orientation::Horizontal, -1);
+                assert!(
+                    min <= room,
+                    "{at}: {} needs {min} px of {room}",
+                    row.title()
+                );
+            }
+            let mut child = widget.first_child();
+            while let Some(widget) = child {
+                check(&widget, room, at);
+                child = widget.next_sibling();
+            }
+        }
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            crate::load_css();
+            for language in crate::i18n::languages() {
+                crate::i18n::in_language(Some(language), || {
+                    let document = desk_model::Document::new_word_processing();
+                    with_each_object(document, &|kind, inspector| {
+                        for level in [DOCUMENT, FORMAT] {
+                            inspector.levels.show_level(level);
+                            let room = inspector.levels.width() - MARGINS;
+                            let at = format!("{language} {level} {kind}");
+                            check(inspector.root.upcast_ref(), room, &at);
+                        }
+                    });
+                });
+            }
         });
     }
 

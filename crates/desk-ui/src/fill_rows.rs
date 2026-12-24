@@ -14,11 +14,11 @@ use std::rc::{Rc, Weak};
 use adw::prelude::*;
 use desk_model::{Fill, Gradient, GradientStop, ImageFill, Picture, Rgba};
 
-use crate::compact;
 use crate::formatting::{from_gdk, labelled, to_gdk};
 use crate::gradient_bar::GradientBar;
 use crate::i18n::tr;
 use crate::ready_fills::ReadyFills;
+use crate::rows;
 
 /// How a picture fills, in the order of its list.
 const IMAGE_FILLS: [ImageFill; 5] = [
@@ -81,7 +81,7 @@ pub const DIFFERENT: gtk::gdk::RGBA = gtk::gdk::RGBA::TRANSPARENT;
 
 /// Says under the title of a color row that the objects have different
 /// colors.
-pub fn say_different(row: &compact::ActionRow, differs: bool) {
+pub fn say_different(row: &rows::ActionRow, differs: bool) {
     let text = if differs {
         tr("Different Values")
     } else {
@@ -92,27 +92,27 @@ pub fn say_different(row: &compact::ActionRow, differs: bool) {
 
 /// A row with a color button at its end: the row, the holder of the color
 /// and the button of the Colors popover.
-pub fn color_row(title: &str) -> (compact::ActionRow, gtk::ColorDialogButton, gtk::MenuButton) {
+pub fn color_row(title: &str) -> (rows::ActionRow, gtk::ColorDialogButton, gtk::MenuButton) {
     let button = gtk::ColorDialogButton::builder()
         .dialog(&gtk::ColorDialog::builder().title(title).build())
         .valign(gtk::Align::Center)
         .build();
     labelled(&button, title);
-    let row = compact::ActionRow::builder().title(title).build();
+    let row = rows::ActionRow::builder().title(title).build();
     let colors = crate::color_popover::button(&button, title);
     row.add_suffix(&colors);
     (row, button, colors)
 }
 
-pub fn spin(title: &str, min: f64, max: f64, step: f64) -> compact::SpinRow {
-    let row = compact::SpinRow::with_range(min, max, step);
+pub fn spin(title: &str, min: f64, max: f64, step: f64) -> rows::SpinRow {
+    let row = rows::SpinRow::with_range(min, max, step);
     row.set_title(title);
     row
 }
 
-pub fn combo(title: &str, names: &[String]) -> compact::ComboRow {
+pub fn combo(title: &str, names: &[String]) -> rows::ComboRow {
     let names: Vec<&str> = names.iter().map(String::as_str).collect();
-    compact::ComboRow::builder()
+    rows::ComboRow::builder()
         .title(title)
         .model(&gtk::StringList::new(&names))
         .build()
@@ -122,25 +122,25 @@ pub fn combo(title: &str, names: &[String]) -> compact::ComboRow {
 pub struct FillRows {
     /// The kinds of the Fill list, in its order.
     kinds: Vec<Kind>,
-    fill: compact::ComboRow,
+    fill: rows::ComboRow,
     fill_color: gtk::ColorDialogButton,
-    fill_color_row: compact::ActionRow,
-    image_row: compact::ActionRow,
+    fill_color_row: rows::ActionRow,
+    image_row: rows::ActionRow,
     image_button: gtk::Button,
-    image_mode: compact::ComboRow,
+    image_mode: rows::ComboRow,
     /// The picture that fills, or that an image fill would fill with.
     picture: RefCell<Option<Picture>>,
     gradient_end: gtk::ColorDialogButton,
-    gradient_end_row: compact::ActionRow,
-    gradient_angle: compact::SpinRow,
-    gradient_kind: compact::ComboRow,
+    gradient_end_row: rows::ActionRow,
+    gradient_angle: rows::SpinRow,
+    gradient_kind: rows::ComboRow,
     gradient_bar: Rc<GradientBar>,
-    gradient_colors_row: compact::ActionRow,
+    gradient_colors_row: rows::ActionRow,
     gradient_remove: gtk::Button,
-    stop_position: compact::SpinRow,
-    stop_blend: compact::SpinRow,
-    center_x: compact::SpinRow,
-    center_y: compact::SpinRow,
+    stop_position: rows::SpinRow,
+    stop_blend: rows::SpinRow,
+    center_x: rows::SpinRow,
+    center_y: rows::SpinRow,
     /// The ready fills, whose button in the Fill row lives as long as they do.
     _ready: Rc<ReadyFills>,
     /// Whether the Fill row is offered at all: a line has no fill.
@@ -175,17 +175,17 @@ impl FillRows {
             .label(tr("Choose…"))
             .valign(gtk::Align::Center)
             .build();
-        let image_row = compact::ActionRow::builder().title(tr("Image")).build();
+        let image_row = rows::ActionRow::builder().title(tr("Image")).build();
         image_row.add_suffix(&image_button);
         let modes: Vec<String> = IMAGE_FILLS.iter().map(|m| image_fill_name(*m)).collect();
         let image_mode = combo(&tr("Image Size"), &modes);
         let (fill_color_row, fill_color, fill_colors) = color_row(&tr("Fill Color"));
         let (gradient_end_row, gradient_end, _) = color_row(&tr("Gradient End Color"));
         let gradient_angle = spin(&tr("Gradient Angle"), 0.0, 359.0, 1.0);
-        gradient_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
+        gradient_angle.set_unit(rows::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let gradient_kind = combo(&tr("Gradient Type"), &[tr("Linear"), tr("Radial")]);
         let gradient_bar = GradientBar::new();
-        let gradient_colors_row = compact::ActionRow::builder()
+        let gradient_colors_row = rows::ActionRow::builder()
             .title(tr("Gradient Colors"))
             .subtitle(tr("Click to add a color, drag to move it"))
             .build();
@@ -210,16 +210,16 @@ impl FillRows {
         gradient_colors_row.add_suffix(&reverse);
         gradient_end_row.add_suffix(&reverse_two);
         let stop_position = spin(&tr("Color Position"), 0.0, 100.0, 1.0);
-        stop_position.set_unit(compact::Unit::Percent, &tr("Percent"));
+        stop_position.set_unit(rows::Unit::Percent, &tr("Percent"));
         let stop_blend = spin(&tr("Blend Point"), 1.0, 99.0, 1.0);
         stop_blend.set_unit(
-            compact::Unit::Percent,
+            rows::Unit::Percent,
             &tr("Percent of the way to the next color"),
         );
         let center_x = spin(&tr("Horizontal Center"), 0.0, 100.0, 1.0);
-        center_x.set_unit(compact::Unit::Percent, &tr("Percent"));
+        center_x.set_unit(rows::Unit::Percent, &tr("Percent"));
         let center_y = spin(&tr("Vertical Center"), 0.0, 100.0, 1.0);
-        center_y.set_unit(compact::Unit::Percent, &tr("Percent"));
+        center_y.set_unit(rows::Unit::Percent, &tr("Percent"));
         let this = Rc::new_cyclic(|weak: &Weak<Self>| {
             let rows = weak.clone();
             let current = move || rows.upgrade()?.shown_fill();
@@ -433,7 +433,7 @@ impl FillRows {
     }
 
     /// The rows, in order, to put in a group.
-    pub fn rows(&self) -> [&dyn compact::Row; 12] {
+    pub fn rows(&self) -> [&dyn rows::Row; 12] {
         [
             &self.fill,
             &self.fill_color_row,
@@ -547,8 +547,7 @@ impl FillRows {
     /// Sets the color chosen in the bar of the advanced gradient from the
     /// rows that show it.
     fn take_stop(&self) {
-        let percent =
-            |row: &compact::SpinRow| (row.value() * 10.0).round().clamp(0.0, 1000.0) as u16;
+        let percent = |row: &rows::SpinRow| (row.value() * 10.0).round().clamp(0.0, 1000.0) as u16;
         self.gradient_bar.set_current(GradientStop {
             at: percent(&self.stop_position),
             color: self.color(),
@@ -609,7 +608,7 @@ impl FillRows {
                 stops: self.gradient_bar.stops(),
                 angle,
                 center: (self.gradient_kind.selected() == 1).then(|| {
-                    let part = |row: &compact::SpinRow| {
+                    let part = |row: &rows::SpinRow| {
                         (row.value() * 10.0).round().clamp(0.0, 1000.0) as u16
                     };
                     (part(&self.center_x), part(&self.center_y))
@@ -666,12 +665,12 @@ impl FillRows {
                 button.set_rgba(&color);
             }
         };
-        let set = |row: &compact::SpinRow, value: f64| {
+        let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
             }
         };
-        let select = |row: &compact::ComboRow, index: u32| {
+        let select = |row: &rows::ComboRow, index: u32| {
             if row.selected() != index {
                 row.set_selected(index);
             }

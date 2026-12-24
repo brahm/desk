@@ -11,7 +11,7 @@
 //! style, as Pages does, which shows the style with a red arrow in the
 //! Styles drawer until it is redefined from the selection.
 
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -193,22 +193,22 @@ const MAX_SIZE: f64 = 400.0;
 
 /// The bullets and numbering of the Inspector.
 pub struct ListsGroup {
-    group: compact::Group,
-    kind: compact::ComboRow,
-    level: compact::SpinRow,
-    bullet: compact::EntryRow,
+    group: rows::Group,
+    kind: rows::ComboRow,
+    level: rows::SpinRow,
+    bullet: rows::EntryRow,
     /// The picture of an image bullet, and the button that chooses one.
-    image: compact::ActionRow,
+    image: rows::ActionRow,
     image_menu: gtk::MenuButton,
     image_preview: gtk::Image,
-    number: compact::ComboRow,
-    continues: compact::SwitchRow,
-    start: compact::SpinRow,
-    label_indent: compact::SpinRow,
-    text_indent: compact::SpinRow,
-    size: compact::SpinRow,
-    scale: compact::SwitchRow,
-    raise: compact::SpinRow,
+    number: rows::ComboRow,
+    continues: rows::SwitchRow,
+    start: rows::SpinRow,
+    label_indent: rows::SpinRow,
+    text_indent: rows::SpinRow,
+    size: rows::SpinRow,
+    scale: rows::SwitchRow,
+    raise: rows::SpinRow,
     color: ColorRow,
     /// The list style and the level shown, which the rows change, and
     /// the definition of the level that the item has.
@@ -221,66 +221,63 @@ pub struct ListsGroup {
 impl ListsGroup {
     /// The bullets and numbering of the Inspector of a window.
     pub fn new(editor: EditorOf, units: Units) -> Rc<Self> {
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(gtk::glib::markup_escape_text(&tr("Bullets & Numbering")))
             .build();
-        let kind = compact::ComboRow::builder()
+        let kind = rows::ComboRow::builder()
             .title(tr("List"))
             .model(&string_list(KINDS.map(Kind::name)))
             .build();
-        let level = compact::SpinRow::with_range(1.0, desk_model::LIST_LEVELS as f64, 1.0);
+        let level = rows::SpinRow::with_range(1.0, desk_model::LIST_LEVELS as f64, 1.0);
         level.set_title(&tr("Indent Level"));
-        let bullet = compact::EntryRow::builder()
-            .title(tr("Bullet"))
-            .show_apply_button(true)
-            .build();
+        let bullet = rows::EntryRow::builder().title(tr("Bullet")).build();
         let image_preview = gtk::Image::builder().pixel_size(24).build();
         let image_menu = gtk::MenuButton::builder()
             .child(&image_preview)
             .valign(gtk::Align::Center)
             .tooltip_text(tr("Choose the Picture of the Bullets"))
             .build();
-        let image = compact::ActionRow::builder().title(tr("Image")).build();
+        let image = rows::ActionRow::builder().title(tr("Image")).build();
         image.add_suffix(&image_menu);
         image.set_activatable_widget(Some(&image_menu));
-        let number = compact::ComboRow::builder()
+        let number = rows::ComboRow::builder()
             .title(tr("Number Format"))
             .model(&string_list(NUMBERS.map(number_name)))
             .build();
-        let continues = compact::SwitchRow::builder()
+        let continues = rows::SwitchRow::builder()
             .title(tr("Continue from Previous"))
             .build();
-        let start = compact::SpinRow::with_range(1.0, 9999.0, 1.0);
+        let start = rows::SpinRow::with_range(1.0, 9999.0, 1.0);
         start.set_title(&tr("Start At"));
-        let label_indent = compact::SpinRow::with_range(0.0, 1.0, 1.0);
+        let label_indent = rows::SpinRow::with_range(0.0, 1.0, 1.0);
         label_indent.set_title(&tr("Bullet Indent"));
-        let text_indent = compact::SpinRow::with_range(0.0, 1.0, 1.0);
+        let text_indent = rows::SpinRow::with_range(0.0, 1.0, 1.0);
         text_indent.set_title(&tr("Text Indent"));
-        let size = compact::SpinRow::with_range(1.0, MAX_SIZE, 1.0);
+        let size = rows::SpinRow::with_range(1.0, MAX_SIZE, 1.0);
         size.set_title(&tr("Size"));
-        size.set_unit(compact::Unit::Percent, &tr("Percent"));
-        let scale = compact::SwitchRow::builder()
+        size.set_unit(rows::Unit::Percent, &tr("Percent"));
+        let scale = rows::SwitchRow::builder()
             .title(tr("Scale with Text"))
             .build();
-        let raise = compact::SpinRow::with_range(-100.0, 100.0, 0.5);
+        let raise = rows::SpinRow::with_range(-100.0, 100.0, 0.5);
         raise.set_title(&tr("Align"));
-        raise.set_unit(compact::Unit::Points, &tr("Points above the baseline"));
+        raise.set_unit(rows::Unit::Points, &tr("Points above the baseline"));
         raise.set_digits(1);
         let color = ColorRow::new(&tr("Label Color"), desk_model::Rgba::BLACK);
         for row in [
-            kind.upcast_ref(),
-            level.upcast_ref(),
-            bullet.upcast_ref(),
-            image.upcast_ref(),
-            number.upcast_ref(),
-            continues.upcast_ref(),
-            start.upcast_ref(),
-            label_indent.upcast_ref(),
-            text_indent.upcast_ref(),
-            size.upcast_ref(),
-            scale.upcast_ref(),
-            raise.upcast_ref(),
-            color.row.upcast_ref(),
+            &kind as &dyn rows::Row,
+            &level,
+            &bullet,
+            &image,
+            &number,
+            &continues,
+            &start,
+            &label_indent,
+            &text_indent,
+            &size,
+            &scale,
+            &raise,
+            &color.row,
         ] {
             group.add(row);
         }
@@ -587,7 +584,7 @@ impl ListsGroup {
     }
 
     /// The group to put in the Inspector.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &rows::Group {
         &self.group
     }
 
@@ -648,36 +645,36 @@ impl ListsGroup {
             None => {
                 *self.shown.borrow_mut() = None;
                 for row in self.rows() {
-                    row.set_visible(false);
+                    row.show(false);
                 }
             }
         }
     }
 
     /// The rows under the kind of list.
-    fn rows(&self) -> [&gtk::Widget; 12] {
+    fn rows(&self) -> [&dyn rows::Row; 12] {
         [
-            self.level.upcast_ref(),
-            self.bullet.upcast_ref(),
-            self.image.upcast_ref(),
-            self.number.upcast_ref(),
-            self.continues.upcast_ref(),
-            self.start.upcast_ref(),
-            self.label_indent.upcast_ref(),
-            self.text_indent.upcast_ref(),
-            self.size.upcast_ref(),
-            self.scale.upcast_ref(),
-            self.raise.upcast_ref(),
-            self.color.row.upcast_ref(),
+            &self.level,
+            &self.bullet,
+            &self.image,
+            &self.number,
+            &self.continues,
+            &self.start,
+            &self.label_indent,
+            &self.text_indent,
+            &self.size,
+            &self.scale,
+            &self.raise,
+            &self.color.row,
         ]
     }
 
     fn show_level(&self, definition: &ListLevel, level: u8) {
         self.updating.set(true);
         for row in self.rows() {
-            row.set_visible(true);
+            row.show(true);
         }
-        let set = |row: &compact::SpinRow, value: f64| {
+        let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
             }

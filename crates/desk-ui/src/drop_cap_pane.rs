@@ -8,33 +8,34 @@
 //! they stand in the margin, the space beside them, and the shape behind
 //! them.
 
+use adw::prelude::*;
 use std::cell::Cell;
 use std::rc::Rc;
 
 use desk_model::{BorderStyle, DropCap, DropCapShape, Length, ParaAttrs, ParaFormat};
 
-use crate::compact;
 use crate::effects::{ColorRow, style_name};
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
+use crate::rows;
 use crate::tab_stops::string_list;
 
 /// The Drop Cap group.
 pub struct DropCapGroup {
-    group: compact::Group,
-    on: compact::SwitchRow,
-    lines: compact::SpinRow,
-    characters: compact::SpinRow,
-    raised: compact::SpinRow,
-    follow_shape: compact::SwitchRow,
-    outdent: compact::SpinRow,
-    spacing: compact::SpinRow,
+    group: rows::Group,
+    on: rows::SwitchRow,
+    lines: rows::SpinRow,
+    characters: rows::SpinRow,
+    raised: rows::SpinRow,
+    follow_shape: rows::SwitchRow,
+    outdent: rows::SpinRow,
+    spacing: rows::SpinRow,
     shape: ColorRow,
     border: ColorRow,
-    border_width: compact::SpinRow,
-    border_style: compact::ComboRow,
-    scale: compact::SpinRow,
-    radius: compact::SpinRow,
+    border_width: rows::SpinRow,
+    border_style: rows::ComboRow,
+    scale: rows::SpinRow,
+    radius: rows::SpinRow,
     _styles: Rc<crate::drop_cap_styles::StylesButton>,
     /// Whether the rows are being set from the selection.
     updating: Cell<bool>,
@@ -43,12 +44,12 @@ pub struct DropCapGroup {
 impl DropCapGroup {
     /// The group, which sets the drop cap of the paragraphs of an editor.
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let on = compact::SwitchRow::builder()
+        let on = rows::SwitchRow::builder()
             .title(tr("Drop Cap"))
             .subtitle(tr("The first letters as tall as several lines"))
             .build();
         let spin = |title: &str, min: f64, max: f64| {
-            let row = compact::SpinRow::with_range(min, max, 1.0);
+            let row = rows::SpinRow::with_range(min, max, 1.0);
             row.set_title(title);
             row.set_digits(0);
             row
@@ -57,34 +58,34 @@ impl DropCapGroup {
         let characters = spin(&tr("Characters"), 1.0, 20.0);
         let raised = spin(&tr("Raised Lines"), 0.0, 19.0);
         raised.set_subtitle(&tr("Above the first line of the text"));
-        let follow_shape = compact::SwitchRow::builder()
+        let follow_shape = rows::SwitchRow::builder()
             .title(tr("Follow the Shape"))
             .subtitle(tr("The text beside the letters follows their outline"))
             .build();
         let outdent = spin(&tr("Outdent"), 0.0, 200.0);
         outdent.set_unit(
-            compact::Unit::Percent,
+            rows::Unit::Percent,
             &tr("Percent of the width of the letters, in the margin"),
         );
         let spacing = spin(&tr("Spacing"), 0.0, 1000.0);
-        spacing.set_unit(compact::Unit::Points, &tr("Points"));
+        spacing.set_unit(rows::Unit::Points, &tr("Points"));
         let start = DropCapShape::default();
         let shape = ColorRow::new(&tr("Background Shape"), start.fill);
         let border = ColorRow::new(&tr("Border"), start.border_color);
         let border_width = spin(&tr("Border Width"), 0.0, 20.0);
-        border_width.set_unit(compact::Unit::Points, &tr("Points"));
-        let border_style = compact::ComboRow::builder()
+        border_width.set_unit(rows::Unit::Points, &tr("Points"));
+        let border_style = rows::ComboRow::builder()
             .title(tr("Border Style"))
             .model(&string_list(BorderStyle::ALL.map(style_name)))
             .build();
         crate::ready::draw_patterns(&border_style, |i| BorderStyle::ALL.get(i as usize).copied());
         let scale = spin(&tr("Letter Size"), 10.0, 100.0);
-        scale.set_unit(compact::Unit::Percent, &tr("Percent of the shape"));
+        scale.set_unit(rows::Unit::Percent, &tr("Percent of the shape"));
         let radius = spin(&tr("Corner Radius"), 0.0, 100.0);
-        radius.set_unit(compact::Unit::Percent, &tr("Percent"));
+        radius.set_unit(rows::Unit::Percent, &tr("Percent"));
         // The styles of drop caps, in the header (PXV-06).
         let styles = crate::drop_cap_styles::StylesButton::new(editor.clone());
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(tr("Drop Cap"))
             .header_suffix(styles.widget())
             .build();
@@ -218,7 +219,7 @@ impl DropCapGroup {
     }
 
     /// The group, to put in the Style tab.
-    pub fn group(&self) -> &compact::Group {
+    pub fn group(&self) -> &rows::Group {
         &self.group
     }
 
@@ -230,7 +231,7 @@ impl DropCapGroup {
             self.on.set_active(cap.is_some());
         }
         let shown = cap.unwrap_or_default();
-        let set = |row: &compact::SpinRow, value: f64| {
+        let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
             }

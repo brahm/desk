@@ -18,9 +18,9 @@ use desk_model::table::{
 
 use std::sync::Arc;
 
-use crate::compact;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr, trc};
+use crate::rows;
 
 /// The data formats of the menu, in the order of iWork (TAB-28).
 pub(crate) const FORMATS: [&str; 9] = [
@@ -165,7 +165,7 @@ type TextChange = fn(&mut desk_model::table::TextStyle, bool);
 /// The groups of the tabs of a selected table.
 pub struct TableGroups {
     /// The table styles in view, with Copy, Paste and Create (PXV-14).
-    styles: compact::Group,
+    styles: rows::Group,
     /// Where the pictures of the styles go.
     style_holder: gtk::Box,
     /// What the pictures show: the styles and the chosen one.
@@ -177,74 +177,74 @@ pub struct TableGroups {
     >,
     paste_style: gtk::Button,
     editor: EditorOf,
-    table: compact::Group,
-    rows_cols: compact::Group,
-    cell: compact::Group,
-    highlight: compact::Group,
-    text: compact::Group,
-    name: compact::EntryRow,
-    show_name: compact::SwitchRow,
-    outline_name: compact::SwitchRow,
-    header_rows: compact::SpinRow,
-    header_cols: compact::SpinRow,
-    footer_rows: compact::SpinRow,
-    repeat_headers: compact::SwitchRow,
-    alternating: compact::SwitchRow,
-    font_size: compact::SpinRow,
-    return_moves: compact::SwitchRow,
-    autocomplete: compact::SwitchRow,
+    table: rows::Group,
+    rows_cols: rows::Group,
+    cell: rows::Group,
+    highlight: rows::Group,
+    text: rows::Group,
+    name: rows::EntryRow,
+    show_name: rows::SwitchRow,
+    outline_name: rows::SwitchRow,
+    header_rows: rows::SpinRow,
+    header_cols: rows::SpinRow,
+    footer_rows: rows::SpinRow,
+    repeat_headers: rows::SwitchRow,
+    alternating: rows::SwitchRow,
+    font_size: rows::SpinRow,
+    return_moves: rows::SwitchRow,
+    autocomplete: rows::SwitchRow,
     /// Reverse Table Direction of Pages 15.4 (W139).
-    right_to_left: compact::SwitchRow,
-    last_tab: compact::ComboRow,
-    rows: compact::SpinRow,
-    cols: compact::SpinRow,
-    format: compact::ComboRow,
+    right_to_left: rows::SwitchRow,
+    last_tab: rows::ComboRow,
+    rows: rows::SpinRow,
+    cols: rows::SpinRow,
+    format: rows::ComboRow,
     /// The custom formats that the Data Format menu lists after the
     /// others: those of the document, and the one of the cell when it is
     /// not among them (PXV-18).
     custom_formats: std::cell::RefCell<Vec<desk_model::table::CustomFormat>>,
     /// Edit Custom Format, for a format of the document (PXV-18, TAB-31).
     edit_format: gtk::Button,
-    decimals: compact::SpinRow,
-    thousands: compact::SwitchRow,
-    fill_on: compact::SwitchRow,
+    decimals: rows::SpinRow,
+    thousands: rows::SwitchRow,
+    fill_on: rows::SwitchRow,
     fill: gtk::ColorDialogButton,
-    wrap: compact::SwitchRow,
-    border_width: compact::SpinRow,
+    wrap: rows::SwitchRow,
+    border_width: rows::SpinRow,
     border_color: gtk::ColorDialogButton,
-    comment: compact::EntryRow,
-    condition: compact::ComboRow,
-    operand: compact::EntryRow,
+    comment: rows::EntryRow,
+    condition: rows::ComboRow,
+    operand: rows::EntryRow,
     highlight_color: gtk::ColorDialogButton,
     bold: gtk::ToggleButton,
     italic: gtk::ToggleButton,
     underline: gtk::ToggleButton,
     strike: gtk::ToggleButton,
     text_color: gtk::ColorDialogButton,
-    text_size: compact::SpinRow,
-    h_align: compact::ComboRow,
-    v_align: compact::ComboRow,
+    text_size: rows::SpinRow,
+    h_align: rows::ComboRow,
+    v_align: rows::ComboRow,
     updating: Cell<bool>,
 }
 
 impl TableGroups {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let spin = |title: &str, min: f64, max: f64| {
-            let row = compact::SpinRow::with_range(min, max, 1.0);
+            let row = rows::SpinRow::with_range(min, max, 1.0);
             row.set_title(&tr(title));
             row
         };
-        let switch = |title: &str| compact::SwitchRow::builder().title(tr(title)).build();
+        let switch = |title: &str| rows::SwitchRow::builder().title(tr(title)).build();
         let combo = |title: &str, items: &[&str]| {
             let names: Vec<String> = items.iter().map(|s| tr(s)).collect();
             let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            compact::ComboRow::builder()
+            rows::ComboRow::builder()
                 .title(tr(title))
                 .model(&gtk::StringList::new(&names))
                 .build()
         };
 
-        let name = compact::EntryRow::builder().title(tr("Name")).build();
+        let name = rows::EntryRow::builder().title(tr("Name")).build();
         // Title of the table options of Pages 15: the name centered
         // above the table, with a line around it when asked (PXV-15).
         let show_name = switch(n_("Title"));
@@ -255,7 +255,7 @@ impl TableGroups {
         let repeat_headers = switch(n_("Repeat Header Rows on Each Page"));
         let alternating = switch(n_("Alternating Row Color"));
         let font_size = spin(n_("Table Font Size"), 6.0, 96.0);
-        font_size.set_unit(compact::Unit::Points, &tr("Points"));
+        font_size.set_unit(rows::Unit::Points, &tr("Points"));
         let return_moves = switch(n_("Return Moves to Next Cell"));
         let autocomplete = switch(n_("Suggest Values of the Column"));
         // The first column on the right (W139).
@@ -268,7 +268,7 @@ impl TableGroups {
                 n_("Goes to the First Cell"),
             ],
         );
-        let table = compact::Group::builder().title(tr("Table")).build();
+        let table = rows::Group::builder().title(tr("Table")).build();
         table.add(&name);
         table.add(&show_name);
         table.add(&outline_name);
@@ -286,11 +286,9 @@ impl TableGroups {
         let rows = spin(n_("Rows"), 1.0, 9999.0);
         // The columns of a table, which some languages name otherwise
         // than the columns of a page.
-        let cols = compact::SpinRow::with_range(1.0, 1000.0, 1.0);
+        let cols = rows::SpinRow::with_range(1.0, 1000.0, 1.0);
         cols.set_title(&trc("table", "Columns"));
-        let rows_cols = compact::Group::builder()
-            .title(tr("Rows and Columns"))
-            .build();
+        let rows_cols = rows::Group::builder().title(tr("Rows and Columns")).build();
         rows_cols.add(&rows);
         rows_cols.add(&cols);
         let actions = gtk::Box::builder()
@@ -308,7 +306,7 @@ impl TableGroups {
                 .build();
             actions.append(&b);
         }
-        rows_cols.add_widget(&actions);
+        rows_cols.add(&actions);
 
         let format = combo(n_("Data Format"), &FORMATS);
         let edit_format = gtk::Button::builder()
@@ -326,14 +324,14 @@ impl TableGroups {
             .collect();
         let borders = combo(n_("Borders"), &border_names);
         let border_width = spin(n_("Border Width"), 0.0, 20.0);
-        border_width.set_unit(compact::Unit::Points, &tr("Points"));
+        border_width.set_unit(rows::Unit::Points, &tr("Points"));
         border_width.set_digits(1);
         let border_color = color_button();
         border_width.add_suffix(&border_color);
-        let comment = compact::EntryRow::builder().title(tr("Comment")).build();
-        let cell = compact::Group::builder().title(tr("Cell")).build();
+        let comment = rows::EntryRow::builder().title(tr("Comment")).build();
+        let cell = rows::Group::builder().title(tr("Cell")).build();
         cell.add(&format);
-        cell.add_widget(&edit_format);
+        cell.add(&edit_format);
         cell.add(&decimals);
         cell.add(&thousands);
         cell.add(&fill_on);
@@ -346,11 +344,11 @@ impl TableGroups {
             .chain(CONDITIONS.iter().copied())
             .collect();
         let condition = combo(n_("Highlight When"), &condition_names);
-        let operand = compact::EntryRow::builder().title(tr("Value")).build();
+        let operand = rows::EntryRow::builder().title(tr("Value")).build();
         let highlight_color = color_button();
         highlight_color.set_rgba(&gtk::gdk::RGBA::new(1.0, 0.8, 0.8, 1.0));
         condition.add_suffix(&highlight_color);
-        let highlight = compact::Group::builder()
+        let highlight = rows::Group::builder()
             .title(tr("Conditional Highlighting"))
             .build();
         highlight.add(&condition);
@@ -361,7 +359,7 @@ impl TableGroups {
         let underline = toggle("format-text-underline-symbolic", n_("Underline"));
         let strike = toggle("format-text-strikethrough-symbolic", n_("Strikethrough"));
         let text_color = color_button();
-        let styles = compact::ActionRow::builder().title(tr("Font")).build();
+        let styles = rows::ActionRow::builder().title(tr("Font")).build();
         for b in [&bold, &italic, &underline, &strike] {
             styles.add_suffix(b);
         }
@@ -382,7 +380,7 @@ impl TableGroups {
             n_("Vertical Alignment"),
             &[n_("Top"), n_("Middle"), n_("Bottom")],
         );
-        let text = compact::Group::builder().title(tr("Cell Text")).build();
+        let text = rows::Group::builder().title(tr("Cell Text")).build();
         text.add(&styles);
         text.add(&text_size);
         text.add(&h_align);
@@ -411,8 +409,8 @@ impl TableGroups {
         let styles_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
         styles_box.append(&style_holder);
         styles_box.append(&style_buttons);
-        let styles = compact::Group::builder().title(tr("Table Styles")).build();
-        styles.add_widget(&styles_box);
+        let styles = rows::Group::builder().title(tr("Table Styles")).build();
+        styles.add(&styles_box);
         for (button, run) in [
             (
                 &copy_style,
@@ -489,7 +487,7 @@ impl TableGroups {
     /// The groups: Table Styles, Table and Rows and Columns for the Table
     /// tab, Cell and Conditional Highlighting for the Cell tab, and Cell
     /// Text for the Text tab.
-    pub fn groups(&self) -> [&compact::Group; 6] {
+    pub fn groups(&self) -> [&rows::Group; 6] {
         [
             &self.styles,
             &self.table,
@@ -500,7 +498,7 @@ impl TableGroups {
         ]
     }
 
-    fn connect(self: &Rc<Self>, editor: &EditorOf, borders: &compact::ComboRow) {
+    fn connect(self: &Rc<Self>, editor: &EditorOf, borders: &rows::ComboRow) {
         // Runs `f` with the editor, unless the rows are being filled.
         let run = |this: &Rc<Self>, f: Run| {
             let weak = Rc::downgrade(this);
@@ -543,7 +541,7 @@ impl TableGroups {
             );
             self.show_name.connect_active_notify(move |_| f());
         }
-        let switches: [(&compact::SwitchRow, &'static str, TableChange); 6] = [
+        let switches: [(&rows::SwitchRow, &'static str, TableChange); 6] = [
             (&self.outline_name, "Outline Table Title", |this, t| {
                 t.options.name_outline = this.outline_name.is_active();
             }),
@@ -570,7 +568,7 @@ impl TableGroups {
             let f = on_table(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&compact::SpinRow, &'static str, TableChange); 6] = [
+        let spins: [(&rows::SpinRow, &'static str, TableChange); 6] = [
             (&self.header_rows, "Header Rows", |this, t| {
                 let _ = t.set_header_rows(this.header_rows.value() as u32);
             }),
@@ -911,12 +909,12 @@ impl TableGroups {
             group.set_sensitive(editable);
         }
         self.show_styles(editor);
-        let set_spin = |row: &compact::SpinRow, v: f64| {
+        let set_spin = |row: &rows::SpinRow, v: f64| {
             if (row.value() - v).abs() > 0.001 {
                 row.set_value(v);
             }
         };
-        let set_switch = |row: &compact::SwitchRow, on: bool| {
+        let set_switch = |row: &rows::SwitchRow, on: bool| {
             if row.is_active() != on {
                 row.set_active(on);
             }

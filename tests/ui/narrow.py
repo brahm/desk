@@ -64,7 +64,7 @@ def check(what, condition):
 
 def walk(node, depth=0):
     yield node
-    if depth > 40:
+    if depth > 60:
         return
     for i in range(node.get_child_count()):
         child = node.get_child_at_index(i)

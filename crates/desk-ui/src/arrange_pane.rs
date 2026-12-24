@@ -12,13 +12,12 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{Anchor, ConnectionKind, Frame, Length, ObjectKind, Wrap, bounding_box};
 
-use crate::compact::Unit;
 use crate::editing::ObjectInfo;
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{n_, tr, trc};
 use crate::inspector::Context;
 use crate::preferences::Units;
-use crate::rows::{self, NumberRow};
+use crate::rows::{self, NumberRow, Unit};
 use crate::tab_stops;
 
 /// The wraps, in the order of the list.
@@ -267,8 +266,9 @@ impl ArrangePane {
 
         let connection_group = group(&tr("Connection"));
         let connection = adw::ToggleGroup::builder()
-            .css_classes(["round"])
             .valign(gtk::Align::Center)
+            .homogeneous(false)
+            .can_shrink(false)
             .build();
         for (_, name, label) in CONNECTIONS {
             let label = tr(label);
@@ -304,16 +304,9 @@ impl ArrangePane {
         );
         let original_size = adw::ActionRow::builder()
             .title(tr("Original Size"))
+            .subtitle(tr("The size it was made at"))
             .activatable(true)
             .build();
-        original_size.add_suffix(
-            &gtk::Label::builder()
-                .label(tr("The size it was made at"))
-                .css_classes(["dimmed"])
-                .wrap(true)
-                .xalign(1.0)
-                .build(),
-        );
         let rotation = NumberRow::new(&tr("Rotate"), 0.0, 359.0);
         rotation.set_unit(Unit::Degrees, &tr("Degrees, counterclockwise"));
         rotation.spin().set_wrap(true);

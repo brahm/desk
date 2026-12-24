@@ -12,71 +12,53 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{ANIMATION_DURATION, DrawingAnimation, ObjectKind};
 
-use crate::compact;
 use crate::editing::ObjectInfo;
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
+use crate::rows;
 
 /// The Drawing group of the Inspector.
 pub struct DrawingGroup {
-    group: compact::Group,
-    animate: compact::SwitchRow,
-    duration: compact::SpinRow,
-    repeat: compact::SwitchRow,
-    play: gtk::Button,
+    group: rows::Group,
+    animate: rows::SwitchRow,
+    duration: rows::SpinRow,
+    repeat: rows::SwitchRow,
+    /// What a press of Preview does now.
+    play: gtk::Label,
     editor: EditorOf,
     updating: Cell<bool>,
 }
 
 impl DrawingGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let edit = gtk::Button::builder()
-            .label(tr("_Edit Drawing"))
-            .use_underline(true)
-            .action_name("win.edit-drawing")
-            .valign(gtk::Align::Center)
-            .build();
-        let group = compact::Group::builder().title(tr("Drawing")).build();
-        let draw = compact::ActionRow::builder()
-            .title(tr("Draw on It"))
-            .subtitle(tr("Or double click the drawing"))
-            .activatable_widget(&edit)
-            .build();
-        draw.add_suffix(&edit);
+        let group = rows::Group::builder().title(tr("Drawing")).build();
+        let title = crate::i18n::without_mnemonic(&tr("_Edit Drawing"));
+        let draw = rows::command(&title, &tr("Edit"));
+        draw.set_subtitle(&tr("Or double click the drawing"));
+        draw.set_action_name(Some("win.edit-drawing"));
         group.add(&draw);
-        let animate = compact::SwitchRow::builder()
+        let animate = rows::SwitchRow::builder()
             .title(tr("Animate Drawing"))
-            .subtitle(tr(
-                "Its lines are drawn again, in the order they were drawn",
-            ))
             .build();
+        animate.set_tooltip_text(Some(&tr(
+            "Its lines are drawn again, in the order they were drawn",
+        )));
         group.add(&animate);
         let seconds = |ms: u32| f64::from(ms) / 1000.0;
-        let duration = compact::SpinRow::with_range(
+        let duration = rows::SpinRow::with_range(
             seconds(*ANIMATION_DURATION.start()),
             seconds(*ANIMATION_DURATION.end()),
             0.1,
         );
         duration.set_title(&tr("Duration"));
-        duration.set_unit(compact::Unit::Seconds, &tr("Seconds"));
+        duration.set_unit(rows::Unit::Seconds, &tr("Seconds"));
         duration.set_digits(1);
         group.add(&duration);
-        let repeat = compact::SwitchRow::builder()
-            .title(tr("Loop"))
-            .subtitle(tr("Starts again when it ends"))
-            .build();
+        let repeat = rows::SwitchRow::builder().title(tr("Loop")).build();
+        repeat.set_tooltip_text(Some(&tr("Starts again when it ends")));
         group.add(&repeat);
-        let play = gtk::Button::builder()
-            .label(tr("_Play"))
-            .use_underline(true)
-            .action_name("win.play-drawing")
-            .valign(gtk::Align::Center)
-            .build();
-        let preview = compact::ActionRow::builder()
-            .title(tr("Preview"))
-            .activatable_widget(&play)
-            .build();
-        preview.add_suffix(&play);
+        let (preview, play) = rows::command_saying(&tr("Preview"), &tr("Play"));
+        preview.set_action_name(Some("win.play-drawing"));
         group.add(&preview);
         let this = Rc::new(Self {
             group,
@@ -116,7 +98,7 @@ impl DrawingGroup {
     }
 
     /// The group, to put in the Inspector.
-    pub fn group(&self) -> &compact::Group {
+    pub fn group(&self) -> &rows::Group {
         &self.group
     }
 
@@ -157,7 +139,7 @@ impl DrawingGroup {
         self.repeat.set_sensitive(animation.is_some());
         let playing = (self.editor)().is_some_and(|e| e.drawing_playing());
         self.play
-            .set_label(&if playing { tr("_Stop") } else { tr("_Play") });
+            .set_label(&if playing { tr("Stop") } else { tr("Play") });
         self.updating.set(false);
     }
 }

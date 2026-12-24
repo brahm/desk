@@ -10,7 +10,7 @@
 //! its own replaces the number of the note; an empty one gives the number
 //! back.
 
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -114,13 +114,13 @@ const NUMBERINGS: [NoteNumbering; 3] = [
 
 /// The Notes group of the Inspector.
 pub struct NotesGroup {
-    group: compact::Group,
-    kind: compact::ComboRow,
-    format: compact::ComboRow,
-    numbering: compact::ComboRow,
-    gap: compact::SpinRow,
-    text: compact::EntryRow,
-    mark: compact::EntryRow,
+    group: rows::Group,
+    kind: rows::ComboRow,
+    format: rows::ComboRow,
+    numbering: rows::ComboRow,
+    gap: rows::SpinRow,
+    text: rows::EntryRow,
+    mark: rows::EntryRow,
     units: Cell<Units>,
     shown: RefCell<(NoteSettings, Option<Note>)>,
     updating: Cell<bool>,
@@ -130,7 +130,7 @@ pub struct NotesGroup {
 impl NotesGroup {
     /// The group for the editor of a window.
     pub fn new(editor: EditorOf, units: Units) -> Rc<Self> {
-        let kind = compact::ComboRow::builder()
+        let kind = rows::ComboRow::builder()
             .title(tr("Notes"))
             .model(&string_list([
                 tr("Footnotes"),
@@ -138,7 +138,7 @@ impl NotesGroup {
                 tr("Endnotes at the End of Each Section"),
             ]))
             .build();
-        let format = compact::ComboRow::builder()
+        let format = rows::ComboRow::builder()
             .title(tr("Format"))
             .model(&string_list([
                 "1, 2, 3".to_owned(),
@@ -146,7 +146,7 @@ impl NotesGroup {
                 "*, †, ‡".to_owned(),
             ]))
             .build();
-        let numbering = compact::ComboRow::builder()
+        let numbering = rows::ComboRow::builder()
             .title(tr("Numbering"))
             .model(&string_list([
                 tr("Continuous"),
@@ -154,17 +154,15 @@ impl NotesGroup {
                 tr("Restart on Each Section"),
             ]))
             .build();
-        let gap = compact::SpinRow::with_range(0.0, 1.0, 1.0);
+        let gap = rows::SpinRow::with_range(0.0, 1.0, 1.0);
         gap.set_title(&tr("Space Between Notes"));
-        let text = compact::EntryRow::builder()
+        let text = rows::EntryRow::builder()
             .title(tr("Note at the Cursor"))
-            .show_apply_button(true)
             .build();
-        let mark = compact::EntryRow::builder()
+        let mark = rows::EntryRow::builder()
             .title(tr("Mark of Its Own"))
-            .show_apply_button(true)
             .build();
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(tr("Footnotes and Endnotes"))
             .description(tr(
                 "Insert ▸ Footnote adds a note at the cursor. Its text is edited here.",
@@ -234,7 +232,7 @@ impl NotesGroup {
     }
 
     /// The group.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &rows::Group {
         &self.group
     }
 
@@ -257,7 +255,7 @@ impl NotesGroup {
     fn show_parts(&self, settings: NoteSettings, note: Option<Note>) {
         *self.shown.borrow_mut() = (settings, note.clone());
         self.updating.set(true);
-        let select = |row: &compact::ComboRow, index: Option<usize>| {
+        let select = |row: &rows::ComboRow, index: Option<usize>| {
             let index = index.unwrap_or(0) as u32;
             if row.selected() != index {
                 row.set_selected(index);
@@ -293,7 +291,7 @@ impl NotesGroup {
 
     fn settings_changed(&self) {
         let (shown, _) = self.shown.borrow().clone();
-        let pick = |row: &compact::ComboRow| row.selected() as usize;
+        let pick = |row: &rows::ComboRow| row.selected() as usize;
         let settings = NoteSettings {
             kind: KINDS.get(pick(&self.kind)).copied().unwrap_or(shown.kind),
             format: FORMATS

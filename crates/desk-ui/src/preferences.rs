@@ -1872,6 +1872,21 @@ mod tests {
     }
 
     #[test]
+    fn fmt_17_return_adds_a_replacement() {
+        crate::with_gtk(|| {
+            let before = get();
+            let (list, rows) = (adw::PreferencesGroup::new(), Rc::default());
+            fill_replacements(&list, &rows);
+            let last = rows.borrow().last().cloned();
+            let add = last.and_downcast::<adw::EntryRow>().unwrap();
+            crate::rows::type_and_return(&add, "gnm GNOME");
+            let added = get().autocorrect.replacements.last().cloned().unwrap();
+            assert_eq!((&*added.from, &*added.to), ("gnm", "GNOME"));
+            change(|p| *p = before);
+        });
+    }
+
+    #[test]
     fn fmt_17_preferences_go_to_a_key_file_and_back() {
         let preferences = Preferences {
             units: Units::Picas,

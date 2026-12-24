@@ -519,7 +519,7 @@ PS-0490	Equation: sheet	Insert > Equation… is off while an object is selected	
 PS-0491	Equation: pane	Selected equation: tabs Text and Arrange	-	In	PXV-22	Tabs Style and Arrange, with the size and the color in Style	differs	test	B-124	B-124-equations AC-1. What the Text tab has for an equation in the line is B-295
 PS-0492	Equation: pane	Arrange has only Object Placement and Text Wrap	-	In	PXV-22	Arrange tab as for a shape	differs	screen	B-124	Which rows stay for an equation in the line is B-295
 PS-0493	Image: tabs	Tabs Style, Image, Arrange	-	In	INT-13	Tabs Style, Image, Arrange	same	test	-	Read on the Mac on 16 December
-PS-0494	Image > Style	Image Styles, Border, Shadow, Reflection, Opacity, Title and Caption	-	In	OBJ-35 OBJ-36 OBJ-37 OBJ-38 OBJ-39 PXV-24	Object Styles (Plain, Thin Border, Shadow, Reflection, Photo, Gallery), Fill, Stroke, Shadow, Reflection, Opacity, Title, Caption	same	test	-	Read on the Mac on 16 December: each part has its own row
+PS-0494	Image > Style	Image Styles, Border, Shadow, Reflection, Opacity, Title and Caption	-	In	OBJ-35 OBJ-36 OBJ-37 OBJ-38 OBJ-39 PXV-24	Object Styles (Plain, Thin Border, Shadow, Reflection, Photo, Gallery), Stroke, Shadow, Reflection, Opacity, Title, Caption	same	test	-	B-233-inspector-panes AC-5: no Fill, as in Pages. Read on the Mac on 16 December
 PS-0495	Image > Image	File name and Replace	-	In	OBJ-02	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 PS-0496	Image > Image	Edit Mask	-	In	OBJ-04	Mask switch; Arrange > Mask with Shape	same	test	-	Read on the Mac on 16 December; the bar of the mask has its own row
 PS-0497	Image > Image	Instant Alpha	-	In	OBJ-06	Image tab > Instant Alpha; Restore Colors	same	test	-	-
