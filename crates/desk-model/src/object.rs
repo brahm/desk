@@ -1234,6 +1234,10 @@ pub struct TextBox {
     /// box of it, which shows its number on the box (PXV-13). Boxes linked
     /// with others are always in a thread; this is kept on the first.
     pub thread: bool,
+    /// Whether the height follows the text on a sheet and on a slide, as
+    /// for a text box of Numbers and Keynote (T132). See
+    /// [`crate::Document::grows`].
+    pub grows: bool,
 }
 
 impl TextBox {
@@ -1257,7 +1261,21 @@ impl TextBox {
             column_gap: Length::from_points(18),
             next: None,
             thread: false,
+            grows: false,
         }
+    }
+}
+
+impl crate::Document {
+    /// Whether the height of an object follows its text: a text box of a
+    /// sheet or a slide that says so. In a document of pages it keeps its
+    /// height, and so does one of several columns or linked to another.
+    // shortcut: columns do not grow, when iWork is seen to balance them
+    pub fn grows(&self, object: &Object) -> bool {
+        (self.is_spreadsheet() || self.is_presentation())
+            && matches!(&object.kind, ObjectKind::TextBox(text)
+                if text.grows && text.columns <= 1 && text.next.is_none())
+            && !self.objects().boxes_before().contains_key(&object.id)
     }
 }
 

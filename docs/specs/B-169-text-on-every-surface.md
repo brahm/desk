@@ -166,6 +166,20 @@ The reference is the guides of
   name of the file go in it as text, and the two of the pages are off
   (D-177).
 
+### A text box as tall as its text (T132, B-319)
+
+- AC-30. On a sheet and on a slide, a new text box is as tall as its text.
+  Typing, a format and another width change the height in the same step of
+  the history, so Undo takes back both. The top left corner stays where it
+  is, for a turned box too. A box inside a group does the same (D-178).
+- AC-31. Such a box has two handles, on the left and on the right, and
+  Height is off in the Arrange tab.
+- AC-32. A text box of a page, a shape, a placeholder, a box of several
+  columns and boxes linked to each other keep their height and their eight
+  handles.
+- AC-33. ODF keeps this as `draw:auto-grow-height`. A file opens with the
+  heights that it has, until the text of a box takes another height.
+
 ## Not known
 
 How iWork 16.0 shows the text of a turned object while it is edited, and
@@ -186,3 +200,8 @@ of a page, were not read (D-175).
 
 What Page Number shows in a text box of Numbers 16.0, and whether it is on
 in a cell, were not read (D-177).
+
+Keynote '09 made a new text box wider while it was typed in, up to the edge
+of the slide (KTXT-05). Whether iWork 16.0 does so was not read, nor what
+Pages 16.0 does with the height of a text box, nor whether a side handle
+changes the size of the text in Numbers 16.0 (D-178).

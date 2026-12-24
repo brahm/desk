@@ -113,6 +113,7 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             vertical_pos,
             vertical_rel,
             textarea_vertical_align,
+            auto_grow_height,
             column_count,
             column_gap
         );
@@ -1848,6 +1849,8 @@ fn import_one(
         if let Some(gap) = g.column_gap {
             text.column_gap = length(gap);
         }
+        // Not a placeholder, which keeps the size that its layout has.
+        text.grows = g.auto_grow_height == Some(true) && object.placeholder.is_none();
     }
     let (mut x, mut y, w, h, rotation) = placement(object);
     let anchor_type = object.anchor.as_deref().unwrap_or("paragraph");
@@ -3426,6 +3429,7 @@ impl Exporter<'_> {
                     g.column_count = Some(u32::from(text.columns));
                     g.column_gap = Some(odf_length(text.column_gap));
                 }
+                g.auto_grow_height = text.grows.then_some(true);
                 odf::DrawKind::TextBox {
                     paragraphs: {
                         let mut track = super::Track::new(self.document);

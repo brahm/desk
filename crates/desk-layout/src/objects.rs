@@ -93,6 +93,8 @@ pub struct PlacedObject {
     pub(crate) wraps: Arc<[Exclusion]>,
     /// The numbers that the fields in its text show.
     pub(crate) numbers: PageNumbers,
+    /// Whether its height follows its text (T132).
+    pub grows: bool,
     /// A table laid out, from the top left corner of the frame (TAB-01).
     pub table: Option<Arc<crate::TableLayout>>,
     /// A chart laid out, from the top left corner of the frame (GRF-01).
@@ -266,6 +268,16 @@ fn lay_out_captions(document: &Document, placed: &mut PlacedObject, system: &mut
 }
 
 impl PlacedObject {
+    /// The height that the text of a text box that grows with it takes,
+    /// with the inset above and below; none for another object (T132).
+    pub fn height_of_text(&self) -> Option<f32> {
+        let text = self.object.text_box().filter(|_| self.grows)?;
+        let bottom = (self.lines.iter())
+            .map(|l| l.top() + l.line.height)
+            .reduce(f32::max)?;
+        Some(bottom - self.y + text.inset.to_pt() as f32)
+    }
+
     /// Whether a line of the text of a text box is drawn: as in Pages,
     /// those that run past the bottom of the box are not, in the last of
     /// linked boxes too (OBJ-13).
@@ -321,6 +333,7 @@ impl PlacedObject {
             children,
             inline: Vec::new(),
             wraps: Arc::from([]),
+            grows: false,
             numbers: PageNumbers::default(),
             table: None,
             chart: None,
@@ -1405,6 +1418,7 @@ pub fn place_object_text(
         for (placed, wraps) in page.objects.iter_mut().zip(wraps) {
             placed.wraps = wraps;
             placed.numbers = numbers;
+            placed.grows = document.grows(&placed.object);
         }
     }
     for p in 0..layout.pages.len() {
@@ -1470,6 +1484,7 @@ fn lay_out_text_within(
 ) {
     for child in &mut placed.children {
         child.numbers = placed.numbers;
+        child.grows = document.grows(&child.object);
         lay_out_text_within(document, child, system, depth);
     }
     match &placed.object.kind {
@@ -1571,7 +1586,12 @@ fn box_room(placed: &PlacedObject) -> BoxRoom {
     let (inset, vertical, columns, gap) = match placed.object.text_box() {
         Some(text) => (
             text.inset.to_pt() as f32,
-            text.vertical,
+            // A box as tall as its text has no room to move it in.
+            if placed.grows {
+                VerticalAlignment::Top
+            } else {
+                text.vertical
+            },
             usize::from(text.columns.max(1)),
             text.column_gap.to_pt() as f32,
         ),

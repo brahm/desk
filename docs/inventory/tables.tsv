@@ -132,7 +132,7 @@ T128	3.8 Charts	Pie: explode wedges, shadows, rotate	Equal	Equal in both	-	In	St
 T129	3.8 Charts	3D scene (depth, light, rotate)	Equal	Equal in both	-	In	Started	-	C5	3D scene in the engine
 T130	3.8 Charts	Rounded corners, donut hole, radar grid	Only 15	15.4	D-001	In	Missing	-	C5	Rounded corners, donut hole
 T131	3.8 Charts	Chart border and background	Equal	Equal in both	-	In	Started	-	C5	Chart border and background in Writer
-T132	3.9 Text and styles	Text boxes and text in shapes	Equal	Equal in both	-	In	Started	-	C3	Text boxes and text in shapes of Writer; missing in the Tables window
+T132	3.9 Text and styles	Text boxes and text in shapes	Equal	Equal in both	-	In	Done	-	C3	Text boxes and text in shapes on a sheet, with a box as tall as its text (B-169)
 T133	3.9 Text and styles	Font, size, bold, italic, underline, strikethrough, outline, shadow	Different (place)	15.4	D-001	In	Started	-	C3	Text formatting of Writer
 T134	3.9 Text and styles	Text color	Different	15.4	D-001	In	Started	-	C3	Solid color of Writer; gradient and image are missing
 T135	3.9 Text and styles	Capitalization	Different	15.4	D-001	In	Started	-	C3	Capitalization of the '09 in Writer; that of the 15 is missing

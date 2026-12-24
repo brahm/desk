@@ -121,7 +121,7 @@ KS-0084	Insert	Line Break	-	In	KTXT-12 S063	mapped	C3	Shift+Return, listed in Ke
 KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	The Table button and Insert > Table put one kind of table	planned	rule	-	-
 KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button opens six chart styles	planned	rule	-	-
-KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	planned	rule	-	-
+KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	same	test	-	B-169 AC-30
 KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	same	test	-	The menu of the three apps (NS-0091)
 KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	KOBJ-01 S103	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
@@ -347,7 +347,7 @@ KS-0310	Format: text	Layout: Paragraph Borders, with the kind of line, colour, w
 KS-0311	Format: text	Layout: Paragraph Background	-	In	KXVI-28 S090	added	C3	-	planned	rule	-	-
 KS-0312	Format: text	Shrink Text to Fit, for the placeholders of title and body	-	In	KTXT-03 S065	mapped	S2	-	planned	rule	-	Read in the guide; the box read on the screen was a free text box
 KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C3	Text tab > More > Drop Cap, with Drop Cap Styles	planned	rule	-	Read in the guide of 16.0 (Add drop caps); in Numbers 16.0 it shows for the text of a shape and not for a text box that grows with its text
-KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 300 points on the slide	planned	rule	-	-
+KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 432 points on the slide, as tall as its text	same	test	-	B-169 AC-30, D-178
 KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
 KS-0316	Format: text box	Style tab: Fill, Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 S106 S107	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0317	Format: text box	Arrange tab: Back, Front, Backward, Forward	-	In	KOBJ-04 S111	mapped	C2	The row Order: Bring to Front, Bring Forward, Send Backward, Send to Back	same	test	-	B-124 AC-1
@@ -668,7 +668,7 @@ KS-0631	Toolbar	Generate Slides, Generate Notes, Clean Up, Generate Image, Gener
 KS-0632	Toolbar	Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
 KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4	The Table button puts a table with no popover of styles	planned	rule	-	The styles themselves are done; the popover of mockup slides/62 comes with the tables, in C4
 KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
-KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	planned	rule	-	-
+KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	same	test	-	B-169 AC-30
 KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)
 KS-0637	Toolbar	Shape: the library by category, with a search field, which 15.4 had in this popover, is in the Content Hub in 16.0	-	In	KXVI-37 S101	added	C2	The popover of the Shape button: Search Shapes, the categories, the Suggestions and My Shapes	same	test	-	B-124-shapes-and-lines AC-20 to AC-26; the drawings that are missing are in the rows of Pages (B-124)
 KS-0638	Toolbar	Shape: Generate Shape and Browse Content Hub	-	Out	S099 S006	-	-	-	out	rule	-	-
@@ -960,7 +960,7 @@ KS-0923	Guide: position and style of objects	Use object styles	-	In	KXVI-30 S086
 KS-0924	Guide: position and style of objects	Resize, rotate, and flip objects	-	In	KOBJ-01 S112	mapped	C2	The handles, Rotate and Flip	same	test	-	b124_s110_s111_s112 of editing/objects.rs
 KS-0925	Guide: position and style of objects	Move and edit objects using the object list	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0926	Guide: position and style of objects	Add linked objects to make your presentation interactive	-	In	KLNK-01 KLNK-04 KLNK-07 S202	mapped	C3	Link pane of the Arrange tab	same	test	-	B-169 AC-8 to AC-13
-KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT-12 KOBJ-05 S063 S085	mapped	C3	-	planned	rule	-	-
+KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT-12 KOBJ-05 S063 S085	mapped	C3	A text box, its keys, and copy and paste in it	same	test	-	B-169 AC-27, AC-30
 KS-0928	Guide: text	Use dictation to enter text	-	Out	S077	-	-	-	out	rule	-	-
 KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.), and the Compose key	same	test	-	B-169 AC-28
 KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-

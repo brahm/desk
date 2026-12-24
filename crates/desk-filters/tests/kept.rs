@@ -80,7 +80,8 @@ fn styled_objects(document: Document) -> Document {
             let style = edit.add_object_style(ObjectStyleKind::Shape, "Sunset", graphic)?;
             let normal = edit.document().styles().default_paragraph();
             let words = Arc::from([Paragraph::new(edit.new_id(), normal)]);
-            let words = TextBox::new(words, Length::from_pt(4.0));
+            let mut words = TextBox::new(words, Length::from_pt(4.0));
+            words.grows = true;
             let kinds = [
                 ObjectKind::Shape(Shape::Ellipse),
                 ObjectKind::Image(picture.clone()),

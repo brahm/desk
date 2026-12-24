@@ -1932,6 +1932,12 @@ impl Editor {
         self.joinable = false;
     }
 
+    /// The name of the last action when another can still join it: nothing
+    /// was undone, redone or saved since.
+    pub fn joinable_name(&self) -> Option<&str> {
+        self.undo_name().filter(|_| self.joinable)
+    }
+
     /// Runs a user action as a transaction, which Undo can take back.
     /// An action that changes nothing does not enter the history.
     pub fn edit<T>(

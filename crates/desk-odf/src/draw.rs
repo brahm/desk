@@ -178,6 +178,8 @@ pub struct GraphicProperties {
     /// `draw:textarea-vertical-align`: `top`, `middle`, `bottom` or
     /// `justify`, where the text of a text box sits.
     pub textarea_vertical_align: Option<String>,
+    /// `draw:auto-grow-height`: whether the height follows the text.
+    pub auto_grow_height: Option<bool>,
     /// `fo:column-count` of `style:columns`: the columns of a text box.
     pub column_count: Option<u32>,
     /// `fo:column-gap` of `style:columns`.
@@ -910,6 +912,7 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         vertical_pos: text(STYLE, "vertical-pos"),
         vertical_rel: text(STYLE, "vertical-rel"),
         textarea_vertical_align: text(DRAW, "textarea-vertical-align"),
+        auto_grow_height: text(DRAW, "auto-grow-height").map(|v| v == "true"),
         column_count: e
             .child(STYLE, "columns")
             .and_then(|c| c.attr(FO, "column-count"))
@@ -1060,6 +1063,12 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
         "draw:textarea-vertical-align",
         g.textarea_vertical_align.as_deref(),
     );
+    if let Some(grows) = g.auto_grow_height {
+        w.attr(
+            "draw:auto-grow-height",
+            if grows { "true" } else { "false" },
+        );
+    }
     if let Some(count) = g.column_count.filter(|&n| n > 1) {
         w.start("style:columns");
         w.attr("fo:column-count", &count.to_string());

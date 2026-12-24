@@ -172,7 +172,7 @@ impl TextEditor {
                 .objects
                 .iter()
                 .map(|(p, o)| {
-                    let how = (shift || o.object.keeps_proportions(), alt);
+                    let how = ((shift || o.object.keeps_proportions()) && !o.grows, alt);
                     let (resized, found) = if unguided {
                         (resize(o, handle, point, how.0, how.1), Vec::new())
                     } else {

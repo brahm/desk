@@ -1706,3 +1706,145 @@ fn t093_cells_link_on_every_surface() {
         });
     });
 }
+
+/// T132, S087. A text box is as tall as its text on a sheet and on a
+/// slide, and keeps its height on a page (D-178).
+#[test]
+fn t132_s087_a_text_box_is_as_tall_as_its_text() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let grows = surface != "page";
+            editor.insert_shape(NewShape::TextBox);
+            let id = last(editor);
+            let held = || editor.document().objects().get(id).unwrap().frame;
+            let shown = || {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                (placed.height_of_text(), placed.height)
+            };
+            let fits = |what: &str| {
+                let (text, height) = shown();
+                match text {
+                    Some(text) => assert!((text - height).abs() < 0.1, "{what} on a {surface}"),
+                    None => assert!(!grows, "{what} on a {surface}"),
+                }
+            };
+            fits("new");
+            editor.replace_selection("Typing", "One");
+            let one = held();
+            editor.split();
+            editor.replace_selection("Typing", "Two");
+            fits("two paragraphs");
+            let two = held();
+            assert_eq!(two.height > one.height, grows, "{surface}");
+            assert_eq!((two.x, two.y, two.width), (one.x, one.y, one.width));
+            // The height is part of what changed the text.
+            editor.undo();
+            editor.undo();
+            assert_eq!(held(), one, "undo on a {surface}");
+            editor.redo();
+            editor.redo();
+            assert_eq!(held(), two, "redo on a {surface}");
+            editor.leave_story(None);
+            assert_eq!(held(), two);
+
+            // A narrower box has more lines, and a bigger font taller ones.
+            editor.select_objects(vec![id]);
+            changes(editor, "width", || {
+                editor.set_object("Resize", |o| o.frame.width = Length::from_points(30));
+            });
+            fits("narrow");
+            assert_eq!(held().height > two.height, grows, "{surface}");
+            let narrow = held();
+            changes(editor, "size", || {
+                let attrs = CharAttrs {
+                    font_size: Some(Length::from_points(60)),
+                    ..CharAttrs::default()
+                };
+                editor.set_character_attrs("Size", &attrs);
+            });
+            fits("big");
+            assert_eq!(held().height > narrow.height, grows, "{surface}");
+
+            // It has a handle on each side, and its height is not typed.
+            let state = editor.state.borrow();
+            let (_, placed) = find(&state.layout, id).unwrap();
+            let count = super::handles::handles(&placed).len();
+            drop(state);
+            assert_eq!(count, if grows { 2 } else { 8 }, "{surface}");
+            assert_eq!(editor.object_info().unwrap().grows, grows, "{surface}");
+
+            // With columns it keeps the height that it is given.
+            editor.set_object("Columns", |o| {
+                if let ObjectKind::TextBox(text) = &mut o.kind {
+                    text.columns = 2;
+                }
+                o.frame.height = Length::from_points(333);
+            });
+            assert_eq!(held().height, Length::from_points(333), "{surface}");
+
+            // Nor does a file open with other heights than it has, until
+            // the text of the box takes another.
+            let mut saved = desk_model::Editor::new(editor.document());
+            saved
+                .edit("Taller", |edit| {
+                    let mut object = edit.document().objects().get(id).unwrap().clone();
+                    if let ObjectKind::TextBox(text) = &mut object.kind {
+                        text.columns = 1;
+                    }
+                    edit.replace_object(object)
+                })
+                .unwrap();
+            let opened = TextEditor::new(&DocumentView::new(), saved.into_document());
+            let height = || opened.document().objects().get(id).unwrap().frame.height;
+            opened.select_objects(vec![id]);
+            opened.set_object("Move", |o| o.frame.x = Length::from_pt(77.7));
+            assert_eq!(height(), Length::from_points(333), "{surface}");
+            opened.edit_text_box(id, 0, None);
+            opened.select_all();
+            opened.replace_selection("Typing", "Short");
+            assert_eq!(height() < Length::from_points(333), grows, "{surface}");
+        });
+    });
+}
+
+/// T132. A turned box that grows keeps its top left corner, and one in a
+/// group grows too.
+#[test]
+fn t132_a_turned_box_and_one_in_a_group_grow_with_their_text() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            if surface == "page" {
+                return;
+            }
+            let id = shape(editor, NewShape::TextBox, (200.0, 200.0, 120.0, 50.0));
+            editor.set_object("Rotate", |o| o.rotation = 3000);
+            let corner = || {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                (placed.to_page(0.0, 0.0), placed.height)
+            };
+            let write = |id: NodeId, text: &str| {
+                editor.edit_text_box(id, 0, None);
+                editor.select_all();
+                editor.replace_selection("Typing", text);
+                editor.leave_story(None);
+            };
+            let (before, height) = corner();
+            write(id, "One\u{2028}Two\u{2028}Three");
+            let (after, taller) = corner();
+            assert!(taller > height * 2.0, "{surface}");
+            assert!((before.0 - after.0).abs() < 0.1, "{surface}");
+            assert!((before.1 - after.1).abs() < 0.1, "{surface}");
+
+            let (text, _) = grouped(editor);
+            let height = |id: NodeId| editor.document().objects().shown(id).unwrap().frame.height;
+            let one = height(text);
+            write(
+                text,
+                "One\u{2028}Two\u{2028}Three\u{2028}Four\u{2028}Five\u{2028}Six",
+            );
+            assert!(height(text) > one, "{surface}");
+        });
+    });
+}

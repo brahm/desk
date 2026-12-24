@@ -284,6 +284,9 @@ impl TextEditor {
                     )?;
                     let mut text = TextBox::new(Arc::from([paragraph]), default.inset);
                     text.vertical = default.vertical;
+                    // On a sheet and on a slide, as in Numbers and Keynote.
+                    let document = edit.document();
+                    text.grows = document.is_spreadsheet() || document.is_presentation();
                     ObjectKind::TextBox(text)
                 }
                 other => outline
