@@ -212,6 +212,14 @@ def page_layout():
         wait_for("one ruler", lambda: not app.shown(ruler[1]))
         check("Convert to Word Processing makes it a document of text (PS-2454)",
               not app.enabled("convert-to-word-processing"))
+        app.act("insert-text-box")
+        press("Escape")
+        wait_for("the text box", lambda: app.enabled("start-thread"))
+        app.act("next-inspector-tab")
+        wait_for("the Text tab", lambda: "Text" in inspector_tabs(app))
+        app.act("start-thread")
+        wait_for("the Style tab", lambda: "Style" in inspector_tabs(app))
+        check("starting a thread shows the Style tab of the box (PS-3247)", app.enabled("remove-from-thread"))
 
 
 def fonts_and_news():

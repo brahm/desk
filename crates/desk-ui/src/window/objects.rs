@@ -18,7 +18,7 @@ use crate::i18n::{tr, trc};
 use crate::shape_library;
 
 /// The actions of these menus, which need a document.
-pub(super) const OBJECT_ACTIONS: [&str; 65] = [
+pub(super) const OBJECT_ACTIONS: [&str; 69] = [
     "insert-equation",
     "insert-model",
     "reset-model-rotation",
@@ -68,6 +68,10 @@ pub(super) const OBJECT_ACTIONS: [&str; 65] = [
     "insert-shape",
     "insert-text-box",
     "add-linked-text-box",
+    "start-thread",
+    "new-thread",
+    "select-thread",
+    "remove-from-thread",
     "bring-to-front",
     "bring-forward",
     "send-backward",
@@ -93,7 +97,7 @@ type ChoiceAction = fn(&TextEditor, &str);
 
 impl DocumentWindow {
     pub(super) fn add_object_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 49] = [
+        let simple: [(&str, EditorAction); 53] = [
             // Insert > Drawing of Pages 15.4, and Edit Drawing, Done and
             // Play of the Drawing tab (W117).
             ("insert-drawing", TextEditor::start_drawing),
@@ -160,6 +164,10 @@ impl DocumentWindow {
             ("smooth-path", |e| e.reshape_path(false)),
             ("sharpen-path", |e| e.reshape_path(true)),
             ("add-linked-text-box", TextEditor::add_linked_text_box),
+            ("start-thread", TextEditor::start_thread),
+            ("new-thread", TextEditor::new_thread),
+            ("select-thread", TextEditor::select_thread),
+            ("remove-from-thread", TextEditor::remove_from_thread),
             ("bring-to-front", |e| e.layer_objects(Layer::Front)),
             ("bring-forward", |e| e.layer_objects(Layer::Forward)),
             ("send-backward", |e| e.layer_objects(Layer::Backward)),
@@ -190,6 +198,11 @@ impl DocumentWindow {
                 }
                 if let Some(editor) = this.editor() {
                     run(&editor);
+                }
+                // As Pages does, when the tabs of the box are in sight
+                // (PS-3247).
+                if name == "start-thread" && this.inspector.shows_format() {
+                    this.inspector.show_tab("style");
                 }
             });
             self.actions.add_action(&action);

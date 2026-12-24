@@ -485,6 +485,7 @@ mod tests {
         );
         for action in [
             "win.object-wrap",
+            "win.start-thread",
             "win.move-to-master",
             "win.move-to-page",
             "win.masters-selectable",

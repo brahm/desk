@@ -94,6 +94,8 @@ pub struct State {
     pub phonetic: bool,
     /// The selected object is a text box.
     pub text_box: bool,
+    /// It is in a thread of linked text boxes.
+    pub thread: bool,
     /// The shapes among the objects selected, not counting lines.
     pub shapes: usize,
     /// The lines among them, with the connection lines.
@@ -199,6 +201,13 @@ pub enum When {
     Object,
     /// A text box is selected: Set as Default Text Box Appearance.
     TextBox,
+    /// A text box in no thread, and not locked, is selected: Start Thread.
+    Unlinked,
+    /// A text box in a thread is selected: Select All Text Boxes in the
+    /// Thread.
+    Linked,
+    /// It is not locked too: Layout Order.
+    Thread,
     /// No object is selected and the page templates are not being
     /// edited: Section Break.
     Break,
@@ -328,6 +337,9 @@ impl When {
             When::Clipboard => state.clipboard,
             When::Object => state.objects > 0,
             When::TextBox => state.text_box,
+            When::Unlinked => state.text_box && !state.thread && state.locked == 0,
+            When::Linked => state.thread,
+            When::Thread => state.thread && state.locked == 0,
             When::Break => state.objects == 0 && !state.templates,
             When::Forward => state.objects > 0 && !state.front,
             When::Backward => state.objects > 0 && !state.back,
@@ -1361,6 +1373,25 @@ pub const SHARED: &[Command] = &[
         .iwork(n_("Add Link…"))
         .when(When::Text),
     Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")).needs(Words),
+    Command::menu("win.start-thread", n_("Start _Thread"))
+        .when(When::Unlinked)
+        .needs(Words),
+    Command::menu("win.new-thread", n_("_New Thread"))
+        .iwork(n_("Create New Thread"))
+        .when(When::Thread)
+        .needs(Words),
+    Command::menu("win.thread-place", n_("_Layout Order"))
+        .when(When::Thread)
+        .needs(Words),
+    Command::menu(
+        "win.select-thread",
+        n_("_Select All Text Boxes in the Thread"),
+    )
+    .when(When::Linked)
+    .needs(Words),
+    Command::menu("win.remove-from-thread", n_("_Remove from the Thread"))
+        .when(When::Thread)
+        .needs(Words),
     Command::menu("win.insert-connection", n_("S_traight Connection Line")),
     Command::menu(
         "win.insert-curved-connection",

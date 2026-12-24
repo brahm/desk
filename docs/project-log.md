@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Prove the objects of C2 on a sheet and on a slide (#568)
+
+##### What this changes
+
+The objects of phase C2 were built on the page of Desk Writer first. This change proves that each of them works on a sheet and on a slide too, and builds what the check found missing.
+
+- A new set of tests runs the commands of the objects on a page, on a sheet and on a slide. Each command changes the object, shows on its surface and is one step to undo. It covers the fill, the border, the effects, the title and the caption, pictures and Instant Alpha, shapes, the pen, the styles, media made smaller and objects inside a box.
+- A test in `desk-filters` saves such objects in ODT, ODS and ODP, and reads them back with the same look.
+- A table and a chart have a Caption switch in the Inspector.
+- Desk Slides has the preference Scale Placed Images to Fit on Slide.
+- A sample of an object style has a menu, with Apply, Redefine Style from Selection, Rename Style… and Delete Style. The shapes of the library had such a menu already, and both now use the same code.
+
+The 151 rows of the surveys of Keynote and Numbers that waited for this phase have their verdict.
+
+##### Inventory rows and decisions
+
+- S045, S046, S086, S095, S096, S101, S102, S106 to S112, S114, S115, S121, T155, T156, T160, T161 and T166 to T172 are done, each with a test that cites it.
+- B-300, B-301 and B-302 are new.
+
+##### Decisions assumed
+
+- D-144: where the Caption switches, the preference and the menu are. The approved mockups 19, 23 and 81 do not draw them, and iWork 16.0 has them.
+
+##### How it was tested
+
+- The unit tests, the tests of the formats, the 13 interface tests, the first part of `writer.py`, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+- The menu of a style was used in Desk Slides under Xvfb, with each of its four commands. Delete Style ended the app, because the button that held the open menu went away with its style. A test failed first, and the menu now goes with its button. Delete of a shape in My Shapes runs the same code.
+
+##### Risk of merging
+
+Low. The new rows and the menu add to what was there. An image larger than the slide is still made smaller, unless the preference is off.
+
+##### Left undone
+
+- B-300 moves from C2 to C3: the text in an object style, Apply Shape Style Only, the order of the samples by dragging, Create Style from Image, and Set as Default Text Box Appearance while the text of a shape is edited.
+- B-301 and B-302 move from C2 to S1: the gridlines of the slide layouts of Keynote '09, and Reapply Slide Layout to Object.
+- Rows of the surveys whose work belongs to a later phase now say so. The slide layout guides and the background of a slide are in S1. Drawings that animate are in S3, and the controls of a movie while the slideshow plays are in S4. Movie Styles are in C3, table styles in C4 and the options of a chart in C5.
+- S105, the drawings on a slide, stays open in C2 for B-158.
+
+##### Records updated
+
+The inventory, the surveys, `docs/decisions.md`, three specifications, the backlog, the translations, and the records of the pull request before.
+
 #### Adjust a large photo as fast as the slider moves (#567)
 
 ##### What this changes

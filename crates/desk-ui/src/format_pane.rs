@@ -456,6 +456,12 @@ pub(crate) fn object_menu() -> gio::Menu {
     defaults.append_item(&commands::item("win.default-text-box"));
     defaults.append_item(&commands::item("win.connection-lines"));
     menu.append_section(None, &defaults);
+    let thread = gio::Menu::new();
+    thread.append_item(&commands::item("win.start-thread"));
+    thread.append_item(&commands::item("win.new-thread"));
+    thread.append_item(&commands::item("win.select-thread"));
+    thread.append_item(&commands::item("win.remove-from-thread"));
+    menu.append_section(None, &thread);
     let wraps = gio::Menu::new();
     for (target, name) in WRAPS {
         let item = gio::MenuItem::new(Some(&tr(name)), None);

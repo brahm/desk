@@ -1396,13 +1396,11 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
                     stroke,
                 });
             }
-            // As in Pages, the lines that run past the bottom of the box
-            // are not drawn, in the last of linked boxes too (OBJ-13).
             list.lines(
                 placed
                     .lines
                     .iter()
-                    .filter(|line| line.top() + line.line.height <= y + h + 0.5)
+                    .filter(|line| placed.shows_line(line))
                     .map(|l| (l, line(l))),
             );
             // And the objects in those lines (W106).
