@@ -29,6 +29,7 @@ use crate::find::SearchSidebar;
 use crate::formatting::{self, EditorOf};
 use crate::i18n::{tr, trc};
 use crate::nav_sidebar;
+use crate::thumbnails::{follow_scale, miniature, screen_scale};
 
 /// The actions of Desk Slides that need a presentation.
 pub(super) const ACTIONS: [&str; 11] = [
@@ -678,6 +679,12 @@ impl LightTable {
             gesture.set_state(gtk::EventSequenceState::Claimed);
         });
         this.flow.add_controller(click);
+        let weak = Rc::downgrade(&this);
+        follow_scale(&this.root, move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
         this
     }
 
@@ -748,20 +755,17 @@ impl LightTable {
         };
         let pages = editor.pages();
         let mut painter = desk_render::Painter::new().ok();
-        let size = self.size.get();
+        let (size, scale) = (self.size.get(), screen_scale(&self.root));
         for (index, page) in pages.iter().enumerate() {
             let picture = gtk::Picture::builder()
                 .can_shrink(false)
                 .css_classes(["card"])
                 .halign(gtk::Align::Center)
                 .build();
-            if let Some(png) = painter
+            let drawn = painter
                 .as_mut()
-                .and_then(|p| p.thumbnail_png(page, size).ok())
-                && let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
-            {
-                picture.set_paintable(Some(&texture));
-            }
+                .and_then(|p| miniature(p, page, size, scale));
+            picture.set_paintable(drawn.as_ref());
             let skipped = editor.slide_skipped(index);
             if skipped {
                 picture.set_opacity(0.4);
