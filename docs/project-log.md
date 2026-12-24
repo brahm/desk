@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Draw the guides of sizes and spaces as Keynote 16.0 does (#583)
+
+##### What this changes
+
+The guides for relative sizing and relative spacing were built from the names of their switches, with the Mac off. They were read in Keynote 16.0 on 24 December, and Desk now draws them as it does.
+
+- The line of a size stands above each object that has the size, or at its left for a height. It has an arrow and a stroke at each end, and so has the line of a space.
+- A corner dragged with the proportions kept shows a dotted line from the corner that stays.
+- A group with an image, a movie, a drawing or a 3D object inside starts with Constrain Proportions on.
+- A 3D object always keeps its proportions, and the row Rotate is off for it, because it turns in its own space.
+
+##### Inventory rows and decisions
+
+- B-280 is closed. `docs/specs/B-124-arrange.md` (AC-9, AC-28 and AC-29) says what was read.
+- D-158: Pages 16.0 has neither of these two guides. Brahm chose to keep them in Desk Writer, with their switches, as the approved mockup draws them.
+
+##### Decisions assumed
+
+- D-159 replaces D-118. It says how the lines look, which objects count, and what a group and a 3D object start with. Pages had the guides at the edges on in this reading and off in an earlier one, so they stay off at first, as in Keynote.
+
+##### How it was tested
+
+- Tests drag a side and a corner and check the lines: where they are, how many, and that the diagonal of a turned object joins its own corners.
+- The drags were made with the mouse in Desk Slides and captured.
+- - The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. It changes what a drag draws, and two switches of the Arrange tab.
+
+##### Left undone
+
+Nothing moved to a later phase. Numbers was not read: Desk Tables follows Keynote. Flip of a 3D object was not read, and stays on.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Store the approved mockups of the text and its styles (#582)
 
 ##### What this changes
