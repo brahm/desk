@@ -41,6 +41,7 @@ pub(crate) fn view_section() -> gio::Menu {
     );
     // Show Warnings, as the View menu of Numbers 16.0 has it (T013).
     bars.append_item(&PROFILE.item("win.warnings"));
+    desk_ui::append_author_colors(&bars);
     let menu = gio::Menu::new();
     menu.append_section(Some(&tr("Sidebar")), &panes);
     menu.append_section(None, &bars);

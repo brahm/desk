@@ -488,7 +488,7 @@ impl Histogram {
     /// The mean chroma, from 0 to 1.
     pub fn mean_chroma(&self) -> Option<f32> {
         let count = self.count();
-        (count > 0).then(|| self.chroma as f32 / count as f32 / 255.0)
+        (count > 0).then_some(self.chroma as f32 / count as f32 / 255.0)
     }
 
     /// The lightness below which `share` of the pixels are.

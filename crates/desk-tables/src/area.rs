@@ -89,7 +89,7 @@ pub(crate) struct SheetsArea {
     /// The commands of the document, which the window answers as `win.`.
     actions: gio::SimpleActionGroup,
     /// The pages of the sidebar: name, action, title, width and child.
-    pages: Vec<(&'static str, &'static str, String, f64, gtk::Widget)>,
+    pages: Vec<(&'static str, &'static str, String, f64, Option<gtk::Widget>)>,
     /// The sheets, of which it shows one.
     view: DocumentView,
     /// The view of the sheet, under the zoom that floats over it.
@@ -153,11 +153,7 @@ impl SheetsArea {
                 let child: gtk::Widget = match name {
                     "sheets" => sidebar.clone().upcast(),
                     "table-styles" => table_styles_page().upcast(),
-                    "comments" => empty_page(
-                        "desk-comment-symbolic",
-                        &tr("No Comments"),
-                        &tr("Comments on the cells and the objects of the sheets show here."),
-                    ),
+                    "comments" => return (name, action, tr(title), width, None),
                     "search" => empty_page(
                         "edit-find-symbolic",
                         &tr("No Results"),
@@ -169,7 +165,7 @@ impl SheetsArea {
                         &tr("The formulas of the document show here, with their results."),
                     ),
                 };
-                (name, action, tr(title), width, child)
+                (name, action, tr(title), width, Some(child))
             })
             .collect();
 
@@ -771,7 +767,7 @@ impl AppArea for SheetsArea {
         self.sheet_overlay.set_child(Some(view));
     }
 
-    fn sidebar_pages(&self) -> Vec<SidebarPage> {
+    fn sidebar_pages(&self, comments: &gtk::Widget) -> Vec<SidebarPage> {
         self.pages
             .iter()
             .map(|(name, action, title, width, child)| SidebarPage {
@@ -779,7 +775,7 @@ impl AppArea for SheetsArea {
                 action,
                 title: title.clone(),
                 width: *width,
-                child: child.clone(),
+                child: child.as_ref().unwrap_or(comments).clone(),
             })
             .collect()
     }

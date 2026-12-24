@@ -10,10 +10,12 @@
 use std::sync::Arc;
 
 use desk_layout::DocumentLayout;
+use desk_model::table::CellRef;
 use desk_model::{Comment, Document, NodeId, ObjectKind, Paragraph, Position, Reply, Story};
 
 use super::stories::story_layout_everywhere;
 use super::{Selection, Spot, TextEditor, at_spot};
+use crate::i18n::tr;
 use crate::text_nav::{self, SpanRect};
 
 /// A comment as the window shows it: the text it is in, none for the
@@ -119,6 +121,18 @@ pub enum CommentTarget {
     Cell(NodeId, u32, u32),
 }
 
+/// A comment as its card shows it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CommentOn {
+    /// The comment.
+    pub id: NodeId,
+    /// The text it is on, or the name of the object.
+    pub on: String,
+    /// The page, the sheet or the slide it is on, from 0; none when no
+    /// page shows its text.
+    pub page: Option<usize>,
+}
+
 /// Every comment of a document, with the text it is on.
 fn placed(document: &Document) -> Vec<Placed> {
     document
@@ -192,8 +206,8 @@ pub(super) fn cell_rect(
     })
 }
 
-/// What the card of a comment on a cell quotes: the text the cell shows,
-/// or the name of the table when it shows none.
+/// What the card of a comment on a cell quotes: the name of the cell and
+/// the text it shows.
 fn cell_text(document: &Document, table: NodeId, (row, col): (u32, u32)) -> String {
     let shown = document.objects().get(table).and_then(|o| match &o.kind {
         ObjectKind::Table(t) => {
@@ -203,9 +217,12 @@ fn cell_text(document: &Document, table: NodeId, (row, col): (u32, u32)) -> Stri
         }
         _ => None,
     });
+    let name = format!("{}{}", CellRef::column_name(col), row + 1);
     match shown {
-        Some(text) if !text.trim().is_empty() => text.replace('\n', " ").trim().to_owned(),
-        _ => object_name(document, table),
+        Some(text) if !text.trim().is_empty() => {
+            format!("{name}: {}", text.replace('\n', " ").trim())
+        }
+        _ => name,
     }
 }
 
@@ -342,12 +359,6 @@ impl<'a> Texts<'a> {
     /// on the same text, by identifier.
     fn full_key(&self, place: &Placed) -> FullKey {
         (self.key(place), place.change, place.id)
-    }
-
-    /// The comments, in that order.
-    fn ordered(&self, mut places: Vec<Placed>) -> Vec<Placed> {
-        places.sort_by_cached_key(|p| self.key(p));
-        places
     }
 }
 
@@ -634,7 +645,7 @@ impl TextEditor {
     /// The comments of the document in the order that the Comments page
     /// lists them and that Next Comment goes through them, by page, with
     /// the text each is on (W149).
-    pub fn comments_in_order(&self) -> Vec<(NodeId, String)> {
+    pub fn comments_in_order(&self) -> Vec<CommentOn> {
         let state = self.state.borrow();
         let document = Self::main_document(&state);
         let places = placed(document);
@@ -642,15 +653,18 @@ impl TextEditor {
         // A table with comments on many cells is computed once, within
         // the work of the document.
         let _work = desk_model::table::share_work();
-        texts
-            .ordered(places)
+        let mut keyed: Vec<(Key, Placed)> = places.iter().map(|p| (texts.key(p), *p)).collect();
+        keyed.sort_by_key(|(key, _)| *key);
+        keyed
             .into_iter()
-            .filter_map(|p| {
+            .filter_map(|((page, ..), p)| {
+                let page = Some(page).filter(|&page| page != usize::MAX);
+                let comment = |on| Some(CommentOn { id: p.id, on, page });
                 if let (Some(table), Some(cell)) = (p.object, p.cell) {
-                    return Some((p.id, cell_text(document, table, cell)));
+                    return comment(cell_text(document, table, cell));
                 }
                 if let Some(object) = p.object {
-                    return Some((p.id, object_name(document, object)));
+                    return comment(object_name(document, object));
                 }
                 let place = document
                     .comment_places()
@@ -664,9 +678,30 @@ impl TextEditor {
                         place.end,
                     ),
                 };
-                Some((p.id, on))
+                comment(on)
             })
             .collect()
+    }
+
+    /// The name of the page, the sheet or the slide `page`, from 0, that
+    /// the cards of its comments are under (T174, S158).
+    pub fn page_name(&self, page: usize) -> String {
+        let document = self.document();
+        if let Some(sheet) = document.sheets().and_then(|sheets| sheets.get(page)) {
+            return sheet.name.clone();
+        }
+        let name = if document.is_presentation() {
+            tr("Slide {n}")
+        } else {
+            tr("Page {n}")
+        };
+        name.replace("{n}", &(page + 1).to_string())
+    }
+
+    /// Shows the marks of the comments, or hides them (NS-0247, KS-0219).
+    pub fn set_show_comments(&self, show: bool) {
+        self.state.borrow_mut().comments_hidden = !show;
+        self.show_comment_marks();
     }
 
     /// Selects the text that a comment is on, and shows it: in the body,
@@ -693,6 +728,11 @@ impl TextEditor {
                 return self.selected_cells().is_some_and(|c| c.focus == cell);
             }
             return self.selected_objects() == [object];
+        }
+        // The text alone is selected: an object that stayed selected would
+        // take the next key.
+        if self.has_selected_objects() {
+            self.select_objects(Vec::new());
         }
         match place.story {
             None if current.is_some() => self.leave_story(None),
@@ -1003,7 +1043,9 @@ impl TextEditor {
     /// 15.4 puts them: a small square beside the line where the text of
     /// each comment starts, side by side when several start on one line.
     /// Highlights have none (PXV-19).
-    pub(super) fn comment_flags(&self) -> Vec<(NodeId, SpanRect)> {
+    ///
+    /// That of a cell is at its corner.
+    pub(super) fn comment_flags(&self) -> Vec<Flag> {
         let state = self.state.borrow();
         flags(Self::main_document(&state), Self::main_layout(&state))
     }
@@ -1019,16 +1061,20 @@ impl TextEditor {
         let Some((page, px, py)) = self.view.page_at(x, y) else {
             return false;
         };
+        if self.state.borrow().comments_hidden {
+            return false;
+        }
         // A little room around the square, which is small.
         let slop = 2.0;
-        let hit = self.comment_flags().into_iter().find(|(_, f)| {
+        let hit = self.comment_flags().into_iter().find(|f| {
+            let f = f.at;
             f.page == page
                 && f.x0 - slop <= px
                 && px <= f.x1 + slop
                 && f.y0 - slop <= py
                 && py <= f.y1 + slop
         });
-        let Some((id, _)) = hit else {
+        let Some(Flag { id, .. }) = hit else {
             return false;
         };
         self.select_comment(id);
@@ -1227,12 +1273,21 @@ impl TextEditor {
     }
 }
 
+/// The mark of a comment on the pages.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Flag {
+    pub(super) id: NodeId,
+    pub(super) at: SpanRect,
+    /// Whether it is that of a cell, at its corner.
+    pub(super) corner: bool,
+}
+
 /// The marks of the comments in the left margin, each beside the line
 /// where the text of its comment starts.
-fn flags(document: &Document, main: &DocumentLayout) -> Vec<(NodeId, SpanRect)> {
+fn flags(document: &Document, main: &DocumentLayout) -> Vec<Flag> {
     let places = placed(document);
     let texts = Texts::new(document, main, &places);
-    let mut flags: Vec<(NodeId, SpanRect)> = Vec::new();
+    let mut flags: Vec<Flag> = Vec::new();
     for place in &places {
         if document
             .comments()
@@ -1241,20 +1296,20 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<(NodeId, SpanRect)> 
         {
             continue;
         }
-        // On a cell, over the corner of yellow at its top right that
-        // shows it (TAB-27).
+        // On a cell, at its top right corner (TAB-27).
         if let (Some(table), Some(cell)) = (place.object, place.cell) {
             if let Some(r) = cell_rect(main, table, cell) {
-                flags.push((
-                    place.id,
-                    SpanRect {
+                flags.push(Flag {
+                    id: place.id,
+                    at: SpanRect {
                         page: r.page,
                         x0: r.x1 - FLAG,
                         y0: r.y0,
                         x1: r.x1,
                         y1: r.y0 + FLAG,
                     },
-                ));
+                    corner: true,
+                });
             }
             continue;
         }
@@ -1263,19 +1318,20 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<(NodeId, SpanRect)> 
             if let Some(r) = object_rect(main, object) {
                 let beside = flags
                     .iter()
-                    .filter(|(_, f)| f.page == r.page && f.y0 == r.y0)
+                    .filter(|f| f.at.page == r.page && f.at.y0 == r.y0)
                     .count();
                 let x1 = r.x0 - 3.0 - beside as f64 * (FLAG + 3.0);
-                flags.push((
-                    place.id,
-                    SpanRect {
+                flags.push(Flag {
+                    id: place.id,
+                    at: SpanRect {
                         page: r.page,
                         x0: x1 - FLAG,
                         y0: r.y0,
                         x1,
                         y1: r.y0 + FLAG,
                     },
-                ));
+                    corner: false,
+                });
             }
             continue;
         }
@@ -1297,20 +1353,21 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<(NodeId, SpanRect)> 
         let (top, bottom) = (f64::from(line.top()), f64::from(line.bottom()));
         let beside = flags
             .iter()
-            .filter(|(_, f)| f.page == page && f.y0 >= top && f.y1 <= bottom)
+            .filter(|f| f.at.page == page && f.at.y0 >= top && f.at.y1 <= bottom)
             .count();
         let x1 = f64::from(line.origin.0) - FLAG_GAP - beside as f64 * (FLAG + 3.0);
         let y0 = (top + bottom - FLAG) / 2.0;
-        flags.push((
-            place.id,
-            SpanRect {
+        flags.push(Flag {
+            id: place.id,
+            at: SpanRect {
                 page,
                 x0: x1 - FLAG,
                 y0,
                 x1,
                 y1: y0 + FLAG,
             },
-        ));
+            corner: false,
+        });
     }
     flags
 }
@@ -1323,6 +1380,12 @@ const FLAG_GAP: f64 = 9.0;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The comments as the page lists them, with what each is on.
+    fn listed(editor: &TextEditor) -> Vec<(NodeId, String)> {
+        let comments = editor.comments_in_order().into_iter();
+        comments.map(|c| (c.id, c.on)).collect()
+    }
 
     #[test]
     fn w149_a_comment_has_a_mark_in_the_margin_and_a_highlight_none() {
@@ -1342,13 +1405,10 @@ mod tests {
                 .add_comment((Spot::new(0, 4), Spot::new(0, 7)), "Bo", "b")
                 .unwrap();
             let flags = editor.comment_flags();
-            assert_eq!(
-                flags.iter().map(|(id, _)| *id).collect::<Vec<_>>(),
-                [one, two]
-            );
+            assert_eq!(flags.iter().map(|f| f.id).collect::<Vec<_>>(), [one, two]);
             // In the margin, left of the text, the second beside the first.
             let anchor = editor.comment_anchor(one).unwrap();
-            let (first, second) = (flags[0].1, flags[1].1);
+            let (first, second) = (flags[0].at, flags[1].at);
             assert!(first.x1 < anchor.x0 && second.x1 < first.x0);
             assert!(first.y0 >= anchor.y0 && first.y1 <= anchor.y1);
             assert!(
@@ -1424,7 +1484,7 @@ mod tests {
             );
             // Listed by page, the header first, with the text each is on.
             assert_eq!(
-                editor.comments_in_order(),
+                listed(&editor),
                 [(header, "Header".to_owned()), (body, "two".to_owned())]
             );
             // Marked where the header is, above the body, with its mark in
@@ -1625,12 +1685,12 @@ mod tests {
                 .unwrap();
             assert_eq!(editor.document().object_comments(), [(id, shape)]);
             assert_eq!(editor.comment_at_cursor(), Some(id));
-            assert_eq!(editor.comments_in_order(), [(id, crate::i18n::tr("Shape"))]);
+            assert_eq!(listed(&editor), [(id, crate::i18n::tr("Shape"))]);
             // Its mark is at the top left corner of the object, not on text.
             assert!(editor.comment_marks().is_empty());
             let flags = editor.comment_flags();
             assert_eq!(flags.len(), 1);
-            assert!(flags[0].1.x1 <= 200.0 && flags[0].1.y0 == 300.0);
+            assert!(flags[0].at.x1 <= 200.0 && flags[0].at.y0 == 300.0);
             assert_eq!(editor.comment_anchor(id), Some(at));
             // Going to it selects the object.
             editor.select_objects(Vec::new());
@@ -1682,12 +1742,13 @@ mod tests {
             // A cell has one comment, which Comment goes to.
             assert_eq!(editor.target_comment(target), Some(id));
             assert_eq!(editor.comment_at_cursor(), Some(id));
-            assert_eq!(editor.comments_in_order(), [(id, "Norte".to_owned())]);
+            assert_eq!(listed(&editor), [(id, "B2: Norte".to_owned())]);
             // Its mark is over the corner of the cell, not on text.
             assert!(editor.comment_marks().is_empty());
             let flags = editor.comment_flags();
             assert_eq!(flags.len(), 1);
-            assert_eq!((flags[0].1.x1, flags[0].1.y0), (at.x1, at.y0));
+            assert_eq!((flags[0].at.x1, flags[0].at.y0), (at.x1, at.y0));
+            assert!(flags[0].corner);
             assert_eq!(editor.comment_anchor(id), Some(at));
             // Going to it selects the cell.
             editor.select_objects(Vec::new());

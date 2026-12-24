@@ -160,9 +160,9 @@ S155	3.13 Presenting	Present on FaceTime 🌐	Different	15.4	D-001	Out: AI, onli
 S156	3.13 Presenting	Touch Bar	Only 15	15.4	D-001	Not applicable to GNOME (D-005)	Not applicable	-	-	The Touch Bar is Apple hardware
 S157	3.13 Presenting	Pointer during the presentation	Equal	Equal in both	-	In	Missing	the window changes (D-008)	S4	Pointer during the presentation (phase 6)
 S202	3.13 Presenting	Links on text and objects (in both)	Different	16.0, plus what the '09 did	D-057	In	Missing	-	C3	A text, a shape, an image or another object becomes a link to a slide, a web page, an email message or a phone number, and a presentation can advance by links alone (KLNK-01 to KLNK-08). The matrix had the rows and the roadmap puts the links in S4, and the inventory lacked the item. Found by the survey of Keynote 16.0 (corpus/keynote-survey.tsv)
-S158	3.14 Review and writing tools	Comments	Different	15.4	D-001	In	Missing	the window changes (D-008)	C3	Comments (phase 8)
-S159	3.14 Review and writing tools	Author name and color	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C3	Author name and color
-S160	3.14 Review and writing tools	Review highlight	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C3	Review highlight
+S158	3.14 Review and writing tools	Comments	Different	15.4	D-001	In	Started	-	C3	Comments on an object, a cell and the text of a box, on every slide, kept in ODP. On the slide itself: B-169, in C3
+S159	3.14 Review and writing tools	Author name and color	Only 15	15.4	D-001	In	Done	-	C3	The author of Preferences, and View > Author Color, kept in ODP (B-169)
+S160	3.14 Review and writing tools	Review highlight	Only 15	15.4	D-001	In	Done	-	C3	Highlight in Search Commands, on the text of a box or a shape (B-169, D-151)
 S161	3.14 Review and writing tools	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer
 S162	3.14 Review and writing tools	Autocorrection	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Autocorrection of Writer, with fractions and the quote style
 S163	3.14 Review and writing tools	Find and replace	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Live search bar of Writer

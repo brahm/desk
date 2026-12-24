@@ -122,7 +122,6 @@ static PROFILE: Profile = Profile {
         Setting::VerticalRuler,
         Setting::Slideshow,
     ],
-    comments: false,
     exports: &["win.export-pdf", "win.export-powerpoint"],
     cells: CellsMenu::TEXT,
 };

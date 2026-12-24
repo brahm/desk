@@ -909,7 +909,18 @@ impl Document {
 
     /// The comments on the text (W149).
     pub fn comments(&self) -> &Comments {
-        &self.flow().comments
+        match &self.container {
+            Container::Sheets(sheets) => &sheets.comments,
+            _ => &self.flow().comments,
+        }
+    }
+
+    pub(crate) fn comments_mut(&mut self) -> &mut Comments {
+        match &mut self.container {
+            Container::Pages(pages) => &mut pages.comments,
+            Container::Slides(presentation) => &mut presentation.pages.comments,
+            Container::Sheets(sheets) => &mut sheets.comments,
+        }
     }
 
     /// The tracked changes of the text (W148).
@@ -1523,8 +1534,7 @@ impl Document {
                     }
                     self.ids.observe(id);
                 }
-                let flow = self.flow_mut()?;
-                let old: Option<Comment> = flow.comments.replace(id, comment);
+                let old: Option<Comment> = self.comments_mut().replace(id, comment);
                 Ok(Op::SetComment { id, comment: old })
             }
             Op::SetChange { id, change } => {

@@ -61,8 +61,8 @@ struct State {
     /// The text under comments, marked as with a highlighter, each in the
     /// colour of its author (W149, W150).
     comment_marks: Vec<(SpanRect, desk_model::AuthorColor)>,
-    /// The marks of the comments in the margin (W149, W150).
-    comment_flags: Vec<(SpanRect, desk_model::AuthorColor)>,
+    /// The marks of the comments beside what they are on (W149, W150).
+    comment_flags: Vec<CommentFlag>,
     /// The text of tracked changes, with what each did and the colour of
     /// its author (W148, W150).
     change_marks: Vec<ChangeMark>,
@@ -1073,8 +1073,19 @@ impl DocumentView {
         }
     }
 
+    /// The colors of the marks of the comments: on the text, then the
+    /// squares and the corners.
+    #[cfg(test)]
+    pub(crate) fn comment_mark_colors(&self) -> Vec<desk_model::AuthorColor> {
+        let state = self.state.borrow();
+        let texts = state.comment_marks.iter().map(|(_, color)| *color);
+        texts
+            .chain(state.comment_flags.iter().map(|f| f.color))
+            .collect()
+    }
+
     /// Puts the marks of the comments in the margin (W149).
-    pub fn set_comment_flags(&self, flags: Vec<(SpanRect, desk_model::AuthorColor)>) {
+    pub fn set_comment_flags(&self, flags: Vec<CommentFlag>) {
         let changed = {
             let mut state = self.state.borrow_mut();
             let changed = state.comment_flags != flags;
@@ -2624,6 +2635,19 @@ fn draw_squiggles(
     }
 }
 
+/// The mark of a comment, in the colour of its author: a square beside
+/// what it is on, or, on a cell, a triangle at its top right corner
+/// (REV-08, NS-1188).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CommentFlag {
+    /// Where it is.
+    pub at: SpanRect,
+    /// Whether it is the triangle of a cell.
+    pub corner: bool,
+    /// The colour of the author.
+    pub color: desk_model::AuthorColor,
+}
+
 /// The text under comments on a page, in the colour of the author of
 /// each, which multiplies with the page so that the text stays as dark as
 /// it is, as a highlighter marks paper, and the mark of each comment in
@@ -2668,15 +2692,28 @@ fn draw_comments(
         }
     }
     cr.restore().ok();
-    // The squares in the margin, with an edge that shows on white.
+    // The squares and the triangles, with an edge that shows on white.
     cr.set_line_width(1.0);
-    for (flag, color) in state.comment_flags.iter().filter(|(s, _)| s.page == page) {
-        cr.rectangle(
-            (rect.x + flag.x0 * scale).round() + 0.5,
-            (rect.y + flag.y0 * scale).round() + 0.5,
-            ((flag.x1 - flag.x0) * scale).round(),
-            ((flag.y1 - flag.y0) * scale).round(),
+    for CommentFlag { at, corner, color } in &state.comment_flags {
+        if at.page != page {
+            continue;
+        }
+        let (x, y) = (
+            (rect.x + at.x0 * scale).round() + 0.5,
+            (rect.y + at.y0 * scale).round() + 0.5,
         );
+        let (w, h) = (
+            ((at.x1 - at.x0) * scale).round(),
+            ((at.y1 - at.y0) * scale).round(),
+        );
+        if *corner {
+            cr.move_to(x, y);
+            cr.line_to(x + w, y);
+            cr.line_to(x + w, y + h);
+            cr.close_path();
+        } else {
+            cr.rectangle(x, y, w, h);
+        }
         let (r, g, b) = rgb(color.highlight());
         cr.set_source_rgb(r, g, b);
         cr.fill_preserve().ok();

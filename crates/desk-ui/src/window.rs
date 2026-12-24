@@ -44,7 +44,7 @@ mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
-pub use header::{guides_menu, line_menu};
+pub use header::{append_author_colors, guides_menu, line_menu};
 mod insert_actions;
 pub(crate) use header::{author_color_name, clear_recent_action, markup_menu, tab_menu};
 mod objects;
@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 120] = [
+const DOCUMENT_ACTIONS: [&str; 121] = [
     "outline",
     "screen-view",
     "text-size",
@@ -461,6 +461,7 @@ const DOCUMENT_ACTIONS: [&str; 120] = [
     "insert-highlight",
     "remove-comments",
     "author-color",
+    "show-comments",
     "next-comment",
     "previous-comment",
     "track-changes",
@@ -855,9 +856,9 @@ impl DocumentWindow {
         // Page and Add Slide are in the header bar (D-066).
         let nav = NavSidebar::new(None);
         let pages = if let Some(area) = &area {
-            area.sidebar_pages()
+            area.sidebar_pages(comments.widget().upcast_ref())
         } else if let Some(slides) = &slides {
-            slides.sidebar_pages(&thumbnails, &search_sidebar)
+            slides.sidebar_pages(&thumbnails, &comments, &search_sidebar)
         } else {
             words_pages(&thumbnails, &contents, &drawer, &comments, &search_sidebar)
         };
@@ -939,7 +940,7 @@ impl DocumentWindow {
         // The bar of comments and changes, under the header bar as the
         // bars of iWork are in window M+ (REV-02, D-008).
         let review_bar = crate::review_bar::ReviewBar::new();
-        if profile.comments {
+        if profile.writes() {
             toolbar_view.add_top_bar(review_bar.widget());
         }
         let drawing_bar = crate::drawing_bar::DrawingBar::new(editor_of());
@@ -1765,6 +1766,7 @@ impl DocumentWindow {
         editor.set_show_invisibles(self.action_state("invisibles"));
         editor.set_show_connection_lines(self.action_state("connection-lines"));
         editor.set_show_layout(self.action_state("show-layout"));
+        editor.set_show_comments(self.action_state("show-comments"));
         editor.set_show_guides(self.action_state("show-guides"));
         editor.set_show_template_guides(self.action_state("show-template-guides"));
         let screen = self.action_state("screen-view");
@@ -1940,7 +1942,7 @@ impl DocumentWindow {
                     }
                 }
                 "contents" => self.contents.set_shown(on),
-                "comments" if self.profile.comments => self.comments.set_shown(on),
+                "comments" => self.comments.set_shown(on),
                 "styles" => self.show_format(),
                 "topics" => {
                     if let Some(slides) = &self.slides {
@@ -4950,11 +4952,8 @@ impl DocumentWindow {
 
     /// Comment, on the selection or the word at the cursor, which the
     /// Comments page of the sidebar writes, and Next and Previous Comment
-    /// (W149). Desk Slides has its comments with phase C3 (S158).
+    /// (W149).
     fn add_comment_actions(self: &Rc<Self>) {
-        if !self.profile.comments {
-            return;
-        }
         let insert = gio::SimpleAction::new("insert-comment", None);
         let weak = Rc::downgrade(self);
         insert.connect_activate(move |_, _| {
@@ -4972,6 +4971,7 @@ impl DocumentWindow {
                 }
                 return;
             }
+            this.reveal_comments();
             // In the Comments page when it shows, or else in a bubble at
             // the text, as Pages 15.4 writes it.
             if this.nav_shows("comments") {
@@ -4991,6 +4991,7 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         highlight.connect_activate(move |_, _| {
             let Some(this) = weak.upgrade() else { return };
+            this.reveal_comments();
             let author = crate::comments_page::author();
             if this
                 .editor()
@@ -5042,6 +5043,7 @@ impl DocumentWindow {
             let weak = Rc::downgrade(self);
             action.connect_activate(move |_, _| {
                 let Some(this) = weak.upgrade() else { return };
+                this.reveal_comments();
                 match this.editor().and_then(|e| e.go_to_comment(forward)) {
                     Some(id) if !this.nav_shows("comments") => this.show_bubble(id),
                     Some(_) => {}
@@ -5052,10 +5054,19 @@ impl DocumentWindow {
         }
     }
 
+    /// Shows the marks of the comments again, when they are hidden and one
+    /// is written or gone to.
+    fn reveal_comments(&self) {
+        if !self.action_state("show-comments") {
+            self.actions
+                .change_action_state("show-comments", &true.to_variant());
+        }
+    }
+
     /// The bar of comments and changes as the document and the selection
     /// are now (REV-02).
     fn show_review_bar(&self) {
-        if self.profile.comments {
+        if self.profile.writes() {
             self.review_bar.show(self.editor().as_ref());
         }
         // And the bar of drawing, while a drawing is drawn (W117).
@@ -5081,7 +5092,7 @@ impl DocumentWindow {
     /// Reject All Changes, and Previous and Next of the bar of comments
     /// and changes (W148, REV-02, REV-03).
     fn add_tracking_actions(self: &Rc<Self>) {
-        if !self.profile.comments {
+        if !self.profile.writes() {
             return;
         }
         // Checked while changes are tracked, on or paused.
@@ -6081,16 +6092,16 @@ fn context_menu(profile: &Profile, styles: &gio::Menu) -> ContextMenu {
     let add = gio::Menu::new();
     // Named as the menu of Pages names them, and as mockup 66 draws them.
     add.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
-    if profile.comments {
+    if profile.writes() {
         add.append_item(&commands::item_as(
             "win.insert-bookmark",
             &tr("Add _Bookmark"),
         ));
-        add.append_item(&commands::item_as(
-            "win.insert-comment",
-            &tr("_Add Comment"),
-        ));
     }
+    add.append_item(&commands::item_as(
+        "win.insert-comment",
+        &tr("_Add Comment"),
+    ));
     menu.append_section(None, &add);
     let font = gio::Menu::new();
     font.append_item(&commands::item("win.bold"));
@@ -6181,11 +6192,9 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
         sort.push("win.show-highlighting-rules");
     }
     menu.append_section(None, &section(&sort));
-    if profile.comments {
-        let comment = gio::Menu::new();
-        comment.append_item(&profile.item_as("win.insert-comment", &tr("_Add Comment")));
-        menu.append_section(None, &comment);
-    }
+    let comment = gio::Menu::new();
+    comment.append_item(&profile.item_as("win.insert-comment", &tr("_Add Comment")));
+    menu.append_section(None, &comment);
     menu
 }
 
@@ -6227,15 +6236,20 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
     layers.append_item(&commands::item("win.send-to-back"));
     let placing = objects::placing_menu();
     let link = gio::Menu::new();
-    link.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+    if links {
+        link.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+    }
+    if slides {
+        link.append_item(&commands::item_as(
+            "win.insert-comment",
+            &tr("_Add Comment"),
+        ));
+    }
     let menu = gio::Menu::new();
     menu.append_section(None, &edit);
     if !in_text {
-        for section in [&grouping, &layers, &placing] {
+        for section in [&grouping, &layers, &placing, &link] {
             menu.append_section(None, section);
-        }
-        if links {
-            menu.append_section(None, &link);
         }
     }
     if state.shapes + state.lines > 0 || state.text_box {
@@ -6569,7 +6583,15 @@ pub(crate) fn edit_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_item(&commands::item("win.select-all"));
     menu.append_item(&commands::item("win.deselect-all"));
-    menu.append_item(&commands::item("win.remove-comments"));
+    // Highlight and the comments, which only the Insert menu of Desk
+    // Writer draws (B-169 AC-6, AC-10).
+    let comments = gio::Menu::new();
+    comments.append_item(&commands::item("win.insert-highlight"));
+    comments.append_item(&commands::item("win.next-comment"));
+    comments.append_item(&commands::item("win.previous-comment"));
+    comments.append_item(&commands::item("win.show-comments"));
+    comments.append_item(&commands::item("win.remove-comments"));
+    menu.append_section(None, &comments);
     // Edit > Track Changes of Pages 15.4, which turns tracking off too
     // (REV-03).
     let tracking = gio::Menu::new();
@@ -6725,6 +6747,159 @@ fn folder_of(path: &Path) -> String {
 fn remember_recent(path: &Path) {
     let file = gio::File::for_path(crate::package_of(path));
     gtk::RecentManager::default().add_item(&file.uri());
+}
+
+/// What tells that a file is the one Desk read or wrote last: when it was
+/// changed, and its size.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Seen {
+    time: std::time::SystemTime,
+    size: u64,
+}
+
+impl Seen {
+    /// The file at `path` as it is now; none when there is none.
+    fn of(path: &Path) -> Option<Self> {
+        let metadata = std::fs::metadata(path).ok()?;
+        Some(Self {
+            time: metadata.modified().ok()?,
+            size: metadata.len(),
+        })
+    }
+
+    /// Whether `now` is another file. The disks of a network and FAT give
+    /// the time of the same file rounded, by up to two seconds.
+    fn is_other(self, now: Self) -> bool {
+        let apart = now
+            .time
+            .duration_since(self.time)
+            .unwrap_or_else(|earlier| earlier.duration());
+        self.size != now.size || apart > std::time::Duration::from_secs(2)
+    }
+}
+
+/// The last write of the file of a window.
+#[derive(Debug, Default)]
+struct Written {
+    /// The number of the write made or overtaken.
+    number: u64,
+    /// The file as Desk read or wrote it.
+    seen: Option<Seen>,
+}
+
+impl Written {
+    /// Whether another program changed the file at `path` since. A file
+    /// that is gone has nothing to lose.
+    fn changed(&self, path: &Path) -> bool {
+        self.seen
+            .zip(Seen::of(path))
+            .is_some_and(|(seen, now)| seen.is_other(now))
+    }
+}
+
+/// The writes of the file of a window, in the order the window asked for
+/// them, whether made on its thread or on another (B-058).
+#[derive(Default)]
+struct Writes {
+    /// The last write made or overtaken, held while a write is made, so
+    /// that two never cross and one asked for earlier does not land after
+    /// a later one.
+    file: Arc<Mutex<Written>>,
+    /// The number of the last write asked for.
+    asked: Cell<u64>,
+    /// The number of the last write whose end the window took in.
+    applied: Cell<u64>,
+    /// Whether a write is being made on another thread.
+    busy: Cell<bool>,
+    /// Whether a save was due while it was.
+    again: Cell<bool>,
+}
+
+impl Writes {
+    /// The number of a new write.
+    fn number(&self) -> u64 {
+        let number = self.asked.get() + 1;
+        self.asked.set(number);
+        number
+    }
+
+    /// The file, for a write of the thread of the window, once a write
+    /// made on another thread has ended; the writes asked for before,
+    /// which have not started, are not made.
+    fn overtake(&self) -> MutexGuard<'_, Written> {
+        let mut file = self.lock();
+        let number = self.number();
+        file.number = number;
+        self.applied.set(number);
+        file
+    }
+
+    /// The last write, once one that is being made has ended.
+    fn lock(&self) -> MutexGuard<'_, Written> {
+        self.file.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+/// How a write made on another thread ended.
+#[derive(Debug, PartialEq, Eq)]
+enum Ended {
+    Written,
+    /// A later write was made first, which holds more.
+    Overtaken,
+    /// Another program changed the file, which was not written.
+    ChangedOutside,
+    Failed(String),
+}
+
+/// Makes write number `number` of the file at `path` with `write`, unless
+/// a later one was made first or another program changed the file.
+fn write_once(
+    file: &Mutex<Written>,
+    number: u64,
+    path: &Path,
+    write: impl FnOnce() -> Result<(), String>,
+) -> Ended {
+    let mut file = file.lock().unwrap_or_else(PoisonError::into_inner);
+    if file.number >= number {
+        return Ended::Overtaken;
+    }
+    if file.changed(path) {
+        return Ended::ChangedOutside;
+    }
+    match write() {
+        Ok(()) => {
+            file.number = number;
+            file.seen = Seen::of(path);
+            Ended::Written
+        }
+        Err(message) => Ended::Failed(message),
+    }
+}
+
+/// Keeps the file as it is as an automatic version before it is written
+/// over, when an hour has passed since the last version, and thins the
+/// old versions (DOC-11).
+fn keep_hourly_version(path: &Path) {
+    if !path.exists() {
+        return;
+    }
+    let store = crate::versions::Store::for_document(path);
+    let now = crate::versions::now();
+    if store
+        .latest()
+        .is_none_or(|v| now - v.time >= crate::versions::HOURLY_SECONDS)
+    {
+        // An hourly version is kept without being asked for, so one that
+        // cannot be kept is logged, and the document is still written.
+        if let Err(error) = store.keep(path, crate::versions::Kind::Automatic, now) {
+            glib::g_warning!(
+                "desk",
+                "cannot keep a version of {}: {error}",
+                path.display()
+            );
+        }
+    }
+    store.thin(now, crate::versions::local_offset());
 }
 
 #[cfg(test)]
@@ -7146,11 +7321,12 @@ mod tests {
         }
         let page = page_menu(&PAGES);
         assert!(has(&page, "win.select-all") && !has(&page, "win.cut"));
-        // Desk Slides has no comments on text until phase C3 (S158).
-        assert!(!has(
-            &context_menu(&SLIDES, &gio::Menu::new()).menu,
-            "win.insert-comment"
-        ));
+        // Desk Slides comments a text and, as its mockup 66 draws it, an
+        // object (S158). Bookmarks are of Desk Writer.
+        let slide = context_menu(&SLIDES, &gio::Menu::new()).menu;
+        assert!(has(&slide, "win.insert-comment") && !has(&slide, "win.insert-bookmark"));
+        assert!(has(&objects_menu(&SLIDES, &shapes), "win.insert-comment"));
+        assert!(!has(&objects, "win.insert-comment"));
     }
 
     #[test]
@@ -7251,8 +7427,7 @@ mod tests {
             assert!(has(menu, "win.table-fill-down") && has(menu, "win.table-sort-descending"));
             assert!(!has(menu, "win.show-highlighting-rules"));
         }
-        // Desk Slides has comments with phase C3 (S158).
-        assert!(has(&pages, "win.insert-comment") && !has(&slides, "win.insert-comment"));
+        assert!(has(&pages, "win.insert-comment") && has(&slides, "win.insert-comment"));
         // Every item is a command of the register, and the keys of rows
         // and columns are those of iWork (NS-0112 to NS-0115). The tables
         // of text reach the rows, the columns and Clear by it (PS-1039,
@@ -7566,157 +7741,4 @@ mod tests {
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
-}
-
-/// What tells that a file is the one Desk read or wrote last: when it was
-/// changed, and its size.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct Seen {
-    time: std::time::SystemTime,
-    size: u64,
-}
-
-impl Seen {
-    /// The file at `path` as it is now; none when there is none.
-    fn of(path: &Path) -> Option<Self> {
-        let metadata = std::fs::metadata(path).ok()?;
-        Some(Self {
-            time: metadata.modified().ok()?,
-            size: metadata.len(),
-        })
-    }
-
-    /// Whether `now` is another file. The disks of a network and FAT give
-    /// the time of the same file rounded, by up to two seconds.
-    fn is_other(self, now: Self) -> bool {
-        let apart = now
-            .time
-            .duration_since(self.time)
-            .unwrap_or_else(|earlier| earlier.duration());
-        self.size != now.size || apart > std::time::Duration::from_secs(2)
-    }
-}
-
-/// The last write of the file of a window.
-#[derive(Debug, Default)]
-struct Written {
-    /// The number of the write made or overtaken.
-    number: u64,
-    /// The file as Desk read or wrote it.
-    seen: Option<Seen>,
-}
-
-impl Written {
-    /// Whether another program changed the file at `path` since. A file
-    /// that is gone has nothing to lose.
-    fn changed(&self, path: &Path) -> bool {
-        self.seen
-            .zip(Seen::of(path))
-            .is_some_and(|(seen, now)| seen.is_other(now))
-    }
-}
-
-/// The writes of the file of a window, in the order the window asked for
-/// them, whether made on its thread or on another (B-058).
-#[derive(Default)]
-struct Writes {
-    /// The last write made or overtaken, held while a write is made, so
-    /// that two never cross and one asked for earlier does not land after
-    /// a later one.
-    file: Arc<Mutex<Written>>,
-    /// The number of the last write asked for.
-    asked: Cell<u64>,
-    /// The number of the last write whose end the window took in.
-    applied: Cell<u64>,
-    /// Whether a write is being made on another thread.
-    busy: Cell<bool>,
-    /// Whether a save was due while it was.
-    again: Cell<bool>,
-}
-
-impl Writes {
-    /// The number of a new write.
-    fn number(&self) -> u64 {
-        let number = self.asked.get() + 1;
-        self.asked.set(number);
-        number
-    }
-
-    /// The file, for a write of the thread of the window, once a write
-    /// made on another thread has ended; the writes asked for before,
-    /// which have not started, are not made.
-    fn overtake(&self) -> MutexGuard<'_, Written> {
-        let mut file = self.lock();
-        let number = self.number();
-        file.number = number;
-        self.applied.set(number);
-        file
-    }
-
-    /// The last write, once one that is being made has ended.
-    fn lock(&self) -> MutexGuard<'_, Written> {
-        self.file.lock().unwrap_or_else(PoisonError::into_inner)
-    }
-}
-
-/// How a write made on another thread ended.
-#[derive(Debug, PartialEq, Eq)]
-enum Ended {
-    Written,
-    /// A later write was made first, which holds more.
-    Overtaken,
-    /// Another program changed the file, which was not written.
-    ChangedOutside,
-    Failed(String),
-}
-
-/// Makes write number `number` of the file at `path` with `write`, unless
-/// a later one was made first or another program changed the file.
-fn write_once(
-    file: &Mutex<Written>,
-    number: u64,
-    path: &Path,
-    write: impl FnOnce() -> Result<(), String>,
-) -> Ended {
-    let mut file = file.lock().unwrap_or_else(PoisonError::into_inner);
-    if file.number >= number {
-        return Ended::Overtaken;
-    }
-    if file.changed(path) {
-        return Ended::ChangedOutside;
-    }
-    match write() {
-        Ok(()) => {
-            file.number = number;
-            file.seen = Seen::of(path);
-            Ended::Written
-        }
-        Err(message) => Ended::Failed(message),
-    }
-}
-
-/// Keeps the file as it is as an automatic version before it is written
-/// over, when an hour has passed since the last version, and thins the
-/// old versions (DOC-11).
-fn keep_hourly_version(path: &Path) {
-    if !path.exists() {
-        return;
-    }
-    let store = crate::versions::Store::for_document(path);
-    let now = crate::versions::now();
-    if store
-        .latest()
-        .is_none_or(|v| now - v.time >= crate::versions::HOURLY_SECONDS)
-    {
-        // An hourly version is kept without being asked for, so one that
-        // cannot be kept is logged, and the document is still written.
-        if let Err(error) = store.keep(path, crate::versions::Kind::Automatic, now) {
-            glib::g_warning!(
-                "desk",
-                "cannot keep a version of {}: {error}",
-                path.display()
-            );
-        }
-    }
-    store.thin(now, crate::versions::local_offset());
 }

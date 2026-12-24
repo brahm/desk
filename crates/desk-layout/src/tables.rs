@@ -35,8 +35,6 @@ pub struct CellLayout {
     /// Whether its text does not fit and is cut, with the + mark shown
     /// in the corner (TAB-20).
     pub overflow: bool,
-    /// Whether it has a comment (TAB-27).
-    pub comment: bool,
     /// The objects in its lines after its text, each on a line of its
     /// own, no wider than the cell, as Pages 15.4 shows a picture pasted
     /// into a cell (W106): the object and its box from the top left
@@ -351,7 +349,6 @@ pub fn lay_out_table(
         valign: VAlign,
         wrap: bool,
         fill: Option<Rgba>,
-        comment: bool,
         symbol: Vec<PlacedLine>,
         objects: Vec<(desk_model::NodeId, f32, f32)>,
     }
@@ -450,7 +447,6 @@ pub fn lay_out_table(
                 valign: cell.style.v_align,
                 wrap,
                 fill,
-                comment: cell.comment.is_some(),
                 symbol,
             });
         }
@@ -562,7 +558,6 @@ pub fn lay_out_table(
             fill: p.fill,
             lines,
             overflow,
-            comment: p.comment,
             objects,
         });
     }

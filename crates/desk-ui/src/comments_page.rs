@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The Comments page of the navigation sidebar of Desk Writer (W149,
-//! REV-08), as the Comments & Changes pane of Pages 15.4 shows the
-//! comments: a card for each, in the order of the text, with its author,
-//! when it was written, the text it is on, its text and its replies. A
+//! The Comments page of the navigation sidebar of the three apps (W149,
+//! T174, S158, REV-08), as the Comments & Changes pane of Pages 15.4 shows
+//! the comments: a card for each, under the name of its page, sheet or
+//! slide, with its author, when it was written, the text it is on, its
+//! text and its replies. A menu sorts them by date and shows those of one
+//! author (docs/specs/B-169-comments.md, AC-8 and AC-9). A
 //! card is written, edited, answered and deleted in place; a click on it
 //! selects the text it is on, and the card of the comment at the cursor is
 //! the selected one.
@@ -22,9 +24,9 @@ use std::time::Duration;
 
 use adw::prelude::*;
 use desk_model::{Comment, NodeId};
-use gtk::glib;
+use gtk::{gio, glib};
 
-use crate::editing::CommentTarget;
+use crate::editing::{CommentOn, CommentTarget};
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::tr;
 #[cfg(test)]
@@ -121,6 +123,18 @@ pub fn shown_date(date: &str, now: &glib::DateTime) -> String {
     }
 }
 
+/// When a comment was written, in seconds, to sort by; none first.
+fn written(date: Option<&str>) -> Option<i64> {
+    let local = glib::TimeZone::local();
+    let date = glib::DateTime::from_iso8601(date?, Some(&local)).ok()?;
+    Some(date.to_unix())
+}
+
+/// The choice of the menu that shows the comments of everyone, and what
+/// that of one author starts with, as a name can be empty.
+const EVERYONE: &str = "everyone";
+const OF: &str = "of ";
+
 /// What a card writes when its text is done.
 type Done = Box<dyn Fn(&str)>;
 
@@ -132,6 +146,14 @@ pub struct CommentsPage {
     editor: EditorOf,
     /// The comments of the cards, in order, after the new one.
     rows: RefCell<Vec<NodeId>>,
+    /// The page, the sheet or the slide of each card, which its first card
+    /// is under; none by date.
+    places: RefCell<Vec<Option<String>>>,
+    /// The choices of the menu, how to sort and whose comments to show,
+    /// and the menu, with the authors it lists.
+    choices: gio::SimpleActionGroup,
+    menu: gio::Menu,
+    listed: RefCell<Vec<String>>,
     /// The text that a new comment being written is on.
     draft: RefCell<Option<CommentTarget>>,
     /// Whether text is being written in a card, which making the page
@@ -186,7 +208,9 @@ impl CommentsPage {
         let empty = adw::StatusPage::builder()
             .icon_name("desk-comment-symbolic")
             .title(tr("No Comments"))
-            .description(tr("Select text and choose Comment to add one."))
+            .description(tr(
+                "Select text, an object or a cell and choose Comment to add one.",
+            ))
             .css_classes(["compact"])
             .vexpand(true)
             .build();
@@ -224,15 +248,26 @@ impl CommentsPage {
             .use_underline(true)
             .action_name("win.insert-comment")
             .tooltip_text(tr("Comment on the selection, or on the word at the cursor"))
+            .hexpand(true)
             .build();
+        let menu = gio::Menu::new();
+        let sort = gtk::MenuButton::builder()
+            .icon_name("view-more-symbolic")
+            .menu_model(&menu)
+            .direction(gtk::ArrowType::Up)
+            .tooltip_text(tr("Sort and Filter"))
+            .css_classes(["flat"])
+            .build();
+        labelled(&sort, &tr("Sort and Filter"));
         let buttons = gtk::Box::builder()
-            .homogeneous(true)
+            .spacing(6)
             .margin_start(6)
             .margin_end(6)
             .margin_top(6)
             .margin_bottom(6)
             .build();
         buttons.append(&add);
+        buttons.append(&sort);
         if !bubble {
             root.append(&scrolled);
             root.append(&empty);
@@ -245,6 +280,10 @@ impl CommentsPage {
             empty,
             editor,
             rows: RefCell::new(Vec::new()),
+            places: RefCell::new(Vec::new()),
+            choices: gio::SimpleActionGroup::new(),
+            menu,
+            listed: RefCell::new(Vec::new()),
             draft: RefCell::new(None),
             writing: Cell::new(false),
             due: Cell::new(false),
@@ -253,6 +292,28 @@ impl CommentsPage {
             bubble,
             only: Cell::new(None),
             on_empty: RefCell::new(None),
+        });
+        for (name, first) in [("sort", "place"), ("author", EVERYONE)] {
+            let choice = gio::SimpleAction::new_stateful(
+                name,
+                Some(glib::VariantTy::STRING),
+                &first.to_variant(),
+            );
+            let weak = Rc::downgrade(&this);
+            choice.connect_activate(move |action, value| {
+                if let (Some(this), Some(value)) = (weak.upgrade(), value) {
+                    action.set_state(value);
+                    this.rebuild();
+                }
+            });
+            this.choices.add_action(&choice);
+        }
+        this.root
+            .insert_action_group("comments", Some(&this.choices));
+        let weak = Rc::downgrade(&this);
+        this.list.set_header_func(move |row, _| {
+            let Some(this) = weak.upgrade() else { return };
+            row.set_header(this.heading_of(row).as_ref());
         });
         let weak = Rc::downgrade(&this);
         this.list.connect_row_activated(move |_, row| {
@@ -323,6 +384,9 @@ impl CommentsPage {
     /// object: its card, at the top, takes the keyboard.
     pub fn start_comment(self: &Rc<Self>, range: CommentTarget) {
         self.only.set(None);
+        // The new one shows, whoever writes it.
+        self.choices
+            .change_action_state("author", &EVERYONE.to_variant());
         *self.draft.borrow_mut() = Some(range);
         self.writing.set(false);
         self.rebuild();
@@ -356,24 +420,53 @@ impl CommentsPage {
         let palette = palette(&document);
         let authors = ShownAuthors::now();
         let mut rows = Vec::new();
+        let mut places = Vec::new();
         let draft = *self.draft.borrow();
         if let Some(range) = draft {
             self.list.append(&self.draft_card(range));
             rows.push(NodeId::new(u64::MAX).expect("not zero"));
+            places.push(None);
         }
-        for (id, on) in editor.comments_in_order() {
-            if self.bubble && self.only.get() != Some(id) {
-                continue;
+        let mut comments: Vec<(&Comment, CommentOn)> = editor
+            .comments_in_order()
+            .into_iter()
+            .filter(|c| !self.bubble || self.only.get() == Some(c.id))
+            .filter_map(|c| Some((document.comments().get(c.id)?, c)))
+            .collect();
+        let by_date = !self.bubble && self.choice("sort") == "date";
+        if !self.bubble {
+            let mut names: Vec<String> = Vec::new();
+            for (comment, _) in &comments {
+                let name = authors.name(&comment.author);
+                if !names.iter().any(|n| n == name) {
+                    names.push(name.to_owned());
+                }
             }
-            let Some(comment) = document.comments().get(id) else {
-                continue;
-            };
+            names.sort_by_key(|n| n.to_lowercase());
+            let of = self.choice("author");
+            if let Some(name) = of.strip_prefix(OF).filter(|n| names.iter().any(|m| m == n)) {
+                comments.retain(|(comment, _)| authors.name(&comment.author) == name);
+            } else {
+                self.choices
+                    .change_action_state("author", &EVERYONE.to_variant());
+            }
+            self.list_authors(&document, names);
+        }
+        if by_date {
+            // The newest first, and those without a date last.
+            comments.sort_by_key(|(c, _)| std::cmp::Reverse(written(c.date.as_deref())));
+        }
+        for (comment, on) in &comments {
             self.list
-                .append(&self.card(comment, &on, now.as_ref(), &palette, &authors));
-            rows.push(id);
+                .append(&self.card(comment, &on.on, now.as_ref(), &palette, &authors));
+            rows.push(comment.id);
+            let place = on.page.filter(|_| !by_date && !self.bubble);
+            places.push(place.map(|page| editor.page_name(page)));
         }
         let any = !rows.is_empty();
         *self.rows.borrow_mut() = rows;
+        *self.places.borrow_mut() = places;
+        self.list.invalidate_headers();
         if self.bubble {
             if !any {
                 let empty = self.on_empty.borrow().clone();
@@ -388,6 +481,73 @@ impl CommentsPage {
         if draft.is_none() {
             self.show_current(editor.comment_at_cursor());
         }
+    }
+
+    /// The value of a choice of the menu.
+    fn choice(&self, name: &str) -> String {
+        self.choices
+            .action_state(name)
+            .and_then(|state| state.get())
+            .unwrap_or_default()
+    }
+
+    /// Makes the menu again when the authors to choose from are others.
+    fn list_authors(&self, document: &desk_model::Document, names: Vec<String>) {
+        if self.menu.n_items() > 0 && *self.listed.borrow() == names {
+            return;
+        }
+        let by_place = if document.is_spreadsheet() {
+            tr("Sort by _Sheet")
+        } else if document.is_presentation() {
+            tr("Sort by _Slide")
+        } else {
+            tr("Sort by _Page")
+        };
+        let sort = gio::Menu::new();
+        sort.append(Some(&by_place), Some("comments.sort::place"));
+        sort.append(Some(&tr("Sort by _Date")), Some("comments.sort::date"));
+        let show = gio::Menu::new();
+        show.append(
+            Some(&tr("_All Authors")),
+            Some(&format!("comments.author::{EVERYONE}")),
+        );
+        for name in &names {
+            // The name of a person is not a label with a key.
+            let label = if name.is_empty() {
+                tr("Unknown Author")
+            } else {
+                name.replace('_', "__")
+            };
+            let item = gio::MenuItem::new(Some(&label), None);
+            item.set_action_and_target_value(
+                Some("comments.author"),
+                Some(&format!("{OF}{name}").to_variant()),
+            );
+            show.append_item(&item);
+        }
+        self.menu.remove_all();
+        self.menu.append_section(None, &sort);
+        self.menu.append_section(Some(&tr("Show")), &show);
+        *self.listed.borrow_mut() = names;
+    }
+
+    /// The name of the page, the sheet or the slide over its first card.
+    fn heading_of(&self, row: &gtk::ListBoxRow) -> Option<gtk::Label> {
+        let index = usize::try_from(row.index()).ok()?;
+        let places = self.places.borrow();
+        let place = places.get(index)?.as_ref()?;
+        let before = index.checked_sub(1).and_then(|i| places.get(i)?.as_ref());
+        (before != Some(place)).then(|| {
+            gtk::Label::builder()
+                .label(place)
+                .xalign(0.0)
+                .ellipsize(gtk::pango::EllipsizeMode::End)
+                .margin_start(6)
+                .margin_top(6)
+                .margin_bottom(6)
+                .css_classes(["heading", "dim-label", "caption"])
+                .build()
+        })
     }
 
     /// The card of a new comment, with its text being written.
@@ -406,7 +566,7 @@ impl CommentsPage {
                 this.draft.take();
                 if let Some(editor) = (this.editor)() {
                     let added = editor.add_comment_on(range, &author(), text);
-                    this.only.set(added);
+                    // The bubble has nothing more to show, and goes.
                     this.rebuild();
                     this.show_current(added);
                     editor.focus();
@@ -856,6 +1016,133 @@ mod tests {
             assert!(comment(&editor).is_none());
             editor.undo();
             assert_eq!(comment(&editor).unwrap().id, id);
+        });
+    }
+
+    #[test]
+    fn w149_the_bubble_goes_once_its_comment_is_written() {
+        crate::with_gtk(|| {
+            let editor = one_two_three();
+            editor.go_to_paragraph(0);
+            let bubble = CommentsPage::bubble({
+                let editor = editor.clone();
+                Rc::new(move || Some(editor.clone()))
+            });
+            let gone = Rc::new(Cell::new(false));
+            let seen = gone.clone();
+            bubble.connect_empty(move || seen.set(true));
+            let (start, end) = editor.comment_range().unwrap();
+            bubble.start_comment(CommentTarget::Text(start, end));
+            bubble.set_shown(true);
+            assert!(!gone.get());
+            let find = |test: &dyn Fn(&gtk::Widget) -> bool| {
+                let mut todo: Vec<gtk::Widget> = vec![bubble.widget().clone().upcast()];
+                while let Some(widget) = todo.pop() {
+                    if test(&widget) {
+                        return widget;
+                    }
+                    let mut child = widget.first_child();
+                    while let Some(c) = child {
+                        child = c.next_sibling();
+                        todo.push(c);
+                    }
+                }
+                panic!("not in the bubble");
+            };
+            find(&|w| w.is::<gtk::TextView>())
+                .downcast::<gtk::TextView>()
+                .unwrap()
+                .buffer()
+                .set_text("Why?");
+            find(&|w| w.has_css_class("suggested-action"))
+                .downcast::<gtk::Button>()
+                .unwrap()
+                .emit_clicked();
+            assert_eq!(editor.document().comments().iter().count(), 1);
+            // An open bubble would keep the keys from the document.
+            assert!(gone.get());
+        });
+    }
+
+    /// The names over the cards of the page, one for each card, empty
+    /// under the name before.
+    fn headings(page: &CommentsPage) -> Vec<String> {
+        (0..page.rows.borrow().len())
+            .map(|i| {
+                let row = page.list.row_at_index(i as i32).unwrap();
+                let heading = row.header().and_downcast::<gtk::Label>();
+                heading.map_or_else(String::new, |label| label.label().into())
+            })
+            .collect()
+    }
+
+    #[test]
+    fn t174_the_cards_are_under_the_name_of_their_sheet_or_sorted_and_filtered() {
+        crate::with_gtk(|| {
+            // Two sheets, with two comments on the second, of two authors.
+            let mut document = Document::new_spreadsheet("Sheet", "Table");
+            let mut ids = Vec::new();
+            document
+                .transact("Fill", |edit| {
+                    edit.add_sheet(None, "Sheet", "Table")?;
+                    let tables: Vec<NodeId> =
+                        edit.document().objects().iter().map(|o| o.id).collect();
+                    for (table, row, author, day) in [
+                        (0, 1, "Ana", 20),
+                        (1, 1, "Bo", 22),
+                        (1, 2, "Ana", 21),
+                        (1, 3, "", 19),
+                    ] {
+                        let comment = Comment {
+                            id: NodeId::new(1).unwrap(),
+                            author: author.into(),
+                            date: Some(format!("2026-12-{day}T10:00:00").into()),
+                            text: "Check".into(),
+                            replies: std::sync::Arc::new([]),
+                        };
+                        ids.push(edit.add_cell_comment(tables[table], row, 1, comment)?);
+                    }
+                    Ok(())
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let page = CommentsPage::new({
+                let editor = editor.clone();
+                Rc::new(move || Some(editor.clone()))
+            });
+            page.set_shown(true);
+            assert_eq!(*page.rows.borrow(), ids);
+            assert_eq!(headings(&page), ["Sheet 1", "Sheet 2", "", ""]);
+            // The menu has the sheet of a spreadsheet, and both authors.
+            let labels = |section: i32| -> Vec<String> {
+                let menu = page.menu.item_link(section, "section").unwrap();
+                (0..menu.n_items())
+                    .filter_map(|i| menu.item_attribute_value(i, "label", None)?.get())
+                    .collect()
+            };
+            assert_eq!(labels(0), ["Sort by _Sheet", "Sort by _Date"]);
+            assert_eq!(labels(1), ["_All Authors", "Unknown Author", "Ana", "Bo"]);
+            // By date the newest is the first, under no name.
+            let choose = |name: &str, value: &str| {
+                page.choices
+                    .activate_action(name, Some(&value.to_variant()));
+            };
+            choose("sort", "date");
+            assert_eq!(*page.rows.borrow(), [ids[1], ids[2], ids[0], ids[3]]);
+            assert_eq!(headings(&page), ["", "", "", ""]);
+            // A comment without a name is of an author of its own.
+            choose("author", "of ");
+            assert_eq!(*page.rows.borrow(), [ids[3]]);
+            choose("author", "of Ana");
+            assert_eq!(*page.rows.borrow(), [ids[2], ids[0]]);
+            choose("sort", "place");
+            assert_eq!(headings(&page), ["Sheet 1", "Sheet 2"]);
+            // Once Ana has no comment left, those of everyone show.
+            editor.delete_comment(ids[0]);
+            editor.delete_comment(ids[2]);
+            page.rebuild();
+            assert_eq!(*page.rows.borrow(), [ids[1], ids[3]]);
+            assert_eq!(labels(1), ["_All Authors", "Unknown Author", "Bo"]);
         });
     }
 

@@ -279,7 +279,7 @@ fn bounds(from: Point, to: Point, bend: f64) -> (f64, f64, f64, f64) {
     let turn = |a: f64, q: f64, b: f64| {
         let d = a - 2.0 * q + b;
         (d != 0.0)
-            .then(|| (a - q) / d)
+            .then_some((a - q) / d)
             .filter(|t| *t > 0.0 && *t < 1.0)
     };
     let at = |t: f64| {

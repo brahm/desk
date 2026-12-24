@@ -557,6 +557,19 @@ pub(crate) fn markup_menu() -> gio::Menu {
     menu
 }
 
+/// Adds Author Color to the View menu, as View > Comments of iWork has it
+/// (W150, T175, S159).
+pub fn append_author_colors(menu: &gio::Menu) {
+    let colors = gio::Menu::new();
+    for color in desk_model::AuthorColor::ALL {
+        colors.append(
+            Some(&author_color_name(color)),
+            Some(&format!("win.author-color('{}')", color.key())),
+        );
+    }
+    menu.append_submenu(Some(&commands::label("win.author-color")), &colors);
+}
+
 /// The View menu, a submenu of the main menu (GNM-10): the pages of the
 /// sidebar, what the window shows, the zoom, and `navigation`, Go to Page
 /// and the places to go to (INT-19).
@@ -577,15 +590,7 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     document.append_item(&commands::item("win.edit-page-templates"));
     // Show Warnings, as the View menu of Pages 15.4 has it (W009).
     document.append_item(&commands::item("win.warnings"));
-    // Author Color, as View > Comments & Changes of Pages 15.4 (W150).
-    let colors = gio::Menu::new();
-    for color in desk_model::AuthorColor::ALL {
-        colors.append(
-            Some(&author_color_name(color)),
-            Some(&format!("win.author-color('{}')", color.key())),
-        );
-    }
-    document.append_submenu(Some(&commands::label("win.author-color")), &colors);
+    append_author_colors(&document);
     // How tracked changes show, as the review toolbar of Pages 15.4
     // (REV-04).
     document.append_submenu(Some(&commands::label("win.markup")), &markup_menu());

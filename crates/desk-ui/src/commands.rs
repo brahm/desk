@@ -56,7 +56,7 @@ pub enum Needs {
     /// commands that come to a spreadsheet in a later phase, such as Find.
     Pages,
     /// A document of text in pages, which a presentation and a
-    /// spreadsheet are not: its comments, its views and its layout.
+    /// spreadsheet are not: its views and its layout.
     Words,
     /// A guide, which F1 opens.
     Guide,
@@ -1216,7 +1216,7 @@ pub const SHARED: &[Command] = &[
         n_("Comment on the selection or the word"),
         &["<Control><Shift>k"],
         Container,
-        Words,
+        Nothing,
     )
     .label(n_("Co_mment"))
     .when(When::Anchor),
@@ -1225,7 +1225,7 @@ pub const SHARED: &[Command] = &[
         n_("Next comment"),
         &["<Control><Alt>k"],
         Container,
-        Words,
+        Nothing,
     )
     .label(n_("Next Comment"))
     .iwork(n_("Show Next Comment or Change"))
@@ -1235,7 +1235,7 @@ pub const SHARED: &[Command] = &[
         n_("Previous comment"),
         &["<Control><Shift><Alt>k"],
         Container,
-        Words,
+        Nothing,
     )
     .label(n_("Previous Comment"))
     .iwork(n_("Show Previous Comment or Change"))
@@ -1518,12 +1518,10 @@ pub const SHARED: &[Command] = &[
     .needs(Words)
     .iwork(n_("Make Layout Objects Selectable")),
     // Desk Writer gives Highlight its key.
-    Command::menu("win.insert-highlight", n_("_Highlight"))
-        .when(When::Text)
-        .needs(Pages),
-    Command::menu("win.remove-comments", n_("_Remove Highlights and Comments"))
-        .when(When::Text)
-        .needs(Pages),
+    Command::menu("win.insert-highlight", n_("_Highlight")).when(When::Text),
+    Command::menu("win.remove-comments", n_("_Remove Highlights and Comments")).when(When::Text),
+    // Hide Comments of iWork, the same command with its state.
+    Command::menu("win.show-comments", n_("_Show Comments")),
     Command::menu("win.delete-page", n_("Delete _Page…")).needs(Pages),
     Command::menu("win.none", n_("No Guesses Found")),
     Command::menu("win.field-date-update", n_("_Automatically Update on Open")),
@@ -1650,7 +1648,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.align", n_("_Alignment")).when(When::Alike),
     Command::menu("win.align-objects", n_("_Align Objects")).when(When::Object),
     Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Image),
-    Command::menu("win.author-color", n_("_Author Color")).needs(Pages),
+    Command::menu("win.author-color", n_("_Author Color")),
     Command::menu("win.markup", n_("Change _Markup")).needs(Pages),
     Command::menu("win.insert-chart-kind", n_("C_hart")),
     Command::menu("win.insert-shape", n_("S_hape")),

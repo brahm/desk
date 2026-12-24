@@ -60,6 +60,9 @@ pub struct Sheets {
     /// The objects of all the sheets, each anchored to its own, from
     /// back to front.
     pub(crate) objects: Objects,
+    /// The comments on their texts, on the objects and on the cells
+    /// (T174).
+    pub(crate) comments: crate::Comments,
 }
 
 /// The name without the spaces around it, unless nothing is left.
@@ -143,6 +146,7 @@ impl Document {
         document.container = Container::Sheets(Sheets {
             sheets: imbl::vector![first],
             objects,
+            comments: crate::Comments::default(),
         });
         document
     }
@@ -150,8 +154,7 @@ impl Document {
     /// Makes a spreadsheet of a document that a reader built as text, of
     /// the sheets `names`, in order (SF-13). An object anchored to page
     /// `n` goes on sheet `n`, with the objects in its texts and its cells;
-    /// the other objects go away, and so do the comments, which a
-    /// spreadsheet does not hold yet. A name that is
+    /// the other objects go away, with their comments. A name that is
     /// empty, or that an earlier sheet has, becomes `stem` with the first
     /// free number, and so does the one sheet of a spreadsheet without
     /// names.
@@ -206,15 +209,22 @@ impl Document {
             };
             let mut object = object.clone();
             object.anchor = anchor;
-            object.comments = crate::CommentIds::none();
-            if let ObjectKind::Table(table) = &mut object.kind {
-                for ((row, column), _) in table.comments() {
-                    Arc::make_mut(table).cell_mut(row, column).comment = None;
-                }
-            }
             objects.insert(objects.len(), object);
         }
-        self.container = Container::Sheets(Sheets { sheets, objects });
+        let comments = self.comments().clone();
+        self.container = Container::Sheets(Sheets {
+            sheets,
+            objects,
+            comments,
+        });
+        let placed: std::collections::HashSet<NodeId> = self
+            .comment_places()
+            .into_iter()
+            .map(|p| p.id)
+            .chain(self.object_comments().into_iter().map(|(id, _)| id))
+            .chain(self.cell_comments().into_iter().map(|c| c.id))
+            .collect();
+        self.comments_mut().keep(&placed);
         self
     }
 

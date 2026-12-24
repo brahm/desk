@@ -33,11 +33,12 @@ APPS = [
       "Add row above"],
      ["New slide"]),
     ("desk-tables", ["Windows", "Panes", "Text", "Objects", "Sheets and Tables"],
-     ["Save", "Show the formula list", "Add row above", "Next sheet", "Undo", "Bold", "Group"],
-     ["Next comment", "Highlight the selection", "New slide"]),
+     ["Save", "Show the formula list", "Add row above", "Next sheet", "Undo", "Bold", "Group",
+      "Next comment"],
+     ["Highlight the selection", "New slide"]),
     ("desk-slides", ["Windows", "Panes", "Text", "Objects", "Slides"],
-     ["Save", "New slide", "Skip slide", "Bold", "Group", "Add row above"],
-     ["Next comment", "Highlight the selection"]),
+     ["Save", "New slide", "Skip slide", "Bold", "Group", "Add row above", "Next comment"],
+     ["Highlight the selection", "Next sheet"]),
 ]
 
 

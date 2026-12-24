@@ -285,12 +285,13 @@ impl Document {
     /// The same document with other paragraphs in its body, to edit the
     /// text of a story with the tools of the body. With no paragraphs, it
     /// keeps its body. A document of sheets has no body, so its copy is of
-    /// the text alone, with the objects of the sheets.
+    /// the text alone, with the objects and the comments of the sheets.
     pub fn with_body(&self, paragraphs: Vec<Paragraph>) -> Document {
         let mut document = self.clone();
         if let Container::Sheets(sheets) = &self.container {
             document.container = Container::Pages(PagedFlow {
                 objects: sheets.objects.clone(),
+                comments: sheets.comments.clone(),
                 ..self.flow().clone()
             });
         }

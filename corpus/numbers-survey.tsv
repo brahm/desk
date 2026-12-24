@@ -84,7 +84,7 @@ NS-0050	Edit	Duplicate Selection	Cmd-D	In	NOBJ-12 T172	mapped	C2	Context menu an
 NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Shift+Ctrl+A), in Search Commands	same	screen	-	-
 NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	Cmd-Return selects the table of the cell in Numbers; Desk Tables does it with Escape and has no Ctrl+Return
-NS-0054	Edit	Remove Highlights and Comments	-	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
+NS-0054	Edit	Remove Highlights and Comments	-	In	NCEL-11 T174	mapped	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
 NS-0055	Edit	Edit Cell as Formula	Ctrl-=	In	NFOR-05 T103	differs	C4	-	planned	rule	B-141	NFOR-05 has Option-Return and the Function button; 16.0 has this command and its key
 NS-0056	Edit	Find > Find…	Cmd-F	In	NOBJ-08 T173	mapped	C3	The Find button of the header bar is there and inactive	planned	rule	-	-
 NS-0057	Edit	Find > Find Next	Cmd-G	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
@@ -125,8 +125,8 @@ NS-0091	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, 
 NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	NOBJ-10 T162	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
-NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	-	planned	rule	-	-
-NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
+NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	Search Commands > Highlight	by decision	test	-	On the text selected of a box or a shape. The approved Insert menu draws no such item (D-151)
+NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button and Shift+Ctrl+K	same	test	-	On a cell, an object or the text selected. On the sheet itself: NS-1365
 NS-0097	Insert	Browse Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0098	Insert	Generate Image	-	Out	T159	-	-	-	out	rule	-	-
 NS-0099	Insert	Generate Shape	-	Out	T159	-	-	-	out	rule	-	New in 16.0
@@ -277,9 +277,9 @@ NS-0243	View	Inspector > Hide Inspector	Option-Cmd-I	In	NINT-09 T005	mapped	B1	T
 NS-0244	View	Show Rulers	Cmd-R	In	NXVI-79 T171	added	C2	View > Ruler (Ctrl+R)	same	test	-	B-124 AC-31
 NS-0245	View	Guides > Show Guides / Hide Guides	-	In	NOBJ-12 T171	mapped	C2	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-31
 NS-0246	View	Guides > Clear All Guides on Sheet	-	In	NOBJ-12 T171	mapped	C2	View > Guides > Clear All Guides	same	test	-	B-124 AC-31
-NS-0247	View	Comments > Show Comments / Hide Comments	-	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
-NS-0248	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
-NS-0249	View	Comments > Author Color > ten colours	-	In	NXVI-29 T175	added	C3	-	planned	rule	-	-
+NS-0247	View	Comments > Show Comments / Hide Comments	-	In	NCEL-11 T174	mapped	C3	Search Commands > Show Comments, a command with its state	by decision	test	-	The approved View menu draws no such item (D-151)
+NS-0248	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	NCEL-11 T174	mapped	C3	Ctrl+Alt+K and Shift+Ctrl+Alt+K, and Search Commands	same	test	-	They go from sheet to sheet
+NS-0249	View	Comments > Author Color > ten colours	-	In	NXVI-29 T175	added	C3	View > Author Color	same	test	-	Ten colors, as in Desk Writer
 NS-0250	View	Show Activity Pane	-	Out	T180	-	-	-	out	rule	-	-
 NS-0251	View	Show / Hide Participant Cursors	-	Out	T180	-	-	-	out	rule	-	-
 NS-0252	View	Show Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
@@ -649,7 +649,7 @@ NS-0593	Toolbar	The library of shapes by category, with search, that 15.4 had in
 NS-0594	Toolbar	Media menu button: Choose Photo or Video; Choose Music; Add Image Gallery; Record Audio; Choose…	-	In	NOBJ-09 NOBJ-11 NXVI-68 NXVI-71 T155 T158 T165	added	C2	The Media button: the Media Browser with Photos, Music, Movies and Add Folder…; Choose…, Image Gallery and Record Audio are in the Insert menu	by decision	rule	-	As mockup tables/65 draws it (D-064, D-103)
 NS-0595	Toolbar	Media menu button: Browse Content Hub; Generate Image; Generate Shape; Image Playground; Add Web Video	-	Out	T159 T165 T199	-	-	-	out	rule	-	-
 NS-0596	Toolbar	Media menu button: Take Photo, Scan Documents, Add Sketch from an iPhone	-	NA	T164	-	-	-	n/a	rule	-	Continuity Camera (D-005)
-NS-0597	Toolbar	Comment button	-	In	NCEL-11 T092 T174	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
+NS-0597	Toolbar	Comment button	-	In	NCEL-11 T092 T174	mapped	C3	The Comment button of the header bar	same	test	-	-
 NS-0598	Toolbar	Zoom menu button: 10%, 25%, 50%, 75%, 100%, 125%, 150%, 200%, 300%, 400%	-	In	NINT-04 T014	mapped	B1	The zoom control of the bottom bar: −, the menu 25% to 400% with Zoom to Selection, +	differs	screen	B-136	No 10% in Desk; Numbers has no Zoom to Selection in this menu
 NS-0599	Toolbar	Share button	-	Out	T180	-	-	-	out	rule	-	-
 NS-0600	Toolbar	Format and Organize buttons, which change the sidebar at the right	-	In	NINT-09 T005 T009	mapped	B1 T3	The Inspector button, with the tabs Format, Data and Document	moved	screen	B-138	One button in Desk; the tabs are in the pane
@@ -1177,7 +1177,7 @@ NS-1121	Context menu: cell	Copy Snapshot	-	In	NXVI-43 T102	added	T3	-	planned	ru
 NS-1122	Context menu: cell	Wrap Text	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1123	Context menu: cell	Add to Playground…	-	Out	T159	-	-	-	out	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1124	Context menu: cell	Take Photo, Scan Documents, Add Sketch from an iPhone; Services	-	NA	-	-	-	-	n/a	rule	-	Continuity Camera and the Services of macOS (D-005)
-NS-1125	Context menu: cell	A cell with a comment has no comment item in its context menu	-	In	NCEL-11 T092	mapped	C3	-	planned	rule	-	The context menu of a cell of Desk Tables is the menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
+NS-1125	Context menu: cell	A cell with a comment has no comment item in its context menu	-	In	NCEL-11 T092	mapped	C3	Add Comment, in the menu of cells	by decision	test	-	The menu of cells of mockup tables/66, shared by the three apps (D-094, B-249)
 NS-1126	Context menu: column	Freeze Header Columns	-	In	NTAB-20 T055	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1127	Context menu: column	Sort Ascending, Sort Descending, Show Sort Options	-	In	NTAB-24 T095	mapped	C4	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
 NS-1128	Context menu: column	Quick Filter…, Show Filter Options	-	In	NXVI-30 T098	added	T3	-	planned	rule	-	One context menu serves the whole canvas of Desk Tables: that of the table
@@ -1254,11 +1254,11 @@ NS-1737	Link popover	Email: To; Subject, optional; Compose Email	-	In	NOBJ-06 NX
 NS-1738	Link popover	Phone Number: Number; Call	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
 NS-1739	Link popover	Sheet: the Sheet menu, with the sheets of the spreadsheet; Go to Sheet	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
 NS-1740	Link popover	A text link takes the character style Link, underlined	-	In	NOBJ-06 NXVI-58 T139 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
-NS-1187	Comments	Insert > Comment opens a balloon beside the cell: the name of the author in the colour of the author, the text and Done	-	In	NCEL-11 T092 T174	mapped	C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
-NS-1188	Comments	The cell with a comment has a marker at its corner	-	In	NCEL-11 T092 T174	mapped	C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
-NS-1189	Comments	The balloon of a saved comment: author; the time, with the menu Edit Comment and Delete Comment; the text; Reply; Delete; previous and next arrows	-	In	NCEL-11 T092 T174	mapped	C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
-NS-1190	Comments	Reply opens an indented answer with the name of the author, the text and Done	-	In	NXVI-28 T174	added	C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
-NS-1191	Comments	View > Comments: Hide Comments; Show Next Comment; Show Previous Comment; Author Color	-	In	NCEL-11 T092 T174	mapped	C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
+NS-1187	Comments	Insert > Comment opens a balloon beside the cell: the name of the author in the colour of the author, the text and Done	-	In	NCEL-11 T092 T174	mapped	C3	The balloon beside it: the name of the author in their color, the text, Cancel and Done	same	test	-	-
+NS-1188	Comments	The cell with a comment has a marker at its corner	-	In	NCEL-11 T092 T174	mapped	C3	A triangle at the top right corner, in the color of the author	same	test	-	D-151
+NS-1189	Comments	The balloon of a saved comment: author; the time, with the menu Edit Comment and Delete Comment; the text; Reply; Delete; previous and next arrows	-	In	NCEL-11 T092 T174	mapped	C3	The author, the time, Edit Comment and Delete Comment, the text, Reply, and the two arrows	same	test	-	Edit and delete are two buttons and not a menu of the time, as in Desk Writer (PS-2055)
+NS-1190	Comments	Reply opens an indented answer with the name of the author, the text and Done	-	In	NXVI-28 T174	added	C3	Reply, a box to write in the card, and Done	same	test	-	-
+NS-1191	Comments	View > Comments: Hide Comments; Show Next Comment; Show Previous Comment; Author Color	-	In	NCEL-11 T092 T174	mapped	C3	View > Author Color; the others in Search Commands	by decision	test	-	The approved View menu has Author Color alone (D-151)
 NS-1192	Comments	Numbers has no pane that lists the comments	-	In	NCEL-11 T092 T174	mapped	C3	Sidebar > Comments	by decision	rule	-	Desk Tables lists them in the navigation sidebar (NGNM-12)
 NS-1193	Comments	Print comments, an option of the print setup and of the PDF export	-	In	NIMP-07 NIMP-08 T035 T174	mapped	T5 C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
 NS-1194	Export Your Spreadsheet	The dialog has the tabs PDF, Excel, CSV, TSV, Numbers '09, with help, Cancel, Send a Copy (a menu) and Save…	-	In	NIMP-08 NIMP-09 T033	mapped	T5	-	planned	rule	-	-
@@ -1433,9 +1433,9 @@ NS-1359	Guide: review and files	Look up words	-	Out	T178	-	-	-	out	rule	-	-
 NS-1360	Guide: review and files	Find and replace text	-	In	NOBJ-08 NFOR-15 T173	mapped	C3	-	planned	rule	-	-
 NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	mapped	C3	-	planned	rule	-	-
 NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
-NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	C3	-	planned	rule	-	-
-NS-1364	Guide: review and files	Highlight text	-	In	NXVI-62 T143	added	C3	-	planned	rule	-	-
-NS-1365	Guide: review and files	Add and print comments	-	In	NCEL-11 NXVI-28 T092 T174	added	C3	-	planned	rule	-	-
+NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
+NS-1364	Guide: review and files	Highlight text	-	In	NXVI-62 T143	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
+NS-1365	Guide: review and files	Add and print comments	-	In	NCEL-11 NXVI-28 T092 T174	added	C3	On a cell, an object or the text of a box	differs	test	B-169	On the sheet itself, and in print, there are none yet
 NS-1366	Guide: review and files	Send a spreadsheet	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004), as the maker said again on 17 December (D-054); NIMP-12 is marked out of scope
 NS-1367	Guide: review and files	Intro to collaboration; Invite others to collaborate; Collaborate on a shared spreadsheet; See the latest activity in a shared spreadsheet; Change a shared spreadsheet's settings; Stop sharing a spreadsheet; Shared folders and collaboration; Use Box to collaborate	-	Out	T180	-	-	-	out	rule	-	-
 NS-1368	Guide: review and files	Use iCloud with Numbers; Transfer spreadsheets with AirDrop; Transfer spreadsheets with Handoff	-	Out	T181	-	-	-	out	rule	-	-
@@ -1587,10 +1587,10 @@ NS-1513	Keys: Find, comments, spelling	Look up the word at the insertion point	C
 NS-1514	Keys: Find, comments, spelling	Display a list of words to complete the selected word	Option-Esc	NA	-	-	-	-	n/a	rule	-	Completion of the text system of macOS
 NS-1515	Keys: Find, comments, spelling	Check spelling and grammar	Cmd-;	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-1516	Keys: Find, comments, spelling	Show the Spelling and Grammar window	Shift-Cmd-:	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
-NS-1517	Keys: Find, comments, spelling	Open a new comment for the selected text, object, or table cell	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	-	planned	rule	-	-
-NS-1518	Keys: Find, comments, spelling	Save a comment	Cmd-Return	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
-NS-1519	Keys: Find, comments, spelling	Show the next comment	Option-Cmd-K	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
-NS-1520	Keys: Find, comments, spelling	Show the previous comment	Option-Shift-Cmd-K	In	NCEL-11 T174	mapped	C3	-	planned	rule	-	-
+NS-1517	Keys: Find, comments, spelling	Open a new comment for the selected text, object, or table cell	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	Shift+Ctrl+K	same	test	-	-
+NS-1518	Keys: Find, comments, spelling	Save a comment	Cmd-Return	In	NCEL-11 T174	mapped	C3	Ctrl+Return	same	test	-	-
+NS-1519	Keys: Find, comments, spelling	Show the next comment	Option-Cmd-K	In	NCEL-11 T174	mapped	C3	Ctrl+Alt+K	same	test	-	-
+NS-1520	Keys: Find, comments, spelling	Show the previous comment	Option-Shift-Cmd-K	In	NCEL-11 T174	mapped	C3	Shift+Ctrl+Alt+K	same	test	-	-
 NS-1521	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+A	same	test	-	B-124, tested on a sheet and on a slide
 NS-1522	Keys: Objects	Deselect all objects	Select one object, then press Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Shift+Ctrl+A	same	test	-	-
 NS-1523	Keys: Objects	Select objects by dragging	Drag from a blank part of the sheet around objects. Option-drag to select objects outward from the starting point	In	NOBJ-12 NGNM-11 T172	mapped	C2	Drag from a blank place; with Alt, outward	same	test	-	B-124, tested on a sheet and on a slide

@@ -6,8 +6,15 @@
 
 use std::io::Write;
 
-use desk_filters::{read_odt, read_odt_logged, write_odt};
-use desk_model::{Comment, Document, Editor, NodeId, Position, Reply};
+use desk_filters::{
+    read_odp, read_ods_logged, read_odt, read_odt_logged, write_odp_with_thumbnail,
+    write_ods_with_thumbnail, write_odt,
+};
+use desk_model::{
+    Anchor, AuthorColor, CharAttrs, Comment, Document, Editor, FIELD_CHARACTER, Field, Frame,
+    Length, MarginKind, MarginPages, MarginPlace, NodeId, Note, Object, ObjectKind, ParaAttrs,
+    Paragraph, Position, Reply, Run, Shape, Story, TextBox,
+};
 
 /// Keeps a written file for ci/validate-odf.sh, which validates it against
 /// the ODF schemas, when `DESK_ODF_OUT` names a directory.
@@ -151,7 +158,6 @@ fn rev_08_comments_with_replies_are_kept_in_odt() {
 
 #[test]
 fn w150_the_colours_chosen_by_authors_are_kept_in_the_settings() {
-    use desk_model::AuthorColor;
     let mut document = Document::new_word_processing();
     document
         .transact("Author Color", |edit| {
@@ -219,10 +225,6 @@ fn rev_08_a_comment_at_a_point_is_on_the_word_there() {
 fn rev_08_comments_of_notes_headers_and_text_boxes_are_kept_in_odt() {
     use std::sync::Arc;
 
-    use desk_model::{
-        CharAttrs, FIELD_CHARACTER, Field, Frame, Length, MarginKind, MarginPages, MarginPlace,
-        Note, Object, ObjectKind, ParaAttrs, Paragraph, Run, Story, TextBox,
-    };
     let mut editor = Editor::new(Document::new_word_processing());
     let start = editor.document().start();
     let place = MarginPlace::new(MarginKind::Header, MarginPages::Default);
@@ -350,7 +352,6 @@ fn rev_08_comments_of_notes_headers_and_text_boxes_are_kept_in_odt() {
 
 #[test]
 fn rev_08_a_comment_on_an_object_is_kept_in_odt() {
-    use desk_model::{Frame, Object, ObjectKind, Shape};
     let mut editor = Editor::new(Document::new_word_processing());
     let start = editor.document().start();
     let (shape, id) = editor
@@ -394,4 +395,123 @@ fn rev_08_a_comment_on_an_object_is_kept_in_odt() {
         .unwrap();
     assert!(content.contains("<desk:annotation desk:name="), "{content}");
     assert!(!content.contains("<office:annotation"));
+}
+
+/// Puts, on the surface `anchor`, a shape with text and a table, and a
+/// comment on each: on the shape, on a word of its text and on a cell.
+fn commented(mut editor: Editor, anchor: Anchor) -> Document {
+    editor
+        .edit("Fill", |edit| {
+            let mut shape = Object::new(
+                edit.new_id(),
+                ObjectKind::Shape(Shape::Rectangle),
+                Frame::from_pt(300.0, 72.0, 100.0, 50.0),
+            );
+            shape.anchor = anchor;
+            let style = edit.document().styles().default_paragraph();
+            let runs = vec![Run::new("Sales rose")];
+            let text = Paragraph::from_runs(edit.new_id(), style, ParaAttrs::default(), runs)?;
+            shape.text = Some(TextBox::new([text].into(), Length::from_points(4)));
+            let id = shape.id;
+            edit.add_object(shape)?;
+            edit.add_object_comment(id, comment("Ana", "On the shape", &[("Bo", "Agreed")]))?;
+            edit.set_author_color("Ana", AuthorColor::Teal)?;
+            let mut table = Object::new(
+                edit.new_id(),
+                ObjectKind::Table(desk_model::Table::new(2, 2).into()),
+                Frame::from_pt(300.0, 172.0, 100.0, 50.0),
+            );
+            table.anchor = anchor;
+            let cells = table.id;
+            edit.add_object(table)?;
+            edit.add_cell_comment(cells, 1, 0, comment("Bo", "On the cell", &[]))?;
+            edit.edit_story(Story::TextBox(id), |edit| {
+                let start = edit.document().start();
+                let from = Position::new(start.paragraph, 6);
+                let end = Position::new(start.paragraph, 10);
+                edit.add_comment(from, end, comment("Ana", "By how much?", &[]))
+            })?;
+            Ok(())
+        })
+        .unwrap();
+    let document = editor.document().clone();
+    assert_eq!(on_surface(&document).len(), 3);
+    document
+}
+
+/// The comments of a sheet or a slide, with what each is on.
+fn on_surface(document: &Document) -> Vec<(String, String, usize)> {
+    let said = |id: NodeId, on: String| {
+        let comment = document.comments().get(id).unwrap();
+        (on, comment.text.to_string(), comment.replies.len())
+    };
+    let texts = document.comment_places().into_iter().map(|place| {
+        let paragraphs = document.story_paragraphs(place.story.unwrap());
+        let text = paragraphs[0].text();
+        said(
+            place.id,
+            text[place.start.offset..place.end.offset].to_owned(),
+        )
+    });
+    let objects = document.object_comments().into_iter().map(|(id, object)| {
+        let object = document.objects().get(object).unwrap();
+        said(id, format!("{:?}", object.anchor))
+    });
+    let cells = document
+        .cell_comments()
+        .into_iter()
+        .map(|c| said(c.id, format!("{} {}", c.row, c.col)));
+    texts.chain(objects).chain(cells).collect()
+}
+
+#[test]
+fn t092_t174_the_comments_of_a_sheet_are_kept_in_ods() {
+    let document = Document::new_spreadsheet("Sheet", "Table");
+    let anchor = Anchor::Sheet(document.sheets().unwrap()[0].id);
+    let document = commented(Editor::new(document), anchor);
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    keep("t174-comments.ods", &bytes);
+    let (read, log) = read_ods_logged(&bytes, "Sheet", "Table").unwrap();
+    assert!(log.is_empty(), "{:?}", log.entries());
+    let (mut after, before) = (on_surface(&read), on_surface(&document));
+    // The sheet has another identifier in the document read.
+    after[1].0.clone_from(&before[1].0);
+    assert_eq!(after, before);
+    assert_eq!(read.comments().len(), 3);
+    // T175: with the color the author chose.
+    assert_eq!(read.author_colors(), document.author_colors());
+}
+
+#[test]
+fn s158_the_comments_of_a_slide_are_kept_in_odp() {
+    let document = commented(Editor::new(Document::new_presentation()), Anchor::Page(0));
+    let bytes = write_odp_with_thumbnail(&document, None).unwrap();
+    keep("s158-comments.odp", &bytes);
+    let read = read_odp(&bytes).unwrap();
+    assert_eq!(on_surface(&read), on_surface(&document));
+    assert_eq!(read.comments().len(), 3);
+    // S159: with the color the author chose.
+    assert_eq!(
+        read.author_colors(),
+        [("Ana".to_owned(), AuthorColor::Teal)]
+    );
+}
+
+#[test]
+fn t174_an_edit_of_the_comments_of_a_sheet_is_undone() {
+    let document = Document::new_spreadsheet("Sheet", "Table");
+    let anchor = Anchor::Sheet(document.sheets().unwrap()[0].id);
+    let document = commented(Editor::new(document), anchor);
+    let mut editor = Editor::new(document.clone());
+    for id in document.comments().iter().map(|c| c.id) {
+        editor
+            .edit("Delete", |edit| edit.remove_comment(id))
+            .unwrap();
+    }
+    assert!(editor.document().comments().is_empty());
+    assert_eq!(on_surface(editor.document()), []);
+    for _ in 0..3 {
+        editor.undo().unwrap();
+    }
+    assert_eq!(on_surface(editor.document()), on_surface(&document));
 }
