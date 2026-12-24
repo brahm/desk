@@ -128,7 +128,7 @@ W114	pages	Done	done	SF-23	Canvas	36	0	0	0	reusable	Every row of the survey that
 W115	pages	Done	done	SF-25	Canvas	20	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lines and connections
 W116	pages	Partial	W4	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	3D objects (USDZ)
 W117	pages	Done	W4	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Drawings (Apple Pencil)
-W118	pages	Done	W4	SF-28	Canvas	9	0	1	0	review	Not run on screen: PS-1653 The controls after a recording: listen, edit and insert.	B-133	Sound and video 🌐 (in 15)
+W118	pages	Done	W4	SF-28	Canvas	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Sound and video 🌐 (in 15)
 W119	pages	Done	W4	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
 W120	pages	Done	done	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Borders, picture frames, shadow, reflection, opacity
 W121	pages	Done	W4	SF-21	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Fill
@@ -280,7 +280,7 @@ T161	numbers	Started	C2	SF-23	Canvas	18	0	0	5	adjust	The app does not use it yet
 T162	numbers	Done	C2	SF-25	Canvas	7	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
 T163	numbers	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 T164	numbers	Done	C2	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
-T165	numbers	Started	C2	SF-28	Canvas	10	0	3	17	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-139	Sound and video
+T165	numbers	Done	C2	SF-28	Canvas	16	0	3	11	review	Not run on screen: NS-0104 Record Audio; NS-0111 Choose…; NS-0646 Adding Media: Optimize media for iPhone and iPad; Optimize media for o.	B-139	Sound and video
 T166	numbers	Started	C2	SF-21	Canvas	2	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Borders, picture frames, shadow, reflection, opacity
 T167	numbers	Started	C2	SF-21	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Fill
 T169	numbers	Started	C2	SF-21	Canvas	3	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Object styles
@@ -370,6 +370,7 @@ S111	keynote	Started	C2	SF-20	Canvas	19	1	0	5	refactor	It works on a page, which
 S112	keynote	Started	C2	SF-20	Canvas	5	1	0	2	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-112 B-124 B-170	Resize, rotate, flip
 S114	keynote	Started	C2	SF-28	Canvas	6	3	0	19	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-291	Movie on the slide
 S115	keynote	Started	C2	SF-28	Canvas	6	3	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-291	Audio on the slide
+S118	keynote	Done	C2	SF-28	Canvas	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
 S122	keynote	Started	C4	SF-46	Table	1	0	1	4	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122 B-161	Insert table
 S123	keynote	Started	C4	SF-48	Table	0	2	1	76	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
 S124	keynote	Started	C4	SF-47	Table	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. 26 rows of Pages differ or are absent: no menu, button or key reaches them (B-122).	B-122	Merge and split cells

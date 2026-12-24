@@ -968,7 +968,7 @@ mod tests {
     }
 
     #[test]
-    fn gnm_09_columns_of_a_table_and_stop_of_a_recording_have_contexts() {
+    fn gnm_09_columns_of_a_table_and_stop_of_a_recording_have_words_of_their_own() {
         // Lithuanian names the columns of a page and of a table apart.
         let lt = choose(&["lt"]).expect("lt");
         assert_eq!(lookup(Some(lt), "Columns").unwrap()[0], "Skiltys");
@@ -979,7 +979,10 @@ mod tests {
         // The end of a movie, and the button that stops a recording.
         let pt = choose(&["pt_BR"]).expect("pt_BR");
         assert_eq!(lookup(Some(pt), "Stop").unwrap()[0], "Fim");
-        assert_eq!(lookup(Some(pt), "recording\u{4}Stop").unwrap()[0], "Parar");
+        assert_eq!(
+            lookup(Some(pt), "Stop Recording").unwrap()[0],
+            "Parar Gravação"
+        );
     }
 
     #[test]

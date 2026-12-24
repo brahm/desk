@@ -136,7 +136,7 @@ KS-0099	Insert	Image Gallery	-	In	KXVI-32 S098	added	C2	Insert > Image Gallery	s
 KS-0100	Insert	Web Video…	-	Out	S119	-	-	-	out	rule	-	-
 KS-0101	Insert	Live Video	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	-
 KS-0102	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	S095	-	-	-	n/a	rule	-	Continuity Camera of Apple (D-005); the header of the submenu names the device
-KS-0103	Insert	Record Audio	-	In	KXVI-47 S118	added	C2	-	planned	rule	-	-
+KS-0103	Insert	Record Audio	-	In	KXVI-47 S118	added	C2	Insert > Record Audio…	same	test	-	B-124-media AC-15 to AC-19
 KS-0104	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	Active with a cell of a table selected
 KS-0105	Insert	Formula > New Formula	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-0106	Insert	Equation…	Option-Cmd-E	In	KXVI-45 S113	added	C2	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
@@ -942,7 +942,7 @@ KS-0905	Guide: images, shapes and media	Add 3D objects	-	In	KXVI-40 S104	added	C
 KS-0906	Guide: images, shapes and media	Add lines and arrows	-	In	KOBJ-01 KXVI-39 S103	added	C2	-	planned	rule	-	-
 KS-0907	Guide: images, shapes and media	Animate, share, or save drawings	-	In	KXVI-41 S105	added	C2	-	planned	rule	-	A drawing comes from an iPhone or iPad; on the Mac the topic animates it (Line Draw), shares it and saves it as an image or a movie. S105 keeps the freehand drawing with the pointer
 KS-0908	Guide: images, shapes and media	Add video and audio	-	In	KOBJ-06 KOBJ-09 KXVI-46 S114 S115	added	C2	-	planned	rule	-	In 16.0 the topic adds the premium videos of the Content Hub, out of scope (S199); web video is out of scope too (S119)
-KS-0909	Guide: images, shapes and media	Record audio	-	In	KXVI-47 S118	added	C2	-	planned	rule	-	-
+KS-0909	Guide: images, shapes and media	Record audio	-	In	KXVI-47 S118	added	C2	Insert > Record Audio… opens a window with the time, the waveform and the button that records	same	test	-	B-124-media AC-15 to AC-20
 KS-0910	Guide: images, shapes and media	Edit video and audio	-	In	KOBJ-09 KOBJ-11 S114 S115	mapped	C2	-	planned	rule	-	-
 KS-0911	Guide: images, shapes and media	Add live video	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	-
 KS-0912	Guide: images, shapes and media	Set movie and image formats	-	In	KXVI-49 S121	added	C2	-	planned	rule	-	-

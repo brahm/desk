@@ -39,6 +39,8 @@ pub struct MediaGroup {
     transport: gtk::Box,
     play: gtk::Button,
     volume: Rc<SliderRow>,
+    /// Edit Recording, of a sound that Record Audio made.
+    recording: adw::ActionRow,
     /// Edit Movie or Edit Sound, closed at first.
     edit: adw::ExpanderRow,
     trim: Rc<TrimBar>,
@@ -144,6 +146,7 @@ impl MediaGroup {
             ))
             .build();
         let volume = SliderRow::written(&tr("Volume"), 0.0, 100.0, rows::PERCENT);
+        let recording = rows::command(&tr("Edit Recording"), &tr("Edit…"));
         let file = replace_file::row(editor.clone(), replace_file::Replaced::Media);
         let reduce = rows::command(&tr("Reduce Media"), &tr("Reduce"));
         let optimize = rows::command(&tr("Optimize for Phones and Tablets"), &tr("Optimize"));
@@ -155,6 +158,7 @@ impl MediaGroup {
                         file.upcast_ref(),
                         controls.upcast_ref(),
                         volume.row().upcast_ref(),
+                        recording.upcast_ref(),
                     ],
                 ),
                 group(tr("Playing"), &[edit.upcast_ref(), repeat.upcast_ref()]),
@@ -168,6 +172,7 @@ impl MediaGroup {
             transport,
             play,
             volume,
+            recording,
             edit,
             trim,
             start,
@@ -261,6 +266,17 @@ impl MediaGroup {
             if old.is_some_and(|old| old != new) {
                 editor.change_media("Description", |media| media.description = new);
             }
+        });
+        let of = self.editor.clone();
+        self.recording.connect_activated(move |row| {
+            let selected = of().and_then(|editor| editor.selected_media());
+            let Some((_, media)) = selected else { return };
+            let of = of.clone();
+            crate::record_dialog::edit(row, crate::recorder::MICROPHONE, media, move |new| {
+                if let Some(editor) = of() {
+                    editor.change_media("Edit Recording", |media| *media = new);
+                }
+            });
         });
         let weak = Rc::downgrade(self);
         self.reduce.connect_activated(move |row| {
@@ -389,6 +405,8 @@ impl MediaGroup {
         self.play.set_tooltip_text(Some(&label));
         labelled(&self.play, &label);
         self.volume.show(f64::from(media.volume));
+        self.recording
+            .set_visible(crate::recorder::is_recording(media));
         if self.length(media).is_none() {
             self.find_length(media);
         }
@@ -486,9 +504,9 @@ mod tests {
     }
 
     #[test]
-    fn b124_media_ac2_to_ac8_t165_s114_the_movie_and_sound_tabs() {
+    fn b124_media_ac2_to_ac8_and_ac20_t165_s114_s118_the_movie_and_sound_tabs() {
         crate::with_gtk(|| {
-            // On a page, on a sheet and on a slide.
+            // On a page, on a sheet and on a slide (T165, S114, S118).
             for document in [
                 Document::new_word_processing(),
                 Document::new_spreadsheet("Sheet", "Table"),
@@ -574,6 +592,13 @@ mod tests {
         assert_eq!(pane.edit.title(), "Edit Sound");
         assert!(!pane.poster.row().get_visible());
         assert_eq!(pane.file.subtitle().unwrap(), "MP3");
+        // Edit Recording is of a sound that Record Audio made (AC-20).
+        assert!(!pane.recording.get_visible());
+        let recording = crate::record_dialog::recorded(&[1_000; 44_100]).unwrap();
+        editor.insert_media(recording, None);
+        show();
+        assert!(pane.recording.get_visible());
+        assert_eq!(pane.file.subtitle().unwrap(), "Audio Recording.wav");
 
         // A frame looked for in one movie never goes to the next.
         editor.insert_media(movie(), None);

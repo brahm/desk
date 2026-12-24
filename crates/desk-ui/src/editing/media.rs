@@ -38,6 +38,7 @@ impl TextEditor {
         let (page, frame) = self.placed_frame(|room| media_size(&media, room), at);
         self.leave_story(None);
         let selection = self.selection();
+        let recording = crate::recorder::is_recording(&media);
         let name = if media.is_sound() {
             "Insert Sound"
         } else {
@@ -53,8 +54,9 @@ impl TextEditor {
         match result {
             Ok(id) => {
                 self.select_new_object(selection, id);
-                // Made smaller once it is in, as the preference asks (W119).
-                if crate::preferences::get().optimize_media {
+                // Made smaller once it is in, as the preference asks (W119);
+                // but Edit Recording could not open a recording then.
+                if crate::preferences::get().optimize_media && !recording {
                     self.optimize_media(id, |_| {});
                 }
             }

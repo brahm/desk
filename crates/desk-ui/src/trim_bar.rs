@@ -50,7 +50,7 @@ impl Times {
 
     /// The mark nearest `x` of a bar `width` wide, if one is within
     /// reach.
-    fn mark_at(self, x: f64, width: f64) -> Option<Mark> {
+    pub fn mark_at(self, x: f64, width: f64) -> Option<Mark> {
         let near = |ms: u32| (x_of(ms, self.length, width) - x).abs();
         [
             (Mark::Start, near(self.start)),
@@ -64,7 +64,7 @@ impl Times {
 }
 
 /// Where a time is on a bar `width` wide.
-fn x_of(ms: u32, length: u32, width: f64) -> f64 {
+pub fn x_of(ms: u32, length: u32, width: f64) -> f64 {
     let part = if length == 0 {
         0.0
     } else {
@@ -74,10 +74,26 @@ fn x_of(ms: u32, length: u32, width: f64) -> f64 {
 }
 
 /// The time at `x` of a bar `width` wide.
-fn ms_at(x: f64, length: u32, width: f64) -> u32 {
+pub fn ms_at(x: f64, length: u32, width: f64) -> u32 {
     let room = (width - 2.0 * SIDE).max(1.0);
     let part = ((x - SIDE) / room).clamp(0.0, 1.0);
     (part * f64::from(length)).round() as u32
+}
+
+/// Adds a rectangle, as its left, its top, its width and its height, with
+/// round corners of radius `r` to the path.
+pub fn rounded(cr: &gtk::cairo::Context, (x, y, w, h): (f64, f64, f64, f64), r: f64) {
+    cr.new_sub_path();
+    for (cx, cy, quarter) in [
+        (x + w - r, y + r, -1.0),
+        (x + w - r, y + h - r, 0.0),
+        (x + r, y + h - r, 1.0),
+        (x + r, y + r, 2.0),
+    ] {
+        let from = quarter * std::f64::consts::FRAC_PI_2;
+        cr.arc(cx, cy, r, from, from + std::f64::consts::FRAC_PI_2);
+    }
+    cr.close_path();
 }
 
 /// What a drag of a mark calls, with the mark and its time.
@@ -195,20 +211,6 @@ impl TrimBar {
             return;
         };
         let x = |ms: u32| x_of(ms, times.length, width);
-        let rounded = |x: f64, y: f64, w: f64, r: f64| {
-            let h = height - 2.0 * y;
-            cr.new_sub_path();
-            for (cx, cy, quarter) in [
-                (x + w - r, y + r, -1.0),
-                (x + w - r, y + h - r, 0.0),
-                (x + r, y + h - r, 1.0),
-                (x + r, y + r, 2.0),
-            ] {
-                let from = quarter * std::f64::consts::FRAC_PI_2;
-                cr.arc(cx, cy, r, from, from + std::f64::consts::FRAC_PI_2);
-            }
-            cr.close_path();
-        };
         let paint = |color: gtk::gdk::RGBA, alpha: f64| {
             let [r, g, b] = [color.red(), color.green(), color.blue()].map(f64::from);
             cr.set_source_rgba(r, g, b, alpha);
@@ -217,12 +219,12 @@ impl TrimBar {
         // The whole length, and the part that plays between its handles.
         let accent = adw::StyleManager::default().accent_color_rgba();
         let (start, stop) = (x(times.start), x(times.stop));
-        rounded(0.0, 6.0, width, 6.0);
+        rounded(cr, (0.0, 6.0, width, height - 12.0), 6.0);
         paint(area.color(), 0.12);
         cr.rectangle(start, 6.0, stop - start, height - 12.0);
         paint(accent, 0.3);
         for at in [start, stop] {
-            rounded(at - 4.0, 2.0, 8.0, 4.0);
+            rounded(cr, (at - 4.0, 2.0, 8.0, height - 4.0), 4.0);
             paint(accent, 1.0);
         }
     }

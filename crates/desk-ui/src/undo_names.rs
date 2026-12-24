@@ -245,6 +245,7 @@ const NAMES: &[&str] = &[
     n_("Volume"),
     n_("Reduce File Size"),
     n_("Reduce Media"),
+    n_("Edit Recording"),
     n_("Reflection"),
     n_("Reset Image"),
     n_("Reset Mask"),

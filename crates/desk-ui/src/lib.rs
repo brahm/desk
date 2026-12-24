@@ -58,6 +58,7 @@ mod gallery_pane;
 pub mod geometry;
 mod gradient_bar;
 mod graphic_pane;
+mod grip;
 mod headers_pane;
 pub mod i18n;
 pub mod import_warnings;
@@ -120,6 +121,7 @@ mod undo_names;
 mod versions;
 mod view;
 mod warnings;
+mod waveform;
 mod window;
 mod writing_tools;
 
