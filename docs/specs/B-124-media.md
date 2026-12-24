@@ -48,16 +48,19 @@ On the page (mockups 206 and 208, D-138):
   and as opaque as it is, under the objects that are over it. A click on a
   movie that plays pauses it where it is. A double click plays it.
 - AC-11. Controls has Rewind, Play and Fast Forward. Play is Pause while it
-  plays. Rewind and Fast Forward go five seconds, and stop at the start and
-  at the stop. They are off for a file that the player cannot read.
+  plays. While the pointer holds Rewind or Fast Forward, it goes twice as
+  fast as it plays, no farther than the start or the stop, and then plays on
+  if it played. A click on one goes nowhere. The keyboard, which does not
+  hold them, goes five seconds (D-153). They are off for a file that the
+  player cannot read.
 - AC-12. At its stop, or at the end of the file, it goes back to its start,
   and plays again when it repeats. It stops when another object is selected.
   To play it changes neither the document nor the steps to undo.
 - AC-13. A sound is a round dark button with a speaker. Selected, it has a
   blue ring and no handles, and it does not change its size. A click on the
   selected sound plays it and shows two bars, and the next one pauses it and
-  shows a triangle, which shows at its end too. A drag moves it and does not
-  play it.
+  shows a triangle, which shows at its end too. A light arc on its edge says
+  how much has played. A drag moves it and does not play it.
 - AC-14. A movie that moves with the text has three handles: at the right, at
   the bottom and at the corner between them. A movie that stays on the page
   has eight.
@@ -99,7 +102,8 @@ The context menu of a movie and of a sound (D-140):
   the text has the same menu, without Lock (PS-3279 to PS-3281, NS-1723,
   NS-1725, KS-0795, KS-1413).
 - AC-23. Duplicate copies an object that moves with the text too. The copy
-  stands after it, in the same line or in the same cell, and is selected. An
+  stands after it, in the same line or in the same cell, and is selected. That
+  of a sound on the page stands 30 points across and down (D-153). An
   arrow with Alt leaves no copy of it, as an arrow does not move it.
 
 Reduce File Size and the Media Browser:
@@ -116,13 +120,8 @@ Reduce File Size and the Media Browser:
 
 - Start Movie on Click and Play Movie Across Slides come with the slideshow,
   which is what follows them (B-291, S4).
-- What iWork 16.0 does where its guides do not say, read on the Mac: how far
-  Rewind and Fast Forward go, whether a movie goes on when something else is
-  selected, and what a paused sound shows (B-292, C2).
 - What Record Audio of iWork 16.0 does where its guide does not say, read on
   the Mac: how long a part recorded again may be, where the line goes after a
   recording, and how the waveform goes by (B-293, C2).
-- What the menu of a movie that moves with the text turns off in Pages 16.0,
-  and where Duplicate puts its copy, read on the Mac (B-294, C2).
 - Reapply Slide Layout to Object, in the menus of Desk Slides, comes with the
   layouts of slides (S1).

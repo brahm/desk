@@ -17,11 +17,16 @@ use gtk::prelude::*;
 
 use super::TextEditor;
 use super::objects::{find, on_text};
+use super::player::is_sound;
 use crate::view::Marquee;
 
 /// How far Duplicate puts the copy from the object, across and down, in
 /// points.
 pub(super) const COPY_OFFSET: f64 = 10.0;
+
+/// How far that of a sound goes, which is a small round button: as far as
+/// Pages 16.0 puts it (D-153).
+const SOUND_OFFSET: f64 = 30.0;
 
 /// The objects last copied in Desk, fixed on the page they were on, by
 /// its index, while the clipboard still holds what Desk put there.
@@ -451,8 +456,13 @@ impl TextEditor {
     /// right, in front of the others, and selects them (Edit ▸ Duplicate,
     /// OBJ-22). The copy of one in the line of the text stands after it.
     pub fn duplicate_objects(&self) {
-        let offset = Length::from_pt(COPY_OFFSET);
         self.arrange_objects("Duplicate", |edit, ids| {
+            let sound = |id: &NodeId| edit.document().objects().get(*id).is_some_and(is_sound);
+            let offset = Length::from_pt(if ids.iter().all(sound) {
+                SOUND_OFFSET
+            } else {
+                COPY_OFFSET
+            });
             edit.duplicate_objects(ids, offset, offset).map(Some)
         });
     }

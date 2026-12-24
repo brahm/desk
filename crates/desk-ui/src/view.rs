@@ -283,6 +283,9 @@ pub struct MediaButton {
     /// What it shows: a triangle, or two bars while a sound plays. A sound
     /// that has not played keeps its speaker.
     pub shows: Option<Playing>,
+    /// How much of a sound has played, from 0 to 1, as a light arc on its
+    /// edge (B-124-media AC-13).
+    pub progress: Option<f64>,
 }
 
 /// What a round button does when it is pressed.
@@ -1875,6 +1878,16 @@ fn draw_media_button(
         cr.set_source_rgba(0.12, 0.12, 0.13, 0.82);
     }
     cr.fill().ok();
+    if let Some(progress) = button.progress.filter(|p| *p > 0.0) {
+        let top = -std::f64::consts::FRAC_PI_2;
+        let to = top + progress * std::f64::consts::TAU;
+        cr.new_sub_path();
+        cr.arc(x, y, r * 0.92, top, to);
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.8);
+        cr.set_line_width(r * 0.1);
+        cr.stroke().ok();
+        cr.set_line_width(1.0);
+    }
     let s = r * 0.45;
     match shows {
         Playing::Play => {

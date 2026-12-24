@@ -7,7 +7,8 @@
 
 use std::cell::RefCell;
 
-use desk_model::{LayoutPagesClip, ModelError, SectionsClip};
+use desk_layout::DocumentLayout;
+use desk_model::{Document, LayoutPagesClip, ModelError, SectionsClip};
 
 use super::{Spot, TextEditor};
 
@@ -32,6 +33,34 @@ fn page_indices(indices: &[usize]) -> Vec<u32> {
         .collect()
 }
 
+/// The section of each page of a layout of a document, by its index.
+fn sections_of(document: &Document, layout: &DocumentLayout) -> Vec<usize> {
+    let ranges = document.section_ranges();
+    let mut last = 0;
+    let section = |page: &desk_layout::Page| {
+        if let Some(line) = page.lines.first() {
+            let of = |r: &std::ops::Range<usize>| r.contains(&line.paragraph);
+            last = ranges.iter().position(of).unwrap_or(last);
+        }
+        last
+    };
+    layout.pages.iter().map(section).collect()
+}
+
+/// The section of each page of a document, laid out as pages.
+fn section_pages(document: &Document) -> Vec<usize> {
+    sections_of(document, &crate::lay_out(document))
+}
+
+/// A copy of sections of the text with all on their pages.
+fn copied(document: &Document, indices: &[usize]) -> SectionsClip {
+    // The layout is spared when nothing stays on its page.
+    let pages = document
+        .has_objects_on_pages()
+        .then(|| section_pages(document));
+    document.copy_sections_with_pages(indices, &pages.unwrap_or_default())
+}
+
 /// Whether sections were cut or copied, to paste.
 pub fn has_sections_clip() -> bool {
     CLIP.with(|c| c.borrow().is_some())
@@ -52,20 +81,7 @@ impl TextEditor {
             return (0..pages).collect();
         }
         let state = self.state.borrow();
-        let ranges = Self::main_document(&state).section_ranges();
-        let layout = Self::main_layout(&state);
-        let mut out = Vec::with_capacity(layout.pages.len());
-        let mut last = 0;
-        for page in &layout.pages {
-            if let Some(line) = page.lines.first() {
-                last = ranges
-                    .iter()
-                    .position(|r| r.contains(&line.paragraph))
-                    .unwrap_or(last);
-            }
-            out.push(last);
-        }
-        out
+        sections_of(Self::main_document(&state), Self::main_layout(&state))
     }
 
     /// The page the cursor is on, in the body.
@@ -103,6 +119,7 @@ impl TextEditor {
         self.leave_story(None);
         let before = self.selection();
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
+            edit.know_pages(section_pages);
             let then = change(edit)?;
             let ranges = edit.document().section_ranges();
             let paragraph = ranges.get(then).or(ranges.last()).map_or(0, |r| r.start);
@@ -119,7 +136,7 @@ impl TextEditor {
             if document.page_setup().is_page_layout() {
                 Clip::Pages(document.copy_layout_pages(&page_indices(indices)))
             } else {
-                Clip::Sections(document.copy_sections(indices))
+                Clip::Sections(copied(document, indices))
             }
         };
         CLIP.with(|c| *c.borrow_mut() = Some(clip));
@@ -216,7 +233,7 @@ impl TextEditor {
             return;
         }
         if copy {
-            let clip = Self::main_document(&self.state.borrow()).copy_sections(indices);
+            let clip = copied(Self::main_document(&self.state.borrow()), indices);
             self.section_edit("Copy Sections", |edit| {
                 Ok(edit.paste_sections(before, &clip)?.start)
             });
@@ -353,6 +370,7 @@ impl TextEditor {
         let section = self.section_at_cursor();
         let name = name.to_owned();
         self.format_edit("Capture Pages", move |edit| {
+            edit.know_pages(section_pages);
             edit.capture_pages(&name, &[section])
         });
     }

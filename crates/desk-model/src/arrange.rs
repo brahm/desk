@@ -26,6 +26,19 @@ use crate::style::StyleId;
 use crate::text::Paragraph;
 use crate::transaction::Edit;
 
+/// Gives the section of each page of a document, by index, as a layout of
+/// it has them.
+pub type SectionPages = fn(&Document) -> Vec<usize>;
+
+/// How often the pages are looked for again until the objects that stay on
+/// them are on those of their sections, as the text that goes around them
+/// moves the pages.
+const LAYOUTS: usize = 3;
+
+/// An object that stays on its page, with the first paragraph of the
+/// section of the page, and how many pages of that section come before.
+type OnPage = (NodeId, NodeId, usize);
+
 /// Sections copied, to paste.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SectionsClip {
@@ -36,6 +49,9 @@ pub struct SectionsClip {
     /// The objects that move with its paragraphs, and those in their
     /// texts, which a paste copies too (OBJ-01, B-257).
     moving: Vec<Object>,
+    /// The objects that stay on its pages, and those in their texts, by the
+    /// page among those of the clip (B-257).
+    on_pages: Vec<Object>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -87,6 +103,7 @@ impl SectionsClip {
             .objects
             .iter()
             .chain(&self.moving)
+            .chain(&self.on_pages)
             .any(|o| o.every_paragraph().iter().any(|p| p.uses_style(id)))
     }
 
@@ -122,6 +139,7 @@ impl SectionsClip {
                 .collect(),
             objects: objects(&self.objects),
             moving: objects(&self.moving),
+            on_pages: objects(&self.on_pages),
         }
     }
 
@@ -236,8 +254,41 @@ impl Document {
         objects.filter(moves).cloned().collect()
     }
 
-    /// A copy of some sections, by index, in order.
+    /// The objects that stay on their pages, with their places in the
+    /// sections of `pages`. One past the last page is of the last section.
+    fn on_pages(&self, pages: &[usize]) -> Vec<OnPage> {
+        let Some(&last) = pages.last() else {
+            return Vec::new();
+        };
+        let ranges = self.section_ranges();
+        let place = |o: &Object| {
+            let Anchor::Page(page) = o.anchor else {
+                return None;
+            };
+            let section = pages.get(page as usize).copied().unwrap_or(last);
+            let start = pages.iter().position(|&s| s == section)?;
+            let first = self.body().get(ranges.get(section)?.start)?.id();
+            Some((o.id, first, page as usize - start))
+        };
+        self.objects().iter().filter_map(place).collect()
+    }
+
+    /// A copy of some sections, by index, in order, with what is in their
+    /// text and moves with it.
     pub fn copy_sections(&self, indices: &[usize]) -> SectionsClip {
+        self.copy_sections_with_pages(indices, &[])
+    }
+
+    /// Whether an object stays on a page, and does not move with the text.
+    pub fn has_objects_on_pages(&self) -> bool {
+        let on_a_page = |object: &Object| matches!(object.anchor, Anchor::Page(_));
+        self.objects().iter().any(on_a_page)
+    }
+
+    /// A copy of some sections, by index, in order, and of the objects that
+    /// stay on their pages, where `pages` has the section of each page
+    /// (B-257).
+    pub fn copy_sections_with_pages(&self, indices: &[usize], pages: &[usize]) -> SectionsClip {
         let ranges = self.section_ranges();
         let mut indices: Vec<usize> = indices
             .iter()
@@ -246,6 +297,7 @@ impl Document {
             .collect();
         indices.sort_unstable();
         indices.dedup();
+        let taken = indices.clone();
         let mut sections = Vec::new();
         for k in indices {
             let range = &ranges[k];
@@ -282,11 +334,31 @@ impl Document {
             sections,
             objects: Vec::new(),
             moving: Vec::new(),
+            on_pages: Vec::new(),
         };
         clip.objects = self.marked_objects(&clip.marked());
         clip.moving = self.moving_with(&clip.paragraph_ids());
         let inner = self.objects_in_texts_of(&clip.moving);
         clip.moving.extend(inner);
+        // The first page of each section among those of the clip.
+        let mut start = 0;
+        let mut starts = HashMap::new();
+        for (section, k) in clip.sections.iter().zip(taken) {
+            let first = section.paragraphs.first().map(Paragraph::id);
+            starts.extend(first.map(|id| (id, start)));
+            start += pages.iter().filter(|&&s| s == k).count();
+        }
+        for (id, first, page) in self.on_pages(pages) {
+            if let (Some(start), Some(object)) = (starts.get(&first), self.objects().get(id)) {
+                let page = u32::try_from(start + page).unwrap_or(u32::MAX);
+                clip.on_pages.push(Object {
+                    anchor: Anchor::Page(page),
+                    ..object.clone()
+                });
+            }
+        }
+        let inner = self.objects_in_texts_of(&clip.on_pages);
+        clip.on_pages.extend(inner);
         clip
     }
 }
@@ -397,17 +469,76 @@ impl Edit {
     /// Deletes some sections, by index (TXT-02, EST-17). Deleting every
     /// section leaves one empty paragraph.
     pub fn delete_sections(&mut self, indices: &[usize]) -> Result<(), ModelError> {
-        let clip = self.document().copy_sections(indices);
+        let pages = self.section_pages();
+        let clip = self.document().copy_sections_with_pages(indices, &pages);
+        let on_pages = self.document().on_pages(&pages);
         let marked = clip.marked();
-        // Those that move with its text go with it, the locked ones too.
-        let moving: Vec<NodeId> = (clip.moving.iter())
+        // Those that move with its text and those on its pages go with it,
+        // the locked ones too.
+        let moving: Vec<NodeId> = (clip.moving.iter().chain(&clip.on_pages))
             .filter(|o| o.anchor != Anchor::InText)
             .map(|o| o.id)
             .collect();
         self.lock_objects(&moving, false)?;
         self.delete_objects(&moving)?;
         self.remove_sections(indices)?;
-        self.remove_unmarked_objects(&marked)
+        self.remove_unmarked_objects(&marked)?;
+        self.follow_sections(&on_pages)
+    }
+
+    /// Says how the pages of the document are found, so that the objects
+    /// that stay on their page go with it when sections move (B-257).
+    /// Without it they stay on the page of the same number.
+    pub fn know_pages(&mut self, pages: SectionPages) {
+        self.pages = Some(pages);
+    }
+
+    /// The section of each page; none when no one said how to find them.
+    pub(crate) fn section_pages(&self) -> Vec<usize> {
+        match self.pages {
+            Some(pages) if self.document().has_objects_on_pages() => pages(self.document()),
+            _ => Vec::new(),
+        }
+    }
+
+    /// Puts objects that stay on their pages on those of their sections,
+    /// after the sections moved. Those that are gone stay gone.
+    fn follow_sections(&mut self, on_pages: &[OnPage]) -> Result<(), ModelError> {
+        if on_pages.is_empty() {
+            return Ok(());
+        }
+        for _ in 0..LAYOUTS {
+            let starts = self.section_starts();
+            let mut changed = false;
+            for (id, first, page) in on_pages {
+                let Some(start) = starts.get(first) else {
+                    continue;
+                };
+                let anchor = Anchor::Page(u32::try_from(start + page).unwrap_or(u32::MAX));
+                let object = self.document().objects().get(*id);
+                let Some(object) = object.filter(|o| o.anchor != anchor).cloned() else {
+                    continue;
+                };
+                self.untracked(|edit| edit.replace_object(Object { anchor, ..object }))?;
+                changed = true;
+            }
+            if !changed {
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    /// The first page of each section, by the first paragraph of it.
+    fn section_starts(&self) -> HashMap<NodeId, usize> {
+        let pages = self.pages.map(|pages| pages(self.document()));
+        let pages = pages.unwrap_or_default();
+        let ranges = self.document().section_ranges();
+        let start = |(section, range): (usize, &Range<usize>)| {
+            let first = self.document().body().get(range.start)?.id();
+            Some((first, pages.iter().position(|&s| s == section)?))
+        };
+        ranges.iter().enumerate().filter_map(start).collect()
     }
 
     /// Deletes some sections, and leaves the objects in their text.
@@ -489,6 +620,7 @@ impl Edit {
         before: usize,
         clip: &SectionsClip,
     ) -> Result<Range<usize>, ModelError> {
+        let on_pages = self.document().on_pages(&self.section_pages());
         let (pasted, paragraphs) = self.paste_text_of(before, clip)?;
         let mut moving = clip.moving.clone();
         for object in &mut moving {
@@ -497,6 +629,23 @@ impl Edit {
             }
         }
         self.add_copies(&moving)?;
+        self.follow_sections(&on_pages)?;
+        let first = clip.first_paragraphs().next().map(Paragraph::id);
+        let first = first.and_then(|id| paragraphs.get(&id));
+        if !clip.on_pages.is_empty()
+            && let Some(start) = first.and_then(|id| self.section_starts().get(id).copied())
+        {
+            let start = u32::try_from(start).unwrap_or(u32::MAX);
+            let mut copied = clip.on_pages.clone();
+            for object in &mut copied {
+                if let Anchor::Page(page) = &mut object.anchor {
+                    *page = page.saturating_add(start);
+                }
+            }
+            self.add_copies(&copied)?;
+            // The text goes around them, and may take other pages.
+            self.follow_sections(&on_pages)?;
+        }
         Ok(pasted)
     }
 
@@ -592,7 +741,8 @@ impl Edit {
     /// Duplicates some sections, each copy after the last of them, and
     /// gives the indices of the copies.
     pub fn duplicate_sections(&mut self, indices: &[usize]) -> Result<Range<usize>, ModelError> {
-        let clip = self.document().copy_sections(indices);
+        let pages = self.section_pages();
+        let clip = self.document().copy_sections_with_pages(indices, &pages);
         let after = indices.iter().max().map_or(0, |k| k + 1);
         self.paste_sections(after, &clip)
     }
@@ -612,6 +762,7 @@ impl Edit {
         if clip.len() == count {
             return Ok(0..count);
         }
+        let mut on_pages = self.document().on_pages(&self.section_pages());
         self.remove_sections(indices)?;
         let (moved, paragraphs) = self.paste_text_of(before - gone, &clip)?;
         // The objects that moved with them do still.
@@ -623,6 +774,10 @@ impl Edit {
                 self.untracked(|edit| edit.replace_object(Object { anchor, ..object }))?;
             }
         }
+        for (_, first, _) in &mut on_pages {
+            *first = paragraphs.get(first).copied().unwrap_or(*first);
+        }
+        self.follow_sections(&on_pages)?;
         Ok(moved)
     }
 }
@@ -734,6 +889,90 @@ mod tests {
             .unwrap();
         assert_eq!(texts(&document), ["A", "B"]);
         assert_eq!(with(&document), [(now[2].0, "B".into())]);
+    }
+
+    /// Two pages for the section of B, and one for each other.
+    fn pages(document: &Document) -> Vec<usize> {
+        let texts = texts(document).into_iter().enumerate();
+        let two = |(k, text): (usize, String)| vec![k; if text == "B" { 2 } else { 1 }];
+        texts.flat_map(two).collect()
+    }
+
+    /// W098.
+    #[test]
+    fn b257_the_objects_that_stay_on_a_page_go_with_it() {
+        let mut document = three();
+        let frame = crate::Frame::from_pt(10.0, 20.0, 30.0, 40.0);
+        let ids = document
+            .transact("Shapes", |edit| {
+                let mut ids = Vec::new();
+                for page in 0..4 {
+                    let id = edit.new_id();
+                    let mut shape = Object::new(id, crate::Shape::Rectangle.into(), frame);
+                    shape.anchor = Anchor::Page(page);
+                    shape.locked = page == 2;
+                    edit.add_object(shape)?;
+                    ids.push(id);
+                }
+                Ok(ids)
+            })
+            .unwrap()
+            .0;
+        // Whose object is on each page.
+        let on = |document: &Document| -> Vec<(u32, usize)> {
+            let page = |o: &Object| match o.anchor {
+                Anchor::Page(page) => page,
+                _ => panic!("{:?}", o.anchor),
+            };
+            let whose = |o: &Object| ids.iter().position(|id| *id == o.id).unwrap_or(9);
+            let mut all: Vec<_> = (document.objects().iter())
+                .map(|o| (page(o), whose(o)))
+                .collect();
+            all.sort_unstable();
+            all
+        };
+        let start = document.clone();
+        // A and the two pages of B give way to C.
+        let (_, moved) = document
+            .transact("Move", |edit| {
+                edit.know_pages(pages);
+                edit.move_sections(&[2], 0)
+            })
+            .unwrap();
+        assert_eq!(texts(&document), ["C", "A", "B"]);
+        assert_eq!(on(&document), [(0, 3), (1, 0), (2, 1), (3, 2)]);
+        document.revert(&moved).unwrap();
+        assert_eq!(document, start);
+        // B copied after itself: copies of its two, and C goes on.
+        document
+            .transact("Duplicate", |edit| {
+                edit.know_pages(pages);
+                edit.duplicate_sections(&[1])
+            })
+            .unwrap();
+        assert_eq!(
+            on(&document),
+            [(0, 0), (1, 1), (2, 2), (3, 9), (4, 9), (5, 3)]
+        );
+        // Deleted, its objects go with it, the locked one too.
+        document
+            .transact("Delete", |edit| {
+                edit.know_pages(pages);
+                edit.delete_sections(&[0, 1])
+            })
+            .unwrap();
+        assert_eq!(texts(&document), ["B", "C"]);
+        assert_eq!(on(&document), [(0, 9), (1, 9), (2, 3)]);
+        // Captured and inserted before C.
+        document
+            .transact("Capture", |edit| {
+                edit.know_pages(pages);
+                edit.capture_pages("Two", &[0])?;
+                edit.insert_captured_pages("Two", 1)
+            })
+            .unwrap();
+        assert_eq!(texts(&document), ["B", "B", "C"]);
+        assert_eq!(on(&document), [(0, 9), (1, 9), (2, 9), (3, 9), (4, 3)]);
     }
 
     #[test]
