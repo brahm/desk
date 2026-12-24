@@ -309,7 +309,7 @@ Alinhamento, espaçamento, tabulações e bordas, listas de todo tipo, e colunas
 
 ### Alinhamento, espaçamento e recuos
 
-O grupo *Alinhamento* da aba Estilo alinha os parágrafos à esquerda, ao centro ou à direita, ou os justifica; o botão ao lado define a direção do parágrafo, da direita para a esquerda ou da esquerda para a direita. Os botões de *Recuo* movem o parágrafo, ou o item de uma lista, um passo para dentro ou para fora. *Espaçamento* define o espaço entre linhas, em linhas ou em pontos com *No mínimo*, *Exatamente* e *Entre*, e o espaço antes e depois. A aba *Layout* tem os recuos, as tabulações, e as bordas, os filetes e o fundo dos parágrafos. Você também pode arrastar os recuos e as tabulações na régua.
+O grupo *Alinhamento* da aba Estilo alinha os parágrafos à esquerda, ao centro ou à direita, ou os justifica; o botão ao lado define a direção do parágrafo, da direita para a esquerda ou da esquerda para a direita. Os botões de *Recuo* movem o parágrafo, ou o item de uma lista, um passo para dentro ou para fora. *Espaçamento* define o espaço entre linhas, em linhas ou em pontos com *No mínimo*, *Exatamente* e *Entre*, e o espaço antes e depois. A aba *Layout* tem os recuos, as tabulações, com o alinhamento, o preenchimento e o caractere decimal, e as colunas. Em *Fundo e bordas*, *Borda* escolhe a linha, e os botões de *Lados* a põem acima, abaixo, à esquerda, à direita ou em volta; *Cantos Arredondados* vale com a borda em volta. Você também pode arrastar os recuos e as tabulações na régua.
 
 ### Listas
 

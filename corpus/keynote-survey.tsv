@@ -335,16 +335,16 @@ KS-0298	Format: text	Style: the gear of the advanced options (character spacing,
 KS-0299	Format: text	Style: Character Styles, None at first	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	planned	rule	-	-
 KS-0300	Format: text	Style: Text Color, a menu of colour, gradient and image fill with a well	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Font > Fill, Text Color and Ready Fills	planned	rule	-	-
 KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left	planned	rule	-	-
-KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	-	planned	rule	-	-
+KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	Style tab > Alignment > Indent	same	test	-	B-125-text-panes AC-5 and AC-6 (D-180)
 KS-0303	Format: text	Style: vertical alignment, Top, Middle, Bottom	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
 KS-0304	Format: text	Style: Spacing, with the menu Lines and its value, Before Paragraph, After Paragraph	-	In	KTXT-07 S088	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
 KS-0305	Format: text	Style: Bullets & Lists, with the list style None, the kind No Bullets, and Indent of the bullet and of the text	-	In	KTXT-04 KXVI-19 S083 S092	added	C3	Text tab > Bullets & Numbering > List	planned	rule	-	-
 KS-0306	Format: text	Layout: Columns, a counter with its detail	-	In	KTXT-08 S094	mapped	C3	Format > Columns > 1 to 4 Columns, in Search Commands	planned	rule	-	-
 KS-0307	Format: text	Layout: Text Inset	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
-KS-0308	Format: text	Layout: Indents (First, Left, Right)	-	In	KTXT-07 S089	mapped	C3	-	planned	rule	-	-
-KS-0309	Format: text	Layout: Tabs (Default Spacing and the table of stops)	-	In	KTXT-07 S089	mapped	C3	-	planned	rule	-	-
-KS-0310	Format: text	Layout: Paragraph Borders, with the kind of line, colour, width, positions, Border Offset and Rounded Corners	-	In	KXVI-28 S090	added	C3	-	planned	rule	-	-
-KS-0311	Format: text	Layout: Paragraph Background	-	In	KXVI-28 S090	added	C3	-	planned	rule	-	-
+KS-0308	Format: text	Layout: Indents (First, Left, Right)	-	In	KTXT-07 S089	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
+KS-0309	Format: text	Layout: Tabs (Default Spacing and the table of stops)	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops: Add Tab Stop, Default Tabs, Decimal Character and a row for each stop	same	test	-	B-125-text-panes AC-10 and AC-11
+KS-0310	Format: text	Layout: Paragraph Borders, with the kind of line, colour, width, positions, Border Offset and Rounded Corners	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
+KS-0311	Format: text	Layout: Paragraph Background	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Paragraph Background	same	test	-	B-125-text-panes AC-14
 KS-0312	Format: text	Shrink Text to Fit, for the placeholders of title and body	-	In	KTXT-03 S065	mapped	S2	-	planned	rule	-	Read in the guide; the box read on the screen was a free text box
 KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C3	Text tab > More > Drop Cap, with Drop Cap Styles	planned	rule	-	Read in the guide of 16.0 (Add drop caps); in Numbers 16.0 it shows for the text of a shape and not for a text box that grows with its text
 KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 432 points on the slide, as tall as its text	same	test	-	B-169 AC-30, D-178
@@ -980,14 +980,14 @@ KS-0943	Guide: text	Format fractions automatically	-	In	KXVI-25 S073	added	C3	-	
 KS-0944	Guide: text	Create and use character styles	-	In	KXVI-18 S082	added	C3	-	planned	rule	-	-
 KS-0945	Guide: text	Format dashes and quotation marks	-	In	KTXT-10 S074	mapped	C3	-	planned	rule	-	-
 KS-0946	Guide: text	Format Chinese, Japanese, or Korean text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
-KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	-	planned	rule	-	-
+KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops > Add Tab Stop	same	test	-	B-125-text-panes AC-10
 KS-0948	Guide: text	Align text; Adjust line spacing	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
 KS-0949	Guide: text	Format text into columns	-	In	KTXT-08 S094	mapped	C3	-	planned	rule	-	-
 KS-0950	Guide: text	Format lists	-	In	KTXT-04 KXVI-19 KXVI-29 S091 S092 S093 S083	added	C3	-	planned	rule	-	-
 KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	-	planned	rule	-	The text background of the Text tab
 KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert > Equation…	same	test	-	W104
 KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	Popover of the link	same	test	-	B-169 AC-8 to AC-13
-KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	-	planned	rule	-	-
+KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Border and Sides	same	test	-	B-125-text-panes AC-13 and AC-14 (D-181)
 KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	-	planned	rule	-	-
 KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	-	planned	rule	-	-
 KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Resize rows and columns	-	In	KTAB-04 KTAB-05 S123	mapped	C4	-	planned	rule	-	-

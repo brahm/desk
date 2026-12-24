@@ -241,6 +241,7 @@ impl Cut {
                     index: self.counts[paragraph],
                     line,
                     origin: placed.origin,
+                    around: placed.around.clone(),
                 });
                 self.counts[paragraph] += 1;
             }

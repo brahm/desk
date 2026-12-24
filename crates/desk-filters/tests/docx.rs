@@ -7,8 +7,11 @@
 
 use std::io::{Cursor, Read, Write};
 
-use desk_filters::{DocxExtras, read_odt, write_docx};
-use desk_model::{Document, Frame, Object, ObjectKind, Picture, Position};
+use desk_filters::{DocxExtras, read_docx, read_odt, write_docx};
+use desk_model::{
+    BorderSides, Document, Frame, Length, Object, ObjectKind, ParaAttrs, ParaBorder, Picture,
+    Position,
+};
 
 fn odt(content: &str) -> Vec<u8> {
     let mut bytes = Vec::new();
@@ -398,4 +401,53 @@ fn exp_06_fields_in_changes_and_bookmark_names_follow_word() {
     assert!(body.contains("page two"), "{body}");
     assert!(!body.contains("desk:page"), "{body}");
     assert!(!part(&parts, "word/_rels/document.xml.rels").contains("desk:page"));
+}
+
+/// FMT-21: Word keeps each side of a paragraph that has a line, alone or
+/// with others, and Desk reads the same sides back.
+#[test]
+fn fmt_21_the_sides_with_a_line_go_to_word() {
+    for bits in 1..16 {
+        let border = ParaBorder {
+            sides: BorderSides {
+                above: bits & 1 != 0,
+                below: bits & 2 != 0,
+                left: bits & 4 != 0,
+                right: bits & 8 != 0,
+            },
+            width: Length::from_points(3),
+            offset: Length::from_points(9),
+            ..ParaBorder::default()
+        };
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Lines", |edit| {
+                let start = edit.document().start();
+                let end = edit.insert_text(start, "Text")?;
+                let attrs = ParaAttrs {
+                    border: Some(border),
+                    ..ParaAttrs::default()
+                };
+                edit.set_paragraph_attrs(start, end, &attrs)
+            })
+            .unwrap();
+        let bytes = write_docx(&document, &DocxExtras::default()).unwrap();
+        let parts = parts(&bytes);
+        let body = part(&parts, "word/document.xml");
+        let lines = body.split("w:pBdr>").nth(1).unwrap();
+        for (tag, on) in [
+            ("<w:top ", border.sides.above),
+            ("<w:bottom ", border.sides.below),
+            ("<w:left ", border.sides.left),
+            ("<w:right ", border.sides.right),
+        ] {
+            assert_eq!(lines.contains(tag), on, "{tag} of {lines}");
+        }
+        let read = read_docx(&bytes).unwrap();
+        let paragraph = read.body().get(0).unwrap();
+        let format = read
+            .styles()
+            .resolve_paragraph(paragraph.style(), paragraph.attrs());
+        assert_eq!(format.border.sides, border.sides);
+    }
 }

@@ -309,7 +309,7 @@ Alignment, spacing, tabs and borders, lists of every kind, and columns.
 
 ### Alignment, spacing and indents
 
-The *Alignment* group of the Style tab aligns paragraphs to the left, centre or right, or justifies them; the button beside them sets the direction of the paragraph, right to left or left to right. The buttons of *Indent* move the paragraph, or the item of a list, one step in or out. *Spacing* sets the line spacing, in lines or in points with *At Least*, *Exactly* and *Between*, and the space before and after. The *Layout* tab has the indents, the tab stops, and the borders, rules and background of paragraphs. You can also drag the indents and tabs on the ruler.
+The *Alignment* group of the Style tab aligns paragraphs to the left, centre or right, or justifies them; the button beside them sets the direction of the paragraph, right to left or left to right. The buttons of *Indent* move the paragraph, or the item of a list, one step in or out. *Spacing* sets the line spacing, in lines or in points with *At Least*, *Exactly* and *Between*, and the space before and after. The *Layout* tab has the indents, the tab stops with their alignment, their leader and the decimal character, and the columns. Under *Background and Borders*, *Border* chooses the line, and the buttons of *Sides* put it above, below, on the left, on the right or around; *Rounded Corners* works with a border around. You can also drag the indents and tabs on the ruler.
 
 ### Lists
 

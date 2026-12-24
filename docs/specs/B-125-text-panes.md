@@ -45,10 +45,33 @@ The Style tab (mockup 10 of each app, and 403):
 - AC-9. A gradient of two colors has the row Reverse Colors, and Gradient
   Angle has the buttons Down and Right, for 270 and 0 degrees.
 
+The Layout tab (mockups writer/11 and writer/404, tables/25 and slides/12):
+
+- AC-10. Indents has First Line, Left and Right. Tab Stops has the row Add Tab Stop, Default Tabs and Decimal
+  Character, and a row for each stop, which opens its position, its
+  alignment, its leader and the button that removes it.
+- AC-11. Decimal Character is one for all the stops of the paragraph, and is
+  off while there are none. A stop added takes it.
+- AC-12. With Equal Column Width off, Column 1, Gap 1, Column 2 and the others
+  have a row each, in place of Gap Between Columns.
+- AC-13. Border has None and the kinds of line. A line chosen comes above
+  first, as the guide of Pages 16.0 says. Sides, Line Color, Line Width,
+  Offset and Rounded Corners show with a line, and stay after the last side
+  goes off, so that another can be chosen.
+- AC-14. Above, Below, Left and Right are each on or off. Around is the four of
+  them, and its button alone is pressed then. A line on the left or on the
+  right stands out of the column by the offset. Lines that meet are drawn as
+  one, and the background goes up to them. Text in a box, in a shape, in a
+  header, in a caption and in a note has them as the body has.
+- AC-15. Rounded Corners is on with a border around only. It rounds the
+  corners of the line and of the background (D-181).
+- AC-16. A document keeps the sides and the corners, and so do the files of
+  ODF. A file of Word keeps the sides.
+
 ## Out of this item
 
-- The Layout tab, the More tab and the Text tab of a shape come in the next
-  pull requests of the part.
+- The More tab and the Text tab of a shape come in the next pull requests of
+  the part, and with them the columns of a text box.
 - Kinds of list, their pictures and their ready styles are part 6. The
   styles drawn in their looks are part 7.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -59,12 +82,12 @@ The Style tab (mockup 10 of each app, and 403):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7 and AC-8.
-- A test of the file for AC-7, and the corpus files of FMT-04 and FMT-14.
+  AC-4, AC-5, AC-7, AC-8, AC-11 and AC-13 to AC-15, and on a page for AC-12.
+- Tests of the file for AC-7 and AC-16, and the corpus files of FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
 ## Assumptions
 
 D-180 says what no reference shows: what a new outline looks like, how far
-an indent goes, and the measure that another kind of spacing starts with. A
-reading on the Mac settles them.
+an indent goes, and the measure that another kind of spacing starts with. D-181
+says it for the Layout tab. A reading on the Mac settles them.

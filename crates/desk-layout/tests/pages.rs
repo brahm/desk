@@ -7,7 +7,9 @@
 
 use std::sync::Arc;
 
-use desk_layout::{DocumentLayout, paginate, paginate_texts, paginate_texts_spaced};
+use desk_layout::{
+    DocumentLayout, PlacedBlock, PlacedLine, paginate, paginate_texts, paginate_texts_spaced,
+};
 use desk_model::{
     CharFormat, Columns, Document, Editor, LINE_BREAK, Layout, Length, PageSetup, ParaFormat,
     Section, SectionStart, Start,
@@ -936,6 +938,92 @@ fn obj_13_obj_16_fmt_13_fmt_19_text_boxes_flow_through_columns_and_sit_where_ask
     let bottom = paginate(&with_text_box(1, VerticalAlignment::Bottom, 3), &mut system);
     let line = &bottom.pages[0].objects[0].lines[0];
     assert!((line.bottom() - 295.0).abs() < 0.01);
+}
+
+/// B-125-text-panes AC-14 (T140, S090): the text of a box, of a header and
+/// of a note has the lines and the background of its paragraphs, which take
+/// the same space as in the body.
+#[test]
+fn fmt_21_text_out_of_the_body_has_its_borders() {
+    use desk_model::{
+        BorderSides, CharAttrs, FIELD_CHARACTER, Field, MarginKind, MarginPages, MarginPlace, Note,
+        ParaAttrs, ParaBorder, Paragraph, Run,
+    };
+    // A paragraph with nothing around it, one with a border, and another.
+    let text = |edit: &mut desk_model::Edit, sides: BorderSides| {
+        let style = edit.document().styles().default_paragraph();
+        [BorderSides::NONE, sides, BorderSides::NONE].map(|sides| {
+            let attrs = ParaAttrs {
+                border: Some(ParaBorder {
+                    sides,
+                    width: Length::from_points(2),
+                    offset: Length::from_points(4),
+                    ..ParaBorder::default()
+                }),
+                ..ParaAttrs::default()
+            };
+            Paragraph::from_runs(edit.new_id(), style, attrs, [Run::new("Text")]).unwrap()
+        })
+    };
+    let mut system = TextSystem::new();
+    // The lines of the three paragraphs in each place.
+    let mut laid = |sides: BorderSides| {
+        let mut document = with_text_box(1, desk_model::VerticalAlignment::Top, 1);
+        let mut boxed = document.objects().iter().next().unwrap().clone();
+        document
+            .transact("Lines", |edit| {
+                boxed.text_box_mut().unwrap().paragraphs = text(edit, sides).into();
+                edit.replace_object(boxed)?;
+                let header = MarginPlace::new(MarginKind::Header, MarginPages::Default);
+                let own = text(edit, sides);
+                edit.set_header_footer(header, own.to_vec())?;
+                let start = edit.document().start();
+                let end = edit.insert_text(start, &FIELD_CHARACTER.to_string())?;
+                let note = edit.new_id();
+                let mark = CharAttrs {
+                    field: Some(Some(Field::NoteMark { note })),
+                    ..CharAttrs::default()
+                };
+                edit.set_character_attrs(start, end, &mark)?;
+                let paragraphs = text(edit, sides).into();
+                let mark = None;
+                edit.set_note(
+                    note,
+                    Some(Note {
+                        id: note,
+                        mark,
+                        paragraphs,
+                    }),
+                )
+            })
+            .unwrap();
+        let mut page = paginate(&document, &mut system).pages.remove(0);
+        let boxed = page.objects.remove(0).lines;
+        [boxed, page.margin_lines, page.note_lines]
+    };
+    let plain = laid(BorderSides::NONE);
+    let around = laid(BorderSides::AROUND);
+    for (plain, around) in plain.iter().zip(&around) {
+        assert_eq!((plain.len(), around.len()), (3, 3));
+        let blocks =
+            |lines: &[PlacedLine]| PlacedBlock::of_lines(&lines.iter().collect::<Vec<_>>());
+        assert!(blocks(plain).is_empty());
+        let blocks = blocks(around);
+        let [block] = &blocks[..] else {
+            panic!("{blocks:?}")
+        };
+        assert!(block.first && block.last);
+        // Six points above the text and as many below it.
+        let near = |a: f32, b: f32| assert!((a - b).abs() < 0.01, "{a} is not {b}");
+        let apart = |lines: &[PlacedLine], n: usize| lines[n + 1].top() - lines[n].bottom();
+        near(apart(around, 0), apart(plain, 0) + 6.0);
+        near(apart(around, 1), apart(plain, 1) + 6.0);
+        near(block.text_top - block.top, 6.0);
+        near(block.bottom - block.text_bottom, 6.0);
+        near(block.text_top, around[1].top());
+        near(block.left, around[1].origin.0);
+        near(block.right - block.left, around[1].line.width);
+    }
 }
 
 #[test]

@@ -717,6 +717,7 @@ fn paragraph_properties(e: &Element) -> ParagraphProperties {
         padding_bottom: side("padding", "bottom").and_then(Length::parse),
         padding_left: side("padding", "left").and_then(Length::parse),
         padding_right: side("padding", "right").and_then(Length::parse),
+        border_rounded: e.attr(DESK, "border-rounded").map(|v| v == "true"),
         drop_cap: e.child(STYLE, "drop-cap").map(|d| DropCap {
             length: match d.attr(STYLE, "length") {
                 Some("word") => 0,

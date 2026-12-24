@@ -1121,45 +1121,43 @@ fn para_attrs(p: &odf::ParagraphProperties, t: &odf::TextProperties) -> ParaAttr
     }
 }
 
-/// The rules or border of a paragraph from its ODF borders: lines above
-/// and below are rules, and lines on all four sides a border.
+/// The lines of a paragraph from its ODF borders, all as the first that
+/// it has.
 fn para_border(p: &odf::ParagraphProperties) -> Option<ParaBorder> {
-    let sides = [p.border_top, p.border_bottom, p.border_left, p.border_right];
-    if sides.iter().all(Option::is_none) {
+    let sides = [
+        (p.border_top, p.padding_top),
+        (p.border_bottom, p.padding_bottom),
+        (p.border_left, p.padding_left),
+        (p.border_right, p.padding_right),
+    ];
+    if sides.iter().all(|(border, _)| border.is_none()) {
         return None;
     }
-    let line = |b: Option<odf::Border>| match b {
+    let is_line = |border: Option<odf::Border>| matches!(border, Some(odf::Border::Line { .. }));
+    let first = sides.iter().find_map(|(border, padding)| match border {
         Some(odf::Border::Line {
             width,
             style,
             color,
-        }) => Some((width, style, color)),
+        }) => Some((*width, *style, *color, *padding)),
         _ => None,
+    });
+    let Some((width, style, color, padding)) = first else {
+        return Some(ParaBorder::default());
     };
-    let [top, bottom, left, right] = sides.map(line);
-    let kind = match (
-        top.is_some(),
-        bottom.is_some(),
-        left.is_some() && right.is_some(),
-    ) {
-        (true, true, true) => BorderSides::Box,
-        (true, true, false) => BorderSides::AboveAndBelow,
-        (true, false, _) => BorderSides::Above,
-        (false, true, _) => BorderSides::Below,
-        (false, false, _) => return Some(ParaBorder::default()),
-    };
-    let (padding, first) = if top.is_some() {
-        (p.padding_top, top)
-    } else {
-        (p.padding_bottom, bottom)
-    };
-    let (width, style, color) = first?;
+    let [above, below, left, right] = sides.map(|(border, _)| is_line(border));
     Some(ParaBorder {
-        sides: kind,
+        sides: BorderSides {
+            above,
+            below,
+            left,
+            right,
+        },
         width: length(width),
         color: rgba(color),
         style: border_style(style),
         offset: padding.map_or(Length::ZERO, length),
+        rounded: p.border_rounded.unwrap_or(false),
     })
 }
 
@@ -1190,7 +1188,6 @@ fn odf_border(p: &mut odf::ParagraphProperties, border: &ParaBorder) {
         color: odf_color(border.color),
     };
     let sides = border.sides;
-    let boxed = sides == BorderSides::Box;
     let side = |on: bool| {
         if on {
             (Some(line), Some(odf_length(border.offset)))
@@ -1198,10 +1195,11 @@ fn odf_border(p: &mut odf::ParagraphProperties, border: &ParaBorder) {
             (Some(odf::Border::None), None)
         }
     };
-    (p.border_top, p.padding_top) = side(sides.above());
-    (p.border_bottom, p.padding_bottom) = side(sides.below());
-    (p.border_left, p.padding_left) = side(boxed);
-    (p.border_right, p.padding_right) = side(boxed);
+    (p.border_top, p.padding_top) = side(sides.above);
+    (p.border_bottom, p.padding_bottom) = side(sides.below);
+    (p.border_left, p.padding_left) = side(sides.left);
+    (p.border_right, p.padding_right) = side(sides.right);
+    p.border_rounded = border.rounded.then_some(true);
 }
 
 fn tab_stop(stop: &odf::TabStop) -> TabStop {

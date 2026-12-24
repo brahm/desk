@@ -87,13 +87,15 @@ struct StopRows {
     position: rows::SpinRow,
     alignment: rows::ComboRow,
     leader: rows::ComboRow,
-    decimal: rows::EntryRow,
 }
 
 /// The tab stops of the Inspector.
 pub struct TabStopsGroup {
     group: rows::Group,
+    add: gtk::Button,
     default_interval: rows::SpinRow,
+    /// The decimal separator of all the stops, as in iWork (PS-0392).
+    decimal: rows::EntryRow,
     rows: RefCell<Vec<StopRows>>,
     /// The stops shown.
     stops: RefCell<TabStops>,
@@ -105,22 +107,30 @@ pub struct TabStopsGroup {
 impl TabStopsGroup {
     /// The tab stops of the Inspector of a window.
     pub fn new(editor: EditorOf, units: Units) -> Rc<Self> {
-        let group = rows::Group::builder().title(tr("Tabs")).build();
+        let group = rows::Group::builder().title(tr("Tab Stops")).build();
         let add = gtk::Button::builder()
             .icon_name("list-add-symbolic")
             .tooltip_text(tr("Add Tab Stop"))
-            .css_classes(["flat"])
             .valign(gtk::Align::Center)
             .build();
         labelled(&add, &tr("Add Tab Stop"));
-        group.set_header_suffix(Some(&add));
+        let add_row = rows::ActionRow::builder().title(tr("Add Tab Stop")).build();
+        add_row.add_suffix(&add);
+        add_row.set_activatable_widget(Some(&add));
+        group.add(&add_row);
         let default_interval = rows::SpinRow::with_range(0.0, 1.0, 1.0);
         default_interval.set_title(&tr("Default Tabs"));
         group.add(&default_interval);
+        let decimal = rows::EntryRow::builder()
+            .title(tr("Decimal Character"))
+            .build();
+        group.add(&decimal);
 
         let this = Rc::new(Self {
             group,
+            add,
             default_interval,
+            decimal,
             rows: RefCell::new(Vec::new()),
             stops: RefCell::new(TabStops::none()),
             units: Cell::new(units),
@@ -142,7 +152,7 @@ impl TabStopsGroup {
             });
         });
         let weak = Rc::downgrade(&this);
-        add.connect_clicked(move |button| {
+        this.add.connect_clicked(move |button| {
             let Some(this) = weak.upgrade() else { return };
             let stops = this.stops.borrow().clone();
             // One unit past the last stop, or at the first default stop.
@@ -157,7 +167,36 @@ impl TabStopsGroup {
                 button.error_bell();
                 return;
             }
-            this.set_stops(stops.with(TabStop::left(position)));
+            let new = TabStop::left(position);
+            let decimal = stops.stops().first().map_or(new.decimal, |s| s.decimal);
+            this.set_stops(stops.with(TabStop { decimal, ..new }));
+        });
+        let weak = Rc::downgrade(&this);
+        this.decimal.connect_changed(move |entry| {
+            let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
+                return;
+            };
+            let old = this.stops.borrow().clone();
+            let Some(was) = old.stops().first().map(|stop| stop.decimal) else {
+                return;
+            };
+            // The new one is typed before or after the old one, or over it.
+            let Some(decimal) = entry.text().chars().find(|c| *c != was) else {
+                // The same one typed again stays alone in the field.
+                if entry.text().chars().count() > 1 {
+                    this.updating.set(true);
+                    entry.set_text(&was.to_string());
+                    this.updating.set(false);
+                }
+                return;
+            };
+            let new = old.stops().iter().fold(old.clone(), |all, stop| {
+                all.without(stop.position)
+                    .with(TabStop { decimal, ..*stop })
+            });
+            if new != old {
+                this.set_stops(new);
+            }
         });
         this
     }
@@ -208,12 +247,13 @@ impl TabStopsGroup {
             rows.alignment.set_selected(alignment as u32);
             let leader = LEADERS.iter().position(|l| *l == stop.leader).unwrap_or(0);
             rows.leader.set_selected(leader as u32);
-            let decimal = stop.decimal.to_string();
-            if rows.decimal.text() != decimal {
-                rows.decimal.set_text(&decimal);
-            }
-            rows.decimal
-                .set_visible(stop.alignment == TabAlignment::Decimal);
+        }
+        let first = stops.stops().first();
+        self.decimal.set_sensitive(first.is_some());
+        let decimal = first.map(|stop| stop.decimal.to_string());
+        let decimal = decimal.unwrap_or_default();
+        if self.decimal.text() != decimal {
+            self.decimal.set_text(&decimal);
         }
         self.update_titles(&stops);
         *self.stops.borrow_mut() = stops;
@@ -248,9 +288,6 @@ impl TabStopsGroup {
                 .title(tr("Alignment"))
                 .model(&string_list(ALIGNMENTS.map(alignment_name)))
                 .build();
-            let decimal = rows::EntryRow::builder()
-                .title(tr("Decimal Character"))
-                .build();
             let leader = rows::ComboRow::builder()
                 .title(tr("Leader"))
                 .model(&string_list(LEADERS.map(leader_name)))
@@ -265,7 +302,6 @@ impl TabStopsGroup {
             expander.add_suffix(&remove);
             expander.add_row(&position);
             expander.add_row(&alignment);
-            expander.add_row(&decimal);
             expander.add_row(&leader);
             self.group.add(&expander);
 
@@ -292,13 +328,6 @@ impl TabStopsGroup {
                 this.change(index, |s| s.leader = leader);
             });
             let weak = Rc::downgrade(self);
-            decimal.connect_changed(move |entry| {
-                let Some(this) = weak.upgrade() else { return };
-                if let Some(c) = entry.text().chars().next() {
-                    this.change(index, |s| s.decimal = c);
-                }
-            });
-            let weak = Rc::downgrade(self);
             remove.connect_clicked(move |_| {
                 let Some(this) = weak.upgrade() else { return };
                 let stops = this.stops.borrow().clone();
@@ -311,7 +340,6 @@ impl TabStopsGroup {
                 position,
                 alignment,
                 leader,
-                decimal,
             });
         }
     }
@@ -369,5 +397,37 @@ mod tests {
         assert_eq!(format_value(2.5, 2), "2.5");
         assert_eq!(format_value(3.0, 1), "3");
         assert_eq!(format_value(36.0, 0), "36");
+    }
+
+    /// B-125-text-panes AC-11 (T140, S089): one decimal character for all
+    /// the stops, off while there are none.
+    #[test]
+    fn t140_the_stops_share_their_decimal_character() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+                let held = editor.clone();
+                let group = TabStopsGroup::new(Rc::new(move || Some(held.clone())), Units::Points);
+                let stops = || {
+                    group.show(&editor.format().paragraph);
+                    let stops = editor.format().paragraph.tab_stops;
+                    let of = |stop: &TabStop| (stop.position.to_pt(), stop.decimal);
+                    stops.stops().iter().map(of).collect::<Vec<_>>()
+                };
+                assert_eq!(stops(), []);
+                assert!(!group.decimal.is_sensitive());
+                group.add.emit_clicked();
+                assert_eq!(stops(), [(36.0, '.')], "on a {surface}");
+                assert!(group.decimal.is_sensitive());
+                group.decimal.set_text(".,");
+                assert_eq!(stops(), [(36.0, ',')], "on a {surface}");
+                assert_eq!(group.decimal.text(), ",");
+                group.decimal.set_text(",,");
+                assert_eq!(group.decimal.text(), ",", "typed again");
+                group.add.emit_clicked();
+                assert_eq!(stops(), [(36.0, ','), (37.0, ',')], "on a {surface}");
+                group.decimal.set_text("");
+                assert_eq!(stops(), [(36.0, ','), (37.0, ',')], "on a {surface}");
+            });
+        });
     }
 }

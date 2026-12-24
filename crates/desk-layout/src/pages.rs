@@ -5,6 +5,7 @@
 
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::sync::Arc;
 
 use desk_model::{
     Document, Layout, MarginField, MarginKind, MarginPlace, PageSetup, ParaBorder, ParaFormat,
@@ -31,9 +32,76 @@ pub struct PlacedLine {
     /// Where the origin of the paragraph falls on the page, from the top
     /// left corner of the paper.
     pub origin: (f32, f32),
+    /// What is behind and around its paragraph. None when nothing is, and
+    /// for a line of the body, whose page has [`Page::blocks`].
+    pub around: Option<Around>,
+}
+
+/// What is behind and around the paragraph of a line that is not of the
+/// body: its background and its rules or border.
+#[derive(Clone, Debug)]
+pub struct Around {
+    /// Of the paragraph, shared by its lines.
+    paragraph: Arc<Surround>,
+    /// Whether the line is the first of the paragraph.
+    first: bool,
+    /// Whether it is the last.
+    last: bool,
+}
+
+#[derive(Debug)]
+struct Surround {
+    /// The width of the column of the text.
+    width: f32,
+    background: Option<Rgba>,
+    border: ParaBorder,
+}
+
+impl Around {
+    /// Around a line of a paragraph in a column of a width, by its index
+    /// and how many lines the paragraph has.
+    pub(crate) fn lines(
+        format: &ParaFormat,
+        width: f32,
+    ) -> impl Fn(usize, usize) -> Option<Self> + use<> {
+        let shows = format.background.is_some() || format.border.sides.any();
+        let paragraph = shows.then(|| {
+            Arc::new(Surround {
+                width,
+                background: format.background,
+                border: format.border,
+            })
+        });
+        move |line, count| {
+            Some(Self {
+                paragraph: paragraph.clone()?,
+                first: line == 0,
+                last: line + 1 == count,
+            })
+        }
+    }
+}
+
+/// The space that the rules above and below a paragraph take.
+pub(crate) fn rule_space(border: &ParaBorder) -> (f32, f32) {
+    let space = |on: bool| {
+        if on {
+            border.space().to_pt() as f32
+        } else {
+            0.0
+        }
+    };
+    (space(border.sides.above), space(border.sides.below))
 }
 
 impl PlacedLine {
+    /// The bottom of the line, below the space of the rule under its
+    /// paragraph, for a line that is not of the body.
+    pub fn outer_bottom(&self) -> f32 {
+        let last = self.around.as_ref().filter(|a| a.last);
+        self.bottom() + last.map_or(0.0, |a| rule_space(&a.paragraph.border).1)
+    }
+
     /// The top of the line on the page.
     pub fn top(&self) -> f32 {
         self.origin.1 + self.line.top
@@ -81,9 +149,52 @@ pub struct PlacedBlock {
 }
 
 impl PlacedBlock {
+    /// The parts of paragraphs that some lines have around them: one for
+    /// the lines of a paragraph in a column.
+    pub fn of_lines(lines: &[&PlacedLine]) -> Vec<Self> {
+        let mut blocks: Vec<Self> = Vec::new();
+        let mut before: Option<&PlacedLine> = None;
+        for &line in lines {
+            let Some(around) = &line.around else {
+                before = None;
+                continue;
+            };
+            let goes_on = before.is_some_and(|before| {
+                (before.around.as_ref())
+                    .is_some_and(|b| Arc::ptr_eq(&b.paragraph, &around.paragraph))
+                    && before.origin.0 == line.origin.0
+                    && before.top() <= line.top()
+            });
+            before = Some(line);
+            let paragraph = &around.paragraph;
+            let (above, below) = rule_space(&paragraph.border);
+            let bottom = line.bottom() + if around.last { below } else { 0.0 };
+            if let Some(block) = blocks.last_mut().filter(|_| goes_on) {
+                block.text_bottom = line.bottom();
+                block.bottom = bottom;
+                block.last |= around.last;
+                continue;
+            }
+            blocks.push(Self {
+                paragraph: line.paragraph,
+                top: line.top() - if around.first { above } else { 0.0 },
+                text_top: line.top(),
+                text_bottom: line.bottom(),
+                bottom,
+                left: line.origin.0,
+                right: line.origin.0 + paragraph.width,
+                first: around.first,
+                last: around.last,
+                background: paragraph.background,
+                border: paragraph.border,
+            });
+        }
+        blocks
+    }
+
     /// Whether anything is drawn for it.
     pub fn is_visible(&self) -> bool {
-        self.background.is_some() || self.border.sides != desk_model::BorderSides::None
+        self.background.is_some() || self.border.sides.any()
     }
 }
 
@@ -806,6 +917,9 @@ fn margin_shown(
         if i > 0 {
             y += after.max(format.space_before.to_pt() as f32);
         }
+        let (above, below) = rule_space(&format.border);
+        y += above;
+        let around = Around::lines(&format, width);
         let dy = y - first.top;
         let mut bottom = y;
         for (n, line) in laid.iter().enumerate() {
@@ -815,9 +929,10 @@ fn margin_shown(
                 index: n,
                 line: line.clone(),
                 origin: (0.0, dy),
+                around: around(n, laid.len()),
             });
         }
-        y = bottom;
+        y = bottom + below;
         after = format.space_after.to_pt() as f32;
     }
     (lines, y)
@@ -837,12 +952,7 @@ struct Block {
 impl Block {
     /// The space that the rule below takes, if there is one.
     fn below(&self) -> f32 {
-        let border = &self.format.border;
-        if border.sides.below() {
-            border.space().to_pt() as f32
-        } else {
-            0.0
-        }
+        rule_space(&self.format.border).1
     }
 
     /// The height of lines `a..b`.
@@ -1036,14 +1146,17 @@ pub(crate) fn paginate_with_footnotes(
     layout
 }
 
+/// A line of a note, with the offset of its paragraph from the top of the
+/// note and what is around the paragraph.
+pub(crate) type NoteLine = (Line, f32, Option<Around>);
+
 /// The footnotes of a document, laid out at the width of the body.
 pub(crate) struct Footnotes {
     /// For each paragraph of the body, the notes it refers to: the offset
     /// of each mark and the index of its note.
     pub refs: Vec<Vec<(usize, usize)>>,
-    /// The lines of each note, with the offset of each from the top of
-    /// the note, and its height.
-    pub notes: Vec<(Vec<(Line, f32)>, f32)>,
+    /// The lines of each note, and its height.
+    pub notes: Vec<(Vec<NoteLine>, f32)>,
     /// For each line of each note, the index of its paragraph in the note.
     pub parts: Vec<Vec<usize>>,
     /// The space between two notes, and above the first.
@@ -1074,8 +1187,12 @@ impl Footnotes {
     /// How far the top of line `line` of a note is from the top of the
     /// note; its height for the line after the last.
     fn offset(&self, note: usize, line: usize) -> f32 {
+        if line == 0 {
+            // Above the space of a rule.
+            return 0.0;
+        }
         let (lines, height) = &self.notes[note];
-        lines.get(line).map_or(*height, |(line, dy)| dy + line.top)
+        (lines.get(line)).map_or(*height, |(line, dy, _)| dy + line.top)
     }
 
     /// The line after the last of a note, from line `from`, that fits in
@@ -1191,12 +1308,13 @@ impl Footnotes {
                 let lines = &self.notes[note].0;
                 let top = self.offset(note, range.start);
                 for index in range.clone() {
-                    let (line, dy) = &lines[index];
+                    let (line, dy, around) = &lines[index];
                     page.note_lines.push(PlacedLine {
                         paragraph: note,
                         index,
                         line: line.clone(),
                         origin: (page.margins.0, y + dy - top),
+                        around: around.clone(),
                     });
                     page.note_parts
                         .push(self.parts[note].get(index).copied().unwrap_or(0));
@@ -1728,8 +1846,8 @@ impl Paginator<'_> {
             } else {
                 cursor.after.max(before)
             };
-            let above = if a == 0 && format.border.sides.above() {
-                format.border.space().to_pt() as f32
+            let above = if a == 0 {
+                rule_space(&format.border).0
             } else {
                 0.0
             };
@@ -1876,6 +1994,7 @@ impl Paginator<'_> {
                     index: a + index,
                     line: line.clone(),
                     origin: (x, dy),
+                    around: None,
                 })
                 .collect();
             let last = a + k == n;

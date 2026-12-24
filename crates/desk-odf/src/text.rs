@@ -978,6 +978,9 @@ pub struct ParagraphProperties {
     pub padding_left: Option<Length>,
     /// `fo:padding-right`, or `fo:padding`.
     pub padding_right: Option<Length>,
+    /// `desk:border-rounded`: whether the corners of a border all around
+    /// are rounded.
+    pub border_rounded: Option<bool>,
     /// `style:drop-cap`.
     pub drop_cap: Option<DropCap>,
 }

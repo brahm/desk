@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The effects of characters and paragraphs in the Inspector, as the Text
+//! The effects of characters in the Inspector, as the Text
 //! inspector of Pages has them: tracking, ligatures, outline and the
 //! background of characters (FMT-04, FMT-09, FMT-10, FMT-20), and the
-//! background and rules or border of paragraphs (FMT-20, FMT-21), and the
 //! shadow of the text, which Pages sets in its Graphic inspector when
 //! text is selected (FMT-03).
 
@@ -14,9 +13,8 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::{
-    Baseline, BorderSides, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat, Emphasis,
-    EmphasisMark, Language, Length, Ligatures, LineColor, ParaAttrs, ParaBorder, ParaFormat, Rgba,
-    Shadow, TextOutline,
+    Baseline, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat, Emphasis, EmphasisMark,
+    Language, Length, Ligatures, LineColor, Rgba, Shadow, TextOutline,
 };
 
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
@@ -151,15 +149,6 @@ fn language_tags(extra: Option<&str>) -> Vec<String> {
     tags
 }
 
-/// The sides in the order of their menu.
-const SIDES: [BorderSides; 5] = [
-    BorderSides::None,
-    BorderSides::Above,
-    BorderSides::Below,
-    BorderSides::AboveAndBelow,
-    BorderSides::Box,
-];
-
 /// The styles of the lines of paragraphs in the order of their menu.
 pub(crate) const STYLES: [BorderStyle; 3] =
     [BorderStyle::Solid, BorderStyle::Dotted, BorderStyle::Dashed];
@@ -181,16 +170,6 @@ pub fn ligatures_name(ligatures: Ligatures) -> String {
         Ligatures::Default => tr("Use Default"),
         Ligatures::None => tr("Use None"),
         Ligatures::All => tr("Use All"),
-    }
-}
-
-fn sides_name(sides: BorderSides) -> String {
-    match sides {
-        BorderSides::None => tr("None"),
-        BorderSides::Above => tr("Rule Above"),
-        BorderSides::Below => tr("Rule Below"),
-        BorderSides::AboveAndBelow => tr("Rules Above and Below"),
-        BorderSides::Box => tr("Border Around"),
     }
 }
 
@@ -300,7 +279,6 @@ impl ColorRow {
 /// The groups of effects in the Inspector.
 pub struct Effects {
     character: rows::Group,
-    paragraph: rows::Group,
     tracking: rows::SpinRow,
     baseline: rows::ComboRow,
     baseline_shift: rows::SpinRow,
@@ -318,12 +296,6 @@ pub struct Effects {
     /// The tags of the menu of languages, in its order.
     languages: RefCell<Vec<String>>,
     text_background: ColorRow,
-    paragraph_background: ColorRow,
-    sides: rows::ComboRow,
-    style: rows::ComboRow,
-    width: rows::SpinRow,
-    color: ColorRow,
-    offset: rows::SpinRow,
     shadow_group: rows::Group,
     shadow: ColorRow,
     shadow_angle: rows::SpinRow,
@@ -332,9 +304,7 @@ pub struct Effects {
     shadow_opacity: rows::SpinRow,
     /// The outline shown, which a change of one of its rows changes.
     outlined: Cell<Option<TextOutline>>,
-    /// The border shown, which a change of one of its rows changes.
-    border: Cell<ParaBorder>,
-    shown: RefCell<Option<(CharFormat, ParaFormat)>>,
+    shown: RefCell<Option<CharFormat>>,
     updating: Cell<bool>,
 }
 
@@ -395,38 +365,6 @@ impl Effects {
             .build();
         character.add(&emphasis);
 
-        let paragraph_background =
-            ColorRow::new(&tr("Paragraph Background"), Rgba::rgb(255, 255, 117));
-        let sides = rows::ComboRow::builder()
-            .title(tr("Borders and Rules"))
-            .model(&string_list(SIDES.map(sides_name)))
-            .build();
-        let style = rows::ComboRow::builder()
-            .title(tr("Line Style"))
-            .model(&string_list(STYLES.map(style_name)))
-            .build();
-        crate::ready::draw_patterns(&style, |i| STYLES.get(i as usize).copied());
-        let width = rows::SpinRow::with_range(0.25, 20.0, 0.25);
-        width.set_title(&tr("Line Width"));
-        width.set_unit(rows::Unit::Points, &tr("Points"));
-        width.set_digits(2);
-        let color = ColorRow::new(&tr("Line Color"), Rgba::BLACK);
-        // The line always has a color: the switch only says it.
-        color.switch.set_visible(false);
-        let offset = rows::SpinRow::with_range(0.0, 100.0, 1.0);
-        offset.set_title(&tr("Offset"));
-        offset.set_unit(rows::Unit::Points, &tr("Points from the text"));
-        offset.set_digits(1);
-        let paragraph = rows::Group::builder()
-            .title(tr("Background and Borders"))
-            .build();
-        paragraph.add(&paragraph_background.row);
-        paragraph.add(&sides);
-        paragraph.add(&style);
-        paragraph.add(&width);
-        paragraph.add(&color.row);
-        paragraph.add(&offset);
-
         let shadow = ColorRow::new(&tr("Text Shadow"), Rgba::BLACK);
         let spin = |title: String, max: f64, unit: rows::Unit, hint: String| {
             let row = rows::SpinRow::with_range(0.0, max, 1.0);
@@ -456,7 +394,6 @@ impl Effects {
 
         let this = Rc::new(Self {
             character,
-            paragraph,
             tracking,
             baseline,
             baseline_shift,
@@ -471,12 +408,6 @@ impl Effects {
             language,
             languages: RefCell::new(languages),
             text_background,
-            paragraph_background,
-            sides,
-            style,
-            width,
-            color,
-            offset,
             shadow_group,
             shadow,
             shadow_angle,
@@ -484,7 +415,6 @@ impl Effects {
             shadow_blur,
             shadow_opacity,
             outlined: Cell::new(None),
-            border: Cell::new(ParaBorder::default()),
             shown: RefCell::new(None),
             updating: Cell::new(false),
         });
@@ -691,61 +621,11 @@ impl Effects {
                 );
             }),
         ));
-        self.paragraph_background.connect_changed(with(
-            self,
-            Rc::new(|this, editor| {
-                this.paragraph_background
-                    .button
-                    .set_sensitive(this.paragraph_background.switch.is_active());
-                editor.set_paragraph_attrs(
-                    "Paragraph Background",
-                    &ParaAttrs {
-                        background: Some(this.paragraph_background.value()),
-                        ..ParaAttrs::default()
-                    },
-                );
-            }),
-        ));
-        let border_changed = with(
-            self,
-            Rc::new(|this, editor| {
-                let border = ParaBorder {
-                    sides: SIDES[(this.sides.selected() as usize).min(SIDES.len() - 1)],
-                    style: STYLES[(this.style.selected() as usize).min(STYLES.len() - 1)],
-                    width: Length::from_pt(this.width.value()),
-                    color: from_gdk(&this.color.button.rgba()),
-                    offset: Length::from_pt(this.offset.value()),
-                };
-                if border == this.border.get() {
-                    return;
-                }
-                this.border.set(border);
-                this.show_border_rows(border);
-                editor.set_paragraph_attrs(
-                    "Borders",
-                    &ParaAttrs {
-                        border: Some(border),
-                        ..ParaAttrs::default()
-                    },
-                );
-            }),
-        );
-        let changed = border_changed.clone();
-        self.sides.connect_selected_notify(move |_| changed());
-        let changed = border_changed.clone();
-        self.style.connect_selected_notify(move |_| changed());
-        let changed = border_changed.clone();
-        self.width.connect_value_notify(move |_| changed());
-        let changed = border_changed.clone();
-        self.offset.connect_value_notify(move |_| changed());
-        self.color
-            .button
-            .connect_rgba_notify(move |_| border_changed());
     }
 
     /// The groups, to add to the Inspector.
-    pub fn groups(&self) -> [&rows::Group; 3] {
-        [&self.character, &self.shadow_group, &self.paragraph]
+    pub fn groups(&self) -> [&rows::Group; 2] {
+        [&self.character, &self.shadow_group]
     }
 
     /// The rows of the Advanced Options of the Font group, as the scene of
@@ -787,22 +667,12 @@ impl Effects {
         }
     }
 
-    /// The details of the line only matter when there is one.
-    fn show_border_rows(&self, border: ParaBorder) {
-        let on = border.sides != BorderSides::None;
-        self.style.set_sensitive(on);
-        self.width.set_sensitive(on);
-        self.color.row.set_sensitive(on);
-        self.offset.set_sensitive(on);
-    }
-
     /// Shows the formatting at the selection.
-    pub fn show(&self, character: &CharFormat, paragraph: &ParaFormat) {
-        let shown = (character.clone(), paragraph.clone());
-        if self.shown.borrow().as_ref() == Some(&shown) {
+    pub fn show(&self, character: &CharFormat) {
+        if self.shown.borrow().as_ref() == Some(character) {
             return;
         }
-        *self.shown.borrow_mut() = Some(shown);
+        *self.shown.borrow_mut() = Some(character.clone());
         self.updating.set(true);
         let tracking = f64::from(character.tracking) / 10.0;
         if (self.tracking.value() - tracking).abs() > 0.01 {
@@ -856,17 +726,6 @@ impl Effects {
         self.shadow_blur.set_value(shadow.blur.to_pt());
         self.shadow_opacity.set_value(f64::from(shadow.opacity));
         self.show_shadow_rows(character.shadow.is_some());
-        self.paragraph_background.show(paragraph.background);
-        let border = paragraph.border;
-        self.border.set(border);
-        self.sides
-            .set_selected(index(SIDES.iter().position(|s| *s == border.sides)));
-        self.style
-            .set_selected(index(STYLES.iter().position(|s| *s == border.style)));
-        self.width.set_value(border.width.to_pt());
-        self.offset.set_value(border.offset.to_pt());
-        self.color.button.set_rgba(&to_gdk(border.color));
-        self.show_border_rows(border);
         self.updating.set(false);
     }
 }
@@ -886,8 +745,7 @@ mod tests {
     }
 
     fn show(effects: &Effects, editor: &TextEditor) {
-        let format = editor.format();
-        effects.show(&format.character, &format.paragraph);
+        effects.show(&editor.format().character);
     }
 
     /// B-125-text-panes AC-7 (S067, T133): the switch turns the line on,
@@ -949,7 +807,6 @@ mod tests {
     fn every_choice_has_a_name() {
         let names: Vec<String> = LIGATURES.map(ligatures_name).into();
         assert_eq!(names.len(), 3);
-        assert!(SIDES.map(sides_name).iter().all(|n| !n.is_empty()));
         assert!(STYLES.map(style_name).iter().all(|n| !n.is_empty()));
     }
 

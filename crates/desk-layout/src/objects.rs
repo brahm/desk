@@ -27,7 +27,7 @@ use desk_model::{
 };
 use desk_text::{Column, FieldValues, LineSpace, ObjectRoom, ParagraphText, TextSystem};
 
-use crate::pages::{DocumentLayout, PlacedLine};
+use crate::pages::{Around, DocumentLayout, PlacedLine, rule_space};
 
 /// What the fields for the page and the pages show in the text of an
 /// object: those of the page that it is on (EST-27).
@@ -273,7 +273,7 @@ impl PlacedObject {
     pub fn height_of_text(&self) -> Option<f32> {
         let text = self.object.text_box().filter(|_| self.grows)?;
         let bottom = (self.lines.iter())
-            .map(|l| l.top() + l.line.height)
+            .map(PlacedLine::outer_bottom)
             .reduce(f32::max)?;
         Some(bottom - self.y + text.inset.to_pt() as f32)
     }
@@ -1711,9 +1711,13 @@ fn flow_shown(
             y += after.max(format.space_before.to_pt() as f32);
         }
         after = format.space_after.to_pt() as f32;
+        let (above, below) = rule_space(&format.border);
+        let below_text_before = y > 0.0;
+        y += above;
         // Linked boxes may have columns of other widths; the paragraph is
         // laid out at the width of the column it starts in.
         let width = slots[slot].1.2;
+        let around = Around::lines(format, width);
         // Where the paragraph is in each column it goes through, for the
         // objects that its text goes around.
         let piece = |slot: usize, from: f32, origin: f32| {
@@ -1739,17 +1743,20 @@ fn flow_shown(
         // The lines of the paragraph keep their spacing from its first.
         let mut start = y - first_top;
         let mut n = 0;
+        // Where the first line of a column goes: below the rule above,
+        // for the first of the paragraph.
+        let top_of = |n: usize| if n == 0 { above } else { 0.0 };
         // The lines of the paragraph in the column it is in now, and
         // whether the paragraph starts there below other text.
         let mut here = 0;
-        let mut below_text = y > 0.0;
+        let mut below_text = below_text_before;
         while let Some(line) = laid.get(n).cloned() {
             let mut line_top = start + line.top;
             let bottom = line_top + line.height;
             // A line that does not fit goes to the top of the next column,
             // unless it is the first of its column or the last column.
             let height = rooms[slots[slot].0].height;
-            if bottom > height && line_top > 0.0 && slot + 1 < slots.len() {
+            if bottom > height && line_top > top_of(n) && slot + 1 < slots.len() {
                 // With widow control, the first line of a paragraph is not
                 // left alone at the bottom of a column, nor its last at the
                 // top of the next: the line before goes with it (EST-05).
@@ -1769,7 +1776,7 @@ fn flow_shown(
                     n -= back;
                     let line = &laid[n];
                     slot += 1;
-                    start = -line.top;
+                    start = top_of(n) - line.top;
                     here = 0;
                     below_text = false;
                     if !pieces.iter().all(|p| p.exclusions.is_empty())
@@ -1780,15 +1787,15 @@ fn flow_shown(
                         pieces.push(piece(slot, from, start));
                         laid = lay_out(system, &pieces);
                         let Some(line) = laid.get(n) else { break };
-                        start = -line.top;
+                        start = top_of(n) - line.top;
                     }
                     continue;
                 }
                 here = 0;
                 below_text = false;
                 slot += 1;
-                start = -line.top;
-                line_top = 0.0;
+                start = top_of(n) - line.top;
+                line_top = top_of(n);
                 // The rest of the paragraph goes around what is in the
                 // next column.
                 let next = piece(slot, line.top, start);
@@ -1797,7 +1804,7 @@ fn flow_shown(
                     pieces.push(next);
                     laid = lay_out(system, &pieces);
                     let Some(line) = laid.get(n) else { break };
-                    start = -line.top;
+                    start = top_of(n) - line.top;
                     continue;
                 }
             }
@@ -1808,10 +1815,12 @@ fn flow_shown(
                 index: n,
                 line,
                 origin: (x, top + start),
+                around: around(n, laid.len()),
             });
             n += 1;
             here += 1;
         }
+        y += below;
     }
     // Text that does not fill a box sits where its alignment says. Pages
     // centers the text from the top of its first line to the baseline of
@@ -1820,7 +1829,7 @@ fn flow_shown(
         let top = rooms[b].columns.first().map_or(0.0, |c| c.1);
         let lowest = lines
             .iter()
-            .map(|l| l.top() + l.line.height - top)
+            .map(|l| l.outer_bottom() - top)
             .fold(0.0f32, f32::max);
         let room = (rooms[b].height - lowest).max(0.0);
         let below = lines
@@ -2182,11 +2191,14 @@ fn shape_lines_from(
             y += after.max(format.space_before.to_pt() as f32);
         }
         after = format.space_after.to_pt() as f32;
+        let (above, below) = rule_space(&format.border);
+        y += above;
         let laid = system.layout(&text, space, y).lines;
         let Some(last) = laid.last() else {
             return (out, y, false);
         };
-        y = last.top + last.height;
+        y = last.top + last.height + below;
+        let (around, count) = (Around::lines(format, space.width), laid.len());
         let cut = last.range.end < text.to_model(text.text().len());
         for (n, line) in laid.into_iter().enumerate() {
             out.push(PlacedLine {
@@ -2194,6 +2206,7 @@ fn shape_lines_from(
                 index: n,
                 line,
                 origin,
+                around: around(n, count),
             });
         }
         if cut || (i + 1 < paragraphs.len() && space.is_exhausted(y)) {

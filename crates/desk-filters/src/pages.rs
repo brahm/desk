@@ -457,16 +457,16 @@ fn para_border(chain: &[&IworkStyle], own: usize) -> Option<ParaBorder> {
         return Some(border);
     };
     border.sides = match chain_number(chain, NAMES[1]).map(|n| n as i64) {
-        Some(1) => BorderSides::Above,
-        Some(2) => BorderSides::Below,
-        Some(3) => BorderSides::AboveAndBelow,
-        Some(4) => BorderSides::Box,
-        _ => BorderSides::None,
+        Some(1) => BorderSides::ABOVE,
+        Some(2) => BorderSides::BELOW,
+        Some(3) => BorderSides::ABOVE_AND_BELOW,
+        Some(4) => BorderSides::AROUND,
+        _ => BorderSides::NONE,
     };
     border.width = Length::from_pt(stroke.width);
     border.color = rgba(stroke.color);
     if stroke.pattern == StrokePattern::Empty {
-        border.sides = BorderSides::None;
+        border.sides = BorderSides::NONE;
     }
     // A paragraph has only the two patterns that ODF has for it.
     border.style = match objects::pattern(&stroke.pattern) {

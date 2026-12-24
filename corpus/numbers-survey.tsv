@@ -460,9 +460,9 @@ NS-0424	Format: Text (cell)	Vertical alignment: top, middle, bottom	-	In	NCEL-02
 NS-0425	Format: Text (cell)	Wrap text in cell checkbox	-	In	NCEL-05 T083	mapped	C4	Format pane > Cell > Cells > Wrap Text in Cell, which does nothing yet	planned	rule	-	Numbers has it in the Text tab; Desk in the Cell tab
 NS-0426	Format: Text (cell)	Spacing: the menu (1.0 Single, 1.2, 1.5, 2.0 Double) and Lines, Before Paragraph, After Paragraph	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
 NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0428	Format: Text (cell)	Layout: Indents; Tabs	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0429	Format: Text (cell)	Layout: Paragraph Borders (line, colour, width, four positions and the whole box), Border Offset, Rounded Corners	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
-NS-0430	Format: Text (cell)	Layout: Paragraph Background	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
+NS-0428	Format: Text (cell)	Layout: Indents; Tabs	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-323	-
+NS-0429	Format: Text (cell)	Layout: Paragraph Borders (line, colour, width, four positions and the whole box), Border Offset, Rounded Corners	-	In	NXVI-60 T140	added	C4	-	planned	rule	B-323	-
+NS-0430	Format: Text (cell)	Layout: Paragraph Background	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-323	-
 NS-0431	Format: Arrange	Back, Front, Backward, Forward	-	In	NOBJ-12 T172	mapped	C2	The row Order: Bring to Front, Bring Forward, Send Backward, Send to Back	same	test	-	B-124 AC-1
 NS-0432	Format: Arrange	Align and Distribute menus	-	In	NOBJ-12 T171	mapped	C2	The row Align, Distribute and Flip, with its menu	same	test	-	B-124 AC-1
 NS-0433	Format: Arrange	Size: Width, Height, Constrain proportions	-	In	NTAB-08 NOBJ-12 T171	mapped	C2	Width, Height and Constrain Proportions	same	test	-	B-124 AC-9
@@ -558,7 +558,7 @@ NS-0521	Format: text box	Two handles, left and right: the height follows the tex
 NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	-	planned	rule	-	-
 NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0525	Format: text box	Text > Layout: Paragraph Borders, Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
+NS-0525	Format: text box	Text > Layout: Paragraph Borders, Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
 NS-0526	Format: text box	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	The list goes on past what the screen showed
 NS-0527	Format: image	Eight handles	-	In	NOBJ-09 T155	mapped	C2	Eight square handles	same	test	-	The same handles of every object
 NS-0528	Format: image	Style: Image Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
@@ -603,9 +603,9 @@ NS-1721	Format: Text (shape or text box)	Drop Cap Options: Lines Above; Text Wra
 NS-1722	Format: Text (shape or text box)	Drop Cap Options: Background Shape, a checkbox with a colour; checked, it shows Border (a menu, None at first), Character Scale and Corner Radius, two sliders in percent	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
 NS-0553	Format: Text (shape or text box)	Layout: Columns (the count; the table of number, column width and gutter; Equal column width)	-	In	NOBJ-02 T142	mapped	C3	-	planned	rule	-	-
 NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	mapped	C3	-	planned	rule	-	-
-NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Default Spacing; the table of Stops, Alignment and Leader; + and −)	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
+NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
+NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Default Spacing; the table of Stops, Alignment and Leader; + and −)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Tab Stops: Add Tab Stop, Default Tabs, Decimal Character and a row for each stop	same	test	-	B-125-text-panes AC-10 and AC-11
+NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
 NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line
 NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	Tabs Style and Arrange	same	test	-	tests/ui/inspector.py
 NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
