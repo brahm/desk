@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Go on from the end of a recording, and undo in Record Audio (#581)
+
+##### What this changes
+
+Brahm let the microphone of the Mac record short tests, and Record Audio of Pages 16.0 was read. The window of Desk, which is the approved mockup, now works as Pages does.
+
+- While it records, the red line stays in the middle and the waveform goes by to its left.
+- After it, the line stands at the end of what was recorded, and Record Again goes on from there. Before, the line went back, and Record Again took the place of what was just recorded.
+- Ctrl+Z and Ctrl+Shift+Z undo and redo in the window what was recorded, trimmed and deleted.
+- After Delete, the line stands where the rest was joined.
+
+##### Inventory rows and decisions
+
+- B-293 is closed. `docs/specs/B-124-media.md` (AC-16 to AC-18) says what was read.
+
+##### Decisions assumed
+
+- D-156: with no part chosen and the line before the end, Desk records in the place of what follows the line. Pages has a panel and a sheet, and in the sheet it takes the place of the whole recording. Desk has one window for both, and this loses less.
+
+##### How it was tested
+
+- The place of the line, a recording that goes on, and Undo and Redo of each change are tested with a tone in place of a microphone.
+- The unit tests, the interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Low. It changes one window.
+
+##### Left undone
+
+Nothing. Numbers and Keynote have the same panel and were not read.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Act among the objects of a group as iWork 16.0 does (#580)
 
 ##### What this changes
