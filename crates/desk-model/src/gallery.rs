@@ -3,6 +3,7 @@
 //! with its description and, when the gallery asks for it, a caption of
 //! its own.
 
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use crate::{Edit, ModelError, NodeId, Object, ObjectKind, Paragraph, Picture};
@@ -45,8 +46,8 @@ impl Default for ImagePlace {
 }
 
 impl ImagePlace {
-    /// The smallest and the largest scale (D-136).
-    pub const SCALES: (u16, u16) = (100, 500);
+    /// The smallest and the largest scale, as in Pages 16.0.
+    pub const SCALES: (u16, u16) = (100, 300);
 
     /// What `x` and `y` count: this many are the side of the frame.
     pub const SIDE: f64 = 10_000.0;
@@ -124,6 +125,10 @@ pub struct Gallery {
 }
 
 impl Gallery {
+    /// The narrowest and the lowest that a gallery is made, in points, as
+    /// in iWork 16.0.
+    pub const LEAST: (f64, f64) = (220.0, 100.0);
+
     /// The picture shown, if there is any.
     pub fn shown_image(&self) -> Option<&GalleryImage> {
         self.images
@@ -203,7 +208,7 @@ impl Edit {
         self.replace_object(object)
     }
 
-    /// Adds pictures to a gallery after the one shown, and shows the
+    /// Adds pictures to a gallery after the ones there, and shows the
     /// first of them. When each has a caption of its own, the first
     /// picture of a gallery takes the caption that is there, and any other
     /// starts with a new one.
@@ -234,31 +239,29 @@ impl Edit {
             }
         }
         self.change_gallery(id, |gallery| {
-            let at = if gallery.images.is_empty() {
-                0
-            } else {
-                gallery.shown_index() + 1
-            };
-            let mut all = gallery.images.to_vec();
-            all.splice(at..at, images);
-            gallery.images = all.into();
-            gallery.shown = at;
+            gallery.shown = gallery.images.len();
+            gallery.images = gallery.images.iter().cloned().chain(images).collect();
             Ok(())
         })
     }
 
-    /// Takes a picture out of a gallery, with the caption of its own.
-    pub fn remove_gallery_image(&mut self, id: NodeId, index: usize) -> Result<(), ModelError> {
+    /// Takes pictures out of a gallery, each with the caption of its own.
+    /// The next one shows when the one shown goes.
+    pub fn remove_gallery_images(
+        &mut self,
+        id: NodeId,
+        gone: &BTreeSet<usize>,
+    ) -> Result<(), ModelError> {
         self.change_gallery(id, |gallery| {
-            if index >= gallery.images.len() {
+            if gone.last().is_some_and(|&at| at >= gallery.images.len()) {
                 return Err(ModelError::UnknownObject(id));
             }
-            let mut images = gallery.images.to_vec();
-            images.remove(index);
-            gallery.images = images.into();
-            if gallery.shown > index {
-                gallery.shown -= 1;
-            }
+            gallery.shown -= gone.range(..gallery.shown).count();
+            let images = gallery.images.iter().enumerate();
+            gallery.images = images
+                .filter(|(at, _)| !gone.contains(at))
+                .map(|(_, image)| image.clone())
+                .collect();
             Ok(())
         })?;
         // The last one leaves a new caption, not its own.
@@ -452,7 +455,7 @@ mod tests {
         let g = gallery(&editor, id);
         assert_eq!(g.images.len(), 3);
         assert_eq!(g.shown_image().unwrap().picture, picture(1));
-        // Added after the one shown, and shown.
+        // Added after the last one, and shown.
         editor
             .edit("Next", |edit| edit.show_gallery_image(id, 1))
             .unwrap();
@@ -461,11 +464,11 @@ mod tests {
             .unwrap();
         let g = gallery(&editor, id);
         let sides: Vec<u32> = g.images.iter().map(|i| i.picture.width()).collect();
-        assert_eq!(sides, [1, 2, 4, 3]);
-        assert_eq!(g.shown, 2);
+        assert_eq!(sides, [1, 2, 3, 4]);
+        assert_eq!(g.shown, 3);
         // Moving keeps the one shown shown.
         editor
-            .edit("Move", |edit| edit.move_gallery_image(id, 2, 0))
+            .edit("Move", |edit| edit.move_gallery_image(id, 3, 0))
             .unwrap();
         let g = gallery(&editor, id);
         let sides: Vec<u32> = g.images.iter().map(|i| i.picture.width()).collect();
@@ -477,7 +480,7 @@ mod tests {
             })
             .unwrap();
         editor
-            .edit("Remove", |edit| edit.remove_gallery_image(id, 0))
+            .edit("Remove", |edit| edit.remove_gallery_images(id, &[0].into()))
             .unwrap();
         let g = gallery(&editor, id);
         assert_eq!(g.images.len(), 3);
@@ -487,6 +490,17 @@ mod tests {
                 .edit("Bad", |edit| edit.show_gallery_image(id, 9))
                 .is_err()
         );
+        // Several go at once, and the next one shows.
+        editor
+            .edit("Remove", |edit| {
+                edit.show_gallery_image(id, 1)?;
+                edit.remove_gallery_images(id, &[0, 1].into())
+            })
+            .unwrap();
+        let g = gallery(&editor, id);
+        assert_eq!((g.images.len(), g.shown), (1, 0));
+        assert_eq!(g.shown_image().unwrap().picture.width(), 3);
+        editor.undo().unwrap();
         // Each step is undone on its own.
         editor.undo().unwrap();
         assert_eq!(
@@ -529,11 +543,11 @@ mod tests {
         assert_eq!(text(&editor), "Caption");
         // The caption of a picture goes with it, that of the last one too.
         editor
-            .edit("Remove", |edit| edit.remove_gallery_image(id, 1))
+            .edit("Remove", |edit| edit.remove_gallery_images(id, &[1].into()))
             .unwrap();
         assert_eq!(text(&editor), "Harbor");
         editor
-            .edit("Remove", |edit| edit.remove_gallery_image(id, 0))
+            .edit("Remove", |edit| edit.remove_gallery_images(id, &[0].into()))
             .unwrap();
         assert_eq!(text(&editor), "Caption");
         editor.undo().unwrap();
@@ -624,34 +638,34 @@ mod tests {
     fn b124_images_ac29_ac31_a_picture_has_a_size_and_a_place_in_the_frame() {
         let picture = picture(200);
         let whole = ImagePlace::default();
-        let frame = (300.0, 100.0);
+        let frame = (200.0, 100.0);
         // To a hundredth of a point, as a place counts in parts of the side.
         let at = |place: ImagePlace, frame, (x, y, w, h): (f64, f64, f64, f64)| {
             let (ax, ay, aw, ah) = place.area(&picture, frame);
             let far = [ax - x, ay - y, aw - w, ah - h];
             assert!(far.iter().all(|d| d.abs() < 0.02), "{place:?} {far:?}");
         };
-        at(whole, frame, (100.0, 0.0, 100.0, 100.0));
+        at(whole, frame, (50.0, 0.0, 100.0, 100.0));
         // Smaller than the frame across, it moves inside it and no further.
         let left = whole.moved_to(&picture, frame, (-40.0, 30.0));
         at(left, frame, (0.0, 0.0, 100.0, 100.0));
         // Larger, it covers the frame.
-        let large = whole.scaled(&picture, frame, 400);
-        at(large, frame, (-50.0, -150.0, 400.0, 400.0));
+        let large = whole.scaled(&picture, frame, 300);
+        at(large, frame, (-50.0, -100.0, 300.0, 300.0));
         let corner = large.moved_to(&picture, frame, (20.0, 20.0));
-        at(corner, frame, (0.0, 0.0, 400.0, 400.0));
+        at(corner, frame, (0.0, 0.0, 300.0, 300.0));
         // The point in the middle stays there as the size changes, and the
         // place follows the size of the frame.
-        let near = large.moved_to(&picture, frame, (-100.0, -100.0));
-        let half = near.scaled(&picture, frame, 200);
-        at(half, frame, (25.0, -25.0, 200.0, 200.0));
-        at(near, (600.0, 200.0), (-200.0, -200.0, 800.0, 800.0));
+        let near = large.moved_to(&picture, frame, (-70.0, -60.0));
+        let less = near.scaled(&picture, frame, 250);
+        at(less, frame, (-41.67, -41.67, 250.0, 250.0));
+        at(near, (400.0, 200.0), (-140.0, -120.0, 600.0, 600.0));
         // A size out of range is the nearest in it.
         let huge = ImagePlace {
             scale: u16::MAX,
             x: i32::MIN,
             y: i32::MAX,
         };
-        at(huge, frame, (-200.0, 0.0, 500.0, 500.0));
+        at(huge, frame, (-100.0, 0.0, 300.0, 300.0));
     }
 }

@@ -6,6 +6,7 @@
 //! caption, the list of its images, and the description of the one shown.
 
 use std::cell::{Cell, RefCell};
+use std::collections::BTreeSet;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -40,7 +41,12 @@ pub struct GalleryGroup {
     caption: adw::SwitchRow,
     /// A caption for each image, or one for all of them.
     caption_text: adw::ComboRow,
+    /// The rows of the images, where several can be chosen, and `count`.
+    list: gtk::ListBox,
     images: RefCell<Vec<ImageRow>>,
+    /// The gallery that the list shows, and which of its images it said was
+    /// shown.
+    listed: Cell<Option<(NodeId, usize)>>,
     /// How many images there are, with + and −.
     count: adw::ActionRow,
     remove: gtk::Button,
@@ -69,15 +75,23 @@ impl GalleryGroup {
             button
         };
         let add = button("list-add-symbolic", &tr("Add Images…"));
-        let remove = button("list-remove-symbolic", &tr("Remove the Image Shown"));
+        let remove = button("list-remove-symbolic", &tr("Remove the Chosen Images"));
         let line = gtk::Box::builder()
             .spacing(2)
             .valign(gtk::Align::Center)
             .build();
         line.append(&add);
         line.append(&remove);
-        let count = adw::ActionRow::new();
+        let count = adw::ActionRow::builder().selectable(false).build();
         count.add_suffix(&line);
+        // A click chooses, with Ctrl or Shift several (B-124-images AC-23).
+        let list = gtk::ListBox::builder()
+            .selection_mode(gtk::SelectionMode::Multiple)
+            .activate_on_single_click(false)
+            .css_classes(["boxed-list"])
+            .build();
+        labelled(&list, &tr("Images"));
+        list.append(&count);
         let description = adw::EntryRow::builder()
             .title(tr("Image Description"))
             .tooltip_text(tr("Describes the image shown for those who cannot see it"))
@@ -99,13 +113,15 @@ impl GalleryGroup {
                         caption_text.upcast_ref(),
                     ],
                 ),
-                group(tr("Images"), &[count.upcast_ref()]),
+                group(tr("Images"), &[list.upcast_ref()]),
                 group(tr("Image Description"), &[description.upcast_ref()]),
             ],
             title,
             caption,
             caption_text,
+            list,
             images: RefCell::default(),
+            listed: Cell::new(None),
             count,
             remove,
             description,
@@ -144,16 +160,22 @@ impl GalleryGroup {
         });
         let weak = Rc::downgrade(&this);
         this.remove.connect_clicked(move |_| {
-            let Some(editor) = weak.upgrade().and_then(|this| (this.editor)()) else {
+            let Some(this) = weak.upgrade() else { return };
+            let (Some(editor), gone) = ((this.editor)(), this.chosen()) else {
                 return;
             };
-            let Some((_, gallery)) = editor.selected_gallery() else {
-                return;
-            };
-            if !gallery.images.is_empty() {
-                editor.change_gallery("Remove Image", |edit, id| {
-                    edit.remove_gallery_image(id, gallery.shown_index())
-                });
+            if !gone.is_empty() {
+                let name = match gone.len() {
+                    1 => "Remove Image",
+                    _ => "Remove Images",
+                };
+                editor.change_gallery(name, |edit, id| edit.remove_gallery_images(id, &gone));
+            }
+        });
+        let weak = Rc::downgrade(&this);
+        this.list.connect_selected_rows_changed(move |_| {
+            if let Some(this) = weak.upgrade() {
+                this.choose();
             }
         });
         this.show(None);
@@ -207,8 +229,31 @@ impl GalleryGroup {
         }
     }
 
-    /// The row of the image at `index`: a click shows it, a drag or Alt
-    /// and an arrow move it.
+    /// The images whose rows are chosen.
+    fn chosen(&self) -> BTreeSet<usize> {
+        let images = self.images.borrow();
+        let rows = images.iter().enumerate();
+        rows.filter(|(_, image)| image.row.is_selected())
+            .map(|(at, _)| at)
+            .collect()
+    }
+
+    /// Shows the image whose row is chosen, when it is the only one.
+    fn choose(&self) {
+        let Some(editor) = self.changed() else { return };
+        let chosen = self.chosen();
+        self.remove.set_sensitive(!chosen.is_empty());
+        let (1, Some(&at)) = (chosen.len(), chosen.first()) else {
+            return;
+        };
+        let shown = editor.selected_gallery().map(|(_, g)| g.shown_index());
+        if shown.is_some_and(|shown| shown != at) {
+            editor.change_gallery("Show Image", |edit, id| edit.show_gallery_image(id, at));
+        }
+    }
+
+    /// The row of the image at `index`: a drag or Alt and an arrow move
+    /// it.
     fn image_row(self: &Rc<Self>, index: usize) -> ImageRow {
         let handle = gtk::Image::from_icon_name("list-drag-handle-symbolic");
         handle.set_cursor_from_name(Some("grab"));
@@ -220,26 +265,11 @@ impl GalleryGroup {
             .label(tr("Shown"))
             .css_classes(["dim-label"])
             .build();
-        let row = adw::ActionRow::builder()
-            .activatable(true)
-            .title_lines(1)
-            .build();
+        let row = adw::ActionRow::builder().title_lines(1).build();
         // The first prefix is the nearest to the title.
         row.add_prefix(&thumbnail);
         row.add_prefix(&handle);
         row.add_suffix(&shown);
-        let weak = Rc::downgrade(self);
-        row.connect_activated(move |_| {
-            let Some(editor) = weak.upgrade().and_then(|this| this.changed()) else {
-                return;
-            };
-            if editor
-                .selected_gallery()
-                .is_some_and(|(_, gallery)| gallery.shown_index() != index)
-            {
-                editor.change_gallery("Show Image", |edit, id| edit.show_gallery_image(id, index));
-            }
-        });
         let keys = gtk::ShortcutController::new();
         for (key, step) in [("<Alt>Up", -1), ("<Alt>Down", 1)] {
             let weak = Rc::downgrade(self);
@@ -294,25 +324,27 @@ impl GalleryGroup {
         }
     }
 
-    /// Shows the images of a gallery in the rows of the list, as many as
-    /// they are.
-    fn list(self: &Rc<Self>, gallery: &Gallery) {
-        let group = &self.groups[1];
+    /// Shows the images of the gallery `id` in the rows of the list, as
+    /// many as they are. Those chosen stay so while the rows and the image
+    /// shown stay the same; images just added are chosen, and otherwise the
+    /// one shown is.
+    fn list(self: &Rc<Self>, id: NodeId, gallery: &Gallery) {
         let count = gallery.images.len();
         let had = self.images.borrow().len();
         for gone in self.images.borrow_mut().drain(count.min(had)..) {
-            group.remove(&gone.row);
+            self.list.remove(&gone.row);
         }
         if count > had {
-            // The row of + and − stays the last.
-            group.remove(&self.count);
             for index in had..count {
                 let row = self.image_row(index);
-                group.add(&row.row);
+                // The row of + and − stays the last.
+                self.list.insert(&row.row, index as i32);
                 self.images.borrow_mut().push(row);
             }
-            group.add(&self.count);
         }
+        let shown = gallery.shown_index();
+        let before = self.listed.replace(Some((id, shown)));
+        let mut same = before.is_some_and(|(was, _)| was == id) && count >= had;
         for (index, (image, row)) in gallery
             .images
             .iter()
@@ -321,6 +353,7 @@ impl GalleryGroup {
         {
             let picture = &image.picture;
             if row.picture.borrow().as_ref() != Some(picture) {
+                same &= index >= had;
                 let small = bullet_pictures::thumbnail(picture, THUMBNAIL.0, THUMBNAIL.1);
                 row.thumbnail.set_paintable(small.as_ref());
                 row.picture.replace(Some(picture.clone()));
@@ -331,7 +364,23 @@ impl GalleryGroup {
             let title = glib::markup_escape_text(name.unwrap_or(&number));
             row.row.set_title(&title);
             row.row.set_tooltip_text(name);
-            row.shown.set_visible(index == gallery.shown_index());
+            row.shown.set_visible(index == shown);
+        }
+        let choose = if same && count > had && shown == had {
+            Some(had..count)
+        } else if same && count == had && before == Some((id, shown)) {
+            None
+        } else {
+            Some(shown..shown + 1)
+        };
+        if let Some(choose) = choose {
+            for (index, image) in self.images.borrow().iter().enumerate() {
+                if choose.contains(&index) {
+                    self.list.select_row(Some(&image.row));
+                } else {
+                    self.list.unselect_row(&image.row);
+                }
+            }
         }
         if count == 0 {
             self.count.set_title(&tr("No Images"));
@@ -343,7 +392,7 @@ impl GalleryGroup {
                 .set_title(&said.replace("{n}", &count.to_string()));
             self.count.set_subtitle("");
         }
-        self.remove.set_sensitive(count > 0);
+        self.remove.set_sensitive(!self.chosen().is_empty());
     }
 
     /// Shows the selected gallery, or hides the groups when none is.
@@ -368,7 +417,7 @@ impl GalleryGroup {
         self.caption_text.set_sensitive(caption);
         self.caption_text
             .set_selected(u32::from(!gallery.each_caption));
-        self.list(gallery);
+        self.list(info.object.id, gallery);
         let image = gallery.shown_image();
         self.described
             .set(image.map(|_| (info.object.id, gallery.shown_index())));
@@ -451,12 +500,26 @@ mod tests {
         listed("sun &amp; sea.png team.png harbor.png", 0);
         assert_eq!(pane.count.title(), "3 images");
 
-        // A row shows its image, and the image moved stays shown.
+        // Those added are all chosen, and a click on a row chooses it alone
+        // and shows its image. The page stays when another is added.
         let row = |at: usize| pane.images.borrow()[at].row.clone();
-        adw::prelude::ActionRowExt::activate(&row(1));
+        let chosen = || Vec::from_iter(pane.chosen());
+        assert_eq!(chosen(), [0, 1, 2]);
+        let click = |at: usize| {
+            pane.updating.set(true);
+            pane.list.unselect_all();
+            pane.updating.set(false);
+            pane.list.select_row(Some(&row(at)));
+        };
+        click(1);
         listed("sun &amp; sea.png team.png harbor.png", 1);
+        pane.list.select_row(Some(&row(2)));
+        listed("sun &amp; sea.png team.png harbor.png", 1);
+        assert_eq!(chosen(), [1, 2]);
+        // The image moved stays shown, and chosen alone.
         pane.move_image(1, 2);
         listed("sun &amp; sea.png harbor.png team.png", 2);
+        assert_eq!(chosen(), [2]);
         pane.move_image(2, 3);
         listed("sun &amp; sea.png harbor.png team.png", 2);
 
@@ -470,11 +533,22 @@ mod tests {
         assert_eq!(gallery.images[0].description, "");
         assert_eq!(gallery.images[2].description, "The team");
 
-        // − takes out the image shown, and undo brings it back.
+        // − takes out the images chosen, and undo brings them back.
         show();
+        assert_eq!(chosen(), [0]);
+        pane.list.select_row(Some(&row(1)));
         pane.remove.emit_clicked();
-        listed("harbor.png team.png", 0);
-        assert_eq!(pane.count.title(), "2 images");
+        listed("team.png", 0);
+        assert_eq!(pane.count.title(), "1 image");
+        editor.undo();
+        listed("sun &amp; sea.png harbor.png team.png", 0);
+        assert_eq!(chosen(), [0]);
+        pane.list.unselect_all();
+        assert!(!pane.remove.is_sensitive(), "none is chosen");
+        // More go after the last one, and the page shows the first of them.
+        editor.add_gallery_pictures(vec![picture("a.png", 63), picture("b.png", 64)]);
+        listed("sun &amp; sea.png harbor.png team.png a.png b.png", 3);
+        assert_eq!(chosen(), [3, 4]);
         editor.undo();
         listed("sun &amp; sea.png harbor.png team.png", 0);
 

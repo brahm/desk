@@ -131,7 +131,7 @@ NS-0097	Insert	Browse Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0098	Insert	Generate Image	-	Out	T159	-	-	-	out	rule	-	-
 NS-0099	Insert	Generate Shape	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0100	Insert	Image Playground…	-	Out	T159	-	-	-	out	rule	-	-
-NS-0101	Insert	Image Gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery	same	presence	-	-
+NS-0101	Insert	Image Gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery	same	test	-	B-124-images AC-33: 396 by 264 points
 NS-0102	Insert	Web Video…	-	Out	T165	-	-	-	out	rule	-	Online (YouTube, Vimeo)
 NS-0103	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sketch	-	NA	T164	-	-	-	n/a	rule	-	Continuity Camera (D-005); the menu was empty with no device near
 NS-0104	Insert	Record Audio	-	In	NXVI-71 T165	added	C2	Insert > Record Audio…	same	presence	-	-
@@ -574,7 +574,7 @@ NS-0537	Format: equation	Edit Equation: the field for LaTeX or MathML, the live 
 NS-0538	Format: equation	The equation is an object with two handles	-	In	NOBJ-14 NXVI-67 T153	added	C2	Two handles, one on each side	same	test	-	B-124-equations AC-8
 NS-0539	Format: equation	Style: Size, Color, Border, Shadow, Reflection, Opacity, Title, Caption	-	In	NOBJ-14 NXVI-67 T153	added	C2	Style: Size, Color, Stroke, Shadow, Reflection, Opacity, Title and Caption	same	test	-	B-124-equations AC-2 to AC-6
 NS-0540	Format: equation	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	Arrange, as for a shape	same	test	-	B-124-equations AC-1
-NS-0541	Format: image gallery	The object says to drag images to it and has a button that adds one	-	In	NXVI-68 T158	added	C2	An empty gallery has a drawing of an image, Drag images here and a round button with a plus sign at its corner, which chooses the images	same	test	-	The window shows them and paper does not (D-136). B-124-images AC-27
+NS-0541	Format: image gallery	The object says to drag images to it and has a button that adds one	-	In	NXVI-68 T158	added	C2	An empty gallery has a drawing of an image, Drag images here and a round button with a plus sign at its corner, which chooses the images	same	test	-	The window shows them and paper does not (D-164). B-124-images AC-27
 NS-0542	Format: image gallery	Gallery: Appearance (Title; Caption, one for each image or the same for all); the list Images	-	In	NXVI-68 T158	added	C2	Gallery tab: Title, Caption and Caption Text; the list Images	same	test	-	B-124-images AC-22
 NS-0543	Format: image gallery	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
 NS-1707	Format: movie, audio, web video	Movie: the tabs Style, Movie and Arrange	-	In	NOBJ-11 T165	mapped	C2	Style, Movie and Arrange	same	test	-	B-124-media AC-1

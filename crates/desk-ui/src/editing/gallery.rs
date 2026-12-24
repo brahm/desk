@@ -22,8 +22,12 @@ use super::objects::{Handle, REACH, find, handles, hit};
 use crate::i18n::tr;
 use crate::view::EmptyGallery;
 
-/// How large a new gallery is, in points, as in Pages.
-const NEW_GALLERY: (f64, f64) = (320.0, 240.0);
+/// How large a new gallery is, in points, on a page and on a sheet, as in
+/// Pages and Numbers 16.0.
+const NEW_GALLERY: (f64, f64) = (396.0, 264.0);
+/// How much of a slide a new one takes: Keynote 16.0 gives it 874 by 533
+/// points of 1024 by 768.
+const NEW_ON_SLIDE: (f64, f64) = (874.0 / 1024.0, 533.0 / 768.0);
 
 /// The radius of the arrows of a selected gallery and of the button of an
 /// empty one, and how far their middle is from the sides, in pixels, as the
@@ -37,6 +41,11 @@ const BUTTON_REACH: f64 = 12.0;
 /// them, in pixels.
 const DOTS_APART: f64 = 9.0;
 const DOTS_UNDER: f64 = 10.0;
+/// The room that the dots need, in points: this much for each, and this
+/// much beside them. In Pages 16.0 the 25 of a gallery show when it is 4.6
+/// inches wide, and none does at 4.55.
+const DOT_ROOM: f32 = 12.0;
+const DOTS_BESIDE: f32 = 30.0;
 
 /// The name of the step of the history that places an image.
 const PLACE: &str = "Place Image";
@@ -51,8 +60,8 @@ pub(super) struct Steps {
 }
 
 /// The arrows and the dots of a gallery: an arrow on each side that has
-/// another image, and a dot for each image below its caption, or for those
-/// around the one shown that fit its width (B-124-images AC-28).
+/// another image, and a dot for each image below its caption, or none when
+/// they do not fit its width (B-124-images AC-28).
 pub(super) fn steps(placed: &PlacedObject, scale: f64) -> Steps {
     let Some(gallery) = placed.object.gallery().filter(|g| g.images.len() > 1) else {
         return Steps::default();
@@ -74,14 +83,12 @@ pub(super) fn steps(placed: &PlacedObject, scale: f64) -> Steps {
         })
         .collect();
     let apart = (DOTS_APART / scale) as f32;
-    let fit = ((placed.width / apart) as usize)
-        .clamp(3, count.max(3))
-        .min(count);
-    let first = shown.saturating_sub(fit / 2).min(count - fit);
+    let fit = count as f32 * apart.max(DOT_ROOM) + DOTS_BESIDE <= placed.width;
     let foot = placed.bounds().3 + placed.room.below + (DOTS_UNDER / scale) as f32;
-    let left = placed.center().0 - (fit - 1) as f32 / 2.0 * apart;
-    let dots = (0..fit)
-        .map(|i| (left + i as f32 * apart, foot, first + i))
+    let left = placed.center().0 - (count - 1) as f32 / 2.0 * apart;
+    let dots = (0..count)
+        .filter(|_| fit)
+        .map(|i| (left + i as f32 * apart, foot, i))
         .collect();
     Steps { arrows, dots }
 }
@@ -143,10 +150,17 @@ impl TextEditor {
     /// Puts an empty image gallery in the middle of the page shown, with a
     /// caption for each of its pictures, and selects it (W111).
     pub fn insert_gallery(&self) {
-        let (page, frame) = self.placed_frame(
-            |room| (NEW_GALLERY.0.min(room.0), NEW_GALLERY.1.min(room.1)),
-            None,
-        );
+        let (slide, sheet) = (self.is_presentation(), self.is_spreadsheet());
+        let size = |room: (f64, f64)| {
+            if slide {
+                (room.0 * NEW_ON_SLIDE.0, room.1 * NEW_ON_SLIDE.1)
+            } else if sheet {
+                NEW_GALLERY
+            } else {
+                (NEW_GALLERY.0.min(room.0), NEW_GALLERY.1.min(room.1))
+            }
+        };
+        let (page, frame) = self.placed_frame(size, None);
         self.leave_story(None);
         let selection = self.selection();
         let result = self
@@ -196,7 +210,7 @@ impl TextEditor {
         });
     }
 
-    /// Adds pictures to the selected gallery, after the one shown.
+    /// Adds pictures to the selected gallery, after the ones there.
     pub fn add_gallery_pictures(&self, pictures: Vec<Picture>) {
         if pictures.is_empty() {
             return;
@@ -705,20 +719,65 @@ mod tests {
     }
 
     #[test]
-    fn b124_images_ac28_the_dots_around_the_image_shown_fit_the_width() {
+    fn b124_images_ac28_the_dots_show_when_they_fit_the_width() {
         crate::with_gtk(|| {
             let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
             editor.insert_gallery();
             let (id, _) = editor.selected_gallery().unwrap();
-            editor.add_gallery_pictures((1..=60).map(|side| png(side, side)).collect());
-            let (_, frame) = placed(&editor, id);
-            let fit = (f64::from(frame.width) / DOTS_APART) as usize;
-            for (shown, first) in [(0, 0), (30, 30 - fit / 2), (59, 60 - fit)] {
-                editor.change_gallery("Show Image", |edit, id| edit.show_gallery_image(id, shown));
-                let dots = steps(&placed(&editor, id).1, 1.0).dots;
-                assert_eq!((dots.len(), dots[0].2), (fit, first));
-                let inside = frame.x..=frame.x + frame.width;
-                assert!(dots.iter().all(|(x, ..)| inside.contains(x)));
+            editor.add_gallery_pictures((1..=25).map(|side| png(side, side)).collect());
+            // As read in Pages 16.0: 4.6 inches show all, and 4.55 none.
+            for (inches, count) in [(5.5, 25), (4.6, 25), (4.55, 0)] {
+                editor.set_object("Resize", |object| {
+                    object.frame.width = desk_model::Length::from_pt(inches * 72.0);
+                });
+                let (_, frame) = placed(&editor, id);
+                for scale in [0.5, 1.0, 3.0] {
+                    let steps = steps(&frame, scale);
+                    let far = scale * f64::from(frame.width) < 25.0 * DOTS_APART;
+                    assert_eq!(steps.dots.len(), if far { 0 } else { count });
+                    assert_eq!(steps.arrows.len(), 1, "the arrows stay");
+                    let inside = frame.x..=frame.x + frame.width;
+                    assert!(steps.dots.iter().all(|(x, ..)| inside.contains(x)));
+                }
+            }
+        });
+    }
+
+    #[test]
+    fn w111_t158_s098_b124_images_ac33_a_gallery_has_a_least_size() {
+        crate::with_gtk(|| {
+            for (document, size) in
+                surfaces()
+                    .into_iter()
+                    .zip([(396.0, 264.0), (396.0, 264.0), (874.0, 533.0)])
+            {
+                let editor = TextEditor::new(&DocumentView::new(), document);
+                editor.insert_gallery();
+                let (id, _) = editor.selected_gallery().unwrap();
+                let (_, frame) = placed(&editor, id);
+                let near = |a: f32, b: f32| (a - b).abs() < 0.01;
+                assert!(near(frame.width, size.0) && near(frame.height, size.1));
+                let least = |keep, center| {
+                    let to = if center {
+                        frame.center()
+                    } else {
+                        frame.to_page(5.0, 5.0)
+                    };
+                    let resized = super::super::objects::resize(
+                        &frame,
+                        Handle::BottomRight,
+                        to,
+                        keep,
+                        center,
+                    );
+                    (resized.2, resized.3)
+                };
+                for center in [false, true] {
+                    let (w, h) = least(false, center);
+                    assert!(near(w, 220.0) && near(h, 100.0));
+                    let (w, h) = least(true, center);
+                    assert!(near(w, 220.0) && near(h, 220.0 * size.1 / size.0));
+                }
             }
         });
     }

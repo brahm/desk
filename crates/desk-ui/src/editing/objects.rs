@@ -23,8 +23,8 @@ use std::sync::Arc;
 use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{
     Adjustments, Anchor, Connection, ConnectionKind, Distribution, Document, Edit, Fill, Frame,
-    GraphicStyle, Layer, Length, LineEnd, ModelError, NodeId, Object, ObjectAlignment, ObjectKind,
-    ObjectStyleKind, Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
+    Gallery, GraphicStyle, Layer, Length, LineEnd, ModelError, NodeId, Object, ObjectAlignment,
+    ObjectKind, ObjectStyleKind, Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
 };
 use gtk::gdk;
 
@@ -358,6 +358,14 @@ pub(super) fn resize(
     let (w, h) = (placed.width, placed.height);
     let (mut l, mut t, mut r, mut b) = (0.0, 0.0, w, h);
     let mut shape = None;
+    // A gallery has a least size, which one that is smaller still keeps.
+    let (least_w, least_h) = match placed.object.kind {
+        ObjectKind::Gallery(_) => (
+            w.min(Gallery::LEAST.0 as f32),
+            h.min(Gallery::LEAST.1 as f32),
+        ),
+        _ => (SMALLEST, SMALLEST),
+    };
     match handle {
         Handle::Start | Handle::End => {
             let (start, end) = line_ends(placed);
@@ -380,32 +388,32 @@ pub(super) fn resize(
             let (moves_left, moves_right) = (across == Some(false), across == Some(true));
             let (moves_top, moves_bottom) = (down == Some(false), down == Some(true));
             if moves_left {
-                l = fx.min(r - SMALLEST);
+                l = fx.min(r - least_w);
             }
             if moves_right {
-                r = fx.max(l + SMALLEST);
+                r = fx.max(l + least_w);
             }
             if moves_top {
-                t = fy.min(b - SMALLEST);
+                t = fy.min(b - least_h);
             }
             if moves_bottom {
-                b = fy.max(t + SMALLEST);
+                b = fy.max(t + least_h);
             }
             if from_center {
                 // The other edge mirrors the one dragged about the center.
-                let mirrored = |near: f32, size: f32| {
-                    let half = (size / 2.0 - near).abs().max(SMALLEST / 2.0);
+                let mirrored = |near: f32, size: f32, least: f32| {
+                    let half = (size / 2.0 - near).abs().max(least / 2.0);
                     (size / 2.0 - half, size / 2.0 + half)
                 };
                 if moves_left {
-                    (l, r) = mirrored(l, w);
+                    (l, r) = mirrored(l, w, least_w);
                 } else if moves_right {
-                    (l, r) = mirrored(r, w);
+                    (l, r) = mirrored(r, w, least_w);
                 }
                 if moves_top {
-                    (t, b) = mirrored(t, h);
+                    (t, b) = mirrored(t, h, least_h);
                 } else if moves_bottom {
-                    (t, b) = mirrored(b, h);
+                    (t, b) = mirrored(b, h, least_h);
                 }
             }
             let (across, down) = (across.is_some(), down.is_some());
@@ -414,6 +422,10 @@ pub(super) fn resize(
                     (true, false) => (r - l) / w,
                     (false, true) => (b - t) / h,
                     _ => ((r - l) / w).max((b - t) / h),
+                };
+                let scale = match placed.object.kind {
+                    ObjectKind::Gallery(_) => scale.max(least_w / w).max(least_h / h),
+                    _ => scale,
                 };
                 let (nw, nh) = (w * scale, h * scale);
                 if from_center || !across {

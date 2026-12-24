@@ -116,6 +116,7 @@ const NAMES: &[&str] = &[
     n_("Move Image"),
     n_("Place Image"),
     n_("Remove Image"),
+    n_("Remove Images"),
     n_("Image Description"),
     n_("Caption for Each Image"),
     // Combining shapes, as in Pages 15.4 (W113).

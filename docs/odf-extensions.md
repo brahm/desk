@@ -549,7 +549,7 @@ which other programs draw solid.
   under the gallery sets it (PXV-23, B-124).
 - On: `desk:gallery-image`.
 - Value: a percent, from 100, where the frame shows the whole picture, to
-  500. Desk takes the nearest of the two for a value out of them. Absent is
+  300. Desk takes the nearest of the two for a value out of them. Absent is
   100.
 - Fallback: none; other programs show the whole picture.
 
