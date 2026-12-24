@@ -63,7 +63,6 @@ static PROFILE: Profile = Profile {
         Setting::InvisiblesColor,
         Setting::ScreenView,
     ],
-    comments: true,
     exports: &["win.export-pdf", "win.export-word", "win.export-epub"],
     cells: CellsMenu::TEXT,
 };

@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Clear the code under the text for phase C3 (#576)
+
+##### What this changes
+
+Part 2 of phase C3, the code under the text.
+
+- A line with tabs is measured once. A paragraph with a tab and 100,000 words in a tiny font took over a minute and now takes about a second.
+- The locale of a document is read in one place. A document that names no language follows the formats of the system, such as a region chosen apart from the language in the settings of GNOME.
+- HTML and EPUB write their CSS from one module. Text copied to another program keeps the alpha of its color, and so does text pasted from a web page.
+
+##### Inventory rows and decisions
+
+- B-184, B-208 and B-209 are done. The finding S-013 of the security register is fixed.
+
+##### Decisions assumed
+
+- D-150: a document that names no language writes numbers, dates and money by the region of the formats of the system, with the words of its language.
+
+##### How it was tested
+
+- A test with a tab before 100,000 words, and one with a word of 100,000 letters, failed before the change and passes now.
+- A test of the variables of the system, and one of a color with alpha written and read.
+- The tests of the text, the layout, the drawing, the tables, the model and the formats pass, and clippy finds nothing.
+
+##### Risk of merging
+
+Low. The place of each tab is worked out by the same sums as before, and the tests of tabs did not change. A program that does not know `rgba` takes the color without alpha that is written before it.
+
+##### Left undone
+
+- B-202, the editor and the layout of text in parts, and B-307, the test of random actions, are still open in part 2 of C3.
+
+##### Records updated
+
+The register of security, the decisions, the backlog, and the records of the pull request before.
+
 #### Plan phase C3, text and comments (#575)
 
 ##### What this changes

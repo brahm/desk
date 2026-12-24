@@ -26,14 +26,14 @@ use gtk::{gdk, glib};
 use crate::access::AccessText;
 use crate::i18n::tr;
 use crate::text_nav::{self, Selection, Spot};
-use crate::view::{DocumentView, WeakView};
+use crate::view::{CommentFlag, DocumentView, WeakView};
 
 mod cell_drag;
 mod changes;
 mod chart_looks;
 mod comments;
 pub use changes::ChangeBubble;
-pub use comments::{CommentTarget, ReviewItem};
+pub use comments::{CommentOn, CommentTarget, ReviewItem};
 pub use drawing::{DRAWING_WIDTHS, DrawingPick, DrawingTools};
 pub(crate) use gallery::{
     BUTTON_INSET as GALLERY_BUTTON_INSET, BUTTON_RADIUS as GALLERY_BUTTON_RADIUS,
@@ -459,6 +459,8 @@ struct State {
     /// The comments and changes in their order, for the document they
     /// were found in, which moving the cursor does not find again.
     review_order: std::cell::RefCell<Option<comments::ReviewOrder>>,
+    /// Whether the marks of the comments are hidden (NS-0247).
+    comments_hidden: bool,
     selection: Selection,
     /// The distance from the left of the page that Up and Down keep.
     goal: Option<f64>,
@@ -906,6 +908,7 @@ impl TextEditor {
                 layout,
                 reviewed: None,
                 review_order: std::cell::RefCell::new(None),
+                comments_hidden: false,
                 selection: Selection::default(),
                 goal: None,
                 undo: Selections::default(),
@@ -3557,6 +3560,11 @@ impl TextEditor {
         let (marks, bars) = self.change_view(&local);
         self.view.set_change_marks(marks);
         self.view.set_change_bars(bars);
+        if self.state.borrow().comments_hidden {
+            self.view.set_comment_marks(Vec::new());
+            self.view.set_comment_flags(Vec::new());
+            return;
+        }
         let color = self.comment_colors(&local);
         self.view.set_comment_marks(
             self.comment_marks()
@@ -3567,7 +3575,11 @@ impl TextEditor {
         self.view.set_comment_flags(
             self.comment_flags()
                 .into_iter()
-                .map(|(id, r)| (r, color(id)))
+                .map(|f| CommentFlag {
+                    at: f.at,
+                    corner: f.corner,
+                    color: color(f.id),
+                })
                 .collect(),
         );
     }

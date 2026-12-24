@@ -72,9 +72,11 @@ impl DocumentWindow {
         self.actions.add_action(&ruler);
 
         // View ▸ Guides (OBJ-28): the guides of the pages, and those of
-        // the page templates.
+        // the page templates. And the marks of the comments (NS-0247,
+        // KS-0219).
         type Show = fn(&TextEditor, bool);
-        let toggles: [(&str, Show); 2] = [
+        let toggles: [(&str, Show); 3] = [
+            ("show-comments", TextEditor::set_show_comments),
             ("show-guides", TextEditor::set_show_guides),
             ("show-template-guides", TextEditor::set_show_template_guides),
         ];

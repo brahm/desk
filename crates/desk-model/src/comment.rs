@@ -131,6 +131,12 @@ impl Comments {
         self.0.is_empty()
     }
 
+    /// Leaves these comments alone.
+    pub(crate) fn keep(&mut self, ids: &std::collections::HashSet<NodeId>) {
+        let kept = self.0.iter().filter(|(id, _)| ids.contains(id));
+        self.0 = kept.map(|(id, c)| (*id, c.clone())).collect();
+    }
+
     pub(crate) fn replace(&mut self, id: NodeId, comment: Option<Comment>) -> Option<Comment> {
         match comment {
             Some(comment) => self.0.insert(id, comment),

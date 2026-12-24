@@ -54,9 +54,6 @@ pub struct Profile {
     /// The rows and the pages of the Preferences that only this app has
     /// (B-153 AC-1).
     pub settings: &'static [Setting],
-    /// Whether the text of its documents has comments, tracked changes and
-    /// bookmarks: Desk Slides has them with phase C3 (S158).
-    pub comments: bool,
     /// The commands of Export To, in its order. One of a format the app
     /// does not write yet is off.
     pub exports: &'static [&'static str],
@@ -90,6 +87,12 @@ impl Profile {
     pub(crate) fn presents(&self) -> bool {
         self.container == ContainerKind::Slides
     }
+
+    /// Whether the documents of the app are text in pages, which has
+    /// tracked changes and bookmarks (W148, W101).
+    pub(crate) fn writes(&self) -> bool {
+        self.container == ContainerKind::Pages
+    }
 }
 
 #[cfg(test)]
@@ -116,7 +119,6 @@ pub(crate) mod tests {
             },
             area: None,
             settings: &[],
-            comments: !matches!(container, ContainerKind::Slides),
             exports: &["win.export-pdf"],
             cells: CellsMenu::TEXT,
         }

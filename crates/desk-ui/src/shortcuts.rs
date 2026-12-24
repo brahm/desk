@@ -77,11 +77,12 @@ mod tests {
         // The test profile has no files and no guide.
         assert!(!all.contains(&"Save"));
         assert!(!all.contains(&"Help"));
-        // Slides have no comments yet (S158), and a sheet no pages.
+        // Slides have comments (S158), and no Screen View.
         let slides: Vec<&str> = names(ContainerKind::Slides)
             .into_iter()
             .flat_map(|(_, n)| n)
             .collect();
-        assert!(slides.contains(&"Bold") && !slides.contains(&"Next comment"));
+        assert!(slides.contains(&"Bold") && slides.contains(&"Next comment"));
+        assert!(!slides.contains(&"Screen View"));
     }
 }

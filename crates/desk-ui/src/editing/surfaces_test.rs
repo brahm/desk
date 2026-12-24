@@ -8,13 +8,14 @@
 use std::rc::Rc;
 
 use desk_model::{
-    AlphaSeed, Anchor, Combine, Document, Fill, Frame, FrameStyle, ImageFill, Length, Media,
-    NodeId, Object, ObjectKind, ObjectShadow, Picture, PictureFrame, Rgba, Shape, Story, Stroke,
+    AlphaSeed, Anchor, AuthorColor, Combine, Document, Fill, Frame, FrameStyle, ImageFill, Length,
+    Media, NodeId, Object, ObjectKind, ObjectShadow, Picture, PictureFrame, Rgba, Shape, Story,
+    Stroke,
 };
 use gtk::gdk;
 
-use super::TextEditor;
 use super::objects::{NewShape, find};
+use super::{CommentTarget, TextEditor};
 use crate::view::DocumentView;
 
 /// An editor of each kind of document, with the words for a test that
@@ -541,5 +542,159 @@ fn w119_s121_t165_a_sound_is_made_smaller_as_it_is_inserted() {
             );
             assert!(kept() < sound.data().len() / 4, "on a {surface}");
         });
+    });
+}
+
+/// T092, T174, S158: the marks of the comments on the surface in sight are
+/// drawn, on the text of a box, on an object and on a cell, and Next
+/// Comment goes through them.
+#[test]
+fn w149_t092_t174_s158_comments_on_a_text_an_object_and_a_cell() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let boxed = shape(editor, NewShape::TextBox, (60.0, 90.0, 160.0, 60.0));
+            editor.select_objects(Vec::new());
+            editor.enter_story(Story::TextBox(boxed), 0, None);
+            editor.replace_selection("Typing", "Sales rose");
+            let word = editor.comment_target().unwrap();
+            assert!(matches!(word, CommentTarget::Text(..)), "{surface}");
+            let on_text = editor.add_comment_on(word, "Ana", "How much?").unwrap();
+            assert_eq!(editor.comment_marks().len(), 1, "{surface}");
+            assert_eq!(editor.comment_flags().len(), 1, "{surface}");
+            editor.leave_story(None);
+            let star = shape(editor, NewShape::Star, (300.0, 140.0, 80.0, 80.0));
+            let target = editor.comment_target().unwrap();
+            assert_eq!(target, CommentTarget::Object(star), "{surface}");
+            let on_star = editor.add_comment_on(target, "Bo", "Red").unwrap();
+            editor.insert_table();
+            let table = last(editor);
+            editor.select_objects(vec![table]);
+            editor.set_object("Move", |o| {
+                (o.frame.x, o.frame.y) = (Length::from_pt(60.0), Length::from_pt(260.0));
+            });
+            editor.select_cell(table, (1, 1));
+            let target = editor.comment_target().unwrap();
+            assert_eq!(target, CommentTarget::Cell(table, 1, 1), "{surface}");
+            let on_cell = editor.add_comment_on(target, "Ana", "Check").unwrap();
+            // A mark each, that of the cell at its corner.
+            let flags = editor.comment_flags();
+            let corners: Vec<_> = flags.iter().filter(|f| f.corner).map(|f| f.id).collect();
+            assert_eq!(
+                (flags.len(), &corners[..]),
+                (3, &[on_cell][..]),
+                "{surface}"
+            );
+            assert_eq!(editor.view.comment_mark_colors().len(), 1 + 3, "{surface}");
+            // Hidden, no mark is there to press.
+            let star_flag = flags.iter().find(|f| f.id == on_star).unwrap().at;
+            let (x, y, ..) = editor
+                .view
+                .to_area_rect(
+                    star_flag.page,
+                    (star_flag.x0 + 1.0, star_flag.y0 + 1.0),
+                    (star_flag.x1, star_flag.y1),
+                )
+                .unwrap();
+            editor.set_show_comments(false);
+            assert!(editor.view.comment_mark_colors().is_empty(), "{surface}");
+            assert!(!editor.press_comment_mark(x, y), "{surface}");
+            editor.set_show_comments(true);
+            // T175, S159: the marks are in the color the author chose.
+            let own = crate::comments_page::author();
+            let on_box = CommentTarget::Object(boxed);
+            let mine = editor.add_comment_on(on_box, &own, "Mine").unwrap();
+            let shown = editor.view.comment_mark_colors();
+            // One on the text, and a square or a corner of each comment.
+            assert_eq!(shown.len(), 1 + 4, "{surface}");
+            for color in [AuthorColor::Teal, AuthorColor::Pink] {
+                editor.set_local_author_color(color);
+                let now = editor.view.comment_mark_colors();
+                assert!(now.contains(&color), "{surface}");
+            }
+            editor.delete_comment(mine);
+            assert!(editor.press_comment_mark(x, y), "{surface}");
+            assert_eq!(editor.selected_objects(), [star], "{surface}");
+            // Next Comment and the list go from the top.
+            editor.select_objects(Vec::new());
+            assert!(editor.select_comment(on_text), "{surface}");
+            assert_eq!(editor.go_to_comment(true), Some(on_star), "{surface}");
+            assert_eq!(editor.go_to_comment(true), Some(on_cell), "{surface}");
+            assert_eq!(editor.go_to_comment(true), None, "{surface}");
+            // Back on the text, the text alone is selected.
+            assert_eq!(editor.go_to_comment(false), Some(on_star), "{surface}");
+            assert_eq!(editor.go_to_comment(false), Some(on_text), "{surface}");
+            assert_eq!(editor.story(), Some(Story::TextBox(boxed)), "{surface}");
+            assert!(!editor.has_selected_objects(), "{surface}");
+            let listed: Vec<_> = editor
+                .comments_in_order()
+                .into_iter()
+                .map(|c| (c.id, c.page))
+                .collect();
+            assert_eq!(
+                listed,
+                [on_text, on_star, on_cell].map(|id| (id, Some(0))),
+                "{surface}"
+            );
+            let name = ["Page 1", "Sheet 1", "Slide 1"];
+            assert!(name.contains(&&*editor.page_name(0)), "{surface}");
+            editor.delete_comment(on_text);
+            assert!(editor.comment_marks().is_empty(), "{surface}");
+        });
+    });
+}
+
+/// KXVI-14, NXVI-62: S160 and T143, a highlight is on the text of a box,
+/// and not on a cell.
+#[test]
+fn w059_s160_t143_a_highlight_on_the_text_of_a_box() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let boxed = shape(editor, NewShape::TextBox, (60.0, 90.0, 400.0, 60.0));
+            editor.select_objects(Vec::new());
+            editor.enter_story(Story::TextBox(boxed), 0, None);
+            editor.replace_selection("Typing", "Sales rose");
+            assert_eq!(editor.add_highlight("Ana"), None, "{surface}");
+            editor.select_all();
+            let id = editor.add_highlight("Ana").expect(surface);
+            assert!(editor.is_highlight(id), "{surface}");
+            assert_eq!(editor.comment_marks().len(), 1, "{surface}");
+            assert!(editor.comment_flags().is_empty(), "{surface}");
+            editor.select_all();
+            assert_eq!(editor.remove_comments_in_selection(), 1, "{surface}");
+            assert!(editor.document().comments().is_empty(), "{surface}");
+            editor.leave_story(None);
+            editor.insert_table();
+            editor.select_cell(last(editor), (1, 1));
+            assert_eq!(editor.add_highlight("Ana"), None, "{surface}");
+        });
+    });
+}
+
+/// S158: Next Comment shows the slide of the comment, and the cards are
+/// under the names of the slides.
+#[test]
+fn s158_the_comments_go_through_the_slides() {
+    crate::with_gtk(|| {
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_presentation());
+        let comment = |text| {
+            let shape = shape(&editor, NewShape::Star, (60.0, 90.0, 80.0, 80.0));
+            editor
+                .add_comment_on(CommentTarget::Object(shape), "Ana", text)
+                .unwrap()
+        };
+        let first = comment("one");
+        editor.new_slide();
+        let second = comment("two");
+        assert_eq!(editor.current_slide(), 1);
+        assert_eq!(editor.go_to_comment(false), Some(first));
+        assert_eq!(editor.current_slide(), 0);
+        assert_eq!(editor.go_to_comment(true), Some(second));
+        assert_eq!(editor.current_slide(), 1);
+        let places: Vec<_> = editor
+            .comments_in_order()
+            .into_iter()
+            .map(|c| editor.page_name(c.page.unwrap()))
+            .collect();
+        assert_eq!(places, ["Slide 1", "Slide 2"]);
     });
 }

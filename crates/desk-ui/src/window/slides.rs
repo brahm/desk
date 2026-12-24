@@ -88,6 +88,7 @@ impl Slides {
     pub fn sidebar_pages(
         &self,
         thumbnails: &crate::thumbnails::Thumbnails,
+        comments: &crate::comments_page::CommentsPage,
         search: &SearchSidebar,
     ) -> Vec<SidebarPage> {
         let width = nav_sidebar::WIDTH;
@@ -120,7 +121,7 @@ impl Slides {
                 action: "comments",
                 title: tr("Comments"),
                 width,
-                child: comments_page().upcast(),
+                child: comments.widget().clone().upcast(),
             },
             super::search_page(search),
         ]
@@ -232,17 +233,6 @@ pub(super) fn document_page() -> gtk::ScrolledWindow {
     )
 }
 
-/// The Comments page of the sidebar of Desk Slides, whose comments come
-/// with phase C3 of the roadmap (S158), so it says there are none.
-fn comments_page() -> adw::StatusPage {
-    adw::StatusPage::builder()
-        .icon_name("desk-comment-symbolic")
-        .title(tr("No Comments"))
-        .description(tr("The comments of the document show here."))
-        .css_classes(["compact"])
-        .build()
-}
-
 /// The page of a level whose controls a later phase of Desk Slides builds.
 fn later_page(icon: &str, title: &str, description: &str) -> gtk::ScrolledWindow {
     let page = adw::StatusPage::builder()
@@ -336,6 +326,7 @@ pub(super) fn view_menu(navigation: &gio::Menu) -> gio::Menu {
     );
     // Show Warnings, as the View menu of Keynote 15.4 has it (S010).
     document.append_item(&commands::item("win.warnings"));
+    super::header::append_author_colors(&document);
     let window = gio::Menu::new();
     window.append_item(&commands::item("win.fullscreen"));
     window.append_submenu(
@@ -1173,7 +1164,8 @@ mod tests {
             let view = crate::DocumentView::new();
             let thumbnails = crate::thumbnails::Thumbnails::new(&view, none());
             let search = SearchSidebar::new(none(), Rc::default());
-            let pages = slides.sidebar_pages(&thumbnails, &search);
+            let comments = crate::comments_page::CommentsPage::new(none());
+            let pages = slides.sidebar_pages(&thumbnails, &comments, &search);
             let names: Vec<&str> = pages.iter().map(|page| page.name).collect();
             assert_eq!(names, ["pages", "topics", "masters", "comments", "search"]);
             for SidebarPage { action, .. } in pages {

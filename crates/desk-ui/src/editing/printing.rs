@@ -78,7 +78,7 @@ impl TextEditor {
         let comments = self
             .comments_in_order()
             .into_iter()
-            .filter_map(|(id, _)| {
+            .filter_map(|super::CommentOn { id, .. }| {
                 let comment = document.comments().get(id)?;
                 let rects: Vec<_> = placed
                     .iter()

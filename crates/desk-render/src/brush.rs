@@ -236,7 +236,7 @@ fn sample(line: &Polyline, width: f32) -> Vec<Sample> {
             // far.
             let unit = |(ux, uy): (f32, f32)| {
                 let n = ux.hypot(uy);
-                (n > 1e-6).then(|| (ux / n, uy / n))
+                (n > 1e-6).then_some((ux / n, uy / n))
             };
             let reach = match (unit((x - x0, y - y0)), unit((x1 - x, y1 - y))) {
                 (Some(a), Some(b)) => {

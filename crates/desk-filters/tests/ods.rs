@@ -510,20 +510,18 @@ fn s193_a_turned_table_of_a_sheet_stays_in_its_place() {
 }
 
 #[test]
-fn b169_the_comments_of_a_sheet_are_said_to_be_left_out() {
-    // A comment on a cell, as another program writes it: a spreadsheet of
-    // Desk holds none until B-169.
+fn t092_the_comment_of_a_cell_of_another_program_is_read() {
     let content = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:spreadsheet><table:table table:name="S"><table:table-row><table:table-cell office:value-type="float" office:value="1"><office:annotation><text:p>Why</text:p></office:annotation><text:p>1</text:p></table:table-cell></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"#;
     let (read, log) = desk_filters::read_ods_logged(&package(content), "Sheet", "Table").unwrap();
-    assert_eq!(
-        left_out(&log, desk_filters::log::Content::Comments),
-        Some(1)
-    );
+    assert!(log.is_empty(), "{:?}", log.entries());
     let object = read.sheet_objects(read.sheets().unwrap()[0].id)[0];
     let ObjectKind::Table(cells) = &object.kind else {
         unreachable!()
     };
-    assert_eq!(cells.comments(), []);
+    assert_eq!(cells.comments().len(), 1);
+    let on = read.cell_comments()[0];
+    assert_eq!((on.row, on.col), (0, 0));
+    assert_eq!(read.comments().get(on.id).unwrap().text.as_ref(), "Why");
 }
 
 #[test]

@@ -213,7 +213,6 @@ static PROFILE: Profile = Profile {
         Setting::HeaderNamesAsLabels,
         Setting::CellSuggestions,
     ],
-    comments: true,
     exports: &["win.export-pdf", "win.export-excel", "win.export-csv"],
     cells: CellsMenu {
         paste: "win.paste-formula-results",

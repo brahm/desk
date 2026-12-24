@@ -2671,20 +2671,6 @@ fn table_items(
         } else {
             list.lines(lines);
         }
-        if cell.comment {
-            // A comment shows as a small corner of yellow (TAB-27).
-            let (tx, ty) = (x + cx + cw, y + cy);
-            list.items.push(Item::Path {
-                path: vec![
-                    PathOp::Move(tx - 6.0, ty),
-                    PathOp::Line(tx, ty),
-                    PathOp::Line(tx, ty + 6.0),
-                    PathOp::Close,
-                ],
-                fill: Some(Paint::Color(Rgba::rgb(0xf6, 0xd3, 0x2d))),
-                stroke: None,
-            });
-        }
     }
     let name = moved_lines(&laid.name, x, y);
     let path = path.map(|path| (tags::caption(path, 2), order));

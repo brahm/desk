@@ -91,7 +91,7 @@ KS-0054	Edit	Duplicate Selection	Cmd-D	In	KSLD-01 S048 S110	mapped	S1 C2	Context
 KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in the context menu and in Search Commands	planned	rule	-	-
 KS-0056	Edit	Deselect All	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Deselect All (Shift+Ctrl+A), in the context menu and in Search Commands	same	screen	-	-
 KS-0057	Edit	Select Parent	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Read in Portuguese on the screen and named by the same command of Numbers; inactive with nothing selected. Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0058	Edit	Remove Highlights and Comments	-	In	KSLD-14 KXVI-14 S158 S160	added	C3	-	planned	rule	-	-
+KS-0058	Edit	Remove Highlights and Comments	-	In	KSLD-14 KXVI-14 S158 S160	added	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
 KS-0059	Edit	Find > Find…	Cmd-F	In	KTXT-11 S163	mapped	C3	The Find button of the header bar (Ctrl+F)	planned	rule	-	-
 KS-0060	Edit	Find > Find Next	Cmd-G	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
 KS-0061	Edit	Find > Find Previous	Shift-Cmd-G	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
@@ -126,8 +126,8 @@ KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, 
 KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	KOBJ-01 S103	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 KS-0092	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
-KS-0093	Insert	Highlight	-	In	KXVI-14 S160	added	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0094	Insert	Comment	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
+KS-0093	Insert	Highlight	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight	by decision	test	-	On the text selected of a box or a shape. The approved Insert menu draws no such item (D-151)
+KS-0094	Insert	Comment	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	The Comment button and Shift+Ctrl+K	same	test	-	On an object, a cell or the text selected. On the slide itself: KS-0998
 KS-0095	Insert	Browse Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	Content online (D-004)
 KS-0096	Insert	Generate Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0097	Insert	Generate Shape	-	Out	S099 S101	-	-	-	out	rule	-	-
@@ -252,9 +252,9 @@ KS-0215	View	Show Rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	s
 KS-0216	View	Guides > Show Guides / Hide Guides	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-21
 KS-0217	View	Guides > Show Slide Layout Guides	-	In	KMES-13 S046	mapped	S1	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0218	View	Guides > Clear All Guides on Slide	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Clear All Guides	same	test	-	B-124 AC-23
-KS-0219	View	Comments > Show Comments / Hide Comments	-	In	KSLD-14 S158	mapped	C3	The switcher of the sidebar > Comments	planned	rule	-	-
-KS-0220	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K and Shift+Ctrl+Alt+K, listed in Keyboard Shortcuts	planned	rule	-	-
-KS-0221	View	Comments > Author Color (submenu)	-	In	KXVI-13 S159	added	C3	-	planned	rule	-	-
+KS-0219	View	Comments > Show Comments / Hide Comments	-	In	KSLD-14 S158	mapped	C3	Search Commands > Show Comments, a command with its state	by decision	test	-	The approved View menu draws no such item (D-151)
+KS-0220	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K and Shift+Ctrl+Alt+K, and Search Commands	same	test	-	They go from slide to slide
+KS-0221	View	Comments > Author Color (submenu)	-	In	KXVI-13 S159	added	C3	View > Author Color	same	test	-	Ten colors, as in Desk Writer
 KS-0222	View	Show Activity Pane	-	Out	S179	-	-	-	out	rule	-	-
 KS-0223	View	Show / Hide Participant Cursors	-	Out	S179	-	-	-	out	rule	-	-
 KS-0224	View	Show Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
@@ -675,7 +675,7 @@ KS-0638	Toolbar	Shape: Generate Shape and Browse Content Hub	-	Out	S099 S006	-	-
 KS-0639	Toolbar	Media: Choose Photo or Video, Choose Music, Add Image Gallery, Record Audio, Add Live Video, Choose File…	-	In	KINT-15 KOBJ-01 KXVI-32 KXVI-47 KXVI-48 S006 S095 S098 S118 S120	added	B1 C2 S2	The Media button: the Media Browser with Photos, Music, Movies and Add Folder…; Choose…, Image Gallery and Record Audio are in the Insert menu	by decision	rule	-	As mockup slides/65 draws it (D-064, D-103). Live video comes in S2 (S120)
 KS-0640	Toolbar	Media: Browse Content Hub, Generate Image, Generate Shape, Image Playground, Add Web Video	-	Out	S006 S099 S100 S119	-	-	-	out	rule	-	-
 KS-0641	Toolbar	Media: from iPhone, Take Photo, Scan Documents, Add Sketch	-	NA	S095	-	-	-	n/a	rule	-	Continuity Camera of Apple (D-005)
-KS-0642	Toolbar	Comment	-	In	KSLD-14 S158	mapped	C3	The Comment button, inactive	planned	rule	-	-
+KS-0642	Toolbar	Comment	-	In	KSLD-14 S158	mapped	C3	The Comment button of the header bar	same	test	-	-
 KS-0643	Toolbar	Share	-	Out	S179	-	-	-	out	rule	-	-
 KS-0644	Toolbar	Format, Animate, Document	-	In	KINT-14 S004	mapped	B1	The Inspector button, and Format, Animation and Document at the top of the Inspector	same	screen	-	-
 KS-0645	Customize Toolbar	The sheet lists 56 items, the default set, and Show with Icon and Text, Icon Only and Text Only	-	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (KINT-12, D-022)
@@ -721,8 +721,8 @@ KS-0684	Settings: General	Saving: Copy audio and movies into document	-	In	KDOC-
 KS-0685	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	S119	-	-	-	out	rule	-	-
 KS-0686	Settings: General	Adding Media: Optimize media for iPhone, iPad and Apple Vision Pro; Optimize media for older devices	-	In	KXVI-49 S121	added	C2	Preferences > General > Optimize Movies and Sounds, one switch	by decision	rule	-	One format that phones, tablets and older devices play takes the place of the two (KXVI-49, W119)
 KS-0687	Settings: General	Touch ID: Use Touch ID to open presentations with a password	-	NA	S028	-	-	-	n/a	rule	-	Touch ID of Apple (D-005)
-KS-0688	Settings: General	Author: the name used in comments	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author	planned	rule	-	-
-KS-0689	Settings: General	Text Size: the default size of the text of comments, 12 pt	-	In	KSLD-14 S158	mapped	C3	-	planned	rule	-	-
+KS-0688	Settings: General	Author: the name used in comments	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author	same	test	-	-
+KS-0689	Settings: General	Text Size: the default size of the text of comments, 12 pt	-	In	KSLD-14 S158	mapped	C3	Preferences > General > Comments and Changes > Text Size	same	test	-	The shared Preferences (D-083)
 KS-0690	Settings: General	External agents: Allow external assistants to connect to Keynote, Copy URL, Show Connections with Disconnect for each agent	-	In	KXVI-67 S197	added	X1	-	planned	rule	-	Read in the guide of 16.0; the section shows to subscribers alone, and the Mac of the maker has no subscription
 KS-0691	Settings: Slideshow	Display: Scale slideshow to fit the display	-	In	KAPR-04 S147	mapped	S4	-	planned	rule	-	-
 KS-0692	Settings: Slideshow	Display: Apply motion blur to animations	-	In	KXVI-65 S147	added	S4	-	planned	rule	-	-
@@ -1029,9 +1029,9 @@ KS-0992	Guide: review	Check spelling	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	
 KS-0993	Guide: review	Look up words	-	Out	S164	-	-	-	out	rule	-	-
 KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	-	planned	rule	-	-
 KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	-	planned	rule	-	-
-KS-0996	Guide: review	Set author name and comment color	-	In	KXVI-13 S159	added	C3	-	planned	rule	-	-
-KS-0997	Guide: review	Highlight text	-	In	KXVI-14 S160	added	C3	-	planned	rule	-	-
-KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	-	planned	rule	-	-
+KS-0996	Guide: review	Set author name and comment color	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
+KS-0997	Guide: review	Highlight text	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
+KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	On an object, a cell or the text of a box	differs	test	B-169	On the slide itself there are none yet. Printing them comes in S5 (S166)
 KS-0999	Guide: sharing and files	Send a presentation	-	Out	S176	-	-	-	out	rule	-	Mail, Messages, AirDrop and Notes (D-054)
 KS-1000	Guide: sharing and files	Intro to collaboration; Invite others to collaborate; Collaborate on a shared presentation; See the latest activity in a shared presentation; Change a shared presentation's settings; Stop sharing a presentation; Shared folders and collaboration; Use Box to collaborate	-	Out	S179	-	-	-	out	rule	-	-
 KS-1001	Guide: sharing and files	Create an animated GIF	-	Out	S170	-	-	-	out	rule	-	-
@@ -1182,10 +1182,10 @@ KS-1145	Keys: Finding and reviewing	Look up the word at the insertion point	Ctrl
 KS-1146	Keys: Finding and reviewing	Display a list of words to complete the selected word	Option-Esc	NA	-	-	-	-	n/a	rule	-	A key of the text system of macOS
 KS-1147	Keys: Finding and reviewing	Check spelling and grammar	Cmd-Semicolon (;)	In	KTXT-09 S161	mapped	C3	Ctrl+;	planned	rule	-	-
 KS-1148	Keys: Finding and reviewing	Show the “Spelling and Grammar” window	Shift-Cmd-Colon (:)	In	KTXT-09 S161	mapped	C3	Ctrl+:	planned	rule	-	-
-KS-1149	Keys: Finding and reviewing	Open a new comment for the selected text, object, or table cell	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	Shift+Ctrl+K, listed in Keyboard Shortcuts	planned	rule	-	-
-KS-1150	Keys: Finding and reviewing	Save a comment	Cmd-Return	In	KSLD-14 S158	mapped	C3	-	planned	rule	-	-
-KS-1151	Keys: Finding and reviewing	Show the next comment	Option-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K, listed in Keyboard Shortcuts	planned	rule	-	-
-KS-1152	Keys: Finding and reviewing	Show the previous comment	Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Shift+Ctrl+Alt+K, listed in Keyboard Shortcuts	planned	rule	-	-
+KS-1149	Keys: Finding and reviewing	Open a new comment for the selected text, object, or table cell	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	Shift+Ctrl+K	same	test	-	-
+KS-1150	Keys: Finding and reviewing	Save a comment	Cmd-Return	In	KSLD-14 S158	mapped	C3	Ctrl+Return	same	test	-	-
+KS-1151	Keys: Finding and reviewing	Show the next comment	Option-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K	same	test	-	-
+KS-1152	Keys: Finding and reviewing	Show the previous comment	Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Shift+Ctrl+Alt+K	same	test	-	-
 KS-1153	Keys: Finding and reviewing	Clean up slide	Ctrl-Shift-F	Out	S062	-	-	-	out	rule	-	-
 KS-1154	Keys: Objects	Show or hide the object list	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-1155	Keys: Objects	Select all objects	Select one object, then press Cmd-A	In	KOBJ-04 S110	mapped	C2	Ctrl+A	same	test	-	B-124, tested on a sheet and on a slide

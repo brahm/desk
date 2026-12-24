@@ -279,21 +279,19 @@ pub fn read_ods(bytes: &[u8], sheet: &str, table: &str) -> Result<Document, Filt
 
 /// Reads an ODS file into a spreadsheet, as [`read_ods`], with what was
 /// left out: the sheets past the most read, the rows past those a table
-/// reads, the cells with content that no table took (INT-22), and the
-/// comments, which a spreadsheet does not hold yet (B-169).
+/// reads, and the cells with content that no table took (INT-22).
 pub fn read_ods_logged(
     bytes: &[u8],
     sheet: &str,
     table: &str,
 ) -> Result<(Document, ImportLog), FilterError> {
-    let (mut cells, mut comments) = (0, 0);
+    let mut cells = 0;
     let (document, mut log) = logged(&odf::read_ods_document(bytes)?, |source| {
         let (document, left_out) = spreadsheet(source, sheet, table)?;
-        (cells, comments) = left_out;
+        cells = left_out;
         Ok(document)
     })?;
     log.add(Warning::Content(Content::Cells), cells);
-    log.add(Warning::Content(Content::Comments), comments);
     Ok((document, log))
 }
 
@@ -308,12 +306,12 @@ pub fn import_spreadsheet(
 }
 
 /// [`import_spreadsheet`], with the number of cells with content that no
-/// table took, and that of the comments left out.
+/// table took.
 fn spreadsheet(
     source: &odf::TextDocument,
     sheet: &str,
     table: &str,
-) -> Result<(Document, (usize, usize)), FilterError> {
+) -> Result<(Document, usize), FilterError> {
     let _read_once = crate::picture::ReadOnce::new();
     let names: Vec<String> = source
         .sheets
@@ -322,9 +320,7 @@ fn spreadsheet(
         .map(|s| s.grid.name.clone().unwrap_or_default())
         .collect();
     let (pages, cells) = sheets::on_pages(source, table);
-    let text = import_text(&pages)?;
-    let left_out = (cells, text.comments().len());
-    Ok((text.into_spreadsheet(&names, sheet), left_out))
+    Ok((import_text(&pages)?.into_spreadsheet(&names, sheet), cells))
 }
 
 /// Reads an ODP file into a presentation (SF-13).
