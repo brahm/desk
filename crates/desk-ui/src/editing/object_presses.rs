@@ -86,7 +86,7 @@ impl TextEditor {
                 return Some("default");
             }
             if alone
-                && state.editor.document().objects().holder_of(id).is_none()
+                && super::tables::shows_cells(&placed)
                 && placed
                     .table
                     .as_ref()
@@ -228,6 +228,11 @@ impl TextEditor {
             }
             return false;
         };
+        // A click in the text box being edited is a click in its text.
+        let head = Self::main_document(&self.state.borrow()).text_box_head(id);
+        if self.story() == Some(Story::TextBox(head)) {
+            return false;
+        }
         // A double click on a group selects the object under it.
         let inside = self.in_group(id);
         if inside && presses > 1 && self.selected_objects() != [id] {
@@ -238,11 +243,6 @@ impl TextEditor {
         // double click on a chart edits its data (GRF-02).
         if self.press_table(id, page, px, py, presses, shift) {
             return true;
-        }
-        // A click in the text box being edited is a click in its text.
-        let head = Self::main_document(&self.state.borrow()).text_box_head(id);
-        if self.story() == Some(Story::TextBox(head)) {
-            return false;
         }
         // A click on a text placeholder selects all of its text, which
         // typing replaces (INT-04, W024). Esc then selects the box, which
@@ -349,12 +349,10 @@ impl TextEditor {
     }
 
     /// Puts the cursor in the text of a text box: where a point of the
-    /// view is, or at its end (OBJ-13).
+    /// view is, or at its end (OBJ-13). In a turned one the point is that
+    /// of its text, which then stands upright (B-169 AC-4).
     pub(super) fn edit_text_box(&self, id: NodeId, page: usize, at: Option<(f64, f64)>) {
-        // TODO(B-277): the text of a box inside a group is typed in place.
-        if self.in_group(id) {
-            return;
-        }
+        let at = at.map(|at| self.stood_upright(id, page, at).unwrap_or(at));
         {
             let mut state = self.state.borrow_mut();
             state.objects.clear();
@@ -372,6 +370,19 @@ impl TextEditor {
         {
             self.select(super::Selection::cursor(spot));
         }
+    }
+
+    /// Where a point of the view goes when the object under it stands
+    /// upright.
+    fn stood_upright(&self, id: NodeId, page: usize, (x, y): (f64, f64)) -> Option<(f64, f64)> {
+        let (_, px, py) = self.view.page_at(x, y)?;
+        let (x, y) = {
+            let state = self.state.borrow();
+            let (_, placed) = find(&state.layout, id)?;
+            let (fx, fy) = placed.to_frame(px as f32, py as f32);
+            (placed.x + fx, placed.y + fy)
+        };
+        self.view.to_area(page, x.into(), y.into())
     }
 }
 

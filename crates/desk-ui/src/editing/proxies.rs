@@ -283,7 +283,15 @@ mod tests {
             let group = editor.selected_objects();
             assert!(key(gdk::Key::Return));
             assert_eq!(editor.selected_objects(), [a]);
-            assert!(key(gdk::Key::Tab) && editor.selected_objects() == [b]);
+            // Tab goes to the next one of the group, or where the page has
+            // text into that of the object, which the command goes on from
+            // (B-169 AC-6).
+            assert!(key(gdk::Key::Tab));
+            if has_text {
+                assert_eq!(editor.story(), Some(Story::TextBox(a)));
+                editor.go_to_next_object();
+            }
+            assert_eq!((editor.selected_objects(), editor.story()), (vec![b], None));
             editor.object_key(gdk::Key::Return, gdk::ModifierType::CONTROL_MASK);
             assert_eq!(editor.selected_objects(), group);
 

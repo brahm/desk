@@ -324,6 +324,14 @@ struct State {
 }
 
 impl State {
+    /// The first of the linked text boxes whose text has the cursor.
+    fn edited_box(&self) -> Option<desk_model::NodeId> {
+        match self.story.as_ref()?.story {
+            desk_model::Story::TextBox(id) => Some(id),
+            _ => None,
+        }
+    }
+
     /// Records an action that entered the history of the editor: the
     /// selection before it and after it, which Undo and Redo put back,
     /// under the number of the next action. Nothing can be redone after a
@@ -645,11 +653,11 @@ impl TextEditor {
             return self.saved_pages().into_iter().next();
         }
         let state = self.state.borrow();
-        let layout = Self::main_layout(&state);
+        let layout = Self::saved_layout(&state);
         layout
             .pages
             .first()
-            .map(|page| DisplayList::from_page(layout, page))
+            .map(|page| DisplayList::from_page(&layout, page))
     }
 
     /// The pages as a saved file shows them: without the data of the
@@ -664,7 +672,7 @@ impl TextEditor {
         if state.merge_preview.is_some() {
             return DisplayList::pages(&crate::lay_out(Self::main_document(&state)));
         }
-        DisplayList::pages(Self::main_layout(&state))
+        DisplayList::pages(&Self::saved_layout(&state))
     }
 
     /// The paper and the margins of the pages in sight, which the rulers

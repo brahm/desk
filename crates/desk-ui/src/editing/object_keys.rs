@@ -10,6 +10,7 @@ use gtk::gdk;
 
 use super::TextEditor;
 use super::objects::find;
+use super::tables::shows_cells;
 
 impl TextEditor {
     /// Selects the object after the selected ones on their page, sheet or
@@ -137,6 +138,13 @@ impl TextEditor {
         first.is_some()
     }
 
+    /// Whether Tab puts the cursor in the text of a selected object rather
+    /// than selecting the next one.
+    fn tab_goes_into(&self, id: NodeId) -> bool {
+        let object = self.object_by_id(id);
+        self.in_group(id) && !self.is_page_layout() && object.holds_text() && !object.locked
+    }
+
     /// Answers a key while objects are selected: the arrows nudge them,
     /// with Alt copies of them as in Pages (OBJ-22), Delete removes them
     /// and Escape deselects them.
@@ -198,7 +206,16 @@ impl TextEditor {
             {
                 let back = key == gdk::Key::ISO_Left_Tab
                     || modifiers.contains(gdk::ModifierType::SHIFT_MASK);
-                self.select_next_object(back);
+                // Inside a group of a word processing document Tab goes
+                // into the text of the object, as read in Pages 16.0
+                // (B-277).
+                match &self.selected_objects()[..] {
+                    &[id] if !back && self.tab_goes_into(id) => {
+                        let page = find(&self.state.borrow().layout, id).map_or(0, |(p, _)| p);
+                        self.edit_text_box(id, page, None);
+                    }
+                    _ => self.select_next_object(back),
+                }
             }
             // Return edits the text of a selected text box or shape
             // (OBJ-08, OBJ-13), and goes into a group (SF-69 AC-7).
@@ -217,8 +234,8 @@ impl TextEditor {
                     // On a sheet it goes into the first cell of a table.
                     (_, &[id])
                         if self.is_spreadsheet()
-                            && self.table_of(id).is_some()
-                            && !self.in_group(id) =>
+                            && find(&self.state.borrow().layout, id)
+                                .is_some_and(|(_, placed)| shows_cells(&placed)) =>
                     {
                         self.select_cell(id, (0, 0));
                     }
