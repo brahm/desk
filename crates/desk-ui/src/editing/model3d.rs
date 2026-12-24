@@ -463,6 +463,10 @@ mod tests {
                 desk_model::Document::new_word_processing(),
             );
             editor.insert_model(cube(), None);
+            // It keeps its proportions, and turns in its own space alone.
+            let info = editor.object_info().unwrap();
+            assert_eq!(info.measures.proportions, Some(true));
+            assert!(!info.measures.chooses_proportions && !info.rotates);
             // A cube of USD that rests has no animation to play.
             assert_eq!(editor.selected_model_animation(), None);
             editor.play_model_animation();
