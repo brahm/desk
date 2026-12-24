@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Work with the images of a gallery on the page (#557)
 * List the images of a gallery by name in the Gallery tab (#556)
 * Say the name of the file of an image, a movie, a sound and a 3D object (#555)
 * Adjust an image in the window that the mockup draws (#554)

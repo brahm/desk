@@ -343,6 +343,27 @@ fn waits_to_ask(left_out: bool, save_over: Option<&Path>, path: &Path) -> bool {
     left_out && save_over != Some(path)
 }
 
+/// Runs a command in the field with the focus, as a row of the Inspector,
+/// and returns whether one has it. The keys of the app come before those of
+/// the field: without this, Ctrl+X there would cut the selected object. Undo
+/// is of the document, which has the value once the field gives it.
+fn field_takes(window: &impl IsA<gtk::Window>, command: &str) -> bool {
+    let action = match command {
+        "cut" => "clipboard.cut",
+        "copy" => "clipboard.copy",
+        "paste" | "paste-match-style" => "clipboard.paste",
+        "select-all" => "selection.select-all",
+        _ => return false,
+    };
+    let field = GtkWindowExt::focus(window)
+        .filter(|focus| focus.is::<gtk::Text>() || focus.is::<gtk::TextView>());
+    // One that is off, as Cut with nothing selected, does nothing.
+    field.is_some_and(|field| {
+        let _ = field.activate_action(action, None);
+        true
+    })
+}
+
 /// How long a pause in the editing is before the document saves itself
 /// (DOC-11).
 const AUTOSAVE_SECONDS: u32 = 2;
@@ -4714,6 +4735,9 @@ impl DocumentWindow {
             let action = gio::SimpleAction::new(name, None);
             action.connect_activate(move |_, _| {
                 let Some(this) = weak.upgrade() else { return };
+                if field_takes(&this.window(), name) {
+                    return;
+                }
                 // Pages selected in the thumbnails take Cut, Copy and Paste.
                 if matches!(name, "cut" | "copy" | "paste") && this.thumbnails.take_shortcut(name) {
                     return;

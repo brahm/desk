@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Work with the images of a gallery on the page (#557)
+
+##### What this changes
+
+An image gallery on the page, on a sheet and on a slide now works as mockups 242 and 243 draw it. This ends part 6 of C2.
+
+- An empty gallery shows a drawing of an image, Drag images here and a round button that chooses its images. Paper, PDF and the slideshow do not show them.
+- An arrow shows only on a side that has another image. Before, the arrows went around at the ends.
+- Below the caption there is a dot for each image, and a click on a dot shows its image. When there are more dots than fit the width, those around the image shown are there.
+- A double click, or Return, shows a bar with a slider and Done. The slider goes from the image whole in the frame, 100 percent, to 500 percent. A drag and the arrow keys move the image.
+- Reduce File Size keeps an image that is enlarged in its gallery as sharp as it shows.
+- What shows over a selected object keeps its place when the zoom changes. This also fixes the green controls of a shape.
+
+##### Inventory rows and decisions
+
+- T158 and S098 are done, and SF-27 of the shared functions too. In the surveys, 3 rows of Pages, 1 of Keynote and 1 of Numbers are now the same as the original.
+- `docs/specs/B-124-images.md` has AC-27 to AC-31.
+- `docs/odf-extensions.md` documents `desk:image-scale`, `desk:image-x` and `desk:image-y`.
+- B-290 is new.
+
+##### Decisions assumed
+
+- D-136: the limits of the slider, the dots that also answer a click and take no room from the text, the dots that show when they do not all fit, and Return as the key of the bar. The Mac is not available, so B-289 reads what iWork 16.0 does.
+
+##### How it was tested
+
+- New tests cover the empty gallery, the arrows, the dots, the slider, the drag, the keys and the undo on a page, a sheet and a slide. Others cover the drawing, the file with values out of range, and Reduce File Size.
+- The scenario `images_of_a_gallery` of Desk Writer now sizes and moves the image with the mouse, steps back with the arrow, and reads the result in the saved file.
+- The page was captured and compared with mockups 242 and 243.
+- The unit tests, the 59 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. A file with a gallery opens as before. An older Desk shows the image whole.
+
+##### Left undone
+
+- In the slideshow, each click shows the next image of a gallery, with a build of its own. This moves from C2 to S4, as B-290, because the slideshow is not built yet.
+- The media placeholder of a slide, whose button is like the one of the gallery, stays in S1 (S057).
+- The reading of the gallery in iWork 16.0 is B-289, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the extensions of ODF, the plan of C2, the backlog, the inventory, the three surveys, the shared functions, the manual in both languages, two strings in 39 languages, and the records of the pull request before.
+
 #### List the images of a gallery by name in the Gallery tab (#556)
 
 ##### What this changes

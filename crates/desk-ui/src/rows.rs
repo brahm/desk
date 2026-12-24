@@ -167,27 +167,82 @@ impl NumberRow {
     }
 }
 
+/// How the field of a [`SliderRow`] says its value and reads what is typed.
+pub struct Written {
+    say: fn(f64) -> String,
+    read: fn(&str) -> Option<f64>,
+    /// How many characters the field has room for.
+    width: i32,
+    /// Which keys an on-screen keyboard shows.
+    purpose: gtk::InputPurpose,
+}
+
+/// A number alone.
+pub const PLAIN: Written = Written {
+    say: |value| format!("{value:.0}"),
+    read: number,
+    width: 4,
+    purpose: gtk::InputPurpose::Number,
+};
+
+/// A number of percent, as `80 %`.
+pub const PERCENT: Written = Written {
+    say: |value| format!("{value:.0} %"),
+    read: |text| number(text.trim_end().trim_end_matches('%')),
+    width: 5,
+    purpose: gtk::InputPurpose::Number,
+};
+
+/// Milliseconds as the hours, minutes, seconds and thousandths of a second
+/// of a movie, as `00:01:05.250`.
+pub const TIME: Written = Written {
+    say: time,
+    read: read_time,
+    width: 11,
+    purpose: gtk::InputPurpose::FreeForm,
+};
+
+fn time(ms: f64) -> String {
+    let ms = ms.max(0.0) as u64;
+    let (s, m, h) = (ms / 1000, ms / 60_000, ms / 3_600_000);
+    format!("{h:02}:{:02}:{:02}.{:03}", m % 60, s % 60, ms % 1000)
+}
+
+/// Seconds, or minutes and seconds, or hours, minutes and seconds, in
+/// milliseconds.
+fn read_time(text: &str) -> Option<f64> {
+    let parts: Option<Vec<f64>> = text.split(':').map(number).collect();
+    let parts = parts.filter(|parts| parts.len() <= 3 && parts.iter().all(|n| *n >= 0.0))?;
+    Some(parts.iter().fold(0.0, |all, part| all * 60.0 + part) * 1000.0)
+}
+
 /// A whole number with a slider and the field that says the same value.
 pub struct SliderRow {
     row: adw::ActionRow,
     scale: gtk::Scale,
     field: gtk::Entry,
+    written: Written,
     /// Whether the row is being set, and not changed by the user.
     updating: Cell<bool>,
 }
 
 impl SliderRow {
     pub fn new(title: &str, min: f64, max: f64) -> Rc<Self> {
+        Self::written(title, min, max, PLAIN)
+    }
+
+    /// A row whose field says the value in another way.
+    pub fn written(title: &str, min: f64, max: f64, written: Written) -> Rc<Self> {
         let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, min, max, 1.0);
         scale.set_width_request(110);
         scale.set_valign(gtk::Align::Center);
         labelled(&scale, title);
         without_the_wheel(&scale);
         let field = gtk::Entry::builder()
-            .width_chars(4)
-            .max_width_chars(4)
+            .width_chars(written.width)
+            .max_width_chars(written.width)
+            .input_purpose(written.purpose)
             .xalign(1.0)
-            .input_purpose(gtk::InputPurpose::Number)
             .valign(gtk::Align::Center)
             .css_classes(["flat", "numeric", "dimmed"])
             .build();
@@ -199,13 +254,14 @@ impl SliderRow {
             row,
             scale,
             field,
+            written,
             updating: Cell::new(false),
         });
         this.show(0.0);
         let weak = Rc::downgrade(&this);
         let typed = Rc::new(move || {
             let Some(this) = weak.upgrade() else { return };
-            if let Some(value) = number(&this.field.text()) {
+            if let Some(value) = (this.written.read)(&this.field.text()) {
                 // The slider keeps it in its range.
                 this.scale.set_value(value.round());
             }
@@ -231,9 +287,23 @@ impl SliderRow {
         self.updating.set(false);
     }
 
+    /// Leaves the field alone, in the color of a value.
+    pub fn without_slider(&self) {
+        self.scale.set_visible(false);
+        self.field.remove_css_class("dimmed");
+    }
+
+    /// Sets how far the slider goes, and by how much a key moves it.
+    pub fn set_reach(&self, max: f64, step: f64) {
+        self.updating.set(true);
+        self.scale.set_range(0.0, max);
+        self.scale.set_increments(step, step * 10.0);
+        self.updating.set(false);
+    }
+
     /// Writes the value of the slider in the field.
     fn say(&self) {
-        let value = format!("{:.0}", self.scale.value());
+        let value = (self.written.say)(self.scale.value());
         if self.field.text() != value {
             self.field.set_text(&value);
         }
@@ -262,6 +332,19 @@ impl SliderRow {
     #[cfg(test)]
     pub fn slide(&self, value: f64) {
         self.scale.set_value(value);
+    }
+
+    /// Types in the field, and presses Return.
+    #[cfg(test)]
+    pub fn type_text(&self, text: &str) {
+        self.field.set_text(text);
+        self.field.emit_activate();
+    }
+
+    /// What the field says.
+    #[cfg(test)]
+    pub fn text(&self) -> gtk::glib::GString {
+        self.field.text()
     }
 
     /// The value it shows.
@@ -354,6 +437,28 @@ fn number(text: &str) -> Option<f64> {
 mod tests {
     use super::*;
     use std::cell::RefCell;
+
+    #[test]
+    fn b124_media_ac4_a_time_is_said_and_read() {
+        assert_eq!(time(5_250.0), "00:00:05.250");
+        assert_eq!(time(3_723_004.0), "01:02:03.004");
+        for (typed, ms) in [
+            ("00:00:05.250", Some(5_250.0)),
+            ("1:05,5", Some(65_500.0)),
+            ("90", Some(90_000.0)),
+            ("1:00:00", Some(3_600_000.0)),
+            ("1:0:0:0", None),
+            ("-3", None),
+            ("", None),
+            ("1:x", None),
+        ] {
+            assert_eq!(read_time(typed), ms, "{typed}");
+        }
+        assert_eq!((PERCENT.say)(80.0), "80 %");
+        for typed in ["75", "75%", " 75 % "] {
+            assert_eq!((PERCENT.read)(typed), Some(75.0), "{typed}");
+        }
+    }
 
     #[test]
     fn b124_images_ac18_a_slider_and_its_field_say_the_same() {

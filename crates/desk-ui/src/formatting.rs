@@ -318,7 +318,7 @@ impl Inspector {
         document.add(&facing_pages);
         // The tabs of Format for each kind of selection, and those of
         // Document (INT-13, the Inspector of interface B).
-        let [shape, media, drawing, model, graphic, text_box] = objects.groups();
+        let [shape, drawing, model, graphic, text_box] = objects.groups();
         let [font, alignment] = object_text.groups();
         let [character, text_shadow, borders] = effects.groups();
         let [page, layout, section] = layouts.groups();
@@ -375,16 +375,22 @@ impl Inspector {
                 ],
             );
         }
-        for context in [Context::Movie, Context::Sound] {
-            contexts.insert(
-                context,
-                vec![
-                    Tab::new("style", n_("Style"), &[graphic]),
-                    Tab::new("media", n_("Media"), &[media]),
-                    arrange(),
-                ],
-            );
-        }
+        contexts.insert(
+            Context::Movie,
+            vec![
+                Tab::new("style", n_("Style"), &[graphic]),
+                Tab::of("movie", n_("Movie"), objects.media_groups()),
+                arrange(),
+            ],
+        );
+        // A sound is a button on the page, with no style of its own.
+        contexts.insert(
+            Context::Sound,
+            vec![
+                Tab::of("sound", n_("Sound"), objects.media_groups()),
+                arrange(),
+            ],
+        );
         // A gallery has no Style tab, as in Pages 16.0 (PS-1641).
         contexts.insert(
             Context::Gallery,

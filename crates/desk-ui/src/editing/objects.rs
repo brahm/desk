@@ -1678,24 +1678,36 @@ impl TextEditor {
     }
 
     /// Changes one adjustment of the selected image, named `what` (OBJ-07).
-    /// The moves of one slider in a row are one step to undo.
     pub fn adjust_image(&self, what: &'static str, change: impl FnOnce(&mut Adjustments)) {
+        self.slide_object("Adjust Image", what, |object| {
+            if matches!(object.kind, ObjectKind::Image(_)) {
+                change(&mut object.picture.adjust);
+            }
+        });
+    }
+
+    /// Changes the selected object, when one is and it is not locked, from
+    /// the slider `what`: the values that the slider goes through are one
+    /// step to undo, called `name`.
+    pub(super) fn slide_object(
+        &self,
+        name: &'static str,
+        what: &'static str,
+        change: impl FnOnce(&mut Object),
+    ) {
         let ids = self.selected_objects();
         let [id] = ids[..] else { return };
-        let Some(mut object) = self.shown_object(id) else {
+        let Some(before) = self.shown_object(id).filter(|object| !object.locked) else {
             return;
         };
-        let before = object.picture.adjust;
-        change(&mut object.picture.adjust);
-        if !matches!(object.kind, ObjectKind::Image(_))
-            || object.locked
-            || object.picture.adjust == before
-        {
+        let mut object = before.clone();
+        change(&mut object);
+        if object == before {
             return;
         }
         let steps = || self.state.borrow().editor.recorded();
         let going_on = self.state.borrow().adjusted == Some((what, id, steps()));
-        self.edit_objects("Adjust Image", vec![object], going_on);
+        self.edit_objects(name, vec![object], going_on);
         let steps = steps();
         self.state.borrow_mut().adjusted = Some((what, id, steps));
     }
