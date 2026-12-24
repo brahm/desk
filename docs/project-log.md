@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Put the objects of the canvas in the accessibility tree (#564)
+
+##### What this changes
+
+This is part 10 of C2, the screen reader and the keyboard on the canvas, in the three apps.
+
+- A screen reader now finds every object of the pages in sight: shapes, images, movies, sounds, tables, charts, groups and the rest. Each has its role, its name, its description and its place on the screen. Before, the canvas was one node with the text alone.
+- The screen reader can select an object, from anywhere, and the page scrolls to it.
+- Shift+F4 selects the next object, also from the text. The command is in Search Commands and in the list of shortcuts.
+- On a slide or in a page layout, Tab goes to the first object when nothing is selected. Enter on a group goes to its first object, and Escape comes back.
+- A sound is said as Sound and not as Movie. An equation is said by what was typed, and a box or a shape by its text.
+
+##### Inventory rows and decisions
+
+- SF-69 is done in `corpus/shared-functions.tsv`. S185 goes from Missing to Started, and the note of T185 says what is left.
+- `docs/specs/SF-69-accessibility.md` is new, with AC-1 to AC-7.
+
+##### Decisions assumed
+
+- D-143: Shift+F4, the key of LibreOffice, since iWork reaches the first object only with the pointer or VoiceOver. It also settles Tab with nothing selected and Enter on a group.
+
+##### How it was tested
+
+- New tests run on a page, in a page layout, on a sheet and on a slide. They check the role, the name, the place, the selection and the keys.
+- The interface test `rows` reads the tree of the three apps as a screen reader does. It selects a shape by its action and compares its place with the pixels of the screen.
+- The unit tests, the 60 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+- Orca itself was not run, as these machines have no sound.
+
+##### Risk of merging
+
+Low. The new nodes draw nothing and take no press. The tree follows the pages 200 ms after a change, and has at most 1,000 objects.
+
+##### Left undone
+
+- The cells of a table are not nodes of the tree yet. The selected cell is said, as before. They come with T185, in T5.
+- The presenter notes and a presentation that plays come with S185, in S5.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the inventory, the shared functions, the manual in both languages, one string in 39 languages, and the records of the pull request before.
+
 #### Give the panes of the Inspector the rows of Libadwaita (#563)
 
 ##### What this changes
