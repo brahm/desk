@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Adjust a large photo as fast as the slider moves (#567)
 * Draw the thumbnails at the scale of the screen (#566)
 * Keep one color type and one path type (#565)
 * Put the objects of the canvas in the accessibility tree (#564)
