@@ -1818,6 +1818,25 @@ pub(crate) fn read_annotation(e: &Element) -> Annotation {
     }
 }
 
+/// The comments on a slide or a sheet itself: the children of `e` that
+/// `is_comment` accepts.
+pub(crate) fn placed_annotations(
+    e: &Element,
+    is_comment: impl Fn(&Element) -> bool,
+) -> Vec<crate::PlacedAnnotation> {
+    e.elements()
+        .filter(|c| is_comment(c))
+        .map(|c| {
+            let pair = |a: &str, b: &str| length(c, SVG, a).zip(length(c, SVG, b));
+            crate::PlacedAnnotation {
+                annotation: read_annotation(c),
+                at: pair("x", "y"),
+                size: pair("width", "height"),
+            }
+        })
+        .collect()
+}
+
 pub(crate) fn paragraph(e: &Element) -> Paragraph {
     let mut builder = SpanBuilder {
         spans: Vec::new(),

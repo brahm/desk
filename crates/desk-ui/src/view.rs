@@ -33,6 +33,9 @@ struct State {
     alone: Option<usize>,
     /// Whether the page shown alone has no edges, as a sheet (T172).
     edgeless: bool,
+    /// How far the comments on each sheet itself go, which its size does
+    /// not count, in points (T174).
+    comment_room: Vec<(usize, (f64, f64))>,
     /// Whether the zoom follows the size of the window (INT-08).
     fit: Option<geometry::Fit>,
     /// Whether a change of zoom keeps the page in sight in the middle of
@@ -477,6 +480,7 @@ impl DocumentView {
             book: false,
             alone: None,
             edgeless: false,
+            comment_room: Vec::new(),
             fit: None,
             auto_center: false,
             painter: Painter::new().ok(),
@@ -625,6 +629,12 @@ impl DocumentView {
             overlay.add_overlay(widget);
             widget.insert_before(&overlay, Some(&self.fixed));
         }
+    }
+
+    /// The top left corner of the part in sight, on the area.
+    pub fn corner_in_sight(&self) -> (f64, f64) {
+        let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
+        (h.value(), v.value())
     }
 
     /// A point near the middle of the part in sight, on the area.
@@ -1082,6 +1092,15 @@ impl DocumentView {
         texts
             .chain(state.comment_flags.iter().map(|f| f.color))
             .collect()
+    }
+
+    /// Says how far the comments on each sheet itself go, in points, so that
+    /// the view scrolls to them (T174).
+    pub fn set_comment_room(&self, room: Vec<(usize, (f64, f64))>) {
+        if self.state.borrow().comment_room != room {
+            self.state.borrow_mut().comment_room = room;
+            self.resize();
+        }
     }
 
     /// Puts the marks of the comments in the margin (W149).
@@ -2945,12 +2964,13 @@ fn place(
         let Some(&size) = sizes.get(page) else {
             return (Vec::new(), 0.0, 0.0);
         };
-        let place = if state.edgeless {
-            geometry::place_sheet
+        let (rect, width, height) = if state.edgeless {
+            let room_of = state.comment_room.iter().find(|(on, _)| *on == page);
+            let (w, h) = room_of.map_or((0.0, 0.0), |(_, room)| *room);
+            geometry::place_sheet((size.0.max(w), size.1.max(h)), state.zoom, room)
         } else {
-            geometry::place_alone
+            geometry::place_alone(size, state.zoom, room)
         };
-        let (rect, width, height) = place(size, state.zoom, room);
         return (vec![(page, rect)], width, height);
     }
     if state.screen {

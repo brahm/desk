@@ -1187,6 +1187,31 @@ alone, and the region as a change that holds no text.
   objects, and show the object without it. In a cell, other programs
   show the comment, its `office:annotation`, without the replies.
 
+##### On a sheet itself
+
+- Feature: a comment on the sheet itself, which Numbers 16.0 shows as
+  a box over the objects (T174, D-152).
+- On: `table:table`, among the first children of the table that is the
+  sheet, one for each comment.
+- Value: as above, without `desk:name`, as nothing replies to it. The
+  box has `svg:x`, `svg:y`, `svg:width` and `svg:height`, from the top left
+  corner of the sheet.
+- Fallback: none. Other programs have no comment on a sheet, and show
+  the sheet without it.
+
+#### `officeooo:annotation`
+
+- Feature: a comment on a slide itself (S158, D-152). The element is
+  not of Desk: LibreOffice Impress writes its comments this way, in the
+  namespace `http://openoffice.org/2009/office`, and reads them back.
+- On: `draw:page`, after `presentation:notes`, one for each comment.
+- Value: what an `office:annotation` holds, with `svg:x`, `svg:y`,
+  `svg:width` and `svg:height` for the box. Desk reads an
+  `office:annotation` in a `draw:page` too, as older programs wrote it.
+- Fallback: a program without the extension shows the slide without the
+  comment. The schema of ODF 1.3 has no comment in a `draw:page`, so
+  `ci/strip-extensions.py` takes it off before the check.
+
 #### `desk:name`
 
 - **Feature:** the name of a comment on an object, which its replies

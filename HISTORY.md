@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Bring the comments to Desk Tables and Desk Slides (#577)
 * Clear the code under the text for phase C3 (#576)
 * Plan phase C3, text and comments (#575)
 * Say in the Text tab what several objects do not share (#574)

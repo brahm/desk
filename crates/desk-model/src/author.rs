@@ -253,6 +253,7 @@ mod tests {
                         date: None,
                         text: "x".into(),
                         replies: Arc::new([]),
+                        surface: None,
                     },
                 )
                 .map(|_| ())

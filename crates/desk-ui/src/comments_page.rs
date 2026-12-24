@@ -457,11 +457,16 @@ impl CommentsPage {
             comments.sort_by_key(|(c, _)| std::cmp::Reverse(written(c.date.as_deref())));
         }
         for (comment, on) in &comments {
-            self.list
-                .append(&self.card(comment, &on.on, now.as_ref(), &palette, &authors));
-            rows.push(comment.id);
             let place = on.page.filter(|_| !by_date && !self.bubble);
-            places.push(place.map(|page| editor.page_name(page)));
+            let place = place.map(|page| editor.page_name(page));
+            // One on the sheet or the slide itself quotes its name, which
+            // may be over the card already.
+            let quote = Some(&on.on).filter(|on| Some(*on) != place.as_ref());
+            let quote = quote.map_or("", |on| on);
+            self.list
+                .append(&self.card(comment, quote, now.as_ref(), &palette, &authors));
+            rows.push(comment.id);
+            places.push(place);
         }
         let any = !rows.is_empty();
         *self.rows.borrow_mut() = rows;
@@ -707,7 +712,10 @@ impl CommentsPage {
             .halign(gtk::Align::Start)
             .css_classes(["flat"])
             .build();
-        card.append(&reply);
+        // One on a sheet or a slide itself takes no replies.
+        if comment.surface.is_none() {
+            card.append(&reply);
+        }
         let weak = Rc::downgrade(self);
         reply.connect_clicked(glib::clone!(
             #[weak]
@@ -911,6 +919,7 @@ pub(crate) fn heading(
             &gtk::Label::builder()
                 .label(date)
                 .xalign(0.0)
+                .ellipsize(gtk::pango::EllipsizeMode::End)
                 .css_classes(["dim-label", "caption"])
                 .build(),
         );
@@ -1099,6 +1108,7 @@ mod tests {
                             date: Some(format!("2026-12-{day}T10:00:00").into()),
                             text: "Check".into(),
                             replies: std::sync::Arc::new([]),
+                            surface: None,
                         };
                         ids.push(edit.add_cell_comment(tables[table], row, 1, comment)?);
                     }

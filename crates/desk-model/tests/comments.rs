@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use desk_model::{Comment, Document, Editor, Position, Reply};
+use desk_model::{Comment, CommentSurface, Document, Editor, Frame, Position, Reply};
 
 fn comment(text: &str) -> Comment {
     Comment {
@@ -15,6 +15,7 @@ fn comment(text: &str) -> Comment {
         date: Some("2026-11-22T20:33:34".into()),
         text: text.into(),
         replies: Arc::new([]),
+        surface: None,
     }
 }
 
@@ -341,4 +342,56 @@ fn rev_08_a_comment_on_a_cell_goes_with_the_cell() {
     assert!(editor.document().comments().is_empty());
     editor.undo().unwrap();
     assert_eq!(editor.document().cell_comments(), [on(2, 2)]);
+}
+
+/// T174 and S158: a comment on a sheet or a slide itself has a box there,
+/// goes away with it and comes back with Undo, and a copy has none.
+#[test]
+fn t174_s158_a_comment_on_a_surface_goes_with_it() {
+    let new = |surface| CommentSurface {
+        id: surface,
+        frame: Frame::from_pt(24.0, 24.0, 200.0, 100.0),
+    };
+    let mut slides = Editor::new(Document::new_presentation());
+    slides.edit("Slide", |e| e.add_layout_page(0)).unwrap();
+    let mut sheets = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    sheets
+        .edit("Sheet", |e| e.add_sheet(None, "Sheet", "Table"))
+        .unwrap();
+    for mut editor in [slides, sheets] {
+        let surface = editor.document().surface_at(1).unwrap();
+        let id = editor
+            .edit("Comment", |e| {
+                e.add_surface_comment(new(surface), comment(""))
+            })
+            .unwrap();
+        let document = editor.document();
+        assert_eq!(document.surface_comments(), [(id, 1)]);
+        // An empty box is no highlight.
+        assert!(!document.comments().get(id).unwrap().is_highlight());
+        let sheet = document.is_spreadsheet();
+        editor
+            .edit("Copy", |e| match sheet {
+                true => e.duplicate_sheet(surface, "copy").map(|_| ()),
+                false => e.duplicate_layout_pages(&[1]).map(|_| ()),
+            })
+            .unwrap();
+        assert_eq!(editor.document().surface_comments(), [(id, 1)]);
+        editor
+            .edit("Delete", |e| match sheet {
+                true => e.delete_sheet(surface),
+                false => e.delete_layout_page(1),
+            })
+            .unwrap();
+        assert_eq!(editor.document().surface_comments(), []);
+        editor.undo().unwrap();
+        assert_eq!(editor.document().surface_comments(), [(id, 1)]);
+        editor.edit("Remove", |e| e.remove_comment(id)).unwrap();
+        assert!(editor.document().comments().is_empty());
+        // A sheet or a slide that is gone takes none.
+        let gone = desk_model::NodeId::new(9999).unwrap();
+        editor
+            .edit("Comment", |e| e.add_surface_comment(new(gone), comment("")))
+            .unwrap_err();
+    }
 }

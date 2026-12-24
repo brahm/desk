@@ -11,9 +11,10 @@ use desk_filters::{
     write_ods_with_thumbnail, write_odt,
 };
 use desk_model::{
-    Anchor, AuthorColor, CharAttrs, Comment, Document, Editor, FIELD_CHARACTER, Field, Frame,
-    Length, MarginKind, MarginPages, MarginPlace, NodeId, Note, Object, ObjectKind, ParaAttrs,
-    Paragraph, Position, Reply, Run, Shape, Story, TextBox,
+    Anchor, AuthorColor, CharAttrs, Comment, CommentSurface, Document, Editor, FIELD_CHARACTER,
+    Field, Frame, Length, MarginKind, MarginPages, MarginPlace, NEW_COMMENT_AT, NEW_COMMENT_SIZE,
+    NodeId, Note, Object, ObjectKind, ParaAttrs, Paragraph, Position, Reply, Run, Shape, Story,
+    TextBox,
 };
 
 /// Keeps a written file for ci/validate-odf.sh, which validates it against
@@ -39,6 +40,7 @@ fn comment(author: &str, text: &str, replies: &[(&str, &str)]) -> Comment {
             })
             .collect::<Vec<_>>()
             .into(),
+        surface: None,
     }
 }
 
@@ -494,6 +496,118 @@ fn s158_the_comments_of_a_slide_are_kept_in_odp() {
     assert_eq!(
         read.author_colors(),
         [("Ana".to_owned(), AuthorColor::Teal)]
+    );
+}
+
+/// Puts a comment on the second sheet or slide itself, one with no text
+/// after it, and one on the first.
+fn on_two_surfaces(document: Document) -> Document {
+    let mut editor = Editor::new(document);
+    editor
+        .edit("Comment", |edit| {
+            for (surface, x, text) in [(1, 60.0, "First\nSecond"), (1, 90.0, ""), (0, 30.0, "A")] {
+                let on = CommentSurface {
+                    id: edit.document().surface_at(surface).unwrap(),
+                    frame: Frame::from_pt(x, 72.0, 144.0, 108.0),
+                };
+                edit.add_surface_comment(on, comment("Ana", text, &[]))?;
+            }
+            Ok(())
+        })
+        .unwrap();
+    editor.document().clone()
+}
+
+/// The comments on the sheets or the slides themselves.
+fn on_surfaces(document: &Document) -> Vec<(usize, Frame, String, String, Option<String>)> {
+    let comments = document.surface_comments().into_iter();
+    comments
+        .map(|(id, index)| {
+            let c = document.comments().get(id).unwrap();
+            (
+                index,
+                c.surface.unwrap().frame,
+                c.author.to_string(),
+                c.text.to_string(),
+                c.date.as_deref().map(str::to_owned),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn t174_a_comment_on_a_sheet_itself_is_kept_in_ods() {
+    let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+    editor
+        .edit("Sheet", |edit| edit.add_sheet(None, "Sheet", "Table"))
+        .unwrap();
+    let document = on_two_surfaces(editor.document().clone());
+    assert_eq!(on_surfaces(&document).len(), 3);
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    keep("t174-sheet-comment.ods", &bytes);
+    let (read, log) = read_ods_logged(&bytes, "Sheet", "Table").unwrap();
+    assert!(log.is_empty(), "{:?}", log.entries());
+    assert_eq!(on_surfaces(&read), on_surfaces(&document));
+}
+
+#[test]
+fn s158_a_comment_on_a_slide_itself_is_kept_in_odp() {
+    let mut editor = Editor::new(Document::new_presentation());
+    editor
+        .edit("Slide", |edit| edit.add_layout_page(0))
+        .unwrap();
+    let document = on_two_surfaces(editor.document().clone());
+    assert_eq!(on_surfaces(&document).len(), 3);
+    let bytes = write_odp_with_thumbnail(&document, None).unwrap();
+    keep("s158-slide-comment.odp", &bytes);
+    let read = read_odp(&bytes).unwrap();
+    assert_eq!(on_surfaces(&read), on_surfaces(&document));
+}
+
+/// LibreOffice writes `officeooo:annotation` and reads `office:annotation`
+/// too. One without a place or a size is where a new one is.
+#[test]
+fn s158_the_comments_of_a_slide_of_libreoffice_are_read() {
+    let content = r#"<office:document-content
+        xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+        xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+        xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+        xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+        xmlns:dc="http://purl.org/dc/elements/1.1/"
+        xmlns:officeooo="http://openoffice.org/2009/office">
+        <office:body><office:presentation><draw:page draw:name="p1">
+        <officeooo:annotation svg:x="1in" svg:y="2in" svg:width="2in" svg:height="1in"><dc:creator>Ana</dc:creator><dc:date>2026-12-24T10:00:00</dc:date><text:p>First</text:p><text:p>Second</text:p></officeooo:annotation>
+        <office:annotation><text:p>Third</text:p></office:annotation>
+        <officeooo:annotation svg:x="-5in" svg:y="2147483pt" svg:width="2147483pt" svg:height="2147483pt"><text:p>Far</text:p></officeooo:annotation>
+        </draw:page></office:presentation></office:body></office:document-content>"#;
+    let source = desk_odf::read_streams(content, None, None).unwrap();
+    let read = desk_filters::odt::import_presentation(&source).unwrap();
+    let new = Frame::from_pt(
+        NEW_COMMENT_AT.0,
+        NEW_COMMENT_AT.1,
+        NEW_COMMENT_SIZE.0,
+        NEW_COMMENT_SIZE.1,
+    );
+    assert_eq!(
+        on_surfaces(&read),
+        [
+            (0, new, String::new(), "Third".to_owned(), None),
+            (
+                0,
+                Frame::from_pt(72.0, 144.0, 144.0, 72.0),
+                "Ana".to_owned(),
+                "First\nSecond".to_owned(),
+                Some("2026-12-24T10:00:00".to_owned())
+            ),
+            // A place no slide has is brought near.
+            (
+                0,
+                Frame::from_pt(0.0, 100_000.0, 100_000.0, 100_000.0),
+                String::new(),
+                "Far".to_owned(),
+                None
+            ),
+        ]
     );
 }
 

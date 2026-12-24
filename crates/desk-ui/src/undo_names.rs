@@ -182,6 +182,8 @@ const NAMES: &[&str] = &[
     n_("Delete Comment"),
     n_("Add Reply"),
     n_("Edit Reply"),
+    n_("Move Comment"),
+    n_("Resize Comment"),
     n_("Delete Reply"),
     // The tracking of changes (W148, REV-03, REV-06).
     n_("Track Changes"),

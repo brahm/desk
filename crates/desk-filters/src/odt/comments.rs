@@ -16,7 +16,10 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use desk_model::{Comment, Document, Edit, ModelError, NodeId, Position, Reply, Story};
+use desk_model::{
+    Comment, CommentSurface, Document, Edit, Frame, ModelError, NEW_COMMENT_AT, NEW_COMMENT_SIZE,
+    NodeId, Position, Reply, Story,
+};
 use desk_odf as odf;
 
 use super::FilterError;
@@ -171,6 +174,7 @@ fn thread_comment<'a>(
                 text: reply.text.as_str().into(),
             })
             .collect(),
+        surface: None,
     }
 }
 
@@ -280,6 +284,78 @@ pub(super) fn cell_annotations(
         });
     }
     out
+}
+
+/// The comments on the sheets or the slides themselves, by the place of
+/// the sheet or the slide.
+pub(super) fn on_surfaces(document: &Document) -> HashMap<usize, Vec<odf::PlacedAnnotation>> {
+    let mut out: HashMap<usize, Vec<odf::PlacedAnnotation>> = HashMap::new();
+    for (id, index) in document.surface_comments() {
+        let Some(comment) = document.comments().get(id) else {
+            continue;
+        };
+        let Some(CommentSurface { frame, .. }) = comment.surface else {
+            continue;
+        };
+        out.entry(index).or_default().push(odf::PlacedAnnotation {
+            annotation: odf::Annotation {
+                name: None,
+                parent: None,
+                creator: Some(comment.author.to_string()),
+                date: comment.date.as_deref().map(str::to_owned),
+                text: comment.text.to_string(),
+            },
+            at: Some((odf::Length(frame.x.to_pt()), odf::Length(frame.y.to_pt()))),
+            size: Some((
+                odf::Length(frame.width.to_pt()),
+                odf::Length(frame.height.to_pt()),
+            )),
+        });
+    }
+    out
+}
+
+/// How far from the corner of a sheet or a slide a comment of a file goes,
+/// and how large it is, in points at most: the farthest that Desk Tables
+/// takes one, and well inside what a length holds.
+const FARTHEST_COMMENT: f64 = 100_000.0;
+
+/// Puts the comments on the sheets or the slides themselves, given for
+/// each in order, in the document. One without a place or a size takes
+/// those of a new comment, as a file of LibreOffice may have it.
+pub(super) fn import_on_surfaces<'a>(
+    document: &mut Document,
+    surfaces: impl Iterator<Item = &'a [odf::PlacedAnnotation]>,
+) -> Result<(), FilterError> {
+    for (index, annotations) in surfaces.enumerate() {
+        let Some(surface) = document.surface_at(index) else {
+            break;
+        };
+        for placed in annotations {
+            let near = |at: f64| at.clamp(0.0, FARTHEST_COMMENT);
+            let (x, y) = placed
+                .at
+                .map_or(NEW_COMMENT_AT, |(x, y)| (near(x.0), near(y.0)));
+            let (width, height) = placed
+                .size
+                .filter(|(w, h)| w.0 > 0.0 && h.0 > 0.0)
+                .map_or(NEW_COMMENT_SIZE, |(w, h)| (near(w.0), near(h.0)));
+            let comment = thread_comment(&placed.annotation, std::iter::empty());
+            let id = document.new_id();
+            document.apply(desk_model::Op::SetComment {
+                id,
+                comment: Some(Comment {
+                    id,
+                    surface: Some(CommentSurface {
+                        id: surface,
+                        frame: Frame::from_pt(x, y, width, height),
+                    }),
+                    ..comment
+                }),
+            })?;
+        }
+    }
+    Ok(())
 }
 
 /// A date of ODF as the model keeps it: none for the empty date that

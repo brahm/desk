@@ -243,6 +243,7 @@ fn rev_01_a_comment_on_deleted_text_is_kept() {
                     date: None,
                     text: "Why?".into(),
                     replies: std::sync::Arc::new([]),
+                    surface: None,
                 },
             )?;
             Ok(())

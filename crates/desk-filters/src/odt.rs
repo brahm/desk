@@ -320,7 +320,10 @@ fn spreadsheet(
         .map(|s| s.grid.name.clone().unwrap_or_default())
         .collect();
     let (pages, cells) = sheets::on_pages(source, table);
-    Ok((import_text(&pages)?.into_spreadsheet(&names, sheet), cells))
+    let mut document = import_text(&pages)?.into_spreadsheet(&names, sheet);
+    let sheets = source.sheets.iter().flatten();
+    comments::import_on_surfaces(&mut document, sheets.map(|s| &s.annotations[..]))?;
+    Ok((document, cells))
 }
 
 /// Reads an ODP file into a presentation (SF-13).
@@ -332,7 +335,10 @@ pub fn read_odp(bytes: &[u8]) -> Result<Document, FilterError> {
 /// as in ODT, and its slides, each a page of a page layout document.
 pub fn import_presentation(source: &odf::TextDocument) -> Result<Document, FilterError> {
     let slides = slides::slides_of(source);
-    Ok(import(&slides::as_pages(source))?.into_presentation(&slides))
+    let mut document = import(&slides::as_pages(source))?.into_presentation(&slides);
+    let slides = source.slides.iter().flatten();
+    comments::import_on_surfaces(&mut document, slides.map(|s| &s.annotations[..]))?;
+    Ok(document)
 }
 
 /// Writes a presentation as ODP with a preview of its first slide, a PNG

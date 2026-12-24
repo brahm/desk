@@ -28,6 +28,7 @@ from gi.repository import Atspi, GLib  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers.chooser import press_card, start_blank  # noqa: E402
 from tables import press as press_with_functions  # noqa: E402
+from tables import extents, text_of, type_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SLIDES = ROOT / "target" / "debug" / "desk-slides"
@@ -163,6 +164,56 @@ def context_menus(app):
         ]
     except GLib.GError:
         return []
+
+
+def comment_on_slide(app):
+    """Add Comment of the menu of a slide puts a comment on the slide
+    itself, in a box that is written in and moved (S158, B-227)."""
+
+    def box():
+        try:
+            return next(
+                (
+                    n
+                    for n in walk(app)
+                    if (n.get_name() or "").startswith("Comment by")
+                    and n.get_state_set().contains(Atspi.StateType.SHOWING)
+                ),
+                None,
+            )
+        except GLib.GError:
+            return None
+
+    activate("comment-slide")
+    wait_for("the box of the comment", lambda: text_of(app, "Comment") == "")
+    type_text("Ask Bo")
+    press("Escape")
+    wait_for("its text", lambda: text_of(app, "Comment") == "Ask Bo")
+    check("Add Comment of a slide writes on the slide itself (B-227)", True)
+    window = subprocess.run(
+        ["xdotool", "search", "--onlyvisible", "--class", "desk-slides"], check=True, capture_output=True, text=True
+    ).stdout.split()[0]
+    before = extents(box())
+    x, y = before.x + 30, before.y + 14
+    subprocess.run(["xdotool", "mousemove", "--sync", "--window", window, str(x), str(y), "mousedown", "1"], check=True)
+    for step in range(1, 9):
+        at = (str(x + 10 * step), str(y + 5 * step))
+        subprocess.run(["xdotool", "mousemove", "--sync", "--window", window, *at], check=True)
+        time.sleep(0.05)
+    subprocess.run(["xdotool", "mouseup", "1"], check=True)
+
+    def moved(dx, dy):
+        now = extents(box())
+        return abs(now.x - before.x - dx) < 3 and abs(now.y - before.y - dy) < 3
+
+    wait_for("the box to move", lambda: moved(80, 40))
+    press("Escape")
+    press("ctrl+z")
+    wait_for("the box to go back", lambda: moved(0, 0))
+    check("the box of a comment moves by its heading, and Undo takes it back (S158)", True)
+    named(app, "Delete Comment").do_action(0)
+    wait_for("the comment to go", lambda: box() is None)
+    check("Delete takes the comment off the slide (S158)", True)
 
 
 def window_keys(app):
@@ -362,6 +413,7 @@ def main():
         check("and again shows it", True)
 
         window_keys(app)
+        comment_on_slide(app)
         one_slide(app)
         fits_again(app)
 

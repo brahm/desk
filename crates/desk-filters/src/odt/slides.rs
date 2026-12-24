@@ -13,19 +13,23 @@ use desk_odf as odf;
 /// the page layout of the document.
 const MASTER: &str = "Standard";
 
-/// The slides of a presentation, with their notes and without their
+/// The slides of a presentation, with their notes and the comments on
+/// them, and without their
 /// objects, which the objects fill; none for another document.
 pub(super) fn bodies(document: &Document) -> Option<Vec<odf::SlideBody>> {
     let slides = document.slides()?;
+    let comments = super::comments::on_surfaces(document);
     Some(
         slides
             .iter()
-            .map(|slide| odf::SlideBody {
+            .enumerate()
+            .map(|(index, slide)| odf::SlideBody {
                 name: None,
                 master: MASTER.to_owned(),
                 hidden: slide.skipped,
                 shapes: Vec::new(),
                 notes: super::tables::text_paragraphs(&slide.notes),
+                annotations: comments.get(&index).cloned().unwrap_or_default(),
             })
             .collect(),
     )

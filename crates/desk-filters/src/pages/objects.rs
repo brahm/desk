@@ -973,6 +973,7 @@ fn comment_object(
                 date: None,
                 text: annotation.text.as_str().into(),
                 replies: std::sync::Arc::new([]),
+                surface: None,
             }),
         })?;
         object.comments = object.comments.with(id);
@@ -1337,6 +1338,7 @@ fn comment_cells(
                 date: None,
                 text: annotation.text.as_str().into(),
                 replies: std::sync::Arc::new([]),
+                surface: None,
             }),
         })?;
         Arc::make_mut(table).cell_mut(row, col).comment = std::num::NonZeroU64::new(id.get());

@@ -1903,6 +1903,7 @@ pub fn import_logged(source: &iwork::PagesDocument) -> Result<(Document, ImportL
                 date: None,
                 text: text.into(),
                 replies: std::sync::Arc::new([]),
+                surface: None,
             }),
         })?;
     }

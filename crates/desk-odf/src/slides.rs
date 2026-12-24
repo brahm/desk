@@ -7,7 +7,7 @@
 use std::collections::HashSet;
 
 use crate::draw::DrawObject;
-use crate::ns::{DRAW, PRESENTATION, STYLE, TEXT};
+use crate::ns::{DRAW, OFFICE, OFFICEOOO, PRESENTATION, STYLE, TEXT};
 use crate::text::Paragraph;
 use crate::xml::{Element, Writer};
 
@@ -40,6 +40,10 @@ pub struct SlideBody {
     /// The paragraphs of its notes, in the text box of class `notes` of
     /// its `presentation:notes`.
     pub notes: Vec<Paragraph>,
+    /// The comments on the slide itself: its `officeooo:annotation`s, as
+    /// LibreOffice writes them, or its `office:annotation`s, which it
+    /// reads too.
+    pub annotations: Vec<crate::PlacedAnnotation>,
 }
 
 /// Writes the style of the slides that the presentation skips, among the
@@ -84,6 +88,9 @@ pub(crate) fn write_presentation(
             }
             w.end().end().end();
         }
+        for comment in &slide.annotations {
+            crate::write::write_placed_annotation(w, "officeooo:annotation", comment);
+        }
         w.end();
     }
     w.end();
@@ -124,6 +131,9 @@ pub(crate) fn read_presentation(
                 .flat_map(note_paragraphs)
                 .map(paragraph)
                 .collect(),
+            annotations: crate::read::placed_annotations(page, |c| {
+                c.name.is(OFFICEOOO, "annotation") || c.name.is(OFFICE, "annotation")
+            }),
         })
         .collect();
     (slides, left_out)

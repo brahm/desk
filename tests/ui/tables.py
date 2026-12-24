@@ -541,7 +541,22 @@ def main():
         check("a photograph of the Media Browser goes on the sheet (T011, B-036)", True)
         check("an image can be a media placeholder", enabled("define-media-placeholder"))
         press("Delete")
-        check("Comment waits for its phase (B-169)", not enabled("insert-comment"))
+
+        # With nothing selected, a comment is on the sheet itself, in a box
+        # that is written in (T174, B-169 AC-11 and AC-12).
+        press("ctrl+shift+k")
+        wait_for("the box of the comment", lambda: text_of(app, "Comment") == "")
+        type_text("Ask Bo")
+        press("Escape")
+        wait_for("its text", lambda: text_of(app, "Comment") == "Ask Bo")
+        activate("next-comment")
+        activate("show-comments")
+        wait_for("the box to hide", lambda: text_of(app, "Comment") is None)
+        activate("show-comments")
+        wait_for("the box again", lambda: text_of(app, "Comment") == "Ask Bo")
+        showing_named(app, "Delete Comment").do_action(0)
+        wait_for("the comment to go", lambda: text_of(app, "Comment") is None)
+        check("Comment with nothing selected writes on the sheet itself (T174)", True)
 
         # The pages of the sidebar and their shortcuts.
         press("ctrl+shift+f")

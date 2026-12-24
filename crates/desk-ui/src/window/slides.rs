@@ -32,11 +32,12 @@ use crate::nav_sidebar;
 use crate::thumbnails::{follow_scale, miniature, screen_scale};
 
 /// The actions of Desk Slides that need a presentation.
-pub(super) const ACTIONS: [&str; 11] = [
+pub(super) const ACTIONS: [&str; 12] = [
     "new-slide",
     "duplicate-slide",
     "delete-slide",
     "skip-slide",
+    "comment-slide",
     "presenter-notes",
     "light-table",
     "go-to-slide",
@@ -894,7 +895,7 @@ impl DocumentWindow {
         let Some(slides) = self.slides().cloned() else {
             return;
         };
-        let simple: [(&str, SlideAction); 3] = [
+        let simple: [(&str, SlideAction); 4] = [
             ("new-slide", |this, editor| {
                 if let Some(slides) = this.slides()
                     && slides.light_table.is_shown()
@@ -917,6 +918,18 @@ impl DocumentWindow {
             ("delete-slide", |this, editor| {
                 let slide = this.chosen_slide(editor);
                 editor.delete_page(slide);
+            }),
+            // Add Comment of the menu of a slide: on the slide itself,
+            // whatever is selected on it (S158).
+            ("comment-slide", |this, editor| {
+                let slide = this.chosen_slide(editor);
+                this.reveal_comments();
+                this.actions
+                    .change_action_state("light-table", &false.to_variant());
+                editor.go_to_page(slide);
+                if let Some(on) = editor.document().surface_at(slide) {
+                    editor.comment_on_surface(on);
+                }
             }),
         ];
         for (name, run) in simple {

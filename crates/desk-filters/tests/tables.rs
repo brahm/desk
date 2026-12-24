@@ -84,6 +84,7 @@ fn document_with(change: impl FnOnce(&mut desk_model::Table)) -> Document {
                         date: None,
                         text: "Conferido".into(),
                     }]),
+                    surface: None,
                 },
             )?;
             let mut o = Object::new(
