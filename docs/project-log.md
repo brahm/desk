@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Store the approved mockups of the text and its styles (#582)
+
+##### What this changes
+
+Brahm approved the mockups of the text and of its styles on 24 December. This stores them in `docs/mockups`, as the reference of what phase C3 builds. No app changes.
+
+- The tabs Style, Layout and More of the text, and the text of a shape, have every control that the surveys of iWork 16.0 ask for.
+- Desk Writer has fourteen new screens: five states of the text pane, the popovers of the list styles, of the character styles, of the ready bullets and of their images, the context menu of a misspelled word, the Phonetic Guide, Language & Region, the Spelling and Grammar page of the sidebar and the whole Auto-Correction page of the settings.
+- Two pictures of the main menu changed because the pane behind the menu did.
+
+##### Inventory rows and decisions
+
+- B-270 is closed. D-157 records the approval.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- All the scenes of the three apps were drawn again and compared, pixel by pixel, with the stored ones. Only those that changed are stored. Five more differ by a blinking cursor or by one pixel of an animation, and they stay as they were.
+- `docs/interface/mockups/store.py --check` passes: 289 screens and 430 pictures.
+
+##### Risk of merging
+
+None for the apps: only pictures, their list and the script that draws them.
+
+##### Left undone
+
+The pictures of the panes of tables (B-271, phase C4) and of charts (B-272, phase C5) are drawn before those phases build them.
+
+##### Records updated
+
+The list of the screens and of the changes, the decisions, the backlog, and the records of the pull request before.
+
 #### Go on from the end of a recording, and undo in Record Audio (#581)
 
 ##### What this changes

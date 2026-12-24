@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Store the approved mockups of the text and its styles (#582)
 * Go on from the end of a recording, and undo in Record Audio (#581)
 * Act among the objects of a group as iWork 16.0 does (#580)
 * Play media and place objects as Pages 16.0 was read to (#579)
