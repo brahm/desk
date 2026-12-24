@@ -29,4 +29,4 @@ Desk Tables and Desk Slides, and Pages 16.0 as the survey read it.
 
 - The controls of the panes of text (B-296, C3), of tables (B-297, C4) and
   of charts (B-298, C5) that their mockups draw and Desk lacks.
-- Original Size of a drawing (B-299).
+- Original Size of a drawing, which is out of scope (D-155).

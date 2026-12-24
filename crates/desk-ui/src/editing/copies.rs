@@ -11,7 +11,8 @@
 
 use std::cell::RefCell;
 
-use desk_model::{Anchor, Edit, Length, NodeId, Object, ObjectKind, Story};
+use desk_layout::PlacedObject;
+use desk_model::{Anchor, Edit, Length, ModelError, NodeId, Object, ObjectKind, Story};
 use gtk::gdk;
 use gtk::prelude::*;
 
@@ -355,9 +356,11 @@ impl TextEditor {
                 super::at_spot(state.editor.document(), state.selection.ordered().0).ok()
             })
             .flatten();
+        let beside = self.copies_stay_beside();
         self.leave_story(None);
         let page = match cursor {
             Some(_) => self.caret_page(),
+            None if let Some(id) = beside => self.page_with(id),
             None => self.view.current_page(),
         }
         .unwrap_or(copied.page);
@@ -383,7 +386,10 @@ impl TextEditor {
         let depth = self.state.borrow().editor.recorded();
         let result = self.state.borrow_mut().editor.edit("Paste", |edit| {
             let objects = edit.adopt_object_styles(&copied.document, &objects)?;
-            let ids = edit.add_copies(&objects)?;
+            let ids = match beside {
+                Some(id) => edit.add_copies_beside(&objects, id)?,
+                None => edit.add_copies(&objects)?,
+            };
             if let Some(at) = cursor {
                 // Those from the text go back in it, one after another.
                 for (&id, _) in ids.iter().zip(&in_text).filter(|(_, t)| **t).rev() {
@@ -412,6 +418,22 @@ impl TextEditor {
         }
     }
 
+    /// An object selected inside a group, when its copies stay in the
+    /// group: on a sheet and on a slide, as in Keynote 16.0. In a document
+    /// of pages they go on the page (D-154).
+    fn copies_stay_beside(&self) -> Option<NodeId> {
+        if !self.is_spreadsheet() && !self.is_presentation() {
+            return None;
+        }
+        let first = self.selected_objects().first().copied();
+        first.filter(|&id| self.in_group(id))
+    }
+
+    /// The page an object is on.
+    fn page_with(&self, id: NodeId) -> Option<usize> {
+        find(&self.state.borrow().layout, id).map(|(page, _)| page)
+    }
+
     /// The page the cursor is on.
     fn caret_page(&self) -> Option<usize> {
         let state = self.state.borrow();
@@ -426,20 +448,11 @@ impl TextEditor {
             return Length::ZERO;
         };
         let taken = |offset: Length| {
-            objects.iter().all(|object| {
-                on_page.objects.iter().any(|placed| {
-                    // Where it shows, whatever it moves with.
-                    let at = |shown: f32, own: Length| {
-                        (f64::from(shown) - (own + offset).to_pt()).abs() < 0.01
-                    };
-                    let (shown, own) = (placed.object.frame, object.frame);
-                    placed.object.kind == object.kind
-                        && at(placed.x, own.x)
-                        && at(placed.y, own.y)
-                        && shown.width == own.width
-                        && shown.height == own.height
-                })
-            })
+            let stands = |object: &Object| {
+                let mut placed = on_page.objects.iter();
+                placed.any(|placed| stands_at(placed, object, offset))
+            };
+            objects.iter().all(stands)
         };
         let step = Length::from_pt(COPY_OFFSET);
         let mut offset = Length::ZERO;
@@ -456,6 +469,7 @@ impl TextEditor {
     /// right, in front of the others, and selects them (Edit ▸ Duplicate,
     /// OBJ-22). The copy of one in the line of the text stands after it.
     pub fn duplicate_objects(&self) {
+        let inside = self.copies_stay_beside().is_some();
         self.arrange_objects("Duplicate", |edit, ids| {
             let sound = |id: &NodeId| edit.document().objects().get(*id).is_some_and(is_sound);
             let offset = Length::from_pt(if ids.iter().all(sound) {
@@ -463,7 +477,7 @@ impl TextEditor {
             } else {
                 COPY_OFFSET
             });
-            edit.duplicate_objects(ids, offset, offset).map(Some)
+            duplicated(edit, ids, (offset, offset), inside)
         });
     }
 
@@ -475,11 +489,12 @@ impl TextEditor {
             let object = edit.document().objects().get(*id);
             object.is_some_and(|o| o.anchor != Anchor::InText)
         };
+        let inside = self.copies_stay_beside().is_some();
         self.arrange_objects("Nudge", |edit, ids| {
             let ids: Vec<NodeId> = (ids.iter().copied())
                 .filter(|id| floating(edit, id))
                 .collect();
-            edit.duplicate_objects(&ids, dx, dy).map(Some)
+            duplicated(edit, &ids, (dx, dy), inside)
         });
     }
 
@@ -528,8 +543,12 @@ impl TextEditor {
             return;
         }
         let moving = self.moving(&copies.iter().map(|o| o.id).collect::<Vec<_>>());
+        let beside = self.copies_stay_beside();
         self.arrange_objects("Duplicate", |edit, _| {
-            let ids = edit.add_copies(&copies)?;
+            let ids = match beside {
+                Some(id) => edit.add_copies_beside(&copies, id)?,
+                None => edit.add_copies(&copies)?,
+            };
             // Those left on another page take a paragraph there.
             let moving: Vec<NodeId> = (ids.iter().zip(&copies))
                 .filter(|(_, o)| moving.iter().any(|m| m.id == o.id))
@@ -676,6 +695,35 @@ impl TextEditor {
             self.view.set_marquee(None);
         }
     }
+}
+
+/// Copies objects at a distance from them, `inside` their group or on the
+/// page.
+fn duplicated(
+    edit: &mut Edit,
+    ids: &[NodeId],
+    (dx, dy): (Length, Length),
+    inside: bool,
+) -> Result<Option<Vec<NodeId>>, ModelError> {
+    let copies = if inside {
+        edit.duplicate_in_group(ids, dx, dy)
+    } else {
+        edit.duplicate_objects(ids, dx, dy)
+    };
+    copies.map(Some)
+}
+
+/// Whether an object like `object` shows `offset` from it, on the page or
+/// inside a group, whatever it moves with.
+fn stands_at(placed: &PlacedObject, object: &Object, offset: Length) -> bool {
+    let at = |shown: f32, own: Length| (f64::from(shown) - (own + offset).to_pt()).abs() < 0.01;
+    let (shown, own) = (placed.object.frame, object.frame);
+    placed.object.kind == object.kind
+        && at(placed.x, own.x)
+        && at(placed.y, own.y)
+        && shown.width == own.width
+        && shown.height == own.height
+        || (placed.members().iter()).any(|member| stands_at(member, object, offset))
 }
 
 /// Whether copied objects go in a cell: some, and each one that goes in

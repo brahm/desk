@@ -926,7 +926,7 @@ PS-0897	Keys: Objects	Bring forward	Option-Shift-Cmd-F	In	OBJ-24	Ctrl+]	same	tes
 PS-0898	Keys: Objects	Group	Option-Cmd-G	In	OBJ-30	Ctrl+Alt+G	same	test	-	-
 PS-0899	Keys: Objects	Ungroup	Option-Shift-Cmd-G	In	OBJ-30	Ctrl+Shift+Alt+G	same	test	-	-
 PS-0900	Keys: Objects	Select an object inside the group	double click	In	OBJ-30	Double click	same	test	-	B-124 AC-18 and AC-19
-PS-0901	Keys: Objects	Next object of the group	Tab	In	OBJ-30	Tab, inside the group	same	test	-	B-124 AC-18 and AC-19
+PS-0901	Keys: Objects	Next object of the group	Tab	In	OBJ-30	Tab, inside the group	differs	test	B-277	B-124-arrange AC-19. In a word processing document Pages goes into the text of the shape (read on 24 December 2026), which waits for the text of the objects of a group, in C3
 PS-0902	Keys: Objects	Previous object of the group	Shift-Tab	In	OBJ-30	Shift+Tab, inside the group	same	test	-	B-124 AC-18 and AC-19
 PS-0903	Keys: Objects	Leave the object and select the group	Cmd-Return	In	OBJ-30	Ctrl+Return, or Esc	same	test	-	B-124 AC-18 and AC-19
 PS-0904	Keys: Objects	Lock	Cmd-L	In	OBJ-32	Ctrl+L	same	test	-	-
@@ -2099,7 +2099,7 @@ PS-2070	Context: two shapes	Add Link (submenu)	-	In	EST-25 W102	Arrange tab > Li
 PS-2071	Context: two shapes	Make Editable; Break Apart (off); Save to My Shapes	-	In	PXV-27 W113	Context menu of objects > Make Editable, Break Apart, Save to My Shapes…	same	code	-	Code (window/objects.rs): the three are in the Arrange submenu
 PS-2072	Handles: group	A thin rectangle with eight handles around all the objects; a click on an object selects the group	-	In	OBJ-30 W125	The group with eight handles	same	screen	-	Seen on screen (w1-group)
 PS-2073	Handles: group	A click on the empty area inside the rectangle does not select the group: it selects what is behind	-	In	OBJ-30 W125	A click where no object of the group is goes to what is behind	same	test	-	B-124 AC-18 and AC-19
-PS-2074	Handles: group	A double click on an object selects it inside the group: it gets its eight handles, the group keeps a thin grey outline, and the pane shows the tabs of the shape	-	In	OBJ-30 W125	A double click selects the object: its eight handles, a thin gray outline of the group, and the tabs of the object	same	test	-	B-124 AC-18 and AC-19
+PS-2074	Handles: group	A double click on an object selects it inside the group: it gets its eight handles, the group keeps a thin grey outline, and the pane shows the tabs of the shape	-	In	OBJ-30 W125	A double click selects the object: its eight handles, a thin gray outline of the group, and the tabs of the object	same	test	-	B-124-arrange AC-18 to AC-20
 PS-2075	Group: pane	No tabs: the title Arrange and the controls of the Arrange tab, and at the end the Title checkbox, with its position menu, and Caption	-	In	OBJ-30 PXV-24 W125	The title Group, the content of the Arrange tab, and the group Title and Caption at the end	same	test	-	B-124 AC-4
 PS-2076	Group: pane	Arrange: Object Placement, Text Wrap, Back, Front, Backward, Forward, Align, Distribute, Size, Position, Rotate, Lock, Unlock, Group (off), Ungroup (on)	-	In	OBJ-30 W125	Arrange: Order, Align, Group and Ungroup, Locked, X, Y, Width, Height, Rotate, Flip, Placement, Inline with Text, Text Wrap	same	test	-	B-124-arrange AC-33
 PS-2077	Context: group	Group (off); Ungroup; Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate; Add Link	-	In	OBJ-30 W125	The one context menu, with Arrange > Ungroup	moved	screen	-	Seen on screen (b8-two-ctx): the same menu as for two shapes

@@ -839,7 +839,7 @@ KS-0802	Context menu: table cell	Merge Cells, Unmerge Cells	-	In	KTAB-06 S124	ma
 KS-0803	Context menu: table cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	KTAB-05 KSLD-03 S123	mapped	C4	-	planned	rule	-	-
 KS-0804	Context menu: table cell	Wrap Text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0805	Context menu: table cell	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
-KS-0806	Context menu: not read	The context menu of a drawing	-	In	KINT-17 S105	mapped	C2	-	unchecked	none	B-158	A drawing is made on an iPhone or an iPad alone, and none was used. The other menus of this row were read on 22 December 2026: KS-1411 to KS-1415
+KS-0806	Context menu: not read	The context menu of a drawing	-	NA	KINT-17 S105	-	-	-	n/a	rule	-	A drawing is made on an iPhone or an iPad alone, which is out of scope (D-155). The other menus of this row were read on 22 December 2026: KS-1411 to KS-1415
 KS-0807	Context menu: not read	The rows of the object list have no context menu	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0808	Handles	An object: eight white handles	-	In	KOBJ-04 S112	mapped	C2	Eight square handles	same	test	-	B-124-arrange; one handle for each side and corner, as in the three apps
 KS-0809	Handles	A selected table: the bar of the columns (A, B, C) and of the rows (1, 2, 3), the handle of the corner that selects the table, and the handles that add a column and a row	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-

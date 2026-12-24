@@ -367,7 +367,7 @@ S101	keynote	Done	C2	SF-21	Canvas	13	0	0	0	reusable	Every row of the survey that
 S102	keynote	Done	C2	SF-23	Canvas	17	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Edit points and curves
 S103	keynote	Done	C2	SF-25	Canvas	10	1	0	0	adjust	Differ or are absent: KS-1411 Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, .	B-302	Lines and connections
 S104	keynote	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
-S105	keynote	Started	C2	SF-32	Canvas	0	0	1	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-101 B-104 B-158	Drawings (Apple Pencil)
+S105	keynote	Done	C2	SF-32	Canvas	0	0	0	1	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
 S106	keynote	Done	C2	SF-21	Canvas	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Borders, picture frames, shadow, reflection, opacity
 S107	keynote	Done	C2	SF-21	Canvas	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Fill
 S108	keynote	Done	C2	SF-21	Canvas	7	1	0	0	adjust	Differ or are absent: KS-0409 Chart: Chart Options, with Title, Caption, Border and Legend.	B-123	Object caption and title

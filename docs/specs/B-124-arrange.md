@@ -82,18 +82,23 @@ The objects inside a group:
   turned, styled and deleted where it shows, also in a group that is
   turned or flipped, and the other objects stay where they are. The frame
   of the group follows its objects, and a group left with one object is
-  that object. A click where the group has no object goes to what is
+  that object. The text and the captions of the objects of a flipped group
+  are not mirrored. A click where the group has no object goes to what is
   behind it. A double click on a locked group goes into nothing.
 - AC-19. With an object of a group selected, a click selects another of
   the group, and Shift or Ctrl and a click adds one. With one outside the
   group added, the group is selected in place of its object. Tab and
-  Shift+Tab go over the objects of the group. Ctrl+Return and Escape
-  select the group. A double click on a group inside the group goes into
-  it.
-- AC-20. The order, Group, Ungroup, Locked, Break Apart, the commands
-  that combine shapes and the group Wrap are those of the whole group, and
-  are off with an object inside it selected. The text and the cells of
-  such an object are not edited in place yet (B-277).
+  Shift+Tab go over the objects of the group. Ctrl+Return selects the
+  group, and Escape selects nothing (D-154). A double click on a group
+  inside the group goes into it.
+- AC-20. The four order commands move the object among those of the group.
+  Group makes a group inside it of two objects or more, but not of all, and
+  Ungroup breaks a group inside it. A copy of the object, by Duplicate, by
+  Paste or by a drag with Alt, stays in the group on a sheet and on a slide,
+  in front of the others, and the group grows. In a document of pages it
+  goes on the page (D-154). Locked, Break Apart, the commands that combine
+  shapes and the group Wrap are those of the whole group, and are off. The
+  text and the cells of such an object are not edited in place yet (B-277).
 
 The guides fixed on the pages (OBJ-28), under View > Guides:
 

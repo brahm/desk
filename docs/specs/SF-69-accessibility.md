@@ -37,7 +37,7 @@ object of a page, a sheet or a slide, knows what it is, and selects it.
   Shift+Tab do it too when nothing is selected. On a sheet with nothing
   selected Tab still goes to the window.
 - AC-7. Return on a selected group goes to the first of its objects, and
-  Escape goes back to the group. A locked group is not entered.
+  Ctrl+Return goes back to the group. A locked group is not entered.
 
 ## Out of this item
 

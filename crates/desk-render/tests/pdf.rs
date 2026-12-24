@@ -347,6 +347,66 @@ fn obj_08_the_text_of_a_flipped_shape_is_not_mirrored() {
 }
 
 #[test]
+fn b124_ac18_the_text_of_the_objects_of_a_flipped_group_is_not_mirrored() {
+    use desk_model::{Document, Editor, Frame, Object, Paragraph, Run, Shape, TextBox, Wrap};
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Group", |edit| {
+            let style = edit.document().styles().default_paragraph();
+            let mut ids = Vec::new();
+            for (x, text) in [(100.0, "Hi"), (300.0, "Ho")] {
+                let paragraph = Paragraph::from_runs(
+                    edit.new_id(),
+                    style,
+                    desk_model::ParaAttrs::default(),
+                    [Run::new(text)],
+                )?;
+                let mut shape = Object::new(
+                    edit.new_id(),
+                    Shape::triangle().into(),
+                    Frame::from_pt(x, 100.0, 100.0, 100.0),
+                );
+                shape.text = Some(TextBox::in_shape(Arc::from([paragraph])));
+                shape.wrap = Wrap::Through;
+                ids.push(shape.id);
+                edit.add_object(shape)?;
+            }
+            let group = edit.group_objects(&ids)?.expect("a group");
+            edit.flip_objects(&[group], true)
+        })
+        .unwrap();
+    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+    let list = &DisplayList::pages(&layout)[0];
+    // Where each text starts, and whether something above it mirrors it.
+    fn texts(items: &[Item], x: f32, mirrored: bool, found: &mut Vec<(String, f32, bool)>) {
+        for item in items {
+            match item {
+                Item::Group {
+                    transform, items, ..
+                } => texts(
+                    items,
+                    x + transform[4],
+                    mirrored ^ (transform[0] < 0.0),
+                    found,
+                ),
+                Item::Glyphs { text, glyphs, .. } => {
+                    found.push((text.clone(), x + glyphs[0].x, mirrored));
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut found = Vec::new();
+    texts(&list.items, 0.0, false, &mut found);
+    let [(first, x0, false), (second, x1, false)] = &found[..] else {
+        panic!("two texts that are not mirrored: {found:?}");
+    };
+    // The shapes changed sides.
+    assert_eq!((first.as_str(), second.as_str()), ("Hi", "Ho"));
+    assert!(*x0 > 300.0 && *x1 < 200.0, "{found:?}");
+}
+
+#[test]
 fn obj_35_obj_37_obj_41_gradients_line_ends_and_shadows_are_painted() {
     use desk_model::{
         Document, Editor, Fill, Frame, LineEnd, Object, ObjectKind, ObjectShadow, Shape, Stroke,

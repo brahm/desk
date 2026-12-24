@@ -174,6 +174,38 @@ pub fn union(frames: impl IntoIterator<Item = Frame>) -> Option<Frame> {
     })
 }
 
+/// The objects of `order`, from back to front, with those of `moving` in
+/// front of others or behind them.
+fn layered(mut order: Vec<NodeId>, moving: &[NodeId], layer: Layer) -> Vec<NodeId> {
+    let chosen = |id: &NodeId| moving.contains(id);
+    match layer {
+        Layer::Front | Layer::Back => {
+            let (picked, rest): (Vec<NodeId>, Vec<NodeId>) =
+                order.into_iter().partition(|id| chosen(id));
+            order = if layer == Layer::Front {
+                [rest, picked].concat()
+            } else {
+                [picked, rest].concat()
+            };
+        }
+        Layer::Forward => {
+            for i in (0..order.len().saturating_sub(1)).rev() {
+                if chosen(&order[i]) && !chosen(&order[i + 1]) {
+                    order.swap(i, i + 1);
+                }
+            }
+        }
+        Layer::Backward => {
+            for i in 1..order.len() {
+                if chosen(&order[i]) && !chosen(&order[i - 1]) {
+                    order.swap(i, i - 1);
+                }
+            }
+        }
+    }
+    order
+}
+
 impl Edit {
     pub(crate) fn object(&self, id: NodeId) -> Result<&Object, ModelError> {
         self.document()
@@ -619,7 +651,8 @@ impl Edit {
     /// Moves objects in front of others or behind them, keeping their
     /// order among themselves (OBJ-04). They pass only the objects that
     /// `among` takes, those of their page: one of another page would change
-    /// nothing that shows.
+    /// nothing that shows. Those inside a group pass the objects of the
+    /// group (D-154).
     pub fn layer_objects(
         &mut self,
         ids: &[NodeId],
@@ -631,39 +664,23 @@ impl Edit {
             return Ok(());
         }
         let objects = self.document().objects();
+        let moving: Vec<NodeId> = moving.iter().map(|o| o.id).collect();
+        if let Some(group) = objects.holder_of(moving[0]) {
+            let ids = group.members().iter().map(|m| m.id).collect();
+            let order = layered(ids, &moving, layer);
+            let members = order.iter().filter_map(|id| objects.get(*id));
+            let mut group = group.clone();
+            group.kind = ObjectKind::Group(members.cloned().collect());
+            return self.replace_object(group);
+        }
         let mut all: Vec<NodeId> = objects.iter().map(|o| o.id).collect();
-        let (places, mut order): (Vec<usize>, Vec<NodeId>) = objects
+        let (places, order): (Vec<usize>, Vec<NodeId>) = objects
             .iter()
             .enumerate()
             .filter(|(_, o)| among(o))
             .map(|(i, o)| (i, o.id))
             .unzip();
-        let chosen = |id: &NodeId| moving.iter().any(|o| o.id == *id);
-        match layer {
-            Layer::Front | Layer::Back => {
-                let (picked, rest): (Vec<NodeId>, Vec<NodeId>) =
-                    order.iter().partition(|id| chosen(id));
-                order = if layer == Layer::Front {
-                    [rest, picked].concat()
-                } else {
-                    [picked, rest].concat()
-                };
-            }
-            Layer::Forward => {
-                for i in (0..order.len().saturating_sub(1)).rev() {
-                    if chosen(&order[i]) && !chosen(&order[i + 1]) {
-                        order.swap(i, i + 1);
-                    }
-                }
-            }
-            Layer::Backward => {
-                for i in 1..order.len() {
-                    if chosen(&order[i]) && !chosen(&order[i - 1]) {
-                        order.swap(i, i - 1);
-                    }
-                }
-            }
-        }
+        let order = layered(order, &moving, layer);
         for (place, id) in places.into_iter().zip(order) {
             all[place] = id;
         }
@@ -932,9 +949,53 @@ impl Edit {
         Ok(copies)
     }
 
+    /// Adds copies of objects of a group to the group, moved by `dx` across
+    /// and `dy` down from where they show, and returns their identifiers
+    /// (D-154).
+    pub fn duplicate_in_group(
+        &mut self,
+        ids: &[NodeId],
+        dx: Length,
+        dy: Length,
+    ) -> Result<Vec<NodeId>, ModelError> {
+        let chosen = self.chosen(ids)?;
+        let mut objects: Vec<Object> = chosen.iter().map(|o| translated(o, dx, dy)).collect();
+        // With the objects in their texts (W106).
+        let nested = self.document().objects_in_texts_of(&objects);
+        objects.extend(nested);
+        self.add_copies_beside(&objects, ids[0])
+    }
+
+    /// Adds copies of objects to the group that holds `beside`, in front of
+    /// its objects and where `objects` show, and returns their identifiers.
+    /// The group grows to hold them, as in Keynote (D-154).
+    pub fn add_copies_beside(
+        &mut self,
+        objects: &[Object],
+        beside: NodeId,
+    ) -> Result<Vec<NodeId>, ModelError> {
+        let ids = self.add_copies(objects)?;
+        let held = self.document().objects();
+        let Some(group) = held.holder_of(beside).cloned() else {
+            return Ok(ids);
+        };
+        let mut members = group.members().to_vec();
+        for &id in &ids {
+            let mut copy = held.held_in(group.id, self.object(id)?.clone());
+            copy.untrack();
+            members.push(copy);
+        }
+        for &id in &ids {
+            self.remove_object(id)?;
+        }
+        self.replace_object(group.framed(members))?;
+        Ok(ids)
+    }
+
     /// Groups objects into one, where the frontmost of them was, and
     /// returns its identifier (OBJ-06). They must move with the same
-    /// thing, and not be locked.
+    /// thing, and not be locked. Some of the objects of a group make a
+    /// group inside it (D-154).
     pub fn group_objects(&mut self, ids: &[NodeId]) -> Result<Option<NodeId>, ModelError> {
         let members = self.unlocked(ids)?;
         if members.len() < 2 {
@@ -942,6 +1003,9 @@ impl Edit {
         }
         let anchor = members[0].anchor;
         let objects = self.document().objects();
+        if let Some(holder) = objects.holder_of(members[0].id).cloned() {
+            return self.group_inside(&holder, &members);
+        }
         if members.iter().any(|o| objects.index_of(o.id).is_none()) {
             return Ok(None);
         }
@@ -976,13 +1040,55 @@ impl Edit {
         Ok(Some(id))
     }
 
+    /// Groups some of the objects of a group, where the frontmost of them
+    /// was. All of them are a group already.
+    fn group_inside(
+        &mut self,
+        holder: &Object,
+        chosen: &[Object],
+    ) -> Result<Option<NodeId>, ModelError> {
+        let (inner, mut members): (Vec<Object>, Vec<Object>) =
+            (holder.members().iter().cloned()).partition(|m| chosen.iter().any(|o| o.id == m.id));
+        if inner.len() < chosen.len() || members.is_empty() {
+            return Ok(None);
+        }
+        let front = inner.last().map(|o| o.id);
+        let after = (holder.members().iter().rev())
+            .take_while(|m| Some(m.id) != front)
+            .count();
+        let id = self.new_id();
+        let frame = frame_of_group(&inner).unwrap_or_default();
+        let mut group = Object::new(id, ObjectKind::Group(Arc::from(inner)), frame);
+        group.anchor = holder.anchor;
+        members.insert(members.len() - after, group);
+        self.replace_object(holder.framed(members))?;
+        Ok(Some(id))
+    }
+
     /// Breaks groups into their objects, in their place, and returns the
-    /// identifiers of those objects (OBJ-06). A group inside another stays.
+    /// identifiers of those objects (OBJ-06). Those of a group inside
+    /// another are then objects of that one.
     pub fn ungroup_objects(&mut self, ids: &[NodeId]) -> Result<Vec<NodeId>, ModelError> {
         let mut freed = Vec::new();
         for group in self.unlocked(ids)? {
             let grouped = matches!(group.kind, ObjectKind::Group(_));
-            if !grouped || group.anchor == Anchor::InText {
+            if !grouped {
+                continue;
+            }
+            if let Some(holder) = self.document().objects().holder_of(group.id).cloned() {
+                let mut members = Vec::new();
+                for member in holder.members() {
+                    if member.id == group.id {
+                        freed.extend(member.members().iter().map(|m| m.id));
+                        members.extend(member.loosened());
+                    } else {
+                        members.push(member.clone());
+                    }
+                }
+                self.replace_object(holder.framed(members))?;
+                continue;
+            }
+            if group.anchor == Anchor::InText {
                 continue;
             }
             let Some(index) = self.document().objects().index_of(group.id) else {
