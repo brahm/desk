@@ -106,10 +106,10 @@ impl Comment {
 
 /// The width and the height, in points, of the box of a new comment on a
 /// sheet or a slide itself.
-pub const NEW_COMMENT_SIZE: (f64, f64) = (180.0, 100.0);
+pub const NEW_COMMENT_SIZE: (f64, f64) = (240.0, 140.0);
 
-/// Where the box of a new comment is on its sheet or slide, in points,
-/// when nothing says.
+/// Where the box of a comment is on its sheet or slide, in points, when
+/// its file does not say.
 pub const NEW_COMMENT_AT: (f64, f64) = (24.0, 24.0);
 
 /// A reply in the thread of a comment.

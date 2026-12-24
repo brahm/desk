@@ -1031,7 +1031,7 @@ KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	-	planne
 KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	-	planned	rule	-	-
 KS-0996	Guide: review	Set author name and comment color	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 KS-0997	Guide: review	Highlight text	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
-KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	Insert > Comment and Shift+Ctrl+K: on a cell, an object, the text of a box, or, with nothing selected, on the slide itself; Add Comment of the menu of a slide does too	same	test	-	The place and the size of a new box wait for a reading (D-152). Printing them comes in S5 (S166)
+KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	Insert > Comment and Shift+Ctrl+K: on a cell, an object, the text of a box, or, with nothing selected, on the slide itself; Add Comment of the menu of a slide does too	same	test	-	The box of 240 by 140 points is in the middle, read on the Mac on 24 December 2026 (D-168). Printing them comes in S5 (S166)
 KS-0999	Guide: sharing and files	Send a presentation	-	Out	S176	-	-	-	out	rule	-	Mail, Messages, AirDrop and Notes (D-054)
 KS-1000	Guide: sharing and files	Intro to collaboration; Invite others to collaborate; Collaborate on a shared presentation; See the latest activity in a shared presentation; Change a shared presentation's settings; Stop sharing a presentation; Shared folders and collaboration; Use Box to collaborate	-	Out	S179	-	-	-	out	rule	-	-
 KS-1001	Guide: sharing and files	Create an animated GIF	-	Out	S170	-	-	-	out	rule	-	-

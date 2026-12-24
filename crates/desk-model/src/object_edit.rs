@@ -1373,7 +1373,9 @@ impl Edit {
         }
         for i in 0..clip.pages.len() {
             match clip.slides.get(i) {
-                Some(slide) => self.insert_slide_copy(before as usize + i, slide)?,
+                Some(slide) => {
+                    self.insert_slide_copy(before as usize + i, slide, &clip.comments)?
+                }
                 None => self.insert_slide(before as usize + i)?,
             }
         }
@@ -1504,6 +1506,8 @@ pub struct LayoutPagesClip {
     pages: Vec<Vec<Object>>,
     /// The slides of the pages, when they come from a presentation.
     slides: Vec<crate::Slide>,
+    /// The comments on those slides themselves.
+    comments: Vec<crate::Comment>,
     /// The page template of each page (W095).
     templates: Vec<Option<Arc<str>>>,
     /// The guides fixed on each page (OBJ-28).
@@ -1525,11 +1529,16 @@ impl crate::Document {
                     .collect()
             })
             .collect();
-        let slides = (0..count)
+        let slides: Vec<crate::Slide> = (0..count)
             .filter(|p| pages.contains(p))
             .filter_map(|p| self.slide(p))
             .cloned()
             .collect();
+        let on_them = |c: &&crate::Comment| {
+            c.surface
+                .is_some_and(|on| slides.iter().any(|s| s.id == on.id))
+        };
+        let comments = self.comments().iter().filter(on_them).cloned().collect();
         let templates = (0..count)
             .filter(|p| pages.contains(p))
             .map(|p| self.page_templates().of_page(p).cloned())
@@ -1541,6 +1550,7 @@ impl crate::Document {
         LayoutPagesClip {
             pages: copied,
             slides,
+            comments,
             templates,
             guides,
         }

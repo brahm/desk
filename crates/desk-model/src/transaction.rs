@@ -1344,6 +1344,24 @@ impl Edit {
         Ok(id)
     }
 
+    /// Puts copies of those of `comments` that are on the sheet or the
+    /// slide `from` itself on `to`, its copy, as Numbers and Keynote do
+    /// (T174, S158).
+    pub(crate) fn copy_surface_comments(
+        &mut self,
+        comments: &[crate::Comment],
+        from: NodeId,
+        to: NodeId,
+    ) -> Result<(), ModelError> {
+        for comment in comments {
+            if let Some(on) = comment.surface.filter(|on| on.id == from) {
+                let on = crate::CommentSurface { id: to, ..on };
+                self.add_surface_comment(on, comment.clone())?;
+            }
+        }
+        Ok(())
+    }
+
     /// Sets the comment of a cell of a table, at the top or in a group.
     fn change_cell_comment(
         &mut self,

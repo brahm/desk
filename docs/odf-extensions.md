@@ -1209,7 +1209,7 @@ alone, and the region as a change that holds no text.
 ##### On a sheet itself
 
 - Feature: a comment on the sheet itself, which Numbers 16.0 shows as
-  a box over the objects (T174, D-152).
+  a box over the objects (T174, D-168).
 - On: `table:table`, among the first children of the table that is the
   sheet, one for each comment.
 - Value: as above, without `desk:name`, as nothing replies to it. The
@@ -1220,7 +1220,7 @@ alone, and the region as a change that holds no text.
 
 #### `officeooo:annotation`
 
-- Feature: a comment on a slide itself (S158, D-152). The element is
+- Feature: a comment on a slide itself (S158, D-168). The element is
   not of Desk: LibreOffice Impress writes its comments this way, in the
   namespace `http://openoffice.org/2009/office`, and reads them back.
 - On: `draw:page`, after `presentation:notes`, one for each comment.

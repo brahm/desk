@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The comments on the sheets and the slides themselves, as the editor adds,
-//! writes, moves and shows them (T174, S158, D-152).
+//! writes, moves and shows them (T174, S158, D-168).
 
 use std::rc::Rc;
 
@@ -266,29 +266,38 @@ impl TextEditor {
         on.is_some()
     }
 
-    /// Where a new comment on a sheet or a slide goes.
+    /// Where a new comment on a sheet or a slide goes: in the middle of the
+    /// slide or of what is in sight of the sheet, as Keynote and Numbers 16.0
+    /// put it, and a little aside when another is there.
     pub(super) fn new_surface_comment(&self, on: NodeId) -> CommentSurface {
         let document = self.document();
         let page = document.surface_index(on);
-        let corner = page
-            .filter(|&page| self.view.current_page() == Some(page))
-            .and_then(|page| {
-                let (x, y) = self.view.corner_in_sight();
-                self.view.from_area(page, x, y)
-            });
-        let (left, top) = corner.map_or((0.0, 0.0), |(x, y)| (x.max(0.0), y.max(0.0)));
+        let room = if document.is_presentation() {
+            page.and_then(|page| self.view.page_size(page))
+                .map(|(width, height)| (0.0, 0.0, width, height))
+        } else {
+            page.filter(|&page| self.view.current_page() == Some(page))
+                .and_then(|_| self.view.in_sight())
+        };
+        let (width, height) = desk_model::NEW_COMMENT_SIZE;
+        let (x, y) = room.map_or(NEW_COMMENT_AT, |(left, top, right, bottom)| {
+            // What is in sight may be smaller than the box.
+            (
+                (f64::midpoint(left, right) - width / 2.0)
+                    .max(left)
+                    .max(0.0),
+                (f64::midpoint(top, bottom) - height / 2.0)
+                    .max(top)
+                    .max(0.0),
+            )
+        });
         let taken: Vec<Frame> = document
             .comments()
             .iter()
             .filter_map(|c| c.surface.filter(|s| s.id == on))
             .map(|s| s.frame)
             .collect();
-        let mut frame = Frame::from_pt(
-            left + NEW_COMMENT_AT.0,
-            top + NEW_COMMENT_AT.1,
-            desk_model::NEW_COMMENT_SIZE.0,
-            desk_model::NEW_COMMENT_SIZE.1,
-        );
+        let mut frame = Frame::from_pt(x, y, width, height);
         while taken.iter().any(|t| (t.x, t.y) == (frame.x, frame.y)) {
             frame = Frame::from_pt(
                 frame.x.to_pt() + REACH,

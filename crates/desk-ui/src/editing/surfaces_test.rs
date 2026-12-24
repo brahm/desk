@@ -721,6 +721,26 @@ fn t174_s158_a_comment_on_the_sheet_or_the_slide_itself() {
             let comment = || editor.document().comments().get(id).cloned().unwrap();
             let frame = || comment().surface.unwrap().frame;
             assert_eq!(comment().author.as_ref(), crate::comments_page::author());
+            // As large as in Numbers and Keynote 16.0, in the middle of the
+            // slide or of what is in sight of the sheet.
+            let (width, height) = desk_model::NEW_COMMENT_SIZE;
+            let middle = match editor.view.in_sight() {
+                Some(sight) if surface == "sheet" => sight,
+                _ => {
+                    let (width, height) = editor.view.page_size(0).unwrap();
+                    (0.0, 0.0, width, height)
+                }
+            };
+            let start = |from: f64, to: f64, size: f64| {
+                (f64::midpoint(from, to) - size / 2.0).max(from).max(0.0)
+            };
+            let expected = Frame::from_pt(
+                start(middle.0, middle.2, width),
+                start(middle.1, middle.3, height),
+                width,
+                height,
+            );
+            assert_eq!(frame(), expected, "{surface}");
             // Its box shows, over the canvas, where the document has it.
             let [(shown, place, text)] = &boxes.shown()[..] else {
                 panic!("no box on a {surface}");

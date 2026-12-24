@@ -69,10 +69,12 @@ and [Keynote](https://support.apple.com/en-gb/guide/keynote/tan076c382d1/mac).
 - AC-11. Comment with nothing selected on a sheet or a slide puts a
   comment on the sheet or the slide itself, as Numbers and Keynote do. Add
   Comment of the menu of a slide in the navigator does too (`slides/69`,
-  B-227).
+  B-227). The box is 240 by 140 points, in the middle of the slide or of
+  what is in sight of the sheet (reading of 2026-12-24).
 - AC-12. Such a comment is a box that is always open, over the objects. It
   is moved and resized with the pointer, its text is written in it, and it
-  takes no replies. Its Delete button shows while the pointer is over it.
+  takes no replies. Its Delete button shows while the pointer is over it. A
+  copy of its sheet or slide has a copy of it.
 - AC-13. ODP keeps it as the annotation of the page, which LibreOffice
   shows. ODS has no place for one on a sheet, so it goes in an extension
   written in [odf-extensions.md](../odf-extensions.md).

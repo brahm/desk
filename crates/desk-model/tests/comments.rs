@@ -345,7 +345,7 @@ fn rev_08_a_comment_on_a_cell_goes_with_the_cell() {
 }
 
 /// T174 and S158: a comment on a sheet or a slide itself has a box there,
-/// goes away with it and comes back with Undo, and a copy has none.
+/// goes away with it and comes back with Undo, and a copy has a copy.
 #[test]
 fn t174_s158_a_comment_on_a_surface_goes_with_it() {
     let new = |surface| CommentSurface {
@@ -376,6 +376,14 @@ fn t174_s158_a_comment_on_a_surface_goes_with_it() {
                 false => e.duplicate_layout_pages(&[1]).map(|_| ()),
             })
             .unwrap();
+        let both = editor.document().surface_comments();
+        assert_eq!(both[0], (id, 1));
+        assert_eq!((both.len(), both[1].1), (2, 2));
+        let copy = editor.document().comments().get(both[1].0).unwrap();
+        let on = copy.surface.unwrap();
+        assert_eq!(on.frame, new(surface).frame);
+        assert_ne!(on.id, surface);
+        editor.undo().unwrap();
         assert_eq!(editor.document().surface_comments(), [(id, 1)]);
         editor
             .edit("Delete", |e| match sheet {
