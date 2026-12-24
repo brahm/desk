@@ -459,13 +459,8 @@ impl Thumbnails {
             return;
         }
         let weak = Rc::downgrade(self);
-        let mut painter = desk_render::Painter::new().ok();
         glib::idle_add_local(move || {
             let Some(this) = weak.upgrade() else {
-                return glib::ControlFlow::Break;
-            };
-            let Some(painter) = painter.as_mut() else {
-                this.drawing.set(false);
                 return glib::ControlFlow::Break;
             };
             let started = std::time::Instant::now();
@@ -477,7 +472,13 @@ impl Thumbnails {
                 let mut thumbs = this.thumbs.borrow_mut();
                 let thumb = &mut thumbs[index];
                 let size = thumb.picture.size_request();
-                if let Some(image) = sharp(painter, &thumb.page, thumb.pixels, size) {
+                // With the painter of the view: a large photo is decoded once,
+                // and not again at each move of a slider (B-287).
+                let image = this
+                    .view
+                    .with_painter(|painter| sharp(painter, &thumb.page, thumb.pixels, size))
+                    .flatten();
+                if let Some(image) = image {
                     thumb.picture.set_paintable(Some(&image));
                     thumb.drawn = true;
                 } else {
