@@ -35,6 +35,9 @@ const WRAPS: [Wrap; 8] = [
 /// The largest position or size of an object, in points.
 const LARGEST: f64 = 10_000.0;
 
+/// The largest offset of a connection line that Pages 16.0 takes, in points.
+const LARGEST_OFFSET: f64 = 32_000.0;
+
 /// The choices of Placement, with one for objects that differ.
 fn placements(different: bool) -> Vec<String> {
     let mut names = vec![tr("Stay on Page"), tr("Move with Text")];
@@ -294,7 +297,7 @@ impl ArrangePane {
         connection_row.add_suffix(&connection);
         connection_group.add(&connection_row);
         let offsets = [tr("Start Offset"), tr("End Offset")].map(|title| {
-            let row = NumberRow::new(&title, 0.0, LARGEST);
+            let row = NumberRow::new(&title, 0.0, LARGEST_OFFSET);
             row.set_unit(Unit::Points, &tr("Points from the object the line joins"));
             row.add_to(&connection_group);
             row
@@ -597,7 +600,7 @@ impl ArrangePane {
                 let rotation = (value * 100.0).round() as i32;
                 editor.set_each_object("Rotate", |object, _| {
                     if object.kind.rotates() {
-                        object.rotation = rotation;
+                        object.turn_to(rotation);
                     }
                 });
             }
@@ -749,10 +752,17 @@ impl ArrangePane {
         self.width.set_sensitive(editable);
         self.height.set_sensitive(editable);
         let ends = line_ends(&info.object, info.frame).filter(|_| line);
-        for row in &self.ends {
+        let joined = match &info.object.kind {
+            ObjectKind::Shape(desk_model::Shape::Connection(c)) => {
+                [c.start, c.end].map(|id| id.is_some())
+            }
+            _ => [false; 2],
+        };
+        for (i, row) in self.ends.iter().enumerate() {
             row.set_visible(ends.is_some());
-            // Only one line has ends to set.
-            row.set_sensitive(editable && info.count == 1);
+            // Only one line has ends to set, and one joined to an object
+            // stays there.
+            row.set_sensitive(editable && info.count == 1 && !joined[i / 2]);
         }
         if let Some(((sx, sy), (ex, ey))) = ends {
             for (row, value) in self.ends.iter().zip([sx, sy, ex, ey]) {
@@ -774,7 +784,10 @@ impl ArrangePane {
         // The player finds the size of one movie at a time.
         let one = context == Context::Image || info.count == 1;
         self.original_size.set_sensitive(editable && one);
-        if sized {
+        if connects {
+            // It goes from end to end, at no angle.
+            self.rotation.show_empty();
+        } else if sized {
             let degrees = |hundredths: i32| f64::from(hundredths) / 100.0;
             self.rotation.show(measures.rotation.map(degrees));
         } else {
@@ -1059,9 +1072,22 @@ mod tests {
             connection(Around::Body);
             assert_eq!(pane.connection.active_name().as_deref(), Some("corner"));
             assert_eq!(pane.offsets[1].spin().value(), 12.0);
+            assert!(!pane.rotation.is_sensitive() && pane.flip.is_sensitive());
+            assert_eq!(pane.offsets[0].spin().adjustment().upper(), 32_000.0);
             let before = ends();
             pane.ends[3].set_value(pane.ends[3].value() + 1.0);
             assert!(ends().1.1 > before.1.1 && close(ends().0, before.0));
+            // Joined to an object, an end is where the object is, and the
+            // line is not flipped.
+            let boxes = [0, 1].map(|_| {
+                editor.insert_shape(crate::editing::NewShape::Rectangle);
+                editor.selected_objects()[0]
+            });
+            editor.select_objects(boxes.to_vec());
+            editor.insert_connection(ConnectionKind::Straight);
+            connection(Around::Body);
+            assert!(pane.ends.iter().all(|row| !row.is_sensitive()));
+            assert!(!pane.flip.is_sensitive());
 
             // Two objects: the number they do not share goes to both, and
             // the choice of their proportions too.

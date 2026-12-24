@@ -19,23 +19,32 @@ The connection lines:
 - AC-1. Insert > Line and Insert > Shape have the Straight, the Curved and
   the Corner Connection Line. A straight one goes from end to end. A curved
   one bends to a side. One with corners has three pieces, across and down
-  the page, and leaves its ends along the longer of the two ways.
+  the page, and goes around the two objects that it joins: through the room
+  between them, along the longer of the two ways first, and around both
+  when there is none. It does not go around a third object. When an object
+  that it joins moves, the line changes sides as it needs to.
 - AC-2. With two objects selected that can be joined, a new line joins
   them, from the outline of one to that of the other, and follows them.
   With anything else selected, or nothing, it goes in the middle of the
   page by itself, to be joined by dragging its ends.
 - AC-3. The Arrange tab of a connection line has the group Connection, with
   the buttons Straight, Curved and Corner and the Start Offset and the End
-  Offset, and the group Position of a line (B-124-arrange AC-3). An end
-  typed there lets go of the object that it was joined to. Change Line Type
-  gives corners to a curve, and makes a curve of any other. It is off when
-  no connection line is selected.
-- AC-4. The handle in the middle bends a curve, moves the middle piece of a
-  line with corners across or down the page, and makes a curve of a
-  straight line.
+  Offset, and the group Position of a line (B-124-arrange AC-3). Only a
+  loose end can be typed there: one joined to an object is where the object
+  is. Rotate is empty and off, and Flip is off while an end is joined.
+  Change Line Type makes a curve of a line with corners, and gives corners
+  to any other. It is off when no connection line is selected.
+- AC-4. The handle in the middle bends a curve, and makes a curve of a
+  straight line. It takes the middle piece of a line with corners to the
+  pointer, and the line leaves the objects by the sides that let it go
+  there. Where it would cross one of them, the line stays as it was. A
+  curve that gets corners, and the other way around, keeps its middle.
+  While an end is dragged over an object, a blue outline shows the object
+  and the end goes to its edge.
 - AC-5. An offset is how far from its object an end stays, on the way that
-  the line leaves by. It goes no farther than the middle of the line, and
-  does nothing at an end that is joined to no object.
+  the line leaves by. The field takes up to 32,000 points, but the end goes
+  no farther than the middle of the line. It does nothing at an end that is
+  joined to no object.
 - AC-6. An ODF file keeps the kind, the middle and the offsets. A connector
   with corners that LibreOffice wrote turns where LibreOffice drew it.
 
@@ -46,7 +55,9 @@ The ends and the patterns of a line:
   Square, Open Circle, Reversed Arrow and Bar. Each has the color of the
   line and grows with its width (D-121).
 - AC-8. Insert > Line has Line, Line with Arrowhead and Line with Two
-  Arrowheads. The arrowhead of the second is at the end of the line.
+  Arrowheads. The arrowhead of the second is at the end of the line. A new
+  one goes up from its start at 45 degrees. Rotate shows the angle that a
+  line goes at, and an angle typed there turns it about its middle.
 - AC-9. The border of an object, a line and the shape of a drop cap have ten
   patterns: Solid, Square Dots, Dashes, Long Dashes, Round Dots and the five
   brushes. An ODF file keeps the ends and the patterns. The dashes and the
@@ -242,6 +253,5 @@ The scale of a picture that repeats (PS-1390, D-146):
   (B-284).
 - What Pages does with a point where D-128 chose is read with B-283, and
   with several objects where D-131 chose.
-- A line with corners has three pieces. It does not go around the objects
-  that it joins, or around others in its way. Whether iWork does is read
-  with B-281.
+- A line with corners does not go around the other objects in its way, as
+  in Pages 16.0.

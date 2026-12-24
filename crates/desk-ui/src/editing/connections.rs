@@ -8,7 +8,10 @@
 //! its middle bends it, or moves the piece between its corners.
 
 use desk_layout::PlacedObject;
-use desk_model::{Anchor, Connection, ConnectionKind, Length, NodeId, Object, ObjectKind, Shape};
+use desk_model::{
+    Anchor, Connection, ConnectionEnd, ConnectionKind, Length, NodeId, Object, ObjectKind,
+    PathSegment, Shape,
+};
 
 use super::TextEditor;
 use super::objects::{Handle, default_style, find, hit};
@@ -21,6 +24,8 @@ pub(super) struct ConnectionDrag {
     page: usize,
     /// The line as it was placed when the drag started.
     placed: PlacedObject,
+    /// The objects at its start and at its end, as they are placed.
+    joined: Joined,
     /// Where the pointer is, in points on the page.
     at: Option<(f64, f64)>,
 }
@@ -31,6 +36,52 @@ fn connection(placed: &PlacedObject) -> Option<&Connection> {
         ObjectKind::Shape(Shape::Connection(line)) => Some(line),
         _ => None,
     }
+}
+
+/// The objects at the two ends of a connection line, as they show on the
+/// page.
+type Joined = [Option<Object>; 2];
+
+/// An object with its frame where the layout puts it on the page.
+fn on_page(placed: &PlacedObject) -> Object {
+    let mut object = placed.object.clone();
+    let [x, y, w, h] = [placed.x, placed.y, placed.width, placed.height].map(f64::from);
+    object.frame = desk_model::Frame::from_pt(x, y, w, h);
+    object
+}
+
+/// The outline of a placed object on its page: of a shape, its own, and of
+/// anything else its frame.
+fn outline(placed: &PlacedObject) -> Vec<PathSegment> {
+    let (w, h) = (f64::from(placed.width), f64::from(placed.height));
+    let object = &placed.object;
+    let path = match &object.kind {
+        ObjectKind::Shape(shape) => shape.outline(w, h),
+        _ => Shape::Rectangle.outline(w, h),
+    };
+    let at = |x: f64, y: f64| {
+        let x = if object.flip_horizontal { w - x } else { x };
+        let y = if object.flip_vertical { h - y } else { y };
+        let (x, y) = placed.to_page(x as f32, y as f32);
+        (f64::from(x), f64::from(y))
+    };
+    path.into_iter()
+        .map(|segment| match segment {
+            PathSegment::Move(x, y) => {
+                let (x, y) = at(x, y);
+                PathSegment::Move(x, y)
+            }
+            PathSegment::Line(x, y) => {
+                let (x, y) = at(x, y);
+                PathSegment::Line(x, y)
+            }
+            PathSegment::Curve(ax, ay, bx, by, x, y) => {
+                let ((ax, ay), (bx, by), (x, y)) = (at(ax, ay), at(bx, by), at(x, y));
+                PathSegment::Curve(ax, ay, bx, by, x, y)
+            }
+            PathSegment::Close => PathSegment::Close,
+        })
+        .collect()
 }
 
 /// How far the layout puts an object from where its frame says, as the
@@ -54,22 +105,17 @@ fn ends(placed: &PlacedObject, line: &Connection) -> ((f64, f64), (f64, f64)) {
 /// between them, with the objects it then joins.
 type Dragged = ((f64, f64), (f64, f64), Connection);
 
-/// What a drag makes of a connection line, with an end dropped on
-/// `target`.
-fn dragged(drag: &ConnectionDrag, target: Option<NodeId>) -> Option<Dragged> {
-    let line = *connection(&drag.placed)?;
+/// What a drag makes of a connection line, with an end over `target`: that
+/// end goes to the outline of the object.
+fn dragged(drag: &ConnectionDrag, target: Option<&Object>) -> Option<Dragged> {
+    let line = connection(&drag.placed)?;
     let at = drag.at?;
-    let (a, b) = ends(&drag.placed, &line);
+    let (a, b) = ends(&drag.placed, line);
+    let [start, end] = drag.joined.each_ref().map(Option::as_ref);
     Some(match drag.handle {
-        Handle::Start => {
-            let start = target;
-            (at, b, Connection { start, ..line }.aimed(at, b))
-        }
-        Handle::End => {
-            let end = target;
-            (a, at, Connection { end, ..line }.aimed(a, at))
-        }
-        _ => (a, b, line.pulled(a, b, at)),
+        Handle::Start => line.reaching((target, at), (end, b)),
+        Handle::End => line.reaching((start, a), (target, at)),
+        _ => line.pulled_to((start, a), (end, b), at),
     })
 }
 
@@ -137,40 +183,64 @@ impl TextEditor {
         }
     }
 
+    /// The objects that a connection line joins, as they show.
+    fn joined(&self, line: &Connection) -> Joined {
+        let state = self.state.borrow();
+        let placed = |id: Option<NodeId>| find(&state.layout, id?).map(|(_, p)| on_page(&p));
+        [placed(line.start), placed(line.end)]
+    }
+
     /// Changes each selected connection line, which `change` gets with its
-    /// start and its end on the page.
+    /// start and its end on the page, and gives back with new ones.
     fn change_connections(
         &self,
         name: &str,
-        change: impl Fn(Connection, (f64, f64), (f64, f64)) -> Connection,
+        change: impl Fn(Connection, ConnectionEnd<'_>, ConnectionEnd<'_>) -> Dragged,
     ) {
+        let lines: Vec<Connection> = {
+            let state = self.state.borrow();
+            let objects = state.editor.document().objects();
+            let line = |id: &NodeId| match objects.get(*id)?.kind {
+                ObjectKind::Shape(Shape::Connection(line)) => Some(line),
+                _ => None,
+            };
+            state.objects.iter().filter_map(line).collect()
+        };
+        let joined: Vec<(Connection, Joined)> =
+            lines.into_iter().map(|l| (l, self.joined(&l))).collect();
         self.set_each_object(name, |object, frame| {
             let ObjectKind::Shape(Shape::Connection(line)) = object.kind else {
                 return;
             };
-            if let Some((from, to)) = crate::arrange_pane::line_ends(object, frame) {
-                put(object, change(line, from, to), from, to);
-            }
+            let Some((from, to)) = crate::arrange_pane::line_ends(object, frame) else {
+                return;
+            };
+            let of = joined.iter().find(|(of, _)| *of == line);
+            let [start, end] = of.map_or([None, None], |(_, joined)| {
+                joined.each_ref().map(Option::as_ref)
+            });
+            let (from, to, line) = change(line, (start, from), (end, to));
+            put(object, line, from, to);
         });
     }
 
     /// Makes the selected connection lines straight, curved or with
     /// corners.
     pub fn set_connection_kind(&self, kind: ConnectionKind) {
-        self.change_connections("Change Line Type", |line, from, to| {
-            line.of_kind(kind, from, to)
+        self.change_connections("Change Line Type", |line, start, end| {
+            line.turned_into(kind, start, end)
         });
     }
 
-    /// Change Line Type: each selected connection line that is a curve gets
-    /// corners, and any other becomes a curve (NS-0207).
+    /// Change Line Type: each selected connection line with corners becomes
+    /// a curve, and any other gets corners (NS-0207).
     pub fn change_line_type(&self) {
-        self.change_connections("Change Line Type", |line, from, to| {
+        self.change_connections("Change Line Type", |line, start, end| {
             let kind = match line.kind {
-                ConnectionKind::Curved => ConnectionKind::Corner { down: false },
-                _ => ConnectionKind::Curved,
+                ConnectionKind::Corner { .. } => ConnectionKind::Curved,
+                _ => ConnectionKind::Corner { down: false },
             };
-            line.of_kind(kind, from, to)
+            line.turned_into(kind, start, end)
         });
     }
 
@@ -178,62 +248,43 @@ impl TextEditor {
     /// many points from the objects they join.
     pub fn set_connection_offset(&self, end: bool, points: f64) {
         let offset = Length::from_pt(points);
-        self.change_connections("Offset", |line, _, _| {
+        self.change_connections("Offset", |mut line, from, to| {
             if end {
-                Connection {
-                    end_offset: offset,
-                    ..line
-                }
+                line.end_offset = offset;
             } else {
-                Connection {
-                    start_offset: offset,
-                    ..line
-                }
+                line.start_offset = offset;
             }
+            line.reaching(from, to)
         });
     }
 
     /// Moves the start, or the end, of the selected connection line to a
-    /// point of the page, where it lets go of the object it was joined to.
+    /// point of the page, when it is joined to no object.
     pub fn move_connection_end(&self, end: bool, at: (f64, f64)) {
-        self.set_each_object("Move", |object, frame| {
-            let ObjectKind::Shape(Shape::Connection(line)) = object.kind else {
-                return;
-            };
-            let Some((from, to)) = crate::arrange_pane::line_ends(object, frame) else {
-                return;
-            };
-            let (from, to, line) = if end {
-                (from, at, Connection { end: None, ..line })
+        self.change_connections("Move", |line, from, to| {
+            // A joined end reaches its object, wherever the point is.
+            let [from, to] = if end {
+                [from, (to.0, at)]
             } else {
-                (
-                    at,
-                    to,
-                    Connection {
-                        start: None,
-                        ..line
-                    },
-                )
+                [(from.0, at), to]
             };
-            put(object, line.aimed(from, to), from, to);
+            line.reaching(from, to)
         });
     }
 
     /// Starts dragging a handle of a connection line, when the object is
     /// one. Returns whether it is.
     pub(super) fn start_connection_drag(&self, id: NodeId, handle: Handle, page: usize) -> bool {
-        let mut state = self.state.borrow_mut();
-        let Some((_, placed)) = find(&state.layout, id) else {
+        let placed = find(&self.state.borrow().layout, id).map(|(_, p)| p.into_owned());
+        let Some((line, placed)) = placed.and_then(|p| Some((*connection(&p)?, p))) else {
             return false;
         };
-        if connection(&placed).is_none() {
-            return false;
-        }
-        let placed = placed.into_owned();
-        state.connection_drag = Some(ConnectionDrag {
+        let joined = self.joined(&line);
+        self.state.borrow_mut().connection_drag = Some(ConnectionDrag {
             handle,
             page,
             placed,
+            joined,
             at: None,
         });
         true
@@ -252,25 +303,53 @@ impl TextEditor {
         if on != page {
             return true;
         }
-        let shown = {
-            let mut state = self.state.borrow_mut();
-            let Some(drag) = state.connection_drag.as_mut() else {
-                return true;
-            };
+        if let Some(drag) = self.state.borrow_mut().connection_drag.as_mut() {
             drag.at = Some((px, py));
-            dragged(drag, None)
-        };
-        if let Some((a, b, line)) = shown {
-            self.view.set_path_marks(vec![PathMark {
-                page,
-                outline: line.route(a, b),
-                points: [a, b].map(PointMark::corner).into(),
-                handles: Vec::new(),
-                middles: Vec::new(),
-                ink: None,
-            }]);
         }
+        let drag = self.state.borrow().connection_drag.clone();
+        let Some(drag) = drag else { return true };
+        let target = self.end_target(&drag);
+        let joined = target.as_ref().map(|(object, _)| object);
+        let Some((a, b, line)) = dragged(&drag, joined) else {
+            return true;
+        };
+        let mark = |outline, points: Vec<PointMark>| PathMark {
+            page,
+            outline,
+            points,
+            handles: Vec::new(),
+            middles: Vec::new(),
+            ink: None,
+        };
+        // The outline of the object that the end would join, in blue.
+        let over = target.map(|(_, outline)| mark(outline, Vec::new()));
+        let line = mark(line.route(a, b), [a, b].map(PointMark::corner).into());
+        self.view
+            .set_path_marks(over.into_iter().chain([line]).collect());
         true
+    }
+
+    /// The object under the end that a drag moves, which the line can join,
+    /// as it shows, and its outline.
+    fn end_target(&self, drag: &ConnectionDrag) -> Option<(Object, Vec<PathSegment>)> {
+        if !matches!(drag.handle, Handle::Start | Handle::End) {
+            return None;
+        }
+        let (x, y) = drag.at?;
+        let reach = (super::objects::REACH / self.view.scale()) as f32;
+        let state = self.state.borrow();
+        let (x, y) = (x as f32, y as f32);
+        let other = hit(&state.layout, drag.page, x, y, reach, state.selectable)?;
+        let line = &drag.placed.object;
+        let object = state.editor.document().objects().get(other)?;
+        // Both are on the page of the drag.
+        let moves = |o: &Object| matches!(o.anchor, Anchor::Paragraph(_));
+        let joins = object.id != line.id
+            && (object.anchor == line.anchor || moves(object) || moves(line))
+            && object.anchor != Anchor::InText
+            && !matches!(object.kind, ObjectKind::Shape(Shape::Connection(_)));
+        let placed = find(&state.layout, other).filter(|_| joins)?.1;
+        Some((on_page(&placed), outline(&placed)))
     }
 
     /// Ends a drag of a connection line: an end dropped on an object
@@ -280,40 +359,9 @@ impl TextEditor {
             return;
         };
         self.view.set_path_marks(Vec::new());
-        let Some((x, y)) = drag.at else {
-            return;
-        };
-        let id = drag.placed.object.id;
-        let target = matches!(drag.handle, Handle::Start | Handle::End)
-            .then(|| {
-                let state = self.state.borrow();
-                let reach = (super::objects::REACH / self.view.scale()) as f32;
-                hit(
-                    &state.layout,
-                    drag.page,
-                    x as f32,
-                    y as f32,
-                    reach,
-                    state.selectable,
-                )
-            })
-            .flatten()
-            .filter(|&other| {
-                let state = self.state.borrow();
-                let objects = state.editor.document().objects();
-                objects
-                    .get(other)
-                    .zip(objects.get(id))
-                    .is_some_and(|(o, line)| {
-                        // Both are on the page of the drag.
-                        let moves = |o: &Object| matches!(o.anchor, Anchor::Paragraph(_));
-                        o.id != line.id
-                            && (o.anchor == line.anchor || moves(o) || moves(line))
-                            && o.anchor != Anchor::InText
-                            && !matches!(o.kind, ObjectKind::Shape(Shape::Connection(_)))
-                    })
-            });
-        let Some((a, b, line)) = dragged(&drag, target) else {
+        let target = self.end_target(&drag);
+        let target = target.map(|(object, _)| object);
+        let Some((a, b, line)) = dragged(&drag, target.as_ref()) else {
             return;
         };
         let (dx, dy) = shift(&drag.placed);
@@ -329,7 +377,7 @@ impl TextEditor {
         } else {
             "Move Connection Line"
         };
-        let joined: Vec<NodeId> = target.into_iter().collect();
+        let joined: Vec<NodeId> = target.iter().map(|o| o.id).collect();
         self.arrange_moved(name, &joined, |edit, _| {
             edit.replace_shown(changed)?;
             Ok(None)
@@ -356,6 +404,7 @@ mod tests {
             handle: Handle::Bend,
             page: 0,
             placed,
+            joined: [None, None],
             at: Some((50.0, 30.0)),
         };
         let (a, b, line) = dragged(&drag, None).unwrap();
@@ -364,12 +413,13 @@ mod tests {
         assert_eq!(line.bend, Length::from_points(-30));
         assert_eq!(line.kind, ConnectionKind::Curved);
         drag.handle = Handle::End;
+        // Over an object, the end goes to its outline.
         let target = NodeId::new(3).unwrap();
-        let (_, b, line) = dragged(&drag, Some(target)).unwrap();
-        assert_eq!(
-            (b, line.start, line.end),
-            ((50.0, 30.0), None, Some(target))
-        );
+        let frame = desk_model::Frame::from_pt(40.0, 20.0, 20.0, 20.0);
+        let square = Object::new(target, Shape::Rectangle.into(), frame);
+        let (_, b, line) = dragged(&drag, Some(&square)).unwrap();
+        assert_eq!((line.start, line.end), (None, Some(target)));
+        assert_eq!((b.0, b.1.round()), (40.0, 24.0));
     }
 
     /// AC-1 to AC-5 of docs/specs/B-124-shapes-and-lines.md, on the three
@@ -434,13 +484,20 @@ mod tests {
                 assert_eq!((line().0.kind, line().0.bend), (corner, Length::ZERO));
                 editor.set_connection_kind(ConnectionKind::Straight);
                 assert_eq!(line().0.kind, ConnectionKind::Straight);
-                // An end typed elsewhere lets go of its object alone.
+                editor.change_line_type();
+                assert_eq!(line().0.kind, corner);
+                // A joined end stays: only a loose one is typed.
+                editor.move_connection_end(true, (300.0, 400.0));
+                assert_eq!(line().0.end, Some(ids[1]));
+                editor.change_objects("Let Go", &editor.selected_objects(), |object, _| {
+                    if let ObjectKind::Shape(Shape::Connection(line)) = &mut object.kind {
+                        line.end = None;
+                    }
+                });
                 editor.move_connection_end(true, (300.0, 400.0));
                 let (free, (_, to)) = line();
                 assert_eq!((free.start, free.end), (Some(ids[0]), None));
                 assert!(near(to, (300.0, 400.0)), "{to:?}");
-                editor.undo();
-                assert_eq!(line().0.end, Some(ids[1]));
             }
         });
     }
