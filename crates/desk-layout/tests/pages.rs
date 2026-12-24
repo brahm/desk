@@ -1047,6 +1047,39 @@ fn obj_01_an_object_in_the_text_stands_on_its_line() {
 }
 
 #[test]
+fn b124_equations_ac9_an_equation_shares_the_baseline_of_its_line() {
+    use desk_model::{Equation, Frame, Object, ObjectKind, Position};
+    let mut system = TextSystem::new();
+    let mut document = Document::new_word_processing();
+    let mathml = "<math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>";
+    let equation = Equation::from_mathml(mathml);
+    let laid = desk_layout::lay_out_equation(&document, &equation, &mut system).drawing;
+    // At twice the size, in a frame that is higher than it needs.
+    let (w, h) = (laid.width * 2.0, laid.height * 2.0);
+    document
+        .transact("Inline", |edit| {
+            let start = edit.document().start();
+            let at = edit.insert_text(start, "Before after")?;
+            let object = Object::new(
+                edit.new_id(),
+                ObjectKind::Equation(equation.into()),
+                Frame::from_pt(0.0, 0.0, f64::from(w), f64::from(h + 6.0)),
+            );
+            edit.insert_object_in_text(Position::new(at.paragraph, 7), object)?;
+            Ok(())
+        })
+        .unwrap();
+    let page = &paginate(&document, &mut system).pages[0];
+    let (placed, line) = (&page.objects[0], &page.lines[0]);
+    let baseline = placed.y + 3.0 + laid.baseline * 2.0;
+    assert!((baseline - line.baseline()).abs() < 0.01);
+    assert!(placed.y + placed.height > line.baseline() + 5.0);
+    // The line holds all of it.
+    assert!(line.top() <= placed.y + 0.01);
+    assert!(line.bottom() >= placed.y + placed.height - 0.01);
+}
+
+#[test]
 fn int_05_master_objects_show_on_every_page_of_their_section_behind_the_text() {
     use desk_model::{
         Anchor, Editor, Frame, Object, ObjectKind, ParaAttrs, Position, Section, Shape,

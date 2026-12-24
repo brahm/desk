@@ -3468,6 +3468,37 @@ fn obj_31_connectors_with_corners_turn_where_their_path_does() {
     assert_eq!(read(""), (down(true), 0.0));
 }
 
+/// Halfway between ends an odd number of hundredths of a point apart, the
+/// path of the file has to be rounded: the turn read is still halfway.
+#[test]
+fn obj_31_a_corner_halfway_between_its_ends_stays_there() {
+    use desk_model::{ObjectKind, Shape};
+    for (x2, y2) in [("200.01pt", "110pt"), ("110pt", "200.01pt")] {
+        let content = format!(
+            r##"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+  xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+  xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:body><office:text>
+<draw:connector text:anchor-type="page" text:anchor-page-number="1" svg:x1="100pt" svg:y1="100pt" svg:x2="{x2}" svg:y2="{y2}"/>
+<text:p/>
+</office:text></office:body></office:document-content>"##
+        );
+        let read =
+            |content: &str| import(&desk_odf::read_streams(content, None, None).unwrap()).unwrap();
+        let written = |document: &Document| desk_odf::write_streams(&export(document)).content;
+        let first = written(&read(&content));
+        let again = read(&first);
+        let object = again.objects().iter().next().unwrap();
+        let ObjectKind::Shape(Shape::Connection(line)) = &object.kind else {
+            panic!("{:?}", object.kind);
+        };
+        assert_eq!(line.bend, Length::ZERO, "{x2} {y2}");
+        assert_eq!(written(&again), first);
+    }
+}
+
 #[test]
 fn obj_31_connectors_of_other_programs_join_their_shapes() {
     let content = r##"<?xml version="1.0" encoding="UTF-8"?>

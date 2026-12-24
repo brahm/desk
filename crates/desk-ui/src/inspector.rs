@@ -14,7 +14,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Object, ObjectKind};
+use desk_model::{Anchor, Object, ObjectKind};
 
 use crate::editing::ObjectInfo;
 use crate::i18n::{n_, tr, trc};
@@ -38,6 +38,8 @@ pub enum Context {
     Chart,
     /// An equation (W104).
     Equation,
+    /// An equation in the line of a text, which is formatted with it.
+    EquationInText,
     /// An image gallery (W111).
     Gallery,
     /// A drawing (W117).
@@ -62,7 +64,10 @@ pub enum Context {
 impl Context {
     /// The kind of the first selected object, or text when none is.
     pub fn of(object: Option<&ObjectInfo>) -> Self {
-        object.map_or(Self::Text, |info| Self::of_kind(&info.object.kind))
+        object.map_or(Self::Text, |info| match Self::of_kind(&info.object.kind) {
+            Self::Equation if info.object.anchor == Anchor::InText => Self::EquationInText,
+            kind => kind,
+        })
     }
 
     fn of_kind(kind: &ObjectKind) -> Self {
@@ -120,7 +125,7 @@ impl Context {
             Self::Group => trc("inspector title", "Group"),
             Self::Table => tr("Table"),
             Self::Chart => tr("Chart"),
-            Self::Equation => tr("Equation"),
+            Self::Equation | Self::EquationInText => tr("Equation"),
             Self::Gallery => tr("Image Gallery"),
             Self::Drawing => tr("Drawing"),
             Self::Model => tr("3D Object"),
@@ -834,6 +839,7 @@ mod tests {
             Context::Table,
             Context::Chart,
             Context::Equation,
+            Context::EquationInText,
             Context::Gallery,
             Context::Drawing,
             Context::Model,

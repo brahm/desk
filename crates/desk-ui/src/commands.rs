@@ -363,7 +363,11 @@ impl When {
             When::Connection => state.connections > 0,
             When::Movie => state.objects == 1 && state.media == 1 && state.sounds == 0,
             When::EditEquation => state.objects == 1 && state.equations == 1,
-            When::Image => state.objects == 1 && state.images == 1,
+            // An image takes the place of an equation too, but for one in
+            // the line of a text.
+            When::Image => {
+                state.objects == 1 && (state.images == 1 || state.equations > state.inline)
+            }
             When::Mask => {
                 state.images == 1
                     && state.locked == 0

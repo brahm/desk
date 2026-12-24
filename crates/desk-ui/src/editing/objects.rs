@@ -134,8 +134,8 @@ pub(super) fn connection_spots(placed: &PlacedObject) -> Option<[(f32, f32); 3]>
 }
 
 /// Whether an object is an equation in the line of the text, which has no
-/// handles and a gray background while it is selected (PS-1074).
-fn is_equation_in_text(object: &Object) -> bool {
+/// handles and the background of selected text (PS-1074).
+pub(super) fn is_equation_in_text(object: &Object) -> bool {
     matches!(object.kind, ObjectKind::Equation(_)) && object.anchor == Anchor::InText
 }
 

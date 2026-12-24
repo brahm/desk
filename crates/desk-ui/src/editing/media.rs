@@ -10,6 +10,7 @@ use gtk::{gdk, gio};
 
 use super::TextEditor;
 use crate::bullet_pictures::FileContent;
+use crate::inspector::Context;
 
 /// How large a sound stands on the page, as a round button with the room
 /// for its ring, in points: the size of the mockups.
@@ -321,13 +322,16 @@ impl TextEditor {
     /// adjustments and the shape of its mask; the new picture covers the
     /// frame, centered, and the frame masks what goes past it, as Pages
     /// 15.4 does. Instant Alpha and the part of the old picture that the
-    /// mask showed go, and a tight wrap is traced again. One change to
+    /// mask showed go, and a tight wrap is traced again. It takes the place
+    /// of an equation the same way (B-124-equations AC-13). One change to
     /// undo.
     pub fn replace_picture(&self, picture: desk_model::Picture) {
         let Some(info) = self.object_info() else {
             return;
         };
-        if !matches!(info.object.kind, ObjectKind::Image(_)) {
+        if !matches!(info.object.kind, ObjectKind::Image(_))
+            && Context::of(Some(&info)) != Context::Equation
+        {
             return;
         }
         let size = (f64::from(picture.width()), f64::from(picture.height()));

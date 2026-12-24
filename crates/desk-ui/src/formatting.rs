@@ -493,6 +493,13 @@ impl Inspector {
             Context::Equation,
             vec![Tab::of("style", n_("Style"), equation), arrange()],
         );
+        contexts.insert(
+            Context::EquationInText,
+            vec![
+                Tab::new("text", n_("Text"), &[font, alignment, &spacing]),
+                arrange(),
+            ],
+        );
         let statistics = InfoRows::new();
         let document_tabs = vec![
             Tab::new(
@@ -1207,6 +1214,7 @@ mod tests {
                     Context::Table,
                     Context::Chart,
                     Context::Equation,
+                    Context::EquationInText,
                     Context::Gallery,
                     Context::Drawing,
                     Context::Model,

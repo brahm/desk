@@ -23,7 +23,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_model::{Anchor, Document, Length, Object, ObjectKind, Shape, VerticalAlignment, Wrap};
-use desk_text::{Column, LineSpace, ParagraphText, TextSystem};
+use desk_text::{Column, LineSpace, ObjectRoom, ParagraphText, TextSystem};
 
 use crate::pages::{DocumentLayout, PlacedLine};
 
@@ -981,13 +981,15 @@ pub(crate) fn floats_in_text(object: &Object) -> bool {
         && !matches!(object.wrap, Wrap::Through | Wrap::Behind)
 }
 
-/// The width and height of the objects in the text of a document, by
-/// object, for the marks that hold their places (OBJ-01); none when it has
-/// none.
+/// The rooms of objects in the text, by object.
+pub(crate) type InlineRooms = HashMap<desk_model::NodeId, ObjectRoom>;
+
+/// The rooms of the objects in the text of a document, for the marks that
+/// hold their places (OBJ-01); none when it has none.
 pub(crate) fn inline_sizes(
     document: &Document,
     system: &mut TextSystem,
-) -> Option<Arc<HashMap<desk_model::NodeId, (desk_model::Length, desk_model::Length)>>> {
+) -> Option<Arc<InlineRooms>> {
     let sizes: HashMap<_, _> = document
         .objects()
         .iter()
@@ -1009,7 +1011,7 @@ fn inline_size(
     floats: bool,
     captions: bool,
     system: &mut TextSystem,
-) -> (desk_model::Length, desk_model::Length) {
+) -> ObjectRoom {
     // A text box in the text hangs from the top of its line, as in
     // Pages, and does not make the line taller; one that floats with its
     // paragraph takes no room in the line (OBJ-14).
@@ -1033,17 +1035,42 @@ fn inline_size(
     } else {
         o.frame.width
     };
-    (width, height)
+    let below = if captions == desk_model::Length::ZERO {
+        below_baseline(document, o, system)
+    } else {
+        desk_model::Length::ZERO
+    };
+    ObjectRoom {
+        width,
+        height,
+        below,
+    }
 }
 
-/// The width and height of the objects in the text of a text box or a
-/// shape, by object, for their marks in its paragraphs (W106): each in the
-/// line, as none floats with a paragraph there. None when it has none.
+/// How much of an object in the text is below the baseline of its line: an
+/// equation shares the baseline, and the others stand on it. One whose
+/// caption stands there does too (B-124-equations AC-9).
+fn below_baseline(
+    document: &Document,
+    object: &Object,
+    system: &mut TextSystem,
+) -> desk_model::Length {
+    match &object.kind {
+        ObjectKind::Equation(equation) => {
+            crate::lay_out_equation(document, equation, system).below(object.frame)
+        }
+        _ => desk_model::Length::ZERO,
+    }
+}
+
+/// The rooms of the objects in the text of a text box or a shape, for their
+/// marks in its paragraphs (W106): each in the line, as none floats with a
+/// paragraph there. None when it has none.
 fn text_object_sizes(
     document: &Document,
     paragraphs: &[desk_model::Paragraph],
     system: &mut TextSystem,
-) -> Option<Arc<HashMap<desk_model::NodeId, (desk_model::Length, desk_model::Length)>>> {
+) -> Option<Arc<InlineRooms>> {
     let sizes: HashMap<_, _> = desk_model::marks_in(paragraphs)
         .into_iter()
         .filter_map(|(id, _)| document.objects().get(id))
@@ -1059,6 +1086,7 @@ fn text_objects(
     document: &Document,
     paragraphs: &[desk_model::Paragraph],
     lines: &[PlacedLine],
+    system: &mut TextSystem,
 ) -> Vec<PlacedObject> {
     let marks = desk_model::marks_in(paragraphs);
     if marks.is_empty() {
@@ -1090,7 +1118,8 @@ fn text_objects(
         placed.y = if hangs(object) {
             line.top()
         } else {
-            line.baseline() - placed.height
+            let below = below_baseline(document, object, system).to_pt() as f32;
+            line.baseline() + below - placed.height
         };
         out.push(placed);
     }
@@ -1137,6 +1166,14 @@ pub fn place_inline_objects(
         .filter(|o| o.anchor == Anchor::InText && o.captions.is_some() && !hangs(o))
         .map(|o| (o.id, caption_room(document, o, system)))
         .collect();
+    let shares = |o: &&Object| matches!(o.kind, ObjectKind::Equation(_));
+    let below: HashMap<desk_model::NodeId, f32> = document
+        .objects()
+        .iter()
+        .filter(|o| o.anchor == Anchor::InText)
+        .filter(shares)
+        .map(|o| (o.id, below_baseline(document, o, system).to_pt() as f32))
+        .collect();
     let indexes: HashMap<desk_model::NodeId, usize> = document
         .body()
         .iter()
@@ -1182,7 +1219,11 @@ pub fn place_inline_objects(
                 } else {
                     // Its caption stands on the baseline, under it (W122).
                     at.room = rooms.get(&object.id).copied().unwrap_or_default();
-                    line.baseline() - at.room.below - at.height
+                    let below = match at.room == CaptionRoom::default() {
+                        true => below.get(&object.id).copied().unwrap_or_default(),
+                        false => 0.0,
+                    };
+                    line.baseline() + below - at.room.below - at.height
                 };
                 at
             })
@@ -1334,7 +1375,7 @@ pub fn place_object_text(
             let flowed = flow_text_boxes(document, &refs, &paragraphs, system);
             for ((p, i), lines) in chain.into_iter().zip(flowed) {
                 let placed = &mut layout.pages[p].objects[i];
-                placed.inline = text_objects(document, &paragraphs, &lines);
+                placed.inline = text_objects(document, &paragraphs, &lines, system);
                 for object in &mut placed.inline {
                     lay_out_text_within(document, object, system, 1);
                 }
@@ -1417,7 +1458,7 @@ fn lay_out_text_within(
     let paragraphs = text.paragraphs.clone();
     placed.lines = text_box_lines(document, placed, &paragraphs, system);
     if depth < NESTED_TEXT_DEPTH {
-        placed.inline = text_objects(document, &paragraphs, &placed.lines);
+        placed.inline = text_objects(document, &paragraphs, &placed.lines, system);
         for object in &mut placed.inline {
             lay_out_text_within(document, object, system, depth + 1);
         }

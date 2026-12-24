@@ -7,7 +7,7 @@
 //! and set here in a serif font, as the equations of Pages are, at a size
 //! that the frame of the equation then scales.
 
-use desk_model::{Alignment, CharAttrs, Document, Equation, FontWeight, Rgba};
+use desk_model::{Alignment, CharAttrs, Document, Equation, FontWeight, Frame, Length, Rgba};
 use desk_text::TextSystem;
 
 use crate::PlacedLine;
@@ -40,12 +40,20 @@ impl EquationLayout {
         let scale = (width / w).min(height / h).max(0.0);
         (scale, (width - w * scale) / 2.0, (height - h * scale) / 2.0)
     }
+
+    /// How much of a frame of the equation is below its baseline.
+    pub(crate) fn below(&self, frame: Frame) -> Length {
+        let height = frame.height.to_pt() as f32;
+        let (scale, _, top) = self.fit(frame.width.to_pt() as f32, height);
+        let below = height - top - self.drawing.baseline * scale;
+        Length::from_pt(f64::from(below.clamp(0.0, height.max(0.0))))
+    }
 }
 
 fn attrs(size: f32, italic: bool, bold: bool, color: [u8; 3]) -> CharAttrs {
     CharAttrs {
         font_family: Some(EQUATION_FONT.into()),
-        font_size: Some(desk_model::Length::from_pt(f64::from(size))),
+        font_size: Some(Length::from_pt(f64::from(size))),
         weight: Some(if bold {
             FontWeight::BOLD
         } else {

@@ -723,6 +723,15 @@ impl ArrangePane {
         self.show_metrics(info, context, editable, inline);
         self.show_wrap(info, around, editable, inline);
 
+        // An equation in the line of a text goes with it, and has only what
+        // can take it out of there (B-124-equations AC-11).
+        if context == Context::EquationInText {
+            for group in self.groups() {
+                group.set_visible(false);
+            }
+            self.wrap_group.set_visible(true);
+        }
+
         let captions = context == Context::Group;
         self.captions.set_visible(captions);
         self.title.set_sensitive(editable);
@@ -846,9 +855,11 @@ impl ArrangePane {
             .set_selected(info.with_text.map_or(2, u32::from));
         self.placement
             .set_sensitive(editable && !object.anchor.is_master());
-        self.inline.set_visible(around == Around::Body);
+        let body = around == Around::Body;
+        let equation = matches!(object.kind, ObjectKind::Equation(_));
+        self.inline.set_visible(body || equation && inline);
         self.inline.set_active(inline);
-        self.inline.set_sensitive(editable);
+        self.inline.set_sensitive(editable && body);
         let index = WRAPS.iter().position(|w| *w == object.wrap).unwrap_or(0);
         self.wrap.set_selected(index as u32);
         // The text does not go around an object in its line, nor around one
@@ -861,7 +872,7 @@ impl ArrangePane {
         // text that goes beside it follows it.
         let outlined = match &object.kind {
             ObjectKind::Shape(shape) => !shape.is_line(),
-            ObjectKind::Image(_) => true,
+            ObjectKind::Image(_) | ObjectKind::Equation(_) => true,
             _ => false,
         };
         let picture = matches!(object.kind, ObjectKind::Image(_));
@@ -1160,6 +1171,37 @@ mod tests {
             let document = editor.document();
             let flipped = |id| document.objects().get(id).unwrap().flip_horizontal;
             assert!(flipped(star) && !flipped(sound));
+        });
+    }
+
+    #[test]
+    fn b124_equations_ac11_one_in_the_line_has_only_its_wrap() {
+        crate::with_gtk(|| {
+            let editor = crate::editing::TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            let pane = pane(&editor);
+            editor.insert_equation(desk_model::Equation::from_mathml("<math><mi>x</mi></math>"));
+            let id = editor.document().objects().iter().last().unwrap().id;
+            let show = || {
+                editor.select_objects(vec![id]);
+                let info = editor.object_info();
+                let context = Context::of(info.as_ref());
+                pane.show(info.as_ref(), context, Around::Body);
+                let shown = pane.groups().map(|group| group.get_visible());
+                (context, shown.iter().filter(|shown| **shown).count())
+            };
+            assert_eq!(show(), (Context::EquationInText, 1));
+            assert!(pane.wrap_group.is_visible() && pane.inline.is_active());
+            assert!(pane.placement.is_sensitive() && pane.inline.is_sensitive());
+            assert!(!pane.wrap.is_sensitive() && !pane.tight.is_sensitive());
+            assert!(!pane.margin.is_sensitive());
+            // Out of the line, it has the rows of an object on the page.
+            pane.inline.set_active(false);
+            let (context, groups) = show();
+            assert_eq!(context, Context::Equation);
+            assert!(groups > 1 && pane.metrics.is_visible());
         });
     }
 }

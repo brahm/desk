@@ -249,8 +249,8 @@ pub struct ObjectMark {
     /// Whether it is the group that the selected objects are inside of,
     /// which has a thin gray outline alone (B-124 AC-18).
     pub holder: bool,
-    /// Whether it is an equation in the line of the text, whose place is
-    /// gray (PS-1074).
+    /// Whether it is an equation in the line of the text, which looks like
+    /// selected text (PS-1074).
     pub in_line: bool,
     /// Whether its points show, and not its frame (W114).
     pub points: bool,
@@ -2505,9 +2505,8 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
             cr.close_path();
         }
         if mark.in_line {
-            cr.set_source_rgba(0.5, 0.5, 0.5, 0.25);
-            cr.fill_preserve().ok();
-            cr.set_source_rgb(0.6, 0.6, 0.62);
+            cr.set_source_rgba(0.21, 0.52, 0.89, 0.3);
+            cr.fill().ok();
         }
         cr.stroke().ok();
         const HALF: f64 = 3.5;

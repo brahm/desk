@@ -1214,7 +1214,7 @@ fn obj_01_an_object_in_the_text_takes_its_room_in_the_line() {
     };
     let sizes = std::collections::HashMap::from([(
         object,
-        (Length::from_points(50), Length::from_points(40)),
+        room(Length::from_points(50), Length::from_points(40)),
     )]);
     let lay_with = |system: &mut TextSystem, values: desk_text::FieldValues| {
         let text = ParagraphText::from_runs_in(
@@ -1262,7 +1262,7 @@ fn doc_05_a_multiple_spacing_scales_the_text_and_not_the_object() {
     };
     let sizes = std::collections::HashMap::from([(
         object,
-        (Length::from_points(400), Length::from_points(600)),
+        room(Length::from_points(400), Length::from_points(600)),
     )]);
     let paragraph = ParaFormat {
         line_spacing: LineSpacing::Multiple { percent: 130 },
@@ -1305,7 +1305,7 @@ fn doc_05_an_object_alone_on_a_line_keeps_the_text_below_it_at_any_spacing() {
     };
     let sizes = std::collections::HashMap::from([(
         object,
-        (Length::from_points(100), Length::from_points(60)),
+        room(Length::from_points(100), Length::from_points(60)),
     )]);
     let values = desk_text::FieldValues {
         objects: Some(Arc::new(sizes)),
@@ -1945,4 +1945,55 @@ fn b_057_lines_with_tabs_are_laid_out_about_as_fast_as_without() {
     };
     let (spaces, tabs) = (time(' '), time('\t'));
     assert!(tabs < spaces * 3, "{tabs:?} {spaces:?}");
+}
+
+/// The room of an object that stands on the baseline.
+fn room(width: Length, height: Length) -> desk_text::ObjectRoom {
+    desk_text::ObjectRoom {
+        width,
+        height,
+        below: Length::ZERO,
+    }
+}
+
+#[test]
+fn b124_equations_ac9_what_is_under_the_baseline_makes_the_line_taller() {
+    let mut system = TextSystem::new();
+    let object = desk_model::NodeId::new(99).unwrap();
+    let mark = CharFormat {
+        field: Some(desk_model::Field::ObjectMark { object }),
+        ..sans()
+    };
+    let mut line = |line_spacing: LineSpacing, below: i32| {
+        let equation = desk_text::ObjectRoom {
+            below: Length::from_points(below),
+            ..room(Length::from_points(50), Length::from_points(40))
+        };
+        let values = desk_text::FieldValues {
+            objects: Some(Arc::new([(object, equation)].into())),
+            ..desk_text::FieldValues::default()
+        };
+        let format = ParaFormat {
+            line_spacing,
+            ..ParaFormat::default()
+        };
+        let runs = [("ab", sans()), ("\u{fffc}", mark.clone())];
+        let settings = TextSettings::default();
+        let text = ParagraphText::from_runs_in(&settings, values, format, sans(), runs);
+        let line = system
+            .layout(&text, &Column::new(200.0), 0.0)
+            .lines
+            .remove(0);
+        (line.baseline - line.top, line.height)
+    };
+    for percent in [100, 150] {
+        let spacing = LineSpacing::Multiple { percent };
+        let (over, height) = line(spacing, 15);
+        assert!((over - 25.0).abs() < 0.01, "{over}");
+        // The text of the line gets taller with the spacing, and the
+        // equation does not.
+        let (_, deeper) = line(spacing, 16);
+        assert!((deeper - height).abs() < 0.01, "{height} {deeper}");
+        assert!(height >= 40.0 - 0.01, "{height}");
+    }
 }

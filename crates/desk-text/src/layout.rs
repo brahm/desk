@@ -26,7 +26,7 @@ use parley::{
 };
 
 use crate::fonts::{FontChoice, FontMatch, PagesFont, choose, pages_font};
-use crate::input::{FF, FFI, FFL, FI, FL, ParagraphText, SMALL_CAPS_SCALE};
+use crate::input::{FF, FFI, FFL, FI, FL, ObjectBox, ParagraphText, SMALL_CAPS_SCALE};
 use crate::space::LineSpace;
 use crate::tabs::{Piece, TabPlace, TabRuler};
 
@@ -325,7 +325,7 @@ struct Shaping {
     formats: Vec<CharFormat>,
     ranges: Vec<crate::input::StyledRange>,
     rtl: bool,
-    objects: Vec<(u32, f32, f32)>,
+    objects: Vec<(u32, ObjectBox)>,
     vertical: bool,
 }
 
@@ -631,7 +631,7 @@ impl TextSystem {
         // An object in the text is a tiny space, spaced out to its
         // width (OBJ-01).
         for range in &text.ranges {
-            if let Some((width, _)) = text.object_box(range.format) {
+            if let Some(ObjectBox { width, .. }) = text.object_box(range.format) {
                 builder.push(
                     StyleProperty::FontSize(OBJECT_FONT_SIZE),
                     range.range.clone(),
@@ -1020,10 +1020,11 @@ impl TextSystem {
                         run_box(format, run.font_size(), run.font_metrics())
                     });
                     boxes.push(match text.object_box(brush) {
-                        // An object stands on the baseline.
-                        Some((_, height)) => RunBox {
-                            over: height,
-                            under: 0.0,
+                        // An object stands on the baseline, and an equation
+                        // shares it.
+                        Some(ObjectBox { over, under, .. }) => RunBox {
+                            over,
+                            under,
                             leading: 0.0,
                             fixed: 0.0,
                             descent: 0.0,
@@ -1423,7 +1424,13 @@ impl TextSystem {
                         .filter(|c| objects[c.run])
                         .map(|c| boxes[c.run].over)
                         .fold(line.over, f32::max);
-                    Some((pitch + object_over - line.over, object_over))
+                    let object_under = runs
+                        .iter()
+                        .filter(|c| objects[c.run])
+                        .map(|c| boxes[c.run].under)
+                        .fold(line.descent, f32::max);
+                    let taller = object_over - line.over + object_under - line.descent;
+                    Some((pitch + taller, object_over))
                 });
                 if let (Some((_, over)), Some(b)) = (screen_pitch, line_box)
                     && (over - b.over - b.rise).abs() > 0.0001
@@ -1441,8 +1448,8 @@ impl TextSystem {
                     match format.line_spacing {
                         // An object in the text is not scaled: the multiple
                         // scales the text of the line, and the object only
-                        // makes it taller above its baseline, as Pages lays
-                        // out a picture as tall as the page (DOC-05).
+                        // makes it taller, as Pages lays out a picture as
+                        // tall as the page (DOC-05).
                         LineSpacing::Multiple { percent } => {
                             // The height and what the multiple adds to it, so
                             // that single spacing keeps the height as it is.
@@ -1450,15 +1457,19 @@ impl TextSystem {
                                 h + (h - fixed) * (percent as f32 - 100.0) / 100.0
                             };
                             let cs = span(pos, line_end);
-                            let object_over = cs
+                            let object = cs
                                 .iter()
                                 .filter(|c| objects[c.run])
-                                .map(|c| boxes[c.run].over)
-                                .reduce(f32::max);
+                                .map(|c| boxes[c.run])
+                                .reduce(RunBox::max);
                             let text_box = cs.iter().map(|c| text_boxes[c.run]).reduce(RunBox::max);
-                            match (object_over, text_box) {
-                                (Some(over), Some(b)) if over > b.over => {
-                                    scale(b.over + b.under, b.fixed) + over - b.over
+                            match (object, text_box) {
+                                (Some(object), Some(b))
+                                    if object.over > b.over || object.under > b.under =>
+                                {
+                                    scale(b.over + b.under, b.fixed)
+                                        + (object.over - b.over).max(0.0)
+                                        + (object.under - b.under).max(0.0)
                                 }
                                 _ => scale(height, fixed),
                             }
