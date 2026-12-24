@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Edit points, draw and point a balloon as Pages 16.0 does (#585)
+
+##### What this changes
+
+The points of a path, the pen, the balloon and the scale of a repeated picture follow Pages 16.0, read on 24 December.
+
+- The points of an oval stand on its diagonals.
+- Join leaves two smooth points, and Split Path is now Divide Path.
+- The pen on the end of an open shape starts another shape. A bar at the foot of the document says what a click, a drag and Return do.
+- The tail of a balloon comes out on the way from the middle of the body to its point.
+- The radius of the corners shows next to the pointer while its control is dragged.
+- The scale of a picture that repeats goes from 10 to 200 %. A file with another scale keeps it.
+
+##### Inventory rows and decisions
+
+- B-283 is closed (W114, T161, S102). `docs/specs/B-124-shapes-and-lines.md` says what was read.
+
+##### Decisions assumed
+
+- D-161 says what was read and the one difference that stays: a smooth point beside a line that is bent becomes a Bézier point, because the file keeps the handles alone.
+
+##### How it was tested
+
+- Tests check the points of an oval, Join, Divide Path, the pen on an open end, the tail around the body and the range of the scale.
+- The bar of the pen and the radius were seen on the screen.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. It changes how shapes are edited, not how they are saved.
+
+##### Left undone
+
+- The bar of the pen was built before it had a mockup. Brahm approved a picture of it on 24 December, and D-170 stores it in a later pull request.
+- What Save to My Shapes makes of two shapes was not read, because it writes to the library of the owner. D-131 stays for it.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Take a line with corners around the objects it joins (#584)
 
 ##### What this changes
