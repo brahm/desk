@@ -33,8 +33,8 @@ The Arrange tab:
   "…" when the values differ. A number typed there goes to each object.
   Constrain Proportions shows Different Values, with On and Off to choose.
 - AC-7. Rotate and Flip are off when nothing selected can turn: tables,
-  charts, image galleries and sounds. One of them selected with a shape
-  is not turned or flipped with it.
+  charts, image galleries, sounds and 3D objects. One of them selected
+  with a shape is not turned or flipped with it.
 - AC-8. The group Wrap shows where text goes around an object: the body
   text, or on a page layout page the text of the boxes. A sheet and a
   slide have no group Wrap, and only a document with body text has Inline
@@ -47,7 +47,7 @@ Constrain Proportions:
   image, a movie, a drawing and a 3D object start with it on, and so does
   a group with one of them inside. Any other object starts with it off. An
   equation and a 3D object always keep their proportions, and a table never
-  does: their switch cannot be changed. Rotate is off for a 3D object too.
+  does: their switch cannot be changed.
 - AC-10. With it on, a handle keeps the proportions as it is dragged. A
   side handle does so about the middle of the side across from it.
 

@@ -2566,7 +2566,8 @@ mod tests {
         // A bent connection line is hit along its curve (OBJ-31).
         let (from, to) = ((100.0, 120.0), (200.0, 120.0));
         let (frame, bent) = desk_model::Connection::default()
-            .pulled(from, to, (150.0, 100.0))
+            .pulled_to((None, from), (None, to), (150.0, 100.0))
+            .2
             .between(from, to);
         let bent = PlacedObject::new(
             &Object::new(

@@ -373,6 +373,14 @@ mod tests {
                 editor.insert_model(cube(), None);
                 let (id, model) = editor.selected_model().unwrap();
                 assert_eq!((model.yaw, model.pitch), (0, 0));
+                // It turns in its own space alone: Rotate and Flip are off.
+                let info = editor.object_info().unwrap();
+                assert!(!info.turns && !info.rotates);
+                editor.arrange_objects("Flip", |edit, ids| {
+                    edit.flip_objects(ids, true)?;
+                    Ok(None)
+                });
+                assert!(!editor.object_info().unwrap().object.flip_horizontal);
                 let (page, (hx, hy)) = {
                     let state = editor.state.borrow();
                     let (page, placed) = find(&state.layout, id).unwrap();

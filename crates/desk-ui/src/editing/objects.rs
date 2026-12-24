@@ -262,14 +262,21 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
             .map(to_page)
             .collect(),
     };
+    // The middle of a connection line is a control, as those of a shape.
+    let (controls, handles): (Vec<_>, Vec<_>) = handles(placed)
+        .into_iter()
+        .partition(|(h, _)| *h == Handle::Bend && !placed.object.locked);
+    let spots = |handles: Vec<(Handle, (f32, f32))>| {
+        let spots = handles.into_iter();
+        spots
+            .map(|(_, (x, y))| (f64::from(x), f64::from(y)))
+            .collect()
+    };
     ObjectMark {
         page,
         closed: outline.len() > 2 && connection_spots(placed).is_none(),
         outline,
-        handles: handles(placed)
-            .into_iter()
-            .map(|(_, (x, y))| (f64::from(x), f64::from(y)))
-            .collect(),
+        handles: spots(handles),
         locked: placed.object.locked,
         holder: false,
         in_line: is_equation_in_text(&placed.object),
@@ -278,7 +285,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
         arrows: Vec::new(),
         dots: Vec::new(),
         turn: None,
-        controls: Vec::new(),
+        controls: spots(controls),
         button: player::sound_button(placed),
     }
 }
@@ -998,7 +1005,7 @@ impl Measures {
             y: length(|b| b.1),
             width: length(|b| b.2),
             height: length(|b| b.3),
-            rotation: same(objects.iter().map(|(o, _)| o.rotation), |a, b| a == b),
+            rotation: same(objects.iter().map(|(o, _)| o.angle()), |a, b| a == b),
             proportions: same(
                 objects.iter().map(|(o, _)| o.keeps_proportions()),
                 |a, b| a == b,
@@ -1313,11 +1320,11 @@ impl TextEditor {
                                     .map(|(x, y)| (f64::from(x), f64::from(y)));
                                 // The controls of a shape (OBJ-11).
                                 if state.story.is_none() {
-                                    marked.controls =
+                                    marked.controls.extend(
                                         super::shape_controls::shape_controls(&placed, scale)
                                             .into_iter()
-                                            .map(|(.., (x, y))| (f64::from(x), f64::from(y)))
-                                            .collect();
+                                            .map(|(.., (x, y))| (f64::from(x), f64::from(y))),
+                                    );
                                 }
                             }
                             marks.push(marked);
@@ -2358,12 +2365,7 @@ impl TextEditor {
             .unwrap_or(0);
         let (w, h) = match (shape, &outline) {
             (_, Some((_, size, _))) => *size,
-            (
-                NewShape::Line
-                | NewShape::ArrowLine { .. }
-                | NewShape::Connection(ConnectionKind::Straight),
-                None,
-            ) => (100.0, 0.0),
+            (NewShape::Connection(ConnectionKind::Straight), None) => (100.0, 0.0),
             (NewShape::TextBox, None) => (144.0, 72.0),
             _ => (100.0, 100.0),
         };
@@ -2413,7 +2415,8 @@ impl TextEditor {
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
             let id = edit.new_id();
             let kind = match shape {
-                NewShape::Line | NewShape::ArrowLine { .. } => Shape::Line { rising: false }.into(),
+                // Up at 45 degrees, as in Pages 16.0.
+                NewShape::Line | NewShape::ArrowLine { .. } => Shape::Line { rising: true }.into(),
                 NewShape::TextBox => {
                     // As the document says new text boxes look (PXV-10).
                     let document = edit.document();
@@ -3753,6 +3756,37 @@ mod tests {
             assert_eq!(both, (LineEnd::Arrow, LineEnd::Arrow));
             let one = ends(NewShape::ArrowLine { both: false });
             assert_eq!(one, (LineEnd::None, LineEnd::Arrow));
+        });
+    }
+
+    /// AC-8 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_34_rotate_gives_the_angle_a_line_goes_at() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_word_processing();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let angle = || editor.object_info().unwrap().measures.rotation;
+            editor.insert_shape(NewShape::Line);
+            assert_eq!(angle(), Some(4_500));
+            // One that goes across, and is turned to stand.
+            editor.set_object("Resize", |line| {
+                line.frame.height = Length::ZERO;
+                line.set_line_direction(100.0, 0.0);
+            });
+            assert_eq!(angle(), Some(0));
+            editor.set_object("Rotate", |line| line.turn_to(9_000));
+            assert_eq!(angle(), Some(9_000));
+            assert_eq!(editor.object_info().unwrap().object.rotation, 9_000);
+            // One that goes down and to the left is turned to stand too.
+            editor.set_object("Resize", |line| {
+                line.rotation = 0;
+                line.frame.height = line.frame.width;
+                line.set_line_direction(-100.0, 100.0);
+            });
+            assert_eq!(angle(), Some(22_500));
+            editor.set_object("Rotate", |line| line.turn_to(9_000));
+            assert_eq!(angle(), Some(9_000));
+            assert_eq!(editor.object_info().unwrap().object.rotation, 22_500);
         });
     }
 

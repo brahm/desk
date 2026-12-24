@@ -130,7 +130,7 @@ pub use comment::{
     CellChange, CellComment, Comment, CommentIds, CommentPlace, CommentSurface, Comments,
     NEW_COMMENT_AT, NEW_COMMENT_SIZE, Reply,
 };
-pub use connection::{Connection, ConnectionKind, connect, flattened};
+pub use connection::{Connection, ConnectionEnd, ConnectionKind, connect, flattened};
 pub use document::{
     Container, Document, FixedGuide, Markup, Metadata, OutlineOptions, PageSetup, PagedFlow,
     ParagraphSpacing, Statistics, TextSettings, Tracking, ViewSettings, ViewZoom,

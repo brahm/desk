@@ -545,6 +545,27 @@ impl Object {
         self.flip_vertical = false;
     }
 
+    /// The angle that a line lies at, as it is not turned.
+    fn lying(&self) -> i32 {
+        let (w, h) = (self.frame.width.to_pt(), self.frame.height.to_pt());
+        self.line_ends_in(w, h).map_or(0, |(a, b)| {
+            let angle = (a.1 - b.1).atan2(b.0 - a.0).to_degrees();
+            (angle * 100.0).round() as i32
+        })
+    }
+
+    /// The angle of the object, in hundredths of a degree up from the way
+    /// across the page: how far it is turned, and of a line, where it goes
+    /// from its start, as Pages 16.0 shows it (OBJ-34).
+    pub fn angle(&self) -> i32 {
+        (self.rotation + self.lying()).rem_euclid(36_000)
+    }
+
+    /// Turns the object to an angle, as [`Object::angle`] counts it.
+    pub fn turn_to(&mut self, angle: i32) {
+        self.rotation = (angle - self.lying()).rem_euclid(36_000);
+    }
+
     /// The transparency threshold of a new object, as in Pages: half.
     pub const WRAP_THRESHOLD: u8 = 50;
 
@@ -961,19 +982,22 @@ impl ObjectKind {
     }
 
     /// Whether an object of the kind can be turned and flipped: a table, a
-    /// chart, an image gallery and a sound stay upright, as in iWork.
+    /// chart, an image gallery and a sound stay upright, as in iWork, a 3D
+    /// object is turned in its own space, and a connection line goes where
+    /// the objects that it joins are.
     pub fn turns(&self) -> bool {
         match self {
-            Self::Table(_) | Self::Chart(_) | Self::Gallery(_) => false,
+            Self::Shape(Shape::Connection(line)) => line.start.is_none() && line.end.is_none(),
+            Self::Table(_) | Self::Chart(_) | Self::Gallery(_) | Self::Model(_) => false,
             Self::Media(media) => !media.is_sound(),
             _ => true,
         }
     }
 
-    /// Whether an object of the kind can be turned to an angle: a 3D object
-    /// is turned in its own space instead, as in iWork.
+    /// Whether an object of the kind can be turned to an angle: a
+    /// connection line has only its ends.
     pub fn rotates(&self) -> bool {
-        self.turns() && !matches!(self, Self::Model(_))
+        self.turns() && !matches!(self, Self::Shape(Shape::Connection(_)))
     }
 }
 

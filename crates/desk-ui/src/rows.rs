@@ -140,11 +140,20 @@ impl NumberRow {
     /// Shows the number the objects share, or that they share none.
     pub fn show(&self, value: Option<f64>) {
         self.updating.set(true);
+        self.entry.set_placeholder_text(Some("…"));
+        self.entry.set_tooltip_text(Some(&tr("Different Values")));
         self.show_line(Some(value.is_some()));
         if let Some(value) = value {
             set_value(&self.spin, value);
         }
         self.updating.set(false);
+    }
+
+    /// Shows an empty field, for objects that have no such number.
+    pub fn show_empty(&self) {
+        self.entry.set_placeholder_text(None);
+        self.entry.set_tooltip_text(None);
+        self.show_line(Some(false));
     }
 
     pub fn hide(&self) {
@@ -170,6 +179,12 @@ impl NumberRow {
     pub fn set_sensitive(&self, sensitive: bool) {
         self.spin.set_sensitive(sensitive);
         self.mixed.set_sensitive(sensitive);
+    }
+
+    /// Whether a number can be set.
+    #[cfg(test)]
+    pub fn is_sensitive(&self) -> bool {
+        self.spin.get_sensitive()
     }
 
     /// Calls `f` with each number that the user sets.
