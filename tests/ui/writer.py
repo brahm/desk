@@ -1787,17 +1787,18 @@ def chosen_movie(work):
             "its first frame is saved as its poster (OBJ-19)",
             saved_content(letter, r'</draw:plugin><draw:image xlink:href="Pictures/object\d+\.png"'),
         )
+        # It lasts a second: it repeats, to be seen playing.
+        choose_in_list(app, "Repeat", "Movie.odt", ["Down", "Return"])
         play = wait_for("the Play button of the Inspector", lambda: tab_shown(app, "movie", "Play"))
         play.do_action(0)
-        # The Inspector is titled Movie too; the window is a frame.
-        wait_for(
-            "the window that plays the movie",
-            lambda: next(
-                (n for n in toggles_named(app, ("Movie",), Atspi.Role.FRAME)),
-                None,
-            ),
+        wait_for("the Pause button of the Inspector", lambda: showing_named(app, "Pause"))
+        check(
+            "the movie plays in its place, and not in a window (OBJ-19)",
+            not toggles_named(app, ("Movie",), Atspi.Role.FRAME),
         )
-        check("the Inspector plays the movie (OBJ-19)", True)
+        showing_named(app, "Pause").do_action(0)
+        wait_for("the Play button again", lambda: showing_named(app, "Play"))
+        check("the Inspector plays the movie and pauses it (OBJ-19)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

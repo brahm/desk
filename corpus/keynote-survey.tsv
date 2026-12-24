@@ -404,7 +404,7 @@ KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 
 KS-0368	Format: movie	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-10 S106 S114	mapped	C2	-	planned	rule	-	-
 KS-0369	Format: movie	Style: Title and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
 KS-0370	Format: movie	Movie: File Info with the name of the file and Replace	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
-KS-0371	Format: movie	Movie: Controls (rewind, play, fast forward) and Volume	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Controls, with one Play button, and Volume, a slider	differs	test	B-124	What is left is Rewind, Fast Forward and Pause, which come with the player on the page (part 7)
+KS-0371	Format: movie	Movie: Controls (rewind, play, fast forward) and Volume	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Controls: Rewind, Play, which is Pause while it plays, and Fast Forward; Volume, a slider	same	test	-	B-124-media AC-11. How far they go is read on the Mac (B-292)
 KS-0372	Format: movie	Movie: Edit Movie, with Trim (a start and an end) and Poster Frame	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Edit Movie, closed at first: Trim, Start, Stop and Poster Frame	same	test	-	B-124-media AC-3 to AC-6
 KS-0373	Format: movie	Movie: Repeat, with None, Loop and Loop Back and Forth	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Repeat: None, Loop, Loop Back and Forth	same	test	-	B-124-media AC-7
 KS-0374	Format: movie	Movie: Start movie on click	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
@@ -413,7 +413,7 @@ KS-0376	Format: movie	Movie: Description	-	In	KXVI-33 S114 S095	added	C2	Descrip
 KS-0377	Format: movie	On the slide: a play button over the frame of the movie	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
 KS-0378	Format: audio	The tabs Audio and Arrange	-	In	KOBJ-06 S115	mapped	C2	Sound and Arrange	same	test	-	B-124-media AC-1
 KS-0379	Format: audio	Audio: File Info and Replace	-	In	KOBJ-06 S115	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
-KS-0380	Format: audio	Audio: Controls and Volume	-	In	KOBJ-06 S115	mapped	C2	Controls, with one Play button, and Volume, a slider	differs	test	B-124	What is left is Rewind, Fast Forward and Pause, which come with the player on the page (part 7)
+KS-0380	Format: audio	Audio: Controls and Volume	-	In	KOBJ-06 S115	mapped	C2	Controls: Rewind, Play, which is Pause while it plays, and Fast Forward; Volume, a slider	same	test	-	B-124-media AC-11. How far they go is read on the Mac (B-292)
 KS-0381	Format: audio	Audio: Edit Audio, with Trim	-	In	KOBJ-06 S115	mapped	C2	Edit Sound, closed at first: Trim, Start and Stop	same	test	-	B-124-media AC-3 to AC-5
 KS-0382	Format: audio	Audio: Repeat, with None, Loop and Loop Back and Forth	-	In	KOBJ-06 S115	mapped	C2	Repeat: None, Loop, Loop Back and Forth	same	test	-	B-124-media AC-7
 KS-0383	Format: audio	Audio: Start audio on click	-	In	KOBJ-06 S115	mapped	C2	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)

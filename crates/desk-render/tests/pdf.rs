@@ -904,11 +904,13 @@ fn obj_18_movies_show_their_poster_and_sounds_a_speaker() {
         let p = &data[y * stride + x * 4..][..4];
         (p[2], p[1], p[0])
     };
-    // The poster, a dark frame with a light triangle, and a gray speaker.
+    // The poster, a dark frame with a light triangle, and a white speaker on
+    // a round dark button (B-124-media AC-13).
     assert_eq!(pixel(40, 40), (0, 255, 0));
     assert_eq!(pixel(105, 5), (0x2b, 0x2b, 0x2b));
     assert_eq!(pixel(140, 40), (0xee, 0xee, 0xee));
-    assert_eq!(pixel(30, 140), (0x55, 0x55, 0x55));
+    assert_eq!(pixel(30, 140), (255, 255, 255));
+    assert_eq!(pixel(40, 112), (0x46, 0x46, 0x48));
     assert_eq!(pixel(5, 105), (255, 255, 255));
 }
 

@@ -86,6 +86,8 @@ struct State {
     mask: Option<MaskMark>,
     /// The galleries with no images.
     empty_galleries: Vec<EmptyGallery>,
+    /// The movie that plays, or stands still, over its page.
+    player: Option<PlayerMark>,
     /// The rectangle a drag draws to select the objects it touches
     /// (OBJ-21).
     marquee: Option<Marquee>,
@@ -205,7 +207,50 @@ pub struct ObjectMark {
     pub turn: Option<(f64, f64)>,
     /// Where the green controls of a selected shape are (OBJ-11).
     pub controls: Vec<(f64, f64)>,
+    /// The round button of a movie or a sound.
+    pub button: Option<MediaButton>,
 }
+
+/// The round button in the middle of a selected movie or sound, which plays
+/// it (B-124-media AC-9, AC-13).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MediaButton {
+    /// Its middle.
+    pub at: (f64, f64),
+    /// Its radius on the page, for a sound, which is the button and has a
+    /// blue ring; a movie has one of the same size at any zoom.
+    pub sound: Option<f64>,
+    /// What it shows: a triangle, or two bars while a sound plays. A sound
+    /// that has not played keeps its speaker.
+    pub shows: Option<Playing>,
+}
+
+/// What a round button does when it is pressed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Playing {
+    /// It plays.
+    Play,
+    /// It pauses.
+    Pause,
+}
+
+/// The movie over its page: the player shows its frames between the page
+/// and what the page draws over the movie (B-124-media AC-10).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlayerMark {
+    /// The page it is on.
+    pub page: usize,
+    /// Its corners, in points on its page: the top left, the top right and
+    /// the bottom left of the movie, rotated and flipped as it is.
+    pub corners: [(f64, f64); 3],
+    /// How opaque it is, from 0 to 1.
+    pub opacity: f64,
+    /// What the page draws over it.
+    pub over: DisplayList,
+}
+
+/// The radius of the button of a movie, in pixels.
+pub const MOVIE_BUTTON: f64 = 17.0;
 
 /// An image gallery with no images, which the view says to drag images to
 /// (B-124-images AC-27). In points on its page.
@@ -325,6 +370,9 @@ pub struct DocumentView {
     /// Holds the text being composed with an input method, over the area.
     fixed: gtk::Fixed,
     preedit: gtk::Label,
+    /// The movie that plays, and what its page draws over it.
+    player: gtk::Picture,
+    over: gtk::DrawingArea,
     state: Rc<RefCell<State>>,
 }
 
@@ -340,6 +388,17 @@ impl DocumentView {
         let preedit = gtk::Label::builder().visible(false).build();
         preedit.add_css_class("desk-preedit");
         fixed.put(&preedit, 0.0, 0.0);
+        let player = gtk::Picture::builder()
+            .content_fit(gtk::ContentFit::Fill)
+            .accessible_role(gtk::AccessibleRole::Presentation)
+            .visible(false)
+            .build();
+        fixed.put(&player, 0.0, 0.0);
+        let over = gtk::DrawingArea::builder()
+            .accessible_role(gtk::AccessibleRole::Presentation)
+            .visible(false)
+            .build();
+        fixed.put(&over, 0.0, 0.0);
         let overlay = gtk::Overlay::builder().child(&area).build();
         overlay.add_overlay(&fixed);
         let scrolled = gtk::ScrolledWindow::builder()
@@ -382,6 +441,7 @@ impl DocumentView {
             paths: Vec::new(),
             mask: None,
             empty_galleries: Vec::new(),
+            player: None,
             marquee: None,
             list_drop: None,
             threads: Vec::new(),
@@ -401,9 +461,12 @@ impl DocumentView {
             area,
             fixed,
             preedit,
+            player,
+            over,
             state,
         };
         view.connect_drawing();
+        view.connect_player();
         view.connect_zoom_gestures();
         // A zoom that fits the window follows it, once GTK has laid the
         // window out: a size that the area asks for in the middle of that is
@@ -595,6 +658,7 @@ impl DocumentView {
             state.drag_label = label;
         }
         self.area.queue_draw();
+        self.over.queue_draw();
     }
 
     /// The words next to the pointer in a drag, how many guides show, and
@@ -633,6 +697,7 @@ impl DocumentView {
             state.guides = guides;
         }
         self.area.queue_draw();
+        self.over.queue_draw();
     }
 
     /// Shows the rectangle of a drag that selects objects, or none
@@ -722,6 +787,104 @@ impl DocumentView {
             vy + self.scrolled.vadjustment().value(),
         )?;
         Some((page, px, py, inside))
+    }
+
+    /// Shows the frames of a movie over its page, or takes them away
+    /// (B-124-media AC-10).
+    pub fn set_player(&self, player: Option<(&gtk::MediaFile, PlayerMark)>) {
+        let (stream, mark) = player.unzip();
+        self.player.set_paintable(stream);
+        self.state.borrow_mut().player = mark;
+        self.place_player();
+        self.over.queue_draw();
+    }
+
+    #[cfg(test)]
+    pub(crate) fn player(&self) -> Option<PlayerMark> {
+        self.state.borrow().player.clone()
+    }
+
+    /// Puts the movie where its page is now.
+    fn place_player(&self) {
+        let corners = self.state.borrow().player.as_ref().map(|player| {
+            self.player.set_opacity(player.opacity);
+            (player.page, player.corners)
+        });
+        let at = |(page, corners): (usize, [(f64, f64); 3])| {
+            let [a, b, c] = corners.map(|(x, y)| self.to_area(page, x, y));
+            Some([a?, b?, c?])
+        };
+        let placed = corners.and_then(at);
+        self.player.set_visible(placed.is_some());
+        self.over.set_visible(placed.is_some());
+        let Some([a, b, c]) = placed else { return };
+        let side = |to: (f64, f64)| (to.0 - a.0).hypot(to.1 - a.1).max(1.0);
+        let (width, height) = (side(b).ceil(), side(c).ceil());
+        self.player.set_size_request(width as i32, height as i32);
+        // Turned around its top left corner, and flipped when its corners
+        // go around the other way. Not a matrix, which GTK takes for a
+        // transform in three dimensions, and cannot draw without a GPU.
+        let turned = (b.1 - a.1).atan2(b.0 - a.0).to_degrees();
+        let flipped = (b.0 - a.0) * (c.1 - a.1) < (b.1 - a.1) * (c.0 - a.0);
+        let placed = gtk::gsk::Transform::new()
+            .translate(&gtk::graphene::Point::new(a.0 as f32, a.1 as f32))
+            .rotate(turned as f32)
+            .scale(1.0, if flipped { -1.0 } else { 1.0 });
+        self.fixed.set_child_transform(&self.player, Some(&placed));
+        let (x, y, width, height) = around([a, b, c]);
+        self.fixed.move_(&self.over, x, y);
+        self.over.set_content_width(width as i32);
+        self.over.set_content_height(height as i32);
+    }
+
+    /// Draws over the movie what its page draws there, and the marks.
+    fn connect_player(&self) {
+        let view = self.downgrade();
+        self.area.connect_resize(move |_, _, _| {
+            // The size of a widget changes once GTK has laid out the others.
+            let view = view.clone();
+            glib::idle_add_local_once(move || {
+                if let Some(view) = view.upgrade() {
+                    view.place_player();
+                }
+            });
+        });
+        let view = self.downgrade();
+        self.over.set_draw_func(move |_, cr, _, _| {
+            let Some(view) = view.upgrade() else { return };
+            let page = view.state.borrow().player.as_ref().map(|p| p.page);
+            let Some((page, rect)) = page.and_then(|page| Some((page, view.page_rect(page)?)))
+            else {
+                return;
+            };
+            let state = &mut *view.state.borrow_mut();
+            let Some(player) = &state.player else { return };
+            let scale = state.zoom * PIXELS_PER_POINT;
+            let paper = (state.pages.get(page))
+                .filter(|list| list.vertical)
+                .map(|list| f64::from(list.width));
+            let [a, b, c] = player.corners.map(|(x, y)| {
+                let (x, y) = paper.map_or((x, y), |paper| (paper - y, x));
+                (rect.x + x * scale, rect.y + y * scale)
+            });
+            let (x, y, ..) = around([a, b, c]);
+            cr.translate(-x, -y);
+            cr.move_to(a.0, a.1);
+            for (x, y) in [b, (b.0 + c.0 - a.0, b.1 + c.1 - a.1), c] {
+                cr.line_to(x, y);
+            }
+            cr.clip();
+            if let Some(painter) = state.painter.as_mut() {
+                cr.save().ok();
+                cr.translate(rect.x, rect.y);
+                cr.scale(scale, scale);
+                if let Err(error) = painter.paint(cr, &player.over) {
+                    glib::g_warning!("desk", "cannot draw over a movie: {error}");
+                }
+                cr.restore().ok();
+            }
+            draw_page_marks(cr, state, &view.area, page, &rect, scale);
+        });
     }
 
     /// Shows the galleries with no images, as `set_pages` draws the pages.
@@ -1363,6 +1526,7 @@ impl DocumentView {
         self.area.set_content_width(width.ceil() as i32);
         self.area.set_content_height(height.ceil() as i32);
         self.area.queue_draw();
+        self.place_player();
     }
 
     fn connect_drawing(&self) {
@@ -1432,19 +1596,7 @@ impl DocumentView {
                     }
                     cr.restore().ok();
                 }
-                // The marks of a page of vertical text are laid on the
-                // page laid out, and turn with it (W071).
-                cr.save().ok();
-                if pages_vertical(&state, index) {
-                    let paper = f64::from(state.pages[index].width);
-                    cr.translate(rect.x + paper * scale, rect.y);
-                    cr.rotate(std::f64::consts::FRAC_PI_2);
-                    cr.translate(-rect.x, -rect.y);
-                }
-                draw_empty_galleries(cr, &state, area, index, rect, scale);
-                draw_masked(cr, &mut state, index, rect, scale);
-                draw_marks(cr, &state, index, rect, scale, area.has_focus());
-                cr.restore().ok();
+                draw_page_marks(cr, &mut state, area, index, rect, scale);
             }
         });
         // Only the pages in sight are drawn, so scrolling draws again.
@@ -1526,11 +1678,15 @@ impl WeakView {
         let overlay = area.parent()?;
         let fixed = overlay.last_child()?.downcast::<gtk::Fixed>().ok()?;
         let preedit = fixed.first_child()?.downcast::<gtk::Label>().ok()?;
+        let player = preedit.next_sibling()?.downcast::<gtk::Picture>().ok()?;
+        let over = player.next_sibling()?.downcast().ok()?;
         Some(DocumentView {
             scrolled: self.scrolled.upgrade()?,
             area,
             fixed,
             preedit,
+            player,
+            over,
             state: self.state.upgrade()?,
         })
     }
@@ -1552,9 +1708,90 @@ fn adw_is_dark(_widget: &gtk::DrawingArea) -> bool {
     adw::StyleManager::default().is_dark()
 }
 
+/// The round button that plays a selected movie or sound, as the mockups
+/// draw it: a dark disc with a triangle or two bars, and the blue ring of a
+/// sound. The page draws the disc and the speaker of a sound.
+fn draw_media_button(
+    cr: &gtk::cairo::Context,
+    button: &MediaButton,
+    (x, y): (f64, f64),
+    scale: f64,
+) {
+    let disc = |r: f64| {
+        cr.new_sub_path();
+        cr.arc(x, y, r, 0.0, std::f64::consts::TAU);
+    };
+    let r = button.sound.map_or(MOVIE_BUTTON, |r| r * scale);
+    if button.sound.is_some() {
+        disc(r * 1.175);
+        cr.set_source_rgb(0.21, 0.52, 0.89);
+        cr.set_line_width(r * 0.12);
+        cr.stroke().ok();
+        cr.set_line_width(1.0);
+    }
+    let Some(shows) = button.shows else { return };
+    disc(r);
+    if button.sound.is_some() {
+        cr.set_source_rgb(0.275, 0.275, 0.282);
+    } else {
+        cr.set_source_rgba(0.12, 0.12, 0.13, 0.82);
+    }
+    cr.fill().ok();
+    let s = r * 0.45;
+    match shows {
+        Playing::Play => {
+            cr.move_to(x - s * 0.6, y - s);
+            cr.line_to(x + s * 0.8, y);
+            cr.line_to(x - s * 0.6, y + s);
+            cr.close_path();
+        }
+        Playing::Pause => {
+            for side in [-0.75, 0.25] {
+                cr.rectangle(x + side * s, y - s * 0.9, s * 0.5, s * 1.8);
+            }
+        }
+    }
+    cr.set_source_rgb(1.0, 1.0, 1.0);
+    cr.fill().ok();
+}
+
 /// Whether a page shows vertical text (W071).
 fn pages_vertical(state: &State, page: usize) -> bool {
     state.pages.get(page).is_some_and(|p| p.vertical)
+}
+
+/// What shows over a page while it is edited. The marks of a page of
+/// vertical text are laid on the page laid out, and turn with it (W071).
+fn draw_page_marks(
+    cr: &gtk::cairo::Context,
+    state: &mut State,
+    area: &gtk::DrawingArea,
+    page: usize,
+    rect: &PageRect,
+    scale: f64,
+) {
+    cr.save().ok();
+    if pages_vertical(state, page) {
+        let paper = f64::from(state.pages[page].width);
+        cr.translate(rect.x + paper * scale, rect.y);
+        cr.rotate(std::f64::consts::FRAC_PI_2);
+        cr.translate(-rect.x, -rect.y);
+    }
+    draw_empty_galleries(cr, state, area, page, rect, scale);
+    draw_masked(cr, state, page, rect, scale);
+    draw_marks(cr, state, page, rect, scale, area.has_focus());
+    cr.restore().ok();
+}
+
+/// The box of the area around a movie, from three of its corners: its left
+/// and top, on a whole pixel, and its width and height.
+fn around([a, b, c]: [(f64, f64); 3]) -> (f64, f64, f64, f64) {
+    let across = [a.0, b.0, c.0, b.0 + c.0 - a.0];
+    let down = [a.1, b.1, c.1, b.1 + c.1 - a.1];
+    let least = |of: [f64; 4]| of.into_iter().fold(f64::MAX, f64::min).floor();
+    let most = |of: [f64; 4]| of.into_iter().fold(f64::MIN, f64::max).ceil();
+    let (x, y) = (least(across), least(down));
+    (x, y, most(across) - x, most(down) - y)
 }
 
 /// The selection and the cursor on a page.
@@ -2047,6 +2284,12 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
             cr.arc(x, y, 2.4, 0.0, std::f64::consts::TAU);
             cr.set_source_rgba(0.2, 0.2, 0.2, if shown { 0.85 } else { 0.3 });
             cr.fill().ok();
+        }
+    }
+    // The round button of a selected movie or sound.
+    for mark in state.objects.iter().filter(|m| m.page == page) {
+        if let Some(button) = &mark.button {
+            draw_media_button(cr, button, at(button.at), scale);
         }
     }
     // The handle of a selected 3D object: a white disc with an orbit

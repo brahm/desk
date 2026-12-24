@@ -2,19 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Movies and sounds on the page (OBJ-18, OBJ-19): put there from a
-//! file, played with a double click or the QuickTime inspector, and
-//! given another poster frame.
+//! file, given another poster frame, and replaced. `player.rs` plays them.
 
 use desk_model::{Media, NodeId, Object, ObjectKind};
 use gtk::prelude::*;
 use gtk::{gdk, gio};
 
 use super::TextEditor;
-use super::objects::find;
 use crate::bullet_pictures::FileContent;
 
-/// How large a sound stands on the page, as a speaker, in points.
-const SPEAKER: f64 = 48.0;
+/// How large a sound stands on the page, as a round button with the room
+/// for its ring, in points: the size of the mockups.
+const SPEAKER: f64 = 40.0;
 
 /// How large a movie without a poster frame stands on the page.
 const MOVIE: (f64, f64) = (320.0, 240.0);
@@ -190,52 +189,6 @@ impl TextEditor {
             used
         });
         self.attach(drop);
-    }
-
-    /// Plays a movie or a sound where it is on the page (OBJ-19).
-    /// Returns whether the object is one.
-    pub(super) fn play_media(&self, id: NodeId) -> bool {
-        let (media, size) = {
-            let state = self.state.borrow();
-            let Some((page, placed)) = find(&state.layout, id) else {
-                return false;
-            };
-            let ObjectKind::Media(media) = &placed.object.kind else {
-                return false;
-            };
-            let (x, y, w, h) = (
-                f64::from(placed.x),
-                f64::from(placed.y),
-                f64::from(placed.width),
-                f64::from(placed.height),
-            );
-            let Some((_, _, width, height)) = self.view.to_area_rect(page, (x, y), (x + w, y + h))
-            else {
-                return true;
-            };
-            // As large as it shows on the page.
-            let size = (width.round() as i32, height.round() as i32);
-            (media.clone(), size)
-        };
-        crate::media::play(self.view.area(), size, &media);
-        true
-    }
-
-    /// Plays the selected movie or sound, as the QuickTime inspector
-    /// does.
-    pub fn play_selected_media(&self) {
-        if let [id] = self.selected_objects()[..] {
-            self.play_media(id);
-        }
-    }
-
-    /// The selected movie or sound, when one is selected.
-    pub fn selected_media(&self) -> Option<(NodeId, Media)> {
-        let info = self.object_info().filter(|info| info.count == 1)?;
-        match info.object.kind {
-            ObjectKind::Media(media) => Some((info.object.id, media)),
-            _ => None,
-        }
     }
 
     /// Changes the selected movie or sound.

@@ -163,7 +163,7 @@ impl Dialog {
         self.preview.set_label(&tr("Preview"));
         match self.player.take() {
             Some(player) => {
-                player.pause();
+                crate::media::let_go(&player);
                 true
             }
             None => false,
