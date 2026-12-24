@@ -387,9 +387,21 @@ which other programs draw solid.
   end; negative to the right. Of a line with corners
   (`draw:type="standard"`), how far the piece in the middle is from halfway
   between the ends, to the right or down the page; negative to the left or
-  up.
+  up. Of a line with corners in four pieces, which `svg:d` says, how far the
+  handle is from the corner in the middle, along the line; negative before
+  it.
 - Fallback: `svg:d` draws the line, so other programs show it as it is,
   without the handle.
+
+#### `desk:slide`
+
+- Feature: a connection line whose middle handle was moved (OBJ-31).
+- On: `draw:connector`.
+- Value: a length. Of a curve, how far its middle is from halfway on the way
+  from the start to the end; negative toward the start. Of a line with
+  corners in three pieces, how far the handle is from the middle of its
+  piece, to the right or down the page; negative to the left or up.
+- Fallback: that of `desk:bend`.
 
 #### `desk:start-offset`, `desk:end-offset`
 

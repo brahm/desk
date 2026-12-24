@@ -3095,6 +3095,9 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
         ConnectionKind::Curved,
         ConnectionKind::Corner { down: false },
         ConnectionKind::Corner { down: true },
+        // Two in four pieces.
+        ConnectionKind::Corner { down: false },
+        ConnectionKind::Corner { down: true },
     ];
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     editor
@@ -3110,16 +3113,16 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
                 ends.push(object.clone());
                 edit.add_object(object)?;
             }
-            for kind in kinds {
+            for (i, kind) in kinds.into_iter().enumerate() {
                 let (_, line) = desk_model::connect(&ends[0], &ends[1], kind).unwrap();
                 let mut line = Connection {
                     start_offset: Length::from_points(6),
                     end_offset: Length::from_points(12),
                     ..line
                 };
-                let joined = line.kind == kind;
+                let joined = !matches!(kind, ConnectionKind::Corner { .. });
                 if !joined {
-                    // This one goes down the page, so it joins nothing.
+                    // It joins nothing, to stay where this puts it.
                     line = Connection {
                         kind,
                         ..Connection::default()
@@ -3127,6 +3130,11 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
                 }
                 if kind != ConnectionKind::Straight {
                     line.bend = Length::from_points(-20);
+                    line.slide = Length::from_points(5);
+                }
+                if i > 3 {
+                    line.slide = Length::ZERO;
+                    line.outs = Some((Length::from_points(180), Length::from_points(-40)));
                 }
                 let (frame, line) = line.between((150.0, 90.0), (280.0, 300.0));
                 let mut object = Object::new(edit.new_id(), Shape::Connection(line).into(), frame);
@@ -3151,7 +3159,14 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
                 ObjectKind::Shape(Shape::Connection(c)) => {
                     let ((ax, ay), (bx, by)) = c.ends_on(&o.frame);
                     Some((
-                        (c.kind, c.bend, c.start_offset, c.end_offset),
+                        (
+                            c.kind,
+                            c.bend,
+                            c.slide,
+                            c.outs,
+                            c.start_offset,
+                            c.end_offset,
+                        ),
                         (order(c.start), order(c.end)),
                         [ax, ay, bx, by].map(|v| v.round() as i64),
                     ))
@@ -3164,6 +3179,44 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
     assert_eq!(back.iter().map(|l| l.0.0).collect::<Vec<_>>(), kinds);
     assert_eq!(back[0].1, (Some(0), Some(1)));
     assert_eq!(back, kept);
+}
+
+/// AC-57 of docs/specs/B-124-shapes-and-lines.md.
+#[test]
+fn obj_30_obj_31_a_line_in_a_group_joins_the_same_objects_after_odt() {
+    use desk_model::{Anchor, ConnectionKind, Frame, Object, ObjectKind, Shape};
+    let mut editor = desk_model::Editor::new(Document::new_word_processing());
+    editor
+        .edit("Group", |edit| {
+            let mut objects = Vec::new();
+            for x in [100.0, 300.0] {
+                let frame = Frame::from_pt(x, 100.0, 90.0, 70.0);
+                let mut object = Object::new(edit.new_id(), Shape::Rectangle.into(), frame);
+                object.anchor = Anchor::Page(0);
+                objects.push(object);
+            }
+            let corner = ConnectionKind::Corner { down: false };
+            let (frame, line) = desk_model::connect(&objects[0], &objects[1], corner).unwrap();
+            let mut object = Object::new(edit.new_id(), Shape::Connection(line).into(), frame);
+            object.anchor = Anchor::Page(0);
+            objects.push(object);
+            let ids: Vec<_> = objects.iter().map(|o| o.id).collect();
+            for object in objects {
+                edit.add_object(object)?;
+            }
+            let group = edit.group_objects(&ids)?.unwrap();
+            edit.rotate_objects(&[group], 3_000)
+        })
+        .unwrap();
+    let read = read_odt(&write_odt(editor.document()).unwrap()).unwrap();
+    let group = read.objects().iter().next().unwrap();
+    let [a, b, line] = group.members() else {
+        panic!("{:?}", group.kind);
+    };
+    let ObjectKind::Shape(Shape::Connection(line)) = &line.kind else {
+        panic!("{:?}", line.kind);
+    };
+    assert_eq!((line.start, line.end), (Some(a.id), Some(b.id)));
 }
 
 /// A line, joined to nothing, that is turned or flipped shows in the same
@@ -3393,6 +3446,10 @@ fn obj_31_connectors_with_corners_turn_where_their_path_does() {
         let ObjectKind::Shape(Shape::Connection(line)) = &object.kind else {
             panic!("{:?}", object.kind);
         };
+        let outs = line
+            .outs
+            .map(|(a, b)| (a.to_pt().round(), b.to_pt().round()));
+        assert_eq!(outs, path.contains("four").then_some((25.0, -150.0)));
         (line.kind, line.bend.to_pt().round())
     };
     let down = |down| ConnectionKind::Corner { down };
@@ -3404,6 +3461,8 @@ fn obj_31_connectors_with_corners_turn_where_their_path_does() {
         read(r#"svg:d="M1000 1000v1500h1000v500""#),
         (down(true), 50.0)
     );
+    let four = r#"draw:name="four" svg:d="M1000 1000h250v500h750v1500""#;
+    assert_eq!(read(four), (down(false), 0.0));
     // A path that is none of theirs, or none at all, leaves it to the ends.
     assert_eq!(read(r#"svg:d="M0 0c1 1 2 2 3 3""#), (down(true), 0.0));
     assert_eq!(read(""), (down(true), 0.0));

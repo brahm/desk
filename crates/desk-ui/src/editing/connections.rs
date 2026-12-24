@@ -14,7 +14,7 @@ use desk_model::{
 };
 
 use super::TextEditor;
-use super::objects::{Handle, default_style, find, hit};
+use super::objects::{Handle, default_style, find, pressed};
 use crate::view::{PathMark, PointMark};
 
 /// A drag of an end or of the middle of a connection line.
@@ -146,7 +146,12 @@ impl TextEditor {
                 Some(moves.map_or_else(|| object.clone(), |m| m.on_page(object)))
             };
             match ids[..] {
-                [from, to] => on_page(from).zip(on_page(to)),
+                [from, to] => {
+                    let holder = |id| objects.holder_of(id).map(|group| group.id);
+                    (holder(from) == holder(to))
+                        .then(|| on_page(from).zip(on_page(to)))
+                        .flatten()
+                }
                 _ => None,
             }
             .and_then(|(from, to)| {
@@ -171,7 +176,7 @@ impl TextEditor {
                     object.style = default_style(&object.kind);
                 }
                 super::placement::fix_on_pages(edit, &moving)?;
-                edit.add_object(object)?;
+                edit.add_object_beside(object, ids[0])?;
                 if !moving.is_empty() {
                     super::placement::let_move(edit, &[id])?;
                 }
@@ -339,12 +344,16 @@ impl TextEditor {
         let reach = (super::objects::REACH / self.view.scale()) as f32;
         let state = self.state.borrow();
         let (x, y) = (x as f32, y as f32);
-        let other = hit(&state.layout, drag.page, x, y, reach, state.selectable)?;
+        // Of the page, or beside it in its group.
+        let other = pressed(&state, (drag.page, x, y), reach, false)?;
         let line = &drag.placed.object;
-        let object = state.editor.document().objects().get(other)?;
+        let objects = state.editor.document().objects();
+        let object = objects.get(other)?;
+        let holder = |id| objects.holder_of(id).map(|group| group.id);
         // Both are on the page of the drag.
         let moves = |o: &Object| matches!(o.anchor, Anchor::Paragraph(_));
         let joins = object.id != line.id
+            && holder(object.id) == holder(line.id)
             && (object.anchor == line.anchor || moves(object) || moves(line))
             && object.anchor != Anchor::InText
             && !matches!(object.kind, ObjectKind::Shape(Shape::Connection(_)));
@@ -479,7 +488,8 @@ mod tests {
                 // Change Line Type goes from corners to a curve and back.
                 editor.change_line_type();
                 assert_eq!(line().0.kind, ConnectionKind::Curved);
-                assert!(line().0.bend > Length::ZERO);
+                // Straight, as the two are level.
+                assert_eq!(line().0.bend, Length::ZERO);
                 editor.change_line_type();
                 assert_eq!((line().0.kind, line().0.bend), (corner, Length::ZERO));
                 editor.set_connection_kind(ConnectionKind::Straight);
@@ -498,6 +508,68 @@ mod tests {
                 let (free, (_, to)) = line();
                 assert_eq!((free.start, free.end), (Some(ids[0]), None));
                 assert!(near(to, (300.0, 400.0)), "{to:?}");
+            }
+        });
+    }
+
+    /// AC-57 of docs/specs/B-124-shapes-and-lines.md, on the three surfaces
+    /// (OBJ-30, OBJ-31, S103, T162).
+    #[test]
+    fn obj_30_obj_31_s103_t162_a_connection_line_in_a_group() {
+        use crate::editing::NewShape;
+        use desk_model::Document;
+        crate::with_gtk(|| {
+            for document in [
+                Document::new_word_processing(),
+                Document::new_presentation(),
+                Document::new_spreadsheet("Sheet", "Table"),
+            ] {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                let ids: Vec<NodeId> = [100.0, 300.0, 500.0]
+                    .into_iter()
+                    .map(|x| {
+                        editor.select_objects(Vec::new());
+                        editor.insert_shape(NewShape::Rectangle);
+                        let id = editor.selected_objects()[0];
+                        editor.change_objects("Move", &[id], |object, _| {
+                            object.frame = desk_model::Frame::from_pt(x, 100.0, 100.0, 100.0);
+                        });
+                        id
+                    })
+                    .collect();
+                editor.select_objects(ids.clone());
+                editor.group_objects();
+                let group = editor.selected_objects()[0];
+                // Between two objects of the group, the line goes in it.
+                editor.select_objects(ids[..2].to_vec());
+                editor.insert_connection(ConnectionKind::Straight);
+                let id = editor.selected_objects()[0];
+                let ends = || {
+                    let held = editor.document().objects().holder_of(id).map(|g| g.id);
+                    assert_eq!(held, Some(group));
+                    editor.select_objects(vec![id]);
+                    let info = editor.object_info().unwrap();
+                    let ObjectKind::Shape(Shape::Connection(c)) = info.object.kind else {
+                        panic!("{:?}", info.object.kind);
+                    };
+                    let (x, y, w, h) = info.frame;
+                    let (from, to) = c.ends_on(&desk_model::Frame::from_pt(x, y, w, h));
+                    let places = [from, to].map(|(x, y)| (x.round(), y.round()));
+                    (places, [c.start, c.end])
+                };
+                let joined = [Some(ids[0]), Some(ids[1])];
+                assert_eq!(ends(), ([(200.0, 150.0), (300.0, 150.0)], joined));
+                editor.change_objects("Move", &ids[1..2], |object, _| {
+                    object.frame.y = Length::from_points(300);
+                });
+                assert_eq!(ends(), ([(200.0, 200.0), (300.0, 300.0)], joined));
+                // Its end goes to another object of the group.
+                let page = find(&editor.state.borrow().layout, id).unwrap().0;
+                assert!(editor.start_connection_drag(id, Handle::End, page));
+                let (x, y) = editor.view.to_area(page, 550.0, 120.0).unwrap();
+                assert!(editor.drag_connection(x, y));
+                editor.end_connection_drag();
+                assert_eq!(ends().1, [Some(ids[0]), Some(ids[2])]);
             }
         });
     }

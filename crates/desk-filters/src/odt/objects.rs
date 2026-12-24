@@ -1297,19 +1297,26 @@ fn kind(
         }
         odf::DrawKind::Group(objects) => {
             let mut children = Vec::new();
+            // The shapes by id, which the connectors beside them join.
+            let mut shapes: HashMap<&str, NodeId> = HashMap::new();
             if depth < 16 {
                 for child in objects {
                     if let Some(object) =
                         import_one(source, document, child, None, setup, paragraph, depth + 1)?
                     {
-                        children.push(object);
+                        let child = captioned_inner(child).unwrap_or(child);
+                        if let Some(id) = &child.id {
+                            shapes.insert(id, object.id);
+                        }
+                        children.push((child, object));
                     }
                 }
             }
             if children.is_empty() {
                 return Ok(None);
             }
-            ObjectKind::Group(Arc::from(children))
+            join_connectors(&mut children, &shapes);
+            ObjectKind::Group(children.into_iter().map(|(_, object)| object).collect())
         }
     }))
 }
@@ -1324,6 +1331,7 @@ fn connector_line(object: &odf::DrawObject) -> Option<(Frame, desk_model::Connec
         y2,
         line_type,
         bend,
+        slide,
         offsets,
         path,
         ..
@@ -1334,6 +1342,7 @@ fn connector_line(object: &odf::DrawObject) -> Option<(Frame, desk_model::Connec
     let (from, to) = ((x1.0, y1.0), (x2.0, y2.0));
     let mut line = desk_model::Connection {
         bend: bend.map_or(Length::ZERO, length),
+        slide: slide.map_or(Length::ZERO, length),
         start_offset: offsets[0].map_or(Length::ZERO, length).max(Length::ZERO),
         end_offset: offsets[1].map_or(Length::ZERO, length).max(Length::ZERO),
         ..desk_model::Connection::default()
@@ -1344,23 +1353,38 @@ fn connector_line(object: &odf::DrawObject) -> Option<(Frame, desk_model::Connec
         None | Some("standard") => {
             let turn = path.as_deref().and_then(|p| corner_turn(p, from, to));
             line = match turn {
-                Some((down, pulled)) => desk_model::Connection {
+                Some((down, Turns::Three(pulled))) => desk_model::Connection {
                     kind: ConnectionKind::Corner { down },
                     bend: bend.map_or(Length::from_pt(pulled), length),
+                    ..line
+                },
+                Some((down, Turns::Four(first, last))) => desk_model::Connection {
+                    kind: ConnectionKind::Corner { down },
+                    outs: Some((Length::from_pt(first), Length::from_pt(last))),
                     ..line
                 },
                 None => line.of_kind(ConnectionKind::Corner { down: false }, from, to),
             };
         }
-        _ => line.bend = Length::ZERO,
+        _ => (line.bend, line.slide) = (Length::ZERO, Length::ZERO),
     }
     Some(line.between(from, to))
 }
 
+/// Where the path of a connector with corners turns, in points to the right
+/// or down the page.
+enum Turns {
+    /// How far from halfway between its ends it turns for the first time.
+    Three(f64),
+    /// Of a path in four pieces, how far from its start it turns for the
+    /// first time, and from its end for the last one.
+    Four(f64, f64),
+}
+
 /// Whether the path of a connector with corners leaves its start going down
-/// the page, and how far from halfway between its ends, in points, it turns
-/// for the first time. None for a path of anything but straight pieces.
-fn corner_turn(path: &str, from: (f64, f64), to: (f64, f64)) -> Option<(bool, f64)> {
+/// the page, and where it turns. None for a path of anything but straight
+/// pieces.
+fn corner_turn(path: &str, from: (f64, f64), to: (f64, f64)) -> Option<(bool, Turns)> {
     let mut tokens = path_tokens(path)?.into_iter().peekable();
     let mut points: Vec<(f64, f64)> = Vec::new();
     while let Some(token) = tokens.next() {
@@ -1389,22 +1413,27 @@ fn corner_turn(path: &str, from: (f64, f64), to: (f64, f64)) -> Option<(bool, f6
         }
     }
     let (&start, &end) = (points.first()?, points.last()?);
-    let &turn = points.iter().find(|p| **p != start)?;
+    let turn = *points.iter().find(|p| **p != start)?;
     let down = (turn.1 - start.1).abs() > (turn.0 - start.0).abs();
     // The units of the path, by the longer side of it.
-    let (across, along) = (end.0 - start.0, end.1 - start.1);
-    let unit = if across.abs() > along.abs() {
-        (to.0 - from.0) / across
+    let (width, height) = (end.0 - start.0, end.1 - start.1);
+    let unit = if width.abs() > height.abs() {
+        (to.0 - from.0) / width
     } else {
-        (to.1 - from.1) / along
+        (to.1 - from.1) / height
     };
-    let pulled = if down {
-        turn.1 - (start.1 + end.1) / 2.0
-    } else {
-        turn.0 - (start.0 + end.0) / 2.0
-    };
-    let pulled = pulled * unit;
-    pulled.is_finite().then_some((down, pulled))
+    points.dedup();
+    let along = |(x, y): (f64, f64), down: bool| if down { y } else { x };
+    let turns = |at: usize, down| along(points[at], down) == along(points[at + 1], down);
+    if points.len() == 5 && turns(0, !down) && turns(1, down) && turns(2, !down) && turns(3, down) {
+        let first = (along(turn, down) - along(start, down)) * unit;
+        let last = (along(points[3], !down) - along(end, !down)) * unit;
+        let finite = first.is_finite() && last.is_finite();
+        return finite.then_some((down, Turns::Four(first, last)));
+    }
+    let halfway = (along(start, down) + along(end, down)) / 2.0;
+    let pulled = (along(turn, down) - halfway) * unit;
+    pulled.is_finite().then_some((down, Turns::Three(pulled)))
 }
 
 /// The rotation of a group, in hundredths of a degree, and whether it is
@@ -2393,11 +2422,41 @@ pub(super) fn numbers(document: &Document) -> HashMap<NodeId, usize> {
 /// The objects that the connection lines of a document join, which the
 /// lines name in its file.
 pub(super) fn joined(document: &Document) -> HashSet<NodeId> {
-    let ends = |line: &Object| match &line.kind {
-        ObjectKind::Shape(Shape::Connection(line)) => [line.start, line.end],
-        _ => [None, None],
-    };
-    document.objects().iter().flat_map(ends).flatten().collect()
+    fn ends(objects: &mut dyn Iterator<Item = &Object>, joined: &mut HashSet<NodeId>) {
+        for object in objects {
+            match &object.kind {
+                ObjectKind::Shape(Shape::Connection(line)) => {
+                    joined.extend([line.start, line.end].into_iter().flatten());
+                }
+                ObjectKind::Group(members) => ends(&mut members.iter(), joined),
+                _ => {}
+            }
+        }
+    }
+    let mut joined = HashSet::new();
+    ends(&mut document.objects().iter(), &mut joined);
+    joined
+}
+
+/// Makes the connectors among some objects join the others that they name
+/// by the ids of `shapes`: those of a group, or of a page template.
+fn join_connectors(objects: &mut [(&odf::DrawObject, Object)], shapes: &HashMap<&str, NodeId>) {
+    for (object, built) in objects {
+        if let odf::DrawKind::Connector {
+            start_shape,
+            end_shape,
+            ..
+        } = &object.kind
+            && let ObjectKind::Shape(Shape::Connection(line)) = &mut built.kind
+        {
+            let own = built.id;
+            let end = |name: &Option<String>| {
+                let shape = shapes.get(name.as_deref()?).copied();
+                shape.filter(|other| *other != own)
+            };
+            (line.start, line.end) = (end(start_shape), end(end_shape));
+        }
+    }
 }
 
 /// `desk:moved-from` of an object that a tracked change moved, with
@@ -2662,35 +2721,8 @@ fn import_page_templates<'a>(
             }
         }
         // The connectors of the template join its shapes.
-        let joined: Vec<(NodeId, Option<NodeId>, Option<NodeId>)> = objects
-            .iter()
-            .filter_map(|(object, built)| {
-                let odf::DrawKind::Connector {
-                    start_shape,
-                    end_shape,
-                    ..
-                } = &object.kind
-                else {
-                    return None;
-                };
-                let end = |name: &Option<String>| {
-                    shapes
-                        .get(name.as_deref()?)
-                        .copied()
-                        .filter(|other| *other != built.id)
-                };
-                Some((built.id, end(start_shape), end(end_shape)))
-            })
-            .collect();
-        let mut objects: Vec<Object> = objects.into_iter().map(|(_, built)| built).collect();
-        for (id, start, end) in joined {
-            if let Some(object) = objects.iter_mut().find(|o| o.id == id)
-                && let ObjectKind::Shape(Shape::Connection(line)) = &mut object.kind
-            {
-                line.start = start;
-                line.end = end;
-            }
-        }
+        join_connectors(&mut objects, &shapes);
+        let objects: Vec<Object> = objects.into_iter().map(|(_, built)| built).collect();
         for &page in &template.pages {
             if let Some(slot) = (page as usize)
                 .checked_sub(1)
@@ -3256,6 +3288,7 @@ impl Exporter<'_> {
                         .into(),
                     ),
                     bend: kept(line.bend),
+                    slide: kept(line.slide),
                     offsets: [kept(line.start_offset), kept(line.end_offset)],
                 }
             }
