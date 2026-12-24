@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Bring the comments to Desk Tables and Desk Slides (#577)
+
+##### What this changes
+
+Part 3 of phase C3, the comments, by the criteria of `docs/specs/B-169-comments.md` (AC-1 to AC-10).
+
+- Desk Tables and Desk Slides write comments and replies on a text, an object and a cell. ODS and ODP keep them. A sheet of another program keeps its comments, which were left out before.
+- The Comments page is one for the three apps, with its cards under the name of the page, the sheet or the slide. A menu sorts them by date and shows those of one author.
+- Highlight, Next Comment, Previous Comment, Remove Highlights and Comments and the new Show Comments work in the three apps. View has Author Color in all of them.
+- The mark of a commented cell is a triangle in the color of the author, in place of the yellow corner. It is drawn over the page and no longer goes to print or PDF.
+- The balloon closes once its comment is written. Before, it stayed open and took the next keys.
+- Going to a comment on a text clears the object that was selected.
+- Clippy of Rust 1.101, which came out on 24 December, passes. It asked for three small changes, and for the tests of `window.rs` to come last in the file.
+
+##### Inventory rows and decisions
+
+- T092, T175, S159 and S160 are done. T174 and S158 are started, and wait for the comments on the sheet or the slide itself.
+- 41 rows of the three surveys have what Desk does now.
+
+##### Decisions assumed
+
+- D-151: the bar of comments stays in Desk Writer; what the approved menus do not draw is in Search Commands; by date, the newest comes first; the card of a cell starts with its name; Add Comment is in the menu of objects of slides only.
+
+##### How it was tested
+
+- The marks, Next Comment, Highlight and the colors are tested on a page, a sheet and a slide. An ODS and an ODP with comments are written, read and valid against the schema of ODF 1.3.
+- The balloon and the filter by author have tests that failed before their fixes.
+- The unit tests of the apps, the formats, the layout and the drawing pass, and so do the 13 interface tests and the 60 scenarios of the Writer.
+- The list of shortcuts in `tests/ui/shortcuts.py` now asks for Next Comment in the three apps. It asked for its absence before.
+
+##### Risk of merging
+
+Medium. The comments of a spreadsheet are kept with the document, so an older Desk leaves them out when it opens the file.
+
+##### Left undone
+
+- Comments on the sheet or the slide itself, and Add Comment in the menu of a slide, come in the next change (B-169, B-227, in C3).
+- The cards of the tracked changes stay in W7 (B-129). Slides printed with their comments stay in S5 (S166, S167).
+- GTK closed Desk Writer once in some 25 openings of a window under a stress test. The fault is in GTK and was there before. It waits in C6 (B-312).
+
+##### Records updated
+
+The specification, the decisions, the inventory, the surveys, the backlog, the translations, and the records of the pull request before.
+
 #### Clear the code under the text for phase C3 (#576)
 
 ##### What this changes
