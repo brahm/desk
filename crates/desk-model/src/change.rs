@@ -85,6 +85,11 @@ pub struct Change {
 pub struct Changes(OrdMap<NodeId, Change>);
 
 impl Changes {
+    /// The changes that differ in others, by [`crate::story::between`].
+    pub(crate) fn between(&self, other: &Self) -> Vec<(NodeId, Option<Change>)> {
+        crate::story::between(&self.0, &other.0)
+    }
+
     /// A change by identifier.
     pub fn get(&self, id: NodeId) -> Option<&Change> {
         self.0.get(&id)

@@ -17,7 +17,7 @@ use crate::text::{
     MasterPage, Meta, Note, NotesConfiguration, PageLayout, Paragraph, ParagraphProperties,
     Properties, SectionStart, SectionStyle, Span, Style, StyleShortcut, TabStop, TabType,
     TextAlign, TextDocument, TextPosition, TextProperties, TextSettings, TextShadow, TextTransform,
-    TocLevel, WritingMode,
+    TocLevel, Weight, WritingMode,
 };
 use crate::units::{Color, Length, parse_percent};
 use crate::xml::{self, Element, Node};
@@ -1149,6 +1149,7 @@ fn page_fill(p: &Element) -> Option<PageFill> {
 
 /// The headers and footers of a master page, and its background.
 fn read_master(styles: &Element, master: &Element) -> MasterPage {
+    let before = crate::budget::table_left();
     let part = |name: &str| {
         master.child(STYLE, name).map(|e| {
             let mut paragraphs = Vec::new();
@@ -1183,7 +1184,7 @@ fn read_master(styles: &Element, master: &Element) -> MasterPage {
             }
         })
     };
-    MasterPage {
+    let mut read = MasterPage {
         header: part("header"),
         header_first: part("header-first"),
         header_left: part("header-left"),
@@ -1199,7 +1200,13 @@ fn read_master(styles: &Element, master: &Element) -> MasterPage {
             .elements()
             .filter_map(|e| crate::draw::draw_object(e, &paragraph))
             .collect(),
-    }
+        weight: Weight::default(),
+    };
+    let tables = crate::budget::spent(before, crate::budget::table_left());
+    let cells = tables.cells.saturating_mul(crate::budget::CELL_BYTES);
+    let bytes = crate::budget::weight(master).saturating_add(tables.bytes);
+    read.weight = Weight(bytes.saturating_add(cells));
+    read
 }
 
 /// The size of the header or footer of a page layout.

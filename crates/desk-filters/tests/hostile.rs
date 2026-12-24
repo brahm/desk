@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Files made to make Desk do far more work than their size, found by
-//! the security audit of phase SA.
+//! the security audits of phases SA and C2.
 
 use std::io::Write;
 use std::time::{Duration, Instant};
@@ -17,13 +17,20 @@ fn odt(styles: &str, body: &str) -> Vec<u8> {
 
 /// An ODF text document with `automatic` styles in its content too.
 fn odt_with(automatic: &str, styles: &str, body: &str) -> Vec<u8> {
-    package(automatic, styles, body, &[])
+    package(automatic, styles, "", body, &[])
 }
 
-/// An ODF text document with `files` in its package.
-fn package(automatic: &str, styles: &str, body: &str, files: &[(String, &[u8])]) -> Vec<u8> {
+/// An ODF text document with `masters`, its master pages, and with `files`
+/// in its package.
+fn package(
+    automatic: &str,
+    styles: &str,
+    masters: &str,
+    body: &str,
+    files: &[(String, &[u8])],
+) -> Vec<u8> {
     let styles = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-styles {NS}><office:styles>{styles}</office:styles></office:document-styles>"#
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-styles {NS}><office:styles>{styles}</office:styles><office:master-styles>{masters}</office:master-styles></office:document-styles>"#
     );
     let content = format!(
         r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content {NS}><office:automatic-styles>{automatic}</office:automatic-styles><office:body><office:text>{body}</office:text></office:body></office:document-content>"#
@@ -289,7 +296,7 @@ fn s028_many_files_of_objects_open_in_linear_time() {
             false => format!("p{i}.png"),
         };
         let files: Vec<(String, &[u8])> = (0..n).map(|i| (name(i), file)).collect();
-        let bytes = package("", "", &format!("<text:p>{frames}</text:p>"), &files);
+        let bytes = package("", "", "", &format!("<text:p>{frames}</text:p>"), &files);
         let started = Instant::now();
         desk_filters::read_odt_logged(&bytes).unwrap();
         started.elapsed()
@@ -345,4 +352,124 @@ fn s028_many_styles_of_objects_open_in_linear_time() {
         many < few * 30 + Duration::from_secs(1),
         "{many:?} against {few:?}"
     );
+}
+
+/// S-030: an object finds the others that its file names, and its place on
+/// the page, in one look each, not in a walk over all the objects: the box
+/// in the text of another, the shapes that a line joins, the box that the
+/// text goes on in and the box of a comment. So does saving it again.
+#[test]
+fn s030_many_objects_that_name_others_open_and_save_in_linear_time() {
+    let frame = |inside: String| {
+        format!(
+            r#"<draw:frame text:anchor-type="paragraph" svg:width="50pt" svg:height="20pt">{inside}</draw:frame>"#
+        )
+    };
+    let nested = |_: usize, _: usize| {
+        frame(
+            r#"<draw:text-box><text:p><draw:frame text:anchor-type="as-char" svg:width="9pt" svg:height="9pt"><draw:text-box><text:p>a</text:p></draw:text-box></draw:frame></text:p></draw:text-box>"#.to_owned(),
+        )
+    };
+    let joined = |i: usize, n: usize| {
+        format!(
+            r#"<draw:rect draw:id="r{i}" text:anchor-type="paragraph" svg:width="9pt" svg:height="9pt"/><draw:connector text:anchor-type="paragraph" draw:start-shape="r{i}" draw:end-shape="r{}" svg:x1="1pt" svg:y1="1pt" svg:x2="90pt" svg:y2="90pt"/>"#,
+            i * 7 % n
+        )
+    };
+    let linked = |i: usize, n: usize| {
+        format!(
+            r#"<draw:frame draw:name="f{i}" text:anchor-type="paragraph" svg:width="50pt" svg:height="20pt"><draw:text-box draw:chain-next-name="f{}"><text:p>a</text:p></draw:text-box></draw:frame>"#,
+            (i + 1) % n
+        )
+    };
+    let commented = |i: usize, _: usize| {
+        frame(format!(
+            r#"<draw:text-box><text:p><office:annotation office:name="a{i}"><text:p>c</text:p></office:annotation>a<office:annotation-end office:name="a{i}"/></text:p></draw:text-box>"#
+        ))
+    };
+    let make: [&dyn Fn(usize, usize) -> String; 4] = [&nested, &joined, &linked, &commented];
+    for (kind, object) in make.into_iter().enumerate() {
+        let taken = |n: usize| {
+            let objects: String = (0..n).map(|i| object(i, n)).collect();
+            let (document, opening) = reading(&odt("", &format!("<text:p>{objects}</text:p>")));
+            let started = Instant::now();
+            desk_filters::write_odt(&document).unwrap();
+            opening + started.elapsed()
+        };
+        let few = taken(300);
+        let many = taken(3000);
+        assert!(
+            many < few * 30 + Duration::from_secs(1),
+            "kind {kind}: {many:?} against {few:?}"
+        );
+    }
+}
+
+/// S-030: the text of a box goes on in one other, no two boxes go on in the
+/// same one, and none goes back in its first box.
+#[test]
+fn s030_links_of_boxes_in_a_loop_are_cut() {
+    let chain = |links: &[(&str, &str)]| {
+        let boxes: String = links
+            .iter()
+            .map(|(name, next)| {
+                format!(
+                    r#"<draw:frame draw:name="{name}" text:anchor-type="paragraph" svg:width="50pt" svg:height="20pt"><draw:text-box draw:chain-next-name="{next}"><text:p>a</text:p></draw:text-box></draw:frame>"#
+                )
+            })
+            .collect();
+        let (document, _) = reading(&odt("", &format!("<text:p>{boxes}</text:p>")));
+        document
+            .objects()
+            .iter()
+            .map(|o| {
+                let next = o.text_box().and_then(|t| t.next);
+                next.and_then(|next| document.objects().index_of(next))
+            })
+            .collect::<Vec<_>>()
+    };
+    let (a, b, c) = ("a", "b", "c");
+    assert_eq!(chain(&[(a, b), (b, c), (c, "")]), [Some(1), Some(2), None]);
+    assert_eq!(chain(&[(a, b), (b, c), (c, a)]), [Some(1), Some(2), None]);
+    assert_eq!(chain(&[(b, c), (a, b), (c, a)]), [Some(2), Some(0), None]);
+    assert_eq!(chain(&[(a, a), (b, c), (c, b)]), [None, Some(2), None]);
+    assert_eq!(chain(&[(a, c), (b, c), (c, "")]), [Some(2), None, None]);
+}
+
+/// S-031: sections that name the same master pages in turn have copies of
+/// their headers up to a limit, and the log says so.
+#[test]
+fn s031_the_copies_of_master_pages_have_a_limit() {
+    let header = "<text:p>of a page</text:p>".repeat(200);
+    let master = |name: &str| {
+        format!(
+            r#"<style:master-page style:name="{name}"><style:header>{header}</style:header></style:master-page>"#
+        )
+    };
+    let style = |name: &str| {
+        format!(
+            r#"<style:style style:name="P{name}" style:family="paragraph" style:master-page-name="{name}"/>"#
+        )
+    };
+    let sections = |n: usize| {
+        let turn =
+            r#"<text:p text:style-name="PA">x</text:p><text:p text:style-name="PB">x</text:p>"#;
+        let bytes = package(
+            &(style("A") + &style("B")),
+            "",
+            &(master("Standard") + &master("A") + &master("B")),
+            &turn.repeat(n / 2),
+            &[],
+        );
+        let (document, log) = desk_filters::read_odt_logged(&bytes).unwrap();
+        let headers = document.all_headers_footers();
+        let whole = headers
+            .iter()
+            .filter(|(_, h)| h.paragraphs().count() >= 200)
+            .count();
+        (whole, format!("{log:?}").contains("master-page"))
+    };
+    assert_eq!(sections(40), (40, false));
+    let (whole, told) = sections(4000);
+    assert!(whole > 40 && whole < 3000 && told, "{whole} {told}");
 }

@@ -243,6 +243,31 @@ fn run(edit: &mut Edit, action: &Action) -> Result<(), ModelError> {
     }
 }
 
+/// The objects of a document are found by their identifiers as a walk over
+/// them finds them, and the text boxes by those that go on in them (S-030).
+fn found_as_in_a_walk(document: &Document) {
+    let objects = document.objects();
+    for (index, object) in objects.iter().enumerate() {
+        assert_eq!(objects.index_of(object.id), Some(index));
+        assert_eq!(objects.get(object.id), Some(object));
+        assert!(objects.group_of(object.id).is_none());
+        for member in object.members() {
+            assert_eq!(objects.get(member.id), Some(member));
+            assert_eq!(objects.group_of(member.id), Some(object));
+            assert_eq!(objects.index_of(member.id), None);
+        }
+        for paragraph in object.paragraphs() {
+            assert!(objects.holds_id(paragraph.id()));
+        }
+        let next = object.text_box().and_then(|t| t.next);
+        if let Some(next) = next.filter(|next| objects.index_of(*next).is_some()) {
+            let head = document.text_box_head(object.id);
+            assert_eq!(document.text_box_head(next), head);
+            assert!(document.text_box_chain(head).contains(&next));
+        }
+    }
+}
+
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(256))]
 
@@ -254,6 +279,7 @@ proptest! {
         let mut states = vec![editor.snapshot()];
         for action in &actions {
             editor.edit("Action", |edit| run(edit, action)).unwrap();
+            found_as_in_a_walk(editor.document());
             if editor.document() != states.last().unwrap() {
                 states.push(editor.snapshot());
             }
@@ -261,6 +287,7 @@ proptest! {
         for state in states.iter().rev().skip(1) {
             prop_assert!(editor.undo().unwrap());
             prop_assert_eq!(editor.document(), state);
+            found_as_in_a_walk(editor.document());
         }
         prop_assert!(!editor.undo().unwrap());
         for state in states.iter().skip(1) {
@@ -281,8 +308,10 @@ proptest! {
             let after = doc.clone();
             doc.revert(&transaction).unwrap();
             prop_assert_eq!(&doc, &before);
+            found_as_in_a_walk(&doc);
             doc.replay(&transaction).unwrap();
             prop_assert_eq!(&doc, &after);
+            found_as_in_a_walk(&doc);
         }
     }
 }

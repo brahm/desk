@@ -528,7 +528,11 @@ impl Painter {
                     cr.set_line_width(f64::from(*width));
                     cr.set_line_cap(cairo::LineCap::Butt);
                     cr.set_line_join(cairo::LineJoin::Miter);
-                    cr.set_dash(&dash_pattern(dashes), 0.0);
+                    let ends = closed.then_some(&points[0]);
+                    let along = points.windows(2).map(|p| distance(p[0], p[1]));
+                    let back = ends.map_or(0.0, |e| distance(points[points.len() - 1], *e));
+                    let long = along.sum::<f64>() + back;
+                    cr.set_dash(&dash_pattern(dashes, long), 0.0);
                     cr.move_to(f64::from(*x), f64::from(*y));
                     for (x, y) in rest {
                         cr.line_to(f64::from(*x), f64::from(*y));
@@ -693,7 +697,7 @@ impl Painter {
                             cr.set_line_cap(cairo::LineCap::Butt);
                             cr.set_line_join(cairo::LineJoin::Miter);
                         }
-                        cr.set_dash(&dash_pattern(&stroke.dashes), 0.0);
+                        cr.set_dash(&dash_pattern(&stroke.dashes, path_length(path)), 0.0);
                         cr.stroke()?;
                         cr.set_dash(&[], 0.0);
                     }
@@ -1387,17 +1391,49 @@ fn nib_here(cr: &Context) -> (f32, f32) {
     (x as f32, y as f32)
 }
 
-/// The dashes of a line as Cairo takes them: none, a solid line, for a
-/// pattern Cairo refuses, of a negative or infinite dash or all of 0,
-/// which would put the context in an error for the rest of the page.
-fn dash_pattern(dashes: &[f32]) -> Vec<f64> {
-    let valid =
-        dashes.iter().all(|d| d.is_finite() && *d >= 0.0) && dashes.iter().any(|d| *d > 0.0);
-    if valid {
+/// The most dashes and gaps along one line. Past them, 10 m of a line of
+/// 1.5 pt dashes, it is drawn solid: a file can ask for a line of any
+/// length, and Cairo cuts the dashes far from the page too (S-032).
+const MAX_DASHES: f64 = 20_000.0;
+
+/// The dashes of a line `long` as Cairo takes them: none, a solid line, for
+/// a pattern Cairo refuses, of a negative or infinite dash or all of 0,
+/// which would put the context in an error for the rest of the page, and
+/// for one with too many dashes along the line.
+fn dash_pattern(dashes: &[f32], long: f64) -> Vec<f64> {
+    let valid = dashes.iter().all(|d| d.is_finite() && *d >= 0.0);
+    let once: f64 = dashes.iter().map(|&d| f64::from(d)).sum();
+    if valid && once > 0.0 && long / once * dashes.len() as f64 <= MAX_DASHES {
         dashes.iter().map(|&d| f64::from(d)).collect()
     } else {
         Vec::new()
     }
+}
+
+fn distance(a: (f32, f32), b: (f32, f32)) -> f64 {
+    f64::from(a.0 - b.0).hypot(f64::from(a.1 - b.1))
+}
+
+/// How long a path is at most: its curves by the points that hold them.
+fn path_length(path: &[PathOp]) -> f64 {
+    let (mut start, mut at, mut long) = ((0.0, 0.0), (0.0, 0.0), 0.0);
+    let mut go = |to: (f32, f32), at: &mut (f32, f32)| {
+        long += distance(*at, to);
+        *at = to;
+    };
+    for op in path {
+        match *op {
+            PathOp::Move(x, y) => (start, at) = ((x, y), (x, y)),
+            PathOp::Line(x, y) => go((x, y), &mut at),
+            PathOp::Curve(x1, y1, x2, y2, x, y) => {
+                for to in [(x1, y1), (x2, y2), (x, y)] {
+                    go(to, &mut at);
+                }
+            }
+            PathOp::Close => go(start, &mut at),
+        }
+    }
+    long
 }
 
 /// Paints a surface scaled into a rectangle.
@@ -2415,17 +2451,39 @@ mod picture_tests {
     }
 
     #[test]
+    fn a_line_with_too_many_dashes_is_solid() {
+        // S-032: a line as long as a file asks for, most of it out of the
+        // page, has a limit of dashes.
+        let square = |side: f32| {
+            [
+                PathOp::Move(5.0, 5.0),
+                PathOp::Line(5.0 + side, 5.0),
+                PathOp::Line(5.0 + side, 5.0 + side),
+                PathOp::Line(5.0, 5.0 + side),
+                PathOp::Close,
+            ]
+        };
+        assert_eq!(path_length(&square(100.0)), 400.0);
+        let dashed = |side: f32| dash_pattern(&[2.0, 1.0], path_length(&square(side)));
+        assert_eq!(dashed(5_000.0), [2.0, 1.0]);
+        assert!(dashed(10_000.0).is_empty());
+        assert!(dashed(500_000.0).is_empty());
+        let curve = [PathOp::Curve(0.0, 3.0, 4.0, 3.0, 4.0, 0.0)];
+        assert_eq!(path_length(&curve), 10.0);
+    }
+
+    #[test]
     fn lines_and_pictures_of_no_size_leave_cairo_able_to_draw() {
         // Review RV, batch 4: the dashes of a line 0 wide, all of 0, and a
         // picture 0 wide put the context in an error for the rest of the
         // page, and made PDF export fail.
         let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 10, 10).unwrap();
         let cr = Context::new(&surface).unwrap();
-        cr.set_dash(&dash_pattern(&[0.0, 0.0]), 0.0);
-        cr.set_dash(&dash_pattern(&[3.0, -1.0]), 0.0);
-        cr.set_dash(&dash_pattern(&[f32::NAN]), 0.0);
+        cr.set_dash(&dash_pattern(&[0.0, 0.0], 9.0), 0.0);
+        cr.set_dash(&dash_pattern(&[3.0, -1.0], 9.0), 0.0);
+        cr.set_dash(&dash_pattern(&[f32::NAN], 9.0), 0.0);
         assert_eq!(cr.status(), Ok(()));
-        assert_eq!(dash_pattern(&[3.0, 1.0]), [3.0, 1.0]);
+        assert_eq!(dash_pattern(&[3.0, 1.0], 9.0), [3.0, 1.0]);
         assert!(!drawn_width(0.0) && !drawn_width(f32::NAN) && drawn_width(0.1));
         let picture = cairo::ImageSurface::create(cairo::Format::ARgb32, 2, 2).unwrap();
         paint_surface(&cr, &picture, (0.0, 0.0, 0.0, 5.0)).unwrap();

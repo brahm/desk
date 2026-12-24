@@ -223,6 +223,11 @@ pub struct Styles {
 }
 
 impl Styles {
+    /// The styles that differ in another set, by [`crate::story::between`].
+    pub(crate) fn between(&self, other: &Self) -> Vec<(StyleId, Option<Style>)> {
+        crate::story::between(&self.styles, &other.styles)
+    }
+
     /// Makes a set of styles with only the default paragraph style.
     pub(crate) fn new(default_paragraph: ParagraphStyle) -> Self {
         let id = default_paragraph.id;

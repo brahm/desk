@@ -59,7 +59,9 @@ mod units;
 mod write;
 mod xml;
 
-pub use budget::{MAX_CHART_CELLS, MAX_CHART_VALUES, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_CELLS};
+pub use budget::{
+    MAX_CHART_CELLS, MAX_CHART_VALUES, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_CELLS, MAX_MASTER_BYTES,
+};
 pub use chart::{CHART_TYPE, ChartDocument, ChartSeries};
 pub use crypt::{PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint};
 pub use draw::{
@@ -94,7 +96,7 @@ pub use text::{
     MasterPage, Meta, Note, NotesConfiguration, PageFill, PageLayout, PageTemplate, Paragraph,
     ParagraphProperties, Properties, SectionStart, SectionStyle, Span, Style, StyleShortcut,
     TabStop, TabType, TextAlign, TextDocument, TextPosition, TextProperties, TextSettings,
-    TextShadow, TextTransform, TocLevel, Unread, ViewSettings, WritingMode,
+    TextShadow, TextTransform, TocLevel, Unread, ViewSettings, Weight, WritingMode,
 };
 pub use units::{Color, Length};
 pub use write::{Streams, VERSION, write_streams};

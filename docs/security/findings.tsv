@@ -30,3 +30,6 @@ S-026	confirmed	medium	resource exhaustion	crates/desk-filters/src/odt/sheets.rs
 S-027	confirmed	medium	resource exhaustion	crates/desk-model/src/sheets.rs	2026-12-21	security-review	-	fixed	2026-12-21 500	-
 S-028	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-22	audit 2026-12-22	-	fixed	2026-12-22 C1 part 13	bf21efd18f5f
 S-029	confirmed	medium	Resource and file handling	crates/desk-ooxml/src	2026-12-22	audit 2026-12-22	-	fixed	2026-12-22 C1 part 13	321dcf4f3c1c
+S-030	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-24	audit 2026-12-24	-	fixed	2026-12-24 C2 part 11	227acc715b09
+S-031	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-24	audit 2026-12-24	-	fixed	2026-12-24 C2 part 11	de2f47c013ab
+S-032	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-24	audit 2026-12-24	-	fixed	2026-12-24 C2 part 11	357f9cae9ad3

@@ -960,10 +960,11 @@ impl Document {
     /// whose text is gone, as that of a note deleted, is not listed.
     pub fn comment_places(&self) -> Vec<crate::CommentPlace> {
         let mut places: Vec<crate::CommentPlace> = Vec::new();
+        let mut placed = std::collections::HashSet::new();
         let mut add = |story: Option<crate::Story>, ranges: Vec<(NodeId, Position, Position)>| {
             for (id, start, end) in ranges {
                 // A comment is on one text: the first that has it.
-                if !places.iter().any(|p| p.id == id) {
+                if placed.insert(id) {
                     places.push(crate::CommentPlace {
                         id,
                         story,
@@ -1563,7 +1564,7 @@ impl Document {
                     .objects()
                     .index_of(object.id)
                     .ok_or(ModelError::UnknownObject(object.id))?;
-                let old = self.objects().iter().nth(index).cloned();
+                let old = self.objects().get(object.id).cloned();
                 self.check_object(&object, old.as_ref())?;
                 for id in object.ids() {
                     self.ids.observe(id);

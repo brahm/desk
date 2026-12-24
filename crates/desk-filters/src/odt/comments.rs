@@ -51,30 +51,28 @@ pub(super) fn import(document: &mut Document, events: Events) -> Result<(), Filt
 /// holds their paragraphs. Those of no text are left out.
 pub(super) fn by_text(document: &Document, events: Events) -> Vec<(Option<Story>, Events)> {
     let body: HashSet<NodeId> = document.body().iter().map(|p| p.id()).collect();
-    let stories: Vec<(Story, HashSet<NodeId>)> = document
-        .stories()
-        .into_iter()
-        .chain(document.notes().iter().map(|n| Story::Note(n.id)))
-        .map(|story| {
-            let ids = document
-                .story_paragraphs(story)
-                .iter()
-                .map(|p| p.id())
-                .collect();
-            (story, ids)
-        })
-        .collect();
+    // The story of each paragraph, the first that has it.
+    let mut stories: HashMap<NodeId, Story> = HashMap::new();
+    let notes = document.notes().iter().map(|n| Story::Note(n.id));
+    for story in document.stories().into_iter().chain(notes) {
+        for paragraph in document.story_paragraphs(story) {
+            stories.entry(paragraph.id()).or_insert(story);
+        }
+    }
     let mut texts: Vec<(Option<Story>, Events)> = Vec::new();
+    // Where each text is among them.
+    let mut places: HashMap<Option<Story>, usize> = HashMap::new();
     for event in events {
         let story = if body.contains(&event.0) {
             None
         } else {
-            match stories.iter().find(|(_, ids)| ids.contains(&event.0)) {
-                Some((story, _)) => Some(*story),
+            match stories.get(&event.0) {
+                Some(story) => Some(*story),
                 None => continue,
             }
         };
-        match texts.iter_mut().find(|(s, _)| *s == story) {
+        let place = *places.entry(story).or_insert(texts.len());
+        match texts.get_mut(place) {
             Some((_, list)) => list.push(event),
             None => texts.push((story, vec![event])),
         }

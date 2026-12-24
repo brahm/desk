@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Fix what the audit of phase C2 found (#571)
+
+##### What this changes
+
+The audit that closes phase C2 (`docs/audits/2026-12-24.md`), with ten of its thirteen findings fixed. A test did 80 random actions on each of 660 documents, undid them, did them again, saved, opened and compared the pages. The last 260 had no difference.
+
+- A slider or a drag that goes on after an autosave starts a new action, so the change is saved. Before, closing the window lost it.
+- Delete or Undo during a drag no longer closes the app.
+- Pasting objects, notes and captions into another document brings their paragraph styles, and deleting a style changes every text that uses it. Before, such a document could not be saved.
+- A text box of a group that shows a title or a caption is written to the file, with its text.
+- A line that is turned or flipped, and a group that is, open again as they were. The points of a drawn shape stay in place.
+- Save and Close take what is still being typed in a field.
+
+##### Inventory rows and decisions
+
+- OBJ-29 to OBJ-34, W122, STY-05, DOC-09 and DOC-11 have new tests. No row of the inventory changes its status.
+- B-305, B-306 and B-307 are new.
+
+##### Decisions assumed
+
+None. The new attribute `desk:turn` says how a group is turned, because a `draw:g` of ODF has no transform. It is in `docs/odf-extensions.md`.
+
+##### How it was tested
+
+- Each fix has a test that failed first.
+- One older test looked for a quarter turn in the objects of a group. It now looks at where the objects show and at the turn of the group.
+- The unit tests, the tests of the formats, the layout and the drawing, the 13 interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Medium, as it changes how objects are saved and pasted. Files of an earlier Desk open as they did. Undo after a save takes one more step when the same slider moved before and after it.
+
+##### Left undone
+
+- A connection line inside a group does not follow the objects of the group. It stays in C2 (B-305), until the Mac shows what Pages does.
+- The text of a flipped group shows mirrored. It stays in C2 (B-306), for the same reason.
+- The random test goes to the CI in C3 (B-307).
+- The security audit of C2 comes in the next change.
+
+##### Records updated
+
+The report of the audit, the backlog, `docs/odf-extensions.md`, and the records of the pull request before.
+
 #### Give a picture that repeats as a fill its scale (B-124) (#570)
 
 ##### What this changes

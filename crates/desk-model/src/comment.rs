@@ -106,6 +106,11 @@ pub struct Reply {
 pub struct Comments(OrdMap<NodeId, Comment>);
 
 impl Comments {
+    /// The comments that differ in others, by [`crate::story::between`].
+    pub(crate) fn between(&self, other: &Self) -> Vec<(NodeId, Option<Comment>)> {
+        crate::story::between(&self.0, &other.0)
+    }
+
     /// A comment by identifier.
     pub fn get(&self, id: NodeId) -> Option<&Comment> {
         self.0.get(&id)
