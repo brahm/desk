@@ -34,6 +34,7 @@ pub struct ObjectGroups {
     /// How a movie or a sound plays (OBJ-19).
     media: Rc<crate::media_pane::MediaGroup>,
     gallery: Rc<crate::gallery_pane::GalleryGroup>,
+    equation: Rc<crate::equation_pane::EquationGroup>,
     drawing: Rc<crate::drawing_pane::DrawingGroup>,
     /// The turn and description of a 3D object (W116).
     model: Rc<crate::model_pane::ModelGroup>,
@@ -73,6 +74,7 @@ impl ObjectGroups {
             shape: crate::shape_pane::ShapeGroup::new(editor.clone()),
             media: crate::media_pane::MediaGroup::new(editor.clone()),
             gallery: crate::gallery_pane::GalleryGroup::new(editor.clone()),
+            equation: crate::equation_pane::EquationGroup::new(editor.clone()),
             drawing: crate::drawing_pane::DrawingGroup::new(editor.clone()),
             model: crate::model_pane::ModelGroup::new(editor.clone()),
             units: Cell::new(units),
@@ -156,6 +158,11 @@ impl ObjectGroups {
         self.media.groups()
     }
 
+    /// The Equation group of the Style tab.
+    pub fn equation_group(&self) -> gtk::Widget {
+        self.equation.widget().clone()
+    }
+
     /// The groups of the Gallery tab.
     pub fn gallery_groups(&self) -> Vec<gtk::Widget> {
         self.gallery.groups()
@@ -177,6 +184,7 @@ impl ObjectGroups {
         self.shape.show(info);
         self.media.show(info);
         self.gallery.show(info);
+        self.equation.show(info);
         self.drawing.show(info);
         self.model.show(info);
         let Some(info) = info else {

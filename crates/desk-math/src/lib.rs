@@ -14,5 +14,5 @@ mod layout;
 mod xml;
 
 pub use latex::{LatexError, latex_to_mathml};
-pub use layout::{Drawing, Mark, Measure, draw};
+pub use layout::{Drawing, Mark, Measure, color, draw};
 pub use xml::{MATHML, Node, parse};

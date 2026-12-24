@@ -570,10 +570,10 @@ NS-0533	Format: image	Image: Edit Mask	-	In	NOBJ-09 T155	mapped	C2	Image tab > E
 NS-0534	Format: image	Image: Remove Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-0535	Format: image	Image: Adjustments (Exposure, Saturation, Enhance, the advanced button, Reset)	-	In	NOBJ-09 T157	mapped	C2	Image tab: Exposure and Saturation, each with a slider and a field, Enhance, Adjust Image… and Reset Image	same	test	-	B-124-images AC-16 and AC-18
 NS-0536	Format: image	Image: Description	-	In	NXVI-69 T155	added	C2	Image tab > Description	same	test	-	B-124-images AC-14
-NS-0537	Format: equation	Edit Equation: the field for LaTeX or MathML, the live preview, help, Cancel, Insert	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
-NS-0538	Format: equation	The equation is an object with two handles	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
-NS-0539	Format: equation	Style: Size, Color, Border, Shadow, Reflection, Opacity, Title, Caption	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
-NS-0540	Format: equation	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0537	Format: equation	Edit Equation: the field for LaTeX or MathML, the live preview, help, Cancel, Insert	-	In	NOBJ-14 NXVI-67 T153	added	C2	Edit Equation: a switch of LaTeX and MathML, a field, a live preview, Cancel and Insert	same	test	-	W104. No help button, as in PS-0489: F1 opens the manual
+NS-0538	Format: equation	The equation is an object with two handles	-	In	NOBJ-14 NXVI-67 T153	added	C2	Two handles, one on each side	same	test	-	B-124-equations AC-8
+NS-0539	Format: equation	Style: Size, Color, Border, Shadow, Reflection, Opacity, Title, Caption	-	In	NOBJ-14 NXVI-67 T153	added	C2	Style: Size, Color, Stroke, Shadow, Reflection, Opacity, Title and Caption	same	test	-	B-124-equations AC-2 to AC-6
+NS-0540	Format: equation	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	Arrange, as for a shape	same	test	-	B-124-equations AC-1
 NS-0541	Format: image gallery	The object says to drag images to it and has a button that adds one	-	In	NXVI-68 T158	added	C2	An empty gallery has a drawing of an image, Drag images here and a round button with a plus sign at its corner, which chooses the images	same	test	-	The window shows them and paper does not (D-136). B-124-images AC-27
 NS-0542	Format: image gallery	Gallery: Appearance (Title; Caption, one for each image or the same for all); the list Images	-	In	NXVI-68 T158	added	C2	Gallery tab: Title, Caption and Caption Text; the list Images	same	test	-	B-124-images AC-22
 NS-0543	Format: image gallery	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
@@ -1230,7 +1230,7 @@ NS-1174	Context menu: shape, text, image	Image: the items of a shape, and Add Li
 NS-1175	Context menu: shape, text, image	Image: Edit Mask, Reset Mask; Replace	-	In	NOBJ-09 T155	mapped	C2	Context menu of objects: Edit Mask, Reset Mask and Replace Image…	same	test	-	B-124-images AC-1 and AC-9
 NS-1176	Context menu: shape, text, image	Image: Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-1177	Context menu: shape, text, image	Image: Remove Watermarks; Edit in Pixelmator Pro; Generate from Image; Super Resolution	-	Out	T159 T199	-	-	-	out	rule	-	-
-NS-1178	Context menu: shape, text, image	Equation: the items of an image, with Edit Equation… and no Edit Mask	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
+NS-1178	Context menu: shape, text, image	Equation: the items of an image, with Edit Equation… and no Edit Mask	-	In	NOBJ-14 NXVI-67 T153	added	C2	The items of the menu of objects, with Edit Equation… and no Edit Mask	differs	test	B-124	B-124-equations AC-7. Which items of an image it has is B-295
 NS-1179	Context menu: shape, text, image	Image gallery: Bring to Front, Send to Back; Align; Distribute; Cut, Copy, Paste, Duplicate, Lock	-	In	NXVI-68 T158	added	C2	Context menu of objects	same	test	-	B-124 AC-1
 NS-1723	Context menu: shape, text, image	Movie: Bring to Front (inactive when it was read), Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Replace > Choose File	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	The same items, and Replace Movie…, with no Add Link	same	test	-	B-124-media AC-22. Replace has one choice, so it has no submenu
 NS-1724	Context menu: shape, text, image	Movie: Replace > Search Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
@@ -1406,7 +1406,7 @@ NS-1332	Guide: text	Format Chinese, Japanese, or Korean text	-	In	NXVI-63 T148	a
 NS-1333	Guide: text	Set tab stops; Align text; Adjust line spacing	-	In	NOBJ-03 NCEL-02 T140	mapped	C3	-	planned	rule	-	-
 NS-1334	Guide: text	Format text into columns	-	In	NOBJ-02 NVMI-03 T142	mapped	C3	-	planned	rule	-	-
 NS-1335	Guide: text	Format lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
+NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation…, and a double click to edit it	same	test	-	W104
 NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	-	planned	rule	-	The text background of More Text Options
 NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	-	planned	rule	-	-
 NS-1339	Guide: text	Add borders and rules (lines) to separate text	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
@@ -1647,7 +1647,7 @@ NS-1573	Keys: Editable shapes	Add a Bézier point to an editable shape	Option-dr
 NS-1574	Keys: Editable shapes	Change a curve point of an editable shape into a corner point	Double-click the curved point	In	NOBJ-10 T161	mapped	C2	double click the point	same	test	-	B-124-shapes-and-lines AC-31
 NS-1575	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	NOBJ-10 T161	mapped	C2	drag the line beside it	same	test	B-283	B-124-shapes-and-lines AC-32. Whether the point stays smooth is to be read
 NS-1576	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point, then drag the control	In	NOBJ-10 T161	mapped	C2	drag the handle; Ctrl moves one handle alone	same	test	-	B-124-shapes-and-lines AC-32
-NS-1577	Keys: Tables	Insert an equation	Option-Cmd-E	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
+NS-1577	Keys: Tables	Insert an equation	Option-Cmd-E	In	NOBJ-14 NXVI-67 T153	added	C2	Ctrl+Alt+E	same	test	-	W104
 NS-1578	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	NTAB-16 T057	mapped	C4	Alt+Up	same	test	-	-
 NS-1579	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	NTAB-16 T057	mapped	C4	Alt+Down	same	test	-	-
 NS-1580	Keys: Tables	Add a column to the right of the selected cells	Option-Right Arrow	In	NTAB-16 T057	mapped	C4	Alt+Right	same	test	-	-

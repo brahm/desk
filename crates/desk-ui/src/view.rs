@@ -192,6 +192,9 @@ pub struct ObjectMark {
     /// Whether it is the group that the selected objects are inside of,
     /// which has a thin gray outline alone (B-124 AC-18).
     pub holder: bool,
+    /// Whether it is an equation in the line of the text, whose place is
+    /// gray (PS-1074).
+    pub in_line: bool,
     /// Whether its points show, and not its frame (W114).
     pub points: bool,
     /// Whether it is an object of a master, whose handles are blue
@@ -2233,6 +2236,11 @@ fn draw_objects(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         }
         if mark.closed {
             cr.close_path();
+        }
+        if mark.in_line {
+            cr.set_source_rgba(0.5, 0.5, 0.5, 0.25);
+            cr.fill_preserve().ok();
+            cr.set_source_rgb(0.6, 0.6, 0.62);
         }
         cr.stroke().ok();
         const HALF: f64 = 3.5;

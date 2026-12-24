@@ -4497,10 +4497,10 @@ def tables_and_charts(work):
         if shots:
             subprocess.run([*shots.split(), "equation-editor"], check=False)
         Atspi.Action.do_action(insert, 0)
-        wait_for("the Equation tab", lambda: context_title(app, "Equation"))
+        wait_for("the Style tab of the equation", lambda: context_title(app, "Equation"))
         check(
-            "an equation shows the tabs Equation and Arrange (W104)",
-            tab_names(app) == ["Arrange", "Equation"],
+            "an equation shows the tabs Style and Arrange (W104)",
+            tab_names(app) == ["Arrange", "Style"],
         )
         press("ctrl+s")
 

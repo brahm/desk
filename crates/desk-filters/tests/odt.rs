@@ -5670,6 +5670,40 @@ fn w104_an_equation_is_mathml_in_an_object_with_its_latex() {
 }
 
 #[test]
+fn b124_equations_ac6_the_style_of_an_equation_is_kept() {
+    use desk_model::{Anchor, Editor, Equation, Frame, Object, ObjectKind, Stroke};
+    let mathml = r##"<math xmlns="http://www.w3.org/1998/Math/MathML" mathcolor="#26a269"><mi>y</mi></math>"##;
+    let mut editor = Editor::new(Document::new_word_processing());
+    let id = editor
+        .edit("Equation", |edit| {
+            let mut object = Object::new(
+                edit.new_id(),
+                ObjectKind::Equation(std::sync::Arc::new(Equation::from_mathml(mathml))),
+                Frame::from_pt(72.0, 72.0, 40.0, 20.0),
+            );
+            object.anchor = Anchor::Page(0);
+            let black = desk_model::Rgba::BLACK;
+            object.style.stroke = Some(Stroke::new(black, desk_model::Length::from_points(2)));
+            object.style.shadow = Some(desk_model::ObjectShadow::default());
+            object.style.opacity = 40;
+            let id = object.id;
+            edit.add_object(object)?;
+            edit.show_caption(id, true, true)?;
+            edit.show_caption(id, false, true)?;
+            Ok(id)
+        })
+        .unwrap();
+    let was = editor.document().objects().get(id).unwrap();
+    let read = read_odt(&write_odt(editor.document()).unwrap()).unwrap();
+    let object = read.objects().iter().next().unwrap();
+    assert_eq!(object.kind, was.kind);
+    assert_eq!(object.style, was.style);
+    for title in [true, false] {
+        assert!(object.shown_caption(title).is_some());
+    }
+}
+
+#[test]
 fn w104_an_equation_on_the_master_of_a_section_is_kept() {
     use desk_model::{Anchor, Equation, Frame, Object, ObjectKind};
     let mut document = Document::new_word_processing();

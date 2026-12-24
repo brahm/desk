@@ -261,7 +261,7 @@ Ligue *Capitular* na aba Estilo para que as primeiras letras de um parágrafo fi
 - Substituição de texto. Uma lista nas Preferências troca o que você digita, como (c) por ©.
 - Caracteres especiais. <kbd>Ctrl</kbd>+<kbd>.</kbd> abre o seletor de emojis e símbolos do GNOME.
 - Campos. *Inserir › Campo* adiciona a data e a hora, o número e o total de páginas, o nome do arquivo e campos de mala direta.
-- Equações. *Inserir › Equação* (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>) aceita LaTeX ou MathML com prévia ao vivo; a equação fica na linha, no tamanho e na cor do texto.
+- Equações. *Inserir › Equação* (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>) aceita LaTeX ou MathML com prévia ao vivo; a equação fica na linha, no tamanho e na cor do texto. Selecione-a para mudar o tamanho e a cor na aba *Estilo*, e use *Editar equação* nessa aba ou no menu de contexto para escrevê-la de novo.
 
 ### Buscar e substituir
 

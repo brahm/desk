@@ -5,9 +5,10 @@
 //! the text, at the size of its text, or on the page of a page layout
 //! document, and the selected one edited again.
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
-use desk_model::{Equation, Frame, Length, Object, ObjectKind, Story, Wrap};
+use desk_model::{Equation, Frame, Length, NodeId, Object, ObjectKind, Rgba, Story, Wrap};
 
 use gtk::prelude::*;
 
@@ -15,7 +16,7 @@ use super::TextEditor;
 
 /// An equation in a color, unless it has one, or the color is black or
 /// not opaque, which MathML does not say.
-fn colored(equation: Equation, color: desk_model::Rgba) -> Equation {
+fn colored(equation: Equation, color: Rgba) -> Equation {
     if (color.r, color.g, color.b) == (0, 0, 0) || color.a != 255 {
         return equation;
     }
@@ -30,6 +31,13 @@ fn color_of(equation: &Equation) -> Option<String> {
     desk_math::parse(&equation.mathml)?
         .get("mathcolor")
         .map(str::to_owned)
+}
+
+/// The color that an equation shows, black when it says none.
+fn shown_color(equation: &Equation) -> Rgba {
+    color_of(equation)
+        .and_then(|color| desk_math::color(&color))
+        .map_or(Rgba::BLACK, |[r, g, b]| Rgba::rgb(r, g, b))
 }
 
 /// An equation in a color of MathML, unless it has one.
@@ -84,6 +92,76 @@ impl TextEditor {
             desk_layout::equation_size(&document, equation, system)
         });
         (f64::from(w), f64::from(h))
+    }
+
+    /// The selected equations, each with its size as it is laid out.
+    fn selected_equations(&self) -> HashMap<NodeId, (f64, f64)> {
+        let document = self.document();
+        let selected = self.selected_objects().into_iter().filter_map(|id| {
+            let object = document.objects().shown(id)?;
+            let ObjectKind::Equation(equation) = &object.kind else {
+                return None;
+            };
+            Some((id, self.equation_size(equation)))
+        });
+        selected.collect()
+    }
+
+    /// The size of the text of the selected equations, in points, and their
+    /// color: each none when they differ (B-124-equations AC-3, AC-4).
+    pub fn equation_look(&self) -> (Option<f64>, Option<Rgba>) {
+        let sizes = self.selected_equations();
+        let document = self.document();
+        let looks: Vec<(f64, Rgba)> = (self.selected_objects().iter())
+            .filter_map(|id| {
+                let object = document.objects().shown(*id)?;
+                let ObjectKind::Equation(equation) = &object.kind else {
+                    return None;
+                };
+                let (w, h) = *sizes.get(id)?;
+                let scale = (object.frame.width.to_pt() / w.max(1.0))
+                    .min(object.frame.height.to_pt() / h.max(1.0));
+                let size = scale * f64::from(desk_layout::EQUATION_SIZE);
+                // As the field shows it.
+                Some(((size * 10.0).round() / 10.0, shown_color(equation)))
+            })
+            .collect();
+        let Some(&(size, color)) = looks.first() else {
+            return (None, None);
+        };
+        (
+            looks.iter().all(|look| look.0 == size).then_some(size),
+            looks.iter().all(|look| look.1 == color).then_some(color),
+        )
+    }
+
+    /// Gives the text of the selected equations a size, in points; the
+    /// frame of each follows it, from its top left corner.
+    pub fn set_equation_size(&self, size: f64) {
+        let sizes = self.selected_equations();
+        let scale = size / f64::from(desk_layout::EQUATION_SIZE);
+        self.set_each_object("Font Size", |object, _| {
+            if let Some((w, h)) = sizes.get(&object.id) {
+                object.frame.width = Length::from_pt((w * scale).max(1.0));
+                object.frame.height = Length::from_pt((h * scale).max(1.0));
+            }
+        });
+    }
+
+    /// Gives the selected equations a color. What a part of one says of its
+    /// own color stays.
+    pub fn set_equation_color(&self, color: Rgba) {
+        self.set_each_object("Text Color", |object, _| {
+            let ObjectKind::Equation(equation) = &mut object.kind else {
+                return;
+            };
+            let Some(root) = desk_math::parse(&equation.mathml) else {
+                return;
+            };
+            let value = format!("#{:02x}{:02x}{:02x}", color.r, color.g, color.b);
+            let equation = Arc::make_mut(equation);
+            equation.mathml = root.attr("mathcolor", &value).to_xml().into();
+        });
     }
 
     /// The size of a new equation: as large as the text at the cursor.
@@ -313,6 +391,32 @@ mod tests {
         );
         let black = super::colored(equation("x"), desk_model::Rgba::BLACK);
         assert!(!black.mathml.contains("mathcolor"));
+    }
+
+    #[test]
+    fn b124_equations_ac8_two_handles_on_the_page_and_none_in_the_line() {
+        crate::with_gtk(|| {
+            let look = |document| {
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                editor.insert_equation(equation("\\frac{1}{2}"));
+                let id = editor.document().objects().iter().last().unwrap().id;
+                editor.select_objects(vec![id]);
+                let mark = editor.view.object_marks().remove(0);
+                let (left, right) = (mark.outline[0], mark.outline[2]);
+                let middle = (left.1 + right.1) / 2.0;
+                if !mark.in_line {
+                    assert_eq!(mark.handles, [(left.0, middle), (right.0, middle)]);
+                }
+                (mark.in_line, mark.handles.len())
+            };
+            assert_eq!(look(Document::new_page_layout()), (false, 2));
+            assert_eq!(
+                look(Document::new_spreadsheet("Sheet", "Table")),
+                (false, 2)
+            );
+            assert_eq!(look(Document::new_presentation()), (false, 2));
+            assert_eq!(look(Document::new_word_processing()), (true, 0));
+        });
     }
 
     #[test]

@@ -261,7 +261,7 @@ Turn on *Drop Cap* in the Style tab to set the first letters of a paragraph as t
 - Text replacement. A list in Preferences replaces what you type, such as (c) with ©.
 - Special characters. <kbd>Ctrl</kbd>+<kbd>.</kbd> opens the emoji and symbol chooser of GNOME.
 - Fields. *Insert › Field* adds the date and time, the page number and count, the file name, and merge fields.
-- Equations. *Insert › Equation* (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>) takes LaTeX or MathML with a live preview; the equation sits in the line at the size and colour of the text.
+- Equations. *Insert › Equation* (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>) takes LaTeX or MathML with a live preview; the equation sits in the line at the size and colour of the text. Select it to change its size and its colour in the *Style* tab, and use *Edit Equation* there or in its context menu to write it again.
 
 ### Finding and replacing
 

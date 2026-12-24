@@ -120,6 +120,8 @@ pub struct State {
     pub media: usize,
     /// The sounds among them.
     pub sounds: usize,
+    /// The equations among them.
+    pub equations: usize,
     /// The text of a text box or of a shape is being edited.
     pub box_text: bool,
     /// The objects among them that can be flipped: not charts, tables,
@@ -229,6 +231,8 @@ pub enum When {
     Image,
     /// One movie and nothing else is selected: Replace Movie….
     Movie,
+    /// One equation and nothing else is selected: Edit Equation….
+    EditEquation,
     /// One image, or an image and a shape that can become its mask, are
     /// selected: Edit Mask.
     Mask,
@@ -338,6 +342,7 @@ impl When {
             When::Compound => !state.inside && state.compound > 0,
             When::Connection => state.connections > 0,
             When::Movie => state.objects == 1 && state.media == 1 && state.sounds == 0,
+            When::EditEquation => state.objects == 1 && state.equations == 1,
             When::Image => state.objects == 1 && state.images == 1,
             When::Mask => {
                 state.images == 1
@@ -1010,6 +1015,9 @@ pub const SHARED: &[Command] = &[
     Command::run("win.replace-movie", "", &[], Objects, Nothing)
         .label(n_("Replace Mo_vie…"))
         .when(When::Movie),
+    Command::run("win.edit-equation", "", &[], Objects, Nothing)
+        .label(n_("Edit E_quation…"))
+        .when(When::EditEquation),
     // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves to
     // Ctrl+Alt+P, for picture.
     Command::run(

@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Follow iWork in the menus of movies and sounds (#561)
+
+##### What this changes
+
+This is the last pull request of part 7 of C2, movies and sounds.
+
+- The context menus of a movie and of a sound have the items of iWork 16.0. Neither has Add Link, except a movie on a slide, and a movie has Replace Movie….
+- Duplicate copies an object that moves with the text. The copy stands after it, in the same line or cell. Before, the command was on and did nothing.
+- Reduce File Size opens with the choices of the last time that it reduced a file. Cancel keeps nothing.
+- The Media Browser reads its photos away from the window, one at a time and at the size of the tile. Before, it read each photo whole while the window waited.
+- A photo with more than 100 million pixels shows an icon in the browser, and can still be inserted.
+
+##### Inventory rows and decisions
+
+- B-268 and B-188 are done. In the surveys, 4 rows of Pages and 2 of Numbers are now the same as the original.
+- S-015 is fixed (Resource and file handling, `crates/desk-ui/src`).
+- PS-3285 enters the survey of Pages as out of scope, by the rule of File > Share: Share Recording, which its guide names.
+- `docs/specs/B-124-media.md` gains AC-22 to AC-25.
+- B-294 is new.
+
+##### Decisions assumed
+
+- D-140: where the copy of an object that moves with the text goes, and the limit of the pixels of a photo in the browser. The Mac was away when they were chosen, so B-294 reads the first.
+
+##### How it was tested
+
+- New tests cover the two menus on a page and on a slide, the copy of an object in the body, in a text box and in a cell, and its undo.
+- New tests cover the choices kept, with and without the HEVC encoder, and a small file that says it has 3.6 billion pixels.
+- The scenario `reduced_movie` of Desk Writer opens Reduce File Size three times, and checks that a cancelled window keeps nothing.
+- The browser and the menu of a movie were captured, in the light and the dark style.
+- The unit tests, the 60 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. No format of file changes. The preferences gain four keys.
+
+##### Left undone
+
+- What the menus turn off for a movie that moves with the text waits for the reading on the Mac, still in C2 (B-294).
+- Reapply Slide Layout to Object, in the menus of Desk Slides, comes with the layouts of slides in S1.
+- The styles of movies stay in C3 (B-126).
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, the register of security, the three surveys, the manual in both languages, one string in 39 languages, and the records of the pull request before.
+
 #### Record a sound, and edit the recording later (#560)
 
 ##### What this changes
