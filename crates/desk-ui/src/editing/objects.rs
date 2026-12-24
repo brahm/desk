@@ -28,8 +28,8 @@ use desk_model::{
 };
 use gtk::gdk;
 
-use super::TextEditor;
 use super::snaps::Snaps;
+use super::{TextEditor, player};
 use crate::preferences::Units;
 use crate::view::{DragLabel, ObjectMark};
 
@@ -165,6 +165,10 @@ pub(super) fn handles(placed: &PlacedObject) -> Vec<(Handle, (f32, f32))> {
         &[Handle::Start, Handle::Bend, Handle::End]
     } else if line(&placed.object).is_some() {
         &[Handle::Start, Handle::End]
+    } else if player::is_sound(&placed.object) {
+        &[]
+    } else if player::is_movie_in_text(&placed.object) {
+        &[Handle::Right, Handle::BottomRight, Handle::Bottom]
     } else {
         &BOX_HANDLES
     };
@@ -241,6 +245,8 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
             let (a, b) = line_ends(placed);
             vec![to_page(a), to_page(b)]
         }
+        // A sound has a ring.
+        None if player::is_sound(&placed.object) => Vec::new(),
         None => [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)]
             .into_iter()
             .map(to_page)
@@ -262,6 +268,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
         dots: Vec::new(),
         turn: None,
         controls: Vec::new(),
+        button: player::sound_button(placed),
     }
 }
 
@@ -872,6 +879,7 @@ fn connection_marks(
                 dots: Vec::new(),
                 turn: None,
                 controls: Vec::new(),
+                button: None,
             });
         }
     }
@@ -1239,6 +1247,9 @@ impl TextEditor {
                                 marked.points = true;
                                 marked.handles.clear();
                                 mask = Some(edit.mark(page, &placed));
+                            }
+                            if let Some(player) = &state.player {
+                                marked.button = player.button(&placed);
                             }
                             // The arrows of a gallery selected alone, which
                             // step through it (W111).
@@ -2598,6 +2609,7 @@ impl TextEditor {
         let (px, py) = (px as f32, py as f32);
         if self.gallery_step_at(page, px, py).is_some()
             || self.gallery_add_at(page, px, py).is_some()
+            || self.on_media_button(page, px, py)
         {
             return Some("default");
         }
@@ -2695,6 +2707,10 @@ impl TextEditor {
         // The arrows of a selected gallery come before its handles (W111),
         // and so does the handle that turns a 3D object (W116).
         if presses >= 1 && !shift && !control && self.press_gallery_step(page, px, py) {
+            return true;
+        }
+        // The round button of a selected movie plays it (OBJ-19).
+        if presses == 1 && !shift && !control && self.press_media_button(page, px, py) {
             return true;
         }
         // The button of an empty one asks for its images.
@@ -2862,6 +2878,9 @@ impl TextEditor {
         }
         self.leave_story(None);
         let mut selected = self.selected_objects();
+        let media = matches!(object.kind, ObjectKind::Media(_));
+        let clicked = (media && !shift && !control && selected == [id]).then_some(id);
+        self.state.borrow_mut().media_click = clicked;
         if shift || control {
             if let Some(i) = selected.iter().position(|s| *s == id) {
                 selected.remove(i);

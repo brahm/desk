@@ -41,8 +41,8 @@ pub use backend::{
 pub use brush::outline as brush_outline;
 pub use contour::{object_contour, object_contours, trace_contour};
 pub use display::{
-    DisplayList, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph, drawing_items,
-    shape_path,
+    DisplayList, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph, SOUND_BUTTON,
+    drawing_items, shape_path,
 };
 pub use print::{
     MarkKind, OutlineEntry, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedDestination,

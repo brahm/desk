@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Movies and sounds as GTK plays them (OBJ-18, OBJ-19): the file the
-//! player reads, the poster frame and length that it finds, and playing
-//! from the start to the stop that the QuickTime inspector sets.
+//! player reads, and the poster frame and the length that it finds.
 
 use std::cell::Cell;
 use std::os::fd::AsRawFd;
@@ -11,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::time::Duration;
 
-use desk_model::{Media, Picture, Repeat};
+use desk_model::{Media, Picture};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
@@ -78,6 +77,19 @@ pub fn stream_of(media: &Media) -> Option<gtk::MediaFile> {
     Some(stream)
 }
 
+/// How long a player is kept once it is let go.
+const LINGER: Duration = Duration::from_secs(1);
+
+/// Lets go of what plays a movie or a sound. The player of GStreamer that is
+/// under it reports from a thread of its own, and one that goes while it
+/// reports takes the program with it, so it is paused, and goes once it has
+/// nothing more to say (L-013).
+pub fn let_go(stream: &gtk::MediaFile) {
+    stream.pause();
+    let stream = stream.clone();
+    glib::timeout_add_local_once(LINGER, move || drop(stream));
+}
+
 /// A frame of a movie as a picture in PNG.
 fn picture_of(paintable: &gdk::Paintable) -> Option<Picture> {
     let (w, h) = (
@@ -124,15 +136,15 @@ pub fn probe(media: &Media, at: u32, done: impl FnOnce(Found) + 'static) {
         return;
     };
     stream.set_muted(true);
-    let done = Rc::new(Cell::new(Some(done)));
+    // It is let go when it is done: what follows it does not keep it.
+    let done = Rc::new(Cell::new(Some((done, stream.clone()))));
     let duration = Rc::new(Cell::new(None::<u32>));
     let finish = {
         let done = done.clone();
         let duration = duration.clone();
-        let stream = stream.clone();
         Rc::new(move |poster: Option<Picture>| {
-            if let Some(done) = done.take() {
-                stream.pause();
+            if let Some((done, stream)) = done.take() {
+                let_go(&stream);
                 let size = (stream.intrinsic_width(), stream.intrinsic_height());
                 done(Found {
                     poster,
@@ -203,73 +215,6 @@ pub fn probe(media: &Media, at: u32, done: impl FnOnce(Found) + 'static) {
     });
 }
 
-/// Plays a movie or a sound in a window over `parent`, `size` pixels
-/// large, from its start to its stop, repeated as it says, until the
-/// window closes.
-pub fn play(parent: &impl IsA<gtk::Widget>, size: (i32, i32), media: &Media) {
-    let Some(stream) = stream_of(media) else {
-        return;
-    };
-    stream.set_volume(f64::from(media.volume.min(100)) / 100.0);
-    let (start, stop, repeat) = (media.start, media.end(), media.repeat);
-    stream.connect_prepared_notify(move |stream| {
-        if stream.is_prepared() {
-            if start > 0 {
-                stream.seek(i64::from(start) * 1000);
-            }
-            stream.play();
-        }
-    });
-    let again = move |stream: &gtk::MediaFile| {
-        if repeat == Repeat::None {
-            stream.pause();
-            stream.seek(i64::from(start) * 1000);
-        } else {
-            // Back and forth plays forward again, as GTK cannot play back.
-            stream.seek(i64::from(start) * 1000);
-            stream.play();
-        }
-    };
-    stream.connect_timestamp_notify(move |stream| {
-        if let Some(stop) = stop
-            && stream.is_playing()
-            && stream.timestamp() >= i64::from(stop) * 1000
-        {
-            again(stream);
-        }
-    });
-    stream.connect_ended_notify(move |stream| {
-        if stream.is_ended() && repeat != Repeat::None {
-            again(stream);
-        }
-    });
-    let video = gtk::Video::new();
-    video.set_media_stream(Some(&stream));
-    let (width, height) = if media.is_sound() {
-        (320, 64)
-    } else {
-        (size.0.max(160), size.1.max(90))
-    };
-    video.set_size_request(width, height);
-    let window = gtk::Window::builder()
-        .title(if media.is_sound() {
-            crate::i18n::tr("Sound")
-        } else {
-            crate::i18n::tr("Movie")
-        })
-        .child(&video)
-        .modal(false)
-        .build();
-    if let Some(root) = parent.root().and_downcast::<gtk::Window>() {
-        window.set_transient_for(Some(&root));
-    }
-    window.connect_close_request(move |_| {
-        stream.pause();
-        glib::Propagation::Proceed
-    });
-    window.present();
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -309,5 +254,32 @@ mod tests {
         // With none there it does nothing.
         remove_old_files(&cache);
         std::fs::remove_dir_all(&cache).unwrap();
+    }
+
+    /// The files in memory that this program has open, by their inodes.
+    fn open_files() -> std::collections::HashSet<u64> {
+        use std::os::unix::fs::MetadataExt;
+        let open = std::fs::read_dir("/proc/self/fd").unwrap().flatten();
+        open.map(|fd| fd.path())
+            .filter(|fd| {
+                std::fs::read_link(fd).is_ok_and(|to| to.to_string_lossy().contains("desk-media"))
+            })
+            .filter_map(|fd| Some(std::fs::metadata(fd).ok()?.ino()))
+            .collect()
+    }
+
+    #[test]
+    fn l013_a_player_goes_a_moment_after_it_is_let_go() {
+        crate::with_gtk(|| {
+            let before = open_files();
+            let found = Rc::new(Cell::new(false));
+            let done = found.clone();
+            probe(&sound(1), 0, move |_| done.set(true));
+            crate::optimize::tests::wait(|| found.get());
+            let own = &open_files() - &before;
+            assert_eq!(own.len(), 1, "its thread may still report");
+            crate::optimize::tests::wait(|| own.is_disjoint(&open_files()));
+            assert!(own.is_disjoint(&open_files()), "and its file goes with it");
+        });
     }
 }

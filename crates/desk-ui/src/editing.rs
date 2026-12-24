@@ -58,6 +58,7 @@ mod outline;
 mod page_templates;
 pub(crate) mod paths;
 mod pen;
+mod player;
 mod pointers;
 mod points;
 mod printing;
@@ -504,6 +505,10 @@ struct State {
     drawing_tools: drawing::DrawingTools,
     /// The drawing whose animation is playing.
     playing: Option<drawing::Playing>,
+    /// The player of the selected movie or sound (B-124-media).
+    player: Option<Rc<player::Player>>,
+    /// The movie or the sound that a click is on, which was selected.
+    media_click: Option<desk_model::NodeId>,
     /// A drag of an end or the middle of a connection line (OBJ-31).
     connection_drag: Option<connections::ConnectionDrag>,
     /// The shape whose points show to be edited (OBJ-10).
@@ -872,6 +877,8 @@ impl TextEditor {
                 drawn: None,
                 drawing_tools: drawing::DrawingTools::default(),
                 playing: None,
+                player: None,
+                media_click: None,
                 spoken: speech::Spoken::default(),
                 connection_drag: None,
                 points_edit: None,
@@ -3485,6 +3492,7 @@ impl TextEditor {
         self.follow_points();
         self.follow_mask();
         self.follow_placing();
+        self.follow_media();
         let callbacks = self.state.borrow().on_change.clone();
         for callback in callbacks {
             callback();
@@ -3546,6 +3554,7 @@ impl TextEditor {
         }
         self.view.set_pages(pages);
         self.view.set_empty_galleries(self.empty_galleries());
+        self.show_player();
         // They are drawn with the names of the tables in their places.
         self.state.borrow_mut().raised_name = None;
         self.show_reference_tabs();
@@ -3584,6 +3593,7 @@ impl TextEditor {
         self.follow_points();
         self.follow_mask();
         self.follow_placing();
+        self.follow_media();
         // An animation plays while its drawing alone is selected (W117).
         let playing = self.state.borrow().playing.as_ref().map(|p| p.id());
         if let Some(id) = playing
@@ -5100,6 +5110,9 @@ impl TextEditor {
                 this.state.borrow_mut().drag_from = None;
                 return;
             }
+            if this.holds_media_click((dx, dy)) {
+                return;
+            }
             if this.dragging_objects() {
                 this.drag_objects(x + dx, y + dy, gesture.current_event_state());
                 return;
@@ -5126,6 +5139,7 @@ impl TextEditor {
                 this.end_cell_drag(x + dx, y + dy, copying);
             }
             this.end_object_drag();
+            this.end_media_click();
             this.end_slider_drag();
             this.end_model_drag();
             this.end_control_drag();

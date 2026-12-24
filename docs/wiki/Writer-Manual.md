@@ -358,7 +358,7 @@ Double-click a shape to type text in it. Double-click its border, or choose *Mak
 
 ### Sound, movies and 3D objects
 
-Movies and sounds play in the document. The *Movie* tab, or the *Sound* tab, sets the volume, repeats them, and opens *Edit Movie*, which trims with two handles or with typed times and chooses the poster frame; *Record Audio* records from your microphone. A 3D object (USDZ, glTF or OBJ) can be turned with the pointer and plays its animation.
+Movies and sounds play in the document. Select a movie and click the round button in its middle to play it where it is, and click it again to pause it. A sound is a round button itself: once it is selected, a click plays it and the next one pauses it. The *Movie* tab, or the *Sound* tab, has the same controls, with *Rewind* and *Fast Forward*, sets the volume, repeats them, and opens *Edit Movie*, which trims with two handles or with typed times and chooses the poster frame; *Record Audio* records from your microphone. A 3D object (USDZ, glTF or OBJ) can be turned with the pointer and plays its animation.
 
 ### Text wrap
 

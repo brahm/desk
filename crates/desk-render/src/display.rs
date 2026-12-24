@@ -5,8 +5,8 @@
 
 use desk_layout::{DocumentLayout, Page, PlacedBlock, PlacedLine, PlacedObject};
 use desk_model::{
-    BorderSides, Fill, FrameStyle, Gradient, ImageFill, LineEnd, LineStyle, ObjectKind, Picture,
-    PictureFrame, Rgba, ShadowKind, Shape, Wrap,
+    BorderSides, Fill, FrameStyle, Gradient, ImageFill, LineEnd, LineStyle, NodeId, ObjectKind,
+    Picture, PictureFrame, Rgba, ShadowKind, Shape, Wrap,
 };
 use desk_text::FontData;
 
@@ -621,6 +621,61 @@ impl DisplayList {
             list.items.push(object(placed));
         }
         list
+    }
+
+    /// What a page draws over the object `id`, and the line around it: a
+    /// movie that plays on the page is between the page and this
+    /// (B-124-media AC-10). None when the page does not have the object.
+    pub fn over(layout: &DocumentLayout, page: &Page, id: NodeId) -> Option<Self> {
+        fn holds(placed: &PlacedObject, id: NodeId) -> bool {
+            placed.object.id == id || placed.children.iter().any(|child| holds(child, id))
+        }
+        // A page draws the objects of its master, those behind the text,
+        // the text and the others.
+        let layer = |placed: &PlacedObject| match &placed.object {
+            object if object.anchor.is_master() => 0,
+            object if object.wrap == Wrap::Behind => 1,
+            _ => 2,
+        };
+        let at = page.objects.iter().position(|o| holds(o, id))?;
+        let own = &page.objects[at];
+        let (mut placed, mut over) = (own.clone(), Vec::new());
+        // In a group, the objects of the group that come after it too.
+        while placed.object.id != id {
+            let mut members = placed.members();
+            let at = members.iter().position(|o| holds(o, id))?;
+            over.splice(0..0, members.drain(at + 1..));
+            placed = members.pop()?;
+        }
+        // The line around it is that of a rectangle with nothing in it.
+        placed.object.kind = ObjectKind::Shape(Shape::Rectangle);
+        let style = &mut placed.object.style;
+        (style.fill, style.shadow, style.reflection) = (None, None, None);
+        (placed.title, placed.caption) = (Vec::new(), Vec::new());
+        over.insert(0, placed);
+        for placed in &mut over {
+            (placed.object.anchor, placed.object.wrap) = (own.object.anchor, own.object.wrap);
+        }
+        let others = page.objects.iter().enumerate();
+        let after =
+            others.filter(|(i, o)| layer(o) > layer(own) || layer(o) == layer(own) && *i > at);
+        over.extend(after.map(|(_, o)| o.clone()));
+        let mut rest = Page {
+            background: None,
+            objects: over,
+            ..page.clone()
+        };
+        if layer(own) == 1 {
+            rest.blocks.iter_mut().for_each(|b| b.background = None);
+        }
+        if layer(own) == 2 {
+            rest.blocks.clear();
+            rest.lines.clear();
+            rest.margin_lines.clear();
+            rest.note_lines.clear();
+            rest.note_rule = None;
+        }
+        Some(Self::from_page(layout, &rest))
     }
 
     /// Turns a page laid out for vertical text a quarter turn clockwise
@@ -2387,79 +2442,79 @@ fn gallery_items(
     items
 }
 
+/// The part of half the side of a sound that its round button takes: the
+/// ring of a selected one is around it, in the frame.
+pub const SOUND_BUTTON: f32 = 0.8;
+
 /// What stands for a movie without a poster frame, or for a sound: a dark
-/// frame with a triangle to play it, or a speaker (OBJ-18).
+/// frame with a triangle, or a round dark button with a speaker (OBJ-18, B-124-media AC-13).
 fn media_icon(sound: bool, x: f32, y: f32, w: f32, h: f32) -> Vec<Item> {
-    use PathOp::{Close, Line, Move};
+    use PathOp::{Close, Curve, Line, Move};
     let filled = |path, color| Item::Path {
         path,
         fill: Some(Paint::Color(color)),
         stroke: None,
     };
     let (cx, cy) = (x + w / 2.0, y + h / 2.0);
-    let side = w.min(h);
-    if sound {
-        // A speaker with its cone to the right, in the middle.
-        let s = side * 0.8;
-        let (l, t) = (cx - s / 2.0, cy - s / 2.0);
-        let gray = Rgba::rgb(0x55, 0x55, 0x55);
+    if !sound {
+        let r = w.min(h) * 0.18;
         return vec![
             filled(
+                shape_path(&Shape::Rectangle, x, y, w, h),
+                Rgba::rgb(0x2b, 0x2b, 0x2b),
+            ),
+            filled(
                 vec![
-                    Move(l + s * 0.1, t + s * 0.35),
-                    Line(l + s * 0.35, t + s * 0.35),
-                    Line(l + s * 0.65, t + s * 0.1),
-                    Line(l + s * 0.65, t + s * 0.9),
-                    Line(l + s * 0.35, t + s * 0.65),
-                    Line(l + s * 0.1, t + s * 0.65),
+                    Move(cx - r * 0.6, cy - r),
+                    Line(cx + r, cy),
+                    Line(cx - r * 0.6, cy + r),
                     Close,
                 ],
-                gray,
+                Rgba::rgb(0xee, 0xee, 0xee),
             ),
-            Item::Path {
-                path: vec![
-                    Move(l + s * 0.75, t + s * 0.3),
-                    PathOp::Curve(
-                        l + s * 0.85,
-                        t + s * 0.4,
-                        l + s * 0.85,
-                        t + s * 0.6,
-                        l + s * 0.75,
-                        t + s * 0.7,
-                    ),
-                ],
-                fill: None,
-                stroke: Some(PathStroke {
-                    width: (s * 0.06).max(1.0),
-                    color: gray,
-                    dashes: Vec::new(),
-                    brush: None,
-                    round: false,
-                }),
-            },
         ];
     }
-    let r = side * 0.18;
+    let r = w.min(h) / 2.0 * SOUND_BUTTON;
+    let at = |dx: f32, dy: f32| (cx + dx * r, cy + dy * r);
+    let line = |dx, dy| {
+        let (x, y) = at(dx, dy);
+        Line(x, y)
+    };
+    let wave = |dx: f32, dy: f32| {
+        let ((x0, y0), (x1, y1), (x2, y2)) =
+            (at(dx, -dy), at(dx + dy * 0.6, -dy * 0.4), at(dx, dy));
+        Item::Path {
+            path: vec![Move(x0, y0), Curve(x1, y1, x1, 2.0 * cy - y1, x2, y2)],
+            fill: None,
+            stroke: Some(PathStroke {
+                width: r * 0.09,
+                color: Rgba::WHITE,
+                dashes: Vec::new(),
+                brush: None,
+                round: false,
+            }),
+        }
+    };
+    let (sx, sy) = at(-0.5, -0.18);
     vec![
         filled(
-            vec![
-                Move(x, y),
-                Line(x + w, y),
-                Line(x + w, y + h),
-                Line(x, y + h),
-                Close,
-            ],
-            Rgba::rgb(0x2b, 0x2b, 0x2b),
+            shape_path(&Shape::Ellipse, cx - r, cy - r, 2.0 * r, 2.0 * r),
+            Rgba::rgb(0x46, 0x46, 0x48),
         ),
         filled(
             vec![
-                Move(cx - r * 0.6, cy - r),
-                Line(cx + r, cy),
-                Line(cx - r * 0.6, cy + r),
+                Move(sx, sy),
+                line(-0.24, -0.18),
+                line(0.08, -0.44),
+                line(0.08, 0.44),
+                line(-0.24, 0.18),
+                line(-0.5, 0.18),
                 Close,
             ],
-            Rgba::rgb(0xee, 0xee, 0xee),
+            Rgba::WHITE,
         ),
+        wave(0.24, 0.2),
+        wave(0.36, 0.34),
     ]
 }
 

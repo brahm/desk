@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-23 23:17+0000\n"
+"POT-Creation-Date: 2026-12-23 23:56+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Lithuanian\n"
@@ -197,7 +197,7 @@ msgstr "Pavadinimas"
 #: crates/desk-tables/src/area.rs:520 crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:606
 #: crates/desk-ui/src/custom_format.rs:270
-#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5348
+#: crates/desk-ui/src/custom_format.rs:304 crates/desk-ui/src/editing.rs:5362
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:547
 #: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
@@ -1325,8 +1325,8 @@ msgid "Category Axis"
 msgstr "Kategorijų ašis"
 
 #: crates/desk-ui/src/chart_pane.rs:56
-#: crates/desk-ui/src/editing/objects.rs:2121
-#: crates/desk-ui/src/editing/objects.rs:2149 crates/desk-ui/src/effects.rs:100
+#: crates/desk-ui/src/editing/objects.rs:2132
+#: crates/desk-ui/src/editing/objects.rs:2160 crates/desk-ui/src/effects.rs:100
 #: crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Numatytasis"
@@ -1354,7 +1354,7 @@ msgstr "Tekstūros"
 #: crates/desk-ui/src/format_pane.rs:284 crates/desk-ui/src/format_pane.rs:291
 #: crates/desk-ui/src/graphic_pane.rs:201 crates/desk-ui/src/links_pane.rs:375
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/media_pane.rs:135
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/ready.rs:654 crates/desk-ui/src/styles_drawer.rs:868
@@ -1627,7 +1627,7 @@ msgstr "Diagramos šriftas"
 msgid "Interactive Chart"
 msgstr "Interaktyvi diagrama"
 
-#: crates/desk-ui/src/chart_pane.rs:433 crates/desk-ui/src/media_pane.rs:106
+#: crates/desk-ui/src/chart_pane.rs:433 crates/desk-ui/src/media_pane.rs:120
 msgid "Controls"
 msgstr "Valdikliai"
 
@@ -3673,7 +3673,7 @@ msgstr "Skaičius"
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/custom_format.rs:46
 #: crates/desk-ui/src/custom_format.rs:95
-#: crates/desk-ui/src/editing/objects.rs:2303 crates/desk-ui/src/fonts.rs:524
+#: crates/desk-ui/src/editing/objects.rs:2314 crates/desk-ui/src/fonts.rs:524
 #: crates/desk-ui/src/formatting.rs:373 crates/desk-ui/src/formatting.rs:462
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:111 crates/desk-ui/src/outline_view.rs:483
@@ -3914,7 +3914,7 @@ msgid "Note"
 msgstr "Išnaša"
 
 #: crates/desk-ui/src/document_controls.rs:156
-#: crates/desk-ui/src/editing.rs:2429 crates/desk-ui/src/links_pane.rs:86
+#: crates/desk-ui/src/editing.rs:2436 crates/desk-ui/src/links_pane.rs:86
 #: crates/desk-ui/src/links_pane.rs:487 crates/desk-ui/src/links_pane.rs:574
 #: crates/desk-ui/src/shape_library.rs:737
 msgid "Bookmark"
@@ -4095,7 +4095,7 @@ msgstr "Trukmė"
 msgid "Seconds"
 msgstr "Sekundės"
 
-#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/drawing_pane.rs:65 crates/desk-ui/src/media_pane.rs:135
 msgid "Loop"
 msgstr "Kartoti"
 
@@ -4217,15 +4217,15 @@ msgstr "Iš naujo apibrėžti stilių pagal žymėjimą"
 msgid "Delete Style"
 msgstr "Ištrinti stilių"
 
-#: crates/desk-ui/src/editing.rs:5345
+#: crates/desk-ui/src/editing.rs:5359
 msgid "Open This Link?"
 msgstr "Atverti šį saitą?"
 
-#: crates/desk-ui/src/editing.rs:5349 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing.rs:5363 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr "_Atverti"
 
-#: crates/desk-ui/src/editing.rs:5354
+#: crates/desk-ui/src/editing.rs:5368
 msgid ""
 "{link}\n"
 "\n"
@@ -4239,19 +4239,19 @@ msgstr ""
 "paklausti arba niekada jų neatverti. Saitai į kitus dokumentus atveriami "
 "visada. Tai galite pakeisti nuostatose."
 
-#: crates/desk-ui/src/editing.rs:5356
+#: crates/desk-ui/src/editing.rs:5370
 msgid "Open Links to the Web?"
 msgstr "Atverti saitus į žiniatinklį?"
 
-#: crates/desk-ui/src/editing.rs:5357
+#: crates/desk-ui/src/editing.rs:5371
 msgid "_Never Open"
 msgstr "_Niekada neatverti"
 
-#: crates/desk-ui/src/editing.rs:5358
+#: crates/desk-ui/src/editing.rs:5372
 msgid "_Ask First"
 msgstr "_Pirma paklausti"
 
-#: crates/desk-ui/src/editing.rs:5359
+#: crates/desk-ui/src/editing.rs:5373
 msgid "Open at _Once"
 msgstr "Atverti _iš karto"
 
@@ -4269,7 +4269,7 @@ msgstr "Forma"
 msgid "Add Images"
 msgstr "Pridėti paveikslėlių"
 
-#: crates/desk-ui/src/editing/objects.rs:2106
+#: crates/desk-ui/src/editing/objects.rs:2117
 #: crates/desk-ui/src/formatting.rs:334 crates/desk-ui/src/formatting.rs:341
 #: crates/desk-ui/src/formatting.rs:363 crates/desk-ui/src/formatting.rs:381
 #: crates/desk-ui/src/formatting.rs:407 crates/desk-ui/src/formatting.rs:417
@@ -5636,12 +5636,12 @@ msgid "More"
 msgstr "Daugiau"
 
 #: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/inspector.rs:117
-#: crates/desk-ui/src/media.rs:258 crates/desk-ui/src/media_pane.rs:342
+#: crates/desk-ui/src/media_pane.rs:364
 msgid "Movie"
 msgstr "Filmas"
 
 #: crates/desk-ui/src/formatting.rs:390 crates/desk-ui/src/inspector.rs:118
-#: crates/desk-ui/src/media.rs:256 crates/desk-ui/src/media_pane.rs:342
+#: crates/desk-ui/src/media_pane.rs:364
 msgid "Sound"
 msgstr "Garsas"
 
@@ -7120,103 +7120,115 @@ msgstr "Medijos naršyklė"
 msgid "Add a Folder"
 msgstr "Pridėkite aplanką"
 
-#: crates/desk-ui/src/media_pane.rs:102 crates/desk-ui/src/media_pane.rs:105
+#: crates/desk-ui/src/media_pane.rs:113
+msgid "Rewind"
+msgstr "Atsukti atgal"
+
+#: crates/desk-ui/src/media_pane.rs:114 crates/desk-ui/src/media_pane.rs:381
 #: crates/desk-ui/src/window.rs:4485 crates/desk-ui/src/window/slides.rs:309
 #: crates/desk-ui/src/window/slides.rs:312
 msgid "Play"
 msgstr "Groti"
 
-#: crates/desk-ui/src/media_pane.rs:109
+#: crates/desk-ui/src/media_pane.rs:115
+msgid "Fast Forward"
+msgstr "Prasukti pirmyn"
+
+#: crates/desk-ui/src/media_pane.rs:123
 msgid "Trim"
 msgstr "Trumpinti"
 
-#: crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:126
 msgid "Start"
 msgstr "Pradžia"
 
-#: crates/desk-ui/src/media_pane.rs:112
+#: crates/desk-ui/src/media_pane.rs:126
 msgid "Stop"
 msgstr "Pabaiga"
 
-#: crates/desk-ui/src/media_pane.rs:117 crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/media_pane.rs:131 crates/desk-ui/src/undo_names.rs:244
 msgid "Poster Frame"
 msgstr "Plakato kadras"
 
-#: crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/media_pane.rs:135
 msgid "Loop Back and Forth"
 msgstr "Kartoti pirmyn ir atgal"
 
-#: crates/desk-ui/src/media_pane.rs:123
+#: crates/desk-ui/src/media_pane.rs:137
 msgid "Repeat"
 msgstr "Kartoti"
 
-#: crates/desk-ui/src/media_pane.rs:127 crates/desk-ui/src/media_pane.rs:147
+#: crates/desk-ui/src/media_pane.rs:141 crates/desk-ui/src/media_pane.rs:161
 #: crates/desk-ui/src/model_pane.rs:98 crates/desk-ui/src/picture_pane.rs:111
 #: crates/desk-ui/src/picture_pane.rs:143 crates/desk-ui/src/undo_names.rs:43
 msgid "Description"
 msgstr "Aprašas"
 
-#: crates/desk-ui/src/media_pane.rs:129
+#: crates/desk-ui/src/media_pane.rs:143
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "Nurodo, ką rodo ar groja, tiems, kurie nemato ar negirdi"
 
-#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/media_pane.rs:146 crates/desk-ui/src/undo_names.rs:245
 msgid "Volume"
 msgstr "Garsumas"
 
-#: crates/desk-ui/src/media_pane.rs:134 crates/desk-ui/src/picture_pane.rs:116
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/picture_pane.rs:116
 msgid "Reduce"
 msgstr "Sutrumpinti"
 
-#: crates/desk-ui/src/media_pane.rs:134 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/undo_names.rs:247
 msgid "Reduce Media"
 msgstr "Sutrumpinti mediją"
 
-#: crates/desk-ui/src/media_pane.rs:135
+#: crates/desk-ui/src/media_pane.rs:149
 msgid "Optimize"
 msgstr "Optimizuoti"
 
-#: crates/desk-ui/src/media_pane.rs:135
+#: crates/desk-ui/src/media_pane.rs:149
 msgid "Optimize for Phones and Tablets"
 msgstr "Optimizuoti telefonams ir planšetėms"
 
-#: crates/desk-ui/src/media_pane.rs:146 crates/desk-ui/src/preferences.rs:1100
+#: crates/desk-ui/src/media_pane.rs:160 crates/desk-ui/src/preferences.rs:1100
 msgid "Playing"
 msgstr "Atkūrimas"
 
-#: crates/desk-ui/src/media_pane.rs:149 crates/desk-ui/src/picture_pane.rs:144
+#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/picture_pane.rs:144
 msgid "File Size"
 msgstr "Failo dydis"
 
-#: crates/desk-ui/src/media_pane.rs:253
+#: crates/desk-ui/src/media_pane.rs:275
 msgid "This file cannot be reduced"
 msgstr "Šio failo sutrumpinti negalima"
 
-#: crates/desk-ui/src/media_pane.rs:264
+#: crates/desk-ui/src/media_pane.rs:286
 msgid "Optimizing…"
 msgstr "Optimizuojama…"
 
-#: crates/desk-ui/src/media_pane.rs:272
+#: crates/desk-ui/src/media_pane.rs:294
 msgid "Optimized"
 msgstr "Optimizuota"
 
-#: crates/desk-ui/src/media_pane.rs:274
+#: crates/desk-ui/src/media_pane.rs:296
 msgid "It cannot be made smaller"
 msgstr "Jo sumažinti negalima"
 
-#: crates/desk-ui/src/media_pane.rs:344
+#: crates/desk-ui/src/media_pane.rs:366
 msgid "Edit Sound"
 msgstr "Taisyti garsą"
 
-#: crates/desk-ui/src/media_pane.rs:346
+#: crates/desk-ui/src/media_pane.rs:368
 msgid "Edit Movie"
 msgstr "Taisyti filmą"
 
-#: crates/desk-ui/src/media_pane.rs:375
+#: crates/desk-ui/src/media_pane.rs:379
+msgid "Pause"
+msgstr "Pristabdyti"
+
+#: crates/desk-ui/src/media_pane.rs:407
 msgid "Removes the parts outside the start and stop"
 msgstr "Pašalina dalis už pradžios ir pabaigos ribų"
 
-#: crates/desk-ui/src/media_pane.rs:380
+#: crates/desk-ui/src/media_pane.rs:412
 msgid "Makes the file smaller, in a format they play"
 msgstr "Sumažina failą, jų atkuriamu formatu"
 
@@ -10411,7 +10423,7 @@ msgstr "Pa_kartoti: {action}"
 msgid "_Redo"
 msgstr "Pa_kartoti"
 
-#: crates/desk-ui/src/view.rs:1753
+#: crates/desk-ui/src/view.rs:1990
 msgid "Drag images here"
 msgstr "Vilkite paveikslus čia"
 

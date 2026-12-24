@@ -16,7 +16,7 @@ use adw::prelude::*;
 use desk_model::{Media, NodeId, ObjectKind, Repeat};
 use gtk::glib;
 
-use crate::editing::ObjectInfo;
+use crate::editing::{ObjectInfo, TextEditor};
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::tr;
 use crate::replace_file;
@@ -35,6 +35,9 @@ pub struct MediaGroup {
     groups: [adw::PreferencesGroup; 4],
     /// The name of the file, and Replace.
     file: adw::ActionRow,
+    /// Rewind, Play or Pause, and Fast Forward.
+    transport: gtk::Box,
+    play: gtk::Button,
     volume: Rc<SliderRow>,
     /// Edit Movie or Edit Sound, closed at first.
     edit: adw::ExpanderRow,
@@ -97,14 +100,25 @@ impl MediaGroup {
             }
             group
         };
-        let play = gtk::Button::builder()
-            .icon_name("media-playback-start-symbolic")
-            .tooltip_text(tr("Play"))
-            .valign(gtk::Align::Center)
-            .build();
-        labelled(&play, &tr("Play"));
+        let button = |icon: &str, label: String| {
+            let button = gtk::Button::builder()
+                .icon_name(icon)
+                .tooltip_text(&label)
+                .valign(gtk::Align::Center)
+                .css_classes(["flat"])
+                .build();
+            labelled(&button, &label);
+            button
+        };
+        let rewind = button("media-seek-backward-symbolic", tr("Rewind"));
+        let play = button("media-playback-start-symbolic", tr("Play"));
+        let forward = button("media-seek-forward-symbolic", tr("Fast Forward"));
+        let transport = gtk::Box::builder().spacing(2).build();
+        for button in [&rewind, &play, &forward] {
+            transport.append(button);
+        }
         let controls = adw::ActionRow::builder().title(tr("Controls")).build();
-        controls.add_suffix(&play);
+        controls.add_suffix(&transport);
         let trim = TrimBar::new();
         let trimmed = adw::ActionRow::builder().title(tr("Trim")).build();
         trimmed.add_suffix(trim.widget());
@@ -151,6 +165,8 @@ impl MediaGroup {
                 ),
             ],
             file,
+            transport,
+            play,
             volume,
             edit,
             trim,
@@ -169,11 +185,17 @@ impl MediaGroup {
         });
         this.show(None);
         this.connect();
-        play.connect_clicked(move |_| {
-            if let Some(editor) = editor() {
-                editor.play_selected_media();
-            }
-        });
+        let act = |button: &gtk::Button, act: fn(&TextEditor)| {
+            let editor = editor.clone();
+            button.connect_clicked(move |_| {
+                if let Some(editor) = editor() {
+                    act(&editor);
+                }
+            });
+        };
+        act(&rewind, |editor| editor.skip_media(false));
+        act(&this.play, TextEditor::toggle_media);
+        act(&forward, |editor| editor.skip_media(true));
         this
     }
 
@@ -356,6 +378,16 @@ impl MediaGroup {
         self.file
             .set_subtitle(&replace_file::said(name, media.format().extension()));
         self.file.set_tooltip_text(name);
+        let playing = (self.editor)().and_then(|editor| editor.media_playing());
+        self.transport.set_sensitive(playing.is_some());
+        let (icon, label) = if playing == Some(true) {
+            ("media-playback-pause-symbolic", tr("Pause"))
+        } else {
+            ("media-playback-start-symbolic", tr("Play"))
+        };
+        self.play.set_icon_name(icon);
+        self.play.set_tooltip_text(Some(&label));
+        labelled(&self.play, &label);
         self.volume.show(f64::from(media.volume));
         if self.length(media).is_none() {
             self.find_length(media);
@@ -419,7 +451,6 @@ impl MediaGroup {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::editing::TextEditor;
     use crate::optimize::tests::wait;
     use crate::view::DocumentView;
     use desk_model::Document;

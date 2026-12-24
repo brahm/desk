@@ -38,7 +38,34 @@ The Movie tab and the Sound tab (mockups 206 and 208, D-137):
 - AC-8. Original Size in the Arrange tab gives a movie the size of its file,
   at 72 pixels to the inch, from the corner where it is.
 
+On the page (mockups 206 and 208, D-138):
+
+- AC-9. A movie selected alone shows its first frame, the one at its start,
+  and a round button with a triangle in its middle, as large at every zoom.
+  A movie that is not selected shows its poster frame and no button. After a
+  change of the poster frame it shows the new one, until it plays.
+- AC-10. A press on the button plays the movie in its place, turned, flipped
+  and as opaque as it is, under the objects that are over it. A click on a
+  movie that plays pauses it where it is. A double click plays it.
+- AC-11. Controls has Rewind, Play and Fast Forward. Play is Pause while it
+  plays. Rewind and Fast Forward go five seconds, and stop at the start and
+  at the stop. They are off for a file that the player cannot read.
+- AC-12. At its stop, or at the end of the file, it goes back to its start,
+  and plays again when it repeats. It stops when another object is selected.
+  To play it changes neither the document nor the steps to undo.
+- AC-13. A sound is a round dark button with a speaker. Selected, it has a
+  blue ring and no handles, and it does not change its size. A click on the
+  selected sound plays it and shows two bars, and the next one pauses it and
+  shows a triangle, which shows at its end too. A drag moves it and does not
+  play it.
+- AC-14. A movie that moves with the text has three handles: at the right, at
+  the bottom and at the corner between them. A movie that stays on the page
+  has eight.
+
 ## Out of this item
 
 - Start Movie on Click and Play Movie Across Slides come with the slideshow,
   which is what follows them (B-291, S4).
+- What iWork 16.0 does where its guides do not say, read on the Mac: how far
+  Rewind and Fast Forward go, whether a movie goes on when something else is
+  selected, and what a paused sound shows (B-292, C2).
