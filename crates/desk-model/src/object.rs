@@ -737,19 +737,36 @@ impl Object {
         {
             return Some(self.show(last));
         }
-        let mut group = self.clone();
-        if !same_box && let Some(frame) = crate::frame_of_group(&members) {
-            // The group turns about its center, which moved: with this
-            // shift nothing moves on the page.
-            let (from, to) = (center(frame), self.shown_point(center(frame)));
-            let (dx, dy) = (to.0 - from.0, to.1 - from.1);
-            let (dx, dy) = (Length::from_pt(dx), Length::from_pt(dy));
-            group.frame = frame;
+        if same_box {
+            let mut group = self.clone();
             group.kind = ObjectKind::Group(members.into());
-            return Some(crate::translated(&group, dx, dy));
+            return Some(group);
         }
+        Some(self.framed(members))
+    }
+
+    /// This group with these members, in the frame that holds them all.
+    fn framed(&self, members: Vec<Self>) -> Self {
+        let frame = crate::frame_of_group(&members).unwrap_or(self.frame);
+        // The group turns about its center, which moved: with this shift
+        // nothing moves on the page.
+        let (from, to) = (center(frame), self.shown_point(center(frame)));
+        let (dx, dy) = (to.0 - from.0, to.1 - from.1);
+        let mut group = self.clone();
+        group.frame = frame;
         group.kind = ObjectKind::Group(members.into());
-        Some(group)
+        crate::translated(&group, Length::from_pt(dx), Length::from_pt(dy))
+    }
+
+    /// This group, which holds its objects as they show, turned and
+    /// flipped as it says and with each object still where it shows: a
+    /// file keeps the place of each object on the page.
+    #[must_use]
+    pub fn turned_group(mut self, rotation: i32, across: bool, down: bool) -> Self {
+        self.rotation = rotation.rem_euclid(36_000);
+        (self.flip_horizontal, self.flip_vertical) = (across, down);
+        let members = self.members().iter().map(|m| self.hold(m)).collect();
+        self.framed(members)
     }
 
     /// Whether text can be typed in it: a text box, or a shape but a
@@ -793,13 +810,51 @@ impl Object {
         }
     }
 
-    /// The object with each of its [`Self::paragraphs`] as `f` makes it.
+    /// Every paragraph that it holds: its [`Self::paragraphs`], its title
+    /// and its caption, also while they do not show, and the captions of
+    /// the pictures of a gallery.
+    pub(crate) fn every_paragraph(&self) -> Vec<&Paragraph> {
+        let mut all: Vec<&Paragraph> = match &self.kind {
+            ObjectKind::Group(members) => members.iter().flat_map(Self::every_paragraph).collect(),
+            _ => self.paragraphs().collect(),
+        };
+        if let Some(captions) = &self.captions {
+            all.extend(captions.title.paragraphs.iter());
+            all.extend(captions.caption.paragraphs.iter());
+        }
+        if let ObjectKind::Gallery(gallery) = &self.kind {
+            all.extend(gallery.images.iter().flat_map(|i| i.caption.iter()));
+        }
+        all
+    }
+
+    /// The object with [`Self::every_paragraph`] as `f` makes it.
     pub(crate) fn map_paragraphs(&self, f: &dyn Fn(&Paragraph) -> Paragraph) -> Self {
         let mut object = self.clone();
-        if let ObjectKind::Group(members) = &self.kind {
-            object.kind = ObjectKind::Group(members.iter().map(|m| m.map_paragraphs(f)).collect());
-        } else if let Some(text) = object.text_box_mut() {
-            text.paragraphs = text.paragraphs.iter().map(f).collect();
+        let map = |paragraphs: &mut Arc<[Paragraph]>| {
+            *paragraphs = paragraphs.iter().map(f).collect();
+        };
+        if let Some(text) = object.text_box_mut() {
+            map(&mut text.paragraphs);
+        }
+        if let Some(captions) = &mut object.captions {
+            let captions = Arc::make_mut(captions);
+            map(&mut captions.title.paragraphs);
+            map(&mut captions.caption.paragraphs);
+        }
+        match &mut object.kind {
+            ObjectKind::Group(members) => {
+                *members = members.iter().map(|m| m.map_paragraphs(f)).collect();
+            }
+            ObjectKind::Gallery(gallery) => {
+                let images = &mut Arc::make_mut(gallery).images;
+                let mut captioned = images.to_vec();
+                for image in &mut captioned {
+                    map(&mut image.caption);
+                }
+                *images = captioned.into();
+            }
+            _ => {}
         }
         object
     }
@@ -1773,6 +1828,13 @@ impl Objects {
     /// The place of an object from the back, by identifier.
     pub fn index_of(&self, id: NodeId) -> Option<usize> {
         self.0.iter().position(|o| o.id == id)
+    }
+
+    /// Whether a text of an object, or a title or a caption, uses a style.
+    pub fn use_style(&self, id: crate::StyleId) -> bool {
+        self.0
+            .iter()
+            .any(|o| o.every_paragraph().iter().any(|p| p.uses_style(id)))
     }
 
     /// Every paragraph of every text box.

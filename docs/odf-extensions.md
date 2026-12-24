@@ -596,6 +596,18 @@ which other programs draw solid.
 - **Value:** a boolean: whether the animation starts again when it ends
   (Loop). Absent is `false`.
 
+#### `desk:turn`
+
+- Feature: a group that is turned or flipped as one object (OBJ-30,
+  OBJ-34). ODF turns each shape, and a `draw:g` has no transform.
+- On: the `draw:g` of a group. Its objects are written where they show,
+  each with its own `draw:transform` and `style:mirror`.
+- Value: how far the group is turned counterclockwise, in degrees, then
+  `horizontal`, `vertical` or both when it is flipped, separated by
+  spaces. Absent is a group that is not turned.
+- Fallback: none needed; other programs show the objects in the same
+  places, in a group that is not turned.
+
 3D objects (W116, PXV-25) need no extension. Desk keeps one as a movie
 is kept: a `draw:frame` with a `draw:plugin` whose `xlink:href` is the
 file in the package (`Models/`) and whose `draw:mime-type` is that of

@@ -3206,6 +3206,16 @@ impl TextEditor {
         };
         self.state.borrow_mut().guides.clear();
         self.view.set_drag_label(None);
+        // Delete and Undo work during a drag, and may take its objects.
+        let gone = |(_, o): &(usize, PlacedObject)| {
+            let state = self.state.borrow();
+            let objects = state.editor.document().objects();
+            objects.shown(o.object.id).is_none()
+        };
+        if drag.objects.iter().any(gone) {
+            self.show_objects();
+            return;
+        }
         let changed: Vec<Object> = drag
             .objects
             .iter()
@@ -3721,6 +3731,40 @@ mod tests {
                 editor.lock_objects(true);
                 editor.align_objects(ObjectAlignment::Top);
                 assert_eq!(places()[2], (10.0, 200.0));
+            }
+        });
+    }
+
+    #[test]
+    fn b124_an_object_deleted_or_undone_during_a_drag_is_dropped_nowhere() {
+        use gdk::ModifierType as M;
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_page_layout();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            for undo in [false, true] {
+                editor.insert_shape(NewShape::Rectangle);
+                let frame = Frame::from_pt(100.0, 100.0, 60.0, 40.0);
+                let count = || editor.state.borrow().editor.document().objects().len();
+                if !undo {
+                    editor.set_object("Place", |o| o.frame = frame);
+                }
+                let (x, y) = {
+                    let state = editor.state.borrow();
+                    let (_, placed) = find(&state.layout, state.objects[0]).unwrap();
+                    placed.center()
+                };
+                let (px, py) = editor.view.to_area(0, x.into(), y.into()).unwrap();
+                assert!(editor.press_object(1, px, py, M::empty()));
+                editor.drag_objects(px + 30.0, py + 30.0, M::empty());
+                assert!(editor.dragging_objects());
+                if undo {
+                    editor.undo();
+                } else {
+                    editor.delete_objects();
+                }
+                editor.end_object_drag();
+                assert!(!editor.dragging_objects());
+                assert_eq!(count(), 0);
             }
         });
     }

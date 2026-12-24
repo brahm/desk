@@ -83,7 +83,7 @@ impl SectionsClip {
         }) || self
             .objects
             .iter()
-            .any(|o| o.paragraphs().any(|p| p.uses_style(id)))
+            .any(|o| o.every_paragraph().iter().any(|p| p.uses_style(id)))
     }
 
     /// The same sections with the styles that `style` gives for theirs:
@@ -140,7 +140,7 @@ impl SectionsClip {
 
 /// A paragraph with the styles that `style` gives for its own: one it
 /// takes away from the paragraph gives way to `paragraph`.
-fn restyled(
+pub(crate) fn restyled(
     paragraph: &Paragraph,
     style: &dyn Fn(StyleId) -> Option<StyleId>,
     default: Option<StyleId>,

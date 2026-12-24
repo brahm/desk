@@ -67,7 +67,7 @@ type ParagraphLook = (crate::ParaFormat, Vec<CharFormat>);
 
 /// Text copied with its styles, to paste into the same or another document
 /// keeping its look (TXT-04).
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug)]
 pub struct Fragment {
     /// The paragraphs, the first and the last of them maybe in part.
     pub paragraphs: Vec<FragmentParagraph>,
@@ -81,6 +81,9 @@ pub struct Fragment {
     /// The objects in the text whose marks the text holds, and those in
     /// their texts, which a paste copies as objects of their own (OBJ-01).
     pub objects: Vec<crate::Object>,
+    /// The document it is from, whose styles the text of its notes and of
+    /// its objects names.
+    pub from: Document,
 }
 
 /// A paragraph of a [`Fragment`].
@@ -299,6 +302,7 @@ impl Document {
             lists,
             notes,
             objects: Vec::new(),
+            from: self.clone(),
         };
         fragment.objects = self.marked_objects(&fragment.marked());
         Ok(fragment)
@@ -808,6 +812,12 @@ impl Edit {
         }
         // The text that uses it.
         self.replace_style_in_body(id, family, replacement)?;
+        // That of the objects, with what no story shows: a title turned
+        // off, the captions of the other pictures of a gallery and the texts
+        // of a group.
+        self.change_object_texts(id, &|edit| {
+            edit.replace_style_in_body(id, family, replacement)
+        })?;
         // And the pages captured (EST-20).
         let captures = self.document().captured_pages().clone();
         if captures.iter().any(|c| c.pages.uses_style(id)) {
@@ -933,6 +943,43 @@ impl Edit {
             })?;
             self.set_story(story, copy.body().iter().cloned().collect())?;
         }
+        count += self.change_object_texts(id, &|edit| {
+            edit.replace_style_in_body(id, family, replacement)
+        })?;
+        Ok(count)
+    }
+
+    /// Changes each paragraph of the objects that still uses a style, as
+    /// `change` does with the text of the body. Gives back how many there
+    /// were.
+    fn change_object_texts(
+        &mut self,
+        id: StyleId,
+        change: &dyn Fn(&mut Self) -> Result<(), ModelError>,
+    ) -> Result<usize, ModelError> {
+        let uses = |p: &&Paragraph| p.uses_style(id);
+        let objects: Vec<crate::Object> = self.document().objects().iter().cloned().collect();
+        let mut count = 0;
+        for object in objects {
+            let mut changed = Vec::new();
+            for paragraph in object.every_paragraph().into_iter().filter(uses) {
+                let mut copy = self.document().with_body(vec![paragraph.clone()]);
+                copy.transact("Style", |edit| change(edit))?;
+                changed.extend(copy.body().iter().cloned());
+            }
+            if changed.is_empty() {
+                continue;
+            }
+            count += changed.len();
+            let new = |p: &Paragraph| {
+                changed
+                    .iter()
+                    .find(|c| c.id() == p.id())
+                    .unwrap_or(p)
+                    .clone()
+            };
+            self.replace_object(object.map_paragraphs(&new))?;
+        }
         Ok(count)
     }
 
@@ -967,6 +1014,7 @@ impl Edit {
             copy.transact("Free Form", |edit| edit.free_form_in_body(id))?;
             self.set_story(story, copy.body().iter().cloned().collect())?;
         }
+        count += self.change_object_texts(id, &|edit| edit.free_form_in_body(id))?;
         Ok(count)
     }
 
@@ -1209,16 +1257,23 @@ impl Edit {
         // Each mark pasted has a note of its own, a copy of the one it
         // was copied with (EST-13).
         let mut notes: HashMap<NodeId, NodeId> = HashMap::new();
+        let mut styles: HashMap<StyleId, StyleId> = HashMap::new();
         for note in &fragment.notes {
             let id = self.new_id();
             notes.insert(note.id, id);
+            for paragraph in note.paragraphs.iter() {
+                self.adopt_styles_of(&fragment.from, paragraph, &mut styles)?;
+            }
         }
+        let default = self.document().styles().default_paragraph();
+        let own = |id: StyleId| styles.get(&id).copied();
         for note in &fragment.notes {
             let id = notes[&note.id];
             let paragraphs = note
                 .paragraphs
                 .iter()
                 .map(|p| {
+                    let p = crate::arrange::restyled(p, &own, Some(default));
                     let runs = p.runs().map(|run| {
                         let mut run = run.clone();
                         if let Some(Some(crate::Field::NoteMark { note: old })) = run.attrs.field
@@ -1242,7 +1297,8 @@ impl Edit {
         }
         // And each object in the text, a copy of the one it was copied
         // with (OBJ-01).
-        let objects = self.copy_marked_objects(&fragment.marked(), &fragment.objects)?;
+        let objects = self.adopt_object_styles(&fragment.from, &fragment.objects)?;
+        let objects = self.copy_marked_objects(&fragment.marked(), &objects)?;
         let mut position = at;
         // Tracked, the text pasted is an insertion (W148).
         let insertion = if self.tracking() {
@@ -1403,92 +1459,82 @@ impl Edit {
         let mut styles: HashMap<StyleId, StyleId> = HashMap::new();
         objects
             .iter()
-            .map(|object| self.adopt_styles_of(from, object, &mut styles))
+            .map(|object| {
+                for paragraph in object.every_paragraph() {
+                    self.adopt_styles_of(from, paragraph, &mut styles)?;
+                }
+                let default = self.document().styles().default_paragraph();
+                let own = |id: StyleId| styles.get(&id).copied();
+                let restyled = |p: &Paragraph| crate::arrange::restyled(p, &own, Some(default));
+                let mut object = object.map_paragraphs(&restyled);
+                self.adopt_object_style(from, &mut object)?;
+                Ok(object)
+            })
             .collect()
     }
 
-    /// The object style of this document that a copied object took
-    /// there: the one of its kind and name, or the style brought in
-    /// (MOD-04).
-    fn adopt_object_style(
-        &mut self,
-        from: &Document,
-        object: &crate::Object,
-    ) -> Result<Option<StyleId>, ModelError> {
-        let Some(style) = object
-            .object_style
-            .and_then(|id| from.object_styles().get(id))
-        else {
-            return Ok(None);
-        };
-        if let Some(own) = self
-            .document()
-            .object_styles()
-            .by_name(style.kind, &style.name)
-        {
-            return Ok(Some(own.id));
-        }
-        self.add_object_style(style.kind, &style.name, style.graphic.clone())
-            .map(Some)
-    }
-
+    /// Finds the styles that a copied paragraph takes, by name, or brings
+    /// them in: `styles` tells the one of this document for each of there.
     fn adopt_styles_of(
         &mut self,
         from: &Document,
-        object: &crate::Object,
+        paragraph: &Paragraph,
         styles: &mut HashMap<StyleId, StyleId>,
-    ) -> Result<crate::Object, ModelError> {
-        let mut object = object.clone();
-        object.object_style = self.adopt_object_style(from, &object)?;
+    ) -> Result<(), ModelError> {
+        let list = paragraph.attrs().list_style.flatten();
+        let characters = paragraph.runs().filter_map(|run| run.style);
+        for id in std::iter::once(paragraph.style())
+            .chain(list)
+            .chain(characters)
+        {
+            if styles.contains_key(&id) {
+                continue;
+            }
+            let style = match from.styles().get(id) {
+                Some(Style::Paragraph(_)) => from.flat_paragraph_style(id).map(Style::from),
+                Some(Style::Character(_)) => from.flat_character_style(id).map(Style::from),
+                other => other.cloned(),
+            };
+            if let Some(style) = style {
+                styles.insert(id, self.style_by_name_or_add(style)?);
+            }
+        }
+        Ok(())
+    }
+
+    /// Gives a copied object, and those of a group, the object style of this
+    /// document for the one it took there: the one of its kind and name, or
+    /// the style brought in (MOD-04).
+    fn adopt_object_style(
+        &mut self,
+        from: &Document,
+        object: &mut crate::Object,
+    ) -> Result<(), ModelError> {
         if let crate::ObjectKind::Group(members) = &object.kind {
-            let members = members
-                .iter()
-                .map(|m| self.adopt_styles_of(from, m, styles))
-                .collect::<Result<Vec<_>, _>>()?;
+            let mut members = members.to_vec();
+            for member in &mut members {
+                self.adopt_object_style(from, member)?;
+            }
             object.kind = crate::ObjectKind::Group(members.into());
-            return Ok(object);
         }
-        let Some(text) = object.text_box().cloned() else {
-            return Ok(object);
-        };
-        let mut adopt = |edit: &mut Self, id: StyleId, family: StyleFamily| {
-            if let Some(&found) = styles.get(&id) {
-                return Ok(Some(found));
-            }
-            let style = match family {
-                StyleFamily::Paragraph => from.flat_paragraph_style(id).map(Style::from),
-                StyleFamily::Character => from.flat_character_style(id).map(Style::from),
-                StyleFamily::List => from.styles().list(id).cloned().map(Style::List),
-            };
-            let Some(style) = style else {
-                return Ok(None);
-            };
-            let found = edit.style_by_name_or_add(style)?;
-            styles.insert(id, found);
-            Ok::<_, ModelError>(Some(found))
-        };
-        let default = self.document().styles().default_paragraph();
-        let mut paragraphs = Vec::with_capacity(text.paragraphs.len());
-        for p in text.paragraphs.iter() {
-            let style = adopt(self, p.style(), StyleFamily::Paragraph)?.unwrap_or(default);
-            let mut attrs = p.attrs().clone();
-            if let Some(Some(list)) = attrs.list_style {
-                attrs.list_style = Some(adopt(self, list, StyleFamily::List)?);
-            }
-            let mut runs = Vec::new();
-            for run in p.runs() {
-                let mut run = run.clone();
-                if let Some(character) = run.style {
-                    run.style = adopt(self, character, StyleFamily::Character)?;
+        let style = object
+            .object_style
+            .and_then(|id| from.object_styles().get(id));
+        object.object_style = match style {
+            None => None,
+            Some(style) => {
+                let own = self.document().object_styles();
+                match own.by_name(style.kind, &style.name) {
+                    Some(own) => Some(own.id),
+                    None => Some(self.add_object_style(
+                        style.kind,
+                        &style.name,
+                        style.graphic.clone(),
+                    )?),
                 }
-                runs.push(run);
             }
-            paragraphs.push(Paragraph::from_runs(p.id(), style, attrs, runs)?);
-        }
-        if let Some(own) = object.text_box_mut() {
-            own.paragraphs = paragraphs.into();
-        }
-        Ok(object)
+        };
+        Ok(())
     }
 
     /// The style of the document with the name of a style, or the style

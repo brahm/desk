@@ -2962,10 +2962,10 @@ fn obj_08_obj_11_parametric_shapes_keep_their_settings_in_odt() {
         panic!("{:?}", star.kind);
     };
     assert_eq!(shape, "non-primitive");
-    assert_eq!(*view_box, Some((0.0, 0.0, 5000.0, 4000.0)));
+    assert_eq!(*view_box, Some((0.0, 0.0, 50000.0, 40000.0)));
     let path = path.as_deref().unwrap();
     assert!(
-        path.starts_with("M 2500 0 L ") && path.ends_with(" Z N"),
+        path.starts_with("M 25000 0 L ") && path.ends_with(" Z N"),
         "{path}"
     );
     assert_eq!(path.matches('L').count(), 13, "{path}");
@@ -3163,6 +3163,211 @@ fn obj_31_connection_lines_keep_the_shapes_they_join_in_odt() {
     assert_eq!(back.iter().map(|l| l.0.0).collect::<Vec<_>>(), kinds);
     assert_eq!(back[0].1, (Some(0), Some(1)));
     assert_eq!(back, kept);
+}
+
+/// A line, joined to nothing, that is turned or flipped shows in the same
+/// place when the file opens again: ODF keeps its ends alone.
+#[test]
+fn obj_29_a_line_that_is_turned_or_flipped_shows_as_it_was_after_odt() {
+    use desk_model::{Anchor, Connection, ConnectionKind, Frame, Length, Object, Shape};
+    let line = |kind| {
+        Shape::Connection(Connection {
+            kind,
+            bend: Length::from_points(match kind {
+                ConnectionKind::Straight => 0,
+                _ => 30,
+            }),
+            ..Connection::default()
+        })
+    };
+    let (across, down) = (
+        ConnectionKind::Corner { down: false },
+        ConnectionKind::Corner { down: true },
+    );
+    let shapes = [
+        Shape::Line { rising: false },
+        Shape::Line { rising: true },
+        line(ConnectionKind::Straight),
+        line(ConnectionKind::Curved),
+        line(across),
+        line(down),
+    ];
+    let mut editor = desk_model::Editor::new(Document::new_word_processing());
+    editor
+        .edit("Lines", |edit| {
+            for shape in &shapes {
+                for (h, v) in [(false, false), (true, false), (false, true), (true, true)] {
+                    for rotation in [0, 3_000, 9_000, 18_000, 27_000, 33_000] {
+                        // The pieces of a corner go along the page.
+                        let corner = [line(across), line(down)].contains(shape);
+                        if corner && rotation % 9_000 != 0 {
+                            continue;
+                        }
+                        let (frame, shape) = match shape {
+                            Shape::Connection(line) => {
+                                let (frame, line) = line.between((200.0, 300.0), (320.0, 370.0));
+                                (frame, Shape::Connection(line))
+                            }
+                            line => (Frame::from_pt(200.0, 300.0, 120.0, 70.0), line.clone()),
+                        };
+                        let mut object = Object::new(edit.new_id(), shape.into(), frame);
+                        object.anchor = Anchor::Page(0);
+                        (object.flip_horizontal, object.flip_vertical) = (h, v);
+                        object.rotation = rotation;
+                        edit.add_object(object)?;
+                    }
+                }
+            }
+            Ok(())
+        })
+        .unwrap();
+    // The places on the page that a line goes through, from its start.
+    let shown = |o: &Object| -> Vec<(f64, f64)> {
+        let (w, h) = (o.frame.width.to_pt(), o.frame.height.to_pt());
+        let desk_model::ObjectKind::Shape(shape) = &o.kind else {
+            panic!("{:?} is a shape", o.kind);
+        };
+        let points: Vec<(f64, f64)> = match o.line_ends_in(w, h) {
+            // With its flips in its ends.
+            Some((a, b)) => vec![a, b],
+            None => desk_model::flattened(&shape.outline(w, h))
+                .into_iter()
+                .flat_map(|(a, b)| [a, b])
+                .map(|(x, y)| {
+                    (
+                        if o.flip_horizontal { w - x } else { x },
+                        if o.flip_vertical { h - y } else { y },
+                    )
+                })
+                .collect(),
+        };
+        let (sin, cos) = (f64::from(o.rotation) / 100.0).to_radians().sin_cos();
+        let (cx, cy) = (o.frame.x.to_pt() + w / 2.0, o.frame.y.to_pt() + h / 2.0);
+        points
+            .into_iter()
+            .map(|(x, y)| (x - w / 2.0, y - h / 2.0))
+            .map(|(x, y)| (cx + x * cos + y * sin, cy - x * sin + y * cos))
+            .collect()
+    };
+    let document = editor.document().clone();
+    let read = read_odt(&write_odt(&document).unwrap()).unwrap();
+    assert_eq!(read.objects().len(), document.objects().len());
+    for (before, after) in document.objects().iter().zip(read.objects().iter()) {
+        let (a, b) = (shown(before), shown(after));
+        let near = a.len() == b.len()
+            && a.iter()
+                .zip(&b)
+                .all(|(p, q)| (p.0 - q.0).abs() < 0.1 && (p.1 - q.1).abs() < 0.1);
+        assert!(near, "{before:?}\nshows at {a:?}\nand then at {b:?}");
+    }
+}
+
+/// A group that is turned or flipped is so when the file opens again, a
+/// group in it too, with each of its objects where it showed.
+#[test]
+fn obj_30_a_group_keeps_its_turn_and_its_flips_in_odt() {
+    use desk_model::{Anchor, Frame, Object, Shape};
+    let mut editor = desk_model::Editor::new(Document::new_word_processing());
+    editor
+        .edit("Group", |edit| {
+            let add = |edit: &mut desk_model::Edit, x, y, w, h, rotation| {
+                let frame = Frame::from_pt(x, y, w, h);
+                let mut object = Object::new(edit.new_id(), Shape::Rectangle.into(), frame);
+                object.anchor = Anchor::Page(0);
+                object.rotation = rotation;
+                let id = object.id;
+                edit.add_object(object).map(|()| id)
+            };
+            let a = add(edit, 100.0, 200.0, 60.0, 40.0, 0)?;
+            let b = add(edit, 200.0, 220.0, 30.0, 90.0, 2_000)?;
+            let inner = edit.group_objects(&[a, b])?.unwrap();
+            edit.rotate_objects(&[inner], 4_500)?;
+            edit.flip_objects(&[inner], true)?;
+            let c = add(edit, 300.0, 400.0, 50.0, 50.0, 0)?;
+            let outer = edit.group_objects(&[inner, c])?.unwrap();
+            edit.rotate_objects(&[outer], 3_300)?;
+            edit.flip_objects(&[outer], false)
+        })
+        .unwrap();
+    // Each group and object as it shows on the page, in order.
+    fn shown(object: &Object, out: &mut Vec<(i32, bool, bool, [i64; 4])>) {
+        let f = object.frame;
+        out.push((
+            object.rotation,
+            object.flip_horizontal,
+            object.flip_vertical,
+            [f.x, f.y, f.width, f.height].map(|l| (l.to_pt() * 20.0).round() as i64),
+        ));
+        for member in object.loosened() {
+            shown(&member, out);
+        }
+    }
+    let all = |document: &Document| {
+        let mut out = Vec::new();
+        for object in document.objects().iter() {
+            shown(object, &mut out);
+        }
+        out
+    };
+    let document = editor.document().clone();
+    let read = read_odt(&write_odt(&document).unwrap()).unwrap();
+    let (before, after) = (all(&document), all(&read));
+    assert_eq!(before.len(), 5);
+    let what = |all: &[(i32, bool, bool, _)]| -> Vec<_> {
+        all.iter().map(|&(r, h, v, _)| (r, h, v)).collect()
+    };
+    assert_eq!(what(&after), what(&before));
+    for (a, b) in after.iter().zip(&before) {
+        let near = a.3.iter().zip(b.3).all(|(a, b)| (a - b).abs() <= 1);
+        assert!(near, "{after:?}\nwas {before:?}");
+    }
+}
+
+/// The objects of a group keep their titles and captions, in a text box
+/// too.
+#[test]
+fn b124_the_titles_and_captions_of_the_objects_of_a_group_are_kept_in_odt() {
+    use desk_model::{Anchor, Frame, Object, ObjectKind, Shape, TextBox};
+    let document = Document::new_word_processing();
+    let style = document.styles().default_paragraph();
+    let mut editor = desk_model::Editor::new(document);
+    editor
+        .edit("Group", |edit| {
+            let mut ids = Vec::new();
+            let mut words = || {
+                let paragraph = Paragraph::from_runs(
+                    edit.new_id(),
+                    style,
+                    desk_model::ParaAttrs::default(),
+                    [desk_model::Run::new("Words")],
+                )
+                .unwrap();
+                ObjectKind::TextBox(TextBox::new([paragraph].into(), desk_model::Length::ZERO))
+            };
+            let kinds = [words(), Shape::Rectangle.into(), words()];
+            for (i, kind) in kinds.into_iter().enumerate() {
+                let id = edit.new_id();
+                let frame = Frame::from_pt(100.0, 100.0 + 90.0 * i as f64, 80.0, 40.0);
+                let mut object = Object::new(id, kind, frame);
+                object.anchor = Anchor::Page(0);
+                object.flip_vertical = i == 2;
+                edit.add_object(object)?;
+                edit.show_caption(id, true, true)?;
+                ids.push(id);
+            }
+            edit.group_objects(&ids)
+        })
+        .unwrap();
+    let read = read_odt(&write_odt(editor.document()).unwrap()).unwrap();
+    let group = read.objects().iter().next().unwrap();
+    for member in group.members() {
+        let title = member.shown_caption(true).expect("it has a title");
+        assert_eq!(title.paragraphs[0].text(), "Title");
+        let text: String = member.paragraphs().map(|p| p.text().to_owned()).collect();
+        let has_text = matches!(member.kind, ObjectKind::TextBox(_));
+        assert_eq!(text, if has_text { "Words" } else { "" });
+    }
+    assert_eq!(group.members().len(), 3);
 }
 
 /// Connectors as LibreOffice writes them, with no type and with a path of
@@ -3521,10 +3726,10 @@ fn obj_30_obj_34_a_turned_group_is_saved_with_its_objects_turned() {
     keep("obj-turned-group.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
     let group = read.objects().iter().next().unwrap();
-    let ObjectKind::Group(children) = &group.kind else {
-        panic!("{:?}", group.kind);
-    };
-    let centers: Vec<(i64, i64, i32)> = children
+    // The group is turned too, and its objects are where they show.
+    assert_eq!(group.rotation, 9_000);
+    let centers: Vec<(i64, i64, i32)> = group
+        .loosened()
         .iter()
         .map(|o| {
             let f = o.frame;

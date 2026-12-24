@@ -957,6 +957,7 @@ mod tests {
             ],
             notes: Vec::new(),
             objects: Vec::new(),
+            from: editor.document().clone(),
         };
         let written = write_html(&fragment);
         // The elements alone, without their styles.
