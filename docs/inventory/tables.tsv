@@ -155,24 +155,24 @@ T151	3.9 Text and styles	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online
 T152	3.9 Text and styles	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation
 T153	3.9 Text and styles	Equations 🧩 (in '09)	Different	15.4	D-001	In	Done	-	C2	LaTeX/MathML equations
 T154	3.9 Text and styles	Links on text and objects	Different	15.4	D-001	In	Started	-	C3	Links of Writer; phone and another sheet are missing
-T155	3.10 Objects: images, shapes, media	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Images of Writer (without SVG and HEIC)
-T156	3.10 Objects: images, shapes, media	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C2	That of the 15 uses AI; the Instant Alpha of Writer holds
+T155	3.10 Objects: images, shapes, media	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	PNG, JPEG, SVG, HEIC and PDF, with the mask and Replace
+T156	3.10 Objects: images, shapes, media	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C2	That of the 15 uses AI; the Instant Alpha of Writer holds
 T157	3.10 Objects: images, shapes, media	Image adjustments	Different	15.4	D-001	In	Done	-	C2	Adjust Image of Writer
 T158	3.10 Objects: images, shapes, media	Image gallery	Only 15	15.4	D-001	In	Done	-	C2	Image gallery
 T159	3.10 Objects: images, shapes, media	AI for images 🤖🌐💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	AI for images
-T160	3.10 Objects: images, shapes, media	Shapes 🤖💲 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Shapes and pen of Writer; library and combining are missing
-T161	3.10 Objects: images, shapes, media	Edit points and curves	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Edit points of Writer
+T160	3.10 Objects: images, shapes, media	Shapes 🤖💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	The shape library, My Shapes, and shapes combined and broken apart
+T161	3.10 Objects: images, shapes, media	Edit points and curves	Equal	Equal in both	-	In	Done	-	C2	The points of a shape and the pen
 T162	3.10 Objects: images, shapes, media	Lines and connections	Equal	Equal in both	-	In	Done	the window changes (D-008)	C2	Connections of Writer, with the ten line ends and the ten patterns of iWork 16.0
 T163	3.10 Objects: images, shapes, media	3D objects (USDZ)	Only 15	15.4	D-001	In	Done	-	C2	A 3D object on a sheet, turned by its handle and played, as in Desk Writer
 T164	3.10 Objects: images, shapes, media	Drawings (Apple Pencil)	Only 15	15.4	D-001	In	Done	-	C2	Freehand drawing on a sheet, with the tools of Desk Writer
 T165	3.10 Objects: images, shapes, media	Sound and video	Different	15.4	D-001	In	Done	-	C2	Sound and movie of Writer, with recording and trimming
-T166	3.10 Objects: images, shapes, media	Borders, picture frames, shadow, reflection, opacity	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Object effects of Writer
-T167	3.10 Objects: images, shapes, media	Fill	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Fill of Writer
-T168	3.10 Objects: images, shapes, media	Object caption and title	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	Object caption and title
-T169	3.10 Objects: images, shapes, media	Object styles	Only 15	15.4	D-001	In	Started	the window changes (D-008)	C2	Object styles of Writer
-T170	3.10 Objects: images, shapes, media	Objects inside boxes and shapes	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	Objects inside boxes
-T171	3.10 Objects: images, shapes, media	Exact position, align, distribute, guides	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Align, rulers and guides of Writer; a guide belongs to its sheet
-T172	3.10 Objects: images, shapes, media	Layers, group, lock, rotate, flip	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Layers and groups of Writer
+T166	3.10 Objects: images, shapes, media	Borders, picture frames, shadow, reflection, opacity	Equal	Equal in both	-	In	Done	-	C2	Object effects of Writer
+T167	3.10 Objects: images, shapes, media	Fill	Different	15.4	D-001	In	Done	-	C2	Fill of Writer
+T168	3.10 Objects: images, shapes, media	Object caption and title	Only 15	15.4	D-001	In	Done	-	C2	Title and caption of an object, of a table and of a chart
+T169	3.10 Objects: images, shapes, media	Object styles	Only 15	15.4	D-001	In	Done	-	C2	Styles of objects, applied, made, updated and deleted; the text of a style and the place of a sample are B-300, in C3
+T170	3.10 Objects: images, shapes, media	Objects inside boxes and shapes	Only 15	15.4	D-001	In	Done	-	C2	An object in the text of a box or a shape
+T171	3.10 Objects: images, shapes, media	Exact position, align, distribute, guides	Equal	Equal in both	-	In	Done	-	C2	Align, rulers and guides of Writer; a guide belongs to its sheet
+T172	3.10 Objects: images, shapes, media	Layers, group, lock, rotate, flip	Equal	Equal in both	-	In	Done	-	C2	Layers and groups of Writer
 T173	3.11 Review and search	Find and replace	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C3	Search bar of Writer; searching in formulas is missing
 T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Missing	the window changes (D-008)	C3	Comments (phase 8)
 T175	3.11 Review and search	Author name and color	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C3	Author name and color

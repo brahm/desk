@@ -80,7 +80,7 @@ NS-0046	Edit	Paste and Preserve Style	-	In	NEST-04 T079	mapped	C4	-	planned	rule
 NS-0047	Edit	Paste Formula Results	Shift-Cmd-V	In	NFOR-13 T079	mapped	C4	-	planned	rule	-	-
 NS-0048	Edit	Delete	-	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
 NS-0049	Edit	Clear All	-	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
-NS-0050	Edit	Duplicate Selection	Cmd-D	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0050	Edit	Duplicate Selection	Cmd-D	In	NOBJ-12 T172	mapped	C2	Context menu and Search Commands > Duplicate (Ctrl+D)	same	test	-	editing/copies.rs and tests/ui/tables.py
 NS-0051	Edit	Select All	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
 NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Shift+Ctrl+A), in Search Commands	same	screen	-	-
 NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	Cmd-Return selects the table of the cell in Numbers; Desk Tables does it with Escape and has no Ctrl+Return
@@ -232,10 +232,10 @@ NS-0198	Format	Chart > Show Y Axis Name, Show Y Axis Labels, Show Y2 Axis Name, 
 NS-0199	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	NGRF-13 T121	mapped	C5	-	planned	rule	-	-
 NS-0200	Format	Chart > Show Series Names, Show Series Value Labels	-	In	NGRF-14 NGRF-17 T122	mapped	C5	-	planned	rule	-	-
 NS-0201	Format	Shapes and Lines > Make Editable	-	In	NOBJ-10 T161	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	same	test	-	B-124-shapes-and-lines AC-30
-NS-0202	Format	Shapes and Lines > Reset Text and Object Handles	-	In	NOBJ-10 T160	mapped	C2	-	planned	rule	-	Active with a shape selected
-NS-0203	Format	Shapes and Lines > Break Apart	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
+NS-0202	Format	Shapes and Lines > Reset Text and Object Handles	-	In	NOBJ-10 T160	mapped	C2	Search Commands > Reset Text and Object Handles	same	test	-	B-168 AC-11 and VMI-04
+NS-0203	Format	Shapes and Lines > Break Apart	-	In	NXVI-72 T160	added	C2	Context menu of objects and Search Commands > Break Apart	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0204	Format	Shapes and Lines > Save to My Shapes	-	In	NXVI-73 T160	added	C2	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-23
-NS-0205	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
+NS-0205	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	NXVI-72 T160	added	C2	Unite Shapes, Intersect Shapes, Subtract Shapes and Exclude Shapes, in the Arrange tab and in Search Commands	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0206	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	NOBJ-10 T161	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 NS-0207	Format	Shapes and Lines > Change Line Type	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3. In Numbers it is active with a connection line selected, has no submenu, and each use turns the line from curved to angled and back
 NS-0208	Format	Image > Edit in Pixelmator Pro	-	Out	T159	-	-	-	out	rule	-	New in 16.0
@@ -243,7 +243,7 @@ NS-0209	Format	Image > Edit Mask, Reset Mask, Mask with Shape	-	In	NOBJ-09 T155	
 NS-0210	Format	Image > Generate from Image	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0211	Format	Image > Super Resolution	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0212	Format	Image > Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha; Restore Colors in the context menu	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
-NS-0213	Format	Movie > Optimize for iPhone and iPad	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	planned	rule	-	-
+NS-0213	Format	Movie > Optimize for iPhone and iPad	-	In	NOBJ-11 T165	mapped	C2	Movie tab > Optimize for Phones and Tablets	moved	test	-	B-124-media AC-5. It is off for a selection of another kind, as the tab does not show (PS-0272)
 NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the watermark of premium content
 NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Copy Style, inactive	planned	rule	-	-
 NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Paste Style, inactive	planned	rule	-	-
@@ -256,7 +256,7 @@ NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	C3	-	planned	r
 NS-0223	Format	Advanced > Create Table Style	-	In	NEST-06 T068	mapped	C4	-	planned	rule	-	-
 NS-0224	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	NXVI-80 T026	added	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	A text box takes it, and the text of a shape while it is typed
 NS-0225	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	An image, a movie or a sound takes it
-NS-0226	Format	Advanced > Set as Default Text Box Appearance	-	In	NMOD-04 T026 T169	mapped	C1 C2	-	planned	rule	-	-
+NS-0226	Format	Advanced > Set as Default Text Box Appearance	-	In	NMOD-04 T026 T169	mapped	C1 C2	Search Commands and Style Commands > Set as Default Text Box Appearance	same	test	-	B-168 AC-10
 NS-0227	Arrange	Bring Forward	Option-Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	Arrange > Bring Forward (Search Commands)	same	test	-	B-124 on every surface
 NS-0228	Arrange	Bring to Front	Shift-Cmd-F	In	NOBJ-12 T172	mapped	C2	Arrange > Bring to Front (Search Commands)	same	test	-	B-124 on every surface
 NS-0229	Arrange	Send Backward	Option-Shift-Cmd-B	In	NOBJ-12 T172	mapped	C2	Arrange > Send Backward (Search Commands)	same	test	-	B-124 on every surface
@@ -338,24 +338,24 @@ NS-0304	Menus: a chart	Format > Chart: Chart Type; Edit Chart Data…; Show Titl
 NS-0305	Menus: a shape	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects, Flip Horizontally, Flip Vertically and Lock are active	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
 NS-0306	Menus: a shape	Format > Font: all its items are active	-	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	-
 NS-0307	Menus: a shape	Format > Text: the four alignments and Increase Indent Level are active; Auto-Align Table Cell is not	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0308	Menus: a shape	Format > Shapes and Lines: Make Editable, Reset Text and Object Handles and Save to My Shapes are active; Break Apart, the four operations, the three kinds of point and Change Line Type are not	-	In	NOBJ-10 T160 T161	mapped	C2	-	planned	rule	-	-
-NS-0309	Menus: a shape	Format > Image: Mask with Shape alone is active	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
-NS-0310	Menus: a shape	Format > Advanced: Create Shape Style is active; the two placeholders and Set as Default Text Box Appearance are not	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	The two placeholders are off for a shape. The two others wait for the styles of objects (T169)
+NS-0308	Menus: a shape	Format > Shapes and Lines: Make Editable, Reset Text and Object Handles and Save to My Shapes are active; Break Apart, the four operations, the three kinds of point and Change Line Type are not	-	In	NOBJ-10 T160 T161	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-11
+NS-0309	Menus: a shape	Format > Image: Mask with Shape alone is active	-	In	NOBJ-09 T155	mapped	C2	Mask with Shape is off for a shape	by decision	test	-	The submenu of Numbers opens, and its items act on an image alone. Desk turns off a command that would do nothing (PXV-62, D-086)
+NS-0310	Menus: a shape	Format > Advanced: Create Shape Style is active; the two placeholders and Set as Default Text Box Appearance are not	-	In	NXVI-77 T169	added	C2	New Style from Selection is on; the placeholders and Set as Default Text Box Appearance are off	same	test	-	B-168 AC-10 and AC-11
 NS-0311	Menus: two shapes	Arrange: Group becomes active; the six Align Objects items are active; Distribute Objects needs three objects	-	In	NOBJ-12 T171 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
 NS-0312	Menus: two shapes	Format: Copy Style is inactive with two objects	-	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
-NS-0313	Menus: two shapes	Format > Shapes and Lines: Unite, Intersect, Subtract and Exclude Shapes become active	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
+NS-0313	Menus: two shapes	Format > Shapes and Lines: Unite, Intersect, Subtract and Exclude Shapes become active	-	In	NXVI-72 T160	added	C2	The same rules of the commands	same	test	-	B-168 AC-9 and AC-11
 NS-0314	Menus: a group	The Format sidebar shows Arrange alone, with Title and Caption at its end	-	In	NOBJ-12 NXVI-76 T168 T172	added	C2	The title Group, the content of the Arrange tab, and Title and Caption at the end	same	test	-	B-124 AC-4
 NS-0315	Menus: a group	Arrange: Ungroup is active, Group is not	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
-NS-0316	Menus: a group	Format > Shapes and Lines: every item is inactive; Copy Style is inactive	-	In	NOBJ-10 T160	mapped	C2	-	planned	rule	-	-
+NS-0316	Menus: a group	Format > Shapes and Lines: every item is inactive; Copy Style is inactive	-	In	NOBJ-10 T160	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-11
 NS-0317	Menus: text being edited in a shape	Edit: Undo Typing; Cut, Copy, Paste, Paste and Match Style, Delete, Deselect All and Select Parent are active; Duplicate Selection is not	-	In	NOBJ-01 T132	mapped	C3	-	planned	rule	-	-
 NS-0318	Menus: text being edited in a shape	Insert: Line Break, Column Break, Page Number, Page Count, Date & Time and Highlight become active	-	In	NOBJ-05 NVMI-03 NXVI-62 T143 T147	added	C3	-	planned	rule	-	-
 NS-0319	Menus: text being edited in a shape	Format: Add Link (Webpage with Cmd-K, Email, Phone Number, Sheet) and Phonetic Guide Text… are active	-	In	NOBJ-06 NXVI-65 NXVI-64 T148 T154	added	C3	-	planned	rule	-	-
-NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C2	-	planned	rule	-	The text placeholder is on. The appearance of a text box waits for the styles of objects (T169)
+NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C2	Define as Text Placeholder is on; Set as Default Text Box Appearance is on with a text box selected as an object alone	differs	test	B-300	B-168 AC-10. What the command takes from the text of a shape is read with the text of a style (B-300, C3)
 NS-0321	Menus: an image	Arrange: as a shape, with the two Flip items	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
 NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape and Remove Background are active; Reset Mask and Reset Background wait for a mask or a removed background	-	In	NOBJ-09 T155 T156	mapped	C2	The same rules of the commands; Reset Mask waits for a mask, and Restore Colors for a color taken out	same	test	-	B-124-images AC-9 and AC-13
 NS-0323	Menus: an image	Format > Image > Mask with Shape: Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Star, Polygon	-	In	NXVI-70 T155	added	C2	Arrange > Mask with Shape, with the same twelve shapes	same	test	-	B-124-images AC-11
-NS-0324	Menus: an image	Format > Movie: Optimize for iPhone and iPad is inactive with an image	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
-NS-0325	Menus: an image	Format > Advanced: Create Image Style; Define as Media Placeholder (active)	-	In	NMOD-06 NXVI-77 T026 T169	added	C2	-	planned	rule	-	The media placeholder is on. The style of an image waits for the styles of objects (T169)
+NS-0324	Menus: an image	Format > Movie: Optimize for iPhone and iPad is inactive with an image	-	In	NOBJ-11 T165	mapped	C2	The Movie tab, which has the command, does not show	same	test	-	tests/ui/inspector.py
+NS-0325	Menus: an image	Format > Advanced: Create Image Style; Define as Media Placeholder (active)	-	In	NMOD-06 NXVI-77 T026 T169	added	C2	New Style from Selection and Define as Media Placeholder are on	same	test	-	B-168 AC-10 and AC-11
 NS-0326	Menus: a connection line	Format > Shapes and Lines: Change Line Type alone is active	-	In	NOBJ-12 T162	mapped	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 NS-0327	Menus: a connection line	Format gains the Sheet submenu when the object is on a sheet	-	In	NTAB-04 T039	mapped	done	The context menu of the tab of the sheet (Rename…, Duplicate, Move Left, Move Right, Delete)	moved	screen	B-136	Desk has no Format menu (D-022); Tab Color and Hide are rows of their own
 NS-0328	Menus: a pivot table	Edit, a value cell: Copy, Copy Snapshot, Paste, Paste and Match Style, Duplicate Selection, Select All, Deselect All and Select Parent are active; Cut, Delete, Clear All, Paste Formula Results and Edit Cell as Formula are not	-	In	NGNM-10 NXVI-42 T001 T101	added	C1 T3	-	planned	rule	-	-
@@ -374,7 +374,7 @@ NS-0340	Menus: a table with categories	Organize: Apply Sort Rules, Sort Values, 
 NS-0341	Menus: a table with categories	Organize: with a summary in the group row, Sort Values becomes Sort Summaries > the category (the function) in Ascending or Descending Order	-	In	NXVI-34 T001 T100	added	C1 T3	-	planned	rule	-	-
 NS-0342	Format: Table	Table Styles: 6 thumbnails a page, 2 pages	-	In	NINT-12 NEST-01 NEST-02 T007 T068	mapped	C4	Format pane > Table > Table Styles: thumbnails of the six styles	differs	screen	B-136	Numbers has twelve styles in two pages
 NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	done	Format pane > Table > Title, off in a new table	differs	screen	B-136	The table of the Blank template of Numbers shows its title; that of Desk hides it
-NS-0344	Format: Table	Table Options: Caption checkbox	-	In	NXVI-14 T168	added	C2	-	planned	rule	-	-
+NS-0344	Format: Table	Table Options: Caption checkbox	-	In	NXVI-14 T168	added	C2	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0345	Format: Table	Headers & Footer: three menus (header columns, header rows, footer rows)	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer: Header Rows, Header Columns, Footer Rows, each with − and +	same	screen	-	A new table has 1, 1 and 0 in both; each menu of Numbers also holds Freeze, which Desk lacks (T055)
 NS-0346	Format: Table	Rows and Columns: two fields with arrows	-	In	NTAB-16 NTAB-18 T057	mapped	C4	Format pane > Table > Rows and Columns: Rows 45, Columns 13	differs	screen	B-136	The table of the Blank template of Numbers has 22 rows and 7 columns; that of Desk has 45 and 13
 NS-0347	Format: Table	Table Font Size: smaller and larger buttons	-	In	NXVI-15 T067	added	C4	-	planned	rule	-	-
@@ -424,7 +424,7 @@ NS-0389	Format: Cell	Custom format, Date & Time: the token menus (day of month 5
 NS-0390	Format: Cell	Custom format, Date & Time: the tokens with no menu (era, week of month, weekday in month, AM/PM)	-	In	NCEL-20 T086	mapped	C4	-	planned	rule	-	-
 NS-0391	Format: Cell	Custom format, Text: the token of the text of the cell, and Include cell text in format	-	In	NCEL-19 T086	mapped	C4	-	planned	rule	-	-
 NS-0392	Format: Cell	Custom format: the sample at the right shows the format on 1,234, on 5 January 2014 or on Sample Text	-	In	NCEL-19 NCEL-20 T086	mapped	C4	-	planned	rule	-	-
-NS-0393	Format: Cell	Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	NCEL-07 NTAB-10 T167	mapped	C2	Format pane > Cell > Cell Fill, inactive	planned	rule	-	-
+NS-0393	Format: Cell	Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	NCEL-07 NTAB-10 T167	mapped	C4	Cell tab > Cell Fill: one colour	differs	test	B-122	The gradient and image fills of a cell come with the tables, in C4 (T062); those of an object are the same (T167)
 NS-0394	Format: Cell	Border: the grid of nine buttons that choose the borders	-	In	NCEL-09 NTAB-13 T065	differs	C4	Format pane > Cell > Cell Borders, inactive	planned	rule	B-141	NTAB-13 chooses the borders with the Borders button or in a mode of the table; 16.0 has a grid of nine buttons
 NS-0395	Format: Cell	Border: Border Styles menu (Recents; Selected Styles, those of the borders selected; Table Styles, the seven of the style of the table; Default Style; No Border)	-	In	NXVI-21 T065	added	C4	-	planned	rule	-	-
 NS-0396	Format: Cell	Border: line style menu (solid, dashed, dotted, No Border), colour and width	-	In	NCEL-09 T065	mapped	C4	-	planned	rule	-	-
@@ -480,7 +480,7 @@ NS-0444	Sheet pane	Delete Sheet button	-	In	NTAB-02 T039	mapped	done	Context men
 NS-1748	Sheet pane	Reverse Sheet Direction: a label with a button	-	In	NGNM-08 NXVI-10 T044	added	T1	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows at once, with Numbers open, and the arrows of the button turn when the sheet is reversed
 NS-0445	Format: Chart	Chart Styles: 6 thumbnails a page, 2 pages	-	In	NXVI-48 T127	added	C5	-	planned	rule	-	-
 NS-0446	Format: Chart	Chart Options: Title, Legend, Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
-NS-0447	Format: Chart	Chart Options: Caption	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
+NS-0447	Format: Chart	Chart Options: Caption	-	In	NXVI-76 T168	added	C2	Chart tab > Chart: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0448	Format: Chart	Chart Options: Hidden Data	-	In	NGRF-06 T118	mapped	C5	-	planned	rule	-	-
 NS-0449	Format: Chart	Chart Font: family, typeface, smaller and larger buttons	-	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-0450	Format: Chart	Chart Colors: the button with the palette	-	In	NGRF-14 T126	mapped	C5	-	planned	rule	-	-
@@ -546,10 +546,10 @@ NS-0509	Format: other charts	Donut: Segments has Data, Labels, Value Data Format
 NS-0510	Format: other charts	Donut: Inner Radius, a slider and a field in percent	-	In	NXVI-51 T130	added	C5	-	planned	rule	-	-
 NS-0511	Format: other charts	The mode Edit Data References: the bar at the foot with Plot Rows as Series or Plot Columns as Series, the hint and Done	-	In	NGRF-04 NGRF-05 T117	differs	C5	-	planned	rule	B-141	NGRF-04 has a dark frame over the cells with a button that swaps rows and columns; 16.0 has a mode with a bar at the foot of the window
 NS-0512	Format: other charts	The mode Edit Data References: the column tabs take the colour of the series and an arrow with the menu of the series	-	In	NGRF-04 T117	mapped	C5	-	planned	rule	-	-
-NS-0513	Format: shape	Eight handles to resize; a new shape is 100 by 100 points	-	In	NOBJ-10 NOBJ-12 T160	mapped	C2	-	planned	rule	-	-
+NS-0513	Format: shape	Eight handles to resize; a new shape is 100 by 100 points	-	In	NOBJ-10 NOBJ-12 T160	mapped	C2	Eight square handles; a new shape is 100 by 100 points	same	test	-	B-170 and editing/objects.rs
 NS-0514	Format: shape	Style: Shape Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Blue, Green, Orange, Red Outline, Gray; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
-NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166 T167	mapped	C2	-	planned	rule	-	-
-NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
+NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166 T167	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	-	planned	rule	-	-
 NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
@@ -560,11 +560,11 @@ NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	-	pl
 NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
 NS-0525	Format: text box	Text > Layout: Paragraph Borders, Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-0526	Format: text box	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	The list goes on past what the screen showed
-NS-0527	Format: image	Eight handles	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
+NS-0527	Format: image	Eight handles	-	In	NOBJ-09 T155	mapped	C2	Eight square handles	same	test	-	The same handles of every object
 NS-0528	Format: image	Style: Image Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
-NS-0529	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	-	planned	rule	-	-
-NS-0530	Format: image	Style: Title, Caption	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
-NS-0531	Format: image	Image: File Info with the name and Replace	-	In	NOBJ-09 T155	mapped	C2	-	planned	rule	-	-
+NS-0529	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	Stroke, Shadow, Reflection and Opacity, with no Fill	same	test	-	B-233-inspector-panes AC-5
+NS-0530	Format: image	Style: Title, Caption	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-0531	Format: image	Image: File Info with the name and Replace	-	In	NOBJ-09 T155	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 NS-0532	Format: image	Image: Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	T159	-	-	-	out	rule	-	New in 16.0; inactive with no subscription
 NS-0533	Format: image	Image: Edit Mask	-	In	NOBJ-09 T155	mapped	C2	Image tab > Edit Mask	same	test	-	B-124-images AC-14
 NS-0534	Format: image	Image: Remove Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
@@ -578,9 +578,9 @@ NS-0541	Format: image gallery	The object says to drag images to it and has a but
 NS-0542	Format: image gallery	Gallery: Appearance (Title; Caption, one for each image or the same for all); the list Images	-	In	NXVI-68 T158	added	C2	Gallery tab: Title, Caption and Caption Text; the list Images	same	test	-	B-124-images AC-22
 NS-0543	Format: image gallery	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
 NS-1707	Format: movie, audio, web video	Movie: the tabs Style, Movie and Arrange	-	In	NOBJ-11 T165	mapped	C2	Style, Movie and Arrange	same	test	-	B-124-media AC-1
-NS-1708	Format: movie, audio, web video	Movie > Style: Movie Styles, six thumbnails a page in two pages	-	In	NOBJ-11 NXVI-77 T165 T169	added	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
-NS-1709	Format: movie, audio, web video	Movie > Style: Border (a colour and the menu No Border, Line, Picture Frame); Shadow; Reflection; Opacity	-	In	NOBJ-11 NOBJ-13 T165 T166	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
-NS-1710	Format: movie, audio, web video	Movie > Style: Title, with the menu of its place, and Caption	-	In	NOBJ-11 NXVI-76 T165 T168	added	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
+NS-1708	Format: movie, audio, web video	Movie > Style: Movie Styles, six thumbnails a page in two pages	-	In	NOBJ-11 NXVI-77 T165 T169	added	C3	-	absent	code	B-126	A movie has no Movie Styles, as in Desk Writer (PS-1606); they come with the styles, in C3
+NS-1709	Format: movie, audio, web video	Movie > Style: Border (a colour and the menu No Border, Line, Picture Frame); Shadow; Reflection; Opacity	-	In	NOBJ-11 NOBJ-13 T165 T166	mapped	C2	Stroke, with Picture Frame, Shadow, Reflection and Opacity	same	test	-	B-233-inspector-panes AC-5
+NS-1710	Format: movie, audio, web video	Movie > Style: Title, with the menu of its place, and Caption	-	In	NOBJ-11 NXVI-76 T165 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-1711	Format: movie, audio, web video	Movie > Movie: File Info, with the name of the file and a folder button that replaces it	-	In	NOBJ-11 T165	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 NS-1712	Format: movie, audio, web video	Movie > Movie: Controls (rewind, play, fast forward); Volume, a slider	-	In	NOBJ-11 T165	mapped	C2	Controls: Rewind, Play, which is Pause while it plays, and Fast Forward; Volume, a slider	same	test	-	B-124-media AC-11. How far they go is read on the Mac (B-292)
 NS-1713	Format: movie, audio, web video	Movie > Movie: Edit Movie, closed at first: Trim, a bar with two ends and the start and end times to the thousandth of a second; Poster Frame, a slider with its time	-	In	NOBJ-11 T165	mapped	C2	Edit Movie, closed at first: Trim, Start, Stop and Poster Frame	same	test	-	B-124-media AC-3 to AC-6
@@ -607,7 +607,7 @@ NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	
 NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Default Spacing; the table of Stops, Alignment and Leader; + and −)	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
 NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line
-NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
+NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	Tabs Style and Arrange	same	test	-	tests/ui/inspector.py
 NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
 NS-0561	Format: line	Style: Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	Shadow, Reflection, Opacity	same	test	-	The Style tab is the same in the three apps
@@ -643,10 +643,10 @@ NS-0587	Toolbar	Content Hub button	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0588	Toolbar	Table button: a popover of six kinds a page (headers of row and column; header row; no header; headers and footer; checklist; stocks) and six pages of colours	-	In	NTAB-05 NINT-07 T051	mapped	C4	The Table button opens the six styles, and each puts a table of 10 rows by 5 columns	differs	screen	B-136	No kinds with other headers in the popover of Desk, and one page of colors
 NS-0589	Toolbar	Chart button: a popover with the tabs 2D, 3D and Interactive, the kinds of each and six pages of colours	-	In	NGRF-01 NGRF-03 T116 T117	mapped	C5	The Chart button is there and inactive	planned	rule	-	-
 NS-0590	Toolbar	Text button: puts a text box	-	In	NOBJ-02 T132	mapped	C3	The Text Box button is there and inactive	planned	rule	-	-
-NS-0591	Toolbar	Shape button: a popover with Text, a line and a curve; nine basic shapes; Draw with Pen	-	In	NOBJ-10 T160 T161	mapped	C2	The Shape button is there and inactive	planned	rule	-	-
+NS-0591	Toolbar	Shape button: a popover with Text, a line and a curve; nine basic shapes; Draw with Pen	-	In	NOBJ-10 T160 T161	mapped	C2	The Shape button: Search Shapes, Categories, the shapes of the library, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)
 NS-0592	Toolbar	Shape button: Generate Shape and Browse Content Hub	-	Out	T159 T199	-	-	-	out	rule	-	New in 16.0
 NS-0593	Toolbar	The library of shapes by category, with search, that 15.4 had in this popover	-	Out	T160 T199	-	-	-	out	rule	-	In 16.0 the library is in the Content Hub, which needs an Apple Account and the network; Desk keeps a library of its own shapes (T160)
-NS-0594	Toolbar	Media menu button: Choose Photo or Video; Choose Music; Add Image Gallery; Record Audio; Choose…	-	In	NOBJ-09 NOBJ-11 NXVI-68 NXVI-71 T155 T158 T165	added	C2	The Media button is there and inactive	planned	rule	-	-
+NS-0594	Toolbar	Media menu button: Choose Photo or Video; Choose Music; Add Image Gallery; Record Audio; Choose…	-	In	NOBJ-09 NOBJ-11 NXVI-68 NXVI-71 T155 T158 T165	added	C2	The Media button: the Media Browser with Photos, Music, Movies and Add Folder…; Choose…, Image Gallery and Record Audio are in the Insert menu	by decision	rule	-	As mockup tables/65 draws it (D-064, D-103)
 NS-0595	Toolbar	Media menu button: Browse Content Hub; Generate Image; Generate Shape; Image Playground; Add Web Video	-	Out	T159 T165 T199	-	-	-	out	rule	-	-
 NS-0596	Toolbar	Media menu button: Take Photo, Scan Documents, Add Sketch from an iPhone	-	NA	T164	-	-	-	n/a	rule	-	Continuity Camera (D-005)
 NS-0597	Toolbar	Comment button	-	In	NCEL-11 T092 T174	mapped	C3	The Comment button is there and inactive	planned	rule	-	-
@@ -1215,18 +1215,18 @@ NS-1159	Context menu: sheet	The tab of the sheet: Cut Sheet, Copy Sheet, Paste S
 NS-1160	Context menu: sheet	The tab of the sheet: Delete	-	In	NTAB-02 T039	mapped	done	Context menu of the tab > Delete	same	test	-	-
 NS-1161	Context menu: sheet	The menu of Desk Tables for a tab: Move Left, Move Right	-	In	NTAB-03 T039	mapped	done	Context menu of the tab > Move Left, Move Right	by decision	rule	-	Items of Desk with no match in Numbers, where the tab is dragged: they give the keyboard a way (NGNM-04)
 NS-1162	Context menu: chart	Edit Chart Data…	-	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	-
-NS-1163	Context menu: chart	Bring to Front, Send to Back; Align Objects; Distribute Objects	-	In	NOBJ-12 T171 T172	mapped	C2	-	planned	rule	-	-
-NS-1164	Context menu: chart	Cut, Copy, Paste, Duplicate, Lock	-	In	NGRF-08 NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-1163	Context menu: chart	Bring to Front, Send to Back; Align Objects; Distribute Objects	-	In	NOBJ-12 T171 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
+NS-1164	Context menu: chart	Cut, Copy, Paste, Duplicate, Lock	-	In	NGRF-08 NOBJ-12 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 NS-1165	Context menu: chart	Copy as PDF, which pastes as an image	-	In	NXVI-57 T117	added	C5	-	planned	rule	-	-
 NS-1166	Context menu: chart	Show Title, Hide Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
-NS-1167	Context menu: shape, text, image	Shape: Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-1167	Context menu: shape, text, image	Shape: Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock	-	In	NOBJ-12 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 NS-1168	Context menu: shape, text, image	Shape: Add Link	-	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
-NS-1169	Context menu: shape, text, image	Shape: Make Editable; Break Apart; Save to My Shapes	-	In	NOBJ-10 NXVI-72 NXVI-73 T160 T161	added	C2	-	planned	rule	-	-
+NS-1169	Context menu: shape, text, image	Shape: Make Editable; Break Apart; Save to My Shapes	-	In	NOBJ-10 NXVI-72 NXVI-73 T160 T161	added	C2	Context menu > Arrange: Make Editable, Break Apart, Save to My Shapes…	same	test	-	B-168 AC-13
 NS-1170	Context menu: shape, text, image	Text selected: Look Up, Translate	-	Out	T152 T178	-	-	-	out	rule	-	-
 NS-1171	Context menu: shape, text, image	Text selected: Cut, Copy, Paste; Add Link	-	In	NOBJ-01 NOBJ-06 T132 T154	mapped	C3	-	planned	rule	-	-
 NS-1172	Context menu: shape, text, image	Text selected: Speech; AutoFill; Services	-	NA	-	-	-	-	n/a	rule	-	Of macOS
 NS-1173	Context menu: shape, text, image	Text selected: Show Writing Tools, Proofread, Rewrite; Add to Playground…	-	Out	T159 T179	-	-	-	out	rule	-	-
-NS-1174	Context menu: shape, text, image	Image: the items of a shape, and Add Link	-	In	NOBJ-12 NOBJ-06 T154 T172	mapped	C3 C2	-	planned	rule	-	-
+NS-1174	Context menu: shape, text, image	Image: the items of a shape, and Add Link	-	In	NOBJ-12 NOBJ-06 T154 T172	mapped	C3 C2	Context menu of objects, with the submenus of Arrange, and Add Link	same	test	-	B-168 AC-13
 NS-1175	Context menu: shape, text, image	Image: Edit Mask, Reset Mask; Replace	-	In	NOBJ-09 T155	mapped	C2	Context menu of objects: Edit Mask, Reset Mask and Replace Image…	same	test	-	B-124-images AC-1 and AC-9
 NS-1176	Context menu: shape, text, image	Image: Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-1177	Context menu: shape, text, image	Image: Remove Watermarks; Edit in Pixelmator Pro; Generate from Image; Super Resolution	-	Out	T159 T199	-	-	-	out	rule	-	-
@@ -1235,7 +1235,7 @@ NS-1179	Context menu: shape, text, image	Image gallery: Bring to Front, Send to 
 NS-1723	Context menu: shape, text, image	Movie: Bring to Front (inactive when it was read), Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Replace > Choose File	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	The same items, and Replace Movie…, with no Add Link	same	test	-	B-124-media AC-22. Replace has one choice, so it has no submenu
 NS-1724	Context menu: shape, text, image	Movie: Replace > Search Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-1725	Context menu: shape, text, image	Audio: the items of a movie, with no Replace	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	The same items, with no Replace	same	test	-	B-124-media AC-22
-NS-1726	Context menu: shape, text, image	Group: Group (inactive), Ungroup; Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Add Link > Webpage, Email, Phone Number, Sheet	-	In	NOBJ-12 NOBJ-06 NXVI-65 T154 T172	added	C3 C2	-	planned	rule	-	Read on the Mac on 17 December
+NS-1726	Context menu: shape, text, image	Group: Group (inactive), Ungroup; Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Add Link > Webpage, Email, Phone Number, Sheet	-	In	NOBJ-12 NOBJ-06 NXVI-65 T154 T172	added	C3 C2	Context menu of objects, with the submenus of Arrange, Group, Ungroup and Add Link	same	test	-	B-168 AC-13. The link to a sheet comes with the links, in C3 (T154)
 NS-1727	Context menu: shape, text, image	Movie, audio and group: Take Photo, Scan Documents, Add Sketch under the name of an iPhone	-	NA	-	-	-	-	n/a	rule	-	Continuity Camera (D-005)
 NS-1728	Context menu: a style thumbnail	Table style: Apply Table Style; Clear Overrides and Apply Style	-	In	NEST-02 T068	mapped	C4	-	planned	rule	-	Read on the Mac on 17 December
 NS-1182	Context menu: a style thumbnail	Table style: Create Style from Image, which makes a style with the colours of an image; an image dragged to the styles does the same	-	In	NEST-06 T068	differs	C4	-	planned	rule	B-141	The item was read on the screen and not run; NEST-06 makes a style from the table alone
@@ -1244,9 +1244,9 @@ NS-1184	Context menu: a style thumbnail	The + after the last table style adds th
 NS-1729	Context menu: a style thumbnail	Chart style: Apply Chart Style; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-48 T127	added	C5	-	planned	rule	-	Read on the Mac on 17 December
 NS-1730	Context menu: a style thumbnail	Chart style: the + after the last style; dragging to reorder	-	In	NXVI-48 T127	added	C5	-	planned	rule	-	The + was read on 17 December, on the second page of the styles, and it asks a question first, which has its own row. The dragging is from the guide of Numbers 16.0, and was tried on a table style alone
 NS-1753	Context menu: a style thumbnail	Chart style: the + asks Define chart style using, with All series styles and Only visible series styles, then Cancel and OK	-	In	NXVI-48 T127	added	C5	-	planned	rule	-	Read on 17 December on a column chart: the two choices showed the counts (6) and (1), the first was chosen, and OK added the thumbnail
-NS-1731	Context menu: a style thumbnail	Object style, on a shape: a first item that applies the style of the shape with its default text; Apply Shape Style Only; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	Read on the Mac on 17 December
-NS-1732	Context menu: a style thumbnail	Object style, on a movie: Apply Movie Style; Redefine Style from Selection; Delete Style	-	In	NOBJ-11 NXVI-77 T165 T169	added	C2	-	planned	rule	-	Read on the Mac on 17 December
-NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	The + was read on 17 December with a shape selected, on the second page of the styles: a click adds the thumbnail at once. The dragging is from the guide of Numbers 16.0, and was tried on a table style alone
+NS-1731	Context menu: a style thumbnail	Object style, on a shape: a first item that applies the style of the shape with its default text; Apply Shape Style Only; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-77 T169	added	C2	Menu of a sample: Apply, Redefine Style from Selection, Rename Style… and Delete Style	differs	test	B-300	The style holds no formatting of text, so Apply is Apply Shape Style Only; Create Style from Image is missing (B-300, C3)
+NS-1732	Context menu: a style thumbnail	Object style, on a movie: Apply Movie Style; Redefine Style from Selection; Delete Style	-	In	NOBJ-11 NXVI-77 T165 T169	added	C3	-	absent	code	B-126	A movie has no Movie Styles; they come with the styles, in C3
+NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	C2	The button New Style from Selection after the last style	differs	test	B-300	The samples do not change their order (B-300, C3)
 NS-1734	Link popover	A click on a text link, or on the round arrow badge at the lower right corner of an object with a link, opens a popover with the address, Edit and Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
 NS-1735	Link popover	Edit, and Add Link, show the popover of the link: Display (a text link alone), the Link menu (Webpage, Email, Phone Number, Sheet) and Remove	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
 NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
@@ -1313,7 +1313,7 @@ NS-1239	Guide: basics	Get started with Numbers	-	In	NINT-02 T001	mapped	C1	-	pla
 NS-1240	Guide: basics	What is Apple Creator Studio?; Subscribe to Apple Creator Studio; Apple Creator Studio features in Numbers	-	Out	T187	-	-	-	out	rule	-	New in 16.0 (D-004)
 NS-1241	Guide: basics	Use intelligence features	-	Out	T159 T179 T198	-	-	-	out	rule	-	New in 16.0 (D-004)
 NS-1242	Guide: basics	Use the assistant	-	Out	T198	-	-	-	out	rule	-	New in 16.0 (D-004)
-NS-1243	Guide: basics	Intro to images, charts, and other objects	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-1243	Guide: basics	Intro to images, charts, and other objects	-	In	NOBJ-12 T172	mapped	C2	The object buttons of the header bar and the Insert menu	same	test	-	tests/ui/tables.py
 NS-1244	Guide: basics	Create a spreadsheet	-	In	NINT-01 NDOC-01 T020	mapped	C1	-	planned	rule	-	-
 NS-1245	Guide: basics	Open or close spreadsheets	-	In	NDOC-04 NDOC-14 T016 T032	mapped	B1 T5	-	planned	rule	-	-
 NS-1246	Guide: basics	Personalize templates	-	In	NMOD-05 NMOD-06 T026	mapped	T5	-	planned	rule	-	Comes with the templates of Desk Tables (T5)
@@ -1345,7 +1345,7 @@ NS-1271	Guide: tables	Move rows and columns	-	In	NTAB-17 T058 T053	mapped	C4	-	p
 NS-1272	Guide: tables	Resize rows and columns	-	In	NTAB-21 T061	mapped	C4	-	planned	rule	-	-
 NS-1273	Guide: tables	Merge or unmerge cells	-	In	NCEL-08 T062	mapped	C4	-	planned	rule	-	-
 NS-1274	Guide: tables	Change how table text looks	-	In	NCEL-02 NXVI-15 T067	added	C4	-	planned	rule	-	-
-NS-1275	Guide: tables	Show, hide, or edit a table title	-	In	NTAB-09 NXVI-14 T064 T168	added	done C2	-	planned	rule	-	-
+NS-1275	Guide: tables	Show, hide, or edit a table title	-	In	NTAB-09 NXVI-14 T064 T168	added	done C2	Table tab > Title and Name	same	test	-	ntab_09 of editing/sheets.rs
 NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	added	C4	-	planned	rule	-	-
 NS-1277	Guide: tables	Use table styles	-	In	NEST-01 NEST-02 NEST-03 NEST-06 T068	mapped	C4	-	planned	rule	-	-
 NS-1278	Guide: tables	Resize, move, or lock a table	-	In	NTAB-08 T061 T070	mapped	C4	-	planned	rule	-	-
@@ -1410,25 +1410,25 @@ NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	In
 NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	-	planned	rule	-	The text background of More Text Options
 NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	-	planned	rule	-	-
 NS-1339	Guide: text	Add borders and rules (lines) to separate text	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
-NS-1340	Guide: objects	Add an image; Edit an image	-	In	NOBJ-09 NXVI-69 T155 T156 T157	added	C2	-	planned	rule	-	-
+NS-1340	Guide: objects	Add an image; Edit an image	-	In	NOBJ-09 NXVI-69 T155 T156 T157	added	C2	Insert > Choose…, the Media button, a drag and a paste; the Image tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-1341	Guide: objects	Add an image gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery, and the Gallery tab	same	test	-	B-124-images AC-22 to AC-25
-NS-1342	Guide: objects	Add and edit a shape; Draw a shape; Add and align text inside a shape	-	In	NOBJ-10 NOBJ-01 T132 T160 T161	mapped	C3 C2	-	planned	rule	-	-
-NS-1343	Guide: objects	Combine or break apart shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
-NS-1344	Guide: objects	Save a shape to the shapes library	-	In	NXVI-73 T160	added	C2	-	planned	rule	-	-
+NS-1342	Guide: objects	Add and edit a shape; Draw a shape; Add and align text inside a shape	-	In	NOBJ-10 NOBJ-01 T132 T160 T161	mapped	C3 C2	The Shape button, the Pen, Make Editable, and the text of a shape	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-1343	Guide: objects	Combine or break apart shapes	-	In	NXVI-72 T160	added	C2	Unite, Intersect, Subtract, Exclude and Break Apart	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-1344	Guide: objects	Save a shape to the shapes library	-	In	NXVI-73 T160	added	C2	Save to My Shapes…, and My Shapes in the Shape button	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-1345	Guide: objects	Add 3D objects	-	In	NXVI-75 T163	added	C2	Media button > Choose File…, or Insert > Choose…	same	test	-	-
-NS-1346	Guide: objects	Add lines and arrows	-	In	NOBJ-10 NOBJ-12 T162	mapped	C2	-	planned	rule	-	-
+NS-1346	Guide: objects	Add lines and arrows	-	In	NOBJ-10 NOBJ-12 T162	mapped	C2	Insert > Line, with the ends in the Style tab	same	test	-	B-124-shapes-and-lines AC-1 to AC-9
 NS-1347	Guide: objects	Animate, share, or save drawings	-	NA	T164	-	-	-	n/a	rule	-	Drawings come from an iPhone or iPad (D-005); T164 keeps the freehand drawing with the pointer
-NS-1348	Guide: objects	Add video and audio; Edit video and audio	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
+NS-1348	Guide: objects	Add video and audio; Edit video and audio	-	In	NOBJ-11 T165	mapped	C2	Insert > Choose…, the Media button, Record Audio, and the Movie and Sound tabs	same	test	-	B-124-media
 NS-1349	Guide: objects	Record audio	-	In	NXVI-71 T165	added	C2	Insert > Record Audio… opens a window with the time, the waveform and the button that records	same	test	-	B-124-media AC-15 to AC-20
-NS-1350	Guide: objects	Set movie and image formats	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	-
+NS-1350	Guide: objects	Set movie and image formats	-	In	NOBJ-11 T165	mapped	C2	Optimize Movies and Sounds, Optimize for Phones and Tablets, and Reduce File Size	same	test	-	B-268 and W119
 NS-1351	Guide: objects	Use rulers	-	In	NXVI-79 T171	added	C2	The rulers over and beside the sheet	same	test	-	B-124 AC-31 and AC-32
-NS-1352	Guide: objects	Position and align objects; Use alignment guides; Resize, rotate, and flip objects	-	In	NOBJ-12 T171 T172	mapped	C2	-	planned	rule	-	-
-NS-1353	Guide: objects	Place objects inside a text box or shape	-	In	NXVI-78 T170	added	C2	-	planned	rule	-	-
-NS-1354	Guide: objects	Layer, group, and lock objects	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
-NS-1355	Guide: objects	Change object transparency; Fill shapes and text boxes with color or an image; Add a reflection or shadow	-	In	NOBJ-13 T166 T167	mapped	C2	-	planned	rule	-	-
-NS-1356	Guide: objects	Add a border to an object or sheet	-	In	NOBJ-13 T043 T166	mapped	T1 C2	-	planned	rule	-	Numbers has no border of the sheet of its own: the guide draws it with a square shape with no fill, sized to the sheet (T043)
-NS-1357	Guide: objects	Add a caption or title	-	In	NXVI-76 T168	added	C2	-	planned	rule	-	-
-NS-1358	Guide: objects	Use object styles	-	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
+NS-1352	Guide: objects	Position and align objects; Use alignment guides; Resize, rotate, and flip objects	-	In	NOBJ-12 T171 T172	mapped	C2	Arrange tab, guides, handles, Rotate and Flip	same	test	-	b124_s110_s111_s112 and t171 of editing
+NS-1353	Guide: objects	Place objects inside a text box or shape	-	In	NXVI-78 T170	added	C2	An image pasted or inserted while the text of a box or a shape is edited	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-1354	Guide: objects	Layer, group, and lock objects	-	In	NOBJ-12 T172	mapped	C2	Arrange tab: Order, Group, Ungroup and Locked	same	test	-	b124_s110_s111_s112 of editing/objects.rs
+NS-1355	Guide: objects	Change object transparency; Fill shapes and text boxes with color or an image; Add a reflection or shadow	-	In	NOBJ-13 T166 T167	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-1356	Guide: objects	Add a border to an object or sheet	-	In	NOBJ-13 T043 T166	mapped	T1 C2	Stroke in the Style tab	same	test	-	Numbers has no border of the sheet of its own: the guide draws it with a square shape with no fill, sized to the sheet (T043)
+NS-1357	Guide: objects	Add a caption or title	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+NS-1358	Guide: objects	Use object styles	-	In	NXVI-77 T169	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
 NS-1359	Guide: review and files	Look up words	-	Out	T178	-	-	-	out	rule	-	-
 NS-1360	Guide: review and files	Find and replace text	-	In	NOBJ-08 NFOR-15 T173	mapped	C3	-	planned	rule	-	-
 NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	mapped	C3	-	planned	rule	-	-
@@ -1602,11 +1602,11 @@ NS-1528	Keys: Objects	Select or deselect additional objects	Cmd-click or Shift-c
 NS-1529	Keys: Objects	Move selected objects	Drag	In	NOBJ-12 NGNM-11 T172	mapped	C2	Drag	same	test	-	B-124, tested on a sheet and on a slide
 NS-1530	Keys: Objects	Move the selected object one point	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	An arrow key	same	test	-	B-124, tested on a sheet and on a slide
 NS-1531	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and an arrow key	same	test	-	B-124, tested on a sheet and on a slide
-NS-1532	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	The guide lists the move by a point and by a screen pixel with the same key
-NS-1533	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	-	planned	rule	-	-
+NS-1532	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	An arrow key moves it one point	same	test	-	b124_t172_s111_s112 of editing/objects.rs. The guide lists the move by a point and by a screen pixel with the same key
+NS-1533	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and an arrow key move it ten points	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 NS-1534	Keys: Objects	Copy the graphic style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-1535	Keys: Objects	Paste the graphic style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
-NS-1536	Keys: Objects	Apply the shape style, but not the text style	Press Option and click a shape or text box style in the sidebar	In	NXVI-77 T169	added	C2	-	planned	rule	-	-
+NS-1536	Keys: Objects	Apply the shape style, but not the text style	Press Option and click a shape or text box style in the sidebar	In	NXVI-77 T169	added	C2	-	absent	code	B-300	A style holds no formatting of text, so there is nothing to leave out (B-300, C3)
 NS-1537	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
 NS-1538	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
 NS-1539	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
@@ -1669,7 +1669,7 @@ NS-1595	Keys: Tables	Select a table from a cell selection	Cmd-Return	In	NTAB-13 
 NS-1596	Keys: Tables	Select the first cell in a selected table	Option-Return	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1597	Keys: Tables	Select all content in a table	Cmd-A	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1598	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	NCEL-01 NTAB-05 T051 T080	mapped	C4	Delete removes the table selected	same	test	-	The content of cells comes with phase T2
-NS-1599	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	NTAB-08 T171	mapped	C2	-	planned	rule	-	-
+NS-1599	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	NTAB-08 T171	mapped	C2	Shift+drag	same	test	-	Every object moves the same way (TAB-03)
 NS-1600	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1601	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1602	Keys: Tables	Copy cell style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
@@ -1687,8 +1687,8 @@ NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a
 NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	-	planned	rule	-	-
 NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
-NS-1617	Keys: Tables	Move the selected table one point	Press an arrow key	In	NTAB-08 T171	mapped	C2	-	planned	rule	-	-
-NS-1618	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	NTAB-08 T171	mapped	C2	-	planned	rule	-	-
+NS-1617	Keys: Tables	Move the selected table one point	Press an arrow key	In	NTAB-08 T171	mapped	C2	An arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
+NS-1618	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	NTAB-08 T171	mapped	C2	Shift and an arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 NS-1619	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	NTAB-08 NTAB-21 T061	mapped	C4	-	planned	rule	-	-
 NS-1620	Keys: Tables	Select the next cell or, if the last cell of a row is selected, add a new column	Tab	In	NTAB-14 T075	mapped	C4	Tab	same	presence	B-143	Listed in Keyboard Shortcuts; whether Tab in the last column adds a column was not run
 NS-1621	Keys: Tables	Select the previous cell	Shift-Tab	In	NTAB-14 T075	mapped	C4	Shift+Tab	same	presence	B-143	Listed in Keyboard Shortcuts; not run
@@ -1794,9 +1794,9 @@ NS-1697	Only in Numbers '09	Table > Show Reorganize Panel; Enable All Categories
 NS-1698	Only in Numbers '09	View > Show Print View, Show Layout	-	In	NINT-05 NIMP-01 T045	mapped	T1	-	planned	rule	-	In Numbers 16.0 the Print view opens with File > Print…. Read on the Lion VM on 17 December: the shortcuts are Option-Cmd-P and Shift-Cmd-L; File > Show Print View, the menu of the View button and a button of the bottom bar open the Print View too; Show Layout draws the boxes of the header, of the body and of the footer on each page
 NS-1699	Only in Numbers '09	View > New Inspector	-	In	NINT-09 T005	mapped	B1	One Inspector in the window	by decision	rule	-	Numbers '09 opens several Inspector windows; Numbers 16.0 and Desk have one pane (D-008)
 NS-1700	Only in Numbers '09	View > Show Document Warnings	-	In	NINT-15 T012	mapped	C3	-	planned	rule	-	Numbers 16.0 shows the warnings in a sheet when the file opens
-NS-1701	Only in Numbers '09	View > Show Media Browser, Show Colors, Show Adjust Image	-	In	NINT-14 T011 T157	mapped	C2	-	planned	rule	-	In Numbers 16.0 the Media button of the toolbar and the Image tab hold them
+NS-1701	Only in Numbers '09	View > Show Media Browser, Show Colors, Show Adjust Image	-	In	NINT-14 T011 T157	mapped	C2	The Media button, Colors… (Shift+Ctrl+C) and Image tab > Adjust Image…	by decision	rule	-	The windows of macOS are popovers and panes (D-024); Numbers 16.0 has them in the toolbar and in the Image tab too
 NS-1702	Only in Numbers '09	Share > Send via Mail > Numbers, Excel, PDF	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004, D-054); NIMP-12 is marked out of scope
 NS-1703	Only in Numbers '09	Insert > Table > Sums Checklist, the sixth kind of table	-	In	NTAB-05 T051	mapped	C4	-	planned	rule	-	Numbers 16.0 has five kinds: Headers, Basic, Plain, Sums and Checklist
 NS-1704	Only in Numbers '09	Edit > Find > Use Selection for Find, Jump to Selection	Cmd-E, Cmd-J	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	Not in the Find submenu of Numbers 16.0
-NS-1705	Only in Numbers '09	Format > Shape > Smooth Path, Sharpen Path	-	In	NOBJ-10 T161	mapped	C2	-	planned	rule	-	Numbers 16.0 makes each point smooth, sharp or Bézier with Format > Shapes and Lines
+NS-1705	Only in Numbers '09	Format > Shape > Smooth Path, Sharpen Path	-	In	NOBJ-10 T161	mapped	C2	Smooth Path and Sharpen Path, in Search Commands	same	test	-	B-124-shapes-and-lines AC-31
 NS-1706	Only in Numbers '09	The formula editor over the cell: a dark floating field with the formula, a red cancel button and a green accept button, opened by a second click on the cell	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	Numbers 16.0 keeps this editor, and it is the only place where a formula is edited

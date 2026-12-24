@@ -117,6 +117,7 @@ static PROFILE: Profile = Profile {
     area: None,
     settings: &[
         Setting::NewPresentations,
+        Setting::ScaleImages,
         Setting::SlideLayouts,
         Setting::VerticalRuler,
         Setting::Slideshow,

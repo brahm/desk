@@ -185,7 +185,7 @@ T005	numbers	Done	B1	SF-05	Shell	12	2	0	0	refactor	The sidebar is shared. The In
 T006	numbers	Done	B1	SF-05	Shell	2	1	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-136 B-152 B-165	Sheets pane (sidebar)
 T008	numbers	Partial	T2	SF-53	Table	0	1	0	3	adjust	Differ or are absent: NS-0616 With cells of numbers selected the bar at the foot shows SUM, AVERAGE,.	B-137	Instant calculations
 T010	numbers	Started	C4	SF-54	Table	0	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function Browser
-T011	numbers	Done	C2	SF-28	Canvas	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
+T011	numbers	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
 T012	numbers	Started	C3	SF-38	Text	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. 11 rows of Pages differ or are absent (B-125, B-127).	B-125 B-127	Colors / Fonts window
 T013	numbers	Done	C1	SF-13	Documents	3	1	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Document Warnings window
 T014	numbers	Done	B1	SF-04	Shell	16	1	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-136 B-165	Zoom
@@ -200,7 +200,7 @@ T022	numbers	Done	C1	SF-13	Documents	0	0	0	9	refactor	The three apps give their 
 T023	numbers	Done	C1	SF-13	Documents	1	0	0	2	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Rename from the window title
 T024	numbers	Done	C1	SF-13	Documents	0	0	0	4	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Earlier versions
 T025	numbers	Done	C1	SF-14	Documents	0	0	0	4	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Save as template
-T026	numbers	Done	C2	SF-14	Documents	3	0	0	4	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Template authoring
+T026	numbers	Done	C2	SF-14	Documents	5	1	0	1	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253 B-300	Template authoring
 T027	numbers	Done	C1	SF-13	Documents	0	0	0	2	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Package vs single file
 T028	numbers	Done	C1	SF-17	Documents	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Password
 T029	numbers	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Lock spreadsheet
@@ -217,7 +217,7 @@ T058	numbers	Started	C4	SF-46	Table	0	1	0	3	adjust	The app does not use it yet, 
 T061	numbers	Started	C4	SF-46	Table	0	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Resize rows and columns
 T062	numbers	Started	C4	SF-47	Table	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. 26 rows of Pages differ or are absent: no menu, button or key reaches them (B-122).	B-122	Merge cells
 T063	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Split cells
-T064	numbers	Done	done	SF-46	Table	1	2	0	1	adjust	Differ or are absent: NS-0343 Table Options: Title checkbox; NS-1645 Select the table name.	B-136	Table name
+T064	numbers	Done	done	SF-46	Table	2	2	0	0	adjust	Differ or are absent: NS-0343 Table Options: Title checkbox; NS-1645 Select the table name.	B-136	Table name
 T065	numbers	Started	C4	SF-46	Table	0	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Table outline, grid and cell borders
 T066	numbers	Started	C4	SF-46	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Alternating colors
 T069	numbers	Started	C4	SF-39	Text	0	0	0	10	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	Copy and paste style
@@ -256,7 +256,7 @@ T126	numbers	Started	C5	SF-56	Chart	0	0	0	8	adjust	The app does not use it yet, 
 T128	numbers	Started	C5	SF-56	Chart	0	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Pie: explode wedges, shadows, rotate
 T129	numbers	Started	C5	SF-56	Chart	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	3D scene (depth, light, rotate)
 T131	numbers	Started	C5	SF-56	Chart	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Chart border and background
-T132	numbers	Started	C3	SF-21	Canvas	2	0	0	34	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Text boxes and text in shapes
+T132	numbers	Started	C3	SF-21	Canvas	3	0	0	33	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Text boxes and text in shapes
 T133	numbers	Started	C3	SF-34	Text	0	0	0	19	adjust	The app does not use it yet, so it takes the mark of its function. 15 rows of Pages differ or are absent (B-125).	B-125	Font, size, bold, italic, underline, strikethrough, outline, shadow
 T134	numbers	Started	C3	SF-35	Text	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Text color
 T135	numbers	Started	C3	SF-44	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Capitalization
@@ -271,33 +271,35 @@ T145	numbers	Started	C3	SF-40	Text	2	0	0	2	adjust	The app does not use it yet, s
 T146	numbers	Started	C3	SF-44	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Special characters, accents
 T147	numbers	Started	C3	SF-44	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Date, file name, page number
 T153	numbers	Done	C2	SF-29	Canvas	5	1	1	0	adjust	Differ or are absent: NS-1178 Equation: the items of an image, with Edit Equation… and no Edit Mask.	B-124	Equations 🧩 (in '09)
-T154	numbers	Started	C3	SF-43	Text	2	2	0	18	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-139	Links on text and objects
-T155	numbers	Started	C2	SF-26	Canvas	9	0	1	5	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-124 B-127 B-133	Images 🌐💲 (in 15)
-T156	numbers	Started	C2	SF-26	Canvas	4	0	0	1	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-124 B-127 B-133	Remove background 🤖 (in 15)
-T157	numbers	Done	C2	SF-26	Canvas	7	0	0	2	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
-T158	numbers	Done	C2	SF-27	Canvas	4	0	1	1	review	Not run on screen: NS-0101 Image Gallery.	-	Image gallery
-T160	numbers	Started	C2	SF-21	Canvas	2	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
-T161	numbers	Started	C2	SF-23	Canvas	18	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124	Edit points and curves
-T162	numbers	Done	C2	SF-25	Canvas	7	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
+T154	numbers	Started	C3	SF-43	Text	4	2	0	16	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-139	Links on text and objects
+T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
+T156	numbers	Done	C2	SF-26	Canvas	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
+T157	numbers	Done	C2	SF-26	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
+T158	numbers	Done	C2	SF-27	Canvas	5	0	1	0	review	Not run on screen: NS-0101 Image Gallery.	-	Image gallery
+T160	numbers	Done	C2	SF-21	Canvas	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Shapes 🤖💲 (in 15)
+T161	numbers	Done	C2	SF-23	Canvas	23	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Edit points and curves
+T162	numbers	Done	C2	SF-25	Canvas	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
 T163	numbers	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 T164	numbers	Done	C2	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
-T165	numbers	Done	C2	SF-28	Canvas	18	0	3	9	review	Not run on screen: NS-0104 Record Audio; NS-0111 Choose…; NS-0646 Adding Media: Optimize media for iPhone and iPad; Optimize media for o.	B-139	Sound and video
-T166	numbers	Started	C2	SF-21	Canvas	2	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Borders, picture frames, shadow, reflection, opacity
-T167	numbers	Started	C2	SF-21	Canvas	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Fill
-T169	numbers	Started	C2	SF-21	Canvas	3	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Object styles
-T171	numbers	Started	C2	SF-20	Canvas	18	0	0	5	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Exact position, align, distribute, guides
-T172	numbers	Started	C2	SF-20	Canvas	61	0	0	11	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock, rotate, flip
+T165	numbers	Done	C2	SF-28	Canvas	25	2	3	0	adjust	Differ or are absent: NS-1708 Movie > Style: Movie Styles, six thumbnails a page in two pages; NS-1732 Object style, on a movie: Apply Movie Style; Redefine Style from Selec.	B-126 B-139	Sound and video
+T166	numbers	Done	C2	SF-21	Canvas	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Borders, picture frames, shadow, reflection, opacity
+T167	numbers	Done	C2	SF-21	Canvas	2	1	0	0	adjust	Differ or are absent: NS-0393 Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Imag.	B-122	Fill
+T168	numbers	Done	C2	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object caption and title
+T169	numbers	Done	C2	SF-21	Canvas	6	6	0	0	adjust	Differ or are absent: NS-1708 Movie > Style: Movie Styles, six thumbnails a page in two pages; NS-1731 Object style, on a shape: a first item that applies the style of the s; NS-1732 Object style, on a movie: Apply Movie Style; Redefine Style from Selec; and 3 more.	B-126 B-300	Object styles
+T170	numbers	Done	C2	SF-21	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Objects inside boxes and shapes
+T171	numbers	Done	C2	SF-20	Canvas	23	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Exact position, align, distribute, guides
+T172	numbers	Done	C2	SF-20	Canvas	72	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock, rotate, flip
 T173	numbers	Started	C3	SF-42	Text	0	0	0	22	reusable	The app does not use it yet, so it takes the mark of its function. One row of Pages differs.	B-125	Find and replace
 T177	numbers	Started	C3	SF-41	Text	2	0	2	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125 B-144	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 T188	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions
 T193	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
 T200	numbers	Done	C1	SF-13	Documents	1	0	0	2	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Move To (in 15)
-S001	keynote	Done	B1	SF-10	Commands	19	4	0	4	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0852 What's new; and 1 more.	B-154	Menu bar
+S001	keynote	Done	B1	SF-10	Commands	20	4	0	3	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0852 What's new; and 1 more.	B-154	Menu bar
 S002	keynote	Done	B1	SF-03	Shell	13	0	0	1	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 S003	keynote	Done	B1	SF-05	Shell	2	0	0	1	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 S004	keynote	Done	B1	SF-05	Shell	9	0	0	4	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Inspector
-S006	keynote	Done	B1	SF-28	Canvas	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
+S006	keynote	Done	B1	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
 S007	keynote	Done	B1	SF-38	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Colors and Fonts windows
 S008	keynote	Done	B1	SF-26	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Adjust Image window
 S009	keynote	Done	B1	SF-20	Canvas	1	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Arrange tools
@@ -327,10 +329,10 @@ S038	keynote	Done	done	SF-64	Slides	2	0	0	0	reusable	Every row of the survey tha
 S039	keynote	Partial	S1	SF-64	Slides	0	0	0	13	review	No row of the survey cites it as seen to work.	-	Light table
 S042	keynote	Done	done	SF-64	Slides	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Presenter notes
 S044	keynote	Done	done	SF-04	Shell	12	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Zoom
-S045	keynote	Started	C2	SF-20	Canvas	6	0	0	2	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
-S046	keynote	Started	C2	SF-20	Canvas	9	0	0	2	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
+S045	keynote	Done	C2	SF-20	Canvas	7	0	0	1	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Rulers
+S046	keynote	Done	C2	SF-20	Canvas	9	0	0	2	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Alignment guides
 S047	keynote	Done	done	SF-64	Slides	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Go to slide
-S048	keynote	Partial	S1	SF-64	Slides	3	0	0	38	reusable	Every row of the survey that cites it was seen to work.	-	Add, duplicate, delete slides
+S048	keynote	Partial	S1	SF-64	Slides	5	0	0	36	reusable	Every row of the survey that cites it was seen to work.	-	Add, duplicate, delete slides
 S049	keynote	Partial	S1	SF-64	Slides	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Skip slide
 S051	keynote	Partial	S1	SF-64	Slides	0	0	0	3	review	No row of the survey cites it as seen to work.	-	Slide size
 S063	keynote	Started	C3	SF-34	Text	0	0	0	42	adjust	The app does not use it yet, so it takes the mark of its function. 15 rows of Pages differ or are absent (B-125).	B-125	Text selection
@@ -348,31 +350,34 @@ S082	keynote	Started	C3	SF-39	Text	0	0	0	2	adjust	The app does not use it yet, s
 S083	keynote	Started	C3	SF-39	Text	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	List styles
 S084	keynote	Started	C3	SF-39	Text	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	F1–F8 shortcuts for styles
 S085	keynote	Started	C3	SF-39	Text	2	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	Copy and paste style
-S086	keynote	Started	C2	SF-21	Canvas	3	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Object, table and chart styles
+S086	keynote	Done	C2	SF-21	Canvas	4	5	0	1	adjust	Differ or are absent: KS-0315 Style tab: Shape Styles, six a page on two pages; KS-0367 Style: Movie Styles, six a page on two pages; KS-0388 Table: Table Styles, six a page on two pages; and 2 more.	B-122 B-126 B-300	Object, table and chart styles
 S088	keynote	Started	C3	SF-35	Text	1	0	0	13	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Alignment, line and paragraph spacing, inset margin
 S089	keynote	Started	C3	SF-35	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Tabs and indents
 S090	keynote	Started	C3	SF-35	Text	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Paragraph borders, rules and background
 S091	keynote	Started	C3	SF-36	Text	0	0	0	8	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125	Automatic lists
 S092	keynote	Started	C3	SF-36	Text	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125	Text bullets, image bullets and numbers
 S094	keynote	Started	C3	SF-35	Text	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Text columns
-S095	keynote	Started	C2	SF-26	Canvas	12	0	0	8	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-124 B-127 B-133	Images 🌐💲 (in 15)
-S096	keynote	Started	C2	SF-26	Canvas	3	0	0	1	reusable	The app does not use it yet, so it takes the mark of its function. Every row of Pages was seen to work.	B-124 B-127 B-133	Remove background 🤖 (in 15)
-S097	keynote	Done	C2	SF-26	Canvas	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
-S098	keynote	Done	C2	SF-27	Canvas	8	1	0	2	adjust	Differ or are absent: KS-0794 The items of order, alignment and editing; Add Link; Reapply Slide Lay.	B-124	Image gallery
-S101	keynote	Started	C2	SF-21	Canvas	2	0	0	11	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Shapes 🤖💲 (in 15)
-S102	keynote	Started	C2	SF-23	Canvas	14	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-124).	B-124	Edit points and curves
-S103	keynote	Done	C2	SF-25	Canvas	9	1	0	1	adjust	Differ or are absent: KS-1411 Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, .	B-124	Lines and connections
+S095	keynote	Done	C2	SF-26	Canvas	20	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Images 🌐💲 (in 15)
+S096	keynote	Done	C2	SF-26	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
+S097	keynote	Done	C2	SF-26	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
+S098	keynote	Done	C2	SF-27	Canvas	9	1	0	1	adjust	Differ or are absent: KS-0794 The items of order, alignment and editing; Add Link; Reapply Slide Lay.	B-302	Image gallery
+S101	keynote	Done	C2	SF-21	Canvas	13	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Shapes 🤖💲 (in 15)
+S102	keynote	Done	C2	SF-23	Canvas	17	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Edit points and curves
+S103	keynote	Done	C2	SF-25	Canvas	10	1	0	0	adjust	Differ or are absent: KS-1411 Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, .	B-302	Lines and connections
 S104	keynote	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 S105	keynote	Started	C2	SF-32	Canvas	0	0	1	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-101 B-104 B-158	Drawings (Apple Pencil)
-S106	keynote	Started	C2	SF-21	Canvas	4	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Borders, picture frames, shadow, reflection, opacity
-S107	keynote	Started	C2	SF-21	Canvas	2	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. Widgets that know nothing of the page. 14 rows of Pages differ or are absent (B-124, B-126) and 10 wait for a run.	B-124 B-126	Fill
-S110	keynote	Started	C2	SF-20	Canvas	33	0	0	8	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Exact position, align, distribute
-S111	keynote	Started	C2	SF-20	Canvas	19	1	0	5	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock
-S112	keynote	Started	C2	SF-20	Canvas	5	1	0	2	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-112 B-124 B-170	Resize, rotate, flip
-S113	keynote	Done	C2	SF-29	Canvas	7	1	0	1	adjust	Differ or are absent: KS-1412 The items of the line up to Add Link; Reapply Slide Layout to Object; .	B-124	Equations 🧩 (in '09)
-S114	keynote	Started	C2	SF-28	Canvas	6	4	0	18	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-291	Movie on the slide
-S115	keynote	Started	C2	SF-28	Canvas	6	3	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 19 rows of Pages differ or are absent (B-124).	B-124 B-291	Audio on the slide
-S118	keynote	Done	C2	SF-28	Canvas	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
+S106	keynote	Done	C2	SF-21	Canvas	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Borders, picture frames, shadow, reflection, opacity
+S107	keynote	Done	C2	SF-21	Canvas	4	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Fill
+S108	keynote	Done	C2	SF-21	Canvas	7	1	0	0	adjust	Differ or are absent: KS-0409 Chart: Chart Options, with Title, Caption, Border and Legend.	B-123	Object caption and title
+S109	keynote	Done	C2	SF-21	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Objects inside boxes and shapes
+S110	keynote	Done	C2	SF-20	Canvas	40	1	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170 B-302	Exact position, align, distribute
+S111	keynote	Done	C2	SF-20	Canvas	24	1	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170 B-302	Layers, group, lock
+S112	keynote	Done	C2	SF-20	Canvas	7	1	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-112 B-124 B-170	Resize, rotate, flip
+S113	keynote	Done	C2	SF-29	Canvas	8	1	0	0	adjust	Differ or are absent: KS-1412 The items of the line up to Add Link; Reapply Slide Layout to Object; .	B-302	Equations 🧩 (in '09)
+S114	keynote	Done	C2	SF-28	Canvas	12	4	0	12	adjust	Differ or are absent: KS-0374 Movie: Start movie on click; KS-0375 Movie: Play movie across slides; KS-0384 Audio: Play audio across slides; and 1 more.	B-291 B-302	Movie on the slide
+S115	keynote	Done	C2	SF-28	Canvas	10	3	0	0	adjust	Differ or are absent: KS-0383 Audio: Start audio on click; KS-0384 Audio: Play audio across slides; KS-1413 The items of the line up to Lock, and Reapply Slide Layout to Object; .	B-291 B-302	Audio on the slide
+S118	keynote	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
+S121	keynote	Done	C2	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
 S122	keynote	Started	C4	SF-46	Table	1	0	1	4	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122 B-161	Insert table
 S123	keynote	Started	C4	SF-48	Table	0	2	1	76	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
 S124	keynote	Started	C4	SF-47	Table	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. 26 rows of Pages differ or are absent: no menu, button or key reaches them (B-122).	B-122	Merge and split cells
@@ -382,7 +387,7 @@ S127	keynote	Started	C4	SF-52	Table	0	0	0	9	adjust	The app does not use it yet, 
 S129	keynote	Started	C5	SF-55	Chart	0	0	0	6	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types
 S130	keynote	Started	C5	SF-55	Chart	0	0	1	3	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133 B-161	Interactive chart
 S131	keynote	Started	C5	SF-57	Chart	0	0	1	13	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-123). The source of the data is of each app.	B-123 B-161	Data
-S132	keynote	Started	C5	SF-56	Chart	1	0	0	33	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123	Axes, labels, legends, error bars, trendline
+S132	keynote	Started	C5	SF-56	Chart	1	2	0	31	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
 S134	keynote	Started	C5	SF-56	Chart	0	0	1	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-161	3D scene (light, angle)
 S135	keynote	Partial	S3	SF-65	Slides	0	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Where it is set up
 S161	keynote	Started	C3	SF-41	Text	1	0	0	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125	Spelling and grammar

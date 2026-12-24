@@ -21,6 +21,9 @@ Desk Tables and Desk Slides, and Pages 16.0 as the survey read it.
 - AC-6. The rows of each pane fit the width of the Inspector, 332, 372 or
   404 px, in the 39 languages. A tab title that is longer than its place
   makes the Inspector wider, and is never cut short (D-080).
+- AC-7. The Table group and the Chart group have a Caption switch after
+  their title (PS-0512, PS-0551, D-144). It shows the line of text below the
+  table or the chart, which a click edits.
 
 ## Out of this item
 

@@ -64,6 +64,7 @@ mod headers_pane;
 pub mod i18n;
 pub mod import_warnings;
 mod inspector;
+mod item_menu;
 mod language_region;
 mod layout_pane;
 mod levels_bar;

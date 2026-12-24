@@ -62,7 +62,8 @@ APPS = [
     }, ["Show Word Count", "Show Vertical Ruler", "Invisibles", "Default Font",
         "Page Template Guides"]),
     ("desk-slides", ["General", "Slideshow", "Rulers", "Auto-Correction"], {
-        "General": ["When Creating One", "Template", "-Show Slide Layouts When Adding a Slide"],
+        "General": ["When Creating One", "Template", "Scale Placed Images to Fit on Slide",
+                    "-Show Slide Layouts When Adding a Slide"],
         "Slideshow": ["-Scale Slideshow to Fit the Display", "-Play Movies and Sounds Across Slides",
                       "-Show the Pointer Only on a Link or a Movie", "-Pointer",
                       "-Require a Password to Exit", "-Exit After the Last Slide", "-Show On",

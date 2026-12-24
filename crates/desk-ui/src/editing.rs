@@ -72,6 +72,8 @@ mod slides;
 mod snaps;
 mod speech;
 mod stories;
+#[cfg(test)]
+mod surfaces_test;
 mod table_looks;
 mod tables;
 mod threads;

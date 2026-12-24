@@ -543,6 +543,8 @@ mod tests {
 
     /// KXVI-11, AC-25: the guides of a slide are copied to another, beside
     /// those it has.
+    ///
+    /// S046.
     #[test]
     fn s046_the_guides_of_a_slide_are_pasted_on_another() {
         crate::with_gtk(|| {

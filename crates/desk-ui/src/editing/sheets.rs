@@ -322,6 +322,8 @@ mod tests {
     }
 
     /// AC-12 and AC-13 of docs/specs/B-170-one-surface.md.
+    ///
+    /// T172.
     #[test]
     fn t172_one_sheet_shows_at_a_time() {
         crate::with_gtk(|| {
@@ -349,6 +351,8 @@ mod tests {
     }
 
     /// AC-28 of docs/specs/B-170-one-surface.md.
+    ///
+    /// T172.
     #[test]
     fn t172_select_all_takes_the_objects_of_the_sheet_shown() {
         crate::with_gtk(|| {
@@ -371,6 +375,8 @@ mod tests {
     }
 
     /// AC-14 of docs/specs/B-170-one-surface.md.
+    ///
+    /// T172.
     #[test]
     fn t172_a_new_object_goes_on_the_sheet_shown() {
         crate::with_gtk(|| {
@@ -441,6 +447,8 @@ mod tests {
 
     /// AC-34 of docs/specs/B-170-one-surface.md, and the settings of
     /// NS-0651, NS-0652, NS-0653 and NS-0654.
+    ///
+    /// T171.
     #[test]
     fn t171_a_drag_on_a_sheet_shows_its_guides_and_its_place() {
         use crate::preferences::{Preferences, Units, with_changed};
@@ -493,6 +501,8 @@ mod tests {
     }
 
     /// AC-31 and AC-32 of docs/specs/B-124-arrange.md.
+    ///
+    /// T171, S045.
     #[test]
     fn t171_s045_the_rulers_measure_the_sheet_and_the_text_of_a_box() {
         use crate::ruler::RulerText;
@@ -531,6 +541,8 @@ mod tests {
     }
 
     /// AC-15 of docs/specs/B-170-one-surface.md.
+    ///
+    /// T172.
     #[test]
     fn t172_undo_shows_the_sheet_it_changed() {
         crate::with_gtk(|| {

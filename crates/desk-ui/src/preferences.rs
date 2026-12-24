@@ -225,6 +225,9 @@ pub struct Preferences {
     /// Whether movies and sounds are made smaller when they are inserted,
     /// as Pages 15.4 optimizes them for iPhone and iPad (W119).
     pub optimize_media: bool,
+    /// Whether an image larger than the slide is made smaller to fit as it
+    /// is placed, as the preference of Keynote (KOBJ-02).
+    pub scale_placed_images: bool,
     /// What Reduce File Size was set to when it last reduced a file, which
     /// its window opens with (B-268).
     pub reduction: Kept,
@@ -348,6 +351,7 @@ impl Default for Preferences {
             font_favorites: Vec::new(),
             include_preview: true,
             optimize_media: false,
+            scale_placed_images: true,
             reduction: Kept::default(),
             // Ctrl+N starts from Blank at once (INT-01, path E).
             new_documents: BTreeMap::new(),
@@ -564,6 +568,7 @@ impl Preferences {
             out.template_guide_color = color;
         }
         out.show_size_and_position = editing("show-size-and-position", out.show_size_and_position);
+        out.scale_placed_images = editing("scale-placed-images", out.scale_placed_images);
         out.curves_default_to_bezier =
             editing("curves-default-to-bezier", out.curves_default_to_bezier);
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
@@ -669,6 +674,7 @@ impl Preferences {
             "template-guide-color",
             &color_key(self.template_guide_color),
         );
+        file.set_boolean(EDITING, "scale-placed-images", self.scale_placed_images);
         file.set_boolean(EDITING, "guides-at-center", self.guides_at_center);
         file.set_boolean(
             EDITING,
@@ -858,6 +864,8 @@ pub enum Setting {
     HeaderNamesAsLabels,
     /// Suggestions while a cell is edited, off until C4.
     CellSuggestions,
+    /// Images made smaller to fit on the slide as they are placed.
+    ScaleImages,
     /// The slide layouts offered by Add Slide, off until S1.
     SlideLayouts,
     /// The vertical ruler beside the horizontal one.
@@ -997,6 +1005,14 @@ fn general_page(
     if has(Setting::CellSuggestions) {
         // TODO(B-240): the editing of a cell of the table object.
         editing.add(&later(&tr("Show Suggestions When Editing Cells"), true));
+    }
+    if has(Setting::ScaleImages) {
+        editing.add(&switch(
+            &tr("Scale Placed Images to Fit on Slide"),
+            "",
+            current.scale_placed_images,
+            |p, on| p.scale_placed_images = on,
+        ));
     }
     if has(Setting::SlideLayouts) {
         // TODO(B-241): Add Slide offers a blank slide alone.
@@ -1929,6 +1945,7 @@ mod tests {
             font_favorites: vec!["Liberation Serif".into(), "DejaVu Sans".into()],
             include_preview: false,
             optimize_media: true,
+            scale_placed_images: false,
             reduction: Kept {
                 images: false,
                 trimmed: false,
@@ -1969,6 +1986,7 @@ mod tests {
         assert!(Preferences::read(&empty).detect_links);
         assert!(Preferences::read(&empty).include_preview);
         assert!(!Preferences::read(&empty).optimize_media);
+        assert!(Preferences::read(&empty).scale_placed_images);
         assert!(Preferences::read(&empty).author.is_empty());
         assert!(Preferences::read(&empty).former_authors.is_empty());
         // B-066: a name changed is kept, and taken back it is the

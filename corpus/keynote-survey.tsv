@@ -87,7 +87,7 @@ KS-0050	Edit	Paste and Preserve Style	-	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by d
 KS-0051	Edit	Paste Formula Results	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0052	Edit	Delete	-	In	KSLD-05 S048	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0053	Edit	Clear All	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0054	Edit	Duplicate Selection	Cmd-D	In	KSLD-01 S048 S110	mapped	S1 C2	Duplicate (Ctrl+D) for an object; Duplicate Slide for a slide, in the menu of the slide	planned	rule	-	-
+KS-0054	Edit	Duplicate Selection	Cmd-D	In	KSLD-01 S048 S110	mapped	S1 C2	Context menu and Search Commands > Duplicate (Ctrl+D); Duplicate Slide in the menu of the slide	same	test	-	tests/ui/slides.py and the tests of editing/copies.rs
 KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in the context menu and in Search Commands	planned	rule	-	-
 KS-0056	Edit	Deselect All	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Deselect All (Shift+Ctrl+A), in the context menu and in Search Commands	same	screen	-	-
 KS-0057	Edit	Select Parent	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Read in Portuguese on the screen and named by the same command of Numbers; inactive with nothing selected. Its state by selection was read on the Mac in KS-1400 to KS-1410
@@ -122,7 +122,7 @@ KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	-	planned	rule	-	Its sta
 KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	The Table button and Insert > Table put one kind of table	planned	rule	-	-
 KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button opens six chart styles	planned	rule	-	-
 KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	planned	rule	-	-
-KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	planned	rule	-	-
+KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	same	test	-	The menu of the three apps (NS-0091)
 KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	KOBJ-01 S103	mapped	C2	Insert > Line: Line, Line with Arrowhead, Line with Two Arrowheads	same	test	-	B-124-shapes-and-lines AC-8
 KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 KS-0092	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
@@ -139,8 +139,8 @@ KS-0102	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sket
 KS-0103	Insert	Record Audio	-	In	KXVI-47 S118	added	C2	Insert > Record Audio…	same	test	-	B-124-media AC-15 to AC-19
 KS-0104	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	Active with a cell of a table selected
 KS-0105	Insert	Formula > New Formula	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-0106	Insert	Equation…	Option-Cmd-E	In	KXVI-45 S113	added	C2	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0107	Insert	Choose…	Shift-Cmd-V	In	KOBJ-01 KOBJ-09 S095 S114	mapped	C2	The Media button > Choose File…, and Insert > Image, Movie or Sound… (Ctrl+Alt+P)	planned	rule	-	-
+KS-0106	Insert	Equation…	Option-Cmd-E	In	KXVI-45 S113	added	C2	Insert > Equation… (Ctrl+Alt+E)	same	test	-	editing/equations.rs runs it on the three surfaces
+KS-0107	Insert	Choose…	Shift-Cmd-V	In	KOBJ-01 KOBJ-09 S095 S114	mapped	C2	Insert > Choose… (Ctrl+Alt+P)	same	test	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
 KS-0108	Slide	New Slide	Shift-Cmd-N	In	KSLD-01 S048	mapped	S1	Insert > New Slide and the + of the sidebar > Blank Slide (Ctrl+M)	same	screen	-	The key follows GNOME, where Shift+Ctrl+N opens a window (D-022); the slide is blank until the layouts come (S054)
 KS-0109	Slide	Skip Slide / Unskip Slide	Shift-Cmd-H	In	KSLD-06 S049	mapped	S1	Skip Slide in the menu of the slide (Shift+Ctrl+H), and Skip This Slide in the Slide tab of the Inspector	same	test	-	-
 KS-0110	Slide	Expand	-	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	Desk Slides has no groups of slides yet
@@ -192,10 +192,10 @@ KS-0155	Format	Chart > Show X Axis Name, Show X Axis Labels	-	In	KGRF-03 S132	ma
 KS-0156	Format	Chart > Show Series Names, Show Series Value Labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0157	Format	Shapes and Lines > Make Editable	-	In	KOBJ-01 S102	mapped	C2	Arrange > Make Editable, in the context menu and in Search Commands	same	test	-	B-124-shapes-and-lines AC-30
 KS-0158	Format	Shapes and Lines > Make Motion Path from Shape	-	In	KXVI-63 S139	added	S3	-	planned	rule	-	Read in Portuguese on the screen (Criar Trajetória de Animação da Forma); the English name is that of the guide
-KS-0159	Format	Shapes and Lines > Reset Text and Object Handles	-	In	KTXT-06 S101	mapped	C2	Arrange > Reset Text and Object Handles	planned	rule	-	-
-KS-0160	Format	Shapes and Lines > Break Apart	-	In	KXVI-35 S101	added	C2	Arrange > Break Apart	planned	rule	-	-
+KS-0159	Format	Shapes and Lines > Reset Text and Object Handles	-	In	KTXT-06 S101	mapped	C2	Search Commands > Reset Text and Object Handles	same	test	-	B-168 AC-11 and VMI-04
+KS-0160	Format	Shapes and Lines > Break Apart	-	In	KXVI-35 S101	added	C2	Context menu of objects and Search Commands > Break Apart	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0161	Format	Shapes and Lines > Save to My Shapes	-	In	KXVI-36 S101	added	C2	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-23
-KS-0162	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	KXVI-35 S101	added	C2	Unite Shapes, Intersect Shapes, Subtract Shapes, Exclude Shapes, in Search Commands	planned	rule	-	-
+KS-0162	Format	Shapes and Lines > Unite, Intersect, Subtract, Exclude Shapes	-	In	KXVI-35 S101	added	C2	Unite Shapes, Intersect Shapes, Subtract Shapes and Exclude Shapes, in the Arrange tab and in Search Commands	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0163	Format	Shapes and Lines > Make Sharp Point, Make Smooth Point, Make Bézier Point	-	In	KOBJ-01 S102	mapped	C2	Search Commands, and the context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 KS-0164	Format	Shapes and Lines > Change Line Type	-	In	KXVI-39 S103	added	C2	Change Line Type, in Search Commands	same	test	-	B-124-shapes-and-lines AC-3
 KS-0165	Format	Image > Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
@@ -204,7 +204,7 @@ KS-0167	Format	Image > Mask with Shape (submenu)	-	In	KXVI-34 S095	added	C2	Arra
 KS-0168	Format	Image > Generate from Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0169	Format	Image > Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0170	Format	Image > Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Image tab > Instant Alpha; Restore Colors in the context menu	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
-KS-0171	Format	Movie > Optimize for iPhone and iPad	-	In	KXVI-49 S121	added	C2	Preferences > Objects > Optimize Movies and Sounds	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0171	Format	Movie > Optimize for iPhone and iPad	-	In	KXVI-49 S121	added	C2	Movie tab > Optimize for Phones and Tablets	moved	test	-	B-124-media AC-5. It is off for a selection of another kind, as the tab does not show (PS-0272)
 KS-0172	Format	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
 KS-0173	Format	Copy Style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Copy Paragraph Style (Ctrl+Alt+C) and Copy Character Style (Shift+Ctrl+Alt+C)	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0174	Format	Paste Style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Paste Style (Ctrl+Alt+V)	planned	rule	-	-
@@ -219,7 +219,7 @@ KS-0182	Format	Edit Link	Cmd-K	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	Takes 
 KS-0183	Format	Remove Link	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0184	Format	Phonetic Guide Text…, Remove Phonetic Guide Text	-	In	KXVI-27 S080	added	C3	Phonetic Guide Text… and Remove Phonetic Guide Text, in Search Commands	planned	rule	-	Read in the guide; the menu shows them with Chinese, Japanese or Korean in the system
 KS-0185	Format	Reapply Slide Layout to Slide	-	In	KSLD-10 KMES-02 S055	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	The name follows the object selected
+KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	Search Commands and Style Commands > New Style from Selection	same	test	-	One name for every kind of object. B-168 AC-10
 KS-0187	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
 KS-0188	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
 KS-0189	Format	Advanced > Set as Default Text Box Appearance	-	In	KMES-14 S087	mapped	C3	Objects > Set as Default Text Box Appearance, in Search Commands	planned	rule	-	-
@@ -250,7 +250,7 @@ KS-0213	View	Show Presenter Notes / Hide Presenter Notes	Shift-Cmd-P	In	KSLD-15 
 KS-0214	View	Show Object List / Hide Object List	Shift-Cmd-L	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0215	View	Show Rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	same	test	-	B-124 AC-32
 KS-0216	View	Guides > Show Guides / Hide Guides	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Show Guides, with a check mark while they show	same	test	-	B-124 AC-21
-KS-0217	View	Guides > Show Slide Layout Guides	-	In	KMES-13 S046	mapped	C2	-	planned	rule	B-279	With the slide layouts, in S1
+KS-0217	View	Guides > Show Slide Layout Guides	-	In	KMES-13 S046	mapped	S1	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0218	View	Guides > Clear All Guides on Slide	-	In	KOBJ-04 S046	mapped	C2	View > Guides > Clear All Guides	same	test	-	B-124 AC-23
 KS-0219	View	Comments > Show Comments / Hide Comments	-	In	KSLD-14 S158	mapped	C3	The switcher of the sidebar > Comments	planned	rule	-	-
 KS-0220	View	Comments > Show Next Comment, Show Previous Comment	Option-Cmd-K, Option-Shift-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K and Shift+Ctrl+Alt+K, listed in Keyboard Shortcuts	planned	rule	-	-
@@ -304,7 +304,7 @@ KS-0267	Menus: by selection	Nothing selected: Undo, Redo, Cut, Copy, Delete, Cle
 KS-0268	Menus: by selection	Nothing selected: Line Break, Column Break, Highlight and the seven items of Insert > Formula are inactive	-	In	KGNM-10 S001 S126	mapped	B1 C4	-	planned	rule	-	-
 KS-0269	Menus: by selection	Nothing selected: Expand, Expand All, Collapse, Collapse All, Copy Guides and Paste Guides are inactive; the five items of Go To are inactive with one slide	-	In	KGNM-10 KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0270	Menus: by selection	Nothing selected: in Format, the submenus open with their items inactive; Remove Watermarks, Copy Style, Paste Style, Copy Animation, Paste Animation, Conditional Highlighting…, Remove Link and Reapply Slide Layout to Slide are inactive	-	In	KGNM-10 S001 S085	mapped	B1 C3	-	planned	rule	-	-
-KS-0271	Menus: by selection	Nothing selected: every item of Arrange is inactive; Align Objects and Distribute Objects open	-	In	KGNM-10 S001 S111	mapped	B1 C2	-	planned	rule	-	-
+KS-0271	Menus: by selection	Nothing selected: every item of Arrange is inactive; Align Objects and Distribute Objects open	-	In	KGNM-10 S001 S111	mapped	B1 C2	The same rules of the commands	same	test	-	B-168 AC-11
 KS-0272	Menus: by selection	Nothing selected: in Play, Play Recorded Slideshow, Clear Recording… and Show Presenter Display in Window are inactive	-	In	KGNM-10 KOBJ-08 S117	mapped	S2	-	planned	rule	-	-
 KS-0273	Menus: by selection	While a slideshow plays in a window, Hide Presenter Display in Window alone is active in Play	-	In	KXVI-64 S148	added	S4	-	planned	rule	-	-
 KS-0274	Menus: by selection	In the slide layouts, Show Object List and Show Presenter Notes are inactive, and Edit Slide Layouts reads Exit Slide Layouts	-	In	KMES-01 S054	mapped	S1	-	planned	rule	-	-
@@ -313,7 +313,7 @@ KS-0276	Menus: by selection	No menu of Keynote has the commands of a text docume
 KS-0277	Format: slide	Slide Layout: a thumbnail with the name of the layout, which opens the chooser of the layouts of the theme	-	In	KSLD-10 S055	mapped	S1	Inspector > Format > Slide > Master Slide, a row that says Blank and does nothing yet	planned	rule	-	-
 KS-0278	Format: slide	Appearance: Title, Body, Slide Number	-	In	KSLD-11 KSLD-08 S056 S050	mapped	S1	-	planned	rule	-	-
 KS-0279	Format: slide	Background: the tabs Standard and Dynamic	-	In	KSLD-12 KXVI-15 S052 S053	added	S1	Inspector > Format > Slide > Slide Background, a row that says None and does nothing yet	planned	rule	-	-
-KS-0280	Format: slide	Background, Standard: Current Fill and the menu No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill, with a colour well	-	In	KSLD-12 KXVI-16 S052 S107	added	S1 C2	-	planned	rule	-	-
+KS-0280	Format: slide	Background, Standard: Current Fill and the menu No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill, with a colour well	-	In	KSLD-12 KXVI-16 S052 S107	added	S1	-	planned	rule	-	The fill of an object is the same (S107); that of a slide comes with the slides, in S1 (S052)
 KS-0281	Format: slide	Background, Dynamic: six presets a page on four pages, Preview Motion, the colour stops, Angle, Scale and Speed	-	In	KXVI-15 S053	added	S1	-	planned	rule	-	-
 KS-0282	Format: slide	Edit Slide Layout	-	In	KMES-01 KSLD-13 S054	mapped	S1	-	planned	rule	-	-
 KS-0283	Format: slide	Transition of the slide	-	In	KTRN-01 KINT-13 S003 S136	mapped	B1 S3	Inspector > Format > Slide > Transition, a row that says None and does nothing yet	planned	rule	-	Keynote 16.0 has the transition in the Animate sidebar alone; Desk keeps the row of the format bar of Keynote '09 (D-002)
@@ -348,8 +348,8 @@ KS-0311	Format: text	Layout: Paragraph Background	-	In	KXVI-28 S090	added	C3	-	p
 KS-0312	Format: text	Shrink Text to Fit, for the placeholders of title and body	-	In	KTXT-03 S065	mapped	S2	-	planned	rule	-	Read in the guide; the box read on the screen was a free text box
 KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C3	Text tab > More > Drop Cap, with Drop Cap Styles	planned	rule	-	Read in the guide of 16.0 (Add drop caps); in Numbers 16.0 it shows for the text of a shape and not for a text box that grows with its text
 KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 300 points on the slide	planned	rule	-	-
-KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
-KS-0316	Format: text box	Style tab: Fill, Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 S106 S107	mapped	C2	-	planned	rule	-	-
+KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
+KS-0316	Format: text box	Style tab: Fill, Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 S106 S107	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0317	Format: text box	Arrange tab: Back, Front, Backward, Forward	-	In	KOBJ-04 S111	mapped	C2	The row Order: Bring to Front, Bring Forward, Send Backward, Send to Back	same	test	-	B-124 AC-1
 KS-0318	Format: text box	Arrange tab: Align and Distribute	-	In	KOBJ-04 S110	mapped	C2	The row Align, Distribute and Flip, with its menu	same	test	-	B-124 AC-1
 KS-0319	Format: text box	Arrange tab: Size (Width, Height, Constrain proportions) and Position (X, Y)	-	In	KOBJ-04 S110 S112	mapped	C2	X, Y, Width, Height and Constrain Proportions	same	test	-	B-124 AC-9
@@ -360,10 +360,10 @@ KS-0323	Format: shape	Style: Fill, with No Fill, Color Fill, Gradient Fill, Adva
 KS-0324	Format: shape	Style: Advanced Gradient Fill has a bar of colour stops, linear or radial, a button that reverses it and Angle	-	In	KXVI-16 S107	added	C2	Gradient Type; Gradient Colors, a bar with Add Color, Remove Color and Reverse Colors; Color Position; Blend Point; Gradient Angle	same	test	-	The Style tab is the same in the three apps
 KS-0325	Format: shape	Style: Border, with No Border, Line and Picture Frame; a line has a stroke style, a colour and a width	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	Stroke: None, Solid, Square Dots, Dashes, Long Dashes, Round Dots, Chalk, Thick Brush, Chisel Pen, Dry Brush, Uneven Ink, Picture Frame; Stroke Color; Stroke Width	same	test	-	B-124-shapes-and-lines AC-9 to AC-11
 KS-0326	Format: shape	Style: Shadow, with No Shadow, Drop Shadow, Contact Shadow and Curved Shadow; a drop shadow has Blur, Offset, Opacity, Angle and a colour	-	In	KOBJ-01 KXVI-42 S106	added	C2	Shadow switch; Shadow Kind: Drop Shadow, Contact Shadow, Curved Shadow; Blur, Offset, Opacity, Angle and Color	same	test	-	B-124-shapes-and-lines AC-12
-KS-0327	Format: shape	Style: Reflection and Opacity	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
-KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
+KS-0327	Format: shape	Style: Reflection and Opacity	-	In	KOBJ-01 S106	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-43 S108	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
-KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	-	planned	rule	-	-
+KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	Arrange tab, and Points and Inner Radius in the Style tab with the green points on the slide	same	test	-	B-124-shapes-and-lines and B-124-arrange
 KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	The tabs Style and Arrange	same	test	-	B-124-shapes-and-lines AC-3
 KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 KS-0333	Format: connection line	Style: Stroke, with No Stroke and Line, a stroke style, a colour, a width (2 pt) and Endpoints at the start and at the end	-	In	KOBJ-01 S103	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
@@ -378,10 +378,10 @@ KS-0341	Format: equation	Style: Size (48 pt) and Color	-	In	KXVI-45 S113	added	C
 KS-0342	Format: equation	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 KXVI-45 S106 S113	added	C2	Style: Stroke, Shadow, Reflection and Opacity	same	test	-	B-124-equations AC-6
 KS-0343	Format: equation	Style: Title and Caption	-	In	KXVI-45 KXVI-43 S108 S113	added	C2	Style: Title and Caption	same	test	-	B-124-equations AC-6
 KS-0344	Format: equation	Arrange: the same as the shape	-	In	KOBJ-04 KXVI-45 S110 S113	added	C2	Arrange, as for a shape	same	test	-	B-124-equations AC-1. The tab was not opened for an equation in Keynote
-KS-0345	Format: image	The tabs Style, Image and Arrange	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
+KS-0345	Format: image	The tabs Style, Image and Arrange	-	In	KOBJ-01 S095	mapped	C2	Tabs Style, Image and Arrange	same	test	-	tests/ui/inspector.py
 KS-0346	Format: image	Style: Image Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
-KS-0347	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	-	planned	rule	-	-
-KS-0348	Format: image	Style: Title, with its place, and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
+KS-0347	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 KOBJ-10 S106	mapped	C2	Stroke, Shadow, Reflection and Opacity, with no Fill	same	test	-	B-233-inspector-panes AC-5
+KS-0348	Format: image	Style: Title, with its place, and Caption	-	In	KXVI-43 S108	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0349	Format: image	Image: File Info with the name of the file and Replace	-	In	KOBJ-01 S095	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 KS-0350	Format: image	Image: Edit in Pixelmator Pro	-	Out	S099	-	-	-	out	rule	-	Another app of Apple Creator Studio
 KS-0351	Format: image	Image: Generate from Image	-	Out	S099	-	-	-	out	rule	-	-
@@ -400,29 +400,29 @@ KS-0363	Format: image gallery	Gallery: Image Description	-	In	KXVI-32 KXVI-33 S0
 KS-0364	Format: image gallery	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 KXVI-32 S098 S110	added	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
 KS-0365	Format: image gallery	On the slide: the placeholder that reads Drag images here, and the media button at its corner	-	In	KXVI-32 S098	added	C2	An empty gallery has a drawing of an image, Drag images here and a round button with a plus sign at its corner, which chooses the images	same	test	-	The window shows them and paper does not (D-136). B-124-images AC-27
 KS-0366	Format: movie	The tabs Style, Movie and Arrange	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Style, Movie and Arrange	same	test	-	B-124-media AC-1
-KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
-KS-0368	Format: movie	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-10 S106 S114	mapped	C2	-	planned	rule	-	-
-KS-0369	Format: movie	Style: Title and Caption	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
+KS-0367	Format: movie	Style: Movie Styles, six a page on two pages	-	In	KXVI-30 S086	added	C3	-	absent	code	B-126	A movie has no Movie Styles, as in Desk Writer (PS-1606); they come with the styles, in C3
+KS-0368	Format: movie	Style: Border, Shadow, Reflection, Opacity	-	In	KOBJ-10 S106 S114	mapped	C2	Stroke, Shadow, Reflection and Opacity, with no Fill	same	test	-	B-233-inspector-panes AC-5
+KS-0369	Format: movie	Style: Title and Caption	-	In	KXVI-43 S108	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0370	Format: movie	Movie: File Info with the name of the file and Replace	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 KS-0371	Format: movie	Movie: Controls (rewind, play, fast forward) and Volume	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Controls: Rewind, Play, which is Pause while it plays, and Fast Forward; Volume, a slider	same	test	-	B-124-media AC-11. How far they go is read on the Mac (B-292)
 KS-0372	Format: movie	Movie: Edit Movie, with Trim (a start and an end) and Poster Frame	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Edit Movie, closed at first: Trim, Start, Stop and Poster Frame	same	test	-	B-124-media AC-3 to AC-6
 KS-0373	Format: movie	Movie: Repeat, with None, Loop and Loop Back and Forth	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Repeat: None, Loop, Loop Back and Forth	same	test	-	B-124-media AC-7
-KS-0374	Format: movie	Movie: Start movie on click	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
-KS-0375	Format: movie	Movie: Play movie across slides	-	In	KXVI-46 S114	added	C2	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
+KS-0374	Format: movie	Movie: Start movie on click	-	In	KOBJ-09 KOBJ-11 S114	mapped	S4	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
+KS-0375	Format: movie	Movie: Play movie across slides	-	In	KXVI-46 S114	added	S4	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
 KS-0376	Format: movie	Movie: Description	-	In	KXVI-33 S114 S095	added	C2	Description, a row of its own group	same	test	-	B-124-media AC-7
-KS-0377	Format: movie	On the slide: a play button over the frame of the movie	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	-	planned	rule	-	-
+KS-0377	Format: movie	On the slide: a play button over the frame of the movie	-	In	KOBJ-09 KOBJ-11 S114	mapped	C2	Selected, its first frame and a round button in its middle	same	test	-	B-124-media AC-9
 KS-0378	Format: audio	The tabs Audio and Arrange	-	In	KOBJ-06 S115	mapped	C2	Sound and Arrange	same	test	-	B-124-media AC-1
 KS-0379	Format: audio	Audio: File Info and Replace	-	In	KOBJ-06 S115	mapped	C2	File row with the name of the file and Replace…	same	test	-	B-124-images AC-21
 KS-0380	Format: audio	Audio: Controls and Volume	-	In	KOBJ-06 S115	mapped	C2	Controls: Rewind, Play, which is Pause while it plays, and Fast Forward; Volume, a slider	same	test	-	B-124-media AC-11. How far they go is read on the Mac (B-292)
 KS-0381	Format: audio	Audio: Edit Audio, with Trim	-	In	KOBJ-06 S115	mapped	C2	Edit Sound, closed at first: Trim, Start and Stop	same	test	-	B-124-media AC-3 to AC-5
 KS-0382	Format: audio	Audio: Repeat, with None, Loop and Loop Back and Forth	-	In	KOBJ-06 S115	mapped	C2	Repeat: None, Loop, Loop Back and Forth	same	test	-	B-124-media AC-7
-KS-0383	Format: audio	Audio: Start audio on click	-	In	KOBJ-06 S115	mapped	C2	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
-KS-0384	Format: audio	Audio: Play audio across slides	-	In	KXVI-46 S115 S114	added	C2	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
+KS-0383	Format: audio	Audio: Start audio on click	-	In	KOBJ-06 S115	mapped	S4	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
+KS-0384	Format: audio	Audio: Play audio across slides	-	In	KXVI-46 S115 S114	added	S4	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
 KS-0385	Format: audio	Audio: Description	-	In	KXVI-33 S115 S095	added	C2	Description, a row of its own group	same	test	-	B-124-media AC-7
-KS-0386	Format: audio	On the slide: a speaker icon, which the slideshow does not show	-	In	KOBJ-06 S115	mapped	C2	-	planned	rule	-	-
+KS-0386	Format: audio	On the slide: a speaker icon, which the slideshow does not show	-	In	KOBJ-06 S115	mapped	C2	A round button with a speaker on the slide	same	test	-	B-124-media AC-13. That the slideshow leaves it out comes with the slideshow, in S4
 KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	mapped	C4	-	planned	rule	-	-
-KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
-KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C4 C2	-	planned	rule	-	-
+KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
+KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C2	Table tab > Table: Title and Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	-	planned	rule	-	-
 KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-0392	Format: table	Table: Table Font Size, smaller and larger	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
@@ -442,7 +442,7 @@ KS-0405	Format: table	Lock of a table and the direction of a table for a languag
 KS-0406	Format: table	The formula editor of a cell and the Functions browser	-	In	KTAB-10 S126	mapped	C4	-	unchecked	none	B-161	Not opened in Keynote; they are those of Numbers (corpus/numbers-survey.tsv)
 KS-0407	Format: chart	The tabs Chart, Axis, Series and Arrange	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0408	Format: chart	Chart: Chart Styles, six a page on two pages	-	In	KXVI-58 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
-KS-0409	Format: chart	Chart: Chart Options, with Title, Caption, Border and Legend	-	In	KGRF-03 KXVI-43 KXVI-57 S132 S108	added	C5 C2	-	planned	rule	-	-
+KS-0409	Format: chart	Chart: Chart Options, with Title, Caption, Border and Legend	-	In	KGRF-03 KXVI-43 KXVI-57 S132 S108	added	C5	Chart tab > Chart: Title, Title Text, Caption and Legend	differs	test	B-123	A chart has no Border until C5
 KS-0410	Format: chart	Chart: Chart Font, with family, typeface, smaller and larger	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0411	Format: chart	Chart: Chart Colors	-	In	KGRF-03 S133	mapped	C5	-	planned	rule	-	-
 KS-0412	Format: chart	Chart: Rounded Corners, a control at 0% and Outer Corners Only	-	In	KXVI-55 S132	added	C5	-	planned	rule	-	-
@@ -666,13 +666,13 @@ KS-0629	Toolbar	Play	-	In	KAPR-05 S147	mapped	S4	The Play button of the header b
 KS-0630	Toolbar	Add Slide: a popover with the 17 layouts of the theme	-	In	KSLD-01 KINT-03 S048 S054	mapped	S1	The + of the sidebar > Blank Slide	planned	rule	-	-
 KS-0631	Toolbar	Generate Slides, Generate Notes, Clean Up, Generate Image, Generate Shape, Super Resolution	-	Out	S019 S043 S062 S099	-	-	-	out	rule	-	AI of Apple Creator Studio (D-004)
 KS-0632	Toolbar	Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
-KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4 C2	The Table button puts a table with no popover of styles	planned	rule	-	-
+KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4	The Table button puts a table with no popover of styles	planned	rule	-	The styles themselves are done; the popover of mockup slides/62 comes with the tables, in C4
 KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
 KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	planned	rule	-	-
-KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	planned	rule	-	-
+KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)
 KS-0637	Toolbar	Shape: the library by category, with a search field, which 15.4 had in this popover, is in the Content Hub in 16.0	-	In	KXVI-37 S101	added	C2	The popover of the Shape button: Search Shapes, the categories, the Suggestions and My Shapes	same	test	-	B-124-shapes-and-lines AC-20 to AC-26; the drawings that are missing are in the rows of Pages (B-124)
 KS-0638	Toolbar	Shape: Generate Shape and Browse Content Hub	-	Out	S099 S006	-	-	-	out	rule	-	-
-KS-0639	Toolbar	Media: Choose Photo or Video, Choose Music, Add Image Gallery, Record Audio, Add Live Video, Choose File…	-	In	KINT-15 KOBJ-01 KXVI-32 KXVI-47 KXVI-48 S006 S095 S098 S118 S120	added	B1 C2 S2	The Media button: Photos, Music, Movies, Add Folder… and Choose File…	planned	rule	-	-
+KS-0639	Toolbar	Media: Choose Photo or Video, Choose Music, Add Image Gallery, Record Audio, Add Live Video, Choose File…	-	In	KINT-15 KOBJ-01 KXVI-32 KXVI-47 KXVI-48 S006 S095 S098 S118 S120	added	B1 C2 S2	The Media button: the Media Browser with Photos, Music, Movies and Add Folder…; Choose…, Image Gallery and Record Audio are in the Insert menu	by decision	rule	-	As mockup slides/65 draws it (D-064, D-103). Live video comes in S2 (S120)
 KS-0640	Toolbar	Media: Browse Content Hub, Generate Image, Generate Shape, Image Playground, Add Web Video	-	Out	S006 S099 S100 S119	-	-	-	out	rule	-	-
 KS-0641	Toolbar	Media: from iPhone, Take Photo, Scan Documents, Add Sketch	-	NA	S095	-	-	-	n/a	rule	-	Continuity Camera of Apple (D-005)
 KS-0642	Toolbar	Comment	-	In	KSLD-14 S158	mapped	C3	The Comment button, inactive	planned	rule	-	-
@@ -712,14 +712,14 @@ KS-0675	Theme chooser	Generate, which makes a presentation from an outline	-	Out
 KS-0676	Theme chooser	My Themes, where a theme saved with Add to Theme Chooser shows	-	In	KDOC-10 KXVI-01 S017 S022	added	C1 S1	-	planned	rule	-	Read in the guide; the Mac had no theme saved
 KS-0677	Theme chooser	The themes of Apple, their names, pictures and fonts	-	NA	S017	-	-	-	n/a	rule	-	Not copied to Desk (D-011); the themes of Desk are made for it
 KS-0678	Settings: General	For New Presentations: Show Theme Chooser, or Use theme with Change Theme…	-	In	KDOC-02 S020	mapped	C1	-	planned	rule	-	-
-KS-0679	Settings: General	Editing: Scale placed images to fit on slide	-	In	KOBJ-02 S095	mapped	C2	-	planned	rule	-	-
+KS-0679	Settings: General	Editing: Scale placed images to fit on slide	-	In	KOBJ-02 S095	mapped	C2	Preferences > General > Scale Placed Images to Fit on Slide	same	test	-	kobj_02 of editing/surfaces_test.rs and tests/ui/settings.py (D-144)
 KS-0680	Settings: General	Editing: Curves default to Bézier	-	In	KXVI-38 S102	added	C2	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
 KS-0681	Settings: General	Editing: Show smaller thumbnails in the object list	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0682	Settings: General	Editing: Show slide layout names	-	In	KMES-03 S054	mapped	S1	-	planned	rule	-	-
 KS-0683	Settings: General	Outline View Font: a size, 12 at first	-	In	KINT-08 S037 S015	mapped	done S4	-	planned	rule	-	-
 KS-0684	Settings: General	Saving: Copy audio and movies into document	-	In	KDOC-07 S027	mapped	S1	-	planned	rule	-	-
 KS-0685	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	S119	-	-	-	out	rule	-	-
-KS-0686	Settings: General	Adding Media: Optimize media for iPhone, iPad and Apple Vision Pro; Optimize media for older devices	-	In	KXVI-49 S121	added	C2	Preferences > Objects > Optimize Movies and Sounds, one switch	planned	rule	-	-
+KS-0686	Settings: General	Adding Media: Optimize media for iPhone, iPad and Apple Vision Pro; Optimize media for older devices	-	In	KXVI-49 S121	added	C2	Preferences > General > Optimize Movies and Sounds, one switch	by decision	rule	-	One format that phones, tablets and older devices play takes the place of the two (KXVI-49, W119)
 KS-0687	Settings: General	Touch ID: Use Touch ID to open presentations with a password	-	NA	S028	-	-	-	n/a	rule	-	Touch ID of Apple (D-005)
 KS-0688	Settings: General	Author: the name used in comments	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author	planned	rule	-	-
 KS-0689	Settings: General	Text Size: the default size of the text of comments, 12 pt	-	In	KSLD-14 S158	mapped	C3	-	planned	rule	-	-
@@ -731,7 +731,7 @@ KS-0694	Settings: Slideshow	Display: Show Presenter Display window in other appl
 KS-0695	Settings: Slideshow	Display: Open Display Settings	-	NA	S150	-	-	-	n/a	rule	-	Opens the settings of macOS; GNOME Settings has the displays
 KS-0696	Settings: Slideshow	Interacting: Show pointer only on slides with links or movies, or Show pointer when using the mouse or trackpad	-	In	KAPR-11 S157	mapped	S4	-	planned	rule	-	-
 KS-0697	Settings: Slideshow	Interacting: Show slideshow controls when the pointer is at the bottom of the display	-	In	KXVI-65 S147	added	S4	-	planned	rule	-	-
-KS-0698	Settings: Slideshow	Interacting: Show playback controls when the pointer is over a movie	-	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
+KS-0698	Settings: Slideshow	Interacting: Show playback controls when the pointer is over a movie	-	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
 KS-0699	Settings: Slideshow	Interacting: Show the slide navigator when scrolling	-	In	KXVI-65 S152 S147	added	S4	-	planned	rule	-	-
 KS-0700	Settings: Slideshow	Interacting: Allow switching between apps during a slideshow	-	In	KAPR-13 S147	mapped	S4	-	planned	rule	-	-
 KS-0701	Settings: Slideshow	Exiting: Exit the slideshow after the last slide	-	In	KXVI-65 S147	added	S4	-	planned	rule	-	-
@@ -744,7 +744,7 @@ KS-0707	Settings: Rulers	Alignment Guides: the colour	-	In	KOBJ-04 S046	mapped	C
 KS-0708	Settings: Rulers	Alignment Guides: Show guides at object center, Show guides at object edges	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Show Guides at Object Center, Show Guides at Object Edges	same	test	-	B-124 AC-27
 KS-0709	Settings: Rulers	Alignment Guides: Show guides for relative sizing, Show guides for relative spacing	-	In	KOBJ-04 S046	mapped	C2	Preferences > Rulers > Show Guides for Relative Sizing, Show Guides for Relative Spacing	same	test	B-280	B-124 AC-28 and AC-29; how Keynote draws the lines is to be read (D-118)
 KS-0710	Settings: Rulers	Alignment Guides: Use haptic feedback when snapping to guides	-	NA	S046	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
-KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	C2	-	planned	rule	B-279	With the slide layouts, in S1
+KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	S1	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0712	Settings: Remote	Keynote Remote: Enable, and the list of the paired devices (iPhone, iPad, Apple Watch)	-	In	KAPR-12 S153	mapped	S4	-	planned	rule	-	The app of the remote is of Apple; S153 keeps a remote over the local network
 KS-0713	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
 KS-0714	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	planned	rule	-	-
@@ -797,11 +797,11 @@ KS-0760	Slideshow: keys, presenter display	Scroll the notes up	U	In	KAPR-08 KAPR
 KS-0761	Slideshow: keys, presenter display	Scroll the notes down	D	In	KAPR-08 KAPR-09 S149 S152	mapped	S4	-	planned	rule	-	-
 KS-0762	Slideshow: keys, presenter display	Make the font of the notes larger	Cmd-+	In	KAPR-08 KAPR-09 S149 S152	mapped	S4	-	planned	rule	-	-
 KS-0763	Slideshow: keys, presenter display	Make the font of the notes smaller	Cmd-−	In	KAPR-08 KAPR-09 S149 S152	mapped	S4	-	planned	rule	-	-
-KS-0764	Slideshow: keys, movies	Pause or play the movie	K	In	KAPR-10 S114 S152	mapped	C2 S4	-	planned	rule	-	-
-KS-0765	Slideshow: keys, movies	Rewind the movie, by frames when paused	J	In	KAPR-10 S114 S152	mapped	C2 S4	-	planned	rule	-	-
-KS-0766	Slideshow: keys, movies	Fast forward the movie, by frames when paused	L	In	KAPR-10 S114 S152	mapped	C2 S4	-	planned	rule	-	-
-KS-0767	Slideshow: keys, movies	Jump to the start of the movie	I	In	KAPR-10 S114 S152	mapped	C2 S4	-	planned	rule	-	-
-KS-0768	Slideshow: keys, movies	Jump to the end of the movie	O	In	KAPR-10 S114 S152	mapped	C2 S4	-	planned	rule	-	-
+KS-0764	Slideshow: keys, movies	Pause or play the movie	K	In	KAPR-10 S114 S152	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-0765	Slideshow: keys, movies	Rewind the movie, by frames when paused	J	In	KAPR-10 S114 S152	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-0766	Slideshow: keys, movies	Fast forward the movie, by frames when paused	L	In	KAPR-10 S114 S152	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-0767	Slideshow: keys, movies	Jump to the start of the movie	I	In	KAPR-10 S114 S152	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-0768	Slideshow: keys, movies	Jump to the end of the movie	O	In	KAPR-10 S114 S152	mapped	S4	-	planned	rule	-	With the slideshow, in S4
 KS-0769	Context menu: slide in the navigator	New Slide, Skip Slide	-	In	KSLD-01 KSLD-06 S048 S049	mapped	S1	The menu of the slide: New Slide, Skip Slide	same	code	-	-
 KS-0770	Context menu: slide in the navigator	Expand, Collapse	-	In	KSLD-04 S048	mapped	S1	-	planned	rule	-	-
 KS-0771	Context menu: slide in the navigator	Cut, Copy, Paste, Delete, Duplicate, Select All	-	In	KSLD-03 KSLD-05 S048	mapped	S1	The menu of the slide: Duplicate Slide, Delete Slide; no Cut, Copy, Paste or Select All there	planned	rule	-	-
@@ -812,14 +812,14 @@ KS-0775	Context menu: slide in the navigator	Take Photo, Scan Documents, Add Ske
 KS-0776	Context menu: slide background	Cut, Copy, Paste	-	In	KSLD-03 S048	mapped	S1	Context menu: Undo, Redo, Cut, Copy, Paste, Duplicate, Paste and Match Style, Select All, Deselect All	planned	rule	-	-
 KS-0777	Context menu: slide background	Reapply Slide Layout to Slide	-	In	KSLD-10 S055	mapped	S1	-	planned	rule	-	-
 KS-0778	Context menu: slide background	Slide Clean Up	-	Out	S062	-	-	-	out	rule	-	-
-KS-0779	Context menu: text box and shape	Bring to Front, Send to Back	-	In	KOBJ-04 S111	mapped	C2	Context menu > Arrange	planned	rule	-	-
-KS-0780	Context menu: text box and shape	Align Objects, Distribute Objects (submenus)	-	In	KOBJ-04 S110	mapped	C2	Context menu > Arrange	planned	rule	-	-
-KS-0781	Context menu: text box and shape	Cut, Copy, Paste, Duplicate, Lock	-	In	KSLD-03 KOBJ-04 S048 S111	mapped	S1 C2	Context menu: Cut, Copy, Paste, Duplicate; Arrange > Lock	planned	rule	-	-
+KS-0779	Context menu: text box and shape	Bring to Front, Send to Back	-	In	KOBJ-04 S111	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
+KS-0780	Context menu: text box and shape	Align Objects, Distribute Objects (submenus)	-	In	KOBJ-04 S110	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
+KS-0781	Context menu: text box and shape	Cut, Copy, Paste, Duplicate, Lock	-	In	KSLD-03 KOBJ-04 S048 S111	mapped	S1 C2	Context menu: Cut, Copy, Paste, Duplicate; Arrange > Lock	same	test	-	B-168 AC-13
 KS-0782	Context menu: text box and shape	Add Link > Slide, Webpage, Email, Phone Number	-	In	KLNK-01 KXVI-31 S202	added	C3	-	planned	rule	-	-
 KS-0783	Context menu: text box and shape	Reapply Slide Layout to Object	-	In	KMES-02 S055	mapped	S1	-	planned	rule	-	-
-KS-0784	Context menu: text box and shape	Make Editable, Break Apart, Save to My Shapes	-	In	KOBJ-01 KXVI-35 KXVI-36 S101 S102	added	C2	Context menu > Arrange	planned	rule	-	-
+KS-0784	Context menu: text box and shape	Make Editable, Break Apart, Save to My Shapes	-	In	KOBJ-01 KXVI-35 KXVI-36 S101 S102	added	C2	Context menu > Arrange: Make Editable, Break Apart, Save to My Shapes…	same	test	-	B-168 AC-13
 KS-0785	Context menu: text box and shape	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
-KS-0786	Context menu: image	The items of order, alignment and editing of the shape	-	In	KOBJ-04 S110 S111	mapped	C2	Context menu > Arrange	planned	rule	-	-
+KS-0786	Context menu: image	The items of order, alignment and editing of the shape	-	In	KOBJ-04 S110 S111	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 KS-0787	Context menu: image	Add Link (submenu)	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	-
 KS-0788	Context menu: image	Reapply Slide Layout to Object	-	In	KMES-02 S055	mapped	S1	-	planned	rule	-	-
 KS-0789	Context menu: image	Edit Mask, Reset Mask, Replace (submenu)	-	In	KOBJ-01 S095	mapped	C2	Context menu of objects: Edit Mask, Reset Mask and Replace Image…	same	test	-	B-124-images AC-1 and AC-9
@@ -827,10 +827,10 @@ KS-0790	Context menu: image	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
 KS-0791	Context menu: image	Edit in Pixelmator Pro, Generate from Image, Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0792	Context menu: image	Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 KS-0793	Context menu: image	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
-KS-0794	Context menu: image gallery	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object	-	In	KOBJ-04 KXVI-32 S098	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-124	Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
-KS-0795	Context menu: movie	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object; Replace (submenu)	-	In	KOBJ-09 KOBJ-04 S114	mapped	C2	The same items, with Add Link and Replace Movie…	differs	test	B-124	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
+KS-0794	Context menu: image gallery	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object	-	In	KOBJ-04 KXVI-32 S098	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-302	Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
+KS-0795	Context menu: movie	The items of order, alignment and editing; Add Link; Reapply Slide Layout to Object; Replace (submenu)	-	In	KOBJ-09 KOBJ-04 S114	mapped	C2	The same items, with Add Link and Replace Movie…	differs	test	B-302	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
 KS-0796	Context menu: chart	Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
-KS-0797	Context menu: chart	The items of order, alignment and editing; Reapply Slide Layout to Object	-	In	KOBJ-04 S110 S132	mapped	C2 C5	-	planned	rule	-	-
+KS-0797	Context menu: chart	The items of order, alignment and editing; Reapply Slide Layout to Object	-	In	KOBJ-04 S110 S132	mapped	C2 C5	Context menu of objects, with no Reapply Slide Layout to Object	differs	test	B-302	B-168 AC-13. The item comes with the layouts of slides, in S1
 KS-0798	Context menu: chart	Copy as PDF	-	In	KXVI-54 S131	added	C5	-	planned	rule	-	-
 KS-0799	Context menu: chart	Show Title, Show Legend, Show Border	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0800	Context menu: table cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -841,11 +841,11 @@ KS-0804	Context menu: table cell	Wrap Text	-	In	KTAB-06 S125	mapped	C4	-	planned
 KS-0805	Context menu: table cell	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
 KS-0806	Context menu: not read	The context menu of a drawing	-	In	KINT-17 S105	mapped	C2	-	unchecked	none	B-158	A drawing is made on an iPhone or an iPad alone, and none was used. The other menus of this row were read on 22 December 2026: KS-1411 to KS-1415
 KS-0807	Context menu: not read	The rows of the object list have no context menu	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
-KS-0808	Handles	An object: eight white handles	-	In	KOBJ-04 S112	mapped	C2	A text box shows its handles when selected	planned	rule	-	-
+KS-0808	Handles	An object: eight white handles	-	In	KOBJ-04 S112	mapped	C2	Eight square handles	same	test	-	B-124-arrange; one handle for each side and corner, as in the three apps
 KS-0809	Handles	A selected table: the bar of the columns (A, B, C) and of the rows (1, 2, 3), the handle of the corner that selects the table, and the handles that add a column and a row	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-0810	Handles	A connection line: a handle at each end and a green handle for the curve	-	In	KXVI-39 S103	added	C2	Three handles: one at each end and one in the middle that bends the line	same	test	-	B-124-shapes-and-lines AC-4
-KS-0811	Handles	A media placeholder and an image gallery: the media button at the corner	-	In	KMES-08 KXVI-32 S057 S098	added	S1 C2	An empty gallery has the button; a slide has no media placeholder yet	planned	test	-	B-124-images AC-27 for the gallery. The media placeholder is S1 (S057)
-KS-0812	Handles	A movie: the play button over the frame; a sound: the speaker icon	-	In	KOBJ-09 KOBJ-06 S114 S115	mapped	C2	-	planned	rule	-	-
+KS-0811	Handles	A media placeholder and an image gallery: the media button at the corner	-	In	KMES-08 KXVI-32 S057 S098	added	S1	An empty gallery has the button; a slide has no media placeholder yet	planned	rule	-	B-124-images AC-27 for the gallery. The media placeholder is S1 (S057)
+KS-0812	Handles	A movie: the play button over the frame; a sound: the speaker icon	-	In	KOBJ-09 KOBJ-06 S114 S115	mapped	C2	A round button in the middle of a movie, and a round button with a speaker for a sound	same	test	-	B-124-media AC-9 and AC-13
 KS-0813	Handles	The action Move: a red line to a transparent copy of the object, with a red diamond	-	In	KCMP-02 S139	mapped	S3	-	planned	rule	-	-
 KS-0814	Handles	The pointer over each handle: a straight double arrow the way the handle moves, and with Command a curved one, which turns the shape	-	In	KOBJ-04 S112	mapped	C2	The resize pointer the way the handle moves, with Ctrl too	differs	code	B-112	Read on the Mac on 22 December 2026. Ctrl of Desk is Command of Keynote. Code (editing/objects.rs)
 KS-0815	Export: the sheet	One sheet with eight tabs: PDF, PowerPoint, Movie, Animated GIF, Images, HTML, Keynote '09 and Keynote X; Help, Cancel, Send a Copy and Save…	-	In	KEXP-05 KEXP-04 S167 S168	mapped	S5	-	planned	rule	-	Desk Slides exports PDF and PowerPoint (D-019)
@@ -890,7 +890,7 @@ KS-0853	Guide: basics	Get started with Keynote	-	In	KINT-01 KINT-05 S017	mapped	
 KS-0854	Guide: basics	What is Apple Creator Studio?; Subscribe to Apple Creator Studio; Apple Creator Studio features in Keynote	-	Out	S187	-	-	-	out	rule	-	The subscription of Apple (D-004)
 KS-0855	Guide: basics	Use intelligence features	-	Out	S187 S198	-	-	-	out	rule	-	New in 16.0 (D-004)
 KS-0856	Guide: basics	Use the assistant	-	Out	S198	-	-	-	out	rule	-	New in 16.0 (D-004)
-KS-0857	Guide: basics	Intro to images, charts, and other objects	-	In	KOBJ-01 S095	mapped	C2	-	planned	rule	-	-
+KS-0857	Guide: basics	Intro to images, charts, and other objects	-	In	KOBJ-01 S095	mapped	C2	The object buttons of the header bar and the Insert menu	same	test	-	tests/ui/slides.py
 KS-0858	Guide: basics	Create a presentation	-	In	KINT-01 KDOC-01 KXVI-01 S017	added	C1	-	planned	rule	-	The topic also makes a presentation from an outline with AI, which is out of scope (S018)
 KS-0859	Guide: basics	Choose how to navigate your presentation	-	In	KAPR-01 KLNK-07 S144	mapped	S4	-	planned	rule	-	-
 KS-0860	Guide: basics	Open or close a presentation	-	In	KDOC-03 KDOC-04 KDOC-16 KDOC-17 S032 S188 S189 S190 S191 S192	mapped	S5 C1	-	planned	rule	-	In 16.0 the topic adds the Keynote Interchange Format (.keyx), which is out of scope (S200, D-047)
@@ -922,7 +922,7 @@ KS-0885	Guide: slides	Group or ungroup slides	-	In	KSLD-04 S048	mapped	S1	-	plan
 KS-0886	Guide: slides	Skip or unskip a slide	-	In	KSLD-06 S049	mapped	S1	-	planned	rule	-	-
 KS-0887	Guide: slides	Change the slide size	-	In	KAPR-04 S051	mapped	S1	-	planned	rule	-	-
 KS-0888	Guide: slides	Change a slide background	-	In	KSLD-12 KXVI-15 S052 S053	added	S1	-	planned	rule	-	-
-KS-0889	Guide: slides	Add a border around a slide	-	In	KOBJ-01 S101	mapped	C2	-	planned	rule	-	A recipe: a shape with no fill at the size of the slide, or the same on a slide layout
+KS-0889	Guide: slides	Add a border around a slide	-	In	KOBJ-01 S101	mapped	C2	A rectangle with no fill at the size of the slide	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0890	Guide: slides	Show or hide text placeholders	-	In	KSLD-11 S056	mapped	S1	-	planned	rule	-	-
 KS-0891	Guide: slides	Show or hide slide numbers	-	In	KSLD-08 S050	mapped	S1	-	planned	rule	-	-
 KS-0892	Guide: slides	Apply a slide layout	-	In	KSLD-10 KMES-02 S055	mapped	S1	-	planned	rule	-	-
@@ -930,34 +930,34 @@ KS-0893	Guide: slides	Add and edit slide layouts	-	In	KINT-04 KMES-01 KMES-03 KM
 KS-0894	Guide: slides	Change a theme	-	In	KSLD-09 S021	mapped	S1	-	planned	rule	-	-
 KS-0895	Guide: slides	Clean up a slide	-	Out	S062	-	-	-	out	rule	-	-
 KS-0896	Guide: slides	Create and manage custom themes	-	In	KDOC-10 KMES-05 KMES-20 S022	mapped	S1	-	planned	rule	-	-
-KS-0897	Guide: images, shapes and media	Add an image	-	In	KOBJ-01 KMES-08 S095	mapped	C2	-	planned	rule	-	In 16.0 the topic adds the images of the Content Hub and the image generation, both out of scope (S099)
+KS-0897	Guide: images, shapes and media	Add an image	-	In	KOBJ-01 KMES-08 S095	mapped	C2	Insert > Choose…, the Media button, a drag and a paste: PNG, JPEG, SVG, HEIC and PDF	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0898	Guide: images, shapes and media	Add an image gallery	-	In	KXVI-32 S098	added	C2	Insert > Image Gallery, and the Gallery tab	same	test	-	B-124-images AC-22 to AC-25
-KS-0899	Guide: images, shapes and media	Edit an image	-	In	KOBJ-01 KXVI-34 KXVI-33 S095 S096 S097	added	C2	-	planned	rule	-	Edit in Pixelmator Pro, image generation and Super Resolution are out of scope (S099)
-KS-0900	Guide: images, shapes and media	Add and edit a shape	-	In	KOBJ-01 KXVI-37 S101 S102	added	C2	-	planned	rule	-	Shape generation is out of scope (S099)
-KS-0901	Guide: images, shapes and media	Combine or break apart shapes	-	In	KXVI-35 S101	added	C2	-	planned	rule	-	-
-KS-0902	Guide: images, shapes and media	Draw a shape	-	In	KOBJ-01 KXVI-38 S102	added	C2	-	planned	rule	-	-
-KS-0903	Guide: images, shapes and media	Save a shape to the shapes library	-	In	KXVI-36 S101	added	C2	-	planned	rule	-	-
+KS-0899	Guide: images, shapes and media	Edit an image	-	In	KOBJ-01 KXVI-34 KXVI-33 S095 S096 S097	added	C2	Image tab: Edit Mask, Instant Alpha, Adjust Image, Replace and Description; Mask with Shape	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0900	Guide: images, shapes and media	Add and edit a shape	-	In	KOBJ-01 KXVI-37 S101 S102	added	C2	The Shape button, Make Editable, and the text of a shape	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0901	Guide: images, shapes and media	Combine or break apart shapes	-	In	KXVI-35 S101	added	C2	Unite, Intersect, Subtract, Exclude and Break Apart	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0902	Guide: images, shapes and media	Draw a shape	-	In	KOBJ-01 KXVI-38 S102	added	C2	Pen (Ctrl+Shift+Alt+P)	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0903	Guide: images, shapes and media	Save a shape to the shapes library	-	In	KXVI-36 S101	added	C2	Save to My Shapes…, and My Shapes in the Shape button	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0904	Guide: images, shapes and media	Add and align text inside a shape	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
 KS-0905	Guide: images, shapes and media	Add 3D objects	-	In	KXVI-40 S104	added	C2	Media button > Choose File…, or Insert > Choose…	same	test	-	-
-KS-0906	Guide: images, shapes and media	Add lines and arrows	-	In	KOBJ-01 KXVI-39 S103	added	C2	-	planned	rule	-	-
-KS-0907	Guide: images, shapes and media	Animate, share, or save drawings	-	In	KXVI-41 S105	added	C2	-	planned	rule	-	A drawing comes from an iPhone or iPad; on the Mac the topic animates it (Line Draw), shares it and saves it as an image or a movie. S105 keeps the freehand drawing with the pointer
-KS-0908	Guide: images, shapes and media	Add video and audio	-	In	KOBJ-06 KOBJ-09 KXVI-46 S114 S115	added	C2	-	planned	rule	-	In 16.0 the topic adds the premium videos of the Content Hub, out of scope (S199); web video is out of scope too (S119)
+KS-0906	Guide: images, shapes and media	Add lines and arrows	-	In	KOBJ-01 KXVI-39 S103	added	C2	Insert > Line, with the ends in the Style tab	same	test	-	B-124-shapes-and-lines AC-1 to AC-9
+KS-0907	Guide: images, shapes and media	Animate, share, or save drawings	-	In	KXVI-41 S105	added	S3	Insert > Shape > Drawing	planned	rule	-	The drawing itself is done (S105). That it draws itself on the slide is a build, which comes in S3
+KS-0908	Guide: images, shapes and media	Add video and audio	-	In	KOBJ-06 KOBJ-09 KXVI-46 S114 S115	added	C2	Insert > Choose…, the Media button and Record Audio	same	test	-	B-124-media
 KS-0909	Guide: images, shapes and media	Record audio	-	In	KXVI-47 S118	added	C2	Insert > Record Audio… opens a window with the time, the waveform and the button that records	same	test	-	B-124-media AC-15 to AC-20
-KS-0910	Guide: images, shapes and media	Edit video and audio	-	In	KOBJ-09 KOBJ-11 S114 S115	mapped	C2	-	planned	rule	-	-
+KS-0910	Guide: images, shapes and media	Edit video and audio	-	In	KOBJ-09 KOBJ-11 S114 S115	mapped	C2	Movie and Sound tabs: Trim, Poster Frame, Volume, Repeat	same	test	-	B-124-media AC-2 to AC-8
 KS-0911	Guide: images, shapes and media	Add live video	-	In	KXVI-48 S120	added	S2	-	planned	rule	-	-
-KS-0912	Guide: images, shapes and media	Set movie and image formats	-	In	KXVI-49 S121	added	C2	-	planned	rule	-	-
-KS-0913	Guide: position and style of objects	Use rulers	-	In	KOBJ-04 S045	mapped	C2	-	planned	rule	-	-
-KS-0914	Guide: position and style of objects	Position and align objects	-	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-0912	Guide: images, shapes and media	Set movie and image formats	-	In	KXVI-49 S121	added	C2	Optimize Movies and Sounds, Optimize for Phones and Tablets, and Reduce File Size	same	test	-	B-268 and W119
+KS-0913	Guide: position and style of objects	Use rulers	-	In	KOBJ-04 S045	mapped	C2	View > Ruler (Ctrl+R)	same	test	-	B-124 AC-32
+KS-0914	Guide: position and style of objects	Position and align objects	-	In	KOBJ-04 S110	mapped	C2	Arrange tab: Align, Distribute, X and Y; the arrow keys	same	test	-	b124_s110_s111_s112 of editing/objects.rs
 KS-0915	Guide: position and style of objects	Use alignment guides	-	In	KOBJ-04 KMES-13 S046	mapped	C2	Guides show while an object is moved or resized	same	test	-	B-124 AC-27 to AC-29
-KS-0916	Guide: position and style of objects	Place objects inside a text box or shape	-	In	KXVI-44 S109	added	C2	-	planned	rule	-	-
-KS-0917	Guide: position and style of objects	Layer, group, and lock objects	-	In	KOBJ-01 S111	mapped	C2	-	planned	rule	-	-
-KS-0918	Guide: position and style of objects	Change object transparency	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
-KS-0919	Guide: position and style of objects	Fill shapes and text boxes with color or an image	-	In	KOBJ-01 KXVI-16 S107	added	C2	-	planned	rule	-	-
-KS-0920	Guide: position and style of objects	Add a border to an object	-	In	KOBJ-01 S106	mapped	C2	-	planned	rule	-	-
-KS-0921	Guide: position and style of objects	Add a caption or title	-	In	KXVI-43 S108	added	C2	-	planned	rule	-	-
-KS-0922	Guide: position and style of objects	Add a reflection or shadow	-	In	KOBJ-01 KXVI-42 S106	added	C2	-	planned	rule	-	-
-KS-0923	Guide: position and style of objects	Use object styles	-	In	KXVI-30 S086	added	C2	-	planned	rule	-	-
-KS-0924	Guide: position and style of objects	Resize, rotate, and flip objects	-	In	KOBJ-01 S112	mapped	C2	-	planned	rule	-	-
+KS-0916	Guide: position and style of objects	Place objects inside a text box or shape	-	In	KXVI-44 S109	added	C2	An image pasted or inserted while the text of a box or a shape is edited	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0917	Guide: position and style of objects	Layer, group, and lock objects	-	In	KOBJ-01 S111	mapped	C2	Arrange tab: Order, Group, Ungroup and Locked	same	test	-	b124_s110_s111_s112 of editing/objects.rs
+KS-0918	Guide: position and style of objects	Change object transparency	-	In	KOBJ-01 S106	mapped	C2	Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0919	Guide: position and style of objects	Fill shapes and text boxes with color or an image	-	In	KOBJ-01 KXVI-16 S107	added	C2	Fill in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0920	Guide: position and style of objects	Add a border to an object	-	In	KOBJ-01 S106	mapped	C2	Stroke in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0921	Guide: position and style of objects	Add a caption or title	-	In	KXVI-43 S108	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0922	Guide: position and style of objects	Add a reflection or shadow	-	In	KOBJ-01 KXVI-42 S106	added	C2	Shadow and Reflection in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
+KS-0923	Guide: position and style of objects	Use object styles	-	In	KXVI-30 S086	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
+KS-0924	Guide: position and style of objects	Resize, rotate, and flip objects	-	In	KOBJ-01 S112	mapped	C2	The handles, Rotate and Flip	same	test	-	b124_s110_s111_s112 of editing/objects.rs
 KS-0925	Guide: position and style of objects	Move and edit objects using the object list	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0926	Guide: position and style of objects	Add linked objects to make your presentation interactive	-	In	KLNK-01 KLNK-04 KLNK-07 S202	mapped	C3	-	planned	rule	-	-
 KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT-12 KOBJ-05 S063 S085	mapped	C3	-	planned	rule	-	-
@@ -995,7 +995,7 @@ KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	-	plann
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	-	planned	rule	-	-
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C2	-	planned	rule	-	-
+KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	-	planned	rule	-	-
 KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-
@@ -1069,7 +1069,7 @@ KS-1032	Keys: General	Zoom to fit content (including objects on the extended can
 KS-1033	Keys: General	Fit slide in the window	Option-Cmd-0	In	KVMI-04 KINT-06 S044	mapped	done	Ctrl+Alt+0; View > Zoom > Fit Slide	same	test	-	-
 KS-1034	Keys: General	Return to actual size	Cmd-0	In	KINT-06 S044	mapped	done	Ctrl+0	same	screen	-	-
 KS-1035	Keys: General	Show the presentation rulers	Cmd-R	In	KOBJ-04 S045	mapped	C2	Ctrl+R	same	test	-	B-124 AC-32
-KS-1036	Keys: General	Choose a file to insert	Shift-Cmd-V	In	KOBJ-01 S095	mapped	C2	Ctrl+Alt+P	planned	rule	-	-
+KS-1036	Keys: General	Choose a file to insert	Shift-Cmd-V	In	KOBJ-01 S095	mapped	C2	Ctrl+Alt+P	same	test	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
 KS-1037	Keys: General	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
 KS-1038	Keys: General	Hide or show the toolbar	Option-Cmd-T	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized or hidden (KINT-12, D-022)
 KS-1039	Keys: General	Rearrange an item in the toolbar	Cmd-drag	In	KINT-12 S002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized or hidden (KINT-12, D-022)
@@ -1199,8 +1199,8 @@ KS-1162	Keys: Objects	Select or deselect additional objects	Cmd-click or Shift-c
 KS-1163	Keys: Objects	Move selected objects	Drag	In	KOBJ-04 S110	mapped	C2	Drag	same	test	-	B-124, tested on a sheet and on a slide
 KS-1164	Keys: Objects	Move the selected object one point	Press an arrow key	In	KOBJ-04 S110	mapped	C2	An arrow key	same	test	-	B-124, tested on a sheet and on a slide
 KS-1165	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	Shift and an arrow key	same	test	-	B-124, tested on a sheet and on a slide
-KS-1166	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
-KS-1167	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	-	planned	rule	-	-
+KS-1166	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	KOBJ-04 S110	mapped	C2	An arrow key moves it one point	same	test	-	b124_t172_s111_s112 of editing/objects.rs
+KS-1167	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	Shift and an arrow key move it ten points	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 KS-1168	Keys: Objects	Copy the graphic style of text	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	-	planned	rule	-	-
 KS-1169	Keys: Objects	Paste the graphic style of text	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	-	planned	rule	-	-
 KS-1170	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
@@ -1381,12 +1381,12 @@ KS-1344	Keys: Presenting	Show or hide keyboard shortcuts	Question Mark (?) or Fo
 KS-1345	Keys: Presenting	Go to first slide	Home or Fn-Up Arrow	In	KAPR-09 S152	mapped	S4	-	planned	rule	-	-
 KS-1346	Keys: Presenting	Go to last slide	End or Fn-Down Arrow	In	KAPR-09 S152	mapped	S4	-	planned	rule	-	-
 KS-1347	Keys: Presenting	Switch displays in rehearsal mode	Option-X	In	KAPR-07 KAPR-06 S150 S151	mapped	S4	-	planned	rule	-	-
-KS-1348	Keys: Video in a slideshow	Play the video	Space bar	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
-KS-1349	Keys: Video in a slideshow	Pause or resume playing the video	K	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
-KS-1350	Keys: Video in a slideshow	Rewind the video (by frame, if it’s paused)	J	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
-KS-1351	Keys: Video in a slideshow	Fast forward the video (by frame, if it’s paused)	L	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
-KS-1352	Keys: Video in a slideshow	Jump to the beginning of the video	I	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
-KS-1353	Keys: Video in a slideshow	Jump to the end of the video	O	In	KAPR-10 S114	mapped	C2	-	planned	rule	-	-
+KS-1348	Keys: Video in a slideshow	Play the video	Space bar	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-1349	Keys: Video in a slideshow	Pause or resume playing the video	K	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-1350	Keys: Video in a slideshow	Rewind the video (by frame, if it’s paused)	J	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-1351	Keys: Video in a slideshow	Fast forward the video (by frame, if it’s paused)	L	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-1352	Keys: Video in a slideshow	Jump to the beginning of the video	I	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
+KS-1353	Keys: Video in a slideshow	Jump to the end of the video	O	In	KAPR-10 S114	mapped	S4	-	planned	rule	-	With the slideshow, in S4
 KS-1354	Only in Keynote '09	The Format bar under the toolbar, which changes with the selection: font, size, colour, alignment, line spacing, columns, stroke, fill, opacity, shadow	-	In	KINT-13 S003	mapped	B1	The Format level of the Inspector	by decision	rule	-	Not in Keynote 16.0; Desk has one Inspector (D-008)
 KS-1355	Only in Keynote '09	View > New Inspector, and the ten panes of the Inspector window: Document, Slide, Build, Text, Graphic, Metrics, Table, Chart, Hyperlink, QuickTime	-	In	KINT-14 S004	mapped	B1	One Inspector in the window, with Format, Animation and Document	by decision	rule	-	Keynote '09 opens several Inspector windows; Keynote 16.0 and Desk have one pane (D-008)
 KS-1356	Only in Keynote '09	View > Show Media Browser, Show Colors, Show Fonts, Show Adjust Image, as windows of their own	-	In	KINT-15 S006 S007 S008	mapped	B1	The Media button and the pop-ups of the Inspector	by decision	rule	-	In Keynote 16.0 the Media button and the Image tab hold them
@@ -1404,7 +1404,7 @@ KS-1367	Only in Keynote '09	Preferences > Slideshow: Reduce Cube transitions to 
 KS-1368	Only in Keynote '09	A transition that the graphics card cannot play shows This effect can't play on this computer and plays its substitute, most often Dissolve	-	In	KVMI-02 S143	mapped	S3	-	planned	rule	B-163	Not seen on the Lion VM on 20 December 2026: there Keynote lists every effect as playable, and Play Slideshow shows an alert that the computer may not have enough video memory and plays nothing. It has to be read on a Mac with iWork '09 (B-163). The VM showed the directions of Cube and Flip, and the alert that Magic Move needs the object on the next slide
 KS-1369	Only in Keynote '09	Insert > Smart Build: Dissolve, Flip, Grid, Push, Revolve, Shuffle, Spin, Spinning Cube, Swap, Thumb Through, Turntable	-	In	KCMP-04 S141	mapped	S3	-	planned	rule	-	Not in Keynote 16.0; from the inventory of Keynote '09 on the Lion VM (14 November) and kept (D-002)
 KS-1370	Only in Keynote '09	A Smart Build on the slide: a dashed box that takes photos dropped on it, and a floating editor with the photos in order, arrows to scroll them, a well to drop more, and Scale images to same size; Grid and Turntable add a size control. In the Build inspector, the Action tab gives each effect its options, and Build In and Build Out offer Use Smart Build for six of the eleven effects; the Build Order drawer lists Smart Build In, one line for each image and Smart Build Out, or the build and Other Images	-	In	KCMP-04 S141	mapped	S3	-	planned	rule	-	Read on the screen of the Lion VM on 20 December 2026 (B-163): photos enter by a drop from the Finder on the box or on the well, not by Insert > Choose; a drag over another photo swaps the two, Delete removes one, and each is one step of Undo. Use Smart Build is offered for Dissolve, Flip, Push, Revolve, Spin and Swap, and turns the other options off. The animation was not seen: the VM has no OpenGL
-KS-1371	Only in Keynote '09	Preferences > Rulers > Master Gridlines: Show horizontal gridlines every, Show vertical gridlines every, as a percentage, with their colour	-	In	KOBJ-03 S045	mapped	C2	-	planned	rule	-	Keynote 16.0 has guides alone
+KS-1371	Only in Keynote '09	Preferences > Rulers > Master Gridlines: Show horizontal gridlines every, Show vertical gridlines every, as a percentage, with their colour	-	In	KOBJ-03 S045	mapped	S1	-	planned	rule	B-301	With the slide layouts, in S1. Keynote 16.0 has guides alone
 KS-1372	Only in Keynote '09	Slide inspector > Appearance, on a slide layout: Media Placeholder with a Tag unique in the master	-	In	KMES-08 S057	mapped	S1	-	planned	rule	-	In Keynote 16.0 the tag is in the Style tab of a placeholder
 KS-1373	Only in Keynote '09	The Themes button and File > Choose Theme…: Apply theme to All Slides or Selected Slides, and Retain changes to theme defaults	-	In	KSLD-09 KMES-21 S021	mapped	S1	-	planned	rule	-	Keynote 16.0 changes the theme of the whole presentation, with Keep your style changes
 KS-1374	Only in Keynote '09	Format > Advanced > Define … for Current Master and Define … for All Masters, for the text box, the shape, the image, the table and each kind of chart	-	In	KMES-14 KMES-15 KMES-16 KMES-17 S060	mapped	S1	-	planned	rule	-	In Keynote 16.0 the defaults are the styles of the theme, changed in the slide layouts and in the Style tab
@@ -1444,9 +1444,9 @@ KS-1407	Format: Edit Slide Layouts	Edit Slide Layouts first asks: editing a slid
 KS-1408	Format: Edit Slide Layouts	Context menu of a layout: New Slide Layout, Cut, Copy, Paste, Delete, Duplicate, Rename. In this mode Copy Guides of the Slide menu is on, Skip Slide off	-	In	KMES-03 KMES-05 S054	mapped	S1	-	planned	screen	-	Read on the Mac on 20 December 2026, in Portuguese. Use Siri and the items of Continuity Camera of the same menu are out of scope (D-004, D-005)
 KS-1409	Format: Edit Slide Layouts	Deleting a layout that a slide uses opens a sheet: how many slides use it, choose another layout, the other layouts in a grid, Cancel and Choose	-	In	KMES-05 S054	mapped	S1	-	planned	screen	-	Read on the Mac on 20 December 2026, in Portuguese. Cancel was chosen
 KS-1410	Menus: by selection	A movie selected: Edit has Paste and Match Style and Paste Formula Results on while Paste is off, Clear All and Select Parent off; Format has Copy Style, Copy Animation and Optimize for iPhone and iPad on, Paste Style, Paste Animation, Conditional Highlighting…, Remove Link and Reapply Layout to Selection off, and Advanced reads Create Movie Style; Arrange has Bring Forward and Bring to Front off with the movie in front, the flips and Lock on	-	In	KGNM-10 S001	mapped	C1	-	same	test	-	Read on the Mac on 21 December 2026, in Portuguese, with a test movie made on the Mac. The items Desk Slides has turn on and off as here (b247_the_menus_of_desk_slides_turn_on_and_off_as_keynote_does), and so do Paste and Paste and Match Style: read again on 21 December with a shape, a word and a file copied, Keynote turned on Paste, Paste and Match Style and Paste Formula Results with a movie selected, as with a shape, so the first reading came from a clipboard Paste did not take (B-250); Paste Formula Results comes with KS-0051, Optimize for iPhone and iPad comes with KS-0171 and Create Movie Style with the movie styles of KS-0367; the others come with their rows: Delete (KS-0052), Clear All (KS-0053), Select Parent (KS-0057), Line Break (KS-0084), Column Break (KS-0085), Highlight (KS-0093), Equation (KS-0106), Copy Style of objects (KS-0173), Copy and Paste Animation (KS-0175, KS-0176), Conditional Highlighting (KS-0177), Remove Link (KS-0183) and Reapply Slide Layout (KS-0185, KS-0783)
-KS-1411	Context menu: line	Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Add Link; Reapply Slide Layout to Object, Make Editable, Break Apart, Save to My Shapes	-	In	KOBJ-04 S103 S111	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-124	Read on the Mac on 22 December 2026. Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
-KS-1412	Context menu: equation	The items of the line up to Add Link; Reapply Slide Layout to Object; Replace; Remove Background; Edit Equation…	-	In	KINT-17 S113	added	C2	The items of the menu of objects, with Edit Equation…	differs	test	B-124	B-124-equations AC-7. Reapply Slide Layout to Object comes with the layouts of slides (S1); Replace and Remove Background wait for B-295
-KS-1413	Context menu: audio	The items of the line up to Lock, and Reapply Slide Layout to Object; no Add Link and no Replace	-	In	KINT-17 S115	added	C2	The same items up to Lock, with no Add Link and no Replace	differs	test	B-124	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
+KS-1411	Context menu: line	Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Add Link; Reapply Slide Layout to Object, Make Editable, Break Apart, Save to My Shapes	-	In	KOBJ-04 S103 S111	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-302	Read on the Mac on 22 December 2026. Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
+KS-1412	Context menu: equation	The items of the line up to Add Link; Reapply Slide Layout to Object; Replace; Remove Background; Edit Equation…	-	In	KINT-17 S113	added	C2	The items of the menu of objects, with Edit Equation…	differs	test	B-302	B-124-equations AC-7. Reapply Slide Layout to Object comes with the layouts of slides (S1); Replace and Remove Background wait for B-295
+KS-1413	Context menu: audio	The items of the line up to Lock, and Reapply Slide Layout to Object; no Add Link and no Replace	-	In	KINT-17 S115	added	C2	The same items up to Lock, with no Add Link and no Replace	differs	test	B-302	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
 KS-1414	Context menu: row bar of a table	Add Row Above, Add Row Below; Delete Row; Fit Height to Content; Cut, Copy, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	KTAB-05 S123	added	C4	Desk has no row bar	absent	code	B-122	Read on the Mac on 22 December 2026. The bar of a header row has Show Table Title and Add Header Row Above and Below
 KS-1415	Context menu: column bar of a table	Sort Ascending, Sort Descending; Add Column Before, Add Column After; Delete Column; Fit Width to Content; Cut, Copy, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	KTAB-05 S123	added	C4	Desk has no column bar	absent	code	B-122	Read on the Mac on 22 December 2026. The bar of a header column has Add Header Column Before and After
 KS-1416	Colors window	Five tabs: the wheel; the sliders of gray, RGB, CMYK and HSB; the palettes of colors; the palettes of images; the pencils. Each has the opacity, the color picker and a grid that keeps colors	-	In	KINT-15 S007	added	B1	A popover on the color buttons, with the colors of GNOME	by decision	code	-	Read on the Mac on 22 December 2026. GNOME has no such window (D-024)

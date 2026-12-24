@@ -326,7 +326,7 @@ impl ShapePopover {
                         && let Some(tile) = this.tile(row, column)
                         && let Some(button) = this.button_at(row, column)
                     {
-                        open_menu(&button, &tile, None);
+                        crate::item_menu::open(&button, &tile_menu(&tile), None);
                     }
                     return glib::Propagation::Stop;
                 }
@@ -654,25 +654,8 @@ impl ShapePopover {
             .action_target(&tile.value().to_variant())
             .build();
         button.update_property(&[gtk::accessible::Property::Label(&name)]);
-        let click = gtk::GestureClick::builder().button(3).build();
-        let press = gtk::GestureLongPress::builder().touch_only(true).build();
-        let (weak, of) = (button.downgrade(), tile.clone());
-        let open = Rc::new(move |x: f64, y: f64| {
-            if let Some(button) = weak.upgrade() {
-                open_menu(&button, &of, Some((x, y)));
-            }
-        });
-        let menu = open.clone();
-        click.connect_pressed(move |gesture, _, x, y| {
-            gesture.set_state(gtk::EventSequenceState::Claimed);
-            menu(x, y);
-        });
-        press.connect_pressed(move |gesture, x, y| {
-            gesture.set_state(gtk::EventSequenceState::Claimed);
-            open(x, y);
-        });
-        button.add_controller(click);
-        button.add_controller(press);
+        let of = tile.clone();
+        crate::item_menu::connect(&button, move || tile_menu(&of));
         button
     }
 }
@@ -722,8 +705,8 @@ fn buttons(row: &gtk::Box) -> impl Iterator<Item = gtk::Button> {
         .filter_map(|child| child.downcast::<gtk::Button>().ok())
 }
 
-/// Opens the menu of a shape, at a point of its button.
-fn open_menu(button: &gtk::Button, tile: &Tile, at: Option<(f64, f64)>) {
+/// The menu of a shape.
+fn tile_menu(tile: &Tile) -> gio::Menu {
     let menu = gio::Menu::new();
     let item = |label: String, action: &str, value: &str| {
         menu.append(Some(&label), Some(&format!("win.{action}('{value}')")));
@@ -734,18 +717,7 @@ fn open_menu(button: &gtk::Button, tile: &Tile, at: Option<(f64, f64)>) {
         item(tr("_Rename…"), "rename-my-shape", &id);
         item(tr("_Delete"), "delete-my-shape", &id);
     }
-    let menu = gtk::PopoverMenu::from_model(Some(&menu));
-    menu.set_parent(button);
-    menu.set_has_arrow(false);
-    if let Some((x, y)) = at {
-        menu.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
-    }
-    // The item chosen is done after the menu closes.
-    menu.connect_closed(|menu| {
-        let menu = menu.clone();
-        glib::idle_add_local_once(move || menu.unparent());
-    });
-    menu.popup();
+    menu
 }
 
 /// Draws a shape in its tile, as large as fits, in the color of the text.
