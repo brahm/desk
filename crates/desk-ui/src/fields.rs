@@ -76,7 +76,7 @@ pub fn today(locale: &desk_model::table::Locale) -> Field {
 /// that file, and its dates that update on open show today (EST-27), in
 /// the language and region of the document (PXV-09).
 pub fn opened(document: desk_model::Document, file: &str) -> desk_model::Document {
-    let locale = desk_layout::document_locale(&document);
+    let locale = document.locale();
     // The fields of a locked document update too: the lock is against
     // the edits of people (W027).
     let locked = document.is_locked();

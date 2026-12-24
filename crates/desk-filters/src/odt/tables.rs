@@ -10,7 +10,7 @@
 //! data, and Desk keeps all of it in `desk:chart`.
 
 use desk_chart::{BarShape, Chart, ChartData, ChartKind};
-use desk_model::{CharAttrs, Document, NodeId};
+use desk_model::{Document, NodeId};
 use desk_odf as odf;
 use desk_table::{
     Area, Border, CellFill, CellText, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
@@ -21,21 +21,9 @@ use super::{Source, odf_color, rgba};
 /// A table of the model.
 pub(crate) type Table = desk_model::Table;
 
-/// The language of the text of a document, which numbers are written in.
-pub(crate) fn locale(document: &Document) -> Locale {
-    let styles = document.styles();
-    let format = styles.resolve_character(styles.default_paragraph(), None, &CharAttrs::default());
-    let tag = format.language.tag().to_owned();
-    if tag.is_empty() || tag == "und" {
-        Locale::from_tag(&std::env::var("LANG").unwrap_or_default())
-    } else {
-        Locale::from_tag(&tag)
-    }
-}
-
 /// The language of the text of an ODF document, from its default style,
 /// which the numbers of its merged cells are written in; without one, the
-/// language of the system, as [`locale`] takes.
+/// locale of the system, as [`Document::locale`] takes.
 fn odf_locale(source: &odf::TextDocument) -> Locale {
     let text = &source.default_style.text;
     match text.language.as_deref() {
@@ -51,7 +39,7 @@ fn odf_locale(source: &odf::TextDocument) -> Locale {
             }
             Locale::from_tag(&tag)
         }
-        _ => Locale::from_tag(&std::env::var("LANG").unwrap_or_default()),
+        _ => Locale::system(),
     }
 }
 
@@ -940,7 +928,7 @@ mod tests {
         assert_eq!(table.source_text(0, 0, &locale), "Preço\t2,5");
         // An undetermined language is none, as in the model.
         source.default_style.text.language = Some("und".into());
-        let system = Locale::from_tag(&std::env::var("LANG").unwrap_or_default());
+        let system = Locale::system();
         assert_eq!(odf_locale(&source), system);
     }
 }

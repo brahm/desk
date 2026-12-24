@@ -23,11 +23,12 @@ use std::io::{Cursor, Write as _};
 
 use desk_model::{
     Alignment, Baseline, Capitalization, ChangeKind, CharAttrs, CharFormat, Document, Field,
-    LineSpacing, LineStyle, NodeId, ObjectKind, Paragraph, PictureFormat, Rgba, Start, StyleId,
+    LineSpacing, LineStyle, NodeId, ObjectKind, Paragraph, PictureFormat, Start, StyleId,
 };
 
+use crate::css;
 use crate::odt::FilterError;
-use crate::odt::tables::{locale, today};
+use crate::odt::tables::today;
 
 /// How the text of a book flows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -156,48 +157,14 @@ fn escape(text: &str) -> String {
     out
 }
 
-/// A color in CSS.
-fn css_color(color: Rgba) -> String {
-    if color.a == 255 {
-        format!("#{:02x}{:02x}{:02x}", color.r, color.g, color.b)
-    } else {
-        format!(
-            "rgba({},{},{},{:.3})",
-            color.r,
-            color.g,
-            color.b,
-            f64::from(color.a) / 255.0
-        )
-    }
-}
-
-/// A number of points in CSS, as few digits as it takes.
-fn pt(points: f64) -> String {
-    let rounded = (points * 100.0).round() / 100.0;
-    if rounded == 0.0 {
-        "0".to_owned()
-    } else {
-        format!("{rounded}pt")
-    }
-}
-
-/// A name of a font family in CSS, quoted.
-fn css_family(family: &str) -> String {
-    let clean: String = family
-        .chars()
-        .filter(|c| !matches!(c, '"' | '\\' | ';' | '{' | '}' | '<' | '>'))
-        .collect();
-    format!("\"{clean}\"")
-}
-
 /// The CSS of the letters of a run, as far as it differs from `base`.
 fn char_css(format: &CharFormat, base: &CharFormat) -> String {
     let mut css = String::new();
     if format.font_family != base.font_family {
-        let _ = write!(css, "font-family:{};", css_family(&format.font_family));
+        let _ = write!(css, "font-family:{};", css::family(&format.font_family));
     }
     if format.font_size != base.font_size {
-        let _ = write!(css, "font-size:{};", pt(format.font_size.to_pt()));
+        let _ = write!(css, "font-size:{};", css::points(format.font_size));
     }
     if format.weight != base.weight {
         let _ = write!(css, "font-weight:{};", format.weight.value());
@@ -232,7 +199,7 @@ fn char_css(format: &CharFormat, base: &CharFormat) -> String {
         );
     }
     if format.color != base.color {
-        let _ = write!(css, "color:{};", css_color(format.color));
+        let _ = write!(css, "{};", css::color("color", format.color));
     }
     if format.emphasis != base.emphasis {
         // The marks of CSS, with the prefix older readers know (W071).
@@ -258,7 +225,7 @@ fn char_css(format: &CharFormat, base: &CharFormat) -> String {
     if format.background != base.background {
         match format.background {
             Some(color) => {
-                let _ = write!(css, "background-color:{};", css_color(color));
+                let _ = write!(css, "{};", css::color("background-color", color));
             }
             None => css.push_str("background-color:transparent;"),
         }
@@ -292,8 +259,8 @@ fn char_css(format: &CharFormat, base: &CharFormat) -> String {
 fn style_char_css(format: &CharFormat) -> String {
     let mut css = format!(
         "font-family:{};font-size:{};",
-        css_family(&format.font_family),
-        pt(format.font_size.to_pt())
+        css::family(&format.font_family),
+        css::points(format.font_size)
     );
     let plain = CharFormat {
         font_family: format.font_family.clone(),
@@ -302,7 +269,7 @@ fn style_char_css(format: &CharFormat) -> String {
     };
     css.push_str(&char_css(format, &plain));
     if format.color == plain.color {
-        let _ = write!(css, "color:{};", css_color(format.color));
+        let _ = write!(css, "{};", css::color("color", format.color));
     }
     css
 }
@@ -323,23 +290,23 @@ fn para_css(format: &desk_model::ParaFormat) -> String {
     let _ = write!(
         css,
         "margin:{} {} {} {};text-indent:{};",
-        pt(format.space_before.to_pt()),
-        pt(format.right_indent.to_pt()),
-        pt(format.space_after.to_pt()),
-        pt(format.left_indent.to_pt()),
-        pt(format.first_line_indent.to_pt())
+        css::points(format.space_before),
+        css::points(format.right_indent),
+        css::points(format.space_after),
+        css::points(format.left_indent),
+        css::points(format.first_line_indent)
     );
     match format.line_spacing {
         LineSpacing::Multiple { percent } => {
             let _ = write!(css, "line-height:{};", f64::from(percent) / 100.0 * 1.2);
         }
         LineSpacing::AtLeast(l) | LineSpacing::Exactly(l) => {
-            let _ = write!(css, "line-height:{};", pt(l.to_pt()));
+            let _ = write!(css, "line-height:{};", css::points(l));
         }
         LineSpacing::Between(_) => {}
     }
     if let Some(color) = format.background {
-        let _ = write!(css, "background-color:{};", css_color(color));
+        let _ = write!(css, "{};", css::color("background-color", color));
     }
     css
 }
@@ -525,7 +492,6 @@ impl<'a> Book<'a> {
             self.after.push_str(&table);
             return String::new();
         }
-        let width = object.frame.width.to_pt();
         // Its description says what it is (W163), or else its caption,
         // when it shows one.
         let description = object.picture.description.as_deref().map_or_else(
@@ -550,7 +516,7 @@ impl<'a> Book<'a> {
             "<img src=\"../{}\" alt=\"{}\" style=\"width:{};max-width:100%\"/>",
             escape(&path),
             escape(&description),
-            pt(width)
+            css::points(object.frame.width)
         );
         if block {
             format!("<div class=\"figure\">{image}</div>\n")
@@ -568,7 +534,7 @@ impl<'a> Book<'a> {
         let ObjectKind::Table(t) = &object.kind else {
             return String::new();
         };
-        let locale = locale(document);
+        let locale = document.locale();
         let values = t.values(today());
         // The columns from the right, and the text of the cells from
         // right to left, as Desk lays them out (W139).
@@ -591,7 +557,11 @@ impl<'a> Book<'a> {
                 let mut css = String::new();
                 let text = &style.text;
                 if let Some(size) = text.size {
-                    let _ = write!(css, "font-size:{};", pt(f64::from(size) / 1000.0));
+                    let _ = write!(
+                        css,
+                        "font-size:{};",
+                        css::points(desk_model::Length::from_pt(f64::from(size) / 1000.0))
+                    );
                 }
                 if text.bold {
                     css.push_str("font-weight:bold;");
@@ -721,7 +691,7 @@ impl<'a> Book<'a> {
                 let _ = writeln!(
                     css,
                     "@font-face {{ font-family: {}; font-weight: {weight}; font-style: {}; src: url(\"../{path}\"); }}",
-                    css_family(&family),
+                    css::family(&family),
                     if italic { "italic" } else { "normal" }
                 );
             }

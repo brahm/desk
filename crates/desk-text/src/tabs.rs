@@ -88,6 +88,31 @@ struct Pending {
     kern: f32,
 }
 
+impl Pending {
+    /// Where the tab goes with the text it has so far, on a line that may
+    /// reach `limit`, and where that text ends.
+    fn place(&self, limit: f32) -> (TabPlace, f32) {
+        let stop = self.stop;
+        // The text up to the start of what follows it.
+        let aligned = self.text + self.kern;
+        let start = match stop.alignment {
+            TabAlignment::Left => stop.position,
+            TabAlignment::Right => stop.position - aligned,
+            TabAlignment::Center => stop.position - aligned / 2.0,
+            // On the middle of the separator, as kerned (step 19n).
+            TabAlignment::Decimal => stop.position - self.before_decimal.unwrap_or(aligned),
+        };
+        // A tab never goes back, nor past the end of the line.
+        let end = start.max(self.start).min(limit.max(self.start));
+        let place = TabPlace {
+            start: self.start,
+            width: end - self.start,
+            stop,
+        };
+        (place, end + self.text)
+    }
+}
+
 impl TabRuler {
     /// The stops of a paragraph format.
     pub fn new(format: &ParaFormat) -> Self {
@@ -154,6 +179,17 @@ impl TabRuler {
             })
     }
 
+    /// A line that starts at `x` and may reach `limit`, still empty.
+    pub fn line(&self, x: f32, limit: f32) -> TabLine<'_> {
+        TabLine {
+            ruler: self,
+            limit,
+            x,
+            tabs: Vec::new(),
+            pending: None,
+        }
+    }
+
     /// Lays out the pieces of a line that starts at `x` and may reach
     /// `limit`: where each tab goes, and where the line ends.
     pub fn lay(
@@ -162,58 +198,67 @@ impl TabRuler {
         x: f32,
         limit: f32,
     ) -> (Vec<TabPlace>, f32) {
-        let mut tabs = Vec::new();
-        let mut x = x;
-        let mut pending: Option<Pending> = None;
-        let resolve = |pending: Pending, tabs: &mut Vec<TabPlace>| -> f32 {
-            let stop = pending.stop;
-            // The text up to the start of what follows it.
-            let aligned = pending.text + pending.kern;
-            let start = match stop.alignment {
-                TabAlignment::Left => stop.position,
-                TabAlignment::Right => stop.position - aligned,
-                TabAlignment::Center => stop.position - aligned / 2.0,
-                // On the middle of the separator, as kerned (step 19n).
-                TabAlignment::Decimal => stop.position - pending.before_decimal.unwrap_or(aligned),
-            };
-            // A tab never goes back, nor past the end of the line.
-            let end = start.max(pending.start).min(limit.max(pending.start));
-            tabs.push(TabPlace {
-                start: pending.start,
-                width: end - pending.start,
-                stop,
-            });
-            end + pending.text
-        };
+        let mut line = self.line(x, limit);
         for piece in pieces {
-            if piece.tab {
-                if let Some(p) = pending.take() {
-                    x = resolve(p, &mut tabs);
-                }
-                pending = Some(Pending {
-                    start: x,
-                    stop: self.next(x),
-                    text: 0.0,
-                    before_decimal: None,
-                    kern: 0.0,
-                });
-            } else if let Some(p) = &mut pending {
-                if p.stop.alignment == TabAlignment::Decimal
-                    && p.before_decimal.is_none()
-                    && piece.first == p.stop.decimal
-                {
-                    p.before_decimal = Some(p.text + piece.advance / 2.0);
-                }
-                p.text += piece.advance;
-                p.kern = piece.kern;
-            } else {
-                x += piece.advance;
+            line.push(piece);
+        }
+        let end = line.end();
+        line.settle();
+        (line.tabs, end)
+    }
+}
+
+/// A line that takes its pieces one after another, and says where it ends
+/// after each without going over them again (S-013).
+pub(crate) struct TabLine<'a> {
+    ruler: &'a TabRuler,
+    limit: f32,
+    /// Where the text before the last tab ends.
+    x: f32,
+    tabs: Vec<TabPlace>,
+    pending: Option<Pending>,
+}
+
+impl TabLine<'_> {
+    /// Adds a piece at the end.
+    pub fn push(&mut self, piece: Piece) {
+        if piece.tab {
+            self.settle();
+            self.pending = Some(Pending {
+                start: self.x,
+                stop: self.ruler.next(self.x),
+                text: 0.0,
+                before_decimal: None,
+                kern: 0.0,
+            });
+        } else if let Some(p) = &mut self.pending {
+            if p.stop.alignment == TabAlignment::Decimal
+                && p.before_decimal.is_none()
+                && piece.first == p.stop.decimal
+            {
+                p.before_decimal = Some(p.text + piece.advance / 2.0);
             }
+            p.text += piece.advance;
+            p.kern = piece.kern;
+        } else {
+            self.x += piece.advance;
         }
-        if let Some(p) = pending.take() {
-            x = resolve(p, &mut tabs);
+    }
+
+    /// Where the line ends with what it has.
+    pub fn end(&self) -> f32 {
+        self.pending
+            .as_ref()
+            .map_or(self.x, |p| p.place(self.limit).1)
+    }
+
+    /// Puts the last tab in its place, now that the text after it is known.
+    fn settle(&mut self) {
+        if let Some(p) = self.pending.take() {
+            let (tab, end) = p.place(self.limit);
+            self.tabs.push(tab);
+            self.x = end;
         }
-        (tabs, x)
     }
 }
 

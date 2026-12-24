@@ -197,7 +197,7 @@ pub(super) fn cell_rect(
 fn cell_text(document: &Document, table: NodeId, (row, col): (u32, u32)) -> String {
     let shown = document.objects().get(table).and_then(|o| match &o.kind {
         ObjectKind::Table(t) => {
-            let locale = desk_layout::document_locale(document);
+            let locale = document.locale();
             let values = t.values(desk_layout::today());
             Some(t.shown(&values, row, col, &locale).text)
         }

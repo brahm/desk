@@ -1040,7 +1040,7 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
     table_look(source, &mut table);
     // Pages '09 writes numbers in the format of the system, as it shows
     // them, whatever the language of the document.
-    let locale = desk_model::table::Locale::from_tag(&crate::pages::system_locale_tag());
+    let locale = desk_model::table::Locale::system();
     for cell in source.cells.iter().filter(|c| c.rows > 1 || c.cols > 1) {
         let area = Area {
             row: cell.row,

@@ -569,7 +569,7 @@ fn para_attrs(properties: &Properties) -> ParaAttrs {
 
 /// The locale of the numbers of the system, as `pt_BR`, read from the
 /// locale variables as the C library does.
-pub(crate) fn system_locale_tag() -> String {
+fn system_locale_tag() -> String {
     let locale = ["LC_ALL", "LC_NUMERIC", "LANG"]
         .iter()
         .find_map(|name| std::env::var(name).ok().filter(|v| !v.is_empty()))

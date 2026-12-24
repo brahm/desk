@@ -242,7 +242,7 @@ impl TextEditor {
     /// The language and region that tables and date fields write numbers
     /// and dates in (PXV-09).
     pub fn locale(&self) -> Locale {
-        desk_layout::document_locale(self.state.borrow().editor.document())
+        self.state.borrow().editor.document().locale()
     }
 
     /// Puts a new table in the middle of the page shown and selects its
