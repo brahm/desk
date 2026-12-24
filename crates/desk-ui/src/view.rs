@@ -764,6 +764,13 @@ impl DocumentView {
         self.area.queue_draw();
     }
 
+    /// What shows next to the pointer during a drag.
+    #[cfg(test)]
+    pub(crate) fn drag_label(&self) -> Option<String> {
+        let state = self.state.borrow();
+        state.drag_label.as_ref().map(|label| label.text.clone())
+    }
+
     /// Shows a few words next to a point of a page while objects are
     /// dragged, or none (OBJ-23).
     pub fn set_drag_label(&self, label: Option<DragLabel>) {

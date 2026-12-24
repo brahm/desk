@@ -958,7 +958,7 @@ PS-0929	Keys: Editable shapes	Add a corner point	Cmd-drag the midpoint of a segm
 PS-0930	Keys: Editable shapes	Add a smooth point	drag the midpoint of a segment	In	OBJ-10	drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
 PS-0931	Keys: Editable shapes	Add a Bézier point	Option-drag the midpoint of a segment	In	OBJ-10	Alt-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
 PS-0932	Keys: Editable shapes	Change a curve point into a corner point	double click the point	In	OBJ-10	double click the point	same	test	-	Read in the code
-PS-0933	Keys: Editable shapes	Reshape the curve of a smooth point	drag the segment beside it	In	OBJ-10	drag the line beside it	same	test	B-283	B-124-shapes-and-lines AC-32. Whether the point stays smooth is to be read
+PS-0933	Keys: Editable shapes	Reshape the curve of a smooth point	drag the segment beside it	In	OBJ-10	drag the line beside it	same	test	-	B-124-shapes-and-lines AC-32. The point then shows its handles (D-161)
 PS-0934	Keys: Editable shapes	Reshape the curve of a Bézier point	drag the control handle of the point	In	OBJ-10	drag the handle; Ctrl moves one handle alone	same	test	-	Read in the code
 PS-0935	Keys: Tables	Add a row above	Option-Up	In	TAB-10	-	absent	code	B-122	The action table-add-row-above exists, with no key, menu or button in Writer
 PS-0936	Keys: Tables	Add a row below	Option-Down	In	TAB-10	-	absent	code	B-122	See Add a row above
@@ -1060,7 +1060,7 @@ PS-1031	Context: shape	The same items as the text box	-	In	OBJ-08	As the text bo
 PS-1032	Context: shape point	Make Sharp Point, Make Smooth Point	-	In	OBJ-10	Context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 PS-1033	Context: shape point	Make Bézier Point	-	In	OBJ-10	Context menu of the point > the same	same	test	-	B-124-shapes-and-lines AC-33
 PS-1034	Context: shape point	Delete	-	In	OBJ-10	Context menu of the point > Delete, and the Delete key	same	test	-	B-124-shapes-and-lines AC-33
-PS-1035	Context: shape point	Join, Split Path, Close Path	-	In	OBJ-10	Context menu of the point > the same	same	test	B-283	B-124-shapes-and-lines AC-34. What each does in Pages is to be read (D-128)
+PS-1035	Context: shape point	Join, Split Path, Close Path	-	In	OBJ-10	Context menu of the point > Join, Divide Path, Close Path	same	test	-	B-124-shapes-and-lines AC-34, as read in Pages 16.0 on 24 December 2026 (D-161)
 PS-1036	Context: shape point	Notice at the foot of the window that explains the editing of points, with a close button	-	In	OBJ-10	A bar under the shape, with the same help and Done	by decision	test	-	The approved mockup 246 has it (D-064, B-124-shapes-and-lines AC-35)
 PS-1037	Context: line	The same items as the shape	-	In	OBJ-08	As the shape	moved	test	-	-
 PS-1038	Context: table cell	Repeat Header Rows on Each Page	-	In	TAB-12	Table tab > Repeat Header Rows on Each Page	moved	test	-	-
@@ -1415,7 +1415,7 @@ PS-1386	Text > Style > Text Color	Advanced Gradient: Linear and Radial buttons	-
 PS-1387	Text > Style > Text Color	Advanced Gradient: button that reverses the stops; Angle with a dial and a field	-	In	PXV-04	Reverse Colors; Gradient Angle	same	code	-	Code (fill_rows.rs): no dial
 PS-1388	Text > Style > Text Color	Image: well with the picture and Choose File	-	In	PXV-04	Image, with Choose…	same	code	-	Code (fill_rows.rs)
 PS-1389	Text > Style > Text Color	Image: fit menu (Original Size, Stretch, Tile, Scale to Fill, Scale to Fit)	-	In	PXV-04	Image Size: Scale to Fill, Scale to Fit, Stretch, Original Size, Tile	same	code	-	Code (fill_rows.rs)
-PS-1390	Text > Style > Text Color	Image: Scale, a slider and a field, for Tile	-	In	PXV-04 OBJ-42	Image Size > Tile > Scale, a slider from 10 to 400 % and a field	same	test	B-283	B-124-shapes-and-lines AC-52 to AC-54. How far the slider of Pages goes is to read (D-146)
+PS-1390	Text > Style > Text Color	Image: Scale, a slider and a field, for Tile	-	In	PXV-04 OBJ-42	Image Size > Tile > Scale, a slider from 10 to 200 % and a field	same	test	-	B-124-shapes-and-lines AC-52 to AC-54, as read in Pages 16.0 on 24 December 2026 (D-161)
 PS-1391	Text > Style > Text Color	Advanced Image: a tint color well beside Choose File	-	In	PXV-04	Tinted Image Fill: Fill Color	same	code	-	Code (fill_rows.rs)
 PS-1392	Colors	Popover of the color sample: 29 colors (six hues in four tones, and five from white to black), the one in use outlined	-	In	INT-16	Colors popover: a palette of 45 colors, None, From the Document, Pick a Color from the Screen, Custom…	same	test	-	GNOME form (INT-16): the palette of GNOME in place of the 29 of Pages
 PS-1393	Colors	Color wheel: the Colors window of macOS, titled with the property, with five modes, Opacity, the eyedropper and the saved colors	-	In	INT-16	Custom…, the color dialog of GTK; Pick a Color from the Screen	same	test	-	GNOME form (INT-16): the dialog of the platform; it closes when a color is chosen, where the window of macOS stays open
@@ -1875,7 +1875,7 @@ PS-1846	Menu state with two shapes selected: Format	Advanced (submenu, on)	-	In	
 PS-1847	Menu state with two shapes selected: Format > Shapes and Lines	Make Editable (on)	-	In	OBJ-10 W114	Search Commands > Make Editable	same	test	-	B-124-shapes-and-lines AC-30
 PS-1848	Menu state with two shapes selected: Format > Shapes and Lines	Reset Text and Object Handles (on)	-	In	VMI-04 W113	Search Commands > Reset Text and Object Handles	same	screen	-	Seen on 16 December: the action reset-text-handles is on
 PS-1849	Menu state with two shapes selected: Format > Shapes and Lines	Break Apart (off)	-	In	PXV-27 W113 PXV-62	Search Commands > Break Apart	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1850	Menu state with two shapes selected: Format > Shapes and Lines	Save to My Shapes (on)	-	In	OBJ-08 W113	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-49. What Pages saves of two shapes is read with B-283 (D-131)
+PS-1850	Menu state with two shapes selected: Format > Shapes and Lines	Save to My Shapes (on)	-	In	OBJ-08 W113	Search Commands > Save to My Shapes…	same	test	-	B-124-shapes-and-lines AC-49. What Pages saves of two shapes was not read: it writes to the library of the owner (D-131, D-161)
 PS-1851	Menu state with two shapes selected: Format > Shapes and Lines	Unite Shapes (on)	-	In	PXV-27 W113	Search Commands > Unite Shapes	same	screen	-	Seen on 16 December: the action combine-shapes is on
 PS-1852	Menu state with two shapes selected: Format > Shapes and Lines	Intersect Shapes (on)	-	In	PXV-27 W113	Search Commands > Intersect Shapes	same	screen	-	Seen on 16 December: the action combine-shapes is on
 PS-1853	Menu state with two shapes selected: Format > Shapes and Lines	Subtract Shapes (on)	-	In	PXV-27 W113	Search Commands > Subtract Shapes	same	screen	-	Seen on 16 December: the action combine-shapes is on

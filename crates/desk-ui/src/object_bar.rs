@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The bar under an object while something in it is edited over the page:
-//! what the pointer does there, or the modes of the mask of an image, the
+//! The bar under an object while something in it is edited over the page,
+//! and at the foot of the document while the pen draws (B-283): what the
+//! pointer does there, or the modes of the mask of an image, the
 //! size of the image, also in the frame of a gallery, Reset and Done, as the
 //! mockups draw it (W114, B-124-images). It follows the object as the
 //! document scrolls and stays in sight.
@@ -27,6 +28,8 @@ const FOOT: i32 = 60;
 /// What is being edited over the page.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Mode {
+    /// A shape drawn with the pen: whether it has a point yet.
+    Pen(bool),
     /// The points of shapes.
     Points,
     /// The colors that Instant Alpha takes out.
@@ -42,6 +45,9 @@ pub enum Mode {
 impl Mode {
     /// What an editor is editing; none when it is in no mode of the bar.
     pub fn of(editor: &TextEditor) -> Option<Self> {
+        if let Some(started) = editor.pen_started() {
+            return Some(Self::Pen(started));
+        }
         if editor.editing_points() {
             return Some(Self::Points);
         }
@@ -158,9 +164,7 @@ impl ObjectBar {
         overlay.add_overlay(&bar);
         let (placed, document) = (bar.clone(), view.clone());
         overlay.connect_get_child_position(move |overlay, child| {
-            (child == &placed)
-                .then(|| place(overlay, child, &document))
-                .flatten()
+            (child == &placed).then(|| place(overlay, child, &document))
         });
         for side in [view.widget().hadjustment(), view.widget().vadjustment()] {
             // The overlay places the bar: asking the bar alone would give it
@@ -189,6 +193,10 @@ impl ObjectBar {
         self.bar.set_visible(mode.is_some());
         let Some(mode) = mode else { return };
         let hint = match mode {
+            Mode::Pen(false) => tr("Click to draw straight lines. Drag to draw curves."),
+            Mode::Pen(true) => {
+                tr("Click the first point to close the shape. Press Return to leave it open.")
+            }
             Mode::Points => {
                 tr("Double-click a point to change its line. Drag a small point to add one.")
             }
@@ -211,7 +219,7 @@ impl ObjectBar {
                 show_size(&self.size, size);
             }
             Mode::Gallery(scale) => show_size(&self.scale, f64::from(scale)),
-            Mode::Points | Mode::Alpha => {}
+            Mode::Pen(_) | Mode::Points | Mode::Alpha => {}
         }
         self.updating.set(false);
         // The object may have moved or changed its size.
@@ -231,8 +239,8 @@ fn show_size(slider: &gtk::Scale, size: f64) {
     slider.update_property(&[gtk::accessible::Property::ValueText(&percent)]);
 }
 
-/// Where the bar goes: under the middle of what is selected.
-fn place(overlay: &gtk::Overlay, bar: &gtk::Widget, view: &DocumentView) -> Option<gdk::Rectangle> {
+/// The middle of the foot of what is selected, in the overlay.
+fn foot(overlay: &gtk::Overlay, view: &DocumentView) -> Option<(i32, i32)> {
     let (page, (x0, y0, x1, y1)) = view.selection_bounds()?;
     let corner = |x, y| {
         let (x, y) = view.to_area(page, x, y)?;
@@ -241,16 +249,18 @@ fn place(overlay: &gtk::Overlay, bar: &gtk::Widget, view: &DocumentView) -> Opti
     };
     let (a, b) = (corner(x0, y0)?, corner(x1, y1)?);
     let middle = f32::midpoint(a.x(), b.x()) as i32;
-    let bottom = a.y().max(b.y()) as i32;
+    Some((middle, a.y().max(b.y()) as i32))
+}
+
+/// Where the bar goes: under what is selected, or at the foot of the
+/// document with nothing selected.
+fn place(overlay: &gtk::Overlay, bar: &gtk::Widget, view: &DocumentView) -> gdk::Rectangle {
+    let at = foot(overlay, view).unwrap_or((overlay.width() / 2, overlay.height()));
     let room = (overlay.width() - 2 * SIDE).max(bar.measure(gtk::Orientation::Horizontal, -1).0);
     let width = bar.measure(gtk::Orientation::Horizontal, -1).1.min(room);
     let height = bar.measure(gtk::Orientation::Vertical, width).1;
-    let (x, y) = under(
-        (middle, bottom),
-        (width, height),
-        (overlay.width(), overlay.height()),
-    );
-    Some(gdk::Rectangle::new(x, y, width, height))
+    let (x, y) = under(at, (width, height), (overlay.width(), overlay.height()));
+    gdk::Rectangle::new(x, y, width, height)
 }
 
 /// The corner of a bar under the foot of an object, inside the document.

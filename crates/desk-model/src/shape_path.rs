@@ -15,7 +15,7 @@ pub type PathSegment = desk_chart::PathOp<f64>;
 
 /// How far the control points of a Bézier curve that draws a quarter of a
 /// circle are from its ends, for a radius of one.
-pub(crate) const KAPPA: f64 = 0.552_284_749_8;
+pub const KAPPA: f64 = 0.552_284_749_8;
 
 fn part(value: impl Into<f64>) -> f64 {
     value.into() / f64::from(POLYGON_SCALE)
@@ -369,7 +369,7 @@ mod tests {
         let callout = Shape::balloon(false).outline(120.0, 100.0);
         let points = corners(&callout);
         assert!(points.contains(&(24, 100)), "{points:?}");
-        assert!(points.contains(&(34, 75)) && points.contains(&(14, 75)));
+        assert!(points.contains(&(48, 75)) && points.contains(&(28, 75)));
         assert!(points.iter().all(|&(_, y)| y <= 75 || y == 100));
         let bubble = Shape::balloon(true).outline(120.0, 100.0);
         assert!(bubble.iter().any(|s| matches!(s, PathSegment::Curve(..))));

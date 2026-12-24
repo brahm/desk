@@ -106,7 +106,7 @@ pub struct State {
     pub points: usize,
     /// They are two ends that Join joins.
     pub joins: bool,
-    /// Split Path can cut the path at one of them.
+    /// Divide Path can cut the path at one of them.
     pub splits: bool,
     /// Close Path can close the path of one of them.
     pub closes: bool,
@@ -234,7 +234,7 @@ pub enum When {
     Points,
     /// Two ends of open paths of a shape are selected: Join.
     Join,
-    /// A point that a path can be cut at is selected: Split Path.
+    /// A point that a path can be cut at is selected: Divide Path.
     Split,
     /// A point of an open path is selected: Close Path.
     Close,
@@ -1453,7 +1453,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.make-bezier-point", n_("Make Bézier Point")).when(When::Points),
     Command::menu("win.delete-points", n_("Delete")).when(When::Points),
     Command::menu("win.join-points", n_("Join")).when(When::Join),
-    Command::menu("win.split-path", n_("Split Path")).when(When::Split),
+    Command::menu("win.split-path", n_("Divide Path")).when(When::Split),
     Command::menu("win.close-path", n_("Close Path")).when(When::Close),
     Command::menu("win.smooth-path", n_("Smoo_th Path")).when(When::Shape),
     Command::menu("win.sharpen-path", n_("Sha_rpen Path")).when(When::Shape),

@@ -1239,7 +1239,7 @@ KS-1202	Keys: Editable shapes	Add a sharp point to an editable shape	Cmd-drag th
 KS-1203	Keys: Editable shapes	Add a smooth point to an editable shape	Drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
 KS-1204	Keys: Editable shapes	Add a Bézier point to an editable shape	Option-drag the midpoint of a line	In	KOBJ-01 S102	mapped	C2	Alt-drag the small point in the middle of a line	same	test	-	B-124-shapes-and-lines AC-32
 KS-1205	Keys: Editable shapes	Change a curve point of an editable shape into a corner point	Double-click the curved point	In	KOBJ-01 S102	mapped	C2	double click the point	same	test	-	B-124-shapes-and-lines AC-31
-KS-1206	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	KOBJ-01 S102	mapped	C2	drag the line beside it	same	test	B-283	B-124-shapes-and-lines AC-32. Whether the point stays smooth is to be read
+KS-1206	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	KOBJ-01 S102	mapped	C2	drag the line beside it	same	test	-	B-124-shapes-and-lines AC-32. The point then shows its handles (D-161)
 KS-1207	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point and drag the control	In	KOBJ-01 S102	mapped	C2	drag the handle; Ctrl moves one handle alone	same	test	-	B-124-shapes-and-lines AC-32
 KS-1208	Keys: Tables	Insert an equation	Option-Cmd-E	In	KXVI-45 S113	added	C2	Ctrl+Alt+E	same	test	-	W104
 KS-1209	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-

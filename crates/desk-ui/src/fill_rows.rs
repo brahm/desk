@@ -181,7 +181,7 @@ impl FillRows {
         image_row.add_suffix(&image_button);
         let modes: Vec<String> = IMAGE_FILLS.iter().map(|m| image_fill_name(*m)).collect();
         let image_mode = combo(&tr("Image Size"), &modes);
-        let image_scale = rows::SliderRow::written(&tr("Scale"), 10.0, 400.0, rows::PERCENT);
+        let image_scale = rows::SliderRow::written(&tr("Scale"), 10.0, 200.0, rows::PERCENT);
         image_scale.show(100.0);
         let (fill_color_row, fill_color, fill_colors) = color_row(&tr("Fill Color"));
         let (gradient_end_row, gradient_end, _) = color_row(&tr("Gradient End Color"));

@@ -8,7 +8,8 @@
 //! and a point whose handles are those of a smooth one is smooth.
 
 use desk_model::{
-    Frame, Object, ObjectKind, POLYGON_SCALE, PathPart, PathPoint, PathSegment, Shape, drawn_box,
+    Frame, KAPPA, Object, ObjectKind, POLYGON_SCALE, PathPart, PathPoint, PathSegment, Shape,
+    drawn_box,
 };
 
 type Xy = (f64, f64);
@@ -280,6 +281,13 @@ impl Part {
         }
     }
 
+    /// Makes two points that were ends smooth, as Join leaves them.
+    fn smooth_ends(&mut self, a: usize, b: usize) {
+        self.points[a].smooth = true;
+        self.points[b].smooth = true;
+        self.settle();
+    }
+
     /// Joins the last point with the first.
     fn join_ends(&mut self) {
         let n = self.points.len();
@@ -317,6 +325,22 @@ pub(super) fn parts_of(shape: &Shape, w: f64, h: f64) -> Option<Vec<Part>> {
         Shape::Path { points, closed } => Some(vec![part(points, *closed)]),
         Shape::Compound(parts) => Some(parts.iter().map(|p| part(&p.points, p.closed)).collect()),
         _ => None,
+    }
+}
+
+/// The points of an oval that fills a frame of `w` by `h` points: four on
+/// its diagonals, from the top left one, as Make Editable gives them in
+/// Pages.
+pub(super) fn oval(w: f64, h: f64) -> Part {
+    let place = |(x, y): Xy| (w / 2.0 * (1.0 + x), h / 2.0 * (1.0 + y));
+    let points = [225.0_f64, 315.0, 45.0, 135.0].map(|angle| {
+        let (sin, cos) = angle.to_radians().sin_cos();
+        let after = (cos - KAPPA * sin, sin + KAPPA * cos);
+        Point::bezier((cos, sin), after).moved(place)
+    });
+    Part {
+        points: points.to_vec(),
+        closed: true,
     }
 }
 
@@ -637,8 +661,9 @@ pub(super) fn close(parts: &mut [Part], at: &[Place]) -> bool {
     any
 }
 
-/// Joins two ends of open parts: with a line, or as one point when they
-/// are together. Returns the points to select; none for other points.
+/// Joins two ends of open parts: with a line that leaves both smooth, or
+/// as one point when they are together. Returns the points to select; none
+/// for other points.
 pub(super) fn join(parts: &mut Vec<Part>, at: &[Place]) -> Option<Vec<Place>> {
     let &[(p, i), (q, j)] = at else {
         return None;
@@ -647,7 +672,14 @@ pub(super) fn join(parts: &mut Vec<Part>, at: &[Place]) -> Option<Vec<Place>> {
         return None;
     }
     if p == q {
-        return close(parts, at).then(|| vec![(p, 0)]);
+        let points = parts[p].points.len();
+        if !close(parts, at) {
+            return None;
+        }
+        if parts[p].points.len() == points {
+            parts[p].smooth_ends(points - 1, 0);
+        }
+        return Some(vec![(p, 0)]);
     }
     let (mut first, mut second) = (parts[p].clone(), parts[q].clone());
     if i == 0 {
@@ -657,12 +689,16 @@ pub(super) fn join(parts: &mut Vec<Part>, at: &[Place]) -> Option<Vec<Place>> {
         second.reverse();
     }
     let end = first.points.len() - 1;
-    if length(minus(first.points[end].at, second.points[0].at)) < TOGETHER {
+    let together = length(minus(first.points[end].at, second.points[0].at)) < TOGETHER;
+    if together {
         first.points[end].after = second.points[0].after;
         first.points[end].smooth = false;
         second.points.remove(0);
     }
     first.points.append(&mut second.points);
+    if !together {
+        first.smooth_ends(end, end + 1);
+    }
     first.settle();
     let (keep, gone) = (p.min(q), p.max(q));
     parts[keep] = first;
@@ -762,7 +798,17 @@ mod tests {
         let parts = parts_of_outline(&Shape::Rectangle.outline(100.0, 50.0));
         let corners = [(0.0, 0.0), (100.0, 0.0), (100.0, 50.0), (0.0, 50.0)];
         assert_eq!(parts, [part(&corners, true)]);
-        // An oval's points are curves, and the last one is its first.
+        // The points of an oval are curves on its diagonals, and it draws
+        // the same.
+        let round = oval(100.0, 50.0);
+        assert_eq!(kinds(&round), [Kind::Bezier; 4]);
+        let at: Vec<Xy> = round.points.iter().map(|p| p.at).collect();
+        assert!(at[0].0 < 50.0 && at[0].1 < 25.0 && at[2].0 > 50.0 && at[2].1 > 25.0);
+        let (x0, y0, x1, y1) = around(&[round]);
+        for (got, want) in [(x0, 0.0), (y0, 0.0), (x1, 100.0), (y1, 50.0)] {
+            assert!((got - want).abs() < 0.01, "{got} {want}");
+        }
+        // The last point of a round outline is its first.
         let parts = parts_of_outline(&Shape::Ellipse.outline(100.0, 50.0));
         assert!(parts[0].closed);
         assert_eq!(kinds(&parts[0]), [Kind::Bezier; 4]);
@@ -946,8 +992,15 @@ mod tests {
         assert_eq!(join(&mut two, &[(0, 0), (1, 0)]), Some(vec![(0, 1)]));
         let at: Vec<Xy> = two[0].points.iter().map(|p| p.at).collect();
         assert_eq!(at, [(10.0, 0.0), (0.0, 0.0), (0.0, 20.0), (10.0, 20.0)]);
+        // Join leaves the two ends smooth, and Close Path does not.
+        let sharp_smooth = [Kind::Sharp, Kind::Smooth, Kind::Smooth, Kind::Sharp];
+        assert_eq!(kinds(&two[0]), sharp_smooth);
         assert!(close(&mut two, &[(0, 2)]));
         assert!(two[0].closed && !close(&mut two, &[(0, 2)]));
+        assert_eq!(kinds(&two[0]), sharp_smooth);
+        let mut open = vec![part(&[(0.0, 0.0), (10.0, 0.0), (10.0, 10.0)], false)];
+        assert_eq!(join(&mut open, &[(0, 2), (0, 0)]), Some(vec![(0, 0)]));
+        assert_eq!(kinds(&open[0]), [Kind::Smooth, Kind::Sharp, Kind::Smooth]);
     }
 
     #[test]
