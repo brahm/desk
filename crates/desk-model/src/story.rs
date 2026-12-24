@@ -8,6 +8,9 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+use imbl::OrdMap;
+use imbl::ordmap::DiffItem;
+
 use crate::document::{Container, Document, PagedFlow};
 use crate::error::ModelError;
 use crate::header::MarginPlace;
@@ -40,6 +43,24 @@ pub enum Story {
         /// Whether it is the title rather than the caption.
         title: bool,
     },
+}
+
+/// What makes a map of things by their identifiers into another: each that
+/// is new or changed there, and the identifier alone of each that is gone.
+/// It passes over the parts that the two share, as a document and the copy
+/// that a story is edited in share nearly all (S-030).
+pub(crate) fn between<K: Ord + Copy, V: Clone + PartialEq>(
+    from: &OrdMap<K, V>,
+    to: &OrdMap<K, V>,
+) -> Vec<(K, Option<V>)> {
+    from.diff(to)
+        .map(|item| match item {
+            DiffItem::Add(id, new) | DiffItem::Update { new: (id, new), .. } => {
+                (*id, Some(new.clone()))
+            }
+            DiffItem::Remove(id, _) => (*id, None),
+        })
+        .collect()
 }
 
 impl Document {
@@ -75,7 +96,7 @@ impl Document {
     /// linked to it, or itself (OBJ-13). In a loop of links, the head is
     /// the last box met going back before the loop closes.
     pub fn text_box_head(&self, id: NodeId) -> NodeId {
-        let before = self.text_box_before();
+        let before = self.objects().boxes_before();
         let mut head = id;
         let mut seen = HashSet::from([id]);
         while let Some(&b) = before.get(&head) {
@@ -87,25 +108,6 @@ impl Document {
         head
     }
 
-    /// The box linked to each linked box of the page: the first, from the
-    /// back, whose next it is. A box in a group is its own head, as the
-    /// chains and the layout of linked boxes go through the boxes of the
-    /// page only, until they go through groups too.
-    fn text_box_before(&self) -> HashMap<NodeId, NodeId> {
-        let top: HashSet<NodeId> = self.objects().iter().map(|o| o.id).collect();
-        let mut before = HashMap::new();
-        for o in self.objects().iter() {
-            if let ObjectKind::TextBox(TextBox {
-                next: Some(next), ..
-            }) = &o.kind
-                && top.contains(next)
-            {
-                before.entry(*next).or_insert(o.id);
-            }
-        }
-        before
-    }
-
     /// [`Document::text_box_head`] of every object of the page, found
     /// together in time of the number of objects: a file can link
     /// thousands of boxes. Going back
@@ -113,7 +115,7 @@ impl Document {
     /// met already, in a loop of links, and the head is then the last box
     /// before it. An object not in the map is its own head.
     pub fn text_box_heads(&self) -> HashMap<NodeId, NodeId> {
-        let before = self.text_box_before();
+        let before = self.objects().boxes_before();
         let mut heads: HashMap<NodeId, NodeId> = HashMap::new();
         for id in self.objects().iter().map(|o| o.id) {
             if heads.contains_key(&id) {
@@ -158,23 +160,15 @@ impl Document {
 
     /// The text boxes linked from one, in order, starting with it.
     pub fn text_box_chain(&self, head: NodeId) -> Vec<NodeId> {
-        let boxes: HashMap<NodeId, &TextBox> = self
-            .objects()
-            .iter()
-            .filter_map(|o| match &o.kind {
-                ObjectKind::TextBox(t) => Some((o.id, t)),
-                _ => None,
-            })
-            .collect();
-        Self::chain_in(&boxes, head)
-    }
-
-    fn chain_in(boxes: &HashMap<NodeId, &TextBox>, head: NodeId) -> Vec<NodeId> {
+        let text = |id: NodeId| match &self.objects().of_page(id)?.kind {
+            ObjectKind::TextBox(text) => Some(text),
+            _ => None,
+        };
         let mut chain = vec![head];
         let mut seen = HashSet::from([head]);
         let mut at = head;
-        while let Some(next) = boxes.get(&at).and_then(|t| t.next) {
-            if !boxes.contains_key(&next) || !seen.insert(next) {
+        while let Some(next) = text(at).and_then(|t| t.next) {
+            if text(next).is_none() || !seen.insert(next) {
                 break;
             }
             chain.push(next);
@@ -189,20 +183,14 @@ impl Document {
     /// from back to front. A thread is numbered by its place here, from 1.
     pub fn text_box_threads(&self) -> Vec<Vec<NodeId>> {
         let heads = self.text_box_heads();
-        let boxes: HashMap<NodeId, &TextBox> = self
-            .objects()
-            .iter()
-            .filter_map(|o| match &o.kind {
-                ObjectKind::TextBox(t) => Some((o.id, t)),
-                _ => None,
-            })
-            .collect();
         self.objects()
             .iter()
             .filter(|o| heads.get(&o.id) == Some(&o.id))
             .filter_map(|o| {
-                let text = boxes.get(&o.id)?;
-                let chain = Self::chain_in(&boxes, o.id);
+                let ObjectKind::TextBox(text) = &o.kind else {
+                    return None;
+                };
+                let chain = self.text_box_chain(o.id);
                 (chain.len() > 1 || text.thread).then_some(chain)
             })
             .collect()
@@ -489,21 +477,13 @@ impl Edit {
     /// the changes tracked in it.
     pub fn adopt_document_settings(&mut self, from: &Document) -> Result<(), ModelError> {
         self.follow_ids(from);
-        for style in from.styles().iter() {
-            if self.document().styles().get(style.id()) != Some(style) {
-                self.apply(Op::PutStyle {
-                    style: style.clone(),
-                })?;
+        let styles = self.document().styles().between(from.styles());
+        for (_, style) in &styles {
+            if let Some(style) = style.clone() {
+                self.apply(Op::PutStyle { style })?;
             }
         }
-        let gone: Vec<_> = self
-            .document()
-            .styles()
-            .iter()
-            .map(|s| s.id())
-            .filter(|id| from.styles().get(*id).is_none())
-            .collect();
-        for style in gone {
+        for (style, _) in styles.into_iter().filter(|(_, put)| put.is_none()) {
             // A style still in use elsewhere stays.
             let _ = self.apply(Op::RemoveStyle { style });
         }
@@ -511,23 +491,13 @@ impl Edit {
         self.set_text_settings(from.text_settings().clone())?;
         self.set_metadata(from.metadata().clone())?;
         // The comments, added, changed or deleted in the story (W149).
-        for comment in from.comments().iter() {
-            self.set_comment(comment.id, Some(comment.clone()))?;
-        }
-        let gone: Vec<NodeId> = self
-            .document()
-            .comments()
-            .iter()
-            .map(|c| c.id)
-            .filter(|id| from.comments().get(*id).is_none())
-            .collect();
-        for id in gone {
-            self.set_comment(id, None)?;
+        for (id, comment) in self.document().comments().between(from.comments()) {
+            self.set_comment(id, comment)?;
         }
         // And the tracked changes made in the story (W148).
-        for change in from.changes().iter() {
-            if self.document().changes().get(change.id) != Some(change) {
-                self.set_change(change.id, Some(change.clone()))?;
+        for (id, change) in self.document().changes().between(from.changes()) {
+            if change.is_some() {
+                self.set_change(id, change)?;
             }
         }
         Ok(())

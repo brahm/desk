@@ -141,8 +141,11 @@ fn logged(
         log.add(Warning::Content(content), *count);
     }
     let read = crate::picture::ReadOnce::new();
+    MASTERS_LEFT_OUT.set(0);
     let document = import(source)?;
     log_files(source, &read, &mut log);
+    let masters = Content::Other("master-page".to_owned());
+    log.add(Warning::Content(masters), MASTERS_LEFT_OUT.get());
     let captured = document.captured_pages().len();
     let lost = source.captures.len().saturating_sub(captured);
     log.add(Warning::Content(Content::Captures), lost);
@@ -160,6 +163,43 @@ fn logged(
         log.add(Warning::Content(Content::AcceptedChanges), unread);
     }
     Ok((document, log))
+}
+
+thread_local! {
+    /// How many sections of the document read now were left without the
+    /// headers and footers of their master pages, for the log.
+    static MASTERS_LEFT_OUT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Counts what the sections of a document copy of its master pages, as each
+/// has headers, footers and objects of its own in Desk (S-031). The first
+/// section with a master page costs nothing: the file held it.
+struct MasterCopies<'a> {
+    seen: std::collections::HashSet<&'a str>,
+    left: usize,
+}
+
+impl<'a> MasterCopies<'a> {
+    fn new() -> Self {
+        Self {
+            seen: std::collections::HashSet::new(),
+            left: odf::MAX_MASTER_BYTES,
+        }
+    }
+
+    /// Whether another section may have a master page. One that may not
+    /// keeps the headers and footers of the section before.
+    fn take(&mut self, name: &'a str, page: &odf::MasterPage) -> bool {
+        let first = self.seen.insert(name);
+        let cost = if first { 0 } else { page.weight.0 };
+        let fits = cost <= self.left;
+        if fits {
+            self.left -= cost;
+        } else {
+            MASTERS_LEFT_OUT.set(MASTERS_LEFT_OUT.get() + 1);
+        }
+        fits
+    }
 }
 
 /// The most files that the log names one by one: the others of a hostile
@@ -2196,12 +2236,16 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // The sections that start at a paragraph a deletion took, with the
     // master page of their headers and footers (B-076).
     let mut taken_masters: Vec<(NodeId, String)> = Vec::new();
+    let mut copies = MasterCopies::new();
     for region in &source.tracked_changes {
         for (i, paragraph) in region.deleted.iter().enumerate() {
             let id = document.new_id();
             taken_ids.insert((region.id.clone(), i), id);
             if paragraph.section.as_deref().is_some_and(|s| !s.is_empty())
                 && let Some(name) = own_master_page(source, paragraph)
+                && source
+                    .master_page(name)
+                    .is_some_and(|page| copies.take(name, page))
             {
                 taken_masters.push((id, name.to_owned()));
             }
@@ -2289,7 +2333,9 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             (Some(name), start) => {
                 // One that only gives the section its background keeps
                 // the headers and footers of the section before (W098).
-                let own = !source.master_page(name).is_some_and(|m| m.match_previous);
+                let own = source
+                    .master_page(name)
+                    .is_some_and(|page| !page.match_previous && copies.take(name, page));
                 if own {
                     own_masters.push((built.id(), name.to_owned()));
                 }
@@ -2446,12 +2492,14 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // The pictures of their objects too, when they have any (EST-12).
     let drawn = std::iter::once(&source.master)
         .chain(source.masters.iter().map(|(_, page)| page))
-        .flat_map(odf::MasterPage::paragraphs)
-        .any(|paragraph| paragraph.objects().next().is_some());
+        .any(|page| {
+            !page.objects.is_empty() || page.paragraphs().any(|p| p.objects().next().is_some())
+        });
     let styled = odf::TextDocument {
         default_style: source.default_style.clone(),
         styles: source.styles.clone(),
         automatic_styles: source.master_styles.clone(),
+        page_layout: source.page_layout.clone(),
         pictures: if drawn {
             source.pictures.clone()
         } else {
@@ -2660,7 +2708,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             ),
         ];
         objects::import_master_objects(
-            source,
+            &styled,
             master,
             section,
             &framed,
@@ -4597,6 +4645,7 @@ fn export_margins(
         objects: Vec::new(),
         background: None,
         match_previous: false,
+        weight: odf::Weight::default(),
         num_format: None,
     };
     out.master = master(document.headers_footers());
@@ -5319,6 +5368,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
             document,
             names: &names,
             numbers: objects::numbers(document),
+            joined: objects::joined(document),
             automatic: &mut automatic,
             pictures: &mut pictures,
             gradients: Vec::new(),

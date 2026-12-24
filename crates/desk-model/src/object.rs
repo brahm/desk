@@ -10,7 +10,8 @@
 //! The objects of a document are kept from back to front, in the order
 //! they are drawn.
 
-use std::sync::Arc;
+use std::collections::HashMap;
+use std::sync::{Arc, OnceLock};
 
 use crate::Rgba;
 use crate::format::BorderStyle;
@@ -905,6 +906,14 @@ impl Object {
         }
         ids
     }
+
+    /// The text box that the text of this one goes on in.
+    fn next_box(&self) -> Option<NodeId> {
+        match &self.kind {
+            ObjectKind::TextBox(text) => text.next,
+            _ => None,
+        }
+    }
 }
 
 /// What an object is.
@@ -1754,36 +1763,89 @@ impl ObjectShadow {
 }
 
 /// The objects of a document, from back to front.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Objects(imbl::Vector<Object>, imbl::HashSet<NodeId>);
+#[derive(Clone, Debug, Default)]
+pub struct Objects {
+    list: imbl::Vector<Object>,
+    /// Where each object is, and each object and paragraph in one, by its
+    /// identifier: a file can hold thousands of objects, and most of what
+    /// is done with one starts from its identifier (S-030).
+    places: imbl::HashMap<NodeId, Place>,
+    /// The box linked to each linked box, found when it is first asked for.
+    before: OnceLock<Arc<HashMap<NodeId, NodeId>>>,
+}
+
+/// Where the object with an identifier is.
+#[derive(Clone, Copy, Debug)]
+struct Place {
+    /// The object of the page that has it, or is it.
+    object: NodeId,
+    /// Its index when it was put there. Those put in or taken out before it
+    /// since then moved it by as many.
+    index: usize,
+}
+
+impl PartialEq for Objects {
+    fn eq(&self, other: &Self) -> bool {
+        self.list == other.list
+    }
+}
+
+impl Eq for Objects {}
 
 impl Objects {
     /// How many objects there are.
     pub fn len(&self) -> usize {
-        self.0.len()
+        self.list.len()
     }
 
     /// Whether there is no object.
     pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
+        self.list.is_empty()
     }
 
     /// The objects, from back to front.
     pub fn iter(&self) -> impl Iterator<Item = &Object> {
-        self.0.iter()
+        self.list.iter()
+    }
+
+    /// The objects from an index on, as those that a file added last.
+    pub fn from(&self, index: usize) -> Vec<Object> {
+        let index = index.min(self.list.len());
+        self.list.skip(index).iter().cloned().collect()
+    }
+
+    /// The object of the page that has an identifier in it, or is of it, and
+    /// its index: looked for from where it was put, on both sides.
+    fn holding(&self, id: NodeId) -> Option<(usize, &Object)> {
+        let Place { object, index } = *self.places.get(&id)?;
+        let at = |i: usize| self.list.get(i).filter(|o| o.id == object).map(|o| (i, o));
+        (0..=self.list.len().max(index)).find_map(|far| {
+            let below = index.checked_sub(far).and_then(at);
+            below.or_else(|| at(index + far))
+        })
     }
 
     /// An object by identifier, inside a group too. One in a group that is
     /// turned or flipped is as the group holds it: see [`Self::shown`].
     pub fn get(&self, id: NodeId) -> Option<&Object> {
-        let own = self.0.iter().find(|o| o.id == id);
-        own.or_else(|| self.0.iter().find_map(|o| o.member(id)))
+        let (_, object) = self.holding(id)?;
+        if object.id == id {
+            return Some(object);
+        }
+        object.member(id)
+    }
+
+    /// An object of the page itself, or `None` for one in a group.
+    pub(crate) fn of_page(&self, id: NodeId) -> Option<&Object> {
+        let (_, object) = self.holding(id)?;
+        (object.id == id).then_some(object)
     }
 
     /// The object of the page that holds the object `id` in a group, at
     /// any depth, or `None` for an object of the page itself.
     pub fn group_of(&self, id: NodeId) -> Option<&Object> {
-        self.0.iter().find(|o| o.member(id).is_some())
+        let (_, object) = self.holding(id)?;
+        object.member(id).is_some().then_some(object)
     }
 
     /// The group that holds the object `id` directly, or `None` for an
@@ -1827,48 +1889,83 @@ impl Objects {
 
     /// The place of an object from the back, by identifier.
     pub fn index_of(&self, id: NodeId) -> Option<usize> {
-        self.0.iter().position(|o| o.id == id)
+        let (index, object) = self.holding(id)?;
+        (object.id == id).then_some(index)
     }
 
     /// Whether a text of an object, or a title or a caption, uses a style.
     pub fn use_style(&self, id: crate::StyleId) -> bool {
-        self.0
+        self.list
             .iter()
             .any(|o| o.every_paragraph().iter().any(|p| p.uses_style(id)))
     }
 
     /// Every paragraph of every text box.
     pub fn paragraphs(&self) -> impl Iterator<Item = &Paragraph> {
-        self.0.iter().flat_map(Object::paragraphs)
+        self.list.iter().flat_map(Object::paragraphs)
     }
 
     /// Whether an object, or a paragraph or an object inside one, has an
     /// identifier, without going through them: a file adds objects one
     /// by one, and each identifier is checked to be new.
     pub fn holds_id(&self, id: NodeId) -> bool {
-        self.1.contains(&id)
+        self.places.contains_key(&id)
+    }
+
+    /// The box linked to each linked box of the page: the first, from the
+    /// back, whose next it is. A box in a group is its own head, as the
+    /// chains and the layout of linked boxes go through the boxes of the
+    /// page only, until they go through groups too.
+    pub(crate) fn boxes_before(&self) -> &HashMap<NodeId, NodeId> {
+        self.before.get_or_init(|| {
+            let mut before = HashMap::new();
+            for object in &self.list {
+                if let Some(next) = object.next_box()
+                    && self.index_of(next).is_some()
+                {
+                    before.entry(next).or_insert(object.id);
+                }
+            }
+            Arc::new(before)
+        })
+    }
+
+    fn put(&mut self, index: usize, object: &Object) {
+        let place = Place {
+            object: object.id,
+            index,
+        };
+        self.places
+            .extend(object.ids().into_iter().map(|id| (id, place)));
+    }
+
+    fn forget(&mut self, object: &Object) {
+        for id in object.ids() {
+            self.places.remove(&id);
+        }
     }
 
     pub(crate) fn insert(&mut self, index: usize, object: Object) {
-        self.1.extend(object.ids());
-        self.0.insert(index, object);
+        self.before.take();
+        self.put(index, &object);
+        self.list.insert(index, object);
     }
 
     pub(crate) fn remove(&mut self, index: usize) -> Object {
-        let object = self.0.remove(index);
-        for id in object.ids() {
-            self.1.remove(&id);
-        }
+        self.before.take();
+        let object = self.list.remove(index);
+        self.forget(&object);
         object
     }
 
     pub(crate) fn set(&mut self, index: usize, object: Object) -> Object {
-        let ids = object.ids();
-        let old = self.0.set(index, object);
-        for id in old.ids() {
-            self.1.remove(&id);
+        let links = |o: &Object| (o.id, o.next_box());
+        if self.list.get(index).map(links) != Some(links(&object)) {
+            self.before.take();
         }
-        self.1.extend(ids);
+        let old = self.list.set(index, object.clone());
+        self.forget(&old);
+        self.put(index, &object);
         old
     }
 }

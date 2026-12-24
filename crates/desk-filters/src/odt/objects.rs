@@ -10,7 +10,7 @@
 //! the paragraph. An object in the text is anchored `as-char` where its
 //! mark is, standing on the baseline.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use desk_model::{
@@ -2380,6 +2380,16 @@ pub(super) fn numbers(document: &Document) -> HashMap<NodeId, usize> {
     numbers
 }
 
+/// The objects that the connection lines of a document join, which the
+/// lines name in its file.
+pub(super) fn joined(document: &Document) -> HashSet<NodeId> {
+    let ends = |line: &Object| match &line.kind {
+        ObjectKind::Shape(Shape::Connection(line)) => [line.start, line.end],
+        _ => [None, None],
+    };
+    document.objects().iter().flat_map(ends).flatten().collect()
+}
+
 /// `desk:moved-from` of an object that a tracked change moved, with
 /// the change named `c` and its identifier, which the region written for
 /// it replaces (see `changes::export_all`): `page` and the page from 1,
@@ -2448,13 +2458,28 @@ pub(super) fn import_objects<'a>(
     super::tables::import_table_styles(source, document)?;
     let setup = *document.page_setup();
     let ids: Vec<NodeId> = document.body().iter().map(Paragraph::id).collect();
-    let mut found: Vec<(&odf::DrawObject, Option<NodeId>)> =
+    let mut found: Vec<(&'a odf::DrawObject, Option<NodeId>)> =
         source.page_objects.iter().map(|o| (o, None)).collect();
     for (index, p) in source.body.iter().enumerate() {
         found.extend(p.frames.iter().map(|o| (o, ids.get(index).copied())));
     }
     import_inline_objects(source, document, &setup, paragraph)?;
     let template_ids = import_page_templates(source, document, &setup, paragraph)?;
+    place_objects(source, document, found, &template_ids, paragraph)
+}
+
+/// Adds objects of an ODF document, each with the paragraph it is in, in
+/// the order of their `draw:z-index`, joined and linked with one another.
+/// `template_ids` are the objects of the page templates by the names that
+/// their copies give them.
+fn place_objects<'a>(
+    source: &Source<'_>,
+    document: &mut Document,
+    mut found: Vec<(&'a odf::DrawObject, Option<NodeId>)>,
+    template_ids: &HashMap<&str, NodeId>,
+    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+) -> Result<Vec<(NodeId, &'a str)>, FilterError> {
+    let setup = *document.page_setup();
     found.sort_by_key(|(o, _)| o.z_index.unwrap_or(u32::MAX));
     // The frames by name, and the text boxes that go on in another.
     let mut names: HashMap<&str, NodeId> = HashMap::new();
@@ -2505,10 +2530,21 @@ pub(super) fn import_objects<'a>(
             })?;
         }
     }
+    // The boxes that others go on in, and the first box of each chain by its
+    // last and the last by its first.
+    let mut taken: HashSet<NodeId> = HashSet::new();
+    let mut firsts: HashMap<NodeId, NodeId> = HashMap::new();
+    let mut lasts: HashMap<NodeId, NodeId> = HashMap::new();
     for (id, next) in links {
         let Some(&next) = names.get(next) else {
             continue;
         };
+        // One text goes on in a box, and never back in its first box: each
+        // look for the first box of a loop would go all around it (S-030).
+        let first = firsts.get(&id).copied().unwrap_or(id);
+        if first == next || taken.contains(&next) {
+            continue;
+        }
         let Some(mut object) = document.objects().get(id).cloned() else {
             continue;
         };
@@ -2518,10 +2554,13 @@ pub(super) fn import_objects<'a>(
         );
         if let ObjectKind::TextBox(text) = &mut object.kind
             && next_is_box
-            && next != id
         {
             text.next = Some(next);
             document.apply(Op::ReplaceObject { object })?;
+            taken.insert(next);
+            let last = lasts.get(&next).copied().unwrap_or(next);
+            firsts.insert(last, first);
+            lasts.insert(first, last);
         }
     }
     for (id, start, end) in connectors {
@@ -2674,6 +2713,8 @@ pub(super) struct Exporter<'a> {
     pub names: &'a HashMap<desk_model::StyleId, String>,
     /// The numbers of the objects, by [`numbers`].
     pub numbers: HashMap<NodeId, usize>,
+    /// The objects that connection lines join, by [`joined`].
+    pub joined: HashSet<NodeId>,
     pub automatic: &'a mut Vec<odf::Style>,
     pub pictures: &'a mut Vec<(String, Vec<u8>)>,
     /// The gradients that the objects fill with.
@@ -3475,10 +3516,7 @@ impl Exporter<'_> {
             // Named, for the boxes linked to it to name it.
             out.name = Some(self.text_box_name(object.id));
         }
-        if self.document.objects().iter().any(|line| {
-            matches!(&line.kind, ObjectKind::Shape(Shape::Connection(c))
-                if c.start == Some(object.id) || c.end == Some(object.id))
-        }) {
+        if self.joined.contains(&object.id) {
             // With an id, for the connectors that join it to name it.
             out.id = Some(self.shape_id(object.id));
         }
@@ -4262,6 +4300,7 @@ pub(super) fn export_master_objects(
         document,
         names,
         numbers: numbers(document),
+        joined: joined(document),
         automatic: &mut automatic,
         pictures,
         gradients: std::mem::take(&mut out.gradients),
@@ -4354,46 +4393,18 @@ pub(super) fn import_master_objects(
     document: &mut Document,
     paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
 ) -> Result<(), FilterError> {
-    let mut parts: Vec<(odf::TextDocument, f64)> = Vec::new();
-    let on_master =
-        |page_objects: Vec<odf::DrawObject>, frames: Vec<odf::DrawObject>| odf::TextDocument {
-            default_style: source.default_style.clone(),
-            styles: source.styles.clone(),
-            automatic_styles: source.master_styles.clone(),
-            page_layout: source.page_layout.clone(),
-            pictures: source.pictures.clone(),
-            body: if frames.is_empty() {
-                Vec::new()
-            } else {
-                vec![odf::Paragraph {
-                    frames,
-                    ..odf::Paragraph::default()
-                }]
-            },
-            page_objects,
-            gradients: source.gradients.clone(),
-            markers: source.markers.clone(),
-            stroke_dashes: source.stroke_dashes.clone(),
-            fill_images: source.fill_images.clone(),
-            // The charts and equations that the objects show.
-            charts: source.charts.clone(),
-            formulas: source.formulas.clone(),
-            ..odf::TextDocument::default()
-        };
-    if !master.objects.is_empty() {
-        let objects = master
-            .objects
-            .iter()
-            .map(|o| odf::DrawObject {
-                anchor: Some("page".into()),
-                anchor_page: None,
-                ..o.clone()
-            })
-            .collect();
-        parts.push((on_master(objects, Vec::new()), 0.0));
-    }
+    let on_page = master
+        .objects
+        .iter()
+        .map(|o| odf::DrawObject {
+            anchor: Some("page".into()),
+            anchor_page: None,
+            ..o.clone()
+        })
+        .collect();
+    let mut parts: Vec<(Vec<odf::DrawObject>, bool, f64)> = vec![(on_page, false, 0.0)];
     for (frames, offset) in framed {
-        let frames: Vec<odf::DrawObject> = frames
+        let frames = frames
             .iter()
             // Those in the line of the text are not read yet.
             .filter(|o| o.anchor.as_deref() != Some("as-char"))
@@ -4402,14 +4413,15 @@ pub(super) fn import_master_objects(
                 ..o.clone()
             })
             .collect();
-        if !frames.is_empty() {
-            parts.push((on_master(Vec::new(), frames), *offset));
-        }
+        parts.push((frames, true, *offset));
     }
-    for (part, offset) in parts {
+    let first = document.body().get(0).map(Paragraph::id);
+    for (objects, in_text, offset) in parts {
         let before = document.objects().len();
-        import_objects(&Source::new(&part), document, paragraph)?;
-        let added: Vec<Object> = document.objects().iter().skip(before).cloned().collect();
+        let anchor = first.filter(|_| in_text);
+        let objects = objects.iter().map(|o| (o, anchor)).collect();
+        place_objects(source, document, objects, &HashMap::new(), paragraph)?;
+        let added = document.objects().from(before);
         for mut object in added {
             // The objects in texts and cells of those of the part stay in
             // their lines (W106).

@@ -198,6 +198,20 @@ pub struct MasterPage {
     /// The `style:num-format` of its page layout: how the numbers of its
     /// pages are written (W094).
     pub num_format: Option<String>,
+    /// How many bytes a copy of it for another section weighs, with the
+    /// cells of its tables, as it was read; 0 for one that was not read.
+    pub weight: Weight,
+}
+
+/// How many bytes something read weighs. It tells what a copy costs, not
+/// what the thing is: two of any weight are equal.
+#[derive(Clone, Copy, Debug, Default, Eq)]
+pub struct Weight(pub usize);
+
+impl PartialEq for Weight {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
 }
 
 /// What fills the pages of a page layout, in its

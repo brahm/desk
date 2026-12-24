@@ -458,6 +458,7 @@ impl PlacedObject {
     /// The room the object takes from the text, if it takes any, with the
     /// profile of its contour, which takes the time of its points: only
     /// for an object in the way.
+    #[cfg(test)]
     pub(crate) fn exclusion(&self) -> Option<Exclusion> {
         self.exclusion_box().map(|e| self.with_profile(e))
     }
@@ -785,6 +786,9 @@ const MAX_PROFILE_POINTS: usize = 2048;
 
 /// The most parts apart of an outline that the text goes between.
 const MAX_PROFILE_PARTS: usize = 256;
+
+/// The most objects that the text of a box goes around, from the top.
+const MAX_WRAPS: usize = 256;
 
 /// How many steps an edge of a contour near a band is taken in.
 const PROFILE_STEPS: usize = 8;
@@ -1219,6 +1223,57 @@ pub fn place_inline_objects(
     }
 }
 
+/// What the objects above each text box of a page take from its text, for
+/// each object of the page. The room and the contour of an object are found
+/// once, and a box keeps only those its text can meet: a file may have
+/// thousands of boxes on a page (S-030).
+fn wraps_of_boxes(
+    objects: &[PlacedObject],
+    head_of: &dyn Fn(desk_model::NodeId) -> desk_model::NodeId,
+) -> Vec<Arc<[Exclusion]>> {
+    let is_box = |o: &PlacedObject| matches!(o.object.kind, ObjectKind::TextBox(_));
+    if !objects.iter().any(is_box) {
+        return vec![Arc::from([]); objects.len()];
+    }
+    let rooms: Vec<(Option<Exclusion>, Option<desk_model::NodeId>)> = objects
+        .iter()
+        .map(|o| (o.exclusion_box(), is_box(o).then(|| head_of(o.object.id))))
+        .collect();
+    let mut whole: Vec<Option<Exclusion>> = vec![None; objects.len()];
+    objects
+        .iter()
+        .enumerate()
+        .map(|(i, placed)| {
+            let head = rooms[i].1;
+            if head.is_none() {
+                return Arc::from([]);
+            }
+            let (left, right) = (placed.x, placed.x + placed.width);
+            let mut above: Vec<usize> = (i + 1..objects.len())
+                .filter(|&k| rooms[k].1 != head)
+                .filter(|&k| {
+                    let room = rooms[k].0.as_ref();
+                    room.is_some_and(|e| in_the_way(e, left, right, placed.y))
+                })
+                .collect();
+            if above.len() > MAX_WRAPS {
+                let top = |k: &usize| rooms[*k].0.as_ref().map_or(f32::MAX, |e| e.y0);
+                above.sort_by(|a, b| top(a).total_cmp(&top(b)));
+                above.truncate(MAX_WRAPS);
+            }
+            above
+                .into_iter()
+                .filter_map(|k| {
+                    if whole[k].is_none() {
+                        whole[k] = rooms[k].0.clone().map(|e| objects[k].with_profile(e));
+                    }
+                    whole[k].clone()
+                })
+                .collect()
+        })
+        .collect()
+}
+
 /// Lays out the text of the text boxes on the pages of a layout (OBJ-13):
 /// inside the frame less its inset, from the top, as a column without a
 /// bottom.
@@ -1242,23 +1297,7 @@ pub fn place_object_text(
     let heads = document.text_box_heads();
     let head_of = |id: desk_model::NodeId| heads.get(&id).copied().unwrap_or(id);
     for page in &mut layout.pages {
-        let objects = &page.objects;
-        let wraps: Vec<Arc<[Exclusion]>> = (0..objects.len())
-            .map(|i| {
-                if !matches!(objects[i].object.kind, ObjectKind::TextBox(_)) {
-                    return Arc::from([]);
-                }
-                let head = head_of(objects[i].object.id);
-                objects[i + 1..]
-                    .iter()
-                    .filter(|o| {
-                        !matches!(o.object.kind, ObjectKind::TextBox(_))
-                            || head_of(o.object.id) != head
-                    })
-                    .filter_map(PlacedObject::exclusion)
-                    .collect()
-            })
-            .collect();
+        let wraps = wraps_of_boxes(&page.objects, &head_of);
         for (placed, wraps) in page.objects.iter_mut().zip(wraps) {
             placed.wraps = wraps;
         }
@@ -2157,6 +2196,48 @@ mod tests {
         let first = placed.members()[0].center();
         assert!(placed.contains(first.0, first.1, 0.0));
         assert_eq!(first, (160.0, 120.0));
+    }
+
+    #[test]
+    fn s030_a_box_goes_around_what_its_text_can_meet_up_to_a_limit() {
+        use desk_model::{Frame, NodeId, Object, ParaAttrs, Paragraph, Run, TextBox};
+        let id = |n: usize| NodeId::new(n as u64 + 1).unwrap();
+        let default = desk_model::Document::new_word_processing()
+            .styles()
+            .default_paragraph();
+        let text = |n: usize, y: f64| {
+            let run = Run::new("text");
+            let paragraph =
+                Paragraph::from_runs(id(n + 9_000), default, ParaAttrs::default(), [run]).unwrap();
+            let text = TextBox::new([paragraph].into(), desk_model::Length::ZERO);
+            let mut object = Object::new(
+                id(n),
+                ObjectKind::TextBox(text),
+                Frame::from_pt(100.0, y, 50.0, 20.0),
+            );
+            object.wrap = Wrap::Both;
+            PlacedObject::new(&object, None, 0.0)
+        };
+        let alone = |n: NodeId| n;
+        let met = |objects: &[PlacedObject], head: &dyn Fn(NodeId) -> NodeId| {
+            let wraps = wraps_of_boxes(objects, head);
+            wraps.iter().map(|w| w.len()).collect::<Vec<_>>()
+        };
+        let mut aside = text(2, 100.0);
+        aside.x = 300.0;
+        let objects = [text(0, 100.0), text(1, 105.0), aside, text(3, 20.0)];
+        // Not the one beside it, nor the one above it on the page.
+        assert_eq!(met(&objects, &alone), [1, 0, 0, 0]);
+        // Nor one of its own chain.
+        assert_eq!(met(&objects, &|_| id(0)), [0, 0, 0, 0]);
+        // Of many, those nearest to the top.
+        let many: Vec<PlacedObject> = (0..MAX_WRAPS + 9)
+            .map(|n| text(n, 100.0 + (n * 7 % 300) as f64))
+            .collect();
+        let wraps = wraps_of_boxes(&many, &alone);
+        assert_eq!(wraps[0].len(), MAX_WRAPS);
+        assert!(wraps[0].iter().any(|e| e.y0 < 102.0));
+        assert!(wraps[0].iter().all(|e| e.y0 < 399.0));
     }
 
     #[test]

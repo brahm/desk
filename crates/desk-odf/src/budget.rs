@@ -20,6 +20,15 @@ pub const MAX_DOCUMENT_CELLS: usize = 1 << 20;
 /// the stream, for each copy.
 pub const MAX_DOCUMENT_BYTES: usize = 64 << 20;
 
+/// The most bytes of headers, footers and objects of master pages that the
+/// sections of one document may copy: each section has its own in Desk, and
+/// a file names one master page for as many as it wants (S-031).
+pub const MAX_MASTER_BYTES: usize = 8 << 20;
+
+/// What a cell of a table weighs in a copy of a master page, whatever it
+/// holds.
+pub(crate) const CELL_BYTES: usize = 64;
+
 /// The most cells read in the data tables of the charts of one document.
 pub const MAX_CHART_CELLS: usize = 1 << 20;
 
