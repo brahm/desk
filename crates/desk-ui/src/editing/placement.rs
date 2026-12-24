@@ -509,6 +509,60 @@ mod tests {
     }
 
     #[test]
+    fn b124_ac43_w127_a_new_table_goes_in_the_line_and_a_new_chart_does_not() {
+        crate::with_gtk(|| {
+            let editor = editor_with(TEN);
+            let last = || editor.document().objects().iter().last().unwrap().clone();
+            editor.select(Selection::cursor(Spot::new(2, 5)));
+            editor.insert_table();
+            let table = last();
+            assert_eq!(table.anchor, Anchor::InText);
+            let marks = editor.document().object_marks();
+            let third = editor.document().body().get(2).unwrap().id();
+            let at = marks[&table.id];
+            assert_eq!((at.paragraph, at.offset), (third, 5));
+            // Its first cell under the header is ready to type in.
+            assert!(editor.selected_cells().is_some());
+            // With an object selected, one goes on the page beside it.
+            editor.insert_table();
+            let floating = last();
+            assert!(matches!(floating.anchor, Anchor::Paragraph(_)));
+            // Shift and a click do not add one in the line to the selection.
+            editor.set_object("Move", |o| o.frame.y = Length::from_pt(400.0));
+            let shift = gtk::gdk::ModifierType::SHIFT_MASK;
+            for id in [table.id, floating.id, table.id] {
+                let (page, x, y) = place(&editor, id);
+                let (x, y) = editor.view.to_area(page, x + 9.0, y + 5.0).unwrap();
+                assert!(editor.press_object(1, x, y, shift));
+                editor.end_object_drag();
+                assert_eq!(editor.selected_objects(), [id]);
+            }
+            editor.select(Selection::cursor(Spot::new(5, 0)));
+            editor.insert_chart(desk_model::chart::ChartKind::Column);
+            let chart = last();
+            assert!(matches!(chart.anchor, Anchor::Paragraph(_)));
+            assert_eq!(chart.wrap, Wrap::Automatic);
+        });
+    }
+
+    #[test]
+    fn b124_ac40_an_object_stays_where_it_is_when_all_its_paragraph_goes() {
+        crate::with_gtk(|| {
+            let editor = editor_with(TEN);
+            let shape = shape_at(&editor, 300.0, start(&editor, 4) + 3.0);
+            let before = place(&editor, shape);
+            editor.select(Selection {
+                anchor: Spot::new(4, 0),
+                focus: Spot::new(5, 0),
+            });
+            editor.delete(false, false);
+            assert_eq!(editor.document().body().get(4).unwrap().text(), "six");
+            assert_eq!(paragraph(&editor, shape), Some(4));
+            assert_eq!(place(&editor, shape), before);
+        });
+    }
+
+    #[test]
     fn b124_ac36_an_object_the_text_goes_around_stands_where_it_is_put() {
         crate::with_gtk(|| {
             let editor = editor_with(TEN);

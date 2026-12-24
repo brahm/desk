@@ -713,6 +713,9 @@ impl ArrangePane {
         for row in [&self.order, &self.align, &self.grouping] {
             row.set_sensitive(editable);
         }
+        // A table in the line of the text goes nowhere else on the page.
+        self.align
+            .set_sensitive(editable && !(inline && context == Context::Table));
         self.grouping.set_visible(context != Context::Sound);
         self.locked.set_active(info.all_locked);
         // The group is what is locked, and what the text goes around. What
@@ -1171,6 +1174,29 @@ mod tests {
             let document = editor.document();
             let flipped = |id| document.objects().get(id).unwrap().flip_horizontal;
             assert!(flipped(star) && !flipped(sound));
+        });
+    }
+
+    #[test]
+    fn b124_arrange_ac43_a_table_in_the_line_has_no_align() {
+        crate::with_gtk(|| {
+            let editor = crate::editing::TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            let pane = pane(&editor);
+            editor.insert_table();
+            let id = editor.document().objects().iter().last().unwrap().id;
+            let aligns = || {
+                editor.select_objects(vec![id]);
+                let info = editor.object_info();
+                pane.show(info.as_ref(), Context::of(info.as_ref()), Around::Body);
+                pane.align.is_sensitive()
+            };
+            assert!(!aligns() && pane.inline.is_active());
+            assert!(pane.placement.is_sensitive() && pane.inline.is_sensitive());
+            pane.inline.set_active(false);
+            assert!(aligns(), "on the page it goes where the others do");
         });
     }
 

@@ -180,8 +180,8 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
   does is beside it, not above. On a page where no paragraph starts, it
   stays on the page.
 - AC-35. A new object stands under the line that has the cursor, in the
-  middle of the page across, and comes in sight. It moves with the text, with Text Wrap Automatic but for
-  a text box, a table and an equation, and so do the copies of one
+  middle of the page across, and comes in sight. It moves with the text, with
+  Text Wrap Automatic but for a text box and a table, and so do the copies of one
   that does. One pasted from another app of Desk does too, wherever it was
   there. One that floats again after being in the text does too.
 - AC-36. An object that is moved, by a drag, a key or a value typed, stands
@@ -197,13 +197,22 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
   shows at the start of its paragraph. It does not drag. Pages has it at the
   end of the last line above the object (B-313, C3).
 - AC-40. When its paragraph goes, or joins the one before, the object moves
-  with the paragraph before, or with the one after when none is before.
+  with the paragraph before, or with the one after when none is before. Someone
+  who deletes the whole paragraph leaves the object where it is. It then moves
+  with the text that comes there.
 - AC-41. While changes are tracked, a new object is in no change of place,
   an object moved is in one, and one moved back is in none.
 - AC-42. Sections that are moved, copied, duplicated, captured or deleted
   take the objects that move with their text and those that stay on their
   pages, the locked ones too. The objects of the other pages go on with
   theirs. Undo brings all back (B-257).
+- AC-43. With the cursor in the text of the document, a new table goes in the
+  line there. The cell under its header is ready to type in. With an object
+  selected, or the cursor in another text, the table goes on the page. The row
+  Align, Distribute and Flip is off for a table in a line. So are X, Y and
+  Rotate.
+- AC-44. A click selects an object in a line of the text alone. Shift and Ctrl
+  do not add it to other objects, nor other objects to it.
 
 ## Out of this item
 
