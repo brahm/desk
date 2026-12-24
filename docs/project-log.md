@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Take a line with corners around the objects it joins (#584)
+
+##### What this changes
+
+Read in Pages 16.0, a connection line with corners goes around the two objects that it joins and changes sides when they move. In Desk it could cross them.
+
+- The line goes through the room between the two objects. When there is none, it goes around both, 20 points out.
+- Its middle goes to the point where the handle is dragged. A curve that gets corners keeps that point, and so does the curve made of it again.
+- An end joined to an object cannot be typed. Rotate is empty, and Flip waits for two loose ends.
+- An end dragged over an object goes to its outline, which shows in blue before the drop.
+- A plain line starts at 45 degrees, and Rotate gives the angle that it goes at.
+- A 3D object no longer flips.
+
+##### Inventory rows and decisions
+
+- B-281 is closed (OBJ-31, S103, T162). `docs/specs/B-124-shapes-and-lines.md`, AC-1 to AC-5, says what was read.
+- B-314 is new: the name that Pages 16.0 saves for a notched arrow.
+
+##### Decisions assumed
+
+- D-160 replaces D-120. It says how the line finds its way, what the handle does and what the Arrange tab offers.
+- D-160 also turns Flip off for a 3D object. D-159 left it on because it was not read. The reading of 24 December 2026 (Voyager) shows it off.
+
+##### How it was tested
+
+- `obj_31_a_corner_goes_around_the_objects_it_joins` checks the way between two objects, around them, below them, and after one of them moves. Tests on a page, a sheet and a slide drag the ends and the middle.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. It changes where a line with corners goes when its objects move. A line of an old file that crossed an object is drawn around it after the next edit.
+
+##### Left undone
+
+The name of a notched arrow in the files of Pages (B-314) moves from C2 to phase C6, with the other work on the files of iWork.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Draw the guides of sizes and spaces as Keynote 16.0 does (#583)
 
 ##### What this changes

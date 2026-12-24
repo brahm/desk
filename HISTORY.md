@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Take a line with corners around the objects it joins (#584)
 * Draw the guides of sizes and spaces as Keynote 16.0 does (#583)
 * Store the approved mockups of the text and its styles (#582)
 * Go on from the end of a recording, and undo in Record Audio (#581)
