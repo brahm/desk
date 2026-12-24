@@ -94,7 +94,7 @@ impl TextEditor {
                 let id = edit.new_id();
                 let mut object = Object::new(id, ObjectKind::Model(model), frame);
                 object.anchor = edit.document().anchor_on(page);
-                edit.add_object(object)?;
+                super::placement::add_moving(edit, object)?;
                 Ok(id)
             });
         match result {

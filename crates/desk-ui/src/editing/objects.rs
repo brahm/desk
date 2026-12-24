@@ -722,6 +722,11 @@ fn together(objects: &desk_model::Objects, ids: &[NodeId]) -> Vec<NodeId> {
     objects.iter().filter(chosen).map(|o| o.id).collect()
 }
 
+/// Whether an object moves with the text, with a paragraph or in a line.
+pub(super) fn moves_with_text(object: &Object) -> bool {
+    matches!(object.anchor, Anchor::Paragraph(_) | Anchor::InText)
+}
+
 /// The frame of a placed object, from the top left corner of the paper.
 fn frame_of(placed: &PlacedObject) -> Frame {
     Frame::from_pt(
@@ -747,10 +752,18 @@ fn placed_object(original: &PlacedObject, from_page: usize, placement: &Placemen
         f64::from(placement.height),
     );
     let mut changed = desk_model::reframed(object, frame);
-    if let Anchor::Page(_) = object.anchor
-        && placement.page != from_page
-    {
-        changed.anchor = Anchor::Page(placement.page as u32);
+    if placement.page != from_page {
+        match object.anchor {
+            Anchor::Page(_) => changed.anchor = Anchor::Page(placement.page as u32),
+            // It goes to the page, where it takes another paragraph.
+            Anchor::Paragraph(_) => {
+                let (dx, dy) = (f64::from(shift_x), f64::from(shift_y));
+                changed =
+                    desk_model::translated(&changed, Length::from_pt(dx), Length::from_pt(dy));
+                changed.anchor = Anchor::Page(placement.page as u32);
+            }
+            _ => {}
+        }
     }
     changed.rotation = placement.rotation;
     if let Some(shape) = placement.line {
@@ -919,6 +932,9 @@ pub struct ObjectInfo {
     /// Whether every selected object moves with a page, so that they can
     /// be grouped.
     pub same_anchor: bool,
+    /// Whether they move with the text: none when some do and some stay on
+    /// their page.
+    pub with_text: Option<bool>,
     /// The object styles that the selected objects take.
     pub styles: ObjectStylesInfo,
     /// Whether every selected object is locked.
@@ -1106,6 +1122,7 @@ impl TextEditor {
             into.locked += count(o.locked);
             into.flippable += count(o.kind.turns());
             into.inline += count(!o.locked && o.anchor == Anchor::InText);
+            into.with_text += count(!o.locked && moves_with_text(o));
             into.text_box |= selected.len() == 1 && matches!(o.kind, ObjectKind::TextBox(_));
             into.lines += count(ObjectStyleKind::of(&o.kind) == Some(ObjectStyleKind::Line));
             match &o.kind {
@@ -1311,6 +1328,7 @@ impl TextEditor {
         self.view.set_mask_mark(mask);
         self.show_reference_tabs();
         self.show_threads();
+        self.show_pins();
     }
 
     /// What the inspectors show of the selected objects.
@@ -1362,6 +1380,10 @@ impl TextEditor {
             count: state.objects.len(),
             inside: document.objects().holder_of(first).is_some(),
             same_anchor: selected.windows(2).all(|w| w[0].0.anchor == w[1].0.anchor),
+            with_text: selected
+                .windows(2)
+                .all(|w| moves_with_text(w[0].0) == moves_with_text(w[1].0))
+                .then(|| moves_with_text(&object)),
             all_locked: selected.iter().all(|(o, _)| o.locked),
             turns: selected.iter().any(|(o, _)| o.kind.turns()),
             measures: Measures::of(&selected),
@@ -1511,57 +1533,81 @@ impl TextEditor {
     /// the text where its top left corner is, or at the cursor when no
     /// text is there.
     pub fn set_objects_inline(&self, inline: bool) {
-        let placed: Vec<(NodeId, usize, f32, f32, Anchor)> = {
-            let state = self.state.borrow();
-            self.selected_objects()
-                .into_iter()
-                .filter_map(|id| {
-                    find(&state.layout, id).map(|(page, o)| (id, page, o.x, o.y, o.object.anchor))
-                })
-                .collect()
-        };
+        if !inline {
+            self.float_objects("Floating", true);
+            return;
+        }
         let mut targets = Vec::new();
         {
             let state = self.state.borrow();
             let document = state.editor.document();
             let cursor = super::at_spot(document, state.selection.ordered().0).ok();
-            for &(id, page, x, y, anchor) in &placed {
-                if inline == (anchor == Anchor::InText) {
+            for id in self.selected_objects() {
+                let Some((page, o)) = find(&state.layout, id) else {
+                    continue;
+                };
+                if o.object.anchor == Anchor::InText {
                     continue;
                 }
-                let at = if inline {
-                    crate::text_nav::hit(&state.layout, page, f64::from(x), f64::from(y))
-                        .and_then(|spot| super::at_spot(document, spot).ok())
-                        .or(cursor)
-                } else {
-                    None
-                };
-                targets.push((id, page, x, y, at));
+                let (x, y) = (f64::from(o.x), f64::from(o.y));
+                let at = crate::text_nav::hit(&state.layout, page, x, y)
+                    .and_then(|spot| super::at_spot(document, spot).ok())
+                    .or(cursor);
+                targets.extend(at.map(|at| (id, at)));
             }
         }
         if targets.is_empty() {
             return;
         }
-        let name = if inline { "Inline" } else { "Floating" };
-        self.arrange_objects(name, |edit, _| {
-            for (id, page, x, y, at) in targets {
-                match at {
-                    Some(at) => edit.put_object_in_text(id, at)?,
-                    None if !inline => {
-                        let Some(object) = edit.document().objects().get(id) else {
-                            continue;
-                        };
-                        let f = object.frame;
-                        let frame = Frame {
-                            x: Length::from_pt(f64::from(x)),
-                            y: Length::from_pt(f64::from(y)),
-                            ..f
-                        };
-                        edit.float_object(id, edit.document().anchor_on(page), frame)?;
-                    }
-                    None => {}
-                }
+        self.arrange_objects("Inline", |edit, _| {
+            for (id, at) in targets {
+                edit.put_object_in_text(id, at)?;
             }
+            Ok(None)
+        });
+    }
+
+    /// Takes the selected objects out of the lines of the text to float
+    /// where they are drawn, moving with the text or, with those that move
+    /// with it already, fixed on their page (OBJ-01).
+    pub(super) fn float_objects(&self, name: &str, moves: bool) {
+        let ids = self.selected_objects();
+        let moving = if moves { Vec::new() } else { self.moving(&ids) };
+        let in_text: Vec<(NodeId, usize, Length, Length)> = {
+            let state = self.state.borrow();
+            ids.iter()
+                .filter_map(|&id| Some((id, find(&state.layout, id)?)))
+                .filter(|(_, (_, o))| o.object.anchor == Anchor::InText)
+                .map(|(id, (page, o))| {
+                    let length = |v: f32| Length::from_pt(f64::from(v));
+                    (id, page, length(o.x), length(o.y))
+                })
+                .collect()
+        };
+        if in_text.is_empty() && moving.is_empty() {
+            return;
+        }
+        self.arrange_objects(name, |edit, _| {
+            for &(id, page, x, y) in &in_text {
+                let Some(object) = edit.document().objects().get(id) else {
+                    continue;
+                };
+                let frame = Frame {
+                    x,
+                    y,
+                    ..object.frame
+                };
+                edit.float_object(id, edit.document().anchor_on(page), frame)?;
+            }
+            // They stand where they were, which is not a move (W148).
+            edit.untracked(|edit| {
+                super::placement::fix_on_pages(edit, &moving)?;
+                if moves {
+                    let floating: Vec<NodeId> = in_text.iter().map(|o| o.0).collect();
+                    super::placement::let_move(edit, &floating)?;
+                }
+                Ok(())
+            })?;
             Ok(None)
         });
     }
@@ -1588,21 +1634,21 @@ impl TextEditor {
 
     /// Lines up the selected objects.
     pub fn align_objects(&self, alignment: ObjectAlignment) {
-        self.arrange_objects("Align", |edit, ids| {
+        self.arrange_on_pages("Align", |edit, ids| {
             edit.align_objects(ids, alignment).map(|()| None)
         });
     }
 
     /// Spreads the selected objects evenly.
     pub fn distribute_objects(&self, distribution: Distribution) {
-        self.arrange_objects("Distribute", |edit, ids| {
+        self.arrange_on_pages("Distribute", |edit, ids| {
             edit.distribute_objects(ids, distribution).map(|()| None)
         });
     }
 
     /// Groups the selected objects, and selects the group.
     pub fn group_objects(&self) {
-        self.arrange_objects("Group", |edit, ids| {
+        self.arrange_on_pages("Group", |edit, ids| {
             Ok(edit.group_objects(ids)?.map(|id| vec![id]))
         });
     }
@@ -1616,7 +1662,7 @@ impl TextEditor {
             desk_model::Combine::Subtract => "Subtract",
             desk_model::Combine::Exclude => "Exclude",
         };
-        self.arrange_objects(name, |edit, ids| {
+        self.arrange_on_pages(name, |edit, ids| {
             Ok(edit.combine_shapes(ids, how)?.map(|id| vec![id]))
         });
     }
@@ -1635,11 +1681,17 @@ impl TextEditor {
         self.arrange_objects("Ungroup", |edit, ids| Ok(Some(edit.ungroup_objects(ids)?)));
     }
 
-    /// Locks the selected objects, or unlocks them.
+    /// Locks the selected objects, or unlocks them. Those that move with
+    /// the text are not locked, as in Pages.
     pub fn lock_objects(&self, locked: bool) {
         let name = if locked { "Lock" } else { "Unlock" };
         self.arrange_objects(name, |edit, ids| {
-            edit.lock_objects(ids, locked).map(|()| None)
+            let objects = edit.document().objects();
+            let fixed = |id: &NodeId| !objects.get(*id).is_some_and(moves_with_text);
+            let ids: Vec<NodeId> = (ids.iter().copied())
+                .filter(|id| !locked || fixed(id))
+                .collect();
+            edit.lock_objects(&ids, locked).map(|()| None)
         });
     }
 
@@ -2028,7 +2080,9 @@ impl TextEditor {
         if originals.is_empty() {
             return;
         }
+        let moving = self.moving(ids);
         self.arrange_objects(name, |edit, _| {
+            let mut moved = false;
             for (before, placed) in &originals {
                 if before.locked {
                     continue;
@@ -2050,17 +2104,18 @@ impl TextEditor {
                     },
                 );
                 let mut object = before.clone();
+                // The inspector shows the frame on the page; an object that
+                // moves with a paragraph is measured from it.
+                object.frame.x = Length::from_pt(frame.0);
+                object.frame.y = Length::from_pt(frame.1);
+                let on_page = object.frame;
                 change(&mut object, frame);
-                if let Some(placed) = placed
-                    && object.frame != before.frame
-                {
-                    // The inspector shows the frame on the page; an object
-                    // that moves with a paragraph keeps its anchor.
-                    let shift_x = placed.x as f64 - before.frame.x.to_pt();
-                    let shift_y = placed.y as f64 - before.frame.y.to_pt();
+                if object.frame == on_page {
+                    object.frame = before.frame;
+                } else {
                     let mut frame = object.frame;
-                    frame.x = Length::from_pt(frame.x.to_pt() - shift_x);
-                    frame.y = Length::from_pt(frame.y.to_pt() - shift_y);
+                    frame.x = before.frame.x + (frame.x - on_page.x);
+                    frame.y = before.frame.y + (frame.y - on_page.y);
                     let changed = Object {
                         frame: before.frame,
                         ..object.clone()
@@ -2074,9 +2129,14 @@ impl TextEditor {
                     }
                 }
                 refresh_contour(&mut object, before);
+                let place = |o: &Object| (o.frame.x, o.frame.y);
+                moved |= place(&object) != place(before);
                 if object != *before {
                     edit.replace_shown(object)?;
                 }
+            }
+            if moved {
+                super::placement::follow_move(edit, &moving)?;
             }
             Ok(None)
         });
@@ -2376,7 +2436,7 @@ impl TextEditor {
             if shape == NewShape::TextBox {
                 object.wrap = edit.document().object_styles().text_box_default().wrap;
             }
-            edit.add_object(object)?;
+            super::placement::add_moving(edit, object)?;
             Ok(id)
         });
         match result {
@@ -2494,7 +2554,7 @@ impl TextEditor {
             object.anchor = edit.document().anchor_on(page);
             // The default image style (MOD-07).
             edit.document().give_default_style(&mut object);
-            edit.add_object(object)?;
+            super::placement::add_moving(edit, object)?;
             Ok(id)
         });
         match result {
@@ -2548,6 +2608,7 @@ impl TextEditor {
                 Frame::from_pt(0.0, 0.0, w, h),
             );
             edit.document().give_default_style(&mut object);
+            super::placement::wrap_as_new(edit.document(), &mut object);
             let after = edit.insert_object_in_text(at, object)?;
             Ok(crate::text_nav::Spot::of(edit.document(), after))
         });
@@ -2569,7 +2630,7 @@ impl TextEditor {
             return;
         };
         self.leave_story(None);
-        let (last, page, height) = {
+        let (last, page, placed, height) = {
             let state = self.state.borrow();
             let document = state.editor.document();
             if !matches!(
@@ -2580,13 +2641,13 @@ impl TextEditor {
             }
             let chain = document.text_box_chain(document.text_box_head(from));
             let last = *chain.last().unwrap_or(&from);
-            let Some((page, _)) = find(&state.layout, last) else {
+            let Some((page, placed)) = find(&state.layout, last) else {
                 return;
             };
             let Some(object) = document.objects().get(last).cloned() else {
                 return;
             };
-            (object, page, state.layout.setup.height)
+            (object, page, frame_of(&placed), state.layout.setup.height)
         };
         let selection = self.selection();
         let result = self
@@ -2607,16 +2668,25 @@ impl TextEditor {
                 text.paragraphs = Arc::from([Paragraph::new(edit.new_id(), style)]);
                 text.next = None;
                 object.locked = false;
-                let f = last.frame;
+                let moves = matches!(last.anchor, Anchor::Paragraph(_));
+                if moves {
+                    object.anchor = Anchor::Page(page as u32);
+                    object.frame = placed;
+                }
+                let f = object.frame;
                 let below = f.y + f.height + Length::from_points(18);
-                if matches!(last.anchor, Anchor::Page(_)) && below + f.height > height {
+                if matches!(object.anchor, Anchor::Page(_)) && below + f.height > height {
                     // No room below: the next page, where it was on this one.
                     object.anchor = Anchor::Page(page as u32 + 1);
                 } else {
                     object.frame.y = below;
                 }
                 let id = object.id;
-                edit.add_object(object)?;
+                if moves {
+                    super::placement::add_moving(edit, object)?;
+                } else {
+                    edit.add_object(object)?;
+                }
                 edit.link_text_box(last.id, id)?;
                 Ok(Some(id))
             });
@@ -3064,7 +3134,7 @@ impl TextEditor {
                 let fixed = drag
                     .objects
                     .iter()
-                    .all(|(_, o)| matches!(o.object.anchor, Anchor::Page(_)))
+                    .all(|(_, o)| matches!(o.object.anchor, Anchor::Page(_) | Anchor::Paragraph(_)))
                     // One inside a group stays on the page of the group.
                     && !drag.objects.iter().any(|(_, o)| self.in_group(o.object.id));
                 let target = match under {
@@ -3282,12 +3352,17 @@ impl TextEditor {
                 object
             })
             .collect();
-        self.arrange_objects(name, |edit, _| {
+        let put = |edit: &mut Edit, _: &[NodeId]| {
             for object in changed {
                 edit.replace_shown(object)?;
             }
             Ok(None)
-        });
+        };
+        match drag.kind {
+            // Turned, it stands where it was.
+            DragKind::Rotate(_) => self.arrange_objects(name, put),
+            _ => self.arrange_moved(name, &[], put),
+        }
         self.show_objects();
     }
 
@@ -3452,7 +3527,7 @@ impl TextEditor {
             if copy {
                 self.nudge_copies(dx, dy);
             } else {
-                self.arrange_objects("Move", |edit, ids| {
+                self.arrange_moved("Move", &[], |edit, ids| {
                     edit.move_objects(ids, dx, dy).map(|()| None)
                 });
             }
@@ -3707,11 +3782,11 @@ mod tests {
                     })
                     .collect();
                 let places = || -> Vec<(f64, f64)> {
-                    let document = editor.document();
-                    let frame = |id: &NodeId| document.objects().get(*id).unwrap().frame;
+                    let state = editor.state.borrow();
+                    let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
                     ids.iter()
-                        .map(frame)
-                        .map(|f| (f.x.to_pt(), f.y.to_pt()))
+                        .map(|&id| find(&state.layout, id).unwrap().1)
+                        .map(|o| (round(o.x), round(o.y)))
                         .collect()
                 };
                 editor.select_objects(ids.clone());
@@ -3728,6 +3803,7 @@ mod tests {
                 editor.ungroup_objects();
                 assert_eq!(editor.selected_objects().len(), 3);
                 // A locked object stays where it is.
+                editor.set_move_with_text(false);
                 editor.lock_objects(true);
                 editor.align_objects(ObjectAlignment::Top);
                 assert_eq!(places()[2], (10.0, 200.0));
@@ -3963,6 +4039,7 @@ mod tests {
 
                 // A locked group is not entered.
                 editor.select_objects(vec![group]);
+                editor.set_move_with_text(false);
                 editor.lock_objects(true);
                 press(2, b, none);
                 assert_eq!(selected(), [group]);
@@ -4124,6 +4201,7 @@ mod tests {
                     editor.layer_objects(layer);
                     assert_eq!(order()[place], ids[0], "{layer:?}");
                 }
+                editor.set_move_with_text(false);
                 editor.lock_objects(true);
                 editor.object_key(gdk::Key::Right, none);
                 assert_eq!(frame(ids[0]), [100.0, 200.0, 60.0, 40.0]);
@@ -4174,6 +4252,7 @@ mod tests {
             assert!(measures.chooses_proportions && info.turns && !info.all_locked);
             // One locked object is not all of them.
             editor.select_objects(vec![star]);
+            editor.set_move_with_text(false);
             editor.lock_objects(true);
             assert!(editor.object_info().unwrap().all_locked);
             editor.select_objects(both);
@@ -4273,6 +4352,7 @@ mod tests {
             assert_eq!(pointer(middle), "move");
             // Locked, it is selected but not moved nor resized.
             editor.select_objects(vec![id]);
+            editor.set_move_with_text(false);
             editor.lock_objects(true);
             assert_eq!(pointer(middle), "default");
             // Over the text of the body, the text pointer.

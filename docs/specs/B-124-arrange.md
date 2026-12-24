@@ -154,8 +154,41 @@ T171, S045):
   slide or a page of a page layout document, and in a box that is turned,
   it marks none, and a click on it makes no stop.
 
-What the object moves with and the pin of its anchor have their criteria
-added here before each is built.
+What the object moves with (OBJ-01, D-148). Pages names the two choices
+Stay on Page and Move with Text; which paragraph an object takes, and when,
+is read on the Mac later (B-310):
+
+- AC-33. In a word processing document the group Wrap starts with
+  Placement: Stay on Page or Move with Text. It shows Different Values when
+  the objects selected differ. A sheet, a slide and page layout have no
+  such row. A choice leaves the object where it shows. Stay on Page also
+  takes an object out of the line of the text.
+- AC-34. An object that moves with the text keeps its distance from the
+  paragraph that starts nearest above its top, in its column, or else from
+  the first one that starts on its page. On a page where no paragraph
+  starts, it stays on the page.
+- AC-35. A new object moves with the text, with Text Wrap Automatic but for
+  a text box, a table and an equation, and so do the copies of one
+  that does. One pasted from another app of Desk does too, wherever it was
+  there. One that floats again after being in the text does too.
+- AC-36. An object that is moved, by a drag, a key or a value typed, stands
+  where it was put, on another page too, and takes the paragraph above it
+  there. The text that goes around it does not push it away.
+- AC-37. Align, Distribute, Group, the commands that combine shapes and a
+  connection line take objects of several paragraphs by where they show on
+  the page. Each is one step of Undo, and none when nothing moved. Objects
+  joined by lines move with one paragraph, that of the topmost.
+- AC-38. Lock is off for an object that moves with the text. One that a
+  file has locked can be unlocked.
+- AC-39. While an object that moves with the text is selected, a blue pin
+  shows at the start of its paragraph.
+- AC-40. When its paragraph goes, or joins the one before, the object moves
+  with the paragraph before, or with the one after when none is before.
+- AC-41. While changes are tracked, a new object is in no change of place,
+  an object moved is in one, and one moved back is in none.
+- AC-42. Sections that are moved, copied, duplicated, captured or deleted
+  take the objects that move with their text, the locked ones too. Those
+  that stay on their page are B-257.
 
 ## Out of this item
 

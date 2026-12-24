@@ -308,7 +308,7 @@ impl TextEditor {
             let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
             object.anchor = edit.document().anchor_on(page);
             object.wrap = Wrap::AboveAndBelow;
-            edit.add_object(object)?;
+            super::placement::add_moving(edit, object)?;
             also(edit)?;
             Ok(id)
         });
@@ -360,8 +360,8 @@ impl TextEditor {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Chart(Arc::new(chart)), frame);
             object.anchor = edit.document().anchor_on(page);
-            object.wrap = Wrap::AboveAndBelow;
-            edit.add_object(object)?;
+            object.wrap = Wrap::Automatic;
+            super::placement::add_moving(edit, object)?;
             Ok(id)
         });
         match result {

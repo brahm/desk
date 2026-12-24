@@ -184,6 +184,7 @@ mod tests {
         editor.set_equation_size(18.0);
         editor.set_equation_color(color);
         assert_eq!(editor.equation_look(), (Some(18.0), Some(color)));
+        editor.set_move_with_text(false);
         editor.lock_objects(true);
         show();
         assert!(!pane.group.is_sensitive());

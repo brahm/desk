@@ -129,9 +129,11 @@ pub struct State {
     /// The objects among them that can be flipped: not charts, tables,
     /// image galleries or sounds.
     pub flippable: usize,
-    /// The objects among them in a line of the text and not locked,
-    /// which cannot be locked.
+    /// The objects among them in a line of the text and not locked.
     pub inline: usize,
+    /// The objects among them that move with the text, those in its lines
+    /// too, and are not locked, which cannot be locked.
+    pub with_text: usize,
     /// They are inside a group, which keeps their order and their lock.
     pub inside: bool,
     /// No object that the selection could pass is in front of it.
@@ -274,7 +276,7 @@ pub enum When {
     Spread,
     /// A group is selected: Ungroup.
     Group,
-    /// An object that is not locked and not in a line of the text is
+    /// An object that is not locked and does not move with the text is
     /// selected: Lock.
     Unlocked,
     /// A locked object is selected: Unlock.
@@ -371,7 +373,7 @@ impl When {
             When::Objects => !state.inside && state.objects > 1 && state.sounds == 0,
             When::Spread => state.objects > 2,
             When::Group => !state.inside && state.groups > 0,
-            When::Unlocked => !state.inside && state.objects > state.locked + state.inline,
+            When::Unlocked => !state.inside && state.objects > state.locked + state.with_text,
             When::Locked => state.locked > 0,
             When::Change => state.change,
             When::Comments => state.comments,
@@ -2169,8 +2171,14 @@ mod tests {
             back: true,
             ..one
         };
+        // Those that the survey read moving with the text.
+        let moving = State {
+            with_text: 1,
+            ..object
+        };
         let inline = State {
             inline: 1,
+            with_text: 1,
             ..object
         };
         Some(match selection {
@@ -2182,17 +2190,17 @@ mod tests {
             "a line selected" | "a text box selected" => State {
                 flippable: 1,
                 text_box: selection == "a text box selected",
-                ..object
+                ..moving
             },
             "a group selected" => State {
                 groups: 1,
                 flippable: 1,
                 back: false,
-                ..object
+                ..moving
             },
             "a chart selected" | "an image gallery selected" => State {
                 back: false,
-                ..object
+                ..moving
             },
             "a masked image selected" => State {
                 images: 1,
@@ -2200,7 +2208,7 @@ mod tests {
                 flippable: 1,
                 front: false,
                 back: false,
-                ..object
+                ..moving
             },
             "a movie inline with text selected" => State {
                 flippable: 1,
@@ -2218,10 +2226,11 @@ mod tests {
             },
             "two shapes selected" => State {
                 objects: 2,
+                with_text: 2,
                 shapes: 2,
                 flippable: 2,
                 back: false,
-                ..object
+                ..moving
             },
             "a shape and an image selected" => State {
                 objects: 2,

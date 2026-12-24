@@ -235,7 +235,7 @@ impl TextEditor {
                 let mut object = Object::new(id, ObjectKind::Equation(Arc::new(equation)), frame);
                 object.anchor = edit.document().anchor_on(page);
                 object.wrap = Wrap::AboveAndBelow;
-                edit.add_object(object)?;
+                super::placement::add_moving(edit, object)?;
                 Ok(id)
             });
         match result {

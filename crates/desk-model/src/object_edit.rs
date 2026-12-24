@@ -309,6 +309,54 @@ impl Edit {
         Ok(())
     }
 
+    /// Gives the objects that move with a paragraph that is gone, since
+    /// the document was as in `before`, to the paragraph before it, which
+    /// took its text if any did, or else to the first one after it (OBJ-01).
+    pub(crate) fn follow_paragraphs(&mut self, before: &crate::Document) -> Result<(), ModelError> {
+        if !self.removed_paragraphs() {
+            return Ok(());
+        }
+        let left: Vec<(NodeId, NodeId)> = self
+            .document()
+            .objects()
+            .iter()
+            .filter_map(|o| match o.anchor {
+                Anchor::Paragraph(id) if !self.document().body().contains(id) => Some((o.id, id)),
+                _ => None,
+            })
+            .collect();
+        if left.is_empty() {
+            return Ok(());
+        }
+        let body = self.document().body();
+        let old = || before.body().iter().map(crate::Paragraph::id);
+        // Where the objects of each paragraph that is gone go.
+        let mut takes = HashMap::new();
+        let mut near = old()
+            .find(|&id| body.contains(id))
+            .or_else(|| body.get(0).map(crate::Paragraph::id));
+        for id in old() {
+            if body.contains(id) {
+                near = Some(id);
+            } else {
+                takes.insert(id, near);
+            }
+        }
+        for (id, gone) in left {
+            // One that was already gone stays as it was.
+            let (Some(&Some(near)), Some(object)) =
+                (takes.get(&gone), self.document().objects().get(id))
+            else {
+                continue;
+            };
+            let mut object = object.clone();
+            object.anchor = Anchor::Paragraph(near);
+            // It follows the text, which is no move of its own (W148).
+            self.untracked(|edit| edit.replace_object(object))?;
+        }
+        Ok(())
+    }
+
     /// Locks objects, or unlocks them (OBJ-07).
     pub fn lock_objects(&mut self, ids: &[NodeId], locked: bool) -> Result<(), ModelError> {
         for &id in ids {
@@ -1422,6 +1470,39 @@ mod tests {
     use super::*;
     use crate::object::Shape;
     use crate::{Document, Editor};
+
+    #[test]
+    fn obj_01_an_object_goes_to_the_paragraph_that_takes_the_text_of_its_own() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let first = editor.document().body().get(0).unwrap().id();
+        let (second, third) = editor
+            .edit("Typing", |e| {
+                let end = e.insert_text(crate::Position::new(first, 0), "one\ntwo\nthree")?;
+                Ok((e.document().body().get(1).unwrap().id(), end.paragraph))
+            })
+            .unwrap();
+        let object = add(&mut editor, 10.0, 20.0, 30.0, 40.0);
+        let anchor = |editor: &Editor| editor.document().objects().get(object).unwrap().anchor;
+        let frame = Frame::from_pt(10.0, 20.0, 30.0, 40.0);
+        editor
+            .edit("Place", |e| {
+                e.place_object(object, Anchor::Paragraph(second), frame)
+            })
+            .unwrap();
+        // Joined with the paragraph before, as Backspace at its start does.
+        editor.edit("Typing", |e| e.join_with_next(first)).unwrap();
+        assert_eq!(anchor(&editor), Anchor::Paragraph(first));
+        editor.undo().unwrap();
+        assert_eq!(anchor(&editor), Anchor::Paragraph(second));
+        editor.redo().unwrap();
+        // The first paragraph goes: the object goes to the one after it.
+        editor
+            .edit("Cut", |e| {
+                e.apply(crate::Op::RemoveParagraph { paragraph: first })
+            })
+            .unwrap();
+        assert_eq!(anchor(&editor), Anchor::Paragraph(third));
+    }
 
     fn add(editor: &mut Editor, x: f64, y: f64, w: f64, h: f64) -> NodeId {
         editor

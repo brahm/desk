@@ -541,6 +541,7 @@ mod tests {
             editor.join_thread(&ids[0].get().to_string());
             assert_eq!(text(&editor, ids[0]), word);
             editor.select_objects(vec![ids[1]]);
+            editor.set_move_with_text(false);
             editor.lock_objects(true);
             let layout = editor.state.borrow().layout.clone();
             let marks = thread_marks(&editor.document(), &layout, ids[1]);

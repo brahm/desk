@@ -35,6 +35,15 @@ const WRAPS: [Wrap; 8] = [
 /// The largest position or size of an object, in points.
 const LARGEST: f64 = 10_000.0;
 
+/// The choices of Placement, with one for objects that differ.
+fn placements(different: bool) -> Vec<String> {
+    let mut names = vec![tr("Stay on Page"), tr("Move with Text")];
+    if different {
+        names.push(tr("Different Values"));
+    }
+    names
+}
+
 /// The document that the objects are in, for what it makes of them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Around {
@@ -76,6 +85,7 @@ pub struct ArrangePane {
     flip: adw::ActionRow,
     wrap_group: adw::PreferencesGroup,
     /// Whether the object is in the line of the text (OBJ-01).
+    placement: adw::ComboRow,
     inline: adw::SwitchRow,
     wrap: adw::ComboRow,
     /// Whether the text goes around the outline of the object rather
@@ -330,6 +340,7 @@ impl ArrangePane {
         metrics.add(&flip);
 
         let wrap_group = group(&tr("Wrap"));
+        let placement = combo(&tr("Placement"), &placements(false));
         let inline = switch(&tr("Inline with Text"));
         inline.set_tooltip_text(Some(&tr("Moves with the text, as a character")));
         let wrap = combo(
@@ -356,6 +367,7 @@ impl ArrangePane {
             &tr("How opaque the picture must be for the text to go around it, in percent"),
         );
         let margin = crate::spin_row(&tr("Extra Space"), 0.0, 1584.0);
+        wrap_group.add(&placement);
         wrap_group.add(&inline);
         wrap_group.add(&wrap);
         wrap_group.add(&tight);
@@ -407,6 +419,7 @@ impl ArrangePane {
             rotation,
             flip,
             wrap_group,
+            placement,
             inline,
             wrap,
             tight,
@@ -592,6 +605,11 @@ impl ArrangePane {
     }
 
     fn connect_wrap(self: &Rc<Self>, editor: &EditorOf) {
+        self.on_choice(&self.placement, editor, |editor, chosen| match chosen {
+            0 => editor.set_move_with_text(false),
+            1 => editor.set_move_with_text(true),
+            _ => {}
+        });
         self.on_switch(&self.inline, editor, |editor, on| {
             editor.set_objects_inline(on);
         });
@@ -667,9 +685,10 @@ impl ArrangePane {
         }
         self.grouping.set_visible(context != Context::Sound);
         self.locked.set_active(info.all_locked);
-        // The group is what is locked, and what the text goes around.
+        // The group is what is locked, and what the text goes around. What
+        // moves with the text is not locked, as in Pages.
         self.locked
-            .set_sensitive(!info.inside && (info.all_locked || !inline));
+            .set_sensitive(!info.inside && (info.all_locked || info.with_text == Some(false)));
         self.link_row.set_sensitive(editable);
         self.show_metrics(info, context, editable, inline);
         self.show_wrap(info, around, editable, inline);
@@ -770,6 +789,23 @@ impl ArrangePane {
         let object = &info.object;
         self.wrap_group
             .set_visible(around != Around::Nothing && !info.inside);
+        self.placement.set_visible(around == Around::Body);
+        // Different values are a third choice, which is no command.
+        let choices = if info.with_text.is_some() { 2 } else { 3 };
+        if self
+            .placement
+            .model()
+            .is_none_or(|m| m.n_items() != choices)
+        {
+            let names = placements(info.with_text.is_none());
+            let names: Vec<&str> = names.iter().map(String::as_str).collect();
+            self.placement
+                .set_model(Some(&gtk::StringList::new(&names)));
+        }
+        self.placement
+            .set_selected(info.with_text.map_or(2, u32::from));
+        self.placement
+            .set_sensitive(editable && !object.anchor.is_master());
         self.inline.set_visible(around == Around::Body);
         self.inline.set_active(inline);
         self.inline.set_sensitive(editable);
@@ -974,7 +1010,13 @@ mod tests {
                 (frame.width.to_pt(), frame.height.to_pt()),
                 (w * 2.0, h * 2.0)
             ));
-            // Locked, only the lock changes.
+            // Moving with the text, it is not locked. On the page it is, and
+            // only the lock changes.
+            assert_eq!(pane.placement.selected(), 1);
+            assert!(!pane.locked.is_sensitive());
+            pane.placement.set_selected(0);
+            show(Around::Body);
+            assert!(pane.locked.is_sensitive());
             pane.locked.set_active(true);
             show(Around::Body);
             assert!(pane.locked.is_sensitive() && pane.locked.is_active());

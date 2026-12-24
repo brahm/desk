@@ -890,6 +890,7 @@ mod tests {
             assert!(editor.editing_mask(), "Reset does not end it");
             // A locked image has no mask to change.
             editor.stop_editing_mask();
+            editor.set_move_with_text(false);
             editor.lock_objects(true);
             assert!(!editor.edit_mask());
         });

@@ -215,6 +215,7 @@ mod tests {
             let members = || editor.objects_of(&[0])[0].members.clone();
             assert_eq!(members()[1].id, b);
             editor.select_objects(vec![group]);
+            editor.set_move_with_text(false);
             editor.lock_objects(true);
             assert_eq!(members()[1].id, group);
             editor.lock_objects(false);

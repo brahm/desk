@@ -354,7 +354,7 @@ impl TextEditor {
                         Frame::from_pt(x, y, w, h),
                     );
                     object.anchor = edit.document().anchor_on(page);
-                    edit.add_object(object)?;
+                    super::placement::add_moving(edit, object)?;
                     Ok(id)
                 });
                 if let (Some(id), Some(drawn)) = (made, self.state.borrow_mut().drawn.as_mut()) {

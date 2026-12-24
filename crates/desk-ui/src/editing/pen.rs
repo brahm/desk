@@ -171,7 +171,7 @@ impl TextEditor {
                 let blue = Fill::Color(Rgba::rgb(0x6c, 0x9f, 0xd8));
                 object.style.fill = pen.part.closed.then_some(blue);
                 object.style.stroke = Some(Stroke::new(Rgba::BLACK, Length::from_points(1)));
-                edit.add_object(object)?;
+                super::placement::add_moving(edit, object)?;
                 Ok(id)
             });
         match result {
@@ -386,9 +386,9 @@ mod tests {
             assert_eq!(points[1].at, (5_000, 0));
             assert_eq!(points[1].before, Some((3_333, 0)));
             assert_eq!(points[1].after, Some((6_667, 0)));
-            let f = object.frame;
-            assert_eq!((f.x.to_pt().round(), f.y.to_pt().round()), (100.0, 100.0));
-            assert_eq!(f.width.to_pt().round(), 200.0);
+            let f = editor.object_info().unwrap().frame;
+            assert_eq!((f.0.round(), f.1.round()), (100.0, 100.0));
+            assert_eq!(f.2.round(), 200.0);
             assert!(object.style.fill.is_none());
         });
     }
