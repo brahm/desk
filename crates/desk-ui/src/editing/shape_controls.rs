@@ -16,6 +16,8 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use super::TextEditor;
 use super::objects::find;
 use super::paths;
+use crate::i18n::tr;
+use crate::view::DragLabel;
 
 /// The radius of a control, in pixels.
 pub(crate) const CONTROL_RADIUS: f64 = 4.0;
@@ -409,6 +411,20 @@ impl TextEditor {
                 d.shape = shape;
             }
         }
+        // The radius shows next to the pointer, as Pages 16.0 shows it.
+        let radius = match shape_of(&object) {
+            Some(Shape::Balloon { radius, .. } | Shape::RoundedRectangle { radius })
+                if drag.control == Control::Radius =>
+            {
+                Some(radius.to_pt())
+            }
+            _ => None,
+        };
+        self.view.set_drag_label(radius.map(|radius| DragLabel {
+            page,
+            at: (px, py),
+            text: tr("Radius: {n} pt").replace("{n}", &format!("{radius:.0}")),
+        }));
         self.show_pages();
         self.show_objects();
         true
@@ -420,6 +436,7 @@ impl TextEditor {
         let Some(drag) = self.state.borrow_mut().control_drag.take() else {
             return;
         };
+        self.view.set_drag_label(None);
         // The change starts from where the shape was.
         for page in &mut self.state.borrow_mut().layout.pages {
             for shown in page.objects.iter_mut().filter_map(|o| o.inner_mut(drag.id)) {
@@ -686,6 +703,40 @@ mod tests {
             let (_, p) = placed(&editor);
             let tip = shape_controls(&p, editor.view.scale());
             assert_eq!(tip.last().unwrap().1.1, 0.0);
+        });
+    }
+
+    #[test]
+    fn w113_t161_s102_the_radius_shows_while_its_control_is_dragged() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(crate::editing::NewShape::Callout);
+            let id = editor.selected_objects()[0];
+            let (page, placed) = {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                (page, placed.into_owned())
+            };
+            let controls = shape_controls(&placed, editor.view.scale());
+            let (.., (x, y)) = controls.iter().find(|c| c.0 == Control::Radius).unwrap();
+            assert!(editor.press_shape_control(page, *x, *y));
+            let area = |x: f64| editor.view.to_area(page, x, f64::from(*y)).unwrap();
+            let (ax, ay) = area(f64::from(*x) + 5.0);
+            assert!(editor.drag_shape_control(ax, ay));
+            let radius = |editor: &TextEditor| {
+                let state = editor.state.borrow();
+                match &find(&state.layout, id).unwrap().1.object.kind {
+                    ObjectKind::Shape(Shape::Balloon { radius, .. }) => radius.to_pt(),
+                    kind => panic!("{kind:?}"),
+                }
+            };
+            let want = format!("Radius: {:.0} pt", radius(&editor));
+            assert_eq!(editor.view.drag_label(), Some(want));
+            editor.end_control_drag();
+            assert_eq!(editor.view.drag_label(), None);
         });
     }
 

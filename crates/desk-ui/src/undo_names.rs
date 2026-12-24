@@ -233,7 +233,7 @@ const NAMES: &[&str] = &[
     n_("Make Smooth Point"),
     n_("Make Bézier Point"),
     n_("Join"),
-    n_("Split Path"),
+    n_("Divide Path"),
     n_("Close Path"),
     n_("Mask with Shape"),
     n_("Media"),

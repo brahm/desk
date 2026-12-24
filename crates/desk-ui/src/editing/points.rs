@@ -106,7 +106,7 @@ impl PointChange {
             Self::Bezier => "Make Bézier Point",
             Self::Delete => "Delete",
             Self::Join => "Join",
-            Self::Split => "Split Path",
+            Self::Split => "Divide Path",
             Self::Close => "Close Path",
         }
     }
@@ -216,7 +216,11 @@ pub(super) fn unturned(object: &Object) -> Option<Object> {
 /// The parts of a shape, in its frame of `w` by `h` points: those that a
 /// shape drawn through points has, or those of its outline.
 fn parts_of(shape: &Shape, w: f64, h: f64) -> Vec<Part> {
-    paths::parts_of(shape, w, h).unwrap_or_else(|| paths::parts_of_outline(&shape.outline(w, h)))
+    match shape {
+        Shape::Ellipse => vec![paths::oval(w, h)],
+        _ => paths::parts_of(shape, w, h)
+            .unwrap_or_else(|| paths::parts_of_outline(&shape.outline(w, h))),
+    }
 }
 
 /// A shape that points draw: not a line or a connection line, and not
@@ -298,33 +302,22 @@ impl Edited {
 impl TextEditor {
     /// The shapes whose points are edited, with their points.
     fn edited_shapes(&self) -> Vec<Edited> {
-        let ids = {
-            let state = self.state.borrow();
-            let edit = state.points_edit.as_ref();
-            edit.map(|e| e.ids.clone()).unwrap_or_default()
-        };
-        self.drawn_shapes(&ids)
-    }
-
-    /// Those of some objects that are drawn through points, as they are
-    /// placed, with their points.
-    pub(super) fn drawn_shapes(&self, ids: &[NodeId]) -> Vec<Edited> {
         let state = self.state.borrow();
-        ids.iter()
-            .filter_map(|&id| {
-                let (page, placed) = find(&state.layout, id)?;
-                let ObjectKind::Shape(shape) = &placed.object.kind else {
-                    return None;
-                };
-                let (w, h) = (f64::from(placed.width), f64::from(placed.height));
-                let parts = paths::parts_of(shape, w, h)?;
-                Some(Edited {
-                    page,
-                    placed: placed.into_owned(),
-                    parts,
-                })
+        let ids = state.points_edit.iter().flat_map(|e| &e.ids);
+        ids.filter_map(|&id| {
+            let (page, placed) = find(&state.layout, id)?;
+            let ObjectKind::Shape(shape) = &placed.object.kind else {
+                return None;
+            };
+            let (w, h) = (f64::from(placed.width), f64::from(placed.height));
+            let parts = paths::parts_of(shape, w, h)?;
+            Some(Edited {
+                page,
+                placed: placed.into_owned(),
+                parts,
             })
-            .collect()
+        })
+        .collect()
     }
 
     fn selected_points(&self) -> Vec<Spot> {
@@ -484,8 +477,10 @@ impl TextEditor {
     }
 
     /// Done of the bar under an object: ends the points, the mask,
-    /// the place of an image in a gallery or Instant Alpha, and the keyboard goes back to the document.
+    /// the place of an image in a gallery, Instant Alpha or the pen, and the
+    /// keyboard goes back to the document.
     pub fn finish_mode(&self) {
+        self.finish_pen(false);
         self.stop_editing_points();
         self.stop_editing_mask();
         self.stop_placing_image();
@@ -955,31 +950,6 @@ enum Held {
 impl Edited {
     pub(super) fn id(&self) -> NodeId {
         self.placed.object.id
-    }
-
-    /// Whether it can change.
-    pub(super) fn locked(&self) -> bool {
-        self.placed.object.locked
-    }
-
-    /// The points of a part, on the page.
-    pub(super) fn part_on_page(&self, part: usize) -> Option<Part> {
-        let part = self.parts.get(part)?;
-        let on_page = |p: &Point| p.moved(|at| to_page(&self.placed, at));
-        Some(Part {
-            points: part.points.iter().map(on_page).collect(),
-            closed: part.closed,
-        })
-    }
-
-    /// Puts a part measured on the page in the place of one of its own.
-    pub(super) fn set_part_from_page(&mut self, part: usize, on_page: &Part) {
-        let in_frame = |p: &Point| p.moved(|at| to_frame(&self.placed, at));
-        let points = on_page.points.iter().map(in_frame).collect();
-        self.parts[part] = Part {
-            points,
-            closed: on_page.closed,
-        };
     }
 
     /// The object with the points as they are here.

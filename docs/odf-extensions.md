@@ -364,7 +364,7 @@ which other programs draw solid.
   - `path closed` or `path open`: a shape drawn with the pen, whose
     points are those of the enhanced path;
   - `path compound`: a shape of several parts, as combining shapes
-    (W113) and Split Path (W114) leave it, each part a subpath of the
+    (W113) and Divide Path (W114) leave it, each part a subpath of the
     enhanced path that starts with `M`, and ends with `Z` when it is
     closed; a closed part inside another goes the other way around, as a
     hole. Desk reads at most 4096 parts.

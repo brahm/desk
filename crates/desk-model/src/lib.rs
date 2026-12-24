@@ -179,7 +179,7 @@ pub use picture::{Picture, PictureFormat, file_name, is_heif, is_svg};
 pub use pixel_outline::{pixel_outline, pixel_outlines};
 pub use presentation::{Presentation, SLIDE_SIZE, Slide, Topics};
 pub use section::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
-pub use shape_path::{PathSegment, drawn_box};
+pub use shape_path::{KAPPA, PathSegment, drawn_box};
 pub use sheets::{FIRST_TABLE_ORIGIN, Outline, Sheet, Sheets, Surface, SurfaceKind};
 pub use story::Story;
 pub use style::{

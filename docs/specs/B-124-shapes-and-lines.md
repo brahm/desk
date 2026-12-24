@@ -153,19 +153,22 @@ The points of a shape:
 - AC-31. A point is sharp, smooth or a Bézier point (D-128). A square is a
   sharp one and a circle is on a curve, and the selected ones are red. A
   Bézier point shows its handles while it is selected. The document keeps the
-  kind of each point.
+  kind of each point. An oval has four points, on its diagonals (D-161).
 - AC-32. A drag of the small point in the middle of a line adds a smooth
   point there. With Ctrl it adds a sharp one, and with Alt a Bézier one. A
-  drag of a line beside a curve bends it, and a line between two corners
-  does not bend.
+  drag of a line beside a curve bends it, and the line on the other side of
+  the curve bends with it. A line between two corners does not bend. A smooth
+  point then shows its handles, because the file keeps the handles alone
+  (D-161).
 - AC-33. The context menu of a point has Make Sharp Point, Make Smooth
-  Point, Make Bézier Point, Delete, Join, Split Path and Close Path, each on
+  Point, Make Bézier Point, Delete, Join, Divide Path and Close Path, each on
   only when it applies. The first three are in the Arrange menu and in
   Search Commands too.
-- AC-34. Split Path cuts the path at each selected point: a closed path
+- AC-34. Divide Path cuts the path at each selected point: a closed path
   opens there, and an open one makes two parts of the same shape. Join puts
-  two ends together, with a line between them when they are apart. Close Path
-  joins the last point of a path with its first.
+  two selected ends together, with a line between them when they are apart,
+  and leaves both smooth (D-161). Close Path joins the last point of a path
+  with its first, and leaves their kinds.
 - AC-35. A dark bar under the shape says what the mouse does and has Done.
   It follows the shape and stays in sight. Done, Esc, Return and a click
   away from the points end the editing.
@@ -182,9 +185,9 @@ The pen:
 - AC-38. A click on the first point closes the shape, which gets the blue
   fill. A double click, Return and Esc leave it open, with its line alone.
   One point makes no shape.
-- AC-39. With an open shape selected, the pen shows its ends. A click on one
-  goes on from there, in the same shape. A click on the other end closes it,
-  and Delete stops at the points it had.
+- AC-39. The pen on the end of an open shape starts another shape (D-161).
+  A bar at the foot of the document says what a click and a drag draw, and
+  after the first point how to close the shape or leave it open. It has Done.
 - AC-40. Curves Default to Bézier also decides what the small point in the
   middle of a line adds, and what a double click makes of a sharp point.
 
@@ -192,7 +195,10 @@ The balloons, a quote bubble and a callout (D-130):
 
 - AC-41. Three green controls show on a balloon: the corners, the point of
   the tail and the width of its base. The point goes anywhere around the
-  body, and the tail comes out of the edge nearest to it.
+  body. The tail comes out where the line from the middle of the body to its
+  point crosses the edge, as wide to both sides, and a drag widens it to 60 %
+  of the body at most (D-161). The radius of the corners shows next to the
+  pointer while its control is dragged.
 - AC-42. The body stays where it is on the page while the tail moves, also
   when the shape is rotated. The frame goes around both. A drag is one step
   to undo.
@@ -200,7 +206,7 @@ The balloons, a quote bubble and a callout (D-130):
   be dragged out again.
 - AC-44. The Shape group of the Inspector has Corner Radius, Tail Angle, Tail
   Length and Tail Width. An ODF file keeps them, and a balloon of an older
-  file looks as it did.
+  file keeps its body, its point and the width of its tail.
 
 Several objects selected (D-131):
 
@@ -235,14 +241,14 @@ The text of several objects (D-131, D-149):
   every object has them, and a press then gives them to all. No alignment
   is on while the objects have different ones.
 
-The scale of a picture that repeats (PS-1390, D-146):
+The scale of a picture that repeats (PS-1390, D-146, D-161):
 
 - AC-52. A picture that fills with Tile repeats at a percent of its own size,
   from the top left corner. At 100 % each pixel is a point, as before.
 - AC-53. ODF keeps the scale of the fill of an object, of a page and of
   letters. Other programs read the size on an object and on a page, and Desk
   reads the size that they give.
-- AC-54. Under Image Size, Tile has the row Scale: a slider from 10 to 400 %
+- AC-54. Under Image Size, Tile has the row Scale: a slider from 10 to 200 %
   and a field. It starts at 100 %. A file with another scale keeps it.
 
 ## Out of this item
@@ -251,7 +257,5 @@ The scale of a picture that repeats (PS-1390, D-146):
   the menu of a drawing.
 - The tail of a balloon in the files of iWork and of Word comes in C6
   (B-284).
-- What Pages does with a point where D-128 chose is read with B-283, and
-  with several objects where D-131 chose.
 - A line with corners does not go around the other objects in its way, as
   in Pages 16.0.

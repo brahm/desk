@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The outline of a speech balloon: a body with round or square corners,
-//! and a tail that comes out of the edge nearest to its point, wherever
-//! the point is around the body (OBJ-11, B-114).
+//! and a tail that comes out where the line from the middle of the body to
+//! its point crosses the edge, wherever the point is around the body
+//! (OBJ-11, B-114).
 
 use crate::shape_path::{KAPPA, PathSegment};
 use crate::{Length, POLYGON_SCALE, Shape};
@@ -14,6 +15,9 @@ type Xy = (f64, f64);
 /// How far out of the body the point of a tail is, in points, for the tail
 /// to show.
 const LEAST_TAIL: f64 = 0.1;
+
+/// How wide a tail gets by dragging, in parts of the width of the body.
+const WIDEST_TAIL: f64 = 0.6;
 
 /// A balloon in points.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -134,7 +138,18 @@ impl Balloon {
         self.tip = (x + far * cos, y - far * sin);
     }
 
-    /// How far the edge of the body is from the middle at an angle.
+    /// The place of the edge that the tail comes out of, on the way from the
+    /// middle of the body to the point; none with the point in the body.
+    fn root(&self) -> Option<Edge> {
+        self.nearest(self.tip)?;
+        let (x, y) = self.middle();
+        let far = self.reach(self.angle());
+        let (sin, cos) = self.angle().to_radians().sin_cos();
+        self.nearest((x + far * cos, y - far * sin))
+    }
+
+    /// How far the edge of the body is from the middle at an angle, just out
+    /// of the body.
     fn reach(&self, angle: f64) -> f64 {
         let (x, y) = self.middle();
         let (sin, cos) = angle.to_radians().sin_cos();
@@ -147,7 +162,7 @@ impl Balloon {
                 inside = far;
             }
         }
-        inside
+        out
     }
 
     /// The place of the edge nearest to a point out of the body.
@@ -258,7 +273,7 @@ impl Balloon {
 
     /// The two ends of the tail on the edge, clockwise, when it shows.
     fn tail(&self) -> Option<[Edge; 2]> {
-        let middle = self.nearest(self.tip)?;
+        let middle = self.root()?;
         let (x, y) = self.place(middle);
         let out = (self.tip.0 - x).hypot(self.tip.1 - y);
         (out > LEAST_TAIL && self.base > 0.0)
@@ -269,7 +284,7 @@ impl Balloon {
     /// it, where the width is taken to be changed; none without a tail.
     pub fn base_end(&self) -> Option<Xy> {
         let ends = self.tail()?.map(|end| self.place(end));
-        let middle = self.place(self.nearest(self.tip)?);
+        let middle = self.place(self.root()?);
         let far = |p: Xy| (p.0 - middle.0).hypot(p.1 - middle.1);
         Some(if far(ends[0]) > far(ends[1]) + 1e-6 {
             ends[0]
@@ -279,12 +294,12 @@ impl Balloon {
     }
 
     /// Widens or narrows the tail so that its end is as far from the middle
-    /// of it as a point is, at least a point wide in all and at most as wide
-    /// as the body.
+    /// of it as a point is, at least a point wide in all and at most
+    /// `WIDEST_TAIL` of the body.
     pub fn move_base_end(&mut self, (x, y): Xy) {
-        if let Some(middle) = self.nearest(self.tip) {
+        if let Some(middle) = self.root() {
             let (mx, my) = self.place(middle);
-            let most = self.body.2.max(1.0);
+            let most = (self.body.2 * WIDEST_TAIL).max(1.0);
             self.base = (2.0 * (x - mx).hypot(y - my)).clamp(1.0, most);
         }
     }
@@ -347,16 +362,17 @@ mod tests {
     }
 
     #[test]
-    fn b_114_the_tail_comes_out_of_the_edge_nearest_to_its_point() {
+    fn b_114_the_tail_comes_out_on_the_way_from_the_middle_to_its_point() {
         for (tip, want) in [
             ((50.0, 90.0), [(60, 60), (40, 60)]),
             ((50.0, -30.0), [(40, 0), (60, 0)]),
             ((130.0, 30.0), [(100, 20), (100, 40)]),
             ((-30.0, 30.0), [(0, 40), (0, 20)]),
-            // Around a corner it takes a part of both sides, and stops
-            // where its point does not see the edge.
-            ((130.0, 90.0), [(100, 50), (90, 60)]),
-            ((95.0, 90.0), [(100, 60), (85, 60)]),
+            // As wide to both sides, away from the middle too.
+            ((95.0, 90.0), [(83, 60), (63, 60)]),
+            ((130.0, 90.0), [(100, 60), (80, 60)]),
+            // Around a corner it takes a part of both sides.
+            ((140.0, 90.0), [(100, 55), (85, 60)]),
         ] {
             assert_eq!(ends(&balloon(0.0, tip)), Some(want), "{tip:?}");
         }
@@ -419,11 +435,15 @@ mod tests {
         assert_eq!(wider.base_end().map(|p| p.0.round()), Some(40.0));
         wider.move_base_end((25.0, 60.0));
         assert_eq!(wider.base.round(), 50.0);
+        // No wider than six tenths of the body.
         wider.move_base_end((-500.0, 60.0));
-        assert_eq!(wider.base, 100.0);
+        assert_eq!(wider.base, 60.0);
         // Beside a corner, the end is on the side with more room.
-        let near = balloon(0.0, (95.0, 90.0));
-        assert_eq!(near.base_end().map(|p| p.0.round()), Some(85.0));
+        let near = Balloon {
+            base: 40.0,
+            ..balloon(0.0, (130.0, 90.0))
+        };
+        assert_eq!(near.base_end().map(|p| p.0.round()), Some(70.0));
         assert_eq!(balloon(0.0, (50.0, 30.0)).base_end(), None);
     }
 

@@ -5,28 +5,14 @@
 //! click adds a corner, and a drag makes the point a curve, smooth or, by
 //! the preferences, with handles that follow the pointer. A click on the
 //! first point closes the shape; a double click, Return or Esc leave it
-//! open. Delete takes back the last point. With an open shape selected,
-//! the pen goes on from the end that is clicked.
+//! open. Delete takes back the last point.
 
 use desk_model::{Fill, Frame, Length, NodeId, Object, Rgba, Stroke};
 use gtk::gdk;
 
 use super::TextEditor;
 use super::paths::{self, Kind, Part, Point};
-use super::points::Edited;
 use crate::view::{PathMark, PointMark};
-
-/// The open part of a shape that the pen goes on from.
-#[derive(Clone, Copy, Debug, PartialEq)]
-struct Continued {
-    shape: NodeId,
-    part: usize,
-    /// Whether it goes on from the first point, so that the part is drawn
-    /// the other way.
-    from_first: bool,
-    /// How many points it had, which Delete does not take.
-    had: usize,
-}
 
 /// A shape being drawn with the pen.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -38,43 +24,10 @@ pub(super) struct Pen {
     /// Where the press that added the last point was, in the view, while
     /// it is dragged into a curve.
     pressed: Option<(f64, f64)>,
-    /// The shapes selected when the pen started, whose ends it can go on
-    /// from.
-    selected: Vec<NodeId>,
-    continued: Option<Continued>,
 }
 
 /// How near a point a click takes it, in pixels.
 const REACH: f64 = 6.0;
-
-/// The ends of the open parts of shapes: the page and the point, and how
-/// the pen goes on from there.
-fn open_ends(shapes: &[Edited]) -> Vec<(usize, Point, Continued)> {
-    let mut ends = Vec::new();
-    for shape in shapes.iter().filter(|s| !s.locked()) {
-        for part in 0..shape.parts.len() {
-            let Some(on_page) = shape.part_on_page(part).filter(|p| !p.closed) else {
-                continue;
-            };
-            let (Some(first), Some(last)) = (on_page.points.first(), on_page.points.last()) else {
-                continue;
-            };
-            for (point, from_first) in [(last, false), (first, true)] {
-                ends.push((
-                    shape.page,
-                    *point,
-                    Continued {
-                        shape: shape.id(),
-                        part,
-                        from_first,
-                        had: on_page.points.len(),
-                    },
-                ));
-            }
-        }
-    }
-    ends
-}
 
 impl TextEditor {
     /// Turns the pen on, so that clicks draw a shape (OBJ-09).
@@ -84,12 +37,8 @@ impl TextEditor {
         self.finish_drawing();
         self.stop_instant_alpha();
         self.leave_story(None);
-        let selected = self.selected_objects();
         self.select_objects(Vec::new());
-        self.state.borrow_mut().pen = Some(Pen {
-            selected,
-            ..Pen::default()
-        });
+        self.state.borrow_mut().pen = Some(Pen::default());
         gtk::prelude::WidgetExt::set_cursor_from_name(self.view.area(), Some("crosshair"));
         self.changed();
         self.show_pen();
@@ -100,7 +49,13 @@ impl TextEditor {
         self.state.borrow().pen.is_some()
     }
 
-    /// Shows the shape being drawn, or the ends that it can go on from.
+    /// Whether the pen has drawn a point yet; none when it is off.
+    pub fn pen_started(&self) -> Option<bool> {
+        let state = self.state.borrow();
+        state.pen.as_ref().map(|pen| !pen.part.points.is_empty())
+    }
+
+    /// Shows the shape being drawn.
     fn show_pen(&self) {
         let Some(pen) = self.state.borrow().pen.clone() else {
             return;
@@ -109,40 +64,25 @@ impl TextEditor {
             curve: p.kind() != Kind::Sharp,
             ..PointMark::corner(p.at)
         };
-        let marks = match pen.page {
-            Some(page) => {
-                let points = &pen.part.points;
-                let curves = points.iter().filter(|p| p.kind() == Kind::Bezier);
-                vec![PathMark {
-                    page,
-                    outline: pen.part.outline(),
-                    points: points.iter().map(mark).collect(),
-                    handles: curves
-                        .flat_map(|p| [p.before, p.after].map(|h| h.map(|h| (p.at, h))))
-                        .flatten()
-                        .collect(),
-                    middles: Vec::new(),
-                    ink: None,
-                }]
-            }
-            None => open_ends(&self.drawn_shapes(&pen.selected))
-                .iter()
-                .map(|(page, point, _)| PathMark {
-                    page: *page,
-                    outline: Vec::new(),
-                    points: vec![mark(point)],
-                    handles: Vec::new(),
-                    middles: Vec::new(),
-                    ink: None,
-                })
+        let points = &pen.part.points;
+        let curves = points.iter().filter(|p| p.kind() == Kind::Bezier);
+        let marks = pen.page.map(|page| PathMark {
+            page,
+            outline: pen.part.outline(),
+            points: points.iter().map(mark).collect(),
+            handles: curves
+                .flat_map(|p| [p.before, p.after].map(|h| h.map(|h| (p.at, h))))
+                .flatten()
                 .collect(),
-        };
-        self.view.set_path_marks(marks);
+            middles: Vec::new(),
+            ink: None,
+        });
+        self.view.set_path_marks(marks.into_iter().collect());
     }
 
     /// Ends the pen: the shape drawn, if it has two points, goes on the
     /// page, closed or open, and is selected.
-    fn finish_pen(&self, closed: bool) {
+    pub(super) fn finish_pen(&self, closed: bool) {
         let Some(mut pen) = self.state.borrow_mut().pen.take() else {
             return;
         };
@@ -150,11 +90,6 @@ impl TextEditor {
         self.view.set_path_marks(Vec::new());
         pen.part.closed = closed && pen.part.points.len() > 2;
         pen.part.settle();
-        if let Some(from) = pen.continued
-            && self.finish_continued(from, &mut pen.part)
-        {
-            return;
-        }
         let Some(page) = pen.page.filter(|_| pen.part.points.len() > 1) else {
             self.changed();
             return;
@@ -178,33 +113,6 @@ impl TextEditor {
             Ok(id) => self.select_new_object(selection, id),
             Err(error) => gtk::glib::g_warning!("desk", "cannot draw: {error}"),
         }
-    }
-
-    /// Puts what was drawn from the end of a shape in the shape. Returns
-    /// whether that end is still there: Undo may have taken it.
-    fn finish_continued(&self, from: Continued, part: &mut Part) -> bool {
-        let Some(mut shape) = self.drawn_shapes(&[from.shape]).pop() else {
-            return false;
-        };
-        let same = |p: &Part| !p.closed && p.points.len() == from.had;
-        if !shape.parts.get(from.part).is_some_and(same) {
-            return false;
-        }
-        // Selected first, so that the view stays where the shape is.
-        self.select_objects(vec![from.shape]);
-        if part.closed || part.points.len() > from.had {
-            if from.from_first {
-                part.reverse();
-            }
-            shape.set_part_from_page(from.part, part);
-            let object = {
-                let state = self.state.borrow();
-                let object = state.editor.document().objects().get(from.shape);
-                object.map(|object| shape.object(object))
-            };
-            self.replace_shapes("Draw Shape", object.into_iter().collect(), false);
-        }
-        true
     }
 
     /// A press while the pen is on: a point, or on the first point the
@@ -233,29 +141,13 @@ impl TextEditor {
             self.finish_pen(true);
             return true;
         }
-        let end = match pen.page {
-            None => open_ends(&self.drawn_shapes(&pen.selected))
-                .into_iter()
-                .find(|(on, point, _)| *on == page && near(point)),
-            Some(_) => None,
-        };
+        points.push(Point::sharp((px, py)));
+        pen.part.settle();
+        pen.pressed = Some((x, y));
         pen.page = Some(page);
-        if let Some((.., from)) = end {
-            let shape = self.drawn_shapes(&[from.shape]).pop();
-            pen.part = shape
-                .and_then(|s| s.part_on_page(from.part))
-                .unwrap_or_default();
-            if from.from_first {
-                pen.part.reverse();
-            }
-            pen.continued = Some(from);
-        } else {
-            points.push(Point::sharp((px, py)));
-            pen.part.settle();
-            pen.pressed = Some((x, y));
-        }
         self.state.borrow_mut().pen = Some(pen);
         self.show_pen();
+        self.changed();
         true
     }
 
@@ -305,16 +197,14 @@ impl TextEditor {
         match key {
             gdk::Key::BackSpace | gdk::Key::Delete | gdk::Key::KP_Delete => {
                 if let Some(pen) = self.state.borrow_mut().pen.as_mut() {
-                    let had = pen.continued.map_or(0, |from| from.had);
-                    if pen.part.points.len() > had {
-                        pen.part.points.pop();
-                        pen.part.settle();
-                    }
+                    pen.part.points.pop();
+                    pen.part.settle();
                     if pen.part.points.is_empty() {
                         pen.page = None;
                     }
                 }
                 self.show_pen();
+                self.changed();
                 true
             }
             gdk::Key::Escape | gdk::Key::Return | gdk::Key::KP_Enter => {
@@ -439,46 +329,26 @@ mod tests {
     }
 
     #[test]
-    fn obj_09_the_pen_goes_on_from_an_end_of_the_open_shape_selected() {
+    fn w113_t161_s102_the_pen_on_the_end_of_an_open_shape_starts_another() {
         crate::with_gtk(|| {
             let editor = blank();
             arch(&editor);
-            let (object, ..) = drawn(&editor);
-            // From the first point, back to the left.
+            let (arch, ..) = drawn(&editor);
             editor.start_pen();
-            click(&editor, (100.0, 200.0), (0.0, 0.0));
-            click(&editor, (50.0, 250.0), (0.0, 0.0));
-            assert!(editor.pen_key(gdk::Key::Return));
-            let (longer, points, closed) = drawn(&editor);
-            assert_eq!(longer.id, object.id);
-            assert!(!closed);
-            assert_eq!(points.len(), 4);
-            assert_eq!(points[0], PathPoint::corner(0, 10_000));
-            assert_eq!(longer.frame.x.to_pt().round(), 50.0);
-            // Delete keeps the points the shape had, and a click on the
-            // other end closes it.
-            editor.start_pen();
+            assert_eq!(editor.pen_started(), Some(false));
             click(&editor, (300.0, 200.0), (0.0, 0.0));
-            assert!(editor.pen_key(gdk::Key::Delete));
-            click(&editor, (50.0, 250.0), (0.0, 0.0));
-            let (whole, points, closed) = drawn(&editor);
-            assert_eq!(whole.id, object.id);
-            assert!(closed);
-            assert_eq!(points.len(), 4);
-            // Each is a step of the history.
-            editor.undo();
-            assert_eq!(editor.document().objects().get(object.id), Some(&longer));
-            // Away from its ends, the pen starts another shape. The pen
-            // turned on again keeps it.
-            editor.select_objects(vec![object.id]);
-            editor.start_pen();
-            click(&editor, (300.0, 400.0), (0.0, 0.0));
-            click(&editor, (350.0, 450.0), (0.0, 0.0));
+            assert_eq!(editor.pen_started(), Some(true));
+            click(&editor, (350.0, 250.0), (0.0, 0.0));
+            // The pen turned on again keeps what is drawn.
             editor.start_pen();
             assert!(editor.pen_key(gdk::Key::Escape));
+            assert_eq!(editor.pen_started(), None);
+            assert_eq!(editor.document().objects().get(arch.id), Some(&arch));
             let last = editor.document().objects().iter().last().unwrap().id;
             editor.select_objects(vec![last]);
-            assert_ne!(drawn(&editor).0.id, object.id);
+            let (other, points, closed) = drawn(&editor);
+            assert_ne!(other.id, arch.id);
+            assert_eq!((points.len(), closed), (2, false));
         });
     }
 }

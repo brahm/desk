@@ -1523,7 +1523,7 @@ mod tests {
         // A part of one point draws nothing.
         assert!(shape_of_path("M 0 0 M 10 10").is_none());
         assert!(shape_of_path("M 0 0 L 10 10 M 20 20").is_none());
-        // The parts of a shape of several may be open, as Split Path
+        // The parts of a shape of several may be open, as Divide Path
         // leaves them (W114).
         let (shape, _) = shape_of_path("M 0 0 L 10 0 L 10 10 Z M 20 0 L 30 10").unwrap();
         let Shape::Compound(parts) = &shape else {
