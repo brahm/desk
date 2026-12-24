@@ -11,6 +11,20 @@ use gtk::prelude::*;
 use super::TextEditor;
 use crate::i18n::{n_, tr, trn};
 
+/// Has the screen reader say something. With no accessibility bus, as in a
+/// session without D-Bus, GTK 4.24 gives its widgets a context made for tests,
+/// and crashes when it is told to speak (B-307).
+pub(crate) fn say(widget: &impl IsA<gtk::Accessible>, text: &str) {
+    // The widgets have no context at all then, which gtk-rs does not expect.
+    if std::env::var_os("GTK_A11Y").is_some_and(|kind| kind == "none") {
+        return;
+    }
+    if widget.at_context().type_().name() != "GtkTestATContext" {
+        #[expect(clippy::disallowed_methods, reason = "the one place that asks first")]
+        widget.announce(text, gtk::AccessibleAnnouncementPriority::Medium);
+    }
+}
+
 /// The comment and the changes at the cursor, which were told last.
 pub(super) type Spoken = (Option<NodeId>, Vec<NodeId>);
 
@@ -83,9 +97,7 @@ impl TextEditor {
         };
         self.state.borrow_mut().spoken = spoken;
         if !said.is_empty() {
-            self.view
-                .area()
-                .announce(&said, gtk::AccessibleAnnouncementPriority::Medium);
+            say(self.view.area(), &said);
         }
     }
 }
@@ -94,6 +106,19 @@ impl TextEditor {
 mod tests {
     use super::*;
     use desk_model::{Editor, Position};
+
+    /// B-307: the tests of the CI have no accessibility bus.
+    #[test]
+    fn b307_a_shown_widget_speaks_with_no_accessibility_bus() {
+        crate::with_gtk(|| {
+            let label = gtk::Label::new(Some("Text"));
+            let window = gtk::Window::builder().child(&label).build();
+            window.present();
+            while gtk::glib::MainContext::default().iteration(false) {}
+            say(&label, "Text");
+            window.close();
+        });
+    }
 
     #[test]
     fn w163_a_comment_and_a_change_are_said_with_their_authors() {

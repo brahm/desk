@@ -247,6 +247,24 @@ mod tests {
     use desk_ui::OpenError;
     use desk_ui::gtk::gio;
 
+    /// B-307: Undo, Redo and the file keep what actions at random do.
+    #[test]
+    fn b307_actions_at_random_are_undone_redone_and_saved() {
+        let path = std::env::temp_dir().join(format!("desk-b307-{}.odt", std::process::id()));
+        let reopen = |document: &desk_ui::Document| {
+            std::fs::write(&path, super::save(document, None, None).unwrap()).unwrap();
+            super::open(&path, None).unwrap().document
+        };
+        desk_ui::act_at_random(
+            |seed| match seed % 2 {
+                0 => desk_ui::Document::new_page_layout(),
+                _ => desk_ui::Document::new_word_processing(),
+            },
+            reopen,
+        );
+        let _ = std::fs::remove_file(&path);
+    }
+
     #[test]
     fn doc_03_opens_the_documents_of_the_fixtures() {
         let dir =

@@ -18,6 +18,15 @@ scripts/check-all.sh                 # what the CI runs
 While you work, run the tests of what you changed; run `scripts/check-all.sh`
 once before you send the change.
 
+Each app has a test that does actions in an order drawn from a number, the
+same at each run, then undoes them, does them again, saves the document
+and opens it (B-307). It takes 12 documents. After a change of what an
+action does, run it on others:
+
+```sh
+DESK_RANDOM=100-400 xvfb-run -a cargo test actions_at_random
+```
+
 ## What a change needs
 
 1. **A row to point to.** A feature belongs to a row of

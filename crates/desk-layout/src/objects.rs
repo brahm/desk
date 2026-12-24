@@ -347,8 +347,14 @@ impl PlacedObject {
     }
 
     /// The smallest upright box that holds the object as it is rotated:
-    /// left, top, right and bottom.
+    /// left, top, right and bottom. That of a line holds its two ends.
     pub fn bounds(&self) -> (f32, f32, f32, f32) {
+        let (width, height) = (f64::from(self.width), f64::from(self.height));
+        if let Some((start, end)) = self.object.line_ends_in(width, height) {
+            let on_page = |(x, y): (f64, f64)| self.to_page(x as f32, y as f32);
+            let ((ax, ay), (bx, by)) = (on_page(start), on_page(end));
+            return (ax.min(bx), ay.min(by), ax.max(bx), ay.max(by));
+        }
         let (cx, cy) = self.center();
         let (sin, cos) = self.angle().sin_cos();
         let half_w = (self.width * cos).abs() / 2.0 + (self.height * sin).abs() / 2.0;
@@ -2561,6 +2567,30 @@ mod tests {
         let (x0, y0, x1, y1) = placed.bounds();
         assert!((x0 - 125.0).abs() < 0.01 && (x1 - 175.0).abs() < 0.01);
         assert!((y0 - 75.0).abs() < 0.01 && (y1 - 175.0).abs() < 0.01);
+    }
+
+    /// A sheet is as large as what is on it, and a line comes back from a
+    /// file with the box of its two ends (B-307).
+    #[test]
+    fn obj_29_a_rotated_line_takes_the_box_of_its_ends() {
+        for flip_horizontal in [false, true] {
+            let mut object = Object::new(
+                desk_model::NodeId::new(1).unwrap(),
+                ObjectKind::Shape(desk_model::Shape::Line { rising: true }),
+                desk_model::Frame::from_pt(100.0, 100.0, 100.0, 100.0),
+            );
+            object.flip_horizontal = flip_horizontal;
+            object.rotation = 4500;
+            let (x0, y0, x1, y1) = PlacedObject::new(&object, None, 0.0).bounds();
+            // The diagonal of the square, 141.4 long, stands or lies.
+            let (long, thin) = if flip_horizontal {
+                ((x0, x1), (y0, y1))
+            } else {
+                ((y0, y1), (x0, x1))
+            };
+            assert!((long.0 - 79.29).abs() < 0.01 && (long.1 - 220.71).abs() < 0.01);
+            assert!((thin.0 - 150.0).abs() < 0.01 && (thin.1 - 150.0).abs() < 0.01);
+        }
     }
 
     #[test]
