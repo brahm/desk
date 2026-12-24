@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Keep one color type and one path type (#565)
 * Put the objects of the canvas in the accessibility tree (#564)
 * Give the panes of the Inspector the rows of Libadwaita (#563)
 * Set up an equation in its own Style tab (#562)

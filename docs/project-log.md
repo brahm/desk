@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Keep one color type and one path type (#565)
+
+##### What this changes
+
+This is the first unification of part 11 of C2. It has no effect on what a user sees.
+
+- `Rgba` is the only color type of the document, the tables, the charts and the renderer. It lives in `desk-table`, the lowest of these crates, and `desk-model` gives it to the others. The separate `Color` of tables and charts is gone.
+- `PathOp` is the only path type. A path that is drawn has numbers of 32 bits, and an outline that is edited has numbers of 64 bits under the name `PathSegment`. One method, `moved`, places or converts a path.
+- The fill of a drawn chart is the `SeriesFill` of its series, in place of a `Paint` that repeated it.
+- The converters between these types are gone, and so are three copies of the functions that take a color to and from GDK.
+
+##### Inventory rows and decisions
+
+- B-205 is done.
+- The color types of `desk-odf`, `desk-iwork` and `desk-ooxml` stay, because those crates depend on no other Desk crate.
+- The renderer keeps a `Paint` of its own, which has places on the page and pictures that a chart does not know.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The tests of the model, the filters, the layout, the renderer, the charts, the tables, the interface and the three apps pass here, with clippy, the documentation and the checks of the kit. The CI runs the others.
+- No test changed what it checks. Only the names of the types changed in them.
+
+##### Risk of merging
+
+Low. The compiler finds a use that is wrong, and the fields of the color and their order in a file are the same.
+
+##### Left undone
+
+Nothing of this row. The rest of part 11 follows in its own pull requests: the thumbnails (B-228) and large photos (B-287), both in C2.
+
+##### Records updated
+
+The backlog, and the records of the pull request before.
+
 #### Put the objects of the canvas in the accessibility tree (#564)
 
 ##### What this changes
