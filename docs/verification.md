@@ -79,7 +79,6 @@ phase starts.
 <!-- prose: ok: a table of readings, one definition per cell -->
 | Row | What is unread | Where and how | Phase |
 | --- | --- | --- | --- |
-| B-158 | Keynote 16.0: the lists of stroke styles and line ends, the Adjust Image and Colors windows, the context menus of a line, an equation, a sound, a drawing and the headers of a table, hyphenation, Record Slideshow and live video | The Mac. The maker allows the microphone and the camera for the two recordings. The pointer over a handle follows D-062 | C2 |
 | B-116 | Whether Pages refuses to delete a style of its Blank template | The Mac | C3 |
 | B-161 | Keynote 16.0: the formula editor and the Functions browser on a slide, the chart data editor, the controls of a pie, a 3D and an interactive chart, a table pasted from Pages or Numbers | The Mac | C4 |
 | B-159 | Keynote 16.0: the directions of each transition and build, the build ins that share a name with a build out, the builds of a chart, an effect set on a slide layout, and 28 names of effects in English | The Mac, with the language of the system set to English for the names | S3 |

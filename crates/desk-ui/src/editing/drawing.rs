@@ -609,7 +609,7 @@ mod tests {
             .collect()
     }
 
-    /// T164 and AC-37 of docs/specs/B-170-one-surface.md.
+    /// T164, S105 and AC-37 of docs/specs/B-170-one-surface.md.
     #[test]
     fn w117_t164_s105_lines_drawn_make_one_drawing_drawn_on_again() {
         crate::with_gtk(|| {

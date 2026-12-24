@@ -747,7 +747,7 @@ impl Object {
     }
 
     /// This group with these members, in the frame that holds them all.
-    fn framed(&self, members: Vec<Self>) -> Self {
+    pub(crate) fn framed(&self, members: Vec<Self>) -> Self {
         let frame = crate::frame_of_group(&members).unwrap_or(self.frame);
         // The group turns about its center, which moved: with this shift
         // nothing moves on the page.
@@ -1878,11 +1878,23 @@ impl Objects {
     /// An object given as it shows on the page, as the document holds it:
     /// the opposite of [`Self::shown`].
     pub(crate) fn held(&self, shown: Object) -> Object {
+        match self.holder_of(shown.id) {
+            Some(group) => self.held_in(group.id, shown),
+            None => shown,
+        }
+    }
+
+    /// An object given as it shows on the page, as the group `group` would
+    /// hold it.
+    pub(crate) fn held_in(&self, group: NodeId, shown: Object) -> Object {
         let mut held = shown;
-        let mut holder = self.group_of(held.id);
-        while let Some(group) = holder {
-            held = group.hold(&held);
-            holder = group.members().iter().find(|m| m.member(held.id).is_some());
+        let mut holder = self.holding(group).map(|(_, object)| object);
+        while let Some(around) = holder {
+            held = around.hold(&held);
+            holder = around
+                .members()
+                .iter()
+                .find(|m| m.id == group || m.member(group).is_some());
         }
         held
     }

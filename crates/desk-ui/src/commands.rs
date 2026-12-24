@@ -134,8 +134,10 @@ pub struct State {
     /// The objects among them that move with the text, those in its lines
     /// too, and are not locked, which cannot be locked.
     pub with_text: usize,
-    /// They are inside a group, which keeps their order and their lock.
+    /// They are inside a group, which keeps their lock.
     pub inside: bool,
+    /// They are all the objects of a group, which are grouped already.
+    pub entire: bool,
     /// No object that the selection could pass is in front of it.
     pub front: bool,
     /// No object that the selection could pass is behind it.
@@ -374,9 +376,9 @@ impl When {
             When::FillRight => state.columns > 1 && state.fill_right,
             When::Cells => state.rows > 0,
             When::One => state.objects == 1,
-            When::Objects => !state.inside && state.objects > 1 && state.sounds == 0,
+            When::Objects => !state.entire && state.objects > 1 && state.sounds == 0,
             When::Spread => state.objects > 2,
-            When::Group => !state.inside && state.groups > 0,
+            When::Group => state.groups > 0,
             When::Unlocked => !state.inside && state.objects > state.locked + state.with_text,
             When::Locked => state.locked > 0,
             When::Change => state.change,

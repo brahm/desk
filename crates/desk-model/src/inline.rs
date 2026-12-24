@@ -383,9 +383,12 @@ impl Edit {
         object: &Object,
     ) -> Result<Option<NodeId>, ModelError> {
         let document = self.document();
-        let cell = document.cell_object_marks().get(&object.id).copied();
-        let mark = document.object_mark(object.id);
-        let story = document.story_object_marks().get(&object.id).copied();
+        // That of one inside a group stands after the group.
+        let group = document.objects().group_of(object.id);
+        let id = group.map_or(object.id, |group| group.id);
+        let cell = document.cell_object_marks().get(&id).copied();
+        let mark = document.object_mark(id);
+        let story = document.story_object_marks().get(&id).copied();
         if cell.is_none() && mark.is_none() && story.is_none() {
             return Ok(None);
         }
@@ -844,6 +847,34 @@ mod tests {
             document.objects().get(copies[1]).unwrap().anchor,
             Anchor::InText
         );
+    }
+
+    #[test]
+    fn b124_ac20_the_copy_of_an_object_of_a_group_in_a_text_follows_the_group() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let (group, copies) = editor
+            .edit("Duplicate", |edit| {
+                let members = [shape(edit.new_id()), shape(edit.new_id())];
+                let inner = members[0].id;
+                let frame = members[0].frame;
+                let kind = ObjectKind::Group(members.into());
+                let mut group = Object::new(edit.new_id(), kind, frame);
+                group.anchor = Anchor::InText;
+                let id = group.id;
+                let start = edit.document().start();
+                edit.insert_object_in_text(start, group)?;
+                Ok((
+                    id,
+                    edit.duplicate_objects(&[inner], Length::ZERO, Length::ZERO)?,
+                ))
+            })
+            .unwrap();
+        let [copy] = copies[..] else {
+            panic!("one copy: {copies:?}");
+        };
+        let at = |id| editor.document().object_mark(id).map(|at| at.offset);
+        let after = FIELD_CHARACTER.len_utf8();
+        assert_eq!((at(group), at(copy)), (Some(0), Some(after)));
     }
 
     #[test]

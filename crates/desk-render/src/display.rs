@@ -1415,6 +1415,17 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
                     .map(inline),
             );
         }
+        ObjectKind::Group(_) if object.flip_horizontal || object.flip_vertical => {
+            // Each object is flipped, and not its text, as in a shape
+            // flipped by itself (OBJ-08, D-154). The turn is that of the
+            // whole.
+            flips = false;
+            let mut upright = placed.clone();
+            upright.object.rotation = 0;
+            let members = upright.members();
+            list.items
+                .extend(members.iter().map(|child| object_item(child, around)));
+        }
         ObjectKind::Group(_) => {
             let children = placed.children.iter();
             list.items

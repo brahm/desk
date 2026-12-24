@@ -1149,16 +1149,24 @@ impl TextEditor {
         }
         // Arrange moves the unlocked objects selected past the others,
         // but those in the text, which have no place in the order.
-        // Each page has an order of its own (D-114).
+        // Each page has an order of its own (D-114), and each group.
         let (mut front, mut back) = (true, true);
+        let mut passes = |order: Vec<bool>| {
+            front &= !order.windows(2).any(|w| w[0] && !w[1]);
+            back &= !order.windows(2).any(|w| !w[0] && w[1]);
+        };
+        if let Some(group) = objects.holder_of(selected[0].id) {
+            let chosen = |o: &Object| !o.locked && state.objects.contains(&o.id);
+            passes(group.members().iter().map(chosen).collect());
+            into.entire = group.members().len() == selected.len();
+        }
         for (chosen, page) in orders(&state.layout, &state.objects) {
             let order: Vec<bool> = objects
                 .iter()
                 .filter(|o| page.contains(&o.id))
                 .map(|o| !o.locked && chosen.contains(&o.id))
                 .collect();
-            front &= !order.windows(2).any(|w| w[0] && !w[1]);
-            back &= !order.windows(2).any(|w| !w[0] && w[1]);
+            passes(order);
         }
         into.front = front;
         into.back = back;
@@ -1624,7 +1632,14 @@ impl TextEditor {
             let state = self.state.borrow();
             orders(&state.layout, &state.objects)
         };
-        self.arrange_objects(name, |edit, _| {
+        let inside = self
+            .selected_objects()
+            .first()
+            .is_some_and(|&id| self.in_group(id));
+        self.arrange_objects(name, |edit, ids| {
+            if inside {
+                edit.layer_objects(ids, |_| true, layer)?;
+            }
             for (chosen, page) in &pages {
                 edit.layer_objects(chosen, |o| page.contains(&o.id), layer)?;
             }
@@ -3078,7 +3093,7 @@ impl TextEditor {
     }
 
     /// Whether an object is inside a group.
-    fn in_group(&self, id: NodeId) -> bool {
+    pub(super) fn in_group(&self, id: NodeId) -> bool {
         let state = self.state.borrow();
         state.editor.document().objects().holder_of(id).is_some()
     }
@@ -3521,7 +3536,7 @@ impl TextEditor {
 
     /// Answers a key while objects are selected: the arrows nudge them,
     /// with Alt copies of them as in Pages (OBJ-22), Delete removes them
-    /// and Escape deselects them, or goes out of their group.
+    /// and Escape deselects them.
     pub(super) fn object_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
         if !self.has_selected_objects() {
             // On a page or a slide with no text of its own, Tab goes to the
@@ -3566,7 +3581,9 @@ impl TextEditor {
             gdk::Key::Up | gdk::Key::KP_Up => nudge(0.0, -step),
             gdk::Key::Down | gdk::Key::KP_Down => nudge(0.0, step),
             gdk::Key::Delete | gdk::Key::KP_Delete | gdk::Key::BackSpace => self.delete_objects(),
-            gdk::Key::Escape => self.leave_group(),
+            // Of an object inside a group, Escape selects nothing either, as
+            // in iWork 16.0 (D-154).
+            gdk::Key::Escape => self.select_objects(Vec::new()),
             gdk::Key::Return | gdk::Key::KP_Enter
                 if modifiers.contains(gdk::ModifierType::CONTROL_MASK)
                     && self.in_group(self.selected_objects()[0]) =>
@@ -4013,20 +4030,22 @@ mod tests {
                     assert_eq!((handles, marks[0].holder), (vec![0, 8], true));
                 }
                 editor.object_key(gdk::Key::Escape, none);
-                assert_eq!(selected(), [group]);
+                assert_eq!(selected(), []);
                 press(2, b, none);
                 editor.object_key(gdk::Key::Return, M::CONTROL_MASK);
                 assert_eq!(selected(), [group]);
 
-                // The group keeps the order and the lock of its objects.
+                // The group keeps the lock of its objects, which have an
+                // order of their own.
                 let mut state = crate::commands::State::default();
                 press(2, b, none);
                 editor.selected_object_state(&mut state);
                 assert!(state.inside);
                 use crate::commands::When;
-                for when in [When::Unlocked, When::Objects, When::Forward, When::Backward] {
+                for when in [When::Unlocked, When::Objects, When::Group] {
                     assert!(!when.holds(&state), "{when:?}");
                 }
+                assert!(When::Forward.holds(&state) && When::Backward.holds(&state));
 
                 // Turned with the group, it goes where it is dragged, and
                 // the others stay.
@@ -4071,6 +4090,107 @@ mod tests {
                 editor.lock_objects(true);
                 press(2, b, none);
                 assert_eq!(selected(), [group]);
+            }
+        });
+    }
+
+    /// The order, Group and the copies of the objects of a group (D-154).
+    #[test]
+    fn b124_ac20_the_commands_act_among_the_objects_of_a_group() {
+        use crate::commands::When;
+        crate::with_gtk(|| {
+            for document in [
+                desk_model::Document::new_page_layout(),
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                desk_model::Document::new_presentation(),
+            ] {
+                let on_page = !document.is_spreadsheet() && !document.is_presentation();
+                let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+                editor.select_all_objects();
+                editor.delete_objects();
+                let ids: Vec<NodeId> = [100.0, 220.0, 340.0]
+                    .into_iter()
+                    .map(|x| {
+                        editor.insert_shape(NewShape::Rectangle);
+                        let frame = Frame::from_pt(x, 200.0, 60.0, 40.0);
+                        editor.set_object("Place", |o| o.frame = frame);
+                        editor.selected_objects()[0]
+                    })
+                    .collect();
+                let [a, b, c] = ids[..] else { unreachable!() };
+                editor.select_objects(ids.clone());
+                editor.group_objects();
+                let group = editor.selected_objects()[0];
+                editor.set_object("Rotate", |o| o.rotation = 9_000);
+                let members = |id| -> Vec<NodeId> {
+                    let document = editor.document();
+                    let group = document.objects().get(id).unwrap();
+                    group.members().iter().map(|m| m.id).collect()
+                };
+                let shown = |id| {
+                    let state = editor.state.borrow();
+                    let (_, placed) = find(&state.layout, id).unwrap();
+                    let (x, y) = placed.center();
+                    (x.round(), y.round())
+                };
+                let holds = |when: When| {
+                    let mut state = crate::commands::State::default();
+                    editor.selected_object_state(&mut state);
+                    when.holds(&state)
+                };
+
+                editor.select_objects(vec![a]);
+                assert!(holds(When::Forward) && !holds(When::Backward));
+                editor.layer_objects(Layer::Forward);
+                assert_eq!(members(group), [b, a, c]);
+                editor.layer_objects(Layer::Front);
+                assert_eq!(members(group), [b, c, a]);
+                assert!(!holds(When::Forward) && holds(When::Backward));
+                editor.undo();
+                editor.undo();
+                assert_eq!(members(group), [a, b, c]);
+
+                // Two of them make a group inside, and all three do not.
+                editor.select_objects(ids.clone());
+                assert!(!holds(When::Objects));
+                let before = [a, b, c].map(shown);
+                editor.select_objects(vec![a, c]);
+                assert!(holds(When::Objects));
+                editor.group_objects();
+                let inner = editor.selected_objects()[0];
+                assert_eq!(members(group), [b, inner]);
+                assert_eq!(members(inner), [a, c]);
+                assert_eq!([a, b, c].map(shown), before);
+                assert!(holds(When::Group) && !holds(When::Unlocked));
+                editor.ungroup_objects();
+                assert_eq!(members(group), [b, a, c]);
+                assert_eq!(editor.selected_objects(), [a, c]);
+                assert_eq!([a, b, c].map(shown), before);
+                editor.undo();
+                editor.undo();
+
+                // A copy goes on a page of a document, and stays in the
+                // group on a sheet and on a slide.
+                editor.select_objects(vec![b]);
+                let at = shown(b);
+                editor.duplicate_objects();
+                let copy = editor.selected_objects()[0];
+                assert_eq!(shown(copy), (at.0 + 10.0, at.1 + 10.0));
+                let place = |on_page: bool, last: NodeId| {
+                    let inside = members(group).last() == Some(&last);
+                    assert_eq!((inside, members(group)[..3] == ids), (!on_page, true));
+                    assert_eq!([a, b, c].map(shown), before);
+                };
+                place(on_page, copy);
+                editor.undo();
+
+                editor.select_objects(vec![b]);
+                assert!(editor.copy_objects());
+                assert!(editor.paste_objects());
+                let copy = editor.selected_objects()[0];
+                assert_eq!(shown(copy), (at.0 + 10.0, at.1 + 10.0));
+                place(on_page, copy);
+                editor.undo();
             }
         });
     }

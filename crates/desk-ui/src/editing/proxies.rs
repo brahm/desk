@@ -277,14 +277,15 @@ mod tests {
                 if tab { vec![c] } else { vec![] }
             );
 
-            // Return goes into a group, and Escape out of it.
+            // Return goes into a group, and Ctrl+Return out of it.
             editor.select_objects(vec![a, b]);
             editor.group_objects();
             let group = editor.selected_objects();
             assert!(key(gdk::Key::Return));
             assert_eq!(editor.selected_objects(), [a]);
             assert!(key(gdk::Key::Tab) && editor.selected_objects() == [b]);
-            assert!(key(gdk::Key::Escape) && editor.selected_objects() == group);
+            editor.object_key(gdk::Key::Return, gdk::ModifierType::CONTROL_MASK);
+            assert_eq!(editor.selected_objects(), group);
 
             // From the text of a box, the object after the box, which is on
             // top of the others.
