@@ -62,6 +62,7 @@ mod player;
 mod pointers;
 mod points;
 mod printing;
+mod proxies;
 mod screen;
 mod sections;
 mod shape_controls;
@@ -945,6 +946,7 @@ impl TextEditor {
             }
         });
         view.access().set_places(Rc::new(this.downgrade()));
+        this.follow_objects();
         this.view.area().grab_focus();
         this
     }

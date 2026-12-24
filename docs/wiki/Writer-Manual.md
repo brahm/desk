@@ -334,6 +334,8 @@ Pictures, shapes, drawings, sound, movies and 3D objects, and how text wraps aro
 
 Objects either float on the page, where you drag them and the text wraps around them, or sit in the line of the text and move with it. In the *Arrange* tab, *Inline with Text*, under *Text Wrap*, chooses the second.
 
+You can reach them without the pointer. <kbd>Shift</kbd>+<kbd>F4</kbd> selects the next object, also from the text. Then <kbd>Tab</kbd> goes to the one after it, the arrows move it, and <kbd>Enter</kbd> goes into a group or into the text of a box. A screen reader finds each object on its page, with its description.
+
 ### Shapes
 
 *Shape* in the header bar opens the library of shapes, with more than a thousand drawings in sixteen categories and a search that finds them by name. The shapes you used last come first, in *Suggestions*. Shapes you save with *Save to My Shapes*, one or several at a time, go to *My Shapes*, at the end. From the same place, *Pen* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) draws your own shape point by point, *Drawing* draws freehand, and *Connection Line* joins two objects with a line that follows them.

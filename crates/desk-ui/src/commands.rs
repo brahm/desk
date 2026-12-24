@@ -995,6 +995,15 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("_Check Document Now")),
     // Objects.
+    // Desk alone has it: iWork reaches the first object with the pointer or
+    // VoiceOver. The key is that of LibreOffice (SF-69 AC-6).
+    Command::run(
+        "win.next-object",
+        n_("Select the next object"),
+        &["<Shift>F4"],
+        Objects,
+        Nothing,
+    ),
     Command::run(
         "win.duplicate-objects",
         n_("Duplicate"),

@@ -334,6 +334,8 @@ Imagens, formas, desenhos, som, filmes e objetos 3D, e como o texto corre em vol
 
 Os objetos ou ficam soltos na página, onde você os arrasta e o texto corre em volta, ou ficam na linha do texto e andam com ele. Na aba *Organizar*, *Na linha do texto*, em *Ajuste do texto*, escolhe a segunda forma.
 
+Você chega neles sem o ponteiro. <kbd>Shift</kbd>+<kbd>F4</kbd> seleciona o próximo objeto, também a partir do texto. Depois <kbd>Tab</kbd> vai para o seguinte, as setas o movem, e <kbd>Enter</kbd> entra em um grupo ou no texto de uma caixa. Um leitor de tela encontra cada objeto na sua página, com a sua descrição.
+
 ### Formas
 
 *Forma*, na barra de cabeçalho, abre a biblioteca de formas, por categoria e com busca. As formas que você salva com *Salvar em Minhas Formas*, uma ou várias de cada vez, vão para *Minhas Formas*. No mesmo lugar, *Caneta* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>) desenha uma forma sua ponto a ponto, *Desenho* desenha à mão livre e *Linha de conexão* liga dois objetos com uma linha que os acompanha.

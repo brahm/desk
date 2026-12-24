@@ -39,7 +39,7 @@ TITLE = "Untitled"
 HEADER = ("Sidebar", "Insert", "Find", "Inspector", "Open Documents", "Main Menu")
 OBJECTS = ("Table", "Chart", "Text Box", "Shape", "Media", "Comment")
 # The key symbols of the function keys the test presses.
-FUNCTION_KEYS = {"F9": 0xFFC6, "F10": 0xFFC7, "shift+F10": 0xFFC7, "F11": 0xFFC8}
+FUNCTION_KEYS = {"shift+F4": 0xFFC1, "F9": 0xFFC6, "F10": 0xFFC7, "shift+F10": 0xFFC7, "F11": 0xFFC8}
 # The switcher of the pages of the sidebar, named after the page shown.
 SIDEBAR = "Tables and Charts"
 

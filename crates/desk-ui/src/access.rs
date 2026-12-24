@@ -40,6 +40,7 @@ pub(crate) fn object_kind_name(kind: Option<&desk_model::ObjectKind>) -> String 
     crate::i18n::tr(match kind {
         Some(ObjectKind::TextBox(_)) => "Text Box",
         Some(ObjectKind::Image(_)) => "Image",
+        Some(ObjectKind::Media(media)) if media.is_sound() => "Sound",
         Some(ObjectKind::Media(_)) => "Movie",
         Some(ObjectKind::Table(_)) => "Table",
         Some(ObjectKind::Chart(_)) => "Chart",
@@ -62,6 +63,11 @@ pub(crate) fn object_description(object: &desk_model::Object) -> Option<&str> {
             .images
             .get(gallery.shown_index())
             .map(|image| image.description.as_str()),
+        // What was typed says the equation better than its kind alone.
+        ObjectKind::Equation(equation) => {
+            let described = object.picture.description.as_deref();
+            described.or(equation.latex.as_deref())
+        }
         _ => object.picture.description.as_deref(),
     };
     described.map(str::trim).filter(|d| !d.is_empty())
@@ -70,11 +76,50 @@ pub(crate) fn object_description(object: &desk_model::Object) -> Option<&str> {
 /// An object as a screen reader reads it: its kind, then what it shows
 /// (W163).
 pub(crate) fn spoken_object(document: &Document, id: desk_model::NodeId) -> String {
-    let object = find_object(document, id);
-    let kind = object_kind_name(object.map(|o| &o.kind));
-    match object.and_then(object_description) {
-        Some(description) => format!("{kind}: {description}"),
-        None => kind,
+    use desk_model::ObjectKind;
+    let Some(object) = find_object(document, id) else {
+        return object_kind_name(None);
+    };
+    let (name, description) = object_name(object);
+    if description.is_empty() {
+        return name;
+    }
+    let numbers = matches!(object.kind, ObjectKind::Table(_) | ObjectKind::Chart(_));
+    let between = if numbers { ", " } else { ": " };
+    name + between + &description.replace('\n', " ")
+}
+
+/// The name and the description of an object of the canvas (GNM-04): those
+/// of a table are its name and its size, those of a chart its kind with its
+/// title and its series, and those of another object its kind with its
+/// description, or its text.
+pub(crate) fn object_name(object: &desk_model::Object) -> (String, String) {
+    use crate::i18n::tr;
+    use desk_model::ObjectKind;
+    let kind = object_kind_name(Some(&object.kind));
+    let described = object_description(object).map(str::to_owned);
+    match &object.kind {
+        ObjectKind::Table(table) => {
+            let size = tr("%r rows, %c columns")
+                .replace("%r", &table.rows().to_string())
+                .replace("%c", &table.cols().to_string());
+            let name = Some(table.name.to_string()).filter(|name| !name.is_empty());
+            (name.unwrap_or(kind), size)
+        }
+        ObjectKind::Chart(chart) => {
+            let series = tr("%d series").replace("%d", &chart.series_count().to_string());
+            let title = chart.title.as_deref().filter(|title| !title.is_empty());
+            let title = title.map(|title| format!("{title}, "));
+            (kind, title.unwrap_or_default() + &series)
+        }
+        _ => {
+            let text = || {
+                let text = object.text_box()?;
+                let lines: Vec<_> = text.paragraphs.iter().map(|p| p.text()).collect();
+                Some(lines.join("\n").trim().to_owned())
+            };
+            (kind, described.or_else(text).unwrap_or_default())
+        }
     }
 }
 

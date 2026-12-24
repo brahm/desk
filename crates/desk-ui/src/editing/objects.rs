@@ -3270,13 +3270,66 @@ impl TextEditor {
             let at = around.iter().position(|o| Some(&o.object.id) == last);
             let count = around.len();
             at.map(|at| around[(at + if back { count - 1 } else { 1 }) % count])
-                .map(|o| (page, o.object.id, o.bounds()))
+                .map(|o| o.object.id)
         };
-        if let Some((page, id, (x0, y0, x1, y1))) = next {
-            self.select_objects(vec![id]);
+        if let Some(next) = next {
+            self.show_object(next);
+        }
+    }
+
+    /// Selects an object of a page and shows it.
+    pub(super) fn show_object(&self, id: NodeId) {
+        self.select_objects(vec![id]);
+        let at = find(&self.state.borrow().layout, id).map(|(page, o)| (page, o.bounds()));
+        if let Some((page, (x0, y0, x1, y1))) = at {
             self.view
                 .scroll_to_box(page, (x0.into(), y0.into(), x1.into(), y1.into()));
         }
+    }
+
+    /// Select the Next Object: the one after the selected ones, or after the
+    /// box whose text has the cursor. With none, it leaves the text for the
+    /// first object from the page of the cursor on, going around at the end
+    /// of the document (SF-69 AC-6).
+    pub fn go_to_next_object(&self) {
+        if let Some(Story::TextBox(head)) = self.story() {
+            self.leave_story(None);
+            self.select_objects(vec![head]);
+        }
+        if self.has_selected_objects() {
+            self.select_next_object(false);
+        } else {
+            self.select_an_object(false);
+        }
+    }
+
+    /// Selects the first object from the page of the cursor on, or the last
+    /// one of the page. Returns whether there was one.
+    fn select_an_object(&self, back: bool) -> bool {
+        // Screen View shows its objects in the text, and selects none.
+        if self.screen_view() {
+            return false;
+        }
+        let from = self.cursor_page().unwrap_or(0);
+        let found = {
+            let state = self.state.borrow();
+            let pages = &Self::main_layout(&state).pages;
+            let around = (0..pages.len()).map(|i| (from + i) % pages.len());
+            around.into_iter().find_map(|page| {
+                let mut objects = pages[page].objects.iter();
+                let allowed = |o: &&PlacedObject| state.selectable.allows(&o.object);
+                let object = if back {
+                    objects.rfind(allowed)
+                } else {
+                    objects.find(allowed)
+                };
+                object.map(|o| o.object.id)
+            })
+        };
+        let Some(found) = found else { return false };
+        self.leave_story(None);
+        self.show_object(found);
+        true
     }
 
     /// Selects the group that the selected objects are inside of, or
@@ -3293,12 +3346,45 @@ impl TextEditor {
         self.select_objects(holder.into_iter().collect());
     }
 
+    /// Selects the first object of the selected group, which a double click
+    /// does with the pointer; a locked group is not entered. Returns whether
+    /// it went in.
+    fn go_into_group(&self) -> bool {
+        let first = match &self.selected_objects()[..] {
+            &[id] => match self.object_by_id(id) {
+                Object {
+                    kind: ObjectKind::Group(members),
+                    locked: false,
+                    ..
+                } => members.first().map(|o| o.id),
+                _ => None,
+            },
+            _ => None,
+        };
+        if let Some(first) = first {
+            self.select_objects(vec![first]);
+        }
+        first.is_some()
+    }
+
     /// Answers a key while objects are selected: the arrows nudge them,
     /// with Alt copies of them as in Pages (OBJ-22), Delete removes them
     /// and Escape deselects them, or goes out of their group.
     pub(super) fn object_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
         if !self.has_selected_objects() {
-            return false;
+            // On a page or a slide with no text of its own, Tab goes to the
+            // objects (SF-69 AC-6). On a sheet it goes to the window.
+            let tab = matches!(
+                key,
+                gdk::Key::Tab | gdk::Key::KP_Tab | gdk::Key::ISO_Left_Tab
+            ) && !modifiers.contains(gdk::ModifierType::CONTROL_MASK);
+            let back =
+                key == gdk::Key::ISO_Left_Tab || modifiers.contains(gdk::ModifierType::SHIFT_MASK);
+            return tab
+                && self.story().is_none()
+                && self.is_page_layout()
+                && !self.is_spreadsheet()
+                && self.select_an_object(back);
         }
         let step = if modifiers.contains(gdk::ModifierType::SHIFT_MASK) {
             10.0
@@ -3343,7 +3429,7 @@ impl TextEditor {
                 self.select_next_object(back);
             }
             // Return edits the text of a selected text box or shape
-            // (OBJ-08, OBJ-13).
+            // (OBJ-08, OBJ-13), and goes into a group (SF-69 AC-7).
             gdk::Key::Return | gdk::Key::KP_Enter => {
                 let ids = self.selected_objects();
                 let found = match ids[..] {
@@ -3355,6 +3441,7 @@ impl TextEditor {
                     (Some((id, page, true)), _) => self.edit_text_box(id, page, None),
                     // Of a gallery it places the image (B-124-images AC-29).
                     _ if self.place_gallery_image() => {}
+                    _ if self.go_into_group() => {}
                     // On a sheet it goes into the first cell of a table.
                     (_, &[id])
                         if self.is_spreadsheet()
