@@ -5739,7 +5739,7 @@ impl DocumentWindow {
             }
             ContextKind::Cells => cells_menu(self.profile),
             ContextKind::Points => points_menu(),
-            ContextKind::Objects => objects_menu(&state),
+            ContextKind::Objects => objects_menu(self.profile, &state),
             ContextKind::Page => {
                 let own = self.area.as_ref();
                 header::with_section(
@@ -6181,10 +6181,16 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
 /// Slides draws it, with the sections of the kinds selected: shapes,
 /// lines and text boxes, and images (PS-1016 to PS-1037, PS-1588 to
 /// PS-1650, PS-2067 to PS-2077, PS-2580).
-fn objects_menu(state: &commands::State) -> gio::Menu {
+fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
+    let media = state.media > 0 && state.media == state.objects;
     // An object in the text goes with it: it has no order, no place and no
-    // link of its own (PS-3282).
-    let in_text = state.inline > 0 && state.inline == state.objects;
+    // link of its own (PS-3282). A movie or a sound that moves with the text
+    // has the menu of one on the page (PS-3281).
+    let in_text = state.inline > 0 && state.inline == state.objects && !media;
+    // A sound has no link, and a movie has one on a slide alone (PS-3279,
+    // PS-3280, NS-1723, KS-0795, KS-1413).
+    let slides = profile.container == crate::ContainerKind::Slides;
+    let links = !media || slides && state.sounds == 0;
     let edit = gio::Menu::new();
     edit.append_item(&commands::item("win.cut"));
     edit.append_item(&commands::item("win.copy"));
@@ -6213,8 +6219,11 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_section(None, &edit);
     if !in_text {
-        for section in [&grouping, &layers, &placing, &link] {
+        for section in [&grouping, &layers, &placing] {
             menu.append_section(None, section);
+        }
+        if links {
+            menu.append_section(None, &link);
         }
     }
     if state.shapes + state.lines > 0 || state.text_box {
@@ -6241,6 +6250,11 @@ fn objects_menu(state: &commands::State) -> gio::Menu {
         image.append_item(&commands::item("win.restore-colors"));
         image.append_item(&commands::item("win.replace-image"));
         menu.append_section(None, &image);
+    }
+    if state.media > state.sounds {
+        let movie = gio::Menu::new();
+        movie.append_item(&commands::item("win.replace-movie"));
+        menu.append_section(None, &movie);
     }
     menu
 }
@@ -7011,7 +7025,7 @@ mod tests {
             shapes: 1,
             ..Default::default()
         };
-        let objects = objects_menu(&shapes);
+        let objects = objects_menu(&PAGES, &shapes);
         assert!(has(&objects, "win.duplicate-objects") && has(&objects, "win.bring-to-front"));
         assert!(has(&objects, "win.make-editable") && !has(&objects, "win.unmask"));
         // An image in the text has no order, no link and no copy beside it
@@ -7022,7 +7036,7 @@ mod tests {
             inline: 1,
             ..Default::default()
         };
-        let menu = objects_menu(&image);
+        let menu = objects_menu(&PAGES, &image);
         assert!(has(&menu, "win.edit-mask") && has(&menu, "win.replace-image"));
         for action in [
             "duplicate-objects",
@@ -7041,7 +7055,7 @@ mod tests {
             connections: 1,
             ..Default::default()
         };
-        assert!(has(&objects_menu(&line), "win.save-to-my-shapes"));
+        assert!(has(&objects_menu(&PAGES, &line), "win.save-to-my-shapes"));
         for action in ["make-editable", "break-apart", "save-to-my-shapes"] {
             assert!(!PAGES.rules()[action].holds(&line), "{action}");
         }
@@ -7078,14 +7092,49 @@ mod tests {
             images: 1,
             ..Default::default()
         };
-        assert!(has(&objects_menu(&shape), "win.delete-objects"));
-        assert!(!has(&objects_menu(&shape), "win.replace-image"));
-        assert!(has(&objects_menu(&image), "win.replace-image"));
+        assert!(has(&objects_menu(&PAGES, &shape), "win.delete-objects"));
+        assert!(!has(&objects_menu(&PAGES, &shape), "win.replace-image"));
+        assert!(has(&objects_menu(&PAGES, &image), "win.replace-image"));
         // Their rules: Delete with an object, Replace Image… with one image.
         let rules = PAGES.rules();
         let on = |action: &str, state: &commands::State| rules[action].holds(state);
         assert!(on("delete-objects", &shape) && !on("delete-objects", &Default::default()));
         assert!(on("replace-image", &image) && !on("replace-image", &shape));
+    }
+
+    #[test]
+    fn ac22_a_movie_and_a_sound_have_their_context_menus() {
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        const SLIDES: Profile =
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
+        let state = |sounds, inline| commands::State {
+            objects: 1,
+            media: 1,
+            sounds,
+            inline,
+            ..Default::default()
+        };
+        let has = |profile: &Profile, state: &commands::State, action: &str| {
+            let menu = objects_menu(profile, state);
+            (actions_of(menu.upcast_ref()).iter()).any(|a| a.strip_prefix("win.") == Some(action))
+        };
+        let (movie, sound) = (state(0, 0), state(1, 0));
+        // Only a movie on a slide has a link (PS-3279, PS-3280, NS-1723,
+        // KS-0795, KS-1413).
+        assert!(has(&SLIDES, &movie, "insert-link"));
+        for (profile, state) in [(&PAGES, &movie), (&PAGES, &sound), (&SLIDES, &sound)] {
+            assert!(!has(profile, state, "insert-link"));
+        }
+        assert!(has(&PAGES, &movie, "replace-movie") && !has(&PAGES, &sound, "replace-movie"));
+        // One that moves with the text has the same menu, and its rule takes
+        // Lock out (PS-3281).
+        let in_text = state(0, 1);
+        for action in ["duplicate-objects", "bring-to-front", "align-objects"] {
+            assert!(has(&PAGES, &in_text, action), "{action}");
+        }
+        let rules = PAGES.rules();
+        assert!(rules["lock"].holds(&movie) && !rules["lock"].holds(&in_text));
+        assert!(rules["replace-movie"].holds(&movie) && !rules["replace-movie"].holds(&sound));
     }
 
     #[test]

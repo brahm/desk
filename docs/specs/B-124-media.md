@@ -91,6 +91,27 @@ Record Audio and Edit Recording (mockups 271 and 208, D-139):
   each by a tenth of a second, Page Up and Page Down by a second, Home and End
   to an end. A screen reader says where they are.
 
+The context menu of a movie and of a sound (D-140):
+
+- AC-22. The menu of a sound has the editing items, the order, Align and
+  Distribute, and Lock. It has no Add Link and no Replace. The menu of a movie
+  has Replace Movie… too, and Add Link on a slide only. One that moves with
+  the text has the same menu, without Lock (PS-3279 to PS-3281, NS-1723,
+  NS-1725, KS-0795, KS-1413).
+- AC-23. Duplicate copies an object that moves with the text too. The copy
+  stands after it, in the same line or in the same cell, and is selected. An
+  arrow with Alt leaves no copy of it, as an arrow does not move it.
+
+Reduce File Size and the Media Browser:
+
+- AC-24. The window of Reduce File Size opens with what was chosen the last
+  time that a file, or a copy, was reduced. Cancel keeps nothing of what was
+  changed (PS-3283, B-268). HEVC chosen on a computer that has its encoder is
+  H.264 on one that does not.
+- AC-25. The Media Browser reads a photo away from the window, one at a time,
+  and at the size of its tile. A photo with more than 100 million pixels shows
+  the icon of its kind, and can be inserted all the same (B-188).
+
 ## Out of this item
 
 - Start Movie on Click and Play Movie Across Slides come with the slideshow,
@@ -101,3 +122,7 @@ Record Audio and Edit Recording (mockups 271 and 208, D-139):
 - What Record Audio of iWork 16.0 does where its guide does not say, read on
   the Mac: how long a part recorded again may be, where the line goes after a
   recording, and how the waveform goes by (B-293, C2).
+- What the menu of a movie that moves with the text turns off in Pages 16.0,
+  and where Duplicate puts its copy, read on the Mac (B-294, C2).
+- Reapply Slide Layout to Object, in the menus of Desk Slides, comes with the
+  layouts of slides (S1).

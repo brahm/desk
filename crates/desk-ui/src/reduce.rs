@@ -17,6 +17,7 @@ use gtk::{gio, glib};
 
 use crate::i18n::tr;
 use crate::optimize::Quality;
+use crate::preferences;
 
 /// What Reduce File Size does to a document (OBJ-05, OBJ-20).
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -28,6 +29,39 @@ pub struct Reduction {
     pub trimmed: bool,
     /// Movies coded again in this quality, or kept as they are.
     pub movies: Option<Quality>,
+}
+
+/// The format that movies are made smaller in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MovieFormat {
+    /// H.264, the most compatible.
+    Compatible,
+    /// HEVC, where the computer has its encoder.
+    Efficient,
+    /// The one that each movie has.
+    Original,
+}
+
+/// The choices of the window, which are kept when a file is reduced and
+/// not when the window is cancelled, as Pages 16.0 does (B-268).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Kept {
+    pub images: bool,
+    pub trimmed: bool,
+    pub format: MovieFormat,
+    /// Which of [`QUALITIES`].
+    pub quality: u32,
+}
+
+impl Default for Kept {
+    fn default() -> Self {
+        Self {
+            images: true,
+            trimmed: true,
+            format: MovieFormat::Compatible,
+            quality: 1,
+        }
+    }
 }
 
 /// An object as it was, and made smaller.
@@ -379,15 +413,15 @@ struct Rows {
 
 /// The movie qualities, as Pages 16.0 lists them, with the size that they
 /// allow. The last, Low Quality, is of H.264 alone (D-110).
-const QUALITIES: [(f64, f64); 3] = [(3840.0, 2160.0), (1920.0, 1080.0), (568.0, 320.0)];
+pub const QUALITIES: [(f64, f64); 3] = [(3840.0, 2160.0), (1920.0, 1080.0), (568.0, 320.0)];
 
 impl Rows {
-    fn new() -> Self {
-        let switch = |title: &str| {
+    fn new(kept: Kept) -> Self {
+        let switch = |title: &str, active: bool| {
             adw::SwitchRow::builder()
                 .title(title)
                 .use_underline(true)
-                .active(true)
+                .active(active)
                 .build()
         };
         let combo = |title: &str, choices: &[String]| {
@@ -406,7 +440,7 @@ impl Rows {
             formats.push(tr("High Efficiency (HEVC)"));
         }
         formats.push(tr("Preserve Original Format"));
-        let images = switch(&tr("Reduce Large _Images"));
+        let images = switch(&tr("Reduce Large _Images"), kept.images);
         images.set_subtitle(&tr("No larger than they show on the page"));
         let qualities = [
             "4K".to_owned(),
@@ -414,11 +448,20 @@ impl Rows {
             tr("Low Quality, Smaller File"),
         ];
         let quality = combo(&tr("_Movie Quality"), &qualities);
-        quality.set_selected(1);
+        quality.set_selected(kept.quality);
+        let format = combo(&tr("Movie _Format"), &formats);
+        format.set_selected(match kept.format {
+            MovieFormat::Compatible => 0,
+            MovieFormat::Efficient => u32::from(hevc),
+            MovieFormat::Original => 1 + u32::from(hevc),
+        });
         Self {
             images,
-            trimmed: switch(&tr("Remove _Trimmed Portions of Movies and Audio")),
-            format: combo(&tr("Movie _Format"), &formats),
+            trimmed: switch(
+                &tr("Remove _Trimmed Portions of Movies and Audio"),
+                kept.trimmed,
+            ),
+            format,
             quality,
             hevc,
         }
@@ -446,12 +489,31 @@ impl Rows {
         self.hevc && self.format.selected() == 1
     }
 
+    /// What is chosen, for the next time.
+    fn kept(&self) -> Kept {
+        Kept {
+            images: self.images.is_active(),
+            trimmed: self.trimmed.is_active(),
+            format: if self.hevc_chosen() {
+                MovieFormat::Efficient
+            } else if self.keeps_format() {
+                MovieFormat::Original
+            } else {
+                MovieFormat::Compatible
+            },
+            quality: self.quality.selected(),
+        }
+    }
+
+    fn keeps_format(&self) -> bool {
+        self.format.selected() == 1 + u32::from(self.hevc)
+    }
+
     fn reduction(&self) -> Reduction {
-        let keeps = self.format.selected() == 1 + u32::from(self.hevc);
         Reduction {
             images: self.images.is_active(),
             trimmed: self.trimmed.is_active(),
-            movies: (!keeps).then(|| Quality {
+            movies: (!self.keeps_format()).then(|| Quality {
                 largest: QUALITIES.get(self.quality.selected() as usize).copied(),
                 hevc: self.hevc_chosen(),
             }),
@@ -500,7 +562,7 @@ pub fn ask(
             .css_classes(["boxed-list"])
             .build()
     };
-    let rows = Rc::new(Rows::new());
+    let rows = Rc::new(Rows::new(preferences::get().reduction));
     let (sizes, choices) = (list(), list());
     let (current, estimated) = (
         size_row(&tr("Current Size")),
@@ -576,6 +638,7 @@ pub fn ask(
         if response != "cancel"
             && let Some(chosen) = chosen.take()
         {
+            preferences::change(|p| p.reduction = rows.kept());
             chosen(Choice {
                 reduction: rows.reduction(),
                 copy: response == "copy",
@@ -874,7 +937,7 @@ mod tests {
             let _ = adw::init();
             let rows = Rows {
                 hevc: true,
-                ..Rows::new()
+                ..Rows::new(Kept::default())
             };
             let formats = ["H.264", "HEVC", "Original"];
             rows.format.set_model(Some(&gtk::StringList::new(&formats)));
@@ -893,6 +956,35 @@ mod tests {
             rows.format.set_selected(0);
             rows.show_qualities();
             assert_eq!((listed(), rows.quality.selected()), (3, 1));
+        });
+    }
+
+    #[test]
+    fn b268_w029_t031_s031_the_choices_of_the_last_time_are_kept() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            for format in [MovieFormat::Original, MovieFormat::Compatible] {
+                let kept = Kept {
+                    images: false,
+                    trimmed: true,
+                    format,
+                    quality: 2,
+                };
+                let rows = Rows::new(kept);
+                rows.show_qualities();
+                assert_eq!(rows.kept(), kept);
+                assert_eq!(
+                    rows.reduction().movies.is_none(),
+                    format == MovieFormat::Original
+                );
+            }
+            // HEVC is chosen only where the computer has its encoder.
+            let kept = Kept {
+                format: MovieFormat::Efficient,
+                ..Kept::default()
+            };
+            let hevc = crate::optimize::codes_hevc();
+            assert_eq!(Rows::new(kept).hevc_chosen(), hevc);
         });
     }
 

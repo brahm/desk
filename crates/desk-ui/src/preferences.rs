@@ -19,6 +19,7 @@ use desk_model::{AutoCorrect, QuoteStyle, Quotes, Replacement, Rgba};
 
 use crate::TemplateFormat;
 use crate::i18n::{tr, trn};
+use crate::reduce::{Kept, MovieFormat};
 
 /// The units of the rulers and of lengths in the Inspector (FMT-17).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -224,6 +225,9 @@ pub struct Preferences {
     /// Whether movies and sounds are made smaller when they are inserted,
     /// as Pages 15.4 optimizes them for iPhone and iPad (W119).
     pub optimize_media: bool,
+    /// What Reduce File Size was set to when it last reduced a file, which
+    /// its window opens with (B-268).
+    pub reduction: Kept,
     /// What Ctrl+N starts a document from in each app, by the extension of
     /// its templates, as For New Documents of Pages 15.4 (W019, DOC-02):
     /// `chooser`, a template such as `blank`, or `mine:` and the name of
@@ -344,6 +348,7 @@ impl Default for Preferences {
             font_favorites: Vec::new(),
             include_preview: true,
             optimize_media: false,
+            reduction: Kept::default(),
             // Ctrl+N starts from Blank at once (INT-01, path E).
             new_documents: BTreeMap::new(),
             // What the sheet of Pages 15.4 offers first.
@@ -379,6 +384,13 @@ const NEW_DOCUMENTS: [(&str, &str); 3] = [
     ("otp", "new-presentations"),
 ];
 const SAVING: &str = "saving";
+
+/// The word of each format of movies of Reduce File Size.
+const MOVIE_FORMATS: [(&str, MovieFormat); 3] = [
+    ("h264", MovieFormat::Compatible),
+    ("hevc", MovieFormat::Efficient),
+    ("original", MovieFormat::Original),
+];
 const FONTS: &str = "fonts";
 
 /// A color as `#rrggbb`, or `#rrggbbaa` when it is not opaque.
@@ -525,6 +537,18 @@ impl Preferences {
         out.optimize_media = file
             .boolean(SAVING, "optimize-media")
             .unwrap_or(out.optimize_media);
+        let kept = &mut out.reduction;
+        let chosen = |key: &str, default| file.boolean(SAVING, key).unwrap_or(default);
+        kept.images = chosen("reduce-images", kept.images);
+        kept.trimmed = chosen("reduce-trimmed", kept.trimmed);
+        if let Ok(word) = file.string(SAVING, "reduce-format")
+            && let Some((_, format)) = MOVIE_FORMATS.iter().find(|(w, _)| *w == word)
+        {
+            kept.format = *format;
+        }
+        if let Ok(quality) = file.integer(SAVING, "reduce-quality") {
+            kept.quality = quality.clamp(0, crate::reduce::QUALITIES.len() as i32 - 1) as u32;
+        }
         if let Some(color) = file
             .string(EDITING, "guide-color")
             .ok()
@@ -624,6 +648,13 @@ impl Preferences {
         file.set_string(FONTS, "favorites", &favorites);
         file.set_boolean(SAVING, "include-preview", self.include_preview);
         file.set_boolean(SAVING, "optimize-media", self.optimize_media);
+        let kept = &self.reduction;
+        file.set_boolean(SAVING, "reduce-images", kept.images);
+        file.set_boolean(SAVING, "reduce-trimmed", kept.trimmed);
+        if let Some((word, _)) = MOVIE_FORMATS.iter().find(|(_, f)| *f == kept.format) {
+            file.set_string(SAVING, "reduce-format", word);
+        }
+        file.set_integer(SAVING, "reduce-quality", kept.quality as i32);
         for (extension, name) in NEW_DOCUMENTS {
             if let Some(key) = self.new_documents.get(extension) {
                 file.set_string(WINDOW, name, key);
@@ -1883,6 +1914,12 @@ mod tests {
             font_favorites: vec!["Liberation Serif".into(), "DejaVu Sans".into()],
             include_preview: false,
             optimize_media: true,
+            reduction: Kept {
+                images: false,
+                trimmed: false,
+                format: MovieFormat::Original,
+                quality: 2,
+            },
             new_documents: BTreeMap::from([
                 ("ots".into(), "chooser".into()),
                 ("ott".into(), "mine:Carta".into()),

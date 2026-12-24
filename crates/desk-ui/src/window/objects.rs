@@ -18,7 +18,7 @@ use crate::i18n::{tr, trc};
 use crate::shape_library;
 
 /// The actions of these menus, which need a document.
-pub(super) const OBJECT_ACTIONS: [&str; 64] = [
+pub(super) const OBJECT_ACTIONS: [&str; 65] = [
     "insert-equation",
     "insert-model",
     "reset-model-rotation",
@@ -43,6 +43,7 @@ pub(super) const OBJECT_ACTIONS: [&str; 64] = [
     "duplicate-objects",
     "delete-objects",
     "replace-image",
+    "replace-movie",
     "insert-picture",
     "move-to-master",
     "move-to-page",
@@ -193,20 +194,25 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
-        // Replace Image… of the context menu of an image: another file in
-        // its place, as Replace of the Image tab (B-248).
-        let weak = Rc::downgrade(self);
-        let action = gio::SimpleAction::new("replace-image", None);
-        action.connect_activate(move |_, _| {
-            let Some(this) = weak.upgrade() else { return };
-            let weak = Rc::downgrade(&this);
-            crate::replace_file::choose(
-                &this.window(),
-                Rc::new(move || weak.upgrade().and_then(|this| this.editor())),
-                crate::replace_file::Replaced::Picture,
-            );
-        });
-        self.actions.add_action(&action);
+        // Replace Image… and Replace Movie… of the context menu: another
+        // file in its place, as Replace of the tab of the object (B-248).
+        for (name, replaced) in [
+            ("replace-image", crate::replace_file::Replaced::Picture),
+            ("replace-movie", crate::replace_file::Replaced::Media),
+        ] {
+            let weak = Rc::downgrade(self);
+            let action = gio::SimpleAction::new(name, None);
+            action.connect_activate(move |_, _| {
+                let Some(this) = weak.upgrade() else { return };
+                let weak = Rc::downgrade(&this);
+                crate::replace_file::choose(
+                    &this.window(),
+                    Rc::new(move || weak.upgrade().and_then(|this| this.editor())),
+                    replaced,
+                );
+            });
+            self.actions.add_action(&action);
+        }
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new("insert-picture", None);
         action.connect_activate(move |_, _| {
