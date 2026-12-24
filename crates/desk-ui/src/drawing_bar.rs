@@ -12,11 +12,10 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{DrawingTool, Rgba};
-use gtk::gdk;
+use desk_model::DrawingTool;
 
 use crate::editing::{DRAWING_WIDTHS, DrawingPick, DrawingTools, TextEditor};
-use crate::formatting::EditorOf;
+use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::tr;
 
 /// The bar.
@@ -37,25 +36,6 @@ fn pick_name(pick: DrawingPick) -> String {
         DrawingPick::Tool(DrawingTool::Crayon) => tr("C_rayon"),
         DrawingPick::Tool(DrawingTool::Fill) => tr("_Fill"),
         DrawingPick::Eraser => tr("_Eraser"),
-    }
-}
-
-fn to_gdk(color: Rgba) -> gdk::RGBA {
-    gdk::RGBA::new(
-        f32::from(color.r) / 255.0,
-        f32::from(color.g) / 255.0,
-        f32::from(color.b) / 255.0,
-        f32::from(color.a) / 255.0,
-    )
-}
-
-fn of_gdk(color: &gdk::RGBA) -> Rgba {
-    let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-    Rgba {
-        r: byte(color.red()),
-        g: byte(color.green()),
-        b: byte(color.blue()),
-        a: byte(color.alpha()),
     }
 }
 
@@ -149,7 +129,7 @@ impl DrawingBar {
             let weak = Rc::downgrade(&this);
             this.color.connect_rgba_notify(move |button| {
                 if let Some(this) = weak.upgrade() {
-                    let color = of_gdk(&button.rgba());
+                    let color = from_gdk(&button.rgba());
                     this.change(|tools| tools.color = color);
                 }
             });
@@ -197,7 +177,7 @@ impl DrawingBar {
                 button.set_active(true);
             }
         }
-        if of_gdk(&self.color.rgba()) != tools.color {
+        if from_gdk(&self.color.rgba()) != tools.color {
             self.color.set_rgba(&to_gdk(tools.color));
         }
         if (self.width.value() - tools.width).abs() > f64::EPSILON {

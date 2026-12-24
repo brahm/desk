@@ -12,11 +12,12 @@
 
 use std::sync::Arc;
 
+use crate::Rgba;
 use crate::format::BorderStyle;
 use crate::id::NodeId;
 use crate::picture::Picture;
 use crate::text::Paragraph;
-use crate::units::{Length, Rgba};
+use crate::units::Length;
 
 /// The parts of a ten thousand that the points of a polygon are measured
 /// in, across the width and down the height of its frame.

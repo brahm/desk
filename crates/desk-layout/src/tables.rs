@@ -156,15 +156,6 @@ impl TableLayout {
     }
 }
 
-fn rgba(c: desk_model::table::Color) -> Rgba {
-    Rgba {
-        r: c.r,
-        g: c.g,
-        b: c.b,
-        a: c.a,
-    }
-}
-
 /// The locale that tables write numbers in: that of the language of the
 /// text of the document.
 pub fn document_locale(document: &Document) -> Locale {
@@ -199,9 +190,8 @@ fn char_attrs(
     let bold = rule.bold.unwrap_or(style.bold);
     let color = rule
         .text_color
-        .map(rgba)
         .or(red.then_some(Rgba::rgb(0xe0, 0x1b, 0x24)))
-        .or(style.color.map(rgba))
+        .or(style.color)
         .unwrap_or(Rgba::BLACK);
     CharAttrs {
         font_family: Some(font),
@@ -440,22 +430,21 @@ pub fn lay_out_table(
                 && (r - table.body_start()) % 2 == 1;
             let fill = rule
                 .fill
-                .map(rgba)
                 .or(match &cell.style.fill {
-                    Some(desk_model::table::CellFill::Color(c)) => Some(rgba(*c)),
-                    Some(desk_model::table::CellFill::Gradient { start, .. }) => Some(rgba(*start)),
+                    Some(desk_model::table::CellFill::Color(c)) => Some(*c),
+                    Some(desk_model::table::CellFill::Gradient { start, .. }) => Some(*start),
                     _ => None,
                 })
                 .or(if alternate {
-                    table.style.alternating.map(rgba)
+                    table.style.alternating
                 } else {
                     None
                 })
                 .or(match region {
-                    Region::HeaderRow => table.style.header_row_fill.map(rgba),
-                    Region::HeaderColumn => table.style.header_column_fill.map(rgba),
-                    Region::Footer => table.style.footer_fill.map(rgba),
-                    Region::Body => table.style.body_fill.map(rgba),
+                    Region::HeaderRow => table.style.header_row_fill,
+                    Region::HeaderColumn => table.style.header_column_fill,
+                    Region::Footer => table.style.footer_fill,
+                    Region::Body => table.style.body_fill,
                 });
             let objects = cell_objects(document, cell, inner);
             prepared.push(Prepared {
@@ -701,7 +690,7 @@ pub fn lay_out_chart(
         let mut lines = text_lines(
             document,
             text,
-            &attrs(*size, *bold, *italic, rgba(*color)),
+            &attrs(*size, *bold, *italic, *color),
             Alignment::Left,
             100_000.0,
             system,

@@ -12,13 +12,13 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::table::{
-    Border, BorderSet, CellFill, Color, Condition, DateStyle, Format, HAlign, LastCellTab,
-    LineStyle, Negative, Num, Operand, Rule, RuleStyle, TimeStyle, VAlign,
+    Border, BorderSet, CellFill, Condition, DateStyle, Format, HAlign, LastCellTab, LineStyle,
+    Negative, Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
 };
 
 use std::sync::Arc;
 
-use crate::formatting::EditorOf;
+use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::{n_, tr, trc};
 use crate::rows;
 
@@ -115,25 +115,6 @@ pub(crate) fn format_at(index: u32, decimals: Option<u8>, thousands: bool, symbo
         },
         8 => Format::Text,
         _ => Format::Automatic,
-    }
-}
-
-pub(crate) fn to_gdk(c: Color) -> gtk::gdk::RGBA {
-    gtk::gdk::RGBA::new(
-        f32::from(c.r) / 255.0,
-        f32::from(c.g) / 255.0,
-        f32::from(c.b) / 255.0,
-        f32::from(c.a) / 255.0,
-    )
-}
-
-pub(crate) fn from_gdk(c: &gtk::gdk::RGBA) -> Color {
-    let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-    Color {
-        r: byte(c.red()),
-        g: byte(c.green()),
-        b: byte(c.blue()),
-        a: byte(c.alpha()),
     }
 }
 
@@ -552,7 +533,7 @@ impl TableGroups {
                 t.style.alternating = this
                     .alternating
                     .is_active()
-                    .then_some(Color::rgb(0xf2, 0xf2, 0xf2));
+                    .then_some(Rgba::rgb(0xf2, 0xf2, 0xf2));
             }),
             (&self.return_moves, "Table Options", |this, t| {
                 t.options.return_moves = this.return_moves.is_active();
@@ -1005,7 +986,7 @@ impl TableGroups {
         self.underline.set_active(text.underline);
         self.strike.set_active(text.strike);
         self.text_color
-            .set_rgba(&to_gdk(text.color.unwrap_or(Color::BLACK)));
+            .set_rgba(&to_gdk(text.color.unwrap_or(Rgba::BLACK)));
         set_spin(
             &self.text_size,
             text.size.map_or(0.0, |s| f64::from(s) / 1000.0),

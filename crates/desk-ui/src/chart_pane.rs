@@ -20,9 +20,10 @@ use desk_model::table::Num;
 
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
+use crate::formatting::{from_gdk, to_gdk};
 use crate::i18n::{n_, tr};
 use crate::rows;
-use crate::table_pane::{from_gdk, to_gdk, toggle};
+use crate::table_pane::toggle;
 
 /// The kinds of the menu, in the order of [`ChartKind::ALL`].
 pub(crate) const KINDS: [&str; 14] = [

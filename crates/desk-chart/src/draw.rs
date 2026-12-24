@@ -6,38 +6,48 @@
 
 use std::f32::consts::PI;
 
-use desk_table::{Color, Num};
+use desk_table::{Num, Rgba};
 
 use crate::model::{
     BarShape, Chart, ChartKind, ChartPart, DataSetName, ErrorDirection, LabelPosition, Lighting,
-    NumberStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, Texture, TrendKind, ValueAxis,
-    darker, lighter,
+    NumberStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TrendKind, ValueAxis, darker,
+    lighter,
 };
 use crate::stats;
 
-/// A step of a path.
+/// A step of a path, the one of all of Desk: in `f32` as it is drawn, and in
+/// `f64` in the outlines of `desk-model`, which are edited.
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum PathOp {
+pub enum PathOp<T = f32> {
     /// Starts a new part at a point.
-    Move(f32, f32),
+    Move(T, T),
     /// A straight line to a point.
-    Line(f32, f32),
-    /// A cubic curve, by two control points, to a point.
-    Curve(f32, f32, f32, f32, f32, f32),
-    /// Back to the start of the part.
+    Line(T, T),
+    /// A cubic Bézier curve, by its two control points and its end.
+    Curve(T, T, T, T, T, T),
+    /// Closes the part, back to where it started.
     Close,
 }
 
-/// How a shape is filled.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Paint {
-    /// One color.
-    Color(Color),
-    /// A gradient from the first color at the top to the second at the
-    /// bottom of the shape.
-    Gradient(Color, Color),
-    /// A texture of the fill collections.
-    Texture(Texture),
+impl<T> PathOp<T> {
+    /// The step with each of its points moved by `place`.
+    pub fn moved<U>(self, place: impl Fn(T, T) -> (U, U)) -> PathOp<U> {
+        match self {
+            Self::Move(x, y) => {
+                let (x, y) = place(x, y);
+                PathOp::Move(x, y)
+            }
+            Self::Line(x, y) => {
+                let (x, y) = place(x, y);
+                PathOp::Line(x, y)
+            }
+            Self::Curve(ax, ay, bx, by, x, y) => {
+                let ((ax, ay), (bx, by), (x, y)) = (place(ax, ay), place(bx, by), place(x, y));
+                PathOp::Curve(ax, ay, bx, by, x, y)
+            }
+            Self::Close => PathOp::Close,
+        }
+    }
 }
 
 /// Where a text sits on its point.
@@ -59,9 +69,9 @@ pub enum Mark {
         /// The outline.
         path: Vec<PathOp>,
         /// The fill; none for a line.
-        fill: Option<Paint>,
+        fill: Option<SeriesFill>,
         /// The line: width, color and dashes.
-        stroke: Option<(f32, Color, Vec<f32>)>,
+        stroke: Option<(f32, Rgba, Vec<f32>)>,
         /// How opaque, from 0 to 1.
         opacity: f32,
         /// Whether it casts a shadow.
@@ -80,7 +90,7 @@ pub enum Mark {
         /// The size, in points.
         size: f32,
         /// The color.
-        color: Color,
+        color: Rgba,
         /// Bold.
         bold: bool,
         /// Italic.
@@ -308,19 +318,11 @@ fn polyline(points: &[(f32, f32)], curved: bool) -> Vec<PathOp> {
     path
 }
 
-fn paint(fill: &SeriesFill) -> Paint {
+fn shade(fill: &SeriesFill, f: fn(Rgba) -> Rgba) -> SeriesFill {
     match fill {
-        SeriesFill::Color(c) => Paint::Color(*c),
-        SeriesFill::Gradient(a, b) => Paint::Gradient(*a, *b),
-        SeriesFill::Texture(t) => Paint::Texture(*t),
-    }
-}
-
-fn shade(fill: &SeriesFill, f: fn(Color) -> Color) -> Paint {
-    match fill {
-        SeriesFill::Color(c) => Paint::Color(f(*c)),
-        SeriesFill::Gradient(a, b) => Paint::Gradient(f(*a), f(*b)),
-        SeriesFill::Texture(t) => Paint::Color(f(t.base())),
+        SeriesFill::Color(c) => SeriesFill::Color(f(*c)),
+        SeriesFill::Gradient(a, b) => SeriesFill::Gradient(f(*a), f(*b)),
+        SeriesFill::Texture(t) => SeriesFill::Color(f(t.base())),
     }
 }
 
@@ -564,8 +566,8 @@ impl Ctx<'_> {
     fn shape(
         &mut self,
         path: Vec<PathOp>,
-        fill: Option<Paint>,
-        stroke: Option<(f32, Color, Vec<f32>)>,
+        fill: Option<SeriesFill>,
+        stroke: Option<(f32, Rgba, Vec<f32>)>,
         opacity: f32,
         shadow: bool,
     ) {
@@ -578,7 +580,7 @@ impl Ctx<'_> {
         });
     }
 
-    fn line(&mut self, a: (f32, f32), b: (f32, f32), width: f32, color: Color) {
+    fn line(&mut self, a: (f32, f32), b: (f32, f32), width: f32, color: Rgba) {
         self.shape(
             vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)],
             None,
@@ -790,10 +792,10 @@ fn data_set_controls(
     let mid = (left + right) / 2.0;
     let cy = row_y + row / 2.0;
     let r = size * 0.75;
-    let gray = Color::rgb(0x77, 0x76, 0x7b);
-    let light = Color::rgb(0xd0, 0xd0, 0xd0);
-    let accent = Color::rgb(0x35, 0x84, 0xe4);
-    let white = Color::rgb(0xff, 0xff, 0xff);
+    let gray = Rgba::rgb(0x77, 0x76, 0x7b);
+    let light = Rgba::rgb(0xd0, 0xd0, 0xd0);
+    let accent = Rgba::rgb(0x35, 0x84, 0xe4);
+    let white = Rgba::rgb(0xff, 0xff, 0xff);
     let slider_w = if interactive.buttons_only {
         0.0
     } else {
@@ -808,7 +810,7 @@ fn data_set_controls(
         let (bx, by) = (b.0 + r, b.1 + r);
         cx.shape(
             circle(bx, by, r),
-            Some(Paint::Color(white)),
+            Some(SeriesFill::Color(white)),
             Some((0.75, light, Vec::new())),
             1.0,
             false,
@@ -832,7 +834,7 @@ fn data_set_controls(
         let track = size * 0.25;
         cx.shape(
             rounded_rect(x0, cy - track / 2.0, slider_w, track, [track / 2.0; 4]),
-            Some(Paint::Color(light)),
+            Some(SeriesFill::Color(light)),
             None,
             1.0,
             false,
@@ -846,7 +848,7 @@ fn data_set_controls(
         if kx > x0 {
             cx.shape(
                 rounded_rect(x0, cy - track / 2.0, kx - x0, track, [track / 2.0; 4]),
-                Some(Paint::Color(accent)),
+                Some(SeriesFill::Color(accent)),
                 None,
                 1.0,
                 false,
@@ -854,7 +856,7 @@ fn data_set_controls(
         }
         cx.shape(
             circle(kx, cy, r * 0.7),
-            Some(Paint::Color(white)),
+            Some(SeriesFill::Color(white)),
             Some((0.75, gray, Vec::new())),
             1.0,
             true,
@@ -924,7 +926,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
             let sy = y - swatch;
             cx.shape(
                 rect(x, sy, swatch, swatch),
-                Some(paint(&style.fill)),
+                Some(style.fill.clone()),
                 None,
                 1.0,
                 false,
@@ -1045,7 +1047,7 @@ fn depth_offset(chart: &Chart, bar: f32) -> (f32, f32) {
 
 /// A box with its depth, as the bars of 3D charts: the front, the top
 /// and the side, lit as the scene says.
-type Shades = (fn(Color) -> Color, fn(Color) -> Color);
+type Shades = (fn(Rgba) -> Rgba, fn(Rgba) -> Rgba);
 
 #[allow(clippy::too_many_arguments)]
 fn prism(
@@ -1092,7 +1094,7 @@ fn prism(
     );
     cx.shape(
         rect(x, y, w, h),
-        Some(paint(fill)),
+        Some(fill.clone()),
         stroke_of(style),
         opacity,
         style.shadow,
@@ -1111,7 +1113,7 @@ fn prism(
                 (x + b, y + b),
                 (x + b, y + h - b),
             ]),
-            Some(Paint::Color(lighter(lighter(color)))),
+            Some(SeriesFill::Color(lighter(lighter(color)))),
             None,
             opacity * 0.8,
             false,
@@ -1125,7 +1127,7 @@ fn prism(
                 (x + w - b, y + h - b),
                 (x + w - b, y + b),
             ]),
-            Some(Paint::Color(darker(color))),
+            Some(SeriesFill::Color(darker(color))),
             None,
             opacity * 0.8,
             false,
@@ -1252,7 +1254,7 @@ fn cylinder(
     };
     cx.shape(
         body,
-        Some(paint(fill)),
+        Some(fill.clone()),
         stroke_of(style),
         opacity,
         style.shadow,
@@ -1278,13 +1280,13 @@ fn cylinder(
     });
 }
 
-fn stroke_of(style: &SeriesStyle) -> Option<(f32, Color, Vec<f32>)> {
+fn stroke_of(style: &SeriesStyle) -> Option<(f32, Rgba, Vec<f32>)> {
     style
         .stroke
         .map(|(w, c)| (w as f32 / 1000.0, c, Vec::new()))
 }
 
-fn symbol(cx: &mut Ctx<'_>, kind: Symbol, x: f32, y: f32, size: f32, color: Color) {
+fn symbol(cx: &mut Ctx<'_>, kind: Symbol, x: f32, y: f32, size: f32, color: Rgba) {
     let r = size / 2.0;
     let path = match kind {
         Symbol::None => return,
@@ -1295,8 +1297,8 @@ fn symbol(cx: &mut Ctx<'_>, kind: Symbol, x: f32, y: f32, size: f32, color: Colo
     };
     cx.shape(
         path,
-        Some(Paint::Color(color)),
-        Some((0.75, Color::WHITE, Vec::new())),
+        Some(SeriesFill::Color(color)),
+        Some((0.75, Rgba::WHITE, Vec::new())),
         1.0,
         false,
     );
@@ -1606,8 +1608,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if w <= 4.0 || h <= 4.0 {
         return;
     }
-    let grid = Color::rgb(0xd0, 0xd0, 0xd0);
-    let axis_color = Color::rgb(0x77, 0x76, 0x7b);
+    let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
+    let axis_color = Rgba::rgb(0x77, 0x76, 0x7b);
     // Where a value sits along the value axis, from the plot's origin.
     let pos = |r: &Range, v: f64| -> f32 {
         let f = r.fraction(v).clamp(-0.05, 1.05);
@@ -1849,7 +1851,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             let corners = bar_corners(chart, bar, toward, horizontal, outermost);
                             cx.shape(
                                 rounded_rect(x, y, bw, bh, corners),
-                                Some(paint(&style.fill)),
+                                Some(style.fill.clone()),
                                 stroke_of(&style),
                                 opacity,
                                 style.shadow,
@@ -1956,7 +1958,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         }
                         cx.shape(
                             polygon(&poly),
-                            Some(paint(&style.fill)),
+                            Some(style.fill.clone()),
                             stroke_of(&style),
                             opacity,
                             style.shadow,
@@ -2198,7 +2200,7 @@ fn reference_lines(
     right: f32,
     ends: &dyn Fn(f64) -> ((f32, f32), (f32, f32)),
 ) {
-    let color = Color::rgb(0x5e, 0x5c, 0x64);
+    let color = Rgba::rgb(0x5e, 0x5c, 0x64);
     let size = cx.size;
     let tall = cx.scaled(part, size);
     // A little past the ends, for the rounding of the steps.
@@ -2314,7 +2316,7 @@ fn error_bar(
         ErrorDirection::Negative => (v, v - down),
     };
     let (a, b) = (pos(r, lo), pos(r, hi));
-    let color = Color::rgb(0x24, 0x1f, 0x31);
+    let color = Rgba::rgb(0x24, 0x1f, 0x31);
     let cap = 3.0;
     if horizontal {
         cx.line((a, across), (b, across), 0.75, color);
@@ -2555,7 +2557,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if w <= 4.0 || h <= 4.0 {
         return;
     }
-    let grid = Color::rgb(0xd0, 0xd0, 0xd0);
+    let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
     // The largest bubble is a sixth of the shorter side at a scale of 100;
     // the values keep that far from the sides, so that no bubble spills
     // over the axes.
@@ -2567,7 +2569,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let pad = largest.min(w / 4.0).min(h / 4.0);
     let px = |v: f64| x0 + pad + rx.fraction(v) * (w - 2.0 * pad);
     let py = |v: f64| y0 + h - pad - ry.fraction(v) * (h - 2.0 * pad);
-    let axis_color = Color::rgb(0x77, 0x76, 0x7b);
+    let axis_color = Rgba::rgb(0x77, 0x76, 0x7b);
     // Minor gridlines go between the steps, dashed, as in the other
     // charts, as many as Minor Steps says (B-087).
     let mut dashed = Vec::new();
@@ -2669,10 +2671,10 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 let negative = pts[i].2.is_some_and(|v| v < 0.0);
                 cx.shape(
                     circle(x, y, r),
-                    (!negative).then(|| paint(&style.fill)),
+                    (!negative).then(|| style.fill.clone()),
                     stroke_of(&style).or(Some((
                         if negative { 1.5 } else { 0.75 },
-                        if negative { color } else { Color::WHITE },
+                        if negative { color } else { Rgba::WHITE },
                         Vec::new(),
                     ))),
                     f32::from(style.opacity) / 100.0,
@@ -2704,7 +2706,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     ErrorDirection::Positive => (along[i], along[i] + up),
                     ErrorDirection::Negative => (along[i] - down, along[i]),
                 };
-                let color = Color::rgb(0x24, 0x1f, 0x31);
+                let color = Rgba::rgb(0x24, 0x1f, 0x31);
                 if errors.along_x {
                     cx.line((px(lo), y), (px(hi), y), 0.75, color);
                 } else {
@@ -2811,8 +2813,8 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let a = angle(c);
         (ccx + r * f * a.cos(), ccy + r * f * a.sin())
     };
-    let grid = Color::rgb(0xd0, 0xd0, 0xd0);
-    let axis_color = Color::rgb(0x77, 0x76, 0x7b);
+    let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
+    let axis_color = Rgba::rgb(0x77, 0x76, 0x7b);
     let axis = &chart.value_axis;
     for (i, t) in range.ticks().iter().enumerate() {
         let f = range.fraction(*t).clamp(0.0, 1.0);
@@ -2886,7 +2888,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         if (0..nc).all(present) {
             cx.shape(
                 polygon(&pts),
-                Some(paint(&style.fill)),
+                Some(style.fill.clone()),
                 None,
                 opacity * 0.35,
                 false,
@@ -3014,9 +3016,9 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         cx.shape(
             polygon(&pts),
-            Some(Paint::Color(Color {
+            Some(SeriesFill::Color(Rgba {
                 a: 60,
-                ..Color::BLACK
+                ..Rgba::BLACK
             })),
             None,
             1.0,
@@ -3059,8 +3061,8 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let shadow = style.shadow && !chart.pie.group_shadow;
         cx.shape(
             polygon(&pts),
-            Some(paint(&style.fill)),
-            stroke_of(&style).or(Some((0.75, Color::WHITE, Vec::new()))),
+            Some(style.fill.clone()),
+            stroke_of(&style).or(Some((0.75, Rgba::WHITE, Vec::new()))),
             f32::from(style.opacity) / 100.0,
             shadow,
         );
@@ -3190,7 +3192,7 @@ mod tests {
         chart.text = ChartText {
             font: "Cantarell".into(),
             size: 14_000,
-            color: Color::rgb(0x1c, 0x71, 0xd8),
+            color: Rgba::rgb(0x1c, 0x71, 0xd8),
             bold: false,
             italic: true,
         };
@@ -3206,7 +3208,7 @@ mod tests {
             {
                 count += 1;
                 assert_eq!(font, "Cantarell");
-                assert_eq!(*color, Color::rgb(0x1c, 0x71, 0xd8));
+                assert_eq!(*color, Rgba::rgb(0x1c, 0x71, 0xd8));
                 assert!(*italic);
             }
         }
@@ -3395,7 +3397,7 @@ mod tests {
                     fill: None,
                     stroke: Some((_, color, dashes)),
                     ..
-                } if *color == Color::rgb(0x5e, 0x5c, 0x64) && !dashes.is_empty() => {
+                } if *color == Rgba::rgb(0x5e, 0x5c, 0x64) && !dashes.is_empty() => {
                     match path.as_slice() {
                         [PathOp::Move(x0, y0), PathOp::Line(x1, y1)] => {
                             Some(((*x0, *y0), (*x1, *y1)))
@@ -3681,9 +3683,7 @@ mod tests {
             t.size = 20_000;
         });
         chart.change_text(ChartPart::Legend, |t| t.italic = true);
-        chart.change_text(ChartPart::CategoryAxis, |t| {
-            t.color = Color::rgb(0xff, 0, 0)
-        });
+        chart.change_text(ChartPart::CategoryAxis, |t| t.color = Rgba::rgb(0xff, 0, 0));
         chart.change_text(ChartPart::Series(0), |t| t.bold = true);
         let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
         let mark = |name: &str| {
@@ -3709,7 +3709,7 @@ mod tests {
         assert_eq!(title.0, "Cantarell");
         assert!((title.1 - 28.0).abs() < 0.01);
         assert!(mark("Região 1").4);
-        assert_eq!(mark("2008").2, Color::rgb(0xff, 0, 0));
+        assert_eq!(mark("2008").2, Rgba::rgb(0xff, 0, 0));
         // The value labels of the first series, bold; the value axis in
         // the text of the chart.
         assert!(mark("26").3);
@@ -3742,13 +3742,11 @@ mod tests {
         // in the text of that axis.
         let mut scatter = Chart::new(ChartKind::Scatter);
         scatter.x_axis.reference_lines = vec![reference(ReferenceKind::Average, "x")];
-        scatter.change_text(ChartPart::CategoryAxis, |t| {
-            t.color = Color::rgb(0xff, 0, 0)
-        });
+        scatter.change_text(ChartPart::CategoryAxis, |t| t.color = Rgba::rgb(0xff, 0, 0));
         let d = draw(&scatter, 300.0, 200.0, &rough_width, ',', '.');
         assert!(d.marks.iter().any(|m| matches!(
             m,
-            Mark::Text { text, color, .. } if text.starts_with("x:") && *color == Color::rgb(0xff, 0, 0)
+            Mark::Text { text, color, .. } if text.starts_with("x:") && *color == Rgba::rgb(0xff, 0, 0)
         )));
     }
 
@@ -3774,13 +3772,13 @@ mod tests {
     }
 
     /// The paths of the shapes filled with a color, in order.
-    fn filled_with(d: &Drawing, color: Color) -> Vec<Vec<PathOp>> {
+    fn filled_with(d: &Drawing, color: Rgba) -> Vec<Vec<PathOp>> {
         d.marks
             .iter()
             .filter_map(|m| match m {
                 Mark::Shape {
                     path,
-                    fill: Some(Paint::Color(c)),
+                    fill: Some(SeriesFill::Color(c)),
                     ..
                 } if *c == color => Some(path.clone()),
                 _ => None,
@@ -3904,7 +3902,7 @@ mod tests {
     #[test]
     fn w143_the_axes_of_a_scatter_take_their_own_settings() {
         // The plain lines of a colour, as (from, to).
-        let lines = |d: &Drawing, color: Color, dashed: bool| -> Vec<((f32, f32), (f32, f32))> {
+        let lines = |d: &Drawing, color: Rgba, dashed: bool| -> Vec<((f32, f32), (f32, f32))> {
             d.marks
                 .iter()
                 .filter_map(|m| match m {
@@ -3923,8 +3921,8 @@ mod tests {
                 })
                 .collect()
         };
-        let axis = Color::rgb(0x77, 0x76, 0x7b);
-        let grid = Color::rgb(0xd0, 0xd0, 0xd0);
+        let axis = Rgba::rgb(0x77, 0x76, 0x7b);
+        let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
         let mut chart = Chart::new(ChartKind::Scatter);
         let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
         // As Pages 15.4 starts: the line of x and not that of y, no tick
@@ -4063,11 +4061,11 @@ mod tests {
 
     #[test]
     fn b_086_3d_bars_can_be_cylinders() {
-        let curved = |d: &Drawing, color: Color| {
+        let curved = |d: &Drawing, color: Rgba| {
             d.marks.iter().any(|m| match m {
                 Mark::Shape {
                     path,
-                    fill: Some(Paint::Color(c)),
+                    fill: Some(SeriesFill::Color(c)),
                     ..
                 } if *c == color => path.iter().any(|op| matches!(op, PathOp::Curve(..))),
                 _ => false,
@@ -4283,12 +4281,12 @@ mod tests {
     #[test]
     fn grf_11_series_fill() {
         let mut chart = Chart::new(ChartKind::Column);
-        let red = Color::rgb(200, 0, 0);
+        let red = Rgba::rgb(200, 0, 0);
         chart.series[0].fill = SeriesFill::Color(red);
         let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
         assert!(d.marks.iter().any(|m| matches!(
             m,
-            Mark::Shape { fill: Some(Paint::Color(c)), .. } if *c == red
+            Mark::Shape { fill: Some(SeriesFill::Color(c)), .. } if *c == red
         )));
     }
 

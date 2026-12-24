@@ -94,11 +94,12 @@ impl<T> Content<T> {
     }
 }
 
-/// A color, from 0 to 255 in each channel.
+/// A color in sRGB with straight alpha, the one of all of Desk: `desk-model`
+/// gives it to the others as its own.
 #[derive(
     Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
 )]
-pub struct Color {
+pub struct Rgba {
     /// Red.
     pub r: u8,
     /// Green.
@@ -109,29 +110,40 @@ pub struct Color {
     pub a: u8,
 }
 
-impl Color {
-    /// An opaque color.
+impl Rgba {
+    /// Opaque black.
+    pub const BLACK: Self = Self::rgb(0, 0, 0);
+    /// Opaque white.
+    pub const WHITE: Self = Self::rgb(255, 255, 255);
+
+    /// Makes an opaque color.
     pub const fn rgb(r: u8, g: u8, b: u8) -> Self {
         Self { r, g, b, a: 255 }
     }
 
-    /// Black.
-    pub const BLACK: Self = Self::rgb(0, 0, 0);
-    /// White.
-    pub const WHITE: Self = Self::rgb(255, 255, 255);
+    /// The color halfway between this one and another.
+    pub fn mix(self, other: Self) -> Self {
+        let half = |a: u8, b: u8| ((u16::from(a) + u16::from(b)).div_ceil(2)) as u8;
+        Self {
+            r: half(self.r, other.r),
+            g: half(self.g, other.g),
+            b: half(self.b, other.b),
+            a: half(self.a, other.a),
+        }
+    }
 }
 
 /// How a cell is filled (TAB-22).
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub enum CellFill {
     /// One color.
-    Color(Color),
+    Color(Rgba),
     /// A gradient from one color to another, at an angle in degrees.
     Gradient {
         /// The color it starts with.
-        start: Color,
+        start: Rgba,
         /// The color it ends with.
-        end: Color,
+        end: Rgba,
         /// The angle, counterclockwise from left to right.
         angle: i16,
     },
@@ -189,7 +201,7 @@ pub struct TextStyle {
     /// Struck through.
     pub strike: bool,
     /// The color; none for black.
-    pub color: Option<Color>,
+    pub color: Option<Rgba>,
 }
 
 /// How a cell looks.

@@ -9,7 +9,7 @@
 
 use desk_model::ChartStyle;
 use desk_model::chart::{SeriesFill, lighter};
-use desk_model::table::Color;
+use desk_model::table::Rgba;
 use gtk::prelude::*;
 
 use crate::i18n::tr;
@@ -21,7 +21,7 @@ const HEIGHT: i32 = 46;
 /// the first four series.
 const COLUMNS: [f64; 4] = [0.55, 0.8, 0.4, 0.65];
 
-fn rgb(c: Color) -> (f64, f64, f64) {
+fn rgb(c: Rgba) -> (f64, f64, f64) {
     let part = |v: u8| f64::from(v) / 255.0;
     (part(c.r), part(c.g), part(c.b))
 }

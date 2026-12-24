@@ -6,7 +6,7 @@
 
 use desk_formula::{CellRef, Value};
 
-use crate::cell::{Color, Num};
+use crate::cell::{Num, Rgba};
 
 /// What a rule compares the value of a cell with.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
@@ -89,7 +89,7 @@ pub enum Condition {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct RuleStyle {
     /// The color of the text.
-    pub text_color: Option<Color>,
+    pub text_color: Option<Rgba>,
     /// Bold.
     pub bold: Option<bool>,
     /// Italic.
@@ -99,7 +99,7 @@ pub struct RuleStyle {
     /// Strikethrough.
     pub strike: Option<bool>,
     /// The fill of the cell.
-    pub fill: Option<Color>,
+    pub fill: Option<Rgba>,
 }
 
 impl RuleStyle {
@@ -325,8 +325,8 @@ mod tests {
 
     #[test]
     fn tab_21_first_rule_wins_for_each_attribute() {
-        let red = Color::rgb(255, 0, 0);
-        let blue = Color::rgb(0, 0, 255);
+        let red = Rgba::rgb(255, 0, 0);
+        let blue = Rgba::rgb(0, 0, 255);
         let rules = [
             Rule {
                 condition: Condition::Greater(Operand::Number(Num(10.0))),

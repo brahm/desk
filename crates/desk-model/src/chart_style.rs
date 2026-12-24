@@ -19,7 +19,7 @@ use crate::id::NodeId;
 use crate::object::ObjectKind;
 use crate::transaction::Edit;
 use desk_chart::{Chart, ChartText, Collection, SeriesFill, SeriesStyle, darker};
-use desk_table::Color;
+use desk_table::Rgba;
 
 /// The fills that a style keeps; series past them take them again from
 /// the first.
@@ -66,7 +66,7 @@ impl ChartStyle {
         self.fills
             .get(n % self.fills.len().max(1))
             .cloned()
-            .unwrap_or(SeriesFill::Color(Color::rgb(0x35, 0x84, 0xe4)))
+            .unwrap_or(SeriesFill::Color(Rgba::rgb(0x35, 0x84, 0xe4)))
     }
 
     /// How many series of a chart have a look of their own or data.

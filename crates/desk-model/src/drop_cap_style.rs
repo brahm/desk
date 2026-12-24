@@ -10,11 +10,11 @@
 //! its first characters, which are those of the letters; the family and
 //! the size stay those of the text.
 
+use crate::Rgba;
 use crate::error::ModelError;
 use crate::format::{CharAttrs, DropCap, DropCapShape, FontWeight, ParaAttrs};
 use crate::text::Position;
 use crate::transaction::Edit;
-use crate::units::Rgba;
 
 /// A look of drop caps.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

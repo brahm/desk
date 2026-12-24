@@ -9,39 +9,9 @@ use std::f64::consts::PI;
 
 use crate::{Balloon, POLYGON_SCALE, Shape};
 
-/// A step of an outline.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum PathSegment {
-    /// Starts a part at a point.
-    Move(f64, f64),
-    /// A straight line to a point.
-    Line(f64, f64),
-    /// A cubic Bézier curve, by its two control points and its end.
-    Curve(f64, f64, f64, f64, f64, f64),
-    /// Closes the part, back to where it started.
-    Close,
-}
-
-impl PathSegment {
-    /// The step with each of its points moved by `place`.
-    pub fn moved(self, place: impl Fn(f64, f64) -> (f64, f64)) -> Self {
-        match self {
-            Self::Move(x, y) => {
-                let (x, y) = place(x, y);
-                Self::Move(x, y)
-            }
-            Self::Line(x, y) => {
-                let (x, y) = place(x, y);
-                Self::Line(x, y)
-            }
-            Self::Curve(ax, ay, bx, by, x, y) => {
-                let ((ax, ay), (bx, by), (x, y)) = (place(ax, ay), place(bx, by), place(x, y));
-                Self::Curve(ax, ay, bx, by, x, y)
-            }
-            Self::Close => Self::Close,
-        }
-    }
-}
+/// A step of an outline: the path that is drawn, with the precision that
+/// editing needs.
+pub type PathSegment = desk_chart::PathOp<f64>;
 
 /// How far the control points of a Bézier curve that draws a quarter of a
 /// circle are from its ends, for a radius of one.
@@ -58,7 +28,7 @@ pub(crate) fn path_outline(
     w: f64,
     h: f64,
 ) -> Vec<PathSegment> {
-    use PathSegment::{Close, Curve, Line, Move};
+    use desk_chart::PathOp::{Close, Curve, Line, Move};
     let at = |(x, y): (i32, i32)| (w * part(x), h * part(y));
     let mut path = Vec::new();
     let Some(first) = points.first() else {
@@ -179,7 +149,7 @@ fn around(count: usize, w: f64, h: f64, radius: impl Fn(usize) -> f64) -> Vec<Pa
 }
 
 pub(crate) fn outline(shape: &Shape, w: f64, h: f64) -> Vec<PathSegment> {
-    use PathSegment::{Close, Curve, Line, Move};
+    use desk_chart::PathOp::{Close, Curve, Line, Move};
     match shape {
         Shape::Rectangle => closed([(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)]),
         Shape::RoundedRectangle { radius } => Balloon {

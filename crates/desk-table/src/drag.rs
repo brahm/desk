@@ -286,7 +286,7 @@ mod tests {
     #[test]
     fn pxv_17_dragged_cells_make_a_table_of_their_own() {
         let mut from = table();
-        from.style.alternating = Some(crate::Color::rgb(1, 2, 3));
+        from.style.alternating = Some(crate::Rgba::rgb(1, 2, 3));
         from.set_width(1, 50_000);
         let t = from.sub_table(Area::between((0, 1), (2, 1)));
         assert_eq!((t.rows(), t.cols()), (3, 1));
