@@ -29,6 +29,10 @@ type Act = fn(&Rc<Dialog>);
 /// What is recorded now, and the samples whose place it takes.
 type Recording = (Rc<Recorder>, Range<usize>);
 
+/// Samples that a change took out, and where those it put in their place
+/// are.
+type Splice = (Range<usize>, Vec<i16>);
+
 /// The window, while it is open.
 struct Dialog {
     dialog: adw::Dialog,
@@ -45,6 +49,9 @@ struct Dialog {
     accept: gtk::Button,
     source: String,
     samples: RefCell<Vec<i16>>,
+    /// What Undo and Redo put back, the last change last (D-156).
+    undone: RefCell<Vec<Vec<Splice>>>,
+    redone: RefCell<Vec<Vec<Splice>>>,
     recording: RefCell<Option<Recording>>,
     /// What plays, and where of the recording it started, in milliseconds.
     player: RefCell<Option<(gtk::MediaFile, u32)>>,
@@ -149,6 +156,8 @@ impl Dialog {
             accept,
             source: source.to_owned(),
             samples: RefCell::new(samples),
+            undone: RefCell::default(),
+            redone: RefCell::default(),
             recording: RefCell::new(None),
             player: RefCell::new(None),
             closed: Cell::new(false),
@@ -163,16 +172,36 @@ impl Dialog {
             (&self.play, Self::toggle_playing),
             (&self.record, Self::toggle_recording),
             (&self.trim, |this| {
-                let kept = this.part();
-                this.samples.replace_with(|samples| samples[kept].to_vec());
+                let (part, count) = (this.part(), this.samples.borrow().len());
+                let ends = vec![(part.end..count, Vec::new()), (0..part.start, Vec::new())];
+                this.change(ends);
                 this.show();
             }),
             (&self.delete, |this| {
                 let part = this.part();
-                this.samples.borrow_mut().drain(part);
+                // The line stands where the rest was joined.
+                let from = recorder::length_of(part.start);
+                this.change(vec![(part, Vec::new())]);
                 this.show();
+                this.waveform.set_line(from);
+                this.refresh();
             }),
         ];
+        let keys = gtk::ShortcutController::new();
+        for (accelerator, back) in [("<Control>z", true), ("<Control><Shift>z", false)] {
+            let weak = Rc::downgrade(self);
+            let act = gtk::CallbackAction::new(move |_, _| {
+                if let Some(this) = weak.upgrade() {
+                    this.go_back(back);
+                }
+                glib::Propagation::Stop
+            });
+            keys.add_shortcut(gtk::Shortcut::new(
+                gtk::ShortcutTrigger::parse_string(accelerator),
+                Some(act),
+            ));
+        }
+        self.dialog.add_controller(keys);
         for (button, act) in buttons {
             let weak = Rc::downgrade(self);
             button.connect_clicked(move |_| {
@@ -210,6 +239,45 @@ impl Dialog {
             count
         };
         recorder::sample_at(times.start).min(stop)..stop.min(count)
+    }
+
+    /// Puts samples in the place of others, and keeps what Undo needs.
+    fn change(&self, splices: Vec<Splice>) {
+        let before = self.splice(splices);
+        self.undone.borrow_mut().push(before);
+        self.redone.borrow_mut().clear();
+    }
+
+    /// Puts samples in the place of others, one part after another, and
+    /// gives what puts them back.
+    fn splice(&self, splices: Vec<Splice>) -> Vec<Splice> {
+        let mut samples = self.samples.borrow_mut();
+        let mut before: Vec<Splice> = (splices.into_iter())
+            .map(|(part, new)| {
+                let at = part.start..part.start + new.len();
+                (at, samples.splice(part, new).collect())
+            })
+            .collect();
+        before.reverse();
+        before
+    }
+
+    /// Undo, or Redo, of what was recorded, trimmed and deleted here.
+    fn go_back(&self, undo: bool) {
+        if self.recording.borrow().is_some() {
+            return;
+        }
+        let (from, to) = if undo {
+            (&self.undone, &self.redone)
+        } else {
+            (&self.redone, &self.undone)
+        };
+        let Some(change) = from.borrow_mut().pop() else {
+            return;
+        };
+        let back = self.splice(change);
+        to.borrow_mut().push(back);
+        self.show();
     }
 
     /// Shows what is recorded, whole, from its start.
@@ -343,21 +411,29 @@ impl Dialog {
         }
     }
 
-    /// Takes what was recorded. The line stands at its start, to hear it.
+    /// Takes what was recorded. The line stands at its end, where the next
+    /// one goes on, as in Pages 16.0 (D-156).
     fn done(&self, result: Result<Vec<i16>, String>) {
         let Some((_, part)) = self.recording.take() else {
             return;
         };
-        let from = recorder::length_of(part.start);
+        let mut end = part.start;
         match result {
             Ok(new) if new.is_empty() => self.fail(&tr("Nothing was recorded")),
             Ok(new) => {
-                self.samples.borrow_mut().splice(part, new);
+                end += new.len();
+                self.change(vec![(part, new)]);
             }
             Err(error) => self.fail(&error),
         }
         self.show();
-        self.waveform.set_line(from);
+        let all = end == self.samples.borrow().len();
+        // Past the last whole thousandth, so that nothing is after it.
+        self.waveform.set_line(if all {
+            u32::MAX
+        } else {
+            recorder::length_of(end)
+        });
         self.refresh();
     }
 
@@ -563,7 +639,8 @@ mod tests {
             assert_eq!(dialog.waveform.count(), 25);
             assert_eq!(able(&dialog), [true, true, false, true, true]);
             assert_eq!(dialog.record.tooltip_text().unwrap(), "Record Again");
-            assert_eq!(dialog.time.label(), "00:00.0");
+            // The line is at its end, where the next recording goes on.
+            assert_eq!(dialog.time.label(), "00:00.5");
             assert_eq!(
                 dialog.ends.each_ref().map(|e| e.label().to_string()),
                 ["00:00.0", "00:00.5"]
@@ -611,18 +688,49 @@ mod tests {
             wait(|| dialog.recording.borrow().is_none());
             assert_eq!(left(&dialog), [1, 0, 4]);
             assert_eq!(dialog.samples.borrow().len(), 2 * 44_100 + 13_230);
-            assert_eq!(dialog.time.label(), "00:01.0");
+            assert_eq!(dialog.time.label(), "00:01.3");
             // With none chosen, it takes the place of what follows the line.
             let dialog = of(4);
             dialog.waveform.press(2_000);
             dialog.record.emit_clicked();
             wait(|| dialog.recording.borrow().is_none());
             assert_eq!(left(&dialog), [1, 2, 0]);
-            // At the end, it goes on.
-            dialog.waveform.press(u32::MAX);
+            // At the end, where the line was left, it goes on.
             dialog.record.emit_clicked();
             wait(|| dialog.recording.borrow().is_none());
             assert_eq!(dialog.samples.borrow().len(), 2 * 44_100 + 2 * 13_230);
+        });
+    }
+
+    #[test]
+    fn ac18_undo_puts_back_what_was_trimmed_deleted_and_recorded() {
+        crate::with_gtk(|| {
+            let dialog = Dialog::new(&tone(3), seconds(4), false);
+            dialog.waveform.choose(1_000, 3_000);
+            dialog.trim.emit_clicked();
+            dialog.waveform.choose(0, 1_000);
+            dialog.delete.emit_clicked();
+            dialog.record.emit_clicked();
+            // Nothing is undone while it records.
+            dialog.go_back(true);
+            wait(|| dialog.recording.borrow().is_none());
+            let states = [vec![0], vec![3], vec![2, 3], vec![1, 2, 3, 4]];
+            assert_eq!(left(&dialog), states[0]);
+            for state in &states[1..] {
+                dialog.go_back(true);
+                assert_eq!(&left(&dialog), state);
+            }
+            assert_eq!(*dialog.samples.borrow(), seconds(4));
+            dialog.go_back(true);
+            for state in states[..3].iter().rev() {
+                dialog.go_back(false);
+                assert_eq!(&left(&dialog), state);
+            }
+            // After another change there is nothing to do again.
+            dialog.go_back(true);
+            dialog.delete.emit_clicked();
+            dialog.go_back(false);
+            assert_eq!(left(&dialog), Vec::<i16>::new());
         });
     }
 
