@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Set up a movie or a sound in its own tab (#558)
+
+##### What this changes
+
+A movie or a sound is now set up in its own tab, as mockups 206 and 208 draw it, in Desk Writer, Desk Tables and Desk Slides. This is the first pull request of part 7 of C2.
+
+- The tab is called Movie or Sound, and was Media before. It uses the rows of Libadwaita, in the groups of the mockup.
+- Volume is a slider with its value in percent.
+- Edit Movie, or Edit Sound, opens to show Trim, a bar with two handles, and the fields Start and Stop. A movie also has Poster Frame, a slider.
+- A time reads as `00:00:05.250`. What is typed may be seconds alone, or minutes and seconds.
+- When the document does not say how long a movie lasts, the player finds it.
+- A sound has no Style tab, as in iWork.
+- A movie has Original Size in the Arrange tab.
+
+It also fixes a bug that could lose work. Ctrl+X, Ctrl+C, Ctrl+V and Ctrl+A in a field of the Inspector acted on the object of the page. Ctrl+A and Ctrl+X in the Description of a movie took the movie out. They now act on the field.
+
+##### Inventory rows and decisions
+
+- T165 and S114 have new tests. In the surveys, 11 rows of Pages, 9 of Keynote and 4 of Numbers are now the same as the original.
+- `docs/specs/B-124-media.md` is new, with AC-1 to AC-8.
+- B-291 is new.
+
+##### Decisions assumed
+
+- D-137: how a time is typed, the poster frame that changes when its slider rests, Edit Movie off for a file that the player cannot read, and Original Size at 72 pixels to the inch.
+
+##### How it was tested
+
+- A new test sets a movie and a sound on a page, a sheet and a slide. It covers the length that the player finds, typed times, undo, the poster frame and Original Size.
+- The scenario `reduced_movie` of Desk Writer types the time of Stop, and cuts the text of the field with the movie selected. It failed before the fix.
+- The two tabs were captured and compared with mockups 206 and 208.
+- The unit tests, the 59 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low to medium. Cut, Copy, Paste and Select All pass through the new check in every window. The scenarios of Desk Writer cover them on the page.
+
+##### Left undone
+
+- Start Movie on Click and Play Movie Across Slides, which the mockup shows in Desk Slides, move from C2 to S4 as B-291. Until the slideshow is built they would do nothing.
+- Rewind, Fast Forward and Pause come with the player on the page, in the next pull request of part 7, in C2 (B-124).
+- A sound of an earlier Desk that has a border or a shadow keeps it, with no row to change it.
+
+##### Records updated
+
+`docs/decisions.md`, the new specification, the component table, the backlog, the three surveys, the shared functions, the manual in both languages, four strings in 39 languages, and the records of the pull request before.
+
 #### Work with the images of a gallery on the page (#557)
 
 ##### What this changes
