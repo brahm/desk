@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Set up an equation in its own Style tab (#562)
 * Follow iWork in the menus of movies and sounds (#561)
 * Record a sound, and edit the recording later (#560)
 * Play a movie or a sound in its place on the page (#559)

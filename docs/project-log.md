@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Set up an equation in its own Style tab (#562)
+
+##### What this changes
+
+This is part 8 of C2, equations, in the three apps.
+
+- A selected equation has the tabs Style and Arrange, as mockups 210 and 211 draw them. Before, its tab had only a button to write it again.
+- Style has the size of the text of the equation and its color. Several equations selected together take both.
+- Style also has the stroke, the shadow, the reflection, the opacity, the title and the caption. An equation has no fill.
+- An equation on a page, a sheet or a slide has two handles, one on each side. One in the line of the text has a gray background with an outline, and no handles.
+- The context menu of an equation has Edit Equation….
+
+##### Inventory rows and decisions
+
+- T153 and S113 are done. In the surveys, 6 rows of Pages, 7 of Keynote and 6 of Numbers are now the same as the original.
+- `docs/specs/B-124-equations.md` is new, with AC-1 to AC-8.
+- B-295 is new.
+
+##### Decisions assumed
+
+- D-141: what Size and Color of an equation change, and the tabs of an equation in the line of the text until the reading on the Mac.
+
+##### How it was tested
+
+- New tests set the size and the color on a page, on a sheet and on a slide, with one equation, with two that differ and with one that is locked. They also check the handles of each and that a file keeps the style.
+- The two tabs were captured in the three apps and compared with their mockups.
+- The unit tests, the 60 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. No format of file changes.
+
+##### Left undone
+
+- The Text tab of an equation in the line of the text, its place beside the baseline, what Tight goes around, and Replace and Remove Background in its menu wait for the reading on the Mac, still in C2 (B-295).
+- Reapply Slide Layout to Object, in the menus of Desk Slides, comes with the layouts of slides in S1.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the inventory, the backlog, the three surveys, the manual in both languages, one string in 39 languages, and the records of the pull request before.
+
 #### Follow iWork in the menus of movies and sounds (#561)
 
 ##### What this changes
