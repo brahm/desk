@@ -79,6 +79,9 @@ pub(crate) struct CellEditor {
     filling: bool,
     /// The text of the field when it last changed, to find what was typed.
     last: String,
+    /// The link of the text being edited, which goes with it; none when the
+    /// cell is typed over.
+    link: Option<Arc<str>>,
 }
 
 /// The one character typed into `old` to make `new`, and where.
@@ -129,6 +132,16 @@ pub(crate) fn correct_in_cell(
     Some(out)
 }
 
+/// Where a cell goes when all that was typed in it is an email or web
+/// address, which becomes a link as in the text (TXT-07).
+fn typed_link(text: &str) -> Option<Arc<str>> {
+    let text = text.trim();
+    let (range, link) = crate::preferences::get()
+        .detect_links
+        .then(|| super::links::typed_address(text))??;
+    (range == (0..text.len())).then(|| link.into())
+}
+
 impl TextEditor {
     /// The cells selected, while the only object selected is a table.
     /// None in a locked table, whose cells cannot be edited (PXV-16).
@@ -173,6 +186,12 @@ impl TextEditor {
                 desk_model::table::Content::Empty
             )
         };
+        into.cell_text = area.cells().any(|(row, col)| {
+            matches!(
+                table.cell(row, col).content,
+                desk_model::table::Content::Text(_)
+            )
+        });
         into.fill_down = (area.col..area.col_end()).any(|col| holds(area.row, col));
         into.fill_right = (area.row..area.row_end()).any(|row| holds(row, area.col));
     }
@@ -826,7 +845,7 @@ impl TextEditor {
         presses: i32,
         shift: bool,
     ) -> bool {
-        let (selected, cell, chart) = {
+        let (selected, cell, chart, link) = {
             let state = self.state.borrow();
             let Some((p, placed)) = find(&state.layout, id) else {
                 return false;
@@ -850,6 +869,7 @@ impl TextEditor {
                 selected,
                 cell,
                 matches!(placed.object.kind, ObjectKind::Chart(_)).then_some((data_set, sliding)),
+                cell.and_then(|_| super::cell_links::link_at(&placed, cx, cy)),
             )
         };
         if let Some((data_set, sliding)) = chart {
@@ -872,9 +892,14 @@ impl TextEditor {
         let Some(cell) = cell else {
             return false;
         };
+        // A click on a link follows it, unless the links of the document
+        // are inactive, and selects its cell (T093, D-030).
+        let inactive = self.document().text_settings().links_inactive;
+        let link = link.filter(|_| presses == 1 && !shift && !inactive);
         // A press inside the selected cells may start dragging them
         // (TAB-26); without a drag, it selects the cell on release.
-        if selected
+        if link.is_none()
+            && selected
             && presses == 1
             && !shift
             && let Some(cells) = self.selected_cells().filter(|c| c.id == id)
@@ -916,6 +941,9 @@ impl TextEditor {
         self.selection_changed();
         if presses > 1 {
             self.edit_cell(None);
+        }
+        if let Some(link) = link {
+            self.open_link(&link);
         }
         true
     }
@@ -1077,9 +1105,12 @@ impl TextEditor {
             return;
         };
         let scale = self.view.scale();
-        let text = match typed {
-            Some(t) => t.to_owned(),
-            None => table.source_text(r, c, &self.locale()),
+        let (text, link) = match typed {
+            Some(t) => (t.to_owned(), None),
+            None => (
+                table.source_text(r, c, &self.locale()),
+                table.cell(r, c).linked().cloned(),
+            ),
         };
         self.ensure_cell_editor();
         let state = self.state.borrow();
@@ -1091,6 +1122,7 @@ impl TextEditor {
         drop(state);
         if let Some(e) = self.state.borrow_mut().cell_editor.as_mut() {
             e.cell = Some((cells.id, r, c));
+            e.link = link;
             e.filling = true;
         }
         entry.set_text(&text);
@@ -1182,6 +1214,7 @@ impl TextEditor {
             cell: None,
             filling: false,
             last: String::new(),
+            link: None,
         });
     }
 
@@ -1260,7 +1293,7 @@ impl TextEditor {
 
     /// Puts the text of the field in its cell, as one step, and moves.
     fn finish_cell(&self, step: Option<Step>) {
-        let (cell, text, popover) = {
+        let (cell, text, link, popover) = {
             let mut state = self.state.borrow_mut();
             let Some(editor) = state.cell_editor.as_mut() else {
                 return;
@@ -1271,6 +1304,7 @@ impl TextEditor {
             (
                 cell,
                 editor.entry.text().to_string(),
+                editor.link.take(),
                 editor.popover.clone(),
             )
         };
@@ -1287,6 +1321,7 @@ impl TextEditor {
         if before != text {
             self.change_table("Typing", |table, _| {
                 table.type_text(r, c, &text, &locale);
+                table.cell_mut(r, c).link = link.or_else(|| typed_link(&text));
             });
         }
         self.focus();
@@ -1675,6 +1710,45 @@ mod tests {
             assert_eq!(shown_in_document(&editor), Some(0));
             assert_eq!(on_page(&editor), 0);
             assert!(!editor.drag_slider(pixel(2), 0.0));
+        });
+    }
+
+    /// T093 (B-169 AC-16): typing in a cell that links, and an address typed.
+    #[test]
+    fn t093_the_link_of_a_cell_goes_with_its_text() {
+        crate::with_gtk(|| {
+            let view = crate::view::DocumentView::new();
+            let window = gtk::Window::builder().child(view.widget()).build();
+            let editor = TextEditor::new(
+                &view,
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+            );
+            window.present();
+            let id = editor.document().objects().iter().next().unwrap().id;
+            let link = || editor.link_here().map(|l| l.to_string());
+            let typed = |over: Option<&str>, text: &str| {
+                editor.select_cell(id, (1, 1));
+                editor.edit_cell(over);
+                let entry = editor
+                    .state
+                    .borrow()
+                    .cell_editor
+                    .as_ref()
+                    .unwrap()
+                    .entry
+                    .clone();
+                entry.set_text(text);
+                editor.close_cell_editor(true);
+                editor.select_cell(id, (1, 1));
+            };
+            typed(Some(""), "www.a.org");
+            assert_eq!(link().as_deref(), Some("https://www.a.org"));
+            // Editing the text keeps the link, and typing over it does not.
+            typed(None, "The site");
+            assert_eq!(link().as_deref(), Some("https://www.a.org"));
+            typed(Some("N"), "Notes on a.org");
+            assert_eq!(link(), None);
+            window.destroy();
         });
     }
 }

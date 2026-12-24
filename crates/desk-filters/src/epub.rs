@@ -480,12 +480,12 @@ impl<'a> Book<'a> {
 
     /// An object as an element of XHTML: a table, or a picture of its
     /// size that a narrow screen makes smaller.
-    fn object(&mut self, id: NodeId, block: bool) -> String {
+    fn object(&mut self, id: NodeId, block: bool, here: usize) -> String {
         let Some(object) = self.document.objects().get(id) else {
             return String::new();
         };
         if let ObjectKind::Table(_) = &object.kind {
-            let table = self.table(id);
+            let table = self.table(id, here);
             if block {
                 return table;
             }
@@ -526,7 +526,7 @@ impl<'a> Book<'a> {
     }
 
     /// A table as XHTML, with the values as its cells show them.
-    fn table(&mut self, id: NodeId) -> String {
+    fn table(&mut self, id: NodeId, here: usize) -> String {
         let document = self.document;
         let Some(object) = document.objects().get(id) else {
             return String::new();
@@ -608,7 +608,16 @@ impl<'a> Book<'a> {
                 }
                 out.push('>');
                 let lines: Vec<String> = shown.text.split('\n').map(escape).collect();
-                out.push_str(&lines.join("<br/>"));
+                let lines = lines.join("<br/>");
+                // As the links of the text, but those to a page (B-079).
+                let link = t.cell(r, c).linked();
+                match link.filter(|l| desk_model::linked_page(l).is_none()) {
+                    Some(link) => {
+                        let href = escape(&self.href(link, here));
+                        let _ = write!(out, "<a href=\"{href}\">{lines}</a>");
+                    }
+                    None => out.push_str(&lines),
+                }
                 let _ = write!(out, "</{tag}>");
             }
             out.push_str("</tr>\n");
@@ -820,7 +829,7 @@ impl<'a> Book<'a> {
                 let style = paragraph.style();
                 let format = styles.resolve_paragraph(style, paragraph.attrs());
                 for object in anchored.get(&paragraph.id()).cloned().unwrap_or_default() {
-                    let element = self.object(object, true);
+                    let element = self.object(object, true, n);
                     chapter.body.push_str(&element);
                 }
                 // A table of contents of the document: the book has its own.
@@ -1050,7 +1059,7 @@ impl<'a> Book<'a> {
                     .chars()
                     .filter(|c| *c == desk_model::FIELD_CHARACTER)
                 {
-                    text.push_str(&self.field(field, chapter, note_count));
+                    text.push_str(&self.field(field, chapter, note_count, here));
                 }
             } else {
                 for c in run.text().chars() {
@@ -1106,7 +1115,13 @@ impl<'a> Book<'a> {
 
     /// A field as text of the book. The numbers of pages mean nothing
     /// where the text flows, and go.
-    fn field(&mut self, field: &Field, chapter: &mut Chapter, note_count: &mut u32) -> String {
+    fn field(
+        &mut self,
+        field: &Field,
+        chapter: &mut Chapter,
+        note_count: &mut u32,
+        here: usize,
+    ) -> String {
         match field {
             Field::PageNumber { .. } | Field::PageCount { .. } | Field::PageOf { .. } => {
                 String::new()
@@ -1124,7 +1139,7 @@ impl<'a> Book<'a> {
                 None => format!("«{name}»"),
             }),
             Field::NoteMark { note } => self.note(*note, chapter, note_count),
-            Field::ObjectMark { object } => self.object(*object, false),
+            Field::ObjectMark { object } => self.object(*object, false, here),
         }
     }
 

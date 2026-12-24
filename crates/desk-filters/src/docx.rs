@@ -420,17 +420,9 @@ impl Line {
         let Some((link, content)) = self.link.take() else {
             return;
         };
-        match link.as_deref() {
-            // A link to a page of a page layout document has no target
-            // in Word: its text is kept without it (B-079).
-            Some(url) if !url.is_empty() && desk_model::linked_page(url).is_none() => {
-                let target = match url.strip_prefix('#') {
-                    Some(name) => w::LinkTarget::Bookmark(exporter.bookmark_name(name)),
-                    None => w::LinkTarget::External(url.to_owned()),
-                };
-                self.top.push(w::Inline::Hyperlink { target, content });
-            }
-            _ => self.top.extend(content),
+        match link.and_then(|link| exporter.link_target(&link)) {
+            Some(target) => self.top.push(w::Inline::Hyperlink { target, content }),
+            None => self.top.extend(content),
         }
     }
 }
@@ -887,6 +879,19 @@ impl<'a> Exporter<'a> {
                 }
             }
         }
+    }
+
+    /// Where a link goes in Word; none for a link to a page of a page
+    /// layout document, which has no target there: its text is kept without
+    /// it (B-079).
+    fn link_target(&mut self, url: &str) -> Option<w::LinkTarget> {
+        if url.is_empty() || desk_model::linked_page(url).is_some() {
+            return None;
+        }
+        Some(match url.strip_prefix('#') {
+            Some(name) => w::LinkTarget::Bookmark(self.bookmark_name(name)),
+            None => w::LinkTarget::External(url.to_owned()),
+        })
     }
 
     /// The name of a bookmark in Word, which takes letters, digits and
@@ -1507,6 +1512,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                 }
                 (desk_table::HAlign::Justify, _) => Some(w::Justification::Both),
             };
+            let link = cell.linked().and_then(|link| exporter.link_target(link));
             let mut content: Vec<w::Block> = shown
                 .text
                 .split('\n')
@@ -1522,7 +1528,14 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                         content: if line.is_empty() {
                             Vec::new()
                         } else {
-                            vec![w::Inline::Run(w::Run::text(props.clone(), line))]
+                            let run = w::Inline::Run(w::Run::text(props.clone(), line));
+                            vec![match link.clone() {
+                                Some(target) => w::Inline::Hyperlink {
+                                    target,
+                                    content: vec![run],
+                                },
+                                None => run,
+                            }]
                         },
                         ..w::Paragraph::default()
                     })

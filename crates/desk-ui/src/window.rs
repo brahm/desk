@@ -2276,7 +2276,7 @@ impl DocumentWindow {
             change: !editor.changes_at_selection().is_empty(),
             pages: editor.page_count(),
             templates: editor.editing_page_templates(),
-            link: !cells && editor.has_link(),
+            link: editor.has_link(),
             merge_text: text && !cells && editor.selection_has_merge_field(),
             phonetic: text && editor.phonetic_guide().is_some(),
             merge_fields: editor.has_merge_fields(),

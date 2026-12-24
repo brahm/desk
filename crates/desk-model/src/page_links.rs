@@ -125,6 +125,19 @@ fn mapped_object(object: &Object, to: Map<'_>) -> Result<Option<Object>, ModelEr
             changed = true;
         }
     }
+    if let ObjectKind::Table(table) = &object.kind {
+        let mut new = Arc::clone(table);
+        for (row, col) in table.linked_cells() {
+            let link = table.cell(row, col).link.as_deref();
+            if let Some(link) = link.and_then(to) {
+                Arc::make_mut(&mut new).cell_mut(row, col).link = link;
+            }
+        }
+        if !Arc::ptr_eq(&new, table) {
+            object.kind = ObjectKind::Table(new);
+            changed = true;
+        }
+    }
     if let Some(text) = object.text_box_mut()
         && let Some(paragraphs) = mapped_paragraphs(text.paragraphs.iter(), to)?
     {

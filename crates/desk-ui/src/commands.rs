@@ -160,6 +160,8 @@ pub struct State {
     /// A cell of their first column holds something, which Autofill
     /// Right copies.
     pub fill_right: bool,
+    /// A cell of those selected holds text, which can link (T093).
+    pub cell_text: bool,
     /// The cells selected are one merged cell.
     pub merged: bool,
     /// The document has a merge field of a recipient.
@@ -200,8 +202,9 @@ pub enum When {
     MediaPlaceholder,
     /// Text is selected: the case commands, Highlight.
     Text,
-    /// Text with no merge field, but no cells, or an object is selected, or
-    /// a link is at the cursor: Add Link, which edits the link that is there.
+    /// Text with no merge field, an object, or cells with text are selected,
+    /// or a link is at the cursor: Add Link, which edits the link that is
+    /// there.
     Link,
     /// There is a link: Edit Link and Remove Link.
     OnLink,
@@ -347,11 +350,8 @@ impl When {
                 state.objects > 0 && state.images + state.media == state.objects
             }
             When::Text => state.text,
-            // shortcut: no links in cells, until T093.
-            When::Link => {
-                state.link
-                    || (state.rows == 0 && (state.objects > 0 || (state.text && !state.merge_text)))
-            }
+            When::Link if state.rows > 0 => state.link || state.cell_text,
+            When::Link => state.link || state.objects > 0 || (state.text && !state.merge_text),
             When::OnLink => state.link,
             When::InText => state.in_text,
             When::Anchor => {

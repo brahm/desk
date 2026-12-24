@@ -65,7 +65,6 @@ NS-1740), read on 17 December 2026, the Add Link menu of Keynote 16.0
   there. The tooltip of the link names the place.
 - AC-12. A link that the document does not offer, as a bookmark in a
   spreadsheet, shows its address and stays as it is until it is changed.
-
 - AC-13. Add Link, in the Insert menu, the context menus and with Ctrl+K,
   links the selected text or objects and opens the popover of the link
   beside them, with the cursor in the address or on the list of places.
@@ -74,12 +73,36 @@ NS-1740), read on 17 December 2026, the Add Link menu of Keynote 16.0
   place of Add Link. The popover starts with Display, the text of a link of
   the text, and changing it keeps the link and the format. Escape closes
   the popover, and the keys go back to the document.
-- AC-14. Add Link is off with only a cursor in the text, over text with a
-  merge field, and over cells until they have links (T093).
+- AC-14. Add Link is off with only a cursor in the text, and over text
+  with a merge field.
 
 A click on a link opens it, and does not open the popover that iWork opens
 first (D-030). An object with a link has no badge on the page, which no
 approved mockup draws.
+
+## Links in cells (T093)
+
+The reference is the Add Link command of Numbers 16.0 (NS-0218) and
+[its guide](https://support.apple.com/guide/numbers/tan1e9acbc5/mac), with
+the assumed decision D-174. They hold in the tables of the three apps.
+
+- AC-15. With cells selected, Ctrl+K and Add Link link all the text of
+  each one that holds text. The popover opens at the first. Cells with a
+  number, a formula or nothing do not link, and the command is off when
+  the selection has only those. The popover changes and removes the links
+  of all the selected cells, and Display shows for one cell alone.
+- AC-16. An email or web address typed alone in a cell becomes a link,
+  while the setting for the text is on. Editing the text of a cell keeps
+  its link. Typing over the text, or clearing the cell, takes it away. A
+  copy made by Autofill links too, and merged cells link where the first
+  of their links goes.
+- AC-17. A click on the text of a link follows it and selects the cell. A
+  click beside the text only selects the cell. The pointer and the tooltip
+  are those of a link of the text.
+- AC-18. ODF, Word and EPUB files keep the link around the text of the
+  cell. A link to a sheet follows the sheet, as AC-9 says. Of a cell with
+  several links, written by another program, Desk keeps the first, over all
+  of the text (B-317).
 
 ## Not known
 
@@ -88,3 +111,6 @@ the cells of a table in a turned group, was not read. Both are on the list
 of the next reading on the Mac, with the places that the Slide link of
 Keynote 16.0 lists: whether it still has Last Slide Viewed and Exit
 Slideshow, which Keynote '09 has (B-160, D-173).
+
+What Add Link does in Numbers 16.0 with a whole cell selected, and what a
+click on a link in a cell does there, were not read either (D-174).

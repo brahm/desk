@@ -1180,3 +1180,88 @@ fn t154_s202_the_text_of_a_link_changes_on_every_surface() {
         });
     });
 }
+
+/// T093 (B-169 AC-15 to AC-17): the links of the cells of a table.
+#[test]
+fn t093_cells_link_on_every_surface() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_table();
+            let id = last(editor);
+            let table = || editor.table_of(id).unwrap();
+            let link = |cell: (u32, u32)| {
+                let table = table();
+                table.cell(cell.0, cell.1).linked().map(|l| l.to_string())
+            };
+            let select = |from, to| {
+                editor.select_cell(id, from);
+                if let Some(cells) = editor.state.borrow_mut().cells.as_mut() {
+                    cells.focus = to;
+                }
+            };
+            let on = || {
+                let mut state = crate::commands::State::default();
+                editor.selected_object_state(&mut state);
+                editor.selected_cell_state(&mut state);
+                state.link = editor.has_link();
+                crate::commands::When::Link.holds(&state)
+            };
+            editor.change_table("Typing", |table, _| {
+                let locale = desk_model::table::Locale::en_us();
+                for (cell, text) in [((1, 1), "notes"), ((1, 2), "a.org"), ((2, 1), "12")] {
+                    table.type_text(cell.0, cell.1, text, &locale);
+                }
+            });
+            // Cells with text link, those with a number or nothing do not.
+            select((2, 1), (2, 2));
+            assert!(!on(), "on a {surface}");
+            select((1, 1), (2, 2));
+            assert!(on() && !editor.has_link());
+            editor.insert_link();
+            let new = editor.new_link();
+            assert_eq!(link((1, 1)).as_deref(), Some(new), "on a {surface}");
+            assert_eq!(link((1, 2)).as_deref(), Some("https://a.org"));
+            assert_eq!(table().cell(2, 1).link, None);
+            editor.set_link("b.org");
+            assert_eq!(link((1, 1)).as_deref(), Some("https://b.org"));
+            assert_eq!(link((1, 2)).as_deref(), Some("https://b.org"));
+            editor.undo();
+            assert_eq!(link((1, 2)).as_deref(), Some("https://a.org"));
+            // The popover opens at the cell, and changes its text.
+            assert_eq!(editor.link_text(), None, "of several cells");
+            let place = editor.selection_in_area().unwrap();
+            assert!(place.width() > 10 && place.height() > 5, "on a {surface}");
+            select((1, 2), (1, 2));
+            assert_eq!(editor.link_text().as_deref(), Some("a.org"));
+            editor.set_link_text("The site");
+            assert_eq!(editor.link_text().as_deref(), Some("The site"));
+            assert_eq!(link((1, 2)).as_deref(), Some("https://a.org"));
+            // A click on the text follows it, and one beside it does not.
+            let (page, at, beside) = {
+                let state = editor.state.borrow();
+                let (page, placed) = super::objects::find(&state.layout, id).unwrap();
+                let layout = placed.table.as_ref().unwrap();
+                let cell = layout.cells.iter().find(|c| (c.row, c.col) == (1, 2));
+                let cell = cell.unwrap();
+                let line = &cell.lines[0];
+                let y = placed.y + (line.top() + line.bottom()) / 2.0;
+                let left = placed.x + line.origin.0 + line.line.x;
+                (page, (left + 2.0, y), (left + line.line.width + 4.0, y))
+            };
+            let under = |(x, y): (f32, f32)| {
+                let (x, y) = editor.view.to_area(page, x.into(), y.into()).unwrap();
+                editor.active_cell_link(x, y).map(|l| l.to_string())
+            };
+            assert_eq!(
+                under(at).as_deref(),
+                Some("https://a.org"),
+                "on a {surface}"
+            );
+            assert_eq!(under(beside), None);
+            // Remove Link, and typing over a link, take it away.
+            editor.set_link("");
+            assert!(!editor.has_link() && on());
+            assert_eq!(table().source_text(1, 2, &editor.locale()), "The site");
+        });
+    });
+}

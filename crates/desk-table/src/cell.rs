@@ -246,6 +246,10 @@ pub struct Cell<T> {
     /// comment: the app copies the objects it holds.
     #[serde(default = "no_objects", skip_serializing_if = "<[_]>::is_empty")]
     pub objects: Arc<[std::num::NonZeroU64]>,
+    /// Where its text links to, all of it, in the form of the links of the
+    /// app (T093).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub link: Option<Arc<str>>,
 }
 
 /// No objects, for a cell written without any.
@@ -291,6 +295,7 @@ impl<T> Default for Cell<T> {
             comment: None,
             tracked: None,
             objects: Arc::from([]),
+            link: None,
         }
     }
 }
@@ -318,6 +323,14 @@ impl<T> Cell<T> {
             comment: self.comment,
             tracked: None,
             objects: Arc::from([]),
+            link: None,
         }
+    }
+
+    /// Where its text links to: a cell links while it holds text.
+    pub fn linked(&self) -> Option<&Arc<str>> {
+        self.link
+            .as_ref()
+            .filter(|_| matches!(self.content, Content::Text(_)))
     }
 }
