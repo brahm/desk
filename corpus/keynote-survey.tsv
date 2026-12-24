@@ -211,12 +211,12 @@ KS-0174	Format	Paste Style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Paste Style (C
 KS-0175	Format	Copy Animation	-	In	KCMP-12 S142	mapped	S3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0176	Format	Paste Animation	-	In	KCMP-12 S142	mapped	S3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0177	Format	Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0178	Format	Add Link > Slide	Cmd-K	In	KLNK-01 KLNK-04 S202	mapped	C3	Insert > Hyperlink	planned	rule	-	-
-KS-0179	Format	Add Link > Webpage	-	In	KLNK-01 KLNK-02 S202	mapped	C3	Insert > Hyperlink	planned	rule	-	-
-KS-0180	Format	Add Link > Email	-	In	KLNK-01 KLNK-03 S202	mapped	C3	-	planned	rule	-	-
-KS-0181	Format	Add Link > Phone Number	-	In	KXVI-31 S202	added	C3	-	planned	rule	-	-
-KS-0182	Format	Edit Link	Cmd-K	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	Takes the place of Add Link when the selection has a link
-KS-0183	Format	Remove Link	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0178	Format	Add Link > Slide	Cmd-K	In	KLNK-01 KLNK-04 S202	mapped	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, which starts with a link to a slide (B-169 AC-13)
+KS-0179	Format	Add Link > Webpage	-	In	KLNK-01 KLNK-02 S202	mapped	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	Link To > Webpage of the popover
+KS-0180	Format	Add Link > Email	-	In	KLNK-01 KLNK-03 S202	mapped	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	Link To > Email Message of the popover
+KS-0181	Format	Add Link > Phone Number	-	In	KXVI-31 S202	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	Link To > Phone Number of the popover
+KS-0182	Format	Edit Link	Cmd-K	In	KLNK-01 S202	mapped	C3	Context menu > Edit Link…	same	test	-	Takes the place of Add Link when the selection has a link (B-169 AC-13)
+KS-0183	Format	Remove Link	-	In	KLNK-01 S202	mapped	C3	Context menu > Remove Link	same	test	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0184	Format	Phonetic Guide Text…, Remove Phonetic Guide Text	-	In	KXVI-27 S080	added	C3	Phonetic Guide Text… and Remove Phonetic Guide Text, in Search Commands	planned	rule	-	Read in the guide; the menu shows them with Chinese, Japanese or Korean in the system
 KS-0185	Format	Reapply Slide Layout to Slide	-	In	KSLD-10 KMES-02 S055	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	Search Commands and Style Commands > New Style from Selection	same	test	-	One name for every kind of object. B-168 AC-10
@@ -815,12 +815,12 @@ KS-0778	Context menu: slide background	Slide Clean Up	-	Out	S062	-	-	-	out	rule	
 KS-0779	Context menu: text box and shape	Bring to Front, Send to Back	-	In	KOBJ-04 S111	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 KS-0780	Context menu: text box and shape	Align Objects, Distribute Objects (submenus)	-	In	KOBJ-04 S110	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
 KS-0781	Context menu: text box and shape	Cut, Copy, Paste, Duplicate, Lock	-	In	KSLD-03 KOBJ-04 S048 S111	mapped	S1 C2	Context menu: Cut, Copy, Paste, Duplicate; Arrange > Lock	same	test	-	B-168 AC-13
-KS-0782	Context menu: text box and shape	Add Link > Slide, Webpage, Email, Phone Number	-	In	KLNK-01 KXVI-31 S202	added	C3	-	planned	rule	-	-
+KS-0782	Context menu: text box and shape	Add Link > Slide, Webpage, Email, Phone Number	-	In	KLNK-01 KXVI-31 S202	added	C3	Context menu > Add Link…	same	test	-	One item, and the kinds in the popover, as mockup 66 draws it
 KS-0783	Context menu: text box and shape	Reapply Slide Layout to Object	-	In	KMES-02 S055	mapped	S1	-	planned	rule	-	-
 KS-0784	Context menu: text box and shape	Make Editable, Break Apart, Save to My Shapes	-	In	KOBJ-01 KXVI-35 KXVI-36 S101 S102	added	C2	Context menu > Arrange: Make Editable, Break Apart, Save to My Shapes…	same	test	-	B-168 AC-13
 KS-0785	Context menu: text box and shape	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
 KS-0786	Context menu: image	The items of order, alignment and editing of the shape	-	In	KOBJ-04 S110 S111	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
-KS-0787	Context menu: image	Add Link (submenu)	-	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	-
+KS-0787	Context menu: image	Add Link (submenu)	-	In	KLNK-01 S202	mapped	C3	Context menu > Add Link…	same	test	-	One item, and the kinds in the popover, as mockup 66 draws it
 KS-0788	Context menu: image	Reapply Slide Layout to Object	-	In	KMES-02 S055	mapped	S1	-	planned	rule	-	-
 KS-0789	Context menu: image	Edit Mask, Reset Mask, Replace (submenu)	-	In	KOBJ-01 S095	mapped	C2	Context menu of objects: Edit Mask, Reset Mask and Replace Image…	same	test	-	B-124-images AC-1 and AC-9
 KS-0790	Context menu: image	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
@@ -959,7 +959,7 @@ KS-0922	Guide: position and style of objects	Add a reflection or shadow	-	In	KOB
 KS-0923	Guide: position and style of objects	Use object styles	-	In	KXVI-30 S086	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
 KS-0924	Guide: position and style of objects	Resize, rotate, and flip objects	-	In	KOBJ-01 S112	mapped	C2	The handles, Rotate and Flip	same	test	-	b124_s110_s111_s112 of editing/objects.rs
 KS-0925	Guide: position and style of objects	Move and edit objects using the object list	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
-KS-0926	Guide: position and style of objects	Add linked objects to make your presentation interactive	-	In	KLNK-01 KLNK-04 KLNK-07 S202	mapped	C3	-	planned	rule	-	-
+KS-0926	Guide: position and style of objects	Add linked objects to make your presentation interactive	-	In	KLNK-01 KLNK-04 KLNK-07 S202	mapped	C3	Link pane of the Arrange tab	same	test	-	B-169 AC-8 to AC-13
 KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT-12 KOBJ-05 S063 S085	mapped	C3	-	planned	rule	-	-
 KS-0928	Guide: text	Use dictation to enter text	-	Out	S077	-	-	-	out	rule	-	-
 KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	C3	-	planned	rule	-	-
@@ -986,7 +986,7 @@ KS-0949	Guide: text	Format text into columns	-	In	KTXT-08 S094	mapped	C3	-	plann
 KS-0950	Guide: text	Format lists	-	In	KTXT-04 KXVI-19 KXVI-29 S091 S092 S093 S083	added	C3	-	planned	rule	-	-
 KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	-	planned	rule	-	The text background of the Text tab
 KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert > Equation…	same	test	-	W104
-KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	-	planned	rule	-	-
+KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	Popover of the link	same	test	-	B-169 AC-8 to AC-13
 KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	-	planned	rule	-	-
 KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	-	planned	rule	-	-
 KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	-	planned	rule	-	-
@@ -1156,7 +1156,7 @@ KS-1119	Keys: Formatting text	Decrease the indent level of a block of text or a 
 KS-1120	Keys: Formatting text	Increase the indent level of a block of text or a list item	Cmd-Right Bracket (])	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1121	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1122	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
-KS-1123	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	KLNK-01 S202	mapped	C3	-	planned	rule	-	-
+KS-1123	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	KLNK-01 S202	mapped	C3	Insert > Hyperlink	same	test	-	Ctrl+K (B-169 AC-13)
 KS-1124	Keys: Formatting text	Cut the selection	Cmd-X	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
 KS-1125	Keys: Formatting text	Copy the selection	Cmd-C	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
 KS-1126	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+C	planned	rule	-	-

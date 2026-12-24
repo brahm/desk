@@ -11,7 +11,7 @@ use gtk::prelude::*;
 
 use crate::i18n::tr;
 use crate::links::{Kind, SLIDES};
-use crate::text_nav::{Selection, Spot};
+use crate::text_nav::{self, Selection, SpanRect, Spot};
 
 use super::{TextEditor, at_spot};
 
@@ -296,6 +296,106 @@ impl TextEditor {
         } else {
             "https://"
         }
+    }
+
+    /// Whether the selected objects, the selected text or the cursor is on
+    /// a link.
+    pub fn has_link(&self) -> bool {
+        self.link_here().is_some()
+    }
+
+    /// The link of the first of the selected objects, or of the text
+    /// (W102).
+    pub(super) fn link_here(&self) -> Option<Arc<str>> {
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        match state.objects.first() {
+            Some(id) if state.story.is_none() => document.objects().get(*id)?.link.clone(),
+            _ => link_at(document, state.selection.ordered().0).map(|(link, _)| link),
+        }
+    }
+
+    /// The text of the link at the cursor, that the popover of the link
+    /// lets change (B-169 AC-13).
+    pub fn link_text(&self) -> Option<String> {
+        if self.has_selected_objects() {
+            return None;
+        }
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        let start = state.selection.ordered().0;
+        let (_, range) = link_at(document, start)?;
+        let text = document.body().get(start.paragraph)?.text();
+        text.get(range).map(str::to_owned)
+    }
+
+    /// Changes the text of the link at the cursor, and selects it. A link
+    /// keeps some text, in one paragraph.
+    pub fn set_link_text(&self, text: &str) {
+        let text = text.replace(char::is_control, " ");
+        let Some(old) = self.link_text().filter(|old| *old != text) else {
+            return;
+        };
+        let start = self.selection().ordered().0;
+        let link = link_at(self.state.borrow().editor.document(), start);
+        let (Some((link, range)), Some(first)) = (link, old.chars().next()) else {
+            return;
+        };
+        if text.is_empty() {
+            self.view.area().error_bell();
+            return;
+        }
+        let paragraph = start.paragraph;
+        let spot = |offset| Spot::new(paragraph, offset);
+        self.select(Selection::cursor(spot(range.start)));
+        let len = text.len();
+        self.format_edit("Link", |edit| {
+            // After the first letter of the old text, whose format it takes.
+            let at = |edit: &desk_model::Edit, offset| at_spot(edit.document(), spot(offset));
+            let after = range.start + first.len_utf8();
+            edit.insert_text(at(edit, after)?, &text)?;
+            edit.delete(at(edit, after + len)?, at(edit, range.end + len)?)?;
+            edit.delete(at(edit, range.start)?, at(edit, after)?)?;
+            // Of a link of one letter, the text is typed past its end.
+            let (from, to) = (at(edit, range.start)?, at(edit, range.start + len)?);
+            edit.set_link(from, to, Some(link))
+        });
+        self.select(Selection {
+            anchor: spot(range.start),
+            focus: spot(range.start + len),
+        });
+    }
+
+    /// Where the selection is in the area of the document, for a popover
+    /// beside it: the first object, or the first line of the text.
+    pub fn selection_in_area(&self) -> Option<gtk::gdk::Rectangle> {
+        let at = {
+            let state = self.state.borrow();
+            match state.objects.first() {
+                Some(id) if state.story.is_none() => {
+                    super::comments::object_rect(&state.layout, *id)
+                }
+                _ => {
+                    let rects = text_nav::selection_rects(&state.layout, &state.selection);
+                    rects.first().copied().or_else(|| {
+                        let caret = text_nav::caret(&state.layout, state.selection.focus)?;
+                        Some(SpanRect {
+                            page: caret.page,
+                            x0: caret.x,
+                            y0: caret.top,
+                            x1: caret.x + 1.0,
+                            y1: caret.bottom,
+                        })
+                    })
+                }
+            }?
+        };
+        let (x, y, w, h) = self
+            .view
+            .to_area_rect(at.page, (at.x0, at.y0), (at.x1, at.y1))?;
+        Some(gtk::gdk::Rectangle::new(
+            x as i32, y as i32, w as i32, h as i32,
+        ))
     }
 
     /// Links the selection to the place its text names, or puts a new

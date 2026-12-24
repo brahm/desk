@@ -105,9 +105,9 @@ macro_rules! line_methods {
                 self.line.set_visible(visible);
             }
 
-            /// Whether the row shows.
+            /// Whether the row shows, when what holds it does.
             pub fn is_visible(&self) -> bool {
-                self.line.is_visible()
+                self.line.get_visible()
             }
 
             /// Lets the row be used, or not.

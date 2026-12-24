@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 121] = [
+const DOCUMENT_ACTIONS: [&str; 123] = [
     "outline",
     "screen-view",
     "text-size",
@@ -477,6 +477,8 @@ const DOCUMENT_ACTIONS: [&str; 121] = [
     "insert-toc-in",
     "update-toc",
     "insert-link",
+    "edit-link",
+    "remove-link",
     "insert-bookmark",
     "find",
     "find-replace",
@@ -2274,6 +2276,8 @@ impl DocumentWindow {
             change: !editor.changes_at_selection().is_empty(),
             pages: editor.page_count(),
             templates: editor.editing_page_templates(),
+            link: !cells && editor.has_link(),
+            merge_text: text && !cells && editor.selection_has_merge_field(),
             phonetic: text && editor.phonetic_guide().is_some(),
             merge_fields: editor.has_merge_fields(),
             // shortcut: reads every run of the selection, linear, keep a
@@ -5765,7 +5769,11 @@ impl DocumentWindow {
             .is_some_and(|e| e.selected_cells().is_some());
         let menu = match ContextKind::of(&state, cells) {
             ContextKind::Text => {
-                let menu = context_menu(self.profile, &self.inspector.text().styles_menu());
+                let menu = context_menu(
+                    self.profile,
+                    &self.inspector.text().styles_menu(),
+                    state.link,
+                );
                 fill_guesses(&menu.guesses, mistake);
                 fill_hyphenation(&menu.hyphenation, editor.as_ref());
                 fill_change(&menu.change, editor.as_ref());
@@ -6072,7 +6080,7 @@ impl ContextKind {
 /// the sections that are filled as it opens: the guesses of a mistake,
 /// hyphenation, the field at the cursor, and the tracked change at the
 /// selection.
-fn context_menu(profile: &Profile, styles: &gio::Menu) -> ContextMenu {
+fn context_menu(profile: &Profile, styles: &gio::Menu, link: bool) -> ContextMenu {
     let menu = gio::Menu::new();
     // The guesses for a misspelled word or a mistake, filled when the
     // menu opens on one (TXT-10, TXT-11).
@@ -6105,7 +6113,7 @@ fn context_menu(profile: &Profile, styles: &gio::Menu) -> ContextMenu {
     menu.append_section(None, &tools);
     let add = gio::Menu::new();
     // Named as the menu of Pages names them, and as mockup 66 draws them.
-    add.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+    link_items(&add, link);
     if profile.writes() {
         add.append_item(&commands::item_as(
             "win.insert-bookmark",
@@ -6143,6 +6151,17 @@ struct ContextMenu {
     hyphenation: gio::Menu,
     field: gio::Menu,
     change: gio::Menu,
+}
+
+/// Adds to a context menu the item of the link: Add Link, or Edit Link and
+/// Remove Link where there is one (PS-2120, NS-0219, KS-0182).
+fn link_items(menu: &gio::Menu, link: bool) {
+    if link {
+        menu.append_item(&commands::item("win.edit-link"));
+        menu.append_item(&commands::item("win.remove-link"));
+    } else {
+        menu.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+    }
 }
 
 /// Fills the section of the context menu with Accept and Reject Change
@@ -6251,7 +6270,7 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
     let placing = objects::placing_menu();
     let link = gio::Menu::new();
     if links {
-        link.append_item(&commands::item_as("win.insert-link", &tr("Add _Link…")));
+        link_items(&link, state.link);
     }
     if slides {
         link.append_item(&commands::item_as(
@@ -7293,7 +7312,7 @@ mod tests {
         const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
         const SLIDES: Profile =
             crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
-        let text = context_menu(&PAGES, &gio::Menu::new()).menu;
+        let text = context_menu(&PAGES, &gio::Menu::new(), false).menu;
         assert!(has(&text, "win.paste-match-style") && has(&text, "win.insert-comment"));
         assert!(!has(&text, "win.undo") && !has(&text, "win.duplicate-objects"));
         let cells = cells_menu(&PAGES);
@@ -7340,7 +7359,7 @@ mod tests {
         assert!(has(&page, "win.select-all") && !has(&page, "win.cut"));
         // Desk Slides comments a text and, as its mockup 66 draws it, an
         // object (S158). Bookmarks are of Desk Writer.
-        let slide = context_menu(&SLIDES, &gio::Menu::new()).menu;
+        let slide = context_menu(&SLIDES, &gio::Menu::new(), false).menu;
         assert!(has(&slide, "win.insert-comment") && !has(&slide, "win.insert-bookmark"));
         assert!(has(&objects_menu(&SLIDES, &shapes), "win.insert-comment"));
         assert!(!has(&objects, "win.insert-comment"));
@@ -7355,8 +7374,13 @@ mod tests {
         let styles = gio::Menu::new();
         styles.append(Some("Body"), Some("win.paragraph-style(0)"));
         const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
-        let text = context_menu(&PAGES, &styles).menu;
+        let text = context_menu(&PAGES, &styles, false).menu;
         assert!(has(&text, "win.look-up-dictionary") && has(&text, "win.paragraph-style"));
+        // A link has Edit Link and Remove Link in the place of Add Link
+        // (B-169 AC-13).
+        let linked = context_menu(&PAGES, &styles, true).menu;
+        assert!(has(&linked, "win.edit-link") && has(&linked, "win.remove-link"));
+        assert!(!has(&linked, "win.insert-link") && !has(&text, "win.edit-link"));
         assert!(!has(&text, "win.look-up-web") && !has(&text, "win.look-up-wikipedia"));
         assert!(has(&edit_menu(), "win.look-up-web") && has(&edit_menu(), "win.look-up-wikipedia"));
         // Objects: Delete for any, Replace Image… for an image alone.

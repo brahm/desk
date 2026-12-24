@@ -248,9 +248,9 @@ NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the wa
 NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Copy Style, inactive	planned	rule	-	-
 NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Paste Style, inactive	planned	rule	-	-
 NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	-	planned	rule	-	NOBJ-06 has the webpage and the email; the key was not read on the screen
-NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	Takes the place of Add Link when the selection has a link, and opens the popover of the link; Remove Link is the item after it
-NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
+NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). Links in cells come with T093
+NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Context menu > Edit Link…	same	test	-	B-169 AC-13
+NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Remove Link	same	test	-	B-169 AC-13
 NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text
 NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	-
 NS-0223	Format	Advanced > Create Table Style	-	In	NEST-06 T068	mapped	C4	-	planned	rule	-	-
@@ -1220,10 +1220,10 @@ NS-1164	Context menu: chart	Cut, Copy, Paste, Duplicate, Lock	-	In	NGRF-08 NOBJ-
 NS-1165	Context menu: chart	Copy as PDF, which pastes as an image	-	In	NXVI-57 T117	added	C5	-	planned	rule	-	-
 NS-1166	Context menu: chart	Show Title, Hide Legend, Show Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
 NS-1167	Context menu: shape, text, image	Shape: Bring to Front, Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock	-	In	NOBJ-12 T172	mapped	C2	Context menu of objects, with the submenus of Arrange	same	test	-	B-168 AC-13
-NS-1168	Context menu: shape, text, image	Shape: Add Link	-	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
+NS-1168	Context menu: shape, text, image	Shape: Add Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Add Link…	same	test	-	One item, and the kinds in the popover, as mockup 66 draws it
 NS-1169	Context menu: shape, text, image	Shape: Make Editable; Break Apart; Save to My Shapes	-	In	NOBJ-10 NXVI-72 NXVI-73 T160 T161	added	C2	Context menu > Arrange: Make Editable, Break Apart, Save to My Shapes…	same	test	-	B-168 AC-13
 NS-1170	Context menu: shape, text, image	Text selected: Look Up, Translate	-	Out	T152 T178	-	-	-	out	rule	-	-
-NS-1171	Context menu: shape, text, image	Text selected: Cut, Copy, Paste; Add Link	-	In	NOBJ-01 NOBJ-06 T132 T154	mapped	C3	-	planned	rule	-	-
+NS-1171	Context menu: shape, text, image	Text selected: Cut, Copy, Paste; Add Link	-	In	NOBJ-01 NOBJ-06 T132 T154	mapped	C3	Context menu > Add Link…	same	test	-	One item, and the kinds in the popover, as mockup 66 draws it
 NS-1172	Context menu: shape, text, image	Text selected: Speech; AutoFill; Services	-	NA	-	-	-	-	n/a	rule	-	Of macOS
 NS-1173	Context menu: shape, text, image	Text selected: Show Writing Tools, Proofread, Rewrite; Add to Playground…	-	Out	T159 T179	-	-	-	out	rule	-	-
 NS-1174	Context menu: shape, text, image	Image: the items of a shape, and Add Link	-	In	NOBJ-12 NOBJ-06 T154 T172	mapped	C3 C2	Context menu of objects, with the submenus of Arrange, and Add Link	same	test	-	B-168 AC-13
@@ -1247,8 +1247,8 @@ NS-1753	Context menu: a style thumbnail	Chart style: the + asks Define chart sty
 NS-1731	Context menu: a style thumbnail	Object style, on a shape: a first item that applies the style of the shape with its default text; Apply Shape Style Only; Redefine Style from Selection; Create Style from Image; Delete Style	-	In	NXVI-77 T169	added	C2	Menu of a sample: Apply, Redefine Style from Selection, Rename Style… and Delete Style	differs	test	B-300	The style holds no formatting of text, so Apply is Apply Shape Style Only; Create Style from Image is missing (B-300, C3)
 NS-1732	Context menu: a style thumbnail	Object style, on a movie: Apply Movie Style; Redefine Style from Selection; Delete Style	-	In	NOBJ-11 NXVI-77 T165 T169	added	C3	-	absent	code	B-126	A movie has no Movie Styles; they come with the styles, in C3
 NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	C2	The button New Style from Selection after the last style	differs	test	B-300	The samples do not change their order (B-300, C3)
-NS-1734	Link popover	A click on a text link, or on the round arrow badge at the lower right corner of an object with a link, opens a popover with the address, Edit and Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
-NS-1735	Link popover	Edit, and Add Link, show the popover of the link: Display (a text link alone), the Link menu (Webpage, Email, Phone Number, Sheet) and Remove	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
+NS-1734	Link popover	A click on a text link, or on the round arrow badge at the lower right corner of an object with a link, opens a popover with the address, Edit and Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	differs	test	B-316	Read on the Mac on 17 December. A click on a link of the text opens it (D-030). The badge of an object waits for its mockup
+NS-1735	Link popover	Edit, and Add Link, show the popover of the link: Display (a text link alone), the Link menu (Webpage, Email, Phone Number, Sheet) and Remove	-	In	NOBJ-06 NXVI-65 T154	added	C3	Popover of the link	same	test	-	Read on the Mac on 17 December. B-169 AC-13
 NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Address, and Follow Link
 NS-1737	Link popover	Email: To; Subject, optional; Compose Email	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: To, Subject, and Follow Link
 NS-1738	Link popover	Phone Number: Number; Call	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Phone Number, and Follow Link

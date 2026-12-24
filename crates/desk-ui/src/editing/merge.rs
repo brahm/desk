@@ -144,6 +144,26 @@ impl TextEditor {
         self.state.borrow().editor.document().has_merge_fields()
     }
 
+    /// Whether the selected text has a merge field, which Pages 16.0 makes
+    /// no link of (PS-2048).
+    pub fn selection_has_merge_field(&self) -> bool {
+        let (start, end) = self.selection().ordered();
+        let state = self.state.borrow();
+        let body = state.editor.document().body();
+        (start.paragraph..=end.paragraph).any(|index| {
+            let mut at = 0;
+            body.get(index).is_some_and(|paragraph| {
+                paragraph.runs().any(|run| {
+                    let from = at;
+                    at += run.len();
+                    let selected = (index > start.paragraph || at > start.offset)
+                        && (index < end.paragraph || from < end.offset);
+                    selected && matches!(run.attrs.field, Some(Some(Field::Merge { .. })))
+                })
+            })
+        })
+    }
+
     /// The names of the merge fields of a recipient in the document, in
     /// order and once each (B-080).
     pub fn merge_field_names(&self) -> Vec<String> {
@@ -297,7 +317,51 @@ impl TextEditor {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::text_nav::{Selection, Spot};
     use desk_model::FIELD_CHARACTER;
+
+    /// PS-2048 (B-169 AC-13).
+    #[test]
+    fn w102_text_with_a_merge_field_is_no_link() {
+        crate::with_gtk(|| {
+            let view = crate::view::DocumentView::new();
+            let editor = TextEditor::new(&view, Document::new_word_processing());
+            editor.replace_selection("Typing", "Dear ");
+            editor.insert_merge_field("Name", false);
+            editor.replace_selection("Typing", " and all");
+            let field = "Dear ".len()..("Dear ".len() + FIELD_CHARACTER.len_utf8());
+            for (from, to, has) in [
+                (0, field.start, false),
+                (0, field.end, true),
+                (field.start, field.end, true),
+                (field.end, field.end + 4, false),
+            ] {
+                editor.select(Selection {
+                    anchor: Spot::new(0, from),
+                    focus: Spot::new(0, to),
+                });
+                assert_eq!(editor.selection_has_merge_field(), has, "{from} to {to}");
+            }
+            for (merge_text, on) in [(true, false), (false, true)] {
+                let state = crate::commands::State {
+                    text: true,
+                    in_text: true,
+                    merge_text,
+                    ..Default::default()
+                };
+                assert_eq!(crate::commands::When::Link.holds(&state), on);
+            }
+            // Nor are the cells of a table.
+            let cells = crate::commands::State {
+                text: true,
+                in_text: true,
+                objects: 1,
+                rows: 1,
+                ..Default::default()
+            };
+            assert!(!crate::commands::When::Link.holds(&cells));
+        });
+    }
 
     #[test]
     fn mal_01_mal_04_the_preview_fills_the_sender_fields_that_no_card_filled() {
