@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give a picture that repeats as a fill its scale (B-124) (#570)
 * Give the threads of text boxes the marks and the menu of Pages (#569)
 * Prove the objects of C2 on a sheet and on a slide (#568)
 * Adjust a large photo as fast as the slider moves (#567)

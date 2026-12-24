@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Give a picture that repeats as a fill its scale (B-124) (#570)
+
+##### What this changes
+
+A picture that fills with Tile has a scale, as in Pages 16.0.
+
+- The row Scale is under Image Size, with a slider from 10 to 400 % and a field. It shows for a shape, for the background of a section and for letters.
+- ODF keeps the scale. An object and a page have the standard size of the picture, which other programs read. Letters have `desk:text-fill-image-scale`.
+- Desk now reads the size of a repeated picture that LibreOffice or another program wrote. It was left out before.
+- 21 rows of the survey of Pages and one of Numbers that were still open under B-124 have their verdict, or the backlog row that builds them.
+
+##### Inventory rows and decisions
+
+- OBJ-42 and PXV-04 (picture fills): `docs/specs/B-124-shapes-and-lines.md`, AC-52 to AC-54.
+- B-304 is new. B-259 and B-283 have more to do.
+
+##### Decisions assumed
+
+- D-146: the scale goes from 10 to 400 % and starts at 100 %, one point for each pixel. The rows of the menus about smart annotations go to B-259. One switch to optimize movies and sounds takes the place of the two in the settings of Pages, as in Desk Slides.
+
+##### How it was tested
+
+- Three tests cover the criteria: the drawing, the ODF file and the rows of the pane. The new sample file is valid ODF 1.3.
+- The row was used in Desk Writer under Xvfb with the ready fill Linen.
+- The unit tests, the tests of the formats, the layout and the drawing, the 13 interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Low. A file of an earlier Desk has no size for a repeated picture and opens as it did. A file of another program that gives one now shows it.
+
+##### Left undone
+
+- Copy as PDF of a chart and the shadow of its lines, areas and points moved from C2 to C5 (B-304).
+- The commands about smart annotations moved from C2 to W7 (B-259).
+- How far the slider of Pages goes is still to be read on the Mac, in C2 (B-283).
+- What an equation in the line of the text has in its panes is still to be read on the Mac, in C2 (B-295).
+
+##### Records updated
+
+The surveys of Pages and Numbers, `docs/decisions.md`, `docs/odf-extensions.md`, the specification, the plan of C2, the backlog, and the records of the pull request before.
+
 #### Give the threads of text boxes the marks and the menu of Pages (#569)
 
 ##### What this changes
