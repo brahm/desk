@@ -227,6 +227,8 @@ pub enum When {
     Connection,
     /// One image and nothing else is selected: Mask with Shape.
     Image,
+    /// One movie and nothing else is selected: Replace Movie….
+    Movie,
     /// One image, or an image and a shape that can become its mask, are
     /// selected: Edit Mask.
     Mask,
@@ -335,6 +337,7 @@ impl When {
             When::Close => state.closes,
             When::Compound => !state.inside && state.compound > 0,
             When::Connection => state.connections > 0,
+            When::Movie => state.objects == 1 && state.media == 1 && state.sounds == 0,
             When::Image => state.objects == 1 && state.images == 1,
             When::Mask => {
                 state.images == 1
@@ -996,14 +999,17 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("Dupl_icate"))
     .when(When::Object),
-    // Delete and Replace Image… of the context menu of objects, as
-    // mockups 66 draw it (B-248).
+    // Delete, Replace Image… and Replace Movie… of the context menu of
+    // objects, as mockups 66 draw it (B-248, B-124-media).
     Command::run("win.delete-objects", "", &[], Objects, Nothing)
         .label(n_("_Delete"))
         .when(When::Object),
     Command::run("win.replace-image", "", &[], Objects, Nothing)
         .label(n_("Replace _Image…"))
         .when(When::Image),
+    Command::run("win.replace-movie", "", &[], Objects, Nothing)
+        .label(n_("Replace Mo_vie…"))
+        .when(When::Movie),
     // Ctrl+Shift+V is Paste Special in GNOME, so Choose… of Pages moves to
     // Ctrl+Alt+P, for picture.
     Command::run(

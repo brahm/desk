@@ -9,12 +9,12 @@
 //! In the Flatpak, the folders of the user are open to it read only; a
 //! folder added comes through the portal of the file chooser.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use gtk::{gdk, gio, glib};
+use gtk::{gdk, gdk_pixbuf, gio, glib};
 
 use crate::i18n::tr;
 
@@ -26,6 +26,11 @@ const MOST: usize = 2_000;
 
 /// How large the pictures of the photos and movies are, in pixels.
 const TILE: i32 = 96;
+
+/// The most pixels that a photo has for the browser to show it; a larger
+/// one has the icon of its kind. A small file can say that it has billions
+/// of them, and all are in memory while it is read (B-188).
+const MOST_PIXELS: i64 = 100_000_000;
 
 /// A kind of media, a page of the browser.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -274,6 +279,74 @@ fn file_name(path: &str) -> String {
         .map_or_else(|| path.to_owned(), |n| n.to_string_lossy().into_owned())
 }
 
+/// The photo of a file at `side` pixels at most, its right way up; none
+/// for a file that is no picture or has more than [`MOST_PIXELS`]. It runs
+/// away from the thread of the window.
+fn thumbnail(path: &Path, side: i32) -> Option<gdk::MemoryTexture> {
+    let (_, width, height) = gdk_pixbuf::Pixbuf::file_info(path)?;
+    if i64::from(width) * i64::from(height) > MOST_PIXELS {
+        return None;
+    }
+    // A picture smaller than the tile keeps its size.
+    let side = side.min(width.max(height));
+    let photo = gdk_pixbuf::Pixbuf::from_file_at_scale(path, side, side, true).ok()?;
+    let photo = photo.apply_embedded_orientation().unwrap_or(photo);
+    let format = if photo.has_alpha() {
+        gdk::MemoryFormat::R8g8b8a8
+    } else {
+        gdk::MemoryFormat::R8g8b8
+    };
+    Some(gdk::MemoryTexture::new(
+        photo.width(),
+        photo.height(),
+        format,
+        &photo.read_pixel_bytes(),
+        photo.rowstride() as usize,
+    ))
+}
+
+/// The photos that wait to be read, one at a time and the last asked for
+/// first, as those are the ones on the screen.
+#[derive(Default)]
+struct Reading {
+    waiting: RefCell<Vec<(gtk::Box, glib::GString)>>,
+    running: Cell<bool>,
+}
+
+impl Reading {
+    /// Reads the photo at `path` for `tile`, unless the tile shows another
+    /// file when its turn comes.
+    fn ask(self: &Rc<Self>, tile: gtk::Box, path: glib::GString) {
+        self.waiting.borrow_mut().push((tile, path));
+        if self.running.replace(true) {
+            return;
+        }
+        let this = self.clone();
+        glib::spawn_future_local(async move {
+            loop {
+                let next = this.waiting.borrow_mut().pop();
+                let Some((tile, path)) = next else { break };
+                let shows = |tile: &gtk::Box| tile.tooltip_text().as_ref() == Some(&path);
+                if !shows(&tile) {
+                    continue;
+                }
+                // A tile grows by up to a half to fill its row.
+                let side = TILE * 3 / 2 * tile.scale_factor();
+                let file = PathBuf::from(path.as_str());
+                let read = gio::spawn_blocking(move || thumbnail(&file, side));
+                if let Ok(Some(photo)) = read.await
+                    && shows(&tile)
+                    && let Some(picture) = tile.first_child().and_downcast::<gtk::Picture>()
+                {
+                    picture.set_content_fit(gtk::ContentFit::Contain);
+                    picture.set_paintable(Some(&photo));
+                }
+            }
+            this.running.set(false);
+        });
+    }
+}
+
 /// A page of the browser for a kind, with the widget that shows it.
 fn page(kind: Kind, insert: Rc<dyn Fn(&gio::File)>) -> (Rc<Page>, gtk::Widget) {
     let files = gtk::StringList::new(&[]);
@@ -298,6 +371,7 @@ fn page(kind: Kind, insert: Rc<dyn Fn(&gio::File)>) -> (Rc<Page>, gtk::Widget) {
     }
     let model = gtk::FilterListModel::new(Some(files.clone()), Some(filter.clone()));
     let selection = gtk::SingleSelection::new(Some(model));
+    let reading = Rc::new(Reading::default());
     let factory = gtk::SignalListItemFactory::new();
     factory.connect_setup(move |_, item| {
         let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
@@ -305,7 +379,6 @@ fn page(kind: Kind, insert: Rc<dyn Fn(&gio::File)>) -> (Rc<Page>, gtk::Widget) {
         };
         let tile = gtk::Box::new(gtk::Orientation::Vertical, 4);
         let picture = gtk::Picture::builder()
-            .content_fit(gtk::ContentFit::Contain)
             .width_request(TILE)
             .height_request(TILE)
             .build();
@@ -349,18 +422,18 @@ fn page(kind: Kind, insert: Rc<dyn Fn(&gio::File)>) -> (Rc<Page>, gtk::Widget) {
             return;
         };
         label.set_label(&file_name(&path));
+        let icon = gtk::IconTheme::for_display(&tile.display()).lookup_icon(
+            kind.icon(),
+            &[],
+            TILE / 2,
+            1,
+            gtk::TextDirection::None,
+            gtk::IconLookupFlags::empty(),
+        );
+        picture.set_content_fit(gtk::ContentFit::ScaleDown);
+        picture.set_paintable(Some(&icon));
         if kind == Kind::Photos && !path.to_lowercase().ends_with(".pdf") {
-            picture.set_filename(Some(path.as_str()));
-        } else {
-            let icon = gtk::IconTheme::for_display(&tile.display()).lookup_icon(
-                kind.icon(),
-                &[],
-                TILE / 2,
-                1,
-                gtk::TextDirection::None,
-                gtk::IconLookupFlags::empty(),
-            );
-            picture.set_paintable(Some(&icon));
+            reading.ask(tile, path);
         }
     });
     let grid = gtk::GridView::builder()
@@ -398,6 +471,34 @@ fn page(kind: Kind, insert: Rc<dyn Fn(&gio::File)>) -> (Rc<Page>, gtk::Widget) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b188_a_photo_is_read_at_the_size_of_its_tile_and_one_too_large_is_not() {
+        let root = std::env::temp_dir().join(format!("desk-thumbnails-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        // A PNG that says its size, with no more than its header.
+        let header = |width: u32, height: u32| {
+            let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+            png.extend(width.to_be_bytes());
+            png.extend(height.to_be_bytes());
+            png.extend([8, 2, 0, 0, 0]);
+            png
+        };
+        let photo = root.join("photo.png");
+        let surface = gtk::cairo::ImageSurface::create(gtk::cairo::Format::Rgb24, 640, 320);
+        let mut file = std::fs::File::create(&photo).unwrap();
+        surface.unwrap().write_to_png(&mut file).unwrap();
+        let read = thumbnail(&photo, TILE).unwrap();
+        assert_eq!((read.width(), read.height()), (96, 48));
+        let small = thumbnail(&photo, 2_000).unwrap();
+        assert_eq!((small.width(), small.height()), (640, 320));
+        let huge = root.join("huge.png");
+        std::fs::write(&huge, header(60_000, 60_000)).unwrap();
+        assert!(thumbnail(&huge, TILE).is_none());
+        std::fs::write(&huge, b"not a picture").unwrap();
+        assert!(thumbnail(&huge, TILE).is_none());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 
     #[test]
     fn int_14_the_browser_finds_the_media_of_each_kind_in_its_folders() {

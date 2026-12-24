@@ -145,12 +145,13 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         let every = crate::commands::State {
             shapes: 1,
             images: 1,
+            media: 1,
             text_box: true,
             ..Default::default()
         };
         let kinds: [(&str, &dyn Fn() -> gio::Menu); 3] = [
             ("cells", &|| cells_menu(profile)),
-            ("objects", &|| objects_menu(&every)),
+            ("objects", &|| objects_menu(profile, &every)),
             ("page", &|| page_menu(profile)),
         ];
         for (kind, menu) in kinds {

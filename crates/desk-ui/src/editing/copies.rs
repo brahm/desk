@@ -11,7 +11,7 @@
 
 use std::cell::RefCell;
 
-use desk_model::{Anchor, Length, NodeId, Object, ObjectKind, Story};
+use desk_model::{Anchor, Edit, Length, NodeId, Object, ObjectKind, Story};
 use gtk::gdk;
 use gtk::prelude::*;
 
@@ -427,35 +427,26 @@ impl TextEditor {
 
     /// Puts copies of the selected objects a little lower and to the
     /// right, in front of the others, and selects them (Edit ▸ Duplicate,
-    /// OBJ-22). Objects in the line of the text are not duplicated.
+    /// OBJ-22). The copy of one in the line of the text stands after it.
     pub fn duplicate_objects(&self) {
         let offset = Length::from_pt(COPY_OFFSET);
-        self.duplicate_objects_by("Duplicate", offset, offset);
+        self.arrange_objects("Duplicate", |edit, ids| {
+            edit.duplicate_objects(ids, offset, offset).map(Some)
+        });
     }
 
-    /// Puts copies of the selected objects at a distance from them, in
-    /// front of the others, and selects them, as one change with a name:
-    /// Duplicate, or Nudge for the arrows with Alt (OBJ-22).
-    pub(super) fn duplicate_objects_by(&self, name: &str, dx: Length, dy: Length) {
-        let ids: Vec<NodeId> = {
-            let state = self.state.borrow();
-            let document = state.editor.document();
-            state
-                .objects
-                .iter()
-                .copied()
-                .filter(|&id| {
-                    document
-                        .objects()
-                        .get(id)
-                        .is_some_and(|o| o.anchor != Anchor::InText)
-                })
-                .collect()
+    /// Leaves copies of the selected objects at a distance from them, as an
+    /// arrow with Alt does (OBJ-22). Those in the line of the text stay, as
+    /// an arrow does not move them.
+    pub(super) fn nudge_copies(&self, dx: Length, dy: Length) {
+        let floating = |edit: &Edit, id: &NodeId| {
+            let object = edit.document().objects().get(*id);
+            object.is_some_and(|o| o.anchor != Anchor::InText)
         };
-        if ids.is_empty() {
-            return;
-        }
-        self.arrange_objects(name, |edit, _| {
+        self.arrange_objects("Nudge", |edit, ids| {
+            let ids: Vec<NodeId> = (ids.iter().copied())
+                .filter(|id| floating(edit, id))
+                .collect();
             edit.duplicate_objects(&ids, dx, dy).map(Some)
         });
     }
@@ -718,6 +709,45 @@ mod tests {
             // One after the other, at the cursor.
             let text = &document.story_paragraphs(Story::TextBox(boxed))[0];
             assert_eq!(text.text().chars().count(), 2);
+        });
+    }
+
+    #[test]
+    fn b124_media_ac23_ctrl_d_copies_an_object_that_moves_with_the_text() {
+        crate::with_gtk(|| {
+            let mut editor = Editor::new(Document::new_word_processing());
+            let first = editor
+                .edit("Movie", |edit| {
+                    let at =
+                        desk_model::Position::new(edit.document().body().get(0).unwrap().id(), 0);
+                    let at = edit.insert_text(at, "aé")?;
+                    let id = edit.new_id();
+                    let kind = ObjectKind::Shape(Shape::Rectangle);
+                    let object = Object::new(id, kind, Frame::from_pt(0.0, 0.0, 20.0, 20.0));
+                    let before = desk_model::Position::new(at.paragraph, 1);
+                    edit.insert_object_in_text(before, object)?;
+                    Ok(id)
+                })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let text = TextEditor::new(&view, editor.document().clone());
+            text.select_objects(vec![first]);
+            text.duplicate_objects();
+            let copy = text.selected_objects();
+            assert!(copy.len() == 1 && copy != [first]);
+            let marks = |text: &TextEditor| {
+                let marks = desk_model::marks_in(
+                    &text.document().body().iter().cloned().collect::<Vec<_>>(),
+                );
+                marks.iter().map(|(id, _)| *id).collect::<Vec<_>>()
+            };
+            assert_eq!(marks(&text), [first, copy[0]]);
+            text.undo();
+            assert_eq!(marks(&text), [first]);
+            // An arrow with Alt moves nothing in the text, nor copies it.
+            text.select_objects(vec![first]);
+            text.nudge_copies(desk_model::Length::ZERO, desk_model::Length::ZERO);
+            assert_eq!(marks(&text), [first]);
         });
     }
 

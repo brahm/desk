@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Record a sound, and edit the recording later (#560)
+
+##### What this changes
+
+Record Audio now follows mockup 271, in Desk Writer, Desk Tables and Desk Slides, and a recording can be edited after it is in the document. This is the third pull request of part 7 of C2.
+
+- While it records, the window shows the time and a waveform that grows. One button records and stops.
+- After it, Play plays from the red line. Two handles choose a part of the recording.
+- Trim keeps the part, Delete takes it out, and Record Again records it anew. With no part chosen, Record Again records from the red line on.
+- Insert puts the recording on the page as a sound named Audio Recording.
+- The Sound tab of a recording has Edit Recording, which opens the same window. The change is one step to undo, and the sound keeps its volume, its repeat and its description.
+- The Tab key and the arrows move the handles and the line.
+
+It also fixes the markers of the levels in Adjust Image. A screen reader did not say their values, because GTK gives them only for widgets of one kind. The markers and the handles are now of that kind.
+
+##### Inventory rows and decisions
+
+- T165 and S118 are done. In the surveys, 2 rows of Pages, 6 of Numbers and 2 of Keynote are now the same as the original, or different by a decision.
+- `docs/specs/B-124-media.md` gains AC-15 to AC-21.
+- B-293 is new.
+
+##### Decisions assumed
+
+- D-139: one window in place of the panel and the sheet of iWork, as the approved mockup draws it. What is recorded again takes the place of the part, whatever its length. A recording is a WAVE file that names Desk Record Audio as the program that made it.
+
+##### How it was tested
+
+- New tests record from a test tone, play, trim, delete, record a part again, and check a microphone that fails.
+- New tests check the file of a recording, also when it is cut, coded in another way or made by another program.
+- The new scenario `edited_recording` of Desk Writer trims a recording with the keyboard and reads the saved file.
+- The window was captured in each state and compared with mockups 271 and 208.
+- The unit tests, the 60 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low to medium. The machines of the tests have no microphone, so the recording was tested with a tone in its place.
+
+##### Left undone
+
+- What Record Audio of iWork 16.0 does where its guide does not say waits for the Mac, still in C2 (B-293).
+- A recording made with an earlier build does not have Edit Recording, as its file does not say what made it.
+- The context menus of a movie and a sound come next in part 7, in C2.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the component table, the inventory, the backlog, the three surveys, the shared functions, the manual in both languages, four strings in 39 languages, and the records of the pull request before.
+
 #### Play a movie or a sound in its place on the page (#559)
 
 ##### What this changes

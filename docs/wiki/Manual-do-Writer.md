@@ -455,7 +455,7 @@ Abra *Menu principal › Exportar para* e escolha o formato. A janela tem uma ab
 
 ### Reduzir o tamanho de um documento
 
-Um documento com muitas imagens e filmes pode ficar grande. *Menu principal › Reduzir tamanho do arquivo* diminui as imagens grandes, tira as partes de filmes e sons cortados que não tocam e codifica os filmes de novo no tamanho que você escolher. Ele mostra o tamanho que o arquivo vai ter, e pode reduzir uma cópia em vez do original.
+Um documento com muitas imagens e filmes pode ficar grande. *Menu principal › Reduzir tamanho do arquivo* diminui as imagens grandes, tira as partes de filmes e sons cortados que não tocam e codifica os filmes de novo no tamanho que você escolher. Ele mostra o tamanho que o arquivo vai ter, e pode reduzir uma cópia em vez do original. Na próxima vez, ele abre com as escolhas que você fez.
 
 ### Mudar o tipo de documento
 

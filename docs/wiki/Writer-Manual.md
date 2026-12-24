@@ -455,7 +455,7 @@ Open *Main Menu › Export To* and choose the format. The dialog has a tab for e
 
 ### Reducing the size of a document
 
-A document with many pictures and movies can grow large. *Main Menu › Reduce File Size* makes large pictures smaller, removes the parts of trimmed movies and sounds that do not play, and encodes movies again in the size you choose. It shows the size the file will have, and can reduce a copy instead.
+A document with many pictures and movies can grow large. *Main Menu › Reduce File Size* makes large pictures smaller, removes the parts of trimmed movies and sounds that do not play, and encodes movies again in the size you choose. It shows the size the file will have, and can reduce a copy instead. The next time, it opens with the choices you made.
 
 ### Changing the kind of document
 

@@ -82,6 +82,11 @@ impl Document {
     }
 }
 
+/// The position after a mark.
+fn after_mark(at: Position) -> Position {
+    Position::new(at.paragraph, at.offset + FIELD_CHARACTER.len_utf8())
+}
+
 /// The marks of objects in paragraphs, in order: the object and the
 /// position of its mark.
 pub fn marks_in(paragraphs: &[Paragraph]) -> Vec<(NodeId, Position)> {
@@ -370,6 +375,39 @@ impl Edit {
         Ok(())
     }
 
+    /// Puts a copy of an object of the text after it, in its line or in its
+    /// cell, and returns its identifier (B-124-media AC-23). An object that
+    /// no text holds has none.
+    pub(crate) fn duplicate_in_text(
+        &mut self,
+        object: &Object,
+    ) -> Result<Option<NodeId>, ModelError> {
+        let document = self.document();
+        let cell = document.cell_object_marks().get(&object.id).copied();
+        let mark = document.object_mark(object.id);
+        let story = document.story_object_marks().get(&object.id).copied();
+        if cell.is_none() && mark.is_none() && story.is_none() {
+            return Ok(None);
+        }
+        let mut objects = vec![Object {
+            anchor: document.anchor_on(0),
+            locked: false,
+            ..object.clone()
+        }];
+        objects.extend(document.objects_in_texts_of(&objects));
+        let Some(&copy) = self.add_copies(&objects)?.first() else {
+            return Ok(None);
+        };
+        if let Some((table, at)) = cell {
+            self.put_object_in_cell(copy, table, at)?;
+        } else if let Some(at) = mark {
+            self.put_object_in_text(copy, after_mark(at))?;
+        } else if let Some((story, at)) = story {
+            self.edit_story(story, |edit| edit.put_object_in_text(copy, after_mark(at)))?;
+        }
+        Ok(Some(copy))
+    }
+
     /// Takes an object out of the text to float at a frame and an anchor,
     /// as where it was drawn. A locked object stays where it is.
     pub fn float_object(
@@ -616,6 +654,14 @@ mod tests {
             editor.document().objects().get(copied[0]).unwrap().anchor,
             Anchor::InText
         );
+        // A copy of the object alone stands after it in the cell.
+        let alone = editor
+            .edit("Duplicate", |edit| {
+                edit.duplicate_objects(&[inner], Length::ZERO, Length::ZERO)
+            })
+            .unwrap();
+        assert_eq!(in_cell(&editor, table, (1, 0)), [inner, alone[0]]);
+        editor.undo().unwrap();
         // Deleting the copy deletes its object, and only it.
         editor
             .edit("Delete", |edit| edit.delete_objects(&copies))
@@ -757,6 +803,39 @@ mod tests {
             })
             .unwrap();
         (editor, id)
+    }
+
+    #[test]
+    fn b124_media_ac23_the_copy_of_an_object_in_a_text_follows_it() {
+        let (mut editor, boxed) = with_text_box();
+        let story = Story::TextBox(boxed);
+        let (inner, copies) = editor
+            .edit("Duplicate", |edit| {
+                let object = shape(edit.new_id());
+                let inner = object.id;
+                edit.edit_story(story, |edit| {
+                    let end = edit.insert_text(edit.document().start(), "before")?;
+                    let end = edit.insert_object_in_text(end, object)?;
+                    edit.insert_text(end, "after")
+                })?;
+                let ids = [inner, boxed];
+                Ok((
+                    inner,
+                    edit.duplicate_objects(&ids, Length::ZERO, Length::ZERO)?,
+                ))
+            })
+            .unwrap();
+        let document = editor.document();
+        let marks = marks_in(&document.story_paragraphs(story));
+        let size = FIELD_CHARACTER.len_utf8();
+        let paragraph = document.story_paragraphs(story)[0].id();
+        let at = |offset| Position::new(paragraph, offset);
+        assert_eq!(copies.len(), 2);
+        assert_eq!(marks, [(inner, at(6)), (copies[1], at(6 + size))]);
+        assert_eq!(
+            document.objects().get(copies[1]).unwrap().anchor,
+            Anchor::InText
+        );
     }
 
     #[test]

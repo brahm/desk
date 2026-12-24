@@ -862,22 +862,26 @@ impl Edit {
 
     /// Adds copies of objects moved by `dx` across and `dy` down, as
     /// Duplicate does, and returns their identifiers, from back to front
-    /// (OBJ-22). Those of an object inside a group are out of it.
+    /// (OBJ-22). Those of an object inside a group are out of it, and the
+    /// copy of one in the text stands after it there (B-124-media AC-23).
     pub fn duplicate_objects(
         &mut self,
         ids: &[NodeId],
         dx: Length,
         dy: Length,
     ) -> Result<Vec<NodeId>, ModelError> {
-        let mut objects: Vec<Object> = self
-            .chosen(ids)?
-            .iter()
-            .map(|o| translated(o, dx, dy))
-            .collect();
+        let chosen = self.chosen(ids)?;
+        let (in_text, floating): (Vec<Object>, Vec<Object>) =
+            chosen.into_iter().partition(|o| o.anchor == Anchor::InText);
+        let mut objects: Vec<Object> = floating.iter().map(|o| translated(o, dx, dy)).collect();
         // With the objects in their texts (W106).
         let nested = self.document().objects_in_texts_of(&objects);
         objects.extend(nested);
-        self.add_copies(&objects)
+        let mut copies = self.add_copies(&objects)?;
+        for object in in_text {
+            copies.extend(self.duplicate_in_text(&object)?);
+        }
+        Ok(copies)
     }
 
     /// Groups objects into one, where the frontmost of them was, and

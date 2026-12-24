@@ -3302,7 +3302,7 @@ impl TextEditor {
                 return;
             }
             if copy {
-                self.duplicate_objects_by("Nudge", dx, dy);
+                self.nudge_copies(dx, dy);
             } else {
                 self.arrange_objects("Move", |edit, ids| {
                     edit.move_objects(ids, dx, dy).map(|()| None)

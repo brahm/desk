@@ -1860,9 +1860,29 @@ def reduced_movie(work):
             "the reduced movie is saved smaller (OBJ-20)",
             0 < len(saved) < len(movie.read_bytes()) and saved[4:8] == b"ftyp",
         )
+        kept_choices(app)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
+
+
+def kept_choices(app):
+    """Reduce File Size opens with the choices of the last time that it
+    reduced a file, and not with those of a window cancelled (B-124-media
+    AC-24)."""
+
+    def images():
+        return showing_named(app, "Reduce Large Images")
+
+    for button, before in (("Cancel", True), ("Reduce This File", True), ("Cancel", False)):
+        activate("reduce-file-size")
+        row = wait_for("Reduce Large Images", images)
+        check(f"Reduce Large Images is {'on' if before else 'off'} (B-268)", checked(row) == before)
+        if before:
+            press("alt+i")
+            wait_for("Reduce Large Images turned off", lambda: not checked(images()))
+        showing_named(app, button).do_action(0)
+        wait_for("the window to close", lambda: images() is None)
 
 
 def media_browser(work):
