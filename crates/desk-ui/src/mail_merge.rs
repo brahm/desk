@@ -22,10 +22,10 @@ use desk_contacts::{Records, SourceError};
 use desk_model::{Document, MergeSource};
 use gtk::{gio, glib};
 
-use crate::compact;
 use crate::editing::{Format, MergePreview, TextEditor};
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
+use crate::rows;
 
 /// The fields of a contact that the menus offer first, in the order of
 /// Pages 15.4, before More Fields: Name is its Full Name.
@@ -191,17 +191,17 @@ pub fn insert_menu() -> gio::Menu {
 
 /// The Mail Merge group of the Document tab.
 pub struct MailMergeGroup {
-    group: compact::Group,
-    source: compact::ActionRow,
-    table: compact::ComboRow,
+    group: rows::Group,
+    source: rows::ActionRow,
+    table: rows::ComboRow,
     fields: gtk::MenuButton,
     /// Match Fields: the field of the source for each merge field.
     matching: gtk::Button,
-    preview: compact::SwitchRow,
+    preview: rows::SwitchRow,
     record: gtk::Label,
     previous: gtk::Button,
     next: gtk::Button,
-    stepper: compact::ActionRow,
+    stepper: rows::ActionRow,
     merge: gtk::Button,
     /// The records of the source last read, with the source.
     records: RefCell<Option<(MergeSource, Rc<Records>)>>,
@@ -251,11 +251,11 @@ impl MailMergeGroup {
                 }
             });
         });
-        let source = compact::ActionRow::builder()
+        let source = rows::ActionRow::builder()
             .title(tr("Populate With"))
             .build();
         source.add_suffix(&choose);
-        let table = compact::ComboRow::builder()
+        let table = rows::ComboRow::builder()
             .title(tr("Table"))
             .visible(false)
             .build();
@@ -263,7 +263,7 @@ impl MailMergeGroup {
             .label(tr("Add"))
             .valign(gtk::Align::Center)
             .build();
-        let add = compact::ActionRow::builder()
+        let add = rows::ActionRow::builder()
             .title(tr("Add Merge Field"))
             .build();
         add.add_suffix(&fields);
@@ -272,11 +272,9 @@ impl MailMergeGroup {
             .valign(gtk::Align::Center)
             .sensitive(false)
             .build();
-        let matches = compact::ActionRow::builder()
-            .title(tr("Match Fields"))
-            .build();
+        let matches = rows::ActionRow::builder().title(tr("Match Fields")).build();
         matches.add_suffix(&matching);
-        let preview = compact::SwitchRow::builder().title(tr("Preview")).build();
+        let preview = rows::SwitchRow::builder().title(tr("Preview")).build();
         let previous = gtk::Button::builder()
             .icon_name("go-previous-symbolic")
             .tooltip_text(tr("Previous Record"))
@@ -298,7 +296,7 @@ impl MailMergeGroup {
         let record = gtk::Label::builder()
             .css_classes(["numeric", "dim-label"])
             .build();
-        let stepper = compact::ActionRow::builder().title(tr("Record")).build();
+        let stepper = rows::ActionRow::builder().title(tr("Record")).build();
         stepper.add_suffix(&previous);
         stepper.add_suffix(&record);
         stepper.add_suffix(&next);
@@ -308,14 +306,14 @@ impl MailMergeGroup {
             .halign(gtk::Align::End)
             .css_classes(["suggested-action"])
             .build();
-        let group = compact::Group::builder().title(tr("Mail Merge")).build();
+        let group = rows::Group::builder().title(tr("Mail Merge")).build();
         group.add(&source);
         group.add(&table);
         group.add(&add);
         group.add(&matches);
         group.add(&preview);
         group.add(&stepper);
-        group.add_widget(&merge);
+        group.add(&merge);
         let this = Rc::new(Self {
             group,
             source,
@@ -390,7 +388,7 @@ impl MailMergeGroup {
     }
 
     /// The group.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &rows::Group {
         &self.group
     }
 

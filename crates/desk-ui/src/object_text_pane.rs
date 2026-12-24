@@ -30,11 +30,11 @@ use desk_model::{CharAttrs, Length};
 
 use crate::fonts::{Face, face_name, family_faces, nearest_face};
 
-use crate::compact;
 use crate::editing::Format;
 use crate::fill_rows::{FillRows, Kind};
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr};
+use crate::rows;
 
 /// The largest font size Pages takes, in points.
 const MAX_FONT_SIZE: f64 = 1638.0;
@@ -65,20 +65,20 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 
 /// The Font and Alignment groups of the Text tab of an object.
 pub struct ObjectTextGroups {
-    font: compact::Group,
-    alignment: compact::Group,
+    font: rows::Group,
+    alignment: rows::Group,
     /// The family, on the button that opens the Fonts popover.
     family: gtk::Button,
     family_label: gtk::Label,
     /// The faces of the family shown.
-    typeface: compact::ComboRow,
+    typeface: rows::ComboRow,
     /// The family whose faces `typeface` lists, and those faces.
     faces: RefCell<(String, Vec<Face>)>,
-    size: compact::SpinRow,
+    size: rows::SpinRow,
     /// The Advanced Options, hidden until rows go in.
-    advanced: compact::ExpanderRow,
+    advanced: rows::ExpanderRow,
     color: gtk::ColorDialogButton,
-    color_row: compact::ActionRow,
+    color_row: rows::ActionRow,
     /// The button of the Colors popover, which shows `color`.
     colors: gtk::MenuButton,
     /// The gradient or picture that fills the letters in place of their
@@ -86,14 +86,14 @@ pub struct ObjectTextGroups {
     fill: Rc<FillRows>,
     /// Whether a gradient runs across the whole page: "Apply gradient to
     /// entire page" of Pages 15.4 (W052).
-    fill_page: compact::SwitchRow,
-    list: compact::ComboRow,
+    fill_page: rows::SwitchRow,
+    list: rows::ComboRow,
     updating: Cell<bool>,
 }
 
 impl ObjectTextGroups {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let font = compact::Group::builder().title(tr("Font")).build();
+        let font = rows::Group::builder().title(tr("Font")).build();
         let family_label = gtk::Label::builder()
             .ellipsize(gtk::pango::EllipsizeMode::End)
             .max_width_chars(16)
@@ -105,18 +105,18 @@ impl ObjectTextGroups {
             .tooltip_text(tr("Fonts"))
             .build();
         labelled(&family, &tr("Font Family"));
-        let family_row = compact::ActionRow::builder().title(tr("Family")).build();
+        let family_row = rows::ActionRow::builder().title(tr("Family")).build();
         family_row.add_suffix(&family);
         font.add(&family_row);
-        let typeface = compact::ComboRow::builder()
+        let typeface = rows::ComboRow::builder()
             .title(tr("Typeface"))
             .model(&gtk::StringList::new(&[]))
             .build();
         font.add(&typeface);
 
-        let size = compact::SpinRow::with_range(1.0, MAX_FONT_SIZE, 1.0);
+        let size = rows::SpinRow::with_range(1.0, MAX_FONT_SIZE, 1.0);
         size.set_title(&tr("Size"));
-        size.set_unit(compact::Unit::Points, &tr("Points"));
+        size.set_unit(rows::Unit::Points, &tr("Points"));
         size.set_digits(0);
         font.add(&size);
 
@@ -133,7 +133,7 @@ impl ObjectTextGroups {
             labelled(&button, &tr(name));
             toggles.append(&button);
         }
-        let style_row = compact::ActionRow::builder().title(tr("Style")).build();
+        let style_row = rows::ActionRow::builder().title(tr("Style")).build();
         style_row.add_suffix(&toggles);
         font.add(&style_row);
 
@@ -146,9 +146,7 @@ impl ObjectTextGroups {
         ));
         color.set_valign(gtk::Align::Center);
         labelled(&color, &tr("Text Color"));
-        let color_row = compact::ActionRow::builder()
-            .title(tr("Text Color"))
-            .build();
+        let color_row = rows::ActionRow::builder().title(tr("Text Color")).build();
         // The Colors popover opens from the row (INT-16, step 2 of M+).
         let colors = crate::color_popover::button(&color, &tr("Text Color"));
         color_row.add_suffix(&colors);
@@ -172,18 +170,18 @@ impl ObjectTextGroups {
         for row in fill_rows {
             font.add(row);
         }
-        let fill_page = compact::SwitchRow::builder()
+        let fill_page = rows::SwitchRow::builder()
             .title(tr("Apply Gradient to Entire Page"))
             .subtitle(tr("The gradient stretches across the page"))
             .build();
         font.add(&fill_page);
-        let advanced = compact::ExpanderRow::builder()
+        let advanced = rows::ExpanderRow::builder()
             .title(tr("Advanced Options"))
             .build();
         advanced.set_visible(false);
         font.add(&advanced);
 
-        let alignment = compact::Group::builder().title(tr("Alignment")).build();
+        let alignment = rows::Group::builder().title(tr("Alignment")).build();
         let alignments = gtk::Box::builder()
             .css_classes(["linked"])
             .valign(gtk::Align::Center)
@@ -208,9 +206,7 @@ impl ObjectTextGroups {
             .build();
         labelled(&direction, &tr("Right to Left"));
         direction.set_action_name(Some("win.text-direction"));
-        let horizontal = compact::ActionRow::builder()
-            .title(tr("Horizontal"))
-            .build();
+        let horizontal = rows::ActionRow::builder().title(tr("Horizontal")).build();
         horizontal.add_suffix(&alignments);
         horizontal.add_suffix(&direction);
         alignment.add(&horizontal);
@@ -219,7 +215,7 @@ impl ObjectTextGroups {
             .map(|(_, name)| tr(name))
             .collect();
         let names: Vec<&str> = names.iter().map(String::as_str).collect();
-        let list = compact::ComboRow::builder()
+        let list = rows::ComboRow::builder()
             .title(tr("List"))
             .model(&gtk::StringList::new(&names))
             .build();
@@ -350,7 +346,7 @@ impl ObjectTextGroups {
     }
 
     /// The groups, to put in the Text tab.
-    pub fn groups(&self) -> [&compact::Group; 2] {
+    pub fn groups(&self) -> [&rows::Group; 2] {
         [&self.font, &self.alignment]
     }
 
@@ -368,7 +364,7 @@ impl ObjectTextGroups {
 
     /// Puts a row in the Advanced Options of the Font group, and shows
     /// them.
-    pub fn add_advanced(&self, row: &dyn compact::Row) {
+    pub fn add_advanced(&self, row: &dyn rows::Row) {
         self.advanced.add_row(row);
         self.advanced.set_visible(true);
     }

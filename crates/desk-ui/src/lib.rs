@@ -31,7 +31,6 @@ mod chart_styles;
 mod color_popover;
 pub mod commands;
 mod comments_page;
-mod compact;
 mod compose;
 mod contents_page;
 mod custom_format;
@@ -810,12 +809,10 @@ fn load_css() {
          .desk-thumb-section.selected { border-color: var(--accent-color); }\n\
          .desk-thumb-page { background-color: white; box-shadow: 1px 1.5px rgba(0, 0, 0, 0.12); }\n\
          .desk-thumb-page.selected { outline: 2px solid var(--accent-color); outline-offset: 2px; }\n\
-         .desk-compact-group { padding-top: 3px; padding-bottom: 3px; }\n\
-         .desk-compact-row { min-height: 30px; }\n\
          .desk-inspector-tabs toggle { padding: 0 4px; min-width: 0; }\n\
          .desk-inspector-tabs indicatorbin { padding: 0; margin: 0; }\n\
-         .desk-compact-row spinbutton, .desk-compact-row dropdown > button, \
-         .desk-compact-row entry { min-height: 26px; }\n\
+         .desk-plain-list > button { background: none; box-shadow: none; font-weight: normal; \
+         padding-left: 0; padding-right: 0; }\n\
          .desk-fill { padding: 3px; min-width: 0; min-height: 0; }\n\
          .desk-shapes { background: none; }\n\
          .desk-shapes > row { padding: 0; background: none; }\n\

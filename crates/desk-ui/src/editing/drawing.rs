@@ -578,21 +578,24 @@ impl TextEditor {
 }
 
 #[cfg(test)]
+impl TextEditor {
+    /// Draws a line through points of the first page, as a press and a
+    /// drag do.
+    pub(crate) fn draw_line(&self, line: &[(f64, f64)]) {
+        let (&(x, y), rest) = line.split_first().unwrap();
+        self.press_drawing_at(0, x, y, (0.0, 0.0));
+        if let Some(drawn) = self.state.borrow_mut().drawn.as_mut() {
+            drawn.line.extend_from_slice(rest);
+        }
+        self.end_drawing_drag();
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use desk_model::Document;
 
     use super::*;
-
-    /// Draws a line through points of the first page, as a press and a
-    /// drag do.
-    fn draw(editor: &TextEditor, line: &[(f64, f64)]) {
-        let (&(x, y), rest) = line.split_first().unwrap();
-        editor.press_drawing_at(0, x, y, (0.0, 0.0));
-        if let Some(drawn) = editor.state.borrow_mut().drawn.as_mut() {
-            drawn.line.extend_from_slice(rest);
-        }
-        editor.end_drawing_drag();
-    }
 
     fn drawings(editor: &TextEditor) -> Vec<Object> {
         let state = editor.state.borrow();
@@ -619,22 +622,19 @@ mod tests {
                 let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
                 editor.start_drawing();
                 assert!(editor.drawing_on());
-                draw(
-                    &editor,
-                    &[
-                        (100.0, 100.0),
-                        (200.0, 100.0),
-                        (200.0, 200.0),
-                        (100.0, 200.0),
-                        (100.0, 101.0),
-                    ],
-                );
+                editor.draw_line(&[
+                    (100.0, 100.0),
+                    (200.0, 100.0),
+                    (200.0, 200.0),
+                    (100.0, 200.0),
+                    (100.0, 101.0),
+                ]);
                 editor.set_drawing_tools(DrawingTools {
                     pick: DrawingPick::Tool(DrawingTool::Crayon),
                     color: Rgba::rgb(0, 0, 0xff),
                     width: 6.0,
                 });
-                draw(&editor, &[(300.0, 300.0), (320.0, 330.0)]);
+                editor.draw_line(&[(300.0, 300.0), (320.0, 330.0)]);
                 let made = drawings(&editor);
                 assert_eq!(made.len(), 1, "both lines are in one drawing");
                 let drawing = made[0].drawing().unwrap();
@@ -656,7 +656,7 @@ mod tests {
                     pick: DrawingPick::Eraser,
                     ..editor.drawing_tools()
                 });
-                draw(&editor, &[(310.0, 315.0)]);
+                editor.draw_line(&[(310.0, 315.0)]);
                 let drawing = drawings(&editor)[0].drawing().cloned().unwrap();
                 assert_eq!(drawing.strokes.len(), 2);
                 assert!(
@@ -672,7 +672,7 @@ mod tests {
                 assert_eq!(editor.selected_objects(), [id]);
                 assert!(editor.edit_drawing());
                 editor.set_drawing_tools(DrawingTools::default());
-                draw(&editor, &[(50.0, 50.0), (60.0, 60.0)]);
+                editor.draw_line(&[(50.0, 50.0), (60.0, 60.0)]);
                 assert_eq!(drawings(&editor).len(), 1);
                 assert_eq!(drawings(&editor)[0].drawing().unwrap().strokes.len(), 3);
                 editor.finish_drawing();

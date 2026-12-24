@@ -10,8 +10,10 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 
+mod pane;
+pub use pane::*;
+
 use crate::commands;
-use crate::compact::Unit;
 use crate::formatting::labelled;
 use crate::i18n::tr;
 use crate::preferences::Units;
@@ -98,6 +100,18 @@ impl NumberRow {
         })
     }
 
+    /// Sets the title.
+    pub fn set_title(&self, title: &str) {
+        self.spin.set_title(title);
+        self.mixed.set_title(title);
+        labelled(&self.entry, title);
+    }
+
+    /// The line of one value, and that of different ones.
+    pub fn lines(&self) -> Vec<gtk::Widget> {
+        vec![self.spin.clone().upcast(), self.mixed.clone().upcast()]
+    }
+
     /// Adds the row to a group.
     pub fn add_to(&self, group: &adw::PreferencesGroup) {
         group.add(&self.spin);
@@ -126,11 +140,7 @@ impl NumberRow {
     /// Shows the number the objects share, or that they share none.
     pub fn show(&self, value: Option<f64>) {
         self.updating.set(true);
-        // First: a field that hides loses the focus, and what was typed
-        // there for the objects selected before would go to these.
-        self.entry.set_text("");
-        self.spin.set_visible(value.is_some());
-        self.mixed.set_visible(value.is_none());
+        self.show_line(Some(value.is_some()));
         if let Some(value) = value {
             set_value(&self.spin, value);
         }
@@ -138,9 +148,23 @@ impl NumberRow {
     }
 
     pub fn hide(&self) {
+        self.show_line(None);
+    }
+
+    /// Shows the line of one value, or that of different ones, or none.
+    pub fn show_line(&self, one: Option<bool>) {
+        // First: a field that hides loses the focus, and what was typed
+        // there for the objects selected before would go to these.
         self.entry.set_text("");
-        self.spin.set_visible(false);
-        self.mixed.set_visible(false);
+        self.spin.set_visible(one == Some(true));
+        self.mixed.set_visible(one == Some(false));
+    }
+
+    /// Types in the field of different values.
+    #[cfg(test)]
+    pub fn type_number(&self, text: &str) {
+        self.entry.set_text(text);
+        self.entry.emit_activate();
     }
 
     pub fn set_sensitive(&self, sensitive: bool) {
@@ -158,6 +182,11 @@ impl NumberRow {
                 changed(spin.value());
             }
         });
+        self.connect_typed(move |value| f(value));
+    }
+
+    /// Calls `f` with each number typed for objects that differ.
+    pub fn connect_typed(self: &Rc<Self>, f: impl Fn(f64) + 'static) {
         let weak = Rc::downgrade(self);
         connect_number(&self.entry, move |value| {
             let Some(this) = weak.upgrade() else { return };
@@ -222,6 +251,8 @@ pub struct SliderRow {
     scale: gtk::Scale,
     field: gtk::Entry,
     written: Written,
+    /// Whether the selected objects do not share the value.
+    different: Cell<bool>,
     /// Whether the row is being set, and not changed by the user.
     updating: Cell<bool>,
 }
@@ -255,6 +286,7 @@ impl SliderRow {
             scale,
             field,
             written,
+            different: Cell::new(false),
             updating: Cell::new(false),
         });
         this.show(0.0);
@@ -262,8 +294,14 @@ impl SliderRow {
         let typed = Rc::new(move || {
             let Some(this) = weak.upgrade() else { return };
             if let Some(value) = (this.written.read)(&this.field.text()) {
+                let different = this.different.replace(false);
+                let before = this.scale.value();
                 // The slider keeps it in its range.
                 this.scale.set_value(value.round());
+                // The value of one object is a new one of the others.
+                if different && this.scale.value() == before {
+                    this.scale.emit_by_name::<()>("value-changed", &[]);
+                }
             }
             this.say();
         });
@@ -278,6 +316,11 @@ impl SliderRow {
     /// The row, to put in a group.
     pub fn row(&self) -> &adw::ActionRow {
         &self.row
+    }
+
+    /// Shows or hides the row.
+    pub fn set_visible(&self, visible: bool) {
+        self.row.set_visible(visible);
     }
 
     /// Sets the least value of the slider.
@@ -303,7 +346,11 @@ impl SliderRow {
 
     /// Writes the value of the slider in the field.
     fn say(&self) {
-        let value = (self.written.say)(self.scale.value());
+        let value = if self.different.get() {
+            String::new()
+        } else {
+            (self.written.say)(self.scale.value())
+        };
         if self.field.text() != value {
             self.field.set_text(&value);
         }
@@ -311,7 +358,17 @@ impl SliderRow {
 
     /// Shows a value, which nobody chose.
     pub fn show(&self, value: f64) {
+        self.show_shared(value, true);
+    }
+
+    /// Shows a value that all the objects share, or that of the first of
+    /// them and "…" in the field.
+    pub fn show_shared(&self, value: f64, shared: bool) {
         self.updating.set(true);
+        self.different.set(!shared);
+        self.field.set_placeholder_text((!shared).then_some("…"));
+        let tip = (!shared).then(|| tr("Different Values"));
+        self.field.set_tooltip_text(tip.as_deref());
         self.scale.set_value(value);
         self.say();
         self.updating.set(false);
@@ -322,6 +379,7 @@ impl SliderRow {
         let weak = Rc::downgrade(self);
         self.scale.connect_value_changed(move |scale| {
             if let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) {
+                this.different.set(false);
                 this.say();
                 f(scale.value().round());
             }
@@ -348,7 +406,6 @@ impl SliderRow {
     }
 
     /// The value it shows.
-    #[cfg(test)]
     pub fn value(&self) -> f64 {
         self.scale.value()
     }
@@ -371,18 +428,22 @@ fn without_the_wheel(scale: &gtk::Scale) {
 /// A row that does something when it is activated, and says after its title
 /// what.
 pub fn command(title: &str, value: &str) -> adw::ActionRow {
+    command_saying(title, value).0
+}
+
+/// The row of [`command`], and the label that says what it does.
+pub fn command_saying(title: &str, value: &str) -> (adw::ActionRow, gtk::Label) {
     let row = adw::ActionRow::builder()
         .title(title)
         .activatable(true)
         .build();
-    row.add_suffix(
-        &gtk::Label::builder()
-            .label(value)
-            .css_classes(["dimmed"])
-            .build(),
-    );
+    let says = gtk::Label::builder()
+        .label(value)
+        .css_classes(["dimmed"])
+        .build();
+    row.add_suffix(&says);
     row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
-    row
+    (row, says)
 }
 
 /// Calls `f` with the text of a row when Return or the end of the typing

@@ -74,7 +74,7 @@ pub(super) struct Slides {
     pub light_table: Rc<LightTable>,
     /// The Slide group of the Format pane, with nothing selected
     /// (KINT-13).
-    pub slide_group: crate::compact::Group,
+    pub slide_group: crate::rows::Group,
     /// The size of the slides of the light table, in the pill of the zoom
     /// over the document.
     pub size: gtk::Scale,
@@ -411,14 +411,14 @@ pub(super) fn slide_menu() -> gio::Menu {
 /// slides come in phase 3, the background of a slide with the rest of
 /// phase 1 and the transitions in phase 4, so their rows are off until
 /// then; the Slide menu stays for Search Commands.
-fn slide_group() -> crate::compact::Group {
-    let group = crate::compact::Group::builder().title(tr("Slide")).build();
+fn slide_group() -> crate::rows::Group {
+    let group = crate::rows::Group::builder().title(tr("Slide")).build();
     for (title, value) in [
         (tr("Master Slide"), tr("Blank")),
         (tr("Slide Background"), tr("None")),
         (tr("Transition"), trc("transition", "None")),
     ] {
-        let row = crate::compact::ActionRow::builder().title(title).build();
+        let row = crate::rows::ActionRow::builder().title(title).build();
         row.add_suffix(
             &gtk::Label::builder()
                 .label(value)
@@ -428,7 +428,7 @@ fn slide_group() -> crate::compact::Group {
         row.set_sensitive(false);
         group.add(&row);
     }
-    let skip = crate::compact::SwitchRow::builder()
+    let skip = crate::rows::SwitchRow::builder()
         .title(tr("Skip This Slide"))
         .subtitle(tr("Leaves it out of the slideshow"))
         .build();

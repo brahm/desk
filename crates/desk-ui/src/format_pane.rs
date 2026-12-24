@@ -22,10 +22,10 @@ use adw::prelude::*;
 use desk_model::StyleId;
 use gtk::gio;
 
-use crate::compact;
 use crate::editing::Format;
 use crate::formatting::labelled;
 use crate::i18n::{n_, tr};
+use crate::rows;
 
 /// The line spacings of the menu, in percent of single, and their names.
 pub const LINE_SPACINGS: [(u32, &str); 4] = [
@@ -67,7 +67,7 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 /// have.
 pub struct TextFormat {
     /// The card over the tabs, with the paragraph style.
-    header: compact::Group,
+    header: rows::Group,
     /// The name on the Paragraph Style button, a menu of the styles under
     /// a heading with the + of a new style, as in Pages 15.4 (STY-02,
     /// STY-03). It is cut short so that a long name does not widen the
@@ -81,7 +81,7 @@ pub struct TextFormat {
     /// (STY-06).
     update: gtk::Button,
     /// The character style, a row of the Font group (STY-02).
-    character_row: compact::ActionRow,
+    character_row: rows::ActionRow,
     character_button: gtk::MenuButton,
     /// The character styles after none, as the items of its menu.
     character_ids: RefCell<Vec<Option<StyleId>>>,
@@ -89,7 +89,7 @@ pub struct TextFormat {
     character_menu: gio::Menu,
     /// The hyperlink at the selection, in the More tab: the Link inspector
     /// of Pages '09 is a popover (INT-13).
-    link_group: compact::Group,
+    link_group: rows::Group,
     link: gtk::MenuButton,
 }
 
@@ -123,12 +123,12 @@ impl TextFormat {
             .visible(false)
             .css_classes(["suggested-action"])
             .build();
-        let style_row = compact::ActionRow::builder()
+        let style_row = rows::ActionRow::builder()
             .title(tr("Paragraph Style"))
             .build();
         style_row.add_suffix(&update);
         style_row.add_suffix(&style_button);
-        let header = compact::Group::new();
+        let header = rows::Group::new();
         header.add(&style_row);
 
         let character_menu = gio::Menu::new();
@@ -144,7 +144,7 @@ impl TextFormat {
             "win.new-character-style",
         );
         labelled(&character_button, &tr("Character Style"));
-        let character_row = compact::ActionRow::builder()
+        let character_row = rows::ActionRow::builder()
             .title(tr("Character Style"))
             .build();
         character_row.add_suffix(&character_button);
@@ -155,12 +155,12 @@ impl TextFormat {
             .valign(gtk::Align::Center)
             .build();
         labelled(&link, &tr("Link"));
-        let link_row = compact::ActionRow::builder()
+        let link_row = rows::ActionRow::builder()
             .title(tr("Link"))
             .subtitle(tr("A web page, an email or a bookmark"))
             .build();
         link_row.add_suffix(&link);
-        let link_group = compact::Group::builder().title(tr("Link")).build();
+        let link_group = rows::Group::builder().title(tr("Link")).build();
         link_group.add(&link_row);
 
         Rc::new(Self {
@@ -181,17 +181,17 @@ impl TextFormat {
     }
 
     /// The card with the paragraph style, over the tabs of text.
-    pub fn header(&self) -> &compact::Group {
+    pub fn header(&self) -> &rows::Group {
         &self.header
     }
 
     /// The row of the character style, for the Font group.
-    pub fn character_row(&self) -> &compact::ActionRow {
+    pub fn character_row(&self) -> &rows::ActionRow {
         &self.character_row
     }
 
     /// The Link group, for the More tab.
-    pub fn link_group(&self) -> &compact::Group {
+    pub fn link_group(&self) -> &rows::Group {
         &self.link_group
     }
 

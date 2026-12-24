@@ -11,7 +11,7 @@
 //! It stays open beside the document, and shows and changes the
 //! formatting at the selection.
 
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -387,13 +387,13 @@ pub struct FontsWindow {
     underline_color: ColorRow,
     strikethrough_color: ColorRow,
     background: ColorRow,
-    shadow: compact::SwitchRow,
-    opacity: compact::SpinRow,
-    blur: compact::SpinRow,
-    offset: compact::SpinRow,
-    angle: compact::SpinRow,
-    ligatures: compact::ComboRow,
-    features: Vec<(&'static str, compact::SwitchRow)>,
+    shadow: rows::SwitchRow,
+    opacity: rows::SpinRow,
+    blur: rows::SpinRow,
+    offset: rows::SpinRow,
+    angle: rows::SpinRow,
+    ligatures: rows::ComboRow,
+    features: Vec<(&'static str, rows::SwitchRow)>,
     /// Every installed family and whether it has a fixed width.
     installed: Vec<(String, bool)>,
     /// The families that write the language of the system, once asked for.
@@ -542,17 +542,17 @@ impl FontsWindow {
             .row
             .set_subtitle(&tr("Otherwise the color of the text"));
         let background = ColorRow::new(&tr("Paragraph Background"), Rgba::rgb(255, 255, 117));
-        let shadow = compact::SwitchRow::builder().title(tr("Shadow")).build();
+        let shadow = rows::SwitchRow::builder().title(tr("Shadow")).build();
         let spin =
-            |title: String, unit: compact::Unit, hint: String, min: f64, max: f64, step: f64| {
-                let row = compact::SpinRow::with_range(min, max, step);
+            |title: String, unit: rows::Unit, hint: String, min: f64, max: f64, step: f64| {
+                let row = rows::SpinRow::with_range(min, max, step);
                 row.set_title(&title);
                 row.set_unit(unit, &hint);
                 row
             };
         let opacity = spin(
             tr("Shadow Opacity"),
-            compact::Unit::Percent,
+            rows::Unit::Percent,
             tr("Percent"),
             0.0,
             100.0,
@@ -560,7 +560,7 @@ impl FontsWindow {
         );
         let blur = spin(
             tr("Shadow Blur"),
-            compact::Unit::Points,
+            rows::Unit::Points,
             tr("Points"),
             0.0,
             100.0,
@@ -568,7 +568,7 @@ impl FontsWindow {
         );
         let offset = spin(
             tr("Shadow Offset"),
-            compact::Unit::Points,
+            rows::Unit::Points,
             tr("Points"),
             0.0,
             100.0,
@@ -576,14 +576,14 @@ impl FontsWindow {
         );
         let angle = spin(
             tr("Shadow Angle"),
-            compact::Unit::Degrees,
+            rows::Unit::Degrees,
             tr("Degrees"),
             0.0,
             359.0,
             1.0,
         );
         angle.set_wrap(true);
-        let effects = compact::Group::builder().title(tr("Effects")).build();
+        let effects = rows::Group::builder().title(tr("Effects")).build();
         effects.add(&underline_color.row);
         effects.add(&strikethrough_color.row);
         effects.add(&background.row);
@@ -593,25 +593,22 @@ impl FontsWindow {
         effects.add(&offset);
         effects.add(&angle);
 
-        let ligatures = compact::ComboRow::builder()
+        let ligatures = rows::ComboRow::builder()
             .title(tr("Ligatures"))
             .model(&string_list(LIGATURES.map(ligatures_name)))
             .build();
-        let typography = compact::Group::builder()
+        let typography = rows::Group::builder()
             .title(tr("Typography"))
             .description(tr("Features of the font, where it has them"))
             .build();
         typography.add(&ligatures);
-        let expander = compact::ExpanderRow::builder()
+        let expander = rows::ExpanderRow::builder()
             .title(tr("Font Features"))
             .build();
-        let features: Vec<(&'static str, compact::SwitchRow)> = features()
+        let features: Vec<(&'static str, rows::SwitchRow)> = features()
             .into_iter()
             .map(|(tag, name)| {
-                let row = compact::SwitchRow::builder()
-                    .title(name)
-                    .subtitle(tag)
-                    .build();
+                let row = rows::SwitchRow::builder().title(name).subtitle(tag).build();
                 expander.add_row(&row);
                 (tag, row)
             })

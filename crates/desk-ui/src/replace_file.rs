@@ -33,15 +33,6 @@ fn button(editor: EditorOf, replaced: Replaced) -> gtk::Button {
     button
 }
 
-/// The row with the Replace button of a tab of compact rows.
-pub fn compact_row(editor: EditorOf, replaced: Replaced) -> crate::compact::ActionRow {
-    let row = crate::compact::ActionRow::builder()
-        .title(tr("File"))
-        .build();
-    row.add_suffix(&button(editor, replaced));
-    row
-}
-
 /// The row with the Replace button of a tab.
 pub fn row(editor: EditorOf, replaced: Replaced) -> adw::ActionRow {
     let row = adw::ActionRow::builder()

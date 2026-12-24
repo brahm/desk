@@ -8,7 +8,7 @@
 //! shadow of the text, which Pages sets in its Graphic inspector when
 //! text is selected (FMT-03).
 
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -211,7 +211,7 @@ pub(crate) fn style_name(style: BorderStyle) -> String {
 /// A row with a switch that turns a color on and the color.
 pub struct ColorRow {
     /// The row.
-    pub row: compact::ActionRow,
+    pub row: rows::ActionRow,
     /// Whether there is a color.
     pub switch: gtk::Switch,
     /// The color.
@@ -229,7 +229,7 @@ impl ColorRow {
             .valign(gtk::Align::Center)
             .build();
         labelled(&button, &format!("{title}: {}", tr("Color")));
-        let row = compact::ActionRow::builder().title(title).build();
+        let row = rows::ActionRow::builder().title(title).build();
         // A color chosen in the Colors popover, or picked from the screen,
         // turns the color on (INT-16, step 2 of M+).
         let on = switch.downgrade();
@@ -298,32 +298,32 @@ impl ColorRow {
 
 /// The groups of effects in the Inspector.
 pub struct Effects {
-    character: compact::Group,
-    paragraph: compact::Group,
-    tracking: compact::SpinRow,
-    baseline: compact::ComboRow,
-    baseline_shift: compact::SpinRow,
-    capitalization: compact::ComboRow,
-    ligatures: compact::ComboRow,
-    outline: compact::SwitchRow,
+    character: rows::Group,
+    paragraph: rows::Group,
+    tracking: rows::SpinRow,
+    baseline: rows::ComboRow,
+    baseline_shift: rows::SpinRow,
+    capitalization: rows::ComboRow,
+    ligatures: rows::ComboRow,
+    outline: rows::SwitchRow,
     /// The marks of Chinese, Japanese and Korean (W071).
-    emphasis: compact::ComboRow,
-    language: compact::ComboRow,
+    emphasis: rows::ComboRow,
+    language: rows::ComboRow,
     /// The tags of the menu of languages, in its order.
     languages: RefCell<Vec<String>>,
     text_background: ColorRow,
     paragraph_background: ColorRow,
-    sides: compact::ComboRow,
-    style: compact::ComboRow,
-    width: compact::SpinRow,
+    sides: rows::ComboRow,
+    style: rows::ComboRow,
+    width: rows::SpinRow,
     color: ColorRow,
-    offset: compact::SpinRow,
-    shadow_group: compact::Group,
+    offset: rows::SpinRow,
+    shadow_group: rows::Group,
     shadow: ColorRow,
-    shadow_angle: compact::SpinRow,
-    shadow_offset: compact::SpinRow,
-    shadow_blur: compact::SpinRow,
-    shadow_opacity: compact::SpinRow,
+    shadow_angle: rows::SpinRow,
+    shadow_offset: rows::SpinRow,
+    shadow_blur: rows::SpinRow,
+    shadow_opacity: rows::SpinRow,
     /// The border shown, which a change of one of its rows changes.
     border: Cell<ParaBorder>,
     shown: RefCell<Option<(CharFormat, ParaFormat)>>,
@@ -333,41 +333,41 @@ pub struct Effects {
 impl Effects {
     /// The effects for the editor of a window.
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let tracking = compact::SpinRow::with_range(-50.0, 500.0, 1.0);
+        let tracking = rows::SpinRow::with_range(-50.0, 500.0, 1.0);
         tracking.set_title(&tr("Character Spacing"));
-        tracking.set_unit(compact::Unit::Percent, &tr("Percent"));
-        let ligatures = compact::ComboRow::builder()
+        tracking.set_unit(rows::Unit::Percent, &tr("Percent"));
+        let ligatures = rows::ComboRow::builder()
             .title(tr("Ligatures"))
             .model(&string_list(LIGATURES.map(ligatures_name)))
             .build();
-        let baseline = compact::ComboRow::builder()
+        let baseline = rows::ComboRow::builder()
             .title(tr("Baseline"))
             .model(&string_list(BASELINES.map(baseline_name)))
             .build();
-        let baseline_shift = compact::SpinRow::with_range(-1000.0, 1000.0, 0.5);
+        let baseline_shift = rows::SpinRow::with_range(-1000.0, 1000.0, 0.5);
         baseline_shift.set_title(&tr("Baseline Shift"));
-        baseline_shift.set_unit(compact::Unit::Points, &tr("Points"));
+        baseline_shift.set_unit(rows::Unit::Points, &tr("Points"));
         baseline_shift.set_digits(1);
-        let capitalization = compact::ComboRow::builder()
+        let capitalization = rows::ComboRow::builder()
             .title(tr("Capitalization"))
             .model(&string_list(CAPITALIZATIONS.map(capitalization_name)))
             .build();
-        let outline = compact::SwitchRow::builder().title(tr("Outline")).build();
+        let outline = rows::SwitchRow::builder().title(tr("Outline")).build();
         let text_background = ColorRow::new(&tr("Character Background"), Rgba::rgb(255, 255, 0));
         // Character spacing, the baseline, capitalization, ligatures and
         // the background go in the Advanced Options of the Font group
         // ([`Effects::advanced_rows`], B-019); the rest stays here.
-        let character = compact::Group::builder().title(tr("Characters")).build();
+        let character = rows::Group::builder().title(tr("Characters")).build();
         character.add(&outline);
         // The language of the text, which chooses its dictionaries, as in
         // the Text inspector of Pages (TXT-10).
         let languages = language_tags(None);
-        let language = compact::ComboRow::builder()
+        let language = rows::ComboRow::builder()
             .title(tr("Language"))
             .model(&string_list(languages.iter().map(|t| language_name(t))))
             .build();
         character.add(&language);
-        let emphasis = compact::ComboRow::builder()
+        let emphasis = rows::ComboRow::builder()
             .title(tr("Emphasis Marks"))
             .model(&string_list(EMPHASES.map(emphasis_name)))
             .build();
@@ -375,27 +375,27 @@ impl Effects {
 
         let paragraph_background =
             ColorRow::new(&tr("Paragraph Background"), Rgba::rgb(255, 255, 117));
-        let sides = compact::ComboRow::builder()
+        let sides = rows::ComboRow::builder()
             .title(tr("Borders and Rules"))
             .model(&string_list(SIDES.map(sides_name)))
             .build();
-        let style = compact::ComboRow::builder()
+        let style = rows::ComboRow::builder()
             .title(tr("Line Style"))
             .model(&string_list(STYLES.map(style_name)))
             .build();
         crate::ready::draw_patterns(&style, |i| STYLES.get(i as usize).copied());
-        let width = compact::SpinRow::with_range(0.25, 20.0, 0.25);
+        let width = rows::SpinRow::with_range(0.25, 20.0, 0.25);
         width.set_title(&tr("Line Width"));
-        width.set_unit(compact::Unit::Points, &tr("Points"));
+        width.set_unit(rows::Unit::Points, &tr("Points"));
         width.set_digits(2);
         let color = ColorRow::new(&tr("Line Color"), Rgba::BLACK);
         // The line always has a color: the switch only says it.
         color.switch.set_visible(false);
-        let offset = compact::SpinRow::with_range(0.0, 100.0, 1.0);
+        let offset = rows::SpinRow::with_range(0.0, 100.0, 1.0);
         offset.set_title(&tr("Offset"));
-        offset.set_unit(compact::Unit::Points, &tr("Points from the text"));
+        offset.set_unit(rows::Unit::Points, &tr("Points from the text"));
         offset.set_digits(1);
-        let paragraph = compact::Group::builder()
+        let paragraph = rows::Group::builder()
             .title(tr("Background and Borders"))
             .build();
         paragraph.add(&paragraph_background.row);
@@ -406,8 +406,8 @@ impl Effects {
         paragraph.add(&offset);
 
         let shadow = ColorRow::new(&tr("Text Shadow"), Rgba::BLACK);
-        let spin = |title: String, max: f64, unit: compact::Unit, hint: String| {
-            let row = compact::SpinRow::with_range(0.0, max, 1.0);
+        let spin = |title: String, max: f64, unit: rows::Unit, hint: String| {
+            let row = rows::SpinRow::with_range(0.0, max, 1.0);
             row.set_title(&title);
             row.set_unit(unit, &hint);
             row
@@ -415,28 +415,18 @@ impl Effects {
         let shadow_angle = spin(
             tr("Shadow Angle"),
             359.0,
-            compact::Unit::Degrees,
+            rows::Unit::Degrees,
             tr("Degrees, counterclockwise"),
         );
-        let shadow_offset = spin(
-            tr("Shadow Offset"),
-            100.0,
-            compact::Unit::Points,
-            tr("Points"),
-        );
-        let shadow_blur = spin(
-            tr("Shadow Blur"),
-            100.0,
-            compact::Unit::Points,
-            tr("Points"),
-        );
+        let shadow_offset = spin(tr("Shadow Offset"), 100.0, rows::Unit::Points, tr("Points"));
+        let shadow_blur = spin(tr("Shadow Blur"), 100.0, rows::Unit::Points, tr("Points"));
         let shadow_opacity = spin(
             tr("Shadow Opacity"),
             100.0,
-            compact::Unit::Percent,
+            rows::Unit::Percent,
             tr("Percent"),
         );
-        let shadow_group = compact::Group::builder().title(tr("Text Shadow")).build();
+        let shadow_group = rows::Group::builder().title(tr("Text Shadow")).build();
         shadow_group.add(&shadow.row);
         for row in [&shadow_angle, &shadow_offset, &shadow_blur, &shadow_opacity] {
             shadow_group.add(row);
@@ -707,7 +697,7 @@ impl Effects {
     }
 
     /// The groups, to add to the Inspector.
-    pub fn groups(&self) -> [&compact::Group; 3] {
+    pub fn groups(&self) -> [&rows::Group; 3] {
         [&self.character, &self.shadow_group, &self.paragraph]
     }
 
@@ -715,7 +705,7 @@ impl Effects {
     /// window M+ draws them: character spacing, the baseline and its
     /// shift, capitalization, ligatures and the background of the
     /// characters (FMT-06, FMT-07, FMT-09, FMT-10, FMT-20, B-019).
-    pub fn advanced_rows(&self) -> [&dyn compact::Row; 6] {
+    pub fn advanced_rows(&self) -> [&dyn rows::Row; 6] {
         [
             &self.tracking,
             &self.baseline,
@@ -742,14 +732,10 @@ impl Effects {
     /// The details of the line only matter when there is one.
     fn show_border_rows(&self, border: ParaBorder) {
         let on = border.sides != BorderSides::None;
-        for row in [
-            self.style.upcast_ref(),
-            self.width.upcast_ref(),
-            self.color.row.upcast_ref(),
-            self.offset.upcast_ref(),
-        ] {
-            row.set_sensitive(on);
-        }
+        self.style.set_sensitive(on);
+        self.width.set_sensitive(on);
+        self.color.row.set_sensitive(on);
+        self.offset.set_sensitive(on);
     }
 
     /// Shows the formatting at the selection.

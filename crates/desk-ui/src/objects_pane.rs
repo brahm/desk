@@ -5,7 +5,8 @@
 //! the picture, the shape, the media and the text of a box. Where they are
 //! and how the text goes around them is in `arrange_pane`.
 
-use crate::compact;
+use crate::rows;
+use adw::prelude::*;
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -20,11 +21,11 @@ use crate::tab_stops;
 /// The groups of the Inspector for what the kinds of objects have.
 pub struct ObjectGroups {
     /// The room between the frame of a text box and its text (OBJ-13).
-    inset: compact::SpinRow,
+    inset: rows::SpinRow,
     /// Where the text of a text box sits, and its columns.
-    text_group: compact::Group,
-    vertical: compact::ComboRow,
-    columns: compact::SpinRow,
+    text_group: rows::Group,
+    vertical: rows::ComboRow,
+    columns: rows::SpinRow,
     /// What fills the objects, their lines and their shadows.
     graphic: Rc<crate::graphic_pane::GraphicGroup>,
     /// The mask, Instant Alpha and adjustments of a picture.
@@ -45,21 +46,21 @@ pub struct ObjectGroups {
 impl ObjectGroups {
     pub fn new(editor: EditorOf, units: Units) -> Rc<Self> {
         let spin = |title: &str, min: f64, max: f64| {
-            let row = compact::SpinRow::with_range(min, max, 1.0);
+            let row = rows::SpinRow::with_range(min, max, 1.0);
             row.set_title(title);
             row
         };
         let inset = spin(&tr("Inset"), 0.0, 1584.0);
         let vertical_names = [tr("Top"), tr("Middle"), tr("Bottom")];
         let vertical_names: Vec<&str> = vertical_names.iter().map(String::as_str).collect();
-        let vertical = compact::ComboRow::builder()
+        let vertical = rows::ComboRow::builder()
             .title(tr("Vertical Alignment"))
             .model(&gtk::StringList::new(&vertical_names))
             .build();
         let columns =
-            compact::SpinRow::with_range(1.0, f64::from(desk_model::MAX_TEXT_BOX_COLUMNS), 1.0);
+            rows::SpinRow::with_range(1.0, f64::from(desk_model::MAX_TEXT_BOX_COLUMNS), 1.0);
         columns.set_title(&tr("Columns"));
-        let text_group = compact::Group::builder().title(tr("Text Box")).build();
+        let text_group = rows::Group::builder().title(tr("Text Box")).build();
         text_group.add(&inset);
         text_group.add(&vertical);
         text_group.add(&columns);
@@ -138,11 +139,13 @@ impl ObjectGroups {
     }
 
     /// The groups, to put at the top of the Inspector.
-    pub fn groups(&self) -> [&compact::Group; 5] {
+    pub fn groups(&self) -> [&rows::Group; 6] {
+        let [model, description] = self.model.groups();
         [
             self.shape.group(),
             self.drawing.group(),
-            self.model.group(),
+            model,
+            description,
             self.graphic.group(),
             &self.text_group,
         ]
@@ -192,7 +195,7 @@ impl ObjectGroups {
         };
         self.updating.set(true);
         let units = self.units.get();
-        let set = |row: &compact::SpinRow, value: f64| {
+        let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
             }

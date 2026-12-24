@@ -12,7 +12,8 @@
 //! one that started at a break before it, or the first one of the
 //! document.
 
-use crate::compact;
+use crate::rows;
+use adw::prelude::*;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -177,46 +178,46 @@ pub const MIN_COLUMN: f64 = 18.0;
 
 /// The Page, Layout and Section groups of the Inspector.
 pub struct LayoutGroups {
-    page_group: compact::Group,
-    paper: compact::ComboRow,
-    landscape: compact::SwitchRow,
+    page_group: rows::Group,
+    paper: rows::ComboRow,
+    landscape: rows::SwitchRow,
     /// Whether the text runs from top to bottom (W071).
-    vertical: compact::SwitchRow,
-    margin_top: compact::SpinRow,
-    margin_bottom: compact::SpinRow,
-    margin_left: compact::SpinRow,
-    margin_right: compact::SpinRow,
-    layout_group: compact::Group,
-    section_group: compact::Group,
+    vertical: rows::SwitchRow,
+    margin_top: rows::SpinRow,
+    margin_bottom: rows::SpinRow,
+    margin_left: rows::SpinRow,
+    margin_right: rows::SpinRow,
+    layout_group: rows::Group,
+    section_group: rows::Group,
     /// New Section, which a page layout document does not have.
-    new_section: compact::ActionRow,
-    columns: compact::SpinRow,
-    gap: compact::SpinRow,
+    new_section: rows::ActionRow,
+    columns: rows::SpinRow,
+    gap: rows::SpinRow,
     /// Whether the columns are as wide as each other (EST-07).
-    equal: compact::SwitchRow,
+    equal: rows::SwitchRow,
     /// The width of each column and the gap after it, which uneven
     /// columns have.
-    column_rows: compact::ExpanderRow,
-    widths: Vec<compact::SpinRow>,
-    gaps: Vec<compact::SpinRow>,
-    before: compact::SpinRow,
-    after: compact::SpinRow,
-    left: compact::SpinRow,
-    right: compact::SpinRow,
-    start: compact::ComboRow,
-    continues: compact::SwitchRow,
-    first_number: compact::SpinRow,
+    column_rows: rows::ExpanderRow,
+    widths: Vec<rows::SpinRow>,
+    gaps: Vec<rows::SpinRow>,
+    before: rows::SpinRow,
+    after: rows::SpinRow,
+    left: rows::SpinRow,
+    right: rows::SpinRow,
+    start: rows::ComboRow,
+    continues: rows::SwitchRow,
+    first_number: rows::SpinRow,
     /// How the numbers of the pages are written (W094).
-    number_format: compact::ComboRow,
+    number_format: rows::ComboRow,
     /// Whether the first page shows no header and footer (W094).
-    hide_first: compact::SwitchRow,
+    hide_first: rows::SwitchRow,
     /// Whether the first page has a header and footer of its own (EST-19).
-    first_different: compact::SwitchRow,
+    first_different: rows::SwitchRow,
     /// Whether left pages have a header and footer of their own (EST-19).
-    left_right_different: compact::SwitchRow,
+    left_right_different: rows::SwitchRow,
     /// Whether the section shows the headers and footers of the one
     /// before (EST-12).
-    previous_margins: compact::SwitchRow,
+    previous_margins: rows::SwitchRow,
     /// What fills the pages of the section (W098).
     background: Rc<FillRows>,
     units: Cell<Units>,
@@ -230,25 +231,25 @@ impl LayoutGroups {
     /// The groups for the editor of a window.
     pub fn new(editor: EditorOf, units: Units) -> Rc<Self> {
         let spin = |title: String, min: f64, max: f64| {
-            let row = compact::SpinRow::with_range(min, max, 1.0);
+            let row = rows::SpinRow::with_range(min, max, 1.0);
             row.set_title(&title);
             row
         };
-        let paper = compact::ComboRow::builder()
+        let paper = rows::ComboRow::builder()
             .title(tr("Paper"))
             .model(&string_list(paper_names()))
             .build();
-        let landscape = compact::SwitchRow::builder().title(tr("Landscape")).build();
+        let landscape = rows::SwitchRow::builder().title(tr("Landscape")).build();
         // Under the orientation, as Pages has it in the Document tab: lines
         // from top to bottom, from the right of the page (W071).
-        let vertical = compact::SwitchRow::builder()
+        let vertical = rows::SwitchRow::builder()
             .title(tr("Vertical Text"))
             .build();
         let margin_top = spin(tr("Top Margin"), 0.0, 1.0);
         let margin_bottom = spin(tr("Bottom Margin"), 0.0, 1.0);
         let margin_left = spin(tr("Left Page Margin"), 0.0, 1.0);
         let margin_right = spin(tr("Right Page Margin"), 0.0, 1.0);
-        let page_group = compact::Group::builder().title(tr("Page")).build();
+        let page_group = rows::Group::builder().title(tr("Page")).build();
         for row in [&margin_top, &margin_bottom, &margin_left, &margin_right] {
             page_group.add(row);
         }
@@ -257,11 +258,11 @@ impl LayoutGroups {
         page_group.add(&vertical);
         let columns = spin(tr("Columns"), 1.0, MAX_COLUMNS as f64);
         let gap = spin(tr("Gap Between Columns"), 0.0, 1.0);
-        let equal = compact::SwitchRow::builder()
+        let equal = rows::SwitchRow::builder()
             .title(tr("Equal Column Width"))
             .active(true)
             .build();
-        let column_rows = compact::ExpanderRow::builder()
+        let column_rows = rows::ExpanderRow::builder()
             .title(tr("Column Widths"))
             .build();
         let mut widths = Vec::new();
@@ -281,7 +282,7 @@ impl LayoutGroups {
         let after = spin(tr("After Layout"), 0.0, 1.0);
         let left = spin(tr("Left Margin"), 0.0, 1.0);
         let right = spin(tr("Right Margin"), 0.0, 1.0);
-        let layout_group = compact::Group::builder()
+        let layout_group = rows::Group::builder()
             .title(tr("Layout"))
             .description(tr("The columns and margins of the layout at the cursor"))
             .build();
@@ -292,7 +293,7 @@ impl LayoutGroups {
         for row in [&before, &after, &left, &right] {
             layout_group.add(row);
         }
-        let start = compact::ComboRow::builder()
+        let start = rows::ComboRow::builder()
             .title(tr("Section Starts On"))
             .model(&string_list([
                 tr("Any Page"),
@@ -300,12 +301,12 @@ impl LayoutGroups {
                 tr("Right Page"),
             ]))
             .build();
-        let continues = compact::SwitchRow::builder()
+        let continues = rows::SwitchRow::builder()
             .title(tr("Continue Page Numbers"))
             .subtitle(tr("From the section before"))
             .build();
         let first_number = spin(tr("Start Page Numbers At"), 1.0, 9999.0);
-        let number_format = compact::ComboRow::builder()
+        let number_format = rows::ComboRow::builder()
             .title(tr("Page Number Format"))
             .model(&string_list([
                 "1, 2, 3".to_owned(),
@@ -315,19 +316,19 @@ impl LayoutGroups {
                 "A, B, C".to_owned(),
             ]))
             .build();
-        let hide_first = compact::SwitchRow::builder()
+        let hide_first = rows::SwitchRow::builder()
             .title(tr("Hide on First Page"))
             .subtitle(tr("No header and footer on the first page of the section"))
             .build();
-        let first_different = compact::SwitchRow::builder()
+        let first_different = rows::SwitchRow::builder()
             .title(tr("Different First Page"))
             .subtitle(tr("With a header and footer of its own"))
             .build();
-        let left_right_different = compact::SwitchRow::builder()
+        let left_right_different = rows::SwitchRow::builder()
             .title(tr("Different Left and Right Pages"))
             .subtitle(tr("Left pages have a header and footer of their own"))
             .build();
-        let previous_margins = compact::SwitchRow::builder()
+        let previous_margins = rows::SwitchRow::builder()
             .title(tr("Use Previous Headers and Footers"))
             .subtitle(tr("Those of the section before, rather than its own"))
             .active(true)
@@ -346,7 +347,7 @@ impl LayoutGroups {
         );
         // Create a new section, as the Section tab of Pages 15.4 offers
         // (W094): a section break at the cursor.
-        let new_section = compact::ActionRow::builder()
+        let new_section = rows::ActionRow::builder()
             .title(tr("New Section"))
             .subtitle(tr("A section break at the cursor"))
             .build();
@@ -356,7 +357,7 @@ impl LayoutGroups {
             .action_name("win.insert-section-break")
             .build();
         new_section.add_suffix(&new_section_button);
-        let section_group = compact::Group::builder().build();
+        let section_group = rows::Group::builder().build();
         section_group.add(&new_section);
         for row in background.rows() {
             section_group.add(row);
@@ -558,7 +559,7 @@ impl LayoutGroups {
     }
 
     /// The groups, in order.
-    pub fn groups(&self) -> [&compact::Group; 3] {
+    pub fn groups(&self) -> [&rows::Group; 3] {
         [&self.page_group, &self.layout_group, &self.section_group]
     }
 
@@ -617,7 +618,7 @@ impl LayoutGroups {
         *self.shown.borrow_mut() = (setup, layout, section);
         self.updating.set(true);
         let units = self.units.get();
-        let set = |row: &compact::SpinRow, value: f64| {
+        let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
             }
@@ -730,7 +731,7 @@ impl LayoutGroups {
     fn page_changed(&self) {
         let (shown, _, _) = *self.shown.borrow();
         let units = self.units.get();
-        let length = |row: &compact::SpinRow| tab_stops::from_units(row.value(), units);
+        let length = |row: &rows::SpinRow| tab_stops::from_units(row.value(), units);
         let mut setup = PageSetup {
             margin_top: length(&self.margin_top),
             margin_bottom: length(&self.margin_bottom),
@@ -759,7 +760,7 @@ impl LayoutGroups {
     fn layout_changed(&self) {
         let (setup, shown, _) = *self.shown.borrow();
         let units = self.units.get();
-        let length = |row: &compact::SpinRow| tab_stops::from_units(row.value(), units);
+        let length = |row: &rows::SpinRow| tab_stops::from_units(row.value(), units);
         let margins = Layout {
             before: length(&self.before),
             after: length(&self.after),

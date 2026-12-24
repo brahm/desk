@@ -19,11 +19,11 @@ use adw::prelude::*;
 use desk_model::ObjectStyle;
 use gtk::gio;
 
-use crate::compact::{self, Row};
 use crate::editing::ObjectStylesInfo;
 use crate::formatting::labelled;
 use crate::i18n::{n_, tr};
 use crate::inspector::Context;
+use crate::rows;
 
 /// The names of the styles of the library, translated where Desk made
 /// them; a name the user gave stays as it is.
@@ -237,8 +237,8 @@ fn preview(style: &ObjectStyle) -> gtk::ToggleButton {
 /// Inspector: the name of the style with its commands, and under it the
 /// styles.
 pub struct StylesGroup {
-    group: compact::Group,
-    name: compact::ActionRow,
+    group: rows::Group,
+    name: rows::ActionRow,
     more: gtk::MenuButton,
     /// In place of the styles while the objects are of several kinds.
     none: gtk::Label,
@@ -252,24 +252,19 @@ impl StylesGroup {
             .icon_name("view-more-symbolic")
             .menu_model(&commands_menu())
             .tooltip_text(tr("Style Commands"))
-            .css_classes(["flat"])
             .valign(gtk::Align::Center)
             .build();
         labelled(&more, &tr("Style Commands"));
-        let name = compact::ActionRow::new();
-        // The longest names keep to one line.
-        if let Some(label) = name.title_label() {
-            label.set_max_width_chars(24);
-        }
+        let name = rows::ActionRow::new();
         let none = gtk::Label::builder()
             .label(tr("No styles"))
             .css_classes(["dimmed"])
             .build();
         name.add_suffix(&none);
         name.add_suffix(&more);
-        let group = compact::Group::builder().title(tr("Object Styles")).build();
+        let group = rows::Group::builder().title(tr("Object Styles")).build();
         group.add(&name);
-        group.widget().append(picker.widget());
+        group.widget().add(picker.widget());
         Rc::new(Self {
             group,
             name,
@@ -279,7 +274,7 @@ impl StylesGroup {
         })
     }
 
-    pub fn group(&self) -> &compact::Group {
+    pub fn group(&self) -> &rows::Group {
         &self.group
     }
 

@@ -18,10 +18,10 @@ use desk_model::chart::{
 };
 use desk_model::table::Num;
 
-use crate::compact;
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr};
+use crate::rows;
 use crate::table_pane::{from_gdk, to_gdk, toggle};
 
 /// The kinds of the menu, in the order of [`ChartKind::ALL`].
@@ -159,114 +159,114 @@ fn error_amount(index: u32, value: f64) -> Option<ErrorAmount> {
 /// The groups of the tabs of a selected chart.
 pub struct ChartGroups {
     /// The chart styles in view, with Copy, Paste and Create (W080).
-    styles: compact::Group,
+    styles: rows::Group,
     /// Where the pictures of the styles go.
     style_holder: gtk::Box,
     /// What the pictures show: the styles and the chosen one.
     shown_styles: std::cell::RefCell<Option<(Vec<desk_model::ChartStyle>, Option<usize>)>>,
     paste_style: gtk::Button,
     editor: EditorOf,
-    chart: compact::Group,
-    scene: compact::Group,
+    chart: rows::Group,
+    scene: rows::Group,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
-    font_group: compact::Group,
-    text_part: compact::ComboRow,
+    font_group: rows::Group,
+    text_part: rows::ComboRow,
     font: gtk::FontDialogButton,
     text_bold: gtk::ToggleButton,
     text_italic: gtk::ToggleButton,
     text_color: gtk::ColorDialogButton,
-    text_size: compact::SpinRow,
+    text_size: rows::SpinRow,
     text_reset: gtk::Button,
     /// The parts that Text Of lists, in its order.
     text_parts: std::cell::RefCell<Vec<ChartPart>>,
     /// Interactive Chart of the Chart tab (W141).
-    interactive: compact::Group,
-    interactive_on: compact::SwitchRow,
-    controls: compact::ComboRow,
-    data_set_name: compact::ComboRow,
-    data_set: compact::ComboRow,
-    value_axis: compact::Group,
+    interactive: rows::Group,
+    interactive_on: rows::SwitchRow,
+    controls: rows::ComboRow,
+    data_set_name: rows::ComboRow,
+    data_set: rows::ComboRow,
+    value_axis: rows::Group,
     /// Which value axis the Value Axis group shows, as Value (Y) and
     /// Value (X) of a scatter chart in the Axis tab of Pages 15.4 (W143).
-    axis_which: compact::ComboRow,
+    axis_which: rows::ComboRow,
     axis_at: Cell<u32>,
     /// The chart and the names of its value axes that `axis_at` is of.
     axes_of: std::cell::RefCell<Option<(Vec<desk_model::NodeId>, &'static [&'static str])>>,
-    axis_line: compact::SwitchRow,
-    min_label: compact::SwitchRow,
-    minor_gridlines: compact::SwitchRow,
+    axis_line: rows::SwitchRow,
+    min_label: rows::SwitchRow,
+    minor_gridlines: rows::SwitchRow,
     /// Minor Steps and Label Angle of the Axis tab of Pages 15.4 (B-087).
-    minor_steps: compact::SpinRow,
-    label_angle: compact::SpinRow,
-    ticks: compact::SwitchRow,
-    prefix: compact::EntryRow,
-    suffix: compact::EntryRow,
-    category_axis: compact::Group,
-    category_line: compact::SwitchRow,
-    category_ticks: compact::SwitchRow,
-    category_angle: compact::SpinRow,
-    references: compact::Group,
-    series: compact::Group,
-    kind: compact::ComboRow,
-    three_d: compact::SwitchRow,
-    title_on: compact::SwitchRow,
-    title: compact::EntryRow,
-    legend: compact::SwitchRow,
-    colors: compact::ComboRow,
-    gap: compact::SpinRow,
-    percentages: compact::SwitchRow,
-    inner_radius: compact::SpinRow,
-    corners: compact::SpinRow,
-    outside_corners: compact::SwitchRow,
-    share_x: compact::SwitchRow,
-    radar_circular: compact::SwitchRow,
-    bubble_scale: compact::SpinRow,
-    by_diameter: compact::SwitchRow,
-    negative_bubbles: compact::SwitchRow,
-    depth: compact::SpinRow,
+    minor_steps: rows::SpinRow,
+    label_angle: rows::SpinRow,
+    ticks: rows::SwitchRow,
+    prefix: rows::EntryRow,
+    suffix: rows::EntryRow,
+    category_axis: rows::Group,
+    category_line: rows::SwitchRow,
+    category_ticks: rows::SwitchRow,
+    category_angle: rows::SpinRow,
+    references: rows::Group,
+    series: rows::Group,
+    kind: rows::ComboRow,
+    three_d: rows::SwitchRow,
+    title_on: rows::SwitchRow,
+    title: rows::EntryRow,
+    legend: rows::SwitchRow,
+    colors: rows::ComboRow,
+    gap: rows::SpinRow,
+    percentages: rows::SwitchRow,
+    inner_radius: rows::SpinRow,
+    corners: rows::SpinRow,
+    outside_corners: rows::SwitchRow,
+    share_x: rows::SwitchRow,
+    radar_circular: rows::SwitchRow,
+    bubble_scale: rows::SpinRow,
+    by_diameter: rows::SwitchRow,
+    negative_bubbles: rows::SwitchRow,
+    depth: rows::SpinRow,
     /// Rotation X and Y of the 3D Scene of Pages 15.4 (W146).
-    rotation_x: compact::SpinRow,
-    rotation_y: compact::SpinRow,
-    lighting: compact::ComboRow,
-    bevel: compact::SwitchRow,
+    rotation_x: rows::SpinRow,
+    rotation_y: rows::SpinRow,
+    lighting: rows::ComboRow,
+    bevel: rows::SwitchRow,
     /// Bar Shape of the 3D Scene of Pages 15.4 (B-086).
-    bar_shape: compact::ComboRow,
-    min_on: compact::SwitchRow,
-    min: compact::SpinRow,
-    max_on: compact::SwitchRow,
-    max: compact::SpinRow,
-    steps: compact::SpinRow,
-    scale: compact::ComboRow,
-    gridlines: compact::SwitchRow,
-    value_labels: compact::SwitchRow,
-    decimals: compact::SpinRow,
-    axis_title: compact::EntryRow,
-    category_labels: compact::SwitchRow,
-    category_gridlines: compact::SwitchRow,
-    category_title: compact::EntryRow,
-    reference_which: compact::ComboRow,
+    bar_shape: rows::ComboRow,
+    min_on: rows::SwitchRow,
+    min: rows::SpinRow,
+    max_on: rows::SwitchRow,
+    max: rows::SpinRow,
+    steps: rows::SpinRow,
+    scale: rows::ComboRow,
+    gridlines: rows::SwitchRow,
+    value_labels: rows::SwitchRow,
+    decimals: rows::SpinRow,
+    axis_title: rows::EntryRow,
+    category_labels: rows::SwitchRow,
+    category_gridlines: rows::SwitchRow,
+    category_title: rows::EntryRow,
+    reference_which: rows::ComboRow,
     reference_remove: gtk::Button,
-    reference_kind: compact::ComboRow,
-    reference_value: compact::SpinRow,
-    reference_name: compact::EntryRow,
-    reference_show_name: compact::SwitchRow,
-    reference_show_value: compact::SwitchRow,
+    reference_kind: rows::ComboRow,
+    reference_value: rows::SpinRow,
+    reference_name: rows::EntryRow,
+    reference_show_name: rows::SwitchRow,
+    reference_show_value: rows::SwitchRow,
     /// The reference line the group shows, by its place on the value
     /// axis, and the chart it is of: another chart shows its first.
     reference: Cell<usize>,
     reference_of: std::cell::RefCell<Vec<desk_model::NodeId>>,
-    which: compact::ComboRow,
+    which: rows::ComboRow,
     color: gtk::ColorDialogButton,
-    labels: compact::SwitchRow,
-    position: compact::ComboRow,
-    symbol: compact::ComboRow,
-    trend: compact::ComboRow,
-    order: compact::SpinRow,
-    equation: compact::SwitchRow,
-    r_squared: compact::SwitchRow,
-    errors: compact::ComboRow,
-    error_value: compact::SpinRow,
+    labels: rows::SwitchRow,
+    position: rows::ComboRow,
+    symbol: rows::ComboRow,
+    trend: rows::ComboRow,
+    order: rows::SpinRow,
+    equation: rows::SwitchRow,
+    r_squared: rows::SwitchRow,
+    errors: rows::ComboRow,
+    error_value: rows::SpinRow,
     updating: Cell<bool>,
 }
 
@@ -308,16 +308,16 @@ fn axis_choice(chart: &Chart, at: u32) -> AxisChoice {
 
 impl ChartGroups {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let switch = |title: &str| compact::SwitchRow::builder().title(tr(title)).build();
+        let switch = |title: &str| rows::SwitchRow::builder().title(tr(title)).build();
         let spin = |title: &str, min: f64, max: f64, step: f64| {
-            let row = compact::SpinRow::with_range(min, max, step);
+            let row = rows::SpinRow::with_range(min, max, step);
             row.set_title(&tr(title));
             row
         };
         let combo = |title: &str, items: &[&str]| {
             let names: Vec<String> = items.iter().map(|s| tr(s)).collect();
             let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            compact::ComboRow::builder()
+            rows::ComboRow::builder()
                 .title(tr(title))
                 .model(&gtk::StringList::new(&names))
                 .build()
@@ -325,22 +325,22 @@ impl ChartGroups {
         let kind = combo(n_("Chart Type"), &KINDS);
         let three_d = switch(n_("3D"));
         let title_on = switch(n_("Title"));
-        let title = compact::EntryRow::builder().title(tr("Title Text")).build();
+        let title = rows::EntryRow::builder().title(tr("Title Text")).build();
         let legend = switch(n_("Legend"));
         let colors = combo(n_("Chart Colors"), &COLLECTIONS);
         let gap = spin(n_("Gap Between Bars"), 0.0, 500.0, 5.0);
-        gap.set_unit(compact::Unit::Percent, &tr("Percent"));
+        gap.set_unit(rows::Unit::Percent, &tr("Percent"));
         let percentages = switch(n_("Values as Percentages"));
         // The shapes of Pages 15.4 (W141, W142, W145).
         let inner_radius = spin(n_("Inner Radius"), 0.0, 95.0, 5.0);
-        inner_radius.set_unit(compact::Unit::Percent, &tr("Percent"));
+        inner_radius.set_unit(rows::Unit::Percent, &tr("Percent"));
         let corners = spin(n_("Rounded Corners"), 0.0, 50.0, 5.0);
-        corners.set_unit(compact::Unit::Percent, &tr("Percent"));
+        corners.set_unit(rows::Unit::Percent, &tr("Percent"));
         let outside_corners = switch(n_("Outside Corners Only"));
         let share_x = switch(n_("Share X Values"));
         let radar_circular = switch(n_("Circular Grid"));
         let bubble_scale = spin(n_("Bubble Size"), 10.0, 300.0, 10.0);
-        bubble_scale.set_unit(compact::Unit::Percent, &tr("Percent"));
+        bubble_scale.set_unit(rows::Unit::Percent, &tr("Percent"));
         let by_diameter = switch(n_("Size by Diameter"));
         let negative_bubbles = switch(n_("Show Negative Bubbles"));
         let edit = gtk::Button::builder()
@@ -348,12 +348,12 @@ impl ChartGroups {
             .action_name("win.edit-chart-data")
             .valign(gtk::Align::Center)
             .build();
-        let data = compact::ActionRow::builder()
+        let data = rows::ActionRow::builder()
             .title(tr("Chart Data"))
             .activatable_widget(&edit)
             .build();
         data.add_suffix(&edit);
-        let chart = compact::Group::builder().title(tr("Chart")).build();
+        let chart = rows::Group::builder().title(tr("Chart")).build();
         chart.add(&kind);
         chart.add(&data);
         chart.add(&title_on);
@@ -372,17 +372,17 @@ impl ChartGroups {
         chart.add(&radar_circular);
         chart.add(&three_d);
         let depth = spin(n_("Depth"), 10.0, 400.0, 10.0);
-        depth.set_unit(compact::Unit::Percent, &tr("Percent"));
+        depth.set_unit(rows::Unit::Percent, &tr("Percent"));
         let lighting = combo(n_("Lighting"), &[n_("Soft"), n_("Strong"), n_("Flat")]);
         let bevel = switch(n_("Bevel Edges"));
         let bar_shape = combo(n_("Bar Shape"), &[n_("Rectangle"), n_("Cylinder")]);
         // The angles the chart is seen from, as Rotation X and Y of Pages
         // 15.4, within those that Desk draws.
         let rotation_x = spin(n_("Rotation X"), 0.0, 45.0, 1.0);
-        rotation_x.set_unit(compact::Unit::Degrees, &tr("Degrees, seen from above"));
+        rotation_x.set_unit(rows::Unit::Degrees, &tr("Degrees, seen from above"));
         let rotation_y = spin(n_("Rotation Y"), -45.0, 45.0, 1.0);
-        rotation_y.set_unit(compact::Unit::Degrees, &tr("Degrees, seen from the side"));
-        let scene = compact::Group::builder().title(tr("3D Scene")).build();
+        rotation_y.set_unit(rows::Unit::Degrees, &tr("Degrees, seen from the side"));
+        let scene = rows::Group::builder().title(tr("3D Scene")).build();
         scene.add(&depth);
         scene.add(&rotation_x);
         scene.add(&rotation_y);
@@ -393,7 +393,7 @@ impl ChartGroups {
         // Chart Font (GRF-08): the font, style, color and size of the
         // text of the whole chart, or of its title, legend, axes or the
         // labels of one series apart (B-013).
-        let text_part = compact::ComboRow::builder()
+        let text_part = rows::ComboRow::builder()
             .title(tr("Text Of"))
             .model(&gtk::StringList::new(&[]))
             .build();
@@ -408,22 +408,22 @@ impl ChartGroups {
             .dialog(&gtk::ColorDialog::new())
             .valign(gtk::Align::Center)
             .build();
-        let font_row = compact::ActionRow::builder().title(tr("Font")).build();
+        let font_row = rows::ActionRow::builder().title(tr("Font")).build();
         font_row.add_suffix(&font);
         font_row.add_suffix(&text_bold);
         font_row.add_suffix(&text_italic);
         font_row.add_suffix(&text_color);
         let text_size = spin(n_("Size"), 1.0, 400.0, 1.0);
-        text_size.set_unit(compact::Unit::Points, &tr("Points"));
+        text_size.set_unit(rows::Unit::Points, &tr("Points"));
         let text_reset = gtk::Button::builder()
             .label(tr("Use Chart Font"))
             .margin_top(6)
             .build();
-        let font_group = compact::Group::builder().title(tr("Chart Font")).build();
+        let font_group = rows::Group::builder().title(tr("Chart Font")).build();
         font_group.add(&text_part);
         font_group.add(&font_row);
         font_group.add(&text_size);
-        font_group.add_widget(&text_reset);
+        font_group.add(&text_reset);
 
         // Interactive Chart of Pages 15.4 (W141): the controls, where the
         // name of the data set shows, and the data set shown, which the
@@ -434,11 +434,11 @@ impl ChartGroups {
             &[n_("Slider and Buttons"), n_("Buttons Only")],
         );
         let data_set_name = combo(n_("Data Set Name"), &[n_("Below"), n_("Above"), n_("None")]);
-        let data_set = compact::ComboRow::builder()
+        let data_set = rows::ComboRow::builder()
             .title(tr("Data Set"))
             .model(&gtk::StringList::new(&[]))
             .build();
-        let interactive = compact::Group::builder()
+        let interactive = rows::Group::builder()
             .title(tr("Interactive Chart"))
             .build();
         interactive.add(&interactive_on);
@@ -460,8 +460,8 @@ impl ChartGroups {
         let value_labels = switch(n_("Value Labels"));
         let decimals = spin(n_("Decimals"), -1.0, 10.0, 1.0);
         decimals.set_subtitle(&tr("-1 for automatic"));
-        let axis_title = compact::EntryRow::builder().title(tr("Axis Title")).build();
-        let axis_which = compact::ComboRow::builder()
+        let axis_title = rows::EntryRow::builder().title(tr("Axis Title")).build();
+        let axis_which = rows::ComboRow::builder()
             .title(tr("Axis"))
             .model(&gtk::StringList::new(&[]))
             .build();
@@ -470,11 +470,11 @@ impl ChartGroups {
         let minor_gridlines = switch(n_("Minor Gridlines"));
         let minor_steps = spin(n_("Minor Steps"), 1.0, 9.0, 1.0);
         let label_angle = spin(n_("Label Angle"), -90.0, 90.0, 15.0);
-        label_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
+        label_angle.set_unit(rows::Unit::Degrees, &tr("Degrees, counterclockwise"));
         let ticks = switch(n_("Tick Marks"));
-        let prefix = compact::EntryRow::builder().title(tr("Prefix")).build();
-        let suffix = compact::EntryRow::builder().title(tr("Suffix")).build();
-        let value_axis = compact::Group::builder().title(tr("Value Axis")).build();
+        let prefix = rows::EntryRow::builder().title(tr("Prefix")).build();
+        let suffix = rows::EntryRow::builder().title(tr("Suffix")).build();
+        let value_axis = rows::Group::builder().title(tr("Value Axis")).build();
         value_axis.add(&axis_which);
         value_axis.add(&axis_title);
         value_axis.add(&axis_line);
@@ -497,12 +497,12 @@ impl ChartGroups {
         value_axis.add(&ticks);
         let category_labels = switch(n_("Category Labels"));
         let category_gridlines = switch(n_("Gridlines"));
-        let category_title = compact::EntryRow::builder().title(tr("Axis Title")).build();
+        let category_title = rows::EntryRow::builder().title(tr("Axis Title")).build();
         let category_line = switch(n_("Axis Line"));
         let category_ticks = switch(n_("Tick Marks"));
         let category_angle = spin(n_("Label Angle"), -90.0, 90.0, 15.0);
-        category_angle.set_unit(compact::Unit::Degrees, &tr("Degrees, counterclockwise"));
-        let category_axis = compact::Group::builder().title(tr("Category Axis")).build();
+        category_angle.set_unit(rows::Unit::Degrees, &tr("Degrees, counterclockwise"));
+        let category_axis = rows::Group::builder().title(tr("Category Axis")).build();
         category_axis.add(&category_title);
         category_axis.add(&category_line);
         category_axis.add(&category_labels);
@@ -512,7 +512,7 @@ impl ChartGroups {
 
         // Reference Lines of the Axis tab of Pages 15.4 (W144): a line
         // chosen from those of the value axis, with Add and Remove.
-        let reference_which = compact::ComboRow::builder()
+        let reference_which = rows::ComboRow::builder()
             .title(tr("Reference Line"))
             .model(&gtk::StringList::new(&[]))
             .build();
@@ -529,25 +529,23 @@ impl ChartGroups {
         let reference_kind = combo(n_("Type"), &REFERENCES);
         let reference_value = spin(n_("Value"), -1e12, 1e12, 1.0);
         reference_value.set_digits(2);
-        let reference_name = compact::EntryRow::builder().title(tr("Name")).build();
+        let reference_name = rows::EntryRow::builder().title(tr("Name")).build();
         let reference_show_name = switch(n_("Show Name"));
         let reference_show_value = switch(n_("Show Value"));
         let add_reference = gtk::Button::builder()
             .label(tr("Add Reference Line"))
             .margin_top(6)
             .build();
-        let references = compact::Group::builder()
-            .title(tr("Reference Lines"))
-            .build();
+        let references = rows::Group::builder().title(tr("Reference Lines")).build();
         references.add(&reference_which);
         references.add(&reference_kind);
         references.add(&reference_value);
         references.add(&reference_name);
         references.add(&reference_show_name);
         references.add(&reference_show_value);
-        references.add_widget(&add_reference);
+        references.add(&add_reference);
 
-        let which = compact::ComboRow::builder()
+        let which = rows::ComboRow::builder()
             .title(tr("Series"))
             .model(&gtk::StringList::new(&[]))
             .build();
@@ -583,7 +581,7 @@ impl ChartGroups {
         let errors = combo(n_("Error Bars"), &ERRORS);
         let error_value = spin(n_("Amount"), 0.0, 1e9, 1.0);
         error_value.set_digits(2);
-        let series = compact::Group::builder().title(tr("Series")).build();
+        let series = rows::Group::builder().title(tr("Series")).build();
         series.add(&which);
         series.add(&labels);
         series.add(&position);
@@ -618,8 +616,8 @@ impl ChartGroups {
         let styles_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
         styles_box.append(&style_holder);
         styles_box.append(&style_buttons);
-        let styles = compact::Group::builder().title(tr("Chart Styles")).build();
-        styles.add_widget(&styles_box);
+        let styles = rows::Group::builder().title(tr("Chart Styles")).build();
+        styles.add(&styles_box);
         for (button, run) in [
             (&copy_style, TextEditor::copy_chart_style as fn(&TextEditor)),
             (&paste_style, TextEditor::paste_chart_style),
@@ -739,7 +737,7 @@ impl ChartGroups {
     /// The groups: Chart Styles, Chart, Chart Font, 3D Scene and Interactive Chart
     /// for the Chart tab, the axes and their reference lines for the Axis
     /// tab and Series for the Series tab.
-    pub fn groups(&self) -> [&compact::Group; 9] {
+    pub fn groups(&self) -> [&rows::Group; 9] {
         [
             &self.styles,
             &self.chart,
@@ -829,7 +827,7 @@ impl ChartGroups {
             }
         });
         self.reference_name.connect_apply(move |_| f());
-        let switches: [(&compact::SwitchRow, Change); 2] = [
+        let switches: [(&rows::SwitchRow, Change); 2] = [
             (&self.reference_show_name, |this, c| {
                 let on = this.reference_show_name.is_active();
                 if let Some(line) = this.reference_line(c) {
@@ -1077,7 +1075,7 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&compact::ComboRow, &'static str, Change); 12] = [
+        let combos: [(&rows::ComboRow, &'static str, Change); 12] = [
             (&self.controls, "Interactive Chart", |this, c| {
                 if let Some(i) = c.interactive.as_mut() {
                     i.buttons_only = this.controls.selected() == 1;
@@ -1156,7 +1154,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&compact::SwitchRow, &'static str, Change); 26] = [
+        let switches: [(&rows::SwitchRow, &'static str, Change); 26] = [
             (&self.interactive_on, "Interactive Chart", |this, c| {
                 c.interactive = this
                     .interactive_on
@@ -1243,7 +1241,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&compact::SpinRow, &'static str, Change); 16] = [
+        let spins: [(&rows::SpinRow, &'static str, Change); 16] = [
             (&self.inner_radius, "Inner Radius", |this, c| {
                 c.inner_radius = this.inner_radius.value() as u8;
             }),
@@ -1302,7 +1300,7 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_value_notify(move |_| f());
         }
-        let entries: [(&compact::EntryRow, &'static str, Change); 5] = [
+        let entries: [(&rows::EntryRow, &'static str, Change); 5] = [
             (&self.title, "Title", |this, c| {
                 let t = this.title.text().to_string();
                 c.title = (!t.is_empty()).then_some(t);
@@ -1396,17 +1394,17 @@ impl ChartGroups {
             group.set_sensitive(editable);
         }
         self.show_styles(editor);
-        let set_spin = |row: &compact::SpinRow, v: f64| {
+        let set_spin = |row: &rows::SpinRow, v: f64| {
             if (row.value() - v).abs() > 1e-9 {
                 row.set_value(v);
             }
         };
-        let set_switch = |row: &compact::SwitchRow, on: bool| {
+        let set_switch = |row: &rows::SwitchRow, on: bool| {
             if row.is_active() != on {
                 row.set_active(on);
             }
         };
-        let set_entry = |row: &compact::EntryRow, text: &str| {
+        let set_entry = |row: &rows::EntryRow, text: &str| {
             if row.text() != text {
                 row.set_text(text);
             }

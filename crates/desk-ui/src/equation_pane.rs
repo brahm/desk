@@ -10,13 +10,12 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 
-use crate::compact::Unit;
 use crate::editing::ObjectInfo;
 use crate::fill_rows::DIFFERENT;
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::tr;
 use crate::inspector::Context;
-use crate::rows::{self, NumberRow};
+use crate::rows::{self, NumberRow, Unit};
 
 /// The largest size of text, in points, as that of the Font group.
 const LARGEST: f64 = 1638.0;

@@ -10,7 +10,7 @@
 //! Contents group chooses the paragraph styles that tables list, and
 //! whether their entries show page numbers.
 
-use crate::compact;
+use crate::rows;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -29,7 +29,6 @@ fn icon_button(icon: &str, label: &str) -> gtk::Button {
         .icon_name(icon)
         .valign(gtk::Align::Center)
         .tooltip_text(label)
-        .css_classes(["flat"])
         .build();
     labelled(&button, label);
     button
@@ -44,31 +43,31 @@ type Suggested = (Vec<StyleId>, Vec<(StyleId, String)>);
 
 /// The Links and Bookmarks group of the Inspector.
 pub struct LinksGroup {
-    group: compact::Group,
+    group: rows::Group,
     /// What the link at the cursor points to: a web page, an e-mail
     /// message, a document or a bookmark (EST-25).
-    kind: compact::ComboRow,
+    kind: rows::ComboRow,
     /// Its address, whom the message is to, the file or the bookmark.
-    link: compact::EntryRow,
+    link: rows::EntryRow,
     /// The subject of the message, or the bookmark of the document.
-    second: compact::EntryRow,
+    second: rows::EntryRow,
     choose: gtk::Button,
     /// The bookmarks and the suggested ones that a link to a bookmark can
     /// go to (W101).
     pick: gtk::MenuButton,
-    inactive: compact::SwitchRow,
+    inactive: rows::SwitchRow,
     /// The Bookmarks tab of the Document pane (W101).
-    bookmarks: compact::Group,
+    bookmarks: rows::Group,
     /// The paragraph styles that links suggest as bookmarks: Manage
     /// Bookmark Suggestions of Pages 15.4 (W101).
-    suggestions: compact::Group,
-    suggested: compact::ExpanderRow,
-    suggestion_rows: RefCell<Vec<(StyleId, compact::SwitchRow)>>,
+    suggestions: rows::Group,
+    suggested: rows::ExpanderRow,
+    suggestion_rows: RefCell<Vec<(StyleId, rows::SwitchRow)>>,
     suggestions_shown: RefCell<Suggested>,
     /// Whether the bookmarks are listed by name, rather than in the order
     /// of their pages (EST-26).
     by_name: gtk::DropDown,
-    rows: RefCell<Vec<compact::EntryRow>>,
+    rows: RefCell<Vec<rows::EntryRow>>,
     /// The link at the cursor and the names of the bookmarks shown.
     shown: RefCell<Shown>,
     updating: Cell<bool>,
@@ -87,7 +86,7 @@ impl LinksGroup {
             tr("Page"),
         ];
         let kinds: Vec<&str> = kinds.iter().map(String::as_str).collect();
-        let kind = compact::ComboRow::builder()
+        let kind = rows::ComboRow::builder()
             .title(tr("Link To"))
             .model(&gtk::StringList::new(&kinds))
             .build();
@@ -95,31 +94,24 @@ impl LinksGroup {
         let remove = icon_button("user-trash-symbolic", &tr("Remove Link"));
         kind.add_suffix(&open);
         kind.add_suffix(&remove);
-        let link = compact::EntryRow::builder()
-            .title(tr("Address"))
-            .show_apply_button(true)
-            .build();
+        let link = rows::EntryRow::builder().title(tr("Address")).build();
         let choose = icon_button("document-open-symbolic", &tr("Choose Document"));
         link.add_suffix(&choose);
         let pick = gtk::MenuButton::builder()
             .icon_name("pan-down-symbolic")
             .valign(gtk::Align::Center)
             .tooltip_text(tr("Choose Bookmark"))
-            .css_classes(["flat"])
             .build();
         labelled(&pick, &tr("Choose Bookmark"));
         link.add_suffix(&pick);
-        let second = compact::EntryRow::builder()
-            .title(tr("Subject"))
-            .show_apply_button(true)
-            .build();
-        let inactive = compact::SwitchRow::builder()
+        let second = rows::EntryRow::builder().title(tr("Subject")).build();
+        let inactive = rows::SwitchRow::builder()
             .title(tr("Make Links Inactive"))
             .subtitle(tr(
                 "A click puts the cursor in a link instead of following it",
             ))
             .build();
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(tr("Hyperlinks"))
             .description(tr(
                 "Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #.",
@@ -129,7 +121,7 @@ impl LinksGroup {
         group.add(&link);
         group.add(&second);
         group.add(&inactive);
-        let bookmarks = compact::Group::builder()
+        let bookmarks = rows::Group::builder()
             .title(tr("Bookmarks"))
             .description(tr(
                 "Add Bookmark marks the selection, or the word at the cursor. An empty name takes a bookmark away.",
@@ -148,10 +140,10 @@ impl LinksGroup {
         header.append(&by_name);
         header.append(&add);
         bookmarks.set_header_suffix(Some(&header));
-        let suggested = compact::ExpanderRow::builder()
+        let suggested = rows::ExpanderRow::builder()
             .title(tr("Styles to Suggest"))
             .build();
-        let suggestions = compact::Group::builder()
+        let suggestions = rows::Group::builder()
             .title(tr("Bookmark Suggestions"))
             .description(tr(
                 "A link to a bookmark also suggests the paragraphs of these styles.",
@@ -242,7 +234,7 @@ impl LinksGroup {
     }
 
     /// The groups: the link, the bookmarks and the styles they suggest.
-    pub fn groups(&self) -> [&compact::Group; 3] {
+    pub fn groups(&self) -> [&rows::Group; 3] {
         [&self.group, &self.bookmarks, &self.suggestions]
     }
 
@@ -350,7 +342,7 @@ impl LinksGroup {
             }
             for (id, name) in &styles {
                 // A style's name is text, not markup.
-                let row = compact::SwitchRow::builder()
+                let row = rows::SwitchRow::builder()
                     .title(gtk::glib::markup_escape_text(name))
                     .build();
                 let weak = Rc::downgrade(self);
@@ -403,9 +395,8 @@ impl LinksGroup {
             self.inactive.set_active(inactive);
         }
         let changed = self.shown.borrow().0 != format.link;
-        for row in [self.kind.upcast_ref(), self.link.upcast_ref()] {
-            row.set_visible(format.link.is_some());
-        }
+        self.kind.set_visible(format.link.is_some());
+        self.link.set_visible(format.link.is_some());
         if let Some(link) = &format.link
             && changed
         {
@@ -569,11 +560,10 @@ impl LinksGroup {
         );
     }
 
-    fn bookmark_row(self: &Rc<Self>, name: &Arc<str>) -> compact::EntryRow {
-        let row = compact::EntryRow::builder()
+    fn bookmark_row(self: &Rc<Self>, name: &Arc<str>) -> rows::EntryRow {
+        let row = rows::EntryRow::builder()
             .title(tr("Bookmark"))
             .text(&**name)
-            .show_apply_button(true)
             .build();
         let go = icon_button("go-next-symbolic", &tr("Go to Bookmark"));
         let remove = icon_button("user-trash-symbolic", &tr("Remove Bookmark"));
@@ -615,14 +605,14 @@ pub const TOC_SCOPES: [(TocScope, &str); 3] = [
 
 /// The Table of Contents group of the Inspector.
 pub struct TocGroup {
-    group: compact::Group,
+    group: rows::Group,
     /// Which paragraphs the table at the cursor lists (W100).
-    range: compact::ComboRow,
-    page_links: compact::SwitchRow,
-    styles: compact::ExpanderRow,
+    range: rows::ComboRow,
+    page_links: rows::SwitchRow,
+    styles: rows::ExpanderRow,
     /// For each paragraph style, whether it is listed, and whether its
     /// entries show their page number: Pages' "#" column.
-    rows: RefCell<Vec<(StyleId, compact::SwitchRow, gtk::ToggleButton)>>,
+    rows: RefCell<Vec<(StyleId, rows::SwitchRow, gtk::ToggleButton)>>,
     shown: RefCell<(TocSettings, Vec<(StyleId, String)>)>,
     updating: Cell<bool>,
     editor: EditorOf,
@@ -631,14 +621,14 @@ pub struct TocGroup {
 impl TocGroup {
     /// The group for the editor of a window.
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let page_links = compact::SwitchRow::builder()
+        let page_links = rows::SwitchRow::builder()
             .title(tr("Make Page Numbers Links"))
             .active(true)
             .build();
-        let styles = compact::ExpanderRow::builder()
+        let styles = rows::ExpanderRow::builder()
             .title(tr("Styles to Include"))
             .build();
-        let range = compact::ComboRow::builder()
+        let range = rows::ComboRow::builder()
             .title(tr("Range"))
             .subtitle(tr("The paragraphs that the table at the cursor lists"))
             .model(&crate::tab_stops::string_list(
@@ -650,7 +640,7 @@ impl TocGroup {
             .label(tr("Update Now"))
             .valign(gtk::Align::Center)
             .build();
-        let group = compact::Group::builder()
+        let group = rows::Group::builder()
             .title(tr("Table of Contents"))
             .description(tr(
                 "Insert ▸ Table of Contents adds one before the paragraph of the cursor.",
@@ -700,7 +690,7 @@ impl TocGroup {
     }
 
     /// The group.
-    pub fn widget(&self) -> &compact::Group {
+    pub fn widget(&self) -> &rows::Group {
         &self.group
     }
 
@@ -724,7 +714,7 @@ impl TocGroup {
             }
             for (id, name) in &styles {
                 // A style's name is text, not markup: "Header & Footer".
-                let row = compact::SwitchRow::builder()
+                let row = rows::SwitchRow::builder()
                     .title(gtk::glib::markup_escape_text(name))
                     .build();
                 let number = gtk::ToggleButton::builder()

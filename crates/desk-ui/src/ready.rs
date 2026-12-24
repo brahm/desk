@@ -16,9 +16,9 @@ use desk_model::{
 };
 use gtk::cairo;
 
-use crate::compact;
 use crate::formatting::labelled;
 use crate::i18n::tr;
+use crate::rows;
 
 thread_local! {
     /// What draws the choices, which every popover shares.
@@ -89,7 +89,6 @@ pub(crate) fn popover_button(title: &str) -> (gtk::MenuButton, gtk::Box) {
         .icon_name("view-grid-symbolic")
         .popover(&gtk::Popover::builder().child(&content).build())
         .tooltip_text(title)
-        .css_classes(["flat"])
         .valign(gtk::Align::Center)
         .build();
     labelled(&button, title);
@@ -275,10 +274,7 @@ pub fn line_styles() -> Rc<Ready<BorderStyle>> {
 
 /// Draws each pattern beside its name in the open list of a row, whose
 /// items are the patterns that `style` finds by place (PS-1400).
-pub fn draw_patterns(
-    row: &compact::ComboRow,
-    style: impl Fn(u32) -> Option<BorderStyle> + 'static,
-) {
+pub fn draw_patterns(row: &rows::ComboRow, style: impl Fn(u32) -> Option<BorderStyle> + 'static) {
     let factory = gtk::SignalListItemFactory::new();
     factory.connect_bind(move |_, item| {
         let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
@@ -532,7 +528,7 @@ fn landscape(cr: &cairo::Context, w: f64, h: f64) {
 /// A row that shows the name of what is chosen, and the button of the
 /// others (PS-1409, PS-1420).
 pub struct ChoiceRow<T> {
-    row: compact::ActionRow,
+    row: rows::ActionRow,
     label: gtk::Label,
     ready: Rc<Ready<T>>,
     name: fn(T) -> String,
@@ -544,7 +540,7 @@ pub struct ChoiceRow<T> {
 impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
     fn with_ready(title: &str, ready: Rc<Ready<T>>, name: fn(T) -> String, value: T) -> Rc<Self> {
         let label = gtk::Label::builder().css_classes(["dim-label"]).build();
-        let row = compact::ActionRow::builder().title(title).build();
+        let row = rows::ActionRow::builder().title(title).build();
         row.add_suffix(&label);
         row.add_suffix(ready.button());
         let this = Rc::new(Self {
@@ -560,7 +556,7 @@ impl<T: Copy + PartialEq + 'static> ChoiceRow<T> {
     }
 
     /// The row, to put in a group.
-    pub fn row(&self) -> &compact::ActionRow {
+    pub fn row(&self) -> &rows::ActionRow {
         &self.row
     }
 
