@@ -357,6 +357,27 @@ impl Locale {
         out
     }
 
+    /// The locale of the system: the words of its language, and the numbers,
+    /// the dates and the money of the region its settings give them.
+    pub fn system() -> Self {
+        Self::of_variables(|name| std::env::var(name).ok())
+    }
+
+    /// The locale that the variables of the system name, in the order the C
+    /// library takes them.
+    fn of_variables(variable: impl Fn(&str) -> Option<String>) -> Self {
+        let of = |names: &[&str]| {
+            let set = names
+                .iter()
+                .find_map(|name| variable(name).filter(|v| !v.is_empty()));
+            Self::from_tag(&set.unwrap_or_default())
+        };
+        Self {
+            words: of(&["LC_ALL", "LANG"]).words,
+            ..of(&["LC_ALL", "LC_NUMERIC", "LANG"])
+        }
+    }
+
     /// The locale of a tag such as `pt-BR`, `en-GB` or `pt_BR.UTF-8`: its
     /// language and its region.
     pub fn from_tag(tag: &str) -> Self {
@@ -1427,6 +1448,32 @@ mod tests {
 
     fn show(f: &Format, v: Value) -> String {
         f.show(&v, &Locale::pt_br()).text
+    }
+
+    #[test]
+    fn b208_the_locale_of_the_system_is_that_of_its_variables() {
+        let locale = |set: &[(&str, &str)]| {
+            Locale::of_variables(|name| {
+                let found = set.iter().find(|(n, _)| *n == name);
+                found.map(|(_, value)| (*value).to_owned())
+            })
+        };
+        assert_eq!(locale(&[("LANG", "pt_BR.UTF-8")]), Locale::pt_br());
+        assert_eq!(locale(&[]), Locale::en_us());
+        // The settings give the formats a region apart from the language.
+        let mixed = locale(&[("LANG", "en_US.UTF-8"), ("LC_NUMERIC", "pt_BR.UTF-8")]);
+        assert_eq!(mixed, Locale::of("en", Some("BR")));
+        // LC_ALL wins, and an empty variable is not set.
+        let all = [
+            ("LC_ALL", "pt_BR"),
+            ("LC_NUMERIC", "de_DE"),
+            ("LANG", "fr_FR"),
+        ];
+        assert_eq!(locale(&all), Locale::pt_br());
+        assert_eq!(
+            locale(&[("LC_ALL", ""), ("LANG", "pt_BR")]),
+            Locale::pt_br()
+        );
     }
 
     #[test]

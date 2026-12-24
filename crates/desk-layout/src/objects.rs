@@ -1367,7 +1367,7 @@ fn lay_out_text_within(
     }
     match &placed.object.kind {
         ObjectKind::Table(table) => {
-            let locale = crate::document_locale(document);
+            let locale = document.locale();
             let laid = crate::lay_out_table(document, table, system, &locale, crate::today());
             // The objects in the lines of its cells, on the page where
             // the cells put them (W106).
@@ -1392,7 +1392,7 @@ fn lay_out_text_within(
             return;
         }
         ObjectKind::Chart(chart) => {
-            let locale = crate::document_locale(document);
+            let locale = document.locale();
             let laid = crate::lay_out_chart(
                 document,
                 chart,

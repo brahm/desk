@@ -6,7 +6,9 @@
 //! default paragraph style, which the text takes for its dictionaries and
 //! the tables and date fields take for how they write numbers and dates.
 
-use crate::{Document, Edit, Language, ModelError, Op, Style};
+use desk_table::Locale;
+
+use crate::{CharAttrs, Document, Edit, Language, ModelError, Op, Style};
 
 impl Document {
     /// The language and region of the document, as a BCP 47 tag such as
@@ -17,6 +19,18 @@ impl Document {
             .paragraph(styles.default_paragraph())
             .and_then(|style| style.character.language.clone())
             .unwrap_or_else(Language::undetermined)
+    }
+
+    /// How the document writes numbers and dates: as its language and
+    /// region do, or as the system does when it names none.
+    pub fn locale(&self) -> Locale {
+        let styles = self.styles();
+        let format =
+            styles.resolve_character(styles.default_paragraph(), None, &CharAttrs::default());
+        match format.language.tag() {
+            "" | "und" => Locale::system(),
+            tag => Locale::from_tag(tag),
+        }
     }
 }
 
@@ -41,6 +55,8 @@ impl Edit {
 
 #[cfg(test)]
 mod tests {
+    use desk_table::Locale;
+
     use crate::{Document, Editor, Language};
 
     #[test]
@@ -53,7 +69,9 @@ mod tests {
             })
             .unwrap();
         assert_eq!(editor.document().language(), Language::new("en-BR"));
+        assert_eq!(editor.document().locale(), Locale::of("en", Some("BR")));
         editor.undo().unwrap();
         assert_eq!(editor.document().language(), Language::undetermined());
+        assert_eq!(editor.document().locale(), Locale::system());
     }
 }

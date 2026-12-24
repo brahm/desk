@@ -28,7 +28,7 @@ use desk_model::{
 use desk_ooxml as w;
 
 use crate::odt::FilterError;
-use crate::odt::tables::{locale, today};
+use crate::odt::tables::today;
 
 /// What the caller gives that the model alone does not: pictures of
 /// objects as they look, and where the pages start.
@@ -1428,7 +1428,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
         return None;
     };
     let t = t.clone();
-    let locale = locale(document);
+    let locale = document.locale();
     let values = t.values(today());
     let thousandths = |v: u32| (v / 50).max(1);
     let border = |b: Option<desk_table::Border>| {

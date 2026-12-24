@@ -3393,7 +3393,7 @@ impl Exporter<'_> {
                 }
             }
             ObjectKind::Table(table) => {
-                let locale = super::tables::locale(self.document);
+                let locale = self.document.locale();
                 let document = self.document;
                 odf::DrawKind::Table(super::tables::export_table(table, &locale, self, document))
             }

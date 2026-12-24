@@ -2020,7 +2020,7 @@ impl TextEditor {
         let file = self.file_name();
         self.format_edit("Change Language and Region", move |edit| {
             edit.set_document_language(language)?;
-            let locale = desk_layout::document_locale(edit.document());
+            let locale = edit.document().locale();
             let date = |pattern: &str| crate::fields::format_date(pattern, &locale);
             edit.refresh_fields(&file, Some(&date))
         });

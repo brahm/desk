@@ -113,7 +113,7 @@ fn tab_01_tab_28_grf_01_tables_and_charts_are_drawn() {
         .unwrap();
     }
     // Numbers are written as the language of the document says.
-    let locale = desk_layout::document_locale(editor.document());
+    let locale = editor.document().locale();
     let shown = |v: f64| {
         Format::Number {
             decimals: Some(2),

@@ -1719,6 +1719,25 @@ fn a_line_of_thousands_of_words_is_measured_once_for_each() {
     assert!(started.elapsed().as_secs() < 20, "{:?}", started.elapsed());
 }
 
+#[test]
+fn b184_a_line_with_tabs_is_measured_once_too() {
+    // S-013: a tab made each place a line could end, and each letter of a
+    // word wider than the line, measure the line again from its start.
+    let mut system = TextSystem::new();
+    let tiny = CharFormat {
+        font_size: Length::from_pt(0.02),
+        ..sans()
+    };
+    let words = format!("a\t{}", vec!["a"; 100_000].join(" "));
+    let word = format!("a\t{}", "a".repeat(100_000));
+    for text in [words, word] {
+        let started = std::time::Instant::now();
+        let layout = lay(&mut system, ParaFormat::default(), &[(&text, tiny.clone())]);
+        assert!(layout.lines.len() > 1);
+        assert!(started.elapsed().as_secs() < 10, "{:?}", started.elapsed());
+    }
+}
+
 /// An object over the whole column down to 9990 points, then a piece 20
 /// points wide to 10,200, then the whole column.
 struct TallThenNarrow;

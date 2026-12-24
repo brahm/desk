@@ -131,7 +131,7 @@ impl TextEditor {
         let mut state = self.state.borrow_mut();
         let state = &mut *state;
         let document = state.editor.document();
-        let locale = desk_layout::document_locale(document);
+        let locale = document.locale();
         let chart = Arc::new(chart.clone());
         for page in &mut state.layout.pages {
             for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(id)) {

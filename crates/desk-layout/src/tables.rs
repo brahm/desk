@@ -156,19 +156,6 @@ impl TableLayout {
     }
 }
 
-/// The locale that tables write numbers in: that of the language of the
-/// text of the document.
-pub fn document_locale(document: &Document) -> Locale {
-    let styles = document.styles();
-    let format = styles.resolve_character(styles.default_paragraph(), None, &CharAttrs::default());
-    let tag = format.language.tag().to_owned();
-    if tag.is_empty() || tag == "und" {
-        Locale::from_tag(&std::env::var("LANG").unwrap_or_default())
-    } else {
-        Locale::from_tag(&tag)
-    }
-}
-
 /// The day now, in days from 30 December 1899, for TODAY and NOW.
 pub fn today() -> f64 {
     let secs = std::time::SystemTime::now()
@@ -608,7 +595,7 @@ pub fn lay_out_table(
 /// which its frame takes.
 pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -> (f32, f32) {
     crate::with_vertical(document, system, |system| {
-        let layout = lay_out_table(document, table, system, &document_locale(document), today());
+        let layout = lay_out_table(document, table, system, &document.locale(), today());
         (layout.width(), layout.height())
     })
 }

@@ -18,6 +18,7 @@ use desk_model::{
     LineStyle, ListLabel, NO_BREAK_SPACE, NumberFormat, ParaAttrs, ParaFormat, Rgba,
 };
 
+use crate::css;
 use crate::odt::FilterError;
 
 /// The media type of HTML on the clipboard.
@@ -158,32 +159,20 @@ fn close_lists(out: &mut String, lists: &mut Vec<(&'static str, bool)>, depth: u
     }
 }
 
-/// A length in points, without the zeros at its end.
-fn points(length: Length) -> String {
-    let text = format!("{:.3}", length.to_pt());
-    let text = text.trim_end_matches('0').trim_end_matches('.');
-    format!("{text}pt")
-}
-
-/// A color, as `#rrggbb`.
-fn css_color(color: Rgba) -> String {
-    format!("#{:02x}{:02x}{:02x}", color.r, color.g, color.b)
-}
-
 /// The look of a paragraph in CSS; an item of a list leaves its indents
 /// to the list.
 fn paragraph_css(format: &ParaFormat, item: bool) -> String {
     let mut css = format!(
         "margin-top:{};margin-bottom:{};white-space:pre-wrap",
-        points(format.space_before),
-        points(format.space_after)
+        css::points(format.space_before),
+        css::points(format.space_after)
     );
     if !item {
         css.push_str(&format!(
             ";margin-left:{};margin-right:{};text-indent:{}",
-            points(format.left_indent),
-            points(format.right_indent),
-            points(format.first_line_indent)
+            css::points(format.left_indent),
+            css::points(format.right_indent),
+            css::points(format.first_line_indent)
         ));
     }
     // From right to left, the first-line indent of CSS is on the right,
@@ -204,11 +193,13 @@ fn paragraph_css(format: &ParaFormat, item: bool) -> String {
         LineSpacing::Multiple { percent } if percent != 100 => {
             css.push_str(&format!(";line-height:{percent}%"));
         }
-        LineSpacing::Exactly(height) => css.push_str(&format!(";line-height:{}", points(height))),
+        LineSpacing::Exactly(height) => {
+            css.push_str(&format!(";line-height:{}", css::points(height)))
+        }
         _ => {}
     }
     if let Some(background) = format.background {
-        css.push_str(&format!(";background-color:{}", css_color(background)));
+        css.push_str(&format!(";{}", css::color("background-color", background)));
     }
     css
 }
@@ -266,23 +257,19 @@ fn write_runs(out: &mut String, paragraph: &FragmentParagraph) {
 
 /// The look of text in CSS, but for what its elements say.
 fn character_css(format: &CharFormat) -> String {
-    let family: String = format
-        .font_family
-        .chars()
-        .filter(|c| !matches!(c, '\'' | '"' | '\\' | '<' | '>' | '&' | ';'))
-        .collect();
     let mut css = format!(
-        "font-family:'{family}';font-size:{}",
-        points(format.font_size)
+        "font-family:{};font-size:{}",
+        css::family(&format.font_family),
+        css::points(format.font_size)
     );
     if format.weight != FontWeight::NORMAL && format.weight != FontWeight::BOLD {
         css.push_str(&format!(";font-weight:{}", format.weight.value()));
     }
     if format.color != Rgba::BLACK {
-        css.push_str(&format!(";color:{}", css_color(format.color)));
+        css.push_str(&format!(";{}", css::color("color", format.color)));
     }
     if let Some(background) = format.background {
-        css.push_str(&format!(";background-color:{}", css_color(background)));
+        css.push_str(&format!(";{}", css::color("background-color", background)));
     }
     match format.capitalization {
         Capitalization::None => {}
@@ -714,8 +701,14 @@ fn size(value: &str) -> Option<Length> {
     (points.is_finite() && points > 0.0).then(|| Length::from_pt(points.clamp(1.0, 1638.0)))
 }
 
-/// A color of HTML or CSS: `#rgb`, `#rrggbb`, `rgb(r, g, b)` or a few
-/// names.
+/// A color that shows: text a page hides comes in the color of the text
+/// around it.
+fn visible(color: Rgba) -> Option<Rgba> {
+    (color.a > 0).then_some(color)
+}
+
+/// A color of HTML or CSS: `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb(r, g, b)`,
+/// `rgba(r, g, b, a)` or a few names.
 fn color(value: &str) -> Option<Rgba> {
     let value = value.trim();
     if let Some(hex) = value.strip_prefix('#') {
@@ -726,7 +719,11 @@ fn color(value: &str) -> Option<Rgba> {
                 digit(1, 1)? * 17,
                 digit(2, 1)? * 17,
             )),
-            6 | 8 => Some(Rgba::rgb(digit(0, 2)?, digit(2, 2)?, digit(4, 2)?)),
+            6 => Some(Rgba::rgb(digit(0, 2)?, digit(2, 2)?, digit(4, 2)?)),
+            8 => visible(Rgba {
+                a: digit(6, 2)?,
+                ..Rgba::rgb(digit(0, 2)?, digit(2, 2)?, digit(4, 2)?)
+            }),
             _ => None,
         };
     }
@@ -734,21 +731,24 @@ fn color(value: &str) -> Option<Rgba> {
         .strip_prefix("rgba(")
         .or_else(|| value.strip_prefix("rgb("))
     {
-        let parts: Vec<u8> = inside
+        let parts: Vec<f64> = inside
             .trim_end_matches(')')
             .split(',')
-            .take(3)
-            .map(|p| {
-                p.trim()
-                    .parse::<f64>()
-                    .ok()
-                    .map(|v| v.clamp(0.0, 255.0) as u8)
-            })
+            .take(4)
+            .map(|p| p.trim().parse().ok())
             .collect::<Option<_>>()?;
-        let &[r, g, b] = parts.as_slice() else {
+        let byte = |v: f64| v.clamp(0.0, 255.0) as u8;
+        let (rgb, a) = match parts.as_slice() {
+            [rgb @ .., a] if rgb.len() == 3 => (rgb, byte((a * 255.0).round())),
+            rgb => (rgb, 255),
+        };
+        let &[r, g, b] = rgb else {
             return None;
         };
-        return Some(Rgba::rgb(r, g, b));
+        return visible(Rgba {
+            a,
+            ..Rgba::rgb(byte(r), byte(g), byte(b))
+        });
     }
     match value {
         "black" => Some(Rgba::BLACK),
@@ -923,6 +923,25 @@ mod tests {
             runs(&again)[1][0].1.font_size,
             Some(Length::from_points(12))
         );
+    }
+
+    #[test]
+    fn b209_a_color_keeps_what_shows_through_it() {
+        let html = "<p><span style=\"color:#cc000080\">half</span></p>";
+        let half = Rgba {
+            a: 128,
+            ..Rgba::rgb(204, 0, 0)
+        };
+        let read = read_html(html).unwrap();
+        assert_eq!(runs(&read)[0][0].1.color, Some(half));
+        // A program that does not know rgba takes the color before it.
+        let written = write_html(&read);
+        assert!(written.contains("color:#cc0000;color:rgba(204,0,0,0.502)"));
+        let again = read_html(&written).unwrap();
+        assert_eq!(runs(&again)[0][0].1.color, Some(half));
+        assert_eq!(color("rgba(204, 0, 0, 0)"), None);
+        assert_eq!(color("rgb(204, 0, 0)"), Some(Rgba::rgb(204, 0, 0)));
+        assert_eq!(color("rgb(204, 0)"), None);
     }
 
     #[test]

@@ -12,6 +12,7 @@
 //! and reads the text of Pages documents, in the [`pages`] module.
 
 pub mod clip;
+mod css;
 pub mod docx;
 pub mod docx_read;
 pub mod epub;

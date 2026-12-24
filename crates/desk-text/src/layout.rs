@@ -1147,6 +1147,13 @@ impl TextSystem {
                 Some(*sum)
             }))
             .collect();
+        let first = |c: &Cluster| source[c.start..].chars().next().unwrap_or(' ');
+        let piece = |c: &Cluster| Piece {
+            tab: first(c) == '\t',
+            advance: c.advance,
+            first: first(c),
+            kern: c.kern,
+        };
         // The width of the text from `a` to `b` on a line from `x` to
         // `limit`, and how much wider its tabs are than as shaped.
         let natural = |a: usize, b: usize, x: f32, limit: f32| -> (f32, f32) {
@@ -1162,14 +1169,7 @@ impl TextSystem {
                 return (sum as f32 + hyphen, 0.0);
             }
             let clusters = span(a, end);
-            let first = |c: &Cluster| source[c.start..].chars().next().unwrap_or(' ');
-            let pieces = clusters.iter().map(|c| Piece {
-                tab: first(c) == '\t',
-                advance: c.advance,
-                first: first(c),
-                kern: c.kern,
-            });
-            let (tabs, end) = ruler.lay(pieces, x, limit);
+            let (tabs, end) = ruler.lay(clusters.iter().map(piece), x, limit);
             let shaped: f32 = clusters
                 .iter()
                 .filter(|c| first(c) == '\t')
@@ -1177,6 +1177,22 @@ impl TextSystem {
                 .sum();
             let wider = tabs.iter().map(|t| t.width).sum::<f32>() - shaped;
             (end - x + hyphen, wider)
+        };
+        // The same width for one end `b` after another, each past the one
+        // before: a line with tabs grows, and is not measured again from
+        // its start (S-013).
+        let growing = |a: usize, x: f32, limit: f32| {
+            let mut line = ruler.line(x, limit);
+            let mut rest = clusters[clusters.partition_point(|c| c.start < a)..].iter();
+            move |b: usize| -> f32 {
+                if !has_tabs {
+                    return natural(a, b, x, limit).0;
+                }
+                let end = trim(a, b);
+                let taken = rest.as_slice().partition_point(|c| c.start < end);
+                rest.by_ref().take(taken).for_each(|c| line.push(piece(c)));
+                line.end() - x + hyphen_at(b).map_or(0.0, |h| h.3)
+            }
         };
         let mandatory = |b: usize| source[..b].ends_with(LINE_BREAK);
 
@@ -1255,8 +1271,9 @@ impl TextSystem {
                 // line break; the first break when nothing fits.
                 let mut end = None;
                 let mut i = next_break;
+                let mut width_to = growing(pos, x, x + width);
                 while i < breaks.len() {
-                    let (wide, _) = natural(pos, breaks[i], x, x + width);
+                    let wide = width_to(breaks[i]);
                     if wide > width + 0.001 {
                         break;
                     }
@@ -1316,11 +1333,12 @@ impl TextSystem {
                     && width >= measure
                 {
                     let word = trim(pos, breaks[next_break]);
+                    let mut width_to = growing(pos, x, x + width);
                     let cut = span(pos, word)
                         .iter()
                         .skip(1)
                         .map(|c| c.start)
-                        .take_while(|&c| natural(pos, c, x, x + width).0 <= width + 0.001)
+                        .take_while(|&c| width_to(c) <= width + 0.001)
                         .last();
                     if let Some(cut) = cut {
                         (line_end, chosen) = (cut, next_break);
