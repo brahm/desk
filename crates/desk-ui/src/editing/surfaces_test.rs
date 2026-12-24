@@ -12,10 +12,11 @@ use desk_model::{
     Media, NodeId, Object, ObjectKind, ObjectShadow, Picture, PictureFrame, Rgba, Shape, Story,
     Stroke,
 };
-use gtk::gdk;
+use gtk::{gdk, glib};
 
 use super::objects::{NewShape, find};
 use super::{CommentTarget, TextEditor};
+use crate::surface_comments::Said;
 use crate::view::DocumentView;
 
 /// An editor of each kind of document, with the words for a test that
@@ -696,5 +697,196 @@ fn s158_the_comments_go_through_the_slides() {
             .map(|c| editor.page_name(c.page.unwrap()))
             .collect();
         assert_eq!(places, ["Slide 1", "Slide 2"]);
+    });
+}
+
+/// T174 and S158, AC-11 and AC-12 of docs/specs/B-169-comments.md: a
+/// comment with nothing selected is on the sheet or the slide itself, in a
+/// box that is written in, moved and resized, and has no mark.
+#[test]
+fn t174_s158_a_comment_on_the_sheet_or_the_slide_itself() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.select_objects(Vec::new());
+            let boxes = editor.state.borrow().surface_comments.clone();
+            let Some(target) = editor.comment_target() else {
+                // Pages has none on a page.
+                assert_eq!(surface, "page");
+                return;
+            };
+            let CommentTarget::Surface(on) = target else {
+                panic!("on a {surface}: {target:?}");
+            };
+            let id = editor.comment_on_surface(on).unwrap();
+            let comment = || editor.document().comments().get(id).cloned().unwrap();
+            let frame = || comment().surface.unwrap().frame;
+            assert_eq!(comment().author.as_ref(), crate::comments_page::author());
+            // Its box shows, over the canvas, where the document has it.
+            let [(shown, place, text)] = &boxes.shown()[..] else {
+                panic!("no box on a {surface}");
+            };
+            assert_eq!((*shown, &**text), (id, ""), "{surface}");
+            let scale = editor.view.scale();
+            assert!(
+                (place.2 - frame().width.to_pt() * scale).abs() < 1.5,
+                "{surface}"
+            );
+            // It is the comment in use, without a mark or a highlight.
+            assert_eq!(editor.comment_at_cursor(), Some(id), "{surface}");
+            assert!(editor.comment_flags().is_empty(), "{surface}");
+            assert!(editor.comment_marks().is_empty(), "{surface}");
+            assert!(!editor.is_highlight(id), "{surface}");
+            // What is written in one visit is one step.
+            boxes.write(id, "Ask");
+            boxes.write(id, " Bo ");
+            assert_eq!(comment().text.as_ref(), "Ask Bo ", "{surface}");
+            editor.undo();
+            assert_eq!(comment().text.as_ref(), "", "{surface}");
+            assert_eq!(boxes.shown()[0].2, "", "{surface}");
+            editor.redo();
+            assert_eq!(boxes.shown()[0].2, "Ask Bo ", "{surface}");
+            // Moved by its heading, and resized by its corner.
+            let before = frame();
+            let (left, top, width, height) = boxes.shown()[0].1;
+            boxes.say(
+                id,
+                Said::Placed {
+                    place: (left + 30.0 * scale, top + 60.0 * scale, width, height),
+                    resized: false,
+                    joins: false,
+                },
+            );
+            let near = |a: Length, b: f64| (a.to_pt() - b).abs() < 0.1;
+            assert!(near(frame().x, before.x.to_pt() + 30.0), "{surface}");
+            assert!(near(frame().y, before.y.to_pt() + 60.0), "{surface}");
+            assert_eq!(
+                (frame().width, frame().height),
+                (before.width, before.height)
+            );
+            let moved = frame();
+            let (left, top, width, height) = boxes.shown()[0].1;
+            boxes.say(
+                id,
+                Said::Placed {
+                    place: (left, top, width + 40.0 * scale, height),
+                    resized: true,
+                    joins: false,
+                },
+            );
+            assert!(
+                near(frame().width, before.width.to_pt() + 40.0),
+                "{surface}"
+            );
+            assert_eq!((frame().x, frame().y), (moved.x, moved.y), "{surface}");
+            editor.undo();
+            editor.undo();
+            assert_eq!(frame(), before, "{surface}");
+            // Some of it stays on its sheet or slide.
+            boxes.say(
+                id,
+                Said::Placed {
+                    place: (-9000.0, -9000.0, width, height),
+                    resized: false,
+                    joins: false,
+                },
+            );
+            assert_eq!(frame().x.to_pt(), 0.0, "{surface}");
+            // It takes the color of its author, and goes with the marks.
+            editor.set_local_author_color(AuthorColor::Teal);
+            assert_eq!(boxes.shown().len(), 1, "{surface}");
+            editor.set_show_comments(false);
+            assert!(boxes.shown().is_empty(), "{surface}");
+            editor.set_show_comments(true);
+            assert_eq!(boxes.shown().len(), 1, "{surface}");
+            // A second one is clear of the first, and its text can be
+            // emptied without deleting it.
+            editor.undo();
+            editor.undo();
+            let second = editor.comment_on_surface(on).unwrap();
+            let shown = boxes.shown();
+            assert_eq!(shown.len(), 2, "{surface}");
+            assert_ne!(shown[0].1, shown[1].1, "{surface}");
+            editor.set_comment_text(second, "Red");
+            editor.set_comment_text(second, "");
+            assert!(editor.document().comments().get(second).is_some());
+            // The card quotes the sheet or the slide.
+            let listed = editor.comments_in_order();
+            assert_eq!(listed.len(), 2, "{surface}");
+            assert_eq!(
+                (&*listed[0].on, listed[0].page),
+                (&*editor.page_name(0), Some(0))
+            );
+            // Delete takes the box away.
+            boxes.say(second, Said::Deleted);
+            assert_eq!(boxes.shown().len(), 1, "{surface}");
+        });
+    });
+}
+
+/// S158: the box of a comment shows with its slide, and Next Comment goes
+/// from one to the other, past the comments on objects.
+#[test]
+fn s158_the_comments_of_the_slides_themselves_go_with_them() {
+    crate::with_gtk(|| {
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_presentation());
+        let boxes = editor.state.borrow().surface_comments.clone();
+        let comment = |slide| {
+            let on = editor.document().surface_at(slide).unwrap();
+            editor.go_to_page(slide);
+            editor.comment_on_surface(on).unwrap()
+        };
+        let shown = || {
+            // The boxes follow the pages once these are laid out.
+            while glib::MainContext::default().iteration(false) {}
+            boxes.shown().iter().map(|b| b.0).collect::<Vec<_>>()
+        };
+        let first = comment(0);
+        let star = shape(&editor, NewShape::Star, (60.0, 400.0, 80.0, 80.0));
+        let on_star = editor
+            .add_comment_on(CommentTarget::Object(star), "Ana", "Red")
+            .unwrap();
+        editor.new_slide();
+        let second = comment(1);
+        assert_eq!(shown(), [second]);
+        assert_eq!(editor.go_to_comment(false), Some(on_star));
+        assert_eq!(editor.go_to_comment(false), Some(first));
+        assert_eq!((editor.current_slide(), shown()), (0, vec![first]));
+        assert_eq!(editor.go_to_comment(false), None);
+        assert_eq!(editor.go_to_comment(true), Some(on_star));
+        assert_eq!(editor.go_to_comment(true), Some(second));
+        assert_eq!((editor.current_slide(), shown()), (1, vec![second]));
+        // With nothing selected, from the slide in sight.
+        let third = {
+            editor.new_slide();
+            comment(2)
+        };
+        editor.state.borrow_mut().reviewed = None;
+        editor.go_to_page(1);
+        assert_eq!(editor.go_to_comment(true), Some(second));
+        assert_eq!(editor.go_to_comment(true), Some(third));
+    });
+}
+
+/// T174: a sheet scrolls as far as the comments on it go.
+#[test]
+fn t174_the_view_goes_as_far_as_the_comments_of_the_sheet() {
+    crate::with_gtk(|| {
+        let document = Document::new_spreadsheet("Sheet", "Table");
+        let editor = TextEditor::new(&DocumentView::new(), document);
+        let on = editor.document().surface_at(0).unwrap();
+        let id = editor.comment_on_surface(on).unwrap();
+        let far = (4000.0, 3000.0, 200.0, 100.0);
+        let boxes = editor.state.borrow().surface_comments.clone();
+        let place = Said::Placed {
+            place: far,
+            resized: false,
+            joins: false,
+        };
+        let before = editor.view.page_size(0).unwrap();
+        boxes.say(id, place);
+        let after = editor.view.page_size(0).unwrap();
+        assert!(after.0 > before.0 && after.0 * editor.view.scale() >= 4000.0);
+        editor.set_show_comments(false);
+        assert!(editor.view.page_size(0).unwrap().0 < after.0);
     });
 }

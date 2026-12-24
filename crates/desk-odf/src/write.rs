@@ -47,6 +47,7 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("xmlns:table", ns::TABLE)
         .attr("xmlns:chart", ns::CHART)
         .attr("xmlns:presentation", ns::PRESENTATION)
+        .attr("xmlns:officeooo", ns::OFFICEOOO)
         .attr("xmlns:desk", ns::DESK)
         .attr("office:version", VERSION);
 }
@@ -1624,6 +1625,32 @@ pub(crate) fn write_annotation(w: &mut Writer, desk: bool, annotation: &crate::A
     w.start(element);
     w.attr_opt(name, annotation.name.as_deref());
     w.attr_opt("desk:parent-name", annotation.parent.as_deref());
+    write_comment(w, annotation);
+    w.end();
+}
+
+/// The comment on a slide or a sheet itself, with where its box is, in
+/// `element`: see [`crate::PlacedAnnotation`].
+pub(crate) fn write_placed_annotation(
+    w: &mut Writer,
+    element: &'static str,
+    placed: &crate::PlacedAnnotation,
+) {
+    w.start(element);
+    if let Some((x, y)) = placed.at {
+        w.attr("svg:x", &x.to_string())
+            .attr("svg:y", &y.to_string());
+    }
+    if let Some((width, height)) = placed.size {
+        w.attr("svg:width", &width.to_string())
+            .attr("svg:height", &height.to_string());
+    }
+    write_comment(w, &placed.annotation);
+    w.end();
+}
+
+/// Who wrote a comment, when, and its text, inside its element.
+fn write_comment(w: &mut Writer, annotation: &crate::Annotation) {
     if let Some(creator) = &annotation.creator {
         w.text_element("dc:creator", creator);
     }
@@ -1635,7 +1662,6 @@ pub(crate) fn write_annotation(w: &mut Writer, desk: bool, annotation: &crate::A
         TextWriter { after_space: true }.write(w, line);
         w.end();
     }
-    w.end();
 }
 
 fn write_field(w: &mut Writer, field: &Field, shown: &str) {

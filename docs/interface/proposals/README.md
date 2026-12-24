@@ -83,6 +83,7 @@ the generator, their id starts with `proprio.`.
 | Levels bar: the histogram of the red, the green and the blue of an image over three markers, moved with the pointer or with the arrow keys, in the window Adjust Image (`crate::levels_bar`, W110) | No | Yes | Whether Libadwaita gains a slider with several markers |
 | Waveform: how loud a recording is along its length, with a red line where it plays and two handles that choose a part, moved with the pointer or with the arrow keys, in the windows Record Audio and Edit Recording (`crate::waveform`, W118) | No | Yes | Whether Libadwaita gains a waveform or a range slider with two handles |
 | Media button: a round button drawn on the page, in the middle of a selected movie, or the sound itself, with the ring of a selected one; the button Play of the Inspector does the same with the keyboard and for screen readers (`crate::view::MediaButton`, W118) | No | Yes | Whether GTK gains a video widget that takes a control of the app, and can be turned |
+| Comment on the sheet or the slide itself: a box in the color of its author, over the objects, always open, with the name, the date and the text to write in; it moves by its heading and is resized by its corner, with the pointer or the arrow keys, and Delete shows under the pointer or with the focus (`crate::surface_comments`, T174, S158) | No | Yes | Whether Libadwaita gains a note or a box over the content |
 
 The rest is native: `AdwHeaderBar`, `AdwTabView` and `AdwTabBar`,
 `AdwOverlaySplitView`, `AdwToolbarView`, `AdwSidebar`, `AdwToggleGroup`,

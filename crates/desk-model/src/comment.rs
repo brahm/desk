@@ -80,15 +80,37 @@ pub struct Comment {
     pub text: Arc<str>,
     /// The replies, in the order they were written.
     pub replies: Arc<[Reply]>,
+    /// The sheet or the slide that it is on, and where, when it is on the
+    /// sheet or the slide itself.
+    pub surface: Option<CommentSurface>,
+}
+
+/// Where a comment on a sheet or a slide itself is, as Numbers and Keynote
+/// put one with nothing selected (T174, S158): a box over its objects.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CommentSurface {
+    /// The sheet or the slide.
+    pub id: NodeId,
+    /// The box, on the sheet or the slide.
+    pub frame: crate::Frame,
 }
 
 impl Comment {
-    /// Whether it is a highlight: a comment without text or replies
-    /// (PXV-19).
+    /// Whether it is a highlight: a comment on text without text or
+    /// replies of its own (PXV-19). One on a sheet or a slide itself is an
+    /// empty box.
     pub fn is_highlight(&self) -> bool {
-        self.text.is_empty() && self.replies.is_empty()
+        self.surface.is_none() && self.text.is_empty() && self.replies.is_empty()
     }
 }
+
+/// The width and the height, in points, of the box of a new comment on a
+/// sheet or a slide itself.
+pub const NEW_COMMENT_SIZE: (f64, f64) = (180.0, 100.0);
+
+/// Where the box of a new comment is on its sheet or slide, in points,
+/// when nothing says.
+pub const NEW_COMMENT_AT: (f64, f64) = (24.0, 24.0);
 
 /// A reply in the thread of a comment.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -216,6 +238,7 @@ mod tests {
             date: None,
             text: "".into(),
             replies: Arc::new([]),
+            surface: None,
         };
         assert!(comment.is_highlight());
         comment.text = "Why?".into();

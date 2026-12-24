@@ -1407,6 +1407,7 @@ fn rev_07_a_copy_as_final_has_every_change_accepted_and_no_comment() {
                     date: None,
                     text: "Conferir".into(),
                     replies: std::sync::Arc::from([]),
+                    surface: None,
                 },
             )
         })

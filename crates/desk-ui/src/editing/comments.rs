@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use desk_layout::DocumentLayout;
 use desk_model::table::CellRef;
-use desk_model::{Comment, Document, NodeId, ObjectKind, Paragraph, Position, Reply, Story};
+use desk_model::{Comment, Document, Frame, NodeId, ObjectKind, Paragraph, Position, Reply, Story};
 
 use super::stories::story_layout_everywhere;
 use super::{Selection, Spot, TextEditor, at_spot};
@@ -29,6 +29,9 @@ struct Placed {
     end: Spot,
     object: Option<NodeId>,
     cell: Option<(u32, u32)>,
+    /// The page of the sheet or the slide that it is on itself, and its
+    /// box there (T174, S158).
+    surface: Option<(usize, Frame)>,
     /// Whether it is a tracked change rather than a comment (W148).
     change: bool,
 }
@@ -44,6 +47,11 @@ pub enum ReviewItem {
 }
 
 impl Placed {
+    /// Whether it is on text.
+    fn on_text(&self) -> bool {
+        self.object.is_none() && self.surface.is_none()
+    }
+
     fn item(&self) -> ReviewItem {
         if self.change {
             ReviewItem::Change(self.id)
@@ -76,6 +84,7 @@ fn placed_changes(document: &Document) -> Vec<Placed> {
                 end,
                 object: None,
                 cell: None,
+                surface: None,
                 change: true,
             }),
         }
@@ -92,6 +101,7 @@ fn placed_changes(document: &Document) -> Vec<Placed> {
             end: Spot::default(),
             object: Some(o.id),
             cell: None,
+            surface: None,
             change: true,
         })
     }));
@@ -103,6 +113,7 @@ fn placed_changes(document: &Document) -> Vec<Placed> {
         end: Spot::default(),
         object: Some(c.table),
         cell: Some((c.row, c.col)),
+        surface: None,
         change: true,
     }));
     out
@@ -119,6 +130,8 @@ pub enum CommentTarget {
     Object(NodeId),
     /// A cell of a table, by row and column.
     Cell(NodeId, u32, u32),
+    /// A sheet or a slide itself, with nothing selected on it (T174, S158).
+    Surface(NodeId),
 }
 
 /// A comment as its card shows it.
@@ -159,6 +172,7 @@ fn placed(document: &Document) -> Vec<Placed> {
                 end,
                 object: None,
                 cell: None,
+                surface: None,
                 change: false,
             })
         })
@@ -173,6 +187,7 @@ fn placed(document: &Document) -> Vec<Placed> {
                     end: Spot::default(),
                     object: Some(object),
                     cell: None,
+                    surface: None,
                     change: false,
                 }),
         )
@@ -183,7 +198,22 @@ fn placed(document: &Document) -> Vec<Placed> {
             end: Spot::default(),
             object: Some(c.table),
             cell: Some((c.row, c.col)),
+            surface: None,
             change: false,
+        }))
+        .chain(document.surface_comments().into_iter().map(|(id, page)| {
+            let comment = document.comments().get(id);
+            let on = comment.and_then(|c| c.surface);
+            Placed {
+                id,
+                story: None,
+                start: Spot::default(),
+                end: Spot::default(),
+                object: None,
+                cell: None,
+                surface: on.map(|on| (page, on.frame)),
+                change: false,
+            }
         }))
         .collect()
 }
@@ -251,6 +281,19 @@ fn object_name(document: &Document, id: NodeId) -> String {
     crate::access::object_kind_name(crate::access::find_object(document, id).map(|o| &o.kind))
 }
 
+/// The name of a sheet, or that of a page or a slide by its number.
+fn page_name(document: &Document, page: usize) -> String {
+    if let Some(sheet) = document.sheets().and_then(|sheets| sheets.get(page)) {
+        return sheet.name.clone();
+    }
+    let name = if document.is_presentation() {
+        tr("Slide {n}")
+    } else {
+        tr("Page {n}")
+    };
+    name.replace("{n}", &(page + 1).to_string())
+}
+
 /// A position of a story as a spot of its text.
 pub(super) fn spot_in(paragraphs: &[Paragraph], at: Position) -> Option<Spot> {
     let index = paragraphs.iter().position(|p| p.id() == at.paragraph)?;
@@ -305,6 +348,16 @@ impl<'a> Texts<'a> {
         if let Some(object) = place.object {
             return object_rect(self.main, object).into_iter().collect();
         }
+        if let Some((page, frame)) = place.surface {
+            let (x0, y0) = (frame.x.to_pt(), frame.y.to_pt());
+            return vec![SpanRect {
+                page,
+                x0,
+                y0,
+                x1: x0 + frame.width.to_pt(),
+                y1: y0 + frame.height.to_pt(),
+            }];
+        }
         self.layout(place.story).map_or_else(Vec::new, |layout| {
             text_nav::selection_rects(
                 layout,
@@ -339,14 +392,14 @@ impl<'a> Texts<'a> {
                 desk_model::MarginKind::Header => 0,
                 desk_model::MarginKind::Footer => 4,
             },
-            None if place.object.is_some() => 2,
+            None if !place.on_text() => 2,
             None => 1,
             Some(Story::TextBox(_) | Story::Caption { .. }) => 2,
             Some(Story::Note(_)) => 3,
         };
         // Outside the body, by where the text or the object is on the
         // page.
-        let outside = story.is_some() || place.object.is_some();
+        let outside = story.is_some() || !place.on_text();
         let (y, x) = match first {
             Some(r) if outside => ((r.y0 * 100.0) as u64, (r.x0 * 100.0) as u64),
             _ => (0, 0),
@@ -442,6 +495,7 @@ impl TextEditor {
             date: Some(crate::comments_page::now().into()),
             text,
             replies: Arc::new([]),
+            surface: None,
         };
         let mut added = None;
         self.format_edit("Add Comment", |edit| {
@@ -471,6 +525,7 @@ impl TextEditor {
             date: Some(crate::comments_page::now().into()),
             text: "".into(),
             replies: Arc::new([]),
+            surface: None,
         };
         let mut added = None;
         // Undo names it as Pages 15.4 does: a highlight is a comment
@@ -496,7 +551,7 @@ impl TextEditor {
         let state = self.state.borrow();
         placed(Self::main_document(&state))
             .into_iter()
-            .filter(|p| p.object.is_none() && p.story == story)
+            .filter(|p| p.on_text() && p.story == story)
             .filter(|p| {
                 if p.start == p.end {
                     // A comment at a point, from ODT: the selection holds
@@ -542,7 +597,7 @@ impl TextEditor {
     }
 
     /// Changes the text of a comment. Emptied, a comment is deleted, as
-    /// in Pages 15.4, but a highlight stays one; given text, a highlight
+    /// in Pages 15.4, unless it is on a sheet or a slide itself, but a highlight stays one; given text, a highlight
     /// becomes a comment (PXV-19).
     pub fn set_comment_text(&self, id: NodeId, text: &str) {
         let text = typed(text);
@@ -552,7 +607,7 @@ impl TextEditor {
         if old.text == text {
             return;
         }
-        if text.is_empty() {
+        if text.is_empty() && old.surface.is_none() {
             self.delete_comment(id);
             return;
         }
@@ -666,6 +721,9 @@ impl TextEditor {
                 if let Some(object) = p.object {
                     return comment(object_name(document, object));
                 }
+                if let Some((page, _)) = p.surface {
+                    return comment(page_name(document, page));
+                }
                 let place = document
                     .comment_places()
                     .into_iter()
@@ -686,16 +744,7 @@ impl TextEditor {
     /// The name of the page, the sheet or the slide `page`, from 0, that
     /// the cards of its comments are under (T174, S158).
     pub fn page_name(&self, page: usize) -> String {
-        let document = self.document();
-        if let Some(sheet) = document.sheets().and_then(|sheets| sheets.get(page)) {
-            return sheet.name.clone();
-        }
-        let name = if document.is_presentation() {
-            tr("Slide {n}")
-        } else {
-            tr("Page {n}")
-        };
-        name.replace("{n}", &(page + 1).to_string())
+        page_name(&self.document(), page)
     }
 
     /// Shows the marks of the comments, or hides them (NS-0247, KS-0219).
@@ -728,6 +777,17 @@ impl TextEditor {
                 return self.selected_cells().is_some_and(|c| c.focus == cell);
             }
             return self.selected_objects() == [object];
+        }
+        // On the sheet or the slide itself, whose box shows it: nothing
+        // is selected, and it is the one in use.
+        if let Some((page, frame)) = place.surface {
+            self.unselect();
+            let (x, y) = (frame.x.to_pt(), frame.y.to_pt());
+            let end = (x + frame.width.to_pt(), y + frame.height.to_pt());
+            self.view.scroll_to_box(page, (x, y, end.0, end.1));
+            self.state.borrow_mut().reviewed = Some(place.item());
+            self.selection_changed();
+            return true;
         }
         // The text alone is selected: an object that stayed selected would
         // take the next key.
@@ -838,7 +898,13 @@ impl TextEditor {
         let ordered = &cache.as_ref().expect("just made").places;
         let on = |p: &Placed| match p.object {
             Some(o) => object == Some(o) && p.cell == cell,
-            None => object.is_none() && p.story == story && p.start <= start && end <= p.end,
+            None => {
+                object.is_none()
+                    && p.on_text()
+                    && p.story == story
+                    && p.start <= start
+                    && end <= p.end
+            }
         };
         // A table with a cell selected is in the change that moved it,
         // when the cell is in no change of its own (REV-05).
@@ -907,17 +973,30 @@ impl TextEditor {
             end,
             object,
             cell,
+            surface: None,
             change: false,
+        };
+        // With nothing selected on a sheet or a slide: from the comment on
+        // it in use, or else from its top.
+        let shown = self
+            .nothing_selected()
+            .then(|| self.view.current_page())
+            .flatten();
+        let in_use = |p: &&Placed| {
+            p.surface.is_some_and(|(page, _)| Some(page) == shown)
+                && state.reviewed == Some(p.item())
         };
         // The item selected last, while it is still the selection, or else
         // the first that is the selection.
         let exact = |p: &&Placed| {
-            (p.story, p.start, p.end, p.object, p.cell) == (story, start, end, object, cell)
+            p.surface.is_none()
+                && (p.story, p.start, p.end, p.object, p.cell) == (story, start, end, object, cell)
         };
         let here = places
             .iter()
             .filter(exact)
             .find(|p| state.reviewed == Some(p.item()))
+            .or_else(|| places.iter().find(in_use))
             .or_else(|| {
                 places
                     .iter()
@@ -927,7 +1006,10 @@ impl TextEditor {
             .map_or_else(
                 || {
                     (
-                        texts.key(&selected),
+                        match shown {
+                            Some(page) => (page, 0, 0, 0, start, end),
+                            None => texts.key(&selected),
+                        },
                         false,
                         NodeId::new(1).expect("not zero"),
                     )
@@ -964,10 +1046,17 @@ impl TextEditor {
                 .find(|p| p.object == Some(object) && p.cell == cell)
                 .map(|p| p.id);
         }
+        if story.is_none()
+            && let Some(ReviewItem::Comment(id)) = state.reviewed
+            && places
+                .iter()
+                .any(|p| p.id == id && p.surface.map(|(page, _)| page) == self.view.current_page())
+        {
+            return Some(id);
+        }
         places
             .into_iter()
-            .filter(|p| p.object.is_none())
-            .filter(|p| p.story == story && p.start <= start && end <= p.end)
+            .filter(|p| p.on_text() && p.story == story && p.start <= start && end <= p.end)
             .max_by_key(|p| p.start)
             .map(|p| p.id)
     }
@@ -982,7 +1071,7 @@ impl TextEditor {
         let texts = Texts::new(document, Self::main_layout(&state), &places);
         places
             .iter()
-            .filter(|p| p.object.is_none())
+            .filter(|p| p.on_text())
             .flat_map(|p| texts.rects(p).into_iter().map(|r| (p.id, r)))
             .collect()
     }
@@ -1109,6 +1198,13 @@ impl TextEditor {
         {
             return Some(CommentTarget::Object(object));
         }
+        if self.nothing_selected()
+            && let Some(surface) = self
+                .cursor_page()
+                .and_then(|page| self.document().surface_at(page))
+        {
+            return Some(CommentTarget::Surface(surface));
+        }
         self.comment_range().map(|(s, e)| CommentTarget::Text(s, e))
     }
 
@@ -1124,19 +1220,26 @@ impl TextEditor {
             return self.add_comment((start, end), author, text);
         }
         let text = typed(text);
-        if text.is_empty() {
-            return None;
-        }
+        // On a sheet or a slide itself, its box is written in after.
+        let surface = match target {
+            CommentTarget::Surface(on) => Some(self.new_surface_comment(on)),
+            _ if text.is_empty() => return None,
+            _ => None,
+        };
         let comment = Comment {
             id: NodeId::new(1).expect("not zero"),
             author: author.into(),
             date: Some(crate::comments_page::now().into()),
             text,
             replies: Arc::new([]),
+            surface,
         };
         let mut added = None;
         self.format_edit("Add Comment", |edit| {
             added = Some(match target {
+                CommentTarget::Surface(_) => {
+                    edit.add_surface_comment(surface.expect("just made"), comment)?
+                }
                 CommentTarget::Cell(table, row, col) => {
                     edit.add_cell_comment(table, row, col, comment)?
                 }
@@ -1207,6 +1310,7 @@ impl TextEditor {
                         date: Some(crate::comments_page::now().into()),
                         text: text.clone(),
                         replies: Arc::new([]),
+                        surface: None,
                     },
                 )),
             }
@@ -1260,6 +1364,7 @@ impl TextEditor {
             CommentTarget::Cell(table, row, col) => {
                 cell_rect(Self::main_layout(&self.state.borrow()), table, (row, col))
             }
+            CommentTarget::Surface(_) => None,
         }
     }
 
@@ -1293,6 +1398,8 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<Flag> {
             .comments()
             .get(place.id)
             .is_none_or(Comment::is_highlight)
+            // One on a sheet or a slide itself has its box.
+            || place.surface.is_some()
         {
             continue;
         }
@@ -1429,6 +1536,7 @@ mod tests {
                         date: None,
                         text: "".into(),
                         replies: Arc::new([]),
+                        surface: None,
                     },
                 )
                 .map(|_| ())

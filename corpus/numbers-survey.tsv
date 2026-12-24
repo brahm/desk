@@ -126,7 +126,7 @@ NS-0092	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	N
 NS-0093	Insert	Line > Straight, Curved and Angled Connection Line	-	In	NOBJ-12 T162	mapped	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 NS-0094	Insert	Line > Draw with Pen	-	In	NOBJ-10 T161	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 NS-0095	Insert	Highlight	-	In	NXVI-62 T143	added	C3	Search Commands > Highlight	by decision	test	-	On the text selected of a box or a shape. The approved Insert menu draws no such item (D-151)
-NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button and Shift+Ctrl+K	same	test	-	On a cell, an object or the text selected. On the sheet itself: NS-1365
+NS-0096	Insert	Comment	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	The Comment button and Shift+Ctrl+K	same	test	-	On a cell, an object, the text selected, or the sheet itself
 NS-0097	Insert	Browse Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0098	Insert	Generate Image	-	Out	T159	-	-	-	out	rule	-	-
 NS-0099	Insert	Generate Shape	-	Out	T159	-	-	-	out	rule	-	New in 16.0
@@ -1260,7 +1260,7 @@ NS-1189	Comments	The balloon of a saved comment: author; the time, with the menu
 NS-1190	Comments	Reply opens an indented answer with the name of the author, the text and Done	-	In	NXVI-28 T174	added	C3	Reply, a box to write in the card, and Done	same	test	-	-
 NS-1191	Comments	View > Comments: Hide Comments; Show Next Comment; Show Previous Comment; Author Color	-	In	NCEL-11 T092 T174	mapped	C3	View > Author Color; the others in Search Commands	by decision	test	-	The approved View menu has Author Color alone (D-151)
 NS-1192	Comments	Numbers has no pane that lists the comments	-	In	NCEL-11 T092 T174	mapped	C3	Sidebar > Comments	by decision	rule	-	Desk Tables lists them in the navigation sidebar (NGNM-12)
-NS-1193	Comments	Print comments, an option of the print setup and of the PDF export	-	In	NIMP-07 NIMP-08 T035 T174	mapped	T5 C3	-	planned	rule	-	Sidebar > Comments is there, with the empty state No Comments
+NS-1193	Comments	Print comments, an option of the print setup and of the PDF export	-	In	NIMP-07 NIMP-08 T035 T174	mapped	T5	-	planned	rule	-	The comments are in C3 (T174); printing them comes with Print (T035)
 NS-1194	Export Your Spreadsheet	The dialog has the tabs PDF, Excel, CSV, TSV, Numbers '09, with help, Cancel, Send a Copy (a menu) and Save…	-	In	NIMP-08 NIMP-09 T033	mapped	T5	-	planned	rule	-	-
 NS-1195	Export Your Spreadsheet	Send a Copy menu of the export dialog	-	Out	T036	-	-	-	out	rule	-	-
 NS-1196	Export Your Spreadsheet	PDF: the line that says each sheet is one page at its full size	-	In	NIMP-08 T195	mapped	T5	-	planned	rule	-	-
@@ -1280,7 +1280,7 @@ NS-1209	Print view	Printer and Page Size: the menu of the printer and the menu o
 NS-1210	Print view	Page Orientation: portrait or landscape, with the measure of the page	-	In	NIMP-02 T049	mapped	T1	-	planned	rule	-	-
 NS-1211	Print view	Content Scale: slider, field and Fit	-	In	NIMP-02 T045	mapped	T1	-	planned	rule	-	-
 NS-1212	Print view	Repeat table headers	-	In	NIMP-05 T056	mapped	C4	-	planned	rule	-	-
-NS-1213	Print view	Print comments	-	In	NIMP-07 T174	mapped	C3	-	planned	rule	-	-
+NS-1213	Print view	Print comments	-	In	NIMP-07 T174	mapped	T5	-	planned	rule	-	The comments are in C3 (T174); printing them comes with Print (T035)
 NS-1214	Print view	Page Numbering: Continue from previous sheet or Start at	-	In	NIMP-02 T047	mapped	T1	-	planned	rule	-	-
 NS-1215	Print view	Page Order: top to bottom then right, or left to right then down	-	In	NIMP-02 T045	mapped	T1	-	planned	rule	-	-
 NS-1216	Print view	Page Margins: Top, Bottom, Left, Right, Header, Footer	-	In	NIMP-02 T048	mapped	T1	-	planned	rule	-	-
@@ -1435,7 +1435,7 @@ NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	map
 NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 NS-1364	Guide: review and files	Highlight text	-	In	NXVI-62 T143	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
-NS-1365	Guide: review and files	Add and print comments	-	In	NCEL-11 NXVI-28 T092 T174	added	C3	On a cell, an object or the text of a box	differs	test	B-169	On the sheet itself, and in print, there are none yet
+NS-1365	Guide: review and files	Add and print comments	-	In	NCEL-11 NXVI-28 T092 T174	added	C3	Insert > Comment and Shift+Ctrl+K: on a cell, an object, the text of a box, or, with nothing selected, on the sheet itself	same	test	-	The place and the size of a new box wait for a reading (D-152). Printing them comes in T5 (NS-1193, T035)
 NS-1366	Guide: review and files	Send a spreadsheet	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004), as the maker said again on 17 December (D-054); NIMP-12 is marked out of scope
 NS-1367	Guide: review and files	Intro to collaboration; Invite others to collaborate; Collaborate on a shared spreadsheet; See the latest activity in a shared spreadsheet; Change a shared spreadsheet's settings; Stop sharing a spreadsheet; Shared folders and collaboration; Use Box to collaborate	-	Out	T180	-	-	-	out	rule	-	-
 NS-1368	Guide: review and files	Use iCloud with Numbers; Transfer spreadsheets with AirDrop; Transfer spreadsheets with Handoff	-	Out	T181	-	-	-	out	rule	-	-

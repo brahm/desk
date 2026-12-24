@@ -14,19 +14,22 @@ use desk_odf as odf;
 
 use super::objects::Exporter;
 
-/// The sheets of a spreadsheet, empty, for the objects to fill; none for
-/// another document.
+/// The sheets of a spreadsheet, with the comments on them, for the
+/// objects to fill; none for another document.
 pub(super) fn bodies(document: &Document) -> Option<Vec<odf::SheetBody>> {
     let sheets = document.sheets()?;
+    let comments = super::comments::on_surfaces(document);
     Some(
         sheets
             .iter()
-            .map(|sheet| odf::SheetBody {
+            .enumerate()
+            .map(|(index, sheet)| odf::SheetBody {
                 grid: odf::Table {
                     name: Some(sheet.name.clone()),
                     ..odf::Table::default()
                 },
                 shapes: Vec::new(),
+                annotations: comments.get(&index).cloned().unwrap_or_default(),
             })
             .collect(),
     )

@@ -126,7 +126,10 @@ pub use bookmarks::DEFAULT_BOOKMARK_SUGGESTIONS;
 pub use case_change::CaseChange;
 pub use change::{Change, ChangeKind, ChangeSpan, Changes, Formatting, ParaFormatting};
 pub use chart_style::ChartStyle;
-pub use comment::{CellChange, CellComment, Comment, CommentIds, CommentPlace, Comments, Reply};
+pub use comment::{
+    CellChange, CellComment, Comment, CommentIds, CommentPlace, CommentSurface, Comments,
+    NEW_COMMENT_AT, NEW_COMMENT_SIZE, Reply,
+};
 pub use connection::{Connection, ConnectionKind, connect, flattened};
 pub use document::{
     Container, Document, FixedGuide, Markup, Metadata, OutlineOptions, PageSetup, PagedFlow,

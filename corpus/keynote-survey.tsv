@@ -127,7 +127,7 @@ KS-0090	Insert	Line > Line, Line with Arrowhead, Line with Two Arrowheads	-	In	K
 KS-0091	Insert	Line > Straight, Curved and Angled Connection Line	-	In	KXVI-39 S103	added	C2	Insert > Line and Insert > Shape > Straight, Curved and Corner Connection Line	same	test	-	B-124-shapes-and-lines AC-1
 KS-0092	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	KOBJ-01 S102	mapped	C2	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 KS-0093	Insert	Highlight	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight	by decision	test	-	On the text selected of a box or a shape. The approved Insert menu draws no such item (D-151)
-KS-0094	Insert	Comment	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	The Comment button and Shift+Ctrl+K	same	test	-	On an object, a cell or the text selected. On the slide itself: KS-0998
+KS-0094	Insert	Comment	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	The Comment button and Shift+Ctrl+K	same	test	-	On an object, a cell, the text selected, or the slide itself
 KS-0095	Insert	Browse Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	Content online (D-004)
 KS-0096	Insert	Generate Image	-	Out	S099	-	-	-	out	rule	-	-
 KS-0097	Insert	Generate Shape	-	Out	S099 S101	-	-	-	out	rule	-	-
@@ -1031,7 +1031,7 @@ KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	-	planne
 KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	-	planned	rule	-	-
 KS-0996	Guide: review	Set author name and comment color	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 KS-0997	Guide: review	Highlight text	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
-KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	On an object, a cell or the text of a box	differs	test	B-169	On the slide itself there are none yet. Printing them comes in S5 (S166)
+KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	Insert > Comment and Shift+Ctrl+K: on a cell, an object, the text of a box, or, with nothing selected, on the slide itself; Add Comment of the menu of a slide does too	same	test	-	The place and the size of a new box wait for a reading (D-152). Printing them comes in S5 (S166)
 KS-0999	Guide: sharing and files	Send a presentation	-	Out	S176	-	-	-	out	rule	-	Mail, Messages, AirDrop and Notes (D-054)
 KS-1000	Guide: sharing and files	Intro to collaboration; Invite others to collaborate; Collaborate on a shared presentation; See the latest activity in a shared presentation; Change a shared presentation's settings; Stop sharing a presentation; Shared folders and collaboration; Use Box to collaborate	-	Out	S179	-	-	-	out	rule	-	-
 KS-1001	Guide: sharing and files	Create an animated GIF	-	Out	S170	-	-	-	out	rule	-	-

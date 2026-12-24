@@ -1378,6 +1378,20 @@ pub struct Annotation {
     pub text: String,
 }
 
+/// A comment on a slide or a sheet itself, in a box at a place of it: the
+/// `officeooo:annotation` of a `draw:page`, as LibreOffice writes one, and
+/// the `desk:annotation` of the `table:table` of a sheet
+/// (odf-extensions.md).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PlacedAnnotation {
+    /// The comment.
+    pub annotation: Annotation,
+    /// `svg:x` and `svg:y`.
+    pub at: Option<(crate::Length, crate::Length)>,
+    /// `svg:width` and `svg:height`.
+    pub size: Option<(crate::Length, crate::Length)>,
+}
+
 /// A footnote or an endnote (`text:note`).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Note {

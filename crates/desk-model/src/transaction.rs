@@ -1324,6 +1324,24 @@ impl Edit {
         Ok(id)
     }
 
+    /// Puts a new comment on a sheet or a slide itself, as Numbers and
+    /// Keynote do with nothing selected, and returns its identifier (T174,
+    /// S158). The identifier of `comment` is replaced with a new one.
+    pub fn add_surface_comment(
+        &mut self,
+        on: crate::CommentSurface,
+        mut comment: crate::Comment,
+    ) -> Result<NodeId, ModelError> {
+        if self.doc.surface_index(on.id).is_none() {
+            return Err(ModelError::UnknownSheet(on.id));
+        }
+        let id = self.new_id();
+        comment.id = id;
+        comment.surface = Some(on);
+        self.set_comment(id, Some(comment))?;
+        Ok(id)
+    }
+
     /// Sets the comment of a cell of a table, at the top or in a group.
     fn change_cell_comment(
         &mut self,

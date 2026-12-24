@@ -174,7 +174,7 @@ T170	3.10 Objects: images, shapes, media	Objects inside boxes and shapes	Only 15
 T171	3.10 Objects: images, shapes, media	Exact position, align, distribute, guides	Equal	Equal in both	-	In	Done	-	C2	Align, rulers and guides of Writer; a guide belongs to its sheet
 T172	3.10 Objects: images, shapes, media	Layers, group, lock, rotate, flip	Equal	Equal in both	-	In	Done	-	C2	Layers and groups of Writer
 T173	3.11 Review and search	Find and replace	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C3	Search bar of Writer; searching in formulas is missing
-T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Started	-	C3	Comments on a cell, an object and the text of a box, on every sheet, kept in ODS. On the sheet itself: B-169, in C3
+T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Done	-	C3	Comments on a cell, an object, the text of a box and the sheet itself, kept in ODS. In print: T5 (T035)
 T175	3.11 Review and search	Author name and color	Only 15	15.4	D-001	In	Done	-	C3	The author of Preferences, and View > Author Color, kept in ODS (B-169)
 T176	3.11 Review and search	Change tracking	Equal	Equal in both	-	Not applicable to GNOME (D-005)	Not applicable	-	-	Neither version has change tracking in Numbers
 T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer

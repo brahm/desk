@@ -957,6 +957,11 @@ pub(crate) fn thumbnails_menu(presentation: bool) -> gio::Menu {
         more.append_item(&commands::item("thumbs.select-all"));
     }
     menu.append_section(None, &more);
+    if presentation {
+        let comment = gio::Menu::new();
+        comment.append_item(&commands::item("win.comment-slide"));
+        menu.append_section(None, &comment);
+    }
     menu
 }
 

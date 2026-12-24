@@ -1075,6 +1075,42 @@ impl Document {
         out
     }
 
+    /// The comments on the sheets or the slides themselves (T174, S158),
+    /// each with the place of its sheet or slide, in their order and on
+    /// each from the top. One whose sheet or slide is gone is not listed.
+    pub fn surface_comments(&self) -> Vec<(NodeId, usize)> {
+        let ids = (0..).map_while(|i| self.surface_at(i));
+        let places: std::collections::HashMap<NodeId, usize> =
+            ids.enumerate().map(|(i, id)| (id, i)).collect();
+        let mut found: Vec<_> = self
+            .comments()
+            .iter()
+            .filter_map(|c| {
+                let on = c.surface?;
+                let index = *places.get(&on.id)?;
+                Some((index, on.frame.y, on.frame.x, c.id))
+            })
+            .collect();
+        found.sort_unstable();
+        found.into_iter().map(|(i, _, _, id)| (id, i)).collect()
+    }
+
+    /// The place of a sheet or a slide among those of the document, by
+    /// identifier.
+    pub fn surface_index(&self, id: NodeId) -> Option<usize> {
+        self.sheet_index(id).or_else(|_| self.slide_index(id)).ok()
+    }
+
+    /// The identifier of the sheet or the slide at a place; none in a
+    /// document that has neither.
+    pub fn surface_at(&self, index: usize) -> Option<NodeId> {
+        match (self.sheets(), self.slides()) {
+            (Some(sheets), _) => sheets.get(index).map(|s| s.id),
+            (_, Some(slides)) => slides.get(index).map(|s| s.id),
+            _ => None,
+        }
+    }
+
     /// The word at a point of the body, which a comment made there is on,
     /// as Pages 15.4 puts a comment made at the cursor: the letters and
     /// digits around it, or the character after it, or before it, when

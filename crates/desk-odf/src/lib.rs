@@ -94,9 +94,9 @@ pub use text::{
     DropCap, DropCapBackground, Family, Field, HeaderFooter, HeaderFooterStyle, LINE_BREAK,
     LeaderStyle, Line, LineColor, LineHeight, ListLabel, ListLevelStyle, ListMember, ListStyle,
     MasterPage, Meta, Note, NotesConfiguration, PageFill, PageLayout, PageTemplate, Paragraph,
-    ParagraphProperties, Properties, SectionStart, SectionStyle, Span, Style, StyleShortcut,
-    TabStop, TabType, TextAlign, TextDocument, TextPosition, TextProperties, TextSettings,
-    TextShadow, TextTransform, TocLevel, Unread, ViewSettings, Weight, WritingMode,
+    ParagraphProperties, PlacedAnnotation, Properties, SectionStart, SectionStyle, Span, Style,
+    StyleShortcut, TabStop, TabType, TextAlign, TextDocument, TextPosition, TextProperties,
+    TextSettings, TextShadow, TextTransform, TocLevel, Unread, ViewSettings, Weight, WritingMode,
 };
 pub use units::{Color, Length};
 pub use write::{Streams, VERSION, write_streams};

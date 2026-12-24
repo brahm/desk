@@ -116,6 +116,7 @@ mod tests {
                         date: None,
                         text: "Check this".into(),
                         replies: std::sync::Arc::new([]),
+                        surface: None,
                     },
                 )
                 .map(|_| ())
@@ -153,6 +154,7 @@ mod tests {
                             date: None,
                             text: "Done".into(),
                         }]),
+                        surface: None,
                     },
                 )
                 .map(|_| ())

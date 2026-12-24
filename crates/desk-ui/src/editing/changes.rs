@@ -1213,6 +1213,7 @@ mod tests {
                             date: None,
                             text: "Why?".into(),
                             replies: std::sync::Arc::new([]),
+                            surface: None,
                         },
                     )?;
                     let added = edit.add_change(ChangeKind::Insertion, "Bo", None)?;
@@ -1286,6 +1287,7 @@ mod tests {
                             date: None,
                             text: "Why?".into(),
                             replies: std::sync::Arc::new([]),
+                            surface: None,
                         },
                     )?;
                     let added = edit.add_change(ChangeKind::Insertion, "Bo", None)?;

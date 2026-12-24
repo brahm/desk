@@ -292,6 +292,9 @@ pub struct SheetBody {
     pub grid: crate::table::Table,
     /// The objects of its `table:shapes`, from back to front.
     pub shapes: Vec<crate::draw::DrawObject>,
+    /// The comments on the sheet itself, the `desk:annotation`s of its
+    /// `table:table` (odf-extensions.md).
+    pub annotations: Vec<crate::PlacedAnnotation>,
 }
 
 /// A `table:named-range`: a range of cells of one sheet, with a name.
@@ -487,6 +490,9 @@ pub(crate) fn read_spreadsheet(
                         .collect()
                 })
                 .unwrap_or_default(),
+            annotations: crate::read::placed_annotations(table, |c| {
+                c.name.is(crate::ns::DESK, "annotation")
+            }),
         })
         .collect();
     let ranges = e
@@ -524,6 +530,9 @@ pub(crate) fn write_spreadsheet(
             }
         }
         crate::table::write_table_with(w, &grid, paragraph, &|w| {
+            for comment in &sheet.annotations {
+                crate::write::write_placed_annotation(w, "desk:annotation", comment);
+            }
             if sheet.shapes.is_empty() {
                 return;
             }

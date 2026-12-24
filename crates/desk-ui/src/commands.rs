@@ -171,6 +171,8 @@ pub struct State {
     pub by_page: bool,
     /// The page in sight is no longer as its page template has it.
     pub left_template: bool,
+    /// Whether nothing is selected on a sheet or a slide.
+    pub surface: bool,
     /// The page in sight has guides fixed on it.
     pub guides: bool,
     /// Copy Guides took guides.
@@ -194,8 +196,8 @@ pub enum When {
     Text,
     /// The cursor is in text: the breaks, the fields, the notes.
     InText,
-    /// The cursor is in text, or one object but a table is selected:
-    /// Comment.
+    /// The cursor is in text, one object but a table is selected, or
+    /// nothing is on a sheet or a slide: Comment.
     Anchor,
     /// The clipboard holds something: Paste.
     Clipboard,
@@ -335,7 +337,9 @@ impl When {
             }
             When::Text => state.text,
             When::InText => state.in_text,
-            When::Anchor => state.in_text || (state.objects == 1 && state.tables == 0),
+            When::Anchor => {
+                state.in_text || state.surface || (state.objects == 1 && state.tables == 0)
+            }
             When::Clipboard => state.clipboard,
             When::Object => state.objects > 0,
             When::TextBox => state.text_box,
@@ -1258,6 +1262,14 @@ pub const SHARED: &[Command] = &[
         Slides,
     )
     .label(n_("_Skip Slide")),
+    Command::run(
+        "win.comment-slide",
+        n_("Comment on the slide"),
+        &[],
+        Container,
+        Slides,
+    )
+    .label(n_("_Add Comment")),
     Command::run(
         "win.presenter-notes",
         n_("Presenter Notes"),

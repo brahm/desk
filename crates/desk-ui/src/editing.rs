@@ -73,6 +73,7 @@ mod slides;
 mod snaps;
 mod speech;
 mod stories;
+mod surface_comments;
 #[cfg(test)]
 mod surfaces_test;
 mod table_looks;
@@ -461,6 +462,8 @@ struct State {
     review_order: std::cell::RefCell<Option<comments::ReviewOrder>>,
     /// Whether the marks of the comments are hidden (NS-0247).
     comments_hidden: bool,
+    /// The boxes of the comments on the sheets and the slides themselves.
+    surface_comments: Rc<crate::surface_comments::SurfaceComments>,
     selection: Selection,
     /// The distance from the left of the page that Up and Down keep.
     goal: Option<f64>,
@@ -909,6 +912,7 @@ impl TextEditor {
                 reviewed: None,
                 review_order: std::cell::RefCell::new(None),
                 comments_hidden: false,
+                surface_comments: Rc::default(),
                 selection: Selection::default(),
                 goal: None,
                 undo: Selections::default(),
@@ -997,6 +1001,7 @@ impl TextEditor {
         });
         view.access().set_places(Rc::new(this.downgrade()));
         this.follow_objects();
+        this.follow_surface_comments();
         this.view.area().grab_focus();
         this
     }
@@ -3560,6 +3565,7 @@ impl TextEditor {
         let (marks, bars) = self.change_view(&local);
         self.view.set_change_marks(marks);
         self.view.set_change_bars(bars);
+        self.show_surface_comments();
         if self.state.borrow().comments_hidden {
             self.view.set_comment_marks(Vec::new());
             self.view.set_comment_flags(Vec::new());

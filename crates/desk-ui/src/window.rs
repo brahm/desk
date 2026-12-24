@@ -2284,6 +2284,7 @@ impl DocumentWindow {
             mixed: editor.different_kinds().is_some(),
             by_page: self.navigates_by() == crate::editing::Navigate::Page,
             left_template: editor.page_left_its_template(),
+            surface: editor.nothing_selected() && !self.profile.writes(),
             guides: !editor.guides_on_page().is_empty(),
             copied_guides: TextEditor::has_copied_guides(),
             ..state
@@ -4751,6 +4752,9 @@ impl DocumentWindow {
                 if matches!(name, "cut" | "copy" | "paste") && this.thumbnails.take_shortcut(name) {
                     return;
                 }
+                if name == "undo" {
+                    crate::rows::confirm_text(&this.window());
+                }
                 if let Some(editor) = this.editor() {
                     run(&editor);
                 }
@@ -4972,6 +4976,13 @@ impl DocumentWindow {
                 return;
             }
             this.reveal_comments();
+            // On the sheet or the slide itself, in its box there.
+            if let (Some(editor), crate::editing::CommentTarget::Surface(on)) =
+                (this.editor(), range)
+            {
+                editor.comment_on_surface(on);
+                return;
+            }
             // In the Comments page when it shows, or else in a bubble at
             // the text, as Pages 15.4 writes it.
             if this.nav_shows("comments") {
@@ -5245,6 +5256,9 @@ impl DocumentWindow {
 
     /// Shows the bubble of a comment at its text (W149).
     fn show_bubble(&self, id: desk_model::NodeId) {
+        if self.editor().is_some_and(|e| e.focus_surface_comment(id)) {
+            return;
+        }
         let Some(at) = self.editor().and_then(|e| e.comment_anchor(id)) else {
             return;
         };

@@ -476,6 +476,7 @@ pub fn connect_text(row: &adw::EntryRow, f: impl Fn(&str) + 'static) {
 /// which leaves no field, has what was typed.
 pub fn confirm_typing(window: &impl IsA<gtk::Window>) {
     let window = window.upcast_ref::<gtk::Window>();
+    confirm_text(window);
     if let Some(field) = gtk::prelude::GtkWindowExt::focus(window).and_downcast::<gtk::Text>() {
         let cursor = field.position();
         let other_end = match field.selection_bounds() {
@@ -487,6 +488,19 @@ pub fn confirm_typing(window: &impl IsA<gtk::Window>) {
         gtk::prelude::GtkWindowExt::set_focus(window, Some(&field));
         // The focus selects the whole text, which the next key would replace.
         field.select_region(other_end, cursor);
+    }
+}
+
+/// Ends the typing in the text that has the focus, such as the notes of a
+/// slide or a comment on it, which goes into the document a moment after
+/// the last key: Undo takes it back, and not what was done before it.
+pub fn confirm_text(window: &impl IsA<gtk::Window>) {
+    let window = window.upcast_ref::<gtk::Window>();
+    if let Some(text) = gtk::prelude::GtkWindowExt::focus(window).and_downcast::<gtk::TextView>() {
+        gtk::prelude::GtkWindowExt::set_focus(window, None::<&gtk::Widget>);
+        if text.root().is_some() {
+            gtk::prelude::GtkWindowExt::set_focus(window, Some(&text));
+        }
     }
 }
 
@@ -559,6 +573,13 @@ mod tests {
             let list = gtk::ListBox::new();
             list.append(&text);
             list.append(&number);
+            // As the notes of a slide, which wait for a pause.
+            let (notes, left) = (gtk::TextView::new(), Rc::new(Cell::new(0)));
+            let leave = gtk::EventControllerFocus::new();
+            let count = left.clone();
+            leave.connect_leave(move |_| count.set(count.get() + 1));
+            notes.add_controller(leave);
+            list.append(&notes);
             let window = gtk::Window::builder().child(&list).build();
             window.present();
             // The fields know the focus once the window has it.
@@ -599,6 +620,12 @@ mod tests {
             assert_eq!(number.value(), 0.0);
             confirm_typing(&window);
             assert_eq!(number.value(), 42.0);
+            // And a text of many lines, which keeps the keyboard.
+            notes.grab_focus();
+            assert_eq!(left.get(), 0);
+            confirm_typing(&window);
+            assert_eq!(left.get(), 1);
+            assert!(notes.is_focus());
             window.destroy();
         });
     }
