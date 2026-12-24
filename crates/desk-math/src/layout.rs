@@ -890,7 +890,7 @@ fn styled(node: &Node, c: &Context) -> Context {
 
 /// A color of MathML: `#rgb`, `#rrggbb` or one of the colors of HTML 4
 /// by name.
-pub(crate) fn color(value: &str) -> Option<[u8; 3]> {
+pub fn color(value: &str) -> Option<[u8; 3]> {
     let value = value.trim();
     if let Some(hex) = value.strip_prefix('#') {
         let digits: Vec<u8> = hex

@@ -648,9 +648,11 @@ impl GraphicGroup {
         let styles = || objects.iter().map(|o| &o.style);
         let lines = objects.iter().all(|o| is_line(&o.kind));
         self.lines.set(lines);
-        // Shapes and images together have no Fill, as in Pages (PS-3193).
+        // Shapes and images together have no Fill, as in Pages (PS-3193),
+        // nor does an equation (PS-2525).
         let alike = Context::of_different(objects.iter()).is_none();
-        self.fill.set_shown(!lines && alike);
+        let equation = matches!(info.object.kind, ObjectKind::Equation(_));
+        self.fill.set_shown(!lines && alike && !equation);
         let fills = objects.iter().filter(|o| !is_line(&o.kind));
         let (fill, fills_differ) = first(fills.clone().map(|o| &o.style.fill));
         self.fill.show(fill.and_then(Option::as_ref), BLUE);

@@ -6256,6 +6256,11 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
         movie.append_item(&commands::item("win.replace-movie"));
         menu.append_section(None, &movie);
     }
+    if state.equations > 0 {
+        let equation = gio::Menu::new();
+        equation.append_item(&commands::item("win.edit-equation"));
+        menu.append_section(None, &equation);
+    }
     menu
 }
 

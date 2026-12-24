@@ -146,6 +146,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             shapes: 1,
             images: 1,
             media: 1,
+            equations: 1,
             text_box: true,
             ..Default::default()
         };

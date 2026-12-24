@@ -44,6 +44,7 @@ mod drop_cap_styles;
 mod editing;
 mod effects;
 mod equation_editor;
+mod equation_pane;
 mod export;
 mod export_dialog;
 mod eyedropper;

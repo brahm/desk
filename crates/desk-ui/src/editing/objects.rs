@@ -133,6 +133,12 @@ pub(super) fn connection_spots(placed: &PlacedObject) -> Option<[(f32, f32); 3]>
     Some([a, middle, b].map(|(x, y)| (x as f32, y as f32)))
 }
 
+/// Whether an object is an equation in the line of the text, which has no
+/// handles and a gray background while it is selected (PS-1074).
+fn is_equation_in_text(object: &Object) -> bool {
+    matches!(object.kind, ObjectKind::Equation(_)) && object.anchor == Anchor::InText
+}
+
 /// Where a handle is, in the coordinates of the frame.
 fn handle_spot(placed: &PlacedObject, handle: Handle) -> (f32, f32) {
     let (w, h) = (placed.width, placed.height);
@@ -169,6 +175,10 @@ pub(super) fn handles(placed: &PlacedObject) -> Vec<(Handle, (f32, f32))> {
         &[]
     } else if player::is_movie_in_text(&placed.object) {
         &[Handle::Right, Handle::BottomRight, Handle::Bottom]
+    } else if is_equation_in_text(&placed.object) {
+        &[]
+    } else if matches!(placed.object.kind, ObjectKind::Equation(_)) {
+        &[Handle::Left, Handle::Right]
     } else {
         &BOX_HANDLES
     };
@@ -262,6 +272,7 @@ pub(super) fn mark(page: usize, placed: &PlacedObject) -> ObjectMark {
             .collect(),
         locked: placed.object.locked,
         holder: false,
+        in_line: is_equation_in_text(&placed.object),
         points: false,
         master: placed.object.anchor.is_master(),
         arrows: Vec::new(),
@@ -873,6 +884,7 @@ fn connection_marks(
                 handles: Vec::new(),
                 locked: false,
                 holder: false,
+                in_line: false,
                 points: false,
                 master: false,
                 arrows: Vec::new(),
@@ -1110,6 +1122,7 @@ impl TextEditor {
                     into.sounds += count(media.is_sound());
                 }
                 ObjectKind::Table(_) => into.tables += 1,
+                ObjectKind::Equation(_) => into.equations += 1,
                 _ => {}
             }
         }
