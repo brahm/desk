@@ -5,6 +5,7 @@
 //! slide: each command changes the object, shows on its surface and is one
 //! step to undo.
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use desk_model::{
@@ -1790,7 +1791,7 @@ fn t132_s087_a_text_box_is_as_tall_as_its_text() {
             // With columns it keeps the height that it is given.
             editor.set_object("Columns", |o| {
                 if let ObjectKind::TextBox(text) = &mut o.kind {
-                    text.columns = 2;
+                    text.columns = desk_model::Columns::equal(2, 0);
                 }
                 o.frame.height = Length::from_points(333);
             });
@@ -1803,7 +1804,7 @@ fn t132_s087_a_text_box_is_as_tall_as_its_text() {
                 .edit("Taller", |edit| {
                     let mut object = edit.document().objects().get(id).unwrap().clone();
                     if let ObjectKind::TextBox(text) = &mut object.kind {
-                        text.columns = 1;
+                        text.columns = desk_model::Columns::ONE;
                     }
                     edit.replace_object(object)
                 })
@@ -2215,6 +2216,315 @@ fn s089_t140_the_indents_and_a_tab_stop_move_the_text() {
             set(ParaAttrs {
                 right_indent: ten,
                 ..ParaAttrs::default()
+            });
+        });
+    });
+}
+
+/// Where the lines of an object start across the page, each once, from the
+/// left, and how wide each of its columns is.
+fn columns_of(editor: &TextEditor, id: NodeId) -> (Vec<i32>, Vec<i32>) {
+    let state = editor.state.borrow();
+    let layout = match &state.story {
+        Some(mode) => &mode.main_layout,
+        None => &state.layout,
+    };
+    let (_, placed) = find(layout, id).unwrap();
+    let lefts = placed.lines.iter().map(|l| l.origin.0.round() as i32);
+    let columns = desk_layout::text_columns(&placed);
+    let widths = columns.iter().map(|&(_, width)| width.round() as i32);
+    let lefts: std::collections::BTreeSet<i32> = lefts.collect();
+    (lefts.into_iter().collect(), widths.collect())
+}
+
+/// S094 and T142 (B-125-text-panes AC-20 and AC-21): the text of a box and
+/// of a shape goes through its columns, as wide as each other or not.
+#[test]
+fn s094_t142_the_text_of_a_box_and_of_a_shape_goes_through_columns() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            for kind in [NewShape::TextBox, NewShape::Rectangle] {
+                // A page has no room for a shape at a negative place, and
+                // the borders of a shape take room from its text.
+                let id = shape(editor, kind, (0.0, 0.0, 208.0, 90.0));
+                editor.set_object("Plain", |o| {
+                    o.style.stroke = None;
+                    if let Some(text) = crate::editing::text_of(o) {
+                        text.inset = Length::from_points(4);
+                    }
+                });
+                editor.edit_text_box(id, 0, None);
+                editor.replace_selection("Typing", &"some words ".repeat(18));
+                let (one, widths) = columns_of(editor, id);
+                assert_eq!(widths, [200], "{surface} {kind:?}");
+                assert!(kind != NewShape::TextBox || one == [4], "{one:?}");
+
+                // While its text is edited, as with the box selected, and
+                // the cursor stays where it was.
+                let cursor = editor.selection();
+                editor.set_column_count(2);
+                let format = editor.format();
+                assert_eq!(format.layout.columns.count, 2, "{surface} {kind:?}");
+                assert_eq!(format.columns_width, Some(200.0));
+                assert_eq!(editor.selection(), cursor);
+                let (_, two) = columns_of(editor, id);
+                assert_eq!((two.len(), two[0] == two[1]), (2, true), "{two:?}");
+                editor.undo();
+                assert_eq!(columns_of(editor, id).1, [200]);
+                editor.redo();
+                assert_eq!(columns_of(editor, id).1, two);
+
+                // Undo and Redo leave the text.
+                editor.edit_text_box(id, 0, None);
+                // Each column has its own width, a part of that of the
+                // text: a wider box has wider columns.
+                let layout = editor.format().layout;
+                let columns =
+                    crate::layout_pane::set_column(&layout.columns, 200.0, 0, false, 60.0);
+                editor.set_layout("Layout", desk_model::Layout { columns, ..layout });
+                let uneven = columns_of(editor, id).1;
+                assert_eq!(uneven[0], 60, "{surface} {kind:?}: {uneven:?}");
+                assert!(uneven[1] > 100, "{uneven:?}");
+                editor.leave_story(None);
+                editor.select_objects(vec![id]);
+                changes(editor, surface, || {
+                    editor.set_object("Resize", |o| o.frame.width = Length::from_points(408));
+                });
+                assert_eq!(columns_of(editor, id).1[0], 120, "{surface} {kind:?}");
+                // More columns, with the box selected.
+                changes(editor, surface, || editor.set_column_count(4));
+                assert_eq!(columns_of(editor, id).1.len(), 4, "{surface}");
+            }
+        });
+    });
+}
+
+/// S094 and T142 (B-125-text-panes AC-22): a column break in the text of a
+/// box goes on in its next column.
+#[test]
+fn s094_t142_a_column_break_goes_to_the_next_column_of_a_box() {
+    crate::with_gtk(|| {
+        with_words("OneTwo", |editor, surface, id| {
+            editor.set_column_count(2);
+            let start = editor.selection().anchor;
+            let middle = Spot { offset: 3, ..start };
+            editor.select(Selection::cursor(middle));
+            assert_eq!(columns_of(editor, id).0.len(), 1, "{surface}");
+            editor.insert_break(super::BreakKind::Column);
+            assert_eq!(columns_of(editor, id).0.len(), 2, "{surface}");
+            editor.undo();
+            assert_eq!(columns_of(editor, id).0.len(), 1, "{surface}");
+        });
+    });
+}
+
+/// S094 and T142 (B-125-text-panes AC-23): the Layout tab sets the room
+/// around the text of a box while it is edited.
+#[test]
+fn s094_t142_the_inside_margin_changes_while_the_text_is_edited() {
+    crate::with_gtk(|| {
+        with_words("Margin", |editor, surface, id| {
+            let left = columns_of(editor, id).0[0];
+            let before = editor.format().inset.unwrap();
+            let (seen, out) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(false)));
+            let (watched, seen_too, out_too) = (editor.clone(), seen.clone(), out.clone());
+            editor.connect_selection_changed(move || {
+                seen_too.set(seen_too.get() + 1);
+                out_too.set(out_too.get() || watched.story().is_none());
+            });
+            editor.set_box_inset(before + Length::from_points(12));
+            assert_eq!(columns_of(editor, id).0, [left + 12], "{surface}");
+            assert_eq!(
+                editor.format().inset,
+                Some(before + Length::from_points(12))
+            );
+            // The text keeps the cursor, and the window sees it at each step.
+            assert!(editor.story().is_some(), "{surface}");
+            assert!(!editor.has_selected_objects(), "{surface}");
+            assert!(seen.get() > 0 && !out.get(), "{surface}");
+            editor.undo();
+            assert_eq!(columns_of(editor, id).0, [left], "{surface}");
+        });
+    });
+}
+
+/// B-125-text-panes AC-24: with an object selected, the styles and the list
+/// commands act on its text, and not on the text of the page.
+#[test]
+fn t133_t142_the_commands_of_the_text_reach_that_of_a_selected_object() {
+    use desk_model::{CharAttrs, FontWeight};
+    crate::with_gtk(|| {
+        with_words("Words", |editor, surface, id| {
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            assert!(!editor.overrides().text, "{surface}");
+            let bold = CharAttrs {
+                weight: Some(FontWeight::BOLD),
+                ..CharAttrs::default()
+            };
+            editor.set_character_attrs("Bold", &bold);
+            assert!(editor.format().character.weight.is_bold(), "{surface}");
+            assert!(editor.overrides().text, "{surface}");
+            let body = editor.document().body().clone();
+            let paragraphs = |editor: &TextEditor| {
+                let document = editor.document();
+                document.story_paragraphs(desk_model::Story::TextBox(id))
+            };
+            let plain = paragraphs(editor);
+            crate::lists_pane::set_list(editor, "numbers");
+            assert_ne!(paragraphs(editor), plain, "{surface}");
+            editor.undo();
+            assert_eq!(paragraphs(editor), plain, "{surface}");
+            // Update of the style takes the look of the text, and Undo
+            // gives the style its own back.
+            let style = editor.format().style.unwrap();
+            let look = |editor: &TextEditor| {
+                let document = editor.document();
+                document.styles().paragraph(style).unwrap().character.weight
+            };
+            let own = look(editor);
+            let update = editor.text_edit("Redefine Style", |edit, from, to| {
+                edit.redefine_style(style, from, to)
+            });
+            assert!(update.is_ok(), "{surface}");
+            assert_eq!(look(editor), Some(FontWeight::BOLD), "{surface}");
+            assert!(!editor.overrides().text, "{surface}");
+            editor.undo();
+            assert_eq!(look(editor), own, "{surface}");
+            let now = editor.document().body().clone();
+            assert_eq!(now, body, "{surface}");
+        });
+    });
+}
+
+/// T133 and S064: the font of a text, its size and each look of its letters
+/// show, and each is one action to undo.
+#[test]
+fn t133_s064_the_looks_of_the_letters_show() {
+    use desk_model::{CharAttrs, FontWeight, LineStyle, Shadow, TextOutline};
+    crate::with_gtk(|| {
+        with_words("Letters", |editor, surface, _| {
+            let plain = CharAttrs::default;
+            let looks: [(&str, CharAttrs); 8] = [
+                (
+                    "font",
+                    CharAttrs {
+                        font_family: Some("Liberation Mono".into()),
+                        ..plain()
+                    },
+                ),
+                (
+                    "size",
+                    CharAttrs {
+                        font_size: Some(Length::from_points(21)),
+                        ..plain()
+                    },
+                ),
+                (
+                    "bold",
+                    CharAttrs {
+                        weight: Some(FontWeight::BOLD),
+                        ..plain()
+                    },
+                ),
+                (
+                    "italic",
+                    CharAttrs {
+                        italic: Some(true),
+                        ..plain()
+                    },
+                ),
+                (
+                    "underline",
+                    CharAttrs {
+                        underline: Some(LineStyle::Single),
+                        ..plain()
+                    },
+                ),
+                (
+                    "strikethrough",
+                    CharAttrs {
+                        strikethrough: Some(LineStyle::Single),
+                        ..plain()
+                    },
+                ),
+                (
+                    "outline",
+                    CharAttrs {
+                        outline: Some(Some(TextOutline::default())),
+                        ..plain()
+                    },
+                ),
+                (
+                    "shadow",
+                    CharAttrs {
+                        shadow: Some(Some(Shadow::default())),
+                        ..plain()
+                    },
+                ),
+            ];
+            for (look, attrs) in looks {
+                changes(editor, &format!("{look} on a {surface}"), || {
+                    editor.set_character_attrs("Look", &attrs)
+                });
+            }
+        });
+    });
+}
+
+/// S088 (T140): each alignment of a text across and down its shape, and its
+/// spacing, show, and each is one action to undo.
+#[test]
+fn s088_t140_the_alignment_and_the_spacing_of_a_text_show() {
+    use desk_model::{Alignment, LineSpacing, ParaAttrs, VerticalAlignment};
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let id = shape(editor, NewShape::Rectangle, (0.0, 0.0, 200.0, 160.0));
+            editor.edit_text_box(id, 0, None);
+            let words = "words that go on for more than one line of the shape";
+            editor.replace_selection("Typing", words);
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            let what = |name: &str| format!("{name} on a {surface}");
+            for alignment in [
+                Alignment::Left,
+                Alignment::Right,
+                Alignment::Justify,
+                Alignment::Center,
+            ] {
+                changes(editor, &what("alignment"), || {
+                    editor.set_paragraph_attrs(
+                        "Alignment",
+                        &ParaAttrs {
+                            alignment: Some(alignment),
+                            ..ParaAttrs::default()
+                        },
+                    )
+                });
+            }
+            changes(editor, &what("line spacing"), || {
+                editor.set_paragraph_attrs(
+                    "Spacing",
+                    &ParaAttrs {
+                        line_spacing: Some(LineSpacing::Multiple { percent: 150 }),
+                        ..ParaAttrs::default()
+                    },
+                )
+            });
+            let set = |name: &str, change: &dyn Fn(&mut desk_model::TextBox)| {
+                changes(editor, &what(name), || {
+                    editor.set_object(name, |o| change(o.text_box_mut().unwrap()))
+                });
+            };
+            for place in [
+                VerticalAlignment::Top,
+                VerticalAlignment::Bottom,
+                VerticalAlignment::Middle,
+            ] {
+                set("vertical alignment", &|text| text.vertical = place);
+            }
+            set("inside margin", &|text| {
+                text.inset = Length::from_points(30)
             });
         });
     });

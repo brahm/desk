@@ -926,6 +926,15 @@ pub(crate) struct Piece {
     pub origin: f32,
     /// The objects in the way.
     pub exclusions: Vec<Exclusion>,
+    /// The shape whose outline the column is in, when it has columns.
+    pub inside: Option<Arc<ShapeSpace>>,
+}
+
+impl Piece {
+    /// Whether the column is free all the way across and down.
+    pub fn is_free(&self) -> bool {
+        self.exclusions.is_empty() && self.inside.is_none()
+    }
 }
 
 /// A column with objects in it, part by part of a paragraph.
@@ -960,7 +969,9 @@ impl LineSpace for WrapSpace<'_> {
         let below = last
             .exclusions
             .iter()
-            .map(|e| e.y1 - last.origin)
+            .map(|e| e.y1)
+            .chain(last.inside.as_ref().map(|space| space.bottom()))
+            .map(|bottom| bottom - last.origin)
             .fold(last.from, f32::max);
         Some(below)
     }
@@ -970,7 +981,10 @@ impl LineSpace for WrapSpace<'_> {
 /// paragraph leave free, for a line from `top` that is `height` tall.
 fn free_segments(piece: &Piece, width: f32, top: f32, height: f32) -> Vec<(f32, f32)> {
     let (y0, y1) = (piece.origin + top, piece.origin + top + height);
-    let mut free = vec![(0.0f32, width)];
+    let mut free = match &piece.inside {
+        Some(space) => space.within(piece.left, width, y0, height),
+        None => vec![(0.0f32, width)],
+    };
     for e in &piece.exclusions {
         let wrap = e.wrap.in_column(f64::from(e.width), f64::from(width));
         // On both sides, the text also runs between the parts of an
@@ -1573,55 +1587,52 @@ struct BoxRoom {
 /// Where each column of the text of an object starts across the page, and
 /// how wide it is, in points, as the object is without its rotation.
 pub fn text_columns(placed: &PlacedObject) -> Vec<(f32, f32)> {
-    match ShapeSpace::of(placed) {
-        Some(space) => vec![(placed.x + space.inset, space.width)],
-        None => {
-            let room = box_room(placed);
-            room.columns.iter().map(|&(x, _, w)| (x, w)).collect()
-        }
-    }
+    let room = box_room(placed);
+    room.columns.iter().map(|&(x, _, w)| (x, w)).collect()
 }
 
 fn box_room(placed: &PlacedObject) -> BoxRoom {
-    let (inset, vertical, columns, gap) = match placed.object.text_box() {
+    let inset = placed.object.text_inset() as f32;
+    let one = desk_model::Columns::ONE;
+    let (inset, vertical, columns) = match placed.object.text_box() {
         Some(text) => (
-            text.inset.to_pt() as f32,
+            inset,
             // A box as tall as its text has no room to move it in.
             if placed.grows {
                 VerticalAlignment::Top
             } else {
                 text.vertical
             },
-            usize::from(text.columns.max(1)),
-            text.column_gap.to_pt() as f32,
+            text.columns,
         ),
         // The text about to be typed in a shape.
-        None if placed.object.holds_text() => (4.0, VerticalAlignment::Middle, 1, 0.0),
-        None => (0.0, VerticalAlignment::Top, 1, 0.0),
+        None if placed.object.holds_text() => (4.0, VerticalAlignment::Middle, one),
+        None => (0.0, VerticalAlignment::Top, one),
     };
-    // The text of an oval goes in the rectangle inside it.
-    let (inset_x, inset_y) = if matches!(placed.object.kind, ObjectKind::Shape(Shape::Ellipse)) {
-        let side = (1.0 - std::f32::consts::FRAC_1_SQRT_2) / 2.0;
-        (inset + placed.width * side, inset + placed.height * side)
-    } else {
-        (inset, inset)
+    // The text about to be typed in an oval goes in the rectangle inside it.
+    let (inset_x, inset_y) = match &placed.object.kind {
+        ObjectKind::Shape(Shape::Ellipse) if placed.object.text_box().is_none() => {
+            let side = (1.0 - std::f32::consts::FRAC_1_SQRT_2) / 2.0;
+            (inset + placed.width * side, inset + placed.height * side)
+        }
+        _ => (inset, inset),
     };
     let inner = (placed.width - 2.0 * inset_x).max(1.0);
     let height = (placed.height - 2.0 * inset_y).max(1.0);
-    let gaps = gap * (columns - 1) as f32;
+    let mut spans = columns.spans(f64::from(inner));
     // Columns narrower than a few characters are not columns any more.
-    let columns = if (inner - gaps) / columns as f32 >= desk_text::MIN_SEGMENT_WIDTH {
-        columns
-    } else {
-        1
-    };
-    let gaps = if columns > 1 { gaps } else { 0.0 };
-    let width = ((inner - gaps) / columns as f32).max(1.0);
+    if spans
+        .iter()
+        .any(|&(_, width)| (width as f32) < desk_text::MIN_SEGMENT_WIDTH)
+    {
+        spans = vec![(0.0, f64::from(inner))];
+    }
     let left = placed.x + inset_x;
     let top = placed.y + inset_y;
     BoxRoom {
-        columns: (0..columns)
-            .map(|c| (left + c as f32 * (width + gap), top, width))
+        columns: spans
+            .iter()
+            .map(|&(x, width)| (left + x as f32, top, (width as f32).max(1.0)))
             .collect(),
         height,
         vertical,
@@ -1667,12 +1678,16 @@ fn flow_shown(
     paragraphs: &[desk_model::Paragraph],
     system: &mut TextSystem,
 ) -> Vec<Vec<PlacedLine>> {
+    let rooms: Vec<BoxRoom> = boxes.iter().map(|b| box_room(b)).collect();
+    let mut inside = None;
     if let [placed] = boxes
         && let Some(space) = ShapeSpace::of(placed)
     {
-        return vec![shape_lines(document, placed, &space, paragraphs, system)];
+        if rooms[0].columns.len() < 2 {
+            return vec![shape_lines(document, placed, &space, paragraphs, system)];
+        }
+        inside = Some(Arc::new(space));
     }
-    let rooms: Vec<BoxRoom> = boxes.iter().map(|b| box_room(b)).collect();
     let slots: Vec<(usize, (f32, f32, f32))> = rooms
         .iter()
         .enumerate()
@@ -1707,6 +1722,11 @@ fn flow_shown(
         );
         system.screen_spacing(&mut text);
         let format = text.paragraph();
+        // In the last column there is no other to go on in.
+        if format.column_break_before && y > 0.0 && slot + 1 < slots.len() {
+            slot += 1;
+            y = 0.0;
+        }
         if i > 0 && y > 0.0 {
             y += after.max(format.space_before.to_pt() as f32);
         }
@@ -1727,11 +1747,12 @@ fn flow_shown(
                 left,
                 origin: top + origin,
                 exclusions: boxes[b].wraps.to_vec(),
+                inside: inside.clone(),
             }
         };
         let mut pieces = vec![piece(slot, f32::NEG_INFINITY, y)];
         let lay_out = |system: &mut TextSystem, pieces: &[Piece]| {
-            if pieces.iter().all(|p| p.exclusions.is_empty()) {
+            if pieces.iter().all(Piece::is_free) {
                 system.layout(&text, &Column::new(width), 0.0).lines
             } else {
                 let space = WrapSpace { width, pieces };
@@ -1779,8 +1800,7 @@ fn flow_shown(
                     start = top_of(n) - line.top;
                     here = 0;
                     below_text = false;
-                    if !pieces.iter().all(|p| p.exclusions.is_empty())
-                        || !piece(slot, line.top, start).exclusions.is_empty()
+                    if !pieces.iter().all(Piece::is_free) || !piece(slot, line.top, start).is_free()
                     {
                         let from = line.top;
                         pieces.retain(|p| p.from < from);
@@ -1799,7 +1819,7 @@ fn flow_shown(
                 // The rest of the paragraph goes around what is in the
                 // next column.
                 let next = piece(slot, line.top, start);
-                if !next.exclusions.is_empty() || pieces.iter().any(|p| !p.exclusions.is_empty()) {
+                if !next.is_free() || !pieces.iter().all(Piece::is_free) {
                     pieces.retain(|p| p.from < line.top);
                     pieces.push(next);
                     laid = lay_out(system, &pieces);
@@ -1822,6 +1842,10 @@ fn flow_shown(
         }
         y += below;
     }
+    // The text of a shape stops where no more fits in it (OBJ-12).
+    if let Some(space) = &inside {
+        out[0].retain(|line| line.bottom() <= space.bottom() + 0.01);
+    }
     // Text that does not fill a box sits where its alignment says. Pages
     // centers the text from the top of its first line to the baseline of
     // its last, without the descent below it (FMT-19).
@@ -1843,7 +1867,13 @@ fn flow_shown(
             VerticalAlignment::Middle => ((room + below) / 2.0).min(rooms[b].height),
             VerticalAlignment::Bottom => room,
         };
-        if shift > 0.0 {
+        // Lower down, a shape may be too narrow for its lines.
+        let fits = |line: &PlacedLine| {
+            inside
+                .as_ref()
+                .is_none_or(|space| space.holds(line, line.top() + shift))
+        };
+        if shift > 0.0 && lines.iter().all(fits) {
             for line in lines {
                 line.origin.1 += shift;
             }
@@ -1863,7 +1893,10 @@ const SHAPE_MIN_WIDTH: f32 = 21.25;
 /// text starts at the top and stops where no line fits any more. Points
 /// are from the top left corner of the frame, and the column starts at
 /// the inset.
-struct ShapeSpace {
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct ShapeSpace {
+    /// The top left corner of the frame on the page.
+    at: (f32, f32),
     edges: Vec<((f32, f32), (f32, f32))>,
     inset: f32,
     width: f32,
@@ -1887,20 +1920,45 @@ impl ShapeSpace {
         if edges.is_empty() {
             return None;
         }
-        let stroke = placed
-            .object
-            .style
-            .stroke
-            .as_ref()
-            .map_or(0.0, |s| s.width.to_pt() as f32 / 2.0);
-        let inset = text.inset.to_pt() as f32 + stroke;
+        let inset = placed.object.text_inset() as f32;
         Some(Self {
+            at: (placed.x, placed.y),
             edges,
             inset,
             width: (placed.width - 2.0 * inset).max(1.0),
             height: placed.height,
             vertical: text.vertical,
         })
+    }
+
+    /// Where the room ends on the page.
+    fn bottom(&self) -> f32 {
+        self.at.1 + self.height - self.inset
+    }
+
+    /// The pieces of a line, each from a left to a right, that a column of
+    /// the shape leaves free: from `left` on the page, `width` wide, for a
+    /// line `height` tall from `y`. Below the room a line has all the
+    /// width, to go on in the next column.
+    fn within(&self, left: f32, width: f32, y: f32, height: f32) -> Vec<(f32, f32)> {
+        if y + height > self.bottom() + 0.01 {
+            return vec![(0.0, width)];
+        }
+        let from = left - self.at.0 - self.inset;
+        self.segments(y - self.at.1, height)
+            .into_iter()
+            .map(|(x, w)| ((x - from).max(0.0), (x - from + w).min(width)))
+            .filter(|(s, t)| t > s)
+            .collect()
+    }
+
+    /// Whether a line of its text fits with its top at `y` on the page.
+    fn holds(&self, line: &PlacedLine, y: f32) -> bool {
+        let left = line.origin.0 + line.line.x - self.at.0 - self.inset;
+        let right = left + line.line.width;
+        self.segments(y - self.at.1, line.line.height)
+            .iter()
+            .any(|&(x, w)| x <= left + 0.5 && right <= x + w + 0.5)
     }
 
     /// The pieces of a line across the shape at height `y` that are at
@@ -2268,6 +2326,7 @@ mod tests {
                 profile: None,
                 width: 100.0,
             }],
+            inside: None,
         }
     }
 
@@ -2563,6 +2622,7 @@ mod tests {
             left: 0.0,
             origin: 0.0,
             exclusions: vec![e.clone()],
+            inside: None,
         };
         let free = free_segments(&piece, 500.0, 150.0, 10.0);
         assert_eq!(free.len(), 3, "{free:?}");

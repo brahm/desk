@@ -115,14 +115,15 @@ pub use object_info::{ObjectInfo, ObjectStylesInfo};
 pub use object_inserts::{NewShape, ShapeToSave};
 pub(crate) use objects::refresh_contour;
 pub use outline::OutlineRow;
+pub(crate) use page_setup::text_of;
 use pointer::Unit;
 pub use points::PointChange;
 pub(crate) use printing::pdf_target;
 pub use sections::has_sections_clip;
 pub(crate) use speech::say;
 pub use tables::CellSelection;
+pub use text_format::Format;
 pub(crate) use text_format::differ;
-pub use text_format::{Format, ObjectText};
 pub use typing::BreakKind;
 
 pub use crate::fields::today;

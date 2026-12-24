@@ -34,8 +34,14 @@ pub struct Format {
     pub text_settings: desk_model::TextSettings,
     /// The size and margins of the pages.
     pub setup: PageSetup,
-    /// The layout that the selection starts in.
+    /// The layout that the selection starts in, or that has the columns of
+    /// the box whose text is selected.
     pub layout: Layout,
+    /// The width that its columns share, in points: none for a text with no
+    /// columns, as that of a header, a note or a cell.
+    pub columns_width: Option<f64>,
+    /// The room between the box whose text is selected and that text.
+    pub inset: Option<desk_model::Length>,
     /// The section that the selection starts in.
     pub section: Section,
     /// Whether that section is the first one of the document.
@@ -153,6 +159,25 @@ impl TextEditor {
             attrs.merge(pending);
         }
         let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+        let holder = state.text_object();
+        let holder = holder.and_then(|id| Self::main_document(&state).objects().get(id));
+        let held = holder.and_then(desk_model::Object::text_box);
+        let layout = match held {
+            Some(text) => Layout {
+                columns: text.columns,
+                ..Layout::default()
+            },
+            None if holder.is_some() => Layout::default(),
+            None => document.layout_at(start.paragraph).1,
+        };
+        let columns_width = match holder {
+            Some(object) => Some(object.text_width()),
+            None if state.story.is_some() => None,
+            None => Some(crate::layout_pane::layout_width(
+                document.page_setup(),
+                &layout,
+            )),
+        };
         Format {
             character: styles.resolve_character(paragraph.style(), style, &attrs),
             list: format.list_style.and_then(|id| styles.list(id)).cloned(),
@@ -160,7 +185,9 @@ impl TextEditor {
             style: Some(paragraph.style()),
             text_settings: document.text_settings().clone(),
             setup: *document.page_setup(),
-            layout: document.layout_at(start.paragraph).1,
+            layout,
+            columns_width,
+            inset: held.map(|text| text.inset),
             section: document.section_at(start.paragraph).1,
             first_section: document.section_at(start.paragraph).0.is_none(),
             background: match &edited_template {
@@ -657,8 +684,58 @@ impl TextEditor {
         value.ok_or(ModelError::InvalidText)
     }
 
+    /// Runs a change on the text at the selection, as one action of the
+    /// history, and gives back its value, as [`Self::style_edit`] does: with
+    /// objects selected, on all the text of the first that has some.
+    pub fn text_edit<T>(
+        &self,
+        name: &str,
+        change: impl FnOnce(
+            &mut desk_model::Edit,
+            desk_model::Position,
+            desk_model::Position,
+        ) -> Result<T, ModelError>,
+    ) -> Result<T, ModelError> {
+        let Some(story) = Self::object_story(&self.state.borrow()) else {
+            return self.style_edit(name, change);
+        };
+        let mut value = None;
+        self.format_edit_quiet(name, |edit| {
+            value = Some(edit.edit_story(story, |edit| {
+                let (from, to) = (edit.document().start(), edit.document().end());
+                change(edit, from, to)
+            })?);
+            Ok(())
+        })?;
+        value.ok_or(ModelError::InvalidText)
+    }
+
+    /// The text of the first selected object that has some, when objects
+    /// are selected and no text is being edited.
+    fn object_story(state: &State) -> Option<Story> {
+        if state.story.is_some() {
+            return None;
+        }
+        let document = state.editor.document();
+        let heads = document.text_box_heads();
+        let stories = state
+            .objects
+            .iter()
+            .map(|id| Story::TextBox(heads.get(id).copied().unwrap_or(*id)));
+        let mut with_text = stories.filter(|story| !document.story_paragraphs(*story).is_empty());
+        with_text.next()
+    }
+
     /// Where the formatting at the selection differs from its styles.
     pub fn overrides(&self) -> desk_model::Overrides {
+        {
+            let state = self.state.borrow();
+            if let Some(story) = Self::object_story(&state) {
+                let document = state.editor.document();
+                let text = document.with_body(document.story_paragraphs(story));
+                return text.overrides(text.start(), text.end()).unwrap_or_default();
+            }
+        }
         let Some((start, end)) = self.selected_positions() else {
             return desk_model::Overrides::default();
         };
@@ -674,6 +751,11 @@ impl TextEditor {
     pub fn character_style(&self) -> Option<StyleId> {
         let (start, end) = self.selection().ordered();
         let state = self.state.borrow();
+        if let Some(story) = Self::object_story(&state) {
+            let paragraphs = state.editor.document().story_paragraphs(story);
+            let first = paragraphs.first()?;
+            return first.format_at(usize::from(!first.is_empty())).0;
+        }
         let paragraph = state.editor.document().body().get(start.paragraph)?;
         let at = if start == end || start.offset >= paragraph.len() {
             start.offset

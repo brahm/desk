@@ -117,14 +117,15 @@ pub(crate) fn insert_section() -> gio::Menu {
     menu
 }
 
-/// The fields of a text that the Insert menu of the mockup does not draw,
-/// for the search of commands (T147).
+/// The fields and the break of a text that the Insert menu of the mockup
+/// does not draw, for the search of commands (T142, T147).
 pub(crate) fn field_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     for action in [
         "win.insert-page-number",
         "win.insert-page-count",
         "win.insert-file-name",
+        "win.insert-column-break",
     ] {
         menu.append_item(&PROFILE.item(action));
     }

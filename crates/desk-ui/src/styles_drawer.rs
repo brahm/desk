@@ -451,7 +451,7 @@ impl StylesDrawer {
         let on_style: [(&str, StyleAction); 7] = [
             ("redefine", |this, editor, id| this.redefine(editor, id)),
             ("revert", |this, editor, id| {
-                let result = editor.style_edit(&tr("Revert to Defined Style"), |edit, from, to| {
+                let result = editor.text_edit(&tr("Revert to Defined Style"), |edit, from, to| {
                     let list = edit
                         .document()
                         .styles()
@@ -566,7 +566,7 @@ impl StylesDrawer {
     /// Style from Selection of its menu, and Update of the Format pane
     /// (STY-06).
     pub fn redefine(&self, editor: &TextEditor, id: StyleId) {
-        let result = editor.style_edit(&tr("Redefine Style"), |edit, from, to| {
+        let result = editor.text_edit(&tr("Redefine Style"), |edit, from, to| {
             edit.redefine_style(id, from, to)
         });
         self.report(&tr("Cannot Redefine the Style"), result);
@@ -634,7 +634,7 @@ impl StylesDrawer {
             let name = name.text().trim().to_owned();
             let apply = apply.is_active();
             let only_changes = only_changes.is_active();
-            let result = editor.style_edit(&tr("New Style"), |edit, from, to| match family {
+            let result = editor.text_edit(&tr("New Style"), |edit, from, to| match family {
                 StyleFamily::Paragraph => edit.new_paragraph_style(&name, from, to, apply),
                 StyleFamily::Character => {
                     let (format, paragraph) = edit.document().character_formats_at(from)?;

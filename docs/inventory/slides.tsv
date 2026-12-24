@@ -65,7 +65,7 @@ S060	3.4 Slides, layouts and masters	Defaults per master and per theme	Different
 S061	3.4 Slides, layouts and masters	Import object styles from another theme	Only '09	'09, in the form of the 15	D-002	Out: no menu of Keynote '09 opens it (D-089)	Out of scope	-	-	Import styles from another theme (phase 3)
 S062	3.4 Slides, layouts and masters	Slide Clean Up 🤖🌐💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Slide Clean Up (AI)
 S063	3.5 Text and characters	Text selection	Different	15.4	D-001	In	Done	-	C3	The keys, the mouse and several pieces at once in the text of an object on the slide (B-169 AC-27)
-S064	3.5 Text and characters	Font, size, bold, italic, underline, strikethrough	Different (place)	15.4	D-001	In	Started	-	C3	Formatting of Writer
+S064	3.5 Text and characters	Font, size, bold, italic, underline, strikethrough	Different (place)	15.4	D-001	In	Done	-	C3	Formatting of Writer
 S065	3.5 Text and characters	Shrink text to fit	Equal	Equal in both	-	In	Missing	-	S2	Shrink text to fit (KTXT-03)
 S066	3.5 Text and characters	Text color	Different	15.4	D-001	In	Started	-	C3	Solid color of Writer; gradient and image are missing
 S067	3.5 Text and characters	Outline and shadow	Equal	Equal in both	-	In	Done	-	C3	Outline and shadow of Writer
@@ -89,13 +89,13 @@ S084	3.6 Styles	F1–F8 shortcuts for styles	Only 15	15.4	D-001	In	Started	-	C3	
 S085	3.6 Styles	Copy and paste style	Equal	Equal in both	-	In	Started	-	C3	Copy and paste style of Writer
 S086	3.6 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Done	-	C2	Styles of objects, tables and charts, applied, made, updated and deleted; the text of a style and the place of a sample are B-300, in C3
 S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Missing	-	C3	Default text box per presentation
-S088	3.7 Paragraph, lists and columns	Alignment, line and paragraph spacing, inset margin	Equal	Equal in both	-	In	Started	-	C3	Paragraph of Writer
+S088	3.7 Paragraph, lists and columns	Alignment, line and paragraph spacing, inset margin	Equal	Equal in both	-	In	Done	-	C3	Paragraph of Writer
 S089	3.7 Paragraph, lists and columns	Tabs and indents	Different	15.4	D-001	In	Done	-	C3	Tabs and indents of Writer
 S090	3.7 Paragraph, lists and columns	Paragraph borders, rules and background	Only 15	15.4	D-001	In	Done	-	C3	Paragraph borders and background of Writer
 S091	3.7 Paragraph, lists and columns	Automatic lists	Equal	Equal in both	-	In	Started	-	C3	Automatic lists of Writer
 S092	3.7 Paragraph, lists and columns	Text bullets, image bullets and numbers	Different	15.4	D-001	In	Started	-	C3	Bullets of Writer
 S093	3.7 Paragraph, lists and columns	Reorder items by dragging	Different	15.4	D-001	In	Missing	-	C3	Reorder items by dragging in the text
-S094	3.7 Paragraph, lists and columns	Text columns	Equal	Equal in both	-	In	Started	-	C3	Columns of Writer
+S094	3.7 Paragraph, lists and columns	Text columns	Equal	Equal in both	-	In	Done	-	C3	Columns of Writer
 S095	3.8 Objects: images and shapes	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	PNG, JPEG, SVG, HEIC and PDF, with the mask, Replace and the size kept or fitted to the slide
 S096	3.8 Objects: images and shapes	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C2	That of the 15 uses AI; the Instant Alpha of Writer holds
 S097	3.8 Objects: images and shapes	Image adjustments	Different	15.4	D-001	In	Done	-	C2	Adjust Image of Writer

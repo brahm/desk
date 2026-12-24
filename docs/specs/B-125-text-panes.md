@@ -80,10 +80,28 @@ The More tab, which a document of Desk Writer alone has (mockup writer/12):
 - AC-19. The text of a sheet and of a slide has the tabs Style and Layout
   (mockups tables/24, tables/25, slides/11 and slides/12).
 
+The Text tab of a shape and of a text box, and their columns (mockups
+writer/14, tables/19 and slides/14):
+
+- AC-20. The text of a box goes through its columns, on a page, a sheet and
+  a slide. They are as wide as each other, or each has its own width and
+  gap. A box that gets wider or narrower keeps the part of each column.
+- AC-21. The text of a shape goes through its columns too, each inside the
+  outline of the shape. What does not fit in the last one does not show.
+- AC-22. A column break in the text of a box or of a shape goes on in the
+  next column. In the last column it changes nothing. The command is in the
+  Insert menu of Desk Writer and in the command search of the three apps.
+- AC-23. While the text of a box is edited, the Layout tab has its columns
+  and its Inside Margin. In a thread they are those of the box that has the
+  cursor.
+- AC-24. With objects selected, the Text tab has the paragraph style, the
+  character style and the list of their text. Update, Revert, a new style
+  and the commands of lists act on that text, and not on the text of the page.
+
 ## Out of this item
 
-- The Text tab of a shape comes in the next pull request of the part, and
-  with it the columns of a text box.
+- Vertical Text, which the mockups draw in the Text Box group, is part 8
+  (T148, S080).
 - Kinds of list, their pictures and their ready styles are part 6. The
   styles drawn in their looks are part 7.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -94,13 +112,16 @@ The More tab, which a document of Desk Writer alone has (mockup writer/12):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11 and AC-13 to AC-15, and on a page for AC-12,
-  AC-17 and AC-18.
-- Tests of the file for AC-7 and AC-16, and the corpus files of FMT-04 and FMT-14.
+  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-24, and on
+  a page for AC-12, AC-17 and AC-18.
+- Tests of the layout for AC-21, in an oval.
+- Tests of the file for AC-7, AC-16 and AC-20, and the corpus files of
+  FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
 ## Assumptions
 
 D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
-says it for the Layout tab. A reading on the Mac settles them.
+says it for the Layout tab, and D-182 for the columns of a box. A reading
+on the Mac settles them.

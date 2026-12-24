@@ -92,19 +92,21 @@ impl Kind {
     }
 }
 
-/// The target of the List menu (`none`, `bullets`, `numbers` or
-/// `tiered`) that a list style's first level is.
-pub(crate) fn list_target(list: Option<&ListStyle>) -> &'static str {
-    let Some(list) = list else { return "none" };
-    let Some(first) = list.levels.first() else {
-        return "none";
-    };
-    match Kind::of(list, first) {
-        Kind::None => "none",
-        Kind::Bullets | Kind::Images => "bullets",
-        Kind::Numbers => "numbers",
-        Kind::Tiered => "tiered",
-    }
+/// The list of an item, when its level has a label.
+fn list_of(list: Option<&ListStyle>, paragraph: &desk_model::ParaFormat) -> Option<ListStyle> {
+    list.filter(|list| list.level(paragraph.list_level).label.is_some())
+        .cloned()
+}
+
+/// The kind of an item with this list.
+fn kind_of(list: Option<&ListStyle>, paragraph: &desk_model::ParaFormat) -> Kind {
+    list_of(list, paragraph).map_or(Kind::None, |list| {
+        let definition = paragraph.list_override.as_deref();
+        Kind::of(
+            &list,
+            definition.unwrap_or(list.level(paragraph.list_level)),
+        )
+    })
 }
 
 /// Makes the selection a list of the kind that the List menu names
@@ -120,22 +122,30 @@ pub(crate) fn set_list(editor: &crate::editing::TextEditor, kind: &str) {
     match kind.style() {
         None => editor.set_list_style(None),
         Some((name, make)) => {
-            // The whole text of selected shapes and text boxes (OBJ-13).
-            if editor.format_object_texts("List Style", |edit, from, to| {
+            change_items(editor, "List Style", |edit, from, to| {
                 let style = edit.list_style_or_add(name, make)?;
                 edit.set_list_style(from, to, Some(style))
-            }) {
-                return;
-            }
-            let result = editor.style_edit("List Style", |edit, from, to| {
-                let style = edit.list_style_or_add(name, make)?;
-                edit.set_list_style(from, to, Some(style))?;
-                Ok(())
             });
-            if let Err(error) = result {
-                glib::g_warning!("desk", "cannot make a list: {error}");
-            }
         }
+    }
+}
+
+/// Changes the selected items, as one action of the history: with objects
+/// selected, the whole text of each shape and text box (OBJ-13).
+fn change_items(
+    editor: &crate::editing::TextEditor,
+    name: &str,
+    change: impl Fn(
+        &mut desk_model::Edit,
+        desk_model::Position,
+        desk_model::Position,
+    ) -> Result<(), desk_model::ModelError>,
+) {
+    if editor.format_object_texts(name, &change) {
+        return;
+    }
+    if let Err(error) = editor.style_edit(name, change) {
+        glib::g_warning!("desk", "cannot change the list: {error}");
     }
 }
 
@@ -443,7 +453,7 @@ impl ListsGroup {
                 let picture = (kind == Kind::Images)
                     .then(bullet_pictures::default_picture)
                     .flatten();
-                let result = editor.style_edit("List Style", |edit, from, to| {
+                change_items(&editor, "List Style", |edit, from, to| {
                     let style = edit.list_style_or_add(name, make)?;
                     edit.set_list_style(from, to, Some(style))?;
                     if let Some(picture) = &picture {
@@ -453,9 +463,6 @@ impl ListsGroup {
                     }
                     Ok(())
                 });
-                if let Err(error) = result {
-                    glib::g_warning!("desk", "cannot make a list: {error}");
-                }
             }
         }
     }
@@ -558,12 +565,9 @@ impl ListsGroup {
         if changed == definition {
             return;
         }
-        let result = editor.style_edit(name, |edit, from, to| {
+        change_items(&editor, name, |edit, from, to| {
             edit.change_list_items(from, to, &change)
         });
-        if let Err(error) = result {
-            glib::g_warning!("desk", "cannot change the list: {error}");
-        }
     }
 
     /// Makes the first selected item start its list again at a number, or
@@ -575,7 +579,7 @@ impl ListsGroup {
         let Some(editor) = (self.editor)() else {
             return;
         };
-        let result = editor.style_edit("List Start", |edit, from, _| {
+        let result = editor.text_edit("List Start", |edit, from, _| {
             edit.set_list_start(from.paragraph, start)
         });
         if let Err(error) = result {
@@ -604,22 +608,15 @@ impl ListsGroup {
     /// Shows the list at the selection.
     pub fn show(&self, format: &Format) {
         let paragraph = &format.paragraph;
-        let list = format
-            .list
-            .clone()
-            .filter(|list| list.level(paragraph.list_level).label.is_some());
+        let list = list_of(format.list.as_ref(), paragraph);
         self.updating.set(true);
-        let kind = list.as_ref().map_or(Kind::None, |l| {
-            let definition = paragraph
-                .list_override
-                .as_deref()
-                .unwrap_or(l.level(paragraph.list_level));
-            Kind::of(l, definition)
-        });
+        let kind = kind_of(format.list.as_ref(), paragraph);
         let index = KINDS.iter().position(|k| *k == kind).unwrap_or(0) as u32;
         if self.kind.selected() != index {
             self.kind.set_selected(index);
         }
+        let differ = format.paragraphs_differ(|t| kind_of(t.list.as_ref(), &t.paragraph));
+        self.kind.set_different(differ);
         let continues = paragraph.list_start.is_none();
         if self.continues.is_active() != continues {
             self.continues.set_active(continues);

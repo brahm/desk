@@ -1248,7 +1248,7 @@ fn page_layout(styles: &Element) -> Option<PageLayout> {
 
 /// The columns of a section or of the pages, when there are more than
 /// one.
-fn columns(e: &Element) -> Option<Columns> {
+pub(crate) fn columns(e: &Element) -> Option<Columns> {
     let count = e
         .attr(FO, "column-count")
         .and_then(|c| c.trim().parse::<u32>().ok())

@@ -7,7 +7,7 @@
 use crate::ns::{
     DESK, DRAW, FO, LOEXT, OFFICE, PRESENTATION, SCRIPT, STYLE, SVG, TEXT, XLINK, XML,
 };
-use crate::text::Paragraph;
+use crate::text::{Columns, Paragraph};
 use crate::units::{Color, Length, decimal, parse_percent};
 use crate::xml::{Element, Writer};
 
@@ -180,10 +180,8 @@ pub struct GraphicProperties {
     pub textarea_vertical_align: Option<String>,
     /// `draw:auto-grow-height`: whether the height follows the text.
     pub auto_grow_height: Option<bool>,
-    /// `fo:column-count` of `style:columns`: the columns of a text box.
-    pub column_count: Option<u32>,
-    /// `fo:column-gap` of `style:columns`.
-    pub column_gap: Option<Length>,
+    /// `style:columns`: the columns of its text.
+    pub columns: Option<Columns>,
 }
 
 /// A gradient that graphic styles fill with (`draw:gradient`, in
@@ -913,14 +911,10 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         vertical_rel: text(STYLE, "vertical-rel"),
         textarea_vertical_align: text(DRAW, "textarea-vertical-align"),
         auto_grow_height: text(DRAW, "auto-grow-height").map(|v| v == "true"),
-        column_count: e
+        // One column of its own hides the columns of the style before it.
+        columns: e
             .child(STYLE, "columns")
-            .and_then(|c| c.attr(FO, "column-count"))
-            .and_then(|n| n.parse().ok()),
-        column_gap: e
-            .child(STYLE, "columns")
-            .and_then(|c| c.attr(FO, "column-gap"))
-            .and_then(Length::parse),
+            .map(|c| crate::read::columns(c).unwrap_or_default()),
     }
 }
 
@@ -1069,13 +1063,8 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
             if grows { "true" } else { "false" },
         );
     }
-    if let Some(count) = g.column_count.filter(|&n| n > 1) {
-        w.start("style:columns");
-        w.attr("fo:column-count", &count.to_string());
-        if let Some(gap) = g.column_gap {
-            w.attr("fo:column-gap", &gap.to_string());
-        }
-        w.end();
+    if let Some(columns) = g.columns.as_ref().filter(|c| c.count > 1) {
+        crate::write::write_columns(w, columns);
     }
     w.end();
 }

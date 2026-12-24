@@ -563,18 +563,8 @@ impl Builder<'_, '_> {
                 _ => VerticalAlignment::Top,
             };
         }
-        if let Some(Value::Columns { columns, .. }) = get("columns")
-            && !columns.is_empty()
-        {
-            text_box.columns = u8::try_from(columns.len())
-                .unwrap_or(u8::MAX)
-                .clamp(1, desk_model::MAX_TEXT_BOX_COLUMNS);
-            // The gap, a part of the width of the text.
-            if let Some(&(_, gap)) = columns.first().filter(|_| columns.len() > 1) {
-                let (w, _) = drawable.geometry.size;
-                let width = (w - 2.0 * text_box.inset.to_pt()).max(0.0);
-                text_box.column_gap = Length::from_pt(gap * width);
-            }
+        if let Some(value) = get("columns") {
+            text_box.columns = super::columns(value);
         }
     }
 

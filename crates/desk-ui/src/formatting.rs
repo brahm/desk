@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Alignment, Length, ParaAttrs, Rgba};
+use desk_model::{Alignment, Length, ParaAttrs, Rgba, StyleId};
 use gtk::{gdk, glib};
 
 use crate::editing::{Format, TextEditor};
@@ -132,6 +132,8 @@ pub struct Inspector {
     /// The font and alignment of the text of a selected shape or text
     /// box (OBJ-13).
     object_text: Rc<crate::object_text_pane::ObjectTextGroups>,
+    /// Its paragraph style and its character style.
+    object_styling: Rc<crate::format_pane::TextFormat>,
     /// The object styles of the selected object (MOD-04).
     object_styles: Rc<crate::object_styles_pane::StylesGroup>,
     /// The Table, Cell and Text tabs of a selected table (TAB-02).
@@ -263,9 +265,8 @@ impl Inspector {
         let objects = crate::objects_pane::ObjectGroups::new(editor.clone(), units);
         let object_text = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
         let text = crate::format_pane::TextFormat::new();
+        let object_styling = crate::format_pane::TextFormat::for_objects();
         let text_font = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
-        // Lists has a group of its own in the Style tab of text.
-        text_font.hide_list();
         let [text_family, text_alignment] = text_font.groups();
         text_family.add(text.character_row());
         // Character spacing, the baseline, capitalization, ligatures and
@@ -322,6 +323,14 @@ impl Inspector {
         // Document (INT-13, the Inspector of interface B).
         let [shape, drawing, model, model_description, graphic, text_box] = objects.groups();
         let [font, alignment] = object_text.groups();
+        font.add(object_styling.character_row());
+        let text_groups = [
+            object_styling.header(),
+            font,
+            alignment,
+            &spacing,
+            lists.widget(),
+        ];
         let [character, text_shadow] = effects.groups();
         let [page, layout, section] = layouts.groups();
         let [breaks, following] = more.groups();
@@ -377,7 +386,11 @@ impl Inspector {
                 context,
                 vec![
                     style(),
-                    Tab::new("text", n_("Text"), &[font, alignment, &spacing, text_box]),
+                    Tab::new(
+                        "text",
+                        n_("Text"),
+                        &[&text_groups[..], &[text_box]].concat(),
+                    ),
                     arrange(),
                 ],
             );
@@ -502,10 +515,7 @@ impl Inspector {
         );
         contexts.insert(
             Context::EquationInText,
-            vec![
-                Tab::new("text", n_("Text"), &[font, alignment, &spacing]),
-                arrange(),
-            ],
+            vec![Tab::new("text", n_("Text"), &text_groups), arrange()],
         );
         let statistics = InfoRows::new();
         let document_tabs = vec![
@@ -587,6 +597,7 @@ impl Inspector {
             arrange: arrange_pane,
             objects,
             object_text,
+            object_styling,
             object_styles,
             table,
             chart,
@@ -726,6 +737,29 @@ impl Inspector {
     /// The paragraph and character styles and the link of text.
     pub fn text(&self) -> &Rc<crate::format_pane::TextFormat> {
         &self.text
+    }
+
+    /// Lists the paragraph and the character styles of a document, for the
+    /// text and for that of the selected objects. Whether they changed.
+    pub fn set_styles(&self, editor: &TextEditor) -> bool {
+        let (paragraphs, characters) = (editor.paragraph_styles(), editor.character_styles());
+        [&self.text, &self.object_styling]
+            .into_iter()
+            .fold(false, |changed, of| {
+                let paragraph = of.set_styles(&paragraphs);
+                of.set_character_styles(&characters) || paragraph || changed
+            })
+    }
+
+    /// Shows the styles at the selection, and whether it overrides its
+    /// paragraph style.
+    pub fn show_styles(&self, format: &Format, character: Option<StyleId>, overridden: bool) {
+        for of in [&self.text, &self.object_styling] {
+            of.show(format, character, overridden);
+        }
+        let editable = format.object.as_ref().is_none_or(|info| !info.all_locked);
+        self.object_styling
+            .set_editable(editable, format.object_text);
     }
 
     /// Shows the popover of the link beside `at`, in the area of the
@@ -1302,7 +1336,9 @@ mod tests {
             };
             let (red, blue) = (Rgba::rgb(200, 0, 0), Rgba::rgb(0, 0, 200));
             let first = boxed("One", &attrs(true, 12, red));
-            editor.set_object("Columns", |o| o.text_box_mut().unwrap().columns = 2);
+            editor.set_object("Columns", |o| {
+                o.text_box_mut().unwrap().columns = desk_model::Columns::equal(2, 0);
+            });
             let second = boxed("Two", &attrs(false, 30, blue));
             editor.set_paragraph_attrs(
                 "Alignment",
@@ -1346,7 +1382,7 @@ mod tests {
             // The same rows of the Text Box group.
             let columns = || {
                 let objects = editor.object_info().unwrap().objects;
-                let columns = objects.iter().map(|o| o.text_box().unwrap().columns);
+                let columns = objects.iter().map(|o| o.text_box().unwrap().columns.count);
                 columns.collect::<Vec<_>>()
             };
             assert_eq!(columns(), [2, 1]);
@@ -1366,6 +1402,45 @@ mod tests {
             inspector.show(&editor.format());
             assert_eq!(text.shown_different(), (false, false));
             assert!(inspector.after.get_visible());
+        });
+    }
+
+    /// B-125-text-panes AC-24 (T133, S064): the Text tab of an object has the
+    /// paragraph style and the character style of its text, on every surface.
+    #[test]
+    fn t133_s064_the_text_tab_of_an_object_shows_its_styles() {
+        use crate::editing::surfaces_test::{on_every_surface, with_words};
+        crate::with_gtk(|| {
+            let shown = |editor: &TextEditor| {
+                let held = editor.clone();
+                let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+                inspector.set_styles(editor);
+                let overridden = editor.overrides().paragraph;
+                inspector.show_styles(&editor.format(), editor.character_style(), overridden);
+                inspector.object_styling.shown()
+            };
+            with_words("Styled", |editor, surface, id| {
+                editor.leave_story(None);
+                editor.select_objects(vec![id]);
+                let (name, character, update, on, characters) = shown(editor);
+                assert!(!name.is_empty() && !update && on && characters, "{surface}");
+                assert_eq!(character, tr("None"), "{surface}");
+                let attrs = desk_model::CharAttrs {
+                    italic: Some(true),
+                    ..desk_model::CharAttrs::default()
+                };
+                editor.set_character_attrs("Italic", &attrs);
+                let (changed, _, update, ..) = shown(editor);
+                assert_eq!((changed, update), (format!("{name}*"), true), "{surface}");
+                editor.set_object("Lock", |o| o.locked = true);
+                assert!(!shown(editor).3, "{surface}");
+            });
+            // A shape with no text has a paragraph and no characters.
+            on_every_surface(|editor, surface| {
+                editor.insert_shape(crate::editing::NewShape::Rectangle);
+                let (_, _, _, on, characters) = shown(editor);
+                assert!(on && !characters, "{surface}");
+            });
         });
     }
 

@@ -2025,10 +2025,7 @@ impl DocumentWindow {
         let path = self.path.borrow().clone();
         let name = self.name.borrow().clone();
         if let Some(editor) = &editor {
-            let text = self.inspector.text();
-            let paragraphs = text.set_styles(&editor.paragraph_styles());
-            let characters = text.set_character_styles(&editor.character_styles());
-            if paragraphs || characters {
+            if self.inspector.set_styles(editor) {
                 self.show_format();
             }
             let edited = if self.needs_saving() { "• " } else { "" };
@@ -4509,6 +4506,11 @@ impl DocumentWindow {
             if this.profile.presents() {
                 menus.push((tr("Slide"), slides::slide_menu().upcast()));
                 menus.push((tr("Play"), slides::play_menu().upcast()));
+                // For the text of a box, which the mockup of the Insert menu
+                // does not draw (S094).
+                let breaks = gio::Menu::new();
+                breaks.append_item(&commands::item("win.insert-column-break"));
+                menus.push((tr("Insert"), breaks.upcast()));
             }
             menus.push((tr("View"), view.upcast()));
             // The menus of what an area alone shows, such as a sheet.

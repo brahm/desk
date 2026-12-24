@@ -322,7 +322,7 @@ Comece uma linha com um número e um ponto, uma letra ou um hífen e digite um e
 
 ### Colunas
 
-A aba *Layout* define o número de colunas, a sua largura e o espaço entre elas, para a seção ou só para os parágrafos selecionados. As colunas de parágrafos selecionados ficam equilibradas quando há texto depois delas. *Inserir › Quebra › Quebra de coluna* leva o texto depois do cursor para a próxima coluna.
+A aba *Layout* define o número de colunas, a sua largura e o espaço entre elas, para a seção ou só para os parágrafos selecionados. As colunas de parágrafos selecionados ficam equilibradas quando há texto depois delas. *Inserir › Quebra › Quebra de coluna* leva o texto depois do cursor para a próxima coluna. Enquanto você edita o texto de uma forma ou de uma caixa de texto, a aba define as colunas e a *Margem interna* dessa caixa.
 
 ### Caixas de texto e texto encadeado
 

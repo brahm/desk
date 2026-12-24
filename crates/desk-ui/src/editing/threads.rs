@@ -421,6 +421,7 @@ mod tests {
     use desk_model::{Editor, Frame, Length, Object, Paragraph, Story, TextBox};
 
     use super::*;
+    use crate::text_nav::{Selection, Spot};
 
     #[test]
     fn pxv_13_text_boxes_show_their_threads() {
@@ -531,6 +532,38 @@ mod tests {
             assert_eq!(editor.document().text_box_threads(), vec![ids.clone()]);
             assert_eq!(text(&editor, ids[0]), "One|Three");
             assert_eq!(editor.undo_name().as_deref(), Some("Add to Thread"));
+        });
+    }
+
+    /// B-125-text-panes AC-23 (T142): while a text that goes through several
+    /// boxes is edited, the Layout tab sets the box that has the cursor.
+    #[test]
+    fn t142_the_layout_tab_sets_the_box_of_a_thread_with_the_cursor() {
+        crate::with_gtk(|| {
+            let word = tr("Text");
+            let texts = [(100.0, "One"), (400.0, word.as_str())];
+            let (editor, ids) = boxes(Document::new_page_layout(), &texts);
+            link(&editor, &ids);
+            let of = |id: usize| {
+                let document = editor.document();
+                let object = document.objects().get(ids[id]).unwrap().clone();
+                let text = object.text_box().unwrap();
+                (text.inset, text.columns.count)
+            };
+            let (first, second) = (of(0), of(1));
+            let inset = second.0 + Length::from_points(3);
+            // At the end of the text, in the second box.
+            editor.edit_text_box(ids[0], 0, None);
+            editor.replace_selection("Typing", &"many words ".repeat(60));
+            let cursor = editor.selection();
+            editor.set_box_inset(inset);
+            editor.set_column_count(2);
+            assert_eq!((of(0), of(1)), (first, (inset, 2)));
+            assert_eq!(editor.selection(), cursor);
+            // At its start, in the first.
+            editor.select(Selection::cursor(Spot::new(0, 0)));
+            editor.set_box_inset(inset);
+            assert_eq!((of(0), of(1)), ((inset, 1), (inset, 2)));
         });
     }
 

@@ -425,7 +425,7 @@ PS-0396	Text > Layout	Paragraph Borders: four position buttons (top, bottom, lef
 PS-0397	Text > Layout	Paragraph Borders: Border Offset	-	In	FMT-21	Offset	same	test	-	-
 PS-0398	Text > Layout	Paragraph Borders: Rounded Corners checkbox	-	In	FMT-21	Layout tab > Background and Borders > Rounded Corners	same	test	-	B-125-text-panes AC-15; a radius of 8 points (D-181)
 PS-0399	Text > Layout	Paragraph Background: color	-	In	FMT-20	Paragraph Background switch and color	same	test	-	-
-PS-0400	Text > Layout	Text Inset (text box and shape)	-	In	FMT-19	Object selected > Text tab > Inset	moved	presence	B-133	In the Text tab of the object, not in the Layout tab of its text
+PS-0400	Text > Layout	Text Inset (text box and shape)	-	In	FMT-19	Layout tab > Layout > Inside Margin; Text tab > Text Box > Inside Margin	same	test	-	B-125-text-panes AC-23
 PS-0401	Text > Layout (Desk only)	Layout: Before Layout, After Layout, Left Margin, Right Margin	-	In	EST-10	Layout tab	same	presence	B-133	Kept from Pages '09 (D-003)
 PS-0402	Text > More	Pagination & Breaks: Keep lines on same page	-	In	EST-05	More tab > Pagination and Breaks > Keep Lines on the Same Page	same	test	-	B-125-text-panes AC-17
 PS-0403	Text > More	Pagination & Breaks: Keep with next paragraph	-	In	EST-05	More tab > Pagination and Breaks > Keep with Next Paragraph	same	test	-	B-125-text-panes AC-17
@@ -435,7 +435,7 @@ PS-0406	Text > More	Hyphenation & Ligatures: Hyphenate paragraph (Remove paragra
 PS-0407	Text > More	Hyphenation & Ligatures: Show ligatures	-	In	FMT-09	Style > Advanced Options > Ligatures	moved	test	-	-
 PS-0408	Text > More	Following Paragraph Style menu	-	In	STY-07	More tab > Following Paragraph > Paragraph Style, and the menu of the style in the Styles sidebar	same	test	-	B-125-text-panes AC-18
 PS-0409	Text > More (Desk only)	Link	-	In	EST-25	More tab > Link	same	test	-	Pages has it in Format > Add Link and in the context menu
-PS-0410	Text in a shape	Vertical alignment row: top, middle, bottom	-	In	FMT-13	Object selected > Text tab > Vertical Alignment: Top, Middle, Bottom	moved	presence	B-133	A menu of the object, not a row of the text pane
+PS-0410	Text in a shape	Vertical alignment row: top, middle, bottom	-	In	FMT-13	Text tab > Text Box > Vertical Alignment: Top, Middle, Bottom	moved	test	-	A menu and not three buttons, as mockup writer/14 draws it
 PS-0411	Pane: toggle	Format button of the toolbar opens and closes the Format pane	-	In	INT-13	Inspector button of the header bar; Format at the top of the pane	same	test	-	GNOME form (INT-13): one pane, with Format and Document as a choice at its top
 PS-0412	Pane: toggle	Document button of the toolbar opens and closes the Document pane	-	In	INT-13 EST-01	Inspector button; Document at the top of the pane	same	test	-	GNOME form (INT-13)
 PS-0413	Pane: toggle	Title of the pane names the kind of selection (Text, Page, Shape…)	-	In	INT-13	Title at the top of the pane (Text, Shape, Table, Chart, Image)	same	test	-	-

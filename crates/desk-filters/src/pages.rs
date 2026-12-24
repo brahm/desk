@@ -1374,25 +1374,34 @@ fn style_value<'a>(
         .find_map(|s| s.properties.get(name))
 }
 
+/// The columns of a layout or of a text box of Pages (EST-07, OBJ-13).
+fn columns(value: &Value) -> Columns {
+    let Value::Columns { equal, columns } = value else {
+        return Columns::ONE;
+    };
+    if columns.is_empty() {
+        return Columns::ONE;
+    }
+    let count = columns.len().min(MAX_COLUMNS);
+    let part = |v: f64| (v.clamp(0.0, 1.0) * f64::from(PARTS)).round() as u32;
+    let mut set = Columns::equal(count as u8, part(columns[0].1));
+    if !*equal {
+        set.equal = false;
+        for (i, (width, spacing)) in columns.iter().take(count).enumerate() {
+            set.widths[i] = part(*width);
+            set.gaps[i] = if i + 1 < count { part(*spacing) } else { 0 };
+        }
+    }
+    set
+}
+
 /// A layout of Pages: its columns and margins (EST-07, EST-10).
 fn layout(sheet: &Stylesheet, style: Option<&str>) -> Layout {
     let mut out = Layout::default();
     let Some(style) = style else { return out };
     let get = |name| style_value(sheet, style, Family::Layout, name);
-    if let Some(Value::Columns { equal, columns }) = get("columns")
-        && !columns.is_empty()
-    {
-        let count = columns.len().min(MAX_COLUMNS);
-        let part = |v: f64| (v.clamp(0.0, 1.0) * f64::from(PARTS)).round() as u32;
-        let mut set = Columns::equal(count as u8, part(columns[0].1));
-        if !*equal {
-            set.equal = false;
-            for (i, (width, spacing)) in columns.iter().take(count).enumerate() {
-                set.widths[i] = part(*width);
-                set.gaps[i] = if i + 1 < count { part(*spacing) } else { 0 };
-            }
-        }
-        out.columns = set;
+    if let Some(value) = get("columns") {
+        out.columns = columns(value);
     }
     if let Some(Value::Padding {
         top,

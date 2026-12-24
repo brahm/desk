@@ -113,7 +113,7 @@ NS-0079	Edit	Start Dictation…	-	Out	T150	-	-	-	out	rule	-	-
 NS-0080	Edit	Emoji & Symbols	Globe	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
 NS-0081	Insert	Sheet	Shift-Cmd-N	In	NTAB-02 T038	mapped	T1	Insert > Sheet; the + of the bottom bar > Blank Sheet	differs	screen	B-136	No key: Shift+Ctrl+N is a new window in GNOME (D-022), and the list of shortcuts names no other key for a sheet
 NS-0082	Insert	Line Break	-	In	NCEL-02 T140	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
-NS-0083	Insert	Column Break	-	In	NVMI-03 T142	mapped	C3	-	planned	rule	-	-
+NS-0083	Insert	Column Break	-	In	NVMI-03 T142	mapped	C3	Search Commands > Column Break	moved	test	-	B-125-text-panes AC-22; the mockup of the Insert menu does not draw it
 NS-0084	Insert	Page Number	-	In	NOBJ-05 T147	mapped	C3	Search Commands > Page Number	by decision	test	-	The approved Insert menu draws no such item (B-169 AC-29)
 NS-0085	Insert	Page Count	-	In	NOBJ-05 T147	mapped	C3	Search Commands > Page Count	by decision	test	-	The approved Insert menu draws no such item (B-169 AC-29)
 NS-0086	Insert	Date & Time	-	In	NOBJ-05 T147	mapped	C3	Insert > Date and Time	same	test	-	B-169 AC-29
@@ -551,13 +551,13 @@ NS-0514	Format: shape	Style: Shape Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	a
 NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166 T167	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
-NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	-	planned	rule	-	-
+NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	Text tab: Paragraph Style, Font, Alignment, Spacing, Bullets & Numbering, Text Box	same	test	-	B-125-text-panes AC-24
 NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-0520	Format: shape	Arrange: the same as the table, with Rotate active	-	In	NOBJ-12 T172	mapped	C2	The same tab, with Rotate on	same	test	-	B-124 AC-7
 NS-0521	Format: text box	Two handles, left and right: the height follows the text	-	In	NOBJ-02 T132	mapped	C3	A handle on the left and on the right, and the height follows the text	same	test	-	B-169 AC-30, AC-31
 NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
-NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	-	planned	rule	-	-
-NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
+NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	Layout tab > Layout > Columns; Text tab > Text Box > Columns	same	test	-	B-125-text-panes AC-20
+NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Layout > Inside Margin, Indents and Tab Stops	same	test	-	B-125-text-panes AC-10 and AC-23
 NS-0525	Format: text box	Text > Layout: Paragraph Borders, Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
 NS-0526	Format: text box	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	The list goes on past what the screen showed
 NS-0527	Format: image	Eight handles	-	In	NOBJ-09 T155	mapped	C2	Eight square handles	same	test	-	The same handles of every object
@@ -601,8 +601,8 @@ NS-1719	Format: Text (shape or text box)	Drop Cap Styles popover: six ready styl
 NS-1720	Format: Text (shape or text box)	Drop Cap on: Lines and Characters, each a field with a stepper, and the Options button	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
 NS-1721	Format: Text (shape or text box)	Drop Cap Options: Lines Above; Text Wrap, two buttons (straight beside the letter, or around its shape); Extra Spacing in points; Outdent, a slider and a field in percent	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
 NS-1722	Format: Text (shape or text box)	Drop Cap Options: Background Shape, a checkbox with a colour; checked, it shows Border (a menu, None at first), Character Scale and Corner Radius, two sliders in percent	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
-NS-0553	Format: Text (shape or text box)	Layout: Columns (the count; the table of number, column width and gutter; Equal column width)	-	In	NOBJ-02 T142	mapped	C3	-	planned	rule	-	-
-NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	mapped	C3	-	planned	rule	-	-
+NS-0553	Format: Text (shape or text box)	Layout: Columns (the count; the table of number, column width and gutter; Equal column width)	-	In	NOBJ-02 T142	mapped	C3	Layout tab > Layout > Columns, with Equal Column Width and a row for each width and each gap	same	test	-	B-125-text-panes AC-12 and AC-20
+NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	mapped	C3	Layout tab > Layout > Inside Margin	same	test	-	B-125-text-panes AC-23
 NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
 NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Default Spacing; the table of Stops, Alignment and Leader; + and −)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Tab Stops: Add Tab Stop, Default Tabs, Decimal Character and a row for each stop	same	test	-	B-125-text-panes AC-10 and AC-11
 NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)

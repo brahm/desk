@@ -661,7 +661,7 @@ fn write_list_style(w: &mut Writer, style: &ListStyle) {
 
 /// Writes the paragraphs of the body, with neighbors in the same list in
 /// one `text:list` and deeper levels in lists nested in its items.
-fn write_columns(w: &mut Writer, columns: &Columns) {
+pub(crate) fn write_columns(w: &mut Writer, columns: &Columns) {
     w.start("style:columns")
         .attr("fo:column-count", &columns.count.to_string());
     len(w, "fo:column-gap", columns.gap);

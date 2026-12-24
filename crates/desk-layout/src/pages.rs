@@ -1883,6 +1883,7 @@ impl Paginator<'_> {
                 left: x,
                 origin,
                 exclusions,
+                inside: None,
             });
             let block = if pieces.iter().all(|p| p.exclusions.is_empty()) {
                 self.block(i, width)

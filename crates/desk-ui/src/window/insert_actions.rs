@@ -200,14 +200,8 @@ impl DocumentWindow {
                 return;
             };
             if let Some(editor) = this.editor() {
-                let format = editor.format();
-                let gap = crate::layout_pane::gap(&format.setup, &format.layout);
                 let count = count.clamp(1, desk_model::MAX_COLUMNS as i32) as u8;
-                let layout =
-                    crate::layout_pane::with_columns(&format.setup, &format.layout, count, gap);
-                if layout != format.layout || !editor.selection().is_empty() {
-                    editor.set_columns("Columns", layout);
-                }
+                editor.set_column_count(count);
                 action.set_state(&i32::from(count).to_variant());
             }
         });

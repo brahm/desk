@@ -12,7 +12,7 @@ use std::rc::Rc;
 
 use desk_model::VerticalAlignment;
 
-use crate::editing::{Format, ObjectInfo, differ};
+use crate::editing::{Format, ObjectInfo, differ, text_of};
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
 use crate::preferences::Units;
@@ -50,15 +50,14 @@ impl ObjectGroups {
             row.set_title(title);
             row
         };
-        let inset = spin(&tr("Inset"), 0.0, 1584.0);
+        let inset = spin(&tr("Inside Margin"), 0.0, 1584.0);
         let vertical_names = [tr("Top"), tr("Middle"), tr("Bottom")];
         let vertical_names: Vec<&str> = vertical_names.iter().map(String::as_str).collect();
         let vertical = rows::ComboRow::builder()
             .title(tr("Vertical Alignment"))
             .model(&gtk::StringList::new(&vertical_names))
             .build();
-        let columns =
-            rows::SpinRow::with_range(1.0, f64::from(desk_model::MAX_TEXT_BOX_COLUMNS), 1.0);
+        let columns = rows::SpinRow::with_range(1.0, desk_model::MAX_COLUMNS as f64, 1.0);
         columns.set_title(&tr("Columns"));
         let text_group = rows::Group::builder().title(tr("Text Box")).build();
         text_group.add(&inset);
@@ -126,13 +125,8 @@ impl ObjectGroups {
             if this.updating.get() {
                 return;
             }
-            let columns = row.value().round() as u8;
             if let Some(editor) = columns_editor() {
-                editor.set_each_object("Columns", |object, _| {
-                    if let Some(text) = text_of(object) {
-                        text.columns = columns;
-                    }
-                });
+                editor.set_column_count(row.value().round() as u8);
             }
         });
         this
@@ -220,7 +214,7 @@ impl ObjectGroups {
                 if self.vertical.selected() != index {
                     self.vertical.set_selected(index);
                 }
-                set(&self.columns, f64::from(text.columns));
+                set(&self.columns, f64::from(text.columns.count));
                 let texts = || {
                     let texts = info.objects.iter().filter(|o| o.holds_text());
                     texts.map(|o| o.text_box().unwrap_or(&shape_text))
@@ -229,7 +223,7 @@ impl ObjectGroups {
                 self.vertical
                     .set_different(differ(texts().map(|t| t.vertical)));
                 self.columns
-                    .set_different(differ(texts().map(|t| t.columns)));
+                    .set_different(differ(texts().map(|t| t.columns.count)));
             }
             None => self.text_group.set_visible(false),
         }
@@ -246,13 +240,4 @@ impl ObjectGroups {
     pub fn type_columns(&self, text: &str) {
         self.columns.type_different(text);
     }
-}
-
-/// The text of a text box or a shape, set up for a shape that has none
-/// yet, to change how it is laid out.
-fn text_of(object: &mut desk_model::Object) -> Option<&mut desk_model::TextBox> {
-    if object.text_box().is_none() && object.holds_text() {
-        object.text = Some(desk_model::TextBox::in_shape(std::sync::Arc::from([])));
-    }
-    object.text_box_mut()
 }
