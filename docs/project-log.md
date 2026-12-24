@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Build Stay on Page and Move with Text (#573)
+
+##### What this changes
+
+An object of a Desk Writer document can now stay on its page or move with the text, as in Pages 16.0. The approved mockups 240 and those of the Arrange tab draw it.
+
+- The group Wrap of the Arrange tab starts with Placement: Stay on Page or Move with Text. The object does not leave its place when the choice changes.
+- A new object moves with the text and has Text Wrap Automatic, as the survey of Pages reads. Before, it stayed at a place of a page, and the text went on without it.
+- An object that is moved, by a drag, a key or a value typed, stands where it was put, on another page too, and takes the paragraph above it there.
+- Align, Distribute, Group, the commands that combine shapes and the connection lines take objects of several paragraphs by where they show.
+- A blue pin shows in the text while the object is selected. Lock is off for an object that moves with the text.
+- Sections that are moved, copied, duplicated, captured or deleted take the objects that move with their text.
+- When a paragraph goes, its objects move with the one before it. Before, they went to the first page.
+
+##### Inventory rows and decisions
+
+- W106 (floating and inline objects) and W125 (layers, group and lock): 14 rows of the survey of Pages that waited for this have their verdict.
+- `docs/specs/B-124-arrange.md` has the criteria, AC-33 to AC-42.
+- B-257 now has only the objects that stay on their page.
+
+##### Decisions assumed
+
+- D-148: which paragraph an object moves with, and what happens to it when that paragraph goes. The Mac was away, so Pages was not asked.
+
+##### How it was tested
+
+- Eight new tests cover the criteria: text above and below, the wrap, columns, another page, several objects, copies, tracked changes and documents with no body text. Two more are in `desk-model`.
+- The rules of Lock are checked against each menu that the survey read.
+- Placement and the pin were used in Desk Writer under Xvfb and compared with the mockup.
+- On a document of 184 pages, a key that moves an object takes 0.5 s in a build for tests, of which one layout of the document is 0.14 s.
+- The unit tests, the tests of the formats, the layout and the drawing, the 13 interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Medium, as every new object of a word processing document is now kept with a paragraph. ODF and Word files have had this place for years, and Desk already read and wrote it. An object already in a document keeps the place it has.
+
+##### Left undone
+
+- B-310 stays in C2, for the Mac. It asks Pages 16.0 which place in the text an object takes, whether the pin drags, and what happens when the text around it is deleted or cut.
+- B-257 stays in C2 for the objects that stay on their page.
+
+##### Records updated
+
+The survey of Pages, `docs/decisions.md`, the specification, the plan of C2, the inventory, the backlog, the translations, and the records of the pull request before.
+
 #### Fix what the security audit of phase C2 found (#572)
 
 ##### What this changes
