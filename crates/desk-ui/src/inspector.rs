@@ -363,6 +363,8 @@ pub struct Levels {
     /// Whether every selected object is locked, when only the tab that
     /// unlocks them shows (B-124 AC-5).
     locked: Cell<bool>,
+    /// Whether the text goes from page to page, which has the More tab.
+    paged: Cell<bool>,
     /// The tab last chosen for each kind of selection.
     chosen: RefCell<HashMap<Context, String>>,
     /// Called when the pane needs another width.
@@ -378,6 +380,10 @@ pub const FORMAT: &str = "format";
 pub const DOCUMENT: &str = "document";
 /// The tab of Format that arranges the objects.
 pub const ARRANGE: &str = "arrange";
+
+/// The tab of what the text does at the end of a page, which a sheet and a
+/// slide have none of.
+pub const MORE: &str = "more";
 /// The tabs of Document that only a word processing document has.
 const TABS_OF_WORDS: [&str; 2] = ["section", "bookmarks"];
 
@@ -462,6 +468,7 @@ impl Levels {
             contexts: RefCell::new(contexts),
             context: Cell::new(None),
             locked: Cell::new(false),
+            paged: Cell::new(true),
             chosen: RefCell::new(HashMap::new()),
             resized: RefCell::new(None),
             own: RefCell::new(Vec::new()),
@@ -545,11 +552,21 @@ impl Levels {
             .into_iter()
             .flatten()
             .filter(|tab| !locked || tab.name == ARRANGE)
+            .filter(|tab| self.paged.get() || tab.name != MORE)
             .collect();
         let chosen = self.chosen.borrow().get(&context).cloned();
         self.format.set(&tabs, chosen.as_deref());
         drop(contexts);
         self.resized();
+    }
+
+    /// Whether the text of the document goes from page to page: the text of
+    /// a sheet and of a slide has no More tab from the next time that the
+    /// tabs show.
+    pub fn set_paged(&self, paged: bool) {
+        if self.paged.replace(paged) != paged {
+            self.context.set(None);
+        }
     }
 
     /// Shows only the tab that unlocks the selected objects from the next
@@ -851,6 +868,25 @@ mod tests {
             assert!(!context.title().is_empty());
         }
         assert_eq!(Context::of(None), Context::Text);
+    }
+
+    /// B-125-text-panes AC-19.
+    #[test]
+    fn int_13_only_text_in_pages_has_the_more_tab() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let tabs = ["style", "layout", MORE].map(|name| Tab::new(name, name, &[]));
+            let levels = Levels::new(HashMap::from([(Context::Text, tabs.into())]), Vec::new());
+            let count = || {
+                levels.show(Context::Text);
+                levels.format.stack.pages().n_items()
+            };
+            assert_eq!(count(), 3);
+            levels.set_paged(false);
+            assert_eq!(count(), 2);
+            levels.set_paged(true);
+            assert_eq!(count(), 3);
+        });
     }
 
     #[test]

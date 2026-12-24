@@ -68,10 +68,22 @@ The Layout tab (mockups writer/11 and writer/404, tables/25 and slides/12):
 - AC-16. A document keeps the sides and the corners, and so do the files of
   ODF. A file of Word keeps the sides.
 
+The More tab, which a document of Desk Writer alone has (mockup writer/12):
+
+- AC-17. Pagination and Breaks has a switch for Keep Lines on the Same Page,
+  Keep with Next Paragraph, Start Paragraph on a New Page, and Prevent Widow
+  and Orphan Lines. Each sets the paragraphs of the selection and can be
+  undone.
+- AC-18. Following Paragraph has the paragraph styles, after Same Style. The
+  one chosen is that of the paragraph that Return starts after one of the
+  style at the cursor.
+- AC-19. The text of a sheet and of a slide has the tabs Style and Layout
+  (mockups tables/24, tables/25, slides/11 and slides/12).
+
 ## Out of this item
 
-- The More tab and the Text tab of a shape come in the next pull requests of
-  the part, and with them the columns of a text box.
+- The Text tab of a shape comes in the next pull request of the part, and
+  with it the columns of a text box.
 - Kinds of list, their pictures and their ready styles are part 6. The
   styles drawn in their looks are part 7.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -82,7 +94,8 @@ The Layout tab (mockups writer/11 and writer/404, tables/25 and slides/12):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11 and AC-13 to AC-15, and on a page for AC-12.
+  AC-4, AC-5, AC-7, AC-8, AC-11 and AC-13 to AC-15, and on a page for AC-12,
+  AC-17 and AC-18.
 - Tests of the file for AC-7 and AC-16, and the corpus files of FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 

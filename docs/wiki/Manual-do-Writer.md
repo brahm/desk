@@ -57,7 +57,7 @@ O Desk é feito para telas de 1280 × 720 pixels ou maiores. Numa tela menor a j
 
 Onde o Pages '09 tinha uma barra de formatação, uma janela de Fontes, uma de Cores e uma janela do Inspetor, o Desk Writer reúne tudo num Inspetor ao lado da página, como o Pages atual. Pressione *Inspetor* na barra de cabeçalho, ou <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>, para mostrá-lo ou ocultá-lo.
 
-- Com texto selecionado, *Formato* tem a aba *Estilo* (estilo de parágrafo, fonte, alinhamento, espaçamento, listas), a aba *Layout* (recuos, tabulações, bordas, colunas) e a aba *Mais* (paginação, hifenização, idioma).
+- Com texto selecionado, *Formato* tem a aba *Estilo* (estilo de parágrafo, fonte, alinhamento, espaçamento, listas), a aba *Layout* (recuos, tabulações, bordas, colunas) e a aba *Mais* (paginação, links, hifenização e o estilo do próximo parágrafo).
 - Com um objeto selecionado, ele tem as abas desse objeto: *Imagem*, *Texto* e *Organizar* para uma imagem; *Tabela*, *Célula*, *Texto* e *Organizar* para uma tabela; *Gráfico*, *Eixo*, *Séries* e *Organizar* para um gráfico.
 - *Documento* tem as abas *Documento*, *Seção*, *Marcadores* e *Info*.
 

@@ -84,7 +84,7 @@ W080	3.5 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Done	-	done
 W081	3.5 Styles	Default text box style	Different	15.4	D-001	In	Done	-	W1	Set as Default Text Box Appearance, among the commands of objects and of object styles, makes the selected text box the appearance of the new text boxes of the document: its look as the default text box style (MOD-04), and the room around its text, the place of the text, the wrap and the formatting of its text, kept in the file on that style (PXV-10)
 W082	3.6 Paragraph, lists and columns	Alignment, line and paragraph spacing, indents	Equal	Equal in both	-	In	Done	-	done	Alignment, spacing and indents (FMT-12 to FMT-18)
 W083	3.6 Paragraph, lists and columns	Tabs	Equal	Equal in both	-	In	Done	-	done	Tabs (FMT-16)
-W084	3.6 Paragraph, lists and columns	Pagination (keep together, keep with next, new page, widows/orphans)	Equal	Equal in both	-	In	Done	the survey of Pages 16.0 found no control for it in the interface (B-125)	done	Pagination (EST-05)
+W084	3.6 Paragraph, lists and columns	Pagination (keep together, keep with next, new page, widows/orphans)	Equal	Equal in both	-	In	Done	Pagination and Breaks in the More tab	done	Pagination (EST-05)
 W085	3.6 Paragraph, lists and columns	Paragraph borders and rules	Equal	Equal in both	-	In	Done	-	done	Borders and rules (FMT-21)
 W086	3.6 Paragraph, lists and columns	Automatic lists	Equal	Equal in both	-	In	Done	-	done	Automatic lists (LST-01)
 W087	3.6 Paragraph, lists and columns	Text bullets, image bullets, numbers, tiered numbers	Equal	Equal in both	-	In	Done	-	done	Bullets and tiered lists (LST-03 to LST-05)

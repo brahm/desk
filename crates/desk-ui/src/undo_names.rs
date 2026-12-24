@@ -205,6 +205,7 @@ const NAMES: &[&str] = &[
     n_("Baseline"),
     n_("Baseline Shift"),
     n_("Borders"),
+    n_("Pagination and Breaks"),
     n_("Capitalization"),
     n_("Character Background"),
     n_("Character Spacing"),
