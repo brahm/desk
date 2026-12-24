@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Draw the thumbnails at the scale of the screen (#566)
+
+##### What this changes
+
+The thumbnails of pages and slides are sharp on a screen with more than one pixel for each pixel of the interface, as the approved mockups show them. Before, they were drawn at scale 1 and enlarged, so they looked blurred.
+
+- A thumbnail is drawn with the pixels of its place on the screen, at a scale of 2 or at a fraction such as 1.5. Its size in the window is the same as before.
+- This holds in the sidebar, in the light table of Desk Slides and in the objects of the outline of Desk Writer.
+- When the scale of the screen changes, or the window goes to another screen, the thumbnails are drawn again.
+
+##### Inventory rows and decisions
+
+- B-228 is done. It belongs to W040 and S004, which were done already.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A new test shows a checkerboard of 4 by 4 pixels in a place of 2 by 2 on a screen of scale 2, and checks that each pixel arrives as it was. It also checks the sizes at the scales 1, 1.5 and 2.
+- Desk Writer and the light table of Desk Slides were captured at scale 2. The page is as wide as the mockup draws it, and its lines of text are sharp.
+- The unit tests of the interface and the apps, the interface test of the sidebar, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. At scale 2 a thumbnail takes four times the memory it took, about 140 KB for a page. Pages are still drawn while the window is idle, those in view first.
+
+##### Left undone
+
+Nothing of this row. Large photos (B-287) follow in the next pull request, still in C2.
+
+##### Records updated
+
+The backlog, and the records of the pull request before.
+
 #### Keep one color type and one path type (#565)
 
 ##### What this changes
