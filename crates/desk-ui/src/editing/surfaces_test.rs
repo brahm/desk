@@ -14,7 +14,8 @@ use desk_model::{
 };
 use gtk::{gdk, glib};
 
-use super::objects::{NewShape, find};
+use super::object_inserts::NewShape;
+use super::objects::find;
 use super::{CommentTarget, TextEditor};
 use crate::surface_comments::Said;
 use crate::view::DocumentView;

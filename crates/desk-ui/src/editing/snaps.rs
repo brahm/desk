@@ -9,7 +9,7 @@
 use desk_layout::{DocumentLayout, PlacedObject};
 use desk_model::{NodeId, ObjectKind};
 
-use super::objects::{Handle, Resized, SMALLEST, resize};
+use super::handles::{Handle, Resized, SMALLEST, resize};
 use crate::view::{Guide, GuideLook};
 
 /// A box on a page: left, top, right and bottom.

@@ -18,7 +18,8 @@ use gtk::prelude::*;
 use gtk::{gdk, gio};
 
 use super::TextEditor;
-use super::objects::{Handle, REACH, find, handles, hit};
+use super::handles::{Handle, handles};
+use super::objects::{REACH, find, hit};
 use crate::i18n::tr;
 use crate::view::EmptyGallery;
 
@@ -766,7 +767,7 @@ mod tests {
                     } else {
                         frame.to_page(5.0, 5.0)
                     };
-                    let resized = super::super::objects::resize(
+                    let resized = super::super::handles::resize(
                         &frame,
                         Handle::BottomRight,
                         to,

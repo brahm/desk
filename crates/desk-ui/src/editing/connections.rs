@@ -14,7 +14,9 @@ use desk_model::{
 };
 
 use super::TextEditor;
-use super::objects::{Handle, default_style, find, pressed};
+use super::handles::Handle;
+use super::object_inserts::default_style;
+use super::objects::{find, pressed};
 use crate::view::{PathMark, PointMark};
 
 /// A drag of an end or of the middle of a connection line.
@@ -160,7 +162,7 @@ impl TextEditor {
             })
         };
         let Some((frame, line, anchor)) = joined else {
-            self.insert_shape(super::objects::NewShape::Connection(kind));
+            self.insert_shape(super::object_inserts::NewShape::Connection(kind));
             return;
         };
         let selection = self.selection();

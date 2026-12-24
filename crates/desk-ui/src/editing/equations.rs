@@ -106,12 +106,12 @@ impl Mark {
 pub(super) fn marks(document: &Document) -> HashMap<NodeId, Mark> {
     let in_text = |id: &NodeId| {
         let object = document.objects().get(*id);
-        object.is_some_and(super::objects::is_equation_in_text)
+        object.is_some_and(super::handles::is_equation_in_text)
     };
     if !document
         .objects()
         .iter()
-        .any(super::objects::is_equation_in_text)
+        .any(super::handles::is_equation_in_text)
     {
         return HashMap::new();
     }

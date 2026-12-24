@@ -398,7 +398,7 @@ fn pins(document: &Document, layout: &DocumentLayout, ids: &[NodeId]) -> Vec<Pin
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::editing::objects::NewShape;
+    use crate::editing::object_inserts::NewShape;
     use crate::editing::{Selection, Spot};
     use desk_model::{Distribution, ObjectAlignment};
 

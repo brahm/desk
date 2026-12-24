@@ -17,7 +17,8 @@ use gtk::glib;
 use gtk::prelude::*;
 
 use super::TextEditor;
-use super::objects::{REACH, find, handles};
+use super::handles::handles;
+use super::objects::{REACH, find};
 use crate::view::{MOVIE_BUTTON, MediaButton, PlayerMark, Playing};
 
 /// How far Rewind and Fast Forward go with the keyboard, which does not hold
