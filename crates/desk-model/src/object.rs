@@ -1771,6 +1771,15 @@ impl ShadowKind {
     /// The contact shadow of Pages 15.4, seen from 10 degrees above.
     pub const CONTACT: Self = Self::Contact { perspective: 1000 };
 
+    /// Its place in the list of the kinds.
+    pub fn index(self) -> usize {
+        match self {
+            Self::Drop => 0,
+            Self::Contact { .. } => 1,
+            Self::Curved { .. } => 2,
+        }
+    }
+
     /// The same kind with its measure within the range it takes.
     pub fn clamped(self) -> Self {
         match self {

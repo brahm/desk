@@ -364,9 +364,19 @@ impl TextEditor {
             None => self.view.current_page(),
         }
         .unwrap_or(copied.page);
-        let offset = self.free_offset(&copied.objects, page);
-        let mut objects: Vec<Object> = copied
-            .objects
+        // Copies that move with the text go in the middle of what is in
+        // sight, as in Pages 16.0, and those that stay on the page by where
+        // the objects are (D-171).
+        let (page, dx, dy) = beside
+            .is_none()
+            .then(|| self.way_to_middle(copied))
+            .flatten()
+            .unwrap_or((page, Length::ZERO, Length::ZERO));
+        let there: Vec<Object> = (copied.objects.iter())
+            .map(|object| desk_model::translated(object, dx, dy))
+            .collect();
+        let offset = self.free_offset(&there, page);
+        let mut objects: Vec<Object> = there
             .iter()
             .map(|object| {
                 let mut placed = desk_model::translated(object, offset, offset);
@@ -416,6 +426,30 @@ impl TextEditor {
             Ok(_) => {}
             Err(error) => gtk::glib::g_warning!("desk", "cannot paste: {error}"),
         }
+    }
+
+    /// The page in sight, and how far copied objects that all move with the
+    /// text are from the middle of what is in sight of it, across and down.
+    /// None for others, and in a document with no body text.
+    fn way_to_middle(&self, copied: &CopiedObjects) -> Option<(usize, Length, Length)> {
+        let moves = |o: &Object| o.anchor != Anchor::InText && copied.moving.contains(&o.id);
+        if self.is_page_layout() || !copied.objects.iter().all(moves) {
+            return None;
+        }
+        let page = self.view.current_page()?;
+        let (left, top, right, bottom) = self.view.in_sight()?;
+        let (width, height) = self.view.page_size(page)?;
+        let around = desk_model::frame_of_group(&copied.objects)?;
+        let way = |from: f64, to: f64, side: f64, at: Length, size: Length| {
+            // What is in sight may go past the edges of the page.
+            let middle = f64::midpoint(from.max(0.0), to.min(side));
+            Length::from_pt(middle - at.to_pt() - size.to_pt() / 2.0)
+        };
+        Some((
+            page,
+            way(left, right, width, around.x, around.width),
+            way(top, bottom, height, around.y, around.height),
+        ))
     }
 
     /// An object selected inside a group, when its copies stay in the
@@ -770,20 +804,33 @@ mod tests {
             let copied = editor.selected_on_page().unwrap();
             editor.duplicate_objects();
             assert!(matches!(anchor(), Anchor::Paragraph(_)));
-            // Pasted, it goes beside the two that stand there already.
+            // Pasted, it goes in the middle of what is in sight, and the next
+            // one beside it (AC-46 of docs/specs/B-124-arrange.md).
             editor.paste_copied(&copied);
             assert!(matches!(anchor(), Anchor::Paragraph(_)));
             let there = place();
-            let (dx, dy) = (there.0 - own.0, there.1 - own.1);
-            assert!((dx - 20.0).abs() < 0.01 && (dy - 20.0).abs() < 0.01);
+            let (left, top, right, bottom) = editor.view.in_sight().unwrap();
+            let (width, height) = editor.view.page_size(0).unwrap();
+            let middle = (
+                f64::midpoint(left.max(0.0), right.min(width)),
+                f64::midpoint(top.max(0.0), bottom.min(height)),
+            );
+            assert!((there.0 + own.2 / 2.0 - middle.0).abs() < 0.01, "{there:?}");
+            assert!((there.1 + own.3 / 2.0 - middle.1).abs() < 0.01, "{there:?}");
+            editor.paste_copied(&copied);
+            let (dx, dy) = (place().0 - there.0, place().1 - there.1);
+            assert!((dx - 10.0).abs() < 0.01 && (dy - 10.0).abs() < 0.01);
             // The copy of one that stays on the page stays there.
             editor.select_objects(vec![shape]);
             editor.set_move_with_text(false);
             let copied = editor.selected_on_page().unwrap();
             editor.duplicate_objects();
             assert_eq!(anchor(), Anchor::Page(0));
+            let own = place();
             editor.paste_copied(&copied);
             assert_eq!(anchor(), Anchor::Page(0));
+            let (dx, dy) = (place().0 - own.0, place().1 - own.1);
+            assert!((dx - 10.0).abs() < 0.01 && (dy - 10.0).abs() < 0.01);
         });
     }
 

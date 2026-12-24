@@ -81,6 +81,7 @@ pub struct GraphicGroup {
     /// Whether lines alone are selected.
     lines: Cell<bool>,
     updating: Cell<bool>,
+    editor: EditorOf,
 }
 
 /// The rows whose own rows wait while the selected objects differ.
@@ -302,6 +303,7 @@ impl GraphicGroup {
             differs: Cell::default(),
             lines: Cell::new(false),
             updating: Cell::new(false),
+            editor: editor.clone(),
         });
         this.show(None);
         {
@@ -355,6 +357,9 @@ impl GraphicGroup {
                         .then(|| this.reflection_opacity.value() as u8),
                     opacity: this.opacity.value() as u8,
                 };
+                if let Some(shadow) = rows.shadow {
+                    editor.keep_shadow(shadow);
+                }
                 editor.style_objects(name, move |style, line| set(style, &rows, line));
                 this.show_rows();
             }
@@ -464,13 +469,26 @@ impl GraphicGroup {
             });
         });
         let on = changed.clone();
+        let weak = Rc::downgrade(&this);
         this.shadow_kind.connect_selected_notify(move |_| {
+            let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
+                return;
+            };
+            // Another kind has the values it last had in the document, as in
+            // Pages (D-171).
+            if let (Some(to), Some(editor)) = (this.shadow_value(), (this.editor)()) {
+                this.updating.set(true);
+                this.show_shadow(Some(ObjectShadow {
+                    color: to.color,
+                    ..editor.kept_shadow(to.kind)
+                }));
+                this.updating.set(false);
+            }
             on("Shadow", |style, rows, _| {
-                // Another kind starts from its own values, as in Pages.
                 with(&mut style.shadow, rows.shadow, |s, to| {
                     *s = ObjectShadow {
                         color: s.color,
-                        ..ObjectShadow::of_kind(to.kind)
+                        ..to
                     };
                 });
             });
@@ -607,7 +625,9 @@ impl GraphicGroup {
 
     /// Shows a shadow, or none, in the rows.
     fn show_shadow(&self, chosen: Option<ObjectShadow>) {
-        let shadow = chosen.unwrap_or(ObjectShadow::of_kind(ShadowKind::Drop));
+        let shadow = chosen
+            .or_else(|| Some((self.editor)()?.last_shadow()))
+            .unwrap_or(ObjectShadow::of_kind(ShadowKind::Drop));
         if self.shadow.is_active() != chosen.is_some() {
             self.shadow.set_active(chosen.is_some());
         }
@@ -706,12 +726,11 @@ impl GraphicGroup {
         self.shadow.set_different(differs.shadow);
         differs.shadow_kind = first(shadows().map(|s| std::mem::discriminant(&s.kind))).1;
         self.shadow_kind.set_different(differs.shadow_kind);
-        let shadow = shadows().next().unwrap_or_default();
         let colors_differ = first(shadows().map(|s| s.color)).1 && !differs.shadow;
         show_color(
             &self.shadow_color_row,
             &self.shadow_color,
-            shadow.color,
+            from_gdk(&self.shadow_color.rgba()),
             colors_differ,
         );
         let bends = first(shadows().map(|s| s.kind)).1;
@@ -882,8 +901,35 @@ mod tests {
                 assert!(pane.shadow_offset.get_visible());
             }
             editor.undo();
-            let shadow = editor.object_info().unwrap().objects[0].style.shadow;
-            assert_eq!(shadow.unwrap().kind, ShadowKind::CONTACT);
+            let shadow = || {
+                let info = editor.object_info().unwrap();
+                info.objects[0].style.shadow
+            };
+            assert_eq!(shadow().unwrap().kind, ShadowKind::CONTACT);
+            // Each kind keeps the values last chosen for it in the document,
+            // through another kind, No Shadow and another shape.
+            let show = || pane.show(editor.object_info().as_ref());
+            show();
+            pane.shadow_kind.set_selected(0);
+            show();
+            pane.shadow_offset.set_value(10.0);
+            show();
+            pane.shadow_blur.set_value(20.0);
+            show();
+            let kept = shadow();
+            pane.shadow_kind.set_selected(1);
+            show();
+            assert_eq!(shadow().unwrap().blur, points(28));
+            pane.shadow_kind.set_selected(0);
+            show();
+            assert_eq!(shadow(), kept);
+            pane.shadow.set_active(false);
+            show();
+            assert_eq!(shadow(), None);
+            editor.insert_shape(NewShape::Star);
+            show();
+            pane.shadow.set_active(true);
+            assert_eq!(shadow(), kept);
         });
     }
 

@@ -18,6 +18,7 @@ use desk_model::{
 
 use super::TextEditor;
 use super::objects::find;
+use super::player::is_sound;
 use crate::view::PinMark;
 
 /// How often the text is laid out until the objects stand where they were
@@ -193,6 +194,11 @@ pub(super) fn let_move(edit: &mut Edit, ids: &[NodeId]) -> Result<(), ModelError
                         let mut object =
                             desk_model::translated(on_page, Length::ZERO, Length::ZERO - y);
                         object.anchor = Anchor::Paragraph(paragraph);
+                        // The text goes under a sound, as in Pages 16.0
+                        // (D-171).
+                        if is_sound(&object) {
+                            object.wrap = Wrap::Through;
+                        }
                         object
                     },
                 );

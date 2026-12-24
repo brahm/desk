@@ -24,7 +24,8 @@ use desk_layout::{DocumentLayout, PlacedObject, object_at};
 use desk_model::{
     Adjustments, Anchor, Connection, ConnectionKind, Distribution, Document, Edit, Fill, Frame,
     Gallery, GraphicStyle, Layer, Length, LineEnd, ModelError, NodeId, Object, ObjectAlignment,
-    ObjectKind, ObjectStyleKind, Paragraph, Rgba, Run, Shape, Story, Stroke, TextBox, Wrap,
+    ObjectKind, ObjectShadow, ObjectStyleKind, Paragraph, Rgba, Run, ShadowKind, Shape, Story,
+    Stroke, TextBox, Wrap,
 };
 use gtk::gdk;
 
@@ -1976,6 +1977,28 @@ impl TextEditor {
         if let Some((_, pressed)) = &mut self.state.borrow_mut().alpha_pick {
             *pressed = false;
         }
+    }
+
+    /// Keeps the values of a shadow for the next object that takes one of
+    /// its kind, as Pages 16.0 does until the document closes (D-171).
+    pub fn keep_shadow(&self, shadow: ObjectShadow) {
+        let shadows = &mut self.state.borrow_mut().shadows;
+        shadows.retain(|kept| kept.kind.index() != shadow.kind.index());
+        shadows.push(shadow);
+    }
+
+    /// The shadow of a kind with the values last chosen in this document.
+    pub fn kept_shadow(&self, kind: ShadowKind) -> ObjectShadow {
+        let shadows = &self.state.borrow().shadows;
+        let kept = shadows.iter().find(|s| s.kind.index() == kind.index());
+        kept.copied().unwrap_or(ObjectShadow::of_kind(kind))
+    }
+
+    /// The shadow last chosen in this document, or the one that a new shadow
+    /// starts from.
+    pub fn last_shadow(&self) -> ObjectShadow {
+        let last = self.state.borrow().shadows.last().copied();
+        last.unwrap_or(ObjectShadow::of_kind(ShadowKind::Drop))
     }
 
     /// Changes the style of the selected objects but the locked ones, and

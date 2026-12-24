@@ -37,9 +37,9 @@ pub enum Mode {
     /// The mask of an image: whether the handles are those of the image, and
     /// its size in percent of the one that shows it whole.
     Mask(bool, f64),
-    /// The image of a gallery, and its size in percent of the one that
-    /// shows it whole.
-    Gallery(u16),
+    /// The image of a gallery, its size in percent of the one that covers the
+    /// frame, and the least, which shows it whole.
+    Gallery(f64, f64),
 }
 
 impl Mode {
@@ -54,8 +54,8 @@ impl Mode {
         if editor.instant_alpha_on() {
             return Some(Self::Alpha);
         }
-        if let Some(scale) = editor.gallery_scale() {
-            return Some(Self::Gallery(scale));
+        if let Some((scale, least)) = editor.gallery_scale() {
+            return Some(Self::Gallery(scale, least));
         }
         let (picture, size) = editor.mask_state()?;
         Some(Self::Mask(picture, size))
@@ -67,8 +67,8 @@ pub struct ObjectBar {
     hint: gtk::Label,
     /// Move the Mask and Move the Image.
     held: adw::ToggleGroup,
-    /// The size of the image under a mask, and of the one of a gallery, in
-    /// percent of the one that shows it whole.
+    /// The size of the image under a mask, in percent of the one that shows it
+    /// whole, and of the one of a gallery, of the one that covers the frame.
     size: gtk::Scale,
     scale: gtk::Scale,
     /// Reset of the mask, and of Instant Alpha.
@@ -135,11 +135,8 @@ impl ObjectBar {
             size
         };
         let size = slider(PICTURE_SIZES, TextEditor::scale_masked_picture);
-        let (least, most) = desk_model::ImagePlace::SCALES;
-        let scale = slider(
-            (f64::from(least), f64::from(most)),
-            TextEditor::scale_gallery_image,
-        );
+        let sizes = (0.0, f64::from(desk_model::ImagePlace::MOST));
+        let scale = slider(sizes, TextEditor::scale_gallery_image);
         let reset = |action: &str| {
             gtk::Button::builder()
                 .label(tr("_Reset"))
@@ -196,7 +193,7 @@ impl ObjectBar {
                 tr("Double-click a point to change its line. Drag a small point to add one.")
             }
             Mode::Alpha => tr("Click a color, and drag to take out more or less"),
-            Mode::Mask(..) | Mode::Gallery(_) => String::new(),
+            Mode::Mask(..) | Mode::Gallery(..) => String::new(),
         };
         self.hint.set_label(&hint);
         self.hint.set_visible(!hint.is_empty());
@@ -205,7 +202,7 @@ impl ObjectBar {
         self.held.set_visible(masking);
         self.size.set_visible(masking);
         self.unmask.set_visible(masking);
-        self.scale.set_visible(matches!(mode, Mode::Gallery(_)));
+        self.scale.set_visible(matches!(mode, Mode::Gallery(..)));
         self.updating.set(true);
         match mode {
             Mode::Mask(picture, size) => {
@@ -213,7 +210,10 @@ impl ObjectBar {
                 self.held.set_active_name(Some(held));
                 show_size(&self.size, size);
             }
-            Mode::Gallery(scale) => show_size(&self.scale, f64::from(scale)),
+            Mode::Gallery(scale, least) => {
+                self.scale.adjustment().set_lower(least);
+                show_size(&self.scale, scale);
+            }
             Mode::Pen(_) | Mode::Points | Mode::Alpha => {}
         }
         self.updating.set(false);

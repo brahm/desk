@@ -572,6 +572,9 @@ struct State {
     /// The objects selected, from back to front, rather than text
     /// (OBJ-21).
     objects: Vec<desk_model::NodeId>,
+    /// The shadows last chosen in this document, one of each kind at most,
+    /// the last one at the end.
+    shadows: Vec<desk_model::ObjectShadow>,
     /// The objects that were last told to a screen reader.
     described: Vec<desk_model::NodeId>,
     /// A drag of objects in progress.
@@ -968,6 +971,7 @@ impl TextEditor {
                 story: None,
                 template_pages: None,
                 objects: Vec::new(),
+                shadows: Vec::new(),
                 described: Vec::new(),
                 object_drag: None,
                 model_turn: None,

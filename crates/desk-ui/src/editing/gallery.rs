@@ -410,10 +410,14 @@ impl TextEditor {
     }
 
     /// The scale of the image that is being placed in a gallery, in percent
-    /// of the size that shows it whole, for the bar; none out of the mode.
-    pub fn gallery_scale(&self) -> Option<u16> {
+    /// of the size that covers the frame, and the least, for the bar; none out
+    /// of the mode.
+    pub fn gallery_scale(&self) -> Option<(f64, f64)> {
         let (_, _, placed) = self.placing()?;
-        Some(placed.object.gallery()?.shown_image()?.place.scale)
+        let image = placed.object.gallery()?.shown_image()?;
+        let frame = (f64::from(placed.width), f64::from(placed.height));
+        let least = ImagePlace::least(&image.picture, frame);
+        Some((f64::from(image.place.scale).max(least), least))
     }
 
     /// Shows the bar that places the image shown in the frame of the
@@ -503,9 +507,8 @@ impl TextEditor {
         };
         let steps = || self.state.borrow().editor.recorded();
         let going_on = edit.slid == Some(steps());
-        let scale = percent.round().clamp(0.0, f64::from(u16::MAX)) as u16;
         if self.put_image(edit.id, going_on, |picture, frame, place| {
-            place.scaled(picture, frame, scale)
+            place.scaled(picture, frame, percent)
         }) {
             let slid = Some(steps());
             if let Some(edit) = self.state.borrow_mut().image_edit.as_mut() {
@@ -861,7 +864,7 @@ mod tests {
         assert_eq!(editor.gallery_scale(), None);
         // A double click shows the bar, and another hides it.
         assert!(editor.press_object(2, middle.0, middle.1, none));
-        assert_eq!(editor.gallery_scale(), Some(100));
+        assert_eq!(editor.gallery_scale(), Some((100.0, 50.0)));
         assert!(editor.press_placing(2, middle.0, middle.1));
         assert_eq!(editor.gallery_scale(), None);
         // So does Return, and Return and Escape end it.
@@ -872,12 +875,23 @@ mod tests {
             assert_eq!(editor.gallery_scale(), None);
         }
         assert!(editor.place_gallery_image());
+        editor.scale_gallery_image(30.0);
+        assert_eq!(
+            editor.gallery_scale(),
+            Some((50.0, 50.0)),
+            "the whole image"
+        );
+        // One added now is as large in the frame.
+        editor.add_gallery_pictures(vec![png(9, 9)]);
+        assert_eq!(place(&editor).scale, 30);
+        editor.undo();
+        editor.undo();
         // The slider is one step to undo while it moves.
         let steps_taken = depth(&editor);
-        for percent in [120.0, 160.0, 200.0] {
+        for percent in [30.0, 80.0, 100.0] {
             editor.scale_gallery_image(percent);
         }
-        assert_eq!(editor.gallery_scale(), Some(200));
+        assert_eq!(editor.gallery_scale(), Some((100.0, 50.0)));
         assert_eq!(depth(&editor), steps_taken + 1);
         // A drag moves the image, by its two moves in one step, and stops
         // where the image would leave the frame empty.
@@ -918,7 +932,7 @@ mod tests {
         assert!(!editor.press_placing(1, x, y));
         assert!(editor.press_object(1, x, y, none));
         assert_eq!(place(&editor), ImagePlace::default());
-        assert_eq!(editor.gallery_scale(), Some(100));
+        assert_eq!(editor.gallery_scale().unwrap().0, 100.0);
         editor.change_gallery("Show Image", |edit, id| edit.show_gallery_image(id, 0));
         assert_eq!(place(&editor), first);
         // In a group that was flipped it still goes where it is moved.
