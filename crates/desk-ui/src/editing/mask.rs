@@ -763,6 +763,53 @@ mod tests {
         });
     }
 
+    /// An autosave comes while a slider or a drag goes on: what they change
+    /// after it is still to save, and is a step of its own.
+    #[test]
+    fn a_slider_and_a_drag_that_go_on_after_a_save_are_still_to_save() {
+        crate::with_gtk(|| {
+            let (editor, id) = with_a_picture(|_| {});
+            let steps = || editor.state.borrow().editor.undo_depth();
+            let goes_on = |what: &str, change: &dyn Fn(i32)| {
+                let before = steps();
+                change(1);
+                editor.mark_saved();
+                assert!(!editor.is_modified());
+                change(2);
+                assert!(editor.is_modified(), "{what} after a save");
+                editor.mark_saved_at(editor.save_point());
+                change(3);
+                assert!(editor.is_modified(), "{what} after an autosave");
+                assert_eq!(steps(), before + 3, "{what}");
+            };
+            goes_on("a slider of Adjust Image", &|i| {
+                editor.adjust_image("Exposure", |a| a.exposure = i as i8 * 10);
+            });
+            assert!(editor.edit_mask());
+            goes_on("the slider of the mask", &|i| {
+                editor.scale_masked_picture(100.0 + f64::from(i) * 10.0);
+            });
+            let area = |x: f64, y: f64| editor.view.to_area(0, x, y).unwrap();
+            let (x, y) = area(400.0, 300.0);
+            assert!(editor.press_mask(1, x, y));
+            goes_on("a drag of the mask", &|i| {
+                let (x, y) = area(400.0 - f64::from(i) * 10.0, 300.0);
+                editor.drag_mask(x, y, gdk::ModifierType::empty());
+            });
+            editor.end_mask_drag();
+            // The history of the window goes with that of the document.
+            let last = object(&editor, id);
+            while editor.can_undo() {
+                editor.undo();
+            }
+            assert_eq!(steps(), 0);
+            while editor.can_redo() {
+                editor.redo();
+            }
+            assert_eq!(object(&editor, id), last);
+        });
+    }
+
     #[test]
     fn b124_images_ac4_ac5_ac6_the_picture_moves_under_the_mask() {
         crate::with_gtk(|| {

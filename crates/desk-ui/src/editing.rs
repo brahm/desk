@@ -610,6 +610,15 @@ impl State {
         self.redo.clear();
     }
 
+    /// Ends the last action, for a save: what comes next does not join it.
+    /// The document under a story keeps its history, and only the slider
+    /// that changed it last forgets it.
+    fn end_step(&mut self) {
+        self.typing = false;
+        self.adjusted = None;
+        self.editor.end_step();
+    }
+
     /// The cells selected, of the only object selected.
     fn cells_selected(&self) -> Option<CellSelection> {
         self.cells.filter(|cells| self.objects == [cells.id])
@@ -1078,12 +1087,12 @@ impl TextEditor {
     }
 
     /// The document as it is now, for a save that ends later and then
-    /// gives it to [`Self::mark_saved_at`] (B-058). The next letter typed
-    /// starts a new action, so that what is typed while the file is
-    /// written is not taken as saved.
+    /// gives it to [`Self::mark_saved_at`] (B-058). The next letter typed,
+    /// or the next move of a slider or a drag, starts a new action, so that
+    /// what changes while the file is written is not taken as saved.
     pub fn save_point(&self) -> SavePoint {
         let mut state = self.state.borrow_mut();
-        state.typing = false;
+        state.end_step();
         let last = match &state.story {
             Some(mode) => state.undo.last().or(mode.undo.last()),
             None => state.undo.last(),
@@ -1108,7 +1117,8 @@ impl TextEditor {
     }
 
     /// Notes that the document as it is now was saved. The next letter
-    /// typed starts a new action, so that Undo goes back to what was saved.
+    /// typed, or the next move of a slider or a drag, starts a new action,
+    /// so that Undo goes back to what was saved.
     pub fn mark_saved(&self) {
         {
             let mut state = self.state.borrow_mut();
@@ -1118,7 +1128,7 @@ impl TextEditor {
             };
             state.saved = last.map(|a| a.2);
             state.changed_outside = false;
-            state.typing = false;
+            state.end_step();
         }
         self.changed();
     }
@@ -4190,7 +4200,8 @@ impl TextEditor {
     }
 
     /// Whether any text uses a style: in the body, or in a header, a
-    /// footer, a note, a text box or a shape (STY-09).
+    /// footer, a note, a text box or a shape, or a title or a caption, one
+    /// turned off too (STY-09).
     pub fn style_used(&self, style: StyleId) -> bool {
         let stories = self.all_stories();
         let state = self.state.borrow();
@@ -4202,6 +4213,7 @@ impl TextEditor {
                     .style_uses(style)
                     .is_empty()
             })
+            || document.objects().use_style(style)
     }
 
     /// Selects a piece of text that a search found, and shows it, in the

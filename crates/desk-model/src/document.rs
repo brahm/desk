@@ -1132,7 +1132,7 @@ impl Document {
     /// Checks the styles of an object's text and that none of its
     /// identifiers is in use elsewhere than in `replacing`.
     fn check_object(&self, object: &Object, replacing: Option<&Object>) -> Result<(), ModelError> {
-        for paragraph in object.paragraphs() {
+        for paragraph in object.every_paragraph() {
             self.styles
                 .check_family(paragraph.style(), StyleFamily::Paragraph)?;
             self.check_list_style(paragraph.attrs())?;
@@ -1420,7 +1420,7 @@ impl Document {
                         .iter()
                         .any(|(_, m)| m.paragraphs().any(|p| p.uses_style(style)))
                     || self.notes().paragraphs().any(|p| p.uses_style(style))
-                    || self.objects().paragraphs().any(|p| p.uses_style(style))
+                    || self.objects().use_style(style)
                     || self.text_settings().toc.uses(style)
                     || self
                         .captured_pages()

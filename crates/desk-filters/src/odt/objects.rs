@@ -683,8 +683,9 @@ fn model_picture_settings(
 /// other programs draw by its path, with its settings for Desk (OBJ-11).
 fn parametric_shape(shape: &Shape, w: f64, h: f64) -> odf::DrawKind {
     use desk_model::PathSegment;
-    // The path in hundredths of a point, which keeps it exact enough.
-    let n = |v: f64| format!("{}", (v * 100.0).round() as i64);
+    // The path in the unit of the frame, so that its points come back on
+    // the same place however many times the file is saved.
+    let n = |v: f64| format!("{}", (v * 1000.0).round() as i64);
     let path: Vec<String> = shape
         .outline(w, h)
         .into_iter()
@@ -731,7 +732,7 @@ fn parametric_shape(shape: &Shape, w: f64, h: f64) -> odf::DrawKind {
     };
     odf::DrawKind::CustomShape {
         shape: "non-primitive".into(),
-        view_box: Some((0.0, 0.0, (w * 100.0).round(), (h * 100.0).round())),
+        view_box: Some((0.0, 0.0, (w * 1000.0).round(), (h * 1000.0).round())),
         path: Some(path.join(" ")),
         desk_shape: Some(settings),
     }
@@ -1396,6 +1397,21 @@ fn corner_turn(path: &str, from: (f64, f64), to: (f64, f64)) -> Option<(bool, f6
     pulled.is_finite().then_some((down, pulled))
 }
 
+/// The rotation of a group, in hundredths of a degree, and whether it is
+/// flipped across and down, as `desk:turn` says them.
+fn group_turn(value: &str) -> Option<(i32, bool, bool)> {
+    let mut parts = value.split_whitespace();
+    let degrees: f64 = parts.next()?.parse().ok()?;
+    let ways: Vec<&str> = parts.collect();
+    degrees.is_finite().then(|| {
+        (
+            (degrees.rem_euclid(360.0) * 100.0).round() as i32,
+            ways.contains(&"horizontal"),
+            ways.contains(&"vertical"),
+        )
+    })
+}
+
 /// The frame and rotation of an object, as it says them: its position
 /// and size, or the box of a line, and the rotation and translation of
 /// its transform, about its corner.
@@ -1950,6 +1966,11 @@ fn import_one(
     let mirror = g.mirror.as_deref().unwrap_or_default();
     built.flip_horizontal = mirror.contains("horizontal");
     built.flip_vertical = mirror.contains("vertical");
+    if matches!(built.kind, ObjectKind::Group(_))
+        && let Some((rotation, across, down)) = object.turn.as_deref().and_then(group_turn)
+    {
+        built = built.turned_group(rotation, across, down);
+    }
     if let odf::DrawKind::Line { x1, y1, x2, y2 } = &object.kind {
         // A line goes from its first point to its second, which keeps
         // its start the start, flipped when it goes left (OBJ-29).
@@ -2320,7 +2341,15 @@ fn import_cell_objects(
 /// The name that holds the place of an object in the text while the
 /// objects are written.
 pub(super) fn inline_placeholder(id: NodeId) -> String {
-    format!("desk-inline-{id}")
+    format!("{INLINE_PLACEHOLDER}{id}")
+}
+
+/// What the names of such places start with.
+const INLINE_PLACEHOLDER: &str = "desk-inline-";
+
+/// Whether an object only holds the place of another in the text.
+fn is_placeholder(name: &str) -> bool {
+    name.starts_with(INLINE_PLACEHOLDER)
 }
 
 /// Milliseconds as seconds, with up to three decimals.
@@ -3028,6 +3057,8 @@ impl Exporter<'_> {
         if let ObjectKind::Drawing(drawing) = &object.kind {
             let group = group_of_drawing(object, drawing);
             let mut out = self.object(&group, anchor, page, dx);
+            // Its paths say how it is turned.
+            out.turn = None;
             // The tools of the paths written: a line with no points has
             // none.
             out.drawing = Some(
@@ -3046,6 +3077,8 @@ impl Exporter<'_> {
             }
             return out;
         }
+        let upright = object.upright_line();
+        let object = upright.as_ref().unwrap_or(object);
         let frame = object.frame;
         let (x, y) = (frame.x.to_pt() - dx, frame.y.to_pt());
         let (w, h) = (frame.width.to_pt(), frame.height.to_pt());
@@ -3448,6 +3481,18 @@ impl Exporter<'_> {
         }) {
             // With an id, for the connectors that join it to name it.
             out.id = Some(self.shape_id(object.id));
+        }
+        // Its objects are written where they show, so the group itself
+        // is not turned (docs/odf-extensions.md: desk:turn).
+        let turns = [
+            (object.rotation != 0, ""),
+            (object.flip_horizontal, " horizontal"),
+            (object.flip_vertical, " vertical"),
+        ];
+        if matches!(object.kind, ObjectKind::Group(_)) && turns.iter().any(|(on, _)| *on) {
+            let mut turn = format!("{}", f64::from(object.rotation) / 100.0);
+            turn.extend(turns.iter().filter_map(|(on, way)| on.then_some(*way)));
+            out.turn = Some(turn);
         }
         out.anchor = page.map(|_| "page").or(Some(anchor)).map(str::to_owned);
         out.anchor_page = page.map(|p| p + 1);
@@ -3954,10 +3999,14 @@ impl Nested {
     fn fill_paragraphs(&mut self, exporter: &mut Exporter<'_>, paragraphs: &mut [odf::Paragraph]) {
         for paragraph in paragraphs {
             paragraph.spans.retain_mut(|span| {
-                let Some(odf::Field::Object(placeholder)) = &span.field else {
+                let Some(odf::Field::Object(object)) = &mut span.field else {
                     return true;
                 };
-                let Some(name) = placeholder.name.clone() else {
+                let place = object.name.clone().filter(|name| is_placeholder(name));
+                let Some(name) = place else {
+                    // An object of a group, in the frame of its title and
+                    // caption.
+                    self.fill(exporter, object);
                     return true;
                 };
                 match self.object(exporter, &name) {

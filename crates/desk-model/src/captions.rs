@@ -377,4 +377,133 @@ mod tests {
             "Caption"
         );
     }
+
+    /// A document with a paragraph style "Own" of its own, and one object
+    /// that a text of that style is in at each place where an object has
+    /// text: a shape inside a group, a title that does not show, the
+    /// caption of a picture of a gallery, and all of them in the text.
+    fn with_own_style() -> (Editor, StyleId, Object) {
+        // As many identifiers as no other document has yet.
+        let mut document = Document::new_word_processing();
+        for _ in 0..100 {
+            document.new_id();
+        }
+        let own = document.new_id();
+        document.put_style(ParagraphStyle::new(own, "Own")).unwrap();
+        let mut editor = Editor::new(document);
+        let group = editor
+            .edit("Add", |edit| {
+                let text = |edit: &mut Edit, text: &str| -> Arc<[Paragraph]> {
+                    let runs = [Run::new(text)];
+                    let id = edit.new_id();
+                    Arc::from([Paragraph::from_runs(id, own, ParaAttrs::default(), runs).unwrap()])
+                };
+                let frame = Frame::from_pt(0.0, 0.0, 50.0, 50.0);
+                let mut shape = Object::new(edit.new_id(), Shape::Rectangle.into(), frame);
+                let inset = crate::Length::from_points(4);
+                shape.text = Some(crate::TextBox::new(text(edit, "text"), inset));
+                shape.captions = Some(Arc::new(Captions {
+                    title: Caption {
+                        shown: false,
+                        paragraphs: text(edit, "title"),
+                    },
+                    ..Captions::default()
+                }));
+                let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\x0dIHDR".to_vec();
+                png.extend([0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0]);
+                let mut image = crate::GalleryImage::new(crate::Picture::from_png(png).unwrap());
+                image.caption = text(edit, "image");
+                let gallery = crate::Gallery {
+                    images: Arc::from([image]),
+                    ..crate::Gallery::default()
+                };
+                let gallery = ObjectKind::Gallery(Arc::new(gallery));
+                let gallery = Object::new(edit.new_id(), gallery, frame);
+                let members = ObjectKind::Group(Arc::from([shape, gallery]));
+                Ok(Object::new(edit.new_id(), members, frame))
+            })
+            .unwrap();
+        (editor, own, group)
+    }
+
+    /// The names of the styles of every text of the objects.
+    fn style_names(document: &Document) -> Vec<String> {
+        let objects = document.objects().iter();
+        let paragraphs: Vec<&Paragraph> = objects.flat_map(Object::every_paragraph).collect();
+        let name = |p: &&Paragraph| {
+            let style = document.styles().get(p.style());
+            style.map_or("none", |s| s.name()).to_owned()
+        };
+        paragraphs.iter().map(name).collect()
+    }
+
+    #[test]
+    fn a_style_deleted_leaves_no_text_that_names_it() {
+        let (mut editor, own, group) = with_own_style();
+        editor.edit("Add", |edit| edit.add_object(group)).unwrap();
+        assert_eq!(style_names(editor.document()), ["Own"; 3]);
+        assert!(editor.document().objects().use_style(own));
+        let default = editor.document().styles().default_paragraph();
+        let default = editor.document().styles().get(default).unwrap();
+        let default = default.name().to_owned();
+        editor
+            .edit("Delete Style", |edit| edit.delete_style(own, None))
+            .unwrap();
+        assert_eq!(style_names(editor.document()), [&default[..]; 3]);
+        assert!(!editor.document().objects().use_style(own));
+        editor.undo().unwrap();
+        assert_eq!(style_names(editor.document()), ["Own"; 3]);
+    }
+
+    #[test]
+    fn objects_and_notes_copied_to_another_document_bring_their_styles() {
+        let (mut editor, own, mut group) = with_own_style();
+        // On a page, as objects.
+        let mut other = Editor::new(Document::new_word_processing());
+        group.anchor = Anchor::Page(0);
+        other
+            .edit("Paste", |edit| {
+                let objects = edit.adopt_object_styles(editor.document(), &[group.clone()])?;
+                edit.add_copies(&objects).map(drop)
+            })
+            .unwrap();
+        assert_eq!(style_names(other.document()), ["Own"; 3]);
+        // In the text, with a note.
+        let (start, end) = editor
+            .edit("Insert", |edit| {
+                let id = group.id;
+                let start = edit.document().start();
+                edit.add_object(group)?;
+                edit.put_object_in_text(id, start)?;
+                let end = edit.document().end();
+                let note = edit.new_id();
+                let after = edit.insert_text(end, &FIELD_CHARACTER.to_string())?;
+                let mark = crate::CharAttrs {
+                    field: Some(Some(Field::NoteMark { note })),
+                    ..crate::CharAttrs::default()
+                };
+                edit.set_character_attrs(end, after, &mark)?;
+                let runs = [Run::new("said")];
+                let text = Paragraph::from_runs(edit.new_id(), own, ParaAttrs::default(), runs)?;
+                let note = crate::Note {
+                    id: note,
+                    mark: None,
+                    paragraphs: vec![text].into(),
+                };
+                edit.set_note(note.id, Some(note))?;
+                Ok((start, edit.document().end()))
+            })
+            .unwrap();
+        let fragment = editor.document().copy_fragment(start, end).unwrap();
+        let mut other = Editor::new(Document::new_word_processing());
+        let at = other.document().start();
+        other
+            .edit("Paste", |edit| edit.paste_fragment(at, &fragment).map(drop))
+            .unwrap();
+        assert_eq!(style_names(other.document()), ["Own"; 3]);
+        let document = other.document();
+        let mut notes = document.notes().paragraphs();
+        let style = document.styles().get(notes.next().unwrap().style());
+        assert_eq!(style.unwrap().name(), "Own");
+    }
 }

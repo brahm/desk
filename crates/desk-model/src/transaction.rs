@@ -1769,7 +1769,7 @@ pub struct Editor {
     /// the oldest leave it.
     recorded: u64,
     /// Whether the next action may join the last one: false after an
-    /// Undo or a Redo.
+    /// Undo, a Redo or a save.
     joinable: bool,
     /// Who makes the changes that tracking keeps, and when (W148).
     signer: Signer,
@@ -1872,6 +1872,12 @@ impl Editor {
         self.recorded
     }
 
+    /// Ends the last action, which no other joins from now on: a save says
+    /// that the document is as that action left it.
+    pub fn end_step(&mut self) {
+        self.joinable = false;
+    }
+
     /// Runs a user action as a transaction, which Undo can take back.
     /// An action that changes nothing does not enter the history.
     pub fn edit<T>(
@@ -1892,8 +1898,8 @@ impl Editor {
     }
 
     /// Runs a user action that continues the last one when that has the
-    /// same name and nothing was undone since, as each letter typed in a
-    /// row joins one Typing action. Undo then takes back all of it.
+    /// same name and nothing was undone or saved since, as each letter typed
+    /// in a row joins one Typing action. Undo then takes back all of it.
     /// Returns the value of the edits and whether they joined the last
     /// action.
     pub fn edit_continuing<T>(

@@ -488,7 +488,15 @@ impl Edit {
             line.start = None;
             line.end = None;
         }
-        // And the captions of the pictures of a gallery (W111).
+        // Its title and its caption, and those of the pictures of a gallery
+        // (W111).
+        if let Some(captions) = &mut copy.captions {
+            let captions = std::sync::Arc::make_mut(captions);
+            for title in [true, false] {
+                let caption = captions.get_mut(title);
+                caption.paragraphs = self.fresh_paragraphs(&caption.paragraphs)?;
+            }
+        }
         if let crate::ObjectKind::Gallery(gallery) = &copy.kind {
             let mut gallery = (**gallery).clone();
             let mut images = gallery.images.to_vec();

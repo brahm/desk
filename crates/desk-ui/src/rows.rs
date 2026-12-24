@@ -471,6 +471,25 @@ pub fn connect_text(row: &adw::EntryRow, f: impl Fn(&str) + 'static) {
     row.add_controller(focus);
 }
 
+/// Ends the typing in the field that has the focus, as leaving it does,
+/// and gives it the focus back with its cursor and its selection: a save,
+/// which leaves no field, has what was typed.
+pub fn confirm_typing(window: &impl IsA<gtk::Window>) {
+    let window = window.upcast_ref::<gtk::Window>();
+    if let Some(field) = gtk::prelude::GtkWindowExt::focus(window).and_downcast::<gtk::Text>() {
+        let cursor = field.position();
+        let other_end = match field.selection_bounds() {
+            Some((start, end)) if start == cursor => end,
+            Some((start, _)) => start,
+            None => cursor,
+        };
+        gtk::prelude::GtkWindowExt::set_focus(window, None::<&gtk::Widget>);
+        gtk::prelude::GtkWindowExt::set_focus(window, Some(&field));
+        // The focus selects the whole text, which the next key would replace.
+        field.select_region(other_end, cursor);
+    }
+}
+
 /// Calls `f` with each number typed in a field that stands for different
 /// values, and empties the field.
 pub fn connect_number(entry: &gtk::Entry, f: impl Fn(f64) + 'static) {
@@ -528,6 +547,60 @@ mod tests {
         for typed in ["75", "75%", " 75 % "] {
             assert_eq!((PERCENT.read)(typed), Some(75.0), "{typed}");
         }
+    }
+
+    #[test]
+    fn doc_09_a_save_has_what_is_being_typed_in_a_field() {
+        crate::with_gtk(|| {
+            let (text, number) = (adw::EntryRow::new(), crate::spin_row("Size", 0.0, 100.0));
+            let typed = Rc::new(RefCell::new(String::new()));
+            let of = typed.clone();
+            connect_text(&text, move |text| *of.borrow_mut() = text.to_owned());
+            let list = gtk::ListBox::new();
+            list.append(&text);
+            list.append(&number);
+            let window = gtk::Window::builder().child(&list).build();
+            window.present();
+            // The fields know the focus once the window has it.
+            for _ in 0..200 {
+                while gtk::glib::MainContext::default().iteration(false) {}
+                if window.is_active() {
+                    break;
+                }
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+            // A click in a row goes to its field.
+            let field_of = |row: &gtk::Editable| {
+                std::iter::successors(row.delegate(), |inner| inner.delegate())
+                    .find_map(|inner| inner.downcast::<gtk::Text>().ok())
+            };
+            let field = field_of(text.upcast_ref()).unwrap();
+            field.grab_focus();
+            text.set_text("The team");
+            assert_eq!(*typed.borrow(), "");
+            confirm_typing(&window);
+            assert_eq!(*typed.borrow(), "The team");
+            let focus = gtk::prelude::GtkWindowExt::focus(&window);
+            assert_eq!(focus, Some(field.clone().upcast()));
+            // The next key goes on from there, and takes the place of nothing.
+            field.set_position(4);
+            confirm_typing(&window);
+            assert_eq!((field.position(), field.selection_bounds()), (4, None));
+            field.select_region(7, 3);
+            confirm_typing(&window);
+            assert_eq!(
+                (field.position(), field.selection_bounds()),
+                (3, Some((3, 7)))
+            );
+            // A number too.
+            let field = field_of(number.upcast_ref()).unwrap();
+            field.grab_focus();
+            field.set_text("42");
+            assert_eq!(number.value(), 0.0);
+            confirm_typing(&window);
+            assert_eq!(number.value(), 42.0);
+            window.destroy();
+        });
     }
 
     #[test]

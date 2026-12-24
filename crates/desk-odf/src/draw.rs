@@ -522,6 +522,9 @@ pub struct DrawObject {
     /// `desk:animation-repeat` of a drawing: whether its animation starts
     /// again when it ends (W117).
     pub animation_repeat: bool,
+    /// `desk:turn` of a `draw:g`: how far the group was turned, in
+    /// degrees, and the ways that it was flipped (odf-extensions.md).
+    pub turn: Option<String>,
     /// `desk:captions` of a frame that Desk writes around an object with
     /// a title or a caption: the parts of its text in order, `title=N`,
     /// `object` and `caption=N`, each with its number of paragraphs (W122,
@@ -566,6 +569,7 @@ impl DrawObject {
             drawing: None,
             animation_duration: None,
             animation_repeat: false,
+            turn: None,
             captions: None,
         }
     }
@@ -1369,6 +1373,10 @@ fn draw_object_at(
             .map(str::to_owned),
         animation_duration: e.attr(DESK, "animation-duration").map(str::to_owned),
         animation_repeat: e.attr(DESK, "animation-repeat") == Some("true"),
+        turn: e
+            .attr(DESK, "turn")
+            .filter(|_| e.name.is(DRAW, "g"))
+            .map(str::to_owned),
         captions: e.attr(DESK, "captions").map(str::to_owned),
     })
 }
@@ -1541,6 +1549,9 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
     }
     w.attr_opt("desk:template-object", object.template_object.as_deref());
     w.attr_opt("desk:captions", object.captions.as_deref());
+    if let DrawKind::Group(_) = &object.kind {
+        w.attr_opt("desk:turn", object.turn.as_deref());
+    }
     // docs/odf-extensions.md: desk:drawing (W117).
     if let (DrawKind::Group(_), Some(tools)) = (&object.kind, &object.drawing) {
         w.attr("desk:drawing", tools);

@@ -313,6 +313,87 @@ fn center(object: &Object) -> Point {
     )
 }
 
+impl Object {
+    /// A line, or a connection line, that is turned or flipped, as one
+    /// between the points where its ends show, with no rotation: a file
+    /// keeps the ends of a line alone. None for one that goes as its
+    /// frame says, and for any other object. The pieces of a corner go
+    /// along the page again.
+    pub fn upright_line(&self) -> Option<Self> {
+        let line = match &self.kind {
+            ObjectKind::Shape(Shape::Connection(line)) => Some(line),
+            // Its own ends have its flips in them.
+            ObjectKind::Shape(Shape::Line { .. }) if self.rotation != 0 => None,
+            _ => return None,
+        };
+        let (across, down) = match line {
+            Some(_) => (self.flip_horizontal, self.flip_vertical),
+            None => (false, false),
+        };
+        if self.rotation == 0 && !across && !down {
+            return None;
+        }
+        let (cx, cy) = center(self);
+        let (sin, cos) = (f64::from(self.rotation) / 100.0).to_radians().sin_cos();
+        let shown = |(x, y): Point| {
+            let dx = if across { cx - x } else { x - cx };
+            let dy = if down { cy - y } else { y - cy };
+            (cx + dx * cos + dy * sin, cy - dx * sin + dy * cos)
+        };
+        let Some(line) = line else {
+            let f = &self.frame;
+            let (x, y) = (f.x.to_pt(), f.y.to_pt());
+            let (a, b) = self.line_ends_in(f.width.to_pt(), f.height.to_pt())?;
+            let (a, b) = (shown((x + a.0, y + a.1)), shown((x + b.0, y + b.1)));
+            let (across, down) = (b.0 - a.0, b.1 - a.1);
+            let mut out = self.clone();
+            out.rotation = 0;
+            out.frame = Frame::from_pt(a.0.min(b.0), a.1.min(b.1), across.abs(), down.abs());
+            out.set_line_direction(across, down);
+            return Some(out);
+        };
+        let (from, to) = line.ends_on(&self.frame);
+        let (from, to) = (shown(from), shown(to));
+        let (kind, back) = match line.kind {
+            ConnectionKind::Corner { down: along_down } => {
+                // The way of its first piece, on the page.
+                let (x, y) = if along_down {
+                    let y = if down { -1.0 } else { 1.0 };
+                    (y * sin, y * cos)
+                } else {
+                    let x = if across { -1.0 } else { 1.0 };
+                    (x * cos, -x * sin)
+                };
+                let down = y.abs() > x.abs();
+                (
+                    ConnectionKind::Corner { down },
+                    if down { y } else { x } < 0.0,
+                )
+            }
+            kind => (kind, across != down),
+        };
+        let bend = if back {
+            Length::ZERO - line.bend
+        } else {
+            line.bend
+        };
+        let line = Connection {
+            kind,
+            bend,
+            ..*line
+        };
+        let (frame, line) = line.between(from, to);
+        Some(Self {
+            frame,
+            kind: ObjectKind::Shape(Shape::Connection(line)),
+            rotation: 0,
+            flip_horizontal: false,
+            flip_vertical: false,
+            ..self.clone()
+        })
+    }
+}
+
 /// The segments of an outline, with its curves as short lines.
 pub fn flattened(path: &[PathSegment]) -> Vec<(Point, Point)> {
     const STEPS: usize = 12;

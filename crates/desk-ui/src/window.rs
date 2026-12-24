@@ -2724,6 +2724,7 @@ impl DocumentWindow {
     /// A document that saves itself saves its changes now and keeps a
     /// version of what it holds, as Cmd-S of iWork does (DOC-11).
     fn save(self: &Rc<Self>, done: impl FnOnce(bool) + 'static) {
+        crate::rows::confirm_typing(&self.window());
         if self.route() == SaveRoute::AskFirst {
             self.ask_save_over(done);
             return;
@@ -4154,6 +4155,7 @@ impl DocumentWindow {
     /// Asks to save the changes before the tab closes (DOC-18), and says
     /// through `done` whether it closes.
     fn ask_to_close(self: &Rc<Self>, done: Box<dyn FnOnce(bool)>) {
+        crate::rows::confirm_typing(&self.window());
         // A document that saves itself saves what is left, and closes
         // without asking (DOC-11).
         if self.autosaves() {
