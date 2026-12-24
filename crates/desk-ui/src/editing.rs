@@ -713,9 +713,44 @@ pub struct Format {
     /// Whether the selected objects hold text, which the Text tab of the
     /// Inspector formats (OBJ-13).
     pub object_text: bool,
+    /// How the texts of the selected objects start, to tell what they do
+    /// not share (OBJ-13).
+    pub object_texts: Vec<ObjectText>,
     /// The page templates of a page layout document, in order, and the
     /// template of the page of the selection or in sight (W095).
     pub page_templates: Option<PageTemplatesAt>,
+}
+
+impl Format {
+    /// Whether the texts of the selected objects differ in something of
+    /// their characters. A shape with no text has none.
+    pub fn characters_differ<T: PartialEq>(&self, of: impl Fn(&CharFormat) -> T) -> bool {
+        let texts = self.object_texts.iter();
+        differ(texts.filter_map(|t| t.character.as_ref()).map(of))
+    }
+
+    /// Whether the texts of the selected objects differ in something of
+    /// their paragraphs.
+    pub fn paragraphs_differ<T: PartialEq>(&self, of: impl Fn(&ObjectText) -> T) -> bool {
+        differ(self.object_texts.iter().map(of))
+    }
+}
+
+/// Whether some values are not all the same.
+pub(crate) fn differ<T: PartialEq>(mut values: impl Iterator<Item = T>) -> bool {
+    let first = values.next();
+    values.any(|v| Some(v) != first)
+}
+
+/// How the text of an object starts.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ObjectText {
+    /// The formatting of its first character, if it has text.
+    pub character: Option<CharFormat>,
+    /// The formatting of its first paragraph.
+    pub paragraph: ParaFormat,
+    /// The list style of that paragraph, when it has one.
+    pub list: Option<desk_model::ListStyle>,
 }
 
 /// The page templates of a page layout document, and the template of the
@@ -3647,8 +3682,12 @@ impl TextEditor {
         };
         // With a shape or a text box selected, the formatting of its text,
         // which the Text tab of the Inspector shows (OBJ-13).
-        let object_text = Self::object_text_paragraph(&state);
-        let paragraph = object_text.as_ref().unwrap_or(body_paragraph);
+        let texts = Self::object_text_paragraphs(&state);
+        // One with text says more than a shape that has none yet.
+        let object_text = (texts.iter().find(|(_, has_text)| *has_text))
+            .or(texts.first())
+            .map(|(paragraph, _)| paragraph);
+        let paragraph = object_text.unwrap_or(body_paragraph);
         let at = if object_text.is_some() {
             usize::from(!paragraph.is_empty())
         } else if start == end || start.offset >= paragraph.len() {
@@ -3708,25 +3747,40 @@ impl TextEditor {
                 .filter(|_| state.story.is_none())
                 .map(|e| e.scope),
             object: self.object_info(),
-            object_text: self.selected_objects_have_text(),
+            object_text: texts.iter().any(|(_, has_text)| *has_text),
+            object_texts: texts
+                .iter()
+                .map(|(paragraph, has_text)| {
+                    let (style, attrs) = paragraph.format_at(usize::from(!paragraph.is_empty()));
+                    let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+                    ObjectText {
+                        character: has_text
+                            .then(|| styles.resolve_character(paragraph.style(), style, &attrs)),
+                        list: format.list_style.and_then(|id| styles.list(id)).cloned(),
+                        paragraph: format,
+                    }
+                })
+                .collect(),
             page_templates,
         }
     }
 
-    /// The first paragraph of the text of the first selected object that
-    /// holds text, when objects are selected and no text is being edited.
-    fn object_text_paragraph(state: &State) -> Option<desk_model::Paragraph> {
+    /// The first paragraph of the text of each selected object that holds
+    /// text, and whether it has any, when objects are selected and no text
+    /// is being edited.
+    fn object_text_paragraphs(state: &State) -> Vec<(desk_model::Paragraph, bool)> {
         if state.story.is_some() {
-            return None;
+            return Vec::new();
         }
         let document = state.editor.document();
-        state.objects.iter().find_map(|id| {
+        let first = |id: &desk_model::NodeId| {
             let object = document.objects().get(*id)?;
             if !object.holds_text() {
                 return None;
             }
             let paragraphs = document.story_paragraphs(Story::TextBox(*id));
-            Some(paragraphs.into_iter().next().unwrap_or_else(|| {
+            let has_text = !paragraphs.is_empty();
+            let paragraph = paragraphs.into_iter().next().unwrap_or_else(|| {
                 // A shape with no text: how its first text is set.
                 let style = document.styles().default_paragraph();
                 let attrs = ParaAttrs {
@@ -3735,8 +3789,10 @@ impl TextEditor {
                 };
                 desk_model::Paragraph::from_runs(object.id, style, attrs, [])
                     .unwrap_or_else(|_| desk_model::Paragraph::new(object.id, style))
-            }))
-        })
+            });
+            Some((paragraph, has_text))
+        };
+        state.objects.iter().filter_map(first).collect()
     }
 
     /// Whether the selected objects hold text that the Text tab of the

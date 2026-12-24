@@ -908,6 +908,15 @@ impl Inspector {
         }
         set(&self.before, paragraph.space_before.to_pt());
         set(&self.after, paragraph.space_after.to_pt());
+        let lines_differ = format.paragraphs_differ(|t| t.paragraph.line_spacing);
+        self.line_spacing.set_different(lines_differ);
+        if lines_differ {
+            self.line_spacing.set_sensitive(true);
+        }
+        self.before
+            .set_different(format.paragraphs_differ(|t| t.paragraph.space_before));
+        self.after
+            .set_different(format.paragraphs_differ(|t| t.paragraph.space_after));
         let units = self.units.get();
         set(
             &self.first_line,
@@ -1223,6 +1232,100 @@ mod tests {
             assert_eq!(width(FORMAT, Context::Table), Some(404));
             assert_eq!(width(FORMAT, Context::Chart), Some(404));
             assert_eq!(width(DOCUMENT, Context::Text), Some(404));
+        });
+    }
+
+    /// AC-55 and AC-56 of docs/specs/B-124-shapes-and-lines.md.
+    #[test]
+    fn obj_13_w125_texts_of_objects_with_different_values_say_so() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::DocumentView::new(),
+                desk_model::Document::new_page_layout(),
+            );
+            let held = editor.clone();
+            let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+            let attrs = |bold: bool, points: i32, color| desk_model::CharAttrs {
+                font_size: Some(Length::from_points(points)),
+                weight: bold.then_some(desk_model::FontWeight::BOLD),
+                color: Some(color),
+                ..desk_model::CharAttrs::default()
+            };
+            let boxed = |text: &str, attrs: &desk_model::CharAttrs| {
+                editor.insert_shape(crate::editing::NewShape::TextBox);
+                editor.replace_selection("Typing", text);
+                editor.leave_story(None);
+                let id = editor.document().objects().iter().last().unwrap().id;
+                editor.select_objects(vec![id]);
+                editor.set_character_attrs("Look", attrs);
+                id
+            };
+            let (red, blue) = (Rgba::rgb(200, 0, 0), Rgba::rgb(0, 0, 200));
+            let first = boxed("One", &attrs(true, 12, red));
+            editor.set_object("Columns", |o| o.text_box_mut().unwrap().columns = 2);
+            let second = boxed("Two", &attrs(false, 30, blue));
+            editor.set_paragraph_attrs(
+                "Alignment",
+                &ParaAttrs {
+                    alignment: Some(Alignment::Right),
+                    space_after: Some(Length::from_points(9)),
+                    ..ParaAttrs::default()
+                },
+            );
+            let both = || {
+                editor.select_objects(vec![first, second]);
+                let format = editor.format();
+                inspector.show(&format);
+                format
+            };
+            let format = both();
+            assert_eq!(format.object_texts.len(), 2);
+            assert!(format.characters_differ(|c| c.weight.is_bold()));
+            assert!(!format.characters_differ(|c| c.italic));
+            assert!(format.paragraphs_differ(|t| t.paragraph.alignment));
+            let text = &inspector.object_text;
+            let (size, color) = text.shown_different();
+            assert!(size && color && !inspector.after.get_visible());
+            assert!(inspector.before.get_visible());
+
+            // A number goes to both, also when the first one has it.
+            text.type_size("12");
+            let sizes = |format: &Format| {
+                let texts = format.object_texts.iter();
+                let sizes = texts.map(|t| t.character.as_ref().unwrap().font_size.to_pt());
+                sizes.collect::<Vec<_>>()
+            };
+            let format = both();
+            assert_eq!(sizes(&format), [12.0, 12.0]);
+            assert_eq!(text.shown_different(), (false, true));
+            // The rest of each text stays.
+            assert!(format.characters_differ(|c| c.color));
+            inspector.after.type_different("4");
+            assert!(!both().paragraphs_differ(|t| t.paragraph.space_after));
+            assert!(both().paragraphs_differ(|t| t.paragraph.alignment));
+            // The same rows of the Text Box group.
+            let columns = || {
+                let objects = editor.object_info().unwrap().objects;
+                let columns = objects.iter().map(|o| o.text_box().unwrap().columns);
+                columns.collect::<Vec<_>>()
+            };
+            assert_eq!(columns(), [2, 1]);
+            inspector.objects.type_columns("2");
+            assert_eq!(columns(), [2, 2]);
+
+            // A shape with no text has a paragraph and no characters.
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let shape = editor.selected_objects()[0];
+            editor.select_objects(vec![shape, second]);
+            let format = editor.format();
+            assert!(format.object_text && !format.characters_differ(|c| c.color));
+            assert_eq!(format.character.color, blue);
+            assert!(format.paragraphs_differ(|t| t.paragraph.alignment));
+            // One object, or text, shows its values.
+            editor.select_objects(vec![second]);
+            inspector.show(&editor.format());
+            assert_eq!(text.shown_different(), (false, false));
+            assert!(inspector.after.get_visible());
         });
     }
 

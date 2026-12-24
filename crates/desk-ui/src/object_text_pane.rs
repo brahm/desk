@@ -30,8 +30,8 @@ use desk_model::{CharAttrs, Length};
 
 use crate::fonts::{Face, face_name, family_faces, nearest_face};
 
-use crate::editing::Format;
-use crate::fill_rows::{FillRows, Kind};
+use crate::editing::{Format, ObjectText};
+use crate::fill_rows::{DIFFERENT, FillRows, Kind, say_different};
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr};
 use crate::rows;
@@ -87,6 +87,8 @@ pub struct ObjectTextGroups {
     /// Whether a gradient runs across the whole page: "Apply gradient to
     /// entire page" of Pages 15.4 (W052).
     fill_page: rows::SwitchRow,
+    /// Whether the selected objects differ in what fills their letters.
+    fills_differ: Cell<bool>,
     list: rows::ComboRow,
     updating: Cell<bool>,
 }
@@ -235,6 +237,7 @@ impl ObjectTextGroups {
             colors,
             fill,
             fill_page,
+            fills_differ: Cell::new(false),
             list,
             updating: Cell::new(false),
         });
@@ -381,7 +384,7 @@ impl ObjectTextGroups {
         let Some(info) = &format.object else {
             return;
         };
-        let editable = !info.object.locked;
+        let editable = !info.all_locked;
         self.font.set_sensitive(editable && has_text);
         self.font.set_description(
             (!has_text)
@@ -402,12 +405,10 @@ impl ObjectTextGroups {
     /// Shows the Text Color row while no gradient or picture fills the
     /// letters.
     fn show_fill_rows(&self) {
-        self.color_row
-            .set_visible(self.fill.kind() == crate::fill_rows::Kind::Plain);
-        self.fill_page.set_visible(matches!(
-            self.fill.kind(),
-            crate::fill_rows::Kind::Gradient | crate::fill_rows::Kind::Advanced
-        ));
+        let kind = (!self.fills_differ.get()).then(|| self.fill.kind());
+        self.color_row.set_visible(kind == Some(Kind::Plain));
+        self.fill_page
+            .set_visible(matches!(kind, Some(Kind::Gradient | Kind::Advanced)));
     }
 
     /// Lists the faces of the family at the selection, and chooses the one
@@ -431,20 +432,38 @@ impl ObjectTextGroups {
     fn show_characters(&self, format: &Format) {
         self.updating.set(true);
         let character = &format.character;
-        self.family_label.set_label(&character.font_family);
+        let families_differ = format.characters_differ(|c| c.font_family.clone());
+        let different = families_differ.then(|| tr("Different Values"));
+        self.family_label
+            .set_label(different.as_deref().unwrap_or(&character.font_family));
         self.show_typeface(character);
+        self.typeface
+            .set_different(families_differ || format.characters_differ(|c| (c.weight, c.italic)));
         let size = character.font_size.to_pt();
         if (self.size.value() - size).abs() > 0.01 {
             self.size.set_value(size);
         }
-        let color = to_gdk(character.color);
+        self.size
+            .set_different(format.characters_differ(|c| c.font_size));
+        let colors_differ = format.characters_differ(|c| c.color);
+        say_different(&self.color_row, colors_differ);
+        let color = if colors_differ {
+            DIFFERENT
+        } else {
+            to_gdk(character.color)
+        };
         if self.color.rgba() != color {
             self.color.set_rgba(&color);
         }
         self.fill.show(character.fill.as_ref(), character.color);
+        let fills_differ = format.characters_differ(|c| c.fill.clone());
+        self.fills_differ.set(fills_differ);
+        self.fill.set_different(fills_differ, false);
         if self.fill_page.is_active() != character.fill_page {
             self.fill_page.set_active(character.fill_page);
         }
+        self.fill_page
+            .set_different(format.characters_differ(|c| c.fill_page));
         self.show_fill_rows();
         let list = crate::lists_pane::list_target(format.list.as_ref());
         let index = crate::format_pane::LISTS
@@ -454,6 +473,19 @@ impl ObjectTextGroups {
         if self.list.selected() != index {
             self.list.set_selected(index);
         }
+        let list_of = |text: &ObjectText| crate::lists_pane::list_target(text.list.as_ref());
+        self.list.set_different(format.paragraphs_differ(list_of));
         self.updating.set(false);
+    }
+    /// Whether the size and the color say that the objects differ.
+    #[cfg(test)]
+    pub fn shown_different(&self) -> (bool, bool) {
+        (!self.size.get_visible(), self.color.rgba() == DIFFERENT)
+    }
+
+    /// Types a size for objects with different ones.
+    #[cfg(test)]
+    pub fn type_size(&self, text: &str) {
+        self.size.type_different(text);
     }
 }

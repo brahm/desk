@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Build Stay on Page and Move with Text (#573)
 * Fix what the security audit of phase C2 found (#572)
 * Fix what the audit of phase C2 found (#571)
 * Give a picture that repeats as a fill its scale (B-124) (#570)

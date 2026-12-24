@@ -12,7 +12,7 @@ use std::rc::Rc;
 
 use desk_model::VerticalAlignment;
 
-use crate::editing::{Format, ObjectInfo};
+use crate::editing::{Format, ObjectInfo, differ};
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
 use crate::preferences::Units;
@@ -92,7 +92,7 @@ impl ObjectGroups {
             }
             let inset = tab_stops::from_units(row.value(), this.units.get());
             if let Some(editor) = inset_editor() {
-                editor.set_object("Inset", |object| {
+                editor.set_each_object("Inset", |object, _| {
                     if let Some(text) = text_of(object) {
                         text.inset = inset;
                     }
@@ -112,7 +112,7 @@ impl ObjectGroups {
                 _ => VerticalAlignment::Top,
             };
             if let Some(editor) = vertical_editor() {
-                editor.set_object("Vertical Alignment", |object| {
+                editor.set_each_object("Vertical Alignment", |object, _| {
                     if let Some(text) = text_of(object) {
                         text.vertical = vertical;
                     }
@@ -128,7 +128,7 @@ impl ObjectGroups {
             }
             let columns = row.value().round() as u8;
             if let Some(editor) = columns_editor() {
-                editor.set_object("Columns", |object| {
+                editor.set_each_object("Columns", |object, _| {
                     if let Some(text) = text_of(object) {
                         text.columns = columns;
                     }
@@ -200,12 +200,13 @@ impl ObjectGroups {
                 row.set_value(value);
             }
         };
-        let editable = !info.object.locked;
+        let editable = !info.all_locked;
         let shape_text = desk_model::TextBox::in_shape(std::sync::Arc::from([]));
         let text = info
-            .object
-            .text_box()
-            .or_else(|| info.object.holds_text().then_some(&shape_text));
+            .objects
+            .iter()
+            .find(|o| o.holds_text())
+            .map(|o| o.text_box().unwrap_or(&shape_text));
         match text {
             Some(text) => {
                 self.text_group.set_visible(true);
@@ -220,6 +221,15 @@ impl ObjectGroups {
                     self.vertical.set_selected(index);
                 }
                 set(&self.columns, f64::from(text.columns));
+                let texts = || {
+                    let texts = info.objects.iter().filter(|o| o.holds_text());
+                    texts.map(|o| o.text_box().unwrap_or(&shape_text))
+                };
+                self.inset.set_different(differ(texts().map(|t| t.inset)));
+                self.vertical
+                    .set_different(differ(texts().map(|t| t.vertical)));
+                self.columns
+                    .set_different(differ(texts().map(|t| t.columns)));
             }
             None => self.text_group.set_visible(false),
         }
@@ -229,6 +239,12 @@ impl ObjectGroups {
     /// Shows what the selection has.
     pub fn show_format(&self, format: &Format) {
         self.show(format.object.as_ref());
+    }
+
+    /// Types a number of columns for text boxes with different ones.
+    #[cfg(test)]
+    pub fn type_columns(&self, text: &str) {
+        self.columns.type_different(text);
     }
 }
 

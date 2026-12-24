@@ -1857,24 +1857,27 @@ impl DocumentWindow {
             ruler.show(setup, format.layout, &format.paragraph, text);
         }
         let character = &format.character;
-        for (name, on) in [
-            ("bold", character.weight.is_bold()),
-            ("italic", character.italic),
-            ("underline", character.underline != LineStyle::None),
-            ("strikethrough", character.strikethrough != LineStyle::None),
-        ] {
+        type IsOn = fn(&desk_model::CharFormat) -> bool;
+        let toggles: [(&str, IsOn); 4] = [
+            ("bold", |c| c.weight.is_bold()),
+            ("italic", |c| c.italic),
+            ("underline", |c| c.underline != LineStyle::None),
+            ("strikethrough", |c| c.strikethrough != LineStyle::None),
+        ];
+        // On when the text of every selected object has it.
+        for (name, is_on) in toggles {
+            let on = is_on(character) && !format.characters_differ(is_on);
             formatting::set_state(&self.actions, name, on.to_variant());
         }
-        formatting::set_state(
-            &self.actions,
-            "align",
-            formatting::alignment_name(format.paragraph.alignment).to_variant(),
-        );
-        formatting::set_state(
-            &self.actions,
-            "text-direction",
-            format.paragraph.direction.is_rtl().to_variant(),
-        );
+        let alignment = if format.paragraphs_differ(|t| t.paragraph.alignment) {
+            ""
+        } else {
+            formatting::alignment_name(format.paragraph.alignment)
+        };
+        formatting::set_state(&self.actions, "align", alignment.to_variant());
+        let is_rtl = format.paragraph.direction.is_rtl()
+            && !format.paragraphs_differ(|t| t.paragraph.direction);
+        formatting::set_state(&self.actions, "text-direction", is_rtl.to_variant());
         formatting::set_state(
             &self.actions,
             "columns",
@@ -4837,9 +4840,14 @@ impl DocumentWindow {
         direction.connect_activate(move |action, _| {
             let Some(this) = weak.upgrade() else { return };
             let Some(editor) = this.editor() else { return };
-            // The paragraph at the cursor says which way the selection
-            // turns; each paragraph keeps its own alignment, mirrored.
-            let reversed = editor.format().paragraph.direction.reversed();
+            // The toggle says which way the selection turns; each paragraph
+            // keeps its own alignment, mirrored.
+            let format = editor.format();
+            let reversed = if format.paragraphs_differ(|t| t.paragraph.direction) {
+                desk_model::Direction::RightToLeft
+            } else {
+                format.paragraph.direction.reversed()
+            };
             action.set_state(&reversed.is_rtl().to_variant());
             editor.set_paragraph_direction(reversed);
         });
@@ -6986,6 +6994,69 @@ mod tests {
         });
         match found {
             Some(found) => assert_eq!(found, ((true, true), (false, false))),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    /// The buttons of several objects are on only when the text of each has
+    /// what they give, and give it to all of them (AC-56).
+    #[test]
+    fn obj_13_w125_the_buttons_say_what_the_texts_of_the_objects_share() {
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.SharedTextTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a document");
+            let texts = ["One", "Two"].map(|text| {
+                editor.insert_shape(crate::editing::NewShape::TextBox);
+                editor.replace_selection("Typing", text);
+                let Some(desk_model::Story::TextBox(id)) = editor.story() else {
+                    panic!("a text box");
+                };
+                editor.leave_story(None);
+                id
+            });
+            let state =
+                |name: &str| gio::prelude::ActionGroupExt::action_state(&document.actions, name);
+            let on = |name: &str| state(name).and_then(|s| s.get::<bool>()).unwrap();
+            let align = || state("align").and_then(|s| s.get::<String>()).unwrap();
+            let give = |to: &[desk_model::NodeId]| {
+                editor.select_objects(to.to_vec());
+                for name in ["bold", "text-direction"] {
+                    gio::prelude::ActionGroupExt::activate_action(&document.actions, name, None);
+                }
+                document.show_format();
+            };
+            let shown = || (on("bold"), on("text-direction"), align());
+            // The first alone has them, and then both.
+            give(&texts[..1]);
+            let first = shown();
+            editor.select_objects(texts.to_vec());
+            document.show_format();
+            let apart = shown();
+            give(&texts);
+            let both = shown();
+            document.window().destroy();
+            [first, apart, both]
+        });
+        match found {
+            Some(found) => {
+                let right = String::from("right");
+                assert_eq!(
+                    found,
+                    [
+                        (true, true, right.clone()),
+                        (false, false, String::new()),
+                        (true, true, right)
+                    ]
+                );
+            }
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
