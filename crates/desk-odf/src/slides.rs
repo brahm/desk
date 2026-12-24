@@ -25,6 +25,12 @@ pub const MAX_SLIDES: usize = crate::sheet::MAX_SHEETS;
 /// The automatic style of the slides that the presentation skips.
 const HIDDEN: &str = "DeskHidden";
 
+/// The name of slide `number`, from 1, when it has none of its own, as
+/// other programs name it and as links to it have it.
+pub fn slide_name(number: usize) -> String {
+    format!("page{number}")
+}
+
 /// A slide of a presentation.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct SlideBody {
@@ -66,10 +72,7 @@ pub(crate) fn write_presentation(
 ) {
     w.start("office:presentation");
     for (index, slide) in slides.iter().enumerate() {
-        let name = slide
-            .name
-            .clone()
-            .unwrap_or_else(|| format!("page{}", index + 1));
+        let name = slide.name.clone().unwrap_or_else(|| slide_name(index + 1));
         w.start("draw:page")
             .attr("draw:name", &name)
             .attr("draw:master-page-name", &slide.master);

@@ -81,7 +81,9 @@ pub use sheet::{
     MAX_SHEET_ROWS, MAX_SHEETS, NamedRange, SPREADSHEET_TYPE, Sheet, SheetBody, read_ods,
     read_sheets,
 };
-pub use slides::{MAX_SLIDES, PRESENTATION_TEMPLATE_TYPE, PRESENTATION_TYPE, SlideBody};
+pub use slides::{
+    MAX_SLIDES, PRESENTATION_TEMPLATE_TYPE, PRESENTATION_TYPE, SlideBody, slide_name,
+};
 
 /// The date written for a tracked change whose date is not known, as
 /// ODF needs one: the epoch, which readers take as unknown.

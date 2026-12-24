@@ -1977,11 +1977,11 @@ fn import_one(
         .as_deref()
         .and_then(|o| u64::from_str_radix(o, 16).ok());
     // Where a click on it goes (W102).
-    built.link = object
-        .link
-        .as_deref()
-        .filter(|l| !l.is_empty())
-        .map(Arc::from);
+    let link = object.link.as_deref().filter(|l| !l.is_empty());
+    built.link = match &object.action {
+        Some(action) => super::links::of_action(action, link),
+        None => link.map(Arc::from),
+    };
     if let Some(keep) = object.keep_proportions {
         built.keep_proportions = keep;
     }
@@ -3534,6 +3534,12 @@ impl Exporter<'_> {
         out.text = text;
         out.origin = object.origin.map(|o| format!("{o:016x}"));
         out.link = object.link.as_deref().map(str::to_owned);
+        if self.document.is_presentation()
+            && let Some((action, address)) = object.link.as_deref().and_then(super::links::action)
+        {
+            out.link = address.map(str::to_owned);
+            out.action = Some(action.to_owned());
+        }
         out.keep_proportions = (object.keep_proportions != object.kind.starts_in_proportion())
             .then_some(object.keep_proportions);
         // A placeholder of a page template, and the object of the

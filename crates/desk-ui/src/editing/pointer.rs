@@ -388,7 +388,8 @@ impl TextEditor {
         if on_link { "pointer" } else { "text" }
     }
 
-    /// Shows the whole address of a link while the pointer is over it, as
+    /// Shows the whole address of a link while the pointer is over it, or
+    /// the name of the sheet or the slide that it goes to, as
     /// a link opens with a click (decided by the owner in review RV,
     /// batch 5).
     pub(super) fn show_link_addresses(&self) {
@@ -410,11 +411,11 @@ impl TextEditor {
                 // Over the link, not just after it.
                 link_at(state.editor.document(), spot)
                     .filter(|(_, range)| range.contains(&spot.offset))
-                    .map(|(l, _)| l)
+                    .map(|(link, _)| super::links::link_words(Self::main_document(&state), &link))
             };
             match link {
-                Some(link) => {
-                    tooltip.set_text(Some(&crate::links::shown(&link)));
+                Some(words) => {
+                    tooltip.set_text(Some(&words));
                     true
                 }
                 None => false,

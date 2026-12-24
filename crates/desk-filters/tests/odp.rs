@@ -284,3 +284,119 @@ fn sf13_ac6_a_table_a_chart_and_a_shape_are_written_alike_in_the_three_formats()
     assert_eq!(sheet, text);
     assert_eq!(slides, text);
 }
+
+/// S202 (B-169 AC-10): the link of an object is an action of a click, and
+/// that of a text an address with the name of the slide, as other programs
+/// have them. Both go on pointing to the slide after it moves.
+#[test]
+fn s202_the_links_to_slides_come_back() {
+    let links = [
+        ("desk:page/3", "show", Some("#page3")),
+        ("desk:slide/next", "next-page", None),
+        ("desk:slide/previous", "previous-page", None),
+        ("desk:slide/first", "first-page", None),
+        ("desk:slide/last", "last-page", None),
+        ("desk:slide/last-viewed", "last-visited-page", None),
+        ("desk:slide/exit", "stop", None),
+    ];
+    let mut editor = Editor::new(presentation());
+    editor
+        .edit("Links", |edit| {
+            let mut png = Vec::new();
+            let mut encoder = png::Encoder::new(&mut png, 1, 1);
+            encoder.set_color(png::ColorType::Rgba);
+            let mut writer = encoder.write_header().unwrap();
+            writer.write_image_data(&[10, 20, 30, 255]).unwrap();
+            writer.finish().unwrap();
+            let image = desk_model::Picture::from_png(png).unwrap();
+            for (index, (link, ..)) in links.iter().enumerate() {
+                // A frame, a custom shape and the others write it in places
+                // of their own.
+                let kind = match index % 4 {
+                    0 => ObjectKind::Shape(Shape::Rectangle),
+                    1 => ObjectKind::Shape(Shape::Ellipse),
+                    2 => ObjectKind::Shape(Shape::Star {
+                        points: 5,
+                        inner: 400,
+                    }),
+                    _ => ObjectKind::Image(image.clone()),
+                };
+                let mut shape =
+                    Object::new(edit.new_id(), kind, Frame::from_pt(50.0, 60.0, 90.0, 90.0));
+                shape.anchor = Anchor::Page(0);
+                shape.link = Some((*link).into());
+                edit.add_object(shape)?;
+            }
+            let style = edit.document().styles().default_paragraph();
+            let mut run = desk_model::Run::new("The end");
+            run.attrs.link = Some(Some("desk:page/3".into()));
+            let paragraph = desk_model::Paragraph::from_runs(
+                edit.new_id(),
+                style,
+                desk_model::ParaAttrs::default(),
+                [run],
+            )?;
+            let text = desk_model::TextBox::new([paragraph].into(), desk_model::Length::ZERO);
+            let mut words = Object::new(
+                edit.new_id(),
+                ObjectKind::TextBox(text),
+                Frame::from_pt(9.0, 9.0, 90.0, 40.0),
+            );
+            words.anchor = Anchor::Page(0);
+            edit.add_object(words)
+        })
+        .unwrap();
+    let document = editor.document().clone();
+    let bytes = write_odp_with_thumbnail(&document, None).unwrap();
+    keep("links.odp", &bytes);
+    let source = odf::read_odp_document(&bytes).unwrap();
+    let shapes = &source.slides.as_ref().unwrap()[0].shapes;
+    for (shape, (link, action, address)) in shapes.iter().zip(links) {
+        let written = (shape.action.as_deref(), shape.link.as_deref());
+        assert_eq!(written, (Some(action), address), "{link}");
+    }
+    let read = read_odp(&bytes).unwrap();
+    let found = |document: &Document| -> Vec<String> {
+        let objects = document
+            .objects()
+            .iter()
+            .filter(|o| o.anchor == Anchor::Page(0));
+        let of_text = |o: &Object| {
+            let paragraphs = o.text_box()?.paragraphs.clone();
+            let run = paragraphs.first()?.runs().next()?.attrs.link.clone();
+            run.flatten()
+        };
+        objects
+            .filter_map(|o| o.link.clone().or_else(|| of_text(o)))
+            .map(|link| link.to_string())
+            .collect()
+    };
+    assert_eq!(found(&read), found(&document));
+    assert_eq!(found(&read).len(), links.len() + 1);
+    // Moved to the second place, the slide keeps its links.
+    let mut editor = Editor::new(read);
+    editor
+        .edit("Move", |edit| edit.move_layout_pages(&[2], 1).map(|_| ()))
+        .unwrap();
+    let after = found(editor.document());
+    assert_eq!(
+        (&*after[0], &**after.last().unwrap()),
+        ("desk:page/2", "desk:page/2")
+    );
+}
+
+/// S202: a listener of another program that plays a sound or runs a
+/// program gives the object no link.
+#[test]
+fn s202_an_action_that_runs_a_program_is_not_a_link() {
+    let content = r##"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0">
+<office:body><office:presentation>
+<draw:page draw:name="Start"><draw:rect svg:x="1cm" svg:y="1cm" svg:width="2cm" svg:height="2cm"><office:event-listeners><presentation:event-listener script:event-name="dom:click" presentation:action="execute" xlink:href="file:///bin/true"/></office:event-listeners></draw:rect>
+<draw:rect svg:x="4cm" svg:y="1cm" svg:width="2cm" svg:height="2cm"><office:event-listeners><presentation:event-listener script:event-name="dom:click" presentation:action="show" xlink:href="#The%20end"/></office:event-listeners></draw:rect></draw:page>
+<draw:page draw:name="The end"/>
+</office:presentation></office:body></office:document-content>"##;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let read = desk_filters::odt::import_presentation(&source).unwrap();
+    let links: Vec<_> = read.objects().iter().map(|o| o.link.as_deref()).collect();
+    assert_eq!(links, [None, Some("desk:page/2")]);
+}

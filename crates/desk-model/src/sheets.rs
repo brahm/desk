@@ -334,7 +334,7 @@ impl Edit {
         };
         let id = new.id;
         self.apply(Op::InsertSheet { index, sheet: new })?;
-        self.guides_make_room(index)?;
+        self.make_room(index)?;
         let table = blank_table(self.new_id(), id, &format!("{table} 1"));
         self.add_object(table)?;
         Ok(id)
@@ -362,7 +362,7 @@ impl Edit {
             index: index + 1,
             sheet: new,
         })?;
-        self.guides_make_room(index + 1)?;
+        self.make_room(index + 1)?;
         let guides: Vec<_> = self.document().guides_of(index as u32).collect();
         self.paste_guides(index as u32 + 1, &guides)?;
         let mut objects: Vec<Object> = self
@@ -411,16 +411,17 @@ impl Edit {
         // And those in their texts and cells, which nothing holds now.
         self.remove_unmarked_objects(&inner)?;
         self.apply(Op::RemoveSheet { sheet: id })?;
-        self.renumber_guides(|p| match p.cmp(&index) {
+        self.follow_pages(|p| match p.cmp(&index) {
             Ordering::Less => Some(p),
             Ordering::Equal => None,
             Ordering::Greater => Some(p - 1),
         })
     }
 
-    /// Takes the guides along after a sheet comes in at `index`.
-    fn guides_make_room(&mut self, index: usize) -> Result<(), ModelError> {
-        self.renumber_guides(|p| Some(p + u32::from(p as usize >= index)))
+    /// Takes the guides and the links along after a sheet comes in at
+    /// `index`.
+    fn make_room(&mut self, index: usize) -> Result<(), ModelError> {
+        self.follow_pages(|p| Some(p + u32::from(p as usize >= index)))
     }
 
     /// Renames a sheet (NTAB-04). Names are unique in the document,
@@ -447,7 +448,7 @@ impl Edit {
         }
         self.apply(Op::MoveSheet { sheet: id, to })?;
         let (from, to) = (from as u32, to as u32);
-        self.renumber_guides(|p| {
+        self.follow_pages(|p| {
             Some(match p {
                 p if p == from => to,
                 p if from < p && p <= to => p - 1,

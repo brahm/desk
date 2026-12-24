@@ -10,6 +10,7 @@ use gtk::glib;
 use gtk::prelude::*;
 
 use crate::i18n::tr;
+use crate::links::{Kind, SLIDES};
 use crate::text_nav::{Selection, Spot};
 
 use super::{TextEditor, at_spot};
@@ -140,12 +141,27 @@ pub fn link_target(text: &str) -> String {
         || text.contains("://")
         || text.starts_with("mailto:")
         || text.starts_with("tel:")
+        || text.starts_with("desk:")
     {
         text.to_owned()
     } else if text.contains('@') && !text.contains(char::is_whitespace) {
         format!("mailto:{text}")
     } else {
         format!("https://{text}")
+    }
+}
+
+/// Where a link goes, in words: the page, the sheet or the slide of the
+/// document by its name, or its whole address (D-030).
+pub(super) fn link_words(document: &Document, link: &str) -> String {
+    use crate::links::Target;
+    match Target::parse(link) {
+        Target::Page(number @ 1..) => {
+            let place = super::comments::page_name(document, number as usize - 1);
+            tr("Goes to {place}").replace("{place}", &place)
+        }
+        Target::Slide(slide) => slide.describe(),
+        _ => crate::links::shown(link),
     }
 }
 
@@ -254,12 +270,40 @@ fn follow_outside(window: Option<&gtk::Window>, link: &str) {
 }
 
 impl TextEditor {
+    /// The kinds of link that the document offers (B-169 AC-8), and the
+    /// names of the places that the list of a sheet or of a slide has.
+    pub fn link_kinds(&self) -> (&'static [Kind], Vec<String>) {
+        let state = self.state.borrow();
+        let document = Self::main_document(&state);
+        let kinds = Kind::of(document);
+        let mut places = Vec::new();
+        if kinds.iter().any(|kind| kind.is_listed()) {
+            if document.is_presentation() {
+                places.extend(SLIDES.iter().map(|(_, slide)| slide.name()));
+            }
+            let pages = document.page_setup().layout_pages.unwrap_or(0) as usize;
+            let pages = document.sheets().map_or(pages, |sheets| sheets.len());
+            places.extend((0..pages).map(|page| super::comments::page_name(document, page)));
+        }
+        (kinds, places)
+    }
+
+    /// Where a link goes until the user names its place: the web, or the
+    /// next slide, the first kind that Keynote 16.0 offers.
+    fn new_link(&self) -> &'static str {
+        if self.is_presentation() {
+            "desk:slide/next"
+        } else {
+            "https://"
+        }
+    }
+
     /// Links the selection to the place its text names, or puts a new
     /// link at the cursor, selected, to name its place in the Inspector
     /// (EST-25).
     pub fn insert_link(&self) {
-        // Selected objects get a link to a web page, which the popover
-        // of the link then changes (W102).
+        // Selected objects get a link that the popover of the link then
+        // changes (W102).
         if self.has_selected_objects() {
             // Those without a link; the others keep theirs.
             let ids: Vec<_> = {
@@ -271,8 +315,9 @@ impl TextEditor {
                     .collect()
             };
             if !ids.is_empty() {
+                let link = self.new_link();
                 self.format_edit("Insert Link", move |edit| {
-                    edit.set_object_links(&ids, Some("https://".into()))
+                    edit.set_object_links(&ids, Some(link.into()))
                 });
             }
             return;
@@ -289,7 +334,7 @@ impl TextEditor {
             let link = if names.iter().any(|n| &**n == trimmed) {
                 format!("#{trimmed}")
             } else if trimmed.contains(char::is_whitespace) || !trimmed.contains('.') {
-                "https://".to_owned()
+                self.new_link().to_owned()
             } else {
                 link_target(trimmed)
             };
@@ -609,9 +654,25 @@ impl TextEditor {
             }
             return;
         }
-        // A link of a presentation does nothing in a document (IOP-32).
-        if let crate::links::Target::Slide(_) = crate::links::Target::parse(link) {
-            self.view.area().error_bell();
+        // A link to a slide by its place goes to it from the slide in sight
+        // (S202). The end of the slideshow and the slide seen last are of a
+        // slideshow, and none of them is of another document (IOP-32).
+        if let crate::links::Target::Slide(slide) = crate::links::Target::parse(link) {
+            use crate::links::Slide;
+            let shown = self.view.current_page().unwrap_or(0);
+            let count = self.page_count() as usize;
+            let to = match slide {
+                Slide::Number(number) => (number as usize).checked_sub(1),
+                Slide::Next => Some(shown + 1),
+                Slide::Previous => shown.checked_sub(1),
+                Slide::First => Some(0),
+                Slide::Last => count.checked_sub(1),
+                Slide::LastViewed | Slide::Exit => None,
+            };
+            match to.filter(|&to| to < count && self.is_presentation()) {
+                Some(to) => self.go_to_page(to),
+                None => self.view.area().error_bell(),
+            }
             return;
         }
         // Another document opens in the app, at its bookmark.
@@ -901,7 +962,24 @@ mod tests {
         assert_eq!(link_target(" http://a.b/c "), "http://a.b/c");
         assert_eq!(link_target("me@example.com"), "mailto:me@example.com");
         assert_eq!(link_target("#Intro"), "#Intro");
+        // A page, a sheet or a slide of the document (W102, T154, S202).
+        assert_eq!(link_target("desk:page/2"), "desk:page/2");
         assert_eq!(link_target(""), "");
+    }
+
+    /// T154, S202 (B-169 AC-11).
+    #[test]
+    fn t154_s202_a_link_says_the_name_of_the_place_it_goes_to() {
+        let sheets = Document::new_spreadsheet("Costs", "Table");
+        let slides = Document::new_presentation();
+        for (document, link, words) in [
+            (&sheets, "desk:page/1", "Goes to Costs 1"),
+            (&slides, "desk:page/3", "Goes to Slide 3"),
+            (&slides, "desk:slide/last", "Goes to the last slide"),
+            (&slides, "https://a.org/b", "https://a.org/b"),
+        ] {
+            assert_eq!(link_words(document, link), words);
+        }
     }
 
     #[test]

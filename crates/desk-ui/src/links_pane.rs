@@ -21,7 +21,7 @@ use desk_model::{StyleId, TocLevel, TocScope, TocSettings};
 use crate::editing::Format;
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{n_, tr};
-use crate::links::Target;
+use crate::links::{Kind, SLIDES, Slide, Target};
 
 /// An icon button for the end of a row.
 fn icon_button(icon: &str, label: &str) -> gtk::Button {
@@ -44,9 +44,14 @@ type Suggested = (Vec<StyleId>, Vec<(StyleId, String)>);
 /// The Links and Bookmarks group of the Inspector.
 pub struct LinksGroup {
     group: rows::Group,
-    /// What the link at the cursor points to: a web page, an e-mail
-    /// message, a document or a bookmark (EST-25).
+    /// What the link at the cursor points to, of the kinds of the document
+    /// (EST-25, B-169 AC-8).
     kind: rows::ComboRow,
+    /// The kinds that the document offers, as the row lists them, and the
+    /// sheets or the slides that `place` lists.
+    offered: RefCell<(&'static [Kind], Vec<String>)>,
+    /// The sheet or the slide that the link goes to (T154, S202).
+    place: rows::ComboRow,
     /// Its address, whom the message is to, the file or the bookmark.
     link: rows::EntryRow,
     /// The subject of the message, or the bookmark of the document.
@@ -77,19 +82,8 @@ pub struct LinksGroup {
 impl LinksGroup {
     /// The group for the editor of a window.
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let kinds = [
-            tr("Webpage"),
-            tr("Email Message"),
-            tr("Phone Number"),
-            tr("Document"),
-            tr("Bookmark"),
-            tr("Page"),
-        ];
-        let kinds: Vec<&str> = kinds.iter().map(String::as_str).collect();
-        let kind = rows::ComboRow::builder()
-            .title(tr("Link To"))
-            .model(&gtk::StringList::new(&kinds))
-            .build();
+        let kind = rows::ComboRow::builder().title(tr("Link To")).build();
+        let place = rows::ComboRow::builder().visible(false).build();
         let open = icon_button("go-next-symbolic", &tr("Follow Link"));
         let remove = icon_button("user-trash-symbolic", &tr("Remove Link"));
         kind.add_suffix(&open);
@@ -111,13 +105,9 @@ impl LinksGroup {
                 "A click puts the cursor in a link instead of following it",
             ))
             .build();
-        let group = rows::Group::builder()
-            .title(tr("Hyperlinks"))
-            .description(tr(
-                "Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #.",
-            ))
-            .build();
+        let group = rows::Group::builder().title(tr("Hyperlinks")).build();
         group.add(&kind);
+        group.add(&place);
         group.add(&link);
         group.add(&second);
         group.add(&inactive);
@@ -153,6 +143,8 @@ impl LinksGroup {
         let this = Rc::new(Self {
             group,
             kind,
+            offered: RefCell::new((&[], Vec::new())),
+            place,
             link,
             second,
             choose,
@@ -195,6 +187,18 @@ impl LinksGroup {
                 && !this.updating.get()
             {
                 this.show_kind();
+                // Its place is in a list, which shows one from the start.
+                if this.chosen().is_listed() {
+                    this.apply();
+                }
+            }
+        });
+        let weak = Rc::downgrade(&this);
+        this.place.connect_selected_notify(move |_| {
+            if let Some(this) = weak.upgrade()
+                && !this.updating.get()
+            {
+                this.apply();
             }
         });
         let weak = Rc::downgrade(&this);
@@ -387,6 +391,43 @@ impl LinksGroup {
         }
     }
 
+    /// The kind of link chosen.
+    fn chosen(&self) -> Kind {
+        let kinds = self.offered.borrow().0;
+        let chosen = kinds.get(self.kind.selected() as usize);
+        chosen.copied().unwrap_or(Kind::Web)
+    }
+
+    /// Lists the kinds of link of the document and its sheets or slides.
+    /// Returns whether they are others.
+    fn offer(&self) -> bool {
+        let Some(offered) = (self.editor)().map(|editor| editor.link_kinds()) else {
+            return false;
+        };
+        let (kinds, places) = std::mem::replace(&mut *self.offered.borrow_mut(), offered.clone());
+        let list = |names: &[String]| {
+            let names: Vec<&str> = names.iter().map(String::as_str).collect();
+            gtk::StringList::new(&names)
+        };
+        if kinds != offered.0 {
+            let names: Vec<String> = offered.0.iter().map(|kind| kind.name()).collect();
+            self.kind.set_model(Some(&list(&names)));
+            self.group.set_description(
+                offered
+                    .0
+                    .contains(&Kind::Bookmark)
+                    .then(|| {
+                        tr("Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #.")
+                    })
+                    .as_deref(),
+            );
+        }
+        if places != offered.1 {
+            self.place.set_model(Some(&list(&offered.1)));
+        }
+        kinds != offered.0 || places != offered.1
+    }
+
     /// Shows the link at the cursor, and the bookmarks of the document.
     pub fn show(self: &Rc<Self>, format: &Format) {
         self.updating.set(true);
@@ -394,15 +435,38 @@ impl LinksGroup {
         if self.inactive.is_active() != inactive {
             self.inactive.set_active(inactive);
         }
-        let changed = self.shown.borrow().0 != format.link;
+        let changed = self.offer() || self.shown.borrow().0 != format.link;
         self.kind.set_visible(format.link.is_some());
         self.link.set_visible(format.link.is_some());
         if let Some(link) = &format.link
             && changed
         {
-            let target = Target::parse(link);
-            if !matches!(target, Target::Slide(_)) {
-                self.kind.set_selected(target.kind());
+            let mut target = Target::parse(link);
+            let kinds = self.offered.borrow().0;
+            let mut kind = target.kind(kinds);
+            // One that the document does not offer shows its address, but
+            // the one of a presentation what it does.
+            if kind.is_none() && !matches!(target, Target::Slide(_)) {
+                target = Target::Web(link.to_string());
+                kind = Some(Kind::Web);
+            }
+            if let Some(at) = kinds.iter().position(|k| Some(*k) == kind) {
+                self.kind.set_selected(at as u32);
+            }
+            let words = if kind == Some(Kind::Slide) {
+                SLIDES.len()
+            } else {
+                0
+            };
+            let listed = match &target {
+                Target::Page(number) | Target::Slide(Slide::Number(number)) => {
+                    Some(words + (*number as usize).saturating_sub(1))
+                }
+                Target::Slide(slide) => SLIDES.iter().position(|(_, s)| s == slide),
+                _ => None,
+            };
+            if let Some(at) = listed.filter(|_| kind.is_some_and(Kind::is_listed)) {
+                self.place.set_selected(at as u32);
             }
             let (first, second) = match &target {
                 Target::Web(address) => (address.as_str(), ""),
@@ -416,10 +480,10 @@ impl LinksGroup {
                 Target::Page(number) => Some(number.to_string()),
                 _ => None,
             };
-            // A link to a slide, which only Desk Slides follows, shows what
-            // it does and stays as it is (IOP-32).
+            // A link to a slide, which only a presentation follows, shows
+            // what it does and stays as it is (IOP-32).
             let slide = match &target {
-                Target::Slide(slide) => Some(slide.describe()),
+                Target::Slide(slide) if kind.is_none() => Some(slide.describe()),
                 _ => None,
             };
             self.kind.set_sensitive(slide.is_none());
@@ -432,6 +496,7 @@ impl LinksGroup {
         self.show_kind();
         self.updating.set(true);
         if format.link.is_none() {
+            self.place.set_visible(false);
             self.second.set_visible(false);
             self.choose.set_visible(false);
             self.pick.set_visible(false);
@@ -463,8 +528,13 @@ impl LinksGroup {
 
     /// Names the rows for the kind of link chosen.
     fn show_kind(&self) {
-        let kind = self.kind.selected();
-        if !self.kind.is_sensitive() {
+        let known = self.kind.is_sensitive();
+        let kind = self.chosen();
+        let linked = self.kind.is_visible();
+        self.place.set_visible(linked && known && kind.is_listed());
+        self.place.set_title(&kind.name());
+        self.link.set_visible(linked && !self.place.is_visible());
+        if !known {
             self.link.set_title(&tr("Link of a Presentation"));
             self.second.set_visible(false);
             self.choose.set_visible(false);
@@ -472,20 +542,20 @@ impl LinksGroup {
             return;
         }
         let (first, second) = match kind {
-            1 => (tr("To"), Some(tr("Subject"))),
-            2 => (tr("Phone Number"), None),
-            3 => (tr("File"), Some(tr("Bookmark in the Document"))),
-            4 => (tr("Bookmark"), None),
-            5 => (tr("Page to Go To"), None),
-            _ => (tr("Address"), None),
+            Kind::Email => (tr("To"), Some(tr("Subject"))),
+            Kind::Phone => (tr("Phone Number"), None),
+            Kind::Document => (tr("File"), Some(tr("Bookmark in the Document"))),
+            Kind::Bookmark => (tr("Bookmark"), None),
+            Kind::Page => (tr("Page to Go To"), None),
+            Kind::Web | Kind::Sheet | Kind::Slide => (tr("Address"), None),
         };
         self.link.set_title(&first);
         self.second.set_visible(second.is_some());
         if let Some(second) = second {
             self.second.set_title(&second);
         }
-        self.choose.set_visible(kind == 3);
-        self.pick.set_visible(kind == 4);
+        self.choose.set_visible(kind == Kind::Document);
+        self.pick.set_visible(kind == Kind::Bookmark);
     }
 
     /// Links the text at the cursor to what the rows say.
@@ -498,21 +568,32 @@ impl LinksGroup {
         }
         let first = self.link.text().to_string();
         let second = self.second.text().to_string();
-        let target = match self.kind.selected() {
-            1 => Target::Email {
+        let place = self.place.selected() as usize;
+        let kind = self.chosen();
+        // A link to a slide that is no longer there shows none of the list.
+        if kind.is_listed() && place >= self.offered.borrow().1.len() {
+            return;
+        }
+        let target = match kind {
+            Kind::Sheet => Target::Page(place as u32 + 1),
+            Kind::Slide => match SLIDES.get(place) {
+                Some((_, slide)) => Target::Slide(*slide),
+                None => Target::Page((place - SLIDES.len()) as u32 + 1),
+            },
+            Kind::Email => Target::Email {
                 to: first,
                 subject: second,
             },
-            2 => Target::Phone(first),
-            3 => Target::Document {
+            Kind::Phone => Target::Phone(first),
+            Kind::Document => Target::Document {
                 file: first,
                 bookmark: second,
             },
-            4 => Target::Bookmark(first),
+            Kind::Bookmark => Target::Bookmark(first),
             // An empty row takes the link away; a page that is not in the
             // document leaves it as it was (B-079).
-            5 if first.trim().is_empty() => Target::Page(0),
-            5 => match first
+            Kind::Page if first.trim().is_empty() => Target::Page(0),
+            Kind::Page => match first
                 .trim()
                 .parse()
                 .ok()
@@ -530,7 +611,7 @@ impl LinksGroup {
                     return;
                 }
             },
-            _ => Target::Web(first),
+            Kind::Web => Target::Web(first),
         };
         let empty = matches!(&target, Target::Web(a) | Target::Bookmark(a) if a.is_empty())
             || matches!(&target, Target::Phone(n) if !n.chars().any(|c| c.is_ascii_digit()))
@@ -810,5 +891,171 @@ impl TocGroup {
         if toc != old {
             editor.set_toc(toc);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use desk_model::Document;
+
+    use super::*;
+    use crate::editing::{NewShape, TextEditor};
+    use crate::view::DocumentView;
+
+    /// The rows of the link that show, with what they have.
+    fn rows_shown(links: &LinksGroup) -> Vec<String> {
+        let of_list = |row: &rows::ComboRow| {
+            let item = row.selected_item().and_downcast::<gtk::StringObject>();
+            item.map(|item| item.string().to_string())
+        };
+        let listed = [&links.kind, &links.place]
+            .into_iter()
+            .filter(|row| row.is_visible())
+            .filter_map(of_list);
+        let typed = [&links.link, &links.second]
+            .into_iter()
+            .filter(|row| row.is_visible())
+            .map(|row| row.text().to_string());
+        listed.chain(typed).collect()
+    }
+
+    /// A document with a shape on its first page, sheet or slide, and the
+    /// rows of the link over it.
+    fn linked(document: Document) -> (DocumentView, TextEditor, Rc<LinksGroup>) {
+        let view = DocumentView::new();
+        let editor = TextEditor::new(&view, document);
+        let shown = editor.clone();
+        let links = LinksGroup::new(Rc::new(move || Some(shown.clone())));
+        (view, editor, links)
+    }
+
+    /// T154, S202 (B-169 AC-8 to AC-11).
+    #[test]
+    fn t154_s202_each_document_links_to_its_own_places() {
+        crate::with_gtk(|| {
+            let mut sheets = desk_model::Editor::new(Document::new_spreadsheet("Costs", "Table"));
+            let first = sheets.document().sheets().unwrap()[0].id;
+            sheets
+                .edit("Sheet", |edit| edit.add_sheet(Some(first), "Plan", "Table"))
+                .unwrap();
+            let mut slides = desk_model::Editor::new(Document::new_presentation());
+            slides
+                .edit("Slides", |edit| {
+                    edit.add_layout_page(0)?;
+                    edit.add_layout_page(1)
+                })
+                .unwrap();
+            let cases = [
+                (
+                    sheets.document().clone(),
+                    vec!["Webpage", "Email Message", "Phone Number", "Sheet"],
+                    vec!["Webpage", "https://"],
+                    3,
+                    vec!["Sheet", "Costs 1"],
+                    ("Plan 1", "desk:page/2"),
+                ),
+                (
+                    slides.document().clone(),
+                    vec!["Slide", "Webpage", "Email Message", "Phone Number"],
+                    vec!["Slide", "Next Slide"],
+                    0,
+                    vec!["Slide", "Next Slide"],
+                    ("Slide 3", "desk:page/3"),
+                ),
+            ];
+            for (document, kinds, new, listed, at_first, (place, address)) in cases {
+                let (view, editor, links) = linked(document);
+                editor.insert_shape(NewShape::Rectangle);
+                let shape = editor.selected_objects()[0];
+                editor.insert_link();
+                links.show(&editor.format());
+                let model = links.kind.model().unwrap();
+                let model = model.downcast_ref::<gtk::StringList>().unwrap().clone();
+                let names: Vec<String> = (0..model.n_items())
+                    .filter_map(|i| model.string(i))
+                    .map(|name| name.to_string())
+                    .collect();
+                assert_eq!(names, kinds);
+                assert_eq!(rows_shown(&links), new);
+
+                // A place of a list links as it is chosen.
+                let link = || {
+                    let document = editor.document();
+                    let object = document.objects().get(shape).unwrap();
+                    object.link.as_deref().map(str::to_owned)
+                };
+                let choose = |name: &str| {
+                    let places = links.offered.borrow().1.clone();
+                    let at = places.iter().position(|place| place == name).unwrap();
+                    links.place.set_selected(at as u32);
+                    links.show(&editor.format());
+                };
+                links.kind.set_selected(listed);
+                links.show(&editor.format());
+                assert_eq!(rows_shown(&links), at_first);
+                choose(place);
+                assert_eq!(link().as_deref(), Some(address));
+                assert_eq!(rows_shown(&links), [kinds[listed as usize], place]);
+
+                // Following it shows the sheet or the slide.
+                editor.open_link(address);
+                let last = editor.page_count() as usize - 1;
+                assert_eq!(view.current_page(), Some(last));
+                editor.open_link("desk:page/1");
+                assert_eq!(view.current_page(), Some(0));
+
+                // A phone number is typed.
+                editor.select_objects(vec![shape]);
+                links.show(&editor.format());
+                let phone = kinds.iter().position(|k| *k == "Phone Number").unwrap();
+                links.kind.set_selected(phone as u32);
+                links.link.set_text("+1 555 0100");
+                links.apply();
+                links.show(&editor.format());
+                assert_eq!(link().as_deref(), Some("tel:+15550100"));
+                editor.set_link("");
+                links.show(&editor.format());
+                assert_eq!(rows_shown(&links), [""; 0]);
+            }
+        });
+    }
+
+    /// S202 (B-169 AC-10): the places of a slide counted from the one in
+    /// sight, and those of a slideshow, which go nowhere here.
+    #[test]
+    fn s202_a_link_goes_to_the_next_and_to_the_last_slide() {
+        crate::with_gtk(|| {
+            let mut slides = desk_model::Editor::new(Document::new_presentation());
+            slides
+                .edit("Slides", |edit| {
+                    edit.add_layout_page(0)?;
+                    edit.add_layout_page(1)
+                })
+                .unwrap();
+            let (view, editor, _links) = linked(slides.document().clone());
+            for (link, shown) in [
+                ("next", 1),
+                ("last-viewed", 1),
+                ("exit", 1),
+                ("next", 2),
+                ("next", 2),
+                ("previous", 1),
+                ("last", 2),
+                ("first", 0),
+                ("previous", 0),
+                ("2", 1),
+            ] {
+                editor.open_link(&format!("desk:slide/{link}"));
+                assert_eq!(view.current_page(), Some(shown), "{link}");
+            }
+            // In a text document it says what it does, and stays.
+            let (_view, editor, words) = linked(Document::new_page_layout());
+            editor.insert_shape(NewShape::Rectangle);
+            editor.insert_link();
+            editor.set_link("desk:slide/next");
+            words.show(&editor.format());
+            assert!(!words.kind.is_sensitive());
+            assert_eq!(words.link.text(), "Goes to the next slide");
+        });
     }
 }
