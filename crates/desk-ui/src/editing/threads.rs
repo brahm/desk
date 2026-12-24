@@ -1,43 +1,41 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The threads of text boxes, as Pages shows them (PXV-13).
+//! The threads of linked text boxes, as Pages shows them (PXV-13,
+//! docs/specs/B-124-threads.md).
 //!
-//! A selected text box has a circle above the middle of its top edge.
-//! A click on the circle of a box in no thread starts one, numbered 1;
-//! while a box of a thread is selected, the boxes in no thread show their
-//! circle too, and a click on one adds it at the end of the thread. A box
-//! in a thread shows its place in it, in the color of the thread, and a
-//! click on the number of the selected box opens a menu with the threads
-//! of the document, to move the box to another one, Layout Order, Create
-//! New Thread and Remove from Thread.
+//! A selected text box in no thread has an empty circle above the middle
+//! of its top edge, and a click on it puts the box in a thread. A box in a
+//! thread has its place in it at its top left corner, in the color of the
+//! thread, with an arrow while it is selected. A click on that opens the
+//! menu of the thread. A mark on the bottom edge tells the text that does
+//! not fit.
 
 use desk_layout::DocumentLayout;
-use desk_model::{Document, NodeId, ObjectKind, Rgba};
+use desk_model::{Document, Edit, ModelError, NodeId, ObjectKind, Paragraph, Rgba, Story};
+use gtk::gio;
 use gtk::prelude::*;
 
 use super::TextEditor;
-use super::objects::find;
+use super::objects::{DragKind, Handle, REACH, find};
+use crate::commands;
 use crate::i18n::tr;
-use crate::view::{THREAD_RADIUS, ThreadMark};
+use crate::view::{ClippedMark, ThreadMark};
 
-/// What an item of the menu of a thread does to the selected box.
-type ThreadAction = fn(&TextEditor, NodeId);
-
-/// How far above the top edge of a box its circle is, in points, so that
-/// it leaves the handle of the edge free.
+/// How far above the top edge of a box its empty circle is, in points, so
+/// that it leaves the handle of the edge free.
 const ABOVE: f32 = 16.0;
 
 /// The colors of the threads, by their number, again from the first after
-/// the last.
+/// the last. The first is the green of Pages.
 const COLORS: [Rgba; 8] = [
+    Rgba::rgb(0x26, 0xa2, 0x69),
     Rgba::rgb(0x1c, 0x71, 0xd8),
     Rgba::rgb(0xe0, 0x1b, 0x24),
-    Rgba::rgb(0x2e, 0xc2, 0x7e),
     Rgba::rgb(0xe6, 0x61, 0x00),
     Rgba::rgb(0x91, 0x41, 0xac),
     Rgba::rgb(0xc6, 0x46, 0x00),
-    Rgba::rgb(0x26, 0xa2, 0x69),
+    Rgba::rgb(0x2e, 0xc2, 0x7e),
     Rgba::rgb(0x86, 0x5e, 0x3c),
 ];
 
@@ -46,8 +44,9 @@ pub(super) fn thread_color(index: usize) -> Rgba {
     COLORS[index % COLORS.len()]
 }
 
-/// The circles of the threads while `selected` is the one text box
-/// selected, with the box each is on.
+/// The marks of the threads while `selected` is the one text box
+/// selected, with the box each is on. Only a word processing document
+/// starts a thread (AC-9).
 pub(super) fn thread_marks(
     document: &Document,
     layout: &DocumentLayout,
@@ -60,7 +59,8 @@ pub(super) fn thread_marks(
         return Vec::new();
     }
     let threads = document.text_box_threads();
-    let threaded = threads.iter().any(|t| t.contains(&selected));
+    let own = threads.iter().position(|t| t.contains(&selected));
+    let words = !document.is_presentation() && !document.is_spreadsheet();
     let mut marks = Vec::new();
     for (page, page_layout) in layout.pages.iter().enumerate() {
         for placed in &page_layout.objects {
@@ -68,50 +68,110 @@ pub(super) fn thread_marks(
             if !matches!(placed.object.kind, ObjectKind::TextBox(_)) {
                 continue;
             }
+            let at = |x: f32, y: f32| {
+                let (x, y) = placed.to_page(x, y);
+                (f64::from(x), f64::from(y))
+            };
             let place = threads
                 .iter()
                 .enumerate()
                 .find_map(|(i, t)| Some((i, t.iter().position(|&b| b == id)?)));
-            let (number, color) = match place {
-                Some((thread, at)) => (Some(at + 1), thread_color(thread)),
+            let mark = match place {
+                Some((thread, n)) => ThreadMark {
+                    page,
+                    at: at(0.0, 0.0),
+                    number: Some(n + 1),
+                    selected: id == selected,
+                    outline: (own == Some(thread) && id != selected).then(|| {
+                        let (w, h) = (placed.width, placed.height);
+                        [at(0.0, 0.0), at(w, 0.0), at(w, h), at(0.0, h)]
+                    }),
+                    color: thread_color(thread),
+                },
                 // A box in no thread shows its circle when it is the one
                 // selected, or can join the thread of the selected one.
-                None if id == selected || (threaded && !placed.object.locked) => {
-                    (None, Rgba::rgb(0x35, 0x84, 0xe4))
+                None if words && !placed.object.locked && (id == selected || own.is_some()) => {
+                    ThreadMark {
+                        page,
+                        at: at(placed.width / 2.0, -ABOVE),
+                        number: None,
+                        selected: id == selected,
+                        outline: None,
+                        color: Rgba::rgb(0x35, 0x84, 0xe4),
+                    }
                 }
                 None => continue,
             };
-            let (x, y) = placed.to_page(placed.width / 2.0, -ABOVE);
-            marks.push((
-                id,
-                ThreadMark {
-                    page,
-                    at: (f64::from(x), f64::from(y)),
-                    number,
-                    color,
-                },
-            ));
+            marks.push((id, mark));
         }
     }
     marks
 }
 
-/// The boxes of a thread in the order of the pages: by page, then from
-/// top to bottom and from left to right (Layout Order).
-pub(super) fn layout_order(layout: &DocumentLayout, chain: &[NodeId]) -> Vec<NodeId> {
-    let mut order = chain.to_vec();
-    let place = |id: &NodeId| {
-        find(layout, *id).map_or((usize::MAX, f32::MAX, f32::MAX), |(page, placed)| {
-            (page, placed.y, placed.x)
+/// The marks of the text that does not fit in the selected objects, in the
+/// one whose text is being edited, and in the boxes linked with them
+/// (OBJ-12, PXV-13).
+pub(super) fn clipped_marks(
+    document: &Document,
+    layout: &DocumentLayout,
+    selected: &[NodeId],
+    story: Option<Story>,
+) -> Vec<ClippedMark> {
+    let edited = match story {
+        Some(Story::TextBox(id)) => Some(id),
+        _ => None,
+    };
+    if selected.is_empty() && edited.is_none() {
+        return Vec::new();
+    }
+    let mut shown: Vec<NodeId> = Vec::new();
+    for &id in selected.iter().chain(&edited) {
+        shown.extend(document.text_box_chain(document.text_box_head(id)));
+    }
+    let clipped = |id: &NodeId| {
+        let (page, placed) = find(layout, *id)?;
+        placed.clips_text().then(|| {
+            let (x, y) = placed.to_page(placed.width / 2.0, placed.height);
+            ClippedMark {
+                page,
+                at: (f64::from(x), f64::from(y)),
+                below: selected.contains(id),
+            }
         })
     };
-    order.sort_by(|a, b| {
-        let (a, b) = (place(a), place(b));
-        a.0.cmp(&b.0)
-            .then(a.1.total_cmp(&b.1))
-            .then(a.2.total_cmp(&b.2))
-    });
-    order
+    shown.iter().filter_map(clipped).collect()
+}
+
+/// Puts a text box at the end of another thread. A new box still has the
+/// word it was made with, which does not go in the thread (PS-3249).
+fn join(edit: &mut Edit, id: NodeId, thread: NodeId) -> Result<(), ModelError> {
+    let document = edit.document();
+    if document.text_box_head(id) == document.text_box_head(thread) {
+        return Ok(());
+    }
+    let mut object = edit.document().objects().get(id).cloned();
+    // shortcut: takes that word when someone typed it too, until the model tells a word of its own from a typed one (B-275)
+    if let Some(object) = &mut object
+        && let ObjectKind::TextBox(text) = &mut object.kind
+        && let [only] = &text.paragraphs[..]
+        && only.text() == tr("Text")
+    {
+        let empty = Paragraph::new(edit.new_id(), only.style());
+        text.paragraphs = [empty].into();
+        edit.replace_object(object.clone())?;
+    }
+    edit.move_to_text_box_thread(id, thread)
+}
+
+/// The places of the selected text box: the first box of its thread, its
+/// place in it, from 1, and how many boxes the thread has.
+pub struct ThreadPlace {
+    /// The first box of the thread.
+    pub head: NodeId,
+    /// The place of the box, from 1.
+    pub place: usize,
+    /// The boxes of the thread.
+    pub boxes: usize,
 }
 
 impl TextEditor {
@@ -127,24 +187,55 @@ impl TextEditor {
         }
     }
 
-    /// Shows the circles of the threads around the selected text box.
-    pub(super) fn show_threads(&self) {
-        let marks = match self.selected_text_box() {
-            Some(selected) => {
-                let state = self.state.borrow();
-                thread_marks(state.editor.document(), &state.layout, selected)
-                    .into_iter()
-                    .map(|(_, mark)| mark)
-                    .collect()
-            }
-            None => Vec::new(),
-        };
-        self.view.set_thread_marks(marks);
+    /// The one text box selected, when it is not locked: a locked one
+    /// stays in its thread.
+    fn unlocked_text_box(&self) -> Option<NodeId> {
+        let selected = self.selected_text_box()?;
+        let state = self.state.borrow();
+        let object = state.editor.document().objects().get(selected)?;
+        (!object.locked).then_some(selected)
     }
 
-    /// Answers a press on the circle of a thread: it starts a thread with
-    /// the selected box, adds another box to its thread, or opens the menu
-    /// of the selected box. Whether the press was on one.
+    /// Where the selected text box is in its thread, if it is in one.
+    pub fn thread_place(&self) -> Option<ThreadPlace> {
+        let selected = self.selected_text_box()?;
+        let state = self.state.borrow();
+        let threads = state.editor.document().text_box_threads();
+        threads.iter().find_map(|t| {
+            Some(ThreadPlace {
+                head: t[0],
+                place: t.iter().position(|&b| b == selected)? + 1,
+                boxes: t.len(),
+            })
+        })
+    }
+
+    /// Shows the marks of the threads around the selected text box, and
+    /// of the text that does not fit.
+    pub(super) fn show_threads(&self) {
+        let selected = self.selected_text_box();
+        let story = self.story();
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        let marks = selected.map_or(Vec::new(), |selected| {
+            thread_marks(document, &state.layout, selected)
+                .into_iter()
+                .map(|(_, mark)| mark)
+                .collect()
+        });
+        let clipped = match state.object_drag {
+            Some(_) => Vec::new(),
+            None => clipped_marks(document, &state.layout, &state.objects, story),
+        };
+        drop(state);
+        self.view.set_thread_marks(marks, clipped);
+    }
+
+    /// Answers a press on the mark of a thread. The empty circle puts its
+    /// box in a thread. The number of the selected box opens its menu when
+    /// the button is let go, as a drag from it resizes the box by the
+    /// corner under it, or moves the box. Whether nothing else takes the
+    /// press.
     pub(super) fn press_thread(&self, x: f64, y: f64) -> bool {
         let Some(selected) = self.selected_text_box() else {
             return false;
@@ -157,144 +248,172 @@ impl TextEditor {
                 .find(|(_, mark)| {
                     self.view
                         .to_area(mark.page, mark.at.0, mark.at.1)
-                        .is_some_and(|(mx, my)| (mx - x).hypot(my - y) <= THREAD_RADIUS)
+                        .is_some_and(|at| mark.holds((x - at.0, y - at.1)))
                 })
         };
-        let Some((id, mark)) = hit else {
-            return false;
-        };
-        match (id == selected, mark.number) {
-            (true, None) => self.arrange_objects("Start Thread", |edit, _| {
-                edit.start_text_box_thread(selected)?;
-                Ok(None)
-            }),
-            (true, Some(_)) => self.thread_menu(selected, &mark),
-            (false, None) => self.arrange_objects("Add to Thread", |edit, _| {
-                edit.move_to_text_box_thread(id, selected)?;
-                Ok(None)
-            }),
+        match hit {
+            Some((id, mark)) if id == selected && mark.number.is_some() => {
+                let Some((_, px, py)) = self.view.page_at(x, y) else {
+                    return false;
+                };
+                let reach = REACH / self.view.scale();
+                let corner = (px - mark.at.0).abs() <= reach && (py - mark.at.1).abs() <= reach;
+                let drag = match corner {
+                    true => DragKind::Resize(Handle::TopLeft),
+                    false => DragKind::Move,
+                };
+                self.start_object_drag(drag, mark.page, (px as f32, py as f32), vec![id]);
+                if let Some(drag) = &mut self.state.borrow_mut().object_drag {
+                    drag.mark = Some((mark.page, mark.at));
+                }
+                true
+            }
+            // Through its command, which also shows the Style tab.
+            Some((id, mark)) if id == selected && mark.number.is_none() => {
+                let run = self.view.area().activate_action("win.start-thread", None);
+                if run.is_err() {
+                    self.start_thread();
+                }
+                true
+            }
+            Some((id, mark)) if mark.number.is_none() => {
+                self.arrange_objects("Add to Thread", |edit, _| {
+                    join(edit, id, selected)?;
+                    Ok(None)
+                });
+                true
+            }
             // The number of another box: a click selects that box.
-            (false, Some(_)) => return false,
+            _ => false,
         }
-        true
     }
 
-    /// Puts the boxes of the thread of the selected text box in the order
-    /// of the pages (Layout Order).
-    pub fn order_thread(&self) {
-        let Some(selected) = self.selected_text_box() else {
+    /// Puts the selected text box in a thread: the last of the document,
+    /// at its end, or the first one (PS-3248).
+    pub fn start_thread(&self) {
+        let Some(selected) = self.unlocked_text_box() else {
             return;
         };
-        let order = {
+        let last = {
             let state = self.state.borrow();
-            let document = state.editor.document();
-            let chain = document.text_box_chain(document.text_box_head(selected));
-            layout_order(&state.layout, &chain)
+            let threads = state.editor.document().text_box_threads();
+            if threads.iter().any(|t| t.contains(&selected)) {
+                return;
+            }
+            threads.last().map(|t| t[0])
         };
-        self.arrange_objects("Layout Order", |edit, _| {
-            edit.order_text_box_thread(&order)?;
+        let name = match last {
+            Some(_) => "Add to Thread",
+            None => "Start Thread",
+        };
+        self.arrange_objects(name, |edit, _| {
+            match last {
+                Some(thread) => join(edit, selected, thread)?,
+                None => edit.start_text_box_thread(selected)?,
+            }
             Ok(None)
         });
     }
 
-    /// Opens the menu of the thread of the selected text box, below its
-    /// number.
-    fn thread_menu(&self, selected: NodeId, mark: &ThreadMark) {
-        let Some((ax, ay)) = self.view.to_area(mark.page, mark.at.0, mark.at.1) else {
+    /// Moves the selected text box out of its thread, to a new one.
+    pub fn new_thread(&self) {
+        self.on_thread("Create New Thread", |edit, id| edit.new_text_box_thread(id));
+    }
+
+    /// Takes the selected text box out of its thread.
+    pub fn remove_from_thread(&self) {
+        self.on_thread("Remove from Thread", |edit, id| {
+            edit.remove_from_text_box_thread(id)
+        });
+    }
+
+    /// Moves the selected text box to the end of the thread that starts
+    /// with a box, by its number.
+    pub fn join_thread(&self, head: &str) {
+        let Some(head) = head.parse().ok().and_then(NodeId::new) else {
             return;
         };
-        let (threads, names) = {
-            let state = self.state.borrow();
-            let document = state.editor.document();
-            let threads = document.text_box_threads();
-            let names: Vec<String> = threads
-                .iter()
-                .map(|t| document.text_box_thread_name(t[0]))
-                .collect();
-            (threads, names)
+        self.on_thread("Add to Thread", |edit, id| join(edit, id, head));
+    }
+
+    fn on_thread(&self, name: &str, run: impl FnOnce(&mut Edit, NodeId) -> Result<(), ModelError>) {
+        if let Some(selected) = self.unlocked_text_box() {
+            self.arrange_objects(name, |edit, _| {
+                run(edit, selected)?;
+                Ok(None)
+            });
+        }
+    }
+
+    /// Gives the selected text box a place in its thread, from 1: Layout
+    /// Order (PS-2585).
+    pub fn set_thread_place(&self, place: usize) {
+        let Some(now) = self.thread_place() else {
+            return;
         };
-        let list = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        let popover = gtk::Popover::builder()
-            .child(&list)
-            .position(gtk::PositionType::Bottom)
-            .autohide(true)
-            .build();
-        popover.add_css_class("menu");
-        popover.set_parent(self.view.area());
-        let item = |label: &str, active: bool| {
-            let button = gtk::Button::builder().has_frame(false).build();
-            let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-            let check = gtk::Image::from_icon_name("object-select-symbolic");
-            check.set_opacity(if active { 1.0 } else { 0.0 });
-            row.append(&check);
-            let text = gtk::Label::new(Some(label));
-            text.set_xalign(0.0);
-            row.append(&text);
-            button.set_child(Some(&row));
-            list.append(&button);
-            button
-        };
-        for (i, (thread, name)) in threads.iter().zip(&names).enumerate() {
+        self.on_thread("Layout Order", |edit, id| {
+            let mut order = edit.document().text_box_chain(now.head);
+            order.retain(|&b| b != id);
+            order.insert(place.saturating_sub(1).min(order.len()), id);
+            edit.order_text_box_thread(&order)
+        });
+    }
+
+    /// Selects the boxes of the thread of the selected one (PS-2587).
+    pub fn select_thread(&self) {
+        if let Some(place) = self.thread_place() {
+            let chain = self.document().text_box_chain(place.head);
+            self.select_objects(chain);
+        }
+    }
+
+    /// Opens the menu of the thread of the selected text box at its
+    /// number, a point of a page.
+    pub(super) fn open_thread_menu(&self, (page, at): (usize, (f64, f64))) {
+        if let Some(at) = self.view.to_area(page, at.0, at.1) {
+            crate::item_menu::open(self.view.area(), &self.thread_menu(), Some(at));
+        }
+    }
+
+    /// The menu of the thread of the selected text box, as mockup 268
+    /// draws it: the threads of the document by their first words, then
+    /// what the box does in its own.
+    pub(crate) fn thread_menu(&self) -> gio::Menu {
+        let document = self.document();
+        let threads = gio::Menu::new();
+        for (i, thread) in document.text_box_threads().iter().enumerate() {
+            let name = document.text_box_thread_name(thread[0]);
             let label = if name.is_empty() {
                 tr("Thread {number}").replace("{number}", &(i + 1).to_string())
             } else {
-                format!("{}  {name}", i + 1)
+                // The words of the document hold no access key.
+                name.replace('_', "__")
             };
-            let button = item(&label, thread.contains(&selected));
-            let head = thread[0];
-            let current = thread.contains(&selected);
-            let weak = self.downgrade();
-            let menu = popover.clone();
-            button.connect_clicked(move |_| {
-                menu.popdown();
-                let Some(this) = weak.upgrade() else { return };
-                if !current {
-                    this.arrange_objects("Add to Thread", |edit, _| {
-                        edit.move_to_text_box_thread(selected, head)?;
-                        Ok(None)
-                    });
-                }
-            });
+            let item = gio::MenuItem::new(Some(&label), None);
+            item.set_action_and_target_value(
+                Some("win.join-thread"),
+                Some(&thread[0].get().to_string().to_variant()),
+            );
+            threads.append_item(&item);
         }
-        list.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let actions: [(String, ThreadAction); 3] = [
-            (tr("Layout Order"), |this, _| this.order_thread()),
-            (tr("Create New Thread"), |this, id| {
-                this.arrange_objects("Create New Thread", |edit, _| {
-                    edit.new_text_box_thread(id)?;
-                    Ok(None)
-                });
-            }),
-            (tr("Remove from Thread"), |this, id| {
-                this.arrange_objects("Remove from Thread", |edit, _| {
-                    edit.remove_from_text_box_thread(id)?;
-                    Ok(None)
-                });
-            }),
-        ];
-        for (label, action) in actions {
-            let button = item(&label, false);
-            let weak = self.downgrade();
-            let menu = popover.clone();
-            button.connect_clicked(move |_| {
-                menu.popdown();
-                if let Some(this) = weak.upgrade() {
-                    action(&this, selected);
-                }
-            });
+        threads.append_item(&commands::item("win.new-thread"));
+        let places = gio::Menu::new();
+        for place in 1..=self.thread_place().map_or(0, |p| p.boxes) {
+            let place = place.to_string();
+            let item = gio::MenuItem::new(Some(&place), None);
+            item.set_action_and_target_value(Some("win.thread-place"), Some(&place.to_variant()));
+            places.append_item(&item);
         }
-        popover.connect_closed(|popover| {
-            let popover = popover.clone();
-            gtk::glib::idle_add_local_once(move || popover.unparent());
-        });
-        let r = THREAD_RADIUS as i32;
-        popover.set_pointing_to(Some(&gtk::gdk::Rectangle::new(
-            ax as i32 - r,
-            ay as i32 - r,
-            2 * r,
-            2 * r,
-        )));
-        popover.popup();
+        let order = gio::Menu::new();
+        order.append_submenu(Some(&commands::label("win.thread-place")), &places);
+        order.append_item(&commands::item("win.select-thread"));
+        let out = gio::Menu::new();
+        out.append_item(&commands::item("win.remove-from-thread"));
+        let menu = gio::Menu::new();
+        for section in [&threads, &order, &out] {
+            menu.append_section(None, section);
+        }
+        menu
     }
 }
 
@@ -360,9 +479,235 @@ mod tests {
             .map(|(_, m)| m.color)
             .collect();
         assert_eq!(colors, vec![thread_color(0); 2]);
-        // Layout Order puts the box higher on the page first.
-        assert_eq!(layout_order(&layout, &[a, c]), vec![c, a]);
         // Nothing shows for an object that is not a text box.
         assert!(thread_marks(editor.document(), &layout, NodeId::new(9999).unwrap()).is_empty());
+    }
+
+    /// An editor of a document with text boxes of these places down the
+    /// page, each with a text, and the boxes.
+    fn boxes(document: Document, texts: &[(f64, &str)]) -> (TextEditor, Vec<NodeId>) {
+        let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+        let ids = texts
+            .iter()
+            .map(|&(y, text)| {
+                editor.insert_shape(super::super::NewShape::TextBox);
+                let Some(Story::TextBox(id)) = editor.story() else {
+                    panic!("a new text box is edited");
+                };
+                if text != tr("Text") {
+                    editor.replace_selection("Typing", text);
+                }
+                editor.leave_story(None);
+                editor.select_objects(vec![id]);
+                editor.set_object("Move", |object| {
+                    object.frame = Frame::from_pt(100.0, y, 150.0, 40.0);
+                });
+                id
+            })
+            .collect();
+        (editor, ids)
+    }
+
+    fn text(editor: &TextEditor, id: NodeId) -> String {
+        let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+        let texts: Vec<String> = paragraphs.iter().map(Paragraph::text).collect();
+        texts.join("|")
+    }
+
+    #[test]
+    fn b124_threads_ac3_ac4_a_box_goes_in_the_thread_there_is_with_no_word_of_its_own() {
+        crate::with_gtk(|| {
+            let word = tr("Text");
+            let texts = [(100.0, "One"), (200.0, word.as_str()), (300.0, "Three")];
+            let (editor, ids) = boxes(Document::new_page_layout(), &texts);
+            for &id in &ids {
+                editor.select_objects(vec![id]);
+                editor.start_thread();
+            }
+            assert_eq!(editor.document().text_box_threads(), vec![ids.clone()]);
+            assert_eq!(text(&editor, ids[0]), "One|Three");
+            assert_eq!(editor.undo_name().as_deref(), Some("Add to Thread"));
+        });
+    }
+
+    #[test]
+    fn b124_threads_ac3_ac5_the_thread_it_is_in_and_a_locked_box_change_nothing() {
+        crate::with_gtk(|| {
+            let word = tr("Text");
+            let texts = [(100.0, word.as_str()), (200.0, "Two")];
+            let (editor, ids) = boxes(Document::new_page_layout(), &texts);
+            editor.select_objects(vec![ids[0]]);
+            editor.start_thread();
+            editor.join_thread(&ids[0].get().to_string());
+            assert_eq!(text(&editor, ids[0]), word);
+            editor.select_objects(vec![ids[1]]);
+            editor.lock_objects(true);
+            let layout = editor.state.borrow().layout.clone();
+            let marks = thread_marks(&editor.document(), &layout, ids[1]);
+            assert!(marks.iter().all(|(id, _)| *id != ids[1]));
+            editor.start_thread();
+            editor.join_thread(&ids[0].get().to_string());
+            assert!(editor.thread_place().is_none());
+        });
+    }
+
+    #[test]
+    fn b124_threads_ac5_ac6_the_menu_gives_the_box_a_thread_and_a_place() {
+        crate::with_gtk(|| {
+            let texts = [(100.0, "One_"), (200.0, "Two"), (300.0, "Three")];
+            let (editor, ids) = boxes(Document::new_page_layout(), &texts);
+            for &id in &ids {
+                editor.select_objects(vec![id]);
+                editor.start_thread();
+            }
+            // The first place, the text of the thread staying as it was.
+            editor.set_thread_place(1);
+            let order = vec![ids[2], ids[0], ids[1]];
+            assert_eq!(editor.document().text_box_threads(), vec![order]);
+            assert_eq!(text(&editor, ids[2]), "One_|Two|Three");
+            assert_eq!(editor.thread_place().unwrap().place, 1);
+            // A thread of its own, and back.
+            editor.new_thread();
+            assert_eq!(editor.document().text_box_threads().len(), 2);
+            assert_eq!(editor.thread_place().unwrap().boxes, 1);
+            editor.join_thread(&ids[0].get().to_string());
+            assert_eq!(editor.thread_place().unwrap().place, 3);
+            let menu = editor.thread_menu();
+            let threads = menu.item_link(0, "section").unwrap();
+            let label = threads.item_attribute_value(0, "label", None).unwrap();
+            assert_eq!(label.str(), Some("One__ Two Three"));
+            assert_eq!(threads.n_items(), 2);
+            let order = menu.item_link(1, "section").unwrap();
+            assert_eq!(order.item_link(0, "submenu").unwrap().n_items(), 3);
+            // All of the boxes, from any of them.
+            editor.select_thread();
+            assert_eq!(editor.selected_objects().len(), 3);
+            editor.select_objects(vec![ids[1]]);
+            editor.remove_from_thread();
+            assert!(editor.thread_place().is_none());
+            assert_eq!(editor.document().text_box_threads().len(), 1);
+        });
+    }
+
+    #[test]
+    fn b124_threads_ac1_ac2_the_marks_of_the_thread_of_the_selected_box() {
+        crate::with_gtk(|| {
+            let texts = [(100.0, "One"), (200.0, "Two"), (300.0, "Three")];
+            let (editor, ids) = boxes(Document::new_page_layout(), &texts);
+            for &id in &ids[..2] {
+                editor.select_objects(vec![id]);
+                editor.start_thread();
+            }
+            let marks = |selected| {
+                let layout = crate::lay_out(&editor.document());
+                thread_marks(&editor.document(), &layout, selected)
+            };
+            let shown = marks(ids[1]);
+            let one = &shown[0].1;
+            assert_eq!((one.number, one.selected), (Some(1), false));
+            assert_eq!(one.at, (100.0, 100.0));
+            assert_eq!(one.outline.unwrap()[2], (250.0, 140.0));
+            let two = &shown[1].1;
+            assert_eq!(
+                (two.number, two.selected, two.outline),
+                (Some(2), true, None)
+            );
+            // The arrow is part of the mark of the selected box alone.
+            assert!(two.holds((16.0, 0.0)) && !one.holds((16.0, 0.0)));
+            assert_eq!(shown[2].1.number, None);
+            // From a box in no thread, the others show no outline.
+            let shown = marks(ids[2]);
+            assert!(shown.iter().all(|(_, m)| m.outline.is_none()));
+        });
+    }
+
+    #[test]
+    fn b124_threads_ac7_a_mark_tells_the_text_that_does_not_fit() {
+        crate::with_gtk(|| {
+            let long = "Some words of a text that is much longer than its box. ".repeat(6);
+            let texts = [(100.0, long.as_str()), (200.0, "Two")];
+            let (editor, ids) = boxes(Document::new_page_layout(), &texts);
+            let marks = |selected: &[NodeId]| {
+                let layout = crate::lay_out(&editor.document());
+                let marks = clipped_marks(&editor.document(), &layout, selected, None);
+                marks.iter().map(|m| (m.at, m.below)).collect::<Vec<_>>()
+            };
+            assert_eq!(marks(&ids[..1]), [((175.0, 140.0), true)]);
+            assert!(marks(&ids[1..]).is_empty() && marks(&[]).is_empty());
+            // In a thread, it is on the last box.
+            editor.select_objects(vec![ids[0]]);
+            editor.start_thread();
+            editor.select_objects(vec![ids[1]]);
+            editor.start_thread();
+            assert_eq!(marks(&ids[..1]), [((175.0, 240.0), false)]);
+            // A shape stops where no line fits.
+            editor.insert_shape(super::super::NewShape::Rectangle);
+            let shape = editor.selected_objects();
+            editor.set_object("Resize", |object| {
+                object.frame = Frame::from_pt(100.0, 400.0, 150.0, 40.0);
+            });
+            assert!(marks(&shape).is_empty());
+            editor.edit_text_box(shape[0], 0, None);
+            editor.replace_selection("Typing", &long);
+            assert_eq!(marks(&shape), [((175.0, 440.0), true)]);
+        });
+    }
+
+    #[test]
+    fn b124_threads_ac8_a_drag_from_the_mark_resizes_and_a_click_opens_the_menu() {
+        crate::with_gtk(|| {
+            let (editor, ids) = boxes(Document::new_page_layout(), &[(100.0, "One")]);
+            editor.start_thread();
+            let (x, y) = editor.view.to_area(0, 100.0, 100.0).unwrap();
+            let menu = || {
+                let last = editor.view.area().last_child();
+                last.and_downcast::<gtk::PopoverMenu>()
+            };
+            let scale = editor.view.scale();
+            // With no guide to stop at.
+            let free = gtk::gdk::ModifierType::CONTROL_MASK;
+            assert!(editor.press_thread(x, y));
+            editor.drag_objects(x + 20.0 * scale, y + 10.0 * scale, free);
+            editor.end_object_drag();
+            let frame = editor.document().objects().get(ids[0]).unwrap().frame;
+            assert_eq!((frame.x.to_pt(), frame.width.to_pt()), (120.0, 130.0));
+            // The arrow is off the handle.
+            let (x, y) = editor.view.to_area(0, 120.0, 110.0).unwrap();
+            assert!(editor.press_thread(x + 16.0, y));
+            editor.drag_objects(x + 16.0 + 10.0 * scale, y, free);
+            editor.end_object_drag();
+            let frame = editor.document().objects().get(ids[0]).unwrap().frame;
+            assert_eq!((frame.x.to_pt(), frame.width.to_pt()), (130.0, 130.0));
+            assert!(menu().is_none());
+            let (x, y) = editor.view.to_area(0, 130.0, 110.0).unwrap();
+            let window = gtk::Window::builder().child(editor.view.widget()).build();
+            window.present();
+            // The second click of two opens the text, and not the menu later.
+            assert!(editor.press_thread(x, y));
+            editor.edit_text_box(ids[0], 0, None);
+            editor.leave_story(None);
+            editor.select_objects(ids.clone());
+            editor.start_object_drag(DragKind::Move, 0, (200.0, 120.0), ids.clone());
+            editor.end_object_drag();
+            assert!(menu().is_none());
+            assert!(editor.press_thread(x, y));
+            editor.end_object_drag();
+            menu().expect("the menu is open").unparent();
+            window.destroy();
+        });
+    }
+
+    #[test]
+    fn b124_threads_ac9_a_sheet_and_a_slide_start_no_thread() {
+        crate::with_gtk(|| {
+            for document in [
+                Document::new_spreadsheet("Sheet", "Table"),
+                Document::new_presentation(),
+            ] {
+                let (editor, ids) = boxes(document, &[(100.0, "One")]);
+                let layout = crate::lay_out(&editor.document());
+                assert!(thread_marks(&editor.document(), &layout, ids[0]).is_empty());
+            }
+        });
     }
 }

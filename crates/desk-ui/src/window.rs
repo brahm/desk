@@ -6235,6 +6235,11 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
         shape.append_item(&commands::item("win.save-to-my-shapes"));
         menu.append_section(None, &shape);
     }
+    if state.thread {
+        let thread = gio::Menu::new();
+        thread.append_item(&commands::item("win.select-thread"));
+        menu.append_section(None, &thread);
+    }
     if state.images > 0 {
         let image = gio::Menu::new();
         image.append_submenu(

@@ -103,7 +103,7 @@ W087	pages	Done	done	SF-36	Text	13	3	0	0	adjust	Differ or are absent: PS-1348 No
 W088	pages	Done	done	SF-36	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Reorder list items by dragging
 W089	pages	Done	done	SF-35	Text	0	1	0	0	adjust	Differ or are absent: PS-0218 Text > Reverse Column Order.	B-125	Columns
 W090	pages	Done	done	SF-59	Writer	24	1	1	0	adjust	Differ or are absent: PS-0094 Page Break.	B-127 B-133	Column, line, page and section breaks
-W091	pages	Done	done	SF-59	Writer	12	8	2	0	adjust	Differ or are absent: PS-2582 The selected box has its eight handles, and the other boxes of the thr; PS-2583 The last box shows the clipping indicator (a square with +) at the mid; PS-2584 Menu of the circle: the threads of the document, each with a dot of it; and 5 more.	B-124 B-133	Linked text boxes
+W091	pages	Done	done	SF-59	Writer	21	0	1	0	review	Not run on screen: PS-3250 Desk only: a thin line joins a box to the next one of its thread while.	B-303	Linked text boxes
 W092	pages	Done	done	SF-59	Writer	4	2	1	0	adjust	Differ or are absent: PS-2560 Page Orientation: two buttons and the size under them (20.99 × 29.70 c; PS-2562 Header and Footer Margins: Top 1.25 cm, Bottom 1.5 cm, Left 2 cm, Righ.	B-127 B-133	Size, orientation, margins
 W093	pages	Done	done	SF-59	Writer	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Facing pages
 W094	pages	Done	W3	SF-59	Writer	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Sections

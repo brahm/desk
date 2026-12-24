@@ -148,6 +148,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
             media: 1,
             equations: 1,
             text_box: true,
+            thread: true,
             ..Default::default()
         };
         let kinds: [(&str, &dyn Fn() -> gio::Menu); 3] = [

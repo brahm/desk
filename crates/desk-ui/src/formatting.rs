@@ -741,6 +741,11 @@ impl Inspector {
         self.levels.show_tab(name)
     }
 
+    /// Whether its level Format is the one in sight.
+    pub fn shows_format(&self) -> bool {
+        self.levels.level().as_deref() == Some(crate::inspector::FORMAT)
+    }
+
     /// Shows the Table of Contents group of the Document tab, for Edit in
     /// the table of contents of the sidebar (W011): the tab shows, and
     /// the group takes the focus and its title goes to the top.

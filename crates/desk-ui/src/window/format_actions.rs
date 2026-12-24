@@ -21,7 +21,7 @@ use crate::formatting;
 use crate::tr;
 
 /// The formatting actions, which need a document.
-pub(super) const FORMAT_BAR_ACTIONS: [&str; 25] = [
+pub(super) const FORMAT_BAR_ACTIONS: [&str; 27] = [
     "paragraph-style",
     "new-paragraph-style",
     "update-paragraph-style",
@@ -35,6 +35,8 @@ pub(super) const FORMAT_BAR_ACTIONS: [&str; 25] = [
     "object-reflection",
     "object-placement",
     "object-wrap",
+    "join-thread",
+    "thread-place",
     "instant-alpha",
     "object-style",
     "update-object-style",
@@ -231,6 +233,19 @@ impl DocumentWindow {
             },
         );
 
+        // The thread of the selected text box, by its first box, and the
+        // place of the box in it (PXV-13).
+        stateful(self, "join-thread", "".to_variant(), |_, editor, value| {
+            if let Some(head) = value.str() {
+                editor.join_thread(head);
+            }
+        });
+        stateful(self, "thread-place", "".to_variant(), |_, editor, value| {
+            if let Some(place) = value.str().and_then(|v| v.parse().ok()) {
+                editor.set_thread_place(place);
+            }
+        });
+
         let list = gio::SimpleAction::new("list-style", Some(glib::VariantTy::STRING));
         let weak = Rc::downgrade(self);
         list.connect_activate(move |_, value| {
@@ -394,6 +409,11 @@ impl DocumentWindow {
             );
             set("object-wrap", wrap_name(info.object.wrap).to_variant());
         }
+        let thread = editor.thread_place();
+        let head = thread.as_ref().map(|t| t.head.get().to_string());
+        set("join-thread", head.unwrap_or_default().to_variant());
+        let place = thread.map(|t| t.place.to_string());
+        set("thread-place", place.unwrap_or_default().to_variant());
         // The commands on the style of the object: updating a style asks
         // for an object changed since it took it.
         let styles = info.as_ref().map(|i| &i.styles);

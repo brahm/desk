@@ -106,27 +106,66 @@ struct State {
     list_drop: Option<ListDropMark>,
     /// The circles and numbers of the threads of text boxes (PXV-13).
     threads: Vec<ThreadMark>,
+    /// Where the text of an object does not fit (OBJ-12).
+    clipped: Vec<ClippedMark>,
 }
 
-/// The circle on the top edge of a text box, as Pages draws it when a
-/// text box is selected (PXV-13): empty for a box in no thread, which a
-/// click puts in one, or with the place of the box in its thread, in the
-/// color of the thread.
+/// The mark of a text box in the threads of the document, while a text box
+/// is selected (PXV-13): an empty circle for a box in no thread, which a
+/// click puts in one, or the place of the box in its thread, in the color
+/// of the thread.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ThreadMark {
     /// The page it is on.
     pub page: usize,
-    /// Its center, in points on the page: the middle of the top edge.
+    /// The center of its circle, in points on the page.
     pub at: (f64, f64),
     /// The place of the box in its thread, from 1, or none for a box in
     /// no thread.
     pub number: Option<usize>,
+    /// The box is the one selected, whose number has an arrow.
+    pub selected: bool,
+    /// The corners of the box, when it is another of the thread of the one
+    /// selected, which has an outline.
+    pub outline: Option<[(f64, f64); 4]>,
     /// The color of the thread.
     pub color: desk_model::Rgba,
 }
 
 /// The radius of the circle of a thread, in pixels.
-pub const THREAD_RADIUS: f64 = 9.0;
+const THREAD_RADIUS: f64 = 8.0;
+
+impl ThreadMark {
+    /// How far its right end is from the center of the circle, in pixels:
+    /// a number of more digits and the arrow make it a tablet.
+    fn right(&self) -> f64 {
+        let digits = self.number.map_or(1, |n| n.to_string().len()) as f64;
+        let arrow = if self.selected && self.number.is_some() {
+            9.0
+        } else {
+            0.0
+        };
+        THREAD_RADIUS + (digits - 1.0) * 7.0 + arrow
+    }
+
+    /// Whether a point, in pixels from the center of the circle, is on it.
+    pub fn holds(&self, (x, y): (f64, f64)) -> bool {
+        let middle = (self.right() - THREAD_RADIUS).max(0.0);
+        (x - x.clamp(0.0, middle)).hypot(y) <= THREAD_RADIUS
+    }
+}
+
+/// The mark of a text that does not fit in its object: a square with a
+/// plus sign on the bottom edge (OBJ-12).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ClippedMark {
+    /// The page it is on.
+    pub page: usize,
+    /// The middle of the bottom edge, in points on the page.
+    pub at: (f64, f64),
+    /// The object has a handle there, and the mark goes below it.
+    pub below: bool,
+}
 
 /// Where a dragged list item would go, as Pages shows it: a blue line
 /// across the column, with a triangle where the level the item takes
@@ -448,6 +487,7 @@ impl DocumentView {
             marquee: None,
             list_drop: None,
             threads: Vec::new(),
+            clipped: Vec::new(),
             outlines: Vec::new(),
             fixed_guides: Vec::new(),
             template_guides: Vec::new(),
@@ -752,13 +792,15 @@ impl DocumentView {
         self.area.queue_draw();
     }
 
-    /// Shows the circles and numbers of the threads of text boxes
-    /// (PXV-13).
-    pub fn set_thread_marks(&self, marks: Vec<ThreadMark>) {
-        if self.state.borrow().threads == marks {
+    /// Shows the marks of the threads of text boxes (PXV-13), and of the
+    /// text that does not fit (OBJ-12).
+    pub fn set_thread_marks(&self, marks: Vec<ThreadMark>, clipped: Vec<ClippedMark>) {
+        let mut state = self.state.borrow_mut();
+        if state.threads == marks && state.clipped == clipped {
             return;
         }
-        self.state.borrow_mut().threads = marks;
+        (state.threads, state.clipped) = (marks, clipped);
+        drop(state);
         self.area.queue_draw();
     }
 
@@ -1864,6 +1906,7 @@ fn draw_marks(
     draw_objects(cr, state, page, rect, scale);
     draw_list_drop(cr, state, page, rect, scale);
     draw_threads(cr, state, page, rect, scale);
+    draw_clipped(cr, state, page, rect, scale);
     draw_drag_label(cr, state, page, rect, scale);
     let Some(caret) = state.caret.filter(|c| c.page == page) else {
         return;
@@ -1907,9 +1950,9 @@ fn draw_list_drop(
     cr.restore().ok();
 }
 
-/// The circles of the threads of text boxes: white with a border in the
-/// accent color for a box in no thread, or filled with the color of the
-/// thread and the place of the box in white (PXV-13).
+/// The marks of the threads of text boxes: a white circle with a border in
+/// the accent color for a box in no thread, or a tablet of the color of the
+/// thread with the place of the box in white (PXV-13).
 fn draw_threads(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &PageRect, scale: f64) {
     cr.save().ok();
     cr.select_font_face(
@@ -1923,12 +1966,32 @@ fn draw_threads(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
         let (x, y) = (rect.x + mark.at.0 * scale, rect.y + mark.at.1 * scale);
         let c = mark.color;
         let part = |v: u8| f64::from(v) / 255.0;
+        if let Some(corners) = mark.outline {
+            cr.new_path();
+            for (x, y) in corners {
+                cr.line_to(rect.x + x * scale, rect.y + y * scale);
+            }
+            cr.close_path();
+            cr.set_source_rgb(part(c.r), part(c.g), part(c.b));
+            cr.stroke().ok();
+        }
+        let (quarter, right) = (std::f64::consts::FRAC_PI_2, mark.right());
         cr.new_path();
-        cr.arc(x, y, THREAD_RADIUS, 0.0, std::f64::consts::TAU);
+        cr.arc(x, y, THREAD_RADIUS, quarter, 3.0 * quarter);
+        cr.arc(
+            x + right - THREAD_RADIUS,
+            y,
+            THREAD_RADIUS,
+            -quarter,
+            quarter,
+        );
+        cr.close_path();
         match mark.number {
             Some(number) => {
                 cr.set_source_rgb(part(c.r), part(c.g), part(c.b));
                 cr.fill().ok();
+                let arrow = if mark.selected { 9.0 } else { 0.0 };
+                let x = x + (right - THREAD_RADIUS - arrow) / 2.0;
                 let text = number.to_string();
                 if let Ok(extents) = cr.text_extents(&text) {
                     cr.set_source_rgb(1.0, 1.0, 1.0);
@@ -1938,6 +2001,14 @@ fn draw_threads(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
                     );
                     cr.show_text(&text).ok();
                 }
+                if mark.selected {
+                    let x = rect.x + mark.at.0 * scale + right - 8.0;
+                    cr.new_path();
+                    cr.move_to(x - 1.5, y - 3.0);
+                    cr.line_to(x + 1.5, y);
+                    cr.line_to(x - 1.5, y + 3.0);
+                    cr.stroke().ok();
+                }
             }
             None => {
                 cr.set_source_rgb(1.0, 1.0, 1.0);
@@ -1946,6 +2017,32 @@ fn draw_threads(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
                 cr.stroke().ok();
             }
         }
+    }
+    cr.restore().ok();
+}
+
+/// The marks of the text that does not fit: a white square with a plus
+/// sign on the bottom edge of the object, or below its handle (OBJ-12).
+fn draw_clipped(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &PageRect, scale: f64) {
+    const HALF: f64 = 5.5;
+    cr.save().ok();
+    cr.set_line_width(1.0);
+    for mark in state.clipped.iter().filter(|m| m.page == page) {
+        // On the middle of a pixel, for lines with sharp edges.
+        let down = if mark.below { 12.0 } else { 0.0 };
+        let x = (rect.x + mark.at.0 * scale).floor() + 0.5;
+        let y = (rect.y + mark.at.1 * scale + down).floor() + 0.5;
+        cr.new_path();
+        cr.rectangle(x - HALF, y - HALF, 2.0 * HALF, 2.0 * HALF);
+        cr.set_source_rgb(1.0, 1.0, 1.0);
+        cr.fill_preserve().ok();
+        cr.set_source_rgb(0.18, 0.18, 0.18);
+        cr.stroke().ok();
+        cr.move_to(x - 3.0, y);
+        cr.line_to(x + 3.0, y);
+        cr.move_to(x, y - 3.0);
+        cr.line_to(x, y + 3.0);
+        cr.stroke().ok();
     }
     cr.restore().ok();
 }

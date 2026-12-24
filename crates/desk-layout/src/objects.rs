@@ -224,6 +224,28 @@ fn lay_out_captions(document: &Document, placed: &mut PlacedObject, system: &mut
 }
 
 impl PlacedObject {
+    /// Whether a line of the text of a text box is drawn: as in Pages,
+    /// those that run past the bottom of the box are not, in the last of
+    /// linked boxes too (OBJ-13).
+    pub fn shows_line(&self, line: &PlacedLine) -> bool {
+        line.top() + line.line.height <= self.y + self.height + 0.5
+    }
+
+    /// Whether some of its text does not show, for want of room (OBJ-12).
+    pub fn clips_text(&self) -> bool {
+        if matches!(self.object.kind, ObjectKind::TextBox(_)) {
+            return !self.lines.iter().all(|line| self.shows_line(line));
+        }
+        // The lines of a shape stop where no more fit.
+        let paragraphs = self.object.text_box().map(|t| &t.paragraphs[..]);
+        let Some([before @ .., last]) = paragraphs else {
+            return false;
+        };
+        let end = (before.len(), last.len());
+        let shown = self.lines.last().map(|l| (l.paragraph, l.line.range.end));
+        shown.unwrap_or_default() < end
+    }
+
     /// An object placed by itself, with none of what a layout puts in it,
     /// for a picture of its look.
     pub fn alone(object: &Object) -> Self {

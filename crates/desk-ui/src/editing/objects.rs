@@ -541,6 +541,9 @@ pub(super) struct ObjectDrag {
     copying: bool,
     /// Where they go.
     preview: Vec<Placement>,
+    /// The mark of a thread it started on, by its page and point, whose
+    /// menu opens if the objects stay where they were.
+    pub(super) mark: Option<(usize, (f64, f64))>,
 }
 
 thread_local! {
@@ -1090,6 +1093,7 @@ impl TextEditor {
             .filter_map(|&id| objects.get(id))
             .collect();
         into.objects = selected.len();
+        into.thread = self.thread_place().is_some();
         into.inside = selected
             .first()
             .is_some_and(|o| objects.holder_of(o.id).is_some());
@@ -2992,7 +2996,13 @@ impl TextEditor {
             .expect("a selected object is in the document")
     }
 
-    fn start_object_drag(&self, kind: DragKind, page: usize, start: (f32, f32), ids: Vec<NodeId>) {
+    pub(super) fn start_object_drag(
+        &self,
+        kind: DragKind,
+        page: usize,
+        start: (f32, f32),
+        ids: Vec<NodeId>,
+    ) {
         let mut state = self.state.borrow_mut();
         let objects: Vec<(usize, PlacedObject)> = ids
             .iter()
@@ -3007,6 +3017,7 @@ impl TextEditor {
             objects,
             preview,
             copying: false,
+            mark: None,
         });
     }
 
@@ -3204,6 +3215,9 @@ impl TextEditor {
             .collect();
         if changed.is_empty() {
             self.show_objects();
+            if let Some(at) = drag.mark {
+                self.open_thread_menu(at);
+            }
             return;
         }
         if drag.copying {
