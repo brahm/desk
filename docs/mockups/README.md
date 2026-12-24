@@ -3,8 +3,9 @@
 *The approved picture of every screen of Desk Writer, Desk Tables and Desk
 Slides. The maker approved them on 17 December 2026 (D-064), and the dark
 style, high contrast and the submenus of the main menu on 22 December
-(D-106), with the panes of every kind of object (D-112). They are the visual reference of what phases C1 to C6 and the
-phases of each app build.*
+(D-106), with the panes of every kind of object (D-112), and the text and
+its styles on 24 December (D-157). They are the visual reference of what
+phases C1 to C6 and the phases of each app build.*
 
 The plan of 17 December builds once every function that two or three apps
 share (D-058). These mockups draw the window that way: one shell, and a
@@ -89,10 +90,10 @@ decision that records it.
 
 ## What they leave out
 
-- The panes of the objects show every control they will have. Those of
-  the text, of the tables and of the charts show every control of today
-  and only the main additions of the plan. The rest is drawn before each
-  pane is built (B-270, B-271, B-272).
+- The panes of the objects and of the text show every control they will
+  have (D-112, D-157). Those of the tables and of the charts show every
+  control of today and only the main additions of the plan. The rest is
+  drawn before each pane is built (B-271, B-272).
 - The Data and Sheet levels of Desk Tables and the Animate and Document
   levels of Desk Slides were drawn from Numbers and Keynote 16.0. Today
   they do not exist, are empty, or show the pane of Desk Writer.

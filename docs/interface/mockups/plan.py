@@ -28,6 +28,7 @@ import proposals
 import shell
 import slides
 import tables
+import texts
 import writer
 from kit import (Scene, action_row, button_row, classes, combo_row, expand, group, hbox,
                  icon_button, label, menu_button, menu_model, page, spin_row, split_button,
@@ -221,7 +222,7 @@ def context_popover(kind, x, y):
     command register gives each kind its own menu (B-168); today one menu
     serves every selection."""
     def after(win):
-        menu = objects.THREAD_MENU if kind == 'thread' else CONTEXT_MENUS[kind]
+        menu = {'thread': objects.THREAD_MENU, 'corrected': texts.CONTEXT_MENU}.get(kind) or CONTEXT_MENUS[kind]
         pop = Gtk.PopoverMenu.new_from_model(menu_model(*menu))
         pop.set_parent(win.get_content())
         pop.set_has_arrow(False)
@@ -419,6 +420,8 @@ def sidebar_content(app, mode):
         return shell.toolbar_view(st, bottom=[foot])
     if mode == 'Comments':
         return comments_page(app)
+    if mode == 'Spelling and Grammar':
+        return texts.spelling_page()
     if mode == 'Search results':
         return search_page(app)
     if mode == 'Table styles':
@@ -572,7 +575,7 @@ def app_pane(key, app, prefix=None):
              if key.endswith(end) and not (key == 'sound.arrange' and row[0] == 'Group')]
     locked = key == 'locked.arrange'
     groups = []
-    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or panes.PANES[key]):
+    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key) or panes.PANES[key]):
         if flag == 'header' or (flag == 'paged' and app != 'writer') or (flag == 'slides' and app != 'slides'):
             continue
         # every app locks an object, and only Desk Writer has the group of the wrap
@@ -976,13 +979,7 @@ def settings_dialog(app, page_name='general'):
                        switch_row('Capitalize words automatically', True),
                        action_row('Ignored words', subtitle='12 words', arrow=True, prop=True),
                        cid='pref.spelling'))
-        auto.add(group('Formatting', switch_row('Use smart quotes and dashes', True),
-                       combo_row('Double quotes', ['“abc”', '„abc“', '«abc»', '»abc«']),
-                       switch_row('Automatically detect lists', True),
-                       switch_row('Make links of web pages and emails', True),
-                       switch_row('Make links of phone numbers'),
-                       switch_row('Apply link style', True),
-                       switch_row('Superscript numerical suffixes'), cid='pref.formatting'))
+        auto.add(group('Formatting', *texts.formatting_rows(), cid='pref.formatting'))
         auto.add(group('Replacement', switch_row('Symbol and text substitution', True),
                        action_row('Replacements', subtitle='(c) → ©, 1/2 → ½, …', arrow=True, prop=True),
                        cid='pref.replacement'))
@@ -1346,6 +1343,22 @@ def _scenes():
             add(app, 270, 'dialog-adjust-image', f'{nm} P · Adjust Image', w(app, context='image', tab='image'),
                 objects.adjust_dialog, size=(1280, 1000))
             add(app, 271, 'dialog-record-audio', f'{nm} P · Record Audio', w(app), objects.record_dialog)
+        # the text and its styles of phase C3 (B-270), which are the same in the three apps
+        if app == 'writer':
+            for n, slug, title, tab, shows in texts.SCENES:
+                add(app, n, slug, f'{nm} P · {title}', texts.showing(shows, w(app, tab=tab)), tall=True)
+            for n, slug, title, shows, cid in texts.OPENS:
+                build = w(app, tab='style')
+                add(app, n, slug, f'{nm} P · {title}', texts.showing(shows, build) if shows else build,
+                    texts.open_row(cid), size=(1280, 1700))
+            for n, slug, title, after, size in texts.OVER:
+                add(app, n, slug, f'{nm} P · {title}', w(app), after, size=size)
+            add(app, 417, 'sidebar-spelling', f'{nm} P · sidebar, Spelling and Grammar',
+                w(app, mode='Spelling and Grammar'))
+            add(app, 418, 'settings-auto-whole', f'{nm} P · Settings, Auto-Correction, whole', w(app),
+                settings_dialog(app, 'auto'), size=(1280, 1700))
+            add(app, 415, 'menu-context-text', f'{nm} P · context menu of the text', w(app),
+                context_popover('corrected', 560, 110), size=(1280, 960))
         # narrower windows
         add(app, 90, 'narrow-640', f'{nm} P · 640 px', w(app, narrow='half'), size=(640, 720))
         add(app, 91, 'narrow-640-sidebar', f'{nm} P · 640 px, sidebar', w(app, narrow='half-side'),

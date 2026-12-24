@@ -11,7 +11,7 @@ RENDERED is the output of `DESK_MOCKUP_SCREEN=3200x5700x24 ./run.sh RENDERED
 writer-p tables-p slides-p`. Each screen goes to docs/mockups/APP/NAME.webp,
 and each tall scene to docs/mockups/panes/APP-NAME.webp, cut to the pane of
 the Inspector and to its last component. WebP without loss keeps every
-pixel in about a third of the bytes of the PNG; the 411 pictures take about
+pixel in about a third of the bytes of the PNG; the 430 pictures take about
 twenty-five minutes.
 
 With LANGUAGE, such as pt-BR, the pictures go to docs/mockups/LANGUAGE:
