@@ -117,6 +117,7 @@ pub(crate) use objects::refresh_contour;
 pub use outline::OutlineRow;
 use pointer::Unit;
 pub use points::PointChange;
+pub(crate) use printing::pdf_target;
 pub use sections::has_sections_clip;
 pub(crate) use speech::say;
 pub use tables::CellSelection;

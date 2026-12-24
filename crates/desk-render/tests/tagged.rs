@@ -37,7 +37,7 @@ fn export(
         ..PrintOptions::default()
     };
     let sheets: Vec<_> =
-        desk_render::paged_sheets(&layout, printed, options, Some(&tagging), &mut system)
+        desk_render::paged_sheets(&layout, printed, options, Some(&tagging), None, &mut system)
             .into_iter()
             .map(|(_, sheet)| sheet)
             .collect();

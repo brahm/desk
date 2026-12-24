@@ -1848,3 +1848,165 @@ fn t132_a_turned_box_and_one_in_a_group_grow_with_their_text() {
         });
     });
 }
+
+/// W173, T154, S202 (B-315): the PDF has the links of the text of a box, of
+/// a title, of a cell and of what is in a group, and those of the objects,
+/// each over what it is on.
+#[test]
+fn b315_the_links_of_the_objects_go_in_the_pdf() {
+    use desk_model::{
+        Edit, FIELD_CHARACTER, Field, MarginField, MarginKind, MarginPages, MarginPlace, Note,
+        ParaAttrs, Paragraph, Run,
+    };
+    use desk_render::LinkTarget;
+    crate::with_gtk(|| {
+        let to = |link: &str| CharAttrs {
+            link: Some(Some(link.into())),
+            ..CharAttrs::default()
+        };
+        on_every_surface(|editor, surface| {
+            let write = |id: NodeId, text: &str, link: &str| {
+                editor.edit_text_box(id, 0, None);
+                editor.select_all();
+                editor.replace_selection("Typing", text);
+                editor.select(Selection {
+                    anchor: Spot::new(0, 4),
+                    focus: Spot::new(0, 12),
+                });
+                editor.set_character_attrs("Link", &to(link));
+                editor.leave_story(None);
+            };
+            let text = shape(editor, NewShape::TextBox, (40.0, 40.0, 200.0, 60.0));
+            write(text, "See the site", "https://box.example");
+            let turned = shape(editor, NewShape::Rectangle, (300.0, 40.0, 200.0, 60.0));
+            write(turned, "See the site", "https://shape.example");
+            editor.select_objects(vec![turned]);
+            editor.set_object("Link", |o| {
+                o.link = Some("desk:page/1".into());
+                o.rotation = 9_000;
+            });
+            editor.show_captions(true, true);
+            let caption = Story::Caption {
+                object: turned,
+                title: true,
+            };
+            editor.keeping_selection("Link", |edit| {
+                edit.edit_story(caption, |edit| {
+                    let start = edit.document().start();
+                    let end = edit.insert_text(start, "Title")?;
+                    edit.set_link(start, end, Some("https://title.example".into()))
+                })
+            });
+            let (inside, _) = grouped(editor);
+            write(inside, "See the site", "https://group.example");
+            editor.insert_table();
+            let table = last(editor);
+            editor.set_object("Move", |o| {
+                o.frame.x = Length::from_points(40);
+                o.frame.y = Length::from_points(420);
+            });
+            editor.select_cell(table, (1, 1));
+            editor.change_table("Link", |table, _| {
+                table.set_content(1, 1, desk_model::table::Content::Text("Rice".into()));
+                table.cell_mut(1, 1).link = Some("https://cell.example".into());
+            });
+
+            let (sheets, _) = crate::export::sheets_and_outline(
+                editor,
+                desk_render::PrintOptions::default(),
+                Some(&editor.tagging(true)),
+            );
+            let links = &sheets[0].1.links;
+            let state = editor.state.borrow();
+            let layout = TextEditor::main_layout(&state);
+            let frame = |id| {
+                let (_, placed) = find(layout, id).unwrap();
+                placed.bounds()
+            };
+            let (x0, y0, x1, _) = frame(turned);
+            let above = (x0 - 80.0, y0 - 60.0, x1 + 80.0, y0 + 80.0);
+            for (link, (x0, y0, x1, y1)) in [
+                ("https://box.example", frame(text)),
+                ("https://shape.example", frame(turned)),
+                ("https://title.example", above),
+                ("https://group.example", frame(inside)),
+                ("https://cell.example", frame(table)),
+            ] {
+                let target = LinkTarget::Uri(link.into());
+                let over: Vec<_> = links.iter().filter(|l| l.target == target).collect();
+                assert!(!over.is_empty(), "{link} on a {surface}: {links:?}");
+                // One for each line that the link is on.
+                for over in over {
+                    let (x, y, w, h) = over.rect;
+                    let inside =
+                        x0 - 1.0 <= x && y0 - 1.0 <= y && x + w <= x1 + 1.0 && y + h <= y1 + 1.0;
+                    assert!(w > 1.0 && h > 1.0 && inside, "{link} on a {surface}");
+                    assert!(over.path.is_some(), "{link} on a {surface}");
+                    // The text of the shape turned a quarter stands on its
+                    // side.
+                    let stands = link == "https://shape.example";
+                    assert_eq!(h > w, stands, "{link} on a {surface}");
+                }
+            }
+            // The object itself, under the link of its text.
+            let object = LinkTarget::Destination("p:1".into());
+            let at = |target: &LinkTarget| links.iter().position(|l| &l.target == target);
+            let (x0, y0, x1, y1) = frame(turned);
+            let over = &links[at(&object).unwrap()];
+            assert!((over.rect.0 - x0).abs() < 0.1 && (over.rect.1 - y0).abs() < 0.1);
+            assert!((over.rect.2 - (x1 - x0)).abs() < 0.1);
+            assert!((over.rect.3 - (y1 - y0)).abs() < 0.1);
+            assert!(at(&object) < at(&LinkTarget::Uri("https://shape.example".into())));
+            assert!(
+                sheets[0]
+                    .1
+                    .destinations
+                    .iter()
+                    .any(|(name, _)| name == "p:1")
+            );
+        });
+
+        // Those of a header and of a note, beside those of the body.
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Links", |edit| {
+                let linked = |edit: &mut Edit, name: &str| {
+                    let style = edit.document().styles().default_paragraph();
+                    let run = Run::with_attrs("Site", None, to(&format!("https://{name}.example")));
+                    Paragraph::from_runs(edit.new_id(), style, ParaAttrs::default(), [run])
+                };
+                let start = edit.document().start();
+                let at = edit.insert_text(start, "Body")?;
+                edit.set_character_attrs(start, at, &to("https://body.example"))?;
+                let id = edit.new_id();
+                let mark = CharAttrs {
+                    field: Some(Some(Field::NoteMark { note: id })),
+                    ..CharAttrs::default()
+                };
+                let after = edit.insert_text(at, &FIELD_CHARACTER.to_string())?;
+                edit.set_character_attrs(at, after, &mark)?;
+                let note = Note {
+                    id,
+                    mark: None,
+                    paragraphs: [linked(edit, "note")?].into(),
+                };
+                edit.set_note(id, Some(note))?;
+                let place = MarginPlace {
+                    kind: MarginKind::Header,
+                    pages: MarginPages::Default,
+                    field: MarginField::Left,
+                };
+                let header = linked(edit, "header")?;
+                edit.set_header_footer(place, vec![header])
+            })
+            .unwrap();
+        let editor = TextEditor::new(&DocumentView::new(), document);
+        let options = desk_render::PrintOptions::default();
+        let (sheets, _) = crate::export::sheets_and_outline(&editor, options, None);
+        let mut links: Vec<_> = sheets[0].1.links.iter().map(|l| &l.target).collect();
+        links.sort_by_key(|l| format!("{l:?}"));
+        let expected = ["body", "header", "note"]
+            .map(|name| LinkTarget::Uri(format!("https://{name}.example")));
+        assert_eq!(links, expected.iter().collect::<Vec<_>>());
+    });
+}

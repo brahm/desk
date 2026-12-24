@@ -180,6 +180,18 @@ The reference is the guides of
 - AC-33. ODF keeps this as `draw:auto-grow-height`. A file opens with the
   heights that it has, until the text of a box takes another height.
 
+### Links in a PDF (W173, T154, S202, B-315)
+
+- AC-34. The PDF of the three apps keeps the links of the text of the body,
+  the headers, the footers, the notes, the boxes, the shapes, the titles,
+  the captions and the cells. It keeps those of the objects themselves too,
+  inside a group and turned with it. Each link is over what shows it, and
+  the link of a text is over that of its object.
+- AC-35. A link to a page, a sheet or a slide goes to the top of its page
+  in the PDF. Next, Previous, First and Last Slide go to the slide that
+  they have from their own. A link that only the slideshow follows is left
+  out (D-179).
+
 ## Not known
 
 How iWork 16.0 shows the text of a turned object while it is edited, and
@@ -200,6 +212,9 @@ of a page, were not read (D-175).
 
 What Page Number shows in a text box of Numbers 16.0, and whether it is on
 in a cell, were not read (D-177).
+
+What iWork 16.0 writes in a PDF for a link to a sheet or a slide was not
+read (D-179).
 
 Keynote '09 made a new text box wider while it was typed in, up to the edge
 of the slide (KTXT-05). Whether iWork 16.0 does so was not read, nor what
