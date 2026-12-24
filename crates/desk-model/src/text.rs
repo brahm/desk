@@ -120,14 +120,14 @@ impl Run {
 
 /// Puts runs in normal form: no empty run, and neighbors with the same
 /// formatting joined.
-fn normalize(runs: impl IntoIterator<Item = Run>) -> Vector<Run> {
-    let mut out: Vector<Run> = Vector::new();
+fn normalize(runs: impl IntoIterator<Item = Run>) -> Arc<[Run]> {
+    let mut out: Vec<Run> = Vec::new();
     // The text of the last run, while runs of its format join it: joined
     // once, at the end, so that many small runs cost their length, not
     // its square.
     let mut joined: Option<String> = None;
-    let close = |out: &mut Vector<Run>, joined: &mut Option<String>| {
-        if let (Some(text), Some(last)) = (joined.take(), out.back_mut()) {
+    let close = |out: &mut Vec<Run>, joined: &mut Option<String>| {
+        if let (Some(text), Some(last)) = (joined.take(), out.last_mut()) {
             last.text = text.into();
         }
     };
@@ -135,7 +135,7 @@ fn normalize(runs: impl IntoIterator<Item = Run>) -> Vector<Run> {
         if run.is_empty() {
             continue;
         }
-        match out.back_mut() {
+        match out.last_mut() {
             Some(last) if last.same_format(&run) => {
                 joined
                     .get_or_insert_with(|| last.text.to_string())
@@ -143,12 +143,12 @@ fn normalize(runs: impl IntoIterator<Item = Run>) -> Vector<Run> {
             }
             _ => {
                 close(&mut out, &mut joined);
-                out.push_back(run);
+                out.push(run);
             }
         }
     }
     close(&mut out, &mut joined);
-    out
+    out.into()
 }
 
 /// A paragraph.
@@ -157,7 +157,9 @@ pub struct Paragraph {
     id: NodeId,
     style: StyleId,
     attrs: ParaAttrs,
-    runs: Vector<Run>,
+    /// In a block of their own size: a [`Vector`] takes room for 64, and a
+    /// document is mostly paragraphs of one run.
+    runs: Arc<[Run]>,
     len: usize,
 }
 
@@ -168,7 +170,7 @@ impl Paragraph {
             id,
             style,
             attrs: ParaAttrs::default(),
-            runs: Vector::new(),
+            runs: Arc::default(),
             len: 0,
         }
     }
@@ -181,7 +183,7 @@ impl Paragraph {
         runs: impl IntoIterator<Item = Run>,
     ) -> Result<Self, ModelError> {
         let runs = normalize(runs);
-        for run in &runs {
+        for run in &*runs {
             run.check()?;
         }
         let len = runs.iter().map(Run::len).sum();
@@ -227,7 +229,7 @@ impl Paragraph {
     /// The text of the paragraph, without formatting.
     pub fn text(&self) -> String {
         let mut text = String::with_capacity(self.len);
-        for run in &self.runs {
+        for run in &*self.runs {
             text.push_str(run.text());
         }
         text
@@ -239,7 +241,7 @@ impl Paragraph {
             return false;
         }
         let mut start = 0;
-        for run in &self.runs {
+        for run in &*self.runs {
             let end = start + run.len();
             if offset < end {
                 return run.text.is_char_boundary(offset - start);
@@ -266,7 +268,7 @@ impl Paragraph {
         self.check_range(&range)?;
         let mut out = Vec::new();
         let mut start = 0;
-        for run in &self.runs {
+        for run in &*self.runs {
             let end = start + run.len();
             let a = start.max(range.start);
             let b = end.min(range.end);
@@ -284,7 +286,7 @@ impl Paragraph {
     /// a comment joins it; at its ends it does not.
     pub fn format_at(&self, offset: usize) -> (Option<StyleId>, CharAttrs) {
         let mut start = 0;
-        for run in &self.runs {
+        for run in &*self.runs {
             let end = start + run.len();
             if offset <= end && (offset > start || start == 0) {
                 let mut attrs = run.attrs.without_field();
@@ -316,7 +318,7 @@ impl Paragraph {
         let mut removed = Vec::new();
         let mut after = Vec::new();
         let mut start = 0;
-        for run in &self.runs {
+        for run in &*self.runs {
             let end = start + run.len();
             if start < range.start {
                 before.push(run.slice(0..end.min(range.start) - start));
@@ -352,7 +354,7 @@ impl Paragraph {
     #[doc(hidden)]
     pub fn is_normalized(&self) -> bool {
         let mut previous: Option<&Run> = None;
-        for run in &self.runs {
+        for run in &*self.runs {
             if run.is_empty() || previous.is_some_and(|p| p.same_format(run)) {
                 return false;
             }
