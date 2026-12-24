@@ -18,9 +18,11 @@ text does not fit.
 - AC-2. The other boxes of the thread of the selected one have a thin outline
   of the same color.
 - AC-3. A selected text box in no thread has an empty circle above the middle
-  of its top edge. A click on it puts the box at the end of the last thread
-  of the document, or starts the first one, and the Inspector goes from
-  the Text tab to the Style tab.
+  of its top edge, and no other box has one. A click on it puts a new box at
+  the end of the thread that changed last. When none changed since the
+  document opened, the box goes in the last thread, or starts the first one.
+  A box that has text starts a thread of its own. The Inspector goes from the
+  Text tab to the Style tab.
 - AC-4. The word that a new text box is made with does not go in the thread.
 - AC-5. A click on the mark of the selected box opens a menu. It has the
   threads by their first words, with the current one checked, and New Thread.
@@ -30,8 +32,7 @@ text does not fit.
   checked. A choice moves the box to that place, and the text stays in the
   order it had.
 - AC-7. A square with a plus sign is on the bottom edge of an object whose
-  text does not fit. It shows while the object, or a box linked with it, is
-  selected or edited (OBJ-12).
+  text does not fit, whatever is selected (OBJ-12).
 - AC-8. A drag from the mark of the selected box resizes the box when it
   starts at the corner, and moves it otherwise, so that the eight handles
   work.
@@ -39,3 +40,5 @@ text does not fit.
 - AC-10. The context menu of a box in a thread has Select All Text Boxes in
   the Thread.
 - AC-11. A locked text box stays in its thread, and has no empty circle.
+- AC-12. No line joins the boxes of a thread. Show Connection Lines, which
+  Pages '09 has, shows one from each box to the next (VMI-03).

@@ -2264,10 +2264,10 @@ def inventory_commands(work):
         check("and the shape is saved square with the page (VMI-04)", True)
 
         activate("connection-lines")
-        wait_for("the lines to hide", lambda: action_state("connection-lines") == "false")
-        activate("connection-lines")
         wait_for("the lines to show", lambda: action_state("connection-lines") == "true")
-        check("Show Connection Lines hides and shows the lines of linked boxes (VMI-03)", True)
+        activate("connection-lines")
+        wait_for("the lines to hide", lambda: action_state("connection-lines") == "false")
+        check("Show Connection Lines shows and hides the lines of linked boxes (VMI-03)", True)
 
         # Back in the text, everything selected and then nothing.
         press("Escape")
