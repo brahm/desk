@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
@@ -688,6 +689,7 @@ def main():
     chosen_picture(work)
     chosen_movie(work)
     reduced_movie(work)
+    edited_recording(work)
     points_of_a_star(work)
     drawn_with_the_pen(work)
     editable_shape(work)
@@ -1929,6 +1931,68 @@ def points_of_a_star(work):
             lambda: saved_content(letter, r'desk:shape="star 7 3820"'),
         )
         check("the points of the star are saved (OBJ-11)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def recording(seconds):
+    """A sound as Record Audio writes one: a WAVE file that says what made
+    it. The machine of the tests has no microphone."""
+    chunks = [
+        (b"fmt ", struct.pack("<HHIIHH", 1, 1, 44_100, 88_200, 2, 16)),
+        (b"LIST", b"INFOISFT" + struct.pack("<I", 18) + b"Desk Record Audio\0"),
+        (b"data", struct.pack("<h", 9_000) * 44_100 * seconds),
+    ]
+    body = b"WAVE" + b"".join(id_ + struct.pack("<I", len(data)) + data for id_, data in chunks)
+    return b"RIFF" + struct.pack("<I", len(body)) + body
+
+
+def edited_recording(work):
+    """Edit Recording trims a recording with the handles of its waveform,
+    which the keys move, and the shorter sound is saved (W118, AC-18,
+    AC-20, AC-21)."""
+    sound = work / "greeting.wav"
+    sound.write_bytes(recording(3))
+    writer, app, letter = opened_without_portals(work, "Recording.odt")
+
+    def handle(name):
+        named = (n for n in walk(app) if n.get_name() == name and n.get_role() == Atspi.Role.SLIDER)
+        return next(filter(showing, named), None)
+
+    def sensitive(button):
+        return button.get_state_set().contains(Atspi.StateType.SENSITIVE)
+
+    try:
+        choose_file(app, sound)
+        edit = wait_for("Edit Recording", lambda: tab_shown(app, "movie", "Edit Recording"))
+        reveal(edit, "Recording.odt")
+        click_node(edit, "Recording.odt")
+        start = wait_for("the handle of the start", lambda: handle("Start"))
+        trim = showing_named(app, "Trim")
+        check("Trim waits for a part to be chosen", not sensitive(trim))
+        # The handle is narrow, and the extents count from inside the borders
+        # of the window.
+        box, (left, top) = extents(start), window_origin("Recording.odt")
+        click(left + box.x + box.width // 2 + 10, top + box.y + box.height // 2 + 10)
+        press("Page_Up")
+        wait_for("Trim, once a part is chosen", lambda: sensitive(trim))
+        value = Atspi.Value.get_current_value(handle("Start"))
+        check("the keys move the handle by a second", abs(value - 1) < 0.2)
+        trim.do_action(0)
+        wait_for("the whole recording again", lambda: not sensitive(trim))
+        showing_named(app, "Done").do_action(0)
+        wait_for("the window to close", lambda: handle("Start") is None)
+        press("ctrl+s")
+        wait_for(
+            "the saved recording",
+            lambda: saved_content(letter, r'<draw:plugin xlink:href="Media/object\d+\.wav"'),
+        )
+        with zipfile.ZipFile(letter) as package:
+            saved = package.read(next(n for n in package.namelist() if n.endswith(".wav")))
+        length = len(saved) / 88_200
+        check(f"the saved recording is shorter ({length:.1f} s)", 1.7 < length < 2.2)
+        check("it can be edited again", b"Desk Record Audio" in saved)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

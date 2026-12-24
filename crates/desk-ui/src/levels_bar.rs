@@ -13,6 +13,7 @@ use gtk::gdk;
 use gtk::prelude::*;
 
 use crate::formatting::labelled;
+use crate::grip::Grip;
 use crate::i18n::tr;
 
 /// The space at each side of the bar, so that a marker at an end shows
@@ -156,7 +157,7 @@ type Moved = Box<dyn Fn(Marker, Adjustments)>;
 /// The histogram and its markers.
 pub struct LevelsBar {
     root: gtk::Overlay,
-    markers: [gtk::DrawingArea; 3],
+    markers: [Grip; 3],
     shown: Cell<Adjustments>,
     dragged: Cell<Option<Marker>>,
     moved: RefCell<Option<Moved>>,
@@ -193,15 +194,7 @@ impl LevelsBar {
         content.append(&track);
         let root = gtk::Overlay::builder().child(&content).build();
         let markers = MARKERS.map(|marker| {
-            let area = gtk::DrawingArea::builder()
-                .content_width(MARKER)
-                .content_height(MARKER)
-                .focusable(true)
-                .accessible_role(gtk::AccessibleRole::Slider)
-                .tooltip_text(marker.name())
-                .css_classes(["desk-level"])
-                .build();
-            labelled(&area, &marker.name());
+            let area = Grip::new(&marker.name());
             area.set_draw_func(move |_, cr, _, _| draw_marker(cr, marker.color()));
             root.add_overlay(&area);
             area
@@ -243,11 +236,7 @@ impl LevelsBar {
         self.shown.set(a);
         for (marker, area) in MARKERS.iter().zip(&self.markers) {
             let (value, least, most) = marker.value(&a);
-            area.update_property(&[
-                gtk::accessible::Property::ValueMin(least),
-                gtk::accessible::Property::ValueMax(most),
-                gtk::accessible::Property::ValueNow(value),
-            ]);
+            area.say(value, (least, most));
         }
         self.root.queue_allocate();
     }
@@ -315,24 +304,18 @@ impl LevelsBar {
 
     fn connect_keys(self: &Rc<Self>) {
         for (marker, area) in MARKERS.into_iter().zip(&self.markers) {
-            let keys = gtk::EventControllerKey::new();
             let weak = Rc::downgrade(self);
-            keys.connect_key_pressed(move |_, key, _, _| {
-                let by = match key {
-                    gdk::Key::Left | gdk::Key::Down | gdk::Key::KP_Left | gdk::Key::KP_Down => -1.0,
-                    gdk::Key::Right | gdk::Key::Up | gdk::Key::KP_Right | gdk::Key::KP_Up => 1.0,
-                    gdk::Key::Page_Down => -10.0,
-                    gdk::Key::Page_Up => 10.0,
-                    gdk::Key::Home => -255.0,
-                    gdk::Key::End => 255.0,
-                    _ => return gtk::glib::Propagation::Proceed,
-                };
+            area.connect_stepped(move |steps| {
                 if let Some(this) = weak.upgrade() {
-                    this.change(marker, |a| marker.step(a, by));
+                    this.change(marker, |a| marker.step(a, steps));
                 }
-                gtk::glib::Propagation::Stop
             });
-            area.add_controller(keys);
+            let weak = Rc::downgrade(self);
+            area.connect_set(move |value| {
+                if let Some(this) = weak.upgrade() {
+                    this.change(marker, |a| marker.step(a, value - marker.value(a).0));
+                }
+            });
         }
     }
 

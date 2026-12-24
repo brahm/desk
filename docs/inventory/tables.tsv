@@ -165,7 +165,7 @@ T161	3.10 Objects: images, shapes, media	Edit points and curves	Equal	Equal in b
 T162	3.10 Objects: images, shapes, media	Lines and connections	Equal	Equal in both	-	In	Done	the window changes (D-008)	C2	Connections of Writer, with the ten line ends and the ten patterns of iWork 16.0
 T163	3.10 Objects: images, shapes, media	3D objects (USDZ)	Only 15	15.4	D-001	In	Done	-	C2	A 3D object on a sheet, turned by its handle and played, as in Desk Writer
 T164	3.10 Objects: images, shapes, media	Drawings (Apple Pencil)	Only 15	15.4	D-001	In	Done	-	C2	Freehand drawing on a sheet, with the tools of Desk Writer
-T165	3.10 Objects: images, shapes, media	Sound and video	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Sound and movie of Writer; recording and trimming are missing
+T165	3.10 Objects: images, shapes, media	Sound and video	Different	15.4	D-001	In	Done	-	C2	Sound and movie of Writer, with recording and trimming
 T166	3.10 Objects: images, shapes, media	Borders, picture frames, shadow, reflection, opacity	Equal	Equal in both	-	In	Started	the window changes (D-008)	C2	Object effects of Writer
 T167	3.10 Objects: images, shapes, media	Fill	Different	15.4	D-001	In	Started	the window changes (D-008)	C2	Fill of Writer
 T168	3.10 Objects: images, shapes, media	Object caption and title	Only 15	15.4	D-001	In	Missing	the window changes (D-008)	C2	Object caption and title

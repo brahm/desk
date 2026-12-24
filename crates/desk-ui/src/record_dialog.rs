@@ -1,11 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Record Audio of Insert in Pages 15.4 (W118): a button that records
-//! from the microphone and stops, how long and how loud, Preview to hear
-//! it, and Insert, which puts the sound on the page as a speaker.
+//! Record Audio of Insert, and Edit Recording of the Sound tab (W118,
+//! B-124-media), as the mockup `dialog-record-audio` draws them: the time,
+//! the waveform with its line and its two handles, and the buttons that
+//! play, record again, trim and delete.
 
 use std::cell::{Cell, RefCell};
+use std::ops::Range;
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -13,103 +15,350 @@ use adw::prelude::*;
 use desk_model::Media;
 use gtk::glib;
 
-use crate::i18n::{tr, trc};
-use crate::recorder::{Event, Recorder};
+use crate::formatting::labelled;
+use crate::i18n::tr;
+use crate::recorder::{self, Event, Recorder};
+use crate::waveform::{Mover, Waveform, clock};
 
-/// Minutes and seconds, as `1:05`.
-fn clock(duration: Duration) -> String {
-    let seconds = duration.as_secs();
-    format!("{}:{:02}", seconds / 60, seconds % 60)
-}
+/// How often the time and the line go on while it records or plays.
+const TICK: Duration = Duration::from_millis(50);
 
-/// The dialog, while it is open.
+/// What a button of the window does.
+type Act = fn(&Rc<Dialog>);
+
+/// What is recorded now, and the samples whose place it takes.
+type Recording = (Rc<Recorder>, Range<usize>);
+
+/// The window, while it is open.
 struct Dialog {
     dialog: adw::Dialog,
-    record: gtk::Button,
     time: gtk::Label,
-    level: gtk::LevelBar,
+    waveform: Rc<Waveform>,
+    /// The times of the two handles.
+    ends: [gtk::Label; 2],
     status: gtk::Label,
-    preview: gtk::Button,
-    insert: gtk::Button,
+    play: gtk::Button,
+    record: gtk::Button,
+    trim: gtk::Button,
+    delete: gtk::Button,
+    /// Insert, or Done.
+    accept: gtk::Button,
     source: String,
-    recorder: RefCell<Option<Rc<Recorder>>>,
-    recorded: RefCell<Option<Media>>,
-    player: RefCell<Option<gtk::MediaFile>>,
+    samples: RefCell<Vec<i16>>,
+    recording: RefCell<Option<Recording>>,
+    /// What plays, and where of the recording it started, in milliseconds.
+    player: RefCell<Option<(gtk::MediaFile, u32)>>,
     closed: Cell<bool>,
 }
 
 impl Dialog {
-    /// Shows that it records, or what it recorded.
-    fn show(&self) {
-        let recording = self.recorder.borrow().is_some();
-        let recorded = self.recorded.borrow().clone();
-        let (icon, label) = if recording {
-            ("media-playback-stop-symbolic", tr("Stop Recording"))
-        } else {
-            ("media-record-symbolic", tr("Start Recording"))
+    /// The window of Record Audio, or that of Edit Recording.
+    fn new(source: &str, samples: Vec<i16>, edits: bool) -> Rc<Self> {
+        let button = |label: String| {
+            gtk::Button::builder()
+                .label(label)
+                .use_underline(true)
+                .build()
         };
-        self.record.set_icon_name(icon);
-        self.record.set_tooltip_text(Some(&label));
-        self.record
-            .update_property(&[gtk::accessible::Property::Label(&label)]);
-        if !recording {
-            self.level.set_value(0.0);
+        let time = gtk::Label::builder()
+            .css_classes(["title-1", "numeric"])
+            .build();
+        let waveform = Waveform::new();
+        let ends = [gtk::Align::Start, gtk::Align::End].map(|side| {
+            gtk::Label::builder()
+                .halign(side)
+                .hexpand(true)
+                .css_classes(["numeric", "dimmed"])
+                .build()
+        });
+        let times = gtk::Box::builder().build();
+        for end in &ends {
+            times.append(end);
         }
-        self.preview.set_sensitive(!recording && recorded.is_some());
-        self.insert.set_sensitive(!recording && recorded.is_some());
-        if let (false, Some(media)) = (recording, &recorded) {
-            let length = Duration::from_millis(u64::from(media.duration.unwrap_or(0)));
-            self.time.set_label(&clock(length));
+        let status = gtk::Label::builder()
+            .wrap(true)
+            .visible(false)
+            .css_classes(["error"])
+            .build();
+        let (play, record) = (gtk::Button::new(), gtk::Button::new());
+        record.add_css_class("destructive-action");
+        let (trim, delete) = (button(tr("_Trim")), button(tr("_Delete")));
+        let commands = gtk::Box::builder()
+            .spacing(8)
+            .halign(gtk::Align::Center)
+            .build();
+        for button in [&play, &record, &trim, &delete] {
+            commands.append(button);
+        }
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(14)
+            .margin_top(12)
+            .margin_bottom(20)
+            .margin_start(20)
+            .margin_end(20)
+            .build();
+        for widget in [
+            time.upcast_ref::<gtk::Widget>(),
+            waveform.widget().upcast_ref(),
+            times.upcast_ref(),
+            status.upcast_ref(),
+            commands.upcast_ref(),
+        ] {
+            content.append(widget);
+        }
+        let cancel = button(tr("_Cancel"));
+        let (title, accept) = if edits {
+            (tr("Edit Recording"), button(tr("_Done")))
+        } else {
+            (tr("Record Audio"), button(tr("_Insert")))
+        };
+        accept.add_css_class("suggested-action");
+        let bar = adw::HeaderBar::builder()
+            .show_start_title_buttons(false)
+            .show_end_title_buttons(false)
+            .build();
+        bar.pack_start(&cancel);
+        bar.pack_end(&accept);
+        let view = adw::ToolbarView::builder().content(&content).build();
+        view.add_top_bar(&bar);
+        let dialog = adw::Dialog::builder()
+            .title(title)
+            .content_width(460)
+            .focus_widget(&record)
+            .child(&view)
+            .build();
+        {
+            let dialog = dialog.downgrade();
+            cancel.connect_clicked(move |_| {
+                if let Some(dialog) = dialog.upgrade() {
+                    dialog.close();
+                }
+            });
+        }
+        let this = Rc::new(Self {
+            dialog,
+            time,
+            waveform,
+            ends,
+            status,
+            play,
+            record,
+            trim,
+            delete,
+            accept,
+            source: source.to_owned(),
+            samples: RefCell::new(samples),
+            recording: RefCell::new(None),
+            player: RefCell::new(None),
+            closed: Cell::new(false),
+        });
+        this.show();
+        this.connect();
+        this
+    }
+
+    fn connect(self: &Rc<Self>) {
+        let buttons: [(&gtk::Button, Act); 4] = [
+            (&self.play, Self::toggle_playing),
+            (&self.record, Self::toggle_recording),
+            (&self.trim, |this| {
+                let kept = this.part();
+                this.samples.replace_with(|samples| samples[kept].to_vec());
+                this.show();
+            }),
+            (&self.delete, |this| {
+                let part = this.part();
+                this.samples.borrow_mut().drain(part);
+                this.show();
+            }),
+        ];
+        for (button, act) in buttons {
+            let weak = Rc::downgrade(self);
+            button.connect_clicked(move |_| {
+                if let Some(this) = weak.upgrade() {
+                    act(&this);
+                }
+            });
+        }
+        let weak = Rc::downgrade(self);
+        self.waveform.connect_moved(move |grip| {
+            if let Some(this) = weak.upgrade() {
+                // It played from where the line was.
+                if grip == Mover::Line {
+                    this.stop_playing();
+                }
+                this.refresh();
+            }
+        });
+        let weak = Rc::downgrade(self);
+        glib::timeout_add_local(TICK, move || {
+            let Some(this) = weak.upgrade().filter(|this| !this.closed.get()) else {
+                return glib::ControlFlow::Break;
+            };
+            this.go_on();
+            glib::ControlFlow::Continue
+        });
+    }
+
+    /// The samples between the handles.
+    fn part(&self) -> Range<usize> {
+        let (times, count) = (self.waveform.times(), self.samples.borrow().len());
+        let stop = if times.stop < times.length {
+            recorder::sample_at(times.stop)
+        } else {
+            count
+        };
+        recorder::sample_at(times.start).min(stop)..stop.min(count)
+    }
+
+    /// Shows what is recorded, whole, from its start.
+    fn show(&self) {
+        self.stop_playing();
+        let samples = self.samples.borrow();
+        self.waveform.show(
+            recorder::levels(&samples),
+            recorder::length_of(samples.len()),
+        );
+        drop(samples);
+        self.refresh();
+    }
+
+    /// Shows the times, and what each button does now.
+    fn refresh(&self) {
+        let recording = self.recording.borrow();
+        let times = self.waveform.times();
+        let recorded = times.length > 0;
+        let idle = recording.is_none();
+        let time = match &*recording {
+            Some((recorder, part)) => recorder::length_of(part.start)
+                .saturating_add(recorder.elapsed().as_millis() as u32),
+            None => self.waveform.line(),
+        };
+        self.time.set_label(&clock(time));
+        for (label, at) in self.ends.iter().zip([times.start, times.stop]) {
+            label.set_label(&if idle && recorded {
+                clock(at)
+            } else {
+                String::new()
+            });
+        }
+        let playing = self.player.borrow().is_some();
+        for (button, icon, label) in [
+            if playing {
+                (&self.play, "media-playback-pause-symbolic", tr("Pause"))
+            } else {
+                (&self.play, "media-playback-start-symbolic", tr("Play"))
+            },
+            if !idle {
+                (
+                    &self.record,
+                    "media-playback-stop-symbolic",
+                    tr("Stop Recording"),
+                )
+            } else if recorded {
+                (&self.record, "media-record-symbolic", tr("Record Again"))
+            } else {
+                (&self.record, "media-record-symbolic", tr("Start Recording"))
+            },
+        ] {
+            // Set again and again while it records, a tip would stay in the
+            // way of the pointer.
+            if button.tooltip_text().as_deref() != Some(&label) {
+                button.set_icon_name(icon);
+                button.set_tooltip_text(Some(&label));
+                labelled(button, &label);
+            }
+        }
+        self.trim.set_sensitive(idle && self.waveform.chooses());
+        for button in [&self.play, &self.delete, &self.accept] {
+            button.set_sensitive(idle && recorded);
         }
     }
 
-    /// Records, or stops recording.
-    fn toggle(self: &Rc<Self>) {
-        self.stop_preview();
-        if let Some(recorder) = self.recorder.borrow().clone() {
+    /// The time and the line go on while it records or plays.
+    fn go_on(&self) {
+        let at = self
+            .player
+            .borrow()
+            .as_ref()
+            .map(|(player, from)| from + played(player));
+        if let Some(at) = at {
+            self.waveform.set_line(at);
+        }
+        if at.is_some() || self.recording.borrow().is_some() {
+            self.refresh();
+        }
+    }
+
+    /// Records in the place of the part between the handles or, when they
+    /// choose none, of what follows the line; or stops recording.
+    fn toggle_recording(self: &Rc<Self>) {
+        self.stop_playing();
+        if let Some((recorder, _)) = &*self.recording.borrow() {
             recorder.stop();
-            self.record.set_sensitive(false);
             return;
         }
+        let part = if self.waveform.chooses() {
+            self.part()
+        } else {
+            let (line, count) = (self.waveform.line(), self.samples.borrow().len());
+            let end = line >= self.waveform.times().length;
+            (if end {
+                count
+            } else {
+                recorder::sample_at(line)
+            })..count
+        };
         let weak = Rc::downgrade(self);
         let started = Recorder::start(&self.source, move |event| {
             let Some(this) = weak.upgrade() else { return };
             match event {
-                Event::Level(level) => {
-                    this.level.set_value(level);
-                    if let Some(recorder) = &*this.recorder.borrow() {
-                        this.time.set_label(&clock(recorder.elapsed()));
-                    }
-                }
+                Event::Level(level) => this.hear(level),
                 Event::Done(result) => this.done(result),
             }
         });
         match started {
             Ok(recorder) => {
-                self.recorder.replace(Some(recorder));
                 self.status.set_visible(false);
-                self.time.set_label(&clock(Duration::ZERO));
+                let before = recorder::levels(&self.samples.borrow()[..part.start]);
+                self.waveform.record(before);
+                self.recording.replace(Some((recorder, part)));
+            }
+            Err(error) => self.fail(&error),
+        }
+        self.refresh();
+    }
+
+    /// Shows how loud what it records is; it stops when the recording is as
+    /// long as one may be.
+    fn hear(&self, level: f64) {
+        self.waveform.push(level);
+        if let Some((recorder, part)) = &*self.recording.borrow() {
+            let kept = self.samples.borrow().len() - part.len();
+            let kept = Duration::from_millis(recorder::length_of(kept).into());
+            if kept + recorder.elapsed() >= recorder::LONGEST {
+                recorder.stop();
+            }
+        }
+    }
+
+    /// Takes what was recorded. The line stands at its start, to hear it.
+    fn done(&self, result: Result<Vec<i16>, String>) {
+        let Some((_, part)) = self.recording.take() else {
+            return;
+        };
+        let from = recorder::length_of(part.start);
+        match result {
+            Ok(new) if new.is_empty() => self.fail(&tr("Nothing was recorded")),
+            Ok(new) => {
+                self.samples.borrow_mut().splice(part, new);
             }
             Err(error) => self.fail(&error),
         }
         self.show();
-    }
-
-    /// Takes what was recorded.
-    fn done(&self, result: Result<Vec<u8>, String>) {
-        self.recorder.replace(None);
-        self.record.set_sensitive(true);
-        match result {
-            Ok(bytes) => match Media::from_bytes(bytes.clone()) {
-                Some(mut media) => {
-                    media.duration = crate::recorder::wave_length(&bytes);
-                    self.recorded.replace(Some(media));
-                }
-                None => self.fail(&tr("Nothing was recorded")),
-            },
-            Err(error) => self.fail(&error),
-        }
-        self.show();
+        self.waveform.set_line(from);
+        self.refresh();
     }
 
     fn fail(&self, error: &str) {
@@ -118,26 +367,39 @@ impl Dialog {
         self.status.set_visible(true);
     }
 
-    /// Plays what was recorded, or stops playing it.
-    fn preview(self: &Rc<Self>) {
-        if self.stop_preview() {
-            return;
+    /// Plays from the line, or from the start when the line is at the end;
+    /// or pauses.
+    fn toggle_playing(self: &Rc<Self>) {
+        if !self.stop_playing() {
+            let line = self.waveform.line();
+            let from = if line < self.waveform.times().length {
+                line
+            } else {
+                0
+            };
+            let rest = recorder::wave(&self.samples.borrow()[recorder::sample_at(from)..]);
+            let player = Media::from_bytes(rest)
+                .as_ref()
+                .and_then(crate::media::stream_of);
+            if let Some(player) = player {
+                self.play_out(player, from);
+            }
         }
-        let Some(player) = self
-            .recorded
-            .borrow()
-            .as_ref()
-            .and_then(crate::media::stream_of)
-        else {
-            return;
-        };
-        // At the end of the sound, or when it cannot play, the button
-        // offers Preview again; a player stopped before no longer counts.
+        self.refresh();
+    }
+
+    fn play_out(self: &Rc<Self>, player: gtk::MediaFile, from: u32) {
+        // A player stopped before no longer counts.
         let weak = Rc::downgrade(self);
         let done = move |player: &gtk::MediaFile| {
             let Some(this) = weak.upgrade() else { return };
-            if this.player.borrow().as_ref() == Some(player) {
-                this.stop_preview();
+            let current = this.player.borrow().as_ref().map(|(p, _)| p.clone());
+            if current.as_ref() == Some(player) {
+                this.stop_playing();
+                if player.is_ended() {
+                    this.waveform.set_line(u32::MAX);
+                }
+                this.refresh();
             }
         };
         let ended = done.clone();
@@ -152,179 +414,268 @@ impl Dialog {
             }
         });
         player.play();
-        // The button stops the preview; the "Stop" of a movie is where it
-        // ends.
-        self.preview.set_label(&trc("recording", "Stop"));
-        self.player.replace(Some(player));
+        self.player.replace(Some((player, from)));
     }
 
-    /// Stops the preview; whether one was playing.
-    fn stop_preview(&self) -> bool {
-        self.preview.set_label(&tr("Preview"));
-        match self.player.take() {
-            Some(player) => {
-                crate::media::let_go(&player);
-                true
-            }
-            None => false,
+    /// Stops playing; whether it played.
+    fn stop_playing(&self) -> bool {
+        let player = self.player.take();
+        if let Some((player, _)) = &player {
+            crate::media::let_go(player);
         }
+        player.is_some()
     }
+
+    /// Calls `accepted` with the samples when Insert or Done is pressed.
+    fn connect_accepted(self: &Rc<Self>, accepted: impl Fn(&[i16]) + 'static) {
+        let weak = Rc::downgrade(self);
+        self.accept.connect_clicked(move |_| {
+            let Some(this) = weak.upgrade() else { return };
+            accepted(&this.samples.take());
+            this.dialog.close();
+        });
+    }
+
+    /// Opens the window over `parent`. What is recorded and not inserted
+    /// goes with it, and it keeps the rest until it closes.
+    fn present(self: Rc<Self>, parent: &impl IsA<gtk::Widget>) {
+        let keep = RefCell::new(Some(self.clone()));
+        self.dialog.connect_closed(move |_| {
+            let Some(this) = keep.take() else { return };
+            this.closed.set(true);
+            this.stop_playing();
+            if let Some((recorder, _)) = this.recording.take() {
+                recorder.cancel();
+            }
+        });
+        self.dialog.present(Some(parent));
+    }
+}
+
+/// How long a player has played, in milliseconds.
+fn played(player: &gtk::MediaFile) -> u32 {
+    u32::try_from(player.timestamp() / 1000).unwrap_or(0)
+}
+
+/// The sound of a recording. It has the name that iWork gives it.
+pub(crate) fn recorded(samples: &[i16]) -> Option<Media> {
+    let mut media = Media::from_bytes(recorder::wave(samples))?;
+    media.duration = Some(recorder::length_of(samples.len()));
+    media.name = Some(format!("{}.wav", tr("Audio Recording")).into());
+    Some(media)
+}
+
+/// A sound with the samples of `new` in the place of its own. What was
+/// trimmed in the pane was a part of the recording that it was.
+fn changed(media: &Media, new: &[i16]) -> Option<Media> {
+    let mut media = media.with_data(recorder::wave(new))?;
+    media.duration = Some(recorder::length_of(new.len()));
+    (media.start, media.stop) = (0, None);
+    Some(media)
 }
 
 /// Opens Record Audio over `parent`, recording from `source`, as
 /// [`crate::recorder::MICROPHONE`]; Insert calls `insert` with the sound.
-pub fn open(parent: &impl IsA<gtk::Widget>, source: &str, on_insert: impl Fn(Media) + 'static) {
-    let record = gtk::Button::builder()
-        .icon_name("media-record-symbolic")
-        .halign(gtk::Align::Center)
-        .width_request(64)
-        .height_request(64)
-        .css_classes(["circular", "destructive-action"])
-        .build();
-    let time = gtk::Label::builder()
-        .label(clock(Duration::ZERO))
-        .css_classes(["title-1", "numeric"])
-        .build();
-    let level = gtk::LevelBar::builder()
-        .min_value(0.0)
-        .max_value(1.0)
-        .build();
-    level.update_property(&[gtk::accessible::Property::Label(&tr("Loudness"))]);
-    let status = gtk::Label::builder()
-        .wrap(true)
-        .visible(false)
-        .css_classes(["error"])
-        .build();
-    let hint = gtk::Label::builder()
-        .label(tr("Records from the microphone of the computer"))
-        .wrap(true)
-        .css_classes(["dim-label"])
-        .build();
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(12)
-        .margin_top(18)
-        .margin_bottom(18)
-        .margin_start(18)
-        .margin_end(18)
-        .build();
-    for widget in [
-        record.upcast_ref::<gtk::Widget>(),
-        time.upcast_ref(),
-        level.upcast_ref(),
-        hint.upcast_ref(),
-        status.upcast_ref(),
-    ] {
-        content.append(widget);
-    }
-    let preview = gtk::Button::builder()
-        .label(tr("Preview"))
-        .sensitive(false)
-        .build();
-    let insert = gtk::Button::builder()
-        .label(tr("_Insert"))
-        .use_underline(true)
-        .sensitive(false)
-        .css_classes(["suggested-action"])
-        .build();
-    let footer = gtk::Box::builder()
-        .spacing(6)
-        .halign(gtk::Align::End)
-        .margin_start(18)
-        .margin_end(18)
-        .margin_bottom(18)
-        .build();
-    footer.append(&preview);
-    footer.append(&insert);
-    let view = adw::ToolbarView::new();
-    view.add_top_bar(&adw::HeaderBar::new());
-    view.set_content(Some(&content));
-    view.add_bottom_bar(&footer);
-    let dialog = adw::Dialog::builder()
-        .title(tr("Record Audio"))
-        .content_width(320)
-        .child(&view)
-        .build();
-    let this = Rc::new(Dialog {
-        dialog,
-        record,
-        time,
-        level,
-        status,
-        preview,
-        insert,
-        source: source.to_owned(),
-        recorder: RefCell::new(None),
-        recorded: RefCell::new(None),
-        player: RefCell::new(None),
-        closed: Cell::new(false),
+pub fn open(parent: &impl IsA<gtk::Widget>, source: &str, insert: impl Fn(Media) + 'static) {
+    let dialog = Dialog::new(source, Vec::new(), false);
+    dialog.connect_accepted(move |samples| {
+        if let Some(media) = recorded(samples) {
+            insert(media);
+        }
     });
-    this.show();
-    {
-        let weak = Rc::downgrade(&this);
-        this.record.connect_clicked(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.toggle();
-            }
-        });
+    dialog.present(parent);
+}
+
+/// Opens Edit Recording over `parent` for a sound that Record Audio made,
+/// recording from `source`; Done calls `change` with the changed sound,
+/// when it did change.
+pub fn edit(
+    parent: &impl IsA<gtk::Widget>,
+    source: &str,
+    media: Media,
+    change: impl Fn(Media) + 'static,
+) {
+    if let Some(dialog) = editing(source, media, change) {
+        dialog.present(parent);
     }
-    {
-        let weak = Rc::downgrade(&this);
-        this.preview.connect_clicked(move |_| {
-            if let Some(this) = weak.upgrade() {
-                this.preview();
-            }
-        });
-    }
-    {
-        let weak = Rc::downgrade(&this);
-        this.insert.connect_clicked(move |_| {
-            let Some(this) = weak.upgrade() else { return };
-            this.stop_preview();
-            if let Some(media) = this.recorded.take() {
-                on_insert(media);
-            }
-            this.dialog.close();
-        });
-    }
-    {
-        // What is recorded and not inserted goes with the dialog, which
-        // keeps the rest until it closes.
-        let keep = RefCell::new(Some(this.clone()));
-        this.dialog.clone().connect_closed(move |_| {
-            let Some(this) = keep.take() else { return };
-            this.closed.set(true);
-            this.stop_preview();
-            if let Some(recorder) = this.recorder.take() {
-                recorder.cancel();
-            }
-            this.recorded.replace(None);
-        });
-    }
-    // While it records, the time goes on between the levels.
-    {
-        let weak = Rc::downgrade(&this);
-        glib::timeout_add_local(Duration::from_millis(250), move || {
-            let Some(this) = weak.upgrade().filter(|this| !this.closed.get()) else {
-                return glib::ControlFlow::Break;
-            };
-            if let Some(recorder) = &*this.recorder.borrow() {
-                this.time.set_label(&clock(recorder.elapsed()));
-            }
-            glib::ControlFlow::Continue
-        });
-    }
-    this.dialog.present(Some(parent));
+}
+
+/// The window of Edit Recording; none for a sound of another kind.
+fn editing(source: &str, media: Media, change: impl Fn(Media) + 'static) -> Option<Rc<Dialog>> {
+    let samples = recorder::samples_of(&media)?;
+    let dialog = Dialog::new(source, samples, true);
+    dialog.connect_accepted(move |samples| {
+        let same = recorder::samples_of(&media).is_some_and(|old| old == samples);
+        if let Some(media) = changed(&media, samples).filter(|_| !same) {
+            change(media);
+        }
+    });
+    Some(dialog)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// A microphone that hears a tone of `tenths` tenths of a second.
+    fn tone(tenths: u32) -> String {
+        format!("audiotestsrc num-buffers={tenths} samplesperbuffer=4410")
+    }
+
+    fn wait(until: impl Fn() -> bool) {
+        crate::optimize::tests::wait(until);
+    }
+
+    /// Samples that say where in the recording they were: a second of
+    /// ones, a second of twos and so on.
+    fn seconds(count: i16) -> Vec<i16> {
+        (1..=count).flat_map(|s| vec![s; 44_100]).collect()
+    }
+
+    /// Which seconds of [`seconds`] are left, with a 0 for what is new.
+    fn left(dialog: &Dialog) -> Vec<i16> {
+        let mut out: Vec<i16> = dialog
+            .samples
+            .borrow()
+            .iter()
+            .map(|&s| if (1..=9).contains(&s) { s } else { 0 })
+            .collect();
+        out.dedup();
+        out
+    }
+
     #[test]
-    fn w118_the_time_recorded_shows_in_minutes_and_seconds() {
-        assert_eq!(clock(Duration::from_millis(900)), "0:00");
-        assert_eq!(clock(Duration::from_secs(65)), "1:05");
-        assert_eq!(clock(Duration::from_secs(600)), "10:00");
+    fn ac15_to_ac17_a_recording_is_made_and_played() {
+        crate::with_gtk(|| {
+            let dialog = Dialog::new(&tone(5), Vec::new(), false);
+            let able = |d: &Dialog| {
+                [&d.play, &d.record, &d.trim, &d.delete, &d.accept].map(|b| b.is_sensitive())
+            };
+            // Nothing is recorded yet.
+            assert_eq!(able(&dialog), [false, true, false, false, false]);
+            assert_eq!(dialog.time.label(), "00:00.0");
+            assert_eq!(dialog.ends[1].label(), "");
+            dialog.record.emit_clicked();
+            assert_eq!(dialog.record.tooltip_text().unwrap(), "Stop Recording");
+            assert_eq!(able(&dialog), [false, true, false, false, false]);
+            wait(|| dialog.recording.borrow().is_none());
+            // The levels that came while it recorded are those of its samples.
+            assert_eq!(dialog.waveform.count(), 25);
+            assert_eq!(able(&dialog), [true, true, false, true, true]);
+            assert_eq!(dialog.record.tooltip_text().unwrap(), "Record Again");
+            assert_eq!(dialog.time.label(), "00:00.0");
+            assert_eq!(
+                dialog.ends.each_ref().map(|e| e.label().to_string()),
+                ["00:00.0", "00:00.5"]
+            );
+            // It plays from the line to its end, and then from its start.
+            dialog.waveform.press(200);
+            assert_eq!(dialog.time.label(), "00:00.2");
+            dialog.play.emit_clicked();
+            assert_eq!(dialog.play.tooltip_text().unwrap(), "Pause");
+            wait(|| dialog.player.borrow().is_none());
+            assert_eq!(dialog.time.label(), "00:00.5");
+            assert_eq!(dialog.play.tooltip_text().unwrap(), "Play");
+            dialog.play.emit_clicked();
+            assert_eq!(dialog.player.borrow().as_ref().unwrap().1, 0);
+            // A press elsewhere stops it there.
+            dialog.waveform.press(100);
+            assert!(dialog.player.borrow().is_none());
+            assert_eq!(dialog.time.label(), "00:00.1");
+        });
+    }
+
+    #[test]
+    fn ac18_the_handles_choose_what_is_trimmed_deleted_and_recorded_again() {
+        crate::with_gtk(|| {
+            let of = |count| Dialog::new(&tone(3), seconds(count), false);
+            let dialog = of(5);
+            dialog.waveform.choose(1_000, 4_000);
+            assert!(dialog.trim.is_sensitive());
+            assert_eq!(dialog.ends[0].label(), "00:01.0");
+            dialog.trim.emit_clicked();
+            assert_eq!(left(&dialog), [2, 3, 4]);
+            assert_eq!(dialog.ends[1].label(), "00:03.0");
+            assert!(!dialog.trim.is_sensitive());
+            dialog.waveform.choose(1_000, 2_000);
+            dialog.delete.emit_clicked();
+            assert_eq!(left(&dialog), [2, 4]);
+            // With the handles at the ends, all of it goes.
+            dialog.delete.emit_clicked();
+            assert!(left(&dialog).is_empty() && !dialog.accept.is_sensitive());
+
+            // What is recorded takes the place of the part, of any length.
+            let dialog = of(4);
+            dialog.waveform.choose(1_000, 3_000);
+            dialog.record.emit_clicked();
+            wait(|| dialog.recording.borrow().is_none());
+            assert_eq!(left(&dialog), [1, 0, 4]);
+            assert_eq!(dialog.samples.borrow().len(), 2 * 44_100 + 13_230);
+            assert_eq!(dialog.time.label(), "00:01.0");
+            // With none chosen, it takes the place of what follows the line.
+            let dialog = of(4);
+            dialog.waveform.press(2_000);
+            dialog.record.emit_clicked();
+            wait(|| dialog.recording.borrow().is_none());
+            assert_eq!(left(&dialog), [1, 2, 0]);
+            // At the end, it goes on.
+            dialog.waveform.press(u32::MAX);
+            dialog.record.emit_clicked();
+            wait(|| dialog.recording.borrow().is_none());
+            assert_eq!(dialog.samples.borrow().len(), 2 * 44_100 + 2 * 13_230);
+        });
+    }
+
+    #[test]
+    fn ac18_a_microphone_that_fails_leaves_the_recording() {
+        crate::with_gtk(|| {
+            let dialog = Dialog::new("nosuchsource", seconds(2), false);
+            dialog.record.emit_clicked();
+            assert!(dialog.status.is_visible() && dialog.recording.borrow().is_none());
+            assert_eq!(left(&dialog), [1, 2]);
+        });
+    }
+
+    #[test]
+    fn ac19_and_ac20_a_recording_has_its_name_and_a_changed_one_keeps_the_rest() {
+        let mut media = recorded(&seconds(3)).unwrap();
+        assert_eq!(media.name.as_deref(), Some("Audio Recording.wav"));
+        assert_eq!(media.duration, Some(3_000));
+        (media.volume, media.start, media.stop) = (40, 500, Some(2_500));
+        media.description = Some("A greeting".into());
+        let new = changed(&media, &seconds(1)).unwrap();
+        assert_eq!(new.duration, Some(1_000));
+        assert_eq!((new.start, new.stop, new.volume), (0, None, 40));
+        assert_eq!(
+            (&new.name, &new.description),
+            (&media.name, &media.description)
+        );
+        assert!(recorder::is_recording(&new));
+    }
+
+    #[test]
+    fn ac20_done_gives_the_changed_recording_and_nothing_when_it_is_as_it_was() {
+        crate::with_gtk(|| {
+            let media = recorded(&seconds(3)).unwrap();
+            let given = Rc::new(RefCell::new(Vec::new()));
+            let edit = |media: &Media| {
+                let given = given.clone();
+                editing("", media.clone(), move |new| given.borrow_mut().push(new))
+            };
+            let shown = |media: &Media| {
+                let dialog = edit(media).unwrap();
+                dialog.clone().present(&gtk::Box::default());
+                dialog
+            };
+            shown(&media).accept.emit_clicked();
+            assert!(given.borrow().is_empty());
+            let dialog = shown(&media);
+            dialog.waveform.choose(1_000, 2_000);
+            dialog.delete.emit_clicked();
+            dialog.accept.emit_clicked();
+            assert_eq!(given.borrow()[0].duration, Some(2_000));
+            let other = Media::from_bytes(b"ID3\x04\0\0\0\0\0\0sound".to_vec()).unwrap();
+            assert!(edit(&other).is_none());
+        });
     }
 }
