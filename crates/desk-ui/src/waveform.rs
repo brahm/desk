@@ -72,13 +72,14 @@ pub fn clock(ms: u32) -> String {
 }
 
 /// How loud each of the bars that fill `width` is: the levels spread over
-/// all of them or, of one that records, the last ones at their pace.
+/// all of them or, of one that records, the last ones at their pace, up to
+/// the line in the middle.
 fn bars(levels: &[f64], width: f64, records: bool) -> Vec<f64> {
     let count = (width / STEP) as usize;
     let loudest = |levels: &[f64]| levels.iter().copied().fold(0.0, f64::max);
     if records {
         let bars: Vec<f64> = levels.chunks(LEVELS_A_BAR).map(loudest).collect();
-        return bars[bars.len().saturating_sub(count)..].to_vec();
+        return bars[bars.len().saturating_sub(count / 2)..].to_vec();
     }
     if levels.is_empty() {
         return Vec::new();
@@ -330,8 +331,16 @@ impl Waveform {
             let _ = cr.fill();
         }
         let bars = bars(&self.levels.borrow(), width, records);
+        // While it records, the line stays in the middle, and the waveform
+        // starts at it and goes by to the left, as in Pages 16.0 (D-156).
+        let middle = (width / 2.0 / STEP).floor() * STEP;
+        let left = if records {
+            middle - bars.len() as f64 * STEP
+        } else {
+            0.0
+        };
         for (bar, level) in bars.iter().enumerate() {
-            let x = bar as f64 * STEP + (STEP - BAR) / 2.0;
+            let x = left + bar as f64 * STEP + (STEP - BAR) / 2.0;
             let tall = (level * (height - 8.0)).max(BAR);
             cr.rectangle(x, (height - tall) / 2.0, BAR, tall);
             if records || (start..stop).contains(&x) {
@@ -342,8 +351,7 @@ impl Waveform {
             let _ = cr.fill();
         }
         if records {
-            let x = (bars.len() as f64 * STEP).min(width - BAR);
-            cr.rectangle(x, 0.0, BAR, height);
+            cr.rectangle(middle, 0.0, BAR, height);
             cr.set_source_rgb(LINE.0, LINE.1, LINE.2);
             let _ = cr.fill();
         }
@@ -429,9 +437,9 @@ mod tests {
         assert_eq!(bars(&[0.2, 0.4], 40.0, false).len(), 10);
         assert!(bars(&[], 40.0, false).is_empty());
         // While it records, a bar is a tenth of a second, and the last
-        // ones show.
+        // ones show, up to the middle.
         assert_eq!(bars(&levels[..12], 400.0, true), [0.1, 0.1, 0.1]);
         let going = bars(&levels, 400.0, true);
-        assert_eq!((going.len(), going[99]), (100, 0.9));
+        assert_eq!((going.len(), going[49]), (50, 0.9));
     }
 }

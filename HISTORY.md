@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Act among the objects of a group as iWork 16.0 does (#580)
 * Play media and place objects as Pages 16.0 was read to (#579)
 * Put comments on the sheet or the slide itself (#578)
 * Bring the comments to Desk Tables and Desk Slides (#577)

@@ -65,23 +65,26 @@ On the page (mockups 206 and 208, D-138):
   the bottom and at the corner between them. A movie that stays on the page
   has eight.
 
-Record Audio and Edit Recording (mockups 271 and 208, D-139):
+Record Audio and Edit Recording (mockups 271 and 208, D-139, D-156):
 
 - AC-15. Record Audio, in Insert, opens a window with Cancel at the start and
   Insert at the end. It has the time, `00:00.0`, an empty waveform, and Play,
   Start Recording, Trim and Delete, of which only Start Recording is on.
-- AC-16. While it records, the time goes on, the waveform grows and then goes
-  by with a red line at its end, and Stop Recording takes the place of Start
+- AC-16. While it records, the time goes on, the waveform goes by to the left
+  of a red line in the middle, and Stop Recording takes the place of Start
   Recording. It stops by itself when the recording is one hour long.
 - AC-17. After it, the waveform is whole, with a handle at each end, their
-  times under it, and a red line where it plays. The time is that of the line.
+  times under it, and a red line, first at the end of what was recorded and
+  then where it plays. The time is that of the line.
   A press on the waveform moves the line. Play plays from the line, or from
   the start when the line is at the end, and is Pause while it plays.
 - AC-18. The handles choose a part. Trim keeps the part, and Delete takes it
   out, or all of the recording when they are at its ends. Record Again puts
   what it records in the place of the part. With the handles at the ends, it
-  records in the place of what follows the line. A microphone that fails says
-  so, and leaves the recording as it was.
+  records in the place of what follows the line. After Delete, the line
+  stands where the rest was joined. Ctrl+Z and Ctrl+Shift+Z undo and redo
+  each of these in the window, but not while it records. A microphone that
+  fails says so, and leaves the recording as it was.
 - AC-19. Insert puts the recording on the page, the sheet or the slide, as a
   sound with the name Audio Recording. Cancel leaves the document alone. It
   stays a file that Desk can edit, also when the preference makes the movies
@@ -120,8 +123,5 @@ Reduce File Size and the Media Browser:
 
 - Start Movie on Click and Play Movie Across Slides come with the slideshow,
   which is what follows them (B-291, S4).
-- What Record Audio of iWork 16.0 does where its guide does not say, read on
-  the Mac: how long a part recorded again may be, where the line goes after a
-  recording, and how the waveform goes by (B-293, C2).
 - Reapply Slide Layout to Object, in the menus of Desk Slides, comes with the
   layouts of slides (S1).

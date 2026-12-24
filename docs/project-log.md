@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Act among the objects of a group as iWork 16.0 does (#580)
+
+##### What this changes
+
+Pages and Keynote 16.0 were read on the Mac with an object of a group selected, and Desk now does what they do.
+
+- The four order commands move the object among those of its group. Group makes a group inside the group, and Ungroup breaks it.
+- Escape selects nothing. Before, it selected the group, which Ctrl+Return still does.
+- On a sheet and on a slide, a copy of the object stays in the group, 10 points away, and the group grows. In a document of pages it goes on the page, 10 points from the object.
+- The text and the captions of the objects of a flipped group are no longer mirrored.
+- Duplicate of an object of a group that is in the text now makes a copy, after the group. Before, it did nothing.
+
+##### Inventory rows and decisions
+
+- D-155, by Brahm: the drawings that iWork makes on an iPhone or an iPad are out of scope. S105 is done, and B-158 and B-299 are closed.
+- B-278 and B-306 are closed. B-277 has one more thing to do in C3: Tab goes into the text of the object in a text document.
+- `docs/specs/B-124-arrange.md` (AC-18 to AC-20) and `docs/specs/SF-69-accessibility.md` (AC-7) say what was read.
+
+##### Decisions assumed
+
+- D-154: Desk Tables follows Keynote for the copies, as Numbers was not read. Pages puts a copy where the object is in the group, counted from the corner of the page. It looks like a defect of Pages, and Desk does not follow it. The text of a flipped group follows that of a flipped shape, which was not read either.
+
+##### How it was tested
+
+- The orders, Group, Ungroup, Duplicate, Copy and Paste inside a group that is turned are tested on a page, a sheet and a slide.
+- The copy of an object of a group in the text, and the text of a flipped group, have a test each.
+- The unit tests, the interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Low. It changes what the commands do with an object of a group selected, and how a flipped group is drawn.
+
+##### Left undone
+
+- Tab into the text of an object of a group moves from C2 to C3 (B-277).
+- Original Size of a drawing, which mockup 217 draws, is not built (D-155).
+
+##### Records updated
+
+The specifications, the decisions, the inventory, the surveys, the backlog, the plan of C2, and the records of the pull request before.
+
 #### Play media and place objects as Pages 16.0 was read to (#579)
 
 ##### What this changes
