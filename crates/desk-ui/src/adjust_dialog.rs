@@ -128,22 +128,32 @@ fn selected(editor: &TextEditor) -> Option<(Picture, Adjustments)> {
     }
 }
 
-/// Enhance: sets the exposure and the saturation of the selected image from
-/// its colors, as the other adjustments leave them.
+/// Enhance, on and off: it brightens and colors the selected image by its
+/// own colors, and leaves the values of the sliders (D-162).
 pub(crate) fn enhance(editor: &TextEditor) {
     let Some((picture, adjust)) = selected(editor) else {
         return;
     };
-    let others = Adjustments {
-        exposure: 0,
-        saturation: 0,
-        ..adjust
+    let enhance = match adjust.enhance {
+        Some(_) => None,
+        None => match desk_render::histogram(&picture, Adjustments::default()) {
+            Some(histogram) => Some(Adjustments::enhancement(&histogram)),
+            None => return,
+        },
     };
-    if let Some(histogram) = desk_render::histogram(&picture, others) {
-        editor.set_object("Enhance", |object| {
-            object.picture.adjust = object.picture.adjust.enhanced(&histogram);
-        });
-    }
+    editor.set_object("Enhance", |object| object.picture.adjust.enhance = enhance);
+}
+
+/// Shows in its row whether Enhance is on, by a check mark at its end.
+pub(crate) fn show_enhanced(row: &adw::ButtonRow, a: &Adjustments) {
+    let on = a.enhance.is_some();
+    row.set_end_icon_name(on.then_some("object-select-symbolic"));
+    let pressed = match on {
+        true => gtk::AccessibleTristate::True,
+        false => gtk::AccessibleTristate::False,
+    };
+    let widget: &gtk::Widget = row.upcast_ref();
+    widget.update_state(&[gtk::accessible::State::Pressed(pressed)]);
 }
 
 /// Reset Image: takes every adjustment off the selected image.
@@ -171,6 +181,7 @@ pub(crate) struct Content {
     levels: Rc<LevelsBar>,
     auto_levels: gtk::Button,
     rows: Vec<Rc<SliderRow>>,
+    enhance: adw::ButtonRow,
     reset: adw::ButtonRow,
 }
 
@@ -197,8 +208,9 @@ impl Content {
             adjustments.add(row.row());
         }
         let reset = button(&tr("Reset Image"), editor, reset);
+        let enhance = button(&tr("Enhance"), editor, enhance);
         let actions = adw::PreferencesGroup::new();
-        actions.add(&button(&tr("Enhance"), editor, enhance));
+        actions.add(&enhance);
         actions.add(&reset);
         let page = adw::PreferencesPage::new();
         for group in [&top, &adjustments, &actions] {
@@ -210,6 +222,7 @@ impl Content {
             levels,
             auto_levels,
             rows,
+            enhance,
             reset,
         });
         // The levels are set by the marker that moves alone.
@@ -243,6 +256,7 @@ impl Content {
         for (slider, row) in SLIDERS.iter().zip(&self.rows) {
             slider.show(row, a);
         }
+        show_enhanced(&self.enhance, a);
         self.reset.set_sensitive(!a.is_none());
     }
 }
@@ -347,13 +361,22 @@ mod tests {
             window.levels.drag(Marker::Black, 20.0);
             window.levels.drag(Marker::Middle, 90.0);
             let a = adjust(&editor);
-            assert_eq!((a.black, a.middle, a.white), (20, 30, 255));
+            assert_eq!((a.black, a.middle, a.white), (20, 90, 255));
             window.auto_levels.emit_clicked();
             // One color has no darkest and lightest: the levels stay.
             assert_eq!(adjust(&editor).black, 20);
+            // Enhance goes on and off, and the sliders keep their values.
+            let before = adjust(&editor);
             enhance(&editor);
             let a = adjust(&editor);
-            assert!(a.exposure > 0 && a.shadows == 40, "{a:?}");
+            assert!(a.enhance.is_some_and(|(exposure, _)| exposure > 0));
+            assert_eq!(Adjustments { enhance: None, ..a }, before);
+            show();
+            let checked = || window.enhance.end_icon_name().is_some();
+            assert!(checked());
+            enhance(&editor);
+            show();
+            assert!(adjust(&editor) == before && !checked());
             reset(&editor);
             assert!(adjust(&editor).is_none());
         });

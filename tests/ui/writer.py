@@ -3152,7 +3152,7 @@ def images_of_a_gallery(work):
         click(left + 200, middle, count=2)
         wait_for("the bar of the gallery", lambda: showing_named(app, "Done"))
         slider = wait_for("the slider", lambda: showing_named(app, "Size of the Image"))
-        Atspi.Value.set_current_value(slider, Atspi.Value.get_current_value(slider) + 0.301)
+        Atspi.Value.set_current_value(slider, Atspi.Value.get_current_value(slider) * 2)
 
         def placed(pattern):
             press("ctrl+s")
@@ -3227,15 +3227,15 @@ def mask_on_the_page(work):
         check("an image whose mask did not change has none (B-124)", not saved_content(letter, "desk:mask"))
 
         press("ctrl+shift+m")
-        # A drag inside the mask moves it off the image a little, and the
-        # image stays: more of its right side shows.
+        # A drag inside the mask moves the image under it, as in Pages 16.0,
+        # whichever of the two buttons is on (D-162).
         box = extents(bar("Move the Mask"))
         right = extents(bar("Done"))
         x += (box.x + right.x + right.width) // 2
         y += box.y - 120
         drag((x, y), (x + 40, y))
         first = saved(MASK).groups()
-        check("a drag moves the mask over the image (B-124)", float(first[0]) < 0)
+        check("a drag moves the image under the mask (B-124)", float(first[0]) > 0)
         press("ctrl+z")
         press("ctrl+s")
         wait_for("the image without its mask", lambda: not saved_content(letter, "desk:mask"))
@@ -3254,16 +3254,24 @@ def mask_on_the_page(work):
                 None,
             ))
         wide = saved(MASK).groups()[2]
-        Atspi.Value.set_current_value(slider, Atspi.Value.get_current_value(slider) + 0.3)
+        Atspi.Value.set_current_value(slider, Atspi.Value.get_current_value(slider) * 2)
         wait_for("a larger image", lambda: float(saved(MASK).groups()[2]) > float(wide) * 1.9)
         check("the slider doubles the image (B-124)", True)
         Atspi.Action.do_action(bar("Reset"), 0)
         press("ctrl+s")
         wait_for("the whole image", lambda: not saved_content(letter, "desk:mask"))
         check("Reset takes the mask off (B-124)", True)
-        press("Escape")
+        press("Return")
         wait_for("the end of the mode", lambda: showing_named(app, "Move the Mask") is None)
-        check("Escape ends the mode (B-124)", context_title(app, "Image"))
+        check("Return ends the mode, and the image stays selected (B-124)", context_title(app, "Image"))
+        press("ctrl+shift+m")
+        bar("Move the Mask")
+        press("Escape")
+        wait_for("the image no longer selected", lambda: context_title(app, "Image") is None)
+        check(
+            "Escape ends the mode and the selection (B-124, D-162)",
+            showing_named(app, "Move the Mask") is None,
+        )
     finally:
         writer.terminate()
         writer.wait(timeout=10)

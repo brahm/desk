@@ -57,6 +57,8 @@ pub struct PictureGroup {
     /// them (W110).
     exposure: Rc<SliderRow>,
     saturation: Rc<SliderRow>,
+    /// Enhance, with a check mark while it is on.
+    enhance: adw::ButtonRow,
     /// Takes the adjustments off, once there is one.
     reset: adw::ButtonRow,
     /// What the window Adjust Image shows, while it is open.
@@ -147,6 +149,7 @@ impl PictureGroup {
             mask_shape,
             exposure,
             saturation,
+            enhance,
             reset,
             window: RefCell::default(),
             description,
@@ -246,6 +249,7 @@ impl PictureGroup {
         let adjust = &settings.adjust;
         adjust_dialog::EXPOSURE.show(&self.exposure, adjust);
         adjust_dialog::SATURATION.show(&self.saturation, adjust);
+        adjust_dialog::show_enhanced(&self.enhance, adjust);
         self.reset.set_sensitive(!adjust.is_none());
         self.updating.set(false);
         let window = self.window.borrow().upgrade();

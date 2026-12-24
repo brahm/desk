@@ -2338,10 +2338,11 @@ fn with_objects() -> Document {
                     sharpness: 25,
                     black: 12,
                     white: 240,
-                    middle: 40,
+                    middle: 103,
                     highlights: 35,
                     shadows: 45,
                     denoise: 15,
+                    enhance: Some((20, 5)),
                 },
                 description: Some(Arc::from("A cropped picture")),
             };

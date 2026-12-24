@@ -1392,6 +1392,12 @@ impl TextEditor {
             })
             .collect();
         let styles = ObjectStylesInfo::of(document, &state.objects);
+        let mut measures = Measures::of(&selected);
+        // A mask changes with no proportions, as in Pages 16.0 (D-162).
+        if state.mask_edit.as_ref().is_some_and(|edit| !edit.picture) {
+            measures.proportions = Some(false);
+            measures.chooses_proportions = false;
+        }
         Some(ObjectInfo {
             frame,
             count: state.objects.len(),
@@ -1404,7 +1410,7 @@ impl TextEditor {
             all_locked: selected.iter().all(|(o, _)| o.locked),
             turns: selected.iter().any(|(o, _)| o.kind.turns()),
             rotates: selected.iter().any(|(o, _)| o.kind.rotates()),
-            measures: Measures::of(&selected),
+            measures,
             styles,
             object,
             objects: shown,

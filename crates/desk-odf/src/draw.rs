@@ -62,6 +62,9 @@ pub struct GraphicProperties {
     /// `desk:image-tone`: the highlights, the shadows and the grain of
     /// Adjust Image, as three numbers from 0 to 100.
     pub image_tone: Option<String>,
+    /// `desk:image-enhance`: the exposure and the saturation that Enhance of
+    /// Adjust Image adds, as two numbers from -100 to 100.
+    pub image_enhance: Option<String>,
     /// `desk:instant-alpha`: where Instant Alpha clicked a picture, in
     /// order, each as `x y tolerance` with `x` and `y` in ten-thousandths
     /// of its width and height, separated by commas.
@@ -850,6 +853,7 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         image_sharpness: text(DESK, "image-sharpness"),
         image_levels: text(DESK, "image-levels"),
         image_tone: text(DESK, "image-tone"),
+        image_enhance: text(DESK, "image-enhance"),
         instant_alpha: text(DESK, "instant-alpha"),
         alpha_kept: text(DESK, "alpha-kept"),
         stroke: text(DRAW, "stroke"),
@@ -937,6 +941,7 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
     w.attr_opt("desk:image-sharpness", g.image_sharpness.as_deref());
     w.attr_opt("desk:image-levels", g.image_levels.as_deref());
     w.attr_opt("desk:image-tone", g.image_tone.as_deref());
+    w.attr_opt("desk:image-enhance", g.image_enhance.as_deref());
     w.attr_opt("desk:instant-alpha", g.instant_alpha.as_deref());
     w.attr_opt("desk:alpha-kept", g.alpha_kept.as_deref());
     w.attr_opt("draw:stroke", g.stroke.as_deref());

@@ -269,9 +269,8 @@ pub struct Adjustments {
     pub black: u8,
     /// The value that becomes white: the right handle of the levels.
     pub white: u8,
-    /// The value that becomes the middle gray, in percent of the way from
-    /// the black to the white: the middle handle of the levels, from 1 to
-    /// 99.
+    /// The value that becomes the middle gray: the middle handle of the
+    /// levels, which stays where it is while the two others move.
     pub middle: u8,
     /// How much detail comes back to the light parts, which darken, from 0
     /// to 100.
@@ -281,6 +280,9 @@ pub struct Adjustments {
     pub shadows: u8,
     /// How much of the grain is smoothed, from 0 to 100.
     pub denoise: u8,
+    /// The exposure and the saturation that Enhance adds to the two above,
+    /// while it is on (W110).
+    pub enhance: Option<(i8, i8)>,
 }
 
 impl Default for Adjustments {
@@ -295,10 +297,11 @@ impl Default for Adjustments {
             sharpness: 0,
             black: 0,
             white: 255,
-            middle: 50,
+            middle: 128,
             highlights: 0,
             shadows: 0,
             denoise: 0,
+            enhance: None,
         }
     }
 }
@@ -334,10 +337,11 @@ impl Adjustments {
         let power = 1.0 / self.gamma();
         let level = |v: f32| {
             let v = ((v - low) / (high - low)).clamp(0.0, 1.0);
-            if self.middle == 50 { v } else { v.powf(power) }
+            if power == 1.0 { v } else { v.powf(power) }
         };
+        let (more_exposure, more_saturation) = self.enhance.unwrap_or_default();
         let (r, g, b) = (level(r), level(g), level(b));
-        let exposure = 2f32.powf(unit(self.exposure) * 2.0);
+        let exposure = 2f32.powf((unit(self.exposure) + unit(more_exposure)) * 2.0);
         let (warm, tint) = (unit(self.temperature) * 0.15, unit(self.tint) * 0.15);
         let mut rgb = [
             r * exposure + warm + tint * 0.5,
@@ -353,62 +357,72 @@ impl Adjustments {
             rgb = self.toned(rgb.map(|v| v.clamp(0.0, 1.0)));
         }
         let gray = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-        let saturation = 1.0 + unit(self.saturation);
+        let saturation = (1.0 + unit(self.saturation) + unit(more_saturation)).max(0.0);
         rgb.map(|v| (gray + (v - gray) * saturation).clamp(0.0, 1.0))
     }
 
     /// The gamma of the levels: the exponent over one that takes the middle
-    /// to one half, as `draw:gamma` of ODF gives it.
+    /// to one half, as `draw:gamma` of ODF gives it. It is one with the middle
+    /// half way between the black and the white.
     pub fn gamma(&self) -> f32 {
-        (f32::from(self.middle.clamp(1, 99)) / 100.0).ln() / 0.5f32.ln()
+        let (black, white) = (f32::from(self.black), f32::from(self.white));
+        let middle = f32::from(self.middle);
+        if (middle - f32::midpoint(black, white)).abs() <= 0.5 {
+            return 1.0;
+        }
+        // The black may pass over the middle.
+        let part = (middle - black) / (white - black).max(1.0);
+        part.clamp(0.01, 0.99).ln() / 0.5f32.ln()
     }
 
-    /// The middle of the levels for a gamma, the inverse of `gamma`.
-    pub fn middle_of(gamma: f32) -> u8 {
-        (0.5f32.powf(gamma) * 100.0).round().clamp(1.0, 99.0) as u8
+    /// Puts the middle of the levels where a gamma has it, between the black
+    /// and the white: the inverse of `gamma`.
+    pub fn set_gamma(&mut self, gamma: f32) {
+        let (black, white) = (f32::from(self.black), f32::from(self.white));
+        let part = 0.5f32.powf(gamma).clamp(0.01, 0.99);
+        self.middle = (black + (white - black) * part).round() as u8;
     }
 
     /// A color with the light parts darker and the dark parts lighter, by
-    /// Highlights and Shadows. Black and white stay, and a lighter color
-    /// stays lighter.
+    /// Highlights and Shadows, as Pages 16.0 shows them: white turns to gray
+    /// by the first, black stays, and half of Shadows is hardly seen. A
+    /// lighter color stays lighter.
     fn toned(&self, rgb: [f32; 3]) -> [f32; 3] {
-        let part = |v: u8| f32::from(v.min(100)) / 100.0 * 2.0;
+        let part = |v: u8| f32::from(v.min(100)) / 100.0;
         let y = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
         if y <= 0.0 {
             return rgb;
         }
-        let lifted = y + part(self.shadows) * y * (1.0 - y).powi(3);
-        let toned = lifted - part(self.highlights) * (1.0 - lifted) * lifted.powi(3);
+        let lifted = y + 2.0 * part(self.shadows).powi(2) * y * (1.0 - y).powi(3);
+        let toned = lifted - 0.25 * part(self.highlights) * lifted.powi(3);
         rgb.map(|v| v * toned / y)
     }
 
-    /// Enhance (W110): the exposure and the saturation that bring a
-    /// picture of this histogram to a middle lightness and a natural
-    /// color, the others kept, as the button of the Image tab of Pages
-    /// 15.4 sets them.
-    pub fn enhanced(&self, histogram: &Histogram) -> Self {
-        let mut out = *self;
+    /// What Enhance adds to the exposure and to the saturation (W110), to
+    /// bring a picture of this histogram to a middle lightness and a natural
+    /// color.
+    pub fn enhancement(histogram: &Histogram) -> (i8, i8) {
         let Some(mean) = histogram.mean_luma() else {
-            return out;
+            return (0, 0);
         };
         // Half of the way to the middle, so that a dark scene stays dark
         // but shows; none for one close to it.
         let target = 0.46;
-        out.exposure = if (mean - target).abs() < 0.04 {
+        let exposure = if (mean - target).abs() < 0.04 {
             0
         } else {
             let stops = (target / mean.max(0.02)).log2() * 0.5;
             (stops / 2.0 * 100.0).round().clamp(-60.0, 60.0) as i8
         };
         let colorful = histogram.mean_chroma().unwrap_or(0.0);
-        out.saturation = if colorful < 0.02 {
+        let saturation = if colorful < 0.02 {
             // Gray stays gray.
             0
         } else {
             // Only more: a colorful picture is left as it is.
             ((0.18 - colorful) / 0.18 * 40.0).round().clamp(0.0, 30.0) as i8
         };
-        out
+        (exposure, saturation)
     }
 
     /// Auto Levels of Adjust Image (W110): the darkest and lightest
@@ -2089,18 +2103,36 @@ mod tests {
         let gray = |a: Adjustments, v: f32| a.apply([v; 3])[0];
         // The middle handle goes to one half, and the ends stay.
         let a = Adjustments {
-            middle: 25,
+            middle: 64,
             ..Adjustments::default()
         };
-        assert!((gray(a, 0.25) - 0.5).abs() < 0.001);
+        assert!((gray(a, 64.0 / 255.0) - 0.5).abs() < 0.001);
         assert!(gray(a, 0.0) == 0.0 && gray(a, 1.0) == 1.0);
-        for middle in 1..100 {
+        for (black, white) in [(0, 255), (20, 220)] {
+            for middle in black + 3..white - 2 {
+                let a = Adjustments {
+                    black,
+                    middle,
+                    white,
+                    ..Adjustments::default()
+                };
+                let mut back = Adjustments { middle: 0, ..a };
+                back.set_gamma(a.gamma());
+                // Two values are half way from 0 to 255.
+                let half = black == 0 && middle == 127;
+                assert_eq!(back.middle, if half { 128 } else { middle });
+            }
+        }
+        // The middle stays when the black moves, also past it.
+        let level = |black, v: f32| {
             let a = Adjustments {
-                middle,
+                black,
                 ..Adjustments::default()
             };
-            assert_eq!(Adjustments::middle_of(a.gamma()), middle);
-        }
+            gray(a, v)
+        };
+        assert!((level(60, 128.0 / 255.0) - 0.5).abs() < 0.001);
+        assert!(level(200, 0.9) > 0.8 && level(200, 0.7) == 0.0);
         let shadows = Adjustments {
             shadows: 100,
             ..Adjustments::default()
@@ -2111,6 +2143,15 @@ mod tests {
         };
         assert!(gray(shadows, 0.1) > 0.2 && gray(shadows, 0.9) < 0.91);
         assert!(gray(highlights, 0.9) < 0.8 && gray(highlights, 0.1) > 0.09);
+        // White turns to gray, and a half of each does less than half.
+        assert!((gray(highlights, 1.0) - 0.75).abs() < 0.001);
+        let half = |a: Adjustments| Adjustments {
+            highlights: a.highlights / 2,
+            shadows: a.shadows / 2,
+            ..a
+        };
+        assert!(gray(half(highlights), 1.0) > 0.87);
+        assert!(gray(half(shadows), 0.1) < 0.14);
         // A lighter gray stays lighter, with both at the most.
         let both = Adjustments {
             highlights: 100,
@@ -2118,7 +2159,7 @@ mod tests {
         };
         let steps: Vec<f32> = (0..=255).map(|v| gray(both, v as f32 / 255.0)).collect();
         assert!(steps.windows(2).all(|w| w[1] > w[0]), "{steps:?}");
-        assert!(steps[0] == 0.0 && (steps[255] - 1.0).abs() < 1e-6);
+        assert!(steps[0] == 0.0 && (steps[255] - 0.75).abs() < 1e-6);
         // The grain takes the pixels around.
         let grain = Adjustments {
             denoise: 50,
@@ -2130,27 +2171,40 @@ mod tests {
     #[test]
     fn w110_enhance_brightens_a_dark_picture_and_colors_a_dull_one() {
         let dark = histogram_of(&[[30, 25, 20], [50, 40, 35], [20, 20, 25]]);
-        let enhanced = Adjustments::default().enhanced(&dark);
-        assert!(enhanced.exposure > 20, "{enhanced:?}");
+        let more = Adjustments::enhancement(&dark);
+        assert!(more.0 > 20, "{more:?}");
+        // It adds to the values of the sliders, which stay.
+        let (own, both) = (
+            Adjustments {
+                exposure: 10,
+                ..Adjustments::default()
+            },
+            Adjustments {
+                exposure: 10 + more.0,
+                saturation: more.1,
+                ..Adjustments::default()
+            },
+        );
+        let enhanced = Adjustments {
+            enhance: Some(more),
+            ..own
+        };
+        let color = [0.2, 0.15, 0.1];
+        for (a, b) in enhanced.apply(color).into_iter().zip(both.apply(color)) {
+            assert!((a - b).abs() < 1e-6, "{a} {b}");
+        }
+        assert!(enhanced.apply(color)[0] > own.apply(color)[0]);
         let bright = histogram_of(&[[240, 235, 230], [250, 245, 240]]);
-        assert!(Adjustments::default().enhanced(&bright).exposure < 0);
+        assert!(Adjustments::enhancement(&bright).0 < 0);
         // A picture of middle lightness and color keeps them.
         let fine = histogram_of(&[[150, 100, 60], [80, 110, 160], [130, 120, 90]]);
-        let kept = Adjustments::default().enhanced(&fine);
-        assert!(
-            kept.exposure.abs() <= 10 && kept.saturation.abs() <= 15,
-            "{kept:?}"
-        );
-        // Gray stays gray; the other adjustments are kept.
+        let kept = Adjustments::enhancement(&fine);
+        assert!(kept.0.abs() <= 10 && kept.1.abs() <= 15, "{kept:?}");
+        // Gray stays gray.
         let gray = histogram_of(&[[60, 60, 60], [90, 90, 90]]);
-        let start = Adjustments {
-            tint: 12,
-            ..Adjustments::default()
-        };
-        let enhanced = start.enhanced(&gray);
-        assert_eq!((enhanced.saturation, enhanced.tint), (0, 12));
+        assert_eq!(Adjustments::enhancement(&gray).1, 0);
         // Nothing counted, nothing changed.
-        assert_eq!(start.enhanced(&Histogram::default()), start);
+        assert_eq!(Adjustments::enhancement(&Histogram::default()), (0, 0));
     }
 
     #[test]

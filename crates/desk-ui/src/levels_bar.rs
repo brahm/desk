@@ -39,46 +39,33 @@ const MARKERS: [Marker; 3] = [Marker::Black, Marker::Middle, Marker::White];
 impl Marker {
     /// Where it is, from 0 to 255.
     fn place(self, a: &Adjustments) -> f64 {
-        let (black, white) = (f64::from(a.black), f64::from(a.white));
-        match self {
-            Self::Black => black,
-            Self::White => white,
-            Self::Middle => black + (white - black) * f64::from(a.middle) / 100.0,
-        }
+        f64::from(match self {
+            Self::Black => a.black,
+            Self::Middle => a.middle,
+            Self::White => a.white,
+        })
     }
 
     /// Moves it to a place from 0 to 255: the black stays under the white,
-    /// and the middle between them, where it goes along with them.
+    /// and the middle goes between them and stays where it is when they move,
+    /// as in Pages 16.0 (D-162).
     pub fn put(self, a: &mut Adjustments, at: f64) {
         let level = |v: f64| v.round().clamp(0.0, 255.0) as u8;
         match self {
             Self::Black => a.black = level(at).min(a.white.saturating_sub(1)),
             Self::White => a.white = level(at).max(a.black.saturating_add(1)),
             Self::Middle => {
-                let (black, white) = (f64::from(a.black), f64::from(a.white));
-                let part = (at - black) / (white - black).max(1.0) * 100.0;
-                a.middle = part.round().clamp(1.0, 99.0) as u8;
+                a.middle = level(at).clamp(a.black, a.white);
             }
         }
     }
 
-    /// Its value, what it goes from and to, for the keyboard and a screen
-    /// reader.
-    fn value(self, a: &Adjustments) -> (f64, f64, f64) {
+    /// What it goes from and to, for the keyboard and a screen reader.
+    fn ends(self) -> (f64, f64) {
         match self {
-            Self::Black => (f64::from(a.black), 0.0, 254.0),
-            Self::Middle => (f64::from(a.middle), 1.0, 99.0),
-            Self::White => (f64::from(a.white), 1.0, 255.0),
-        }
-    }
-
-    /// Moves it by steps of its value.
-    fn step(self, a: &mut Adjustments, by: f64) {
-        let (value, least, most) = self.value(a);
-        let to = (value + by).clamp(least, most);
-        match self {
-            Self::Middle => a.middle = to as u8,
-            Self::Black | Self::White => self.put(a, to),
+            Self::Black => (0.0, 254.0),
+            Self::Middle => (0.0, 255.0),
+            Self::White => (1.0, 255.0),
         }
     }
 
@@ -235,8 +222,7 @@ impl LevelsBar {
     pub fn show(&self, a: Adjustments) {
         self.shown.set(a);
         for (marker, area) in MARKERS.iter().zip(&self.markers) {
-            let (value, least, most) = marker.value(&a);
-            area.say(value, (least, most));
+            area.say(marker.place(&a), marker.ends());
         }
         self.root.queue_allocate();
     }
@@ -307,13 +293,13 @@ impl LevelsBar {
             let weak = Rc::downgrade(self);
             area.connect_stepped(move |steps| {
                 if let Some(this) = weak.upgrade() {
-                    this.change(marker, |a| marker.step(a, steps));
+                    this.change(marker, |a| marker.put(a, marker.place(a) + steps));
                 }
             });
             let weak = Rc::downgrade(self);
             area.connect_set(move |value| {
                 if let Some(this) = weak.upgrade() {
-                    this.change(marker, |a| marker.step(a, value - marker.value(a).0));
+                    this.change(marker, |a| marker.put(a, value));
                 }
             });
         }
@@ -339,16 +325,16 @@ mod tests {
         Marker::White.put(&mut a, 20.0);
         assert_eq!((a.black, a.white), (51, 52));
         Marker::White.put(&mut a, 251.0);
-        // The middle goes along with the two others.
-        assert_eq!((a.middle, Marker::Middle.place(&a)), (50, 151.0));
+        // The middle stays while the two others move, also past it.
+        assert_eq!(a.middle, 128);
+        Marker::Black.put(&mut a, 200.0);
+        assert_eq!((a.black, a.middle), (200, 128));
+        Marker::Black.put(&mut a, 51.0);
         Marker::Middle.put(&mut a, 101.0);
-        assert_eq!(a.middle, 25);
+        assert_eq!(a.middle, 101);
         Marker::Middle.put(&mut a, 0.0);
-        assert_eq!(a.middle, 1);
-        Marker::Middle.step(&mut a, 10.0);
-        Marker::White.step(&mut a, 255.0);
-        Marker::Black.step(&mut a, -255.0);
-        assert_eq!((a.black, a.middle, a.white), (0, 11, 255));
+        assert_eq!(a.middle, 51);
+        assert_eq!((a.black, a.white), (51, 251));
         for level in [0.0, 100.0, 255.0] {
             assert!((level_at(x_of(level, 380.0), 380.0) - level).abs() < 1e-9);
         }
