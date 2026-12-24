@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Say in the Text tab what several objects do not share (#574)
+
+##### What this changes
+
+The Text tab now says what the texts of several selected objects do not share, as the Style tab does. This was the last work of B-124 that needs no reading on the Mac.
+
+- The font, the typeface, the size, the color, the fill, the list and the spacing show Different Values, or an empty field with "…". Before, they showed the values of the first object.
+- A change of one row goes to every object, and leaves the rest of each text as it is.
+- Bold, Italic, Underline and Strikethrough are on when every text has them. No alignment is on while the objects have different ones.
+- Inset, Vertical Alignment and Columns of the group Text Box now change every selected object. They changed the first one only.
+
+##### Inventory rows and decisions
+
+- W125 (several objects) and OBJ-13 (the text of an object) have a new test.
+- `docs/specs/B-124-shapes-and-lines.md` gains AC-55 and AC-56.
+- B-124 closes: no row of the survey of Pages 16.0 waits for it. B-311 is new, for C3.
+
+##### Decisions assumed
+
+- D-149: what is compared is how each text starts, which is what the tab shows for one object too. B-283 reads on the Mac what Pages 16.0 shows.
+
+##### How it was tested
+
+- A unit test selects two text boxes with different fonts, colors, spacing and columns, and a shape with no text. It checks what the rows show and what a value typed changes. It failed on the columns before the fix.
+- A test of the window reads the states of Bold, of the alignment and of the text direction with two texts that differ, and gives them to both.
+- The pane was captured in Desk Writer.
+- The unit tests, the interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+##### Risk of merging
+
+Low. With one object, or with text selected, the rows show what they showed.
+
+##### Left undone
+
+- What waits for the Mac stays in C2, each in its own row: B-257, B-278, B-280, B-281, B-283, B-285, B-286, B-289, B-292 to B-295, B-299, B-303, B-305, B-306 and B-310.
+- A selection of text with several values still shows those of its start. This goes to C3 as B-311.
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the backlog, and the records of the pull request before.
+
 #### Build Stay on Page and Move with Text (#573)
 
 ##### What this changes
