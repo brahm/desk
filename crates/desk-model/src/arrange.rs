@@ -10,7 +10,7 @@
 //! them on the paragraph that starts them. When a section becomes the
 //! first, or stops being it, its settings move between the two.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::sync::Arc;
 
@@ -19,7 +19,7 @@ use crate::error::ModelError;
 use crate::header::{Field, HeadersFooters, MarginPlace};
 use crate::id::NodeId;
 use crate::note::Note;
-use crate::object::Object;
+use crate::object::{Anchor, Object};
 use crate::op::Op;
 use crate::section::{Layout, Section, Start};
 use crate::style::StyleId;
@@ -33,6 +33,9 @@ pub struct SectionsClip {
     /// The objects whose marks its texts hold, and those in their texts,
     /// which a paste copies as objects of their own (OBJ-01).
     objects: Vec<Object>,
+    /// The objects that move with its paragraphs, and those in their
+    /// texts, which a paste copies too (OBJ-01, B-257).
+    moving: Vec<Object>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -83,6 +86,7 @@ impl SectionsClip {
         }) || self
             .objects
             .iter()
+            .chain(&self.moving)
             .any(|o| o.every_paragraph().iter().any(|p| p.uses_style(id)))
     }
 
@@ -95,6 +99,8 @@ impl SectionsClip {
         paragraph: Option<StyleId>,
     ) -> Self {
         let restyle = |p: &Paragraph| restyled(p, style, paragraph);
+        let objects =
+            |objects: &[Object]| objects.iter().map(|o| o.map_paragraphs(&restyle)).collect();
         Self {
             sections: self
                 .sections
@@ -114,12 +120,15 @@ impl SectionsClip {
                         .collect(),
                 })
                 .collect(),
-            objects: self
-                .objects
-                .iter()
-                .map(|o| o.map_paragraphs(&restyle))
-                .collect(),
+            objects: objects(&self.objects),
+            moving: objects(&self.moving),
         }
+    }
+
+    /// The identifiers of the paragraphs of its text.
+    fn paragraph_ids(&self) -> HashSet<NodeId> {
+        let paragraphs = self.sections.iter().flat_map(|s| &s.paragraphs);
+        paragraphs.map(Paragraph::id).collect()
     }
 
     /// The objects whose marks are in its text, its notes and its headers
@@ -217,6 +226,16 @@ impl Document {
         }
     }
 
+    /// The objects that move with some paragraphs of the body.
+    fn moving_with(&self, paragraphs: &HashSet<NodeId>) -> Vec<Object> {
+        let objects = self.objects().iter();
+        let moves = |o: &&Object| match o.anchor {
+            Anchor::Paragraph(id) => paragraphs.contains(&id),
+            _ => false,
+        };
+        objects.filter(moves).cloned().collect()
+    }
+
     /// A copy of some sections, by index, in order.
     pub fn copy_sections(&self, indices: &[usize]) -> SectionsClip {
         let ranges = self.section_ranges();
@@ -262,8 +281,12 @@ impl Document {
         let mut clip = SectionsClip {
             sections,
             objects: Vec::new(),
+            moving: Vec::new(),
         };
         clip.objects = self.marked_objects(&clip.marked());
+        clip.moving = self.moving_with(&clip.paragraph_ids());
+        let inner = self.objects_in_texts_of(&clip.moving);
+        clip.moving.extend(inner);
         clip
     }
 }
@@ -374,7 +397,15 @@ impl Edit {
     /// Deletes some sections, by index (TXT-02, EST-17). Deleting every
     /// section leaves one empty paragraph.
     pub fn delete_sections(&mut self, indices: &[usize]) -> Result<(), ModelError> {
-        let marked = self.document().copy_sections(indices).marked();
+        let clip = self.document().copy_sections(indices);
+        let marked = clip.marked();
+        // Those that move with its text go with it, the locked ones too.
+        let moving: Vec<NodeId> = (clip.moving.iter())
+            .filter(|o| o.anchor != Anchor::InText)
+            .map(|o| o.id)
+            .collect();
+        self.lock_objects(&moving, false)?;
+        self.delete_objects(&moving)?;
         self.remove_sections(indices)?;
         self.remove_unmarked_objects(&marked)
     }
@@ -458,10 +489,29 @@ impl Edit {
         before: usize,
         clip: &SectionsClip,
     ) -> Result<Range<usize>, ModelError> {
+        let (pasted, paragraphs) = self.paste_text_of(before, clip)?;
+        let mut moving = clip.moving.clone();
+        for object in &mut moving {
+            if let Anchor::Paragraph(id) = &mut object.anchor {
+                *id = paragraphs.get(id).copied().unwrap_or(*id);
+            }
+        }
+        self.add_copies(&moving)?;
+        Ok(pasted)
+    }
+
+    /// Pastes sections without the objects that move with their
+    /// paragraphs, and gives the paragraph that each of theirs became too.
+    fn paste_text_of(
+        &mut self,
+        before: usize,
+        clip: &SectionsClip,
+    ) -> Result<(Range<usize>, HashMap<NodeId, NodeId>), ModelError> {
         let ranges = self.document().section_ranges();
         let before = before.min(ranges.len());
+        let mut pasted = HashMap::new();
         if clip.sections.is_empty() {
-            return Ok(before..before);
+            return Ok((before..before, pasted));
         }
         let mut index = ranges
             .get(before)
@@ -495,6 +545,7 @@ impl Edit {
             let mut first_id = None;
             for (i, paragraph) in copied.paragraphs.iter().enumerate() {
                 let id = self.new_id();
+                pasted.insert(paragraph.id(), id);
                 let mut paragraph = renumbered(paragraph, id, &notes, &objects);
                 if i == 0 {
                     first_id = Some(id);
@@ -535,7 +586,7 @@ impl Edit {
         if before == 0 {
             self.make_first()?;
         }
-        Ok(before..before + clip.sections.len())
+        Ok((before..before + clip.sections.len(), pasted))
     }
 
     /// Duplicates some sections, each copy after the last of them, and
@@ -562,7 +613,17 @@ impl Edit {
             return Ok(0..count);
         }
         self.remove_sections(indices)?;
-        self.paste_sections(before - gone, &clip)
+        let (moved, paragraphs) = self.paste_text_of(before - gone, &clip)?;
+        // The objects that moved with them do still.
+        for object in clip.moving {
+            if let Anchor::Paragraph(id) = object.anchor
+                && let Some(&now) = paragraphs.get(&id)
+            {
+                let anchor = Anchor::Paragraph(now);
+                self.untracked(|edit| edit.replace_object(Object { anchor, ..object }))?;
+            }
+        }
+        Ok(moved)
     }
 }
 
@@ -620,6 +681,59 @@ mod tests {
     fn est_17_sections_are_ranges_of_paragraphs() {
         let document = three();
         assert_eq!(document.section_ranges(), vec![0..1, 1..2, 2..3]);
+    }
+
+    #[test]
+    fn b257_the_objects_that_move_with_the_text_go_with_their_sections() {
+        let mut document = three();
+        let frame = crate::Frame::from_pt(10.0, 20.0, 30.0, 40.0);
+        let shape = |id, at| {
+            let mut shape = Object::new(id, crate::Shape::Rectangle.into(), frame);
+            shape.anchor = Anchor::Paragraph(at);
+            shape
+        };
+        let ids = document
+            .transact("Shapes", |edit| {
+                let at: Vec<NodeId> = edit.document().body().iter().map(Paragraph::id).collect();
+                let ids = [edit.new_id(), edit.new_id()];
+                edit.add_object(shape(ids[0], at[1]))?;
+                let mut locked = shape(ids[1], at[2]);
+                locked.locked = true;
+                edit.add_object(locked)?;
+                Ok(ids)
+            })
+            .unwrap()
+            .0;
+        // The text of the paragraph that each object moves with.
+        let with = |document: &Document| -> Vec<(NodeId, String)> {
+            let text = |o: &Object| match o.anchor {
+                Anchor::Paragraph(id) => document.paragraph(id).unwrap().text(),
+                _ => panic!("{:?}", o.anchor),
+            };
+            document.objects().iter().map(|o| (o.id, text(o))).collect()
+        };
+        document
+            .transact("Move", |edit| edit.move_sections(&[2], 0))
+            .unwrap();
+        assert_eq!(texts(&document), ["C", "A", "B"]);
+        assert_eq!(
+            with(&document),
+            [(ids[0], "B".into()), (ids[1], "C".into())]
+        );
+        document
+            .transact("Duplicate", |edit| edit.duplicate_sections(&[2]))
+            .unwrap();
+        let now = with(&document);
+        assert_eq!(now.len(), 3);
+        assert_eq!(now[2].1, "B");
+        assert_ne!(document.objects().iter().last().unwrap().id, ids[0]);
+        assert_eq!(document.objects().get(now[2].0).unwrap().frame, frame);
+        // Deleted, they go with the text, the locked one too.
+        document
+            .transact("Delete", |edit| edit.delete_sections(&[0, 2]))
+            .unwrap();
+        assert_eq!(texts(&document), ["A", "B"]);
+        assert_eq!(with(&document), [(now[2].0, "B".into())]);
     }
 
     #[test]

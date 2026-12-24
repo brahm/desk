@@ -196,6 +196,20 @@ impl Edit {
         result
     }
 
+    /// Takes back every change of the edit so far, which began at
+    /// `start`: a change that leaves all as it was is not an action.
+    pub fn start_over(&mut self, start: Document) {
+        self.doc = start;
+        self.ops.clear();
+        self.inverse.clear();
+    }
+
+    /// Whether the edit took a paragraph away.
+    pub(crate) fn removed_paragraphs(&self) -> bool {
+        let removes = |op: &Op| matches!(op, Op::RemoveParagraph { .. });
+        self.ops.iter().any(removes)
+    }
+
     /// Applies one operation.
     pub fn apply(&mut self, op: Op) -> Result<(), ModelError> {
         let inverse = self.doc.apply(op.clone())?;
@@ -1725,6 +1739,7 @@ impl Document {
             tracker,
         };
         let value = edits(&mut edit)?;
+        edit.follow_paragraphs(self)?;
         edit.follow_connections()?;
         *self = edit.doc;
         let transaction = Transaction {

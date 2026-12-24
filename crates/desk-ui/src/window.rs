@@ -7126,6 +7126,7 @@ mod tests {
             media: 1,
             sounds,
             inline,
+            with_text: inline,
             ..Default::default()
         };
         let has = |profile: &Profile, state: &commands::State, action: &str| {

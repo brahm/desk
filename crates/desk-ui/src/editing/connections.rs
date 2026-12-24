@@ -8,7 +8,7 @@
 //! its middle bends it, or moves the piece between its corners.
 
 use desk_layout::PlacedObject;
-use desk_model::{Connection, ConnectionKind, Length, NodeId, Object, ObjectKind, Shape};
+use desk_model::{Anchor, Connection, ConnectionKind, Length, NodeId, Object, ObjectKind, Shape};
 
 use super::TextEditor;
 use super::objects::{Handle, default_style, find, hit};
@@ -89,15 +89,23 @@ impl TextEditor {
     /// that joins nothing in the middle of the page (OBJ-31).
     pub fn insert_connection(&self, kind: ConnectionKind) {
         let ids = self.selected_objects();
+        // Measured on the page, where they can move with two paragraphs.
+        let moving = self.moving(&ids);
         let joined = {
             let state = self.state.borrow();
             let objects = state.editor.document().objects();
+            let on_page = |id: NodeId| {
+                let object = objects.get(id)?;
+                let moves = moving.iter().find(|m| m.id == id);
+                Some(moves.map_or_else(|| object.clone(), |m| m.on_page(object)))
+            };
             match ids[..] {
-                [from, to] => objects.get(from).zip(objects.get(to)),
+                [from, to] => on_page(from).zip(on_page(to)),
                 _ => None,
             }
             .and_then(|(from, to)| {
-                desk_model::connect(from, to, kind).map(|(frame, line)| (frame, line, from.anchor))
+                let (frame, line) = desk_model::connect(&from, &to, kind)?;
+                Some((frame, line, from.anchor))
             })
         };
         let Some((frame, line, anchor)) = joined else {
@@ -116,7 +124,11 @@ impl TextEditor {
                 if !edit.document().give_default_style(&mut object) {
                     object.style = default_style(&object.kind);
                 }
+                super::placement::fix_on_pages(edit, &moving)?;
                 edit.add_object(object)?;
+                if !moving.is_empty() {
+                    super::placement::let_move(edit, &[id])?;
+                }
                 Ok(id)
             });
         match result {
@@ -293,9 +305,11 @@ impl TextEditor {
                     .get(other)
                     .zip(objects.get(id))
                     .is_some_and(|(o, line)| {
+                        // Both are on the page of the drag.
+                        let moves = |o: &Object| matches!(o.anchor, Anchor::Paragraph(_));
                         o.id != line.id
-                            && o.anchor == line.anchor
-                            && o.anchor != desk_model::Anchor::InText
+                            && (o.anchor == line.anchor || moves(o) || moves(line))
+                            && o.anchor != Anchor::InText
                             && !matches!(o.kind, ObjectKind::Shape(Shape::Connection(_)))
                     })
             });
@@ -315,7 +329,8 @@ impl TextEditor {
         } else {
             "Move Connection Line"
         };
-        self.arrange_objects(name, |edit, _| {
+        let joined: Vec<NodeId> = target.into_iter().collect();
+        self.arrange_moved(name, &joined, |edit, _| {
             edit.replace_shown(changed)?;
             Ok(None)
         });
@@ -326,7 +341,6 @@ impl TextEditor {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use desk_model::Anchor;
 
     #[test]
     fn obj_31_dragging_a_connection_line_moves_an_end_or_bends_it() {
@@ -377,7 +391,8 @@ mod tests {
                     let ObjectKind::Shape(Shape::Connection(line)) = info.object.kind else {
                         panic!("{:?}", info.object.kind);
                     };
-                    (line, line.ends_on(&info.object.frame))
+                    let (x, y, w, h) = info.frame;
+                    (line, line.ends_on(&desk_model::Frame::from_pt(x, y, w, h)))
                 };
                 let near = |a: (f64, f64), b: (f64, f64)| (a.0 - b.0).hypot(a.1 - b.1) < 0.02;
                 // With nothing to join, it goes on the page by itself.

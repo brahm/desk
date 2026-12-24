@@ -69,6 +69,8 @@ const NAMES: &[&str] = &[
     n_("Capture Pages"),
     n_("Insert Pages"),
     n_("Delete Captured Pages"),
+    n_("Move with Text"),
+    n_("Stay on Page"),
     n_("Add Page"),
     n_("Change Page Template"),
     n_("Reapply Page Template"),

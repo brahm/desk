@@ -620,7 +620,7 @@ pub fn connect(from: &Object, to: &Object, kind: ConnectionKind) -> Option<(Fram
 impl Edit {
     /// Moves the connection lines to the objects they join, after the
     /// edits of a transaction.
-    pub(crate) fn follow_connections(&mut self) -> Result<(), ModelError> {
+    pub fn follow_connections(&mut self) -> Result<(), ModelError> {
         let lines: Vec<Object> = self
             .document()
             .objects()

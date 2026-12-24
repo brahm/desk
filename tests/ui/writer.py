@@ -2506,9 +2506,15 @@ def objects_between_apps(work):
         press("ctrl+v")
         time.sleep(1)
         press("ctrl+s")
+        # It moves with the text, like any new object (D-148), so its
+        # place is measured from the margin of 2 cm.
         found = wait_for(
             "the pasted shape saved in the other app",
-            lambda: saved_content(target, r'<draw:rect[^>]*desk:origin="[0-9a-f]+"[^>]*svg:x="96pt"'),
+            lambda: saved_content(
+                target,
+                r'<draw:rect[^>]*text:anchor-type="paragraph"[^>]*desk:origin="[0-9a-f]+"[^>]*'
+                r'svg:x="39\.307pt"',
+            ),
         )
         check("a shape copied in one app of Desk pastes in another (IOP-27, IOP-28)", bool(found))
     finally:
@@ -4413,8 +4419,12 @@ def tables_and_charts(work):
 
         wait_for("the new table style in the saved file", template_saved)
         check("the Table tab shows the table styles and Create Style keeps one (PXV-14)", True)
-        # Lock leaves the table selected as an object, with the Arrange tab
-        # alone until Unlock, and the file keeps it locked (PXV-16).
+        # A table that stays on its page can be locked (D-148). Lock leaves
+        # it selected as an object, with the Arrange tab alone until Unlock,
+        # and the file keeps it locked (PXV-16).
+        wait_for("the Arrange tab", lambda: tab_shown(app, "arrange", "Bring to Front"))
+        choose_in_list(app, "Placement", name, ["Home", "Return"])
+        wait_for("the Table tab again", lambda: tab_shown(app, "table", "Create Style"))
         activate("lock")
         wait_for(
             "the Arrange tab alone for a locked table",

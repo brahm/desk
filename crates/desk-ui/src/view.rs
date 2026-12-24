@@ -104,6 +104,8 @@ struct State {
     dragged_guide: Option<(desk_model::FixedGuide, bool)>,
     /// Where a dragged list item would go (PXV-11).
     list_drop: Option<ListDropMark>,
+    /// The pins of the selected objects that move with the text.
+    pins: Vec<PinMark>,
     /// The circles and numbers of the threads of text boxes (PXV-13).
     threads: Vec<ThreadMark>,
     /// Where the text of an object does not fit (OBJ-12).
@@ -131,6 +133,9 @@ pub struct ThreadMark {
     /// The color of the thread.
     pub color: desk_model::Rgba,
 }
+
+/// The radius of the dot of a pin, in pixels.
+const PIN_RADIUS: f64 = 5.0;
 
 /// The radius of the circle of a thread, in pixels.
 const THREAD_RADIUS: f64 = 8.0;
@@ -165,6 +170,16 @@ pub struct ClippedMark {
     pub at: (f64, f64),
     /// The object has a handle there, and the mark goes below it.
     pub below: bool,
+}
+
+/// The pin in the text of an object that moves with it: at the start of
+/// the paragraph it moves with, in points on its page.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PinMark {
+    /// The page it is on.
+    pub page: usize,
+    /// The top left corner of the first line of the paragraph.
+    pub at: (f64, f64),
 }
 
 /// Where a dragged list item would go, as Pages shows it: a blue line
@@ -486,6 +501,7 @@ impl DocumentView {
             player: None,
             marquee: None,
             list_drop: None,
+            pins: Vec::new(),
             threads: Vec::new(),
             clipped: Vec::new(),
             outlines: Vec::new(),
@@ -790,6 +806,21 @@ impl DocumentView {
         }
         self.state.borrow_mut().list_drop = mark;
         self.area.queue_draw();
+    }
+
+    /// Shows the pins of the objects that move with the text.
+    pub fn set_pins(&self, pins: Vec<PinMark>) {
+        if self.state.borrow().pins == pins {
+            return;
+        }
+        self.state.borrow_mut().pins = pins;
+        self.area.queue_draw();
+    }
+
+    /// The pins that show.
+    #[cfg(test)]
+    pub fn pins(&self) -> Vec<PinMark> {
+        self.state.borrow().pins.clone()
     }
 
     /// Shows the marks of the threads of text boxes (PXV-13), and of the
@@ -1905,6 +1936,7 @@ fn draw_marks(
     cr.fill().ok();
     draw_objects(cr, state, page, rect, scale);
     draw_list_drop(cr, state, page, rect, scale);
+    draw_pins(cr, state, page, rect, scale);
     draw_threads(cr, state, page, rect, scale);
     draw_clipped(cr, state, page, rect, scale);
     draw_drag_label(cr, state, page, rect, scale);
@@ -1947,6 +1979,22 @@ fn draw_list_drop(
     cr.line_to(x - SIZE, y + SIZE);
     cr.close_path();
     cr.fill().ok();
+    cr.restore().ok();
+}
+
+/// The pins of the objects that move with the text: a dot in the accent
+/// color on a stem, over the start of the paragraph (B-124).
+fn draw_pins(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &PageRect, scale: f64) {
+    cr.save().ok();
+    cr.set_source_rgb(0.21, 0.52, 0.89);
+    for pin in state.pins.iter().filter(|p| p.page == page) {
+        let (x, y) = (rect.x + pin.at.0 * scale, rect.y + pin.at.1 * scale);
+        cr.new_path();
+        cr.arc(x, y, PIN_RADIUS, 0.0, std::f64::consts::TAU);
+        cr.fill().ok();
+        cr.rectangle(x - 1.0, y + 3.0, 2.0, 13.0);
+        cr.fill().ok();
+    }
     cr.restore().ok();
 }
 

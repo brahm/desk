@@ -58,6 +58,7 @@ mod outline;
 mod page_templates;
 pub(crate) mod paths;
 mod pen;
+mod placement;
 mod player;
 mod pointers;
 mod points;

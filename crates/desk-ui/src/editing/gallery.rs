@@ -161,7 +161,7 @@ impl TextEditor {
                 };
                 let mut object = Object::new(id, ObjectKind::Gallery(Arc::new(gallery)), frame);
                 object.anchor = edit.document().anchor_on(page);
-                edit.add_object(object)?;
+                super::placement::add_moving(edit, object)?;
                 edit.show_caption(id, false, true)?;
                 Ok(id)
             });
@@ -699,6 +699,7 @@ mod tests {
         assert!(!press(&editor, x + 60.0, y));
         editor.undo();
         assert_eq!(shown(&editor), 2);
+        editor.set_move_with_text(false);
         editor.lock_objects(true);
         assert!(!press(&editor, x, y), "a locked one does not change");
     }
@@ -740,6 +741,7 @@ mod tests {
                 assert_eq!(editor.gallery_add_at(page, x - 40.0, y), None);
                 // A locked one says what it is, with no button.
                 editor.select_objects(vec![id]);
+                editor.set_move_with_text(false);
                 editor.lock_objects(true);
                 assert!(!editor.view.empty_galleries()[0].button);
                 assert_eq!(editor.gallery_add_at(page, x, y), None);
@@ -875,6 +877,7 @@ mod tests {
         assert_eq!(editor.gallery_scale(), None);
         // One that is locked does not change.
         editor.select_objects(vec![id]);
+        editor.set_move_with_text(false);
         editor.lock_objects(true);
         assert!(!editor.place_gallery_image());
     }

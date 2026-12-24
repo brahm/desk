@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Fix what the security audit of phase C2 found (#572)
+
+##### What this changes
+
+The security audit that closes phase C2 looked at what changed since the audit of phase C1. It confirmed three findings, all of medium severity, and this change fixes them. The three are files made to take far more time or memory than their size.
+
+- S-030: Desk finds an object, its group, its place and the box linked to it by an index. A page of 8,000 boxes took 61 s to open and over a minute to lay out. It now takes 0.8 s and 5 s in a build for tests.
+- S-031: The sections of a document copy at most 8 MB of its master pages, and the notice of the import says when there were more.
+- S-032: A line with more than 20,000 dashes and gaps is drawn solid.
+
+A file whose linked text boxes go around in a loop, or where two go on in the same one, opens with the link that closes the loop left out.
+
+##### Inventory rows and decisions
+
+- S-030, S-031 and S-032 are new in `docs/security`, and fixed. The audit has its row there.
+- B-308 and B-309 are new. No row of the inventory changes.
+
+##### Decisions assumed
+
+- D-147: the three limits. No document of the tests comes near them.
+
+##### How it was tested
+
+- Each finding has a test in `hostile.rs`, in `desk-layout` or in `desk-render`.
+- The random edits of objects of `objects_undo.rs` now check that each object is found where a walk finds it, after each edit, undo and redo.
+- The times were measured before and after on the same files.
+- The unit tests, the tests of the formats, the layout and the drawing, the 13 interface tests, the scenarios of the Writer, clippy, the documentation and the checks of the kit pass here.
+
+One agent did every role of the audit in turn, so the check of each finding was not independent.
+
+##### Risk of merging
+
+Medium, as every command on an object finds it through the new index.
+
+##### Left undone
+
+- B-308 moves from C2 to C6: saving 8,000 objects with a different look each takes 2.5 s, because the writer compares the looks one by one.
+- B-309 moves from C2 to C6: in a file of another program, a section that goes back to the first master page keeps the headers of the section before. This is an older defect, seen while the tests were written.
+- S-007 (B-185) and S-010 (B-186) still wait to be checked, and S-013 (B-184) waits for C3.
+
+##### Records updated
+
+The register of security, `docs/decisions.md`, the backlog, and the records of the pull request before.
+
 #### Fix what the audit of phase C2 found (#571)
 
 ##### What this changes

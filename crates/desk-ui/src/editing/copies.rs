@@ -29,6 +29,9 @@ pub(super) const COPY_OFFSET: f64 = 10.0;
 struct CopiedObjects {
     page: usize,
     objects: Vec<Object>,
+    /// Those that moved with the text, as those of another app do in a
+    /// document with body text.
+    moving: Vec<NodeId>,
     /// The objects in their texts, and in the texts of those, which
     /// their copies take copies of (W106).
     nested: Vec<Object>,
@@ -43,11 +46,12 @@ impl CopiedObjects {
         let marked: std::collections::HashSet<NodeId> = desk_model::objects_in_texts(all.iter())
             .into_iter()
             .collect();
-        let (nested, objects) = all
+        let (nested, objects): (Vec<Object>, Vec<Object>) = all
             .into_iter()
             .partition(|o| o.anchor == Anchor::InText && marked.contains(&o.id));
         Self {
             page,
+            moving: objects.iter().map(|o| o.id).collect(),
             objects,
             nested,
             document,
@@ -88,6 +92,7 @@ impl TextEditor {
     fn selected_on_page(&self) -> Option<CopiedObjects> {
         let state = self.state.borrow();
         let mut page = None;
+        let mut moving = Vec::new();
         let objects: Vec<Object> = state
             .objects
             .iter()
@@ -97,13 +102,19 @@ impl TextEditor {
                 let object = &placed.object;
                 match object.anchor {
                     Anchor::Paragraph(_) => {
+                        moving.push(object.id);
                         let dx = Length::from_pt(f64::from(placed.x)) - object.frame.x;
                         let dy = Length::from_pt(f64::from(placed.y)) - object.frame.y;
                         let mut fixed = desk_model::translated(object, dx, dy);
                         fixed.anchor = state.editor.document().anchor_on(on);
                         fixed
                     }
-                    _ => object.clone(),
+                    anchor => {
+                        if anchor == Anchor::InText {
+                            moving.push(object.id);
+                        }
+                        object.clone()
+                    }
                 }
             })
             .collect();
@@ -112,6 +123,7 @@ impl TextEditor {
             page: page?,
             nested: document.objects_in_texts_of(&objects),
             objects,
+            moving,
             document: document.clone(),
         })
     }
@@ -373,6 +385,12 @@ impl TextEditor {
                     edit.put_object_in_text(id, at)?;
                 }
             }
+            // The copies of those that moved with the text do too.
+            let moving: Vec<NodeId> = (ids.iter().zip(&copied.objects))
+                .filter(|(_, o)| copied.moving.contains(&o.id))
+                .map(|(&id, _)| id)
+                .collect();
+            edit.untracked(|edit| super::placement::let_move(edit, &moving))?;
             Ok(ids)
         });
         match result {
@@ -405,12 +423,16 @@ impl TextEditor {
         let taken = |offset: Length| {
             objects.iter().all(|object| {
                 on_page.objects.iter().any(|placed| {
-                    let frame = placed.object.frame;
+                    // Where it shows, whatever it moves with.
+                    let at = |shown: f32, own: Length| {
+                        (f64::from(shown) - (own + offset).to_pt()).abs() < 0.01
+                    };
+                    let (shown, own) = (placed.object.frame, object.frame);
                     placed.object.kind == object.kind
-                        && frame.x == object.frame.x + offset
-                        && frame.y == object.frame.y + offset
-                        && frame.width == object.frame.width
-                        && frame.height == object.frame.height
+                        && at(placed.x, own.x)
+                        && at(placed.y, own.y)
+                        && shown.width == own.width
+                        && shown.height == own.height
                 })
             })
         };
@@ -495,7 +517,17 @@ impl TextEditor {
         if copies.is_empty() {
             return;
         }
-        self.arrange_objects("Duplicate", |edit, _| edit.add_copies(&copies).map(Some));
+        let moving = self.moving(&copies.iter().map(|o| o.id).collect::<Vec<_>>());
+        self.arrange_objects("Duplicate", |edit, _| {
+            let ids = edit.add_copies(&copies)?;
+            // Those left on another page take a paragraph there.
+            let moving: Vec<NodeId> = (ids.iter().zip(&copies))
+                .filter(|(_, o)| moving.iter().any(|m| m.id == o.id))
+                .map(|(&id, _)| id)
+                .collect();
+            edit.untracked(|edit| super::placement::let_move(edit, &moving))?;
+            Ok(Some(ids))
+        });
     }
 
     /// Selects every floating object that a click can select, as Select
@@ -663,6 +695,41 @@ mod tests {
     use super::{CopiedObjects, TextEditor};
 
     #[test]
+    fn b124_ac35_copies_move_with_the_text_as_their_objects_do() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            editor.insert_shape(super::super::objects::NewShape::Rectangle);
+            let anchor = || {
+                let id = editor.selected_objects()[0];
+                editor.document().objects().get(id).unwrap().anchor
+            };
+            let place = || editor.object_info().unwrap().frame;
+            let shape = editor.selected_objects()[0];
+            let own = place();
+            let copied = editor.selected_on_page().unwrap();
+            editor.duplicate_objects();
+            assert!(matches!(anchor(), Anchor::Paragraph(_)));
+            // Pasted, it goes beside the two that stand there already.
+            editor.paste_copied(&copied);
+            assert!(matches!(anchor(), Anchor::Paragraph(_)));
+            let there = place();
+            let (dx, dy) = (there.0 - own.0, there.1 - own.1);
+            assert!((dx - 20.0).abs() < 0.01 && (dy - 20.0).abs() < 0.01);
+            // The copy of one that stays on the page stays there.
+            editor.select_objects(vec![shape]);
+            editor.set_move_with_text(false);
+            let copied = editor.selected_on_page().unwrap();
+            editor.duplicate_objects();
+            assert_eq!(anchor(), Anchor::Page(0));
+            editor.paste_copied(&copied);
+            assert_eq!(anchor(), Anchor::Page(0));
+        });
+    }
+
+    #[test]
     fn w106_objects_pasted_in_a_text_box_go_in_its_lines() {
         crate::with_gtk(|| {
             let mut editor = Editor::new(Document::new_word_processing());
@@ -694,6 +761,7 @@ mod tests {
             );
             text.paste_copied(&CopiedObjects {
                 page: 0,
+                moving: Vec::new(),
                 objects: vec![square.clone(), square],
                 nested: Vec::new(),
                 document: editor.document().clone(),
@@ -788,6 +856,7 @@ mod tests {
             square.locked = true;
             let copied = CopiedObjects {
                 page: 0,
+                moving: Vec::new(),
                 objects: vec![square],
                 nested: Vec::new(),
                 document: editor.document().clone(),
