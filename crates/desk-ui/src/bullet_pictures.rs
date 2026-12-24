@@ -5,6 +5,7 @@
 //! so that they need no files, and pictures from files of the user.
 
 use std::f64::consts::PI;
+use std::sync::Arc;
 
 use desk_model::Picture;
 use gtk::cairo;
@@ -146,41 +147,78 @@ pub fn picture_from_file(file: &gtk::gio::File) -> Option<Picture> {
 /// A file larger than `MAX_PICTURE` is not read, as one dropped on the
 /// document was read whole whatever its size (review RV, batch 5).
 pub fn document_picture_from_file(file: &gtk::gio::File) -> Option<Picture> {
-    let mut picture = read_picture(file)?;
+    picture_of_bytes(load_bounded(file, MAX_PICTURE)?.into(), file)
+}
+
+/// What a file puts in a document.
+pub enum FileContent {
+    /// A 3D object (W116).
+    Model(desk_model::Model3d),
+    /// A movie or a sound.
+    Media(desk_model::Media),
+    /// An image.
+    Picture(Picture),
+}
+
+/// The 3D object, the movie, the sound or the image of a file, which is
+/// read once to find which of them it is (B-203).
+pub fn content_from_file(file: &gtk::gio::File) -> Option<FileContent> {
+    let bytes: Arc<[u8]> = load_bounded(file, MAX_PICTURE)?.into();
+    if bytes.len() as u64 <= MAX_MEDIA {
+        // A 3D model is a zip, which no movie or picture is (W116).
+        if let Some(model) = model_of_bytes(&bytes, file) {
+            return Some(FileContent::Model(model));
+        }
+        if let Some(media) = media_of_bytes(bytes.clone(), file) {
+            return Some(FileContent::Media(media));
+        }
+    }
+    picture_of_bytes(bytes, file).map(FileContent::Picture)
+}
+
+/// The name of a file, which the File row of the Inspector shows.
+fn name_of(file: &gtk::gio::File) -> Option<Arc<str>> {
+    desk_model::file_name(&file.basename()?.to_string_lossy())
+}
+
+/// The picture of the bytes of a file, with its name.
+fn picture_of_bytes(bytes: Arc<[u8]>, file: &gtk::gio::File) -> Option<Picture> {
+    let mut picture = read_picture(bytes)?;
     picture.name = name_of(file);
     Some(picture)
 }
 
-/// The name of a file, which the File row of the Inspector shows.
-fn name_of(file: &gtk::gio::File) -> Option<std::sync::Arc<str>> {
-    desk_model::file_name(&file.basename()?.to_string_lossy())
-}
-
-fn read_picture(file: &gtk::gio::File) -> Option<Picture> {
-    let bytes = load_bounded(file, MAX_PICTURE)?;
-    let bytes: &[u8] = &bytes;
+fn read_picture(shared: Arc<[u8]>) -> Option<Picture> {
+    let bytes: &[u8] = &shared;
     if bytes.starts_with(b"%PDF-") {
         let (width, height) = desk_render::pdf_size(bytes)?;
-        return Picture::from_pdf(bytes.to_vec(), width, height);
+        return Picture::from_pdf(shared, width, height);
     }
     if desk_model::is_svg(bytes) {
         // One that librsvg cannot measure is taken as GTK reads it.
         return desk_render::svg_size(bytes)
-            .and_then(|(width, height)| Picture::from_svg(bytes.to_vec(), width, height))
-            .or_else(|| picture_from_file(file));
+            .and_then(|(width, height)| Picture::from_svg(shared.clone(), width, height))
+            .or_else(|| as_gtk_reads(&shared));
     }
     if desk_model::is_heif(bytes) {
         // Measured as it is drawn, with its turns; one that cannot be
         // decoded is taken as GTK reads it, if it can.
         let picture = desk_render::heic_size(bytes)
-            .and_then(|(width, height)| Picture::from_heic(bytes.to_vec(), width, height))
+            .and_then(|(width, height)| Picture::from_heic(shared.clone(), width, height))
             .filter(|p| desk_render::picture_surface(p).is_some());
-        return picture.or_else(|| picture_from_file(file));
+        return picture.or_else(|| as_gtk_reads(&shared));
     }
-    Picture::from_bytes(bytes.to_vec())
+    Picture::from_bytes(shared.clone())
         // A JPEG that the renderer cannot decode is taken as GTK reads it.
         .filter(|p| desk_render::picture_surface(p).is_some())
-        .or_else(|| picture_from_file(file))
+        .or_else(|| as_gtk_reads(&shared))
+}
+
+/// The picture of an image in any format that GTK reads, as PNG.
+fn as_gtk_reads(bytes: &Arc<[u8]>) -> Option<Picture> {
+    let texture =
+        gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(bytes.clone())).ok()?;
+    Picture::from_png(texture.save_to_png_bytes().to_vec())
 }
 
 /// The largest movie or sound a document keeps, as large as a file of a
@@ -230,7 +268,10 @@ fn load_bounded(file: &gtk::gio::File, most: u64) -> Option<Vec<u8>> {
 /// A movie or a sound from a file, if Desk knows its format and it is
 /// not too large to keep in a document (OBJ-18).
 pub fn media_from_file(file: &gtk::gio::File) -> Option<desk_model::Media> {
-    let bytes = load_bounded(file, MAX_MEDIA)?;
+    media_of_bytes(load_bounded(file, MAX_MEDIA)?.into(), file)
+}
+
+fn media_of_bytes(bytes: Arc<[u8]>, file: &gtk::gio::File) -> Option<desk_model::Media> {
     let mut media = desk_model::Media::from_bytes(bytes)?;
     media.name = name_of(file);
     Some(media)
@@ -247,7 +288,10 @@ pub fn media_from_file(file: &gtk::gio::File) -> Option<desk_model::Media> {
 /// paths that leave the folder or name hidden files, and a link that
 /// leads out of it is not followed.
 pub fn model_from_file(file: &gtk::gio::File) -> Option<desk_model::Model3d> {
-    let bytes = load_bounded(file, MAX_MEDIA)?;
+    model_of_bytes(&load_bounded(file, MAX_MEDIA)?, file)
+}
+
+fn model_of_bytes(bytes: &[u8], file: &gtk::gio::File) -> Option<desk_model::Model3d> {
     // The folder, as it really is, for the files beside the model; none
     // for a file that is not on a disk.
     let folder = file.parent().and_then(|folder| {
@@ -255,7 +299,7 @@ pub fn model_from_file(file: &gtk::gio::File) -> Option<desk_model::Model3d> {
         Some((folder, root))
     });
     let mut budget = MAX_MEDIA.saturating_sub(bytes.len() as u64);
-    let bytes = desk_model::import_model(&bytes, &mut |path| {
+    let bytes = desk_model::import_model(bytes, &mut |path| {
         let (folder, root) = folder.as_ref()?;
         let real = std::fs::canonicalize(folder.resolve_relative_path(path).path()?).ok()?;
         // Inside the folder, and not hidden there, even through a link.
@@ -348,6 +392,27 @@ pub fn texture(picture: &Picture) -> Option<gtk::gdk::Texture> {
     gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).ok()
 }
 
+/// A small picture for a row of a list, `width` by `height` pixels, which
+/// the middle of the picture fills; at twice the size, for a sharp screen.
+pub fn thumbnail(picture: &Picture, width: i32, height: i32) -> Option<gtk::gdk::Texture> {
+    let source = desk_render::picture_surface(picture)?;
+    let small = cairo::ImageSurface::create(cairo::Format::ARgb32, width * 2, height * 2).ok()?;
+    let (w, h) = (f64::from(width * 2), f64::from(height * 2));
+    let (sw, sh) = (f64::from(source.width()), f64::from(source.height()));
+    let scale = (w / sw).max(h / sh);
+    {
+        let cr = cairo::Context::new(&small).ok()?;
+        cr.translate((w - sw * scale) / 2.0, (h - sh * scale) / 2.0);
+        cr.scale(scale, scale);
+        cr.set_source_surface(&source, 0.0, 0.0).ok()?;
+        cr.source().set_filter(cairo::Filter::Good);
+        cr.paint().ok()?;
+    }
+    let mut png = Vec::new();
+    small.write_to_png(&mut png).ok()?;
+    gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).ok()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -389,6 +454,41 @@ mod tests {
             .unwrap();
         let model = model_from_file(&gtk::gio::File::for_path(inside.join("box.obj"))).unwrap();
         assert!(model.scene().unwrap().textures.is_empty());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn w108_w115_w116_a_file_is_told_by_what_it_holds() {
+        let dir = std::env::temp_dir().join(format!("desk-content-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let read = |name: &str, bytes: &[u8]| {
+            let path = dir.join(name);
+            std::fs::write(&path, bytes).unwrap();
+            content_from_file(&gtk::gio::File::for_path(path))
+        };
+        // The name says nothing of what the file is, and is kept.
+        let sound = read("song.png", b"RIFF\0\0\0\0WAVE");
+        let Some(FileContent::Media(sound)) = sound else {
+            panic!("no sound");
+        };
+        assert_eq!(sound.name.as_deref(), Some("song.png"));
+        let surface = cairo::ImageSurface::create(cairo::Format::Rgb24, 60, 40).unwrap();
+        let mut png = Vec::new();
+        surface.write_to_png(&mut png).unwrap();
+        let Some(FileContent::Picture(image)) = read("photo.wav", &png) else {
+            panic!("no image");
+        };
+        assert_eq!(image.name.as_deref(), Some("photo.wav"));
+        // A small picture of it, for a list on a sharp screen.
+        let small = thumbnail(&image, 44, 32).unwrap();
+        assert_eq!((small.width(), small.height()), (88, 64));
+        let object = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../desk-3d/tests/data/obj/box.obj"
+        );
+        let object = read("box", &std::fs::read(object).unwrap());
+        assert!(matches!(object, Some(FileContent::Model(_))));
+        assert!(read("notes.txt", b"Only words").is_none());
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

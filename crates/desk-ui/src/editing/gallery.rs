@@ -50,8 +50,8 @@ fn stepped(gallery: &Gallery, forward: bool) -> usize {
 }
 
 impl TextEditor {
-    /// Puts an empty image gallery in the middle of the page shown, and
-    /// selects it (W111).
+    /// Puts an empty image gallery in the middle of the page shown, with a
+    /// caption for each of its pictures, and selects it (W111).
     pub fn insert_gallery(&self) {
         let (page, frame) = self.placed_frame(
             |room| (NEW_GALLERY.0.min(room.0), NEW_GALLERY.1.min(room.1)),
@@ -65,10 +65,14 @@ impl TextEditor {
             .editor
             .edit("Insert Image Gallery", |edit| {
                 let id = edit.new_id();
-                let mut object =
-                    Object::new(id, ObjectKind::Gallery(Arc::new(Gallery::default())), frame);
+                let gallery = Gallery {
+                    each_caption: true,
+                    ..Gallery::default()
+                };
+                let mut object = Object::new(id, ObjectKind::Gallery(Arc::new(gallery)), frame);
                 object.anchor = edit.document().anchor_on(page);
                 edit.add_object(object)?;
+                edit.show_caption(id, false, true)?;
                 Ok(id)
             });
         match result {

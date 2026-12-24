@@ -710,6 +710,7 @@ def main():
     mask_from_the_menu(work)
     mask_on_the_page(work)
     adjust_the_image(work)
+    images_of_a_gallery(work)
     different_objects(work)
     gnome_window(work)
     two_level_inspector(work)
@@ -2976,6 +2977,61 @@ def adjust_the_image(work):
         press("ctrl+s")
         wait_for("the image as it was", lambda: not saved_content(letter, "desk:image-tone|draw:gamma"))
         check("Reset Image takes the adjustments away (B-124)", True)
+    finally:
+        writer.terminate()
+        writer.wait(timeout=10)
+
+
+def images_of_a_gallery(work):
+    """The Gallery tab lists the images of a gallery by the names of their
+    files: a click shows one, Alt and an arrow move it, and the - button
+    takes it out (B-124, W111)."""
+    colors = {"south": (60, 120, 180), "team": (180, 90, 60), "harbor": (90, 160, 90)}
+    images = b"".join(
+        f'<desk:gallery-image xlink:href="Pictures/{n}.png" desk:file-name="{n}.png"/>'.encode()
+        for n in colors
+    )
+    gallery = (
+        b'<draw:frame text:anchor-type="page" text:anchor-page-number="1" '
+        b'svg:x="96pt" svg:y="200pt" svg:width="300pt" svg:height="200pt">'
+        b'<draw:image xlink:href="Pictures/south.png" xlink:type="simple"/>'
+        b'<desk:gallery desk:shown="0">' + images + b"</desk:gallery></draw:frame>"
+    )
+    name = "Gallery.odt"
+    files = {f"Pictures/{n}.png": png(24, 16, rgb) for n, rgb in colors.items()}
+    writer, app, letter = open_with_a_shape(work, name, gallery, files)
+
+    def saved(shown, *names):
+        """Whether the file has these images, in this order, and shows the
+        one at `shown`."""
+        press("ctrl+s")
+        order = ".*?".join(f'desk:file-name="{n}.png"' for n in names)
+        return saved_content(letter, f'<desk:gallery [^>]*desk:shown="{shown}"[^>]*>.*?{order}')
+
+    try:
+        wait_for("the title of a gallery", lambda: context_title(app, "Image Gallery"))
+        check(
+            "a gallery has the tabs Gallery and Arrange and no Style (W111)",
+            showing_named(app, "Gallery")
+            and showing_named(app, "Arrange")
+            and not showing_named(app, "Style"),
+        )
+        row = wait_for("the second image", lambda: inspector_node(app, "team.png"))
+        reveal(row, name)
+        click_node(row, name)
+        wait_for("the second image shown", lambda: saved(1, "south", "team", "harbor"))
+        check("a click on an image of the list shows it (W111)", True)
+        # The row has the keyboard after the click, and keeps it.
+        press("alt+Down")
+        wait_for("the image moved", lambda: saved(2, "south", "harbor", "team"))
+        press("alt+Up")
+        wait_for("the image moved back", lambda: saved(1, "south", "team", "harbor"))
+        check("Alt and an arrow move an image of the list (W111)", True)
+        remove = wait_for("the - button", lambda: inspector_node(app, "Remove the Image Shown"))
+        reveal(remove, name)
+        click_node(remove, name)
+        wait_for("the image gone", lambda: showing_named(app, "team.png") is None)
+        check("the - button takes out the image shown (W111)", showing_named(app, "2 images"))
     finally:
         writer.terminate()
         writer.wait(timeout=10)

@@ -95,9 +95,33 @@ The file (D-134):
   One that came from no file, or from a document that does not say, shows the
   kind of its file, as PNG.
 
+The Gallery tab (D-135):
+
+- AC-22. A selected gallery has the tabs Gallery and Arrange. Gallery starts
+  with Title, off in a new gallery, Caption, on, and Caption Text, which is
+  One for Each Image or Same for All Images.
+- AC-23. The list has a row for each image: its picture and the name of its
+  file, or its number when it has none. The row of the image on the page
+  says Shown, and a click on another row shows that one. The plus button
+  adds images after the one shown, and the minus button takes out the one
+  shown. A drag moves a row, and so do Alt+Up and Alt+Down.
+- AC-24. With a caption for each image, a new image starts with a caption
+  that says Caption. The first image takes the caption that the empty
+  gallery had.
+- AC-25. Image Description is of the image shown. What was typed for one
+  image never goes to another, as when the arrows change the image first.
+
+Files to insert (B-203):
+
+- AC-26. A file that is chosen or dropped is read once, and what it holds,
+  not its name, says whether it is a 3D object, a movie, a sound or an image.
+
 ## Out of this item
 
-- The image gallery comes in the next pull request of the part.
+- An empty gallery on the page, its arrows and dots, and the scale of an
+  image in it come in the next pull request of the part.
+- What Pages does with a click in the list, the minus button and the caption of
+  a new image is read with B-289, where D-135 chose.
 - What each slider of iWork 16.0 does to a color is read with B-286, where
   D-133 chose.
 - What Pages does with the slider, the handles of the image and a mask

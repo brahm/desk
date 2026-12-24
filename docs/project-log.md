@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-23
 
+#### Say the name of the file of an image, a movie, a sound and a 3D object (#555)
+
+##### What this changes
+
+The File row of an image, a movie, a sound and a 3D object now says the name of the file it came from, as in mockup 17 and in iWork 16.0. The three apps have it.
+
+- The name goes into the document and comes back with it.
+- It stays after Reduce File Size, Reduce Media and Optimize, and Replace takes the name of the new file.
+- An object that came from no file, or from a document that does not say the name, shows the kind of its file, as PNG.
+
+This is the third pull request of part 6 of C2.
+
+##### Inventory rows and decisions
+
+- W108, W118, T155 and S095 have new tests. In the surveys, 5 rows of Pages, 2 of Keynote and 1 of Numbers are now the same as the original. One of Pages is the key of the media placeholder, which was there and had no record (PS-0924).
+- `docs/specs/B-124-images.md` has AC-21.
+- `docs/odf-extensions.md` has `desk:file-name`.
+
+##### Decisions assumed
+
+- D-134: where the name is kept, and what the row says without one. ODF has no place for it, as the package gives each file a name of its own. A document that is sent to others says the names of its pictures, as one of iWork does.
+
+##### How it was tested
+
+- New tests cover the name in the model, in the file for each kind of object, and in the row after Reduce File Size, Replace and Undo.
+- Two scenarios of Desk Writer choose a photograph and a movie, read the name in the window, and the photograph's in the saved file.
+- The unit tests, the 58 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+
+##### Risk of merging
+
+Low. The name is a new attribute that other programs ignore. Two pictures with the same bytes are still one picture.
+
+##### Left undone
+
+- The names that iWork, Word, PowerPoint and Excel keep in their files are not read or written. They are B-288, in C6.
+- The image gallery comes in the next pull request of part 6, in C2 (B-124, B-203).
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the extensions of ODF, the backlog, the three surveys, and the records of the pull request before.
+
 #### Adjust an image in the window that the mockup draws (#554)
 
 ##### What this changes

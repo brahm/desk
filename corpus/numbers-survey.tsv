@@ -575,8 +575,8 @@ NS-0538	Format: equation	The equation is an object with two handles	-	In	NOBJ-14
 NS-0539	Format: equation	Style: Size, Color, Border, Shadow, Reflection, Opacity, Title, Caption	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
 NS-0540	Format: equation	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
 NS-0541	Format: image gallery	The object says to drag images to it and has a button that adds one	-	In	NXVI-68 T158	added	C2	-	planned	rule	-	-
-NS-0542	Format: image gallery	Gallery: Appearance (Title; Caption, one for each image or the same for all); the list Images	-	In	NXVI-68 T158	added	C2	-	planned	rule	-	-
-NS-0543	Format: image gallery	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	-	planned	rule	-	-
+NS-0542	Format: image gallery	Gallery: Appearance (Title; Caption, one for each image or the same for all); the list Images	-	In	NXVI-68 T158	added	C2	Gallery tab: Title, Caption and Caption Text; the list Images	same	test	-	B-124-images AC-22
+NS-0543	Format: image gallery	Arrange tab	-	In	NOBJ-12 T172	mapped	C2	Arrange tab, with Rotate and Flip off	same	test	-	B-124 AC-7
 NS-1707	Format: movie, audio, web video	Movie: the tabs Style, Movie and Arrange	-	In	NOBJ-11 T165	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
 NS-1708	Format: movie, audio, web video	Movie > Style: Movie Styles, six thumbnails a page in two pages	-	In	NOBJ-11 NXVI-77 T165 T169	added	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
 NS-1709	Format: movie, audio, web video	Movie > Style: Border (a colour and the menu No Border, Line, Picture Frame); Shadow; Reflection; Opacity	-	In	NOBJ-11 NOBJ-13 T165 T166	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December, with a test movie and a test sound that the survey made
@@ -1231,7 +1231,7 @@ NS-1175	Context menu: shape, text, image	Image: Edit Mask, Reset Mask; Replace	-
 NS-1176	Context menu: shape, text, image	Image: Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Context menu of objects: Instant Alpha and Restore Colors	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-1177	Context menu: shape, text, image	Image: Remove Watermarks; Edit in Pixelmator Pro; Generate from Image; Super Resolution	-	Out	T159 T199	-	-	-	out	rule	-	-
 NS-1178	Context menu: shape, text, image	Equation: the items of an image, with Edit Equation… and no Edit Mask	-	In	NOBJ-14 NXVI-67 T153	added	C2	-	planned	rule	-	-
-NS-1179	Context menu: shape, text, image	Image gallery: Bring to Front, Send to Back; Align; Distribute; Cut, Copy, Paste, Duplicate, Lock	-	In	NXVI-68 T158	added	C2	-	planned	rule	-	-
+NS-1179	Context menu: shape, text, image	Image gallery: Bring to Front, Send to Back; Align; Distribute; Cut, Copy, Paste, Duplicate, Lock	-	In	NXVI-68 T158	added	C2	Context menu of objects	same	test	-	B-124 AC-1
 NS-1723	Context menu: shape, text, image	Movie: Bring to Front (inactive when it was read), Send to Back; Align Objects; Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Replace > Choose File	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December; the menu of a movie has no Add Link
 NS-1724	Context menu: shape, text, image	Movie: Replace > Search Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-1725	Context menu: shape, text, image	Audio: the items of a movie, with no Replace	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	-	planned	rule	-	Read on the Mac on 17 December
@@ -1411,7 +1411,7 @@ NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	-	
 NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	-	planned	rule	-	-
 NS-1339	Guide: text	Add borders and rules (lines) to separate text	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-1340	Guide: objects	Add an image; Edit an image	-	In	NOBJ-09 NXVI-69 T155 T156 T157	added	C2	-	planned	rule	-	-
-NS-1341	Guide: objects	Add an image gallery	-	In	NXVI-68 T158	added	C2	-	planned	rule	-	-
+NS-1341	Guide: objects	Add an image gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery, and the Gallery tab	same	test	-	B-124-images AC-22 to AC-25
 NS-1342	Guide: objects	Add and edit a shape; Draw a shape; Add and align text inside a shape	-	In	NOBJ-10 NOBJ-01 T132 T160 T161	mapped	C3 C2	-	planned	rule	-	-
 NS-1343	Guide: objects	Combine or break apart shapes	-	In	NXVI-72 T160	added	C2	-	planned	rule	-	-
 NS-1344	Guide: objects	Save a shape to the shapes library	-	In	NXVI-73 T160	added	C2	-	planned	rule	-	-

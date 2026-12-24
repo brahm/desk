@@ -354,7 +354,7 @@ Clique duas vezes numa forma para digitar texto nela. Clique duas vezes na borda
 - Máscara com uma forma. *Máscara com forma* recorta a imagem numa estrela, num oval ou em outra forma, e os pontos verdes dela continuam funcionando. Com uma imagem e uma forma selecionadas, *Máscara com a seleção* usa essa forma.
 - Alfa instantâneo. Arraste sobre uma cor da imagem para deixá-la transparente, como o céu atrás de um prédio. *Redefinir*, na barra abaixo da imagem, traz as cores de volta.
 - Descrição. Digite o que a imagem mostra, para quem usa um leitor de tela. Ela é mantida quando você salva e exporta.
-- Galeria de imagens. *Inserir › Galeria de imagens* reúne várias imagens num lugar só, com setas para passar por elas e uma legenda para cada uma.
+- Galeria de imagens. *Inserir › Galeria de imagens* reúne várias imagens num lugar só, com setas para passar por elas e uma legenda para cada uma. A aba *Galeria* lista as imagens: clique em uma para mostrá-la, arraste-a para outro lugar e use *+* e *−* para adicionar imagens ou tirar a que está à mostra.
 
 ### Som, filmes e objetos 3D
 

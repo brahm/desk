@@ -124,7 +124,9 @@ impl Edit {
     }
 
     /// Adds pictures to a gallery after the one shown, and shows the
-    /// first of them.
+    /// first of them. When each has a caption of its own, the first
+    /// picture of a gallery takes the caption that is there, and any other
+    /// starts with a new one.
     pub fn add_gallery_images(
         &mut self,
         id: NodeId,
@@ -133,21 +135,39 @@ impl Edit {
         if pictures.is_empty() {
             return Ok(());
         }
+        let mut images: Vec<GalleryImage> = pictures.into_iter().map(GalleryImage::new).collect();
+        if let Some(object) = self.document().objects().get(id)
+            && let Some(gallery) = object.gallery()
+            && gallery.each_caption
+        {
+            let first = gallery.images.is_empty();
+            let there = object
+                .captions
+                .as_deref()
+                .map(|c| c.caption.paragraphs.clone());
+            let mut there = there.filter(|p| first && !p.is_empty());
+            for image in &mut images {
+                image.caption = match there.take() {
+                    Some(caption) => caption,
+                    None => Arc::from([self.new_caption(false)?]),
+                };
+            }
+        }
         self.change_gallery(id, |gallery| {
             let at = if gallery.images.is_empty() {
                 0
             } else {
                 gallery.shown_index() + 1
             };
-            let mut images = gallery.images.to_vec();
-            images.splice(at..at, pictures.into_iter().map(GalleryImage::new));
-            gallery.images = images.into();
+            let mut all = gallery.images.to_vec();
+            all.splice(at..at, images);
+            gallery.images = all.into();
             gallery.shown = at;
             Ok(())
         })
     }
 
-    /// Takes a picture out of a gallery.
+    /// Takes a picture out of a gallery, with the caption of its own.
     pub fn remove_gallery_image(&mut self, id: NodeId, index: usize) -> Result<(), ModelError> {
         self.change_gallery(id, |gallery| {
             if index >= gallery.images.len() {
@@ -160,7 +180,21 @@ impl Edit {
                 gallery.shown -= 1;
             }
             Ok(())
-        })
+        })?;
+        // The last one leaves a new caption, not its own.
+        let Some(mut object) = self.document().objects().get(id).cloned() else {
+            return Ok(());
+        };
+        let emptied = object
+            .gallery()
+            .is_some_and(|g| g.each_caption && g.images.is_empty());
+        if let Some(captions) = object.captions.as_deref().filter(|_| emptied) {
+            let mut captions = captions.clone();
+            captions.caption.paragraphs = Arc::from([self.new_caption(false)?]);
+            object.captions = Some(Arc::new(captions));
+            self.replace_object(object)?;
+        }
+        Ok(())
     }
 
     /// Moves a picture of a gallery to another place in its order, the
@@ -382,6 +416,51 @@ mod tests {
     }
 
     #[test]
+    fn w111_the_first_picture_takes_the_caption_of_an_empty_gallery() {
+        let (mut editor, id) = with_gallery();
+        let story = Story::Caption {
+            object: id,
+            title: false,
+        };
+        let text = |editor: &Editor| editor.document().story_paragraphs(story)[0].text();
+        editor
+            .edit("Type", |edit| {
+                edit.set_gallery_each_caption(id, true)?;
+                edit.show_caption(id, false, true)?;
+                let style = edit.document().styles().default_paragraph();
+                let typed = Paragraph::from_runs(
+                    edit.new_id(),
+                    style,
+                    ParaAttrs::default(),
+                    [Run::new("Harbor")],
+                )?;
+                edit.set_story(story, vec![typed])
+            })
+            .unwrap();
+        editor
+            .edit("Add", |edit| {
+                edit.add_gallery_images(id, vec![picture(1), picture(2)])
+            })
+            .unwrap();
+        assert_eq!(text(&editor), "Harbor");
+        editor
+            .edit("Next", |edit| edit.show_gallery_image(id, 1))
+            .unwrap();
+        assert_eq!(text(&editor), "Caption");
+        // The caption of a picture goes with it, that of the last one too.
+        editor
+            .edit("Remove", |edit| edit.remove_gallery_image(id, 1))
+            .unwrap();
+        assert_eq!(text(&editor), "Harbor");
+        editor
+            .edit("Remove", |edit| edit.remove_gallery_image(id, 0))
+            .unwrap();
+        assert_eq!(text(&editor), "Caption");
+        editor.undo().unwrap();
+        assert_eq!(text(&editor), "Harbor");
+    }
+
+    #[test]
     fn w111_each_picture_keeps_its_own_caption() {
         let (mut editor, id) = with_gallery();
         editor
@@ -433,11 +512,14 @@ mod tests {
             editor.document().story_paragraphs(story)[0].text(),
             "The second"
         );
-        // A picture added later starts with an empty caption.
+        // A picture added later starts with a caption to fill in.
         editor
             .edit("Add", |edit| edit.add_gallery_images(id, vec![picture(3)]))
             .unwrap();
-        assert_eq!(editor.document().story_paragraphs(story)[0].text(), "");
+        assert_eq!(
+            editor.document().story_paragraphs(story)[0].text(),
+            "Caption"
+        );
         editor
             .edit("Back", |edit| edit.show_gallery_image(id, 1))
             .unwrap();
