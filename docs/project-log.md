@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Give the panes of the Inspector the rows of Libadwaita (#563)
+
+##### What this changes
+
+This is part 9 of C2, the panes of the Inspector, in the three apps.
+
+- Every pane has the groups and the rows of Libadwaita, as the mockups draw them. The compact rows of the first phases are gone.
+- A row that does one thing, such as Edit Drawing or Reset Rotation, says it at its end with an arrow. All of the row can be pressed.
+- Opacity, Reflection Opacity and Frame Thickness are sliders with their value in percent.
+- The buttons at the end of a row have the gray background of the mockups.
+- The three kinds of connection line show their whole names.
+- Only a shape and a text box have a Fill, as in the mockups and in Pages 16.0. An image, a movie, a drawing or a 3D object had the row before.
+
+The rows of each pane fit in the width of the Inspector in the 39 languages.
+
+##### Inventory rows and decisions
+
+- B-233 and B-232 are closed.
+- `docs/specs/B-233-inspector-panes.md` is new, with AC-1 to AC-6.
+- B-296, B-297, B-298 and B-299 are new.
+
+##### Decisions assumed
+
+- D-142: all the panes take the new rows at once, and not one phase at a time as D-065 foresaw. The titles of the tabs of Document may still widen the Inspector in some languages, since a title is never cut short.
+
+##### How it was tested
+
+- The panes of 13 kinds of object were captured in the three apps and compared with their mockups.
+- A new test measures the rows of every pane in the 39 languages. New tests check a value that several objects do not share, and which objects have a Fill.
+- The review found that Return no longer kept what is typed in four rows of the Preferences and of the placeholder. The rows work again, and two new tests press Return in them.
+- The unit tests, the 60 scenarios of Desk Writer, the 13 interface tests, clippy, the documentation and the checks of the kit pass here. The CI runs the others.
+- Three things changed in the interface tests. Three tabs of `tests/ui/inspector.json` count fewer controls, because the title of a list that opens is no longer a button of its own: Style has 60 and not 61, Document 34 and not 35, Bookmarks 9 and not 12. I compared the lists of controls before and after, and no other control went away. Four scripts now look 60 levels deep in the accessibility tree, as the others did, since the new rows sit deeper. The first part of `writer.py` now opens Advanced Options by clicking its row, which is a row that unfolds and no longer a button. It had failed in the CI, and I had not run that part here.
+
+##### Risk of merging
+
+Medium. Every pane changes how it looks, and what each row does stays the same. An image with a fill of an earlier Desk keeps it, with no row to change it.
+
+##### Left undone
+
+- The controls that the mockups draw and Desk lacks come with each app: text in C3 (B-296), tables in C4 (B-297) and charts in C5 (B-298).
+- Original Size of a drawing needs a drawing made on an iPhone or an iPad to compare with, still in C2 (B-299).
+
+##### Records updated
+
+`docs/decisions.md`, the specification, the component table, the backlog, the survey of Pages, and the records of the pull request before.
+
 #### Set up an equation in its own Style tab (#562)
 
 ##### What this changes
