@@ -197,8 +197,35 @@ impl MediaGroup {
                 }
             });
         };
+        // The pointer holds Rewind and Fast Forward; the keyboard, which
+        // presses them once, goes in steps.
+        let hold = |button: &gtk::Button, forward: bool| {
+            let gesture = gtk::GestureClick::builder()
+                .propagation_phase(gtk::PropagationPhase::Capture)
+                .build();
+            let of = editor.clone();
+            gesture.connect_pressed(move |gesture, _, _, _| {
+                gesture.set_state(gtk::EventSequenceState::Claimed);
+                if let (Some(button), Some(editor)) = (gesture.widget(), of()) {
+                    button.set_state_flags(gtk::StateFlags::ACTIVE, false);
+                    editor.hold_media(forward);
+                }
+            });
+            let of = editor.clone();
+            gesture.connect_end(move |gesture, _| {
+                if let Some(button) = gesture.widget() {
+                    button.unset_state_flags(gtk::StateFlags::ACTIVE);
+                }
+                if let Some(editor) = of() {
+                    editor.let_media_go();
+                }
+            });
+            button.add_controller(gesture);
+        };
+        hold(&rewind, false);
         act(&rewind, |editor| editor.skip_media(false));
         act(&this.play, TextEditor::toggle_media);
+        hold(&forward, true);
         act(&forward, |editor| editor.skip_media(true));
         this
     }

@@ -8,18 +8,43 @@
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::time::Duration;
 
 use desk_layout::PlacedObject;
 use desk_model::{Anchor, Media, NodeId, Object, ObjectKind, Repeat};
 use desk_render::DisplayList;
+use gtk::glib;
 use gtk::prelude::*;
 
 use super::TextEditor;
 use super::objects::{REACH, find, handles};
 use crate::view::{MOVIE_BUTTON, MediaButton, PlayerMark, Playing};
 
-/// How far Rewind and Fast Forward go, in milliseconds (D-138).
+/// How far Rewind and Fast Forward go with the keyboard, which does not hold
+/// them, in milliseconds (D-138, D-153).
 const SKIP: i64 = 5_000;
+
+/// How many times as fast as it plays it goes while the pointer holds Rewind
+/// or Fast Forward, as in iWork 16.0 (D-153).
+const HELD_SPEED: i64 = 2;
+
+/// How long the pointer holds one of them before it goes: a click does
+/// nothing.
+const HELD_AFTER: i64 = 250_000;
+
+/// How often it goes while one is held.
+const HELD_STEP: Duration = Duration::from_millis(50);
+
+/// Rewind or Fast Forward, held with the pointer.
+#[derive(Clone, Copy, PartialEq)]
+struct Held {
+    forward: bool,
+    /// When it was pressed, and where the player was, in microseconds.
+    since: i64,
+    from: i64,
+    /// Whether it played, and goes on playing after.
+    playing: bool,
+}
 
 /// The player of the movie or the sound that is selected alone. It goes
 /// when another object is selected.
@@ -35,6 +60,7 @@ pub(super) struct Player {
     /// Whether a movie shows its poster frame, which was just changed, and
     /// not where it plays.
     poster: Cell<bool>,
+    held: Cell<Option<Held>>,
 }
 
 /// Where a movie or a sound starts, and where it ends, in microseconds, as
@@ -69,6 +95,7 @@ pub(super) fn sound_button(placed: &PlacedObject) -> Option<MediaButton> {
             placed.width.min(placed.height) / 2.0 * desk_render::SOUND_BUTTON,
         )),
         shows: None,
+        progress: None,
     })
 }
 
@@ -84,20 +111,33 @@ impl Player {
         if placed.object.id != self.id {
             return sound_button(placed);
         }
-        let playing = self.stream.is_playing();
+        let playing = self.playing();
         if let Some(sound) = sound_button(placed) {
             let shows = match (playing, self.played.get()) {
                 (true, _) => Some(Playing::Pause),
                 (false, true) => Some(Playing::Play),
                 (false, false) => None,
             };
-            return Some(MediaButton { shows, ..sound });
+            let (start, end) = span(&self.media.borrow(), &self.stream);
+            let gone = (self.stream.timestamp() - start) as f64 / (end - start).max(1) as f64;
+            return Some(MediaButton {
+                shows,
+                progress: shows.map(|_| gone.clamp(0.0, 1.0)),
+                ..sound
+            });
         }
         (!playing && self.stream.error().is_none()).then(|| MediaButton {
             at: middle(placed),
             sound: None,
             shows: Some(Playing::Play),
+            progress: None,
         })
+    }
+
+    /// Whether it plays, or goes on playing once Rewind or Fast Forward is
+    /// let go.
+    fn playing(&self) -> bool {
+        (self.held.get()).map_or(self.stream.is_playing(), |held| held.playing)
     }
 
     /// Plays it, once the player has read the file.
@@ -218,12 +258,21 @@ impl TextEditor {
         });
         let own = of.clone();
         stream.connect_timestamp_notify(move |stream| {
-            let Some((_, player)) = own(stream).filter(|_| stream.is_playing()) else {
+            let Some((this, player)) = own(stream) else {
                 return;
             };
-            let stop = player.media.borrow().stop;
-            if stop.is_some_and(|stop| stream.timestamp() >= i64::from(stop) * 1000) {
+            let (sound, stop) = {
+                let media = player.media.borrow();
+                (media.is_sound(), media.stop)
+            };
+            if stream.is_playing()
+                && stop.is_some_and(|stop| stream.timestamp() >= i64::from(stop) * 1000)
+            {
                 player.end();
+            }
+            // How much of a sound has played shows on its button.
+            if sound {
+                this.show_objects();
             }
         });
         let own = of.clone();
@@ -248,6 +297,7 @@ impl TextEditor {
             wanted: Cell::new(false),
             played: Cell::new(false),
             poster: Cell::new(false),
+            held: Cell::new(None),
         }));
         self.show_player();
     }
@@ -298,7 +348,7 @@ impl TextEditor {
     pub fn media_playing(&self) -> Option<bool> {
         let state = self.state.borrow();
         let player = state.player.as_ref()?;
-        (player.stream.error().is_none()).then(|| player.stream.is_playing())
+        (player.stream.error().is_none()).then(|| player.playing())
     }
 
     /// Plays the movie or the sound `id` in its place, and selects it.
@@ -330,19 +380,70 @@ impl TextEditor {
         }
     }
 
-    /// Rewind and Fast Forward: goes five seconds back, or on, and no
-    /// farther than its start or its stop (D-138).
+    /// The pointer holds Rewind, or Fast Forward: it goes back, or on, until
+    /// it is let go, and then plays if it played. A click, which is let go
+    /// at once, goes nowhere, as in iWork 16.0 (D-153).
+    pub fn hold_media(&self, forward: bool) {
+        self.let_media_go();
+        let player = self.state.borrow().player.clone();
+        let Some(player) = player.filter(|p| p.stream.is_prepared()) else {
+            return;
+        };
+        let held = Held {
+            forward,
+            since: glib::monotonic_time(),
+            from: player.stream.timestamp(),
+            playing: player.stream.is_playing(),
+        };
+        player.held.set(Some(held));
+        let (editor, player) = (self.downgrade(), Rc::downgrade(&player));
+        glib::timeout_add_local(HELD_STEP, move || {
+            let (Some(this), Some(player)) = (editor.upgrade(), player.upgrade()) else {
+                return glib::ControlFlow::Break;
+            };
+            if player.held.get() != Some(held) {
+                return glib::ControlFlow::Break;
+            }
+            let gone = glib::monotonic_time() - held.since;
+            if gone < HELD_AFTER || player.stream.is_seeking() {
+                return glib::ControlFlow::Continue;
+            }
+            if player.stream.is_playing() {
+                player.stream.pause();
+            }
+            let by = gone * HELD_SPEED;
+            this.seek_media(&player, held.from + if held.forward { by } else { -by });
+            glib::ControlFlow::Continue
+        });
+    }
+
+    /// Lets Rewind, or Fast Forward, go.
+    pub fn let_media_go(&self) {
+        let player = self.state.borrow().player.clone();
+        let Some(player) = player else { return };
+        if player.held.take().is_some_and(|held| held.playing) && !player.stream.is_playing() {
+            player.play();
+        }
+    }
+
+    /// Goes to a time of a movie or a sound, no farther than its start or
+    /// its stop, in microseconds.
+    fn seek_media(&self, player: &Player, to: i64) {
+        let (start, end) = span(&player.media.borrow(), &player.stream);
+        player.stream.seek(to.clamp(start, end.max(start)));
+        player.poster.set(false);
+        self.show_player();
+    }
+
+    /// Rewind and Fast Forward with the keyboard: goes five seconds back, or
+    /// on, and no farther than its start or its stop (D-138).
     pub fn skip_media(&self, forward: bool) {
         let player = self.state.borrow().player.clone();
         let Some(player) = player.filter(|p| p.stream.is_prepared()) else {
             return;
         };
-        let (start, end) = span(&player.media.borrow(), &player.stream);
         let by = if forward { SKIP } else { -SKIP } * 1000;
-        let to = (player.stream.timestamp() + by).clamp(start, end.max(start));
-        player.stream.seek(to);
-        player.poster.set(false);
-        self.show_player();
+        self.seek_media(&player, player.stream.timestamp() + by);
     }
 
     /// Answers a press on the round button of the selected movie by playing
@@ -508,6 +609,27 @@ mod tests {
             assert_eq!(editor.media_playing(), Some(false));
             assert!(button(editor).is_some() && at(editor) > 700);
 
+            // A click on Rewind goes nowhere. Held, it goes back twice as
+            // fast as it plays, and plays on after when it played.
+            let from = at(editor);
+            editor.hold_media(false);
+            editor.let_media_go();
+            assert_eq!(at(editor), from);
+            editor.hold_media(true);
+            wait(|| at(editor) > from + 550);
+            assert_eq!(editor.media_playing(), Some(false));
+            editor.let_media_go();
+            assert_eq!(editor.media_playing(), Some(false));
+            editor.toggle_media();
+            editor.hold_media(false);
+            wait(|| at(editor) == 500);
+            assert_eq!(editor.media_playing(), Some(true));
+            assert_eq!(button(editor), None);
+            editor.let_media_go();
+            wait(|| at(editor) > 600);
+            assert_eq!(editor.media_playing(), Some(true));
+            editor.toggle_media();
+
             // Rewind and Fast Forward stay between the start and the end.
             editor.skip_media(false);
             wait(|| at(editor) == 500);
@@ -589,10 +711,14 @@ mod tests {
             assert_eq!((button(editor).unwrap().sound, shows()), (Some(60.0), None));
             wait(|| editor.media_playing().is_some());
 
+            assert_eq!(button(editor).unwrap().progress, None);
             click(editor, id, (0.5, 0.5), (0.0, 0.0));
             wait(|| shows() == Some(Playing::Pause) && at(editor) > 100);
             click(editor, id, (0.5, 0.5), (1.0, 1.0));
             assert_eq!(shows(), Some(Playing::Play));
+            // Its edge shows how much has played.
+            let progress = button(editor).unwrap().progress.unwrap();
+            assert!(progress > 0.04 && progress < 1.0, "{progress}");
             // A drag moves it, and it does not play.
             click(editor, id, (0.5, 0.5), (90.0, 0.0));
             assert_eq!(shows(), Some(Playing::Play));

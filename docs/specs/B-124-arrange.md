@@ -155,8 +155,8 @@ T171, S045):
   it marks none, and a click on it makes no stop.
 
 What the object moves with (OBJ-01, D-148). Pages names the two choices
-Stay on Page and Move with Text; which paragraph an object takes, and when,
-is read on the Mac later (B-310):
+Stay on Page and Move with Text. What was read on the Mac on 24 December
+2026 is here (D-153), and what is left to read is B-310:
 
 - AC-33. In a word processing document the group Wrap starts with
   Placement: Stay on Page or Move with Text. It shows Different Values when
@@ -165,9 +165,11 @@ is read on the Mac later (B-310):
   takes an object out of the line of the text.
 - AC-34. An object that moves with the text keeps its distance from the
   paragraph that starts nearest above its top, in its column, or else from
-  the first one that starts on its page. On a page where no paragraph
-  starts, it stays on the page.
-- AC-35. A new object moves with the text, with Text Wrap Automatic but for
+  the first one that starts on its page. One that starts where the object
+  does is beside it, not above. On a page where no paragraph starts, it
+  stays on the page.
+- AC-35. A new object stands under the line that has the cursor, in the
+  middle of the page across, and comes in sight. It moves with the text, with Text Wrap Automatic but for
   a text box, a table and an equation, and so do the copies of one
   that does. One pasted from another app of Desk does too, wherever it was
   there. One that floats again after being in the text does too.
@@ -181,14 +183,16 @@ is read on the Mac later (B-310):
 - AC-38. Lock is off for an object that moves with the text. One that a
   file has locked can be unlocked.
 - AC-39. While an object that moves with the text is selected, a blue pin
-  shows at the start of its paragraph.
+  shows at the start of its paragraph. It does not drag. Pages has it at the
+  end of the last line above the object (B-313, C3).
 - AC-40. When its paragraph goes, or joins the one before, the object moves
   with the paragraph before, or with the one after when none is before.
 - AC-41. While changes are tracked, a new object is in no change of place,
   an object moved is in one, and one moved back is in none.
 - AC-42. Sections that are moved, copied, duplicated, captured or deleted
-  take the objects that move with their text, the locked ones too. Those
-  that stay on their page are B-257.
+  take the objects that move with their text and those that stay on their
+  pages, the locked ones too. The objects of the other pages go on with
+  theirs. Undo brings all back (B-257).
 
 ## Out of this item
 

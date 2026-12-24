@@ -28,6 +28,10 @@ const LAYOUTS: usize = 3;
 /// it is in, in points.
 const NEAR: f32 = 36.0;
 
+/// How much of a line above the top of an object is not above it, in
+/// points.
+const BESIDE: f32 = 0.5;
+
 /// How far off its place an object may be left, in points.
 const CLOSE: f64 = 0.01;
 
@@ -51,7 +55,7 @@ impl Moving {
 }
 
 /// Whether the document has body text, which an object can move with.
-fn has_text(document: &Document) -> bool {
+pub(super) fn has_text(document: &Document) -> bool {
     !document.page_setup().is_page_layout() && document.sheets().is_none()
 }
 
@@ -107,7 +111,9 @@ fn paragraph_at(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> Option<
         .min_by(|a, b| a.0.total_cmp(&b.0).then(b.1.total_cmp(&a.1)))
         .map(|(_, left)| left);
     let starts = || lines.iter().filter(|l| l.index == 0);
-    let above = |l: &&desk_layout::PlacedLine| l.origin.1 <= y;
+    // One that starts where the object does is beside it, not above, as the
+    // line under that of the cursor is beside a new object.
+    let above = |l: &&desk_layout::PlacedLine| l.origin.1 + BESIDE < y;
     starts()
         .filter(above)
         .filter(|l| column.is_none_or(|left| (l.origin.0 - left).abs() < 0.5))
@@ -452,6 +458,22 @@ mod tests {
             assert_eq!((page, x), (0, 300.0));
             assert!((top - y).abs() < 0.2, "{top} {y}");
 
+            // A new one goes under the line of the cursor, in the middle of
+            // the page.
+            editor.select(Selection::cursor(Spot::new(2, 1)));
+            editor.insert_shape(NewShape::Rectangle);
+            let new = editor.selected_objects()[0];
+            let below = {
+                let state = editor.state.borrow();
+                let caret = crate::text_nav::caret(&state.layout, Spot::new(2, 1));
+                caret.unwrap().bottom
+            };
+            let (_, x, top_of_new) = place(&editor, new);
+            let width = editor.state.borrow().layout.setup.width.to_pt();
+            assert!((x + 50.0 - width / 2.0).abs() < 0.2 && (top_of_new - below).abs() < 0.2);
+            assert_eq!(paragraph(&editor, new), Some(2));
+            editor.undo();
+
             // Text added above takes it along, and text below does not.
             let before = start(&editor, 4);
             editor.select(Selection::cursor(Spot::new(1, 0)));
@@ -505,6 +527,52 @@ mod tests {
                     editor.delete_objects();
                 }
             }
+        });
+    }
+
+    #[test]
+    fn b257_pages_moved_copied_and_deleted_take_what_stays_on_them() {
+        crate::with_gtk(|| {
+            let editor = editor_with("one\ntwo\nthree");
+            for paragraph in [1, 2] {
+                editor.select(Selection::cursor(Spot::new(paragraph, 0)));
+                editor.insert_break(crate::editing::BreakKind::Section);
+            }
+            let sections = || editor.page_sections();
+            assert_eq!(sections(), [0, 1, 2]);
+            editor.select(Selection::cursor(Spot::new(1, 0)));
+            let shape = shape_at(&editor, 300.0, 200.0);
+            editor.set_move_with_text(false);
+            editor.set_object("Page", |o| o.anchor = Anchor::Page(1));
+            assert_eq!(place(&editor, shape), (1, 300.0, 200.0));
+            let on = || -> Vec<(usize, f64, f64)> {
+                let ids: Vec<NodeId> = editor.document().objects().iter().map(|o| o.id).collect();
+                let mut all: Vec<_> = ids.into_iter().map(|id| place(&editor, id)).collect();
+                all.sort_by(|a, b| a.partial_cmp(b).unwrap());
+                all
+            };
+            // The page before it is moved after it, and back.
+            editor.move_sections(&[0], 2, false);
+            assert_eq!(on(), [(0, 300.0, 200.0)]);
+            editor.undo();
+            assert_eq!(on(), [(1, 300.0, 200.0)]);
+            editor.move_sections(&[1], 3, false);
+            assert_eq!(on(), [(2, 300.0, 200.0)]);
+            editor.undo();
+            // Duplicate and Paste copy it with the page.
+            editor.duplicate_sections(&[1]);
+            assert_eq!(on(), [(1, 300.0, 200.0), (2, 300.0, 200.0)]);
+            editor.copy_sections(&[2]);
+            editor.paste_sections(0);
+            assert_eq!(
+                on(),
+                [(0, 300.0, 200.0), (2, 300.0, 200.0), (3, 300.0, 200.0)]
+            );
+            // Deleted with the page, it comes back with it.
+            editor.delete_page(2);
+            assert_eq!(on(), [(0, 300.0, 200.0), (2, 300.0, 200.0)]);
+            editor.undo();
+            assert_eq!(on().len(), 3);
         });
     }
 
@@ -676,6 +744,7 @@ mod tests {
             let editor = editor_with(&vec!["text"; 90].join("\n"));
             let pages = editor.state.borrow().layout.pages.len();
             assert!(pages > 1);
+            editor.select(Selection::cursor(Spot::new(0, 0)));
             let shape = shape_at(&editor, 300.0, 200.0);
             // Moved to the second page by a drag, it is there.
             let (page, placed) = {

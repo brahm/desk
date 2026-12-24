@@ -1809,7 +1809,8 @@ fn import_captures(
         // The first section holds no captured page: it keeps those after
         // it as they were, with headers and footers of their own.
         let count = captured.section_ranges().len();
-        let pages = captured.copy_sections(&(1..count).collect::<Vec<_>>());
+        let pages = captured
+            .copy_sections_with_pages(&(1..count).collect::<Vec<_>>(), &one_page_each(captured));
         if name.is_empty()
             || pages.is_empty()
             || editor
@@ -1852,6 +1853,14 @@ fn import_captures(
     Ok(editor.into_document())
 }
 
+/// The section of each page of pages captured, which are not laid out here:
+/// the empty first one has a page, and so do the others, but the last, which
+/// has all from its first page on.
+// shortcut: of several sections captured at once, only the last keeps the objects of its second page, until Capture Pages takes more than the section of the cursor
+fn one_page_each(document: &Document) -> Vec<usize> {
+    (0..document.section_ranges().len()).collect()
+}
+
 /// The pages captured in a document (EST-20), each as the bytes of a text
 /// document of its own: the document with only those pages, titled with
 /// their name. Those that cannot be written are left out.
@@ -1860,6 +1869,7 @@ fn export_captures(document: &Document) -> Vec<Vec<u8>> {
     for captured in document.captured_pages() {
         let mut editor = desk_model::Editor::new(document.clone());
         let made = editor.edit("Capture Pages", |edit| {
+            edit.know_pages(one_page_each);
             edit.apply(Op::SetCapturedPages {
                 captures: Default::default(),
             })?;

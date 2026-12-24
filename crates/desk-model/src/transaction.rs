@@ -53,6 +53,8 @@ pub struct Edit {
     inverse: Vec<Op>,
     /// Who makes the changes and when, while they are tracked (W148).
     tracker: Option<Tracker>,
+    /// How the pages of the document are found (B-257).
+    pub(crate) pages: Option<crate::SectionPages>,
 }
 
 /// The author and date of the changes that an edit tracks, with the
@@ -973,7 +975,7 @@ impl Edit {
     /// (EST-20): pages of that name already captured give way to them,
     /// where they were.
     pub fn capture_pages(&mut self, name: &str, sections: &[usize]) -> Result<(), ModelError> {
-        let pages = self.doc.copy_sections(sections);
+        let pages = (self.doc).copy_sections_with_pages(sections, &self.section_pages());
         if pages.is_empty() {
             return Ok(());
         }
@@ -1755,6 +1757,7 @@ impl Document {
             ops: Vec::new(),
             inverse: Vec::new(),
             tracker,
+            pages: None,
         };
         let value = edits(&mut edit)?;
         edit.follow_paragraphs(self)?;

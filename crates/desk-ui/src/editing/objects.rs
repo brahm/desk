@@ -2334,7 +2334,10 @@ impl TextEditor {
     /// bigger on a slide when it is a size of the library and not one the
     /// user saved.
     fn insert_new_object(&self, shape: NewShape, outline: Option<(Shape, (f64, f64), bool)>) {
-        let page = self.view.current_page().unwrap_or(0);
+        let under = self.under_cursor();
+        let page = (under.map(|(page, _)| page))
+            .or_else(|| self.view.current_page())
+            .unwrap_or(0);
         let (w, h) = match (shape, &outline) {
             (_, Some((_, size, _))) => *size,
             (
@@ -2362,10 +2365,12 @@ impl TextEditor {
             None => {
                 let state = self.state.borrow();
                 let setup = &state.layout.setup;
-                centered_in(
-                    (0.0, 0.0, setup.width.to_pt(), setup.height.to_pt()),
-                    (w, h),
-                )
+                let (width, height) = (setup.width.to_pt(), setup.height.to_pt());
+                let mut frame = centered_in((0.0, 0.0, width, height), (w, h));
+                if let Some((_, top)) = under {
+                    frame.y = Length::from_pt(top.min(height - h).max(0.0));
+                }
+                frame
             }
         };
         // A connection line goes from the corner at the left of its box to
@@ -2465,6 +2470,25 @@ impl TextEditor {
             state.objects = vec![id];
         }
         self.after_change(selection);
+        if self.under_cursor().is_some() {
+            self.show_object(id);
+        }
+    }
+
+    /// The page of the line of the text that has the cursor, and the bottom
+    /// of the line: a new object goes under it, as in Pages 16.0 (D-153).
+    /// None in a document without body text.
+    fn under_cursor(&self) -> Option<(usize, f64)> {
+        let state = self.state.borrow();
+        let spot = match &state.story {
+            Some(mode) => mode.body.focus,
+            None => state.selection.focus,
+        };
+        if !super::placement::has_text(Self::main_document(&state)) {
+            return None;
+        }
+        let caret = crate::text_nav::caret(Self::main_layout(&state), spot)?;
+        Some((caret.page, caret.bottom))
     }
 
     /// The part in sight of the sheet of a spreadsheet: its left, top,
@@ -2496,6 +2520,7 @@ impl TextEditor {
                 ),
             };
         }
+        let under = self.under_cursor();
         let state = self.state.borrow();
         let setup = &state.layout.setup;
         let (width, height) = (setup.width.to_pt(), setup.height.to_pt());
@@ -2517,12 +2542,15 @@ impl TextEditor {
                 ),
             ),
             // In the middle of the text between the margins, which is the
-            // middle of the page when they are alike.
+            // middle of the page when they are alike, under the line that
+            // has the cursor.
             None => (
-                self.view.current_page().unwrap_or(0),
+                (under.map(|(page, _)| page))
+                    .or_else(|| self.view.current_page())
+                    .unwrap_or(0),
                 Frame::from_pt(
                     kept(setup.margin_left.to_pt() + (room_w - w) / 2.0, w, width),
-                    (height - h) / 2.0,
+                    under.map_or((height - h) / 2.0, |(_, top)| kept(top, h, height)),
                     w,
                     h,
                 ),

@@ -114,7 +114,7 @@ mod toc;
 mod transaction;
 mod units;
 
-pub use arrange::{CapturedPages, SectionsClip};
+pub use arrange::{CapturedPages, SectionPages, SectionsClip};
 pub use author::{AuthorColor, AuthorPalette};
 pub use auto_numbers::{AutoPageNumbers, NumberAlignment};
 pub use autocorrect::{

@@ -5431,9 +5431,15 @@ fn w094_w098_sections_go_on_in_the_master_page_before() {
 
 #[test]
 fn est_20_captured_pages_round_trip_and_insert_again() {
-    use desk_model::{Editor, Position, Section, Start};
+    use desk_model::{Anchor, Editor, Frame, Object, Position, Section, Shape, Start};
     let mut editor = Editor::new(Document::new_word_processing());
     let start = editor.document().start();
+    // On the second page of the section of its two, which is captured too
+    // (B-257).
+    let pages: desk_model::SectionPages = |document| match document.section_ranges().len() {
+        2 => vec![0, 0, 1],
+        _ => vec![0, 0, 1, 2, 2],
+    };
     editor
         .edit("Setup", |edit| {
             let at = edit.insert_text(start, "Cover")?;
@@ -5450,6 +5456,12 @@ fn est_20_captured_pages_round_trip_and_insert_again() {
                     ..ParaAttrs::default()
                 },
             )?;
+            let id = edit.new_id();
+            let frame = Frame::from_pt(72.0, 90.0, 100.0, 50.0);
+            let mut shape = Object::new(id, Shape::Rectangle.into(), frame);
+            shape.anchor = Anchor::Page(1);
+            edit.add_object(shape)?;
+            edit.know_pages(pages);
             edit.capture_pages("Cover page", &[0])
         })
         .unwrap();
@@ -5470,6 +5482,7 @@ fn est_20_captured_pages_round_trip_and_insert_again() {
     let mut editor = Editor::new(read);
     editor
         .edit("Insert", |edit| {
+            edit.know_pages(pages);
             edit.insert_captured_pages("Cover page", 2).map(|_| ())
         })
         .unwrap();
@@ -5477,6 +5490,11 @@ fn est_20_captured_pages_round_trip_and_insert_again() {
     assert_eq!(document.section_ranges().len(), 3);
     let last = document.body().get(2).unwrap();
     assert_eq!(last.text(), "Cover");
+    // Its shape is on the second page of the pages inserted.
+    let shapes = document.objects().iter();
+    let shapes: Vec<_> = shapes.map(|o| (o.anchor, o.frame)).collect();
+    let frame = Frame::from_pt(72.0, 90.0, 100.0, 50.0);
+    assert_eq!(shapes, [(Anchor::Page(1), frame), (Anchor::Page(4), frame)]);
     // The style of the document, not one that came along.
     assert_eq!(last.style(), document.body().get(0).unwrap().style());
     assert_eq!(
