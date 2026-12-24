@@ -201,10 +201,9 @@ impl TextEditor {
         // format is made only for the texts of objects.
         if !self.state.borrow().objects.is_empty() {
             let format = self.format();
-            if !format.object_texts.is_empty() {
-                let mut texts = format.object_texts.iter();
-                return texts.any(|text| styles.can_outdent(&text.paragraph));
-            }
+            let mut paragraphs = format.texts.iter().map(|text| &text.paragraph);
+            return styles.can_outdent(&format.paragraph)
+                || paragraphs.any(|p| styles.can_outdent(p));
         }
         let ranges = self.ranges();
         let state = self.state.borrow();

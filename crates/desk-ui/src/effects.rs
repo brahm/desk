@@ -17,6 +17,8 @@ use desk_model::{
     Language, Length, Ligatures, LineColor, Rgba, Shadow, TextOutline,
 };
 
+use crate::editing::{Format, differ};
+use crate::fill_rows::{DIFFERENT, say_different};
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::tr;
 
@@ -196,6 +198,8 @@ pub struct ColorRow {
     pub switch: gtk::Switch,
     /// The color.
     pub button: gtk::ColorDialogButton,
+    /// The color it starts with, also after different ones.
+    default: Rgba,
 }
 
 impl ColorRow {
@@ -246,14 +250,29 @@ impl ColorRow {
             row,
             switch,
             button,
+            default,
         }
     }
 
     /// The color, if turned on.
     pub fn value(&self) -> Option<Rgba> {
-        self.switch
-            .is_active()
-            .then(|| from_gdk(&self.button.rgba()))
+        let color = self.button.rgba();
+        self.switch.is_active().then(|| {
+            if color == DIFFERENT {
+                self.default
+            } else {
+                from_gdk(&color)
+            }
+        })
+    }
+
+    /// Says that the selected text does not share the color, after
+    /// [`Self::show`] with that of its start: any color chosen is another.
+    pub fn set_different(&self, differs: bool) {
+        say_different(&self.row, differs);
+        if differs {
+            self.button.set_rgba(&DIFFERENT);
+        }
     }
 
     /// Shows a color, or none.
@@ -530,36 +549,45 @@ impl Effects {
             }),
         );
         self.language.connect_selected_notify(move |_| changed());
-        let shadow_changed = with(
-            self,
-            Rc::new(|this, editor| {
-                let shadow = this.shadow.value().map(|color| Shadow {
-                    angle: this.shadow_angle.value().round() as i32,
-                    offset: Length::from_pt(this.shadow_offset.value()),
-                    blur: Length::from_pt(this.shadow_blur.value()),
-                    opacity: this.shadow_opacity.value().round() as u8,
-                    color,
-                });
-                this.show_shadow_rows(shadow.is_some());
-                editor.set_character_attrs(
-                    "Text Shadow",
-                    &CharAttrs {
-                        shadow: Some(shadow),
-                        ..CharAttrs::default()
-                    },
-                );
-            }),
-        );
-        self.shadow.connect_changed(shadow_changed.clone());
-        for row in [
-            &self.shadow_angle,
-            &self.shadow_offset,
-            &self.shadow_blur,
-            &self.shadow_opacity,
-        ] {
-            let changed = shadow_changed.clone();
-            row.connect_value_notify(move |_| changed());
-        }
+        // Each row of a shadow and of an outline changes its own part, and
+        // leaves the others of each text as they are.
+        let shadowed = |change: fn(Option<Shadow>, Shadow) -> Option<Shadow>| {
+            with(
+                self,
+                Rc::new(move |this, editor| {
+                    let color = this.shadow.value();
+                    this.show_shadow_rows(color.is_some());
+                    let rows = Shadow {
+                        angle: this.shadow_angle.value().round() as i32,
+                        offset: Length::from_pt(this.shadow_offset.value()),
+                        blur: Length::from_pt(this.shadow_blur.value()),
+                        opacity: this.shadow_opacity.value().round() as u8,
+                        color: color.unwrap_or(Rgba::BLACK),
+                    };
+                    editor.change_characters("Text Shadow", |c| {
+                        let shadow = color.and_then(|_| change(c.shadow, rows));
+                        (shadow != c.shadow).then(|| CharAttrs {
+                            shadow: Some(shadow),
+                            ..CharAttrs::default()
+                        })
+                    });
+                }),
+            )
+        };
+        self.shadow.connect_changed(shadowed(|own, rows| {
+            Some(Shadow {
+                color: rows.color,
+                ..own.unwrap_or(rows)
+            })
+        }));
+        let changed = shadowed(|own, Shadow { angle, .. }| own.map(|s| Shadow { angle, ..s }));
+        self.shadow_angle.connect_value_notify(move |_| changed());
+        let changed = shadowed(|own, Shadow { offset, .. }| own.map(|s| Shadow { offset, ..s }));
+        self.shadow_offset.connect_value_notify(move |_| changed());
+        let changed = shadowed(|own, Shadow { blur, .. }| own.map(|s| Shadow { blur, ..s }));
+        self.shadow_blur.connect_value_notify(move |_| changed());
+        let changed = shadowed(|own, Shadow { opacity, .. }| own.map(|s| Shadow { opacity, ..s }));
+        self.shadow_opacity.connect_value_notify(move |_| changed());
         let changed = with(
             self,
             Rc::new(|this, editor| {
@@ -574,25 +602,35 @@ impl Effects {
             }),
         );
         self.ligatures.connect_selected_notify(move |_| changed());
-        // Each row changes its own part, and leaves the others as they are.
+        let changed = with(
+            self,
+            Rc::new(|this, editor| {
+                let on = this.outline.is_active();
+                let shown = this.outlined.get().unwrap_or_default();
+                editor.change_characters("Outline", |c| {
+                    (c.outline.is_some() != on).then(|| CharAttrs {
+                        outline: Some(on.then_some(shown)),
+                        ..CharAttrs::default()
+                    })
+                });
+            }),
+        );
+        self.outline.connect_active_notify(move |_| changed());
         let outlined = |change: fn(&Self, &mut TextOutline)| {
             with(
                 self,
                 Rc::new(move |this, editor| {
-                    let mut outline = this.outlined.get().unwrap_or_default();
-                    change(this, &mut outline);
-                    editor.set_character_attrs(
-                        "Outline",
-                        &CharAttrs {
-                            outline: Some(this.outline.is_active().then_some(outline)),
+                    editor.change_characters("Outline", |c| {
+                        let mut outline = c.outline?;
+                        change(this, &mut outline);
+                        Some(CharAttrs {
+                            outline: Some(Some(outline)),
                             ..CharAttrs::default()
-                        },
-                    );
+                        })
+                    });
                 }),
             )
         };
-        let changed = outlined(|_, _| ());
-        self.outline.connect_active_notify(move |_| changed());
         let changed = outlined(|this, outline| {
             outline.style = STYLES[(this.outline_style.selected() as usize).min(STYLES.len() - 1)];
         });
@@ -668,12 +706,18 @@ impl Effects {
     }
 
     /// Shows the formatting at the selection.
-    pub fn show(&self, character: &CharFormat) {
-        if self.shown.borrow().as_ref() == Some(character) {
-            return;
-        }
-        *self.shown.borrow_mut() = Some(character.clone());
+    pub fn show(&self, format: &Format) {
+        let character = &format.character;
         self.updating.set(true);
+        if self.shown.borrow().as_ref() != Some(character) {
+            self.show_character(character);
+            *self.shown.borrow_mut() = Some(character.clone());
+        }
+        self.show_different(format);
+        self.updating.set(false);
+    }
+
+    fn show_character(&self, character: &CharFormat) {
         let tracking = f64::from(character.tracking) / 10.0;
         if (self.tracking.value() - tracking).abs() > 0.01 {
             self.tracking.set_value(tracking);
@@ -699,10 +743,6 @@ impl Effects {
         let outline = character.outline.unwrap_or_default();
         self.outline_style
             .set_selected(index(STYLES.iter().position(|s| *s == outline.style)));
-        self.outline_color.set_rgba(&to_gdk(match outline.color {
-            LineColor::Text => character.color,
-            LineColor::Custom(color) => color,
-        }));
         self.outline_width
             .set_value(outline.width_of(character.font_size.to_pt()));
         self.show_outline_rows(character.outline.is_some());
@@ -718,15 +758,66 @@ impl Effects {
         }
         self.language
             .set_selected(index(self.languages.borrow().iter().position(|t| t == tag)));
-        self.text_background.show(character.background);
-        self.shadow.show(character.shadow.map(|s| s.color));
         let shadow = character.shadow.unwrap_or_default();
         self.shadow_angle.set_value(f64::from(shadow.angle));
         self.shadow_offset.set_value(shadow.offset.to_pt());
         self.shadow_blur.set_value(shadow.blur.to_pt());
         self.shadow_opacity.set_value(f64::from(shadow.opacity));
         self.show_shadow_rows(character.shadow.is_some());
-        self.updating.set(false);
+    }
+
+    /// Says in each row whether the selected text does not share its value.
+    fn show_different(&self, format: &Format) {
+        self.tracking
+            .set_different(format.characters_differ(|c| c.tracking));
+        self.baseline
+            .set_different(format.characters_differ(|c| c.baseline));
+        self.baseline_shift
+            .set_different(format.characters_differ(|c| c.baseline_shift));
+        self.capitalization
+            .set_different(format.characters_differ(|c| c.capitalization));
+        self.ligatures
+            .set_different(format.characters_differ(|c| c.ligatures));
+        self.emphasis
+            .set_different(format.characters_differ(|c| c.emphasis));
+        self.language
+            .set_different(format.characters_differ(|c| c.language.clone()));
+        let character = &format.character;
+        self.text_background.show(character.background);
+        self.text_background
+            .set_different(format.characters_differ(|c| c.background));
+        self.outline
+            .set_different(format.characters_differ(|c| c.outline.is_some()));
+        // The rest is of the outlines and of the shadows there are.
+        let texts = || format.texts.iter().filter_map(|t| t.character.as_ref());
+        let outlines = || texts().filter_map(|c| c.outline);
+        self.outline_style
+            .set_different(differ(outlines().map(|o| o.style)));
+        self.outline_width
+            .set_different(differ(outlines().map(|o| o.width)));
+        let color = |c: &CharFormat| match c.outline.map(|o| o.color) {
+            Some(LineColor::Custom(color)) => color,
+            _ => c.color,
+        };
+        let differs = differ(texts().filter(|c| c.outline.is_some()).map(color));
+        say_different(&self.outline_color_row, differs);
+        self.outline_color.set_rgba(&if differs {
+            DIFFERENT
+        } else {
+            to_gdk(color(character))
+        });
+        self.shadow.show(character.shadow.map(|s| s.color));
+        self.shadow
+            .set_different(format.characters_differ(|c| c.shadow.map(|s| s.color)));
+        let shadows = || texts().filter_map(|c| c.shadow);
+        self.shadow_angle
+            .set_different(differ(shadows().map(|s| s.angle)));
+        self.shadow_offset
+            .set_different(differ(shadows().map(|s| s.offset)));
+        self.shadow_blur
+            .set_different(differ(shadows().map(|s| s.blur)));
+        self.shadow_opacity
+            .set_different(differ(shadows().map(|s| s.opacity)));
     }
 }
 
@@ -735,6 +826,7 @@ mod tests {
     use super::*;
 
     use crate::editing::TextEditor;
+    use crate::editing::surfaces_test::{pick, with_words};
 
     /// The rows over an editor.
     fn rows_of(editor: &TextEditor) -> Rc<Effects> {
@@ -745,7 +837,7 @@ mod tests {
     }
 
     fn show(effects: &Effects, editor: &TextEditor) {
-        effects.show(&editor.format().character);
+        effects.show(&editor.format());
     }
 
     /// B-125-text-panes AC-7 (S067, T133): the switch turns the line on,
@@ -753,7 +845,7 @@ mod tests {
     #[test]
     fn fmt_04_the_rows_of_the_outline_change_its_line() {
         crate::with_gtk(|| {
-            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+            with_words("Words", |editor, surface, _| {
                 let effects = rows_of(editor);
                 let outline = || {
                     show(&effects, editor);
@@ -788,11 +880,91 @@ mod tests {
         });
     }
 
+    /// B-125-text-panes AC-25 and AC-26 (T133, S067): the rows say what the
+    /// selected text does not share, and each changes its own part of the
+    /// shadow and of the outline of each text.
+    #[test]
+    fn w125_the_rows_change_a_part_of_each_text() {
+        crate::with_gtk(|| {
+            with_words("One two six", |editor, surface, _| {
+                let effects = rows_of(editor);
+                let (red, blue) = (Rgba::rgb(200, 0, 0), Rgba::rgb(0, 0, 200));
+                let shadow = |angle, color| {
+                    Some(Shadow {
+                        angle,
+                        color,
+                        ..Shadow::default()
+                    })
+                };
+                let outline = |style, points| {
+                    Some(TextOutline {
+                        style,
+                        width: Some(Length::from_points(points)),
+                        ..TextOutline::default()
+                    })
+                };
+                let set = [
+                    (shadow(315, red), outline(STYLES[0], 1)),
+                    (None, None),
+                    (shadow(90, blue), outline(STYLES[2], 3)),
+                ];
+                for (at, (shadow, outline)) in [0, 4, 8].into_iter().zip(set) {
+                    pick(editor, (0, at), (0, at + 3));
+                    let attrs = CharAttrs {
+                        shadow: Some(shadow),
+                        outline: Some(outline),
+                        ..CharAttrs::default()
+                    };
+                    editor.set_character_attrs("Look", &attrs);
+                }
+                editor.select_all();
+                let looks = || {
+                    show(&effects, editor);
+                    let texts = editor.format().texts;
+                    let texts = texts.iter().map(|t| t.character.clone().unwrap());
+                    let mut looks: Vec<_> = texts.map(|c| (c.shadow, c.outline)).collect();
+                    // The spaces have the look of the text with none.
+                    looks.dedup();
+                    looks
+                };
+                assert_eq!(looks(), set, "on a {surface}");
+                assert!(!effects.outline.get_visible() && !effects.outline_width.get_visible());
+                assert_eq!(effects.shadow.button.rgba(), DIFFERENT);
+                assert!(effects.tracking.get_visible() && effects.shadow_blur.get_visible());
+
+                effects.outline_width.type_different("2");
+                effects.shadow_blur.set_value(9.0);
+                let blur = Length::from_points(9);
+                let soft = |shadow: Option<Shadow>| shadow.map(|s| Shadow { blur, ..s });
+                let two = [
+                    (soft(set[0].0), outline(STYLES[0], 2)),
+                    (None, None),
+                    (soft(set[2].0), outline(STYLES[2], 2)),
+                ];
+                assert_eq!(looks(), two, "on a {surface}");
+                // The outline of the start for the text that has none.
+                effects.outline.choose_different(1);
+                let on = looks();
+                assert_eq!(on[1], (None, two[0].1), "on a {surface}");
+                assert_eq!(on[2], two[2]);
+                editor.undo();
+                assert_eq!(looks(), two, "one step to undo on a {surface}");
+                // A shadow for all keeps the angle of those that have one.
+                effects.shadow.button.set_rgba(&to_gdk(blue));
+                let angles: Vec<_> = looks().iter().map(|l| l.0.unwrap().angle).collect();
+                assert_eq!(angles, [315, 315, 90], "on a {surface}");
+                assert_eq!(effects.shadow.button.rgba(), to_gdk(blue));
+                effects.shadow.switch.set_active(false);
+                assert!(looks().iter().all(|look| look.0.is_none()));
+            });
+        });
+    }
+
     /// Start Case set Title Case, which is before it in the menu.
     #[test]
     fn fmt_07_each_capitalization_of_the_menu_is_the_one_set() {
         crate::with_gtk(|| {
-            crate::editing::surfaces_test::with_words("words", |editor, surface, _| {
+            with_words("words", |editor, surface, _| {
                 let effects = rows_of(editor);
                 for (index, capitalization) in CAPITALIZATIONS.into_iter().enumerate().rev() {
                     effects.capitalization.set_selected(index as u32);

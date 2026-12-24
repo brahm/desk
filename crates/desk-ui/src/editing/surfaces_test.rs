@@ -10,8 +10,8 @@ use std::rc::Rc;
 
 use desk_model::{
     AlphaSeed, Anchor, AuthorColor, CharAttrs, Combine, Document, Fill, FontWeight, Frame,
-    FrameStyle, ImageFill, Length, Media, NodeId, Object, ObjectKind, ObjectShadow, Picture,
-    PictureFrame, Rgba, Shape, Story, Stroke,
+    FrameStyle, ImageFill, Length, Media, NodeId, Object, ObjectKind, ObjectShadow, ParaAttrs,
+    Picture, PictureFrame, Rgba, Shape, Story, Stroke,
 };
 use gtk::{gdk, glib};
 
@@ -44,6 +44,14 @@ pub(crate) fn with_words(text: &str, test: impl Fn(&TextEditor, &str, NodeId)) {
         editor.replace_selection("Typing", text);
         editor.select_all();
         test(editor, surface, id);
+    });
+}
+
+/// Selects the text between two places, each a paragraph and an offset.
+pub(crate) fn pick(editor: &TextEditor, from: (usize, usize), to: (usize, usize)) {
+    editor.select(Selection {
+        anchor: Spot::new(from.0, from.1),
+        focus: Spot::new(to.0, to.1),
     });
 }
 
@@ -2526,6 +2534,103 @@ fn s088_t140_the_alignment_and_the_spacing_of_a_text_show() {
             set("inside margin", &|text| {
                 text.inset = Length::from_points(30)
             });
+        });
+    });
+}
+
+/// B-125-text-panes AC-25: what the selected text does not share, of each
+/// selected part of a paragraph and no other.
+#[test]
+fn w125_a_selection_says_what_its_text_does_not_share() {
+    crate::with_gtk(|| {
+        with_words("One two\n\nThree", |editor, surface, id| {
+            let differ = || {
+                let format = editor.format();
+                let bold = format.characters_differ(|c| c.weight.is_bold());
+                let after = format.paragraphs_differ(|t| t.paragraph.space_after);
+                (format.texts.len(), bold, after)
+            };
+            assert_eq!(differ(), (2, false, false), "on a {surface}");
+            pick(editor, (0, 0), (0, 3));
+            let bold = CharAttrs {
+                weight: Some(FontWeight::BOLD),
+                ..CharAttrs::default()
+            };
+            editor.set_character_attrs("Bold", &bold);
+            assert_eq!(differ(), (1, false, false), "on a {surface}");
+            pick(editor, (0, 3), (0, 7));
+            assert_eq!(differ(), (1, false, false), "on a {surface}");
+            // Backwards too, and with a part added to the selection.
+            pick(editor, (0, 5), (0, 2));
+            assert_eq!(differ(), (2, true, false), "on a {surface}");
+            pick(editor, (0, 0), (0, 2));
+            editor.state.borrow_mut().others = vec![Selection {
+                anchor: Spot::new(2, 1),
+                focus: Spot::new(2, 3),
+            }];
+            assert_eq!(differ(), (2, true, false), "on a {surface}");
+            pick(editor, (2, 0), (2, 0));
+            assert_eq!(differ(), (0, false, false), "on a {surface}");
+            let after = ParaAttrs {
+                space_after: Some(Length::from_points(9)),
+                ..ParaAttrs::default()
+            };
+            editor.set_paragraph_attrs("Spacing", &after);
+            pick(editor, (0, 4), (1, 0));
+            assert!(!differ().2, "on a {surface}");
+            pick(editor, (0, 4), (2, 1));
+            assert!(differ().2, "on a {surface}");
+
+            // A change that says no for a part leaves it, and nothing is
+            // set where it says no for all.
+            editor.select_all();
+            changes(editor, "the size of the bold text", || {
+                editor.change_characters("Size", |c| {
+                    c.weight.is_bold().then(|| CharAttrs {
+                        font_size: Some(Length::from_points(30)),
+                        ..CharAttrs::default()
+                    })
+                });
+            });
+            let before = editor.document();
+            editor.change_characters("Size", |_| None);
+            assert!(editor.document() == before, "on a {surface}");
+
+            // Each part of the text of a selected object, too.
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            editor.change_characters("Italic", |c| {
+                c.weight.is_bold().then(|| CharAttrs {
+                    italic: Some(true),
+                    ..CharAttrs::default()
+                })
+            });
+            editor.change_paragraphs("Spacing", |p| {
+                (p.space_after > Length::ZERO).then(|| ParaAttrs {
+                    space_before: Some(Length::from_points(5)),
+                    ..ParaAttrs::default()
+                })
+            });
+            let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+            let runs = paragraphs[0].runs().map(|run| run.attrs.italic);
+            assert_eq!(runs.collect::<Vec<_>>(), [Some(true), None]);
+            let before = paragraphs.iter().map(|p| p.attrs().space_before);
+            let five = Some(Length::from_points(5));
+            assert_eq!(before.collect::<Vec<_>>(), [None, None, five]);
+
+            // The next text typed takes the change at a cursor.
+            editor.edit_text_box(id, 0, None);
+            pick(editor, (1, 0), (1, 0));
+            editor.change_characters("Italic", |c| {
+                (!c.italic).then(|| CharAttrs {
+                    italic: Some(true),
+                    ..CharAttrs::default()
+                })
+            });
+            editor.replace_selection("Typing", "x");
+            let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+            let typed = paragraphs[1].runs().map(|run| run.attrs.italic);
+            assert_eq!(typed.collect::<Vec<_>>(), [Some(true)], "on a {surface}");
         });
     });
 }

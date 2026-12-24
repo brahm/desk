@@ -371,7 +371,7 @@ Na aba *Organizar*, *Ajuste do texto* escolhe como o texto corre em volta de um 
 - Arraste um objeto para movê-lo, e as suas alças para mudar o tamanho; segure <kbd>Shift</kbd> para manter as proporções. As setas o deslocam aos poucos.
 - Guias aparecem enquanto você arrasta, para alinhar os objetos com a página e entre si. Arraste a partir da régua para criar uma guia sua.
 - A aba *Organizar* define o tamanho e a posição exatos, a rotação e o espelhamento; ela alinha e distribui vários objetos.
-- Com vários objetos selecionados, um controle cujo valor eles não têm em comum mostra *Valores diferentes* ou “…”. O que você escolhe ou digita ali vale para todos, e cada um mantém o resto da sua aparência.
+- Com vários objetos selecionados, ou com um texto de partes diferentes, um controle cujo valor eles não têm em comum mostra *Valores diferentes* ou “…”. O que você escolhe ou digita ali vale para todos, e cada um mantém o resto da sua aparência.
 - Traga um objeto para a frente ou mande-o para trás com <kbd>Ctrl</kbd>+<kbd>\]</kbd> e <kbd>Ctrl</kbd>+<kbd>\[</kbd>; agrupe objetos com <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> e trave um com <kbd>Ctrl</kbd>+<kbd>L</kbd> para que não seja movido sem querer.
 - Qualquer objeto pode ter um título e uma legenda, definidos na sua aba Estilo e editados na página.
 

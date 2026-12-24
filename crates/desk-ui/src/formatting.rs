@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Alignment, Length, ParaAttrs, Rgba, StyleId};
+use desk_model::{Alignment, Length, PageSetup, ParaAttrs, ParaFormat, Rgba, StyleId};
 use gtk::{gdk, glib};
 
 use crate::editing::{Format, TextEditor};
@@ -202,10 +202,14 @@ impl Field {
     /// what leaves 18 points of the column, W: First and Left up to W less
     /// Right, and Right up to W less the larger of the two. Setting one
     /// leaves the others where they are (step 19o of W1, 49 values exact).
-    fn indent_attrs(self, value: f64, units: Units, format: &Format) -> ParaAttrs {
-        let page = &format.setup;
+    fn indent_attrs(
+        self,
+        value: f64,
+        units: Units,
+        page: &PageSetup,
+        paragraph: &ParaFormat,
+    ) -> ParaAttrs {
         let column = (page.width - page.margin_left - page.margin_right).to_pt();
-        let paragraph = &format.paragraph;
         let left = paragraph.left_indent.to_pt();
         let first = left + paragraph.first_line_indent.to_pt();
         let right = paragraph.right_indent.to_pt();
@@ -711,13 +715,15 @@ impl Inspector {
                 }
                 if let Some(editor) = editor() {
                     let units = this.units.get();
-                    let attrs = match &*this.shown.borrow() {
-                        Some(format) if field.in_units() => {
-                            field.indent_attrs(row.value(), units, format)
-                        }
-                        _ => field.attrs(row.value(), units),
-                    };
-                    editor.set_paragraph_attrs(field.name(), &attrs);
+                    let page = this.shown.borrow().as_ref().map(|format| format.setup);
+                    editor.change_paragraphs(field.name(), |paragraph| {
+                        Some(match &page {
+                            Some(page) if field.in_units() => {
+                                field.indent_attrs(row.value(), units, page, paragraph)
+                            }
+                            _ => field.attrs(row.value(), units),
+                        })
+                    });
                 }
             });
         }
@@ -994,10 +1000,19 @@ impl Inspector {
             &self.right,
             tab_stops::in_units(paragraph.right_indent, units),
         );
+        let first = |p: &ParaFormat| p.left_indent + p.first_line_indent;
+        self.first_line
+            .set_different(format.paragraphs_differ(|t| first(&t.paragraph)));
+        self.left
+            .set_different(format.paragraphs_differ(|t| t.paragraph.left_indent));
+        self.right
+            .set_different(format.paragraphs_differ(|t| t.paragraph.right_indent));
         if self.hyphenate.is_active() != paragraph.hyphenate {
             self.hyphenate.set_active(paragraph.hyphenate);
         }
-        self.drop_cap.show(paragraph);
+        self.hyphenate
+            .set_different(format.paragraphs_differ(|t| t.paragraph.hyphenate));
+        self.drop_cap.show(format);
         let settings = &format.text_settings;
         if self.document_hyphenation.is_active() != settings.hyphenation {
             self.document_hyphenation.set_active(settings.hyphenation);
@@ -1030,8 +1045,8 @@ impl Inspector {
         self.links.show(format);
         self.page_template.show(format);
         self.placeholder.show(format, context);
-        self.effects.show(&format.character);
-        self.borders.show(paragraph);
+        self.effects.show(format);
+        self.borders.show(format);
         self.more.show(format);
     }
 }
@@ -1309,6 +1324,53 @@ mod tests {
         });
     }
 
+    /// B-125-text-panes AC-25 and AC-26: the rows of the indents say what the
+    /// selected paragraphs do not share, and Left leaves the first line of
+    /// each where it is.
+    #[test]
+    fn w125_the_indents_of_paragraphs_that_differ() {
+        crate::with_gtk(|| {
+            use crate::editing::surfaces_test::{pick, with_words};
+            with_words("One\nTwo", |editor, surface, _| {
+                let held = editor.clone();
+                let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+                for (paragraph, left, first) in [(0, 10, 20), (1, 30, -10)] {
+                    pick(editor, (paragraph, 0), (paragraph, 0));
+                    let attrs = ParaAttrs {
+                        left_indent: Some(Length::from_points(left)),
+                        first_line_indent: Some(Length::from_points(first)),
+                        ..ParaAttrs::default()
+                    };
+                    editor.set_paragraph_attrs("Indent", &attrs);
+                }
+                editor.select_all();
+                let indents = || {
+                    let format = editor.format();
+                    inspector.show(&format);
+                    let looks = format.texts.iter().map(|t| {
+                        let left = t.paragraph.left_indent;
+                        let first = left + t.paragraph.first_line_indent;
+                        (left.to_pt().round(), first.to_pt().round())
+                    });
+                    looks.collect::<Vec<_>>()
+                };
+                assert_eq!(indents(), [(10.0, 30.0), (30.0, 20.0)], "on a {surface}");
+                assert!(!inspector.left.get_visible() && !inspector.first_line.get_visible());
+                assert!(inspector.right.get_visible() && inspector.before.get_visible());
+                let units = inspector.units.get();
+                let typed = |points: f64| {
+                    let value = tab_stops::in_units(Length::from_pt(points), units);
+                    format!("{value:.4}")
+                };
+                inspector.left.type_different(&typed(36.0));
+                assert_eq!(indents(), [(36.0, 30.0), (36.0, 20.0)], "on a {surface}");
+                assert!(inspector.left.get_visible());
+                inspector.first_line.type_different(&typed(72.0));
+                assert_eq!(indents(), [(36.0, 72.0)], "on a {surface}");
+            });
+        });
+    }
+
     /// AC-55 and AC-56 of docs/specs/B-124-shapes-and-lines.md.
     #[test]
     fn obj_13_w125_texts_of_objects_with_different_values_say_so() {
@@ -1355,7 +1417,7 @@ mod tests {
                 format
             };
             let format = both();
-            assert_eq!(format.object_texts.len(), 2);
+            assert_eq!(format.texts.len(), 2);
             assert!(format.characters_differ(|c| c.weight.is_bold()));
             assert!(!format.characters_differ(|c| c.italic));
             assert!(format.paragraphs_differ(|t| t.paragraph.alignment));
@@ -1367,7 +1429,7 @@ mod tests {
             // A number goes to both, also when the first one has it.
             text.type_size("12");
             let sizes = |format: &Format| {
-                let texts = format.object_texts.iter();
+                let texts = format.texts.iter();
                 let sizes = texts.map(|t| t.character.as_ref().unwrap().font_size.to_pt());
                 sizes.collect::<Vec<_>>()
             };
@@ -1706,7 +1768,9 @@ mod tests {
         format.paragraph.right_indent = Length::from_pt(50.0);
         let column =
             (format.setup.width - format.setup.margin_left - format.setup.margin_right).to_pt();
-        let pt = |field: Field, value: f64| field.indent_attrs(value, Units::Points, &format);
+        let pt = |field: Field, value: f64| {
+            field.indent_attrs(value, Units::Points, &format.setup, &format.paragraph)
+        };
         // First is where the first line starts, kept from 0 to W - R - 18,
         // and leaves Left alone.
         assert_eq!(

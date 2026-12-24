@@ -97,6 +97,15 @@ writer/14, tables/19 and slides/14):
 - AC-24. With objects selected, the Text tab has the paragraph style, the
   character style and the list of their text. Update, Revert, a new style
   and the commands of lists act on that text, and not on the text of the page.
+- AC-25. With text selected, each row of the Text tab says when the parts of
+  that text do not share its value, as it does for several objects. Bold,
+  Italic, Underline and Strikethrough are on when all the text has them, and
+  no alignment is on while the paragraphs differ. A part that is not selected
+  does not count.
+- AC-26. A value chosen or typed there goes to all the selected text in one
+  step to undo, also when it is the value that the start has. The rows of an
+  outline, a shadow, a border and a drop cap change their own part of each one
+  there is. The switch gives those of the start to the text that has none.
 
 ## Out of this item
 
@@ -112,8 +121,8 @@ writer/14, tables/19 and slides/14):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-24, and on
-  a page for AC-12, AC-17 and AC-18.
+  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-26, and
+  on a page for AC-12, AC-17 and AC-18.
 - Tests of the layout for AC-21, in an oval.
 - Tests of the file for AC-7, AC-16 and AC-20, and the corpus files of
   FMT-04 and FMT-14.
@@ -123,5 +132,6 @@ writer/14, tables/19 and slides/14):
 
 D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
-says it for the Layout tab, and D-182 for the columns of a box. A reading
+says it for the Layout tab, D-182 for the columns of a box, and D-183
+for a selection with several values. A reading
 on the Mac settles them.

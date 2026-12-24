@@ -175,6 +175,7 @@ impl MoreGroups {
         self.updating.set(true);
         for (kind, row) in Break::ALL.into_iter().zip(&self.switches) {
             row.set_active(kind.is_on(&format.paragraph));
+            row.set_different(format.paragraphs_differ(|t| kind.is_on(&t.paragraph)));
         }
         self.style.set(format.style);
         self.next.set_sensitive(format.style.is_some());
