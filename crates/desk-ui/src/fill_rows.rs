@@ -26,7 +26,7 @@ const IMAGE_FILLS: [ImageFill; 5] = [
     ImageFill::ScaleToFit,
     ImageFill::Stretch,
     ImageFill::OriginalSize,
-    ImageFill::Tile,
+    ImageFill::Tile(100),
 ];
 
 /// The name of a way to fill with a picture, as its list shows it.
@@ -36,7 +36,7 @@ fn image_fill_name(mode: ImageFill) -> String {
         ImageFill::ScaleToFit => tr("Scale to Fit"),
         ImageFill::Stretch => tr("Stretch"),
         ImageFill::OriginalSize => tr("Original Size"),
-        ImageFill::Tile => tr("Tile"),
+        ImageFill::Tile(_) => tr("Tile"),
     }
 }
 
@@ -128,6 +128,8 @@ pub struct FillRows {
     image_row: rows::ActionRow,
     image_button: gtk::Button,
     image_mode: rows::ComboRow,
+    /// The size of a picture that repeats, in percent of its own.
+    image_scale: Rc<rows::SliderRow>,
     /// The picture that fills, or that an image fill would fill with.
     picture: RefCell<Option<Picture>>,
     gradient_end: gtk::ColorDialogButton,
@@ -179,6 +181,8 @@ impl FillRows {
         image_row.add_suffix(&image_button);
         let modes: Vec<String> = IMAGE_FILLS.iter().map(|m| image_fill_name(*m)).collect();
         let image_mode = combo(&tr("Image Size"), &modes);
+        let image_scale = rows::SliderRow::written(&tr("Scale"), 10.0, 400.0, rows::PERCENT);
+        image_scale.show(100.0);
         let (fill_color_row, fill_color, fill_colors) = color_row(&tr("Fill Color"));
         let (gradient_end_row, gradient_end, _) = color_row(&tr("Gradient End Color"));
         let gradient_angle = spin(&tr("Gradient Angle"), 0.0, 359.0, 1.0);
@@ -238,6 +242,7 @@ impl FillRows {
                 image_row,
                 image_button,
                 image_mode,
+                image_scale,
                 picture: RefCell::new(None),
                 gradient_end,
                 gradient_end_row,
@@ -308,6 +313,8 @@ impl FillRows {
         });
         let on = changed.clone();
         this.image_mode.connect_selected_notify(move |_| on());
+        let on = changed.clone();
+        this.image_scale.connect_changed(move |_| on());
         let weak = Rc::downgrade(&this);
         this.image_button.connect_clicked(move |_| {
             if let Some(this) = weak.upgrade() {
@@ -433,12 +440,13 @@ impl FillRows {
     }
 
     /// The rows, in order, to put in a group.
-    pub fn rows(&self) -> [&dyn rows::Row; 12] {
+    pub fn rows(&self) -> [&dyn rows::Row; 13] {
         [
             &self.fill,
             &self.fill_color_row,
             &self.image_row,
             &self.image_mode,
+            self.image_scale.row(),
             &self.gradient_end_row,
             &self.gradient_kind,
             &self.gradient_angle,
@@ -574,6 +582,14 @@ impl FillRows {
         self.show_rows();
     }
 
+    /// How the rows ask that a picture fills.
+    fn image_fill(&self) -> ImageFill {
+        match IMAGE_FILLS.get(self.image_mode.selected() as usize) {
+            Some(ImageFill::Tile(_)) => ImageFill::Tile(self.image_scale.value().round() as u16),
+            mode => mode.copied().unwrap_or_default(),
+        }
+    }
+
     /// The fill that the rows ask for; none for the plain kind.
     pub fn value(&self) -> Option<Fill> {
         let from = self.color();
@@ -589,10 +605,7 @@ impl FillRows {
             kind @ (Kind::Image | Kind::TintedImage) => {
                 self.picture.borrow().clone().map(|picture| Fill::Image {
                     picture,
-                    mode: IMAGE_FILLS
-                        .get(self.image_mode.selected() as usize)
-                        .copied()
-                        .unwrap_or_default(),
+                    mode: self.image_fill(),
                     // An opaque tint would hide the picture: it starts at
                     // half.
                     tint: (kind == Kind::TintedImage).then(|| {
@@ -650,6 +663,9 @@ impl FillRows {
         self.center_y.set_visible(radial);
         self.image_row.set_visible(shown && kind.is_image());
         self.image_mode.set_visible(shown && kind.is_image());
+        let tiled = matches!(self.image_fill(), ImageFill::Tile(_));
+        self.image_scale
+            .set_visible(shown && kind.is_image() && tiled);
         self.gradient_end_row
             .set_visible(shown && kind == Kind::Gradient);
         self.gradient_angle
@@ -717,8 +733,17 @@ impl FillRows {
                     set_color(&self.fill_color, tint);
                 }
                 *self.picture.borrow_mut() = Some(picture);
-                let index = IMAGE_FILLS.iter().position(|m| *m == mode).unwrap_or(0);
+                let same =
+                    |m: &ImageFill| std::mem::discriminant(m) == std::mem::discriminant(&mode);
+                let index = IMAGE_FILLS.iter().position(same).unwrap_or(0);
                 select(&self.image_mode, index as u32);
+                // A picture that starts to repeat does it at its own size.
+                let scale = match mode {
+                    ImageFill::Tile(percent) => f64::from(percent),
+                    _ => 100.0,
+                };
+                self.image_scale.reach_to(scale);
+                self.image_scale.show(scale);
             }
             _ => {
                 set_color(&self.fill_color, color);
@@ -756,6 +781,41 @@ fn reversed(mut stops: Vec<GradientStop>) -> Vec<GradientStop> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn b124_shapes_ac54_a_picture_that_repeats_has_a_scale() {
+        crate::with_gtk(|| {
+            let rows = FillRows::new(&[Kind::Plain, Kind::Image], "No Fill");
+            let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+            let image = |mode| Fill::Image {
+                picture: picture.clone(),
+                mode,
+                tint: None,
+            };
+            let changes = Rc::new(Cell::new(0));
+            let count = changes.clone();
+            rows.connect_changed(move || count.set(count.get() + 1));
+            let shown = || rows.image_scale.row().is_visible();
+            rows.show(Some(&image(ImageFill::Stretch)), Rgba::BLACK);
+            assert!(!shown());
+            // Tile starts at the size of the picture.
+            rows.image_mode.set_selected(4);
+            assert!(shown());
+            assert_eq!(rows.image_scale.text(), "100 %");
+            assert_eq!(rows.value(), Some(image(ImageFill::Tile(100))));
+            rows.image_scale.slide(150.0);
+            assert_eq!(rows.value(), Some(image(ImageFill::Tile(150))));
+            rows.image_scale.type_text("45");
+            assert_eq!(rows.value(), Some(image(ImageFill::Tile(45))));
+            assert_eq!(changes.get(), 3);
+            // What a file says beyond the slider stays.
+            rows.show(Some(&image(ImageFill::Tile(900))), Rgba::BLACK);
+            assert_eq!(rows.value(), Some(image(ImageFill::Tile(900))));
+            rows.show(None, Rgba::BLACK);
+            assert!(!shown());
+            assert_eq!(changes.get(), 3);
+        });
+    }
 
     #[test]
     fn pxv_04_the_rows_show_a_fill_and_give_it_back() {

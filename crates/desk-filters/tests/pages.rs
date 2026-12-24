@@ -1288,7 +1288,7 @@ fn obj_42_tinted_image_fills_saved_by_pages_are_read() {
                 96
             ),
             (
-                desk_model::ImageFill::Tile,
+                desk_model::ImageFill::Tile(100),
                 Some(Rgba {
                     r: 0,
                     g: 0,

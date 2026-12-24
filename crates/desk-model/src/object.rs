@@ -1534,8 +1534,9 @@ pub enum ImageFill {
     Stretch,
     /// At its own size, in the middle of the object.
     OriginalSize,
-    /// At its own size, over and over from the top left corner.
-    Tile,
+    /// Over and over from the top left corner, at this percent of its own
+    /// size.
+    Tile(u16),
 }
 
 /// The line around an object.

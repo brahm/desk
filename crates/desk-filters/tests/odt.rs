@@ -4552,6 +4552,77 @@ fn pxv_06_drop_caps_of_styles_and_paragraphs_are_kept() {
 }
 
 #[test]
+fn b124_shapes_ac53_the_scale_of_a_picture_that_repeats_is_kept() {
+    use desk_model::{Fill, ImageFill, Object, ObjectKind, Picture, Shape};
+    let picture = Picture::from_png(pixel_png()).unwrap();
+    let (width, height) = (f64::from(picture.width()), f64::from(picture.height()));
+    let tiles = |percent| Fill::Image {
+        picture: picture.clone(),
+        mode: ImageFill::Tile(percent),
+        tint: None,
+    };
+    let mut editor = desk_model::Editor::new(Document::new_word_processing());
+    editor
+        .edit("Fill", |edit| {
+            for (y, percent) in [(72.0, 100), (172.0, 250), (272.0, 40)] {
+                let mut shape = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(Shape::Rectangle),
+                    desk_model::Frame::from_pt(72.0, y, 90.0, 60.0),
+                );
+                shape.style.fill = Some(tiles(percent));
+                edit.add_object(shape)?;
+            }
+            edit.set_section_background(None, Some(tiles(300)))
+        })
+        .unwrap();
+    let first = editor.document().body().get(0).unwrap().id();
+    editor
+        .edit("Letters", |edit| {
+            edit.insert_text(desk_model::Position::new(first, 0), "Tiles")?;
+            edit.set_character_attrs(
+                desk_model::Position::new(first, 0),
+                desk_model::Position::new(first, 5),
+                &CharAttrs {
+                    fill: Some(Some(tiles(60))),
+                    ..CharAttrs::default()
+                },
+            )
+        })
+        .unwrap();
+    let bytes = write_odt(editor.document()).unwrap();
+    keep("filters-tile-scale.odt", &bytes);
+    let read = read_odt(&bytes).unwrap();
+    let scales: Vec<Option<Fill>> = read
+        .objects()
+        .iter()
+        .map(|o| o.style.fill.clone())
+        .collect();
+    assert_eq!(
+        scales,
+        [Some(tiles(100)), Some(tiles(250)), Some(tiles(40))]
+    );
+    assert_eq!(read.section_background(None), Some(&tiles(300)));
+    let paragraph = read.body().get(0).unwrap();
+    let (style, attrs) = paragraph.format_at(1);
+    let letters = read
+        .styles()
+        .resolve_character(paragraph.style(), style, &attrs);
+    assert_eq!(letters.fill, Some(tiles(60)));
+    // Other programs read the size of the object's picture as the standard
+    // says it, and a picture at its own size says none.
+    let content = part_of(&bytes, "content.xml");
+    let sizes = content.matches("draw:fill-image-width=").count();
+    assert_eq!(sizes, 2, "one for each scale but 100 %");
+    for side in [
+        format!("draw:fill-image-width=\"{}pt\"", width * 2.5),
+        format!("draw:fill-image-height=\"{}pt\"", height * 2.5),
+    ] {
+        assert!(content.contains(&side), "{side}");
+    }
+}
+
+#[test]
 fn pxv_04_gradients_and_pictures_that_fill_text_are_kept() {
     use desk_model::{Fill, Gradient, GradientStop, ImageFill, Picture};
     let mut document = Document::new_word_processing();
@@ -4578,7 +4649,7 @@ fn pxv_04_gradients_and_pictures_that_fill_text_are_kept() {
     });
     let image = Fill::Image {
         picture: Picture::from_png(pixel_png()).unwrap(),
-        mode: ImageFill::Tile,
+        mode: ImageFill::Tile(100),
         tint: Some(Rgba {
             a: 128,
             ..Rgba::rgb(0, 0, 255)

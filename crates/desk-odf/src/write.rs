@@ -1202,6 +1202,12 @@ fn text_attrs(w: &mut Writer, t: &TextProperties) {
         )
         .attr_opt("desk:text-fill-image-name", t.fill_image_name.as_deref())
         .attr_opt("desk:text-fill-image-mode", t.fill_image_mode.as_deref());
+    if let Some(scale) = t.fill_image_scale {
+        w.attr(
+            "desk:text-fill-image-scale",
+            &format!("{}%", decimal(scale)),
+        );
+    }
     if let Some(tint) = t.fill_tint {
         w.attr("desk:text-fill-tint", &tint.to_string());
     }
@@ -1303,6 +1309,7 @@ fn write_drawing_page_properties(w: &mut Writer, fill: &PageFill) {
     // The whole page, not only inside its margins.
     w.attr("draw:background-size", "full");
     w.attr_opt("desk:fill-image-mode", fill.image_mode.as_deref());
+    crate::draw::write_fill_image_size(w, fill.image_width, fill.image_height);
     if let Some(tint) = fill.tint {
         w.attr("desk:fill-tint", &tint.to_string());
     }

@@ -65,6 +65,8 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             fill_image_name,
             repeat,
             fill_image_mode,
+            fill_image_width,
+            fill_image_height,
             clip,
             luminance,
             contrast,
@@ -1593,6 +1595,34 @@ pub(super) fn fill_picture(source: &Source<'_>, name: &str) -> Option<desk_model
     crate::picture::picture_of(path, bytes, MAX_SIDE)
 }
 
+/// The percent of its own size that a picture is repeated at, whole and
+/// from 1 to 1000: 100 when a file does not say it.
+pub(super) fn percent_of_tile(percent: Option<f64>) -> u16 {
+    percent.unwrap_or(100.0).round().clamp(1.0, 1000.0) as u16
+}
+
+/// A picture repeated with this width: at its own size, a point for each
+/// pixel, when a file gives none, or gives zero as LibreOffice does.
+pub(super) fn tile(picture: &desk_model::Picture, width: Option<odf::Length>) -> ImageFill {
+    let percent = width
+        .filter(|width| width.0 > 0.0)
+        .map(|width| width.0 / f64::from(picture.width().max(1)) * 100.0);
+    ImageFill::Tile(percent_of_tile(percent))
+}
+
+/// The width and the height of a picture that is repeated at another size
+/// than its own, which other programs read too.
+pub(super) fn tile_size(
+    picture: &desk_model::Picture,
+    mode: ImageFill,
+) -> Option<(odf::Length, odf::Length)> {
+    let ImageFill::Tile(percent) = mode else {
+        return None;
+    };
+    let side = |pixels: u32| odf::Length(f64::from(pixels) * f64::from(percent) / 100.0);
+    (percent != 100).then(|| (side(picture.width()), side(picture.height())))
+}
+
 /// The look of an object or an object style from its graphic
 /// properties: its fill, line, reflection, picture frame, shadow and
 /// opacity.
@@ -1621,7 +1651,7 @@ fn model_look(source: &Source<'_>, g: &odf::GraphicProperties) -> desk_model::Gr
             (_, Some("no-repeat")) => ImageFill::OriginalSize,
             (_, Some("stretch")) => ImageFill::Stretch,
             // ODF repeats a picture unless it says otherwise.
-            _ => ImageFill::Tile,
+            _ => tile(&picture, g.fill_image_width),
         };
         let tint = g.fill_tint.map(|color| {
             let mut tint = rgba(color);
@@ -2901,10 +2931,14 @@ impl Exporter<'_> {
                     ImageFill::ScaleToFit => ("stretch", Some("scale-to-fit")),
                     ImageFill::Stretch => ("stretch", None),
                     ImageFill::OriginalSize => ("no-repeat", None),
-                    ImageFill::Tile => ("repeat", None),
+                    ImageFill::Tile(_) => ("repeat", None),
                 };
                 g.repeat = Some(repeat.into());
                 g.fill_image_mode = extension.map(Into::into);
+                if let Some((width, height)) = tile_size(picture, *mode) {
+                    g.fill_image_width = Some(width);
+                    g.fill_image_height = Some(height);
+                }
             }
             &Some(Fill::Color(color)) => {
                 g.fill = Some("solid".into());

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-24 05:43+0000\n"
+"POT-Creation-Date: 2026-12-24 06:29+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Lithuanian\n"
@@ -803,7 +803,7 @@ msgstr "Išlaikyti proporcijas"
 
 #: crates/desk-ui/src/arrange_pane.rs:303 crates/desk-ui/src/fill_rows.rs:86
 #: crates/desk-ui/src/object_styles_pane.rs:329 crates/desk-ui/src/ready.rs:586
-#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:370
+#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:379
 #: crates/desk-ui/src/rows/pane.rs:174
 msgid "Different Values"
 msgstr "Skirtingos reikšmės"
@@ -833,7 +833,7 @@ msgstr "Pasukti"
 
 #: crates/desk-ui/src/arrange_pane.rs:311 crates/desk-ui/src/chart_pane.rs:478
 #: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:419
-#: crates/desk-ui/src/fill_rows.rs:185 crates/desk-ui/src/graphic_pane.rs:227
+#: crates/desk-ui/src/fill_rows.rs:189 crates/desk-ui/src/graphic_pane.rs:227
 #: crates/desk-ui/src/shape_pane.rs:170
 msgid "Degrees, counterclockwise"
 msgstr "Laipsniai, prieš laikrodžio rodyklę"
@@ -1378,7 +1378,7 @@ msgid "None"
 msgstr "Nėra"
 
 #: crates/desk-ui/src/chart_pane.rs:66 crates/desk-ui/src/chart_pane.rs:462
-#: crates/desk-ui/src/fill_rows.rs:186
+#: crates/desk-ui/src/fill_rows.rs:190
 msgid "Linear"
 msgstr "Tiesinė"
 
@@ -1480,8 +1480,8 @@ msgstr "Tarpas tarp juostų"
 #: crates/desk-ui/src/chart_pane.rs:342 crates/desk-ui/src/chart_pane.rs:347
 #: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/custom_format.rs:59
 #: crates/desk-ui/src/drop_cap_pane.rs:85 crates/desk-ui/src/effects.rs:338
-#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fill_rows.rs:213
-#: crates/desk-ui/src/fill_rows.rs:220 crates/desk-ui/src/fill_rows.rs:222
+#: crates/desk-ui/src/effects.rs:427 crates/desk-ui/src/fill_rows.rs:217
+#: crates/desk-ui/src/fill_rows.rs:224 crates/desk-ui/src/fill_rows.rs:226
 #: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:224
 #: crates/desk-ui/src/graphic_pane.rs:233 crates/desk-ui/src/lists_pane.rs:258
 msgid "Percent"
@@ -1682,6 +1682,7 @@ msgid "0 for automatic"
 msgstr "0 – automatiškai"
 
 #: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/custom_format.rs:51
+#: crates/desk-ui/src/fill_rows.rs:184
 msgid "Scale"
 msgstr "Mastelis"
 
@@ -2436,7 +2437,7 @@ msgstr "Pasirinkti paveikslėlį, filmą ar garsą"
 msgid "_Image, Movie or Sound…"
 msgstr "Paveikslėlis, _filmas ar garsas…"
 
-#: crates/desk-ui/src/commands.rs:1052 crates/desk-ui/src/fill_rows.rs:175
+#: crates/desk-ui/src/commands.rs:1052 crates/desk-ui/src/fill_rows.rs:177
 msgid "Choose…"
 msgstr "Pasirinkti…"
 
@@ -4093,7 +4094,7 @@ msgstr "Piešimo įrankiai"
 
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
 #: crates/desk-ui/src/effects.rs:231 crates/desk-ui/src/effects.rs:241
-#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:635
+#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:648
 #: crates/desk-ui/src/preferences.rs:1231
 msgid "Color"
 msgstr "Spalva"
@@ -5066,104 +5067,104 @@ msgstr "Ištempti"
 msgid "Tile"
 msgstr "Išklotinė"
 
-#: crates/desk-ui/src/fill_rows.rs:166
+#: crates/desk-ui/src/fill_rows.rs:168
 #: crates/desk-ui/src/object_text_pane.rs:163
 #: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Spalvos užpildas"
 
-#: crates/desk-ui/src/fill_rows.rs:167 crates/desk-ui/src/ready_fills.rs:408
+#: crates/desk-ui/src/fill_rows.rs:169 crates/desk-ui/src/ready_fills.rs:408
 msgid "Gradient Fill"
 msgstr "Perėjos užpildas"
 
-#: crates/desk-ui/src/fill_rows.rs:168 crates/desk-ui/src/ready_fills.rs:410
+#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/ready_fills.rs:410
 msgid "Image Fill"
 msgstr "Paveikslėlio užpildas"
 
-#: crates/desk-ui/src/fill_rows.rs:169
+#: crates/desk-ui/src/fill_rows.rs:171
 msgid "Tinted Image Fill"
 msgstr "Atspalvinto paveikslėlio užpildas"
 
-#: crates/desk-ui/src/fill_rows.rs:170 crates/desk-ui/src/ready_fills.rs:409
+#: crates/desk-ui/src/fill_rows.rs:172 crates/desk-ui/src/ready_fills.rs:409
 msgid "Advanced Gradient Fill"
 msgstr "Išplėstinis perėjos užpildas"
 
-#: crates/desk-ui/src/fill_rows.rs:173 crates/desk-ui/src/table_pane.rs:286
+#: crates/desk-ui/src/fill_rows.rs:175 crates/desk-ui/src/table_pane.rs:286
 #: crates/desk-ui/src/table_pane.rs:303 crates/desk-ui/src/undo_names.rs:86
 msgid "Fill"
 msgstr "Užpildas"
 
-#: crates/desk-ui/src/fill_rows.rs:178 crates/desk-ui/src/formatting.rs:364
+#: crates/desk-ui/src/fill_rows.rs:180 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:112 crates/desk-ui/src/lists_pane.rs:240
 #: crates/desk-ui/src/picture_pane.rs:124
 msgid "Image"
 msgstr "Paveikslėlis"
 
-#: crates/desk-ui/src/fill_rows.rs:181
+#: crates/desk-ui/src/fill_rows.rs:183
 msgid "Image Size"
 msgstr "Paveikslėlio dydis"
 
-#: crates/desk-ui/src/fill_rows.rs:182 crates/desk-ui/src/fill_rows.rs:637
+#: crates/desk-ui/src/fill_rows.rs:186 crates/desk-ui/src/fill_rows.rs:650
 msgid "Fill Color"
 msgstr "Užpildo spalva"
 
-#: crates/desk-ui/src/fill_rows.rs:183
+#: crates/desk-ui/src/fill_rows.rs:187
 msgid "Gradient End Color"
 msgstr "Perėjos galinė spalva"
 
-#: crates/desk-ui/src/fill_rows.rs:184
+#: crates/desk-ui/src/fill_rows.rs:188
 msgid "Gradient Angle"
 msgstr "Perėjos kampas"
 
-#: crates/desk-ui/src/fill_rows.rs:186
+#: crates/desk-ui/src/fill_rows.rs:190
 msgid "Gradient Type"
 msgstr "Perėjos tipas"
 
-#: crates/desk-ui/src/fill_rows.rs:186
+#: crates/desk-ui/src/fill_rows.rs:190
 msgid "Radial"
 msgstr "Radialinė"
 
-#: crates/desk-ui/src/fill_rows.rs:189 crates/desk-ui/src/gradient_bar.rs:47
+#: crates/desk-ui/src/fill_rows.rs:193 crates/desk-ui/src/gradient_bar.rs:47
 msgid "Gradient Colors"
 msgstr "Perėjos spalvos"
 
-#: crates/desk-ui/src/fill_rows.rs:190
+#: crates/desk-ui/src/fill_rows.rs:194
 msgid "Click to add a color, drag to move it"
 msgstr "Spustelėkite, kad pridėtumėte spalvą, vilkite, kad ją perkeltumėte"
 
-#: crates/desk-ui/src/fill_rows.rs:202
+#: crates/desk-ui/src/fill_rows.rs:206
 msgid "Add Color"
 msgstr "Pridėti spalvą"
 
-#: crates/desk-ui/src/fill_rows.rs:203
+#: crates/desk-ui/src/fill_rows.rs:207
 msgid "Remove Color"
 msgstr "Pašalinti spalvą"
 
-#: crates/desk-ui/src/fill_rows.rs:205 crates/desk-ui/src/fill_rows.rs:206
+#: crates/desk-ui/src/fill_rows.rs:209 crates/desk-ui/src/fill_rows.rs:210
 msgid "Reverse Colors"
 msgstr "Apversti spalvas"
 
-#: crates/desk-ui/src/fill_rows.rs:212
+#: crates/desk-ui/src/fill_rows.rs:216
 msgid "Color Position"
 msgstr "Spalvos padėtis"
 
-#: crates/desk-ui/src/fill_rows.rs:214
+#: crates/desk-ui/src/fill_rows.rs:218
 msgid "Blend Point"
 msgstr "Perėjimo taškas"
 
-#: crates/desk-ui/src/fill_rows.rs:217
+#: crates/desk-ui/src/fill_rows.rs:221
 msgid "Percent of the way to the next color"
 msgstr "Kelio iki kitos spalvos procentai"
 
-#: crates/desk-ui/src/fill_rows.rs:219
+#: crates/desk-ui/src/fill_rows.rs:223
 msgid "Horizontal Center"
 msgstr "Horizontalusis centras"
 
-#: crates/desk-ui/src/fill_rows.rs:221
+#: crates/desk-ui/src/fill_rows.rs:225
 msgid "Vertical Center"
 msgstr "Vertikalusis centras"
 
-#: crates/desk-ui/src/fill_rows.rs:522
+#: crates/desk-ui/src/fill_rows.rs:530
 msgid "Choose an Image to Fill With"
 msgstr "Pasirinkite paveikslėlį užpildui"
 

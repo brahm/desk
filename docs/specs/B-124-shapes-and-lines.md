@@ -213,6 +213,16 @@ Several objects selected (D-131):
   off with a line or another object among them.
 - AC-50. Escape in a search field closes the popover or the dialog it is in.
 
+The scale of a picture that repeats (PS-1390, D-146):
+
+- AC-52. A picture that fills with Tile repeats at a percent of its own size,
+  from the top left corner. At 100 % each pixel is a point, as before.
+- AC-53. ODF keeps the scale of the fill of an object, of a page and of
+  letters. Other programs read the size on an object and on a page, and Desk
+  reads the size that they give.
+- AC-54. Under Image Size, Tile has the row Scale: a slider from 10 to 400 %
+  and a field. It starts at 100 %. A file with another scale keeps it.
+
 ## Out of this item
 
 - The rest of part 5 comes in the next pull requests: the curved shadow and

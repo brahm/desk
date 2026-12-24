@@ -743,6 +743,15 @@ document.
   or `tile`; `scale-to-fill` when absent.
 - **Fallback:** as `desk:text-fill`.
 
+#### `desk:text-fill-image-scale`
+
+- Feature: the size at which the picture that fills the letters repeats
+  (B-124-shapes-and-lines AC-53).
+- Value: a percent of the picture's own size, from 1 to 1000; 100 when
+  absent. A fill of an object or of a page has the standard
+  `draw:fill-image-width` and `draw:fill-image-height` in its place.
+- Fallback: as `desk:text-fill`.
+
 #### `desk:text-fill-tint`
 
 - **Feature:** a color laid over the picture that fills the letters

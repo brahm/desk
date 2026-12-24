@@ -393,7 +393,7 @@ fn textures() -> Vec<(Fill, String)> {
     let fill = |(name, color, lines): (&str, Rgba, Lines)| {
         let fill = Fill::Image {
             picture: texture(color, lines)?,
-            mode: ImageFill::Tile,
+            mode: ImageFill::Tile(100),
             tint: None,
         };
         Some((fill, tr(name)))
@@ -460,7 +460,7 @@ mod tests {
             let Some(Fill::Image { mode, tint, .. }) = rows.value() else {
                 panic!("a texture");
             };
-            assert_eq!((mode, tint), (ImageFill::Tile, None));
+            assert_eq!((mode, tint), (ImageFill::Tile(100), None));
             click(&rows, "No Fill");
             assert_eq!(rows.value(), None);
             // The fill there is already changes nothing.

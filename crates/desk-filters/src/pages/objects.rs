@@ -206,7 +206,7 @@ fn graphic_style(
                 "fit" => desk_model::ImageFill::ScaleToFit,
                 "stretch" => desk_model::ImageFill::Stretch,
                 "natural" => desk_model::ImageFill::OriginalSize,
-                "tile" => desk_model::ImageFill::Tile,
+                "tile" => desk_model::ImageFill::Tile(100),
                 _ => desk_model::ImageFill::ScaleToFill,
             },
             tint: tint.map(rgba),
