@@ -213,6 +213,17 @@ Several objects selected (D-131):
   off with a line or another object among them.
 - AC-50. Escape in a search field closes the popover or the dialog it is in.
 
+The text of several objects (D-131, D-149):
+
+- AC-55. The Text tab says what the texts of the objects do not share as the
+  Graphic group does (AC-45, AC-46): the font, the typeface, the size, the
+  color, the fill, the list, the spacing and the rows of Text Box. What
+  counts is how each text starts. A shape with no text has no characters to
+  compare.
+- AC-56. Bold, Italic, Underline and Strikethrough are on when the text of
+  every object has them, and a press then gives them to all. No alignment
+  is on while the objects have different ones.
+
 The scale of a picture that repeats (PS-1390, D-146):
 
 - AC-52. A picture that fills with Tile repeats at a percent of its own size,
