@@ -1069,6 +1069,25 @@ def draw_points(cr, x, y, w, h):
         _dot(cr, (p[a][0] + p[b][0]) / 2, (p[a][1] + p[b][1]) / 2, ACCENT, 2.4)
 
 
+def draw_pen(cr, x, y, w, h):
+    """A path being drawn with the pen: its points so far, and the line that
+    goes to the pointer."""
+    p = [(x + 6, y + h * 0.8), (x + w * 0.28, y + h * 0.2), (x + w * 0.62, y + h * 0.72)]
+    cr.set_source_rgb(*ACCENT)
+    cr.set_line_width(1.6)
+    cr.move_to(*p[0])
+    cr.line_to(*p[1])
+    cr.curve_to(x + w * 0.42, y + h * 0.02, x + w * 0.44, y + h * 0.7, *p[2])
+    cr.stroke()
+    cr.set_dash([4, 3])
+    cr.move_to(*p[2])
+    cr.line_to(x + w * 0.9, y + h * 0.3)
+    cr.stroke()
+    cr.set_dash([])
+    for at in p:
+        _dot(cr, *at, radius=4.5)
+
+
 GREEN = (0.15, 0.64, 0.41)
 
 
@@ -1121,7 +1140,8 @@ canvas.OBJECTS.update({
     'movie': draw_movie, 'sound': draw_sound, 'equation': draw_equation, 'gallery': draw_gallery,
     'gallery-empty': draw_gallery_empty, 'group': draw_group, 'inside-group': draw_inside_group,
     'drawing': draw_drawing, 'model': draw_model, 'pictured': draw_pictured, 'mixed': draw_mixed,
-    'mask': draw_mask, 'alpha': draw_alpha, 'points': draw_points, 'thread': draw_thread, 'anchor': draw_anchor,
+    'mask': draw_mask, 'alpha': draw_alpha, 'points': draw_points, 'pen': draw_pen,
+    'thread': draw_thread, 'anchor': draw_anchor,
 })
 
 
@@ -1139,15 +1159,43 @@ def bar(kind):
         'alpha': lambda: [label('Click a color, and drag to take out more or less'), text_button('Reset'), done],
         'gallery-scale': lambda: [scale, done],
         'points': lambda: [label('Double-click a point to change its line. Drag a small point to add one.'), done],
+        'pen': lambda: [label('Click to draw straight lines. Drag to draw curves.'), done],
     }[kind]()
     box = hbox(*kids, spacing=8)
     classes(box, 'osd', 'toolbar', 'object-bar')
     return tag(box, 'object.bar')
 
 
-def place_bar(widget, area):
+def comment_box():
+    """A comment on a sheet or a slide itself, in the color of its author."""
+    heading = hbox(vbox(label('Ana Souza', 'heading'), label('Today, 10:42', 'tiny'), hexpand=True),
+                   *[classes(icon_button(icon, tip), 'flat', 'circular') for icon, tip in
+                     (('go-previous', 'Previous Comment'), ('go-next', 'Next Comment'), ('user-trash', 'Delete Comment'))],
+                   spacing=0)
+    text = label('Check this number with finance.', wrap=True, xalign=0, yalign=0, vexpand=True)
+    box = vbox(heading, text, spacing=4, width_request=240, height_request=140)
+    return tag(classes(box, 'comment-box'), 'object.bar')
+
+
+def place_middle(widget, area):
+    """Put the box in the middle of the slide or of the sheet in sight."""
+    over = widget.get_parent()
+
+    def place(_over, child, rect):
+        if child is not widget:
+            return False
+        _, natural = child.get_preferred_size()
+        x, y, w, h = area.info.get('slide', (0, 0, over.get_width(), over.get_height()))
+        rect.x, rect.y = int(x + (w - natural.width) / 2), int(y + (h - natural.height) / 2)
+        rect.width, rect.height = natural.width, natural.height
+        return True
+
+    over.connect('get-child-position', place)
+
+
+def place_bar(widget, area, foot=False):
     """Put the bar, an overlay of the canvas `area`, below the object,
-    wherever the canvas drew it."""
+    wherever the canvas drew it, or at the foot of the document."""
     over = widget.get_parent()
 
     def place(_over, child, rect):
@@ -1156,7 +1204,10 @@ def place_bar(widget, area):
         _, natural = child.get_preferred_size()
         x, y, w, h = area.info.get('image', (0, 0, 0, 0))
         rect.x = int(max(12, min(x + w / 2 - natural.width / 2, over.get_width() - natural.width - 12)))
-        rect.y = int(min(y + h + 14, over.get_height() - natural.height - 60))
+        lowest = over.get_height() - natural.height - 60
+        if foot:
+            rect.x = int((over.get_width() - natural.width) / 2)
+        rect.y = int(lowest if foot else min(y + h + 14, lowest))
         rect.width, rect.height = natural.width, natural.height
         return True
 

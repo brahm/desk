@@ -59,6 +59,9 @@ CSS = """
 .gallery-item { padding: 6px; border-radius: 10px; }
 .calc-chip { padding: 2px 10px; border-radius: 999px; background-color: alpha(currentColor, 0.08); }
 .object-bar { border-radius: 12px; padding: 6px 10px; }
+.comment-box { border-radius: 6px; padding: 6px 6px 8px 8px; color: rgb(0 0 0 / 85%);
+  background-color: rgb(255 231 118); border: 1px solid rgb(229 184 44); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
+.comment-box button { color: inherit; min-width: 26px; min-height: 26px; padding: 0; }
 .sheet-tab-strip { padding: 0 6px; }
 """
 
