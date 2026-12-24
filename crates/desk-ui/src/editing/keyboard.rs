@@ -42,7 +42,7 @@ fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
 }
 
 impl TextEditor {
-    fn handle_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
+    pub(super) fn handle_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
         // A sheet has no text of its own: with nothing selected the key is
         // for the window, so that Tab leaves the sheet.
         if self.is_spreadsheet() && self.story().is_none() {
@@ -185,6 +185,15 @@ impl TextEditor {
             _ => return false,
         }
         true
+    }
+
+    /// Types a text where the keyboard is, as a key or Special Characters
+    /// gives it: in the selected cell (TAB-18), or in the text with the
+    /// cursor. Objects selected take none.
+    pub(super) fn type_text(&self, text: &str) {
+        if !self.type_in_cell(text) && !self.has_selected_objects() {
+            self.replace_selection("Typing", text);
+        }
     }
 
     fn goal_for(&self, layout: &DocumentLayout, focus: Spot) -> f64 {
@@ -361,15 +370,7 @@ impl TextEditor {
                 return Default::default();
             };
             this.view.set_preedit("");
-            // Typing with cells selected goes in the cell (TAB-18).
-            if this.type_in_cell(text) {
-                return;
-            }
-            // Typing with objects selected does not reach the text.
-            if this.has_selected_objects() {
-                return;
-            }
-            this.replace_selection("Typing", text);
+            this.type_text(text);
         });
         let weak = self.downgrade();
         im.connect_preedit_changed(move |im| {

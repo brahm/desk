@@ -268,6 +268,26 @@ fn fmt_11_color_travels_with_the_run() {
     );
 }
 
+/// The text that a PDF gives for a line has each piece once, in a line
+/// that goes back to a format it had before (W173).
+#[test]
+fn w173_a_format_met_again_does_not_repeat_the_text() {
+    let mut system = TextSystem::new();
+    let red = CharFormat {
+        color: Rgba::rgb(200, 0, 0),
+        ..sans()
+    };
+    let pieces = [("one ", sans()), ("two", red), (" three", sans())];
+    let layout = lay(&mut system, ParaFormat::default(), &pieces);
+    let runs = &layout.lines[0].runs;
+    let texts: Vec<_> = runs.iter().map(|run| run.text.as_str()).collect();
+    assert_eq!(texts, ["one ", "two", " three"]);
+    assert!(
+        runs.iter()
+            .all(|run| run.clusters.len() == run.glyphs.len())
+    );
+}
+
 #[test]
 fn fmt_12_alignment() {
     let mut system = TextSystem::new();

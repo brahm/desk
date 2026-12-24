@@ -203,6 +203,14 @@ impl TextEditor {
 
     /// Puts a field at the cursor, or in place of the selection (EST-27).
     pub fn insert_field(&self, field: Field) {
+        // The text of a cell has no fields: the date or the name of the
+        // file is typed in it, and the others have no place there.
+        if self.selected_cells().is_some() {
+            if let Field::DateTime { shown, .. } | Field::FileName { shown, .. } = &field {
+                self.type_in_cell(shown);
+            }
+            return;
+        }
         let before = self.selection();
         let (start, end) = before.ordered();
         if self.toc_refuses(start, end) {

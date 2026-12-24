@@ -8,15 +8,15 @@
 use std::rc::Rc;
 
 use desk_model::{
-    AlphaSeed, Anchor, AuthorColor, Combine, Document, Fill, Frame, FrameStyle, ImageFill, Length,
-    Media, NodeId, Object, ObjectKind, ObjectShadow, Picture, PictureFrame, Rgba, Shape, Story,
-    Stroke,
+    AlphaSeed, Anchor, AuthorColor, CharAttrs, Combine, Document, Fill, FontWeight, Frame,
+    FrameStyle, ImageFill, Length, Media, NodeId, Object, ObjectKind, ObjectShadow, Picture,
+    PictureFrame, Rgba, Shape, Story, Stroke,
 };
 use gtk::{gdk, glib};
 
 use super::object_inserts::NewShape;
 use super::objects::find;
-use super::{CommentTarget, Hit, Match, TextEditor};
+use super::{CommentTarget, FieldKind, Hit, Match, TextEditor};
 use crate::surface_comments::Said;
 use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;
@@ -1343,6 +1343,185 @@ fn t173_s163_the_bar_counts_and_the_sidebar_lists_the_matches() {
             assert_eq!(sidebar.listed(), expected, "on a {surface}");
             sidebar.choose(1);
             assert_eq!(editor.selected_cells().map(|c| c.focus), Some((1, 1)));
+        });
+    });
+}
+
+/// T132, S063 (B-169 AC-27): the keys of GNOME move the cursor, select and
+/// delete in the text of a box, on every surface.
+#[test]
+fn t132_s063_the_keys_move_select_and_delete_in_a_text_box() {
+    use gdk::{Key, ModifierType as Held};
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_shape(NewShape::TextBox);
+            let id = last(editor);
+            editor.edit_text_box(id, 0, None);
+            let words = |text: &str| {
+                editor.select_all();
+                for (index, line) in text.split('\n').enumerate() {
+                    if index > 0 {
+                        editor.split();
+                    }
+                    editor.replace_selection("Typing", line);
+                }
+            };
+            words("One two\u{2028}One two\nOne two");
+            let none = Held::empty();
+            let control = Held::CONTROL_MASK;
+            let alt = Held::ALT_MASK;
+            // Each key from a spot, to where it goes; with Shift, it selects
+            // up to there.
+            for (from, key, held, to) in [
+                ((0, 4), Key::Left, none, (0, 3)),
+                ((0, 4), Key::Right, none, (0, 5)),
+                ((0, 5), Key::Left, control, (0, 4)),
+                ((0, 4), Key::Right, control, (0, 7)),
+                ((0, 12), Key::Up, none, (0, 2)),
+                ((0, 1), Key::Down, none, (0, 11)),
+                ((0, 12), Key::Home, none, (0, 10)),
+                ((0, 12), Key::End, none, (0, 17)),
+                ((0, 12), Key::Up, control, (0, 0)),
+                ((0, 12), Key::Down, control, (0, 17)),
+                ((0, 12), Key::Up, alt, (0, 0)),
+                ((1, 5), Key::Home, control, (0, 0)),
+                ((0, 3), Key::End, control, (1, 7)),
+                // A screenful, which is one line in a view with no window.
+                ((0, 3), Key::Page_Down, none, (0, 13)),
+                ((1, 3), Key::Page_Up, none, (0, 13)),
+            ] {
+                let spot = |at: (usize, usize)| Spot::new(at.0, at.1);
+                let what = format!("{key:?} {held:?} on a {surface}");
+                editor.select(Selection::cursor(spot(from)));
+                assert!(editor.handle_key(key, held), "{what}");
+                assert_eq!(editor.selection(), Selection::cursor(spot(to)), "{what}");
+                editor.select(Selection::cursor(spot(from)));
+                assert!(editor.handle_key(key, held | Held::SHIFT_MASK), "{what}");
+                let selected = Selection {
+                    anchor: spot(from),
+                    focus: spot(to),
+                };
+                assert_eq!(editor.selection(), selected, "Shift+{what}");
+            }
+            // What each key leaves of "One two" from the start of "two".
+            for (key, held, left) in [
+                (Key::BackSpace, none, "Onetwo"),
+                (Key::Delete, none, "One wo"),
+                (Key::BackSpace, control, "two"),
+                (Key::Delete, control, "One "),
+                (Key::Return, none, "One \ntwo"),
+                (Key::Return, Held::SHIFT_MASK, "One \u{2028}two"),
+                (Key::Tab, none, "One \ttwo"),
+            ] {
+                words("One two");
+                editor.select(Selection::cursor(Spot::new(0, 4)));
+                assert!(editor.handle_key(key, held));
+                let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+                let text: Vec<_> = paragraphs.iter().map(|p| p.text()).collect();
+                assert_eq!(text.join("\n"), left, "{key:?} {held:?} on a {surface}");
+            }
+        });
+    });
+}
+
+/// S076 (B-169 AC-28): a special character goes in the text with the
+/// cursor or in the cell selected, and nowhere else.
+#[test]
+fn s076_a_special_character_goes_where_the_keyboard_is() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.select_objects(Vec::new());
+            let before = editor.document();
+            editor.type_text("🌍");
+            assert!(
+                editor.document() == before,
+                "nothing selected on a {surface}"
+            );
+            let id = shape(editor, NewShape::Ellipse, (10.0, 10.0, 90.0, 40.0));
+            let before = editor.document();
+            editor.type_text("🌍");
+            assert!(editor.document() == before, "an object on a {surface}");
+            editor.edit_text_box(id, 0, None);
+            editor.type_text("🌍");
+            let text = editor.document().story_paragraphs(Story::TextBox(id))[0].text();
+            assert_eq!(text, "🌍", "on a {surface}");
+        });
+    });
+}
+
+/// S063 (B-169 AC-27): Ctrl and a drag add a piece of text to the
+/// selection, and a format goes to all the pieces.
+#[test]
+fn s063_a_format_goes_to_all_the_pieces_selected() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_shape(NewShape::TextBox);
+            let id = last(editor);
+            editor.edit_text_box(id, 0, None);
+            editor.select_all();
+            editor.replace_selection("Typing", "One two three");
+            let piece = |from, to| Selection {
+                anchor: Spot::new(0, from),
+                focus: Spot::new(0, to),
+            };
+            editor.select(piece(0, 3));
+            editor.state.borrow_mut().others = vec![piece(8, 13)];
+            editor.set_character_attrs(
+                "Bold",
+                &CharAttrs {
+                    weight: Some(FontWeight::BOLD),
+                    ..CharAttrs::default()
+                },
+            );
+            let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+            let bold: Vec<_> = paragraphs[0]
+                .runs()
+                .filter(|run| run.attrs.weight == Some(FontWeight::BOLD))
+                .map(|run| run.text().to_owned())
+                .collect();
+            assert_eq!(bold, ["One", "three"], "on a {surface}");
+        });
+    });
+}
+
+/// T147 (B-169 AC-29): the fields go in the text of a box, and each shows
+/// what it says of its surface.
+#[test]
+fn t147_the_fields_show_in_the_text_of_a_box() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.set_file_name("Plan.ods");
+            // On the first of two pages, sheets or slides.
+            if editor.is_spreadsheet() {
+                editor.keeping_selection("Add Sheet", |edit| {
+                    edit.add_sheet(None, "Second", "Table").map(|_| ())
+                });
+            } else {
+                editor.add_layout_page();
+            }
+            editor.go_to_page(0);
+            editor.insert_shape(NewShape::TextBox);
+            let id = last(editor);
+            editor.edit_text_box(id, 0, None);
+            editor.select_all();
+            for kind in [
+                FieldKind::PageNumber,
+                FieldKind::PageCount,
+                FieldKind::FileName,
+                FieldKind::Date,
+            ] {
+                editor.insert_field(editor.new_field(kind));
+                editor.replace_selection("Typing", "/");
+            }
+            // The screen reader reads them so while the text is edited.
+            let values = editor.state.borrow().layout.field_values.clone();
+            assert_eq!(values[0].pages, 2, "on a {surface}");
+            editor.leave_story(None);
+            let state = editor.state.borrow();
+            let (_, placed) = find(&state.layout, id).unwrap();
+            let runs = placed.lines.iter().flat_map(|line| &line.line.runs);
+            let shown: String = runs.map(|run| &run.text[..]).collect();
+            assert!(shown.starts_with("1/2/Plan.ods/"), "{shown} on a {surface}");
         });
     });
 }

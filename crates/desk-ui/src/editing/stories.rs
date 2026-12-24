@@ -258,6 +258,9 @@ fn story_layout_on(
             // Every box linked with it shows its lines, wherever it is.
             let _ = pages;
             let paragraphs: Vec<Paragraph> = copy.body().iter().cloned().collect();
+            if let Some((_, placed)) = super::objects::find(main, id) {
+                layout.field_values = vec![placed.field_values(); paragraphs.len()];
+            }
             // One inside a group has no other linked with it, and its lines
             // are where the group shows them (B-277).
             for (p, page) in main.pages.iter().enumerate() {
@@ -307,6 +310,8 @@ fn story_layout_on(
                 let lines = crate::with_text_system(|system| {
                     desk_layout::caption_lines(copy, &page.objects[i], title, &paragraphs, system)
                 });
+                let values = page.objects[i].field_values();
+                layout.field_values = vec![values; paragraphs.len()];
                 let placed = &mut layout.pages[p].objects[i];
                 if title {
                     placed.title.clear();

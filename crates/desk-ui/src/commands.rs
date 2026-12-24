@@ -210,6 +210,9 @@ pub enum When {
     OnLink,
     /// The cursor is in text: the breaks, the fields, the notes.
     InText,
+    /// The cursor is in a text on a page, and not in a cell, which has no
+    /// page to number.
+    OnPage,
     /// The cursor is in text, one object but a table is selected, or
     /// nothing is on a sheet or a slide: Comment.
     Anchor,
@@ -354,6 +357,7 @@ impl When {
             When::Link => state.link || state.objects > 0 || (state.text && !state.merge_text),
             When::OnLink => state.link,
             When::InText => state.in_text,
+            When::OnPage => state.in_text && state.rows == 0,
             When::Anchor => {
                 state.in_text || state.surface || (state.objects == 1 && state.tables == 0)
             }
@@ -1397,16 +1401,12 @@ pub const SHARED: &[Command] = &[
         .needs(Pages),
     Command::menu("win.captured-pages", n_("_Captured Pages…")).needs(Pages),
     Command::menu("win.insert-auto-page-numbers", n_("_Auto Page Numbers…")).needs(Pages),
-    Command::menu("win.insert-page-number", n_("Page _Number"))
-        .when(When::InText)
-        .needs(Pages),
-    Command::menu("win.insert-page-count", n_("Page Co_unt"))
-        .when(When::InText)
-        .needs(Pages),
+    Command::menu("win.insert-page-number", n_("Page _Number")).when(When::OnPage),
+    Command::menu("win.insert-page-count", n_("Page Co_unt")).when(When::OnPage),
     Command::menu("win.insert-date", n_("_Date"))
         .iwork(n_("Date & Time"))
         .when(When::InText),
-    Command::menu("win.insert-file-name", n_("_File Name")),
+    Command::menu("win.insert-file-name", n_("_File Name")).when(When::InText),
     Command::menu("win.insert-note", n_("Foot_note"))
         .when(When::InText)
         .needs(Pages),

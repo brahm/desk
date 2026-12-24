@@ -1200,6 +1200,64 @@ fn est_19_the_first_page_and_the_left_pages_have_masters_of_their_own() {
     }
 }
 
+/// The page number and the page count in a text box, in its caption and in
+/// a box inside a group are those of the page that they are on (T147).
+#[test]
+fn t147_the_fields_of_an_object_show_its_page() {
+    use desk_model::{
+        Anchor, Caption, Captions, CharAttrs, Editor, Field, Frame, Object, ObjectKind, ParaAttrs,
+        Paragraph, Run, TextBox,
+    };
+    let mut editor = Editor::new(Document::new_page_layout());
+    editor
+        .edit("Pages", |edit| {
+            let mut setup = *edit.document().page_setup();
+            setup.layout_pages = Some(3);
+            edit.set_page_setup(setup)?;
+            let style = edit.document().styles().default_paragraph();
+            let mut text = || {
+                let field = |field| CharAttrs {
+                    field: Some(Some(field)),
+                    ..CharAttrs::default()
+                };
+                let runs = [
+                    Run::with_attrs("\u{fffc}", None, field(Field::PAGE_NUMBER)),
+                    Run::new(" of "),
+                    Run::with_attrs("\u{fffc}", None, field(Field::PAGE_COUNT)),
+                ];
+                Paragraph::from_runs(edit.new_id(), style, ParaAttrs::default(), runs)
+                    .map(|paragraph| -> Arc<[Paragraph]> { Arc::from([paragraph]) })
+            };
+            let (own, caption, inside) = (text()?, text()?, text()?);
+            let frame = Frame::from_pt(100.0, 100.0, 200.0, 60.0);
+            let text_box = |text| ObjectKind::TextBox(TextBox::new(text, Length::from_points(5)));
+            let mut object = Object::new(edit.new_id(), text_box(own), frame);
+            object.anchor = Anchor::Page(1);
+            object.captions = Some(Arc::new(Captions {
+                caption: Caption {
+                    shown: true,
+                    paragraphs: caption,
+                },
+                ..Captions::default()
+            }));
+            edit.add_object(object)?;
+            let member = Object::new(edit.new_id(), text_box(inside), frame);
+            let mut group = Object::new(edit.new_id(), ObjectKind::Group([member].into()), frame);
+            group.anchor = Anchor::Page(1);
+            edit.add_object(group)
+        })
+        .unwrap();
+    let layout = paginate(editor.document(), &mut TextSystem::new());
+    let [first, group] = &layout.pages[1].objects[..] else {
+        panic!("two objects on the second page");
+    };
+    for lines in [&first.lines, &first.caption, &group.children[0].lines] {
+        let runs = lines.iter().flat_map(|line| &line.line.runs);
+        let text: String = runs.map(|run| run.text.as_str()).collect();
+        assert_eq!(text, "2 of 3");
+    }
+}
+
 #[test]
 fn int_03_a_page_layout_document_has_its_pages_and_no_body_text() {
     use desk_model::{Anchor, Editor, Frame, Object, ObjectKind, Shape};

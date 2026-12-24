@@ -150,6 +150,22 @@ The reference is the guides of
 - AC-26. A new object takes the keyboard, so what is typed next goes in it
   and not in the field that had the keyboard, such as the presenter notes.
 
+### Keys, fields and special characters (T147, S063, S076, B-235)
+
+- AC-27. The keys of the text do the same in an object on a page, a sheet
+  and a slide. They move the cursor, select and delete. So do a drag, a
+  double click, a triple click, and Shift with a click. Ctrl with a drag
+  or a double click adds a piece of text to the selection. A format goes
+  to all the pieces.
+- AC-28. Special Characters types in the text with the cursor, or in the
+  selected cell. With an object or nothing selected, it types nowhere.
+- AC-29. A text of the three surfaces takes four fields: the page number,
+  the number of pages, the date and the name of the file. The first two
+  are those of its page, sheet or slide. This holds in a title, in a
+  caption and inside a group too. A cell has no fields. The date and the
+  name of the file go in it as text, and the two of the pages are off
+  (D-177).
+
 ## Not known
 
 How iWork 16.0 shows the text of a turned object while it is edited, and
@@ -167,3 +183,6 @@ charts (B-318, C5).
 The guides do not say whether Replace changes a comment. Whether the name
 of a table is found, and in which order iWork 16.0 goes through the objects
 of a page, were not read (D-175).
+
+What Page Number shows in a text box of Numbers 16.0, and whether it is on
+in a cell, were not read (D-177).

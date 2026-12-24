@@ -420,6 +420,7 @@ impl Describing<'_> {
             source,
             run,
             glyph_run.style_index(),
+            &range,
             glyphs.len(),
             whole_words,
         );
@@ -565,12 +566,14 @@ fn push_letters(text: &mut String, c: char) {
 }
 
 /// The text that a run draws and its clusters, as [`GlyphRun::text`] and
-/// [`GlyphRun::clusters`] describe them, given how many glyphs it has,
+/// [`GlyphRun::clusters`] describe them, given the text that it covers, as
+/// another run of the line may have its style, and how many glyphs it has,
 /// tabs left out.
 fn run_text(
     source: &str,
     run: &parley::Run<'_, u32>,
     style: u16,
+    range: &Range<usize>,
     glyphs: usize,
     whole_words: bool,
 ) -> (String, Vec<(u32, u32)>) {
@@ -582,7 +585,7 @@ fn run_text(
     // The text of clusters without glyphs before the first with any.
     let mut pending = 0;
     for cluster in run.visual_clusters() {
-        if cluster.style_index() != style {
+        if cluster.style_index() != style || !range.contains(&cluster.text_range().start) {
             continue;
         }
         // A tab draws no glyph, and its leader is a run of its own.
