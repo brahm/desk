@@ -639,7 +639,12 @@ impl DocumentView {
     /// The part of the page shown alone that is in sight, in points: its
     /// left, top, right and bottom.
     pub fn in_sight(&self) -> Option<(f64, f64, f64, f64)> {
-        let page = self.current_page()?;
+        self.in_sight_of(self.current_page()?)
+    }
+
+    /// What is in sight, in points of a page: its left, top, right and
+    /// bottom.
+    pub fn in_sight_of(&self, page: usize) -> Option<(f64, f64, f64, f64)> {
         let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
         let (x0, y0) = self.from_area(page, h.value(), v.value())?;
         let (x1, y1) =

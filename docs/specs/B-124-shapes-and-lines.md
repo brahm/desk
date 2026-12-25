@@ -86,11 +86,11 @@ The ready choices, in a button beside the row that they set:
 - AC-12. Beside the Shadow of every object, Ready Shadows has six shadows
   and No Shadow (D-122).
 - AC-58. A new shadow starts from the values that the menu of Pages 16.0
-  gives to its kind, in black, and so does another kind, which keeps the
-  color. A drop shadow has an offset of 2 points, a blur of 5 and an opacity
-  of 50 %, a contact shadow 0, 28 and 75 %, and a curved one 1 and 100 %, all
-  straight down. Shadow Blur does not show for a curved shadow, nor Shadow
-  Angle for a contact one (D-169). Each kind then keeps the values last
+  gives to its kind, in black, and so does another kind (D-206). A drop
+  shadow has an offset of 2 points, a blur of 5 and an opacity of 50 %. A
+  contact shadow has 0, 28 and 75 %, and a curved one 1 and 100 %. All go
+  straight down. Shadow Blur does not show for a curved shadow, nor Shadow Angle for
+  a contact one (D-169). Each kind then keeps the values and the color last
   chosen for it, through No Shadow and in other objects, until the document
   closes (D-171).
 - AC-59. A curved shadow shows under the edges that face down. Beside the

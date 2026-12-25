@@ -630,6 +630,8 @@ impl Document {
         let slides = self.is_presentation();
         if pages && let Some(Style::Paragraph(mut style)) = self.styles.get(body).cloned() {
             style.character.font_size = Some(Length::from_pt(11.0));
+            // On in the Blank template of Pages 16.0 (D-206).
+            style.paragraph.widow_control = Some(true);
             self.styles.insert(Style::Paragraph(style));
         }
         // Name, size in points, and on a slide, bold, and whether Body

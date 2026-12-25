@@ -474,23 +474,15 @@ impl GraphicGroup {
             let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
                 return;
             };
-            // Another kind has the values it last had in the document, as in
-            // Pages (D-171).
+            // Another kind has the values and the color it last had in the
+            // document, as in Pages (D-171, D-206).
             if let (Some(to), Some(editor)) = (this.shadow_value(), (this.editor)()) {
                 this.updating.set(true);
-                this.show_shadow(Some(ObjectShadow {
-                    color: to.color,
-                    ..editor.kept_shadow(to.kind)
-                }));
+                this.show_shadow(Some(editor.kept_shadow(to.kind)));
                 this.updating.set(false);
             }
             on("Shadow", |style, rows, _| {
-                with(&mut style.shadow, rows.shadow, |s, to| {
-                    *s = ObjectShadow {
-                        color: s.color,
-                        ..to
-                    };
-                });
+                with(&mut style.shadow, rows.shadow, |s, to| *s = to);
             });
         });
         let shadow_rows: [(&rows::SpinRow, SetPart); 6] = [
@@ -874,9 +866,8 @@ mod tests {
             let red = Rgba::rgb(200, 0, 0);
             pane.show(editor.object_info().as_ref());
             pane.shadow.set_active(true);
-            editor.style_objects("Shadow", |style, _| {
-                style.shadow.as_mut().unwrap().color = red;
-            });
+            pane.show(editor.object_info().as_ref());
+            pane.shadow_color.set_rgba(&to_gdk(red));
             let points = Length::from_points;
             // The kind, its offset, blur and opacity, and whether the blur
             // and the angle show.
@@ -895,7 +886,9 @@ mod tests {
                     (points(offset), points(blur), opacity, 27_000),
                     "{kind}"
                 );
-                assert_eq!(shadow.color, red);
+                // The color stays with its kind too (D-206).
+                let color = if kind == 0 { red } else { Rgba::BLACK };
+                assert_eq!(shadow.color, color, "{kind}");
                 assert_eq!(pane.shadow_blur.get_visible(), blurs, "{kind}");
                 assert_eq!(pane.shadow_angle.get_visible(), turns, "{kind}");
                 assert!(pane.shadow_offset.get_visible());

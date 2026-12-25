@@ -1345,6 +1345,15 @@ impl<'a> Eval<'a> {
                         Value::Duration(_),
                         Value::Duration(_),
                     ) => Value::Duration(n),
+                    // A length of time some times over is one too, and of
+                    // two the parts have no unit (D-206).
+                    (
+                        BinaryOp::Multiply | BinaryOp::Divide,
+                        Value::Duration(_),
+                        Value::Duration(_),
+                    ) => Value::Number(n),
+                    (BinaryOp::Multiply | BinaryOp::Divide, Value::Duration(_), _)
+                    | (BinaryOp::Multiply, _, Value::Duration(_)) => Value::Duration(n),
                     _ => Value::Number(n),
                 }
             }
