@@ -1593,10 +1593,18 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
         color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
         let upside_down = sy < 0.0;
         let caster = shadow_caster(shadow.kind, &object, transform, (x, y, w, h), upside_down);
+        let blur = shadow.blur.to_pt() as f32;
+        // A curved shadow falls as far as it is blurred, so that it shows
+        // under the edges that face down and not over the others, as Pages
+        // 16.0 draws it (B-115).
+        let fall = match shadow.kind {
+            ShadowKind::Curved { .. } => blur,
+            ShadowKind::Drop | ShadowKind::Contact { .. } => 0.0,
+        };
         items.push(Item::CastShadow {
             items: vec![caster],
-            offset: (dx as f32, dy as f32),
-            blur: shadow.blur.to_pt() as f32,
+            offset: (dx as f32, dy as f32 + fall),
+            blur,
             color,
         });
     }

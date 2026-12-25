@@ -1800,6 +1800,25 @@ impl Default for ObjectShadow {
 }
 
 impl ObjectShadow {
+    /// A new shadow of a kind, with the values that the menu of Pages 16.0
+    /// gives it. The blur of a curved one, which Pages does not show, is
+    /// the one that looks as its shadow does (B-115).
+    pub fn of_kind(kind: ShadowKind) -> Self {
+        let (offset, blur, opacity) = match kind {
+            ShadowKind::Drop => (2, 5, 50),
+            ShadowKind::Contact { .. } => (0, 28, 75),
+            ShadowKind::Curved { .. } => (1, 5, 100),
+        };
+        Self {
+            color: Rgba::BLACK,
+            angle: 27_000,
+            offset: Length::from_points(offset),
+            blur: Length::from_points(blur),
+            opacity,
+            kind,
+        }
+    }
+
     /// How far the shadow falls right and down, in points.
     pub fn offset_xy(&self) -> (f64, f64) {
         let angle = (f64::from(self.angle) / 100.0).to_radians();
