@@ -607,7 +607,8 @@ pub fn act_at_random(new: impl Fn(u64) -> Document, reopen: impl Fn(&Document) -
         }
         assert!(same(&editor.document(), &end), "Redo to the end");
         window.destroy();
-        let (pages, opened) = (drawn(&end), drawn(&reopen(&end)));
+        let opened = TextEditor::new(&DocumentView::new(), reopen(&end)).document();
+        let (pages, opened) = (drawn(&end), drawn(&opened));
         assert_eq!(pages.len(), opened.len(), "the pages of the file");
         for (page, (one, other)) in pages.iter().zip(&opened).enumerate() {
             let far = one.differs(other);

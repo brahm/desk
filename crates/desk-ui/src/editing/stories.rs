@@ -20,6 +20,7 @@ use desk_model::{
     ObjectKind, ParaAttrs, Paragraph, Story, StyleFamily,
 };
 
+use super::cell_typing::{self, CellVisit};
 use super::{Selection, Spot, State, TextEditor};
 use crate::ruler::RulerText;
 
@@ -41,6 +42,8 @@ pub(super) struct StoryMode {
     /// The history of the selections of the body, kept for the return.
     pub undo: super::Selections,
     pub redo: super::Selections,
+    /// The cell, when the text is that of one.
+    pub cell: Option<CellVisit>,
 }
 
 impl StoryMode {
@@ -55,6 +58,7 @@ impl StoryMode {
             Story::TextBox(_) => "Edit Text Box",
             Story::Caption { title: true, .. } => "Edit Title",
             Story::Caption { title: false, .. } => "Edit Caption",
+            Story::Cell { .. } => cell_typing::TYPING,
         }
     }
 }
@@ -170,7 +174,7 @@ pub(super) fn story_layout_everywhere(
 ) -> DocumentLayout {
     let pages: Vec<usize> = match story {
         Story::Note(_) => Vec::new(),
-        Story::TextBox(id) | Story::Caption { object: id, .. } => {
+        Story::TextBox(id) | Story::Caption { object: id, .. } | Story::Cell { table: id, .. } => {
             text_box_page(main, id).into_iter().collect()
         }
         Story::Margin { section, place } => (0..main.pages.len())
@@ -320,6 +324,15 @@ fn story_layout_on(
                 }
                 layout.pages[p].lines = lines;
                 break;
+            }
+        }
+        Story::Cell { table, row, col } => {
+            // Its lines are where the table shows them.
+            if let Some((page, lines)) = cell_typing::lines(main, table, (row, col)) {
+                layout.pages[page].lines = lines;
+            }
+            if let Some((_, placed)) = super::objects::find(main, table) {
+                layout.field_values = vec![placed.field_values(); copy.body().len()];
             }
         }
     }
@@ -509,6 +522,11 @@ fn boxes_in(placed: &PlacedObject) -> Vec<NodeId> {
 /// The copy of a document whose body holds the text of a story; an empty
 /// header or footer gets an empty paragraph of the style of headers.
 fn story_copy(document: &Document, story: Story) -> Document {
+    if let Story::Cell { table, row, col } = story
+        && let Some(copy) = document.with_cell_text(table, row, col)
+    {
+        return copy;
+    }
     let paragraphs = document.story_paragraphs(story);
     if !paragraphs.is_empty() {
         return document.with_body(paragraphs);
@@ -571,6 +589,18 @@ impl TextEditor {
                 let left = o.center().0 - o.width / 2.0;
                 RulerText::Box(left.into(), o.width.into())
             }),
+            Some(Story::Cell { table, row, col }) => placed(table)
+                .and_then(|o| {
+                    let (x, _, width, _) = o.table.as_ref()?.cell_rect(row, col)?;
+                    let object = document.objects().get(table)?;
+                    let ObjectKind::Table(cells) = &object.kind else {
+                        return None;
+                    };
+                    let inset = cells.inset(row, col) as f32 / 1000.0;
+                    let width = (width - 2.0 * inset).max(0.0);
+                    Some(RulerText::Box((o.x + x + inset).into(), width.into()))
+                })
+                .unwrap_or(RulerText::None),
             // The rulers do not measure along vertical text in a box.
             Some(Story::TextBox(id)) => placed(id)
                 .filter(|o| !o.is_turned())
@@ -599,7 +629,7 @@ impl TextEditor {
     /// the turned object whose text is edited turned (B-169 AC-4).
     pub(super) fn saved_layout(state: &State) -> Cow<'_, DocumentLayout> {
         match &state.story {
-            Some(mode) if is_turned(mode.main.document(), mode.story) => {
+            Some(mode) if mode.cell.is_some() || is_turned(mode.main.document(), mode.story) => {
                 Cow::Owned(super::lay_out_in(state.screen, mode.main.document()))
             }
             _ => Cow::Borrowed(Self::main_layout(state)),
@@ -676,7 +706,7 @@ impl TextEditor {
                 self.leave_story(back.map(Selection::cursor));
                 true
             }
-            Some(Story::Margin { .. } | Story::TextBox(_) | Story::Caption { .. }) => false,
+            Some(_) => false,
         }
     }
 
@@ -704,7 +734,10 @@ impl TextEditor {
                     story_layout(&mode.main_layout, story, page, state.editor.document());
             }
         } else {
-            if current.is_some() {
+            if self.types_in_cell() {
+                self.leave_story_quietly();
+                self.state.borrow_mut().objects.clear();
+            } else if current.is_some() {
                 self.leave_story_quietly();
             }
             let mut guard = self.state.borrow_mut();
@@ -712,6 +745,16 @@ impl TextEditor {
             if story_copy_ok(state.editor.document(), story) {
                 let copy = story_copy(state.editor.document(), story);
                 stand_upright(state.editor.document(), &mut state.layout, story);
+                let cell = match story {
+                    Story::Cell { table, row, col } => {
+                        CellVisit::new(state.editor.document(), table, (row, col))
+                    }
+                    _ => None,
+                };
+                if let Some(cell) = &cell {
+                    let depth = state.editor.recorded();
+                    cell.lay_out(state.screen, &mut state.editor, depth, &mut state.layout);
+                }
                 let layout = story_layout(&state.layout, story, page, &copy);
                 let mut sub = Editor::new(copy);
                 sub.set_signer(state.editor.signer().clone());
@@ -729,6 +772,7 @@ impl TextEditor {
                     body: state.selection,
                     undo: std::mem::take(&mut state.undo),
                     redo: std::mem::take(&mut state.redo),
+                    cell,
                 });
                 state.typing = false;
                 state.others.clear();
@@ -774,11 +818,17 @@ impl TextEditor {
 
     /// Ends the visit to a story, and gives the selection of the body it
     /// started from.
-    fn leave_story_quietly(&self) -> Option<Selection> {
+    pub(super) fn leave_story_quietly(&self) -> Option<Selection> {
         let mut guard = self.state.borrow_mut();
         let state = &mut *guard;
-        let mode = state.story.take()?;
-        state.layout = if is_turned(mode.main.document(), mode.story) {
+        let mut mode = state.story.take()?;
+        let last = state.undo.last().or(mode.undo.last());
+        let saved = last.map(|action| action.2) == state.saved;
+        state.layout = if let Some(cell) = &mode.cell {
+            let id = cell.cells().id;
+            state.objects = vec![id];
+            cell_typing::settle(state.screen, &mut mode.main, mode.depth, id)
+        } else if is_turned(mode.main.document(), mode.story) {
             super::lay_out_in(state.screen, mode.main.document())
         } else {
             mode.main_layout
@@ -789,9 +839,14 @@ impl TextEditor {
         state.typing = false;
         state.others.clear();
         state.spelling_scope = None;
-        if state.editor.recorded() > mode.depth {
-            // The whole visit is one action of the body.
+        // The whole visit is one action of the body, or two with a save in
+        // the middle of it.
+        for _ in mode.depth..state.editor.recorded() {
             state.record(mode.body, mode.body);
+        }
+        // What was saved while the text was edited stays saved.
+        if saved {
+            state.saved = state.undo.last().map(|action| action.2);
         }
         Some(mode.body)
     }
@@ -807,8 +862,19 @@ impl TextEditor {
             return false;
         };
         let copy = state.editor.document().clone();
-        let paragraphs: Vec<Paragraph> = copy.body().iter().cloned().collect();
         let story = mode.story;
+        if let Some(cell) = mode.cell.as_mut() {
+            if let Err(error) = cell.write(&mut mode.main, &mut mode.depth, &copy) {
+                gtk::glib::g_warning!("desk", "cannot write the text back: {error}");
+            }
+            // Alone, the table laid out changes in place.
+            state.layout.pages.clear();
+            let layout = &mut mode.main_layout;
+            cell.lay_out(screen, &mut mode.main, mode.depth, layout);
+            state.layout = story_layout(layout, story, mode.page, &copy);
+            return true;
+        }
+        let paragraphs: Vec<Paragraph> = copy.body().iter().cloned().collect();
         let write = |edit: &mut desk_model::Edit| {
             edit.adopt_document_settings(&copy)?;
             let before = edit.document().story_paragraphs(story);
@@ -893,6 +959,15 @@ fn story_copy_ok(document: &Document, story: Story) -> bool {
             .objects()
             .get(object)
             .is_some_and(|o| o.shown_caption(title).is_some()),
+        Story::Cell { table, row, col } => {
+            let object = document.objects().get(table).filter(|o| !o.locked);
+            object.is_some_and(|o| match &o.kind {
+                ObjectKind::Table(table) => {
+                    table.get(row, col).is_some() && !table.is_covered(row, col)
+                }
+                _ => false,
+            })
+        }
     }
 }
 

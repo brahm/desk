@@ -391,7 +391,7 @@ impl<'a> Texts<'a> {
             },
             None if !place.on_text() => 2,
             None => 1,
-            Some(Story::TextBox(_) | Story::Caption { .. }) => 2,
+            Some(Story::TextBox(_) | Story::Caption { .. } | Story::Cell { .. }) => 2,
             Some(Story::Note(_)) => 3,
         };
         // Outside the body, by where the text or the object is on the
@@ -588,6 +588,10 @@ impl TextEditor {
     /// Whether the selection is of text, not of objects or of cells,
     /// which keep the text selection that was before them.
     fn text_selected_for_comments(&self) -> bool {
+        // One on the text of a cell is a comment on the cell.
+        if self.types_in_cell() {
+            self.close_cell_editor(true);
+        }
         self.cell_rects().is_none()
             && self.table_selection().is_none()
             && !self.has_selected_objects()
@@ -1265,6 +1269,7 @@ impl TextEditor {
     /// a cell without one gets one by `author`, now, a cell with one has
     /// its text changed, and the text emptied deletes it (TAB-27).
     pub fn set_cell_comments(&self, author: &str, text: &str) {
+        self.leave_cell_for_change();
         let Some((table, area)) = self.table_selection() else {
             return;
         };

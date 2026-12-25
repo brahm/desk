@@ -2117,6 +2117,17 @@ impl Editor {
         Ok(true)
     }
 
+    /// Takes back, for good, the actions that entered the history since it had
+    /// `recorded` of them: Redo does not bring them back.
+    pub fn discard_since(&mut self, recorded: u64) -> Result<(), ModelError> {
+        for _ in recorded..self.recorded {
+            if self.undo()? {
+                self.redo.pop();
+            }
+        }
+        Ok(())
+    }
+
     /// Redoes the last undone action. Returns false when there was none.
     pub fn redo(&mut self) -> Result<bool, ModelError> {
         if self.document.is_locked() {

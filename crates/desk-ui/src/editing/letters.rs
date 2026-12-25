@@ -238,7 +238,7 @@ impl TextEditor {
         if format.paragraphs_differ(|look| look.paragraph.alignment) {
             return "";
         }
-        if format.paragraph.alignment == Alignment::Auto && self.table_selection().is_some() {
+        if format.paragraph.alignment == Alignment::Auto && self.table_shown(true).is_some() {
             return "auto";
         }
         formatting::alignment_name(format.paragraph.alignment)
@@ -248,7 +248,7 @@ impl TextEditor {
     /// selected table when none is; none when they differ. The cells hidden
     /// under merged ones do not count.
     pub fn shared_by_cells<T: PartialEq>(&self, read: impl Fn(&CellStyle) -> T) -> Option<T> {
-        let (table, area) = self.table_selection()?;
+        let (table, area) = self.table_shown(true)?;
         let first = read(&table.cell(area.row, area.col).style);
         area.cells()
             .all(|(row, col)| {

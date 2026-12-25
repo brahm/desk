@@ -237,12 +237,15 @@ impl TextEditor {
         let format = self.format();
         let across = layout_width(&format.setup, &format.layout);
         let columns = format.layout.columns.spans(across);
-        let cells = self.formatted_cells();
+        let cells = match self.shown_cells().zip(self.table_shown(true)) {
+            Some((cells, (_, area))) if self.types_in_cell() => vec![(cells.id, area)],
+            _ => self.formatted_cells(),
+        };
         let state = self.state.borrow();
         let layout = Self::main_layout(&state);
         let objects = match state.story.as_ref().map(|mode| mode.story) {
             Some(Story::TextBox(id) | Story::Caption { object: id, .. }) => vec![id],
-            Some(Story::Note(_) | Story::Margin { .. }) => Vec::new(),
+            Some(Story::Note(_) | Story::Margin { .. } | Story::Cell { .. }) => Vec::new(),
             None => state.objects.clone(),
         };
         let boxes = objects
@@ -250,7 +253,7 @@ impl TextEditor {
             .filter_map(|&id| find(layout, id))
             .flat_map(|(_, placed)| desk_layout::text_columns(&placed.into_owned().widened()))
             .map(|(_, width)| f64::from(width))
-            .chain(columns_of(state.editor.document(), &cells))
+            .chain(columns_of(Self::main_document(&state), &cells))
             .reduce(f64::min);
         let body = columns
             .iter()

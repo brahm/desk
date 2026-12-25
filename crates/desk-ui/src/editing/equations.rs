@@ -208,7 +208,7 @@ impl TextEditor {
             // A header, a footer, a note, a text box and a shape take it in
             // their text, as they take a picture.
             Some(Story::Margin { .. } | Story::Note(_) | Story::TextBox(_)) => true,
-            Some(Story::Caption { .. }) => false,
+            Some(Story::Caption { .. } | Story::Cell { .. }) => false,
             // With an object selected, it goes on the page beside it.
             None => !self.is_page_layout() && !self.has_selected_objects(),
         }

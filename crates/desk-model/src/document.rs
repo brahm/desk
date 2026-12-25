@@ -532,7 +532,7 @@ impl Statistics {
 pub struct Document {
     ids: IdAllocator,
     metadata: Metadata,
-    text_settings: TextSettings,
+    pub(crate) text_settings: TextSettings,
     view: Option<ViewSettings>,
     /// Whether the document is locked against editing (W027, DOC-17).
     locked: bool,

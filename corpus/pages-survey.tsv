@@ -987,7 +987,7 @@ PS-0958	Keys: Tables	Select a cell	click (table selected) or double click (table
 PS-0959	Keys: Tables	Add or remove a cell of the selection	Cmd-click	In	TAB-07	-	absent	code	B-122	Code: press_table takes Shift only; a selection of cells is always one rectangle
 PS-0960	Keys: Tables	Start editing the cell	Return or Enter	In	TAB-16	Return or Enter	same	presence	B-133	Read in the code (table_key)
 PS-0961	Keys: Tables	Automatic alignment of the content	Option-Cmd-U	In	TAB-17	-	absent	code	B-122	No command and no key
-PS-0962	Keys: Tables	Stop editing and select the cell	Cmd-Return	In	TAB-16	Tab, arrows or Shift+Return move on; Esc closes the field	differs	code	B-122	Code: the field of the cell has no key with Ctrl (editing/tables.rs)
+PS-0962	Keys: Tables	Stop editing and select the cell	Cmd-Return	In	TAB-16	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 PS-0963	Keys: Tables	Stop editing and select the table	Cmd-Return twice	In	TAB-16	Esc, then Esc	differs	code	B-122	Code: Esc closes the field, and Esc with cells selected selects the table
 PS-0964	Keys: Tables	Move the table one point	arrow key	In	TAB-03	arrow key, with the table selected as an object	same	test	-	Read in the code (object_key)
 PS-0965	Keys: Tables	Move the table ten points	Shift-arrow key	In	TAB-03	Shift+arrow key	same	test	-	Read in the code (object_key)
@@ -997,9 +997,9 @@ PS-0968	Keys: Tables	Select the cell beside	arrow key	In	TAB-08	arrow key	same	t
 PS-0969	Keys: Tables	Extend the selection by one cell	Shift-arrow key	In	TAB-07	Shift+arrow key	same	test	-	Read in the code (table_key)
 PS-0970	Keys: Tables	Next cell	Tab	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
 PS-0971	Keys: Tables	Previous cell	Shift-Tab	In	TAB-08	Shift+Tab	same	test	-	Read in the code (table_key)
-PS-0972	Keys: Tables	Insert a tab while editing text or a formula	Option-Tab	In	TAB-16	-	absent	code	B-122	Code: Tab in the field of a cell always goes to the next cell
-PS-0973	Keys: Tables	Line break inside the cell	Shift-Return	In	TAB-16	-	absent	code	B-122	Code: a cell is edited in a field of one line, and Shift+Return goes to the cell above
-PS-0974	Keys: Tables	Paragraph break inside the cell	Return	In	TAB-08	-	differs	code	B-122	Code: a cell is edited in a field of one line; Return ends the editing and goes down
+PS-0972	Keys: Tables	Insert a tab while editing text or a formula	Option-Tab	In	TAB-16	Ctrl+Tab in a cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
+PS-0973	Keys: Tables	Line break inside the cell	Shift-Return	In	TAB-16	Shift+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
+PS-0974	Keys: Tables	Paragraph break inside the cell	Return	In	TAB-08	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 PS-0975	Keys: Tables	Open the Formula Editor	=	In	TAB-32	-	planned	rule	-	Formulas in the tables of Writer are Partial (W133, T2)
 PS-0976	Keys: Tables	Open the Formula Editor in a cell with a formula or a formatted number	double click	In	TAB-32	-	planned	rule	-	W133, T2
 PS-0977	Keys: Tables	Confirm the formula	Return or Tab	In	TAB-32	-	planned	rule	-	W133, T2

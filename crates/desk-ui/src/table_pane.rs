@@ -551,7 +551,7 @@ impl TableGroups {
                     .then_some(Rgba::rgb(0xf2, 0xf2, 0xf2));
             }),
             (&self.return_moves, "Table Options", |this, t| {
-                t.options.return_moves = this.return_moves.is_active();
+                t.options.return_moves = Some(this.return_moves.is_active());
             }),
             (&self.autocomplete, "Table Options", |this, t| {
                 t.options.autocomplete = this.autocomplete.is_active();
@@ -857,7 +857,7 @@ impl TableGroups {
 
     /// Shows the selected table and cells.
     pub fn show(&self, editor: &crate::editing::TextEditor) {
-        let Some((table, area)) = editor.table_selection() else {
+        let Some((table, area)) = editor.table_shown(true) else {
             return;
         };
         self.updating.set(true);
@@ -891,7 +891,11 @@ impl TableGroups {
         set_switch(&self.repeat_headers, table.options.repeat_headers);
         set_switch(&self.alternating, table.style.alternating.is_some());
         set_spin(&self.font_size, f64::from(table.style.font_size) / 1000.0);
-        set_switch(&self.return_moves, table.options.return_moves);
+        let returns = table.options.return_moves;
+        set_switch(
+            &self.return_moves,
+            returns.unwrap_or(editor.is_spreadsheet()),
+        );
         set_switch(&self.autocomplete, table.options.autocomplete);
         set_switch(&self.right_to_left, table.options.right_to_left);
         self.last_tab
@@ -971,7 +975,7 @@ impl TableGroups {
         let inset = editor.shared_by_cells(|s| s.inset.unwrap_or(of_table));
         self.inset.set_different(inset.is_none());
         // The cells' tabs say nothing while the whole table is selected.
-        let cells = editor.selected_cells().is_some();
+        let cells = editor.shown_cells().is_some();
         self.cell.set_sensitive(cells);
         self.highlight.set_sensitive(cells);
         self.updating.set(false);

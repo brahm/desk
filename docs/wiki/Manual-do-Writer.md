@@ -395,7 +395,7 @@ Tabelas de texto e números, com fórmulas, ordenação e realce condicional.
 
 1.  Pressione *Tabela* na barra de cabeçalho.
 2.  Clique num dos estilos de tabela. A tabela é adicionada com a primeira célula pronta para digitar.
-3.  Digite, e pressione <kbd>Tab</kbd> para ir à próxima célula. No fim da última linha, <kbd>Tab</kbd> adiciona uma linha.
+3.  Digite, e pressione <kbd>Tab</kbd> para ir à próxima célula. No fim da última linha, <kbd>Tab</kbd> adiciona uma linha. <kbd>Enter</kbd> começa uma linha nova na célula, e <kbd>Ctrl</kbd>+<kbd>Enter</kbd> sai do texto dela.
 
 [<img src="clips/pt-BR/writer/table.webp" width="640" alt="Uma tabela de um estilo, com uma fórmula que multiplica duas células." />](clips/pt-BR/writer/table.mp4)  
 *Uma tabela de um estilo, com uma fórmula que multiplica duas células.*
@@ -410,7 +410,7 @@ A aba *Tabela* define o número de linhas de cabeçalho, de colunas de cabeçalh
 
 A aba *Célula* define o formato dos números: número, moeda, porcentagem, fração, científico, data e hora, duração, ou um formato personalizado seu, além das bordas e do preenchimento das células. *Realce condicional* colore as células pelo valor, como os números negativos em vermelho.
 
-A aba *Texto*, e as teclas de negrito, itálico, sublinhado e alinhamento, mudam o texto de todas as células selecionadas. O texto começa à esquerda e os números terminam à direita até você escolher um alinhamento; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> volta a isso. A aba tem os estilos de parágrafo e de caractere, a fonte e os seus efeitos, o espaçamento, os recuos, as paradas de tabulação e a borda e o fundo do texto, além do lugar do texto na altura da célula e da *Margem interna*, o espaço em volta dele. Com a tabela inteira selecionada, ela muda todas as células.
+A aba *Texto*, e as teclas de negrito, itálico, sublinhado e alinhamento, mudam o texto de todas as células selecionadas. O texto começa à esquerda e os números terminam à direita até você escolher um alinhamento; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> volta a isso. A aba tem os estilos de parágrafo e de caractere, a fonte e os seus efeitos, o espaçamento, os recuos, as paradas de tabulação e a borda e o fundo do texto, além do lugar do texto na altura da célula e da *Margem interna*, o espaço em volta dele. Com a tabela inteira selecionada, ela muda todas as células. Para mudar só uma parte do texto de uma célula, dê um clique duplo nela e selecione essa parte: ela recebe as mesmas aparências, um link, um número de página e caracteres especiais, e <kbd>Ctrl</kbd>+<kbd>Tab</kbd> põe uma tabulação ali. <kbd>Esc</kbd> deixa o texto como estava.
 
 ### Fórmulas
 

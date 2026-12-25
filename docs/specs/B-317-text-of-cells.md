@@ -47,9 +47,13 @@ Text tab in `docs/mockups/panes` (D-205).
 - AC-9. Every key, menu and control of the text of a box works on the text
   selected in the cell: looks of letters, paragraphs, lists, links, page
   number, special characters, find, copy and paste.
-- AC-10. Return and Tab leave the cell as today, and Shift with one of them goes
-  the other way. Alt+Return and Shift+Ctrl+Return start a new line in the cell,
-  and Alt+Tab, which GNOME takes, has Ctrl+Tab in its place for a tab in the text.
+- AC-10. Tab goes to the next cell, and Shift+Tab to the one before. On a
+  sheet Return goes to the cell below and Shift+Return to the one above, as in
+  Numbers 16.0. On a page and on a slide Return starts a new paragraph in the
+  cell and Shift+Return a new line, as in Pages and Keynote 16.0. Return Moves
+  to Next Cell, in the Table tab, changes that for a table. Ctrl+Return leaves
+  the text and selects the cell. Alt+Return and Shift+Ctrl+Return start a new
+  paragraph in the cell in the three apps, and Alt+Tab, which GNOME takes, has Ctrl+Tab in its place for a tab in the text.
   After a double click the arrows stay in the text; after a letter typed over
   the cell they leave it. Escape leaves the text as it was before.
 - AC-11. A text that reads as a number, a date or a duration becomes one
@@ -57,6 +61,10 @@ Text tab in `docs/mockups/panes` (D-205).
   starts with `=` becomes a formula.
 - AC-12. Undo while the cursor is in the cell takes back what was typed
   in it, and after it, the whole visit.
+- AC-22. While a cell is edited, the Format pane is that of its table and the
+  Text tab acts on the text. The cell has a frame. A change by the Table, Cell
+  or Arrange tab keeps what was typed, ends the edit and selects the cell
+  (D-211).
 
 ## Formatting whole cells
 

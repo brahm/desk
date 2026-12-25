@@ -4,7 +4,9 @@
 //! Tables laid out: the fills of the parts of a table and of alternating
 //! rows, text that does not fit in its cell, comments and sizes.
 
-use desk_layout::{TableLayout, lay_out_table, table_size};
+use std::sync::Arc;
+
+use desk_layout::{EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell};
 use desk_model::table::{Locale, Rgba};
 use desk_model::{Document, Table};
 use desk_text::TextSystem;
@@ -398,4 +400,82 @@ fn b317_a_cell_has_an_inset_of_its_own() {
     // No file makes one without end.
     table.cell_mut(1, 1).style.inset = Some(u32::MAX);
     assert_eq!(table.inset(1, 1), desk_model::table::MAX_INSET);
+}
+
+/// The document with a table on its page, laid out while `text` is typed in
+/// a cell.
+fn typed(document: &Document, cell: (u32, u32), text: &str) -> (Arc<EditedCell>, TableLayout) {
+    let object = document.objects().iter().next().unwrap();
+    let desk_model::ObjectKind::Table(table) = &object.kind else {
+        panic!("a table")
+    };
+    let edited = Arc::new(EditedCell {
+        table: object.id,
+        cell,
+        text: desk_model::RichText::Plain(text.into()),
+        values: Arc::new(table.values(0.0, &document.locale())),
+        numeric: false,
+    });
+    let layout = with_edited_cell(edited.clone(), || {
+        desk_layout::paginate(document, &mut TextSystem::new())
+    });
+    let mut objects = layout.pages[0].objects.iter();
+    let laid = objects.find_map(|o| o.table.clone()).unwrap();
+    (edited, (*laid).clone())
+}
+
+/// The length of the text that a cell shows, and where its lines are.
+fn shown(layout: &TableLayout, at: (u32, u32)) -> (usize, Vec<(f32, f32)>) {
+    let lines = &cell(layout, at.0, at.1).lines;
+    let length = lines.iter().map(|line| line.line.range.len()).sum();
+    (length, lines.iter().map(|line| line.origin).collect())
+}
+
+/// B-317-text-of-cells AC-3, AC-8: a letter typed in a cell changes that cell
+/// alone while the row keeps its height, and the formulas wait.
+#[test]
+fn b317_a_letter_typed_lays_out_its_cell_alone() {
+    let mut table = Table::new(4, 3);
+    let us = Locale::en_us();
+    table.type_text(1, 1, "5", &us);
+    table.type_text(2, 1, "=B2*2", &us);
+    table.type_text(3, 0, &"long text ".repeat(6), &us);
+    table.cell_mut(3, 0).style.wrap = false;
+    let mut editor = desk_model::Editor::new(Document::new_page_layout());
+    (editor.edit("Table", |edit| {
+        let frame = desk_model::Frame::from_pt(50.0, 50.0, 300.0, 100.0);
+        let kind = desk_model::ObjectKind::Table(Arc::new(table));
+        let mut object = desk_model::Object::new(edit.new_id(), kind, frame);
+        object.anchor = desk_model::Anchor::Page(0);
+        edit.insert_object(0, object)
+    }))
+    .unwrap();
+    let document = editor.document();
+    let object = document.objects().iter().next().unwrap();
+    let desk_model::ObjectKind::Table(table) = &object.kind else {
+        panic!("a table")
+    };
+    let retype = |layout: &mut TableLayout, edited: &EditedCell| {
+        let numbers = desk_text::FieldValues::default();
+        layout.retype(document, table, edited, &numbers, &mut TextSystem::new())
+    };
+    let (_, mut layout) = typed(document, (1, 1), "57");
+    // What reads the cell shows its value from before.
+    assert_eq!(shown(&layout, (1, 1)).0, 2);
+    assert_eq!(shown(&layout, (2, 1)).0, "10".len());
+    let (edited, whole) = typed(document, (1, 1), "57 apples");
+    assert!(retype(&mut layout, &edited));
+    for at in [(1, 1), (2, 1), (3, 0)] {
+        assert_eq!(shown(&layout, at), shown(&whole, at));
+    }
+    // A text that wraps makes its row grow, and moves the others.
+    let (edited, whole) = typed(document, (1, 1), &"57 apples ".repeat(8));
+    assert!(!retype(&mut layout, &edited));
+    assert!(whole.height() > layout.height());
+    // One in an empty cell cuts the text that ran into it.
+    let (_, mut layout) = typed(document, (3, 1), "");
+    assert!(!cell(&layout, 3, 0).overflow);
+    let (edited, whole) = typed(document, (3, 1), "x");
+    assert!(!retype(&mut layout, &edited));
+    assert!(cell(&whole, 3, 0).overflow);
 }

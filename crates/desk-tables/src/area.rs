@@ -235,9 +235,14 @@ impl SheetsArea {
         self.view.current_page().unwrap_or(0)
     }
 
-    /// The object selected, when it is alone.
+    /// The object selected, when it is alone, or the table of the cell whose
+    /// text is edited.
     fn selected(&self) -> Option<NodeId> {
-        match self.editor()?.selected_objects()[..] {
+        let editor = self.editor()?;
+        if let Some(cells) = editor.shown_cells() {
+            return Some(cells.id);
+        }
+        match editor.selected_objects()[..] {
             [id] => Some(id),
             _ => None,
         }
@@ -251,7 +256,7 @@ impl SheetsArea {
         let sheet = self.sheet(current);
         let selected = self.selected();
         let item = sheet.items.iter().find(|i| Some(i.id) == selected);
-        let cells = editor.selected_cells().zip(editor.table_selection());
+        let cells = editor.shown_cells().zip(editor.table_shown(true));
         // A screen reader hears the sheet, and what is selected on it.
         self.view
             .area()

@@ -53,6 +53,9 @@ impl TextEditor {
         if self.model_turn_at(page, px, py).is_some() || self.control_at(page, px, py).is_some() {
             return Some("grab");
         }
+        if self.in_typed_cell(page, px, py) {
+            return Some("text");
+        }
         let reach = (REACH / self.view.scale()) as f32;
         let screen = self.screen_view();
         let state = self.state.borrow();
@@ -81,7 +84,8 @@ impl TextEditor {
             return Some("text");
         }
         let (_, placed) = find(&state.layout, id)?;
-        let alone = state.objects == [id];
+        let typed = state.typed_cell().map(|visit| visit.cells().id);
+        let alone = state.objects == [id] || typed == Some(id);
         if !placed.object.locked {
             let (cx, cy) = placed.to_frame(px, py);
             if let Some(controls) = placed.chart.as_ref().and_then(|c| c.drawing.controls)
@@ -137,6 +141,13 @@ impl TextEditor {
             return false;
         };
         let (px, py) = (px as f32, py as f32);
+        // A press outside the cell being edited leaves it.
+        if self.types_in_cell() {
+            if self.in_typed_cell(page, px, py) {
+                return false;
+            }
+            self.close_cell_editor(true);
+        }
         let scale = self.view.scale();
         let reach = (REACH / scale) as f32;
         let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);

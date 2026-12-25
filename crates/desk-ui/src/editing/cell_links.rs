@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Links in the cells of a table (T093, B-169 AC-15 to AC-18): a cell links
-//! all of its text to one place. The commands and the popover of a link are
-//! those of the text, in `links.rs`, which hand over to these with cells
-//! selected.
+//! Links in the cells of a table (T093, B-169 AC-15 to AC-18). The text of a
+//! cell links as every text while it is edited (B-317-text-of-cells AC-16).
+//! A cell whose whole text links to one place keeps the link itself, and the
+//! commands and the popover of a link, in `links.rs`, hand over to these
+//! with such cells selected.
 
 use std::sync::Arc;
 
@@ -83,21 +84,6 @@ impl TextEditor {
         self.change_table("Link", |table, cells| {
             let area = cells.area(table);
             table.cell_mut(area.row, area.col).content = Content::Text(text.into());
-        });
-    }
-
-    /// Links each selected cell with text and no link to the place that its
-    /// text names, or to the one of a new link.
-    pub(super) fn insert_cell_links(&self) {
-        self.rearrange_table("Insert Link", |table, cells| {
-            for (row, col) in cells.area(table).cells() {
-                let cell = table.cell_mut(row, col);
-                if cell.link.is_none()
-                    && let Content::Text(text) = &cell.content
-                {
-                    cell.link = Some(self.link_for(&text.plain()).into());
-                }
-            }
         });
     }
 

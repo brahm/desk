@@ -255,11 +255,24 @@ impl TextEditor {
 
     /// What the inspectors show of the selected objects.
     pub fn object_info(&self) -> Option<ObjectInfo> {
+        let objects = self.selected_objects();
+        self.info_of(&objects)
+    }
+
+    /// The same, or that of the table while the text of a cell is edited: its
+    /// tabs stay in the Inspector.
+    pub(super) fn shown_info(&self) -> Option<ObjectInfo> {
+        match self.shown_cells() {
+            Some(cells) if self.types_in_cell() => self.info_of(&[cells.id]),
+            _ => self.object_info(),
+        }
+    }
+
+    fn info_of(&self, objects: &[NodeId]) -> Option<ObjectInfo> {
         let state = self.state.borrow();
-        let first = *state.objects.first()?;
-        let document = state.editor.document();
-        let shown: Vec<Object> = state
-            .objects
+        let first = *objects.first()?;
+        let document = Self::main_document(&state);
+        let shown: Vec<Object> = objects
             .iter()
             .filter_map(|id| document.objects().shown(*id))
             .collect();
@@ -296,7 +309,7 @@ impl TextEditor {
                 (o, (bx, by, w, h))
             })
             .collect();
-        let styles = ObjectStylesInfo::of(document, &state.objects);
+        let styles = ObjectStylesInfo::of(document, objects);
         let mut measures = Measures::of(&selected);
         // A mask changes with no proportions, as in Pages 16.0 (D-162).
         if state.mask_edit.as_ref().is_some_and(|edit| !edit.picture) {
@@ -311,7 +324,7 @@ impl TextEditor {
         }
         Some(ObjectInfo {
             frame,
-            count: state.objects.len(),
+            count: objects.len(),
             inside: document.objects().holder_of(first).is_some(),
             same_anchor: selected.windows(2).all(|w| w[0].0.anchor == w[1].0.anchor),
             with_text: selected

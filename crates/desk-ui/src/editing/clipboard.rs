@@ -9,6 +9,8 @@ use std::cell::RefCell;
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
+use desk_model::Story;
+
 use crate::text_nav::Spot;
 
 use super::{TextEditor, at_spot, copies};
@@ -28,10 +30,21 @@ pub(super) fn forget_copied_text() {
 /// be of any size, and was read whole into memory (review RV, batch 5).
 const MAX_CLIPBOARD_BYTES: usize = 256 << 20;
 
+/// Whether formatted text of another program, in HTML or RTF, holds a table.
+fn holds_table(text: &[u8]) -> bool {
+    let holds = |mark: &[u8]| {
+        text.windows(mark.len())
+            .any(|part| part.eq_ignore_ascii_case(mark))
+    };
+    holds(b"<table") || holds(b"\\trowd")
+}
+
 /// Of the types a clipboard offers, the one of plain text to read, with
 /// its character set when it gives one: UTF-8 first, in any case of
 /// letters, then another set, then text with no set.
-fn text_type<'a>(types: impl Iterator<Item = &'a str>) -> Option<(String, Option<String>)> {
+pub(super) fn text_type<'a>(
+    types: impl Iterator<Item = &'a str>,
+) -> Option<(String, Option<String>)> {
     let mut best: Option<(u8, String, Option<String>)> = None;
     for media_type in types {
         let lower = media_type.to_ascii_lowercase();
@@ -295,29 +308,23 @@ impl TextEditor {
     }
 
     fn paste_keeping_style(&self, keep: bool) {
-        // Into selected cells, from the focused one (IOP-19).
-        if self.selected_cells().is_some() {
-            // Pictures, shapes and equations go in the focused cell (W106).
-            if self.paste_objects_in_cell() {
-                return;
-            }
-            let weak = self.downgrade();
-            let clipboard = self.view.area().clipboard();
-            gtk::glib::spawn_future_local(async move {
-                if let (Some(text), Some(this)) = (clipboard_text(&clipboard).await, weak.upgrade())
-                {
-                    this.paste_in_cells(&text);
-                }
-            });
-            return;
+        // An object goes in a cell, and not in its text.
+        if self.types_in_cell() && self.objects_to_paste() {
+            self.close_cell_editor(true);
         }
-        if self.paste_objects() {
+        // Into selected cells, from the focused one (IOP-19), where
+        // pictures, shapes and equations go too (W106).
+        let cells = self.selected_cells().is_some();
+        if match cells {
+            true => self.paste_objects_in_cell(),
+            false => self.paste_objects(),
+        } {
             return;
         }
         if keep && self.paste_text_of_other_apps() {
             return;
         }
-        if self.paste_picture_of_other_programs() {
+        if !cells && self.paste_picture_of_other_programs() {
             return;
         }
         if keep && self.paste_formatted_text_of_other_programs() {
@@ -342,9 +349,17 @@ impl TextEditor {
                 .flatten();
             match fragment {
                 Some(fragment) => this.paste_fragment(&fragment),
-                None => this.replace_selection("Paste", &text),
+                None => this.paste_plain_text(&text),
             }
         });
+    }
+
+    /// Pastes text with no look: in the cells from the focused one, by tabs
+    /// and lines (IOP-19), or in the text at the cursor.
+    fn paste_plain_text(&self, text: &str) {
+        if !self.paste_in_cells(text) {
+            self.replace_selection("Paste", text);
+        }
     }
 
     /// Pastes the text with its styles that another app of Desk put on the
@@ -396,9 +411,12 @@ impl TextEditor {
         else {
             return false;
         };
+        let cells = self.selected_cells().is_some();
         let weak = self.downgrade();
         gtk::glib::spawn_future_local(async move {
             let fragment = match clipboard_bytes(&clipboard, media_type).await {
+                // The rows and the columns of a table go in as many cells.
+                Ok(bytes) if cells && holds_table(&bytes) => Err(String::new()),
                 Ok(bytes) => (format.read_foreign_text)(media_type, &bytes),
                 Err(error) => Err(error),
             };
@@ -414,7 +432,7 @@ impl TextEditor {
                     if let Some(text) = clipboard_text(&clipboard).await
                         && let Some(this) = weak.upgrade()
                     {
-                        this.replace_selection("Paste", &text);
+                        this.paste_plain_text(&text);
                     }
                 }
             }
@@ -476,7 +494,18 @@ impl TextEditor {
     }
 
     /// Replaces the selection with text copied with its styles.
-    fn paste_fragment(&self, fragment: &desk_model::Fragment) {
+    pub(super) fn paste_fragment(&self, fragment: &desk_model::Fragment) {
+        // Over a cell, it goes whole in its text, which stays in edit
+        // (B-317-text-of-cells AC-21).
+        if self.selected_cells().is_some() && !self.edit_emptied_cell() {
+            return;
+        }
+        let marks = !matches!(
+            self.story(),
+            Some(Story::Caption { .. } | Story::Cell { .. })
+        );
+        let letters = (!marks).then(|| fragment.without_marks());
+        let fragment = letters.as_ref().unwrap_or(fragment);
         let before = self.selection();
         let (start, end) = before.ordered();
         if self.toc_refuses(start, end) {

@@ -25,6 +25,7 @@ use crate::view::{CommentFlag, DocumentView, WeakView};
 
 mod cell_drag;
 mod cell_links;
+mod cell_typing;
 mod changes;
 mod chart_looks;
 mod clipboard;
@@ -530,7 +531,7 @@ impl TextEditor {
 
     /// Starts editing a document shown in a view.
     pub fn new(view: &DocumentView, document: Document) -> Self {
-        let layout = crate::lay_out(&document);
+        let (document, layout) = tables::opened(document);
         let im = gtk::IMMulticontext::new();
         let this = Self {
             view: view.clone(),

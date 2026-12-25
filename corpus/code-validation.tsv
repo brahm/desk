@@ -224,21 +224,21 @@ T066	numbers	Started	C4	SF-46	Table	0	0	0	2	adjust	The app does not use it yet, 
 T069	numbers	Done	done	SF-39	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 T070	numbers	Started	C4	SF-46	Table	5	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Lock table
 T073	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Copy a table between apps
-T074	numbers	Started	C4	SF-48	Table	35	0	0	38	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Type and edit in cells
+T074	numbers	Started	C4	SF-48	Table	39	0	0	34	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Type and edit in cells
 T075	numbers	Started	C4	SF-48	Table	2	0	2	3	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-143	Return key moves to the next cell
 T076	numbers	Started	C4	SF-48	Table	0	1	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-137	Autocomplete with the values of the column
 T078	numbers	Started	C4	SF-47	Table	0	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 26 rows of Pages differ or are absent: no menu, button or key reaches them (B-122).	B-122	Autofill
 T079	numbers	Started	C4	SF-09	Commands	1	0	0	24	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Copy, move, paste values
 T080	numbers	Started	C4	SF-47	Table	7	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 26 rows of Pages differ or are absent: no menu, button or key reaches them (B-122).	B-122	Clear
 T082	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Objects inside cells
-T083	numbers	Started	C4	SF-46	Table	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Wrap text in the cell
+T083	numbers	Done	C4	SF-46	Table	0	0	0	4	review	No row of the survey cites it as seen to work.	-	Wrap text in the cell
 T084	numbers	Started	C4	SF-51	Table	0	1	0	15	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122 B-137	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats
 T085	numbers	Started	C4	SF-51	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122	Numeral system (bases 2 to 36, two's complement)
 T086	numbers	Started	C4	SF-51	Table	0	0	0	16	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122	Custom formats
 T087	numbers	Started	C4	SF-51	Table	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122	Full list of currencies
 T090	numbers	Started	C4	SF-52	Table	0	0	0	18	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-122).	B-122	Conditional highlighting
 T092	numbers	Done	C3	SF-45	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Comments on cells
-T093	numbers	Started	C3	SF-43	Text	1	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-317	Links in cells
+T093	numbers	Done	C3	SF-43	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links in cells
 T095	numbers	Started	C4	SF-50	Table	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122).	B-122	Sort by the column
 T096	numbers	Started	T3	SF-63	Tables	0	0	0	12	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-030	Sort rules with several columns
 T103	numbers	Started	C4	SF-53	Table	0	0	0	21	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122	Formula editor
@@ -266,7 +266,7 @@ T135	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that ci
 T136	numbers	Done	C3	SF-35	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Superscript, subscript, baseline
 T137	numbers	Done	C3	SF-35	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character spacing, ligatures
 T139	numbers	Started	C3	SF-39	Text	13	0	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps, for text, objects, cells, tables and charts (B-125 AC-37 to AC-47).	B-125	Paragraph, character and list styles
-T140	numbers	Started	C3	SF-35	Text	26	0	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps for the text of an object; the text of whole cells is B-323 and B-324 (C4).	B-323 B-324	Alignment, spacing, indents, tabs
+T140	numbers	Done	C3	SF-35	Text	26	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Alignment, spacing, indents, tabs
 T141	numbers	Done	C3	SF-36	Text	12	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lists with bullets, numbers, levels
 T142	numbers	Done	C3	SF-35	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Columns in a text box
 T143	numbers	Done	C3	SF-37	Text	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Drop cap, automatic fractions, review highlight
@@ -277,7 +277,7 @@ T147	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that ci
 T148	numbers	Started	C3	SF-44	Text	7	4	0	0	adjust	The app does not use it yet, so it takes the mark of its function. The formats and the update of the fields of date are B-127 (W7), Rotate to Horizontal is B-100 (X1), and the phonetic guide of a cell is B-326 (C4).	B-100 B-127 B-326	Languages: bidirectional, vertical, phonetic guide, CJK
 T149	numbers	Done	C3	SF-19	Documents	3	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Formatting by spreadsheet language
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
-T154	numbers	Started	C3	SF-43	Text	21	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-317	Links on text and objects
+T154	numbers	Started	C3	SF-43	Text	22	0	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127	Links on text and objects
 T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
 T156	numbers	Done	C2	SF-26	Canvas	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
 T157	numbers	Done	C2	SF-26	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
@@ -392,7 +392,7 @@ S115	keynote	Done	C2	SF-28	Canvas	10	3	0	0	adjust	Differ or are absent: KS-0383 
 S118	keynote	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
 S121	keynote	Done	C2	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
 S122	keynote	Started	C4	SF-46	Table	1	0	1	4	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122 B-161	Insert table
-S123	keynote	Started	C4	SF-48	Table	0	2	1	76	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
+S123	keynote	Started	C4	SF-48	Table	5	2	1	71	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
 S124	keynote	Started	C4	SF-47	Table	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. 26 rows of Pages differ or are absent: no menu, button or key reaches them (B-122).	B-122	Merge and split cells
 S125	keynote	Started	C4	SF-51	Table	3	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122	Cell formats
 S126	keynote	Started	C4	SF-53	Table	0	0	1	18	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-161	Formulas and functions 🌐 (in 15)

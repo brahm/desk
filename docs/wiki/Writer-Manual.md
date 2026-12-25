@@ -397,7 +397,7 @@ Tables of text and numbers, with formulas, sorting and conditional highlighting.
 
 1.  Press *Table* in the header bar.
 2.  Click one of the table styles. The table is added with its first cell ready for typing.
-3.  Type, and press <kbd>Tab</kbd> to go to the next cell. At the end of the last row, <kbd>Tab</kbd> adds a row.
+3.  Type, and press <kbd>Tab</kbd> to go to the next cell. At the end of the last row, <kbd>Tab</kbd> adds a row. <kbd>Enter</kbd> starts a new line in the cell, and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> leaves its text.
 
 [<img src="clips/en/writer/table.webp" width="640" alt="A table of a style, with a formula that multiplies two cells." />](clips/en/writer/table.mp4)  
 *A table of a style, with a formula that multiplies two cells.*
@@ -412,7 +412,7 @@ The *Table* tab sets the number of header rows, header columns and footer rows, 
 
 The *Cell* tab sets the format of the numbers: number, currency, percentage, fraction, scientific, date and time, duration, or a custom format of your own, as well as the borders and fill of the cells. *Conditional Highlighting* colours cells by their value, such as negative numbers in red.
 
-The *Text* tab, and the keys of bold, italic, underline and alignment, change the text of all the selected cells. Text starts at the left and numbers end at the right until you choose an alignment; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> goes back to that. The tab has the paragraph and character styles, the font and its effects, the spacing, the indents, the tab stops and the border and background of the text, its vertical place in the cell, and *Inside Margin*, the room around it. With the whole table selected, it changes every cell.
+The *Text* tab, and the keys of bold, italic, underline and alignment, change the text of all the selected cells. Text starts at the left and numbers end at the right until you choose an alignment; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> goes back to that. The tab has the paragraph and character styles, the font and its effects, the spacing, the indents, the tab stops and the border and background of the text, its vertical place in the cell, and *Inside Margin*, the room around it. With the whole table selected, it changes every cell. To change only a part of the text of a cell, double-click the cell and select that part: it takes the same looks, a link, a page number and special characters, and <kbd>Ctrl</kbd>+<kbd>Tab</kbd> puts a tab there. <kbd>Esc</kbd> leaves the text as it was.
 
 ### Formulas
 

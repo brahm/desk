@@ -212,6 +212,20 @@ impl TextEditor {
         true
     }
 
+    /// Whether the clipboard holds objects of Desk, or the picture of another
+    /// program with no text.
+    pub(super) fn objects_to_paste(&self) -> bool {
+        let clipboard = self.view.area().clipboard();
+        if clipboard.is_local() {
+            return COPIED_OBJECTS.with(|c| c.borrow().is_some());
+        }
+        let formats = clipboard.formats();
+        let types: Vec<_> = formats.mime_types();
+        crate::objects_format().is_some_and(|f| formats.contain_mime_type(f.media_type))
+            || (formats.contains_type(gdk::Texture::static_type())
+                && super::clipboard::text_type(types.iter().map(|t| t.as_str())).is_none())
+    }
+
     /// Pastes copied objects that go in a line of text, the picture, the
     /// shape and the equation, into the focused cell of the selected
     /// table, after its text (W106). False when the clipboard holds no

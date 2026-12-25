@@ -254,7 +254,7 @@ pub struct Marquee {
 
 /// A selected object, drawn over the pages: its outline and its handles,
 /// in points on its page.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct ObjectMark {
     /// The page it is on.
     pub page: usize,
