@@ -378,6 +378,8 @@ impl Edit {
         let nested = self.document().objects_in_texts_of(&objects);
         objects.extend(nested);
         self.add_copies(&objects)?;
+        let comments: Vec<_> = self.document().comments().iter().cloned().collect();
+        self.copy_surface_comments(&comments, id, copy)?;
         Ok(copy)
     }
 

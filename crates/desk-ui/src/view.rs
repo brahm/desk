@@ -649,12 +649,6 @@ impl DocumentView {
         }
     }
 
-    /// The top left corner of the part in sight, on the area.
-    pub fn corner_in_sight(&self) -> (f64, f64) {
-        let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
-        (h.value(), v.value())
-    }
-
     /// A point near the middle of the part in sight, on the area.
     pub fn middle_in_sight(&self) -> (f64, f64) {
         let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());

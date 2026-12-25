@@ -224,24 +224,27 @@ impl Edit {
         })
     }
 
-    /// Puts a copy of `slide`, with an identifier of its own, at `index`
-    /// of the list of a presentation. Another document is left as it is.
+    /// Puts a copy of `slide`, with an identifier of its own and copies of
+    /// those of `comments` that are on it, at `index` of the list of a
+    /// presentation. Another document is left as it is.
     pub(crate) fn insert_slide_copy(
         &mut self,
         index: usize,
         slide: &Slide,
+        comments: &[crate::Comment],
     ) -> Result<(), ModelError> {
         let Some(len) = self.document().slides().map(imbl::Vector::len) else {
             return Ok(());
         };
-        let slide = Slide {
-            id: self.new_id(),
-            ..slide.clone()
-        };
+        let copy = self.new_id();
         self.apply(Op::InsertSlide {
             index: index.min(len),
-            slide,
-        })
+            slide: Slide {
+                id: copy,
+                ..slide.clone()
+            },
+        })?;
+        self.copy_surface_comments(comments, slide.id, copy)
     }
 
     /// Takes the slide at `index` out of a presentation. Another
