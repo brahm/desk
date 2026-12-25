@@ -86,13 +86,13 @@ NS-0052	Edit	Deselect All	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Deselect All (Sh
 NS-0053	Edit	Select Parent	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	Cmd-Return selects the table of the cell in Numbers; Desk Tables does it with Escape and has no Ctrl+Return
 NS-0054	Edit	Remove Highlights and Comments	-	In	NCEL-11 T174	mapped	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
 NS-0055	Edit	Edit Cell as Formula	Ctrl-=	In	NFOR-05 T103	differs	C4	-	planned	rule	B-141	NFOR-05 has Option-Return and the Function button; 16.0 has this command and its key
-NS-0056	Edit	Find > Find…	Cmd-F	In	NOBJ-08 T173	mapped	C3	The Find button of the header bar is there and inactive	planned	rule	-	-
-NS-0057	Edit	Find > Find Next	Cmd-G	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-0058	Edit	Find > Find Previous	Shift-Cmd-G	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-0059	Edit	Find > Hide Search Panel	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-0060	Edit	Find > Use Selection for Find	Cmd-E	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-0061	Edit	Find > Use Selection for Replace	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-0062	Edit	Find > Jump to Selection	Cmd-J	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
+NS-0056	Edit	Find > Find…	Cmd-F	In	NOBJ-08 T173	mapped	C3	The Find button of the header bar (Ctrl+F)	same	test	-	-
+NS-0057	Edit	Find > Find Next	Cmd-G	In	NOBJ-08 T173	mapped	C3	Ctrl+G; Search Commands > Find next	same	test	-	-
+NS-0058	Edit	Find > Find Previous	Shift-Cmd-G	In	NOBJ-08 T173	mapped	C3	Shift+Ctrl+G; Search Commands > Find previous	same	test	-	-
+NS-0059	Edit	Find > Hide Search Panel	-	In	NOBJ-08 T173	mapped	C3	View > Search Results (Ctrl+Alt+F)	same	test	-	-
+NS-0060	Edit	Find > Use Selection for Find	Cmd-E	In	NOBJ-08 T173	mapped	C3	Ctrl+E; Search Commands	same	test	-	-
+NS-0061	Edit	Find > Use Selection for Replace	-	In	NOBJ-08 T173	mapped	C3	Search Commands > Use Selection for Replace	same	test	-	-
+NS-0062	Edit	Find > Jump to Selection	Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+J; Search Commands	same	test	-	-
 NS-0063	Edit	Writing Tools (11 items)	-	Out	T179	-	-	-	out	rule	-	Apple Intelligence
 NS-0064	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-0065	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
@@ -1287,10 +1287,10 @@ NS-1216	Print view	Page Margins: Top, Bottom, Left, Right, Header, Footer	-	In	N
 NS-1217	Print view	Print: This Sheet or All Sheets; Done and Print…	-	In	NIMP-07 T035	mapped	T5	-	planned	rule	-	-
 NS-1218	Print view	On the page: a header and a footer of three fields each, which show under the pointer; the centre of the footer has the page number	-	In	NIMP-04 T046	mapped	T1	-	planned	rule	-	-
 NS-1219	Print view	Print Without Preview… opens the print dialog of the system: thumbnails with a checkbox, Printer, Presets, Copies, Pages (All, Range, Selection), Layout, Paper Handling, PDF, Cancel, Print	Option-Cmd-P	In	NIMP-07 T035	mapped	T5	-	planned	rule	-	GNOME has its own print dialog (GtkPrintDialog)
-NS-1220	Find & Replace	A floating window: the gear menu (Find; Find & Replace; Whole Words; Match Case), the Find field, previous and next arrows	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	The Find button of the header bar and Sidebar > Search Results are there and inactive
-NS-1221	Find & Replace	In replace mode: the Replace field, Replace All, Replace & Find, Replace	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	The Find button of the header bar and Sidebar > Search Results are there and inactive
-NS-1222	Find & Replace	The search looks in the text shown in tables, text boxes, shapes and comments of all the sheets; it finds the result of a formula and not the formula	-	In	NOBJ-08 NFOR-15 T112 T173	mapped	T2 C3	-	planned	rule	-	From the guide. NFOR-15 has the option Formulas Only of Numbers '09, which T112 keeps (D-002); 16.0 does not search inside a formula
-NS-1223	Find & Replace	The magnifying glass of the Find field shows and clears the recent searches	-	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	From the guide
+NS-1220	Find & Replace	A floating window: the gear menu (Find; Find & Replace; Whole Words; Match Case), the Find field, previous and next arrows	-	In	NOBJ-08 T173	mapped	C3	The bar under the header bar: the field, Previous, Next, Show Replace, Advanced	by decision	rule	-	A search bar of the window, as GNOME has it (D-022)
+NS-1221	Find & Replace	In replace mode: the Replace field, Replace All, Replace & Find, Replace	-	In	NOBJ-08 T173	mapped	C3	Replace field; Replace All, Replace, Replace & Find	same	test	-	-
+NS-1222	Find & Replace	The search looks in the text shown in tables, text boxes, shapes and comments of all the sheets; it finds the result of a formula and not the formula	-	In	NOBJ-08 NFOR-15 T112 T173	mapped	T2 C3	Find & Replace; Search Results	same	test	-	B-169 AC-19 to AC-22, D-175. From the guide. NFOR-15 has the option Formulas Only of Numbers '09, which T112 keeps for T2 (D-002); 16.0 does not search inside a formula
+NS-1223	Find & Replace	The magnifying glass of the Find field shows and clears the recent searches	-	In	NOBJ-08 T173	mapped	C3	Sidebar > Search Results: Recent Searches	moved	test	-	From the guide. The recent searches are a button of the search sidebar, as in Desk Writer
 NS-1224	File dialogs	Set Password…: Password, Verify, Password Hint (Recommended), Cancel, Set Password	-	In	NDOC-06 T028	mapped	C1	Set Password dialog: Password, Verify, Password Hint; Cancel and Set Password	same	test	-	-
 NS-1225	File dialogs	Set Password…: Open with Touch ID	-	NA	T028	-	-	-	n/a	rule	-	Hardware of Apple (D-005)
 NS-1226	File dialogs	Save as Template…: Add to Template Chooser, Save…, Cancel	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	rule	-	-
@@ -1430,7 +1430,7 @@ NS-1356	Guide: objects	Add a border to an object or sheet	-	In	NOBJ-13 T043 T166
 NS-1357	Guide: objects	Add a caption or title	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-1358	Guide: objects	Use object styles	-	In	NXVI-77 T169	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
 NS-1359	Guide: review and files	Look up words	-	Out	T178	-	-	-	out	rule	-	-
-NS-1360	Guide: review and files	Find and replace text	-	In	NOBJ-08 NFOR-15 T173	mapped	C3	-	planned	rule	-	-
+NS-1360	Guide: review and files	Find and replace text	-	In	NOBJ-08 NFOR-15 T173	mapped	C3	The bar of Find & Replace; Search Results in the sidebar	same	test	-	-
 NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	mapped	C3	-	planned	rule	-	-
 NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
@@ -1509,8 +1509,8 @@ NS-1435	Keys: Moving in text	Move to the beginning of the current line	Cmd-Left 
 NS-1436	Keys: Moving in text	Move to the end of the current line	Cmd-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
 NS-1437	Keys: Moving in text	Move to the beginning of the current paragraph	Option-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
 NS-1438	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1439	Keys: Moving in text	Find the selected item in the spreadsheet	Cmd-E with the Find window open	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
-NS-1440	Keys: Moving in text	Jump to a selection in a spreadsheet	Cmd-J	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	-
+NS-1439	Keys: Moving in text	Find the selected item in the spreadsheet	Cmd-E with the Find window open	In	NOBJ-08 T173	mapped	C3	Ctrl+E	same	test	-	-
+NS-1440	Keys: Moving in text	Jump to a selection in a spreadsheet	Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+J	same	test	-	-
 NS-1441	Keys: Moving in text	Scroll up the sheet	Page Up	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
 NS-1442	Keys: Moving in text	Scroll down the sheet	Page Down	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
 NS-1443	Keys: Moving in text	Scroll to the beginning of the sheet	Home or Fn-Up Arrow	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
@@ -1576,13 +1576,13 @@ NS-1502	Keys: Formatting text	Insert the current time	Ctrl-Shift-Cmd-T	In	NXVI-2
 NS-1503	Keys: Formatting text	Insert the current date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
 NS-1504	Keys: Find, comments, spelling	Delete the previous character or selection	Delete	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
 NS-1505	Keys: Find, comments, spelling	Delete the next character or selection	Fn-Delete or Forward Delete	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
-NS-1506	Keys: Find, comments, spelling	Find	Cmd-F	In	NOBJ-08 NGNM-11 T173	mapped	C3	The Find button of the header bar is there and inactive; Ctrl+F does nothing yet	planned	rule	-	-
-NS-1507	Keys: Find, comments, spelling	Find next (while in the Find window)	Cmd-G	In	NOBJ-08 NGNM-11 T173	mapped	C3	-	planned	rule	-	-
-NS-1508	Keys: Find, comments, spelling	Find previous (while in the Find window)	Shift-Cmd-G	In	NOBJ-08 NGNM-11 T173	mapped	C3	-	planned	rule	-	-
-NS-1509	Keys: Find, comments, spelling	Place the selected text in the Find & Replace text field	Cmd-E	In	NOBJ-08 NGNM-11 T173	mapped	C3	-	planned	rule	-	-
-NS-1510	Keys: Find, comments, spelling	Replace text	Return	In	NOBJ-08 NGNM-11 T173	mapped	C3	-	planned	rule	-	-
-NS-1511	Keys: Find, comments, spelling	Scroll the window to show the selected text or object	Cmd-J	In	NOBJ-08 NGNM-11 T173	mapped	C3	-	planned	rule	-	-
-NS-1512	Keys: Find, comments, spelling	Hide the Find window	Esc	In	NOBJ-08 NGNM-11 T173	mapped	C3	-	planned	rule	-	-
+NS-1506	Keys: Find, comments, spelling	Find	Cmd-F	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+F	same	test	-	-
+NS-1507	Keys: Find, comments, spelling	Find next (while in the Find window)	Cmd-G	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+G	same	test	-	-
+NS-1508	Keys: Find, comments, spelling	Find previous (while in the Find window)	Shift-Cmd-G	In	NOBJ-08 NGNM-11 T173	mapped	C3	Shift+Ctrl+G	same	test	-	-
+NS-1509	Keys: Find, comments, spelling	Place the selected text in the Find & Replace text field	Cmd-E	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+E	same	test	-	-
+NS-1510	Keys: Find, comments, spelling	Replace text	Return	In	NOBJ-08 NGNM-11 T173	mapped	C3	Return in the Replace field	same	test	-	-
+NS-1511	Keys: Find, comments, spelling	Scroll the window to show the selected text or object	Cmd-J	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+J	same	test	-	-
+NS-1512	Keys: Find, comments, spelling	Hide the Find window	Esc	In	NOBJ-08 NGNM-11 T173	mapped	C3	Escape	same	test	-	-
 NS-1513	Keys: Find, comments, spelling	Look up the word at the insertion point	Ctrl-Cmd-D	Out	T178	-	-	-	out	rule	-	-
 NS-1514	Keys: Find, comments, spelling	Display a list of words to complete the selected word	Option-Esc	NA	-	-	-	-	n/a	rule	-	Completion of the text system of macOS
 NS-1515	Keys: Find, comments, spelling	Check spelling and grammar	Cmd-;	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
@@ -1797,6 +1797,6 @@ NS-1700	Only in Numbers '09	View > Show Document Warnings	-	In	NINT-15 T012	mapp
 NS-1701	Only in Numbers '09	View > Show Media Browser, Show Colors, Show Adjust Image	-	In	NINT-14 T011 T157	mapped	C2	The Media button, Colors… (Shift+Ctrl+C) and Image tab > Adjust Image…	by decision	rule	-	The windows of macOS are popovers and panes (D-024); Numbers 16.0 has them in the toolbar and in the Image tab too
 NS-1702	Only in Numbers '09	Share > Send via Mail > Numbers, Excel, PDF	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004, D-054); NIMP-12 is marked out of scope
 NS-1703	Only in Numbers '09	Insert > Table > Sums Checklist, the sixth kind of table	-	In	NTAB-05 T051	mapped	C4	-	planned	rule	-	Numbers 16.0 has five kinds: Headers, Basic, Plain, Sums and Checklist
-NS-1704	Only in Numbers '09	Edit > Find > Use Selection for Find, Jump to Selection	Cmd-E, Cmd-J	In	NOBJ-08 T173	mapped	C3	-	planned	rule	-	Not in the Find submenu of Numbers 16.0
+NS-1704	Only in Numbers '09	Edit > Find > Use Selection for Find, Jump to Selection	Cmd-E, Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+E; Ctrl+J	same	test	-	Not in the Find submenu of Numbers 16.0
 NS-1705	Only in Numbers '09	Format > Shape > Smooth Path, Sharpen Path	-	In	NOBJ-10 T161	mapped	C2	Smooth Path and Sharpen Path, in Search Commands	same	test	-	B-124-shapes-and-lines AC-31
 NS-1706	Only in Numbers '09	The formula editor over the cell: a dark floating field with the formula, a red cancel button and a green accept button, opened by a second click on the cell	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	Numbers 16.0 keeps this editor, and it is the only place where a formula is edited

@@ -272,12 +272,12 @@ impl TextEditor {
                 .map(|p| p.id())
         };
         if let Some(paragraph) = paragraph {
-            self.replace_found(
+            self.replace_text(
                 &desk_model::Found {
                     paragraph,
                     index: start.paragraph,
                     range: start.offset..end.offset,
-                    story: None,
+                    story: self.story(),
                 },
                 with,
             );

@@ -609,19 +609,6 @@ impl TextEditor {
         story_copy_ok(Self::main_document(&self.state.borrow()), story)
     }
 
-    /// The place of a header, footer or note in the order that searches
-    /// go through them, after the body.
-    pub fn story_rank(&self, story: Option<Story>) -> usize {
-        let Some(story) = story else {
-            return 0;
-        };
-        let state = self.state.borrow();
-        story_pages(Self::main_layout(&state))
-            .iter()
-            .position(|(s, _)| *s == story)
-            .map_or(usize::MAX, |at| at + 1)
-    }
-
     /// Puts the cursor in a header, footer or note, as on the first page
     /// that shows it, or in the body.
     pub(super) fn go_to_story(&self, story: Option<Story>) {

@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Link the text of the cells of a table (T093) (#604)
+
+##### What this changes
+
+The cells of a table can link, in the three apps. It is the fourth pull request of part 4 of phase C3.
+
+- Ctrl+K and Add Link link each selected cell that holds text. The popover opens at the first one, and changes or removes the links of all of them.
+- An email or web address typed alone in a cell becomes a link, as in the text, while its setting is on.
+- Editing the text of a cell keeps its link. Typing over it, or clearing the cell, takes it away.
+- A click on the text of the link follows it and selects the cell. A click beside the text only selects the cell. The pointer and the tooltip say where the link goes.
+- ODF, Word and EPUB files keep the link. A link to a sheet follows the sheet when it is renamed or moved.
+- A Word cell whose text is all in a link keeps its bold and its other formats when Desk opens it. Before, they were lost.
+
+##### Inventory rows and decisions
+
+- T093 is started. The rest of it is B-317.
+- `docs/specs/B-169-text-on-every-surface.md` has the criteria, AC-15 to AC-18.
+
+##### Decisions assumed
+
+- D-174: a cell has one link, over all of its text, and a click on that text follows it.
+
+##### How it was tested
+
+- Tests add, change, remove and undo links in the cells of a page, a sheet and a slide, and check what a click on the text and beside it does. Others type an address in a cell, edit it and type over it.
+- Tests of the files write and read the link in ODT, in ODT without the data only Desk reads, in ODS, in Word and in EPUB. The ODS file is valid by the ODF 1.3 schema, and LibreOffice keeps its links.
+- The link and its popover were looked at on the screen, in Tables.
+- The unit tests of `desk-ui`, `desk-odf` and `desk-filters` pass here, and so do the test of random actions, with 40 documents in each app, clippy and the checks of the kit.
+
+##### Risk of merging
+
+Low. A table of an older file reads as before, and a file with a link opens in an older Desk without it.
+
+##### Left undone
+
+- Linking a part of the text of a cell moves from phase C3 to C4, with the rich text of cells (B-317).
+- The PDF does not have the links of cells yet. They come with those of the objects, in C3 (B-315).
+- What Numbers 16.0 does with Add Link over a whole cell was not read. It is on the list of the next reading on the Mac.
+
+##### Records updated
+
+The specification, the decisions, the backlog, the inventory, the survey of Numbers, and the records of the pull request before.
+
 #### Open the popover of a link beside it, and edit or remove the link (#603)
 
 ##### What this changes

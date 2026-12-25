@@ -141,10 +141,15 @@ impl Document {
     pub fn find_everywhere(&self, query: &Query, stories: &[Story]) -> Vec<Found> {
         let mut out = self.find(query);
         for &story in stories {
-            let paragraphs = self.story_paragraphs(story);
-            out.extend(find_in(paragraphs.iter(), Some(story), query));
+            out.extend(self.find_in_story(query, story));
         }
         out
+    }
+
+    /// Everything that a search finds in one header, footer, note or text
+    /// box, in order.
+    pub fn find_in_story(&self, query: &Query, story: Story) -> Vec<Found> {
+        find_in(self.story_paragraphs(story).iter(), Some(story), query)
     }
 }
 

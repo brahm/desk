@@ -93,7 +93,7 @@ PS-0064	Edit	Find > Find Next	Cmd-G	In	TXT-12 W153	Ctrl+G	same	test	-	Key only
 PS-0065	Edit	Find > Find Previous	Shift-Cmd-G	In	TXT-12 W153	Shift+Ctrl+G	same	test	-	Key only
 PS-0066	Edit	Find > Hide Search Pane	-	In	TXT-13 W154	View > Search Results (Ctrl+Alt+F)	same	test	-	-
 PS-0067	Edit	Find > Use Selection for Find	Cmd-E	In	TXT-12 W153	Ctrl+E	same	test	-	Key only
-PS-0068	Edit	Find > Use Selection for Replace	-	In	TXT-12 W153	-	absent	screen	B-125	-
+PS-0068	Edit	Find > Use Selection for Replace	-	In	TXT-12 W153	Search Commands > Use Selection for Replace	same	test	-	-
 PS-0069	Edit	Find > Jump to Selection	Cmd-J	In	TXT-12 W153	Ctrl+J	same	test	-	Key only
 PS-0070	Edit	Writing Tools (11 items)	-	Out	W157	-	out	rule	-	Apple Intelligence. The Writing Tools of Desk are the dictionary and the statistics of Pages '09 (INT-20)
 PS-0071	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	TXT-10 W151	View > Spelling and Grammar (Ctrl+:)	same	test	-	-

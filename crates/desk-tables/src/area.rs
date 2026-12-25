@@ -153,12 +153,8 @@ impl SheetsArea {
                 let child: gtk::Widget = match name {
                     "sheets" => sidebar.clone().upcast(),
                     "table-styles" => table_styles_page().upcast(),
-                    "comments" => return (name, action, tr(title), width, None),
-                    "search" => empty_page(
-                        "edit-find-symbolic",
-                        &tr("No Results"),
-                        &tr("What a search finds in the sheets shows here."),
-                    ),
+                    // The window has them.
+                    "comments" | "search" => return (name, action, tr(title), width, None),
                     _ => empty_page(
                         "desk-function-symbolic",
                         &tr("No Formulas"),
@@ -767,7 +763,8 @@ impl AppArea for SheetsArea {
         self.sheet_overlay.set_child(Some(view));
     }
 
-    fn sidebar_pages(&self, comments: &gtk::Widget) -> Vec<SidebarPage> {
+    fn sidebar_pages(&self, comments: &gtk::Widget, search: &gtk::Widget) -> Vec<SidebarPage> {
+        let of_window = |name: &str| if name == "search" { search } else { comments };
         self.pages
             .iter()
             .map(|(name, action, title, width, child)| SidebarPage {
@@ -775,7 +772,7 @@ impl AppArea for SheetsArea {
                 action,
                 title: title.clone(),
                 width: *width,
-                child: child.as_ref().unwrap_or(comments).clone(),
+                child: child.as_ref().unwrap_or(of_window(name)).clone(),
             })
             .collect()
     }

@@ -23,7 +23,7 @@ use desk_model::{CharAttrs, Document, Field, LineStyle, ParaAttrs};
 use gtk::{gdk, gio, glib};
 
 use crate::app_area::{AppArea, SidebarPage};
-use crate::editing::{BreakKind, FieldKind, TextEditor};
+use crate::editing::{BreakKind, FieldKind, Match, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
 use crate::formatting::{self, EditorOf, Inspector};
@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 123] = [
+const DOCUMENT_ACTIONS: [&str; 124] = [
     "outline",
     "screen-view",
     "text-size",
@@ -485,6 +485,7 @@ const DOCUMENT_ACTIONS: [&str; 123] = [
     "find-next",
     "find-previous",
     "use-selection-for-find",
+    "use-selection-for-replace",
     "jump-to-selection",
     "search",
     "recent-search",
@@ -858,7 +859,10 @@ impl DocumentWindow {
         // Page and Add Slide are in the header bar (D-066).
         let nav = NavSidebar::new(None);
         let pages = if let Some(area) = &area {
-            area.sidebar_pages(comments.widget().upcast_ref())
+            area.sidebar_pages(
+                comments.widget().upcast_ref(),
+                search_sidebar.widget().upcast_ref(),
+            )
         } else if let Some(slides) = &slides {
             slides.sidebar_pages(&thumbnails, &comments, &search_sidebar)
         } else {
@@ -1750,6 +1754,12 @@ impl DocumentWindow {
         editor.connect_comment_clicked(move |id| {
             if let Some(this) = weak.upgrade() {
                 this.show_bubble(id);
+            }
+        });
+        let weak = Rc::downgrade(self);
+        editor.connect_found(move |found| {
+            if let Some(this) = weak.upgrade() {
+                this.show_found(found);
             }
         });
         let weak = Rc::downgrade(self);
@@ -5069,6 +5079,33 @@ impl DocumentWindow {
         }
     }
 
+    /// Shows what a search found where the page does not: in the presenter
+    /// notes, or in the text of a comment. The keyboard stays where it is,
+    /// for the next match, so the comment shows in the sidebar, or in its
+    /// bubble while the sidebar lists the results of the search.
+    fn show_found(&self, found: &Match) {
+        self.leave_light_table();
+        match found {
+            Match::Notes { range, .. } => self.show_found_notes(range),
+            Match::Comment { id, .. } => {
+                self.reveal_comments();
+                let comment = self.editor().map(|e| e.document());
+                let comment = comment.and_then(|d| d.comments().get(*id).cloned());
+                // The box of one on the sheet or the slide itself shows it.
+                if comment.is_none_or(|c| c.surface.is_some()) {
+                    return;
+                }
+                if self.nav_shows("search") {
+                    self.show_bubble(*id);
+                } else {
+                    self.show_nav_page("comments");
+                    self.comments.show_current(Some(*id));
+                }
+            }
+            Match::Text(_) | Match::Cell { .. } => {}
+        }
+    }
+
     /// Shows the marks of the comments again, when they are hidden and one
     /// is written or gone to.
     fn reveal_comments(&self) {
@@ -5479,7 +5516,7 @@ impl DocumentWindow {
     /// Find & Replace, the Search sidebar and the Writing Tools (TXT-12,
     /// TXT-13, INT-20).
     fn add_find_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 10] = [
+        let simple: [(&str, WindowAction); 11] = [
             ("find", |this| {
                 this.find.present();
             }),
@@ -5497,16 +5534,18 @@ impl DocumentWindow {
                 }
             }),
             ("use-selection-for-find", |this| {
-                if let Some(editor) = this.editor() {
-                    let text = editor.selected_text();
-                    if !text.is_empty() && !text.contains('\n') {
-                        this.search.query.borrow_mut().text = text;
-                    }
+                if let Some(text) = this.editor().and_then(|e| e.text_to_find()) {
+                    this.search.query.borrow_mut().text = text;
+                }
+            }),
+            ("use-selection-for-replace", |this| {
+                if let Some(text) = this.editor().and_then(|e| e.text_to_find()) {
+                    *this.search.replacement.borrow_mut() = text;
                 }
             }),
             ("jump-to-selection", |this| {
                 if let Some(editor) = this.editor() {
-                    editor.show_selection();
+                    editor.jump_to_selection();
                 }
             }),
             ("look-up-dictionary", |this| {
@@ -6611,14 +6650,19 @@ fn undo_menu((undo, redo): (Option<String>, Option<String>)) -> gio::Menu {
     menu
 }
 
-/// Select All and Deselect All, for the command search (VMI-01), Remove
-/// Highlights and Comments (W059), the tracking of changes (REV-03), the
-/// transformations of the case (W054), converting quotes (PXV-08) and
-/// the Writing Tools of Look Up (INT-20).
+/// Select All and Deselect All, for the command search (VMI-01), Use
+/// Selection for Replace, Remove Highlights and Comments (W059), the
+/// tracking of changes (REV-03), the transformations of the case (W054),
+/// converting quotes (PXV-08) and the Writing Tools of Look Up (INT-20).
 pub(crate) fn edit_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_item(&commands::item("win.select-all"));
     menu.append_item(&commands::item("win.deselect-all"));
+    // The one command of Edit > Find of iWork 16.0 without a key (W153,
+    // T173, S163).
+    let find = gio::Menu::new();
+    find.append_item(&commands::item("win.use-selection-for-replace"));
+    menu.append_section(None, &find);
     // Highlight and the comments, which only the Insert menu of Desk
     // Writer draws (B-169 AC-6, AC-10).
     let comments = gio::Menu::new();

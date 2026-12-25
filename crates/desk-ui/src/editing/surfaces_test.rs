@@ -16,7 +16,7 @@ use gtk::{gdk, glib};
 
 use super::object_inserts::NewShape;
 use super::objects::find;
-use super::{CommentTarget, TextEditor};
+use super::{CommentTarget, Hit, Match, TextEditor};
 use crate::surface_comments::Said;
 use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;
@@ -1122,7 +1122,11 @@ fn b277_a_search_finds_and_replaces_the_text_inside_a_group() {
                 ..Default::default()
             };
             let found = editor.find(&query);
-            let stories: Vec<_> = found.iter().map(|f| f.story).collect();
+            let story = |hit: &Hit| match &hit.what {
+                Match::Text(found) => found.story,
+                _ => None,
+            };
+            let stories: Vec<_> = found.iter().map(story).collect();
             let expected = [text, rectangle].map(|id| Some(Story::TextBox(id)));
             assert_eq!(stories, expected, "on a {surface}");
             editor.select_found(&found[1]);
@@ -1131,6 +1135,175 @@ fn b277_a_search_finds_and_replaces_the_text_inside_a_group() {
             changes(editor, &format!("Replace All on a {surface}"), || {
                 assert_eq!(editor.replace_all(&query, "Rice"), 2);
             });
+        });
+    });
+}
+
+/// T173, S163 (B-169 AC-19 to AC-21): a search goes through the cells by
+/// what they show, the comments and the notes, and replaces what can be
+/// typed in.
+#[test]
+fn t173_s163_a_search_goes_through_all_that_a_surface_shows() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_table();
+            let table = last(editor);
+            editor.select_cell(table, (0, 0));
+            editor.change_table("Typing", |table, _| {
+                let locale = desk_model::table::Locale::en_us();
+                let cells = [
+                    ((1, 1), "rice and rice"),
+                    ((1, 2), "2"),
+                    ((2, 1), "=C2&\" of rice\""),
+                    ((2, 2), "1.5"),
+                ];
+                for (cell, text) in cells {
+                    table.type_text(cell.0, cell.1, text, &locale);
+                }
+                table.cell_mut(1, 1).link = Some("https://a.org".into());
+            });
+            let comment = editor
+                .add_comment_on(CommentTarget::Object(table), "Ana", "Which rice?")
+                .unwrap();
+            editor.add_reply(comment, "Bo", "Brown rice");
+            let slides = editor.document().is_presentation();
+            if slides {
+                editor.set_slide_notes(0, "Say:\nRice, rice.");
+            }
+            editor.select_objects(Vec::new());
+            let query = desk_model::Query::new("rice");
+            let search = crate::find::Search::default();
+            *search.query.borrow_mut() = query.clone();
+            let cell = |cell, range| Match::Cell { table, cell, range };
+            let part = |part, range| Match::Comment {
+                id: comment,
+                part,
+                range,
+            };
+            let notes = |range| Match::Notes { slide: 0, range };
+            let mut expected = vec![cell((1, 1), 0..4), cell((1, 1), 9..13)];
+            expected.push(cell((2, 1), 5..9));
+            if slides {
+                expected.extend([notes(5..9), notes(11..15)]);
+            }
+            expected.extend([part(0, 6..10), part(1, 6..10)]);
+            let all = || editor.find(&query).into_iter().map(|hit| hit.what);
+            let found: Vec<_> = all().collect();
+            assert_eq!(found, expected, "on a {surface}");
+            // Find Next goes through them in turn, and round.
+            let shown = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+            editor.connect_found({
+                let shown = shown.clone();
+                move |found| shown.borrow_mut().push(found.clone())
+            });
+            for _ in 0..=expected.len() {
+                assert!(crate::find::find_next(editor, &search, false));
+            }
+            let mut round = expected.clone();
+            round.push(expected[0].clone());
+            assert_eq!(*shown.borrow(), round, "on a {surface}");
+            assert_eq!(editor.selected_cells().map(|c| c.focus), Some((1, 1)));
+            assert!(crate::find::find_next(editor, &search, true));
+            assert_eq!(shown.borrow().last(), expected.last());
+            // From a cell that the user selects, the first match is its own.
+            editor.select_cell(table, (2, 1));
+            assert!(crate::find::find_next(editor, &search, false));
+            assert_eq!(shown.borrow().last(), Some(&expected[2]));
+            assert_eq!(editor.text_to_find().as_deref(), Some("2 of rice"));
+            // Jump to Selection leaves the cell selected.
+            editor.jump_to_selection();
+            assert_eq!(editor.selected_cells().map(|c| c.focus), Some((2, 1)));
+            // One is replaced, with the link of the cell kept.
+            let text = |cell: (u32, u32)| {
+                let table = editor.table_of(table).unwrap();
+                table.source_text(cell.0, cell.1, &editor.locale())
+            };
+            let hit = |at: usize| editor.find(&query)[at].clone();
+            changes(editor, &format!("Replace on a {surface}"), || {
+                editor.replace_found(&hit(1), "beans");
+            });
+            assert_eq!(text((1, 1)), "rice and beans", "on a {surface}");
+            let cells = editor.table_of(table).unwrap();
+            assert_eq!(
+                cells.cell(1, 1).linked().map(|l| &**l),
+                Some("https://a.org")
+            );
+            // The next one is after what was put there.
+            editor.undo();
+            editor.select_found(&hit(0));
+            editor.replace_found(&hit(0), "rice, white");
+            assert!(crate::find::find_next(editor, &search, false));
+            assert_eq!(shown.borrow().last(), Some(&cell((1, 1), 16..20)));
+            editor.undo();
+            // A formula and a comment are found, and not replaced.
+            let before = editor.document();
+            editor.replace_found(&hit(2), "beans");
+            editor.replace_found(editor.find(&query).last().unwrap(), "beans");
+            assert!(editor.document() == before, "on a {surface}");
+            assert_eq!(
+                editor.replace_all(&query, "beans"),
+                if slides { 4 } else { 2 },
+                "on a {surface}"
+            );
+            assert_eq!(text((1, 1)), "beans and beans");
+            assert_eq!(text((2, 1)), "=C2&\" of rice\"");
+            assert_eq!(all().count(), 3);
+            if slides {
+                assert_eq!(editor.slide_notes(0), "Say:\nbeans, beans.");
+            }
+            editor.undo();
+            assert_eq!(all().count(), expected.len(), "one step on a {surface}");
+            // What replaces a number is typed as one.
+            let number = desk_model::Query::new("1.5");
+            assert_eq!(editor.replace_all(&number, "12"), 1);
+            let cells = editor.table_of(table).unwrap();
+            let content = &cells.cell(2, 2).content;
+            assert!(matches!(content, desk_model::table::Content::Number(_)));
+            // A number that shows fewer decimals than it has keeps them.
+            editor.select_cell(table, (2, 2));
+            editor.change_table("Typing", |table, _| {
+                let locale = desk_model::table::Locale::en_us();
+                table.type_text(2, 2, "3.14159", &locale);
+                table.cell_mut(2, 2).format = desk_model::table::Format::Number {
+                    decimals: Some(2),
+                    thousands: false,
+                    negative: Default::default(),
+                };
+            });
+            let number = desk_model::Query::new("3.1");
+            let before = editor.document();
+            assert_eq!(editor.find(&number).len(), 1);
+            assert_eq!(editor.replace_all(&number, "4.1"), 0, "on a {surface}");
+            assert!(editor.document() == before);
+            // A locked table keeps its cells.
+            editor.select_objects(vec![table]);
+            editor.lock_objects(true);
+            let kept = if slides { 2 } else { 0 };
+            assert_eq!(editor.replace_all(&query, "beans"), kept);
+        });
+    });
+}
+
+/// B-169 AC-5: a guess of the spelling takes the place of the word in the
+/// text of an object, and not in the body.
+#[test]
+fn b169_a_word_of_a_text_box_is_corrected_in_its_place() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let (text, _) = grouped(editor);
+            editor.edit_text_box(text, 0, None);
+            editor.select_all();
+            editor.replace_selection("Typing", "Brown rcie");
+            let words = |from, to| Selection {
+                anchor: Spot::new(0, from),
+                focus: Spot::new(0, to),
+            };
+            editor.select(words(6, 10));
+            editor.correct("rice");
+            let story = Story::TextBox(text);
+            assert_eq!(editor.story(), Some(story), "on a {surface}");
+            let paragraphs = editor.document().story_paragraphs(story);
+            assert_eq!(paragraphs[0].text(), "Brown rice", "on a {surface}");
         });
     });
 }

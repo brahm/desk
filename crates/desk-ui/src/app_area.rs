@@ -58,9 +58,9 @@ pub trait AppArea {
     /// place in the content.
     fn place_view(&self, view: &gtk::Widget);
 
-    /// The pages of the navigation sidebar, in their order, with the page
-    /// of the comments, which the window has.
-    fn sidebar_pages(&self, comments: &gtk::Widget) -> Vec<SidebarPage>;
+    /// The pages of the navigation sidebar, in their order, with the pages
+    /// of the comments and of the search results, which the window has.
+    fn sidebar_pages(&self, comments: &gtk::Widget, search: &gtk::Widget) -> Vec<SidebarPage>;
 
     /// The pane of each level of the Inspector it brings.
     fn levels(&self) -> Vec<(Level, gtk::Widget)>;

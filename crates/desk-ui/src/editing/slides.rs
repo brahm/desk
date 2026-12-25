@@ -83,7 +83,7 @@ impl TextEditor {
     }
 
     /// Changes the slides as one action, keeping what is selected.
-    fn keeping_selection(
+    pub(super) fn keeping_selection(
         &self,
         name: &str,
         change: impl FnOnce(&mut desk_model::Edit) -> Result<(), desk_model::ModelError>,

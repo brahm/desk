@@ -19,10 +19,10 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Found, LINE_BREAK, Query};
+use desk_model::{LINE_BREAK, Query};
 use gtk::glib;
 
-use crate::editing::TextEditor;
+use crate::editing::{Hit, Match, Place, TextEditor};
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{tr, trn};
 
@@ -77,55 +77,30 @@ impl Search {
     }
 }
 
-/// Where a match or the selection is: the rank of its header, footer or
-/// note among those searched (the body first), its paragraph and offset.
-pub type Place = (usize, usize, usize);
-
 /// The match after the selection, or before it with `backwards`, going
-/// round the document. A match that is the selection is skipped. `rank`
-/// gives the place of a header, footer or note in the order searched.
-pub fn next_match<'a>(
-    found: &'a [Found],
-    selection: (Place, Place),
-    backwards: bool,
-    rank: &dyn Fn(Option<desk_model::Story>) -> usize,
-) -> Option<&'a Found> {
+/// round the document. A match that is the selection is skipped.
+pub fn next_match(found: &[Hit], selection: (Place, Place), backwards: bool) -> Option<&Hit> {
     let (start, end) = selection;
-    let key = |f: &Found| {
-        let r = rank(f.story);
-        ((r, f.index, f.range.start), (r, f.index, f.range.end))
-    };
+    let selected = |hit: &Hit| (hit.start, hit.end) == selection;
     if backwards {
         found
             .iter()
             .rev()
-            .find(|f| key(f).1 <= start && key(f) != (start, end))
+            .find(|hit| hit.end <= start && !selected(hit))
             .or_else(|| found.last())
     } else {
         found
             .iter()
-            .find(|f| key(f).0 >= end && key(f) != (start, end))
+            .find(|hit| hit.start >= end && !selected(hit))
             .or_else(|| found.first())
     }
-}
-
-/// The selection of an editor, as places.
-fn selection_of(editor: &TextEditor) -> (Place, Place) {
-    let (start, end) = editor.selection().ordered();
-    let rank = editor.story_rank(editor.story());
-    (
-        (rank, start.paragraph, start.offset),
-        (rank, end.paragraph, end.offset),
-    )
 }
 
 /// Selects the next match of the search, or the previous one, and says
 /// whether there was one.
 pub fn find_next(editor: &TextEditor, search: &Search, backwards: bool) -> bool {
-    let query = search.query.borrow().clone();
-    let found = editor.find(&query);
-    let rank = |story| editor.story_rank(story);
-    match next_match(&found, selection_of(editor), backwards, &rank) {
+    let found = editor.find(&search.query.borrow());
+    match next_match(&found, editor.search_place(), backwards) {
         Some(next) => {
             editor.select_found(next);
             true
@@ -135,17 +110,10 @@ pub fn find_next(editor: &TextEditor, search: &Search, backwards: bool) -> bool 
 }
 
 /// The match that the selection is, if it is one.
-fn selected_match(editor: &TextEditor, query: &Query) -> Option<Found> {
-    let selection = selection_of(editor);
-    let story = editor.story();
-    editor.find(query).into_iter().find(|f| {
-        f.story == story
-            && ((f.index, f.range.start), (f.index, f.range.end))
-                == (
-                    (selection.0.1, selection.0.2),
-                    (selection.1.1, selection.1.2),
-                )
-    })
+fn selected_match(editor: &TextEditor, query: &Query) -> Option<Hit> {
+    let place = editor.search_place();
+    let mut found = editor.find(query).into_iter();
+    found.find(|hit| (hit.start, hit.end) == place)
 }
 
 /// The text around a match, with the match in bold, as Pango markup.
@@ -583,7 +551,7 @@ pub struct SearchSidebar {
     recent: gtk::MenuButton,
     results: gtk::ListBox,
     count: gtk::Label,
-    found: RefCell<Vec<Found>>,
+    found: RefCell<Vec<Hit>>,
     search: Rc<Search>,
     editor: EditorOf,
     /// Whether the sidebar shows, so that it searches again when the
@@ -763,25 +731,22 @@ impl SearchSidebar {
             trn("{n} match", "{n} matches", found.len() as u64)
                 .replace("{n}", &found.len().to_string())
         });
-        let document = editor.document();
-        for piece in found.iter().take(MAX_RESULTS) {
-            let text = match piece.story {
-                None => document.body().get(piece.index).map(|p| p.text()),
-                Some(story) => document
-                    .story_paragraphs(story)
-                    .get(piece.index)
-                    .map(|p| p.text()),
-            }
-            .unwrap_or_default();
+        // A table is computed once for all of its rows here.
+        let _work = desk_model::table::share_work();
+        for hit in found.iter().take(MAX_RESULTS) {
+            let text = editor.text_of(&hit.what);
+            let (Match::Text(desk_model::Found { range, .. })
+            | Match::Cell { range, .. }
+            | Match::Notes { range, .. }
+            | Match::Comment { range, .. }) = &hit.what;
             let label = gtk::Label::builder()
-                .label(context_markup(&text, piece.range.clone()))
+                .label(context_markup(&text, range.clone()))
                 .use_markup(true)
                 .wrap(true)
                 .xalign(0.0)
                 .build();
-            let page = editor.page_of(piece).map_or(String::new(), |page| {
-                tr("Page {n}").replace("{n}", &(page + 1).to_string())
-            });
+            let page = editor.page_of(hit);
+            let page = page.map_or(String::new(), |page| editor.page_name(page));
             let page = gtk::Label::builder()
                 .label(page)
                 .xalign(0.0)
@@ -808,35 +773,26 @@ impl SearchSidebar {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use desk_model::NodeId;
-
-    fn found(index: usize, start: usize, end: usize) -> Found {
-        Found {
-            paragraph: NodeId::new(1).expect("not zero"),
-            index,
-            range: start..end,
-            story: None,
-        }
-    }
 
     #[test]
     fn txt_12_next_and_previous_go_round() {
-        let note = desk_model::Story::Note(NodeId::new(9).expect("not zero"));
-        let all = [
-            found(0, 2, 4),
-            found(0, 8, 10),
-            found(3, 0, 2),
-            Found {
-                story: Some(note),
-                ..found(0, 0, 2)
+        let hit = |rank: usize, index: usize, start: usize, end: usize| Hit {
+            what: Match::Notes {
+                slide: 0,
+                range: start..end,
             },
-        ];
-        let rank = |story: Option<desk_model::Story>| usize::from(story.is_some());
-        let at = |f: &Found| {
-            let r = rank(f.story);
-            ((r, f.index, f.range.start), (r, f.index, f.range.end))
+            page: None,
+            start: (rank, index, start),
+            end: (rank, index, end),
         };
-        let next = |from, backwards| next_match(&all, from, backwards, &rank);
+        let all = [
+            hit(0, 0, 2, 4),
+            hit(0, 0, 8, 10),
+            hit(0, 3, 0, 2),
+            hit(1, 0, 0, 2),
+        ];
+        let at = |hit: &Hit| (hit.start, hit.end);
+        let next = |from, backwards| next_match(&all, from, backwards);
         // From the cursor at the start.
         assert_eq!(next(((0, 0, 0), (0, 0, 0)), false), Some(&all[0]));
         // From a match, the next one.
@@ -845,7 +801,7 @@ mod tests {
         assert_eq!(next(at(&all[3]), false), Some(&all[0]));
         assert_eq!(next(at(&all[1]), true), Some(&all[0]));
         assert_eq!(next(at(&all[0]), true), Some(&all[3]));
-        assert_eq!(next_match(&[], ((0, 0, 0), (0, 0, 0)), false, &rank), None);
+        assert_eq!(next_match(&[], ((0, 0, 0), (0, 0, 0)), false), None);
         // A match in a note comes after those in the body, even at the
         // first paragraph of the note.
         assert_eq!(next(at(&all[2]), false), Some(&all[3]));
