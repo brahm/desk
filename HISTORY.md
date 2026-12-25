@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Follow the mockup in the More tab of a text (EST-05, STY-07) (#613)
 * Follow the mockup in the Layout tab of a text (T140, S090) (#612)
 * Follow the mockup in the Style tab of a text (T133, S067) (#611)
 * Keep the links of boxes, cells and objects in the PDF (B-315) (#610)

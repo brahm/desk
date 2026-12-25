@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Follow the mockup in the More tab of a text (EST-05, STY-07) (#613)
+
+##### What this changes
+
+The More tab of a text now follows its approved mockup.
+
+- Pagination and Breaks has a switch for Keep Lines on the Same Page, Keep with Next Paragraph, Start Paragraph on a New Page, and Prevent Widow and Orphan Lines. The layout already obeyed these settings, and no control set them.
+- Following Paragraph has the style of the paragraph that Return starts. Before, only the menu of a style in the sidebar had it.
+- The tab shows for the text of Desk Writer alone. A sheet and a slide have the tabs Style and Layout.
+
+##### Inventory rows and decisions
+
+- EST-05 and STY-07 were done already, and now have the controls that Pages 16.0 has.
+- The criteria are AC-17 to AC-19 of `docs/specs/B-125-text-panes.md`, part 5 of phase C3.
+
+##### Decisions assumed
+
+- None. The mockups of the three apps say which tabs show.
+
+##### How it was tested
+
+- New tests cover the four switches with Undo, the menu of the next style with Return, and the tabs of each kind of document.
+- All the widget tests of `desk-ui` and the UI tests pass.
+- A screenshot was compared with mockup 12 of the Writer.
+
+##### Risk of merging
+
+- Low. Hyphenate Words no longer shows for the text of a sheet or a slide, as in the mockups. Keynote 16.0 has no such control.
+
+##### Left undone
+
+- Whether Pages 16.0 shows Pagination and Breaks for the text of a box, and whether it prevents widows in a blank document, are on the list for the next reading on the Mac.
+
+##### Records updated
+
+- The specification, the survey of Pages and the manuals of the Writer.
+
 #### Follow the mockup in the Layout tab of a text (T140, S090) (#612)
 
 ##### What this changes
