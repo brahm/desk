@@ -294,6 +294,57 @@ fn s092_t141_the_lists_of_every_text_come_back() {
     }
 }
 
+/// B-125 (AC-86), S092: LibreOffice shows the labels of a list on a slide only
+/// by an automatic list style, so each text names a copy of its list style, and
+/// reading gives it the style back.
+#[test]
+fn s092_the_lists_of_slides_name_copies_of_their_styles() {
+    let mut document = Document::new_presentation();
+    document.add_list_styles(None);
+    let styles = document.styles();
+    let list = styles.by_name(StyleFamily::List, "Numbered").unwrap().id();
+    let levels = styles.list(list).unwrap().levels.clone();
+    // One with the same levels, and the name of a copy.
+    let twin = document.new_id();
+    let style = ListStyle {
+        id: twin,
+        name: "LO1".into(),
+        shortcut: None,
+        levels,
+    };
+    document.put_style(style).unwrap();
+    let normal = document.styles().default_paragraph();
+    let paragraphs = [list, twin].map(|list| {
+        let attrs = ParaAttrs {
+            list_style: Some(Some(list)),
+            ..ParaAttrs::default()
+        };
+        Paragraph::from_runs(document.new_id(), normal, attrs, [Run::new("item")]).unwrap()
+    });
+    let boxed = ObjectKind::TextBox(TextBox::new(Arc::from(paragraphs), Length::ZERO));
+    let id = document.new_id();
+    let mut object = Object::new(id, boxed, Frame::from_pt(20.0, 20.0, 200.0, 200.0));
+    object.anchor = Anchor::Page(0);
+    let mut editor = Editor::new(document);
+    editor.edit("Box", |edit| edit.add_object(object)).unwrap();
+    let document = editor.document();
+
+    let bytes = write_odp_with_thumbnail(document, None).unwrap();
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
+    let content = zip.by_name("content.xml").unwrap();
+    let content = std::io::read_to_string(content).unwrap();
+    let automatic = content.split("</office:automatic-styles>").next().unwrap();
+    for list in content.split("<text:list ").skip(1) {
+        let name = list.split("text:style-name=\"").nth(1).unwrap();
+        let name = name.split('"').next().unwrap();
+        let style = format!("<text:list-style style:name=\"{name}\"");
+        assert!(automatic.contains(&style), "{name}: {automatic}");
+    }
+    let expected = texts(document);
+    assert!(expected[0][0].contains("Numbered") && expected[0][1].contains("LO1"));
+    assert_eq!(texts(&read_odp(&bytes).unwrap()), expected);
+}
+
 #[test]
 fn b125_lists_an_item_with_no_label_keeps_its_indents_in_word() {
     let mut document = Document::new_word_processing();
