@@ -99,7 +99,8 @@ The objects inside a group:
   in front of the others, and the group grows. In a document of pages it
   goes on the page (D-154). Locked, Break Apart, the commands that combine
   shapes and the group Wrap are those of the whole group, and are off. The
-  text and the cells of such an object are not edited in place yet (B-277).
+  text and the cells of such an object are edited in place as
+  [B-169](B-169-text-on-every-surface.md) says.
 
 The guides fixed on the pages (OBJ-28), under View > Guides:
 

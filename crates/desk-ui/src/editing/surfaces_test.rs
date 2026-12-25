@@ -911,3 +911,225 @@ fn t174_the_view_goes_as_far_as_the_comments_of_the_sheet() {
         assert!(editor.view.page_size(0).unwrap().0 < after.0);
     });
 }
+
+/// Two shapes with text, in a group.
+fn grouped(editor: &TextEditor) -> (NodeId, NodeId) {
+    let ids = [NewShape::TextBox, NewShape::Rectangle]
+        .into_iter()
+        .zip([60.0, 260.0])
+        .map(|(new, x)| {
+            let id = shape(editor, new, (x, 300.0, 160.0, 80.0));
+            editor.edit_text_box(id, 0, None);
+            editor.replace_selection("Typing", "Words");
+            editor.leave_story(None);
+            id
+        })
+        .collect::<Vec<_>>();
+    editor.select_objects(ids.clone());
+    editor.group_objects();
+    (ids[0], ids[1])
+}
+
+/// T132, S063 (B-169 AC-1 to AC-5).
+#[test]
+fn b277_the_text_of_an_object_inside_a_group_is_typed_in_place() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let (text, rectangle) = grouped(editor);
+            let group = editor.selected_objects()[0];
+            let words = |id| {
+                let document = editor.document();
+                let paragraphs = document.story_paragraphs(Story::TextBox(id));
+                paragraphs.iter().map(|p| p.text()).collect::<String>()
+            };
+            let press = |presses, id| {
+                let (page, x, y) = {
+                    let state = editor.state.borrow();
+                    let (page, placed) = find(TextEditor::main_layout(&state), id).unwrap();
+                    let (x, y) = placed.center();
+                    (page, f64::from(x), f64::from(y))
+                };
+                let (x, y) = editor.view.to_area(page, x, y).unwrap();
+                editor.press_object(presses, x, y, gdk::ModifierType::empty());
+                editor.end_object_drag();
+            };
+            for (turn, id) in [(0, text), (0, rectangle), (3_000, text), (3_000, rectangle)] {
+                let typed = if turn == 0 { "Rice" } else { "Corn" };
+                let say = |what: &str| format!("{what} of {id:?} turned {turn} on a {surface}");
+                editor.leave_story(None);
+                editor.select_objects(vec![group]);
+                editor.arrange_objects("Rotate", |edit, ids| {
+                    edit.rotate_objects(ids, turn).map(|()| None)
+                });
+                // The first double click selects the object, and the next
+                // puts the cursor in its text.
+                press(2, id);
+                assert_eq!(editor.selected_objects(), [id], "{}", say("selecting"));
+                press(2, id);
+                assert_eq!(editor.story(), Some(Story::TextBox(id)), "{}", say("text"));
+                editor.select_all();
+                changes(editor, &say("typing"), || {
+                    editor.replace_selection("Typing", typed);
+                });
+                assert_eq!(words(id), typed);
+                // The cursor is over the object, which stands upright
+                // while its text is typed in.
+                {
+                    let caret = editor.view.caret().unwrap();
+                    let state = editor.state.borrow();
+                    let main = TextEditor::main_layout(&state);
+                    let (_, placed) = find(main, id).unwrap();
+                    assert_eq!(placed.object.rotation, 0, "{}", say("upright"));
+                    let (x, y) = (caret.x as f32, caret.top as f32 + 2.0);
+                    assert!(placed.contains(x, y, 1.0), "{}", say("the cursor"));
+                }
+                // Out of its text the object is selected, and turned.
+                editor.leave_story(None);
+                editor.select_objects(vec![id]);
+                {
+                    let state = editor.state.borrow();
+                    let (_, placed) = find(&state.layout, id).unwrap();
+                    assert_eq!(placed.object.rotation, turn, "{}", say("back"));
+                }
+            }
+            // A press on another of the group, from the text, selects it.
+            press(2, text);
+            press(2, text);
+            assert_eq!(editor.story(), Some(Story::TextBox(text)));
+            press(1, rectangle);
+            assert_eq!(editor.selected_objects(), [rectangle], "on a {surface}");
+        });
+    });
+}
+
+/// D-172: a box turned by itself stands upright too.
+#[test]
+fn b169_ac4_a_turned_box_stands_upright_while_its_text_is_typed_in() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let id = shape(editor, NewShape::TextBox, (100.0, 300.0, 200.0, 60.0));
+            editor.arrange_objects("Rotate", |edit, ids| {
+                edit.rotate_objects(ids, 9_000).map(|()| None)
+            });
+            let turned = drawn(editor);
+            let turn = || {
+                let state = editor.state.borrow();
+                let (_, placed) = find(TextEditor::main_layout(&state), id).unwrap();
+                placed.object.rotation
+            };
+            editor.edit_text_box(id, 0, None);
+            assert_eq!(turn(), 0, "on a {surface}");
+            assert!(drawn(editor) != turned, "on a {surface}");
+            assert_eq!(
+                editor.document().objects().get(id).unwrap().rotation,
+                9_000,
+                "on a {surface}"
+            );
+            // What is printed and saved in the meantime is turned.
+            for layout in [editor.printed_layout(), {
+                let state = editor.state.borrow();
+                TextEditor::saved_layout(&state).into_owned()
+            }] {
+                let (_, placed) = find(&layout, id).unwrap();
+                assert_eq!(placed.object.rotation, 9_000, "on a {surface}");
+            }
+            editor.replace_selection("Typing", "Words");
+            editor.leave_story(None);
+            assert_eq!(turn(), 9_000, "on a {surface}");
+            assert!(drawn(editor) != turned, "on a {surface}");
+            // A double click puts the cursor where it was over the text,
+            // which reads up the page.
+            let (x, y) = {
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id).unwrap();
+                let first = placed.lines[0].origin;
+                placed.to_page(first.0 - placed.x + 1.0, first.1 - placed.y - 4.0)
+            };
+            let (x, y) = editor.view.to_area(0, x.into(), y.into()).unwrap();
+            editor.press_object(2, x, y, gdk::ModifierType::empty());
+            assert_eq!(editor.story(), Some(Story::TextBox(id)), "on a {surface}");
+            assert_eq!(editor.selection().focus.offset, 0, "on a {surface}");
+        });
+    });
+}
+
+/// B-169 AC-6: Tab on an object of a group.
+#[test]
+fn b277_tab_goes_into_the_text_of_an_object_inside_a_group() {
+    crate::with_gtk(|| {
+        let none = gdk::ModifierType::empty();
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
+        let (text, rectangle) = grouped(&editor);
+        editor.select_objects(vec![text]);
+        assert!(editor.object_key(gdk::Key::Tab, none));
+        assert_eq!(editor.story(), Some(Story::TextBox(text)));
+        editor.leave_story(None);
+        // Shift+Tab goes to the one before.
+        editor.select_objects(vec![rectangle]);
+        assert!(editor.object_key(gdk::Key::ISO_Left_Tab, gdk::ModifierType::SHIFT_MASK));
+        assert_eq!(editor.selected_objects(), [text]);
+        on_every_surface(|editor, surface| {
+            let (text, rectangle) = grouped(editor);
+            editor.select_objects(vec![text]);
+            assert!(editor.object_key(gdk::Key::Tab, none));
+            assert_eq!(editor.selected_objects(), [rectangle], "on a {surface}");
+        });
+    });
+}
+
+/// T058, T132 (B-169 AC-7).
+#[test]
+fn b277_the_cells_of_a_table_inside_a_group_are_edited() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            editor.insert_table();
+            let table = editor.selected_objects()[0];
+            let other = shape(editor, NewShape::Rectangle, (20.0, 500.0, 60.0, 40.0));
+            editor.select_objects(vec![table, other]);
+            editor.group_objects();
+            editor.select_objects(vec![table]);
+            let (page, x, y) = {
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, table).unwrap();
+                let (cx, cy, w, h) = placed.table.as_ref().unwrap().cell_rect(1, 1).unwrap();
+                (page, placed.x + cx + w / 2.0, placed.y + cy + h / 2.0)
+            };
+            let (ax, ay) = editor.view.to_area(page, x.into(), y.into()).unwrap();
+            assert!(editor.press_object(1, ax, ay, gdk::ModifierType::empty()));
+            editor.end_object_drag();
+            let cells = editor.selected_cells().unwrap();
+            assert_eq!((cells.id, cells.focus), (table, (1, 1)), "{}", say("cell"));
+            changes(editor, &say("a cell filled"), || {
+                editor.change_table("Fill", |table, _| {
+                    table.set_content(1, 1, desk_model::table::Content::Text("Harvest".into()));
+                });
+            });
+        });
+    });
+}
+
+/// B-169 AC-5: a search looks inside the groups.
+#[test]
+fn b277_a_search_finds_and_replaces_the_text_inside_a_group() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let (text, rectangle) = grouped(editor);
+            editor.select_objects(Vec::new());
+            let query = desk_model::Query {
+                text: "Words".into(),
+                ..Default::default()
+            };
+            let found = editor.find(&query);
+            let stories: Vec<_> = found.iter().map(|f| f.story).collect();
+            let expected = [text, rectangle].map(|id| Some(Story::TextBox(id)));
+            assert_eq!(stories, expected, "on a {surface}");
+            editor.select_found(&found[1]);
+            assert_eq!(editor.story(), expected[1], "on a {surface}");
+            assert_eq!(editor.selected_text(), "Words", "on a {surface}");
+            changes(editor, &format!("Replace All on a {surface}"), || {
+                assert_eq!(editor.replace_all(&query, "Rice"), 2);
+            });
+        });
+    });
+}

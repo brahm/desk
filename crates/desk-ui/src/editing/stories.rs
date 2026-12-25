@@ -12,7 +12,9 @@
 //! change at a time; in the body, the whole visit is one action. A click
 //! in the body, or Esc, takes the cursor back there.
 
-use desk_layout::DocumentLayout;
+use std::borrow::Cow;
+
+use desk_layout::{DocumentLayout, PlacedObject};
 use desk_model::{
     Alignment, Document, Editor, Field, Length, MarginField, MarginKind, NodeId, Object,
     ObjectKind, ParaAttrs, Paragraph, Story, StyleFamily,
@@ -72,14 +74,11 @@ pub fn story_at(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<
         return Some(Story::Caption { object, title });
     }
     if let Some(index) = hit
-        && p.objects[index].object.holds_text()
         // The text of the masters is not typed in on the pages.
         && !p.objects[index].object.anchor.is_master()
+        && let Some(id) = text_under(&p.objects[index], x as f32, y as f32)
     {
-        return Some(Story::TextBox(text_box_head(
-            layout,
-            p.objects[index].object.id,
-        )));
+        return Some(Story::TextBox(text_box_head(layout, id)));
     }
     for line in &p.note_lines {
         let (top, bottom) = (f64::from(line.top()), f64::from(line.bottom()));
@@ -138,6 +137,16 @@ pub fn story_at(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<
         margin.with_field(MarginField::ALL[at])
     };
     Some(Story::Margin { section, place })
+}
+
+/// The object with text at a point: the one placed, or the one in front
+/// of those inside it in a group.
+fn text_under(placed: &PlacedObject, x: f32, y: f32) -> Option<NodeId> {
+    let members = placed.members();
+    if let Some(member) = members.iter().rfind(|m| m.contains(x, y, 0.0)) {
+        return text_under(member, x, y);
+    }
+    placed.object.holds_text().then_some(placed.object.id)
 }
 
 /// The document laid out as the editor of a story sees it: the pages of
@@ -249,8 +258,26 @@ fn story_layout_on(
             // Every box linked with it shows its lines, wherever it is.
             let _ = pages;
             let paragraphs: Vec<Paragraph> = copy.body().iter().cloned().collect();
+            // One inside a group has no other linked with it, and its lines
+            // are where the group shows them (B-277).
+            for (p, page) in main.pages.iter().enumerate() {
+                let mut holders = page.objects.iter();
+                let Some(holder) = holders.find(|o| o.object.member(id).is_some()) else {
+                    continue;
+                };
+                let mut holder = holder.clone();
+                if let Some(inner) = holder.inner_mut(id) {
+                    inner.lines = crate::with_text_system(|system| {
+                        desk_layout::text_box_lines(copy, inner, &paragraphs, system)
+                    });
+                }
+                if let Some(member) = super::objects::member(&holder, id) {
+                    layout.pages[p].lines = member.lines;
+                }
+                return layout;
+            }
             let chain = copy.text_box_chain(copy.text_box_head(id));
-            let boxes: Vec<(usize, &desk_layout::PlacedObject)> = chain
+            let boxes: Vec<(usize, &PlacedObject)> = chain
                 .iter()
                 .filter_map(|b| {
                     main.pages.iter().enumerate().find_map(|(p, page)| {
@@ -261,7 +288,7 @@ fn story_layout_on(
                     })
                 })
                 .collect();
-            let refs: Vec<&desk_layout::PlacedObject> = boxes.iter().map(|(_, o)| *o).collect();
+            let refs: Vec<&PlacedObject> = boxes.iter().map(|(_, o)| *o).collect();
             let flowed = crate::with_text_system(|system| {
                 desk_layout::flow_text_boxes(copy, &refs, &paragraphs, system)
             });
@@ -318,10 +345,36 @@ fn text_box_head(layout: &DocumentLayout, id: NodeId) -> NodeId {
 
 /// The page a text box is on.
 fn text_box_page(layout: &DocumentLayout, id: NodeId) -> Option<usize> {
-    layout
-        .pages
-        .iter()
-        .position(|p| p.objects.iter().any(|o| o.object.id == id))
+    layout.pages.iter().position(|p| {
+        p.objects
+            .iter()
+            .any(|o| o.object.id == id || o.object.member(id).is_some())
+    })
+}
+
+/// Stands upright, in the document laid out, each object whose text is
+/// being edited, so that the cursor and the selection are where the text
+/// shows: the page turns it again when the cursor leaves (D-172). Returns
+/// whether there was one to stand.
+fn stand_upright(document: &Document, layout: &mut DocumentLayout, story: Story) -> bool {
+    let Story::TextBox(head) = story else {
+        return false;
+    };
+    let mut stood = false;
+    for id in document.text_box_chain(head) {
+        let shown = document.objects().shown(id);
+        if shown.is_none_or(|o| o.rotation == 0) {
+            continue;
+        }
+        let upright = document.objects().upright(id).unwrap_or_default();
+        for page in &mut layout.pages {
+            for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(id)) {
+                placed.object.rotation = upright;
+                stood = true;
+            }
+        }
+    }
+    stood
 }
 
 /// The marks under the mistakes of the headers, footers and notes other
@@ -339,7 +392,8 @@ pub(super) fn story_squiggles(
         return out;
     }
     for (story, _) in story_pages(layout) {
-        if Some(story) == editing {
+        // Of a turned object, the lines are not where its text shows.
+        if Some(story) == editing || is_turned(document, story) {
             continue;
         }
         let paragraphs = document.story_paragraphs(story);
@@ -374,6 +428,17 @@ pub(super) fn story_squiggles(
         }
     }
     out
+}
+
+/// Whether the text of a story is that of a turned object, or goes on in
+/// one.
+fn is_turned(document: &Document, story: Story) -> bool {
+    let Story::TextBox(head) = story else {
+        return false;
+    };
+    let shown = |id| document.objects().shown(id);
+    let mut chain = document.text_box_chain(head).into_iter();
+    chain.any(|id| shown(id).is_some_and(|o| o.rotation != 0))
 }
 
 /// The headers, footers and notes that the pages show, each with the
@@ -413,11 +478,8 @@ pub fn story_pages(layout: &DocumentLayout) -> Vec<(Story, usize)> {
             }
         }
         for object in &page.objects {
-            if object.object.text_box().is_some() {
-                add(
-                    Story::TextBox(text_box_head(layout, object.object.id)),
-                    index,
-                );
+            for id in boxes_in(object) {
+                add(Story::TextBox(text_box_head(layout, id)), index);
             }
             // Its title and caption (W122), but those of the masters.
             for (lines, title) in [(&object.title, true), (&object.caption, false)] {
@@ -429,6 +491,14 @@ pub fn story_pages(layout: &DocumentLayout) -> Vec<(Story, usize)> {
         }
     }
     out
+}
+
+/// The objects with text of a placed object, from back to front: itself,
+/// or those inside it in a group at any depth.
+fn boxes_in(placed: &PlacedObject) -> Vec<NodeId> {
+    let own = placed.object.text_box().map(|_| placed.object.id);
+    let inside = placed.children.iter().flat_map(boxes_in);
+    own.into_iter().chain(inside).collect()
 }
 
 /// The copy of a document whose body holds the text of a story; an empty
@@ -484,7 +554,7 @@ impl TextEditor {
 
     /// What the rulers measure: the pages, or a sheet, which has no
     /// margins, and the text whose indents they mark. The text of a box
-    /// has its own place on the page; a turned one has none along a ruler.
+    /// has its own place on the page.
     pub fn ruler(&self) -> (desk_model::PageSetup, RulerText) {
         let state = self.state.borrow();
         let document = Self::main_document(&state);
@@ -493,13 +563,7 @@ impl TextEditor {
             (setup.margin_left, setup.margin_right) = (Length::ZERO, Length::ZERO);
             (setup.margin_top, setup.margin_bottom) = (Length::ZERO, Length::ZERO);
         }
-        let placed = |id| {
-            let pages = &Self::main_layout(&state).pages;
-            pages
-                .iter()
-                .flat_map(|p| &p.objects)
-                .find(|o| o.object.id == id)
-        };
+        let placed = |id| super::objects::find(Self::main_layout(&state), id).map(|(_, o)| o);
         let text = match state.story.as_ref().map(|mode| mode.story) {
             None if setup.is_page_layout() => RulerText::None,
             None | Some(Story::Note(_) | Story::Margin { .. }) => RulerText::Body,
@@ -508,10 +572,9 @@ impl TextEditor {
                 RulerText::Box(left.into(), o.width.into())
             }),
             Some(Story::TextBox(id)) => placed(id)
-                .filter(|o| o.object.rotation == 0)
                 .and_then(|o| {
                     let caret = self.view.caret().map_or(0.0, |c| c.x as f32);
-                    let columns = desk_layout::text_columns(o);
+                    let columns = desk_layout::text_columns(&o);
                     let of_caret = columns.iter().rfind(|(left, _)| caret + 0.5 >= *left);
                     of_caret.or(columns.first()).copied()
                 })
@@ -527,6 +590,17 @@ impl TextEditor {
         match &state.story {
             Some(mode) => &mode.main_layout,
             None => &state.layout,
+        }
+    }
+
+    /// The layout of the whole document as it is saved and printed, with
+    /// the turned object whose text is edited turned (B-169 AC-4).
+    pub(super) fn saved_layout(state: &State) -> Cow<'_, DocumentLayout> {
+        match &state.story {
+            Some(mode) if is_turned(mode.main.document(), mode.story) => {
+                Cow::Owned(super::lay_out_in(state.screen, mode.main.document()))
+            }
+            _ => Cow::Borrowed(Self::main_layout(state)),
         }
     }
 
@@ -648,6 +722,7 @@ impl TextEditor {
             let state = &mut *guard;
             if story_copy_ok(state.editor.document(), story) {
                 let copy = story_copy(state.editor.document(), story);
+                stand_upright(state.editor.document(), &mut state.layout, story);
                 let layout = story_layout(&state.layout, story, page, &copy);
                 let mut sub = Editor::new(copy);
                 sub.set_signer(state.editor.signer().clone());
@@ -702,8 +777,12 @@ impl TextEditor {
         let mut guard = self.state.borrow_mut();
         let state = &mut *guard;
         let mode = state.story.take()?;
+        state.layout = if is_turned(mode.main.document(), mode.story) {
+            super::lay_out_in(state.screen, mode.main.document())
+        } else {
+            mode.main_layout
+        };
         state.editor = mode.main;
-        state.layout = mode.main_layout;
         state.undo = mode.undo;
         state.redo = mode.redo;
         state.typing = false;
@@ -761,6 +840,7 @@ impl TextEditor {
             gtk::glib::g_warning!("desk", "cannot write the text back: {error}");
         }
         mode.main_layout = super::lay_out_in(screen, mode.main.document());
+        stand_upright(mode.main.document(), &mut mode.main_layout, story);
         state.layout = story_layout(&mode.main_layout, story, mode.page, &copy);
         true
     }

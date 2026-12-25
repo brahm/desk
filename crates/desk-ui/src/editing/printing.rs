@@ -21,7 +21,7 @@ use crate::text_nav;
 impl TextEditor {
     /// The document laid out on its pages, as they print.
     pub fn printed_layout(&self) -> desk_layout::DocumentLayout {
-        Self::main_layout(&self.state.borrow()).clone()
+        Self::saved_layout(&self.state.borrow()).into_owned()
     }
 
     /// What the elements of the tagged PDF of the document come from
@@ -126,7 +126,7 @@ impl TextEditor {
     fn printed_links(&self) -> (Vec<PrintedLink>, Vec<PrintedDestination>, Vec<OutlineEntry>) {
         let state = self.state.borrow();
         let document = Self::main_document(&state);
-        let layout = Self::main_layout(&state);
+        let layout = &*Self::saved_layout(&state);
         let body = document.body();
         let toc = &document.text_settings().toc;
         let rects = |paragraph: usize, start: usize, end: usize| {

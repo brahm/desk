@@ -926,7 +926,7 @@ PS-0897	Keys: Objects	Bring forward	Option-Shift-Cmd-F	In	OBJ-24	Ctrl+]	same	tes
 PS-0898	Keys: Objects	Group	Option-Cmd-G	In	OBJ-30	Ctrl+Alt+G	same	test	-	-
 PS-0899	Keys: Objects	Ungroup	Option-Shift-Cmd-G	In	OBJ-30	Ctrl+Shift+Alt+G	same	test	-	-
 PS-0900	Keys: Objects	Select an object inside the group	double click	In	OBJ-30	Double click	same	test	-	B-124 AC-18 and AC-19
-PS-0901	Keys: Objects	Next object of the group	Tab	In	OBJ-30	Tab, inside the group	differs	test	B-277	B-124-arrange AC-19. In a word processing document Pages goes into the text of the shape (read on 24 December 2026), which waits for the text of the objects of a group, in C3
+PS-0901	Keys: Objects	Next object of the group	Tab	In	OBJ-30	Tab, inside the group	same	test	-	B-124-arrange AC-19, B-169 AC-6. In a word processing document it goes into the text of the shape, as Pages does (read on 24 December 2026)
 PS-0902	Keys: Objects	Previous object of the group	Shift-Tab	In	OBJ-30	Shift+Tab, inside the group	same	test	-	B-124 AC-18 and AC-19
 PS-0903	Keys: Objects	Leave the object and select the group	Cmd-Return	In	OBJ-30	Ctrl+Return, or Esc	same	test	-	B-124 AC-18 and AC-19
 PS-0904	Keys: Objects	Lock	Cmd-L	In	OBJ-32	Ctrl+L	same	test	-	-

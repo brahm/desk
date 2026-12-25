@@ -104,7 +104,7 @@ thread_local! {
 }
 
 /// An object inside a placed group, at any depth, as it shows.
-fn member(group: &PlacedObject, id: NodeId) -> Option<PlacedObject> {
+pub(super) fn member(group: &PlacedObject, id: NodeId) -> Option<PlacedObject> {
     group.object.member(id)?;
     let mut members = group.members();
     let at = members
@@ -196,9 +196,10 @@ pub(super) fn hit(
 }
 
 /// The object that a press on a page lands on, as [`hit`] finds it, or
-/// one inside a group: the group that holds the selected objects gives its
-/// own, and a double click, `deeper`, goes into one group more. A locked
-/// group is not entered (B-124 AC-18).
+/// one inside a group: the group that holds the selected objects, or the
+/// one whose text has the cursor, gives its own, and a double click,
+/// `deeper`, goes into one group more. A locked group is not entered
+/// (B-124 AC-18).
 pub(super) fn pressed(
     state: &super::State,
     (page, x, y): (usize, f32, f32),
@@ -208,9 +209,10 @@ pub(super) fn pressed(
     let id = hit(&state.layout, page, x, y, reach, state.selectable)?;
     let objects = &state.layout.pages.get(page)?.objects;
     let mut placed = Cow::Borrowed(objects.iter().find(|o| o.object.id == id)?);
+    let entered = state.objects.first().copied().or(state.edited_box());
     while !placed.object.locked {
-        let inside = |id: &NodeId| placed.object.member(*id).is_some();
-        if !state.objects.first().is_some_and(inside) && !std::mem::take(&mut deeper) {
+        let inside = |id| placed.object.member(id).is_some();
+        if !entered.is_some_and(inside) && !std::mem::take(&mut deeper) {
             break;
         }
         let under = |m: &PlacedObject| m.contains(x, y, reach);

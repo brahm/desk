@@ -37,6 +37,12 @@ pub struct CellSelection {
     pub focus: (u32, u32),
 }
 
+/// Whether the cells of a placed table can be selected.
+// shortcut: not those of a table in a turned group, whose field and frame would show upright over it, until iWork is read on it (D-172).
+pub(super) fn shows_cells(placed: &desk_layout::PlacedObject) -> bool {
+    placed.table.is_some() && placed.object.rotation == 0
+}
+
 impl CellSelection {
     /// The cells, grown to take in whole merged cells (TAB-07).
     pub fn area(&self, table: &Table) -> Area {
@@ -832,12 +838,8 @@ impl TextEditor {
             let selected = state.objects == [id];
             // In its frame: one inside a group may be turned with it.
             let (cx, cy) = placed.to_frame(x, y);
-            // TODO(B-277): the cells of a table inside a group.
-            let cell = placed
-                .table
-                .as_ref()
-                .filter(|_| state.editor.document().objects().holder_of(id).is_none())
-                .and_then(|t| t.cell_at(cx, cy));
+            let cells = placed.table.as_ref().filter(|_| shows_cells(&placed));
+            let cell = cells.and_then(|t| t.cell_at(cx, cy));
             // The data set that a press on the slider or the buttons of
             // an interactive chart shows (W141).
             let controls = placed.chart.as_ref().and_then(|c| c.drawing.controls);

@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Split the layout of a paragraph into its parts (#600)
+
+##### What this changes
+
+The function that lays out a paragraph had about 1,190 lines, in a file of 2,950. It now names its steps, and each step is in a module of desk-text (B-202).
+
+- `list_label` lays out the label of a list item and puts it on its first line.
+- `measured` has the clusters of the shaped text, how wide a piece of it is, and where a line may end.
+- `line_tabs` has the ruler of tabs, where each tab goes, and its leader.
+- `breaking` chooses where each line ends and how far it is from the next.
+- `describing` turns a broken line into glyph runs, decorations and places for the cursor. `justify` spreads the letters of a justified line, and `annotations` has the marks and readings.
+- `metrics`, `font_measures` and `kept` have the heights of lines, what is measured once of each font, and the paragraphs kept laid out.
+
+`layout.rs` keeps the text system and has about 690 lines. The names that the crate exports are the same, and nothing changes for who uses the apps.
+
+##### Inventory rows and decisions
+
+- B-202 is closed: the editor, what it does to objects, what is drawn on a page and the layout of a paragraph are in parts.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The 163 documents of the corpus were made into PDFs before and after. Every drawn page is the same, byte by byte. Only the time of each file differs.
+- The unit tests of `desk-text` and `desk-layout`, the 13 interface tests, the 60 scenarios of the Writer and the test of random actions pass here. One scenario of the 60, `document_controls`, failed with the others running and passed alone.
+- Clippy, with Rust 1.100 and 1.101, the documentation and the checks of the kit pass too.
+
+##### Risk of merging
+
+Low. The parts were cut from the old function with their comments, and the layout of every document of the corpus did not change.
+
+##### Left undone
+
+Nothing of B-202.
+
+##### Records updated
+
+The backlog, with B-202 done.
+
 #### Split what is drawn on a page into its parts (#599)
 
 ##### What this changes
