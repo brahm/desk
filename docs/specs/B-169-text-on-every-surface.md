@@ -37,8 +37,42 @@ The reference is the reading of Pages and Keynote 16.0 of 24 December
   a double click edits one. A table in a turned group is only selected as
   an object.
 
+## Links to sheets and slides (T154, S202)
+
+The reference is the popover of the link of Numbers 16.0 (NS-1734 to
+NS-1740), read on 17 December 2026, the Add Link menu of Keynote 16.0
+(KS-0178 to KS-0183), and the
+[guide of Keynote](https://support.apple.com/guide/keynote/add-links-tan1e9acbc5/mac).
+
+- AC-8. Link To offers the kinds that the document has, in their order:
+  Webpage, Email Message, Phone Number and Sheet in a spreadsheet; Slide,
+  Webpage, Email Message and Phone Number in a presentation. A text
+  document keeps its six kinds. A new link is to a web page, and in a
+  presentation to the next slide, the first kind of its menu.
+- AC-9. Sheet lists the sheets by their names, and choosing one links at
+  once. The link follows the sheet when it is renamed, moved, or when
+  others come and go, and goes away with it. A saved spreadsheet keeps it
+  as the standard address of the sheet, which LibreOffice follows.
+- AC-10. Slide lists Next Slide, Previous Slide, First Slide, Last Slide,
+  Last Slide Viewed and Exit Slideshow, and then each slide by its number.
+  A link to a slide by its number follows the slide as AC-9 says. On an
+  object, a saved presentation keeps the link as the standard action of a
+  click.
+- AC-11. Follow Link, and a click on a link of the text, show the sheet or
+  the slide. The next and the previous slide count from the one in sight.
+  Last Slide Viewed and Exit Slideshow belong to the slideshow (S4), and
+  ring the bell while the document is edited, as does a place that is not
+  there. The tooltip of the link names the place.
+- AC-12. A link that the document does not offer, as a bookmark in a
+  spreadsheet, shows its address and stays as it is until it is changed.
+
+A click on a link opens it, and does not open the popover that iWork opens
+first (D-030).
+
 ## Not known
 
 How iWork 16.0 shows the text of a turned object while it is edited, and
 the cells of a table in a turned group, was not read. Both are on the list
-of the next reading on the Mac.
+of the next reading on the Mac, with the places that the Slide link of
+Keynote 16.0 lists: whether it still has Last Slide Viewed and Exit
+Slideshow, which Keynote '09 has (B-160, D-173).

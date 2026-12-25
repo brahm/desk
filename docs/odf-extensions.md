@@ -1439,7 +1439,21 @@ the link and cannot follow it.
   is followed as an address outside the document, after asking.
 - `desk:slide/N`, or `desk:slide/` with `next`, `previous`, `first`,
   `last`, `last-viewed` or `exit`, goes to a slide of a presentation,
-  which only Desk Slides follows (IOP-32).
+  which only a presentation follows (IOP-32).
+
+A link to a sheet or to a slide by its number needs none of these: ODF has
+a place for it (T154, S202).
+
+- A spreadsheet writes the address of the sheet, as `#Costs` with the
+  characters of a URI escaped. The reader also takes the forms of
+  LibreOffice, `#$Costs.A1` and `#'My Costs'.A1`; the cell of such an
+  address is dropped, as Desk links to a whole sheet.
+- A presentation writes the name of the slide, `#page3`. The link of an
+  object to a slide by its place is the action of a click, an
+  `office:event-listeners` with `presentation:action`. LibreOffice keeps
+  all of them but `last-visited-page`, which it drops. A link of the text
+  has no action in ODF, so it stays a `desk:slide/…` address. An action of
+  another kind, such as one that runs a program, is not read.
 
 ## Extensions the new target needs
 

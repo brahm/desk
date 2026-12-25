@@ -271,7 +271,7 @@ T145	numbers	Started	C3	SF-40	Text	2	0	0	2	adjust	The app does not use it yet, s
 T146	numbers	Started	C3	SF-44	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Special characters, accents
 T147	numbers	Started	C3	SF-44	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Date, file name, page number
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
-T154	numbers	Started	C3	SF-43	Text	4	2	0	16	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-139	Links on text and objects
+T154	numbers	Started	C3	SF-43	Text	8	2	0	12	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-139	Links on text and objects
 T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
 T156	numbers	Done	C2	SF-26	Canvas	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
 T157	numbers	Done	C2	SF-26	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
@@ -392,6 +392,7 @@ S131	keynote	Started	C5	SF-57	Chart	0	0	1	13	adjust	The app does not use it yet,
 S132	keynote	Started	C5	SF-56	Chart	1	2	0	31	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
 S134	keynote	Started	C5	SF-56	Chart	0	0	1	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-161	3D scene (light, angle)
 S135	keynote	Partial	S3	SF-65	Slides	0	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Where it is set up
+S202	keynote	Started	C3	SF-43	Text	0	0	2	15	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-160	Links on text and objects (in both)
 S158	keynote	Done	C3	SF-45	Text	11	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Comments
 S159	keynote	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Author name and color
 S160	keynote	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Review highlight

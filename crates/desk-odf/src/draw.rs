@@ -4,7 +4,9 @@
 //! Drawing objects: frames with pictures or text boxes, shapes, lines and
 //! groups (`draw:` elements), and the properties of their graphic styles.
 
-use crate::ns::{DESK, DRAW, FO, LOEXT, STYLE, SVG, TEXT, XLINK, XML};
+use crate::ns::{
+    DESK, DRAW, FO, LOEXT, OFFICE, PRESENTATION, SCRIPT, STYLE, SVG, TEXT, XLINK, XML,
+};
 use crate::text::Paragraph;
 use crate::units::{Color, Length, decimal, parse_percent};
 use crate::xml::{Element, Writer};
@@ -501,6 +503,10 @@ pub struct DrawObject {
     /// `xlink:href` of the `draw:a` around the object: where a click on
     /// it goes (W102).
     pub link: Option<String>,
+    /// `presentation:action` of the `presentation:event-listener` of a
+    /// click on the object, as `next-page`, or `show` for the slide that
+    /// `link` names (S202).
+    pub action: Option<String>,
     /// `desk:keep-proportions`: Constrain Proportions, when it is not what
     /// the kind of the object starts with (odf-extensions.md).
     pub keep_proportions: Option<bool>,
@@ -564,6 +570,7 @@ impl DrawObject {
             moved_from: None,
             annotations: Vec::new(),
             link: None,
+            action: None,
             placeholder: None,
             placeholder_tag: None,
             placeholder_filled: false,
@@ -1104,7 +1111,7 @@ fn draw_object_at(
         let mut object = e
             .elements()
             .find_map(|child| draw_object_at(child, paragraph, depth + 1))?;
-        object.link = link;
+        object.link = link.or(object.link);
         return Some(object);
     }
     let kind = match e.name.local.as_str() {
@@ -1319,6 +1326,14 @@ fn draw_object_at(
     } else {
         Vec::new()
     };
+    // What a click on it does, of the events that it answers (S202).
+    let listener = e.child(OFFICE, "event-listeners").and_then(|events| {
+        let mut listeners = events.children_named(PRESENTATION, "event-listener");
+        listeners.find(|l| {
+            let event = l.attr(SCRIPT, "event-name").unwrap_or_default();
+            event.rsplit(':').next() == Some("click")
+        })
+    });
     let (contour, contour_parts) = match e.child(DRAW, "contour-polygon") {
         Some(polygon) => (contour_polygon(polygon), Vec::new()),
         None => {
@@ -1358,7 +1373,8 @@ fn draw_object_at(
             .filter(|c| c.name.is(DESK, "annotation"))
             .map(crate::read::read_annotation)
             .collect(),
-        link: None,
+        link: listener.and_then(|l| l.attr(XLINK, "href").map(str::to_owned)),
+        action: listener.and_then(|l| l.attr(PRESENTATION, "action").map(str::to_owned)),
         keep_proportions: match e.attr(DESK, "keep-proportions") {
             Some("true") => Some(true),
             Some("false") => Some(false),
@@ -1504,8 +1520,9 @@ pub(crate) fn write_draw_object(
     object: &DrawObject,
     paragraph: &dyn Fn(&mut Writer, &Paragraph),
 ) {
-    // A linked object goes in a `draw:a` (W102).
-    if let Some(link) = &object.link {
+    // A linked object goes in a `draw:a` (W102), but one that goes to a
+    // slide, which a listener inside it answers (S202).
+    if let Some(link) = object.link.as_ref().filter(|_| object.action.is_none()) {
         w.start("draw:a")
             .attr("xlink:type", "simple")
             .attr("xlink:href", link);
@@ -1514,6 +1531,25 @@ pub(crate) fn write_draw_object(
     } else {
         write_shape(w, object, paragraph);
     }
+}
+
+/// Writes what a click on an object of a slide does (S202).
+fn write_listener(w: &mut Writer, object: &DrawObject) {
+    let Some(action) = &object.action else {
+        return;
+    };
+    w.start("office:event-listeners")
+        .start("presentation:event-listener")
+        .attr("script:event-name", "dom:click")
+        .attr("presentation:action", action);
+    if let Some(link) = &object.link {
+        w.attr("xlink:href", link)
+            .attr("xlink:type", "simple")
+            .attr("xlink:show", "embed")
+            .attr("xlink:actuate", "onRequest");
+    }
+    w.end();
+    w.end();
 }
 
 fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writer, &Paragraph)) {
@@ -1655,6 +1691,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             path,
             desk_shape,
         } => {
+            write_listener(w, object);
             // The text comes before the geometry.
             for p in &object.text {
                 paragraph(w, p);
@@ -1687,6 +1724,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                 w.end();
             }
             // After the content of the frame, before its contour.
+            write_listener(w, object);
             if let Some(description) = description {
                 w.text_element("svg:desc", description);
             }
@@ -1782,6 +1820,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                     .end();
             }
             // After the content of the frame, before its contour.
+            write_listener(w, object);
             if let Some(description) = description {
                 w.text_element("svg:desc", description);
             }
@@ -1817,6 +1856,13 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
             }
             w.end();
         }
+    }
+    // Those wrote it before their text or their description.
+    if !matches!(
+        object.kind,
+        DrawKind::CustomShape { .. } | DrawKind::Image { .. } | DrawKind::Media { .. }
+    ) {
+        write_listener(w, object);
     }
     if let Some(contour) = object
         .contour

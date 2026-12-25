@@ -32,6 +32,10 @@ pub const TABLE: &str = "urn:oasis:names:tc:opendocument:xmlns:table:1.0";
 pub const DRAW: &str = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
 /// `presentation:`, of the slides of a presentation.
 pub const PRESENTATION: &str = "urn:oasis:names:tc:opendocument:xmlns:presentation:1.0";
+/// `script`: the names of the events that a listener answers.
+pub const SCRIPT: &str = "urn:oasis:names:tc:opendocument:xmlns:script:1.0";
+/// `dom`: the events themselves, as `dom:click`.
+pub const DOM: &str = "http://www.w3.org/2001/xml-events";
 /// `config:`, in `settings.xml`.
 pub const CONFIG: &str = "urn:oasis:names:tc:opendocument:xmlns:config:1.0";
 

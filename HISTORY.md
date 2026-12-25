@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Type in the text of an object inside a group (B-277) (#601)
 * Split the layout of a paragraph into its parts (#600)
 * Split what is drawn on a page into its parts (#599)
 * Split what the editor does to objects into its parts (#598)

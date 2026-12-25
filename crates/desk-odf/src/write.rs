@@ -47,6 +47,8 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("xmlns:table", ns::TABLE)
         .attr("xmlns:chart", ns::CHART)
         .attr("xmlns:presentation", ns::PRESENTATION)
+        .attr("xmlns:script", ns::SCRIPT)
+        .attr("xmlns:dom", ns::DOM)
         .attr("xmlns:officeooo", ns::OFFICEOOO)
         .attr("xmlns:desk", ns::DESK)
         .attr("office:version", VERSION);

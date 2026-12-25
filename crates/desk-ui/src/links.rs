@@ -1,15 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! What a link points to (EST-25), as Pages' Link inspector offers it: a
-//! web page, an e-mail message with its subject, a phone number (W102),
-//! another document, at one of its bookmarks if wanted, or a bookmark of
-//! this document. Each is kept as the text of a URI.
+//! What a link points to (EST-25), as the link popover of iWork offers it:
+//! a web page, an e-mail message with its subject, a phone number (W102),
+//! another document, at one of its bookmarks if wanted, a bookmark or a
+//! page of this document, a sheet (T154) or a slide (S202). Each is kept as
+//! the text of a URI.
 //!
-//! Some links only work in one app, such as going to a slide in Keynote
-//! (IOP-32). They are kept as `desk:slide/…` URIs, so that text copied
-//! between the apps keeps them, and the other apps show what they do
-//! without following them.
+//! The links to a slide by its place, as the next one, only work in a
+//! presentation (IOP-32). They are kept as `desk:slide/…` URIs, so that
+//! text copied between the apps keeps them, and the other documents show
+//! what they do without following them.
 
 use crate::preferences::OpenLinks;
 use gtk::gio::prelude::FileExt;
@@ -41,11 +42,75 @@ pub enum Target {
     },
     /// A bookmark of this document.
     Bookmark(String),
-    /// A page of this page layout document, by its number from 1, which
-    /// the link follows when pages move (W102, B-079).
+    /// A page of this page layout document, a sheet or a slide, by its
+    /// number from 1, which the link follows when they move (W102, B-079,
+    /// T154, S202).
     Page(u32),
-    /// A slide of the presentation, which only Desk Slides follows.
+    /// A slide of the presentation by its place, which only a presentation
+    /// follows.
     Slide(Slide),
+}
+
+/// The kinds of link that a document offers, each by the rows that name
+/// its place.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    /// A web page.
+    Web,
+    /// An e-mail message.
+    Email,
+    /// A phone number.
+    Phone,
+    /// Another document.
+    Document,
+    /// A bookmark of the text.
+    Bookmark,
+    /// A page of a page layout document.
+    Page,
+    /// A sheet of a spreadsheet.
+    Sheet,
+    /// A slide of a presentation.
+    Slide,
+}
+
+impl Kind {
+    /// The kinds of a document, in the order in which Pages, Numbers and
+    /// Keynote 16.0 list theirs (B-169 AC-8).
+    pub fn of(document: &desk_model::Document) -> &'static [Self] {
+        if document.is_spreadsheet() {
+            &[Self::Web, Self::Email, Self::Phone, Self::Sheet]
+        } else if document.is_presentation() {
+            &[Self::Slide, Self::Web, Self::Email, Self::Phone]
+        } else {
+            &[
+                Self::Web,
+                Self::Email,
+                Self::Phone,
+                Self::Document,
+                Self::Bookmark,
+                Self::Page,
+            ]
+        }
+    }
+
+    /// Its name in the list of the kinds.
+    pub fn name(self) -> String {
+        match self {
+            Self::Web => tr("Webpage"),
+            Self::Email => tr("Email Message"),
+            Self::Phone => tr("Phone Number"),
+            Self::Document => tr("Document"),
+            Self::Bookmark => tr("Bookmark"),
+            Self::Page => tr("Page"),
+            Self::Sheet => tr("Sheet"),
+            Self::Slide => tr("Slide"),
+        }
+    }
+
+    /// Whether its place is chosen in a list, and not typed.
+    pub fn is_listed(self) -> bool {
+        matches!(self, Self::Sheet | Self::Slide)
+    }
 }
 
 /// The slide that a link of a presentation goes to, as Keynote's Link
@@ -68,8 +133,9 @@ pub enum Slide {
     Exit,
 }
 
-/// The words of `desk:slide/…` links, with their slides.
-const SLIDES: [(&str, Slide); 6] = [
+/// The words of `desk:slide/…` links, with their slides, in the order in
+/// which the list of a link has them, before each slide by its number.
+pub const SLIDES: [(&str, Slide); 6] = [
     ("next", Slide::Next),
     ("previous", Slide::Previous),
     ("first", Slide::First),
@@ -79,6 +145,19 @@ const SLIDES: [(&str, Slide); 6] = [
 ];
 
 impl Slide {
+    /// Its name in the list of the slides that a link can go to.
+    pub fn name(self) -> String {
+        match self {
+            Self::Number(n) => tr("Slide {n}").replace("{n}", &n.to_string()),
+            Self::Next => tr("Next Slide"),
+            Self::Previous => tr("Previous Slide"),
+            Self::First => tr("First Slide"),
+            Self::Last => tr("Last Slide"),
+            Self::LastViewed => tr("Last Slide Viewed"),
+            Self::Exit => tr("Exit Slideshow"),
+        }
+    }
+
     /// What the link does, for the apps that do not follow it.
     pub fn describe(self) -> String {
         match self {
@@ -255,18 +334,19 @@ impl Target {
         }
     }
 
-    /// Its place among the kinds, in the order the Inspector offers
-    /// them.
-    pub fn kind(&self) -> u32 {
+    /// Its kind among those of a document, when the document has it.
+    pub fn kind(&self, kinds: &[Kind]) -> Option<Kind> {
+        let has = |kind: &Kind| kinds.contains(kind);
         match self {
-            Self::Web(_) => 0,
-            Self::Email { .. } => 1,
-            Self::Phone(_) => 2,
-            Self::Document { .. } => 3,
-            Self::Bookmark(_) => 4,
-            Self::Page(_) => 5,
-            Self::Slide(_) => 6,
+            Self::Web(_) => Some(Kind::Web),
+            Self::Email { .. } => Some(Kind::Email),
+            Self::Phone(_) => Some(Kind::Phone),
+            Self::Document { .. } => Some(Kind::Document),
+            Self::Bookmark(_) => Some(Kind::Bookmark),
+            Self::Page(_) => [Kind::Page, Kind::Sheet, Kind::Slide].into_iter().find(has),
+            Self::Slide(_) => Some(Kind::Slide),
         }
+        .filter(has)
     }
 }
 
@@ -457,7 +537,8 @@ mod tests {
             Target::parse("tel:+55113456-7890"),
             Target::Phone("+55113456-7890".into())
         );
-        assert_eq!(target.kind(), 2);
+        let kinds = Kind::of(&desk_model::Document::new_word_processing());
+        assert_eq!(target.kind(kinds), Some(Kind::Phone));
         // Its parameters stay as they are.
         let extension = Target::parse("tel:+1-555-1234;ext=99");
         assert_eq!(extension.link(), "tel:+1-555-1234;ext=99");
@@ -510,7 +591,15 @@ mod tests {
         let target = Target::parse("desk:page/3");
         assert_eq!(target, Target::Page(3));
         assert_eq!(target.link(), "desk:page/3");
-        assert_eq!(target.kind(), 5);
+        // In a spreadsheet or a presentation it is a sheet or a slide.
+        use desk_model::Document;
+        for (document, kind) in [
+            (Document::new_word_processing(), Kind::Page),
+            (Document::new_spreadsheet("Sheet", "Table"), Kind::Sheet),
+            (Document::new_presentation(), Kind::Slide),
+        ] {
+            assert_eq!(target.kind(Kind::of(&document)), Some(kind));
+        }
         // A page that no number names is an address like another.
         assert_eq!(
             Target::parse("desk:page/0"),

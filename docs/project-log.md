@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Type in the text of an object inside a group (B-277) (#601)
+
+##### What this changes
+
+The text of an object inside a group is typed in place, on a page, a sheet and a slide. It opens part 4 of phase C3, the text on every surface.
+
+- A double click on a text box or a shape selected inside a group puts the cursor in its text. Return does the same, and Escape goes back to the object, still inside the group. Before, nothing happened.
+- Find, Replace All, the spelling and the ruler reach the text of the objects inside groups.
+- A click selects the cells of a table inside a group, and a double click edits one.
+- In a word processing document, Tab goes into the text of an object of a group. Elsewhere it goes to the next object of the group.
+- An object that shows turned stands upright while its text is typed in, and turns back after. Before, the cursor stood where the text would be without the turn. This was so for a text box turned by itself too. What is printed or saved in the meantime keeps it turned.
+
+##### Inventory rows and decisions
+
+- B-277 is closed. It is part of B-169, which stays open for the rest of part 4.
+- The new page `docs/specs/B-169-text-on-every-surface.md` has the criteria (AC-1 to AC-7), and each pull request of the part adds its own.
+- PS-0901 of the survey of Pages is now the same as in Pages.
+
+##### Decisions assumed
+
+- D-172: a turned object stands upright while its text is typed in. The cells of a table in a turned group are not selected. How iWork 16.0 does either was not read, and both are on the list of the next reading on the Mac.
+
+##### How it was tested
+
+- Six tests run the double click, typing, Undo, the turn, Tab, the cells, Find and Replace All. All but the one of Tab in a word processing document run on a page, a sheet and a slide.
+- The unit tests of `desk-ui` and `desk-model` pass here, and so does the test of random actions, with 100 documents in each app.
+- Clippy, with Rust 1.100 and 1.101, and the checks of the kit pass too.
+
+##### Risk of merging
+
+Low to medium. It changes where the cursor goes on a click over a group, and how a turned object shows while its text is edited.
+
+##### Left undone
+
+- The cells of a table in a turned group, until iWork is read on it (D-172).
+- Links, Find and Replace in cells and notes, and the keys and menus of text come in the next pull requests of the part.
+
+##### Records updated
+
+The specification, the decisions, the survey of Pages, the backlog, and the records of the pull request before.
+
 #### Split the layout of a paragraph into its parts (#600)
 
 ##### What this changes

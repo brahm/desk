@@ -1249,10 +1249,10 @@ NS-1732	Context menu: a style thumbnail	Object style, on a movie: Apply Movie St
 NS-1733	Context menu: a style thumbnail	Object style: the + after the last style; dragging to reorder	-	In	NXVI-77 T169	added	C2	The button New Style from Selection after the last style	differs	test	B-300	The samples do not change their order (B-300, C3)
 NS-1734	Link popover	A click on a text link, or on the round arrow badge at the lower right corner of an object with a link, opens a popover with the address, Edit and Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
 NS-1735	Link popover	Edit, and Add Link, show the popover of the link: Display (a text link alone), the Link menu (Webpage, Email, Phone Number, Sheet) and Remove	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
-NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
-NS-1737	Link popover	Email: To; Subject, optional; Compose Email	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
-NS-1738	Link popover	Phone Number: Number; Call	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
-NS-1739	Link popover	Sheet: the Sheet menu, with the sheets of the spreadsheet; Go to Sheet	-	In	NOBJ-06 NXVI-65 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
+NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Address, and Follow Link
+NS-1737	Link popover	Email: To; Subject, optional; Compose Email	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: To, Subject, and Follow Link
+NS-1738	Link popover	Phone Number: Number; Call	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Phone Number, and Follow Link
+NS-1739	Link popover	Sheet: the Sheet menu, with the sheets of the spreadsheet; Go to Sheet	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Sheet, with the sheets by name, and Follow Link
 NS-1740	Link popover	A text link takes the character style Link, underlined	-	In	NOBJ-06 NXVI-58 T139 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
 NS-1187	Comments	Insert > Comment opens a balloon beside the cell: the name of the author in the colour of the author, the text and Done	-	In	NCEL-11 T092 T174	mapped	C3	The balloon beside it: the name of the author in their color, the text, Cancel and Done	same	test	-	-
 NS-1188	Comments	The cell with a comment has a marker at its corner	-	In	NCEL-11 T092 T174	mapped	C3	A triangle at the top right corner, in the color of the author	same	test	-	D-151

@@ -34,6 +34,7 @@ use crate::sections;
 
 mod changes;
 mod comments;
+mod links;
 pub(crate) mod objects;
 mod sheets;
 mod slides;
@@ -323,6 +324,8 @@ fn spreadsheet(
     let mut document = import_text(&pages)?.into_spreadsheet(&names, sheet);
     let sheets = source.sheets.iter().flatten();
     comments::import_on_surfaces(&mut document, sheets.map(|s| &s.annotations[..]))?;
+    let names: Vec<Option<&str>> = names.iter().map(|name| Some(name.as_str())).collect();
+    links::numbered(&mut document, &names)?;
     Ok((document, cells))
 }
 
@@ -338,6 +341,9 @@ pub fn import_presentation(source: &odf::TextDocument) -> Result<Document, Filte
     let mut document = import(&slides::as_pages(source))?.into_presentation(&slides);
     let slides = source.slides.iter().flatten();
     comments::import_on_surfaces(&mut document, slides.map(|s| &s.annotations[..]))?;
+    let slides = source.slides.iter().flatten();
+    let names: Vec<Option<&str>> = slides.map(|s| s.name.as_deref()).collect();
+    links::numbered(&mut document, &names)?;
     Ok(document)
 }
 
@@ -4750,6 +4756,7 @@ fn odf_view(view: desk_model::ViewSettings) -> odf::ViewSettings {
 
 /// Builds an ODF text document from a document.
 pub fn export(document: &Document) -> odf::TextDocument {
+    let document = &*links::named(document);
     let settings = document.text_settings();
     let styles = document.styles();
     let default = styles.default_paragraph();

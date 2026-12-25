@@ -540,3 +540,64 @@ fn sf13_ac8_many_small_ranges_pay_for_their_tables() {
         document.objects().len()
     );
 }
+
+/// T154 (B-169 AC-9): a link to a sheet has the name of the sheet in the
+/// file, and follows the sheet in the document.
+#[test]
+fn t154_the_links_to_sheets_come_back() {
+    let mut editor = Editor::new(spreadsheet());
+    let sheets = |editor: &Editor| -> Vec<NodeId> {
+        let sheets = editor.document().sheets().unwrap();
+        sheets.iter().map(|s| s.id).collect()
+    };
+    let second = sheets(&editor)[1];
+    let shape = editor.document().sheet_objects(second)[2].id;
+    let link = |document: &Document| {
+        let mut linked = document.objects().iter().filter_map(|o| o.link.clone());
+        linked.next().map(|l| l.to_string())
+    };
+    editor
+        .edit("Link", |edit| {
+            edit.rename_sheet(second, "Costs of 100%")?;
+            edit.set_object_links(&[shape], Some("desk:page/2".into()))
+        })
+        .unwrap();
+    let bytes = write_ods_with_thumbnail(editor.document(), None).unwrap();
+    keep("links.ods", &bytes);
+    let source = odf::read_ods_document(&bytes).unwrap();
+    let shapes = source.sheets.as_ref().unwrap()[1].shapes.iter();
+    let written: Vec<&str> = shapes.filter_map(|s| s.link.as_deref()).collect();
+    assert_eq!(written, ["#Costs%20of%20100%25"]);
+    let mut editor = Editor::new(read_ods(&bytes, "Sheet", "Table").unwrap());
+    assert_eq!(link(editor.document()).as_deref(), Some("desk:page/2"));
+    // It follows the sheet when it moves, when one comes in before it and
+    // when one goes.
+    let sheet = sheets(&editor)[1];
+    editor.edit("Move", |e| e.move_sheet(sheet, 0)).unwrap();
+    assert_eq!(link(editor.document()).as_deref(), Some("desk:page/1"));
+    let other = sheets(&editor)[1];
+    editor.edit("Move", |e| e.move_sheet(other, 0)).unwrap();
+    editor.edit("Delete", |e| e.delete_sheet(other)).unwrap();
+    assert_eq!(link(editor.document()).as_deref(), Some("desk:page/1"));
+}
+
+/// T154: the address of a cell that another program links to goes to its
+/// sheet, and one that names no sheet stays as it is.
+#[test]
+fn t154_the_links_of_another_program_go_to_the_sheet() {
+    let linked = |href: &str| {
+        let content = format!(
+            r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"><office:body><office:spreadsheet>
+<table:table table:name="Plan"><table:shapes><draw:a xlink:href="{href}"><draw:rect svg:x="1cm" svg:y="1cm" svg:width="2cm" svg:height="2cm"/></draw:a></table:shapes><table:table-row><table:table-cell/></table:table-row></table:table>
+<table:table table:name="May's costs"><table:table-row><table:table-cell/></table:table-row></table:table>
+</office:spreadsheet></office:body></office:document-content>"#
+        );
+        let read = read_ods(&package(&content), "Sheet", "Table").unwrap();
+        let mut links = read.objects().iter().filter_map(|o| o.link.clone());
+        links.next().map(|l| l.to_string()).unwrap()
+    };
+    assert_eq!(linked("#Plan"), "desk:page/1");
+    assert_eq!(linked("#$Plan.B2"), "desk:page/1");
+    assert_eq!(linked("#'May''s costs'.A1"), "desk:page/2");
+    assert_eq!(linked("#Nowhere"), "#Nowhere");
+}

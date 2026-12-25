@@ -2,11 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Links to a page of a page layout document, the Page of Format > Add
-//! Link of Pages 15.4 (W102, B-079). The pages have no names, so a link
-//! keeps the number of its page, as `desk:page/3`, and the edits that add,
-//! take out or move pages number the links again, as they do the objects
-//! on the pages: a link goes on pointing to the same page. A link to a
-//! page that is taken out goes with it.
+//! Link of Pages 15.4 (W102, B-079), and to a sheet or a slide, the Sheet
+//! and the Slide of Numbers and Keynote (T154, S202). A link keeps the
+//! number of its page, sheet or slide, as `desk:page/3`, and the edits that
+//! add, take out or move them number the links again, as they do the
+//! objects on the pages: a link goes on pointing to the same one. A link
+//! to one that is taken out goes with it.
 
 use std::sync::Arc;
 
@@ -29,6 +30,10 @@ pub fn linked_page(link: &str) -> Option<u32> {
     number.checked_sub(1)
 }
 
+/// The new address of a link: `None` when it stays as it is, and
+/// `Some(None)` when it goes away.
+type Map<'a> = &'a dyn Fn(&str) -> Option<Option<Arc<str>>>;
+
 /// A link numbered again: `None` when it is not a link to a page or keeps
 /// its page, `Some(None)` when its page is gone.
 fn renumbered(link: &str, to: &dyn Fn(u32) -> Option<u32>) -> Option<Option<Arc<str>>> {
@@ -40,12 +45,9 @@ fn renumbered(link: &str, to: &dyn Fn(u32) -> Option<u32>) -> Option<Option<Arc<
     }
 }
 
-/// A paragraph with the links of its text numbered again; `None` when
+/// A paragraph with the links of its text changed by `to`; `None` when
 /// none changes.
-fn renumbered_paragraph(
-    paragraph: &Paragraph,
-    to: &dyn Fn(u32) -> Option<u32>,
-) -> Result<Option<Paragraph>, ModelError> {
+fn mapped_paragraph(paragraph: &Paragraph, to: Map<'_>) -> Result<Option<Paragraph>, ModelError> {
     let mut changed = false;
     let runs: Vec<Run> = paragraph
         .runs()
@@ -56,7 +58,7 @@ fn renumbered_paragraph(
                 .link
                 .as_ref()
                 .and_then(|l| l.as_deref())
-                .and_then(|l| renumbered(l, to));
+                .and_then(to);
             if let Some(link) = new {
                 run.attrs.link = link.map(Some);
                 changed = true;
@@ -76,16 +78,16 @@ fn renumbered_paragraph(
     .map(Some)
 }
 
-/// Paragraphs with the links of their text numbered again; `None` when
+/// Paragraphs with the links of their text changed by `to`; `None` when
 /// none changes.
-fn renumbered_paragraphs<'a>(
+fn mapped_paragraphs<'a>(
     paragraphs: impl Iterator<Item = &'a Paragraph>,
-    to: &dyn Fn(u32) -> Option<u32>,
+    to: Map<'_>,
 ) -> Result<Option<Vec<Paragraph>>, ModelError> {
     let mut changed = false;
     let mut new = Vec::new();
     for paragraph in paragraphs {
-        match renumbered_paragraph(paragraph, to)? {
+        match mapped_paragraph(paragraph, to)? {
             Some(p) => {
                 changed = true;
                 new.push(p);
@@ -96,15 +98,13 @@ fn renumbered_paragraphs<'a>(
     Ok(changed.then_some(new))
 }
 
-/// An object with its links, and those of its text and of the objects of
-/// its group, numbered again; `None` when none changes.
-fn renumbered_object(
-    object: &Object,
-    to: &dyn Fn(u32) -> Option<u32>,
-) -> Result<Option<Object>, ModelError> {
+/// An object with its links, and those of its text, its title and its
+/// caption, and of the objects of its group, changed by `to`; `None` when
+/// none changes.
+fn mapped_object(object: &Object, to: Map<'_>) -> Result<Option<Object>, ModelError> {
     let mut changed = false;
     let mut object = object.clone();
-    if let Some(link) = object.link.as_deref().and_then(|l| renumbered(l, to)) {
+    if let Some(link) = object.link.as_deref().and_then(to) {
         object.link = link;
         changed = true;
     }
@@ -112,7 +112,7 @@ fn renumbered_object(
         let mut inner = Vec::with_capacity(objects.len());
         let mut inner_changed = false;
         for o in objects.iter() {
-            match renumbered_object(o, to)? {
+            match mapped_object(o, to)? {
                 Some(o) => {
                     inner_changed = true;
                     inner.push(o);
@@ -126,29 +126,49 @@ fn renumbered_object(
         }
     }
     if let Some(text) = object.text_box_mut()
-        && let Some(paragraphs) = renumbered_paragraphs(text.paragraphs.iter(), to)?
+        && let Some(paragraphs) = mapped_paragraphs(text.paragraphs.iter(), to)?
     {
         text.paragraphs = paragraphs.into();
         changed = true;
+    }
+    if let Some(captions) = &object.captions {
+        let mut captions = crate::Captions::clone(captions);
+        let mut captions_changed = false;
+        for caption in [&mut captions.title, &mut captions.caption] {
+            if let Some(paragraphs) = mapped_paragraphs(caption.paragraphs.iter(), to)? {
+                caption.paragraphs = paragraphs.into();
+                captions_changed = true;
+            }
+        }
+        if captions_changed {
+            object.captions = Some(Arc::new(captions));
+            changed = true;
+        }
     }
     Ok(changed.then_some(object))
 }
 
 impl Edit {
-    /// Numbers the links to pages, and the guides, again after the pages
-    /// changed: `to` gives the new number of each page, counted from 0, or
-    /// `None` for a page taken out. The text of the document, its headers, footers and
-    /// notes, the objects with their text and the objects of groups, and
-    /// the objects of the page templates have them.
+    /// Numbers the links to pages, and the guides, again after the pages,
+    /// the sheets or the slides changed: `to` gives the new number of each
+    /// one, counted from 0, or `None` for one taken out.
     pub(crate) fn follow_pages(
         &mut self,
         to: impl Fn(u32) -> Option<u32>,
     ) -> Result<(), ModelError> {
-        let to: &dyn Fn(u32) -> Option<u32> = &to;
-        self.renumber_guides(to)?;
+        self.renumber_guides(&to)?;
+        self.map_links(&|link| renumbered(link, &to))
+    }
+
+    /// Gives the links of the document other addresses: `to` gives the one
+    /// of each link, `None` for one that stays as it is, and `Some(None)`
+    /// for one that goes away. The text of the document, its headers,
+    /// footers and notes, the objects with their text and the objects of
+    /// groups, and the objects of the page templates have them.
+    pub fn map_links(&mut self, to: Map<'_>) -> Result<(), ModelError> {
         let mut objects = Vec::new();
         for object in self.document().objects().iter() {
-            if let Some(object) = renumbered_object(object, to)? {
+            if let Some(object) = mapped_object(object, to)? {
                 objects.push(object);
             }
         }
@@ -159,7 +179,7 @@ impl Edit {
             .document()
             .body()
             .iter()
-            .filter(|p| matches!(renumbered_paragraph(p, to), Ok(Some(_))))
+            .filter(|p| matches!(mapped_paragraph(p, to), Ok(Some(_))))
             .map(|p| (p.id(), p.len()))
             .collect();
         for (id, len) in body {
@@ -169,7 +189,7 @@ impl Edit {
                     .link
                     .as_ref()
                     .and_then(|l| l.as_deref())
-                    .and_then(|l| renumbered(l, to));
+                    .and_then(to);
                 if let Some(link) = new {
                     run.attrs.link = link.map(Some);
                 }
@@ -183,7 +203,7 @@ impl Edit {
             .collect();
         for section in sections {
             for place in crate::MarginPlace::ALL {
-                let new = renumbered_paragraphs(
+                let new = mapped_paragraphs(
                     self.document()
                         .section_headers_footers(section)
                         .get(place)
@@ -197,7 +217,7 @@ impl Edit {
         }
         let notes: Vec<crate::Note> = self.document().notes().iter().cloned().collect();
         for note in notes {
-            if let Some(paragraphs) = renumbered_paragraphs(note.paragraphs.iter(), to)? {
+            if let Some(paragraphs) = mapped_paragraphs(note.paragraphs.iter(), to)? {
                 let id = note.id;
                 self.set_note(
                     id,
@@ -212,7 +232,7 @@ impl Edit {
         let mut changed = false;
         for template in templates.templates.iter_mut() {
             for object in &mut template.objects {
-                if let Some(new) = renumbered_object(object, to)? {
+                if let Some(new) = mapped_object(object, to)? {
                     *object = new;
                     changed = true;
                 }
@@ -232,7 +252,7 @@ pub(crate) fn renumber_objects(
     to: &dyn Fn(u32) -> Option<u32>,
 ) -> Result<(), ModelError> {
     for object in objects {
-        if let Some(new) = renumbered_object(object, to)? {
+        if let Some(new) = mapped_object(object, &|link| renumbered(link, to))? {
             *object = new;
         }
     }

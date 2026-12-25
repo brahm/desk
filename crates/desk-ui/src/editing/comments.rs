@@ -282,7 +282,7 @@ fn object_name(document: &Document, id: NodeId) -> String {
 }
 
 /// The name of a sheet, or that of a page or a slide by its number.
-fn page_name(document: &Document, page: usize) -> String {
+pub(super) fn page_name(document: &Document, page: usize) -> String {
     if let Some(sheet) = document.sheets().and_then(|sheets| sheets.get(page)) {
         return sheet.name.clone();
     }
