@@ -87,6 +87,18 @@ path = ["data/shapes/names/*.txt", "LICENSES/Unicode-3.0.txt"]
 SPDX-FileCopyrightText = "2001-2026 Unicode, Inc."
 SPDX-License-Identifier = "Unicode-3.0"
 
+# The readings of Chinese characters, which crates/desk-lang/data/make.py
+# makes from UniDic and from the Unicode CLDR.
+[[annotations]]
+path = "crates/desk-lang/data/japanese.txt.gz"
+SPDX-FileCopyrightText = ["2011-2017 The UniDic Consortium", "2026 Desk contributors"]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "crates/desk-lang/data/mandarin.txt.gz"
+SPDX-FileCopyrightText = "2004-2026 Unicode, Inc."
+SPDX-License-Identifier = "Unicode-3.0"
+
 # The skills of the agent project kit (docs/kit.md) that adapt the work of
 # others, each under the licence of its source.
 # The review, audit and shortcut skills adapt ponytail by Dietrich Gebert.

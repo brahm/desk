@@ -217,7 +217,7 @@ KS-0180	Format	Add Link > Email	-	In	KLNK-01 KLNK-03 S202	mapped	C3	Insert > Hyp
 KS-0181	Format	Add Link > Phone Number	-	In	KXVI-31 S202	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	Link To > Phone Number of the popover
 KS-0182	Format	Edit Link	Cmd-K	In	KLNK-01 S202	mapped	C3	Context menu > Edit Link…	same	test	-	Takes the place of Add Link when the selection has a link (B-169 AC-13)
 KS-0183	Format	Remove Link	-	In	KLNK-01 S202	mapped	C3	Context menu > Remove Link	same	test	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0184	Format	Phonetic Guide Text…, Remove Phonetic Guide Text	-	In	KXVI-27 S080	added	C3	Phonetic Guide Text… and Remove Phonetic Guide Text, in Search Commands	planned	rule	-	Read in the guide; the menu shows them with Chinese, Japanese or Korean in the system
+KS-0184	Format	Phonetic Guide Text…, Remove Phonetic Guide Text	-	In	KXVI-27 S080	added	C3	Phonetic Guide… and Remove Phonetic Guide, in the context menu of the text and in Search Commands	same	test	-	Read in the guide; the menu shows them with Chinese, Japanese or Korean in the system
 KS-0185	Format	Reapply Slide Layout to Slide	-	In	KSLD-10 KMES-02 S055	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	Search Commands and Style Commands > New Style from Selection	same	test	-	One name for every kind of object. B-168 AC-10
 KS-0187	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
@@ -964,7 +964,7 @@ KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT
 KS-0928	Guide: text	Use dictation to enter text	-	Out	S077	-	-	-	out	rule	-	-
 KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.), and the Compose key	same	test	-	B-169 AC-28
 KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-
-KS-0931	Guide: text	Use phonetic guides	-	In	KXVI-27 S080	added	C3	-	planned	rule	-	-
+KS-0931	Guide: text	Use phonetic guides	-	In	KXVI-27 S080	added	C3	Phonetic Guide…, in the context menu of the text and in Search Commands	same	test	-	-
 KS-0932	Guide: text	Use bidirectional text	-	In	KGNM-08 S080	mapped	C3	-	planned	rule	-	-
 KS-0933	Guide: text	Use vertical text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
 KS-0934	Guide: text	Change the font or font size; Add bold, italic, underline, or strikethrough to text	-	In	KTXT-02 S064	mapped	C3	Text tab > Font and Style	same	test	-	-

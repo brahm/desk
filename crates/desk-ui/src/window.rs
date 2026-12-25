@@ -6091,6 +6091,7 @@ fn context_menu(profile: &Profile, styles: &gio::Menu, link: bool) -> ContextMen
         "win.look-up-dictionary",
         &tr("_Look Up"),
     ));
+    tools.append_item(&commands::item("win.phonetic-guide"));
     tools.append_submenu(Some(&tr("Spe_lling and Grammar")), &spelling_menu());
     tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
     menu.append_section(None, &tools);
@@ -7398,6 +7399,7 @@ mod tests {
         const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
         let text = context_menu(&PAGES, &styles, false).menu;
         assert!(has(&text, "win.look-up-dictionary") && has(&text, "win.paragraph-style"));
+        assert!(has(&text, "win.phonetic-guide"));
         // A link has Edit Link and Remove Link in the place of Add Link
         // (B-169 AC-13).
         let linked = context_menu(&PAGES, &styles, true).menu;
