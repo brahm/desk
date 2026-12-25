@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Follow the mockup in the Style tab of a text (T133, S067) (#611)
 * Keep the links of boxes, cells and objects in the PDF (B-315) (#610)
 * Make a text box as tall as its text on sheets and slides (T132) (#609)
 * Take less memory for each paragraph (B-320) (#608)
