@@ -113,6 +113,9 @@ writer/14, tables/19 and slides/14):
   outside a table. The rows of Cell Text say when the cells do not share a
   value, and a value chosen there goes to all of them. Cells hidden under
   merged ones do not count.
+- AC-28. Text typed or pasted over a selection has the style, the font and
+  the color of the first letter it replaces. A link replaced whole goes.
+  Text typed after the mark of a note is not raised.
 
 ## Out of this item
 
@@ -131,7 +134,7 @@ writer/14, tables/19 and slides/14):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-27, and
+  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-28, and
   on a page for AC-12, AC-17 and AC-18.
 - Tests of the layout for AC-21, in an oval.
 - Tests of the file for AC-7, AC-16 and AC-20, and the corpus files of
@@ -142,6 +145,7 @@ writer/14, tables/19 and slides/14):
 
 D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
-says it for the Layout tab, D-182 for the columns of a box, and D-183
-for a selection with several values. A reading
+says it for the Layout tab, D-182 for the columns of a box, D-183
+for a selection with several values, and D-184 for text typed over other
+text. A reading
 on the Mac settles them.

@@ -226,6 +226,19 @@ impl Edit {
     /// position. Line feeds and other paragraph separators split the
     /// paragraph, as Return does.
     pub fn insert_text(&mut self, at: Position, text: &str) -> Result<Position, ModelError> {
+        self.insert_text_like(at, text, None)
+    }
+
+    /// The same, with the character style and the attributes of `look` when
+    /// given, as text typed over other text has those of the text it
+    /// replaces. What belongs to a text and not to its look, such as a link,
+    /// is that of the position.
+    pub fn insert_text_like(
+        &mut self,
+        at: Position,
+        text: &str,
+        look: Option<&(Option<StyleId>, CharAttrs)>,
+    ) -> Result<Position, ModelError> {
         let text = text.replace("\r\n", "\n");
         let mut position = at;
         for (i, line) in text.split(is_paragraph_separator).enumerate() {
@@ -236,7 +249,12 @@ impl Edit {
                 continue;
             }
             let paragraph = self.doc.paragraph(position.paragraph)?;
-            let (style, mut attrs) = paragraph.format_at(position.offset);
+            let (mut style, mut attrs) = paragraph.format_at(position.offset);
+            if let Some((like, look)) = look {
+                let bound = attrs.text_bound();
+                (style, attrs) = (*like, look.without_field());
+                attrs.merge(&bound);
+            }
             // Tracked, the text is added in an insertion (W148).
             if self.tracking() {
                 attrs.change = Some(Some(self.insertion_at(position)?));

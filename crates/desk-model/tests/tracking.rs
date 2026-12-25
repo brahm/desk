@@ -428,6 +428,45 @@ fn w148_pasted_and_replaced_text_is_tracked() {
 }
 
 #[test]
+fn w148_text_typed_like_other_text_is_an_insertion_with_its_look() {
+    let (mut editor, p) = typed("one two");
+    let bold = CharAttrs {
+        weight: Some(desk_model::FontWeight::BOLD),
+        ..CharAttrs::default()
+    };
+    let (start, end) = (Position::new(p, 4), Position::new(p, 7));
+    editor
+        .edit("Bold", |edit| edit.set_character_attrs(start, end, &bold))
+        .unwrap();
+    track(&mut editor, Tracking::On);
+    editor
+        .edit("Typing", |edit| {
+            let look = edit.document().run_at(start)?;
+            let at = edit.delete(start, end)?;
+            edit.insert_text_like(at, "2\n3", Some(&look))
+        })
+        .unwrap();
+    let mut typed = Vec::new();
+    for paragraph in editor.document().body().iter() {
+        for run in paragraph.runs() {
+            typed.push((run.text().to_string(), run.attrs.weight.is_some()));
+        }
+    }
+    assert_eq!(
+        typed,
+        [
+            ("one ".into(), false),
+            ("2".into(), true),
+            ("3".into(), true),
+            ("two".into(), true),
+        ]
+    );
+    assert_eq!(runs(&editor, p), [plain("one "), ins("2")]);
+    let last = editor.document().body().get(1).unwrap().id();
+    assert_eq!(runs(&editor, last), [ins("3"), del("two", "Ana")]);
+}
+
+#[test]
 fn w148_changes_made_in_a_story_come_back_with_it() {
     let (mut main, p) = typed("one");
     track(&mut main, Tracking::On);

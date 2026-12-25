@@ -12,7 +12,7 @@ T008	3.1 Window, menus and panes	Instant calculations	Different	15.4	D-001	In	Pa
 T009	3.1 Window, menus and panes	Reorganize	Different	15.4	D-001	In	Missing	the window changes (D-008)	T3	Organize (sort, filter) in a sidebar (phase 5)
 T010	3.1 Window, menus and panes	Function Browser	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	The Function Browser exists in Writer; opening it on typing \"=\" in Tables is missing
 T011	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	The Media button opens the Media Browser of Desk Writer, and Music, Photos and Movies go on the sheet (NINT-14)
-T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Fonts and colors popovers of Writer; connecting them to Tables is missing
+T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Done	-	C3	Popovers of the fonts and the colors for the text of an object; for a cell, B-324
 T013	3.1 Window, menus and panes	Document Warnings window	Different	15.4	D-001	In	Done	-	C1	Document Warnings lists what a file of another program lost, with each picture by its name and the reason, and the fonts the system lacks, each with Replace; behind the banner of Desk Writer (NINT-15, SF-17 AC-6 and AC-7)
 T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	the zoom menu has no 10%, which Numbers 16.0 has (B-136)	B1	Zoom (NINT-04)
 T015	3.1 Window, menus and panes	Full screen	Equal	Equal in both	-	In	Done	-	B1	Fullscreen in the View menu, F11 and Escape, as in Writer (NINT-06)
@@ -134,16 +134,16 @@ T130	3.8 Charts	Rounded corners, donut hole, radar grid	Only 15	15.4	D-001	In	Mi
 T131	3.8 Charts	Chart border and background	Equal	Equal in both	-	In	Started	-	C5	Chart border and background in Writer
 T132	3.9 Text and styles	Text boxes and text in shapes	Equal	Equal in both	-	In	Done	-	C3	Text boxes and text in shapes on a sheet, with a box as tall as its text (B-169)
 T133	3.9 Text and styles	Font, size, bold, italic, underline, strikethrough, outline, shadow	Different (place)	15.4	D-001	In	Done	-	C3	Text formatting of Writer
-T134	3.9 Text and styles	Text color	Different	15.4	D-001	In	Started	-	C3	Solid color of Writer; gradient and image are missing
-T135	3.9 Text and styles	Capitalization	Different	15.4	D-001	In	Started	-	C3	Capitalization of the '09 in Writer; that of the 15 is missing
-T136	3.9 Text and styles	Superscript, subscript, baseline	Equal	Equal in both	-	In	Started	-	C3	Superscript in Writer
-T137	3.9 Text and styles	Character spacing, ligatures	Equal	Equal in both	-	In	Started	-	C3	Spacing and ligatures in Writer
+T134	3.9 Text and styles	Text color	Different	15.4	D-001	In	Done	-	C3	Color, gradients and images; for a cell, B-324
+T135	3.9 Text and styles	Capitalization	Different	15.4	D-001	In	Done	-	C3	All the kinds; for a cell, B-324
+T136	3.9 Text and styles	Superscript, subscript, baseline	Equal	Equal in both	-	In	Done	-	C3	With the shift in points; for a cell, B-324
+T137	3.9 Text and styles	Character spacing, ligatures	Equal	Equal in both	-	In	Done	-	C3	For a cell, B-324
 T138	3.9 Text and styles	Font smoothing	Only '09	'09, in the form of the 15	D-002	Not applicable to GNOME (D-005)	Not applicable	-	-	Font smoothing belongs to the system
 T139	3.9 Text and styles	Paragraph, character and list styles	Only 15	15.4	D-001	In	Started	-	C3	Paragraph, character and list styles of Writer
 T140	3.9 Text and styles	Alignment, spacing, indents, tabs	Equal	Equal in both	-	In	Started	-	C3	Paragraph of Writer
 T141	3.9 Text and styles	Lists with bullets, numbers, levels	Equal	Equal in both	-	In	Started	-	C3	Lists of Writer
 T142	3.9 Text and styles	Columns in a text box	Equal	Equal in both	-	In	Done	-	C3	Columns in boxes of Writer
-T143	3.9 Text and styles	Drop cap, automatic fractions, review highlight	Only 15	15.4	D-001	In	Missing	-	C3	Drop cap, automatic fractions, highlight
+T143	3.9 Text and styles	Drop cap, automatic fractions, review highlight	Only 15	15.4	D-001	In	Done	-	C3	Drop cap and highlight in a box or a shape, fractions also in a cell
 T144	3.9 Text and styles	Smart quotes and dashes	Different	15.4	D-001	In	Started	-	C3	Quotes and dashes of Writer, in the style chosen in the preferences; Writer tables already take them in their cells
 T145	3.9 Text and styles	Text replacement	Different	15.4	D-001	In	Started	-	C3	Replacement of Writer, from the list the three apps share; Writer tables already take it in their cells
 T146	3.9 Text and styles	Special characters, accents	Equal	Equal in both	-	In	Started	-	C3	GTK special characters

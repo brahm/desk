@@ -296,6 +296,10 @@ impl Paragraph {
                     attrs.ruby = run.attrs.ruby.clone();
                     attrs.comments = run.attrs.comments.clone();
                 }
+                // The mark of a note is raised, and the text beside it not.
+                if let Some(Some(crate::Field::NoteMark { .. })) = run.attrs.field {
+                    attrs.baseline = None;
+                }
                 return (run.style, attrs);
             }
             start = end;

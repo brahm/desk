@@ -380,6 +380,19 @@ def main():
         press("ctrl+z")
         wait_for("the rows back again", lambda: table_size(app) == (45, 13))
 
+        # The keys of the text format the cells selected (B-125 AC-27).
+        check("Bold is off in the new cells", action_state("bold") == "false")
+        press("ctrl+b")
+        wait_for("Bold on in the cells", lambda: action_state("bold") == "true")
+        check("the alignment of a new cell is automatic (NS-0422)", action_state("align") == "'auto'")
+        activate("align", "right")
+        wait_for("the cells at the right", lambda: action_state("align") == "'right'")
+        press("ctrl+alt+u")
+        wait_for("the cells aligned by what they hold", lambda: action_state("align") == "'auto'")
+        press("ctrl+z", "ctrl+z", "ctrl+z")
+        wait_for("the cells as they were", lambda: action_state("bold") == "false")
+        check("Ctrl+B and the alignments format the selected cells (T133, T140, NS-0185)", True)
+
         # Menu and Shift+F10 open the context menu of the table (NINT-16).
         for key in ("Menu", "shift+F10"):
             press(key)
@@ -528,6 +541,16 @@ def main():
         wait_for("the box selected", lambda: (selected(app, sheet) or "").startswith("Text Box"))
         check("a text box can be a text placeholder", enabled("define-text-placeholder"))
         check("and not a media placeholder", not enabled("define-media-placeholder"))
+        # The windows of Colors and Fonts of iWork are popovers of the pane.
+        press("ctrl+shift+c")
+        wait_for("the Colors popover", lambda: showing_named(app, "Blue 3"))
+        press("Escape")
+        wait_for("the Colors popover to close", lambda: showing_named(app, "Blue 3") is None)
+        activate("fonts")
+        wait_for("the Fonts popover", lambda: showing_named(app, "Strikethrough Color"))
+        press("Escape")
+        wait_for("the Fonts popover to close", lambda: showing_named(app, "Strikethrough Color") is None)
+        check("Colors and Fonts open for the text of a box (T012, NS-0172, NS-0254)", True)
         press("ctrl+shift+alt+t")
         press("Delete")
         wait_for("the box to go away", lambda: not (selected(app, sheet) or "").startswith("Text Box"))
