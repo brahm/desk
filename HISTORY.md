@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Open the popover of a link beside it, and edit or remove the link (#603)
 * Link to a sheet and to a slide (T154, S202) (#602)
 * Type in the text of an object inside a group (B-277) (#601)
 * Split the layout of a paragraph into its parts (#600)

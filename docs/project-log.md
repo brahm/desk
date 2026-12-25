@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Open the popover of a link beside it, and edit or remove the link (#603)
+
+##### What this changes
+
+Add Link opens the popover of the link beside the text or the object, as in iWork 16.0. It is the third pull request of part 4 of phase C3.
+
+- Ctrl+K, the Insert menu and the context menus add a link and open its popover, with the cursor in the address or on the list of places. Before, the link was made with no address, and its pane had to be found in the Inspector.
+- With a link at the cursor or in the object, Ctrl+K and Edit Link open the same popover, and Remove Link takes the link away. The context menu shows these two in the place of Add Link.
+- Add Link works on objects too. It was off for them in every menu.
+- Display, a new row of the popover, changes the text of a link and keeps the link and the format.
+- Add Link is off over a merge field, as in Pages, and over cells, which have no links yet.
+- The popover is as tall as its rows. The last one was cut.
+
+##### Inventory rows and decisions
+
+- W102, T154 and S202 go on as started, until links in cells and the look of links come.
+- `docs/specs/B-169-text-on-every-surface.md` has the criteria, AC-13 and AC-14.
+- 72 rows of the surveys of Pages, Numbers and Keynote were read again and marked. The test of the menus against the survey of Pages now reads the rows of a submenu too, which it passed over.
+
+##### Decisions assumed
+
+None. The kinds stay in the popover, and the menus have one item, as the approved mockup 66 draws them.
+
+##### How it was tested
+
+- Tests change the text of a link on a page, a sheet and a slide, and undo it. Others check the rows of the popover, the context menus, the rule over a merge field, and the state of the commands against the surveys.
+- The popover was looked at on the screen, in the Writer and in Slides.
+- The unit tests of `desk-ui` pass here, and so do the test of random actions, with 40 documents in each app, clippy and the checks of the kit.
+
+##### Risk of merging
+
+Low. It adds commands and moves a popover that existed.
+
+##### Left undone
+
+- The badge that iWork draws on an object with a link waits for a mockup (B-316, a new row of phase C3).
+- The look of a new link, blue and underlined, comes with the styles, in part 8 of C3 (B-139).
+- Links in cells (T093) are the next pull request of the part.
+
+##### Records updated
+
+The specification, the backlog, the three surveys, the translations, and the records of the pull request before.
+
 #### Link to a sheet and to a slide (T154, S202) (#602)
 
 ##### What this changes
