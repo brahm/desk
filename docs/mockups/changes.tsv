@@ -72,3 +72,4 @@ text-windows	The context menu of a misspelled word, the Phonetic Guide, Language
 table-bars	A selected table has the bars of its columns and rows, with the menu of a column, of a row and of the table, and the handles that add rows and columns.	The three apps have no bars today, and no picture drew their menus.	B-122, B-236, D-205	C4
 table-formats	The window that makes a custom format of a number, of a date or of a text, from pieces that have a menu of their own.	No picture drew it.	B-137, D-205	C4
 table-formula	The formula editor in the cell shows references and functions as tokens, and the Functions take the place of the Inspector while a formula is typed.	The three apps have no formula editor in the cell today.	B-031, B-236, B-240, B-273, D-205	C4
+box-margin	The Layout tab of the text of a box has Inside Margin in place of the four margins of a layout of pages.	The text of a box has no layout of pages around it.	B-125, D-213	C3

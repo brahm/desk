@@ -138,7 +138,7 @@ tables/21-format-image-style.webp	tables	Format, image, style	1280x720	panes/tab
 tables/22-format-image-image.webp	tables	Format, image, image	1280x720	panes/tables-format-image-image.webp	image tables-objects whole-pane
 tables/23-format-image-arrange.webp	tables	Format, image, arrange	1280x720	panes/tables-format-image-arrange.webp	object-arrange inspector-rows whole-pane
 tables/24-format-text-style.webp	tables	Format, text, style	1280x720	panes/tables-format-text-style.webp	inspector-rows whole-pane text-additions text-whole
-tables/25-format-text-layout.webp	tables	Format, text, layout	1280x720	panes/tables-format-text-layout.webp	inspector-rows whole-pane text-additions text-whole
+tables/25-format-text-layout.webp	tables	Format, text, layout	1280x720	panes/tables-format-text-layout.webp	inspector-rows whole-pane text-additions text-whole box-margin
 tables/40-organize-categories.webp	tables	Data, categories	1280x720	panes/tables-organize-categories.webp	tables-levels tables-data
 tables/41-organize-sort.webp	tables	Data, sort	1280x720	panes/tables-organize-sort.webp	tables-data
 tables/42-organize-filter.webp	tables	Data, filter	1280x720	panes/tables-organize-filter.webp	tables-data
@@ -233,7 +233,7 @@ slides/02-window-dark.webp	slides	The window, dark style	1280x720	-	one-window a
 slides/03-window-contrast.webp	slides	The window, high contrast	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/10-format-slide-slide.webp	slides	Format, slide, slide	1280x720	panes/slides-format-slide-slide.webp	slides-slide slides-levels
 slides/11-format-text-style.webp	slides	Format, text, style	1280x720	panes/slides-format-text-style.webp	inspector-rows text-more text-slides whole-pane text-whole
-slides/12-format-text-layout.webp	slides	Format, text, layout	1280x720	panes/slides-format-text-layout.webp	inspector-rows whole-pane text-additions text-whole
+slides/12-format-text-layout.webp	slides	Format, text, layout	1280x720	panes/slides-format-text-layout.webp	inspector-rows whole-pane text-additions text-whole box-margin
 slides/13-format-shape-style.webp	slides	Format, shape, style	1280x720	panes/slides-format-shape-style.webp	object-styles inspector-rows whole-pane
 slides/14-format-shape-text.webp	slides	Format, shape, text	1280x720	panes/slides-format-shape-text.webp	inspector-rows whole-pane text-additions text-whole
 slides/15-format-shape-arrange.webp	slides	Format, shape, arrange	1280x720	panes/slides-format-shape-arrange.webp	object-arrange whole-pane

@@ -1942,3 +1942,8 @@ Gradient Fill	Preenchimento degradê	objects
 Advanced Gradient Fill	Preenchimento degradê avançado	objects
 Image Fill	Preenchimento de imagem	objects
 Tinted Image Fill	Preenchimento de imagem com tom	objects
+Before Layout	Antes do layout	texts
+After Layout	Depois do layout	texts
+Left Margin	Margem esquerda	texts
+Right Margin	Margem direita	texts
+Inside Margin	Margem interna	texts

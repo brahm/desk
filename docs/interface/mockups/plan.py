@@ -584,7 +584,7 @@ def app_pane(key, app, prefix=None):
              if key.endswith(end) and not (key == 'sound.arrange' and row[0] == 'Group')]
     locked = key == 'locked.arrange'
     groups = []
-    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key) or cells.pane(key) or panes.PANES[key]):
+    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key, app) or cells.pane(key) or panes.PANES[key]):
         if flag == 'header' or (flag == 'paged' and app != 'writer') or (flag == 'slides' and app != 'slides'):
             continue
         # every app locks an object, and only Desk Writer has the group of the wrap
