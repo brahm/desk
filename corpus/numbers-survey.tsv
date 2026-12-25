@@ -105,7 +105,7 @@ NS-0071	Edit	Substitutions > Smart Dashes	-	In	NOBJ-07 T144	mapped	C3	Preference
 NS-0072	Edit	Substitutions > Smart Web and Email Links	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	moved	screen	B-139	Only in Preferences
 NS-0073	Edit	Substitutions > Smart Phone Number Links	-	In	NXVI-66 T154	added	C3	-	planned	rule	-	-
 NS-0074	Edit	Substitutions > Text Replacement	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	moved	screen	B-139	Only in Preferences
-NS-0075	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	NOBJ-03 T135	mapped	C3	-	planned	rule	-	-
+NS-0075	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	NOBJ-03 T135	mapped	C3	Context menu of the text and Search Commands	same	test	-	-
 NS-0076	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: the two show at the end of the submenu at once, with Numbers open. Full Width Characters is on with text selected and turns its letters and spaces into their full-width forms; it is off when the selection is full width already, and only Undo takes it back. Rotate to Horizontal is on with characters of a vertical text selected, sets them upright side by side in the line, and is off once applied
 NS-0077	Edit	Speech > Start Speaking, Stop Speaking	-	NA	T185	-	-	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads the text
 NS-0078	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/a	rule	-	Submenu of macOS
@@ -202,18 +202,18 @@ NS-0168	Organize	Collapse	-	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
 NS-0169	Organize	Collapse All Groups	Option-Shift-Cmd-8	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
 NS-0170	Organize	Expand	-	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
 NS-0171	Organize	Expand All Groups	Option-Shift-Cmd-9	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
-NS-0172	Format	Font > Show Fonts	Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Ctrl+T is a new document in Desk (D-022)
+NS-0172	Format	Font > Show Fonts	Cmd-T	In	NINT-14 T012	mapped	C3	Search Commands > Fonts…; the Family row of the Text tab	by decision	rule	-	No key: Ctrl+T opens a document in a tab in GNOME (D-024)
 NS-0173	Format	Font > Bold	Cmd-B	In	NOBJ-03 T133	mapped	C3	Ctrl+B; Format pane > Text > Style, and Cell Text > Font for cells	same	test	-	B-125 AC-27
 NS-0174	Format	Font > Italic	Cmd-I	In	NOBJ-03 T133	mapped	C3	Ctrl+I; Format pane > Text > Style, and Cell Text > Font for cells	same	test	-	B-125 AC-27
 NS-0175	Format	Font > Underline	Cmd-U	In	NOBJ-03 T133	mapped	C3	Ctrl+U; Format pane > Text > Style, and Cell Text > Font for cells	same	test	-	B-125 AC-27
 NS-0176	Format	Font > Strikethrough	-	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Style, and Cell Text > Font for cells; Search Commands	same	test	-	B-125 AC-27
-NS-0177	Format	Font > Bigger	Cmd-+	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	Ctrl++ zooms in Desk (D-022)
-NS-0178	Format	Font > Smaller	Cmd-−	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	Ctrl+− zooms in Desk (D-022)
+NS-0177	Format	Font > Bigger	Cmd-+	In	NOBJ-03 T133	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
+NS-0178	Format	Font > Smaller	Cmd-−	In	NOBJ-03 T133	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
 NS-0179	Format	Font > Replace Fonts…	-	In	NDOC-05 NINT-15 T013	mapped	C1	Document Warnings > Replace… of a missing font	differs	test	B-127	Desk replaces only missing fonts, from Document Warnings, as in Desk Writer (PS-0207)
-NS-0180	Format	Font > Character Spacing > Use None, Tighten, Loosen	-	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
-NS-0181	Format	Font > Ligature > Use Default, Use None, Use All	-	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
-NS-0182	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	-	In	NOBJ-03 T136	mapped	C3	-	planned	rule	-	-
-NS-0183	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	NOBJ-03 T135	mapped	C3	-	planned	rule	-	-
+NS-0180	Format	Font > Character Spacing > Use None, Tighten, Loosen	-	In	NOBJ-03 T137	mapped	C3	Text tab > Advanced Options > Character Spacing	differs	test	B-125	A field only; no commands or keys (part 9)
+NS-0181	Format	Font > Ligature > Use Default, Use None, Use All	-	In	NOBJ-03 T137	mapped	C3	Text tab > Advanced Options > Ligatures	same	test	-	-
+NS-0182	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	-	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
+NS-0183	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	NOBJ-03 T135	mapped	C3	Text tab > Advanced Options > Capitalization	same	test	-	-
 NS-0184	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	NCEL-02 NOBJ-03 T140	mapped	C3	Format pane > Text > Cell Text > Alignment; Ctrl+{, Ctrl+| and Ctrl+}	differs	test	B-125	B-125 AC-27. The key of Justify is part 9. The keys were not read on the screen: they are those of the guide
 NS-0185	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Alignment > Automatic; Ctrl+Alt+U; Search Commands	same	test	-	B-125 AC-27
 NS-0186	Format	Text > Reverse Text Direction	-	In	NGNM-08 T148	mapped	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows between the alignments and the indents once Numbers is reopened. It was run once, on a cell with Latin text of a table already reversed, where what it changed could not be told; the button of the Text tab has its own row
@@ -284,7 +284,7 @@ NS-0250	View	Show Activity Pane	-	Out	T180	-	-	-	out	rule	-	-
 NS-0251	View	Show / Hide Participant Cursors	-	Out	T180	-	-	-	out	rule	-	-
 NS-0252	View	Show Content Hub	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0253	View	Show Sort & Filter Tools	-	In	NTAB-24 T009	mapped	T3	Inspector > Data	moved	screen	B-138	The tabs are there and inactive until phase T3
-NS-0254	View	Show Colors	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
+NS-0254	View	Show Colors	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	Search Commands > Colors… (Shift+Ctrl+C)	same	test	-	A popover in place of the window (D-024)
 NS-0255	View	Show Adjust Image	-	In	NOBJ-09 T157	mapped	C2	Image tab > Adjust Image…	same	test	-	B-124-images AC-16
 NS-0256	View	Show Music Browser	-	In	NINT-14 T011	mapped	C2	Media button > Music	same	test	-	-
 NS-0257	View	Show Photo and Video Browser	-	In	NINT-14 T011	mapped	C2	Media button > Photos, Movies	same	test	-	-
@@ -596,11 +596,11 @@ NS-0548	Format: Text (shape or text box)	Character Styles popover with +: None, 
 NS-0549	Format: Text (shape or text box)	Spacing open: the menu Lines, At Least, Exactly, Between, with its value; Before Paragraph; After Paragraph	-	In	NOBJ-03 T140	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
 NS-0550	Format: Text (shape or text box)	Bullets & Lists: List Styles popover with +: None, Bullet, Image, Lettered, Numbered	-	In	NOBJ-04 NXVI-58 T139 T141	added	C3	-	planned	rule	-	-
 NS-0551	Format: Text (shape or text box)	Bullets & Lists: the menu No Bullets, Text Bullets, Image Bullets, Numbers; Indent of the bullet and of the text	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-0552	Format: Text (shape or text box)	Drop Cap: the checkbox and the menu of styles	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	Shows for the text of a shape; a text box that grows with its text did not show it
-NS-1719	Format: Text (shape or text box)	Drop Cap Styles popover: six ready styles in the first page (a light letter over three lines, a small raised one, a large heavy one, two heavy ones of two lines, a white letter on a dark box), and a second page of six empty places, the first with +	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
-NS-1720	Format: Text (shape or text box)	Drop Cap on: Lines and Characters, each a field with a stepper, and the Options button	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
-NS-1721	Format: Text (shape or text box)	Drop Cap Options: Lines Above; Text Wrap, two buttons (straight beside the letter, or around its shape); Extra Spacing in points; Outdent, a slider and a field in percent	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
-NS-1722	Format: Text (shape or text box)	Drop Cap Options: Background Shape, a checkbox with a colour; checked, it shows Border (a menu, None at first), Character Scale and Corner Radius, two sliders in percent	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
+NS-0552	Format: Text (shape or text box)	Drop Cap: the checkbox and the menu of styles	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
+NS-1719	Format: Text (shape or text box)	Drop Cap Styles popover: six ready styles in the first page (a light letter over three lines, a small raised one, a large heavy one, two heavy ones of two lines, a white letter on a dark box), and a second page of six empty places, the first with +	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
+NS-1720	Format: Text (shape or text box)	Drop Cap on: Lines and Characters, each a field with a stepper, and the Options button	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
+NS-1721	Format: Text (shape or text box)	Drop Cap Options: Lines Above; Text Wrap, two buttons (straight beside the letter, or around its shape); Extra Spacing in points; Outdent, a slider and a field in percent	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
+NS-1722	Format: Text (shape or text box)	Drop Cap Options: Background Shape, a checkbox with a colour; checked, it shows Border (a menu, None at first), Character Scale and Corner Radius, two sliders in percent	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 NS-0553	Format: Text (shape or text box)	Layout: Columns (the count; the table of number, column width and gutter; Equal column width)	-	In	NOBJ-02 T142	mapped	C3	Layout tab > Layout > Columns, with Equal Column Width and a row for each width and each gap	same	test	-	B-125-text-panes AC-12 and AC-20
 NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	mapped	C3	Layout tab > Layout > Inside Margin	same	test	-	B-125-text-panes AC-23
 NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
@@ -1305,7 +1305,7 @@ NS-1744	File dialogs	Close with changes not saved: a spreadsheet never saved ask
 NS-1745	File dialogs	Close: a new spreadsheet with no change closes with no question	-	In	NDOC-07 NGNM-03 T022	mapped	C1	-	planned	rule	-	-
 NS-1233	File dialogs	The Share sheet and Activity Settings	-	Out	T180	-	-	-	out	rule	-	-
 NS-1234	File dialogs	Open…: the file dialog of the system	-	In	NDOC-04 T032	mapped	T5	-	planned	rule	-	GNOME has its own (GtkFileDialog)
-NS-1235	File dialogs	The Colors window and the Fonts window of macOS	Shift-Cmd-C, Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Desk uses the colour and font dialogs of GTK
+NS-1235	File dialogs	The Colors window and the Fonts window of macOS	Shift-Cmd-C, Cmd-T	In	NINT-14 T012	mapped	C3	The Colors and Fonts popovers	by decision	test	-	Popovers in place of the windows (D-024)
 NS-1236	File dialogs	The Warnings window	-	In	NINT-15 T013	mapped	C1	Main Menu > Document Warnings, and See Warnings on the banner of a document that opened with something lost	same	test	-	Not opened: the test spreadsheet had no warning
 NS-1237	Guide: basics	Welcome; Copyright	-	NA	-	-	-	-	n/a	rule	-	Pages of the guide with no feature
 NS-1238	Guide: basics	What's new	-	In	NINT-17 T001	mapped	C1	-	planned	rule	-	The list of 16.0: every item has its row in this survey
@@ -1392,14 +1392,14 @@ NS-1318	Guide: text	Format a spreadsheet for another language	-	In	NXVI-04 T149	
 NS-1319	Guide: text	Use phonetic guides	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	-
 NS-1320	Guide: text	Use bidirectional text	-	In	NGNM-08 T148	mapped	C3	-	planned	rule	-	-
 NS-1321	Guide: text	Use vertical text	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	-
-NS-1322	Guide: text	Change the font or font size; Bold, italic, underline, and strikethrough; Add a shadow or outline to text	-	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	-
-NS-1323	Guide: text	Change the color of text	-	In	NOBJ-03 NXVI-59 T134	added	C3	-	planned	rule	-	-
-NS-1324	Guide: text	Change text capitalization	-	In	NOBJ-03 T135	mapped	C3	-	planned	rule	-	-
+NS-1322	Guide: text	Change the font or font size; Bold, italic, underline, and strikethrough; Add a shadow or outline to text	-	In	NOBJ-03 T133	mapped	C3	Text tab > Font, Style and Advanced Options	same	test	-	-
+NS-1323	Guide: text	Change the color of text	-	In	NOBJ-03 NXVI-59 T134	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
+NS-1324	Guide: text	Change text capitalization	-	In	NOBJ-03 T135	mapped	C3	Text tab > Advanced Options > Capitalization	same	test	-	-
 NS-1325	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style; Use a keyboard shortcut to apply a style	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
-NS-1326	Guide: text	Adjust character spacing	-	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
-NS-1327	Guide: text	Add drop caps	-	In	NXVI-61 T143	added	C3	-	planned	rule	-	-
-NS-1328	Guide: text	Raise and lower characters and text	-	In	NOBJ-03 T136	mapped	C3	-	planned	rule	-	-
-NS-1329	Guide: text	Format fractions automatically	-	In	NOBJ-07 T143	mapped	C3	-	planned	rule	-	-
+NS-1326	Guide: text	Adjust character spacing	-	In	NOBJ-03 T137	mapped	C3	Text tab > Advanced Options > Character Spacing	same	test	-	-
+NS-1327	Guide: text	Add drop caps	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
+NS-1328	Guide: text	Raise and lower characters and text	-	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	same	test	-	-
+NS-1329	Guide: text	Format fractions automatically	-	In	NOBJ-07 T143	mapped	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
 NS-1330	Guide: text	Create and use character styles	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-1331	Guide: text	Format dashes and quotation marks	-	In	NOBJ-07 T144	mapped	C3	-	planned	rule	-	-
 NS-1332	Guide: text	Format Chinese, Japanese, or Korean text	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	-
@@ -1407,7 +1407,7 @@ NS-1333	Guide: text	Set tab stops; Align text; Adjust line spacing	-	In	NOBJ-03 
 NS-1334	Guide: text	Format text into columns	-	In	NOBJ-02 NVMI-03 T142	mapped	C3	-	planned	rule	-	-
 NS-1335	Guide: text	Format lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation…, and a double click to edit it	same	test	-	W104
-NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	-	planned	rule	-	The text background of More Text Options
+NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	Text tab > Advanced Options > Character Background	same	test	-	-
 NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; popover of the link	differs	test	B-317	B-169 AC-8 to AC-18. A part of the text of a cell links in C4
 NS-1339	Guide: text	Add borders and rules (lines) to separate text	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-1340	Guide: objects	Add an image; Edit an image	-	In	NOBJ-09 NXVI-69 T155 T156 T157	added	C2	Insert > Choose…, the Media button, a drag and a paste; the Image tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
@@ -1481,7 +1481,7 @@ NS-1407	Keys: General	Show the Settings window	Cmd-,	In	NGNM-10 NGNM-11 T018	map
 NS-1408	Keys: General	Zoom to selection	Shift-Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
 NS-1409	Keys: General	Return to actual size	Cmd-0	In	NINT-04 T014	mapped	B1	Ctrl+0	same	test	-	-
 NS-1410	Keys: General	Show the spreadsheet rulers	Cmd-R	In	NXVI-79 T171	added	C2	Ctrl+R	same	test	-	B-124 AC-31
-NS-1411	Keys: General	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
+NS-1411	Keys: General	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	Search Commands > Colors… (Shift+Ctrl+C)	same	test	-	A popover in place of the window (D-024)
 NS-1412	Keys: General	Hide or show the toolbar	Option-Cmd-T	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar always shows (NINT-07)
 NS-1413	Keys: General	Rearrange an item in the toolbar	Cmd-drag	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)
 NS-1414	Keys: General	Remove an item from the toolbar	Cmd-drag away from the toolbar	In	NINT-07 T002	mapped	B1	-	by decision	rule	-	The header bar of GNOME is not customized (NINT-07)
@@ -1537,8 +1537,8 @@ NS-1463	Keys: Selecting text	Extend the selection to the beginning of the text	S
 NS-1464	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+End	same	test	-	B-169 AC-27
 NS-1465	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1466	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-1467	Keys: Formatting text	Show the Fonts window	Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Ctrl+T is a new document in Desk (D-022)
-NS-1468	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
+NS-1467	Keys: Formatting text	Show the Fonts window	Cmd-T	In	NINT-14 T012	mapped	C3	Search Commands > Fonts…; the Family row of the Text tab	by decision	rule	-	No key: Ctrl+T opens a document in a tab in GNOME (D-024)
+NS-1468	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	Search Commands > Colors… (Shift+Ctrl+C)	same	test	-	A popover in place of the window (D-024)
 NS-1469	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+B	same	test	-	B-125 AC-27
 NS-1470	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+I	same	test	-	B-125 AC-27
 NS-1471	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+U	same	test	-	B-125 AC-27
@@ -1547,12 +1547,12 @@ NS-1473	Keys: Formatting text	Delete the next character or selection	Forward Del
 NS-1474	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	NCEL-01 T080	mapped	C4	Ctrl+Backspace	same	test	-	B-169 AC-27
 NS-1475	Keys: Formatting text	Delete the word after the insertion point	Option-Forward Delete	In	NCEL-01 T080	mapped	C4	Ctrl+Delete	same	test	-	B-169 AC-27
 NS-1476	Keys: Formatting text	Delete the text between the insertion point and the next paragraph break	Ctrl-K	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
-NS-1477	Keys: Formatting text	Make the font size bigger	Cmd-+	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	Ctrl++ zooms in Desk (D-022)
-NS-1478	Keys: Formatting text	Make the font size smaller	Cmd--	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	Ctrl+− zooms in Desk (D-022)
-NS-1479	Keys: Formatting text	Decrease the space between selected characters	Option-Cmd-[	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
-NS-1480	Keys: Formatting text	Increase the space between selected characters	Option-Cmd-]	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
-NS-1481	Keys: Formatting text	Make the text superscript	Ctrl-Cmd-+	In	NOBJ-03 T136	mapped	C3	-	planned	rule	-	-
-NS-1482	Keys: Formatting text	Make the text subscript	Ctrl-Cmd--	In	NOBJ-03 T136	mapped	C3	-	planned	rule	-	-
+NS-1477	Keys: Formatting text	Make the font size bigger	Cmd-+	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
+NS-1478	Keys: Formatting text	Make the font size smaller	Cmd--	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
+NS-1479	Keys: Formatting text	Decrease the space between selected characters	Option-Cmd-[	In	NOBJ-03 T137	mapped	C3	Text tab > Advanced Options > Character Spacing	differs	test	B-125	A field only; no commands or keys (part 9)
+NS-1480	Keys: Formatting text	Increase the space between selected characters	Option-Cmd-]	In	NOBJ-03 T137	mapped	C3	Text tab > Advanced Options > Character Spacing	differs	test	B-125	A field only; no commands or keys (part 9)
+NS-1481	Keys: Formatting text	Make the text superscript	Ctrl-Cmd-+	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
+NS-1482	Keys: Formatting text	Make the text subscript	Ctrl-Cmd--	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
 NS-1483	Keys: Formatting text	Decrease the indent level of a block of text or a list item	Cmd-[	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1484	Keys: Formatting text	Increase the indent level of a block of text or a list item	Cmd-]	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1485	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-

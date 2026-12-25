@@ -111,7 +111,7 @@ KS-0074	Edit	Substitutions > Smart Dashes	-	In	KTXT-10 S074	mapped	C3	Preference
 KS-0075	Edit	Substitutions > Smart Web and Email Links	-	In	KLNK-02 KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	planned	rule	-	-
 KS-0076	Edit	Substitutions > Smart Phone Number Links	-	In	KXVI-31 S162 S202	added	C3	-	planned	rule	-	-
 KS-0077	Edit	Substitutions > Text Replacement	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	planned	rule	-	-
-KS-0078	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	KTXT-02 S068	mapped	C3	Context menu > Transformations, and Search Commands	planned	rule	-	-
+KS-0078	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	KTXT-02 S068	mapped	C3	Context menu of the text and Search Commands	same	test	-	-
 KS-0079	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	The accessibility list has them; the open menu shows them with a language of the kind in the system
 KS-0080	Edit	Speech > Start Speaking, Stop Speaking	Option-Shift-Cmd-S	NA	S185	-	-	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads Desk (KGNM-04)
 KS-0081	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/a	rule	-	Submenu of macOS
@@ -159,18 +159,18 @@ KS-0122	Slide	Go To > First Slide	-	In	KINT-11 S047	mapped	done	View > First Sli
 KS-0123	Slide	Go To > Last Slide	-	In	KINT-11 S047	mapped	done	View > Last Slide	same	screen	-	-
 KS-0124	Slide	Go To > Slide…	Ctrl-Cmd-G	In	KINT-11 S047	differs	done	Ctrl+Shift+J; View > Go to Slide	same	test	-	Ctrl+Alt+G is Group in Desk (D-102)
 KS-0125	Format	Font > Show Fonts	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands; the Font Family button of the Text tab	moved	screen	-	Ctrl+T opens a document in GNOME (D-022)
-KS-0126	Format	Font > Bold	Cmd-B	In	KTXT-02 S064	mapped	C3	Text tab > Style > Bold (Ctrl+B)	planned	rule	-	-
-KS-0127	Format	Font > Italic	Cmd-I	In	KTXT-02 S064	mapped	C3	Text tab > Style > Italic (Ctrl+I)	planned	rule	-	-
-KS-0128	Format	Font > Underline	Cmd-U	In	KTXT-02 S064	mapped	C3	Text tab > Style > Underline (Ctrl+U)	planned	rule	-	-
-KS-0129	Format	Font > Strikethrough	-	In	KTXT-02 S064	mapped	C3	Text tab > Style > Strikethrough	planned	rule	-	-
-KS-0130	Format	Font > Bigger	Cmd-+	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-0131	Format	Font > Smaller	Cmd-−	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
+KS-0126	Format	Font > Bold	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B; Text tab > Style	same	test	-	-
+KS-0127	Format	Font > Italic	Cmd-I	In	KTXT-02 S064	mapped	C3	Ctrl+I; Text tab > Style	same	test	-	-
+KS-0128	Format	Font > Underline	Cmd-U	In	KTXT-02 S064	mapped	C3	Ctrl+U; Text tab > Style	same	test	-	-
+KS-0129	Format	Font > Strikethrough	-	In	KTXT-02 S064	mapped	C3	Text tab > Style; Search Commands	same	test	-	-
+KS-0130	Format	Font > Bigger	Cmd-+	In	KTXT-02 S064	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
+KS-0131	Format	Font > Smaller	Cmd-−	In	KTXT-02 S064	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
 KS-0132	Format	Font > Replace Fonts…	-	In	KDOC-05 KINT-16 S010 S032	mapped	B1 S5	Document Warnings > Replace… of a missing font	differs	test	B-127	Desk replaces only missing fonts, from Document Warnings, as in Desk Writer (PS-0207)
-KS-0133	Format	Font > Character Spacing > Use None, Tighten, Loosen	Option-Cmd-[, Option-Cmd-]	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-
-KS-0134	Format	Font > Ligature > Use Default, Use None, Use All	-	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-
-KS-0135	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	Ctrl-Cmd-+, Ctrl-Cmd-−	In	KTXT-02 S069	mapped	C3	-	planned	rule	-	-
-KS-0136	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	KTXT-02 KXVI-23 S068	added	C3	-	planned	rule	-	-
-KS-0137	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left (Ctrl+{, Ctrl+|, Ctrl+})	planned	rule	-	-
+KS-0133	Format	Font > Character Spacing > Use None, Tighten, Loosen	Option-Cmd-[, Option-Cmd-]	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Character Spacing	differs	test	B-125	A field only; no commands or keys (part 9)
+KS-0134	Format	Font > Ligature > Use Default, Use None, Use All	-	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Ligatures	same	test	-	-
+KS-0135	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	Ctrl-Cmd-+, Ctrl-Cmd-−	In	KTXT-02 S069	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
+KS-0136	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	KTXT-02 KXVI-23 S068	added	C3	Text tab > Advanced Options > Capitalization	same	test	-	-
+KS-0137	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	KTXT-07 S088	mapped	C3	Text tab > Alignment; Ctrl+{, Ctrl+| and Ctrl+}	differs	test	B-125	The key of Justify is part 9
 KS-0138	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Format pane > Text > Cell Text > Alignment > Automatic; Ctrl+Alt+U; Search Commands	same	test	-	B-125 AC-27
 KS-0139	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	KTXT-04 S091	mapped	C3	Search Commands > Increase Indent Level, Decrease Indent Level	moved	test	-	B-125-text-panes AC-5; no key, as Ctrl+] and Ctrl+[ order the objects (D-022)
 KS-0140	Format	Table > Add Row Above, Add Row Below	Option-Up, Option-Down	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -222,7 +222,7 @@ KS-0185	Format	Reapply Slide Layout to Slide	-	In	KSLD-10 KMES-02 S055	mapped	S1
 KS-0186	Format	Advanced > Create Style	-	In	KXVI-30 S086	added	C2	Search Commands and Style Commands > New Style from Selection	same	test	-	One name for every kind of object. B-168 AC-10
 KS-0187	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	KMES-07 S057	mapped	S1	-	planned	rule	-	-
 KS-0188	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	KMES-08 S057	mapped	S1	-	planned	rule	-	-
-KS-0189	Format	Advanced > Set as Default Text Box Appearance	-	In	KMES-14 S087	mapped	C3	Objects > Set as Default Text Box Appearance, in Search Commands	planned	rule	-	-
+KS-0189	Format	Advanced > Set as Default Text Box Appearance	-	In	KMES-14 S087	mapped	C3	Search Commands > Set as Default Text Box Appearance	same	test	-	-
 KS-0190	Arrange	Bring Forward	Option-Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Arrange > Bring Forward (Ctrl+])	same	test	-	B-124 on every surface
 KS-0191	Arrange	Bring to Front	Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Arrange > Bring to Front (Shift+Ctrl+])	same	test	-	B-124 on every surface
 KS-0192	Arrange	Send Backward	Option-Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Arrange > Send Backward (Ctrl+[)	same	test	-	B-124 on every surface
@@ -329,11 +329,11 @@ KS-0292	Format: Edit Slide Layouts	Slide Layout pane, Background: Standard and D
 KS-0293	Format: Edit Slide Layouts	A new, a duplicated, a renamed and a deleted layout; a layout dragged to another place in the list	-	In	KMES-03 KMES-05 S054	mapped	S1	-	planned	screen	-	Read on the Mac on 20 December 2026, in Portuguese. New Slide Layout makes a copy of the layout selected, named with (copy), right after it; Duplicate makes (copy 2); Rename edits the name under the thumbnail, and the blue bar follows; a drag opens a gap and the layout stays where it is dropped; Delete takes an unused layout away at once, with no question (KS-1409 for one in use)
 KS-0294	Format: text	The button of the paragraph style, Body in a new box, which opens the list of styles	-	In	KXVI-17 S081	added	C3	Text tab > Paragraph Style, a button that opens the styles	planned	rule	-	-
 KS-0295	Format: text	The subtabs Style and Layout	-	In	KINT-14 S004 S088	mapped	B1 C3	Text tab > Style, Layout and More	planned	rule	-	-
-KS-0296	Format: text	Style: Font, with family, typeface, size with arrows	-	In	KTXT-02 S064	mapped	C3	Text tab > Font > Family, Typeface, Size	planned	rule	-	-
-KS-0297	Format: text	Style: Bold, Italic, Underline, Strikethrough	-	In	KTXT-02 S064	mapped	C3	Text tab > Font > Style, four buttons	planned	rule	-	-
-KS-0298	Format: text	Style: the gear of the advanced options (character spacing, baseline, capitalization, ligatures, outline, shadow, background colour)	-	In	KTXT-02 KXVI-22 S067 S069 S070 S066	added	C3	Text tab > Font > Advanced Options; Text tab > More has Outline, Text Shadow and Emphasis Marks	planned	rule	-	The popover of the gear was not opened in Keynote; it is the one of Pages and Numbers
+KS-0296	Format: text	Style: Font, with family, typeface, size with arrows	-	In	KTXT-02 S064	mapped	C3	Text tab > Font: Family, Type and Size	same	test	-	-
+KS-0297	Format: text	Style: Bold, Italic, Underline, Strikethrough	-	In	KTXT-02 S064	mapped	C3	Text tab > Style	same	test	-	-
+KS-0298	Format: text	Style: the gear of the advanced options (character spacing, baseline, capitalization, ligatures, outline, shadow, background colour)	-	In	KTXT-02 KXVI-22 S067 S069 S070 S066	added	C3	Text tab > Advanced Options, and the effects of the letters	same	test	-	-
 KS-0299	Format: text	Style: Character Styles, None at first	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	planned	rule	-	-
-KS-0300	Format: text	Style: Text Color, a menu of colour, gradient and image fill with a well	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Font > Fill, Text Color and Ready Fills	planned	rule	-	-
+KS-0300	Format: text	Style: Text Color, a menu of colour, gradient and image fill with a well	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
 KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left	same	test	-	s088_t140_the_alignment_and_the_spacing_of_a_text_show
 KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	Style tab > Alignment > Indent	same	test	-	B-125-text-panes AC-5 and AC-6 (D-180)
 KS-0303	Format: text	Style: vertical alignment, Top, Middle, Bottom	-	In	KTXT-07 S088	mapped	C3	Text tab > Text Box > Vertical Alignment: Top, Middle, Bottom	moved	test	-	A menu and not three buttons, as mockup slides/14 draws it
@@ -346,7 +346,7 @@ KS-0309	Format: text	Layout: Tabs (Default Spacing and the table of stops)	-	In	
 KS-0310	Format: text	Layout: Paragraph Borders, with the kind of line, colour, width, positions, Border Offset and Rounded Corners	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
 KS-0311	Format: text	Layout: Paragraph Background	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Paragraph Background	same	test	-	B-125-text-panes AC-14
 KS-0312	Format: text	Shrink Text to Fit, for the placeholders of title and body	-	In	KTXT-03 S065	mapped	S2	-	planned	rule	-	Read in the guide; the box read on the screen was a free text box
-KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C3	Text tab > More > Drop Cap, with Drop Cap Styles	planned	rule	-	Read in the guide of 16.0 (Add drop caps); in Numbers 16.0 it shows for the text of a shape and not for a text box that grows with its text
+KS-0313	Format: text	Drop Cap, for the text of a shape	-	In	KXVI-24 S072	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 KS-0314	Format: text box	A new text box takes the paragraph style Body and grows with its text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box of 432 points on the slide, as tall as its text	same	test	-	B-169 AC-30, D-178
 KS-0315	Format: text box	Style tab: Shape Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	differs	test	B-300	The style holds no formatting of text, and the samples do not change their order (B-300, C3)
 KS-0316	Format: text box	Style tab: Fill, Border, Shadow, Reflection, Opacity	-	In	KOBJ-01 S106 S107	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
@@ -362,7 +362,7 @@ KS-0325	Format: shape	Style: Border, with No Border, Line and Picture Frame; a l
 KS-0326	Format: shape	Style: Shadow, with No Shadow, Drop Shadow, Contact Shadow and Curved Shadow; a drop shadow has Blur, Offset, Opacity, Angle and a colour	-	In	KOBJ-01 KXVI-42 S106	added	C2	Shadow switch; Shadow Kind: Drop Shadow, Contact Shadow, Curved Shadow; Blur, Offset, Opacity, Angle and Color	same	test	-	B-124-shapes-and-lines AC-12
 KS-0327	Format: shape	Style: Reflection and Opacity	-	In	KOBJ-01 S106	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0328	Format: shape	Style: Title, with its place (Top), and Caption	-	In	KXVI-43 S108	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
-KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
+KS-0329	Format: shape	Text: the same as the text box	-	In	KTXT-06 S088	mapped	C3	The Text tab of a shape	same	test	-	-
 KS-0330	Format: shape	Arrange: the same as the text box, and the controls of the shape (a star has Points, 5, and Radius, 38%)	-	In	KOBJ-04 KOBJ-01 S110 S101	mapped	C2	Arrange tab, and Points and Inner Radius in the Style tab with the green points on the slide	same	test	-	B-124-shapes-and-lines and B-124-arrange
 KS-0331	Format: connection line	The tabs Style and Arrange	-	In	KXVI-39 S103	added	C2	The tabs Style and Arrange	same	test	-	B-124-shapes-and-lines AC-3
 KS-0332	Format: connection line	Style: Line Styles, six a page on two pages	-	In	KXVI-30 S086	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
@@ -937,7 +937,7 @@ KS-0900	Guide: images, shapes and media	Add and edit a shape	-	In	KOBJ-01 KXVI-3
 KS-0901	Guide: images, shapes and media	Combine or break apart shapes	-	In	KXVI-35 S101	added	C2	Unite, Intersect, Subtract, Exclude and Break Apart	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0902	Guide: images, shapes and media	Draw a shape	-	In	KOBJ-01 KXVI-38 S102	added	C2	Pen (Ctrl+Shift+Alt+P)	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0903	Guide: images, shapes and media	Save a shape to the shapes library	-	In	KXVI-36 S101	added	C2	Save to My Shapes…, and My Shapes in the Shape button	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
-KS-0904	Guide: images, shapes and media	Add and align text inside a shape	-	In	KTXT-06 S088	mapped	C3	-	planned	rule	-	-
+KS-0904	Guide: images, shapes and media	Add and align text inside a shape	-	In	KTXT-06 S088	mapped	C3	Text tab > Alignment and Text Box	same	test	-	-
 KS-0905	Guide: images, shapes and media	Add 3D objects	-	In	KXVI-40 S104	added	C2	Media button > Choose File…, or Insert > Choose…	same	test	-	-
 KS-0906	Guide: images, shapes and media	Add lines and arrows	-	In	KOBJ-01 KXVI-39 S103	added	C2	Insert > Line, with the ends in the Style tab	same	test	-	B-124-shapes-and-lines AC-1 to AC-9
 KS-0907	Guide: images, shapes and media	Animate, share, or save drawings	-	In	KXVI-41 S105	added	S3	Insert > Shape > Drawing	planned	rule	-	The drawing itself is done (S105). That it draws itself on the slide is a build, which comes in S3
@@ -967,15 +967,15 @@ KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033
 KS-0931	Guide: text	Use phonetic guides	-	In	KXVI-27 S080	added	C3	-	planned	rule	-	-
 KS-0932	Guide: text	Use bidirectional text	-	In	KGNM-08 S080	mapped	C3	-	planned	rule	-	-
 KS-0933	Guide: text	Use vertical text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
-KS-0934	Guide: text	Change the font or font size; Add bold, italic, underline, or strikethrough to text	-	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-0935	Guide: text	Change the color of text	-	In	KTXT-02 KXVI-21 S066	added	C3	-	planned	rule	-	-
-KS-0936	Guide: text	Change text capitalization	-	In	KXVI-23 S068	added	C3	-	planned	rule	-	-
+KS-0934	Guide: text	Change the font or font size; Add bold, italic, underline, or strikethrough to text	-	In	KTXT-02 S064	mapped	C3	Text tab > Font and Style	same	test	-	-
+KS-0935	Guide: text	Change the color of text	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
+KS-0936	Guide: text	Change text capitalization	-	In	KXVI-23 S068	added	C3	Text tab > Advanced Options > Capitalization	same	test	-	-
 KS-0937	Guide: text	Add a shadow or outline to text	-	In	KTXT-02 S067	mapped	C3	Style tab > Characters > Outline, and Text Shadow	same	test	-	B-125-text-panes AC-7
 KS-0938	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style	-	In	KXVI-17 S081	added	C3	-	planned	rule	-	Keynote '09 had no named styles (KTXT-01)
 KS-0939	Guide: text	Use a keyboard shortcut to apply a style	-	In	KXVI-20 S084	added	C3	-	planned	rule	-	-
-KS-0940	Guide: text	Adjust character spacing	-	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-
-KS-0941	Guide: text	Add drop caps	-	In	KXVI-24 S072	added	C3	-	planned	rule	-	-
-KS-0942	Guide: text	Raise and lower characters and text	-	In	KTXT-02 S069	mapped	C3	-	planned	rule	-	-
+KS-0940	Guide: text	Adjust character spacing	-	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Character Spacing	same	test	-	-
+KS-0941	Guide: text	Add drop caps	-	In	KXVI-24 S072	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
+KS-0942	Guide: text	Raise and lower characters and text	-	In	KTXT-02 S069	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	same	test	-	-
 KS-0943	Guide: text	Format fractions automatically	-	In	KXVI-25 S073	added	C3	-	planned	rule	-	-
 KS-0944	Guide: text	Create and use character styles	-	In	KXVI-18 S082	added	C3	-	planned	rule	-	-
 KS-0945	Guide: text	Format dashes and quotation marks	-	In	KTXT-10 S074	mapped	C3	-	planned	rule	-	-
@@ -984,7 +984,7 @@ KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab S
 KS-0948	Guide: text	Align text; Adjust line spacing	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment and Spacing	same	test	-	B-125-text-panes AC-4
 KS-0949	Guide: text	Format text into columns	-	In	KTXT-08 S094	mapped	C3	Layout tab > Layout > Columns	same	test	-	B-125-text-panes AC-20
 KS-0950	Guide: text	Format lists	-	In	KTXT-04 KXVI-19 KXVI-29 S091 S092 S093 S083	added	C3	-	planned	rule	-	-
-KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	-	planned	rule	-	The text background of the Text tab
+KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	Text tab > Advanced Options > Character Background	same	test	-	-
 KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert > Equation…	same	test	-	W104
 KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	Popover of the link	same	test	-	B-169 AC-8 to AC-13
 KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Border and Sides	same	test	-	B-125-text-panes AC-13 and AC-14 (D-181)
@@ -1134,24 +1134,24 @@ KS-1097	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	KT
 KS-1098	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	KTXT-04 KXVI-29 S093	added	C3	-	planned	rule	-	-
 KS-1099	Keys: Formatting text	Show the Fonts window	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands	moved	screen	-	Ctrl+T opens a document in GNOME (D-022)
 KS-1100	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
-KS-1101	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B	planned	rule	-	-
-KS-1102	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	KTXT-02 S064	mapped	C3	Ctrl+I	planned	rule	-	-
-KS-1103	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	KTXT-02 S064	mapped	C3	Ctrl+U	planned	rule	-	-
+KS-1101	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B	same	test	-	-
+KS-1102	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	KTXT-02 S064	mapped	C3	Ctrl+I	same	test	-	-
+KS-1103	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	KTXT-02 S064	mapped	C3	Ctrl+U	same	test	-	-
 KS-1104	Keys: Formatting text	Delete the previous character or selection	Delete	In	KTXT-02 S064	mapped	C3	Backspace	same	test	-	B-169 AC-27
 KS-1105	Keys: Formatting text	Delete the next character or selection	Fn-Delete or Forward Delete	In	KTXT-02 S064	mapped	C3	Delete	same	test	-	B-169 AC-27
 KS-1106	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	KTXT-12 S063	mapped	C3	Ctrl+Backspace	same	test	-	B-169 AC-27
 KS-1107	Keys: Formatting text	Delete the word after the insertion point	Option-Forward Delete	In	KTXT-02 S064	mapped	C3	Ctrl+Delete	same	test	-	B-169 AC-27
 KS-1108	Keys: Formatting text	Delete the text between the insertion point and the next paragraph break	Ctrl-K	In	KTXT-02 S064	mapped	C3	-	n/a	rule	-	Emacs key of macOS (D-022)
-KS-1109	Keys: Formatting text	Make the font size bigger	Cmd-Plus Sign (+)	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-1110	Keys: Formatting text	Make the font size smaller	Cmd-Minus Sign (-)	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-1111	Keys: Formatting text	Decrease the space between selected characters	Option-Cmd-Left Bracket ([)	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-
-KS-1112	Keys: Formatting text	Increase the space between selected characters	Option-Cmd-Right Bracket (])	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-
-KS-1113	Keys: Formatting text	Make the text superscript	Ctrl-Cmd-Plus Sign (+)	In	KTXT-02 S069	mapped	C3	-	planned	rule	-	-
-KS-1114	Keys: Formatting text	Make the text subscript	Ctrl-Cmd-Minus Sign (-)	In	KTXT-02 S069	mapped	C3	-	planned	rule	-	-
-KS-1115	Keys: Formatting text	Align the text flush left	Cmd-Left Brace ({)	In	KTXT-07 S088	mapped	C3	Ctrl+{	planned	rule	-	-
-KS-1116	Keys: Formatting text	Center the text	Cmd-Vertical Bar (|)	In	KTXT-07 S088	mapped	C3	Ctrl+|	planned	rule	-	-
-KS-1117	Keys: Formatting text	Align the text flush right	Cmd-Right Brace (})	In	KTXT-07 S088	mapped	C3	Ctrl+}	planned	rule	-	-
-KS-1118	Keys: Formatting text	Align the text flush left and flush right (justify)	Option-Cmd-Vertical Bar (|)	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
+KS-1109	Keys: Formatting text	Make the font size bigger	Cmd-Plus Sign (+)	In	KTXT-02 S064	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
+KS-1110	Keys: Formatting text	Make the font size smaller	Cmd-Minus Sign (-)	In	KTXT-02 S064	mapped	C3	-	absent	code	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size (part 9)
+KS-1111	Keys: Formatting text	Decrease the space between selected characters	Option-Cmd-Left Bracket ([)	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Character Spacing	differs	test	B-125	A field only; no commands or keys (part 9)
+KS-1112	Keys: Formatting text	Increase the space between selected characters	Option-Cmd-Right Bracket (])	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Character Spacing	differs	test	B-125	A field only; no commands or keys (part 9)
+KS-1113	Keys: Formatting text	Make the text superscript	Ctrl-Cmd-Plus Sign (+)	In	KTXT-02 S069	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
+KS-1114	Keys: Formatting text	Make the text subscript	Ctrl-Cmd-Minus Sign (-)	In	KTXT-02 S069	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
+KS-1115	Keys: Formatting text	Align the text flush left	Cmd-Left Brace ({)	In	KTXT-07 S088	mapped	C3	Ctrl+{	same	test	-	-
+KS-1116	Keys: Formatting text	Center the text	Cmd-Vertical Bar (|)	In	KTXT-07 S088	mapped	C3	Ctrl+|	same	test	-	-
+KS-1117	Keys: Formatting text	Align the text flush right	Cmd-Right Brace (})	In	KTXT-07 S088	mapped	C3	Ctrl+}	same	test	-	-
+KS-1118	Keys: Formatting text	Align the text flush left and flush right (justify)	Option-Cmd-Vertical Bar (|)	In	KTXT-07 S088	mapped	C3	Text tab > Alignment	differs	test	B-125	No key (part 9)
 KS-1119	Keys: Formatting text	Decrease the indent level of a block of text or a list item	Cmd-Left Bracket ([)	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1120	Keys: Formatting text	Increase the indent level of a block of text or a list item	Cmd-Right Bracket (])	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1121	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-

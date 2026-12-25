@@ -117,10 +117,11 @@ impl TextEditor {
                 let document = edit.document();
                 let from = at_spot(document, start)?;
                 let to = at_spot(document, end)?;
-                let at = if start == end {
-                    from
+                let (at, replaced) = if start == end {
+                    (from, None)
                 } else {
-                    edit.delete(from, to)?
+                    let look = document.run_at(from)?;
+                    (edit.delete(from, to)?, Some(look))
                 };
                 let mut chars = text.chars();
                 let typed = match (chars.next(), chars.next()) {
@@ -144,7 +145,7 @@ impl TextEditor {
                     }
                     _ => text,
                 };
-                let after = edit.insert_text(at, text)?;
+                let after = edit.insert_text_like(at, text, replaced.as_ref())?;
                 if let Some(pending) = &pending {
                     edit.set_character_attrs(at, after, pending)?;
                 }

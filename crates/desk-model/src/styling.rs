@@ -183,7 +183,7 @@ impl Document {
 
     /// The character style and attributes of the character after a
     /// position, or before it at the end of a paragraph.
-    fn run_at(&self, at: Position) -> Result<(Option<StyleId>, CharAttrs), ModelError> {
+    pub fn run_at(&self, at: Position) -> Result<(Option<StyleId>, CharAttrs), ModelError> {
         let paragraph = self.paragraph(at.paragraph)?;
         let offset = if at.offset < paragraph.len() {
             // The character after the position.

@@ -403,7 +403,8 @@ pub struct FontsWindow {
 }
 
 impl FontsWindow {
-    /// The Fonts popover on a widget, for its editor.
+    /// The Fonts popover for an editor, with the fonts that a widget can
+    /// use. [`FontsSlot::present`] hangs it on one.
     pub fn new(parent: &impl IsA<gtk::Widget>, editor: EditorOf) -> Rc<Self> {
         let mut installed: Vec<(String, bool)> = parent
             .upcast_ref::<gtk::Widget>()
@@ -642,7 +643,6 @@ impl FontsWindow {
             .position(gtk::PositionType::Left)
             .build();
         labelled(&window, &tr("Fonts"));
-        window.set_parent(parent);
         // Back to the text when the popover closes.
         let of = editor.clone();
         window.connect_closed(move |_| {
@@ -1101,6 +1101,15 @@ impl FontsSlot {
         if fonts.window.parent().as_ref() != Some(parent) {
             fonts.window.unparent();
             fonts.window.set_parent(parent);
+            // The popover goes before its row when the window closes.
+            let window = fonts.window.downgrade();
+            parent.connect_destroy(move |parent| {
+                if let Some(window) = window.upgrade()
+                    && window.parent().as_ref() == Some(parent)
+                {
+                    window.unparent();
+                }
+            });
         }
         fonts.present();
         fonts

@@ -2582,6 +2582,210 @@ fn t133_s064_the_looks_of_the_letters_show() {
     });
 }
 
+/// S066, S068, S069 and S070 (T134, T135, T136 and T137): the color and the
+/// fills of the letters, their capitals, their baseline, their spacing and
+/// their ligatures show, and each is one action to undo.
+#[test]
+fn t134_t135_t136_t137_s066_s068_s069_s070_the_other_looks_of_the_letters_show() {
+    use desk_model::{Baseline, Capitalization, CaseChange, Ligatures};
+    crate::with_gtk(|| {
+        with_words("an office of letters", |editor, surface, id| {
+            let set = |look: String, change: &dyn Fn(&mut CharAttrs)| {
+                let mut attrs = CharAttrs::default();
+                change(&mut attrs);
+                changes(editor, &format!("{look} on a {surface}"), || {
+                    editor.set_character_attrs("Look", &attrs)
+                });
+            };
+            // "office", in the middle of its line.
+            pick(editor, (0, 3), (0, 9));
+            let (red, blue) = (Rgba::rgb(200, 0, 0), Rgba::rgb(0, 0, 200));
+            set("a color".into(), &|a| a.color = Some(red));
+            set("a background".into(), &|a| a.background = Some(Some(blue)));
+            let image = Fill::Image {
+                picture: two_colors(),
+                mode: ImageFill::Stretch,
+                tint: None,
+            };
+            let gradient = Fill::Gradient {
+                from: red,
+                to: blue,
+                angle: 0,
+            };
+            for fill in [gradient, image] {
+                set(format!("{fill:?}"), &|a| a.fill = Some(Some(fill.clone())));
+            }
+            set("no fill".into(), &|a| a.fill = Some(None));
+            for capitals in [
+                Capitalization::AllCaps,
+                Capitalization::SmallCaps,
+                Capitalization::Title,
+                Capitalization::None,
+            ] {
+                set(format!("{capitals:?}"), &|a| {
+                    a.capitalization = Some(capitals)
+                });
+            }
+            for baseline in [Baseline::Superscript, Baseline::Subscript, Baseline::Normal] {
+                set(format!("{baseline:?}"), &|a| a.baseline = Some(baseline));
+            }
+            let shift = Length::from_points(3);
+            set("a shift".into(), &|a| a.baseline_shift = Some(shift));
+            set("a spacing".into(), &|a| a.tracking = Some(200));
+            set("no spacing".into(), &|a| a.tracking = Some(0));
+            // Transformations change the text itself.
+            for (case, text) in [
+                (CaseChange::Upper, "an OFFICE of letters"),
+                (CaseChange::Lower, "an office of letters"),
+                (CaseChange::Capitalize, "an Office of letters"),
+            ] {
+                let what = format!("{case:?} on a {surface}");
+                changes(editor, &what, || editor.change_case(case));
+                let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+                assert_eq!(paragraphs[0].text(), text);
+            }
+            // The fonts of the tests draw joined letters as they draw the two,
+            // so the layout tests them (FMT-09), and this the command.
+            let ligatures = || editor.format().character.ligatures;
+            editor.set_character_attrs(
+                "Look",
+                &CharAttrs {
+                    ligatures: Some(Ligatures::None),
+                    ..CharAttrs::default()
+                },
+            );
+            assert_eq!(ligatures(), Ligatures::None, "on a {surface}");
+            editor.undo();
+            assert_eq!(ligatures(), Ligatures::Default, "on a {surface}");
+        });
+    });
+}
+
+/// S072 (T143): a drop cap of the text of a box shows, with each of its
+/// ready styles and without one, and each is one action to undo.
+#[test]
+fn s072_t143_a_drop_cap_of_a_text_box_shows() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let id = shape(editor, NewShape::Rectangle, (0.0, 0.0, 260.0, 200.0));
+            editor.edit_text_box(id, 0, None);
+            let words = "Words that go on for more than three lines of the shape, so \
+                         that they stand beside the first letter and under it";
+            editor.replace_selection("Typing", words);
+            let styles = editor.drop_cap_styles();
+            assert!(styles.len() >= 6, "on a {surface}");
+            for style in styles {
+                changes(editor, &format!("{style:?} on a {surface}"), || {
+                    editor.apply_drop_cap_style(style)
+                });
+                assert_eq!(editor.drop_cap_style(), Some(style));
+            }
+            changes(editor, &format!("no drop cap on a {surface}"), || {
+                editor.set_paragraph_attrs(
+                    "Drop Cap",
+                    &ParaAttrs {
+                        drop_cap: Some(None),
+                        ..ParaAttrs::default()
+                    },
+                )
+            });
+        });
+    });
+}
+
+/// T132, S063: text typed over other text has the look of the first letter it
+/// replaces, and not that of the letter before it.
+#[test]
+fn t132_s063_text_typed_over_other_text_takes_its_look() {
+    crate::with_gtk(|| {
+        with_words("plain bold plain", |editor, surface, _| {
+            pick(editor, (0, 6), (0, 10));
+            editor.set_mark(LetterMark::Bold, true);
+            let bold = || editor.has_mark(LetterMark::Bold, &editor.format());
+            pick(editor, (0, 6), (0, 10));
+            for letter in ["t", "h"] {
+                editor.replace_selection("Typing", letter);
+            }
+            pick(editor, (0, 6), (0, 8));
+            assert!(bold(), "on a {surface}");
+            // The word after it is plain, and stays so beside it.
+            pick(editor, (0, 8), (0, 14));
+            editor.replace_selection("Paste", "in");
+            pick(editor, (0, 8), (0, 10));
+            assert!(!bold(), "on a {surface}");
+            // Over all the text, with a line more.
+            editor.select_all();
+            editor.set_mark(LetterMark::Bold, true);
+            editor.replace_selection("Paste", "one\ntwo");
+            editor.select_all();
+            assert!(bold(), "on a {surface}");
+            // A link that is replaced goes with its text.
+            editor.set_link("https://a.org");
+            editor.select_all();
+            editor.replace_selection("Typing", "a");
+            editor.select_all();
+            assert!(!editor.has_link() && bold(), "on a {surface}");
+        });
+    });
+}
+
+/// Text typed after the mark of a note, or over it, stands on the line.
+#[test]
+fn est_13_text_typed_beside_the_mark_of_a_note_is_not_raised() {
+    crate::with_gtk(|| {
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
+        editor.replace_selection("Typing", "Word");
+        editor.insert_note();
+        editor.leave_story(None);
+        let end = (0, 4 + "\u{fffc}".len());
+        pick(&editor, end, end);
+        editor.replace_selection("Typing", "s");
+        pick(&editor, end, (0, end.1 + 1));
+        let look = editor.format().character.baseline;
+        assert_eq!(look, desk_model::Baseline::Normal);
+        pick(&editor, (0, 4), (0, end.1 + 1));
+        editor.replace_selection("Typing", "s");
+        pick(&editor, (0, 4), (0, 5));
+        let look = editor.format().character.baseline;
+        assert_eq!(look, desk_model::Baseline::Normal);
+    });
+}
+
+/// S087: Set as Default Text Box Appearance gives the look of a box, and that
+/// of its text, to the new ones of the document.
+#[test]
+fn s087_a_new_text_box_takes_the_default_appearance() {
+    crate::with_gtk(|| {
+        with_words("Words", |editor, surface, id| {
+            let red = Rgba::rgb(200, 0, 0);
+            let attrs = CharAttrs {
+                color: Some(red),
+                font_size: Some(Length::from_points(31)),
+                ..CharAttrs::default()
+            };
+            editor.set_character_attrs("Look", &attrs);
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            let fill = Some(Fill::Color(Rgba::rgb(0, 200, 0)));
+            editor.set_object("Fill", |object| object.style.fill = fill.clone());
+            editor.set_default_text_box();
+            let new = || {
+                editor.insert_shape(NewShape::TextBox);
+                editor.replace_selection("Typing", "More");
+                let look = editor.format().character;
+                editor.leave_story(None);
+                editor.select_objects(vec![last(editor)]);
+                (look.color, look.font_size, selected(editor).style.fill)
+            };
+            assert_eq!(
+                new(),
+                (red, Length::from_points(31), fill),
+                "on a {surface}"
+            );
+        });
+    });
+}
+
 /// S088 (T140): each alignment of a text across and down its shape, and its
 /// spacing, show, and each is one action to undo.
 #[test]

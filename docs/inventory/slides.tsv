@@ -67,13 +67,13 @@ S062	3.4 Slides, layouts and masters	Slide Clean Up 🤖🌐💲	Only 15	15.4	D-
 S063	3.5 Text and characters	Text selection	Different	15.4	D-001	In	Done	-	C3	The keys, the mouse and several pieces at once in the text of an object on the slide (B-169 AC-27)
 S064	3.5 Text and characters	Font, size, bold, italic, underline, strikethrough	Different (place)	15.4	D-001	In	Done	-	C3	Formatting of Writer
 S065	3.5 Text and characters	Shrink text to fit	Equal	Equal in both	-	In	Missing	-	S2	Shrink text to fit (KTXT-03)
-S066	3.5 Text and characters	Text color	Different	15.4	D-001	In	Started	-	C3	Solid color of Writer; gradient and image are missing
+S066	3.5 Text and characters	Text color	Different	15.4	D-001	In	Done	-	C3	Color, gradients and images
 S067	3.5 Text and characters	Outline and shadow	Equal	Equal in both	-	In	Done	-	C3	Outline and shadow of Writer
-S068	3.5 Text and characters	Capitalization	Different	15.4	D-001	In	Started	-	C3	Capitalization of the '09 in Writer
-S069	3.5 Text and characters	Superscript, subscript, baseline	Equal	Equal in both	-	In	Started	-	C3	Superscript of Writer
-S070	3.5 Text and characters	Character spacing and ligatures	Equal	Equal in both	-	In	Started	-	C3	Spacing and ligatures of Writer
+S068	3.5 Text and characters	Capitalization	Different	15.4	D-001	In	Done	-	C3	All the kinds
+S069	3.5 Text and characters	Superscript, subscript, baseline	Equal	Equal in both	-	In	Done	-	C3	With the shift in points
+S070	3.5 Text and characters	Character spacing and ligatures	Equal	Equal in both	-	In	Done	-	C3	-
 S071	3.5 Text and characters	Font smoothing	Only '09	'09, in the form of the 15	D-002	Not applicable to GNOME (D-005)	Not applicable	-	-	Font smoothing belongs to the system
-S072	3.5 Text and characters	Drop cap	Only 15	15.4	D-001	In	Missing	-	C3	Drop cap
+S072	3.5 Text and characters	Drop cap	Only 15	15.4	D-001	In	Done	-	C3	The switch, the ready styles and their rows
 S073	3.5 Text and characters	Automatic fractions	Only 15	15.4	D-001	In	Missing	-	C3	Automatic fractions
 S074	3.5 Text and characters	Smart quotes and dashes	Different	15.4	D-001	In	Started	-	C3	Quotes of Writer
 S075	3.5 Text and characters	Text replacement	Different	15.4	D-001	In	Started	-	C3	Replacement of Writer
@@ -88,7 +88,7 @@ S083	3.6 Styles	List styles	Only 15	15.4	D-001	In	Started	-	C3	List styles of Wr
 S084	3.6 Styles	F1–F8 shortcuts for styles	Only 15	15.4	D-001	In	Started	-	C3	Style shortcuts of Writer
 S085	3.6 Styles	Copy and paste style	Equal	Equal in both	-	In	Started	-	C3	Copy and paste style of Writer
 S086	3.6 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Done	-	C2	Styles of objects, tables and charts, applied, made, updated and deleted; the text of a style and the place of a sample are B-300, in C3
-S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Missing	-	C3	Default text box per presentation
+S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Done	-	C3	Set as Default Text Box Appearance
 S088	3.7 Paragraph, lists and columns	Alignment, line and paragraph spacing, inset margin	Equal	Equal in both	-	In	Done	-	C3	Paragraph of Writer
 S089	3.7 Paragraph, lists and columns	Tabs and indents	Different	15.4	D-001	In	Done	-	C3	Tabs and indents of Writer
 S090	3.7 Paragraph, lists and columns	Paragraph borders, rules and background	Only 15	15.4	D-001	In	Done	-	C3	Paragraph borders and background of Writer

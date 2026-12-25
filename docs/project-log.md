@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Format the selected cells with the keys of the text (T140, T133) (#616)
+
+##### What this changes
+
+The keys of the text now work on the cells selected in a table, in the three apps.
+
+- Ctrl+B, Ctrl+I, Ctrl+U, Strikethrough and the keys of the alignments change all the selected cells, in one step to undo. Before, they did nothing there.
+- The buttons and Search Commands follow the cells: a mark is on when all of them have it.
+- Auto-Align Table Cell is new, with Ctrl+Alt+U and in Search Commands. It puts text at the left and numbers at the right, and is off outside a table.
+- The color, the size and the two alignments of Cell Text say Different Values when the cells do not share them. A value chosen there goes to all of them.
+- In a text, Bold gives each part of the selection its own weight. Before, a black part next to a regular one turned bold.
+
+##### Inventory rows and decisions
+
+- T133 and T140, with 16 rows of the surveys of Numbers, Keynote and Pages.
+- `docs/specs/B-125-text-panes.md` has AC-27.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test failed first: Bold changed nothing with a cell selected.
+- Tests run the four marks, the five alignments, merged cells and the rows of Cell Text on a page, a sheet and a slide.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app. So do the 13 interface tests and the 60 scenarios of the Writer.
+- The keys were seen on the screen in Desk Tables.
+- The same test selects the whole table: the marks and the alignment then change all its cells, as they did before.
+
+##### Risk of merging
+
+Low to medium. The buttons of Bold, Italic, Underline and Strikethrough of a cell run the same commands as those of the text now.
+
+##### Left undone
+
+- B-324 is new, and moves the rest of the text of a cell from C3 to C4: the fonts, the styles, the fills, the spacing and the inset. So do the keys of bold while a cell is edited, and the format of a whole table. All of them need rich text in cells.
+- The two indent buttons of a cell join B-323, also in C4.
+
+##### Records updated
+
+The specification, the surveys, the backlog, both manuals of Desk Writer, the translations, and the records of the pull request before.
+
 #### Say what a selection of text does not share (B-311) (#615)
 
 ##### What this changes
