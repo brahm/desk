@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Follow the mockup in the Layout tab of a text (T140, S090) (#612)
+
+##### What this changes
+
+The Layout tab of a text now follows its approved mockup.
+
+- Border has the kind of the line, and the buttons of Sides put it above, below, on the left, on the right or around. Before, the only choices were rules above and below, and a border around.
+- Rounded Corners rounds a border around and the background inside it.
+- The background and the lines of a paragraph now show in text boxes, shapes, headers, captions and notes. Before, only the body had them.
+- Decimal Character is one row for all the tab stops of a paragraph.
+- Columns of different widths have a row for each width and each gap.
+
+##### Inventory rows and decisions
+
+- S089 and S090 are done. T140 stays started until the text of a cell and of a shape is ready.
+- The criteria are AC-10 to AC-16 of `docs/specs/B-125-text-panes.md`, part 5 of phase C3.
+
+##### Decisions assumed
+
+- D-181: a first line comes above the paragraph, round corners have a radius of 8 points, a line on a side stands out of the text by the offset, and the background goes up to it.
+
+##### How it was tested
+
+- New tests on a page, a sheet and a slide cover the lines and the background as drawn, the rows of the pane, the indents and the tab stops. The test of the drawing failed first in a text box.
+- A new test of the layout covers a box, a header and a footnote.
+- New tests of the drawing and of the files of ODF and of Word cover each combination of sides, and those of ODF the round corners.
+- All the widget tests of `desk-ui`, the tests of the files, the UI tests and the scenarios of the Writer pass.
+- Screenshots were compared with mockups 11 and 404.
+
+##### Risk of merging
+
+- Low. A new attribute, `desk:border-rounded`, goes in the files. A program that does not know it draws square corners.
+- Text out of the body that had a rule or a border in its file now shows it, and the rule takes its space there.
+
+##### Left undone
+
+- B-323: indents, tab stops, lines and background in the text of a cell go from C3 to C4, with rich text in cells.
+- B-322: the player of sound and movies crashes in about one test run in 400, by a fault of GStreamer when GTK drops it. A player of Desk's own replaces it later in C3.
+- The radius of the corners and the place of the lines at the sides in iWork 16.0 are on the list for the next reading on the Mac.
+
+##### Records updated
+
+- The specification, the decisions, the backlog, the inventory, the surveys, the extensions of ODF and the manuals of the Writer.
+
 #### Follow the mockup in the Style tab of a text (T133, S067) (#611)
 
 ##### What this changes
