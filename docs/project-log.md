@@ -4350,6 +4350,53 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Test each app with actions in an order drawn at random (#596)
+
+##### What this changes
+
+The code audit of 24 December found four bugs with a draft of a test that does actions in an order that nobody thought of (B-307). The test is now in the repository, and the CI runs it in the three apps.
+
+- `act_at_random` in desk-ui does 80 actions on a document: it inserts shapes, images, galleries, tables, charts and equations, presses and drags on the canvas, and uses groups, points, the pen, masks, threads, shadows, cells, text, Undo, Redo and the keys.
+- After them, Undo goes back to the start and Redo to the end, with the same text and the same objects.
+- Each app saves the document with its own Save and opens it with its own Open. The pages may differ from those before in at most 40 pixels.
+- The order comes from a number, so each run does the same. A failure tells the number and the actions, and leaves the two drawings of the page in the temporary folder.
+
+The code is behind the feature `testing` of desk-ui, which only the tests turn on.
+
+The test found one more bug, which is fixed here. The box of a rotated line was that of its whole frame, larger than the line. A sheet with such a line was larger in Desk than after it was saved and opened. The box now holds the two ends of the line, as it is drawn and saved.
+
+The test also found a crash in its first run on the CI. With no accessibility bus, as in a session without D-Bus, the app closed when an object was selected. GTK 4.24 then gives its widgets a context made for tests, and crashes when that is told to speak. Desk now asks first, and clippy refuses any other call.
+
+##### Inventory rows and decisions
+
+- B-307 is closed (W125).
+- OBJ-29 has a new test.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The 12 documents of the CI pass in the three apps, in about 10 seconds each app.
+- Documents 1 to 130 pass in the three apps with the fix. Document 56 of Desk Tables is the one that failed.
+- `obj_29_a_rotated_line_takes_the_box_of_its_ends` failed before the fix.
+- Clippy of Rust 1.100 and 1.101 passes.
+- The random test of Desk Slides crashed at each of 12 runs without a session bus, and passes with the fix, as those of the other two apps do. `b307_a_shown_widget_speaks_with_no_accessibility_bus` guards it.
+
+##### Risk of merging
+
+Low. The guides, the marquee and the place of a caption use the smaller box of a rotated line. The tests of the CI take about half a minute more.
+
+##### Left undone
+
+- B-202, which splits the editor and the layout of text in parts, is still open in part 2 of C3.
+- The test does not reach the panes of the Inspector, the dialogs or the files of iWork and Office.
+
+##### Records updated
+
+The backlog, CONTRIBUTING.md, and the records of the pull request before.
+
 #### Follow the last readings of Pages in galleries, shadows and paste (#595)
 
 ##### What this changes

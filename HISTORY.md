@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Test each app with actions in an order drawn at random (#596)
 * Follow the last readings of Pages in galleries, shadows and paste (#595)
 * Store the approved mockups of the pen and of a loose comment (#594)
 * Draw the curved shadow of a star as Pages 16.0 does (#593)
