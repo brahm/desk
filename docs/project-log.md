@@ -4350,6 +4350,40 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Store the approved mockups of the pen and of a loose comment (#594)
+
+##### What this changes
+
+The pictures of what C2 built without a mockup, which Brahm approved on 24 December.
+
+- The bar of the pen, at the foot of the document.
+- The comment on a sheet or a slide itself, a box in the color of its author with its arrows and Delete.
+
+##### Inventory rows and decisions
+
+- `docs/mockups` has writer/248, tables/249 and slides/249, in English. No row of the inventory changes.
+
+##### Decisions assumed
+
+- None. D-170 records the approval.
+
+##### How it was tested
+
+- `docs/interface/mockups/store.py --check` passes on the stored pictures.
+- The change is of documents and of the scripts that draw the mockups. No code of the apps changes.
+
+##### Risk of merging
+
+Low.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Draw the curved shadow of a star as Pages 16.0 does (#593)
 
 ##### What this changes
