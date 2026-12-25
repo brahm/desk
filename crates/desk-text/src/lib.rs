@@ -32,10 +32,20 @@
 //! println!("{} lines", layout.lines.len());
 //! ```
 
+mod annotations;
+mod breaking;
+mod describing;
 mod drop_cap;
+mod font_measures;
 pub mod fonts;
 mod input;
+mod justify;
+mod kept;
 mod layout;
+mod line_tabs;
+mod list_label;
+mod measured;
+mod metrics;
 mod space;
 mod tabs;
 mod vertical;

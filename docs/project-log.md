@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Split what is drawn on a page into its parts (#599)
+
+##### What this changes
+
+The file `display.rs` of desk-render had about 3,000 lines and is now about 780. What stays is the list of what is drawn, and how a page becomes one. The rest went to seven modules, with its tests (B-202).
+
+- `fills`, `frames` and `shadow_shape` have the fills of shapes and text, the picture frames, and what casts a shadow.
+- `line_items`, `object_items` and `table_items` have what a line, an object and a table put in the list.
+- `upright` has the glyphs that stand upright in vertical text.
+
+The code moved as it was. A script moved it and then compared the lines: none was lost, and only imports, `mod` lines and `pub(crate)` are new. The names that the crate exports are the same. Nothing changes for who uses the apps.
+
+##### Inventory rows and decisions
+
+- B-202 stays open for the layout of a paragraph.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The tests of desk-render pass, with those that compare drawn pages and PDF files. Clippy and rustdoc pass.
+- The lines of the old file and of the new files were compared, without the visibility of each function.
+
+##### Risk of merging
+
+Low. The compiler checks a move of this kind.
+
+##### Left undone
+
+The last part of B-202, the layout of a paragraph, comes in the next pull request, still in phase C3.
+
+##### Records updated
+
+The records of the pull request before.
+
 #### Split what the editor does to objects into its parts (#598)
 
 ##### What this changes
