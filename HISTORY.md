@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Draw the curved shadow of a star as Pages 16.0 does (#593)
 * Put a new comment in the middle, and copy it with its sheet (#592)
 * Put a new table in the line of the text, as Pages 16.0 does (#591)
 * Join a text box to the thread that Pages 16.0 joins it to (#590)

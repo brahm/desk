@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Draw the curved shadow of a star as Pages 16.0 does (#593)
+
+##### What this changes
+
+The curved shadow of a star showed all around it. In Pages 16.0 it is only under the edges that face down.
+
+- A curved shadow now falls as far as it is blurred, besides its offset. It leaves a light line beside the edges at the sides and nothing over those that face up.
+- A new shadow, and one changed to another kind, starts from the values that the menu of Pages gives to that kind.
+- Shadow Blur hides for a curved shadow, and Shadow Angle for a contact one, as in Pages.
+
+##### Inventory rows and decisions
+
+- B-115 is closed (OBJ-37, W113). `docs/specs/B-124-shapes-and-lines.md` has AC-58 and AC-59.
+
+##### Decisions assumed
+
+- D-169. How Pages computes the shadow does not show on the screen, so the values were fitted to what does.
+
+##### How it was tested
+
+- `obj_37_a_curved_shadow_falls_under_the_edges_that_face_down` paints a star and reads the pixels around it. It fails on the old drawing.
+- A test of the pane chooses each kind and checks its values and its rows.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. A curved shadow that is already in a document is drawn lower than before.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Put a new comment in the middle, and copy it with its sheet (#592)
 
 ##### What this changes
