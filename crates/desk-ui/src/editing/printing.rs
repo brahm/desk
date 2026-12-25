@@ -15,7 +15,7 @@ use desk_render::{
 };
 
 use super::{Selection, Spot, TextEditor};
-use crate::links::Target;
+use crate::links::{Slide, Target};
 use crate::text_nav;
 
 impl TextEditor {
@@ -118,11 +118,10 @@ impl TextEditor {
         }
     }
 
-    /// The links of the text of the body, the places they go to, and the
-    /// outline (W173): a link of the text goes to its address, to a
-    /// bookmark or to a page; each entry of a table of contents goes to
-    /// its heading, as in the PDF of Pages, and the entries of the first
-    /// table are the outline.
+    /// The links of the tables of contents, the places that the links of
+    /// the document go to, and the outline (W173): each entry of a table
+    /// goes to its heading, as in the PDF of Pages, and the entries of the
+    /// first table are the outline.
     fn printed_links(&self) -> (Vec<PrintedLink>, Vec<PrintedDestination>, Vec<OutlineEntry>) {
         let state = self.state.borrow();
         let document = Self::main_document(&state);
@@ -150,7 +149,6 @@ impl TextEditor {
                 })
         };
         let (mut links, mut destinations, mut outline) = (Vec::new(), Vec::new(), Vec::new());
-        let mut pages = Vec::new();
         let mut headings = Vec::new();
         let mut marked = std::collections::HashSet::new();
         // Whether the entries read are those of the first table, and
@@ -160,29 +158,6 @@ impl TextEditor {
             let mut start = 0;
             for run in paragraph.runs() {
                 let end = start + run.len();
-                if let Some(link) = run.attrs.link.clone().flatten() {
-                    let target = match Target::parse(&link) {
-                        Target::Bookmark(name) => Some(LinkTarget::Destination(bookmark(&name))),
-                        Target::Page(number) => {
-                            pages.push(number);
-                            Some(LinkTarget::Destination(page(number)))
-                        }
-                        Target::Slide(_) => None,
-                        // A file beside the document, by its path.
-                        Target::Document { .. } if path(&link) => {
-                            Some(LinkTarget::Uri(link.to_string()))
-                        }
-                        _ => outside(&link).then(|| LinkTarget::Uri(link.to_string())),
-                    };
-                    if let Some(target) = target {
-                        links.extend(rects(index, start, end).into_iter().map(|r| PrintedLink {
-                            page: r.page,
-                            paragraph: index,
-                            rect: (r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32),
-                            target: target.clone(),
-                        }));
-                    }
-                }
                 // A bookmark over several runs goes to where it starts.
                 if let Some(name) = run.attrs.bookmark.clone().flatten()
                     && !marked.contains(&name)
@@ -259,19 +234,11 @@ impl TextEditor {
                 });
             }
         }
-        pages.sort_unstable();
-        pages.dedup();
-        for number in pages {
-            if let Some(index) = (number as usize).checked_sub(1)
-                && index < layout.pages.len()
-            {
-                destinations.push(PrintedDestination {
-                    page: index,
-                    name: page(number),
-                    at: (0.0, 0.0),
-                });
-            }
-        }
+        destinations.extend((0..layout.pages.len()).map(|index| PrintedDestination {
+            page: index,
+            name: page(index + 1),
+            at: (0.0, 0.0),
+        }));
         (links, destinations, outline)
     }
 }
@@ -282,8 +249,28 @@ fn bookmark(name: &str) -> String {
 }
 
 /// The name of the destination of the top of a page, by its number from 1.
-fn page(number: u32) -> String {
+fn page(number: usize) -> String {
     format!("p:{number}")
+}
+
+/// Where a link on a page, from 0, of so many pages goes in the PDF of the
+/// document (W173, B-315): to an address, a bookmark, or a page, a sheet or
+/// a slide; none for a link that only the slideshow follows, or that a PDF
+/// does not keep.
+pub(crate) fn pdf_target(link: &str, on: usize, pages: usize) -> Option<LinkTarget> {
+    let destination = |number: usize| Some(LinkTarget::Destination(page(number)));
+    match Target::parse(link) {
+        Target::Bookmark(name) => Some(LinkTarget::Destination(bookmark(&name))),
+        Target::Page(number) | Target::Slide(Slide::Number(number)) => destination(number as usize),
+        Target::Slide(Slide::Next) => destination(on + 2),
+        Target::Slide(Slide::Previous) => destination(on),
+        Target::Slide(Slide::First) => destination(1),
+        Target::Slide(Slide::Last) => destination(pages),
+        Target::Slide(Slide::LastViewed | Slide::Exit) => None,
+        // A file beside the document, by its path.
+        Target::Document { .. } if path(link) => Some(LinkTarget::Uri(link.to_owned())),
+        _ => outside(link).then(|| LinkTarget::Uri(link.to_owned())),
+    }
 }
 
 /// The scheme of a link: the text before a colon that comes before any
@@ -426,17 +413,16 @@ mod tests {
                 .unwrap();
             let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
             let printed = editor.printed("Ana", |author, _| (author.to_owned(), String::new()));
+            let options = desk_render::PrintOptions::default();
+            let (sheets, _) = crate::export::sheets_and_outline(&editor, options, None);
             let goes = |target: &LinkTarget| {
-                printed
-                    .links
-                    .iter()
-                    .filter(|l| &l.target == target)
-                    .collect::<Vec<_>>()
+                let links = sheets[0].1.links.iter();
+                links.filter(|l| &l.target == target).collect::<Vec<_>>()
             };
             let site = goes(&LinkTarget::Uri("https://a.b".into()));
-            assert_eq!(site.len(), 1, "{:?}", printed.links);
-            let (x0, y0, x1, y1) = site[0].rect;
-            assert!(x1 > x0 && y1 > y0);
+            assert_eq!(site.len(), 1, "{:?}", sheets[0].1.links);
+            let (_, _, width, height) = site[0].rect;
+            assert!(width > 0.0 && height > 0.0);
             assert_eq!(goes(&LinkTarget::Destination("b:See".into())).len(), 1);
             // The entry of the table goes to the heading, now after it.
             let heading = editor
@@ -465,6 +451,23 @@ mod tests {
                 }]
             );
         });
+    }
+
+    /// S202 (B-169 AC-35).
+    #[test]
+    fn b315_a_link_to_a_slide_goes_to_its_page_of_the_pdf() {
+        // From the second of four slides.
+        let goes = |link: &str| pdf_target(link, 1, 4);
+        let to = |number| Some(LinkTarget::Destination(page(number)));
+        let link = |slide| Target::Slide(slide).link();
+        assert_eq!(goes(&link(Slide::Next)), to(3));
+        assert_eq!(goes(&link(Slide::Previous)), to(1));
+        assert_eq!(goes(&link(Slide::First)), to(1));
+        assert_eq!(goes(&link(Slide::Last)), to(4));
+        assert_eq!(goes(&Target::Page(2).link()), to(2));
+        assert_eq!(goes(&link(Slide::LastViewed)), None);
+        assert_eq!(goes(&link(Slide::Exit)), None);
+        assert_eq!(goes("javascript:alert(1)"), None);
     }
 
     #[test]

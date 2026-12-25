@@ -31,6 +31,7 @@ mod display;
 mod fills;
 mod frames;
 mod line_items;
+mod links;
 mod object_items;
 mod print;
 mod shadow_shape;
@@ -50,6 +51,7 @@ pub use contour::{object_contour, object_contours, trace_contour};
 pub use display::{
     DisplayList, Item, LinkTarget, PageLink, Paint, PathOp, PathStroke, PlacedGlyph,
 };
+pub use links::Links;
 pub use object_items::{SOUND_BUTTON, drawing_items, shape_path};
 pub use print::{
     MarkKind, OutlineEntry, PrintOptions, Printed, PrintedBar, PrintedComment, PrintedDestination,

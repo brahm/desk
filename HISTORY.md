@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Make a text box as tall as its text on sheets and slides (T132) (#609)
 * Take less memory for each paragraph (B-320) (#608)
 * Test the keys and bring the fields to the three surfaces (T147, S063) (#607)
 * Draw the find bar and the results as in the mockups (T173, S163) (#606)

@@ -20,6 +20,7 @@ use desk_model::{CharFormat, FontWeight, Length, PageSetup, ParaFormat, Rgba};
 use desk_text::{ParagraphText, TextSystem};
 
 use crate::display::{DisplayList, Item, LinkTarget, PageLink};
+use crate::links::{Links, page_links};
 use crate::tags::Tagging;
 
 /// What prints besides the pages, as the print dialog and the PDF export
@@ -109,7 +110,7 @@ pub struct PrintedComment {
     pub replies: Vec<(String, String, String)>,
 }
 
-/// A link of the text, as the PDF keeps it (W173).
+/// A link of an entry of a table of contents, as the PDF keeps it (W173).
 #[derive(Clone, Debug, PartialEq)]
 pub struct PrintedLink {
     /// The page, from 0.
@@ -157,7 +158,7 @@ pub struct Printed {
     pub bars: Vec<PrintedBar>,
     /// The comments, in the order of the document.
     pub comments: Vec<PrintedComment>,
-    /// The links of the text.
+    /// The links of the tables of contents.
     pub links: Vec<PrintedLink>,
     /// The places that links go to.
     pub destinations: Vec<PrintedDestination>,
@@ -198,7 +199,7 @@ pub fn sheets(
     options: PrintOptions,
     system: &mut TextSystem,
 ) -> Vec<DisplayList> {
-    paged_sheets(layout, printed, options, None, system)
+    paged_sheets(layout, printed, options, None, None, system)
         .into_iter()
         .map(|(_, sheet)| sheet)
         .collect()
@@ -206,14 +207,16 @@ pub fn sheets(
 
 /// The sheets that print, as [`sheets`] makes them, each with the page it
 /// is of, from 0, and with the elements of a tagged PDF when given what
-/// they come from (SF-15 AC-10).
+/// they come from (SF-15 AC-10) and its links when given where they go.
 pub fn paged_sheets(
     layout: &DocumentLayout,
     printed: &Printed,
     options: PrintOptions,
     tagging: Option<&Tagging>,
+    links: Option<Links>,
     system: &mut TextSystem,
 ) -> Vec<(usize, DisplayList)> {
+    let heads = links.map(|links| links.document.text_box_heads());
     let mut out = Vec::with_capacity(layout.pages.len());
     let mut number = 0;
     // When the comments print, every page is made smaller, those with no
@@ -231,6 +234,10 @@ pub fn paged_sheets(
         // of vertical text turns with them (W071).
         add_marks(&mut list, index, printed);
         add_links(&mut list, index, printed, tagging);
+        if let Some((links, heads)) = links.zip(heads.as_ref()) {
+            let links = page_links(layout, index, links, heads, tagging);
+            list.links.extend(links);
+        }
         if layout.setup.turns_text() {
             list.turn();
         }

@@ -98,7 +98,7 @@ pub struct PdfOptions {
 
 /// The sheets of a document as they print, with `options`, each with the
 /// page it is of, and the outline of its PDF (W173).
-fn sheets_and_outline(
+pub(crate) fn sheets_and_outline(
     editor: &TextEditor,
     options: desk_render::PrintOptions,
     tagging: Option<&desk_render::Tagging>,
@@ -110,7 +110,20 @@ fn sheets_and_outline(
     let printed = editor.printed(&local, heading);
     let layout = editor.printed_layout();
     let mut system = desk_text::TextSystem::new();
-    let sheets = desk_render::paged_sheets(&layout, &printed, options, tagging, &mut system);
+    let document = editor.document();
+    let pages = layout.pages.len();
+    let links = desk_render::Links {
+        document: &document,
+        target: &|page, link| crate::editing::pdf_target(link, page, pages),
+    };
+    let sheets = desk_render::paged_sheets(
+        &layout,
+        &printed,
+        options,
+        tagging,
+        Some(links),
+        &mut system,
+    );
     (sheets, printed.outline)
 }
 
