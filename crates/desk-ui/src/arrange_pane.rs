@@ -865,9 +865,13 @@ impl ArrangePane {
         self.inline.set_sensitive(editable && body);
         let index = WRAPS.iter().position(|w| *w == object.wrap).unwrap_or(0);
         self.wrap.set_selected(index as u32);
+        // A sound that moves with the text has no wrap to choose: the text
+        // goes under it (D-171).
+        let sound = matches!(&object.kind, ObjectKind::Media(media) if media.is_sound());
+        let under = sound && info.with_text == Some(true) && object.wrap == Wrap::Through;
         // The text does not go around an object in its line, nor around one
         // in front of it or behind it.
-        let floats = editable && !inline;
+        let floats = editable && !inline && !under;
         self.wrap.set_sensitive(floats);
         let goes_around = floats && !matches!(object.wrap, Wrap::Through | Wrap::Behind);
         let beside = goes_around && object.wrap != Wrap::AboveAndBelow;
@@ -1159,6 +1163,11 @@ mod tests {
             show(Around::Body);
             assert!(pane.x.spin().get_visible() && !pane.width.spin().get_visible());
             assert!(!pane.grouping.get_visible() && !pane.flip.get_visible());
+            // The text goes under a sound that moves with it (AC-45).
+            assert!(!pane.wrap.is_sensitive() && pane.wrap.selected() == 6);
+            editor.set_move_with_text(false);
+            show(Around::Body);
+            assert!(pane.wrap.is_sensitive());
 
             // Selected with a shape, the sound is not turned or flipped with it.
             let sound = editor.selected_objects()[0];

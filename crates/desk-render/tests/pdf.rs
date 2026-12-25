@@ -406,55 +406,68 @@ fn b124_ac18_the_text_of_the_objects_of_a_flipped_group_is_not_mirrored() {
     assert!(*x0 > 300.0 && *x1 < 200.0, "{found:?}");
 }
 
-/// B-115: the curved shadow of a star is under the edges that face down, and
-/// not over those that face up, with the values Pages 16.0 gives it.
+/// B-115: the curved shadow of a square and of a star are under the edges
+/// that face down, and not over those that face up, as far as they were
+/// measured in Pages 16.0, give or take two points.
 #[test]
 fn obj_37_a_curved_shadow_falls_under_the_edges_that_face_down() {
     use desk_model::{
         Document, Editor, Fill, Frame, Object, ObjectKind, ObjectShadow, ShadowKind, Shape, Wrap,
     };
-    let mut editor = Editor::new(Document::new_word_processing());
-    editor
-        .edit("Star", |edit| {
-            edit.set_page_setup(PageSetup {
-                width: Length::from_points(200),
-                height: Length::from_points(200),
-                ..PageSetup::default()
-            })?;
-            let mut star = Object::new(
-                edit.new_id(),
-                ObjectKind::Shape(Shape::star()),
-                Frame::from_pt(20.0, 20.0, 160.0, 160.0),
-            );
-            star.style.fill = Some(Fill::Color(Rgba::rgb(0, 0, 255)));
-            star.style.shadow = Some(ObjectShadow::of_kind(ShadowKind::Curved { curvature: -12 }));
-            star.wrap = Wrap::Through;
-            edit.add_object(star)
-        })
-        .unwrap();
-    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
-    let list = &DisplayList::pages(&layout)[0];
-    let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 200, 200).unwrap();
-    {
-        let cr = cairo::Context::new(&surface).unwrap();
-        cr.set_source_rgb(1.0, 1.0, 1.0);
-        cr.paint().unwrap();
-        Painter::new().unwrap().paint(&cr, list).unwrap();
-    }
-    surface.flush();
-    let stride = surface.stride() as usize;
-    let data = surface.data().unwrap();
-    // How dark the page is at a point outside the star.
-    let dark = |x: usize, y: usize| 255 - data[y * stride + x * 4 + 2];
-    // Under the left arm, for some 10 points, and less under a leg and
-    // between the legs.
-    assert!(dark(40, 89) > 150 && dark(40, 93) > 40, "{}", dark(40, 93));
-    assert_eq!(dark(40, 100), 0);
-    assert!(dark(66, 157) > 20 && dark(66, 164) == 0);
-    assert!(dark(100, 134) > 20 && dark(100, 141) == 0);
-    // A light line beside the top point, and nothing over the arms.
-    assert!((1..30).contains(&dark(120, 71)), "{}", dark(120, 71));
-    assert!(dark(40, 72) < 3 && dark(60, 72) < 3);
+    // How dark the page is at a point that is `x` and `y` from the top left
+    // corner of a shape with the shadow.
+    let drawn = |shape: Shape, side: f64| {
+        let mut editor = Editor::new(Document::new_word_processing());
+        editor
+            .edit("Shape", |edit| {
+                edit.set_page_setup(PageSetup {
+                    width: Length::from_points(240),
+                    height: Length::from_points(240),
+                    ..PageSetup::default()
+                })?;
+                let mut object = Object::new(
+                    edit.new_id(),
+                    ObjectKind::Shape(shape),
+                    Frame::from_pt(20.0, 20.0, side, side),
+                );
+                object.style.fill = Some(Fill::Color(Rgba::rgb(0, 0, 255)));
+                let kind = ShadowKind::Curved { curvature: -12 };
+                object.style.shadow = Some(ObjectShadow::of_kind(kind));
+                object.wrap = Wrap::Through;
+                edit.add_object(object)
+            })
+            .unwrap();
+        let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+        let list = &DisplayList::pages(&layout)[0];
+        let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 960, 960).unwrap();
+        {
+            let cr = cairo::Context::new(&surface).unwrap();
+            cr.set_source_rgb(1.0, 1.0, 1.0);
+            cr.paint().unwrap();
+            cr.scale(4.0, 4.0);
+            Painter::new().unwrap().paint(&cr, list).unwrap();
+        }
+        surface.flush();
+        let stride = surface.stride() as usize;
+        let data = surface.data().unwrap().to_vec();
+        move |x: f64, y: f64| {
+            let at = |v: f64| ((v + 20.0) * 4.0) as usize;
+            255 - data[at(y) * stride + at(x) * 4 + 2]
+        }
+    };
+    let square = drawn(Shape::Rectangle, 200.0);
+    // Under the corners, under the middle, beside it and above it.
+    assert!(square(4.0, 209.0) > 12 && square(4.0, 215.5) == 0);
+    assert!(square(100.0, 200.5) > 12 && square(100.0, 204.0) == 0);
+    assert!(square(203.5, 100.0) > 12 && square(210.0, 100.0) == 0);
+    assert!(square(100.0, -0.3) < 4 && square(100.0, -2.0) == 0);
+    let star = drawn(Shape::star(), 160.0);
+    // Under an arm, near its point and near the body, between the legs, and
+    // over the arm.
+    assert!(star(15.0, 63.0 + 10.0) > 12 && star(15.0, 63.0 + 17.0) < 4);
+    assert!(star(32.0, 75.5 + 5.0) > 12 && star(32.0, 75.5 + 10.0) < 13);
+    assert!(star(80.0, 126.0) == 0);
+    assert!(star(20.0, 52.0) < 3 && star(40.0, 52.0) < 3);
 }
 
 #[test]
@@ -1930,10 +1943,10 @@ fn w111_b124_images_ac29_a_gallery_shows_a_picture_at_its_size_in_its_frame() {
     // A gallery with no pictures yet is a light gray frame, with nothing of
     // what the window shows in it.
     let gray = (0xde, 0xe0, 0xe3);
-    // The picture shown, whole and centered: 80 wide, 40 tall.
-    assert_eq!(drawn(100), [green, green, white, white, white, gray]);
-    // Twice as large it covers the frame, and shows only inside it.
-    assert_eq!(drawn(200), [green, green, green, green, white, gray]);
+    // At the least the picture shown is whole and centered: 80 wide, 40 tall.
+    assert_eq!(drawn(0), [green, green, white, white, white, gray]);
+    // A new one covers the frame, and shows only inside it.
+    assert_eq!(drawn(100), [green, green, green, green, white, gray]);
 }
 
 #[test]

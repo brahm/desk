@@ -213,6 +213,12 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
   Rotate.
 - AC-44. A click selects an object in a line of the text alone. Shift and Ctrl
   do not add it to other objects, nor other objects to it.
+- AC-45. The text goes under a sound that moves with it. Its row Wrap then
+  says In Front of the Text and is off. Stay on Page turns the row on (D-171).
+- AC-46. A copy of an object that moves with the text is pasted in the middle
+  of what is in sight. Its pin is at the paragraph above it there. One that
+  stays on the page is pasted 10 points across and down from the object that
+  is there (D-171).
 
 ## Out of this item
 

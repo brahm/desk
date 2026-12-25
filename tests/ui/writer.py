@@ -2506,17 +2506,24 @@ def objects_between_apps(work):
         press("ctrl+v")
         time.sleep(1)
         press("ctrl+s")
-        # It moves with the text, like any new object (D-148), so its
-        # place is measured from the margin of 2 cm.
+        # It moves with the text, like any new object (D-148).
         found = wait_for(
             "the pasted shape saved in the other app",
             lambda: saved_content(
                 target,
                 r'<draw:rect[^>]*text:anchor-type="paragraph"[^>]*desk:origin="[0-9a-f]+"[^>]*'
-                r'svg:x="39\.307pt"',
+                r'svg:x="([0-9.]+)pt"',
             ),
         )
         check("a shape copied in one app of Desk pastes in another (IOP-27, IOP-28)", bool(found))
+        # Past the margin of 2 cm and half of the shape. The page is wider
+        # than what is in sight, whose middle is at 343 pt when the Inspector
+        # has 332 pixels. The fonts change its width.
+        middle = float(found.group(1)) + 2 * 72 / 2.54 + 150
+        check(
+            f"it goes in the middle of what is in sight, at {middle:.0f} pt (D-171)",
+            315 < middle < 370,
+        )
     finally:
         if other is not None:
             os.killpg(other.pid, signal.SIGTERM)

@@ -1015,13 +1015,13 @@ fn custom_shape(shape: &str) -> Shape {
 /// The size and the place that a file gives a picture of a gallery.
 fn gallery_place(image: &odf::GalleryImage) -> desk_model::ImagePlace {
     let whole = desk_model::ImagePlace::default();
-    let (least, most) = desk_model::ImagePlace::SCALES;
+    let most = f64::from(desk_model::ImagePlace::MOST);
     let part =
         |at: Option<f64>| (at.unwrap_or(0.0).clamp(-1_000.0, 1_000.0) * 100.0).round() as i32;
     desk_model::ImagePlace {
-        scale: image.scale.map_or(whole.scale, |scale| {
-            scale.round().clamp(f64::from(least), f64::from(most)) as u16
-        }),
+        scale: image
+            .scale
+            .map_or(whole.scale, |scale| scale.round().clamp(0.0, most) as u16),
         x: part(image.x),
         y: part(image.y),
     }

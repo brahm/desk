@@ -90,9 +90,13 @@ The ready choices, in a button beside the row that they set:
   color. A drop shadow has an offset of 2 points, a blur of 5 and an opacity
   of 50 %, a contact shadow 0, 28 and 75 %, and a curved one 1 and 100 %, all
   straight down. Shadow Blur does not show for a curved shadow, nor Shadow
-  Angle for a contact one (D-169).
+  Angle for a contact one (D-169). Each kind then keeps the values last
+  chosen for it, through No Shadow and in other objects, until the document
+  closes (D-171).
 - AC-59. A curved shadow shows under the edges that face down. Beside the
   others there is a light line, and over those that face up nothing (B-115).
+  With the first values, under a square of 200 points it shows for some 11
+  points at the corners, 1 or 2 in the middle and 5 at the sides (D-171).
 - AC-13. Beside Fill, Ready Fills shows the fill in use, and offers three
   shades of each hue of the palette, six gradients, six textures and the
   saved fills. Under them is No Fill. It offers only the kinds of fill that

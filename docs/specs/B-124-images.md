@@ -137,12 +137,15 @@ The gallery on the page (mockups 242 and 243):
   narrower, none is there and the arrows stay.
 - AC-29. A double click on the image, or Return with the gallery selected,
   shows a bar below it with a slider and Done. The slider goes from the image
-  whole in the frame, 100 percent, to 300 percent. A drag on the image or the
-  arrow keys move it, by a point, or by ten with Shift. The image never
-  leaves a part of the frame empty that it could fill.
+  whole in the frame to three times the size that covers the frame. A drag
+  on the image or the arrow keys move it, by a point, or by ten with Shift.
+  The image never leaves a part of the frame empty that it could fill.
 - AC-30. Escape, Return, Done, another double click and a press off the
   gallery end it. The arrows still change the image while the bar is there,
   and the handles still change the size of the frame.
+- AC-34. The first image added covers the frame and is cut where it is longer.
+  One added later is as large in the frame as the image shown, and never
+  smaller than whole (D-171).
 - AC-31. The size and the place are of each image. They follow the size of
   the frame, are kept in the file, and one move of the slider is one step to
   undo.

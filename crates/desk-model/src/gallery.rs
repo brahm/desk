@@ -26,7 +26,8 @@ pub struct GalleryImage {
 /// hides what is outside it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ImagePlace {
-    /// The size, in percent of the one that shows the whole picture.
+    /// The size, in percent of the one that covers the frame, as a new image
+    /// does. One under [`ImagePlace::least`] shows the whole picture.
     pub scale: u16,
     /// How far the middle of the picture is to the right of that of the
     /// frame, in ten-thousandths of the width of the frame.
@@ -38,7 +39,7 @@ pub struct ImagePlace {
 impl Default for ImagePlace {
     fn default() -> Self {
         Self {
-            scale: Self::SCALES.0,
+            scale: 100,
             x: 0,
             y: 0,
         }
@@ -46,11 +47,26 @@ impl Default for ImagePlace {
 }
 
 impl ImagePlace {
-    /// The smallest and the largest scale, as in Pages 16.0.
-    pub const SCALES: (u16, u16) = (100, 300);
+    /// The largest scale, as in Pages 16.0.
+    pub const MOST: u16 = 300;
 
     /// What `x` and `y` count: this many are the side of the frame.
     pub const SIDE: f64 = 10_000.0;
+
+    /// The sizes of a picture that shows whole in a frame and that covers it,
+    /// in points for each of its pixels.
+    fn fits(picture: &Picture, (w, h): (f64, f64)) -> (f64, f64) {
+        let across = w / f64::from(picture.width().max(1));
+        let down = h / f64::from(picture.height().max(1));
+        (across.min(down), across.max(down))
+    }
+
+    /// The smallest scale in a frame, in percent, which shows the whole
+    /// picture.
+    pub fn least(picture: &Picture, frame: (f64, f64)) -> f64 {
+        let (whole, covers) = Self::fits(picture, frame);
+        whole / covers.max(f64::MIN_POSITIVE) * 100.0
+    }
 
     /// Where the picture is, from the top left corner of a frame of `w` by
     /// `h`: its left, its top, its width and its height. It stays inside
@@ -60,8 +76,8 @@ impl ImagePlace {
             f64::from(picture.width().max(1)),
             f64::from(picture.height().max(1)),
         );
-        let scale = f64::from(self.scale.clamp(Self::SCALES.0, Self::SCALES.1)) / 100.0;
-        let fit = (w / pw).min(h / ph) * scale;
+        let (whole, covers) = Self::fits(picture, (w, h));
+        let fit = (covers * f64::from(self.scale.min(Self::MOST)) / 100.0).max(whole);
         let along = |side: f64, frame: f64, moved: i32| {
             let slack = (side - frame).abs() / 2.0;
             let moved = f64::from(moved) / Self::SIDE * frame;
@@ -87,10 +103,16 @@ impl ImagePlace {
         }
     }
 
-    /// The picture at another scale, with the same point of it in the
-    /// middle of the frame where it can be.
-    pub fn scaled(self, picture: &Picture, (w, h): (f64, f64), scale: u16) -> Self {
-        let scale = scale.clamp(Self::SCALES.0, Self::SCALES.1);
+    /// The picture at another scale, in percent, with the same point of it in
+    /// the middle of the frame where it can be.
+    pub fn scaled(self, picture: &Picture, (w, h): (f64, f64), percent: f64) -> Self {
+        // The least is seldom a whole number: the one under it is the same.
+        let scale = if percent <= Self::least(picture, (w, h)) {
+            percent.floor()
+        } else {
+            percent.round()
+        };
+        let scale = scale.clamp(0.0, f64::from(Self::MOST)) as u16;
         let (x, y, iw, _) = self.area(picture, (w, h));
         let to = Self { scale, ..self };
         let k = to.area(picture, (w, h)).2 / iw.max(f64::MIN_POSITIVE);
@@ -221,7 +243,15 @@ impl Edit {
             return Ok(());
         }
         let mut images: Vec<GalleryImage> = pictures.into_iter().map(GalleryImage::new).collect();
-        if let Some(object) = self.document().objects().get(id)
+        let object = self.document().objects().get(id);
+        // As large in the frame as the one shown, as in Pages 16.0 (D-171).
+        if let Some(shown) = object.and_then(|o| o.gallery()?.shown_image()) {
+            let scale = shown.place.scale;
+            for image in &mut images {
+                image.place.scale = scale;
+            }
+        }
+        if let Some(object) = object
             && let Some(gallery) = object.gallery()
             && gallery.each_caption
         {
@@ -637,7 +667,8 @@ mod tests {
     #[test]
     fn b124_images_ac29_ac31_a_picture_has_a_size_and_a_place_in_the_frame() {
         let picture = picture(200);
-        let whole = ImagePlace::default();
+        // A new one covers the frame.
+        let covering = ImagePlace::default();
         let frame = (200.0, 100.0);
         // To a hundredth of a point, as a place counts in parts of the side.
         let at = |place: ImagePlace, frame, (x, y, w, h): (f64, f64, f64, f64)| {
@@ -645,27 +676,34 @@ mod tests {
             let far = [ax - x, ay - y, aw - w, ah - h];
             assert!(far.iter().all(|d| d.abs() < 0.02), "{place:?} {far:?}");
         };
+        at(covering, frame, (0.0, -50.0, 200.0, 200.0));
+        // The least shows the whole picture.
+        assert_eq!(ImagePlace::least(&picture, frame), 50.0);
+        let whole = covering.scaled(&picture, frame, 10.0);
         at(whole, frame, (50.0, 0.0, 100.0, 100.0));
         // Smaller than the frame across, it moves inside it and no further.
         let left = whole.moved_to(&picture, frame, (-40.0, 30.0));
         at(left, frame, (0.0, 0.0, 100.0, 100.0));
         // Larger, it covers the frame.
-        let large = whole.scaled(&picture, frame, 300);
+        let large = covering.scaled(&picture, frame, 150.0);
         at(large, frame, (-50.0, -100.0, 300.0, 300.0));
         let corner = large.moved_to(&picture, frame, (20.0, 20.0));
         at(corner, frame, (0.0, 0.0, 300.0, 300.0));
         // The point in the middle stays there as the size changes, and the
         // place follows the size of the frame.
         let near = large.moved_to(&picture, frame, (-70.0, -60.0));
-        let less = near.scaled(&picture, frame, 250);
+        let less = near.scaled(&picture, frame, 125.0);
         at(less, frame, (-41.67, -41.67, 250.0, 250.0));
         at(near, (400.0, 200.0), (-140.0, -120.0, 600.0, 600.0));
+        // The least in another frame is a part of a percent, and is whole.
+        let small = covering.scaled(&picture, (300.0, 264.0), 88.0);
+        at(small, (300.0, 264.0), (18.0, 0.0, 264.0, 264.0));
         // A size out of range is the nearest in it.
         let huge = ImagePlace {
             scale: u16::MAX,
             x: i32::MIN,
             y: i32::MAX,
         };
-        at(huge, frame, (-100.0, 0.0, 300.0, 300.0));
+        at(huge, frame, (-400.0, 0.0, 600.0, 600.0));
     }
 }

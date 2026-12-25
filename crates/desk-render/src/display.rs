@@ -1593,13 +1593,12 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
         color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
         let upside_down = sy < 0.0;
         let caster = shadow_caster(shadow.kind, &object, transform, (x, y, w, h), upside_down);
-        let blur = shadow.blur.to_pt() as f32;
-        // A curved shadow falls as far as it is blurred, so that it shows
-        // under the edges that face down and not over the others, as Pages
-        // 16.0 draws it (B-115).
-        let fall = match shadow.kind {
-            ShadowKind::Curved { .. } => blur,
-            ShadowKind::Drop | ShadowKind::Contact { .. } => 0.0,
+        // A curved shadow is softer, and falls as far as it is blurred, so
+        // that it shows under the edges that face down and not over the
+        // others, as measured in Pages 16.0 (B-115, D-171).
+        let (blur, fall) = match (shadow.kind, shadow.blur.to_pt() as f32) {
+            (ShadowKind::Curved { .. }, blur) => (blur * 1.3, blur * 1.3),
+            (ShadowKind::Drop | ShadowKind::Contact { .. }, blur) => (blur, 0.0),
         };
         items.push(Item::CastShadow {
             items: vec![caster],
@@ -1665,7 +1664,7 @@ fn shadow_caster(
         }
         ShadowKind::Curved { curvature } => {
             // The middle of the foot moves down by up to half the height,
-            // less towards the sides and towards the top, so that the
+            // less towards the sides and none in the upper third, so that the
             // shadow keeps the outline of the object (a star casts a
             // star) with its foot bent.
             // Flipped upside down, the foot on the page is the top of
@@ -1680,8 +1679,14 @@ fn shadow_caster(
                 if upside_down {
                     s = 1.0 - s;
                 }
+                // None in the upper third and all of it in the lower half, as
+                // measured on a star (D-171).
+                let low = ((s - 0.3) * 4.0).clamp(0.0, 1.0);
                 if t.is_finite() && s.is_finite() {
-                    (px, py + bend * 4.0 * t * (1.0 - t) * s)
+                    (
+                        px,
+                        py + bend * 4.0 * t * (1.0 - t) * low * low * (3.0 - 2.0 * low),
+                    )
                 } else {
                     (px, py)
                 }

@@ -6928,7 +6928,7 @@ fn w111_a_gallery_keeps_its_pictures_descriptions_and_captions() {
     // A size and a place that are not ones are the nearest that are.
     for (scale, of_scale, x, of_x) in [
         ("9e9%", 300, "-9e9%", -100_000),
-        ("0%", 100, "NaN%", 0),
+        ("-9%", 0, "NaN%", 0),
         ("wide", 100, "", 0),
     ] {
         let odd = content
