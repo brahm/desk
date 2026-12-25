@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Find and replace in cells, notes and comments (T173, S163) (#605)
+
+##### What this changes
+
+Find and Replace works in the three apps. It is the fifth pull request of part 4 of phase C3.
+
+- Desk Tables has Find, Replace, Find Next and Find Previous, with the keys of Desk Writer, and the Search Results of its sidebar list what is found. The button and the page were there and did nothing.
+- A search goes through all the sheets, slides or pages in their order: the text, the text boxes, the cells of tables, the presenter notes and the comments with their replies. Desk Writer now finds the text of cells and comments too.
+- A cell matches by the text it shows, so the result of a formula is found.
+- Replace types the new text in the cell and keeps its link. Replace All changes everything in one step to undo.
+- Use Selection for Replace is a new command. Use Selection for Find takes what the selected cell shows, and Jump to Selection scrolls to a cell or an object too.
+- A guess of the spelling takes the place of the word in a text box. Before, it left the box and changed nothing.
+
+##### Inventory rows and decisions
+
+- T173 and S163 are started. The look of the bar and of the Search Results comes in the next pull request, by the approved mockups.
+- `docs/specs/B-169-text-on-every-surface.md` has the criteria, AC-19 to AC-23.
+- 41 rows of the three surveys were run again.
+
+##### Decisions assumed
+
+- D-175: a comment is found, and Replace leaves it as it is, because its words are those of its author. A locked object and a cell with a formula stay as they are too. So does a number or a date that shows less than it has, whose hidden decimals would be lost.
+
+##### How it was tested
+
+- A test on a page, a sheet and a slide finds the text of cells, notes, comments and replies, goes round them with Find Next, replaces one and all, undoes both, and checks what stays as it is.
+- Another corrects a word in a text box on the three surfaces. It failed before the fix.
+- Find was used on the screen in Desk Tables and in the notes of Desk Slides, and captured.
+- The unit tests of `desk-ui` pass here, and so do the test of random actions, with 40 documents in each app, clippy and the checks of the kit.
+
+##### Risk of merging
+
+Low. Replace All changed the text of a locked text box before, and now passes over it.
+
+##### Left undone
+
+- Search inside formulas is T112, in phase T2, as planned.
+- Whether iWork 16.0 replaces the words of a comment, finds the name of a table, and in which order it goes through the objects of a page was not read. It is on the list of the next reading on the Mac.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the list of shared functions, the translations, and the records of the pull request before.
+
 #### Link the text of the cells of a table (T093) (#604)
 
 ##### What this changes
