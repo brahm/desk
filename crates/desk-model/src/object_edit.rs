@@ -1682,7 +1682,7 @@ mod tests {
         check(
             "at it",
             &|e| e.insert_text(at(10), " x").map(drop),
-            same(10),
+            same(12),
         );
         check("after", &|e| e.insert_text(at(12), "x").map(drop), same(10));
         check(

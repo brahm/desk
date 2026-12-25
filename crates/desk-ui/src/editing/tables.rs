@@ -112,7 +112,7 @@ pub(crate) fn correct_in_cell(
     }
     if matches!(typed, '"' | '\'') && preferences.smart_quotes {
         let mut out = before.to_owned();
-        out.push(preferences.quotes.smart_quote(before, typed));
+        out.push_str(&preferences.quotes.smart_quote(before, typed));
         return Some(out);
     }
     if preferences.smart_dashes && desk_model::smart_dash(before, typed) {

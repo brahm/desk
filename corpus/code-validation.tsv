@@ -36,7 +36,7 @@ W013	pages	Done	B1	SF-02	Shell	10	0	0	0	reusable	Every row of the survey that ci
 W014	pages	Done	B1	SF-02	Shell	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Dark mode
 W015	pages	Done	B1	SF-06	Shell	2	0	0	0	refactor	One dialog switched by a flag. Desk Slides shows the settings of Desk Writer (B-153). The pages and rows of each app come from its profile (B-165). Five rows of Pages are absent (B-128).	B-128 B-153 B-165	Preferences
 W016	pages	Done	B1	SF-09	Commands	13	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Undo/redo
-W017	pages	Done	W5	SF-59	Writer	18	0	1	0	review	Not run on screen: PS-2391 Page (off).	B-133	Two kinds of document
+W017	pages	Done	W5	SF-59	Writer	19	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Two kinds of document
 W018	pages	Done	W5	SF-14	Documents	4	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	Template chooser 🌐💲 (in 15)
 W019	pages	Done	W5	SF-14	Documents	0	0	0	0	refactor	The chooser, My Templates and the setting of New take the sections and the format of the app (SF-13 AC-12 to AC-14). Twenty rows of Pages differ or are absent (B-131); the templates come with W7, T5 (B-253) and S1 (B-252).	B-131 B-252 B-253	New document always from the same template
 W020	pages	Done	B1	SF-13	Documents	14	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-138 B-154	Save
@@ -76,7 +76,7 @@ W055	pages	Done	done	SF-35	Text	1	0	0	0	reusable	Every row of the survey that ci
 W056	pages	Done	done	SF-35	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character spacing and ligatures
 W058	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Character and paragraph background color
 W059	pages	Done	W2	SF-45	Text	16	0	1	0	review	Not run on screen: PS-2056 Insert > Highlight highlights the selection; its popover has the autho.	B-133	Review highlight
-W060	pages	Done	done	SF-37	Text	13	0	1	0	review	Not run on screen: PS-1377 Menu of a saved drop cap style: Apply, Redefine Style from Selection, .	B-133	Drop cap
+W060	pages	Done	done	SF-37	Text	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Drop cap
 W061	pages	Done	W1	SF-40	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Automatic fractions
 W062	pages	Done	W1	SF-40	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Smart quotes and dashes
 W063	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Hyphenation
@@ -115,8 +115,8 @@ W098	pages	Done	W3	SF-59	Writer	1	0	0	0	reusable	Every row of the survey that ci
 W099	pages	Done	done	SF-59	Writer	13	2	0	0	adjust	Differ or are absent: PS-2083 Insert > Footnote puts the superscript mark in the text, makes the not; PS-2118 With the cursor in the text of a note: Cut and Copy (off), Paste.	B-127	Footnotes and endnotes
 W100	pages	Done	W3	SF-59	Writer	12	5	0	0	adjust	Differ or are absent: PS-2104 A new table enters at the cursor; while no checked style has text in t; PS-2106 Customize Styles shows the table Paragraph Styles: one row for each st; PS-2107 A click on an entry selects all the entries of its style and shows the; and 2 more.	B-127	Inserted table of contents
 W101	pages	Done	W3	SF-59	Writer	8	4	3	0	adjust	Differ or are absent: PS-0157 Bookmark; PS-2039 The name of each style is drawn in the style itself, and only the head; PS-2085 A table of two columns, Bookmarks and Page, sorted by a click on its h; and 1 more.	B-127 B-133	Bookmarks
-W102	pages	Done	W3	SF-43	Text	60	0	2	0	review	Not run on screen: PS-2431 Add Link (submenu, on); PS-2501 Add Link (submenu, on).	B-133	Links
-W104	pages	Done	W3	SF-29	Canvas	18	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Equations 🧩 (in '09)
+W102	pages	Done	W3	SF-43	Text	62	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links
+W104	pages	Done	W3	SF-29	Canvas	19	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Equations 🧩 (in '09)
 W105	pages	Done	W3	SF-60	Writer	11	3	1	0	adjust	Differ or are absent: PS-2007 File > Mail Merge… is off until the document has a merge field; PS-2011 Menu of a row: Full Name, First Name, Last Name, Address (Home), Addre; PS-2014 File with a Choose… button and the count of records; Preview and Merge.	B-130 B-133	Mail merge
 W106	pages	Done	W4	SF-20	Canvas	0	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Floating and inline objects
 W107	pages	Done	W4	SF-20	Canvas	0	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Text wrap

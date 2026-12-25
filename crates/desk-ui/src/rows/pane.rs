@@ -577,6 +577,20 @@ impl ComboRow {
         &self.dropdown
     }
 
+    /// Lists some names. A list that has them stays as it is: a new one would
+    /// tell of another choice, and a row that fills its list when a choice is
+    /// made would never end.
+    pub fn set_names(&self, names: &[&str]) {
+        let list = self.dropdown.model().and_downcast::<gtk::StringList>();
+        let same = list.is_some_and(|list| {
+            let own = (0..list.n_items()).map(|at| list.string(at));
+            own.map(Option::unwrap_or_default).eq(names.iter().copied())
+        });
+        if !same {
+            self.dropdown.set_model(Some(&gtk::StringList::new(names)));
+        }
+    }
+
     /// Shows Different Values before the choices of the list, while the
     /// selected objects do not share the choice, or the list again.
     pub fn set_different(&self, differs: bool) {

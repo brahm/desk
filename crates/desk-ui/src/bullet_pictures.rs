@@ -468,10 +468,10 @@ pub fn thumbnail(picture: &Picture, width: i32, height: i32) -> Option<gtk::gdk:
     gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).ok()
 }
 
-/// The color most seen in a picture, and the most seen of those far from
-/// it, for a style made from an image (B-300). A color counts more than a
-/// gray, so that a photo on white paper gives its own.
-pub fn main_colors(picture: &Picture) -> Option<(Rgba, Option<Rgba>)> {
+/// The color most seen in a picture, for a style made from an image
+/// (B-300). A color counts more than a gray, so that a photo on white paper
+/// gives its own.
+pub fn main_color(picture: &Picture) -> Option<Rgba> {
     const SIDE: i32 = 64;
     let source = desk_render::picture_surface(picture)?;
     let mut small = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).ok()?;
@@ -506,19 +506,9 @@ pub fn main_colors(picture: &Picture) -> Option<(Rgba, Option<Rgba>)> {
             *sum += part;
         }
     }
-    let mut colors: Vec<(u32, [u32; 3])> = seen
-        .into_values()
-        .map(|(weight, [red, green, blue, count])| (weight, [red, green, blue].map(|s| s / count)))
-        .collect();
-    colors.sort_unstable_by(|a, b| b.cmp(a));
-    let first = colors.first()?.1;
-    let far = |color: &[u32; 3]| {
-        let parts = color.iter().zip(first);
-        parts.map(|(a, b)| a.abs_diff(b)).sum::<u32>() > 128
-    };
-    let second = colors.iter().map(|(_, color)| color).find(|c| far(c));
-    let rgba = |[red, green, blue]: [u32; 3]| Rgba::rgb(red as u8, green as u8, blue as u8);
-    Some((rgba(first), second.copied().map(rgba)))
+    let (_, [red, green, blue, count]) = seen.into_values().max()?;
+    let [red, green, blue] = [red, green, blue].map(|sum| (sum / count) as u8);
+    Some(Rgba::rgb(red, green, blue))
 }
 
 #[cfg(test)]
@@ -548,7 +538,7 @@ mod tests {
     }
 
     #[test]
-    fn b300_the_main_colors_of_a_picture() {
+    fn b300_the_main_color_of_a_picture() {
         // White paper with a green box over a third, and a thin red line.
         let svg = |inside: &str| {
             let svg = format!(
@@ -558,12 +548,11 @@ mod tests {
         };
         let paper = "<rect width='90' height='90' fill='#fff'/>";
         let green = "<rect width='90' height='30' fill='#1ea03c'/>";
-        let (first, second) = main_colors(&svg(&format!("{paper}{green}"))).unwrap();
-        assert_eq!(first, Rgba::rgb(0x1e, 0xa0, 0x3c));
-        assert_eq!(second, Some(Rgba::WHITE));
+        let both = svg(&format!("{paper}{green}"));
+        assert_eq!(main_color(&both), Some(Rgba::rgb(0x1e, 0xa0, 0x3c)));
         // One color alone, and nothing at all.
-        assert_eq!(main_colors(&svg(paper)), Some((Rgba::WHITE, None)));
-        assert_eq!(main_colors(&svg("")), None);
+        assert_eq!(main_color(&svg(paper)), Some(Rgba::WHITE));
+        assert_eq!(main_color(&svg("")), None);
     }
 
     #[test]

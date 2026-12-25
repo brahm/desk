@@ -76,6 +76,9 @@ fn accept_single_suggestion(
     let Some(mistake) = mistakes.iter().find(|m| m.range.end == at.offset) else {
         return Ok(at);
     };
+    if crate::spelling::is_left_as_typed(&text[mistake.range.clone()]) {
+        return Ok(at);
+    }
     let suggestions = mistake.suggestions(&text);
     let [suggestion] = suggestions.as_slice() else {
         return Ok(at);
@@ -135,7 +138,7 @@ impl TextEditor {
                 let quoted;
                 let text = match typed {
                     Some(c @ ('"' | '\'')) if preferences.smart_quotes => {
-                        quoted = preferences.quotes.smart_quote(before, c).to_string();
+                        quoted = preferences.quotes.smart_quote(before, c);
                         quoted.as_str()
                     }
                     Some(c) if preferences.smart_dashes && desk_model::smart_dash(before, c) => {

@@ -7,6 +7,9 @@
 //! axes; and the colors, value labels, trendlines and error bars of each
 //! series.
 
+#[cfg(test)]
+mod lists_test;
+
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -985,8 +988,7 @@ impl ChartGroups {
         }
         let was = self.text_part();
         let names: Vec<&str> = parts.iter().map(|(_, n)| n.as_str()).collect();
-        self.text_part
-            .set_model(Some(&gtk::StringList::new(&names)));
+        self.text_part.set_names(&names);
         let at = parts.iter().position(|(p, _)| *p == was).unwrap_or(0);
         *self.text_parts.borrow_mut() = parts.into_iter().map(|(p, _)| p).collect();
         self.text_part.set_selected(at as u32);
@@ -1040,7 +1042,7 @@ impl ChartGroups {
         let names: Vec<&str> = (0..chart.category_count())
             .map(|c| chart.category_name(c))
             .collect();
-        self.data_set.set_model(Some(&gtk::StringList::new(&names)));
+        self.data_set.set_names(&names);
         if let Some(shown) = chart.shown_data_set() {
             self.data_set.set_selected(shown as u32);
         }
@@ -1506,8 +1508,7 @@ impl ChartGroups {
         if self.axis_at.get() as usize >= names.len() {
             self.axis_at.set(0);
         }
-        self.axis_which
-            .set_model(Some(&gtk::StringList::new(&names)));
+        self.axis_which.set_names(&names);
         self.axis_which.set_selected(self.axis_at.get());
         self.axis_which.set_visible(names.len() > 1);
         let choice = axis_choice(&chart, self.axis_at.get());
@@ -1590,8 +1591,7 @@ impl ChartGroups {
         };
         let names: Vec<&str> = names.iter().map(String::as_str).collect();
         let shown = self.series_index().min(names.len().saturating_sub(1));
-        let model = gtk::StringList::new(&names);
-        self.which.set_model(Some(&model));
+        self.which.set_names(&names);
         self.which.set_selected(shown as u32);
         let style = chart.style(look_of(&chart, shown));
         self.color.set_rgba(&to_gdk(style.color()));
@@ -1678,8 +1678,7 @@ impl ChartGroups {
             })
             .collect();
         let names: Vec<&str> = names.iter().map(String::as_str).collect();
-        self.reference_which
-            .set_model(Some(&gtk::StringList::new(&names)));
+        self.reference_which.set_names(&names);
         let line = lines.get(at);
         let shown = line.is_some();
         self.reference_which.set_visible(shown);

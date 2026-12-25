@@ -181,7 +181,8 @@ writer/14, tables/19 and slides/14):
   objects selected it changes all their text.
 - AC-45. The style of an object goes to each object selected, in one step. A
   line, a picture and a movie take no fill, and a line keeps its ends. A shape
-  with text takes the look of the text, its inset and its place too.
+  with text takes the look of the text, its inset and its place too. The text
+  being edited takes the look of the text of the object (D-207).
 - AC-46. The style of a cell goes to the cells selected: the fill, the text,
   the alignment and the borders, and not the number format. A chart takes that
   of a chart, and a whole table that of the buttons of the Table tab.
@@ -193,6 +194,7 @@ writer/14, tables/19 and slides/14):
   room around the text, its place, its paragraph style and the formatting of
   its first letters. A click on the style gives them to all the text of the
   object. A list, a link, a comment and a tracked change of the text stay.
+  The styles of a new document set the text plain (D-207).
 - AC-49. Apply Shape Style Only, in the menu of the style, and Alt with a click
   on it give the look and leave the text as it is. The style of the object then
   has its asterisk.
@@ -206,10 +208,10 @@ writer/14, tables/19 and slides/14):
   left or the right arrow moves the one with the focus by a place. The file
   keeps the order. The default of the kind stays the same.
 - AC-53. Create Style from Image, in the menu of a style of a shape or a text
-  box, makes a style like it with the colors of an image, the last of the
-  samples. An image dropped on the sample does the same. The color most seen
-  fills it, and the next one is that of its line. A style with a line alone
-  gives the first color to the line. The object selected stays as it is.
+  box, makes a style like it with the main color of an image, the last of
+  the samples. An image dropped on the sample does the same. The color fills
+  the style, or is that of its line when it has a line alone (D-207). The
+  object selected stays as it is.
 - AC-54. The button at the foot of the Styles page has Show Only Styles in Use
   in its menu. It leaves the styles that some text of the document has. The text
   may be in the body, a header, a footer, a note, an object or a caption. A list
@@ -217,8 +219,8 @@ writer/14, tables/19 and slides/14):
   cursor stay in the lists.
 - AC-55. Auto-Correction has a switch for the smart quotes and another for the
   smart dashes. One that was off for both stays off for both. Double Quotes and
-  Single Quotes have eight styles each: the six of before and the corner brackets
-  『abc』 and 「abc」. Convert Quotes leaves the corner brackets of a text alone.
+  Single Quotes have the eight styles of Pages 16.0 each, in its order: the six of
+  before, the pair with spaces inside, « abc », and the straight ones (D-207).
 - AC-56. Make Links of Phone Numbers, off at the start, links a phone number when
   a space or Return is typed after it, in the text and in a cell. A number with
   "+" has 8 to 15 digits. One with no "+" has 7 to 13 digits, and its area code is
@@ -246,7 +248,9 @@ Corrections of typing (S162), as in mockup 415:
 
 - AC-62. The context menu of a word that typing corrected starts with Change Back
   to and Never Correct, each with what was typed. The first puts it back, in one
-  step to undo. The second puts it back and learns the word.
+  step to undo, and typing leaves that spelling as it is in every document, with
+  its mark of a mistake, until a correction is chosen for it. The second puts it
+  back and learns the word (D-207).
 
 Language and Region (T149), as in mockup 416:
 
@@ -254,7 +258,9 @@ Language and Region (T149), as in mockup 416:
   ten that Pages lists and Desk did not have: Arabic, Danish, Finnish, Japanese,
   Malay, Thai, Turkish, Vietnamese, and Chinese in its two scripts.
 - AC-64. The regions of the language come first, with a mark on the one chosen,
-  and then the other regions by continent. With System they are off.
+  and then the other regions by continent. Another language keeps the region
+  chosen, at the top when it is not one of its own (D-207). With System they are
+  off.
 - AC-65. An example shows the date and the time, a number and an amount, and
   follows the language and the region at once.
 - AC-66. A date typed on a page, a sheet and a slide is written in the language

@@ -1403,11 +1403,14 @@ impl Pin {
     };
 
     /// The pin after the text of a range of its paragraph became `len`
-    /// bytes long. One in the text that goes stays where the text was, but
-    /// in text as long, which a change of format gives, it keeps its place.
+    /// bytes long. What is typed at it goes before it, as in Pages 16.0
+    /// (D-207), unless it is at the start. One in the text that goes stays
+    /// where the text was, but in text as long, which a change of format
+    /// gives, it keeps its place.
     pub(crate) fn after(self, range: &std::ops::Range<usize>, len: usize) -> Self {
         let at = self.at as usize;
-        let at = if at <= range.start {
+        let typed_at = range.is_empty() && at == range.start && at > 0;
+        let at = if at <= range.start && !typed_at {
             at
         } else if at >= range.end {
             at - range.len() + len
