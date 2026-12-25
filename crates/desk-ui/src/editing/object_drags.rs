@@ -118,7 +118,7 @@ impl TextEditor {
                 let fixed = drag
                     .objects
                     .iter()
-                    .all(|(_, o)| matches!(o.object.anchor, Anchor::Page(_) | Anchor::Paragraph(_)))
+                    .all(|(_, o)| matches!(o.object.anchor, Anchor::Page(_) | Anchor::Paragraph(..)))
                     // One inside a group stays on the page of the group.
                     && !drag.objects.iter().any(|(_, o)| self.in_group(o.object.id));
                 let target = match under {

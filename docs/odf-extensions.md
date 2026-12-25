@@ -330,23 +330,43 @@ which other programs draw solid.
 - **Value:** sixteen hexadecimal digits, an identifier that a copy keeps.
 - **Fallback:** none; other programs match by their own rules.
 
+#### `desk:pin`
+
+- Feature: the place in a paragraph where an object that moves with the text
+  is pinned. Text added before it takes the object down (OBJ-01, D-200).
+  ODF measures such an object from the top of the paragraph, or from the
+  line of a character. LibreOffice reads the sign of that second place the
+  other way round, so Desk does not write it.
+- On: a drawing object with `text:anchor-type="paragraph"` in the body of a
+  text document, as `write_draw_object` writes it.
+- Value: how many characters of the paragraph are before the pin, and how far
+  the line of the pin is from the top of the paragraph, as a length. The line
+  of a pin is the last one that starts before it.
+- Fallback: `svg:y` holds the place from the top of the paragraph, measured
+  when the file is saved, so other programs show the object where it is. When
+  the paragraph goes on to the page of the object, the place is from the first
+  line there, and a program that measures from the top of the paragraph shows
+  the object higher. An object with no `desk:pin` keeps its place from the top
+  of its paragraph.
+
 #### `desk:moved-from`
 
-- **Feature:** where a floating object was before a tracked change
+- Feature: where a floating object was before a tracked change
   moved or resized it, which rejecting the change puts it back to, as
   Pages '09 tracked it (W148, REV-01, D-003). ODF tracks changes of
   text only.
-- **On:** a drawing object fixed on a page or anchored to a paragraph
+- On: a drawing object fixed on a page or anchored to a paragraph
   of the body, as `write_draw_object` writes it.
-- **Value:** words apart: the `text:id` of the `text:changed-region` of
+- Value: words apart: the `text:id` of the `text:changed-region` of
   the change, a `text:format-change` that no text marks, one for all
   the objects the change moved; `page` and the page from 1, or
   `paragraph` and the index of the paragraph in the body from 0, with
   the paragraphs that deletions took counted where they were; and the
   `x`, `y`, width and height of the frame there, as lengths, as Desk
   keeps the frame (from the left edge of the paper for an object of a
-  paragraph).
-- **Fallback:** the object where it is, as if the change were
+  paragraph). After them comes the `desk:pin` that the object had there, if
+  it had one.
+- Fallback: the object where it is, as if the change were
   accepted; other programs read the region as a change that holds no
   text, and leave it out.
 

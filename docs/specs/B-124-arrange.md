@@ -175,18 +175,19 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
   the objects selected differ. A sheet, a slide and page layout have no
   such row. A choice leaves the object where it shows. Stay on Page also
   takes an object out of the line of the text.
-- AC-34. An object that moves with the text keeps its distance from the
-  paragraph that starts nearest above its top, in its column, or else from
-  the first one that starts on its page. One that starts where the object
-  does is beside it, not above. On a page where no paragraph starts, it
-  stays on the page.
+- AC-34. An object that moves with the text keeps its distance from the last
+  line above its top, in its column, or else from the first line of its page.
+  A line that starts where the object does is beside it, not above. Its pin
+  is at the end of that line. Text added before the pin takes the object
+  down, in the same paragraph too. Text added after it does not. On a page
+  with no text, the object stays on the page (B-313, D-200).
 - AC-35. A new object stands under the line that has the cursor, in the
   middle of the page across, and comes in sight. It moves with the text, with
   Text Wrap Automatic but for a text box and a table, and so do the copies of one
   that does. One pasted from another app of Desk does too, wherever it was
   there. One that floats again after being in the text does too.
 - AC-36. An object that is moved, by a drag, a key or a value typed, stands
-  where it was put, on another page too, and takes the paragraph above it
+  where it was put, on another page too, and takes the line above it
   there. The text that goes around it does not push it away.
 - AC-37. Align, Distribute, Group, the commands that combine shapes and a
   connection line take objects of several paragraphs by where they show on
@@ -195,8 +196,8 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
 - AC-38. Lock is off for an object that moves with the text. One that a
   file has locked can be unlocked.
 - AC-39. While an object that moves with the text is selected, a blue pin
-  shows at the start of its paragraph. It does not drag. Pages has it at the
-  end of the last line above the object (B-313, C3).
+  shows at the end of the last line above it, as in Pages. It does not drag
+  (B-313).
 - AC-40. When its paragraph goes, or joins the one before, the object moves
   with the paragraph before, or with the one after when none is before. Someone
   who deletes the whole paragraph leaves the object where it is. It then moves
@@ -217,7 +218,7 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
 - AC-45. The text goes under a sound that moves with it. Its row Wrap then
   says In Front of the Text and is off. Stay on Page turns the row on (D-171).
 - AC-46. A copy of an object that moves with the text is pasted in the middle
-  of what is in sight. Its pin is at the paragraph above it there. One that
+  of what is in sight. Its pin is at the last line above it there. One that
   stays on the page is pasted 10 points across and down from the object that
   is there (D-171).
 

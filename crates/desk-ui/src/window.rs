@@ -2723,6 +2723,7 @@ impl DocumentWindow {
         } else {
             editor.document()
         };
+        let document = editor.measured(document, as_final);
         let mut document = crate::fields::saved(document, &named.to_string_lossy());
         // How it shows, to reopen the same way (INT-08, DOC-16); a copy
         // as final shows changes as a new document does (REV-07).
@@ -3125,7 +3126,8 @@ impl DocumentWindow {
     ) -> Result<Vec<u8>, String> {
         let editor = self.editor().ok_or_else(|| tr("There is no document."))?;
         let pages = editor.saved_pages();
-        let mut document = crate::fields::saved(editor.document(), &path.to_string_lossy());
+        let document = editor.measured(editor.document(), false);
+        let mut document = crate::fields::saved(document, &path.to_string_lossy());
         if self.area.is_none() {
             document.set_view(Some(self.current_view()));
         }
@@ -7236,6 +7238,60 @@ mod tests {
         });
         match found {
             Some(found) => assert_eq!(found, ((false, false), (true, false))),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    /// B-313 (D-200): a template has the place of an object pinned in the text
+    /// measured from the top of its paragraph, as a saved document has.
+    #[test]
+    fn b313_a_template_has_the_place_of_a_pinned_object_measured() {
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        fn tops(document: &Document) -> String {
+            let tops = document.objects().iter().map(|o| o.frame.y.to_string());
+            tops.collect::<Vec<_>>().join(" ")
+        }
+        const FORMAT: crate::TemplateFormat = crate::TemplateFormat {
+            name: "",
+            extension: "ott",
+            media_type: "",
+            save: |document, _, _| Ok(tops(document).into_bytes()),
+            thumbnail: |_| None,
+            title: "",
+            about: "",
+            sections: &[],
+            start: |_| Document::new_word_processing(),
+        };
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.PinnedTemplateTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let window = DocumentWindow::new_window(&app, &PAGES);
+            window.new_from_blank();
+            let editor = window.editor().expect("a document");
+            editor.replace_selection("Typing", &"some words ".repeat(120));
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            editor.set_object("Place", |o| {
+                o.frame = desk_model::Frame::from_pt(300.0, 150.0, 80.0, 40.0);
+            });
+            // Lines before the pin, in its paragraph, take the shape down.
+            let start = crate::text_nav::Spot::new(0, 5);
+            editor.select(crate::text_nav::Selection::cursor(start));
+            editor.replace_selection("Typing", &"more ".repeat(60));
+            let written = window.template_bytes(FORMAT, Path::new("/d/Letter.ott"));
+            let measured = tops(&editor.measured(editor.document(), false));
+            let held = tops(&editor.document());
+            window.window().destroy();
+            (String::from_utf8(written.unwrap()).unwrap(), measured, held)
+        });
+        match found {
+            Some((written, measured, held)) => {
+                assert_ne!(measured, held);
+                assert_eq!(written, measured);
+            }
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }

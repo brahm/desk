@@ -764,6 +764,7 @@ fn drawing(x: &mut Xml, d: &Drawing, part: &mut Part) {
             let vertical = match from {
                 AnchorFrom::Page => "page",
                 AnchorFrom::Paragraph => "paragraph",
+                AnchorFrom::Line => "line",
             };
             x.open("wp:positionV", &[("relativeFrom", vertical)]);
             x.element("wp:posOffset", &[], &offset.1.to_string());

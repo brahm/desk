@@ -566,7 +566,7 @@ impl TextEditor {
                 text.paragraphs = Arc::from([Paragraph::new(edit.new_id(), style)]);
                 text.next = None;
                 object.locked = false;
-                let moves = matches!(last.anchor, Anchor::Paragraph(_));
+                let moves = matches!(last.anchor, Anchor::Paragraph(..));
                 if moves {
                     object.anchor = Anchor::Page(page as u32);
                     object.frame = placed;

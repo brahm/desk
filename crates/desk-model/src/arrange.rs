@@ -248,7 +248,7 @@ impl Document {
     fn moving_with(&self, paragraphs: &HashSet<NodeId>) -> Vec<Object> {
         let objects = self.objects().iter();
         let moves = |o: &&Object| match o.anchor {
-            Anchor::Paragraph(id) => paragraphs.contains(&id),
+            Anchor::Paragraph(id, _) => paragraphs.contains(&id),
             _ => false,
         };
         objects.filter(moves).cloned().collect()
@@ -624,7 +624,7 @@ impl Edit {
         let (pasted, paragraphs) = self.paste_text_of(before, clip)?;
         let mut moving = clip.moving.clone();
         for object in &mut moving {
-            if let Anchor::Paragraph(id) = &mut object.anchor {
+            if let Anchor::Paragraph(id, _) = &mut object.anchor {
                 *id = paragraphs.get(id).copied().unwrap_or(*id);
             }
         }
@@ -767,10 +767,10 @@ impl Edit {
         let (moved, paragraphs) = self.paste_text_of(before - gone, &clip)?;
         // The objects that moved with them do still.
         for object in clip.moving {
-            if let Anchor::Paragraph(id) = object.anchor
+            if let Anchor::Paragraph(id, pin) = object.anchor
                 && let Some(&now) = paragraphs.get(&id)
             {
-                let anchor = Anchor::Paragraph(now);
+                let anchor = Anchor::Paragraph(now, pin);
                 self.untracked(|edit| edit.replace_object(Object { anchor, ..object }))?;
             }
         }
@@ -844,7 +844,7 @@ mod tests {
         let frame = crate::Frame::from_pt(10.0, 20.0, 30.0, 40.0);
         let shape = |id, at| {
             let mut shape = Object::new(id, crate::Shape::Rectangle.into(), frame);
-            shape.anchor = Anchor::Paragraph(at);
+            shape.anchor = Anchor::Paragraph(at, crate::Pin::START);
             shape
         };
         let ids = document
@@ -862,7 +862,7 @@ mod tests {
         // The text of the paragraph that each object moves with.
         let with = |document: &Document| -> Vec<(NodeId, String)> {
             let text = |o: &Object| match o.anchor {
-                Anchor::Paragraph(id) => document.paragraph(id).unwrap().text(),
+                Anchor::Paragraph(id, _) => document.paragraph(id).unwrap().text(),
                 _ => panic!("{:?}", o.anchor),
             };
             document.objects().iter().map(|o| (o.id, text(o))).collect()

@@ -250,7 +250,7 @@ fn together(objects: &desk_model::Objects, ids: &[NodeId]) -> Vec<NodeId> {
 
 /// Whether an object moves with the text, with a paragraph or in a line.
 pub(super) fn moves_with_text(object: &Object) -> bool {
-    matches!(object.anchor, Anchor::Paragraph(_) | Anchor::InText)
+    matches!(object.anchor, Anchor::Paragraph(..) | Anchor::InText)
 }
 
 /// The frame of a placed object, from the top left corner of the paper.
@@ -286,7 +286,7 @@ pub(super) fn placed_object(
         match object.anchor {
             Anchor::Page(_) => changed.anchor = Anchor::Page(placement.page as u32),
             // It goes to the page, where it takes another paragraph.
-            Anchor::Paragraph(_) => {
+            Anchor::Paragraph(..) => {
                 let (dx, dy) = (f64::from(shift_x), f64::from(shift_y));
                 changed =
                     desk_model::translated(&changed, Length::from_pt(dx), Length::from_pt(dy));

@@ -2243,7 +2243,7 @@ fn with_objects() -> Document {
                 ObjectKind::Shape(Shape::Ellipse),
                 Frame::from_pt(90.0, 12.0, 40.0, 40.0),
             );
-            ellipse.anchor = Anchor::Paragraph(second);
+            ellipse.anchor = Anchor::Paragraph(second, desk_model::Pin::START);
             ellipse.wrap = Wrap::Behind;
             // The contact shadow of Pages 15.4, seen from 30 degrees
             // (B-098).
@@ -2433,7 +2433,7 @@ fn with_objects() -> Document {
                 ObjectKind::Group(Arc::from([triangle, circle])),
                 Frame::from_pt(100.0, 5.0, 50.0, 20.0),
             );
-            group.anchor = Anchor::Paragraph(second);
+            group.anchor = Anchor::Paragraph(second, desk_model::Pin::START);
             edit.add_object(group)
         })
         .unwrap();
@@ -2456,7 +2456,7 @@ fn objects(document: &Document) -> Vec<String> {
     ) -> String {
         let mut o = o.clone();
         let anchor = match o.anchor {
-            desk_model::Anchor::Paragraph(id) => format!("paragraph {:?}", index(id)),
+            desk_model::Anchor::Paragraph(id, pin) => format!("paragraph {:?} {pin:?}", index(id)),
             desk_model::Anchor::Page(page) => format!("page {page}"),
             desk_model::Anchor::InText => "in the text".to_owned(),
             desk_model::Anchor::Master(..) => "on the master".to_owned(),
@@ -2570,7 +2570,7 @@ fn obj_08_shapes_of_other_programs_are_read() {
     );
     assert_eq!(
         object.anchor,
-        desk_model::Anchor::Paragraph(document.body().get(0).unwrap().id())
+        desk_model::Anchor::Paragraph(document.body().get(0).unwrap().id(), desk_model::Pin::START)
     );
     assert_eq!(object.rotation, 9000);
     // Its text is in its middle.

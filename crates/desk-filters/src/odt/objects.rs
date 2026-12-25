@@ -16,8 +16,8 @@ use std::sync::Arc;
 use desk_model::{
     Anchor, BorderStyle, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill,
     Length, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup, PageTemplate,
-    PageTemplates, ParaAttrs, Paragraph, PathSegment, Placeholder, PlaceholderKind, Repeat, Shape,
-    Stroke, TextBox, VerticalAlignment, Wrap,
+    PageTemplates, ParaAttrs, Paragraph, PathSegment, Pin, Placeholder, PlaceholderKind, Repeat,
+    Shape, Stroke, TextBox, VerticalAlignment, Wrap,
 };
 use desk_odf as odf;
 
@@ -1878,7 +1878,7 @@ fn import_one(
     let anchor_type = object.anchor.as_deref().unwrap_or("paragraph");
     let model_anchor = match (anchor_type, anchor) {
         ("page", _) | (_, None) => Anchor::Page(object.anchor_page.unwrap_or(1).max(1) - 1),
-        (_, Some(paragraph)) => Anchor::Paragraph(paragraph),
+        (_, Some(paragraph)) => Anchor::Paragraph(paragraph, desk_model::Pin::START),
     };
     let left = setup.margin_left.to_pt();
     let top = setup.margin_top.to_pt();
@@ -1895,7 +1895,7 @@ fn import_one(
         }
         // A sheet is not on a page: the model keeps none in a text document.
         Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => {}
-        Anchor::Paragraph(_) => {
+        Anchor::Paragraph(..) => {
             // From the edge of the paper, or from the margin.
             if !h_rel.starts_with("page") || h_rel.starts_with("page-content") {
                 x += left;
@@ -2487,24 +2487,81 @@ fn join_connectors(objects: &mut [(&odf::DrawObject, Object)], shapes: &HashMap<
     }
 }
 
+/// `desk:pin` of an object that moves with the text: the offset of its pin
+/// in the paragraph, in characters, and how far the line of the pin was
+/// from the top of the paragraph (B-313). None for a pin at the start.
+fn pin_of(document: &Document, anchor: Anchor) -> Option<String> {
+    let Anchor::Paragraph(id, pin) = anchor else {
+        return None;
+    };
+    if pin == Pin::START {
+        return None;
+    }
+    let text = document.paragraph(id).ok()?.text();
+    let before = text
+        .char_indices()
+        .take_while(|(at, _)| *at < pin.at as usize);
+    Some(format!(
+        "{} {}",
+        before.count(),
+        odf::Length(pin.down.to_pt())
+    ))
+}
+
+/// The pin that `desk:pin` says in the text of a paragraph. None when it
+/// cannot be read.
+pub(super) fn parse_pin(value: &str, text: &str) -> Option<Pin> {
+    let mut words = value.split_whitespace();
+    let at: usize = words.next()?.parse().ok()?;
+    let down = Length::from_pt(odf::Length::parse(words.next()?)?.0);
+    let end = text.char_indices().nth(at).map_or(text.len(), |(i, _)| i);
+    (words.next().is_none() && down >= Length::ZERO).then(|| Pin {
+        at: u32::try_from(end).unwrap_or(u32::MAX),
+        down,
+    })
+}
+
+/// Pins the objects that move with the text where their `desk:pin` says,
+/// once the body has the text that deletions took (B-313).
+pub(super) fn import_pins(
+    document: &mut Document,
+    pins: &[(NodeId, &str)],
+) -> Result<(), FilterError> {
+    for &(id, value) in pins {
+        let Some(mut object) = document.objects().get(id).cloned() else {
+            continue;
+        };
+        if let Anchor::Paragraph(paragraph, pin) = &mut object.anchor
+            && let Ok(text) = document.paragraph(*paragraph).map(Paragraph::text)
+            && let Some(read) = parse_pin(value, &text)
+        {
+            *pin = read;
+            document.apply(Op::ReplaceObject { object })?;
+        }
+    }
+    Ok(())
+}
+
 /// `desk:moved-from` of an object that a tracked change moved, with
 /// the change named `c` and its identifier, which the region written for
 /// it replaces (see `changes::export_all`): `page` and the page from 1,
 /// or `paragraph` and the index of the paragraph in the body from 0, and
-/// the frame, in points, as Desk keeps it (W148, REV-01). None when the
-/// paragraph it moved with is not in the body.
+/// the frame, in points, as Desk keeps it (W148, REV-01), and then the
+/// `desk:pin` it had, if any (B-313). None when the paragraph it moved with
+/// is not in the body.
 fn moved_from(document: &Document, moved: &desk_model::Moved) -> Option<String> {
     let anchor = match moved.anchor {
         Anchor::Page(page) => format!("page {}", page + 1),
-        Anchor::Paragraph(id) => {
+        Anchor::Paragraph(id, _) => {
             let index = document.body().iter().position(|p| p.id() == id)?;
             format!("paragraph {index}")
         }
         Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => return None,
     };
     let f = moved.frame;
+    let pin = pin_of(document, moved.anchor).map_or_else(String::new, |pin| format!(" {pin}"));
     Some(format!(
-        "c{} {anchor} {} {} {} {}",
+        "c{} {anchor} {} {} {} {}{pin}",
         moved.change.get(),
         odf::Length(f.x.to_pt()),
         odf::Length(f.y.to_pt()),
@@ -2515,8 +2572,9 @@ fn moved_from(document: &Document, moved: &desk_model::Moved) -> Option<String> 
 
 /// What `desk:moved-from` says: the name of the region of the change,
 /// what the object moved with (a page from 0 or the index of a paragraph
-/// of the body), and the frame. None when it cannot be read.
-pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>, Frame)> {
+/// of the body), the frame, and the `desk:pin` it had, empty when it had
+/// none. None when it cannot be read.
+pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>, Frame, String)> {
     let mut words = value.split_whitespace();
     let region = words.next()?;
     let anchor = match (words.next()?, words.next()?.parse::<u64>().ok()?) {
@@ -2526,7 +2584,8 @@ pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>,
     };
     let mut next = || odf::Length::parse(words.next()?).map(|l| Length::from_pt(l.0));
     let (x, y, width, height) = (next()?, next()?, next()?, next()?);
-    if words.next().is_some() || width < Length::ZERO || height < Length::ZERO {
+    let pin: Vec<&str> = words.collect();
+    if width < Length::ZERO || height < Length::ZERO {
         return None;
     }
     Some((
@@ -2538,19 +2597,27 @@ pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>,
             width,
             height,
         },
+        pin.join(" "),
     ))
 }
 
+/// Which objects are not yet where they go: those that a tracked change
+/// moved and those with a pin, with what their `desk:moved-from` and their
+/// `desk:pin` say, for once the changes are read.
+#[derive(Default)]
+pub(super) struct Later<'a> {
+    pub moved: Vec<(NodeId, &'a str)>,
+    pub pins: Vec<(NodeId, &'a str)>,
+}
+
 /// Adds the drawing objects of an ODF document to a document whose body
-/// has its paragraphs, in the order of their `draw:z-index`. Gives the
-/// objects that say where they were before a tracked change moved them,
-/// with what they say (`desk:moved-from`), for once the changes are read
-/// (W148).
+/// has its paragraphs, in the order of their `draw:z-index`. Gives those to
+/// place once the changes are read (W148).
 pub(super) fn import_objects<'a>(
     source: &'a Source<'a>,
     document: &mut Document,
     paragraph: &mut ReadParagraph<'_>,
-) -> Result<Vec<(NodeId, &'a str)>, FilterError> {
+) -> Result<Later<'a>, FilterError> {
     import_object_styles(source, document)?;
     super::tables::import_table_styles(source, document)?;
     let setup = *document.page_setup();
@@ -2575,7 +2642,7 @@ fn place_objects<'a>(
     mut found: Vec<(&'a odf::DrawObject, Option<NodeId>)>,
     template_ids: &HashMap<&str, NodeId>,
     paragraph: &mut ReadParagraph<'_>,
-) -> Result<Vec<(NodeId, &'a str)>, FilterError> {
+) -> Result<Later<'a>, FilterError> {
     let setup = *document.page_setup();
     found.sort_by_key(|(o, _)| o.z_index.unwrap_or(u32::MAX));
     // The frames by name, and the text boxes that go on in another.
@@ -2584,7 +2651,7 @@ fn place_objects<'a>(
     // The shapes by id, and the connectors that join them (OBJ-31).
     let mut shapes: HashMap<&str, NodeId> = HashMap::new();
     let mut connectors: Vec<(NodeId, Option<&str>, Option<&str>)> = Vec::new();
-    let mut moved = Vec::new();
+    let mut later = Later::default();
     for (object, anchor) in found {
         if let Some(mut built) = import_one(source, document, object, anchor, &setup, paragraph, 0)?
         {
@@ -2597,7 +2664,10 @@ fn place_objects<'a>(
                 .as_deref()
                 .and_then(|id| template_ids.get(id).copied());
             if let Some(from) = &object.moved_from {
-                moved.push((built.id, from.as_str()));
+                later.moved.push((built.id, from.as_str()));
+            }
+            if let Some(pin) = &object.pin {
+                later.pins.push((built.id, pin.as_str()));
             }
             if let Some(name) = &object.name {
                 names.insert(name, built.id);
@@ -2679,7 +2749,7 @@ fn place_objects<'a>(
             document.apply(Op::ReplaceObject { object })?;
         }
     }
-    Ok(moved)
+    Ok(later)
 }
 
 /// Whether an object or an object in it has comments.
@@ -3619,6 +3689,7 @@ impl Exporter<'_> {
         out.template_object = object.template_object.map(|id| self.shape_id(id));
         // Where it was before a tracked change moved it (W148).
         out.moved_from = object.moved.and_then(|m| moved_from(self.document, &m));
+        out.pin = pin_of(self.document, object.anchor);
         // The comments on the object (W149).
         out.annotations = super::comments::object_annotations(self.document, object);
         if !matches!(object.kind, ObjectKind::Shape(_)) {
@@ -4290,13 +4361,13 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
             continue;
         }
         let at = match object.anchor {
-            Anchor::Paragraph(id) => indexes.get(&id).copied(),
+            Anchor::Paragraph(id, _) => indexes.get(&id).copied(),
             Anchor::Page(_) | Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_) => None,
         };
         let mut drawn = match (object.anchor, at) {
-            (Anchor::Paragraph(_), Some(_)) => exporter.object(object, "paragraph", None, left),
+            (Anchor::Paragraph(..), Some(_)) => exporter.object(object, "paragraph", None, left),
             (Anchor::Page(page), _) => exporter.object(object, "page", Some(page), 0.0),
-            (Anchor::Paragraph(_) | Anchor::InText, None) => {
+            (Anchor::Paragraph(..) | Anchor::InText, None) => {
                 exporter.object(object, "page", Some(0), 0.0)
             }
             (Anchor::InText | Anchor::Master(..) | Anchor::Sheet(_), _) => continue,

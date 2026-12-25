@@ -137,7 +137,7 @@ fn with_objects(document: Document, anchor: Anchor, columns: Columns) -> Documen
 /// The same, moving with the first paragraph of a text document.
 fn with_text_and_objects(columns: Columns) -> Document {
     let document = Document::new_word_processing();
-    let on = Anchor::Paragraph(document.start().paragraph);
+    let on = Anchor::Paragraph(document.start().paragraph, desk_model::Pin::START);
     with_objects(document, on, columns)
 }
 

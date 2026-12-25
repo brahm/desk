@@ -353,7 +353,7 @@ impl TextEditor {
         let object = objects.get(other)?;
         let holder = |id| objects.holder_of(id).map(|group| group.id);
         // Both are on the page of the drag.
-        let moves = |o: &Object| matches!(o.anchor, Anchor::Paragraph(_));
+        let moves = |o: &Object| matches!(o.anchor, Anchor::Paragraph(..));
         let joins = object.id != line.id
             && holder(object.id) == holder(line.id)
             && (object.anchor == line.anchor || moves(object) || moves(line))

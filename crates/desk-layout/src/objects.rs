@@ -23,7 +23,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_model::{
-    Anchor, Document, Length, NumberFormat, Object, ObjectKind, Shape, VerticalAlignment, Wrap,
+    Anchor, Document, Length, NumberFormat, Object, ObjectKind, Pin, Shape, VerticalAlignment, Wrap,
 };
 use desk_text::{Column, FieldValues, LineSpace, ObjectRoom, ParagraphText, TextSystem};
 
@@ -716,6 +716,8 @@ impl PlacedObject {
 pub(crate) struct Floating {
     pub object: Object,
     pub anchor: Place,
+    /// Where it is pinned in the paragraph it moves with (B-313).
+    pub pin: Pin,
     /// The room of its title and caption (W122).
     pub room: CaptionRoom,
 }
@@ -777,9 +779,13 @@ pub(crate) fn floating(document: &Document, system: &mut TextSystem) -> Arc<Vec<
             .map(|object| Floating {
                 room: caption_room(document, object, system),
                 object: object.clone(),
+                pin: match object.anchor {
+                    Anchor::Paragraph(_, pin) => pin,
+                    _ => Pin::START,
+                },
                 anchor: match object.anchor {
                     Anchor::Page(page) => Place::Page(page as usize),
-                    Anchor::Paragraph(id) => indexes
+                    Anchor::Paragraph(id, _) => indexes
                         .get(&id)
                         .map_or(Place::Page(0), |&i| Place::Paragraph(i)),
                     Anchor::InText => marks

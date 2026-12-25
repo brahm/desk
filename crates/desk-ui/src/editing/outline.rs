@@ -67,7 +67,7 @@ impl TextEditor {
                 document
                     .objects()
                     .iter()
-                    .filter(|o| o.anchor == desk_model::Anchor::Paragraph(paragraph.id()))
+                    .filter(|o| matches!(o.anchor, desk_model::Anchor::Paragraph(id, _) if id == paragraph.id()))
                     .map(|o| o.id),
             );
             ids.iter()

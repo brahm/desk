@@ -1022,7 +1022,7 @@ fn rev_01_a_floating_object_moved_or_resized_keeps_where_it_was() {
         .edit("Resize", |edit| {
             edit.place_object(
                 shape,
-                Anchor::Paragraph(p),
+                Anchor::Paragraph(p, desk_model::Pin::START),
                 Frame::from_pt(20.0, 0.0, 80.0, 60.0),
             )
         })
@@ -1048,7 +1048,7 @@ fn rev_01_a_floating_object_moved_or_resized_keeps_where_it_was() {
     assert_eq!(
         (object.anchor, object.frame, object.moved),
         (
-            Anchor::Paragraph(p),
+            Anchor::Paragraph(p, desk_model::Pin::START),
             Frame::from_pt(20.0, 0.0, 80.0, 60.0),
             None
         )

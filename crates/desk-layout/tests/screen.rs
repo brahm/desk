@@ -41,8 +41,8 @@ fn pxv_01_screen_view_flows_the_text_without_pages() {
                 edit.add_object(object).map(|()| id)
             };
             let fixed = add(Anchor::Page(0), 100.0)?;
-            let moving = add(Anchor::Paragraph(first), 100.0)?;
-            let wide = add(Anchor::Paragraph(first), 2000.0)?;
+            let moving = add(Anchor::Paragraph(first, desk_model::Pin::START), 100.0)?;
+            let wide = add(Anchor::Paragraph(first, desk_model::Pin::START), 2000.0)?;
             let master = add(Anchor::Master(None, MarginPages::Default), 50.0)?;
             // A text box with a few words, tall and narrow, anchored to
             // the last paragraph.
@@ -60,7 +60,7 @@ fn pxv_01_screen_view_flows_the_text_without_pages() {
                 ObjectKind::TextBox(text),
                 Frame::from_pt(100.0, 100.0, 120.0, 300.0),
             );
-            object.anchor = Anchor::Paragraph(last);
+            object.anchor = Anchor::Paragraph(last, desk_model::Pin::START);
             let boxed = object.id;
             edit.add_object(object)?;
             Ok((fixed, moving, wide, master, boxed))
@@ -164,7 +164,7 @@ fn pxv_01_screen_view_places_the_objects_as_pages_15_does() {
                 let text = TextBox::new(words(edit, "TB")?, Length::from_points(4));
                 let mut o = object(edit.new_id(), ObjectKind::TextBox(text), None);
                 o.wrap = wrap;
-                o.anchor = Anchor::Paragraph(body[0]);
+                o.anchor = Anchor::Paragraph(body[0], desk_model::Pin::START);
                 ids.push(o.id);
                 edit.add_object(o)?;
             }
@@ -172,16 +172,16 @@ fn pxv_01_screen_view_places_the_objects_as_pages_15_does() {
             // rectangle and an oval with text.
             let text = TextBox::in_shape(words(edit, "RECT")?);
             let mut o = object(edit.new_id(), Shape::Rectangle.into(), Some(text));
-            o.anchor = Anchor::Paragraph(body[1]);
+            o.anchor = Anchor::Paragraph(body[1], desk_model::Pin::START);
             ids.push(o.id);
             edit.add_object(o)?;
             let mut o = object(edit.new_id(), Shape::Rectangle.into(), None);
-            o.anchor = Anchor::Paragraph(body[1]);
+            o.anchor = Anchor::Paragraph(body[1], desk_model::Pin::START);
             ids.push(o.id);
             edit.add_object(o)?;
             let text = TextBox::in_shape(words(edit, "OVAL")?);
             let mut o = object(edit.new_id(), Shape::Ellipse.into(), Some(text));
-            o.anchor = Anchor::Paragraph(body[1]);
+            o.anchor = Anchor::Paragraph(body[1], desk_model::Pin::START);
             ids.push(o.id);
             edit.add_object(o)?;
             // A text box fixed on the page.
@@ -343,7 +343,7 @@ fn pxv_01_screen_view_shows_text_and_objects_at_the_sizes_of_pages() {
                 ObjectKind::Shape(Shape::Ellipse),
                 Frame::from_pt(0.0, 0.0, 100.0, 100.0),
             );
-            shape.anchor = Anchor::Paragraph(first);
+            shape.anchor = Anchor::Paragraph(first, desk_model::Pin::START);
             let id = shape.id;
             edit.add_object(shape)?;
             Ok(id)
