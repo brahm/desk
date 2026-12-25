@@ -4,6 +4,7 @@
 //! The clusters of a shaped paragraph and what is measured of them, which
 //! says how wide a line is and where it may end.
 
+use std::collections::HashMap;
 use std::ops::Range;
 
 use desk_model::LINE_BREAK;
@@ -82,10 +83,17 @@ impl<'a> Measured<'a> {
         let mut screen_lines: Vec<Option<ScreenLine>> = Vec::new();
         let mut clusters: Vec<Cluster> = Vec::new();
         for line in layout.lines() {
+            // The first glyph run of each run of the line, and of each of
+            // its formats.
+            let mut first: HashMap<usize, usize> = HashMap::new();
+            let mut formatted: HashMap<(usize, u16), usize> = HashMap::new();
             for item in line.items() {
                 if let PositionedLayoutItem::GlyphRun(glyph_run) = item {
                     let run = glyph_run.run();
                     runs.push((run.font().clone(), run.font_size()));
+                    first.entry(run.index()).or_insert(brushes.len());
+                    let format = (run.index(), glyph_run.style_index());
+                    formatted.entry(format).or_insert(brushes.len());
                     let brush = glyph_run.style().brush;
                     brushes.push(brush);
                     let format = &text.formats()[brush as usize];
@@ -133,15 +141,24 @@ impl<'a> Measured<'a> {
                         },
                         None => run_box(format, run.font_size(), run.font_metrics()),
                     });
-                    for cluster in run.clusters() {
-                        clusters.push(Cluster {
-                            start: cluster.text_range().start,
-                            advance: cluster.advance(),
-                            run: runs.len() - 1,
-                            kern: 0.0,
-                        });
-                    }
                 }
+            }
+            // Once for each run, however many glyph runs it is drawn in: a
+            // paragraph whose words have a format each was read again for
+            // each of them (S-037).
+            for run in line.runs() {
+                let Some(&first) = first.get(&run.index()) else {
+                    continue;
+                };
+                clusters.extend(run.clusters().map(|cluster| {
+                    let format = (run.index(), cluster.style_index());
+                    Cluster {
+                        start: cluster.text_range().start,
+                        advance: cluster.advance(),
+                        run: *formatted.get(&format).unwrap_or(&first),
+                        kern: 0.0,
+                    }
+                }));
             }
         }
         clusters.sort_by_key(|c| c.start);

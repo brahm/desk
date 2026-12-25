@@ -1758,6 +1758,31 @@ fn b184_a_line_with_tabs_is_measured_once_too() {
     }
 }
 
+#[test]
+fn s037_words_with_a_look_each_are_laid_out_in_time() {
+    // S-037: the letters of a font were gone through again for each piece
+    // of them in a look of its own, in the paragraph and in each line.
+    let mut system = TextSystem::new();
+    let mut laid = |size: f64, words: usize| {
+        let look = |i: usize| CharFormat {
+            font_size: Length::from_pt(size),
+            color: desk_model::Rgba::rgb((i % 251) as u8, (i % 2) as u8, 0),
+            ..sans()
+        };
+        let runs: Vec<(&str, CharFormat)> = (0..words).map(|i| ("word ", look(i))).collect();
+        let started = std::time::Instant::now();
+        lay(&mut system, ParaFormat::default(), &runs);
+        started.elapsed()
+    };
+    for size in [12.0, 0.01] {
+        let (few, many) = (laid(size, 500), laid(size, 5000));
+        assert!(
+            many < few * 30 + std::time::Duration::from_secs(1),
+            "{many:?} against {few:?} at {size}"
+        );
+    }
+}
+
 /// An object over the whole column down to 9990 points, then a piece 20
 /// points wide to 10,200, then the whole column.
 struct TallThenNarrow;

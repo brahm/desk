@@ -15,7 +15,7 @@ use std::sync::Arc;
 use desk_model::{
     Alignment, Baseline, Capitalization, CharAttrs, CharFormat, Document, Editor, FIELD_CHARACTER,
     Field, FontWeight, Fragment, FragmentParagraph, LINE_BREAK, LIST_LEVELS, Length, LineSpacing,
-    LineStyle, ListLabel, NO_BREAK_SPACE, ParaAttrs, ParaFormat, Rgba,
+    LineStyle, ListLabel, NO_BREAK_SPACE, Op, ParaAttrs, ParaFormat, Rgba, Run,
 };
 
 use crate::css;
@@ -39,18 +39,21 @@ pub fn read_html(html: &str) -> Result<Fragment, FilterError> {
                 at = edit.split_paragraph(at)?;
             }
             let start = at;
-            // The text first, then its formatting, so that no run takes
-            // the formatting of the one before it.
-            let text: String = paragraph.runs.iter().map(|(t, _)| t.as_str()).collect();
-            at = edit.insert_text(at, &text)?;
-            let mut offset = start.offset;
-            for (text, attrs) in &paragraph.runs {
-                let from = desk_model::Position::new(start.paragraph, offset);
-                offset += text.len();
-                if *attrs != CharAttrs::default() {
-                    let to = desk_model::Position::new(start.paragraph, offset);
-                    edit.set_character_attrs(from, to, attrs)?;
-                }
+            // All the runs in one step: a paragraph is written again whole
+            // for each change of it, and a page may give each word of one
+            // a look (S-033).
+            let runs: Vec<Run> = paragraph
+                .runs
+                .iter()
+                .map(|(text, attrs)| Run::with_attrs(text, None, attrs.clone()))
+                .collect();
+            at.offset += runs.iter().map(Run::len).sum::<usize>();
+            if at != start {
+                edit.apply(Op::ReplaceText {
+                    paragraph: start.paragraph,
+                    range: start.offset..start.offset,
+                    runs,
+                })?;
             }
             if let Some(alignment) = paragraph.alignment {
                 let attrs = ParaAttrs {

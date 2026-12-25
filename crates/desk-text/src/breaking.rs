@@ -58,6 +58,8 @@ impl Breaking<'_> {
         let mut y = top;
         let mut guess = self.text.formats()[0].font_size.to_pt() as f32 * 1.2;
         let mut first_line = true;
+        // Asked once: it goes through all that takes room (S-034).
+        let uniform_below = space.uniform_below();
         // The steps of a point down that the next line took looking for
         // room, and those it took looking for room wide enough for its
         // next word: a budget each, so that a line that went a long way
@@ -75,8 +77,7 @@ impl Breaking<'_> {
                     break;
                 }
                 // A space the same all the way down has no room lower.
-                let uniform = space.uniform_below().is_some_and(|u| y >= u);
-                if searched < MAX_SEARCH && !uniform {
+                if searched < MAX_SEARCH && !uniform_below.is_some_and(|u| y >= u) {
                     searched += 1;
                     y += 1.0;
                     continue;
@@ -105,7 +106,7 @@ impl Breaking<'_> {
                     && next_break < breaks.len()
                     && width + 0.001 < measure
                     && widened < MAX_SEARCH
-                    && !space.uniform_below().is_some_and(|u| y >= u)
+                    && !uniform_below.is_some_and(|u| y >= u)
                 {
                     if placed.len() > saved_placed {
                         break;

@@ -33,3 +33,8 @@ S-029	confirmed	medium	Resource and file handling	crates/desk-ooxml/src	2026-12-
 S-030	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-24	audit 2026-12-24	-	fixed	2026-12-24 C2 part 11	227acc715b09
 S-031	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-24	audit 2026-12-24	-	fixed	2026-12-24 C2 part 11	de2f47c013ab
 S-032	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-24	audit 2026-12-24	-	fixed	2026-12-24 C2 part 11	357f9cae9ad3
+S-033	confirmed	medium	Resource and file handling	crates/desk-filters/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	b4fa3eaee1c2
+S-034	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	b3c890525279
+S-035	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12-25	audit 2026-12-25	B-334	open	-	4bb3a066cd56
+S-036	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	1bd250dff045
+S-037	confirmed	medium	Resource and file handling	crates/desk-text/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	dcd5b07c89ba
