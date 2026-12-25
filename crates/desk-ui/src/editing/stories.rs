@@ -840,7 +840,7 @@ impl TextEditor {
         if let Err(error) = result {
             gtk::glib::g_warning!("desk", "cannot write the text back: {error}");
         }
-        let before = super::growing::heights(&mode.main_layout);
+        let before = super::growing::fits(&mode.main_layout);
         mode.main_layout = super::lay_out_in(screen, mode.main.document());
         if super::growing::grow(&mut mode.main, &before, &mode.main_layout) {
             mode.main_layout = super::lay_out_in(screen, mode.main.document());

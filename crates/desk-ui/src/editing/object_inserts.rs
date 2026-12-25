@@ -283,6 +283,7 @@ impl TextEditor {
                     // On a sheet and on a slide, as in Numbers and Keynote.
                     let document = edit.document();
                     text.grows = document.is_spreadsheet() || document.is_presentation();
+                    text.widens = text.grows;
                     ObjectKind::TextBox(text)
                 }
                 other => outline

@@ -40,6 +40,14 @@ pub(crate) fn with_words(text: &str, test: impl Fn(&TextEditor, &str, NodeId)) {
     on_every_surface(|editor, surface| {
         editor.insert_shape(NewShape::TextBox);
         let id = last(editor);
+        editor.leave_story(None);
+        editor.select_objects(vec![id]);
+        // The width stays, and what is done to the text shows in it.
+        editor.set_object("Width", |o| {
+            if o.text_box().is_some_and(|text| text.widens) {
+                o.frame.width = Length::from_points(432);
+            }
+        });
         editor.edit_text_box(id, 0, None);
         editor.select_all();
         editor.replace_selection("Typing", text);
@@ -2084,7 +2092,9 @@ fn t132_s087_a_text_box_is_as_tall_as_its_text() {
             fits("two paragraphs");
             let two = held();
             assert_eq!(two.height > one.height, grows, "{surface}");
-            assert_eq!((two.x, two.y, two.width), (one.x, one.y, one.width));
+            assert_eq!((two.x, two.width), (one.x, one.width));
+            // On a slide it grows up and down (D-208).
+            assert_eq!(two.y < one.y, surface == "slide", "{surface}");
             // The height is part of what changed the text.
             editor.undo();
             editor.undo();
@@ -2155,8 +2165,96 @@ fn t132_s087_a_text_box_is_as_tall_as_its_text() {
     });
 }
 
-/// T132. A turned box that grows keeps its top left corner, and one in a
-/// group grows too.
+/// T132. A new box of a sheet and of a slide is as wide as its text, up to
+/// the width that Numbers and Keynote 16.0 give it, until its width is set
+/// (D-208).
+#[test]
+fn t132_a_new_text_box_is_as_wide_as_its_text() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_shape(NewShape::TextBox);
+            let id = last(editor);
+            let held = || {
+                let frame = editor.document().objects().get(id).unwrap().frame;
+                [frame.x, frame.width, frame.y, frame.height].map(Length::to_pt)
+            };
+            let lines = || {
+                find(&editor.state.borrow().layout, id)
+                    .unwrap()
+                    .1
+                    .lines
+                    .len()
+            };
+            let near = |a: f64, b: f64| (a - b).abs() < 0.1;
+            let new = held();
+            editor.replace_selection("Typing", "Some words side by side");
+            let wide = held();
+            assert!(near(wide[0], new[0]), "the left stays on a {surface}");
+            if surface == "page" {
+                assert_eq!(wide, new, "a page");
+                return;
+            }
+            assert!(wide[1] > new[1] * 2.0, "{new:?} {wide:?} on a {surface}");
+            assert_eq!(lines(), 1, "on a {surface}");
+
+            // An indent widens it too (AC-6 of B-125-text-panes).
+            editor.indent(false);
+            assert!(near(held()[1], wide[1] + 36.0), "on a {surface}");
+            assert_eq!(lines(), 1, "on a {surface}");
+            editor.undo();
+            editor.edit_text_box(id, 0, None);
+            editor.select_all();
+
+            // Past the widest, its lines break and it gets taller.
+            let slide = editor.document().page_setup().width.to_pt();
+            let widest = if surface == "slide" { slide } else { 500.0 };
+            editor.replace_selection("Typing", &" and more".repeat(80));
+            let full = held();
+            assert!(full[1] <= widest && full[1] > widest * 0.8, "{full:?}");
+            assert!(lines() > 1 && full[3] > wide[3] * 1.9, "{full:?}");
+            assert!(near(full[0], new[0]), "{full:?} on a {surface}");
+            let middle = |f: [f64; 4]| f[2] + f[3] / 2.0;
+            assert_eq!(near(full[2], wide[2]), surface == "sheet", "{surface}");
+            assert_eq!(near(middle(full), middle(wide)), surface == "slide");
+            editor.undo();
+            assert_eq!(held(), wide, "undo on a {surface}");
+
+            // The side of the alignment stays.
+            editor.edit_text_box(id, 0, None);
+            for (alignment, part) in [
+                (desk_model::Alignment::Center, 0.5),
+                (desk_model::Alignment::Right, 1.0),
+            ] {
+                editor.select_all();
+                editor.set_paragraph_attrs(
+                    "Align",
+                    &desk_model::ParaAttrs {
+                        alignment: Some(alignment),
+                        ..desk_model::ParaAttrs::default()
+                    },
+                );
+                let stays = |f: [f64; 4]| f[0] + f[1] * part;
+                let before = held();
+                editor.replace_selection("Typing", if part < 1.0 { "Few" } else { "Many words" });
+                assert!(near(stays(before), stays(held())), "{part} on a {surface}");
+                assert!(!near(before[1], held()[1]), "{part} on a {surface}");
+            }
+
+            // A width that is set stays.
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            editor.set_object("Width", |o| o.frame.width = Length::from_points(300));
+            assert_eq!(held()[1], 300.0, "on a {surface}");
+            editor.edit_text_box(id, 0, None);
+            editor.select_all();
+            editor.replace_selection("Typing", "I");
+            assert_eq!(held()[1], 300.0, "on a {surface}");
+        });
+    });
+}
+
+/// T132. A turned box that grows keeps its top left corner, or its middle on
+/// a slide, and one in a group grows too.
 #[test]
 fn t132_a_turned_box_and_one_in_a_group_grow_with_their_text() {
     crate::with_gtk(|| {
@@ -2169,7 +2267,12 @@ fn t132_a_turned_box_and_one_in_a_group_grow_with_their_text() {
             let corner = || {
                 let state = editor.state.borrow();
                 let (_, placed) = find(&state.layout, id).unwrap();
-                (placed.to_page(0.0, 0.0), placed.height)
+                let v = if surface == "slide" {
+                    placed.height / 2.0
+                } else {
+                    0.0
+                };
+                (placed.to_page(0.0, v), placed.height)
             };
             let write = |id: NodeId, text: &str| {
                 editor.edit_text_box(id, 0, None);

@@ -87,6 +87,7 @@ fn styled_objects(document: Document) -> Document {
             let words = Arc::from([Paragraph::new(edit.new_id(), normal)]);
             let mut words = TextBox::new(words, Length::from_pt(4.0));
             words.grows = true;
+            words.widens = true;
             let kinds = [
                 ObjectKind::Shape(Shape::Ellipse),
                 ObjectKind::Image(picture.clone()),

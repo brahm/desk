@@ -133,7 +133,7 @@ impl TextEditor {
     /// Sets the lines of the text of the selected boxes and shapes, and of
     /// the boxes linked with them, from top to bottom or across (PXV-41). A
     /// box as tall as its text stands on its side, for its lines to keep
-    /// their length (D-196).
+    /// their length (D-196), and keeps that length from then on.
     pub fn set_vertical_text(&self, on: bool) {
         let (ids, growing) = {
             let state = self.state.borrow();
@@ -159,6 +159,7 @@ impl TextEditor {
             }
             if let Some(text) = text_of(object) {
                 text.top_to_bottom = on;
+                text.widens = false;
                 if growing.contains(&object.id) {
                     let (width, height) = (object.frame.width, object.frame.height);
                     object.frame = super::growing::resized(

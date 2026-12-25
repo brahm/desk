@@ -1260,6 +1260,10 @@ pub struct TextBox {
     /// for a text box of Numbers and Keynote (T132). See
     /// [`crate::Document::grows`].
     pub grows: bool,
+    /// Whether the width of a box that grows follows the text too, as that
+    /// of a new one does until its width is set (T132). See
+    /// [`crate::Document::widest`].
+    pub widens: bool,
     /// Whether its lines run from top to bottom, from the right to the
     /// left, as Vertical Text of Pages, Numbers and Keynote sets them
     /// (PXV-41). In linked boxes, that of the first is that of all.
@@ -1297,6 +1301,7 @@ impl TextBox {
             next: None,
             thread: false,
             grows: false,
+            widens: false,
             top_to_bottom: false,
         }
     }
@@ -1312,6 +1317,22 @@ impl crate::Document {
             && matches!(&object.kind, ObjectKind::TextBox(text)
                 if text.grows && text.columns.count <= 1 && text.next.is_none())
             && !self.objects().boxes_before().contains_key(&object.id)
+    }
+
+    /// The widest that a box as wide as its text gets before its lines
+    /// break, as in Numbers and Keynote 16.0: 500 points on a sheet, and the
+    /// width of the slide. None for an object that keeps its width, as a box
+    /// with columns does.
+    pub fn widest(&self, object: &Object) -> Option<Length> {
+        let widens = (object.text_box())
+            .is_some_and(|text| text.widens && !text.top_to_bottom && text.columns.count < 2);
+        (widens && self.grows(object)).then(|| {
+            if self.is_presentation() {
+                self.page_setup().width
+            } else {
+                Length::from_points(500)
+            }
+        })
     }
 }
 

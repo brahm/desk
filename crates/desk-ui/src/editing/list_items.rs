@@ -213,7 +213,8 @@ impl TextEditor {
 
     /// The width of the narrowest column of the text that a command of
     /// paragraphs changes: that of the box being edited, those of the
-    /// selected objects, or that of the body.
+    /// selected objects, or that of the body. A box as wide as its text
+    /// counts as it can get.
     fn column_width(&self) -> Length {
         let format = self.format();
         let across = layout_width(&format.setup, &format.layout);
@@ -228,7 +229,7 @@ impl TextEditor {
         let boxes = objects
             .iter()
             .filter_map(|&id| find(layout, id))
-            .flat_map(|(_, placed)| desk_layout::text_columns(&placed))
+            .flat_map(|(_, placed)| desk_layout::text_columns(&placed.into_owned().widened()))
             .map(|(_, width)| f64::from(width))
             .reduce(f64::min);
         let body = columns

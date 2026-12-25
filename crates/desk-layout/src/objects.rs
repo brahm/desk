@@ -95,6 +95,10 @@ pub struct PlacedObject {
     pub(crate) numbers: PageNumbers,
     /// Whether its height follows its text (T132).
     pub grows: bool,
+    /// The widest that a box as wide as its text gets, and the size that
+    /// its text takes, the insets with it (T132).
+    pub(crate) widest: Option<f32>,
+    pub(crate) natural: Option<(f32, f32)>,
     /// A table laid out, from the top left corner of the frame (TAB-01).
     pub table: Option<Arc<crate::TableLayout>>,
     /// A chart laid out, from the top left corner of the frame (GRF-01).
@@ -279,6 +283,25 @@ impl PlacedObject {
         Some(bottom - self.y + text.inset.to_pt() as f32)
     }
 
+    /// The object as wide as its text can make it.
+    #[must_use]
+    pub fn widened(mut self) -> Self {
+        self.width = self.widest.unwrap_or(self.width);
+        self
+    }
+
+    /// The size that the text of a text box as wide as it takes, with the
+    /// inset around it; none for another object (T132).
+    pub fn size_of_text(&self) -> Option<(f32, f32)> {
+        self.natural
+    }
+
+    /// Notes whether its height and its width follow its text.
+    fn follow_text(&mut self, document: &Document) {
+        self.grows = document.grows(&self.object);
+        self.widest = document.widest(&self.object).map(|w| w.to_pt() as f32);
+    }
+
     /// Whether its lines run from top to bottom, turned on the page
     /// (PXV-41).
     pub fn is_turned(&self) -> bool {
@@ -366,6 +389,8 @@ impl PlacedObject {
             inline: Vec::new(),
             wraps: Arc::from([]),
             grows: false,
+            widest: None,
+            natural: None,
             numbers: PageNumbers::default(),
             table: None,
             chart: None,
@@ -1508,7 +1533,7 @@ pub fn place_object_text(
         for (placed, wraps) in page.objects.iter_mut().zip(wraps) {
             placed.wraps = wraps;
             placed.numbers = numbers;
-            placed.grows = document.grows(&placed.object);
+            placed.follow_text(document);
         }
     }
     for p in 0..layout.pages.len() {
@@ -1549,6 +1574,7 @@ pub fn place_object_text(
                     lay_out_text_within(document, object, system, 1);
                 }
                 placed.lines = lines;
+                placed.natural = natural_size(document, placed, &paragraphs, system);
             }
         }
     }
@@ -1574,7 +1600,7 @@ fn lay_out_text_within(
 ) {
     for child in &mut placed.children {
         child.numbers = placed.numbers;
-        child.grows = document.grows(&child.object);
+        child.follow_text(document);
         lay_out_text_within(document, child, system, depth);
     }
     match &placed.object.kind {
@@ -1630,6 +1656,7 @@ fn lay_out_text_within(
     };
     let paragraphs = text.paragraphs.clone();
     placed.lines = text_box_lines(document, placed, &paragraphs, system);
+    placed.natural = natural_size(document, placed, &paragraphs, system);
     if depth < NESTED_TEXT_DEPTH {
         placed.inline = text_objects(document, &paragraphs, &placed.lines, system);
         for object in &mut placed.inline {
@@ -1637,6 +1664,29 @@ fn lay_out_text_within(
             lay_out_text_within(document, object, system, depth + 1);
         }
     }
+}
+
+/// The size of a text box as wide as its longest line, which breaks at the
+/// widest that the box gets, and as tall as its text. None for a box that
+/// keeps its width.
+fn natural_size(
+    document: &Document,
+    placed: &PlacedObject,
+    paragraphs: &[desk_model::Paragraph],
+    system: &mut TextSystem,
+) -> Option<(f32, f32)> {
+    let widest = placed.widest?;
+    let mut wide = placed.clone().widened();
+    let (_, inner) = *text_columns(&wide).first()?;
+    wide.lines = text_box_lines(document, &wide, paragraphs, system);
+    // Each line has the column less its indents.
+    let longest = (wide.lines.iter())
+        .map(|placed| inner - placed.line.width + placed.line.advance)
+        .reduce(f32::max)?
+        .clamp(desk_text::MIN_SEGMENT_WIDTH, inner);
+    // A little more, for the last word of the line to fit again.
+    let width = (widest - inner + longest + 0.05).min(widest);
+    Some((width, wide.depth_of_text()?))
 }
 
 /// The lines of paragraphs laid out in a text box placed on a page, as if
