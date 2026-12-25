@@ -1713,6 +1713,49 @@ mod tests {
         });
     }
 
+    /// T147, S076 (B-169 AC-28, AC-29): with a cell selected, a special
+    /// character and a field are typed in it, and not in a text out of
+    /// sight; a cell has no page.
+    #[test]
+    fn t147_a_field_and_a_special_character_go_in_the_cell_selected() {
+        crate::with_gtk(|| {
+            use crate::editing::FieldKind;
+            for document in [
+                desk_model::Document::new_spreadsheet("Sheet", "Table"),
+                desk_model::Document::new_word_processing(),
+            ] {
+                let view = crate::view::DocumentView::new();
+                let window = gtk::Window::builder().child(view.widget()).build();
+                let editor = TextEditor::new(&view, document);
+                window.present();
+                if !editor.is_spreadsheet() {
+                    editor.insert_table();
+                }
+                let id = editor.document().objects().iter().next().unwrap().id;
+                editor.set_file_name("Plan.ods");
+                let texts = || -> Vec<String> {
+                    let document = editor.document();
+                    document.body().iter().map(|p| p.text()).collect()
+                };
+                let typed = |row, insert: &dyn Fn()| {
+                    editor.select_cell(id, (row, 1));
+                    let body = texts();
+                    insert();
+                    editor.close_cell_editor(true);
+                    assert_eq!(texts(), body);
+                    editor.select_cell(id, (row, 1));
+                    let (table, _) = editor.table_selection().unwrap();
+                    table.source_text(row, 1, &editor.locale())
+                };
+                let field = |kind| editor.insert_field(editor.new_field(kind));
+                assert_eq!(typed(1, &|| editor.type_text("é")), "é");
+                assert_eq!(typed(2, &|| field(FieldKind::FileName)), "Plan.ods");
+                assert_ne!(typed(3, &|| field(FieldKind::Date)), "");
+                window.destroy();
+            }
+        });
+    }
+
     /// T093 (B-169 AC-16): typing in a cell that links, and an address typed.
     #[test]
     fn t093_the_link_of_a_cell_goes_with_its_text() {

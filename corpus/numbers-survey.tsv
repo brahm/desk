@@ -112,11 +112,11 @@ NS-0078	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/
 NS-0079	Edit	Start Dictation…	-	Out	T150	-	-	-	out	rule	-	-
 NS-0080	Edit	Emoji & Symbols	Globe	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
 NS-0081	Insert	Sheet	Shift-Cmd-N	In	NTAB-02 T038	mapped	T1	Insert > Sheet; the + of the bottom bar > Blank Sheet	differs	screen	B-136	No key: Shift+Ctrl+N is a new window in GNOME (D-022), and the list of shortcuts names no other key for a sheet
-NS-0082	Insert	Line Break	-	In	NCEL-02 T140	mapped	C3	-	planned	rule	-	-
+NS-0082	Insert	Line Break	-	In	NCEL-02 T140	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
 NS-0083	Insert	Column Break	-	In	NVMI-03 T142	mapped	C3	-	planned	rule	-	-
-NS-0084	Insert	Page Number	-	In	NOBJ-05 T147	mapped	C3	-	planned	rule	-	-
-NS-0085	Insert	Page Count	-	In	NOBJ-05 T147	mapped	C3	-	planned	rule	-	-
-NS-0086	Insert	Date & Time	-	In	NOBJ-05 T147	mapped	C3	-	planned	rule	-	-
+NS-0084	Insert	Page Number	-	In	NOBJ-05 T147	mapped	C3	Search Commands > Page Number	by decision	test	-	The approved Insert menu draws no such item (B-169 AC-29)
+NS-0085	Insert	Page Count	-	In	NOBJ-05 T147	mapped	C3	Search Commands > Page Count	by decision	test	-	The approved Insert menu draws no such item (B-169 AC-29)
+NS-0086	Insert	Date & Time	-	In	NOBJ-05 T147	mapped	C3	Insert > Date and Time	same	test	-	B-169 AC-29
 NS-0087	Insert	Table > Headers, Basic, Plain, Sums, Checklist	-	In	NTAB-05 T051	mapped	C4	The Table button opens the six table styles of the document, and each puts a table of 10 rows by 5 columns with one header row and one header column	differs	test	B-136	Numbers has five kinds, all of 10 rows by 5 columns: Headers (1 header column, 1 header row), Basic (1 header row), Plain (no header), Sums (1, 1 and 1 footer row) and Checklist (1 header row and a narrow first column of checkboxes); Desk has the first alone
 NS-0088	Insert	Table > Stocks	-	Out	T091	-	-	-	out	rule	-	A table of stock quotes, which needs the network
 NS-0089	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	NGRF-01 NXVI-46 T116 T117	added	C5	The Chart button puts a chart in the colors chosen; Format > Chart > Type has the kinds	moved	test	-	In a narrow window Insert > Chart lists the 26 kinds
@@ -642,7 +642,7 @@ NS-0586	Toolbar	Super Resolution button	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0587	Toolbar	Content Hub button	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
 NS-0588	Toolbar	Table button: a popover of six kinds a page (headers of row and column; header row; no header; headers and footer; checklist; stocks) and six pages of colours	-	In	NTAB-05 NINT-07 T051	mapped	C4	The Table button opens the six styles, and each puts a table of 10 rows by 5 columns	differs	screen	B-136	No kinds with other headers in the popover of Desk, and one page of colors
 NS-0589	Toolbar	Chart button: a popover with the tabs 2D, 3D and Interactive, the kinds of each and six pages of colours	-	In	NGRF-01 NGRF-03 T116 T117	mapped	C5	The Chart button is there and inactive	planned	rule	-	-
-NS-0590	Toolbar	Text button: puts a text box	-	In	NOBJ-02 T132	mapped	C3	The Text Box button is there and inactive	planned	rule	-	-
+NS-0590	Toolbar	Text button: puts a text box	-	In	NOBJ-02 T132	mapped	C3	Text Box button	same	test	-	Inserts a box ready to type in, on the sheet
 NS-0591	Toolbar	Shape button: a popover with Text, a line and a curve; nine basic shapes; Draw with Pen	-	In	NOBJ-10 T160 T161	mapped	C2	The Shape button: Search Shapes, Categories, the shapes of the library, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)
 NS-0592	Toolbar	Shape button: Generate Shape and Browse Content Hub	-	Out	T159 T199	-	-	-	out	rule	-	New in 16.0
 NS-0593	Toolbar	The library of shapes by category, with search, that 15.4 had in this popover	-	Out	T160 T199	-	-	-	out	rule	-	In 16.0 the library is in the Content Hub, which needs an Apple Account and the network; Desk keeps a library of its own shapes (T160)
@@ -1495,20 +1495,20 @@ NS-1421	Keys: General	Redo the last action	Shift-Cmd-Z	In	NDOC-08 T019	mapped	B1
 NS-1422	Keys: General	Quit Numbers	Cmd-Q	In	NGNM-11 T001	mapped	C1	Ctrl+Q	same	presence	B-144	Listed in Keyboard Shortcuts; not run
 NS-1423	Keys: General	Quit Numbers and keep windows open	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	Resume of macOS, which reopens the windows at the next start
 NS-1424	Keys: General	Select one of the first seven sheets	Cmd-1 through Cmd-7	In	NXVI-11 T038	added	T1	-	planned	rule	-	Alt+1 to Alt+9 choose a document in Desk
-NS-1425	Keys: Moving in text	Move one character to the left	Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1426	Keys: Moving in text	Move one character to the right	Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
+NS-1425	Keys: Moving in text	Move one character to the left	Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Left	same	test	-	B-169 AC-27
+NS-1426	Keys: Moving in text	Move one character to the right	Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Right	same	test	-	B-169 AC-27
 NS-1427	Keys: Moving in text	Move one character backward (works for left-to-right and right-to-left text)	Ctrl-B	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1428	Keys: Moving in text	Move one character forward (works for left-to-right and right-to-left text)	Ctrl-F	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
-NS-1429	Keys: Moving in text	Move to the line above	Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1430	Keys: Moving in text	Move to the line below	Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1431	Keys: Moving in text	Move to the beginning of the current or previous word	Option-Left Arrow or Ctrl-Option-B	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1432	Keys: Moving in text	Move to the end of the current or next word	Option-Right Arrow or Ctrl-Option-F	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1433	Keys: Moving in text	Move to the beginning of the current text area	Cmd-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1434	Keys: Moving in text	Move to the bottom of the current text area	Cmd-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1435	Keys: Moving in text	Move to the beginning of the current line	Cmd-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1436	Keys: Moving in text	Move to the end of the current line	Cmd-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1437	Keys: Moving in text	Move to the beginning of the current paragraph	Option-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1438	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
+NS-1429	Keys: Moving in text	Move to the line above	Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Up	same	test	-	B-169 AC-27
+NS-1430	Keys: Moving in text	Move to the line below	Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Down	same	test	-	B-169 AC-27
+NS-1431	Keys: Moving in text	Move to the beginning of the current or previous word	Option-Left Arrow or Ctrl-Option-B	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Left	same	test	-	B-169 AC-27
+NS-1432	Keys: Moving in text	Move to the end of the current or next word	Option-Right Arrow or Ctrl-Option-F	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Right	same	test	-	B-169 AC-27
+NS-1433	Keys: Moving in text	Move to the beginning of the current text area	Cmd-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Home	same	test	-	B-169 AC-27
+NS-1434	Keys: Moving in text	Move to the bottom of the current text area	Cmd-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+End	same	test	-	B-169 AC-27
+NS-1435	Keys: Moving in text	Move to the beginning of the current line	Cmd-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Home	same	test	-	B-169 AC-27
+NS-1436	Keys: Moving in text	Move to the end of the current line	Cmd-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	End	same	test	-	B-169 AC-27
+NS-1437	Keys: Moving in text	Move to the beginning of the current paragraph	Option-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Up or Alt+Up	same	test	-	B-169 AC-27
+NS-1438	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Down or Alt+Down	same	test	-	B-169 AC-27
 NS-1439	Keys: Moving in text	Find the selected item in the spreadsheet	Cmd-E with the Find window open	In	NOBJ-08 T173	mapped	C3	Ctrl+E	same	test	-	-
 NS-1440	Keys: Moving in text	Jump to a selection in a spreadsheet	Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+J	same	test	-	-
 NS-1441	Keys: Moving in text	Scroll up the sheet	Page Up	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
@@ -1517,24 +1517,24 @@ NS-1443	Keys: Moving in text	Scroll to the beginning of the sheet	Home or Fn-Up 
 NS-1444	Keys: Moving in text	Scroll to the end of the sheet	End or Fn-Down Arrow	In	NINT-02 NGNM-11 T014	mapped	B1	The same keys	same	code	-	Read in the code (editing.rs); not run
 NS-1445	Keys: Moving in text	Center the insertion point in the app window	Ctrl-L	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1446	Keys: Moving in text	Move down a page	Ctrl-V	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
-NS-1447	Keys: Selecting text	Select one or more characters	Click in front of the first character and drag across the characters you want to select	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1448	Keys: Selecting text	Select a word	Double-click the word	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1449	Keys: Selecting text	Select a paragraph	Triple-click in the paragraph	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1450	Keys: Selecting text	Select all objects and text	Cmd-A	In	NTAB-13 T074	mapped	C4	-	planned	rule	-	-
+NS-1447	Keys: Selecting text	Select one or more characters	Click in front of the first character and drag across the characters you want to select	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	drag over the text	same	screen	-	Seen on a text box: B-169 AC-27
+NS-1448	Keys: Selecting text	Select a word	Double-click the word	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	double click	same	screen	-	Seen on a text box: B-169 AC-27
+NS-1449	Keys: Selecting text	Select a paragraph	Triple-click in the paragraph	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	triple click	same	screen	-	Seen on a text box: B-169 AC-27
+NS-1450	Keys: Selecting text	Select all objects and text	Cmd-A	In	NTAB-13 T074	mapped	C4	Ctrl+A	same	test	-	B-169 AC-27
 NS-1451	Keys: Selecting text	Deselect all objects and text	Shift-Cmd-A	In	NVMI-01 T019	mapped	B1	Shift+Ctrl+A	same	test	-	-
-NS-1452	Keys: Selecting text	Extend the text selection	Click in the text, then Shift-click in another location in the text	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1453	Keys: Selecting text	Extend the selection one character to the right	Shift-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1454	Keys: Selecting text	Extend the selection one character to the left	Shift-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1455	Keys: Selecting text	Extend the selection to the end of the current word, then to the end of subsequent words	Option-Shift-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1456	Keys: Selecting text	Extend the selection to the beginning of the current word	Option-Shift-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1457	Keys: Selecting text	Extend the selection to the end of the current line	Shift-Cmd-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1458	Keys: Selecting text	Extend the selection to the beginning of the current line	Shift-Cmd-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1459	Keys: Selecting text	Extend the selection to the line above	Shift-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1460	Keys: Selecting text	Extend the selection to the line below	Shift-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1461	Keys: Selecting text	Extend the selection to the beginning of the current paragraph	Option-Shift-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1462	Keys: Selecting text	Extend the selection to the end of the current paragraph	Option-Shift-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1463	Keys: Selecting text	Extend the selection to the beginning of the text	Shift-Cmd-Up Arrow or Shift-Home	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
-NS-1464	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	-	planned	rule	-	-
+NS-1452	Keys: Selecting text	Extend the text selection	Click in the text, then Shift-click in another location in the text	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+click	same	screen	-	Seen on a text box: B-169 AC-27
+NS-1453	Keys: Selecting text	Extend the selection one character to the right	Shift-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+Right	same	test	-	B-169 AC-27
+NS-1454	Keys: Selecting text	Extend the selection one character to the left	Shift-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+Left	same	test	-	B-169 AC-27
+NS-1455	Keys: Selecting text	Extend the selection to the end of the current word, then to the end of subsequent words	Option-Shift-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Right	same	test	-	B-169 AC-27
+NS-1456	Keys: Selecting text	Extend the selection to the beginning of the current word	Option-Shift-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Left	same	test	-	B-169 AC-27
+NS-1457	Keys: Selecting text	Extend the selection to the end of the current line	Shift-Cmd-Right Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+End	same	test	-	B-169 AC-27
+NS-1458	Keys: Selecting text	Extend the selection to the beginning of the current line	Shift-Cmd-Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+Home	same	test	-	B-169 AC-27
+NS-1459	Keys: Selecting text	Extend the selection to the line above	Shift-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+Up	same	test	-	B-169 AC-27
+NS-1460	Keys: Selecting text	Extend the selection to the line below	Shift-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Shift+Down	same	test	-	B-169 AC-27
+NS-1461	Keys: Selecting text	Extend the selection to the beginning of the current paragraph	Option-Shift-Up Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Up or Alt+Shift+Up	same	test	-	B-169 AC-27
+NS-1462	Keys: Selecting text	Extend the selection to the end of the current paragraph	Option-Shift-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Down or Alt+Shift+Down	same	test	-	B-169 AC-27
+NS-1463	Keys: Selecting text	Extend the selection to the beginning of the text	Shift-Cmd-Up Arrow or Shift-Home	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Home	same	test	-	B-169 AC-27
+NS-1464	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+End	same	test	-	B-169 AC-27
 NS-1465	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1466	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1467	Keys: Formatting text	Show the Fonts window	Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Ctrl+T is a new document in Desk (D-022)
@@ -1542,10 +1542,10 @@ NS-1468	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012
 NS-1469	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
 NS-1470	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
 NS-1471	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
-NS-1472	Keys: Formatting text	Delete the previous character or selection	Delete or Ctrl-H	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	Ctrl-H is an Emacs key of macOS
-NS-1473	Keys: Formatting text	Delete the next character or selection	Forward Delete or Ctrl-D	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	Ctrl-D is an Emacs key of macOS
-NS-1474	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
-NS-1475	Keys: Formatting text	Delete the word after the insertion point	Option-Forward Delete	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
+NS-1472	Keys: Formatting text	Delete the previous character or selection	Delete or Ctrl-H	In	NCEL-01 T080	mapped	C4	Backspace	same	test	-	B-169 AC-27
+NS-1473	Keys: Formatting text	Delete the next character or selection	Forward Delete or Ctrl-D	In	NCEL-01 T080	mapped	C4	Delete	same	test	-	B-169 AC-27
+NS-1474	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	NCEL-01 T080	mapped	C4	Ctrl+Backspace	same	test	-	B-169 AC-27
+NS-1475	Keys: Formatting text	Delete the word after the insertion point	Option-Forward Delete	In	NCEL-01 T080	mapped	C4	Ctrl+Delete	same	test	-	B-169 AC-27
 NS-1476	Keys: Formatting text	Delete the text between the insertion point and the next paragraph break	Ctrl-K	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1477	Keys: Formatting text	Make the font size bigger	Cmd-+	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	Ctrl++ zooms in Desk (D-022)
 NS-1478	Keys: Formatting text	Make the font size smaller	Cmd--	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	Ctrl+− zooms in Desk (D-022)
@@ -1564,18 +1564,18 @@ NS-1490	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	NEST-04 T
 NS-1491	Keys: Formatting text	Paste the selection	Cmd-V	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1492	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
 NS-1493	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	-	planned	rule	-	-
-NS-1494	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
+NS-1494	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+click and drag	same	screen	-	Seen on a text box: B-169 AC-27
 NS-1495	Keys: Formatting text	Insert a nonbreaking space	Option-Space bar	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
-NS-1496	Keys: Formatting text	Insert a line break (soft return)	Shift-Return	In	NCEL-02 T140	mapped	C3	-	planned	rule	-	-
-NS-1497	Keys: Formatting text	Insert a paragraph break	Option-Return	In	NCEL-02 T140	mapped	C3	-	planned	rule	-	-
+NS-1496	Keys: Formatting text	Insert a line break (soft return)	Shift-Return	In	NCEL-02 T140	mapped	C3	Shift+Return	same	test	-	B-169 AC-27
+NS-1497	Keys: Formatting text	Insert a paragraph break	Option-Return	In	NCEL-02 T140	mapped	C3	Return	same	test	-	B-169 AC-27
 NS-1498	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
-NS-1499	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
+NS-1499	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	NOBJ-07 T146	mapped	C3	Ctrl+.	same	test	-	GNOME key (D-022); B-169 AC-28
 NS-1500	Keys: Formatting text	Transpose the characters on either side of the insertion point	Ctrl-T	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1501	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	A key from F1 to F8 given to the style	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-1502	Keys: Formatting text	Insert the current time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
 NS-1503	Keys: Formatting text	Insert the current date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
-NS-1504	Keys: Find, comments, spelling	Delete the previous character or selection	Delete	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
-NS-1505	Keys: Find, comments, spelling	Delete the next character or selection	Fn-Delete or Forward Delete	In	NCEL-01 T080	mapped	C4	-	planned	rule	-	-
+NS-1504	Keys: Find, comments, spelling	Delete the previous character or selection	Delete	In	NCEL-01 T080	mapped	C4	Backspace	same	test	-	B-169 AC-27
+NS-1505	Keys: Find, comments, spelling	Delete the next character or selection	Fn-Delete or Forward Delete	In	NCEL-01 T080	mapped	C4	Delete	same	test	-	B-169 AC-27
 NS-1506	Keys: Find, comments, spelling	Find	Cmd-F	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+F	same	test	-	-
 NS-1507	Keys: Find, comments, spelling	Find next (while in the Find window)	Cmd-G	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+G	same	test	-	-
 NS-1508	Keys: Find, comments, spelling	Find previous (while in the Find window)	Shift-Cmd-G	In	NOBJ-08 NGNM-11 T173	mapped	C3	Shift+Ctrl+G	same	test	-	-

@@ -88,7 +88,7 @@ KS-0051	Edit	Paste Formula Results	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	
 KS-0052	Edit	Delete	-	In	KSLD-05 S048	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0053	Edit	Clear All	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0054	Edit	Duplicate Selection	Cmd-D	In	KSLD-01 S048 S110	mapped	S1 C2	Context menu and Search Commands > Duplicate (Ctrl+D); Duplicate Slide in the menu of the slide	same	test	-	tests/ui/slides.py and the tests of editing/copies.rs
-KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in the context menu and in Search Commands	planned	rule	-	-
+KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in the context menu and in Search Commands	same	test	-	B-169 AC-27
 KS-0056	Edit	Deselect All	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Deselect All (Shift+Ctrl+A), in the context menu and in Search Commands	same	screen	-	-
 KS-0057	Edit	Select Parent	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Read in Portuguese on the screen and named by the same command of Numbers; inactive with nothing selected. Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0058	Edit	Remove Highlights and Comments	-	In	KSLD-14 KXVI-14 S158 S160	added	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
@@ -116,8 +116,8 @@ KS-0079	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	
 KS-0080	Edit	Speech > Start Speaking, Stop Speaking	Option-Shift-Cmd-S	NA	S185	-	-	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads Desk (KGNM-04)
 KS-0081	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/a	rule	-	Submenu of macOS
 KS-0082	Edit	Start Dictation…	-	Out	S077	-	-	-	out	rule	-	-
-KS-0083	Edit	Emoji & Symbols	Globe	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.)	planned	rule	-	-
-KS-0084	Insert	Line Break	-	In	KTXT-12 S063	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0083	Edit	Emoji & Symbols	Globe	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.)	same	test	-	B-169 AC-28
+KS-0084	Insert	Line Break	-	In	KTXT-12 S063	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
 KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	The Table button and Insert > Table put one kind of table	planned	rule	-	-
 KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button opens six chart styles	planned	rule	-	-
@@ -962,7 +962,7 @@ KS-0925	Guide: position and style of objects	Move and edit objects using the obj
 KS-0926	Guide: position and style of objects	Add linked objects to make your presentation interactive	-	In	KLNK-01 KLNK-04 KLNK-07 S202	mapped	C3	Link pane of the Arrange tab	same	test	-	B-169 AC-8 to AC-13
 KS-0927	Guide: text	Select text; Add text; Copy and paste text	-	In	KTXT-05 KTXT-12 KOBJ-05 S063 S085	mapped	C3	-	planned	rule	-	-
 KS-0928	Guide: text	Use dictation to enter text	-	Out	S077	-	-	-	out	rule	-	-
-KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	C3	-	planned	rule	-	-
+KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.), and the Compose key	same	test	-	B-169 AC-28
 KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-
 KS-0931	Guide: text	Use phonetic guides	-	In	KXVI-27 S080	added	C3	-	planned	rule	-	-
 KS-0932	Guide: text	Use bidirectional text	-	In	KGNM-08 S080	mapped	C3	-	planned	rule	-	-
@@ -1088,48 +1088,48 @@ KS-1051	Keys: General	Undo the last action	Cmd-Z	In	KDOC-13 S016	mapped	B1	Ctrl+
 KS-1052	Keys: General	Redo the last action	Shift-Cmd-Z	In	KDOC-13 S016	mapped	B1	Shift+Ctrl+Z	same	screen	-	-
 KS-1053	Keys: General	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q	same	test	-	-
 KS-1054	Keys: General	Quit Keynote and keep windows open	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	Window management of macOS
-KS-1055	Keys: Moving in text	Move one character to the left	Left Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1056	Keys: Moving in text	Move one character to the right	Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1057	Keys: Moving in text	Move one character backward (works for left-to-right and right-to-left text)	Ctrl-B	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1058	Keys: Moving in text	Move one character forward (works for left-to-right and right-to-left text)	Ctrl-F	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1059	Keys: Moving in text	Move to the line above	Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1060	Keys: Moving in text	Move to the line below	Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1061	Keys: Moving in text	Move to the beginning of the current or previous word	Option-Left Arrow or Ctrl-Option-B	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1062	Keys: Moving in text	Move to the end of the current or next word	Option-Right Arrow or Ctrl-Option-F	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1063	Keys: Moving in text	Move to the beginning of the current text area	Cmd-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1064	Keys: Moving in text	Move to the bottom of the current text area	Cmd-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1065	Keys: Moving in text	Move to the beginning of the current line	Cmd-Left Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1066	Keys: Moving in text	Move to the end of the current line	Cmd-Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1067	Keys: Moving in text	Move to the beginning of the current paragraph	Option-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1068	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
+KS-1055	Keys: Moving in text	Move one character to the left	Left Arrow	In	KTXT-12 S063	mapped	C3	Left	same	test	-	B-169 AC-27
+KS-1056	Keys: Moving in text	Move one character to the right	Right Arrow	In	KTXT-12 S063	mapped	C3	Right	same	test	-	B-169 AC-27
+KS-1057	Keys: Moving in text	Move one character backward (works for left-to-right and right-to-left text)	Ctrl-B	In	KTXT-12 S063	mapped	C3	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
+KS-1058	Keys: Moving in text	Move one character forward (works for left-to-right and right-to-left text)	Ctrl-F	In	KTXT-12 S063	mapped	C3	-	n/a	rule	-	Emacs key of macOS; Ctrl+F is Find in Desk
+KS-1059	Keys: Moving in text	Move to the line above	Up Arrow	In	KTXT-12 S063	mapped	C3	Up	same	test	-	B-169 AC-27
+KS-1060	Keys: Moving in text	Move to the line below	Down Arrow	In	KTXT-12 S063	mapped	C3	Down	same	test	-	B-169 AC-27
+KS-1061	Keys: Moving in text	Move to the beginning of the current or previous word	Option-Left Arrow or Ctrl-Option-B	In	KTXT-12 S063	mapped	C3	Ctrl+Left	same	test	-	B-169 AC-27
+KS-1062	Keys: Moving in text	Move to the end of the current or next word	Option-Right Arrow or Ctrl-Option-F	In	KTXT-12 S063	mapped	C3	Ctrl+Right	same	test	-	B-169 AC-27
+KS-1063	Keys: Moving in text	Move to the beginning of the current text area	Cmd-Up Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Home	same	test	-	B-169 AC-27
+KS-1064	Keys: Moving in text	Move to the bottom of the current text area	Cmd-Down Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+End	same	test	-	B-169 AC-27
+KS-1065	Keys: Moving in text	Move to the beginning of the current line	Cmd-Left Arrow	In	KTXT-12 S063	mapped	C3	Home	same	test	-	B-169 AC-27
+KS-1066	Keys: Moving in text	Move to the end of the current line	Cmd-Right Arrow	In	KTXT-12 S063	mapped	C3	End	same	test	-	B-169 AC-27
+KS-1067	Keys: Moving in text	Move to the beginning of the current paragraph	Option-Up Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Up or Alt+Up	same	test	-	B-169 AC-27
+KS-1068	Keys: Moving in text	Move to the end of the current paragraph	Option-Down Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Down or Alt+Down	same	test	-	B-169 AC-27
 KS-1069	Keys: Moving in text	Find the selected item in the presentation	Cmd-E	In	KTXT-11 S163	mapped	C3	Ctrl+E	same	test	-	-
 KS-1070	Keys: Moving in text	Jump to a selection in a presentation	Cmd-J	In	KTXT-11 S163	mapped	C3	Ctrl+J	same	test	-	-
-KS-1071	Keys: Moving in text	Scroll to the beginning of the slide	Home or Fn-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1072	Keys: Moving in text	Scroll to the end of the slide	End or Fn-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1073	Keys: Moving in text	Center the insertion point in the app window	Ctrl-L	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
+KS-1071	Keys: Moving in text	Scroll to the beginning of the slide	Home or Fn-Up Arrow	In	KTXT-12 S063	mapped	C3	-	by decision	rule	-	Home is the start of the line in GNOME (D-022); Ctrl+Home goes to the start and takes the cursor
+KS-1072	Keys: Moving in text	Scroll to the end of the slide	End or Fn-Down Arrow	In	KTXT-12 S063	mapped	C3	-	by decision	rule	-	End is the end of the line in GNOME (D-022); Ctrl+End goes to the end and takes the cursor
+KS-1073	Keys: Moving in text	Center the insertion point in the app window	Ctrl-L	In	KTXT-12 S063	mapped	C3	Ctrl+J	n/a	rule	-	Emacs key of macOS; Jump to the selection (Ctrl+J) shows the cursor
 KS-1074	Keys: Moving in text	Move to the next slide	Fn-Down Arrow or Page Down	In	KINT-11 S047	mapped	done	Page Down; View > Next Slide	same	test	-	-
 KS-1075	Keys: Moving in text	Move to the previous slide	Fn-Up Arrow or Page Up	In	KINT-11 S047	mapped	done	Page Up; View > Previous Slide	same	test	-	-
 KS-1076	Keys: Moving in text	Move to the first slide	Fn-Left Arrow or Home	In	KINT-11 S047	mapped	done	Home; View > First Slide	same	test	-	-
 KS-1077	Keys: Moving in text	Move to the last slide	Fn-Right Arrow or End	In	KINT-11 S047	mapped	done	End; View > Last Slide	same	test	-	-
 KS-1078	Keys: Moving in text	Go to a specific slide	Ctrl-Cmd-G	In	KINT-11 S047	mapped	done	Ctrl+Shift+J; View > Go to Slide	same	test	-	Ctrl+Alt+G is Group in Desk (D-102)
-KS-1079	Keys: Selecting text	Select one or more characters	Click in front of the first character and drag across the characters you want to select	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1080	Keys: Selecting text	Select a word	Double-click the word	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1081	Keys: Selecting text	Select a paragraph	Triple-click in the paragraph	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1082	Keys: Selecting text	Select all objects and text	Cmd-A	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
+KS-1079	Keys: Selecting text	Select one or more characters	Click in front of the first character and drag across the characters you want to select	In	KTXT-12 S063	mapped	C3	drag over the text	same	screen	-	Seen on a text box: B-169 AC-27
+KS-1080	Keys: Selecting text	Select a word	Double-click the word	In	KTXT-12 S063	mapped	C3	double click	same	screen	-	Seen on a text box: B-169 AC-27
+KS-1081	Keys: Selecting text	Select a paragraph	Triple-click in the paragraph	In	KTXT-12 S063	mapped	C3	triple click	same	screen	-	Seen on a text box: B-169 AC-27
+KS-1082	Keys: Selecting text	Select all objects and text	Cmd-A	In	KTXT-12 S063	mapped	C3	Ctrl+A	same	test	-	B-169 AC-27
 KS-1083	Keys: Selecting text	Deselect all objects and text	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Shift+Ctrl+A	same	screen	-	-
-KS-1084	Keys: Selecting text	Extend the text selection	Click in the text, then Shift-click in another location in the text	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1085	Keys: Selecting text	Extend the selection one character to the right	Shift-Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1086	Keys: Selecting text	Extend the selection one character to the left	Shift-Left Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1087	Keys: Selecting text	Extend the selection to the end of the current word, then to the end of subsequent words	Option-Shift-Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1088	Keys: Selecting text	Extend the selection to the beginning of the current word	Option-Shift-Left Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1089	Keys: Selecting text	Extend the selection to the end of the current line	Shift-Cmd-Right Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1090	Keys: Selecting text	Extend the selection to the beginning of the current line	Shift-Cmd-Left Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1091	Keys: Selecting text	Extend the selection to the line above	Shift-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1092	Keys: Selecting text	Extend the selection to the line below	Shift-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1093	Keys: Selecting text	Extend the selection to the beginning of the current paragraph	Option-Shift-Up Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1094	Keys: Selecting text	Extend the selection to the end of the current paragraph	Option-Shift-Down Arrow	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1095	Keys: Selecting text	Extend the selection to the beginning of the text	Shift-Cmd-Up Arrow or Shift-Home	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1096	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
+KS-1084	Keys: Selecting text	Extend the text selection	Click in the text, then Shift-click in another location in the text	In	KTXT-12 S063	mapped	C3	Shift+click	same	screen	-	Seen on a text box: B-169 AC-27
+KS-1085	Keys: Selecting text	Extend the selection one character to the right	Shift-Right Arrow	In	KTXT-12 S063	mapped	C3	Shift+Right	same	test	-	B-169 AC-27
+KS-1086	Keys: Selecting text	Extend the selection one character to the left	Shift-Left Arrow	In	KTXT-12 S063	mapped	C3	Shift+Left	same	test	-	B-169 AC-27
+KS-1087	Keys: Selecting text	Extend the selection to the end of the current word, then to the end of subsequent words	Option-Shift-Right Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Right	same	test	-	B-169 AC-27
+KS-1088	Keys: Selecting text	Extend the selection to the beginning of the current word	Option-Shift-Left Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Left	same	test	-	B-169 AC-27
+KS-1089	Keys: Selecting text	Extend the selection to the end of the current line	Shift-Cmd-Right Arrow	In	KTXT-12 S063	mapped	C3	Shift+End	same	test	-	B-169 AC-27
+KS-1090	Keys: Selecting text	Extend the selection to the beginning of the current line	Shift-Cmd-Left Arrow	In	KTXT-12 S063	mapped	C3	Shift+Home	same	test	-	B-169 AC-27
+KS-1091	Keys: Selecting text	Extend the selection to the line above	Shift-Up Arrow	In	KTXT-12 S063	mapped	C3	Shift+Up	same	test	-	B-169 AC-27
+KS-1092	Keys: Selecting text	Extend the selection to the line below	Shift-Down Arrow	In	KTXT-12 S063	mapped	C3	Shift+Down	same	test	-	B-169 AC-27
+KS-1093	Keys: Selecting text	Extend the selection to the beginning of the current paragraph	Option-Shift-Up Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Up or Alt+Shift+Up	same	test	-	B-169 AC-27
+KS-1094	Keys: Selecting text	Extend the selection to the end of the current paragraph	Option-Shift-Down Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Down or Alt+Shift+Down	same	test	-	B-169 AC-27
+KS-1095	Keys: Selecting text	Extend the selection to the beginning of the text	Shift-Cmd-Up Arrow or Shift-Home	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Home	same	test	-	B-169 AC-27
+KS-1096	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+End	same	test	-	B-169 AC-27
 KS-1097	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1098	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	KTXT-04 KXVI-29 S093	added	C3	-	planned	rule	-	-
 KS-1099	Keys: Formatting text	Show the Fonts window	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands	moved	screen	-	Ctrl+T opens a document in GNOME (D-022)
@@ -1137,11 +1137,11 @@ KS-1100	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007
 KS-1101	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B	planned	rule	-	-
 KS-1102	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	KTXT-02 S064	mapped	C3	Ctrl+I	planned	rule	-	-
 KS-1103	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	KTXT-02 S064	mapped	C3	Ctrl+U	planned	rule	-	-
-KS-1104	Keys: Formatting text	Delete the previous character or selection	Delete	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-1105	Keys: Formatting text	Delete the next character or selection	Fn-Delete or Forward Delete	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-1106	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	KTXT-12 S063	mapped	C3	Ctrl+Backspace	planned	rule	-	-
-KS-1107	Keys: Formatting text	Delete the word after the insertion point	Option-Forward Delete	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
-KS-1108	Keys: Formatting text	Delete the text between the insertion point and the next paragraph break	Ctrl-K	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
+KS-1104	Keys: Formatting text	Delete the previous character or selection	Delete	In	KTXT-02 S064	mapped	C3	Backspace	same	test	-	B-169 AC-27
+KS-1105	Keys: Formatting text	Delete the next character or selection	Fn-Delete or Forward Delete	In	KTXT-02 S064	mapped	C3	Delete	same	test	-	B-169 AC-27
+KS-1106	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	KTXT-12 S063	mapped	C3	Ctrl+Backspace	same	test	-	B-169 AC-27
+KS-1107	Keys: Formatting text	Delete the word after the insertion point	Option-Forward Delete	In	KTXT-02 S064	mapped	C3	Ctrl+Delete	same	test	-	B-169 AC-27
+KS-1108	Keys: Formatting text	Delete the text between the insertion point and the next paragraph break	Ctrl-K	In	KTXT-02 S064	mapped	C3	-	n/a	rule	-	Emacs key of macOS (D-022)
 KS-1109	Keys: Formatting text	Make the font size bigger	Cmd-Plus Sign (+)	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
 KS-1110	Keys: Formatting text	Make the font size smaller	Cmd-Minus Sign (-)	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
 KS-1111	Keys: Formatting text	Decrease the space between selected characters	Option-Cmd-Left Bracket ([)	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-
@@ -1163,12 +1163,12 @@ KS-1126	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	KOBJ-05 S
 KS-1127	Keys: Formatting text	Paste the selection	Cmd-V	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
 KS-1128	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+V	planned	rule	-	-
 KS-1129	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	Shift+Ctrl+V	planned	rule	-	-
-KS-1130	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
+KS-1130	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	KTXT-12 S063	mapped	C3	Ctrl+click and drag	same	screen	-	Seen on a text box: B-169 AC-27
 KS-1131	Keys: Formatting text	Insert a nonbreaking space	Option-Space bar	In	KTXT-12 S076	mapped	C3	-	planned	rule	-	-
-KS-1132	Keys: Formatting text	Insert a line break (soft return)	Shift-Return	In	KTXT-12 S063	mapped	C3	Shift+Return	planned	rule	-	-
-KS-1133	Keys: Formatting text	Insert a paragraph break	Return	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1134	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O	In	KTXT-12 S063	mapped	C3	-	planned	rule	-	-
-KS-1135	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	KTXT-12 S076	mapped	C3	Ctrl+.	planned	rule	-	-
+KS-1132	Keys: Formatting text	Insert a line break (soft return)	Shift-Return	In	KTXT-12 S063	mapped	C3	Shift+Return	same	test	-	B-169 AC-27
+KS-1133	Keys: Formatting text	Insert a paragraph break	Return	In	KTXT-12 S063	mapped	C3	Return	same	test	-	B-169 AC-27
+KS-1134	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O	In	KTXT-12 S063	mapped	C3	-	n/a	rule	-	Emacs key of macOS (D-022)
+KS-1135	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	KTXT-12 S076	mapped	C3	Ctrl+.	same	test	-	GNOME key (D-022); B-169 AC-28
 KS-1136	Keys: Formatting text	Transpose the characters on either side of the insertion point	Ctrl-T	NA	-	-	-	-	n/a	rule	-	A key of the text system of macOS
 KS-1137	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	Assign a shortcut key	In	KXVI-20 S084	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	planned	rule	-	-
 KS-1138	Keys: Finding and reviewing	Find	Cmd-F	In	KTXT-11 S163	mapped	C3	Ctrl+F	same	test	-	-

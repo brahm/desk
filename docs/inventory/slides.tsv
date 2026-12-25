@@ -64,7 +64,7 @@ S059	3.4 Slides, layouts and masters	Layers between slide and master	Equal	Equal
 S060	3.4 Slides, layouts and masters	Defaults per master and per theme	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	S1	Defaults per master and per theme (phases 3 and 7)
 S061	3.4 Slides, layouts and masters	Import object styles from another theme	Only '09	'09, in the form of the 15	D-002	Out: no menu of Keynote '09 opens it (D-089)	Out of scope	-	-	Import styles from another theme (phase 3)
 S062	3.4 Slides, layouts and masters	Slide Clean Up 🤖🌐💲	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Slide Clean Up (AI)
-S063	3.5 Text and characters	Text selection	Different	15.4	D-001	In	Started	-	C3	Discontinuous selection of Writer
+S063	3.5 Text and characters	Text selection	Different	15.4	D-001	In	Done	-	C3	The keys, the mouse and several pieces at once in the text of an object on the slide (B-169 AC-27)
 S064	3.5 Text and characters	Font, size, bold, italic, underline, strikethrough	Different (place)	15.4	D-001	In	Started	-	C3	Formatting of Writer
 S065	3.5 Text and characters	Shrink text to fit	Equal	Equal in both	-	In	Missing	-	S2	Shrink text to fit (KTXT-03)
 S066	3.5 Text and characters	Text color	Different	15.4	D-001	In	Started	-	C3	Solid color of Writer; gradient and image are missing
@@ -77,7 +77,7 @@ S072	3.5 Text and characters	Drop cap	Only 15	15.4	D-001	In	Missing	-	C3	Drop ca
 S073	3.5 Text and characters	Automatic fractions	Only 15	15.4	D-001	In	Missing	-	C3	Automatic fractions
 S074	3.5 Text and characters	Smart quotes and dashes	Different	15.4	D-001	In	Started	-	C3	Quotes of Writer
 S075	3.5 Text and characters	Text replacement	Different	15.4	D-001	In	Started	-	C3	Replacement of Writer
-S076	3.5 Text and characters	Special characters, accents, emoji	Equal	Equal in both	-	In	Started	-	C3	GTK special characters
+S076	3.5 Text and characters	Special characters, accents, emoji	Equal	Equal in both	-	In	Done	-	C3	Special Characters with its key (B-169 AC-28)
 S077	3.5 Text and characters	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictation
 S078	3.5 Text and characters	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
 S079	3.5 Text and characters	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation

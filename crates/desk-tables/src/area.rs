@@ -121,6 +121,7 @@ impl SheetsArea {
             menus::add_sheet_menu(),
             menus::sheet_menu(),
             menus::item_menu(),
+            menus::field_menu(),
         ] {
             all.append_section(None, &section);
         }

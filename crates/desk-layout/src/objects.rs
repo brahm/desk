@@ -22,10 +22,46 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use desk_model::{Anchor, Document, Length, Object, ObjectKind, Shape, VerticalAlignment, Wrap};
-use desk_text::{Column, LineSpace, ObjectRoom, ParagraphText, TextSystem};
+use desk_model::{
+    Anchor, Document, Length, NumberFormat, Object, ObjectKind, Shape, VerticalAlignment, Wrap,
+};
+use desk_text::{Column, FieldValues, LineSpace, ObjectRoom, ParagraphText, TextSystem};
 
 use crate::pages::{DocumentLayout, PlacedLine};
+
+/// What the fields for the page and the pages show in the text of an
+/// object: those of the page that it is on (EST-27).
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct PageNumbers {
+    /// The number that the page shows.
+    page: u32,
+    /// How many pages the document has.
+    pages: u32,
+    /// How the section of the page writes them.
+    format: NumberFormat,
+}
+
+impl Default for PageNumbers {
+    fn default() -> Self {
+        Self {
+            page: 1,
+            pages: 1,
+            format: NumberFormat::Decimal,
+        }
+    }
+}
+
+impl PageNumbers {
+    /// What the fields of a text of the page show.
+    fn values(self) -> FieldValues {
+        FieldValues {
+            page: self.page,
+            pages: self.pages,
+            page_format: self.format,
+            ..FieldValues::default()
+        }
+    }
+}
 
 /// An object placed on a page.
 #[derive(Clone, Debug)]
@@ -55,6 +91,8 @@ pub struct PlacedObject {
     /// What the objects above a text box on its page take from its text,
     /// which goes around them as body text does (OBJ-13, OBJ-17).
     pub(crate) wraps: Arc<[Exclusion]>,
+    /// The numbers that the fields in its text show.
+    pub(crate) numbers: PageNumbers,
     /// A table laid out, from the top left corner of the frame (TAB-01).
     pub table: Option<Arc<crate::TableLayout>>,
     /// A chart laid out, from the top left corner of the frame (GRF-01).
@@ -91,11 +129,12 @@ fn caption_block(
     document: &Document,
     caption: &desk_model::Caption,
     width: f32,
+    numbers: PageNumbers,
     system: &mut TextSystem,
 ) -> (Vec<PlacedLine>, f32) {
-    let values = desk_text::FieldValues {
+    let values = FieldValues {
         hidden: crate::hidden_changes(document),
-        ..desk_text::FieldValues::default()
+        ..numbers.values()
     };
     crate::pages::margin_block(
         document,
@@ -116,13 +155,15 @@ pub(crate) fn caption_room(
         return CaptionRoom::default();
     };
     let width = object.frame.width.to_pt() as f32;
+    // The page is not known yet: its number takes one line in any case.
+    let numbers = PageNumbers::default();
     let (above, below) = captions.shown();
     let mut room = CaptionRoom::default();
     if let Some(title) = above {
-        room.above = caption_block(document, title, width, system).1 + CAPTION_GAP;
+        room.above = caption_block(document, title, width, numbers, system).1 + CAPTION_GAP;
     }
     for caption in below {
-        room.below += CAPTION_GAP + caption_block(document, caption, width, system).1;
+        room.below += CAPTION_GAP + caption_block(document, caption, width, numbers, system).1;
     }
     room
 }
@@ -205,12 +246,13 @@ fn lay_out_captions(document: &Document, placed: &mut PlacedObject, system: &mut
             .collect::<Vec<_>>()
     };
     if let Some(title) = above {
-        let (lines, bottom) = caption_block(document, title, placed.width, system);
+        let (lines, bottom) = caption_block(document, title, placed.width, placed.numbers, system);
         room.above = bottom + CAPTION_GAP;
         placed.title = shift(lines, y0 - room.above);
     }
     for caption in below {
-        let (lines, bottom) = caption_block(document, caption, placed.width, system);
+        let (lines, bottom) =
+            caption_block(document, caption, placed.width, placed.numbers, system);
         let top = y1 + room.below + CAPTION_GAP;
         room.below += CAPTION_GAP + bottom;
         let lines = shift(lines, top);
@@ -229,6 +271,11 @@ impl PlacedObject {
     /// linked boxes too (OBJ-13).
     pub fn shows_line(&self, line: &PlacedLine) -> bool {
         line.top() + line.line.height <= self.y + self.height + 0.5
+    }
+
+    /// What the fields in its text show, on its page.
+    pub fn field_values(&self) -> FieldValues {
+        self.numbers.values()
     }
 
     /// Whether some of its text does not show, for want of room (OBJ-12).
@@ -274,6 +321,7 @@ impl PlacedObject {
             children,
             inline: Vec::new(),
             wraps: Arc::from([]),
+            numbers: PageNumbers::default(),
             table: None,
             chart: None,
             equation: None,
@@ -1343,10 +1391,20 @@ pub fn place_object_text(
     // all the objects.
     let heads = document.text_box_heads();
     let head_of = |id: desk_model::NodeId| heads.get(&id).copied().unwrap_or(id);
+    let pages = layout.pages.len() as u32;
     for page in &mut layout.pages {
         let wraps = wraps_of_boxes(&page.objects, &head_of);
+        let numbers = PageNumbers {
+            page: page.number,
+            pages,
+            format: layout
+                .sections
+                .get(page.section)
+                .map_or(layout.setup.section.number_format, |s| s.number_format),
+        };
         for (placed, wraps) in page.objects.iter_mut().zip(wraps) {
             placed.wraps = wraps;
+            placed.numbers = numbers;
         }
     }
     for p in 0..layout.pages.len() {
@@ -1383,6 +1441,7 @@ pub fn place_object_text(
                 let placed = &mut layout.pages[p].objects[i];
                 placed.inline = text_objects(document, &paragraphs, &lines, system);
                 for object in &mut placed.inline {
+                    object.numbers = placed.numbers;
                     lay_out_text_within(document, object, system, 1);
                 }
                 placed.lines = lines;
@@ -1410,6 +1469,7 @@ fn lay_out_text_within(
     depth: usize,
 ) {
     for child in &mut placed.children {
+        child.numbers = placed.numbers;
         lay_out_text_within(document, child, system, depth);
     }
     match &placed.object.kind {
@@ -1430,6 +1490,7 @@ fn lay_out_text_within(
                         inner.y = placed.y + y;
                         inner.width = *w;
                         inner.height = *h;
+                        inner.numbers = placed.numbers;
                         lay_out_text_within(document, &mut inner, system, depth + 1);
                         placed.inline.push(inner);
                     }
@@ -1466,6 +1527,7 @@ fn lay_out_text_within(
     if depth < NESTED_TEXT_DEPTH {
         placed.inline = text_objects(document, &paragraphs, &placed.lines, system);
         for object in &mut placed.inline {
+            object.numbers = placed.numbers;
             lay_out_text_within(document, object, system, depth + 1);
         }
     }
@@ -1616,10 +1678,11 @@ fn flow_shown(
             settings,
             paragraph,
             items[i].as_ref(),
-            desk_text::FieldValues {
+            FieldValues {
                 hidden: hidden.clone(),
                 objects: objects.clone(),
-                ..Default::default()
+                // Those of the box that the paragraph starts in.
+                ..boxes[slots[slot].0].numbers.values()
             },
         );
         system.screen_spacing(&mut text);
@@ -2087,10 +2150,10 @@ fn shape_lines_from(
             settings,
             paragraph,
             items[i].as_ref(),
-            desk_text::FieldValues {
+            FieldValues {
                 hidden: hidden.clone(),
                 objects: objects.clone(),
-                ..Default::default()
+                ..placed.numbers.values()
             },
         );
         system.screen_spacing(&mut text);

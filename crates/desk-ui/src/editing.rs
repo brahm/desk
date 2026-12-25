@@ -910,7 +910,7 @@ impl TextEditor {
         let weak = self.downgrade();
         chooser.connect_emoji_picked(move |_, text| {
             if let Some(this) = weak.upgrade() {
-                this.replace_selection("Typing", text);
+                this.type_text(text);
             }
         });
         chooser.connect_closed(|chooser| {
@@ -1239,6 +1239,9 @@ impl TextEditor {
             if state.selection != selection {
                 moved = true;
                 state.pending = None;
+                // Up and Down go from where a search or a command put the
+                // cursor, and not from where they last did.
+                state.goal = None;
                 if !state.adding {
                     state.others.clear();
                 }

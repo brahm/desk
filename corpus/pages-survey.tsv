@@ -874,7 +874,7 @@ PS-0845	Keys: Formatting	Copy the style (paragraph, chart text)	Option-Cmd-C	In	
 PS-0846	Keys: Formatting	Paste	Cmd-V	In	TXT-04	Ctrl+V	same	test	-	-
 PS-0847	Keys: Formatting	Paste the style	Option-Cmd-V	In	STY-08	Ctrl+Alt+V	same	test	-	-
 PS-0848	Keys: Formatting	Paste and match the style of the destination	Option-Shift-Cmd-V	In	TXT-04	Ctrl+Shift+V	same	test	-	GNOME key (D-022)
-PS-0849	Keys: Formatting	Add or remove a range of the selection	Cmd-drag	In	TXT-03	-	unchecked	none	B-133	No test and no probe of a selection in several ranges
+PS-0849	Keys: Formatting	Add or remove a range of the selection	Cmd-drag	In	TXT-03	Ctrl+click and drag, or a double click	same	test	-	B-169 AC-27, and seen on the screen
 PS-0850	Keys: Formatting	Non-breaking space	Option-Space	In	TXT-08	Insert > Special Characters…	differs	screen	B-125	Seen on the screen: Ctrl+Shift+Space types nothing; no key for it
 PS-0851	Keys: Formatting	Line break	Shift-Return	In	EST-06	Shift+Return	same	screen	-	Seen on the screen: Shift+Return puts one break character in the paragraph
 PS-0852	Keys: Formatting	Paragraph break	Return	In	TXT-03	Return	same	test	-	-

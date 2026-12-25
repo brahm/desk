@@ -117,6 +117,20 @@ pub(crate) fn insert_section() -> gio::Menu {
     menu
 }
 
+/// The fields of a text that the Insert menu of the mockup does not draw,
+/// for the search of commands (T147).
+pub(crate) fn field_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    for action in [
+        "win.insert-page-number",
+        "win.insert-page-count",
+        "win.insert-file-name",
+    ] {
+        menu.append_item(&PROFILE.item(action));
+    }
+    menu
+}
+
 /// The menu of the Add button of the sidebar: a new sheet, or a copy of
 /// the one shown (NTAB-02).
 pub(crate) fn add_sheet_menu() -> gio::Menu {
