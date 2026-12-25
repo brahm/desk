@@ -173,17 +173,17 @@ KS-0136	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, S
 KS-0137	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	KTXT-07 S088	mapped	C3	Text tab > Alignment; Ctrl+{, Ctrl+|, Ctrl+} and Ctrl+Alt+|	same	test	-	-
 KS-0138	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Format pane > Text > Cell Text > Alignment > Automatic; Ctrl+Alt+U; Search Commands	same	test	-	B-125 AC-27
 KS-0139	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	KTXT-04 S091	mapped	C3	Search Commands > Increase Indent Level, Decrease Indent Level; Ctrl+] and Ctrl+[	same	test	-	With an object selected the keys order it (D-197)
-KS-0140	Format	Table > Add Row Above, Add Row Below	Option-Up, Option-Down	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-0141	Format	Table > Add Column Before, Add Column After	Option-Left, Option-Right	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-0142	Format	Table > Delete Row	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-0143	Format	Table > Delete Column	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-0140	Format	Table > Add Row Above, Add Row Below	Option-Up, Option-Down	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-0141	Format	Table > Add Column Before, Add Column After	Option-Left, Option-Right	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-0142	Format	Table > Delete Row	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
+KS-0143	Format	Table > Delete Column	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
 KS-0144	Format	Table > Header Rows, Header Columns, Footer Rows > 0 to 5	-	In	KTAB-04 S123	mapped	C4	-	planned	rule	-	-
-KS-0145	Format	Table > Resize Row to Fit Content, Resize Column to Fit Content	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0146	Format	Table > Distribute Rows Evenly, Distribute Columns Evenly	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0147	Format	Table > Select (submenu)	-	In	KXVI-51 S123	added	C4	-	planned	rule	-	The items were not listed; Numbers has Row, Column, First and Last Value in Row and in Column and the four that extend the selection
+KS-0145	Format	Table > Resize Row to Fit Content, Resize Column to Fit Content	-	In	KTAB-06 S123	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
+KS-0146	Format	Table > Distribute Rows Evenly, Distribute Columns Evenly	-	In	KTAB-06 S123	mapped	C4	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
+KS-0147	Format	Table > Select (submenu)	-	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow, with Shift to extend	by decision	test	-	B-122-rows-columns-bars AC-2. Its keys are those of GNOME (D-214)
 KS-0148	Format	Table > Autofill Cells (submenu)	-	In	KTAB-05 S127	mapped	C4	-	planned	rule	-	The items were not listed; Numbers has Autofill, Right, Left, Down, Up, from Row Above and from Column Before
-KS-0149	Format	Table > Merge Cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	-	planned	rule	-	-
-KS-0150	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	-	planned	rule	-	-
+KS-0149	Format	Table > Merge Cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
+KS-0150	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 KS-0151	Format	Chart > Chart Type (the 26 kinds)	-	In	KGRF-01 KXVI-52 S129	added	C5	-	planned	rule	-	-
 KS-0152	Format	Chart > Edit Chart Data…	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-0153	Format	Chart > Show Title, Show Legend, Show Border	-	In	KGRF-03 KXVI-57 S132	added	C5	-	planned	rule	-	-
@@ -833,11 +833,11 @@ KS-0796	Context menu: chart	Edit Chart Data	-	In	KGRF-01 S131	mapped	C5	-	planne
 KS-0797	Context menu: chart	The items of order, alignment and editing; Reapply Slide Layout to Object	-	In	KOBJ-04 S110 S132	mapped	C2 C5	Context menu of objects, with no Reapply Slide Layout to Object	differs	test	B-302	B-168 AC-13. The item comes with the layouts of slides, in S1
 KS-0798	Context menu: chart	Copy as PDF	-	In	KXVI-54 S131	added	C5	-	planned	rule	-	-
 KS-0799	Context menu: chart	Show Title, Show Legend, Show Border	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0800	Context menu: table cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-0801	Context menu: table cell	Delete Row, Delete Column	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-0802	Context menu: table cell	Merge Cells, Unmerge Cells	-	In	KTAB-06 S124	mapped	C4	-	planned	rule	-	-
+KS-0800	Context menu: table cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-0801	Context menu: table cell	Delete Row, Delete Column	-	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-0802	Context menu: table cell	Merge Cells, Unmerge Cells	-	In	KTAB-06 S124	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-0803	Context menu: table cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	KTAB-05 KSLD-03 S123	mapped	C4	-	planned	rule	-	-
-KS-0804	Context menu: table cell	Wrap Text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-0804	Context menu: table cell	Wrap Text	-	In	KTAB-06 S125	mapped	C4	Search Commands; Format pane > Text > Wrap Text in Cell	same	test	-	B-122-rows-columns-bars AC-5 (D-214)
 KS-0805	Context menu: table cell	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
 KS-0806	Context menu: not read	The context menu of a drawing	-	NA	KINT-17 S105	-	-	-	n/a	rule	-	A drawing is made on an iPhone or an iPad alone, which is out of scope (D-155). The other menus of this row were read on 22 December 2026: KS-1411 to KS-1415
 KS-0807	Context menu: not read	The rows of the object list have no context menu	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
@@ -1242,15 +1242,15 @@ KS-1205	Keys: Editable shapes	Change a curve point of an editable shape into a c
 KS-1206	Keys: Editable shapes	Reshape the curve of a smooth point	Drag the line adjacent to the smooth point	In	KOBJ-01 S102	mapped	C2	drag the line beside it	same	test	-	B-124-shapes-and-lines AC-32. The point then shows its handles (D-161)
 KS-1207	Keys: Editable shapes	Reshape the curve of a Bézier point	Click a Bézier point and drag the control	In	KOBJ-01 S102	mapped	C2	drag the handle; Ctrl moves one handle alone	same	test	-	B-124-shapes-and-lines AC-32
 KS-1208	Keys: Tables	Insert an equation	Option-Cmd-E	In	KXVI-45 S113	added	C2	Ctrl+Alt+E	same	test	-	W104
-KS-1209	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1210	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1211	Keys: Tables	Add a column to the right of the selected cells	Option-Right Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1212	Keys: Tables	Add a column to the left of the selected cells	Option-Left Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1209	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-1210	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-1211	Keys: Tables	Add a column to the right of the selected cells	Option-Right Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
+KS-1212	Keys: Tables	Add a column to the left of the selected cells	Option-Left Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-1213	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Option-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1214	Keys: Tables	Insert a column on the right of the table	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1215	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1216	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1217	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1216	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
+KS-1217	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
 KS-1218	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1219	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1220	Keys: Tables	Select additional cells	Shift-click	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -1290,28 +1290,28 @@ KS-1253	Keys: Tables	Open the Formula Editor for the selected nonformula cell	Eq
 KS-1254	Keys: Tables	Open the Formula Editor for the cell containing a formula or formatted number	Double-click or Option-Return	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-1255	Keys: Tables	In the Formula Editor, save changes	Return or Tab	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-1256	Keys: Tables	In the Formula Editor, discard changes	Esc (Escape)	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
-KS-1257	Keys: Tables	Select the first populated cell in the current row	Option-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1258	Keys: Tables	Select the last populated cell in the current row	Option-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1259	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1260	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1261	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1262	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1257	Keys: Tables	Select the first populated cell in the current row	Option-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1258	Keys: Tables	Select the last populated cell in the current row	Option-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1259	Keys: Tables	Select the first populated cell in the current column	Option-Cmd-Up Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1260	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1261	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
+KS-1262	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
 KS-1263	Keys: Tables	Select the table name	Shift-Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1264	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
 KS-1265	Keys: Tables	Select the first cell in a selected table	Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1266	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1267	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1268	Keys: Tables	Expand the current selection to include the first populated cell in the current column	Option-Shift-Cmd-Up Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1269	Keys: Tables	Expand the current selection to include the last populated cell in the current column	Option-Shift-Cmd-Down Arrow	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-1270	Keys: Tables	Merge selected cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	-	planned	rule	-	-
-KS-1271	Keys: Tables	Unmerge selected cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	-	planned	rule	-	-
+KS-1266	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1267	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1268	Keys: Tables	Expand the current selection to include the first populated cell in the current column	Option-Shift-Cmd-Up Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1269	Keys: Tables	Expand the current selection to include the last populated cell in the current column	Option-Shift-Cmd-Down Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
+KS-1270	Keys: Tables	Merge selected cells	Ctrl-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
+KS-1271	Keys: Tables	Unmerge selected cells	Ctrl-Shift-Cmd-M	In	KTAB-06 S124	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 KS-1272	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-1273	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-1274	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-1275	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-1276	Keys: Tables	Turn on autofill mode	Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	-	planned	rule	-	-
-KS-1277	Keys: Tables	Autofill from the column before	Ctrl-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	-	planned	rule	-	-
-KS-1278	Keys: Tables	Autofill from the row above	Option-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	-	planned	rule	-	-
+KS-1277	Keys: Tables	Autofill from the column before	Ctrl-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
+KS-1278	Keys: Tables	Autofill from the row above	Option-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
 KS-1279	Keys: Chart data	Show or hide the Chart Data Editor	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-1280	Keys: Chart data	Complete a cell entry and move the selection down	Return	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
 KS-1281	Keys: Chart data	Complete a cell entry and move the selection up	Shift-Return	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-

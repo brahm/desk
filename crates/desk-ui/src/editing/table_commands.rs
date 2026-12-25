@@ -1,0 +1,503 @@
+// SPDX-FileCopyrightText: 2026 Desk contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! The commands of the rows, the columns and the cells of a table, the same
+//! on a page, a sheet and a slide: delete, merge, sort, fill, resize, select
+//! (B-122, SF-47).
+
+use desk_model::table::{Area, Content, DateStyle, FillDirection, Format, Num, Step, TimeStyle};
+
+use super::TextEditor;
+use super::objects::find;
+use super::tables::CellSelection;
+
+impl TextEditor {
+    /// Deletes the selected rows (TAB-11).
+    pub fn delete_rows(&self) {
+        self.rearrange_table("Delete Row", |table, cells| {
+            let area = cells.area(table);
+            let _ = table.delete_rows(area.row, area.rows);
+        });
+    }
+
+    /// Deletes the selected columns (TAB-11).
+    pub fn delete_cols(&self) {
+        self.rearrange_table("Delete Column", |table, cells| {
+            let area = cells.area(table);
+            let _ = table.delete_cols(area.col, area.cols);
+        });
+    }
+
+    /// Merges the selected cells, or unmerges a merged cell (TAB-23, TAB-24).
+    pub fn merge_cells(&self) {
+        let locale = self.locale();
+        self.rearrange_table("Merge Cells", |table, cells| {
+            let area = cells.area(table);
+            if area.rows == 1 && area.cols == 1 {
+                return;
+            }
+            if table.merge_at(area.row, area.col) == Some(area) {
+                table.unmerge(area.row, area.col);
+            } else if table.merge(area, &locale).is_ok() {
+                cells.anchor = (area.row, area.col);
+                cells.focus = cells.anchor;
+            }
+        });
+    }
+
+    /// Unmerges the selected merged cells (TAB-24).
+    pub fn unmerge_cells(&self) {
+        self.rearrange_table("Unmerge Cells", |table, cells| {
+            for (r, c) in cells.area(table).cells() {
+                if table
+                    .merge_at(r, c)
+                    .is_some_and(|m| (m.row, m.col) == (r, c))
+                {
+                    table.unmerge(r, c);
+                }
+            }
+        });
+    }
+
+    /// Sorts the body rows by the column of the cell selected (TAB-15).
+    pub fn sort_rows(&self, ascending: bool) {
+        let locale = self.locale();
+        self.rearrange_table("Sort", |table, cells| {
+            let area = cells.area(table);
+            let rows = (area.rows > 1).then(|| (area.row, area.row_end()));
+            table.sort(
+                cells.focus.1,
+                ascending,
+                rows,
+                desk_model::table::now(),
+                &locale,
+            );
+        });
+    }
+
+    /// Fills the selected cells from the first row or column of them
+    /// (TAB-19).
+    pub fn fill_cells(&self, direction: FillDirection) {
+        self.rearrange_table("Fill", |table, cells| {
+            let area = cells.area(table);
+            let (source, count) = match direction {
+                FillDirection::Down => (Area { rows: 1, ..area }, area.rows - 1),
+                FillDirection::Right => (Area { cols: 1, ..area }, area.cols - 1),
+                FillDirection::Up => (
+                    Area {
+                        row: area.row_end() - 1,
+                        rows: 1,
+                        ..area
+                    },
+                    area.rows - 1,
+                ),
+                FillDirection::Left => (
+                    Area {
+                        col: area.col_end() - 1,
+                        cols: 1,
+                        ..area
+                    },
+                    area.cols - 1,
+                ),
+            };
+            if count > 0 {
+                table.fill(source, direction, count);
+            }
+        });
+    }
+
+    /// Empties the selected cells; `all` takes their formatting too.
+    pub fn clear_cells(&self, all: bool) {
+        self.change_table("Clear", |table, cells| {
+            let area = cells.area(table);
+            table.clear(area, all);
+        });
+    }
+
+    /// Fills the selected cells from the row above them, or from the column
+    /// before them (NS-0139, NS-0140).
+    pub fn fill_cells_from_beside(&self, above: bool) {
+        self.rearrange_table("Fill", |table, cells| {
+            let area = cells.area(table);
+            // The first row has none above it, and the first column none
+            // before it.
+            if above && area.row > 0 {
+                let source = Area {
+                    row: area.row - 1,
+                    rows: 1,
+                    ..area
+                };
+                table.fill(source, FillDirection::Down, area.rows);
+            } else if !above && area.col > 0 {
+                let source = Area {
+                    col: area.col - 1,
+                    cols: 1,
+                    ..area
+                };
+                table.fill(source, FillDirection::Right, area.cols);
+            }
+        });
+    }
+
+    /// Makes the selected rows or columns as high or wide as each other
+    /// (TAB-13).
+    pub fn distribute_cells(&self, rows: bool) {
+        let heights = self.row_heights();
+        self.rearrange_table("Distribute", |table, cells| {
+            let area = cells.area(table);
+            if rows {
+                let rows: Vec<u32> = (area.row..area.row_end()).collect();
+                // As high as they show: text makes a row higher than it is
+                // set to be.
+                for row in &rows {
+                    if let Some(height) = heights.get(*row as usize) {
+                        table.set_height(*row, *height);
+                    }
+                }
+                table.distribute_rows(&rows);
+            } else {
+                let cols: Vec<u32> = (area.col..area.col_end()).collect();
+                table.distribute_cols(&cols);
+            }
+        });
+    }
+    /// How high the rows of the selected table show, in thousandths of a
+    /// point.
+    fn row_heights(&self) -> Vec<u32> {
+        let state = self.state.borrow();
+        let placed = (state.objects.first()).and_then(|id| find(&state.layout, *id));
+        let laid = placed.and_then(|(_, placed)| placed.table.clone());
+        laid.map_or_else(Vec::new, |laid| {
+            let height = |edges: &[f32]| ((edges[1] - edges[0]) * 1000.0).round() as u32;
+            laid.rows.windows(2).map(height).collect()
+        })
+    }
+
+    /// Makes the selected rows as low, or the selected columns as wide, as
+    /// their cells need (NS-0123, NS-0124). Those with nothing in them stay
+    /// as they are.
+    pub fn fit_cells(&self, rows: bool) {
+        self.leave_cell_for_change();
+        let Some((table, area)) = self.table_selection() else {
+            return;
+        };
+        if rows {
+            let filled =
+                |row: &u32| (0..table.cols()).any(|col| !table.cell(*row, col).content.is_empty());
+            let rows: Vec<u32> = (area.row..area.row_end()).filter(filled).collect();
+            self.rearrange_table("Row Height", |table, _| {
+                // The text makes the row as high as it needs.
+                for row in rows {
+                    table.set_height(row, 0);
+                }
+            });
+            return;
+        }
+        let document = self.document();
+        let widths: Vec<(u32, u32)> = crate::with_text_system(|system| {
+            (area.col..area.col_end())
+                .filter_map(|col| {
+                    let need = desk_layout::column_need(&document, &table, col, system)?;
+                    // Not a hair less, which would break the longest line.
+                    Some((col, (need * 1000.0).ceil() as u32 + 10))
+                })
+                .collect()
+        });
+        self.rearrange_table("Column Width", |table, _| {
+            for (col, width) in widths {
+                table.set_width(col, width);
+            }
+        });
+    }
+
+    /// Puts the date of today, or the time now, in the selected cell
+    /// (NS-0142, NS-0143).
+    pub fn insert_now_in_cell(&self, time: bool) {
+        let now = desk_model::table::now();
+        self.change_table("Insert", |table, cells| {
+            let (row, col) = cells.focus;
+            let (value, date, time) = if time {
+                (now, DateStyle::None, TimeStyle::Short)
+            } else {
+                (now.floor(), DateStyle::Short, TimeStyle::None)
+            };
+            table.set_content(row, col, Content::Date(Num(value)));
+            table.cell_mut(row, col).format = Format::DateTime { date, time };
+        });
+    }
+
+    /// Whether the text of the selected cells wraps, all of it.
+    pub fn cells_wrap(&self) -> bool {
+        self.table_shown(true).is_some_and(|(table, area)| {
+            area.cells()
+                .all(|(row, col)| table.cell(row, col).style.wrap)
+        })
+    }
+
+    /// Wraps the text of the selected cells, or lets it run on when all of it
+    /// wraps (NS-0148).
+    pub fn toggle_cells_wrap(&self) {
+        let wrap = !self.cells_wrap();
+        self.set_cell_style("Wrap Text", |style| style.wrap = wrap);
+    }
+
+    /// Turns the columns of the table to run the other way (NS-0147).
+    pub fn reverse_table(&self) {
+        self.change_table("Table Direction", |table, _| {
+            table.options.right_to_left = !table.options.right_to_left;
+        });
+    }
+
+    /// Selects the whole rows, or the whole columns, of the selected cells
+    /// (NS-0131, NS-0132).
+    pub fn select_whole(&self, rows: bool) {
+        self.leave_cell_for_change();
+        let Some(((table, area), cells)) = self.table_selection().zip(self.selected_cells()) else {
+            return;
+        };
+        let (anchor, focus) = if rows {
+            ((area.row, 0), (area.row_end() - 1, table.cols() - 1))
+        } else {
+            ((0, area.col), (table.rows() - 1, area.col_end() - 1))
+        };
+        self.put_cells(CellSelection {
+            anchor,
+            focus,
+            ..cells
+        });
+    }
+
+    /// Goes to the first or the last cell with something in the row or the
+    /// column of the cell in focus, or takes the selection there with
+    /// `extend` (NS-0133 to NS-0136).
+    pub fn select_end(&self, step: Step, extend: bool) {
+        self.leave_cell_for_change();
+        let Some(((table, _), cells)) = self.table_selection().zip(self.selected_cells()) else {
+            return;
+        };
+        let values = table.values(desk_model::table::now(), &self.locale());
+        let Some(focus) = table.end_value(cells.focus, step, &values) else {
+            return;
+        };
+        let anchor = if extend { cells.anchor } else { focus };
+        self.put_cells(CellSelection {
+            anchor,
+            focus,
+            ..cells
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use desk_model::table::{Content, Step, Value};
+    use gtk::gdk;
+
+    use super::super::cell_typing::tests::{CONTROL, press, with_table};
+    use super::super::surfaces_test::{changes, select_cells};
+    use super::*;
+
+    /// The cells selected: the first, by row and column, and the one in
+    /// focus.
+    fn at(editor: &TextEditor) -> ((u32, u32), (u32, u32)) {
+        let cells = editor.selected_cells().unwrap();
+        (cells.anchor, cells.focus)
+    }
+
+    /// Fills cells of the table with text.
+    fn hold(editor: &TextEditor, texts: &[(u32, u32, &str)]) {
+        let locale = editor.locale();
+        editor.change_table("Test", |table, _| {
+            for (row, col, text) in texts {
+                table.type_text(*row, *col, text, &locale);
+            }
+        });
+    }
+
+    fn number(editor: &TextEditor, id: desk_model::NodeId, row: u32, col: u32) -> f64 {
+        let table = editor.table_of(id).unwrap();
+        match table.values(0.0, &editor.locale()).get(row, col) {
+            Value::Number(n) => *n,
+            other => panic!("{other:?} at {row}, {col}"),
+        }
+    }
+
+    /// AC-1 and AC-2 of docs/specs/B-122-rows-columns-bars.md, T074.
+    #[test]
+    fn b122_ac1_ac2_rows_columns_and_values_are_selected() {
+        with_table(|editor, id| {
+            let (rows, cols) = {
+                let table = editor.table_of(id).unwrap();
+                (table.rows(), table.cols())
+            };
+            hold(editor, &[(2, 1, "1"), (2, 2, "=B3+1"), (4, 2, "3")]);
+            select_cells(editor, id, (2, 1), (3, 2));
+            editor.select_whole(true);
+            assert_eq!(at(editor), ((2, 0), (3, cols - 1)));
+            select_cells(editor, id, (2, 1), (3, 2));
+            editor.select_whole(false);
+            assert_eq!(at(editor), ((0, 1), (rows - 1, 2)));
+            // The first and the last cell with something in them.
+            editor.select_cell(id, (2, 3));
+            editor.select_end(Step::Left, false);
+            assert_eq!(at(editor), ((2, 1), (2, 1)));
+            editor.select_end(Step::Right, true);
+            assert_eq!(at(editor), ((2, 1), (2, 2)));
+            // Ctrl and an arrow, as in the spreadsheets of GNOME.
+            press(editor, gdk::Key::Down, CONTROL);
+            assert_eq!(at(editor), ((4, 2), (4, 2)));
+            press(
+                editor,
+                gdk::Key::Up,
+                CONTROL | gdk::ModifierType::SHIFT_MASK,
+            );
+            assert_eq!(at(editor), ((4, 2), (2, 2)));
+            // An empty row keeps the selection.
+            editor.select_cell(id, (3, 0));
+            press(editor, gdk::Key::Right, CONTROL);
+            assert_eq!(at(editor), ((3, 0), (3, 0)));
+            // From right to left, the arrows go the way they point.
+            editor.reverse_table();
+            editor.select_cell(id, (2, 3));
+            press(editor, gdk::Key::Right, CONTROL);
+            assert_eq!(at(editor), ((2, 1), (2, 1)));
+        });
+    }
+
+    /// AC-5, T057, S123: as many as are selected, and one with the whole
+    /// table selected.
+    #[test]
+    fn b122_ac5_rows_and_columns_are_added_and_deleted() {
+        with_table(|editor, id| {
+            let size = || {
+                let table = editor.table_of(id).unwrap();
+                (table.rows(), table.cols())
+            };
+            let (rows, cols) = size();
+            hold(editor, &[(2, 1, "here")]);
+            let found = |row, col| {
+                let table = editor.table_of(id).unwrap();
+                !table.cell(row, col).content.is_empty()
+            };
+            select_cells(editor, id, (2, 1), (3, 2));
+            changes(editor, "two rows above", || editor.add_rows(false));
+            assert!(size() == (rows + 2, cols) && found(4, 1));
+            select_cells(editor, id, (4, 1), (5, 2));
+            changes(editor, "two columns before", || editor.add_cols(false));
+            assert!(size() == (rows + 2, cols + 2) && found(4, 3));
+            select_cells(editor, id, (2, 1), (3, 2));
+            changes(editor, "two rows less", || editor.delete_rows());
+            select_cells(editor, id, (2, 1), (3, 2));
+            changes(editor, "two columns less", || editor.delete_cols());
+            assert!(size() == (rows, cols) && found(2, 1));
+            editor.select_objects(vec![id]);
+            changes(editor, "a row", || editor.add_rows(true));
+            editor.select_objects(vec![id]);
+            changes(editor, "a column", || editor.add_cols(false));
+            assert!(size() == (rows + 1, cols + 1) && found(2, 2));
+        });
+    }
+
+    /// AC-3, T078.
+    #[test]
+    fn b122_ac3_cells_are_filled_each_way_and_from_beside() {
+        with_table(|editor, id| {
+            hold(editor, &[(1, 1, "5"), (2, 1, "=B2*2"), (3, 3, "7")]);
+            select_cells(editor, id, (2, 2), (2, 3));
+            changes(editor, "from the column before", || {
+                editor.fill_cells_from_beside(false);
+            });
+            // The formula reads the cell beside the one that it read.
+            assert_eq!(number(editor, id, 2, 2), 0.0);
+            select_cells(editor, id, (3, 1), (4, 1));
+            changes(editor, "from the row above", || {
+                editor.fill_cells_from_beside(true);
+            });
+            assert_eq!(number(editor, id, 4, 1), 40.0);
+            select_cells(editor, id, (1, 3), (3, 3));
+            changes(editor, "up", || editor.fill_cells(FillDirection::Up));
+            assert_eq!(number(editor, id, 1, 3), 7.0);
+            select_cells(editor, id, (3, 2), (3, 3));
+            changes(editor, "left", || editor.fill_cells(FillDirection::Left));
+            assert_eq!(number(editor, id, 3, 2), 7.0);
+            // There is nothing above the first row.
+            let before = editor.document();
+            select_cells(editor, id, (0, 0), (0, 2));
+            editor.fill_cells_from_beside(true);
+            assert!(editor.document().objects() == before.objects());
+        });
+    }
+
+    /// AC-4, T061.
+    #[test]
+    fn b122_ac4_rows_and_columns_take_the_size_of_what_they_hold() {
+        with_table(|editor, id| {
+            let long = &"A text that is much longer than its column is wide. ".repeat(4);
+            hold(editor, &[(1, 1, long), (2, 1, "short"), (3, 2, "x")]);
+            let shown = |row: usize| editor.row_heights()[row];
+            let (tall, one) = (shown(1), shown(2));
+            assert!(tall > one);
+            let empty = editor.table_of(id).unwrap().width(3);
+            select_cells(editor, id, (1, 1), (1, 3));
+            changes(editor, "the width", || editor.fit_cells(false));
+            let table = editor.table_of(id).unwrap();
+            assert!(table.width(1) > 150_000 && table.width(2) < 40_000);
+            assert_eq!(table.width(3), empty);
+            assert!(shown(1) < tall, "{} {tall}", shown(1));
+            // A row set higher than its text goes back to it.
+            select_cells(editor, id, (1, 1), (4, 1));
+            editor.change_table("Test", |table, _| {
+                for row in 1..5 {
+                    table.set_height(row, 90_000);
+                }
+            });
+            changes(editor, "the height", || editor.fit_cells(true));
+            assert!(shown(1) < 40_000 && shown(3) < 40_000);
+            assert_eq!(shown(4), 90_000);
+            // Even rows are as high as what they showed, taken together.
+            let all: u32 = (1..5).map(shown).sum();
+            changes(editor, "even rows", || editor.distribute_cells(true));
+            for row in 1..5 {
+                assert!(shown(row).abs_diff(all / 4) < 20, "{row}");
+            }
+        });
+    }
+
+    /// AC-5, T062, S124, T071, T084.
+    #[test]
+    fn b122_ac5_the_other_commands_of_cells() {
+        with_table(|editor, id| {
+            let cell = |row, col| editor.table_of(id).unwrap().cell(row, col).clone();
+            editor.select_cell(id, (1, 1));
+            changes(editor, "the date", || editor.insert_now_in_cell(false));
+            let (Content::Date(day), today) = (cell(1, 1).content, desk_model::table::now()) else {
+                panic!("a date")
+            };
+            assert!(day.0 == day.0.floor() && (today - day.0).abs() < 1.1);
+            editor.select_cell(id, (2, 1));
+            changes(editor, "the time", || editor.insert_now_in_cell(true));
+            assert!(matches!(
+                cell(2, 1).format,
+                Format::DateTime {
+                    date: DateStyle::None,
+                    time: TimeStyle::Short
+                }
+            ));
+            // Text wraps or not in all the cells selected.
+            select_cells(editor, id, (1, 1), (2, 2));
+            assert!(editor.cells_wrap());
+            editor.toggle_cells_wrap();
+            assert!(!cell(2, 2).style.wrap && !editor.cells_wrap());
+            editor.select_cell(id, (1, 2));
+            editor.toggle_cells_wrap();
+            select_cells(editor, id, (1, 1), (2, 2));
+            editor.toggle_cells_wrap();
+            assert!(cell(1, 1).style.wrap && editor.cells_wrap());
+            // The merged cells among those selected come apart.
+            changes(editor, "merge", || editor.merge_cells());
+            select_cells(editor, id, (1, 0), (3, 3));
+            changes(editor, "unmerge", || editor.unmerge_cells());
+            assert!(editor.table_of(id).unwrap().merges().is_empty());
+        });
+    }
+}

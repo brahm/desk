@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 19:05+0000\n"
+"POT-Creation-Date: 2026-12-25 22:44+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hindi\n"
@@ -46,20 +46,20 @@ msgstr "मूल"
 msgid "White"
 msgstr "सफ़ेद"
 
-#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
+#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:565
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:166
-#: crates/desk-tables/src/main.rs:176 crates/desk-ui/src/formatting.rs:466
+#: crates/desk-tables/src/main.rs:176 crates/desk-ui/src/formatting.rs:473
 #: crates/desk-ui/src/inspector.rs:136 crates/desk-ui/src/inspector.rs:175
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
 msgstr "शीट"
 
-#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
+#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:565
 #: crates/desk-tables/src/main.rs:166 crates/desk-tables/src/main.rs:176
 #: crates/desk-ui/src/editing/sheets.rs:63
-#: crates/desk-ui/src/editing/tables.rs:389
-#: crates/desk-ui/src/formatting.rs:491 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/editing/tables.rs:412
+#: crates/desk-ui/src/formatting.rs:498 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:260
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
@@ -90,19 +90,19 @@ msgstr "PowerPoint (_P)…"
 msgid "Tables and Charts"
 msgstr "तालिकाएँ और चार्ट"
 
-#: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:739
+#: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:744
 #: crates/desk-ui/src/table_pane.rs:402 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "तालिका शैलियाँ"
 
 #: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5954
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5967
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "टिप्पणियाँ"
 
 #: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:5968
+#: crates/desk-ui/src/window.rs:5981
 msgid "Search Results"
 msgstr "खोज परिणाम"
 
@@ -160,15 +160,15 @@ msgstr "कोई सूत्र नहीं"
 msgid "The formulas of the document show here, with their results."
 msgstr "दस्तावेज़ के सूत्र उनके परिणामों के साथ यहाँ दिखते हैं।"
 
-#: crates/desk-tables/src/area.rs:294
+#: crates/desk-tables/src/area.rs:299
 msgid "In “{sheet}”"
 msgstr "“{sheet}” में"
 
-#: crates/desk-tables/src/area.rs:506 crates/desk-ui/src/undo_names.rs:181
+#: crates/desk-tables/src/area.rs:511 crates/desk-ui/src/undo_names.rs:181
 msgid "Rename Sheet"
 msgstr "शीट का नाम बदलें"
 
-#: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
+#: crates/desk-tables/src/area.rs:516 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
 #: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:234
@@ -178,7 +178,7 @@ msgstr "शीट का नाम बदलें"
 msgid "Name"
 msgstr "नाम"
 
-#: crates/desk-tables/src/area.rs:513 crates/desk-ui/src/auto_numbers.rs:91
+#: crates/desk-tables/src/area.rs:518 crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:755
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304
@@ -192,28 +192,28 @@ msgstr "नाम"
 #: crates/desk-ui/src/styles_drawer.rs:663
 #: crates/desk-ui/src/styles_drawer.rs:796
 #: crates/desk-ui/src/styles_drawer.rs:869 crates/desk-ui/src/thumbnails.rs:788
-#: crates/desk-ui/src/window.rs:2482 crates/desk-ui/src/window.rs:2619
-#: crates/desk-ui/src/window.rs:2811 crates/desk-ui/src/window.rs:2963
-#: crates/desk-ui/src/window.rs:3002 crates/desk-ui/src/window.rs:3054
-#: crates/desk-ui/src/window.rs:3173 crates/desk-ui/src/window.rs:3235
-#: crates/desk-ui/src/window.rs:3573 crates/desk-ui/src/window.rs:3715
-#: crates/desk-ui/src/window.rs:3974 crates/desk-ui/src/window.rs:4221
-#: crates/desk-ui/src/window.rs:4275 crates/desk-ui/src/window.rs:5263
+#: crates/desk-ui/src/window.rs:2487 crates/desk-ui/src/window.rs:2624
+#: crates/desk-ui/src/window.rs:2816 crates/desk-ui/src/window.rs:2968
+#: crates/desk-ui/src/window.rs:3007 crates/desk-ui/src/window.rs:3059
+#: crates/desk-ui/src/window.rs:3178 crates/desk-ui/src/window.rs:3240
+#: crates/desk-ui/src/window.rs:3578 crates/desk-ui/src/window.rs:3720
+#: crates/desk-ui/src/window.rs:3979 crates/desk-ui/src/window.rs:4226
+#: crates/desk-ui/src/window.rs:4280 crates/desk-ui/src/window.rs:5276
 #: crates/desk-ui/src/window/format_actions.rs:521
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:664
-#: crates/desk-ui/src/window.rs:3174
+#: crates/desk-tables/src/area.rs:519 crates/desk-ui/src/styles_drawer.rs:664
+#: crates/desk-ui/src/window.rs:3179
 #: crates/desk-ui/src/window/format_actions.rs:522
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "नाम बदलें (_R)"
 
-#: crates/desk-tables/src/area.rs:570
+#: crates/desk-tables/src/area.rs:575
 msgid "(copy)"
 msgstr "(प्रति)"
 
@@ -345,14 +345,14 @@ msgstr "चार्ट"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:551
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:558
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "दस्तावेज़"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:564
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:571
 msgid "Info"
 msgstr "जानकारी"
 
@@ -440,7 +440,7 @@ msgstr "शीट (_S)"
 msgid "_Duplicate Sheet"
 msgstr "शीट की प्रतिलिपि बनाएँ (_D)"
 
-#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1486
+#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1537
 msgid "Re_name…"
 msgstr "नाम बदलें (_N)…"
 
@@ -453,12 +453,12 @@ msgid "Move _Right"
 msgstr "दाएँ ले जाएँ (_R)"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:1211 crates/desk-ui/src/commands.rs:1821
+#: crates/desk-ui/src/commands.rs:1262 crates/desk-ui/src/commands.rs:2063
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3236
-#: crates/desk-ui/src/window.rs:3975 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3241
+#: crates/desk-ui/src/window.rs:3980 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "हटाएँ (_D)"
 
@@ -589,12 +589,12 @@ msgstr "चुनें (_O)…"
 msgid "_Blank Sheet"
 msgstr "खाली शीट (_B)"
 
-#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:662
+#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:713
 msgid "_Duplicate"
 msgstr "प्रतिलिपि बनाएँ (_D)"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:529 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:536 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "चार्ट"
@@ -717,8 +717,8 @@ msgstr "घुमावदार"
 msgid "Corner"
 msgstr "कोने वाली"
 
-#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:355
-#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4546
+#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:362
+#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4559
 msgid "Arrange"
 msgstr "व्यवस्थित करें"
 
@@ -988,7 +988,7 @@ msgstr "हेडर"
 msgid "_Position"
 msgstr "स्थिति (_P)"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1848
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2090
 msgid "_Alignment"
 msgstr "संरेखण (_A)"
 
@@ -998,7 +998,7 @@ msgstr "संरेखण (_A)"
 msgid "Left"
 msgstr "बाएँ"
 
-#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1114
+#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1165
 #: crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
@@ -1161,8 +1161,8 @@ msgstr ""
 "कर्सर वाले खंड को कैप्चर करें ताकि उसके पृष्ठ इस दस्तावेज़ में फिर से सम्मिलित किए जा सकें।"
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2995
-#: crates/desk-ui/src/window.rs:3166
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3000
+#: crates/desk-ui/src/window.rs:3171
 msgid "_Name"
 msgstr "नाम (_N)"
 
@@ -1171,26 +1171,26 @@ msgid "Captured"
 msgstr "कैप्चर किया गया"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:143 crates/desk-ui/src/window.rs:4516
-#: crates/desk-ui/src/window.rs:4524 crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/function_browser.rs:143 crates/desk-ui/src/window.rs:4529
+#: crates/desk-ui/src/window.rs:4537 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "सम्मिलित करें"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1620
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1671
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6435
+#: crates/desk-ui/src/window.rs:6455
 msgid "Delete"
 msgstr "हटाएँ"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
 #: crates/desk-ui/src/lib.rs:226 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2639
-#: crates/desk-ui/src/window.rs:3869 crates/desk-ui/src/window.rs:5886
+#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2644
+#: crates/desk-ui/src/window.rs:3874 crates/desk-ui/src/window.rs:5899
 #: crates/desk-ui/src/window/format_actions.rs:544
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1248,12 +1248,12 @@ msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} अनुच्छेद"
 msgstr[1] "{n} अनुच्छेद"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:494
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:501
 #: crates/desk-ui/src/table_pane.rs:322
 msgid "Cell"
 msgstr "सेल"
 
-#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:450
+#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:457
 msgid "Object"
 msgstr "वस्तु"
 
@@ -1294,8 +1294,8 @@ msgid "Row"
 msgstr "पंक्ति"
 
 #: crates/desk-ui/src/chart_data.rs:237 crates/desk-ui/src/chart_pane.rs:30
-#: crates/desk-ui/src/window/tables.rs:150
-#: crates/desk-ui/src/window/tables.rs:179
+#: crates/desk-ui/src/window/tables.rs:206
+#: crates/desk-ui/src/window/tables.rs:235
 msgid "Column"
 msgstr "स्तंभ"
 
@@ -1307,60 +1307,60 @@ msgstr "हो गया"
 msgid "Chart Data"
 msgstr "चार्ट डेटा"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:151
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:207
 msgid "Stacked Column"
 msgstr "स्टैक्ड स्तंभ"
 
 #: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/ready.rs:699
-#: crates/desk-ui/src/window/tables.rs:152
-#: crates/desk-ui/src/window/tables.rs:180
+#: crates/desk-ui/src/window/tables.rs:208
+#: crates/desk-ui/src/window/tables.rs:236
 msgid "Bar"
 msgstr "बार"
 
-#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:153
+#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:209
 msgid "Stacked Bar"
 msgstr "स्टैक्ड बार"
 
 #: crates/desk-ui/src/chart_pane.rs:34 crates/desk-ui/src/inspector.rs:119
-#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:154
+#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:210
 msgid "Line"
 msgstr "रेखा"
 
-#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:155
+#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:211
 msgid "Area"
 msgstr "क्षेत्र"
 
-#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:156
+#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:212
 msgid "Stacked Area"
 msgstr "स्टैक्ड क्षेत्र"
 
-#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:157
+#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:213
 msgid "Pie"
 msgstr "पाई"
 
-#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:158
+#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:214
 msgid "Donut"
 msgstr "डोनट"
 
-#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:159
-#: crates/desk-ui/src/window/tables.rs:181
+#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:215
+#: crates/desk-ui/src/window/tables.rs:237
 msgid "Scatter"
 msgstr "स्कैटर"
 
-#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:160
-#: crates/desk-ui/src/window/tables.rs:182
+#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:216
+#: crates/desk-ui/src/window/tables.rs:238
 msgid "Bubble"
 msgstr "बबल"
 
-#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:161
+#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:217
 msgid "Radar"
 msgstr "रडार"
 
-#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:162
+#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:218
 msgid "Mixed"
 msgstr "मिश्रित"
 
-#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:163
+#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:219
 msgid "2-Axis"
 msgstr "2-अक्ष"
 
@@ -1408,7 +1408,7 @@ msgstr "बनावट"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1522 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1529 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1505,7 +1505,7 @@ msgid "Chart Type"
 msgstr "चार्ट प्रकार"
 
 #: crates/desk-ui/src/chart_pane.rs:328 crates/desk-ui/src/undo_names.rs:279
-#: crates/desk-ui/src/window/tables.rs:191
+#: crates/desk-ui/src/window/tables.rs:247
 msgid "3D"
 msgstr "3D"
 
@@ -1629,12 +1629,12 @@ msgstr "3D दृश्य"
 msgid "Text Of"
 msgstr "टेक्स्ट"
 
-#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1014
+#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1065
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 msgid "Bold"
 msgstr "बोल्ड"
 
-#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1017
+#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1068
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
@@ -1755,7 +1755,7 @@ msgstr "स्वचालित के लिए -1"
 msgid "Axis Title"
 msgstr "अक्ष शीर्षक"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:532
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:539
 msgid "Axis"
 msgstr "अक्ष"
 
@@ -1829,7 +1829,7 @@ msgid "Reference Lines"
 msgstr "संदर्भ रेखाएँ"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:533
+#: crates/desk-ui/src/formatting.rs:540
 msgid "Series"
 msgstr "शृंखला"
 
@@ -1959,1749 +1959,1889 @@ msgstr "दस्तावेज़ का रंग"
 msgid "Custom…"
 msgstr "कस्टम…"
 
-#: crates/desk-ui/src/commands.rs:609 crates/desk-ui/src/commands.rs:620
+#: crates/desk-ui/src/commands.rs:660 crates/desk-ui/src/commands.rs:671
 msgid "New document"
 msgstr "नया दस्तावेज़"
 
-#: crates/desk-ui/src/commands.rs:614
+#: crates/desk-ui/src/commands.rs:665
 msgid "_New Document"
 msgstr "नया दस्तावेज़ (_N)"
 
-#: crates/desk-ui/src/commands.rs:615 crates/desk-ui/src/commands.rs:633
+#: crates/desk-ui/src/commands.rs:666 crates/desk-ui/src/commands.rs:684
 msgid "New…"
 msgstr "नया…"
 
-#: crates/desk-ui/src/commands.rs:627
+#: crates/desk-ui/src/commands.rs:678
 msgid "New window"
 msgstr "नई विंडो"
 
-#: crates/desk-ui/src/commands.rs:632
+#: crates/desk-ui/src/commands.rs:683
 msgid "_New Window"
 msgstr "नई विंडो (_N)"
 
-#: crates/desk-ui/src/commands.rs:636
+#: crates/desk-ui/src/commands.rs:687
 msgid "Open a document"
 msgstr "दस्तावेज़ खोलें"
 
-#: crates/desk-ui/src/commands.rs:641
+#: crates/desk-ui/src/commands.rs:692
 msgid "_Open…"
 msgstr "खोलें (_O)…"
 
-#: crates/desk-ui/src/commands.rs:642
+#: crates/desk-ui/src/commands.rs:693
 msgid "_Clear List"
 msgstr "सूची साफ़ करें (_C)"
 
-#: crates/desk-ui/src/commands.rs:643
+#: crates/desk-ui/src/commands.rs:694
 msgid "Clear the list of recent documents"
 msgstr "हाल के दस्तावेज़ों की सूची साफ़ करें"
 
-#: crates/desk-ui/src/commands.rs:645 crates/desk-ui/src/window.rs:2925
+#: crates/desk-ui/src/commands.rs:696 crates/desk-ui/src/window.rs:2930
 msgid "Save"
 msgstr "सहेजें"
 
-#: crates/desk-ui/src/commands.rs:645 crates/desk-ui/src/window.rs:4223
+#: crates/desk-ui/src/commands.rs:696 crates/desk-ui/src/window.rs:4228
 msgid "_Save"
 msgstr "सहेजें (_S)"
 
-#: crates/desk-ui/src/commands.rs:648
+#: crates/desk-ui/src/commands.rs:699
 msgid "Save As"
 msgstr "इस रूप में सहेजें"
 
-#: crates/desk-ui/src/commands.rs:653
+#: crates/desk-ui/src/commands.rs:704
 msgid "Save _As…"
 msgstr "इस रूप में सहेजें (_A)…"
 
-#: crates/desk-ui/src/commands.rs:654
+#: crates/desk-ui/src/commands.rs:705
 msgid "Print"
 msgstr "प्रिंट करें"
 
-#: crates/desk-ui/src/commands.rs:654
+#: crates/desk-ui/src/commands.rs:705
 msgid "_Print…"
 msgstr "प्रिंट करें (_P)…"
 
-#: crates/desk-ui/src/commands.rs:657 crates/desk-ui/src/commands.rs:1201
+#: crates/desk-ui/src/commands.rs:708 crates/desk-ui/src/commands.rs:1252
 #: crates/desk-ui/src/undo_names.rs:68
 msgid "Duplicate"
 msgstr "प्रतिलिपि बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:665
+#: crates/desk-ui/src/commands.rs:716
 msgid "Document info"
 msgstr "दस्तावेज़ जानकारी"
 
-#: crates/desk-ui/src/commands.rs:670
+#: crates/desk-ui/src/commands.rs:721
 msgid "Document _Info"
 msgstr "दस्तावेज़ जानकारी (_I)"
 
-#: crates/desk-ui/src/commands.rs:674
+#: crates/desk-ui/src/commands.rs:725
 msgid "Close the document"
 msgstr "दस्तावेज़ बंद करें"
 
-#: crates/desk-ui/src/commands.rs:679
+#: crates/desk-ui/src/commands.rs:730
 msgid "C_lose"
 msgstr "बंद करें (_L)"
 
-#: crates/desk-ui/src/commands.rs:682
+#: crates/desk-ui/src/commands.rs:733
 msgid "Close the window"
 msgstr "विंडो बंद करें"
 
-#: crates/desk-ui/src/commands.rs:687
+#: crates/desk-ui/src/commands.rs:738
 msgid "Close _Window"
 msgstr "विंडो बंद करें (_W)"
 
-#: crates/desk-ui/src/commands.rs:690
+#: crates/desk-ui/src/commands.rs:741
 msgid "Close all windows"
 msgstr "सभी विंडो बंद करें"
 
-#: crates/desk-ui/src/commands.rs:695
+#: crates/desk-ui/src/commands.rs:746
 msgid "Close _All Windows"
 msgstr "सभी विंडो बंद करें (_A)"
 
-#: crates/desk-ui/src/commands.rs:696
+#: crates/desk-ui/src/commands.rs:747
 msgid "Move Tab to _New Window"
 msgstr "टैब को नई विंडो में ले जाएँ (_N)"
 
-#: crates/desk-ui/src/commands.rs:697
+#: crates/desk-ui/src/commands.rs:748
 msgid "_Merge All Windows"
 msgstr "सभी विंडो मिलाएँ (_M)"
 
-#: crates/desk-ui/src/commands.rs:700
+#: crates/desk-ui/src/commands.rs:751
 msgid "Previous or next document"
 msgstr "पिछला या अगला दस्तावेज़"
 
-#: crates/desk-ui/src/commands.rs:706
+#: crates/desk-ui/src/commands.rs:757
 msgid "Next or previous document"
 msgstr "अगला या पिछला दस्तावेज़"
 
-#: crates/desk-ui/src/commands.rs:712
+#: crates/desk-ui/src/commands.rs:763
 msgid "First to ninth document"
 msgstr "पहले से नौवाँ दस्तावेज़"
 
-#: crates/desk-ui/src/commands.rs:719 crates/desk-ui/src/preferences.rs:973
+#: crates/desk-ui/src/commands.rs:770 crates/desk-ui/src/preferences.rs:973
 msgid "Preferences"
 msgstr "प्राथमिकताएँ"
 
-#: crates/desk-ui/src/commands.rs:724
+#: crates/desk-ui/src/commands.rs:775
 msgid "_Preferences"
 msgstr "प्राथमिकताएँ (_P)"
 
-#: crates/desk-ui/src/commands.rs:725
+#: crates/desk-ui/src/commands.rs:776
 msgid "Settings…"
 msgstr "प्राथमिकताएँ…"
 
-#: crates/desk-ui/src/commands.rs:728
+#: crates/desk-ui/src/commands.rs:779
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
-#: crates/desk-ui/src/commands.rs:733
+#: crates/desk-ui/src/commands.rs:784
 msgid "_Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट (_K)"
 
-#: crates/desk-ui/src/commands.rs:736
+#: crates/desk-ui/src/commands.rs:787
 msgid "Search commands"
 msgstr "कमांड खोजें"
 
-#: crates/desk-ui/src/commands.rs:741
+#: crates/desk-ui/src/commands.rs:792
 msgid "Search _Commands…"
 msgstr "कमांड खोजें (_C)…"
 
-#: crates/desk-ui/src/commands.rs:742
+#: crates/desk-ui/src/commands.rs:793
 msgid "Help"
 msgstr "सहायता"
 
-#: crates/desk-ui/src/commands.rs:742
+#: crates/desk-ui/src/commands.rs:793
 msgid "_Help"
 msgstr "सहायता (_H)"
 
-#: crates/desk-ui/src/commands.rs:743
+#: crates/desk-ui/src/commands.rs:794
 msgid "Main menu"
 msgstr "मुख्य मेनू"
 
-#: crates/desk-ui/src/commands.rs:745
+#: crates/desk-ui/src/commands.rs:796
 msgid "Context menu"
 msgstr "संदर्भ मेनू"
 
-#: crates/desk-ui/src/commands.rs:750
+#: crates/desk-ui/src/commands.rs:801
 msgid "Quit"
 msgstr "बाहर निकलें"
 
-#: crates/desk-ui/src/commands.rs:754
+#: crates/desk-ui/src/commands.rs:805
 msgid "Show the sidebar"
 msgstr "साइडबार दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:761 crates/desk-ui/src/window/header.rs:146
+#: crates/desk-ui/src/commands.rs:812 crates/desk-ui/src/window/header.rs:146
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Inspector"
 msgstr "निरीक्षक"
 
-#: crates/desk-ui/src/commands.rs:771
+#: crates/desk-ui/src/commands.rs:822
 msgid "Next tab of the Inspector"
 msgstr "निरीक्षक का अगला टैब दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:776
+#: crates/desk-ui/src/commands.rs:827
 msgid "Show Next Inspector Tab"
 msgstr "निरीक्षक का अगला टैब दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:779
+#: crates/desk-ui/src/commands.rs:830
 msgid "Previous tab of the Inspector"
 msgstr "निरीक्षक का पिछला टैब दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:784
+#: crates/desk-ui/src/commands.rs:835
 msgid "Show Previous Inspector Tab"
 msgstr "निरीक्षक का पिछला टैब दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:787
+#: crates/desk-ui/src/commands.rs:838
 msgid "Show the styles in the sidebar"
 msgstr "साइडबार में शैलियाँ दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:792
+#: crates/desk-ui/src/commands.rs:843
 msgid "_Styles"
 msgstr "शैलियाँ (_S)"
 
-#: crates/desk-ui/src/commands.rs:795
+#: crates/desk-ui/src/commands.rs:846
 msgid "Show colors"
 msgstr "रंग दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:800
+#: crates/desk-ui/src/commands.rs:851
 msgid "_Colors…"
 msgstr "रंग (_C)…"
 
-#: crates/desk-ui/src/commands.rs:804
+#: crates/desk-ui/src/commands.rs:855
 msgid "Show the functions"
 msgstr "फ़ंक्शन दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:811 crates/desk-ui/src/find.rs:285
+#: crates/desk-ui/src/commands.rs:862 crates/desk-ui/src/find.rs:285
 #: crates/desk-ui/src/find.rs:378
 msgid "Find & Replace"
 msgstr "खोजें और बदलें"
 
-#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/find.rs:318
+#: crates/desk-ui/src/commands.rs:869 crates/desk-ui/src/find.rs:318
 #: crates/desk-ui/src/undo_names.rs:160
 msgid "Replace"
 msgstr "बदलें"
 
-#: crates/desk-ui/src/commands.rs:825
+#: crates/desk-ui/src/commands.rs:876
 msgid "Find next"
 msgstr "अगला खोजें"
 
-#: crates/desk-ui/src/commands.rs:832
+#: crates/desk-ui/src/commands.rs:883
 msgid "Find previous"
 msgstr "पिछला खोजें"
 
-#: crates/desk-ui/src/commands.rs:839
+#: crates/desk-ui/src/commands.rs:890
 msgid "Use selection for Find"
 msgstr "खोज के लिए चयन उपयोग करें"
 
-#: crates/desk-ui/src/commands.rs:848
+#: crates/desk-ui/src/commands.rs:899
 msgid "Use Selection for Replace"
 msgstr "बदलने के लिए चयन उपयोग करें"
 
-#: crates/desk-ui/src/commands.rs:853
+#: crates/desk-ui/src/commands.rs:904
 msgid "Jump to the selection"
 msgstr "चयन पर जाएँ"
 
-#: crates/desk-ui/src/commands.rs:860
+#: crates/desk-ui/src/commands.rs:911
 #: crates/desk-ui/src/document_controls.rs:441
 msgid "Go to Page"
 msgstr "पृष्ठ पर जाएँ"
 
-#: crates/desk-ui/src/commands.rs:865
+#: crates/desk-ui/src/commands.rs:916
 msgid "Page…"
 msgstr "पृष्ठ…"
 
-#: crates/desk-ui/src/commands.rs:869
+#: crates/desk-ui/src/commands.rs:920
 msgid "Show the search results in the sidebar"
 msgstr "साइडबार में खोज परिणाम दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:874
+#: crates/desk-ui/src/commands.rs:925
 msgid "Searc_h Results"
 msgstr "खोज परिणाम (_H)"
 
-#: crates/desk-ui/src/commands.rs:877 crates/desk-ui/src/window.rs:874
+#: crates/desk-ui/src/commands.rs:928 crates/desk-ui/src/window.rs:874
 msgid "Spelling and Grammar"
 msgstr "वर्तनी और व्याकरण"
 
-#: crates/desk-ui/src/commands.rs:882 crates/desk-ui/src/window.rs:6146
+#: crates/desk-ui/src/commands.rs:933 crates/desk-ui/src/window.rs:6159
 msgid "Spe_lling and Grammar"
 msgstr "वर्तनी और व्याकरण (_L)"
 
-#: crates/desk-ui/src/commands.rs:883
+#: crates/desk-ui/src/commands.rs:934
 msgid "Show Spelling and Grammar"
 msgstr "वर्तनी और व्याकरण दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:886
+#: crates/desk-ui/src/commands.rs:937
 msgid "Zoom in"
 msgstr "ज़ूम इन"
 
-#: crates/desk-ui/src/commands.rs:893
+#: crates/desk-ui/src/commands.rs:944
 msgid "Zoom out"
 msgstr "ज़ूम आउट"
 
-#: crates/desk-ui/src/commands.rs:900
+#: crates/desk-ui/src/commands.rs:951
 msgid "Actual size"
 msgstr "वास्तविक आकार"
 
-#: crates/desk-ui/src/commands.rs:907
+#: crates/desk-ui/src/commands.rs:958
 msgid "Zoom to the selection"
 msgstr "चयन तक ज़ूम करें"
 
-#: crates/desk-ui/src/commands.rs:912
+#: crates/desk-ui/src/commands.rs:963
 msgid "Zoom to _Selection"
 msgstr "चयन तक ज़ूम करें (_S)"
 
-#: crates/desk-ui/src/commands.rs:914
+#: crates/desk-ui/src/commands.rs:965
 msgid "Fullscreen"
 msgstr "पूर्ण स्क्रीन"
 
-#: crates/desk-ui/src/commands.rs:915
+#: crates/desk-ui/src/commands.rs:966
 msgid "_Fullscreen"
 msgstr "पूर्ण स्क्रीन (_F)"
 
-#: crates/desk-ui/src/commands.rs:916
+#: crates/desk-ui/src/commands.rs:967
 msgid "Enter Full Screen"
 msgstr "पूर्ण स्क्रीन"
 
-#: crates/desk-ui/src/commands.rs:918
+#: crates/desk-ui/src/commands.rs:969
 msgid "Undo"
 msgstr "पूर्ववत करें"
 
-#: crates/desk-ui/src/commands.rs:921
+#: crates/desk-ui/src/commands.rs:972
 msgid "Redo"
 msgstr "फिर से करें"
 
-#: crates/desk-ui/src/commands.rs:926 crates/desk-ui/src/undo_names.rs:219
+#: crates/desk-ui/src/commands.rs:977 crates/desk-ui/src/undo_names.rs:219
 msgid "Cut"
 msgstr "काटें"
 
-#: crates/desk-ui/src/commands.rs:927 crates/desk-ui/src/commands.rs:1817
+#: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/commands.rs:2059
 msgid "Cu_t"
 msgstr "काटें (_T)"
 
-#: crates/desk-ui/src/commands.rs:929
+#: crates/desk-ui/src/commands.rs:980
 msgid "Copy"
 msgstr "कॉपी करें"
 
-#: crates/desk-ui/src/commands.rs:930 crates/desk-ui/src/commands.rs:1818
+#: crates/desk-ui/src/commands.rs:981 crates/desk-ui/src/commands.rs:2060
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "कॉपी करें (_C)"
 
-#: crates/desk-ui/src/commands.rs:932 crates/desk-ui/src/undo_names.rs:155
+#: crates/desk-ui/src/commands.rs:983 crates/desk-ui/src/undo_names.rs:155
 msgid "Paste"
 msgstr "चिपकाएँ"
 
-#: crates/desk-ui/src/commands.rs:933 crates/desk-ui/src/commands.rs:1819
+#: crates/desk-ui/src/commands.rs:984 crates/desk-ui/src/commands.rs:2061
 msgid "_Paste"
 msgstr "चिपकाएँ (_P)"
 
-#: crates/desk-ui/src/commands.rs:938
+#: crates/desk-ui/src/commands.rs:989
 msgid "Paste and match style"
 msgstr "चिपकाएँ और शैली मिलाएँ"
 
-#: crates/desk-ui/src/commands.rs:943
+#: crates/desk-ui/src/commands.rs:994
 msgid "Paste and _Match Style"
 msgstr "चिपकाएँ और शैली मिलाएँ (_M)"
 
-#: crates/desk-ui/src/commands.rs:947
+#: crates/desk-ui/src/commands.rs:998
 msgid "Select all"
 msgstr "सभी चुनें"
 
-#: crates/desk-ui/src/commands.rs:952 crates/desk-ui/src/commands.rs:1822
+#: crates/desk-ui/src/commands.rs:1003 crates/desk-ui/src/commands.rs:2064
 msgid "Select _All"
 msgstr "सभी चुनें (_A)"
 
-#: crates/desk-ui/src/commands.rs:955
+#: crates/desk-ui/src/commands.rs:1006
 msgid "Deselect all"
 msgstr "सभी अचयनित करें"
 
-#: crates/desk-ui/src/commands.rs:960 crates/desk-ui/src/window.rs:3680
+#: crates/desk-ui/src/commands.rs:1011 crates/desk-ui/src/window.rs:3685
 msgid "_Deselect All"
 msgstr "सभी अचयनित करें (_D)"
 
-#: crates/desk-ui/src/commands.rs:963
+#: crates/desk-ui/src/commands.rs:1014
 msgid "Special characters"
 msgstr "विशेष अक्षर"
 
-#: crates/desk-ui/src/commands.rs:968
+#: crates/desk-ui/src/commands.rs:1019
 msgid "Special _Characters…"
 msgstr "विशेष अक्षर (_C)…"
 
-#: crates/desk-ui/src/commands.rs:969
+#: crates/desk-ui/src/commands.rs:1020
 msgid "Emoji & Symbols"
 msgstr "इमोजी और प्रतीक"
 
-#: crates/desk-ui/src/commands.rs:970
+#: crates/desk-ui/src/commands.rs:1021
 msgid "Line break"
 msgstr "पंक्ति विराम"
 
-#: crates/desk-ui/src/commands.rs:971 crates/desk-ui/src/commands.rs:1521
+#: crates/desk-ui/src/commands.rs:1022 crates/desk-ui/src/commands.rs:1572
 msgid "Insert page break"
 msgstr "पृष्ठ विराम सम्मिलित करें"
 
-#: crates/desk-ui/src/commands.rs:973
+#: crates/desk-ui/src/commands.rs:1024
 msgid "Delete the word before"
 msgstr "पिछला शब्द हटाएँ"
 
-#: crates/desk-ui/src/commands.rs:979
+#: crates/desk-ui/src/commands.rs:1030
 msgid "Move by word"
 msgstr "शब्द से हिलाएँ"
 
-#: crates/desk-ui/src/commands.rs:985
+#: crates/desk-ui/src/commands.rs:1036
 msgid "Move by paragraph"
 msgstr "अनुच्छेद से हिलाएँ"
 
-#: crates/desk-ui/src/commands.rs:991
+#: crates/desk-ui/src/commands.rs:1042
 msgid "Start or end of the line"
 msgstr "पंक्ति का आरंभ या अंत"
 
-#: crates/desk-ui/src/commands.rs:997
+#: crates/desk-ui/src/commands.rs:1048
 msgid "Start or end of the document"
 msgstr "दस्तावेज़ का आरंभ या अंत"
 
-#: crates/desk-ui/src/commands.rs:1003
+#: crates/desk-ui/src/commands.rs:1054
 msgid "Select while moving"
 msgstr "हिलाते हुए चुनें"
 
-#: crates/desk-ui/src/commands.rs:1009
+#: crates/desk-ui/src/commands.rs:1060
 msgid "Change the level of a list item alone"
 msgstr "केवल एक सूची आइटम का स्तर बदलें"
 
-#: crates/desk-ui/src/commands.rs:1015
+#: crates/desk-ui/src/commands.rs:1066
 msgid "_Bold"
 msgstr "बोल्ड (_B)"
 
-#: crates/desk-ui/src/commands.rs:1018
+#: crates/desk-ui/src/commands.rs:1069
 msgid "_Italic"
 msgstr "इटैलिक (_I)"
 
-#: crates/desk-ui/src/commands.rs:1022 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/commands.rs:1073 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
 #: crates/desk-ui/src/object_text_pane.rs:49
 #: crates/desk-ui/src/style_looks.rs:52
 msgid "Underline"
 msgstr "रेखांकन"
 
-#: crates/desk-ui/src/commands.rs:1027
+#: crates/desk-ui/src/commands.rs:1078
 msgid "_Underline"
 msgstr "रेखांकन (_U)"
 
-#: crates/desk-ui/src/commands.rs:1031
+#: crates/desk-ui/src/commands.rs:1082
 msgid "Make the text bigger"
 msgstr "टेक्स्ट बड़ा करें"
 
-#: crates/desk-ui/src/commands.rs:1036
+#: crates/desk-ui/src/commands.rs:1087
 msgid "Bi_gger"
 msgstr "बड़ा (_G)"
 
-#: crates/desk-ui/src/commands.rs:1040
+#: crates/desk-ui/src/commands.rs:1091
 msgid "Make the text smaller"
 msgstr "टेक्स्ट छोटा करें"
 
-#: crates/desk-ui/src/commands.rs:1045
+#: crates/desk-ui/src/commands.rs:1096
 msgid "S_maller"
 msgstr "छोटा (_M)"
 
-#: crates/desk-ui/src/commands.rs:1049
+#: crates/desk-ui/src/commands.rs:1100
 msgid "Tighten the character spacing"
 msgstr "अक्षर अंतराल कम करें"
 
-#: crates/desk-ui/src/commands.rs:1054
+#: crates/desk-ui/src/commands.rs:1105
 msgid "_Tighten"
 msgstr "कसें (_T)"
 
-#: crates/desk-ui/src/commands.rs:1058
+#: crates/desk-ui/src/commands.rs:1109
 msgid "Loosen the character spacing"
 msgstr "अक्षर अंतराल बढ़ाएँ"
 
-#: crates/desk-ui/src/commands.rs:1063
+#: crates/desk-ui/src/commands.rs:1114
 msgid "_Loosen"
 msgstr "ढीला करें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1067 crates/desk-ui/src/effects.rs:102
+#: crates/desk-ui/src/commands.rs:1118 crates/desk-ui/src/effects.rs:102
 msgid "Superscript"
 msgstr "सुपरस्क्रिप्ट"
 
-#: crates/desk-ui/src/commands.rs:1072
+#: crates/desk-ui/src/commands.rs:1123
 msgid "_Superscript"
 msgstr "सुपरस्क्रिप्ट (_S)"
 
-#: crates/desk-ui/src/commands.rs:1076 crates/desk-ui/src/effects.rs:103
+#: crates/desk-ui/src/commands.rs:1127 crates/desk-ui/src/effects.rs:103
 msgid "Subscript"
 msgstr "सबस्क्रिप्ट"
 
-#: crates/desk-ui/src/commands.rs:1081
+#: crates/desk-ui/src/commands.rs:1132
 msgid "Su_bscript"
 msgstr "सबस्क्रिप्ट (_B)"
 
-#: crates/desk-ui/src/commands.rs:1084
+#: crates/desk-ui/src/commands.rs:1135
 msgid "Decrease or increase the indent"
 msgstr "इंडेंट घटाएँ या बढ़ाएँ"
 
-#: crates/desk-ui/src/commands.rs:1090
+#: crates/desk-ui/src/commands.rs:1141
 msgid "Type a nonbreaking space"
 msgstr "न टूटने वाला स्पेस टाइप करें"
 
-#: crates/desk-ui/src/commands.rs:1097
+#: crates/desk-ui/src/commands.rs:1148
 msgid "Add or edit a link"
 msgstr "लिंक जोड़ें या संपादित करें"
 
-#: crates/desk-ui/src/commands.rs:1102
+#: crates/desk-ui/src/commands.rs:1153
 msgid "_Hyperlink"
 msgstr "हाइपरलिंक (_H)"
 
-#: crates/desk-ui/src/commands.rs:1103
+#: crates/desk-ui/src/commands.rs:1154
 msgid "Add Link…"
 msgstr "लिंक सम्मिलित करें…"
 
-#: crates/desk-ui/src/commands.rs:1107
+#: crates/desk-ui/src/commands.rs:1158
 msgid "Align left"
 msgstr "बाएँ संरेखित करें"
 
-#: crates/desk-ui/src/commands.rs:1121
+#: crates/desk-ui/src/commands.rs:1172
 msgid "Align right"
 msgstr "दाएँ संरेखित करें"
 
-#: crates/desk-ui/src/commands.rs:1128 crates/desk-ui/src/format_pane.rs:65
+#: crates/desk-ui/src/commands.rs:1179 crates/desk-ui/src/format_pane.rs:65
 #: crates/desk-ui/src/object_text_pane.rs:67
 msgid "Justify"
 msgstr "दोनों ओर संरेखित करें"
 
-#: crates/desk-ui/src/commands.rs:1135
+#: crates/desk-ui/src/commands.rs:1186
 msgid "Align a cell automatically"
 msgstr "सेल को अपने आप संरेखित करें"
 
-#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/table_pane.rs:351
+#: crates/desk-ui/src/commands.rs:1191 crates/desk-ui/src/table_pane.rs:351
 msgid "Auto-Align Table Cell"
 msgstr "तालिका सेल स्वतः संरेखित करें"
 
-#: crates/desk-ui/src/commands.rs:1144
+#: crates/desk-ui/src/commands.rs:1195
 msgid "Copy style"
 msgstr "शैली कॉपी करें"
 
-#: crates/desk-ui/src/commands.rs:1149
+#: crates/desk-ui/src/commands.rs:1200
 msgid "Cop_y Style"
 msgstr "_शैली कॉपी करें"
 
-#: crates/desk-ui/src/commands.rs:1153
+#: crates/desk-ui/src/commands.rs:1204
 msgid "Paste style"
 msgstr "शैली चिपकाएँ"
 
-#: crates/desk-ui/src/commands.rs:1158
+#: crates/desk-ui/src/commands.rs:1209
 msgid "Paste Sty_le"
 msgstr "शैली चिपकाएँ (_L)"
 
-#: crates/desk-ui/src/commands.rs:1161
+#: crates/desk-ui/src/commands.rs:1212
 msgid "Apply the style of the key"
 msgstr "कुंजी की शैली लागू करें"
 
-#: crates/desk-ui/src/commands.rs:1176
+#: crates/desk-ui/src/commands.rs:1227
 msgid "Apply a style and drop the formatting over it"
 msgstr "शैली लागू करें और उसके ऊपर का प्रारूपण हटाएँ"
 
-#: crates/desk-ui/src/commands.rs:1183
+#: crates/desk-ui/src/commands.rs:1234
 msgid "Find the next misspelled word"
 msgstr "अगला गलत वर्तनी वाला शब्द खोजें"
 
-#: crates/desk-ui/src/commands.rs:1188
+#: crates/desk-ui/src/commands.rs:1239
 msgid "_Check Document Now"
 msgstr "दस्तावेज़ अभी जाँचें (_C)"
 
-#: crates/desk-ui/src/commands.rs:1194
+#: crates/desk-ui/src/commands.rs:1245
 msgid "Select the next object"
 msgstr "अगली वस्तु चुनें"
 
-#: crates/desk-ui/src/commands.rs:1206
+#: crates/desk-ui/src/commands.rs:1257
 msgid "Dupl_icate"
 msgstr "प्रतिलिपि बनाएँ (_I)"
 
-#: crates/desk-ui/src/commands.rs:1214
+#: crates/desk-ui/src/commands.rs:1265
 msgid "Replace _Image…"
 msgstr "_चित्र बदलें…"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1268
 msgid "Replace Mo_vie…"
 msgstr "_फ़िल्म बदलें…"
 
-#: crates/desk-ui/src/commands.rs:1220
+#: crates/desk-ui/src/commands.rs:1271
 msgid "Edit E_quation…"
 msgstr "_समीकरण संपादित करें…"
 
-#: crates/desk-ui/src/commands.rs:1226
+#: crates/desk-ui/src/commands.rs:1277
 msgid "Choose an image, movie or sound"
 msgstr "चित्र, फ़िल्म या ध्वनि चुनें"
 
-#: crates/desk-ui/src/commands.rs:1231
+#: crates/desk-ui/src/commands.rs:1282
 msgid "_Image, Movie or Sound…"
 msgstr "चित्र, फ़िल्म या ध्वनि (_I)…"
 
-#: crates/desk-ui/src/commands.rs:1232 crates/desk-ui/src/fill_rows.rs:192
+#: crates/desk-ui/src/commands.rs:1283 crates/desk-ui/src/fill_rows.rs:192
 msgid "Choose…"
 msgstr "चुनें…"
 
-#: crates/desk-ui/src/commands.rs:1236
+#: crates/desk-ui/src/commands.rs:1287
 msgid "Insert an equation"
 msgstr "समीकरण सम्मिलित करें"
 
-#: crates/desk-ui/src/commands.rs:1241
+#: crates/desk-ui/src/commands.rs:1292
 msgid "_Equation…"
 msgstr "समीकरण (_E)…"
 
-#: crates/desk-ui/src/commands.rs:1246
+#: crates/desk-ui/src/commands.rs:1297
 msgid "Draw with the pen"
 msgstr "पेन से बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1251 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1302 crates/desk-ui/src/shape_popover.rs:148
 msgid "Pe_n"
 msgstr "पेन (_N)"
 
-#: crates/desk-ui/src/commands.rs:1252
+#: crates/desk-ui/src/commands.rs:1303
 msgid "Draw with Pen"
 msgstr "पेन से बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1257
+#: crates/desk-ui/src/commands.rs:1308
 msgid "Change the mask of the image"
 msgstr "चित्र का मास्क बदलता है"
 
-#: crates/desk-ui/src/commands.rs:1262
+#: crates/desk-ui/src/commands.rs:1313
 msgid "_Edit Mask"
 msgstr "मास्क संपादित करें (_E)"
 
-#: crates/desk-ui/src/commands.rs:1263 crates/desk-ui/src/window.rs:6359
+#: crates/desk-ui/src/commands.rs:1314 crates/desk-ui/src/window.rs:6379
 msgid "Mask with Selection"
 msgstr "चयन से मास्क करें"
 
-#: crates/desk-ui/src/commands.rs:1267
+#: crates/desk-ui/src/commands.rs:1318
 msgid "Bring to front"
 msgstr "सबसे आगे लाएँ"
 
-#: crates/desk-ui/src/commands.rs:1272
+#: crates/desk-ui/src/commands.rs:1323
 msgid "Bring to _Front"
 msgstr "सबसे आगे लाएँ (_F)"
 
-#: crates/desk-ui/src/commands.rs:1276
+#: crates/desk-ui/src/commands.rs:1327
 msgid "Bring forward"
 msgstr "आगे लाएँ"
 
-#: crates/desk-ui/src/commands.rs:1281
+#: crates/desk-ui/src/commands.rs:1332
 msgid "Bring _Forward"
 msgstr "आगे लाएँ (_F)"
 
-#: crates/desk-ui/src/commands.rs:1285
+#: crates/desk-ui/src/commands.rs:1336
 msgid "Send backward"
 msgstr "पीछे भेजें"
 
-#: crates/desk-ui/src/commands.rs:1290
+#: crates/desk-ui/src/commands.rs:1341
 msgid "Send _Backward"
 msgstr "पीछे भेजें (_B)"
 
-#: crates/desk-ui/src/commands.rs:1294
+#: crates/desk-ui/src/commands.rs:1345
 msgid "Send to back"
 msgstr "सबसे पीछे भेजें"
 
-#: crates/desk-ui/src/commands.rs:1299
+#: crates/desk-ui/src/commands.rs:1350
 msgid "Send to Bac_k"
 msgstr "सबसे पीछे भेजें (_K)"
 
-#: crates/desk-ui/src/commands.rs:1303 crates/desk-ui/src/undo_names.rs:291
+#: crates/desk-ui/src/commands.rs:1354 crates/desk-ui/src/undo_names.rs:291
 msgid "Group"
 msgstr "समूह बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1308
+#: crates/desk-ui/src/commands.rs:1359
 msgid "_Group"
 msgstr "समूह बनाएँ (_G)"
 
-#: crates/desk-ui/src/commands.rs:1312 crates/desk-ui/src/undo_names.rs:310
+#: crates/desk-ui/src/commands.rs:1363 crates/desk-ui/src/undo_names.rs:310
 msgid "Ungroup"
 msgstr "समूह तोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1317
+#: crates/desk-ui/src/commands.rs:1368
 msgid "_Ungroup"
 msgstr "समूह तोड़ें (_U)"
 
-#: crates/desk-ui/src/commands.rs:1319
+#: crates/desk-ui/src/commands.rs:1370
 msgid "Lock"
 msgstr "लॉक करें"
 
-#: crates/desk-ui/src/commands.rs:1320
+#: crates/desk-ui/src/commands.rs:1371
 msgid "_Lock"
 msgstr "लॉक करें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1324
+#: crates/desk-ui/src/commands.rs:1375
 msgid "Unlock"
 msgstr "अनलॉक करें"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1380
 msgid "U_nlock"
 msgstr "अनलॉक करें (_N)"
 
-#: crates/desk-ui/src/commands.rs:1335
+#: crates/desk-ui/src/commands.rs:1386
 msgid "Define as text placeholder"
 msgstr "टेक्स्ट प्लेसहोल्डर के रूप में परिभाषित करें"
 
-#: crates/desk-ui/src/commands.rs:1343
+#: crates/desk-ui/src/commands.rs:1394
 msgid "Define as media placeholder"
 msgstr "मीडिया प्लेसहोल्डर के रूप में परिभाषित करें"
 
-#: crates/desk-ui/src/commands.rs:1350
+#: crates/desk-ui/src/commands.rs:1401
 msgid "Nudge the selected objects"
 msgstr "चयनित वस्तुओं को थोड़ा खिसकाएँ"
 
-#: crates/desk-ui/src/commands.rs:1355
+#: crates/desk-ui/src/commands.rs:1406
 msgid "Deselect the objects"
 msgstr "वस्तुओं को अचयनित करें"
 
-#: crates/desk-ui/src/commands.rs:1359
+#: crates/desk-ui/src/commands.rs:1410
 msgid "Show ruler"
 msgstr "रूलर दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:1364
+#: crates/desk-ui/src/commands.rs:1415
 msgid "_Ruler"
 msgstr "रूलर (_R)"
 
-#: crates/desk-ui/src/commands.rs:1365
+#: crates/desk-ui/src/commands.rs:1416
 msgid "Show Rulers"
 msgstr "रूलर दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:1368
+#: crates/desk-ui/src/commands.rs:1419
 msgid "Show invisibles (breaks and spaces)"
 msgstr "अदृश्य चिह्न दिखाएँ (विराम और रिक्त स्थान)"
 
-#: crates/desk-ui/src/commands.rs:1373
+#: crates/desk-ui/src/commands.rs:1424
 msgid "_Invisibles"
 msgstr "अदृश्य चिह्न (_I)"
 
-#: crates/desk-ui/src/commands.rs:1376
+#: crates/desk-ui/src/commands.rs:1427
 msgid "Show layout"
 msgstr "लेआउट दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:1381
+#: crates/desk-ui/src/commands.rs:1432
 msgid "_Layout"
 msgstr "लेआउट (_L)"
 
-#: crates/desk-ui/src/commands.rs:1384
+#: crates/desk-ui/src/commands.rs:1435
 msgid "Screen View"
 msgstr "स्क्रीन दृश्य"
 
-#: crates/desk-ui/src/commands.rs:1389
+#: crates/desk-ui/src/commands.rs:1440
 msgid "Scr_een View"
 msgstr "स्क्रीन दृश्य (_E)"
 
-#: crates/desk-ui/src/commands.rs:1390
+#: crates/desk-ui/src/commands.rs:1441
 msgid "Enter Screen View"
 msgstr "स्क्रीन दृश्य"
 
-#: crates/desk-ui/src/commands.rs:1394
+#: crates/desk-ui/src/commands.rs:1445
 msgid "Comment on the selection or the word"
 msgstr "चयन या शब्द पर टिप्पणी करें"
 
-#: crates/desk-ui/src/commands.rs:1399 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1450 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "टिप्पणी (_M)"
 
-#: crates/desk-ui/src/commands.rs:1403
+#: crates/desk-ui/src/commands.rs:1454
 msgid "Next comment"
 msgstr "अगली टिप्पणी"
 
-#: crates/desk-ui/src/commands.rs:1408 crates/desk-ui/src/comments_page.rs:233
+#: crates/desk-ui/src/commands.rs:1459 crates/desk-ui/src/comments_page.rs:233
 #: crates/desk-ui/src/surface_comments.rs:235
 msgid "Next Comment"
 msgstr "अगली टिप्पणी"
 
-#: crates/desk-ui/src/commands.rs:1409
+#: crates/desk-ui/src/commands.rs:1460
 msgid "Show Next Comment or Change"
 msgstr "अगली टिप्पणी या परिवर्तन"
 
-#: crates/desk-ui/src/commands.rs:1413
+#: crates/desk-ui/src/commands.rs:1464
 msgid "Previous comment"
 msgstr "पिछली टिप्पणी"
 
-#: crates/desk-ui/src/commands.rs:1418 crates/desk-ui/src/comments_page.rs:231
+#: crates/desk-ui/src/commands.rs:1469 crates/desk-ui/src/comments_page.rs:231
 #: crates/desk-ui/src/surface_comments.rs:233
 msgid "Previous Comment"
 msgstr "पिछली टिप्पणी"
 
-#: crates/desk-ui/src/commands.rs:1419
+#: crates/desk-ui/src/commands.rs:1470
 msgid "Show Previous Comment or Change"
 msgstr "पिछली टिप्पणी या परिवर्तन"
 
-#: crates/desk-ui/src/commands.rs:1425
+#: crates/desk-ui/src/commands.rs:1476
 msgid "New slide"
 msgstr "नई स्लाइड"
 
-#: crates/desk-ui/src/commands.rs:1430
+#: crates/desk-ui/src/commands.rs:1481
 msgid "_New Slide"
 msgstr "नई स्लाइड (_N)"
 
-#: crates/desk-ui/src/commands.rs:1433
+#: crates/desk-ui/src/commands.rs:1484
 msgid "Skip slide"
 msgstr "स्लाइड छोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1438
+#: crates/desk-ui/src/commands.rs:1489
 msgid "_Skip Slide"
 msgstr "स्लाइड छोड़ें (_S)"
 
-#: crates/desk-ui/src/commands.rs:1441
+#: crates/desk-ui/src/commands.rs:1492
 msgid "Comment on the slide"
 msgstr "स्लाइड पर टिप्पणी करें"
 
-#: crates/desk-ui/src/commands.rs:1446 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6160 crates/desk-ui/src/window.rs:6280
-#: crates/desk-ui/src/window.rs:6329
+#: crates/desk-ui/src/commands.rs:1497 crates/desk-ui/src/comments_page.rs:247
+#: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window.rs:6300
+#: crates/desk-ui/src/window.rs:6349
 msgid "_Add Comment"
 msgstr "टिप्पणी जोड़ें (_A)"
 
-#: crates/desk-ui/src/commands.rs:1449 crates/desk-ui/src/editing/find.rs:370
+#: crates/desk-ui/src/commands.rs:1500 crates/desk-ui/src/editing/find.rs:370
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
 msgstr "प्रस्तुतकर्ता नोट"
 
-#: crates/desk-ui/src/commands.rs:1454
+#: crates/desk-ui/src/commands.rs:1505
 msgid "Presenter _Notes"
 msgstr "प्रस्तुतकर्ता नोट (_N)"
 
-#: crates/desk-ui/src/commands.rs:1455
+#: crates/desk-ui/src/commands.rs:1506
 msgid "Show Presenter Notes"
 msgstr "प्रस्तुतकर्ता नोट दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:1457
+#: crates/desk-ui/src/commands.rs:1508
 msgid "Previous or next slide"
 msgstr "पिछली या अगली स्लाइड"
 
-#: crates/desk-ui/src/commands.rs:1463
+#: crates/desk-ui/src/commands.rs:1514
 msgid "First or last slide"
 msgstr "पहली या अंतिम स्लाइड"
 
-#: crates/desk-ui/src/commands.rs:1470
+#: crates/desk-ui/src/commands.rs:1521
 msgid "Play the presentation"
 msgstr "प्रस्तुति चलाएँ"
 
-#: crates/desk-ui/src/commands.rs:1475
+#: crates/desk-ui/src/commands.rs:1526
 msgid "Play from _Start"
 msgstr "शुरू से चलाएँ (_S)"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1528
 msgid "Browse All Versions…"
 msgstr "सभी संस्करण ब्राउज़ करें…"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1528
 msgid "_Browse Versions…"
 msgstr "संस्करण ब्राउज़ करें (_B)…"
 
-#: crates/desk-ui/src/commands.rs:1478
+#: crates/desk-ui/src/commands.rs:1529
 msgid "_PDF…"
 msgstr "PDF (_P)…"
 
-#: crates/desk-ui/src/commands.rs:1479
+#: crates/desk-ui/src/commands.rs:1530
 msgid "_Word…"
 msgstr "Word (_W)…"
 
-#: crates/desk-ui/src/commands.rs:1480
+#: crates/desk-ui/src/commands.rs:1531
 msgid "_EPUB…"
 msgstr "EPUB (_E)…"
 
-#: crates/desk-ui/src/commands.rs:1481
+#: crates/desk-ui/src/commands.rs:1532
 msgid "_Lock Document"
 msgstr "दस्तावेज़ लॉक करें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1533
 msgid "_Language and Region…"
 msgstr "भाषा और क्षेत्र (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1483
+#: crates/desk-ui/src/commands.rs:1534
 msgid "Language & Region…"
 msgstr "भाषा और क्षेत्र…"
 
-#: crates/desk-ui/src/commands.rs:1484
+#: crates/desk-ui/src/commands.rs:1535
 msgid "Reduce File _Size…"
 msgstr "फ़ाइल का आकार घटाएँ (_S)…"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1536
 msgid "Save a _Copy…"
 msgstr "प्रति सहेजें (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1487
+#: crates/desk-ui/src/commands.rs:1538
 msgid "_Move To…"
 msgstr "यहाँ ले जाएँ (_M)…"
 
-#: crates/desk-ui/src/commands.rs:1488
+#: crates/desk-ui/src/commands.rs:1539
 msgid "Revert to _Last Opened"
 msgstr "अंतिम बार खोले गए पर लौटें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1489
+#: crates/desk-ui/src/commands.rs:1540
 msgid "_Import Styles…"
 msgstr "शैलियाँ आयात करें (_I)…"
 
-#: crates/desk-ui/src/commands.rs:1490
+#: crates/desk-ui/src/commands.rs:1541
 msgid "Page _Thumbnails"
 msgstr "पृष्ठ थंबनेल (_T)"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1542
 msgid "Table of C_ontents"
 msgstr "विषय-सूची (_O)"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1543
 msgid "Show Comments Pane"
 msgstr "टिप्पणी फलक दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1543
 msgid "_Comments"
 msgstr "टिप्पणियाँ (_C)"
 
-#: crates/desk-ui/src/commands.rs:1493
+#: crates/desk-ui/src/commands.rs:1544
 msgid "Edit Page _Templates"
 msgstr "पृष्ठ टेम्पलेट संपादित करें (_T)"
 
-#: crates/desk-ui/src/commands.rs:1495
+#: crates/desk-ui/src/commands.rs:1546
 msgid "Show _Guides"
 msgstr "गाइड दिखाएँ (_G)"
 
-#: crates/desk-ui/src/commands.rs:1496
+#: crates/desk-ui/src/commands.rs:1547
 msgid "Show Page _Template Guides"
 msgstr "पृष्ठ टेम्पलेट की गाइड दिखाएँ (_T)"
 
-#: crates/desk-ui/src/commands.rs:1497
+#: crates/desk-ui/src/commands.rs:1548
 msgid "_Clear All Guides"
 msgstr "सभी गाइड साफ़ करें (_C)"
 
-#: crates/desk-ui/src/commands.rs:1498
+#: crates/desk-ui/src/commands.rs:1549
 msgid "C_opy Guides"
 msgstr "गाइड की प्रतिलिपि बनाएँ (_O)"
 
-#: crates/desk-ui/src/commands.rs:1501
+#: crates/desk-ui/src/commands.rs:1552
 msgid "_Paste Guides"
 msgstr "गाइड चिपकाएँ (_P)"
 
-#: crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:1555
 msgid "Document _Warnings"
 msgstr "दस्तावेज़ चेतावनियाँ (_W)"
 
-#: crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:1555
 msgid "Show Warnings"
 msgstr "दस्तावेज़ चेतावनियाँ दिखाएँ"
 
-#: crates/desk-ui/src/commands.rs:1505
+#: crates/desk-ui/src/commands.rs:1556
 msgid "As _Outline"
 msgstr "रूपरेखा के रूप में (_O)"
 
-#: crates/desk-ui/src/commands.rs:1506
+#: crates/desk-ui/src/commands.rs:1557
 msgid "_Auto"
 msgstr "स्वचालित (_A)"
 
-#: crates/desk-ui/src/commands.rs:1507
+#: crates/desk-ui/src/commands.rs:1558
 msgid "_Bigger"
 msgstr "बड़ा (_B)"
 
-#: crates/desk-ui/src/commands.rs:1508
+#: crates/desk-ui/src/commands.rs:1559
 msgid "_Smaller"
 msgstr "छोटा (_S)"
 
-#: crates/desk-ui/src/commands.rs:1509
+#: crates/desk-ui/src/commands.rs:1560
 msgid "_Table"
 msgstr "तालिका (_T)"
 
-#: crates/desk-ui/src/commands.rs:1510 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1561 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "टेक्स्ट बॉक्स (_X)"
 
-#: crates/desk-ui/src/commands.rs:1511
+#: crates/desk-ui/src/commands.rs:1562
 msgid "3D _Object…"
 msgstr "3D वस्तु (_O)…"
 
-#: crates/desk-ui/src/commands.rs:1512
+#: crates/desk-ui/src/commands.rs:1563
 msgid "Record _Audio…"
 msgstr "ऑडियो रिकॉर्ड करें (_A)…"
 
-#: crates/desk-ui/src/commands.rs:1513
+#: crates/desk-ui/src/commands.rs:1564
 msgid "Image _Gallery"
 msgstr "चित्र गैलरी (_G)"
 
-#: crates/desk-ui/src/commands.rs:1514 crates/desk-ui/src/shape_popover.rs:149
+#: crates/desk-ui/src/commands.rs:1565 crates/desk-ui/src/shape_popover.rs:149
 msgid "Dra_wing"
 msgstr "चित्रांकन (_W)"
 
-#: crates/desk-ui/src/commands.rs:1517
+#: crates/desk-ui/src/commands.rs:1568
 msgid "_Blank Page"
 msgstr "खाली पृष्ठ (_B)"
 
-#: crates/desk-ui/src/commands.rs:1518 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1569 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:74 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:672
 msgid "Add Page"
 msgstr "पृष्ठ जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1520
+#: crates/desk-ui/src/commands.rs:1571
 msgid "_Page Break"
 msgstr "पृष्ठ विराम (_P)"
 
-#: crates/desk-ui/src/commands.rs:1524
+#: crates/desk-ui/src/commands.rs:1575
 msgid "_Column Break"
 msgstr "स्तंभ विराम (_C)"
 
-#: crates/desk-ui/src/commands.rs:1525
+#: crates/desk-ui/src/commands.rs:1576
 msgid "Insert column break"
 msgstr "स्तंभ विराम सम्मिलित करें"
 
-#: crates/desk-ui/src/commands.rs:1527
+#: crates/desk-ui/src/commands.rs:1578
 msgid "_Layout Break"
 msgstr "लेआउट विराम (_L)"
 
-#: crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:1579
 msgid "Insert layout break"
 msgstr "लेआउट विराम सम्मिलित करें"
 
-#: crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/commands.rs:1581
 msgid "_Section Break"
 msgstr "खंड विराम (_S)"
 
-#: crates/desk-ui/src/commands.rs:1531
+#: crates/desk-ui/src/commands.rs:1582
 msgid "Insert section break"
 msgstr "खंड विराम सम्मिलित करें"
 
-#: crates/desk-ui/src/commands.rs:1534
+#: crates/desk-ui/src/commands.rs:1585
 msgid "_Captured Pages…"
 msgstr "कैप्चर किए गए पृष्ठ (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1535
+#: crates/desk-ui/src/commands.rs:1586
 msgid "_Auto Page Numbers…"
 msgstr "स्वचालित पृष्ठ संख्याएँ (_A)…"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1587
 msgid "Page _Number"
 msgstr "पृष्ठ संख्या (_N)"
 
-#: crates/desk-ui/src/commands.rs:1537
+#: crates/desk-ui/src/commands.rs:1588
 msgid "Page Co_unt"
 msgstr "पृष्ठ गणना (_U)"
 
-#: crates/desk-ui/src/commands.rs:1538
+#: crates/desk-ui/src/commands.rs:1589
 msgid "_Date"
 msgstr "दिनांक (_D)"
 
-#: crates/desk-ui/src/commands.rs:1539
+#: crates/desk-ui/src/commands.rs:1590
 msgid "Date & Time"
 msgstr "दिनांक और समय"
 
-#: crates/desk-ui/src/commands.rs:1541
+#: crates/desk-ui/src/commands.rs:1592
 msgid "_File Name"
 msgstr "फ़ाइल नाम (_F)"
 
-#: crates/desk-ui/src/commands.rs:1542
+#: crates/desk-ui/src/commands.rs:1593
 msgid "Foot_note"
 msgstr "फ़ुटनोट (_N)"
 
-#: crates/desk-ui/src/commands.rs:1545
+#: crates/desk-ui/src/commands.rs:1596
 msgid "Ne_xt Note"
 msgstr "अगला नोट (_X)"
 
-#: crates/desk-ui/src/commands.rs:1546
+#: crates/desk-ui/src/commands.rs:1597
 msgid "Pre_vious Note"
 msgstr "पिछला नोट (_V)"
 
-#: crates/desk-ui/src/commands.rs:1547
+#: crates/desk-ui/src/commands.rs:1598
 msgid "Update Table of C_ontents"
 msgstr "विषय-सूची अपडेट करें (_O)"
 
-#: crates/desk-ui/src/commands.rs:1548
+#: crates/desk-ui/src/commands.rs:1599
 msgid "_Bookmark"
 msgstr "बुकमार्क (_B)"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1604
 msgid "Manage Bookmark _Suggestions"
 msgstr "बुकमार्क सुझाव प्रबंधित करें (_S)"
 
-#: crates/desk-ui/src/commands.rs:1555
+#: crates/desk-ui/src/commands.rs:1606
 msgid "Edit _Link…"
 msgstr "लिंक संपादित करें (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1607
 msgid "_Remove Link"
 msgstr "लिंक हटाएँ (_R)"
 
-#: crates/desk-ui/src/commands.rs:1557
+#: crates/desk-ui/src/commands.rs:1608
 msgid "Add _Linked Text Box"
 msgstr "जुड़ा हुआ टेक्स्ट बॉक्स जोड़ें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1558
+#: crates/desk-ui/src/commands.rs:1609
 msgid "Start _Thread"
 msgstr "धागा शुरू करें (_K)"
 
-#: crates/desk-ui/src/commands.rs:1561
+#: crates/desk-ui/src/commands.rs:1612
 msgid "_New Thread"
 msgstr "नया धागा (_E)"
 
-#: crates/desk-ui/src/commands.rs:1562 crates/desk-ui/src/undo_names.rs:34
+#: crates/desk-ui/src/commands.rs:1613 crates/desk-ui/src/undo_names.rs:34
 msgid "Create New Thread"
 msgstr "नया धागा बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1565
+#: crates/desk-ui/src/commands.rs:1616
 msgid "_Layout Order"
 msgstr "लेआउट क्रम (_M)"
 
-#: crates/desk-ui/src/commands.rs:1570
+#: crates/desk-ui/src/commands.rs:1621
 msgid "_Select All Text Boxes in the Thread"
 msgstr "धागे के सभी टेक्स्ट बॉक्स चुनें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1574
+#: crates/desk-ui/src/commands.rs:1625
 msgid "_Remove from the Thread"
 msgstr "धागे से हटाएँ (_X)"
 
-#: crates/desk-ui/src/commands.rs:1577
+#: crates/desk-ui/src/commands.rs:1628
 msgid "S_traight Connection Line"
 msgstr "सीधी कनेक्शन रेखा (_T)"
 
-#: crates/desk-ui/src/commands.rs:1580 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1631 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "घुमावदार कनेक्शन रेखा (_U)"
 
-#: crates/desk-ui/src/commands.rs:1584
+#: crates/desk-ui/src/commands.rs:1635
 msgid "Corn_er Connection Line"
 msgstr "कोने वाली कनेक्शन रेखा (_E)"
 
-#: crates/desk-ui/src/commands.rs:1586
+#: crates/desk-ui/src/commands.rs:1637
 msgid "Right Angle Connection Line"
 msgstr "समकोण कनेक्शन रेखा"
 
-#: crates/desk-ui/src/commands.rs:1587 crates/desk-ui/src/undo_names.rs:101
+#: crates/desk-ui/src/commands.rs:1638 crates/desk-ui/src/undo_names.rs:101
 msgid "Change Line Type"
 msgstr "रेखा का प्रकार बदलें"
 
-#: crates/desk-ui/src/commands.rs:1588
+#: crates/desk-ui/src/commands.rs:1639
 msgid "Save as _Template…"
 msgstr "टेम्पलेट के रूप में सहेजें (_T)…"
 
-#: crates/desk-ui/src/commands.rs:1589
+#: crates/desk-ui/src/commands.rs:1640
 msgid "Convert to Page _Layout…"
 msgstr "पृष्ठ लेआउट में बदलें (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1592
+#: crates/desk-ui/src/commands.rs:1643
 msgid "Convert to _Word Processing"
 msgstr "वर्ड प्रोसेसिंग में बदलें (_W)"
 
-#: crates/desk-ui/src/commands.rs:1595
+#: crates/desk-ui/src/commands.rs:1646
 msgid "_Find…"
 msgstr "खोजें (_F)…"
 
-#: crates/desk-ui/src/commands.rs:1596
+#: crates/desk-ui/src/commands.rs:1647
 msgid "Play from _This Slide"
 msgstr "इस स्लाइड से चलाएँ (_T)"
 
-#: crates/desk-ui/src/commands.rs:1597
+#: crates/desk-ui/src/commands.rs:1648
 msgid "_Rehearse Slideshow"
 msgstr "स्लाइड शो का अभ्यास करें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1598
+#: crates/desk-ui/src/commands.rs:1649
 msgid "Re_cord Slideshow…"
 msgstr "स्लाइड शो रिकॉर्ड करें (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1599
+#: crates/desk-ui/src/commands.rs:1650
 msgid "_Presenter Display"
 msgstr "प्रस्तुतकर्ता डिस्प्ले (_P)"
 
-#: crates/desk-ui/src/commands.rs:1600
+#: crates/desk-ui/src/commands.rs:1651
 msgid "Play in a _Window"
 msgstr "विंडो में चलाएँ (_W)"
 
-#: crates/desk-ui/src/commands.rs:1601
+#: crates/desk-ui/src/commands.rs:1652
 msgid "_Outline"
 msgstr "रूपरेखा (_O)"
 
-#: crates/desk-ui/src/commands.rs:1602
+#: crates/desk-ui/src/commands.rs:1653
 msgid "_Master Slides"
 msgstr "मास्टर स्लाइड (_M)"
 
-#: crates/desk-ui/src/commands.rs:1603
+#: crates/desk-ui/src/commands.rs:1654
 msgid "Light _Table"
 msgstr "लाइट टेबल (_T)"
 
-#: crates/desk-ui/src/commands.rs:1604 crates/desk-ui/src/commands.rs:1853
+#: crates/desk-ui/src/commands.rs:1655 crates/desk-ui/src/commands.rs:2095
 msgid "C_hart"
 msgstr "चार्ट (_H)"
 
-#: crates/desk-ui/src/commands.rs:1605
+#: crates/desk-ui/src/commands.rs:1656
 msgid "_Duplicate Slide"
 msgstr "स्लाइड की प्रतिलिपि बनाएँ (_D)"
 
-#: crates/desk-ui/src/commands.rs:1606
+#: crates/desk-ui/src/commands.rs:1657
 msgid "_Delete Slide"
 msgstr "स्लाइड हटाएँ (_D)"
 
-#: crates/desk-ui/src/commands.rs:1609
+#: crates/desk-ui/src/commands.rs:1660
 msgid "_Horizontally"
 msgstr "क्षैतिज रूप से (_H)"
 
-#: crates/desk-ui/src/commands.rs:1612
+#: crates/desk-ui/src/commands.rs:1663
 msgid "_Vertically"
 msgstr "ऊर्ध्वाधर रूप से (_V)"
 
-#: crates/desk-ui/src/commands.rs:1613
+#: crates/desk-ui/src/commands.rs:1664
 msgid "_Evenly"
 msgstr "समान रूप से (_E)"
 
-#: crates/desk-ui/src/commands.rs:1614
+#: crates/desk-ui/src/commands.rs:1665
 msgid "Flip _Horizontally"
 msgstr "क्षैतिज रूप से पलटें (_H)"
 
-#: crates/desk-ui/src/commands.rs:1615
+#: crates/desk-ui/src/commands.rs:1666
 msgid "Flip _Vertically"
 msgstr "ऊर्ध्वाधर रूप से पलटें (_V)"
 
-#: crates/desk-ui/src/commands.rs:1616
+#: crates/desk-ui/src/commands.rs:1667
 msgid "Make _Editable"
 msgstr "संपादन योग्य बनाएँ (_E)"
 
-#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/undo_names.rs:240
+#: crates/desk-ui/src/commands.rs:1668 crates/desk-ui/src/undo_names.rs:240
 msgid "Make Sharp Point"
 msgstr "नुकीला बिंदु बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1618 crates/desk-ui/src/undo_names.rs:241
+#: crates/desk-ui/src/commands.rs:1669 crates/desk-ui/src/undo_names.rs:241
 msgid "Make Smooth Point"
 msgstr "चिकना बिंदु बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1619 crates/desk-ui/src/undo_names.rs:242
+#: crates/desk-ui/src/commands.rs:1670 crates/desk-ui/src/undo_names.rs:242
 msgid "Make Bézier Point"
 msgstr "बेज़िए बिंदु बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1621 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/commands.rs:1672 crates/desk-ui/src/undo_names.rs:243
 msgid "Join"
 msgstr "जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1622 crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/commands.rs:1673 crates/desk-ui/src/undo_names.rs:244
 msgid "Divide Path"
 msgstr "पथ विभाजित करें"
 
-#: crates/desk-ui/src/commands.rs:1623 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/commands.rs:1674 crates/desk-ui/src/undo_names.rs:245
 msgid "Close Path"
 msgstr "पथ बंद करें"
 
-#: crates/desk-ui/src/commands.rs:1624
+#: crates/desk-ui/src/commands.rs:1675
 msgid "Smoo_th Path"
 msgstr "पथ चिकना करें (_T)"
 
-#: crates/desk-ui/src/commands.rs:1625
+#: crates/desk-ui/src/commands.rs:1676
 msgid "Sha_rpen Path"
 msgstr "पथ तीक्ष्ण करें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1628
+#: crates/desk-ui/src/commands.rs:1679
 msgid "_Reset Text and Object Handles"
 msgstr "टेक्स्ट और वस्तु हैंडल रीसेट करें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1631
+#: crates/desk-ui/src/commands.rs:1682
 msgid "Reset _Mask"
 msgstr "मास्क रीसेट करें (_M)"
 
-#: crates/desk-ui/src/commands.rs:1638
+#: crates/desk-ui/src/commands.rs:1689
 msgid "Add row above"
 msgstr "ऊपर पंक्ति जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1643
+#: crates/desk-ui/src/commands.rs:1694
 msgid "Add Row _Above"
 msgstr "ऊपर पंक्ति जोड़ें (_A)"
 
-#: crates/desk-ui/src/commands.rs:1647
+#: crates/desk-ui/src/commands.rs:1698
 msgid "Add row below"
 msgstr "नीचे पंक्ति जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1652
+#: crates/desk-ui/src/commands.rs:1703
 msgid "Add Row _Below"
 msgstr "नीचे पंक्ति जोड़ें (_B)"
 
-#: crates/desk-ui/src/commands.rs:1654
+#: crates/desk-ui/src/commands.rs:1708
+msgid "Delete the rows"
+msgstr "पंक्तियाँ हटाएँ"
+
+#: crates/desk-ui/src/commands.rs:1713
 msgid "_Delete Row"
 msgstr "पंक्ति हटाएँ (_D)"
 
-#: crates/desk-ui/src/commands.rs:1657
+#: crates/desk-ui/src/commands.rs:1717
 msgid "Add column before"
 msgstr "पहले स्तंभ जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1662
+#: crates/desk-ui/src/commands.rs:1722
 msgid "Add Column B_efore"
 msgstr "पहले स्तंभ जोड़ें (_E)"
 
-#: crates/desk-ui/src/commands.rs:1666
+#: crates/desk-ui/src/commands.rs:1726
 msgid "Add column after"
 msgstr "बाद में स्तंभ जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1671
+#: crates/desk-ui/src/commands.rs:1731
 msgid "Add Column A_fter"
 msgstr "बाद में स्तंभ जोड़ें (_F)"
 
-#: crates/desk-ui/src/commands.rs:1673
+#: crates/desk-ui/src/commands.rs:1735
+msgid "Delete the columns"
+msgstr "स्तंभ हटाएँ"
+
+#: crates/desk-ui/src/commands.rs:1740
 msgid "Delete Co_lumn"
 msgstr "स्तंभ हटाएँ (_L)"
 
-#: crates/desk-ui/src/commands.rs:1674
+#: crates/desk-ui/src/commands.rs:1742
+msgid "Fit _Height to Content"
+msgstr "ऊँचाई सामग्री के अनुसार करें (_H)"
+
+#: crates/desk-ui/src/commands.rs:1743
+msgid "Resize Row to Fit Content"
+msgstr "पंक्ति को सामग्री के अनुसार करें"
+
+#: crates/desk-ui/src/commands.rs:1745
+msgid "Fit _Width to Content"
+msgstr "चौड़ाई सामग्री के अनुसार करें (_W)"
+
+#: crates/desk-ui/src/commands.rs:1746
+msgid "Resize Column to Fit Content"
+msgstr "स्तंभ को सामग्री के अनुसार करें"
+
+#: crates/desk-ui/src/commands.rs:1748
+msgid "Distribute _Rows Evenly"
+msgstr "पंक्तियाँ समान रूप से बाँटें (_R)"
+
+#: crates/desk-ui/src/commands.rs:1751
+msgid "Distribute _Columns Evenly"
+msgstr "स्तंभ समान रूप से बाँटें (_C)"
+
+#: crates/desk-ui/src/commands.rs:1754
+msgid "Wrap _Text"
+msgstr "टेक्स्ट लपेटें (_T)"
+
+#: crates/desk-ui/src/commands.rs:1755
+msgid "Reverse Table _Direction"
+msgstr "तालिका की दिशा उलटें (_D)"
+
+#: crates/desk-ui/src/commands.rs:1760
+msgid "Select the rows"
+msgstr "पंक्तियाँ चुनें"
+
+#: crates/desk-ui/src/commands.rs:1768
+msgid "Select the columns"
+msgstr "स्तंभ चुनें"
+
+#: crates/desk-ui/src/commands.rs:1776
+msgid "Go to the first value in the row"
+msgstr "पंक्ति के पहले मान पर जाएँ"
+
+#: crates/desk-ui/src/commands.rs:1784
+msgid "Go to the last value in the row"
+msgstr "पंक्ति के अंतिम मान पर जाएँ"
+
+#: crates/desk-ui/src/commands.rs:1792
+msgid "Go to the first value in the column"
+msgstr "स्तंभ के पहले मान पर जाएँ"
+
+#: crates/desk-ui/src/commands.rs:1800
+msgid "Go to the last value in the column"
+msgstr "स्तंभ के अंतिम मान पर जाएँ"
+
+#: crates/desk-ui/src/commands.rs:1808
+msgid "Extend to the first value in the row"
+msgstr "चयन को पंक्ति के पहले मान तक बढ़ाएँ"
+
+#: crates/desk-ui/src/commands.rs:1816
+msgid "Extend to the last value in the row"
+msgstr "चयन को पंक्ति के अंतिम मान तक बढ़ाएँ"
+
+#: crates/desk-ui/src/commands.rs:1824
+msgid "Extend to the first value in the column"
+msgstr "चयन को स्तंभ के पहले मान तक बढ़ाएँ"
+
+#: crates/desk-ui/src/commands.rs:1832
+msgid "Extend to the last value in the column"
+msgstr "चयन को स्तंभ के अंतिम मान तक बढ़ाएँ"
+
+#: crates/desk-ui/src/commands.rs:1839
+msgid "Go to the first or the last value in the row or the column"
+msgstr "पंक्ति या स्तंभ के पहले या अंतिम मान पर जाएँ"
+
+#: crates/desk-ui/src/commands.rs:1850
+msgid "Extend to the first or the last value in the row or the column"
+msgstr "चयन को पंक्ति या स्तंभ के पहले या अंतिम मान तक बढ़ाएँ"
+
+#: crates/desk-ui/src/commands.rs:1862
+msgid "Insert the date in the cell"
+msgstr "सेल में दिनांक डालें"
+
+#: crates/desk-ui/src/commands.rs:1867
+msgid "Insert Current Date"
+msgstr "वर्तमान दिनांक डालें"
+
+#: crates/desk-ui/src/commands.rs:1872
+msgid "Insert the time in the cell"
+msgstr "सेल में समय डालें"
+
+#: crates/desk-ui/src/commands.rs:1877
+msgid "Insert Current Time"
+msgstr "वर्तमान समय डालें"
+
+#: crates/desk-ui/src/commands.rs:1879
 msgid "C_lear"
 msgstr "साफ़ करें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1675
+#: crates/desk-ui/src/commands.rs:1880
 msgid "Clear All"
 msgstr "सभी साफ़ करें"
 
-#: crates/desk-ui/src/commands.rs:1677
+#: crates/desk-ui/src/commands.rs:1882
 msgid "Sort _Ascending"
 msgstr "आरोही क्रम में लगाएँ (_A)"
 
-#: crates/desk-ui/src/commands.rs:1678
+#: crates/desk-ui/src/commands.rs:1883
 msgid "Sort _Descending"
 msgstr "अवरोही क्रम में लगाएँ (_D)"
 
-#: crates/desk-ui/src/commands.rs:1679
+#: crates/desk-ui/src/commands.rs:1886
+msgid "Merge the cells"
+msgstr "सेल मर्ज करें"
+
+#: crates/desk-ui/src/commands.rs:1891
 msgid "_Merge Cells"
 msgstr "सेल मर्ज करें (_M)"
 
-#: crates/desk-ui/src/commands.rs:1680
-msgid "Autofill _Down"
-msgstr "नीचे स्वतः भरें (_D)"
+#: crates/desk-ui/src/commands.rs:1895
+msgid "Unmerge the cells"
+msgstr "सेल अलग करें"
 
-#: crates/desk-ui/src/commands.rs:1681
+#: crates/desk-ui/src/commands.rs:1900 crates/desk-ui/src/undo_names.rs:175
+msgid "Unmerge Cells"
+msgstr "सेल अलग करें"
+
+#: crates/desk-ui/src/commands.rs:1902
 msgid "Autofill _Right"
 msgstr "दाएँ स्वतः भरें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1682 crates/desk-ui/src/undo_names.rs:128
+#: crates/desk-ui/src/commands.rs:1903
+msgid "Autofill _Left"
+msgstr "बाएँ स्वतः भरें (_L)"
+
+#: crates/desk-ui/src/commands.rs:1904
+msgid "Autofill _Down"
+msgstr "नीचे स्वतः भरें (_D)"
+
+#: crates/desk-ui/src/commands.rs:1905
+msgid "Autofill _Up"
+msgstr "ऊपर स्वतः भरें (_U)"
+
+#: crates/desk-ui/src/commands.rs:1908
+msgid "Fill the cells from the row above"
+msgstr "सेल को ऊपर की पंक्ति से भरें"
+
+#: crates/desk-ui/src/commands.rs:1913
+msgid "Autofill from Row _Above"
+msgstr "ऊपर की पंक्ति से स्वतः भरें (_A)"
+
+#: crates/desk-ui/src/commands.rs:1917
+msgid "Fill the cells from the column before"
+msgstr "सेल को पिछले स्तंभ से भरें"
+
+#: crates/desk-ui/src/commands.rs:1922
+msgid "Autofill from Column _Before"
+msgstr "पिछले स्तंभ से स्वतः भरें (_B)"
+
+#: crates/desk-ui/src/commands.rs:1924 crates/desk-ui/src/undo_names.rs:128
 msgid "Break Apart"
 msgstr "अलग करें"
 
-#: crates/desk-ui/src/commands.rs:1683
+#: crates/desk-ui/src/commands.rs:1925
 msgid "Save to My Shapes…"
 msgstr "मेरी आकृतियों में सहेजें…"
 
-#: crates/desk-ui/src/commands.rs:1684
+#: crates/desk-ui/src/commands.rs:1926
 msgid "Move to Section _Master"
 msgstr "खंड मास्टर पर ले जाएँ (_M)"
 
-#: crates/desk-ui/src/commands.rs:1686
+#: crates/desk-ui/src/commands.rs:1928
 msgid "Move Object to Section Layout"
 msgstr "वस्तु को खंड लेआउट में ले जाएँ"
 
-#: crates/desk-ui/src/commands.rs:1688
+#: crates/desk-ui/src/commands.rs:1930
 msgid "Move to _Page"
 msgstr "पृष्ठ पर ले जाएँ (_P)"
 
-#: crates/desk-ui/src/commands.rs:1691
+#: crates/desk-ui/src/commands.rs:1933
 msgid "Make Background Objects _Selectable"
 msgstr "पृष्ठभूमि वस्तुएँ चयन योग्य बनाएँ (_S)"
 
-#: crates/desk-ui/src/commands.rs:1696
+#: crates/desk-ui/src/commands.rs:1938
 msgid "Make Master _Objects Selectable"
 msgstr "मास्टर वस्तुएँ चयन योग्य बनाएँ (_O)"
 
-#: crates/desk-ui/src/commands.rs:1699
+#: crates/desk-ui/src/commands.rs:1941
 msgid "Make Layout Objects Selectable"
 msgstr "लेआउट की वस्तुओं को चुनने योग्य बनाएँ"
 
-#: crates/desk-ui/src/commands.rs:1701 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1943 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "हाइलाइट (_H)"
 
-#: crates/desk-ui/src/commands.rs:1702
+#: crates/desk-ui/src/commands.rs:1944
 msgid "_Remove Highlights and Comments"
 msgstr "हाइलाइट और टिप्पणियाँ हटाएँ (_R)"
 
-#: crates/desk-ui/src/commands.rs:1704
+#: crates/desk-ui/src/commands.rs:1946
 msgid "_Show Comments"
 msgstr "टिप्पणियाँ दिखाएँ (_S)"
 
-#: crates/desk-ui/src/commands.rs:1705
+#: crates/desk-ui/src/commands.rs:1947
 msgid "Delete _Page…"
 msgstr "पृष्ठ हटाएँ (_P)…"
 
-#: crates/desk-ui/src/commands.rs:1706
+#: crates/desk-ui/src/commands.rs:1948
 msgid "No Guesses Found"
 msgstr "कोई अनुमान नहीं मिला"
 
-#: crates/desk-ui/src/commands.rs:1707
+#: crates/desk-ui/src/commands.rs:1949
 msgid "_Automatically Update on Open"
 msgstr "खोलने पर स्वचालित रूप से अपडेट करें (_A)"
 
-#: crates/desk-ui/src/commands.rs:1708
+#: crates/desk-ui/src/commands.rs:1950
 msgid "Show _Directory Path"
 msgstr "फ़ोल्डर पथ दिखाएँ (_D)"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1953
 msgid "Always Show File_name Extension"
 msgstr "फ़ाइल नाम एक्सटेंशन हमेशा दिखाएँ (_N)"
 
-#: crates/desk-ui/src/commands.rs:1713
+#: crates/desk-ui/src/commands.rs:1955
 msgid "Use as _Sender Field"
 msgstr "प्रेषक फ़ील्ड के रूप में उपयोग करें (_S)"
 
-#: crates/desk-ui/src/commands.rs:1714
+#: crates/desk-ui/src/commands.rs:1956
 msgid "Fill With _My Card"
 msgstr "मेरे कार्ड से भरें (_M)"
 
-#: crates/desk-ui/src/commands.rs:1715
+#: crates/desk-ui/src/commands.rs:1957
 msgid "Single _Line Address"
 msgstr "एक पंक्ति का पता (_L)"
 
-#: crates/desk-ui/src/commands.rs:1716
+#: crates/desk-ui/src/commands.rs:1958
 msgid "_Fonts…"
 msgstr "फ़ॉन्ट (_F)…"
 
-#: crates/desk-ui/src/commands.rs:1717
+#: crates/desk-ui/src/commands.rs:1959
 msgid "P_honetic Guide…"
 msgstr "उच्चारण मार्गदर्शक (_H)…"
 
-#: crates/desk-ui/src/commands.rs:1718
+#: crates/desk-ui/src/commands.rs:1960
 #: crates/desk-ui/src/phonetic_popover.rs:67
 msgid "_Remove Phonetic Guide"
 msgstr "उच्चारण मार्गदर्शक हटाएँ (_R)"
 
-#: crates/desk-ui/src/commands.rs:1719 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:1961 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "परिवर्तन ट्रैक करें (_T)"
 
-#: crates/desk-ui/src/commands.rs:1720
+#: crates/desk-ui/src/commands.rs:1962
 msgid "Acc_ept Change"
 msgstr "परिवर्तन स्वीकारें (_E)"
 
-#: crates/desk-ui/src/commands.rs:1723
+#: crates/desk-ui/src/commands.rs:1965
 msgid "Re_ject Change"
 msgstr "परिवर्तन अस्वीकारें (_J)"
 
-#: crates/desk-ui/src/commands.rs:1726 crates/desk-ui/src/window.rs:5265
+#: crates/desk-ui/src/commands.rs:1968 crates/desk-ui/src/window.rs:5278
 msgid "_Accept All Changes"
 msgstr "सभी परिवर्तन स्वीकारें (_A)"
 
-#: crates/desk-ui/src/commands.rs:1727 crates/desk-ui/src/window.rs:5264
+#: crates/desk-ui/src/commands.rs:1969 crates/desk-ui/src/window.rs:5277
 msgid "_Reject All Changes"
 msgstr "सभी परिवर्तन अस्वीकारें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1728
+#: crates/desk-ui/src/commands.rs:1970
 msgid "_Save a Copy as Final…"
 msgstr "अंतिम प्रति के रूप में सहेजें (_S)…"
 
-#: crates/desk-ui/src/commands.rs:1729
+#: crates/desk-ui/src/commands.rs:1971
 msgid "Convert _Quotes"
 msgstr "उद्धरण चिह्न बदलें (_Q)"
 
-#: crates/desk-ui/src/commands.rs:1730
+#: crates/desk-ui/src/commands.rs:1972
 msgid "Make _Upper Case"
 msgstr "बड़े अक्षरों में बदलें (_U)"
 
-#: crates/desk-ui/src/commands.rs:1731
+#: crates/desk-ui/src/commands.rs:1973
 msgid "Make _Lower Case"
 msgstr "छोटे अक्षरों में बदलें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1732
+#: crates/desk-ui/src/commands.rs:1974
 msgid "_Capitalize"
 msgstr "बड़े अक्षर से शुरू करें (_C)"
 
-#: crates/desk-ui/src/commands.rs:1734
+#: crates/desk-ui/src/commands.rs:1976
 msgid "_Rotate to Horizontal"
 msgstr "क्षैतिज दिशा में घुमाएँ (_R)"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1977
 msgid "Make Characters _Full Width"
 msgstr "अक्षर पूरी चौड़ाई के करें (_F)"
 
-#: crates/desk-ui/src/commands.rs:1736
+#: crates/desk-ui/src/commands.rs:1978
 msgid "Make Characters _Half Width"
 msgstr "अक्षर आधी चौड़ाई के करें (_H)"
 
-#: crates/desk-ui/src/commands.rs:1737
+#: crates/desk-ui/src/commands.rs:1979
 msgid "Use _None"
 msgstr "कोई नहीं (_N)"
 
-#: crates/desk-ui/src/commands.rs:1738
+#: crates/desk-ui/src/commands.rs:1980
 msgid "No character spacing"
 msgstr "कोई अक्षर अंतराल नहीं"
 
-#: crates/desk-ui/src/commands.rs:1740
+#: crates/desk-ui/src/commands.rs:1982
 msgid "Use _Default"
 msgstr "डिफ़ॉल्ट उपयोग करें (_D)"
 
-#: crates/desk-ui/src/commands.rs:1741
+#: crates/desk-ui/src/commands.rs:1983
 msgid "Default baseline"
 msgstr "डिफ़ॉल्ट आधार रेखा"
 
-#: crates/desk-ui/src/commands.rs:1743
+#: crates/desk-ui/src/commands.rs:1985
 msgid "_Raise"
 msgstr "ऊपर उठाएँ (_R)"
 
-#: crates/desk-ui/src/commands.rs:1744
+#: crates/desk-ui/src/commands.rs:1986
 msgid "Raise the text"
 msgstr "टेक्स्ट ऊपर उठाएँ"
 
-#: crates/desk-ui/src/commands.rs:1746
+#: crates/desk-ui/src/commands.rs:1988
 msgid "_Lower"
 msgstr "नीचे करें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1747
+#: crates/desk-ui/src/commands.rs:1989
 msgid "Lower the text"
 msgstr "टेक्स्ट नीचे करें"
 
-#: crates/desk-ui/src/commands.rs:1751
+#: crates/desk-ui/src/commands.rs:1993
 msgid "Check Spelling While _Typing"
 msgstr "टाइप करते समय वर्तनी जाँचें (_T)"
 
-#: crates/desk-ui/src/commands.rs:1755
+#: crates/desk-ui/src/commands.rs:1997
 msgid "Check _Grammar While Typing"
 msgstr "टाइप करते समय व्याकरण जाँचें (_G)"
 
-#: crates/desk-ui/src/commands.rs:1759
+#: crates/desk-ui/src/commands.rs:2001
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "शब्दकोश और पर्यायकोश में देखें (_D)"
 
-#: crates/desk-ui/src/commands.rs:1761
+#: crates/desk-ui/src/commands.rs:2003
 msgid "Search the _Web"
 msgstr "वेब पर खोजें (_W)"
 
-#: crates/desk-ui/src/commands.rs:1762
+#: crates/desk-ui/src/commands.rs:2004
 msgid "Search in Wi_kipedia"
 msgstr "विकिपीडिया में खोजें (_K)"
 
-#: crates/desk-ui/src/commands.rs:1763
+#: crates/desk-ui/src/commands.rs:2005
 msgid "Show _Statistics"
 msgstr "आँकड़े दिखाएँ (_S)"
 
-#: crates/desk-ui/src/commands.rs:1764
+#: crates/desk-ui/src/commands.rs:2006
 msgid "_Strikethrough"
 msgstr "काट-रेखा (_S)"
 
-#: crates/desk-ui/src/commands.rs:1765
+#: crates/desk-ui/src/commands.rs:2007
 msgid "_Right to Left"
 msgstr "दाएँ से बाएँ (_R)"
 
-#: crates/desk-ui/src/commands.rs:1766
+#: crates/desk-ui/src/commands.rs:2008
 msgid "Re_verse Column Order"
 msgstr "_स्तंभों का क्रम उलटें"
 
-#: crates/desk-ui/src/commands.rs:1767
+#: crates/desk-ui/src/commands.rs:2009
 msgid "_Decrease Indent"
 msgstr "इंडेंट _घटाएँ"
 
-#: crates/desk-ui/src/commands.rs:1768
+#: crates/desk-ui/src/commands.rs:2010
 msgid "Decrease Indent Level"
 msgstr "इंडेंट स्तर घटाएँ"
 
-#: crates/desk-ui/src/commands.rs:1770
+#: crates/desk-ui/src/commands.rs:2012
 msgid "_Increase Indent"
 msgstr "इंडेंट _बढ़ाएँ"
 
-#: crates/desk-ui/src/commands.rs:1771
+#: crates/desk-ui/src/commands.rs:2013
 msgid "Increase Indent Level"
 msgstr "इंडेंट स्तर बढ़ाएँ"
 
-#: crates/desk-ui/src/commands.rs:1773
+#: crates/desk-ui/src/commands.rs:2015
 msgid "_Instant Alpha"
 msgstr "तत्काल अल्फ़ा (_I)"
 
-#: crates/desk-ui/src/commands.rs:1774
+#: crates/desk-ui/src/commands.rs:2016
 msgid "Restore _Colors"
 msgstr "रंग पुनर्स्थापित करें (_C)"
 
-#: crates/desk-ui/src/commands.rs:1775
+#: crates/desk-ui/src/commands.rs:2017
 msgid "Reapply _Defaults to Selection"
 msgstr "चयन पर डिफ़ॉल्ट फिर से लागू करें (_D)"
 
-#: crates/desk-ui/src/commands.rs:1778
+#: crates/desk-ui/src/commands.rs:2020
 msgid "Set as Default _Text Box Appearance"
 msgstr "डिफ़ॉल्ट टेक्स्ट बॉक्स रूप के रूप में सेट करें (_T)"
 
-#: crates/desk-ui/src/commands.rs:1781
+#: crates/desk-ui/src/commands.rs:2023
 msgid "Show Co_nnection Lines"
 msgstr "संयोजन रेखाएँ दिखाएँ (_N)"
 
-#: crates/desk-ui/src/commands.rs:1782
+#: crates/desk-ui/src/commands.rs:2024
 msgid "_First Slide"
 msgstr "पहली स्लाइड (_F)"
 
-#: crates/desk-ui/src/commands.rs:1783
+#: crates/desk-ui/src/commands.rs:2025
 msgid "_Last Slide"
 msgstr "अंतिम स्लाइड (_L)"
 
-#: crates/desk-ui/src/commands.rs:1784
+#: crates/desk-ui/src/commands.rs:2026
 msgid "_First Page"
 msgstr "पहला पृष्ठ (_F)"
 
-#: crates/desk-ui/src/commands.rs:1787
+#: crates/desk-ui/src/commands.rs:2029
 msgid "_Last Page"
 msgstr "अंतिम पृष्ठ (_L)"
 
-#: crates/desk-ui/src/commands.rs:1790
+#: crates/desk-ui/src/commands.rs:2032
 msgid "Zoom to Fit _Content"
 msgstr "सामग्री में फ़िट होने तक ज़ूम करें (_C)"
 
-#: crates/desk-ui/src/commands.rs:1791
+#: crates/desk-ui/src/commands.rs:2033
 msgid "_Auto-Center"
 msgstr "स्वतः मध्य में (_A)"
 
-#: crates/desk-ui/src/commands.rs:1794
+#: crates/desk-ui/src/commands.rs:2036
 msgid "_Update Style from Selection"
 msgstr "चयन से शैली अपडेट करें (_U)"
 
-#: crates/desk-ui/src/commands.rs:1796 crates/desk-ui/src/commands.rs:1842
+#: crates/desk-ui/src/commands.rs:2038 crates/desk-ui/src/commands.rs:2084
 msgid "_New Style from Selection"
 msgstr "चयन से नई शैली (_N)"
 
-#: crates/desk-ui/src/commands.rs:1797
+#: crates/desk-ui/src/commands.rs:2039
 msgid "Define as _Default Style"
 msgstr "डिफ़ॉल्ट शैली के रूप में परिभाषित करें (_D)"
 
-#: crates/desk-ui/src/commands.rs:1798 crates/desk-ui/src/commands.rs:1815
+#: crates/desk-ui/src/commands.rs:2040 crates/desk-ui/src/commands.rs:2057
 #: crates/desk-ui/src/object_styles_pane.rs:345
 msgid "_Rename Style…"
 msgstr "शैली का नाम बदलें (_R)…"
 
-#: crates/desk-ui/src/commands.rs:1799
+#: crates/desk-ui/src/commands.rs:2041
 #: crates/desk-ui/src/object_styles_pane.rs:346
 msgid "De_lete Style"
 msgstr "शैली हटाएँ (_L)"
 
-#: crates/desk-ui/src/commands.rs:1802
+#: crates/desk-ui/src/commands.rs:2044
 msgid "New _Paragraph Style from Selection…"
 msgstr "चयन से नई अनुच्छेद शैली (_P)…"
 
-#: crates/desk-ui/src/commands.rs:1806
+#: crates/desk-ui/src/commands.rs:2048
 msgid "New _Character Style from Selection…"
 msgstr "चयन से नई अक्षर शैली (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1808
+#: crates/desk-ui/src/commands.rs:2050
 msgid "New _List Style from Selection…"
 msgstr "चयन से नई सूची शैली (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1809
+#: crates/desk-ui/src/commands.rs:2051
 msgid "Show Only Styles in _Use"
 msgstr "केवल उपयोग में आई शैलियाँ दिखाएँ (_U)"
 
-#: crates/desk-ui/src/commands.rs:1810
+#: crates/desk-ui/src/commands.rs:2052
 msgid "Re_define from Selection"
 msgstr "_चयन से फिर से परिभाषित करें"
 
-#: crates/desk-ui/src/commands.rs:1811
+#: crates/desk-ui/src/commands.rs:2053
 msgid "Clear O_verride"
 msgstr "_बदलाव हटाएँ"
 
-#: crates/desk-ui/src/commands.rs:1812
+#: crates/desk-ui/src/commands.rs:2054
 msgid "_Select All Uses"
 msgstr "सभी उपयोग चुनें (_S)"
 
-#: crates/desk-ui/src/commands.rs:1813
+#: crates/desk-ui/src/commands.rs:2055
 msgid "Re_place All Uses…"
 msgstr "सभी उपयोग बदलें (_P)…"
 
-#: crates/desk-ui/src/commands.rs:1814
+#: crates/desk-ui/src/commands.rs:2056
 msgid "_Following Paragraph Style…"
 msgstr "अगले अनुच्छेद की शैली (_F)…"
 
-#: crates/desk-ui/src/commands.rs:1816
+#: crates/desk-ui/src/commands.rs:2058
 msgid "_Delete Style…"
 msgstr "शैली हटाएँ (_D)…"
 
-#: crates/desk-ui/src/commands.rs:1820
+#: crates/desk-ui/src/commands.rs:2062
 msgid "D_uplicate"
 msgstr "प्रतिलिपि बनाएँ (_U)"
 
-#: crates/desk-ui/src/commands.rs:1823
+#: crates/desk-ui/src/commands.rs:2065
 msgid "_One Page"
 msgstr "एक पृष्ठ (_O)"
 
-#: crates/desk-ui/src/commands.rs:1824
+#: crates/desk-ui/src/commands.rs:2066
 msgid "_Two Pages"
 msgstr "दो पृष्ठ (_T)"
 
-#: crates/desk-ui/src/commands.rs:1825
+#: crates/desk-ui/src/commands.rs:2067
 msgid "Unite Shapes"
 msgstr "आकृतियाँ जोड़ें"
 
-#: crates/desk-ui/src/commands.rs:1826
+#: crates/desk-ui/src/commands.rs:2068
 msgid "Intersect Shapes"
 msgstr "आकृतियों का प्रतिच्छेद"
 
-#: crates/desk-ui/src/commands.rs:1827
+#: crates/desk-ui/src/commands.rs:2069
 msgid "Subtract Shapes"
 msgstr "आकृतियाँ घटाएँ"
 
-#: crates/desk-ui/src/commands.rs:1828
+#: crates/desk-ui/src/commands.rs:2070
 msgid "Exclude Shapes"
 msgstr "आकृतियाँ बाहर करें"
 
-#: crates/desk-ui/src/commands.rs:1829
+#: crates/desk-ui/src/commands.rs:2071
 msgid "_Ignore Spelling"
 msgstr "वर्तनी अनदेखी करें (_I)"
 
-#: crates/desk-ui/src/commands.rs:1830
+#: crates/desk-ui/src/commands.rs:2072
 msgid "_Learn Spelling"
 msgstr "वर्तनी सीखें (_L)"
 
-#: crates/desk-ui/src/commands.rs:1831
+#: crates/desk-ui/src/commands.rs:2073
 msgid "Never _Hyphenate"
 msgstr "कभी योजक न लगाएँ (_H)"
 
-#: crates/desk-ui/src/commands.rs:1832
+#: crates/desk-ui/src/commands.rs:2074
 msgid "Allow _Hyphenation"
 msgstr "योजक लगाने दें (_H)"
 
-#: crates/desk-ui/src/commands.rs:1833
+#: crates/desk-ui/src/commands.rs:2075
 msgid "Set Pass_word…"
 msgstr "पासवर्ड सेट करें (_W)…"
 
-#: crates/desk-ui/src/commands.rs:1834
+#: crates/desk-ui/src/commands.rs:2076
 msgid "Change Pass_word…"
 msgstr "पासवर्ड बदलें (_W)…"
 
-#: crates/desk-ui/src/commands.rs:1835
+#: crates/desk-ui/src/commands.rs:2077
 msgid "Page _Templates…"
 msgstr "पृष्ठ टेम्पलेट (_T)…"
 
-#: crates/desk-ui/src/commands.rs:1836
+#: crates/desk-ui/src/commands.rs:2078
 msgid "_Reapply Page Template"
 msgstr "पृष्ठ टेम्पलेट फिर से लागू करें (_R)"
 
-#: crates/desk-ui/src/commands.rs:1839
+#: crates/desk-ui/src/commands.rs:2081
 msgid "_Mail Merge…"
 msgstr "मेल मर्ज (_M)…"
 
-#: crates/desk-ui/src/commands.rs:1844
+#: crates/desk-ui/src/commands.rs:2086
 msgid "_About {app}"
 msgstr "{app} के बारे में (_A)"
 
-#: crates/desk-ui/src/commands.rs:1847
+#: crates/desk-ui/src/commands.rs:2089
 msgid "_Zoom"
 msgstr "ज़ूम (_Z)"
 
-#: crates/desk-ui/src/commands.rs:1849
+#: crates/desk-ui/src/commands.rs:2091
 msgid "_Align Objects"
 msgstr "वस्तुएँ संरेखित करें (_A)"
 
-#: crates/desk-ui/src/commands.rs:1850
+#: crates/desk-ui/src/commands.rs:2092
 msgid "Mask with S_hape"
 msgstr "आकृति से मास्क करें (_H)"
 
-#: crates/desk-ui/src/commands.rs:1851
+#: crates/desk-ui/src/commands.rs:2093
 msgid "_Author Color"
 msgstr "लेखक रंग (_A)"
 
-#: crates/desk-ui/src/commands.rs:1852
+#: crates/desk-ui/src/commands.rs:2094
 msgid "Change _Markup"
 msgstr "मार्कअप बदलें (_M)"
 
-#: crates/desk-ui/src/commands.rs:1854
+#: crates/desk-ui/src/commands.rs:2096
 msgid "S_hape"
 msgstr "आकृति (_H)"
 
-#: crates/desk-ui/src/commands.rs:1855
+#: crates/desk-ui/src/commands.rs:2097
 msgid "_Table of Contents"
 msgstr "विषय-सूची (_T)"
 
-#: crates/desk-ui/src/commands.rs:1858
+#: crates/desk-ui/src/commands.rs:2100
 msgid "Previous or Next Place"
 msgstr "पिछला या अगला स्थान"
 
-#: crates/desk-ui/src/commands.rs:1861
+#: crates/desk-ui/src/commands.rs:2103
 msgid "Navigate _By"
 msgstr "इसके अनुसार जाएँ (_B)"
 
-#: crates/desk-ui/src/commands.rs:1862
+#: crates/desk-ui/src/commands.rs:2104
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "शब्द गणना"
 
-#: crates/desk-ui/src/commands.rs:1863
+#: crates/desk-ui/src/commands.rs:2105
 msgid "_Wrap"
 msgstr "लपेटें (_W)"
 
-#: crates/desk-ui/src/commands.rs:1864
+#: crates/desk-ui/src/commands.rs:2106
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
@@ -3709,65 +3849,65 @@ msgstr "लपेटें (_W)"
 msgid "Paragraph Style"
 msgstr "अनुच्छेद शैली"
 
-#: crates/desk-ui/src/commands.rs:1865
+#: crates/desk-ui/src/commands.rs:2107
 msgid "C_haracter Style"
 msgstr "अक्षर शैली (_H)"
 
-#: crates/desk-ui/src/commands.rs:1866
+#: crates/desk-ui/src/commands.rs:2108
 msgid "L_ist"
 msgstr "सूची (_I)"
 
-#: crates/desk-ui/src/commands.rs:1867
+#: crates/desk-ui/src/commands.rs:2109
 msgid "_Line Spacing"
 msgstr "पंक्ति अंतराल (_L)"
 
-#: crates/desk-ui/src/commands.rs:1868
+#: crates/desk-ui/src/commands.rs:2110
 msgid "Col_umns"
 msgstr "स्तंभ (_U)"
 
-#: crates/desk-ui/src/commands.rs:1869 crates/desk-ui/src/spelling_page.rs:56
+#: crates/desk-ui/src/commands.rs:2111 crates/desk-ui/src/spelling_page.rs:56
 msgid "Guesses"
 msgstr "अनुमान"
 
-#: crates/desk-ui/src/commands.rs:1870
+#: crates/desk-ui/src/commands.rs:2112
 msgid "Number _Format"
 msgstr "संख्या प्रारूप (_F)"
 
-#: crates/desk-ui/src/commands.rs:1871
+#: crates/desk-ui/src/commands.rs:2113
 msgid "Date and Time _Format"
 msgstr "दिनांक और समय प्रारूप (_F)"
 
-#: crates/desk-ui/src/commands.rs:1872
+#: crates/desk-ui/src/commands.rs:2114
 msgid "Change _Field"
 msgstr "फ़ील्ड बदलें (_F)"
 
-#: crates/desk-ui/src/commands.rs:1873
+#: crates/desk-ui/src/commands.rs:2115
 msgid "_Sender Field"
 msgstr "प्रेषक फ़ील्ड (_S)"
 
-#: crates/desk-ui/src/commands.rs:1874
+#: crates/desk-ui/src/commands.rs:2116
 msgid "_Mail Merge Field"
 msgstr "मेल मर्ज फ़ील्ड (_M)"
 
-#: crates/desk-ui/src/commands.rs:1875 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:2117 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:157
 msgid "Populate With"
 msgstr "इससे भरें"
 
-#: crates/desk-ui/src/commands.rs:1876
+#: crates/desk-ui/src/commands.rs:2118
 msgid "_Shortcut"
 msgstr "शॉर्टकट (_S)"
 
-#: crates/desk-ui/src/commands.rs:2024 crates/desk-ui/src/window.rs:5933
+#: crates/desk-ui/src/commands.rs:2266 crates/desk-ui/src/window.rs:5946
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "पृष्ठ"
 
-#: crates/desk-ui/src/commands.rs:2025
+#: crates/desk-ui/src/commands.rs:2267
 msgid "Sheets and Tables"
 msgstr "शीट और तालिकाएँ"
 
-#: crates/desk-ui/src/commands.rs:2026
+#: crates/desk-ui/src/commands.rs:2268
 msgid "Slides"
 msgstr "स्लाइड"
 
@@ -3881,7 +4021,7 @@ msgstr "{author} द्वारा टिप्पणी"
 #: crates/desk-ui/src/drawing_bar.rs:101
 #: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/window.rs:5898
+#: crates/desk-ui/src/window.rs:5911
 msgid "_Done"
 msgstr "हो गया (_D)"
 
@@ -3890,7 +4030,7 @@ msgid "Highlight"
 msgstr "हाइलाइट"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:267 crates/desk-ui/src/window.rs:5940
+#: crates/desk-ui/src/undo_names.rs:267 crates/desk-ui/src/window.rs:5953
 msgid "Table of Contents"
 msgstr "विषय-सूची"
 
@@ -3934,8 +4074,8 @@ msgstr "संख्या"
 #: crates/desk-ui/src/editing/threads.rs:543
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
-#: crates/desk-ui/src/formatting.rs:403 crates/desk-ui/src/formatting.rs:498
-#: crates/desk-ui/src/formatting.rs:545
+#: crates/desk-ui/src/formatting.rs:410 crates/desk-ui/src/formatting.rs:505
+#: crates/desk-ui/src/formatting.rs:552
 #: crates/desk-ui/src/function_browser.rs:25
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
@@ -4048,7 +4188,7 @@ msgstr "कस्टम प्रारूप बनाएँ"
 
 #: crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4545
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4558
 msgid "Format"
 msgstr "प्रारूप"
 
@@ -4148,14 +4288,14 @@ msgstr[0] "{n} पृष्ठ"
 msgstr[1] "{n} पृष्ठ"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:473 crates/desk-ui/src/inspector.rs:135
+#: crates/desk-ui/src/formatting.rs:480 crates/desk-ui/src/inspector.rs:135
 #: crates/desk-ui/src/layout_pane.rs:245 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links.rs:104
 msgid "Page"
 msgstr "पृष्ठ"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:561 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/formatting.rs:568 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:265
 msgid "Section"
 msgstr "खंड"
@@ -4315,7 +4455,7 @@ msgstr "चौड़ाई (_W)"
 msgid "Draw with the pointer or a stylus"
 msgstr "पॉइंटर या स्टाइलस से चित्र बनाएँ"
 
-#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:440
+#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:447
 #: crates/desk-ui/src/inspector.rs:130
 msgid "Drawing"
 msgstr "चित्रांकन"
@@ -4325,7 +4465,7 @@ msgid "_Edit Drawing"
 msgstr "चित्रांकन संपादित करें (_E)"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4543 crates/desk-ui/src/window.rs:4544
+#: crates/desk-ui/src/window.rs:4556 crates/desk-ui/src/window.rs:4557
 msgid "Edit"
 msgstr "संपादित करें"
 
@@ -4362,7 +4502,7 @@ msgstr "समाप्त होने पर फिर से शुरू ह
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4519
+#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4532
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -4389,7 +4529,7 @@ msgid "Lines"
 msgstr "पंक्तियाँ"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1104 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1111 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "अक्षर"
 
@@ -4491,7 +4631,7 @@ msgstr "स्लाइड {n}"
 msgid "Page {n}"
 msgstr "पृष्ठ {n}"
 
-#: crates/desk-ui/src/editing/comments.rs:1796
+#: crates/desk-ui/src/editing/comments.rs:1801
 #: crates/desk-ui/src/inspector.rs:118 crates/desk-ui/src/shape_library.rs:1256
 #: crates/desk-ui/src/shape_library.rs:1641
 #: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:167
@@ -4556,10 +4696,10 @@ msgstr "तुरंत खोलें (_O)"
 
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
-#: crates/desk-ui/src/formatting.rs:358 crates/desk-ui/src/formatting.rs:365
-#: crates/desk-ui/src/formatting.rs:391 crates/desk-ui/src/formatting.rs:413
-#: crates/desk-ui/src/formatting.rs:439 crates/desk-ui/src/formatting.rs:449
-#: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/formatting.rs:541
+#: crates/desk-ui/src/formatting.rs:365 crates/desk-ui/src/formatting.rs:372
+#: crates/desk-ui/src/formatting.rs:398 crates/desk-ui/src/formatting.rs:420
+#: crates/desk-ui/src/formatting.rs:446 crates/desk-ui/src/formatting.rs:456
+#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:548
 #: crates/desk-ui/src/object_text_pane.rs:168
 msgid "Style"
 msgstr "शैली"
@@ -4625,20 +4765,20 @@ msgstr "सेल बदला गया"
 msgid "Cell changed by %s"
 msgstr "%s द्वारा सेल बदला गया"
 
-#: crates/desk-ui/src/editing/table_looks.rs:39
+#: crates/desk-ui/src/editing/table_looks.rs:40
 msgid "Table Style {number}"
 msgstr "तालिका शैली {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:467
+#: crates/desk-ui/src/editing/tables.rs:490
 msgid "Region"
 msgstr "क्षेत्र"
 
-#: crates/desk-ui/src/editing/tables.rs:860
+#: crates/desk-ui/src/editing/tables.rs:748
 #, c-format
 msgid "%d cells selected"
 msgstr "%d सेल चयनित"
 
-#: crates/desk-ui/src/editing/tables.rs:876
+#: crates/desk-ui/src/editing/tables.rs:764
 #, c-format
 msgid "%d objects selected"
 msgstr "%d वस्तुएँ चयनित"
@@ -4955,7 +5095,7 @@ msgstr "EPUB पुस्तक"
 msgid "Word document"
 msgstr "Word दस्तावेज़"
 
-#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2958
+#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2963
 msgid "Save as Template"
 msgstr "टेम्पलेट के रूप में सहेजें"
 
@@ -4971,17 +5111,17 @@ msgstr "EPUB में निर्यात करें"
 msgid "Export to Word"
 msgstr "Word में निर्यात करें"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3568
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3573
 msgid "Replace {name}?"
 msgstr "{name} बदलें?"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3570
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3575
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "इस नाम की फ़ाइल पहले से मौजूद है। उसे बदलने से उसकी सामग्री अधिलेखित हो जाती है।"
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3055 crates/desk-ui/src/window.rs:3574
+#: crates/desk-ui/src/window.rs:3060 crates/desk-ui/src/window.rs:3579
 msgid "_Replace"
 msgstr "बदलें (_R)"
 
@@ -5225,7 +5365,7 @@ msgstr "पुस्तक की सामग्री विषय-सूच�
 msgid "_Embed Fonts"
 msgstr "फ़ॉन्ट एम्बेड करें(_Z)"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2964
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2969
 msgid "_Save…"
 msgstr "सहेजें (_S)…"
 
@@ -5285,7 +5425,7 @@ msgstr "उन्नत ग्रेडिएंट भराव"
 msgid "Fill"
 msgstr "भराव"
 
-#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:392
+#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:399
 #: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:484
 #: crates/desk-ui/src/picture_pane.rs:126 crates/desk-ui/src/style_looks.rs:41
 msgid "Image"
@@ -5760,7 +5900,7 @@ msgstr "दाएँ संरेखित करें"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
 #: crates/desk-ui/src/styles_drawer.rs:125
-#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3637
+#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3642
 msgid "Paragraph Styles"
 msgstr "अनुच्छेद शैलियाँ"
 
@@ -5780,7 +5920,7 @@ msgstr "अनुच्छेद शैली"
 
 #: crates/desk-ui/src/format_pane.rs:169
 #: crates/desk-ui/src/styles_drawer.rs:138
-#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3638
+#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3643
 msgid "Character Styles"
 msgstr "अक्षर शैलियाँ"
 
@@ -5875,57 +6015,57 @@ msgstr "दस्तावेज़ मुख्य भाग"
 msgid "Text that flows from page to page; off, a page layout document"
 msgstr "पृष्ठ से पृष्ठ तक बहने वाला टेक्स्ट; बंद होने पर, पृष्ठ लेआउट दस्तावेज़"
 
-#: crates/desk-ui/src/formatting.rs:378 crates/desk-ui/src/layout_pane.rs:273
+#: crates/desk-ui/src/formatting.rs:385 crates/desk-ui/src/layout_pane.rs:273
 #: crates/desk-ui/src/table_pane.rs:375 crates/desk-ui/src/undo_names.rs:233
 msgid "Layout"
 msgstr "लेआउट"
 
-#: crates/desk-ui/src/formatting.rs:383
+#: crates/desk-ui/src/formatting.rs:390
 msgid "More"
 msgstr "और"
 
-#: crates/desk-ui/src/formatting.rs:414 crates/desk-ui/src/inspector.rs:122
+#: crates/desk-ui/src/formatting.rs:421 crates/desk-ui/src/inspector.rs:122
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Movie"
 msgstr "फ़िल्म"
 
-#: crates/desk-ui/src/formatting.rs:422 crates/desk-ui/src/inspector.rs:123
+#: crates/desk-ui/src/formatting.rs:429 crates/desk-ui/src/inspector.rs:123
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Sound"
 msgstr "ध्वनि"
 
-#: crates/desk-ui/src/formatting.rs:430
+#: crates/desk-ui/src/formatting.rs:437
 #: crates/desk-ui/src/object_styles_pane.rs:52 crates/desk-ui/src/ready.rs:670
 msgid "Gallery"
 msgstr "गैलरी"
 
-#: crates/desk-ui/src/formatting.rs:563 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:570 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "बुकमार्क"
 
-#: crates/desk-ui/src/formatting.rs:1095
+#: crates/desk-ui/src/formatting.rs:1102
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "आँकड़े"
 
-#: crates/desk-ui/src/formatting.rs:1097
+#: crates/desk-ui/src/formatting.rs:1104
 msgid "Show All"
 msgstr "सभी दिखाएँ"
 
-#: crates/desk-ui/src/formatting.rs:1103 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1110 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "शब्द"
 
-#: crates/desk-ui/src/formatting.rs:1105 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1112 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "अनुच्छेद"
 
-#: crates/desk-ui/src/formatting.rs:1106 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1113 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "खंड"
 
-#: crates/desk-ui/src/formatting.rs:1107 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1114 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "ग्राफ़िक"
 
@@ -6294,12 +6434,12 @@ msgstr "3D वस्तु"
 
 #: crates/desk-ui/src/inspector.rs:132 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4552
+#: crates/desk-ui/src/window.rs:4565
 msgid "Objects"
 msgstr "वस्तुएँ"
 
 #: crates/desk-ui/src/inspector.rs:134 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:890 crates/desk-ui/src/window.rs:4518
+#: crates/desk-ui/src/window.rs:890 crates/desk-ui/src/window.rs:4531
 #: crates/desk-ui/src/window/slides.rs:408
 msgid "Slide"
 msgstr "स्लाइड"
@@ -6936,7 +7076,7 @@ msgstr ""
 "टूट सकती हैं।"
 
 #: crates/desk-ui/src/lib.rs:1031 crates/desk-ui/src/window.rs:1649
-#: crates/desk-ui/src/window.rs:3458
+#: crates/desk-ui/src/window.rs:3463
 msgid "Untitled"
 msgstr "शीर्षकहीन"
 
@@ -6954,8 +7094,8 @@ msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} अनपेक्षित रूप से बंद हो गया। इन दस्तावेज़ों के परिवर्तन रखे गए: {names}।"
 
-#: crates/desk-ui/src/lib.rs:1048 crates/desk-ui/src/window.rs:4222
-#: crates/desk-ui/src/window.rs:4276
+#: crates/desk-ui/src/lib.rs:1048 crates/desk-ui/src/window.rs:4227
+#: crates/desk-ui/src/window.rs:4281
 msgid "_Discard"
 msgstr "छोड़ें (_D)"
 
@@ -7233,7 +7373,7 @@ msgid "Bullets & Numbering"
 msgstr "बुलेट और क्रमांकन"
 
 #: crates/desk-ui/src/lists_pane.rs:412 crates/desk-ui/src/styles_drawer.rs:156
-#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3639
+#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3644
 msgid "List Styles"
 msgstr "सूची शैलियाँ"
 
@@ -8215,7 +8355,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "जो देख नहीं सकते, उनके लिए बताता है कि चित्र क्या दिखाता है"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:258 crates/desk-ui/src/window.rs:2554
+#: crates/desk-ui/src/undo_names.rs:258 crates/desk-ui/src/window.rs:2559
 msgid "Reduce File Size"
 msgstr "फ़ाइल का आकार घटाएँ"
 
@@ -8337,7 +8477,7 @@ msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "सम्मिलित करते समय उन्हें छोटा करता है, जैसा फ़ोन और टैबलेट चलाते हैं"
 
-#: crates/desk-ui/src/preferences.rs:1072 crates/desk-ui/src/window.rs:4526
+#: crates/desk-ui/src/preferences.rs:1072 crates/desk-ui/src/window.rs:4539
 msgid "View"
 msgstr "दृश्य"
 
@@ -9880,7 +10020,7 @@ msgid "Roman"
 msgstr "रोमन"
 
 #: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:171
-#: crates/desk-ui/src/window.rs:5947
+#: crates/desk-ui/src/window.rs:5960
 msgid "Styles"
 msgstr "शैलियाँ"
 
@@ -9979,7 +10119,7 @@ msgstr "शैली का नाम नहीं बदला जा सकत
 msgid "Cannot Delete the Style"
 msgstr "शैली हटाई नहीं जा सकती"
 
-#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3232
+#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3237
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "“{name}” हटाएँ?"
@@ -9992,7 +10132,7 @@ msgstr ""
 "जिस शैली को आप हटाना चाहते हैं, वह दस्तावेज़ में उपयोग की गई है। उसे बदलने के लिए एक शैली "
 "चुनें।"
 
-#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3049
+#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3054
 msgid "Replace “{name}”?"
 msgstr "“{name}” बदलें?"
 
@@ -10316,11 +10456,11 @@ msgstr "पृष्ठ थंबनेल"
 msgid "{slide}, skipped"
 msgstr "{slide}, छोड़ी गई"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3961
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3966
 msgid "Delete Page?"
 msgstr "पृष्ठ हटाएँ?"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3967
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3972
 msgid "Delete Pages?"
 msgstr "पृष्ठ हटाएँ?"
 
@@ -10513,8 +10653,8 @@ msgstr "सभी गाइड साफ़ करें"
 msgid "Paste Guides"
 msgstr "गाइड चिपकाएँ"
 
-#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3597
-#: crates/desk-ui/src/window.rs:3626 crates/desk-ui/src/window.rs:3745
+#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3602
+#: crates/desk-ui/src/window.rs:3631 crates/desk-ui/src/window.rs:3750
 msgid "Import Styles"
 msgstr "शैलियाँ आयात करें"
 
@@ -10693,10 +10833,6 @@ msgstr "स्लाइड छोड़ें"
 #: crates/desk-ui/src/undo_names.rs:174
 msgid "Typing"
 msgstr "टाइपिंग"
-
-#: crates/desk-ui/src/undo_names.rs:175
-msgid "Unmerge Cells"
-msgstr "सेल अलग करें"
 
 #: crates/desk-ui/src/undo_names.rs:177
 msgid "Change Table"
@@ -10958,7 +11094,7 @@ msgstr "{action} फिर से करें (_R)"
 msgid "_Redo"
 msgstr "फिर से करें (_R)"
 
-#: crates/desk-ui/src/view.rs:2328
+#: crates/desk-ui/src/view.rs:2343
 msgid "Drag images here"
 msgstr "छवियाँ यहाँ खींचें"
 
@@ -11035,10 +11171,10 @@ msgstr ""
 msgid "The save stopped before it ended."
 msgstr "सहेजना पूरा होने से पहले रुक गया।"
 
-#: crates/desk-ui/src/window.rs:1463 crates/desk-ui/src/window.rs:2601
-#: crates/desk-ui/src/window.rs:2700 crates/desk-ui/src/window.rs:2723
-#: crates/desk-ui/src/window.rs:3083 crates/desk-ui/src/window.rs:3116
-#: crates/desk-ui/src/window.rs:3277
+#: crates/desk-ui/src/window.rs:1463 crates/desk-ui/src/window.rs:2606
+#: crates/desk-ui/src/window.rs:2705 crates/desk-ui/src/window.rs:2728
+#: crates/desk-ui/src/window.rs:3088 crates/desk-ui/src/window.rs:3121
+#: crates/desk-ui/src/window.rs:3282
 msgid "Cannot save {name}"
 msgstr "{name} सहेजा नहीं जा सकता"
 
@@ -11046,19 +11182,19 @@ msgstr "{name} सहेजा नहीं जा सकता"
 msgid "Untitled Presentation"
 msgstr "शीर्षकहीन प्रस्तुति"
 
-#: crates/desk-ui/src/window.rs:2192
+#: crates/desk-ui/src/window.rs:2197
 msgid "Edit Page Template: {name}"
 msgstr "पृष्ठ टेम्पलेट संपादित करें: {name}"
 
-#: crates/desk-ui/src/window.rs:2361 crates/desk-ui/src/window/header.rs:378
+#: crates/desk-ui/src/window.rs:2366 crates/desk-ui/src/window/header.rs:378
 msgid "_View"
 msgstr "दृश्य (_V)"
 
-#: crates/desk-ui/src/window.rs:2477
+#: crates/desk-ui/src/window.rs:2482
 msgid "Convert to Page Layout?"
 msgstr "पृष्ठ लेआउट में बदलें?"
 
-#: crates/desk-ui/src/window.rs:2479
+#: crates/desk-ui/src/window.rs:2484
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -11066,27 +11202,27 @@ msgstr ""
 "मुख्य भाग का टेक्स्ट और उसकी पंक्तियों में रखी वस्तुएँ हटा दी जाती हैं। टेक्स्ट के साथ चलने वाली "
 "वस्तुएँ अपने पृष्ठों पर स्थिर होकर वहीं रहती हैं।"
 
-#: crates/desk-ui/src/window.rs:2483
+#: crates/desk-ui/src/window.rs:2488
 msgid "_Convert"
 msgstr "बदलें (_C)"
 
-#: crates/desk-ui/src/window.rs:2538 crates/desk-ui/src/window.rs:2598
+#: crates/desk-ui/src/window.rs:2543 crates/desk-ui/src/window.rs:2603
 msgid "File size reduced"
 msgstr "फ़ाइल का आकार घटाया गया"
 
-#: crates/desk-ui/src/window.rs:2545
+#: crates/desk-ui/src/window.rs:2550
 msgid "Nothing could be made smaller"
 msgstr "कुछ भी छोटा नहीं किया जा सका"
 
-#: crates/desk-ui/src/window.rs:2553 crates/desk-ui/src/window.rs:6639
+#: crates/desk-ui/src/window.rs:2558 crates/desk-ui/src/window.rs:6659
 msgid "{name} copy"
 msgstr "{name} प्रति"
 
-#: crates/desk-ui/src/window.rs:2614
+#: crates/desk-ui/src/window.rs:2619
 msgid "Edit Page Templates?"
 msgstr "पृष्ठ टेम्पलेट संपादित करें?"
 
-#: crates/desk-ui/src/window.rs:2616
+#: crates/desk-ui/src/window.rs:2621
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -11094,15 +11230,15 @@ msgstr ""
 "पृष्ठ टेम्पलेट में परिवर्तन उसका उपयोग करने वाले हर पृष्ठ को बदलता है; पृष्ठ अपने प्लेसहोल्डर "
 "की सामग्री रखते हैं। समाप्त होने पर हो गया पर क्लिक करें।"
 
-#: crates/desk-ui/src/window.rs:2620
+#: crates/desk-ui/src/window.rs:2625
 msgid "_Edit Templates"
 msgstr "टेम्पलेट संपादित करें (_E)"
 
-#: crates/desk-ui/src/window.rs:2782
+#: crates/desk-ui/src/window.rs:2787
 msgid "Cannot Keep the Version"
 msgstr "संस्करण रखा नहीं जा सकता"
 
-#: crates/desk-ui/src/window.rs:2800
+#: crates/desk-ui/src/window.rs:2805
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -11110,7 +11246,7 @@ msgstr ""
 "Desk के खोलने के बाद किसी दूसरे प्रोग्राम ने फ़ाइल को बदला। इस पर सहेजने से वे परिवर्तन छूट "
 "जाते हैं। फ़ाइल जैसी अभी है वैसी उसके संस्करणों में बनी रहती है।"
 
-#: crates/desk-ui/src/window.rs:2804
+#: crates/desk-ui/src/window.rs:2809
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -11119,201 +11255,201 @@ msgstr ""
 "Desk ने इस फ़ाइल में सब कुछ नहीं पढ़ा, जैसा दस्तावेज़ चेतावनियाँ बताती हैं। इस पर सहेजने से वह "
 "छूट जाता है जो Desk ने नहीं पढ़ा। खोली गई फ़ाइल उसके संस्करणों में बनी रहती है।"
 
-#: crates/desk-ui/src/window.rs:2808
+#: crates/desk-ui/src/window.rs:2813
 msgid "Save Over “{name}”?"
 msgstr "“{name}” पर सहेजें?"
 
-#: crates/desk-ui/src/window.rs:2812 crates/desk-ui/src/window.rs:4278
+#: crates/desk-ui/src/window.rs:2817 crates/desk-ui/src/window.rs:4283
 msgid "Save as _New File"
 msgstr "नई फ़ाइल के रूप में सहेजें (_N)"
 
-#: crates/desk-ui/src/window.rs:2813 crates/desk-ui/src/window.rs:4277
+#: crates/desk-ui/src/window.rs:2818 crates/desk-ui/src/window.rs:4282
 msgid "Save _Over"
 msgstr "इसी पर सहेजें (_O)"
 
-#: crates/desk-ui/src/window.rs:2885
+#: crates/desk-ui/src/window.rs:2890
 msgid "Cannot Keep the Changes"
 msgstr "परिवर्तन रखे नहीं जा सकते"
 
-#: crates/desk-ui/src/window.rs:2941
+#: crates/desk-ui/src/window.rs:2946
 msgid "Save a Copy"
 msgstr "प्रति सहेजें"
 
-#: crates/desk-ui/src/window.rs:2960
+#: crates/desk-ui/src/window.rs:2965
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "टेम्पलेट को टेम्पलेट चयनकर्ता में जोड़ें, या फ़ाइल के रूप में सहेजें।"
 
-#: crates/desk-ui/src/window.rs:2965
+#: crates/desk-ui/src/window.rs:2970
 msgid "_Add to Template Chooser"
 msgstr "टेम्पलेट चयनकर्ता में जोड़ें (_A)"
 
-#: crates/desk-ui/src/window.rs:2985
+#: crates/desk-ui/src/window.rs:2990
 msgid "Add to Template Chooser"
 msgstr "टेम्पलेट चयनकर्ता में जोड़ें"
 
-#: crates/desk-ui/src/window.rs:2987
+#: crates/desk-ui/src/window.rs:2992
 msgid "The template shows in My Templates of the template chooser."
 msgstr "टेम्पलेट, टेम्पलेट चयनकर्ता के मेरे टेम्पलेट में दिखता है।"
 
-#: crates/desk-ui/src/window.rs:3003
+#: crates/desk-ui/src/window.rs:3008
 msgid "_Add"
 msgstr "जोड़ें (_A)"
 
-#: crates/desk-ui/src/window.rs:3051
+#: crates/desk-ui/src/window.rs:3056
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr "मेरे टेम्पलेट में इस नाम का टेम्पलेट है। उसे बदलने से वह अधिलेखित हो जाता है।"
 
-#: crates/desk-ui/src/window.rs:3081
+#: crates/desk-ui/src/window.rs:3086
 msgid "Added “{name}” to My Templates"
 msgstr "“{name}” मेरे टेम्पलेट में जोड़ा गया"
 
-#: crates/desk-ui/src/window.rs:3113
+#: crates/desk-ui/src/window.rs:3118
 msgid "Saved {name}"
 msgstr "{name} सहेजा गया"
 
-#: crates/desk-ui/src/window.rs:3133
+#: crates/desk-ui/src/window.rs:3138
 msgid "There is no document."
 msgstr "कोई दस्तावेज़ नहीं है।"
 
-#: crates/desk-ui/src/window.rs:3158
+#: crates/desk-ui/src/window.rs:3163
 msgid "Rename Template"
 msgstr "टेम्पलेट का नाम बदलें"
 
-#: crates/desk-ui/src/window.rs:3159
+#: crates/desk-ui/src/window.rs:3164
 msgid "Rename “{name}” in My Templates."
 msgstr "मेरे टेम्पलेट में “{name}” का नाम बदलें।"
 
-#: crates/desk-ui/src/window.rs:3208 crates/desk-ui/src/window.rs:3212
+#: crates/desk-ui/src/window.rs:3213 crates/desk-ui/src/window.rs:3217
 msgid "Cannot rename {name}"
 msgstr "{name} का नाम नहीं बदला जा सकता"
 
-#: crates/desk-ui/src/window.rs:3209
+#: crates/desk-ui/src/window.rs:3214
 msgid "My Templates has a template of this name."
 msgstr "मेरे टेम्पलेट में इस नाम का टेम्पलेट है।"
 
-#: crates/desk-ui/src/window.rs:3233
+#: crates/desk-ui/src/window.rs:3238
 msgid "The template goes to the trash."
 msgstr "टेम्पलेट कचरे में जाता है।"
 
-#: crates/desk-ui/src/window.rs:3253
+#: crates/desk-ui/src/window.rs:3258
 msgid "Cannot delete {name}"
 msgstr "{name} हटाया नहीं जा सकता"
 
-#: crates/desk-ui/src/window.rs:3268
+#: crates/desk-ui/src/window.rs:3273
 msgid "{name} (Final)"
 msgstr "{name} (अंतिम)"
 
-#: crates/desk-ui/src/window.rs:3269
+#: crates/desk-ui/src/window.rs:3274
 msgid "Save a Copy as Final"
 msgstr "अंतिम प्रति के रूप में सहेजें"
 
-#: crates/desk-ui/src/window.rs:3278
+#: crates/desk-ui/src/window.rs:3283
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
 msgstr ""
 "अंतिम प्रति उस दस्तावेज़ को नहीं बदल सकती जिससे वह बनी है। दूसरा नाम या फ़ोल्डर चुनें।"
 
-#: crates/desk-ui/src/window.rs:3326
+#: crates/desk-ui/src/window.rs:3331
 msgid "Exported {name}"
 msgstr "{name} निर्यात किया गया"
 
-#: crates/desk-ui/src/window.rs:3329
+#: crates/desk-ui/src/window.rs:3334
 msgid "Cannot export {name}"
 msgstr "{name} निर्यात नहीं किया जा सकता"
 
-#: crates/desk-ui/src/window.rs:3382
+#: crates/desk-ui/src/window.rs:3387
 msgid "Cannot print the document"
 msgstr "दस्तावेज़ प्रिंट नहीं किया जा सकता"
 
-#: crates/desk-ui/src/window.rs:3462
+#: crates/desk-ui/src/window.rs:3467
 msgid "{name} (recovered)"
 msgstr "{name} (पुनर्प्राप्त)"
 
-#: crates/desk-ui/src/window.rs:3627
+#: crates/desk-ui/src/window.rs:3632
 msgid "Choose the styles of “{name}” to import."
 msgstr "आयात करने के लिए “{name}” की शैलियाँ चुनें।"
 
-#: crates/desk-ui/src/window.rs:3676
+#: crates/desk-ui/src/window.rs:3681
 msgid "_Select All"
 msgstr "सभी चुनें (_S)"
 
-#: crates/desk-ui/src/window.rs:3699
+#: crates/desk-ui/src/window.rs:3704
 msgid "Replace Duplicates"
 msgstr "डुप्लिकेट बदलें"
 
-#: crates/desk-ui/src/window.rs:3700
+#: crates/desk-ui/src/window.rs:3705
 msgid "Styles with the same names take the imported ones"
 msgstr "समान नाम वाली शैलियाँ आयात की गई शैलियाँ ले लेती हैं"
 
-#: crates/desk-ui/src/window.rs:3716
+#: crates/desk-ui/src/window.rs:3721
 msgid "_Import"
 msgstr "आयात करें (_I)"
 
-#: crates/desk-ui/src/window.rs:3748
+#: crates/desk-ui/src/window.rs:3753
 msgid "Cannot Import the Styles"
 msgstr "शैलियाँ आयात नहीं की जा सकतीं"
 
-#: crates/desk-ui/src/window.rs:3777
+#: crates/desk-ui/src/window.rs:3782
 msgid "Cannot Follow Link"
 msgstr "लिंक पर नहीं जा सकते"
 
-#: crates/desk-ui/src/window.rs:3778
+#: crates/desk-ui/src/window.rs:3783
 msgid "Save this document first: the link names a file from its folder."
 msgstr "पहले यह दस्तावेज़ सहेजें: लिंक इसके फ़ोल्डर की किसी फ़ाइल का नाम देता है।"
 
-#: crates/desk-ui/src/window.rs:3860
+#: crates/desk-ui/src/window.rs:3865
 msgid "Merged Document"
 msgstr "मर्ज किया गया दस्तावेज़"
 
-#: crates/desk-ui/src/window.rs:3866
+#: crates/desk-ui/src/window.rs:3871
 msgid "Cannot Merge"
 msgstr "मर्ज नहीं किया जा सकता"
 
-#: crates/desk-ui/src/window.rs:3921
+#: crates/desk-ui/src/window.rs:3926
 msgid "Some content is hidden in Screen View"
 msgstr "स्क्रीन दृश्य में कुछ सामग्री छिपी है"
 
-#: crates/desk-ui/src/window.rs:3923
+#: crates/desk-ui/src/window.rs:3928
 msgid "Screen View is on"
 msgstr "स्क्रीन दृश्य चालू है"
 
-#: crates/desk-ui/src/window.rs:3929
+#: crates/desk-ui/src/window.rs:3934
 msgid "Screen View is off"
 msgstr "स्क्रीन दृश्य बंद है"
 
-#: crates/desk-ui/src/window.rs:3962
+#: crates/desk-ui/src/window.rs:3967
 msgid "Everything on page {n} will be deleted."
 msgstr "पृष्ठ {n} पर सब कुछ हटा दिया जाएगा।"
 
-#: crates/desk-ui/src/window.rs:3968
+#: crates/desk-ui/src/window.rs:3973
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "पृष्ठ {first} से {last} तक, इस पृष्ठ का खंड, हटा दिए जाएँगे।"
 
-#: crates/desk-ui/src/window.rs:4032
+#: crates/desk-ui/src/window.rs:4037
 msgid "Cannot Revert"
 msgstr "वापस नहीं लौट सकते"
 
-#: crates/desk-ui/src/window.rs:4033
+#: crates/desk-ui/src/window.rs:4038
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "दस्तावेज़ का खोला गया संस्करण अब नहीं रखा गया है।"
 
-#: crates/desk-ui/src/window.rs:4120 crates/desk-ui/src/window.rs:4151
+#: crates/desk-ui/src/window.rs:4125 crates/desk-ui/src/window.rs:4156
 msgid "Cannot Restore the Version"
 msgstr "संस्करण पुनर्स्थापित नहीं किया जा सकता"
 
-#: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:4272
+#: crates/desk-ui/src/window.rs:4220 crates/desk-ui/src/window.rs:4277
 msgid "Save Changes?"
 msgstr "परिवर्तन सहेजें?"
 
-#: crates/desk-ui/src/window.rs:4217
+#: crates/desk-ui/src/window.rs:4222
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
 msgstr ""
 "“{name}” में बिना सहेजे परिवर्तन हैं। जो परिवर्तन सहेजे नहीं गए, वे हमेशा के लिए खो जाएँगे।"
 
-#: crates/desk-ui/src/window.rs:4264
+#: crates/desk-ui/src/window.rs:4269
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -11323,7 +11459,7 @@ msgstr ""
 "को बदला। इस पर सहेजने से वे परिवर्तन छूट जाते हैं, और नई फ़ाइल के रूप में सहेजने से फ़ाइल जैसी "
 "है वैसी रहती है।"
 
-#: crates/desk-ui/src/window.rs:4268
+#: crates/desk-ui/src/window.rs:4273
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -11333,90 +11469,90 @@ msgstr ""
 "चेतावनियाँ बताती हैं: इस पर सहेजने से वह छूट जाता है जो Desk ने नहीं पढ़ा, और नई फ़ाइल के "
 "रूप में सहेजने से फ़ाइल जैसी है वैसी रहती है।"
 
-#: crates/desk-ui/src/window.rs:4541 crates/desk-ui/src/window.rs:4542
+#: crates/desk-ui/src/window.rs:4554 crates/desk-ui/src/window.rs:4555
 #: crates/desk-ui/src/window/header.rs:130
 #: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "मुख्य मेनू"
 
-#: crates/desk-ui/src/window.rs:5258
+#: crates/desk-ui/src/window.rs:5271
 msgid "Turn Off Change Tracking"
 msgstr "परिवर्तन ट्रैकिंग बंद करें"
 
-#: crates/desk-ui/src/window.rs:5260
+#: crates/desk-ui/src/window.rs:5273
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr "परिवर्तन ट्रैकिंग बंद करने के लिए, आपको सभी परिवर्तन स्वीकारने या अस्वीकारने होंगे।"
 
-#: crates/desk-ui/src/window.rs:5884
+#: crates/desk-ui/src/window.rs:5897
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr "स्क्रीन 1280 × 720 से छोटी है, इसलिए विंडो के कुछ हिस्से फ़िट न हों"
 
-#: crates/desk-ui/src/window.rs:5890
+#: crates/desk-ui/src/window.rs:5903
 msgid "Some of the document might not show as it was made"
 msgstr "दस्तावेज़ का कुछ हिस्सा वैसा न दिखे जैसा वह बनाया गया था"
 
-#: crates/desk-ui/src/window.rs:5891
+#: crates/desk-ui/src/window.rs:5904
 msgid "_See Warnings"
 msgstr "चेतावनियाँ देखें (_S)"
 
-#: crates/desk-ui/src/window.rs:5897
+#: crates/desk-ui/src/window.rs:5910
 msgid "Edit Page Template"
 msgstr "पृष्ठ टेम्पलेट संपादित करें"
 
-#: crates/desk-ui/src/window.rs:5903
+#: crates/desk-ui/src/window.rs:5916
 msgid "This document is locked"
 msgstr "यह दस्तावेज़ लॉक है"
 
-#: crates/desk-ui/src/window.rs:5904
+#: crates/desk-ui/src/window.rs:5917
 msgid "_Unlock"
 msgstr "अनलॉक करें (_U)"
 
-#: crates/desk-ui/src/window.rs:6140
+#: crates/desk-ui/src/window.rs:6153
 msgid "_Look Up"
 msgstr "खोजें (_L)"
 
-#: crates/desk-ui/src/window.rs:6147
+#: crates/desk-ui/src/window.rs:6160
 msgid "Su_bstitutions"
 msgstr "प्रतिस्थापन (_B)"
 
-#: crates/desk-ui/src/window.rs:6155
+#: crates/desk-ui/src/window.rs:6168
 msgid "Add _Bookmark"
 msgstr "बुकमार्क जोड़ें (_B)"
 
-#: crates/desk-ui/src/window.rs:6173
+#: crates/desk-ui/src/window.rs:6186
 msgid "_Font"
 msgstr "_फ़ॉन्ट"
 
-#: crates/desk-ui/src/window.rs:6174 crates/desk-ui/src/window.rs:6659
+#: crates/desk-ui/src/window.rs:6187 crates/desk-ui/src/window.rs:6679
 msgid "C_haracter Spacing"
 msgstr "अक्षर अंतराल (_H)"
 
-#: crates/desk-ui/src/window.rs:6175 crates/desk-ui/src/window.rs:6660
+#: crates/desk-ui/src/window.rs:6188 crates/desk-ui/src/window.rs:6680
 msgid "Baseli_ne"
 msgstr "आधार रेखा (_N)"
 
-#: crates/desk-ui/src/window.rs:6176 crates/desk-ui/src/window.rs:6718
+#: crates/desk-ui/src/window.rs:6189 crates/desk-ui/src/window.rs:6738
 msgid "_Transformations"
 msgstr "रूपांतरण (_T)"
 
-#: crates/desk-ui/src/window.rs:6214
+#: crates/desk-ui/src/window.rs:6227
 msgid "Add _Link…"
 msgstr "लिंक सम्मिलित करें (_L)…"
 
-#: crates/desk-ui/src/window.rs:6270
+#: crates/desk-ui/src/window.rs:6283
 msgid "Auto_fill Cells"
 msgstr "सेल स्वतः भरें (_F)"
 
-#: crates/desk-ui/src/window.rs:6457
+#: crates/desk-ui/src/window.rs:6477
 msgid "Change Back to “{word}”"
 msgstr "वापस “{word}” करें"
 
-#: crates/desk-ui/src/window.rs:6458
+#: crates/desk-ui/src/window.rs:6478
 msgid "Never Correct “{word}”"
 msgstr "“{word}” को कभी न सुधारें"
 
-#: crates/desk-ui/src/window.rs:6782
+#: crates/desk-ui/src/window.rs:6802
 msgid "Show _Spelling and Grammar"
 msgstr "वर्तनी और व्याकरण दिखाएँ (_S)"
 
@@ -11723,11 +11859,11 @@ msgstr "लाइट टेबल"
 msgid "Skipped"
 msgstr "छोड़ी गई"
 
-#: crates/desk-ui/src/window/tables.rs:190
+#: crates/desk-ui/src/window/tables.rs:246
 msgid "2D"
 msgstr "2D"
 
-#: crates/desk-ui/src/window/tables.rs:192
+#: crates/desk-ui/src/window/tables.rs:248
 msgid "Interactive"
 msgstr "इंटरैक्टिव"
 
@@ -12042,9 +12178,6 @@ msgstr ""
 
 #~ msgid "Add Row Below"
 #~ msgstr "नीचे पंक्ति जोड़ें"
-
-#~ msgid "Add Column Before"
-#~ msgstr "पहले स्तंभ जोड़ें"
 
 #~ msgid "Add Column After"
 #~ msgstr "बाद में स्तंभ जोड़ें"

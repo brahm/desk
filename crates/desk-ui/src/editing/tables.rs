@@ -15,7 +15,7 @@
 use std::sync::Arc;
 
 use desk_model::chart::{Chart, ChartKind};
-use desk_model::table::{Area, BorderSet, CellRef, FillDirection, Format, Landing, Locale, Step};
+use desk_model::table::{Area, BorderSet, CellRef, Format, Landing, Locale, Step};
 use desk_model::{CellStyle, Document, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
@@ -276,7 +276,8 @@ impl TextEditor {
         let area = cells.area(table);
         into.rows = area.rows;
         into.columns = area.cols;
-        into.whole = area.rows == table.rows() || area.cols == table.cols();
+        into.every_row = area.rows == table.rows();
+        into.every_column = area.cols == table.cols();
         into.merged = table.merge_at(area.row, area.col) == Some(area);
         let holds = |row, col| {
             !matches!(
@@ -286,6 +287,13 @@ impl TextEditor {
         };
         into.fill_down = (area.col..area.col_end()).any(|col| holds(area.row, col));
         into.fill_right = (area.row..area.row_end()).any(|row| holds(row, area.col));
+        into.fill_up = (area.col..area.col_end()).any(|col| holds(area.row_end() - 1, col));
+        into.fill_left = (area.row..area.row_end()).any(|row| holds(row, area.col_end() - 1));
+        into.row_above = area.row > 0;
+        into.column_before = area.col > 0;
+        into.filled = area.cells().any(|(row, col)| holds(row, col));
+        let first = |(row, col)| table.merge_at(row, col).is_some();
+        into.merges = area.cells().any(first);
     }
 
     /// Whether the selected object is locked: a locked table or chart is
@@ -683,141 +691,28 @@ impl TextEditor {
 
     /// Adds rows above or below the selected ones (TAB-10).
     pub fn add_rows(&self, below: bool) {
+        let one = self.selected_cells().is_none();
         self.rearrange_table("Add Row", |table, cells| {
             let area = cells.area(table);
             let at = if below { area.row_end() } else { area.row };
-            if table.insert_rows(at, area.rows).is_ok() && !below {
-                cells.anchor.0 += area.rows;
-                cells.focus.0 += area.rows;
+            let count = if one { 1 } else { area.rows };
+            if table.insert_rows(at, count).is_ok() && !below {
+                cells.anchor.0 += count;
+                cells.focus.0 += count;
             }
         });
     }
 
     /// Adds columns before or after the selected ones (TAB-10).
     pub fn add_cols(&self, after: bool) {
+        let one = self.selected_cells().is_none();
         self.rearrange_table("Add Column", |table, cells| {
             let area = cells.area(table);
             let at = if after { area.col_end() } else { area.col };
-            if table.insert_cols(at, area.cols).is_ok() && !after {
-                cells.anchor.1 += area.cols;
-                cells.focus.1 += area.cols;
-            }
-        });
-    }
-
-    /// Deletes the selected rows (TAB-11).
-    pub fn delete_rows(&self) {
-        self.rearrange_table("Delete Row", |table, cells| {
-            let area = cells.area(table);
-            let _ = table.delete_rows(area.row, area.rows);
-        });
-    }
-
-    /// Deletes the selected columns (TAB-11).
-    pub fn delete_cols(&self) {
-        self.rearrange_table("Delete Column", |table, cells| {
-            let area = cells.area(table);
-            let _ = table.delete_cols(area.col, area.cols);
-        });
-    }
-
-    /// Merges the selected cells, or unmerges a merged cell (TAB-23, TAB-24).
-    pub fn merge_cells(&self) {
-        let locale = self.locale();
-        self.rearrange_table("Merge Cells", |table, cells| {
-            let area = cells.area(table);
-            if area.rows == 1 && area.cols == 1 {
-                return;
-            }
-            if table.merge_at(area.row, area.col) == Some(area) {
-                table.unmerge(area.row, area.col);
-            } else if table.merge(area, &locale).is_ok() {
-                cells.anchor = (area.row, area.col);
-                cells.focus = cells.anchor;
-            }
-        });
-    }
-
-    /// Unmerges the selected merged cells (TAB-24).
-    pub fn unmerge_cells(&self) {
-        self.rearrange_table("Unmerge Cells", |table, cells| {
-            for (r, c) in cells.area(table).cells() {
-                if table
-                    .merge_at(r, c)
-                    .is_some_and(|m| (m.row, m.col) == (r, c))
-                {
-                    table.unmerge(r, c);
-                }
-            }
-        });
-    }
-
-    /// Sorts the body rows by the column of the cell selected (TAB-15).
-    pub fn sort_rows(&self, ascending: bool) {
-        let locale = self.locale();
-        self.rearrange_table("Sort", |table, cells| {
-            let area = cells.area(table);
-            let rows = (area.rows > 1).then(|| (area.row, area.row_end()));
-            table.sort(
-                cells.focus.1,
-                ascending,
-                rows,
-                desk_model::table::now(),
-                &locale,
-            );
-        });
-    }
-
-    /// Fills the selected cells from the first row or column of them
-    /// (TAB-19).
-    pub fn fill_cells(&self, direction: FillDirection) {
-        self.rearrange_table("Fill", |table, cells| {
-            let area = cells.area(table);
-            let (source, count) = match direction {
-                FillDirection::Down => (Area { rows: 1, ..area }, area.rows - 1),
-                FillDirection::Right => (Area { cols: 1, ..area }, area.cols - 1),
-                FillDirection::Up => (
-                    Area {
-                        row: area.row_end() - 1,
-                        rows: 1,
-                        ..area
-                    },
-                    area.rows - 1,
-                ),
-                FillDirection::Left => (
-                    Area {
-                        col: area.col_end() - 1,
-                        cols: 1,
-                        ..area
-                    },
-                    area.cols - 1,
-                ),
-            };
-            if count > 0 {
-                table.fill(source, direction, count);
-            }
-        });
-    }
-
-    /// Empties the selected cells; `all` takes their formatting too.
-    pub fn clear_cells(&self, all: bool) {
-        self.change_table("Clear", |table, cells| {
-            let area = cells.area(table);
-            table.clear(area, all);
-        });
-    }
-
-    /// Makes the selected rows or columns as high or wide as each other
-    /// (TAB-13).
-    pub fn distribute_cells(&self, rows: bool) {
-        self.rearrange_table("Distribute", |table, cells| {
-            let area = cells.area(table);
-            if rows {
-                let rows: Vec<u32> = (area.row..area.row_end()).collect();
-                table.distribute_rows(&rows);
-            } else {
-                let cols: Vec<u32> = (area.col..area.col_end()).collect();
-                table.distribute_cols(&cols);
+            let count = if one { 1 } else { area.cols };
+            if table.insert_cols(at, count).is_ok() && !after {
+                cells.anchor.1 += count;
+                cells.focus.1 += count;
             }
         });
     }
@@ -1022,7 +917,7 @@ impl TextEditor {
         };
         let shift = modifiers.contains(gdk::ModifierType::SHIFT_MASK);
         let control = modifiers.contains(gdk::ModifierType::CONTROL_MASK);
-        if control || modifiers.contains(gdk::ModifierType::ALT_MASK) {
+        if modifiers.contains(gdk::ModifierType::ALT_MASK) {
             return false;
         }
         // From right to left, Left goes to the next column (W139).
@@ -1034,6 +929,19 @@ impl TextEditor {
         } else {
             (Step::Left, Step::Right)
         };
+        if control {
+            // To the first or the last value, as the spreadsheets of GNOME
+            // do with Ctrl and an arrow.
+            let step = match key {
+                gdk::Key::Up | gdk::Key::KP_Up => Step::Up,
+                gdk::Key::Down | gdk::Key::KP_Down => Step::Down,
+                gdk::Key::Left | gdk::Key::KP_Left => left,
+                gdk::Key::Right | gdk::Key::KP_Right => right,
+                _ => return false,
+            };
+            self.select_end(step, shift);
+            return true;
+        }
         let step = match key {
             gdk::Key::Up | gdk::Key::KP_Up => Step::Up,
             gdk::Key::Down | gdk::Key::KP_Down => Step::Down,
@@ -1109,9 +1017,14 @@ impl TextEditor {
             anchor: if extend { cells.anchor } else { at },
             focus: at,
         };
-        self.state.borrow_mut().cells = Some(moved);
+        self.put_cells(moved);
+    }
+
+    /// Selects cells and shows the one in focus.
+    pub(super) fn put_cells(&self, cells: CellSelection) {
+        self.state.borrow_mut().cells = Some(cells);
         self.show_cells();
-        self.show_in_sight(cells.id, Some(at));
+        self.show_in_sight(cells.id, Some(cells.focus));
         self.selection_changed();
     }
 
@@ -1486,7 +1399,8 @@ mod tests {
             let read = |editor: &TextEditor| {
                 let mut state = crate::commands::State::default();
                 editor.selected_cell_state(&mut state);
-                (state.rows, state.columns, state.whole, state.fill_down)
+                let whole = state.every_row || state.every_column;
+                (state.rows, state.columns, whole, state.fill_down)
             };
             let first = read(&editor);
             // From the header row, down to the last row.

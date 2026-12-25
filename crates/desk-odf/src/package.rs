@@ -266,14 +266,21 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
 }
 
 /// The drawing objects of a document, wherever they are: on its pages, in
-/// its text, on its sheets and slides, and in its headers and footers.
+/// its text, on its sheets and in their cells, on its slides, and in its
+/// headers and footers.
 fn objects(document: &TextDocument) -> impl Iterator<Item = &crate::draw::DrawObject> {
     document
         .page_objects
         .iter()
         .chain(document.page_templates.iter().flat_map(|t| &t.objects))
         .chain(document.body.iter().flat_map(|p| p.all_objects()))
-        .chain(document.sheets.iter().flatten().flat_map(|s| &s.shapes))
+        .chain(
+            document
+                .sheets
+                .iter()
+                .flatten()
+                .flat_map(|s| s.shapes.iter().chain(s.grid.objects())),
+        )
         .chain(document.slides.iter().flatten().flat_map(|s| &s.shapes))
         .chain(
             std::iter::once(&document.master)

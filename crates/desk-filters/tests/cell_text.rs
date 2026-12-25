@@ -12,9 +12,9 @@ use desk_filters::epub::{EpubExtras, EpubOptions, write_epub};
 use desk_filters::files::{self, Format};
 use desk_model::table::{Area, CellText, Content};
 use desk_model::{
-    Alignment, Anchor, CELL_STYLE, CharAttrs, Direction, Document, Editor, FontWeight, Frame,
-    LineStyle, NodeId, Object, ObjectKind, ParaAttrs, Paragraph, Rgba, RichText, Run, StyleFamily,
-    Table,
+    Alignment, Anchor, CELL_STYLE, CharAttrs, Direction, Document, Editor, Equation, FontWeight,
+    Frame, LineStyle, NodeId, Object, ObjectKind, ParaAttrs, Paragraph, Picture, Rgba, RichText,
+    Run, StyleFamily, Table,
 };
 
 fn bold() -> CharAttrs {
@@ -205,6 +205,60 @@ fn b317_libreoffice_shows_the_tables_of_the_three_apps() {
             assert!(style.contains("Lato"), "{style}");
             assert!(style.contains(r#"fo:font-size="13pt""#), "{style}");
         }
+    }
+}
+
+/// W106 (T082 AC-6): the picture and the equation in a cell come back also
+/// when nothing else in the file shows them.
+#[test]
+fn w106_a_file_keeps_the_objects_in_a_cell() {
+    let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'/>";
+    let picture = Picture::from_svg(svg.as_bytes().to_vec(), 20.0, 20.0).unwrap();
+    let equation = Equation {
+        mathml: "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>".into(),
+        latex: Some("x".into()),
+    };
+    let kinds = [
+        ObjectKind::Image(picture),
+        ObjectKind::Equation(Arc::new(equation)),
+    ];
+    // A sheet has one when a table comes from a text.
+    for (format, document) in [
+        (Format::Odt, Document::new_word_processing()),
+        (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),
+        (Format::Odp, Document::new_presentation()),
+    ] {
+        let mut editor = Editor::new(with_table(document));
+        let tables = editor.document().objects().iter();
+        let tables = tables.filter(|o| matches!(o.kind, ObjectKind::Table(_)));
+        let holder = tables.last().expect("a table");
+        let (holder, anchor) = (holder.id, holder.anchor);
+        editor
+            .edit("Paste", |edit| {
+                for kind in &kinds {
+                    let frame = Frame::from_pt(0.0, 0.0, 20.0, 20.0);
+                    let mut object = Object::new(edit.new_id(), kind.clone(), frame);
+                    object.anchor = anchor;
+                    let id = object.id;
+                    edit.add_object(object)?;
+                    edit.put_object_in_cell(id, holder, (1, 0))?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let bytes = files::write(editor.document(), format, None, None).unwrap();
+        let path =
+            std::env::temp_dir().join(format!("desk-held-{}.{format:?}", std::process::id()));
+        std::fs::write(&path, bytes).unwrap();
+        let read = files::read(&path, format, None, ("Sheet", "Table"));
+        std::fs::remove_file(&path).unwrap();
+        let read = read.unwrap().document;
+        let held = table(&read).cell(1, 0).objects.clone();
+        let held = held.iter().map(|&id| {
+            let object = read.objects().get(NodeId::from_nonzero(id));
+            object.expect("the object of a cell").kind.clone()
+        });
+        assert_eq!(held.collect::<Vec<_>>(), kinds, "{format:?}");
     }
 }
 

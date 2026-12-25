@@ -101,6 +101,7 @@ mod stories;
 mod surface_comments;
 #[cfg(test)]
 pub(crate) mod surfaces_test;
+mod table_commands;
 mod table_looks;
 mod tables;
 mod text_format;

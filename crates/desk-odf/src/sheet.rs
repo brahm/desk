@@ -411,7 +411,16 @@ fn cell_address(text: &str, sheet: &str) -> Option<(String, u32, u32)> {
 fn named_range(e: &Element) -> Option<NamedRange> {
     let name = e.attr(TABLE, "name")?.to_owned();
     let address = e.attr(TABLE, "cell-range-address")?;
-    let (first, last) = address.split_once(':').unwrap_or((address, address));
+    // The name of the sheet, between quotes, can have a colon.
+    let mut quoted = false;
+    let between = address.char_indices().find(|&(_, c)| {
+        quoted ^= c == '\'';
+        c == ':' && !quoted
+    });
+    let (first, last) = match between {
+        Some((at, _)) => (address.get(..at)?, address.get(at + 1..)?),
+        None => (address, address),
+    };
     let (sheet, start_row, start_column) = cell_address(first, "")?;
     let (end_sheet, end_row, end_column) = cell_address(last, &sheet)?;
     if sheet.is_empty() || end_sheet != sheet || end_row < start_row || end_column < start_column {

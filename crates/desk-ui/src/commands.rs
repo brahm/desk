@@ -165,16 +165,31 @@ pub struct State {
     pub rows: u32,
     /// See `rows`.
     pub columns: u32,
-    /// The cells selected take a whole row or a whole column.
-    pub whole: bool,
+    /// The cells selected are of every row: they take whole columns.
+    pub every_row: bool,
+    /// They are of every column.
+    pub every_column: bool,
     /// A cell of the first row of the cells selected holds something,
     /// which Autofill Down copies.
     pub fill_down: bool,
     /// A cell of their first column holds something, which Autofill
     /// Right copies.
     pub fill_right: bool,
+    /// A cell of their last row holds something, which Autofill Up copies.
+    pub fill_up: bool,
+    /// A cell of their last column holds something, which Autofill Left
+    /// copies.
+    pub fill_left: bool,
+    /// There is a row above them.
+    pub row_above: bool,
+    /// There is a column before them.
+    pub column_before: bool,
+    /// One of them holds something.
+    pub filled: bool,
     /// The cells selected are one merged cell.
     pub merged: bool,
+    /// There are merged cells among them.
+    pub merges: bool,
     /// The document has a merge field of a recipient.
     pub merge_fields: bool,
     /// The text at the selection sets attributes over its character
@@ -301,10 +316,40 @@ pub enum When {
     /// Cells of more than one column, the first holding something, are
     /// selected: Autofill Right.
     FillRight,
+    /// The same with their last row: Autofill Up.
+    FillUp,
+    /// The same with their last column: Autofill Left.
+    FillLeft,
+    /// Cells with a row above them are selected: Autofill from Row Above.
+    FillAbove,
+    /// Cells with a column before them are selected: Autofill from Column
+    /// Before.
+    FillBefore,
+    /// Merged cells are among those selected: Unmerge Cells.
+    Unmerge,
+    /// Cells that hold something, or a table, are selected: the row and the
+    /// column as large as what they hold.
+    Filled,
+    /// Cells of more than one row, or a table, are selected: Distribute
+    /// Rows Evenly.
+    ManyRows,
+    /// Cells of more than one column, or a table, are selected: Distribute
+    /// Columns Evenly.
+    ManyColumns,
+    /// A table and nothing else is selected, or its cells: its direction, a
+    /// new row, a new column.
+    Table,
     /// Cells of a table are selected, or the cursor is in one: the
     /// commands of rows, columns and cells. Off elsewhere, so that Option
     /// and an arrow copy a selected object, as in Pages (OBJ-22).
     Cells,
+    /// A table is selected, or cells of it and not of every row: Add Row
+    /// Above.
+    RowsAbove,
+    /// Cells are selected, and not of every row: Delete Row.
+    Rows,
+    /// Cells are selected, and not of every column: Delete Column.
+    Columns,
     /// The text of cells is what a change of its look is for: Auto-Align
     /// Table Cell.
     CellsLook,
@@ -384,6 +429,11 @@ impl State {
         self.objects == 2 && self.images == 1 && self.shapes == 1 && !self.inside
     }
 
+    /// Whether a table is selected, and nothing else nor its cells.
+    fn whole_table(&self) -> bool {
+        self.tables == 1 && self.objects == 1 && self.rows == 0
+    }
+
     /// Whether cells are selected, and not the text of one.
     fn whole_cells(&self) -> bool {
         self.rows > 0 && self.objects > 0
@@ -444,10 +494,25 @@ impl When {
             }
             When::Masked => state.masked > 0,
             When::Cleared => state.cleared > 0,
-            When::Merge => state.merged || ((state.rows > 1 || state.columns > 1) && !state.whole),
+            When::Merge => {
+                let part = !state.every_row && !state.every_column;
+                state.merged || ((state.rows > 1 || state.columns > 1) && part)
+            }
             When::FillDown => state.rows > 1 && state.fill_down,
             When::FillRight => state.columns > 1 && state.fill_right,
+            When::FillUp => state.rows > 1 && state.fill_up,
+            When::FillLeft => state.columns > 1 && state.fill_left,
+            When::FillAbove => state.row_above,
+            When::FillBefore => state.column_before,
+            When::Unmerge => state.merges,
+            When::Filled => state.filled || state.whole_table(),
+            When::ManyRows => state.rows > 1 || state.whole_table(),
+            When::ManyColumns => state.columns > 1 || state.whole_table(),
+            When::Table => state.rows > 0 || state.whole_table(),
             When::Cells => state.rows > 0,
+            When::RowsAbove => !state.every_row && When::Table.holds(state),
+            When::Rows => state.rows > 0 && !state.every_row,
+            When::Columns => state.columns > 0 && !state.every_column,
             When::CellsLook => state.cells_look,
             When::One => state.objects == 1,
             When::Objects => !state.entire && state.objects > 1 && state.sounds == 0,
@@ -1649,7 +1714,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Row _Above"))
-    .when(When::Cells),
+    .when(When::RowsAbove),
     Command::run(
         "win.table-add-row-below",
         n_("Add row below"),
@@ -1658,8 +1723,17 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Row _Below"))
-    .when(When::Cells),
-    Command::menu("win.table-delete-row", n_("_Delete Row")).when(When::Cells),
+    .when(When::Table),
+    // Option-Cmd-Delete in iWork 16.0. Ctrl+Alt+Delete logs out of GNOME.
+    Command::run(
+        "win.table-delete-row",
+        n_("Delete the rows"),
+        &["<Alt>Delete"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("_Delete Row"))
+    .when(When::Rows),
     Command::run(
         "win.table-add-column-before",
         n_("Add column before"),
@@ -1668,7 +1742,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Column B_efore"))
-    .when(When::Cells),
+    .when(When::Table),
     Command::run(
         "win.table-add-column-after",
         n_("Add column after"),
@@ -1677,16 +1751,198 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Add Column A_fter"))
+    .when(When::Table),
+    Command::run(
+        "win.table-delete-column",
+        n_("Delete the columns"),
+        &["<Shift><Alt>Delete"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Delete Co_lumn"))
+    .when(When::Columns),
+    Command::menu("win.table-fit-row", n_("Fit _Height to Content"))
+        .iwork(n_("Resize Row to Fit Content"))
+        .when(When::Filled),
+    Command::menu("win.table-fit-column", n_("Fit _Width to Content"))
+        .iwork(n_("Resize Column to Fit Content"))
+        .when(When::Filled),
+    Command::menu("win.table-distribute-rows", n_("Distribute _Rows Evenly")).when(When::ManyRows),
+    Command::menu(
+        "win.table-distribute-columns",
+        n_("Distribute _Columns Evenly"),
+    )
+    .when(When::ManyColumns),
+    Command::menu("win.table-wrap", n_("Wrap _Text")).when(When::CellsLook),
+    Command::menu("win.table-reverse", n_("Reverse Table _Direction")).when(When::Table),
+    // Table > Select of iWork 16.0. The arrows are those of the spreadsheets
+    // of GNOME, and Ctrl+Alt with them changes the workspace.
+    Command::run(
+        "win.table-select('row')",
+        n_("Select the rows"),
+        &["<Control><Alt>Return"],
+        Objects,
+        Nothing,
+    )
     .when(When::Cells),
-    Command::menu("win.table-delete-column", n_("Delete Co_lumn")).when(When::Cells),
+    Command::run(
+        "win.table-select('column')",
+        n_("Select the columns"),
+        &["<Control><Shift><Alt>Return"],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('first-in-row')",
+        n_("Go to the first value in the row"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('last-in-row')",
+        n_("Go to the last value in the row"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('first-in-column')",
+        n_("Go to the first value in the column"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('last-in-column')",
+        n_("Go to the last value in the column"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('to-first-in-row')",
+        n_("Extend to the first value in the row"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('to-last-in-row')",
+        n_("Extend to the last value in the row"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('to-first-in-column')",
+        n_("Extend to the first value in the column"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::run(
+        "win.table-select('to-last-in-column')",
+        n_("Extend to the last value in the column"),
+        &[],
+        Objects,
+        Nothing,
+    )
+    .when(When::Cells),
+    Command::keys(
+        n_("Go to the first or the last value in the row or the column"),
+        &[
+            "<Control>Left",
+            "<Control>Right",
+            "<Control>Up",
+            "<Control>Down",
+        ],
+        Objects,
+        Nothing,
+    ),
+    Command::keys(
+        n_("Extend to the first or the last value in the row or the column"),
+        &[
+            "<Control><Shift>Left",
+            "<Control><Shift>Right",
+            "<Control><Shift>Up",
+            "<Control><Shift>Down",
+        ],
+        Objects,
+        Nothing,
+    ),
+    Command::run(
+        "win.table-insert-date",
+        n_("Insert the date in the cell"),
+        &["<Control><Shift><Alt>d"],
+        Objects,
+        Nothing,
+    )
+    .iwork(n_("Insert Current Date"))
+    .when(When::CellsLook),
+    // T is Define as Text Placeholder.
+    Command::run(
+        "win.table-insert-time",
+        n_("Insert the time in the cell"),
+        &["<Control><Shift><Alt>h"],
+        Objects,
+        Nothing,
+    )
+    .iwork(n_("Insert Current Time"))
+    .when(When::CellsLook),
     Command::menu("win.table-clear-cells", n_("C_lear"))
         .iwork(n_("Clear All"))
         .when(When::Cells),
     Command::menu("win.table-sort-ascending", n_("Sort _Ascending")).when(When::Cells),
     Command::menu("win.table-sort-descending", n_("Sort _Descending")).when(When::Cells),
-    Command::menu("win.table-merge-cells", n_("_Merge Cells")).when(When::Merge),
-    Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
+    Command::run(
+        "win.table-merge-cells",
+        n_("Merge the cells"),
+        &["<Control><Alt>m"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("_Merge Cells"))
+    .when(When::Merge),
+    Command::run(
+        "win.table-unmerge-cells",
+        n_("Unmerge the cells"),
+        &["<Control><Shift><Alt>m"],
+        Objects,
+        Nothing,
+    )
+    .iwork(n_("Unmerge Cells"))
+    .when(When::Unmerge),
     Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),
+    Command::menu("win.table-fill-left", n_("Autofill _Left")).when(When::FillLeft),
+    Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
+    Command::menu("win.table-fill-up", n_("Autofill _Up")).when(When::FillUp),
+    Command::run(
+        "win.table-fill-from-above",
+        n_("Fill the cells from the row above"),
+        &["<Alt>backslash"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Autofill from Row _Above"))
+    .when(When::FillAbove),
+    Command::run(
+        "win.table-fill-from-before",
+        n_("Fill the cells from the column before"),
+        &["<Control><Alt>backslash"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Autofill from Column _Before"))
+    .when(When::FillBefore),
     Command::menu("win.break-apart", n_("Break Apart")).when(When::Compound),
     Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::OnlyShapes),
     Command::menu("win.move-to-master", n_("Move to Section _Master"))
@@ -2588,13 +2844,19 @@ mod tests {
                     "a table column selected" => (5, 1),
                     _ => (1, 5),
                 };
+                // The survey was read with words in the headers and in the
+                // cells beside the one selected.
                 State {
                     tables: 1,
                     in_text: true,
                     text: true,
                     rows,
                     columns,
-                    whole: rows * columns > 1,
+                    every_row: rows > 1,
+                    every_column: columns > 1,
+                    row_above: rows * columns == 1,
+                    column_before: rows * columns == 1,
+                    filled: rows * columns > 1,
                     ..object
                 }
             }
@@ -2681,6 +2943,24 @@ mod tests {
             "Merge Cells" => "table-merge-cells",
             "Autofill Down" => "table-fill-down",
             "Autofill Right" => "table-fill-right",
+            "Autofill Left" => "table-fill-left",
+            "Autofill Up" => "table-fill-up",
+            "Autofill from Row Above" => "table-fill-from-above",
+            "Autofill from Column Before" => "table-fill-from-before",
+            "Unmerge Cells" => "table-unmerge-cells",
+            "Resize Row to Fit Content" | "Resize Rows to Fit Content" => "table-fit-row",
+            "Resize Column to Fit Content" | "Resize Columns to Fit Content" => "table-fit-column",
+            "Add Row Above" | "Add Rows Above" => "table-add-row-above",
+            "Add Row Below" | "Add Rows Below" => "table-add-row-below",
+            "Add Column Before" | "Add Columns Before" => "table-add-column-before",
+            "Add Column After" | "Add Columns After" => "table-add-column-after",
+            "Delete Row" | "Delete Rows" => "table-delete-row",
+            "Delete Column" | "Delete Columns" => "table-delete-column",
+            "Clear All" => "table-clear-cells",
+            "Reverse Table Direction" => "table-reverse",
+            _ if menu.ends_with("Table > Select") => "table-select",
+            "Distribute Rows Evenly" => "table-distribute-rows",
+            "Distribute Columns Evenly" => "table-distribute-columns",
             "Section Break" => "insert-section-break",
             "Page Break" => "insert-page-break",
             "Equation…" => "insert-equation",

@@ -406,6 +406,8 @@ Para fazer uma tabela nova com parte de outra, selecione as células e arraste-a
 
 A aba *Tabela* define o número de linhas de cabeçalho, de colunas de cabeçalho e de linhas de rodapé, repete o cabeçalho em cada página, alterna a cor das linhas, mostra o título da tabela e a vira da direita para a esquerda. <kbd>Alt</kbd> com uma seta adiciona uma linha ou coluna daquele lado. Mescle as células selecionadas, ou divida-as, pelo menu das células. *Travar* impede mudanças numa tabela.
 
+Com células selecionadas, <kbd>Alt</kbd>+<kbd>Delete</kbd> apaga as linhas delas e <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd>, as colunas. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> seleciona as linhas inteiras, e <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd>, as colunas inteiras. <kbd>Ctrl</kbd> com uma seta vai até a primeira ou a última célula com conteúdo daquele lado, e <kbd>Shift</kbd> leva a seleção junto. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> mescla as células. O menu das células as preenche a partir da primeira linha ou coluna, ou das que ficam ao lado. A busca de comandos também encontra *Ajustar a Largura ao Conteúdo*, *Ajustar a Altura ao Conteúdo* e os dois que igualam linhas e colunas.
+
 ### Formatos das células
 
 A aba *Célula* define o formato dos números: número, moeda, porcentagem, fração, científico, data e hora, duração, ou um formato personalizado seu, além das bordas e do preenchimento das células. *Realce condicional* colore as células pelo valor, como os números negativos em vermelho.

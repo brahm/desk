@@ -59,8 +59,8 @@ pub use objects::{
 pub use outline::{outline_document, paginate_outline, paginate_view};
 pub use screen::{SCREEN_MARGIN, paginate_screen, screen_document};
 pub use tables::{
-    CellLayout, ChartLabel, ChartLayout, EditedCell, TableLayout, lay_out_chart, lay_out_table,
-    table_size, with_edited_cell,
+    CellLayout, ChartLabel, ChartLayout, EditedCell, TableLayout, column_need, lay_out_chart,
+    lay_out_table, table_size, with_edited_cell,
 };
 
 pub use pages::{
