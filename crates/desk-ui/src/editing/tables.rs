@@ -285,10 +285,11 @@ impl TextEditor {
         format!("{} {}", crate::i18n::tr("Table"), count + 1)
     }
 
-    /// Puts a new table on the page, centered on `at` or in the middle of
-    /// the page shown, and selects it with the cell `cell` chosen. `also`
-    /// makes the rest of the step `name`, such as emptying the cells the
-    /// table was made from.
+    /// Puts a new table centered on `at` of a page, and selects it with the
+    /// cell `cell` chosen. With no place, it goes in the line of the cursor
+    /// in body text, as in Pages 16.0, and otherwise in the middle of the
+    /// page shown (B-124-arrange AC-43). `also` makes the rest of the step
+    /// `name`, such as emptying the cells the table was made from.
     pub(super) fn add_table(
         &self,
         mut table: Table,
@@ -300,15 +301,25 @@ impl TextEditor {
         table.name = self.next_table_name();
         let size = self.table_size(&table);
         let (page, frame) = self.placed_frame(|_| size, at);
+        let in_line = at.is_none()
+            && self.story().is_none()
+            && !self.has_selected_objects()
+            && super::placement::has_text(&self.document());
         self.leave_story(None);
         self.close_cell_editor(false);
         let selection = self.selection();
+        let cursor = selection.ordered().1;
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Table(Arc::new(table)), frame);
             object.anchor = edit.document().anchor_on(page);
             object.wrap = Wrap::AboveAndBelow;
-            super::placement::add_moving(edit, object)?;
+            if in_line {
+                let at = super::at_spot(edit.document(), cursor)?;
+                edit.insert_object_in_text(at, object)?;
+            } else {
+                super::placement::add_moving(edit, object)?;
+            }
             also(edit)?;
             Ok(id)
         });

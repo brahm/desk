@@ -386,3 +386,6 @@ date	source	pr	head	fingerprint	engine	files	reviewed	skipped	critical	high	medi
 2026-12-24	local		4169fbfd6c70	f61187ea18091764	git	30	30	0	0	0	0	1	1	0	0	0	0	4	bug:1
 2026-12-24	ci	589	4a931d23fa0c		git	30	30	0	0	0	0	0				0	0	6	
 2026-12-24	local		63d16cacfd4e	6c25aa51d1aa8203	git	11	11	0	0	0	0	0	0	0	0	0	0	4	
+2026-12-24	ci	590	aa5b19be77ee		git	11	11	0	0	0	0	0				0	0	4	
+2026-12-24	local		6b0f46314096	76bf2565e97dae3d	git	11	11	0	0	0	0	0	0	0	0	0	0	2	
+2026-12-24	local		b093568ecbae	bb4958b821ac338e	git	11	11	0	0	0	1	0	1	0	0	0	0	2	test:1

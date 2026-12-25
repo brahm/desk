@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Join a text box to the thread that Pages 16.0 joins it to (#590)
+
+##### What this changes
+
+The threads of linked text boxes follow Pages 16.0, read on 24 December.
+
+- A new box joins the thread that changed last, and a box with text starts a thread of its own.
+- The empty circle shows on the selected box alone.
+- The mark of a text that does not fit shows whatever is selected.
+- The lines between the boxes stay hidden until Show Connection Lines. Pages '09 has them, and Pages 16.0 does not.
+
+##### Inventory rows and decisions
+
+- B-303 is closed (W091). `docs/specs/B-124-threads.md` says what was read, up to AC-12.
+
+##### Decisions assumed
+
+- D-166 replaces D-145. The mark of a thread stays at the top left corner of the box, as the approved mockup 247 draws it.
+
+##### How it was tested
+
+- Tests check which thread a box joins, the circle, the mark with nothing selected, and the lines.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. It changes which thread a click joins and what the page shows.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Set an equation in the line of a text as iWork 16.0 does (#589)
 
 ##### What this changes

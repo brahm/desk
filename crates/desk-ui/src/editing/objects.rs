@@ -3060,9 +3060,13 @@ impl TextEditor {
         let media = matches!(object.kind, ObjectKind::Media(_));
         let clicked = (media && !shift && !control && selected == [id]).then_some(id);
         self.state.borrow_mut().media_click = clicked;
+        // One in a line of the text is selected alone, as in Pages (PS-3189).
+        let in_text = |id: &NodeId| self.object_by_id(*id).anchor == Anchor::InText;
         if shift || control {
             if let Some(i) = selected.iter().position(|s| *s == id) {
                 selected.remove(i);
+            } else if in_text(&id) || selected.iter().any(in_text) {
+                selected = vec![id];
             } else {
                 selected.push(id);
             }
