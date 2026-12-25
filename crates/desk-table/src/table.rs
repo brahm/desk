@@ -364,6 +364,30 @@ impl<T: CellText> Table<T> {
         self.widths.len() as u32
     }
 
+    /// For each row, the row of `was`, the table before, that nothing changed
+    /// since. None when no row is, or when the columns, the look, the options
+    /// or the merged cells changed.
+    pub fn rows_kept(&self, was: &Self) -> Option<Vec<Option<u32>>> {
+        let merged = self.merges != was.merges;
+        let looks = self.style != was.style || self.options != was.options;
+        if merged || looks || self.widths != was.widths {
+            return None;
+        }
+        let mut out: Vec<Option<u32>> = (0..self.rows())
+            .map(|row| self.same_row(was, row).then_some(row))
+            .collect();
+        // Rows added, deleted or moved. Merged cells stay where they are.
+        if self.merges().is_empty() && out.iter().filter(|row| row.is_none()).count() > 1 {
+            let places = was.rows.iter().zip(0u32..);
+            let places: std::collections::HashMap<_, _> =
+                places.map(|(row, at)| (Arc::as_ptr(row), at)).collect();
+            for (row, out) in self.rows.iter().zip(&mut out) {
+                *out = out.or_else(|| places.get(&Arc::as_ptr(row)).copied());
+            }
+        }
+        out.iter().any(Option::is_some).then_some(out)
+    }
+
     /// Whether a row is one that nothing changed since this table and
     /// `other`, a copy of it, were one. It looks at no cell.
     pub fn same_row(&self, other: &Self, row: u32) -> bool {

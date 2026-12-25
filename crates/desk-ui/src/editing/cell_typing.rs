@@ -131,7 +131,7 @@ impl CellVisit {
             return false;
         };
         let numbers = placed.field_values();
-        let Some(laid) = placed.table.as_mut().map(Arc::make_mut) else {
+        let Some(laid) = &mut placed.table else {
             return false;
         };
         let done = crate::with_text_system(|system| {

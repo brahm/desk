@@ -246,6 +246,15 @@ pub struct TextSystem {
     /// nothing in it, by a hash of their text and formats, with the width
     /// in its bits and whether the lines were vertical (B-059).
     columns: Kept<(ParagraphText, u32, bool), ParagraphLayout>,
+    /// Which fonts lay out text: another number each time that they change,
+    /// and in each system.
+    epoch: u64,
+}
+
+/// The next number for [`TextSystem::fonts_now`].
+fn next_epoch() -> u64 {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
 }
 
 /// What shaping a paragraph depends on, besides the fonts.
@@ -279,6 +288,7 @@ impl TextSystem {
             shaped: Kept::new(),
             columns: Kept::new(),
             vertical: false,
+            epoch: next_epoch(),
         };
         for data in crate::fonts::BUNDLED {
             system.add_fonts(data.to_vec());
@@ -386,6 +396,14 @@ impl TextSystem {
     fn forget_shaped(&mut self) {
         self.shaped.clear();
         self.columns.clear();
+        self.epoch = next_epoch();
+    }
+
+    /// What a layout depends on besides the text: the fonts, by a number that
+    /// changes with them, and whether the lines are vertical. A layout made
+    /// with the same is the same.
+    pub fn fonts_now(&self) -> (u64, bool) {
+        (self.epoch, self.vertical)
     }
 
     /// A paragraph laid out at the top of a column of a width with

@@ -246,7 +246,7 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
             // And the objects in the lines of its cells (W106).
             let of_cell = |object: &PlacedObject| {
                 let (laid, path) = placed.table.as_ref().zip(cells)?;
-                let has = |cell: &&desk_layout::CellLayout| {
+                let has = |cell: &&std::sync::Arc<desk_layout::CellLayout>| {
                     cell.objects.iter().any(|(id, _)| *id == object.object.id)
                 };
                 let cell = laid.cells.iter().find(has)?;

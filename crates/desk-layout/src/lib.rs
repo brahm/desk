@@ -29,6 +29,7 @@ mod objects;
 mod outline;
 mod pages;
 mod screen;
+mod table_reuse;
 mod tables;
 
 /// The tracked changes whose text does not show as the document shows:
