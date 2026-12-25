@@ -5,7 +5,7 @@
 //! the security audits of phases SA and C2.
 
 use std::io::Write;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 const NS: &str = r#"xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3""#;
 
@@ -52,6 +52,22 @@ fn package(
     }
     zip.finish().unwrap();
     bytes
+}
+
+/// A moment, by the time that this thread has worked and not by the clock:
+/// on a busy machine the clock counts the work of the others too.
+struct Instant(Duration);
+
+impl Instant {
+    fn now() -> Self {
+        let read = std::fs::read_to_string("/proc/thread-self/schedstat").unwrap();
+        let worked = read.split(' ').next().unwrap().parse().unwrap();
+        Self(Duration::from_nanos(worked))
+    }
+
+    fn elapsed(&self) -> Duration {
+        Self::now().0 - self.0
+    }
 }
 
 /// How long reading `bytes` takes.

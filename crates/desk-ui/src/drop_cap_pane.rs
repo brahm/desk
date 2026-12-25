@@ -12,13 +12,24 @@ use adw::prelude::*;
 use std::cell::Cell;
 use std::rc::Rc;
 
-use desk_model::{BorderStyle, DropCap, DropCapShape, Length, ParaAttrs, ParaFormat};
+use desk_model::{BorderStyle, DropCap, DropCapShape, Length, ParaAttrs};
 
+use crate::editing::{Format, differ};
 use crate::effects::{ColorRow, style_name};
 use crate::formatting::EditorOf;
 use crate::i18n::tr;
 use crate::rows;
 use crate::tab_stops::string_list;
+
+/// Sets a part of a drop cap to that of the rows.
+type SetPart = fn(&mut DropCap, DropCap);
+
+/// Changes the shape behind a drop cap by that of the rows, when it has one.
+fn with(cap: &mut DropCap, rows: DropCap, change: impl FnOnce(&mut DropCapShape, DropCapShape)) {
+    if let (Some(own), Some(to)) = (&mut cap.background, rows.background) {
+        change(own, to);
+    }
+}
 
 /// The Drop Cap group.
 pub struct DropCapGroup {
@@ -120,49 +131,91 @@ impl DropCapGroup {
             _styles: styles,
             updating: Cell::new(false),
         });
-        let apply = {
-            let weak = Rc::downgrade(&this);
+        // Each row changes its own part of the drop cap of each paragraph,
+        // and leaves the others as they are.
+        let part = |set: SetPart| {
+            let (weak, editor) = (Rc::downgrade(&this), editor.clone());
             move || {
-                let Some(this) = weak.upgrade() else { return };
-                if this.updating.get() {
+                let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
                     return;
+                };
+                let (on, rows) = (this.on.is_active(), this.cap());
+                this.sensitive(on);
+                if let Some(editor) = editor() {
+                    editor.change_paragraphs("Drop Cap", |paragraph| {
+                        let own = paragraph.drop_cap;
+                        let drop_cap = own.filter(|_| on).map(|mut cap| {
+                            set(&mut cap, rows);
+                            cap.raised = cap.raised.min(cap.lines.saturating_sub(1));
+                            cap
+                        });
+                        (drop_cap != own).then(|| ParaAttrs {
+                            drop_cap: Some(drop_cap),
+                            ..ParaAttrs::default()
+                        })
+                    });
                 }
-                let Some(editor) = editor() else { return };
-                let cap = this.on.is_active().then(|| this.cap());
-                this.sensitive(cap.is_some());
-                editor.set_paragraph_attrs(
-                    "Drop Cap",
-                    &ParaAttrs {
-                        drop_cap: Some(cap),
-                        ..ParaAttrs::default()
-                    },
-                );
             }
         };
-        {
-            let apply = apply.clone();
-            this.border_style.connect_selected_notify(move |_| apply());
+        let (weak, of) = (Rc::downgrade(&this), editor.clone());
+        this.on.connect_active_notify(move |row| {
+            let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
+                return;
+            };
+            let cap = row.is_active().then(|| this.cap());
+            this.sensitive(cap.is_some());
+            if let Some(editor) = of() {
+                editor.change_paragraphs("Drop Cap", |paragraph| {
+                    (paragraph.drop_cap.is_some() != cap.is_some()).then(|| ParaAttrs {
+                        drop_cap: Some(cap),
+                        ..ParaAttrs::default()
+                    })
+                });
+            }
+        });
+        let changed = part(|cap, rows| cap.follow_shape = rows.follow_shape);
+        this.follow_shape.connect_active_notify(move |_| changed());
+        let changed = part(|cap, rows| {
+            with(cap, rows, |own, to| own.border_style = to.border_style);
+        });
+        this.border_style
+            .connect_selected_notify(move |_| changed());
+        let numbers: [(&rows::SpinRow, SetPart); 8] = [
+            (&this.lines, |cap, rows| cap.lines = rows.lines),
+            (&this.characters, |cap, rows| {
+                cap.characters = rows.characters;
+            }),
+            (&this.raised, |cap, rows| cap.raised = rows.raised),
+            (&this.spacing, |cap, rows| cap.distance = rows.distance),
+            (&this.outdent, |cap, rows| cap.outdent = rows.outdent),
+            (&this.border_width, |cap, rows| {
+                with(cap, rows, |own, to| own.border_width = to.border_width);
+            }),
+            (&this.scale, |cap, rows| {
+                with(cap, rows, |own, to| own.scale = to.scale);
+            }),
+            (&this.radius, |cap, rows| {
+                with(cap, rows, |own, to| own.radius = to.radius);
+            }),
+        ];
+        for (row, set) in numbers {
+            let changed = part(set);
+            row.connect_value_notify(move |_| changed());
         }
-        for row in [&this.on, &this.follow_shape] {
-            let apply = apply.clone();
-            row.connect_active_notify(move |_| apply());
-        }
-        for row in [
-            &this.lines,
-            &this.characters,
-            &this.raised,
-            &this.spacing,
-            &this.outdent,
-            &this.border_width,
-            &this.scale,
-            &this.radius,
-        ] {
-            let apply = apply.clone();
-            row.connect_value_notify(move |_| apply());
-        }
-        for row in [&this.shape, &this.border] {
-            row.connect_changed(apply.clone());
-        }
+        this.shape.connect_changed(part(|cap, rows| {
+            cap.background = rows.background.map(|to| DropCapShape {
+                fill: to.fill,
+                ..cap.background.unwrap_or(to)
+            });
+        }));
+        this.border.connect_changed(part(|cap, rows| {
+            with(cap, rows, |own, to| {
+                own.border_color = to.border_color;
+                if (own.border_width > Length::ZERO) != (to.border_width > Length::ZERO) {
+                    own.border_width = to.border_width;
+                }
+            });
+        }));
         this
     }
 
@@ -224,9 +277,9 @@ impl DropCapGroup {
     }
 
     /// Shows the drop cap of the paragraph at the selection.
-    pub fn show(&self, paragraph: &ParaFormat) {
+    pub fn show(&self, format: &Format) {
         self.updating.set(true);
-        let cap = paragraph.drop_cap;
+        let cap = format.paragraph.drop_cap;
         if self.on.is_active() != cap.is_some() {
             self.on.set_active(cap.is_some());
         }
@@ -262,7 +315,112 @@ impl DropCapGroup {
         if self.follow_shape.is_active() != shown.follow_shape {
             self.follow_shape.set_active(shown.follow_shape);
         }
+        self.show_different(format);
         self.sensitive(cap.is_some());
         self.updating.set(false);
+    }
+
+    /// Says in each row whether the selected paragraphs do not share it.
+    fn show_different(&self, format: &Format) {
+        self.on
+            .set_different(format.paragraphs_differ(|t| t.paragraph.drop_cap.is_some()));
+        // The rest is of the drop caps there are, and of their shapes.
+        let caps = format.texts.iter().filter_map(|t| t.paragraph.drop_cap);
+        let shapes = caps.clone().filter_map(|cap| cap.background);
+        self.lines
+            .set_different(differ(caps.clone().map(|c| c.lines)));
+        self.characters
+            .set_different(differ(caps.clone().map(|c| c.characters)));
+        self.raised
+            .set_different(differ(caps.clone().map(|c| c.raised)));
+        self.follow_shape
+            .set_different(differ(caps.clone().map(|c| c.follow_shape)));
+        self.outdent
+            .set_different(differ(caps.clone().map(|c| c.outdent)));
+        self.spacing
+            .set_different(differ(caps.clone().map(|c| c.distance)));
+        self.shape
+            .set_different(differ(caps.map(|c| c.background.map(|b| b.fill))));
+        self.scale
+            .set_different(differ(shapes.clone().map(|b| b.scale)));
+        self.radius
+            .set_different(differ(shapes.clone().map(|b| b.radius)));
+        self.border_style
+            .set_different(differ(shapes.clone().map(|b| b.border_style)));
+        self.border_width
+            .set_different(differ(shapes.clone().map(|b| b.border_width)));
+        self.border.set_different(differ(
+            shapes.map(|b| (b.border_width > Length::ZERO).then_some(b.border_color)),
+        ));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::editing::surfaces_test::{pick, with_words};
+
+    /// B-125-text-panes AC-25 and AC-26 (W106): the rows say what the drop
+    /// caps of the selected paragraphs do not share, and each changes its own
+    /// part of them.
+    #[test]
+    fn pxv_06_the_rows_change_a_part_of_each_drop_cap() {
+        crate::with_gtk(|| {
+            let words = "One\nTwo\nThree";
+            with_words(words, |editor, surface, _| {
+                let held = editor.clone();
+                let pane = DropCapGroup::new(Rc::new(move || Some(held.clone())));
+                let cap = |lines, background| DropCap {
+                    lines,
+                    background,
+                    ..DropCap::default()
+                };
+                let gray = DropCapShape::default();
+                let shape = DropCapShape {
+                    border_width: Length::from_points(4),
+                    scale: 60,
+                    ..gray
+                };
+                let set = [Some(cap(3, Some(gray))), None, Some(cap(5, Some(shape)))];
+                for (paragraph, drop_cap) in set.into_iter().enumerate() {
+                    pick(editor, (paragraph, 0), (paragraph, 0));
+                    let attrs = ParaAttrs {
+                        drop_cap: Some(drop_cap),
+                        ..ParaAttrs::default()
+                    };
+                    editor.set_paragraph_attrs("Drop Cap", &attrs);
+                }
+                editor.select_all();
+                let caps = || {
+                    let format = editor.format();
+                    pane.show(&format);
+                    let caps = format.texts.iter().map(|t| t.paragraph.drop_cap);
+                    caps.collect::<Vec<_>>()
+                };
+                assert_eq!(caps(), set, "on a {surface}");
+                assert!(!pane.on.get_visible() && !pane.lines.get_visible());
+                assert!(pane.characters.get_visible() && !pane.scale.get_visible());
+
+                // The lines of each stay, and so do its shape and its size.
+                pane.characters.set_value(2.0);
+                pane.radius.set_value(50.0);
+                let changed = |cap: DropCap| DropCap {
+                    characters: 2,
+                    background: cap.background.map(|own| DropCapShape { radius: 50, ..own }),
+                    ..cap
+                };
+                let each = set.map(|cap| cap.map(changed));
+                assert_eq!(caps(), each, "on a {surface}");
+                pane.lines.type_different("4");
+                let four = each.map(|cap| cap.map(|cap| DropCap { lines: 4, ..cap }));
+                assert_eq!(caps(), four, "on a {surface}");
+                // On for all: the one with none gets that of the rows.
+                pane.on.choose_different(1);
+                assert_eq!(caps(), [four[0], four[2]], "on a {surface}");
+                assert!(pane.on.get_visible());
+                pane.on.set_active(false);
+                assert_eq!(caps(), [None], "on a {surface}");
+            });
+        });
     }
 }

@@ -4,11 +4,12 @@
 //! The look of the text: what the selection shares, and the changes of its
 //! attributes and styles (TXT-06, STY-01).
 
+use std::collections::HashSet;
 use std::sync::Arc;
 
 use desk_model::{
-    CharAttrs, CharFormat, Layout, ModelError, PageSetup, ParaAttrs, ParaFormat, Section, Story,
-    StyleFamily, StyleId,
+    CharAttrs, CharFormat, Document, Layout, ModelError, PageSetup, ParaAttrs, ParaFormat, Section,
+    Story, StyleFamily, StyleId,
 };
 use gtk::glib;
 
@@ -71,26 +72,28 @@ pub struct Format {
     /// Whether the selected objects hold text, which the Text tab of the
     /// Inspector formats (OBJ-13).
     pub object_text: bool,
-    /// How the texts of the selected objects start, to tell what they do
-    /// not share (OBJ-13).
-    pub object_texts: Vec<ObjectText>,
+    /// How the texts of the selected objects start, or each look that parts
+    /// of the selected text have, to tell what they do not share (OBJ-13,
+    /// B-311).
+    pub texts: Vec<TextLook>,
     /// The page templates of a page layout document, in order, and the
     /// template of the page of the selection or in sight (W095).
     pub page_templates: Option<PageTemplatesAt>,
 }
 
 impl Format {
-    /// Whether the texts of the selected objects differ in something of
-    /// their characters. A shape with no text has none.
+    /// Whether the selected text, or the texts of the selected objects,
+    /// differ in something of their characters. A shape with no text has
+    /// none.
     pub fn characters_differ<T: PartialEq>(&self, of: impl Fn(&CharFormat) -> T) -> bool {
-        let texts = self.object_texts.iter();
+        let texts = self.texts.iter();
         differ(texts.filter_map(|t| t.character.as_ref()).map(of))
     }
 
-    /// Whether the texts of the selected objects differ in something of
-    /// their paragraphs.
-    pub fn paragraphs_differ<T: PartialEq>(&self, of: impl Fn(&ObjectText) -> T) -> bool {
-        differ(self.object_texts.iter().map(of))
+    /// Whether the selected paragraphs, or the texts of the selected
+    /// objects, differ in something of their paragraphs.
+    pub fn paragraphs_differ<T: PartialEq>(&self, of: impl Fn(&TextLook) -> T) -> bool {
+        differ(self.texts.iter().map(of))
     }
 }
 
@@ -100,15 +103,73 @@ pub(crate) fn differ<T: PartialEq>(mut values: impl Iterator<Item = T>) -> bool 
     values.any(|v| Some(v) != first)
 }
 
-/// How the text of an object starts.
+/// The look of a text: of a part of a paragraph, or of the start of the
+/// text of an object.
 #[derive(Clone, Debug, PartialEq)]
-pub struct ObjectText {
-    /// The formatting of its first character, if it has text.
+pub struct TextLook {
+    /// The formatting of its characters, if it has text.
     pub character: Option<CharFormat>,
-    /// The formatting of its first paragraph.
+    /// The formatting of its paragraph.
     pub paragraph: ParaFormat,
     /// The list style of that paragraph, when it has one.
     pub list: Option<desk_model::ListStyle>,
+}
+
+impl TextLook {
+    /// The look of a paragraph, and of characters of it with a style and
+    /// attributes.
+    fn of(
+        document: &Document,
+        paragraph: &desk_model::Paragraph,
+        character: Option<(Option<StyleId>, &CharAttrs)>,
+    ) -> Self {
+        let styles = document.styles();
+        let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+        Self {
+            character: character
+                .map(|(style, attrs)| styles.resolve_character(paragraph.style(), style, attrs)),
+            list: format.list_style.and_then(|id| styles.list(id)).cloned(),
+            paragraph: format,
+        }
+    }
+}
+
+/// The looks of the text in some ranges, each once, in the order of the
+/// text. None when nothing is selected.
+fn text_looks(document: &Document, ranges: impl Iterator<Item = (Spot, Spot)>) -> Vec<TextLook> {
+    let mut looks = Vec::new();
+    let mut seen = HashSet::new();
+    for (start, end) in ranges.filter(|(start, end)| start != end) {
+        let (Ok(from), Ok(to)) = (at_spot(document, start), at_spot(document, end)) else {
+            continue;
+        };
+        let ranges = document.paragraph_ranges(from, to).unwrap_or_default();
+        // By its place, as finding each by its id reads the whole text.
+        for (index, (_, range)) in (start.paragraph..).zip(ranges) {
+            let Some(paragraph) = document.body().get(index) else {
+                break;
+            };
+            // The runs as they stand: a cut copies their text.
+            let mut end = 0;
+            let mut parts: Vec<_> = (paragraph.runs())
+                .filter(|run| {
+                    let start = end;
+                    end += run.len();
+                    start.max(range.start) < end.min(range.end)
+                })
+                .map(|run| Some((run.style, &run.attrs)))
+                .collect();
+            if parts.is_empty() {
+                parts.push(None);
+            }
+            for part in parts {
+                if seen.insert((paragraph.style(), paragraph.attrs(), part)) {
+                    looks.push(TextLook::of(document, paragraph, part));
+                }
+            }
+        }
+    }
+    looks
 }
 
 /// The text of a selected object that the Text tab of the Inspector shows.
@@ -219,21 +280,17 @@ impl TextEditor {
                 .map(|e| e.scope),
             object: self.object_info(),
             object_text: texts.iter().any(|text| text.has_text),
-            object_texts: texts
-                .iter()
-                .map(|text| {
-                    let paragraph = &text.paragraph;
-                    let (style, attrs) = paragraph.format_at(text.at);
-                    let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
-                    ObjectText {
-                        character: text
-                            .has_text
-                            .then(|| styles.resolve_character(paragraph.style(), style, &attrs)),
-                        list: format.list_style.and_then(|id| styles.list(id)).cloned(),
-                        paragraph: format,
-                    }
-                })
-                .collect(),
+            texts: if texts.is_empty() {
+                let ranges = std::iter::once(&state.selection).chain(&state.others);
+                text_looks(document, ranges.map(Selection::ordered))
+            } else {
+                let look = |text: &SelectedText| {
+                    let (style, attrs) = text.paragraph.format_at(text.at);
+                    let character = text.has_text.then_some((style, &attrs));
+                    TextLook::of(document, &text.paragraph, character)
+                };
+                texts.iter().map(look).collect()
+            },
             page_templates,
         }
     }
@@ -420,6 +477,37 @@ impl TextEditor {
         });
     }
 
+    /// Changes the formatting of each part of the selected text by what
+    /// `change` makes of the one it has, as one action of the history: what
+    /// the parts do not share stays (B-311). A part with none is left as it
+    /// is. With nothing selected, the next text typed takes the change.
+    pub fn change_characters(&self, name: &str, change: impl Fn(&CharFormat) -> Option<CharAttrs>) {
+        let of_objects = self.story().is_none() && self.has_selected_objects();
+        if self.selection().is_empty() && !of_objects {
+            if let Some(attrs) = change(&self.format().character) {
+                self.set_character_attrs(name, &attrs);
+            }
+            return;
+        }
+        self.format_ranges(name, |edit, from, to| {
+            for (paragraph, range) in edit.document().paragraph_ranges(from, to)? {
+                let held = edit.document().paragraph(paragraph)?;
+                let (style, mut at) = (held.style(), range.start);
+                for run in held.slice(range)? {
+                    let start = desk_model::Position::new(paragraph, at);
+                    at += run.len();
+                    let styles = edit.document().styles();
+                    let format = styles.resolve_character(style, run.style, &run.attrs);
+                    if let Some(attrs) = change(&format) {
+                        let end = desk_model::Position::new(paragraph, at);
+                        edit.set_character_attrs(start, end, &attrs)?;
+                    }
+                }
+            }
+            Ok(())
+        });
+    }
+
     /// Changes the case of the selected characters, as one action of the
     /// history, as Edit > Transformations does in Pages 15.4 (W054).
     pub fn change_case(&self, case: desk_model::CaseChange) {
@@ -465,6 +553,24 @@ impl TextEditor {
     pub fn set_paragraph_attrs(&self, name: &str, attrs: &ParaAttrs) {
         self.format_ranges(name, |edit, from, to| {
             edit.set_paragraph_attrs(from, to, attrs)
+        });
+    }
+
+    /// Changes the formatting of each selected paragraph by what `change`
+    /// makes of the one it has, as [`Self::change_characters`] does.
+    pub fn change_paragraphs(&self, name: &str, change: impl Fn(&ParaFormat) -> Option<ParaAttrs>) {
+        self.format_ranges(name, |edit, from, to| {
+            for (id, _) in edit.document().paragraph_ranges(from, to)? {
+                let document = edit.document();
+                let paragraph = document.paragraph(id)?;
+                let styles = document.styles();
+                let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+                if let Some(attrs) = change(&format) {
+                    let at = desk_model::Position::new(id, 0);
+                    edit.set_paragraph_attrs(at, at, &attrs)?;
+                }
+            }
+            Ok(())
         });
     }
 

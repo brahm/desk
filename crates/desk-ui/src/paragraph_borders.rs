@@ -11,8 +11,9 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{BorderSides, Length, ParaAttrs, ParaBorder, ParaFormat, Rgba};
 
+use crate::editing::{Format, differ};
 use crate::effects::{ColorRow, STYLES, style_name};
-use crate::fill_rows::{color_row, combo};
+use crate::fill_rows::{DIFFERENT, color_row, combo, say_different};
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::tr;
 use crate::rows;
@@ -245,11 +246,12 @@ impl ParagraphBorders {
                 .checked_sub(1)
                 .and_then(|i| STYLES.get(i as usize).copied());
             if let Some(this) = weak.upgrade() {
-                this.change(|this, border| match line {
+                let kept = this.kept();
+                this.change(|border| match line {
                     Some(style) => {
                         border.style = style;
                         // A first line is above, as in Pages 16.0.
-                        if !this.lined.get() {
+                        if !kept && !border.sides.any() {
                             border.sides = BorderSides::ABOVE;
                         }
                     }
@@ -261,7 +263,7 @@ impl ParagraphBorders {
             let weak = Rc::downgrade(self);
             button.connect_toggled(move |button| {
                 if let Some(this) = weak.upgrade() {
-                    this.change(|_, border| {
+                    this.change(|border| {
                         border.sides = side.turned(border.sides, button.is_active());
                     });
                 }
@@ -270,46 +272,64 @@ impl ParagraphBorders {
         let weak = Rc::downgrade(self);
         self.color.connect_rgba_notify(move |color| {
             if let Some(this) = weak.upgrade() {
-                this.change(|_, border| border.color = from_gdk(&color.rgba()));
+                this.change_lines(|border| border.color = from_gdk(&color.rgba()));
             }
         });
         let weak = Rc::downgrade(self);
         self.width.connect_value_notify(move |row| {
             if let Some(this) = weak.upgrade() {
-                this.change(|_, border| border.width = Length::from_pt(row.value()));
+                this.change_lines(|border| border.width = Length::from_pt(row.value()));
             }
         });
         let weak = Rc::downgrade(self);
         self.offset.connect_value_notify(move |row| {
             if let Some(this) = weak.upgrade() {
-                this.change(|_, border| border.offset = Length::from_pt(row.value()));
+                this.change_lines(|border| border.offset = Length::from_pt(row.value()));
             }
         });
         let weak = Rc::downgrade(self);
         self.rounded.connect_active_notify(move |row| {
             if let Some(this) = weak.upgrade() {
-                this.change(|_, border| border.rounded = row.is_active());
+                this.change_lines(|border| border.rounded = row.is_active());
             }
         });
     }
 
-    /// Changes the border at the selection by what `change` does to the one
-    /// shown.
-    fn change(&self, change: impl FnOnce(&Self, &mut ParaBorder)) {
+    /// Whether the rows show for lines whose sides were all taken off, which
+    /// stay with none until one is chosen.
+    fn kept(&self) -> bool {
+        self.lined.get() && !self.border.get().sides.any()
+    }
+
+    /// Changes the border of each selected paragraph, and the one shown.
+    fn change(&self, change: impl Fn(&mut ParaBorder)) {
         if self.updating.get() {
             return;
         }
         let mut border = self.border.get();
-        change(self, &mut border);
+        change(&mut border);
         self.lined.set(self.line.selected() > 0);
         self.show_border(border);
-        self.set(
-            "Borders",
-            ParaAttrs {
-                border: Some(border),
-                ..ParaAttrs::default()
-            },
-        );
+        if let Some(editor) = (self.editor)() {
+            editor.change_paragraphs("Borders", |paragraph| {
+                let mut border = paragraph.border;
+                change(&mut border);
+                (border != paragraph.border).then(|| ParaAttrs {
+                    border: Some(border),
+                    ..ParaAttrs::default()
+                })
+            });
+        }
+    }
+
+    /// Changes how the lines are drawn, of the paragraphs that have some.
+    fn change_lines(&self, change: impl Fn(&mut ParaBorder)) {
+        let kept = self.kept();
+        self.change(|border| {
+            if kept || border.sides.any() {
+                change(border);
+            }
+        });
     }
 
     fn set(&self, name: &str, attrs: ParaAttrs) {
@@ -356,38 +376,63 @@ impl ParagraphBorders {
     }
 
     /// Shows the formatting at the selection.
-    pub fn show(&self, paragraph: &ParaFormat) {
+    pub fn show(&self, format: &Format) {
+        let paragraph = &format.paragraph;
         let before = self.shown.replace(Some(paragraph.clone()));
-        if before.as_ref() == Some(paragraph) {
-            return;
-        }
-        let same = before.is_some_and(|mut before| {
-            before.border = paragraph.border;
-            before == *paragraph
-        });
-        self.lined
-            .set(paragraph.border.sides.any() || (same && self.lined.get()));
         self.updating.set(true);
-        self.background.show(paragraph.background);
-        self.show_border(paragraph.border);
+        if before.as_ref() != Some(paragraph) {
+            let same = before.is_some_and(|mut before| {
+                before.border = paragraph.border;
+                before == *paragraph
+            });
+            self.lined
+                .set(paragraph.border.sides.any() || (same && self.lined.get()));
+            self.show_border(paragraph.border);
+        }
+        self.show_different(format);
         self.updating.set(false);
+    }
+
+    /// Says in each row whether the selected paragraphs do not share it.
+    fn show_different(&self, format: &Format) {
+        self.background.show(format.paragraph.background);
+        self.background
+            .set_different(format.paragraphs_differ(|t| t.paragraph.background));
+        let borders = || format.texts.iter().map(|t| t.paragraph.border);
+        // The rest is of the lines there are.
+        let lines = || borders().filter(|border| border.sides.any());
+        let line = |b: ParaBorder| b.sides.any().then_some(b.style);
+        self.line.set_different(differ(borders().map(line)));
+        say_different(&self.sides_row, differ(borders().map(|b| b.sides)));
+        let differs = differ(lines().map(|b| b.color));
+        say_different(&self.color_row, differs);
+        self.color.set_rgba(&if differs {
+            DIFFERENT
+        } else {
+            to_gdk(self.border.get().color)
+        });
+        self.width.set_different(differ(lines().map(|b| b.width)));
+        self.offset.set_different(differ(lines().map(|b| b.offset)));
+        self.rounded
+            .set_different(differ(lines().map(|b| b.radius() > 0.0)));
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::editing::surfaces_test::{pick, with_words};
 
     /// B-125-text-panes AC-13 to AC-15 (T140, S090): the rows set the lines
     /// of the text being edited and of that of a selected box.
     #[test]
     fn s090_t140_the_rows_set_the_lines_of_a_paragraph() {
         crate::with_gtk(|| {
-            crate::editing::surfaces_test::with_words("Words", |editor, surface, id| {
+            with_words("Words", |editor, surface, id| {
                 let held = editor.clone();
                 let pane = ParagraphBorders::new(Rc::new(move || Some(held.clone())));
                 let border = || {
-                    pane.show(&editor.format().paragraph);
+                    pane.show(&editor.format());
                     editor.format().paragraph.border
                 };
                 let pressed = || {
@@ -449,11 +494,74 @@ mod tests {
                 border();
                 pane.sides[0].set_active(false);
                 border();
-                pane.show(&ParaFormat {
-                    space_after: Length::from_points(7),
-                    ..editor.format().paragraph
-                });
+                let mut other = editor.format();
+                other.paragraph.space_after = Length::from_points(7);
+                pane.show(&other);
                 assert!(!pane.sides_row.is_visible());
+            });
+        });
+    }
+
+    /// B-125-text-panes AC-25 and AC-26 (T140, S090): the rows say what the
+    /// selected paragraphs do not share, and each changes its own part.
+    #[test]
+    fn w125_the_rows_change_a_part_of_the_lines_of_each_paragraph() {
+        crate::with_gtk(|| {
+            let words = "One\nTwo\nThree";
+            with_words(words, |editor, surface, _| {
+                let held = editor.clone();
+                let pane = ParagraphBorders::new(Rc::new(move || Some(held.clone())));
+                let (red, blue) = (Rgba::rgb(200, 0, 0), Rgba::rgb(0, 0, 200));
+                let line = |sides, color| ParaBorder {
+                    sides,
+                    color,
+                    ..ParaBorder::default()
+                };
+                let set = [
+                    line(BorderSides::ABOVE, red),
+                    ParaBorder::default(),
+                    line(BorderSides::AROUND, blue),
+                ];
+                for (paragraph, border) in set.into_iter().enumerate() {
+                    pick(editor, (paragraph, 0), (paragraph, 0));
+                    let attrs = ParaAttrs {
+                        border: Some(border),
+                        ..ParaAttrs::default()
+                    };
+                    editor.set_paragraph_attrs("Borders", &attrs);
+                }
+                editor.select_all();
+                let borders = || {
+                    let format = editor.format();
+                    pane.show(&format);
+                    let borders = format.texts.iter().map(|t| t.paragraph.border);
+                    borders.collect::<Vec<_>>()
+                };
+                assert_eq!(borders(), set, "on a {surface}");
+                assert_eq!(pane.color.rgba(), DIFFERENT);
+                assert!(!pane.line.get_visible() && pane.width.get_visible());
+                pane.width.set_value(3.0);
+                let width = Length::from_points(3);
+                let wide = |border| ParaBorder { width, ..border };
+                assert_eq!(borders(), [wide(set[0]), set[1], wide(set[2])]);
+                // One color for the lines there are.
+                pane.color.set_rgba(&to_gdk(red));
+                let red_line = |border| ParaBorder {
+                    color: red,
+                    ..wide(border)
+                };
+                let same = [red_line(set[0]), set[1], red_line(set[2])];
+                assert_eq!(borders(), same, "on a {surface}");
+                assert_eq!(pane.color.rgba(), to_gdk(red));
+                // A line for all: those with none get one above.
+                pane.line.choose_different(4);
+                let sides: Vec<_> = borders().iter().map(|b| (b.sides, b.style)).collect();
+                let above = (BorderSides::ABOVE, STYLES[2]);
+                let around = (BorderSides::AROUND, STYLES[2]);
+                assert_eq!(sides, [above, above, around], "on a {surface}");
+                assert!(pane.line.get_visible());
+                editor.undo();
+                assert_eq!(borders(), same, "one step to undo on a {surface}");
             });
         });
     }

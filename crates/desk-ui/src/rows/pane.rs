@@ -583,10 +583,12 @@ impl ComboRow {
         if !differs && self.different.get().is_none() {
             return;
         }
-        let Some(names) = self.dropdown.model() else {
-            return;
-        };
         let list = self.different.get_or_init(|| {
+            // The same choices, also when the row gets others.
+            let names = gtk::NoSelection::new(self.dropdown.model());
+            self.dropdown
+                .bind_property("model", &names, "model")
+                .build();
             let dropdown = self.dropdown.downgrade();
             different_list(&self.line, &names, move |value| {
                 let Some(dropdown) = dropdown.upgrade() else {
@@ -1104,6 +1106,16 @@ mod tests {
             assert!(!switch.switch.is_visible() && switch.is_visible());
             switch.choose_different(2);
             assert!(!switch.is_active());
+
+            // The choices that a list gets later are those of its other list.
+            let combo = ComboRow::builder().title("Language").build();
+            group.add(&combo);
+            combo.set_model(Some(&gtk::StringList::new(&["None", "German"])));
+            combo.set_different(true);
+            combo.set_model(Some(&gtk::StringList::new(&["None", "German", "Thai"])));
+            assert_eq!(combo.different.get().unwrap().model().unwrap().n_items(), 4);
+            combo.choose_different(3);
+            assert_eq!(combo.selected(), 2);
         });
     }
 }
