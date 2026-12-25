@@ -1206,7 +1206,12 @@ fn change_table(editor: &mut Editor, id: NodeId, change: impl FnOnce(&mut desk_m
         .unwrap();
 }
 
-fn cell(editor: &Editor, id: NodeId, r: u32, c: u32) -> desk_model::table::Cell<String> {
+fn cell(
+    editor: &Editor,
+    id: NodeId,
+    r: u32,
+    c: u32,
+) -> desk_model::table::Cell<desk_model::RichText> {
     let desk_model::ObjectKind::Table(table) = &editor.document().objects().get(id).unwrap().kind
     else {
         unreachable!()

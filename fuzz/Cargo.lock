@@ -414,6 +414,7 @@ dependencies = [
  "desk-table",
  "i_overlay",
  "imbl",
+ "serde",
  "unicode-segmentation",
 ]
 

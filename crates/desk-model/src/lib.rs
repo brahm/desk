@@ -52,6 +52,7 @@ mod autocorrect;
 mod balloon;
 mod captions;
 pub use captions::{CAPTION_STYLE, Caption, Captions};
+pub use cell_text::{CELL_STYLE, RichText};
 pub use combine::{Combine, MAX_SHAPE_PARTS};
 pub use drawing::{
     ANIMATION_DURATION, Drawing, DrawingAnimation, DrawingStroke, DrawingTool, FramedStrokes,
@@ -60,6 +61,7 @@ pub use drawing::{
 pub use gallery::{Gallery, GalleryImage, ImagePlace};
 pub use model3d::{MAX_PITCH, Model3d, ModelFormat, ModelImport, import_model, pack_gltf};
 mod case_change;
+mod cell_text;
 mod change;
 mod chart_style;
 mod combine;
@@ -193,9 +195,9 @@ pub use transaction::{Edit, Editor, MAX_UNDO, Signer, Tracker, Transaction, now}
 pub use units::Length;
 
 /// A table of a document: the table model shared by the apps, with the
-/// text of each cell as plain text that takes the formatting of its cell
-/// (TAB-01, IOP-01).
-pub type Table = desk_table::Table<String>;
+/// text of each cell plain, in the formatting of the cell, or in paragraphs
+/// with looks of their own (TAB-01, IOP-01, B-317).
+pub type Table = desk_table::Table<RichText>;
 
 pub use desk_chart::{self as chart, Chart};
 pub use desk_table as table;

@@ -197,3 +197,46 @@ fn grf_01_grf_20_every_kind_of_chart_draws_in_2d_and_3d() {
         std::fs::write(std::path::Path::new(&dir).join("charts.png"), png).unwrap();
     }
 }
+
+/// B-317 (B-317-text-of-cells AC-7), T093. A link over part of the text of
+/// a cell is over its letters alone, and that of the cell over all of them.
+#[test]
+fn b317_ac7_a_cell_has_the_links_of_its_text() {
+    use desk_model::{CELL_STYLE, CharAttrs, NodeId, ParaAttrs, Paragraph, RichText, Run};
+    let link = CharAttrs {
+        link: Some(Some("https://example.org/".into())),
+        ..CharAttrs::default()
+    };
+    let runs = [
+        Run::with_attrs("See ", None, CharAttrs::default()),
+        Run::with_attrs("this", None, link),
+    ];
+    let attrs = ParaAttrs::default();
+    let paragraph = Paragraph::from_runs(NodeId::new(1).unwrap(), CELL_STYLE, attrs, runs);
+    let mut table = Table::new(2, 2);
+    let text = RichText::from_paragraphs([paragraph.unwrap()]);
+    table.set_content(1, 1, desk_model::table::Content::Text(text));
+    let links = |table: &Table| {
+        let layout = desk_layout::lay_out_table(
+            &Document::new_word_processing(),
+            table,
+            &mut TextSystem::new(),
+            &Locale::en_us(),
+            0.0,
+            &desk_text::FieldValues::default(),
+        );
+        let cell = (layout.cells.iter())
+            .find(|cell| (cell.row, cell.col) == (1, 1))
+            .unwrap();
+        desk_render::cell_links(table, cell)
+    };
+    let word = links(&table);
+    assert_eq!(word.len(), 1);
+    assert_eq!(&*word[0].0, "https://example.org/");
+    table.cell_mut(1, 1).link = Some("https://example.com/".into());
+    let whole = links(&table);
+    assert_eq!(&*whole[0].0, "https://example.com/");
+    let ((word, _, right, _), (start, _, end, _)) = (word[0].1, whole[0].1);
+    assert!(word > start + 10.0, "{word} {start}");
+    assert!((right - end).abs() < 0.01);
+}

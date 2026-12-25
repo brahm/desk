@@ -4519,7 +4519,7 @@ fn int_22_what_a_file_of_another_program_loses_is_listed() {
     assert_eq!(tables.len(), 1);
     assert_eq!(
         tables[0].cell(0, 0).content,
-        desk_table::Content::Text("Cell".to_owned())
+        desk_table::Content::Text("Cell".into())
     );
 }
 
@@ -5295,7 +5295,7 @@ fn tab_a_table_whose_desk_json_disagrees_with_its_size_is_read_from_odf() {
     editor
         .edit("Insert Table", |edit| {
             let mut table = desk_model::Table::new(2, 2);
-            table.cell_mut(0, 0).content = desk_table::Content::Text("Cell".to_owned());
+            table.cell_mut(0, 0).content = desk_table::Content::Text("Cell".into());
             let id = edit.new_id();
             edit.add_object(desk_model::Object::new(
                 id,
@@ -5325,7 +5325,7 @@ fn tab_a_table_whose_desk_json_disagrees_with_its_size_is_read_from_odf() {
     assert_eq!((table.rows(), table.cols()), (2, 2));
     assert_eq!(
         table.cell(0, 0).content,
-        desk_table::Content::Text("Cell".to_owned())
+        desk_table::Content::Text("Cell".into())
     );
 }
 
@@ -7419,7 +7419,7 @@ fn w106_objects_in_the_cells_of_a_table_round_trip() {
     let (table, squares) = editor
         .edit("Table", |edit| {
             let mut cells = desk_model::Table::new(2, 2);
-            cells.set_content(0, 1, desk_table::Content::Text("Texto".to_owned()));
+            cells.set_content(0, 1, desk_table::Content::Text("Texto".into()));
             let mut table = Object::new(
                 edit.new_id(),
                 ObjectKind::Table(std::sync::Arc::new(cells)),
@@ -7486,7 +7486,7 @@ fn w106_objects_in_the_cells_of_a_table_round_trip() {
     assert_eq!(widths, [30.0, 20.0]);
     assert_eq!(
         cells.cell(0, 1).content,
-        desk_table::Content::Text("Texto".to_owned())
+        desk_table::Content::Text("Texto".into())
     );
     let floating = again
         .objects()
@@ -7515,7 +7515,7 @@ fn w106_objects_in_the_cells_of_a_table_round_trip() {
     };
     assert_eq!(
         cells.cell(0, 1).content,
-        desk_table::Content::Text("Texto".to_owned())
+        desk_table::Content::Text("Texto".into())
     );
 }
 

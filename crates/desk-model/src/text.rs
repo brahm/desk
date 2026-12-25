@@ -201,6 +201,51 @@ impl Paragraph {
         self.id
     }
 
+    /// The same paragraph with another identifier.
+    pub(crate) fn with_id(self, id: NodeId) -> Self {
+        Self { id, ..self }
+    }
+
+    /// A paragraph of a cell with the look of the cell set on it and on its
+    /// letters, for text out of a table (B-317). One with a style of its own
+    /// has that look.
+    #[must_use]
+    pub fn looking_as(
+        &self,
+        styles: &crate::Styles,
+        paragraph: &ParaAttrs,
+        letters: &CharAttrs,
+    ) -> Self {
+        if self.style != crate::CELL_STYLE {
+            return self.clone();
+        }
+        let mut attrs = paragraph.clone();
+        attrs.merge(&self.attrs);
+        let runs = self.runs().map(|run| {
+            let mut attrs = letters.clone();
+            // A character style is over the look of the paragraph.
+            for style in run.style.into_iter().flat_map(|id| styles.chain(id)) {
+                if let crate::Style::Character(style) = style {
+                    attrs.remove(&style.character);
+                }
+            }
+            attrs.merge(&run.attrs);
+            Run {
+                attrs,
+                ..run.clone()
+            }
+        });
+        Self::from_runs(self.id, styles.default_paragraph(), attrs, runs)
+            .unwrap_or_else(|_| self.clone())
+    }
+
+    /// The same paragraph with attributes over its own.
+    #[must_use]
+    pub fn with_attrs(mut self, attrs: &ParaAttrs) -> Self {
+        self.attrs.merge(attrs);
+        self
+    }
+
     /// The paragraph style.
     pub fn style(&self) -> StyleId {
         self.style

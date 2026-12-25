@@ -625,9 +625,12 @@ pub(crate) fn write_table_properties(
         || sides.iter().any(|(_, b)| b.is_some())
     {
         w.start("style:table-cell-properties");
-        if let Some(color) = t.background {
-            w.attr("fo:background-color", &color.to_string());
-        }
+        // LibreOffice fills a cell of a slide that says nothing.
+        let background = t.background.map(|color| color.to_string());
+        w.attr(
+            "fo:background-color",
+            background.as_deref().unwrap_or("transparent"),
+        );
         for (name, side) in sides {
             if let Some(side) = side {
                 w.attr(name, &border(side));

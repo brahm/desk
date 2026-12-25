@@ -5412,6 +5412,18 @@ pub fn export(document: &Document) -> odf::TextDocument {
     {
         page_layout_body(&mut out, &mut automatic, pages);
     }
+    let frame = |style: &odf::Style| style.family == odf::Family::Graphic;
+    if automatic
+        .iter()
+        .any(|style| style.parent.as_deref() == Some(objects::FRAME))
+        && !(out.styles.iter()).any(|style| frame(style) && style.name == objects::FRAME)
+    {
+        out.styles.push(odf::Style {
+            name: objects::FRAME.into(),
+            family: odf::Family::Graphic,
+            ..odf::Style::default()
+        });
+    }
     out.automatic_styles = automatic;
     // The letters of a section or of a box take the way of its columns in
     // LibreOffice unless a style says theirs (PXV-60).

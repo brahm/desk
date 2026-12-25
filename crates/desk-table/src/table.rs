@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use desk_formula::{Axis, Formula};
 
-use crate::cell::{Cell, CellText, Content, Rgba};
+use crate::cell::{Cell, CellFill, CellText, Content, Rgba};
 use crate::merges::Merges;
 
 /// The most header rows, header columns or footer rows a table has
@@ -490,6 +490,26 @@ impl<T: CellText> Table<T> {
         } else {
             Region::Body
         }
+    }
+
+    /// The fill of a cell without that of its rules: its own, that of
+    /// alternating rows, or that of its part of the table (TAB-14, TAB-22).
+    pub fn background(&self, row: u32, col: u32) -> Option<Rgba> {
+        let region = self.region(row, col);
+        let style = &self.style;
+        let own = match &self.cell(row, col).style.fill {
+            Some(CellFill::Color(color)) => Some(*color),
+            Some(CellFill::Gradient { start, .. }) => Some(*start),
+            _ => None,
+        };
+        let second = region == Region::Body && (row - self.body_start()) % 2 == 1;
+        own.or(style.alternating.filter(|_| second))
+            .or(match region {
+                Region::HeaderRow => style.header_row_fill,
+                Region::HeaderColumn => style.header_column_fill,
+                Region::Footer => style.footer_fill,
+                Region::Body => style.body_fill,
+            })
     }
 
     /// Sets how many header rows the table has, up to 5, and no more than

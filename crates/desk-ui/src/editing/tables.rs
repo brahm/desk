@@ -590,7 +590,7 @@ impl TextEditor {
     pub fn change_cells(
         &self,
         name: &str,
-        mut change: impl FnMut(&mut desk_model::table::Cell<String>),
+        mut change: impl FnMut(&mut desk_model::table::Cell<desk_model::RichText>),
     ) {
         self.change_table(name, |table, cells| {
             for (r, c) in cells.area(table).cells() {

@@ -8,14 +8,14 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use desk_model::table::{Content, HAlign, Locale, Region, VAlign};
+use desk_model::table::{CellText, Content, HAlign, Locale, VAlign};
 use desk_model::{
-    Alignment, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph, Rgba, Run,
-    Table,
+    Alignment, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph, Rgba,
+    RichText, Run, Table,
 };
-use desk_text::{Column, ParagraphText, TextSystem};
+use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
-use crate::pages::PlacedLine;
+use crate::pages::{PlacedLine, column_block};
 
 /// A cell of a table, laid out.
 #[derive(Clone, Debug)]
@@ -53,7 +53,7 @@ const CELL_OBJECT_GAP: f32 = 2.0;
 /// in the lines of text.
 fn cell_objects(
     document: &Document,
-    cell: &desk_model::table::Cell<String>,
+    cell: &desk_model::table::Cell<RichText>,
     width: f32,
 ) -> Vec<(desk_model::NodeId, f32, f32)> {
     cell.objects
@@ -210,6 +210,22 @@ pub(crate) fn text_lines(
     text_lines_in(document, text, attrs, alignment, ltr, width, system)
 }
 
+/// How the paragraphs of a cell stand in its look: with no space around
+/// them, nor of their style.
+fn para_attrs(alignment: Alignment, direction: desk_model::Direction) -> ParaAttrs {
+    ParaAttrs {
+        alignment: Some(alignment),
+        direction: Some(direction),
+        space_before: Some(desk_model::Length::ZERO),
+        space_after: Some(desk_model::Length::ZERO),
+        first_line_indent: Some(desk_model::Length::ZERO),
+        left_indent: Some(desk_model::Length::ZERO),
+        right_indent: Some(desk_model::Length::ZERO),
+        line_spacing: Some(desk_model::LineSpacing::SINGLE),
+        ..ParaAttrs::default()
+    }
+}
+
 /// The same, from right to left or from left to right (W139).
 fn text_lines_in(
     document: &Document,
@@ -229,17 +245,7 @@ fn text_lines_in(
         let paragraph = Paragraph::from_runs(
             id,
             styles.default_paragraph(),
-            ParaAttrs {
-                alignment: Some(alignment),
-                direction: Some(direction),
-                space_before: Some(desk_model::Length::ZERO),
-                space_after: Some(desk_model::Length::ZERO),
-                first_line_indent: Some(desk_model::Length::ZERO),
-                left_indent: Some(desk_model::Length::ZERO),
-                right_indent: Some(desk_model::Length::ZERO),
-                line_spacing: Some(desk_model::LineSpacing::SINGLE),
-                ..ParaAttrs::default()
-            },
+            para_attrs(alignment, direction),
             [Run::with_attrs(line_text, None, attrs.clone())],
         );
         let Ok(paragraph) = paragraph else { continue };
@@ -273,6 +279,16 @@ fn lines_height(lines: &[PlacedLine]) -> f32 {
     lines.iter().map(PlacedLine::bottom).fold(0.0, f32::max)
 }
 
+/// A paragraph of a cell whose text does not wrap, which has no other side
+/// to stand at.
+fn starts_at_side(paragraph: &Paragraph) -> Paragraph {
+    let left = ParaAttrs {
+        alignment: Some(Alignment::Left),
+        ..ParaAttrs::default()
+    };
+    paragraph.clone().with_attrs(&left)
+}
+
 pub(crate) fn lines_width(lines: &[PlacedLine]) -> f32 {
     lines
         .iter()
@@ -297,6 +313,7 @@ pub fn lay_out_table(
     system: &mut TextSystem,
     locale: &Locale,
     now: f64,
+    numbers: &FieldValues,
 ) -> TableLayout {
     let values = table.values(now, locale);
     let pad = table.style.padding as f32 / 1000.0;
@@ -340,6 +357,7 @@ pub fn lay_out_table(
         col: u32,
         rows: u32,
         lines: Vec<PlacedLine>,
+        depth: f32,
         width: f32,
         align: HAlign,
         numeric: bool,
@@ -361,9 +379,10 @@ pub fn lay_out_table(
             let shown = table.shown(&values, r, c, locale);
             let rule = table.rule_style(&values, r, c);
             let attrs = char_attrs(table, &cell.style.text, &rule, shown.red);
-            let text = match &cell.content {
-                Content::Text(t) => t.clone(),
-                _ => shown.text.clone(),
+            let (text, rich) = match &cell.content {
+                Content::Text(text) if !text.is_plain() => (String::new(), Some(text.paragraphs())),
+                Content::Text(text) => (text.plain(), None),
+                _ => (shown.text.clone(), None),
             };
             let numeric = shown.numeric;
             // From right to left, the cells read from right to left, and
@@ -383,21 +402,30 @@ pub fn lay_out_table(
             };
             let inner = (width - 2.0 * pad).max(1.0);
             let wrap = cell.style.wrap;
-            let lines = if text.is_empty() {
-                Vec::new()
-            } else if wrap {
-                text_lines_in(document, &text, &attrs, alignment, direction, inner, system)
+            // Text that does not wrap has all the room it needs.
+            let (across, room) = if wrap {
+                (alignment, inner)
             } else {
-                let width = 100_000.0;
-                text_lines_in(
-                    document,
-                    &text,
-                    &attrs,
-                    Alignment::Left,
-                    direction,
-                    width,
-                    system,
-                )
+                (Alignment::Left, 100_000.0)
+            };
+            let (lines, depth) = if let Some(paragraphs) = rich {
+                // Paragraphs with looks of their own over that of the cell
+                // (B-317).
+                let look = para_attrs(across, direction);
+                let styles = document.styles().with_cell_look(look, attrs.clone());
+                let look = (&styles, document.text_settings());
+                let paragraphs = if wrap {
+                    paragraphs
+                } else {
+                    paragraphs.iter().map(starts_at_side).collect()
+                };
+                column_block(look, &paragraphs, room, numbers, system)
+            } else if text.is_empty() {
+                (Vec::new(), 0.0)
+            } else {
+                let lines = text_lines_in(document, &text, &attrs, across, direction, room, system);
+                let depth = lines_height(&lines);
+                (lines, depth)
             };
             let symbol = match &shown.left_symbol {
                 Some(s) => text_lines(document, s, &attrs, Alignment::Left, inner, system),
@@ -405,28 +433,7 @@ pub fn lay_out_table(
             };
             // The fill: the cell's own, its rules', alternating rows, or
             // that of its part of the table (TAB-14, TAB-21, TAB-22).
-            let region = table.region(r, c);
-            let alternate = region == Region::Body
-                && table.style.alternating.is_some()
-                && (r - table.body_start()) % 2 == 1;
-            let fill = rule
-                .fill
-                .or(match &cell.style.fill {
-                    Some(desk_model::table::CellFill::Color(c)) => Some(*c),
-                    Some(desk_model::table::CellFill::Gradient { start, .. }) => Some(*start),
-                    _ => None,
-                })
-                .or(if alternate {
-                    table.style.alternating
-                } else {
-                    None
-                })
-                .or(match region {
-                    Region::HeaderRow => table.style.header_row_fill,
-                    Region::HeaderColumn => table.style.header_column_fill,
-                    Region::Footer => table.style.footer_fill,
-                    Region::Body => table.style.body_fill,
-                });
+            let fill = rule.fill.or(table.background(r, c));
             let objects = cell_objects(document, cell, inner);
             prepared.push(Prepared {
                 row: r,
@@ -434,6 +441,7 @@ pub fn lay_out_table(
                 rows: span.rows,
                 objects,
                 lines,
+                depth,
                 width,
                 align: match alignment {
                     Alignment::Center => HAlign::Center,
@@ -454,8 +462,7 @@ pub fn lay_out_table(
     let mut heights: Vec<f32> = (0..table.rows())
         .map(|r| table.height(r) as f32 / 1000.0)
         .collect();
-    let content_height =
-        |p: &Prepared| lines_height(&p.lines) + objects_height(&p.objects, !p.lines.is_empty());
+    let content_height = |p: &Prepared| p.depth + objects_height(&p.objects, !p.lines.is_empty());
     for p in prepared.iter().filter(|p| p.rows == 1) {
         let need = content_height(p) + 2.0 * pad;
         let h = &mut heights[p.row as usize];
@@ -492,8 +499,7 @@ pub fn lay_out_table(
         let y = rows[span.row as usize];
         let h = rows[span.row_end() as usize] - y;
         let inner_w = (p.width - 2.0 * pad).max(1.0);
-        let lines_h = lines_height(&p.lines);
-        let text_h = lines_h + objects_height(&p.objects, !p.lines.is_empty());
+        let text_h = p.depth + objects_height(&p.objects, !p.lines.is_empty());
         let dy = match p.valign {
             VAlign::Top => pad,
             VAlign::Middle => (h - text_h) / 2.0,
@@ -536,7 +542,7 @@ pub fn lay_out_table(
         // The objects under the text, each on its own line, set across
         // as the text is.
         let mut objects = Vec::with_capacity(p.objects.len());
-        let mut oy = y + dy + lines_h;
+        let mut oy = y + dy + p.depth;
         for (i, (id, w, oh)) in p.objects.iter().enumerate() {
             if i > 0 || !p.lines.is_empty() {
                 oy += CELL_OBJECT_GAP;
@@ -597,6 +603,7 @@ pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -
             system,
             &document.locale(),
             desk_model::table::now(),
+            &FieldValues::default(),
         );
         (layout.width(), layout.height())
     })

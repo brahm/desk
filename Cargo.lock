@@ -538,6 +538,8 @@ dependencies = [
  "i_overlay",
  "imbl",
  "proptest",
+ "serde",
+ "serde_json",
  "unicode-segmentation",
 ]
 

@@ -1606,8 +1606,9 @@ fn lay_out_text_within(
     match &placed.object.kind {
         ObjectKind::Table(table) => {
             let locale = document.locale();
-            let laid =
-                crate::lay_out_table(document, table, system, &locale, desk_model::table::now());
+            let values = placed.numbers.values();
+            let now = desk_model::table::now();
+            let laid = crate::lay_out_table(document, table, system, &locale, now, &values);
             // The objects in the lines of its cells, on the page where
             // the cells put them (W106).
             placed.inline = Vec::new();

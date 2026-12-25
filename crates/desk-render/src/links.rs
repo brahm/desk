@@ -6,9 +6,11 @@
 //! those of the objects themselves.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
-use desk_layout::{DocumentLayout, PlacedLine, PlacedObject};
-use desk_model::{Document, NodeId, ObjectKind, Paragraph};
+use desk_layout::{CellLayout, DocumentLayout, PlacedLine, PlacedObject};
+use desk_model::table::Content;
+use desk_model::{Document, NodeId, ObjectKind, Paragraph, Table};
 
 use crate::display::{LinkTarget, PageLink};
 use crate::tags::{self, Around, Path, Tagging};
@@ -70,6 +72,53 @@ pub(crate) fn page_links(
     found.out
 }
 
+/// The sides of a box: left, top, right and bottom.
+pub type Sides = (f32, f32, f32, f32);
+
+/// The links in the part of a paragraph on a line, each with its box.
+fn line_links<'a>(
+    line: &PlacedLine,
+    paragraph: Option<&'a Paragraph>,
+) -> impl Iterator<Item = (&'a str, Sides)> {
+    let mut end = 0;
+    (paragraph.into_iter().flat_map(Paragraph::runs)).filter_map(move |run| {
+        let start = end;
+        end += run.len();
+        let link = run.attrs.link.as_ref()?.as_deref()?;
+        let from = start.max(line.line.range.start);
+        let to = end.min(line.line.range.end);
+        (from < to).then(|| (link, line_box(line, from, to)))
+    })
+}
+
+/// The links of a cell with their boxes from the top left corner of the
+/// table: that of the whole cell, or those in its text (B-317).
+pub fn cell_links(table: &Table, cell: &CellLayout) -> Vec<(Arc<str>, Sides)> {
+    if let Some(link) = &cell.link {
+        let whole = |line: &PlacedLine| line_box(line, line.line.range.start, line.line.range.end);
+        return (cell.lines.iter())
+            .map(|line| (link.clone(), whole(line)))
+            .collect();
+    }
+    let Content::Text(text) = &table.cell(cell.row, cell.col).content else {
+        return Vec::new();
+    };
+    if text.is_plain() {
+        return Vec::new();
+    }
+    let paragraphs = text.paragraphs();
+    (cell.lines.iter())
+        .flat_map(|line| line_links(line, paragraphs.get(line.paragraph)))
+        .map(|(link, rect)| (link.into(), rect))
+        .collect()
+}
+
+/// The box of the text of a line from one offset to another.
+fn line_box(line: &PlacedLine, from: usize, to: usize) -> Sides {
+    let x = [from, to].map(|at| line.origin.0 + line.line.caret_x(at));
+    (x[0].min(x[1]), line.top(), x[0].max(x[1]), line.bottom())
+}
+
 /// The links found on a page so far.
 struct Found<'a> {
     links: Links<'a>,
@@ -112,21 +161,8 @@ impl Found<'_> {
         path: Option<&Path>,
         to_page: ToPage,
     ) {
-        let mut end = 0;
-        for run in paragraph.into_iter().flat_map(Paragraph::runs) {
-            let start = end;
-            end += run.len();
-            let Some(Some(link)) = &run.attrs.link else {
-                continue;
-            };
-            let from = start.max(line.line.range.start);
-            let to = end.min(line.line.range.end);
-            if from < to {
-                let x = [from, to].map(|at| line.origin.0 + line.line.caret_x(at));
-                let sides = (x[0].min(x[1]), x[0].max(x[1]));
-                let rect = (sides.0, line.top(), sides.1, line.bottom());
-                self.add(link, line.on_page(rect), path, to_page);
-            }
+        for (link, rect) in line_links(line, paragraph) {
+            self.add(link, line.on_page(rect), path, to_page);
         }
     }
 
@@ -173,22 +209,17 @@ impl Found<'_> {
                 let cells = path.filter(|_| around.is_some_and(|around| around.cells(table)));
                 for cell in &laid.cells {
                     let path = cells.map(|path| tags::cell(path, table, cell.row, cell.col));
-                    let link = cell.link.as_ref();
                     let (cx, cy, cw, ch) = cell.rect;
-                    for line in &cell.lines {
-                        let Some(link) = link else { break };
-                        let range = &line.line.range;
-                        let ends = [range.start, range.end]
-                            .map(|at| line.origin.0 + line.line.caret_x(at));
+                    for (link, (left, top, right, bottom)) in cell_links(table, cell) {
                         // What does not fit in the cell does not show.
                         let rect = (
-                            x + ends[0].min(ends[1]).max(cx),
-                            y + line.top().max(cy),
-                            x + ends[0].max(ends[1]).min(cx + cw),
-                            y + line.bottom().min(cy + ch),
+                            x + left.max(cx),
+                            y + top.max(cy),
+                            x + right.min(cx + cw),
+                            y + bottom.min(cy + ch),
                         );
                         if rect.0 < rect.2 && rect.1 < rect.3 {
-                            self.add(link, rect, path.as_ref(), turned);
+                            self.add(&link, rect, path.as_ref(), turned);
                         }
                     }
                     for (id, _) in &cell.objects {

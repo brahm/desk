@@ -1746,7 +1746,7 @@ impl Edit {
         for r in 0..before.rows() {
             for c in 0..before.cols() {
                 let (old, new) = (before.cell(r, c), after.cell(r, c));
-                let same = |content: &crate::table::Content<String>,
+                let same = |content: &crate::table::Content<crate::RichText>,
                             format: &crate::table::Format,
                             style: &crate::table::CellStyle| {
                     (content, format, style) == (&new.content, &new.format, &new.style)

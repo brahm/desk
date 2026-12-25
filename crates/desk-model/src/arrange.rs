@@ -181,8 +181,10 @@ pub(crate) fn restyled(
         run.style = run.style.and_then(style);
         run
     });
-    let own = style(paragraph.style())
-        .or(default)
+    // A paragraph as its cell stays so (B-317).
+    let own = (paragraph.style() != crate::CELL_STYLE)
+        .then(|| style(paragraph.style()).or(default))
+        .flatten()
         .unwrap_or(paragraph.style());
     Paragraph::from_runs(paragraph.id(), own, attrs, runs).unwrap_or_else(|_| paragraph.clone())
 }

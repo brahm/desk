@@ -981,6 +981,7 @@ impl Document {
         let none = crate::ParaAttrs::default();
         let list = |style| self.styles.resolve_paragraph(style, &none).list_style;
         used.extend(listing.into_iter().filter_map(list));
+        used.remove(&crate::CELL_STYLE);
         used
     }
 
@@ -1293,8 +1294,11 @@ impl Document {
     /// identifiers is in use elsewhere than in `replacing`.
     fn check_object(&self, object: &Object, replacing: Option<&Object>) -> Result<(), ModelError> {
         for paragraph in object.every_paragraph() {
-            self.styles
-                .check_family(paragraph.style(), StyleFamily::Paragraph)?;
+            // That of a cell is in no document (B-317).
+            if paragraph.style() != crate::CELL_STYLE {
+                self.styles
+                    .check_family(paragraph.style(), StyleFamily::Paragraph)?;
+            }
             self.check_list_style(paragraph.attrs())?;
             self.check_runs_styles(paragraph.runs())?;
         }

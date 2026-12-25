@@ -1120,3 +1120,67 @@ fn sty_03_text_over_its_character_style_turns_on_the_plus_of_character_styles() 
         .unwrap();
     assert!(editor.document().overrides(c, d).unwrap().text);
 }
+
+/// B-317 (B-317-text-of-cells AC-2). A style deleted, its uses replaced and a
+/// font replaced reach the text of the cells, as that of the body.
+#[test]
+fn b317_ac2_styles_and_fonts_reach_the_text_of_cells() {
+    use desk_model::table::Content;
+    use desk_model::{Anchor, Frame, Object, ObjectKind, Paragraph, RichText, Run, Table};
+    use std::sync::Arc;
+    let mut document = Document::new_word_processing();
+    document.add_basic_styles();
+    let body = document.styles().default_paragraph();
+    let title = (document.styles().iter())
+        .find(|style| style.name() == "Title")
+        .unwrap()
+        .id();
+    let letters = CharAttrs {
+        font_family: Some("Palatino".into()),
+        ..CharAttrs::default()
+    };
+    let paragraph = Paragraph::from_runs(
+        document.new_id(),
+        title,
+        ParaAttrs::default(),
+        [Run::with_attrs("Rice", None, letters)],
+    );
+    let mut table = Table::new(2, 2);
+    let text = RichText::from_paragraphs([paragraph.unwrap()]);
+    table.set_content(1, 1, Content::Text(text));
+    let mut editor = Editor::new(document);
+    editor
+        .edit("Table", |edit| {
+            let frame = Frame::from_pt(0.0, 0.0, 200.0, 40.0);
+            let mut object = Object::new(edit.new_id(), ObjectKind::Table(Arc::new(table)), frame);
+            object.anchor = Anchor::Page(0);
+            edit.add_object(object)
+        })
+        .unwrap();
+    let cell = |editor: &Editor| {
+        let object = editor.document().objects().iter().next().unwrap();
+        let ObjectKind::Table(table) = &object.kind else {
+            unreachable!()
+        };
+        let Content::Text(text) = &table.cell(1, 1).content else {
+            unreachable!()
+        };
+        text.paragraphs()[0].clone()
+    };
+    assert!(editor.document().styles_in_use().contains(&title));
+    editor
+        .edit("Fonts", |edit| {
+            edit.replace_font_family("Palatino", "TeX Gyre Pagella")
+        })
+        .unwrap();
+    let font = |p: &Paragraph| p.runs().next().unwrap().attrs.font_family.clone();
+    assert_eq!(font(&cell(&editor)).as_deref(), Some("TeX Gyre Pagella"));
+    editor
+        .edit("Delete", |edit| edit.delete_style(title, Some(body)))
+        .unwrap();
+    assert_eq!(cell(&editor).style(), body);
+    editor.undo().unwrap();
+    assert_eq!(cell(&editor).style(), title);
+    editor.undo().unwrap();
+    assert_eq!(font(&cell(&editor)).as_deref(), Some("Palatino"));
+}
