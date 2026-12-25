@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Format the selected cells with the keys of the text (T140, T133) (#616)
 * Say what a selection of text does not share (B-311) (#615)
 * Follow the mockup in the Text tab of a shape (T142, S094) (#614)
 * Follow the mockup in the More tab of a text (EST-05, STY-07) (#613)
