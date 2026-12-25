@@ -4350,6 +4350,40 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Put a new comment in the middle, and copy it with its sheet (#592)
+
+##### What this changes
+
+The box of a comment on a sheet or a slide itself follows Numbers and Keynote 16.0, read on 24 December.
+
+- It has 240 by 140 points. A new one is in the middle of the slide, or of what is in sight of the sheet.
+- Duplicate Sheet and Duplicate Slide take the comments along, and so do slides that are copied and pasted.
+
+##### Inventory rows and decisions
+
+- `docs/specs/B-169-comments.md`, AC-11 and AC-12 (T174, S158).
+
+##### Decisions assumed
+
+- D-168 replaces D-152. That slides copied and pasted take their comments was not read.
+
+##### How it was tested
+
+- `t174_s158_a_comment_on_a_surface_goes_with_it` duplicates a sheet and a slide. Another test checks the size and the place of a new box.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Put a new table in the line of the text, as Pages 16.0 does (#591)
 
 ##### What this changes
