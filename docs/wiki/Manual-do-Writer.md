@@ -274,7 +274,9 @@ Pressione <kbd>Ctrl</kbd>+<kbd>F</kbd> para buscar texto: os resultados se desta
 
 ### Ortografia e gramática
 
-As palavras com erro ficam sublinhadas enquanto você digita, no idioma do texto. Clique com o botão direito numa delas para escolher uma correção, aprender a palavra ou ignorá-la, ou pressione <kbd>Ctrl</kbd>+<kbd>;</kbd> para ir à próxima. *Ortografia e gramática* (<kbd>Ctrl</kbd>+<kbd>:</kbd>) verifica também a gramática. O menu de uma palavra também a procura no dicionário.
+As palavras com erro ficam sublinhadas enquanto você digita, no idioma do texto. Clique com o botão direito numa delas para escolher uma correção, aprender a palavra ou ignorá-la, ou pressione <kbd>Ctrl</kbd>+<kbd>;</kbd> para ir à próxima. *Ortografia e gramática* (<kbd>Ctrl</kbd>+<kbd>:</kbd>) é uma página da barra lateral. Ela mostra cada erro com sugestões, e *Sugerir* procura outras para a palavra do campo. *Idioma* escolhe o dicionário de todos os textos, e *Verificar gramática* marca também a gramática. O menu de uma palavra também a procura no dicionário.
+
+Clique com o botão direito numa palavra que o Desk corrigiu para voltar ao que você digitou, ou para nunca mais corrigi-la.
 
 ### Hifenização
 

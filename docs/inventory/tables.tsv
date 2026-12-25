@@ -177,7 +177,7 @@ T173	3.11 Review and search	Find and replace	Different	15.4, plus what the '09 d
 T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Done	-	C3	Comments on a cell, an object, the text of a box and the sheet itself, kept in ODS. In print: T5 (T035)
 T175	3.11 Review and search	Author name and color	Only 15	15.4	D-001	In	Done	-	C3	The author of Preferences, and View > Author Color, kept in ODS (B-169)
 T176	3.11 Review and search	Change tracking	Equal	Equal in both	-	Not applicable to GNOME (D-005)	Not applicable	-	-	Neither version has change tracking in Numbers
-T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer
+T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer, as a page of the sidebar; the text of cells is B-325 (C4)
 T178	3.11 Review and search	Dictionary and lookup 🌐 (in both)	Equal	Equal in both	-	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictionary and lookup (online)
 T179	3.11 Review and search	Writing Tools (AI) 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Writing Tools
 T180	3.12 Collaboration, cloud, automation and accessibility	Real-time collaboration 🌐 (in both) 💲 (in 15)	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Collaboration

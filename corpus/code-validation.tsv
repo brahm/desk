@@ -162,9 +162,9 @@ W147	pages	Done	done	SF-56	Chart	0	0	0	0	review	No row of the survey cites it as
 W148	pages	Partial	W2	SF-61	Writer	30	6	2	0	adjust	Differ or are absent: PS-0059 Accept Change; PS-0060 Reject Change; PS-1334 Show Next Comment or Change; and 3 more.	B-129 B-133	Change tracking
 W149	pages	Partial	W2	SF-45	Text	13	3	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-169	Comments
 W150	pages	Done	W2	SF-45	Text	6	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Author name and color
-W151	pages	Done	W2	SF-41	Text	10	2	0	0	adjust	Differ or are absent: PS-2024 Guess button; PS-2025 A menu of the language: Automatic by Language and the dictionaries of .	B-125	Spelling and grammar check
+W151	pages	Done	W2	SF-41	Text	12	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spelling and grammar check
 W152	pages	Done	W2	SF-41	Text	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Proofreader (the app's style and grammar review) 🤖 (in 15)
-W153	pages	Done	W2	SF-42	Text	16	1	0	0	adjust	Differ or are absent: PS-1213 Use Selection for Replace (off: no selection).	B-125	Find and replace
+W153	pages	Done	W2	SF-42	Text	17	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 W154	pages	Done	W2	SF-42	Text	1	1	0	0	adjust	Differ or are absent: PS-1211 Hide Search Pane (off: the pane is not showing).	B-125	List of all matches
 W155	pages	Done	W2	SF-04	Shell	1	0	0	0	refactor	The zoom menu and the View menu are written twice. The views of each app become entries of its profile (B-165).	B-165	Word count
 W163	pages	Done	W6	SF-69	Canvas	0	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	B-172	VoiceOver
@@ -178,7 +178,7 @@ W171	pages	Done	done	SF-68	Files	0	0	0	0	refactor	The conversions that every app
 W172	pages	Done	W5	SF-15	Documents	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export to Microsoft Office
 W173	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export PDF
 W174	pages	Done	W5	SF-15	Documents	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Export EPUB
-T001	numbers	Partial	T3	SF-10	Commands	5	3	1	27	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1399 Open the Numbers User Guide.	B-138 B-144	Menu bar
+T001	numbers	Partial	T3	SF-10	Commands	6	3	0	27	adjust	Differ or are absent: NS-0278 Numbers Help; NS-0281 What's New in Numbers; NS-1399 Open the Numbers User Guide.	B-138	Menu bar
 T002	numbers	Done	B1	SF-03	Shell	14	1	0	0	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-136 B-165	Toolbar
 T003	numbers	Done	B1	SF-05	Shell	3	0	0	0	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
 T004	numbers	Partial	T2	SF-67	Tables and Slides	2	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Formula bar
@@ -294,8 +294,8 @@ T171	numbers	Done	C2	SF-20	Canvas	23	0	0	0	refactor	It works on a page, which se
 T172	numbers	Done	C2	SF-20	Canvas	72	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock, rotate, flip
 T173	numbers	Done	C3	SF-42	Text	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 T174	numbers	Done	C3	SF-45	Text	17	0	0	3	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Comments
-T175	numbers	Done	C3	SF-45	Text	2	0	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-144 B-169	Author name and color
-T177	numbers	Started	C3	SF-41	Text	2	0	2	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125 B-144	Spelling and grammar
+T175	numbers	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Author name and color
+T177	numbers	Started	C3	SF-41	Text	5	6	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The marks, the page of the sidebar with the language to check by, and Check Document Now, for the text of the three apps. The text of cells is B-325 (C4).	B-325	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 T188	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions
 T193	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
@@ -403,8 +403,8 @@ S202	keynote	Started	C3	SF-43	Text	14	0	2	1	adjust	The app does not use it yet, 
 S158	keynote	Done	C3	SF-45	Text	11	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Comments
 S159	keynote	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Author name and color
 S160	keynote	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Review highlight
-S161	keynote	Started	C3	SF-41	Text	1	0	0	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125	Spelling and grammar
-S162	keynote	Started	C3	SF-40	Text	7	0	0	2	reusable	The app does not use it yet, so it takes the mark of its function. The switches and lists of Auto-Correction, for the text of the three apps and the cells. Change Back to is left (B-125, part 8 of C3).	B-125	Autocorrection
+S161	keynote	Done	C3	SF-41	Text	8	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Spelling and grammar
+S162	keynote	Done	C3	SF-40	Text	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Autocorrection
 S163	keynote	Done	C3	SF-42	Text	18	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 S185	keynote	Started	S5	SF-69	Canvas	0	0	0	2	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 S188	keynote	Done	C1	SF-68	Files	0	0	0	1	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions

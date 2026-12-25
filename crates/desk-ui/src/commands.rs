@@ -845,7 +845,7 @@ pub const SHARED: &[Command] = &[
         n_("Spelling and Grammar"),
         &["<Control>colon"],
         Panes,
-        Pages,
+        Nothing,
     )
     .label(n_("Spe_lling and Grammar"))
     .iwork(n_("Show Spelling and Grammar")),
@@ -1072,7 +1072,7 @@ pub const SHARED: &[Command] = &[
         n_("Find the next misspelled word"),
         &["<Control>semicolon"],
         Text,
-        Pages,
+        Nothing,
     )
     .label(n_("_Check Document Now")),
     // Objects.

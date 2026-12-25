@@ -201,10 +201,19 @@ impl TextEditor {
     /// PXV-07).
     fn correct_word(&self, at: desk_model::Position) {
         let before = self.selection();
+        let text = |state: &super::State| {
+            let paragraph = state.editor.document().paragraph(at.paragraph);
+            paragraph.map(|p| p.text()).unwrap_or_default()
+        };
         let result = {
             let mut state = self.state.borrow_mut();
             let preferences = crate::preferences::get();
             let depth = state.editor.recorded();
+            let typed = text(&state);
+            let word = typed.get(..at.offset).unwrap_or_default();
+            if super::spelling::never_corrected(word) {
+                return;
+            }
             let corrected = state.editor.edit("Replace", |edit| {
                 let typed_end = desk_model::Position::new(at.paragraph, at.offset);
                 let cursor = at_spot(edit.document(), before.focus)?;
@@ -219,7 +228,11 @@ impl TextEditor {
                 Ok(Spot::of(edit.document(), after))
             });
             match corrected {
-                Ok(spot) if state.editor.recorded() > depth => Ok(spot),
+                Ok(spot) if state.editor.recorded() > depth => {
+                    let now = text(&state);
+                    state.keep_correction(at, &typed, &now);
+                    Ok(spot)
+                }
                 Ok(_) => return,
                 Err(error) => Err(error),
             }

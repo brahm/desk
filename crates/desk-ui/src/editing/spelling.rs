@@ -8,9 +8,126 @@ use desk_model::Story;
 
 use crate::text_nav::{self, Selection, Spot};
 
-use super::{TextEditor, stories};
+use super::{State, TextEditor, stories};
+
+/// A word that typing corrected (PS-1066).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) struct Corrected {
+    /// Its paragraph.
+    paragraph: desk_model::NodeId,
+    /// What was typed.
+    typed: String,
+    /// What took its place.
+    now: String,
+}
+
+/// The corrections kept at most, the last ones.
+const KEPT_CORRECTIONS: usize = 200;
+
+/// Whether the word that ends a text is one that Learn Spelling or Never
+/// Correct taught Desk, which typing leaves as it is.
+pub(super) fn never_corrected(text: &str) -> bool {
+    let start = text.rfind(char::is_whitespace);
+    let word = text[start.unwrap_or(0)..].trim_start();
+    let bare = word.trim_start_matches(|c: char| !c.is_alphanumeric());
+    crate::spelling::is_learned(word) || crate::spelling::is_learned(bare)
+}
+
+impl State {
+    /// Keeps what typing changed in the word that ends at a position, from
+    /// the text of the paragraph before the correction and after it.
+    pub(super) fn keep_correction(&mut self, at: desk_model::Position, typed: &str, now: &str) {
+        // Only the look of the text changed, as in the th of 4th.
+        if typed == now {
+            return;
+        }
+        let end = now.len() + at.offset - typed.len();
+        let same = typed.char_indices().zip(now.chars());
+        let same = same.take_while(|((_, a), b)| a == b).last();
+        let same = same.map_or(0, |((i, c), _)| i + c.len_utf8());
+        // From the start of its word, after the marks that stay before it.
+        let kept = &typed[..same.min(at.offset)];
+        let word = &kept[kept.rfind(char::is_whitespace).unwrap_or(0)..];
+        let word = word.trim_start_matches(|c: char| !c.is_alphanumeric());
+        let start = kept.len() - word.len();
+        if self.corrected.len() == KEPT_CORRECTIONS {
+            self.corrected.remove(0);
+        }
+        self.corrected.push(Corrected {
+            paragraph: at.paragraph,
+            typed: typed[start..at.offset].to_owned(),
+            now: now[start..end].to_owned(),
+        });
+    }
+
+    /// The last correction whose text is around a spot, with where it is.
+    // shortcut: by the text of the word, so that the same word typed right
+    // in that paragraph is offered too, until a run keeps what was typed
+    fn correction(&self, spot: Spot) -> Option<(Corrected, Selection)> {
+        let paragraph = self.editor.document().body().get(spot.paragraph)?;
+        let text = paragraph.text();
+        let mut kept = self.corrected.iter().rev();
+        kept.find_map(|corrected| {
+            if corrected.paragraph != paragraph.id() {
+                return None;
+            }
+            let places = text.match_indices(&corrected.now);
+            let letter = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
+            let (start, end) =
+                places
+                    .map(|(start, now)| (start, start + now.len()))
+                    .find(|&(start, end)| {
+                        (start..=end).contains(&spot.offset)
+                            && !letter(text[..start].chars().next_back())
+                            && !letter(text[end..].chars().next())
+                    })?;
+            let range = Selection {
+                anchor: Spot::new(spot.paragraph, start),
+                focus: Spot::new(spot.paragraph, end),
+            };
+            Some((corrected.clone(), range))
+        })
+    }
+}
 
 impl TextEditor {
+    /// What was typed where Desk corrected the word under a point of the
+    /// document area, which it selects, for the context menu.
+    pub fn correction_at(&self, x: f64, y: f64) -> Option<String> {
+        self.correction_around(self.spot_at(x, y)?)
+    }
+
+    /// The same, for the word at the cursor.
+    pub fn correction_here(&self) -> Option<String> {
+        self.correction_around(self.selection().ordered().0)
+    }
+
+    fn correction_around(&self, spot: Spot) -> Option<String> {
+        let (corrected, range) = self.state.borrow().correction(spot)?;
+        // What the user selected around the word stays selected.
+        let (start, end) = self.selection().ordered();
+        let inside = start != end && start <= spot && spot <= end;
+        if self.has_selected_objects() || (inside && (start, end) != range.ordered()) {
+            return None;
+        }
+        self.state.borrow_mut().typing = false;
+        self.select(range);
+        Some(corrected.typed)
+    }
+
+    /// Puts back what was typed in place of the correction selected. With
+    /// `never`, Desk learns the word, so that typing leaves it from now on.
+    pub fn change_back(&self, typed: &str, never: bool) {
+        if never {
+            crate::spelling::learn(typed);
+        }
+        self.correct(typed);
+        self.state
+            .borrow_mut()
+            .corrected
+            .retain(|c| c.typed != typed);
+    }
+
     /// Marks the misspelled words and the mistakes of the proofreader,
     /// as the preferences ask (TXT-10, TXT-11).
     pub fn update_squiggles(&self) {

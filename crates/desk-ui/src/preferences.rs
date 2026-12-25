@@ -194,6 +194,9 @@ pub struct Preferences {
     /// Whether the mistakes of the proofreader are marked as they are
     /// typed (TXT-11).
     pub proofread: bool,
+    /// The language that every text is checked in, as a BCP 47 tag; none for
+    /// that of each text (PS-2025).
+    pub spelling_language: Option<String>,
     /// Whether a misspelled word that the dictionary has one suggestion
     /// for is corrected as it is typed (TXT-07).
     pub accept_single_suggestion: bool,
@@ -348,6 +351,7 @@ impl Default for Preferences {
             autocorrect: AutoCorrect::default(),
             check_spelling: true,
             proofread: false,
+            spelling_language: None,
             accept_single_suggestion: false,
             detect_links: true,
             detect_phones: false,
@@ -476,6 +480,11 @@ impl Preferences {
         out.quotes.single = quotes("single-quotes", &Quotes::SINGLE, out.quotes.single);
         out.check_spelling = editing("check-spelling", out.check_spelling);
         out.proofread = editing("proofread", out.proofread);
+        out.spelling_language = file
+            .string(EDITING, "spelling-language")
+            .ok()
+            .map(String::from)
+            .filter(|language| !language.is_empty());
         out.accept_single_suggestion =
             editing("accept-single-suggestion", out.accept_single_suggestion);
         out.detect_links = editing("detect-links", out.detect_links);
@@ -626,6 +635,8 @@ impl Preferences {
         file.set_string(EDITING, "single-quotes", &self.quotes.single.sample());
         file.set_boolean(EDITING, "check-spelling", self.check_spelling);
         file.set_boolean(EDITING, "proofread", self.proofread);
+        let language = self.spelling_language.as_deref().unwrap_or_default();
+        file.set_string(EDITING, "spelling-language", language);
         file.set_boolean(
             EDITING,
             "accept-single-suggestion",
@@ -759,6 +770,11 @@ fn with_store<T>(f: impl FnOnce(&mut Store) -> T) -> T {
         });
         f(store)
     })
+}
+
+/// The language that every text is checked in, which each paragraph asks.
+pub fn spelling_language() -> Option<String> {
+    with_store(|s| s.preferences.spelling_language.clone())
 }
 
 /// The preferences as they are now.
@@ -1950,6 +1966,7 @@ mod tests {
             },
             check_spelling: false,
             proofread: true,
+            spelling_language: Some("pt-BR".into()),
             autocorrect: AutoCorrect {
                 ordinals: false,
                 fractions: true,

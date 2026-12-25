@@ -305,7 +305,7 @@ impl DocumentWindow {
             else {
                 return;
             };
-            this.show_side("inspector", on);
+            this.show_side(on);
         });
         self.actions.add_action(&inspector);
 
