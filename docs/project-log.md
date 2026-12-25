@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Make a text box as tall as its text on sheets and slides (T132) (#609)
+
+##### What this changes
+
+- A text box of Desk Tables and Desk Slides is as tall as its text. Before, longer text went past the bottom of the box.
+- The height changes with the text, with a format and with the width, in the same step of the history. Undo takes back both.
+- The top left corner stays where it is, for a turned box too, and a box inside a group grows as well.
+- Such a box has two handles, on the left and on the right, and Height is off in the Arrange tab.
+- A text box of Desk Writer keeps its height and its eight handles.
+
+##### Inventory rows and decisions
+
+- T132 is done and B-319 is closed.
+- The criteria are AC-30 to AC-33 of `docs/specs/B-169-text-on-every-surface.md`.
+- Six rows of the surveys of Numbers and Keynote are the same now.
+
+##### Decisions assumed
+
+- D-178: the width is that of the box until a side handle changes it. A box of several columns and a placeholder keep their height. A file opens with the heights that it has.
+
+##### How it was tested
+
+- New tests on a page, a sheet and a slide cover typing, Undo and Redo, a narrower box, a bigger font, columns, a turned box, a box in a group, and a file with another height.
+- A test reads the style of a file of another program, and the test of what every format keeps has a box that grows.
+- The automatic review found that the last of some linked boxes still grew. A test with a file that links two boxes failed before the fix.
+- Desk Tables and Desk Slides were seen on the screen: a new box, three lines, and Undo.
+- The unit, widget and file tests of the changed crates pass, and the test of random actions in the three apps.
+
+##### Risk of merging
+
+- Medium. Every change of a sheet or a slide compares the heights of its boxes. A box that no action changed keeps its height.
+
+##### Left undone
+
+- On the list for the next reading on the Mac: whether the width of a new box grows as in Keynote '09, whether a side handle changes the size of the text in Numbers, and what Pages does with the height.
+- Column Break in a text box comes with part 5 of phase C3 (T142, S094). The default text box of a presentation comes with the styles, in part 7 (S087).
+
+##### Records updated
+
+- The specification, the decisions, the inventory, the backlog, the surveys and the list of shared functions.
+
 #### Take less memory for each paragraph (B-320) (#608)
 
 ##### What this changes
