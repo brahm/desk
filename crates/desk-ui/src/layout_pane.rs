@@ -100,38 +100,28 @@ pub(crate) fn layout_width(setup: &PageSetup, layout: &Layout) -> f64 {
         .max(1.0)
 }
 
-/// The gap between the columns of a layout, in points.
-pub fn gap(setup: &PageSetup, layout: &Layout) -> f64 {
-    f64::from(layout.columns.gaps[0]) / f64::from(PARTS) * layout_width(setup, layout)
+/// The gap between columns in text `width` points wide, in points.
+pub fn gap(columns: &Columns, width: f64) -> f64 {
+    f64::from(columns.gaps[0]) / f64::from(PARTS) * width
 }
 
-/// A layout with `count` columns as wide as each other, `gap` points
-/// apart.
-pub fn with_columns(setup: &PageSetup, layout: &Layout, count: u8, gap: f64) -> Layout {
-    let parts = (gap / layout_width(setup, layout)).clamp(0.0, 0.5) * f64::from(PARTS);
-    Layout {
-        columns: Columns::equal(count, parts.round() as u32),
-        ..*layout
-    }
+/// `count` columns as wide as each other, `gap` points apart, in text
+/// `width` points wide.
+pub fn with_columns(count: u8, gap: f64, width: f64) -> Columns {
+    let parts = (gap / width).clamp(0.0, 0.5) * f64::from(PARTS);
+    Columns::equal(count, parts.round() as u32)
 }
 
 /// The width of a column, or the gap after it, set to `points`, as the
-/// table of columns of Pages' Layout inspector sets them: the columns
-/// stop being as wide as each other, and the column after it, or the one
-/// before the last, takes up the difference, keeping at least
-/// [`MIN_COLUMN`] points.
-pub fn set_column(
-    setup: &PageSetup,
-    layout: &Layout,
-    index: usize,
-    gap: bool,
-    points: f64,
-) -> Layout {
-    let width = layout_width(setup, layout);
-    let columns = layout.columns;
+/// table of columns of Pages' Layout inspector sets them, in text `width`
+/// points wide: the columns stop being as wide as each other, and the
+/// column after it, or the one before the last, takes up the difference,
+/// keeping at least [`MIN_COLUMN`] points.
+pub fn set_column(columns: &Columns, width: f64, index: usize, gap: bool, points: f64) -> Columns {
+    let columns = *columns;
     let count = usize::from(columns.count.clamp(1, MAX_COLUMNS as u8));
     if index >= count || (gap && index + 1 >= count) || count < 2 {
-        return *layout;
+        return columns;
     }
     // Uneven, from what the columns are now.
     let spans = columns.spans(width);
@@ -167,10 +157,7 @@ pub fn set_column(
         out.widths[i] = part(widths[i]);
         out.gaps[i] = part(gaps[i]);
     }
-    Layout {
-        columns: out,
-        ..*layout
-    }
+    out
 }
 
 /// The narrowest a column gets, in points.
@@ -222,6 +209,10 @@ pub struct LayoutGroups {
     units: Cell<Units>,
     /// The page setup, layout and section shown.
     shown: RefCell<(PageSetup, Layout, Section)>,
+    /// The width of the text that the columns share, in points.
+    width: Cell<f64>,
+    /// The room between a box and its text, for the text of one.
+    inset: rows::SpinRow,
     updating: Cell<bool>,
     editor: EditorOf,
 }
@@ -286,7 +277,8 @@ impl LayoutGroups {
                 layout_group.add(gap);
             }
         }
-        for row in [&before, &after, &left, &right] {
+        let inset = spin(tr("Inside Margin"), 0.0, 1.0);
+        for row in [&before, &after, &left, &right, &inset] {
             layout_group.add(row);
         }
         let start = rows::ComboRow::builder()
@@ -399,6 +391,8 @@ impl LayoutGroups {
             background,
             units: Cell::new(units),
             shown: RefCell::new(Default::default()),
+            width: Cell::new(1.0),
+            inset,
             updating: Cell::new(false),
             editor,
         });
@@ -458,6 +452,15 @@ impl LayoutGroups {
                 }
             });
         }
+        let weak = Rc::downgrade(self);
+        self.inset.connect_value_notify(move |row| {
+            if let Some(this) = weak.upgrade()
+                && !this.updating.get()
+                && let Some(editor) = (this.editor)()
+            {
+                editor.set_box_inset(tab_stops::from_units(row.value(), this.units.get()));
+            }
+        });
         for (gap, rows) in [(false, &self.widths), (true, &self.gaps)] {
             for (index, row) in rows.iter().enumerate() {
                 let weak = Rc::downgrade(self);
@@ -475,23 +478,18 @@ impl LayoutGroups {
             if let Some(this) = weak.upgrade()
                 && !this.updating.get()
             {
-                if !row.is_active() {
+                let (_, shown, _) = *this.shown.borrow();
+                let (columns, width) = (shown.columns, this.width.get());
+                let columns = if row.is_active() {
+                    // Equal again, with the gap shown.
+                    with_columns(columns.count, gap(&columns, width), width)
+                } else {
                     // Uneven, but as wide as before until a width changes.
-                    let (setup, shown, _) = *this.shown.borrow();
-                    let layout = set_column(&setup, &shown, 0, false, {
-                        let spans = shown.columns.spans(layout_width(&setup, &shown));
-                        spans.first().map_or(0.0, |s| s.1)
-                    });
-                    if let Some(editor) = (this.editor)() {
-                        editor.set_layout("Layout", layout);
-                    }
-                    return;
-                }
-                // Equal again, with the gap shown.
-                let (setup, shown, _) = *this.shown.borrow();
-                let layout = with_columns(&setup, &shown, shown.columns.count, gap(&setup, &shown));
+                    let first = columns.spans(width).first().map_or(0.0, |s| s.1);
+                    set_column(&columns, width, 0, false, first)
+                };
                 if let Some(editor) = (this.editor)() {
-                    editor.set_layout("Layout", layout);
+                    editor.set_layout("Layout", Layout { columns, ..shown });
                 }
             }
         });
@@ -579,6 +577,7 @@ impl LayoutGroups {
             &self.margin_bottom,
             &self.margin_left,
             &self.margin_right,
+            &self.inset,
         ] {
             tab_stops::set_units(row, units, 0.0, 1584.0);
         }
@@ -609,6 +608,19 @@ impl LayoutGroups {
         }
         self.background
             .show(format.background.as_ref(), desk_model::Rgba::WHITE);
+        // A box has columns and an inside margin. A header, a note and a
+        // cell have neither.
+        self.layout_group
+            .set_visible(format.columns_width.is_some());
+        self.width.set(format.columns_width.unwrap_or(1.0));
+        for row in [&self.before, &self.after, &self.left, &self.right] {
+            row.set_visible(format.inset.is_none());
+        }
+        self.inset.set_visible(format.inset.is_some());
+        let inset = tab_stops::in_units(format.inset.unwrap_or_default(), self.units.get());
+        if (self.inset.value() - inset).abs() > 0.001 {
+            self.inset.set_value(inset);
+        }
         self.updating.set(false);
         self.show_structure(format.setup, format.layout, format.section);
     }
@@ -617,6 +629,7 @@ impl LayoutGroups {
         *self.shown.borrow_mut() = (setup, layout, section);
         self.updating.set(true);
         let units = self.units.get();
+        let width = self.width.get();
         let set = |row: &rows::SpinRow, value: f64| {
             if (row.value() - value).abs() > 0.001 {
                 row.set_value(value);
@@ -659,7 +672,7 @@ impl LayoutGroups {
         set(&self.columns, f64::from(layout.columns.count));
         set(
             &self.gap,
-            tab_stops::in_units(Length::from_pt(gap(&setup, &layout)), units),
+            tab_stops::in_units(Length::from_pt(gap(&layout.columns, width)), units),
         );
         let count = usize::from(layout.columns.count.max(1));
         let uneven = count > 1 && !layout.columns.equal;
@@ -669,7 +682,7 @@ impl LayoutGroups {
         self.equal.set_sensitive(count > 1);
         self.gap.set_sensitive(count > 1);
         rows::Row::show(&self.gap, !uneven);
-        let spans = layout.columns.spans(layout_width(&setup, &layout));
+        let spans = layout.columns.spans(width);
         for (i, row) in self.widths.iter().enumerate() {
             rows::Row::show(row, uneven && i < count);
             if let Some((_, w)) = spans.get(i) {
@@ -756,6 +769,7 @@ impl LayoutGroups {
     fn layout_changed(&self) {
         let (setup, shown, _) = *self.shown.borrow();
         let units = self.units.get();
+        let width = self.width.get();
         let length = |row: &rows::SpinRow| tab_stops::from_units(row.value(), units);
         let margins = Layout {
             before: length(&self.before),
@@ -765,14 +779,21 @@ impl LayoutGroups {
             ..shown
         };
         let count = self.columns.value().round() as u8;
-        let gap_changed =
-            (tab_stops::from_units(self.gap.value(), units).to_pt() - gap(&setup, &shown)).abs()
-                > 0.01;
+        let new_gap = length(&self.gap).to_pt();
+        let gap_changed = (new_gap - gap(&shown.columns, width)).abs() > 0.01;
         // Uneven columns stay as they are until their number or gap
         // changes.
         let layout = if count != shown.columns.count || gap_changed {
-            let gap = tab_stops::from_units(self.gap.value(), units).to_pt();
-            with_columns(&setup, &margins, count, gap)
+            // New margins change the width that the gap is a part of.
+            let width = if margins == shown {
+                width
+            } else {
+                layout_width(&setup, &margins)
+            };
+            Layout {
+                columns: with_columns(count, new_gap, width),
+                ..margins
+            }
         } else {
             margins
         };
@@ -792,9 +813,12 @@ impl LayoutGroups {
     /// A column or the gap after it changed width in the table of
     /// columns.
     fn column_changed(&self, index: usize, gap: bool, value: f64) {
-        let (setup, shown, _) = *self.shown.borrow();
+        let (_, shown, _) = *self.shown.borrow();
         let points = tab_stops::from_units(value, self.units.get()).to_pt();
-        let layout = set_column(&setup, &shown, index, gap, points);
+        let layout = Layout {
+            columns: set_column(&shown.columns, self.width.get(), index, gap, points),
+            ..shown
+        };
         if layout != shown
             && let Some(editor) = (self.editor)()
         {
@@ -834,24 +858,23 @@ mod tests {
 
     #[test]
     fn est_07_a_column_wider_makes_the_next_one_narrower() {
-        let setup = PageSetup::a4();
-        let three = with_columns(&setup, &Layout::default(), 3, 12.0);
-        let width = layout_width(&setup, &three);
-        let before = three.columns.spans(width);
-        let wider = set_column(&setup, &three, 0, false, before[0].1 + 30.0);
-        assert!(!wider.columns.equal);
-        let after = wider.columns.spans(width);
+        let width = 451.0;
+        let three = with_columns(3, 12.0, width);
+        let before = three.spans(width);
+        let wider = set_column(&three, width, 0, false, before[0].1 + 30.0);
+        assert!(!wider.equal);
+        let after = wider.spans(width);
         assert!((after[0].1 - before[0].1 - 30.0).abs() < 0.01);
         assert!((after[1].1 - before[1].1 + 30.0).abs() < 0.01);
         assert!((after[2].1 - before[2].1).abs() < 0.01);
         // The last column takes from the one before it.
-        let last = set_column(&setup, &three, 2, false, before[2].1 + 10.0);
-        let spans = last.columns.spans(width);
+        let last = set_column(&three, width, 2, false, before[2].1 + 10.0);
+        let spans = last.spans(width);
         assert!((spans[1].1 - before[1].1 + 10.0).abs() < 0.01);
         // A wider gap makes the next column narrower, and no column gets
         // narrower than the least.
-        let gap = set_column(&setup, &three, 0, true, 10_000.0);
-        let spans = gap.columns.spans(width);
+        let gap = set_column(&three, width, 0, true, 10_000.0);
+        let spans = gap.spans(width);
         assert!((spans[1].1 - MIN_COLUMN).abs() < 0.01);
         assert!((spans[2].0 + spans[2].1 - width).abs() < 0.01);
     }
@@ -872,11 +895,11 @@ mod tests {
 
     #[test]
     fn est_07_columns_keep_the_gap_in_points() {
-        let setup = PageSetup::default();
-        let layout = with_columns(&setup, &Layout::default(), 3, 18.0);
-        assert_eq!(layout.columns.count, 3);
-        assert!((gap(&setup, &layout) - 18.0).abs() < 0.01);
-        let spans = layout.columns.spans(layout_width(&setup, &layout));
+        let width = 451.0;
+        let columns = with_columns(3, 18.0, width);
+        assert_eq!(columns.count, 3);
+        assert!((gap(&columns, width) - 18.0).abs() < 0.01);
+        let spans = columns.spans(width);
         assert!((spans[1].0 - spans[0].1 - 18.0).abs() < 0.01);
     }
 

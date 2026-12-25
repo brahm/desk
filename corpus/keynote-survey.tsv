@@ -118,7 +118,7 @@ KS-0081	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/
 KS-0082	Edit	Start Dictation…	-	Out	S077	-	-	-	out	rule	-	-
 KS-0083	Edit	Emoji & Symbols	Globe	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.)	same	test	-	B-169 AC-28
 KS-0084	Insert	Line Break	-	In	KTXT-12 S063	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
-KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	Search Commands > Column Break	moved	test	-	B-125-text-panes AC-22; the mockup of the Insert menu does not draw it. Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	The Table button and Insert > Table put one kind of table	planned	rule	-	-
 KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button opens six chart styles	planned	rule	-	-
 KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	same	test	-	B-169 AC-30
@@ -334,13 +334,13 @@ KS-0297	Format: text	Style: Bold, Italic, Underline, Strikethrough	-	In	KTXT-02 
 KS-0298	Format: text	Style: the gear of the advanced options (character spacing, baseline, capitalization, ligatures, outline, shadow, background colour)	-	In	KTXT-02 KXVI-22 S067 S069 S070 S066	added	C3	Text tab > Font > Advanced Options; Text tab > More has Outline, Text Shadow and Emphasis Marks	planned	rule	-	The popover of the gear was not opened in Keynote; it is the one of Pages and Numbers
 KS-0299	Format: text	Style: Character Styles, None at first	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	planned	rule	-	-
 KS-0300	Format: text	Style: Text Color, a menu of colour, gradient and image fill with a well	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Font > Fill, Text Color and Ready Fills	planned	rule	-	-
-KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left	planned	rule	-	-
+KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left	same	test	-	s088_t140_the_alignment_and_the_spacing_of_a_text_show
 KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	Style tab > Alignment > Indent	same	test	-	B-125-text-panes AC-5 and AC-6 (D-180)
-KS-0303	Format: text	Style: vertical alignment, Top, Middle, Bottom	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
+KS-0303	Format: text	Style: vertical alignment, Top, Middle, Bottom	-	In	KTXT-07 S088	mapped	C3	Text tab > Text Box > Vertical Alignment: Top, Middle, Bottom	moved	test	-	A menu and not three buttons, as mockup slides/14 draws it
 KS-0304	Format: text	Style: Spacing, with the menu Lines and its value, Before Paragraph, After Paragraph	-	In	KTXT-07 S088	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
 KS-0305	Format: text	Style: Bullets & Lists, with the list style None, the kind No Bullets, and Indent of the bullet and of the text	-	In	KTXT-04 KXVI-19 S083 S092	added	C3	Text tab > Bullets & Numbering > List	planned	rule	-	-
-KS-0306	Format: text	Layout: Columns, a counter with its detail	-	In	KTXT-08 S094	mapped	C3	Format > Columns > 1 to 4 Columns, in Search Commands	planned	rule	-	-
-KS-0307	Format: text	Layout: Text Inset	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
+KS-0306	Format: text	Layout: Columns, a counter with its detail	-	In	KTXT-08 S094	mapped	C3	Layout tab > Layout > Columns, with Equal Column Width and a row for each width and each gap; Text tab > Text Box > Columns	same	test	-	B-125-text-panes AC-20 and AC-21
+KS-0307	Format: text	Layout: Text Inset	-	In	KTXT-07 S088	mapped	C3	Layout tab > Layout > Inside Margin; Text tab > Text Box > Inside Margin	same	test	-	B-125-text-panes AC-23
 KS-0308	Format: text	Layout: Indents (First, Left, Right)	-	In	KTXT-07 S089	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
 KS-0309	Format: text	Layout: Tabs (Default Spacing and the table of stops)	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops: Add Tab Stop, Default Tabs, Decimal Character and a row for each stop	same	test	-	B-125-text-panes AC-10 and AC-11
 KS-0310	Format: text	Layout: Paragraph Borders, with the kind of line, colour, width, positions, Border Offset and Rounded Corners	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
@@ -981,8 +981,8 @@ KS-0944	Guide: text	Create and use character styles	-	In	KXVI-18 S082	added	C3	-
 KS-0945	Guide: text	Format dashes and quotation marks	-	In	KTXT-10 S074	mapped	C3	-	planned	rule	-	-
 KS-0946	Guide: text	Format Chinese, Japanese, or Korean text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
 KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops > Add Tab Stop	same	test	-	B-125-text-panes AC-10
-KS-0948	Guide: text	Align text; Adjust line spacing	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
-KS-0949	Guide: text	Format text into columns	-	In	KTXT-08 S094	mapped	C3	-	planned	rule	-	-
+KS-0948	Guide: text	Align text; Adjust line spacing	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment and Spacing	same	test	-	B-125-text-panes AC-4
+KS-0949	Guide: text	Format text into columns	-	In	KTXT-08 S094	mapped	C3	Layout tab > Layout > Columns	same	test	-	B-125-text-panes AC-20
 KS-0950	Guide: text	Format lists	-	In	KTXT-04 KXVI-19 KXVI-29 S091 S092 S093 S083	added	C3	-	planned	rule	-	-
 KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	-	planned	rule	-	The text background of the Text tab
 KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert > Equation…	same	test	-	W104

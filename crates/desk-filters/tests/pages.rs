@@ -1191,7 +1191,7 @@ fn obj_04_obj_07_obj_16_obj_37_obj_39_masks_adjustments_text_layout_and_effects_
     let ObjectKind::TextBox(text_box) = &objects[0].kind else {
         panic!("{:?}", objects[0])
     };
-    assert_eq!(text_box.columns, 2);
+    assert_eq!((text_box.columns.count, text_box.columns.equal), (2, true));
     assert_eq!(text_box.vertical, VerticalAlignment::Middle);
     // A shadow down and to the right, and opacity.
     let (_, objects) = fixture_objects("obj-37-38-39-effects.pages");

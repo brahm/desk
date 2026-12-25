@@ -17,6 +17,7 @@ use crate::Rgba;
 use crate::format::BorderStyle;
 use crate::id::NodeId;
 use crate::picture::Picture;
+use crate::section::Columns;
 use crate::text::Paragraph;
 use crate::units::Length;
 
@@ -824,6 +825,21 @@ impl Object {
         }
     }
 
+    /// How far in from its sides its text starts: the inset, and in a shape
+    /// what its stroke covers too, in points.
+    pub fn text_inset(&self) -> f64 {
+        let stroke = match (&self.kind, &self.style.stroke) {
+            (ObjectKind::Shape(_), Some(stroke)) => stroke.width.to_pt() / 2.0,
+            _ => 0.0,
+        };
+        self.text_box().map_or(0.0, |text| text.inset.to_pt()) + stroke
+    }
+
+    /// How wide its text is, all its columns together, in points.
+    pub fn text_width(&self) -> f64 {
+        (self.frame.width.to_pt() - 2.0 * self.text_inset()).max(1.0)
+    }
+
     /// Its text, to change it.
     pub fn text_box_mut(&mut self) -> Option<&mut TextBox> {
         let holds = self.holds_text();
@@ -1221,10 +1237,9 @@ pub struct TextBox {
     /// Where the text sits in the frame, from top to bottom, when it
     /// does not fill it.
     pub vertical: VerticalAlignment,
-    /// How many columns the text flows through, from 1.
-    pub columns: u8,
-    /// The room between two columns.
-    pub column_gap: Length,
+    /// The columns that the text flows through, in parts of the width of
+    /// the text ([`Object::text_width`]).
+    pub columns: Columns,
     /// The text box that the text goes on in when it does not fit, as
     /// linked text boxes of Pages (OBJ-13). The text of linked boxes is
     /// all in the first of them; the paragraphs of the others are left
@@ -1257,8 +1272,7 @@ impl TextBox {
             paragraphs,
             inset,
             vertical: VerticalAlignment::Top,
-            columns: 1,
-            column_gap: Length::from_points(18),
+            columns: Columns::ONE,
             next: None,
             thread: false,
             grows: false,
@@ -1274,7 +1288,7 @@ impl crate::Document {
     pub fn grows(&self, object: &Object) -> bool {
         (self.is_spreadsheet() || self.is_presentation())
             && matches!(&object.kind, ObjectKind::TextBox(text)
-                if text.grows && text.columns <= 1 && text.next.is_none())
+                if text.grows && text.columns.count <= 1 && text.next.is_none())
             && !self.objects().boxes_before().contains_key(&object.id)
     }
 }
@@ -1290,9 +1304,6 @@ pub enum VerticalAlignment {
     /// At the bottom.
     Bottom,
 }
-
-/// The most columns a text box has, as Pages allows.
-pub const MAX_TEXT_BOX_COLUMNS: u8 = 10;
 
 /// A rectangle on the page, from its top left corner.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

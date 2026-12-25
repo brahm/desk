@@ -1398,8 +1398,7 @@ pub const SHARED: &[Command] = &[
         .needs(Pages),
     Command::menu("win.insert-column-break", n_("_Column Break"))
         .named(n_("Insert column break"))
-        .when(When::InText)
-        .needs(Pages),
+        .when(When::OnPage),
     Command::menu("win.insert-layout-break", n_("_Layout Break"))
         .named(n_("Insert layout break"))
         .needs(Pages),

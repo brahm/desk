@@ -876,7 +876,11 @@ fn obj_01_objects_move_with_their_paragraph() {
 }
 
 /// A document with a text box of many words, as the text box asks.
-fn with_text_box(columns: u8, vertical: desk_model::VerticalAlignment, words: usize) -> Document {
+fn with_text_box(
+    columns: desk_model::Columns,
+    vertical: desk_model::VerticalAlignment,
+    words: usize,
+) -> Document {
     use desk_model::{Frame, Object, ObjectKind, ParaAttrs, Paragraph, Run, TextBox};
     let mut document = Document::new_word_processing();
     document
@@ -905,37 +909,54 @@ fn with_text_box(columns: u8, vertical: desk_model::VerticalAlignment, words: us
     document
 }
 
+/// Two columns as wide as each other.
+fn two() -> Columns {
+    Columns::equal(2, Columns::DEFAULT_GAP)
+}
+
 #[test]
 fn obj_13_obj_16_fmt_13_fmt_19_text_boxes_flow_through_columns_and_sit_where_asked() {
     use desk_model::VerticalAlignment;
     let mut system = TextSystem::new();
     // Enough text to fill one column and go on in the next.
-    let layout = paginate(&with_text_box(2, VerticalAlignment::Top, 150), &mut system);
+    let layout = paginate(
+        &with_text_box(two(), VerticalAlignment::Top, 150),
+        &mut system,
+    );
     let lines = &layout.pages[0].objects[0].lines;
     let lefts: Vec<f32> = lines.iter().map(|l| l.origin.0).collect();
-    // Two columns of (290 - 18) / 2 = 136 points, 154 apart.
+    // Two columns of (290 - 14.5) / 2 = 137.75 points, 152.25 apart.
     assert!(
-        lefts.contains(&105.0) && lefts.contains(&259.0),
+        lefts.contains(&105.0) && lefts.contains(&257.25),
         "{lefts:?}"
     );
-    let second = lines.iter().find(|l| l.origin.0 == 259.0).unwrap();
+    let second = lines.iter().find(|l| l.origin.0 == 257.25).unwrap();
     assert!((second.top() - 105.0).abs() < 0.01);
     assert!(
         lines
             .iter()
-            .all(|l| l.bottom() <= 295.01 || l.origin.0 == 259.0)
+            .all(|l| l.bottom() <= 295.01 || l.origin.0 == 257.25)
     );
     // A short text in the middle and at the bottom of the box.
-    let top = paginate(&with_text_box(1, VerticalAlignment::Top, 3), &mut system);
+    let top = paginate(
+        &with_text_box(Columns::ONE, VerticalAlignment::Top, 3),
+        &mut system,
+    );
     let line = &top.pages[0].objects[0].lines[0];
     assert!((line.top() - 105.0).abs() < 0.01);
     // Pages centers the text from the top of its first line to the
     // baseline of its last (FMT-19).
     let block = line.baseline() - line.top();
-    let middle = paginate(&with_text_box(1, VerticalAlignment::Middle, 3), &mut system);
+    let middle = paginate(
+        &with_text_box(Columns::ONE, VerticalAlignment::Middle, 3),
+        &mut system,
+    );
     let line = &middle.pages[0].objects[0].lines[0];
     assert!((line.top() - (105.0 + (190.0 - block) / 2.0)).abs() < 0.01);
-    let bottom = paginate(&with_text_box(1, VerticalAlignment::Bottom, 3), &mut system);
+    let bottom = paginate(
+        &with_text_box(Columns::ONE, VerticalAlignment::Bottom, 3),
+        &mut system,
+    );
     let line = &bottom.pages[0].objects[0].lines[0];
     assert!((line.bottom() - 295.0).abs() < 0.01);
 }
@@ -968,7 +989,7 @@ fn fmt_21_text_out_of_the_body_has_its_borders() {
     let mut system = TextSystem::new();
     // The lines of the three paragraphs in each place.
     let mut laid = |sides: BorderSides| {
-        let mut document = with_text_box(1, desk_model::VerticalAlignment::Top, 1);
+        let mut document = with_text_box(Columns::ONE, desk_model::VerticalAlignment::Top, 1);
         let mut boxed = document.objects().iter().next().unwrap().clone();
         document
             .transact("Lines", |edit| {
@@ -1029,7 +1050,7 @@ fn fmt_21_text_out_of_the_body_has_its_borders() {
 #[test]
 fn obj_15_text_goes_on_in_linked_boxes() {
     let mut system = TextSystem::new();
-    let mut document = with_text_box(1, desk_model::VerticalAlignment::Top, 150);
+    let mut document = with_text_box(Columns::ONE, desk_model::VerticalAlignment::Top, 150);
     let first = document.objects().iter().next().unwrap().id;
     document
         .transact("Link", |edit| {
@@ -1098,6 +1119,55 @@ fn obj_12_fmt_13_text_sits_in_the_middle_of_a_shape_on_the_left() {
         left >= chord_left && left < chord_left + 12.0,
         "{left} {chord_left}"
     );
+}
+
+/// B-125-text-panes AC-21 (T142): the text of a shape goes through its
+/// columns, each inside the outline, and what does not fit does not show.
+#[test]
+fn t142_the_text_of_an_oval_goes_through_its_columns() {
+    use desk_model::{Frame, Object, ParaAttrs, Paragraph, Run, TextBox};
+    let mut system = TextSystem::new();
+    let mut lay_out = |words: usize| {
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Oval", |edit| {
+                let style = edit.document().styles().default_paragraph();
+                let runs = [Run::new(&"word ".repeat(words))];
+                let paragraph =
+                    Paragraph::from_runs(edit.new_id(), style, ParaAttrs::default(), runs)?;
+                let mut text = TextBox::in_shape(Arc::from([paragraph]));
+                text.columns = two();
+                let mut object = Object::new(
+                    edit.new_id(),
+                    desk_model::Shape::Ellipse.into(),
+                    Frame::from_pt(100.0, 100.0, 400.0, 200.0),
+                );
+                object.text = Some(text);
+                object.wrap = desk_model::Wrap::Through;
+                edit.add_object(object)
+            })
+            .unwrap();
+        let layout = paginate(&document, &mut system);
+        layout.pages[0].objects[0].lines.clone()
+    };
+    for words in [70, 400] {
+        let lines = lay_out(words);
+        let left_of = |l: &desk_layout::PlacedLine| l.origin.0 + l.line.x;
+        let (first, second): (Vec<_>, Vec<_>) = lines.iter().partition(|l| left_of(l) < 300.0);
+        assert!(!first.is_empty() && !second.is_empty(), "{words}");
+        for line in &lines {
+            let (left, right) = (left_of(line), left_of(line) + line.line.width);
+            // Its column, and the oval at the top and at the bottom of it.
+            assert!(right <= 300.0 || left >= 300.0, "{left} {right}");
+            for y in [line.top(), line.bottom()] {
+                let half = 200.0 * (1.0 - ((y - 200.0) / 100.0).powi(2)).max(0.0).sqrt();
+                assert!(left >= 299.5 - half && right <= 300.5 + half + 4.0, "{y}");
+            }
+        }
+        let bottom = first.iter().map(|l| l.bottom()).fold(0.0, f32::max);
+        assert!(words == 70 || bottom > 250.0, "{bottom}");
+        assert!(second[0].top() < 150.0, "{}", second[0].top());
+    }
 }
 
 #[test]
@@ -1919,7 +1989,7 @@ fn b_074_stories_join_their_paragraphs_without_deletions() {
     // "three" ends with the mark of the note.
     assert_eq!(ranges, [0..4, 0..3, 0..paragraphs[2].len()]);
     // A text box with them.
-    let mut boxed = with_text_box(1, desk_model::VerticalAlignment::Top, 1);
+    let mut boxed = with_text_box(Columns::ONE, desk_model::VerticalAlignment::Top, 1);
     boxed
         .transact("Text", |edit| {
             let gone = edit.add_change(ChangeKind::Deletion, "Bo", None)?;

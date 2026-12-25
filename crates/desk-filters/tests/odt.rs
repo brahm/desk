@@ -2263,6 +2263,7 @@ fn with_objects() -> Document {
                 [Run::new("In an oval")],
             )?;
             let mut inside = TextBox::in_shape(Arc::from([typed]));
+            inside.columns = desk_model::Columns::equal(2, 40_000);
             inside.vertical = desk_model::VerticalAlignment::Bottom;
             inside.inset = Length::from_points(2);
             ellipse.text = Some(inside);
@@ -2327,8 +2328,13 @@ fn with_objects() -> Document {
             )?;
             let mut text_box = TextBox::new(Arc::from([paragraph]), Length::from_points(4));
             text_box.vertical = desk_model::VerticalAlignment::Middle;
-            text_box.columns = 2;
-            text_box.column_gap = Length::from_points(9);
+            // One column 40 points wide and one of 63, 9 apart.
+            text_box.columns = desk_model::Columns {
+                equal: false,
+                ..desk_model::Columns::equal(2, 0)
+            };
+            text_box.columns.widths[..2].copy_from_slice(&[357_143, 562_500]);
+            text_box.columns.gaps[0] = 80_357;
             let mut text = Object::new(
                 edit.new_id(),
                 ObjectKind::TextBox(text_box),
@@ -2456,14 +2462,19 @@ fn objects(document: &Document) -> Vec<String> {
             desk_model::Anchor::Master(..) => "on the master".to_owned(),
             desk_model::Anchor::Sheet(_) => "on a sheet".to_owned(),
         };
+        // The columns to a tenth of a point.
+        let columns = |t: &desk_model::TextBox| {
+            let spans = t.columns.spans(100.0);
+            let spans = spans.iter().map(|&(x, w)| (x.round(), w.round()));
+            format!("{:?} {}", spans.collect::<Vec<_>>(), t.columns.equal)
+        };
         let kind = match &o.kind {
             desk_model::ObjectKind::TextBox(t) => format!(
-                "text {:?} inset {:?} {:?} columns {} gap {:?} next {:?}",
+                "text {:?} inset {:?} {:?} columns {} next {:?}",
                 t.paragraphs.iter().map(|p| p.text()).collect::<Vec<_>>(),
                 t.inset,
                 t.vertical,
-                t.columns,
-                t.column_gap,
+                columns(t),
                 t.next.map(index),
             ),
             desk_model::ObjectKind::Group(g) => {
@@ -2480,7 +2491,7 @@ fn objects(document: &Document) -> Vec<String> {
                 t.paragraphs.iter().map(|p| p.text()).collect::<Vec<_>>(),
                 t.inset,
                 t.vertical,
-                t.columns,
+                columns(&t),
             )
         });
         let kind = format!("{kind} {text:?}");

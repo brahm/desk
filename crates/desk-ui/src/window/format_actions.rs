@@ -373,7 +373,7 @@ impl DocumentWindow {
         // only Update of the Inspector in sight needs them.
         let overridden =
             format.style.is_some() && self.split.shows_sidebar() && editor.overrides().paragraph;
-        self.inspector.text().show(format, character, overridden);
+        self.inspector.show_styles(format, character, overridden);
         let info: Option<ObjectInfo> = editor
             .has_selected_objects()
             .then(|| editor.object_info())

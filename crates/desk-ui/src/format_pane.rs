@@ -84,6 +84,9 @@ pub struct TextFormat {
     /// The character style, a row of the Font group (STY-02).
     character_row: rows::ActionRow,
     character_button: gtk::MenuButton,
+    /// The name of the character style in a row that opens its menu, as
+    /// the Text tab of an object has it.
+    character_label: Option<gtk::Label>,
     /// The character styles after none, as the items of its menu.
     character_ids: RefCell<Vec<Option<StyleId>>>,
     character_names: RefCell<Vec<String>>,
@@ -97,14 +100,27 @@ pub struct TextFormat {
 impl TextFormat {
     /// The parts for the editor of a window.
     pub fn new() -> Rc<Self> {
+        Self::with(false)
+    }
+
+    /// The styles of the text of selected objects, for their Text tab: the
+    /// paragraph style in a group with a title, and the character style in
+    /// a row that opens its menu.
+    pub fn for_objects() -> Rc<Self> {
+        Self::with(true)
+    }
+
+    fn with(objects: bool) -> Rc<Self> {
         let style_menu = gio::Menu::new();
         let style_button = gtk::MenuButton::builder()
             .menu_model(&styles_popover_menu(PARAGRAPH_HEADER, &style_menu))
             .icon_name("go-next-symbolic")
             .tooltip_text(tr("Paragraph Styles"))
             .valign(gtk::Align::Center)
-            .css_classes(["flat"])
             .build();
+        if !objects {
+            style_button.add_css_class("flat");
+        }
         add_styles_header(
             &style_button,
             PARAGRAPH_HEADER,
@@ -139,6 +155,9 @@ impl TextFormat {
         style_row.add_suffix(&update);
         style_row.add_suffix(&style_button);
         let header = rows::Group::new();
+        if objects {
+            header.set_title(&tr("Paragraph Style"));
+        }
         header.add(&style_row);
 
         let character_menu = gio::Menu::new();
@@ -158,6 +177,25 @@ impl TextFormat {
             .title(tr("Character Style"))
             .build();
         character_row.add_suffix(&character_button);
+        let character_label = objects.then(|| {
+            // A value, and not the bold label of a button.
+            let weight = gtk::pango::AttrList::new();
+            weight.insert(gtk::pango::AttrInt::new_weight(gtk::pango::Weight::Normal));
+            let label = gtk::Label::builder()
+                .label(tr("None"))
+                .ellipsize(gtk::pango::EllipsizeMode::End)
+                .max_width_chars(16)
+                .css_classes(["dimmed"])
+                .attributes(&weight)
+                .build();
+            let arrow = gtk::Image::from_icon_name("go-next-symbolic");
+            let value = gtk::Box::builder().spacing(6).build();
+            value.append(&label);
+            value.append(&arrow);
+            character_button.set_child(Some(&value));
+            character_button.add_css_class("flat");
+            label
+        });
 
         let link = gtk::MenuButton::builder()
             .icon_name("desk-link-symbolic")
@@ -182,6 +220,7 @@ impl TextFormat {
             update,
             character_row,
             character_button,
+            character_label,
             character_ids: RefCell::new(Vec::new()),
             character_names: RefCell::new(Vec::new()),
             character_menu,
@@ -298,8 +337,35 @@ impl TextFormat {
         let name = usize::try_from(self.character_index(character))
             .ok()
             .and_then(|i| self.character_names.borrow().get(i).cloned());
-        self.character_button
-            .set_label(&name.unwrap_or_else(|| tr("None")));
+        let name = name.unwrap_or_else(|| tr("None"));
+        match &self.character_label {
+            Some(label) => label.set_label(&name),
+            None => self.character_button.set_label(&name),
+        }
+    }
+
+    /// The names of the two styles, whether Update is there, and whether
+    /// the rows are on.
+    #[cfg(test)]
+    pub fn shown(&self) -> (String, String, bool, bool, bool) {
+        let character = match &self.character_label {
+            Some(label) => label.label().to_string(),
+            None => self.character_button.label().unwrap_or_default().into(),
+        };
+        (
+            self.style_row.title().into(),
+            character,
+            self.update.get_visible(),
+            self.header.get_sensitive(),
+            self.character_row.is_sensitive(),
+        )
+    }
+
+    /// Turns the rows off while every selected object is locked, and that
+    /// of the character style while they have no text.
+    pub fn set_editable(&self, editable: bool, has_text: bool) {
+        self.header.set_sensitive(editable);
+        self.character_row.set_sensitive(editable && has_text);
     }
 }
 

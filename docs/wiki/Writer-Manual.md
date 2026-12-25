@@ -322,7 +322,7 @@ Start a line with a number and a full stop, a letter, or a hyphen, then type a s
 
 ### Columns
 
-The *Layout* tab sets the number of columns, their widths and the space between them, for the section or only for the selected paragraphs. Columns of selected paragraphs are balanced when text follows them. *Insert › Break › Column Break* moves the text after the cursor to the next column.
+The *Layout* tab sets the number of columns, their widths and the space between them, for the section or only for the selected paragraphs. Columns of selected paragraphs are balanced when text follows them. *Insert › Break › Column Break* moves the text after the cursor to the next column. While you edit the text of a shape or a text box, the tab sets the columns and the *Inside Margin* of that box.
 
 ### Text boxes and linked text
 

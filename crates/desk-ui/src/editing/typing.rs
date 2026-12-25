@@ -332,7 +332,10 @@ impl TextEditor {
     /// paragraph splits there, and the text after the break starts a
     /// page, a column, a layout or a section.
     pub fn insert_break(&self, kind: BreakKind) {
-        if self.is_page_layout() {
+        // The text of a box has columns to break, and no pages.
+        let in_box = matches!(self.story(), Some(desk_model::Story::TextBox(_)));
+        let in_columns = in_box && kind == BreakKind::Column;
+        if self.is_page_layout() && !in_columns {
             // A page layout document has pages, not text to break: a
             // page break adds a page (INT-03).
             if kind == BreakKind::Page {
@@ -340,7 +343,7 @@ impl TextEditor {
             }
             return;
         }
-        if self.story().is_some() {
+        if self.story().is_some() && !in_columns {
             // Not in headers, footers and notes, as in Pages.
             return;
         }

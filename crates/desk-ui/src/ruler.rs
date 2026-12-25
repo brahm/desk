@@ -182,7 +182,11 @@ impl Ruler {
         {
             let mut state = self.state.borrow_mut();
             state.setup = setup;
-            state.layout = layout;
+            // The body alone has edges to drag.
+            state.layout = match text {
+                RulerText::Body => layout,
+                _ => desk_model::Layout::default(),
+            };
             // The indents and tabs of vertical text run down the page,
             // which the horizontal ruler does not measure: it shows the
             // paper and its margins (W071).
@@ -638,14 +642,11 @@ impl Ruler {
                     } else {
                         start
                     };
-                    let layout = crate::layout_pane::set_column(
-                        &setup,
-                        &layout,
-                        index,
-                        false,
-                        drag.position - start,
-                    );
-                    editor.set_layout(&tr("Columns"), layout);
+                    let width = crate::layout_pane::layout_width(&setup, &layout);
+                    let end = drag.position - start;
+                    let columns =
+                        crate::layout_pane::set_column(&layout.columns, width, index, false, end);
+                    editor.set_layout(&tr("Columns"), desk_model::Layout { columns, ..layout });
                     return;
                 }
                 (Some(Marker::ColumnStart(index)), true) => {
@@ -660,14 +661,16 @@ impl Ruler {
                     else {
                         return;
                     };
-                    let layout = crate::layout_pane::set_column(
-                        &setup,
-                        &layout,
+                    let width = crate::layout_pane::layout_width(&setup, &layout);
+                    let gap = drag.position - end;
+                    let columns = crate::layout_pane::set_column(
+                        &layout.columns,
+                        width,
                         index - 1,
                         true,
-                        drag.position - end,
+                        gap,
                     );
-                    editor.set_layout(&tr("Columns"), layout);
+                    editor.set_layout(&tr("Columns"), desk_model::Layout { columns, ..layout });
                     return;
                 }
                 (Some(Marker::Right), true) => {

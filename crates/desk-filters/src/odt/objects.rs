@@ -15,9 +15,9 @@ use std::sync::Arc;
 
 use desk_model::{
     Anchor, BorderStyle, ConnectionKind, Document, FIELD_CHARACTER, Field, Fill, Frame, ImageFill,
-    Length, MAX_TEXT_BOX_COLUMNS, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE,
-    PageSetup, PageTemplate, PageTemplates, ParaAttrs, Paragraph, PathSegment, Placeholder,
-    PlaceholderKind, Repeat, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
+    Length, Media, Model3d, NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PageSetup, PageTemplate,
+    PageTemplates, ParaAttrs, Paragraph, PathSegment, Placeholder, PlaceholderKind, Repeat, Shape,
+    Stroke, TextBox, VerticalAlignment, Wrap,
 };
 use desk_odf as odf;
 
@@ -114,8 +114,7 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             vertical_rel,
             textarea_vertical_align,
             auto_grow_height,
-            column_count,
-            column_gap
+            columns
         );
     }
     out
@@ -1843,12 +1842,6 @@ fn import_one(
             Some("bottom") => VerticalAlignment::Bottom,
             _ => VerticalAlignment::Top,
         };
-        if let Some(count) = g.column_count {
-            text.columns = count.clamp(1, u32::from(MAX_TEXT_BOX_COLUMNS)) as u8;
-        }
-        if let Some(gap) = g.column_gap {
-            text.column_gap = length(gap);
-        }
         // Not a placeholder, which keeps the size that its layout has.
         text.grows = g.auto_grow_height == Some(true) && object.placeholder.is_none();
     }
@@ -2040,18 +2033,19 @@ fn import_one(
         if let Some(padding) = g.padding {
             text.inset = length(padding);
         }
-        if let Some(count) = g.column_count {
-            text.columns = count.clamp(1, u32::from(MAX_TEXT_BOX_COLUMNS)) as u8;
-        }
-        if let Some(gap) = g.column_gap {
-            text.column_gap = length(gap);
-        }
         text.vertical = match g.textarea_vertical_align.as_deref() {
             Some("top") => VerticalAlignment::Top,
             Some("bottom") => VerticalAlignment::Bottom,
             _ => VerticalAlignment::Middle,
         };
         built.text = Some(text);
+    }
+    // Of the width of its text, which its inset and its stroke say.
+    if let Some(columns) = g.columns.as_ref().filter(|c| c.count > 1) {
+        let width = built.text_width();
+        if let Some(text) = built.text_box_mut() {
+            text.columns = crate::sections::columns(columns, width);
+        }
     }
     Ok(Some(built))
 }
@@ -3425,10 +3419,7 @@ impl Exporter<'_> {
                     VerticalAlignment::Middle => Some("middle".into()),
                     VerticalAlignment::Bottom => Some("bottom".into()),
                 };
-                if text.columns > 1 {
-                    g.column_count = Some(u32::from(text.columns));
-                    g.column_gap = Some(odf_length(text.column_gap));
-                }
+                g.columns = crate::sections::odf_columns(&text.columns, object.text_width());
                 g.auto_grow_height = text.grows.then_some(true);
                 odf::DrawKind::TextBox {
                     paragraphs: {
@@ -3501,10 +3492,7 @@ impl Exporter<'_> {
                 }
                 .into(),
             );
-            if inside.columns > 1 {
-                g.column_count = Some(u32::from(inside.columns));
-                g.column_gap = Some(odf_length(inside.column_gap));
-            }
+            g.columns = crate::sections::odf_columns(&inside.columns, object.text_width());
             let mut track = super::Track::new(self.document);
             text = inside
                 .paragraphs

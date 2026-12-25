@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The formatting of the text of a selected shape or text box, in the Text
-//! tab of the Inspector (OBJ-13): the font, its size, style and color, the
-//! alignment and the list, as the Text inspector of Pages sets them for
-//! all the text of a selected object. The rows change the whole text of
+//! tab of the Inspector (OBJ-13): the font, its size, style and color, and
+//! the alignment, as the Text inspector of Pages sets them for all the
+//! text of a selected object. The rows change the whole text of
 //! each selected shape and text box; with the text being edited, the
 //! Inspector shows the tabs of text instead.
 //!
@@ -18,9 +18,9 @@
 //! that the Inspector fills ([`ObjectTextGroups::add_advanced`]), as the
 //! scene of window M+ draws them (INT-15, B-019).
 //!
-//! The style and alignment toggles and the list run the actions of the
-//! window, which format the text of the selected objects as they format
-//! selected text; the rest calls the editor through `editor`.
+//! The style and alignment toggles run the actions of the window, which
+//! format the text of the selected objects as they format selected text;
+//! the rest calls the editor through `editor`.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -30,7 +30,7 @@ use desk_model::{CharAttrs, CharFormat, Length, TextOutline};
 
 use crate::fonts::{Face, face_name, family_faces, nearest_face};
 
-use crate::editing::{Format, ObjectText};
+use crate::editing::Format;
 use crate::fill_rows::{DIFFERENT, FillRows, Kind, say_different};
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr};
@@ -91,7 +91,6 @@ pub struct ObjectTextGroups {
     fills_differ: Cell<bool>,
     /// The outline of the letters shown, which No Fill leaves alone.
     outline: Cell<Option<TextOutline>>,
-    list: rows::ComboRow,
     updating: Cell<bool>,
 }
 
@@ -208,16 +207,6 @@ impl ObjectTextGroups {
         let horizontal = rows::ActionRow::builder().title(tr("Horizontal")).build();
         horizontal.add_suffix(&alignments);
         alignment.add(&horizontal);
-        let names: Vec<String> = crate::format_pane::LISTS
-            .iter()
-            .map(|(_, name)| tr(name))
-            .collect();
-        let names: Vec<&str> = names.iter().map(String::as_str).collect();
-        let list = rows::ComboRow::builder()
-            .title(tr("List"))
-            .model(&gtk::StringList::new(&names))
-            .build();
-        alignment.add(&list);
         alignment.add(&rows::buttons(
             &tr("Indent"),
             &[
@@ -242,7 +231,6 @@ impl ObjectTextGroups {
             fill_page,
             fills_differ: Cell::new(false),
             outline: Cell::new(None),
-            list,
             updating: Cell::new(false),
         });
 
@@ -349,17 +337,6 @@ impl ObjectTextGroups {
                 );
             }
         });
-        let weak = Rc::downgrade(&this);
-        this.list.connect_selected_notify(move |row| {
-            let Some(this) = weak.upgrade() else { return };
-            if this.updating.get() {
-                return;
-            }
-            let Some((target, _)) = crate::format_pane::LISTS.get(row.selected() as usize) else {
-                return;
-            };
-            let _ = row.activate_action("win.list-style", Some(&target.to_variant()));
-        });
         this.show_fill_rows();
         this
     }
@@ -372,12 +349,6 @@ impl ObjectTextGroups {
     /// The row of the family, which the Fonts popover opens on.
     pub fn family_row(&self) -> &adw::ActionRow {
         &self.family
-    }
-
-    /// Leaves out the List row, where a pane of its own sets the list,
-    /// as the Format pane of text does (step 2 of window M+).
-    pub fn hide_list(&self) {
-        self.list.set_visible(false);
     }
 
     /// Puts a row in the Advanced Options of the Font group, and shows
@@ -443,7 +414,7 @@ impl ObjectTextGroups {
         }
     }
 
-    /// Shows the font, its size and color, and the list at the selection.
+    /// Shows the font, its size and its color at the selection.
     fn show_characters(&self, format: &Format) {
         self.updating.set(true);
         let character = &format.character;
@@ -486,16 +457,6 @@ impl ObjectTextGroups {
         self.fill_page
             .set_different(format.characters_differ(|c| c.fill_page));
         self.show_fill_rows();
-        let list = crate::lists_pane::list_target(format.list.as_ref());
-        let index = crate::format_pane::LISTS
-            .iter()
-            .position(|(target, _)| *target == list)
-            .unwrap_or(0) as u32;
-        if self.list.selected() != index {
-            self.list.set_selected(index);
-        }
-        let list_of = |text: &ObjectText| crate::lists_pane::list_target(text.list.as_ref());
-        self.list.set_different(format.paragraphs_differ(list_of));
         self.updating.set(false);
     }
     /// Whether the size and the color say that the objects differ.

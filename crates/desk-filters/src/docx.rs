@@ -638,7 +638,7 @@ impl<'a> Exporter<'a> {
         // Text in columns or going on in another box, or with objects in
         // it, which a shape of Word does not hold as Desk has them.
         if let Some(text) = text
-            && (text.columns > 1
+            && (text.columns.count > 1
                 || text.next.is_some()
                 || text.thread
                 || text.paragraphs.iter().any(|p| {

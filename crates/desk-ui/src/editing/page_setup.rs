@@ -5,14 +5,55 @@
 
 use std::sync::Arc;
 
-use desk_model::{Layout, Length, PageSetup, ParaAttrs, Section, Start};
+use desk_model::{Layout, Length, NodeId, PageSetup, ParaAttrs, Section, Start, Story, TextBox};
 
-use super::{TextEditor, at_spot};
+use super::{State, TextEditor, at_spot};
+
+impl State {
+    /// The box whose text has the cursor, of those that a text goes
+    /// through, or the first selected object that holds text.
+    pub(super) fn text_object(&self) -> Option<NodeId> {
+        let document = TextEditor::main_document(self);
+        let Some(mode) = &self.story else {
+            let holds = |id: &&NodeId| document.objects().get(**id).is_some_and(|o| o.holds_text());
+            return self.objects.iter().find(holds).copied();
+        };
+        let Story::TextBox(head) = mode.story else {
+            return None;
+        };
+        let at = self.selection.focus;
+        let has_cursor = |id: &NodeId| {
+            super::objects::find(&mode.main_layout, *id).is_some_and(|(_, placed)| {
+                placed.lines.iter().any(|line| {
+                    let range = &line.line.range;
+                    line.paragraph == at.paragraph && (range.start..=range.end).contains(&at.offset)
+                })
+            })
+        };
+        let threads = document.text_box_threads();
+        let thread = threads.into_iter().find(|boxes| boxes[0] == head);
+        let of_cursor = thread.and_then(|boxes| boxes.into_iter().find(has_cursor));
+        Some(of_cursor.unwrap_or(head))
+    }
+}
+
+/// The text of a text box or a shape, set up for a shape that has none
+/// yet, to change how it is laid out.
+pub(crate) fn text_of(object: &mut desk_model::Object) -> Option<&mut TextBox> {
+    if object.text_box().is_none() && object.holds_text() {
+        object.text = Some(TextBox::in_shape(Arc::from([])));
+    }
+    object.text_box_mut()
+}
 
 impl TextEditor {
     /// Changes the layout that the cursor is in, as one action of the
     /// history.
     pub fn set_layout(&self, name: &str, layout: Layout) {
+        if self.story().is_some() {
+            self.set_edited_box(name, |text| text.columns = layout.columns);
+            return;
+        }
         let (start, _) = self.selection().ordered();
         self.format_edit(name, move |edit| {
             let document = edit.document();
@@ -43,6 +84,78 @@ impl TextEditor {
                 }
             }
         });
+    }
+
+    /// Changes how the box whose text is being edited lays it out, as one
+    /// action of the history, with the cursor back in its text.
+    fn set_edited_box(&self, name: &str, change: impl Fn(&mut TextBox)) {
+        let Some((story, page, id)) = ({
+            let state = self.state.borrow();
+            let mode = state.story.as_ref().map(|mode| (mode.story, mode.page));
+            mode.and_then(|(story, page)| Some((story, page, state.text_object()?)))
+        }) else {
+            return;
+        };
+        let selection = self.selection();
+        // The window sees only the end, and not the box selected on the way,
+        // which would change the tabs of the Inspector.
+        let (on_change, on_select) = {
+            let mut state = self.state.borrow_mut();
+            let changes = std::mem::take(&mut state.on_change);
+            (changes, std::mem::take(&mut state.on_select))
+        };
+        self.leave_story(None);
+        self.select_objects(vec![id]);
+        self.change_objects(name, &[id], |object, _| {
+            if let Some(text) = object.text_box_mut() {
+                change(text);
+            }
+        });
+        self.select_objects(Vec::new());
+        self.enter_story(story, page, Some(selection.focus));
+        {
+            let mut state = self.state.borrow_mut();
+            state.on_change = on_change;
+            state.on_select = on_select;
+        }
+        self.select(selection);
+        self.changed();
+    }
+
+    /// Sets the room between the box whose text is being edited and its
+    /// text.
+    pub fn set_box_inset(&self, inset: Length) {
+        self.set_edited_box("Inset", |text| text.inset = inset);
+    }
+
+    /// Gives the text a number of columns with the gap that it has: the
+    /// text of the selected objects or of the box being edited, or the
+    /// layout at the cursor.
+    pub fn set_column_count(&self, count: u8) {
+        use crate::layout_pane::{gap, with_columns};
+        if self.story().is_none() && self.has_selected_objects() {
+            self.set_each_object("Columns", |object, _| {
+                let width = object.text_width();
+                if let Some(text) = text_of(object)
+                    && text.columns.count != count
+                {
+                    text.columns = with_columns(count, gap(&text.columns, width), width);
+                }
+            });
+            return;
+        }
+        let format = self.format();
+        let Some(width) = format.columns_width else {
+            return;
+        };
+        let columns = with_columns(count, gap(&format.layout.columns, width), width);
+        if count != format.layout.columns.count || !self.selection().is_empty() {
+            let layout = Layout {
+                columns,
+                ..format.layout
+            };
+            self.set_columns("Columns", layout);
+        }
     }
 
     /// Gives the columns of a layout to the selected paragraphs of the
