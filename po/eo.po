@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 18:44+0000\n"
+"POT-Creation-Date: 2026-12-25 19:05+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Esperanto\n"
@@ -59,8 +59,8 @@ msgstr "Folio"
 #: crates/desk-tables/src/main.rs:166 crates/desk-tables/src/main.rs:176
 #: crates/desk-ui/src/editing/sheets.rs:63
 #: crates/desk-ui/src/editing/tables.rs:389
-#: crates/desk-ui/src/formatting.rs:490 crates/desk-ui/src/inspector.rs:126
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:254
+#: crates/desk-ui/src/formatting.rs:491 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:260
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
 msgstr "Tabelo"
@@ -91,7 +91,7 @@ msgid "Tables and Charts"
 msgstr "Tabeloj kaj diagramoj"
 
 #: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:739
-#: crates/desk-ui/src/table_pane.rs:393 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/table_pane.rs:402 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "Tabelaj stiloj"
 
@@ -171,7 +171,7 @@ msgstr "Alinomi la folion"
 #: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
-#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:228
+#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:234
 #: crates/desk-ui/src/window/format_actions.rs:515
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -304,7 +304,7 @@ msgid_plural "{n} cells"
 msgstr[0] "{n} ĉelo"
 msgstr[1] "{n} ĉeloj"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:284
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:290
 #: crates/desk-ui/src/undo_names.rs:169
 msgid "Sort"
 msgstr "Ordigi"
@@ -345,14 +345,14 @@ msgstr "Diagramoj"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:549
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:551
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumento"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:562
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:564
 msgid "Info"
 msgstr "Informoj"
 
@@ -594,7 +594,7 @@ msgid "_Duplicate"
 msgstr "Du_obligi"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:527 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:529 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Diagramo"
@@ -852,7 +852,7 @@ msgstr "Moviĝas kun la teksto, kiel signo"
 
 #: crates/desk-ui/src/arrange_pane.rs:371 crates/desk-ui/src/format_pane.rs:50
 #: crates/desk-ui/src/preferences.rs:1121
-#: crates/desk-ui/src/spelling_page.rs:371 crates/desk-ui/src/table_pane.rs:27
+#: crates/desk-ui/src/spelling_page.rs:371 crates/desk-ui/src/table_pane.rs:29
 msgid "Automatic"
 msgstr "Aŭtomata"
 
@@ -928,13 +928,13 @@ msgstr "Titolo kaj apudskribo"
 #: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1201
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
-#: crates/desk-ui/src/table_pane.rs:231
+#: crates/desk-ui/src/table_pane.rs:237
 msgid "Title"
 msgstr "Titolo"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:143
+#: crates/desk-ui/src/table_pane.rs:145
 msgid "Bottom"
 msgstr "Malsupre"
 
@@ -945,13 +945,13 @@ msgstr "Pozicio de la titolo"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:141
+#: crates/desk-ui/src/table_pane.rs:143
 msgid "Top"
 msgstr "Supre"
 
 #: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:332
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
-#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:233
+#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:239
 msgid "Caption"
 msgstr "Subskribo"
 
@@ -1250,8 +1250,8 @@ msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} alineo"
 msgstr[1] "{n} alineoj"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:493
-#: crates/desk-ui/src/table_pane.rs:316
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:494
+#: crates/desk-ui/src/table_pane.rs:322
 msgid "Cell"
 msgstr "Ĉelo"
 
@@ -1410,7 +1410,7 @@ msgstr "Teksturoj"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1519 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1522 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1420,7 +1420,7 @@ msgstr "Teksturoj"
 #: crates/desk-ui/src/styles_drawer.rs:1010
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:326 crates/desk-ui/src/window/slides.rs:411
+#: crates/desk-ui/src/table_pane.rs:332 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "Neniu"
 
@@ -1474,7 +1474,7 @@ msgid "Fixed Value"
 msgstr "Fiksa valoro"
 
 #: crates/desk-ui/src/chart_pane.rs:110 crates/desk-ui/src/chart_pane.rs:462
-#: crates/desk-ui/src/table_pane.rs:30
+#: crates/desk-ui/src/table_pane.rs:32
 msgid "Percentage"
 msgstr "Elcentaĵo"
 
@@ -1669,7 +1669,7 @@ msgstr "Grando"
 #: crates/desk-ui/src/paragraph_borders.rs:178
 #: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_pane.rs:241 crates/desk-ui/src/table_pane.rs:311
+#: crates/desk-ui/src/table_pane.rs:247 crates/desk-ui/src/table_pane.rs:317
 msgid "Points"
 msgstr "Punktoj"
 
@@ -1745,7 +1745,7 @@ msgstr "Kradlinioj"
 msgid "Value Labels"
 msgstr "Valoraj etikedoj"
 
-#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:300
+#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:306
 msgid "Decimals"
 msgstr "Dekumoj"
 
@@ -1757,7 +1757,7 @@ msgstr "-1 por aŭtomate"
 msgid "Axis Title"
 msgstr "Titolo de la akso"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:530
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:532
 msgid "Axis"
 msgstr "Akso"
 
@@ -1810,7 +1810,7 @@ msgstr "Forigi la referencan linion"
 msgid "Type"
 msgstr "Tipo"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:330
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:336
 msgid "Value"
 msgstr "Valoro"
 
@@ -1831,7 +1831,7 @@ msgid "Reference Lines"
 msgstr "Referencaj linioj"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:531
+#: crates/desk-ui/src/formatting.rs:533
 msgid "Series"
 msgstr "Serio"
 
@@ -1844,7 +1844,7 @@ msgid "Inside End"
 msgstr "Interne ĉe la fino"
 
 #: crates/desk-ui/src/chart_pane.rs:568 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:142
+#: crates/desk-ui/src/table_pane.rs:144
 msgid "Middle"
 msgstr "Meze"
 
@@ -1889,16 +1889,16 @@ msgstr "Erarostangoj"
 msgid "Amount"
 msgstr "Kvanto"
 
-#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:384
+#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:393
 msgid "Copy Style"
 msgstr "Kopii la stilon"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:385
+#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:394
 #: crates/desk-ui/src/undo_names.rs:156
 msgid "Paste Style"
 msgstr "Alglui la stilon"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:386
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:395
 msgid "Create Style"
 msgstr "Krei stilon"
 
@@ -2471,7 +2471,7 @@ msgstr "Ĝisrandigi ambaŭflanke"
 msgid "Align a cell automatically"
 msgstr "Ĝisrandigi ĉelon aŭtomate"
 
-#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/table_pane.rs:345
+#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/table_pane.rs:351
 msgid "Auto-Align Table Cell"
 msgstr "Aŭtomate ĝisrandigi tabelĉelon"
 
@@ -3787,7 +3787,7 @@ msgstr "Hieraŭ je {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:40
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/table_pane.rs:315 crates/desk-ui/src/undo_names.rs:218
+#: crates/desk-ui/src/table_pane.rs:321 crates/desk-ui/src/undo_names.rs:218
 #: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Komento"
@@ -3918,11 +3918,11 @@ msgstr "Enmeti enhavtabelon ĉe la kursoro"
 
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/function_browser.rs:17
-#: crates/desk-ui/src/table_pane.rs:31
+#: crates/desk-ui/src/table_pane.rs:33
 msgid "Date and Time"
 msgstr "Dato kaj horo"
 
-#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:28
+#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:30
 msgid "Number"
 msgstr "Nombro"
 
@@ -3936,12 +3936,12 @@ msgstr "Nombro"
 #: crates/desk-ui/src/editing/threads.rs:543
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
-#: crates/desk-ui/src/formatting.rs:403 crates/desk-ui/src/formatting.rs:497
-#: crates/desk-ui/src/formatting.rs:543
+#: crates/desk-ui/src/formatting.rs:403 crates/desk-ui/src/formatting.rs:498
+#: crates/desk-ui/src/formatting.rs:545
 #: crates/desk-ui/src/function_browser.rs:25
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
-#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:35
+#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:37
 #: crates/desk-ui/src/undo_names.rs:173
 msgid "Text"
 msgstr "Teksto"
@@ -3954,7 +3954,7 @@ msgstr "Entjero"
 msgid "Decimal"
 msgstr "Dekuma"
 
-#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:29
+#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:31
 msgid "Currency"
 msgstr "Valuto"
 
@@ -4036,7 +4036,7 @@ msgstr "Duilionoj"
 msgid "Trillions (T)"
 msgstr "Duilionoj (T)"
 
-#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:34
+#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:36
 msgid "Scientific"
 msgstr "Scienca"
 
@@ -4157,7 +4157,7 @@ msgid "Page"
 msgstr "Paĝo"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:559 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/formatting.rs:561 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:265
 msgid "Section"
 msgstr "Sekcio"
@@ -4345,7 +4345,7 @@ msgstr "Ĝiaj linioj estas denove desegnataj, laŭ la ordo de ilia desegnado"
 
 #: crates/desk-ui/src/drawing_pane.rs:53
 #: crates/desk-ui/src/function_browser.rs:18
-#: crates/desk-ui/src/table_pane.rs:32
+#: crates/desk-ui/src/table_pane.rs:34
 msgid "Duration"
 msgstr "Daŭro"
 
@@ -4391,7 +4391,7 @@ msgid "Lines"
 msgstr "Linioj"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1101 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1104 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Signoj"
 
@@ -4432,7 +4432,7 @@ msgstr "Fona formo"
 msgid "Border"
 msgstr "Bordero"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:310
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:316
 msgid "Border Width"
 msgstr "Larĝo de la bordero"
 
@@ -4562,7 +4562,7 @@ msgstr "Malfermi _tuj"
 #: crates/desk-ui/src/formatting.rs:358 crates/desk-ui/src/formatting.rs:365
 #: crates/desk-ui/src/formatting.rs:391 crates/desk-ui/src/formatting.rs:413
 #: crates/desk-ui/src/formatting.rs:439 crates/desk-ui/src/formatting.rs:449
-#: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/formatting.rs:539
+#: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/formatting.rs:541
 #: crates/desk-ui/src/object_text_pane.rs:168
 msgid "Style"
 msgstr "Stilo"
@@ -4636,12 +4636,12 @@ msgstr "Tabela stilo {number}"
 msgid "Region"
 msgstr "Regiono"
 
-#: crates/desk-ui/src/editing/tables.rs:849
+#: crates/desk-ui/src/editing/tables.rs:860
 #, c-format
 msgid "%d cells selected"
 msgstr "%d ĉeloj elektitaj"
 
-#: crates/desk-ui/src/editing/tables.rs:865
+#: crates/desk-ui/src/editing/tables.rs:876
 #, c-format
 msgid "%d objects selected"
 msgstr "%d objektoj elektitaj"
@@ -5286,8 +5286,8 @@ msgstr "Kolorigita bilda plenigo"
 msgid "Advanced Gradient Fill"
 msgstr "Altnivela kolortransira plenigo"
 
-#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:285
-#: crates/desk-ui/src/table_pane.rs:302 crates/desk-ui/src/undo_names.rs:88
+#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:291
+#: crates/desk-ui/src/table_pane.rs:308 crates/desk-ui/src/undo_names.rs:88
 msgid "Fill"
 msgstr "Plenigo"
 
@@ -5884,7 +5884,7 @@ msgstr ""
 "Teksto, kiu fluas de paĝo al paĝo; malŝaltite, dokumento kun paĝa aranĝo"
 
 #: crates/desk-ui/src/formatting.rs:378 crates/desk-ui/src/layout_pane.rs:273
-#: crates/desk-ui/src/undo_names.rs:233
+#: crates/desk-ui/src/table_pane.rs:375 crates/desk-ui/src/undo_names.rs:233
 msgid "Layout"
 msgstr "Aranĝo"
 
@@ -5907,33 +5907,33 @@ msgstr "Sono"
 msgid "Gallery"
 msgstr "Galerio"
 
-#: crates/desk-ui/src/formatting.rs:561 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:563 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Legosignoj"
 
-#: crates/desk-ui/src/formatting.rs:1092
+#: crates/desk-ui/src/formatting.rs:1095
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Statistiko"
 
-#: crates/desk-ui/src/formatting.rs:1094
+#: crates/desk-ui/src/formatting.rs:1097
 msgid "Show All"
 msgstr "Montri ĉion"
 
-#: crates/desk-ui/src/formatting.rs:1100 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1103 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Vortoj"
 
-#: crates/desk-ui/src/formatting.rs:1102 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1105 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Alineoj"
 
-#: crates/desk-ui/src/formatting.rs:1103 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1106 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Sekcioj"
 
-#: crates/desk-ui/src/formatting.rs:1104 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1107 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Grafikaĵoj"
 
@@ -6808,7 +6808,7 @@ msgid "Right Margin"
 msgstr "Dekstra marĝeno"
 
 #: crates/desk-ui/src/layout_pane.rs:283 crates/desk-ui/src/layout_pane.rs:653
-#: crates/desk-ui/src/objects_pane.rs:55
+#: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:376
 msgid "Inside Margin"
 msgstr "Interna marĝeno"
 
@@ -7401,7 +7401,7 @@ msgstr "Sekva rikordo"
 msgid "Record"
 msgstr "Rikordo"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:283
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:289
 msgid "Merge"
 msgstr "Kunfandi"
 
@@ -7880,19 +7880,19 @@ msgid "The gradient stretches across the page"
 msgstr "La kolortransiro etendiĝas trans la paĝo"
 
 #: crates/desk-ui/src/object_text_pane.rs:220
-#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:340
+#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:346
 #: crates/desk-ui/src/undo_names.rs:206
 msgid "Alignment"
 msgstr "Ĝisrandigo"
 
 #: crates/desk-ui/src/object_text_pane.rs:232
 #: crates/desk-ui/src/object_text_pane.rs:234
-#: crates/desk-ui/src/table_pane.rs:245
+#: crates/desk-ui/src/table_pane.rs:251
 msgid "Right to Left"
 msgstr "De dekstre maldekstren"
 
 #: crates/desk-ui/src/object_text_pane.rs:237
-#: crates/desk-ui/src/table_pane.rs:341
+#: crates/desk-ui/src/table_pane.rs:347
 msgid "Horizontal"
 msgstr "Horizontala"
 
@@ -10117,176 +10117,176 @@ msgstr "Gvidsignoj"
 msgid "Remove Tab Stop"
 msgstr "Demeti la tabon"
 
-#: crates/desk-ui/src/table_pane.rs:33
+#: crates/desk-ui/src/table_pane.rs:35
 msgid "Fraction"
 msgstr "Frakcio"
 
-#: crates/desk-ui/src/table_pane.rs:40
+#: crates/desk-ui/src/table_pane.rs:42
 msgid "All Borders"
 msgstr "Ĉiuj borderoj"
 
-#: crates/desk-ui/src/table_pane.rs:41
+#: crates/desk-ui/src/table_pane.rs:43
 msgid "Outside Borders"
 msgstr "Eksteraj borderoj"
 
-#: crates/desk-ui/src/table_pane.rs:42
+#: crates/desk-ui/src/table_pane.rs:44
 msgid "Inside Borders"
 msgstr "Internaj borderoj"
 
-#: crates/desk-ui/src/table_pane.rs:43
+#: crates/desk-ui/src/table_pane.rs:45
 msgid "Top Border"
 msgstr "Supra bordero"
 
-#: crates/desk-ui/src/table_pane.rs:44
+#: crates/desk-ui/src/table_pane.rs:46
 msgid "Bottom Border"
 msgstr "Malsupra bordero"
 
-#: crates/desk-ui/src/table_pane.rs:45
+#: crates/desk-ui/src/table_pane.rs:47
 msgid "Left Border"
 msgstr "Maldekstra bordero"
 
-#: crates/desk-ui/src/table_pane.rs:46
+#: crates/desk-ui/src/table_pane.rs:48
 msgid "Right Border"
 msgstr "Dekstra bordero"
 
-#: crates/desk-ui/src/table_pane.rs:51
+#: crates/desk-ui/src/table_pane.rs:53
 msgid "Greater Than"
 msgstr "Pli granda ol"
 
-#: crates/desk-ui/src/table_pane.rs:52
+#: crates/desk-ui/src/table_pane.rs:54
 msgid "Less Than"
 msgstr "Malpli granda ol"
 
-#: crates/desk-ui/src/table_pane.rs:53
+#: crates/desk-ui/src/table_pane.rs:55
 msgid "Equal To"
 msgstr "Egala al"
 
-#: crates/desk-ui/src/table_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:56
 msgid "Text Contains"
 msgstr "Teksto enhavas"
 
-#: crates/desk-ui/src/table_pane.rs:55
+#: crates/desk-ui/src/table_pane.rs:57
 msgid "Date Is Before Today"
 msgstr "Dato estas antaŭ hodiaŭ"
 
-#: crates/desk-ui/src/table_pane.rs:56
+#: crates/desk-ui/src/table_pane.rs:58
 msgid "Cell Is Empty"
 msgstr "Ĉelo estas malplena"
 
-#: crates/desk-ui/src/table_pane.rs:234 crates/desk-ui/src/undo_names.rs:52
+#: crates/desk-ui/src/table_pane.rs:240 crates/desk-ui/src/undo_names.rs:52
 msgid "Outline Table Title"
 msgstr "Konturo de la tabela titolo"
 
-#: crates/desk-ui/src/table_pane.rs:235
+#: crates/desk-ui/src/table_pane.rs:241
 msgid "Header Rows"
 msgstr "Kapvicoj"
 
-#: crates/desk-ui/src/table_pane.rs:236
+#: crates/desk-ui/src/table_pane.rs:242
 msgid "Header Columns"
 msgstr "Kapkolumnoj"
 
-#: crates/desk-ui/src/table_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:243
 msgid "Footer Rows"
 msgstr "Piedvicoj"
 
-#: crates/desk-ui/src/table_pane.rs:238
+#: crates/desk-ui/src/table_pane.rs:244
 msgid "Repeat Header Rows on Each Page"
 msgstr "Ripeti la kapvicojn sur ĉiu paĝo"
 
-#: crates/desk-ui/src/table_pane.rs:239
+#: crates/desk-ui/src/table_pane.rs:245
 msgid "Alternating Row Color"
 msgstr "Alternanta vicokoloro"
 
-#: crates/desk-ui/src/table_pane.rs:240
+#: crates/desk-ui/src/table_pane.rs:246
 msgid "Table Font Size"
 msgstr "Tipargrando de la tabelo"
 
-#: crates/desk-ui/src/table_pane.rs:242
+#: crates/desk-ui/src/table_pane.rs:248
 msgid "Return Moves to Next Cell"
 msgstr "Enigo movas al la sekva ĉelo"
 
-#: crates/desk-ui/src/table_pane.rs:243
+#: crates/desk-ui/src/table_pane.rs:249
 msgid "Suggest Values of the Column"
 msgstr "Sugesti valorojn de la kolumno"
 
-#: crates/desk-ui/src/table_pane.rs:247
+#: crates/desk-ui/src/table_pane.rs:253
 msgid "Tab in the Last Cell"
 msgstr "Tabo en la lasta ĉelo"
 
-#: crates/desk-ui/src/table_pane.rs:249
+#: crates/desk-ui/src/table_pane.rs:255
 msgid "Adds a Row"
 msgstr "Aldonas vicon"
 
-#: crates/desk-ui/src/table_pane.rs:250
+#: crates/desk-ui/src/table_pane.rs:256
 msgid "Adds a Column"
 msgstr "Aldonas kolumnon"
 
-#: crates/desk-ui/src/table_pane.rs:251
+#: crates/desk-ui/src/table_pane.rs:257
 msgid "Goes to the First Cell"
 msgstr "Iras al la unua ĉelo"
 
-#: crates/desk-ui/src/table_pane.rs:270
+#: crates/desk-ui/src/table_pane.rs:276
 msgid "Rows"
 msgstr "Vicoj"
 
-#: crates/desk-ui/src/table_pane.rs:274
+#: crates/desk-ui/src/table_pane.rs:280
 msgctxt "table"
 msgid "Columns"
 msgstr "Kolumnoj"
 
-#: crates/desk-ui/src/table_pane.rs:275
+#: crates/desk-ui/src/table_pane.rs:281
 msgid "Rows and Columns"
 msgstr "Vicoj kaj kolumnoj"
 
-#: crates/desk-ui/src/table_pane.rs:295 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/table_pane.rs:301 crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "Datumformato"
 
-#: crates/desk-ui/src/table_pane.rs:297
+#: crates/desk-ui/src/table_pane.rs:303
 msgid "Edit Custom Format…"
 msgstr "Redakti propran formaton…"
 
-#: crates/desk-ui/src/table_pane.rs:301
+#: crates/desk-ui/src/table_pane.rs:307
 msgid "Thousands Separator"
 msgstr "Milapartigilo"
 
-#: crates/desk-ui/src/table_pane.rs:305
+#: crates/desk-ui/src/table_pane.rs:311
 msgid "Wrap Text in Cell"
 msgstr "Faldi tekston en ĉelo"
 
-#: crates/desk-ui/src/table_pane.rs:306
+#: crates/desk-ui/src/table_pane.rs:312
 msgid "No Borders"
 msgstr "Neniuj borderoj"
 
-#: crates/desk-ui/src/table_pane.rs:309 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/table_pane.rs:315 crates/desk-ui/src/undo_names.rs:211
 msgid "Borders"
 msgstr "Borderoj"
 
-#: crates/desk-ui/src/table_pane.rs:329
+#: crates/desk-ui/src/table_pane.rs:335
 msgid "Highlight When"
 msgstr "Marki kiam"
 
-#: crates/desk-ui/src/table_pane.rs:335 crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/table_pane.rs:341 crates/desk-ui/src/undo_names.rs:282
 msgid "Conditional Highlighting"
 msgstr "Kondiĉa markado"
 
-#: crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/table_pane.rs:370
 msgid "Vertical"
 msgstr "Vertikala"
 
-#: crates/desk-ui/src/table_pane.rs:387
+#: crates/desk-ui/src/table_pane.rs:396
 msgid "Copy Table Style"
 msgstr "Kopii la tabelan stilon"
 
-#: crates/desk-ui/src/table_pane.rs:388 crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/table_pane.rs:397 crates/desk-ui/src/undo_names.rs:60
 msgid "Paste Table Style"
 msgstr "Alglui la tabelan stilon"
 
-#: crates/desk-ui/src/table_pane.rs:389 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/table_pane.rs:398 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Table Style"
 msgstr "Krei tabelan stilon"
 
-#: crates/desk-ui/src/table_pane.rs:804
+#: crates/desk-ui/src/table_pane.rs:840
 msgid "Create Custom Format…"
 msgstr "Krei propran formaton…"
 

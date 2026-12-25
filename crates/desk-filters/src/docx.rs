@@ -1596,6 +1596,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                     desk_table::VAlign::Middle => w::CellAlign::Center,
                     desk_table::VAlign::Bottom => w::CellAlign::Bottom,
                 }),
+                margin: style.inset.map(|_| t.inset(r, c) / 50),
                 content,
             });
         }

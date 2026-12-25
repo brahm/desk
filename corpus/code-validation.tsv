@@ -266,7 +266,7 @@ T135	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that ci
 T136	numbers	Done	C3	SF-35	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Superscript, subscript, baseline
 T137	numbers	Done	C3	SF-35	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character spacing, ligatures
 T139	numbers	Started	C3	SF-39	Text	13	0	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps, for text, objects, cells, tables and charts (B-125 AC-37 to AC-47).	B-125	Paragraph, character and list styles
-T140	numbers	Started	C3	SF-35	Text	25	0	0	1	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps for the text of an object; the text of whole cells is B-323 and B-324 (C4).	B-323 B-324	Alignment, spacing, indents, tabs
+T140	numbers	Started	C3	SF-35	Text	26	0	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps for the text of an object; the text of whole cells is B-323 and B-324 (C4).	B-323 B-324	Alignment, spacing, indents, tabs
 T141	numbers	Done	C3	SF-36	Text	12	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lists with bullets, numbers, levels
 T142	numbers	Done	C3	SF-35	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Columns in a text box
 T143	numbers	Done	C3	SF-37	Text	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Drop cap, automatic fractions, review highlight

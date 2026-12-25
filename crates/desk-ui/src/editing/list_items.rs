@@ -50,9 +50,11 @@ fn columns_of(document: &Document, cells: &[(NodeId, Area)]) -> Vec<f64> {
             ObjectKind::Table(table) => table.clone(),
             _ => return None,
         };
-        let sides = table.style.padding * 2;
-        let width = move |col| f64::from(table.width(col).saturating_sub(sides)) / 1000.0;
-        Some((area.col..area.col_end()).map(width))
+        let width = move |(row, col)| {
+            let sides = table.inset(row, col) * 2;
+            f64::from(table.width(col).saturating_sub(sides)) / 1000.0
+        };
+        Some(area.cells().map(width).collect::<Vec<_>>())
     };
     cells.iter().filter_map(widths).flatten().collect()
 }

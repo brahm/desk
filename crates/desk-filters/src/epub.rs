@@ -583,6 +583,10 @@ impl<'a> Book<'a> {
                         fill.r, fill.g, fill.b
                     );
                 }
+                if style.inset.is_some() {
+                    let inset = desk_model::Length::from_pt(f64::from(t.inset(r, c)) / 1000.0);
+                    let _ = write!(css, "padding:{};", css::points(inset));
+                }
                 let shown = t.shown(&values, r, c, &locale);
                 let stands = styles.resolve_paragraph(look.style(), look.attrs());
                 css.push_str(match stands.alignment {

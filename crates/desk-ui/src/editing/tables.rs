@@ -644,6 +644,17 @@ impl TextEditor {
         self.change_cells(name, |cell| change(&mut cell.style));
     }
 
+    /// Sets the room between the borders of the selected cells and their
+    /// text, in thousandths of a point (NS-0427).
+    pub fn set_cell_inset(&self, inset: u32) {
+        self.change_table("Inset", |table, cells| {
+            let own = Some(inset).filter(|inset| *inset != table.style.padding);
+            for (row, col) in cells.area(table).cells() {
+                table.cell_mut(row, col).style.inset = own;
+            }
+        });
+    }
+
     /// Sets the borders of the selected cells (TAB-25).
     pub fn set_cell_borders(&self, which: BorderSet, border: Option<desk_model::table::Border>) {
         self.rearrange_table("Borders", |table, cells| {

@@ -481,6 +481,7 @@ impl Inspector {
             cell,
             highlight,
             cell_alignment,
+            cell_layout,
         ] = table.groups();
         contexts.insert(
             Context::Table,
@@ -500,6 +501,7 @@ impl Inspector {
                         font,
                         cell_alignment,
                         &spacing,
+                        cell_layout,
                         &indents,
                         tabs.widget(),
                         borders.widget(),
@@ -952,6 +954,7 @@ impl Inspector {
         self.notes.set_units(units);
         self.arrange.set_units(units);
         self.objects.set_units(units);
+        self.table.set_units(units);
         let shown = self.shown.borrow().clone();
         if let Some(format) = shown {
             self.show(&format);

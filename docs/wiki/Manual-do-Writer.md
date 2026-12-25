@@ -410,7 +410,7 @@ A aba *Tabela* define o número de linhas de cabeçalho, de colunas de cabeçalh
 
 A aba *Célula* define o formato dos números: número, moeda, porcentagem, fração, científico, data e hora, duração, ou um formato personalizado seu, além das bordas e do preenchimento das células. *Realce condicional* colore as células pelo valor, como os números negativos em vermelho.
 
-A aba *Texto*, e as teclas de negrito, itálico, sublinhado e alinhamento, mudam o texto de todas as células selecionadas. O texto começa à esquerda e os números terminam à direita até você escolher um alinhamento; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> volta a isso. A aba tem os estilos de parágrafo e de caractere, a fonte e os seus efeitos, o espaçamento, os recuos, as paradas de tabulação e a borda e o fundo do texto, além do lugar do texto na altura da célula. Com a tabela inteira selecionada, ela muda todas as células.
+A aba *Texto*, e as teclas de negrito, itálico, sublinhado e alinhamento, mudam o texto de todas as células selecionadas. O texto começa à esquerda e os números terminam à direita até você escolher um alinhamento; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> volta a isso. A aba tem os estilos de parágrafo e de caractere, a fonte e os seus efeitos, o espaçamento, os recuos, as paradas de tabulação e a borda e o fundo do texto, além do lugar do texto na altura da célula e da *Margem interna*, o espaço em volta dele. Com a tabela inteira selecionada, ela muda todas as células.
 
 ### Fórmulas
 

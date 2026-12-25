@@ -994,6 +994,9 @@ pub struct Cell {
     pub borders: ParaBorders,
     /// Where its text is, top to bottom.
     pub vertical_align: Option<CellAlign>,
+    /// The room between its lines and its text, in twentieths of a point:
+    /// that of its sides on average.
+    pub margin: Option<u32>,
     /// What it holds; at least one paragraph.
     pub content: Vec<Block>,
 }

@@ -376,3 +376,26 @@ fn b317_ac3_a_cell_has_a_direction_and_spacing_of_its_own() {
     let more = height(&after) - height(&before);
     assert!((more - 9.0).abs() < 0.5, "{more}");
 }
+
+/// B-317, NS-0427. The room between the borders of a cell and its text is its
+/// own, or that of the table, and its row grows with it.
+#[test]
+fn b317_a_cell_has_an_inset_of_its_own() {
+    let mut table = Table::new(2, 2);
+    for col in 0..2 {
+        table.type_text(1, col, "Rice", &Locale::pt_br());
+    }
+    let before = lay_out(&table);
+    table.cell_mut(1, 1).style.inset = Some(20_000);
+    let after = lay_out(&table);
+    let moved = |col| {
+        let at = |layout: &TableLayout| cell(layout, 1, col).lines[0].origin;
+        (at(&after).0 - at(&before).0, at(&after).1 - at(&before).1)
+    };
+    assert_eq!((moved(0), moved(1)), ((0.0, 0.0), (16.0, 16.0)));
+    let height = |layout: &TableLayout| layout.rows[2] - layout.rows[1];
+    assert!(height(&after) > 40.0 && height(&after) > height(&before));
+    // No file makes one without end.
+    table.cell_mut(1, 1).style.inset = Some(u32::MAX);
+    assert_eq!(table.inset(1, 1), desk_model::table::MAX_INSET);
+}

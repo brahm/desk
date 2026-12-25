@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 18:44+0000\n"
+"POT-Creation-Date: 2026-12-25 19:05+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Kazakh\n"
@@ -59,8 +59,8 @@ msgstr "Парақ"
 #: crates/desk-tables/src/main.rs:166 crates/desk-tables/src/main.rs:176
 #: crates/desk-ui/src/editing/sheets.rs:63
 #: crates/desk-ui/src/editing/tables.rs:389
-#: crates/desk-ui/src/formatting.rs:490 crates/desk-ui/src/inspector.rs:126
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:254
+#: crates/desk-ui/src/formatting.rs:491 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:260
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
 msgstr "Кесте"
@@ -91,7 +91,7 @@ msgid "Tables and Charts"
 msgstr "Кестелер мен диаграммалар"
 
 #: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:739
-#: crates/desk-ui/src/table_pane.rs:393 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/table_pane.rs:402 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "Кесте стильдері"
 
@@ -171,7 +171,7 @@ msgstr "Парақ атын өзгерту"
 #: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
-#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:228
+#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:234
 #: crates/desk-ui/src/window/format_actions.rs:515
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -303,7 +303,7 @@ msgid "{n} cell"
 msgid_plural "{n} cells"
 msgstr[0] "{n} ұяшық"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:284
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:290
 #: crates/desk-ui/src/undo_names.rs:169
 msgid "Sort"
 msgstr "Сұрыптау"
@@ -344,14 +344,14 @@ msgstr "Диаграммалар"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:549
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:551
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Құжат"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:562
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:564
 msgid "Info"
 msgstr "Ақпарат"
 
@@ -595,7 +595,7 @@ msgid "_Duplicate"
 msgstr "К_өшірмесін жасау"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:527 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:529 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Диаграмма"
@@ -853,7 +853,7 @@ msgstr "Мәтінмен бірге таңба ретінде жылжиды"
 
 #: crates/desk-ui/src/arrange_pane.rs:371 crates/desk-ui/src/format_pane.rs:50
 #: crates/desk-ui/src/preferences.rs:1121
-#: crates/desk-ui/src/spelling_page.rs:371 crates/desk-ui/src/table_pane.rs:27
+#: crates/desk-ui/src/spelling_page.rs:371 crates/desk-ui/src/table_pane.rs:29
 msgid "Automatic"
 msgstr "Автоматты"
 
@@ -929,13 +929,13 @@ msgstr "Атауы мен жазуы"
 #: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1201
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
-#: crates/desk-ui/src/table_pane.rs:231
+#: crates/desk-ui/src/table_pane.rs:237
 msgid "Title"
 msgstr "Тақырып"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:143
+#: crates/desk-ui/src/table_pane.rs:145
 msgid "Bottom"
 msgstr "Астыңғы жағы"
 
@@ -946,13 +946,13 @@ msgstr "Тақырып орны"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:141
+#: crates/desk-ui/src/table_pane.rs:143
 msgid "Top"
 msgstr "Үстіңгі жағы"
 
 #: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:332
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
-#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:233
+#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:239
 msgid "Caption"
 msgstr "Жазу"
 
@@ -1249,8 +1249,8 @@ msgid "{n} Paragraph"
 msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} абзац"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:493
-#: crates/desk-ui/src/table_pane.rs:316
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:494
+#: crates/desk-ui/src/table_pane.rs:322
 msgid "Cell"
 msgstr "Ұяшық"
 
@@ -1409,7 +1409,7 @@ msgstr "Текстуралар"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1519 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1522 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1419,7 +1419,7 @@ msgstr "Текстуралар"
 #: crates/desk-ui/src/styles_drawer.rs:1010
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:326 crates/desk-ui/src/window/slides.rs:411
+#: crates/desk-ui/src/table_pane.rs:332 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "Жоқ"
 
@@ -1473,7 +1473,7 @@ msgid "Fixed Value"
 msgstr "Тұрақты мән"
 
 #: crates/desk-ui/src/chart_pane.rs:110 crates/desk-ui/src/chart_pane.rs:462
-#: crates/desk-ui/src/table_pane.rs:30
+#: crates/desk-ui/src/table_pane.rs:32
 msgid "Percentage"
 msgstr "Пайыз"
 
@@ -1668,7 +1668,7 @@ msgstr "Өлшемі"
 #: crates/desk-ui/src/paragraph_borders.rs:178
 #: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_pane.rs:241 crates/desk-ui/src/table_pane.rs:311
+#: crates/desk-ui/src/table_pane.rs:247 crates/desk-ui/src/table_pane.rs:317
 msgid "Points"
 msgstr "Пункт"
 
@@ -1744,7 +1744,7 @@ msgstr "Тор сызықтары"
 msgid "Value Labels"
 msgstr "Мән белгілері"
 
-#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:300
+#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:306
 msgid "Decimals"
 msgstr "Ондық таңбалар"
 
@@ -1756,7 +1756,7 @@ msgstr "-1 — автоматты түрде"
 msgid "Axis Title"
 msgstr "Ось тақырыбы"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:530
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:532
 msgid "Axis"
 msgstr "Ось"
 
@@ -1809,7 +1809,7 @@ msgstr "Тірек сызығын өшіру"
 msgid "Type"
 msgstr "Түрі"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:330
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:336
 msgid "Value"
 msgstr "Мән"
 
@@ -1830,7 +1830,7 @@ msgid "Reference Lines"
 msgstr "Тірек сызықтары"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:531
+#: crates/desk-ui/src/formatting.rs:533
 msgid "Series"
 msgstr "Қатар"
 
@@ -1843,7 +1843,7 @@ msgid "Inside End"
 msgstr "Ішкі шет"
 
 #: crates/desk-ui/src/chart_pane.rs:568 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:142
+#: crates/desk-ui/src/table_pane.rs:144
 msgid "Middle"
 msgstr "Ортаңғы"
 
@@ -1888,16 +1888,16 @@ msgstr "Қателік жолақтары"
 msgid "Amount"
 msgstr "Мөлшері"
 
-#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:384
+#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:393
 msgid "Copy Style"
 msgstr "Стильді көшіру"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:385
+#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:394
 #: crates/desk-ui/src/undo_names.rs:156
 msgid "Paste Style"
 msgstr "Стильді кірістіру"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:386
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:395
 msgid "Create Style"
 msgstr "Стиль жасау"
 
@@ -2470,7 +2470,7 @@ msgstr "Ені бойынша туралау"
 msgid "Align a cell automatically"
 msgstr "Ұяшықты автоматты туралау"
 
-#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/table_pane.rs:345
+#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/table_pane.rs:351
 msgid "Auto-Align Table Cell"
 msgstr "Кесте ұяшығын автоматты туралау"
 
@@ -3786,7 +3786,7 @@ msgstr "Кеше, {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:40
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/table_pane.rs:315 crates/desk-ui/src/undo_names.rs:218
+#: crates/desk-ui/src/table_pane.rs:321 crates/desk-ui/src/undo_names.rs:218
 #: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Түсіндірме"
@@ -3919,11 +3919,11 @@ msgstr "Курсор орнына мазмұнды кірістіру"
 
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/function_browser.rs:17
-#: crates/desk-ui/src/table_pane.rs:31
+#: crates/desk-ui/src/table_pane.rs:33
 msgid "Date and Time"
 msgstr "Күн мен уақыт"
 
-#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:28
+#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:30
 msgid "Number"
 msgstr "Сан"
 
@@ -3937,12 +3937,12 @@ msgstr "Сан"
 #: crates/desk-ui/src/editing/threads.rs:543
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
-#: crates/desk-ui/src/formatting.rs:403 crates/desk-ui/src/formatting.rs:497
-#: crates/desk-ui/src/formatting.rs:543
+#: crates/desk-ui/src/formatting.rs:403 crates/desk-ui/src/formatting.rs:498
+#: crates/desk-ui/src/formatting.rs:545
 #: crates/desk-ui/src/function_browser.rs:25
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
-#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:35
+#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:37
 #: crates/desk-ui/src/undo_names.rs:173
 msgid "Text"
 msgstr "Мәтін"
@@ -3955,7 +3955,7 @@ msgstr "Бүтін сан"
 msgid "Decimal"
 msgstr "Ондық бөлшек"
 
-#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:29
+#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:31
 msgid "Currency"
 msgstr "Валюта"
 
@@ -4037,7 +4037,7 @@ msgstr "Триллион"
 msgid "Trillions (T)"
 msgstr "Триллион (T)"
 
-#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:34
+#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:36
 msgid "Scientific"
 msgstr "Ғылыми"
 
@@ -4153,7 +4153,7 @@ msgid "Page"
 msgstr "Бет"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:559 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/formatting.rs:561 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:265
 msgid "Section"
 msgstr "Бөлім"
@@ -4341,7 +4341,7 @@ msgstr "Сызықтары салынған ретімен қайта салын
 
 #: crates/desk-ui/src/drawing_pane.rs:53
 #: crates/desk-ui/src/function_browser.rs:18
-#: crates/desk-ui/src/table_pane.rs:32
+#: crates/desk-ui/src/table_pane.rs:34
 msgid "Duration"
 msgstr "Ұзақтығы"
 
@@ -4387,7 +4387,7 @@ msgid "Lines"
 msgstr "Жолдар"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1101 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1104 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Таңбалар"
 
@@ -4428,7 +4428,7 @@ msgstr "Фон пішіні"
 msgid "Border"
 msgstr "Шекара"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:310
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:316
 msgid "Border Width"
 msgstr "Шекара ені"
 
@@ -4558,7 +4558,7 @@ msgstr "Б_ірден ашу"
 #: crates/desk-ui/src/formatting.rs:358 crates/desk-ui/src/formatting.rs:365
 #: crates/desk-ui/src/formatting.rs:391 crates/desk-ui/src/formatting.rs:413
 #: crates/desk-ui/src/formatting.rs:439 crates/desk-ui/src/formatting.rs:449
-#: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/formatting.rs:539
+#: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/formatting.rs:541
 #: crates/desk-ui/src/object_text_pane.rs:168
 msgid "Style"
 msgstr "Стиль"
@@ -4631,12 +4631,12 @@ msgstr "{number}-кесте стилі"
 msgid "Region"
 msgstr "Аймақ"
 
-#: crates/desk-ui/src/editing/tables.rs:849
+#: crates/desk-ui/src/editing/tables.rs:860
 #, c-format
 msgid "%d cells selected"
 msgstr "%d ұяшық белгіленді"
 
-#: crates/desk-ui/src/editing/tables.rs:865
+#: crates/desk-ui/src/editing/tables.rs:876
 #, c-format
 msgid "%d objects selected"
 msgstr "%d нысан белгіленді"
@@ -5281,8 +5281,8 @@ msgstr "Реңкті суретпен құю"
 msgid "Advanced Gradient Fill"
 msgstr "Кеңейтілген градиентпен құю"
 
-#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:285
-#: crates/desk-ui/src/table_pane.rs:302 crates/desk-ui/src/undo_names.rs:88
+#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:291
+#: crates/desk-ui/src/table_pane.rs:308 crates/desk-ui/src/undo_names.rs:88
 msgid "Fill"
 msgstr "Құю"
 
@@ -5874,7 +5874,7 @@ msgid "Text that flows from page to page; off, a page layout document"
 msgstr "Беттен бетке ағатын мәтін; сөндірулі болса — бет макеті құжаты"
 
 #: crates/desk-ui/src/formatting.rs:378 crates/desk-ui/src/layout_pane.rs:273
-#: crates/desk-ui/src/undo_names.rs:233
+#: crates/desk-ui/src/table_pane.rs:375 crates/desk-ui/src/undo_names.rs:233
 msgid "Layout"
 msgstr "Макет"
 
@@ -5897,33 +5897,33 @@ msgstr "Дыбыс"
 msgid "Gallery"
 msgstr "Галерея"
 
-#: crates/desk-ui/src/formatting.rs:561 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:563 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Бетбелгілер"
 
-#: crates/desk-ui/src/formatting.rs:1092
+#: crates/desk-ui/src/formatting.rs:1095
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Статистика"
 
-#: crates/desk-ui/src/formatting.rs:1094
+#: crates/desk-ui/src/formatting.rs:1097
 msgid "Show All"
 msgstr "Барлығын көрсету"
 
-#: crates/desk-ui/src/formatting.rs:1100 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1103 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Сөздер"
 
-#: crates/desk-ui/src/formatting.rs:1102 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1105 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Абзацтар"
 
-#: crates/desk-ui/src/formatting.rs:1103 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1106 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Бөлімдер"
 
-#: crates/desk-ui/src/formatting.rs:1104 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1107 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Графика"
 
@@ -6796,7 +6796,7 @@ msgid "Right Margin"
 msgstr "Оң жиек"
 
 #: crates/desk-ui/src/layout_pane.rs:283 crates/desk-ui/src/layout_pane.rs:653
-#: crates/desk-ui/src/objects_pane.rs:55
+#: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:376
 msgid "Inside Margin"
 msgstr "Ішкі жиек"
 
@@ -7387,7 +7387,7 @@ msgstr "Келесі жазба"
 msgid "Record"
 msgstr "Жазба"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:283
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:289
 msgid "Merge"
 msgstr "Біріктіру"
 
@@ -7865,19 +7865,19 @@ msgid "The gradient stretches across the page"
 msgstr "Градиент бет бойына созылады"
 
 #: crates/desk-ui/src/object_text_pane.rs:220
-#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:340
+#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:346
 #: crates/desk-ui/src/undo_names.rs:206
 msgid "Alignment"
 msgstr "Туралау"
 
 #: crates/desk-ui/src/object_text_pane.rs:232
 #: crates/desk-ui/src/object_text_pane.rs:234
-#: crates/desk-ui/src/table_pane.rs:245
+#: crates/desk-ui/src/table_pane.rs:251
 msgid "Right to Left"
 msgstr "Оңнан солға"
 
 #: crates/desk-ui/src/object_text_pane.rs:237
-#: crates/desk-ui/src/table_pane.rs:341
+#: crates/desk-ui/src/table_pane.rs:347
 msgid "Horizontal"
 msgstr "Көлденең"
 
@@ -10094,176 +10094,176 @@ msgstr "Толтырғыш"
 msgid "Remove Tab Stop"
 msgstr "Табуляция позициясын алып тастау"
 
-#: crates/desk-ui/src/table_pane.rs:33
+#: crates/desk-ui/src/table_pane.rs:35
 msgid "Fraction"
 msgstr "Бөлшек"
 
-#: crates/desk-ui/src/table_pane.rs:40
+#: crates/desk-ui/src/table_pane.rs:42
 msgid "All Borders"
 msgstr "Барлық шекаралар"
 
-#: crates/desk-ui/src/table_pane.rs:41
+#: crates/desk-ui/src/table_pane.rs:43
 msgid "Outside Borders"
 msgstr "Сыртқы шекаралар"
 
-#: crates/desk-ui/src/table_pane.rs:42
+#: crates/desk-ui/src/table_pane.rs:44
 msgid "Inside Borders"
 msgstr "Ішкі шекаралар"
 
-#: crates/desk-ui/src/table_pane.rs:43
+#: crates/desk-ui/src/table_pane.rs:45
 msgid "Top Border"
 msgstr "Жоғарғы шекара"
 
-#: crates/desk-ui/src/table_pane.rs:44
+#: crates/desk-ui/src/table_pane.rs:46
 msgid "Bottom Border"
 msgstr "Төменгі шекара"
 
-#: crates/desk-ui/src/table_pane.rs:45
+#: crates/desk-ui/src/table_pane.rs:47
 msgid "Left Border"
 msgstr "Сол шекара"
 
-#: crates/desk-ui/src/table_pane.rs:46
+#: crates/desk-ui/src/table_pane.rs:48
 msgid "Right Border"
 msgstr "Оң шекара"
 
-#: crates/desk-ui/src/table_pane.rs:51
+#: crates/desk-ui/src/table_pane.rs:53
 msgid "Greater Than"
 msgstr "Үлкен"
 
-#: crates/desk-ui/src/table_pane.rs:52
+#: crates/desk-ui/src/table_pane.rs:54
 msgid "Less Than"
 msgstr "Кіші"
 
-#: crates/desk-ui/src/table_pane.rs:53
+#: crates/desk-ui/src/table_pane.rs:55
 msgid "Equal To"
 msgstr "Тең"
 
-#: crates/desk-ui/src/table_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:56
 msgid "Text Contains"
 msgstr "Мәтінде бар"
 
-#: crates/desk-ui/src/table_pane.rs:55
+#: crates/desk-ui/src/table_pane.rs:57
 msgid "Date Is Before Today"
 msgstr "Күні бүгіннен бұрын"
 
-#: crates/desk-ui/src/table_pane.rs:56
+#: crates/desk-ui/src/table_pane.rs:58
 msgid "Cell Is Empty"
 msgstr "Ұяшық бос"
 
-#: crates/desk-ui/src/table_pane.rs:234 crates/desk-ui/src/undo_names.rs:52
+#: crates/desk-ui/src/table_pane.rs:240 crates/desk-ui/src/undo_names.rs:52
 msgid "Outline Table Title"
 msgstr "Кесте атауының жиегі"
 
-#: crates/desk-ui/src/table_pane.rs:235
+#: crates/desk-ui/src/table_pane.rs:241
 msgid "Header Rows"
 msgstr "Тақырып жолдары"
 
-#: crates/desk-ui/src/table_pane.rs:236
+#: crates/desk-ui/src/table_pane.rs:242
 msgid "Header Columns"
 msgstr "Тақырып бағандары"
 
-#: crates/desk-ui/src/table_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:243
 msgid "Footer Rows"
 msgstr "Төменгі жолдар"
 
-#: crates/desk-ui/src/table_pane.rs:238
+#: crates/desk-ui/src/table_pane.rs:244
 msgid "Repeat Header Rows on Each Page"
 msgstr "Тақырып жолдарын әр бетте қайталау"
 
-#: crates/desk-ui/src/table_pane.rs:239
+#: crates/desk-ui/src/table_pane.rs:245
 msgid "Alternating Row Color"
 msgstr "Кезектесетін жол түсі"
 
-#: crates/desk-ui/src/table_pane.rs:240
+#: crates/desk-ui/src/table_pane.rs:246
 msgid "Table Font Size"
 msgstr "Кесте қарпінің өлшемі"
 
-#: crates/desk-ui/src/table_pane.rs:242
+#: crates/desk-ui/src/table_pane.rs:248
 msgid "Return Moves to Next Cell"
 msgstr "Enter келесі ұяшыққа өтеді"
 
-#: crates/desk-ui/src/table_pane.rs:243
+#: crates/desk-ui/src/table_pane.rs:249
 msgid "Suggest Values of the Column"
 msgstr "Бағанның мәндерін ұсыну"
 
-#: crates/desk-ui/src/table_pane.rs:247
+#: crates/desk-ui/src/table_pane.rs:253
 msgid "Tab in the Last Cell"
 msgstr "Соңғы ұяшықтағы Tab"
 
-#: crates/desk-ui/src/table_pane.rs:249
+#: crates/desk-ui/src/table_pane.rs:255
 msgid "Adds a Row"
 msgstr "Жол қосады"
 
-#: crates/desk-ui/src/table_pane.rs:250
+#: crates/desk-ui/src/table_pane.rs:256
 msgid "Adds a Column"
 msgstr "Баған қосады"
 
-#: crates/desk-ui/src/table_pane.rs:251
+#: crates/desk-ui/src/table_pane.rs:257
 msgid "Goes to the First Cell"
 msgstr "Бірінші ұяшыққа өтеді"
 
-#: crates/desk-ui/src/table_pane.rs:270
+#: crates/desk-ui/src/table_pane.rs:276
 msgid "Rows"
 msgstr "Жолдар"
 
-#: crates/desk-ui/src/table_pane.rs:274
+#: crates/desk-ui/src/table_pane.rs:280
 msgctxt "table"
 msgid "Columns"
 msgstr "Бағандар"
 
-#: crates/desk-ui/src/table_pane.rs:275
+#: crates/desk-ui/src/table_pane.rs:281
 msgid "Rows and Columns"
 msgstr "Жолдар мен бағандар"
 
-#: crates/desk-ui/src/table_pane.rs:295 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/table_pane.rs:301 crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "Деректер пішімі"
 
-#: crates/desk-ui/src/table_pane.rs:297
+#: crates/desk-ui/src/table_pane.rs:303
 msgid "Edit Custom Format…"
 msgstr "Таңдаулы пішімді түзету…"
 
-#: crates/desk-ui/src/table_pane.rs:301
+#: crates/desk-ui/src/table_pane.rs:307
 msgid "Thousands Separator"
 msgstr "Мыңдықтар бөлгіші"
 
-#: crates/desk-ui/src/table_pane.rs:305
+#: crates/desk-ui/src/table_pane.rs:311
 msgid "Wrap Text in Cell"
 msgstr "Ұяшықтағы мәтінді тасымалдау"
 
-#: crates/desk-ui/src/table_pane.rs:306
+#: crates/desk-ui/src/table_pane.rs:312
 msgid "No Borders"
 msgstr "Шекарасыз"
 
-#: crates/desk-ui/src/table_pane.rs:309 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/table_pane.rs:315 crates/desk-ui/src/undo_names.rs:211
 msgid "Borders"
 msgstr "Шекаралар"
 
-#: crates/desk-ui/src/table_pane.rs:329
+#: crates/desk-ui/src/table_pane.rs:335
 msgid "Highlight When"
 msgstr "Қашан ерекшелеу"
 
-#: crates/desk-ui/src/table_pane.rs:335 crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/table_pane.rs:341 crates/desk-ui/src/undo_names.rs:282
 msgid "Conditional Highlighting"
 msgstr "Шартты ерекшелеу"
 
-#: crates/desk-ui/src/table_pane.rs:364
+#: crates/desk-ui/src/table_pane.rs:370
 msgid "Vertical"
 msgstr "Тік"
 
-#: crates/desk-ui/src/table_pane.rs:387
+#: crates/desk-ui/src/table_pane.rs:396
 msgid "Copy Table Style"
 msgstr "Кесте стилін көшіру"
 
-#: crates/desk-ui/src/table_pane.rs:388 crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/table_pane.rs:397 crates/desk-ui/src/undo_names.rs:60
 msgid "Paste Table Style"
 msgstr "Кесте стилін кірістіру"
 
-#: crates/desk-ui/src/table_pane.rs:389 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/table_pane.rs:398 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Table Style"
 msgstr "Кесте стилін жасау"
 
-#: crates/desk-ui/src/table_pane.rs:804
+#: crates/desk-ui/src/table_pane.rs:840
 msgid "Create Custom Format…"
 msgstr "Таңдаулы пішім жасау…"
 

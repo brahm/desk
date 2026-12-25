@@ -1157,6 +1157,8 @@ fn w169_tables_have_the_look_of_their_styles() {
         .reference(25, 270)
         .reference(49, 290);
     let cell_style = |props: Writer| Writer::new().message(11, &props);
+    // The room around the text of the last cell.
+    let sides = (1..=4).fold(Writer::new(), |sides, side| sides.float(side, 12.0));
     let bytes = write_archive(&[
         (
             1,
@@ -1205,7 +1207,12 @@ fn w169_tables_have_the_look_of_their_styles() {
         (
             262,
             table::CELL_STYLE,
-            cell_style(Writer::new().message(1, &fill(1.0, 0.0, 0.0)).uint(8, 1)),
+            cell_style(
+                Writer::new()
+                    .message(1, &fill(1.0, 0.0, 0.0))
+                    .uint(8, 1)
+                    .message(9, &sides),
+            ),
         ),
         (
             270,
@@ -1283,12 +1290,13 @@ fn w169_tables_have_the_look_of_their_styles() {
     let last = &table.cell(2, 1).style;
     assert_eq!(last.fill, Some(CellFill::Color(Rgba::rgb(255, 0, 0))));
     assert_eq!(last.v_align, VAlign::Middle);
+    assert_eq!(last.inset, Some(12_000));
     assert_eq!(table.h_border(1, 1).map(|b| b.width), Some(3000));
     assert_eq!(table.h_border(2, 0), None);
     assert_eq!(table.v_border(0, 1).map(|b| b.width), Some(2000));
     let first = &table.cell(2, 0).style;
     assert_eq!(first.fill, None);
-    assert_eq!(first.v_align, VAlign::Bottom);
+    assert_eq!((first.v_align, first.inset), (VAlign::Bottom, None));
 }
 
 #[test]
