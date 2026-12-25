@@ -348,6 +348,10 @@ impl<T: CellText> Table<T> {
             .cells()
             .flat_map(|(r, c)| self.cell(r, c).objects.iter().copied().collect::<Vec<_>>())
             .collect();
+        // The joined text goes where the first of its links goes (T093).
+        let link = whole
+            .cells()
+            .find_map(|(r, c)| self.cell(r, c).linked().cloned());
         for (r, c) in whole.cells().collect::<Vec<_>>() {
             if (r, c) != (whole.row, whole.col) {
                 let cleared = self.cell(r, c).cleared();
@@ -357,8 +361,10 @@ impl<T: CellText> Table<T> {
                 };
             }
         }
-        self.cell_mut(whole.row, whole.col).content = content;
-        self.cell_mut(whole.row, whole.col).objects = objects.into();
+        let merged = self.cell_mut(whole.row, whole.col);
+        merged.content = content;
+        merged.objects = objects.into();
+        merged.link = link;
         let merges = self.merges_mut();
         merges.retain(|m| !m.overlaps(&whole));
         merges.push(whole);
@@ -498,6 +504,7 @@ impl<T: CellText> Table<T> {
                 cell.content = Content::Empty;
                 // The objects in its lines are of what it holds (W106).
                 cell.objects = Default::default();
+                cell.link = None;
             }
         }
     }
@@ -722,6 +729,33 @@ mod tests {
         t.fill(Area::between((0, 0), (0, 1)), FillDirection::Down, 2);
         assert_eq!(texts(&t, 0), ["do", "do", "do"]);
         assert_eq!(texts(&t, 1), ["Montag", "Dienstag", "Mittwoch"]);
+    }
+
+    #[test]
+    fn t093_a_link_goes_with_the_text_of_its_cell() {
+        let en = Locale::en_us();
+        let mut t = table(&[&["a", "b"], &["", ""], &["", ""]]);
+        t.cell_mut(0, 1).link = Some("https://b.org".into());
+        assert_eq!(t.linked_cells(), [(0, 1)]);
+        // A copy links too, and a cell cleared or typed over does not.
+        t.fill(Area::between((0, 1), (0, 1)), FillDirection::Down, 1);
+        assert_eq!(t.linked_cells(), [(0, 1), (1, 1)]);
+        t.clear(Area::between((0, 1), (0, 1)), false);
+        t.type_text(1, 1, "c", &en);
+        assert_eq!(t.linked_cells(), []);
+        t.type_text(0, 1, "b", &en);
+        assert_eq!(t.linked_cells(), []);
+        // Only text links, and an empty row like this one does not.
+        t.type_text(1, 0, "12", &en);
+        for (row, col) in [(0, 1), (1, 0)] {
+            t.cell_mut(row, col).link = Some("https://b.org".into());
+        }
+        assert_eq!(t.linked_cells(), [(0, 1)]);
+        assert_eq!(t.cell(0, 1).cleared().link, None);
+        // The joined text goes where the first link did.
+        t.merge(Area::between((0, 0), (0, 1)), &en).unwrap();
+        assert_eq!(t.source_text(0, 0, &en), "a\tb");
+        assert_eq!(t.linked_cells(), [(0, 0)]);
     }
 
     #[test]

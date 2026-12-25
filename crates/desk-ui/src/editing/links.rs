@@ -290,7 +290,7 @@ impl TextEditor {
 
     /// Where a link goes until the user names its place: the web, or the
     /// next slide, the first kind that Keynote 16.0 offers.
-    fn new_link(&self) -> &'static str {
+    pub(super) fn new_link(&self) -> &'static str {
         if self.is_presentation() {
             "desk:slide/next"
         } else {
@@ -304,9 +304,12 @@ impl TextEditor {
         self.link_here().is_some()
     }
 
-    /// The link of the first of the selected objects, or of the text
-    /// (W102).
+    /// The link of the selected cells, of the first of the selected
+    /// objects, or of the text (W102).
     pub(super) fn link_here(&self) -> Option<Arc<str>> {
+        if self.selected_cells().is_some() {
+            return self.cells_link();
+        }
         let state = self.state.borrow();
         let document = state.editor.document();
         match state.objects.first() {
@@ -315,9 +318,12 @@ impl TextEditor {
         }
     }
 
-    /// The text of the link at the cursor, that the popover of the link
-    /// lets change (B-169 AC-13).
+    /// The text of the link at the cursor or of the selected cell, that the
+    /// popover of the link lets change (B-169 AC-13).
     pub fn link_text(&self) -> Option<String> {
+        if self.selected_cells().is_some() {
+            return self.linked_cell_text();
+        }
         if self.has_selected_objects() {
             return None;
         }
@@ -329,22 +335,26 @@ impl TextEditor {
         text.get(range).map(str::to_owned)
     }
 
-    /// Changes the text of the link at the cursor, and selects it. A link
-    /// keeps some text, in one paragraph.
+    /// Changes the text of the link at the cursor, and selects it, or that
+    /// of the selected cell. A link keeps some text, in one paragraph.
     pub fn set_link_text(&self, text: &str) {
         let text = text.replace(char::is_control, " ");
         let Some(old) = self.link_text().filter(|old| *old != text) else {
-            return;
-        };
-        let start = self.selection().ordered().0;
-        let link = link_at(self.state.borrow().editor.document(), start);
-        let (Some((link, range)), Some(first)) = (link, old.chars().next()) else {
             return;
         };
         if text.is_empty() {
             self.view.area().error_bell();
             return;
         }
+        if self.selected_cells().is_some() {
+            self.set_linked_cell_text(&text);
+            return;
+        }
+        let start = self.selection().ordered().0;
+        let link = link_at(self.state.borrow().editor.document(), start);
+        let (Some((link, range)), Some(first)) = (link, old.chars().next()) else {
+            return;
+        };
         let paragraph = start.paragraph;
         let spot = |offset| Spot::new(paragraph, offset);
         self.select(Selection::cursor(spot(range.start)));
@@ -367,9 +377,12 @@ impl TextEditor {
     }
 
     /// Where the selection is in the area of the document, for a popover
-    /// beside it: the first object, or the first line of the text.
+    /// beside it: the first cell, the first object, or the first line of
+    /// the text.
     pub fn selection_in_area(&self) -> Option<gtk::gdk::Rectangle> {
-        let at = {
+        let at = if self.selected_cells().is_some() {
+            self.first_cell_rect()
+        } else {
             let state = self.state.borrow();
             match state.objects.first() {
                 Some(id) if state.story.is_none() => {
@@ -388,8 +401,8 @@ impl TextEditor {
                         })
                     })
                 }
-            }?
-        };
+            }
+        }?;
         let (x, y, w, h) = self
             .view
             .to_area_rect(at.page, (at.x0, at.y0), (at.x1, at.y1))?;
@@ -398,10 +411,30 @@ impl TextEditor {
         ))
     }
 
+    /// The place that a text names, a bookmark or an address, or else that
+    /// of a new link.
+    pub(super) fn link_for(&self, text: &str) -> String {
+        let text = text.trim();
+        let bookmarked = bookmarks(&self.state.borrow().editor.snapshot())
+            .iter()
+            .any(|(name, _, _)| &**name == text);
+        if bookmarked {
+            format!("#{text}")
+        } else if text.contains(char::is_whitespace) || !text.contains('.') {
+            self.new_link().to_owned()
+        } else {
+            link_target(text)
+        }
+    }
+
     /// Links the selection to the place its text names, or puts a new
     /// link at the cursor, selected, to name its place in the Inspector
     /// (EST-25).
     pub fn insert_link(&self) {
+        if self.selected_cells().is_some() {
+            self.insert_cell_links();
+            return;
+        }
         // Selected objects get a link that the popover of the link then
         // changes (W102).
         if self.has_selected_objects() {
@@ -425,19 +458,7 @@ impl TextEditor {
         let selection = self.selection();
         let (start, end) = selection.ordered();
         if start != end {
-            let text = self.selected_text();
-            let names: Vec<Arc<str>> = bookmarks(&self.state.borrow().editor.snapshot())
-                .into_iter()
-                .map(|(n, _, _)| n)
-                .collect();
-            let trimmed = text.trim();
-            let link = if names.iter().any(|n| &**n == trimmed) {
-                format!("#{trimmed}")
-            } else if trimmed.contains(char::is_whitespace) || !trimmed.contains('.') {
-                self.new_link().to_owned()
-            } else {
-                link_target(trimmed)
-            };
+            let link = self.link_for(&self.selected_text());
             self.format_edit("Insert Link", move |edit| {
                 let document = edit.document();
                 let from = at_spot(document, start)?;
@@ -473,24 +494,23 @@ impl TextEditor {
     pub fn set_link(&self, place: &str) {
         let place = link_target(place);
         let link = (!place.is_empty()).then(|| Arc::<str>::from(place));
+        let name = if link.is_some() {
+            "Link"
+        } else {
+            "Remove Link"
+        };
+        if self.selected_cells().is_some() {
+            self.set_cell_links(name, link.as_ref());
+            return;
+        }
         // The selected objects link where a click on them goes (W102).
         if self.has_selected_objects() {
             let ids = self.selected_objects();
-            let name = if link.is_some() {
-                "Link"
-            } else {
-                "Remove Link"
-            };
             self.format_edit(name, move |edit| edit.set_object_links(&ids, link));
             return;
         }
         let Some((from, to)) = self.link_range() else {
             return;
-        };
-        let name = if link.is_some() {
-            "Link"
-        } else {
-            "Remove Link"
         };
         self.format_edit(name, move |edit| {
             let document = edit.document();
@@ -550,7 +570,9 @@ impl TextEditor {
         if self.story().is_some() {
             return;
         }
-        // The selected objects, or the text.
+        // The selected cells or objects, or the text.
+        let cells = self.selected_cells().zip(self.table_selection());
+        let cells = cells.map(|(cells, (_, area))| (cells.id, area));
         let objects = self.has_selected_objects().then(|| self.selected_objects());
         let range = if objects.is_some() {
             None
@@ -584,6 +606,9 @@ impl TextEditor {
                 let start = at_spot(document, Spot::new(index, 0))?;
                 let end = at_spot(document, Spot::new(index, length))?;
                 edit.set_bookmark(start, end, Some(name))?;
+            }
+            if let Some(cells) = cells {
+                return super::cell_links::link_cells(edit, cells, &link);
             }
             if let Some(ids) = &objects {
                 return edit.set_object_links(ids, Some(link));

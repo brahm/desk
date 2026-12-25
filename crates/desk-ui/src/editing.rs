@@ -24,6 +24,7 @@ use crate::text_nav::{self, Selection, Spot};
 use crate::view::{CommentFlag, DocumentView, WeakView};
 
 mod cell_drag;
+mod cell_links;
 mod changes;
 mod chart_looks;
 mod clipboard;

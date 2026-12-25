@@ -377,7 +377,11 @@ impl TextEditor {
             return name;
         }
         if let Some(name) = self.object_pointer(x, y, turning) {
-            return name;
+            return if name == "cell" && self.active_cell_link(x, y).is_some() {
+                "pointer"
+            } else {
+                name
+            };
         }
         // As `follow_link` finds the link a click follows.
         let on_link = self.spot_at(x, y).is_some_and(|spot| {
@@ -403,7 +407,14 @@ impl TextEditor {
             if keyboard {
                 return false;
             }
-            let Some(spot) = this.spot_at(f64::from(x), f64::from(y)) else {
+            let (x, y) = (f64::from(x), f64::from(y));
+            if let Some(link) = this.cell_link_under(x, y) {
+                let state = this.state.borrow();
+                let words = super::links::link_words(Self::main_document(&state), &link);
+                tooltip.set_text(Some(&words));
+                return true;
+            }
+            let Some(spot) = this.spot_at(x, y) else {
                 return false;
             };
             let link = {

@@ -248,7 +248,7 @@ NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the wa
 NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Copy Style, inactive	planned	rule	-	-
 NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Paste Style, inactive	planned	rule	-	-
 NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). Links in cells come with T093
+NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). A cell links all of its text (AC-15, D-174)
 NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Context menu > Edit Link…	same	test	-	B-169 AC-13
 NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Remove Link	same	test	-	B-169 AC-13
 NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text
@@ -1408,7 +1408,7 @@ NS-1334	Guide: text	Format text into columns	-	In	NOBJ-02 NVMI-03 T142	mapped	C3
 NS-1335	Guide: text	Format lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation…, and a double click to edit it	same	test	-	W104
 NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	-	planned	rule	-	The text background of More Text Options
-NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	-	planned	rule	-	-
+NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; popover of the link	differs	test	B-317	B-169 AC-8 to AC-18. A part of the text of a cell links in C4
 NS-1339	Guide: text	Add borders and rules (lines) to separate text	-	In	NXVI-60 T140	added	C3	-	planned	rule	-	-
 NS-1340	Guide: objects	Add an image; Edit an image	-	In	NOBJ-09 NXVI-69 T155 T156 T157	added	C2	Insert > Choose…, the Media button, a drag and a paste; the Image tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-1341	Guide: objects	Add an image gallery	-	In	NXVI-68 T158	added	C2	Insert > Image Gallery, and the Gallery tab	same	test	-	B-124-images AC-22 to AC-25

@@ -309,10 +309,16 @@ pub(crate) fn export_table(
             let cell = table.cell(r, c);
             let shown = table.shown(&values, r, c, locale);
             let value = values.get(r, c);
+            let mut paragraphs = text_paragraphs(&shown.text);
+            if let Some(link) = cell.linked() {
+                for span in paragraphs.iter_mut().flat_map(|p| &mut p.spans) {
+                    span.link = Some(link.to_string());
+                }
+            }
             let mut out_cell = odf::TableCell {
                 columns_spanned: span.cols,
                 rows_spanned: span.rows,
-                paragraphs: with_objects(text_paragraphs(&shown.text), &cell.objects),
+                paragraphs: with_objects(paragraphs, &cell.objects),
                 annotations: super::comments::cell_annotations(document, cell.comment),
                 ..odf::TableCell::default()
             };
@@ -525,6 +531,11 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             };
             let target = table.cell_mut(r, c);
             target.content = content;
+            // Desk links all the text of a cell, where its first link goes.
+            // shortcut: one link for each cell, until cells have rich text.
+            let mut spans = cell.paragraphs.iter().flat_map(|p| &p.spans);
+            let link = spans.find_map(|span| span.link.as_deref());
+            target.link = link.map(Into::into);
             match cell.value_type.as_deref() {
                 Some("percentage") => {
                     target.format = Format::Percent {

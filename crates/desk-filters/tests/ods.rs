@@ -552,12 +552,41 @@ fn t154_the_links_to_sheets_come_back() {
     };
     let second = sheets(&editor)[1];
     let shape = editor.document().sheet_objects(second)[2].id;
+    // The links of the shape and of a cell of a table (T093), which go to
+    // the same sheet.
     let link = |document: &Document| {
         let mut linked = document.objects().iter().filter_map(|o| o.link.clone());
-        linked.next().map(|l| l.to_string())
+        let cells: Vec<_> = document
+            .objects()
+            .iter()
+            .filter_map(|o| match &o.kind {
+                ObjectKind::Table(table) => Some(table),
+                _ => None,
+            })
+            .flat_map(|table| {
+                let cells = table.linked_cells().into_iter();
+                cells.map(|(row, col)| table.cell(row, col).link.clone())
+            })
+            .collect();
+        let shape = linked.next();
+        assert_eq!(cells.len(), 1);
+        assert_eq!(cells[0], shape);
+        shape.map(|l| l.to_string())
     };
+    let objects = editor.document().sheet_objects(second);
+    let mut tables = objects
+        .iter()
+        .filter(|o| matches!(o.kind, ObjectKind::Table(_)));
+    let table = Object::clone(tables.next().unwrap());
     editor
         .edit("Link", |edit| {
+            let mut table = table.clone();
+            if let ObjectKind::Table(table) = &mut table.kind {
+                let cell = Arc::make_mut(table).cell_mut(1, 1);
+                cell.content = Content::Text("Costs".into());
+                cell.link = Some("desk:page/2".into());
+            }
+            edit.replace_object(table)?;
             edit.rename_sheet(second, "Costs of 100%")?;
             edit.set_object_links(&[shape], Some("desk:page/2".into()))
         })

@@ -407,3 +407,55 @@ fn w139_a_table_from_right_to_left_survives_odt_and_word() {
     let after = desk_filters::read_docx(&bytes).unwrap();
     assert!(table_of(&after).options.right_to_left);
 }
+
+/// T093 (B-169 AC-18): the link of a cell in the files of Desk, of other
+/// programs and of Word, and in a book.
+#[test]
+fn t093_the_link_of_a_cell_comes_back() {
+    let link = "https://a.org/?a=1&b=2";
+    let document = document_with(|t| {
+        t.cell_mut(1, 0).link = Some(link.into());
+        t.cell_mut(1, 0).style.text.bold = true;
+        t.cell_mut(2, 0).link = Some("#Notes".into());
+    });
+    let linked = |document: &Document| {
+        let table = table_of(document);
+        let cells = table.linked_cells();
+        let to = |&(row, col): &(u32, u32)| table.cell(row, col).link.clone().unwrap();
+        (cells.clone(), cells.iter().map(to).collect::<Vec<_>>())
+    };
+    let before = linked(&document);
+    assert_eq!(before.0, [(1, 0), (2, 0)]);
+    let bytes = write_odt(&document).unwrap();
+    assert_eq!(linked(&read_odt(&bytes).unwrap()), before);
+    // As another program keeps it: without what only Desk reads.
+    let mut plain = odf::read_odt(&bytes).unwrap();
+    for o in objects(&mut plain) {
+        if let odf::DrawKind::Table(t) = &mut o.kind {
+            t.desk = None;
+        }
+    }
+    let after = read_odt(&odf::write_odt(&plain).unwrap()).unwrap();
+    assert_eq!(linked(&after), before);
+    let word = desk_filters::write_docx(&document, &desk_filters::DocxExtras::default()).unwrap();
+    let after = desk_filters::read_docx(&word).unwrap();
+    assert_eq!(linked(&after).0, before.0);
+    assert_eq!(&*linked(&after).1[0], link);
+    // The look of the cell comes from its text, inside the link.
+    assert!(table_of(&after).cell(1, 0).style.text.bold);
+    let options = desk_filters::EpubOptions::default();
+    let extras = desk_filters::EpubExtras::default();
+    let book = desk_filters::write_epub(&document, &options, &extras).unwrap();
+    let mut chapter = String::new();
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&book)).unwrap();
+    let name = zip
+        .file_names()
+        .map(|n| n.unwrap().into_owned())
+        .find(|n| n.ends_with("chapter1.xhtml"))
+        .unwrap();
+    std::io::Read::read_to_string(&mut zip.by_name(&name).unwrap(), &mut chapter).unwrap();
+    assert!(
+        chapter.contains(r#"<a href="https://a.org/?a=1&amp;b=2">Norte</a>"#),
+        "{chapter}"
+    );
+}

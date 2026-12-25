@@ -2245,6 +2245,10 @@ impl<'a> Converter<'a> {
                     .align;
             let run = p.content.iter().find_map(|i| match i {
                 w::Inline::Run(run) => Some(run),
+                w::Inline::Hyperlink { content, .. } => content.iter().find_map(|i| match i {
+                    w::Inline::Run(run) => Some(run),
+                    _ => None,
+                }),
                 _ => None,
             });
             if let Some(run) = run {

@@ -449,6 +449,8 @@ impl<T: CellText> Table<T> {
         let (content, new_format) = crate::format::parse_input(text, &format, locale);
         let cell = self.cell_mut(row, col);
         cell.content = content;
+        // What is typed over a link takes its place.
+        cell.link = None;
         if let Some(f) = new_format {
             cell.format = f;
         }
@@ -1052,6 +1054,16 @@ impl<T: CellText> Table<T> {
             }
         }
         out
+    }
+
+    /// The cells whose text links somewhere, row by row (T093).
+    pub fn linked_cells(&self) -> Vec<(u32, u32)> {
+        let cols = self.cols();
+        let linked = self.cells.iter().enumerate();
+        linked
+            .filter(|(_, cell)| cell.linked().is_some())
+            .map(|(i, _)| (i as u32 / cols, i as u32 % cols))
+            .collect()
     }
 
     /// The comments, by cell, row by row.
