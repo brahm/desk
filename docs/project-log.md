@@ -4348,6 +4348,47 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-25
+
+#### Set an equation in the line of a text as iWork 16.0 does (#589)
+
+##### What this changes
+
+An equation in the line of a text follows Pages, Numbers and Keynote 16.0, read on 24 December.
+
+- It stands on the baseline of its line.
+- Selected, it shows the Text tab and the Arrange tab, and its size and color are those of the text around it.
+- A new equation on a sheet or a slide has the size that Numbers or Keynote gives it.
+- Replace Image is offered for an equation on the page.
+- A connection line whose corner is halfway between its ends stays there when a file is opened again. It could move by 0.005 of a point, which the fuzz test of the CI found.
+
+##### Inventory rows and decisions
+
+- B-295 is closed (W104, T153, S113). `docs/specs/B-124-equations.md` says what was read, up to AC-14.
+
+##### Decisions assumed
+
+- D-165 replaces D-141.
+
+##### How it was tested
+
+- Tests check the baseline, the tabs, the size and the color that follow the text, one step of undo for both, and the size in each app.
+- A test writes and reads a connection line with ends an odd number of hundredths of a point apart. It failed before the correction, and the file of the fuzz test passes too.
+- The baseline and both tabs were seen on the screen.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low to medium. The line breaking of a text now takes how far an object goes under the baseline. A line with no equation is laid out as before.
+
+##### Left undone
+
+An equation inside a shape of Numbers and the tabs of one in the line in Keynote wait for a reading (B-310).
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 ### 2026-12-24
 
 #### Work with several images of a gallery at once, as Pages 16.0 does (#588)
