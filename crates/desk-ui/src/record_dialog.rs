@@ -17,6 +17,7 @@ use gtk::glib;
 
 use crate::formatting::labelled;
 use crate::i18n::tr;
+use crate::playback::Player;
 use crate::recorder::{self, Event, Recorder};
 use crate::waveform::{Mover, Waveform, clock};
 
@@ -54,7 +55,7 @@ struct Dialog {
     redone: RefCell<Vec<Vec<Splice>>>,
     recording: RefCell<Option<Recording>>,
     /// What plays, and where of the recording it started, in milliseconds.
-    player: RefCell<Option<(gtk::MediaFile, u32)>>,
+    player: RefCell<Option<(Player, u32)>>,
     closed: Cell<bool>,
 }
 
@@ -454,9 +455,7 @@ impl Dialog {
                 0
             };
             let rest = recorder::wave(&self.samples.borrow()[recorder::sample_at(from)..]);
-            let player = Media::from_bytes(rest)
-                .as_ref()
-                .and_then(crate::media::stream_of);
+            let player = Media::from_bytes(rest).as_ref().and_then(Player::new);
             if let Some(player) = player {
                 self.play_out(player, from);
             }
@@ -464,10 +463,10 @@ impl Dialog {
         self.refresh();
     }
 
-    fn play_out(self: &Rc<Self>, player: gtk::MediaFile, from: u32) {
+    fn play_out(self: &Rc<Self>, player: Player, from: u32) {
         // A player stopped before no longer counts.
         let weak = Rc::downgrade(self);
-        let done = move |player: &gtk::MediaFile| {
+        let done = move |player: &Player| {
             let Some(this) = weak.upgrade() else { return };
             let current = this.player.borrow().as_ref().map(|(p, _)| p.clone());
             if current.as_ref() == Some(player) {
@@ -495,11 +494,7 @@ impl Dialog {
 
     /// Stops playing; whether it played.
     fn stop_playing(&self) -> bool {
-        let player = self.player.take();
-        if let Some((player, _)) = &player {
-            crate::media::let_go(player);
-        }
-        player.is_some()
+        self.player.take().is_some()
     }
 
     /// Calls `accepted` with the samples when Insert or Done is pressed.
@@ -529,7 +524,7 @@ impl Dialog {
 }
 
 /// How long a player has played, in milliseconds.
-fn played(player: &gtk::MediaFile) -> u32 {
+fn played(player: &Player) -> u32 {
     u32::try_from(player.timestamp() / 1000).unwrap_or(0)
 }
 

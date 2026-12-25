@@ -92,6 +92,7 @@ mod page_templates_pane;
 mod paragraph_borders;
 mod password;
 mod picture_pane;
+mod playback;
 mod preferences;
 mod profile;
 mod properties;

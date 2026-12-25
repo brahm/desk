@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Movies and sounds as GTK plays them (OBJ-18, OBJ-19): the file the
+//! Movies and sounds as Desk plays them (OBJ-18, OBJ-19): the file the
 //! player reads, and the poster frame and the length that it finds.
 
 use std::cell::Cell;
@@ -13,6 +13,8 @@ use std::time::Duration;
 use desk_model::{Media, Picture};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
+
+use crate::playback::Player;
 
 /// How long finding the poster frame of a movie may take before it is
 /// left without one.
@@ -64,40 +66,6 @@ pub fn remove_old_files(cache: &Path) {
     }
 }
 
-/// What GTK plays a movie or a sound with, which keeps its file in memory
-/// for as long as it lives.
-pub fn stream_of(media: &Media) -> Option<gtk::MediaFile> {
-    let file = MemoryFile::of(media)
-        .inspect_err(|error| glib::g_warning!("desk", "cannot play: {error}"))
-        .ok()?;
-    let stream = gtk::MediaFile::for_filename(file.path());
-    stream.connect_file_notify(move |_| {
-        let _kept = &file;
-    });
-    Some(stream)
-}
-
-/// How long a player is kept once it is let go.
-const LINGER: Duration = Duration::from_secs(1);
-
-/// Lets go of what plays a movie or a sound. The player of GStreamer that is
-/// under it reports from a thread of its own, and one that goes while it
-/// reports takes the program with it, so it is paused, and goes once it has
-/// nothing more to say (L-013). One that is still opening its file waits for
-/// itself when it goes, and stops the program: it goes once it has opened it
-/// or could not.
-pub fn let_go(stream: &gtk::MediaFile) {
-    stream.pause();
-    let stream = stream.clone();
-    glib::timeout_add_local(LINGER, move || {
-        if stream.is_prepared() || stream.error().is_some() {
-            glib::ControlFlow::Break
-        } else {
-            glib::ControlFlow::Continue
-        }
-    });
-}
-
 /// A frame of a movie as a picture in PNG.
 fn picture_of(paintable: &gdk::Paintable) -> Option<Picture> {
     let (w, h) = (
@@ -137,14 +105,14 @@ pub struct Found {
 
 /// Finds how long a movie or a sound lasts and, for a movie, its size and
 /// its frame at `at` milliseconds, then calls `done` with them; with none of
-/// them when GTK cannot play the file.
+/// them when the player cannot play the file.
 pub fn probe(media: &Media, at: u32, done: impl FnOnce(Found) + 'static) {
-    let Some(stream) = stream_of(media) else {
+    let Some(stream) = Player::new(media) else {
         done(Found::default());
         return;
     };
     stream.set_muted(true);
-    // It is let go when it is done: what follows it does not keep it.
+    // It goes when it is done: what follows it does not keep it.
     let done = Rc::new(Cell::new(Some((done, stream.clone()))));
     let duration = Rc::new(Cell::new(None::<u32>));
     let finish = {
@@ -152,7 +120,6 @@ pub fn probe(media: &Media, at: u32, done: impl FnOnce(Found) + 'static) {
         let duration = duration.clone();
         Rc::new(move |poster: Option<Picture>| {
             if let Some((done, stream)) = done.take() {
-                let_go(&stream);
                 let size = (stream.intrinsic_width(), stream.intrinsic_height());
                 done(Found {
                     poster,
@@ -262,50 +229,5 @@ mod tests {
         // With none there it does nothing.
         remove_old_files(&cache);
         std::fs::remove_dir_all(&cache).unwrap();
-    }
-
-    /// The files in memory that this program has open, by their inodes.
-    fn open_files() -> std::collections::HashSet<u64> {
-        use std::os::unix::fs::MetadataExt;
-        let open = std::fs::read_dir("/proc/self/fd").unwrap().flatten();
-        open.map(|fd| fd.path())
-            .filter(|fd| {
-                std::fs::read_link(fd).is_ok_and(|to| to.to_string_lossy().contains("desk-media"))
-            })
-            .filter_map(|fd| Some(std::fs::metadata(fd).ok()?.ino()))
-            .collect()
-    }
-
-    #[test]
-    fn l013_a_player_goes_a_moment_after_it_is_let_go() {
-        crate::with_gtk(|| {
-            let before = open_files();
-            let found = Rc::new(Cell::new(false));
-            let done = found.clone();
-            probe(&sound(1), 0, move |_| done.set(true));
-            crate::optimize::tests::wait(|| found.get());
-            let own = &open_files() - &before;
-            assert_eq!(own.len(), 1, "its thread may still report");
-            crate::optimize::tests::wait(|| own.is_disjoint(&open_files()));
-            assert!(own.is_disjoint(&open_files()), "and its file goes with it");
-        });
-    }
-
-    #[test]
-    fn l013_a_player_that_is_still_opening_is_kept() {
-        crate::with_gtk(|| {
-            // One with no file is never open.
-            let stream = gtk::MediaFile::new();
-            let kept = stream.downgrade();
-            let_go(&stream);
-            drop(stream);
-            let after = std::time::Instant::now() + 2 * LINGER;
-            crate::optimize::tests::wait(|| std::time::Instant::now() > after);
-            let stream = kept.upgrade().expect("it is still opening");
-            stream.set_filename(Some("/no/such/file.mp3"));
-            drop(stream);
-            crate::optimize::tests::wait(|| kept.upgrade().is_none());
-            assert!(kept.upgrade().is_none(), "it could not open its file");
-        });
     }
 }

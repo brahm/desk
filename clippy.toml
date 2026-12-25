@@ -7,3 +7,8 @@ disallowed-methods = [
     { path = "libadwaita::SpinRow::builder", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
     { path = "gtk4::prelude::AccessibleExt::announce", reason = "it crashes with no accessibility bus: use crate::editing::say (B-307)" },
 ]
+
+disallowed-types = [
+    { path = "gtk4::MediaFile", reason = "it goes while a thread of its player reports, and takes the program down: use desk_ui::playback::Player (L-014)" },
+    { path = "gtk4::Video", reason = "it plays with gtk::MediaFile: use desk_ui::playback::Player (L-014)" },
+]

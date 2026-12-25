@@ -19,6 +19,7 @@ use gtk::prelude::*;
 use super::TextEditor;
 use super::handles::handles;
 use super::objects::{REACH, find};
+use crate::playback::Player as Stream;
 use crate::view::{MOVIE_BUTTON, MediaButton, PlayerMark, Playing};
 
 /// How far Rewind and Fast Forward go with the keyboard, which does not hold
@@ -53,7 +54,7 @@ pub(super) struct Player {
     id: NodeId,
     /// How it plays now.
     media: RefCell<Media>,
-    stream: gtk::MediaFile,
+    stream: Stream,
     /// Whether it was asked to play before the player had read the file.
     wanted: Cell<bool>,
     /// Whether it has played since it was selected.
@@ -66,7 +67,7 @@ pub(super) struct Player {
 
 /// Where a movie or a sound starts, and where it ends, in microseconds, as
 /// the player counts.
-fn span(media: &Media, stream: &gtk::MediaFile) -> (i64, i64) {
+fn span(media: &Media, stream: &Stream) -> (i64, i64) {
     let end = media.stop.map_or(i64::MAX, |stop| i64::from(stop) * 1000);
     (i64::from(media.start) * 1000, end.min(stream.duration()))
 }
@@ -168,16 +169,10 @@ impl Player {
             self.stream.pause();
             self.stream.seek(start);
         } else {
-            // Back and forth plays forward again, as GTK cannot play back.
+            // Back and forth plays forward again, as the player does not go back.
             self.stream.seek(start);
             self.stream.play();
         }
-    }
-}
-
-impl Drop for Player {
-    fn drop(&mut self) {
-        crate::media::let_go(&self.stream);
     }
 }
 
@@ -237,13 +232,13 @@ impl TextEditor {
 
     /// Makes the player of a movie or a sound, which stands at its start.
     fn load_media(&self, id: NodeId, media: Media) {
-        let Some(stream) = crate::media::stream_of(&media) else {
+        let Some(stream) = Stream::new(&media) else {
             return;
         };
         stream.set_volume(volume(&media));
         // The player of a stream, while it is of what is selected.
         let weak = Rc::new(self.downgrade());
-        let of = move |stream: &gtk::MediaFile| {
+        let of = move |stream: &Stream| {
             let this = weak.upgrade()?;
             let player = this.state.borrow().player.clone()?;
             (player.stream == *stream).then_some((this, player))
@@ -283,7 +278,7 @@ impl TextEditor {
             }
         });
         // Its button and those of the Inspector show whether it plays.
-        let told = move |stream: &gtk::MediaFile| {
+        let told = move |stream: &Stream| {
             if let Some((this, _)) = of(stream) {
                 this.show_objects();
                 this.selection_changed();
