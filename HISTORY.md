@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Play sound and movies with a player of Desk's own (B-322) (#618)
 * Keep the look of text typed over other text (B-125) (#617)
 * Format the selected cells with the keys of the text (T140, T133) (#616)
 * Say what a selection of text does not share (B-311) (#615)
