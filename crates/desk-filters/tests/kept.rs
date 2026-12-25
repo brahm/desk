@@ -77,7 +77,7 @@ fn styled_objects(document: Document) -> Document {
     let mut editor = Editor::new(document);
     let ids = editor
         .edit("Objects", |edit| {
-            let style = edit.add_object_style(ObjectStyleKind::Shape, "Sunset", graphic)?;
+            let style = edit.add_object_style(ObjectStyleKind::Shape, "Sunset", graphic, None)?;
             let normal = edit.document().styles().default_paragraph();
             let words = Arc::from([Paragraph::new(edit.new_id(), normal)]);
             let mut words = TextBox::new(words, Length::from_pt(4.0));

@@ -4,7 +4,9 @@
 //! The look of the selected objects and the styles of objects (OBJ-37,
 //! MOD-04).
 
-use desk_model::{ModelError, Object, ObjectKind, ObjectShadow, ObjectStyleKind, ShadowKind};
+use desk_model::{
+    ModelError, Object, ObjectKind, ObjectShadow, ObjectStyleKind, ShadowKind, Story,
+};
 
 use super::TextEditor;
 use super::object_info::styled;
@@ -91,10 +93,19 @@ impl TextEditor {
     }
 
     /// Gives the selected objects of its kind the look of an object style,
-    /// which they remember (MOD-04).
+    /// which they remember, and sets their text as it says (MOD-04, B-300).
     pub fn apply_object_style(&self, style: desk_model::StyleId) {
         self.arrange_objects("Object Style", |edit, ids| {
             edit.apply_object_style(ids, style)?;
+            Ok(None)
+        });
+    }
+
+    /// Gives the selected objects of its kind the look of an object style
+    /// and leaves their text as it is: Apply Shape Style Only (B-300).
+    pub fn apply_object_look(&self, style: desk_model::StyleId) {
+        self.arrange_objects("Object Style", |edit, ids| {
+            edit.apply_object_look(ids, style)?;
             Ok(None)
         });
     }
@@ -129,8 +140,9 @@ impl TextEditor {
             return;
         };
         self.arrange_objects("Update Style", |edit, _| {
-            edit.redefine_object_style(style, object.style.clone())?;
-            edit.apply_object_style(&[object.id], style)?;
+            let text = edit.document().object_text(&object);
+            edit.redefine_object_style(style, object.style.clone(), text)?;
+            edit.apply_object_look(&[object.id], style)?;
             Ok(None)
         });
     }
@@ -143,8 +155,9 @@ impl TextEditor {
         };
         let name = crate::i18n::tr("Style");
         self.arrange_objects("New Style", |edit, ids| {
-            let style = edit.add_object_style(kind, &name, object.style.clone())?;
-            edit.apply_object_style(ids, style)?;
+            let text = edit.document().object_text(&object);
+            let style = edit.add_object_style(kind, &name, object.style.clone(), text)?;
+            edit.apply_object_look(ids, style)?;
             Ok(None)
         });
     }
@@ -158,16 +171,13 @@ impl TextEditor {
         };
         let name = crate::i18n::tr("Default");
         self.arrange_objects("Define Default Style", |edit, ids| {
-            let current = edit
-                .document()
-                .object_style_of(&object)
-                .filter(|(_, same)| *same)
-                .map(|(style, _)| style.id);
+            let current = edit.document().style_worn_by(&object).map(|style| style.id);
             let style = match current {
                 Some(style) => style,
                 None => {
-                    let style = edit.add_object_style(kind, &name, object.style.clone())?;
-                    edit.apply_object_style(&ids[..1], style)?;
+                    let text = edit.document().object_text(&object);
+                    let style = edit.add_object_style(kind, &name, object.style.clone(), text)?;
+                    edit.apply_object_look(&ids[..1], style)?;
                     style
                 }
             };
@@ -176,19 +186,37 @@ impl TextEditor {
         });
     }
 
-    /// Makes the selected text box the appearance of the new text boxes of
-    /// the document: its look, the room around its text, the place of its
-    /// text, its wrap and the formatting of its text, as Format > Advanced >
-    /// Set as Default Text Box Appearance of Pages 15.4 (PXV-10).
+    /// Makes the selected text box, or the box or the shape whose text is
+    /// being edited, the appearance of the new text boxes of the document:
+    /// its look, the room around its text, the place of its text, its wrap
+    /// and the formatting of its text, as Format > Advanced > Set as Default
+    /// Text Box Appearance of Pages 15.4 (PXV-10, NS-0320).
     pub fn set_default_text_box(&self) {
-        let Some((object, ObjectStyleKind::TextBox)) = self.styled_object() else {
-            return;
+        let selection = self.selection();
+        let open = match &self.state.borrow().story {
+            Some(mode) => match mode.story {
+                Story::TextBox(id) => Some((id, mode.page)),
+                _ => None,
+            },
+            None => None,
         };
-        let name = crate::i18n::tr("Default");
-        self.arrange_objects("Set as Default Text Box Appearance", |edit, _| {
-            edit.set_default_text_box(object.id, &name)?;
-            Ok(None)
-        });
+        if let Some((id, _)) = open {
+            self.leave_story(None);
+            self.select_objects(vec![id]);
+        }
+        if let Some((object, kind)) = self.styled_object()
+            && (open.is_some() || kind == ObjectStyleKind::TextBox)
+        {
+            let name = crate::i18n::tr("Default");
+            self.arrange_objects("Set as Default Text Box Appearance", |edit, _| {
+                edit.set_default_text_box(object.id, &name)?;
+                Ok(None)
+            });
+        }
+        if let Some((id, page)) = open {
+            self.edit_text_box(id, page, None);
+            self.select(selection);
+        }
     }
 
     /// Renames an object style. A name that another style of its kind has

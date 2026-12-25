@@ -169,7 +169,7 @@ pub use object_edit::{
     frame_of_group, new_origin, reframed, translated, union,
 };
 pub use object_style::{
-    ObjectStyle, ObjectStyleKind, ObjectStyles, TextBoxDefault, apply_object_style,
+    ObjectStyle, ObjectStyleKind, ObjectStyles, ObjectText, apply_object_style,
 };
 pub use op::Op;
 pub use outline::{MAX_OUTLINE_LEVEL, heading_level};

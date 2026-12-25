@@ -1515,7 +1515,6 @@ fn placement(object: &odf::DrawObject) -> (f64, f64, f64, f64, i32) {
 fn import_object_styles(source: &Source<'_>, document: &mut Document) -> Result<(), FilterError> {
     let mut styles = desk_model::ObjectStyles::default();
     let mut defaults = Vec::new();
-    let mut text_box = None;
     for style in source
         .styles
         .iter()
@@ -1542,11 +1541,13 @@ fn import_object_styles(source: &Source<'_>, document: &mut Document) -> Result<
             name: name.into(),
             kind,
             graphic: model_look(source, g),
+            text: (kind.has_text() && g.padding.is_some())
+                .then(|| object_text(source, document, style).into()),
         });
         if g.default_object_style == Some(true) {
             defaults.push(id);
-            if kind == desk_model::ObjectStyleKind::TextBox && g.padding.is_some() {
-                text_box = Some(text_box_default(source, document, style));
+            if kind == desk_model::ObjectStyleKind::TextBox && g.wrap.is_some() {
+                styles.set_text_box_wrap(model_wrap(g, by_desk(source)));
             }
         }
     }
@@ -1564,32 +1565,19 @@ fn import_object_styles(source: &Source<'_>, document: &mut Document) -> Result<
     for id in defaults {
         styles.set_default(id);
     }
-    if let Some(text_box) = text_box {
-        styles.set_text_box_default(text_box);
-    }
     document.apply(desk_model::Op::SetObjectStyles { styles })?;
     Ok(())
 }
 
-/// What new text boxes take besides their look, from the default text box
-/// style of a file of Desk (PXV-10).
-fn text_box_default(
+/// How an object style of a file of Desk sets the text of a shape or a text
+/// box (PXV-10, B-300).
+fn object_text(
     source: &Source<'_>,
     document: &Document,
     style: &odf::Style,
-) -> desk_model::TextBoxDefault {
+) -> desk_model::ObjectText {
     let g = &style.properties.graphic;
-    let mut default = desk_model::TextBoxDefault::default();
-    if let Some(padding) = g.padding {
-        default.inset = length(padding);
-    }
-    default.vertical = match g.textarea_vertical_align.as_deref() {
-        Some("middle") => VerticalAlignment::Middle,
-        Some("bottom") => VerticalAlignment::Bottom,
-        _ => VerticalAlignment::Top,
-    };
-    default.wrap = model_wrap(g, by_desk(source));
-    default.paragraph_style = g.text_box_paragraph_style.as_deref().and_then(|name| {
+    let paragraph_style = g.text_box_paragraph_style.as_deref().and_then(|name| {
         let shown = source
             .styles
             .iter()
@@ -1601,9 +1589,17 @@ fn text_box_default(
             .map(desk_model::Style::id)
     });
     let text = &style.properties.text;
-    default.paragraph = para_attrs(&style.properties.paragraph, text);
-    default.character = char_attrs(source, text, 12.0);
-    default
+    desk_model::ObjectText {
+        inset: g.padding.map_or(Length::ZERO, length),
+        vertical: match g.textarea_vertical_align.as_deref() {
+            Some("middle") => VerticalAlignment::Middle,
+            Some("bottom") => VerticalAlignment::Bottom,
+            _ => VerticalAlignment::Top,
+        },
+        paragraph_style,
+        paragraph: para_attrs(&style.properties.paragraph, text),
+        character: char_attrs(source, text, 12.0),
+    }
 }
 
 /// Whether Desk wrote the document, whose `dynamic` wrap is Automatic.
@@ -4173,37 +4169,39 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
         graphic.object_style = Some(style.kind.name().to_owned());
         graphic.default_object_style = object_styles.is_default(style.id).then_some(true);
         let mut properties = odf::Properties::default();
-        // What new text boxes take besides their look, on the default text
-        // box style, when the document set it (PXV-10).
-        let text_box = object_styles.text_box_default();
-        if style.kind == desk_model::ObjectStyleKind::TextBox
-            && object_styles.is_default(style.id)
-            && *text_box != desk_model::TextBoxDefault::default()
-        {
-            graphic.padding = Some(odf_length(text_box.inset));
-            graphic.textarea_vertical_align = match text_box.vertical {
-                VerticalAlignment::Top => Some("top".into()),
-                VerticalAlignment::Middle => Some("middle".into()),
-                VerticalAlignment::Bottom => Some("bottom".into()),
-            };
-            let (wrap, through) = odf_wrap(text_box.wrap);
-            graphic.wrap = Some(wrap.into());
-            graphic.run_through = through.map(Into::into);
-            graphic.text_box_paragraph_style = text_box
+        // How it sets the text of a shape or a text box (PXV-10, B-300).
+        if let Some(text) = &style.text {
+            graphic.padding = Some(odf_length(text.inset));
+            graphic.textarea_vertical_align = Some(
+                match text.vertical {
+                    VerticalAlignment::Top => "top",
+                    VerticalAlignment::Middle => "middle",
+                    VerticalAlignment::Bottom => "bottom",
+                }
+                .into(),
+            );
+            graphic.text_box_paragraph_style = text
                 .paragraph_style
                 .and_then(|id| exporter.names.get(&id).cloned());
+            let direction = text.paragraph.direction;
             properties.paragraph = paragraph_properties(
-                &text_box.paragraph,
-                text_box
-                    .paragraph
-                    .direction
-                    .is_some_and(desk_model::Direction::is_rtl),
+                &text.paragraph,
+                direction.is_some_and(desk_model::Direction::is_rtl),
             );
             properties.text = text_properties(
-                &text_box.character,
+                &text.character,
                 &desk_model::CharFormat::default(),
                 exporter.text_fills,
             );
+        }
+        // How the body goes around new text boxes, when the document set it.
+        if style.kind == desk_model::ObjectStyleKind::TextBox
+            && object_styles.is_default(style.id)
+            && object_styles.text_box_wrap() != Wrap::Through
+        {
+            let (wrap, through) = odf_wrap(object_styles.text_box_wrap());
+            graphic.wrap = Some(wrap.into());
+            graphic.run_through = through.map(Into::into);
         }
         properties.graphic = graphic;
         out.styles.push(odf::Style {

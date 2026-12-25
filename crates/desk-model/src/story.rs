@@ -15,7 +15,7 @@ use crate::document::{Container, Document, PagedFlow};
 use crate::error::ModelError;
 use crate::header::MarginPlace;
 use crate::id::NodeId;
-use crate::object::{Object, ObjectKind, TextBox};
+use crate::object::{Object, ObjectKind};
 use crate::op::Op;
 use crate::text::{Paragraph, TextFlow};
 use crate::transaction::Edit;
@@ -315,8 +315,8 @@ impl Edit {
     /// Changes the whole text of a story with the tools of the body,
     /// given the start and the end of the text, as the Text tab of the
     /// Inspector formats all the text of a selected shape or text box.
-    /// A shape with no text yet keeps an empty paragraph, centered as its
-    /// first text is, with the paragraph formatting, which the first
+    /// A shape with no text yet keeps an empty paragraph, set as its first
+    /// text is, with the paragraph formatting, which the first
     /// text typed in it takes; an empty paragraph has no characters for
     /// character formatting.
     pub fn format_whole_story(
@@ -338,13 +338,10 @@ impl Edit {
             {
                 return Err(ModelError::UnknownObject(id));
             }
-            let style = self.document().styles().default_paragraph();
-            let attrs = crate::ParaAttrs {
-                alignment: Some(crate::Alignment::Center),
-                ..crate::ParaAttrs::default()
-            };
-            let id = self.new_id();
-            paragraphs.push(Paragraph::from_runs(id, style, attrs, [])?);
+            let new = self.new_id();
+            let document = self.document();
+            let object = document.objects().get(id);
+            paragraphs.extend(object.map(|object| document.first_paragraph(object, new)));
         }
         let mut copy = self.document().with_body(paragraphs);
         copy.transact("Format", |edit| {
@@ -370,7 +367,7 @@ impl Edit {
                     .ok_or(ModelError::UnknownObject(id))?;
                 match object.text.as_mut() {
                     Some(text) => text.paragraphs = paragraphs.into(),
-                    None => object.text = Some(TextBox::in_shape(paragraphs.into())),
+                    None => object.text = Some(self.document().first_text_box(&object, paragraphs)),
                 }
                 self.replace_object(object)
             }
@@ -461,7 +458,9 @@ impl Edit {
                     match object.text_box_mut() {
                         Some(text) => text.paragraphs = paragraphs.into(),
                         // The first text typed in a shape.
-                        None => object.text = Some(TextBox::in_shape(paragraphs.into())),
+                        None => {
+                            object.text = Some(self.document().first_text_box(&object, paragraphs));
+                        }
                     }
                 }
                 self.replace_object(object)
@@ -510,6 +509,7 @@ mod tests {
     use super::*;
     use crate::find::Query;
     use crate::header::{MarginKind, MarginPages};
+    use crate::object::TextBox;
     use crate::text::Position;
 
     #[test]
@@ -729,6 +729,7 @@ mod tests {
 mod chain_tests {
     use super::*;
     use crate::Length;
+    use crate::object::TextBox;
     use crate::object::{Frame, Object};
     use crate::text::{Paragraph, Run};
     use crate::transaction::Editor;

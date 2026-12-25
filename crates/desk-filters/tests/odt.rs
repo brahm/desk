@@ -4699,6 +4699,7 @@ fn mod_04_mod_07_object_styles_and_the_objects_that_took_them_are_kept() {
                     opacity: 70,
                     ..GraphicStyle::default()
                 },
+                None,
             )?;
             edit.set_default_object_style(mine)?;
             edit.rename_object_style(blue, "Sky")?;
@@ -4827,11 +4828,15 @@ fn pxv_10_the_default_text_box_appearance_is_kept() {
     let bytes = write_odt(&document).unwrap();
     keep("filters-default-text-box.odt", &bytes);
     let read = read_odt(&bytes).unwrap();
-    let default = read.object_styles().text_box_default();
-    let before = document.object_styles().text_box_default();
+    let set = |document: &Document| {
+        let kind = desk_model::ObjectStyleKind::TextBox;
+        let style = document.object_styles().default_for(kind);
+        style.and_then(|s| s.text.as_deref().cloned())
+    };
+    let (default, before) = (set(&read).unwrap(), set(&document).unwrap());
     assert_eq!(default.inset, before.inset);
     assert_eq!(default.vertical, VerticalAlignment::Bottom);
-    assert_eq!(default.wrap, Wrap::AboveAndBelow);
+    assert_eq!(read.object_styles().text_box_wrap(), Wrap::AboveAndBelow);
     assert_eq!(default.paragraph.alignment, Some(Alignment::Center));
     assert_eq!(default.character.weight, Some(FontWeight::BOLD));
     assert_eq!(default.character.color, Some(Rgba::rgb(200, 0, 0)));
@@ -4839,10 +4844,81 @@ fn pxv_10_the_default_text_box_appearance_is_kept() {
     assert_eq!(style.map(Style::name), Some("Quote"));
     // A document that never set it reads back with the default of Desk.
     let plain = read_odt(&write_odt(&Document::new_word_processing()).unwrap()).unwrap();
+    assert_eq!(plain.object_styles().text_box_wrap(), Wrap::Through);
+    assert_eq!(set(&plain), None);
+}
+
+#[test]
+fn b300_the_text_of_an_object_style_is_kept() {
+    use desk_model::{Frame, Object, ObjectStyleKind, Shape, Story, TextBox, VerticalAlignment};
+    let mut document = Document::new_word_processing();
+    let ids = document
+        .transact("Styles", |edit| {
+            let style = edit.document().styles().default_paragraph();
+            let shape = |edit: &mut desk_model::Edit, attrs: CharAttrs, side| {
+                let id = edit.new_id();
+                let frame = Frame::from_pt(0.0, 0.0, 100.0, 100.0);
+                let mut object = Object::new(id, Shape::Rectangle.into(), frame);
+                edit.document().give_default_style(&mut object);
+                let paragraph = Paragraph::from_runs(
+                    edit.new_id(),
+                    style,
+                    ParaAttrs {
+                        alignment: Some(side),
+                        space_before: Some(Length::from_points(7)),
+                        ..ParaAttrs::default()
+                    },
+                    [Run::with_attrs("Note", None, attrs)],
+                )?;
+                let mut text = TextBox::in_shape(std::sync::Arc::from([paragraph]));
+                text.inset = Length::from_points(11);
+                text.vertical = VerticalAlignment::Bottom;
+                object.text = Some(text);
+                edit.add_object(object)?;
+                Ok::<_, desk_model::ModelError>(id)
+            };
+            let bold = CharAttrs {
+                weight: Some(FontWeight::BOLD),
+                color: Some(Rgba::rgb(200, 0, 0)),
+                font_size: Some(Length::from_points(21)),
+                ..CharAttrs::default()
+            };
+            let set = shape(edit, bold, Alignment::Right)?;
+            let other = shape(edit, CharAttrs::default(), Alignment::Left)?;
+            let object = edit.document().objects().get(set).unwrap().clone();
+            let text = edit.document().object_text(&object);
+            let style =
+                edit.add_object_style(ObjectStyleKind::Shape, "Note", object.style, text)?;
+            edit.apply_object_look(&[set, other], style)?;
+            Ok([set, other])
+        })
+        .unwrap()
+        .0;
+    let bytes = write_odt(&document).unwrap();
+    keep("filters-text-of-an-object-style.odt", &bytes);
+    let read = read_odt(&bytes).unwrap();
+    let style = |document: &Document| {
+        let styles = document.object_styles();
+        let style = styles.by_name(ObjectStyleKind::Shape, "Note").unwrap();
+        style.text.as_deref().cloned().unwrap()
+    };
+    let (mut wanted, found) = (style(&document), style(&read));
+    wanted.paragraph_style = Some(read.styles().default_paragraph());
+    assert_eq!(found, wanted);
+    // The one set as the style is as the style still, and the other keeps
+    // its own text, with nothing of the style showing through.
+    let objects: Vec<&Object> = read.objects().iter().collect();
+    let same = |object| read.object_style_of(object).map(|(_, same)| same);
     assert_eq!(
-        *plain.object_styles().text_box_default(),
-        desk_model::TextBoxDefault::default()
+        objects.iter().map(|o| same(o)).collect::<Vec<_>>(),
+        [Some(true), Some(false)]
     );
+    let text = |document: &Document, id| {
+        let story = document.story_paragraphs(Story::TextBox(id));
+        let run = story[0].runs().next().unwrap().attrs.clone();
+        (story[0].attrs().clone(), run)
+    };
+    assert_eq!(text(&read, objects[1].id), text(&document, ids[1]));
 }
 
 #[test]

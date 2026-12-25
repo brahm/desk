@@ -17,7 +17,7 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::ObjectStyle;
-use gtk::gio;
+use gtk::{gdk, gio};
 
 use crate::editing::ObjectStylesInfo;
 use crate::formatting::labelled;
@@ -130,6 +130,7 @@ impl StylePicker {
             .build();
         root.append(&pages);
         root.append(&dots);
+        root.add_controller(look_alone());
         Rc::new(Self {
             root,
             pages,
@@ -217,21 +218,52 @@ impl StylePicker {
 }
 
 /// The menu of a style: the commands on it, whichever style the object
-/// has (PXV-48).
-pub(crate) fn one_style_menu(style: &str) -> gio::Menu {
+/// has (PXV-48), with the one that leaves the text as it is for the styles
+/// that set it (B-300).
+pub(crate) fn one_style_menu(style: &str, sets_text: bool) -> gio::Menu {
     let menu = gio::Menu::new();
-    for (label, action) in [
-        (tr("_Apply"), "apply-one-object-style"),
-        (
-            tr("Re_define Style from Selection"),
-            "redefine-one-object-style",
-        ),
-        (tr("_Rename Style…"), "rename-one-object-style"),
-        (tr("De_lete Style"), "delete-one-object-style"),
-    ] {
+    let add = |label: String, action: &str| {
         menu.append(Some(&label), Some(&format!("win.{action}('{style}')")));
+    };
+    add(tr("_Apply"), "apply-one-object-style");
+    if sets_text {
+        add(tr("Apply Shape Style _Only"), LOOK_ONLY);
     }
+    add(
+        tr("Re_define Style from Selection"),
+        "redefine-one-object-style",
+    );
+    add(tr("_Rename Style…"), "rename-one-object-style");
+    add(tr("De_lete Style"), "delete-one-object-style");
     menu
+}
+
+/// The action that gives the look of a style and leaves the text as it is.
+const LOOK_ONLY: &str = "apply-one-object-look";
+
+/// The click with Alt on a sample, which gives the look of the style alone, as
+/// Option does in iWork (NS-1536). It is of what holds the samples, so that it
+/// takes the click before the button under it.
+fn look_alone() -> gtk::GestureClick {
+    let click = gtk::GestureClick::new();
+    click.set_propagation_phase(gtk::PropagationPhase::Capture);
+    click.connect_pressed(|click, _, x, y| {
+        let sample = click
+            .widget()
+            .and_then(|samples| samples.pick(x, y, gtk::PickFlags::DEFAULT))
+            .and_then(|under| under.ancestor(gtk::ToggleButton::static_type()))
+            .and_downcast::<gtk::ToggleButton>();
+        if let Some(sample) = sample
+            && click
+                .current_event_state()
+                .contains(gdk::ModifierType::ALT_MASK)
+        {
+            click.set_state(gtk::EventSequenceState::Claimed);
+            let style = sample.action_target_value();
+            let _ = sample.activate_action(&format!("win.{LOOK_ONLY}"), style.as_ref());
+        }
+    });
+    click
 }
 
 /// The button of a style, drawn in its look.
@@ -249,7 +281,8 @@ fn preview(style: &ObjectStyle) -> gtk::ToggleButton {
     button.set_action_name(Some("win.object-style"));
     let target = style_target(style.id);
     button.set_action_target_value(Some(&target.to_variant()));
-    crate::item_menu::connect(&button, move || one_style_menu(&target));
+    let sets_text = style.kind.has_text();
+    crate::item_menu::connect(&button, move || one_style_menu(&target, sets_text));
     button
 }
 
@@ -421,24 +454,27 @@ mod tests {
 
     #[test]
     fn pxv_48_nxvi_77_a_style_has_a_menu_of_its_own() {
-        let menu = one_style_menu("7");
-        let actions: Vec<String> = (0..menu.n_items())
-            .map(|i| {
-                let value = |name| menu.item_attribute_value(i, name, None);
-                let action = value("action").and_then(|v| v.get::<String>()).unwrap();
-                let target = value("target").and_then(|v| v.get::<String>()).unwrap();
-                assert_eq!(target, "7");
-                action
-            })
-            .collect();
-        assert_eq!(
-            actions,
-            [
-                "win.apply-one-object-style",
-                "win.redefine-one-object-style",
-                "win.rename-one-object-style",
-                "win.delete-one-object-style",
-            ]
-        );
+        let actions = |sets_text: bool| -> Vec<String> {
+            let menu = one_style_menu("7", sets_text);
+            (0..menu.n_items())
+                .map(|i| {
+                    let value = |name| menu.item_attribute_value(i, name, None);
+                    let action = value("action").and_then(|v| v.get::<String>()).unwrap();
+                    let target = value("target").and_then(|v| v.get::<String>()).unwrap();
+                    assert_eq!(target, "7");
+                    action
+                })
+                .collect()
+        };
+        let mut wanted = vec![
+            "win.apply-one-object-style",
+            "win.redefine-one-object-style",
+            "win.rename-one-object-style",
+            "win.delete-one-object-style",
+        ];
+        assert_eq!(actions(false), wanted);
+        // NS-1731: a style that sets the text can leave it as it is.
+        wanted.insert(1, "win.apply-one-object-look");
+        assert_eq!(actions(true), wanted);
     }
 }

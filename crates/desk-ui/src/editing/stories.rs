@@ -16,7 +16,7 @@ use std::borrow::Cow;
 
 use desk_layout::{DocumentLayout, PlacedObject};
 use desk_model::{
-    Alignment, Document, Editor, Field, Length, MarginField, MarginKind, NodeId, Object,
+    Alignment, CharAttrs, Document, Editor, Field, Length, MarginField, MarginKind, NodeId, Object,
     ObjectKind, ParaAttrs, Paragraph, Story, StyleFamily,
 };
 
@@ -514,24 +514,19 @@ fn story_copy(document: &Document, story: Story) -> Document {
         return document.with_body(paragraphs);
     }
     let mut document = document.clone();
-    let styles = document.styles();
-    if let Story::TextBox(_) = story {
-        // The first text of a shape, centered as in Pages.
-        let style = styles.default_paragraph();
-        let attrs = ParaAttrs {
-            alignment: Some(Alignment::Center),
-            ..ParaAttrs::default()
-        };
-        let id = document.new_id();
-        let paragraph = Paragraph::from_runs(id, style, attrs, [])
-            .unwrap_or_else(|_| Paragraph::new(id, style));
+    let id = document.new_id();
+    if let Story::TextBox(object) = story
+        && let Some(object) = document.objects().get(object)
+    {
+        // The first text of a shape, as its style says (OBJ-13, B-300).
+        let paragraph = document.first_paragraph(object, id);
         return document.with_body(vec![paragraph]);
     }
+    let styles = document.styles();
     let style = ["Header & Footer", "Header", "Footer"]
         .iter()
         .find_map(|name| styles.by_name(StyleFamily::Paragraph, name))
         .map_or(styles.default_paragraph(), |s| s.id());
-    let id = document.new_id();
     // The centre and right fields of a header or footer, aligned to
     // their side, as in Pages 15.4 (W096).
     let alignment = match story {
@@ -740,6 +735,17 @@ impl TextEditor {
                 return;
             }
         }
+        // The letters of the first text of a shape, as its style says.
+        let first = {
+            let state = self.state.borrow();
+            let main = Self::main_document(&state);
+            match story {
+                Story::TextBox(id) if main.story_paragraphs(story).is_empty() => {
+                    main.objects().get(id).map(|o| main.first_text(o).character)
+                }
+                _ => None,
+            }
+        };
         let spot = spot.unwrap_or_else(|| {
             let state = self.state.borrow();
             let body = state.editor.document().body();
@@ -748,6 +754,7 @@ impl TextEditor {
         });
         self.show_pages();
         self.select(Selection::cursor(spot));
+        self.state.borrow_mut().pending = first.filter(|look| *look != CharAttrs::default());
         self.update_squiggles();
         self.changed();
     }

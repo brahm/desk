@@ -266,21 +266,17 @@ impl TextEditor {
                 NewShape::Line | NewShape::ArrowLine { .. } => Shape::Line { rising: true }.into(),
                 NewShape::TextBox => {
                     // As the document says new text boxes look (PXV-10).
-                    let document = edit.document();
-                    let default = document.object_styles().text_box_default().clone();
-                    let style = default
-                        .paragraph_style
-                        .filter(|s| document.styles().paragraph(*s).is_some())
-                        .unwrap_or_else(|| document.styles().default_paragraph());
+                    let default = edit
+                        .document()
+                        .new_text(desk_model::ObjectStyleKind::TextBox);
+                    let style = default.paragraph_style;
+                    let style = style.unwrap_or(edit.document().styles().default_paragraph());
+                    let word = crate::i18n::tr("Text");
                     let paragraph = Paragraph::from_runs(
                         edit.new_id(),
                         style,
-                        default.paragraph.clone(),
-                        [Run::with_attrs(
-                            &crate::i18n::tr("Text"),
-                            None,
-                            default.character.clone(),
-                        )],
+                        default.paragraph,
+                        [Run::with_attrs(&word, None, default.character)],
                     )?;
                     let mut text = TextBox::new(Arc::from([paragraph]), default.inset);
                     text.vertical = default.vertical;
@@ -310,7 +306,7 @@ impl TextEditor {
                 stroke.end = LineEnd::Arrow;
             }
             if shape == NewShape::TextBox {
-                object.wrap = edit.document().object_styles().text_box_default().wrap;
+                object.wrap = edit.document().object_styles().text_box_wrap();
             }
             super::placement::add_moving(edit, object)?;
             Ok(id)

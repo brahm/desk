@@ -140,7 +140,7 @@ impl Document {
 
     /// A character style with the attributes that its chain sets, and no
     /// parent.
-    fn flat_character_style(&self, id: StyleId) -> Option<CharacterStyle> {
+    pub(crate) fn flat_character_style(&self, id: StyleId) -> Option<CharacterStyle> {
         let styles = self.styles();
         let style = styles.character(id)?;
         let mut character = CharAttrs::default();
@@ -1419,6 +1419,36 @@ impl Edit {
         Ok(())
     }
 
+    /// Sets text as an object style says (B-300): every paragraph and every
+    /// letter alike, but the lists, and what belongs to the text itself.
+    pub(crate) fn set_text(
+        &mut self,
+        start: Position,
+        end: Position,
+        set: &crate::ObjectText,
+    ) -> Result<(), ModelError> {
+        let ranges = self.document().paragraph_ranges(start, end)?;
+        let default = self.document().styles().default_paragraph();
+        for (id, _) in &ranges {
+            let own = self.document().paragraph(*id)?.attrs().clone();
+            let at = Position::new(*id, 0);
+            self.set_paragraph_style(at, at, set.paragraph_style.unwrap_or(default))?;
+            let mut attrs = set.paragraph.clone();
+            attrs.list_style = own.list_style;
+            attrs.merge(&own.structure());
+            self.set_own_paragraph_attrs(*id, attrs)?;
+        }
+        if start == end {
+            return Ok(());
+        }
+        self.map_ranges(&ranges, |run| {
+            let kept = run.attrs.text_bound();
+            run.style = None;
+            run.attrs = set.character.clone();
+            run.attrs.merge(&kept);
+        })
+    }
+
     /// The part of Paste Style that is of the paragraphs.
     fn paste_paragraph_style(
         &mut self,
@@ -1531,11 +1561,22 @@ impl Edit {
                 let own = self.document().object_styles();
                 match own.by_name(style.kind, &style.name) {
                     Some(own) => Some(own.id),
-                    None => Some(self.add_object_style(
-                        style.kind,
-                        &style.name,
-                        style.graphic.clone(),
-                    )?),
+                    None => {
+                        let mut text = style.text.as_deref().cloned();
+                        if let Some(text) = &mut text {
+                            let own = text.paragraph_style;
+                            text.paragraph_style = own
+                                .and_then(|id| from.flat_paragraph_style(id))
+                                .map(|own| self.style_by_name_or_add(Style::from(own)))
+                                .transpose()?;
+                        }
+                        Some(self.add_object_style(
+                            style.kind,
+                            &style.name,
+                            style.graphic.clone(),
+                            text,
+                        )?)
+                    }
                 }
             }
         };

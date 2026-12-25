@@ -227,7 +227,8 @@ pub enum When {
     Clipboard,
     /// An object is selected.
     Object,
-    /// A text box is selected: Set as Default Text Box Appearance.
+    /// A text box is selected, or the text of a box or a shape is being
+    /// edited: Set as Default Text Box Appearance.
     TextBox,
     /// A text box in no thread, and not locked, is selected: Start Thread.
     Unlinked,
@@ -379,7 +380,7 @@ impl When {
             }
             When::Clipboard => state.clipboard,
             When::Object => state.objects > 0,
-            When::TextBox => state.text_box,
+            When::TextBox => state.text_box || state.box_text,
             When::Unlinked => state.text_box && !state.thread && state.locked == 0,
             When::Linked => state.thread,
             When::Thread => state.thread && state.locked == 0,

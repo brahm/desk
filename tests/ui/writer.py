@@ -4168,7 +4168,7 @@ def object_styles(work):
     """The object styles of iWork '09: the Style tab of a shape starts with
     its styles, and choosing one gives the shape its look and keeps it
     linked to the style in the file (MOD-04)."""
-    writer, app, letter = open_with_a_shape(work, "ObjectStyles.odt")
+    writer, app, letter = open_with_a_shape(work, "ObjectStyles.odt", SHAPE_WITH_TEXT)
     try:
         group = wait_for("the object styles", lambda: inspector_node(app, "Object Styles"))
         check("the Style tab of a shape has the object styles (MOD-04)", group is not None)
@@ -4199,6 +4199,26 @@ def object_styles(work):
             ),
         )
         check("the place after the styles makes a style (STY-02)", True)
+        # Made bold, the text stays so with Alt and a click on the style, and
+        # not with a click.
+        press("ctrl+b")
+        press("ctrl+s")
+        bold = r'fo:font-weight="bold"'
+        wait_for("the bold text of the shape", lambda: saved_content(letter, bold))
+        style = wait_for(
+            "the sample of the new style",
+            lambda: inspector_node(app, "Style", lambda n: n.get_role() == Atspi.Role.TOGGLE_BUTTON),
+        )
+        subprocess.run(["xdotool", "keydown", "alt"], check=True)
+        click_node(style, "ObjectStyles.odt")
+        subprocess.run(["xdotool", "keyup", "alt"], check=True)
+        press("ctrl+s")
+        time.sleep(1)
+        check("Alt and a click leave the text as it is (B-300)", saved_content(letter, bold))
+        click_node(style, "ObjectStyles.odt")
+        press("ctrl+s")
+        wait_for("the text of the style", lambda: not saved_content(letter, bold))
+        check("a click on a style sets the text too (B-300)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)
