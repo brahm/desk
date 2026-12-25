@@ -19,7 +19,7 @@ SHEETS = ['Summary', 'Expenses', 'Income', 'Charts']
 OBJECTS = [('Fixed expenses', 'desk-table'), ('Expenses by month', 'desk-chart'), ('Rates', 'desk-table')]
 FUNCTIONS = menu_model(['Sum', 'Average', 'Minimum', 'Maximum', 'Count', 'Product'],
                        ['More functions…', 'Formula editor'])
-CALCS = [('SUM', '20,849'), ('AVERAGE', '3,474.83'), ('MIN', '516'), ('MAX', '9,600'), ('COUNT', '6')]
+CALCS = [('SUM', '20,849'), ('AVERAGE', '3,474.83'), ('MIN', '516'), ('MAX', '9,600'), ('COUNTA', '6')]
 ADD_SHEET = menu_model(['Blank sheet'], ['Duplicate sheet'])
 
 
@@ -129,10 +129,10 @@ def format_bar_cell(prefix='fmt', slim=False):
     return tag(bar, f'{prefix}.bar')
 
 
-def calc_chips(cid='calc.results', dim=False):
+def calc_chips(cid='calc.results', dim=False, values=None):
     """Instant calculations for the selected cells; each can be dragged to a cell."""
     box = hbox(spacing=6)
-    for name, value in CALCS:
+    for name, value in values or CALCS:
         chip = hbox(label(name, 'tiny', 'dimmed'), label(value, 'numeric', 'tiny'), spacing=5)
         classes(chip, 'calc-chip')
         box.append(chip)

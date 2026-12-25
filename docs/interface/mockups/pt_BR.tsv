@@ -1691,3 +1691,254 @@ Delete Comment	Excluir comentário
 Today, 10:42	Hoje, 10:42	objects
 Check this number with finance.	Conferir este número com o financeiro.	objects
 Done	Concluído	objects
+=SUM(B2:E2)×Adjustment 2027	=SOMA(B2:E2)×Reajuste 2027	cells
+Negative Numbers	Números negativos	cells
+Numeral System	Sistema numérico	cells
+Date & Time	Data e hora	
+Pop-Up Menu	Menu local	cells
+Date	Data	cells
+Date and Time	Data e hora	cells
+Engineering	Engenharia	cells
+Financial	Financeiras	cells
+Logical and Information	Lógicas e de informação	cells
+Numeric	Numéricas	cells
+Reference	Referência	cells
+Statistical	Estatísticas	cells
+Trigonometric	Trigonométricas	cells
+All Borders	Todas as bordas	cells
+Inside Borders	Bordas internas	cells
+Outside Borders	Bordas externas	cells
+Left Border	Borda esquerda	cells
+Vertical Inside Borders	Bordas verticais internas	cells
+Right Border	Borda direita	cells
+Top Border	Borda superior	cells
+Horizontal Inside Borders	Bordas horizontais internas	cells
+Bottom Border	Borda inferior	cells
+pt	pt	cells
+Headers (default)	Cabeçalhos (padrão)	cells
+Copy Style	Copiar estilo	cells
+Paste Style	Colar estilo	cells
+Clear Overrides and Apply Style	Limpar alterações e aplicar estilo	cells
+Redefine Style from Selection	Redefinir estilo a partir da seleção	cells
+Create Style	Criar estilo	cells
+Create Style from Image…	Criar estilo a partir de imagem…	cells
+Delete Style	Excluir estilo	cells
+Thousands Separator	Separador de milhares	cells
+To do	A fazer	cells
+Under way	Em andamento	cells
+Done	Feito	cells
+greater than	maior que	cells
+Red Fill	Fundo vermelho	cells
+between	entre	cells
+200 and 400	200 e 400	cells
+Green Text	Texto verde	cells
+Horizontal	Horizontal	cells
+equal to	igual a	cells
+not equal to	diferente de	cells
+greater than or equal to	maior ou igual a	cells
+less than	menor que	cells
+less than or equal to	menor ou igual a	cells
+is positive	é positivo	cells
+is negative	é negativo	cells
+not between	fora do intervalo	cells
+Star Rating	Classificação por estrelas	cells
+Stepper	Seletor por passos	cells
+Custom Format 1	Formato personalizado 1	cells
+Create Custom Format…	Criar formato personalizado…	cells
+Edit Custom Format…	Editar formato personalizado…	cells
+Hide Separator	Ocultar separador	cells
+Show Zeros for Unused Digits	Mostrar zeros nos dígitos não usados	cells
+Use Spaces for Unused Digits	Usar espaços nos dígitos não usados	cells
+Add Digit	Adicionar dígito	cells
+Remove Digit	Remover dígito	cells
+5 January 2014	5 de janeiro de 2014	cells
+Sample Text	Texto de exemplo	cells
+Cut	Recortar	cells
+Copy	Copiar	cells
+Paste	Colar	cells
+Paste and Match Style	Colar e igualar estilo	cells
+Clear	Limpar	cells
+Add Column Before	Adicionar coluna antes	cells
+Add Column After	Adicionar coluna depois	cells
+Delete Column	Excluir coluna	cells
+Hide Column	Ocultar coluna	cells
+Fit Width to Content	Ajustar largura ao conteúdo	cells
+Wrap Text	Quebrar texto	cells
+Freeze Header Columns	Congelar colunas de cabeçalho	cells
+Sort Ascending	Ordenar em ordem crescente	cells
+Sort Descending	Ordenar em ordem decrescente	cells
+Show Sort Options	Mostrar opções de ordenação	cells
+Quick Filter…	Filtro rápido…	cells
+Show Filter Options	Mostrar opções de filtro	cells
+Add Category for “Total”	Adicionar categoria para “Total”	cells
+Show Category Options	Mostrar opções de categoria	cells
+Add Row Above	Adicionar linha acima	cells
+Add Row Below	Adicionar linha abaixo	cells
+Delete Row	Excluir linha	cells
+Hide Row	Ocultar linha	cells
+Fit Height to Content	Ajustar altura ao conteúdo	cells
+Freeze Header Rows	Congelar linhas de cabeçalho	cells
+Create Group for Row	Criar grupo para a linha	cells
+Delete	Excluir	cells
+Distribute Rows Evenly	Distribuir linhas igualmente	cells
+Distribute Columns Evenly	Distribuir colunas igualmente	cells
+Unhide All Rows	Mostrar todas as linhas	cells
+Unhide All Columns	Mostrar todas as colunas	cells
+Create Pivot Table	Criar tabela dinâmica	cells
+Convert Table to Text	Converter tabela em texto	cells
+Bring to Front	Trazer para a frente	cells
+Send to Back	Enviar para trás	cells
+Preserve Row	Preservar linha	cells
+Preserve Column	Preservar coluna	cells
+FORMULA RESULT	RESULTADO DA FÓRMULA	cells
+Count of Values	Contagem de valores	cells
+Count Blank	Contagem de vazias	cells
+Median	Mediana	cells
+Standard Deviation	Desvio padrão	cells
+Variance	Variância	cells
+All True	Todos verdadeiros	cells
+Any True	Algum verdadeiro	cells
+Greatest Common Divisor	Máximo divisor comum	cells
+Least Common Multiple	Mínimo múltiplo comum	cells
+Fit	Ajustar	cells
+Fit to the content	Ajustar ao conteúdo	cells
+Style Commands	Comandos de estilo	cells
+Table Styles	Estilos de tabela	cells
+Headers and Footer	Cabeçalhos e rodapé	cells
+Rows and Columns	Linhas e colunas	cells
+Typing	Digitação	cells
+Add Item	Adicionar item	cells
+Euro (€)	Euro (€)	cells
+Accounting Style	Estilo contábil	cells
+Accuracy	Precisão	cells
+Up to 2 Digits (23/40)	Até 2 dígitos (23/40)	cells
+Base	Base	cells
+Places	Casas	cells
+Two’s Complement	Complemento de dois	cells
+5 January 2027	5 de janeiro de 2027	cells
+Time	Hora	cells
+Custom	Personalizadas	cells
+Largest Unit	Maior unidade	cells
+Hours	Horas	cells
+Smallest Unit	Menor unidade	cells
+Minutes	Minutos	cells
+Increment	Incremento	cells
+Display As	Mostrar como	cells
+Start With	Começar com	cells
+First Item	Primeiro item	cells
+Data Format	Formato dos dados	cells
+Conditional Highlighting	Realce condicional	cells
+Add Rule	Adicionar regra	cells
+Text Box	Caixa de texto	cells
+Layout	Layout	cells
+Align Left	Alinhar à esquerda	cells
+Align Right	Alinhar à direita	cells
+Automatic: text left and numbers right	Automático: texto à esquerda e números à direita	cells
+Choose a Rule	Escolha uma regra	cells
+Table Style	Estilo de tabela	cells
+Custom Formats	Formatos personalizados	cells
+Number of Digits	Número de dígitos	cells
+Integers	Inteiros	cells
+Space	Espaço	cells
+January	janeiro	cells
+Day of Week	Dia da semana	cells
+Month	Mês	cells
+Day of Month	Dia do mês	cells
+Year	Ano	cells
+Era	Era	cells
+Day of Year	Dia do ano	cells
+Week of Year	Semana do ano	cells
+Week of Month	Semana do mês	cells
+Day of Week in Month	Dia da semana no mês	cells
+Hour	Hora	cells
+Minute	Minuto	cells
+Second	Segundo	cells
+AM/PM	AM/PM	cells
+Milliseconds	Milissegundos	cells
+Cell Text	Texto da célula	cells
+Create Custom Format	Criar formato personalizado	cells
+The SUM function returns the sum of a group of numbers.	A função SOMA retorna a soma de um grupo de números.	cells
+SUM(value, value…)	SOMA(valor; valor…)	cells
+value: a number, a duration, a date, or a range of cells that hold them. All the values must be of the same kind.	valor: um número, uma duração, uma data ou um intervalo de células com eles. Todos os valores devem ser do mesmo tipo.	cells
+Cells with text are ignored. A sum of durations is a duration.	Células com texto são ignoradas. Uma soma de durações é uma duração.	cells
+Examples	Exemplos	cells
+Back	Voltar	cells
+Forward	Avançar	cells
+Functions	Funções	cells
+Adjustment 2027	Reajuste 2027	cells
+Start	Início	cells
+End	Fim	cells
+cm	cm	cells
+Rule 1	Regra 1	cells
+Drag a piece to the format, or type in it	Arraste uma peça para o formato, ou digite nele	cells
+Search	Pesquisar	cells
+Move the Editor	Mover o editor	cells
+Formula	Fórmula	cells
+Caption	Legenda	cells
+Header Rows	Linhas de cabeçalho	cells
+Header Columns	Colunas de cabeçalho	cells
+Footer Rows	Linhas de rodapé	cells
+Repeat Header Rows on Each Page	Repetir cabeçalho em cada página	cells
+Row Height	Altura da linha	cells
+Column Width	Largura da coluna	cells
+Resize Rows to Fit Cell Contents	Ajustar linhas ao conteúdo das células	cells
+Table Font Size	Tamanho da fonte da tabela	cells
+Solid	Contínua	cells
+Outline Table Title	Contornar título da tabela	cells
+Body Gridlines	Linhas de grade do corpo	cells
+Header Gridlines	Linhas de grade dos cabeçalhos	cells
+Footer Gridlines	Linhas de grade do rodapé	cells
+Alternating Row Color	Cor alternada nas linhas	cells
+Alternate Color	Cor alternada	cells
+Right to Left	Da direita para a esquerda	cells
+Return Moves to Next Cell	Return vai para a próxima célula	cells
+Suggest Values of the Column	Sugerir valores da coluna	cells
+Tab in the Last Cell	Tab na última célula	cells
+Adds a Row	Adiciona uma linha	cells
+Delete Item	Excluir item	cells
+Border Style	Estilo da borda	cells
+Border Styles	Estilos de borda	cells
+Border Color	Cor da borda	cells
+Border Width	Espessura da borda	cells
+Value	Valor	cells
+Use the Value of a Cell	Usar o valor de uma célula	cells
+Number 	Número 	cells
+Test	Teste	cells
+Delete Rule	Excluir regra	cells
+Vertical	Vertical	cells
+Wrap Text in Cell	Quebrar texto na célula	cells
+Advanced Options	Opções avançadas	cells
+Inside Margin	Margem interna	cells
+Default Style	Estilo padrão	cells
+No Border	Sem borda	cells
+When the Value Is	Quando o valor é	cells
+When no rule holds	Quando nenhuma regra vale	cells
+Insert Function	Inserir função	cells
+Cells	Células	cells
+Horizontal Gridlines	Linhas horizontais	cells
+Vertical Gridlines	Linhas verticais	cells
+Vertical Gridlines of the Header Rows	Linhas verticais das linhas de cabeçalho	cells
+Horizontal Gridlines of the Header Columns	Linhas horizontais das colunas de cabeçalho	cells
+Vertical Gridlines of the Footer Rows	Linhas verticais das linhas de rodapé	cells
+Tab Stops	Tabulações	cells
+Background and Borders	Fundo e bordas	cells
+Include cell text in the format	Incluir o texto da célula no formato	cells
+Show Formula as Text	Mostrar fórmula como texto	cells
+Convert Formula to Text in Cell	Converter fórmula em texto na célula	cells
+Rule Commands	Comandos das regras	cells
+Merge	Mesclar	cells
+Merge Cells	Mesclar células	cells
+Unmerge	Separar	cells
+Unmerge Cells	Separar células	cells
+Select Cells with Matching Rules	Selecionar células com as mesmas regras	cells
+Clear All Rules	Limpar todas as regras	cells
+Choose the Functions	Escolher as funções	plan
+COUNTA	CONT.VALORES	
+Outline	Contorno	cells
+Color Fill	Preenchimento de cor	objects
+Fill Color	Cor do preenchimento	objects
+No Fill	Sem preenchimento	objects
+Gradient Fill	Preenchimento degradê	objects
+Advanced Gradient Fill	Preenchimento degradê avançado	objects
+Image Fill	Preenchimento de imagem	objects
+Tinted Image Fill	Preenchimento de imagem com tom	objects

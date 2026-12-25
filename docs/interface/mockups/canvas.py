@@ -329,6 +329,10 @@ def page_thumb(n, selected=False, kind='text'):
 # ------------------------------------------------------------------ Tables
 
 
+# What the bars of a table show around it, set by cells.py.
+TABLE_MARKS = FORMULA_MARKS = None
+
+
 def tables_canvas(selection='cell', editing=False):
     """A sheet with two tables and a chart; one table is selected."""
     area = Gtk.DrawingArea(hexpand=True, vexpand=True)
@@ -423,8 +427,13 @@ def tables_canvas(selection='cell', editing=False):
             cr.set_line_width(2)
             cr.rectangle(sx, sy, cw[5], 6 * rh)
             cr.stroke()
-            cr.arc(sx + cw[5], sy + 6 * rh, 3.5, 0, 2 * math.pi)
-            cr.fill()
+            if selection == 'formula':
+                FORMULA_MARKS(cr, ox, oy, tw, nrows * rh, (sx, sy, cw[5], rh))
+            elif selection == 'bars':
+                TABLE_MARKS(cr, ox, oy, tw, nrows * rh, (sx, sy, cw[5], 6 * rh))
+            else:
+                cr.arc(sx + cw[5], sy + 6 * rh, 3.5, 0, 2 * math.pi)
+                cr.fill()
         info['cell'] = (sx, sy, cw[5], 6 * rh)
         if editing:
             cr.set_source_rgb(1, 1, 1)

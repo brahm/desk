@@ -119,6 +119,7 @@ writer/415-menu-context-text.webp	writer	Context menu of a misspelled word	1280x
 writer/416-dialog-language-region.webp	writer	Language & Region	1280x900	-	text-windows
 writer/417-sidebar-spelling.webp	writer	Sidebar, Spelling and Grammar	1280x720	-	text-windows
 writer/418-settings-auto-whole.webp	writer	Settings, Auto-Correction, whole	1280x1700	-	text-windows
+writer/522-table-bars.webp	writer	A table with its bars	1280x720	-	table-bars
 tables/01-window.webp	tables	The window	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/02-window-dark.webp	tables	The window, dark style	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/03-window-contrast.webp	tables	The window, high contrast	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
@@ -203,6 +204,30 @@ tables/221-format-pictured-style.webp	tables	Format, shape and image together, s
 tables/222-format-pictured-arrange.webp	tables	Format, shape and image together, arrange	1280x720	panes/tables-format-pictured-arrange.webp	object-arrange object-kinds tables-objects
 tables/223-format-mixed-arrange.webp	tables	Format, objects of different kinds, arrange	1280x720	panes/tables-format-mixed-arrange.webp	object-arrange object-kinds tables-objects
 tables/249-object-comment.webp	tables	A comment on the sheet itself	1280x720	-	on-the-page
+tables/500-format-cell-number.webp	tables	Cell, a number	1280x720	panes/tables-format-cell-number.webp	table-cell whole-pane
+tables/501-format-cell-currency.webp	tables	Cell, a currency	1280x720	panes/tables-format-cell-currency.webp	table-cell whole-pane
+tables/502-format-cell-fraction.webp	tables	Cell, a fraction	1280x720	panes/tables-format-cell-fraction.webp	table-cell whole-pane
+tables/503-format-cell-numeral-system.webp	tables	Cell, a numeral system	1280x720	panes/tables-format-cell-numeral-system.webp	table-cell whole-pane
+tables/504-format-cell-date.webp	tables	Cell, a date	1280x720	panes/tables-format-cell-date.webp	table-cell whole-pane
+tables/505-format-cell-duration.webp	tables	Cell, a duration	1280x720	panes/tables-format-cell-duration.webp	table-cell whole-pane
+tables/506-format-cell-slider.webp	tables	Cell, a slider	1280x720	panes/tables-format-cell-slider.webp	table-cell whole-pane
+tables/507-format-cell-pop-up.webp	tables	Cell, a pop-up menu	1280x720	panes/tables-format-cell-pop-up.webp	table-cell whole-pane
+tables/508-format-cell-rules.webp	tables	Cell, highlighting rules	1280x720	panes/tables-format-cell-rules.webp	table-cell whole-pane
+tables/510-menu-data-format.webp	tables	Data formats	1280x960	-	table-cell
+tables/511-popover-border-styles.webp	tables	Border styles	1280x1400	-	table-cell
+tables/512-popover-rules.webp	tables	New highlighting rule	1280x1700	-	table-cell
+tables/513-menu-table-style.webp	tables	Commands of a table style	1280x720	-	table-pane
+tables/514-dialog-custom-format-number.webp	tables	Custom format of a number	1280x820	-	table-formats
+tables/515-dialog-custom-format-date.webp	tables	Custom format of a date	1280x820	-	table-formats
+tables/516-dialog-custom-format-text.webp	tables	Custom format of a text	1280x820	-	table-formats
+tables/517-menu-column.webp	tables	Menu of a column	1280x960	-	table-bars
+tables/518-menu-row.webp	tables	Menu of a row	1280x960	-	table-bars
+tables/519-menu-table.webp	tables	Menu of a table	1280x960	-	table-bars
+tables/520-formula-editor.webp	tables	A formula being typed	1280x860	-	table-formula tables-sheet-bar
+tables/521-menu-calculations.webp	tables	Functions of the bar at the foot	1280x720	-	tables-sheet-bar
+tables/522-table-bars.webp	tables	A table with its bars	1280x720	-	table-bars
+tables/523-menu-format-token.webp	tables	Menu of a piece of a custom format	1280x820	-	table-formats
+tables/524-menu-formula-token.webp	tables	Menu of a reference in a formula	1280x860	-	table-formula
 slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/02-window-dark.webp	slides	The window, dark style	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/03-window-contrast.webp	slides	The window, high contrast	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
@@ -294,3 +319,4 @@ slides/221-format-pictured-style.webp	slides	Format, shape and image together, s
 slides/222-format-pictured-arrange.webp	slides	Format, shape and image together, arrange	1280x720	panes/slides-format-pictured-arrange.webp	object-arrange object-kinds
 slides/223-format-mixed-arrange.webp	slides	Format, objects of different kinds, arrange	1280x720	panes/slides-format-mixed-arrange.webp	object-arrange object-kinds
 slides/249-object-comment.webp	slides	A comment on the slide itself	1280x720	-	on-the-page
+slides/522-table-bars.webp	slides	A table with its bars	1280x720	-	table-bars
