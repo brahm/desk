@@ -6303,6 +6303,9 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
     }
     if state.equations > 0 {
         let equation = gio::Menu::new();
+        if !in_text {
+            equation.append_item(&commands::item("win.replace-image"));
+        }
         equation.append_item(&commands::item("win.edit-equation"));
         menu.append_section(None, &equation);
     }
@@ -7375,6 +7378,22 @@ mod tests {
         let on = |action: &str, state: &commands::State| rules[action].holds(state);
         assert!(on("delete-objects", &shape) && !on("delete-objects", &Default::default()));
         assert!(on("replace-image", &image) && !on("replace-image", &shape));
+        // An image replaces an equation on the page, and not one in the line
+        // of a text (B-124-equations AC-13, PS-1057, KS-1412, NS-1178).
+        let equation = |inline| commands::State {
+            objects: 1,
+            equations: 1,
+            inline,
+            ..Default::default()
+        };
+        for (state, replaces) in [(equation(0), true), (equation(1), false)] {
+            assert!(has(&objects_menu(&PAGES, &state), "win.edit-equation"));
+            assert_eq!(
+                has(&objects_menu(&PAGES, &state), "win.replace-image"),
+                replaces
+            );
+            assert_eq!(on("replace-image", &state), replaces);
+        }
     }
 
     #[test]

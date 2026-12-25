@@ -110,7 +110,7 @@ mod tests {
     use super::*;
     use crate::editing::TextEditor;
     use crate::view::DocumentView;
-    use desk_model::{Document, Equation, ObjectKind, Rgba};
+    use desk_model::{Anchor, Document, Equation, ObjectKind, Rgba};
 
     #[test]
     fn b124_equations_ac1_to_ac5_w104_t153_s113_the_size_and_the_color() {
@@ -140,6 +140,12 @@ mod tests {
         let select_last = || {
             let last = editor.document().objects().iter().last().unwrap().id;
             editor.select_objects(vec![last]);
+            // One in the line of the text is formatted with it.
+            if editor.object_info().unwrap().object.anchor == Anchor::InText {
+                show();
+                assert!(!pane.group.is_visible());
+                editor.set_objects_inline(false);
+            }
             show();
             last
         };

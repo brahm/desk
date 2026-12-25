@@ -8,12 +8,13 @@ it.
 ## Goal
 
 An equation is set up in its own Style tab, with the same rows on a page, on a
-sheet and on a slide.
+sheet and on a slide. One in the line of a text is part of that text, and has
+the tabs of the text.
 
 ## Acceptance criteria
 
-- AC-1. A selected equation has the tabs Style and Arrange (mockups 210 and
-  211).
+- AC-1. A selected equation on a page, a sheet or a slide has the tabs Style
+  and Arrange (mockups 210 and 211).
 - AC-2. The first group of Style is Equation, with Edit Equation, Size and
   Color. Edit Equation shows with one equation selected alone, and opens the
   window that a double click opens.
@@ -27,12 +28,22 @@ sheet and on a slide.
   opacity, the title and the caption, and no fill. The file keeps them.
 - AC-7. The context menu of an equation has Edit Equation….
 - AC-8. A selected equation on a page, a sheet or a slide has two handles, one
-  on each side, and keeps its proportions. One in the line of the text has a
-  gray background with an outline, and no handles.
-
-## Not in this part
-
-The Text tab of an equation in the line of the text, its place beside the
-baseline of the line, the rows of its Arrange tab, the outline that Tight
-follows, and the items Replace and Remove Background wait for the reading of
-iWork 16.0 on the Mac (B-295).
+  on each side, and keeps its proportions. One in the line of the text has the
+  background of selected text, and no handles.
+- AC-9. An equation in the line of a text has its own baseline on that of the
+  line. The line has room for all of it, over the baseline and under it.
+- AC-10. One in the line has the tabs Text and Arrange. Text has the font, the
+  alignment and the spacing, and shows the format of the text at the equation.
+  A new size or a new color of that text, set there, on the selected text or
+  in its style, goes to the equation in the same step to undo.
+- AC-11. Arrange of one in the line has only the group Wrap. Placement and
+  Inline with Text can change, and the other rows are off.
+- AC-12. A new equation on the page of a text document is as large as the text
+  at the cursor. On a sheet it is 11 points, and on a slide 48. The text goes
+  around its rectangle, with no space between them.
+- AC-13. The context menu of an equation on a page, a sheet or a slide has
+  Replace Image…. The image that is chosen takes the frame of the equation and
+  covers it, with a mask, in one step to undo. The menu of one in the line has
+  Edit Equation… with Cut, Copy, Paste and Delete.
+- AC-14. With the cursor in the text of a text box or a shape, a new equation
+  goes in the line of that text, at its size.

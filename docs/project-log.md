@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-24
 
+#### Work with several images of a gallery at once, as Pages 16.0 does (#588)
+
+##### What this changes
+
+An image gallery follows Pages, Numbers and Keynote 16.0, read on 24 December.
+
+- A click in the list chooses an image and shows it. Ctrl or Shift chooses several, and the minus button takes out all of them.
+- New images go last, and all of them are chosen.
+- The slider goes from the whole image to three times it.
+- The dots show only when there is room for all of them.
+- A new gallery has the size that iWork gives it, and a gallery has a least size.
+
+##### Inventory rows and decisions
+
+- B-289 is closed. `docs/specs/B-124-images.md` says what was read.
+
+##### Decisions assumed
+
+- D-164 replaces D-135 and D-136. It lists what was read and the choices where nothing was.
+
+##### How it was tested
+
+- Tests check the choice of several images, the minus button, the order of new images, the zoom, the dots and the sizes in the three apps.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. The model and the files of a gallery do not change.
+
+##### Left undone
+
+How Numbers and Keynote choose and zoom the images of a gallery was not read yet. Desk Tables and Desk Slides follow Pages.
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Take a connection line through the point its handle is dropped at (#587)
 
 ##### What this changes

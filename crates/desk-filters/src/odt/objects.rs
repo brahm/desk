@@ -1433,6 +1433,9 @@ fn corner_turn(path: &str, from: (f64, f64), to: (f64, f64)) -> Option<(bool, Tu
     }
     let halfway = (along(start, down) + along(end, down)) / 2.0;
     let pulled = (along(turn, down) - halfway) * unit;
+    // A path is in whole units, a hundredth of a point or of a millimetre
+    // long: a turn as near halfway as that is halfway.
+    let pulled = if pulled.abs() < 0.03 { 0.0 } else { pulled };
     pulled.is_finite().then_some((down, Turns::Three(pulled)))
 }
 

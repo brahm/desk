@@ -134,14 +134,34 @@ pub struct FieldValues {
             std::collections::HashMap<desk_model::NodeId, (u32, desk_model::NumberFormat)>,
         >,
     >,
-    /// The width and height of the objects in the text, by object
-    /// (OBJ-01): the mark of one that is not here shows nothing.
-    pub objects:
-        Option<std::sync::Arc<std::collections::HashMap<desk_model::NodeId, (Length, Length)>>>,
+    /// The room of the objects in the text, by object (OBJ-01): the mark
+    /// of one that is not here shows nothing.
+    pub objects: Option<std::sync::Arc<std::collections::HashMap<desk_model::NodeId, ObjectRoom>>>,
     /// The tracked changes whose text does not show, as the deletions in
     /// the views of markup without them (W148, REV-04): it takes no room,
     /// and a cursor in it stands where it would be.
     pub hidden: Option<std::sync::Arc<std::collections::HashSet<desk_model::NodeId>>>,
+}
+
+/// The room of an object in a line of text.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ObjectRoom {
+    /// Its width.
+    pub width: Length,
+    /// Its height.
+    pub height: Length,
+    /// How much of the height is below the baseline of the line: an object
+    /// stands on it, and an equation shares it (B-124-equations AC-9).
+    pub below: Length,
+}
+
+/// The width of an object in a line, and how far it goes over the baseline
+/// and under it, in points.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct ObjectBox {
+    pub width: f32,
+    pub over: f32,
+    pub under: f32,
 }
 
 impl Default for FieldValues {
@@ -176,7 +196,7 @@ impl FieldValues {
                 format: desk_model::NumberFormat::Decimal,
             } => self.page_format.write(self.page),
             desk_model::Field::ObjectMark { object } => {
-                if self.object_size(*object).is_some() {
+                if self.object_box(*object).is_some() {
                     OBJECT_CHARACTER.to_string()
                 } else {
                     String::new()
@@ -186,10 +206,14 @@ impl FieldValues {
         }
     }
 
-    /// The width and height of an object in the text, in points.
-    pub fn object_size(&self, object: desk_model::NodeId) -> Option<(f32, f32)> {
-        let (w, h) = self.objects.as_ref()?.get(&object)?;
-        Some((w.to_pt() as f32, h.to_pt() as f32))
+    /// The box of an object in the text.
+    fn object_box(&self, object: desk_model::NodeId) -> Option<ObjectBox> {
+        let room = self.objects.as_ref()?.get(&object)?;
+        Some(ObjectBox {
+            width: room.width.to_pt() as f32,
+            over: (room.height - room.below).to_pt() as f32,
+            under: room.below.to_pt() as f32,
+        })
     }
 }
 
@@ -214,8 +238,8 @@ pub struct ParagraphText {
     paragraph: ParaFormat,
     label: Option<Label>,
     /// The objects in the text: the format of the mark of each, which is
-    /// its own, and its width and height (OBJ-01).
-    pub(crate) objects: Vec<(u32, f32, f32)>,
+    /// its own, and its box (OBJ-01).
+    pub(crate) objects: Vec<(u32, ObjectBox)>,
     /// How Screen View shows the paragraph, while the styles resolve
     /// formatting as it does (PXV-01).
     screen: Option<Screen>,
@@ -553,10 +577,10 @@ impl ParagraphText {
                         out.push_range(start..out.text.len(), index, false);
                     }
                     if let desk_model::Field::ObjectMark { object } = field
-                        && let Some((w, h)) = values.object_size(*object)
+                        && let Some(room) = values.object_box(*object)
                         && !shown.is_empty()
                     {
-                        out.objects.push((index, w, h));
+                        out.objects.push((index, room));
                     }
                     model_offset += c.len_utf8();
                     transformed = true;
@@ -659,13 +683,10 @@ impl ParagraphText {
         &self.text
     }
 
-    /// The width and height of the object whose mark has a format, if
-    /// one has it.
-    pub(crate) fn object_box(&self, format: u32) -> Option<(f32, f32)> {
-        self.objects
-            .iter()
-            .find(|(f, _, _)| *f == format)
-            .map(|&(_, w, h)| (w, h))
+    /// The box of the object whose mark has a format, if one has it.
+    pub(crate) fn object_box(&self, format: u32) -> Option<ObjectBox> {
+        let found = self.objects.iter().find(|(f, _)| *f == format);
+        found.map(|&(_, room)| room)
     }
 
     /// The paragraph format.

@@ -19,8 +19,8 @@ pub fn trace_contour(object: &mut Object) {
 
 /// The contour that text wraps tightly around for an object: the outline
 /// of a shape, or of the opaque part of a picture after Instant Alpha, in
-/// parts of [`POLYGON_SCALE`] of its frame. None for other objects, and
-/// for a picture with nothing opaque.
+/// parts of [`POLYGON_SCALE`] of its frame, or the frame of an equation.
+/// None for other objects, and for a picture with nothing opaque.
 pub fn object_contour(object: &Object) -> Option<Arc<[(i32, i32)]>> {
     object_contours(object).into_iter().next()
 }
@@ -30,6 +30,10 @@ pub fn object_contour(object: &Object) -> Option<Arc<[(i32, i32)]>> {
 /// picture, which Pages 15.4 runs the text between (B-047). Empty when
 /// there is nothing to go around.
 pub fn object_contours(object: &Object) -> Vec<Arc<[(i32, i32)]>> {
+    if matches!(object.kind, ObjectKind::Equation(_)) {
+        let far = POLYGON_SCALE;
+        return vec![Arc::from([(0, 0), (far, 0), (far, far), (0, far)])];
+    }
     let ObjectKind::Image(picture) = &object.kind else {
         return object.shape_contour().into_iter().collect();
     };

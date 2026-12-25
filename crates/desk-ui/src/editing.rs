@@ -416,6 +416,16 @@ fn at_spot(document: &Document, spot: Spot) -> Result<desk_model::Position, Mode
     })
 }
 
+/// The text of a selected object that the Text tab of the Inspector shows.
+struct SelectedText {
+    /// The first paragraph, or the one that an equation is in.
+    paragraph: desk_model::Paragraph,
+    /// Whether it is there, and not only how the first one would be.
+    has_text: bool,
+    /// The place in the paragraph after the character that says its format.
+    at: usize,
+}
+
 /// The selections before and after each action of the history, with the
 /// number that names the action, and the cells to select when it is undone
 /// or redone. It keeps as many as the history of the model,
@@ -3702,12 +3712,10 @@ impl TextEditor {
         // which the Text tab of the Inspector shows (OBJ-13).
         let texts = Self::object_text_paragraphs(&state);
         // One with text says more than a shape that has none yet.
-        let object_text = (texts.iter().find(|(_, has_text)| *has_text))
-            .or(texts.first())
-            .map(|(paragraph, _)| paragraph);
-        let paragraph = object_text.unwrap_or(body_paragraph);
-        let at = if object_text.is_some() {
-            usize::from(!paragraph.is_empty())
+        let object_text = texts.iter().find(|text| text.has_text).or(texts.first());
+        let paragraph = object_text.map_or(body_paragraph, |text| &text.paragraph);
+        let at = if let Some(text) = object_text {
+            text.at
         } else if start == end || start.offset >= paragraph.len() {
             start.offset
         } else {
@@ -3765,14 +3773,16 @@ impl TextEditor {
                 .filter(|_| state.story.is_none())
                 .map(|e| e.scope),
             object: self.object_info(),
-            object_text: texts.iter().any(|(_, has_text)| *has_text),
+            object_text: texts.iter().any(|text| text.has_text),
             object_texts: texts
                 .iter()
-                .map(|(paragraph, has_text)| {
-                    let (style, attrs) = paragraph.format_at(usize::from(!paragraph.is_empty()));
+                .map(|text| {
+                    let paragraph = &text.paragraph;
+                    let (style, attrs) = paragraph.format_at(text.at);
                     let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
                     ObjectText {
-                        character: has_text
+                        character: text
+                            .has_text
                             .then(|| styles.resolve_character(paragraph.style(), style, &attrs)),
                         list: format.list_style.and_then(|id| styles.list(id)).cloned(),
                         paragraph: format,
@@ -3783,16 +3793,23 @@ impl TextEditor {
         }
     }
 
-    /// The first paragraph of the text of each selected object that holds
-    /// text, and whether it has any, when objects are selected and no text
-    /// is being edited.
-    fn object_text_paragraphs(state: &State) -> Vec<(desk_model::Paragraph, bool)> {
-        if state.story.is_some() {
+    /// The text that each selected object holds, or that an equation is in,
+    /// when objects are selected and no text is being edited.
+    fn object_text_paragraphs(state: &State) -> Vec<SelectedText> {
+        if state.story.is_some() || state.objects.is_empty() {
             return Vec::new();
         }
         let document = state.editor.document();
+        let marks = equations::marks(document);
         let first = |id: &desk_model::NodeId| {
             let object = document.objects().get(*id)?;
+            if let Some(mark) = marks.get(id) {
+                return Some(SelectedText {
+                    paragraph: mark.paragraph(document)?,
+                    has_text: true,
+                    at: mark.to().offset,
+                });
+            }
             if !object.holds_text() {
                 return None;
             }
@@ -3808,21 +3825,29 @@ impl TextEditor {
                 desk_model::Paragraph::from_runs(object.id, style, attrs, [])
                     .unwrap_or_else(|_| desk_model::Paragraph::new(object.id, style))
             });
-            Some((paragraph, has_text))
+            Some(SelectedText {
+                at: usize::from(!paragraph.is_empty()),
+                paragraph,
+                has_text,
+            })
         };
         state.objects.iter().filter_map(first).collect()
     }
 
-    /// Whether the selected objects hold text that the Text tab of the
-    /// Inspector formats: a text box, or a shape with text in it.
+    /// Whether the selected objects have text that the Text tab of the
+    /// Inspector formats: a text box, a shape with text in it, or an
+    /// equation in the line of a text.
     pub fn selected_objects_have_text(&self) -> bool {
         let state = self.state.borrow();
         let document = state.editor.document();
         state.story.is_none()
-            && state
-                .objects
-                .iter()
-                .any(|id| !document.story_paragraphs(Story::TextBox(*id)).is_empty())
+            && state.objects.iter().any(|id| {
+                !document.story_paragraphs(Story::TextBox(*id)).is_empty()
+                    || document
+                        .objects()
+                        .get(*id)
+                        .is_some_and(objects::is_equation_in_text)
+            })
     }
 
     /// Formats the whole text of each selected shape and text box, as the
@@ -3838,31 +3863,42 @@ impl TextEditor {
             desk_model::Position,
         ) -> Result<(), ModelError>,
     ) -> bool {
-        let heads = {
+        let (heads, marks) = {
             let state = self.state.borrow();
             if state.story.is_some() || state.objects.is_empty() {
                 return false;
             }
             let document = state.editor.document();
             let all_heads = document.text_box_heads();
-            let mut heads: Vec<desk_model::NodeId> = state
+            let of = |id: &desk_model::NodeId| document.objects().get(*id);
+            let free = state
                 .objects
                 .iter()
-                .filter(|id| {
-                    document
-                        .objects()
-                        .get(**id)
-                        .is_some_and(|o| o.holds_text() && !o.locked)
-                })
+                .filter(|id| of(id).is_some_and(|object| !object.locked));
+            let mut heads: Vec<desk_model::NodeId> = free
+                .clone()
+                .filter(|id| of(id).is_some_and(desk_model::Object::holds_text))
                 .map(|id| all_heads.get(id).copied().unwrap_or(*id))
                 .collect();
             heads.dedup();
-            heads
+            let all_marks = equations::marks(document);
+            let marks: Vec<equations::Mark> =
+                free.filter_map(|id| all_marks.get(id).copied()).collect();
+            (heads, marks)
         };
-        if !heads.is_empty() {
+        if !heads.is_empty() || !marks.is_empty() {
             self.format_edit(name, |edit| {
                 for head in heads {
                     edit.format_whole_story(Story::TextBox(head), &change)?;
+                }
+                // An equation in a line is formatted as a character of it.
+                for mark in marks {
+                    match mark.story {
+                        None => change(edit, mark.at, mark.to())?,
+                        Some(story) => {
+                            edit.edit_story(story, |edit| change(edit, mark.at, mark.to()))?;
+                        }
+                    }
                 }
                 Ok(())
             });
@@ -4140,6 +4176,10 @@ impl TextEditor {
     /// they were.
     fn style_selected_objects(&self, name: &str, styling: desk_model::TextStyling) -> bool {
         if self.story().is_some() || !self.has_selected_objects() {
+            return false;
+        }
+        let info = self.object_info();
+        if info.is_some_and(|info| objects::is_equation_in_text(&info.object)) {
             return false;
         }
         self.arrange_objects(name, |edit, ids| {
@@ -4535,7 +4575,11 @@ impl TextEditor {
     ) -> Result<(), ModelError> {
         let selection = self.selection();
         let depth = self.state.borrow().editor.recorded();
-        let result = self.state.borrow_mut().editor.edit(name, change);
+        let result = self.state.borrow_mut().editor.edit(name, |edit| {
+            let before = equations::looks(edit.document());
+            change(edit)?;
+            equations::follow_text(edit, &before)
+        });
         self.state.borrow_mut().typing = false;
         match result {
             // Formatting that was there already changes nothing.
