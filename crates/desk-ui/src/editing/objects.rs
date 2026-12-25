@@ -693,6 +693,7 @@ impl TextEditor {
                     }
                 }
                 refresh_contour(&mut object, before);
+                super::tables::fit_tables(edit.document(), &mut object, before);
                 let place = |o: &Object| (o.frame.x, o.frame.y);
                 moved |= place(&object) != place(before);
                 if object != *before {

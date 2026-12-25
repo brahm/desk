@@ -7,16 +7,19 @@
 
 use desk_model::chart::ChartKind;
 use desk_model::{
-    CharAttrs, Combine, ConnectionKind, Distribution, Document, Equation, Layer, NodeId, Object,
-    ObjectAlignment, ObjectKind, ObjectShadow, Picture, Rgba, ShadowKind, Shape,
+    Anchor, CaseChange, CharAttrs, Combine, ConnectionKind, Distribution, Document, Equation,
+    Layer, LineSpacing, NodeId, Object, ObjectAlignment, ObjectKind, ObjectShadow, ParaAttrs,
+    Picture, Query, Rgba, ShadowKind, Shape,
 };
 use gtk::gdk;
 use gtk::gdk::ModifierType as Keys;
 use gtk::prelude::*;
 
 use super::TextEditor;
+use super::fields::FieldKind;
 use super::object_inserts::NewShape;
 use super::points::PointChange;
+use super::typing::BreakKind;
 use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;
 
@@ -201,8 +204,12 @@ const ACTS: &[(&str, Act)] = &[
         });
     }),
     ("start a thread", |e, _| {
-        e.start_thread();
-        e.add_linked_text_box();
+        // Only pages have threads.
+        let document = e.document();
+        if document.sheets().is_none() && document.slides().is_none() {
+            e.start_thread();
+            e.add_linked_text_box();
+        }
     }),
     ("leave the thread", |e, _| e.remove_from_thread()),
     ("rotate", rotate),
@@ -226,6 +233,103 @@ const ACTS: &[(&str, Act)] = &[
             },
         };
         e.set_character_attrs("Font Size", &attrs);
+    }),
+    ("write in an object", write_in_object),
+    ("write in an object", write_in_object),
+    ("select all", |e, _| {
+        if e.story().is_some() {
+            e.select_all();
+        }
+    }),
+    ("make a list", |e, r| {
+        crate::lists_pane::set_list(e, r.one(&["bullets", "numbers", "tiered", "none"]));
+    }),
+    ("move the items of a list", |e, r| {
+        e.change_list_level(r.one(&[1, 1, -1]), r.once_in(2));
+    }),
+    ("align the text", |e, r| {
+        e.align(r.one(&["left", "center", "right", "justify"]))
+    }),
+    ("indent", |e, r| e.indent(r.once_in(3))),
+    ("vertical text", |e, r| e.set_vertical_text(!r.once_in(3))),
+    ("columns", |e, r| e.set_column_count(1 + r.under(3) as u8)),
+    ("reverse the columns", |e, _| {
+        if e.can_reverse_columns() {
+            e.reverse_columns();
+        }
+    }),
+    ("change the case", |e, r| {
+        e.change_case(r.one(&[
+            CaseChange::Upper,
+            CaseChange::Capitalize,
+            CaseChange::FullWidth,
+            CaseChange::HalfWidth,
+        ]));
+    }),
+    ("copy the style", |e, _| e.copy_style()),
+    ("paste the style", |e, _| e.paste_style()),
+    ("give a paragraph style", |e, r| {
+        let styles = e.paragraph_styles();
+        if !styles.is_empty() {
+            e.apply_style(r.one(&styles).0, r.once_in(2));
+        }
+    }),
+    ("give a character style", |e, r| {
+        let styles = e.character_styles();
+        if !styles.is_empty() {
+            e.set_character_style((!r.once_in(4)).then(|| r.one(&styles).0));
+        }
+    }),
+    ("link", |e, r| {
+        e.set_link(r.one(&["https://www.gnome.org", "mailto:ana@example.org", ""]));
+    }),
+    ("insert a field", |e, r| {
+        if !e.has_selected_objects() || e.story().is_some() {
+            e.insert_field(e.new_field(r.one(&[FieldKind::PageNumber, FieldKind::PageCount])));
+        }
+    }),
+    ("insert a break", |e, r| {
+        if e.story().is_some() {
+            e.insert_break(BreakKind::Column);
+        } else if !e.has_selected_objects() && super::placement::has_text(&e.document()) {
+            e.insert_break(r.one(&[BreakKind::Page, BreakKind::Column, BreakKind::Layout]));
+        }
+    }),
+    ("replace all", |e, r| {
+        let query = Query {
+            text: r.one(&["a", "text", "abc "]).to_owned(),
+            match_case: r.once_in(2),
+            whole_words: false,
+        };
+        e.replace_all(&query, r.one(&["e", "", "two words"]));
+    }),
+    ("comment", |e, r| {
+        if let Some(target) = e.comment_target() {
+            e.add_comment_on(target, "Ana", r.one(&["Why?", "Yes.\nNo."]));
+        }
+    }),
+    ("phonetic guide", |e, _| {
+        e.set_phonetic_guide("\u{3088}\u{307f}", false);
+    }),
+    ("look of the paragraph", |e, r| {
+        let attrs = match r.under(3) {
+            0 => ParaAttrs {
+                line_spacing: Some(LineSpacing::Multiple {
+                    percent: r.one(&[80, 150, 200]),
+                }),
+                ..ParaAttrs::default()
+            },
+            1 => ParaAttrs {
+                background: Some(Some(Rgba::rgb(250, 240, 180))),
+                ..ParaAttrs::default()
+            },
+            _ => ParaAttrs {
+                space_before: Some(desk_model::Length::from_points(r.under(20) as i32)),
+                first_line_indent: Some(desk_model::Length::from_points(r.under(30) as i32)),
+                ..ParaAttrs::default()
+            },
+        };
+        e.set_paragraph_attrs("Paragraph", &attrs);
     }),
     ("select text", |e, r| {
         if e.story().is_none() {
@@ -289,9 +393,25 @@ fn insert_shape(editor: &TextEditor, random: &mut Random) {
     ]));
 }
 
+/// Puts the cursor in the text of a shape or a text box.
+fn write_in_object(editor: &TextEditor, random: &mut Random) {
+    let document = editor.document();
+    let with_text = |o: &&Object| o.text_box().is_some() && !o.locked;
+    let ids: Vec<NodeId> = (document.objects().iter().filter(with_text))
+        .map(|o| o.id)
+        .collect();
+    if !ids.is_empty() {
+        let page = editor.view.current_page().unwrap_or(0);
+        editor.edit_text_box(random.one(&ids), page, None);
+    }
+}
+
 fn type_text(editor: &TextEditor, random: &mut Random) {
     if !editor.has_selected_objects() || editor.story().is_some() {
-        editor.replace_selection("Typing", random.one(&["abc ", "a longer text\n", "é"]));
+        editor.replace_selection(
+            "Typing",
+            random.one(&["abc ", "a longer text\n", "é", "1. first\n"]),
+        );
     }
 }
 
@@ -467,6 +587,14 @@ pub fn act_at_random(new: impl Fn(u64) -> Document, reopen: impl Fn(&Document) -
         editor.finish_mode();
         editor.leave_story(None);
         let end = editor.document();
+        let in_text = |id: &NodeId| {
+            let object = end.objects().get(*id);
+            object.is_some_and(|object| object.anchor == Anchor::InText)
+        };
+        assert!(
+            end.object_marks().keys().all(in_text) && end.story_object_marks().keys().all(in_text),
+            "a mark in the text without its object"
+        );
         let mut steps = 0;
         while editor.can_undo() {
             editor.undo();

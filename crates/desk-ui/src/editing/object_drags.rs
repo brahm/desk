@@ -331,7 +331,7 @@ impl TextEditor {
                 }
                 refresh_contour(&mut object, &before);
                 if matches!(drag.kind, DragKind::Resize(_)) {
-                    self.fit_table_to_frame(&mut object, &before);
+                    super::tables::fit_tables(&self.document(), &mut object, &before);
                 }
                 object
             })

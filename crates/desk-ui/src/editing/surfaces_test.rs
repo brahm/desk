@@ -1151,6 +1151,73 @@ fn b277_the_cells_of_a_table_inside_a_group_are_edited() {
     });
 }
 
+/// TAB-03: a table takes the size it is given, and one inside a group grows
+/// and shrinks with the group.
+#[test]
+fn tab_03_a_table_takes_the_size_of_its_frame_or_its_group() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let sizes = |id: NodeId| {
+                let object = editor.object_by_id(id);
+                let ObjectKind::Table(table) = &object.kind else {
+                    unreachable!("a table");
+                };
+                let frame = (object.frame.width.to_pt(), object.frame.height.to_pt());
+                (frame, editor.table_size(table))
+            };
+            let fits = |id, what: &str| {
+                let (frame, table) = sizes(id);
+                let near = |a: f64, b: f64| (a - b).abs() < 0.5;
+                assert!(
+                    near(frame.0, table.0) && near(frame.1, table.1),
+                    "{what} on a {surface}: {frame:?} for {table:?}"
+                );
+            };
+            let double = || {
+                editor.set_each_object("Resize", |object, (.., w, h)| {
+                    object.frame.width = Length::from_pt(w * 2.0);
+                    object.frame.height = Length::from_pt(h * 2.0);
+                });
+            };
+            editor.insert_table();
+            let table = editor.selected_objects()[0];
+            let start = sizes(table).1;
+            double();
+            fits(table, "a table");
+            assert!((sizes(table).1.0 - start.0 * 2.0).abs() < 1.0, "{surface}");
+            let other = shape(editor, NewShape::Rectangle, (20.0, 500.0, 60.0, 40.0));
+            editor.select_objects(vec![table, other]);
+            editor.group_objects();
+            double();
+            fits(table, "a table in a group");
+            assert!((sizes(table).1.0 - start.0 * 4.0).abs() < 1.0, "{surface}");
+            editor.flip_objects(true);
+            editor.ungroup_objects();
+            fits(table, "a table out of its group");
+        });
+    });
+}
+
+/// OBJ-01, OBJ-06: an object inside a group stays in it, and leaves no mark
+/// in the text.
+#[test]
+fn obj_01_an_object_of_a_group_does_not_go_in_the_line_of_the_text() {
+    crate::with_gtk(|| {
+        let view = crate::DocumentView::new();
+        let editor = TextEditor::new(&view, Document::new_word_processing());
+        let (inner, _) = grouped(&editor);
+        editor.select_objects(vec![inner]);
+        let before = editor.document();
+        editor.set_objects_inline(true);
+        let after = editor.document();
+        assert_eq!(after.body(), before.body());
+        assert_eq!(
+            after.objects().group_of(inner),
+            before.objects().group_of(inner)
+        );
+    });
+}
+
 /// B-169 AC-5: a search looks inside the groups.
 #[test]
 fn b277_a_search_finds_and_replaces_the_text_inside_a_group() {

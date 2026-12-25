@@ -248,8 +248,8 @@ impl Edit {
     /// Moves a floating object into the lines of a cell of a table, after
     /// what the cell holds and the objects already there, as Pages 15.4
     /// takes a picture, a shape or an equation pasted into a cell (W106).
-    /// A locked object, or a cell that is not there, leaves it where it
-    /// is.
+    /// A locked object, one inside a group, or a cell that is not there,
+    /// leaves it where it is.
     pub fn put_object_in_cell(
         &mut self,
         id: NodeId,
@@ -278,7 +278,8 @@ impl Edit {
         let (row, col) = cells
             .merge_at(row, col)
             .map_or((row, col), |area| (area.row, area.col));
-        if self.document().object_mark(id).is_some()
+        if self.document().objects().group_of(id).is_some()
+            || self.document().object_mark(id).is_some()
             || self.document().story_object_marks().contains_key(&id)
             || self.document().cell_object_marks().contains_key(&id)
         {
@@ -322,7 +323,7 @@ impl Edit {
 
     /// Moves a floating object into the line of the text, at a position of
     /// the body. An object already in the text moves there. A locked
-    /// object stays where it is.
+    /// object, or one inside a group, stays where it is.
     pub fn put_object_in_text(&mut self, id: NodeId, at: Position) -> Result<(), ModelError> {
         let object = self
             .document()
@@ -330,7 +331,7 @@ impl Edit {
             .get(id)
             .cloned()
             .ok_or(ModelError::UnknownObject(id))?;
-        if object.locked {
+        if object.locked || self.document().objects().group_of(id).is_some() {
             return Ok(());
         }
         self.document().paragraph(at.paragraph)?;

@@ -1338,6 +1338,42 @@ fn obj_01_an_object_in_the_text_stands_on_its_line() {
 }
 
 #[test]
+fn obj_17_what_floats_is_over_an_object_in_the_text() {
+    use desk_model::{Frame, Object, ObjectKind, ParaAttrs, Paragraph, Position, Run, TextBox};
+    let mut system = TextSystem::new();
+    let mut document = Document::new_word_processing();
+    let (in_text, over) = document
+        .transact("Inline", |edit| {
+            let start = edit.document().start();
+            let body = edit.document().paragraph(start.paragraph)?.style();
+            let frame = Frame::from_pt(72.0, 72.0, 90.0, 60.0);
+            let shape = || ObjectKind::Shape(desk_model::Shape::Rectangle);
+            let words = Paragraph::from_runs(
+                edit.new_id(),
+                body,
+                ParaAttrs::default(),
+                [Run::new("Text")],
+            )?;
+            let inside = TextBox::new([words].into(), Length::ZERO);
+            let floats = Object::new(edit.new_id(), ObjectKind::TextBox(inside), frame);
+            let in_text = Object::new(edit.new_id(), shape(), frame);
+            let ids = (in_text.id, floats.id);
+            edit.add_object(floats)?;
+            edit.insert_object_in_text(Position::new(start.paragraph, 0), in_text)?;
+            Ok(ids)
+        })
+        .unwrap()
+        .0;
+    let layout = paginate(&document, &mut system);
+    let page = &layout.pages[0];
+    let ids: Vec<_> = page.objects.iter().map(|o| o.object.id).collect();
+    assert_eq!(ids, [in_text, over]);
+    // Its text does not make way for the object under it.
+    let line = &page.objects[1].lines[0];
+    assert!((line.origin.0 + line.line.x - 72.0).abs() < 0.01);
+}
+
+#[test]
 fn b124_equations_ac9_an_equation_shares_the_baseline_of_its_line() {
     use desk_model::{Equation, Frame, Object, ObjectKind, Position};
     let mut system = TextSystem::new();

@@ -1408,7 +1408,8 @@ pub fn place_inline_objects(
                 }
             }
         }
-        layout.pages[index].objects.extend(placed);
+        // They are part of the text, under what floats over it.
+        layout.pages[index].objects.splice(0..0, placed);
     }
 }
 

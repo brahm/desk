@@ -18,7 +18,7 @@ use desk_model::chart::{Chart, ChartKind};
 use desk_model::table::{
     Area, BorderSet, CellRef, CellStyle, FillDirection, Format, Landing, Locale, Step, TextStyle,
 };
-use desk_model::{NodeId, Object, ObjectKind, Table, Wrap};
+use desk_model::{Document, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
@@ -140,6 +140,50 @@ fn typed_link(text: &str) -> Option<Arc<str>> {
     let text = text.trim();
     let (range, link) = super::links::typed_link(text, &crate::preferences::get())?;
     (range == (0..text.len())).then(|| link.into())
+}
+
+/// The size a table takes on the pages of a document, in points.
+fn size_in(document: &Document, table: &Table) -> (f64, f64) {
+    let (w, h) = crate::with_text_system(|system| desk_layout::table_size(document, table, system));
+    (f64::from(w), f64::from(h))
+}
+
+/// A table given another size, by itself or with its group: its columns and
+/// rows grow or shrink in proportion, and the frame takes the size of the
+/// table (TAB-03).
+pub(super) fn fit_tables(document: &Document, object: &mut Object, before: &Object) {
+    if object.frame.width == before.frame.width && object.frame.height == before.frame.height {
+        return;
+    }
+    if matches!(object.kind, ObjectKind::Group(_)) {
+        let mut members = object.members().to_vec();
+        for (member, before) in members.iter_mut().zip(before.members()) {
+            fit_tables(document, member, before);
+        }
+        if members != object.members() {
+            *object = object.framed(members);
+        }
+        return;
+    }
+    let ObjectKind::Table(table) = &object.kind else {
+        return;
+    };
+    let (old_w, old_h) = (before.frame.width.to_pt(), before.frame.height.to_pt());
+    let (new_w, new_h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+    let mut table = (**table).clone();
+    if old_w > 0.0 && (new_w - old_w).abs() > 0.01 {
+        table.scale_width((new_w * 1000.0).max(6_000.0) as u32);
+    }
+    if old_h > 0.0 && (new_h - old_h).abs() > 0.01 {
+        let ratio = new_h / old_h;
+        for r in 0..table.rows() {
+            table.set_height(r, (f64::from(table.height(r)) * ratio) as u32);
+        }
+    }
+    let (w, h) = size_in(document, &table);
+    object.frame.width = desk_model::Length::from_pt(w);
+    object.frame.height = desk_model::Length::from_pt(h);
+    object.kind = ObjectKind::Table(Arc::new(table));
 }
 
 impl TextEditor {
@@ -406,40 +450,9 @@ impl TextEditor {
         }
     }
 
-    /// A table resized by a handle of its frame: its columns and rows
-    /// grow or shrink in proportion, and the frame takes the size of the
-    /// table (TAB-03).
-    pub(super) fn fit_table_to_frame(&self, object: &mut Object, before: &Object) {
-        let ObjectKind::Table(table) = &object.kind else {
-            return;
-        };
-        if object.frame.width == before.frame.width && object.frame.height == before.frame.height {
-            return;
-        }
-        let (old_w, old_h) = (before.frame.width.to_pt(), before.frame.height.to_pt());
-        let (new_w, new_h) = (object.frame.width.to_pt(), object.frame.height.to_pt());
-        let mut table = (**table).clone();
-        if old_w > 0.0 && (new_w - old_w).abs() > 0.01 {
-            table.scale_width((new_w * 1000.0).max(6_000.0) as u32);
-        }
-        if old_h > 0.0 && (new_h - old_h).abs() > 0.01 {
-            let ratio = new_h / old_h;
-            for r in 0..table.rows() {
-                table.set_height(r, (f64::from(table.height(r)) * ratio) as u32);
-            }
-        }
-        let (w, h) = self.table_size(&table);
-        object.frame.width = desk_model::Length::from_pt(w);
-        object.frame.height = desk_model::Length::from_pt(h);
-        object.kind = ObjectKind::Table(std::sync::Arc::new(table));
-    }
-
     /// The size a table takes on the page, in points.
     pub(super) fn table_size(&self, table: &Table) -> (f64, f64) {
-        let document = self.document();
-        let (w, h) =
-            crate::with_text_system(|system| desk_layout::table_size(&document, table, system));
-        (f64::from(w), f64::from(h))
+        size_in(&self.document(), table)
     }
 
     /// Changes the selected table as one step of the history, and the
