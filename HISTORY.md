@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Join a text box to the thread that Pages 16.0 joins it to (#590)
 * Set an equation in the line of a text as iWork 16.0 does (#589)
 * Work with several images of a gallery at once, as Pages 16.0 does (#588)
 * Take a connection line through the point its handle is dropped at (#587)
