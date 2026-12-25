@@ -760,6 +760,13 @@ def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
             over.append(proposals.pill(p['count'], 'osd.count', halign=Gtk.Align.CENTER,
                                        valign=Gtk.Align.END, margin_bottom=12))
     shows = shows or (context if context in canvas.OBJECTS else None)
+    if mode == 'comment':
+        box = objects.comment_box()
+        over.append(box)
+        build = tables.sheet_view if app == 'tables' else slides.slide_view
+        view_ = build(None, overlays=over)
+        objects.place_middle(box, kit.find('doc.sheet' if app == 'tables' else 'doc.slide'))
+        return view_
     if shows:
         bar = objects.bar(mode) if mode else None
         over += [bar] if bar else []
@@ -770,7 +777,8 @@ def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
         else:
             view_ = slides.slide_view(shows, notes=not narrow, overlays=over)
         if bar:
-            objects.place_bar(bar, kit.find({'writer': 'doc.page', 'tables': 'doc.sheet', 'slides': 'doc.slide'}[app]))
+            page = kit.find({'writer': 'doc.page', 'tables': 'doc.sheet', 'slides': 'doc.slide'}[app])
+            objects.place_bar(bar, page, foot=mode == 'pen')
         return view_
     if app == 'writer':
         sel = context if context in ('text', 'shape', 'image') else 'text'
@@ -1215,6 +1223,7 @@ OBJECT_SCENES = [
     ('object-instant-alpha', 'Instant Alpha', dict(context='image', shows='alpha', tab='image', mode_bar='alpha')),
     ('object-points', 'the points of a shape', dict(context='shape', shows='points', mode_bar='points')),
     ('object-thread', 'linked text boxes', dict(context='shape', shows='thread')),
+    ('object-pen', 'the pen', dict(context='shape', shows='pen', mode_bar='pen')),
 ]
 READY = [('fills', 'ready fills', 'shape', 'insp.ready-fills'), ('strokes', 'ready strokes', 'shape', 'insp.ready-strokes'),
          ('shadows', 'ready shadows', 'shape', 'insp.ready-shadows'), ('frames', 'frames', 'effects', 'insp.frames'),
@@ -1343,6 +1352,10 @@ def _scenes():
             add(app, 270, 'dialog-adjust-image', f'{nm} P · Adjust Image', w(app, context='image', tab='image'),
                 objects.adjust_dialog, size=(1280, 1000))
             add(app, 271, 'dialog-record-audio', f'{nm} P · Record Audio', w(app), objects.record_dialog)
+        # a comment on a sheet or a slide itself, which Writer does not have
+        if app != 'writer':
+            add(app, 249, 'object-comment', f'{nm} P · a comment on the {"sheet" if app == "tables" else "slide"} itself',
+                w(app, level=SHEET if app == 'tables' else FORMAT, mode_bar='comment'), objects.settle_bar)
         # the text and its styles of phase C3 (B-270), which are the same in the three apps
         if app == 'writer':
             for n, slug, title, tab, shows in texts.SCENES:

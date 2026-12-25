@@ -94,6 +94,7 @@ writer/244-object-mask.webp	writer	The mask of an image	1280x720	-	on-the-page i
 writer/245-object-instant-alpha.webp	writer	Instant Alpha	1280x720	-	on-the-page image
 writer/246-object-points.webp	writer	The points of a shape	1280x720	-	on-the-page
 writer/247-object-thread.webp	writer	Linked text boxes	1280x720	-	on-the-page
+writer/248-object-pen.webp	writer	The pen	1280x720	-	on-the-page
 writer/260-popover-fills.webp	writer	Ready fills	1280x720	-	ready-choices
 writer/261-popover-strokes.webp	writer	Ready strokes	1280x720	-	ready-choices
 writer/262-popover-shadows.webp	writer	Ready shadows	1280x720	-	ready-choices
@@ -200,6 +201,7 @@ tables/220-format-model-arrange.webp	tables	Format, 3D object, arrange	1280x720	
 tables/221-format-pictured-style.webp	tables	Format, shape and image together, style	1280x720	panes/tables-format-pictured-style.webp	object-styles object-kinds tables-objects
 tables/222-format-pictured-arrange.webp	tables	Format, shape and image together, arrange	1280x720	panes/tables-format-pictured-arrange.webp	object-arrange object-kinds tables-objects
 tables/223-format-mixed-arrange.webp	tables	Format, objects of different kinds, arrange	1280x720	panes/tables-format-mixed-arrange.webp	object-arrange object-kinds tables-objects
+tables/249-object-comment.webp	tables	A comment on the sheet itself	1280x720	-	on-the-page
 slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/02-window-dark.webp	slides	The window, dark style	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/03-window-contrast.webp	slides	The window, high contrast	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
@@ -290,3 +292,4 @@ slides/220-format-model-arrange.webp	slides	Format, 3D object, arrange	1280x720	
 slides/221-format-pictured-style.webp	slides	Format, shape and image together, style	1280x720	panes/slides-format-pictured-style.webp	object-styles object-kinds
 slides/222-format-pictured-arrange.webp	slides	Format, shape and image together, arrange	1280x720	panes/slides-format-pictured-arrange.webp	object-arrange object-kinds
 slides/223-format-mixed-arrange.webp	slides	Format, objects of different kinds, arrange	1280x720	panes/slides-format-mixed-arrange.webp	object-arrange object-kinds
+slides/249-object-comment.webp	slides	A comment on the slide itself	1280x720	-	on-the-page
