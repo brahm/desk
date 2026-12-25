@@ -680,6 +680,8 @@ pub fn substitution(choice: &FontChoice) -> String {
         .replace("{used}", &choice.used)
 }
 
+#[cfg(feature = "testing")]
+pub use editing::random::act_at_random;
 pub use editing::{CellSelection, TextEditor};
 pub use inspector::Level;
 pub use preferences::Setting;

@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Follow the last readings of Pages in galleries, shadows and paste (#595)
 * Store the approved mockups of the pen and of a loose comment (#594)
 * Draw the curved shadow of a star as Pages 16.0 does (#593)
 * Put a new comment in the middle, and copy it with its sheet (#592)

@@ -803,7 +803,7 @@ impl TextEditor {
             area.reset_property(gtk::AccessibleProperty::Description);
         } else {
             area.update_property(&[gtk::accessible::Property::Description(&text)]);
-            area.announce(&text, gtk::AccessibleAnnouncementPriority::Medium);
+            super::say(area, &text);
         }
     }
 

@@ -5,4 +5,5 @@ disallowed-methods = [
     { path = "libadwaita::SpinRow::new", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
     { path = "libadwaita::SpinRow::with_range", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
     { path = "libadwaita::SpinRow::builder", reason = "a screen reader does not find it: use desk_ui::spin_row (L-011)" },
+    { path = "gtk4::prelude::AccessibleExt::announce", reason = "it crashes with no accessibility bus: use crate::editing::say (B-307)" },
 ]

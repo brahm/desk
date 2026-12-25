@@ -64,6 +64,8 @@ mod pointers;
 mod points;
 mod printing;
 mod proxies;
+#[cfg(feature = "testing")]
+pub mod random;
 mod screen;
 mod sections;
 mod shape_controls;
@@ -88,6 +90,7 @@ pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo, ShapeToSave};
 pub use outline::OutlineRow;
 pub use points::PointChange;
 pub use sections::has_sections_clip;
+pub(crate) use speech::say;
 pub use tables::CellSelection;
 
 use desk_model::Story;

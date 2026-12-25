@@ -4350,6 +4350,45 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Follow the last readings of Pages in galleries, shadows and paste (#595)
+
+##### What this changes
+
+The last readings of Pages 16.0 on 24 December change how a gallery, a shadow, a pasted object and a sound behave.
+
+- A new image of a gallery covers the frame. The slider goes from the whole image to three times the size that covers it. An image added later takes the size of the one shown.
+- The curved shadow is fitted to what was measured on a square and on a star.
+- Each kind of shadow keeps the values last chosen for it, through another kind, No Shadow and other shapes, until the document closes.
+- A copy of an object that moves with the text is pasted in the middle of what is in sight.
+- The text goes under a sound that moves with it, and the row Wrap of that sound is off.
+
+##### Inventory rows and decisions
+
+- B-310 stays open for two readings that need the whole screen of the Mac.
+- `docs/specs` has AC-45 and AC-46 of B-124-arrange (W106, W125), AC-34 of B-124-images (W111, T158, S098), and AC-58 and AC-59 of B-124-shapes-and-lines (OBJ-37).
+
+##### Decisions assumed
+
+- D-171 changes parts of D-164 and D-169. Three things in it were not read: that a second copy goes 10 points beside the first, that the middle is of what is in sight when the page is scrolled, and that another kind of shadow keeps the color.
+
+##### How it was tested
+
+- `obj_37_a_curved_shadow_falls_under_the_edges_that_face_down` paints a square and a star and compares them with the measures of Pages, within two points.
+- Tests check the size of a new image and of the next one, the ends of the slider, the values of each kind of shadow, the place of a pasted copy on a page and in the text, and the row Wrap of a sound.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on this branch. One scenario held the old place of a pasted shape, and now checks that it goes in the middle of what is in sight.
+
+##### Risk of merging
+
+Low to medium. An image of a gallery that an earlier Desk saved at its first size showed whole in the frame, and now it covers it.
+
+##### Left undone
+
+What a copy does when the page is scrolled, and whether the color of a shadow passes to another kind, are still to read (B-310, phase C2).
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Store the approved mockups of the pen and of a loose comment (#594)
 
 ##### What this changes

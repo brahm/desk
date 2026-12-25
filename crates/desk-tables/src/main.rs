@@ -228,6 +228,21 @@ fn main() -> glib::ExitCode {
 mod tests {
     use desk_ui::gtk::gio;
 
+    /// B-307: Undo, Redo and the file keep what actions at random do.
+    #[test]
+    fn b307_actions_at_random_are_undone_redone_and_saved() {
+        let path = std::env::temp_dir().join(format!("desk-b307-{}.ods", std::process::id()));
+        let reopen = |document: &desk_ui::Document| {
+            std::fs::write(&path, super::save(document, None, None).unwrap()).unwrap();
+            super::open(&path, None).unwrap().document
+        };
+        desk_ui::act_at_random(
+            |_| desk_ui::Document::new_spreadsheet("Sheet", "Table"),
+            reopen,
+        );
+        let _ = std::fs::remove_file(&path);
+    }
+
     #[test]
     fn app_id_is_valid() {
         assert!(gio::Application::id_is_valid(super::APP.id));
