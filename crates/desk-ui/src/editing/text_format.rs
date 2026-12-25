@@ -423,34 +423,25 @@ impl TextEditor {
         self.format_edit(name, move |edit| edit.set_text_settings(settings));
     }
 
-    /// The paragraph styles of the document, by name.
+    /// The paragraph styles of the document, in their order, with the names
+    /// they show.
     pub fn paragraph_styles(&self) -> Vec<(StyleId, String)> {
-        let state = self.state.borrow();
-        let mut styles: Vec<_> = state
-            .editor
-            .document()
-            .styles()
-            .iter()
-            .filter(|s| s.family() == StyleFamily::Paragraph)
-            .map(|s| (s.id(), s.name().to_owned()))
-            .collect();
-        styles.sort_by_key(|s| s.1.to_lowercase());
-        styles
+        self.styles_of(StyleFamily::Paragraph)
     }
 
-    /// The character styles of the document, by name.
+    /// The character styles of the document, in their order, with the names
+    /// they show.
     pub fn character_styles(&self) -> Vec<(StyleId, String)> {
+        self.styles_of(StyleFamily::Character)
+    }
+
+    fn styles_of(&self, family: StyleFamily) -> Vec<(StyleId, String)> {
         let state = self.state.borrow();
-        let mut styles: Vec<_> = state
-            .editor
-            .document()
-            .styles()
+        let styles = state.editor.document().styles();
+        crate::style_looks::sorted(styles, family)
             .iter()
-            .filter(|s| s.family() == StyleFamily::Character)
-            .map(|s| (s.id(), s.name().to_owned()))
-            .collect();
-        styles.sort_by_key(|s| s.1.to_lowercase());
-        styles
+            .map(|style| (style.id(), crate::style_looks::shown(style)))
+            .collect()
     }
 
     /// Sets character formatting on the selection, as one action of the
@@ -630,6 +621,12 @@ impl TextEditor {
         });
     }
 
+    /// Whether there is text for a style to act on: that being edited, or
+    /// that of the objects selected. A sheet has no text of its own.
+    pub fn takes_styles(&self) -> bool {
+        !self.is_spreadsheet() || self.story().is_some() || self.has_selected_objects()
+    }
+
     /// Gives the paragraphs of the selection a paragraph style and drops
     /// the formatting and character styles set over it, as a double click
     /// on the style or a style shortcut with Shift does (STY-04, STY-06).
@@ -688,24 +685,19 @@ impl TextEditor {
         match family {
             Some(StyleFamily::Paragraph) if clean => self.set_paragraph_style_clean(style),
             Some(StyleFamily::Paragraph) => self.set_paragraph_style(style),
-            Some(StyleFamily::Character) => {
-                if clean
-                    && !self.style_selected_objects(
-                        "Character Style",
-                        desk_model::TextStyling::Character {
-                            style: Some(style),
-                            clean: true,
-                        },
-                    )
-                {
+            Some(StyleFamily::Character) if clean => {
+                let styling = desk_model::TextStyling::Character {
+                    style: Some(style),
+                    clean: true,
+                };
+                if !self.style_selected_objects("Character Style", styling) {
                     self.format_ranges("Character Style", |edit, from, to| {
                         edit.set_character_style(from, to, Some(style))?;
                         edit.clear_character_attrs(from, to)
                     });
-                } else {
-                    self.set_character_style(Some(style));
                 }
             }
+            Some(StyleFamily::Character) => self.set_character_style(Some(style)),
             Some(StyleFamily::List) => self.set_list_style(Some(style)),
             None => {}
         }

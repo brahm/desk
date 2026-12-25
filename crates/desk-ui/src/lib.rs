@@ -114,6 +114,7 @@ mod shape_popover;
 pub mod shortcuts;
 mod spelling;
 mod spelling_window;
+mod style_looks;
 mod styles_drawer;
 mod styles_popover;
 mod surface_comments;
@@ -691,7 +692,7 @@ pub use editing::{CellSelection, TextEditor};
 pub use inspector::Level;
 pub use preferences::Setting;
 pub use profile::{CellsMenu, ContainerKind, Profile};
-pub use templates::{TEXT_TEMPLATES, new_text, with_list_styles};
+pub use templates::{TEXT_TEMPLATES, new_text, with_ready_styles};
 // What the document area of an app builds with (B-165 AC-2).
 pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
 pub use formatting::{labelled, set_state};

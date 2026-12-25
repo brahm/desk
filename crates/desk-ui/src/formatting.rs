@@ -268,8 +268,8 @@ impl Inspector {
         let placeholder = crate::page_templates_pane::PlaceholderGroup::new(editor.clone());
         let objects = crate::objects_pane::ObjectGroups::new(editor.clone(), units);
         let object_text = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
-        let text = crate::format_pane::TextFormat::new();
-        let object_styling = crate::format_pane::TextFormat::for_objects();
+        let text = crate::format_pane::TextFormat::new(editor.clone());
+        let object_styling = crate::format_pane::TextFormat::for_objects(editor.clone());
         let text_font = crate::object_text_pane::ObjectTextGroups::new(editor.clone());
         let [text_family, text_alignment] = text_font.groups();
         text_family.add(text.character_row());
@@ -757,11 +757,15 @@ impl Inspector {
             })
     }
 
-    /// Shows the styles at the selection, and whether it overrides its
-    /// paragraph style.
-    pub fn show_styles(&self, format: &Format, character: Option<StyleId>, overridden: bool) {
+    /// Shows the styles at the selection, and which of them it overrides.
+    pub fn show_styles(
+        &self,
+        format: &Format,
+        character: Option<StyleId>,
+        overrides: desk_model::Overrides,
+    ) {
         for of in [&self.text, &self.object_styling] {
-            of.show(format, character, overridden);
+            of.show(format, character, overrides);
         }
         let editable = format.object.as_ref().is_none_or(|info| !info.all_locked);
         self.object_styling
@@ -1477,8 +1481,8 @@ mod tests {
                 let held = editor.clone();
                 let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
                 inspector.set_styles(editor);
-                let overridden = editor.overrides().paragraph;
-                inspector.show_styles(&editor.format(), editor.character_style(), overridden);
+                let overrides = editor.overrides();
+                inspector.show_styles(&editor.format(), editor.character_style(), overrides);
                 inspector.object_styling.shown()
             };
             with_words("Styled", |editor, surface, id| {

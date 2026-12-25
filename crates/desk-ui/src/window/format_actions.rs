@@ -370,10 +370,14 @@ impl DocumentWindow {
     pub(super) fn show_format_states(&self, editor: &TextEditor, format: &Format) {
         let character = editor.character_style();
         // The overrides take a look at every paragraph of the selection:
-        // only Update of the Inspector in sight needs them.
-        let overridden =
-            format.style.is_some() && self.split.shows_sidebar() && editor.overrides().paragraph;
-        self.inspector.show_styles(format, character, overridden);
+        // only the Inspector in sight needs them.
+        let seen = format.style.is_some() && self.split.shows_sidebar();
+        let overrides = if seen {
+            editor.overrides()
+        } else {
+            Default::default()
+        };
+        self.inspector.show_styles(format, character, overrides);
         let info: Option<ObjectInfo> = editor
             .has_selected_objects()
             .then(|| editor.object_info())

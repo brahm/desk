@@ -50,7 +50,7 @@ const OPENER: Opener = Opener {
                 look: Look::Slide,
             }],
         }],
-        start: |_| desk_ui::with_list_styles(Document::new_presentation()),
+        start: |_| desk_ui::with_ready_styles(Document::new_presentation()),
     }),
 };
 

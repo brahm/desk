@@ -21,12 +21,7 @@ use gtk::{gdk, gio, glib, pango};
 use crate::editing::TextEditor;
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::tr;
-
-/// The largest size, in points, that the name of a style is shown at.
-const MAX_PREVIEW_SIZE: f64 = 18.0;
-
-/// The smallest size, in points, that the name of a style is shown at.
-const MIN_PREVIEW_SIZE: f64 = 9.0;
+use crate::style_looks::{is_taken, look, markup, shown, shown_name, sorted, unique_name};
 
 /// What a row shows: the style, its name, its shortcut and its look.
 type Shown = (StyleId, String, Option<u8>, CharFormat);
@@ -66,58 +61,6 @@ pub fn key_name(key: u8) -> String {
     .into()
 }
 
-/// The look of the name of a style: its font, size within bounds, weight,
-/// slant, lines, and its color unless it is a gray, which would not show
-/// on a dark background.
-fn preview(format: &CharFormat) -> pango::AttrList {
-    let attrs = pango::AttrList::new();
-    attrs.insert(pango::AttrString::new_family(&format.font_family));
-    let size = format
-        .font_size
-        .to_pt()
-        .clamp(MIN_PREVIEW_SIZE, MAX_PREVIEW_SIZE);
-    attrs.insert(pango::AttrSize::new(
-        (size * f64::from(pango::SCALE)) as i32,
-    ));
-    if format.weight.is_bold() {
-        attrs.insert(pango::AttrInt::new_weight(pango::Weight::Bold));
-    }
-    if format.italic {
-        attrs.insert(pango::AttrInt::new_style(pango::Style::Italic));
-    }
-    if format.underline != desk_model::LineStyle::None {
-        attrs.insert(pango::AttrInt::new_underline(pango::Underline::Single));
-    }
-    if format.strikethrough != desk_model::LineStyle::None {
-        attrs.insert(pango::AttrInt::new_strikethrough(true));
-    }
-    let color = format.color;
-    if !(color.r == color.g && color.g == color.b) {
-        let wide = |c: u8| u16::from(c) * 257;
-        attrs.insert(pango::AttrColor::new_foreground(
-            wide(color.r),
-            wide(color.g),
-            wide(color.b),
-        ));
-    }
-    attrs
-}
-
-/// How a style looks on its own.
-fn look(styles: &Styles, style: &Style) -> CharFormat {
-    match style {
-        Style::Paragraph(p) => styles.resolve_character(p.id, None, &CharAttrs::default()),
-        Style::Character(c) => styles.resolve_character(
-            styles.default_paragraph(),
-            Some(c.id),
-            &CharAttrs::default(),
-        ),
-        Style::List(_) => {
-            styles.resolve_character(styles.default_paragraph(), None, &CharAttrs::default())
-        }
-    }
-}
-
 /// What takes the place of a style that is deleted or replaced.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Replacement {
@@ -126,17 +69,6 @@ enum Replacement {
     FreeForm,
     /// Another style, or none for no character style.
     Style(Option<StyleId>),
-}
-
-/// The styles of a family by name.
-pub fn sorted(styles: &Styles, family: StyleFamily) -> Vec<Style> {
-    let mut list: Vec<Style> = styles
-        .iter()
-        .filter(|s| s.family() == family)
-        .cloned()
-        .collect();
-    list.sort_by_key(|s| s.name().to_lowercase());
-    list
 }
 
 /// The styles that the entries of the tables of contents of a document
@@ -434,8 +366,8 @@ impl StylesDrawer {
 
     /// Makes a style the one that the commands act on, and turns off those
     /// that it does not take: a list style has nothing to take from text
-    /// outside a list, nor anything to clear from an item without a level
-    /// of its own.
+    /// outside a list, and only the style in use has something to clear,
+    /// when the selection overrides it.
     fn choose(&self, id: StyleId) {
         self.context.set(Some(id));
         let Some(editor) = (self.editor)() else {
@@ -454,12 +386,15 @@ impl StylesDrawer {
         let key = style.shortcut().unwrap_or(0);
         action("shortcut").set_state(&key.to_string().to_variant());
         action("next-style").set_enabled(style.family() == StyleFamily::Paragraph);
-        let (mut redefine, mut revert) = (true, true);
-        if style.family() == StyleFamily::List {
-            let paragraph = editor.format().paragraph;
-            redefine = paragraph.list_style.is_some();
-            revert = paragraph.list_style == Some(id) && paragraph.list_override.is_some();
-        }
+        let format = editor.format();
+        let overrides = editor.overrides();
+        let (in_use, overridden) = match style.family() {
+            StyleFamily::Paragraph => (format.style, overrides.paragraph),
+            StyleFamily::Character => (editor.character_style(), overrides.character),
+            StyleFamily::List => (format.paragraph.list_style, overrides.list),
+        };
+        let redefine = style.family() != StyleFamily::List || in_use.is_some();
+        let revert = in_use == Some(id) && overridden;
         action("redefine").set_enabled(redefine);
         action("revert").set_enabled(revert);
     }
@@ -616,12 +551,12 @@ impl StylesDrawer {
             StyleFamily::Paragraph => editor
                 .format()
                 .style
-                .and_then(|id| styles.get(id).map(|s| s.name().to_owned()))
+                .and_then(|id| styles.get(id).map(shown))
                 .unwrap_or_else(|| tr("Paragraph Style")),
             StyleFamily::Character => tr("Character Style"),
             StyleFamily::List => editor
                 .list_style()
-                .and_then(|id| styles.get(id).map(|s| s.name().to_owned()))
+                .and_then(|id| styles.get(id).map(shown))
                 .unwrap_or_else(|| tr("List Style")),
         };
         let heading = match family {
@@ -638,7 +573,7 @@ impl StylesDrawer {
             .title(tr("Name"))
             .activates_default(true)
             .build();
-        name.set_text(&styles.unique_name(family, &base));
+        name.set_text(&unique_name(&styles, family, &base));
         list.append(&name);
         let focus = name.clone();
         let only_changes = adw::SwitchRow::builder()
@@ -670,6 +605,9 @@ impl StylesDrawer {
             let apply = apply.is_active();
             let only_changes = only_changes.is_active();
             let result = editor.text_edit(&tr("New Style"), |edit, from, to| match family {
+                _ if is_taken(edit.document().styles(), family, &name, None) => {
+                    Err(ModelError::DuplicateStyleName(name.clone()))
+                }
                 StyleFamily::Paragraph => edit.new_paragraph_style(&name, from, to, apply),
                 StyleFamily::Character => {
                     let (format, paragraph) = edit.document().character_formats_at(from)?;
@@ -700,7 +638,7 @@ impl StylesDrawer {
         };
         let dialog = adw::AlertDialog::new(Some(&tr("Rename Style")), None);
         let entry = gtk::Entry::builder()
-            .text(style.name())
+            .text(shown(&style))
             .activates_default(true)
             .build();
         labelled(&entry, &tr("Name"));
@@ -718,8 +656,15 @@ impl StylesDrawer {
             if response != "rename" {
                 return;
             }
-            let name = entry.text().to_string();
+            let name = entry.text().trim().to_owned();
+            // A name of Desk's own is shown in the language of the user.
+            if name == shown(&style) {
+                return;
+            }
             let result = editor.style_edit(&tr("Rename Style"), |edit, _, _| {
+                if is_taken(edit.document().styles(), style.family(), &name, Some(id)) {
+                    return Err(ModelError::DuplicateStyleName(name.clone()));
+                }
                 edit.rename_style(id, &name)
             });
             this.report(&tr("Cannot Rename the Style"), result);
@@ -755,7 +700,7 @@ impl StylesDrawer {
         self.ask_replacement(
             editor,
             id,
-            &tr("Delete “{name}”?").replace("{name}", style.name()),
+            &tr("Delete “{name}”?").replace("{name}", &shown(&style)),
             &tr("The style you want to delete is used in the document. Choose a style to replace it."),
             ("_Replace", true),
             family != StyleFamily::List,
@@ -793,7 +738,7 @@ impl StylesDrawer {
         self.ask_replacement(
             editor,
             id,
-            &tr("Replace “{name}”?").replace("{name}", style.name()),
+            &tr("Replace “{name}”?").replace("{name}", &shown(&style)),
             &tr("All the text that uses the style, in text boxes and shapes too, takes the style chosen."),
             ("_Replace", false),
             false,
@@ -822,7 +767,7 @@ impl StylesDrawer {
             Some(&tr("Following Paragraph Style")),
             Some(
                 &tr("Return after a paragraph of “{name}” starts one of this style.")
-                    .replace("{name}", &style.name),
+                    .replace("{name}", &shown_name(&style.name)),
             ),
         );
         let names: Vec<&str> = names.iter().map(String::as_str).collect();
@@ -884,7 +829,7 @@ impl StylesDrawer {
         for other in sorted(&styles, family) {
             if other.id() != id {
                 choices.push(Replacement::Style(Some(other.id())));
-                names.push(other.name().to_owned());
+                names.push(shown(&other));
             }
         }
         let start = if free_form {
@@ -948,7 +893,7 @@ impl StylesDrawer {
             for style in listed(&styles, family, toc.as_deref()) {
                 wanted.push((
                     style.id(),
-                    style.name().to_owned(),
+                    shown(&style),
                     style.shortcut(),
                     look(&styles, &style),
                 ));
@@ -1053,12 +998,12 @@ impl StylesDrawer {
             for style in listed(styles, family, toc) {
                 let line = gtk::Box::builder().spacing(6).build();
                 let name = gtk::Label::builder()
-                    .label(style.name())
+                    .label(markup(&shown(&style), &look(styles, &style)))
+                    .use_markup(true)
                     .xalign(0.0)
                     .hexpand(true)
                     .ellipsize(pango::EllipsizeMode::End)
                     .build();
-                name.set_attributes(Some(&preview(&look(styles, &style))));
                 line.append(&name);
                 if let Some(key) = style.shortcut() {
                     let key = gtk::Label::builder()
@@ -1075,7 +1020,7 @@ impl StylesDrawer {
                     .build();
                 line.append(&arrow);
                 let row = gtk::ListBoxRow::builder().child(&line).build();
-                labelled(&row, style.name());
+                labelled(&row, &shown(&style));
                 match family {
                     StyleFamily::Paragraph => self.paragraphs.append(&row),
                     StyleFamily::Character => self.characters.append(&row),
@@ -1163,6 +1108,86 @@ fn append_shortcut(menu: &gio::Menu) {
 mod tests {
     use super::*;
     use desk_model::{Document, Editor, TocLevel};
+
+    /// T139, S081, S082, S083 and S084: the commands of a style act on the
+    /// text of a box of a page, a sheet and a slide, and Clear Override is
+    /// on for the style in use alone.
+    #[test]
+    fn t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface() {
+        use crate::editing::surfaces_test::with_words;
+        crate::with_gtk(|| {
+            with_words("Styled", |editor, surface, id| {
+                let held = editor.clone();
+                let drawer = StylesDrawer::new(Rc::new(move || Some(held.clone())));
+                let of = |family, name: &str| {
+                    let styles = editor.styles();
+                    let style = styles.by_name(family, name).expect(name).id();
+                    drawer.choose(style);
+                    style
+                };
+                let on = |name: &str| drawer.actions.is_action_enabled(name);
+                let run = |name: &str| drawer.actions.activate_action(name, None);
+                let italic = |on| CharAttrs {
+                    italic: Some(on),
+                    ..CharAttrs::default()
+                };
+                let (body, title) = ("Body", "Title");
+                let paragraph = StyleFamily::Paragraph;
+                of(paragraph, body);
+                assert!(!on("revert"), "{surface}: nothing over Body");
+                editor.set_character_attrs("Italic", &italic(true));
+                of(paragraph, title);
+                assert!(!on("revert"), "{surface}: Title is not in use");
+                of(paragraph, body);
+                assert!(on("revert"), "{surface}: Body*");
+                run("revert");
+                assert!(!editor.format().character.italic, "{surface}");
+                // Redefined, the style has what was set over it.
+                editor.set_character_attrs("Italic", &italic(true));
+                let style = of(paragraph, body);
+                run("redefine");
+                assert!(!editor.overrides().paragraph, "{surface}");
+                let redefined = editor.styles().paragraph(style).unwrap().character.italic;
+                assert_eq!(redefined, Some(true), "{surface}");
+                // A character style, then a list style, over the words.
+                let bold = of(StyleFamily::Character, "Red Bold");
+                editor.set_character_style(Some(bold));
+                editor.set_character_attrs("Italic", &italic(false));
+                of(StyleFamily::Character, "Red Bold");
+                assert!(on("revert"), "{surface}: Red Bold*");
+                run("revert");
+                assert!(editor.format().character.italic, "{surface}");
+                let numbers = of(StyleFamily::List, "Numbered");
+                editor.set_list_style(Some(numbers));
+                // The three keep their keys, one for each.
+                for (key, style) in [(1, style), (2, bold), (3, numbers)] {
+                    drawer.choose(style);
+                    drawer
+                        .actions
+                        .change_action_state("shortcut", &key.to_string().to_variant());
+                    let styles = editor.styles();
+                    let of_key = styles.by_shortcut(key).map(Style::id);
+                    assert_eq!(of_key, Some(style), "{surface}");
+                }
+                // Out of the box the keys act on all its text.
+                editor.leave_story(None);
+                assert_eq!(editor.takes_styles(), surface != "sheet");
+                editor.select_objects(vec![id]);
+                assert!(editor.takes_styles(), "{surface}");
+                let heading = editor.styles();
+                let heading = heading.by_name(paragraph, "Heading").unwrap().id();
+                editor.apply_style(heading, true);
+                assert_eq!(editor.format().style, Some(heading), "{surface}");
+                assert_eq!(editor.character_style(), None, "{surface}");
+                // Deleted, a style that nothing uses goes away.
+                let unused = of(paragraph, "Subtitle");
+                run("delete");
+                assert!(editor.styles().get(unused).is_none(), "{surface}");
+                editor.undo();
+                assert!(editor.styles().get(unused).is_some(), "{surface}");
+            });
+        });
+    }
 
     #[test]
     fn int_18_est_22_in_a_table_of_contents_the_drawer_lists_its_styles() {

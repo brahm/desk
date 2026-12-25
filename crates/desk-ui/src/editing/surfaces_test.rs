@@ -30,6 +30,7 @@ pub(crate) fn on_every_surface(test: impl Fn(&TextEditor, &str)) {
         ("sheet", Document::new_spreadsheet("Sheet", "Table")),
         ("slide", Document::new_presentation()),
     ] {
+        let document = crate::with_ready_styles(document);
         test(&TextEditor::new(&DocumentView::new(), document), surface);
     }
 }
@@ -1854,7 +1855,7 @@ fn t132_s087_a_text_box_is_as_tall_as_its_text() {
                 }
             };
             fits("new");
-            editor.replace_selection("Typing", "One");
+            editor.replace_selection("Typing", "Narrow");
             let one = held();
             editor.split();
             editor.replace_selection("Typing", "Two");
@@ -3004,6 +3005,91 @@ fn t141_s091_lists_are_typed_in_a_text_box() {
                 .collect();
             let label = |text: &str| Some(text.to_owned());
             assert_eq!(labels, [label("1."), label("2."), None], "{surface}");
+        });
+    });
+}
+
+/// T139, S081 and S082: the popovers of the paragraph and of the character
+/// styles list those of the document, mark the one in use, and give one to
+/// the words selected or to all the text of the object selected.
+#[test]
+fn t139_s081_s082_the_popovers_of_the_styles_give_one() {
+    use desk_model::StyleFamily;
+    crate::with_gtk(|| {
+        with_words("Styled", |editor, surface, id| {
+            let held = editor.clone();
+            let pane = crate::format_pane::TextFormat::new(Rc::new(move || Some(held.clone())));
+            let [paragraphs, characters] = pane.popovers();
+            let ready = [
+                "Title",
+                "Subtitle",
+                "Heading",
+                "Heading 2",
+                "Heading 3",
+                "Body",
+                "Caption",
+                "Header & Footer",
+                "Footnote",
+            ];
+            let count = match surface {
+                "page" => 9,
+                "sheet" => 8,
+                _ => 7,
+            };
+            assert_eq!(paragraphs.names(), ready[..count], "{surface}");
+            assert_eq!(paragraphs.selected().as_deref(), Some("Body"), "{surface}");
+            let character_names = [
+                "None",
+                "Emphasis",
+                "Italic",
+                "Link",
+                "Red Bold",
+                "Strikethrough",
+                "Underline",
+                "White",
+            ];
+            assert_eq!(characters.names(), character_names, "{surface}");
+            let named = |family, name: &str| {
+                let styles = editor.styles();
+                styles.by_name(family, name).map(|s| s.id())
+            };
+            // Over the words selected: each shows, and one undo takes it.
+            changes(editor, &format!("Heading 2, {surface}"), || {
+                paragraphs.choose("Heading 2");
+            });
+            let heading = named(StyleFamily::Paragraph, "Heading 2");
+            assert_eq!(editor.format().style, heading, "{surface}");
+            changes(editor, &format!("Red Bold, {surface}"), || {
+                characters.choose("Red Bold");
+            });
+            let bold = named(StyleFamily::Character, "Red Bold");
+            assert_eq!(editor.character_style(), bold, "{surface}");
+            // What is set over a style gives its name an asterisk.
+            editor.set_character_attrs(
+                "Italic",
+                &CharAttrs {
+                    italic: Some(true),
+                    ..CharAttrs::default()
+                },
+            );
+            assert_eq!(characters.names()[4], "Red Bold*", "{surface}");
+            assert_eq!(
+                paragraphs.names()[3],
+                "Heading 2",
+                "{surface}: a character style has it"
+            );
+            characters.choose("None");
+            assert_eq!(editor.character_style(), None, "{surface}");
+            // Over an object selected, on all its text.
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            changes(editor, &format!("Title of an object, {surface}"), || {
+                paragraphs.choose("Title");
+            });
+            changes(editor, &format!("Link of an object, {surface}"), || {
+                characters.choose("Link");
+            });
+            assert_eq!(paragraphs.selected().as_deref(), Some("Title"), "{surface}");
         });
     });
 }

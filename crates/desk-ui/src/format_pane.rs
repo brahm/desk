@@ -19,13 +19,15 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::StyleId;
+use desk_model::{Overrides, Style, StyleFamily, StyleId};
 use gtk::gio;
 
-use crate::editing::Format;
-use crate::formatting::labelled;
+use crate::editing::{Format, TextEditor};
+use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{n_, tr};
 use crate::rows;
+use crate::style_looks::{look, shown, sorted};
+use crate::styles_popover::{Entry, StylesPopover, in_use};
 
 /// The line spacings of the menu, in percent of single, and their names.
 pub const LINE_SPACINGS: [(u32, &str); 4] = [
@@ -69,10 +71,9 @@ pub struct TextFormat {
     /// The card over the tabs, with the paragraph style.
     header: rows::Group,
     /// The name of the paragraph style, with a * when the selection
-    /// overrides it, and the button of the menu of the styles under a
-    /// heading with the + of a new style, as in Pages 15.4 (STY-02,
-    /// STY-03). It is cut short so that a long name does not widen the
-    /// pane; the menu shows names whole.
+    /// overrides it, and the button of the popover of the styles, as in
+    /// Pages (STY-02, STY-03). It is cut short so that a long name does
+    /// not widen the pane.
     style_row: adw::ActionRow,
     /// The paragraph styles, as the items of its menu.
     style_ids: RefCell<Vec<StyleId>>,
@@ -84,7 +85,9 @@ pub struct TextFormat {
     /// The character style, a row of the Font group (STY-02).
     character_row: rows::ActionRow,
     character_button: gtk::MenuButton,
-    /// The name of the character style in a row that opens its menu, as
+    /// The popovers of the two, for as long as the pane.
+    _popovers: [Rc<StylesPopover>; 2],
+    /// The name of the character style in a row that opens its popover, as
     /// the Text tab of an object has it.
     character_label: Option<gtk::Label>,
     /// The character styles after none, as the items of its menu.
@@ -99,34 +102,36 @@ pub struct TextFormat {
 
 impl TextFormat {
     /// The parts for the editor of a window.
-    pub fn new() -> Rc<Self> {
-        Self::with(false)
+    pub fn new(editor: EditorOf) -> Rc<Self> {
+        Self::with(editor, false)
     }
 
     /// The styles of the text of selected objects, for their Text tab: the
     /// paragraph style in a group with a title, and the character style in
-    /// a row that opens its menu.
-    pub fn for_objects() -> Rc<Self> {
-        Self::with(true)
+    /// a row that opens its popover.
+    pub fn for_objects(editor: EditorOf) -> Rc<Self> {
+        Self::with(editor, true)
     }
 
-    fn with(objects: bool) -> Rc<Self> {
-        let style_menu = gio::Menu::new();
-        let style_button = gtk::MenuButton::builder()
-            .menu_model(&styles_popover_menu(PARAGRAPH_HEADER, &style_menu))
-            .icon_name("go-next-symbolic")
-            .tooltip_text(tr("Paragraph Styles"))
-            .valign(gtk::Align::Center)
-            .build();
+    fn with(editor: EditorOf, objects: bool) -> Rc<Self> {
+        let paragraphs = styles_popover(
+            &tr("Paragraph Styles"),
+            "win.new-paragraph-style",
+            Some("win.update-paragraph-style"),
+            &editor,
+            paragraph_entries,
+            |editor, style| {
+                if let Some(style) = style {
+                    editor.set_paragraph_style(style);
+                }
+            },
+        );
+        let style_button = paragraphs.button().clone();
+        style_button.set_icon_name("go-next-symbolic");
+        style_button.set_tooltip_text(Some(&tr("Paragraph Styles")));
         if !objects {
             style_button.add_css_class("flat");
         }
-        add_styles_header(
-            &style_button,
-            PARAGRAPH_HEADER,
-            &tr("Paragraph Styles"),
-            "win.new-paragraph-style",
-        );
         labelled(&style_button, &tr("Paragraph Style"));
         let update = gtk::Button::builder()
             .label(tr("Update"))
@@ -160,18 +165,16 @@ impl TextFormat {
         }
         header.add(&style_row);
 
-        let character_menu = gio::Menu::new();
-        let character_button = gtk::MenuButton::builder()
-            .menu_model(&styles_popover_menu(CHARACTER_HEADER, &character_menu))
-            .label(tr("None"))
-            .valign(gtk::Align::Center)
-            .build();
-        add_styles_header(
-            &character_button,
-            CHARACTER_HEADER,
+        let characters = styles_popover(
             &tr("Character Styles"),
             "win.new-character-style",
+            None,
+            &editor,
+            character_entries,
+            TextEditor::set_character_style,
         );
+        let character_button = characters.button().clone();
+        character_button.set_label(&tr("None"));
         labelled(&character_button, &tr("Character Style"));
         let character_row = rows::ActionRow::builder()
             .title(tr("Character Style"))
@@ -216,14 +219,15 @@ impl TextFormat {
             style_row,
             style_ids: RefCell::new(Vec::new()),
             style_names: RefCell::new(Vec::new()),
-            style_menu,
+            style_menu: gio::Menu::new(),
             update,
             character_row,
             character_button,
+            _popovers: [paragraphs, characters],
             character_label,
             character_ids: RefCell::new(Vec::new()),
             character_names: RefCell::new(Vec::new()),
-            character_menu,
+            character_menu: gio::Menu::new(),
             link_group,
             link,
         })
@@ -323,25 +327,31 @@ impl TextFormat {
         self.character_ids.borrow().get(index).copied()
     }
 
-    /// Shows the paragraph and the character style at the selection, and
-    /// Update when the selection overrides its paragraph style.
-    pub fn show(&self, format: &Format, character: Option<StyleId>, overridden: bool) {
+    /// Shows the paragraph and the character style at the selection, each
+    /// with an asterisk when the selection overrides it, and Update beside
+    /// such a paragraph style.
+    pub fn show(&self, format: &Format, character: Option<StyleId>, overrides: Overrides) {
         let name = usize::try_from(self.paragraph_index(format.style))
             .ok()
             .and_then(|i| self.style_names.borrow().get(i).cloned());
-        let overridden = overridden && name.is_some();
-        let mark = if overridden { "*" } else { "" };
+        let overridden = overrides.paragraph && name.is_some();
         let name = name.unwrap_or_else(|| tr("None"));
-        self.style_row.set_title(&format!("{name}{mark}"));
+        self.style_row.set_title(&in_use(&name, overridden));
         self.update.set_visible(overridden);
         let name = usize::try_from(self.character_index(character))
             .ok()
             .and_then(|i| self.character_names.borrow().get(i).cloned());
-        let name = name.unwrap_or_else(|| tr("None"));
+        let name = in_use(&name.unwrap_or_else(|| tr("None")), overrides.text);
         match &self.character_label {
             Some(label) => label.set_label(&name),
             None => self.character_button.set_label(&name),
         }
+    }
+
+    /// The popovers of the paragraph and of the character styles.
+    #[cfg(test)]
+    pub fn popovers(&self) -> &[Rc<StylesPopover>; 2] {
+        &self._popovers
     }
 
     /// The names of the two styles, whether Update is there, and whether
@@ -369,58 +379,74 @@ impl TextFormat {
     }
 }
 
-/// The id of the heading of the menu of paragraph styles.
-const PARAGRAPH_HEADER: &str = "paragraph-styles-header";
-
-/// The id of the heading of the menu of character styles.
-const CHARACTER_HEADER: &str = "character-styles-header";
-
-/// The menu of a style button: its heading, then the styles.
-fn styles_popover_menu(header: &str, styles: &gio::Menu) -> gio::Menu {
-    let menu = gio::Menu::new();
-    let heading = gio::Menu::new();
-    let item = gio::MenuItem::new(None, None);
-    item.set_attribute_value("custom", Some(&header.to_variant()));
-    heading.append_item(&item);
-    menu.append_section(None, &heading);
-    menu.append_section(None, styles);
-    menu
+/// The button and the popover of the styles of a kind.
+fn styles_popover(
+    title: &str,
+    new_action: &str,
+    update: Option<&'static str>,
+    editor: &EditorOf,
+    entries: fn(&TextEditor) -> Vec<Entry>,
+    choose: fn(&TextEditor, Option<StyleId>),
+) -> Rc<StylesPopover> {
+    let (read, write) = (editor.clone(), editor.clone());
+    StylesPopover::new(
+        title,
+        new_action,
+        crate::styles_drawer::popover_menu(),
+        update,
+        move || read().map_or_else(Vec::new, |editor| entries(&editor)),
+        move |id| {
+            if let Some(editor) = write() {
+                choose(&editor, id);
+                editor.focus();
+            }
+        },
+    )
 }
 
-/// Puts at the top of the menu of a style button the heading that Pages
-/// 15.4 has there: the kind of style, and + to make a new one from the
-/// selection (STY-03).
-fn add_styles_header(button: &gtk::MenuButton, id: &str, title: &str, new_action: &str) {
-    let label = gtk::Label::builder()
-        .label(title)
-        .xalign(0.0)
-        .hexpand(true)
-        .css_classes(["heading"])
-        .build();
-    let add = gtk::Button::builder()
-        .icon_name("list-add-symbolic")
-        .action_name(new_action)
-        .tooltip_text(tr("New Style from Selection"))
-        .css_classes(["flat"])
-        .build();
-    labelled(&add, &tr("New Style from Selection"));
-    let heading = gtk::Box::builder().spacing(12).margin_start(6).build();
-    heading.append(&label);
-    heading.append(&add);
-    if let Some(popover) = button
-        .popover()
-        .and_then(|p| p.downcast::<gtk::PopoverMenu>().ok())
-    {
-        popover.add_child(&heading, id);
-        // A button in a menu leaves it open: the dialog of the new style
-        // takes its place.
-        let weak = popover.downgrade();
-        add.connect_clicked(move |_| {
-            if let Some(popover) = weak.upgrade() {
-                popover.popdown();
-            }
-        });
-    }
+/// The styles of a family, each in its look, with the one in use marked,
+/// and whether the selection overrides it.
+fn entries(
+    editor: &TextEditor,
+    family: StyleFamily,
+    current: Option<StyleId>,
+    changed: bool,
+) -> Vec<Entry> {
+    let styles = editor.styles();
+    let entry = |style: &Style| Entry {
+        id: Some(style.id()),
+        name: shown(style),
+        look: Some(look(&styles, style)),
+        sample: None,
+        current: Some(style.id()) == current,
+        changed: Some(style.id()) == current && changed,
+    };
+    sorted(&styles, family).iter().map(entry).collect()
+}
+
+fn paragraph_entries(editor: &TextEditor) -> Vec<Entry> {
+    let changed = editor.overrides().paragraph;
+    entries(
+        editor,
+        StyleFamily::Paragraph,
+        editor.format().style,
+        changed,
+    )
+}
+
+/// The character styles, after none.
+fn character_entries(editor: &TextEditor) -> Vec<Entry> {
+    let (current, changed) = (editor.character_style(), editor.overrides().text);
+    let none = Entry {
+        id: None,
+        name: tr("None"),
+        look: None,
+        sample: None,
+        current: current.is_none(),
+        changed: current.is_none() && changed,
+    };
+    let styles = entries(editor, StyleFamily::Character, current, changed);
+    std::iter::once(none).chain(styles).collect()
 }
 
 /// Fills a menu of styles, each a radio item of `action` whose target is

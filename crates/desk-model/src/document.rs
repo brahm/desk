@@ -606,25 +606,38 @@ impl Document {
     /// font of Body, so that the Default Font of the preferences reaches
     /// them (PXV-03), and a title or a heading is followed by Body. It is
     /// not a step of the history: it is for a document that is just made.
+    ///
+    /// A spreadsheet and a presentation keep the size of their Body and
+    /// have no footnotes, and a presentation, which has no headers either,
+    /// has the sizes of text read from across a room (D-186).
     pub fn add_basic_styles(&mut self) {
         use crate::{Capitalization, FontWeight, LineSpacing};
         let body = self.styles.default_paragraph();
-        if let Some(Style::Paragraph(mut style)) = self.styles.get(body).cloned() {
+        let pages = matches!(self.container, Container::Pages(_));
+        let slides = self.is_presentation();
+        if pages && let Some(Style::Paragraph(mut style)) = self.styles.get(body).cloned() {
             style.character.font_size = Some(Length::from_pt(11.0));
             self.styles.insert(Style::Paragraph(style));
         }
-        // Name, size in points, bold, and whether Body follows it.
+        // Name, size in points, and on a slide, bold, and whether Body
+        // follows it.
         let basic = [
-            ("Title", 30.0, true, true),
-            ("Subtitle", 20.0, false, true),
-            ("Heading", 18.0, true, true),
-            ("Heading 2", 16.0, true, true),
-            ("Heading 3", 14.0, false, true),
-            ("Caption", 10.0, true, false),
-            ("Header & Footer", 12.0, false, false),
-            ("Footnote", 11.0, false, false),
+            ("Title", 30.0, Some(84.0), true, true),
+            ("Subtitle", 20.0, Some(54.0), false, true),
+            ("Heading", 18.0, Some(48.0), true, true),
+            ("Heading 2", 16.0, Some(42.0), true, true),
+            ("Heading 3", 14.0, Some(36.0), false, true),
+            ("Caption", 10.0, Some(24.0), true, false),
+            ("Header & Footer", 12.0, None, false, false),
+            ("Footnote", 11.0, None, false, false),
         ];
-        for (name, size, bold, then_body) in basic {
+        for (name, size, on_slide, bold, then_body) in basic {
+            let size = match on_slide {
+                Some(size) if slides => size,
+                None if slides => continue,
+                _ if name == "Footnote" && !pages => continue,
+                _ => size,
+            };
             let mut style = ParagraphStyle::new(self.ids.allocate(), name);
             style.parent = Some(body);
             style.next = then_body.then_some(body);
@@ -639,6 +652,33 @@ impl Document {
                 "Caption" => style.character.capitalization = Some(Capitalization::AllCaps),
                 _ => {}
             }
+            self.styles.insert(Style::from(style));
+        }
+    }
+
+    /// Gives a new document the character styles that a blank document of
+    /// Pages 16.0 has (PS-1396): Emphasis, Italic, Link, Red Bold,
+    /// Strikethrough, Underline and White. It is not a step of the
+    /// history, as [`Document::add_basic_styles`] is not.
+    pub fn add_character_styles(&mut self) {
+        use crate::{CharAttrs, FontWeight, LineStyle, Rgba};
+        let bold = Some(FontWeight::BOLD);
+        let line = Some(LineStyle::Single);
+        let color = |r, g, b| Some(Rgba::rgb(r, g, b));
+        let plain = CharAttrs::default;
+        #[rustfmt::skip]
+        let ready = [
+            ("Emphasis", CharAttrs { weight: bold, ..plain() }),
+            ("Italic", CharAttrs { italic: Some(true), ..plain() }),
+            ("Link", CharAttrs { underline: line, color: color(28, 113, 216), ..plain() }),
+            ("Red Bold", CharAttrs { weight: bold, color: color(192, 28, 40), ..plain() }),
+            ("Strikethrough", CharAttrs { strikethrough: line, ..plain() }),
+            ("Underline", CharAttrs { underline: line, ..plain() }),
+            ("White", CharAttrs { color: color(255, 255, 255), ..plain() }),
+        ];
+        for (name, character) in ready {
+            let mut style = crate::CharacterStyle::new(self.ids.allocate(), name);
+            style.character = character;
             self.styles.insert(Style::from(style));
         }
     }
@@ -1868,6 +1908,72 @@ mod basic_styles_tests {
         // New identifiers never meet those of the styles.
         let next = document.new_id();
         assert!(document.styles().get(next).is_none());
+    }
+
+    /// D-186 (T139, S081): a sheet and a slide start with the styles that
+    /// they have a use for, in sizes of their own.
+    #[test]
+    fn t139_s081_a_sheet_and_a_slide_start_with_basic_styles() {
+        let started = |mut document: Document| {
+            let body = document.styles().default_paragraph();
+            let before = document.styles().printed_character(body).font_size;
+            document.add_basic_styles();
+            assert_eq!(
+                document.styles().printed_character(body).font_size,
+                before,
+                "Body keeps its size"
+            );
+            document
+        };
+        let names = |document: &Document| -> Vec<String> {
+            let styles = document.styles().iter();
+            styles.skip(1).map(|s| s.name().to_owned()).collect()
+        };
+        let sheet = started(Document::new_spreadsheet("Sheet", "Table"));
+        let headings = [
+            "Title",
+            "Subtitle",
+            "Heading",
+            "Heading 2",
+            "Heading 3",
+            "Caption",
+        ];
+        assert_eq!(names(&sheet)[..6], headings);
+        assert_eq!(names(&sheet)[6..], ["Header & Footer"]);
+        assert_eq!(printed(&sheet, "Title").0, 30.0);
+        let slide = started(Document::new_presentation());
+        assert_eq!(names(&slide), headings);
+        assert_eq!(printed(&slide, "Title").0, 84.0);
+        assert_eq!(printed(&slide, "Caption").0, 24.0);
+    }
+
+    /// PS-1396 (T139, S082): the character styles of a new document, each
+    /// with what its name says and nothing else.
+    #[test]
+    fn t139_s082_a_new_document_has_the_ready_character_styles() {
+        let mut document = Document::new_word_processing();
+        document.add_character_styles();
+        let styles = document.styles();
+        let look = |name: &str| {
+            let style = styles.by_name(StyleFamily::Character, name).expect(name);
+            styles.resolve_character(
+                styles.default_paragraph(),
+                Some(style.id()),
+                &crate::CharAttrs::default(),
+            )
+        };
+        let plain = look("Italic");
+        assert!(plain.italic && !plain.weight.is_bold());
+        assert!(look("Emphasis").weight.is_bold() && !look("Emphasis").italic);
+        assert_eq!(look("Link").underline, crate::LineStyle::Single);
+        assert_eq!(look("Underline").color, plain.color);
+        assert_eq!(
+            look("Strikethrough").strikethrough,
+            crate::LineStyle::Single
+        );
+        assert!(look("Red Bold").weight.is_bold() && look("Red Bold").color != plain.color);
+        assert_eq!(look("White").color, crate::Rgba::WHITE);
+        assert_eq!(styles.len(), 8);
     }
 
     #[test]

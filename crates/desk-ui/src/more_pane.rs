@@ -82,10 +82,10 @@ pub fn following(styles: &Styles, id: StyleId) -> (Vec<Option<StyleId>>, Vec<Str
     let next = styles.paragraph(id).and_then(|style| style.next);
     let mut choices = vec![None];
     let mut names = vec![tr("Same Style")];
-    for other in crate::styles_drawer::sorted(styles, StyleFamily::Paragraph) {
+    for other in crate::style_looks::sorted(styles, StyleFamily::Paragraph) {
         if other.id() != id {
             choices.push(Some(other.id()));
-            names.push(other.name().to_owned());
+            names.push(crate::style_looks::shown(&other));
         }
     }
     let place = next.and_then(|next| choices.iter().position(|c| *c == Some(next)));

@@ -255,27 +255,31 @@ pub const TEXT_TEMPLATES: &[TemplateSection] = &[
     },
 ];
 
-/// A new spreadsheet or presentation, with the list styles that every new
-/// document starts with (LST-05).
-pub fn with_list_styles(mut document: desk_model::Document) -> desk_model::Document {
+/// A new document with the character styles and the list styles that every
+/// one starts with (PS-1396, LST-05).
+fn with_text_styles(mut document: desk_model::Document) -> desk_model::Document {
+    document.add_character_styles();
     document.add_list_styles(crate::bullet_pictures::default_picture().as_ref());
     document
+}
+
+/// A new blank document with the styles that it starts with, of
+/// paragraphs, of characters and of lists (D-186).
+pub fn with_ready_styles(mut document: desk_model::Document) -> desk_model::Document {
+    document.add_basic_styles();
+    with_text_styles(document)
 }
 
 /// A new text from one of [`TEXT_TEMPLATES`], in the Default Font of the
 /// preferences when it is set (PXV-03).
 pub fn new_text(target: &str) -> desk_model::Document {
-    let mut document = match stationery(target) {
-        Some(envelope) => envelope,
-        None if target == "layout" => desk_model::Document::new_page_layout(),
-        None => desk_model::Document::new_word_processing(),
-    };
     // The Blank templates start with the basic paragraph styles; the
     // envelopes keep only Body (MOD-03).
-    if matches!(target, "blank" | "layout") {
-        document.add_basic_styles();
-    }
-    let mut document = with_list_styles(document);
+    let mut document = match stationery(target) {
+        Some(envelope) => with_text_styles(envelope),
+        None if target == "layout" => with_ready_styles(desk_model::Document::new_page_layout()),
+        None => with_ready_styles(desk_model::Document::new_word_processing()),
+    };
     let preferences = crate::preferences::get();
     if preferences.set_default_font {
         document.set_default_font(&preferences.default_font, preferences.default_font_size);
