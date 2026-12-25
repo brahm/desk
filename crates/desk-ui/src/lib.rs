@@ -78,6 +78,7 @@ mod media;
 mod media_browser;
 mod media_pane;
 mod model_pane;
+mod more_pane;
 mod nav_sidebar;
 mod notes_pane;
 mod object_bar;

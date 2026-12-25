@@ -57,7 +57,7 @@ Desk is made for screens of 1280 × 720 pixels or larger. On a smaller screen th
 
 Where the Pages '09 had a format bar, a Fonts window, a Colors window and an Inspector window, Desk Writer keeps everything in one Inspector beside the page, as the current Pages does. Press *Inspector* in the header bar, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>, to show or hide it.
 
-- With text selected, *Format* has the *Style* tab (paragraph style, font, alignment, spacing, lists), the *Layout* tab (indents, tabs, borders, columns) and the *More* tab (pagination, hyphenation, language).
+- With text selected, *Format* has the *Style* tab (paragraph style, font, alignment, spacing, lists), the *Layout* tab (indents, tabs, borders, columns) and the *More* tab (pagination, links, hyphenation and the style of the next paragraph).
 - With an object selected, it has the tabs of that object: *Image*, *Text* and *Arrange* for a picture; *Table*, *Cell*, *Text* and *Arrange* for a table; *Chart*, *Axis*, *Series* and *Arrange* for a chart.
 - *Document* has the *Document*, *Section*, *Bookmarks* and *Info* tabs.
 

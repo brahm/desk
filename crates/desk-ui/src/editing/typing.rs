@@ -277,7 +277,7 @@ impl TextEditor {
     /// that starts with a marker such as "1. " becomes an item of a list
     /// first, when automatic lists are on (LST-01), and Return in an
     /// empty item ends the list instead (LST-02).
-    pub(super) fn split(&self) {
+    pub(crate) fn split(&self) {
         let before = self.selection();
         let (start, end) = before.ordered();
         if self.toc_refuses(start, end) {

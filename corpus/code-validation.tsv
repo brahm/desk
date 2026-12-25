@@ -96,7 +96,7 @@ W080	pages	Done	done	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that 
 W081	pages	Done	W1	SF-39	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box style
 W082	pages	Done	done	SF-35	Text	18	1	0	0	adjust	Differ or are absent: PS-0215 Text > Justify.	B-125	Alignment, line and paragraph spacing, indents
 W083	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Tabs
-W084	pages	Done	done	SF-35	Text	0	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found no control for it in the interface (B-125).	B-172	Pagination (keep together, keep with next, new page, widows/orphans)
+W084	pages	Done	done	SF-35	Text	0	0	0	0	review	The inventory asks for a second look: Pagination and Breaks in the More tab.	B-172	Pagination (keep together, keep with next, new page, widows/orphans)
 W085	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Paragraph borders and rules
 W086	pages	Done	done	SF-36	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Automatic lists
 W087	pages	Done	done	SF-36	Text	13	3	0	0	adjust	Differ or are absent: PS-1348 No Bullets: Indent of the bullet and of the text; PS-1350 Text Bullets: Bullet field with a menu of eleven characters, which tak; PS-1354 Image Bullets: Current Image well, which opens a grid of 61 pictures.	B-125	Text bullets, image bullets, numbers, tiered numbers

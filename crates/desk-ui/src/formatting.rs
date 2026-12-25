@@ -124,6 +124,7 @@ pub struct Inspector {
     lists: Rc<ListsGroup>,
     effects: Rc<Effects>,
     borders: Rc<crate::paragraph_borders::ParagraphBorders>,
+    more: Rc<crate::more_pane::MoreGroups>,
     /// The Arrange tab of the selected objects.
     arrange: Rc<ArrangePane>,
     /// What the selected objects have by their kind.
@@ -250,6 +251,7 @@ impl Inspector {
         let lists = ListsGroup::new(editor.clone(), units);
         let effects = Effects::new(editor.clone());
         let borders = crate::paragraph_borders::ParagraphBorders::new(editor.clone());
+        let more = crate::more_pane::MoreGroups::new(editor.clone());
         let layouts = LayoutGroups::new(editor.clone(), units);
         let headers = crate::headers_pane::HeadersGroup::new(editor.clone(), units);
         let notes = crate::notes_pane::NotesGroup::new(editor.clone(), units);
@@ -322,6 +324,7 @@ impl Inspector {
         let [font, alignment] = object_text.groups();
         let [character, text_shadow] = effects.groups();
         let [page, layout, section] = layouts.groups();
+        let [breaks, following] = more.groups();
         let [link, bookmarks, suggestions] = links.groups();
         let link_popover = link_popover(&[link]);
         let arrange_pane = ArrangePane::new(editor.clone(), units, &link_popover);
@@ -354,7 +357,11 @@ impl Inspector {
                     n_("Layout"),
                     &[&indents, tabs.widget(), layout, borders.widget()],
                 ),
-                Tab::new("more", n_("More"), &[text.link_group(), &hyphenation]),
+                Tab::new(
+                    crate::inspector::MORE,
+                    n_("More"),
+                    &[breaks, text.link_group(), &hyphenation, following],
+                ),
             ],
         );
         contexts.insert(
@@ -576,6 +583,7 @@ impl Inspector {
             lists,
             effects,
             borders,
+            more,
             arrange: arrange_pane,
             objects,
             object_text,
@@ -893,8 +901,10 @@ impl Inspector {
         self.object_styles.show(format.object.as_ref());
         let mut context = Context::of(format.object.as_ref());
         let mut page_layout = false;
+        let mut paged = true;
         if let Some(editor) = (self.editor)() {
             page_layout = editor.is_page_layout() && !editor.is_presentation();
+            paged = !editor.is_presentation() && !editor.is_spreadsheet();
             if page_layout && editor.nothing_selected() {
                 context = if editor.is_spreadsheet() {
                     Context::Sheet
@@ -920,6 +930,7 @@ impl Inspector {
         self.arrange.show(object, context, around);
         let locked = object.is_some_and(|info| info.all_locked);
         self.levels.set_locked(locked);
+        self.levels.set_paged(paged);
         self.levels.show_in(context, page_layout);
         self.show_statistics();
         self.updating.set(true);
@@ -987,6 +998,7 @@ impl Inspector {
         self.placeholder.show(format, context);
         self.effects.show(&format.character);
         self.borders.show(paragraph);
+        self.more.show(format);
     }
 }
 

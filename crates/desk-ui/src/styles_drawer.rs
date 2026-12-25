@@ -789,21 +789,10 @@ impl StylesDrawer {
     /// of a style, as the Following Paragraph Style of Pages (STY-07).
     fn next_style(self: &Rc<Self>, editor: &TextEditor, id: StyleId) {
         let styles = editor.styles();
-        let Some(style) = styles.paragraph(id).cloned() else {
+        let Some(style) = styles.paragraph(id) else {
             return;
         };
-        let mut choices: Vec<Option<StyleId>> = vec![None];
-        let mut names: Vec<String> = vec![tr("Same Style")];
-        for other in sorted(&styles, StyleFamily::Paragraph) {
-            if other.id() != id {
-                choices.push(Some(other.id()));
-                names.push(other.name().to_owned());
-            }
-        }
-        let start = choices
-            .iter()
-            .position(|&c| c == style.next.filter(|&n| n != id))
-            .unwrap_or(0);
+        let (choices, names, start) = crate::more_pane::following(&styles, id);
         let dialog = adw::AlertDialog::new(
             Some(&tr("Following Paragraph Style")),
             Some(
@@ -814,7 +803,7 @@ impl StylesDrawer {
         let names: Vec<&str> = names.iter().map(String::as_str).collect();
         let next = gtk::DropDown::builder()
             .model(&gtk::StringList::new(&names))
-            .selected(start as u32)
+            .selected(start)
             .build();
         labelled(&next, &tr("Following Paragraph Style"));
         dialog.set_extra_child(Some(&next));
