@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Split the text editor into the parts it does (#597)
+
+##### What this changes
+
+The file `editing.rs` of desk-ui had about 6,000 lines, with one `impl` of 4,600. It is now about 1,400: the state of the editor, its history, and what runs after each change. The rest went to twelve modules beside the 43 that were there (B-202).
+
+- `clipboard`, `typing`, `keyboard`, `pointer` and `spelling` have what comes from the user.
+- `fields`, `links`, `phonetic`, `list_items` and `page_setup` have what the commands insert or set.
+- `text_format` and `find` have the look of the text, and Find and Replace.
+
+The code moved as it was. A script moved it and then compared the lines: none was lost, and only imports, `mod` lines and `pub(super)` are new. Nothing changes for who uses the apps.
+
+##### Inventory rows and decisions
+
+- B-202 stays open. The next parts are the objects of the editor, the layout of a paragraph and the list of what is drawn.
+- The shared functions SF-09 and SF-34 name the new files.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The 564 tests of desk-ui pass, and clippy passes for the workspace.
+- The lines of the old file and of the new files were compared, without the visibility of each function.
+
+##### Risk of merging
+
+Low. The compiler checks a move of this kind. A branch that changes `editing.rs` has conflicts.
+
+##### Left undone
+
+The other parts of B-202 come in the next pull requests, still in phase C3.
+
+##### Records updated
+
+The shared functions, and the records of the pull request before.
+
 #### Test each app with actions in an order drawn at random (#596)
 
 ##### What this changes
