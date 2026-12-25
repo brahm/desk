@@ -789,31 +789,57 @@ impl TabStops {
 /// The distance between the default tab stops of Pages, half an inch.
 pub const DEFAULT_TAB_INTERVAL: Length = Length::from_points(36);
 
-/// Which sides of a paragraph have a line (FMT-21).
+/// Which sides of a paragraph have a line (FMT-21, PS-0396).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
-pub enum BorderSides {
-    /// None.
-    #[default]
-    None,
-    /// A rule above.
-    Above,
-    /// A rule below.
-    Below,
-    /// Rules above and below.
-    AboveAndBelow,
-    /// A border all around.
-    Box,
+pub struct BorderSides {
+    /// A line above.
+    pub above: bool,
+    /// A line below.
+    pub below: bool,
+    /// A line on the left.
+    pub left: bool,
+    /// A line on the right.
+    pub right: bool,
 }
 
 impl BorderSides {
-    /// Whether there is a line above.
-    pub fn above(self) -> bool {
-        matches!(self, Self::Above | Self::AboveAndBelow | Self::Box)
-    }
+    /// No line.
+    pub const NONE: Self = Self {
+        above: false,
+        below: false,
+        left: false,
+        right: false,
+    };
 
-    /// Whether there is a line below.
-    pub fn below(self) -> bool {
-        matches!(self, Self::Below | Self::AboveAndBelow | Self::Box)
+    /// A rule above.
+    pub const ABOVE: Self = Self {
+        above: true,
+        ..Self::NONE
+    };
+
+    /// A rule below.
+    pub const BELOW: Self = Self {
+        below: true,
+        ..Self::NONE
+    };
+
+    /// Rules above and below.
+    pub const ABOVE_AND_BELOW: Self = Self {
+        above: true,
+        ..Self::BELOW
+    };
+
+    /// A border all around.
+    pub const AROUND: Self = Self {
+        above: true,
+        below: true,
+        left: true,
+        right: true,
+    };
+
+    /// Whether there is any line.
+    pub fn any(self) -> bool {
+        self != Self::NONE
     }
 }
 
@@ -953,9 +979,24 @@ pub struct ParaBorder {
     pub style: BorderStyle,
     /// The distance between the line and the text.
     pub offset: Length,
+    /// Whether the corners of a border all around are rounded (PS-0398).
+    pub rounded: bool,
 }
 
 impl ParaBorder {
+    /// The radius of the rounded corners of the line, in points (D-181).
+    pub const RADIUS: f32 = 8.0;
+
+    /// The radius of the corners: none when they are square, as those of
+    /// lines that do not go all around are.
+    pub fn radius(&self) -> f32 {
+        if self.rounded && self.sides == BorderSides::AROUND {
+            Self::RADIUS
+        } else {
+            0.0
+        }
+    }
+
     /// The space that a line takes on its side of the text: the offset
     /// and the width.
     pub fn space(&self) -> Length {
@@ -968,11 +1009,12 @@ impl Default for ParaBorder {
     /// six points from the text, as in Pages.
     fn default() -> Self {
         Self {
-            sides: BorderSides::None,
+            sides: BorderSides::NONE,
             width: Length::from_points(1),
             color: Rgba::BLACK,
             style: BorderStyle::Solid,
             offset: Length::from_points(6),
+            rounded: false,
         }
     }
 }

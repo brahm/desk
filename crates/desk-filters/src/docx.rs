@@ -18,12 +18,11 @@
 use std::collections::{HashMap, HashSet};
 
 use desk_model::{
-    Alignment, Anchor, Baseline, BorderSides, BorderStyle, Capitalization, ChangeKind, CharAttrs,
-    CharFormat, Direction, Document, Field, FontWeight, LabelFollow, Length, LineColor,
-    LineSpacing, LineStyle, ListLabel, ListLevel, MarginField, MarginKind, MarginPages,
-    MarginPlace, NodeId, NoteFormat, NoteKind, NoteNumbering, NumberFormat, ObjectKind, ParaAttrs,
-    ParaFormat, Paragraph, PictureFormat, Rgba, Run, SectionStart, Start, Style, StyleId,
-    TabAlignment, TabLeader, Wrap,
+    Alignment, Anchor, Baseline, BorderStyle, Capitalization, ChangeKind, CharAttrs, CharFormat,
+    Direction, Document, Field, FontWeight, LabelFollow, Length, LineColor, LineSpacing, LineStyle,
+    ListLabel, ListLevel, MarginField, MarginKind, MarginPages, MarginPlace, NodeId, NoteFormat,
+    NoteKind, NoteNumbering, NumberFormat, ObjectKind, ParaAttrs, ParaFormat, Paragraph,
+    PictureFormat, Rgba, Run, SectionStart, Start, Style, StyleId, TabAlignment, TabLeader, Wrap,
 };
 use desk_ooxml as w;
 
@@ -266,14 +265,12 @@ fn border(width: Length, color: Rgba, style: BorderStyle, offset: Length) -> w::
 /// with what it inherits (W071).
 fn para_props(attrs: &ParaAttrs, size: f64, rtl: bool) -> w::ParaProps {
     let borders = attrs.border.as_ref().map(|b| {
-        let line =
-            (b.sides != BorderSides::None).then(|| border(b.width, b.color, b.style, b.offset));
-        let sides = b.sides;
+        let line = |on: bool| on.then(|| border(b.width, b.color, b.style, b.offset));
         w::ParaBorders {
-            top: line.filter(|_| sides.above()),
-            bottom: line.filter(|_| sides.below()),
-            left: line.filter(|_| sides == BorderSides::Box),
-            right: line.filter(|_| sides == BorderSides::Box),
+            top: line(b.sides.above),
+            bottom: line(b.sides.below),
+            left: line(b.sides.left),
+            right: line(b.sides.right),
         }
     });
     // Word reads left and right as the start and the end of a paragraph

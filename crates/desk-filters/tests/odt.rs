@@ -402,11 +402,13 @@ fn sample() -> Document {
                 widow_control: Some(false),
                 background: Some(Some(Rgba::rgb(255, 255, 117))),
                 border: Some(ParaBorder {
-                    sides: BorderSides::Box,
+                    sides: BorderSides::AROUND,
                     width: Length::from_points(2),
                     color: Rgba::rgb(0, 0, 128),
                     style: BorderStyle::Dashed,
                     offset: Length::from_points(6),
+                    // Kept in desk:border-rounded (FMT-21).
+                    rounded: true,
                 }),
                 ..ParaAttrs::default()
             },
@@ -7665,5 +7667,45 @@ fn t163_t164_every_kind_of_object_comes_back_on_a_sheet_and_on_a_slide() {
             };
             assert_eq!(place(&read, after), place(written, before));
         }
+    }
+}
+
+/// B-125-text-panes AC-16: each side of a paragraph keeps its line.
+#[test]
+fn fmt_21_the_sides_with_a_line_are_kept() {
+    for bits in 1..16 {
+        let border = ParaBorder {
+            sides: BorderSides {
+                above: bits & 1 != 0,
+                below: bits & 2 != 0,
+                left: bits & 4 != 0,
+                right: bits & 8 != 0,
+            },
+            width: Length::from_points(3),
+            offset: Length::from_points(9),
+            rounded: bits == 15,
+            ..ParaBorder::default()
+        };
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Lines", |edit| {
+                let start = edit.document().start();
+                let end = edit.insert_text(start, "Text")?;
+                let attrs = ParaAttrs {
+                    border: Some(border),
+                    ..ParaAttrs::default()
+                };
+                edit.set_paragraph_attrs(start, end, &attrs)
+            })
+            .unwrap();
+        let bytes = write_odt(&document).unwrap();
+        let read = read_odt(&bytes).unwrap();
+        let paragraph = read.body().get(0).unwrap();
+        let format = read
+            .styles()
+            .resolve_paragraph(paragraph.style(), paragraph.attrs());
+        assert_eq!(format.border, border);
+        let content = part_of(&bytes, "content.xml");
+        assert_eq!(content.contains("desk:border-rounded"), border.rounded);
     }
 }

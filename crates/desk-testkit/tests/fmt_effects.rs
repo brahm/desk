@@ -229,3 +229,118 @@ fn fmt_12_a_word_wider_than_the_line_breaks_and_a_word_alone_spreads() {
     // spread to fill it, as in Pages '09 and 15.4 (B-023).
     check("justify-spread");
 }
+
+/// B-125-text-panes AC-14 and AC-15 (T140, S090, PS-0396, PS-0398): each
+/// line stands on its side, lines that meet are one, the background goes up
+/// to them, and the corners of a border around can be round.
+#[test]
+fn fmt_21_each_side_of_a_paragraph_has_its_line() {
+    use desk_model::{BorderSides, Document, Length, ParaAttrs, ParaBorder, Rgba};
+    let items = |sides: BorderSides, rounded: bool| {
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Lines", |edit| {
+                let start = edit.document().start();
+                let end = edit.insert_text(start, "Text")?;
+                let attrs = ParaAttrs {
+                    border: Some(ParaBorder {
+                        sides,
+                        width: Length::from_points(2),
+                        offset: Length::from_points(5),
+                        rounded,
+                        ..ParaBorder::default()
+                    }),
+                    background: Some(Some(Rgba::rgb(255, 255, 0))),
+                    ..ParaAttrs::default()
+                };
+                edit.set_paragraph_attrs(start, end, &attrs)
+            })
+            .unwrap();
+        let layout = desk_layout::paginate(&document, &mut desk_text::TextSystem::new());
+        DisplayList::pages(&layout).remove(0).items
+    };
+    let strokes = |items: &[Item]| -> Vec<_> {
+        let strokes = items.iter().filter_map(|item| match item {
+            Item::Stroke { points, closed, .. } => Some((points.clone(), *closed)),
+            _ => None,
+        });
+        strokes.collect()
+    };
+    let behind = |items: &[Item]| {
+        let mut rects = items.iter().filter_map(|item| match item {
+            Item::Rect {
+                x,
+                y,
+                width,
+                height,
+                ..
+            } => Some((*x, *y, x + width, y + height)),
+            _ => None,
+        });
+        rects.next().unwrap()
+    };
+    // Where the text is, from a background with no line around it.
+    let (left, top, right, bottom) = behind(&items(BorderSides::NONE, false));
+    let is = |points: &[(f32, f32)], want: &[(f32, f32)]| {
+        let same = |(a, b): (&(f32, f32), &(f32, f32))| {
+            // The upper and lower lines are on whole points.
+            (a.0 - b.0).abs() < 0.05 && (a.1 - b.1).abs() < 0.55
+        };
+        points.len() == want.len() && points.iter().zip(want).all(same)
+    };
+    let side = BorderSides {
+        left: true,
+        ..BorderSides::NONE
+    };
+    let drawn = items(side, false);
+    let lines = strokes(&drawn);
+    assert_eq!(lines.len(), 1);
+    assert!(is(&lines[0].0, &[(left - 6.0, top), (left - 6.0, bottom)]));
+    assert_eq!(behind(&drawn), (left - 5.0, top, right, bottom));
+
+    // Above and on the right: one line with a corner. A line above moves
+    // the text down by its offset and its width.
+    let two = BorderSides {
+        above: true,
+        right: true,
+        ..BorderSides::NONE
+    };
+    let lines = strokes(&items(two, false));
+    let corner = (right + 6.0, top + 1.0);
+    assert_eq!(lines.len(), 1);
+    assert!(
+        is(
+            &lines[0].0,
+            &[(left, top + 1.0), corner, (right + 6.0, bottom + 7.0)]
+        ),
+        "{lines:?}"
+    );
+    // On the two sides: two lines.
+    let both = BorderSides {
+        left: true,
+        right: true,
+        ..BorderSides::NONE
+    };
+    assert_eq!(strokes(&items(both, false)).len(), 2);
+    let around = strokes(&items(BorderSides::AROUND, false));
+    assert_eq!((around.len(), around[0].1), (1, true));
+
+    // Round corners are for a border around, and the background has them.
+    assert_eq!(strokes(&items(two, true)).len(), 1);
+    let round = items(BorderSides::AROUND, true);
+    assert!(strokes(&round).is_empty());
+    let curves = |path: &[desk_render::PathOp]| {
+        let curve = |op: &&desk_render::PathOp| matches!(op, desk_render::PathOp::Curve(..));
+        path.iter().filter(curve).count()
+    };
+    let paths: Vec<_> = round
+        .iter()
+        .filter_map(|item| match item {
+            Item::Path { path, fill, stroke } => {
+                Some((curves(path), fill.is_some(), stroke.is_some()))
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(paths, [(4, true, false), (4, false, true)]);
+}

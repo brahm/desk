@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-24 21:17+0000\n"
+"POT-Creation-Date: 2026-12-24 21:56+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Spanish\n"
@@ -49,7 +49,7 @@ msgstr "Blanco"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:165
-#: crates/desk-tables/src/main.rs:174 crates/desk-ui/src/formatting.rs:432
+#: crates/desk-tables/src/main.rs:174 crates/desk-ui/src/formatting.rs:434
 #: crates/desk-ui/src/inspector.rs:136 crates/desk-ui/src/inspector.rs:175
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
@@ -59,7 +59,7 @@ msgstr "Hoja"
 #: crates/desk-tables/src/main.rs:165 crates/desk-tables/src/main.rs:174
 #: crates/desk-ui/src/editing/sheets.rs:63
 #: crates/desk-ui/src/editing/tables.rs:310
-#: crates/desk-ui/src/formatting.rs:456 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/formatting.rs:458 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:255
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
@@ -344,14 +344,14 @@ msgstr "Gráficos"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/formatting.rs:505
+#: crates/desk-ui/src/formatting.rs:314 crates/desk-ui/src/formatting.rs:507
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Documento"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:518
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:520
 msgid "Info"
 msgstr "Información"
 
@@ -594,7 +594,7 @@ msgid "_Duplicate"
 msgstr "_Duplicar"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:480 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Gráfico"
@@ -717,7 +717,7 @@ msgstr "Curva"
 msgid "Corner"
 msgstr "Angular"
 
-#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:329
+#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:331
 #: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4533
 msgid "Arrange"
 msgstr "Organizar"
@@ -823,7 +823,7 @@ msgid "Rotate"
 msgstr "Girar"
 
 #: crates/desk-ui/src/arrange_pane.rs:343 crates/desk-ui/src/chart_pane.rs:478
-#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:441
+#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:379
 #: crates/desk-ui/src/fill_rows.rs:204 crates/desk-ui/src/graphic_pane.rs:228
 #: crates/desk-ui/src/shape_pane.rs:170
 msgid "Degrees, counterclockwise"
@@ -954,7 +954,7 @@ msgstr "Arriba"
 msgid "Caption"
 msgstr "Pie de foto"
 
-#: crates/desk-ui/src/arrange_pane.rs:773 crates/desk-ui/src/tab_stops.rs:245
+#: crates/desk-ui/src/arrange_pane.rs:773 crates/desk-ui/src/tab_stops.rs:279
 #: crates/desk-ui/src/waveform.rs:56
 msgid "Position"
 msgstr "Posición"
@@ -992,7 +992,8 @@ msgstr "_Posición"
 msgid "_Alignment"
 msgstr "A_lineación"
 
-#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:246
+#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:247
+#: crates/desk-ui/src/paragraph_borders.rs:43
 #: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:358
 msgid "Left"
 msgstr "Izquierda"
@@ -1005,8 +1006,9 @@ msgid "Center"
 msgstr "Centro"
 
 #: crates/desk-ui/src/auto_numbers.rs:59 crates/desk-ui/src/fill_rows.rs:212
-#: crates/desk-ui/src/formatting.rs:247 crates/desk-ui/src/tab_stops.rs:43
-#: crates/desk-ui/src/table_pane.rs:360
+#: crates/desk-ui/src/formatting.rs:248
+#: crates/desk-ui/src/paragraph_borders.rs:44
+#: crates/desk-ui/src/tab_stops.rs:43 crates/desk-ui/src/table_pane.rs:360
 msgid "Right"
 msgstr "Derecha"
 
@@ -1138,7 +1140,7 @@ msgid "Delete"
 msgstr "Eliminar"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
-#: crates/desk-ui/src/lib.rs:220 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:221 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2632
 #: crates/desk-ui/src/window.rs:3861 crates/desk-ui/src/window.rs:5896
@@ -1199,12 +1201,12 @@ msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} párrafo"
 msgstr[1] "{n} párrafos"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:459
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:461
 #: crates/desk-ui/src/table_pane.rs:317
 msgid "Cell"
 msgstr "Celda"
 
-#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:416
+#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:418
 msgid "Object"
 msgstr "Objeto"
 
@@ -1334,7 +1336,7 @@ msgstr "Eje de categorías"
 #: crates/desk-ui/src/chart_pane.rs:57
 #: crates/desk-ui/src/editing/object_looks.rs:159
 #: crates/desk-ui/src/editing/object_looks.rs:187
-#: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
+#: crates/desk-ui/src/effects.rs:99 crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Predeterminado"
 
@@ -1352,9 +1354,8 @@ msgstr "Texturas"
 
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:108
 #: crates/desk-ui/src/chart_pane.rs:441 crates/desk-ui/src/chart_pane.rs:575
-#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:86
-#: crates/desk-ui/src/effects.rs:110 crates/desk-ui/src/effects.rs:189
-#: crates/desk-ui/src/export_dialog.rs:240
+#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:84
+#: crates/desk-ui/src/effects.rs:108 crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:191
 #: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:125
 #: crates/desk-ui/src/format_pane.rs:147 crates/desk-ui/src/format_pane.rs:259
@@ -1364,7 +1365,8 @@ msgstr "Texturas"
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/ready.rs:653 crates/desk-ui/src/styles_drawer.rs:868
+#: crates/desk-ui/src/paragraph_borders.rs:156 crates/desk-ui/src/ready.rs:653
+#: crates/desk-ui/src/styles_drawer.rs:868
 #: crates/desk-ui/src/styles_drawer.rs:1026
 #: crates/desk-ui/src/styles_drawer.rs:1031
 #: crates/desk-ui/src/styles_drawer.rs:1100 crates/desk-ui/src/tab_stops.rs:50
@@ -1474,8 +1476,8 @@ msgstr "Espacio entre barras"
 #: crates/desk-ui/src/chart_pane.rs:336 crates/desk-ui/src/chart_pane.rs:340
 #: crates/desk-ui/src/chart_pane.rs:342 crates/desk-ui/src/chart_pane.rs:347
 #: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/custom_format.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:85 crates/desk-ui/src/effects.rs:346
-#: crates/desk-ui/src/effects.rs:449 crates/desk-ui/src/fill_rows.rs:259
+#: crates/desk-ui/src/drop_cap_pane.rs:85 crates/desk-ui/src/effects.rs:316
+#: crates/desk-ui/src/effects.rs:387 crates/desk-ui/src/fill_rows.rs:259
 #: crates/desk-ui/src/fill_rows.rs:266 crates/desk-ui/src/fill_rows.rs:268
 #: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:225
 #: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:258
@@ -1491,6 +1493,7 @@ msgid "Inner Radius"
 msgstr "Radio interior"
 
 #: crates/desk-ui/src/chart_pane.rs:341
+#: crates/desk-ui/src/paragraph_borders.rs:184
 msgid "Rounded Corners"
 msgstr "Esquinas redondeadas"
 
@@ -1605,16 +1608,16 @@ msgid "Size"
 msgstr "Tamaño"
 
 #: crates/desk-ui/src/chart_pane.rs:422 crates/desk-ui/src/drop_cap_pane.rs:71
-#: crates/desk-ui/src/drop_cap_pane.rs:76 crates/desk-ui/src/effects.rs:357
-#: crates/desk-ui/src/effects.rs:373 crates/desk-ui/src/effects.rs:411
-#: crates/desk-ui/src/effects.rs:443 crates/desk-ui/src/effects.rs:444
-#: crates/desk-ui/src/equation_pane.rs:38 crates/desk-ui/src/fonts.rs:564
-#: crates/desk-ui/src/fonts.rs:572 crates/desk-ui/src/formatting.rs:242
-#: crates/desk-ui/src/graphic_pane.rs:208
+#: crates/desk-ui/src/drop_cap_pane.rs:76 crates/desk-ui/src/effects.rs:327
+#: crates/desk-ui/src/effects.rs:343 crates/desk-ui/src/effects.rs:381
+#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/equation_pane.rs:38
+#: crates/desk-ui/src/fonts.rs:564 crates/desk-ui/src/fonts.rs:572
+#: crates/desk-ui/src/formatting.rs:243 crates/desk-ui/src/graphic_pane.rs:208
 #: crates/desk-ui/src/graphic_pane.rs:230
 #: crates/desk-ui/src/graphic_pane.rs:232
 #: crates/desk-ui/src/line_spacing.rs:170
 #: crates/desk-ui/src/object_text_pane.rs:115
+#: crates/desk-ui/src/paragraph_borders.rs:177
 #: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
 #: crates/desk-ui/src/table_pane.rs:242 crates/desk-ui/src/table_pane.rs:312
@@ -1647,10 +1650,12 @@ msgid "Slider and Buttons"
 msgstr "Regulador y botones"
 
 #: crates/desk-ui/src/chart_pane.rs:441
+#: crates/desk-ui/src/paragraph_borders.rs:41
 msgid "Above"
 msgstr "Arriba"
 
 #: crates/desk-ui/src/chart_pane.rs:441
+#: crates/desk-ui/src/paragraph_borders.rs:42
 msgid "Below"
 msgstr "Abajo"
 
@@ -1703,7 +1708,7 @@ msgstr "-1 para automático"
 msgid "Axis Title"
 msgstr "Título del eje"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:483
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:485
 msgid "Axis"
 msgstr "Eje"
 
@@ -1777,7 +1782,7 @@ msgid "Reference Lines"
 msgstr "Líneas de referencia"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:484
+#: crates/desk-ui/src/formatting.rs:486
 msgid "Series"
 msgstr "Series"
 
@@ -1802,7 +1807,7 @@ msgstr "Dentro, en la base"
 msgid "Data Symbol"
 msgstr "Símbolo de datos"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/effects.rs:91
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/effects.rs:89
 #: crates/desk-ui/src/ready.rs:655
 msgid "Circle"
 msgstr "Círculo"
@@ -3803,8 +3808,8 @@ msgstr "Número"
 #: crates/desk-ui/src/editing/threads.rs:527
 #: crates/desk-ui/src/editing/threads.rs:540
 #: crates/desk-ui/src/editing/threads.rs:581 crates/desk-ui/src/fonts.rs:524
-#: crates/desk-ui/src/formatting.rs:371 crates/desk-ui/src/formatting.rs:460
-#: crates/desk-ui/src/formatting.rs:497
+#: crates/desk-ui/src/formatting.rs:373 crates/desk-ui/src/formatting.rs:462
+#: crates/desk-ui/src/formatting.rs:499
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
@@ -4020,14 +4025,14 @@ msgstr[0] "{n} página"
 msgstr[1] "{n} páginas"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:439 crates/desk-ui/src/inspector.rs:135
-#: crates/desk-ui/src/layout_pane.rs:252 crates/desk-ui/src/layout_pane.rs:601
+#: crates/desk-ui/src/formatting.rs:441 crates/desk-ui/src/inspector.rs:135
+#: crates/desk-ui/src/layout_pane.rs:251 crates/desk-ui/src/layout_pane.rs:600
 #: crates/desk-ui/src/links.rs:104
 msgid "Page"
 msgstr "Página"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:515 crates/desk-ui/src/layout_pane.rs:601
+#: crates/desk-ui/src/formatting.rs:517 crates/desk-ui/src/layout_pane.rs:600
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:258
 msgid "Section"
 msgstr "Sección"
@@ -4173,7 +4178,7 @@ msgid "Drawing Tools"
 msgstr "Herramientas de dibujo"
 
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
-#: crates/desk-ui/src/effects.rs:232 crates/desk-ui/src/effects.rs:242
+#: crates/desk-ui/src/effects.rs:211 crates/desk-ui/src/effects.rs:221
 #: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:740
 #: crates/desk-ui/src/preferences.rs:1231
 msgid "Color"
@@ -4187,7 +4192,7 @@ msgstr "_Anchura"
 msgid "Draw with the pointer or a stylus"
 msgstr "Dibuje con el puntero o con un lápiz óptico"
 
-#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:406
+#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:408
 #: crates/desk-ui/src/inspector.rs:130
 msgid "Drawing"
 msgstr "Dibujo"
@@ -4258,8 +4263,8 @@ msgstr "Las primeras letras, tan altas como varias líneas"
 msgid "Lines"
 msgstr "Líneas"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:58 crates/desk-ui/src/effects.rs:379
-#: crates/desk-ui/src/formatting.rs:1006 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/drop_cap_pane.rs:58 crates/desk-ui/src/effects.rs:349
+#: crates/desk-ui/src/formatting.rs:1010 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Caracteres"
 
@@ -4287,7 +4292,7 @@ msgstr "Sangría exterior"
 msgid "Percent of the width of the letters, in the margin"
 msgstr "Porcentaje de la anchura de las letras, en el margen"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:70 crates/desk-ui/src/formatting.rs:277
+#: crates/desk-ui/src/drop_cap_pane.rs:70 crates/desk-ui/src/formatting.rs:279
 msgid "Spacing"
 msgstr "Espaciado"
 
@@ -4296,6 +4301,7 @@ msgid "Background Shape"
 msgstr "Forma de fondo"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:74
+#: crates/desk-ui/src/paragraph_borders.rs:159
 msgid "Border"
 msgstr "Borde"
 
@@ -4425,10 +4431,10 @@ msgid "Open at _Once"
 msgstr "Abrir _enseguida"
 
 #: crates/desk-ui/src/editing/object_looks.rs:144
-#: crates/desk-ui/src/formatting.rs:332 crates/desk-ui/src/formatting.rs:339
-#: crates/desk-ui/src/formatting.rs:361 crates/desk-ui/src/formatting.rs:379
-#: crates/desk-ui/src/formatting.rs:405 crates/desk-ui/src/formatting.rs:415
-#: crates/desk-ui/src/formatting.rs:427 crates/desk-ui/src/formatting.rs:492
+#: crates/desk-ui/src/formatting.rs:334 crates/desk-ui/src/formatting.rs:341
+#: crates/desk-ui/src/formatting.rs:363 crates/desk-ui/src/formatting.rs:381
+#: crates/desk-ui/src/formatting.rs:407 crates/desk-ui/src/formatting.rs:417
+#: crates/desk-ui/src/formatting.rs:429 crates/desk-ui/src/formatting.rs:494
 #: crates/desk-ui/src/object_text_pane.rs:132
 msgid "Style"
 msgstr "Estilo"
@@ -4516,275 +4522,226 @@ msgstr "%d objetos seleccionados"
 msgid "Thread {number}"
 msgstr "Cadena {number}"
 
-#: crates/desk-ui/src/effects.rs:87
+#: crates/desk-ui/src/effects.rs:85
 msgid "Dot Below"
 msgstr "Punto debajo"
 
-#: crates/desk-ui/src/effects.rs:88
+#: crates/desk-ui/src/effects.rs:86
 msgid "Dot"
 msgstr "Punto"
 
-#: crates/desk-ui/src/effects.rs:89
+#: crates/desk-ui/src/effects.rs:87
 msgid "Sesame"
 msgstr "Sésamo"
 
-#: crates/desk-ui/src/effects.rs:90
+#: crates/desk-ui/src/effects.rs:88
 msgid "Sesame Below"
 msgstr "Sésamo debajo"
 
-#: crates/desk-ui/src/effects.rs:92
+#: crates/desk-ui/src/effects.rs:90
 msgid "Circle Below"
 msgstr "Círculo debajo"
 
-#: crates/desk-ui/src/effects.rs:93
+#: crates/desk-ui/src/effects.rs:91
 msgid "Filled Circle"
 msgstr "Círculo relleno"
 
-#: crates/desk-ui/src/effects.rs:94
+#: crates/desk-ui/src/effects.rs:92
 msgid "Filled Circle Below"
 msgstr "Círculo relleno debajo"
 
-#: crates/desk-ui/src/effects.rs:102
+#: crates/desk-ui/src/effects.rs:100
 msgid "Superscript"
 msgstr "Superíndice"
 
-#: crates/desk-ui/src/effects.rs:103
+#: crates/desk-ui/src/effects.rs:101
 msgid "Subscript"
 msgstr "Subíndice"
 
-#: crates/desk-ui/src/effects.rs:111
+#: crates/desk-ui/src/effects.rs:109
 msgid "All Caps"
 msgstr "Todo mayúsculas"
 
-#: crates/desk-ui/src/effects.rs:112
+#: crates/desk-ui/src/effects.rs:110
 msgid "Small Caps"
 msgstr "Versalitas"
 
-#: crates/desk-ui/src/effects.rs:113
+#: crates/desk-ui/src/effects.rs:111
 msgid "Title Case"
 msgstr "Mayúsculas en las palabras principales"
 
-#: crates/desk-ui/src/effects.rs:114
+#: crates/desk-ui/src/effects.rs:112
 msgid "Start Case"
 msgstr "Mayúsculas en todas las palabras"
 
-#: crates/desk-ui/src/effects.rs:122
+#: crates/desk-ui/src/effects.rs:120
 msgid "No Language"
 msgstr "Ningún idioma"
 
-#: crates/desk-ui/src/effects.rs:123
+#: crates/desk-ui/src/effects.rs:121
 msgid "English (US)"
 msgstr "Inglés (EE. UU.)"
 
-#: crates/desk-ui/src/effects.rs:124
+#: crates/desk-ui/src/effects.rs:122
 msgid "English (UK)"
 msgstr "Inglés (Reino Unido)"
 
-#: crates/desk-ui/src/effects.rs:125 crates/desk-ui/src/language_region.rs:29
+#: crates/desk-ui/src/effects.rs:123 crates/desk-ui/src/language_region.rs:29
 msgid "English"
 msgstr "Inglés"
 
-#: crates/desk-ui/src/effects.rs:126
+#: crates/desk-ui/src/effects.rs:124
 msgid "Portuguese (Brazil)"
 msgstr "Portugués (Brasil)"
 
-#: crates/desk-ui/src/effects.rs:127
+#: crates/desk-ui/src/effects.rs:125
 msgid "Portuguese (Portugal)"
 msgstr "Portugués (Portugal)"
 
-#: crates/desk-ui/src/effects.rs:128 crates/desk-ui/src/language_region.rs:52
+#: crates/desk-ui/src/effects.rs:126 crates/desk-ui/src/language_region.rs:52
 msgid "Portuguese"
 msgstr "Portugués"
 
-#: crates/desk-ui/src/effects.rs:129 crates/desk-ui/src/language_region.rs:31
+#: crates/desk-ui/src/effects.rs:127 crates/desk-ui/src/language_region.rs:31
 msgid "Spanish"
 msgstr "Español"
 
-#: crates/desk-ui/src/effects.rs:130 crates/desk-ui/src/language_region.rs:34
+#: crates/desk-ui/src/effects.rs:128 crates/desk-ui/src/language_region.rs:34
 msgid "French"
 msgstr "Francés"
 
-#: crates/desk-ui/src/effects.rs:131 crates/desk-ui/src/language_region.rs:27
+#: crates/desk-ui/src/effects.rs:129 crates/desk-ui/src/language_region.rs:27
 msgid "German"
 msgstr "Alemán"
 
-#: crates/desk-ui/src/effects.rs:132 crates/desk-ui/src/language_region.rs:41
+#: crates/desk-ui/src/effects.rs:130 crates/desk-ui/src/language_region.rs:41
 msgid "Italian"
 msgstr "Italiano"
 
-#: crates/desk-ui/src/effects.rs:181
+#: crates/desk-ui/src/effects.rs:170
 msgid "Use Default"
 msgstr "Usar predeterminadas"
 
-#: crates/desk-ui/src/effects.rs:182
+#: crates/desk-ui/src/effects.rs:171
 msgid "Use None"
 msgstr "No usar ninguna"
 
-#: crates/desk-ui/src/effects.rs:183
+#: crates/desk-ui/src/effects.rs:172
 msgid "Use All"
 msgstr "Usar todas"
 
-#: crates/desk-ui/src/effects.rs:190
-msgid "Rule Above"
-msgstr "Filete encima"
-
-#: crates/desk-ui/src/effects.rs:191
-msgid "Rule Below"
-msgstr "Filete debajo"
-
-#: crates/desk-ui/src/effects.rs:192
-msgid "Rules Above and Below"
-msgstr "Filetes encima y debajo"
-
-#: crates/desk-ui/src/effects.rs:193
-msgid "Border Around"
-msgstr "Borde alrededor"
-
-#: crates/desk-ui/src/effects.rs:199
+#: crates/desk-ui/src/effects.rs:178
 msgid "Solid"
 msgstr "Continua"
 
-#: crates/desk-ui/src/effects.rs:200
+#: crates/desk-ui/src/effects.rs:179
 msgid "Square Dots"
 msgstr "Puntos cuadrados"
 
-#: crates/desk-ui/src/effects.rs:201 crates/desk-ui/src/tab_stops.rs:52
+#: crates/desk-ui/src/effects.rs:180 crates/desk-ui/src/tab_stops.rs:52
 msgid "Dashes"
 msgstr "Guiones"
 
-#: crates/desk-ui/src/effects.rs:202 crates/desk-ui/src/ready.rs:306
+#: crates/desk-ui/src/effects.rs:181 crates/desk-ui/src/ready.rs:306
 msgid "Long Dashes"
 msgstr "Rayas largas"
 
-#: crates/desk-ui/src/effects.rs:203 crates/desk-ui/src/ready.rs:307
+#: crates/desk-ui/src/effects.rs:182 crates/desk-ui/src/ready.rs:307
 msgid "Round Dots"
 msgstr "Puntos redondos"
 
-#: crates/desk-ui/src/effects.rs:204
+#: crates/desk-ui/src/effects.rs:183
 msgid "Chalk"
 msgstr "Tiza"
 
-#: crates/desk-ui/src/effects.rs:205
+#: crates/desk-ui/src/effects.rs:184
 msgid "Thick Brush"
 msgstr "Pincel grueso"
 
-#: crates/desk-ui/src/effects.rs:206
+#: crates/desk-ui/src/effects.rs:185
 msgid "Chisel Pen"
 msgstr "Pluma biselada"
 
-#: crates/desk-ui/src/effects.rs:207 crates/desk-ui/src/ready.rs:311
+#: crates/desk-ui/src/effects.rs:186 crates/desk-ui/src/ready.rs:311
 msgid "Dry Brush"
 msgstr "Pincel seco"
 
-#: crates/desk-ui/src/effects.rs:208
+#: crates/desk-ui/src/effects.rs:187
 msgid "Uneven Ink"
 msgstr "Tinta irregular"
 
-#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/effects.rs:315 crates/desk-ui/src/undo_names.rs:210
 msgid "Character Spacing"
 msgstr "Espaciado entre caracteres"
 
-#: crates/desk-ui/src/effects.rs:348 crates/desk-ui/src/fonts.rs:597
+#: crates/desk-ui/src/effects.rs:318 crates/desk-ui/src/fonts.rs:597
 #: crates/desk-ui/src/undo_names.rs:136
 msgid "Ligatures"
 msgstr "Ligaduras"
 
-#: crates/desk-ui/src/effects.rs:352 crates/desk-ui/src/undo_names.rs:205
+#: crates/desk-ui/src/effects.rs:322 crates/desk-ui/src/undo_names.rs:205
 msgid "Baseline"
 msgstr "Línea de base"
 
-#: crates/desk-ui/src/effects.rs:356 crates/desk-ui/src/undo_names.rs:206
+#: crates/desk-ui/src/effects.rs:326 crates/desk-ui/src/undo_names.rs:206
 msgid "Baseline Shift"
 msgstr "Desplazamiento de la línea de base"
 
-#: crates/desk-ui/src/effects.rs:360 crates/desk-ui/src/undo_names.rs:208
+#: crates/desk-ui/src/effects.rs:330 crates/desk-ui/src/undo_names.rs:208
 msgid "Capitalization"
 msgstr "Mayúsculas"
 
-#: crates/desk-ui/src/effects.rs:363
+#: crates/desk-ui/src/effects.rs:333
 #: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/undo_names.rs:246
 msgid "Outline"
 msgstr "Contorno"
 
-#: crates/desk-ui/src/effects.rs:365
+#: crates/desk-ui/src/effects.rs:335
 msgid "Outline Style"
 msgstr "Estilo del contorno"
 
-#: crates/desk-ui/src/effects.rs:370
+#: crates/desk-ui/src/effects.rs:340
 msgid "Outline Color"
 msgstr "Color del contorno"
 
-#: crates/desk-ui/src/effects.rs:372
+#: crates/desk-ui/src/effects.rs:342
 msgid "Outline Width"
 msgstr "Grosor del contorno"
 
-#: crates/desk-ui/src/effects.rs:375 crates/desk-ui/src/undo_names.rs:209
+#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:209
 msgid "Character Background"
 msgstr "Fondo de los caracteres"
 
-#: crates/desk-ui/src/effects.rs:388 crates/desk-ui/src/undo_names.rs:135
+#: crates/desk-ui/src/effects.rs:358 crates/desk-ui/src/undo_names.rs:135
 msgid "Language"
 msgstr "Idioma"
 
-#: crates/desk-ui/src/effects.rs:393 crates/desk-ui/src/undo_names.rs:218
+#: crates/desk-ui/src/effects.rs:363 crates/desk-ui/src/undo_names.rs:218
 msgid "Emphasis Marks"
 msgstr "Marcas de énfasis"
 
-#: crates/desk-ui/src/effects.rs:399 crates/desk-ui/src/fonts.rs:544
-#: crates/desk-ui/src/undo_names.rs:248
-msgid "Paragraph Background"
-msgstr "Fondo del párrafo"
-
-#: crates/desk-ui/src/effects.rs:401
-msgid "Borders and Rules"
-msgstr "Bordes y filetes"
-
-#: crates/desk-ui/src/effects.rs:405
-msgid "Line Style"
-msgstr "Estilo de la línea"
-
-#: crates/desk-ui/src/effects.rs:410
-msgid "Line Width"
-msgstr "Grosor de la línea"
-
-#: crates/desk-ui/src/effects.rs:413
-msgid "Line Color"
-msgstr "Color de la línea"
-
-#: crates/desk-ui/src/effects.rs:417 crates/desk-ui/src/undo_names.rs:102
-msgid "Offset"
-msgstr "Distancia"
-
-#: crates/desk-ui/src/effects.rs:418
-msgid "Points from the text"
-msgstr "Puntos desde el texto"
-
-#: crates/desk-ui/src/effects.rs:421
-msgid "Background and Borders"
-msgstr "Fondo y bordes"
-
-#: crates/desk-ui/src/effects.rs:430 crates/desk-ui/src/effects.rs:451
+#: crates/desk-ui/src/effects.rs:368 crates/desk-ui/src/effects.rs:389
 #: crates/desk-ui/src/undo_names.rs:262
 msgid "Text Shadow"
 msgstr "Sombra del texto"
 
-#: crates/desk-ui/src/effects.rs:438 crates/desk-ui/src/fonts.rs:578
+#: crates/desk-ui/src/effects.rs:376 crates/desk-ui/src/fonts.rs:578
 #: crates/desk-ui/src/graphic_pane.rs:227
 msgid "Shadow Angle"
 msgstr "Ángulo de la sombra"
 
-#: crates/desk-ui/src/effects.rs:443 crates/desk-ui/src/fonts.rs:570
+#: crates/desk-ui/src/effects.rs:381 crates/desk-ui/src/fonts.rs:570
 #: crates/desk-ui/src/graphic_pane.rs:229
 msgid "Shadow Offset"
 msgstr "Desplazamiento de la sombra"
 
-#: crates/desk-ui/src/effects.rs:444 crates/desk-ui/src/fonts.rs:562
+#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/fonts.rs:562
 #: crates/desk-ui/src/graphic_pane.rs:231
 msgid "Shadow Blur"
 msgstr "Desenfoque de la sombra"
 
-#: crates/desk-ui/src/effects.rs:446 crates/desk-ui/src/fonts.rs:554
+#: crates/desk-ui/src/effects.rs:384 crates/desk-ui/src/fonts.rs:554
 #: crates/desk-ui/src/graphic_pane.rs:233
 msgid "Shadow Opacity"
 msgstr "Opacidad de la sombra"
@@ -5187,7 +5144,7 @@ msgid "Tile"
 msgstr "Mosaico"
 
 #: crates/desk-ui/src/fill_rows.rs:83 crates/desk-ui/src/graphic_pane.rs:190
-#: crates/desk-ui/src/layout_pane.rs:346
+#: crates/desk-ui/src/layout_pane.rs:342
 msgid "No Fill"
 msgstr "Sin relleno"
 
@@ -5218,7 +5175,7 @@ msgstr "Relleno degradado avanzado"
 msgid "Fill"
 msgstr "Relleno"
 
-#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:362
+#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:364
 #: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:240
 #: crates/desk-ui/src/picture_pane.rs:126
 msgid "Image"
@@ -5608,6 +5565,11 @@ msgstr "Si no, el color del texto"
 msgid "Strikethrough Color"
 msgstr "Color del tachado"
 
+#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/paragraph_borders.rs:155
+#: crates/desk-ui/src/undo_names.rs:248
+msgid "Paragraph Background"
+msgstr "Fondo del párrafo"
+
 #: crates/desk-ui/src/fonts.rs:545 crates/desk-ui/src/graphic_pane.rs:215
 #: crates/desk-ui/src/object_styles_pane.rs:48
 #: crates/desk-ui/src/undo_names.rs:259
@@ -5663,6 +5625,7 @@ msgid "Tiered Numbers"
 msgstr "Números por niveles"
 
 #: crates/desk-ui/src/format_pane.rs:49
+#: crates/desk-ui/src/paragraph_borders.rs:45
 msgid "Around"
 msgstr "Alrededor"
 
@@ -5750,119 +5713,120 @@ msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "Dupl_icar"
 
-#: crates/desk-ui/src/formatting.rs:239
+#: crates/desk-ui/src/formatting.rs:240
 msgid "Before Paragraph"
 msgstr "Antes del párrafo"
 
-#: crates/desk-ui/src/formatting.rs:240
+#: crates/desk-ui/src/formatting.rs:241
 msgid "After Paragraph"
 msgstr "Después del párrafo"
 
-#: crates/desk-ui/src/formatting.rs:245
+#: crates/desk-ui/src/formatting.rs:246
 msgid "First Line"
 msgstr "Primera línea"
 
-#: crates/desk-ui/src/formatting.rs:283
+#: crates/desk-ui/src/formatting.rs:285
 msgid "Indents"
 msgstr "Sangrías"
 
-#: crates/desk-ui/src/formatting.rs:288
+#: crates/desk-ui/src/formatting.rs:290
 msgid "Hyphenate Words"
 msgstr "Dividir palabras con guiones"
 
-#: crates/desk-ui/src/formatting.rs:289
+#: crates/desk-ui/src/formatting.rs:291
 msgid "At the ends of lines, in the language of the text"
 msgstr "Al final de las líneas, en el idioma del texto"
 
-#: crates/desk-ui/src/formatting.rs:291 crates/desk-ui/src/undo_names.rs:96
+#: crates/desk-ui/src/formatting.rs:293 crates/desk-ui/src/undo_names.rs:96
 msgid "Hyphenation"
 msgstr "Guiones"
 
-#: crates/desk-ui/src/formatting.rs:295
+#: crates/desk-ui/src/formatting.rs:297
 msgid "Hyphenate the Document"
 msgstr "Dividir con guiones en todo el documento"
 
-#: crates/desk-ui/src/formatting.rs:296
+#: crates/desk-ui/src/formatting.rs:298
 msgid "In every paragraph that allows it"
 msgstr "En todos los párrafos que lo permitan"
 
-#: crates/desk-ui/src/formatting.rs:299
+#: crates/desk-ui/src/formatting.rs:301
 msgid "Use Ligatures"
 msgstr "Usar ligaduras"
 
-#: crates/desk-ui/src/formatting.rs:300
+#: crates/desk-ui/src/formatting.rs:302
 msgid "In the whole document"
 msgstr "En todo el documento"
 
-#: crates/desk-ui/src/formatting.rs:303 crates/desk-ui/src/undo_names.rs:220
+#: crates/desk-ui/src/formatting.rs:305 crates/desk-ui/src/undo_names.rs:220
 msgid "Facing Pages"
 msgstr "Páginas enfrentadas"
 
-#: crates/desk-ui/src/formatting.rs:304
+#: crates/desk-ui/src/formatting.rs:306
 msgid "Left and right pages swap their margins, as in a book"
 msgstr ""
 "Las páginas izquierda y derecha intercambian sus márgenes, como en un libro"
 
-#: crates/desk-ui/src/formatting.rs:307 crates/desk-ui/src/undo_names.rs:280
+#: crates/desk-ui/src/formatting.rs:309 crates/desk-ui/src/undo_names.rs:280
 msgid "Document Body"
 msgstr "Cuerpo del documento"
 
-#: crates/desk-ui/src/formatting.rs:309
+#: crates/desk-ui/src/formatting.rs:311
 msgid "Text that flows from page to page; off, a page layout document"
 msgstr ""
 "Texto que fluye de página en página; desactivado, un documento de diseño de "
 "página"
 
-#: crates/desk-ui/src/formatting.rs:352 crates/desk-ui/src/layout_pane.rs:286
+#: crates/desk-ui/src/formatting.rs:354 crates/desk-ui/src/layout_pane.rs:279
 #: crates/desk-ui/src/undo_names.rs:228
 msgid "Layout"
 msgstr "Diseño"
 
-#: crates/desk-ui/src/formatting.rs:355
+#: crates/desk-ui/src/formatting.rs:357
 msgid "More"
 msgstr "Más"
 
-#: crates/desk-ui/src/formatting.rs:380 crates/desk-ui/src/inspector.rs:122
+#: crates/desk-ui/src/formatting.rs:382 crates/desk-ui/src/inspector.rs:122
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Movie"
 msgstr "Película"
 
-#: crates/desk-ui/src/formatting.rs:388 crates/desk-ui/src/inspector.rs:123
+#: crates/desk-ui/src/formatting.rs:390 crates/desk-ui/src/inspector.rs:123
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Sound"
 msgstr "Sonido"
 
-#: crates/desk-ui/src/formatting.rs:396
+#: crates/desk-ui/src/formatting.rs:398
 #: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:634
 msgid "Gallery"
 msgstr "Galería"
 
-#: crates/desk-ui/src/formatting.rs:517 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:519 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Marcadores"
 
-#: crates/desk-ui/src/formatting.rs:997 crates/desk-ui/src/writing_tools.rs:121
+#: crates/desk-ui/src/formatting.rs:1001
+#: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Estadísticas"
 
-#: crates/desk-ui/src/formatting.rs:999
+#: crates/desk-ui/src/formatting.rs:1003
 msgid "Show All"
 msgstr "Mostrar todo"
 
-#: crates/desk-ui/src/formatting.rs:1005 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1009 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Palabras"
 
-#: crates/desk-ui/src/formatting.rs:1007 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1011 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Párrafos"
 
-#: crates/desk-ui/src/formatting.rs:1008 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1012 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Secciones"
 
-#: crates/desk-ui/src/formatting.rs:1009 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1013 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Gráficos"
 
@@ -6608,161 +6572,157 @@ msgstr "JIS B5"
 msgid "Other Size"
 msgstr "Otro tamaño"
 
-#: crates/desk-ui/src/layout_pane.rs:239
+#: crates/desk-ui/src/layout_pane.rs:238
 msgid "Paper"
 msgstr "Papel"
 
-#: crates/desk-ui/src/layout_pane.rs:242
+#: crates/desk-ui/src/layout_pane.rs:241
 msgid "Landscape"
 msgstr "Horizontal"
 
-#: crates/desk-ui/src/layout_pane.rs:246
+#: crates/desk-ui/src/layout_pane.rs:245
 msgid "Vertical Text"
 msgstr "Texto vertical"
 
-#: crates/desk-ui/src/layout_pane.rs:248
+#: crates/desk-ui/src/layout_pane.rs:247
 msgid "Top Margin"
 msgstr "Margen superior"
 
-#: crates/desk-ui/src/layout_pane.rs:249
+#: crates/desk-ui/src/layout_pane.rs:248
 msgid "Bottom Margin"
 msgstr "Margen inferior"
 
-#: crates/desk-ui/src/layout_pane.rs:250 crates/desk-ui/src/layout_pane.rs:640
+#: crates/desk-ui/src/layout_pane.rs:249 crates/desk-ui/src/layout_pane.rs:639
 msgid "Left Page Margin"
 msgstr "Margen izquierdo de la página"
 
-#: crates/desk-ui/src/layout_pane.rs:251 crates/desk-ui/src/layout_pane.rs:640
+#: crates/desk-ui/src/layout_pane.rs:250 crates/desk-ui/src/layout_pane.rs:639
 msgid "Right Page Margin"
 msgstr "Margen derecho de la página"
 
-#: crates/desk-ui/src/layout_pane.rs:259 crates/desk-ui/src/objects_pane.rs:62
+#: crates/desk-ui/src/layout_pane.rs:258 crates/desk-ui/src/objects_pane.rs:62
 #: crates/desk-ui/src/ruler.rs:648 crates/desk-ui/src/ruler.rs:670
 #: crates/desk-ui/src/undo_names.rs:31
 msgid "Columns"
 msgstr "Columnas"
 
-#: crates/desk-ui/src/layout_pane.rs:260
+#: crates/desk-ui/src/layout_pane.rs:259
 msgid "Gap Between Columns"
 msgstr "Medianil entre columnas"
 
-#: crates/desk-ui/src/layout_pane.rs:262
+#: crates/desk-ui/src/layout_pane.rs:261
 msgid "Equal Column Width"
 msgstr "Columnas de igual anchura"
 
-#: crates/desk-ui/src/layout_pane.rs:266
-msgid "Column Widths"
-msgstr "Anchuras de las columnas"
-
-#: crates/desk-ui/src/layout_pane.rs:272
+#: crates/desk-ui/src/layout_pane.rs:268
 msgid "Column {n}"
 msgstr "Columna {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:276
-msgid "Gap After Column {n}"
-msgstr "Medianil tras la columna {n}"
+#: crates/desk-ui/src/layout_pane.rs:271
+msgid "Gap {n}"
+msgstr "Medianil {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:281
+#: crates/desk-ui/src/layout_pane.rs:275
 msgid "Before Layout"
 msgstr "Antes del diseño"
 
-#: crates/desk-ui/src/layout_pane.rs:282
+#: crates/desk-ui/src/layout_pane.rs:276
 msgid "After Layout"
 msgstr "Después del diseño"
 
-#: crates/desk-ui/src/layout_pane.rs:283
+#: crates/desk-ui/src/layout_pane.rs:277
 msgid "Left Margin"
 msgstr "Margen izquierdo"
 
-#: crates/desk-ui/src/layout_pane.rs:284
+#: crates/desk-ui/src/layout_pane.rs:278
 msgid "Right Margin"
 msgstr "Margen derecho"
 
-#: crates/desk-ui/src/layout_pane.rs:287
-msgid "The columns and margins of the layout at the cursor"
-msgstr "Las columnas y los márgenes del diseño en el cursor"
-
-#: crates/desk-ui/src/layout_pane.rs:297
+#: crates/desk-ui/src/layout_pane.rs:293
 msgid "Section Starts On"
 msgstr "La sección empieza en"
 
-#: crates/desk-ui/src/layout_pane.rs:299
+#: crates/desk-ui/src/layout_pane.rs:295
 msgid "Any Page"
 msgstr "Cualquier página"
 
-#: crates/desk-ui/src/layout_pane.rs:300
+#: crates/desk-ui/src/layout_pane.rs:296
 msgid "Left Page"
 msgstr "Página izquierda"
 
-#: crates/desk-ui/src/layout_pane.rs:301
+#: crates/desk-ui/src/layout_pane.rs:297
 msgid "Right Page"
 msgstr "Página derecha"
 
-#: crates/desk-ui/src/layout_pane.rs:305
+#: crates/desk-ui/src/layout_pane.rs:301
 msgid "Continue Page Numbers"
 msgstr "Continuar la numeración"
 
-#: crates/desk-ui/src/layout_pane.rs:306
+#: crates/desk-ui/src/layout_pane.rs:302
 msgid "From the section before"
 msgstr "De la sección anterior"
 
-#: crates/desk-ui/src/layout_pane.rs:308
+#: crates/desk-ui/src/layout_pane.rs:304
 msgid "Start Page Numbers At"
 msgstr "Empezar la numeración en"
 
-#: crates/desk-ui/src/layout_pane.rs:310
+#: crates/desk-ui/src/layout_pane.rs:306
 msgid "Page Number Format"
 msgstr "Formato de los números de página"
 
-#: crates/desk-ui/src/layout_pane.rs:320
+#: crates/desk-ui/src/layout_pane.rs:316
 msgid "Hide on First Page"
 msgstr "Ocultar en la primera página"
 
-#: crates/desk-ui/src/layout_pane.rs:321
+#: crates/desk-ui/src/layout_pane.rs:317
 msgid "No header and footer on the first page of the section"
 msgstr "Sin encabezado ni pie en la primera página de la sección"
 
-#: crates/desk-ui/src/layout_pane.rs:324
+#: crates/desk-ui/src/layout_pane.rs:320
 msgid "Different First Page"
 msgstr "Primera página diferente"
 
-#: crates/desk-ui/src/layout_pane.rs:325
+#: crates/desk-ui/src/layout_pane.rs:321
 msgid "With a header and footer of its own"
 msgstr "Con un encabezado y un pie propios"
 
-#: crates/desk-ui/src/layout_pane.rs:328
+#: crates/desk-ui/src/layout_pane.rs:324
 msgid "Different Left and Right Pages"
 msgstr "Páginas izquierdas y derechas diferentes"
 
-#: crates/desk-ui/src/layout_pane.rs:329
+#: crates/desk-ui/src/layout_pane.rs:325
 msgid "Left pages have a header and footer of their own"
 msgstr "Las páginas izquierdas tienen su propio encabezado y pie"
 
-#: crates/desk-ui/src/layout_pane.rs:332
+#: crates/desk-ui/src/layout_pane.rs:328
 msgid "Use Previous Headers and Footers"
 msgstr "Usar los encabezados y pies anteriores"
 
-#: crates/desk-ui/src/layout_pane.rs:333
+#: crates/desk-ui/src/layout_pane.rs:329
 msgid "Those of the section before, rather than its own"
 msgstr "Los de la sección anterior, en lugar de los propios"
 
-#: crates/desk-ui/src/layout_pane.rs:351
+#: crates/desk-ui/src/layout_pane.rs:347
 msgid "New Section"
 msgstr "Sección nueva"
 
-#: crates/desk-ui/src/layout_pane.rs:352
+#: crates/desk-ui/src/layout_pane.rs:348
 msgid "A section break at the cursor"
 msgstr "Un salto de sección en el cursor"
 
-#: crates/desk-ui/src/layout_pane.rs:355
+#: crates/desk-ui/src/layout_pane.rs:351
 msgid "Create"
 msgstr "Crear"
 
-#: crates/desk-ui/src/layout_pane.rs:638
+#: crates/desk-ui/src/layout_pane.rs:568
+msgid "Width, {unit}"
+msgstr "Anchura, {unit}"
+
+#: crates/desk-ui/src/layout_pane.rs:637
 msgid "Inside Margin"
 msgstr "Margen interior"
 
-#: crates/desk-ui/src/layout_pane.rs:638
+#: crates/desk-ui/src/layout_pane.rs:637
 msgid "Outside Margin"
 msgstr "Margen exterior"
 
@@ -6782,15 +6742,15 @@ msgstr "Punto blanco"
 msgid "Histogram of the colors of the picture"
 msgstr "Histograma de los colores de la imagen"
 
-#: crates/desk-ui/src/lib.rs:215
+#: crates/desk-ui/src/lib.rs:216
 msgid "Cannot Open Help"
 msgstr "No se puede abrir la ayuda"
 
-#: crates/desk-ui/src/lib.rs:217
+#: crates/desk-ui/src/lib.rs:218
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr "Se necesita el visor de ayuda del escritorio, Yelp, para leer la guía."
 
-#: crates/desk-ui/src/lib.rs:670
+#: crates/desk-ui/src/lib.rs:671
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6798,7 +6758,7 @@ msgstr ""
 "El tipo de letra {requested} no está instalado, así que se usa {used}, que "
 "tiene las mismas métricas."
 
-#: crates/desk-ui/src/lib.rs:673
+#: crates/desk-ui/src/lib.rs:674
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6806,7 +6766,7 @@ msgstr ""
 "El tipo de letra {requested} no está instalado, así que se usa {used}, que "
 "es parecido; las líneas pueden cortarse en otros puntos."
 
-#: crates/desk-ui/src/lib.rs:676
+#: crates/desk-ui/src/lib.rs:677
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6814,43 +6774,43 @@ msgstr ""
 "El tipo de letra {requested} no está instalado, así que se usa {used}; las "
 "líneas pueden cortarse en otros puntos."
 
-#: crates/desk-ui/src/lib.rs:1023 crates/desk-ui/src/window.rs:1645
+#: crates/desk-ui/src/lib.rs:1024 crates/desk-ui/src/window.rs:1645
 #: crates/desk-ui/src/window.rs:3450
 msgid "Untitled"
 msgstr "Sin título"
 
-#: crates/desk-ui/src/lib.rs:1026
+#: crates/desk-ui/src/lib.rs:1027
 msgid "Recover Unsaved Changes?"
 msgstr "¿Recuperar los cambios sin guardar?"
 
-#: crates/desk-ui/src/lib.rs:1032
+#: crates/desk-ui/src/lib.rs:1033
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} se cerró inesperadamente. Se conservaron los cambios de este "
 "documento: {names}."
 
-#: crates/desk-ui/src/lib.rs:1034
+#: crates/desk-ui/src/lib.rs:1035
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} se cerró inesperadamente. Se conservaron los cambios de estos "
 "documentos: {names}."
 
-#: crates/desk-ui/src/lib.rs:1040 crates/desk-ui/src/window.rs:4214
+#: crates/desk-ui/src/lib.rs:1041 crates/desk-ui/src/window.rs:4214
 #: crates/desk-ui/src/window.rs:4268
 msgid "_Discard"
 msgstr "_Descartar"
 
-#: crates/desk-ui/src/lib.rs:1041
+#: crates/desk-ui/src/lib.rs:1042
 msgid "_Recover"
 msgstr "_Recuperar"
 
-#: crates/desk-ui/src/lib.rs:1076
+#: crates/desk-ui/src/lib.rs:1077
 msgid "Open a Document"
 msgstr "Abrir un documento"
 
-#: crates/desk-ui/src/lib.rs:1098
+#: crates/desk-ui/src/lib.rs:1099
 msgid "All Documents"
 msgstr "Todos los documentos"
 
@@ -7661,7 +7621,7 @@ msgid "The gradient stretches across the page"
 msgstr "El degradado se extiende por toda la página"
 
 #: crates/desk-ui/src/object_text_pane.rs:184
-#: crates/desk-ui/src/tab_stops.rs:248 crates/desk-ui/src/table_pane.rs:355
+#: crates/desk-ui/src/tab_stops.rs:282 crates/desk-ui/src/table_pane.rs:355
 #: crates/desk-ui/src/undo_names.rs:202
 msgid "Alignment"
 msgstr "Alineación"
@@ -7832,6 +7792,36 @@ msgid ""
 msgstr ""
 "Lleva el contenido al marcador de posición con la misma etiqueta de otra "
 "plantilla"
+
+#: crates/desk-ui/src/paragraph_borders.rs:172
+#: crates/desk-ui/src/shape_pane.rs:145
+msgid "Sides"
+msgstr "Lados"
+
+#: crates/desk-ui/src/paragraph_borders.rs:174
+msgid "Line Color"
+msgstr "Color de la línea"
+
+#: crates/desk-ui/src/paragraph_borders.rs:176
+msgid "Line Width"
+msgstr "Grosor de la línea"
+
+#: crates/desk-ui/src/paragraph_borders.rs:180
+#: crates/desk-ui/src/undo_names.rs:102
+msgid "Offset"
+msgstr "Distancia"
+
+#: crates/desk-ui/src/paragraph_borders.rs:181
+msgid "Points from the text"
+msgstr "Puntos desde el texto"
+
+#: crates/desk-ui/src/paragraph_borders.rs:187
+msgid "With a border around"
+msgstr "Con un borde alrededor"
+
+#: crates/desk-ui/src/paragraph_borders.rs:189
+msgid "Background and Borders"
+msgstr "Fondo y bordes"
 
 #: crates/desk-ui/src/password.rs:52
 msgid "The password is incorrect. Try again."
@@ -8812,7 +8802,8 @@ msgid "Ruler"
 msgstr "Regla"
 
 #: crates/desk-ui/src/ruler.rs:583 crates/desk-ui/src/ruler.rs:593
-#: crates/desk-ui/src/ruler.rs:714 crates/desk-ui/src/tab_stops.rs:344
+#: crates/desk-ui/src/ruler.rs:714 crates/desk-ui/src/tab_stops.rs:110
+#: crates/desk-ui/src/tab_stops.rs:366
 msgid "Tab Stops"
 msgstr "Tabulaciones"
 
@@ -9444,10 +9435,6 @@ msgstr "Puntas de la estrella"
 msgid "Percent of the outer radius"
 msgstr "Porcentaje del radio exterior"
 
-#: crates/desk-ui/src/shape_pane.rs:145
-msgid "Sides"
-msgstr "Lados"
-
 #: crates/desk-ui/src/shape_pane.rs:149
 msgid "Arrow Head"
 msgstr "Punta de la flecha"
@@ -9788,27 +9775,24 @@ msgstr "Puntos"
 msgid "Arrows"
 msgstr "Flechas"
 
-#: crates/desk-ui/src/tab_stops.rs:108
-msgid "Tabs"
-msgstr "Tabulaciones"
-
-#: crates/desk-ui/src/tab_stops.rs:111 crates/desk-ui/src/tab_stops.rs:115
+#: crates/desk-ui/src/tab_stops.rs:113 crates/desk-ui/src/tab_stops.rs:116
+#: crates/desk-ui/src/tab_stops.rs:117
 msgid "Add Tab Stop"
 msgstr "Añadir tabulación"
 
-#: crates/desk-ui/src/tab_stops.rs:118
+#: crates/desk-ui/src/tab_stops.rs:122
 msgid "Default Tabs"
 msgstr "Tabulaciones predeterminadas"
 
-#: crates/desk-ui/src/tab_stops.rs:252
+#: crates/desk-ui/src/tab_stops.rs:125
 msgid "Decimal Character"
 msgstr "Carácter decimal"
 
-#: crates/desk-ui/src/tab_stops.rs:255
+#: crates/desk-ui/src/tab_stops.rs:286
 msgid "Leader"
 msgstr "Relleno"
 
-#: crates/desk-ui/src/tab_stops.rs:260 crates/desk-ui/src/tab_stops.rs:264
+#: crates/desk-ui/src/tab_stops.rs:291 crates/desk-ui/src/tab_stops.rs:295
 msgid "Remove Tab Stop"
 msgstr "Quitar tabulación"
 
@@ -11545,6 +11529,33 @@ msgid ""
 msgstr ""
 "Desk Writer abre textos OpenDocument (.odt), documentos de Pages (.pages) y "
 "documentos de Word (.docx)."
+
+#~ msgid "The columns and margins of the layout at the cursor"
+#~ msgstr "Las columnas y los márgenes del diseño en el cursor"
+
+#~ msgid "Rule Above"
+#~ msgstr "Filete encima"
+
+#~ msgid "Rule Below"
+#~ msgstr "Filete debajo"
+
+#~ msgid "Rules Above and Below"
+#~ msgstr "Filetes encima y debajo"
+
+#~ msgid "Borders and Rules"
+#~ msgstr "Bordes y filetes"
+
+#~ msgid "Line Style"
+#~ msgstr "Estilo de la línea"
+
+#~ msgid "Column Widths"
+#~ msgstr "Anchuras de las columnas"
+
+#~ msgid "Gap After Column {n}"
+#~ msgstr "Medianil tras la columna {n}"
+
+#~ msgid "Tabs"
+#~ msgstr "Tabulaciones"
 
 #~ msgid "Font Family"
 #~ msgstr "Familia tipográfica"

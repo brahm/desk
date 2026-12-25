@@ -123,6 +123,7 @@ pub struct Inspector {
     placeholder: Rc<crate::page_templates_pane::PlaceholderGroup>,
     lists: Rc<ListsGroup>,
     effects: Rc<Effects>,
+    borders: Rc<crate::paragraph_borders::ParagraphBorders>,
     /// The Arrange tab of the selected objects.
     arrange: Rc<ArrangePane>,
     /// What the selected objects have by their kind.
@@ -248,6 +249,7 @@ impl Inspector {
         let tabs = TabStopsGroup::new(editor.clone(), units);
         let lists = ListsGroup::new(editor.clone(), units);
         let effects = Effects::new(editor.clone());
+        let borders = crate::paragraph_borders::ParagraphBorders::new(editor.clone());
         let layouts = LayoutGroups::new(editor.clone(), units);
         let headers = crate::headers_pane::HeadersGroup::new(editor.clone(), units);
         let notes = crate::notes_pane::NotesGroup::new(editor.clone(), units);
@@ -318,7 +320,7 @@ impl Inspector {
         // Document (INT-13, the Inspector of interface B).
         let [shape, drawing, model, model_description, graphic, text_box] = objects.groups();
         let [font, alignment] = object_text.groups();
-        let [character, text_shadow, borders] = effects.groups();
+        let [character, text_shadow] = effects.groups();
         let [page, layout, section] = layouts.groups();
         let [link, bookmarks, suggestions] = links.groups();
         let link_popover = link_popover(&[link]);
@@ -350,7 +352,7 @@ impl Inspector {
                 Tab::new(
                     "layout",
                     n_("Layout"),
-                    &[&indents, tabs.widget(), layout, borders],
+                    &[&indents, tabs.widget(), layout, borders.widget()],
                 ),
                 Tab::new("more", n_("More"), &[text.link_group(), &hyphenation]),
             ],
@@ -573,6 +575,7 @@ impl Inspector {
             placeholder,
             lists,
             effects,
+            borders,
             arrange: arrange_pane,
             objects,
             object_text,
@@ -982,7 +985,8 @@ impl Inspector {
         self.links.show(format);
         self.page_template.show(format);
         self.placeholder.show(format, context);
-        self.effects.show(&format.character, paragraph);
+        self.effects.show(&format.character);
+        self.borders.show(paragraph);
     }
 }
 

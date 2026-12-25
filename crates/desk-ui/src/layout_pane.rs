@@ -197,7 +197,6 @@ pub struct LayoutGroups {
     equal: rows::SwitchRow,
     /// The width of each column and the gap after it, which uneven
     /// columns have.
-    column_rows: rows::ExpanderRow,
     widths: Vec<rows::SpinRow>,
     gaps: Vec<rows::SpinRow>,
     before: rows::SpinRow,
@@ -262,19 +261,14 @@ impl LayoutGroups {
             .title(tr("Equal Column Width"))
             .active(true)
             .build();
-        let column_rows = rows::ExpanderRow::builder()
-            .title(tr("Column Widths"))
-            .build();
         let mut widths = Vec::new();
         let mut gaps = Vec::new();
         for i in 0..MAX_COLUMNS {
             let n = (i + 1).to_string();
             let width = spin(tr("Column {n}").replace("{n}", &n), 0.0, 1.0);
-            column_rows.add_row(&width);
             widths.push(width);
             if i + 1 < MAX_COLUMNS {
-                let gap = spin(tr("Gap After Column {n}").replace("{n}", &n), 0.0, 1.0);
-                column_rows.add_row(&gap);
+                let gap = spin(tr("Gap {n}").replace("{n}", &n), 0.0, 1.0);
                 gaps.push(gap);
             }
         }
@@ -282,14 +276,16 @@ impl LayoutGroups {
         let after = spin(tr("After Layout"), 0.0, 1.0);
         let left = spin(tr("Left Margin"), 0.0, 1.0);
         let right = spin(tr("Right Margin"), 0.0, 1.0);
-        let layout_group = rows::Group::builder()
-            .title(tr("Layout"))
-            .description(tr("The columns and margins of the layout at the cursor"))
-            .build();
+        let layout_group = rows::Group::builder().title(tr("Layout")).build();
         layout_group.add(&columns);
         layout_group.add(&gap);
         layout_group.add(&equal);
-        layout_group.add(&column_rows);
+        for (i, width) in widths.iter().enumerate() {
+            layout_group.add(width);
+            if let Some(gap) = gaps.get(i) {
+                layout_group.add(gap);
+            }
+        }
         for row in [&before, &after, &left, &right] {
             layout_group.add(row);
         }
@@ -386,7 +382,6 @@ impl LayoutGroups {
             columns,
             gap,
             equal,
-            column_rows,
             widths,
             gaps,
             before,
@@ -570,6 +565,10 @@ impl LayoutGroups {
         for row in self.widths.iter().chain(&self.gaps) {
             tab_stops::set_units(row, units, 0.0, 1584.0);
         }
+        let width = tr("Width, {unit}").replace("{unit}", &units.symbol());
+        for row in &self.widths {
+            row.set_subtitle(&width);
+        }
         for row in [
             &self.gap,
             &self.before,
@@ -658,7 +657,6 @@ impl LayoutGroups {
             tab_stops::in_units(setup.margin_right, units),
         );
         set(&self.columns, f64::from(layout.columns.count));
-        self.gap.set_sensitive(layout.columns.count > 1);
         set(
             &self.gap,
             tab_stops::in_units(Length::from_pt(gap(&setup, &layout)), units),
@@ -669,19 +667,17 @@ impl LayoutGroups {
             self.equal.set_active(!uneven);
         }
         self.equal.set_sensitive(count > 1);
-        self.gap.set_sensitive(count > 1 && !uneven);
-        self.column_rows.set_visible(count > 1);
+        self.gap.set_sensitive(count > 1);
+        rows::Row::show(&self.gap, !uneven);
         let spans = layout.columns.spans(layout_width(&setup, &layout));
         for (i, row) in self.widths.iter().enumerate() {
-            row.set_visible(i < count);
-            row.set_sensitive(uneven);
+            rows::Row::show(row, uneven && i < count);
             if let Some((_, w)) = spans.get(i) {
                 set(row, tab_stops::in_units(Length::from_pt(*w), units));
             }
         }
         for (i, row) in self.gaps.iter().enumerate() {
-            row.set_visible(i + 1 < count);
-            row.set_sensitive(uneven);
+            rows::Row::show(row, uneven && i + 1 < count);
             if let (Some(this), Some(next)) = (spans.get(i), spans.get(i + 1)) {
                 let gap = next.0 - this.0 - this.1;
                 set(row, tab_stops::in_units(Length::from_pt(gap), units));
@@ -882,5 +878,40 @@ mod tests {
         assert!((gap(&setup, &layout) - 18.0).abs() < 0.01);
         let spans = layout.columns.spans(layout_width(&setup, &layout));
         assert!((spans[1].0 - spans[0].1 - 18.0).abs() < 0.01);
+    }
+
+    /// B-125-text-panes AC-12 (PS-0389): columns of their own widths have a
+    /// row for each width and each gap, in place of the one gap.
+    #[test]
+    fn est_07_uneven_columns_have_their_rows() {
+        crate::with_gtk(|| {
+            let view = crate::DocumentView::new();
+            let document = desk_model::Document::new_word_processing();
+            let editor = crate::editing::TextEditor::new(&view, document);
+            let held = editor.clone();
+            let groups = LayoutGroups::new(Rc::new(move || Some(held.clone())), Units::Points);
+            let show = || groups.show(&editor.format());
+            let shown = || {
+                let shown = |row: &rows::SpinRow| row.is_visible();
+                let widths = groups.widths.iter().filter(|row| shown(row)).count();
+                let gaps = groups.gaps.iter().filter(|row| shown(row)).count();
+                (shown(&groups.gap), widths, gaps)
+            };
+            show();
+            assert_eq!(shown(), (true, 0, 0));
+            groups.columns.set_value(3.0);
+            show();
+            assert_eq!(shown(), (true, 0, 0));
+            groups.equal.set_active(false);
+            show();
+            assert_eq!(shown(), (false, 3, 2));
+            let second = groups.widths[1].value();
+            groups.widths[0].set_value(groups.widths[0].value() + 10.0);
+            show();
+            assert!((groups.widths[1].value() - second + 10.0).abs() < 0.1);
+            groups.equal.set_active(true);
+            show();
+            assert_eq!(shown(), (true, 0, 0));
+        });
     }
 }

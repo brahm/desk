@@ -410,7 +410,7 @@ def main():
             "Character Spacing",
             "Baseline Shift",
             "Capitalization",
-            "Borders and Rules",
+            "Border",
             "Hyphenate Words",
             "Hyphenate the Document",
             "Header Margin",

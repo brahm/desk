@@ -2024,6 +2024,27 @@ fn b315_the_links_of_the_objects_go_in_the_pdf() {
     });
 }
 
+/// Whether a color shows on the surface in sight, with no selection over it.
+fn shows(editor: &TextEditor, color: Rgba) -> bool {
+    use gtk::prelude::{TextureExt, TextureExtManual};
+    let page = editor.view.current_page().unwrap_or(0);
+    let pages = editor.view.drawn_pages();
+    let png = editor
+        .view
+        .with_painter(|painter| painter.thumbnail_png(&pages[page], 1200))
+        .unwrap()
+        .unwrap();
+    let picture = gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).unwrap();
+    let (width, height) = (picture.width() as usize, picture.height() as usize);
+    let mut pixels = vec![0; width * height * 4];
+    picture.download(&mut pixels, width * 4);
+    let close = |p: &&[u8]| {
+        // Blue comes first in memory.
+        p[2].abs_diff(color.r) < 40 && p[1].abs_diff(color.g) < 40 && p[0].abs_diff(color.b) < 40
+    };
+    pixels.chunks(4).filter(close).count() > 20
+}
+
 /// S067 and T133 (B-125-text-panes AC-7): the line of an outline shows
 /// around the letters, which keep their fill or have none, and a shadow
 /// shows beside them.
@@ -2043,30 +2064,7 @@ fn s067_t133_the_outline_and_the_shadow_of_the_letters_show() {
                         ..CharAttrs::default()
                     },
                 );
-                // The letters alone, with no selection behind them.
-                let page = editor.view.current_page().unwrap_or(0);
-                let pages = editor.view.drawn_pages();
-                let png = editor
-                    .view
-                    .with_painter(|painter| painter.thumbnail_png(&pages[page], 1200))
-                    .unwrap()
-                    .unwrap();
-                let picture =
-                    gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).unwrap();
-                use gtk::prelude::{TextureExt, TextureExtManual};
-                let (width, height) = (picture.width() as usize, picture.height() as usize);
-                let mut pixels = vec![0; width * height * 4];
-                picture.download(&mut pixels, width * 4);
-                let count = |color: Rgba| {
-                    let close = |p: &&[u8]| {
-                        // Blue comes first in memory.
-                        p[2].abs_diff(color.r) < 40
-                            && p[1].abs_diff(color.g) < 40
-                            && p[0].abs_diff(color.b) < 40
-                    };
-                    pixels.chunks(4).filter(close).count() > 20
-                };
-                (count(red), count(blue))
+                (shows(editor, red), shows(editor, blue))
             };
             let line = desk_model::TextOutline {
                 color: desk_model::LineColor::Custom(red),
@@ -2138,6 +2136,86 @@ fn t140_s088_the_indents_move_the_text_of_a_box() {
                 );
                 (0..30).for_each(|_| editor.indent(true));
             }
+        });
+    });
+}
+
+/// S090 and T140 (B-125-text-panes AC-14 and AC-15): the background of a
+/// paragraph and the lines on its sides show, with square corners and with
+/// round ones.
+#[test]
+fn s090_t140_the_background_and_the_lines_of_a_paragraph_show() {
+    use desk_model::{BorderSides, ParaAttrs, ParaBorder};
+    crate::with_gtk(|| {
+        with_words("Lines", |editor, surface, _| {
+            let (red, yellow) = (Rgba::rgb(255, 0, 0), Rgba::rgb(255, 255, 0));
+            let set = |sides, rounded, background| {
+                editor.set_paragraph_attrs(
+                    "Borders",
+                    &ParaAttrs {
+                        border: Some(ParaBorder {
+                            sides,
+                            width: Length::from_points(3),
+                            color: red,
+                            // In sight at the edge of a sheet.
+                            offset: Length::ZERO,
+                            rounded,
+                            ..ParaBorder::default()
+                        }),
+                        background: Some(background),
+                        ..ParaAttrs::default()
+                    },
+                );
+                (shows(editor, red), shows(editor, yellow))
+            };
+            let left = BorderSides {
+                left: true,
+                ..BorderSides::NONE
+            };
+            let around = BorderSides::AROUND;
+            assert_eq!(set(BorderSides::NONE, false, None), (false, false));
+            assert_eq!(set(left, false, None), (true, false), "on a {surface}");
+            assert_eq!(set(around, true, None), (true, false), "on a {surface}");
+            let both = set(around, true, Some(yellow));
+            assert_eq!(both, (true, true), "on a {surface}");
+        });
+    });
+}
+
+/// S089 and T140 (B-125-text-panes AC-10): each indent and a tab stop move
+/// the text.
+#[test]
+fn s089_t140_the_indents_and_a_tab_stop_move_the_text() {
+    use desk_model::{Alignment, ParaAttrs, TabStop, TabStops};
+    crate::with_gtk(|| {
+        with_words("I\tl", |editor, surface, _| {
+            let set = |attrs| {
+                changes(editor, surface, || {
+                    editor.set_paragraph_attrs("Set", &attrs)
+                })
+            };
+            let ten = Some(Length::from_points(10));
+            set(ParaAttrs {
+                first_line_indent: ten,
+                ..ParaAttrs::default()
+            });
+            set(ParaAttrs {
+                left_indent: ten,
+                ..ParaAttrs::default()
+            });
+            let stop = TabStop::left(Length::from_points(90));
+            set(ParaAttrs {
+                tab_stops: Some(TabStops::new([stop])),
+                ..ParaAttrs::default()
+            });
+            set(ParaAttrs {
+                alignment: Some(Alignment::Right),
+                ..ParaAttrs::default()
+            });
+            set(ParaAttrs {
+                right_indent: ten,
+                ..ParaAttrs::default()
+            });
         });
     });
 }

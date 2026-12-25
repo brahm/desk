@@ -6,7 +6,7 @@
 use desk_layout::{DocumentLayout, Page, PlacedBlock, PlacedLine, PlacedObject};
 pub use desk_model::chart::PathOp;
 use desk_model::{
-    BorderSides, BorderStyle, LineColor, LineStyle, NodeId, ObjectKind, Picture, Rgba, Shape, Wrap,
+    BorderStyle, LineColor, LineStyle, NodeId, ObjectKind, Picture, Rgba, Shape, Wrap,
 };
 use desk_text::FontData;
 
@@ -497,6 +497,10 @@ impl DisplayList {
     ) {
         let list = self;
         let (lines, paths): (Vec<&PlacedLine>, Vec<_>) = lines.unzip();
+        let blocks = PlacedBlock::of_lines(&lines);
+        for block in &blocks {
+            list.block_background(block);
+        }
         let mut fills: Vec<_> = lines
             .iter()
             .map(|p| {
@@ -656,81 +660,130 @@ impl DisplayList {
                 }
             }
         }
+        for block in &blocks {
+            list.block_border(block);
+        }
     }
 
     /// The background of a paragraph: behind its lines, from margin to
-    /// margin, and up to the line of a border around it (FMT-20).
+    /// margin, and up to the lines of a border that has one on a side
+    /// (FMT-20).
     fn block_background(&mut self, block: &PlacedBlock) {
         let Some(color) = block.background else {
             return;
         };
         let border = &block.border;
-        let inset = if border.sides == BorderSides::Box {
-            border.offset.to_pt() as f32
-        } else {
-            0.0
+        let sides = border.sides;
+        let inset = |on: bool| {
+            if on && (sides.left || sides.right) {
+                border.offset.to_pt() as f32
+            } else {
+                0.0
+            }
         };
-        let top = block.text_top - if block.first { inset } else { 0.0 };
-        let bottom = block.text_bottom + if block.last { inset } else { 0.0 };
-        self.items.push(Item::Rect {
-            x: block.left - inset,
-            y: top,
-            width: block.right - block.left + 2.0 * inset,
-            height: bottom - top,
-            color,
+        let x = block.left - inset(sides.left);
+        let y = block.text_top - inset(sides.above && block.first);
+        let width = block.right + inset(sides.right) - x;
+        let height = block.text_bottom + inset(sides.below && block.last) - y;
+        // Under the inner side of the line.
+        let radius = (border.radius() - border.width.to_pt() as f32 / 2.0).max(0.0);
+        if radius <= 0.0 {
+            self.items.push(Item::Rect {
+                x,
+                y,
+                width,
+                height,
+                color,
+            });
+            return;
+        }
+        let round = |on: bool| if on { radius } else { 0.0 };
+        let (top, bottom) = (round(block.first), round(block.last));
+        self.items.push(Item::Path {
+            path: rounded(
+                &[
+                    (x, y, top),
+                    (x + width, y, top),
+                    (x + width, y + height, bottom),
+                    (x, y + height, bottom),
+                ],
+                true,
+            ),
+            fill: Some(Paint::Color(color)),
+            stroke: None,
         });
     }
 
-    /// The rules and border of a paragraph (FMT-21). As Pages draws them, a
-    /// rule spans the text column, its edge nearer the text on a whole
-    /// point, and a border stands out of the column by the offset.
+    /// The lines around a paragraph (FMT-21). As Pages draws them, a rule
+    /// spans the text column, its edge nearer the text on a whole point,
+    /// and a line on a side stands out of the column by the offset. Lines
+    /// that meet are drawn as one.
     fn block_border(&mut self, block: &PlacedBlock) {
         let border = &block.border;
-        if border.sides == BorderSides::None {
-            return;
-        }
+        let sides = border.sides;
         let width = border.width.to_pt() as f32;
         let offset = border.offset.to_pt() as f32;
-        let dashes: Vec<f32> = border
-            .style
-            .dashes(f64::from(width))
-            .into_iter()
-            .map(|d| d as f32)
-            .collect();
-        let above = block.first && border.sides.above();
-        let below = block.last && border.sides.below();
-        let top = block.top.round() + width / 2.0;
-        let bottom = (block.text_bottom + offset).round() + width / 2.0;
-        let mut stroke = |points: Vec<(f32, f32)>, closed: bool| {
-            self.items.push(Item::Stroke {
-                points,
-                closed,
-                width,
-                color: border.color,
-                dashes: dashes.clone(),
-            });
+        let above = block.first && sides.above;
+        let below = block.last && sides.below;
+        let out = |on: bool| if on { offset + width / 2.0 } else { 0.0 };
+        let x0 = block.left - out(sides.left);
+        let x1 = block.right + out(sides.right);
+        let y0 = if above {
+            block.top.round() + width / 2.0
+        } else {
+            block.top
         };
-        if border.sides != BorderSides::Box {
-            if above {
-                stroke(vec![(block.left, top), (block.right, top)], false);
+        let y1 = if below {
+            (block.text_bottom + offset).round() + width / 2.0
+        } else {
+            block.bottom
+        };
+        let radius = border.radius();
+        // Clockwise, each from its first corner to that of the next.
+        let corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)];
+        let drawn = [above, sides.right, below, sides.left];
+        let closed = drawn == [true; 4];
+        for first in 0..4 {
+            if !drawn[first] || (closed && first > 0) || (!closed && drawn[(first + 3) % 4]) {
+                continue;
             }
-            if below {
-                stroke(vec![(block.left, bottom), (block.right, bottom)], false);
+            let count = (0..4).take_while(|side| drawn[(first + side) % 4]).count();
+            let ends = if closed { 4 } else { count + 1 };
+            let mut points: Vec<_> = (0..ends)
+                .map(|corner| corners[(first + corner) % 4])
+                .collect();
+            // The dashes of a rule start at the left, or at the top.
+            if points[0] > points[1] && count == 1 {
+                points.reverse();
             }
-            return;
-        }
-        let x0 = block.left - offset - width / 2.0;
-        let x1 = block.right + offset + width / 2.0;
-        let y0 = if above { top } else { block.top };
-        let y1 = if below { bottom } else { block.bottom };
-        match (above, below) {
-            (true, true) => stroke(vec![(x0, y0), (x1, y0), (x1, y1), (x0, y1)], true),
-            (true, false) => stroke(vec![(x0, y1), (x0, y0), (x1, y0), (x1, y1)], false),
-            (false, true) => stroke(vec![(x0, y0), (x0, y1), (x1, y1), (x1, y0)], false),
-            (false, false) => {
-                stroke(vec![(x0, y0), (x0, y1)], false);
-                stroke(vec![(x1, y0), (x1, y1)], false);
-            }
+            let dashes: Vec<f32> = border
+                .style
+                .dashes(f64::from(width))
+                .into_iter()
+                .map(|d| d as f32)
+                .collect();
+            self.items.push(if radius > 0.0 {
+                let points: Vec<_> = points.into_iter().map(|(x, y)| (x, y, radius)).collect();
+                Item::Path {
+                    path: rounded(&points, closed),
+                    fill: None,
+                    stroke: Some(PathStroke {
+                        width,
+                        color: border.color,
+                        dashes,
+                        brush: None,
+                        round: false,
+                    }),
+                }
+            } else {
+                Item::Stroke {
+                    points,
+                    closed,
+                    width,
+                    color: border.color,
+                    dashes,
+                }
+            });
         }
     }
 
@@ -742,6 +795,44 @@ impl DisplayList {
             .map(|page| Self::from_page(layout, page))
             .collect()
     }
+}
+
+/// A line through upright or level points, each a corner as round as its
+/// radius, or as half of the shorter side at it. The ends of an open line
+/// are no corners.
+fn rounded(points: &[(f32, f32, f32)], closed: bool) -> Vec<PathOp> {
+    // How far from its corner a quarter of a circle has its control points.
+    const QUARTER: f32 = 1.0 - 0.552_284_8;
+    let count = points.len();
+    let mut path = Vec::with_capacity(2 * count + 1);
+    for (i, &(x, y, radius)) in points.iter().enumerate() {
+        let end = !closed && (i == 0 || i + 1 == count);
+        let (before, after) = (points[(i + count - 1) % count], points[(i + 1) % count]);
+        let toward = |(to_x, to_y, _): (f32, f32, f32), far: f32| {
+            let length = (to_x - x).hypot(to_y - y).max(f32::EPSILON);
+            let part = radius.min(length / 2.0) * far / length;
+            (x + (to_x - x) * part, y + (to_y - y) * part)
+        };
+        let line = |x, y| {
+            if i == 0 {
+                PathOp::Move(x, y)
+            } else {
+                PathOp::Line(x, y)
+            }
+        };
+        if end || radius <= 0.0 {
+            path.push(line(x, y));
+            continue;
+        }
+        let (from, to) = (toward(before, 1.0), toward(after, 1.0));
+        let (a, b) = (toward(before, QUARTER), toward(after, QUARTER));
+        path.push(line(from.0, from.1));
+        path.push(PathOp::Curve(a.0, a.1, b.0, b.1, to.0, to.1));
+    }
+    if closed {
+        path.push(PathOp::Close);
+    }
+    path
 }
 
 /// The items as part of the elements of `path`, or as they are when there

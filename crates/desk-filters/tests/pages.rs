@@ -715,11 +715,11 @@ fn fmt_20_fmt_21_backgrounds_and_borders_are_read() {
     assert_eq!(
         sides,
         [
-            BorderSides::Above,
-            BorderSides::Below,
-            BorderSides::AboveAndBelow,
-            BorderSides::Box,
-            BorderSides::Below,
+            BorderSides::ABOVE,
+            BorderSides::BELOW,
+            BorderSides::ABOVE_AND_BELOW,
+            BorderSides::AROUND,
+            BorderSides::BELOW,
         ]
     );
     let dashed = formats[4].1.border;

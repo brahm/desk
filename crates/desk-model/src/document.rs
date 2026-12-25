@@ -1290,7 +1290,7 @@ impl Document {
             if let Some(color) = format.background {
                 add(color);
             }
-            if format.border.sides != crate::BorderSides::None {
+            if format.border.sides.any() {
                 add(format.border.color);
             }
         }

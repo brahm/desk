@@ -26,7 +26,8 @@ use desk_model::{
 use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
 use crate::pages::{
-    DocumentLayout, Footnotes, NOTE_RULE_BELOW, NOTE_SEPARATION, paginate_with_footnotes,
+    Around, DocumentLayout, Footnotes, NOTE_RULE_BELOW, NOTE_SEPARATION, paginate_with_footnotes,
+    rule_space,
 };
 
 /// The marks of the notes, by note.
@@ -362,12 +363,16 @@ impl NotePlan {
                             let Some(first) = laid.first() else {
                                 continue;
                             };
+                            let (above, below) = rule_space(&format.border);
+                            y += above;
+                            let around = Around::lines(format, width);
                             let dy = y - first.top;
-                            for line in &laid {
+                            for (n, line) in laid.iter().enumerate() {
                                 y = dy + line.top + line.height;
-                                lines.push((line.clone(), dy));
+                                lines.push((line.clone(), dy, around(n, laid.len())));
                                 part.push(i);
                             }
+                            y += below;
                             y += format.space_after.to_pt() as f32
                                 * f32::from(u8::from(i + 1 < texts.len()));
                         }

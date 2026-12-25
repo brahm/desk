@@ -88,6 +88,7 @@ mod optimize;
 mod outline_view;
 mod page_templates;
 mod page_templates_pane;
+mod paragraph_borders;
 mod password;
 mod picture_pane;
 mod preferences;

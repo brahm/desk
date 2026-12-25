@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Follow the mockup in the Style tab of a text (T133, S067) (#611)
+
+##### What this changes
+
+The Style tab of a text now follows its approved mockup on a page, a sheet and a slide.
+
+- The card on top has the name of the paragraph style, a `*` when the text overrides it, and Update.
+- Line Spacing has the kinds Lines, At Least, Exactly and Between. Before, only lines could be set.
+- Decrease Indent and Increase Indent are new, as buttons and as commands. They move an item of a list by a level, and another paragraph by a tab.
+- Outline draws a line around the letters with a style, a color and a width. The letters keep their fill, or have none with No Fill.
+- A gradient has buttons for Down and Right, and a row to reverse its colors.
+- Start Case set Title Case. It sets Start Case now, with a test that failed first.
+
+##### Inventory rows and decisions
+
+- S067 is done. T133, T140 and S088 stay started until the other tabs are ready.
+- The criteria are AC-1 to AC-9 of the new `docs/specs/B-125-text-panes.md`. This is the first pull request of part 5 of phase C3.
+- C3 started before C2 closed, because C2 waits for two readings on the Mac.
+
+##### Decisions assumed
+
+- D-180: a new outline is a solid black line of 1 point over the fill, an indent moves a paragraph by one default tab, and another kind of line spacing starts from the distance the lines have.
+
+##### How it was tested
+
+- New tests of the model cover the indents of lists, of a hanging line and of a text from right to left.
+- New tests on a page, a sheet and a slide cover the outline and the shadow as drawn, the kinds of spacing, the indents and the rows.
+- A new test of the file covers the outline in ODF.
+- All the widget tests of `desk-ui`, the tests of the files, the UI tests and the scenarios of the Writer pass.
+- Screenshots in English and in Portuguese were compared with mockups 10 and 403.
+
+##### Risk of merging
+
+- Low. A new attribute, `desk:text-outline`, goes in the files. A program that does not know it draws the plain outline of ODF, or the letters alone.
+
+##### Left undone
+
+- B-321: a filled outline in files of Word goes from C3 to C6, with the other work on the files of Office. Until then such a file keeps the letters without the line.
+- The indent commands have no key yet, as Ctrl+] and Ctrl+[ order the objects. The keys are part 9 of C3.
+- What iWork 16.0 starts an outline with, how far it indents and how it changes the kind of spacing are on the list for the next reading on the Mac.
+
+##### Records updated
+
+- The specification, the decisions, the backlog, the inventory, the surveys, the extensions of ODF and the manuals of the Writer.
+
 #### Keep the links of boxes, cells and objects in the PDF (B-315) (#610)
 
 ##### What this changes

@@ -817,6 +817,21 @@ document.
   programs draw as a fine line around empty letters. They show the letters
   of a filled one without the line.
 
+### Text: the border of a paragraph
+
+The lines are the standard `fo:border-top`, `fo:border-bottom`,
+`fo:border-left` and `fo:border-right` of the paragraph properties, with
+`fo:padding-top` and the others for the offset.
+
+#### `desk:border-rounded`
+
+- Feature: the rounded corners of a border around a paragraph
+  (B-125-text-panes AC-15).
+- On: the `style:paragraph-properties` that have the border.
+- Value: `true` or `false`; `false` when absent. It is written only when
+  the corners are rounded.
+- Fallback: other programs draw the border with square corners.
+
 ### Text: drop caps (`style:drop-cap`)
 
 The drop cap is the standard `style:drop-cap` of the paragraph

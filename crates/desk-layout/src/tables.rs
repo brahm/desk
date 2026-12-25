@@ -266,6 +266,7 @@ fn text_lines_in(
                 index: n,
                 origin: (0.0, y - first_top),
                 line,
+                around: None,
             });
         }
         y = bottom;
