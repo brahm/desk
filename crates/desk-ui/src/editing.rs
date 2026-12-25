@@ -46,6 +46,7 @@ mod equations;
 mod fields;
 mod find;
 mod gallery;
+mod growing;
 mod guides;
 mod handles;
 mod keyboard;
@@ -1048,8 +1049,13 @@ impl TextEditor {
         self.state.borrow_mut().merge_preview = None;
         self.keep_cells_in_table();
         if !self.sync_story() {
-            let mut state = self.state.borrow_mut();
+            let mut guard = self.state.borrow_mut();
+            let state = &mut *guard;
+            let before = growing::heights(&state.layout);
             state.layout = state.lay_out(state.editor.document());
+            if growing::grow(&mut state.editor, &before, &state.layout) {
+                state.layout = state.lay_out(state.editor.document());
+            }
         }
         if self.story().is_some_and(|story| !self.story_exists(story)) {
             self.leave_story(None);

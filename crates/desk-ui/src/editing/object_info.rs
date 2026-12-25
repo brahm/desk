@@ -40,6 +40,8 @@ pub struct ObjectInfo {
     pub turns: bool,
     /// Whether some of the objects can be turned to an angle.
     pub rotates: bool,
+    /// Whether the height of every selected object follows its text.
+    pub grows: bool,
     /// The measures of the selected objects.
     pub measures: Measures,
 }
@@ -296,6 +298,12 @@ impl TextEditor {
             measures.proportions = Some(false);
             measures.chooses_proportions = false;
         }
+        // Nor does a box whose height follows its text.
+        let grows = selected.iter().all(|(o, _)| document.grows(o));
+        if grows {
+            measures.proportions = Some(false);
+            measures.chooses_proportions = false;
+        }
         Some(ObjectInfo {
             frame,
             count: state.objects.len(),
@@ -308,6 +316,7 @@ impl TextEditor {
             all_locked: selected.iter().all(|(o, _)| o.locked),
             turns: selected.iter().any(|(o, _)| o.kind.turns()),
             rotates: selected.iter().any(|(o, _)| o.kind.rotates()),
+            grows,
             measures,
             styles,
             object,

@@ -4350,6 +4350,39 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Take less memory for each paragraph (B-320) (#608)
+
+##### What this changes
+
+- A paragraph of one run took 26 KB of memory. It now takes under 4 KB.
+- The list of its runs was an `imbl::Vector`, which makes room for 64 runs at once. It is now a shared block of the size it needs.
+- Nothing else changes for the user. An edit already built the list again, so typing costs the same.
+
+##### Inventory rows and decisions
+
+- B-320, opened and closed here. The tests of the C3 parts found it, when the system stopped a test of hostile files that took 11 GB. It takes 536 MB now.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test makes 50,000 paragraphs in a process of its own and measures the memory. It failed before the change, with 26,569 bytes for each.
+- The unit and widget tests of the changed crates pass, those of every file format too, and the test of random actions in the three apps.
+
+##### Risk of merging
+
+- Low. The type is private to the paragraph, and no other code changed.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The backlog.
+
 #### Test the keys and bring the fields to the three surfaces (T147, S063) (#607)
 
 ##### What this changes

@@ -554,7 +554,7 @@ NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	
 NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	-	planned	rule	-	-
 NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-0520	Format: shape	Arrange: the same as the table, with Rotate active	-	In	NOBJ-12 T172	mapped	C2	The same tab, with Rotate on	same	test	-	B-124 AC-7
-NS-0521	Format: text box	Two handles, left and right: the height follows the text	-	In	NOBJ-02 T132	mapped	C3	-	planned	rule	-	-
+NS-0521	Format: text box	Two handles, left and right: the height follows the text	-	In	NOBJ-02 T132	mapped	C3	A handle on the left and on the right, and the height follows the text	same	test	-	B-169 AC-30, AC-31
 NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	-	planned	rule	-	-
 NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
@@ -1385,7 +1385,7 @@ NS-1311	Guide: charts	Add a legend, gridlines, and other markings	-	In	NGRF-11 N
 NS-1312	Guide: charts	Change the look of chart text and labels	-	In	NGRF-11 NGRF-14 NXVI-55 T122 T123	added	C5	-	planned	rule	-	-
 NS-1313	Guide: charts	Add a chart border and background	-	In	NXVI-49 T131	added	C5	-	planned	rule	-	-
 NS-1314	Guide: charts	Use chart styles	-	In	NMOD-03 NXVI-48 T127	added	C5	-	planned	rule	-	-
-NS-1315	Guide: text	Select text; Add text; Copy and paste text	-	In	NOBJ-01 NOBJ-02 T132	mapped	C3	-	planned	rule	-	-
+NS-1315	Guide: text	Select text; Add text; Copy and paste text	-	In	NOBJ-01 NOBJ-02 T132	mapped	C3	A text box, its keys, and copy and paste in it	same	test	-	B-169 AC-27, AC-30
 NS-1316	Guide: text	Use dictation to enter text	-	Out	T150	-	-	-	out	rule	-	-
 NS-1317	Guide: text	Use accents and special characters	-	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
 NS-1318	Guide: text	Format a spreadsheet for another language	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
