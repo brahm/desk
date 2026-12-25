@@ -321,21 +321,24 @@ impl<T: CellText> Table<T> {
             }
             whole = whole.union(m);
         }
+        let look = &self.cell(whole.row, whole.col).style;
         let mut row_texts = Vec::new();
         let mut first_value: Option<Content<T>> = None;
         for r in whole.row..whole.row_end() {
             let mut parts = Vec::new();
             for c in whole.col..whole.col_end() {
-                match &self.cell(r, c).content {
-                    Content::Empty => {}
-                    Content::Text(t) => parts.push(t.clone()),
+                let cell = self.cell(r, c);
+                let text = match &cell.content {
+                    Content::Empty => continue,
+                    Content::Text(t) => t.clone(),
                     other => {
                         if first_value.is_none() {
                             first_value = Some(other.clone());
                         }
-                        parts.push(T::from_plain(&self.source_text(r, c, locale)));
+                        T::from_plain(&self.source_text(r, c, locale))
                     }
-                }
+                };
+                parts.push(text.in_look(&cell.style, look, self));
             }
             if !parts.is_empty() {
                 row_texts.push(T::join(&parts, true));
@@ -589,7 +592,7 @@ enum Step {
     Named(usize, i64),
 }
 
-fn number_of<T>(cell: &Cell<T>) -> f64 {
+fn number_of<T: CellText>(cell: &Cell<T>) -> f64 {
     match &cell.content {
         Content::Number(n) | Content::Date(n) | Content::Duration(n) => n.0,
         _ => 0.0,

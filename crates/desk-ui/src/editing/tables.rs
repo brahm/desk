@@ -15,10 +15,8 @@
 use std::sync::Arc;
 
 use desk_model::chart::{Chart, ChartKind};
-use desk_model::table::{
-    Area, BorderSet, CellRef, CellStyle, FillDirection, Format, Landing, Locale, Step, TextStyle,
-};
-use desk_model::{Document, NodeId, Object, ObjectKind, Table, Wrap};
+use desk_model::table::{Area, BorderSet, CellRef, FillDirection, Format, Landing, Locale, Step};
+use desk_model::{CellStyle, Document, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
@@ -140,6 +138,51 @@ fn typed_link(text: &str) -> Option<Arc<str>> {
     let text = text.trim();
     let (range, link) = super::links::typed_link(text, &crate::preferences::get())?;
     (range == (0..text.len())).then(|| link.into())
+}
+
+impl super::State {
+    /// The cells selected of an object that is a table, or all of them when
+    /// none is.
+    pub(super) fn cells_of(&self, object: &Object) -> Option<Area> {
+        let ObjectKind::Table(table) = &object.kind else {
+            return None;
+        };
+        let whole = Area {
+            row: 0,
+            col: 0,
+            rows: table.rows(),
+            cols: table.cols(),
+        };
+        let cells = self.cells.filter(|cells| cells.id == object.id);
+        Some(cells.map_or(whole, |cells| cells.area(table)))
+    }
+}
+
+/// Changes a table by its text, whose frame then takes the size that the
+/// table has with it.
+pub(super) fn fitting<T>(
+    edit: &mut desk_model::Edit,
+    id: NodeId,
+    change: impl FnOnce(&mut desk_model::Edit) -> Result<T, desk_model::ModelError>,
+) -> Result<T, desk_model::ModelError> {
+    let value = change(edit)?;
+    let document = edit.document();
+    let Some(mut object) = document.objects().get(id).cloned() else {
+        return Ok(value);
+    };
+    let ObjectKind::Table(table) = &object.kind else {
+        return Ok(value);
+    };
+    let (old, (width, height)) = (object.frame, size_in(document, table));
+    object.frame.width = desk_model::Length::from_pt(width);
+    object.frame.height = desk_model::Length::from_pt(height);
+    if object.frame != old {
+        edit.untracked(|edit| edit.replace_object(object))?;
+        if crate::preferences::get().move_objects_aside {
+            edit.move_aside(id, old)?;
+        }
+    }
+    Ok(value)
 }
 
 /// The size a table takes on the pages of a document, in points.
@@ -281,19 +324,11 @@ impl TextEditor {
             return None;
         };
         let object = state.editor.document().objects().get(id)?;
-        let ObjectKind::Table(table) = &object.kind else {
-            return None;
-        };
-        let area = match state.cells.filter(|c| c.id == id) {
-            Some(cells) => cells.area(table),
-            None => Area {
-                row: 0,
-                col: 0,
-                rows: table.rows(),
-                cols: table.cols(),
-            },
-        };
-        Some((table.clone(), area))
+        let area = state.cells_of(object)?;
+        match &object.kind {
+            ObjectKind::Table(table) => Some((table.clone(), area)),
+            _ => None,
+        }
     }
 
     /// The selected chart.
@@ -607,11 +642,6 @@ impl TextEditor {
     /// Sets the look of the selected cells.
     pub fn set_cell_style(&self, name: &str, mut change: impl FnMut(&mut CellStyle)) {
         self.change_cells(name, |cell| change(&mut cell.style));
-    }
-
-    /// Sets the formatting of the text of the selected cells.
-    pub fn set_cell_text(&self, name: &str, mut change: impl FnMut(&mut TextStyle)) {
-        self.change_cells(name, |cell| change(&mut cell.style.text));
     }
 
     /// Sets the borders of the selected cells (TAB-25).

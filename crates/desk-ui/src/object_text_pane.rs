@@ -67,6 +67,37 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
     ("format-justify-fill-symbolic", "justify", n_("Justify")),
 ];
 
+/// The buttons of the alignments, those of text and then `more`, which run
+/// `win.align`.
+pub(crate) fn alignment_buttons(more: &[(&str, &str, &str)]) -> gtk::Box {
+    let buttons = gtk::Box::builder()
+        .spacing(2)
+        .valign(gtk::Align::Center)
+        .build();
+    for (icon, target, name) in ALIGNMENTS.iter().chain(more) {
+        let button = gtk::ToggleButton::builder()
+            .icon_name(*icon)
+            .tooltip_text(tr(name))
+            .build();
+        labelled(&button, &tr(name));
+        button.set_action_name(Some("win.align"));
+        button.set_action_target_value(Some(&target.to_variant()));
+        buttons.append(&button);
+    }
+    buttons
+}
+
+/// The row of the two buttons of the indent.
+pub(crate) fn indent_row() -> impl rows::Row {
+    rows::buttons(
+        &tr("Indent"),
+        &[
+            ("format-indent-less-symbolic", "win.decrease-indent"),
+            ("format-indent-more-symbolic", "win.increase-indent"),
+        ],
+    )
+}
+
 /// The Font and Alignment groups of the Text tab of an object.
 pub struct ObjectTextGroups {
     font: rows::Group,
@@ -81,7 +112,7 @@ pub struct ObjectTextGroups {
     /// The family whose faces `typeface` lists, and those faces.
     faces: RefCell<(String, Vec<Face>)>,
     size: rows::SpinRow,
-    /// The Advanced Options, hidden until rows go in.
+    /// The Advanced Options, hidden for the text of a shape.
     advanced: rows::ExpanderRow,
     color: gtk::ColorDialogButton,
     color_row: rows::ActionRow,
@@ -191,18 +222,8 @@ impl ObjectTextGroups {
             .spacing(2)
             .valign(gtk::Align::Center)
             .build();
-        let alignments = gtk::Box::builder().spacing(2).build();
+        let alignments = alignment_buttons(&[]);
         directed.append(&alignments);
-        for (icon, target, name) in ALIGNMENTS {
-            let button = gtk::ToggleButton::builder()
-                .icon_name(icon)
-                .tooltip_text(tr(name))
-                .build();
-            labelled(&button, &tr(name));
-            button.set_action_name(Some("win.align"));
-            button.set_action_target_value(Some(&target.to_variant()));
-            alignments.append(&button);
-        }
         // The direction of the paragraph, beside the alignments as in
         // Pages 15.4, and always there, as GNOME shows it (W071, D-022).
         // The way of the letters keeps its picture in vertical text.
@@ -216,13 +237,7 @@ impl ObjectTextGroups {
         let horizontal = rows::ActionRow::builder().title(tr("Horizontal")).build();
         horizontal.add_suffix(&directed);
         alignment.add(&horizontal);
-        alignment.add(&rows::buttons(
-            &tr("Indent"),
-            &[
-                ("format-indent-less-symbolic", "win.decrease-indent"),
-                ("format-indent-more-symbolic", "win.increase-indent"),
-            ],
-        ));
+        alignment.add(&indent_row());
 
         let this = Rc::new(Self {
             font,
@@ -361,11 +376,14 @@ impl ObjectTextGroups {
         &self.family
     }
 
-    /// Puts a row in the Advanced Options of the Font group, and shows
-    /// them.
+    /// Puts a row in the Advanced Options of the Font group.
     pub fn add_advanced(&self, row: &dyn rows::Row) {
         self.advanced.add_row(row);
-        self.advanced.set_visible(true);
+    }
+
+    /// Shows the Advanced Options, which are hidden at first.
+    pub fn show_advanced(&self, on: bool) {
+        self.advanced.set_visible(on);
     }
 
     /// The button of the Colors popover of the text color, which

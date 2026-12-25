@@ -1827,7 +1827,10 @@ fn tab_04_14_21_28_the_tables_of_pages_09_keep_their_styles_formats_and_rules() 
     assert_eq!(look.style.body_fill, None);
     assert_eq!(look.style.font_size, 12_000);
     let header = &look.cell(0, 0).style;
-    assert!(header.text.bold);
+    assert_eq!(
+        header.text.letters().weight,
+        Some(desk_model::FontWeight::BOLD)
+    );
     assert_eq!(header.h_align, HAlign::Center);
     assert_eq!(header.fill, None);
     // The gradient of the third header cell, and its lines of 3 points

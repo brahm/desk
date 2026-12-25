@@ -24,8 +24,8 @@ use std::io::{Cursor, Write as _};
 use desk_model::table::Content;
 use desk_model::{
     Alignment, Baseline, CELL_STYLE, Capitalization, ChangeKind, CharAttrs, CharFormat, Document,
-    Field, LineSpacing, LineStyle, NodeId, ObjectKind, ParaAttrs, Paragraph, PictureFormat, Start,
-    StyleId,
+    Field, LineSpacing, LineStyle, NodeId, ObjectKind, Paragraph, PictureFormat, Start, StyleId,
+    Styles, spread,
 };
 
 use crate::cells;
@@ -284,7 +284,9 @@ fn para_css(format: &desk_model::ParaFormat) -> String {
         css.push_str("direction:rtl;");
     }
     css.push_str(match format.alignment {
-        Alignment::Left | Alignment::Auto => "text-align:left;",
+        // Where the text around it stands, as in a cell of a table.
+        Alignment::Auto => "",
+        Alignment::Left => "text-align:left;",
         Alignment::Center => "text-align:center;",
         Alignment::Right => "text-align:right;",
         Alignment::Justify => "text-align:justify;",
@@ -546,6 +548,9 @@ impl<'a> Book<'a> {
         } else {
             "<table>\n"
         });
+        let (lines, letters) = desk_model::table_look(&t.style, t.options.right_to_left);
+        let styles = document.styles().with_cell_look(lines, letters);
+        let base = styles.resolve_character(CELL_STYLE, None, &CharAttrs::default());
         for r in 0..t.rows() {
             out.push_str("<tr>");
             for c in 0..t.cols() {
@@ -558,22 +563,13 @@ impl<'a> Book<'a> {
                 let header = r < t.header_rows() || c < t.header_cols();
                 let tag = if header { "th" } else { "td" };
                 let mut css = String::new();
-                let text = &style.text;
-                if let Some(size) = text.size {
-                    let _ = write!(
-                        css,
-                        "font-size:{};",
-                        css::points(desk_model::Length::from_pt(f64::from(size) / 1000.0))
-                    );
-                }
-                if text.bold {
-                    css.push_str("font-weight:bold;");
-                }
-                if text.italic {
-                    css.push_str("font-style:italic;");
-                }
-                if let Some(color) = text.color {
-                    let _ = write!(css, "color:#{:02x}{:02x}{:02x};", color.r, color.g, color.b);
+                let look = cells::cell_look(t, r, c);
+                // More than letters goes on the paragraphs of the cell.
+                let letters_only = style.text.is_of_letters();
+                if letters_only {
+                    let letters = style.text.letters();
+                    let format = styles.resolve_character(CELL_STYLE, None, letters);
+                    css.push_str(&char_css(&format, &base));
                 }
                 let fill = match &style.fill {
                     Some(desk_table::CellFill::Color(c)) => Some(*c),
@@ -588,16 +584,17 @@ impl<'a> Book<'a> {
                     );
                 }
                 let shown = t.shown(&values, r, c, &locale);
-                css.push_str(match style.h_align {
+                let stands = styles.resolve_paragraph(look.style(), look.attrs());
+                css.push_str(match stands.alignment {
                     // Numbers end where the text of the cell would end,
                     // as Desk lays them out; the cells of a table from
                     // right to left read from right to left (W139).
-                    desk_table::HAlign::Auto if shown.numeric => "text-align:end;",
-                    desk_table::HAlign::Auto => "",
-                    desk_table::HAlign::Left => "text-align:left;",
-                    desk_table::HAlign::Center => "text-align:center;",
-                    desk_table::HAlign::Right => "text-align:right;",
-                    desk_table::HAlign::Justify => "text-align:justify;",
+                    Alignment::Auto if shown.numeric => "text-align:end;",
+                    Alignment::Auto => "",
+                    Alignment::Left => "text-align:left;",
+                    Alignment::Center => "text-align:center;",
+                    Alignment::Right => "text-align:right;",
+                    Alignment::Justify => "text-align:justify;",
                 });
                 let _ = write!(out, "<{tag}");
                 if span.cols > 1 {
@@ -611,8 +608,16 @@ impl<'a> Book<'a> {
                 }
                 out.push('>');
                 let lines = match &cell.content {
-                    Content::Text(text) if !text.is_plain() => {
-                        self.cell_text(&text.paragraphs(), cells::cell_look(t, r, c), here)
+                    Content::Text(text) if !text.is_plain() && letters_only => {
+                        self.cell_text(&text.paragraphs(), &styles, here)
+                    }
+                    content if !letters_only && !shown.text.is_empty() => {
+                        let text = match content {
+                            Content::Text(text) => text.clone(),
+                            _ => shown.text.as_str().into(),
+                        };
+                        let text = spread(&look, &text.paragraphs(), Some(document.styles()));
+                        self.cell_text(&text, &styles, here)
                     }
                     _ => {
                         let lines: Vec<String> = shown.text.split('\n').map(escape).collect();
@@ -638,13 +643,7 @@ impl<'a> Book<'a> {
 
     /// The paragraphs of a cell with looks of their own (B-317), over the
     /// look that the cell has in the page.
-    fn cell_text(
-        &mut self,
-        paragraphs: &[Paragraph],
-        (look, letters): (ParaAttrs, CharAttrs),
-        here: usize,
-    ) -> String {
-        let styles = self.document.styles().with_cell_look(look, letters);
+    fn cell_text(&mut self, paragraphs: &[Paragraph], styles: &Styles, here: usize) -> String {
         let mut html = String::new();
         for paragraph in paragraphs {
             let own = |css: &str| format!("<p style=\"{}\">", escape(css));

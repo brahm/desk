@@ -52,7 +52,10 @@ mod autocorrect;
 mod balloon;
 mod captions;
 pub use captions::{CAPTION_STYLE, Caption, Captions};
-pub use cell_text::{CELL_STYLE, RichText};
+pub use cell_text::{
+    CELL_STYLE, CellLook, CellStyle, RichText, cell_sample, gather, set_cell_sample, shared_look,
+    spread, table_look,
+};
 pub use combine::{Combine, MAX_SHAPE_PARTS};
 pub use drawing::{
     ANIMATION_DURATION, Drawing, DrawingAnimation, DrawingStroke, DrawingTool, FramedStrokes,

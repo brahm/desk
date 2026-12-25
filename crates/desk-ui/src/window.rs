@@ -2295,6 +2295,7 @@ impl DocumentWindow {
             // flag of the edits once a long selection makes typing slow.
             text_overrides: state.objects == 0 && editor.overrides().text,
             object_text: editor.selected_objects_have_text(),
+            cells_look: editor.formats_cells(),
             indented: editor.can_outdent(),
             box_text: matches!(editor.story(), Some(desk_model::Story::TextBox(_))),
             mixed: editor.different_kinds().is_some(),

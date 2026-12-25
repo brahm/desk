@@ -219,24 +219,22 @@ impl Paragraph {
         if self.style != crate::CELL_STYLE {
             return self.clone();
         }
-        let mut attrs = paragraph.clone();
+        let default = styles.default_paragraph();
+        let format = styles.resolve_paragraph(default, &ParaAttrs::default());
+        let mut attrs = paragraph.difference(&format);
         attrs.merge(&self.attrs);
+        let format = styles.resolve_character(default, None, &CharAttrs::default());
+        let letters = &letters.difference(&format);
         let runs = self.runs().map(|run| {
-            let mut attrs = letters.clone();
             // A character style is over the look of the paragraph.
-            for style in run.style.into_iter().flat_map(|id| styles.chain(id)) {
-                if let crate::Style::Character(style) = style {
-                    attrs.remove(&style.character);
-                }
-            }
+            let mut attrs = (run.style).map_or(letters.clone(), |id| styles.beside(id, letters));
             attrs.merge(&run.attrs);
             Run {
                 attrs,
                 ..run.clone()
             }
         });
-        Self::from_runs(self.id, styles.default_paragraph(), attrs, runs)
-            .unwrap_or_else(|_| self.clone())
+        Self::from_runs(self.id, default, attrs, runs).unwrap_or_else(|_| self.clone())
     }
 
     /// The same paragraph with attributes over its own.

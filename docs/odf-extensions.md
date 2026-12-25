@@ -699,6 +699,19 @@ document.
   1.3 holds them, and Desk reads them from there into the cell.
 - Versioning: as for `desk:chart`.
 
+#### `desk:paragraph-style-name`, `desk:text-style-name`
+
+- Feature: the look of a whole cell (B-317, D-210), which is a paragraph
+  style of the document, or none, with what is set over it for the
+  paragraphs and the letters of the cell.
+- On: `table:table-cell`. They are absent when the cell sets nothing.
+- Value: the names of a style of the family `paragraph` and of one of the
+  family `text`, automatic or common. The cell looks as a paragraph with
+  one span that names them.
+- Fallback: the standard style of the cell has the letters and the
+  alignment. When more than letters are set, each `text:p` of the cell
+  names the whole look too, and Desk takes it away again on reading.
+
 ### The tables of a sheet (`table:named-range`)
 
 #### `desk:table`, `desk:x`, `desk:y` and `desk:z-index`
@@ -853,6 +866,15 @@ document.
 The lines are the standard `fo:border-top`, `fo:border-bottom`,
 `fo:border-left` and `fo:border-right` of the paragraph properties, with
 `fo:padding-top` and the others for the offset.
+
+#### `desk:text-align`
+
+- Feature: a cell aligned by what it holds over a paragraph style that
+  says otherwise (B-317, D-210).
+- On: the `style:paragraph-properties` of the styles of the text of a cell.
+- Value: `auto`, the only one: text sits at the start of its direction and
+  numbers at the end.
+- Fallback: `fo:text-align`, the start of the direction.
 
 #### `desk:border-rounded`
 

@@ -1040,6 +1040,7 @@ fn para_attrs(p: &odf::ParagraphProperties, t: &odf::TextProperties) -> ParaAttr
     ParaAttrs {
         hyphenate: t.desk_hyphenate.or(t.hyphenate),
         alignment: p.align.map(|a| match a {
+            _ if p.align_auto => Alignment::Auto,
             odf::TextAlign::Start | odf::TextAlign::Left => Alignment::Left,
             odf::TextAlign::Center => Alignment::Center,
             odf::TextAlign::End | odf::TextAlign::Right => Alignment::Right,
@@ -1282,13 +1283,14 @@ fn paragraph_properties(a: &ParaAttrs, rtl: bool) -> odf::ParagraphProperties {
     };
     let mut p = odf::ParagraphProperties {
         align: a.alignment.map(|align| match align {
-            Alignment::Left | Alignment::Auto if rtl => odf::TextAlign::Left,
-            Alignment::Right if rtl => odf::TextAlign::Right,
+            Alignment::Left if rtl => odf::TextAlign::Left,
+            Alignment::Right | Alignment::Auto if rtl => odf::TextAlign::Right,
             Alignment::Left | Alignment::Auto => odf::TextAlign::Start,
             Alignment::Center => odf::TextAlign::Center,
             Alignment::Right => odf::TextAlign::End,
             Alignment::Justify => odf::TextAlign::Justify,
         }),
+        align_auto: a.alignment == Some(Alignment::Auto),
         writing_mode: a.direction.map(|d| match d {
             Direction::LeftToRight => odf::WritingMode::LrTb,
             Direction::RightToLeft => odf::WritingMode::RlTb,

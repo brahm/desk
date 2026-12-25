@@ -112,7 +112,7 @@ writer/14, tables/19 and slides/14):
   and the alignments change the cells selected in a table, in one step to
   undo. A mark is on when all of them have it. Ctrl+Alt+U, or Auto-Align Table
   Cell in Search Commands, aligns them by what they hold. It does nothing
-  outside a table. The rows of Cell Text say when the cells do not share a
+  outside a table. The rows of the Text tab say when the cells do not share a
   value, and a value chosen there goes to all of them. Cells hidden under
   merged ones do not count.
 - AC-28. Text typed or pasted over a selection has the style, the font and

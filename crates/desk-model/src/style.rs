@@ -424,6 +424,18 @@ impl Styles {
         styles
     }
 
+    /// The attributes that a character style leaves to what is under it, of
+    /// those that are there.
+    pub(crate) fn beside(&self, id: StyleId, under: &CharAttrs) -> CharAttrs {
+        let mut attrs = under.clone();
+        for style in self.chain(id) {
+            if let Style::Character(style) = style {
+                attrs.remove(&style.character);
+            }
+        }
+        attrs
+    }
+
     pub(crate) fn remove(&mut self, id: StyleId) -> Option<Style> {
         self.styles.remove(&id)
     }

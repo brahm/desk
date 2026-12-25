@@ -11,9 +11,9 @@ use std::sync::Arc;
 use desk_iwork::pages::{self as iwork, Drawable, DrawableKind, Place, ShapePath};
 use desk_iwork::sf::{StrokePattern, Value};
 use desk_model::{
-    Anchor, BorderStyle, Fill, Frame, GraphicStyle, Length, LineEnd, MAX_SHAPE_SIDES, NodeId,
-    Object, ObjectKind, Op, POLYGON_SCALE, PathPoint, Shape, Stroke, TextBox, VerticalAlignment,
-    Wrap,
+    Anchor, BorderStyle, Fill, FontWeight, Frame, GraphicStyle, Length, LineEnd, MAX_SHAPE_SIDES,
+    NodeId, Object, ObjectKind, Op, POLYGON_SCALE, PathPoint, Shape, Stroke, TextBox,
+    VerticalAlignment, Wrap,
 };
 
 use super::{Importer, rgba};
@@ -1212,31 +1212,32 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
                 });
             }
             let text = &look.text;
-            if let Some(name) = text.string("fontName").filter(|n| !n.is_empty()) {
-                let (family, weight, italic) = super::font_face(name);
-                style.text.bold = weight.is_bold();
-                style.text.italic = italic;
-                if Some(&family) != font.as_ref() {
-                    style.text.font = Some(family);
+            let bold = |on: bool| on.then_some(FontWeight::BOLD);
+            style.text.change_letters(|letters| {
+                if let Some(name) = text.string("fontName").filter(|n| !n.is_empty()) {
+                    let (family, weight, italic) = super::font_face(name);
+                    letters.weight = bold(weight.is_bold());
+                    letters.italic = italic.then_some(true);
+                    if Some(&family) != font.as_ref() {
+                        letters.font_family = Some(family.into());
+                    }
                 }
-            }
-            if let Some(bold) = text.number("bold") {
-                style.text.bold = bold != 0.0;
-            }
-            if let Some(italic) = text.number("italic") {
-                style.text.italic = italic != 0.0;
-            }
-            if let Some(s) = text.number("fontSize").filter(|s| *s > 0.0)
-                && Some(s) != size
-            {
-                style.text.size = Some((s * 1000.0).round() as u32);
-            }
-            if let Some(Value::Color(color)) = text.get("fontColor") {
-                let color = rgba(*color);
-                if color != desk_model::table::Rgba::rgb(0, 0, 0) {
-                    style.text.color = Some(color);
+                if let Some(on) = text.number("bold") {
+                    letters.weight = bold(on != 0.0);
                 }
-            }
+                if let Some(on) = text.number("italic") {
+                    letters.italic = (on != 0.0).then_some(true);
+                }
+                if let Some(s) = text.number("fontSize").filter(|s| *s > 0.0)
+                    && Some(s) != size
+                {
+                    letters.font_size = Some(Length::from_pt(s));
+                }
+                if let Some(Value::Color(color)) = text.get("fontColor") {
+                    let color = rgba(*color);
+                    letters.color = Some(color).filter(|color| *color != desk_model::Rgba::BLACK);
+                }
+            });
             style.h_align = match text.number("alignment").map(|a| a as i64) {
                 Some(0) => HAlign::Left,
                 Some(1) => HAlign::Right,

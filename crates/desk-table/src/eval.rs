@@ -264,7 +264,7 @@ impl Spills {
     }
 }
 
-struct Evaluator<'a, T> {
+struct Evaluator<'a, T: CellText> {
     table: &'a Table<T>,
     spills: &'a Spills,
     /// The rows and columns that the formulas ask for.

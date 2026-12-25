@@ -8,10 +8,10 @@
 
 use std::cell::RefCell;
 
-use desk_model::table::{Border, BorderSet, CellStyle};
+use desk_model::table::{Border, BorderSet};
 use desk_model::{
-    ChartStyle, CopiedStyle, GraphicStyle, Length, Object, ObjectKind, ObjectStyleKind, Position,
-    Story, StyleId, Table, TableLook, VerticalAlignment,
+    CellStyle, ChartStyle, CopiedStyle, GraphicStyle, Length, Object, ObjectKind, ObjectStyleKind,
+    Position, Story, StyleId, Table, TableLook, VerticalAlignment,
 };
 
 use super::TextEditor;
@@ -169,7 +169,9 @@ impl TextEditor {
             Some(Copied::Text(_)) if text => self.takes_styles(),
             Some(Copied::Object(look)) if text => look.text.is_some() && self.takes_styles(),
             Some(_) if text => false,
-            Some(Copied::Text(_)) => self.any_selected(Object::holds_text),
+            Some(Copied::Text(_)) => {
+                self.any_selected(|o| o.holds_text() || matches!(o.kind, ObjectKind::Table(_)))
+            }
             Some(Copied::Cell(_)) => self.in_cells(),
             Some(Copied::Table(_)) => self.table_selection().is_some() && !self.in_cells(),
             Some(Copied::Chart(_)) => self.selected_chart().is_some(),

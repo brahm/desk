@@ -7,8 +7,8 @@ B-324, B-325 and B-326.
 
 The reference is Numbers 16.0, by the readings of 24 and 25 December 2026
 and its guide, and [B-125-text-panes](B-125-text-panes.md) for what each
-control does. The pictures are `docs/mockups/tables/21` and its pane
-(D-205).
+control does. The pictures are `docs/mockups/tables/12` and those of the
+Text tab in `docs/mockups/panes` (D-205).
 
 ## What a cell holds
 
@@ -64,7 +64,8 @@ control does. The pictures are `docs/mockups/tables/21` and its pane
   look of the cells, and that of the letters inside that had one of their
   own for the same thing. A cell with part of its text in bold shows Bold
   as a mix, as a text box does. A paragraph style sets the whole look of the
-  cell, its alignment too.
+  cell, its alignment too. The tab is that of the mockup, with the effects
+  of letters in Advanced Options (D-210).
 - AC-14. With the whole table selected, the Text tab changes every cell
   (B-324).
 - AC-15. The keys of bold, italic and the others, the commands Fonts… and

@@ -1029,6 +1029,9 @@ fn paragraph_attrs(w: &mut Writer, p: &ParagraphProperties) {
     len(w, "fo:padding-bottom", p.padding_bottom);
     len(w, "fo:padding-left", p.padding_left);
     len(w, "fo:padding-right", p.padding_right);
+    if p.align_auto {
+        w.attr("desk:text-align", "auto");
+    }
     if let Some(rounded) = p.border_rounded {
         let value = if rounded { "true" } else { "false" };
         w.attr("desk:border-rounded", value);

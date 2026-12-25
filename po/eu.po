@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 14:40+0000\n"
+"POT-Creation-Date: 2026-12-25 18:44+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Basque\n"
@@ -49,7 +49,7 @@ msgstr "Zuria"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:166
-#: crates/desk-tables/src/main.rs:176 crates/desk-ui/src/formatting.rs:458
+#: crates/desk-tables/src/main.rs:176 crates/desk-ui/src/formatting.rs:466
 #: crates/desk-ui/src/inspector.rs:136 crates/desk-ui/src/inspector.rs:175
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
@@ -58,9 +58,9 @@ msgstr "Orria"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
 #: crates/desk-tables/src/main.rs:166 crates/desk-tables/src/main.rs:176
 #: crates/desk-ui/src/editing/sheets.rs:63
-#: crates/desk-ui/src/editing/tables.rs:354
-#: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/inspector.rs:126
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:252
+#: crates/desk-ui/src/editing/tables.rs:389
+#: crates/desk-ui/src/formatting.rs:490 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:254
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
 msgstr "Taula"
@@ -91,18 +91,18 @@ msgid "Tables and Charts"
 msgstr "Taulak eta diagramak"
 
 #: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:739
-#: crates/desk-ui/src/table_pane.rs:392 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/table_pane.rs:393 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "Taula-estiloak"
 
 #: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5953
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5954
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "Iruzkinak"
 
 #: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:5967
+#: crates/desk-ui/src/window.rs:5968
 msgid "Search Results"
 msgstr "Bilaketaren emaitzak"
 
@@ -171,7 +171,7 @@ msgstr "Aldatu orriaren izena"
 #: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
-#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:226
+#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:228
 #: crates/desk-ui/src/window/format_actions.rs:515
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -185,20 +185,20 @@ msgstr "Izena"
 #: crates/desk-ui/src/editing/links.rs:329
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
-#: crates/desk-ui/src/language_region.rs:432 crates/desk-ui/src/password.rs:72
+#: crates/desk-ui/src/language_region.rs:431 crates/desk-ui/src/password.rs:72
 #: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/record_dialog.rs:118
 #: crates/desk-ui/src/reduce.rs:630 crates/desk-ui/src/reduce.rs:666
 #: crates/desk-ui/src/styles_drawer.rs:608
 #: crates/desk-ui/src/styles_drawer.rs:663
 #: crates/desk-ui/src/styles_drawer.rs:796
 #: crates/desk-ui/src/styles_drawer.rs:869 crates/desk-ui/src/thumbnails.rs:788
-#: crates/desk-ui/src/window.rs:2481 crates/desk-ui/src/window.rs:2618
-#: crates/desk-ui/src/window.rs:2810 crates/desk-ui/src/window.rs:2962
-#: crates/desk-ui/src/window.rs:3001 crates/desk-ui/src/window.rs:3053
-#: crates/desk-ui/src/window.rs:3172 crates/desk-ui/src/window.rs:3234
-#: crates/desk-ui/src/window.rs:3572 crates/desk-ui/src/window.rs:3714
-#: crates/desk-ui/src/window.rs:3973 crates/desk-ui/src/window.rs:4220
-#: crates/desk-ui/src/window.rs:4274 crates/desk-ui/src/window.rs:5262
+#: crates/desk-ui/src/window.rs:2482 crates/desk-ui/src/window.rs:2619
+#: crates/desk-ui/src/window.rs:2811 crates/desk-ui/src/window.rs:2963
+#: crates/desk-ui/src/window.rs:3002 crates/desk-ui/src/window.rs:3054
+#: crates/desk-ui/src/window.rs:3173 crates/desk-ui/src/window.rs:3235
+#: crates/desk-ui/src/window.rs:3573 crates/desk-ui/src/window.rs:3715
+#: crates/desk-ui/src/window.rs:3974 crates/desk-ui/src/window.rs:4221
+#: crates/desk-ui/src/window.rs:4275 crates/desk-ui/src/window.rs:5263
 #: crates/desk-ui/src/window/format_actions.rs:521
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
@@ -206,7 +206,7 @@ msgid "_Cancel"
 msgstr "_Utzi"
 
 #: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:664
-#: crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window.rs:3174
 #: crates/desk-ui/src/window/format_actions.rs:522
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
@@ -304,7 +304,7 @@ msgid_plural "{n} cells"
 msgstr[0] "{n} gelaxka"
 msgstr[1] "{n} gelaxka"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:282
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:284
 #: crates/desk-ui/src/undo_names.rs:169
 msgid "Sort"
 msgstr "Ordenatu"
@@ -345,14 +345,14 @@ msgstr "Diagramak"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:321 crates/desk-ui/src/formatting.rs:528
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:549
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumentua"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:541
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:562
 msgid "Info"
 msgstr "Informazioa"
 
@@ -440,7 +440,7 @@ msgstr "O_rria"
 msgid "_Duplicate Sheet"
 msgstr "_Bikoiztu orria"
 
-#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1480
+#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1486
 msgid "Re_name…"
 msgstr "Aldat_u izena…"
 
@@ -453,12 +453,12 @@ msgid "Move _Right"
 msgstr "Eraman _eskuinera"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:1205 crates/desk-ui/src/commands.rs:1816
+#: crates/desk-ui/src/commands.rs:1211 crates/desk-ui/src/commands.rs:1821
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3235
-#: crates/desk-ui/src/window.rs:3974 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3236
+#: crates/desk-ui/src/window.rs:3975 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "Ez_abatu"
 
@@ -589,12 +589,12 @@ msgstr "Aukera_tu…"
 msgid "_Blank Sheet"
 msgstr "Orri _hutsa"
 
-#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:656
+#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:662
 msgid "_Duplicate"
 msgstr "B_ikoiztu"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:506 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:527 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Diagrama"
@@ -699,10 +699,9 @@ msgstr "Orrialdean geratu"
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:883
 #: crates/desk-ui/src/object_styles_pane.rs:471
-#: crates/desk-ui/src/object_text_pane.rs:434 crates/desk-ui/src/ready.rs:625
+#: crates/desk-ui/src/object_text_pane.rs:455 crates/desk-ui/src/ready.rs:625
 #: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:144
 #: crates/desk-ui/src/rows.rs:394 crates/desk-ui/src/rows/pane.rs:174
-#: crates/desk-ui/src/table_pane.rs:1039
 msgid "Different Values"
 msgstr "Balio desberdinak"
 
@@ -718,8 +717,8 @@ msgstr "Kurbatua"
 msgid "Corner"
 msgstr "Angeluduna"
 
-#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:347
-#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4545
+#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:355
+#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4546
 msgid "Arrange"
 msgstr "Antolatu"
 
@@ -853,8 +852,7 @@ msgstr "Testuarekin mugitzen da, karaktere bat bezala"
 
 #: crates/desk-ui/src/arrange_pane.rs:371 crates/desk-ui/src/format_pane.rs:50
 #: crates/desk-ui/src/preferences.rs:1121
-#: crates/desk-ui/src/spelling_page.rs:371 crates/desk-ui/src/table_pane.rs:28
-#: crates/desk-ui/src/table_pane.rs:352
+#: crates/desk-ui/src/spelling_page.rs:371 crates/desk-ui/src/table_pane.rs:27
 msgid "Automatic"
 msgstr "Automatikoa"
 
@@ -930,13 +928,13 @@ msgstr "Titulua eta epigrafea"
 #: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1201
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
-#: crates/desk-ui/src/table_pane.rs:229
+#: crates/desk-ui/src/table_pane.rs:231
 msgid "Title"
 msgstr "Izenburua"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:361
+#: crates/desk-ui/src/table_pane.rs:143
 msgid "Bottom"
 msgstr "Behean"
 
@@ -947,17 +945,17 @@ msgstr "Izenburuaren kokapena"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:361
+#: crates/desk-ui/src/table_pane.rs:141
 msgid "Top"
 msgstr "Goian"
 
 #: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:332
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
-#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:231
+#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:233
 msgid "Caption"
 msgstr "Oin-idazkia"
 
-#: crates/desk-ui/src/arrange_pane.rs:773 crates/desk-ui/src/tab_stops.rs:279
+#: crates/desk-ui/src/arrange_pane.rs:773 crates/desk-ui/src/tab_stops.rs:285
 #: crates/desk-ui/src/waveform.rs:56
 msgid "Position"
 msgstr "Kokapena"
@@ -991,27 +989,26 @@ msgstr "Goiburua"
 msgid "_Position"
 msgstr "_Kokapena"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1843
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1848
 msgid "_Alignment"
 msgstr "Lerroka_tzea"
 
-#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:254
+#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:256
 #: crates/desk-ui/src/paragraph_borders.rs:44
-#: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:353
+#: crates/desk-ui/src/tab_stops.rs:41
 msgid "Left"
 msgstr "Ezkerrean"
 
-#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1108
+#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1114
 #: crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
-#: crates/desk-ui/src/table_pane.rs:354
 msgid "Center"
 msgstr "Zentratuta"
 
 #: crates/desk-ui/src/auto_numbers.rs:59 crates/desk-ui/src/fill_rows.rs:212
-#: crates/desk-ui/src/formatting.rs:255
+#: crates/desk-ui/src/formatting.rs:257
 #: crates/desk-ui/src/paragraph_borders.rs:45
-#: crates/desk-ui/src/tab_stops.rs:43 crates/desk-ui/src/table_pane.rs:355
+#: crates/desk-ui/src/tab_stops.rs:43
 msgid "Right"
 msgstr "Eskuinean"
 
@@ -1166,8 +1163,8 @@ msgstr ""
 "txertatzeko."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2994
-#: crates/desk-ui/src/window.rs:3165
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2995
+#: crates/desk-ui/src/window.rs:3166
 msgid "_Name"
 msgstr "Ize_na"
 
@@ -1176,26 +1173,26 @@ msgid "Captured"
 msgstr "Harrapatua"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:143 crates/desk-ui/src/window.rs:4515
-#: crates/desk-ui/src/window.rs:4523 crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/function_browser.rs:143 crates/desk-ui/src/window.rs:4516
+#: crates/desk-ui/src/window.rs:4524 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "Txertatu"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1614
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1620
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6434
+#: crates/desk-ui/src/window.rs:6435
 msgid "Delete"
 msgstr "Ezabatu"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
 #: crates/desk-ui/src/lib.rs:226 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2638
-#: crates/desk-ui/src/window.rs:3868 crates/desk-ui/src/window.rs:5885
+#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2639
+#: crates/desk-ui/src/window.rs:3869 crates/desk-ui/src/window.rs:5886
 #: crates/desk-ui/src/window/format_actions.rs:544
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1253,12 +1250,12 @@ msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} paragrafo"
 msgstr[1] "{n} paragrafo"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:485
-#: crates/desk-ui/src/table_pane.rs:314
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:493
+#: crates/desk-ui/src/table_pane.rs:316
 msgid "Cell"
 msgstr "Gelaxka"
 
-#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:442
+#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:450
 msgid "Object"
 msgstr "Objektua"
 
@@ -1386,8 +1383,8 @@ msgid "Category Axis"
 msgstr "Kategorien ardatza"
 
 #: crates/desk-ui/src/chart_pane.rs:57
-#: crates/desk-ui/src/editing/object_looks.rs:214
-#: crates/desk-ui/src/editing/object_looks.rs:252
+#: crates/desk-ui/src/editing/object_looks.rs:212
+#: crates/desk-ui/src/editing/object_looks.rs:250
 #: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Lehenetsia"
@@ -1413,7 +1410,7 @@ msgstr "Testurak"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1493 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1519 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1423,7 +1420,7 @@ msgstr "Testurak"
 #: crates/desk-ui/src/styles_drawer.rs:1010
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:325 crates/desk-ui/src/window/slides.rs:411
+#: crates/desk-ui/src/table_pane.rs:326 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "Bat ere ez"
 
@@ -1477,7 +1474,7 @@ msgid "Fixed Value"
 msgstr "Balio finkoa"
 
 #: crates/desk-ui/src/chart_pane.rs:110 crates/desk-ui/src/chart_pane.rs:462
-#: crates/desk-ui/src/table_pane.rs:31
+#: crates/desk-ui/src/table_pane.rs:30
 msgid "Percentage"
 msgstr "Portzentajea"
 
@@ -1634,28 +1631,28 @@ msgstr "3D eszena"
 msgid "Text Of"
 msgstr "Honen testua"
 
-#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1008
+#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1014
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 msgid "Bold"
 msgstr "Lodia"
 
-#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1011
+#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1017
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
 msgstr "Etzana"
 
 #: crates/desk-ui/src/chart_pane.rs:416
-#: crates/desk-ui/src/object_text_pane.rs:105
-#: crates/desk-ui/src/preferences.rs:1583 crates/desk-ui/src/table_pane.rs:340
+#: crates/desk-ui/src/object_text_pane.rs:136
+#: crates/desk-ui/src/preferences.rs:1583
 msgid "Font"
 msgstr "Letra-tipoa"
 
 #: crates/desk-ui/src/chart_pane.rs:421 crates/desk-ui/src/equation_pane.rs:37
 #: crates/desk-ui/src/fonts.rs:457 crates/desk-ui/src/fonts.rs:516
 #: crates/desk-ui/src/lists_pane.rs:503
-#: crates/desk-ui/src/object_text_pane.rs:119
-#: crates/desk-ui/src/properties.rs:66 crates/desk-ui/src/table_pane.rs:347
+#: crates/desk-ui/src/object_text_pane.rs:150
+#: crates/desk-ui/src/properties.rs:66
 msgid "Size"
 msgstr "Tamaina"
 
@@ -1664,15 +1661,15 @@ msgstr "Tamaina"
 #: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
 #: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/equation_pane.rs:38
 #: crates/desk-ui/src/fonts.rs:580 crates/desk-ui/src/fonts.rs:588
-#: crates/desk-ui/src/formatting.rs:250 crates/desk-ui/src/graphic_pane.rs:208
+#: crates/desk-ui/src/formatting.rs:252 crates/desk-ui/src/graphic_pane.rs:208
 #: crates/desk-ui/src/graphic_pane.rs:230
 #: crates/desk-ui/src/graphic_pane.rs:232
-#: crates/desk-ui/src/line_spacing.rs:170
-#: crates/desk-ui/src/object_text_pane.rs:120
+#: crates/desk-ui/src/line_spacing.rs:167
+#: crates/desk-ui/src/object_text_pane.rs:151
 #: crates/desk-ui/src/paragraph_borders.rs:178
 #: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_pane.rs:239 crates/desk-ui/src/table_pane.rs:309
+#: crates/desk-ui/src/table_pane.rs:241 crates/desk-ui/src/table_pane.rs:311
 msgid "Points"
 msgstr "Puntuak"
 
@@ -1748,7 +1745,7 @@ msgstr "Sareta-lerroak"
 msgid "Value Labels"
 msgstr "Balio-etiketak"
 
-#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:298
+#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:300
 msgid "Decimals"
 msgstr "Hamartarrak"
 
@@ -1760,7 +1757,7 @@ msgstr "-1 automatikorako"
 msgid "Axis Title"
 msgstr "Ardatzaren izenburua"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:509
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:530
 msgid "Axis"
 msgstr "Ardatza"
 
@@ -1809,11 +1806,11 @@ msgid "Remove Reference Line"
 msgstr "Kendu erreferentzia-lerroa"
 
 #: crates/desk-ui/src/chart_pane.rs:534 crates/desk-ui/src/custom_format.rs:114
-#: crates/desk-ui/src/object_text_pane.rs:113
+#: crates/desk-ui/src/object_text_pane.rs:144
 msgid "Type"
 msgstr "Mota"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:329
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:330
 msgid "Value"
 msgstr "Balioa"
 
@@ -1834,7 +1831,7 @@ msgid "Reference Lines"
 msgstr "Erreferentzia-lerroak"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:510
+#: crates/desk-ui/src/formatting.rs:531
 msgid "Series"
 msgstr "Serieak"
 
@@ -1847,7 +1844,7 @@ msgid "Inside End"
 msgstr "Barruan amaieran"
 
 #: crates/desk-ui/src/chart_pane.rs:568 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:361
+#: crates/desk-ui/src/table_pane.rs:142
 msgid "Middle"
 msgstr "Erdian"
 
@@ -1892,16 +1889,16 @@ msgstr "Errore-barrak"
 msgid "Amount"
 msgstr "Kopurua"
 
-#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:383
+#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:384
 msgid "Copy Style"
 msgstr "Kopiatu estiloa"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:384
+#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:385
 #: crates/desk-ui/src/undo_names.rs:156
 msgid "Paste Style"
 msgstr "Itsatsi estiloa"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:385
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:386
 msgid "Create Style"
 msgstr "Sortu estiloa"
 
@@ -1964,1749 +1961,1749 @@ msgstr "Dokumentuaren kolorea"
 msgid "Custom…"
 msgstr "Pertsonalizatua…"
 
-#: crates/desk-ui/src/commands.rs:603 crates/desk-ui/src/commands.rs:614
+#: crates/desk-ui/src/commands.rs:609 crates/desk-ui/src/commands.rs:620
 msgid "New document"
 msgstr "Dokumentu berria"
 
-#: crates/desk-ui/src/commands.rs:608
+#: crates/desk-ui/src/commands.rs:614
 msgid "_New Document"
 msgstr "D_okumentu berria"
 
-#: crates/desk-ui/src/commands.rs:609 crates/desk-ui/src/commands.rs:627
+#: crates/desk-ui/src/commands.rs:615 crates/desk-ui/src/commands.rs:633
 msgid "New…"
 msgstr "Berria…"
 
-#: crates/desk-ui/src/commands.rs:621
+#: crates/desk-ui/src/commands.rs:627
 msgid "New window"
 msgstr "Leiho berria"
 
-#: crates/desk-ui/src/commands.rs:626
+#: crates/desk-ui/src/commands.rs:632
 msgid "_New Window"
 msgstr "L_eiho berria"
 
-#: crates/desk-ui/src/commands.rs:630
+#: crates/desk-ui/src/commands.rs:636
 msgid "Open a document"
 msgstr "Ireki dokumentu bat"
 
-#: crates/desk-ui/src/commands.rs:635
+#: crates/desk-ui/src/commands.rs:641
 msgid "_Open…"
 msgstr "_Ireki…"
 
-#: crates/desk-ui/src/commands.rs:636
+#: crates/desk-ui/src/commands.rs:642
 msgid "_Clear List"
 msgstr "_Garbitu zerrenda"
 
-#: crates/desk-ui/src/commands.rs:637
+#: crates/desk-ui/src/commands.rs:643
 msgid "Clear the list of recent documents"
 msgstr "Garbitu azken dokumentuen zerrenda"
 
-#: crates/desk-ui/src/commands.rs:639 crates/desk-ui/src/window.rs:2924
+#: crates/desk-ui/src/commands.rs:645 crates/desk-ui/src/window.rs:2925
 msgid "Save"
 msgstr "Gorde"
 
-#: crates/desk-ui/src/commands.rs:639 crates/desk-ui/src/window.rs:4222
+#: crates/desk-ui/src/commands.rs:645 crates/desk-ui/src/window.rs:4223
 msgid "_Save"
 msgstr "_Gorde"
 
-#: crates/desk-ui/src/commands.rs:642
+#: crates/desk-ui/src/commands.rs:648
 msgid "Save As"
 msgstr "Gorde honela"
 
-#: crates/desk-ui/src/commands.rs:647
+#: crates/desk-ui/src/commands.rs:653
 msgid "Save _As…"
 msgstr "Gorde _honela…"
 
-#: crates/desk-ui/src/commands.rs:648
+#: crates/desk-ui/src/commands.rs:654
 msgid "Print"
 msgstr "Inprimatu"
 
-#: crates/desk-ui/src/commands.rs:648
+#: crates/desk-ui/src/commands.rs:654
 msgid "_Print…"
 msgstr "I_nprimatu…"
 
-#: crates/desk-ui/src/commands.rs:651 crates/desk-ui/src/commands.rs:1195
+#: crates/desk-ui/src/commands.rs:657 crates/desk-ui/src/commands.rs:1201
 #: crates/desk-ui/src/undo_names.rs:68
 msgid "Duplicate"
 msgstr "Bikoiztu"
 
-#: crates/desk-ui/src/commands.rs:659
+#: crates/desk-ui/src/commands.rs:665
 msgid "Document info"
 msgstr "Dokumentuaren informazioa"
 
-#: crates/desk-ui/src/commands.rs:664
+#: crates/desk-ui/src/commands.rs:670
 msgid "Document _Info"
 msgstr "Dokumentuaren _informazioa"
 
-#: crates/desk-ui/src/commands.rs:668
+#: crates/desk-ui/src/commands.rs:674
 msgid "Close the document"
 msgstr "Itxi dokumentua"
 
-#: crates/desk-ui/src/commands.rs:673
+#: crates/desk-ui/src/commands.rs:679
 msgid "C_lose"
 msgstr "_Itxi"
 
-#: crates/desk-ui/src/commands.rs:676
+#: crates/desk-ui/src/commands.rs:682
 msgid "Close the window"
 msgstr "Itxi leihoa"
 
-#: crates/desk-ui/src/commands.rs:681
+#: crates/desk-ui/src/commands.rs:687
 msgid "Close _Window"
 msgstr "Itxi _leihoa"
 
-#: crates/desk-ui/src/commands.rs:684
+#: crates/desk-ui/src/commands.rs:690
 msgid "Close all windows"
 msgstr "Itxi leiho guztiak"
 
-#: crates/desk-ui/src/commands.rs:689
+#: crates/desk-ui/src/commands.rs:695
 msgid "Close _All Windows"
 msgstr "Itxi leiho _guztiak"
 
-#: crates/desk-ui/src/commands.rs:690
+#: crates/desk-ui/src/commands.rs:696
 msgid "Move Tab to _New Window"
 msgstr "Eraman fitxa leiho _berri batera"
 
-#: crates/desk-ui/src/commands.rs:691
+#: crates/desk-ui/src/commands.rs:697
 msgid "_Merge All Windows"
 msgstr "_Batu leiho guztiak"
 
-#: crates/desk-ui/src/commands.rs:694
+#: crates/desk-ui/src/commands.rs:700
 msgid "Previous or next document"
 msgstr "Aurreko edo hurrengo dokumentua"
 
-#: crates/desk-ui/src/commands.rs:700
+#: crates/desk-ui/src/commands.rs:706
 msgid "Next or previous document"
 msgstr "Hurrengo edo aurreko dokumentua"
 
-#: crates/desk-ui/src/commands.rs:706
+#: crates/desk-ui/src/commands.rs:712
 msgid "First to ninth document"
 msgstr "Lehenengotik bederatzigarren dokumentura"
 
-#: crates/desk-ui/src/commands.rs:713 crates/desk-ui/src/preferences.rs:973
+#: crates/desk-ui/src/commands.rs:719 crates/desk-ui/src/preferences.rs:973
 msgid "Preferences"
 msgstr "Hobespenak"
 
-#: crates/desk-ui/src/commands.rs:718
+#: crates/desk-ui/src/commands.rs:724
 msgid "_Preferences"
 msgstr "Hobespe_nak"
 
-#: crates/desk-ui/src/commands.rs:719
+#: crates/desk-ui/src/commands.rs:725
 msgid "Settings…"
 msgstr "Hobespenak…"
 
-#: crates/desk-ui/src/commands.rs:722
+#: crates/desk-ui/src/commands.rs:728
 msgid "Keyboard shortcuts"
 msgstr "Laster-teklak"
 
-#: crates/desk-ui/src/commands.rs:727
+#: crates/desk-ui/src/commands.rs:733
 msgid "_Keyboard Shortcuts"
 msgstr "La_ster-teklak"
 
-#: crates/desk-ui/src/commands.rs:730
+#: crates/desk-ui/src/commands.rs:736
 msgid "Search commands"
 msgstr "Bilatu komandoak"
 
-#: crates/desk-ui/src/commands.rs:735
+#: crates/desk-ui/src/commands.rs:741
 msgid "Search _Commands…"
 msgstr "Bilatu _komandoak…"
 
-#: crates/desk-ui/src/commands.rs:736
+#: crates/desk-ui/src/commands.rs:742
 msgid "Help"
 msgstr "Laguntza"
 
-#: crates/desk-ui/src/commands.rs:736
+#: crates/desk-ui/src/commands.rs:742
 msgid "_Help"
 msgstr "_Laguntza"
 
-#: crates/desk-ui/src/commands.rs:737
+#: crates/desk-ui/src/commands.rs:743
 msgid "Main menu"
 msgstr "Menu nagusia"
 
-#: crates/desk-ui/src/commands.rs:739
+#: crates/desk-ui/src/commands.rs:745
 msgid "Context menu"
 msgstr "Laster-menua"
 
-#: crates/desk-ui/src/commands.rs:744
+#: crates/desk-ui/src/commands.rs:750
 msgid "Quit"
 msgstr "Irten"
 
-#: crates/desk-ui/src/commands.rs:748
+#: crates/desk-ui/src/commands.rs:754
 msgid "Show the sidebar"
 msgstr "Erakutsi alboko barra"
 
-#: crates/desk-ui/src/commands.rs:755 crates/desk-ui/src/window/header.rs:146
+#: crates/desk-ui/src/commands.rs:761 crates/desk-ui/src/window/header.rs:146
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Inspector"
 msgstr "Ikuskatzailea"
 
-#: crates/desk-ui/src/commands.rs:765
+#: crates/desk-ui/src/commands.rs:771
 msgid "Next tab of the Inspector"
 msgstr "Erakutsi ikuskatzailearen hurrengo fitxa"
 
-#: crates/desk-ui/src/commands.rs:770
+#: crates/desk-ui/src/commands.rs:776
 msgid "Show Next Inspector Tab"
 msgstr "Erakutsi ikuskatzailearen hurrengo fitxa"
 
-#: crates/desk-ui/src/commands.rs:773
+#: crates/desk-ui/src/commands.rs:779
 msgid "Previous tab of the Inspector"
 msgstr "Erakutsi ikuskatzailearen aurreko fitxa"
 
-#: crates/desk-ui/src/commands.rs:778
+#: crates/desk-ui/src/commands.rs:784
 msgid "Show Previous Inspector Tab"
 msgstr "Erakutsi ikuskatzailearen aurreko fitxa"
 
-#: crates/desk-ui/src/commands.rs:781
+#: crates/desk-ui/src/commands.rs:787
 msgid "Show the styles in the sidebar"
 msgstr "Erakutsi estiloak alboko barran"
 
-#: crates/desk-ui/src/commands.rs:786
+#: crates/desk-ui/src/commands.rs:792
 msgid "_Styles"
 msgstr "E_stiloak"
 
-#: crates/desk-ui/src/commands.rs:789
+#: crates/desk-ui/src/commands.rs:795
 msgid "Show colors"
 msgstr "Erakutsi koloreak"
 
-#: crates/desk-ui/src/commands.rs:794
+#: crates/desk-ui/src/commands.rs:800
 msgid "_Colors…"
 msgstr "Kolo_reak…"
 
-#: crates/desk-ui/src/commands.rs:798
+#: crates/desk-ui/src/commands.rs:804
 msgid "Show the functions"
 msgstr "Erakutsi funtzioak"
 
-#: crates/desk-ui/src/commands.rs:805 crates/desk-ui/src/find.rs:285
+#: crates/desk-ui/src/commands.rs:811 crates/desk-ui/src/find.rs:285
 #: crates/desk-ui/src/find.rs:378
 msgid "Find & Replace"
 msgstr "Bilatu eta ordeztu"
 
-#: crates/desk-ui/src/commands.rs:812 crates/desk-ui/src/find.rs:318
+#: crates/desk-ui/src/commands.rs:818 crates/desk-ui/src/find.rs:318
 #: crates/desk-ui/src/undo_names.rs:160
 msgid "Replace"
 msgstr "Ordeztu"
 
-#: crates/desk-ui/src/commands.rs:819
+#: crates/desk-ui/src/commands.rs:825
 msgid "Find next"
 msgstr "Bilatu hurrengoa"
 
-#: crates/desk-ui/src/commands.rs:826
+#: crates/desk-ui/src/commands.rs:832
 msgid "Find previous"
 msgstr "Bilatu aurrekoa"
 
-#: crates/desk-ui/src/commands.rs:833
+#: crates/desk-ui/src/commands.rs:839
 msgid "Use selection for Find"
 msgstr "Erabili hautapena bilatzeko"
 
-#: crates/desk-ui/src/commands.rs:842
+#: crates/desk-ui/src/commands.rs:848
 msgid "Use Selection for Replace"
 msgstr "Erabili hautapena ordezteko"
 
-#: crates/desk-ui/src/commands.rs:847
+#: crates/desk-ui/src/commands.rs:853
 msgid "Jump to the selection"
 msgstr "Joan hautapenera"
 
-#: crates/desk-ui/src/commands.rs:854
+#: crates/desk-ui/src/commands.rs:860
 #: crates/desk-ui/src/document_controls.rs:441
 msgid "Go to Page"
 msgstr "Joan orrialdera"
 
-#: crates/desk-ui/src/commands.rs:859
+#: crates/desk-ui/src/commands.rs:865
 msgid "Page…"
 msgstr "Orrialdea…"
 
-#: crates/desk-ui/src/commands.rs:863
+#: crates/desk-ui/src/commands.rs:869
 msgid "Show the search results in the sidebar"
 msgstr "Erakutsi bilaketaren emaitzak alboko barran"
 
-#: crates/desk-ui/src/commands.rs:868
+#: crates/desk-ui/src/commands.rs:874
 msgid "Searc_h Results"
 msgstr "Bilaketaren emaitzak"
 
-#: crates/desk-ui/src/commands.rs:871 crates/desk-ui/src/window.rs:874
+#: crates/desk-ui/src/commands.rs:877 crates/desk-ui/src/window.rs:874
 msgid "Spelling and Grammar"
 msgstr "Ortografia eta gramatika"
 
-#: crates/desk-ui/src/commands.rs:876 crates/desk-ui/src/window.rs:6145
+#: crates/desk-ui/src/commands.rs:882 crates/desk-ui/src/window.rs:6146
 msgid "Spe_lling and Grammar"
 msgstr "Ortogra_fia eta gramatika"
 
-#: crates/desk-ui/src/commands.rs:877
+#: crates/desk-ui/src/commands.rs:883
 msgid "Show Spelling and Grammar"
 msgstr "Erakutsi ortografia eta gramatika"
 
-#: crates/desk-ui/src/commands.rs:880
+#: crates/desk-ui/src/commands.rs:886
 msgid "Zoom in"
 msgstr "Handiagotu"
 
-#: crates/desk-ui/src/commands.rs:887
+#: crates/desk-ui/src/commands.rs:893
 msgid "Zoom out"
 msgstr "Txikiagotu"
 
-#: crates/desk-ui/src/commands.rs:894
+#: crates/desk-ui/src/commands.rs:900
 msgid "Actual size"
 msgstr "Benetako tamaina"
 
-#: crates/desk-ui/src/commands.rs:901
+#: crates/desk-ui/src/commands.rs:907
 msgid "Zoom to the selection"
 msgstr "Zooma hautapenera"
 
-#: crates/desk-ui/src/commands.rs:906
+#: crates/desk-ui/src/commands.rs:912
 msgid "Zoom to _Selection"
 msgstr "Zooma _hautapenera"
 
-#: crates/desk-ui/src/commands.rs:908
+#: crates/desk-ui/src/commands.rs:914
 msgid "Fullscreen"
 msgstr "Pantaila osoa"
 
-#: crates/desk-ui/src/commands.rs:909
+#: crates/desk-ui/src/commands.rs:915
 msgid "_Fullscreen"
 msgstr "Pantai_la osoa"
 
-#: crates/desk-ui/src/commands.rs:910
+#: crates/desk-ui/src/commands.rs:916
 msgid "Enter Full Screen"
 msgstr "Pantaila osoa"
 
-#: crates/desk-ui/src/commands.rs:912
+#: crates/desk-ui/src/commands.rs:918
 msgid "Undo"
 msgstr "Desegin"
 
-#: crates/desk-ui/src/commands.rs:915
+#: crates/desk-ui/src/commands.rs:921
 msgid "Redo"
 msgstr "Berregin"
 
-#: crates/desk-ui/src/commands.rs:920 crates/desk-ui/src/undo_names.rs:219
+#: crates/desk-ui/src/commands.rs:926 crates/desk-ui/src/undo_names.rs:219
 msgid "Cut"
 msgstr "Ebaki"
 
-#: crates/desk-ui/src/commands.rs:921 crates/desk-ui/src/commands.rs:1812
+#: crates/desk-ui/src/commands.rs:927 crates/desk-ui/src/commands.rs:1817
 msgid "Cu_t"
 msgstr "Eba_ki"
 
-#: crates/desk-ui/src/commands.rs:923
+#: crates/desk-ui/src/commands.rs:929
 msgid "Copy"
 msgstr "Kopiatu"
 
-#: crates/desk-ui/src/commands.rs:924 crates/desk-ui/src/commands.rs:1813
+#: crates/desk-ui/src/commands.rs:930 crates/desk-ui/src/commands.rs:1818
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "Ko_piatu"
 
-#: crates/desk-ui/src/commands.rs:926 crates/desk-ui/src/undo_names.rs:155
+#: crates/desk-ui/src/commands.rs:932 crates/desk-ui/src/undo_names.rs:155
 msgid "Paste"
 msgstr "Itsatsi"
 
-#: crates/desk-ui/src/commands.rs:927 crates/desk-ui/src/commands.rs:1814
+#: crates/desk-ui/src/commands.rs:933 crates/desk-ui/src/commands.rs:1819
 msgid "_Paste"
 msgstr "I_tsatsi"
 
-#: crates/desk-ui/src/commands.rs:932
+#: crates/desk-ui/src/commands.rs:938
 msgid "Paste and match style"
 msgstr "Itsatsi eta egokitu estiloari"
 
-#: crates/desk-ui/src/commands.rs:937
+#: crates/desk-ui/src/commands.rs:943
 msgid "Paste and _Match Style"
 msgstr "Itsatsi eta e_gokitu estiloari"
 
-#: crates/desk-ui/src/commands.rs:941
+#: crates/desk-ui/src/commands.rs:947
 msgid "Select all"
 msgstr "Hautatu dena"
 
-#: crates/desk-ui/src/commands.rs:946 crates/desk-ui/src/commands.rs:1817
+#: crates/desk-ui/src/commands.rs:952 crates/desk-ui/src/commands.rs:1822
 msgid "Select _All"
 msgstr "Hautatu de_na"
 
-#: crates/desk-ui/src/commands.rs:949
+#: crates/desk-ui/src/commands.rs:955
 msgid "Deselect all"
 msgstr "Desautatu dena"
 
-#: crates/desk-ui/src/commands.rs:954 crates/desk-ui/src/window.rs:3679
+#: crates/desk-ui/src/commands.rs:960 crates/desk-ui/src/window.rs:3680
 msgid "_Deselect All"
 msgstr "De_sautatu dena"
 
-#: crates/desk-ui/src/commands.rs:957
+#: crates/desk-ui/src/commands.rs:963
 msgid "Special characters"
 msgstr "Karaktere bereziak"
 
-#: crates/desk-ui/src/commands.rs:962
+#: crates/desk-ui/src/commands.rs:968
 msgid "Special _Characters…"
 msgstr "Karaktere _bereziak…"
 
-#: crates/desk-ui/src/commands.rs:963
+#: crates/desk-ui/src/commands.rs:969
 msgid "Emoji & Symbols"
 msgstr "Emojiak eta ikurrak"
 
-#: crates/desk-ui/src/commands.rs:964
+#: crates/desk-ui/src/commands.rs:970
 msgid "Line break"
 msgstr "Lerro-jauzia"
 
-#: crates/desk-ui/src/commands.rs:965 crates/desk-ui/src/commands.rs:1515
+#: crates/desk-ui/src/commands.rs:971 crates/desk-ui/src/commands.rs:1521
 msgid "Insert page break"
 msgstr "Txertatu orrialde-jauzia"
 
-#: crates/desk-ui/src/commands.rs:967
+#: crates/desk-ui/src/commands.rs:973
 msgid "Delete the word before"
 msgstr "Ezabatu aurreko hitza"
 
-#: crates/desk-ui/src/commands.rs:973
+#: crates/desk-ui/src/commands.rs:979
 msgid "Move by word"
 msgstr "Mugitu hitzez hitz"
 
-#: crates/desk-ui/src/commands.rs:979
+#: crates/desk-ui/src/commands.rs:985
 msgid "Move by paragraph"
 msgstr "Mugitu paragrafoz paragrafo"
 
-#: crates/desk-ui/src/commands.rs:985
+#: crates/desk-ui/src/commands.rs:991
 msgid "Start or end of the line"
 msgstr "Lerroaren hasiera edo amaiera"
 
-#: crates/desk-ui/src/commands.rs:991
+#: crates/desk-ui/src/commands.rs:997
 msgid "Start or end of the document"
 msgstr "Dokumentuaren hasiera edo amaiera"
 
-#: crates/desk-ui/src/commands.rs:997
+#: crates/desk-ui/src/commands.rs:1003
 msgid "Select while moving"
 msgstr "Hautatu mugitzean"
 
-#: crates/desk-ui/src/commands.rs:1003
+#: crates/desk-ui/src/commands.rs:1009
 msgid "Change the level of a list item alone"
 msgstr "Aldatu zerrendako elementu bakar baten maila"
 
-#: crates/desk-ui/src/commands.rs:1009
+#: crates/desk-ui/src/commands.rs:1015
 msgid "_Bold"
 msgstr "Lo_dia"
 
-#: crates/desk-ui/src/commands.rs:1012
+#: crates/desk-ui/src/commands.rs:1018
 msgid "_Italic"
 msgstr "Et_zana"
 
-#: crates/desk-ui/src/commands.rs:1016 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/commands.rs:1022 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
 #: crates/desk-ui/src/object_text_pane.rs:49
 #: crates/desk-ui/src/style_looks.rs:52
 msgid "Underline"
 msgstr "Azpimarra"
 
-#: crates/desk-ui/src/commands.rs:1021
+#: crates/desk-ui/src/commands.rs:1027
 msgid "_Underline"
 msgstr "Azp_imarra"
 
-#: crates/desk-ui/src/commands.rs:1025
+#: crates/desk-ui/src/commands.rs:1031
 msgid "Make the text bigger"
 msgstr "Handitu testua"
 
-#: crates/desk-ui/src/commands.rs:1030
+#: crates/desk-ui/src/commands.rs:1036
 msgid "Bi_gger"
 msgstr "_Handiagoa"
 
-#: crates/desk-ui/src/commands.rs:1034
+#: crates/desk-ui/src/commands.rs:1040
 msgid "Make the text smaller"
 msgstr "Txikitu testua"
 
-#: crates/desk-ui/src/commands.rs:1039
+#: crates/desk-ui/src/commands.rs:1045
 msgid "S_maller"
 msgstr "_Txikiagoa"
 
-#: crates/desk-ui/src/commands.rs:1043
+#: crates/desk-ui/src/commands.rs:1049
 msgid "Tighten the character spacing"
 msgstr "Estutu karaktere-tartea"
 
-#: crates/desk-ui/src/commands.rs:1048
+#: crates/desk-ui/src/commands.rs:1054
 msgid "_Tighten"
 msgstr "_Estutu"
 
-#: crates/desk-ui/src/commands.rs:1052
+#: crates/desk-ui/src/commands.rs:1058
 msgid "Loosen the character spacing"
 msgstr "Zabaldu karaktere-tartea"
 
-#: crates/desk-ui/src/commands.rs:1057
+#: crates/desk-ui/src/commands.rs:1063
 msgid "_Loosen"
 msgstr "_Zabaldu"
 
-#: crates/desk-ui/src/commands.rs:1061 crates/desk-ui/src/effects.rs:102
+#: crates/desk-ui/src/commands.rs:1067 crates/desk-ui/src/effects.rs:102
 msgid "Superscript"
 msgstr "Goi-indizea"
 
-#: crates/desk-ui/src/commands.rs:1066
+#: crates/desk-ui/src/commands.rs:1072
 msgid "_Superscript"
 msgstr "_Goi-indizea"
 
-#: crates/desk-ui/src/commands.rs:1070 crates/desk-ui/src/effects.rs:103
+#: crates/desk-ui/src/commands.rs:1076 crates/desk-ui/src/effects.rs:103
 msgid "Subscript"
 msgstr "Azpiindizea"
 
-#: crates/desk-ui/src/commands.rs:1075
+#: crates/desk-ui/src/commands.rs:1081
 msgid "Su_bscript"
 msgstr "_Azpiindizea"
 
-#: crates/desk-ui/src/commands.rs:1078
+#: crates/desk-ui/src/commands.rs:1084
 msgid "Decrease or increase the indent"
 msgstr "Txikitu edo handitu koska"
 
-#: crates/desk-ui/src/commands.rs:1084
+#: crates/desk-ui/src/commands.rs:1090
 msgid "Type a nonbreaking space"
 msgstr "Idatzi zuriune zatiezina"
 
-#: crates/desk-ui/src/commands.rs:1091
+#: crates/desk-ui/src/commands.rs:1097
 msgid "Add or edit a link"
 msgstr "Gehitu edo editatu esteka bat"
 
-#: crates/desk-ui/src/commands.rs:1096
+#: crates/desk-ui/src/commands.rs:1102
 msgid "_Hyperlink"
 msgstr "_Hiperesteka"
 
-#: crates/desk-ui/src/commands.rs:1097
+#: crates/desk-ui/src/commands.rs:1103
 msgid "Add Link…"
 msgstr "Txertatu esteka…"
 
-#: crates/desk-ui/src/commands.rs:1101
+#: crates/desk-ui/src/commands.rs:1107
 msgid "Align left"
 msgstr "Lerrokatu ezkerrean"
 
-#: crates/desk-ui/src/commands.rs:1115
+#: crates/desk-ui/src/commands.rs:1121
 msgid "Align right"
 msgstr "Lerrokatu eskuinean"
 
-#: crates/desk-ui/src/commands.rs:1122 crates/desk-ui/src/format_pane.rs:65
+#: crates/desk-ui/src/commands.rs:1128 crates/desk-ui/src/format_pane.rs:65
 #: crates/desk-ui/src/object_text_pane.rs:67
 msgid "Justify"
 msgstr "Justifikatu"
 
-#: crates/desk-ui/src/commands.rs:1129
+#: crates/desk-ui/src/commands.rs:1135
 msgid "Align a cell automatically"
 msgstr "Lerrokatu gelaxka automatikoki"
 
-#: crates/desk-ui/src/commands.rs:1134
+#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/table_pane.rs:345
 msgid "Auto-Align Table Cell"
 msgstr "Lerrokatu automatikoki taulako gelaxka"
 
-#: crates/desk-ui/src/commands.rs:1138
+#: crates/desk-ui/src/commands.rs:1144
 msgid "Copy style"
 msgstr "Kopiatu estiloa"
 
-#: crates/desk-ui/src/commands.rs:1143
+#: crates/desk-ui/src/commands.rs:1149
 msgid "Cop_y Style"
 msgstr "Kopiat_u estiloa"
 
-#: crates/desk-ui/src/commands.rs:1147
+#: crates/desk-ui/src/commands.rs:1153
 msgid "Paste style"
 msgstr "Itsatsi estiloa"
 
-#: crates/desk-ui/src/commands.rs:1152
+#: crates/desk-ui/src/commands.rs:1158
 msgid "Paste Sty_le"
 msgstr "Itsatsi esti_loa"
 
-#: crates/desk-ui/src/commands.rs:1155
+#: crates/desk-ui/src/commands.rs:1161
 msgid "Apply the style of the key"
 msgstr "Aplikatu teklaren estiloa"
 
-#: crates/desk-ui/src/commands.rs:1170
+#: crates/desk-ui/src/commands.rs:1176
 msgid "Apply a style and drop the formatting over it"
 msgstr "Aplikatu estilo bat eta kendu gainean duen formatua"
 
-#: crates/desk-ui/src/commands.rs:1177
+#: crates/desk-ui/src/commands.rs:1183
 msgid "Find the next misspelled word"
 msgstr "Bilatu gaizki idatzitako hurrengo hitza"
 
-#: crates/desk-ui/src/commands.rs:1182
+#: crates/desk-ui/src/commands.rs:1188
 msgid "_Check Document Now"
 msgstr "_Egiaztatu dokumentua orain"
 
-#: crates/desk-ui/src/commands.rs:1188
+#: crates/desk-ui/src/commands.rs:1194
 msgid "Select the next object"
 msgstr "Hautatu hurrengo objektua"
 
-#: crates/desk-ui/src/commands.rs:1200
+#: crates/desk-ui/src/commands.rs:1206
 msgid "Dupl_icate"
 msgstr "Bikoi_ztu"
 
-#: crates/desk-ui/src/commands.rs:1208
+#: crates/desk-ui/src/commands.rs:1214
 msgid "Replace _Image…"
 msgstr "O_rdeztu irudia…"
 
-#: crates/desk-ui/src/commands.rs:1211
+#: crates/desk-ui/src/commands.rs:1217
 msgid "Replace Mo_vie…"
 msgstr "Ordeztu filma…"
 
-#: crates/desk-ui/src/commands.rs:1214
+#: crates/desk-ui/src/commands.rs:1220
 msgid "Edit E_quation…"
 msgstr "Editatu ekuazioa…"
 
-#: crates/desk-ui/src/commands.rs:1220
+#: crates/desk-ui/src/commands.rs:1226
 msgid "Choose an image, movie or sound"
 msgstr "Aukeratu irudi, film edo soinu bat"
 
-#: crates/desk-ui/src/commands.rs:1225
+#: crates/desk-ui/src/commands.rs:1231
 msgid "_Image, Movie or Sound…"
 msgstr "Irudia, _filma edo soinua…"
 
-#: crates/desk-ui/src/commands.rs:1226 crates/desk-ui/src/fill_rows.rs:192
+#: crates/desk-ui/src/commands.rs:1232 crates/desk-ui/src/fill_rows.rs:192
 msgid "Choose…"
 msgstr "Aukeratu…"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1236
 msgid "Insert an equation"
 msgstr "Txertatu ekuazioa"
 
-#: crates/desk-ui/src/commands.rs:1235
+#: crates/desk-ui/src/commands.rs:1241
 msgid "_Equation…"
 msgstr "_Ekuazioa…"
 
-#: crates/desk-ui/src/commands.rs:1240
+#: crates/desk-ui/src/commands.rs:1246
 msgid "Draw with the pen"
 msgstr "Marraztu lumarekin"
 
-#: crates/desk-ui/src/commands.rs:1245 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1251 crates/desk-ui/src/shape_popover.rs:148
 msgid "Pe_n"
 msgstr "_Luma"
 
-#: crates/desk-ui/src/commands.rs:1246
+#: crates/desk-ui/src/commands.rs:1252
 msgid "Draw with Pen"
 msgstr "Marraztu lumarekin"
 
-#: crates/desk-ui/src/commands.rs:1251
+#: crates/desk-ui/src/commands.rs:1257
 msgid "Change the mask of the image"
 msgstr "Irudiaren maskara aldatzen du"
 
-#: crates/desk-ui/src/commands.rs:1256
+#: crates/desk-ui/src/commands.rs:1262
 msgid "_Edit Mask"
 msgstr "_Editatu maskara"
 
-#: crates/desk-ui/src/commands.rs:1257 crates/desk-ui/src/window.rs:6358
+#: crates/desk-ui/src/commands.rs:1263 crates/desk-ui/src/window.rs:6359
 msgid "Mask with Selection"
 msgstr "Maskaratu hautapenarekin"
 
-#: crates/desk-ui/src/commands.rs:1261
+#: crates/desk-ui/src/commands.rs:1267
 msgid "Bring to front"
 msgstr "Ekarri aurrera"
 
-#: crates/desk-ui/src/commands.rs:1266
+#: crates/desk-ui/src/commands.rs:1272
 msgid "Bring to _Front"
 msgstr "Ekarr_i aurrera"
 
-#: crates/desk-ui/src/commands.rs:1270
+#: crates/desk-ui/src/commands.rs:1276
 msgid "Bring forward"
 msgstr "Ekarri aurrerago"
 
-#: crates/desk-ui/src/commands.rs:1275
+#: crates/desk-ui/src/commands.rs:1281
 msgid "Bring _Forward"
 msgstr "Ekarr_i aurrerago"
 
-#: crates/desk-ui/src/commands.rs:1279
+#: crates/desk-ui/src/commands.rs:1285
 msgid "Send backward"
 msgstr "Eraman atzerago"
 
-#: crates/desk-ui/src/commands.rs:1284
+#: crates/desk-ui/src/commands.rs:1290
 msgid "Send _Backward"
 msgstr "Era_man atzerago"
 
-#: crates/desk-ui/src/commands.rs:1288
+#: crates/desk-ui/src/commands.rs:1294
 msgid "Send to back"
 msgstr "Eraman atzera"
 
-#: crates/desk-ui/src/commands.rs:1293
+#: crates/desk-ui/src/commands.rs:1299
 msgid "Send to Bac_k"
 msgstr "Erama_n atzera"
 
-#: crates/desk-ui/src/commands.rs:1297 crates/desk-ui/src/undo_names.rs:291
+#: crates/desk-ui/src/commands.rs:1303 crates/desk-ui/src/undo_names.rs:291
 msgid "Group"
 msgstr "Taldekatu"
 
-#: crates/desk-ui/src/commands.rs:1302
+#: crates/desk-ui/src/commands.rs:1308
 msgid "_Group"
 msgstr "Tal_dekatu"
 
-#: crates/desk-ui/src/commands.rs:1306 crates/desk-ui/src/undo_names.rs:310
+#: crates/desk-ui/src/commands.rs:1312 crates/desk-ui/src/undo_names.rs:310
 msgid "Ungroup"
 msgstr "Banandu taldea"
 
-#: crates/desk-ui/src/commands.rs:1311
+#: crates/desk-ui/src/commands.rs:1317
 msgid "_Ungroup"
 msgstr "_Banandu taldea"
 
-#: crates/desk-ui/src/commands.rs:1313
+#: crates/desk-ui/src/commands.rs:1319
 msgid "Lock"
 msgstr "Blokeatu"
 
-#: crates/desk-ui/src/commands.rs:1314
+#: crates/desk-ui/src/commands.rs:1320
 msgid "_Lock"
 msgstr "B_lokeatu"
 
-#: crates/desk-ui/src/commands.rs:1318
+#: crates/desk-ui/src/commands.rs:1324
 msgid "Unlock"
 msgstr "Desblokeatu"
 
-#: crates/desk-ui/src/commands.rs:1323
+#: crates/desk-ui/src/commands.rs:1329
 msgid "U_nlock"
 msgstr "Desbl_okeatu"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1335
 msgid "Define as text placeholder"
 msgstr "Definitu testuaren leku-marka gisa"
 
-#: crates/desk-ui/src/commands.rs:1337
+#: crates/desk-ui/src/commands.rs:1343
 msgid "Define as media placeholder"
 msgstr "Definitu multimediaren leku-marka gisa"
 
-#: crates/desk-ui/src/commands.rs:1344
+#: crates/desk-ui/src/commands.rs:1350
 msgid "Nudge the selected objects"
 msgstr "Mugitu apur bat hautatutako objektuak"
 
-#: crates/desk-ui/src/commands.rs:1349
+#: crates/desk-ui/src/commands.rs:1355
 msgid "Deselect the objects"
 msgstr "Desautatu objektuak"
 
-#: crates/desk-ui/src/commands.rs:1353
+#: crates/desk-ui/src/commands.rs:1359
 msgid "Show ruler"
 msgstr "Erakutsi erregela"
 
-#: crates/desk-ui/src/commands.rs:1358
+#: crates/desk-ui/src/commands.rs:1364
 msgid "_Ruler"
 msgstr "_Erregela"
 
-#: crates/desk-ui/src/commands.rs:1359
+#: crates/desk-ui/src/commands.rs:1365
 msgid "Show Rulers"
 msgstr "Erakutsi erregelak"
 
-#: crates/desk-ui/src/commands.rs:1362
+#: crates/desk-ui/src/commands.rs:1368
 msgid "Show invisibles (breaks and spaces)"
 msgstr "Erakutsi ikusezinak (jauziak eta zuriuneak)"
 
-#: crates/desk-ui/src/commands.rs:1367
+#: crates/desk-ui/src/commands.rs:1373
 msgid "_Invisibles"
 msgstr "Ik_usezinak"
 
-#: crates/desk-ui/src/commands.rs:1370
+#: crates/desk-ui/src/commands.rs:1376
 msgid "Show layout"
 msgstr "Erakutsi diseinua"
 
-#: crates/desk-ui/src/commands.rs:1375
+#: crates/desk-ui/src/commands.rs:1381
 msgid "_Layout"
 msgstr "_Diseinua"
 
-#: crates/desk-ui/src/commands.rs:1378
+#: crates/desk-ui/src/commands.rs:1384
 msgid "Screen View"
 msgstr "Pantaila-ikuspegia"
 
-#: crates/desk-ui/src/commands.rs:1383
+#: crates/desk-ui/src/commands.rs:1389
 msgid "Scr_een View"
 msgstr "_Pantaila-ikuspegia"
 
-#: crates/desk-ui/src/commands.rs:1384
+#: crates/desk-ui/src/commands.rs:1390
 msgid "Enter Screen View"
 msgstr "Pantaila-ikuspegia"
 
-#: crates/desk-ui/src/commands.rs:1388
+#: crates/desk-ui/src/commands.rs:1394
 msgid "Comment on the selection or the word"
 msgstr "Egin iruzkina hautapenari edo hitzari"
 
-#: crates/desk-ui/src/commands.rs:1393 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1399 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "_Iruzkina"
 
-#: crates/desk-ui/src/commands.rs:1397
+#: crates/desk-ui/src/commands.rs:1403
 msgid "Next comment"
 msgstr "Hurrengo iruzkina"
 
-#: crates/desk-ui/src/commands.rs:1402 crates/desk-ui/src/comments_page.rs:233
+#: crates/desk-ui/src/commands.rs:1408 crates/desk-ui/src/comments_page.rs:233
 #: crates/desk-ui/src/surface_comments.rs:235
 msgid "Next Comment"
 msgstr "Hurrengo iruzkina"
 
-#: crates/desk-ui/src/commands.rs:1403
+#: crates/desk-ui/src/commands.rs:1409
 msgid "Show Next Comment or Change"
 msgstr "Hurrengo iruzkina edo aldaketa"
 
-#: crates/desk-ui/src/commands.rs:1407
+#: crates/desk-ui/src/commands.rs:1413
 msgid "Previous comment"
 msgstr "Aurreko iruzkina"
 
-#: crates/desk-ui/src/commands.rs:1412 crates/desk-ui/src/comments_page.rs:231
+#: crates/desk-ui/src/commands.rs:1418 crates/desk-ui/src/comments_page.rs:231
 #: crates/desk-ui/src/surface_comments.rs:233
 msgid "Previous Comment"
 msgstr "Aurreko iruzkina"
 
-#: crates/desk-ui/src/commands.rs:1413
+#: crates/desk-ui/src/commands.rs:1419
 msgid "Show Previous Comment or Change"
 msgstr "Aurreko iruzkina edo aldaketa"
 
-#: crates/desk-ui/src/commands.rs:1419
+#: crates/desk-ui/src/commands.rs:1425
 msgid "New slide"
 msgstr "Diapositiba berria"
 
-#: crates/desk-ui/src/commands.rs:1424
+#: crates/desk-ui/src/commands.rs:1430
 msgid "_New Slide"
 msgstr "Diapositiba be_rria"
 
-#: crates/desk-ui/src/commands.rs:1427
+#: crates/desk-ui/src/commands.rs:1433
 msgid "Skip slide"
 msgstr "Saltatu diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1432
+#: crates/desk-ui/src/commands.rs:1438
 msgid "_Skip Slide"
 msgstr "_Saltatu diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1435
+#: crates/desk-ui/src/commands.rs:1441
 msgid "Comment on the slide"
 msgstr "Egin iruzkina diapositibari"
 
-#: crates/desk-ui/src/commands.rs:1440 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6159 crates/desk-ui/src/window.rs:6279
-#: crates/desk-ui/src/window.rs:6328
+#: crates/desk-ui/src/commands.rs:1446 crates/desk-ui/src/comments_page.rs:247
+#: crates/desk-ui/src/window.rs:6160 crates/desk-ui/src/window.rs:6280
+#: crates/desk-ui/src/window.rs:6329
 msgid "_Add Comment"
 msgstr "Ge_hitu iruzkina"
 
-#: crates/desk-ui/src/commands.rs:1443 crates/desk-ui/src/editing/find.rs:365
+#: crates/desk-ui/src/commands.rs:1449 crates/desk-ui/src/editing/find.rs:370
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
 msgstr "Aurkezlearen oharrak"
 
-#: crates/desk-ui/src/commands.rs:1448
+#: crates/desk-ui/src/commands.rs:1454
 msgid "Presenter _Notes"
 msgstr "Aurkezlearen _oharrak"
 
-#: crates/desk-ui/src/commands.rs:1449
+#: crates/desk-ui/src/commands.rs:1455
 msgid "Show Presenter Notes"
 msgstr "Erakutsi aurkezlearen oharrak"
 
-#: crates/desk-ui/src/commands.rs:1451
+#: crates/desk-ui/src/commands.rs:1457
 msgid "Previous or next slide"
 msgstr "Aurreko edo hurrengo diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1457
+#: crates/desk-ui/src/commands.rs:1463
 msgid "First or last slide"
 msgstr "Lehen edo azken diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1464
+#: crates/desk-ui/src/commands.rs:1470
 msgid "Play the presentation"
 msgstr "Erreproduzitu aurkezpena"
 
-#: crates/desk-ui/src/commands.rs:1469
+#: crates/desk-ui/src/commands.rs:1475
 msgid "Play from _Start"
 msgstr "E_rreproduzitu hasieratik"
 
-#: crates/desk-ui/src/commands.rs:1471
+#: crates/desk-ui/src/commands.rs:1477
 msgid "Browse All Versions…"
 msgstr "Arakatu bertsio guztiak…"
 
-#: crates/desk-ui/src/commands.rs:1471
+#: crates/desk-ui/src/commands.rs:1477
 msgid "_Browse Versions…"
 msgstr "_Arakatu bertsioak…"
 
-#: crates/desk-ui/src/commands.rs:1472
+#: crates/desk-ui/src/commands.rs:1478
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/commands.rs:1473
+#: crates/desk-ui/src/commands.rs:1479
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/commands.rs:1474
+#: crates/desk-ui/src/commands.rs:1480
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/commands.rs:1475
+#: crates/desk-ui/src/commands.rs:1481
 msgid "_Lock Document"
 msgstr "Blokeatu _dokumentua"
 
-#: crates/desk-ui/src/commands.rs:1476
+#: crates/desk-ui/src/commands.rs:1482
 msgid "_Language and Region…"
 msgstr "Hi_zkuntza eta eskualdea…"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1483
 msgid "Language & Region…"
 msgstr "Hizkuntza eta eskualdea…"
 
-#: crates/desk-ui/src/commands.rs:1478
+#: crates/desk-ui/src/commands.rs:1484
 msgid "Reduce File _Size…"
 msgstr "Txikiagotu _fitxategia…"
 
-#: crates/desk-ui/src/commands.rs:1479
+#: crates/desk-ui/src/commands.rs:1485
 msgid "Save a _Copy…"
 msgstr "Gorde _kopia bat…"
 
-#: crates/desk-ui/src/commands.rs:1481
+#: crates/desk-ui/src/commands.rs:1487
 msgid "_Move To…"
 msgstr "_Eraman hona…"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1488
 msgid "Revert to _Last Opened"
 msgstr "Leheneratu _azken irekierara"
 
-#: crates/desk-ui/src/commands.rs:1483
+#: crates/desk-ui/src/commands.rs:1489
 msgid "_Import Styles…"
 msgstr "_Inportatu estiloak…"
 
-#: crates/desk-ui/src/commands.rs:1484
+#: crates/desk-ui/src/commands.rs:1490
 msgid "Page _Thumbnails"
 msgstr "Orrialdeen koadro t_xikiak"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1491
 msgid "Table of C_ontents"
 msgstr "Aurki_bidea"
 
-#: crates/desk-ui/src/commands.rs:1486
+#: crates/desk-ui/src/commands.rs:1492
 msgid "Show Comments Pane"
 msgstr "Erakutsi iruzkinen panela"
 
-#: crates/desk-ui/src/commands.rs:1486
+#: crates/desk-ui/src/commands.rs:1492
 msgid "_Comments"
 msgstr "_Iruzkinak"
 
-#: crates/desk-ui/src/commands.rs:1487
+#: crates/desk-ui/src/commands.rs:1493
 msgid "Edit Page _Templates"
 msgstr "Editatu orrialde-t_xantiloiak"
 
-#: crates/desk-ui/src/commands.rs:1489
+#: crates/desk-ui/src/commands.rs:1495
 msgid "Show _Guides"
 msgstr "_Erakutsi gidalerroak"
 
-#: crates/desk-ui/src/commands.rs:1490
+#: crates/desk-ui/src/commands.rs:1496
 msgid "Show Page _Template Guides"
 msgstr "Erakutsi orrialde-_txantiloiaren gidalerroak"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1497
 msgid "_Clear All Guides"
 msgstr "_Garbitu gidalerro guztiak"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1498
 msgid "C_opy Guides"
 msgstr "_Kopiatu gidalerroak"
 
-#: crates/desk-ui/src/commands.rs:1495
+#: crates/desk-ui/src/commands.rs:1501
 msgid "_Paste Guides"
 msgstr "_Itsatsi gidalerroak"
 
-#: crates/desk-ui/src/commands.rs:1498
+#: crates/desk-ui/src/commands.rs:1504
 msgid "Document _Warnings"
 msgstr "Dokumentuaren _abisuak"
 
-#: crates/desk-ui/src/commands.rs:1498
+#: crates/desk-ui/src/commands.rs:1504
 msgid "Show Warnings"
 msgstr "Erakutsi dokumentuaren abisuak"
 
-#: crates/desk-ui/src/commands.rs:1499
+#: crates/desk-ui/src/commands.rs:1505
 msgid "As _Outline"
 msgstr "Es_kema gisa"
 
-#: crates/desk-ui/src/commands.rs:1500
+#: crates/desk-ui/src/commands.rs:1506
 msgid "_Auto"
 msgstr "_Automatikoa"
 
-#: crates/desk-ui/src/commands.rs:1501
+#: crates/desk-ui/src/commands.rs:1507
 msgid "_Bigger"
 msgstr "_Handiagoa"
 
-#: crates/desk-ui/src/commands.rs:1502
+#: crates/desk-ui/src/commands.rs:1508
 msgid "_Smaller"
 msgstr "_Txikiagoa"
 
-#: crates/desk-ui/src/commands.rs:1503
+#: crates/desk-ui/src/commands.rs:1509
 msgid "_Table"
 msgstr "Ta_ula"
 
-#: crates/desk-ui/src/commands.rs:1504 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1510 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "Testu-k_oadroa"
 
-#: crates/desk-ui/src/commands.rs:1505
+#: crates/desk-ui/src/commands.rs:1511
 msgid "3D _Object…"
 msgstr "_3D objektua…"
 
-#: crates/desk-ui/src/commands.rs:1506
+#: crates/desk-ui/src/commands.rs:1512
 msgid "Record _Audio…"
 msgstr "G_rabatu audioa…"
 
-#: crates/desk-ui/src/commands.rs:1507
+#: crates/desk-ui/src/commands.rs:1513
 msgid "Image _Gallery"
 msgstr "Iru_di-galeria"
 
-#: crates/desk-ui/src/commands.rs:1508 crates/desk-ui/src/shape_popover.rs:149
+#: crates/desk-ui/src/commands.rs:1514 crates/desk-ui/src/shape_popover.rs:149
 msgid "Dra_wing"
 msgstr "Marra_zkia"
 
-#: crates/desk-ui/src/commands.rs:1511
+#: crates/desk-ui/src/commands.rs:1517
 msgid "_Blank Page"
 msgstr "_Orrialde hutsa"
 
-#: crates/desk-ui/src/commands.rs:1512 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1518 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:74 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:672
 msgid "Add Page"
 msgstr "Gehitu orrialdea"
 
-#: crates/desk-ui/src/commands.rs:1514
+#: crates/desk-ui/src/commands.rs:1520
 msgid "_Page Break"
 msgstr "_Orrialde-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1518
+#: crates/desk-ui/src/commands.rs:1524
 msgid "_Column Break"
 msgstr "_Zutabe-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1519
+#: crates/desk-ui/src/commands.rs:1525
 msgid "Insert column break"
 msgstr "Txertatu zutabe-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1521
+#: crates/desk-ui/src/commands.rs:1527
 msgid "_Layout Break"
 msgstr "_Diseinu-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1522
+#: crates/desk-ui/src/commands.rs:1528
 msgid "Insert layout break"
 msgstr "Txertatu diseinu-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1524
+#: crates/desk-ui/src/commands.rs:1530
 msgid "_Section Break"
 msgstr "_Sekzio-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1525
+#: crates/desk-ui/src/commands.rs:1531
 msgid "Insert section break"
 msgstr "Txertatu sekzio-jauzia"
 
-#: crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:1534
 msgid "_Captured Pages…"
 msgstr "_Harrapatutako orrialdeak…"
 
-#: crates/desk-ui/src/commands.rs:1529
+#: crates/desk-ui/src/commands.rs:1535
 msgid "_Auto Page Numbers…"
 msgstr "Orrialde-zenbaki _automatikoak…"
 
-#: crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/commands.rs:1536
 msgid "Page _Number"
 msgstr "Orrialde-_zenbakia"
 
-#: crates/desk-ui/src/commands.rs:1531
+#: crates/desk-ui/src/commands.rs:1537
 msgid "Page Co_unt"
 msgstr "O_rrialde kopurua"
 
-#: crates/desk-ui/src/commands.rs:1532
+#: crates/desk-ui/src/commands.rs:1538
 msgid "_Date"
 msgstr "_Data"
 
-#: crates/desk-ui/src/commands.rs:1533
+#: crates/desk-ui/src/commands.rs:1539
 msgid "Date & Time"
 msgstr "Data eta ordua"
 
-#: crates/desk-ui/src/commands.rs:1535
+#: crates/desk-ui/src/commands.rs:1541
 msgid "_File Name"
 msgstr "_Fitxategi-izena"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1542
 msgid "Foot_note"
 msgstr "Oi_n-oharra"
 
-#: crates/desk-ui/src/commands.rs:1539
+#: crates/desk-ui/src/commands.rs:1545
 msgid "Ne_xt Note"
 msgstr "Hurrengo _oharra"
 
-#: crates/desk-ui/src/commands.rs:1540
+#: crates/desk-ui/src/commands.rs:1546
 msgid "Pre_vious Note"
 msgstr "Aurre_ko oharra"
 
-#: crates/desk-ui/src/commands.rs:1541
+#: crates/desk-ui/src/commands.rs:1547
 msgid "Update Table of C_ontents"
 msgstr "E_guneratu aurkibidea"
 
-#: crates/desk-ui/src/commands.rs:1542
+#: crates/desk-ui/src/commands.rs:1548
 msgid "_Bookmark"
 msgstr "La_ster-marka"
 
-#: crates/desk-ui/src/commands.rs:1547
+#: crates/desk-ui/src/commands.rs:1553
 msgid "Manage Bookmark _Suggestions"
 msgstr "Kudeatu _laster-marken iradokizunak"
 
-#: crates/desk-ui/src/commands.rs:1549
+#: crates/desk-ui/src/commands.rs:1555
 msgid "Edit _Link…"
 msgstr "Editatu e_steka…"
 
-#: crates/desk-ui/src/commands.rs:1550
+#: crates/desk-ui/src/commands.rs:1556
 msgid "_Remove Link"
 msgstr "Ken_du esteka"
 
-#: crates/desk-ui/src/commands.rs:1551
+#: crates/desk-ui/src/commands.rs:1557
 msgid "Add _Linked Text Box"
 msgstr "Gehitu _testu-koadro estekatua"
 
-#: crates/desk-ui/src/commands.rs:1552
+#: crates/desk-ui/src/commands.rs:1558
 msgid "Start _Thread"
 msgstr "H_asi haria"
 
-#: crates/desk-ui/src/commands.rs:1555
+#: crates/desk-ui/src/commands.rs:1561
 msgid "_New Thread"
 msgstr "Hari _berria"
 
-#: crates/desk-ui/src/commands.rs:1556 crates/desk-ui/src/undo_names.rs:34
+#: crates/desk-ui/src/commands.rs:1562 crates/desk-ui/src/undo_names.rs:34
 msgid "Create New Thread"
 msgstr "Sortu hari berria"
 
-#: crates/desk-ui/src/commands.rs:1559
+#: crates/desk-ui/src/commands.rs:1565
 msgid "_Layout Order"
 msgstr "_Diseinuaren ordena"
 
-#: crates/desk-ui/src/commands.rs:1564
+#: crates/desk-ui/src/commands.rs:1570
 msgid "_Select All Text Boxes in the Thread"
 msgstr "Hautatu hariko testu-koadro _guztiak"
 
-#: crates/desk-ui/src/commands.rs:1568
+#: crates/desk-ui/src/commands.rs:1574
 msgid "_Remove from the Thread"
 msgstr "K_endu haritik"
 
-#: crates/desk-ui/src/commands.rs:1571
+#: crates/desk-ui/src/commands.rs:1577
 msgid "S_traight Connection Line"
 msgstr "_Konexio-marra zuzena"
 
-#: crates/desk-ui/src/commands.rs:1574 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1580 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "Kone_xio-marra kurbatua"
 
-#: crates/desk-ui/src/commands.rs:1578
+#: crates/desk-ui/src/commands.rs:1584
 msgid "Corn_er Connection Line"
 msgstr "Konexio-_marra angeluduna"
 
-#: crates/desk-ui/src/commands.rs:1580
+#: crates/desk-ui/src/commands.rs:1586
 msgid "Right Angle Connection Line"
 msgstr "Angelu zuzeneko konexio-marra"
 
-#: crates/desk-ui/src/commands.rs:1581 crates/desk-ui/src/undo_names.rs:101
+#: crates/desk-ui/src/commands.rs:1587 crates/desk-ui/src/undo_names.rs:101
 msgid "Change Line Type"
 msgstr "Aldatu marra mota"
 
-#: crates/desk-ui/src/commands.rs:1582
+#: crates/desk-ui/src/commands.rs:1588
 msgid "Save as _Template…"
 msgstr "Gorde _txantiloi gisa…"
 
-#: crates/desk-ui/src/commands.rs:1583
+#: crates/desk-ui/src/commands.rs:1589
 msgid "Convert to Page _Layout…"
 msgstr "Bihurtu orrialde-_diseinu…"
 
-#: crates/desk-ui/src/commands.rs:1586
+#: crates/desk-ui/src/commands.rs:1592
 msgid "Convert to _Word Processing"
 msgstr "Bihurtu testu-_prozesamendu"
 
-#: crates/desk-ui/src/commands.rs:1589
+#: crates/desk-ui/src/commands.rs:1595
 msgid "_Find…"
 msgstr "Bilatu…"
 
-#: crates/desk-ui/src/commands.rs:1590
+#: crates/desk-ui/src/commands.rs:1596
 msgid "Play from _This Slide"
 msgstr "Erreproduzitu diapositiba _honetatik"
 
-#: crates/desk-ui/src/commands.rs:1591
+#: crates/desk-ui/src/commands.rs:1597
 msgid "_Rehearse Slideshow"
 msgstr "_Entseatu aurkezpena"
 
-#: crates/desk-ui/src/commands.rs:1592
+#: crates/desk-ui/src/commands.rs:1598
 msgid "Re_cord Slideshow…"
 msgstr "_Grabatu aurkezpena…"
 
-#: crates/desk-ui/src/commands.rs:1593
+#: crates/desk-ui/src/commands.rs:1599
 msgid "_Presenter Display"
 msgstr "_Aurkezlearen pantaila"
 
-#: crates/desk-ui/src/commands.rs:1594
+#: crates/desk-ui/src/commands.rs:1600
 msgid "Play in a _Window"
 msgstr "Erreproduzitu _leiho batean"
 
-#: crates/desk-ui/src/commands.rs:1595
+#: crates/desk-ui/src/commands.rs:1601
 msgid "_Outline"
 msgstr "E_skema"
 
-#: crates/desk-ui/src/commands.rs:1596
+#: crates/desk-ui/src/commands.rs:1602
 msgid "_Master Slides"
 msgstr "Diapositiba _maisuak"
 
-#: crates/desk-ui/src/commands.rs:1597
+#: crates/desk-ui/src/commands.rs:1603
 msgid "Light _Table"
 msgstr "A_rgi-mahaia"
 
-#: crates/desk-ui/src/commands.rs:1598 crates/desk-ui/src/commands.rs:1848
+#: crates/desk-ui/src/commands.rs:1604 crates/desk-ui/src/commands.rs:1853
 msgid "C_hart"
 msgstr "Di_agrama"
 
-#: crates/desk-ui/src/commands.rs:1599
+#: crates/desk-ui/src/commands.rs:1605
 msgid "_Duplicate Slide"
 msgstr "Bikoiztu dia_positiba"
 
-#: crates/desk-ui/src/commands.rs:1600
+#: crates/desk-ui/src/commands.rs:1606
 msgid "_Delete Slide"
 msgstr "_Ezabatu diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1603
+#: crates/desk-ui/src/commands.rs:1609
 msgid "_Horizontally"
 msgstr "_Horizontalki"
 
-#: crates/desk-ui/src/commands.rs:1606
+#: crates/desk-ui/src/commands.rs:1612
 msgid "_Vertically"
 msgstr "_Bertikalki"
 
-#: crates/desk-ui/src/commands.rs:1607
+#: crates/desk-ui/src/commands.rs:1613
 msgid "_Evenly"
 msgstr "_Uniformeki"
 
-#: crates/desk-ui/src/commands.rs:1608
+#: crates/desk-ui/src/commands.rs:1614
 msgid "Flip _Horizontally"
 msgstr "Irauli _horizontalki"
 
-#: crates/desk-ui/src/commands.rs:1609
+#: crates/desk-ui/src/commands.rs:1615
 msgid "Flip _Vertically"
 msgstr "Irauli berti_kalki"
 
-#: crates/desk-ui/src/commands.rs:1610
+#: crates/desk-ui/src/commands.rs:1616
 msgid "Make _Editable"
 msgstr "Bihurtu _editagarri"
 
-#: crates/desk-ui/src/commands.rs:1611 crates/desk-ui/src/undo_names.rs:240
+#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/undo_names.rs:240
 msgid "Make Sharp Point"
 msgstr "Bihurtu puntu zorrotz"
 
-#: crates/desk-ui/src/commands.rs:1612 crates/desk-ui/src/undo_names.rs:241
+#: crates/desk-ui/src/commands.rs:1618 crates/desk-ui/src/undo_names.rs:241
 msgid "Make Smooth Point"
 msgstr "Bihurtu puntu leun"
 
-#: crates/desk-ui/src/commands.rs:1613 crates/desk-ui/src/undo_names.rs:242
+#: crates/desk-ui/src/commands.rs:1619 crates/desk-ui/src/undo_names.rs:242
 msgid "Make Bézier Point"
 msgstr "Bihurtu Bézier puntu"
 
-#: crates/desk-ui/src/commands.rs:1615 crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/commands.rs:1621 crates/desk-ui/src/undo_names.rs:243
 msgid "Join"
 msgstr "Elkartu"
 
-#: crates/desk-ui/src/commands.rs:1616 crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/commands.rs:1622 crates/desk-ui/src/undo_names.rs:244
 msgid "Divide Path"
 msgstr "Zatitu bidea"
 
-#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/commands.rs:1623 crates/desk-ui/src/undo_names.rs:245
 msgid "Close Path"
 msgstr "Itxi bidea"
 
-#: crates/desk-ui/src/commands.rs:1618
+#: crates/desk-ui/src/commands.rs:1624
 msgid "Smoo_th Path"
 msgstr "Le_undu bidea"
 
-#: crates/desk-ui/src/commands.rs:1619
+#: crates/desk-ui/src/commands.rs:1625
 msgid "Sha_rpen Path"
 msgstr "Zorroz_tu bidea"
 
-#: crates/desk-ui/src/commands.rs:1622
+#: crates/desk-ui/src/commands.rs:1628
 msgid "_Reset Text and Object Handles"
 msgstr "Berrezarri _testuaren eta objektuen heldulekuak"
 
-#: crates/desk-ui/src/commands.rs:1625
+#: crates/desk-ui/src/commands.rs:1631
 msgid "Reset _Mask"
 msgstr "Berrezarri ma_skara"
 
-#: crates/desk-ui/src/commands.rs:1632
+#: crates/desk-ui/src/commands.rs:1638
 msgid "Add row above"
 msgstr "Gehitu errenkada gainean"
 
-#: crates/desk-ui/src/commands.rs:1637
+#: crates/desk-ui/src/commands.rs:1643
 msgid "Add Row _Above"
 msgstr "Ge_hitu errenkada gainean"
 
-#: crates/desk-ui/src/commands.rs:1641
+#: crates/desk-ui/src/commands.rs:1647
 msgid "Add row below"
 msgstr "Gehitu errenkada azpian"
 
-#: crates/desk-ui/src/commands.rs:1646
+#: crates/desk-ui/src/commands.rs:1652
 msgid "Add Row _Below"
 msgstr "Gehitu errenkada _azpian"
 
-#: crates/desk-ui/src/commands.rs:1648
+#: crates/desk-ui/src/commands.rs:1654
 msgid "_Delete Row"
 msgstr "_Ezabatu errenkada"
 
-#: crates/desk-ui/src/commands.rs:1651
+#: crates/desk-ui/src/commands.rs:1657
 msgid "Add column before"
 msgstr "Gehitu zutabea aurretik"
 
-#: crates/desk-ui/src/commands.rs:1656
+#: crates/desk-ui/src/commands.rs:1662
 msgid "Add Column B_efore"
 msgstr "Gehitu _zutabea aurretik"
 
-#: crates/desk-ui/src/commands.rs:1660
+#: crates/desk-ui/src/commands.rs:1666
 msgid "Add column after"
 msgstr "Gehitu zutabea ondoren"
 
-#: crates/desk-ui/src/commands.rs:1665
+#: crates/desk-ui/src/commands.rs:1671
 msgid "Add Column A_fter"
 msgstr "Gehitu zutabea _ondoren"
 
-#: crates/desk-ui/src/commands.rs:1667
+#: crates/desk-ui/src/commands.rs:1673
 msgid "Delete Co_lumn"
 msgstr "Eza_batu zutabea"
 
-#: crates/desk-ui/src/commands.rs:1668
+#: crates/desk-ui/src/commands.rs:1674
 msgid "C_lear"
 msgstr "Ga_rbitu"
 
-#: crates/desk-ui/src/commands.rs:1669
+#: crates/desk-ui/src/commands.rs:1675
 msgid "Clear All"
 msgstr "Garbitu dena"
 
-#: crates/desk-ui/src/commands.rs:1671
+#: crates/desk-ui/src/commands.rs:1677
 msgid "Sort _Ascending"
 msgstr "Orde_natu goranzko ordenan"
 
-#: crates/desk-ui/src/commands.rs:1672
+#: crates/desk-ui/src/commands.rs:1678
 msgid "Sort _Descending"
 msgstr "Or_denatu beheranzko ordenan"
 
-#: crates/desk-ui/src/commands.rs:1673
+#: crates/desk-ui/src/commands.rs:1679
 msgid "_Merge Cells"
 msgstr "Bateratu gela_xkak"
 
-#: crates/desk-ui/src/commands.rs:1674
+#: crates/desk-ui/src/commands.rs:1680
 msgid "Autofill _Down"
 msgstr "Bete _beherantz"
 
-#: crates/desk-ui/src/commands.rs:1675
+#: crates/desk-ui/src/commands.rs:1681
 msgid "Autofill _Right"
 msgstr "Bete e_skuinerantz"
 
-#: crates/desk-ui/src/commands.rs:1676 crates/desk-ui/src/undo_names.rs:128
+#: crates/desk-ui/src/commands.rs:1682 crates/desk-ui/src/undo_names.rs:128
 msgid "Break Apart"
 msgstr "Zatitu"
 
-#: crates/desk-ui/src/commands.rs:1677
+#: crates/desk-ui/src/commands.rs:1683
 msgid "Save to My Shapes…"
 msgstr "Gorde Nire formetan…"
 
-#: crates/desk-ui/src/commands.rs:1678
+#: crates/desk-ui/src/commands.rs:1684
 msgid "Move to Section _Master"
 msgstr "Eraman _sekzioaren maisura"
 
-#: crates/desk-ui/src/commands.rs:1680
+#: crates/desk-ui/src/commands.rs:1686
 msgid "Move Object to Section Layout"
 msgstr "Eraman objektua sekzioaren diseinura"
 
-#: crates/desk-ui/src/commands.rs:1682
+#: crates/desk-ui/src/commands.rs:1688
 msgid "Move to _Page"
 msgstr "E_raman orrialdera"
 
-#: crates/desk-ui/src/commands.rs:1685
+#: crates/desk-ui/src/commands.rs:1691
 msgid "Make Background Objects _Selectable"
 msgstr "Bihurtu atzeko _planoko objektuak hautagarri"
 
-#: crates/desk-ui/src/commands.rs:1690
+#: crates/desk-ui/src/commands.rs:1696
 msgid "Make Master _Objects Selectable"
 msgstr "Bihurtu objektu maisuak hauta_garri"
 
-#: crates/desk-ui/src/commands.rs:1693
+#: crates/desk-ui/src/commands.rs:1699
 msgid "Make Layout Objects Selectable"
 msgstr "Egin hautagarri diseinuko objektuak"
 
-#: crates/desk-ui/src/commands.rs:1695 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1701 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "N_abarmendu"
 
-#: crates/desk-ui/src/commands.rs:1696
+#: crates/desk-ui/src/commands.rs:1702
 msgid "_Remove Highlights and Comments"
 msgstr "_Kendu nabarmentzeak eta iruzkinak"
 
-#: crates/desk-ui/src/commands.rs:1698
+#: crates/desk-ui/src/commands.rs:1704
 msgid "_Show Comments"
 msgstr "E_rakutsi iruzkinak"
 
-#: crates/desk-ui/src/commands.rs:1699
+#: crates/desk-ui/src/commands.rs:1705
 msgid "Delete _Page…"
 msgstr "Ezaba_tu orrialdea…"
 
-#: crates/desk-ui/src/commands.rs:1700
+#: crates/desk-ui/src/commands.rs:1706
 msgid "No Guesses Found"
 msgstr "Ez da proposamenik aurkitu"
 
-#: crates/desk-ui/src/commands.rs:1701
+#: crates/desk-ui/src/commands.rs:1707
 msgid "_Automatically Update on Open"
 msgstr "Egu_neratu automatikoki irekitzean"
 
-#: crates/desk-ui/src/commands.rs:1702
+#: crates/desk-ui/src/commands.rs:1708
 msgid "Show _Directory Path"
 msgstr "Erakutsi direktorioare_n bidea"
 
-#: crates/desk-ui/src/commands.rs:1705
+#: crates/desk-ui/src/commands.rs:1711
 msgid "Always Show File_name Extension"
 msgstr "Erakutsi beti fit_xategi-izenaren luzapena"
 
-#: crates/desk-ui/src/commands.rs:1707
+#: crates/desk-ui/src/commands.rs:1713
 msgid "Use as _Sender Field"
 msgstr "Erabili igorleare_n eremu gisa"
 
-#: crates/desk-ui/src/commands.rs:1708
+#: crates/desk-ui/src/commands.rs:1714
 msgid "Fill With _My Card"
 msgstr "Bete nire t_xartelarekin"
 
-#: crates/desk-ui/src/commands.rs:1709
+#: crates/desk-ui/src/commands.rs:1715
 msgid "Single _Line Address"
 msgstr "Helbidea _lerro bakarrean"
 
-#: crates/desk-ui/src/commands.rs:1710
+#: crates/desk-ui/src/commands.rs:1716
 msgid "_Fonts…"
 msgstr "Letra-ti_poak…"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1717
 msgid "P_honetic Guide…"
 msgstr "_Ahoskera-gida…"
 
-#: crates/desk-ui/src/commands.rs:1712
+#: crates/desk-ui/src/commands.rs:1718
 #: crates/desk-ui/src/phonetic_popover.rs:67
 msgid "_Remove Phonetic Guide"
 msgstr "Ke_ndu ahoskera-gida"
 
-#: crates/desk-ui/src/commands.rs:1713 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:1719 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "_Jarraitu aldaketak"
 
-#: crates/desk-ui/src/commands.rs:1714
+#: crates/desk-ui/src/commands.rs:1720
 msgid "Acc_ept Change"
 msgstr "Ona_rtu aldaketa"
 
-#: crates/desk-ui/src/commands.rs:1717
+#: crates/desk-ui/src/commands.rs:1723
 msgid "Re_ject Change"
 msgstr "_Baztertu aldaketa"
 
-#: crates/desk-ui/src/commands.rs:1720 crates/desk-ui/src/window.rs:5264
+#: crates/desk-ui/src/commands.rs:1726 crates/desk-ui/src/window.rs:5265
 msgid "_Accept All Changes"
 msgstr "Onar_tu aldaketa guztiak"
 
-#: crates/desk-ui/src/commands.rs:1721 crates/desk-ui/src/window.rs:5263
+#: crates/desk-ui/src/commands.rs:1727 crates/desk-ui/src/window.rs:5264
 msgid "_Reject All Changes"
 msgstr "Baztertu aldaketa _guztiak"
 
-#: crates/desk-ui/src/commands.rs:1722
+#: crates/desk-ui/src/commands.rs:1728
 msgid "_Save a Copy as Final…"
 msgstr "Gorde kop_ia bat behin betiko gisa…"
 
-#: crates/desk-ui/src/commands.rs:1723
+#: crates/desk-ui/src/commands.rs:1729
 msgid "Convert _Quotes"
 msgstr "Bihurtu _komatxoak"
 
-#: crates/desk-ui/src/commands.rs:1724
+#: crates/desk-ui/src/commands.rs:1730
 msgid "Make _Upper Case"
 msgstr "_Bihurtu maiuskula"
 
-#: crates/desk-ui/src/commands.rs:1725
+#: crates/desk-ui/src/commands.rs:1731
 msgid "Make _Lower Case"
 msgstr "Bihurtu _minuskula"
 
-#: crates/desk-ui/src/commands.rs:1726
+#: crates/desk-ui/src/commands.rs:1732
 msgid "_Capitalize"
 msgstr "H_itzen hasiera maiuskulaz"
 
-#: crates/desk-ui/src/commands.rs:1728
+#: crates/desk-ui/src/commands.rs:1734
 msgid "_Rotate to Horizontal"
 msgstr "Biratu _horizontalera"
 
-#: crates/desk-ui/src/commands.rs:1729
+#: crates/desk-ui/src/commands.rs:1735
 msgid "Make Characters _Full Width"
 msgstr "_Jarri karaktereak zabalera osoan"
 
-#: crates/desk-ui/src/commands.rs:1730
+#: crates/desk-ui/src/commands.rs:1736
 msgid "Make Characters _Half Width"
 msgstr "Jarri _karaktereak zabalera erdian"
 
-#: crates/desk-ui/src/commands.rs:1731
+#: crates/desk-ui/src/commands.rs:1737
 msgid "Use _None"
 msgstr "Ez erabili _bat ere"
 
-#: crates/desk-ui/src/commands.rs:1732
+#: crates/desk-ui/src/commands.rs:1738
 msgid "No character spacing"
 msgstr "Karaktere-tarterik ez"
 
-#: crates/desk-ui/src/commands.rs:1734
+#: crates/desk-ui/src/commands.rs:1740
 msgid "Use _Default"
 msgstr "_Erabili lehenetsia"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1741
 msgid "Default baseline"
 msgstr "Oinarri-lerro lehenetsia"
 
-#: crates/desk-ui/src/commands.rs:1737
+#: crates/desk-ui/src/commands.rs:1743
 msgid "_Raise"
 msgstr "_Igo"
 
-#: crates/desk-ui/src/commands.rs:1738
+#: crates/desk-ui/src/commands.rs:1744
 msgid "Raise the text"
 msgstr "Igo testua"
 
-#: crates/desk-ui/src/commands.rs:1740
+#: crates/desk-ui/src/commands.rs:1746
 msgid "_Lower"
 msgstr "_Jaitsi"
 
-#: crates/desk-ui/src/commands.rs:1741
+#: crates/desk-ui/src/commands.rs:1747
 msgid "Lower the text"
 msgstr "Jaitsi testua"
 
-#: crates/desk-ui/src/commands.rs:1745
+#: crates/desk-ui/src/commands.rs:1751
 msgid "Check Spelling While _Typing"
 msgstr "Egiaztatu ortografia _idaztean"
 
-#: crates/desk-ui/src/commands.rs:1749
+#: crates/desk-ui/src/commands.rs:1755
 msgid "Check _Grammar While Typing"
 msgstr "Egiaztatu _gramatika idaztean"
 
-#: crates/desk-ui/src/commands.rs:1753
+#: crates/desk-ui/src/commands.rs:1759
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Bilatu _hiztegian eta sinonimoen hiztegian"
 
-#: crates/desk-ui/src/commands.rs:1755
+#: crates/desk-ui/src/commands.rs:1761
 msgid "Search the _Web"
 msgstr "B_ilatu webean"
 
-#: crates/desk-ui/src/commands.rs:1756
+#: crates/desk-ui/src/commands.rs:1762
 msgid "Search in Wi_kipedia"
 msgstr "Bilatu _Wikipedian"
 
-#: crates/desk-ui/src/commands.rs:1757
+#: crates/desk-ui/src/commands.rs:1763
 msgid "Show _Statistics"
 msgstr "Erakutsi _estatistikak"
 
-#: crates/desk-ui/src/commands.rs:1758
+#: crates/desk-ui/src/commands.rs:1764
 msgid "_Strikethrough"
 msgstr "_Marratua"
 
-#: crates/desk-ui/src/commands.rs:1760
+#: crates/desk-ui/src/commands.rs:1765
 msgid "_Right to Left"
 msgstr "_Eskuinetik ezkerrera"
 
-#: crates/desk-ui/src/commands.rs:1761
+#: crates/desk-ui/src/commands.rs:1766
 msgid "Re_verse Column Order"
 msgstr "Alderantzikatu zutaben _ordena"
 
-#: crates/desk-ui/src/commands.rs:1762
+#: crates/desk-ui/src/commands.rs:1767
 msgid "_Decrease Indent"
 msgstr "T_xikitu koska"
 
-#: crates/desk-ui/src/commands.rs:1763
+#: crates/desk-ui/src/commands.rs:1768
 msgid "Decrease Indent Level"
 msgstr "Txikitu koska-maila"
 
-#: crates/desk-ui/src/commands.rs:1765
+#: crates/desk-ui/src/commands.rs:1770
 msgid "_Increase Indent"
 msgstr "_Handitu koska"
 
-#: crates/desk-ui/src/commands.rs:1766
+#: crates/desk-ui/src/commands.rs:1771
 msgid "Increase Indent Level"
 msgstr "Handitu koska-maila"
 
-#: crates/desk-ui/src/commands.rs:1768
+#: crates/desk-ui/src/commands.rs:1773
 msgid "_Instant Alpha"
 msgstr "Be_rehalako alfa"
 
-#: crates/desk-ui/src/commands.rs:1769
+#: crates/desk-ui/src/commands.rs:1774
 msgid "Restore _Colors"
 msgstr "Leheneratu koloreak"
 
-#: crates/desk-ui/src/commands.rs:1770
+#: crates/desk-ui/src/commands.rs:1775
 msgid "Reapply _Defaults to Selection"
 msgstr "Aplikatu berriro lehenespenak _hautapenari"
 
-#: crates/desk-ui/src/commands.rs:1773
+#: crates/desk-ui/src/commands.rs:1778
 msgid "Set as Default _Text Box Appearance"
 msgstr "Ezarri _testu-koadroen itxura lehenetsi gisa"
 
-#: crates/desk-ui/src/commands.rs:1776
+#: crates/desk-ui/src/commands.rs:1781
 msgid "Show Co_nnection Lines"
 msgstr "Erakutsi _konexio-lerroak"
 
-#: crates/desk-ui/src/commands.rs:1777
+#: crates/desk-ui/src/commands.rs:1782
 msgid "_First Slide"
 msgstr "_Lehen diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1778
+#: crates/desk-ui/src/commands.rs:1783
 msgid "_Last Slide"
 msgstr "Azken _diapositiba"
 
-#: crates/desk-ui/src/commands.rs:1779
+#: crates/desk-ui/src/commands.rs:1784
 msgid "_First Page"
 msgstr "_Lehen orrialdea"
 
-#: crates/desk-ui/src/commands.rs:1782
+#: crates/desk-ui/src/commands.rs:1787
 msgid "_Last Page"
 msgstr "Azke_n orrialdea"
 
-#: crates/desk-ui/src/commands.rs:1785
+#: crates/desk-ui/src/commands.rs:1790
 msgid "Zoom to Fit _Content"
 msgstr "Zooma _edukira doitzeko"
 
-#: crates/desk-ui/src/commands.rs:1786
+#: crates/desk-ui/src/commands.rs:1791
 msgid "_Auto-Center"
 msgstr "_Zentratu automatikoki"
 
-#: crates/desk-ui/src/commands.rs:1789
+#: crates/desk-ui/src/commands.rs:1794
 msgid "_Update Style from Selection"
 msgstr "E_guneratu estiloa hautapenetik"
 
-#: crates/desk-ui/src/commands.rs:1791 crates/desk-ui/src/commands.rs:1837
+#: crates/desk-ui/src/commands.rs:1796 crates/desk-ui/src/commands.rs:1842
 msgid "_New Style from Selection"
 msgstr "Estilo _berria hautapenetik"
 
-#: crates/desk-ui/src/commands.rs:1792
+#: crates/desk-ui/src/commands.rs:1797
 msgid "Define as _Default Style"
 msgstr "Definitu estilo _lehenetsi gisa"
 
-#: crates/desk-ui/src/commands.rs:1793 crates/desk-ui/src/commands.rs:1810
+#: crates/desk-ui/src/commands.rs:1798 crates/desk-ui/src/commands.rs:1815
 #: crates/desk-ui/src/object_styles_pane.rs:345
 msgid "_Rename Style…"
 msgstr "Al_datu estiloaren izena…"
 
-#: crates/desk-ui/src/commands.rs:1794
+#: crates/desk-ui/src/commands.rs:1799
 #: crates/desk-ui/src/object_styles_pane.rs:346
 msgid "De_lete Style"
 msgstr "_Ezabatu estiloa"
 
-#: crates/desk-ui/src/commands.rs:1797
+#: crates/desk-ui/src/commands.rs:1802
 msgid "New _Paragraph Style from Selection…"
 msgstr "_Paragrafo-estilo berria hautapenetik…"
 
-#: crates/desk-ui/src/commands.rs:1801
+#: crates/desk-ui/src/commands.rs:1806
 msgid "New _Character Style from Selection…"
 msgstr "_Karaktere-estilo berria hautapenetik…"
 
-#: crates/desk-ui/src/commands.rs:1803
+#: crates/desk-ui/src/commands.rs:1808
 msgid "New _List Style from Selection…"
 msgstr "_Zerrenda-estilo berria hautapenetik…"
 
-#: crates/desk-ui/src/commands.rs:1804
+#: crates/desk-ui/src/commands.rs:1809
 msgid "Show Only Styles in _Use"
 msgstr "E_rakutsi erabiltzen diren estiloak soilik"
 
-#: crates/desk-ui/src/commands.rs:1805
+#: crates/desk-ui/src/commands.rs:1810
 msgid "Re_define from Selection"
 msgstr "_Birdefinitu hautapenetik"
 
-#: crates/desk-ui/src/commands.rs:1806
+#: crates/desk-ui/src/commands.rs:1811
 msgid "Clear O_verride"
 msgstr "Garb_itu aldaketak"
 
-#: crates/desk-ui/src/commands.rs:1807
+#: crates/desk-ui/src/commands.rs:1812
 msgid "_Select All Uses"
 msgstr "Hautatu erabilera _guztiak"
 
-#: crates/desk-ui/src/commands.rs:1808
+#: crates/desk-ui/src/commands.rs:1813
 msgid "Re_place All Uses…"
 msgstr "_Ordeztu erabilera guztiak…"
 
-#: crates/desk-ui/src/commands.rs:1809
+#: crates/desk-ui/src/commands.rs:1814
 msgid "_Following Paragraph Style…"
 msgstr "_Hurrengo paragrafoaren estiloa…"
 
-#: crates/desk-ui/src/commands.rs:1811
+#: crates/desk-ui/src/commands.rs:1816
 msgid "_Delete Style…"
 msgstr "_Ezabatu estiloa…"
 
-#: crates/desk-ui/src/commands.rs:1815
+#: crates/desk-ui/src/commands.rs:1820
 msgid "D_uplicate"
 msgstr "Bik_oiztu"
 
-#: crates/desk-ui/src/commands.rs:1818
+#: crates/desk-ui/src/commands.rs:1823
 msgid "_One Page"
 msgstr "_Orrialde bat"
 
-#: crates/desk-ui/src/commands.rs:1819
+#: crates/desk-ui/src/commands.rs:1824
 msgid "_Two Pages"
 msgstr "_Bi orrialde"
 
-#: crates/desk-ui/src/commands.rs:1820
+#: crates/desk-ui/src/commands.rs:1825
 msgid "Unite Shapes"
 msgstr "Batu formak"
 
-#: crates/desk-ui/src/commands.rs:1821
+#: crates/desk-ui/src/commands.rs:1826
 msgid "Intersect Shapes"
 msgstr "Formen ebakidura"
 
-#: crates/desk-ui/src/commands.rs:1822
+#: crates/desk-ui/src/commands.rs:1827
 msgid "Subtract Shapes"
 msgstr "Formen kenketa"
 
-#: crates/desk-ui/src/commands.rs:1823
+#: crates/desk-ui/src/commands.rs:1828
 msgid "Exclude Shapes"
 msgstr "Salbuetsi formak"
 
-#: crates/desk-ui/src/commands.rs:1824
+#: crates/desk-ui/src/commands.rs:1829
 msgid "_Ignore Spelling"
 msgstr "Ezikusi _ortografia"
 
-#: crates/desk-ui/src/commands.rs:1825
+#: crates/desk-ui/src/commands.rs:1830
 msgid "_Learn Spelling"
 msgstr "Ikasi ortogra_fia"
 
-#: crates/desk-ui/src/commands.rs:1826
+#: crates/desk-ui/src/commands.rs:1831
 msgid "Never _Hyphenate"
 msgstr "Ez z_atitu inoiz"
 
-#: crates/desk-ui/src/commands.rs:1827
+#: crates/desk-ui/src/commands.rs:1832
 msgid "Allow _Hyphenation"
 msgstr "B_aimendu hitz-zatiketa"
 
-#: crates/desk-ui/src/commands.rs:1828
+#: crates/desk-ui/src/commands.rs:1833
 msgid "Set Pass_word…"
 msgstr "Ezarri _pasahitza…"
 
-#: crates/desk-ui/src/commands.rs:1829
+#: crates/desk-ui/src/commands.rs:1834
 msgid "Change Pass_word…"
 msgstr "Aldatu _pasahitza…"
 
-#: crates/desk-ui/src/commands.rs:1830
+#: crates/desk-ui/src/commands.rs:1835
 msgid "Page _Templates…"
 msgstr "Orrialde-_txantiloiak…"
 
-#: crates/desk-ui/src/commands.rs:1831
+#: crates/desk-ui/src/commands.rs:1836
 msgid "_Reapply Page Template"
 msgstr "_Aplikatu berriro orrialde-txantiloia"
 
-#: crates/desk-ui/src/commands.rs:1834
+#: crates/desk-ui/src/commands.rs:1839
 msgid "_Mail Merge…"
 msgstr "_Posta-konbinazioa…"
 
-#: crates/desk-ui/src/commands.rs:1839
+#: crates/desk-ui/src/commands.rs:1844
 msgid "_About {app}"
 msgstr "{app}(r)i _buruz"
 
-#: crates/desk-ui/src/commands.rs:1842
+#: crates/desk-ui/src/commands.rs:1847
 msgid "_Zoom"
 msgstr "_Zooma"
 
-#: crates/desk-ui/src/commands.rs:1844
+#: crates/desk-ui/src/commands.rs:1849
 msgid "_Align Objects"
 msgstr "Lerrokatu ob_jektuak"
 
-#: crates/desk-ui/src/commands.rs:1845
+#: crates/desk-ui/src/commands.rs:1850
 msgid "Mask with S_hape"
 msgstr "Maskaratu _formarekin"
 
-#: crates/desk-ui/src/commands.rs:1846
+#: crates/desk-ui/src/commands.rs:1851
 msgid "_Author Color"
 msgstr "E_gilearen kolorea"
 
-#: crates/desk-ui/src/commands.rs:1847
+#: crates/desk-ui/src/commands.rs:1852
 msgid "Change _Markup"
 msgstr "Aldaketen _markak"
 
-#: crates/desk-ui/src/commands.rs:1849
+#: crates/desk-ui/src/commands.rs:1854
 msgid "S_hape"
 msgstr "Form_a"
 
-#: crates/desk-ui/src/commands.rs:1850
+#: crates/desk-ui/src/commands.rs:1855
 msgid "_Table of Contents"
 msgstr "A_urkibidea"
 
-#: crates/desk-ui/src/commands.rs:1853
+#: crates/desk-ui/src/commands.rs:1858
 msgid "Previous or Next Place"
 msgstr "Aurreko edo hurrengo lekua"
 
-#: crates/desk-ui/src/commands.rs:1856
+#: crates/desk-ui/src/commands.rs:1861
 msgid "Navigate _By"
 msgstr "Nabigatu _honen arabera"
 
-#: crates/desk-ui/src/commands.rs:1857
+#: crates/desk-ui/src/commands.rs:1862
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Hitz kopurua"
 
-#: crates/desk-ui/src/commands.rs:1858
+#: crates/desk-ui/src/commands.rs:1863
 msgid "_Wrap"
 msgstr "_Inguratzea"
 
-#: crates/desk-ui/src/commands.rs:1859
+#: crates/desk-ui/src/commands.rs:1864
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
@@ -3714,65 +3711,65 @@ msgstr "_Inguratzea"
 msgid "Paragraph Style"
 msgstr "Paragrafo-estiloa"
 
-#: crates/desk-ui/src/commands.rs:1860
+#: crates/desk-ui/src/commands.rs:1865
 msgid "C_haracter Style"
 msgstr "_Karaktere-estiloa"
 
-#: crates/desk-ui/src/commands.rs:1861
+#: crates/desk-ui/src/commands.rs:1866
 msgid "L_ist"
 msgstr "Zerren_da"
 
-#: crates/desk-ui/src/commands.rs:1862
+#: crates/desk-ui/src/commands.rs:1867
 msgid "_Line Spacing"
 msgstr "L_erroartea"
 
-#: crates/desk-ui/src/commands.rs:1863
+#: crates/desk-ui/src/commands.rs:1868
 msgid "Col_umns"
 msgstr "_Zutabeak"
 
-#: crates/desk-ui/src/commands.rs:1864 crates/desk-ui/src/spelling_page.rs:56
+#: crates/desk-ui/src/commands.rs:1869 crates/desk-ui/src/spelling_page.rs:56
 msgid "Guesses"
 msgstr "Proposamenak"
 
-#: crates/desk-ui/src/commands.rs:1865
+#: crates/desk-ui/src/commands.rs:1870
 msgid "Number _Format"
 msgstr "Ze_nbakiaren formatua"
 
-#: crates/desk-ui/src/commands.rs:1866
+#: crates/desk-ui/src/commands.rs:1871
 msgid "Date and Time _Format"
 msgstr "Data _eta orduaren formatua"
 
-#: crates/desk-ui/src/commands.rs:1867
+#: crates/desk-ui/src/commands.rs:1872
 msgid "Change _Field"
 msgstr "Aldatu _eremua"
 
-#: crates/desk-ui/src/commands.rs:1868
+#: crates/desk-ui/src/commands.rs:1873
 msgid "_Sender Field"
 msgstr "_Igorlearen eremua"
 
-#: crates/desk-ui/src/commands.rs:1869
+#: crates/desk-ui/src/commands.rs:1874
 msgid "_Mail Merge Field"
 msgstr "_Konbinazio-eremua"
 
-#: crates/desk-ui/src/commands.rs:1870 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:1875 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:157
 msgid "Populate With"
 msgstr "Bete honekin"
 
-#: crates/desk-ui/src/commands.rs:1871
+#: crates/desk-ui/src/commands.rs:1876
 msgid "_Shortcut"
 msgstr "_Laster-tekla"
 
-#: crates/desk-ui/src/commands.rs:2019 crates/desk-ui/src/window.rs:5932
+#: crates/desk-ui/src/commands.rs:2024 crates/desk-ui/src/window.rs:5933
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Orrialdeak"
 
-#: crates/desk-ui/src/commands.rs:2020
+#: crates/desk-ui/src/commands.rs:2025
 msgid "Sheets and Tables"
 msgstr "Orriak eta taulak"
 
-#: crates/desk-ui/src/commands.rs:2021
+#: crates/desk-ui/src/commands.rs:2026
 msgid "Slides"
 msgstr "Diapositibak"
 
@@ -3790,7 +3787,7 @@ msgstr "Atzo, {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:40
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/table_pane.rs:313 crates/desk-ui/src/undo_names.rs:218
+#: crates/desk-ui/src/table_pane.rs:315 crates/desk-ui/src/undo_names.rs:218
 #: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Iruzkina"
@@ -3879,16 +3876,16 @@ msgid "Highlight by {author}"
 msgstr "{author}(e)k nabarmendua"
 
 #: crates/desk-ui/src/comments_page.rs:724
-#: crates/desk-ui/src/editing/find.rs:370
+#: crates/desk-ui/src/editing/find.rs:375
 #: crates/desk-ui/src/surface_comments.rs:280
 msgid "Comment by {author}"
 msgstr "{author}(r)en iruzkina"
 
 #: crates/desk-ui/src/comments_page.rs:757
 #: crates/desk-ui/src/drawing_bar.rs:101
-#: crates/desk-ui/src/language_region.rs:434
+#: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/window.rs:5897
+#: crates/desk-ui/src/window.rs:5898
 msgid "_Done"
 msgstr "_Eginda"
 
@@ -3897,7 +3894,7 @@ msgid "Highlight"
 msgstr "Nabarmentzea"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:267 crates/desk-ui/src/window.rs:5939
+#: crates/desk-ui/src/undo_names.rs:267 crates/desk-ui/src/window.rs:5940
 msgid "Table of Contents"
 msgstr "Aurkibidea"
 
@@ -3923,11 +3920,11 @@ msgstr "Txertatu aurkibidea kurtsorean"
 
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/function_browser.rs:17
-#: crates/desk-ui/src/table_pane.rs:32
+#: crates/desk-ui/src/table_pane.rs:31
 msgid "Date and Time"
 msgstr "Data eta ordua"
 
-#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:29
+#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:28
 msgid "Number"
 msgstr "Zenbakia"
 
@@ -3941,12 +3938,12 @@ msgstr "Zenbakia"
 #: crates/desk-ui/src/editing/threads.rs:543
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
-#: crates/desk-ui/src/formatting.rs:395 crates/desk-ui/src/formatting.rs:486
-#: crates/desk-ui/src/formatting.rs:522
+#: crates/desk-ui/src/formatting.rs:403 crates/desk-ui/src/formatting.rs:497
+#: crates/desk-ui/src/formatting.rs:543
 #: crates/desk-ui/src/function_browser.rs:25
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
-#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:36
+#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:35
 #: crates/desk-ui/src/undo_names.rs:173
 msgid "Text"
 msgstr "Testua"
@@ -3959,7 +3956,7 @@ msgstr "Osokoa"
 msgid "Decimal"
 msgstr "Hamartarra"
 
-#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:30
+#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:29
 msgid "Currency"
 msgstr "Moneta"
 
@@ -4041,7 +4038,7 @@ msgstr "Bilioiak"
 msgid "Trillions (T)"
 msgstr "Bilioiak (T)"
 
-#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:35
+#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:34
 msgid "Scientific"
 msgstr "Zientifikoa"
 
@@ -4055,7 +4052,7 @@ msgstr "Sortu formatu pertsonalizatua"
 
 #: crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4544
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4545
 msgid "Format"
 msgstr "Formatua"
 
@@ -4155,14 +4152,14 @@ msgstr[0] "{n} orrialde"
 msgstr[1] "{n} orrialde"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:465 crates/desk-ui/src/inspector.rs:135
+#: crates/desk-ui/src/formatting.rs:473 crates/desk-ui/src/inspector.rs:135
 #: crates/desk-ui/src/layout_pane.rs:245 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links.rs:104
 msgid "Page"
 msgstr "Orrialdea"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:538 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/formatting.rs:559 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:265
 msgid "Section"
 msgstr "Sekzioa"
@@ -4322,7 +4319,7 @@ msgstr "_Zabalera"
 msgid "Draw with the pointer or a stylus"
 msgstr "Marraztu erakuslearekin edo arkatz digitalarekin"
 
-#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:432
+#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:440
 #: crates/desk-ui/src/inspector.rs:130
 msgid "Drawing"
 msgstr "Marrazkia"
@@ -4332,7 +4329,7 @@ msgid "_Edit Drawing"
 msgstr "Editatu _marrazkia"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4542 crates/desk-ui/src/window.rs:4543
+#: crates/desk-ui/src/window.rs:4543 crates/desk-ui/src/window.rs:4544
 msgid "Edit"
 msgstr "Editatu"
 
@@ -4350,7 +4347,7 @@ msgstr "Haren lerroak berriro marrazten dira, marraztu ziren ordenan"
 
 #: crates/desk-ui/src/drawing_pane.rs:53
 #: crates/desk-ui/src/function_browser.rs:18
-#: crates/desk-ui/src/table_pane.rs:33
+#: crates/desk-ui/src/table_pane.rs:32
 msgid "Duration"
 msgstr "Iraupena"
 
@@ -4369,7 +4366,7 @@ msgstr "Amaitzean berriro hasten da"
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4518
+#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4519
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -4390,13 +4387,13 @@ msgid "The first letters as tall as several lines"
 msgstr "Lehen letrak hainbat lerro bezain altuak"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:68 crates/desk-ui/src/line_spacing.rs:41
-#: crates/desk-ui/src/line_spacing.rs:167
+#: crates/desk-ui/src/line_spacing.rs:164
 #: crates/desk-ui/src/writing_tools.rs:80
 msgid "Lines"
 msgstr "Lerroak"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1075 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1101 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Karaktereak"
 
@@ -4424,7 +4421,7 @@ msgstr "Koska negatiboa"
 msgid "Percent of the width of the letters, in the margin"
 msgstr "Letren zabaleraren ehunekoa, marjinan"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:81 crates/desk-ui/src/formatting.rs:286
+#: crates/desk-ui/src/drop_cap_pane.rs:81 crates/desk-ui/src/formatting.rs:294
 msgid "Spacing"
 msgstr "Tartea"
 
@@ -4437,7 +4434,7 @@ msgstr "Atzeko forma"
 msgid "Border"
 msgstr "Ertza"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:308
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:310
 msgid "Border Width"
 msgstr "Ertzaren zabalera"
 
@@ -4507,11 +4504,11 @@ msgstr "{n}. orrialdea"
 msgid "Shape"
 msgstr "Forma"
 
-#: crates/desk-ui/src/editing/find.rs:359
+#: crates/desk-ui/src/editing/find.rs:364
 msgid "Table, cell {cell}"
 msgstr "Taula, {cell} gelaxka"
 
-#: crates/desk-ui/src/editing/find.rs:361
+#: crates/desk-ui/src/editing/find.rs:366
 msgid "Table “{name}”, cell {cell}"
 msgstr "“{name}” taula, {cell} gelaxka"
 
@@ -4563,12 +4560,12 @@ msgid "Open at _Once"
 msgstr "Ireki _berehala"
 
 #: crates/desk-ui/src/editing/object_looks.rs:156
-#: crates/desk-ui/src/editing/object_looks.rs:185
-#: crates/desk-ui/src/formatting.rs:350 crates/desk-ui/src/formatting.rs:357
-#: crates/desk-ui/src/formatting.rs:383 crates/desk-ui/src/formatting.rs:405
-#: crates/desk-ui/src/formatting.rs:431 crates/desk-ui/src/formatting.rs:441
-#: crates/desk-ui/src/formatting.rs:453 crates/desk-ui/src/formatting.rs:518
-#: crates/desk-ui/src/object_text_pane.rs:137
+#: crates/desk-ui/src/editing/object_looks.rs:186
+#: crates/desk-ui/src/formatting.rs:358 crates/desk-ui/src/formatting.rs:365
+#: crates/desk-ui/src/formatting.rs:391 crates/desk-ui/src/formatting.rs:413
+#: crates/desk-ui/src/formatting.rs:439 crates/desk-ui/src/formatting.rs:449
+#: crates/desk-ui/src/formatting.rs:461 crates/desk-ui/src/formatting.rs:539
+#: crates/desk-ui/src/object_text_pane.rs:168
 msgid "Style"
 msgstr "Estiloa"
 
@@ -4637,16 +4634,16 @@ msgstr "%s(e)k aldatutako gelaxka"
 msgid "Table Style {number}"
 msgstr "{number}. taula-estiloa"
 
-#: crates/desk-ui/src/editing/tables.rs:432
+#: crates/desk-ui/src/editing/tables.rs:467
 msgid "Region"
 msgstr "Eskualdea"
 
-#: crates/desk-ui/src/editing/tables.rs:819
+#: crates/desk-ui/src/editing/tables.rs:849
 #, c-format
 msgid "%d cells selected"
 msgstr "%d gelaxka hautatuta"
 
-#: crates/desk-ui/src/editing/tables.rs:835
+#: crates/desk-ui/src/editing/tables.rs:865
 #, c-format
 msgid "%d objects selected"
 msgstr "%d objektu hautatuta"
@@ -4834,7 +4831,7 @@ msgstr "Ingeradaren zabalera"
 msgid "Character Background"
 msgstr "Karaktereen atzeko planoa"
 
-#: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/language_region.rs:286
+#: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/language_region.rs:289
 #: crates/desk-ui/src/spelling_page.rs:375 crates/desk-ui/src/undo_names.rs:136
 msgid "Language"
 msgstr "Hizkuntza"
@@ -4963,7 +4960,7 @@ msgstr "EPUB liburua"
 msgid "Word document"
 msgstr "Word dokumentua"
 
-#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2957
+#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2958
 msgid "Save as Template"
 msgstr "Gorde txantiloi gisa"
 
@@ -4979,11 +4976,11 @@ msgstr "Esportatu EPUBera"
 msgid "Export to Word"
 msgstr "Esportatu Wordera"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3567
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3568
 msgid "Replace {name}?"
 msgstr "{name} ordeztu?"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3569
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3570
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
@@ -4991,7 +4988,7 @@ msgstr ""
 "gainidatziko du."
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3054 crates/desk-ui/src/window.rs:3573
+#: crates/desk-ui/src/window.rs:3055 crates/desk-ui/src/window.rs:3574
 msgid "_Replace"
 msgstr "_Ordeztu"
 
@@ -5154,7 +5151,7 @@ msgstr ""
 
 #: crates/desk-ui/src/export_dialog.rs:135
 #: crates/desk-ui/src/export_dialog.rs:267
-#: crates/desk-ui/src/object_text_pane.rs:184
+#: crates/desk-ui/src/object_text_pane.rs:215
 msgid "Advanced Options"
 msgstr "Aukera aurreratuak"
 
@@ -5223,7 +5220,7 @@ msgid "Cate_gory"
 msgstr "_Kategoria"
 
 #: crates/desk-ui/src/export_dialog.rs:273
-#: crates/desk-ui/src/language_region.rs:297
+#: crates/desk-ui/src/language_region.rs:300
 msgid "_Language"
 msgstr "_Hizkuntza"
 
@@ -5239,7 +5236,7 @@ msgstr "Liburuaren edukiak aurkibidearen estiloak zerrendatzen ditu"
 msgid "_Embed Fonts"
 msgstr "Kapsulatu _letra-tipoak"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2963
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2964
 msgid "_Save…"
 msgstr "_Gorde…"
 
@@ -5273,7 +5270,7 @@ msgid "No Fill"
 msgstr "Betegarririk ez"
 
 #: crates/desk-ui/src/fill_rows.rs:183
-#: crates/desk-ui/src/object_text_pane.rs:165
+#: crates/desk-ui/src/object_text_pane.rs:196
 #: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Kolore-betegarria"
@@ -5294,12 +5291,12 @@ msgstr "Irudi tindatuaren betegarria"
 msgid "Advanced Gradient Fill"
 msgstr "Gradiente-betegarri aurreratua"
 
-#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:283
-#: crates/desk-ui/src/table_pane.rs:300 crates/desk-ui/src/undo_names.rs:88
+#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:285
+#: crates/desk-ui/src/table_pane.rs:302 crates/desk-ui/src/undo_names.rs:88
 msgid "Fill"
 msgstr "Betegarria"
 
-#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:384
+#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:392
 #: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:484
 #: crates/desk-ui/src/picture_pane.rs:126 crates/desk-ui/src/style_looks.rs:41
 msgid "Image"
@@ -5628,7 +5625,7 @@ msgid "Double"
 msgstr "Bikoitza"
 
 #: crates/desk-ui/src/fonts.rs:345 crates/desk-ui/src/fonts.rs:511
-#: crates/desk-ui/src/object_text_pane.rs:106
+#: crates/desk-ui/src/object_text_pane.rs:137
 msgid "Family"
 msgstr "Familia"
 
@@ -5669,10 +5666,10 @@ msgid "Strikethrough"
 msgstr "Marratua"
 
 #: crates/desk-ui/src/fonts.rs:532 crates/desk-ui/src/fonts.rs:533
-#: crates/desk-ui/src/fonts.rs:535 crates/desk-ui/src/object_text_pane.rs:143
-#: crates/desk-ui/src/object_text_pane.rs:149
-#: crates/desk-ui/src/object_text_pane.rs:150
-#: crates/desk-ui/src/object_text_pane.rs:152
+#: crates/desk-ui/src/fonts.rs:535 crates/desk-ui/src/object_text_pane.rs:174
+#: crates/desk-ui/src/object_text_pane.rs:180
+#: crates/desk-ui/src/object_text_pane.rs:181
+#: crates/desk-ui/src/object_text_pane.rs:183
 #: crates/desk-ui/src/undo_names.rs:268
 msgid "Text Color"
 msgstr "Testuaren kolorea"
@@ -5720,7 +5717,7 @@ msgstr "Letra-tipoaren ezaugarriak, dituenean"
 msgid "Font Features"
 msgstr "Letra-tipoaren ezaugarriak"
 
-#: crates/desk-ui/src/fonts.rs:660 crates/desk-ui/src/object_text_pane.rs:110
+#: crates/desk-ui/src/fonts.rs:660 crates/desk-ui/src/object_text_pane.rs:141
 msgid "Fonts"
 msgstr "Letra-tipoak"
 
@@ -5774,7 +5771,7 @@ msgstr "Lerrokatu eskuinean"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
 #: crates/desk-ui/src/styles_drawer.rs:125
-#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3636
+#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3637
 msgid "Paragraph Styles"
 msgstr "Paragrafo-estiloak"
 
@@ -5794,7 +5791,7 @@ msgstr "Paragrafo-estiloa"
 
 #: crates/desk-ui/src/format_pane.rs:169
 #: crates/desk-ui/src/styles_drawer.rs:138
-#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3637
+#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3638
 msgid "Character Styles"
 msgstr "Karaktere-estiloak"
 
@@ -5829,121 +5826,121 @@ msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "Bikoi_ztu"
 
-#: crates/desk-ui/src/formatting.rs:247
+#: crates/desk-ui/src/formatting.rs:249
 msgid "Before Paragraph"
 msgstr "Paragrafoaren aurretik"
 
-#: crates/desk-ui/src/formatting.rs:248
+#: crates/desk-ui/src/formatting.rs:250
 msgid "After Paragraph"
 msgstr "Paragrafoaren ondoren"
 
-#: crates/desk-ui/src/formatting.rs:253
+#: crates/desk-ui/src/formatting.rs:255
 msgid "First Line"
 msgstr "Lehen lerroa"
 
-#: crates/desk-ui/src/formatting.rs:292
+#: crates/desk-ui/src/formatting.rs:300
 msgid "Indents"
 msgstr "Koskak"
 
-#: crates/desk-ui/src/formatting.rs:297
+#: crates/desk-ui/src/formatting.rs:305
 msgid "Hyphenate Words"
 msgstr "Zatitu hitzak"
 
-#: crates/desk-ui/src/formatting.rs:298
+#: crates/desk-ui/src/formatting.rs:306
 msgid "At the ends of lines, in the language of the text"
 msgstr "Lerroen amaieran, testuaren hizkuntzan"
 
-#: crates/desk-ui/src/formatting.rs:300 crates/desk-ui/src/undo_names.rs:96
+#: crates/desk-ui/src/formatting.rs:308 crates/desk-ui/src/undo_names.rs:96
 msgid "Hyphenation"
 msgstr "Hitz-zatiketa"
 
-#: crates/desk-ui/src/formatting.rs:304
+#: crates/desk-ui/src/formatting.rs:312
 msgid "Hyphenate the Document"
 msgstr "Zatitu dokumentuko hitzak"
 
-#: crates/desk-ui/src/formatting.rs:305
+#: crates/desk-ui/src/formatting.rs:313
 msgid "In every paragraph that allows it"
 msgstr "Baimentzen duen paragrafo guztietan"
 
-#: crates/desk-ui/src/formatting.rs:308
+#: crates/desk-ui/src/formatting.rs:316
 msgid "Use Ligatures"
 msgstr "Erabili lotuak"
 
-#: crates/desk-ui/src/formatting.rs:309
+#: crates/desk-ui/src/formatting.rs:317
 msgid "In the whole document"
 msgstr "Dokumentu osoan"
 
-#: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/undo_names.rs:225
+#: crates/desk-ui/src/formatting.rs:320 crates/desk-ui/src/undo_names.rs:225
 msgid "Facing Pages"
 msgstr "Aurrez aurreko orrialdeak"
 
-#: crates/desk-ui/src/formatting.rs:313
+#: crates/desk-ui/src/formatting.rs:321
 msgid "Left and right pages swap their margins, as in a book"
 msgstr ""
 "Ezkerreko eta eskuineko orrialdeek marjinak trukatzen dituzte, liburu batean "
 "bezala"
 
-#: crates/desk-ui/src/formatting.rs:316 crates/desk-ui/src/undo_names.rs:288
+#: crates/desk-ui/src/formatting.rs:324 crates/desk-ui/src/undo_names.rs:288
 msgid "Document Body"
 msgstr "Dokumentuaren gorputza"
 
-#: crates/desk-ui/src/formatting.rs:318
+#: crates/desk-ui/src/formatting.rs:326
 msgid "Text that flows from page to page; off, a page layout document"
 msgstr ""
 "Orrialdetik orrialdera jariatzen den testua; desaktibatuta, orrialde-"
 "diseinuko dokumentua"
 
-#: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:273
+#: crates/desk-ui/src/formatting.rs:378 crates/desk-ui/src/layout_pane.rs:273
 #: crates/desk-ui/src/undo_names.rs:233
 msgid "Layout"
 msgstr "Diseinua"
 
-#: crates/desk-ui/src/formatting.rs:375
+#: crates/desk-ui/src/formatting.rs:383
 msgid "More"
 msgstr "Gehiago"
 
-#: crates/desk-ui/src/formatting.rs:406 crates/desk-ui/src/inspector.rs:122
+#: crates/desk-ui/src/formatting.rs:414 crates/desk-ui/src/inspector.rs:122
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Movie"
 msgstr "Filma"
 
-#: crates/desk-ui/src/formatting.rs:414 crates/desk-ui/src/inspector.rs:123
+#: crates/desk-ui/src/formatting.rs:422 crates/desk-ui/src/inspector.rs:123
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Sound"
 msgstr "Soinua"
 
-#: crates/desk-ui/src/formatting.rs:422
+#: crates/desk-ui/src/formatting.rs:430
 #: crates/desk-ui/src/object_styles_pane.rs:52 crates/desk-ui/src/ready.rs:670
 msgid "Gallery"
 msgstr "Galeria"
 
-#: crates/desk-ui/src/formatting.rs:540 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:561 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Laster-markak"
 
-#: crates/desk-ui/src/formatting.rs:1066
+#: crates/desk-ui/src/formatting.rs:1092
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Estatistikak"
 
-#: crates/desk-ui/src/formatting.rs:1068
+#: crates/desk-ui/src/formatting.rs:1094
 msgid "Show All"
 msgstr "Erakutsi dena"
 
-#: crates/desk-ui/src/formatting.rs:1074 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1100 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Hitzak"
 
-#: crates/desk-ui/src/formatting.rs:1076 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1102 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Paragrafoak"
 
-#: crates/desk-ui/src/formatting.rs:1077 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1103 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Sekzioak"
 
-#: crates/desk-ui/src/formatting.rs:1078 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1104 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Grafikoak"
 
@@ -6313,12 +6310,12 @@ msgstr "3D objektua"
 
 #: crates/desk-ui/src/inspector.rs:132 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4551
+#: crates/desk-ui/src/window.rs:4552
 msgid "Objects"
 msgstr "Objektuak"
 
 #: crates/desk-ui/src/inspector.rs:134 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:890 crates/desk-ui/src/window.rs:4517
+#: crates/desk-ui/src/window.rs:890 crates/desk-ui/src/window.rs:4518
 #: crates/desk-ui/src/window/slides.rs:408
 msgid "Slide"
 msgstr "Diapositiba"
@@ -6675,47 +6672,47 @@ msgstr "Kosovo"
 msgid "South Africa"
 msgstr "Hegoafrika"
 
-#: crates/desk-ui/src/language_region.rs:179
+#: crates/desk-ui/src/language_region.rs:182
 msgid "Africa"
 msgstr "Afrika"
 
-#: crates/desk-ui/src/language_region.rs:180
+#: crates/desk-ui/src/language_region.rs:183
 msgid "Americas"
 msgstr "Amerika"
 
-#: crates/desk-ui/src/language_region.rs:181
+#: crates/desk-ui/src/language_region.rs:184
 msgid "Asia"
 msgstr "Asia"
 
-#: crates/desk-ui/src/language_region.rs:182
+#: crates/desk-ui/src/language_region.rs:185
 msgid "Europe"
 msgstr "Europa"
 
-#: crates/desk-ui/src/language_region.rs:183
+#: crates/desk-ui/src/language_region.rs:186
 msgid "Oceania"
 msgstr "Ozeania"
 
-#: crates/desk-ui/src/language_region.rs:278
+#: crates/desk-ui/src/language_region.rs:281
 msgid "System ({language})"
 msgstr "Sistema ({language})"
 
-#: crates/desk-ui/src/language_region.rs:279
+#: crates/desk-ui/src/language_region.rs:282
 msgid "System"
 msgstr "Sistema"
 
-#: crates/desk-ui/src/language_region.rs:303
+#: crates/desk-ui/src/language_region.rs:306
 msgid "Example"
 msgstr "Adibidea"
 
-#: crates/desk-ui/src/language_region.rs:314
+#: crates/desk-ui/src/language_region.rs:317
 msgid "Other Regions"
 msgstr "Beste eskualdeak"
 
-#: crates/desk-ui/src/language_region.rs:378
+#: crates/desk-ui/src/language_region.rs:377
 msgid "Regions of {language}"
 msgstr "Eskualdeak: {language}"
 
-#: crates/desk-ui/src/language_region.rs:448
+#: crates/desk-ui/src/language_region.rs:447
 msgid "Language and Region"
 msgstr "Hizkuntza eta eskualdea"
 
@@ -6955,7 +6952,7 @@ msgstr ""
 "lerroak beste leku batean zatitu daitezke."
 
 #: crates/desk-ui/src/lib.rs:1031 crates/desk-ui/src/window.rs:1649
-#: crates/desk-ui/src/window.rs:3457
+#: crates/desk-ui/src/window.rs:3458
 msgid "Untitled"
 msgstr "Izengabea"
 
@@ -6975,8 +6972,8 @@ msgid ""
 msgstr ""
 "{app} ustekabean itxi da. Dokumentu hauen aldaketak gorde dira: {names}."
 
-#: crates/desk-ui/src/lib.rs:1048 crates/desk-ui/src/window.rs:4221
-#: crates/desk-ui/src/window.rs:4275
+#: crates/desk-ui/src/lib.rs:1048 crates/desk-ui/src/window.rs:4222
+#: crates/desk-ui/src/window.rs:4276
 msgid "_Discard"
 msgstr "_Alde batera utzi"
 
@@ -7004,11 +7001,11 @@ msgstr "Zehazki"
 msgid "Between"
 msgstr "Artean"
 
-#: crates/desk-ui/src/line_spacing.rs:109 crates/desk-ui/src/undo_names.rs:234
+#: crates/desk-ui/src/line_spacing.rs:106 crates/desk-ui/src/undo_names.rs:234
 msgid "Line Spacing"
 msgstr "Lerroartea"
 
-#: crates/desk-ui/src/line_spacing.rs:111
+#: crates/desk-ui/src/line_spacing.rs:108
 msgid "Spacing Between Lines"
 msgstr "Lerroen arteko distantzia"
 
@@ -7258,7 +7255,7 @@ msgid "Bullets & Numbering"
 msgstr "Buletak eta zenbakitzea"
 
 #: crates/desk-ui/src/lists_pane.rs:412 crates/desk-ui/src/styles_drawer.rs:156
-#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3638
+#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3639
 msgid "List Styles"
 msgstr "Zerrenda-estiloak"
 
@@ -7412,7 +7409,7 @@ msgstr "Hurrengo erregistroa"
 msgid "Record"
 msgstr "Erregistroa"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:281
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:283
 msgid "Merge"
 msgstr "Konbinatu"
 
@@ -7875,42 +7872,42 @@ msgstr "lehenetsia"
 msgid "No style"
 msgstr "Estilorik ez"
 
-#: crates/desk-ui/src/object_text_pane.rs:176
-msgid "Apply Gradient to Entire Page"
-msgstr "Aplikatu gradientea orrialde osoari"
-
-#: crates/desk-ui/src/object_text_pane.rs:177
-msgid "The gradient stretches across the page"
-msgstr "Gradientea orrialde osoan zehar hedatzen da"
-
-#: crates/desk-ui/src/object_text_pane.rs:189
-#: crates/desk-ui/src/tab_stops.rs:282 crates/desk-ui/src/table_pane.rs:350
-#: crates/desk-ui/src/undo_names.rs:206
-msgid "Alignment"
-msgstr "Lerrokatzea"
-
-#: crates/desk-ui/src/object_text_pane.rs:211
-#: crates/desk-ui/src/object_text_pane.rs:213
-#: crates/desk-ui/src/table_pane.rs:243
-msgid "Right to Left"
-msgstr "Eskuinetik ezkerrera"
-
-#: crates/desk-ui/src/object_text_pane.rs:216
-msgid "Horizontal"
-msgstr "Horizontala"
-
-#: crates/desk-ui/src/object_text_pane.rs:220 crates/desk-ui/src/ruler.rs:600
+#: crates/desk-ui/src/object_text_pane.rs:93 crates/desk-ui/src/ruler.rs:600
 #: crates/desk-ui/src/ruler.rs:615 crates/desk-ui/src/ruler.rs:643
 #: crates/desk-ui/src/undo_names.rs:293
 msgid "Indent"
 msgstr "Koska"
 
-#: crates/desk-ui/src/object_text_pane.rs:384
+#: crates/desk-ui/src/object_text_pane.rs:207
+msgid "Apply Gradient to Entire Page"
+msgstr "Aplikatu gradientea orrialde osoari"
+
+#: crates/desk-ui/src/object_text_pane.rs:208
+msgid "The gradient stretches across the page"
+msgstr "Gradientea orrialde osoan zehar hedatzen da"
+
+#: crates/desk-ui/src/object_text_pane.rs:220
+#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:340
+#: crates/desk-ui/src/undo_names.rs:206
+msgid "Alignment"
+msgstr "Lerrokatzea"
+
+#: crates/desk-ui/src/object_text_pane.rs:232
+#: crates/desk-ui/src/object_text_pane.rs:234
+#: crates/desk-ui/src/table_pane.rs:245
+msgid "Right to Left"
+msgstr "Eskuinetik ezkerrera"
+
+#: crates/desk-ui/src/object_text_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:341
+msgid "Horizontal"
+msgstr "Horizontala"
+
+#: crates/desk-ui/src/object_text_pane.rs:405
 msgid "Type in the shape to format its text"
 msgstr "Idatzi forman haren testuari formatua emateko"
 
-#: crates/desk-ui/src/objects_pane.rs:59 crates/desk-ui/src/table_pane.rs:360
-#: crates/desk-ui/src/undo_names.rs:275
+#: crates/desk-ui/src/objects_pane.rs:59 crates/desk-ui/src/undo_names.rs:275
 msgid "Vertical Alignment"
 msgstr "Lerrokatze bertikala"
 
@@ -8247,7 +8244,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Irudiak erakusten duena esaten du, ikusi ezin dutenentzat"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:258 crates/desk-ui/src/window.rs:2553
+#: crates/desk-ui/src/undo_names.rs:258 crates/desk-ui/src/window.rs:2554
 msgid "Reduce File Size"
 msgstr "Txikiagotu fitxategia"
 
@@ -8374,7 +8371,7 @@ msgstr ""
 "Txikiagotu egiten ditu txertatzean, telefono eta tabletek erreproduzitzen "
 "dituzten bezala"
 
-#: crates/desk-ui/src/preferences.rs:1072 crates/desk-ui/src/window.rs:4525
+#: crates/desk-ui/src/preferences.rs:1072 crates/desk-ui/src/window.rs:4526
 msgid "View"
 msgstr "Ikuspegia"
 
@@ -9092,7 +9089,7 @@ msgstr "Erregela"
 
 #: crates/desk-ui/src/ruler.rs:587 crates/desk-ui/src/ruler.rs:597
 #: crates/desk-ui/src/ruler.rs:681 crates/desk-ui/src/tab_stops.rs:110
-#: crates/desk-ui/src/tab_stops.rs:366
+#: crates/desk-ui/src/tab_stops.rs:372
 msgid "Tab Stops"
 msgstr "Tabulazioak"
 
@@ -9927,7 +9924,7 @@ msgid "Roman"
 msgstr "Erromatarra"
 
 #: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:171
-#: crates/desk-ui/src/window.rs:5946
+#: crates/desk-ui/src/window.rs:5947
 msgid "Styles"
 msgstr "Estiloak"
 
@@ -10026,7 +10023,7 @@ msgstr "Ezin da estiloaren izena aldatu"
 msgid "Cannot Delete the Style"
 msgstr "Ezin da estiloa ezabatu"
 
-#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3231
+#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3232
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "“{name}” ezabatu?"
@@ -10039,7 +10036,7 @@ msgstr ""
 "Ezabatu nahi duzun estiloa dokumentuan erabiltzen da. Aukeratu hura "
 "ordezteko estilo bat."
 
-#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3048
+#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3049
 msgid "Replace “{name}”?"
 msgstr "“{name}” ordeztu?"
 
@@ -10124,192 +10121,184 @@ msgstr "Tabulazio lehenetsiak"
 msgid "Decimal Character"
 msgstr "Karaktere hamartarra"
 
-#: crates/desk-ui/src/tab_stops.rs:286
+#: crates/desk-ui/src/tab_stops.rs:292
 msgid "Leader"
 msgstr "Betelana"
 
-#: crates/desk-ui/src/tab_stops.rs:291 crates/desk-ui/src/tab_stops.rs:295
+#: crates/desk-ui/src/tab_stops.rs:297 crates/desk-ui/src/tab_stops.rs:301
 msgid "Remove Tab Stop"
 msgstr "Kendu tabulazioa"
 
-#: crates/desk-ui/src/table_pane.rs:34
+#: crates/desk-ui/src/table_pane.rs:33
 msgid "Fraction"
 msgstr "Zatikia"
 
-#: crates/desk-ui/src/table_pane.rs:41
+#: crates/desk-ui/src/table_pane.rs:40
 msgid "All Borders"
 msgstr "Ertz guztiak"
 
-#: crates/desk-ui/src/table_pane.rs:42
+#: crates/desk-ui/src/table_pane.rs:41
 msgid "Outside Borders"
 msgstr "Kanpoko ertzak"
 
-#: crates/desk-ui/src/table_pane.rs:43
+#: crates/desk-ui/src/table_pane.rs:42
 msgid "Inside Borders"
 msgstr "Barneko ertzak"
 
-#: crates/desk-ui/src/table_pane.rs:44
+#: crates/desk-ui/src/table_pane.rs:43
 msgid "Top Border"
 msgstr "Goiko ertza"
 
-#: crates/desk-ui/src/table_pane.rs:45
+#: crates/desk-ui/src/table_pane.rs:44
 msgid "Bottom Border"
 msgstr "Beheko ertza"
 
-#: crates/desk-ui/src/table_pane.rs:46
+#: crates/desk-ui/src/table_pane.rs:45
 msgid "Left Border"
 msgstr "Ezkerreko ertza"
 
-#: crates/desk-ui/src/table_pane.rs:47
+#: crates/desk-ui/src/table_pane.rs:46
 msgid "Right Border"
 msgstr "Eskuineko ertza"
 
-#: crates/desk-ui/src/table_pane.rs:52
+#: crates/desk-ui/src/table_pane.rs:51
 msgid "Greater Than"
 msgstr "Handiagoa baino"
 
-#: crates/desk-ui/src/table_pane.rs:53
+#: crates/desk-ui/src/table_pane.rs:52
 msgid "Less Than"
 msgstr "Txikiagoa baino"
 
-#: crates/desk-ui/src/table_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:53
 msgid "Equal To"
 msgstr "Berdina"
 
-#: crates/desk-ui/src/table_pane.rs:55
+#: crates/desk-ui/src/table_pane.rs:54
 msgid "Text Contains"
 msgstr "Testuak dauka"
 
-#: crates/desk-ui/src/table_pane.rs:56
+#: crates/desk-ui/src/table_pane.rs:55
 msgid "Date Is Before Today"
 msgstr "Data gaur baino lehenagokoa da"
 
-#: crates/desk-ui/src/table_pane.rs:57
+#: crates/desk-ui/src/table_pane.rs:56
 msgid "Cell Is Empty"
 msgstr "Gelaxka hutsik dago"
 
-#: crates/desk-ui/src/table_pane.rs:232 crates/desk-ui/src/undo_names.rs:52
+#: crates/desk-ui/src/table_pane.rs:234 crates/desk-ui/src/undo_names.rs:52
 msgid "Outline Table Title"
 msgstr "Taularen izenburuaren ingerada"
 
-#: crates/desk-ui/src/table_pane.rs:233
+#: crates/desk-ui/src/table_pane.rs:235
 msgid "Header Rows"
 msgstr "Goiburu-errenkadak"
 
-#: crates/desk-ui/src/table_pane.rs:234
+#: crates/desk-ui/src/table_pane.rs:236
 msgid "Header Columns"
 msgstr "Goiburu-zutabeak"
 
-#: crates/desk-ui/src/table_pane.rs:235
+#: crates/desk-ui/src/table_pane.rs:237
 msgid "Footer Rows"
 msgstr "Oineko errenkadak"
 
-#: crates/desk-ui/src/table_pane.rs:236
+#: crates/desk-ui/src/table_pane.rs:238
 msgid "Repeat Header Rows on Each Page"
 msgstr "Errepikatu goiburu-errenkadak orri bakoitzean"
 
-#: crates/desk-ui/src/table_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:239
 msgid "Alternating Row Color"
 msgstr "Errenkada-kolore txandakatua"
 
-#: crates/desk-ui/src/table_pane.rs:238
+#: crates/desk-ui/src/table_pane.rs:240
 msgid "Table Font Size"
 msgstr "Taularen letra-tamaina"
 
-#: crates/desk-ui/src/table_pane.rs:240
+#: crates/desk-ui/src/table_pane.rs:242
 msgid "Return Moves to Next Cell"
 msgstr "Sartu teklak hurrengo gelaxkara eramaten du"
 
-#: crates/desk-ui/src/table_pane.rs:241
+#: crates/desk-ui/src/table_pane.rs:243
 msgid "Suggest Values of the Column"
 msgstr "Iradoki zutabearen balioak"
 
-#: crates/desk-ui/src/table_pane.rs:245
+#: crates/desk-ui/src/table_pane.rs:247
 msgid "Tab in the Last Cell"
 msgstr "Tabulazioa azken gelaxkan"
 
-#: crates/desk-ui/src/table_pane.rs:247
+#: crates/desk-ui/src/table_pane.rs:249
 msgid "Adds a Row"
 msgstr "Errenkada bat gehitzen du"
 
-#: crates/desk-ui/src/table_pane.rs:248
+#: crates/desk-ui/src/table_pane.rs:250
 msgid "Adds a Column"
 msgstr "Zutabe bat gehitzen du"
 
-#: crates/desk-ui/src/table_pane.rs:249
+#: crates/desk-ui/src/table_pane.rs:251
 msgid "Goes to the First Cell"
 msgstr "Lehen gelaxkara joaten da"
 
-#: crates/desk-ui/src/table_pane.rs:268
+#: crates/desk-ui/src/table_pane.rs:270
 msgid "Rows"
 msgstr "Errenkadak"
 
-#: crates/desk-ui/src/table_pane.rs:272
+#: crates/desk-ui/src/table_pane.rs:274
 msgctxt "table"
 msgid "Columns"
 msgstr "Zutabeak"
 
-#: crates/desk-ui/src/table_pane.rs:273
+#: crates/desk-ui/src/table_pane.rs:275
 msgid "Rows and Columns"
 msgstr "Errenkadak eta zutabeak"
 
-#: crates/desk-ui/src/table_pane.rs:293 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/table_pane.rs:295 crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "Datuen formatua"
 
-#: crates/desk-ui/src/table_pane.rs:295
+#: crates/desk-ui/src/table_pane.rs:297
 msgid "Edit Custom Format…"
 msgstr "Editatu formatu pertsonalizatua…"
 
-#: crates/desk-ui/src/table_pane.rs:299
+#: crates/desk-ui/src/table_pane.rs:301
 msgid "Thousands Separator"
 msgstr "Milakoen bereizlea"
 
-#: crates/desk-ui/src/table_pane.rs:303
+#: crates/desk-ui/src/table_pane.rs:305
 msgid "Wrap Text in Cell"
 msgstr "Doitu testua gelaxkan"
 
-#: crates/desk-ui/src/table_pane.rs:304
+#: crates/desk-ui/src/table_pane.rs:306
 msgid "No Borders"
 msgstr "Ertzik ez"
 
-#: crates/desk-ui/src/table_pane.rs:307 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/table_pane.rs:309 crates/desk-ui/src/undo_names.rs:211
 msgid "Borders"
 msgstr "Ertzak"
 
-#: crates/desk-ui/src/table_pane.rs:328
+#: crates/desk-ui/src/table_pane.rs:329
 msgid "Highlight When"
 msgstr "Nabarmendu baldin eta"
 
-#: crates/desk-ui/src/table_pane.rs:334 crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/table_pane.rs:335 crates/desk-ui/src/undo_names.rs:282
 msgid "Conditional Highlighting"
 msgstr "Baldintzazko nabarmentzea"
 
-#: crates/desk-ui/src/table_pane.rs:348
-msgid "Points; 0 for that of the table"
-msgstr "Puntuak; 0 taularenerako"
+#: crates/desk-ui/src/table_pane.rs:364
+msgid "Vertical"
+msgstr "Bertikala"
 
-#: crates/desk-ui/src/table_pane.rs:356
-msgid "Justified"
-msgstr "Justifikatua"
-
-#: crates/desk-ui/src/table_pane.rs:363
-msgid "Cell Text"
-msgstr "Gelaxkaren testua"
-
-#: crates/desk-ui/src/table_pane.rs:386
+#: crates/desk-ui/src/table_pane.rs:387
 msgid "Copy Table Style"
 msgstr "Kopiatu taula-estiloa"
 
-#: crates/desk-ui/src/table_pane.rs:387 crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/table_pane.rs:388 crates/desk-ui/src/undo_names.rs:60
 msgid "Paste Table Style"
 msgstr "Itsatsi taula-estiloa"
 
-#: crates/desk-ui/src/table_pane.rs:388 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/table_pane.rs:389 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Table Style"
 msgstr "Sortu taula-estiloa"
 
-#: crates/desk-ui/src/table_pane.rs:846
+#: crates/desk-ui/src/table_pane.rs:804
 msgid "Create Custom Format…"
 msgstr "Sortu formatu pertsonalizatua…"
 
@@ -10373,11 +10362,11 @@ msgstr "Orrialdeen koadro txikiak"
 msgid "{slide}, skipped"
 msgstr "{slide}, saltatua"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3960
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3961
 msgid "Delete Page?"
 msgstr "Orrialdea ezabatu?"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3966
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3967
 msgid "Delete Pages?"
 msgstr "Orrialdeak ezabatu?"
 
@@ -10570,8 +10559,8 @@ msgstr "Garbitu gidalerro guztiak"
 msgid "Paste Guides"
 msgstr "Itsatsi gidalerroak"
 
-#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3596
-#: crates/desk-ui/src/window.rs:3625 crates/desk-ui/src/window.rs:3744
+#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3597
+#: crates/desk-ui/src/window.rs:3626 crates/desk-ui/src/window.rs:3745
 msgid "Import Styles"
 msgstr "Inportatu estiloak"
 
@@ -11015,7 +11004,7 @@ msgstr "Berre_gin: {action}"
 msgid "_Redo"
 msgstr "Berre_gin"
 
-#: crates/desk-ui/src/view.rs:2254
+#: crates/desk-ui/src/view.rs:2328
 msgid "Drag images here"
 msgstr "Arrastatu irudiak hona"
 
@@ -11096,10 +11085,10 @@ msgstr ""
 msgid "The save stopped before it ended."
 msgstr "Gordetzea amaitu aurretik gelditu da."
 
-#: crates/desk-ui/src/window.rs:1463 crates/desk-ui/src/window.rs:2600
-#: crates/desk-ui/src/window.rs:2699 crates/desk-ui/src/window.rs:2722
-#: crates/desk-ui/src/window.rs:3082 crates/desk-ui/src/window.rs:3115
-#: crates/desk-ui/src/window.rs:3276
+#: crates/desk-ui/src/window.rs:1463 crates/desk-ui/src/window.rs:2601
+#: crates/desk-ui/src/window.rs:2700 crates/desk-ui/src/window.rs:2723
+#: crates/desk-ui/src/window.rs:3083 crates/desk-ui/src/window.rs:3116
+#: crates/desk-ui/src/window.rs:3277
 msgid "Cannot save {name}"
 msgstr "Ezin da {name} gorde"
 
@@ -11111,15 +11100,15 @@ msgstr "Izenik gabeko aurkezpena"
 msgid "Edit Page Template: {name}"
 msgstr "Editatu orrialde-txantiloia: {name}"
 
-#: crates/desk-ui/src/window.rs:2360 crates/desk-ui/src/window/header.rs:378
+#: crates/desk-ui/src/window.rs:2361 crates/desk-ui/src/window/header.rs:378
 msgid "_View"
 msgstr "Ik_uspegia"
 
-#: crates/desk-ui/src/window.rs:2476
+#: crates/desk-ui/src/window.rs:2477
 msgid "Convert to Page Layout?"
 msgstr "Bihurtu orrialde-diseinu?"
 
-#: crates/desk-ui/src/window.rs:2478
+#: crates/desk-ui/src/window.rs:2479
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -11128,27 +11117,27 @@ msgstr ""
 "mugitzen diren objektuak dauden lekuan geratzen dira, beren orrialdeetan "
 "finko."
 
-#: crates/desk-ui/src/window.rs:2482
+#: crates/desk-ui/src/window.rs:2483
 msgid "_Convert"
 msgstr "_Bihurtu"
 
-#: crates/desk-ui/src/window.rs:2537 crates/desk-ui/src/window.rs:2597
+#: crates/desk-ui/src/window.rs:2538 crates/desk-ui/src/window.rs:2598
 msgid "File size reduced"
 msgstr "Fitxategiaren tamaina txikiagotu da"
 
-#: crates/desk-ui/src/window.rs:2544
+#: crates/desk-ui/src/window.rs:2545
 msgid "Nothing could be made smaller"
 msgstr "Ezin izan da ezer txikiagotu"
 
-#: crates/desk-ui/src/window.rs:2552 crates/desk-ui/src/window.rs:6638
+#: crates/desk-ui/src/window.rs:2553 crates/desk-ui/src/window.rs:6639
 msgid "{name} copy"
 msgstr "{name}(r)en kopia"
 
-#: crates/desk-ui/src/window.rs:2613
+#: crates/desk-ui/src/window.rs:2614
 msgid "Edit Page Templates?"
 msgstr "Editatu orrialde-txantiloiak?"
 
-#: crates/desk-ui/src/window.rs:2615
+#: crates/desk-ui/src/window.rs:2616
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -11157,15 +11146,15 @@ msgstr ""
 "aldatzen ditu; orrialdeek beren leku-markek dutena mantentzen dute. Egin "
 "klik Eginda aukeran amaitzean."
 
-#: crates/desk-ui/src/window.rs:2619
+#: crates/desk-ui/src/window.rs:2620
 msgid "_Edit Templates"
 msgstr "_Editatu txantiloiak"
 
-#: crates/desk-ui/src/window.rs:2781
+#: crates/desk-ui/src/window.rs:2782
 msgid "Cannot Keep the Version"
 msgstr "Ezin da bertsioa mantendu"
 
-#: crates/desk-ui/src/window.rs:2799
+#: crates/desk-ui/src/window.rs:2800
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -11174,7 +11163,7 @@ msgstr ""
 "Gainidazteak aldaketa horiek kanpoan uzten ditu. Fitxategia, orain dagoen "
 "bezala, bere bertsioen artean geratzen da."
 
-#: crates/desk-ui/src/window.rs:2803
+#: crates/desk-ui/src/window.rs:2804
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -11184,98 +11173,98 @@ msgstr ""
 "zerrendatzen duen bezala. Gainidazteak Desk-ek irakurri ez duena kanpoan "
 "uzten du. Ireki zen bezalako fitxategia bere bertsioen artean geratzen da."
 
-#: crates/desk-ui/src/window.rs:2807
+#: crates/desk-ui/src/window.rs:2808
 msgid "Save Over “{name}”?"
 msgstr "“{name}” gainidatzi?"
 
-#: crates/desk-ui/src/window.rs:2811 crates/desk-ui/src/window.rs:4277
+#: crates/desk-ui/src/window.rs:2812 crates/desk-ui/src/window.rs:4278
 msgid "Save as _New File"
 msgstr "Gorde fitxategi _berri gisa"
 
-#: crates/desk-ui/src/window.rs:2812 crates/desk-ui/src/window.rs:4276
+#: crates/desk-ui/src/window.rs:2813 crates/desk-ui/src/window.rs:4277
 msgid "Save _Over"
 msgstr "_Gainidatzi"
 
-#: crates/desk-ui/src/window.rs:2884
+#: crates/desk-ui/src/window.rs:2885
 msgid "Cannot Keep the Changes"
 msgstr "Ezin dira aldaketak mantendu"
 
-#: crates/desk-ui/src/window.rs:2940
+#: crates/desk-ui/src/window.rs:2941
 msgid "Save a Copy"
 msgstr "Gorde kopia bat"
 
-#: crates/desk-ui/src/window.rs:2959
+#: crates/desk-ui/src/window.rs:2960
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Gehitu txantiloia txantiloi-hautatzaileari, edo gorde fitxategi gisa."
 
-#: crates/desk-ui/src/window.rs:2964
+#: crates/desk-ui/src/window.rs:2965
 msgid "_Add to Template Chooser"
 msgstr "Gehitu _txantiloi-hautatzaileari"
 
-#: crates/desk-ui/src/window.rs:2984
+#: crates/desk-ui/src/window.rs:2985
 msgid "Add to Template Chooser"
 msgstr "Gehitu txantiloi-hautatzaileari"
 
-#: crates/desk-ui/src/window.rs:2986
+#: crates/desk-ui/src/window.rs:2987
 msgid "The template shows in My Templates of the template chooser."
 msgstr ""
 "Txantiloia txantiloi-hautatzaileko Nire txantiloiak atalean agertzen da."
 
-#: crates/desk-ui/src/window.rs:3002
+#: crates/desk-ui/src/window.rs:3003
 msgid "_Add"
 msgstr "_Gehitu"
 
-#: crates/desk-ui/src/window.rs:3050
+#: crates/desk-ui/src/window.rs:3051
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "Nire txantiloiak atalean izen hau duen txantiloi bat dago. Ordezteak "
 "gainidatzi egingo du."
 
-#: crates/desk-ui/src/window.rs:3080
+#: crates/desk-ui/src/window.rs:3081
 msgid "Added “{name}” to My Templates"
 msgstr "“{name}” Nire txantiloiak atalera gehitu da"
 
-#: crates/desk-ui/src/window.rs:3112
+#: crates/desk-ui/src/window.rs:3113
 msgid "Saved {name}"
 msgstr "{name} gorde da"
 
-#: crates/desk-ui/src/window.rs:3132
+#: crates/desk-ui/src/window.rs:3133
 msgid "There is no document."
 msgstr "Ez dago dokumenturik."
 
-#: crates/desk-ui/src/window.rs:3157
+#: crates/desk-ui/src/window.rs:3158
 msgid "Rename Template"
 msgstr "Aldatu txantiloiaren izena"
 
-#: crates/desk-ui/src/window.rs:3158
+#: crates/desk-ui/src/window.rs:3159
 msgid "Rename “{name}” in My Templates."
 msgstr "Aldatu “{name}” txantiloiaren izena Nire txantiloiak atalean."
 
-#: crates/desk-ui/src/window.rs:3207 crates/desk-ui/src/window.rs:3211
+#: crates/desk-ui/src/window.rs:3208 crates/desk-ui/src/window.rs:3212
 msgid "Cannot rename {name}"
 msgstr "Ezin da {name}(r)en izena aldatu"
 
-#: crates/desk-ui/src/window.rs:3208
+#: crates/desk-ui/src/window.rs:3209
 msgid "My Templates has a template of this name."
 msgstr "Nire txantiloiak atalean izen hau duen txantiloi bat dago."
 
-#: crates/desk-ui/src/window.rs:3232
+#: crates/desk-ui/src/window.rs:3233
 msgid "The template goes to the trash."
 msgstr "Txantiloia zakarrontzira doa."
 
-#: crates/desk-ui/src/window.rs:3252
+#: crates/desk-ui/src/window.rs:3253
 msgid "Cannot delete {name}"
 msgstr "Ezin da {name} ezabatu"
 
-#: crates/desk-ui/src/window.rs:3267
+#: crates/desk-ui/src/window.rs:3268
 msgid "{name} (Final)"
 msgstr "{name} (behin betikoa)"
 
-#: crates/desk-ui/src/window.rs:3268
+#: crates/desk-ui/src/window.rs:3269
 msgid "Save a Copy as Final"
 msgstr "Gorde kopia bat behin betiko gisa"
 
-#: crates/desk-ui/src/window.rs:3277
+#: crates/desk-ui/src/window.rs:3278
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -11283,103 +11272,103 @@ msgstr ""
 "Behin betiko kopia batek ezin du ordeztu sortu den dokumentua. Aukeratu "
 "beste izen edo karpeta bat."
 
-#: crates/desk-ui/src/window.rs:3325
+#: crates/desk-ui/src/window.rs:3326
 msgid "Exported {name}"
 msgstr "{name} esportatu da"
 
-#: crates/desk-ui/src/window.rs:3328
+#: crates/desk-ui/src/window.rs:3329
 msgid "Cannot export {name}"
 msgstr "Ezin da {name} esportatu"
 
-#: crates/desk-ui/src/window.rs:3381
+#: crates/desk-ui/src/window.rs:3382
 msgid "Cannot print the document"
 msgstr "Ezin da dokumentua inprimatu"
 
-#: crates/desk-ui/src/window.rs:3461
+#: crates/desk-ui/src/window.rs:3462
 msgid "{name} (recovered)"
 msgstr "{name} (berreskuratua)"
 
-#: crates/desk-ui/src/window.rs:3626
+#: crates/desk-ui/src/window.rs:3627
 msgid "Choose the styles of “{name}” to import."
 msgstr "Aukeratu “{name}”(e)tik inportatzeko estiloak."
 
-#: crates/desk-ui/src/window.rs:3675
+#: crates/desk-ui/src/window.rs:3676
 msgid "_Select All"
 msgstr "_Hautatu dena"
 
-#: crates/desk-ui/src/window.rs:3698
+#: crates/desk-ui/src/window.rs:3699
 msgid "Replace Duplicates"
 msgstr "Ordeztu bikoiztuak"
 
-#: crates/desk-ui/src/window.rs:3699
+#: crates/desk-ui/src/window.rs:3700
 msgid "Styles with the same names take the imported ones"
 msgstr "Izen bereko estiloek inportatutakoak hartzen dituzte"
 
-#: crates/desk-ui/src/window.rs:3715
+#: crates/desk-ui/src/window.rs:3716
 msgid "_Import"
 msgstr "_Inportatu"
 
-#: crates/desk-ui/src/window.rs:3747
+#: crates/desk-ui/src/window.rs:3748
 msgid "Cannot Import the Styles"
 msgstr "Ezin dira estiloak inportatu"
 
-#: crates/desk-ui/src/window.rs:3776
+#: crates/desk-ui/src/window.rs:3777
 msgid "Cannot Follow Link"
 msgstr "Ezin zaio estekari jarraitu"
 
-#: crates/desk-ui/src/window.rs:3777
+#: crates/desk-ui/src/window.rs:3778
 msgid "Save this document first: the link names a file from its folder."
 msgstr ""
 "Gorde dokumentu hau lehenik: estekak haren karpetako fitxategi bat "
 "izendatzen du."
 
-#: crates/desk-ui/src/window.rs:3859
+#: crates/desk-ui/src/window.rs:3860
 msgid "Merged Document"
 msgstr "Konbinatutako dokumentua"
 
-#: crates/desk-ui/src/window.rs:3865
+#: crates/desk-ui/src/window.rs:3866
 msgid "Cannot Merge"
 msgstr "Ezin da konbinatu"
 
-#: crates/desk-ui/src/window.rs:3920
+#: crates/desk-ui/src/window.rs:3921
 msgid "Some content is hidden in Screen View"
 msgstr "Eduki batzuk ezkutatuta daude pantaila-ikuspegian"
 
-#: crates/desk-ui/src/window.rs:3922
+#: crates/desk-ui/src/window.rs:3923
 msgid "Screen View is on"
 msgstr "Pantaila-ikuspegia aktibatuta dago"
 
-#: crates/desk-ui/src/window.rs:3928
+#: crates/desk-ui/src/window.rs:3929
 msgid "Screen View is off"
 msgstr "Pantaila-ikuspegia desaktibatuta dago"
 
-#: crates/desk-ui/src/window.rs:3961
+#: crates/desk-ui/src/window.rs:3962
 msgid "Everything on page {n} will be deleted."
 msgstr "{n}. orrialdeko guztia ezabatuko da."
 
-#: crates/desk-ui/src/window.rs:3967
+#: crates/desk-ui/src/window.rs:3968
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr ""
 "{first}. orrialdetik {last}.era bitarteko orrialdeak, orrialde honen "
 "sekzioa, ezabatuko dira."
 
-#: crates/desk-ui/src/window.rs:4031
+#: crates/desk-ui/src/window.rs:4032
 msgid "Cannot Revert"
 msgstr "Ezin da leheneratu"
 
-#: crates/desk-ui/src/window.rs:4032
+#: crates/desk-ui/src/window.rs:4033
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Dokumentuaren bertsioa ireki zen bezala ez da gehiago mantentzen."
 
-#: crates/desk-ui/src/window.rs:4119 crates/desk-ui/src/window.rs:4150
+#: crates/desk-ui/src/window.rs:4120 crates/desk-ui/src/window.rs:4151
 msgid "Cannot Restore the Version"
 msgstr "Ezin da bertsioa leheneratu"
 
-#: crates/desk-ui/src/window.rs:4214 crates/desk-ui/src/window.rs:4271
+#: crates/desk-ui/src/window.rs:4215 crates/desk-ui/src/window.rs:4272
 msgid "Save Changes?"
 msgstr "Gorde aldaketak?"
 
-#: crates/desk-ui/src/window.rs:4216
+#: crates/desk-ui/src/window.rs:4217
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -11387,7 +11376,7 @@ msgstr ""
 "“{name}” dokumentuak gorde gabeko aldaketak ditu. Gordetzen ez diren "
 "aldaketak betiko galduko dira."
 
-#: crates/desk-ui/src/window.rs:4263
+#: crates/desk-ui/src/window.rs:4264
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -11398,7 +11387,7 @@ msgstr ""
 "kanpoan uzten ditu, eta fitxategi berri gisa gordetzeak fitxategia dagoen "
 "bezala mantentzen du."
 
-#: crates/desk-ui/src/window.rs:4267
+#: crates/desk-ui/src/window.rs:4268
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -11409,94 +11398,94 @@ msgstr ""
 "bezala: gainidazteak Desk-ek irakurri ez duena kanpoan uzten du, eta "
 "fitxategi berri gisa gordetzeak fitxategia dagoen bezala mantentzen du."
 
-#: crates/desk-ui/src/window.rs:4540 crates/desk-ui/src/window.rs:4541
+#: crates/desk-ui/src/window.rs:4541 crates/desk-ui/src/window.rs:4542
 #: crates/desk-ui/src/window/header.rs:130
 #: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "Menu nagusia"
 
-#: crates/desk-ui/src/window.rs:5257
+#: crates/desk-ui/src/window.rs:5258
 msgid "Turn Off Change Tracking"
 msgstr "Desaktibatu aldaketen jarraipena"
 
-#: crates/desk-ui/src/window.rs:5259
+#: crates/desk-ui/src/window.rs:5260
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Aldaketen jarraipena desaktibatzeko, aldaketa guztiak onartu edo baztertu "
 "behar dituzu."
 
-#: crates/desk-ui/src/window.rs:5883
+#: crates/desk-ui/src/window.rs:5884
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr ""
 "Pantaila 1280 × 720 baino txikiagoa da; beraz, baliteke leihoaren zati "
 "batzuk ez sartzea"
 
-#: crates/desk-ui/src/window.rs:5889
+#: crates/desk-ui/src/window.rs:5890
 msgid "Some of the document might not show as it was made"
 msgstr "Baliteke dokumentuaren zati bat ez agertzea egin zen bezala"
 
-#: crates/desk-ui/src/window.rs:5890
+#: crates/desk-ui/src/window.rs:5891
 msgid "_See Warnings"
 msgstr "Ikusi _abisuak"
 
-#: crates/desk-ui/src/window.rs:5896
+#: crates/desk-ui/src/window.rs:5897
 msgid "Edit Page Template"
 msgstr "Editatu orrialde-txantiloia"
 
-#: crates/desk-ui/src/window.rs:5902
+#: crates/desk-ui/src/window.rs:5903
 msgid "This document is locked"
 msgstr "Dokumentu hau blokeatuta dago"
 
-#: crates/desk-ui/src/window.rs:5903
+#: crates/desk-ui/src/window.rs:5904
 msgid "_Unlock"
 msgstr "_Desblokeatu"
 
-#: crates/desk-ui/src/window.rs:6139
+#: crates/desk-ui/src/window.rs:6140
 msgid "_Look Up"
 msgstr "Bi_latu"
 
-#: crates/desk-ui/src/window.rs:6146
+#: crates/desk-ui/src/window.rs:6147
 msgid "Su_bstitutions"
 msgstr "Orde_zpenak"
 
-#: crates/desk-ui/src/window.rs:6154
+#: crates/desk-ui/src/window.rs:6155
 msgid "Add _Bookmark"
 msgstr "Gehitu laster-_marka"
 
-#: crates/desk-ui/src/window.rs:6172
+#: crates/desk-ui/src/window.rs:6173
 msgid "_Font"
 msgstr "L_etra-tipoa"
 
-#: crates/desk-ui/src/window.rs:6173 crates/desk-ui/src/window.rs:6658
+#: crates/desk-ui/src/window.rs:6174 crates/desk-ui/src/window.rs:6659
 msgid "C_haracter Spacing"
 msgstr "K_araktere-tartea"
 
-#: crates/desk-ui/src/window.rs:6174 crates/desk-ui/src/window.rs:6659
+#: crates/desk-ui/src/window.rs:6175 crates/desk-ui/src/window.rs:6660
 msgid "Baseli_ne"
 msgstr "O_inarri-lerroa"
 
-#: crates/desk-ui/src/window.rs:6175 crates/desk-ui/src/window.rs:6717
+#: crates/desk-ui/src/window.rs:6176 crates/desk-ui/src/window.rs:6718
 msgid "_Transformations"
 msgstr "Eralda_ketak"
 
-#: crates/desk-ui/src/window.rs:6213
+#: crates/desk-ui/src/window.rs:6214
 msgid "Add _Link…"
 msgstr "Txertatu esteka…"
 
-#: crates/desk-ui/src/window.rs:6269
+#: crates/desk-ui/src/window.rs:6270
 msgid "Auto_fill Cells"
 msgstr "Bete ge_laxkak automatikoki"
 
-#: crates/desk-ui/src/window.rs:6456
+#: crates/desk-ui/src/window.rs:6457
 msgid "Change Back to “{word}”"
 msgstr "Itzuli «{word}» idazkerara"
 
-#: crates/desk-ui/src/window.rs:6457
+#: crates/desk-ui/src/window.rs:6458
 msgid "Never Correct “{word}”"
 msgstr "Ez zuzendu inoiz «{word}»"
 
-#: crates/desk-ui/src/window.rs:6781
+#: crates/desk-ui/src/window.rs:6782
 msgid "Show _Spelling and Grammar"
 msgstr "Erakutsi _ortografia eta gramatika"
 
@@ -11912,6 +11901,15 @@ msgid ""
 msgstr ""
 "Desk Writer-ek OpenDocument testuak (.odt), Pages dokumentuak (.pages) eta "
 "Word dokumentuak (.docx) irekitzen ditu."
+
+#~ msgid "Points; 0 for that of the table"
+#~ msgstr "Puntuak; 0 taularenerako"
+
+#~ msgid "Justified"
+#~ msgstr "Justifikatua"
+
+#~ msgid "Cell Text"
+#~ msgstr "Gelaxkaren testua"
 
 #, fuzzy
 #~ msgid "Bigger"

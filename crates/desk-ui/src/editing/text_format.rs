@@ -4,12 +4,13 @@
 //! The look of the text: what the selection shares, and the changes of its
 //! attributes and styles (TXT-06, STY-01).
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+use desk_model::table::Area;
 use desk_model::{
-    CharAttrs, CharFormat, Document, Layout, ModelError, PageSetup, ParaAttrs, ParaFormat, Section,
-    Story, StyleFamily, StyleId,
+    CharAttrs, CharFormat, Document, Layout, ModelError, Object, PageSetup, ParaAttrs, ParaFormat,
+    Section, Story, StyleFamily, StyleId,
 };
 use gtk::glib;
 
@@ -17,7 +18,7 @@ use crate::text_nav::{self, Selection, Spot};
 
 use super::handles::is_equation_in_text;
 use super::{
-    ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, note_at,
+    ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, note_at, tables,
 };
 
 /// The ends of the texts that a change left longer or shorter, each with
@@ -194,6 +195,8 @@ fn text_looks(document: &Document, ranges: impl Iterator<Item = (Spot, Spot)>) -
 
 /// The text of a selected object that the Text tab of the Inspector shows.
 struct SelectedText {
+    /// The copy of the document with the text of the cells of a table.
+    cells: Option<Document>,
     /// The first paragraph, or the one that an equation is in.
     paragraph: desk_model::Paragraph,
     /// Whether it is there, and not only how the first one would be.
@@ -214,7 +217,6 @@ impl TextEditor {
         let state = self.state.borrow();
         let document = state.editor.document();
         let (start, end) = state.selection.ordered();
-        let styles = document.styles();
         let Some(body_paragraph) = document.body().get(start.paragraph) else {
             return Format::default();
         };
@@ -232,7 +234,13 @@ impl TextEditor {
             // The character after the start of the selection.
             start.offset + 1
         };
-        let (style, mut attrs) = document.typed_format(paragraph, at);
+        // The styles of the document, with the look of the table over them
+        // for the text of cells.
+        let of_text = object_text
+            .and_then(|text| text.cells.as_ref())
+            .unwrap_or(document);
+        let styles = of_text.styles();
+        let (style, mut attrs) = of_text.typed_format(paragraph, at);
         if start == end
             && object_text.is_none()
             && let Some(pending) = &state.pending
@@ -263,7 +271,8 @@ impl TextEditor {
             character: styles.resolve_character(paragraph.style(), style, &attrs),
             list: format.list_style.and_then(|id| styles.list(id)).cloned(),
             paragraph: format,
-            style: Some(paragraph.style()),
+            // A cell with no style of its own has that of its table.
+            style: Some(paragraph.style()).filter(|style| *style != desk_model::CELL_STYLE),
             text_settings: document.text_settings().clone(),
             setup: *document.page_setup(),
             layout,
@@ -306,12 +315,21 @@ impl TextEditor {
                 let ranges = std::iter::once(&state.selection).chain(&state.others);
                 text_looks(document, ranges.map(Selection::ordered))
             } else {
-                let look = |text: &SelectedText| {
+                let looks = |text: &SelectedText| {
+                    if let Some(cells) = &text.cells {
+                        let ends = [cells.start(), cells.end()].map(|at| Spot::of(cells, at));
+                        return match ends {
+                            [Some(start), Some(end)] => {
+                                text_looks(cells, std::iter::once((start, end)))
+                            }
+                            _ => Vec::new(),
+                        };
+                    }
                     let (style, attrs) = text.paragraph.format_at(text.at);
                     let character = text.has_text.then_some((style, &attrs));
-                    TextLook::of(document, &text.paragraph, character)
+                    vec![TextLook::of(document, &text.paragraph, character)]
                 };
-                texts.iter().map(look).collect()
+                texts.iter().flat_map(looks).collect()
             },
             page_templates,
         }
@@ -329,9 +347,19 @@ impl TextEditor {
             let object = document.objects().get(*id)?;
             if let Some(mark) = marks.get(id) {
                 return Some(SelectedText {
+                    cells: None,
                     paragraph: mark.paragraph(document)?,
                     has_text: true,
                     at: mark.to().offset,
+                });
+            }
+            if let Some(area) = state.cells_of(object) {
+                let cells = document.with_cells(*id, area)?;
+                return Some(SelectedText {
+                    paragraph: cells.body().get(0)?.clone(),
+                    cells: Some(cells),
+                    has_text: true,
+                    at: 1,
                 });
             }
             if !object.holds_text() {
@@ -343,6 +371,7 @@ impl TextEditor {
             let first = || document.first_paragraph(object, object.id);
             let paragraph = paragraphs.into_iter().next().unwrap_or_else(first);
             Some(SelectedText {
+                cells: None,
                 at: usize::from(!paragraph.is_empty()),
                 paragraph,
                 has_text,
@@ -352,22 +381,44 @@ impl TextEditor {
     }
 
     /// Whether the selected objects have text that the Text tab of the
-    /// Inspector formats: a text box, a shape with text in it, or an
-    /// equation in the line of a text.
+    /// Inspector formats: a text box, a shape with text in it, a table, or
+    /// an equation in the line of a text.
     pub fn selected_objects_have_text(&self) -> bool {
         let state = self.state.borrow();
         let document = state.editor.document();
         state.story.is_none()
             && state.objects.iter().any(|id| {
                 !document.story_paragraphs(Story::TextBox(*id)).is_empty()
-                    || document.objects().get(*id).is_some_and(is_equation_in_text)
+                    || document.objects().get(*id).is_some_and(|object| {
+                        is_equation_in_text(object) || state.cells_of(object).is_some()
+                    })
             })
     }
 
-    /// Formats the whole text of each selected shape and text box, as the
-    /// Text tab of the Inspector and the keys do with objects selected
-    /// (OBJ-13). False when no object is selected, and the change is for
-    /// the text.
+    /// The tables selected that are not locked, each with the cells that a
+    /// change of the look of the text is for: those selected, or all of them
+    /// (B-317-text-of-cells AC-14). None while a text is edited.
+    pub(super) fn formatted_cells(&self) -> Vec<(desk_model::NodeId, Area)> {
+        let state = self.state.borrow();
+        if state.story.is_some() {
+            return Vec::new();
+        }
+        let objects = state.editor.document().objects();
+        let selected = state.objects.iter().filter_map(|id| objects.get(*id));
+        let cells = |object: &Object| Some((object.id, state.cells_of(object)?));
+        selected.filter(|o| !o.locked).filter_map(cells).collect()
+    }
+
+    /// Whether a change of the look of the text is for whole cells, which
+    /// take no list (B-317-text-of-cells AC-17).
+    pub fn formats_cells(&self) -> bool {
+        !self.formatted_cells().is_empty()
+    }
+
+    /// Formats the whole text of each selected shape and text box, and the
+    /// cells of a table, as the Text tab of the Inspector and the keys do with
+    /// objects selected (OBJ-13). False when no object is selected, and the
+    /// change is for the text.
     pub(crate) fn format_object_texts(
         &self,
         name: &str,
@@ -377,6 +428,23 @@ impl TextEditor {
             desk_model::Position,
         ) -> Result<(), ModelError>,
     ) -> bool {
+        self.change_object_texts(name, false, change)
+    }
+
+    /// Changes the whole text of each selected object, as
+    /// [`Self::format_object_texts`] does; with `letters`, the letters
+    /// themselves of the text of cells and not the look of the cells.
+    fn change_object_texts(
+        &self,
+        name: &str,
+        letters: bool,
+        change: impl Fn(
+            &mut desk_model::Edit,
+            desk_model::Position,
+            desk_model::Position,
+        ) -> Result<(), ModelError>,
+    ) -> bool {
+        let cells = self.formatted_cells();
         let (heads, marks) = {
             let state = self.state.borrow();
             if state.story.is_some() || state.objects.is_empty() {
@@ -400,8 +468,15 @@ impl TextEditor {
                 free.filter_map(|id| all_marks.get(id).copied()).collect();
             (heads, marks)
         };
-        if !heads.is_empty() || !marks.is_empty() {
+        if !heads.is_empty() || !marks.is_empty() || !cells.is_empty() {
             self.format_edit(name, |edit| {
+                for (id, area) in cells {
+                    let change = |edit: &mut _, from, to| change(edit, from, to);
+                    tables::fitting(edit, id, |edit| match letters {
+                        true => edit.change_cell_texts(id, area, change),
+                        false => edit.format_cells(id, area, change),
+                    })?;
+                }
                 for head in heads {
                     edit.format_whole_story(Story::TextBox(head), &change)?;
                 }
@@ -524,7 +599,7 @@ impl TextEditor {
             desk_model::CaseChange::FullWidth => "Make Characters Full Width",
             desk_model::CaseChange::HalfWidth => "Make Characters Half Width",
         };
-        self.format_ranges(name, |edit, from, to| {
+        self.change_letters(name, |edit, from, to| {
             edit.change_case(from, to, case).map(|_| ())
         });
     }
@@ -569,7 +644,7 @@ impl TextEditor {
         // Inside a text box with nothing selected, as with a selection:
         // the whole text is that of the body.
         if !self.selection().is_empty() || self.has_selected_objects() || self.story().is_some() {
-            self.format_ranges(name, |edit, from, to| {
+            self.change_letters(name, |edit, from, to| {
                 edit.convert_quotes(from, to, style, dashes)
             });
             return;
@@ -713,9 +788,15 @@ impl TextEditor {
         if info.is_some_and(|info| is_equation_in_text(&info.object)) {
             return false;
         }
+        let cells: HashMap<_, _> = self.formatted_cells().into_iter().collect();
         self.arrange_objects(name, |edit, ids| {
             for &id in ids {
-                edit.style_object_text(id, styling)?;
+                match cells.get(&id) {
+                    Some(&area) => {
+                        tables::fitting(edit, id, |edit| edit.style_cells(id, area, styling))?;
+                    }
+                    None => edit.style_object_text(id, styling)?,
+                }
             }
             Ok(None)
         });
@@ -762,6 +843,9 @@ impl TextEditor {
     /// Makes the selected paragraphs items of a list style, or takes them
     /// out of their lists (LST-02).
     pub fn set_list_style(&self, style: Option<StyleId>) {
+        if self.formats_cells() {
+            return;
+        }
         self.format_ranges("List Style", |edit, from, to| {
             edit.set_list_style(from, to, style)
         });
@@ -775,6 +859,22 @@ impl TextEditor {
             .chain(&state.others)
             .map(Selection::ordered)
             .collect()
+    }
+
+    /// Changes the letters themselves of each selected range, or of the text
+    /// of the selected objects and cells, as one action of the history.
+    fn change_letters(
+        &self,
+        name: &str,
+        change: impl Fn(
+            &mut desk_model::Edit,
+            desk_model::Position,
+            desk_model::Position,
+        ) -> Result<(), ModelError>,
+    ) {
+        if !self.change_object_texts(name, true, &change) {
+            self.format_ranges(name, change);
+        }
     }
 
     /// Changes each selected range as one action of the history.
@@ -838,7 +938,8 @@ impl TextEditor {
 
     /// Runs a change on the text at the selection, as one action of the
     /// history, and gives back its value, as [`Self::style_edit`] does: with
-    /// objects selected, on all the text of the first that has some.
+    /// objects selected, on all the text of the first that has some, or on
+    /// the cells of a table.
     pub fn text_edit<T>(
         &self,
         name: &str,
@@ -848,10 +949,20 @@ impl TextEditor {
             desk_model::Position,
         ) -> Result<T, ModelError>,
     ) -> Result<T, ModelError> {
-        let Some(story) = Self::object_story(&self.state.borrow()) else {
-            return self.style_edit(name, change);
-        };
+        let story = Self::object_story(&self.state.borrow());
+        let cells = self.formatted_cells().first().copied();
         let mut value = None;
+        let Some(story) = story else {
+            let Some((id, area)) = cells else {
+                return self.style_edit(name, change);
+            };
+            self.format_edit_quiet(name, |edit| {
+                let changed = |edit: &mut desk_model::Edit| edit.format_cells(id, area, change);
+                value = Some(tables::fitting(edit, id, changed)?);
+                Ok(())
+            })?;
+            return value.ok_or(ModelError::InvalidText);
+        };
         self.format_edit_quiet(name, |edit| {
             value = Some(edit.edit_story(story, |edit| {
                 let (from, to) = (edit.document().start(), edit.document().end());
@@ -878,15 +989,26 @@ impl TextEditor {
         with_text.next()
     }
 
+    /// The text of the first selected object that has some, or that of the
+    /// cells of a table, as the body of a copy of the document.
+    fn object_copy(&self) -> Option<Document> {
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        if let Some(story) = Self::object_story(&state) {
+            return Some(document.with_body(document.story_paragraphs(story)));
+        }
+        let objects = state.objects.iter().filter(|_| state.story.is_none());
+        let mut tables = objects.filter_map(|id| {
+            let area = state.cells_of(document.objects().get(*id)?)?;
+            document.with_cells(*id, area)
+        });
+        tables.next()
+    }
+
     /// Where the formatting at the selection differs from its styles.
     pub fn overrides(&self) -> desk_model::Overrides {
-        {
-            let state = self.state.borrow();
-            if let Some(story) = Self::object_story(&state) {
-                let document = state.editor.document();
-                let text = document.with_body(document.story_paragraphs(story));
-                return text.overrides(text.start(), text.end()).unwrap_or_default();
-            }
+        if let Some(text) = self.object_copy() {
+            return text.overrides(text.start(), text.end()).unwrap_or_default();
         }
         let Some((start, end)) = self.selected_positions() else {
             return desk_model::Overrides::default();
@@ -901,13 +1023,12 @@ impl TextEditor {
 
     /// The character style at the selection.
     pub fn character_style(&self) -> Option<StyleId> {
-        let (start, end) = self.selection().ordered();
-        let state = self.state.borrow();
-        if let Some(story) = Self::object_story(&state) {
-            let paragraphs = state.editor.document().story_paragraphs(story);
-            let first = paragraphs.first()?;
+        if let Some(text) = self.object_copy() {
+            let first = text.body().get(0)?;
             return first.format_at(usize::from(!first.is_empty())).0;
         }
+        let (start, end) = self.selection().ordered();
+        let state = self.state.borrow();
         let document = state.editor.document();
         let paragraph = document.body().get(start.paragraph)?;
         let at = if start == end || start.offset >= paragraph.len() {
