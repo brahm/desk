@@ -402,7 +402,7 @@ impl Inspector {
         contexts.insert(
             Context::Movie,
             vec![
-                Tab::new("style", n_("Style"), &[graphic]),
+                Tab::new("style", n_("Style"), &[styles, graphic]),
                 Tab::of("movie", n_("Movie"), objects.media_groups()),
                 arrange(),
             ],

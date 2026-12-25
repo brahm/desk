@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The object styles of a document: named looks of shapes, lines, text
-//! boxes and pictures, and the one of each kind that a new object takes
+//! boxes, pictures and movies, and the one of each kind that a new object takes
 //! (MOD-04, MOD-07, VMI-02).
 //!
 //! Pages '09 keeps a default style for each kind of object, which
@@ -41,14 +41,22 @@ pub enum ObjectStyleKind {
     TextBox,
     /// A picture.
     Image,
+    /// A movie.
+    Movie,
 }
 
 impl ObjectStyleKind {
     /// Every kind, in the order of the menus.
-    pub const ALL: [Self; 4] = [Self::Shape, Self::Line, Self::TextBox, Self::Image];
+    pub const ALL: [Self; 5] = [
+        Self::Shape,
+        Self::Line,
+        Self::TextBox,
+        Self::Image,
+        Self::Movie,
+    ];
 
-    /// The kind of styles that an object takes, or none for a movie, a
-    /// sound or a group, which have none.
+    /// The kind of styles that an object takes, or none for a sound, a
+    /// group and the others that have none.
     pub fn of(kind: &ObjectKind) -> Option<Self> {
         match kind {
             ObjectKind::Shape(shape) if shape.is_line() => Some(Self::Line),
@@ -56,6 +64,7 @@ impl ObjectStyleKind {
             ObjectKind::Shape(_) => Some(Self::Shape),
             ObjectKind::TextBox(_) => Some(Self::TextBox),
             ObjectKind::Image(_) => Some(Self::Image),
+            ObjectKind::Media(media) if !media.is_sound() => Some(Self::Movie),
             ObjectKind::Media(_)
             | ObjectKind::Model(_)
             | ObjectKind::Group(_)
@@ -74,6 +83,7 @@ impl ObjectStyleKind {
             Self::Line => "line",
             Self::TextBox => "text-box",
             Self::Image => "image",
+            Self::Movie => "movie",
         }
     }
 
@@ -317,7 +327,7 @@ pub fn library(kind: ObjectStyleKind) -> [(&'static str, GraphicStyle); 6] {
                 ),
             ),
         ],
-        ObjectStyleKind::Image => [
+        ObjectStyleKind::Image | ObjectStyleKind::Movie => [
             ("Plain", look(None, None, false, None, None)),
             (
                 "Thin Border",

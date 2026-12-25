@@ -248,13 +248,13 @@ which other programs draw solid.
 
 #### `desk:object-style`
 
-- **Feature:** object styles, the presets of shapes, lines, text boxes
-  and pictures (MOD-04).
-- **On:** the `style:graphic-properties` of a named graphic style in
+- Feature: object styles, the presets of shapes, lines, text boxes,
+  pictures and movies (MOD-04).
+- On: the `style:graphic-properties` of a named graphic style in
   `office:styles`.
-- **Value:** the kind of object it is a style of: `shape`, `line`,
-  `text-box` or `image`.
-- **Fallback:** the style is an ordinary graphic style, which objects
+- Value: the kind of object it is a style of: `shape`, `line`,
+  `text-box`, `image` or `movie`.
+- Fallback: the style is an ordinary graphic style, which objects
   still use by `draw:style-name`.
 
 #### `desk:default-object-style`

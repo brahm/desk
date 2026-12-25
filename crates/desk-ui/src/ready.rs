@@ -476,7 +476,7 @@ fn frame_picture(style: FrameStyle) -> gtk::DrawingArea {
 }
 
 /// The picture of an object style on a small object of its kind: a line, a
-/// landscape for a picture, or a rectangle.
+/// landscape for a picture and a movie, or a rectangle.
 pub(crate) fn style_picture(kind: ObjectStyleKind, look: GraphicStyle) -> gtk::DrawingArea {
     let area = gtk::DrawingArea::builder()
         .content_width(42)
@@ -504,7 +504,8 @@ pub(crate) fn style_picture(kind: ObjectStyleKind, look: GraphicStyle) -> gtk::D
             ObjectStyleKind::Shape => (Shape::RoundedRectangle { radius }, look.clone()),
             _ => (Shape::Rectangle, look.clone()),
         };
-        if kind == ObjectStyleKind::Image {
+        let seen = matches!(kind, ObjectStyleKind::Image | ObjectStyleKind::Movie);
+        if seen {
             look.fill = Some(Fill::Color(SKY));
         } else if look.fill.is_none() && look.stroke.is_none() && look.frame.is_none() {
             // As a plain text box: a faint outline shows where it is.
@@ -522,7 +523,7 @@ pub(crate) fn style_picture(kind: ObjectStyleKind, look: GraphicStyle) -> gtk::D
         let _ = cr.save();
         draw(cr, shape, frame, look);
         let _ = cr.restore();
-        if kind == ObjectStyleKind::Image {
+        if seen {
             cr.translate(edge + 0.5, edge + 0.5);
             landscape(cr, frame.width.to_pt() - 1.0, frame.height.to_pt() - 1.0);
         }

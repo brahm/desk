@@ -301,7 +301,7 @@ Quando você muda a aparência de um parágrafo que tem um estilo, o nome do est
 
 ### Estilos de objeto, de tabela e de gráfico
 
-Formas, caixas de texto, imagens, tabelas e gráficos também têm estilos, mostrados no alto das suas abas no Inspetor. Clique num para aplicá-lo, e *Criar estilo* cria um a partir do objeto selecionado. Para caixas de texto, *Definir como aparência padrão da caixa de texto* dá às caixas de texto novas do documento a aparência da selecionada.
+Formas, caixas de texto, imagens, filmes, tabelas e gráficos também têm estilos, mostrados no alto das suas abas no Inspetor. Clique num para aplicá-lo, e *Criar estilo* cria um a partir do objeto selecionado. Para caixas de texto, *Definir como aparência padrão da caixa de texto* dá às caixas de texto novas do documento a aparência da selecionada.
 
 ## Parágrafos, listas e colunas
 
