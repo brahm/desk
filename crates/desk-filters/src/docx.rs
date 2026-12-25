@@ -674,6 +674,7 @@ impl<'a> Exporter<'a> {
                 Some(VerticalAlignment::Bottom) => w::TextAnchor::Bottom,
                 _ => w::TextAnchor::Top,
             },
+            vertical: text.is_some_and(|t| t.top_to_bottom),
             text: blocks,
         })
     }

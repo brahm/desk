@@ -152,7 +152,11 @@ pub(super) fn handles(placed: &PlacedObject) -> Vec<(Handle, (f32, f32))> {
     } else if is_equation_in_text(&placed.object) {
         &[]
     } else if placed.grows || matches!(placed.object.kind, ObjectKind::Equation(_)) {
-        &[Handle::Left, Handle::Right]
+        // The side that follows vertical text is the width.
+        match placed.object.text_box() {
+            Some(text) if text.top_to_bottom => &[Handle::Top, Handle::Bottom],
+            _ => &[Handle::Left, Handle::Right],
+        }
     } else {
         &BOX_HANDLES
     };

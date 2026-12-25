@@ -490,13 +490,28 @@ impl DisplayList {
 
     /// The items of lines placed on the page: their backgrounds, glyphs,
     /// pictures and lines, each with the elements of its paragraph in a
-    /// tagged PDF and when it is read.
+    /// tagged PDF and when it is read. Those of the vertical text of an
+    /// object are turned together (PXV-41).
     pub(crate) fn lines<'a>(
         &mut self,
         lines: impl Iterator<Item = (&'a PlacedLine, Option<(Path, u32)>)>,
     ) {
-        let list = self;
         let (lines, paths): (Vec<&PlacedLine>, Vec<_>) = lines.unzip();
+        let Some(turn) = lines.first().and_then(|line| line.turn) else {
+            return self.lines_across(lines, paths);
+        };
+        let mut inner = Self::default();
+        inner.lines_across(lines, paths);
+        self.items.push(Item::Group {
+            transform: turn.matrix(),
+            opacity: 1.0,
+            items: upright_items(inner.items),
+        });
+    }
+
+    /// The items of lines as they are laid out, across.
+    fn lines_across(&mut self, lines: Vec<&PlacedLine>, paths: Vec<Option<(Path, u32)>>) {
+        let list = self;
         let blocks = PlacedBlock::of_lines(&lines);
         for block in &blocks {
             list.block_background(block);

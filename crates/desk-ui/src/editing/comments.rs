@@ -233,6 +233,7 @@ pub(super) fn cell_rect(
         y0: y0 + f64::from(y),
         x1: x0 + f64::from(x + w),
         y1: y0 + f64::from(y + h),
+        turned: false,
     })
 }
 
@@ -272,6 +273,7 @@ pub(super) fn object_rect(layout: &DocumentLayout, id: NodeId) -> Option<SpanRec
             y0: f64::from(o.y),
             x1: f64::from(o.x + o.width),
             y1: f64::from(o.y + o.height),
+            turned: false,
         })
     })
 }
@@ -356,6 +358,7 @@ impl<'a> Texts<'a> {
                 y0,
                 x1: x0 + frame.width.to_pt(),
                 y1: y0 + frame.height.to_pt(),
+                turned: false,
             }];
         }
         self.layout(place.story).map_or_else(Vec::new, |layout| {
@@ -378,13 +381,7 @@ impl<'a> Texts<'a> {
         // An empty selection, the cursor, is where the cursor stands.
         let first = self.rects(place).into_iter().next().or_else(|| {
             let caret = text_nav::caret(self.layout(story)?, start)?;
-            Some(SpanRect {
-                page: caret.page,
-                x0: caret.x,
-                y0: caret.top,
-                x1: caret.x,
-                y1: caret.bottom,
-            })
+            Some(caret.span())
         });
         let page = first.map_or(usize::MAX, |r| r.page);
         let group = match story {
@@ -1414,6 +1411,7 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<Flag> {
                         y0: r.y0,
                         x1: r.x1,
                         y1: r.y0 + FLAG,
+                        turned: false,
                     },
                     corner: true,
                 });
@@ -1436,6 +1434,7 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<Flag> {
                         y0: r.y0,
                         x1,
                         y1: r.y0 + FLAG,
+                        turned: false,
                     },
                     corner: false,
                 });
@@ -1472,6 +1471,7 @@ fn flags(document: &Document, main: &DocumentLayout) -> Vec<Flag> {
                 y0,
                 x1,
                 y1: y0 + FLAG,
+                turned: false,
             },
             corner: false,
         });

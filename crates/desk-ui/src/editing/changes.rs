@@ -326,13 +326,7 @@ impl TextEditor {
             Some(rect) => *rect,
             None => {
                 let caret = text_nav::caret(&state.layout, state.selection.focus)?;
-                SpanRect {
-                    page: caret.page,
-                    x0: caret.x,
-                    y0: caret.top,
-                    x1: caret.x + 1.0,
-                    y1: caret.bottom,
-                }
+                caret.span()
             }
         };
         let document = Self::main_document(&state);

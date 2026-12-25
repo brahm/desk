@@ -788,8 +788,14 @@ impl ArrangePane {
         // An object in the text stands where the text puts it.
         self.x.set_sensitive(editable && !inline);
         self.y.set_sensitive(editable && !inline);
-        self.width.set_sensitive(editable);
-        self.height.set_sensitive(editable && !info.grows);
+        // The side that follows the text of every object, the width for
+        // vertical text, is not typed.
+        let follows = |vertical: bool| {
+            let texts = info.objects.iter().filter_map(desk_model::Object::text_box);
+            info.grows && { texts }.all(|text| text.top_to_bottom == vertical)
+        };
+        self.width.set_sensitive(editable && !follows(true));
+        self.height.set_sensitive(editable && !follows(false));
         let ends = line_ends(&info.object, info.frame).filter(|_| line);
         let joined = match &info.object.kind {
             ObjectKind::Shape(desk_model::Shape::Connection(c)) => {

@@ -270,6 +270,7 @@ const NAMES: &[&str] = &[
     n_("Update Fields"),
     n_("Update Table of Contents"),
     n_("Vertical Alignment"),
+    n_("Vertical Text"),
     n_("Wrap Text"),
     // Objects, lists, pages and sections (DOC-12).
     n_("3D"),

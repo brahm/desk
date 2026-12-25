@@ -26,6 +26,8 @@ pub struct ObjectGroups {
     text_group: rows::Group,
     vertical: rows::ComboRow,
     columns: rows::SpinRow,
+    /// Whether the lines run from top to bottom (PXV-41).
+    top_to_bottom: rows::SwitchRow,
     /// What fills the objects, their lines and their shadows.
     graphic: Rc<crate::graphic_pane::GraphicGroup>,
     /// The mask, Instant Alpha and adjustments of a picture.
@@ -63,12 +65,17 @@ impl ObjectGroups {
         text_group.add(&inset);
         text_group.add(&vertical);
         text_group.add(&columns);
+        let top_to_bottom = rows::SwitchRow::builder()
+            .title(tr("Vertical Text"))
+            .build();
+        text_group.add(&top_to_bottom);
 
         let this = Rc::new(Self {
             inset,
             text_group,
             vertical,
             columns,
+            top_to_bottom,
             graphic: crate::graphic_pane::GraphicGroup::new(editor.clone()),
             picture: crate::picture_pane::PictureGroup::new(editor.clone()),
             shape: crate::shape_pane::ShapeGroup::new(editor.clone()),
@@ -127,6 +134,17 @@ impl ObjectGroups {
             }
             if let Some(editor) = columns_editor() {
                 editor.set_column_count(row.value().round() as u8);
+            }
+        });
+        let weak = Rc::downgrade(&this);
+        let turned_editor = editor.clone();
+        this.top_to_bottom.connect_active_notify(move |row| {
+            let Some(this) = weak.upgrade() else { return };
+            if this.updating.get() {
+                return;
+            }
+            if let Some(editor) = turned_editor() {
+                editor.set_vertical_text(row.is_active());
             }
         });
         this
@@ -224,6 +242,12 @@ impl ObjectGroups {
                     .set_different(differ(texts().map(|t| t.vertical)));
                 self.columns
                     .set_different(differ(texts().map(|t| t.columns.count)));
+                // The whole of a page of vertical text is turned.
+                self.top_to_bottom
+                    .set_active(text.top_to_bottom || info.on_vertical_pages);
+                self.top_to_bottom.set_sensitive(!info.on_vertical_pages);
+                self.top_to_bottom
+                    .set_different(differ(texts().map(|t| t.top_to_bottom)));
             }
             None => self.text_group.set_visible(false),
         }
@@ -233,6 +257,12 @@ impl ObjectGroups {
     /// Shows what the selection has.
     pub fn show_format(&self, format: &Format) {
         self.show(format.object.as_ref());
+    }
+
+    /// The switch of Vertical Text.
+    #[cfg(test)]
+    pub fn vertical_text(&self) -> &rows::SwitchRow {
+        &self.top_to_bottom
     }
 
     /// Types a number of columns for text boxes with different ones.

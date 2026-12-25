@@ -178,8 +178,12 @@ pub struct GraphicProperties {
     /// `draw:textarea-vertical-align`: `top`, `middle`, `bottom` or
     /// `justify`, where the text of a text box sits.
     pub textarea_vertical_align: Option<String>,
+    /// `style:writing-mode`: the way of the lines of its text.
+    pub writing_mode: Option<crate::WritingMode>,
     /// `draw:auto-grow-height`: whether the height follows the text.
     pub auto_grow_height: Option<bool>,
+    /// `draw:auto-grow-width`: whether the width does, that of vertical text.
+    pub auto_grow_width: Option<bool>,
     /// `style:columns`: the columns of its text.
     pub columns: Option<Columns>,
 }
@@ -933,7 +937,9 @@ pub(crate) fn graphic_properties(e: &Element) -> GraphicProperties {
         vertical_pos: text(STYLE, "vertical-pos"),
         vertical_rel: text(STYLE, "vertical-rel"),
         textarea_vertical_align: text(DRAW, "textarea-vertical-align"),
+        writing_mode: (e.attr(STYLE, "writing-mode")).and_then(crate::WritingMode::parse),
         auto_grow_height: text(DRAW, "auto-grow-height").map(|v| v == "true"),
+        auto_grow_width: text(DRAW, "auto-grow-width").map(|v| v == "true"),
         // One column of its own hides the columns of the style before it.
         columns: e
             .child(STYLE, "columns")
@@ -1080,6 +1086,10 @@ pub(crate) fn write_graphic_properties(w: &mut Writer, g: &GraphicProperties) {
         "draw:textarea-vertical-align",
         g.textarea_vertical_align.as_deref(),
     );
+    w.attr_opt("style:writing-mode", g.writing_mode.map(|mode| mode.name()));
+    if let Some(grows) = g.auto_grow_width {
+        w.attr("draw:auto-grow-width", if grows { "true" } else { "false" });
+    }
     if let Some(grows) = g.auto_grow_height {
         w.attr(
             "draw:auto-grow-height",

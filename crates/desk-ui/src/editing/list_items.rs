@@ -3,6 +3,7 @@
 
 //! The items of a list that are dragged and that change their level (LST-02).
 
+use desk_layout::Turn;
 use desk_model::{Document, Length, Story};
 use gtk::glib;
 
@@ -54,6 +55,7 @@ impl TextEditor {
         };
         let snapshot = self.state.borrow().editor.snapshot();
         self.select(text_nav::paragraph_at(&snapshot, Spot::new(paragraph, 0)));
+        let (_, from, _) = self.along_lines(page, px, py);
         let mut state = self.state.borrow_mut();
         let label = state
             .layout
@@ -67,12 +69,23 @@ impl TextEditor {
         state.drag_from = None;
         state.item_drag = Some(ItemDrag {
             paragraph,
-            from: px,
+            from,
             label,
             level,
             target: None,
         });
         true
+    }
+
+    /// A point of a page as the lines nearest to it are laid out, and how
+    /// they are turned on the page (PXV-41).
+    fn along_lines(&self, page: usize, x: f64, y: f64) -> (Option<Turn>, f64, f64) {
+        let turn = text_nav::turn_at(&self.state.borrow().layout, page, x, y);
+        let (x, y) = turn.map_or((x, y), |turn| {
+            let (x, y) = turn.laid_out(x as f32, y as f32);
+            (f64::from(x), f64::from(y))
+        });
+        (turn, x, y)
     }
 
     /// Shows where a list item dragged by its label to a point of the
@@ -84,6 +97,7 @@ impl TextEditor {
         let Some((page, px, py)) = self.view.page_at(x, y) else {
             return;
         };
+        let (turn, px, py) = self.along_lines(page, px, py);
         let found = {
             let state = self.state.borrow();
             let document = state.editor.document();
@@ -96,7 +110,7 @@ impl TextEditor {
                     .is_rtl()
             });
             let sideways = if rtl { drag.from - px } else { px - drag.from };
-            text_nav::list_drop_at(&state.layout, page, py).map(|drop| {
+            text_nav::list_drop_at(&state.layout, page, turn, py).map(|drop| {
                 let wanted = i32::from(drag.level) + (sideways / STEP).round() as i32;
                 let level =
                     text_nav::list_drop_level(document, drag.paragraph, drop.before, wanted);
@@ -126,6 +140,7 @@ impl TextEditor {
             page,
             at: (at, drop.y),
             right: drop.right,
+            turn,
         }));
     }
 

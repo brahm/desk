@@ -837,7 +837,13 @@ impl Object {
 
     /// How wide its text is, all its columns together, in points.
     pub fn text_width(&self) -> f64 {
-        (self.frame.width.to_pt() - 2.0 * self.text_inset()).max(1.0)
+        let vertical = self.text_box().is_some_and(|text| text.top_to_bottom);
+        let along = if vertical {
+            self.frame.height
+        } else {
+            self.frame.width
+        };
+        (along.to_pt() - 2.0 * self.text_inset()).max(1.0)
     }
 
     /// Its text, to change it.
@@ -1253,6 +1259,10 @@ pub struct TextBox {
     /// for a text box of Numbers and Keynote (T132). See
     /// [`crate::Document::grows`].
     pub grows: bool,
+    /// Whether its lines run from top to bottom, from the right to the
+    /// left, as Vertical Text of Pages, Numbers and Keynote sets them
+    /// (PXV-41). In linked boxes, that of the first is that of all.
+    pub top_to_bottom: bool,
 }
 
 impl TextBox {
@@ -1276,6 +1286,7 @@ impl TextBox {
             next: None,
             thread: false,
             grows: false,
+            top_to_bottom: false,
         }
     }
 }

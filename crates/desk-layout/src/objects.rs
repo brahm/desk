@@ -27,7 +27,7 @@ use desk_model::{
 };
 use desk_text::{Column, FieldValues, LineSpace, ObjectRoom, ParagraphText, TextSystem};
 
-use crate::pages::{Around, DocumentLayout, PlacedLine, rule_space};
+use crate::pages::{Around, DocumentLayout, PlacedLine, Turn, rule_space};
 
 /// What the fields for the page and the pages show in the text of an
 /// object: those of the page that it is on (EST-27).
@@ -269,8 +269,9 @@ fn lay_out_captions(document: &Document, placed: &mut PlacedObject, system: &mut
 
 impl PlacedObject {
     /// The height that the text of a text box that grows with it takes,
-    /// with the inset above and below; none for another object (T132).
-    pub fn height_of_text(&self) -> Option<f32> {
+    /// or the width for vertical text, with the inset before and after;
+    /// none for another object (T132).
+    pub fn depth_of_text(&self) -> Option<f32> {
         let text = self.object.text_box().filter(|_| self.grows)?;
         let bottom = (self.lines.iter())
             .map(PlacedLine::outer_bottom)
@@ -278,11 +279,42 @@ impl PlacedObject {
         Some(bottom - self.y + text.inset.to_pt() as f32)
     }
 
+    /// Whether its lines run from top to bottom, turned on the page
+    /// (PXV-41).
+    pub fn is_turned(&self) -> bool {
+        self.lines.iter().any(|line| line.turn.is_some())
+    }
+
+    /// How far its lines go one after the other: down its height, or across
+    /// its width for vertical text.
+    pub fn depth(&self) -> f32 {
+        if self.is_turned() {
+            self.width
+        } else {
+            self.height
+        }
+    }
+
     /// Whether a line of the text of a text box is drawn: as in Pages,
     /// those that run past the bottom of the box are not, in the last of
     /// linked boxes too (OBJ-13).
     pub fn shows_line(&self, line: &PlacedLine) -> bool {
-        line.top() + line.line.height <= self.y + self.height + 0.5
+        let depth = if line.turn.is_some() {
+            self.width
+        } else {
+            self.height
+        };
+        line.top() + line.line.height <= self.y + depth + 0.5
+    }
+
+    /// Whether an object in the lines of a text box is drawn, as its line
+    /// is.
+    pub fn shows_inline(&self, inline: &Self) -> bool {
+        if self.is_turned() {
+            inline.x >= self.x - 0.5
+        } else {
+            inline.y + inline.height <= self.y + self.height + 0.5
+        }
     }
 
     /// What the fields in its text show, on its page.
@@ -1146,17 +1178,35 @@ fn below_baseline(
 
 /// The rooms of the objects in the text of a text box or a shape, for their
 /// marks in its paragraphs (W106): each in the line, as none floats with a
-/// paragraph there. None when it has none.
+/// paragraph there. None when it has none. In vertical text an object stays
+/// upright, so it takes its height along the line.
 fn text_object_sizes(
     document: &Document,
     paragraphs: &[desk_model::Paragraph],
+    turned: bool,
     system: &mut TextSystem,
 ) -> Option<Arc<InlineRooms>> {
     let sizes: HashMap<_, _> = desk_model::marks_in(paragraphs)
         .into_iter()
         .filter_map(|(id, _)| document.objects().get(id))
         .filter(|o| o.anchor == Anchor::InText)
-        .map(|o| (o.id, inline_size(document, o, false, false, system)))
+        .map(|o| {
+            let room = inline_size(document, o, false, false, system);
+            if !turned {
+                return (o.id, room);
+            }
+            let across = if hangs(o) {
+                desk_model::Length::ZERO
+            } else {
+                o.frame.width
+            };
+            let room = ObjectRoom {
+                width: o.frame.height,
+                height: across,
+                below: desk_model::Length::ZERO,
+            };
+            (o.id, room)
+        })
         .collect();
     (!sizes.is_empty()).then(|| Arc::new(sizes))
 }
@@ -1196,6 +1246,17 @@ fn text_objects(
         };
         let mut placed = PlacedObject::new(object, None, 0.0);
         placed.x = line.origin.0 + line.line.caret_x(at.offset);
+        if let Some(turn) = line.turn {
+            let depth = if hangs(object) {
+                line.top()
+            } else {
+                line.baseline() - placed.width
+            };
+            let (right, top) = turn.on_page(placed.x, depth);
+            (placed.x, placed.y) = (right - placed.width, top);
+            out.push(placed);
+            continue;
+        }
         placed.y = if hangs(object) {
             line.top()
         } else {
@@ -1648,24 +1709,74 @@ pub fn flow_text_boxes(
     paragraphs: &[desk_model::Paragraph],
     system: &mut TextSystem,
 ) -> Vec<Vec<PlacedLine>> {
-    crate::with_vertical(document, system, |system| {
-        flow_boxes(document, boxes, paragraphs, system)
-    })
+    // On pages of vertical text it is turned with all that they have.
+    let turned = !document.page_setup().turns_text()
+        && (boxes.first())
+            .and_then(|first| first.object.text_box())
+            .is_some_and(|text| text.top_to_bottom);
+    if !turned {
+        return crate::with_vertical(document, system, |system| {
+            flow_boxes(document, boxes, paragraphs, false, system)
+        });
+    }
+    let on_side: Vec<PlacedObject> = boxes.iter().map(|b| on_its_side(b)).collect();
+    let on_side: Vec<&PlacedObject> = on_side.iter().collect();
+    let was = system.set_vertical(true);
+    let mut out = flow_boxes(document, &on_side, paragraphs, true, system);
+    system.set_vertical(was);
+    for (placed, lines) in boxes.iter().zip(&mut out) {
+        let turn = Turn::of(placed.x, placed.y, placed.width);
+        for line in lines {
+            line.turn = Some(turn);
+        }
+    }
+    out
 }
 
-/// [`flow_text_boxes`], with the text system as the document needs it.
+/// An object with vertical text as its lines are laid out: on its side at
+/// its top left corner, with the room that the objects over it take
+/// (PXV-41).
+fn on_its_side(placed: &PlacedObject) -> PlacedObject {
+    let turn = Turn::of(placed.x, placed.y, placed.width);
+    let wraps = placed.wraps.iter().map(|room| {
+        let ((x0, y1), (x1, y0)) = (
+            turn.laid_out(room.x0, room.y0),
+            turn.laid_out(room.x1, room.y1),
+        );
+        Exclusion {
+            x0,
+            y0,
+            x1,
+            y1,
+            wrap: room.wrap,
+            // shortcut: a contour counts as its box, until vertical text goes around one
+            profile: None,
+            width: x1 - x0,
+        }
+    });
+    PlacedObject {
+        width: placed.height,
+        height: placed.width,
+        wraps: wraps.collect(),
+        ..placed.clone()
+    }
+}
+
+/// [`flow_text_boxes`], with the text system as the document needs it. The
+/// boxes of `turned` text are on their side.
 fn flow_boxes(
     document: &Document,
     boxes: &[&PlacedObject],
     paragraphs: &[desk_model::Paragraph],
+    turned: bool,
     system: &mut TextSystem,
 ) -> Vec<Vec<PlacedLine>> {
     // Paragraphs whose deleted breaks do not show, joined (B-074).
     let hidden = crate::hidden_changes(document);
     let Some(shown) = crate::joins::Shown::new(paragraphs, hidden.as_deref()) else {
-        return flow_shown(document, boxes, paragraphs, system);
+        return flow_shown(document, boxes, paragraphs, turned, system);
     };
-    let mut out = flow_shown(document, boxes, &shown.paragraphs, system);
+    let mut out = flow_shown(document, boxes, &shown.paragraphs, turned, system);
     shown.restore(out.iter_mut());
     out
 }
@@ -1676,12 +1787,13 @@ fn flow_shown(
     document: &Document,
     boxes: &[&PlacedObject],
     paragraphs: &[desk_model::Paragraph],
+    turned: bool,
     system: &mut TextSystem,
 ) -> Vec<Vec<PlacedLine>> {
     let rooms: Vec<BoxRoom> = boxes.iter().map(|b| box_room(b)).collect();
     let mut inside = None;
     if let [placed] = boxes
-        && let Some(space) = ShapeSpace::of(placed)
+        && let Some(space) = ShapeSpace::of(placed, turned)
     {
         if rooms[0].columns.len() < 2 {
             return vec![shape_lines(document, placed, &space, paragraphs, system)];
@@ -1701,7 +1813,7 @@ fn flow_shown(
     let settings = document.text_settings();
     let items = styles.list_items(paragraphs.iter());
     let hidden = crate::hidden_changes(document);
-    let objects = text_object_sizes(document, paragraphs, system);
+    let objects = text_object_sizes(document, paragraphs, turned, system);
     // Where the next line goes: its slot, and its top from the top of the
     // column.
     let mut slot = 0;
@@ -1836,6 +1948,7 @@ fn flow_shown(
                 line,
                 origin: (x, top + start),
                 around: around(n, laid.len()),
+                turn: None,
             });
             n += 1;
             here += 1;
@@ -1902,17 +2015,29 @@ pub(crate) struct ShapeSpace {
     width: f32,
     height: f32,
     vertical: VerticalAlignment,
+    /// Whether the shape is on its side, for vertical text.
+    turned: bool,
 }
 
 impl ShapeSpace {
-    /// The room of a shape with text, but a text box.
-    fn of(placed: &PlacedObject) -> Option<Self> {
+    /// The room of a shape with text, but a text box. One of `turned` text
+    /// is on its side.
+    fn of(placed: &PlacedObject, turned: bool) -> Option<Self> {
         let ObjectKind::Shape(shape) = &placed.object.kind else {
             return None;
         };
         let text = placed.object.text_box()?;
-        let (w, h) = (f64::from(placed.width), f64::from(placed.height));
-        let point = |(x, y): (f64, f64)| (x as f32, y as f32);
+        let (mut w, mut h) = (f64::from(placed.width), f64::from(placed.height));
+        if turned {
+            (w, h) = (h, w);
+        }
+        let point = |(x, y): (f64, f64)| {
+            if turned {
+                (y as f32, (w - x) as f32)
+            } else {
+                (x as f32, y as f32)
+            }
+        };
         let edges: Vec<_> = desk_model::flattened(&shape.outline(w, h))
             .into_iter()
             .map(|(a, b)| (point(a), point(b)))
@@ -1928,6 +2053,7 @@ impl ShapeSpace {
             width: (placed.width - 2.0 * inset).max(1.0),
             height: placed.height,
             vertical: text.vertical,
+            turned,
         })
     }
 
@@ -2227,7 +2353,7 @@ fn shape_lines_from(
     let settings = document.text_settings();
     let items = styles.list_items(paragraphs.iter());
     let hidden = crate::hidden_changes(document);
-    let objects = text_object_sizes(document, paragraphs, system);
+    let objects = text_object_sizes(document, paragraphs, space.turned, system);
     let origin = (placed.x + space.inset, placed.y);
     let mut out = Vec::new();
     let mut after = 0.0f32;
@@ -2265,6 +2391,7 @@ fn shape_lines_from(
                 line,
                 origin,
                 around: around(n, count),
+                turn: None,
             });
         }
         if cut || (i + 1 < paragraphs.len() && space.is_exhausted(y)) {

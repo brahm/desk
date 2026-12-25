@@ -931,7 +931,7 @@ fn wps_shape(x: &mut Xml, shape: &Shape, cx: &str, cy: &str, part: &mut Part) {
         "wps:bodyPr",
         &[
             ("rot", "0"),
-            ("vert", "horz"),
+            ("vert", if shape.vertical { "eaVert" } else { "horz" }),
             ("wrap", "square"),
             ("lIns", &l),
             ("tIns", &t),

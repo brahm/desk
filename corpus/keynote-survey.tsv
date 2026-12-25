@@ -966,7 +966,7 @@ KS-0929	Guide: text	Use accents and special characters	-	In	KTXT-12 S076	mapped	
 KS-0930	Guide: text	Format a presentation for another language	-	In	KXVI-05 S033	added	C1	Main Menu > Language and Region…	same	test	-	-
 KS-0931	Guide: text	Use phonetic guides	-	In	KXVI-27 S080	added	C3	Phonetic Guide…, in the context menu of the text and in Search Commands	same	test	-	-
 KS-0932	Guide: text	Use bidirectional text	-	In	KGNM-08 S080	mapped	C3	-	planned	rule	-	-
-KS-0933	Guide: text	Use vertical text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
+KS-0933	Guide: text	Use vertical text	-	In	KXVI-26 S080	added	C3	Vertical Text, in the Text tab of a text box or a shape	same	test	-	-
 KS-0934	Guide: text	Change the font or font size; Add bold, italic, underline, or strikethrough to text	-	In	KTXT-02 S064	mapped	C3	Text tab > Font and Style	same	test	-	-
 KS-0935	Guide: text	Change the color of text	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
 KS-0936	Guide: text	Change text capitalization	-	In	KXVI-23 S068	added	C3	Text tab > Advanced Options > Capitalization	same	test	-	-

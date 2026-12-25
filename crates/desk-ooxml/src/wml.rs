@@ -355,6 +355,8 @@ pub struct Shape {
     pub insets: (i64, i64, i64, i64),
     /// Where its text sits from top to bottom.
     pub anchor: TextAnchor,
+    /// Whether its lines run from top to bottom, from the right to the left.
+    pub vertical: bool,
     /// Its text; empty when it has none.
     pub text: Vec<Block>,
 }

@@ -571,7 +571,9 @@ impl TextEditor {
                 let left = o.center().0 - o.width / 2.0;
                 RulerText::Box(left.into(), o.width.into())
             }),
+            // The rulers do not measure along vertical text in a box.
             Some(Story::TextBox(id)) => placed(id)
+                .filter(|o| !o.is_turned())
                 .and_then(|o| {
                     let caret = self.view.caret().map_or(0.0, |c| c.x as f32);
                     let columns = desk_layout::text_columns(&o);

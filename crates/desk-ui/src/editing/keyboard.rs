@@ -67,7 +67,7 @@ impl TextEditor {
         let alt = modifiers.contains(gdk::ModifierType::ALT_MASK);
         // In vertical text, Down and Up go along the line, which the page
         // laid out has across, and Left goes to the next line (W071).
-        let key = if layout.setup.turns_text() {
+        let key = if layout.setup.turns_text() || text_nav::is_turned(&layout, focus) {
             vertical_arrow(key)
         } else {
             key
@@ -131,9 +131,8 @@ impl TextEditor {
                 let goal = self.goal_for(&layout, focus);
                 // About a screenful of lines of the size of this one.
                 let lines = text_nav::caret(&layout, focus).map_or(20, |c| {
-                    let height = (c.bottom - c.top).max(1.0)
-                        * self.view.zoom()
-                        * crate::geometry::PIXELS_PER_POINT;
+                    let height =
+                        c.length().max(1.0) * self.view.zoom() * crate::geometry::PIXELS_PER_POINT;
                     ((self.view.widget().height() as f64 / height) as usize).max(1)
                 });
                 let spot = text_nav::move_line(&layout, focus, goal, down, lines);
@@ -200,7 +199,7 @@ impl TextEditor {
         self.state
             .borrow()
             .goal
-            .or_else(|| text_nav::caret(layout, focus).map(|c| c.x))
+            .or_else(|| text_nav::along(layout, focus))
             .unwrap_or(0.0)
     }
 
