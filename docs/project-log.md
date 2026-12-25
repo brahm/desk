@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Say what a selection of text does not share (B-311) (#615)
+
+##### What this changes
+
+The Text tab says what the parts of a selected text do not share, as it does for several objects.
+
+- A field, a list or a color shows Different Values. Bold, Italic, Underline and Strikethrough are on only when all the text has them, and no alignment is on while the paragraphs differ.
+- A value typed or chosen there goes to all the selected text in one step to undo, also when it is the one the start has.
+- Another width, color, angle or style of an outline, a shadow, a border or a drop cap changes that part alone, in each one there is. Before, it gave all of the first one to the whole selection.
+- Another Left indent leaves the first line of each paragraph where it was. Before, all of them took the place of the first one.
+
+##### Inventory rows and decisions
+
+- B-311 is closed (W125).
+- `docs/specs/B-125-text-panes.md` has AC-25 and AC-26.
+
+##### Decisions assumed
+
+- D-183: the selection shows its differences as D-149 does for objects. The names of the styles, the tab stops and the Fonts popover show the start. What Pages 16.0 does was not read, and it is on the list of readings.
+
+##### How it was tested
+
+- Tests run the rows of the letters, the shadow, the outline, the borders, the drop cap and the indents on a page, a sheet and a slide.
+- One test selects parts of a paragraph, backwards, and with a second part added.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app, the 13 interface tests and the 60 scenarios of Desk Writer.
+- The tab was seen on the screen in Desk Writer and Desk Slides.
+- The tests of `crates/desk-filters/tests/hostile.rs`, which compare how long two files take, failed on a busy machine of the CI, here and in #614. They now count the time that their thread works, with the same limits. Six copies of them at once on four cores pass.
+
+##### Risk of merging
+
+Low to medium. The rows of the text now write each part of the selection apart. With one look in the selection they do what they did before.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The specification, the decisions, the backlog, both manuals, and the records of the pull request before.
+
 #### Follow the mockup in the Text tab of a shape (T142, S094) (#614)
 
 ##### What this changes

@@ -171,7 +171,7 @@ KS-0134	Format	Font > Ligature > Use Default, Use None, Use All	-	In	KTXT-02 S07
 KS-0135	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	Ctrl-Cmd-+, Ctrl-Cmd-−	In	KTXT-02 S069	mapped	C3	-	planned	rule	-	-
 KS-0136	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	KTXT-02 KXVI-23 S068	added	C3	-	planned	rule	-	-
 KS-0137	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left (Ctrl+{, Ctrl+|, Ctrl+})	planned	rule	-	-
-KS-0138	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-0138	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Format pane > Text > Cell Text > Alignment > Automatic; Ctrl+Alt+U; Search Commands	same	test	-	B-125 AC-27
 KS-0139	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	KTXT-04 S091	mapped	C3	Search Commands > Increase Indent Level, Decrease Indent Level	moved	test	-	B-125-text-panes AC-5; no key, as Ctrl+] and Ctrl+[ order the objects (D-022)
 KS-0140	Format	Table > Add Row Above, Add Row Below	Option-Up, Option-Down	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-0141	Format	Table > Add Column Before, Add Column After	Option-Left, Option-Right	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -436,7 +436,7 @@ KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, st
 KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
-KS-0403	Format: table	Text: the paragraph style, Style and Layout, Font, the character style, Text Color, five alignment buttons with the automatic one of the cell, indent, vertical alignment, Wrap Text in Cell and Spacing	-	In	KTAB-06 KTXT-07 S125	mapped	C4	-	planned	rule	-	-
+KS-0403	Format: table	Text: the paragraph style, Style and Layout, Font, the character style, Text Color, five alignment buttons with the automatic one of the cell, indent, vertical alignment, Wrap Text in Cell and Spacing	-	In	KTAB-06 KTXT-07 S125	mapped	C4	Format pane > Text > Cell Text: the marks, the color, the size and the two alignments	planned	rule	B-323 B-324	-
 KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 S110 S122	mapped	C2 C4	The Arrange tab, with Rotate, Flip and Constrain Proportions off	same	test	-	B-124 AC-7
 KS-0405	Format: table	Lock of a table and the direction of a table for a language that runs from right to left	-	In	KGNM-08 KXVI-50 S128	added	C4	-	planned	rule	-	Read in the guide of 16.0 (Resize, move, or lock a table; Format tables for bidirectional text)
 KS-0406	Format: table	The formula editor of a cell and the Functions browser	-	In	KTAB-10 S126	mapped	C4	-	unchecked	none	B-161	Not opened in Keynote; they are those of Numbers (corpus/numbers-survey.tsv)
@@ -1270,7 +1270,7 @@ KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S12
 KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
 KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1239	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1240	Keys: Tables	Move the selected table one point	Press an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-

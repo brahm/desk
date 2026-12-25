@@ -400,6 +400,8 @@ A aba *Tabela* define o número de linhas de cabeçalho, de colunas de cabeçalh
 
 A aba *Célula* define o formato dos números: número, moeda, porcentagem, fração, científico, data e hora, duração, ou um formato personalizado seu, além das bordas e do preenchimento das células. *Realce condicional* colore as células pelo valor, como os números negativos em vermelho.
 
+A aba *Texto*, e as teclas de negrito, itálico, sublinhado e alinhamento, mudam o texto de todas as células selecionadas. O texto começa à esquerda e os números terminam à direita até você escolher um alinhamento; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> volta a isso.
+
 ### Fórmulas
 
 Uma célula que começa com <kbd>=</kbd> tem uma fórmula. Clique em outras células para incluí-las, ou digite os seus nomes, como `B2`. O navegador de funções (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lista as funções por categoria, com a sua ajuda. Arraste a alça de uma célula para preencher as células ao lado, e use *Ordenar* para pôr as linhas em ordem por uma coluna.

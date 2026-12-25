@@ -17,7 +17,7 @@ use gtk::{gdk, glib};
 
 use super::object_inserts::NewShape;
 use super::objects::find;
-use super::{CommentTarget, FieldKind, Hit, Match, TextEditor};
+use super::{CommentTarget, FieldKind, Hit, LetterMark, Match, TextEditor};
 use crate::surface_comments::Said;
 use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;
@@ -330,7 +330,7 @@ fn w108_s095_t155_pictures_of_each_format_are_masked_and_replaced() {
 }
 
 /// The object in front of the others.
-fn last(editor: &TextEditor) -> NodeId {
+pub(crate) fn last(editor: &TextEditor) -> NodeId {
     editor.document().objects().iter().last().unwrap().id
 }
 
@@ -1644,6 +1644,113 @@ fn t154_s202_the_text_of_a_link_changes_on_every_surface() {
     });
 }
 
+/// Selects the cells of a table between two.
+pub(crate) fn select_cells(editor: &TextEditor, id: NodeId, from: (u32, u32), to: (u32, u32)) {
+    editor.select_cell(id, from);
+    if let Some(cells) = editor.state.borrow_mut().cells.as_mut() {
+        cells.focus = to;
+    }
+}
+
+#[test]
+fn t140_t133_the_keys_of_the_text_change_the_selected_cells() {
+    use desk_model::table::HAlign;
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_table();
+            let id = last(editor);
+            let style = |row, col| editor.table_of(id).unwrap().cell(row, col).style.clone();
+            let on = |mark| editor.has_mark(mark, &editor.format());
+            let alignment = || editor.alignment(&editor.format());
+            editor.change_table("Typing", |table, _| {
+                table.type_text(1, 1, "notes", &desk_model::table::Locale::en_us());
+            });
+            select_cells(editor, id, (1, 1), (1, 1));
+            for mark in LetterMark::ALL {
+                assert!(!on(mark), "{mark:?} on a {surface}");
+                let name = format!("{mark:?} on a {surface}");
+                changes(editor, &name, || editor.set_mark(mark, true));
+                assert!(on(mark), "{name}");
+            }
+            let text = style(1, 1).text;
+            assert!(text.bold && text.italic && text.underline && text.strike);
+            assert!(!style(1, 2).text.bold, "a cell not selected");
+            // On when all have it, and one step gives it to all.
+            select_cells(editor, id, (1, 1), (2, 2));
+            assert!(!on(LetterMark::Bold), "on a {surface}");
+            assert_eq!(editor.shared_by_cells(|s| s.text.bold), None);
+            editor.set_mark(LetterMark::Bold, true);
+            assert!(on(LetterMark::Bold) && style(2, 2).text.bold);
+            editor.undo();
+            assert!(style(1, 1).text.bold && !style(2, 2).text.bold);
+            // The table selected with no cell of it is all its cells.
+            editor.select_objects(vec![id]);
+            assert!(editor.selected_cells().is_none() && !on(LetterMark::Bold));
+            editor.set_mark(LetterMark::Bold, true);
+            assert!(on(LetterMark::Bold) && style(3, 2).text.bold, "{surface}");
+            editor.undo();
+            editor.select_objects(vec![id]);
+            editor.align("center");
+            assert_eq!(alignment(), "center", "on a {surface}");
+            assert_eq!(style(3, 2).h_align, HAlign::Center, "on a {surface}");
+            editor.undo();
+            select_cells(editor, id, (1, 1), (2, 2));
+
+            // NS-0184, NS-0185: the five alignments of a cell.
+            assert_eq!(alignment(), "auto", "on a {surface}");
+            for (target, align) in [
+                ("left", HAlign::Left),
+                ("center", HAlign::Center),
+                ("right", HAlign::Right),
+                ("justify", HAlign::Justify),
+                ("auto", HAlign::Auto),
+            ] {
+                editor.align(target);
+                assert_eq!(style(1, 1).h_align, align, "on a {surface}");
+                assert_eq!(style(2, 2).h_align, align, "on a {surface}");
+                assert_eq!(alignment(), target);
+            }
+            select_cells(editor, id, (2, 2), (2, 2));
+            editor.align("right");
+            select_cells(editor, id, (1, 1), (2, 2));
+            assert_eq!(alignment(), "", "on a {surface}");
+            // A cell hidden under merged ones does not count.
+            editor.merge_cells();
+            assert_eq!(alignment(), "auto", "on a {surface}");
+        });
+    });
+}
+
+#[test]
+fn b311_bold_changes_each_part_from_the_weight_it_has() {
+    crate::with_gtk(|| {
+        with_words("one two", |editor, surface, _| {
+            let weight = |weight| CharAttrs {
+                weight: Some(weight),
+                ..CharAttrs::default()
+            };
+            pick(editor, (0, 0), (0, 3));
+            editor.set_character_attrs("Weight", &weight(FontWeight::BLACK));
+            pick(editor, (0, 0), (0, 7));
+            assert!(!editor.has_mark(LetterMark::Bold, &editor.format()));
+            editor.set_mark(LetterMark::Bold, true);
+            assert!(editor.has_mark(LetterMark::Bold, &editor.format()));
+            pick(editor, (0, 0), (0, 3));
+            assert_eq!(
+                editor.format().character.weight,
+                FontWeight::BLACK,
+                "on a {surface}"
+            );
+            pick(editor, (0, 4), (0, 7));
+            assert_eq!(editor.format().character.weight, FontWeight::BOLD);
+            // The alignment that only cells have changes no text.
+            let before = editor.format().paragraph.alignment;
+            editor.align("auto");
+            assert_eq!(editor.format().paragraph.alignment, before);
+        });
+    });
+}
+
 /// T093 (B-169 AC-15 to AC-17): the links of the cells of a table.
 #[test]
 fn t093_cells_link_on_every_surface() {
@@ -1656,12 +1763,7 @@ fn t093_cells_link_on_every_surface() {
                 let table = table();
                 table.cell(cell.0, cell.1).linked().map(|l| l.to_string())
             };
-            let select = |from, to| {
-                editor.select_cell(id, from);
-                if let Some(cells) = editor.state.borrow_mut().cells.as_mut() {
-                    cells.focus = to;
-                }
-            };
+            let select = |from, to| select_cells(editor, id, from, to);
             let on = || {
                 let mut state = crate::commands::State::default();
                 editor.selected_object_state(&mut state);

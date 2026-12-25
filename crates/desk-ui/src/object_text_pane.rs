@@ -40,7 +40,7 @@ use crate::rows;
 const MAX_FONT_SIZE: f64 = 1638.0;
 
 /// The style toggles: an icon, the action and a name.
-const STYLES: [(&str, &str, &str); 4] = [
+pub(crate) const STYLES: [(&str, &str, &str); 4] = [
     ("format-text-bold-symbolic", "win.bold", n_("Bold")),
     ("format-text-italic-symbolic", "win.italic", n_("Italic")),
     (
