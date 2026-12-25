@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Split what the editor does to objects into its parts (#598)
+
+##### What this changes
+
+The file `editing/objects.rs` of desk-ui had about 4,800 lines and is now about 950. What stays finds, selects and changes the objects. The rest went to nine modules, with its tests (B-202).
+
+- `handles`, `object_presses`, `object_drags` and `object_keys` have what the pointer and the keys do.
+- `object_info` and `object_looks` have what the Inspector shows, and the look and the styles of objects.
+- `object_inserts` and `object_order` have the Insert and the Arrange menus.
+- `picture_colors` has Instant Alpha and the adjustments of an image.
+
+The code moved as it was. A script moved it and then compared the lines: none was lost, and only imports, `mod` lines and `pub(super)` are new. Nothing changes for who uses the apps.
+
+##### Inventory rows and decisions
+
+- B-202 stays open for the layout of a paragraph and the list of what is drawn.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The 564 tests of desk-ui pass, and clippy passes for the workspace.
+- The lines of the old file and of the new files were compared, without the visibility of each function.
+
+##### Risk of merging
+
+Low. The compiler checks a move of this kind. A branch that changes `editing/objects.rs` has conflicts.
+
+##### Left undone
+
+The other parts of B-202 come in the next pull requests, still in phase C3.
+
+##### Records updated
+
+The shared functions SF-20 and SF-30 name the new files. The records of the pull request before.
+
 #### Split the text editor into the parts it does (#597)
 
 ##### What this changes

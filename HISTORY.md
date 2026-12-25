@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Split what the editor does to objects into its parts (#598)
 * Split the text editor into the parts it does (#597)
 * Test each app with actions in an order drawn at random (#596)
 * Follow the last readings of Pages in galleries, shadows and paste (#595)
