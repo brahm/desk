@@ -2283,8 +2283,8 @@ def inventory_commands(work):
         writer.wait(timeout=10)
 
 
-def click_node(node, name):
-    """Clicks the middle of a node of the window titled `name`."""
+def middle_of(node, name):
+    """The middle of a node of the window titled `name`, on the screen."""
     geometry = subprocess.run(
         ["xdotool", "search", "--name", name, "getwindowgeometry", "--shell"],
         capture_output=True,
@@ -2293,7 +2293,12 @@ def click_node(node, name):
     ).stdout
     window = dict(line.split("=", 1) for line in geometry.split() if "=" in line)
     box = Atspi.Component.get_extents(node, Atspi.CoordType.WINDOW)
-    click(int(window["X"]) + box.x + box.width / 2, int(window["Y"]) + box.y + box.height / 2)
+    return int(window["X"]) + box.x + box.width // 2, int(window["Y"]) + box.y + box.height // 2
+
+
+def click_node(node, name):
+    """Clicks the middle of a node of the window titled `name`."""
+    click(*middle_of(node, name))
 
 
 def reveal(node, name):
@@ -3017,13 +3022,28 @@ def window_origin(name):
     return int(window["X"]), int(window["Y"])
 
 
-def drag(start, end):
+def app_answers(app):
+    """Waits until the app has answered, after what it had to do before."""
+    for _ in walk(app):
+        pass
+    time.sleep(0.1)
+
+
+def drag(app, start, end):
     """Drags the pointer from a point of the screen to another."""
     subprocess.run(["xdotool", "mousemove", "--sync", *map(str, start), "mousedown", "1"], check=True)
     for step in range(1, 11):
         at = [str(a + (b - a) * step // 10) for a, b in zip(start, end)]
         subprocess.run(["xdotool", "mousemove", "--sync", *at], check=True)
         time.sleep(0.05)
+    # A busy app takes all these moves in at once and only then starts the
+    # drag, which finds what is under the pointer by the moves that follow.
+    # An answer of the app shows that it has seen those before it.
+    for aside in (1, 0, 1, 0):
+        app_answers(app)
+        at = [str(end[0] + aside), str(end[1])]
+        subprocess.run(["xdotool", "mousemove", "--sync", *at], check=True)
+    app_answers(app)
     subprocess.run(["xdotool", "mouseup", "1"], check=True)
     time.sleep(0.5)
 
@@ -3168,7 +3188,7 @@ def images_of_a_gallery(work):
 
         placed('desk:file-name="harbor.png" desk:image-scale="200%"')
         check("a double click and the slider size the image in its frame (B-124)", True)
-        drag((left + 200, middle), (left + 260, middle))
+        drag(app, (left + 200, middle), (left + 260, middle))
         placed('desk:image-scale="200%" desk:image-x="1[0-9.]+%"')
         check("a drag moves the image in its frame (B-124)", True)
         press("Escape")
@@ -3241,7 +3261,7 @@ def mask_on_the_page(work):
         right = extents(bar("Done"))
         x += (box.x + right.x + right.width) // 2
         y += box.y - 120
-        drag((x, y), (x + 40, y))
+        drag(app, (x, y), (x + 40, y))
         first = saved(MASK).groups()
         check("a drag moves the image under the mask (B-124)", float(first[0]) > 0)
         press("ctrl+z")
@@ -3250,7 +3270,7 @@ def mask_on_the_page(work):
         check("a drag is one step to undo (B-124)", True)
         press("ctrl+shift+z")
         Atspi.Action.do_action(bar("Move the Image"), 0)
-        drag((x, y), (x + 60, y))
+        drag(app, (x, y), (x + 60, y))
         wait_for("the image moved", lambda: saved(MASK).groups()[0] != first[0])
         check("with Move the Image a drag moves the image (B-124)", True)
         slider = wait_for("the slider", lambda: next(
@@ -4164,6 +4184,13 @@ SHAPE_WITH_TEXT = (
 )
 
 
+def style_samples(app):
+    """The samples of the object styles, in their order."""
+    nodes = walk(find_named(app, "Object Styles"))
+    toggles = [n for n in nodes if n.get_role() == Atspi.Role.TOGGLE_BUTTON]
+    return [n for n in toggles if n.get_name() != "Style Commands"]
+
+
 def object_styles(work):
     """The object styles of iWork '09: the Style tab of a shape starts with
     its styles, and choosing one gives the shape its look and keeps it
@@ -4219,6 +4246,22 @@ def object_styles(work):
         press("ctrl+s")
         wait_for("the text of the style", lambda: not saved_content(letter, bold))
         check("a click on a style sets the text too (B-300)", True)
+
+        # The keyboard moves the sample that has the focus, and a drag any.
+        def place_of_the_new_style():
+            return [n.get_name() for n in style_samples(app)].index("Style")
+
+        last = place_of_the_new_style()
+        press("alt+Left")
+        wait_for("the sample a place before", lambda: place_of_the_new_style() == last - 1)
+        press("alt+Left")
+        wait_for("the sample two places before", lambda: place_of_the_new_style() == last - 2)
+        check("Alt and an arrow move a sample, which keeps the focus (B-300)", True)
+        time.sleep(0.5)
+        ends = [middle_of(style_samples(app)[place], "ObjectStyles.odt") for place in (last - 2, 0)]
+        drag(app, *ends)
+        wait_for("the sample dropped by the first", lambda: place_of_the_new_style() <= 1)
+        check("a drag moves a sample (B-300)", True)
     finally:
         writer.terminate()
         writer.wait(timeout=10)

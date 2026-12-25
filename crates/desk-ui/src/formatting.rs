@@ -279,7 +279,7 @@ impl Inspector {
         for row in effects.advanced_rows() {
             text_font.add_advanced(row);
         }
-        let object_styles = crate::object_styles_pane::StylesGroup::new();
+        let object_styles = crate::object_styles_pane::StylesGroup::new(editor.clone());
         let table = crate::table_pane::TableGroups::new(editor.clone());
         let chart = crate::chart_pane::ChartGroups::new(editor.clone());
 

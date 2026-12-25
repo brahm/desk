@@ -2924,6 +2924,51 @@ fn s086_t169_b300_a_style_of_a_shape_sets_its_text() {
     });
 }
 
+/// S086, T169 (B-125-text-panes AC-52 and AC-53): a sample moves among those of
+/// its kind, and an image gives its colors to a new style.
+#[test]
+fn s086_t169_b300_samples_move_and_an_image_makes_a_style() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            shape(editor, NewShape::Rectangle, (60.0, 60.0, 120.0, 120.0));
+            let samples = || editor.object_info().unwrap().styles.styles;
+            let names = || {
+                samples()
+                    .iter()
+                    .map(|s| s.name.to_string())
+                    .collect::<Vec<_>>()
+            };
+            let before = names();
+            let third = samples()[2].id;
+            editor.move_object_style(third, 0);
+            let first = &before[2];
+            assert_eq!(names()[..2], [first.clone(), before[0].clone()]);
+            editor.undo();
+            assert_eq!(names(), before, "{}", say("the order undone"));
+
+            // Blue over yellow, like a style with a fill and one of a line.
+            let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'>\
+                <rect width='90' height='90' fill='#1e50dc'/>\
+                <rect width='90' height='30' fill='#f0dc14'/></svg>";
+            let image = desk_model::Picture::from_svg(svg.as_bytes().to_vec(), 90.0, 90.0).unwrap();
+            let (blue, yellow) = (Rgba::rgb(0x1e, 0x50, 0xdc), Rgba::rgb(0xf0, 0xdc, 0x14));
+            let object = selected(editor);
+            assert!(editor.new_style_from_image(samples()[0].id, &image));
+            let made = samples().pop().unwrap().graphic;
+            assert_eq!(made.fill, Some(Fill::Color(blue)), "{}", say("the fill"));
+            assert_eq!(made.stroke.unwrap().color, yellow);
+            let outline = samples()[4].clone();
+            assert_eq!(&*outline.name, "Red Outline");
+            assert!(editor.new_style_from_image(outline.id, &image));
+            let made = samples().pop().unwrap().graphic;
+            assert_eq!((made.fill, made.stroke.unwrap().color), (None, blue));
+            // The object selected keeps its style.
+            assert_eq!(selected(editor), object);
+        });
+    });
+}
+
 /// S087 (NS-0320): Set as Default Text Box Appearance while the text of a box
 /// or of a shape is edited, which goes on where it was.
 #[test]

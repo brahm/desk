@@ -301,7 +301,7 @@ When you change the look of a paragraph that has a style, its name shows with an
 
 ### Object, table and chart styles
 
-Shapes, text boxes, pictures, movies, tables and charts have styles too, shown at the top of their tabs in the Inspector. Click one to apply it, and *New Style from Selection*, the button after the last, makes one from the selected object. The style of a shape or a text box also sets its text: press Alt and click, or choose *Apply Shape Style Only* in the menu of the style, to leave the text as it is. For text boxes, *Set as Default Text Box Appearance* gives the new text boxes of the document the look of the selected one.
+Shapes, text boxes, pictures, movies, tables and charts have styles too, shown at the top of their tabs in the Inspector. Click one to apply it, and *New Style from Selection*, the button after the last, makes one from the selected object. The style of a shape or a text box also sets its text: press Alt and click, or choose *Apply Shape Style Only* in the menu of the style, to leave the text as it is. Drag a sample to change its place, or press Alt and an arrow key with the focus on it. *Create Style from Image* in the same menu makes a style with the colors of an image, and so does an image dropped on a sample. For text boxes, *Set as Default Text Box Appearance* gives the new text boxes of the document the look of the selected one.
 
 ## Paragraphs, lists and columns
 

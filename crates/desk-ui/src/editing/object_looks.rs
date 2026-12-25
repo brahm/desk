@@ -5,7 +5,7 @@
 //! MOD-04).
 
 use desk_model::{
-    ModelError, Object, ObjectKind, ObjectShadow, ObjectStyleKind, ShadowKind, Story,
+    Fill, ModelError, Object, ObjectKind, ObjectShadow, ObjectStyleKind, ShadowKind, Story,
 };
 
 use super::TextEditor;
@@ -160,6 +160,48 @@ impl TextEditor {
             edit.apply_object_look(ids, style)?;
             Ok(None)
         });
+    }
+
+    /// Moves the sample of a style to a place among those of its kind
+    /// (B-300).
+    pub fn move_object_style(&self, style: desk_model::StyleId, to: usize) {
+        self.arrange_objects("Move", |edit, _| {
+            edit.move_object_style(style, to)?;
+            Ok(None)
+        });
+    }
+
+    /// Makes a style like another with the colors of an image, as Create
+    /// Style from Image of Numbers 16.0 (B-300): the main one fills it, and
+    /// the next is that of its line. False when the image has no color.
+    pub fn new_style_from_image(
+        &self,
+        like: desk_model::StyleId,
+        picture: &desk_model::Picture,
+    ) -> bool {
+        let Some((main, next)) = crate::bullet_pictures::main_colors(picture) else {
+            return false;
+        };
+        let name = crate::i18n::tr("Style");
+        self.arrange_objects("New Style", |edit, _| {
+            let styles = edit.document().object_styles();
+            let like = styles
+                .get(like)
+                .cloned()
+                .ok_or(ModelError::UnknownStyle(like))?;
+            let mut look = like.graphic.clone();
+            let filled = look.fill.is_some() || look.stroke.is_none();
+            if filled {
+                look.fill = Some(Fill::Color(main));
+            }
+            if let Some(stroke) = &mut look.stroke {
+                stroke.color = if filled { next.unwrap_or(main) } else { main };
+            }
+            let text = like.text.as_deref().cloned();
+            edit.add_object_style(like.kind, &name, look, text)?;
+            Ok(None)
+        });
+        true
     }
 
     /// Makes the look of the selected object the one that new objects of

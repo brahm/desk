@@ -15,7 +15,7 @@
 
 use std::sync::Arc;
 
-use imbl::OrdMap;
+use imbl::{OrdMap, Vector};
 
 use crate::Rgba;
 use crate::error::ModelError;
@@ -181,7 +181,8 @@ impl ObjectStyle {
 /// body goes around a new text box.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ObjectStyles {
-    styles: OrdMap<StyleId, ObjectStyle>,
+    /// In the order of the samples.
+    styles: Vector<ObjectStyle>,
     defaults: OrdMap<ObjectStyleKind, StyleId>,
     text_box_wrap: Wrap,
 }
@@ -190,7 +191,7 @@ impl Default for ObjectStyles {
     /// None, and new text boxes in front of the body.
     fn default() -> Self {
         Self {
-            styles: OrdMap::default(),
+            styles: Vector::new(),
             defaults: OrdMap::default(),
             text_box_wrap: Wrap::Through,
         }
@@ -391,16 +392,13 @@ impl ObjectStyles {
         for kind in ObjectStyleKind::ALL {
             for (index, (name, graphic)) in library(kind).into_iter().enumerate() {
                 let id = new_id();
-                styles.styles.insert(
+                styles.styles.push_back(ObjectStyle {
                     id,
-                    ObjectStyle {
-                        id,
-                        name: name.into(),
-                        kind,
-                        graphic,
-                        text: None,
-                    },
-                );
+                    name: name.into(),
+                    kind,
+                    graphic,
+                    text: None,
+                });
                 if index == 0 {
                     styles.defaults.insert(kind, id);
                 }
@@ -416,15 +414,15 @@ impl ObjectStyles {
 
     /// A style by identifier.
     pub fn get(&self, id: StyleId) -> Option<&ObjectStyle> {
-        self.styles.get(&id)
+        self.styles.iter().find(|style| style.id == id)
     }
 
-    /// Every style, in the order they were made.
+    /// Every style, those of each kind in the order of their samples.
     pub fn iter(&self) -> impl Iterator<Item = &ObjectStyle> {
-        self.styles.values()
+        self.styles.iter()
     }
 
-    /// The styles of a kind, in the order they were made.
+    /// The styles of a kind, in the order of their samples.
     pub fn of_kind(&self, kind: ObjectStyleKind) -> impl Iterator<Item = &ObjectStyle> {
         self.iter().filter(move |s| s.kind == kind)
     }
@@ -461,11 +459,36 @@ impl ObjectStyles {
             .unwrap_or_else(|| name.to_owned())
     }
 
-    /// Puts a style, in place of the one with its identifier; a kind
-    /// with no default gets it as its default.
+    /// Puts a style in place of the one with its identifier, or after the
+    /// others; a kind with no default gets it as its default.
     pub fn insert(&mut self, style: ObjectStyle) {
         self.defaults.entry(style.kind).or_insert(style.id);
-        self.styles.insert(style.id, style);
+        match self.styles.iter().position(|own| own.id == style.id) {
+            Some(place) => drop(self.styles.set(place, style)),
+            None => self.styles.push_back(style),
+        }
+    }
+
+    /// Moves a style to a place among those of its kind, the last one when
+    /// there are fewer (B-300).
+    fn move_to(&mut self, id: StyleId, to: usize) {
+        let Some(kind) = self.get(id).map(|style| style.kind) else {
+            return;
+        };
+        let (places, mut own): (Vec<usize>, Vec<ObjectStyle>) = self
+            .styles
+            .iter()
+            .enumerate()
+            .filter(|(_, style)| style.kind == kind)
+            .map(|(place, style)| (place, style.clone()))
+            .unzip();
+        if let Some(from) = own.iter().position(|style| style.id == id) {
+            let style = own.remove(from);
+            own.insert(to.min(own.len()), style);
+        }
+        for (place, style) in places.into_iter().zip(own) {
+            self.styles.set(place, style);
+        }
     }
 
     /// Makes a style the default of its kind.
@@ -478,7 +501,8 @@ impl ObjectStyles {
     /// Takes a style out; the default of its kind goes to the first one
     /// left.
     pub fn remove(&mut self, id: StyleId) -> Option<ObjectStyle> {
-        let style = self.styles.remove(&id)?;
+        let place = self.styles.iter().position(|style| style.id == id)?;
+        let style = self.styles.remove(place);
         if self.defaults.get(&style.kind) == Some(&id) {
             self.defaults.remove(&style.kind);
             let first = self.of_kind(style.kind).next().map(|s| s.id);
@@ -829,6 +853,15 @@ impl Edit {
         })
     }
 
+    /// Moves the sample of a style to a place among those of its kind, as a
+    /// drag does (B-300).
+    pub fn move_object_style(&mut self, id: StyleId, to: usize) -> Result<(), ModelError> {
+        self.change_object_styles(|styles| {
+            styles.move_to(id, to);
+            Ok(())
+        })
+    }
+
     /// Makes a style the one that new objects of its kind take.
     pub fn set_default_object_style(&mut self, id: StyleId) -> Result<(), ModelError> {
         self.change_object_styles(|styles| {
@@ -940,6 +973,34 @@ mod tests {
             basic.graphic.fill,
             Some(Fill::Color(Rgba::rgb(0x6c, 0x9f, 0xd8)))
         );
+    }
+
+    #[test]
+    fn b300_a_style_moves_among_those_of_its_kind() {
+        let mut document = Document::new_word_processing();
+        let names = |document: &Document, kind| -> Vec<Arc<str>> {
+            let styles = document.object_styles();
+            styles.of_kind(kind).map(|s| s.name.clone()).collect()
+        };
+        let lines = names(&document, ObjectStyleKind::Line);
+        let green = document
+            .object_styles()
+            .by_name(ObjectStyleKind::Shape, "Green")
+            .unwrap()
+            .id;
+        let mut order = |to| {
+            document
+                .transact("Move", |edit| edit.move_object_style(green, to))
+                .unwrap();
+            assert_eq!(names(&document, ObjectStyleKind::Line), lines);
+            let shapes = names(&document, ObjectStyleKind::Shape);
+            assert_eq!(shapes.len(), 6);
+            shapes.iter().position(|name| &**name == "Green")
+        };
+        assert_eq!([0, 3, 9].map(&mut order), [Some(0), Some(3), Some(5)]);
+        // The default of the kind stays the same.
+        let default = document.object_styles().default_for(ObjectStyleKind::Shape);
+        assert_eq!(&*default.unwrap().name, "Basic");
     }
 
     #[test]

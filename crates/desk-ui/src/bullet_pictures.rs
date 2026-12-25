@@ -4,10 +4,11 @@
 //! The image bullets that come with Desk (LST-03): pictures drawn here,
 //! so that they need no files, and pictures from files of the user.
 
+use std::collections::HashMap;
 use std::f64::consts::PI;
 use std::sync::Arc;
 
-use desk_model::Picture;
+use desk_model::{Picture, Rgba};
 use gtk::cairo;
 use gtk::prelude::*;
 
@@ -467,9 +468,103 @@ pub fn thumbnail(picture: &Picture, width: i32, height: i32) -> Option<gtk::gdk:
     gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).ok()
 }
 
+/// The color most seen in a picture, and the most seen of those far from
+/// it, for a style made from an image (B-300). A color counts more than a
+/// gray, so that a photo on white paper gives its own.
+pub fn main_colors(picture: &Picture) -> Option<(Rgba, Option<Rgba>)> {
+    const SIDE: i32 = 64;
+    let source = desk_render::picture_surface(picture)?;
+    let mut small = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).ok()?;
+    {
+        let cr = cairo::Context::new(&small).ok()?;
+        let side = f64::from(SIDE);
+        cr.scale(
+            side / f64::from(source.width()),
+            side / f64::from(source.height()),
+        );
+        cr.set_source_surface(&source, 0.0, 0.0).ok()?;
+        // The colors as they are, with none between two.
+        cr.source().set_filter(cairo::Filter::Nearest);
+        cr.paint().ok()?;
+    }
+    // The weight of each color of 16 levels a part, and the sum of its
+    // pixels.
+    let mut seen: HashMap<[u32; 3], (u32, [u32; 4])> = HashMap::new();
+    for pixel in small.data().ok()?.as_chunks::<4>().0 {
+        let pixel = u32::from_ne_bytes(*pixel);
+        let [alpha, red, green, blue] = [24, 16, 8, 0].map(|by| (pixel >> by) & 0xff);
+        // Little of the picture is there.
+        if alpha < 128 {
+            continue;
+        }
+        let color = [red, green, blue].map(|part| (part * 255 / alpha).min(255));
+        let most = color.iter().max().unwrap_or(&0);
+        let least = color.iter().min().unwrap_or(&0);
+        let (weight, sum) = seen.entry(color.map(|part| part / 16)).or_default();
+        *weight += 16 + (most - least);
+        for (sum, part) in sum.iter_mut().zip(color.into_iter().chain([1])) {
+            *sum += part;
+        }
+    }
+    let mut colors: Vec<(u32, [u32; 3])> = seen
+        .into_values()
+        .map(|(weight, [red, green, blue, count])| (weight, [red, green, blue].map(|s| s / count)))
+        .collect();
+    colors.sort_unstable_by(|a, b| b.cmp(a));
+    let first = colors.first()?.1;
+    let far = |color: &[u32; 3]| {
+        let parts = color.iter().zip(first);
+        parts.map(|(a, b)| a.abs_diff(b)).sum::<u32>() > 128
+    };
+    let second = colors.iter().map(|(_, color)| color).find(|c| far(c));
+    let rgba = |[red, green, blue]: [u32; 3]| Rgba::rgb(red as u8, green as u8, blue as u8);
+    Some((rgba(first), second.copied().map(rgba)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A large picture made small is smooth: the lines between its pixels
+    /// give the color between theirs.
+    #[test]
+    fn a_thumbnail_has_the_colors_between() {
+        let lines: String = (0..320)
+            .map(|x| format!("<rect x='{}' width='1' height='640'/>", x * 2))
+            .collect();
+        let svg = format!(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'>\
+             <rect width='640' height='640' fill='#fff'/>{lines}</svg>"
+        );
+        let picture = Picture::from_svg(svg.into_bytes(), 640.0, 640.0).unwrap();
+        let small = thumbnail(&picture, 20, 20).unwrap();
+        let mut pixels = vec![0; 40 * 40 * 4];
+        small.download(&mut pixels, 40 * 4);
+        let middle = &pixels[(20 * 40 + 20) * 4..][..3];
+        assert!(
+            middle.iter().all(|part| (90..165).contains(part)),
+            "{middle:?}"
+        );
+    }
+
+    #[test]
+    fn b300_the_main_colors_of_a_picture() {
+        // White paper with a green box over a third, and a thin red line.
+        let svg = |inside: &str| {
+            let svg = format!(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'>{inside}</svg>"
+            );
+            Picture::from_svg(svg.into_bytes(), 90.0, 90.0).unwrap()
+        };
+        let paper = "<rect width='90' height='90' fill='#fff'/>";
+        let green = "<rect width='90' height='30' fill='#1ea03c'/>";
+        let (first, second) = main_colors(&svg(&format!("{paper}{green}"))).unwrap();
+        assert_eq!(first, Rgba::rgb(0x1e, 0xa0, 0x3c));
+        assert_eq!(second, Some(Rgba::WHITE));
+        // One color alone, and nothing at all.
+        assert_eq!(main_colors(&svg(paper)), Some((Rgba::WHITE, None)));
+        assert_eq!(main_colors(&svg("")), None);
+    }
 
     #[test]
     fn a_file_is_read_up_to_a_bound() {
