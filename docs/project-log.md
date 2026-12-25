@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Link to a sheet and to a slide (T154, S202) (#602)
+
+##### What this changes
+
+A link of the text or of an object can go to a sheet of the spreadsheet or to a slide of the presentation. It is the second pull request of part 4 of phase C3.
+
+- The Link pane offers the kinds that the document has: Webpage, Email Message, Phone Number and Sheet in a spreadsheet, and Slide, Webpage, Email Message and Phone Number in a presentation. A text document keeps its six.
+- Sheet lists the sheets by their names. Slide lists Next, Previous, First, Last, Last Slide Viewed and Exit Slideshow, and then each slide. Choosing one links at once.
+- The link follows its sheet or slide when others come, go or move, and goes away with it. The links in the title and the caption of an object follow too, which those of pages did not.
+- Follow Link, and a click on a link of the text, show the sheet or the slide. The tooltip names it.
+- A spreadsheet and a presentation keep these links as standard ODF, so LibreOffice follows them, and Desk reads those of LibreOffice.
+- Choosing a page in the Link pane of a page layout document works again. It wrote `https://desk:page/2`, an address that leads nowhere.
+
+##### Inventory rows and decisions
+
+- T154 and S202 go on as started: the popover of the link, its keys and its menus come next. Each is cited by tests of the pane and of the files.
+- NS-1736 to NS-1739 of the survey of Numbers are now the same as in Numbers.
+- `docs/specs/B-169-text-on-every-surface.md` has the criteria, AC-8 to AC-12.
+
+##### Decisions assumed
+
+- D-173: the kinds of each document, the next slide as the first link of a presentation, and the two places of the slideshow, which ring the bell in the editor. Whether Keynote 16.0 still offers these two was not read (B-160).
+
+##### How it was tested
+
+- Tests of the pane choose each kind and place in a spreadsheet and in a presentation, and follow them. Others write and read the files, with the addresses of LibreOffice and an action that runs a program, which is not read as a link.
+- The unit tests of `desk-ui`, `desk-model`, `desk-odf` and `desk-filters` pass here, and so does the test of random actions, with 60 documents in each app.
+- The two files with links are valid by the schema of ODF 1.3. LibreOffice keeps every link but the one to the slide seen last, which it drops.
+- Clippy and the checks of the kit pass too.
+
+##### Risk of merging
+
+Low to medium. Links in spreadsheets and presentations are written in another way, and every link of a document is looked at when a sheet comes, goes or moves.
+
+##### Left undone
+
+- The popover beside the selection, Edit Link and Remove Link, the key, and Add Link in the context menus come in the next pull request of the part.
+- Links in cells (T093) come after it.
+- The PDF still has the links of the body alone. B-315, a new row of phase C3, writes those of the objects and of their texts.
+- Last Slide Viewed and Exit Slideshow work in the slideshow in phase S4, with the slideshow itself.
+
+##### Records updated
+
+The specification, the extensions of ODF, the decisions, the inventory, the backlog, the survey of Numbers, and the records of the pull request before.
+
 #### Type in the text of an object inside a group (B-277) (#601)
 
 ##### What this changes
