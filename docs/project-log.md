@@ -4350,6 +4350,41 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Put a new table in the line of the text, as Pages 16.0 does (#591)
+
+##### What this changes
+
+A new table in Desk Writer goes in the line at the cursor, as Pages 16.0 puts it. With an object selected, or the cursor in a header, a footer or a note, it still goes on the page.
+
+- The first cell under the header of the new table is ready to type in.
+- A click selects an object in a line alone. Shift and Ctrl do not add it to others.
+- The Align row of the Arrange tab is off for a table in a line.
+
+##### Inventory rows and decisions
+
+- `docs/specs/B-124-arrange.md` has AC-43 and AC-44 (W106, W125). B-310 stays open, for what needs control of the whole screen of the Mac.
+
+##### Decisions assumed
+
+- D-167. When text is selected, the table goes after it and the text stays. This was not read in Pages.
+
+##### How it was tested
+
+- Tests check where the table goes from the text, from a header and with an object selected, and the clicks with Shift and Ctrl.
+- The unit and widget tests of the workspace pass. The 13 interface tests and the 60 scenarios of the Writer passed on a later branch that holds this change.
+
+##### Risk of merging
+
+Low. A table that was in a document stays where it is.
+
+##### Left undone
+
+What an object pasted starts with, a paragraph with a pin cut and pasted, and the pin of a group are still to read (B-310, phase C2).
+
+##### Records updated
+
+The specification, the decisions, the surveys, the backlog, and the records of the pull request before.
+
 #### Join a text box to the thread that Pages 16.0 joins it to (#590)
 
 ##### What this changes
