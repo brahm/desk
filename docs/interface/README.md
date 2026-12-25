@@ -252,7 +252,13 @@ the Mac on 2026-11-16. Where the two agree, the table gives one column.
 | Deselect all | ⇧⌘A | Ctrl+Shift+A | 1 | It is what the HIG gives this command |
 | Replace | In the panel of ⌘F | Ctrl+H | 1 | Find is a bar |
 | Full screen | ⌃⌘F | F11 | 1 | |
-| Zoom in, zoom out, actual size | ⌘> and ⌘< | Ctrl++, Ctrl+− and Ctrl+0 | 1 | Bigger and smaller font, which iWork has on ⌘+ and ⌘−, are in the size field |
+| Zoom in, zoom out, actual size | ⌘> and ⌘< | Ctrl++, Ctrl+− and Ctrl+0 | 1 | In Screen View they step through the sizes of the text (D-197) |
+| Bigger and smaller font | ⌘+ and ⌘− | Ctrl+> and Ctrl+< | 3 | Ctrl++ and Ctrl+− zoom (D-197) |
+| Tighten and loosen the character spacing | ⌥⌘[ and ⌥⌘] | Ctrl+Alt+[ and Ctrl+Alt+] | 2 | |
+| Superscript, subscript | ⌃⌘+ and ⌃⌘− | Ctrl+Alt++ and Ctrl+Alt+− | 2 | |
+| Justify | ⌥⌘\| | Ctrl+Alt+\| | 2 | |
+| Decrease and increase the indent | ⌘[ and ⌘] | Ctrl+[ and Ctrl+] | 2 | While text is written; with an object selected, they order it |
+| Nonbreaking space | ⌥Space | Ctrl+Shift+Space | 3 | Alt+Space is the menu of the window in GNOME (D-197) |
 | Sidebar | ⌥⌘P in '09 (thumbnails); no shortcut in 15.4 | F9 | 1 | For pages, sheets and slides |
 | Main menu and keyboard shortcuts | Does not apply | F10 and Ctrl+? | 1 | |
 | Paste and match style | ⌥⇧⌘V | Ctrl+Shift+V | 1 | |

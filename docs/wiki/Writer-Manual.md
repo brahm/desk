@@ -295,6 +295,10 @@ Open *Paragraph Style* at the top of the Format pane, or *Character Style* in th
 [<img src="clips/en/writer/styles.webp" width="640" alt="A new heading and its text, styled from the sidebar." />](clips/en/writer/styles.mp4)  
 *A new heading and its text, styled from the sidebar.*
 
+### The size, the spacing and the height of letters
+
+*Font*, *Character Spacing*, *Baseline* and *Transformations*, in the context menu of selected text, change its letters a step at a time. *Bigger* and *Smaller* go by one point from the size that each part has. *Tighten* and *Loosen* bring the letters closer or further apart. *Superscript* and *Subscript* make them small and high or low, and the same command takes that back; *Raise* and *Lower* move them by a point. *Transformations* changes the text itself: its case, or the full and half width forms of Chinese, Japanese and Korean text.
+
 ### Changing a style
 
 When you change the look of a paragraph that has a style, its name shows with an asterisk. *Update*, beside the name, applies the change to the style, so that all its paragraphs follow. The arrow of a style in the list opens its commands: *Clear Override* takes the change back, and the others rename the style, delete it or give it a shortcut. The *+* over the list creates a style from the selection. The styles in the sidebar have the same commands in their menu. The buttons at the bottom of the sidebar show or hide the character and the list styles. The menu of the *+* there has *Show Only Styles in Use*. It leaves only the styles that some text of the document has.
@@ -521,6 +525,12 @@ The keys of the most common tasks. Desk Writer follows the shortcuts of GNOME wh
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Undo and redo, with the name of the change |
 | <kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd>                           | Bold, italic, underline                    |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>8</kbd>                                          | Apply the style of the key                 |
+| <kbd>Ctrl</kbd>+<kbd>&gt;</kbd> / <kbd>Ctrl</kbd>+<kbd>&lt;</kbd> | Make the text bigger or smaller |
+| <kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>Ctrl</kbd>+<kbd>]</kbd> | Decrease or increase the indent |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>-</kbd> | Superscript and subscript |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>[</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>]</kbd> | Tighten or loosen the character spacing |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#124;</kbd> | Justify the paragraph |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> | Nonbreaking space |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copy and paste a style                     |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd>                      | Find, and replace                          |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd>                                                             | Find next                                  |

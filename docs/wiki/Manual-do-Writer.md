@@ -295,6 +295,10 @@ Abra *Estilo de parágrafo*, no alto do painel Formato, ou *Estilo de caractere*
 [<img src="clips/pt-BR/writer/styles.webp" width="640" alt="Um título novo e o seu texto, com os estilos da barra lateral." />](clips/pt-BR/writer/styles.mp4)  
 *Um título novo e o seu texto, com os estilos da barra lateral.*
 
+### O tamanho, o espaço e a altura das letras
+
+*Fonte*, *Espaçamento entre Caracteres*, *Linha de Base* e *Transformações*, no menu de contexto do texto selecionado, mudam as letras um passo de cada vez. *Maior* e *Menor* andam um ponto a partir do tamanho que cada parte tem. *Apertar* e *Afrouxar* aproximam ou afastam as letras. *Sobrescrito* e *Subscrito* as deixam pequenas e altas ou baixas, e o mesmo comando desfaz isso; *Levantar* e *Abaixar* as movem um ponto. *Transformações* muda o próprio texto: maiúsculas e minúsculas, ou as formas de largura inteira e de meia largura do texto em chinês, japonês e coreano.
+
 ### Mudar um estilo
 
 Quando você muda a aparência de um parágrafo que tem um estilo, o nome do estilo aparece com um asterisco. *Atualizar*, ao lado do nome, leva a mudança para o estilo, e todos os seus parágrafos a acompanham. A seta de um estilo na lista abre os seus comandos: *Limpar alterações* desfaz a mudança, e os outros renomeiam o estilo, o apagam ou dão a ele um atalho. O *+* acima da lista cria um estilo a partir da seleção. Os estilos da barra lateral têm os mesmos comandos no menu. Os botões no pé da barra lateral mostram ou escondem os estilos de caractere e de lista. O menu do *+* que fica ali tem *Mostrar só os estilos em uso*. Ele deixa só os estilos que algum texto do documento tem.
@@ -519,6 +523,12 @@ As teclas das tarefas mais comuns. O Desk Writer segue os atalhos do GNOME onde 
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Desfazer e refazer, com o nome da mudança |
 | <kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd>                           | Negrito, itálico, sublinhado              |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>8</kbd>                                          | Aplicar o estilo da tecla                 |
+| <kbd>Ctrl</kbd>+<kbd>&gt;</kbd> / <kbd>Ctrl</kbd>+<kbd>&lt;</kbd> | Aumentar ou diminuir o texto |
+| <kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>Ctrl</kbd>+<kbd>]</kbd> | Diminuir ou aumentar o recuo |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>-</kbd> | Sobrescrito e subscrito |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>[</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>]</kbd> | Apertar ou afrouxar o espaço entre as letras |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#124;</kbd> | Justificar o parágrafo |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Espaço</kbd> | Espaço que não separa a linha |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copiar e colar um estilo                  |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd>                      | Buscar, e substituir                      |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd>                                                             | Buscar o próximo                          |

@@ -23,6 +23,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use super::TextEditor;
+use super::keyboard::{NONBREAKING_SPACE, is_nonbreaking_space};
 use super::objects::find;
 
 /// The cells selected in a table: the cell where the selection started
@@ -1172,6 +1173,10 @@ impl TextEditor {
             let Some(this) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
+            if is_nonbreaking_space(key, modifiers) {
+                this.insert_in_cell(NONBREAKING_SPACE);
+                return glib::Propagation::Stop;
+            }
             let step = match key {
                 gdk::Key::Tab | gdk::Key::KP_Tab => Step::Next,
                 gdk::Key::ISO_Left_Tab => Step::Previous,
@@ -1347,8 +1352,9 @@ impl TextEditor {
         popover.popdown();
     }
 
-    /// Puts text at the cursor of the field that edits a cell, as the
-    /// Function Browser does; whether a cell is being edited.
+    /// Puts text at the cursor of the field that edits a cell, or in place
+    /// of what is selected there, as the Function Browser does; whether a
+    /// cell is being edited.
     pub fn insert_in_cell(&self, text: &str) -> bool {
         let entry = {
             let state = self.state.borrow();
@@ -1357,6 +1363,7 @@ impl TextEditor {
                 _ => return false,
             }
         };
+        entry.delete_selection();
         let mut at = entry.position();
         entry.insert_text(text, &mut at);
         entry.set_position(at);
@@ -1751,6 +1758,14 @@ mod tests {
                 assert_eq!(typed(1, &|| editor.type_text("é")), "é");
                 assert_eq!(typed(2, &|| field(FieldKind::FileName)), "Plan.ods");
                 assert_ne!(typed(3, &|| field(FieldKind::Date)), "");
+                // T146: the nonbreaking space of the keyboard, which the
+                // field takes as text too (NS-1495).
+                let held = gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::SHIFT_MASK;
+                let space = || {
+                    assert!(editor.handle_key(gdk::Key::space, held));
+                    assert!(editor.insert_in_cell("km"));
+                };
+                assert_eq!(typed(4, &space), "\u{a0}km");
                 window.destroy();
             }
         });

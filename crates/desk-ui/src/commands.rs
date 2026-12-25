@@ -96,6 +96,10 @@ pub struct State {
     pub merge_text: bool,
     /// The selected text has phonetic guide text.
     pub phonetic: bool,
+    /// The selected text has characters with a form of full width.
+    pub widens: bool,
+    /// The selected text has characters with a form of half width.
+    pub narrows: bool,
     /// The selected object is a text box.
     pub text_box: bool,
     /// It is in a thread of linked text boxes.
@@ -346,7 +350,14 @@ pub enum When {
     /// The cursor is in text, or an object with text is selected: Fonts
     /// and Colors, which open on the rows of the Inspector for that text.
     Letters,
-    /// It is, and no object of another kind: Increase Indent.
+    /// As `Letters`, and not in cells, whose text has no spacing and no baseline
+    /// of its own (B-324).
+    Spacing,
+    /// The selected text has characters with a form of full width.
+    Widens,
+    /// The selected text has characters with a form of half width.
+    Narrows,
+    /// As `Letters`, and no object of another kind: Increase Indent.
     Paragraphs,
     /// Those paragraphs have an indent to lose too: Decrease Indent.
     Indented,
@@ -437,6 +448,9 @@ impl When {
             When::MergeFields => state.merge_fields,
             When::TextOverrides => state.text_overrides,
             When::Letters => state.in_text || state.object_text,
+            When::Spacing => When::Letters.holds(state) && state.rows == 0,
+            When::Widens => state.text && state.widens,
+            When::Narrows => state.text && state.narrows,
             When::Paragraphs => When::Letters.holds(state) && !state.mixed,
             When::Indented => When::Paragraphs.holds(state) && state.indented,
         }
@@ -989,6 +1003,72 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("_Underline")),
     Command::run(
+        "win.font-bigger",
+        n_("Make the text bigger"),
+        &["<Control>greater"],
+        Text,
+        Nothing,
+    )
+    .label(n_("Bi_gger"))
+    .when(When::Letters),
+    Command::run(
+        "win.font-smaller",
+        n_("Make the text smaller"),
+        &["<Control>less"],
+        Text,
+        Nothing,
+    )
+    .label(n_("S_maller"))
+    .when(When::Letters),
+    Command::run(
+        "win.tighten-spacing",
+        n_("Tighten the character spacing"),
+        &["<Control><Alt>bracketleft"],
+        Text,
+        Nothing,
+    )
+    .label(n_("_Tighten"))
+    .when(When::Spacing),
+    Command::run(
+        "win.loosen-spacing",
+        n_("Loosen the character spacing"),
+        &["<Control><Alt>bracketright"],
+        Text,
+        Nothing,
+    )
+    .label(n_("_Loosen"))
+    .when(When::Spacing),
+    Command::run(
+        "win.superscript",
+        n_("Superscript"),
+        &["<Control><Alt>plus", "<Control><Alt>equal"],
+        Text,
+        Nothing,
+    )
+    .label(n_("_Superscript"))
+    .when(When::Spacing),
+    Command::run(
+        "win.subscript",
+        n_("Subscript"),
+        &["<Control><Alt>minus"],
+        Text,
+        Nothing,
+    )
+    .label(n_("Su_bscript"))
+    .when(When::Spacing),
+    Command::keys(
+        n_("Decrease or increase the indent"),
+        &["<Control>bracketleft", "<Control>bracketright"],
+        Text,
+        Nothing,
+    ),
+    Command::keys(
+        n_("Type a nonbreaking space"),
+        &["<Control><Shift>space"],
+        Text,
+        Nothing,
+    ),
+    Command::run(
         "win.insert-link",
         n_("Add or edit a link"),
         &["<Control>k"],
@@ -1016,6 +1096,13 @@ pub const SHARED: &[Command] = &[
         "win.align('right')",
         n_("Align right"),
         &["<Control>braceright"],
+        Text,
+        Nothing,
+    ),
+    Command::run(
+        "win.align('justify')",
+        n_("Justify"),
+        &["<Control><Alt>bar"],
         Text,
         Nothing,
     ),
@@ -1619,6 +1706,22 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.make-upper-case", n_("Make _Upper Case")).when(When::Text),
     Command::menu("win.make-lower-case", n_("Make _Lower Case")).when(When::Text),
     Command::menu("win.capitalize", n_("_Capitalize")).when(When::Text),
+    // It needs text across the lines of vertical text, B-100 (X1).
+    Command::menu("win.rotate-to-horizontal", n_("_Rotate to Horizontal")),
+    Command::menu("win.full-width", n_("Make Characters _Full Width")).when(When::Widens),
+    Command::menu("win.half-width", n_("Make Characters _Half Width")).when(When::Narrows),
+    Command::menu("win.no-spacing", n_("Use _None"))
+        .named(n_("No character spacing"))
+        .when(When::Spacing),
+    Command::menu("win.default-baseline", n_("Use _Default"))
+        .named(n_("Default baseline"))
+        .when(When::Spacing),
+    Command::menu("win.raise-baseline", n_("_Raise"))
+        .named(n_("Raise the text"))
+        .when(When::Spacing),
+    Command::menu("win.lower-baseline", n_("_Lower"))
+        .named(n_("Lower the text"))
+        .when(When::Spacing),
     Command::menu(
         "win.check-spelling-while-typing",
         n_("Check Spelling While _Typing"),
@@ -2051,12 +2154,24 @@ pub fn problems(profile: &Profile) -> Vec<String> {
     // Two keys that widgets handle can be one: Home is the start of the
     // line in text, and the first slide with nothing being edited.
     let handled = |c: &Command| c.action.is_none();
+    // A command that is off while text is written leaves its key to the
+    // text: Ctrl+[ sends an object backward, or takes a step of the indent
+    // away.
+    let writing = State {
+        in_text: true,
+        text: true,
+        ..State::default()
+    };
+    let left = |c: &Command, other: &Command| {
+        handled(c) && c.section == Text && other.when.is_some_and(|w| !w.holds(&writing))
+    };
+    let apart = |a: &Command, b: &Command| (handled(a) && handled(b)) || left(a, b) || left(b, a);
     for list in [&commands, &bound] {
         for (i, command) in list.iter().enumerate() {
             for key in kept(command) {
                 if let Some(other) = list[..i]
                     .iter()
-                    .find(|c| kept(c).contains(&key) && !(handled(c) && handled(command)))
+                    .find(|c| kept(c).contains(&key) && !apart(c, command))
                 {
                     let clash = format!("one key runs {} and {}", other.name, command.name);
                     if !out.contains(&clash) {
@@ -2117,6 +2232,54 @@ mod tests {
         assert!(never_comes("<Control><Shift>0") && never_comes("<Control><Shift>grave"));
         assert!(!never_comes("<Control><Shift>j") && !never_comes("<Control>parenright"));
         assert!(!never_comes("<Control><Shift>Tab"));
+    }
+
+    /// B-125-text-panes AC-76 to AC-79: when the commands of the letters are
+    /// on, and the keys that the text and the objects share.
+    #[test]
+    fn t133_s064_the_commands_of_the_letters_need_text() {
+        let rules = profile("Test", ContainerKind::Sheets).rules();
+        let writing = State {
+            in_text: true,
+            ..State::default()
+        };
+        let cells = State {
+            objects: 1,
+            rows: 1,
+            columns: 1,
+            ..writing
+        };
+        let shape = State {
+            objects: 1,
+            object_text: true,
+            ..State::default()
+        };
+        let line = State {
+            object_text: false,
+            ..shape
+        };
+        for (action, in_cells) in [
+            ("font-bigger", true),
+            ("font-smaller", true),
+            ("tighten-spacing", false),
+            ("superscript", false),
+            ("raise-baseline", false),
+        ] {
+            let on = [writing, shape, line, cells].map(|state| rules[action].holds(&state));
+            assert_eq!(on, [true, true, false, in_cells], "{action}");
+        }
+        // Full Width needs text that is not of full width already.
+        let selected = State {
+            text: true,
+            widens: true,
+            ..writing
+        };
+        assert!(rules["full-width"].holds(&selected) && !rules["half-width"].holds(&selected));
+        // The brackets are of the text only while the objects leave them.
+        for action in ["send-backward", "bring-forward"] {
+            assert!(!rules[action].holds(&writing), "{action}");
+            assert!(rules[action].holds(&line), "{action}");
+        }
     }
 
     /// AC-29 of docs/specs/B-170-one-surface.md.
@@ -2424,6 +2587,14 @@ mod tests {
             "Make Upper Case" => "make-upper-case",
             "Make Lower Case" => "make-lower-case",
             "Capitalize" => "capitalize",
+            "Make Characters Full Width" => "full-width",
+            "Make Characters Half Width" => "half-width",
+            "Tighten" => "tighten-spacing",
+            "Loosen" => "loosen-spacing",
+            "Superscript" => "superscript",
+            "Subscript" => "subscript",
+            "Raise" => "raise-baseline",
+            "Lower" => "lower-baseline",
             "Highlight" => "insert-highlight",
             "Comment" => "insert-comment",
             "Make Editable" => "make-editable",

@@ -111,7 +111,7 @@ PS-0082	Edit	Transformations > Make Upper Case	-	In	PXV-05 W054	Context menu and
 PS-0083	Edit	Transformations > Make Lower Case	-	In	PXV-05 W054	Context menu and Search Commands > Make Lower Case	same	test	-	-
 PS-0084	Edit	Transformations > Capitalize	-	In	PXV-05 W054	Context menu and Search Commands > Capitalize	same	test	-	-
 PS-0085	Edit	Transformations > Rotate to Horizontal	-	In	PXV-42 W071	-	absent	screen	B-125	Planned: numbers across the lines of vertical text, B-100 (X1)
-PS-0086	Edit	Transformations > Make Characters Full Width	-	In	PXV-43 W071	-	absent	screen	B-125	No row of the matrix; Make Characters Half Width belongs with it
+PS-0086	Edit	Transformations > Make Characters Full Width	-	In	PXV-43 W071	Context menu > Transformations	same	test	-	Half Width beside it
 PS-0087	Edit	Speech > Start Speaking, Stop Speaking	-	NA	GNM-04 W163	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads the text
 PS-0088	Edit	Manage Bookmark Suggestions…	-	In	EST-26 W101	Insert > Manage Bookmark Suggestions	same	presence	B-133	-
 PS-0089	Edit	EndNote Citations (submenu)	-	Out	EST-24 W103	-	out	rule	-	EndNote is a paid program
@@ -230,22 +230,22 @@ PS-0201	Format	Font > Bold	Cmd-B	In	FMT-01 W050	Context menu > Font > Bold (Ctrl
 PS-0202	Format	Font > Italic	Cmd-I	In	FMT-01 W050	Context menu > Font > Italic (Ctrl+I); Format pane	same	test	-	-
 PS-0203	Format	Font > Underline	Cmd-U	In	FMT-01 W050	Context menu > Font > Underline (Ctrl+U); Format pane	same	test	-	-
 PS-0204	Format	Font > Strikethrough	-	In	FMT-02 W050	Search Commands > Strikethrough; Format pane	same	test	-	-
-PS-0205	Format	Font > Bigger	Cmd-+	In	FMT-05 W050	-	absent	screen	B-125	Ctrl++ zooms in Desk (D-022); no command steps the font size
-PS-0206	Format	Font > Smaller	Cmd--	In	FMT-05 W050	-	absent	screen	B-125	See Bigger
+PS-0205	Format	Font > Bigger	Cmd-+	In	FMT-05 W050	Context menu > Font; Ctrl+> and Ctrl+<	same	test	-	Ctrl++ zooms in GNOME (D-022, D-197)
+PS-0206	Format	Font > Smaller	Cmd--	In	FMT-05 W050	Context menu > Font; Ctrl+> and Ctrl+<	same	test	-	Ctrl++ zooms in GNOME (D-022, D-197)
 PS-0207	Format	Font > Replace Fonts…	-	In	DOC-05 W009	Document Warnings > replace a missing font	differs	screen	B-127	Desk replaces only missing fonts, from the Warnings window; Pages lists every font of the document
-PS-0208	Format	Font > Character Spacing > Tighten, Loosen, Use Default	Option-Cmd-[ and ]	In	FMT-10 W056	Style tab > Advanced Options > Character Spacing	differs	screen	B-125	A field only; no Tighten and Loosen commands or keys. In 16.0 the third item reads Use None
+PS-0208	Format	Font > Character Spacing > Tighten, Loosen, Use Default	Option-Cmd-[ and ]	In	FMT-10 W056	Context menu > Character Spacing; Ctrl+Alt+[ and Ctrl+Alt+]	same	test	-	The step of iWork was not read (D-197)
 PS-0209	Format	Font > Ligature > Use Default, Use None, Use All	-	In	FMT-09 W056	Style tab > Advanced Options > Ligatures: Use Default, Use None, Use All; Document pane > Use Ligatures	same	code	-	Code (effects.rs): the three choices are in the pane
-PS-0210	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	Ctrl-Cmd-+ and -	In	FMT-06 W055	Style tab > Advanced Options > Baseline	differs	screen	B-125	No keys for superscript and subscript in Desk
+PS-0210	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	Ctrl-Cmd-+ and -	In	FMT-06 W055	Context menu > Baseline; Ctrl+Alt++ and Ctrl+Alt+-	same	test	-	The step of iWork was not read (D-197)
 PS-0211	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	FMT-07 PXV-05 W054	Style tab > Advanced Options > Capitalization	same	test	-	-
 PS-0212	Format	Text > Align Left	Cmd-{	In	FMT-12 W082	Search Commands > Align Left (Ctrl+{); Format pane	same	test	-	-
 PS-0213	Format	Text > Center	Cmd-vertical bar	In	FMT-12 W082	Search Commands > Center (Ctrl+vertical bar); Format pane	same	test	-	-
 PS-0214	Format	Text > Align Right	Cmd-}	In	FMT-12 W082	Search Commands > Align Right (Ctrl+}); Format pane	same	test	-	-
-PS-0215	Format	Text > Justify	Option-Cmd-vertical bar	In	FMT-12 W082	Search Commands > Justify; Format pane	differs	screen	B-125	No key in Desk
+PS-0215	Format	Text > Justify	Option-Cmd-vertical bar	In	FMT-12 W082	Search Commands > Justify (Ctrl+Alt+vertical bar); Format pane	same	test	-	-
 PS-0216	Format	Text > Auto-align Table Cell	Option-Cmd-U	In	TAB-17 W128	Table > Text tab > Alignment > Automatic	differs	screen	B-122	No command or key in Desk
 PS-0217	Format	Text > Reverse Text Direction	-	In	GNM-08 W071	Search Commands > Right to Left; Format pane	same	presence	B-133	-
 PS-0218	Format	Text > Reverse Column Order	-	In	PXV-60 W071 W089	-	absent	screen	B-125	Seen in the list of menu titles of the Mac; not opened there yet
-PS-0219	Format	Text > Increase Indent Level	Cmd-]	In	LST-02 FMT-18 W082	Search Commands > Increase Indent Level, Tab in a list	moved	test	-	B-125-text-panes AC-5; no key, as Ctrl+] is Bring Forward (D-022)
-PS-0220	Format	Text > Decrease Indent Level	Cmd-[	In	LST-02 FMT-18 W082	Search Commands > Decrease Indent Level, Shift+Tab in a list	moved	test	-	B-125-text-panes AC-5; no key, as Ctrl+[ is Send Backward (D-022)
+PS-0219	Format	Text > Increase Indent Level	Cmd-]	In	LST-02 FMT-18 W082	Search Commands > Increase Indent Level; Ctrl+]; Tab in a list	same	test	-	With an object selected the keys order it (D-197)
+PS-0220	Format	Text > Decrease Indent Level	Cmd-[	In	LST-02 FMT-18 W082	Search Commands > Decrease Indent Level; Ctrl+[; Shift+Tab in a list	same	test	-	With an object selected the keys order it (D-197)
 PS-0221	Format	Table > Add Row Above	-	In	TAB-10 W128	-	absent	screen	B-122	Desk has the action, but no menu, button or key reaches it; the Table tab only sets how many rows
 PS-0222	Format	Table > Add Row Below	-	In	TAB-10 W128	-	absent	screen	B-122	See Add Row Above
 PS-0223	Format	Table > Add Column Before	-	In	TAB-10 W128	-	absent	screen	B-122	See Add Row Above
@@ -331,7 +331,7 @@ PS-0302	Arrange	Section Layouts > Make Layout Objects Selectable	-	In	EST-21 INT
 PS-0303	View	Show Tab Bar	-	In	GNM-01 W013	The tab bar shows with two documents	same	test	-	AdwTabView (D-007)
 PS-0304	View	Show All Tabs	-	In	GNM-01 W013	Open Documents button of the header bar	same	test	-	-
 PS-0305	View	Enter Screen View	Shift-Cmd-R	In	PXV-01 W043	View > Screen View (Shift+Ctrl+R)	same	test	-	-
-PS-0306	View	Text Size > Auto, Bigger, Smaller	Cmd-+ and -	In	PXV-01 W043	View > Text Size > Auto, Bigger, Smaller	differs	screen	B-125	No keys in Desk
+PS-0306	View	Text Size > Auto, Bigger, Smaller	Cmd-+ and -	In	PXV-01 W043	View > Text Size; Ctrl++ and Ctrl+-	same	test	-	-
 PS-0307	View	Page Thumbnails	Option-Cmd-P	In	GNM-12 INT-19 W040	Ctrl+Shift+P; View > Page Thumbnails	same	test	-	Ctrl+Alt+P chooses a picture in Desk (D-102)
 PS-0308	View	Table of Contents	-	In	PXV-02 W041	View > Table of Contents	same	presence	B-133	-
 PS-0309	View	Document Only	-	In	GNM-12 W011	Sidebar button of the header bar (F9)	same	test	-	-
@@ -687,7 +687,7 @@ PS-0658	Customize Toolbar	Content Hub, Generate Image, Generate Shape, Super Res
 PS-0659	Customize Toolbar	Forward, Backward, Front, Back	-	In	OBJ-24	Arrange tab and Arrange submenu of the context menu; keys	same	test	-	The command exists; no button can be added (INT-11)
 PS-0660	Customize Toolbar	Flip Horizontal, Flip Vertical	-	In	OBJ-34	Arrange tab	same	test	-	-
 PS-0661	Customize Toolbar	Group, Ungroup	-	In	OBJ-30	Arrange submenu of the context menu; keys	same	test	-	-
-PS-0662	Customize Toolbar	Bigger, Smaller	-	In	FMT-05	-	absent	screen	B-125	No command steps the font size
+PS-0662	Customize Toolbar	Bigger, Smaller	-	In	FMT-05	Context menu > Font; keys	same	test	-	The commands exist; no button can be added (INT-11)
 PS-0663	Customize Toolbar	Superscript, Subscript	-	In	FMT-06	Style > Advanced Options > Baseline	same	test	-	-
 PS-0664	Customize Toolbar	Decrease Indent, Increase Indent	-	In	FMT-18	Style tab > Alignment > Indent	same	test	-	The command exists; no button can be added (INT-11). B-125-text-panes AC-5
 PS-0665	Customize Toolbar	Track Changes	-	In	REV-03	Edit > Track Changes, in Search Commands and the Main Menu	same	test	-	-
@@ -773,8 +773,8 @@ PS-0744	Keys: General	Minimize the window	Cmd-M	NA	-	-	n/a	rule	-	The window man
 PS-0745	Keys: General	Minimize all windows	Option-Cmd-M	NA	-	-	n/a	rule	-	See Minimize
 PS-0746	Keys: General	Full screen	Ctrl-Cmd-F	In	DOC-07	F11	same	test	-	GNOME key (D-022)
 PS-0747	Keys: General	Enter or leave Screen View	Shift-Cmd-R	In	PXV-01	Ctrl+Shift+R	same	test	-	-
-PS-0748	Keys: General	Bigger text (Screen View)	Cmd-+	In	PXV-01	View > Text Size > Bigger	differs	code	B-125	No key in Desk: Ctrl++ zooms
-PS-0749	Keys: General	Smaller text (Screen View)	Cmd--	In	PXV-01	View > Text Size > Smaller	differs	code	B-125	No key in Desk: Ctrl+- zooms
+PS-0748	Keys: General	Bigger text (Screen View)	Cmd-+	In	PXV-01	Ctrl++	same	test	-	-
+PS-0749	Keys: General	Smaller text (Screen View)	Cmd--	In	PXV-01	Ctrl+-	same	test	-	-
 PS-0750	Keys: General	Zoom in	Shift-Cmd->	In	INT-07	Ctrl++ or Ctrl+=	same	test	-	GNOME key (D-022)
 PS-0751	Keys: General	Zoom out	Shift-Cmd-<	In	INT-07	Ctrl+-	same	test	-	GNOME key (D-022)
 PS-0752	Keys: General	Zoom to the selection	Shift-Cmd-0	In	INT-07	Ctrl+Shift+0; View > Zoom > Zoom to Selection	same	test	-	-
@@ -852,18 +852,18 @@ PS-0823	Keys: Formatting	Delete the selection or the character after	Ctrl-D or F
 PS-0824	Keys: Formatting	Delete the word before	Option-Delete	In	TXT-03	Ctrl+Backspace	same	screen	-	Seen on the screen
 PS-0825	Keys: Formatting	Delete the word after	Option-Forward Delete	In	TXT-03	Ctrl+Delete	same	screen	-	Seen on the screen
 PS-0826	Keys: Formatting	Delete to the end of the paragraph	Ctrl-K	NA	-	-	n/a	rule	-	Emacs key of macOS (D-022)
-PS-0827	Keys: Formatting	Bigger font	Cmd-+	In	FMT-05	-	absent	code	B-125	No command steps the font size; Ctrl++ zooms (D-022)
-PS-0828	Keys: Formatting	Smaller font	Cmd--	In	FMT-05	-	absent	code	B-125	See Bigger font
-PS-0829	Keys: Formatting	Tighten the character spacing	Option-Cmd-[	In	FMT-10	Style > Advanced Options > Character Spacing	differs	code	B-125	No key and no Tighten command
-PS-0830	Keys: Formatting	Loosen the character spacing	Option-Cmd-]	In	FMT-10	Style > Advanced Options > Character Spacing	differs	code	B-125	No key and no Loosen command
-PS-0831	Keys: Formatting	Superscript	Ctrl-Cmd-+	In	FMT-06	Style > Advanced Options > Baseline	differs	code	B-125	No key
-PS-0832	Keys: Formatting	Subscript	Ctrl-Cmd--	In	FMT-06	Style > Advanced Options > Baseline	differs	code	B-125	No key
+PS-0827	Keys: Formatting	Bigger font	Cmd-+	In	FMT-05	Ctrl+>	same	test	-	Ctrl++ zooms in GNOME (D-022, D-197)
+PS-0828	Keys: Formatting	Smaller font	Cmd--	In	FMT-05	Ctrl+<	same	test	-	Ctrl++ zooms in GNOME (D-022, D-197)
+PS-0829	Keys: Formatting	Tighten the character spacing	Option-Cmd-[	In	FMT-10	Ctrl+Alt+[	same	test	-	The step of iWork was not read (D-197)
+PS-0830	Keys: Formatting	Loosen the character spacing	Option-Cmd-]	In	FMT-10	Ctrl+Alt+]	same	test	-	The step of iWork was not read (D-197)
+PS-0831	Keys: Formatting	Superscript	Ctrl-Cmd-+	In	FMT-06	Ctrl+Alt++	same	test	-	-
+PS-0832	Keys: Formatting	Subscript	Ctrl-Cmd--	In	FMT-06	Ctrl+Alt+-	same	test	-	-
 PS-0833	Keys: Formatting	Align left	Cmd-{	In	FMT-12	Ctrl+{	same	test	-	-
 PS-0834	Keys: Formatting	Center	Cmd-vertical bar	In	FMT-12	Ctrl+vertical bar	same	test	-	-
 PS-0835	Keys: Formatting	Align right	Cmd-}	In	FMT-12	Ctrl+}	same	test	-	-
-PS-0836	Keys: Formatting	Justify	Option-Cmd-vertical bar	In	FMT-12	Justify button of the pane	differs	code	B-125	No key
-PS-0837	Keys: Formatting	Decrease the indent of a block of text or a list item	Cmd-[	In	FMT-18 LST-02	Search Commands > Decrease Indent Level; Alignment > Indent	differs	code	B-125	The command and its button are there (B-125-text-panes AC-5). It has no key: Ctrl+[ and Ctrl+] order the objects (D-022)
-PS-0838	Keys: Formatting	Increase the indent of a block of text or a list item	Cmd-]	In	FMT-18 LST-02	Search Commands > Increase Indent Level; Alignment > Indent	differs	code	B-125	The command and its button are there (B-125-text-panes AC-5). It has no key: Ctrl+[ and Ctrl+] order the objects (D-022)
+PS-0836	Keys: Formatting	Justify	Option-Cmd-vertical bar	In	FMT-12	Ctrl+Alt+vertical bar	same	test	-	-
+PS-0837	Keys: Formatting	Decrease the indent of a block of text or a list item	Cmd-[	In	FMT-18 LST-02	Ctrl+[	same	test	-	With an object selected it sends it backward (D-197)
+PS-0838	Keys: Formatting	Increase the indent of a block of text or a list item	Cmd-]	In	FMT-18 LST-02	Ctrl+]	same	test	-	With an object selected it brings it forward (D-197)
 PS-0839	Keys: Formatting	Lower the level of a list item	Shift-Tab	In	LST-02	Shift+Tab	same	test	-	Test: lst_02_tab_moves_items_with_their_children
 PS-0840	Keys: Formatting	Raise the level of a list item	Tab	In	LST-02	Tab	same	test	-	Test: lst_02_tab_moves_items_with_their_children
 PS-0841	Keys: Formatting	Turn text or an object into a link	Cmd-K	In	EST-25	Insert > Hyperlink	same	test	-	Ctrl+K (B-169 AC-13)
@@ -875,7 +875,7 @@ PS-0846	Keys: Formatting	Paste	Cmd-V	In	TXT-04	Ctrl+V	same	test	-	-
 PS-0847	Keys: Formatting	Paste the style	Option-Cmd-V	In	STY-08	Ctrl+Alt+V	same	test	-	-
 PS-0848	Keys: Formatting	Paste and match the style of the destination	Option-Shift-Cmd-V	In	TXT-04	Ctrl+Shift+V	same	test	-	GNOME key (D-022)
 PS-0849	Keys: Formatting	Add or remove a range of the selection	Cmd-drag	In	TXT-03	Ctrl+click and drag, or a double click	same	test	-	B-169 AC-27, and seen on the screen
-PS-0850	Keys: Formatting	Non-breaking space	Option-Space	In	TXT-08	Insert > Special Characters…	differs	screen	B-125	Seen on the screen: Ctrl+Shift+Space types nothing; no key for it
+PS-0850	Keys: Formatting	Non-breaking space	Option-Space	In	TXT-08	Ctrl+Shift+Space	same	test	-	Alt+Space is the menu of the window in GNOME (D-022, D-197)
 PS-0851	Keys: Formatting	Line break	Shift-Return	In	EST-06	Shift+Return	same	screen	-	Seen on the screen: Shift+Return puts one break character in the paragraph
 PS-0852	Keys: Formatting	Paragraph break	Return	In	TXT-03	Return	same	test	-	-
 PS-0853	Keys: Formatting	New line after the cursor	Ctrl-O	NA	-	-	n/a	rule	-	Emacs key of macOS (D-022)

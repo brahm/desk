@@ -233,6 +233,8 @@ const NAMES: &[&str] = &[
     n_("Line Spacing"),
     n_("Link"),
     n_("Mail Merge Source"),
+    n_("Make Characters Full Width"),
+    n_("Make Characters Half Width"),
     n_("Make Editable"),
     n_("Make Sharp Point"),
     n_("Make Smooth Point"),

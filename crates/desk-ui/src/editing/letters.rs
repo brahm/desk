@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! What the keys of the text do to what is selected: the marks of the
-//! letters and the alignment, of text or of the cells of a table.
+//! letters, their size, spacing and height, and the alignment, of text or
+//! of the cells of a table.
 
 use desk_model::table::{CellStyle, HAlign, TextStyle};
-use desk_model::{CharAttrs, CharFormat, LineStyle, ParaAttrs};
+use desk_model::{Baseline, CharAttrs, CharFormat, Length, LineStyle, ParaAttrs};
 
 use super::{Format, TextEditor};
 use crate::formatting;
@@ -100,6 +101,115 @@ impl LetterMark {
     }
 }
 
+/// A command of Format > Font that changes the letters by a step or gives
+/// back what they start with (FMT-05, FMT-06, FMT-10).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LetterStep {
+    /// A point larger.
+    Bigger,
+    /// A point smaller.
+    Smaller,
+    /// Closer by 1 percent of their size.
+    Tighten,
+    /// Further apart by as much.
+    Loosen,
+    /// With no space added or taken: Use None.
+    NoSpacing,
+    /// On the line and at their size: Use Default.
+    OnTheLine,
+    /// Superscript, or no longer when they all are.
+    Superscript,
+    /// Subscript, or no longer when they all are.
+    Subscript,
+    /// A point higher.
+    Raise,
+    /// A point lower.
+    Lower,
+}
+
+/// The limits of the size, in thousandths of a point.
+const SIZES: std::ops::RangeInclusive<i32> = 1_000..=1_638_000;
+
+impl LetterStep {
+    /// Every step.
+    pub const ALL: [Self; 10] = [
+        Self::Bigger,
+        Self::Smaller,
+        Self::Tighten,
+        Self::Loosen,
+        Self::NoSpacing,
+        Self::OnTheLine,
+        Self::Superscript,
+        Self::Subscript,
+        Self::Raise,
+        Self::Lower,
+    ];
+
+    /// The action of the window that takes it.
+    pub fn action(self) -> &'static str {
+        match self {
+            Self::Bigger => "font-bigger",
+            Self::Smaller => "font-smaller",
+            Self::Tighten => "tighten-spacing",
+            Self::Loosen => "loosen-spacing",
+            Self::NoSpacing => "no-spacing",
+            Self::OnTheLine => "default-baseline",
+            Self::Superscript => "superscript",
+            Self::Subscript => "subscript",
+            Self::Raise => "raise-baseline",
+            Self::Lower => "lower-baseline",
+        }
+    }
+
+    /// Its name in the history, that of the control of the Inspector.
+    fn name(self) -> &'static str {
+        match self {
+            Self::Bigger | Self::Smaller => "Font Size",
+            Self::Tighten | Self::Loosen | Self::NoSpacing => "Character Spacing",
+            Self::OnTheLine | Self::Superscript | Self::Subscript => "Baseline",
+            Self::Raise | Self::Lower => "Baseline Shift",
+        }
+    }
+
+    /// The size, in thousandths of a point, that a size goes to; none for a
+    /// step that keeps it.
+    fn size(self, size: i32) -> Option<i32> {
+        let size = match self {
+            Self::Bigger => size + 1_000,
+            Self::Smaller => size - 1_000,
+            _ => return None,
+        };
+        Some(size.clamp(*SIZES.start(), *SIZES.end()))
+    }
+
+    /// The change it makes in letters that look like `held`, within what
+    /// the rows of the Inspector take.
+    fn attrs(self, held: &CharFormat) -> CharAttrs {
+        let mut attrs = CharAttrs::default();
+        let shift = held.baseline_shift.to_pt();
+        let shifted = |by: f64| Some(Length::from_pt((shift + by).clamp(-1000.0, 1000.0)));
+        match self {
+            Self::Bigger | Self::Smaller => {
+                let size = (held.font_size.to_pt() * 1000.0).round() as i32;
+                let to = self.size(size);
+                attrs.font_size = to.map(|size| Length::from_pt(f64::from(size) / 1000.0));
+            }
+            Self::Tighten => attrs.tracking = Some((held.tracking - 10).max(-500)),
+            Self::Loosen => attrs.tracking = Some((held.tracking + 10).min(5_000)),
+            Self::NoSpacing => attrs.tracking = Some(0),
+            Self::OnTheLine => {
+                attrs.baseline = Some(Baseline::Normal);
+                attrs.baseline_shift = Some(Length::ZERO);
+            }
+            Self::Superscript => attrs.baseline = Some(Baseline::Superscript),
+            Self::Subscript => attrs.baseline = Some(Baseline::Subscript),
+            Self::Raise => attrs.baseline_shift = shifted(1.0),
+            Self::Lower => attrs.baseline_shift = shifted(-1.0),
+        }
+        attrs
+    }
+}
+
 /// The alignment of cells as the target of the `win.align` action.
 fn cell_alignment_name(alignment: HAlign) -> &'static str {
     match alignment {
@@ -132,6 +242,36 @@ impl TextEditor {
         } else {
             self.change_characters(mark.name(), |held| Some(mark.attrs(held, on)));
         }
+    }
+
+    /// Takes a step in the selected text, each part from what it has, or in
+    /// the size of the text of the selected cells.
+    pub fn step_letters(&self, step: LetterStep) {
+        if self.selected_cells().is_some() {
+            // The other steps are of text that is not in a cell (B-324).
+            if step.size(0).is_some() {
+                self.change_table(step.name(), |table, cells| {
+                    let own = table.style.font_size;
+                    for (row, col) in cells.area(table).cells() {
+                        let text = &mut table.cell_mut(row, col).style.text;
+                        let size = i32::try_from(text.size.unwrap_or(own)).unwrap_or(i32::MAX / 2);
+                        text.size = step.size(size).map(i32::unsigned_abs);
+                    }
+                });
+            }
+            return;
+        }
+        let format = self.format();
+        // Superscript of superscript text puts it back on the line.
+        let undoes = !format.characters_differ(|c| c.baseline)
+            && step.attrs(&format.character).baseline == Some(format.character.baseline);
+        self.change_characters(step.name(), |held| {
+            let mut attrs = step.attrs(held);
+            if undoes {
+                attrs.baseline = Some(Baseline::Normal);
+            }
+            Some(attrs)
+        });
     }
 
     /// Whether all the selected cells, or all the text that `format` is

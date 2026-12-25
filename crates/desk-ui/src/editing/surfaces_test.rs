@@ -17,7 +17,7 @@ use gtk::{gdk, glib};
 
 use super::object_inserts::NewShape;
 use super::objects::find;
-use super::{CommentTarget, FieldKind, Hit, LetterMark, Match, TextEditor};
+use super::{CommentTarget, FieldKind, Hit, LetterMark, LetterStep, Match, TextEditor};
 use crate::surface_comments::Said;
 use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;
@@ -1525,6 +1525,46 @@ fn s063_a_format_goes_to_all_the_pieces_selected() {
     });
 }
 
+/// S063, PXV-43: a transformation that leaves the text longer goes to all
+/// the pieces selected, which stay selected, there and back.
+#[test]
+fn s063_pxv_43_the_same_text_stays_selected_when_it_gets_longer() {
+    use desk_model::CaseChange;
+    crate::with_gtk(|| {
+        with_words("one two three", |editor, surface, id| {
+            let piece = |from, to| Selection {
+                anchor: Spot::new(0, from),
+                focus: Spot::new(0, to),
+            };
+            // The commands of the width look at every piece, not at the
+            // first alone (T146).
+            editor.select(piece(0, 3));
+            editor.change_case(CaseChange::FullWidth);
+            let wide = "ｏｎｅ".len();
+            editor.select(piece(wide + 1, wide + 4));
+            assert!(!editor.case_changes(CaseChange::HalfWidth));
+            editor.state.borrow_mut().others = vec![piece(0, wide)];
+            assert!(editor.case_changes(CaseChange::HalfWidth), "on a {surface}");
+            editor.state.borrow_mut().others.clear();
+            editor.undo();
+            editor.select(piece(8, 13));
+            editor.state.borrow_mut().others = vec![piece(0, 3)];
+            for (case, text) in [
+                (CaseChange::FullWidth, "ｏｎｅ two ｔｈｒｅｅ"),
+                (CaseChange::HalfWidth, "one two three"),
+                (CaseChange::Upper, "ONE two THREE"),
+            ] {
+                editor.change_case(case);
+                let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+                assert_eq!(paragraphs[0].text(), text, "on a {surface}");
+            }
+            editor.undo();
+            editor.undo();
+            assert_eq!(editor.selection(), piece(14, 29), "on a {surface}");
+        });
+    });
+}
+
 /// T147 (B-169 AC-29): the fields go in the text of a box, and each shows
 /// what it says of its surface.
 #[test]
@@ -2276,6 +2316,149 @@ fn t140_s088_the_indents_move_the_text_of_a_box() {
     });
 }
 
+/// FMT-05, FMT-06 and FMT-10 for T133, T136, T137, S064, S069 and S070
+/// (B-125-text-panes AC-76 and AC-77): each part of the text goes a step
+/// from what it has, the letters of a cell change their size, and
+/// superscript of superscript text puts it back on the line.
+#[test]
+fn t133_t136_t137_s064_s069_s070_the_letters_change_by_steps() {
+    use desk_model::Baseline;
+    crate::with_gtk(|| {
+        with_words("small and large letters", |editor, surface, id| {
+            pick(editor, (0, 10), (0, 15));
+            let large = Length::from_points(30);
+            editor.set_character_attrs(
+                "Size",
+                &CharAttrs {
+                    font_size: Some(large),
+                    ..CharAttrs::default()
+                },
+            );
+            editor.select_all();
+            let looks = || {
+                let document = editor.document();
+                let paragraph = &document.story_paragraphs(Story::TextBox(id))[0];
+                [2, 12].map(|at| {
+                    let (style, attrs) = paragraph.format_at(at);
+                    let styles = document.styles();
+                    let look = styles.resolve_character(paragraph.style(), style, &attrs);
+                    let points = |length: Length| length.to_pt().round() as i32;
+                    let (size, shift) = (points(look.font_size), points(look.baseline_shift));
+                    (size, look.tracking, look.baseline, shift)
+                })
+            };
+            let start = looks();
+            let size = start[0].0;
+            assert_eq!(start[1].0, 30, "on a {surface}");
+            let line = Baseline::Normal;
+            let (up, down) = (Baseline::Superscript, Baseline::Subscript);
+            // One step, and what both parts have after it, but the size.
+            for (step, by, look) in [
+                (LetterStep::Bigger, 1, (0, line, 0)),
+                (LetterStep::Smaller, 0, (0, line, 0)),
+                (LetterStep::Loosen, 0, (10, line, 0)),
+                (LetterStep::Loosen, 0, (20, line, 0)),
+                (LetterStep::Tighten, 0, (10, line, 0)),
+                (LetterStep::NoSpacing, 0, (0, line, 0)),
+                (LetterStep::Tighten, 0, (-10, line, 0)),
+                (LetterStep::NoSpacing, 0, (0, line, 0)),
+                (LetterStep::Superscript, 0, (0, up, 0)),
+                (LetterStep::Subscript, 0, (0, down, 0)),
+                (LetterStep::Subscript, 0, (0, line, 0)),
+                (LetterStep::Superscript, 0, (0, up, 0)),
+                (LetterStep::Superscript, 0, (0, line, 0)),
+                (LetterStep::Superscript, 0, (0, up, 0)),
+                (LetterStep::Raise, 0, (0, up, 1)),
+                (LetterStep::Lower, 0, (0, up, 0)),
+                (LetterStep::Lower, 0, (0, up, -1)),
+                (LetterStep::OnTheLine, 0, (0, line, 0)),
+            ] {
+                let what = format!("{step:?} on a {surface}");
+                // A line whose letters all go up is as much taller.
+                match step {
+                    LetterStep::Raise | LetterStep::Lower => editor.step_letters(step),
+                    _ => changes(editor, &what, || editor.step_letters(step)),
+                }
+                let of = |size: i32| (size + by, look.0, look.1, look.2);
+                assert_eq!(looks(), [of(size), of(30)], "{what}");
+            }
+            // Superscript of text of both kinds makes it all superscript.
+            pick(editor, (0, 10), (0, 15));
+            for step in [LetterStep::Raise, LetterStep::OnTheLine] {
+                changes(editor, surface, || editor.step_letters(step));
+            }
+            editor.step_letters(LetterStep::Superscript);
+            editor.select_all();
+            editor.step_letters(LetterStep::Superscript);
+            assert_eq!(looks().map(|look| look.2), [up, up], "on a {surface}");
+            // With the text box selected, all its text takes the step.
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            editor.step_letters(LetterStep::Bigger);
+            assert_eq!(looks().map(|look| look.0), [size + 1, 31], "on a {surface}");
+
+            // NS-0177, NS-0178: cells, from the size of the table on.
+            editor.insert_table();
+            let table = last(editor);
+            let sizes = || {
+                let table = editor.table_of(table).unwrap();
+                [(1, 1), (1, 2)].map(|(row, col)| table.cell(row, col).style.text.size)
+            };
+            select_cells(editor, table, (1, 1), (1, 1));
+            editor.step_letters(LetterStep::Smaller);
+            assert_eq!(sizes(), [Some(9_000), None], "on a {surface}");
+            select_cells(editor, table, (1, 1), (1, 2));
+            editor.step_letters(LetterStep::Bigger);
+            assert_eq!(sizes(), [Some(10_000), Some(11_000)], "on a {surface}");
+            let held = editor.document();
+            editor.step_letters(LetterStep::Raise);
+            assert!(editor.document().objects() == held.objects());
+        });
+    });
+}
+
+/// FMT-18 and TXT-08 for T140, S088, T146 and S075 (B-125-text-panes AC-78):
+/// while text is written, Ctrl+[ and Ctrl+] change its indent and
+/// Ctrl+Shift+Space types a nonbreaking space; with the box selected the
+/// brackets are left to Send Backward and Bring Forward.
+#[test]
+fn t140_t146_s075_s088_the_keys_of_the_indent_and_of_the_nonbreaking_space() {
+    use gtk::gdk::{Key, ModifierType as Held};
+    crate::with_gtk(|| {
+        with_words("One", |editor, surface, id| {
+            let indent = || {
+                let document = editor.document();
+                let paragraph = &document.story_paragraphs(Story::TextBox(id))[0];
+                let styles = document.styles();
+                let look = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+                look.left_indent.to_pt()
+            };
+            let held = Held::CONTROL_MASK;
+            for (key, to) in [
+                (Key::bracketright, 36.0),
+                (Key::bracketright, 72.0),
+                (Key::bracketleft, 36.0),
+                (Key::bracketleft, 0.0),
+                (Key::bracketleft, 0.0),
+            ] {
+                assert!(editor.handle_key(key, held), "{key:?} on a {surface}");
+                assert_eq!(indent(), to, "{key:?} on a {surface}");
+            }
+            let end = Spot::new(0, 3);
+            editor.select(Selection::cursor(end));
+            assert!(editor.handle_key(Key::space, held | Held::SHIFT_MASK));
+            let text = |id| editor.document().story_paragraphs(Story::TextBox(id))[0].text();
+            assert_eq!(text(id), "One\u{a0}", "on a {surface}");
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            for key in [Key::bracketleft, Key::bracketright] {
+                assert!(!editor.handle_key(key, held), "{key:?} on a {surface}");
+            }
+            assert_eq!(indent(), 0.0, "on a {surface}");
+        });
+    });
+}
+
 /// S090 and T140 (B-125-text-panes AC-14 and AC-15): the background of a
 /// paragraph and the lines on its sides show, with square corners and with
 /// round ones.
@@ -2658,11 +2841,13 @@ fn t134_t135_t136_t137_s066_s068_s069_s070_the_other_looks_of_the_letters_show()
             set("a shift".into(), &|a| a.baseline_shift = Some(shift));
             set("a spacing".into(), &|a| a.tracking = Some(200));
             set("no spacing".into(), &|a| a.tracking = Some(0));
-            // Transformations change the text itself.
+            // Transformations change the text itself (PXV-43, NXVI-63).
             for (case, text) in [
                 (CaseChange::Upper, "an OFFICE of letters"),
                 (CaseChange::Lower, "an office of letters"),
                 (CaseChange::Capitalize, "an Office of letters"),
+                (CaseChange::FullWidth, "an Ｏｆｆｉｃｅ of letters"),
+                (CaseChange::HalfWidth, "an Office of letters"),
             ] {
                 let what = format!("{case:?} on a {surface}");
                 changes(editor, &what, || editor.change_case(case));

@@ -20,6 +20,23 @@ use super::{
     ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, note_at,
 };
 
+/// The ends of the texts that a change left longer or shorter, each with
+/// by how many bytes.
+type Resized = Vec<(Spot, isize)>;
+
+/// The selection of the same text after such a change.
+fn same_text(selection: Selection, resized: &Resized) -> Selection {
+    let moved = |spot: Spot| {
+        let before = |(end, _): &&(Spot, isize)| end.paragraph == spot.paragraph && *end <= spot;
+        let by = resized.iter().filter(before).map(|(_, by)| by).sum();
+        Spot::new(spot.paragraph, spot.offset.saturating_add_signed(by))
+    };
+    Selection {
+        anchor: moved(selection.anchor),
+        focus: moved(selection.focus),
+    }
+}
+
 /// The formatting at the selection, resolved through the styles.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Format {
@@ -492,17 +509,46 @@ impl TextEditor {
         });
     }
 
-    /// Changes the case of the selected characters, as one action of the
+    /// Changes the selected characters themselves, as one action of the
     /// history, as Edit > Transformations does in Pages 15.4 (W054).
     pub fn change_case(&self, case: desk_model::CaseChange) {
         let name = match case {
             desk_model::CaseChange::Upper => "Make Upper Case",
             desk_model::CaseChange::Lower => "Make Lower Case",
             desk_model::CaseChange::Capitalize => "Capitalize",
+            desk_model::CaseChange::FullWidth => "Make Characters Full Width",
+            desk_model::CaseChange::HalfWidth => "Make Characters Half Width",
         };
         self.format_ranges(name, |edit, from, to| {
             edit.change_case(from, to, case).map(|_| ())
         });
+    }
+
+    /// Whether [`Self::change_case`] has something to change in a part of
+    /// the selection.
+    pub fn case_changes(&self, case: desk_model::CaseChange) -> bool {
+        let ranges = self.ranges();
+        let state = self.state.borrow();
+        let body = state.editor.document().body();
+        ranges.iter().any(|(start, end)| {
+            (start.paragraph..=end.paragraph).any(|index| {
+                let Some(paragraph) = body.get(index) else {
+                    return false;
+                };
+                let text = paragraph.text();
+                let from = if index == start.paragraph {
+                    start.offset
+                } else {
+                    0
+                };
+                let to = if index == end.paragraph {
+                    end.offset
+                } else {
+                    text.len()
+                };
+                text.get(from..to).is_some_and(|part| case.changes(part))
+            })
+        })
     }
 
     /// Makes the quotes of the selection, or of the whole text when
@@ -739,15 +785,25 @@ impl TextEditor {
         if self.format_object_texts(name, &change) {
             return;
         }
-        let ranges = self.ranges();
-        self.format_edit(name, move |edit| {
+        // From the last range to the first, as a change such as Make Upper
+        // Case may leave a text longer or shorter than it was.
+        let mut ranges = self.ranges();
+        ranges.sort_unstable_by(|a, b| b.cmp(a));
+        self.format_edit_resizing(name, move |edit| {
+            let mut resized = Vec::new();
             for (start, end) in ranges {
+                let length = |edit: &desk_model::Edit| {
+                    let paragraph = edit.document().body().get(end.paragraph);
+                    paragraph.map_or(0, desk_model::Paragraph::len)
+                };
                 let document = edit.document();
                 let from = at_spot(document, start)?;
                 let to = at_spot(document, end)?;
+                let before = length(edit);
                 change(edit, from, to)?;
+                resized.push((end, length(edit) as isize - before as isize));
             }
-            Ok(())
+            Ok(resized)
         });
     }
 
@@ -894,10 +950,21 @@ impl TextEditor {
         name: &str,
         change: impl FnOnce(&mut desk_model::Edit) -> Result<(), ModelError>,
     ) {
+        self.format_edit_resizing(name, |edit| change(edit).map(|()| Vec::new()));
+    }
+
+    /// Changes formatting as [`Self::format_edit`] does, with a change that
+    /// gives back the ends of the texts that it left longer or shorter,
+    /// each with by how many bytes. The same text stays selected.
+    fn format_edit_resizing(
+        &self,
+        name: &str,
+        change: impl FnOnce(&mut desk_model::Edit) -> Result<Resized, ModelError>,
+    ) {
         if self.refuse_if_locked() {
             return;
         }
-        if let Err(error) = self.format_edit_quiet(name, change) {
+        if let Err(error) = self.edit_resizing(name, change) {
             glib::g_warning!("desk", "cannot format: {error}");
         }
     }
@@ -909,20 +976,39 @@ impl TextEditor {
         name: &str,
         change: impl FnOnce(&mut desk_model::Edit) -> Result<(), ModelError>,
     ) -> Result<(), ModelError> {
+        self.edit_resizing(name, |edit| change(edit).map(|()| Vec::new()))
+    }
+
+    /// [`Self::format_edit_resizing`], which gives back the error of a
+    /// refused change.
+    fn edit_resizing(
+        &self,
+        name: &str,
+        change: impl FnOnce(&mut desk_model::Edit) -> Result<Resized, ModelError>,
+    ) -> Result<(), ModelError> {
         let selection = self.selection();
         let depth = self.state.borrow().editor.recorded();
         let result = self.state.borrow_mut().editor.edit(name, |edit| {
             let before = equations::looks(edit.document());
-            change(edit)?;
-            equations::follow_text(edit, &before)
+            let resized = change(edit)?;
+            equations::follow_text(edit, &before).map(|()| resized)
         });
         self.state.borrow_mut().typing = false;
         match result {
             // Formatting that was there already changes nothing.
-            Ok(()) if self.state.borrow().editor.recorded() == depth => {}
-            Ok(()) => {
-                self.state.borrow_mut().record(selection, selection);
-                self.after_change(selection);
+            Ok(_) if self.state.borrow().editor.recorded() == depth => {}
+            Ok(resized) => {
+                let after = same_text(selection, &resized);
+                {
+                    let mut state = self.state.borrow_mut();
+                    for other in &mut state.others {
+                        *other = same_text(*other, &resized);
+                    }
+                    state.record(selection, after);
+                    // Another selection would take the other pieces away.
+                    state.selection = after;
+                }
+                self.after_change(after);
             }
             Err(error) => return Err(error),
         }
