@@ -14,9 +14,9 @@ use gtk::glib;
 
 use crate::text_nav::{self, Selection, Spot};
 
+use super::handles::is_equation_in_text;
 use super::{
-    ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, link_at,
-    note_at, objects,
+    ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, link_at, note_at,
 };
 
 /// The formatting at the selection, resolved through the styles.
@@ -266,10 +266,7 @@ impl TextEditor {
         state.story.is_none()
             && state.objects.iter().any(|id| {
                 !document.story_paragraphs(Story::TextBox(*id)).is_empty()
-                    || document
-                        .objects()
-                        .get(*id)
-                        .is_some_and(objects::is_equation_in_text)
+                    || document.objects().get(*id).is_some_and(is_equation_in_text)
             })
     }
 
@@ -544,7 +541,7 @@ impl TextEditor {
             return false;
         }
         let info = self.object_info();
-        if info.is_some_and(|info| objects::is_equation_in_text(&info.object)) {
+        if info.is_some_and(|info| is_equation_in_text(&info.object)) {
             return false;
         }
         self.arrange_objects(name, |edit, ids| {

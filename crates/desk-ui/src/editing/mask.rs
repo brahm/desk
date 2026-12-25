@@ -11,7 +11,8 @@ use desk_model::{Anchor, Frame, GraphicStyle, NodeId, Object, ObjectKind, Shape}
 use gtk::gdk;
 use gtk::prelude::*;
 
-use super::objects::{Handle, SMALLEST, find, handle_pointer, handles, refresh_contour, resize};
+use super::handles::{Handle, SMALLEST, handle_pointer, handles, resize};
+use super::objects::{find, refresh_contour};
 use super::{TextEditor, points};
 use crate::view::MaskMark;
 

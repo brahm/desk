@@ -46,6 +46,7 @@ mod fields;
 mod find;
 mod gallery;
 mod guides;
+mod handles;
 mod keyboard;
 mod links;
 mod list_items;
@@ -54,6 +55,13 @@ mod media;
 mod merge;
 mod model3d;
 mod navigate;
+mod object_drags;
+mod object_info;
+mod object_inserts;
+mod object_keys;
+mod object_looks;
+mod object_order;
+mod object_presses;
 mod objects;
 mod outline;
 mod page_setup;
@@ -61,6 +69,7 @@ mod page_templates;
 pub(crate) mod paths;
 mod pen;
 mod phonetic;
+mod picture_colors;
 mod placement;
 mod player;
 mod pointer;
@@ -99,8 +108,9 @@ use list_items::{ItemDrag, in_list};
 pub use mask::PICTURE_SIZES;
 pub use merge::MergePreview;
 pub use navigate::Navigate;
+pub use object_info::{ObjectInfo, ObjectStylesInfo};
+pub use object_inserts::{NewShape, ShapeToSave};
 pub(crate) use objects::refresh_contour;
-pub use objects::{NewShape, ObjectInfo, ObjectStylesInfo, ShapeToSave};
 pub use outline::OutlineRow;
 use pointer::Unit;
 pub use points::PointChange;
@@ -273,7 +283,7 @@ struct State {
     /// The objects that were last told to a screen reader.
     described: Vec<desk_model::NodeId>,
     /// A drag of objects in progress.
-    object_drag: Option<objects::ObjectDrag>,
+    object_drag: Option<object_drags::ObjectDrag>,
     /// A drag of the handle that turns a 3D object (W116).
     model_turn: Option<model3d::ModelTurn>,
     /// A drag of a green control of a shape (OBJ-11).

@@ -15,7 +15,7 @@ use gtk::gdk::ModifierType as Keys;
 use gtk::prelude::*;
 
 use super::TextEditor;
-use super::objects::NewShape;
+use super::object_inserts::NewShape;
 use super::points::PointChange;
 use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;

@@ -793,7 +793,7 @@ mod tests {
                 &crate::view::DocumentView::new(),
                 desk_model::Document::new_word_processing(),
             );
-            editor.insert_shape(super::super::objects::NewShape::Rectangle);
+            editor.insert_shape(super::super::object_inserts::NewShape::Rectangle);
             let anchor = || {
                 let id = editor.selected_objects()[0];
                 editor.document().objects().get(id).unwrap().anchor

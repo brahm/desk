@@ -17,7 +17,9 @@ use gtk::gio;
 use gtk::prelude::*;
 
 use super::TextEditor;
-use super::objects::{DragKind, Handle, REACH};
+use super::handles::Handle;
+use super::object_drags::DragKind;
+use super::objects::REACH;
 use crate::commands;
 use crate::i18n::tr;
 use crate::view::{ClippedMark, ThreadMark};
