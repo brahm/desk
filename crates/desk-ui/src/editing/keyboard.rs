@@ -10,7 +10,7 @@ use gtk::{gdk, glib};
 
 use crate::text_nav::{self, Spot};
 
-use super::TextEditor;
+use super::{BreakKind, TextEditor};
 
 /// The arrow key that does on the page laid out what an arrow does on the
 /// paper of vertical text, which is that page turned a quarter turn
@@ -183,6 +183,11 @@ impl TextEditor {
                 if shift {
                     // A line break inside the paragraph.
                     self.replace_selection("Typing", &LINE_BREAK.to_string());
+                } else if control && self.story().is_none() && !self.is_page_layout() {
+                    // A page break, as Cmd-Return in Pages. It is no
+                    // accelerator, as Ctrl+Return leaves the text of a box
+                    // and ends a comment.
+                    self.insert_break(BreakKind::Page);
                 } else {
                     self.split();
                 }

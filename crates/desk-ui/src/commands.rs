@@ -962,6 +962,7 @@ pub const SHARED: &[Command] = &[
     .label(n_("Special _Characters…"))
     .iwork(n_("Emoji & Symbols")),
     Command::keys(n_("Line break"), &["<Shift>Return"], Text, Nothing),
+    Command::keys(n_("Insert page break"), &["<Control>Return"], Text, Words),
     Command::keys(
         n_("Delete the word before"),
         &["<Control>BackSpace"],

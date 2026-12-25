@@ -1040,4 +1040,37 @@ mod tests {
         assert_eq!(to_field(&text), "a⇥b↵c");
         assert_eq!(from_field(&to_field(&text)), text);
     }
+
+    /// B-261, the survey of Pages (PS-0865): Return in the field of the
+    /// replacement replaces the match selected and goes to the next.
+    #[test]
+    fn b261_return_in_the_replacement_replaces_and_goes_on() {
+        crate::with_gtk(|| {
+            let mut document = desk_model::Document::new_word_processing();
+            document
+                .transact("Text", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "a cat, a cat").map(|_| ())
+                })
+                .unwrap();
+            let view = crate::view::DocumentView::new();
+            let editor = crate::editing::TextEditor::new(&view, document);
+            let shown = editor.clone();
+            let bar = FindWindow::new(Rc::new(move || Some(shown.clone())), Rc::default());
+            let text = || editor.document().body().get(0).unwrap().text();
+            let selected = || {
+                let (from, to) = editor.selection().ordered();
+                (from.offset, to.offset)
+            };
+            bar.present_replace();
+            bar.find.set_text("cat");
+            bar.replace.set_text("dog");
+            bar.find.emit_by_name::<()>("activate", &[]);
+            assert_eq!(selected(), (2, 5));
+            bar.replace.emit_by_name::<()>("activate", &[]);
+            assert_eq!((text().as_str(), selected()), ("a dog, a cat", (9, 12)));
+            bar.replace.emit_by_name::<()>("activate", &[]);
+            assert_eq!(text(), "a dog, a dog");
+        });
+    }
 }

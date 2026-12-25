@@ -940,4 +940,56 @@ mod tests {
             assert_eq!(shown(), (true, 0, 0));
         });
     }
+
+    /// B-261, the survey of Pages (PS-0431, PS-0432): the numbers of the
+    /// pages of a section have the five formats of Pages, and go on from
+    /// the section before or start where the field says.
+    #[test]
+    fn b261_the_page_numbers_of_a_section_are_set_in_its_rows() {
+        crate::with_gtk(|| {
+            let view = crate::DocumentView::new();
+            let document = desk_model::Document::new_word_processing();
+            let editor = crate::editing::TextEditor::new(&view, document);
+            let shown = editor.clone();
+            let groups = LayoutGroups::new(Rc::new(move || Some(shown.clone())), Units::Points);
+            let now = || {
+                groups.show(&editor.format());
+                editor.format().section
+            };
+            assert_eq!(now().first_number, None);
+            assert!(!groups.first_number.is_sensitive());
+            groups.continues.set_active(false);
+            assert_eq!(now().first_number, Some(1));
+            assert!(groups.first_number.is_sensitive());
+            groups.first_number.set_value(7.0);
+            assert_eq!(now().first_number, Some(7));
+            let model = groups.number_format.model().unwrap();
+            let names: Vec<String> = (0..model.n_items())
+                .filter_map(|i| model.item(i).and_downcast::<gtk::StringObject>())
+                .map(|name| name.string().to_string())
+                .collect();
+            assert_eq!(
+                names,
+                ["1, 2, 3", "i, ii, iii", "I, II, III", "a, b, c", "A, B, C"]
+            );
+            for at in [1, 2, 3, 4, 0] {
+                groups.number_format.set_selected(at as u32);
+                assert_eq!(now().number_format, NUMBER_FORMATS[at]);
+            }
+            groups.continues.set_active(true);
+            assert_eq!(now().first_number, None);
+            // The room before and after a layout and its margins, which
+            // Pages '09 has (PS-0401).
+            for (at, row) in [&groups.before, &groups.after, &groups.left, &groups.right]
+                .into_iter()
+                .enumerate()
+            {
+                now();
+                row.set_value(10.0 + at as f64);
+            }
+            let layout = editor.format().layout;
+            let sides = [layout.before, layout.after, layout.left, layout.right];
+            assert_eq!(sides.map(|side| side.to_pt()), [10.0, 11.0, 12.0, 13.0]);
+        });
+    }
 }

@@ -159,7 +159,7 @@ The *Document* tab of the Document page of the Inspector sets the paper, landsca
 
 ### Breaks
 
-*Insert › Break* has a page break, a column break, a line break (also <kbd>Shift</kbd>+<kbd>Enter</kbd>), a section break and a layout break. To keep a paragraph from being split, or to keep it with the next one, use the pagination options of the *More* tab; they also control widows and orphans, the lone lines at the top or bottom of a page.
+*Insert › Break* has a page break (also <kbd>Ctrl</kbd>+<kbd>Enter</kbd>), a column break, a line break (also <kbd>Shift</kbd>+<kbd>Enter</kbd>), a section break and a layout break. To keep a paragraph from being split, or to keep it with the next one, use the pagination options of the *More* tab; they also control widows and orphans, the lone lines at the top or bottom of a page.
 
 ### Sections
 
@@ -542,6 +542,7 @@ The keys of the most common tasks. Desk Writer follows the shortcuts of GNOME wh
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                          | Insert an equation                         |
 | <kbd>Ctrl</kbd>+<kbd>.</kbd>                                                             | Emoji and special characters               |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd>                                                        | Line break                                 |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd>                                                         | Page break                                 |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>                                          | Show or hide the Inspector                 |
 | <kbd>F9</kbd>                                                                                | Show or hide the sidebar                   |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>                                        | Show the styles in the sidebar             |

@@ -591,4 +591,27 @@ mod tests {
             });
         });
     }
+
+    /// B-261, the survey of Pages (PS-1384): a gradient of the letters goes
+    /// across the whole page with its switch.
+    #[test]
+    fn b261_a_gradient_goes_across_the_page() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+                let held = editor.clone();
+                let groups = ObjectTextGroups::new(Rc::new(move || Some(held.clone())));
+                let show = || groups.show_text(&editor.format());
+                show();
+                assert!(!groups.fill_page.is_visible(), "on a {surface}");
+                groups.fill.select(Kind::Gradient);
+                show();
+                assert!(groups.fill_page.is_visible(), "on a {surface}");
+                groups.fill_page.set_active(true);
+                show();
+                assert!(editor.format().character.fill_page, "on a {surface}");
+                groups.fill_page.set_active(false);
+                assert!(!editor.format().character.fill_page, "on a {surface}");
+            });
+        });
+    }
 }

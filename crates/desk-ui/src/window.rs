@@ -8324,4 +8324,60 @@ mod tests {
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
+
+    /// B-261, the survey of Pages (PS-1067, PS-2111, PS-2116, PS-2122): the
+    /// menu of the text starts with the guesses for a misspelled word, or says that
+    /// there is none, and with the format of a field.
+    #[test]
+    fn b261_the_menu_of_the_text_offers_guesses_and_the_format_of_a_field() {
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let labels = |menu: &gio::Menu| -> Vec<String> {
+            crate::menu_keys::levels(menu.upcast_ref(), "")[0]
+                .iter()
+                .map(|label| label.replace('_', ""))
+                .collect()
+        };
+        let menu = context_menu(&PAGES, &gio::Menu::new(), false);
+        let mistake = |word: &str| crate::spelling::Mistake {
+            range: 0..word.len(),
+            kind: MistakeKind::Spelling {
+                language: "en-US".into(),
+            },
+        };
+        fill_guesses(&menu.guesses, Some((mistake("recieve"), "recieve".into())));
+        let shown = labels(&menu.menu);
+        if desk_lang::speller("en-US").is_some() {
+            assert_eq!(shown[0], "receive");
+        }
+        let at = |label: &str| shown.iter().position(|l| l == label).unwrap();
+        assert!(at("Ignore Spelling") < at("Learn Spelling"));
+        assert!(at("Learn Spelling") < at("Cut"));
+        let word = "qqqqqqqqqqqqqqqqqqqqqqqq";
+        fill_guesses(&menu.guesses, Some((mistake(word), word.into())));
+        assert_eq!(
+            labels(&menu.menu)[..3],
+            ["No Guesses Found", "Ignore Spelling", "Learn Spelling"]
+        );
+        fill_guesses(&menu.guesses, None);
+        assert_eq!(labels(&menu.menu)[0], "Cut");
+        // The number of the page keeps Cut, Copy and Paste after its format.
+        let number = Field::PageNumber {
+            format: desk_model::NumberFormat::Decimal,
+        };
+        field_items(&menu.field, &number, &Default::default(), &|_, _| ());
+        let shown = labels(&menu.menu);
+        let cut = shown.iter().position(|l| l == "Cut").unwrap();
+        assert!(cut > 0, "{shown:?}");
+        assert_eq!(shown[cut..cut + 3], ["Cut", "Copy", "Paste"]);
+        // In a table of contents the commands of shapes are off (PS-2111).
+        let text = commands::State {
+            in_text: true,
+            text: true,
+            ..Default::default()
+        };
+        let rules = PAGES.rules();
+        for action in ["make-editable", "break-apart", "save-to-my-shapes"] {
+            assert!(!rules[action].holds(&text), "{action}");
+        }
+    }
 }

@@ -1220,4 +1220,43 @@ mod tests {
             assert_eq!(list.selected(), None);
         });
     }
+
+    /// B-261, the survey of Pages (PS-2034, PS-2037): the Fonts popover sets
+    /// the ligatures and each feature of the font, and the color behind the
+    /// paragraph, on every surface.
+    #[test]
+    fn b261_the_popover_sets_the_features_and_the_background() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+                let (label, held) = (gtk::Label::new(None), editor.clone());
+                let editor_of: EditorOf = Rc::new(move || Some(held.clone()));
+                let fonts = FontsWindow::new(&label, editor_of, "BR");
+                let now = || {
+                    let format = editor.format();
+                    fonts.show(&format.character, &format.paragraph);
+                    format
+                };
+                now();
+                for (index, ligatures) in LIGATURES.into_iter().enumerate().rev() {
+                    fonts.ligatures.set_selected(index as u32);
+                    assert_eq!(now().character.ligatures, ligatures, "on a {surface}");
+                }
+                let has = |tag| now().character.font_features.get(tag);
+                for (tag, row) in &fonts.features {
+                    row.set_active(true);
+                    assert_eq!(has(tag), Some(1), "{tag} on a {surface}");
+                }
+                // Each goes by itself.
+                let (first, row) = &fonts.features[0];
+                row.set_active(false);
+                assert_eq!(has(first), None, "{first} on a {surface}");
+                assert_eq!(has(fonts.features[1].0), Some(1), "on a {surface}");
+                let blue = Rgba::rgb(0, 0, 200);
+                fonts.background.button.set_rgba(&to_gdk(blue));
+                assert_eq!(now().paragraph.background, Some(blue), "on a {surface}");
+                fonts.background.switch.set_active(false);
+                assert_eq!(now().paragraph.background, None, "on a {surface}");
+            });
+        });
+    }
 }

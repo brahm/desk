@@ -997,4 +997,47 @@ mod tests {
             1
         );
     }
+
+    /// B-261, the survey of Pages (PS-0209, PS-0387, PS-1397 and PS-1399):
+    /// the character spacing, the ligatures, the marks and each part of the
+    /// shadow.
+    #[test]
+    fn b261_each_row_of_the_letters_changes_its_part() {
+        crate::with_gtk(|| {
+            with_words("Words", |editor, surface, _| {
+                let effects = rows_of(editor);
+                let now = || {
+                    show(&effects, editor);
+                    editor.format().character
+                };
+                now();
+                effects.tracking.set_value(12.0);
+                assert_eq!(now().tracking, 120, "on a {surface}");
+                for (index, ligatures) in LIGATURES.into_iter().enumerate() {
+                    effects.ligatures.set_selected(index as u32);
+                    assert_eq!(now().ligatures, ligatures, "on a {surface}");
+                }
+                for index in [1, 5, 0] {
+                    effects.emphasis.set_selected(index);
+                    assert_eq!(now().emphasis.is_some(), index > 0, "on a {surface}");
+                    assert_eq!(effects.emphasis.selected(), index);
+                }
+                let blue = Rgba::rgb(0, 0, 200);
+                effects.shadow.button.set_rgba(&to_gdk(blue));
+                now();
+                effects.shadow_angle.set_value(90.0);
+                now();
+                effects.shadow_offset.set_value(4.0);
+                now();
+                effects.shadow_blur.set_value(6.0);
+                now();
+                effects.shadow_opacity.set_value(40.0);
+                let shadow = now().shadow.unwrap();
+                assert_eq!((shadow.color, shadow.angle), (blue, 90));
+                assert_eq!(shadow.offset, Length::from_points(4));
+                assert_eq!(shadow.blur, Length::from_points(6));
+                assert_eq!(shadow.opacity, 40, "on a {surface}");
+            });
+        });
+    }
 }

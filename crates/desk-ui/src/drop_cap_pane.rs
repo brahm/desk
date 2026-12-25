@@ -423,4 +423,61 @@ mod tests {
             });
         });
     }
+
+    /// B-261, the survey of Pages (PS-1366 to PS-1376): each row changes its
+    /// own part of the drop cap.
+    #[test]
+    fn b261_each_row_of_a_drop_cap_changes_its_part() {
+        crate::with_gtk(|| {
+            with_words("Words", |editor, surface, _| {
+                let held = editor.clone();
+                let pane = DropCapGroup::new(Rc::new(move || Some(held.clone())));
+                let cap = || {
+                    pane.show(&editor.format());
+                    editor.format().paragraph.drop_cap
+                };
+                assert_eq!(cap(), None, "on a {surface}");
+                pane.on.set_active(true);
+                let mut set = DropCap::default();
+                assert_eq!(cap(), Some(set), "on a {surface}");
+                pane.lines.set_value(5.0);
+                cap();
+                pane.characters.set_value(2.0);
+                cap();
+                pane.raised.set_value(1.0);
+                cap();
+                pane.spacing.set_value(7.0);
+                cap();
+                pane.outdent.set_value(20.0);
+                cap();
+                pane.follow_shape.set_active(!set.follow_shape);
+                (set.lines, set.characters, set.raised) = (5, 2, 1);
+                (set.distance, set.outdent) = (Length::from_points(7), 20);
+                set.follow_shape = !set.follow_shape;
+                assert_eq!(cap(), Some(set), "on a {surface}");
+
+                let (red, blue) = (
+                    desk_model::Rgba::rgb(200, 0, 0),
+                    desk_model::Rgba::rgb(0, 0, 200),
+                );
+                pane.shape.button.set_rgba(&crate::formatting::to_gdk(red));
+                cap();
+                pane.scale.set_value(60.0);
+                cap();
+                pane.radius.set_value(40.0);
+                cap();
+                pane.border
+                    .button
+                    .set_rgba(&crate::formatting::to_gdk(blue));
+                cap();
+                pane.border_width.set_value(4.0);
+                let shape = cap().and_then(|cap| cap.background).unwrap();
+                assert_eq!((shape.fill, shape.border_color), (red, blue));
+                assert_eq!(shape.border_width, Length::from_points(4));
+                assert_eq!((shape.scale, shape.radius), (60, 40), "on a {surface}");
+                pane.shape.switch.set_active(false);
+                assert_eq!(cap(), Some(set), "on a {surface}");
+            });
+        });
+    }
 }
