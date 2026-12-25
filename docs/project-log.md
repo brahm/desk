@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Test the keys and bring the fields to the three surfaces (T147, S063) (#607)
+
+##### What this changes
+
+- The page number and the number of pages, in a text box, show those of its page, sheet or slide. Before, both always said 1. The same holds in a title, in a caption and inside a group.
+- Desk Tables has Page Number, Page Count and File Name in Search Commands.
+- With a cell selected, Special Characters, Date and File Name type in the cell. Before, they went nowhere in a sheet.
+- The text of a PDF has each word once. When a line went back to an earlier format, as after a word in red, a copy or a search of the PDF had its pieces twice.
+- Up and Down start from where a search put the cursor. They used to keep the column of the last time.
+
+##### Inventory rows and decisions
+
+- T147, S063 and S076 are Done, and B-235 is closed.
+- The specification has AC-27 to AC-29.
+- 93 rows of the surveys of Numbers, Keynote and Pages are read again. Most are keys that Desk had on a page and that no test had run on a sheet or a slide.
+- W102 has a test now, and leaves the list of the old items without one.
+
+##### Decisions assumed
+
+- D-177: a page number in a sheet counts the sheets, as a sheet is one page until the print view divides it. The approved Insert menu of Desk Tables does not draw the three fields, so they are in Search Commands. In a cell, the two of the pages are off, and the date and the file name are typed as text.
+
+##### How it was tested
+
+- One test runs 15 keys, each with Shift too, and 7 more that delete or type, in a text box on a page, a sheet and a slide.
+- Others check the fields, the special characters, and a format on several pieces of a selection.
+- The tests of the cell, of the PDF text and of Up and Down failed before their fixes.
+- The mouse was tried on the screen in Desk Tables and Desk Slides: drag, double and triple click, Shift and Ctrl.
+- The unit and widget tests of the changed crates pass, and so does the test of random actions in the three apps.
+
+##### Risk of merging
+
+- Low. A document with a page number in a text box shows another number than before, which is the right one.
+
+##### Left undone
+
+- A text box does not grow with its text yet, as those of Numbers and Keynote do. It is B-319, in this phase, so T132 stays open.
+- What Page Number shows in Numbers 16.0 was not read. It is on the list of the next reading.
+
+##### Records updated
+
+- The specification, the decisions, the backlog, the surveys and the inventory.
+
 #### Draw the find bar and the results as in the mockups (T173, S163) (#606)
 
 ##### What this changes
