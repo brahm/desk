@@ -68,11 +68,12 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 pub struct TextFormat {
     /// The card over the tabs, with the paragraph style.
     header: rows::Group,
-    /// The name on the Paragraph Style button, a menu of the styles under
-    /// a heading with the + of a new style, as in Pages 15.4 (STY-02,
+    /// The name of the paragraph style, with a * when the selection
+    /// overrides it, and the button of the menu of the styles under a
+    /// heading with the + of a new style, as in Pages 15.4 (STY-02,
     /// STY-03). It is cut short so that a long name does not widen the
     /// pane; the menu shows names whole.
-    style_label: gtk::Label,
+    style_row: adw::ActionRow,
     /// The paragraph styles, as the items of its menu.
     style_ids: RefCell<Vec<StyleId>>,
     style_names: RefCell<Vec<String>>,
@@ -97,16 +98,12 @@ impl TextFormat {
     /// The parts for the editor of a window.
     pub fn new() -> Rc<Self> {
         let style_menu = gio::Menu::new();
-        let style_label = gtk::Label::builder()
-            .label(tr("None"))
-            .ellipsize(gtk::pango::EllipsizeMode::End)
-            .max_width_chars(14)
-            .build();
         let style_button = gtk::MenuButton::builder()
             .menu_model(&styles_popover_menu(PARAGRAPH_HEADER, &style_menu))
-            .child(&style_label)
-            .always_show_arrow(true)
+            .icon_name("go-next-symbolic")
+            .tooltip_text(tr("Paragraph Styles"))
             .valign(gtk::Align::Center)
+            .css_classes(["flat"])
             .build();
         add_styles_header(
             &style_button,
@@ -121,11 +118,24 @@ impl TextFormat {
             .tooltip_text(tr("Redefine the Style from the Selection"))
             .valign(gtk::Align::Center)
             .visible(false)
-            .css_classes(["suggested-action"])
+            .css_classes(["flat"])
             .build();
-        let style_row = rows::ActionRow::builder()
-            .title(tr("Paragraph Style"))
+        // A style may have any name, with an underscore or an "&" in it.
+        let style_row = adw::ActionRow::builder()
+            .title(tr("None"))
+            .subtitle(tr("Paragraph style"))
+            .use_markup(false)
+            .title_lines(1)
+            .activatable(true)
             .build();
+        // As its activatable widget the button would take the name of the
+        // style for its own.
+        let button = style_button.downgrade();
+        style_row.connect_activated(move |_| {
+            if let Some(button) = button.upgrade() {
+                button.popup();
+            }
+        });
         style_row.add_suffix(&update);
         style_row.add_suffix(&style_button);
         let header = rows::Group::new();
@@ -165,7 +175,7 @@ impl TextFormat {
 
         Rc::new(Self {
             header,
-            style_label,
+            style_row,
             style_ids: RefCell::new(Vec::new()),
             style_names: RefCell::new(Vec::new()),
             style_menu,
@@ -280,10 +290,11 @@ impl TextFormat {
         let name = usize::try_from(self.paragraph_index(format.style))
             .ok()
             .and_then(|i| self.style_names.borrow().get(i).cloned());
-        self.style_label
-            .set_label(&name.unwrap_or_else(|| tr("None")));
-        self.update
-            .set_visible(overridden && format.style.is_some());
+        let overridden = overridden && name.is_some();
+        let mark = if overridden { "*" } else { "" };
+        let name = name.unwrap_or_else(|| tr("None"));
+        self.style_row.set_title(&format!("{name}{mark}"));
+        self.update.set_visible(overridden);
         let name = usize::try_from(self.character_index(character))
             .ok()
             .and_then(|i| self.character_names.borrow().get(i).cloned());
@@ -419,6 +430,8 @@ pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
     direction.append_item(&commands::item("win.text-direction"));
     alignment.append_section(None, &direction);
     paragraph.append_submenu(Some(&commands::label("win.align")), &alignment);
+    paragraph.append_item(&commands::item("win.decrease-indent"));
+    paragraph.append_item(&commands::item("win.increase-indent"));
     paragraph.append_submenu(
         Some(&commands::label("win.line-spacing")),
         &line_spacing_menu(),

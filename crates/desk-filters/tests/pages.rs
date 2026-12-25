@@ -698,8 +698,9 @@ fn fmt_03_fmt_04_fmt_09_fmt_10_effects_of_characters_are_read() {
     assert_eq!((shadow.angle, shadow.opacity), (300, 60));
     assert_eq!(shadow.offset, Length::from_points(4));
     assert_eq!(shadow.blur, Length::from_points(3));
-    assert!(!formats[0].2.outline);
-    assert!(formats[1].2.outline && formats[1].2.shadow.is_none());
+    assert_eq!(formats[0].2.outline, None);
+    assert_eq!(formats[1].2.outline, Some(desk_model::TextOutline::HOLLOW));
+    assert_eq!(formats[1].2.shadow, None);
 }
 
 #[test]

@@ -172,7 +172,7 @@ KS-0135	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Low
 KS-0136	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	KTXT-02 KXVI-23 S068	added	C3	-	planned	rule	-	-
 KS-0137	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left (Ctrl+{, Ctrl+|, Ctrl+})	planned	rule	-	-
 KS-0138	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-0139	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	In Desk Ctrl+] and Ctrl+[ bring an object forward and send it backward (D-022); a list item changes level with Tab and with Alt+Shift+Right
+KS-0139	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	KTXT-04 S091	mapped	C3	Search Commands > Increase Indent Level, Decrease Indent Level	moved	test	-	B-125-text-panes AC-5; no key, as Ctrl+] and Ctrl+[ order the objects (D-022)
 KS-0140	Format	Table > Add Row Above, Add Row Below	Option-Up, Option-Down	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-0141	Format	Table > Add Column Before, Add Column After	Option-Left, Option-Right	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-0142	Format	Table > Delete Row	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -337,7 +337,7 @@ KS-0300	Format: text	Style: Text Color, a menu of colour, gradient and image fil
 KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left	planned	rule	-	-
 KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	-	planned	rule	-	-
 KS-0303	Format: text	Style: vertical alignment, Top, Middle, Bottom	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
-KS-0304	Format: text	Style: Spacing, with the menu Lines and its value, Before Paragraph, After Paragraph	-	In	KTXT-07 S088	mapped	C3	Text tab > Spacing > Line Spacing, Before Paragraph, After Paragraph	planned	rule	-	-
+KS-0304	Format: text	Style: Spacing, with the menu Lines and its value, Before Paragraph, After Paragraph	-	In	KTXT-07 S088	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
 KS-0305	Format: text	Style: Bullets & Lists, with the list style None, the kind No Bullets, and Indent of the bullet and of the text	-	In	KTXT-04 KXVI-19 S083 S092	added	C3	Text tab > Bullets & Numbering > List	planned	rule	-	-
 KS-0306	Format: text	Layout: Columns, a counter with its detail	-	In	KTXT-08 S094	mapped	C3	Format > Columns > 1 to 4 Columns, in Search Commands	planned	rule	-	-
 KS-0307	Format: text	Layout: Text Inset	-	In	KTXT-07 S088	mapped	C3	-	planned	rule	-	-
@@ -970,7 +970,7 @@ KS-0933	Guide: text	Use vertical text	-	In	KXVI-26 S080	added	C3	-	planned	rule	
 KS-0934	Guide: text	Change the font or font size; Add bold, italic, underline, or strikethrough to text	-	In	KTXT-02 S064	mapped	C3	-	planned	rule	-	-
 KS-0935	Guide: text	Change the color of text	-	In	KTXT-02 KXVI-21 S066	added	C3	-	planned	rule	-	-
 KS-0936	Guide: text	Change text capitalization	-	In	KXVI-23 S068	added	C3	-	planned	rule	-	-
-KS-0937	Guide: text	Add a shadow or outline to text	-	In	KTXT-02 S067	mapped	C3	-	planned	rule	-	-
+KS-0937	Guide: text	Add a shadow or outline to text	-	In	KTXT-02 S067	mapped	C3	Style tab > Characters > Outline, and Text Shadow	same	test	-	B-125-text-panes AC-7
 KS-0938	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style	-	In	KXVI-17 S081	added	C3	-	planned	rule	-	Keynote '09 had no named styles (KTXT-01)
 KS-0939	Guide: text	Use a keyboard shortcut to apply a style	-	In	KXVI-20 S084	added	C3	-	planned	rule	-	-
 KS-0940	Guide: text	Adjust character spacing	-	In	KTXT-02 S070	mapped	C3	-	planned	rule	-	-

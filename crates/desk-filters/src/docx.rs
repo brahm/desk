@@ -221,7 +221,11 @@ fn run_props(attrs: &CharAttrs, resolved: &CharFormat) -> w::RunProps {
         spacing: attrs
             .tracking
             .map(|t| (f64::from(t) / 1000.0 * size * 20.0).round() as i32),
-        outline: attrs.outline,
+        // A filled outline is not that of Word, which is hollow
+        // (B-321).
+        outline: attrs
+            .outline
+            .map(|outline| outline.is_some_and(|line| !line.filled)),
         shadow: attrs.shadow.as_ref().map(Option::is_some),
         language: attrs
             .language

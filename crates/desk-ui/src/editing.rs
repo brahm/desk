@@ -93,7 +93,7 @@ mod spelling;
 mod stories;
 mod surface_comments;
 #[cfg(test)]
-mod surfaces_test;
+pub(crate) mod surfaces_test;
 mod table_looks;
 mod tables;
 mod text_format;
@@ -1231,7 +1231,7 @@ impl TextEditor {
     }
 
     /// Sets the selection and shows it.
-    fn select(&self, selection: Selection) {
+    pub(crate) fn select(&self, selection: Selection) {
         let mut moved = false;
         let (rects, caret) = {
             let mut state = self.state.borrow_mut();

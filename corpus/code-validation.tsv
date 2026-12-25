@@ -94,7 +94,7 @@ W077	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as 
 W078	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Find and replace styles
 W080	pages	Done	done	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object, table and chart styles
 W081	pages	Done	W1	SF-39	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box style
-W082	pages	Done	done	SF-35	Text	16	3	0	0	adjust	Differ or are absent: PS-0215 Text > Justify; PS-0219 Text > Increase Indent Level; PS-0220 Text > Decrease Indent Level.	B-125	Alignment, line and paragraph spacing, indents
+W082	pages	Done	done	SF-35	Text	18	1	0	0	adjust	Differ or are absent: PS-0215 Text > Justify.	B-125	Alignment, line and paragraph spacing, indents
 W083	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Tabs
 W084	pages	Done	done	SF-35	Text	0	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found no control for it in the interface (B-125).	B-172	Pagination (keep together, keep with next, new page, widows/orphans)
 W085	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Paragraph borders and rules
@@ -264,8 +264,8 @@ T135	numbers	Started	C3	SF-44	Text	0	0	0	4	adjust	The app does not use it yet, s
 T136	numbers	Started	C3	SF-35	Text	1	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Superscript, subscript, baseline
 T137	numbers	Started	C3	SF-35	Text	0	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Character spacing, ligatures
 T139	numbers	Started	C3	SF-39	Text	0	0	0	13	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	Paragraph, character and list styles
-T140	numbers	Started	C3	SF-35	Text	3	2	0	21	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125 B-139	Alignment, spacing, indents, tabs
-T141	numbers	Started	C3	SF-36	Text	0	1	0	11	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125 B-139	Lists with bullets, numbers, levels
+T140	numbers	Started	C3	SF-35	Text	4	2	0	20	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125 B-139	Alignment, spacing, indents, tabs
+T141	numbers	Started	C3	SF-36	Text	1	1	0	10	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125 B-139	Lists with bullets, numbers, levels
 T142	numbers	Started	C3	SF-35	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Columns in a text box
 T144	numbers	Started	C3	SF-40	Text	1	3	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Smart quotes and dashes
 T145	numbers	Started	C3	SF-40	Text	2	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Text replacement
@@ -341,7 +341,7 @@ S051	keynote	Partial	S1	SF-64	Slides	0	0	0	3	review	No row of the survey cites i
 S063	keynote	Done	C3	SF-34	Text	42	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text selection
 S064	keynote	Started	C3	SF-34	Text	4	0	0	15	adjust	The app does not use it yet, so it takes the mark of its function. 15 rows of Pages differ or are absent (B-125).	B-125	Font, size, bold, italic, underline, strikethrough
 S066	keynote	Started	C3	SF-35	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Text color
-S067	keynote	Started	C3	SF-35	Text	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Outline and shadow
+S067	keynote	Done	C3	SF-35	Text	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Outline and shadow
 S068	keynote	Started	C3	SF-44	Text	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Capitalization
 S069	keynote	Started	C3	SF-35	Text	0	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Superscript, subscript, baseline
 S070	keynote	Started	C3	SF-35	Text	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Character spacing and ligatures
@@ -354,10 +354,10 @@ S083	keynote	Started	C3	SF-39	Text	0	0	0	2	adjust	The app does not use it yet, s
 S084	keynote	Started	C3	SF-39	Text	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	F1–F8 shortcuts for styles
 S085	keynote	Started	C3	SF-39	Text	3	0	0	11	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126 and B-116 to B-119: the look of each style in the menu, one Copy Style.	B-116 B-119 B-126	Copy and paste style
 S086	keynote	Done	C2	SF-21	Canvas	4	5	0	1	adjust	Differ or are absent: KS-0315 Style tab: Shape Styles, six a page on two pages; KS-0367 Style: Movie Styles, six a page on two pages; KS-0388 Table: Table Styles, six a page on two pages; and 2 more.	B-122 B-126 B-300	Object, table and chart styles
-S088	keynote	Started	C3	SF-35	Text	1	0	0	13	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Alignment, line and paragraph spacing, inset margin
+S088	keynote	Started	C3	SF-35	Text	2	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Alignment, line and paragraph spacing, inset margin
 S089	keynote	Started	C3	SF-35	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Tabs and indents
 S090	keynote	Started	C3	SF-35	Text	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Paragraph borders, rules and background
-S091	keynote	Started	C3	SF-36	Text	0	0	0	8	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125	Automatic lists
+S091	keynote	Started	C3	SF-36	Text	1	0	0	7	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125	Automatic lists
 S092	keynote	Started	C3	SF-36	Text	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-119, B-125).	B-119 B-125	Text bullets, image bullets and numbers
 S094	keynote	Started	C3	SF-35	Text	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Text columns
 S095	keynote	Done	C2	SF-26	Canvas	20	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Images 🌐💲 (in 15)

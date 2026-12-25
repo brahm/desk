@@ -294,6 +294,48 @@ impl Default for Shadow {
     }
 }
 
+/// The line around the letters of outlined text (FMT-04, PS-1398).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct TextOutline {
+    /// How the line is drawn.
+    pub style: BorderStyle,
+    /// Its color: that of the letters, or its own.
+    pub color: LineColor,
+    /// How wide it is; none for a hundredth of the size of the text, as
+    /// Pages '09 draws it.
+    pub width: Option<Length>,
+    /// Whether the letters keep what fills them, under the line.
+    pub filled: bool,
+}
+
+impl TextOutline {
+    /// The outline of Pages '09, of ODF and of Word: a fine line in the
+    /// color of the letters, with nothing inside.
+    pub const HOLLOW: Self = Self {
+        style: BorderStyle::Solid,
+        color: LineColor::Text,
+        width: None,
+        filled: false,
+    };
+
+    /// The width of the line around text of a size, in points.
+    pub fn width_of(&self, size: f64) -> f64 {
+        self.width.map_or(size / 100.0, Length::to_pt)
+    }
+}
+
+impl Default for TextOutline {
+    /// What the Outline switch turns on (D-180).
+    fn default() -> Self {
+        Self {
+            style: BorderStyle::Solid,
+            color: LineColor::Custom(Rgba::BLACK),
+            width: Some(Length::from_points(1)),
+            filled: true,
+        }
+    }
+}
+
 /// A feature of an OpenType font, such as old style figures or swashes
 /// (FMT-08).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -411,8 +453,8 @@ formatting! {
         /// font size, as the tracking of Pages in percent times ten
         /// (FMT-10). Negative values bring the letters closer.
         tracking: i32 = 0,
-        /// Drawn as an outline, without a fill (FMT-04).
-        outline: bool = false,
+        /// A line around the letters (FMT-04).
+        outline: Option<TextOutline> = None,
         /// A shadow under the text (FMT-03).
         shadow: Option<Shadow> = None,
         /// Which ligatures join letters (FMT-09).

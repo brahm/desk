@@ -16,7 +16,7 @@ use cairo::{
 use desk_model::{Metadata, Rgba};
 use desk_text::FontData;
 
-use crate::display::{DisplayList, Item, LinkTarget, Paint, PathOp};
+use crate::display::{DisplayList, GlyphOutline, Item, LinkTarget, Paint, PathOp};
 use crate::tags::{Structure, Tagging};
 
 /// Why drawing or writing failed.
@@ -455,18 +455,14 @@ impl Painter {
                 } => {
                     self.set_font(cr, font, *size)?;
                     let glyphs = cairo_glyphs(glyphs);
-                    if let Some(width) = outline {
-                        self.set_glyph_paint(cr, paint.as_ref(), *color)?;
-                        cr.glyph_path(&glyphs);
-                        cr.set_line_width(f64::from(*width));
-                        cr.set_line_join(cairo::LineJoin::Miter);
-                        cr.stroke()?;
+                    self.set_glyph_paint(cr, paint.as_ref(), *color)?;
+                    let hollow = outline.filter(|outline| !outline.filled);
+                    if let Some(outline) = hollow {
+                        stroke_glyphs(cr, &glyphs, &outline, *size)?;
                         // The text itself, all but invisible, so that a
                         // PDF keeps it to select and search, as the text
                         // that Pages strokes.
                         set_color(cr, Rgba { a: 1, ..*color });
-                    } else {
-                        self.set_glyph_paint(cr, paint.as_ref(), *color)?;
                     }
                     if clusters.is_empty() {
                         cr.show_glyphs(&glyphs)?;
@@ -488,7 +484,7 @@ impl Painter {
                     }
                     // The tint of a picture goes over it, inside the
                     // letters (OBJ-42, PXV-04).
-                    if outline.is_none()
+                    if hollow.is_none()
                         && let Some(Paint::Image {
                             tint: Some(tint), ..
                         }) = paint
@@ -498,6 +494,10 @@ impl Painter {
                         cr.glyph_path(&glyphs);
                         set_color(cr, *tint);
                         cr.fill()?;
+                    }
+                    if let Some(outline) = outline.filter(|outline| outline.filled) {
+                        self.set_glyph_paint(cr, paint.as_ref(), *color)?;
+                        stroke_glyphs(cr, &glyphs, &outline, *size)?;
                     }
                 }
                 Item::Shadow {
@@ -1241,6 +1241,48 @@ const SHADOW_MAX_SCALE: f64 = 8.0;
 /// The most pixels along a side of the shadow of an object, before its
 /// blur.
 const SHADOW_MAX_SIDE: i32 = 4096;
+
+/// Draws the line around glyphs, in the font set on the context and in
+/// its own color, or in the paint already set (FMT-04).
+fn stroke_glyphs(
+    cr: &Context,
+    glyphs: &[cairo::Glyph],
+    outline: &GlyphOutline,
+    size: f32,
+) -> Result<(), RenderError> {
+    if let Some(color) = outline.color {
+        set_color(cr, color);
+    }
+    let width = f64::from(outline.width);
+    cr.new_path();
+    cr.glyph_path(glyphs);
+    cr.set_line_width(width);
+    // The points of a thick line would stick out of the letters.
+    let fine = outline.width <= size / 50.0;
+    cr.set_line_join(if fine {
+        cairo::LineJoin::Miter
+    } else {
+        cairo::LineJoin::Round
+    });
+    cr.set_line_cap(if outline.style.is_round() {
+        cairo::LineCap::Round
+    } else {
+        cairo::LineCap::Butt
+    });
+    let dashes: Vec<f32> = outline
+        .style
+        .dashes(width)
+        .into_iter()
+        .map(|dash| dash as f32)
+        .collect();
+    // No letter has a line longer than this around it.
+    let long = 10.0 * f64::from(size) * glyphs.len() as f64;
+    cr.set_dash(&dash_pattern(&dashes, long), 0.0);
+    cr.stroke()?;
+    cr.set_dash(&[], 0.0);
+    cr.set_line_cap(cairo::LineCap::Butt);
+    Ok(())
+}
 
 /// Paints the shadow of glyphs, in the font set on the context: the
 /// glyphs drawn into a mask, blurred and moved by `offset`, and painted in

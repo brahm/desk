@@ -416,7 +416,13 @@ fn sample() -> Document {
                     "shadowed and outlined",
                     None,
                     CharAttrs {
-                        outline: Some(true),
+                        // Kept in desk:text-outline (FMT-04).
+                        outline: Some(Some(desk_model::TextOutline {
+                            style: BorderStyle::Dashed,
+                            color: desk_model::LineColor::Custom(Rgba::rgb(200, 0, 0)),
+                            width: Some(Length::from_pt(2.5)),
+                            filled: true,
+                        })),
                         shadow: Some(Some(Shadow {
                             angle: 300,
                             offset: Length::from_points(4),
@@ -434,6 +440,7 @@ fn sample() -> Document {
                     " with rules",
                     None,
                     CharAttrs {
+                        outline: Some(None),
                         ligatures: Some(Ligatures::All),
                         font_family: Some("Liberation Serif".into()),
                         background: Some(None),
@@ -868,6 +875,58 @@ fn control_characters_in_style_names_are_kept() {
     let again = read_odt(&write_odt(&document).unwrap()).unwrap();
     assert_eq!(describe(&again), describe(&document));
     assert!(describe(&again).contains(r#""a\rb\tc\nd""#));
+}
+
+/// B-125-text-panes AC-7: the fine outline of ODF is written as such, and
+/// another one says what ODF has no place for.
+#[test]
+fn fmt_04_the_line_of_an_outline_is_kept() {
+    use desk_model::{LineColor, TextOutline};
+    let blue = LineColor::Custom(Rgba::rgb(0, 0, 200));
+    for (outline, standard, own) in [
+        (None, "false", None),
+        (Some(TextOutline::HOLLOW), "true", None),
+        (
+            Some(TextOutline::default()),
+            "false",
+            Some("1pt solid #000000 filled"),
+        ),
+        (
+            Some(TextOutline {
+                color: blue,
+                style: BorderStyle::Dotted,
+                ..TextOutline::HOLLOW
+            }),
+            "true",
+            Some("auto dotted #0000c8 hollow"),
+        ),
+    ] {
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Outline", |edit| {
+                let start = edit.document().start();
+                let end = edit.insert_text(start, "Text")?;
+                let attrs = CharAttrs {
+                    outline: Some(outline),
+                    ..CharAttrs::default()
+                };
+                edit.set_character_attrs(start, end, &attrs)
+            })
+            .unwrap();
+        let bytes = write_odt(&document).unwrap();
+        let content = part_of(&bytes, "content.xml");
+        assert!(content.contains(&format!(r#"style:text-outline="{standard}""#)));
+        match own {
+            Some(own) => assert!(
+                content.contains(&format!(r#"desk:text-outline="{own}""#)),
+                "{content}"
+            ),
+            None => assert!(!content.contains("desk:text-outline")),
+        }
+        let read = read_odt(&bytes).unwrap();
+        let run = read.body().get(0).unwrap().runs().next().unwrap();
+        assert_eq!(run.attrs.outline.flatten(), outline);
+    }
 }
 
 #[test]

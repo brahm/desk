@@ -714,6 +714,10 @@ pub struct TextProperties {
     pub letter_spacing: Option<Length>,
     /// `style:text-outline`.
     pub outline: Option<bool>,
+    /// `desk:text-outline`: the line of an outline that is not the fine
+    /// one of ODF, as its width, its style, its color and whether the
+    /// letters are filled.
+    pub outline_line: Option<String>,
     /// `fo:text-shadow`.
     pub shadow: Option<TextShadow>,
     /// `style:text-emphasize`: `none`, or a mark and its side, as

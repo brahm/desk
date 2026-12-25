@@ -45,6 +45,9 @@ fn image_fill_name(mode: ImageFill) -> String {
 pub enum Kind {
     /// No fill: none for an object, the color of the text for letters.
     Plain,
+    /// Nothing inside the letters, which only their outline shows
+    /// (FMT-04).
+    Hollow,
     /// One color.
     Color,
     /// A gradient of two colors.
@@ -73,6 +76,11 @@ impl Kind {
     fn is_image(self) -> bool {
         matches!(self, Self::Image | Self::TintedImage)
     }
+}
+
+/// The name of the fill that is none.
+fn no_fill() -> String {
+    tr("No Fill")
 }
 
 /// What a color button shows for objects of different colors: none, so that
@@ -134,6 +142,7 @@ pub struct FillRows {
     picture: RefCell<Option<Picture>>,
     gradient_end: gtk::ColorDialogButton,
     gradient_end_row: rows::ActionRow,
+    reverse_row: rows::ActionRow,
     gradient_angle: rows::SpinRow,
     gradient_kind: rows::ComboRow,
     gradient_bar: Rc<GradientBar>,
@@ -143,8 +152,11 @@ pub struct FillRows {
     stop_blend: rows::SpinRow,
     center_x: rows::SpinRow,
     center_y: rows::SpinRow,
-    /// The ready fills, whose button in the Fill row lives as long as they do.
+    /// The ready fills, whose button lives as long as they do.
     _ready: Rc<ReadyFills>,
+    /// The row of the ready fills, for the fill of letters; those of the
+    /// others are at the end of the Fill row.
+    ready_row: Option<rows::ActionRow>,
     /// Whether the Fill row is offered at all: a line has no fill.
     shown: Cell<bool>,
     /// Whether the selected objects have fills of different kinds.
@@ -163,8 +175,11 @@ impl FillRows {
     pub fn new(kinds: &[Kind], plain: &str) -> Rc<Self> {
         let names: Vec<String> = kinds
             .iter()
+            // No Fill waits for letters with an outline.
+            .filter(|kind| **kind != Kind::Hollow)
             .map(|kind| match kind {
                 Kind::Plain => plain.to_owned(),
+                Kind::Hollow => no_fill(),
                 Kind::Color => tr("Color Fill"),
                 Kind::Gradient => tr("Gradient Fill"),
                 Kind::Image => tr("Image Fill"),
@@ -187,6 +202,29 @@ impl FillRows {
         let (gradient_end_row, gradient_end, _) = color_row(&tr("Gradient End Color"));
         let gradient_angle = spin(&tr("Gradient Angle"), 0.0, 359.0, 1.0);
         gradient_angle.set_unit(rows::Unit::Degrees, &tr("Degrees, counterclockwise"));
+        // The two ways used the most (PS-1383).
+        let ways = gtk::Box::builder()
+            .spacing(2)
+            .valign(gtk::Align::Center)
+            .build();
+        for (icon, name, angle) in [
+            ("go-down-symbolic", tr("Down"), 270.0),
+            ("go-next-symbolic", tr("Right"), 0.0),
+        ] {
+            let button = gtk::Button::builder()
+                .icon_name(icon)
+                .tooltip_text(&name)
+                .build();
+            labelled(&button, &name);
+            let row = gradient_angle.downgrade();
+            button.connect_clicked(move |_| {
+                if let Some(row) = row.upgrade() {
+                    row.set_value(angle);
+                }
+            });
+            ways.append(&button);
+        }
+        gradient_angle.add_suffix(&ways);
         let gradient_kind = combo(&tr("Gradient Type"), &[tr("Linear"), tr("Radial")]);
         let gradient_bar = GradientBar::new();
         let gradient_colors_row = rows::ActionRow::builder()
@@ -212,7 +250,11 @@ impl FillRows {
         gradient_colors_row.add_suffix(&gradient_add);
         gradient_colors_row.add_suffix(&gradient_remove);
         gradient_colors_row.add_suffix(&reverse);
-        gradient_end_row.add_suffix(&reverse_two);
+        let reverse_row = rows::ActionRow::builder()
+            .title(tr("Reverse Colors"))
+            .build();
+        reverse_two.remove_css_class("flat");
+        reverse_row.add_suffix(&reverse_two);
         let stop_position = spin(&tr("Color Position"), 0.0, 100.0, 1.0);
         stop_position.set_unit(rows::Unit::Percent, &tr("Percent"));
         let stop_blend = spin(&tr("Blend Point"), 1.0, 99.0, 1.0);
@@ -233,7 +275,14 @@ impl FillRows {
                     this.choose(fill);
                 }
             });
-            fill.add_suffix(ready.button());
+            let ready_row = kinds.contains(&Kind::Hollow).then(|| {
+                let row = rows::ActionRow::builder().title(tr("Saved Fills")).build();
+                row.add_suffix(ready.button());
+                row
+            });
+            if ready_row.is_none() {
+                fill.add_suffix(ready.button());
+            }
             Self {
                 kinds: kinds.to_vec(),
                 fill,
@@ -246,6 +295,7 @@ impl FillRows {
                 picture: RefCell::new(None),
                 gradient_end,
                 gradient_end_row,
+                reverse_row,
                 gradient_angle,
                 gradient_kind,
                 gradient_bar,
@@ -256,6 +306,7 @@ impl FillRows {
                 center_x,
                 center_y,
                 _ready: ready,
+                ready_row,
                 shown: Cell::new(true),
                 different: Cell::new(false),
                 first_color: Cell::new(None),
@@ -440,7 +491,7 @@ impl FillRows {
     }
 
     /// The rows, in order, to put in a group.
-    pub fn rows(&self) -> [&dyn rows::Row; 13] {
+    pub fn rows(&self) -> [&dyn rows::Row; 14] {
         [
             &self.fill,
             &self.fill_color_row,
@@ -448,6 +499,7 @@ impl FillRows {
             &self.image_mode,
             self.image_scale.row(),
             &self.gradient_end_row,
+            &self.reverse_row,
             &self.gradient_kind,
             &self.gradient_angle,
             &self.center_x,
@@ -456,6 +508,32 @@ impl FillRows {
             &self.stop_position,
             &self.stop_blend,
         ]
+    }
+
+    /// The row of the ready fills, where they have one.
+    pub fn ready_row(&self) -> Option<&rows::ActionRow> {
+        self.ready_row.as_ref()
+    }
+
+    /// Offers No Fill at the end of the Fill list, for letters with an
+    /// outline, or takes it away. [`Kind::Hollow`] is the last kind.
+    pub fn offer_hollow(&self, offered: bool) {
+        let Some(names) = self.fill.model().and_downcast::<gtk::StringList>() else {
+            return;
+        };
+        let last = self.kinds.len() as u32 - 1;
+        let updating = self.updating.replace(true);
+        match (offered, names.n_items() > last) {
+            (true, false) => names.append(&no_fill()),
+            (false, true) => {
+                if self.kind() == Kind::Hollow {
+                    self.select(Kind::Plain);
+                }
+                names.remove(last);
+            }
+            _ => {}
+        }
+        self.updating.set(updating);
     }
 
     /// Calls `f` when the rows ask for another fill.
@@ -494,6 +572,20 @@ impl FillRows {
         {
             self.fill.set_selected(index as u32);
         }
+    }
+
+    /// How many kinds the Fill list has.
+    #[cfg(test)]
+    pub fn kinds_offered(&self) -> u32 {
+        self.fill.model().map_or(0, |model| model.n_items())
+    }
+
+    /// Shows No Fill, over the fill that the letters keep.
+    pub fn show_hollow(&self) {
+        let updating = self.updating.replace(true);
+        self.select(Kind::Hollow);
+        self.updating.set(updating);
+        self.show_rows();
     }
 
     /// Offers the rows, or hides them all, as for a line.
@@ -595,7 +687,7 @@ impl FillRows {
         let from = self.color();
         let angle = (self.gradient_angle.value() * 100.0).round() as i32;
         match self.kind() {
-            Kind::Plain => None,
+            Kind::Plain | Kind::Hollow => None,
             Kind::Color => Some(Fill::Color(from)),
             Kind::Gradient => Some(Fill::Gradient {
                 from,
@@ -666,8 +758,9 @@ impl FillRows {
         let tiled = matches!(self.image_fill(), ImageFill::Tile(_));
         self.image_scale
             .set_visible(shown && kind.is_image() && tiled);
-        self.gradient_end_row
-            .set_visible(shown && kind == Kind::Gradient);
+        for row in [&self.gradient_end_row, &self.reverse_row] {
+            row.set_visible(shown && kind == Kind::Gradient);
+        }
         self.gradient_angle
             .set_visible(shown && (kind == Kind::Gradient || (kind == Kind::Advanced && !radial)));
     }

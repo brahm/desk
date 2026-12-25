@@ -246,7 +246,7 @@ Selecione o texto e use o grupo *Fonte* da aba *Estilo*: *Família* abre o selet
 
 ### Cor e preenchimentos
 
-*Preenchimento* dá ao texto uma cor, um degradê que atravessa toda a seleção, um degradê avançado de várias cores, ou uma imagem. *Preenchimentos Salvos* guarda os preenchimentos que você usa sempre. Em *Opções avançadas* ficam a cor de fundo dos caracteres, o contorno das letras, a sombra do texto, e a linha de base, o espaçamento entre caracteres, as ligaduras e as maiúsculas.
+*Preenchimento* dá ao texto uma cor, um degradê que atravessa toda a seleção, um degradê avançado de várias cores, ou uma imagem. *Preenchimentos Salvos* guarda os preenchimentos que você usa sempre. Em *Opções avançadas* ficam a cor de fundo dos caracteres, a linha de base, o espaçamento entre caracteres, as ligaduras e as maiúsculas. *Contorno*, mais abaixo, desenha uma linha em volta das letras, com o seu estilo, a sua cor e a sua largura; um texto com contorno tem também *Sem preenchimento*, que deixa só a linha.
 
 Em maiúsculas há *Todas maiúsculas*, *Versalete*, *Iniciais nas palavras principais* (que deixa as palavras curtas de ligação em minúsculas) e *Iniciais em todas as palavras*. Ao contrário de digitar o texto de novo, pode ser desligado e deixa as letras como você as digitou.
 
@@ -309,7 +309,7 @@ Alinhamento, espaçamento, tabulações e bordas, listas de todo tipo, e colunas
 
 ### Alinhamento, espaçamento e recuos
 
-O grupo *Alinhamento* da aba Estilo alinha os parágrafos à esquerda, ao centro ou à direita, ou os justifica; o botão ao lado define a direção do parágrafo, da direita para a esquerda ou da esquerda para a direita. *Espaçamento* define o espaço entre linhas e o espaço antes e depois. A aba *Layout* tem os recuos, as tabulações, e as bordas, os filetes e o fundo dos parágrafos. Você também pode arrastar os recuos e as tabulações na régua.
+O grupo *Alinhamento* da aba Estilo alinha os parágrafos à esquerda, ao centro ou à direita, ou os justifica; o botão ao lado define a direção do parágrafo, da direita para a esquerda ou da esquerda para a direita. Os botões de *Recuo* movem o parágrafo, ou o item de uma lista, um passo para dentro ou para fora. *Espaçamento* define o espaço entre linhas, em linhas ou em pontos com *No mínimo*, *Exatamente* e *Entre*, e o espaço antes e depois. A aba *Layout* tem os recuos, as tabulações, e as bordas, os filetes e o fundo dos parágrafos. Você também pode arrastar os recuos e as tabulações na régua.
 
 ### Listas
 

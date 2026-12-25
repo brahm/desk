@@ -5,7 +5,9 @@
 
 use desk_layout::{DocumentLayout, Page, PlacedBlock, PlacedLine, PlacedObject};
 pub use desk_model::chart::PathOp;
-use desk_model::{BorderSides, LineStyle, NodeId, ObjectKind, Picture, Rgba, Shape, Wrap};
+use desk_model::{
+    BorderSides, BorderStyle, LineColor, LineStyle, NodeId, ObjectKind, Picture, Rgba, Shape, Wrap,
+};
 use desk_text::FontData;
 
 use crate::fills::{fill_frames, fill_paint, spread_fills};
@@ -23,6 +25,19 @@ pub struct PlacedGlyph {
     pub x: f32,
     /// The baseline, in points from the top of the page.
     pub y: f32,
+}
+
+/// The line around the glyphs of outlined text (FMT-04).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GlyphOutline {
+    /// Its width, in points.
+    pub width: f32,
+    /// Its color; none for what fills the glyphs.
+    pub color: Option<Rgba>,
+    /// How it is drawn.
+    pub style: BorderStyle,
+    /// Whether the glyphs are filled under it.
+    pub filled: bool,
 }
 
 /// Something to draw.
@@ -43,9 +58,8 @@ pub enum Item {
         /// How many bytes of `text` each cluster draws with how many glyphs,
         /// in order. Empty when they are not known.
         clusters: Vec<(u32, u32)>,
-        /// The width of the line of outlined glyphs, which are not filled
-        /// (FMT-04).
-        outline: Option<f32>,
+        /// The line around the glyphs (FMT-04).
+        outline: Option<GlyphOutline>,
         /// A gradient or picture that fills the glyphs in place of the
         /// color, which stays for the text of a PDF (PXV-04).
         paint: Option<Paint>,
@@ -587,9 +601,15 @@ impl DisplayList {
                     text: run.text.clone(),
                     clusters: run.clusters.clone(),
                     glyphs,
-                    // As Pages strokes outlined text, at a hundredth of
-                    // its size.
-                    outline: run.outline.then_some(run.size / 100.0),
+                    outline: run.outline.map(|outline| GlyphOutline {
+                        width: outline.width_of(f64::from(run.size)) as f32,
+                        color: match outline.color {
+                            LineColor::Text => None,
+                            LineColor::Custom(color) => Some(color),
+                        },
+                        style: outline.style,
+                        filled: outline.filled,
+                    }),
                     paint: run
                         .fill
                         .clone()

@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Keep the links of boxes, cells and objects in the PDF (B-315) (#610)
+
+##### What this changes
+
+- The PDF of the three apps keeps the links of the headers, the footers, the notes, the text boxes, the shapes, the titles, the captions and the cells. Before, it had those of the body alone.
+- It keeps the links of the objects themselves too, inside a group and turned with it.
+- A link to a page, a sheet or a slide goes to its page of the PDF. Next, Previous, First and Last Slide do too.
+- In a tagged PDF, each link is in the paragraph, the cell or the object that has it.
+
+##### Inventory rows and decisions
+
+- B-315 is closed. The rows are T154, S202 and W173.
+- The criteria are AC-34 and AC-35 of `docs/specs/B-169-text-on-every-surface.md`.
+
+##### Decisions assumed
+
+- D-179: Last Slide Viewed and Exit Slideshow have no link in a PDF, and the link of a text is over that of its object.
+
+##### How it was tested
+
+- A new test on a page, a sheet and a slide has links in a box, a turned shape, its title, a group and a cell, and one on the shape itself. It checks where each is and what it is tagged with.
+- Another has links in the body, a header and a note, and a third the links to slides.
+- The unit and widget tests of the changed crates pass.
+
+##### Risk of merging
+
+- Low. Only the PDF export changes. The addresses that a PDF may keep are the same as before, by the same check.
+
+##### Left undone
+
+- What iWork 16.0 writes in a PDF for a link to a sheet or a slide is on the list for the next reading on the Mac.
+
+##### Records updated
+
+- The specification, the decisions and the backlog.
+
 #### Make a text box as tall as its text on sheets and slides (T132) (#609)
 
 ##### What this changes

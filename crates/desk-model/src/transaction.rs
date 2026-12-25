@@ -894,7 +894,11 @@ impl Edit {
     }
 
     /// Sets attributes on one paragraph, over those it has.
-    fn merge_paragraph_attrs(&mut self, id: NodeId, attrs: &ParaAttrs) -> Result<(), ModelError> {
+    pub(crate) fn merge_paragraph_attrs(
+        &mut self,
+        id: NodeId,
+        attrs: &ParaAttrs,
+    ) -> Result<(), ModelError> {
         let paragraph = self.doc.paragraph(id)?;
         let mut new = paragraph.attrs().clone();
         new.merge(attrs);

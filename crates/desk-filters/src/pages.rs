@@ -26,7 +26,8 @@ use desk_model::{
     CharacterStyle, Document, FontWeight, LINE_BREAK, LIST_LEVELS, Language, Length, Ligatures,
     LineColor, LineSpacing, LineStyle, ListLabel, ListLevel, ListStyle, Metadata, ModelError,
     NumberFormat, Op, PageSetup, ParaAttrs, ParaBorder, ParaFormat, Paragraph, ParagraphStyle,
-    Rgba, Run, Shadow, StyleId, TabAlignment, TabLeader, TabStop, TabStops, TextSettings,
+    Rgba, Run, Shadow, StyleId, TabAlignment, TabLeader, TabStop, TabStops, TextOutline,
+    TextSettings,
 };
 use desk_model::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
 use desk_model::{Field, FontFeature, FontFeatures, MarginKind, MarginPages, MarginPlace};
@@ -290,7 +291,7 @@ fn char_attrs(properties: &Properties) -> CharAttrs {
     attrs.tracking = properties
         .number("tracking")
         .map(|t| (t * 1000.0).round() as i32);
-    attrs.outline = flag(properties, "outline");
+    attrs.outline = flag(properties, "outline").map(|on| on.then_some(TextOutline::HOLLOW));
     attrs.shadow = match properties.get("textShadow") {
         Some(Value::Shadow(shadow)) => Some(Some(Shadow {
             angle: (shadow.angle.round() as i32).rem_euclid(360),

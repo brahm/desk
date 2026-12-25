@@ -5,8 +5,8 @@
 //! the row ID.
 
 use desk_model::{
-    Document, Editor, ListLabel, ListStyle, NumberFormat, ParagraphStyle, Position, Style,
-    StyleFamily, StyleId,
+    Direction, Document, Editor, Length, ListLabel, ListStyle, NumberFormat, ParaAttrs, ParaFormat,
+    ParagraphStyle, Position, Style, StyleFamily, StyleId,
 };
 
 /// A document with five paragraphs, "a" to "e".
@@ -125,6 +125,96 @@ fn lst_02_tab_moves_items_with_their_children() {
         .edit("Return", |edit| edit.split_paragraph(end))
         .unwrap();
     assert_eq!(labels(&editor)[1], "\u{2022}");
+}
+
+/// B-125-text-panes AC-5 (T140, S088).
+#[test]
+fn lst_02_fmt_18_an_indent_moves_items_a_level_and_other_paragraphs_a_tab() {
+    let mut editor = editor();
+    let bullet = add(&mut editor, ListStyle::bullet, "Bullet");
+    let (a, b, c, d) = (
+        at(&editor, 0),
+        at(&editor, 1),
+        at(&editor, 2),
+        at(&editor, 3),
+    );
+    let pt = Length::from_points;
+    let formats = |editor: &Editor| {
+        let document = editor.document();
+        let styles = document.styles();
+        let paragraphs = document.body().iter();
+        paragraphs
+            .map(|p| styles.resolve_paragraph(p.style(), p.attrs()))
+            .collect::<Vec<ParaFormat>>()
+    };
+    editor
+        .edit("Setup", |edit| {
+            edit.set_list_style(a, a, Some(bullet))?;
+            // A hanging first line, and a paragraph from right to left.
+            let hanging = ParaAttrs {
+                left_indent: Some(pt(20)),
+                first_line_indent: Some(pt(-20)),
+                ..ParaAttrs::default()
+            };
+            edit.set_paragraph_attrs(c, c, &hanging)?;
+            edit.set_paragraph_direction(d, d, Direction::RightToLeft)
+        })
+        .unwrap();
+    let before = editor.document().clone();
+    let can = |editor: &Editor| {
+        let styles = editor.document().styles();
+        let formats = formats(editor);
+        formats
+            .iter()
+            .map(|f| styles.can_outdent(f))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(can(&editor), [false; 5]);
+    // Nothing goes out of its first place.
+    editor
+        .edit("Indent", |edit| edit.indent_paragraphs(a, d, true, pt(400)))
+        .unwrap();
+    assert!(editor.document().body() == before.body());
+
+    editor
+        .edit("Indent", |edit| {
+            edit.indent_paragraphs(a, d, false, pt(400))
+        })
+        .unwrap();
+    let after = formats(&editor);
+    assert_eq!(levels(&editor), [1, 0, 0, 0, 0]);
+    assert_eq!(after[1].left_indent, pt(36));
+    assert_eq!(
+        (after[2].left_indent, after[2].first_line_indent),
+        (pt(56), pt(-20))
+    );
+    assert_eq!(
+        (after[3].left_indent, after[3].right_indent),
+        (pt(0), pt(36))
+    );
+    assert_eq!(can(&editor), [true, true, true, true, false]);
+    // It stops at the widest one, and leaves a wider one there.
+    editor
+        .edit("Indent", |edit| edit.indent_paragraphs(b, c, false, pt(50)))
+        .unwrap();
+    assert_eq!(formats(&editor)[1].left_indent, pt(50));
+    assert_eq!(formats(&editor)[2].left_indent, pt(56));
+    for _ in 0..3 {
+        editor
+            .edit("Indent", |edit| edit.indent_paragraphs(a, d, true, pt(400)))
+            .unwrap();
+    }
+    let out = formats(&editor);
+    assert_eq!(levels(&editor), [0; 5]);
+    let indents: Vec<_> = out
+        .iter()
+        .map(|f| (f.left_indent, f.right_indent))
+        .collect();
+    assert_eq!(
+        indents[1..4],
+        [(pt(0), pt(0)), (pt(20), pt(0)), (pt(0), pt(0))]
+    );
+    assert_eq!(can(&editor), [false; 5]);
 }
 
 #[test]

@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Alignment, Length, LineSpacing, ParaAttrs, Rgba};
+use desk_model::{Alignment, Length, ParaAttrs, Rgba};
 use gtk::{gdk, glib};
 
 use crate::editing::{Format, TextEditor};
@@ -88,7 +88,7 @@ pub struct Inspector {
     /// The font and alignment of selected text, in its Style tab.
     text_font: Rc<crate::object_text_pane::ObjectTextGroups>,
     editor: EditorOf,
-    line_spacing: rows::SpinRow,
+    line_spacing: Rc<crate::line_spacing::LineSpacingRows>,
     before: rows::SpinRow,
     after: rows::SpinRow,
     first_line: rows::SpinRow,
@@ -146,7 +146,6 @@ pub struct Inspector {
 /// What a row of the Inspector sets.
 #[derive(Clone, Copy)]
 enum Field {
-    LineSpacing,
     Before,
     After,
     FirstLine,
@@ -157,7 +156,6 @@ enum Field {
 impl Field {
     fn name(self) -> &'static str {
         match self {
-            Self::LineSpacing => "Line Spacing",
             Self::Before => "Space Before",
             Self::After => "Space After",
             Self::FirstLine | Self::Left | Self::Right => "Indent",
@@ -165,7 +163,7 @@ impl Field {
     }
 
     /// Whether the field is a length in the units of the rulers; the
-    /// others are in lines or points, as in Pages.
+    /// others are in points, as in Pages.
     fn in_units(self) -> bool {
         matches!(self, Self::FirstLine | Self::Left | Self::Right)
     }
@@ -179,11 +177,6 @@ impl Field {
         });
         let mut attrs = ParaAttrs::default();
         match self {
-            Self::LineSpacing => {
-                attrs.line_spacing = Some(LineSpacing::Multiple {
-                    percent: (value * 100.0).round() as u32,
-                });
-            }
             Self::Before => attrs.space_before = length,
             Self::After => attrs.space_after = length,
             Self::FirstLine => attrs.first_line_indent = length,
@@ -242,7 +235,7 @@ impl Inspector {
             row.set_digits(digits);
             row
         };
-        let line_spacing = row(&tr("Line Spacing"), &tr("Lines"), 0.5, 10.0, 0.1, 1);
+        let line_spacing = crate::line_spacing::LineSpacingRows::new(editor.clone());
         let before = row(&tr("Before Paragraph"), "", 0.0, 1584.0, 1.0, 0);
         let after = row(&tr("After Paragraph"), "", 0.0, 1584.0, 1.0, 0);
         for row in [&before, &after] {
@@ -282,7 +275,9 @@ impl Inspector {
         let chart = crate::chart_pane::ChartGroups::new(editor.clone());
 
         let spacing = rows::Group::builder().title(tr("Spacing")).build();
-        spacing.add(&line_spacing);
+        for row in line_spacing.rows() {
+            spacing.add(row);
+        }
         spacing.add(&before);
         spacing.add(&after);
         let indents = rows::Group::builder().title(tr("Indents")).build();
@@ -679,7 +674,6 @@ impl Inspector {
             }
         });
         for (row, field) in [
-            (&this.line_spacing, Field::LineSpacing),
             (&this.before, Field::Before),
             (&this.after, Field::After),
             (&this.first_line, Field::FirstLine),
@@ -735,10 +729,10 @@ impl Inspector {
         self.links.focus();
     }
 
-    /// The button of the font family of selected text, in the Style tab,
+    /// The row of the font family of selected text, in the Style tab,
     /// which the Fonts popover opens on (D-024).
-    pub fn text_font_button(&self) -> &gtk::Button {
-        self.text_font.family_button()
+    pub fn text_font_row(&self) -> &adw::ActionRow {
+        self.text_font.family_row()
     }
 
     /// The button of the Colors popover of the text color: that of a
@@ -765,10 +759,10 @@ impl Inspector {
         self.levels.show(context);
     }
 
-    /// The button of the font family in the Text tab of a selected shape,
+    /// The row of the font family in the Text tab of a selected shape,
     /// which the Fonts popover opens on.
-    pub fn object_font_button(&self) -> &gtk::Button {
-        self.object_text.family_button()
+    pub fn object_font_row(&self) -> &adw::ActionRow {
+        self.object_text.family_row()
     }
 
     /// Shows a tab, by its name: "style", "image", "arrange", "document"…
@@ -932,22 +926,9 @@ impl Inspector {
                 row.set_value(value);
             }
         };
-        match paragraph.line_spacing {
-            LineSpacing::Multiple { percent } => {
-                self.line_spacing.set_sensitive(true);
-                set(&self.line_spacing, f64::from(percent) / 100.0);
-            }
-            // Spacing in points is set in phase 4, with the rest of the
-            // Text inspector.
-            _ => self.line_spacing.set_sensitive(false),
-        }
+        self.line_spacing.show(format);
         set(&self.before, paragraph.space_before.to_pt());
         set(&self.after, paragraph.space_after.to_pt());
-        let lines_differ = format.paragraphs_differ(|t| t.paragraph.line_spacing);
-        self.line_spacing.set_different(lines_differ);
-        if lines_differ {
-            self.line_spacing.set_sensitive(true);
-        }
         self.before
             .set_different(format.paragraphs_differ(|t| t.paragraph.space_before));
         self.after
@@ -1606,11 +1587,6 @@ mod tests {
 
     #[test]
     fn inspector_rows_set_one_attribute() {
-        let attrs = Field::LineSpacing.attrs(1.5, Units::Inches);
-        assert_eq!(
-            attrs.line_spacing,
-            Some(LineSpacing::Multiple { percent: 150 })
-        );
         // Indents are in the units of the rulers, and spacing in points.
         assert_eq!(
             Field::FirstLine

@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 123] = [
+const DOCUMENT_ACTIONS: [&str; 125] = [
     "outline",
     "screen-view",
     "text-size",
@@ -430,6 +430,8 @@ const DOCUMENT_ACTIONS: [&str; 123] = [
     "strikethrough",
     "align",
     "text-direction",
+    "decrease-indent",
+    "increase-indent",
     "phonetic-guide",
     "remove-phonetic-guide",
     "inspector",
@@ -2294,6 +2296,7 @@ impl DocumentWindow {
             // flag of the edits once a long selection makes typing slow.
             text_overrides: state.objects == 0 && editor.overrides().text,
             object_text: editor.selected_objects_have_text(),
+            indented: editor.can_outdent(),
             box_text: matches!(editor.story(), Some(desk_model::Story::TextBox(_))),
             mixed: editor.different_kinds().is_some(),
             by_page: self.navigates_by() == crate::editing::Navigate::Page,
@@ -4872,6 +4875,17 @@ impl DocumentWindow {
             editor.set_paragraph_direction(reversed);
         });
         self.actions.add_action(&direction);
+
+        for (name, out) in [("decrease-indent", true), ("increase-indent", false)] {
+            let action = gio::SimpleAction::new(name, None);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, _| {
+                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                    editor.indent(out);
+                }
+            });
+            self.actions.add_action(&action);
+        }
 
         // Lock in the main menu, which the banner of a locked document
         // undoes (W027).

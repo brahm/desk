@@ -1236,6 +1236,7 @@ fn text_attrs(w: &mut Writer, t: &TextProperties) {
     if let Some(outline) = t.outline {
         w.attr("style:text-outline", if outline { "true" } else { "false" });
     }
+    w.attr_opt("desk:text-outline", t.outline_line.as_deref());
     w.attr_opt("style:text-emphasize", t.emphasis.as_deref());
     match t.shadow {
         Some(TextShadow::None) => {

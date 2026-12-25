@@ -453,7 +453,7 @@ fn hyphen_run(
     x: f32,
     baseline: f32,
 ) -> GlyphRun {
-    let (outline, shadow, background, fill) = last.map_or((false, None, None, None), |r| {
+    let (outline, shadow, background, fill) = last.map_or((None, None, None, None), |r| {
         (r.outline, r.shadow, r.background, r.fill.clone())
     });
     GlyphRun {

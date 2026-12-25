@@ -15,7 +15,8 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::{
     Baseline, BorderSides, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat, Emphasis,
-    EmphasisMark, Language, Length, Ligatures, ParaAttrs, ParaBorder, ParaFormat, Rgba, Shadow,
+    EmphasisMark, Language, Length, Ligatures, LineColor, ParaAttrs, ParaBorder, ParaFormat, Rgba,
+    Shadow, TextOutline,
 };
 
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
@@ -306,6 +307,11 @@ pub struct Effects {
     capitalization: rows::ComboRow,
     ligatures: rows::ComboRow,
     outline: rows::SwitchRow,
+    /// The line of the outline, shown while it is on (PS-1398).
+    outline_style: rows::ComboRow,
+    outline_color: gtk::ColorDialogButton,
+    outline_color_row: rows::ActionRow,
+    outline_width: rows::SpinRow,
     /// The marks of Chinese, Japanese and Korean (W071).
     emphasis: rows::ComboRow,
     language: rows::ComboRow,
@@ -324,6 +330,8 @@ pub struct Effects {
     shadow_offset: rows::SpinRow,
     shadow_blur: rows::SpinRow,
     shadow_opacity: rows::SpinRow,
+    /// The outline shown, which a change of one of its rows changes.
+    outlined: Cell<Option<TextOutline>>,
     /// The border shown, which a change of one of its rows changes.
     border: Cell<ParaBorder>,
     shown: RefCell<Option<(CharFormat, ParaFormat)>>,
@@ -353,12 +361,26 @@ impl Effects {
             .model(&string_list(CAPITALIZATIONS.map(capitalization_name)))
             .build();
         let outline = rows::SwitchRow::builder().title(tr("Outline")).build();
+        let outline_style = rows::ComboRow::builder()
+            .title(tr("Outline Style"))
+            .model(&string_list(STYLES.map(style_name)))
+            .build();
+        crate::ready::draw_patterns(&outline_style, |i| STYLES.get(i as usize).copied());
+        let (outline_color_row, outline_color, _) =
+            crate::fill_rows::color_row(&tr("Outline Color"));
+        let outline_width = rows::SpinRow::with_range(0.1, 100.0, 0.5);
+        outline_width.set_title(&tr("Outline Width"));
+        outline_width.set_unit(rows::Unit::Points, &tr("Points"));
+        outline_width.set_digits(1);
         let text_background = ColorRow::new(&tr("Character Background"), Rgba::rgb(255, 255, 0));
         // Character spacing, the baseline, capitalization, ligatures and
         // the background go in the Advanced Options of the Font group
         // ([`Effects::advanced_rows`], B-019); the rest stays here.
         let character = rows::Group::builder().title(tr("Characters")).build();
         character.add(&outline);
+        character.add(&outline_style);
+        character.add(&outline_color_row);
+        character.add(&outline_width);
         // The language of the text, which chooses its dictionaries, as in
         // the Text inspector of Pages (TXT-10).
         let languages = language_tags(None);
@@ -441,6 +463,10 @@ impl Effects {
             capitalization,
             ligatures,
             outline,
+            outline_style,
+            outline_color,
+            outline_color_row,
+            outline_width,
             emphasis,
             language,
             languages: RefCell::new(languages),
@@ -457,10 +483,12 @@ impl Effects {
             shadow_offset,
             shadow_blur,
             shadow_opacity,
+            outlined: Cell::new(None),
             border: Cell::new(ParaBorder::default()),
             shown: RefCell::new(None),
             updating: Cell::new(false),
         });
+        this.show_outline_rows(false);
         this.connect(editor);
         this
     }
@@ -538,8 +566,8 @@ impl Effects {
         let changed = with(
             self,
             Rc::new(|this, editor| {
-                let capitalization =
-                    CAPITALIZATIONS[(this.capitalization.selected() as usize).min(3)];
+                let capitalization = CAPITALIZATIONS
+                    [(this.capitalization.selected() as usize).min(CAPITALIZATIONS.len() - 1)];
                 editor.set_character_attrs(
                     "Capitalization",
                     &CharAttrs {
@@ -616,19 +644,38 @@ impl Effects {
             }),
         );
         self.ligatures.connect_selected_notify(move |_| changed());
-        let changed = with(
-            self,
-            Rc::new(|this, editor| {
-                editor.set_character_attrs(
-                    "Outline",
-                    &CharAttrs {
-                        outline: Some(this.outline.is_active()),
-                        ..CharAttrs::default()
-                    },
-                );
-            }),
-        );
+        // Each row changes its own part, and leaves the others as they are.
+        let outlined = |change: fn(&Self, &mut TextOutline)| {
+            with(
+                self,
+                Rc::new(move |this, editor| {
+                    let mut outline = this.outlined.get().unwrap_or_default();
+                    change(this, &mut outline);
+                    editor.set_character_attrs(
+                        "Outline",
+                        &CharAttrs {
+                            outline: Some(this.outline.is_active().then_some(outline)),
+                            ..CharAttrs::default()
+                        },
+                    );
+                }),
+            )
+        };
+        let changed = outlined(|_, _| ());
         self.outline.connect_active_notify(move |_| changed());
+        let changed = outlined(|this, outline| {
+            outline.style = STYLES[(this.outline_style.selected() as usize).min(STYLES.len() - 1)];
+        });
+        self.outline_style
+            .connect_selected_notify(move |_| changed());
+        let changed = outlined(|this, outline| {
+            outline.color = LineColor::Custom(from_gdk(&this.outline_color.rgba()));
+        });
+        self.outline_color.connect_rgba_notify(move |_| changed());
+        let changed = outlined(|this, outline| {
+            outline.width = Some(Length::from_pt(this.outline_width.value()));
+        });
+        self.outline_width.connect_value_notify(move |_| changed());
         self.text_background.connect_changed(with(
             self,
             Rc::new(|this, editor| {
@@ -729,6 +776,17 @@ impl Effects {
         }
     }
 
+    /// Shows the rows of the line of the outline, while it is on.
+    fn show_outline_rows(&self, on: bool) {
+        for row in [
+            &self.outline_style as &dyn rows::Row,
+            &self.outline_color_row,
+            &self.outline_width,
+        ] {
+            row.show(on);
+        }
+    }
+
     /// The details of the line only matter when there is one.
     fn show_border_rows(&self, border: ParaBorder) {
         let on = border.sides != BorderSides::None;
@@ -766,7 +824,18 @@ impl Effects {
         self.ligatures.set_selected(index(
             LIGATURES.iter().position(|l| *l == character.ligatures),
         ));
-        self.outline.set_active(character.outline);
+        self.outlined.set(character.outline);
+        self.outline.set_active(character.outline.is_some());
+        let outline = character.outline.unwrap_or_default();
+        self.outline_style
+            .set_selected(index(STYLES.iter().position(|s| *s == outline.style)));
+        self.outline_color.set_rgba(&to_gdk(match outline.color {
+            LineColor::Text => character.color,
+            LineColor::Custom(color) => color,
+        }));
+        self.outline_width
+            .set_value(outline.width_of(character.font_size.to_pt()));
+        self.show_outline_rows(character.outline.is_some());
         self.emphasis.set_selected(index(
             EMPHASES.iter().position(|e| *e == character.emphasis),
         ));
@@ -805,6 +874,76 @@ impl Effects {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    use crate::editing::TextEditor;
+
+    /// The rows over an editor.
+    fn rows_of(editor: &TextEditor) -> Rc<Effects> {
+        let held = editor.clone();
+        let effects = Effects::new(Rc::new(move || Some(held.clone())));
+        show(&effects, editor);
+        effects
+    }
+
+    fn show(effects: &Effects, editor: &TextEditor) {
+        let format = editor.format();
+        effects.show(&format.character, &format.paragraph);
+    }
+
+    /// B-125-text-panes AC-7 (S067, T133): the switch turns the line on,
+    /// and its rows change it.
+    #[test]
+    fn fmt_04_the_rows_of_the_outline_change_its_line() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+                let effects = rows_of(editor);
+                let outline = || {
+                    show(&effects, editor);
+                    editor.format().character.outline
+                };
+                let visible = || {
+                    (
+                        effects.outline_style.is_visible(),
+                        effects.outline_color_row.is_visible(),
+                        effects.outline_width.is_visible(),
+                    )
+                };
+                assert_eq!(outline(), None, "on a {surface}");
+                assert_eq!(visible(), (false, false, false));
+                effects.outline.set_active(true);
+                let mut line = TextOutline::default();
+                assert_eq!(outline(), Some(line), "on a {surface}");
+                assert_eq!(visible(), (true, true, true));
+                effects.outline_width.set_value(2.5);
+                line.width = Some(Length::from_pt(2.5));
+                assert_eq!(outline(), Some(line));
+                let red = Rgba::rgb(200, 0, 0);
+                effects.outline_color.set_rgba(&to_gdk(red));
+                line.color = LineColor::Custom(red);
+                assert_eq!(outline(), Some(line));
+                effects.outline_style.set_selected(1);
+                line.style = STYLES[1];
+                assert_eq!(outline(), Some(line));
+                effects.outline.set_active(false);
+                assert_eq!(outline(), None);
+            });
+        });
+    }
+
+    /// Start Case set Title Case, which is before it in the menu.
+    #[test]
+    fn fmt_07_each_capitalization_of_the_menu_is_the_one_set() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("words", |editor, surface, _| {
+                let effects = rows_of(editor);
+                for (index, capitalization) in CAPITALIZATIONS.into_iter().enumerate().rev() {
+                    effects.capitalization.set_selected(index as u32);
+                    let set = editor.format().character.capitalization;
+                    assert_eq!(set, capitalization, "on a {surface}");
+                }
+            });
+        });
+    }
 
     #[test]
     fn every_choice_has_a_name() {

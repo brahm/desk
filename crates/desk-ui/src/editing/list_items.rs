@@ -3,12 +3,17 @@
 
 //! The items of a list that are dragged and that change their level (LST-02).
 
-use desk_model::Document;
+use desk_model::{Document, Length, Story};
 use gtk::glib;
 
+use crate::layout_pane::layout_width;
 use crate::text_nav::{self, Spot};
 
+use super::objects::find;
 use super::{TextEditor, at_spot};
+
+/// What an indent leaves of the column at least, as in Pages 15.4.
+const MIN_COLUMN: Length = Length::from_points(18);
 
 /// A drag of a list item by its label (LST-02, PXV-11).
 #[derive(Clone, Copy, Debug)]
@@ -150,5 +155,76 @@ impl TextEditor {
             });
         }
         listed
+    }
+
+    /// Moves the selected paragraphs, or the texts of the selected objects,
+    /// one step in, or out when `out`: Increase and Decrease Indent (FMT-18,
+    /// LST-02).
+    pub fn indent(&self, out: bool) {
+        let widest = self.column_width() - MIN_COLUMN;
+        self.format_ranges("Indent", |edit, from, to| {
+            edit.indent_paragraphs(from, to, out, widest)
+        });
+    }
+
+    /// The width of the narrowest column of the text that a command of
+    /// paragraphs changes: that of the box being edited, those of the
+    /// selected objects, or that of the body.
+    fn column_width(&self) -> Length {
+        let format = self.format();
+        let across = layout_width(&format.setup, &format.layout);
+        let columns = format.layout.columns.spans(across);
+        let state = self.state.borrow();
+        let layout = Self::main_layout(&state);
+        let objects = match state.story.as_ref().map(|mode| mode.story) {
+            Some(Story::TextBox(id) | Story::Caption { object: id, .. }) => vec![id],
+            Some(Story::Note(_) | Story::Margin { .. }) => Vec::new(),
+            None => state.objects.clone(),
+        };
+        let boxes = objects
+            .iter()
+            .filter_map(|&id| find(layout, id))
+            .flat_map(|(_, placed)| desk_layout::text_columns(&placed))
+            .map(|(_, width)| f64::from(width))
+            .reduce(f64::min);
+        let body = columns
+            .iter()
+            .map(|(_, width)| *width)
+            .fold(across, f64::min);
+        Length::from_pt(boxes.unwrap_or(body))
+    }
+
+    /// Whether Decrease Indent has something to move.
+    pub fn can_outdent(&self) -> bool {
+        let styles = self.styles();
+        // The window asks at each change of the selection, and the whole
+        // format is made only for the texts of objects.
+        if !self.state.borrow().objects.is_empty() {
+            let format = self.format();
+            if !format.object_texts.is_empty() {
+                let mut texts = format.object_texts.iter();
+                return texts.any(|text| styles.can_outdent(&text.paragraph));
+            }
+        }
+        let ranges = self.ranges();
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        ranges.into_iter().any(|(start, end)| {
+            let (Ok(from), Ok(to)) = (at_spot(document, start), at_spot(document, end)) else {
+                return false;
+            };
+            let paragraphs = document.paragraph_ranges(from, to).unwrap_or_default();
+            // Paragraphs that look like the one before are not resolved again.
+            let mut last = None;
+            paragraphs.iter().any(|(id, _)| {
+                document.paragraph(*id).is_ok_and(|p| {
+                    let look = (p.style(), p.attrs());
+                    last != Some(look) && {
+                        last = Some(look);
+                        styles.can_outdent(&styles.resolve_paragraph(look.0, look.1))
+                    }
+                })
+            })
+        })
     }
 }
