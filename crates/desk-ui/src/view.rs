@@ -926,7 +926,7 @@ impl DocumentView {
 
     /// Shows the frames of a movie over its page, or takes them away
     /// (B-124-media AC-10).
-    pub fn set_player(&self, player: Option<(&gtk::MediaFile, PlayerMark)>) {
+    pub fn set_player(&self, player: Option<(&crate::playback::Player, PlayerMark)>) {
         let (stream, mark) = player.unzip();
         self.player.set_paintable(stream);
         self.state.borrow_mut().player = mark;
