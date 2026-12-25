@@ -79,7 +79,8 @@ chooser.
   With it, the shared window gives them what it gives Desk Writer:
   Open, the automatic saving, Save As, Duplicate, Rename, Move To, the
   versions, Revert, the recent files, the password, Close, and the
-  dialog of mockup `*/88-close` when a new document closes. No code of
+  dialog of mockup `*/88-close` when a new document that changed closes.
+  One left as its template has it closes with no question. No code of
   `desk-ui` asks which app runs.
 - AC-10. The Open dialog of each app has the filters of its formats.
   The recent files of an app are its own documents.

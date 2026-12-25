@@ -3584,8 +3584,9 @@ def header_and_menus(work):
         check("Ctrl+Page Up shows the tab before, and the window takes its title (D-023)", True)
         press("ctrl+Page_Down")
         wait_for("the new tab", lambda: window_named("Untitled"))
-        # A new document has no file to save itself to, so it asks to be
-        # saved when its tab closes (DOC-11, DOC-18).
+        # A new document has no file to save itself to, so one with changes
+        # asks to be saved when its tab closes (DOC-11, DOC-18).
+        type_text("New")
         press("ctrl+w")
         wait_for("the question to save", lambda: showing_named(app, "Save Changes?"))
         Atspi.Action.do_action(showing_named(app, "Discard"), 0)

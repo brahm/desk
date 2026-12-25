@@ -124,13 +124,13 @@ def type_text(text):
     time.sleep(0.3)
 
 
-def window_call(method, *arguments):
-    """Calls a method of the actions of the first window, as GTK puts them
-    on the session bus."""
+def window_call(method, *arguments, window=1):
+    """Calls a method of the actions of a window, the first unless told, as
+    GTK puts them on the session bus."""
     return subprocess.run(
         [
             "gdbus", "call", "--session", "--dest", "br.com.brahm.Desk.Tables",
-            "--object-path", "/br/com/brahm/Desk/Tables/window/1",
+            "--object-path", f"/br/com/brahm/Desk/Tables/window/{window}",
             "--method", f"org.gtk.Actions.{method}", *arguments,
         ],
         check=True,
@@ -674,9 +674,11 @@ def main():
             ["xdotool", "search", "--sync", "--name", TITLE, "windowfocus", "--sync"],
             check=True,
         )
+        # A new spreadsheet nobody touched would close without a question.
+        activate("add-sheet")
         press("ctrl+q")
         asked = discard_each(app, "the app to end", lambda: tables.poll() is not None)
-        check("Ctrl+Q quits, asking to save the new document (B-165 AC-11, SF-13 AC-9)", asked == 1)
+        check("Ctrl+Q quits, asking to save a changed document (B-165 AC-11, SF-13 AC-9)", asked == 1)
     finally:
         if tables.poll() is None:
             tables.terminate()
@@ -883,16 +885,19 @@ def window_keys(app, tables):
     check("Ctrl+Shift+N opens a new window, with the template chooser (SF-13 AC-12)", True)
     press_card(walk(app), "Blank")
     wait_for("its spreadsheet", lambda: showing_named(app, "Choose a Template") is None)
+    # Whichever window has the keyboard, one of its documents changed: a new
+    # one that nobody touched closes without a question (B-261).
+    window_call("Activate", "add-sheet", "[]", "{}", window=2)
     focus()
     press("ctrl+shift+w")
-    # Each document of the window has no file, so each asks in turn
+    # Each changed document of the window has no file, so each asks in turn
     # (DOC-18, SF-13 AC-9).
     asked = discard_each(app, "the window to close", lambda: len(frames(app)) == windows)
-    check("Ctrl+Shift+W closes the window, asking for each new document", asked >= 1)
+    check("Ctrl+Shift+W closes the window, asking for each changed document", asked >= 1)
     focus()
     press("ctrl+alt+w")
     asked = discard_each(app, "the app to end", lambda: tables.poll() is not None)
-    check("Ctrl+Alt+W closes every window, asking for each new document", asked >= 1)
+    check("Ctrl+Alt+W closes every window, asking for each changed document", asked >= 1)
 
 
 def discard_each(app, what, done):

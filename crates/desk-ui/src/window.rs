@@ -1252,15 +1252,14 @@ impl DocumentWindow {
     }
 
     /// Whether closing would lose something: changes since the document
-    /// was saved, or a document that has never been saved. A document
-    /// that saves itself loses nothing (DOC-11).
+    /// was saved, opened or started. A document that saves itself loses
+    /// nothing (DOC-11), and neither does a new one left as its template
+    /// has it, which closes with no question, as in iWork 16.0.
     fn needs_saving(&self) -> bool {
         // Desk Slides saves presentations with phase 1 of its plan.
         self.profile.files.is_some()
             && !self.autosaves()
-            && self
-                .editor()
-                .is_some_and(|d| d.is_modified() || self.path.borrow().is_none())
+            && self.editor().is_some_and(|d| d.is_modified())
     }
 
     /// Whether the document saves itself: it has a file of the kind the
@@ -1651,7 +1650,16 @@ impl DocumentWindow {
         }
     }
 
-    /// Shows a document that has no file yet, such as a duplicate.
+    /// Shows a document whose content is in no file of its own yet, such
+    /// as a duplicate: closing it asks, though nothing was typed.
+    fn load_copy(self: &Rc<Self>, document: Document, name: String) {
+        self.load_untitled(document, name);
+        if let Some(editor) = self.editor() {
+            editor.note_changed_outside();
+        }
+    }
+
+    /// Shows a new document, which has no file yet.
     fn load_untitled(self: &Rc<Self>, document: Document, name: String) {
         *self.path.borrow_mut() = None;
         *self.name.borrow_mut() = name;
@@ -2293,6 +2301,7 @@ impl DocumentWindow {
             by_page: self.navigates_by() == crate::editing::Navigate::Page,
             left_template: editor.page_left_its_template(),
             surface: editor.nothing_selected() && !self.profile.writes(),
+            writes: self.profile.writes(),
             guides: !editor.guides_on_page().is_empty(),
             copied_guides: TextEditor::has_copied_guides(),
             copied_look: (in_text || state.objects > 0) && editor.can_paste_style(),
@@ -3448,7 +3457,7 @@ impl DocumentWindow {
         let show: Opened<crate::Shown> = Box::new(move |this, shown, protection| {
             // A document with a password keeps it (W026).
             *this.protection.borrow_mut() = protection;
-            this.load_untitled(shown.document, title.clone());
+            this.load_copy(shown.document, title.clone());
             *this.draft_name.borrow_mut() = Some((title, name));
             // The draft stays the draft of this window until the
             // document is saved or given up: a second crash before an
@@ -3822,7 +3831,7 @@ impl DocumentWindow {
         let copy = DocumentWindow::new(&app, self.profile);
         // A duplicate keeps the password, as in Pages (W026).
         *copy.protection.borrow_mut() = self.protection.borrow().clone();
-        copy.load_untitled(editor.document(), copy_name(&stem));
+        copy.load_copy(editor.document(), copy_name(&stem));
         copy.view.set_zoom(self.view.zoom());
         copy.window().present();
     }
@@ -3841,7 +3850,7 @@ impl DocumentWindow {
         match crate::mail_merge::merged(&editor) {
             Ok(merged) => {
                 let window = DocumentWindow::new(&app, self.profile);
-                window.load_untitled(merged, tr("Merged Document"));
+                window.load_copy(merged, tr("Merged Document"));
                 window.view.set_zoom(self.view.zoom());
                 window.window().present();
             }
@@ -4161,7 +4170,7 @@ impl DocumentWindow {
                 let copy = DocumentWindow::new(&app, this.profile);
                 // The copy keeps the password of the version (W026).
                 *copy.protection.borrow_mut() = protection;
-                copy.load_untitled(shown.document, name);
+                copy.load_copy(shown.document, name);
                 copy.window().present();
             }),
         );
@@ -8025,7 +8034,10 @@ mod tests {
                 .build();
             let _ = app.register(gio::Cancellable::NONE);
             let document = DocumentWindow::new_window(&app, &TABLES);
-            document.new_from_blank();
+            document.load_untitled(
+                Document::new_spreadsheet("Sheet", "Table"),
+                document.untitled(),
+            );
             let editor = document.editor().expect("a spreadsheet");
             let off = |names: &[&str]| -> Vec<String> {
                 document.apply_rules();
@@ -8092,6 +8104,223 @@ mod tests {
         });
         match found {
             Some(found) => assert_eq!(found, [(false, false); 2]),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
+    /// B-261, for the surveys of Numbers and Keynote: what their menus have
+    /// on with nothing selected (NS-0284 to NS-0292, KS-0270), with cells
+    /// (NS-0295, KS-1403) and with a chart (NS-0299 to NS-0301, KS-1404), for
+    /// the items Desk has. Paste follows the clipboard alone.
+    #[test]
+    fn b261_the_menus_of_a_sheet_and_a_slide_turn_on_and_off_as_iwork_does() {
+        const TABLES: Profile =
+            crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets);
+        const SLIDES: Profile =
+            crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
+        // On with nothing selected, as the menus File, Edit, Insert and View.
+        const ALWAYS: [&str; 18] = [
+            "save",
+            "save-as",
+            "duplicate",
+            "rename",
+            "move-to",
+            "select-all",
+            "deselect-all",
+            "find",
+            "spelling",
+            "insert-table",
+            "insert-chart",
+            "insert-shape",
+            "insert-text-box",
+            "insert-picture",
+            "insert-comment",
+            "inspector",
+            "ruler",
+            "zoom",
+        ];
+        // Off with nothing selected: a command that would do nothing (PXV-62).
+        const OF_SELECTION: [&str; 48] = [
+            "cut",
+            "copy",
+            "delete-objects",
+            "duplicate-objects",
+            "remove-comments",
+            "table-clear-cells",
+            "insert-column-break",
+            "insert-page-number",
+            "insert-page-count",
+            "insert-date",
+            "insert-highlight",
+            "copy-style",
+            "paste-style",
+            "insert-link",
+            "remove-link",
+            "phonetic-guide",
+            "fonts",
+            "colors",
+            "bold",
+            "italic",
+            "underline",
+            "strikethrough",
+            "font-bigger",
+            "font-smaller",
+            "tighten-spacing",
+            "superscript",
+            "align",
+            "paragraph-style",
+            "character-style",
+            "list-style",
+            "line-spacing",
+            "columns",
+            "increase-indent",
+            "make-upper-case",
+            "bring-forward",
+            "bring-to-front",
+            "send-backward",
+            "send-to-back",
+            "align-objects",
+            "distribute-objects",
+            "flip-horizontal",
+            "flip-vertical",
+            "lock",
+            "unlock",
+            "group",
+            "ungroup",
+            "table-add-row-above",
+            "table-delete-column",
+        ];
+        const OF_CELLS: [&str; 12] = [
+            "cut",
+            "copy",
+            "table-clear-cells",
+            "duplicate-objects",
+            "select-all",
+            "deselect-all",
+            "bold",
+            "align",
+            "fonts",
+            "copy-style",
+            "table-add-row-above",
+            "table-delete-column",
+        ];
+        const OF_A_CHART: [&str; 11] = [
+            "cut",
+            "copy",
+            "delete-objects",
+            "duplicate-objects",
+            "select-all",
+            "deselect-all",
+            "copy-style",
+            "send-backward",
+            "send-to-back",
+            "align-objects",
+            "lock",
+        ];
+        const NOT_OF_A_CHART: [&str; 13] = [
+            "insert-equation",
+            "insert-page-number",
+            "table-clear-cells",
+            "table-add-row-above",
+            "table-delete-column",
+            "bold",
+            "align",
+            "flip-horizontal",
+            "flip-vertical",
+            "unlock",
+            "group",
+            "ungroup",
+            "bring-forward",
+        ];
+        for (profile, id) in [(&TABLES, "Sheet"), (&SLIDES, "Slide")] {
+            let found = crate::with_gtk(move || {
+                let _ = adw::init();
+                let app = adw::Application::builder()
+                    .application_id(format!("br.com.brahm.Desk.{id}MenusTest"))
+                    .flags(gio::ApplicationFlags::NON_UNIQUE)
+                    .build();
+                let _ = app.register(gio::Cancellable::NONE);
+                let document = DocumentWindow::new_window(&app, profile);
+                let start = if profile.presents() {
+                    Document::new_presentation()
+                } else {
+                    Document::new_spreadsheet("Sheet", "Table")
+                };
+                document.load_untitled(start, document.untitled());
+                let editor = document.editor().expect("a document");
+                let which = |names: &[&'static str], on: bool| -> Vec<&'static str> {
+                    document.apply_rules();
+                    let names = names.iter().copied();
+                    let is_on = |name: &str| document.actions.is_action_enabled(name);
+                    names.filter(|name| is_on(name) == on).collect()
+                };
+                let mut wrong = vec![
+                    ("nothing", which(&ALWAYS, false)),
+                    ("nothing", which(&OF_SELECTION, true)),
+                    ("nothing", which(&["insert-equation"], false)),
+                ];
+                editor.insert_table();
+                wrong.push(("cells", which(&OF_CELLS, false)));
+                wrong.push(("cells", which(&["insert-equation"], true)));
+                editor.insert_chart(desk_model::chart::ChartKind::Column);
+                wrong.push(("chart", which(&OF_A_CHART, false)));
+                wrong.push(("chart", which(&NOT_OF_A_CHART, true)));
+                document.window().destroy();
+                wrong.retain(|(_, names)| !names.is_empty());
+                wrong
+            });
+            match found {
+                Some(wrong) => assert_eq!(wrong, [], "{id}"),
+                None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+            }
+        }
+    }
+
+    /// B-261, for NS-1744, NS-1745 and PS-3261: a new document closes with no
+    /// question until it changes, and a copy of another always asks.
+    #[test]
+    fn b261_a_new_document_closes_with_no_question_until_it_changes() {
+        const OPENER: crate::Opener = crate::Opener {
+            filters: &[],
+            open: |_, _| Err(OpenError::Failed(String::new())),
+            saves: ("", "ods"),
+            save: |_, _, _| Err(String::new()),
+            objects: None,
+            word: None,
+            epub: None,
+            template: None,
+        };
+        const TABLES: Profile = Profile {
+            files: Some(&OPENER),
+            ..crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets)
+        };
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.CloseNewTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &TABLES);
+            let sheets = || Document::new_spreadsheet("Sheet", "Table");
+            document.load_untitled(sheets(), document.untitled());
+            let closed = Rc::new(Cell::new(false));
+            let done = closed.clone();
+            document.ask_to_close(Box::new(move |closes| done.set(closes)));
+            let mut found = vec![closed.get(), document.needs_saving()];
+            document.load_untitled(sheets(), document.untitled());
+            let editor = document.editor().expect("a spreadsheet");
+            editor.insert_table();
+            found.push(document.needs_saving());
+            editor.undo();
+            found.push(document.needs_saving());
+            document.load_copy(sheets(), "Copy".to_owned());
+            found.push(document.needs_saving());
+            document.window().destroy();
+            found
+        });
+        match found {
+            Some(found) => assert_eq!(found, [true, false, true, false, true]),
             None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
