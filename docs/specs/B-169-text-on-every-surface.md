@@ -66,8 +66,20 @@ NS-1740), read on 17 December 2026, the Add Link menu of Keynote 16.0
 - AC-12. A link that the document does not offer, as a bookmark in a
   spreadsheet, shows its address and stays as it is until it is changed.
 
+- AC-13. Add Link, in the Insert menu, the context menus and with Ctrl+K,
+  links the selected text or objects and opens the popover of the link
+  beside them, with the cursor in the address or on the list of places.
+  Where there is a link, Ctrl+K and Edit Link open the same popover, and
+  Remove Link takes the link away. The context menu has these two in the
+  place of Add Link. The popover starts with Display, the text of a link of
+  the text, and changing it keeps the link and the format. Escape closes
+  the popover, and the keys go back to the document.
+- AC-14. Add Link is off with only a cursor in the text, over text with a
+  merge field, and over cells until they have links (T093).
+
 A click on a link opens it, and does not open the popover that iWork opens
-first (D-030).
+first (D-030). An object with a link has no badge on the page, which no
+approved mockup draws.
 
 ## Not known
 

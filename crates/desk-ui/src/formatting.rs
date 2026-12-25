@@ -111,6 +111,9 @@ pub struct Inspector {
     headers: Rc<crate::headers_pane::HeadersGroup>,
     notes: Rc<crate::notes_pane::NotesGroup>,
     links: Rc<crate::links_pane::LinksGroup>,
+    /// The popover of the link, which a button of the Inspector or the
+    /// document shows.
+    link_popover: gtk::Popover,
     toc: Rc<crate::links_pane::TocGroup>,
     /// Mail Merge of the Document tab (W105).
     mail_merge: Rc<crate::mail_merge::MailMergeGroup>,
@@ -522,6 +525,18 @@ impl Inspector {
         let levels = Levels::new(contexts, document_tabs);
         levels.set_header(Context::Text, text.header().widget());
         text.set_link_popover(&link_popover);
+        link_popover.connect_closed(|popover| {
+            // The area of the document does not keep it, and takes the keys
+            // again.
+            let popover = popover.clone();
+            glib::idle_add_local_once(move || {
+                let area = popover.parent().and_downcast::<gtk::DrawingArea>();
+                if let Some(area) = area.filter(|_| !popover.is_visible()) {
+                    popover.unparent();
+                    area.grab_focus();
+                }
+            });
+        });
         let root = levels.widget().clone();
         {
             // The Colors popovers of the Inspector show the colors that
@@ -556,6 +571,7 @@ impl Inspector {
             headers,
             notes,
             links,
+            link_popover,
             toc,
             mail_merge,
             page_template,
@@ -705,6 +721,18 @@ impl Inspector {
     /// The paragraph and character styles and the link of text.
     pub fn text(&self) -> &Rc<crate::format_pane::TextFormat> {
         &self.text
+    }
+
+    /// Shows the popover of the link beside `at`, in the area of the
+    /// document, with the cursor in what it asks for first (B-169 AC-13).
+    pub fn show_link(&self, area: &gtk::DrawingArea, at: &gtk::gdk::Rectangle) {
+        // Before it opens, for its size to be that of its rows.
+        self.links.refresh();
+        take_popover(&self.link_popover);
+        self.link_popover.set_parent(area);
+        self.link_popover.set_pointing_to(Some(at));
+        self.link_popover.popup();
+        self.links.focus();
     }
 
     /// The button of the font family of selected text, in the Style tab,
@@ -1037,12 +1065,19 @@ pub fn share_popover(button: &gtk::MenuButton, popover: &gtk::Popover) {
     let popover = popover.clone();
     button.set_create_popup_func(move |button| {
         if button.popover().as_ref() != Some(&popover) {
-            if let Some(old) = popover.parent().and_downcast::<gtk::MenuButton>() {
-                old.set_popover(None::<&gtk::Popover>);
-            }
+            take_popover(&popover);
             button.set_popover(Some(&popover));
         }
     });
+}
+
+/// Takes a popover from the button or the widget that has it.
+fn take_popover(popover: &gtk::Popover) {
+    match popover.parent().and_downcast::<gtk::MenuButton>() {
+        Some(button) => button.set_popover(None::<&gtk::Popover>),
+        None if popover.parent().is_some() => popover.unparent(),
+        None => {}
+    }
 }
 
 /// A popover that holds the group of the hyperlink, as the Link
@@ -1055,18 +1090,18 @@ fn link_popover(groups: &[&rows::Group]) -> gtk::Popover {
         .margin_bottom(12)
         .margin_start(12)
         .margin_end(12)
-        .width_request(308)
         .build();
     for group in groups {
         content.append(group.widget());
     }
-    let scrolled = gtk::ScrolledWindow::builder()
+    // As wide as the Inspector, and as tall as its rows are at that width.
+    let clamp = adw::Clamp::builder()
         .child(&content)
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .propagate_natural_height(true)
-        .max_content_height(520)
+        .maximum_size(332)
+        .tightening_threshold(332)
+        .width_request(332)
         .build();
-    gtk::Popover::builder().child(&scrolled).build()
+    gtk::Popover::builder().child(&clamp).build()
 }
 
 /// Names a button that shows only an icon, for screen readers.

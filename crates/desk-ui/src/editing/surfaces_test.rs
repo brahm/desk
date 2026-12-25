@@ -18,6 +18,7 @@ use super::object_inserts::NewShape;
 use super::objects::find;
 use super::{CommentTarget, TextEditor};
 use crate::surface_comments::Said;
+use crate::text_nav::{Selection, Spot};
 use crate::view::DocumentView;
 
 /// An editor of each kind of document, with the words for a test that
@@ -1130,6 +1131,52 @@ fn b277_a_search_finds_and_replaces_the_text_inside_a_group() {
             changes(editor, &format!("Replace All on a {surface}"), || {
                 assert_eq!(editor.replace_all(&query, "Rice"), 2);
             });
+        });
+    });
+}
+
+/// T154, S202 (B-169 AC-13): the text of a link, and where its popover
+/// opens.
+#[test]
+fn t154_s202_the_text_of_a_link_changes_on_every_surface() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let (text, _) = grouped(editor);
+            editor.edit_text_box(text, 0, None);
+            editor.select_all();
+            editor.replace_selection("Typing", "See the notes here");
+            let words = |from, to| Selection {
+                anchor: Spot::new(0, from),
+                focus: Spot::new(0, to),
+            };
+            let whole = || {
+                let document = editor.document();
+                document.story_paragraphs(Story::TextBox(text))[0].text()
+            };
+            editor.select(words(8, 13));
+            assert!(!editor.has_link());
+            editor.insert_link();
+            editor.set_link("https://a.org");
+            let place = editor.selection_in_area().unwrap();
+            assert!(place.width() > 1 && place.height() > 1, "on a {surface}");
+            // The cursor on the link is enough.
+            editor.select(words(10, 10));
+            assert_eq!(editor.link_text().as_deref(), Some("notes"));
+            for changed in ["summary", "s", "long\nsummary"] {
+                editor.set_link_text(changed);
+                let changed = changed.replace('\n', " ");
+                assert_eq!(whole(), format!("See the {changed} here"), "on a {surface}");
+                assert_eq!(editor.selected_text(), changed);
+                assert_eq!(editor.format().link.as_deref(), Some("https://a.org"));
+            }
+            editor.undo();
+            assert_eq!(whole(), "See the s here");
+            // A link keeps some text.
+            editor.set_link_text("");
+            assert_eq!(whole(), "See the s here");
+            editor.set_link("");
+            assert!(!editor.has_link() && editor.link_text().is_none());
+            assert_eq!(whole(), "See the s here");
         });
     });
 }

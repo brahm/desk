@@ -16,7 +16,7 @@ use crate::text_nav::{self, Selection, Spot};
 
 use super::handles::is_equation_in_text;
 use super::{
-    ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, link_at, note_at,
+    ObjectInfo, PageTemplatesAt, State, TextEditor, at_spot, bookmarks, equations, note_at,
 };
 
 /// The formatting at the selection, resolved through the styles.
@@ -178,12 +178,7 @@ impl TextEditor {
                 .clone(),
             note: note_at(document, start),
             // The link of the selected objects, or of the text (W102).
-            link: match state.objects.first() {
-                Some(id) if state.story.is_none() => {
-                    document.objects().get(*id).and_then(|o| o.link.clone())
-                }
-                _ => link_at(document, start).map(|(link, _)| link),
-            },
+            link: self.link_here(),
             bookmarks: bookmarks(document)
                 .into_iter()
                 .map(|(name, _, _)| name)

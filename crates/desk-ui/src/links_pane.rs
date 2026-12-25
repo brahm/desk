@@ -50,6 +50,8 @@ pub struct LinksGroup {
     /// The kinds that the document offers, as the row lists them, and the
     /// sheets or the slides that `place` lists.
     offered: RefCell<(&'static [Kind], Vec<String>)>,
+    /// The text of the link, when it is on text (NS-1735).
+    display: rows::EntryRow,
     /// The sheet or the slide that the link goes to (T154, S202).
     place: rows::ComboRow,
     /// Its address, whom the message is to, the file or the bookmark.
@@ -75,6 +77,8 @@ pub struct LinksGroup {
     rows: RefCell<Vec<rows::EntryRow>>,
     /// The link at the cursor and the names of the bookmarks shown.
     shown: RefCell<Shown>,
+    /// The text of the link shown.
+    words: RefCell<String>,
     updating: Cell<bool>,
     editor: EditorOf,
 }
@@ -84,6 +88,7 @@ impl LinksGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
         let kind = rows::ComboRow::builder().title(tr("Link To")).build();
         let place = rows::ComboRow::builder().visible(false).build();
+        let display = rows::EntryRow::builder().title(tr("Display")).build();
         let open = icon_button("go-next-symbolic", &tr("Follow Link"));
         let remove = icon_button("user-trash-symbolic", &tr("Remove Link"));
         kind.add_suffix(&open);
@@ -106,6 +111,7 @@ impl LinksGroup {
             ))
             .build();
         let group = rows::Group::builder().title(tr("Hyperlinks")).build();
+        group.add(&display);
         group.add(&kind);
         group.add(&place);
         group.add(&link);
@@ -145,6 +151,7 @@ impl LinksGroup {
             kind,
             offered: RefCell::new((&[], Vec::new())),
             place,
+            display,
             link,
             second,
             choose,
@@ -158,6 +165,7 @@ impl LinksGroup {
             by_name,
             rows: RefCell::new(Vec::new()),
             shown: RefCell::new(Default::default()),
+            words: RefCell::new(String::new()),
             updating: Cell::new(false),
             editor,
         });
@@ -169,6 +177,12 @@ impl LinksGroup {
                 }
             });
         }
+        let weak = Rc::downgrade(&this);
+        this.display.connect_apply(move |row| {
+            if let Some(editor) = weak.upgrade().and_then(|this| (this.editor)()) {
+                editor.set_link_text(&row.text());
+            }
+        });
         let weak = Rc::downgrade(&this);
         this.pick.set_create_popup_func(move |button| {
             if let Some(this) = weak.upgrade() {
@@ -412,20 +426,29 @@ impl LinksGroup {
         if kinds != offered.0 {
             let names: Vec<String> = offered.0.iter().map(|kind| kind.name()).collect();
             self.kind.set_model(Some(&list(&names)));
-            self.group.set_description(
-                offered
-                    .0
-                    .contains(&Kind::Bookmark)
-                    .then(|| {
-                        tr("Insert ▸ Hyperlink links the selection. A link to a bookmark starts with #.")
-                    })
-                    .as_deref(),
-            );
         }
         if places != offered.1 {
             self.place.set_model(Some(&list(&offered.1)));
         }
         kinds != offered.0 || places != offered.1
+    }
+
+    /// Shows the link again as it is, without what was typed in the rows
+    /// and not applied.
+    pub fn refresh(self: &Rc<Self>) {
+        self.shown.borrow_mut().0 = None;
+        if let Some(editor) = (self.editor)() {
+            self.show(&editor.format());
+        }
+    }
+
+    /// Puts the cursor in the row that names where the link goes.
+    pub fn focus(&self) {
+        if self.place.is_visible() {
+            self.place.grab_focus();
+        } else {
+            self.link.grab_focus();
+        }
     }
 
     /// Shows the link at the cursor, and the bookmarks of the document.
@@ -436,8 +459,18 @@ impl LinksGroup {
             self.inactive.set_active(inactive);
         }
         let changed = self.offer() || self.shown.borrow().0 != format.link;
+        // How to make one, while there is none.
+        let hint = format.link.is_none();
+        let hint = hint.then(|| tr("Insert ▸ Hyperlink links the selection."));
+        self.group.set_description(hint.as_deref());
         self.kind.set_visible(format.link.is_some());
         self.link.set_visible(format.link.is_some());
+        let text = (self.editor)().and_then(|editor| editor.link_text());
+        self.display.set_visible(text.is_some());
+        let text = text.unwrap_or_default();
+        if changed || self.words.replace(text.clone()) != text {
+            self.display.set_text(&text);
+        }
         if let Some(link) = &format.link
             && changed
         {
@@ -1056,6 +1089,40 @@ mod tests {
             words.show(&editor.format());
             assert!(!words.kind.is_sensitive());
             assert_eq!(words.link.text(), "Goes to the next slide");
+        });
+    }
+
+    /// T154 (B-169 AC-13): Display, the text of a link, in the popover.
+    #[test]
+    fn t154_the_popover_of_a_link_changes_its_text() {
+        crate::with_gtk(|| {
+            let (_view, editor, links) = linked(Document::new_word_processing());
+            editor.replace_selection("Typing", "notes");
+            editor.select_all();
+            editor.insert_link();
+            editor.set_link("https://a.org");
+            // In its popover, still closed, which opens as tall as the rows.
+            let popover = gtk::Popover::builder()
+                .child(links.groups()[0].widget())
+                .build();
+            links.refresh();
+            assert!(links.link.get_visible() && links.kind.is_visible());
+            popover.set_child(None::<&gtk::Widget>);
+            assert_eq!(links.display.text(), "notes");
+            links.display.set_text("summary");
+            links.display.emit_by_name::<()>("entry-activated", &[]);
+            assert_eq!(editor.link_text().as_deref(), Some("summary"));
+            // What was typed and not applied goes when it opens again.
+            links.link.set_text("half an addr");
+            links.show(&editor.format());
+            assert_eq!(links.link.text(), "half an addr");
+            links.refresh();
+            assert_eq!(links.link.text(), "https://a.org");
+            // An object has no such text.
+            editor.insert_shape(NewShape::Rectangle);
+            editor.insert_link();
+            links.refresh();
+            assert!(!links.display.is_visible());
         });
     }
 }

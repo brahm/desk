@@ -73,10 +73,9 @@ impl DocumentWindow {
 
         // Tables of contents, links and bookmarks (EST-22, EST-25,
         // EST-26).
-        let structure: [(&str, EditorAction); 4] = [
+        let structure: [(&str, EditorAction); 3] = [
             ("insert-toc", TextEditor::insert_table_of_contents),
             ("update-toc", TextEditor::update_tables_of_contents),
-            ("insert-link", TextEditor::insert_link),
             ("insert-bookmark", TextEditor::insert_bookmark),
         ];
         for (name, run) in structure {
@@ -85,6 +84,28 @@ impl DocumentWindow {
             action.connect_activate(move |_, _| {
                 if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
                     run(&editor);
+                }
+            });
+            self.actions.add_action(&action);
+        }
+
+        // Add Link and Edit Link open the popover of the link beside it
+        // (B-169 AC-13).
+        for name in ["insert-link", "edit-link", "remove-link"] {
+            let action = gio::SimpleAction::new(name, None);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, _| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                if name == "remove-link" {
+                    editor.set_link("");
+                    return;
+                }
+                if !editor.has_link() {
+                    editor.insert_link();
+                }
+                if let Some(at) = editor.selection_in_area() {
+                    this.inspector.show_link(this.view.area(), &at);
                 }
             });
             self.actions.add_action(&action);

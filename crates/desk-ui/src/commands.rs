@@ -90,6 +90,10 @@ pub struct State {
     pub pages: u32,
     /// The page templates are being edited as pages.
     pub templates: bool,
+    /// The selected text, the cursor or the object is on a link.
+    pub link: bool,
+    /// The selected text has a merge field.
+    pub merge_text: bool,
     /// The selected text has phonetic guide text.
     pub phonetic: bool,
     /// The selected object is a text box.
@@ -194,8 +198,13 @@ pub enum When {
     /// Images, movies or sounds and nothing else are selected: Define as
     /// Media Placeholder.
     MediaPlaceholder,
-    /// Text is selected: the case commands, Highlight, the links.
+    /// Text is selected: the case commands, Highlight.
     Text,
+    /// Text with no merge field, but no cells, or an object is selected, or
+    /// a link is at the cursor: Add Link, which edits the link that is there.
+    Link,
+    /// There is a link: Edit Link and Remove Link.
+    OnLink,
     /// The cursor is in text: the breaks, the fields, the notes.
     InText,
     /// The cursor is in text, one object but a table is selected, or
@@ -338,6 +347,12 @@ impl When {
                 state.objects > 0 && state.images + state.media == state.objects
             }
             When::Text => state.text,
+            // shortcut: no links in cells, until T093.
+            When::Link => {
+                state.link
+                    || (state.rows == 0 && (state.objects > 0 || (state.text && !state.merge_text)))
+            }
+            When::OnLink => state.link,
             When::InText => state.in_text,
             When::Anchor => {
                 state.in_text || state.surface || (state.objects == 1 && state.tables == 0)
@@ -943,6 +958,16 @@ pub const SHARED: &[Command] = &[
     )
     .label(n_("_Underline")),
     Command::run(
+        "win.insert-link",
+        n_("Add or edit a link"),
+        &["<Control>k"],
+        Text,
+        Nothing,
+    )
+    .label(n_("_Hyperlink"))
+    .iwork(n_("Add Link…"))
+    .when(When::Link),
+    Command::run(
         "win.align('left')",
         n_("Align left"),
         &["<Control>braceleft"],
@@ -1389,9 +1414,8 @@ pub const SHARED: &[Command] = &[
         "win.inspector-tab::bookmarks",
         n_("Manage Bookmark _Suggestions"),
     ),
-    Command::menu("win.insert-link", n_("_Hyperlink"))
-        .iwork(n_("Add Link…"))
-        .when(When::Text),
+    Command::menu("win.edit-link", n_("Edit _Link…")).when(When::OnLink),
+    Command::menu("win.remove-link", n_("_Remove Link")).when(When::OnLink),
     Command::menu("win.add-linked-text-box", n_("Add _Linked Text Box")).needs(Words),
     Command::menu("win.start-thread", n_("Start _Thread"))
         .when(When::Unlinked)
@@ -2410,6 +2434,9 @@ mod tests {
             "Zoom to Selection" => "zoom-to-selection",
             "Align Left" | "Center" | "Align Right" | "Justify" => "align",
             "Bookmark" => "insert-bookmark",
+            "Add Link" => "insert-link",
+            "Edit Link" => "edit-link",
+            "Remove Link" => "remove-link",
             "Table of Contents > Document and Section" => "insert-toc-in",
             "Set as Default Text Box Appearance" => "default-text-box",
             "Mail Merge…" => "mail-merge",
@@ -2542,6 +2569,13 @@ mod tests {
             let Some((name, said)) = item.split_once(" (") else {
                 continue;
             };
+            // The title of a submenu may be on over items that are off, so
+            // its row counts when it says that Desk does the same.
+            let submenu = said.strip_prefix("submenu, ");
+            if submenu.is_some() && row[7] != "same" {
+                continue;
+            }
+            let said = submenu.unwrap_or(said);
             let on = match said.split([' ', ',', ':', ')']).next() {
                 Some("on") => true,
                 Some("off") => false,
