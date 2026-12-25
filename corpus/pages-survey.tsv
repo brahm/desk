@@ -299,7 +299,7 @@ PS-0270	Format	Image > Remove Background	-	In	OBJ-06 W109	Image tab > Instant Al
 PS-0271	Format	Image > Reset Background	-	In	OBJ-06 W109	Image tab > Restore Colors	same	test	-	-
 PS-0272	Format	Movie > Optimize for iPhone and iPad	-	In	OBJ-20 W119	Movie tab > Optimize for Phones and Tablets	moved	test	-	Seen in the strings of Desk; no movie was selected in this pass
 PS-0273	Format	Remove Watermarks	-	Out	W177	-	out	rule	-	New in 16.0: the watermark of premium content
-PS-0274	Format	Copy Style	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands in Desk, as in Pages '09; Pages 16.0 has one
+PS-0274	Format	Copy Style	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-0275	Format	Paste Style	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	test	-	-
 PS-0276	Format	Conditional Highlighting…	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	moved	test	-	No command in Desk; compared with the panel of Pages in the rows of the Cell tab
 PS-0277	Format	Add Link > Webpage, Email, Phone Number, Bookmark (Page in page layout)	Cmd-K	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, as mockup 66 draws it, with Ctrl+K. The kinds are in Link To of the popover it opens (B-169 AC-13)
@@ -870,7 +870,7 @@ PS-0841	Keys: Formatting	Turn text or an object into a link	Cmd-K	In	EST-25	Inse
 PS-0842	Keys: Formatting	Add a bookmark	Option-Cmd-B	In	EST-26	Insert > Bookmark	differs	code	B-127	No key: the list of accelerators in the code has none for Insert > Bookmark
 PS-0843	Keys: Formatting	Cut	Cmd-X	In	TXT-04	Ctrl+X	same	test	-	-
 PS-0844	Keys: Formatting	Copy	Cmd-C	In	TXT-04	Ctrl+C	same	test	-	-
-PS-0845	Keys: Formatting	Copy the style (paragraph, chart text)	Option-Cmd-C	In	STY-08	Ctrl+Alt+C (paragraph), Ctrl+Shift+Alt+C (character)	differs	code	B-126	Desk splits Copy Style in two commands
+PS-0845	Keys: Formatting	Copy the style (paragraph, chart text)	Option-Cmd-C	In	STY-08	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
 PS-0846	Keys: Formatting	Paste	Cmd-V	In	TXT-04	Ctrl+V	same	test	-	-
 PS-0847	Keys: Formatting	Paste the style	Option-Cmd-V	In	STY-08	Ctrl+Alt+V	same	test	-	-
 PS-0848	Keys: Formatting	Paste and match the style of the destination	Option-Shift-Cmd-V	In	TXT-04	Ctrl+Shift+V	same	test	-	GNOME key (D-022)
@@ -916,8 +916,8 @@ PS-0887	Keys: Objects	Select or deselect more objects	Cmd-click or Shift-click	I
 PS-0888	Keys: Objects	Move the selected objects	drag	In	OBJ-23	drag	same	test	-	-
 PS-0889	Keys: Objects	Move one point	arrow key	In	OBJ-23	arrow key	same	test	-	Read in the code (object_key)
 PS-0890	Keys: Objects	Move ten points	Shift-arrow key	In	OBJ-23	Shift+arrow key	same	test	-	Read in the code (object_key)
-PS-0891	Keys: Objects	Copy the style of the object	Option-Cmd-C	In	STY-08	Copy Style, of text only; Copy Style buttons of the Table and Chart tabs	differs	code	B-126	Code: copy_style takes the style of the text (editing.rs); a shape, an image or a text box has no copy of its style (z2-stylecmds shows the menu of the Style tab)
-PS-0892	Keys: Objects	Paste the style of the object	Option-Cmd-V	In	STY-08	Paste Style, of text only; Paste Style buttons of the Table and Chart tabs	differs	code	B-126	Code: see Copy the style of the object
+PS-0891	Keys: Objects	Copy the style of the object	Option-Cmd-C	In	STY-08	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-45: s085_t069_b126_the_style_of_an_object_goes_to_others
+PS-0892	Keys: Objects	Paste the style of the object	Option-Cmd-V	In	STY-08	Paste Style (Ctrl+Alt+V)	same	test	-	B-125 AC-45: s085_t069_b126_the_style_of_an_object_goes_to_others
 PS-0893	Keys: Objects	Apply a shape style without its text style	Option-click the style	In	STY-02	-	unchecked	none	B-133	Not probed
 PS-0894	Keys: Objects	Send to back	Shift-Cmd-B	In	OBJ-24	Ctrl+Shift+[	same	test	-	GNOME key (D-022)
 PS-0895	Keys: Objects	Send backward	Option-Shift-Cmd-B	In	OBJ-24	Ctrl+[	same	test	-	GNOME key (D-022)
@@ -979,8 +979,8 @@ PS-0950	Keys: Tables	Select all the content of the table	Cmd-A with a cell selec
 PS-0951	Keys: Tables	Delete the table or the content of the cells	Delete	In	TAB-16	Delete or Backspace	same	presence	B-133	Read in the code (table_key, object_key)
 PS-0952	Keys: Tables	Swap the content of cells	drag the cell to another	In	TAB-26	-	unchecked	none	B-133	Not probed
 PS-0953	Keys: Tables	Copy the content to another cell	Option-drag the cell	In	TAB-26	-	unchecked	none	B-133	Not probed
-PS-0954	Keys: Tables	Copy the style of the cell	Option-Cmd-C	In	STY-08	-	absent	code	B-126	Code: no key and no command for the style of a cell alone
-PS-0955	Keys: Tables	Paste the style of the cell	Option-Cmd-V	In	STY-08	-	absent	code	B-126	Code: no key and no command for the style of a cell alone
+PS-0954	Keys: Tables	Copy the style of the cell	Option-Cmd-C	In	STY-08	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
+PS-0955	Keys: Tables	Paste the style of the cell	Option-Cmd-V	In	STY-08	Paste Style (Ctrl+Alt+V)	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 PS-0956	Keys: Tables	Paste and match the style of the destination cell	Option-Shift-Cmd-V	In	TAB-26	-	unchecked	none	B-133	Not probed
 PS-0957	Keys: Tables	Extend the selection to a cell	Shift-click the cell	In	TAB-07	Shift+click	same	code	-	Code: press_table (editing/tables.rs)
 PS-0958	Keys: Tables	Select a cell	click (table selected) or double click (table not selected)	In	TAB-07	click on the selected table; a double click edits the cell	same	test	-	Read in the code
@@ -1195,7 +1195,7 @@ PS-1166	Menu state with a shape selected: Format > Advanced	Create Page Template
 PS-1167	Menu state with a shape selected: Format > Advanced	Define as Text Placeholder (off for a shape)	Ctrl-Option-Cmd-T	In	INT-04 MOD-08 W024	Off	same	test	-	-
 PS-1168	Menu state with a shape selected: Format > Advanced	Define as Media Placeholder (off for a shape)	Ctrl-Option-Cmd-I	In	INT-04 MOD-09 W024	Off	same	test	-	-
 PS-1169	Menu state with a shape selected: Format > Advanced	Set as Default Text Box Appearance (off for a shape)	-	In	PXV-10 W081 PXV-62	Search Commands > Set as Default Text Box Appearance	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1170	Menu state with a shape selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Search Commands > Copy Paragraph Style, Copy Character Style	differs	screen	B-126	Two commands of text in Desk; a shape has none (see the row of the Style tab)
+PS-1170	Menu state with a shape selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-1171	Menu state with a shape selected: Format	Paste Style (off: no style was copied)	Option-Cmd-V	In	STY-08 W076	Search Commands > Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action is off until a style is copied
 PS-1172	Menu state with a shape selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
 PS-1173	Menu state with a word selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	screen	-	Seen on 16 December: the action is on
@@ -1687,7 +1687,7 @@ PS-1658	Menu state with a movie inline with text selected: Format	Shapes and Lin
 PS-1659	Menu state with a movie inline with text selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1660	Menu state with a movie inline with text selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1661	Menu state with a movie inline with text selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-1662	Menu state with a movie inline with text selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands of text in Desk; an object has none (see the row of the Style tab)
+PS-1662	Menu state with a movie inline with text selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-1663	Menu state with a movie inline with text selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-1664	Menu state with a movie inline with text selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table cell selected
 PS-1665	Menu state with a movie inline with text selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -1790,7 +1790,7 @@ PS-1761	Menu state with an image gallery selected: Format	Shapes and Lines (subm
 PS-1762	Menu state with an image gallery selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1763	Menu state with an image gallery selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1764	Menu state with an image gallery selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-1765	Menu state with an image gallery selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-1765	Menu state with an image gallery selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1766	Menu state with an image gallery selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-1767	Menu state with an image gallery selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table cell selected
 PS-1768	Menu state with an image gallery selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -1833,7 +1833,7 @@ PS-1804	Menu state with a sound inline with text selected: Format	Shapes and Lin
 PS-1805	Menu state with a sound inline with text selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1806	Menu state with a sound inline with text selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1807	Menu state with a sound inline with text selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-1808	Menu state with a sound inline with text selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands of text in Desk; an object has none (see the row of the Style tab)
+PS-1808	Menu state with a sound inline with text selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-1809	Menu state with a sound inline with text selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-1810	Menu state with a sound inline with text selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table cell selected
 PS-1811	Menu state with a sound inline with text selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -1863,7 +1863,7 @@ PS-1834	Menu state with two shapes selected: Format	Shapes and Lines (submenu, o
 PS-1835	Menu state with two shapes selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1836	Menu state with two shapes selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1837	Menu state with two shapes selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-1838	Menu state with two shapes selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-1838	Menu state with two shapes selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1839	Menu state with two shapes selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-1840	Menu state with two shapes selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table cell selected
 PS-1841	Menu state with two shapes selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -1905,7 +1905,7 @@ PS-1876	Menu state with a group selected: Format	Shapes and Lines (submenu, on)	
 PS-1877	Menu state with a group selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1878	Menu state with a group selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1879	Menu state with a group selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-1880	Menu state with a group selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-1880	Menu state with a group selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1881	Menu state with a group selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-1882	Menu state with a group selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table cell selected
 PS-1883	Menu state with a group selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -1935,7 +1935,7 @@ PS-1906	Menu state with a masked image selected: Format	Shapes and Lines (submen
 PS-1907	Menu state with a masked image selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1908	Menu state with a masked image selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1909	Menu state with a masked image selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-1910	Menu state with a masked image selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands of text in Desk; an object has none (see the row of the Style tab)
+PS-1910	Menu state with a masked image selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-1911	Menu state with a masked image selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-1912	Menu state with a masked image selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table cell selected
 PS-1913	Menu state with a masked image selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2160,7 +2160,7 @@ PS-2131	Menu state with a text box selected: Format	Shapes and Lines (submenu, o
 PS-2132	Menu state with a text box selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2133	Menu state with a text box selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2134	Menu state with a text box selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2135	Menu state with a text box selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands of text in Desk; an object has none (see the row of the Style tab)
+PS-2135	Menu state with a text box selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-2136	Menu state with a text box selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-2137	Menu state with a text box selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table selected
 PS-2138	Menu state with a text box selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2190,7 +2190,7 @@ PS-2161	Menu state with a line selected: Format	Shapes and Lines (submenu, on)	-
 PS-2162	Menu state with a line selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2163	Menu state with a line selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2164	Menu state with a line selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2165	Menu state with a line selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	differs	screen	B-126	Two commands of text in Desk; an object has none (see the row of the Style tab)
+PS-2165	Menu state with a line selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-2166	Menu state with a line selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 16 December: the action paste-style is off, and Search Commands leaves it out
 PS-2167	Menu state with a line selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table selected
 PS-2168	Menu state with a line selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2220,7 +2220,7 @@ PS-2191	Menu state with an equation on the page selected: Format	Shapes and Line
 PS-2192	Menu state with an equation on the page selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2193	Menu state with an equation on the page selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2194	Menu state with an equation on the page selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2195	Menu state with an equation on the page selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2195	Menu state with an equation on the page selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2196	Menu state with an equation on the page selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2197	Menu state with an equation on the page selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table selected
 PS-2198	Menu state with an equation on the page selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2250,7 +2250,7 @@ PS-2221	Menu state with a whole table selected: Format	Shapes and Lines (submenu
 PS-2222	Menu state with a whole table selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2223	Menu state with a whole table selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2224	Menu state with a whole table selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2225	Menu state with a whole table selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2225	Menu state with a whole table selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2226	Menu state with a whole table selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2227	Menu state with a whole table selected: Format	Conditional Highlighting… (on)	-	In	TAB-21 W134	Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b10-z1-table-2-cell): Conditional Highlighting is in the Cell tab of the table
 PS-2228	Menu state with a whole table selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2349,7 +2349,7 @@ PS-2320	Menu state with a whole table selected: Insert	Equation… (off)	Option-
 PS-2321	Menu state with a whole table selected: Insert	EndNote Citation (off)	Option-Shift-Cmd-E	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
 PS-2322	Menu state with a whole table selected: Insert	Mail Merge Field (submenu, on)	-	In	MAL-01 MAL-09 W096	Insert > Field > Mail Merge Field > Full Name	same	screen	-	Seen on 17 December: the action insert-merge-field is on
 PS-2323	Menu state with a whole table selected: Insert	Choose… (on)	Shift-Cmd-V	In	OBJ-02 W108	Insert > Choose… (Ctrl+Alt+P)	same	screen	-	Seen on 17 December: the action insert-picture is on
-PS-2324	Menu state with a table row selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Table tab > Copy Style	unchecked	none	B-133	Seen on screen (b10-z2-row-1-table): the Table tab has Copy Style and Paste Style; what they copy with a row or a column selected was not run
+PS-2324	Menu state with a table row selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-2325	Menu state with a table row selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2326	Menu state with a table row selected: Format	Conditional Highlighting… (on)	-	In	TAB-21 W134	Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b10-z1-table-2-cell): Conditional Highlighting is in the Cell tab of the table
 PS-2327	Menu state with a table row selected: Format > Table	Add Row Above (on)	-	In	TAB-10 W128	-	absent	code	B-122	Code: the action table-add-row-above is there and on, and nothing reaches it, as the row of the menu says
@@ -2370,7 +2370,7 @@ PS-2341	Menu state with a table row selected: Format > Table	Select (submenu, on
 PS-2342	Menu state with a table row selected: Format > Table	Autofill Cells (submenu, on)	-	In	TAB-19 W136	Table tab > Fill	differs	screen	B-122	Desk fills down only
 PS-2343	Menu state with a table row selected: Format > Table	Merge Cells (off)	Ctrl-Cmd-M	In	TAB-23 W131 PXV-62	Table tab > Merge	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2344	Menu state with a table row selected: Format > Table	Unmerge Cells (off)	Ctrl-Shift-Cmd-M	In	TAB-24 W131	-	absent	code	B-122	Code: the action table-unmerge-cells is there and on, and nothing reaches it, as the row of the menu says; Pages turns the item off for this selection
-PS-2345	Menu state with a table column selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Table tab > Copy Style	unchecked	none	B-133	Seen on screen (b10-z2-row-1-table): the Table tab has Copy Style and Paste Style; what they copy with a row or a column selected was not run
+PS-2345	Menu state with a table column selected: Format	Copy Style (on)	Option-Cmd-C	In	STY-08 W076	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 PS-2346	Menu state with a table column selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2347	Menu state with a table column selected: Format	Conditional Highlighting… (on)	-	In	TAB-21 W134	Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b10-z1-table-2-cell): Conditional Highlighting is in the Cell tab of the table
 PS-2348	Menu state with a table column selected: Format > Table	Add Row Above (off)	-	In	TAB-10 W128	-	absent	code	B-122	Code: the action table-add-row-above is there and on, and nothing reaches it, as the row of the menu says; Pages turns the item off for this selection
@@ -2453,7 +2453,7 @@ PS-2424	Menu state with a page template being edited: Format	Shapes and Lines (s
 PS-2425	Menu state with a page template being edited: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2426	Menu state with a page template being edited: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2427	Menu state with a page template being edited: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2428	Menu state with a page template being edited: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2428	Menu state with a page template being edited: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2429	Menu state with a page template being edited: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2430	Menu state with a page template being edited: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table selected
 PS-2431	Menu state with a page template being edited: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink	unchecked	none	B-133	Add Link is one command in Desk, off with nothing to link (B-169 AC-14). The submenu of Pages is on, and whether its kinds are on was not read
@@ -2523,7 +2523,7 @@ PS-2494	Menu state with nothing selected in a page layout document: Format	Shape
 PS-2495	Menu state with nothing selected in a page layout document: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2496	Menu state with nothing selected in a page layout document: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2497	Menu state with nothing selected in a page layout document: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2498	Menu state with nothing selected in a page layout document: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2498	Menu state with nothing selected in a page layout document: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2499	Menu state with nothing selected in a page layout document: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2500	Menu state with nothing selected in a page layout document: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	code	-	Code: the control is in a tab of the Format pane that shows only with a table selected
 PS-2501	Menu state with nothing selected in a page layout document: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink	unchecked	none	B-133	Add Link is one command in Desk, off with nothing to link (B-169 AC-14). The submenu of Pages is on, and whether its kinds are on was not read
@@ -2701,7 +2701,7 @@ PS-2672	Menu state with a shape and a chart selected: Format	Shapes and Lines (s
 PS-2673	Menu state with a shape and a chart selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2674	Menu state with a shape and a chart selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2675	Menu state with a shape and a chart selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2676	Menu state with a shape and a chart selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2676	Menu state with a shape and a chart selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2677	Menu state with a shape and a chart selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2678	Menu state with a shape and a chart selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b12-shape-chart): the pane shows the tabs of the chart, and no Cell tab
 PS-2679	Menu state with a shape and a chart selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2789,7 +2789,7 @@ PS-2760	Menu state with a table and a chart selected: Format	Shapes and Lines (s
 PS-2761	Menu state with a table and a chart selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2762	Menu state with a table and a chart selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2763	Menu state with a table and a chart selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2764	Menu state with a table and a chart selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2764	Menu state with a table and a chart selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2765	Menu state with a table and a chart selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2766	Menu state with a table and a chart selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134 PXV-62	Cell tab > Conditional Highlighting	same	test	-	With objects of different kinds selected the pane has Arrange alone, or Style and Arrange for shapes and images (unit test obj_30_objects_of_different_kinds_have_what_they_share)
 PS-2767	Menu state with a table and a chart selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2864,7 +2864,7 @@ PS-2835	Menu state with a table, a chart and a shape selected: Format	Shapes and
 PS-2836	Menu state with a table, a chart and a shape selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2837	Menu state with a table, a chart and a shape selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2838	Menu state with a table, a chart and a shape selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2839	Menu state with a table, a chart and a shape selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2839	Menu state with a table, a chart and a shape selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2840	Menu state with a table, a chart and a shape selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2841	Menu state with a table, a chart and a shape selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134 PXV-62	Cell tab > Conditional Highlighting	same	test	-	With objects of different kinds selected the pane has Arrange alone, or Style and Arrange for shapes and images (unit test obj_30_objects_of_different_kinds_have_what_they_share)
 PS-2842	Menu state with a table, a chart and a shape selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -2952,7 +2952,7 @@ PS-2923	Menu state with a shape and an image gallery selected: Format	Shapes and
 PS-2924	Menu state with a shape and an image gallery selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2925	Menu state with a shape and an image gallery selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2926	Menu state with a shape and an image gallery selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-2927	Menu state with a shape and an image gallery selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2927	Menu state with a shape and an image gallery selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2928	Menu state with a shape and an image gallery selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-2929	Menu state with a shape and an image gallery selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b12-shape-gallery): the pane shows the tabs of the shape, and no Cell tab
 PS-2930	Menu state with a shape and an image gallery selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -3064,7 +3064,7 @@ PS-3035	Menu state with a table, a chart, a shape and an image gallery selected 
 PS-3036	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-3037	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-3038	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-3039	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-3039	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3040	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-3041	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134 PXV-62	Cell tab > Conditional Highlighting	same	test	-	With objects of different kinds selected the pane has Arrange alone, or Style and Arrange for shapes and images (unit test obj_30_objects_of_different_kinds_have_what_they_share)
 PS-3042	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)
@@ -3136,7 +3136,7 @@ PS-3107	Menu state with a shape and an image selected: Format	Shapes and Lines (
 PS-3108	Menu state with a shape and an image selected: Format	Image (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-3109	Menu state with a shape and an image selected: Format	Movie (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-3110	Menu state with a shape and an image selected: Format	Remove Watermarks (off)	-	Out	W177	-	out	rule	-	The row of the menu says why
-PS-3111	Menu state with a shape and an image selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Paragraph Style (Ctrl+Alt+C), Copy Character Style (Shift+Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-3111	Menu state with a shape and an image selected: Format	Copy Style (off)	Option-Cmd-C	In	STY-08 W076 PXV-62	Copy Style (Ctrl+Alt+C)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3112	Menu state with a shape and an image selected: Format	Paste Style (off)	Option-Cmd-V	In	STY-08 W076	Paste Style (Ctrl+Alt+V)	same	screen	-	Seen on 17 December: the action paste-style is off, and Search Commands leaves it out
 PS-3113	Menu state with a shape and an image selected: Format	Conditional Highlighting… (off)	-	In	TAB-21 W134	Table > Cell tab > Conditional Highlighting	same	screen	-	Seen on screen (b12-shape-image): the pane shows the tabs of the image, and no Cell tab
 PS-3114	Menu state with a shape and an image selected: Format	Add Link (submenu, on)	-	In	EST-25 W102	Insert > Hyperlink; context menu > Add Link…	same	test	-	The rule of the command (B-169 AC-13)

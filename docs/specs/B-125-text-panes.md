@@ -169,6 +169,20 @@ writer/14, tables/19 and slides/14):
 - AC-42. The styles and their commands act on the text of a page, a sheet and
   a slide: on the words selected, and on all the text of the objects selected.
   Ctrl+1 to Ctrl+8 do so too.
+- AC-43. Copy Style (Ctrl+Alt+C) and Paste Style (Ctrl+Alt+V) are one pair for
+  the text, the objects, the cells and the charts. Copy Style is on in text,
+  with cells selected and with one object, and off for a group, a whole table,
+  an equation, an image gallery and several objects. Paste Style is on when
+  what was copied fits what is selected, in this document or another one.
+- AC-44. Paste Style over a part of a paragraph changes its letters alone. With
+  the cursor or over whole paragraphs it changes the paragraph too. On the
+  objects selected it changes all their text.
+- AC-45. The style of an object goes to each object selected, in one step. A
+  line, a picture and a movie take no fill, and a line keeps its ends. A shape
+  with text takes the look of the text, its inset and its place too.
+- AC-46. The style of a cell goes to the cells selected: the fill, the text,
+  the alignment and the borders, and not the number format. A chart takes that
+  of a chart, and a whole table that of the buttons of the Table tab.
 
 ## Out of this item
 
@@ -177,8 +191,7 @@ writer/14, tables/19 and slides/14):
   paragraphs.
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
-- Copy Style and Paste Style for objects and cells, and Movie Styles, are the
-  next pieces of part 7 (B-126).
+- Movie Styles is the next piece of part 7 (B-126).
 - The indents of a list on the ruler and the keys of the indent buttons are
   part 9.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -190,9 +203,9 @@ writer/14, tables/19 and slides/14):
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39 and AC-42, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  to AC-39 and AC-42 to AC-46, and on a page for AC-12, AC-17, AC-18 and AC-29 to
   AC-34.
-- Tests of the model for AC-40, and of the names for AC-41.
+- Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
 - Tests of the file for AC-7, AC-16, AC-20 and AC-36, and the corpus files of
   FMT-04 and FMT-14.

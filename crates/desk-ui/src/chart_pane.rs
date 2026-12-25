@@ -624,7 +624,7 @@ impl ChartGroups {
         let styles = rows::Group::builder().title(tr("Chart Styles")).build();
         styles.add(&styles_box);
         for (button, run) in [
-            (&copy_style, TextEditor::copy_chart_style as fn(&TextEditor)),
+            (&copy_style, TextEditor::copy_style as fn(&TextEditor)),
             (&paste_style, TextEditor::paste_chart_style),
             (&create_style, TextEditor::create_chart_style),
         ] {

@@ -133,6 +133,9 @@ pub struct State {
     /// The objects among them that can be flipped: not charts, tables,
     /// image galleries or sounds.
     pub flippable: usize,
+    /// The objects among them with a look that Copy Style takes: not
+    /// groups, tables, equations or image galleries.
+    pub styled: usize,
     /// The objects among them in a line of the text and not locked.
     pub inline: usize,
     /// The objects among them that move with the text, those in its lines
@@ -187,6 +190,8 @@ pub struct State {
     pub guides: bool,
     /// Copy Guides took guides.
     pub copied_guides: bool,
+    /// Copy Style took a look that fits what is selected.
+    pub copied_look: bool,
 }
 
 /// What must hold for a command to run, over the [`State`] (B-168 AC-9).
@@ -308,6 +313,11 @@ pub enum When {
     Guides,
     /// Copy Guides took guides: Paste Guides.
     CopiedGuides,
+    /// The cursor is in text, cells are selected, or one object with a
+    /// look: Copy Style.
+    Look,
+    /// Copy Style took a look that fits what is selected: Paste Style.
+    CopiedLook,
     /// The document has comments or changes to go to.
     Comments,
     /// The document has more than one page to go to.
@@ -417,6 +427,8 @@ impl When {
             When::Template => state.left_template,
             When::Guides => state.guides,
             When::CopiedGuides => state.copied_guides,
+            When::Look => state.in_text || (state.objects == 1 && state.styled == 1),
+            When::CopiedLook => state.copied_look,
             When::Alike => !state.mixed,
             When::Equation => state.objects != 1 || state.tables != 1 || state.rows > 0,
             When::Phonetic => state.phonetic,
@@ -1016,23 +1028,14 @@ pub const SHARED: &[Command] = &[
     .iwork(n_("Auto-Align Table Cell"))
     .when(When::Cells),
     Command::run(
-        "win.copy-paragraph-style",
-        n_("Copy paragraph style"),
+        "win.copy-style",
+        n_("Copy style"),
         &["<Control><Alt>c"],
         Text,
         Nothing,
     )
-    .label(n_("Copy _Paragraph Style"))
-    .when(When::InText),
-    Command::run(
-        "win.copy-character-style",
-        n_("Copy character style"),
-        &["<Control><Shift><Alt>c"],
-        Text,
-        Nothing,
-    )
-    .label(n_("Copy C_haracter Style"))
-    .when(When::InText),
+    .label(n_("Cop_y Style"))
+    .when(When::Look),
     Command::run(
         "win.paste-style",
         n_("Paste style"),
@@ -1040,7 +1043,8 @@ pub const SHARED: &[Command] = &[
         Text,
         Nothing,
     )
-    .label(n_("Paste Sty_le")),
+    .label(n_("Paste Sty_le"))
+    .when(When::CopiedLook),
     Command::keys(
         n_("Apply the style of the key"),
         &[
@@ -2253,10 +2257,12 @@ mod tests {
             "a shape selected" => State {
                 shapes: 1,
                 flippable: 1,
+                styled: 1,
                 ..object
             },
             "a line selected" | "a text box selected" => State {
                 flippable: 1,
+                styled: 1,
                 text_box: selection == "a text box selected",
                 ..moving
             },
@@ -2267,6 +2273,7 @@ mod tests {
                 ..moving
             },
             "a chart selected" | "an image gallery selected" => State {
+                styled: usize::from(selection == "a chart selected"),
                 back: false,
                 ..moving
             },
@@ -2274,17 +2281,23 @@ mod tests {
                 images: 1,
                 masked: 1,
                 flippable: 1,
+                styled: 1,
                 front: false,
                 back: false,
                 ..moving
             },
             "a movie inline with text selected" => State {
                 flippable: 1,
+                styled: 1,
                 ..inline
             },
-            "a sound inline with text selected" => inline,
+            "a sound inline with text selected" => State {
+                styled: 1,
+                ..inline
+            },
             "a movie on the page selected" => State {
                 flippable: 1,
+                styled: 1,
                 ..object
             },
             "an equation on the page selected" => State {
@@ -2297,6 +2310,7 @@ mod tests {
                 with_text: 2,
                 shapes: 2,
                 flippable: 2,
+                styled: 2,
                 back: false,
                 ..moving
             },
@@ -2450,7 +2464,8 @@ mod tests {
             "Footnote" => "insert-note",
             "Image Gallery" => "insert-image-gallery",
             "Record Audio" => "record-audio",
-            "Copy Style" => "copy-paragraph-style",
+            "Copy Style" => "copy-style",
+            "Paste Style" => "paste-style",
             "Merge Cells" => "table-merge-cells",
             "Autofill Down" => "table-fill-down",
             "Autofill Right" => "table-fill-right",

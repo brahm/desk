@@ -69,7 +69,7 @@ T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D
 T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Started	-	C4	Alternating colors in the engine and in Writer
 T067	3.4 Tables: structure	Font size of the whole table	Only 15	15.4	D-001	In	Missing	-	C4	Increase and decrease the font of the whole table
 T068	3.4 Tables: structure	Table styles	Different	15.4	D-001	In	Missing	-	C4	Table styles (phase 5)
-T069	3.4 Tables: structure	Copy and paste style	Equal	Equal in both	-	In	Started	-	C4	Copy and paste style exists in Writer
+T069	3.4 Tables: structure	Copy and paste style	Equal	Equal in both	-	In	Done	-	done	One Copy Style and one Paste Style for the text, the objects, the cells and the charts, done with S085 (B-126)
 T070	3.4 Tables: structure	Lock table	Equal	Equal in both	-	In	Started	-	C4	Locking objects exists in Writer
 T071	3.4 Tables: structure	Table direction (bidi)	Only 15	15.4	D-001	In	Missing	-	C4	Right-to-left table
 T072	3.4 Tables: structure	Move objects when the table grows	Only '09	'09, in the form of the 15	D-002	In	Missing	-	C4	Push objects away when the table grows (NTAB-15); checked in Numbers 15.4: the 15 does not have the option
