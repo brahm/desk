@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Follow the mockup in the Text tab of a shape (T142, S094) (#614)
+
+##### What this changes
+
+The Text tab of a shape and of a text box follows its mockup (writer/14, tables/19 and slides/14), and the text of both has the columns of iWork 16.0.
+
+- The tab starts with the paragraph style, with Update when the text differs from it. The character style is a row of the Font group, and the list has a group of its own.
+- With an object selected, Update, Revert, New Style and the commands of lists act on its text. Before, they acted on the text of the page.
+- A text box can have columns of their own widths, and not only equal ones. A file keeps them.
+- Columns in the text of a shape now work. Before, the number was kept and the text stayed in one column.
+- A column break works in the text of a box and of a shape. It is in Search Commands of the three apps.
+- While the text of a box is edited, the Layout tab has its columns and its inside margin.
+
+##### Inventory rows and decisions
+
+- T133, T142, S064, S088 and S094 are done, with 15 rows of the three surveys.
+- `docs/specs/B-125-text-panes.md` has AC-20 to AC-24.
+
+##### Decisions assumed
+
+- D-182: the columns of a box keep their part of its width when it changes size. What does not fit in the last column of a shape does not show. A column break in the last column changes nothing.
+- The mockups of the Layout tab of Desk Tables and Desk Slides draw four margins of a layout of pages, which the text of a box has not. The tab has Inside Margin in their place, and the maker was asked about it.
+
+##### How it was tested
+
+- Tests of the columns, the column break, the inside margin, the styles and the lists run on a page, a sheet and a slide. One edits a thread of two boxes.
+- A test of the layout puts columns in an oval, and the test of ODF files keeps equal and uneven columns.
+- The tab was compared with its mockup on the screen, in Desk Writer and Desk Slides.
+- The 13 interface tests and the 60 scenarios of the Writer passed.
+
+##### Risk of merging
+
+Medium. The columns of a box are kept in another form, and the text of a shape with columns takes a new way through the layout.
+
+##### Left undone
+
+Nothing moved to a later phase. Vertical Text, which the mockup draws in the Text Box group, comes in part 8 of this phase (T148, S080).
+
+##### Records updated
+
+The specification, the decisions, the inventory, the surveys, both manuals, and the records of the pull request before.
+
 #### Follow the mockup in the More tab of a text (EST-05, STY-07) (#613)
 
 ##### What this changes
