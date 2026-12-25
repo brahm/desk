@@ -71,7 +71,7 @@ pub(super) fn export_object(
         _ => None,
     };
     if table.is_none() || drawn.id.is_some() || !is_plain(object) {
-        let mut drawn = exporter.captioned(object, drawn);
+        let mut drawn = exporter.captioned(object, drawn, false);
         // A shape of a sheet is on the sheet, which has no pages.
         drawn.anchor = None;
         drawn.anchor_page = None;
@@ -162,16 +162,17 @@ fn stand_in(shape: &mut odf::DrawObject) -> Option<&mut odf::DrawObject> {
         return Some(shape);
     }
     shape.captions.as_ref()?;
-    let odf::DrawKind::TextBox { paragraphs, .. } = &mut shape.kind else {
-        return None;
+    let rect = |o: &odf::DrawObject| matches!(o.kind, odf::DrawKind::Rect { .. });
+    let paragraphs = match &mut shape.kind {
+        odf::DrawKind::Group(members) => return members.iter_mut().find(|o| rect(o)),
+        odf::DrawKind::TextBox { paragraphs, .. } => paragraphs,
+        _ => return None,
     };
     paragraphs
         .iter_mut()
         .flat_map(|p| &mut p.spans)
         .find_map(|s| match &mut s.field {
-            Some(odf::Field::Object(o)) if matches!(o.kind, odf::DrawKind::Rect { .. }) => {
-                Some(&mut **o)
-            }
+            Some(odf::Field::Object(o)) if rect(o) => Some(&mut **o),
             _ => None,
         })
 }

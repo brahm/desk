@@ -8,7 +8,8 @@ document, and asks that it conform to the schema once they are removed
 (part 3, section 3.17). Desk keeps what ODF cannot hold in the desk:
 namespace, so ci/validate-odf.sh checks the streams without it. The comment
 of a slide is the officeooo:annotation that LibreOffice writes (D-152), and
-goes too. Anything else foreign is left in, so that the schema refuses it.
+an object that does not show has its drawooo:display (W122): both go too.
+Anything else foreign is left in, so that the schema refuses it.
 
 Usage: strip-extensions.py STREAM...
 """
@@ -19,10 +20,11 @@ import xml.etree.ElementTree as ET
 DESK = "https://brahm.com.br/ns/desk/1.0"
 PREFIX = "{" + DESK + "}"
 SLIDE_COMMENT = "{http://openoffice.org/2009/office}annotation"
+DISPLAY = "{http://openoffice.org/2010/draw}display"
 
 
 def strip(element):
-    for name in [n for n in element.attrib if n.startswith(PREFIX)]:
+    for name in [n for n in element.attrib if n.startswith(PREFIX) or n == DISPLAY]:
         del element.attrib[name]
     for child in list(element):
         if child.tag.startswith(PREFIX) or child.tag == SLIDE_COMMENT:

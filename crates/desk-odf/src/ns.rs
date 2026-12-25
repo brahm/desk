@@ -46,6 +46,10 @@ pub const LOEXT: &str = "urn:org:documentfoundation:names:experimental:office:xm
 /// comments of a slide.
 pub const OFFICEOOO: &str = "http://openoffice.org/2009/office";
 
+/// `drawooo:`, the extensions of OpenOffice and LibreOffice to the objects, as
+/// whether one shows.
+pub const DRAWOOO: &str = "http://openoffice.org/2010/draw";
+
 /// `of:`, the prefix of the formulas of OpenFormula. It is in the values of
 /// attributes and names none, and a file that does not say what it stands
 /// for has only errors in the formulas that LibreOffice reads.

@@ -518,29 +518,36 @@ which other programs draw solid.
 
 #### `desk:captions`
 
-- **Feature:** the title and the caption of an object, which the Style
-  tab of Pages 15.4 turns on, above or below it (W122, PXV-24).
-- **On:** a `draw:frame` with a `draw:text-box` that Desk writes around
-  the object, as LibreOffice writes a caption: the paragraphs of the
-  title, a paragraph that holds the object as a character (`as-char`),
-  then those of the caption. The frame takes the anchor, the place and
-  the wrap of the object, and starts higher by about the height of the
-  title; the object keeps its size, its style, its own `svg:x` and
-  `svg:y`, which Desk reads back, and its `draw:transform` when it is
-  rotated.
-- **Value:** the parts of the text of the frame, in order, separated by
-  spaces: `title=N`, `object` and `caption=N`, where N is the number of
-  paragraphs. `object title=1` is a title below the object; a last
-  `title-below` keeps the position of a title turned off. A value that
-  does not match the paragraphs, a paragraph of the object with other
-  than one object, or a title or a caption with an object or a note,
-  makes the frame an ordinary text box. A title or a caption that is
-  turned off keeps its text, after the others, as `title-off=N` or
+- Feature: the title and the caption of an object, which the Style tab of
+  Pages 15.4 turns on, above or below it (W122, PXV-24).
+- On, in a text: a `draw:frame` with a `draw:text-box` that Desk writes
+  around the object, as LibreOffice writes a caption. It holds the
+  paragraphs of the title, a paragraph that holds the object as a
+  character (`as-char`), then those of the caption. The frame takes the
+  anchor, the place, the margin and the wrap of the object, and starts
+  higher by about the height of the title. Its height is the least one
+  (`fo:min-height`). The object keeps its size, its style, its own `svg:x`
+  and `svg:y`, which Desk reads back, and its `draw:transform` when it is
+  rotated. Its style puts it on the line, where LibreOffice shows it.
+- On, in a slide, a sheet and a group: a `draw:g` with the object, as it is
+  with no title, and a `draw:frame` with a `draw:text-box` for the title and
+  one for the caption. LibreOffice shows no object in a text there.
+- Value: the parts of the text of the frame, or the objects of the group, in
+  order, separated by spaces: `title=N`, `object` and `caption=N`, where N is
+  the number of paragraphs. `object title=1` is a title below the object. A
+  last `title-below` keeps the position of a title turned off. A value that
+  does not match what is there, a paragraph of the object with other than one
+  object, or a title or a caption with an object or a note, makes the frame an
+  ordinary text box and the group an ordinary group.
+- One turned off keeps its text, after the others, as `title-off=N` or
   `caption-off=N`: its paragraphs have a style whose text is hidden
-  (`text:display="none"`). The objects of master pages and page
-  templates, and those of groups, are written in the same frame.
-- **Fallback:** the frame, with the title, the object and the caption in
-  its text, as a caption made in LibreOffice shows.
+  (`text:display="none"`), and its frame in a group has
+  `drawooo:display="none"`, the attribute of LibreOffice for an object that
+  does not show, as ODF has none. The objects of master pages and page templates are
+  written as those of a text.
+- Fallback: the title, the object and the caption, as a caption made in
+  LibreOffice shows. Until 25 December 2026 Desk wrote the frame in every
+  document, and reads it still.
 
 #### `desk:gallery`
 
