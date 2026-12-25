@@ -78,7 +78,7 @@ W058	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as 
 W059	pages	Done	W2	SF-45	Text	16	0	1	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-133 B-169	Review highlight
 W060	pages	Done	done	SF-37	Text	13	0	1	0	review	Not run on screen: PS-1377 Menu of a saved drop cap style: Apply, Redefine Style from Selection, .	B-133	Drop cap
 W061	pages	Done	W1	SF-40	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Automatic fractions
-W062	pages	Done	W1	SF-40	Text	7	3	0	0	adjust	Differ or are absent: PS-0077 Substitutions > Smart Quotes; PS-0078 Substitutions > Smart Dashes; PS-2027 Two menus of quote styles, each with eight styles, double and single.	B-125	Smart quotes and dashes
+W062	pages	Done	W1	SF-40	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Smart quotes and dashes
 W063	pages	Done	done	SF-35	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Hyphenation
 W064	pages	Done	W1	SF-40	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 W065	pages	Done	done	SF-44	Text	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents, emoji
@@ -115,7 +115,7 @@ W098	pages	Done	W3	SF-59	Writer	1	0	0	0	reusable	Every row of the survey that ci
 W099	pages	Done	done	SF-59	Writer	13	2	0	0	adjust	Differ or are absent: PS-2083 Insert > Footnote puts the superscript mark in the text, makes the not; PS-2118 With the cursor in the text of a note: Cut and Copy (off), Paste.	B-127	Footnotes and endnotes
 W100	pages	Done	W3	SF-59	Writer	11	4	2	0	adjust	Differ or are absent: PS-2106 Customize Styles shows the table Paragraph Styles: one row for each st; PS-2107 A click on an entry selects all the entries of its style and shows the; PS-2108 Text tab of the table: font, colour, alignment, spacing, indents and t; and 1 more.	B-127 B-133	Inserted table of contents
 W101	pages	Done	W3	SF-59	Writer	6	3	6	0	adjust	Differ or are absent: PS-0157 Bookmark; PS-2085 A table of two columns, Bookmarks and Page, sorted by a click on its h; PS-2087 Context menu of a row: Go to Link (off with no link to the bookmark).	B-127 B-133	Bookmarks
-W102	pages	Done	W3	SF-43	Text	57	2	3	0	adjust	Differ or are absent: PS-0080 Substitutions > Smart Phone Number Links; PS-2049 The text takes the character style Link (blue, underlined) and the pop.	B-125 B-133 B-139	Links
+W102	pages	Done	W3	SF-43	Text	59	0	3	0	review	Not run on screen: PS-2126 A link is blue and underlined; PS-2431 Add Link (submenu, on); PS-2501 Add Link (submenu, on).	B-133	Links
 W104	pages	Done	W3	SF-29	Canvas	17	0	1	0	review	Not run on screen: PS-0173 Equation….	B-133	Equations 🧩 (in '09)
 W105	pages	Done	W3	SF-60	Writer	10	3	2	0	adjust	Differ or are absent: PS-2007 File > Mail Merge… is off until the document has a merge field; PS-2011 Menu of a row: Full Name, First Name, Last Name, Address (Home), Addre; PS-2014 File with a Choose… button and the count of records; Preview and Merge.	B-130 B-133	Mail merge
 W106	pages	Done	W4	SF-20	Canvas	0	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Floating and inline objects
@@ -264,17 +264,17 @@ T134	numbers	Done	C3	SF-35	Text	2	0	0	1	reusable	Every row of the survey that ci
 T135	numbers	Done	C3	SF-44	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Capitalization
 T136	numbers	Done	C3	SF-35	Text	2	3	0	2	adjust	Differ or are absent: NS-0182 Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower; NS-1481 Make the text superscript; NS-1482 Make the text subscript.	B-125	Superscript, subscript, baseline
 T137	numbers	Done	C3	SF-35	Text	2	3	0	2	adjust	Differ or are absent: NS-0180 Font > Character Spacing > Use None, Tighten, Loosen; NS-1479 Decrease the space between selected characters; NS-1480 Increase the space between selected characters.	B-125	Character spacing, ligatures
-T139	numbers	Started	C3	SF-39	Text	9	0	0	4	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps, for text, objects, cells, tables and charts (B-125 AC-37 to AC-47).	B-125	Paragraph, character and list styles
+T139	numbers	Started	C3	SF-39	Text	10	0	0	3	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps, for text, objects, cells, tables and charts (B-125 AC-37 to AC-47).	B-125	Paragraph, character and list styles
 T140	numbers	Started	C3	SF-35	Text	16	1	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Alignment, spacing, indents, tabs
-T141	numbers	Done	C3	SF-36	Text	9	1	0	2	adjust	Differ or are absent: NS-0661 Formatting: Automatically detect lists.	B-139	Lists with bullets, numbers, levels
+T141	numbers	Done	C3	SF-36	Text	10	0	0	2	reusable	Every row of the survey that cites it was seen to work.	-	Lists with bullets, numbers, levels
 T142	numbers	Done	C3	SF-35	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Columns in a text box
 T143	numbers	Done	C3	SF-37	Text	10	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Drop cap, automatic fractions, review highlight
-T144	numbers	Started	C3	SF-40	Text	1	3	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Smart quotes and dashes
-T145	numbers	Started	C3	SF-40	Text	2	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Text replacement
-T146	numbers	Started	C3	SF-44	Text	1	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Special characters, accents
+T144	numbers	Done	C3	SF-40	Text	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Smart quotes and dashes
+T145	numbers	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
+T146	numbers	Started	C3	SF-44	Text	3	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Special characters, accents
 T147	numbers	Done	C3	SF-44	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Date, file name, page number
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
-T154	numbers	Started	C3	SF-43	Text	14	4	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-139 B-316 B-317	Links on text and objects
+T154	numbers	Started	C3	SF-43	Text	19	2	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-316 B-317	Links on text and objects
 T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
 T156	numbers	Done	C2	SF-26	Canvas	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
 T157	numbers	Done	C2	SF-26	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments
@@ -284,7 +284,7 @@ T161	numbers	Done	C2	SF-23	Canvas	23	0	0	0	reusable	Every row of the survey that
 T162	numbers	Done	C2	SF-25	Canvas	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
 T163	numbers	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 T164	numbers	Done	C2	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
-T165	numbers	Done	C2	SF-28	Canvas	27	0	3	0	review	Not run on screen: NS-0104 Record Audio; NS-0111 Choose…; NS-0646 Adding Media: Optimize media for iPhone and iPad; Optimize media for o.	B-139	Sound and video
+T165	numbers	Done	C2	SF-28	Canvas	27	0	3	0	review	Not run on screen: NS-0104 Record Audio; NS-0111 Choose…; NS-0646 Adding Media: Optimize media for iPhone and iPad; Optimize media for o.	-	Sound and video
 T166	numbers	Done	C2	SF-21	Canvas	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Borders, picture frames, shadow, reflection, opacity
 T167	numbers	Done	C2	SF-21	Canvas	2	1	0	0	adjust	Differ or are absent: NS-0393 Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Imag.	B-122	Fill
 T168	numbers	Done	C2	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object caption and title
@@ -348,8 +348,9 @@ S068	keynote	Done	C3	SF-44	Text	3	0	0	0	reusable	Every row of the survey that ci
 S069	keynote	Done	C3	SF-35	Text	2	3	0	0	adjust	Differ or are absent: KS-0135 Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower; KS-1113 Make the text superscript; KS-1114 Make the text subscript.	B-125	Superscript, subscript, baseline
 S070	keynote	Done	C3	SF-35	Text	3	3	0	0	adjust	Differ or are absent: KS-0133 Font > Character Spacing > Use None, Tighten, Loosen; KS-1111 Decrease the space between selected characters; KS-1112 Increase the space between selected characters.	B-125	Character spacing and ligatures
 S072	keynote	Done	C3	SF-37	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Drop cap
-S074	keynote	Started	C3	SF-40	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Smart quotes and dashes
-S075	keynote	Started	C3	SF-40	Text	0	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Text replacement
+S073	keynote	Done	C3	SF-40	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Automatic fractions
+S074	keynote	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Smart quotes and dashes
+S075	keynote	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 S076	keynote	Done	C3	SF-44	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents, emoji
 S081	keynote	Done	C3	SF-39	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph styles
 S082	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character styles
@@ -361,7 +362,7 @@ S087	keynote	Done	C3	SF-39	Text	4	0	0	0	reusable	Every row of the survey that ci
 S088	keynote	Done	C3	SF-35	Text	11	2	0	1	adjust	Differ or are absent: KS-0137 Text > Align Left, Center, Align Right, Justify; KS-1118 Align the text flush left and flush right (justify).	B-125	Alignment, line and paragraph spacing, inset margin
 S089	keynote	Done	C3	SF-35	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Tabs and indents
 S090	keynote	Done	C3	SF-35	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph borders, rules and background
-S091	keynote	Done	C3	SF-36	Text	5	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Automatic lists
+S091	keynote	Done	C3	SF-36	Text	6	0	0	2	reusable	Every row of the survey that cites it was seen to work.	-	Automatic lists
 S092	keynote	Done	C3	SF-36	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text bullets, image bullets and numbers
 S093	keynote	Done	C3	SF-36	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reorder items by dragging
 S094	keynote	Done	C3	SF-35	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text columns
@@ -398,12 +399,12 @@ S131	keynote	Started	C5	SF-57	Chart	0	0	1	13	adjust	The app does not use it yet,
 S132	keynote	Started	C5	SF-56	Chart	1	2	0	31	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-302	Axes, labels, legends, error bars, trendline
 S134	keynote	Started	C5	SF-56	Chart	0	0	1	1	adjust	The app does not use it yet, so it takes the mark of its function. 91 rows of Pages differ or are absent (B-123). The pane knows nothing of the page.	B-123 B-161	3D scene (light, angle)
 S135	keynote	Partial	S3	SF-65	Slides	0	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Where it is set up
-S202	keynote	Started	C3	SF-43	Text	11	0	2	4	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-160	Links on text and objects (in both)
+S202	keynote	Started	C3	SF-43	Text	14	0	2	1	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-160	Links on text and objects (in both)
 S158	keynote	Done	C3	SF-45	Text	11	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Comments
 S159	keynote	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Author name and color
 S160	keynote	Done	C3	SF-45	Text	3	0	0	0	refactor	A comment is held by a place in the text. It needs a cell and an object as anchors. Ten rows of Pages differ or are absent (B-129, B-169).	B-129 B-169	Review highlight
 S161	keynote	Started	C3	SF-41	Text	1	0	0	7	reusable	The app does not use it yet, so it takes the mark of its function. Two rows of Pages differ.	B-125	Spelling and grammar
-S162	keynote	Started	C3	SF-40	Text	0	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. Eight rows of Pages and six of Numbers differ or are absent (B-125, B-139).	B-125 B-139	Autocorrection
+S162	keynote	Started	C3	SF-40	Text	7	0	0	2	reusable	The app does not use it yet, so it takes the mark of its function. The switches and lists of Auto-Correction, for the text of the three apps and the cells. Change Back to is left (B-125, part 8 of C3).	B-125	Autocorrection
 S163	keynote	Done	C3	SF-42	Text	18	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 S185	keynote	Started	S5	SF-69	Canvas	0	0	0	2	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 S188	keynote	Done	C1	SF-68	Files	0	0	0	1	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions

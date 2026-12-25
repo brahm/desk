@@ -163,25 +163,30 @@ impl Quotes {
 
     /// The double quotes to choose from, “abc” first, as most languages
     /// write them: „abc“ in German, „abc” in Polish, ”abc” in Swedish,
-    /// «abc» in French and Portuguese of Portugal, »abc« in Danish.
-    pub const DOUBLE: [Self; 6] = [
+    /// «abc» in French and Portuguese of Portugal, »abc« in Danish, and the
+    /// corner brackets of Japanese and Chinese, 『abc』 and 「abc」.
+    pub const DOUBLE: [Self; 8] = [
         Self::new('\u{201c}', '\u{201d}'),
         Self::new('\u{201e}', '\u{201c}'),
         Self::new('\u{201e}', '\u{201d}'),
         Self::new('\u{201d}', '\u{201d}'),
         Self::new('\u{ab}', '\u{bb}'),
         Self::new('\u{bb}', '\u{ab}'),
+        Self::new('\u{300e}', '\u{300f}'),
+        Self::new('\u{300c}', '\u{300d}'),
     ];
 
     /// The single quotes to choose from, ‘abc’ first, in the same order
-    /// as the double ones.
-    pub const SINGLE: [Self; 6] = [
+    /// as the double ones, but for the corner brackets, 「abc」 first.
+    pub const SINGLE: [Self; 8] = [
         Self::new('\u{2018}', '\u{2019}'),
         Self::new('\u{201a}', '\u{2018}'),
         Self::new('\u{201a}', '\u{2019}'),
         Self::new('\u{2019}', '\u{2019}'),
         Self::new('\u{2039}', '\u{203a}'),
         Self::new('\u{203a}', '\u{2039}'),
+        Self::new('\u{300c}', '\u{300d}'),
+        Self::new('\u{300e}', '\u{300f}'),
     ];
 
     /// The pair as it is shown and kept: the quotes around "abc".
@@ -273,13 +278,15 @@ impl QuoteStyle {
     }
 
     /// The text with its quotes, straight or curly, made again in this
-    /// style, given the text before it (PXV-08).
+    /// style, given the text before it (PXV-08). Corner brackets stay: in
+    /// Japanese they are punctuation of the text, whatever the style.
     pub fn convert(self, before: &str, text: &str) -> String {
         let mut context = before.to_owned();
         let start = context.len();
         for c in text.chars() {
             let straight = match c {
                 '"' | '\'' => Some(c),
+                '\u{300c}'..='\u{300f}' => None,
                 _ if Quotes::DOUBLE.iter().any(|q| q.open == c || q.close == c) => Some('"'),
                 _ if Quotes::SINGLE.iter().any(|q| q.open == c || q.close == c) => Some('\''),
                 _ => None,
@@ -505,6 +512,17 @@ mod tests {
             Some(Quotes::DOUBLE[1])
         );
         assert!(is_quote('»') && is_quote('"') && !is_quote('a'));
+        // NS-0668, PS-0626, PS-0627: eight styles of each, with the corner
+        // brackets, which the conversion of a text leaves alone.
+        let japanese = QuoteStyle {
+            double: Quotes::from_sample("『abc』", &Quotes::DOUBLE).unwrap(),
+            single: Quotes::from_sample("「abc」", &Quotes::SINGLE).unwrap(),
+        };
+        assert_eq!(japanese.convert("", "'a \"b\" c'"), "「a 『b』 c」");
+        assert_eq!(
+            QuoteStyle::default().convert("", "「a」 \"b\""),
+            "「a」 “b”"
+        );
     }
 
     #[test]

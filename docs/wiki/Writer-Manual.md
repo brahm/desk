@@ -256,7 +256,9 @@ Turn on *Drop Cap* in the Style tab to set the first letters of a paragraph as t
 
 ### Typing aids
 
-- Smart quotes and dashes. Straight quotes become the curly quotes of your language as you type, and two hyphens become a dash. Preferences sets the quotes to use.
+- Smart quotes. Straight quotes become curly quotes as you type. In Preferences, *Double Quotes* and *Single Quotes* have eight styles each.
+- Smart dashes. Two hyphens become a dash. The switch is apart from the one of the quotes.
+- Links. A web or email address becomes a link when you type a space after it. Turn on *Make Links of Phone Numbers* for phone numbers. With *Apply Link Style* on, the text of a new link takes the character style Link, blue and underlined.
 - Automatic fractions. With *Format Fractions Automatically* on, 1/2 becomes ½.
 - Text replacement. A list in Preferences replaces what you type, such as (c) with ©.
 - Special characters. <kbd>Ctrl</kbd>+<kbd>.</kbd> opens the emoji and symbol chooser of GNOME.

@@ -213,6 +213,21 @@ writer/14, tables/19 and slides/14):
   may be in the body, a header, a footer, a note, an object or a caption. A list
   style is also in use when the style of a paragraph gives it. The styles at the
   cursor stay in the lists.
+- AC-55. Auto-Correction has a switch for the smart quotes and another for the
+  smart dashes. One that was off for both stays off for both. Double Quotes and
+  Single Quotes have eight styles each: the six of before and the corner brackets
+  『abc』 and 「abc」. Convert Quotes leaves the corner brackets of a text alone.
+- AC-56. Make Links of Phone Numbers, off at the start, links a phone number when
+  a space or Return is typed after it, in the text and in a cell. A number with
+  "+" has 8 to 15 digits. One with no "+" has 7 to 13 digits, and its area code is
+  between parentheses, or it ends in four digits after a group of three to five,
+  or it starts with zero and goes in pairs. Dates, ranges of years and amounts do
+  not link. A number typed on after a space links whole.
+- AC-57. Apply Link Style, on at the start, gives text that becomes a link the
+  character style Link, typed or by Add Link. A document with no such style gets
+  it. The text typed after the link does not take the style, and Remove Link takes
+  it away. A link there already keeps its look.
+- AC-58. The link of a file of LibreOffice keeps its character style.
 
 ## Out of this item
 
@@ -232,12 +247,12 @@ writer/14, tables/19 and slides/14):
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39 and AC-42 to AC-53, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  to AC-39, AC-42 to AC-53 and AC-55 to AC-57, and on a page for AC-12, AC-17, AC-18 and AC-29 to
   AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
 - A test of the Styles page for AC-54.
-- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48 and AC-52, and the corpus files of
+- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52 and AC-58, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
@@ -247,5 +262,6 @@ D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
 says it for the Layout tab, D-182 for the columns of a box, D-183
 for a selection with several values, D-184 for text typed over other text,
-D-185 for lists, and D-186 for the ready styles and their names. A reading on
+D-185 for lists, D-186 for the ready styles and their names, and D-192 for the
+quotes of the lists and for what reads as a phone number. A reading on
 the Mac settles them.

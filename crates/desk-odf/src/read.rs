@@ -1714,7 +1714,8 @@ impl SpanBuilder {
                 "a" => {
                     let outer = self.link.take();
                     self.link = e.attr(XLINK, "href").map(str::to_owned);
-                    self.content(e, style);
+                    // LibreOffice gives the look of a link here.
+                    self.content(e, e.attr(TEXT, "style-name").or(style));
                     self.link = outer;
                     return;
                 }

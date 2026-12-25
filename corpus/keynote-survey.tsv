@@ -105,12 +105,12 @@ KS-0068	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	KTXT-09 S161	map
 KS-0069	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
 KS-0070	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
 KS-0071	Edit	Spelling and Grammar > Correct Spelling Automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
-KS-0072	Edit	Substitutions > Show Substitutions	-	In	KTXT-10 S075	mapped	C3	-	planned	rule	-	-
-KS-0073	Edit	Substitutions > Smart Quotes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes, one switch for the two	planned	rule	-	-
-KS-0074	Edit	Substitutions > Smart Dashes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes, one switch for the two	planned	rule	-	-
-KS-0075	Edit	Substitutions > Smart Web and Email Links	-	In	KLNK-02 KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	planned	rule	-	-
-KS-0076	Edit	Substitutions > Smart Phone Number Links	-	In	KXVI-31 S162 S202	added	C3	-	planned	rule	-	-
-KS-0077	Edit	Substitutions > Text Replacement	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	planned	rule	-	-
+KS-0072	Edit	Substitutions > Show Substitutions	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	moved	test	-	The window of macOS has the switches and the table, which are in Preferences
+KS-0073	Edit	Substitutions > Smart Quotes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes	moved	test	-	A switch of its own. Only in Preferences
+KS-0074	Edit	Substitutions > Smart Dashes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Dashes	moved	test	-	A switch of its own. Only in Preferences
+KS-0075	Edit	Substitutions > Smart Web and Email Links	-	In	KLNK-02 KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Make Links of Web Pages and Emails	moved	test	-	Only in Preferences
+KS-0076	Edit	Substitutions > Smart Phone Number Links	-	In	KXVI-31 S162 S202	added	C3	Preferences > Auto-Correction > Make Links of Phone Numbers	moved	test	-	Only in Preferences. B-125-text-panes AC-56
+KS-0077	Edit	Substitutions > Text Replacement	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	moved	test	-	Only in Preferences
 KS-0078	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	KTXT-02 S068	mapped	C3	Context menu of the text and Search Commands	same	test	-	-
 KS-0079	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	The accessibility list has them; the open menu shows them with a language of the kind in the system
 KS-0080	Edit	Speech > Start Speaking, Stop Speaking	Option-Shift-Cmd-S	NA	S185	-	-	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads Desk (KGNM-04)
@@ -747,16 +747,16 @@ KS-0710	Settings: Rulers	Alignment Guides: Use haptic feedback when snapping to 
 KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	S1	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0712	Settings: Remote	Keynote Remote: Enable, and the list of the paired devices (iPhone, iPad, Apple Watch)	-	In	KAPR-12 S153	mapped	S4	-	planned	rule	-	The app of the remote is of Apple; S153 keeps a remote over the local network
 KS-0713	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
-KS-0714	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	planned	rule	-	-
+KS-0714	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Capitalize Words Automatically	same	test	-	-
 KS-0715	Settings: Auto-Correction	Spelling: Ignored Words…	-	In	KTXT-09 S161	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
-KS-0716	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	KTXT-04 KTXT-10 S091	mapped	C3	Preferences > Editing > Automatically Detect Lists	planned	rule	-	-
-KS-0717	Settings: Auto-Correction	Formatting: Automatically detect web and email links	-	In	KLNK-02 KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	planned	rule	-	-
-KS-0718	Settings: Auto-Correction	Formatting: Automatically detect phone number links	-	In	KXVI-31 S162 S202	added	C3	-	planned	rule	-	-
-KS-0719	Settings: Auto-Correction	Formatting: Automatically apply link style	-	In	KLNK-08 S202	mapped	C3	-	planned	rule	-	-
-KS-0720	Settings: Auto-Correction	Formatting: Superscript numerical suffixes	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Superscript Numerical Suffixes	planned	rule	-	-
-KS-0721	Settings: Auto-Correction	Formatting: Format fractions automatically	-	In	KXVI-25 S073	added	C3	Preferences > Auto-Correction > Format Fractions Automatically	planned	rule	-	-
-KS-0722	Settings: Auto-Correction	Formatting: Use smart quotes and dashes, with the menus Double quotes and Single quotes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes, Double Quotes, Single Quotes	planned	rule	-	-
-KS-0723	Settings: Auto-Correction	Replacement: Symbol and text substitution, a table of Replace and With, with + and −	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	planned	rule	-	-
+KS-0716	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	KTXT-04 KTXT-10 S091	mapped	C3	Preferences > Auto-Correction > Automatically Detect Lists	same	test	-	-
+KS-0717	Settings: Auto-Correction	Formatting: Automatically detect web and email links	-	In	KLNK-02 KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Make Links of Web Pages and Emails	same	test	-	-
+KS-0718	Settings: Auto-Correction	Formatting: Automatically detect phone number links	-	In	KXVI-31 S162 S202	added	C3	Preferences > Auto-Correction > Make Links of Phone Numbers	same	test	-	B-125-text-panes AC-56
+KS-0719	Settings: Auto-Correction	Formatting: Automatically apply link style	-	In	KLNK-08 S202	mapped	C3	Preferences > Auto-Correction > Apply Link Style	same	test	-	B-125-text-panes AC-57
+KS-0720	Settings: Auto-Correction	Formatting: Superscript numerical suffixes	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Superscript Numerical Suffixes	same	test	-	-
+KS-0721	Settings: Auto-Correction	Formatting: Format fractions automatically	-	In	KXVI-25 S073	added	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
+KS-0722	Settings: Auto-Correction	Formatting: Use smart quotes and dashes, with the menus Double quotes and Single quotes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes, Use Smart Dashes, Double Quotes, Single Quotes	same	test	-	The list of the eight styles was not recorded in the reading (D-192)
+KS-0723	Settings: Auto-Correction	Replacement: Symbol and text substitution, a table of Replace and With, with + and −	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	same	test	-	-
 KS-0724	Settings: what Desk Slides shows	Keynote has no setting for the invisibles, the word and page count, the screen view, the default font, the links to the web or the tables that push objects aside	-	In	KGNM-10 S015	mapped	S4	Preferences of Desk Slides: the pages and rows of Desk Writer, with Show Word and Page Count, Open New Documents in Screen View, Invisibles Color, Default Font and Move Objects Aside as Tables Grow	differs	screen	B-153	The Preferences of Desk Slides are those of Desk Writer; none of the settings of the slideshow, of the remote or of new presentations is there
 KS-0725	Slideshow: in a window	Play > In Window opens two windows: the slideshow, where the slide fills the window with no controls, and Presenter Display	-	In	KXVI-64 S148	added	S4	The menu of the Play button > Play in a Window, inactive	planned	rule	-	-
 KS-0726	Slideshow: in a window	The Presenter Display window has a bar with Show slide navigator and the display options: Current Slide, Next Slide, Show Animations and Video	-	In	KAPR-08 KXVI-64 S148 S149	added	S4	-	planned	rule	-	-
@@ -976,9 +976,9 @@ KS-0939	Guide: text	Use a keyboard shortcut to apply a style	-	In	KXVI-20 S084	a
 KS-0940	Guide: text	Adjust character spacing	-	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Character Spacing	same	test	-	-
 KS-0941	Guide: text	Add drop caps	-	In	KXVI-24 S072	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 KS-0942	Guide: text	Raise and lower characters and text	-	In	KTXT-02 S069	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	same	test	-	-
-KS-0943	Guide: text	Format fractions automatically	-	In	KXVI-25 S073	added	C3	-	planned	rule	-	-
+KS-0943	Guide: text	Format fractions automatically	-	In	KXVI-25 S073	added	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
 KS-0944	Guide: text	Create and use character styles	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	same	test	-	B-125 AC-39 and AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface
-KS-0945	Guide: text	Format dashes and quotation marks	-	In	KTXT-10 S074	mapped	C3	-	planned	rule	-	-
+KS-0945	Guide: text	Format dashes and quotation marks	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes, Use Smart Dashes, Double Quotes, Single Quotes	same	test	-	B-125-text-panes AC-55
 KS-0946	Guide: text	Format Chinese, Japanese, or Korean text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
 KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops > Add Tab Stop	same	test	-	B-125-text-panes AC-10
 KS-0948	Guide: text	Align text; Adjust line spacing	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment and Spacing	same	test	-	B-125-text-panes AC-4
@@ -1028,7 +1028,7 @@ KS-0991	Guide: presenting	Record presentations	-	In	KOBJ-08 S117	mapped	S2	-	pla
 KS-0992	Guide: review	Check spelling	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
 KS-0993	Guide: review	Look up words	-	Out	S164	-	-	-	out	rule	-	-
 KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	The bar of Find & Replace; Search Results in the sidebar	same	test	-	-
-KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	-	planned	rule	-	-
+KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	same	test	-	-
 KS-0996	Guide: review	Set author name and comment color	-	In	KXVI-13 S159	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 KS-0997	Guide: review	Highlight text	-	In	KXVI-14 S160	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
 KS-0998	Guide: review	Add and print comments	-	In	KSLD-14 KXVI-12 S158	added	C3	Insert > Comment and Shift+Ctrl+K: on a cell, an object, the text of a box, or, with nothing selected, on the slide itself; Add Comment of the menu of a slide does too	same	test	-	The box of 240 by 140 points is in the middle, read on the Mac on 24 December 2026 (D-168). Printing them comes in S5 (S166)

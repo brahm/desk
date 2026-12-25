@@ -99,18 +99,18 @@ NS-0065	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	NOBJ-07 T177	map
 NS-0066	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-0067	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-0068	Edit	Spelling and Grammar > Correct Spelling Automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	moved	screen	B-138	Only in Preferences; the cells take no text yet
-NS-0069	Edit	Substitutions > Show Substitutions	-	In	NOBJ-07 T145	mapped	C3	-	planned	rule	-	-
-NS-0070	Edit	Substitutions > Smart Quotes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes	differs	screen	B-139	One switch for quotes and dashes together; the menu of Numbers turns each off alone (the same gap as in Desk Writer, B-126)
-NS-0071	Edit	Substitutions > Smart Dashes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes	differs	screen	B-139	See Smart Quotes
-NS-0072	Edit	Substitutions > Smart Web and Email Links	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	moved	screen	B-139	Only in Preferences
-NS-0073	Edit	Substitutions > Smart Phone Number Links	-	In	NXVI-66 T154	added	C3	-	planned	rule	-	-
-NS-0074	Edit	Substitutions > Text Replacement	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	moved	screen	B-139	Only in Preferences
+NS-0069	Edit	Substitutions > Show Substitutions	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	moved	test	-	The window of macOS has the switches and the table, which are in Preferences
+NS-0070	Edit	Substitutions > Smart Quotes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes	moved	test	-	A switch of its own. Only in Preferences
+NS-0071	Edit	Substitutions > Smart Dashes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Dashes	moved	test	-	A switch of its own. Only in Preferences
+NS-0072	Edit	Substitutions > Smart Web and Email Links	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	moved	screen	-	Only in Preferences
+NS-0073	Edit	Substitutions > Smart Phone Number Links	-	In	NXVI-66 T154	added	C3	Preferences > Auto-Correction > Make Links of Phone Numbers	moved	test	-	Only in Preferences. B-125-text-panes AC-56
+NS-0074	Edit	Substitutions > Text Replacement	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	moved	screen	-	Only in Preferences
 NS-0075	Edit	Transformations > Make Upper Case, Make Lower Case, Capitalize	-	In	NOBJ-03 T135	mapped	C3	Context menu of the text and Search Commands	same	test	-	-
 NS-0076	Edit	Transformations > Rotate to Horizontal, Full Width Characters	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: the two show at the end of the submenu at once, with Numbers open. Full Width Characters is on with text selected and turns its letters and spaces into their full-width forms; it is off when the selection is full width already, and only Undo takes it back. Rotate to Horizontal is on with characters of a vertical text selected, sets them upright side by side in the line, and is off once applied
 NS-0077	Edit	Speech > Start Speaking, Stop Speaking	-	NA	T185	-	-	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads the text
 NS-0078	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	-	-	n/a	rule	-	Submenu of macOS
 NS-0079	Edit	Start Dictation…	-	Out	T150	-	-	-	out	rule	-	-
-NS-0080	Edit	Emoji & Symbols	Globe	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
+NS-0080	Edit	Emoji & Symbols	Globe	In	NOBJ-07 T146	mapped	C3	Ctrl+., and Special Characters in Search Commands	same	test	-	The chooser of GNOME (D-005)
 NS-0081	Insert	Sheet	Shift-Cmd-N	In	NTAB-02 T038	mapped	T1	Insert > Sheet; the + of the bottom bar > Blank Sheet	differs	screen	B-136	No key: Shift+Ctrl+N is a new window in GNOME (D-022), and the list of shortcuts names no other key for a sheet
 NS-0082	Insert	Line Break	-	In	NCEL-02 T140	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
 NS-0083	Insert	Column Break	-	In	NVMI-03 T142	mapped	C3	Search Commands > Column Break	moved	test	-	B-125-text-panes AC-22; the mockup of the Insert menu does not draw it
@@ -698,7 +698,7 @@ NS-0642	Settings: General	Editing: Show suggestions when editing table cells	-	I
 NS-0643	Settings: General	Editing: Curves default to Bézier	-	In	NXVI-74 T161	added	C2	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
 NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-10 T108	mapped	C4	-	absent	screen	B-137	No such switch in the Preferences
 NS-0645	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	T165	-	-	-	out	rule	-	Online
-NS-0646	Settings: General	Adding Media: Optimize media for iPhone and iPad; Optimize media for older devices	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	moved	presence	B-139	One switch in Desk
+NS-0646	Settings: General	Adding Media: Optimize media for iPhone and iPad; Optimize media for older devices	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	moved	presence	-	One switch in Desk
 NS-0647	Settings: General	Touch ID: Use Touch ID to open spreadsheets with a password	-	NA	T028	-	-	-	n/a	rule	-	Hardware of Apple (D-005); the keyring of GNOME can keep the password (T028)
 NS-0648	Settings: General	Author: the name used in comments	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author	same	presence	B-144	-
 NS-0649	Settings: General	Text Size of comments: 12, 13, 14, 15, 16, 18, 22, 24, 28 points	-	In	NCEL-11 T174	mapped	C3	Preferences > General > Comments and Changes > Text Size	same	test	-	The shared Preferences, as in Desk Writer (D-083)
@@ -713,14 +713,14 @@ NS-0657	Settings: Rulers	Preferences of Desk with no match in Numbers: Show Unit
 NS-0658	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	same	presence	B-144	-
 NS-0659	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	same	presence	B-144	-
 NS-0660	Settings: Auto-Correction	Spelling: Ignored Words…, a sheet with the list of words, + and −	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
-NS-0661	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	NOBJ-04 T141	mapped	C3	-	absent	screen	B-139	No such switch in the Preferences
+NS-0661	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	NOBJ-04 T141	mapped	C3	Preferences > Auto-Correction > Automatically Detect Lists	same	test	-	-
 NS-0662	Settings: Auto-Correction	Formatting: Automatically add links to webpages and emails	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	same	test	-	-
-NS-0663	Settings: Auto-Correction	Formatting: Automatically add links to phone numbers	-	In	NXVI-66 T154	added	C3	-	absent	screen	B-139	No such switch (the same gap as in Desk Writer, B-128)
-NS-0664	Settings: Auto-Correction	Formatting: Automatically apply link style	-	In	NOBJ-06 T154	mapped	C3	-	absent	screen	B-139	No such switch (the same gap as in Desk Writer, B-128)
+NS-0663	Settings: Auto-Correction	Formatting: Automatically add links to phone numbers	-	In	NXVI-66 T154	added	C3	Preferences > Auto-Correction > Make Links of Phone Numbers	same	test	-	B-125-text-panes AC-56
+NS-0664	Settings: Auto-Correction	Formatting: Automatically apply link style	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Apply Link Style	same	test	-	B-125-text-panes AC-57
 NS-0665	Settings: Auto-Correction	Formatting: Superscript numerical suffixes	-	In	NOBJ-07 T136	mapped	C3	Preferences > Auto-Correction > Superscript Numerical Suffixes	same	test	-	-
 NS-0666	Settings: Auto-Correction	Formatting: Automatically format fractions	-	In	NOBJ-07 T143	mapped	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
-NS-0667	Settings: Auto-Correction	Formatting: Use smart quotes and dashes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Dashes	same	test	-	-
-NS-0668	Settings: Auto-Correction	Formatting: Double Quotes menu with eight styles; Single Quotes menu with eight styles	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Double Quotes, Single Quotes	differs	code	B-139	Desk Writer has six styles for the eight of iWork (B-125); the menus of Desk Tables are the same
+NS-0667	Settings: Auto-Correction	Formatting: Use smart quotes and dashes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes and Use Smart Dashes	same	test	-	Two switches, as the menu of Numbers has
+NS-0668	Settings: Auto-Correction	Formatting: Double Quotes menu with eight styles; Single Quotes menu with eight styles	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Double Quotes, Single Quotes	same	test	-	The list of the eight styles was not recorded in the reading (D-192)
 NS-0669	Settings: Auto-Correction	Replacement: Symbol and text substitution, with the table Replace and With, + and −	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution	same	test	-	-
 NS-0670	Settings: Auto-Correction	Preferences of Desk with no match in the settings of Numbers: Show Document Warnings, Links to the Web, Include Preview in Document	-	In	NINT-15 NGNM-05 T013 T018	mapped	C1 B1	Preferences > Window	by decision	rule	-	They follow the GNOME rows of the matrix (NGNM-05) and the choices of Desk Writer
 NS-0671	Organize sidebar	Three tabs with a table selected: Categories, Sort, Filter	-	In	NINT-09 NTAB-24 T005 T009	mapped	B1 T3	Inspector > Data, with the tabs Sort, Filter and Categories, all inactive	moved	screen	B-138	A tab of the Inspector in Desk, not a sidebar of its own; the order of the tabs differs
@@ -1253,7 +1253,7 @@ NS-1736	Link popover	Webpage: Address; Open Link	-	In	NOBJ-06 NXVI-65 T154	added
 NS-1737	Link popover	Email: To; Subject, optional; Compose Email	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: To, Subject, and Follow Link
 NS-1738	Link popover	Phone Number: Number; Call	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Phone Number, and Follow Link
 NS-1739	Link popover	Sheet: the Sheet menu, with the sheets of the spreadsheet; Go to Sheet	-	In	NOBJ-06 NXVI-65 T154	added	C3	Link pane	same	test	-	Read on the Mac on 17 December. In the Link pane: Sheet, with the sheets by name, and Follow Link
-NS-1740	Link popover	A text link takes the character style Link, underlined	-	In	NOBJ-06 NXVI-58 T139 T154	added	C3	-	planned	rule	-	Read on the Mac on 17 December
+NS-1740	Link popover	A text link takes the character style Link, underlined	-	In	NOBJ-06 NXVI-58 T139 T154	added	C3	Preferences > Auto-Correction > Apply Link Style	same	test	-	Read on the Mac on 17 December. B-125-text-panes AC-57. The text of a cell with a link takes it with B-324 (C4)
 NS-1187	Comments	Insert > Comment opens a balloon beside the cell: the name of the author in the colour of the author, the text and Done	-	In	NCEL-11 T092 T174	mapped	C3	The balloon beside it: the name of the author in their color, the text, Cancel and Done	same	test	-	-
 NS-1188	Comments	The cell with a comment has a marker at its corner	-	In	NCEL-11 T092 T174	mapped	C3	A triangle at the top right corner, in the color of the author	same	test	-	D-151
 NS-1189	Comments	The balloon of a saved comment: author; the time, with the menu Edit Comment and Delete Comment; the text; Reply; Delete; previous and next arrows	-	In	NCEL-11 T092 T174	mapped	C3	The author, the time, Edit Comment and Delete Comment, the text, Reply, and the two arrows	same	test	-	Edit and delete are two buttons and not a menu of the time, as in Desk Writer (PS-2055)
@@ -1387,7 +1387,7 @@ NS-1313	Guide: charts	Add a chart border and background	-	In	NXVI-49 T131	added	
 NS-1314	Guide: charts	Use chart styles	-	In	NMOD-03 NXVI-48 T127	added	C5	-	planned	rule	-	-
 NS-1315	Guide: text	Select text; Add text; Copy and paste text	-	In	NOBJ-01 NOBJ-02 T132	mapped	C3	A text box, its keys, and copy and paste in it	same	test	-	B-169 AC-27, AC-30
 NS-1316	Guide: text	Use dictation to enter text	-	Out	T150	-	-	-	out	rule	-	-
-NS-1317	Guide: text	Use accents and special characters	-	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
+NS-1317	Guide: text	Use accents and special characters	-	In	NOBJ-07 T146	mapped	C3	Ctrl+., and Special Characters in Search Commands	same	test	-	The chooser of GNOME, and the keyboard for accents (D-005)
 NS-1318	Guide: text	Format a spreadsheet for another language	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
 NS-1319	Guide: text	Use phonetic guides	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	-
 NS-1320	Guide: text	Use bidirectional text	-	In	NGNM-08 T148	mapped	C3	-	planned	rule	-	-
@@ -1401,7 +1401,7 @@ NS-1327	Guide: text	Add drop caps	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap
 NS-1328	Guide: text	Raise and lower characters and text	-	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	same	test	-	-
 NS-1329	Guide: text	Format fractions automatically	-	In	NOBJ-07 T143	mapped	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
 NS-1330	Guide: text	Create and use character styles	-	In	NXVI-58 T139	added	C3	Text tab > Font > Character Style	same	test	-	B-125 AC-39 and AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface
-NS-1331	Guide: text	Format dashes and quotation marks	-	In	NOBJ-07 T144	mapped	C3	-	planned	rule	-	-
+NS-1331	Guide: text	Format dashes and quotation marks	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes, Use Smart Dashes, Double Quotes, Single Quotes	same	test	-	B-125-text-panes AC-55
 NS-1332	Guide: text	Format Chinese, Japanese, or Korean text	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	-
 NS-1333	Guide: text	Set tab stops; Align text; Adjust line spacing	-	In	NOBJ-03 NCEL-02 T140	mapped	C3	-	planned	rule	-	-
 NS-1334	Guide: text	Format text into columns	-	In	NOBJ-02 NVMI-03 T142	mapped	C3	-	planned	rule	-	-
@@ -1431,7 +1431,7 @@ NS-1357	Guide: objects	Add a caption or title	-	In	NXVI-76 T168	added	C2	Title, 
 NS-1358	Guide: objects	Use object styles	-	In	NXVI-77 T169	added	C2	Object Styles: six a page on two pages, with dots, the button New Style from Selection after the last, and a menu for each	same	test	-	B-125 AC-48 to AC-53: s086_t169_b300_a_style_of_a_shape_sets_its_text and s086_t169_b300_samples_move_and_an_image_makes_a_style
 NS-1359	Guide: review and files	Look up words	-	Out	T178	-	-	-	out	rule	-	-
 NS-1360	Guide: review and files	Find and replace text	-	In	NOBJ-08 NFOR-15 T173	mapped	C3	The bar of Find & Replace; Search Results in the sidebar	same	test	-	-
-NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	mapped	C3	-	planned	rule	-	-
+NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	same	test	-	-
 NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
 NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 NS-1364	Guide: review and files	Highlight text	-	In	NXVI-62 T143	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
@@ -1557,7 +1557,7 @@ NS-1483	Keys: Formatting text	Decrease the indent level of a block of text or a 
 NS-1484	Keys: Formatting text	Increase the indent level of a block of text or a list item	Cmd-]	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1485	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	NOBJ-04 T141	mapped	C3	Shift+Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
 NS-1486	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	NOBJ-04 T141	mapped	C3	Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
-NS-1487	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
+NS-1487	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Add Link…; Ctrl+K	same	test	-	B-169 AC-13
 NS-1488	Keys: Formatting text	Cut the selection	Cmd-X	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1489	Keys: Formatting text	Copy the selection	Cmd-C	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1490	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects

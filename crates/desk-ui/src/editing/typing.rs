@@ -138,7 +138,7 @@ impl TextEditor {
                         quoted = preferences.quotes.smart_quote(before, c).to_string();
                         quoted.as_str()
                     }
-                    Some(c) if preferences.smart_quotes && desk_model::smart_dash(before, c) => {
+                    Some(c) if preferences.smart_dashes && desk_model::smart_dash(before, c) => {
                         let hyphen = desk_model::Position::new(at.paragraph, at.offset - 1);
                         at = edit.delete(hyphen, at)?;
                         "\u{2014}"
@@ -153,9 +153,8 @@ impl TextEditor {
                 // (TXT-07).
                 if let Some(c) = typed
                     && c.is_whitespace()
-                    && preferences.detect_links
                 {
-                    detect_link(edit, at)?;
+                    detect_link(edit, at, &preferences)?;
                 }
                 // The corrections of the word come after, as an action of
                 // their own (PXV-07).
@@ -300,9 +299,7 @@ impl TextEditor {
                     }
                 }
                 let mut at = if start == end {
-                    if preferences.detect_links {
-                        detect_link(edit, from)?;
-                    }
+                    detect_link(edit, from, &preferences)?;
                     from
                 } else {
                     edit.delete(from, to)?

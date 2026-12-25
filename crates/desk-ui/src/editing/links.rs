@@ -110,25 +110,127 @@ pub fn typed_address(before: &str) -> Option<(std::ops::Range<usize>, String)> {
     Some((from..from + address.len(), link_target(address)))
 }
 
-/// Makes the address that ends before `at` a link, unless its text links
-/// somewhere already (TXT-07).
+/// The phone number that the text before the cursor ends with, as
+/// [`typed_address`] gives an address (NS-0663): its groups of digits, with
+/// what stands between them. A number of the whole world starts with "+". Any
+/// other has an area code between parentheses, or ends in a group of four
+/// digits after one of three to five, or starts with zero and goes in pairs,
+/// as in France. Dates, years and amounts are not phone numbers.
+pub fn typed_phone(before: &str) -> Option<(std::ops::Range<usize>, String)> {
+    let part = |c: char| {
+        c.is_ascii_digit() || matches!(c, '+' | '(' | ')' | '-' | '.' | '/' | ' ' | '\u{a0}')
+    };
+    let end = before
+        .trim_end_matches(|c: char| !c.is_alphanumeric() && !c.is_whitespace())
+        .len();
+    if !before[..end].ends_with(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let from = before[..end]
+        .char_indices()
+        .rev()
+        // Longer than any number with its marks.
+        .take(40)
+        .take_while(|(_, c)| part(*c))
+        .last()?
+        .0;
+    // After another number, only one that starts as no group does is apart
+    // from it: a card has groups of four digits too.
+    let digit = |c: char| c.is_ascii_digit();
+    let starts = before[from..end].char_indices().filter(|&(i, c)| {
+        let beside = |b: char| b.is_alphanumeric() || "_$€£#+(-./".contains(b);
+        let first = digit(c) && !before[from..from + i].contains(digit);
+        (first || matches!(c, '+' | '(' | '0')) && !before[..from + i].ends_with(beside)
+    });
+    let start = starts
+        .map(|(i, _)| from + i)
+        .find(|&i| is_phone(&before[i..end]))?;
+    let number = &before[start..end];
+    let link = crate::links::Target::Phone(number.replace('\u{a0}', " ")).link();
+    Some((start..end, link))
+}
+
+/// Whether a text of digits and marks is written as a phone number.
+fn is_phone(text: &str) -> bool {
+    let groups: Vec<&str> = text
+        .split(|c: char| !c.is_ascii_digit())
+        .filter(|g| !g.is_empty())
+        .collect();
+    let digits: usize = groups.iter().map(|g| g.len()).sum();
+    let year = |g: &&str| g.len() == 4 && matches!(&g[..2], "19" | "20");
+    if text.starts_with('+') {
+        return (8..=15).contains(&digits);
+    }
+    if text.contains('/') || !(7..=13).contains(&digits) || groups.iter().all(year) {
+        return false;
+    }
+    if text.starts_with('(') {
+        return groups.len() > 1;
+    }
+    // With a point alone between two groups, it is a number with decimals.
+    if groups.len() == 2 && !text.contains(['-', ' ', '\u{a0}']) {
+        return false;
+    }
+    let pairs = text.starts_with('0') && groups.iter().all(|g| g.len() == 2);
+    let ends = match groups.as_slice() {
+        [.., a, b] => b.len() == 4 && (3..=5).contains(&a.len()),
+        _ => false,
+    };
+    pairs || ends
+}
+
+/// The address or the phone number that the text before the cursor ends
+/// with, by what the preferences make links of.
+pub(super) fn typed_link(
+    before: &str,
+    preferences: &crate::preferences::Preferences,
+) -> Option<(std::ops::Range<usize>, String)> {
+    let address = || preferences.detect_links.then(|| typed_address(before))?;
+    let phone = || preferences.detect_phones.then(|| typed_phone(before))?;
+    address().or_else(phone)
+}
+
+/// Links text to a place, with the look of a link when the preferences give
+/// it (NS-0664).
+fn link_text(
+    edit: &mut desk_model::Edit,
+    from: desk_model::Position,
+    to: desk_model::Position,
+    link: Arc<str>,
+) -> Result<(), ModelError> {
+    if crate::preferences::get().link_style {
+        edit.set_link_with_look(from, to, &link)
+    } else {
+        edit.set_link(from, to, Some(link))
+    }
+}
+
+/// Makes the address or the phone number that ends before `at` a link,
+/// unless its text links somewhere already (TXT-07). A phone number typed on
+/// after a space links whole.
 pub(super) fn detect_link(
     edit: &mut desk_model::Edit,
     at: desk_model::Position,
+    preferences: &crate::preferences::Preferences,
 ) -> Result<(), ModelError> {
     let paragraph = edit.document().paragraph(at.paragraph)?;
     let text = paragraph.text();
-    let Some((range, target)) = typed_address(text.get(..at.offset).unwrap_or_default()) else {
+    let before = text.get(..at.offset).unwrap_or_default();
+    let Some((range, target)) = typed_link(before, preferences) else {
         return Ok(());
     };
+    // The start of a number that was typed until now links already.
     let (_, attrs) = paragraph.format_at(range.start + 1);
-    if attrs.link.is_some() {
+    if attrs.link.flatten().is_some_and(|link| {
+        !(target.starts_with("tel:") && target.starts_with(&*link) && target.len() > link.len())
+    }) {
         return Ok(());
     }
-    edit.set_link(
+    link_text(
+        edit,
         desk_model::Position::new(at.paragraph, range.start),
         desk_model::Position::new(at.paragraph, range.end),
-        Some(Arc::from(target)),
+        Arc::from(target),
     )
 }
 
@@ -363,12 +465,15 @@ impl TextEditor {
             // After the first letter of the old text, whose format it takes.
             let at = |edit: &desk_model::Edit, offset| at_spot(edit.document(), spot(offset));
             let after = range.start + first.len_utf8();
+            let look = edit.document().run_at(at(edit, range.start)?)?.0;
             edit.insert_text(at(edit, after)?, &text)?;
             edit.delete(at(edit, after + len)?, at(edit, range.end + len)?)?;
             edit.delete(at(edit, range.start)?, at(edit, after)?)?;
-            // Of a link of one letter, the text is typed past its end.
+            // Of a link of one letter, the text is typed past its end, with
+            // no link and without the look of one.
             let (from, to) = (at(edit, range.start)?, at(edit, range.start + len)?);
-            edit.set_link(from, to, Some(link))
+            edit.set_link(from, to, Some(link))?;
+            edit.set_character_style(from, to, look)
         });
         self.select(Selection {
             anchor: spot(range.start),
@@ -463,7 +568,7 @@ impl TextEditor {
                 let document = edit.document();
                 let from = at_spot(document, start)?;
                 let to = at_spot(document, end)?;
-                edit.set_link(from, to, Some(link.into()))
+                link_text(edit, from, to, link.into())
             });
             return;
         }
@@ -478,7 +583,7 @@ impl TextEditor {
                 if let Some(attrs) = pending {
                     edit.set_character_attrs(at, after, &attrs.without_field())?;
                 }
-                edit.set_link(at, after, Some(text.into()))?;
+                link_text(edit, at, after, text.into())?;
                 Ok(Spot::of(edit.document(), after))
             })
         };
@@ -516,7 +621,10 @@ impl TextEditor {
             let document = edit.document();
             let from = at_spot(document, from)?;
             let to = at_spot(document, to)?;
-            edit.set_link(from, to, link)
+            match link {
+                Some(link) => link_text(edit, from, to, link),
+                None => edit.set_link(from, to, None),
+            }
         });
     }
 
@@ -619,7 +727,7 @@ impl TextEditor {
             let document = edit.document();
             let from = at_spot(document, from)?;
             let to = at_spot(document, to)?;
-            edit.set_link(from, to, Some(link))
+            link_text(edit, from, to, link)
         });
     }
 
@@ -1031,6 +1139,41 @@ mod tests {
     use super::*;
 
     #[test]
+    fn ns_0663_typed_phone_numbers_become_links() {
+        let phone = |text: &str| {
+            let found = typed_phone(text)?;
+            Some((text[found.0].to_owned(), found.1))
+        };
+        let is = |text: &str, number: &str, link: &str| {
+            let found = Some((number.to_owned(), format!("tel:{link}")));
+            assert_eq!(phone(text), found, "{text}");
+        };
+        is("Call (11) 3456-7890", "(11) 3456-7890", "(11)3456-7890");
+        is("+55 11 98765-4321.", "+55 11 98765-4321", "+551198765-4321");
+        is("555-0100", "555-0100", "555-0100");
+        is("(408) 996-1010)", "(408) 996-1010", "(408)996-1010");
+        is("408.996.1010", "408.996.1010", "408.996.1010");
+        is("em 2026 01 23 45 67 89", "01 23 45 67 89", "0123456789");
+        for text in [
+            "",
+            "555-0100 ",
+            "25/12/2026",
+            "25-12-2026",
+            "2026-12-25",
+            "1990-2025",
+            "10 000 000",
+            "1234.5678",
+            "5550100",
+            "ISBN 978-0-306-40615-7",
+            "4111 1111 1111 1111",
+            "$555-0100",
+            "555-0100a",
+        ] {
+            assert_eq!(phone(text), None, "{text}");
+        }
+    }
+
+    #[test]
     fn txt_07_typed_addresses_become_links() {
         fn found(text: &str) -> Option<(&str, String)> {
             typed_address(text).map(|(r, t)| (&text[r], t))
@@ -1056,12 +1199,13 @@ mod tests {
         }
         // In the text, the address before the cursor takes the link,
         // unless it links somewhere already.
+        let preferences = crate::preferences::Preferences::default();
         let mut editor = Editor::new(Document::new_word_processing());
         let start = editor.document().start();
         editor
             .edit("Typing", |edit| {
                 let end = edit.insert_text(start, "Go to www.gnome.org")?;
-                detect_link(edit, end)
+                detect_link(edit, end, &preferences)
             })
             .unwrap();
         let document = editor.document();
@@ -1074,7 +1218,7 @@ mod tests {
                 let id = edit.document().body().get(0).unwrap().id();
                 let at = desk_model::Position::new(id, 19);
                 edit.set_link(start, at, Some(Arc::from("#Elsewhere")))?;
-                detect_link(edit, at)
+                detect_link(edit, at, &preferences)
             })
             .unwrap();
         let (link, _) = link_at(editor.document(), Spot::new(0, 8)).unwrap();

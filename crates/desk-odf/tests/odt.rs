@@ -710,6 +710,18 @@ fn white_space_collapses_as_odf_says() {
     );
 }
 
+/// B-125-text-panes AC-58: LibreOffice names the look of a link in the link.
+#[test]
+fn est_25_a_link_gives_its_style_to_its_text() {
+    let link = "<text:p>See <text:a xlink:href=\"https://a.org\" \
+                text:style-name=\"Internet_20_link\">the <text:span \
+                text:style-name=\"T1\">site</text:span></text:a></text:p>";
+    let document = read_streams(&content(link), None, None).unwrap();
+    let spans = &document.body[0].spans;
+    let styles: Vec<_> = spans.iter().map(|s| s.style.as_deref()).collect();
+    assert_eq!(styles, [None, Some("Internet_20_link"), Some("T1")]);
+}
+
 #[test]
 fn lists_sections_and_tables_give_their_paragraphs() {
     let document = read_streams(

@@ -280,31 +280,40 @@ impl Paragraph {
         Ok(out)
     }
 
+    /// The run that text typed at an offset takes its formatting from, and
+    /// where it starts: that of the character before it, or the first.
+    pub(crate) fn run_for(&self, offset: usize) -> Option<(usize, &Run)> {
+        let mut start = 0;
+        for run in &*self.runs {
+            let end = start + run.len();
+            if offset <= end && (offset > start || start == 0) {
+                return Some((start, run));
+            }
+            start = end;
+        }
+        None
+    }
+
     /// The formatting that text typed at an offset takes: that of the
     /// character before it, or of the first character at the start, but
     /// never its field. Text typed inside a link, a bookmark, a reading or
     /// a comment joins it; at its ends it does not.
     pub fn format_at(&self, offset: usize) -> (Option<StyleId>, CharAttrs) {
-        let mut start = 0;
-        for run in &*self.runs {
-            let end = start + run.len();
-            if offset <= end && (offset > start || start == 0) {
-                let mut attrs = run.attrs.without_field();
-                if start < offset && offset < end && run.attrs.field.is_none() {
-                    attrs.link = run.attrs.link.clone();
-                    attrs.bookmark = run.attrs.bookmark.clone();
-                    attrs.ruby = run.attrs.ruby.clone();
-                    attrs.comments = run.attrs.comments.clone();
-                }
-                // The mark of a note is raised, and the text beside it not.
-                if let Some(Some(crate::Field::NoteMark { .. })) = run.attrs.field {
-                    attrs.baseline = None;
-                }
-                return (run.style, attrs);
-            }
-            start = end;
+        let Some((start, run)) = self.run_for(offset) else {
+            return (None, CharAttrs::default());
+        };
+        let mut attrs = run.attrs.without_field();
+        if start < offset && offset < start + run.len() && run.attrs.field.is_none() {
+            attrs.link = run.attrs.link.clone();
+            attrs.bookmark = run.attrs.bookmark.clone();
+            attrs.ruby = run.attrs.ruby.clone();
+            attrs.comments = run.attrs.comments.clone();
         }
-        (None, CharAttrs::default())
+        // The mark of a note is raised, and the text beside it not.
+        if let Some(Some(crate::Field::NoteMark { .. })) = run.attrs.field {
+            attrs.baseline = None;
+        }
+        (run.style, attrs)
     }
 
     /// Replaces a range of the text with runs, and returns the runs that

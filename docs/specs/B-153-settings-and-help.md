@@ -44,8 +44,8 @@ The Preferences dialog:
   Relative Spacing).
 - AC-4. Auto-Correction has Spelling (Correct Spelling Automatically,
   Capitalize Words Automatically, Ignored Words), Formatting (Use Smart
-  Quotes and Dashes, Double Quotes, Automatically Detect Lists, Make
-  Links of Web Pages and Emails, Make Links of Phone Numbers, Apply Link
+  Quotes, Use Smart Dashes, Double Quotes, Single Quotes, Automatically
+  Detect Lists, Make Links of Web Pages and Emails, Make Links of Phone Numbers, Apply Link
   Style, Superscript Numerical Suffixes) and Replacement (Symbol and Text
   Substitution, and Replacements on a subpage).
 - AC-5. The Slideshow page of Desk Slides has Playing (Scale Slideshow

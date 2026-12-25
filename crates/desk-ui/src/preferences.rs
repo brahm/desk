@@ -179,9 +179,11 @@ pub struct Preferences {
     /// Whether a paragraph that starts with "•", "-", "*", "+", "1.",
     /// "1)", "a." or "I." and a space becomes a list on Return (LST-01).
     pub automatic_lists: bool,
-    /// Whether straight quotes become curly ones, and two hyphens an em
-    /// dash, as they are typed (TXT-06, PXV-08).
+    /// Whether straight quotes become curly ones as they are typed (TXT-06,
+    /// PXV-08).
     pub smart_quotes: bool,
+    /// Whether two hyphens become an em dash as they are typed (TXT-06).
+    pub smart_dashes: bool,
     /// The quotes that smart quotes make, as Double Quotes and Single
     /// Quotes of Pages 15.4 choose them (PXV-08).
     pub quotes: QuoteStyle,
@@ -199,6 +201,11 @@ pub struct Preferences {
     /// (TXT-07, EST-25). As in Pages, it belongs to the computer, not to
     /// the document.
     pub detect_links: bool,
+    /// Whether phone numbers become links as they are typed (NS-0663).
+    pub detect_phones: bool,
+    /// Whether text that becomes a link takes the character style Link
+    /// (NS-0664).
+    pub link_style: bool,
     /// The zoom of a new window, in percent (INT-07): 125, as in Pages;
     /// [`AUTOMATIC_ZOOM`] for the zoom that fits the width of the window.
     pub zoom: u32,
@@ -336,12 +343,15 @@ impl Default for Preferences {
             vertical_ruler: false,
             automatic_lists: true,
             smart_quotes: true,
+            smart_dashes: true,
             quotes: QuoteStyle::default(),
             autocorrect: AutoCorrect::default(),
             check_spelling: true,
             proofread: false,
             accept_single_suggestion: false,
             detect_links: true,
+            detect_phones: false,
+            link_style: true,
             zoom: 125,
             invisibles_color: INVISIBLES_COLOR,
             show_counts: true,
@@ -454,6 +464,8 @@ impl Preferences {
         let editing = |key: &str, default: bool| file.boolean(EDITING, key).unwrap_or(default);
         out.automatic_lists = editing("automatic-lists", out.automatic_lists);
         out.smart_quotes = editing("smart-quotes", out.smart_quotes);
+        // One switch had both before.
+        out.smart_dashes = editing("smart-dashes", out.smart_quotes);
         let quotes = |key: &str, choices: &[Quotes], default: Quotes| {
             file.string(EDITING, key)
                 .ok()
@@ -467,6 +479,8 @@ impl Preferences {
         out.accept_single_suggestion =
             editing("accept-single-suggestion", out.accept_single_suggestion);
         out.detect_links = editing("detect-links", out.detect_links);
+        out.detect_phones = editing("detect-phones", out.detect_phones);
+        out.link_style = editing("link-style", out.link_style);
         if let Ok(zoom) = file.integer(RULERS, "zoom") {
             out.zoom = if zoom == AUTOMATIC_ZOOM as i32 {
                 AUTOMATIC_ZOOM
@@ -607,6 +621,7 @@ impl Preferences {
         file.set_boolean(RULERS, "vertical-ruler", self.vertical_ruler);
         file.set_boolean(EDITING, "automatic-lists", self.automatic_lists);
         file.set_boolean(EDITING, "smart-quotes", self.smart_quotes);
+        file.set_boolean(EDITING, "smart-dashes", self.smart_dashes);
         file.set_string(EDITING, "double-quotes", &self.quotes.double.sample());
         file.set_string(EDITING, "single-quotes", &self.quotes.single.sample());
         file.set_boolean(EDITING, "check-spelling", self.check_spelling);
@@ -617,6 +632,8 @@ impl Preferences {
             self.accept_single_suggestion,
         );
         file.set_boolean(EDITING, "detect-links", self.detect_links);
+        file.set_boolean(EDITING, "detect-phones", self.detect_phones);
+        file.set_boolean(EDITING, "link-style", self.link_style);
         file.set_integer(RULERS, "zoom", self.zoom as i32);
         file.set_string(
             WINDOW,
@@ -1297,10 +1314,16 @@ fn auto_correction_page(
     page.add(&spelling);
     let formatting = group(&tr("Formatting"));
     formatting.add(&switch(
-        &tr("Use Smart Quotes and Dashes"),
+        &tr("Use Smart Quotes"),
         "",
         current.smart_quotes,
         |p, on| p.smart_quotes = on,
+    ));
+    formatting.add(&switch(
+        &tr("Use Smart Dashes"),
+        "",
+        current.smart_dashes,
+        |p, on| p.smart_dashes = on,
     ));
     formatting.add(&quotes_row(
         &tr("Double Quotes"),
@@ -1326,9 +1349,18 @@ fn auto_correction_page(
         current.detect_links,
         |p, on| p.detect_links = on,
     ));
-    // TODO(B-239): the links of the text editor.
-    formatting.add(&later(&tr("Make Links of Phone Numbers"), false));
-    formatting.add(&later(&tr("Apply Link Style"), true));
+    formatting.add(&switch(
+        &tr("Make Links of Phone Numbers"),
+        "",
+        current.detect_phones,
+        |p, on| p.detect_phones = on,
+    ));
+    formatting.add(&switch(
+        &tr("Apply Link Style"),
+        "",
+        current.link_style,
+        |p, on| p.link_style = on,
+    ));
     formatting.add(&switch(
         &tr("Superscript Numerical Suffixes"),
         "",
@@ -1911,6 +1943,7 @@ mod tests {
             vertical_ruler: true,
             automatic_lists: false,
             smart_quotes: false,
+            smart_dashes: false,
             quotes: QuoteStyle {
                 double: Quotes::DOUBLE[4],
                 single: Quotes::SINGLE[5],
@@ -1931,6 +1964,8 @@ mod tests {
             },
             accept_single_suggestion: true,
             detect_links: false,
+            detect_phones: true,
+            link_style: false,
             zoom: 150,
             invisibles_color: Rgba {
                 r: 200,

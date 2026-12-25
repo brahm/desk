@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 05:21+0000\n"
+"POT-Creation-Date: 2026-12-25 05:40+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Esperanto\n"
@@ -58,7 +58,7 @@ msgstr "Folio"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
 #: crates/desk-tables/src/main.rs:166 crates/desk-tables/src/main.rs:176
 #: crates/desk-ui/src/editing/sheets.rs:63
-#: crates/desk-ui/src/editing/tables.rs:310
+#: crates/desk-ui/src/editing/tables.rs:309
 #: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
@@ -182,7 +182,7 @@ msgstr "Nomo"
 #: crates/desk-ui/src/comments_page.rs:755
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304
-#: crates/desk-ui/src/editing/links.rs:227
+#: crates/desk-ui/src/editing/links.rs:327
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
@@ -499,7 +499,7 @@ msgstr "Elekti ŝablonon"
 msgid "Start a new spreadsheet, or open an OpenDocument spreadsheet."
 msgstr "Komencu novan kalkultabelon, aŭ malfermu OpenDocument-kalkultabelon."
 
-#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1434
+#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1466
 #: crates/desk-ui/src/templates.rs:231 crates/desk-ui/src/window/slides.rs:410
 msgid "Blank"
 msgstr "Malplena"
@@ -853,7 +853,7 @@ msgid "Moves with the text, as a character"
 msgstr "Moviĝas kun la teksto, kiel signo"
 
 #: crates/desk-ui/src/arrange_pane.rs:371 crates/desk-ui/src/format_pane.rs:50
-#: crates/desk-ui/src/preferences.rs:1088 crates/desk-ui/src/table_pane.rs:28
+#: crates/desk-ui/src/preferences.rs:1105 crates/desk-ui/src/table_pane.rs:28
 #: crates/desk-ui/src/table_pane.rs:352
 msgid "Automatic"
 msgstr "Aŭtomata"
@@ -1647,7 +1647,7 @@ msgstr "Kursiva"
 
 #: crates/desk-ui/src/chart_pane.rs:416
 #: crates/desk-ui/src/object_text_pane.rs:99
-#: crates/desk-ui/src/preferences.rs:1535 crates/desk-ui/src/table_pane.rs:340
+#: crates/desk-ui/src/preferences.rs:1567 crates/desk-ui/src/table_pane.rs:340
 msgid "Font"
 msgstr "Tiparo"
 
@@ -2081,7 +2081,7 @@ msgstr "Sekva aŭ antaŭa dokumento"
 msgid "First to ninth document"
 msgstr "Unua ĝis naŭa dokumento"
 
-#: crates/desk-ui/src/commands.rs:687 crates/desk-ui/src/preferences.rs:940
+#: crates/desk-ui/src/commands.rs:687 crates/desk-ui/src/preferences.rs:957
 msgid "Preferences"
 msgstr "Agordoj"
 
@@ -4016,7 +4016,7 @@ msgid ","
 msgstr " "
 
 #: crates/desk-ui/src/document_controls.rs:136
-#: crates/desk-ui/src/preferences.rs:1668
+#: crates/desk-ui/src/preferences.rs:1700
 msgid "{n} word"
 msgid_plural "{n} words"
 msgstr[0] "{n} vorto"
@@ -4065,7 +4065,7 @@ msgid "Note"
 msgstr "Noto"
 
 #: crates/desk-ui/src/document_controls.rs:156
-#: crates/desk-ui/src/editing/links.rs:638 crates/desk-ui/src/links.rs:103
+#: crates/desk-ui/src/editing/links.rs:741 crates/desk-ui/src/links.rs:103
 #: crates/desk-ui/src/links_pane.rs:581 crates/desk-ui/src/links_pane.rs:679
 #: crates/desk-ui/src/shape_library.rs:737
 msgid "Bookmark"
@@ -4202,7 +4202,7 @@ msgstr "Desegnaj iloj"
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
 #: crates/desk-ui/src/effects.rs:215 crates/desk-ui/src/effects.rs:225
 #: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:740
-#: crates/desk-ui/src/preferences.rs:1231
+#: crates/desk-ui/src/preferences.rs:1248
 msgid "Color"
 msgstr "Koloro"
 
@@ -4410,19 +4410,19 @@ msgstr "Tabelo “{name}”, ĉelo {cell}"
 msgid "Add Images"
 msgstr "Aldoni bildojn"
 
-#: crates/desk-ui/src/editing/links.rs:161
+#: crates/desk-ui/src/editing/links.rs:261
 msgid "Goes to {place}"
 msgstr "Iras al: {place}"
 
-#: crates/desk-ui/src/editing/links.rs:224
+#: crates/desk-ui/src/editing/links.rs:324
 msgid "Open This Link?"
 msgstr "Ĉu malfermi ĉi tiun ligilon?"
 
-#: crates/desk-ui/src/editing/links.rs:228 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing/links.rs:328 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr "_Malfermi"
 
-#: crates/desk-ui/src/editing/links.rs:233
+#: crates/desk-ui/src/editing/links.rs:333
 msgid ""
 "{link}\n"
 "\n"
@@ -4436,19 +4436,19 @@ msgstr ""
 "aŭ neniam malfermi ilin. Ligiloj al aliaj dokumentoj ĉiam malfermiĝas. Vi "
 "povas ŝanĝi tion en Agordoj."
 
-#: crates/desk-ui/src/editing/links.rs:235
+#: crates/desk-ui/src/editing/links.rs:335
 msgid "Open Links to the Web?"
 msgstr "Ĉu malfermi ligilojn al la reto?"
 
-#: crates/desk-ui/src/editing/links.rs:236
+#: crates/desk-ui/src/editing/links.rs:336
 msgid "_Never Open"
 msgstr "N_eniam malfermi"
 
-#: crates/desk-ui/src/editing/links.rs:237
+#: crates/desk-ui/src/editing/links.rs:337
 msgid "_Ask First"
 msgstr "_Demandi unue"
 
-#: crates/desk-ui/src/editing/links.rs:238
+#: crates/desk-ui/src/editing/links.rs:338
 msgid "Open at _Once"
 msgstr "Malfermi _tuj"
 
@@ -4527,16 +4527,16 @@ msgstr "Ĉelo ŝanĝita de %s"
 msgid "Table Style {number}"
 msgstr "Tabela stilo {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:388
+#: crates/desk-ui/src/editing/tables.rs:387
 msgid "Region"
 msgstr "Regiono"
 
-#: crates/desk-ui/src/editing/tables.rs:798
+#: crates/desk-ui/src/editing/tables.rs:797
 #, c-format
 msgid "%d cells selected"
 msgstr "%d ĉeloj elektitaj"
 
-#: crates/desk-ui/src/editing/tables.rs:814
+#: crates/desk-ui/src/editing/tables.rs:813
 #, c-format
 msgid "%d objects selected"
 msgstr "%d objektoj elektitaj"
@@ -5535,7 +5535,7 @@ msgstr "Kolekto"
 msgid "Typeface"
 msgstr "Tiparfasono"
 
-#: crates/desk-ui/src/fonts.rs:447 crates/desk-ui/src/preferences.rs:1539
+#: crates/desk-ui/src/fonts.rs:447 crates/desk-ui/src/preferences.rs:1571
 #: crates/desk-ui/src/undo_names.rs:224
 msgid "Font Size"
 msgstr "Tipargrando"
@@ -7401,7 +7401,7 @@ msgstr "Optimumigi"
 msgid "Optimize for Phones and Tablets"
 msgstr "Optimumigi por telefonoj kaj tabulkomputiloj"
 
-#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1147
+#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1164
 msgid "Playing"
 msgstr "Ludado"
 
@@ -8084,7 +8084,7 @@ msgstr "cm"
 msgid "in"
 msgstr "col"
 
-#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1111
+#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1128
 #: crates/desk-ui/src/rows/pane.rs:61
 msgid "pt"
 msgstr "pt"
@@ -8105,332 +8105,336 @@ msgstr "Malfermi tuj"
 msgid "Never Open"
 msgstr "Neniam malfermi"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:978
 msgid "General"
 msgstr "Ĝenerale"
 
-#: crates/desk-ui/src/preferences.rs:966
+#: crates/desk-ui/src/preferences.rs:983
 msgid "For New Documents"
 msgstr "Por novaj dokumentoj"
 
-#: crates/desk-ui/src/preferences.rs:967
+#: crates/desk-ui/src/preferences.rs:984
 msgid "For New Spreadsheets"
 msgstr "Por novaj kalkultabeloj"
 
-#: crates/desk-ui/src/preferences.rs:968
+#: crates/desk-ui/src/preferences.rs:985
 msgid "For New Presentations"
 msgstr "Por novaj prezentaĵoj"
 
-#: crates/desk-ui/src/preferences.rs:980
+#: crates/desk-ui/src/preferences.rs:997
 msgid "Editing"
 msgstr "Redaktado"
 
-#: crates/desk-ui/src/preferences.rs:982
+#: crates/desk-ui/src/preferences.rs:999
 msgid "Show Size and Position When Moving Objects"
 msgstr "Montri grandon kaj pozicion dum movado de objektoj"
 
-#: crates/desk-ui/src/preferences.rs:988
+#: crates/desk-ui/src/preferences.rs:1005
 msgid "Curves Default to Bézier"
 msgstr "Kurboj laŭ Bézier defaŭlte"
 
-#: crates/desk-ui/src/preferences.rs:995
+#: crates/desk-ui/src/preferences.rs:1012
 msgid "Show Word Count"
 msgstr "Montri la vortnombron"
 
-#: crates/desk-ui/src/preferences.rs:1003
+#: crates/desk-ui/src/preferences.rs:1020
 msgid "Use Header Names as Labels"
 msgstr "Uzi la nomojn de kaplinioj kiel etikedojn"
 
-#: crates/desk-ui/src/preferences.rs:1007
+#: crates/desk-ui/src/preferences.rs:1024
 msgid "Show Suggestions When Editing Cells"
 msgstr "Montri sugestojn dum redaktado de ĉeloj"
 
-#: crates/desk-ui/src/preferences.rs:1011
+#: crates/desk-ui/src/preferences.rs:1028
 msgid "Scale Placed Images to Fit on Slide"
 msgstr "Adapti metitajn bildojn al la lumbildo"
 
-#: crates/desk-ui/src/preferences.rs:1019
+#: crates/desk-ui/src/preferences.rs:1036
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr "Montri la aranĝojn dum aldono de lumbildo"
 
-#: crates/desk-ui/src/preferences.rs:1023
+#: crates/desk-ui/src/preferences.rs:1040
 msgid "Move Objects Aside as Tables Grow"
 msgstr "Flankenmovi objektojn dum tabeloj kreskas"
 
-#: crates/desk-ui/src/preferences.rs:1024
+#: crates/desk-ui/src/preferences.rs:1041
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr ""
 "Vicoj kaj kolumnoj aldonitaj al tabelo puŝas la objektojn apud kaj sub ĝi"
 
-#: crates/desk-ui/src/preferences.rs:1030
+#: crates/desk-ui/src/preferences.rs:1047
 msgid "Optimize Movies and Sounds"
 msgstr "Optimumigi filmojn kaj sonojn"
 
-#: crates/desk-ui/src/preferences.rs:1031
+#: crates/desk-ui/src/preferences.rs:1048
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr ""
 "Malgrandigas ilin dum ili estas enmetataj, kiel telefonoj kaj "
 "tabulkomputiloj ludas ilin"
 
-#: crates/desk-ui/src/preferences.rs:1039 crates/desk-ui/src/window.rs:4489
+#: crates/desk-ui/src/preferences.rs:1056 crates/desk-ui/src/window.rs:4489
 msgid "View"
 msgstr "Vido"
 
-#: crates/desk-ui/src/preferences.rs:1043
+#: crates/desk-ui/src/preferences.rs:1060
 msgid "Invisibles"
 msgstr "Nevideblaĵoj"
 
-#: crates/desk-ui/src/preferences.rs:1051
+#: crates/desk-ui/src/preferences.rs:1068
 msgid "Open New Documents in Screen View"
 msgstr "Malfermi novajn dokumentojn en ekrana vido"
 
-#: crates/desk-ui/src/preferences.rs:1052
+#: crates/desk-ui/src/preferences.rs:1069
 msgid "The text flows to the width of the window, without pages"
 msgstr "La teksto fluas laŭ la larĝo de la fenestro, sen paĝoj"
 
-#: crates/desk-ui/src/preferences.rs:1058
+#: crates/desk-ui/src/preferences.rs:1075
 msgid "Show Document Warnings"
 msgstr "Montri avertojn pri la dokumento"
 
-#: crates/desk-ui/src/preferences.rs:1059
+#: crates/desk-ui/src/preferences.rs:1076
 msgid "When a document opens with problems"
 msgstr "Kiam dokumento malfermiĝas kun problemoj"
 
-#: crates/desk-ui/src/preferences.rs:1065
+#: crates/desk-ui/src/preferences.rs:1082
 msgid "Include Preview in Document"
 msgstr "Inkluzivi antaŭvidon en la dokumento"
 
-#: crates/desk-ui/src/preferences.rs:1066
+#: crates/desk-ui/src/preferences.rs:1083
 msgid "A picture of the first page, which file managers show"
 msgstr "Bildo de la unua paĝo, kiun dosieradministriloj montras"
 
-#: crates/desk-ui/src/preferences.rs:1094
+#: crates/desk-ui/src/preferences.rs:1111
 msgid "Default Zoom"
 msgstr "Defaŭlta zomo"
 
-#: crates/desk-ui/src/preferences.rs:1113
+#: crates/desk-ui/src/preferences.rs:1130
 msgid "Text Size"
 msgstr "Grando de la teksto"
 
-#: crates/desk-ui/src/preferences.rs:1143
+#: crates/desk-ui/src/preferences.rs:1160
 msgid "Slideshow"
 msgstr "Lumbilda prezentado"
 
-#: crates/desk-ui/src/preferences.rs:1148
+#: crates/desk-ui/src/preferences.rs:1165
 msgid "Scale Slideshow to Fit the Display"
 msgstr "Adapti la prezentadon al la ekrano"
 
-#: crates/desk-ui/src/preferences.rs:1149
+#: crates/desk-ui/src/preferences.rs:1166
 msgid "Play Movies and Sounds Across Slides"
 msgstr "Ludi filmojn kaj sonojn trans lumbildoj"
 
-#: crates/desk-ui/src/preferences.rs:1151
+#: crates/desk-ui/src/preferences.rs:1168
 msgid "Show the Pointer Only on a Link or a Movie"
 msgstr "Montri la musmontrilon nur sur ligilo aŭ filmo"
 
-#: crates/desk-ui/src/preferences.rs:1155
+#: crates/desk-ui/src/preferences.rs:1172
 msgid "Pointer"
 msgstr "Musmontrilo"
 
-#: crates/desk-ui/src/preferences.rs:1156
+#: crates/desk-ui/src/preferences.rs:1173
 msgid "Always Show"
 msgstr "Ĉiam montri"
 
-#: crates/desk-ui/src/preferences.rs:1156
+#: crates/desk-ui/src/preferences.rs:1173
 msgid "Hide When Idle"
 msgstr "Kaŝi dum senaktiveco"
 
-#: crates/desk-ui/src/preferences.rs:1160
+#: crates/desk-ui/src/preferences.rs:1177
 msgid "Exiting"
 msgstr "Eliro"
 
-#: crates/desk-ui/src/preferences.rs:1161
+#: crates/desk-ui/src/preferences.rs:1178
 msgid "Require a Password to Exit"
 msgstr "Postuli pasvorton por eliri"
 
-#: crates/desk-ui/src/preferences.rs:1162
+#: crates/desk-ui/src/preferences.rs:1179
 msgid "Exit After the Last Slide"
 msgstr "Eliri post la lasta lumbildo"
 
-#: crates/desk-ui/src/preferences.rs:1164
+#: crates/desk-ui/src/preferences.rs:1181
 msgid "Presenter Display"
 msgstr "Ekrano de la prezentanto"
 
-#: crates/desk-ui/src/preferences.rs:1166
+#: crates/desk-ui/src/preferences.rs:1183
 msgid "Show On"
 msgstr "Montri sur"
 
-#: crates/desk-ui/src/preferences.rs:1167
+#: crates/desk-ui/src/preferences.rs:1184
 msgid "Second Display"
 msgstr "Dua ekrano"
 
-#: crates/desk-ui/src/preferences.rs:1167
+#: crates/desk-ui/src/preferences.rs:1184
 msgid "This Display"
 msgstr "Ĉi tiu ekrano"
 
-#: crates/desk-ui/src/preferences.rs:1170
+#: crates/desk-ui/src/preferences.rs:1187
 msgid "Show the Presenter Notes"
 msgstr "Montri la notojn de la prezentanto"
 
-#: crates/desk-ui/src/preferences.rs:1179
+#: crates/desk-ui/src/preferences.rs:1196
 msgid "Rulers"
 msgstr "Liniloj"
 
-#: crates/desk-ui/src/preferences.rs:1184
+#: crates/desk-ui/src/preferences.rs:1201
 msgid "Ruler Units"
 msgstr "Unuoj de la liniloj"
 
-#: crates/desk-ui/src/preferences.rs:1206
+#: crates/desk-ui/src/preferences.rs:1223
 msgid "Units"
 msgstr "Unuoj"
 
-#: crates/desk-ui/src/preferences.rs:1209
+#: crates/desk-ui/src/preferences.rs:1226
 msgid "Show Units as Percentage"
 msgstr "Montri la unuojn kiel elcentaĵon"
 
-#: crates/desk-ui/src/preferences.rs:1215
+#: crates/desk-ui/src/preferences.rs:1232
 msgid "Place Origin at Center of Ruler"
 msgstr "Meti la originon ĉe la centro de la linilo"
 
-#: crates/desk-ui/src/preferences.rs:1222
+#: crates/desk-ui/src/preferences.rs:1239
 msgid "Show Vertical Ruler"
 msgstr "Montri la vertikalan linilon"
 
-#: crates/desk-ui/src/preferences.rs:1229
+#: crates/desk-ui/src/preferences.rs:1246
 msgid "Alignment Guides"
 msgstr "Gvidiloj de ĝisrandigo"
 
-#: crates/desk-ui/src/preferences.rs:1238
+#: crates/desk-ui/src/preferences.rs:1255
 msgid "Page Template Guides"
 msgstr "Gvidiloj de la paĝa ŝablono"
 
-#: crates/desk-ui/src/preferences.rs:1245
+#: crates/desk-ui/src/preferences.rs:1262
 msgid "Show Guides at Object Center"
 msgstr "Montri gvidilojn ĉe la centro de objektoj"
 
-#: crates/desk-ui/src/preferences.rs:1251
+#: crates/desk-ui/src/preferences.rs:1268
 msgid "Show Guides at Object Edges"
 msgstr "Montri gvidilojn ĉe la randoj de objektoj"
 
-#: crates/desk-ui/src/preferences.rs:1257
+#: crates/desk-ui/src/preferences.rs:1274
 msgid "Show Guides for Relative Sizing"
 msgstr "Montri gvidilojn de relativa grando"
 
-#: crates/desk-ui/src/preferences.rs:1263
+#: crates/desk-ui/src/preferences.rs:1280
 msgid "Show Guides for Relative Spacing"
 msgstr "Montri gvidilojn de relativa interspaco"
 
-#: crates/desk-ui/src/preferences.rs:1279
+#: crates/desk-ui/src/preferences.rs:1296
 msgid "Auto-Correction"
 msgstr "Aŭtomata korektado"
 
-#: crates/desk-ui/src/preferences.rs:1283
+#: crates/desk-ui/src/preferences.rs:1300
 msgid "Spelling"
 msgstr "Literumado"
 
-#: crates/desk-ui/src/preferences.rs:1285
+#: crates/desk-ui/src/preferences.rs:1302
 msgid "Correct Spelling Automatically"
 msgstr "Korekti la literumadon aŭtomate"
 
-#: crates/desk-ui/src/preferences.rs:1291
+#: crates/desk-ui/src/preferences.rs:1308
 msgid "Capitalize Words Automatically"
 msgstr "Majuskligi vortojn aŭtomate"
 
-#: crates/desk-ui/src/preferences.rs:1298
+#: crates/desk-ui/src/preferences.rs:1315
 msgid "Formatting"
 msgstr "Formatado"
 
-#: crates/desk-ui/src/preferences.rs:1300
-msgid "Use Smart Quotes and Dashes"
-msgstr "Uzi tipografiajn citilojn kaj streketojn"
+#: crates/desk-ui/src/preferences.rs:1317
+msgid "Use Smart Quotes"
+msgstr "Uzi tipografiajn citilojn"
 
-#: crates/desk-ui/src/preferences.rs:1306
+#: crates/desk-ui/src/preferences.rs:1323
+msgid "Use Smart Dashes"
+msgstr "Uzi tipografiajn streketojn"
+
+#: crates/desk-ui/src/preferences.rs:1329
 msgid "Double Quotes"
 msgstr "Duoblaj citiloj"
 
-#: crates/desk-ui/src/preferences.rs:1312
+#: crates/desk-ui/src/preferences.rs:1335
 msgid "Single Quotes"
 msgstr "Unuoblaj citiloj"
 
-#: crates/desk-ui/src/preferences.rs:1318
+#: crates/desk-ui/src/preferences.rs:1341
 msgid "Automatically Detect Lists"
 msgstr "Aŭtomate rekoni listojn"
 
-#: crates/desk-ui/src/preferences.rs:1324
+#: crates/desk-ui/src/preferences.rs:1347
 msgid "Make Links of Web Pages and Emails"
 msgstr "Fari ligilojn el retpaĝoj kaj retpoŝtadresoj"
 
-#: crates/desk-ui/src/preferences.rs:1330
+#: crates/desk-ui/src/preferences.rs:1353
 msgid "Make Links of Phone Numbers"
 msgstr "Fari ligilojn el telefonnumeroj"
 
-#: crates/desk-ui/src/preferences.rs:1331
+#: crates/desk-ui/src/preferences.rs:1359
 msgid "Apply Link Style"
 msgstr "Apliki la stilon de ligilo"
 
-#: crates/desk-ui/src/preferences.rs:1333
+#: crates/desk-ui/src/preferences.rs:1365
 msgid "Superscript Numerical Suffixes"
 msgstr "Supraj indicoj por ordaj sufiksoj"
 
-#: crates/desk-ui/src/preferences.rs:1339
+#: crates/desk-ui/src/preferences.rs:1371
 msgid "Format Fractions Automatically"
 msgstr "Aŭtomate formati frakciojn"
 
-#: crates/desk-ui/src/preferences.rs:1340
+#: crates/desk-ui/src/preferences.rs:1372
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "1/2 iĝas ½, kie tia signo ekzistas"
 
-#: crates/desk-ui/src/preferences.rs:1345
+#: crates/desk-ui/src/preferences.rs:1377
 msgid "Replacement"
 msgstr "Anstataŭigo"
 
-#: crates/desk-ui/src/preferences.rs:1347
+#: crates/desk-ui/src/preferences.rs:1379
 msgid "Symbol and Text Substitution"
 msgstr "Anstataŭigo de simboloj kaj teksto"
 
-#: crates/desk-ui/src/preferences.rs:1372 crates/desk-ui/src/properties.rs:101
+#: crates/desk-ui/src/preferences.rs:1404 crates/desk-ui/src/properties.rs:101
 msgid "Author"
 msgstr "Aŭtoro"
 
-#: crates/desk-ui/src/preferences.rs:1394
+#: crates/desk-ui/src/preferences.rs:1426
 msgid "Comments and Changes"
 msgstr "Komentoj kaj ŝanĝoj"
 
-#: crates/desk-ui/src/preferences.rs:1411
+#: crates/desk-ui/src/preferences.rs:1443
 msgid "When Creating One"
 msgstr "Dum kreado"
 
-#: crates/desk-ui/src/preferences.rs:1413 crates/desk-ui/src/templates.rs:189
+#: crates/desk-ui/src/preferences.rs:1445 crates/desk-ui/src/templates.rs:189
 msgid "Show the Template Chooser"
 msgstr "Montri la ŝablonelektilon"
 
-#: crates/desk-ui/src/preferences.rs:1414
+#: crates/desk-ui/src/preferences.rs:1446
 msgid "Use a Template"
 msgstr "Elekti ŝablonon"
 
-#: crates/desk-ui/src/preferences.rs:1419
-#: crates/desk-ui/src/preferences.rs:1458
+#: crates/desk-ui/src/preferences.rs:1451
+#: crates/desk-ui/src/preferences.rs:1490
 msgid "Template"
 msgstr "Ŝablono"
 
-#: crates/desk-ui/src/preferences.rs:1512
+#: crates/desk-ui/src/preferences.rs:1544
 msgid "Default Font"
 msgstr "Defaŭlta tiparo"
 
-#: crates/desk-ui/src/preferences.rs:1513
+#: crates/desk-ui/src/preferences.rs:1545
 msgid "Of new documents from the Blank templates"
 msgstr "De novaj dokumentoj el la malplenaj ŝablonoj"
 
-#: crates/desk-ui/src/preferences.rs:1558
+#: crates/desk-ui/src/preferences.rs:1590
 msgid "Choose at the First Link"
 msgstr "Elekti ĉe la unua ligilo"
 
-#: crates/desk-ui/src/preferences.rs:1561
+#: crates/desk-ui/src/preferences.rs:1593
 msgid "Links to the Web"
 msgstr "Ligiloj al la reto"
 
-#: crates/desk-ui/src/preferences.rs:1563
+#: crates/desk-ui/src/preferences.rs:1595
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
@@ -8438,28 +8442,28 @@ msgstr ""
 "Kion faras alklako sur ligilo de dokumento. Ligiloj al aliaj dokumentoj ĉiam "
 "malfermiĝas"
 
-#: crates/desk-ui/src/preferences.rs:1617
-#: crates/desk-ui/src/preferences.rs:1642
+#: crates/desk-ui/src/preferences.rs:1649
+#: crates/desk-ui/src/preferences.rs:1674
 msgid "Replacements"
 msgstr "Anstataŭigoj"
 
-#: crates/desk-ui/src/preferences.rs:1660
-#: crates/desk-ui/src/preferences.rs:1680
+#: crates/desk-ui/src/preferences.rs:1692
+#: crates/desk-ui/src/preferences.rs:1712
 msgid "Ignored Words"
 msgstr "Ignorataj vortoj"
 
-#: crates/desk-ui/src/preferences.rs:1718
-#: crates/desk-ui/src/preferences.rs:1722
-#: crates/desk-ui/src/preferences.rs:1782
-#: crates/desk-ui/src/preferences.rs:1786
+#: crates/desk-ui/src/preferences.rs:1750
+#: crates/desk-ui/src/preferences.rs:1754
+#: crates/desk-ui/src/preferences.rs:1814
+#: crates/desk-ui/src/preferences.rs:1818
 msgid "Remove"
 msgstr "Demeti"
 
-#: crates/desk-ui/src/preferences.rs:1733
+#: crates/desk-ui/src/preferences.rs:1765
 msgid "Add a Word"
 msgstr "Aldoni vorton"
 
-#: crates/desk-ui/src/preferences.rs:1801
+#: crates/desk-ui/src/preferences.rs:1833
 msgid "Add: text, a space and its replacement"
 msgstr "Aldoni: tekston, spaceton kaj ĝian anstataŭaĵon"
 

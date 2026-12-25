@@ -83,6 +83,7 @@ mod header;
 mod id;
 pub mod import_log;
 mod inline;
+mod link_style;
 pub use inline::{marks_in, objects_in_texts};
 mod bookmarks;
 mod list;
