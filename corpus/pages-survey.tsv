@@ -646,8 +646,8 @@ PS-0617	Settings > Auto-Correction	Spelling: capitalize words automatically	-	In
 PS-0618	Settings > Auto-Correction	Spelling: Ignored Words… list	-	In	TXT-10	Preferences > Auto-Correction > Ignored Words: a subpage that lists the words in order, with Add a Word and Remove	same	test	-	The sheet of Pages, read on 16 December, is a table of one column that sorts, with + and − and OK; Desk lists the words on a subpage of the Preferences, as GNOME does
 PS-0619	Settings > Auto-Correction	Formatting: automatically detect lists	-	In	LST-01	Editing > Automatically Detect Lists	same	test	-	-
 PS-0620	Settings > Auto-Correction	Formatting: add links to web pages and emails automatically	-	In	EST-25 TXT-07	Auto-Correction > Detect Email and Web Addresses	same	test	-	-
-PS-0621	Settings > Auto-Correction	Formatting: add links to phone numbers automatically	-	In	EST-25	-	absent	screen	B-127	Smart Phone Number Links is absent from the menus too
-PS-0622	Settings > Auto-Correction	Formatting: apply link style automatically	-	In	EST-25	-	absent	screen	B-127	-
+PS-0621	Settings > Auto-Correction	Formatting: add links to phone numbers automatically	-	In	EST-25	Preferences > Auto-Correction > Make Links of Phone Numbers	same	test	-	B-125-text-panes AC-56
+PS-0622	Settings > Auto-Correction	Formatting: apply link style automatically	-	In	EST-25	Preferences > Auto-Correction > Apply Link Style	same	test	-	B-125-text-panes AC-56
 PS-0623	Settings > Auto-Correction	Formatting: superscript numerical suffixes	-	In	TXT-07	Auto-Correction > Superscript Numerical Suffixes	same	test	-	-
 PS-0624	Settings > Auto-Correction	Formatting: format fractions automatically	-	In	PXV-07	Auto-Correction > Format Fractions Automatically	same	test	-	-
 PS-0625	Settings > Auto-Correction	Formatting: use smart quotes and dashes	-	In	TXT-06	Auto-Correction > Use Smart Quotes and Dashes	same	test	-	-
@@ -1104,8 +1104,8 @@ PS-1075	Handles: drawing	Drawing made on iPhone or iPad (Insert from iPhone > Ad
 PS-1076	Guide: documents	Converting to page layout warns that the body text and the inline objects are deleted	-	In	PXV-32 W017	Main Menu > Convert to Page Layout…, with the alert Convert to Page Layout?	same	screen	-	Seen on screen (b10-z5-alert): the alert says that the text of the body and the objects in its lines are removed
 PS-1077	Guide: mail merge	A merge field copied and pasted keeps its settings, also in another document	-	In	PXV-38 W105	-	unchecked	none	B-133	Not probed
 PS-1078	Guide: text	Vertical text in a text box or a shape: Turn On Vertical Text in its context menu	-	In	PXV-41 W071	Vertical Text, in the Text tab of a text box or a shape	moved	test	-	In the context menu too in Pages; mockup 66 does not draw it there (D-091, D-196)
-PS-1079	Guide: text	Numbered lists with the number and letter sequences of Chinese, Japanese and Korean	-	In	PXV-45 W071	-	unchecked	none	B-133	No such sequence was found in the code; the menu of number formats was not read on screen
-PS-1080	Guide: text	Standard font sizes of China mainland in the font size menu	-	In	PXV-46 W071	-	unchecked	none	B-133	Not probed with that region
+PS-1079	Guide: text	Numbered lists with the number and letter sequences of Chinese, Japanese and Korean	-	In	PXV-45 W071	Text tab > Bullets & Numbering > Number Format: twelve sequences after those of Latin letters	same	test	-	The sequences of Pages were not read on the screen (D-199)
+PS-1080	Guide: text	Standard font sizes of China mainland in the font size menu	-	In	PXV-46 W071	Fonts > Size: the sixteen named sizes, with the region China mainland in the system	same	test	-	In the list of the Fonts popover, as the size of the Text tab has no menu (D-199)
 PS-1081	Guide: tables	With Option held, the pointer over a cell highlights its row and column	-	In	PXV-49 W128	-	unchecked	none	B-133	Not probed
 PS-1082	Guide: charts	Large Data Set notice in the Chart tab	-	In	PXV-50 W142	-	absent	code	B-123	Code: no such text in the chart pane
 PS-1083	Guide: charts	Summary Labels of stacked charts, with a number format	-	In	PXV-51 W143	-	absent	code	B-123	Code: no such control in the chart pane

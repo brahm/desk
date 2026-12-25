@@ -689,3 +689,72 @@ fn b125_lists_a_style_is_made_and_redefined_from_the_selection() {
         .unwrap();
     assert_eq!(label(&editor, numbered, 0), ListLabel::bullet("+"));
 }
+
+/// PXV-45: the numbers and letters of Chinese, Japanese and Korean, as
+/// LibreOffice writes them from the lists of a Word file. It writes the
+/// amounts of Japanese digit by digit, and Desk writes their places, as the
+/// `japanese-formal` of CSS does. The letters go on after the last one as aa.
+#[test]
+fn pxv_45_numbers_are_written_in_the_sequences_of_east_asia() {
+    use NumberFormat::*;
+    let of = |numbers: &[u32], format: NumberFormat| {
+        let written: Vec<_> = numbers.iter().map(|n| format.write(*n)).collect();
+        written.join(" ")
+    };
+    const FAR: [u32; 16] = [
+        1, 2, 3, 9, 10, 11, 20, 21, 99, 100, 101, 110, 111, 1001, 1010, 12345,
+    ];
+    for (format, expected) in [
+        (
+            Counting,
+            "一 二 三 九 十 十一 二十 二十一 九十九 一百 一百零一 一百一十 一百一十一 \
+             一千零一 一千零一十 一万二千三百四十五",
+        ),
+        (
+            SimplifiedFormal,
+            "壹 贰 叁 玖 壹拾 壹拾壹 贰拾 贰拾壹 玖拾玖 壹佰 壹佰零壹 壹佰壹拾 壹佰壹拾壹 \
+             壹仟零壹 壹仟零壹拾 壹万贰仟叁佰肆拾伍",
+        ),
+        (
+            TraditionalFormal,
+            "壹 貳 參 玖 壹拾 壹拾壹 貳拾 貳拾壹 玖拾玖 壹佰 壹佰零壹 壹佰壹拾 壹佰壹拾壹 \
+             壹仟零壹 壹仟零壹拾 壹萬貳仟參佰肆拾伍",
+        ),
+        (
+            JapaneseFormal,
+            "壱 弐 参 九 壱拾 壱拾壱 弐拾 弐拾壱 九拾九 壱百 壱百壱 壱百壱拾 壱百壱拾壱 \
+             壱阡壱 壱阡壱拾 壱萬弐阡参百四拾伍",
+        ),
+        (
+            Korean,
+            "일 이 삼 구 십 십일 이십 이십일 구십구 백 백일 백십 백십일 천일 천십 \
+             만이천삼백사십오",
+        ),
+    ] {
+        assert_eq!(of(&FAR, format), expected);
+    }
+    const NEAR: [u32; 9] = [1, 2, 3, 10, 11, 14, 15, 46, 49];
+    for (format, expected) in [
+        (Circled, "① ② ③ ⑩ ⑪ ⑭ ⑮ ㊻ ㊾"),
+        (Stems, "甲 乙 丙 癸 11 14 15 46 49"),
+        (Branches, "子 丑 寅 酉 戌 14 15 46 49"),
+        (Katakana, "ア イ ウ コ サ セ ソ ン アウ"),
+        (Iroha, "イ ロ ハ ヌ ル カ ヨ セ イイ"),
+        (Hangul, "가 나 다 차 카 하 가가 다라 다사"),
+        (Consonants, "ㄱ ㄴ ㄷ ㅊ ㅋ ㅎ ㄱㄱ ㄷㄹ ㄷㅅ"),
+    ] {
+        assert_eq!(of(&NEAR, format), expected);
+    }
+    // The ends of what each can write.
+    assert_eq!(
+        of(&[0, 20, 21, 35, 36, 50, 51], Circled),
+        "0 ⑳ ㉑ ㉟ ㊱ ㊿ 51"
+    );
+    assert_eq!(of(&[0, 10_001, 100_000], Counting), "0 一万零一 十万");
+    assert_eq!(of(&[10_000, 110_000], Korean), "만 십일만");
+    assert_eq!(
+        of(&[99_999_999, 100_000_000], Korean),
+        "구천구백구십구만구천구백구십구 100000000"
+    );
+    assert_eq!(of(&[0, 12, 13], Branches), "0 亥 13");
+}

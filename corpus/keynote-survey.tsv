@@ -48,7 +48,7 @@ KS-0011	Keynote	Show All	-	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 KS-0012	Keynote	Quit Keynote	Cmd-Q	In	KGNM-11 S001	mapped	B1	Ctrl+Q, listed in Keyboard Shortcuts	same	test	-	GNOME apps have no Quit item (D-022)
 KS-0013	Keynote	Quit and Keep Windows	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	The Option form of Quit; the windows that come back are those of macOS
 KS-0014	File	New…	Cmd-N	In	KINT-01 KDOC-01 S017 S020	mapped	C1	Main Menu > New Window (Shift+Ctrl+N); Ctrl+N starts a presentation with one blank slide	planned	rule	-	Keynote opens the theme chooser; Desk Slides has no chooser yet
-KS-0015	File	New… with the Language menu	Option-Cmd-N	In	KXVI-02 S017 S033	added	C1	-	planned	rule	-	-
+KS-0015	File	New… with the Language menu	Option-Cmd-N	In	KXVI-02 S017 S033	added	W7	-	planned	rule	B-330	-
 KS-0016	File	Open…	Cmd-O	In	KDOC-04 S032	mapped	S5	-	planned	rule	-	Desk Slides opens no file yet
 KS-0017	File	Open Recent	-	In	KDOC-04 S034	mapped	C1	-	planned	rule	-	The list of the maker's files was not read
 KS-0018	File	Close	Cmd-W	In	KDOC-16 S013	mapped	B1	Close (Ctrl+W), in Search Commands	same	screen	-	The question to save comes with the files (S023)
@@ -328,7 +328,7 @@ KS-0291	Format: Edit Slide Layouts	Slide Layout pane: Allow Layering	-	In	KMES-1
 KS-0292	Format: Edit Slide Layouts	Slide Layout pane, Background: Standard and Dynamic	-	In	KMES-11 KXVI-15 S052 S053	added	S1	-	planned	rule	-	-
 KS-0293	Format: Edit Slide Layouts	A new, a duplicated, a renamed and a deleted layout; a layout dragged to another place in the list	-	In	KMES-03 KMES-05 S054	mapped	S1	-	planned	screen	-	Read on the Mac on 20 December 2026, in Portuguese. New Slide Layout makes a copy of the layout selected, named with (copy), right after it; Duplicate makes (copy 2); Rename edits the name under the thumbnail, and the blue bar follows; a drag opens a gap and the layout stays where it is dropped; Delete takes an unused layout away at once, with no question (KS-1409 for one in use)
 KS-0294	Format: text	The button of the paragraph style, Body in a new box, which opens the list of styles	-	In	KXVI-17 S081	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37: t139_s081_s082_the_popovers_of_the_styles_give_one
-KS-0295	Format: text	The subtabs Style and Layout	-	In	KINT-14 S004 S088	mapped	B1 C3	Text tab > Style, Layout and More	planned	rule	-	-
+KS-0295	Format: text	The subtabs Style and Layout	-	In	KINT-14 S004 S088	mapped	B1 C3	Text tab > Style, Layout and More	same	test	-	More is there in Desk Writer alone (B-125 AC-17)
 KS-0296	Format: text	Style: Font, with family, typeface, size with arrows	-	In	KTXT-02 S064	mapped	C3	Text tab > Font: Family, Type and Size	same	test	-	-
 KS-0297	Format: text	Style: Bold, Italic, Underline, Strikethrough	-	In	KTXT-02 S064	mapped	C3	Text tab > Style	same	test	-	-
 KS-0298	Format: text	Style: the gear of the advanced options (character spacing, baseline, capitalization, ligatures, outline, shadow, background colour)	-	In	KTXT-02 KXVI-22 S067 S069 S070 S066	added	C3	Text tab > Advanced Options, and the effects of the letters	same	test	-	-
@@ -705,7 +705,7 @@ KS-0668	Views	Warnings of a document that opened with something lost	-	In	KINT-1
 KS-0669	Theme chooser	The sidebar: All Themes, Recents, Basic, Business, Education, Personal, Vivid, Creative, Editorial, Minimal, Dynamic, Portfolio, Craft and Textured	-	In	KINT-01 KXVI-01 S017	added	C1	-	planned	rule	-	Desk has themes of its own in categories of its own (D-011); the names of the categories were read in Portuguese
 KS-0670	Theme chooser	The sidebar: Premium	-	Out	S187	-	-	-	out	rule	-	Themes of the subscription (D-004)
 KS-0671	Theme chooser	The size of the slide, Wide (16:9) or Standard (4:3), over the thumbnails	-	In	KDOC-01 KAPR-04 KXVI-01 S017 S051	added	C1 S1	-	planned	rule	-	-
-KS-0672	Theme chooser	The Language menu at the foot of the sidebar	-	In	KXVI-02 S017 S033	added	C1	-	planned	rule	-	-
+KS-0672	Theme chooser	The Language menu at the foot of the sidebar	-	In	KXVI-02 S017 S033	added	W7	-	planned	rule	B-330	-
 KS-0673	Theme chooser	A thumbnail for each theme, with its name; a double click or Create opens it	-	In	KINT-01 KDOC-01 S017	mapped	C1	-	planned	rule	-	-
 KS-0674	Theme chooser	Cancel and Create	-	In	KINT-01 KXVI-01 S017	added	C1	-	planned	rule	-	-
 KS-0675	Theme chooser	Generate, which makes a presentation from an outline	-	Out	S018	-	-	-	out	rule	-	AI of the subscription

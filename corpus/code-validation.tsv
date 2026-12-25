@@ -84,7 +84,7 @@ W064	pages	Done	W1	SF-40	Text	2	0	0	0	reusable	Every row of the survey that cite
 W065	pages	Done	done	SF-44	Text	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents, emoji
 W066	pages	Done	done	SF-44	Text	9	4	0	0	adjust	Differ or are absent: PS-2043 Insert puts the date of today in the long form; a click on the field o; PS-2044 Format menu with seven forms, shown with the date of the field; PS-2045 Set Date & Time: Set to Now, and a calendar with fields for the date a; and 1 more.	B-127	Date and time
 W067	pages	Done	done	SF-59	Writer	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Page number and page count
-W071	pages	Done	W6	SF-44	Text	46	1	3	0	adjust	Differ or are absent: PS-0085 Transformations > Rotate to Horizontal.	B-125 B-133	Languages: bidirectional, vertical, phonetic guide, CJK emphasis
+W071	pages	Done	W6	SF-44	Text	48	1	1	0	adjust	Differ or are absent: PS-0085 Transformations > Rotate to Horizontal.	B-125 B-133	Languages: bidirectional, vertical, phonetic guide, CJK emphasis
 W072	pages	Done	W1	SF-19	Documents	5	1	0	0	adjust	Differ or are absent: PS-0013 New… with the Language menu.	B-131	Formatting by document language
 W073	pages	Done	W1	SF-39	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph, character and list styles
 W074	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show and update overrides
@@ -273,7 +273,7 @@ T144	numbers	Done	C3	SF-40	Text	5	0	0	0	reusable	Every row of the survey that ci
 T145	numbers	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 T146	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents
 T147	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Date, file name, page number
-T148	numbers	Started	C3	SF-44	Text	5	5	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-125).	B-100 B-125 B-326 B-327	Languages: bidirectional, vertical, phonetic guide, CJK
+T148	numbers	Started	C3	SF-44	Text	6	4	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Five rows of Pages differ or are absent (B-125).	B-100 B-125 B-326	Languages: bidirectional, vertical, phonetic guide, CJK
 T149	numbers	Done	C3	SF-19	Documents	3	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Formatting by spreadsheet language
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
 T154	numbers	Started	C3	SF-43	Text	20	2	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-316 B-317	Links on text and objects
@@ -305,7 +305,7 @@ T200	numbers	Done	C1	SF-13	Documents	1	0	0	2	refactor	The three apps give their 
 S001	keynote	Done	B1	SF-10	Commands	20	4	0	3	adjust	Differ or are absent: KS-0261 Keynote Help; KS-0264 What's New in Keynote; KS-0852 What's new; and 1 more.	B-154	Menu bar
 S002	keynote	Done	B1	SF-03	Shell	13	0	0	1	refactor	Two header bars. One header takes the buttons of the app from its profile (B-165).	B-165	Toolbar
 S003	keynote	Done	B1	SF-05	Shell	2	0	0	1	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Format bar
-S004	keynote	Done	B1	SF-05	Shell	9	0	0	4	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Inspector
+S004	keynote	Done	B1	SF-05	Shell	10	0	0	3	refactor	The sidebar is shared. The Inspector is written twice, and that of Desk Slides shows the Document pane of Desk Writer (B-152). One Inspector takes its levels from the profile (B-165).	B-152 B-165	Inspector
 S006	keynote	Done	B1	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media Browser 🌐💲 (in 15)
 S007	keynote	Done	B1	SF-38	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Colors and Fonts windows
 S008	keynote	Done	B1	SF-26	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Adjust Image window
@@ -362,7 +362,7 @@ S084	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that ci
 S085	keynote	Done	done	SF-39	Text	13	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 S086	keynote	Done	C2	SF-21	Canvas	7	2	0	1	adjust	Differ or are absent: KS-0388 Table: Table Styles, six a page on two pages; KS-0962 Use table styles.	B-122	Object, table and chart styles
 S087	keynote	Done	C3	SF-39	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box
-S088	keynote	Done	C3	SF-35	Text	13	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Alignment, line and paragraph spacing, inset margin
+S088	keynote	Done	C3	SF-35	Text	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Alignment, line and paragraph spacing, inset margin
 S089	keynote	Done	C3	SF-35	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Tabs and indents
 S090	keynote	Done	C3	SF-35	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph borders, rules and background
 S091	keynote	Done	C3	SF-36	Text	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Automatic lists

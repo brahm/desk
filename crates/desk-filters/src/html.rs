@@ -15,10 +15,11 @@ use std::sync::Arc;
 use desk_model::{
     Alignment, Baseline, Capitalization, CharAttrs, CharFormat, Document, Editor, FIELD_CHARACTER,
     Field, FontWeight, Fragment, FragmentParagraph, LINE_BREAK, LIST_LEVELS, Length, LineSpacing,
-    LineStyle, ListLabel, NO_BREAK_SPACE, NumberFormat, ParaAttrs, ParaFormat, Rgba,
+    LineStyle, ListLabel, NO_BREAK_SPACE, ParaAttrs, ParaFormat, Rgba,
 };
 
 use crate::css;
+use crate::numbers;
 use crate::odt::FilterError;
 
 /// The media type of HTML on the clipboard.
@@ -125,13 +126,13 @@ pub fn write_html(fragment: &Fragment) -> String {
             out.push('<');
             out.push_str(element);
             if let ListLabel::Number { format, .. } = label {
-                out.push_str(match format {
-                    NumberFormat::Decimal => " type=\"1\"",
-                    NumberFormat::UpperRoman => " type=\"I\"",
-                    NumberFormat::LowerRoman => " type=\"i\"",
-                    NumberFormat::UpperAlpha => " type=\"A\"",
-                    NumberFormat::LowerAlpha => " type=\"a\"",
-                });
+                let name = numbers::odf(*format);
+                if name.len() == 1 {
+                    out.push_str(&format!(" type=\"{name}\""));
+                } else {
+                    let name = numbers::css(*format);
+                    out.push_str(&format!(" style=\"list-style-type:{name}\""));
+                }
             }
             out.push('>');
             lists.push((element, false));
@@ -1047,6 +1048,10 @@ mod tests {
                 item("one", None),
                 item("beside", Some(ListLabel::None)),
                 item("point", Some(ListLabel::bullet("\u{2022}"))),
+                item(
+                    "counted",
+                    Some(ListLabel::number(desk_model::NumberFormat::Counting, "、")),
+                ),
             ],
             whole_start: true,
             lists: vec![numbered.clone()],
@@ -1056,7 +1061,10 @@ mod tests {
         });
         let at = |text: &str| written.find(text).unwrap_or_else(|| panic!("{written}"));
         let before = |text: &str| &written[..at(text)];
-        assert!(before("one").contains("<ol"));
+        assert!(before("one").contains("<ol type=\"1\">"));
+        // The sequences of East Asia have names in CSS (PXV-45).
+        let counted = "<ol style=\"list-style-type:simp-chinese-informal\">";
+        assert!(before("counted").contains(counted));
         // The list ends, and the text stays where the text of the items is.
         assert_eq!(before("beside").matches("</ol>").count(), 1);
         let paragraph = &written[before("beside").rfind("<p").unwrap()..at("beside")];
