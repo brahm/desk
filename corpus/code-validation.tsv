@@ -85,7 +85,7 @@ W065	pages	Done	done	SF-44	Text	5	0	0	0	reusable	Every row of the survey that ci
 W066	pages	Done	done	SF-44	Text	9	4	0	0	adjust	Differ or are absent: PS-2043 Insert puts the date of today in the long form; a click on the field o; PS-2044 Format menu with seven forms, shown with the date of the field; PS-2045 Set Date & Time: Set to Now, and a calendar with fields for the date a; and 1 more.	B-127	Date and time
 W067	pages	Done	done	SF-59	Writer	14	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Page number and page count
 W071	pages	Done	W6	SF-44	Text	39	6	5	0	adjust	Differ or are absent: PS-0085 Transformations > Rotate to Horizontal; PS-0086 Transformations > Make Characters Full Width; PS-0218 Text > Reverse Column Order; and 3 more.	B-125 B-133	Languages: bidirectional, vertical, phonetic guide, CJK emphasis
-W072	pages	Done	W1	SF-19	Documents	3	3	0	0	adjust	Differ or are absent: PS-0013 New… with the Language menu; PS-2003 Language, a menu with System and 33 languages; PS-2004 Region menu: off with System; with a language, the regions of that lan.	B-125 B-131	Formatting by document language
+W072	pages	Done	W1	SF-19	Documents	5	1	0	0	adjust	Differ or are absent: PS-0013 New… with the Language menu.	B-131	Formatting by document language
 W073	pages	Done	W1	SF-39	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph, character and list styles
 W074	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show and update overrides
 W075	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Shortcuts for styles
@@ -273,6 +273,7 @@ T144	numbers	Done	C3	SF-40	Text	5	0	0	0	reusable	Every row of the survey that ci
 T145	numbers	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 T146	numbers	Started	C3	SF-44	Text	3	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-125).	B-125	Special characters, accents
 T147	numbers	Done	C3	SF-44	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Date, file name, page number
+T149	numbers	Done	C3	SF-19	Documents	2	0	0	4	reusable	Every row of the survey that cites it was seen to work.	-	Formatting by spreadsheet language
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
 T154	numbers	Started	C3	SF-43	Text	19	2	0	1	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-316 B-317	Links on text and objects
 T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
@@ -325,7 +326,7 @@ S028	keynote	Done	C1	SF-17	Documents	3	0	0	1	reusable	Every row of the survey th
 S029	keynote	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Lock presentation
 S030	keynote	Done	C1	SF-13	Documents	1	0	0	0	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Spotlight metadata (author, title, keywords, comments)
 S031	keynote	Done	C1	SF-18	Documents	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Reduce file size
-S033	keynote	Done	C1	SF-19	Documents	2	0	0	4	reusable	Every row of the survey that cites it was seen to work.	-	Language and region per presentation
+S033	keynote	Done	C1	SF-19	Documents	3	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Language and region per presentation
 S034	keynote	Done	C1	SF-13	Documents	0	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Recent files
 S201	keynote	Done	C1	SF-13	Documents	1	0	0	1	refactor	The three apps give their Opener over the formats of desk-filters::files (SF-13): ODT, ODS and ODP.	B-127 B-131 B-133 B-154	Move To (in 15)
 S036	keynote	Done	done	SF-64	Slides	1	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Slide navigator

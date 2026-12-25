@@ -65,7 +65,7 @@ NS-0031	File	Export To > Numbers '09…	-	Out	T033	-	-	-	out	rule	-	D-019; the d
 NS-0032	File	Save as Template…	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	rule	-	-
 NS-0033	File	Reduce File Size…	-	In	NOBJ-09 T031	mapped	C1	Main Menu > Reduce File Size…	same	test	-	With no media the alert says the size cannot be reduced
 NS-0034	File	Advanced > Change File Type > Single File, Package	-	In	NDOC-07 T027	mapped	C1	-	planned	rule	-	An ODS is one file; T027 says what is left of the choice when Desk Tables saves
-NS-0035	File	Advanced > Language & Region…	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
+NS-0035	File	Advanced > Language & Region…	-	In	NXVI-04 T149	added	C3	Main Menu > Language and Region: Language with a search, the regions of the language and then the others, an example, Cancel and Done	same	test	-	-
 NS-0036	File	Set Password… / Change Password…	-	In	NDOC-06 T028	mapped	C1	Main Menu > Set Password…, Change Password…	same	test	-	-
 NS-0037	File	Print…	Cmd-P	In	NINT-05 NIMP-01 NIMP-07 T035	mapped	T5	-	planned	rule	-	Opens the print view, with Print Setup at the right
 NS-0038	File	Print Without Preview…	Option-Cmd-P	In	NIMP-07 T035	mapped	T5	-	planned	rule	-	Opens the print dialog of the system at once, without the print view of Numbers
@@ -1294,7 +1294,7 @@ NS-1223	Find & Replace	The magnifying glass of the Find field shows and clears t
 NS-1224	File dialogs	Set Password…: Password, Verify, Password Hint (Recommended), Cancel, Set Password	-	In	NDOC-06 T028	mapped	C1	Set Password dialog: Password, Verify, Password Hint; Cancel and Set Password	same	test	-	-
 NS-1225	File dialogs	Set Password…: Open with Touch ID	-	NA	T028	-	-	-	n/a	rule	-	Hardware of Apple (D-005)
 NS-1226	File dialogs	Save as Template…: Add to Template Chooser, Save…, Cancel	-	In	NDOC-12 NMOD-08 T025	mapped	C1	-	planned	rule	-	-
-NS-1227	File dialogs	Advanced > Language & Region…: Language menu, Region menu, a sample of date, time, number and currency, Cancel, OK	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
+NS-1227	File dialogs	Advanced > Language & Region…: Language menu, Region menu, a sample of date, time, number and currency, Cancel, OK	-	In	NXVI-04 T149	added	C3	Main Menu > Language and Region: Language with a search, the regions of the language and then the others, an example, Cancel and Done	same	test	-	-
 NS-1228	File dialogs	Rename…, Move To… and Share… on a spreadsheet never saved open the save sheet: Save As, Tags, Where, Cancel, Save	-	In	NDOC-07 NXVI-02 NXVI-03 T022 T023 T200	added	C1	-	planned	rule	-	-
 NS-1229	File dialogs	Reduce File Size… with no media: an alert says the size cannot be reduced	-	In	NXVI-05 T031	added	C1	Main Menu > Reduce File Size…	same	test	-	-
 NS-1741	File dialogs	Reduce File Size… with media: a line with the current and the estimated size; General: Scale down and convert images, Remove trimmed parts of movies and audio, both checked	-	In	NXVI-05 T031	added	C1	Main Menu > Reduce File Size…	same	test	-	Read on the Mac on 17 December, and cancelled

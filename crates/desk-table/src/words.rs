@@ -6,10 +6,14 @@
 //! put together (PXV-09, B-043, GNM-09). They follow the Unicode CLDR for
 //! the Gregorian calendar and the Latin digits.
 
+use crate::format::{Place, REGIONS};
+
+mod ar;
 mod be;
 mod bg;
 mod ca;
 mod cs;
+mod da;
 mod de;
 mod el;
 mod en;
@@ -17,6 +21,7 @@ mod eo;
 mod es;
 mod eu;
 mod fa;
+mod fi;
 mod fr;
 mod gl;
 mod he;
@@ -25,10 +30,12 @@ mod hr;
 mod hu;
 mod id;
 mod it;
+mod ja;
 mod kk;
 mod ko;
 mod lt;
 mod lv;
+mod ms;
 mod nb;
 mod nl;
 mod nn;
@@ -43,7 +50,12 @@ mod sl;
 mod sr;
 mod sr_latn;
 mod sv;
+mod th;
+mod tr;
 mod uk;
+mod vi;
+mod zh_hans;
+mod zh_hant;
 
 /// The words of a language.
 #[derive(Debug)]
@@ -54,8 +66,9 @@ pub struct Words {
     /// The name of the language in English, which the interface
     /// translates.
     pub name: &'static str,
-    /// The region it takes when a tag names none, ISO 3166.
-    pub region: &'static str,
+    /// The regions where it is official, ISO 3166. The first is the one it
+    /// takes when a tag names none, and the others are in order.
+    pub regions: &'static [&'static str],
     /// The months, from January, as they stand alone.
     pub months: [&'static str; 12],
     /// The months as a date with a day names them (the format form of
@@ -179,6 +192,19 @@ pub fn slovenian(n: u64) -> usize {
     }
 }
 
+/// The plural of Arabic: 0; 1; 2; 3 to 10, 103 to 110; 11 to 99, 111 to
+/// 199; and the hundreds with the two numbers after each.
+pub fn arabic(n: u64) -> usize {
+    match n {
+        0..=2 => n as usize,
+        _ => match n % 100 {
+            3..=10 => 3,
+            11..=99 => 4,
+            _ => 5,
+        },
+    }
+}
+
 /// The plural of Romanian: 1; 0 and 2 to 19, 101 to 119; and the rest,
 /// which takes "de".
 pub fn romanian(n: u64) -> usize {
@@ -195,16 +221,19 @@ pub fn romanian(n: u64) -> usize {
 /// without words falls back to.
 pub static WORDS: &[&Words] = &[
     &en::WORDS,
+    &ar::WORDS,
     &be::WORDS,
     &bg::WORDS,
     &ca::WORDS,
     &cs::WORDS,
+    &da::WORDS,
     &de::WORDS,
     &el::WORDS,
     &eo::WORDS,
     &es::WORDS,
     &eu::WORDS,
     &fa::WORDS,
+    &fi::WORDS,
     &fr::WORDS,
     &gl::WORDS,
     &he::WORDS,
@@ -213,10 +242,12 @@ pub static WORDS: &[&Words] = &[
     &hu::WORDS,
     &id::WORDS,
     &it::WORDS,
+    &ja::WORDS,
     &kk::WORDS,
     &ko::WORDS,
     &lt::WORDS,
     &lv::WORDS,
+    &ms::WORDS,
     &nb::WORDS,
     &nl::WORDS,
     &nn::WORDS,
@@ -231,7 +262,12 @@ pub static WORDS: &[&Words] = &[
     &sr::WORDS,
     &sr_latn::WORDS,
     &sv::WORDS,
+    &th::WORDS,
+    &tr::WORDS,
     &uk::WORDS,
+    &vi::WORDS,
+    &zh_hans::WORDS,
+    &zh_hant::WORDS,
 ];
 
 /// The words of a language by its code, with its script when it has one,
@@ -241,6 +277,33 @@ pub fn words_of(code: &str) -> Option<&'static Words> {
         .iter()
         .copied()
         .find(|w| w.code.eq_ignore_ascii_case(code))
+}
+
+/// The words of the language of a tag such as `pt-BR`, `sr-Latn-RS` or
+/// `sr_RS.UTF-8@latin`, and the region that the tag names; none for what Desk
+/// does not know.
+pub fn of_tag(tag: &str) -> (Option<&'static Words>, Option<&'static Place>) {
+    let latin = tag.contains("@latin").then_some("Latn");
+    let tag = tag.split(['.', '@']).next().unwrap_or_default();
+    let mut parts = tag.split(['-', '_']);
+    let language = parts.next().unwrap_or_default();
+    let rest: Vec<&str> = parts.collect();
+    let region = rest
+        .iter()
+        .find_map(|p| REGIONS.iter().find(|r| r.code.eq_ignore_ascii_case(p)));
+    // Serbian has words for each of its two scripts (B-043), and so has
+    // Chinese, whose region tells the script when the tag does not.
+    let script = rest
+        .iter()
+        .find(|p| p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()))
+        .copied()
+        .or(latin)
+        .unwrap_or(match region.map(|r| r.code) {
+            Some("TW" | "HK" | "MO") => "Hant",
+            _ => "Hans",
+        });
+    let words = words_of(&format!("{language}-{script}")).or_else(|| words_of(language));
+    (words, region)
 }
 
 #[cfg(test)]
@@ -274,6 +337,10 @@ mod tests {
                     assert!((words.plural)(n) < forms.len(), "{} {n}", words.code);
                 }
             }
+            for code in words.regions {
+                let known = REGIONS.iter().any(|r| r.code == *code);
+                assert!(known, "{} {code}", words.code);
+            }
             assert_ne!(words.true_word, words.false_word);
             assert_eq!(words.true_word, words.true_word.to_uppercase());
         }
@@ -281,5 +348,28 @@ mod tests {
         let mut sorted = codes.clone();
         sorted.dedup();
         assert_eq!(codes.len(), sorted.len());
+    }
+
+    /// PS-2003: the tags of the ten languages of Pages that came last.
+    #[test]
+    fn t149_a_tag_gives_the_words_of_its_script() {
+        let of = |tag| {
+            let (words, region) = of_tag(tag);
+            (words.map(|w| w.code), region.map(|r| r.code))
+        };
+        assert_eq!(of("zh_CN.UTF-8"), (Some("zh-Hans"), Some("CN")));
+        assert_eq!(of("zh"), (Some("zh-Hans"), None));
+        assert_eq!(of("zh-HK"), (Some("zh-Hant"), Some("HK")));
+        assert_eq!(of("zh-Hant-CN"), (Some("zh-Hant"), Some("CN")));
+        assert_eq!(of("sr_RS.UTF-8@latin"), (Some("sr-Latn"), Some("RS")));
+        assert_eq!(of("sr-RS"), (Some("sr"), Some("RS")));
+        assert_eq!(of("da"), (Some("da"), None));
+        assert_eq!(of("xx-FR"), (None, Some("FR")));
+    }
+
+    #[test]
+    fn t149_arabic_counts_in_six_forms() {
+        let forms = [0, 1, 2, 5, 10, 11, 99, 100, 102, 103, 111].map(arabic);
+        assert_eq!(forms, [0, 1, 2, 3, 3, 4, 4, 5, 5, 3, 4]);
     }
 }

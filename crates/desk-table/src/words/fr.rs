@@ -9,7 +9,7 @@ use super::{Words, zero_one_and_many};
 pub static WORDS: Words = Words {
     code: "fr",
     name: "French",
-    region: "FR",
+    regions: &["FR", "BE", "BF", "BI", "BJ", "BL", "CA", "CD", "CF", "CG", "CH", "CI", "CM", "DJ", "DZ", "GA", "GF", "GN", "GP", "GQ", "HT", "KM", "LU", "MA", "MC", "MF", "MG", "ML", "MQ", "MU", "NC", "NE", "PF", "PM", "RE", "RW", "SC", "SN", "TD", "TG", "TN", "VU", "WF", "YT"],
     months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
     months_of: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
     short_months: ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"],

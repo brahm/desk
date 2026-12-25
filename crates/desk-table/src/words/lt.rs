@@ -9,7 +9,7 @@ use super::{Words, lithuanian};
 pub static WORDS: Words = Words {
     code: "lt",
     name: "Lithuanian",
-    region: "LT",
+    regions: &["LT"],
     months: ["sausis", "vasaris", "kovas", "balandis", "gegužė", "birželis", "liepa", "rugpjūtis", "rugsėjis", "spalis", "lapkritis", "gruodis"],
     months_of: ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"],
     short_months: ["saus", "vas", "kov", "bal", "geg", "birž", "liep", "rugp", "rugs", "spal", "lapkr", "gruod"],

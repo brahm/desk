@@ -489,7 +489,7 @@ Escrever em qualquer idioma, e usar o Desk Writer com um leitor de tela ou só c
 
 ### Idioma e região
 
-*Menu principal › Idioma e Região* define o idioma e a região do documento, que decidem como se escrevem datas, horas, números e valores, com uma prévia. O *Idioma* do texto, na aba Estilo, define o dicionário que o verifica. A interface do Desk Writer está traduzida para 40 idiomas e segue o idioma do seu desktop.
+*Menu principal › Idioma e Região* define o idioma e a região do documento, que decidem como se escrevem datas, horas, números e valores. Um exemplo mostra o resultado antes de *Concluir*. Escolha primeiro o idioma: as regiões dele aparecem logo abaixo, e *Outras regiões* tem o resto do mundo por continente. Com *Sistema*, o documento segue o sistema de quem o abre. O *Idioma* do texto, na aba Estilo, define o dicionário que o verifica. A interface do Desk Writer está traduzida para 40 idiomas e segue o idioma do seu desktop.
 
 ### Da direita para a esquerda
 

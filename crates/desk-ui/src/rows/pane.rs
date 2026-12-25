@@ -691,9 +691,6 @@ impl ComboRowBuilder {
             row.set_subtitle(&subtitle);
         }
         if let Some(expression) = self.expression {
-            // The names come from the expression, as GTK shows them.
-            row.set_factory(None::<&gtk::ListItemFactory>);
-            row.set_list_factory(None::<&gtk::ListItemFactory>);
             row.set_expression(Some(&expression));
         }
         if let Some(model) = self.model {

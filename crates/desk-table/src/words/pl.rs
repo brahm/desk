@@ -9,7 +9,7 @@ use super::{Words, polish};
 pub static WORDS: Words = Words {
     code: "pl",
     name: "Polish",
-    region: "PL",
+    regions: &["PL"],
     months: ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"],
     months_of: ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
     short_months: ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"],

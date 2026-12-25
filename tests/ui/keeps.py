@@ -97,17 +97,19 @@ def language(name, app, holds, row):
     AC-4)."""
     check(f"a document of Desk {name} follows the language of the system at first", not holds("styles.xml", "fo:language="))
     activate(name, "language-region")
-    wait_for("the dialog of the language", lambda: showing_named(app, "Apply"))
-    # Opens the list of languages, and chooses the one after System.
+    wait_for("the dialog of the language", lambda: showing_named(app, "Done"))
+    # Opens the list of languages, searches it, and chooses the one found.
     press("alt+l")
+    time.sleep(0.5)
+    type_text("japan")
     time.sleep(0.5)
     press("Down", "Return")
     time.sleep(0.5)
-    apply = next(n for n in walk(app) if n.get_name() == "Apply" and n.get_n_actions() > 0)
-    apply.do_action(0)
+    done = next(n for n in walk(app) if n.get_name() == "Done" and n.get_n_actions() > 0)
+    done.do_action(0)
     wait_for("the language in the file", lambda: holds("styles.xml", "fo:language="))
     check(f"Language and Region of Desk {name} is kept in the file ({row}, SF-17 AC-4)", True)
-    wait_for("the dialog to close", lambda: showing_named(app, "Apply") is None)
+    wait_for("the dialog to close", lambda: showing_named(app, "Done") is None)
 
 
 def keeps(name, path, edit, rows):

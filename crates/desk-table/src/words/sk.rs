@@ -9,7 +9,7 @@ use super::{Words, czech};
 pub static WORDS: Words = Words {
     code: "sk",
     name: "Slovak",
-    region: "SK",
+    regions: &["SK"],
     months: ["január", "február", "marec", "apríl", "máj", "jún", "júl", "august", "september", "október", "november", "december"],
     months_of: ["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"],
     short_months: ["jan", "feb", "mar", "apr", "máj", "jún", "júl", "aug", "sep", "okt", "nov", "dec"],

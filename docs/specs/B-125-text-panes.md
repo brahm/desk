@@ -246,6 +246,19 @@ Corrections of typing (S162), as in mockup 415:
   to and Never Correct, each with what was typed. The first puts it back, in one
   step to undo. The second puts it back and learns the word.
 
+Language and Region (T149), as in mockup 416:
+
+- AC-63. Language has System and 48 languages, with a search. They include the
+  ten that Pages lists and Desk did not have: Arabic, Danish, Finnish, Japanese,
+  Malay, Thai, Turkish, Vietnamese, and Chinese in its two scripts.
+- AC-64. The regions of the language come first, with a mark on the one chosen,
+  and then the other regions by continent. With System they are off.
+- AC-65. An example shows the date and the time, a number and an amount, and
+  follows the language and the region at once.
+- AC-66. A date typed on a page, a sheet and a slide is written in the language
+  and region chosen. The files of the three apps keep them, with the script of
+  the language when it has more than one.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
@@ -265,12 +278,13 @@ Corrections of typing (S162), as in mockup 415:
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62, and on a page for AC-12, AC-17, AC-18 and AC-29 to
-  AC-34.
+  to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62
+  and AC-66, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
-- A test of the Styles page for AC-54.
-- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52 and AC-58, and the corpus files of
+- A test of the Styles page for AC-54, and of the dialog for AC-63 to AC-65.
+- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52, AC-58
+  and AC-66, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
@@ -280,6 +294,6 @@ D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
 says it for the Layout tab, D-182 for the columns of a box, D-183
 for a selection with several values, D-184 for text typed over other text,
-D-185 for lists, D-186 for the ready styles and their names, and D-192 for the
-quotes of the lists and for what reads as a phone number, and D-193 for the
-language to check by and Never Correct. A reading on the Mac settles them.
+D-185 for lists, D-186 for the ready styles and their names, D-192 for the
+quotes of the lists and for what reads as a phone number, D-193 for the
+language to check by and Never Correct, and D-194 for the regions of a language. A reading on the Mac settles them.

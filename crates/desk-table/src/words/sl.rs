@@ -9,7 +9,7 @@ use super::{Words, slovenian};
 pub static WORDS: Words = Words {
     code: "sl",
     name: "Slovenian",
-    region: "SI",
+    regions: &["SI"],
     months: ["januar", "februar", "marec", "april", "maj", "junij", "julij", "avgust", "september", "oktober", "november", "december"],
     months_of: ["januar", "februar", "marec", "april", "maj", "junij", "julij", "avgust", "september", "oktober", "november", "december"],
     short_months: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"],

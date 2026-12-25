@@ -9,7 +9,7 @@ use super::{Words, one_and_many};
 pub static WORDS: Words = Words {
     code: "de",
     name: "German",
-    region: "DE",
+    regions: &["DE", "AT", "BE", "CH", "LI", "LU"],
     months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
     months_of: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
     short_months: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
