@@ -265,7 +265,7 @@ T134	numbers	Done	C3	SF-35	Text	3	0	0	0	reusable	Every row of the survey that ci
 T135	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Capitalization
 T136	numbers	Done	C3	SF-35	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Superscript, subscript, baseline
 T137	numbers	Done	C3	SF-35	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character spacing, ligatures
-T139	numbers	Started	C3	SF-39	Text	13	0	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps, for text, objects, cells, tables and charts (B-125 AC-37 to AC-47).	B-125	Paragraph, character and list styles
+T139	numbers	Done	C3	SF-39	Text	13	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph, character and list styles
 T140	numbers	Done	C3	SF-35	Text	26	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Alignment, spacing, indents, tabs
 T141	numbers	Done	C3	SF-36	Text	12	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lists with bullets, numbers, levels
 T142	numbers	Done	C3	SF-35	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Columns in a text box
@@ -274,7 +274,7 @@ T144	numbers	Done	C3	SF-40	Text	5	0	0	0	reusable	Every row of the survey that ci
 T145	numbers	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 T146	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents
 T147	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Date, file name, page number
-T148	numbers	Started	C3	SF-44	Text	7	4	0	0	adjust	The app does not use it yet, so it takes the mark of its function. The formats and the update of the fields of date are B-127 (W7), Rotate to Horizontal is B-100 (X1), and the phonetic guide of a cell is B-326 (C4).	B-100 B-127 B-326	Languages: bidirectional, vertical, phonetic guide, CJK
+T148	numbers	Done	C3	SF-44	Text	10	1	0	0	adjust	Differ or are absent: NS-0076 Transformations > Rotate to Horizontal, Full Width Characters.	B-100	Languages: bidirectional, vertical, phonetic guide, CJK
 T149	numbers	Done	C3	SF-19	Documents	3	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Formatting by spreadsheet language
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
 T154	numbers	Started	C3	SF-43	Text	22	0	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127	Links on text and objects
@@ -298,7 +298,7 @@ T172	numbers	Done	C2	SF-20	Canvas	72	0	0	0	refactor	It works on a page, which se
 T173	numbers	Done	C3	SF-42	Text	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Find and replace
 T174	numbers	Done	C3	SF-45	Text	17	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Comments
 T175	numbers	Done	C3	SF-45	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Author name and color
-T177	numbers	Started	C3	SF-41	Text	5	6	0	0	reusable	The app does not use it yet, so it takes the mark of its function. The marks, the page of the sidebar with the language to check by, and Check Document Now, for the text of the three apps. The text of cells is B-325 (C4).	B-325	Spelling and grammar
+T177	numbers	Done	C3	SF-41	Text	11	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Spelling and grammar
 T185	numbers	Started	T5	SF-69	Canvas	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	-	VoiceOver
 T188	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Open Desk ODF, with the extensions
 T193	numbers	Done	C1	SF-68	Files	0	0	0	0	refactor	The conversions that every app needs are inside the modules of the formats of Desk Writer. They move to modules of their own, and the filters of spreadsheets and presentations add their container alone (B-171).	B-171	Save ODF with the Desk extensions
@@ -355,7 +355,7 @@ S073	keynote	Done	C3	SF-40	Text	2	0	0	0	reusable	Every row of the survey that ci
 S074	keynote	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Smart quotes and dashes
 S075	keynote	Done	C3	SF-40	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Text replacement
 S076	keynote	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Special characters, accents, emoji
-S080	keynote	Started	C3	SF-44	Text	5	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. The formats and the update of the fields of date are B-127 (W7), Rotate to Horizontal is B-100 (X1), and the phonetic guide of a cell is B-326 (C4).	B-100 B-127 B-326	Bidirectional, vertical, phonetic guide, CJK emphasis
+S080	keynote	Started	C3	SF-44	Text	5	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. The formats and the update of the fields of date are B-127 (W7) and Rotate to Horizontal is B-100 (X1).	B-100 B-127	Bidirectional, vertical, phonetic guide, CJK emphasis
 S081	keynote	Done	C3	SF-39	Text	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph styles
 S082	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character styles
 S083	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	List styles

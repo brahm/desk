@@ -25,6 +25,7 @@ use crate::view::{CommentFlag, DocumentView, WeakView};
 
 mod cell_drag;
 mod cell_links;
+mod cell_spelling;
 mod cell_typing;
 mod changes;
 mod chart_looks;
@@ -113,6 +114,7 @@ use fields::note_at;
 pub use find::{Hit, Match, Place};
 pub use letters::{LetterMark, LetterStep};
 pub use links::default_toc;
+pub(crate) use links::typed_address;
 use links::{bookmarks, detect_link, link_at};
 use list_items::{ItemDrag, in_list};
 pub use mask::PICTURE_SIZES;
@@ -287,6 +289,8 @@ struct State {
     /// The cursor at the end of a word being typed, which the spelling
     /// checker leaves unmarked until the cursor leaves it.
     squiggle_skip: Option<Spot>,
+    /// The mistakes in the cells of the tables.
+    cell_mistakes: cell_spelling::CellMistakes,
     /// Whether a dead key began a sequence of `TextEditor::compose` that
     /// has not ended (W065).
     composing: bool,
@@ -589,6 +593,7 @@ impl TextEditor {
                 others: Vec::new(),
                 adding: false,
                 squiggle_skip: None,
+                cell_mistakes: cell_spelling::CellMistakes::default(),
                 composing: false,
                 file_name: String::new(),
                 story: None,

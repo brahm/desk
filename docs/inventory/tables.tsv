@@ -12,7 +12,7 @@ T008	3.1 Window, menus and panes	Instant calculations	Different	15.4	D-001	In	Pa
 T009	3.1 Window, menus and panes	Reorganize	Different	15.4	D-001	In	Missing	the window changes (D-008)	T3	Organize (sort, filter) in a sidebar (phase 5)
 T010	3.1 Window, menus and panes	Function Browser	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	The Function Browser exists in Writer; opening it on typing \"=\" in Tables is missing
 T011	3.1 Window, menus and panes	Media Browser 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	The Media button opens the Media Browser of Desk Writer, and Music, Photos and Movies go on the sheet (NINT-14)
-T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Done	-	C3	Popovers of the fonts and the colors for the text of an object; for a cell, B-324
+T012	3.1 Window, menus and panes	Colors / Fonts window	Different	15.4	D-001	In	Done	-	C3	Popovers of the fonts and the colors for the text of an object and of cells
 T013	3.1 Window, menus and panes	Document Warnings window	Different	15.4	D-001	In	Done	-	C1	Document Warnings lists what a file of another program lost, with each picture by its name and the reason, and the fonts the system lacks, each with Replace; behind the banner of Desk Writer (NINT-15, SF-17 AC-6 and AC-7)
 T014	3.1 Window, menus and panes	Zoom	Different (place)	15.4	D-001	In	Done	the zoom menu has no 10%, which Numbers 16.0 has (B-136)	B1	Zoom (NINT-04)
 T015	3.1 Window, menus and panes	Full screen	Equal	Equal in both	-	In	Done	-	B1	Fullscreen in the View menu, F11 and Escape, as in Writer (NINT-06)
@@ -139,16 +139,16 @@ T135	3.9 Text and styles	Capitalization	Different	15.4	D-001	In	Done	-	C3	All th
 T136	3.9 Text and styles	Superscript, subscript, baseline	Equal	Equal in both	-	In	Done	-	C3	With the shift in points, for the text of a cell too (D-210, D-211)
 T137	3.9 Text and styles	Character spacing, ligatures	Equal	Equal in both	-	In	Done	-	C3	For the text of a cell too (D-210, D-211)
 T138	3.9 Text and styles	Font smoothing	Only '09	'09, in the form of the 15	D-002	Not applicable to GNOME (D-005)	Not applicable	-	-	Font smoothing belongs to the system
-T139	3.9 Text and styles	Paragraph, character and list styles	Only 15	15.4	D-001	In	Started	-	C3	Done for the text of boxes and shapes, and the paragraph and character styles of whole cells (D-210); the lists of the text of a cell are B-324, in C4
+T139	3.9 Text and styles	Paragraph, character and list styles	Only 15	15.4	D-001	In	Done	-	C3	In boxes, shapes and the text of cells; whole cells take the paragraph and character styles (D-210)
 T140	3.9 Text and styles	Alignment, spacing, indents, tabs	Equal	Equal in both	-	In	Done	-	C3	The Style and Layout tabs of the text, for whole cells (D-210) and for the text selected in one (D-211) too
-T141	3.9 Text and styles	Lists with bullets, numbers, levels	Equal	Equal in both	-	In	Done	-	C3	Lists of Writer
+T141	3.9 Text and styles	Lists with bullets, numbers, levels	Equal	Equal in both	-	In	Done	-	C3	Lists of Writer, also in the text of a cell
 T142	3.9 Text and styles	Columns in a text box	Equal	Equal in both	-	In	Done	-	C3	Columns in boxes of Writer
 T143	3.9 Text and styles	Drop cap, automatic fractions, review highlight	Only 15	15.4	D-001	In	Done	-	C3	Drop cap and highlight in a box or a shape, fractions also in a cell
 T144	3.9 Text and styles	Smart quotes and dashes	Different	15.4	D-001	In	Done	-	C3	Quotes and dashes of Writer, in the style chosen in the preferences; Writer tables already take them in their cells
 T145	3.9 Text and styles	Text replacement	Different	15.4	D-001	In	Done	-	C3	Replacement of Writer, from the list the three apps share; Writer tables already take it in their cells
 T146	3.9 Text and styles	Special characters, accents	Equal	Equal in both	-	In	Done	-	C3	GTK special characters
 T147	3.9 Text and styles	Date, file name, page number	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C3	Date, page number, number of pages and file name in the text of an object; in a cell, the date and the file name as text (B-169 AC-29)
-T148	3.9 Text and styles	Languages: bidirectional, vertical, phonetic guide, CJK	Only 15	15.4	D-001	In	Started	-	C3	The phonetic guide in boxes and shapes (NXVI-64), and vertical text in them (NXVI-63); the phonetic guide of cells is B-326 (C4)
+T148	3.9 Text and styles	Languages: bidirectional, vertical, phonetic guide, CJK	Only 15	15.4	D-001	In	Done	-	C3	The phonetic guide in boxes, shapes and cells (NXVI-64), and vertical text in boxes and shapes (NXVI-63)
 T149	3.9 Text and styles	Formatting by spreadsheet language	Only 15	15.4	D-001	In	Done	-	C3	Language and Region, in the main menu, kept in the ODS (NXVI-04)
 T150	3.9 Text and styles	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictation
 T151	3.9 Text and styles	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
@@ -177,7 +177,7 @@ T173	3.11 Review and search	Find and replace	Different	15.4, plus what the '09 d
 T174	3.11 Review and search	Comments	Different	15.4	D-001	In	Done	-	C3	Comments on a cell, an object, the text of a box and the sheet itself, kept in ODS. In print: T5 (T035)
 T175	3.11 Review and search	Author name and color	Only 15	15.4	D-001	In	Done	-	C3	The author of Preferences, and View > Author Color, kept in ODS (B-169)
 T176	3.11 Review and search	Change tracking	Equal	Equal in both	-	Not applicable to GNOME (D-005)	Not applicable	-	-	Neither version has change tracking in Numbers
-T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer, as a page of the sidebar; the text of cells is B-325 (C4)
+T177	3.11 Review and search	Spelling and grammar	Equal	Equal in both	-	In	Done	the window changes (D-008)	C3	Spelling of Writer, as a page of the sidebar, also in the text of cells (D-212)
 T178	3.11 Review and search	Dictionary and lookup 🌐 (in both)	Equal	Equal in both	-	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictionary and lookup (online)
 T179	3.11 Review and search	Writing Tools (AI) 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Writing Tools
 T180	3.12 Collaboration, cloud, automation and accessibility	Real-time collaboration 🌐 (in both) 💲 (in 15)	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Collaboration

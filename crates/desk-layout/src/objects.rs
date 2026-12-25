@@ -418,9 +418,8 @@ impl PlacedObject {
     /// The lines of a cell of this table, where the page shows them.
     pub fn cell_lines(&self, cell: (u32, u32)) -> Option<Vec<PlacedLine>> {
         let mut cells = self.table.as_ref()?.cells.iter();
-        let mut lines = cells.find(|c| (c.row, c.col) == cell)?.lines.clone();
-        crate::tables::shift(&mut lines, self.x, self.y);
-        Some(lines)
+        let found = cells.find(|c| (c.row, c.col) == cell)?;
+        Some(found.lines_from(self.x, self.y))
     }
 
     /// This object, or the one inside it, in a group at any depth, with an

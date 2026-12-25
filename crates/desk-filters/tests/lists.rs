@@ -9,10 +9,11 @@ use std::sync::Arc;
 use desk_filters::{
     read_odp, read_ods, read_odt, write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt,
 };
+use desk_model::table::Content;
 use desk_model::{
     Anchor, Caption, Captions, Document, Editor, Frame, Length, ListLabel, ListLevel, ListStyle,
     MarginField, MarginKind, MarginPages, MarginPlace, NumberFormat, Object, ObjectKind, Op,
-    ParaAttrs, Paragraph, Picture, Run, Shape, StyleFamily, StyleId, TextBox,
+    ParaAttrs, Paragraph, Picture, RichText, Run, Shape, StyleFamily, StyleId, Table, TextBox,
 };
 use desk_odf as odf;
 
@@ -150,6 +151,11 @@ fn texts(document: &Document) -> Vec<Vec<String>> {
                 add(document, member, out);
             }
         }
+        if let ObjectKind::Table(table) = &object.kind
+            && let Content::Text(text) = &table.cell(1, 1).content
+        {
+            out.push(shown(document, &text.paragraphs()));
+        }
     }
     let mut out = Vec::new();
     for object in document.objects().iter() {
@@ -158,8 +164,9 @@ fn texts(document: &Document) -> Vec<Vec<String>> {
     out
 }
 
-/// The document with a box, a shape with a title and a caption off, and a
-/// group of a box, each with [`text`].
+/// The document with a box, a shape with a title and a caption off, a group
+/// of a box, and a table with a cell (B-317-text-of-cells AC-17), each with
+/// [`text`].
 fn with_lists(mut document: Document, anchor: Anchor) -> Document {
     document.add_list_styles(Some(&pixel()));
     let none = document.new_id();
@@ -194,10 +201,14 @@ fn with_lists(mut document: Document, anchor: Anchor) -> Document {
     let member = object(&mut document, ObjectKind::TextBox(member), 400.0);
     let group = ObjectKind::Group(vec![member].into());
     let group = object(&mut document, group, 400.0);
+    let mut table = Table::new(2, 2);
+    let cell = RichText::from_paragraphs(text(&mut document));
+    table.set_content(1, 1, Content::Text(cell));
+    let table = object(&mut document, ObjectKind::Table(Arc::new(table)), 560.0);
     let mut editor = Editor::new(document);
     editor
         .edit("Objects", |edit| {
-            for object in [first, shape, group] {
+            for object in [first, shape, group, table] {
                 edit.add_object(object)?;
             }
             Ok(())
@@ -259,7 +270,7 @@ fn s092_t141_the_lists_of_every_text_come_back() {
     };
     for (name, document, write, read) in kinds {
         let expected = texts(&document);
-        assert_eq!(expected.len(), 5, "{name}");
+        assert_eq!(expected.len(), 6, "{name}");
         assert!(expected[0][0].starts_with(r#"one: Some(("1.", 0, "Numbered""#));
         assert!(expected[0][2].starts_with(r#"beside: Some(("", 0, "Numbered""#));
         assert!(expected[0][8].starts_with(r#"nine: Some(("9.", 0, "Numbered""#));

@@ -76,25 +76,28 @@ impl Document {
 }
 
 impl Edit {
+    /// The character style Link, made when the document has none.
+    pub(crate) fn link_style(&mut self) -> Result<StyleId, ModelError> {
+        if let Some(look) = self.document().link_style() {
+            return Ok(look);
+        }
+        let mut style = CharacterStyle::new(self.new_id(), LINK_STYLE);
+        style.character = link_look();
+        let id = style.id;
+        self.put(style)?;
+        Ok(id)
+    }
+
     /// Links the text between two positions to a place, and gives what had
-    /// no link the character style Link, made when the document has none.
-    /// Text that links somewhere already keeps its look.
+    /// no link the character style Link. Text that links somewhere already
+    /// keeps its look.
     pub fn set_link_with_look(
         &mut self,
         start: Position,
         end: Position,
         link: &Arc<str>,
     ) -> Result<(), ModelError> {
-        let look = match self.document().link_style() {
-            Some(look) => look,
-            None => {
-                let mut style = CharacterStyle::new(self.new_id(), LINK_STYLE);
-                style.character = link_look();
-                let id = style.id;
-                self.put(style)?;
-                id
-            }
-        };
+        let look = self.link_style()?;
         self.map_runs(start, end, |run| {
             if run.attrs.link.is_none() {
                 run.style = Some(look);

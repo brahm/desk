@@ -257,6 +257,14 @@ fn char_css(format: &CharFormat, base: &CharFormat) -> String {
     css
 }
 
+/// Puts the label of a list item before its text, if it has one.
+fn push_label(html: &mut String, item: Option<&desk_model::ListItem>) {
+    if let Some(item) = item.filter(|item| !item.label.is_empty()) {
+        let label = escape(&item.label);
+        let _ = write!(html, "<span class=\"label\">{label}</span>");
+    }
+}
+
 /// The CSS of the letters of a style, whole.
 fn style_char_css(format: &CharFormat) -> String {
     let mut css = format!(
@@ -649,7 +657,7 @@ impl<'a> Book<'a> {
     /// look that the cell has in the page.
     fn cell_text(&mut self, paragraphs: &[Paragraph], styles: &Styles, here: usize) -> String {
         let mut html = String::new();
-        for paragraph in paragraphs {
+        for (paragraph, item) in paragraphs.iter().zip(styles.list_items(paragraphs)) {
             let own = |css: &str| format!("<p style=\"{}\">", escape(css));
             html.push_str(&if cells::is_as_cell(paragraph) {
                 own("margin:0")
@@ -659,6 +667,7 @@ impl<'a> Book<'a> {
                 let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
                 own(&para_css(&format))
             });
+            push_label(&mut html, item.as_ref());
             let mut none = Chapter::default();
             self.runs(paragraph, &mut html, &mut none, &mut 0, here);
             html.push_str("</p>");
@@ -904,15 +913,7 @@ impl<'a> Book<'a> {
                             let _ = write!(html, " style=\"{}\"", escape(&own));
                         }
                         html.push('>');
-                        if let Some(Some(item)) = items.get(index)
-                            && !item.label.is_empty()
-                        {
-                            let _ = write!(
-                                html,
-                                "<span class=\"label\">{}</span>",
-                                escape(&item.label)
-                            );
-                        }
+                        push_label(&mut html, items.get(index).and_then(Option::as_ref));
                         if let Some(level) = level
                             && self.options.use_toc
                         {

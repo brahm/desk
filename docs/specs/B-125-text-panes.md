@@ -333,11 +333,11 @@ The numbers and the sizes of East Asia (PXV-45, PXV-46):
 
 ## Out of this item
 
-- The rest of the text of a cell, which needs rich text there. B-324 (C4) has
+- The rest of the text of a cell, which needs rich text there. B-324 (C4) had
   its fonts, styles, fills and spacing, and B-323 (C4) the layout of its
   paragraphs.
-- The spelling of the text of a cell is B-325 (C4), and its phonetic guide
-  B-326 (C4).
+- The spelling and the phonetic guide of the text of a cell, which are in
+  [B-317-text-of-cells](B-317-text-of-cells.md).
 - Vertical text of a box in files of iWork is B-328 (C6).
 - Rotate to Horizontal shows off until vertical text has it, B-100 (X1).
 - A dial for the angle of a gradient: the mockups draw a field with two

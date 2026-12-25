@@ -46,6 +46,16 @@ pub struct CellLayout {
     pub objects: Vec<(desk_model::NodeId, (f32, f32, f32, f32))>,
 }
 
+impl CellLayout {
+    /// Its lines where a page shows them, with the top left corner of the
+    /// frame of the table at a point.
+    pub fn lines_from(&self, x: f32, y: f32) -> Vec<PlacedLine> {
+        let mut lines = self.lines.clone();
+        shift(&mut lines, x, y);
+        lines
+    }
+}
+
 /// The room between the text of a cell and the objects after it, and
 /// between those objects, in points (W106).
 const CELL_OBJECT_GAP: f32 = 2.0;

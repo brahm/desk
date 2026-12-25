@@ -15,6 +15,9 @@ use super::{State, TextEditor, stories};
 pub(super) struct Corrected {
     /// Its paragraph.
     paragraph: desk_model::NodeId,
+    /// Its cell: the paragraphs of a cell are others each time that it is
+    /// edited.
+    cell: Option<Story>,
     /// What was typed.
     typed: String,
     /// What took its place.
@@ -55,9 +58,16 @@ impl State {
         }
         self.corrected.push(Corrected {
             paragraph: at.paragraph,
+            cell: self.edited_cell(),
             typed: typed[start..at.offset].to_owned(),
             now: now[start..end].to_owned(),
         });
+    }
+
+    /// The cell being edited.
+    fn edited_cell(&self) -> Option<Story> {
+        let story = self.story.as_ref()?.story;
+        matches!(story, Story::Cell { .. }).then_some(story)
     }
 
     /// The last correction whose text is around a spot, with where it is.
@@ -66,9 +76,11 @@ impl State {
     fn correction(&self, spot: Spot) -> Option<(Corrected, Selection)> {
         let paragraph = self.editor.document().body().get(spot.paragraph)?;
         let text = paragraph.text();
+        let cell = self.edited_cell();
         let mut kept = self.corrected.iter().rev();
         kept.find_map(|corrected| {
-            if corrected.paragraph != paragraph.id() {
+            let same = cell.is_some() || corrected.paragraph == paragraph.id();
+            if corrected.cell != cell || !same {
                 return None;
             }
             let places = text.match_indices(&corrected.now);
@@ -199,6 +211,14 @@ impl TextEditor {
                 preferences.check_spelling,
                 preferences.proofread,
             ));
+            let mut cells = std::mem::take(&mut state.cell_mistakes);
+            squiggles.extend(cells.squiggles(
+                Self::main_document(&state),
+                Self::main_layout(&state),
+                story,
+                (preferences.check_spelling, preferences.proofread),
+            ));
+            state.cell_mistakes = cells;
             squiggles
         };
         self.view.set_squiggles(squiggles);
@@ -331,15 +351,31 @@ impl TextEditor {
             return None;
         }
         // From the selection to the end of its text, then through the
-        // headers, footers and notes, and round to the selection.
-        let contexts: Vec<Option<Story>> = std::iter::once(None)
-            .chain(
-                stories::story_pages(Self::main_layout(&self.state.borrow()))
-                    .into_iter()
-                    .map(|(story, _)| Some(story)),
-            )
-            .collect();
-        let here = self.story();
+        // headers, footers, notes, boxes and cells, and round to the
+        // selection.
+        let cell = self.selected_cells().map(|cells| Story::Cell {
+            table: cells.id,
+            row: cells.focus.0,
+            col: cells.focus.1,
+        });
+        let here = self.story().or(cell);
+        // From the start of a cell that is selected and not edited.
+        let from = if cell.is_some() {
+            (0, 0)
+        } else {
+            (end.paragraph, end.offset)
+        };
+        let contexts: Vec<Option<Story>> = {
+            let mut state = self.state.borrow_mut();
+            let mut cells = std::mem::take(&mut state.cell_mistakes);
+            let (document, layout) = (Self::main_document(&state), Self::main_layout(&state));
+            let mut stories = stories::story_pages(layout);
+            stories.extend(cells.cells(document, layout, here, (spelling, proofreading)));
+            stories.sort_by_key(|&(_, page)| page);
+            state.cell_mistakes = cells;
+            let stories = stories.into_iter().map(|(story, _)| Some(story));
+            std::iter::once(None).chain(stories).collect()
+        };
         let rank = contexts.iter().position(|c| *c == here).unwrap_or(0);
         let count = contexts.len();
         for step in 0..=count {
@@ -359,9 +395,9 @@ impl TextEditor {
                     .find(|m| {
                         let at = (index, m.range.start);
                         if step == 0 {
-                            at >= (end.paragraph, end.offset)
+                            at >= from
                         } else if step == count {
-                            at < (end.paragraph, end.offset)
+                            at < from
                         } else {
                             true
                         }

@@ -364,6 +364,14 @@ impl<T: CellText> Table<T> {
         self.widths.len() as u32
     }
 
+    /// Whether a row is one that nothing changed since this table and
+    /// `other`, a copy of it, were one. It looks at no cell.
+    pub fn same_row(&self, other: &Self, row: u32) -> bool {
+        let rows = |table: &Self| table.rows.get(row as usize).cloned();
+        let both = rows(self).zip(rows(other));
+        both.is_some_and(|(one, other)| Arc::ptr_eq(&one, &other))
+    }
+
     /// How many header rows.
     pub fn header_rows(&self) -> u32 {
         self.header_rows
