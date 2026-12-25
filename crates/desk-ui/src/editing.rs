@@ -499,6 +499,8 @@ struct State {
     invisibles: bool,
     /// Whether the lines between linked text boxes show (VMI-03).
     connection_lines: bool,
+    /// A text box of the thread that changed last (PXV-13).
+    changed_thread: Option<desk_model::NodeId>,
     /// The text as screen readers read it.
     access: AccessText,
     on_change: Vec<Rc<dyn Fn()>>,
@@ -954,7 +956,8 @@ impl TextEditor {
                 pending: None,
                 on_select: Vec::new(),
                 invisibles: false,
-                connection_lines: true,
+                connection_lines: false,
+                changed_thread: None,
                 access: AccessText::default(),
                 spelling_scope: None,
                 others: Vec::new(),

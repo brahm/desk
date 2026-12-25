@@ -23,9 +23,9 @@ impl DocumentWindow {
         });
         self.actions.add_action(&invisibles);
 
-        // The lines between linked text boxes, which show until hidden
-        // (VMI-03).
-        let lines = gio::SimpleAction::new_stateful("connection-lines", None, &true.to_variant());
+        // The lines between linked text boxes, which Pages '09 has and Pages
+        // 16.0 does not: they show when asked (VMI-03, D-166).
+        let lines = gio::SimpleAction::new_stateful("connection-lines", None, &false.to_variant());
         let weak = Rc::downgrade(self);
         lines.connect_change_state(move |action, value| {
             let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
