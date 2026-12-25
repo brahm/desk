@@ -74,7 +74,7 @@ fn lst_01_a_marker_makes_a_list() {
     assert_eq!(document.body().get(0).unwrap().text(), "third");
     assert_eq!(labels(&editor), ["3.", "-"]);
     let styles = document.styles();
-    assert!(styles.by_name(StyleFamily::List, "Numbered List").is_some());
+    assert!(styles.by_name(StyleFamily::List, "Numbered").is_some());
     assert!(styles.by_name(StyleFamily::List, "Dash").is_some());
     // A paragraph already in a list keeps its text.
     let again = editor
@@ -524,4 +524,168 @@ fn pxv_11_a_dragged_item_moves_with_the_items_under_it() {
     assert_eq!(moved, 3..4);
     assert_eq!(texts(&editor), ["b", "c", "a", "d", "e"]);
     assert_eq!(levels(&editor), [0, 1, 0, 1, 0]);
+}
+
+/// The names of the list styles of a document, in their order.
+fn list_names(editor: &Editor) -> Vec<String> {
+    let styles = editor.document().styles();
+    styles
+        .iter()
+        .filter(|s| s.family() == StyleFamily::List)
+        .map(|s| s.name().to_owned())
+        .collect()
+}
+
+#[test]
+fn b125_lists_a_new_document_starts_with_the_ready_list_styles() {
+    let mut document = Document::new_word_processing();
+    document.add_list_styles(None);
+    let mut editor = Editor::new(document);
+    let ready = [
+        "Bullet",
+        "Big Bullet",
+        "Dash",
+        "Numbered",
+        "Lettered",
+        "Harvard",
+        "Note Taking",
+    ];
+    assert_eq!(list_names(&editor), ready);
+    // What is typed takes the ready style of its kind, and makes none.
+    let start = editor.document().start();
+    editor
+        .edit("Typing", |edit| {
+            edit.insert_text(start, "1. one\n- two\nA. three\n\u{2022} four")
+        })
+        .unwrap();
+    for index in 0..4 {
+        let id = at(&editor, index).paragraph;
+        editor
+            .edit("List", |edit| edit.list_from_marker(id))
+            .unwrap();
+    }
+    assert_eq!(labels(&editor), ["1.", "\u{2013}", "A.", "\u{2022}"]);
+    assert_eq!(list_names(&editor), ready);
+    // A small letter is another kind of number than Lettered.
+    let last = Position::new(at(&editor, 3).paragraph, 4);
+    editor
+        .edit("Typing", |edit| edit.insert_text(last, "\na. five"))
+        .unwrap();
+    let id = at(&editor, 4).paragraph;
+    editor
+        .edit("List", |edit| {
+            edit.set_list_style(Position::new(id, 0), Position::new(id, 0), None)?;
+            edit.list_from_marker(id)
+        })
+        .unwrap();
+    assert_eq!(labels(&editor)[4], "a.");
+    assert_eq!(list_names(&editor)[7..], ["Lower Lettered"]);
+}
+
+#[test]
+fn b125_lists_a_new_list_takes_a_style_of_its_kind() {
+    let mut editor = editor();
+    // A document of an older Desk or of Pages '09 names it another way.
+    let old = add(&mut editor, ListStyle::numbered, "Numbered List");
+    let found = editor
+        .edit("List", |edit| {
+            edit.list_style_or_add("Numbered", ListStyle::numbered)
+        })
+        .unwrap();
+    assert_eq!(found, old);
+    // A Bullet that the user made a number is no bullet any more.
+    let bullet = add(&mut editor, ListStyle::bullet, "Bullet");
+    let number = editor.document().styles().list(old).unwrap().levels[0].clone();
+    editor
+        .edit("Redefine", |edit| edit.set_list_level(bullet, 0, number))
+        .unwrap();
+    let found = editor
+        .edit("List", |edit| {
+            edit.list_style_or_add("Bullet", ListStyle::bullet)
+        })
+        .unwrap();
+    assert_ne!(found, bullet);
+    assert_eq!(list_names(&editor)[2..], ["Bullet 2"]);
+}
+
+#[test]
+fn b125_lists_an_item_with_no_label_keeps_its_indents() {
+    let mut editor = editor();
+    let numbered = add(&mut editor, ListStyle::numbered, "Numbered");
+    let (a, b, c) = (at(&editor, 0), at(&editor, 1), at(&editor, 2));
+    editor
+        .edit("List", |edit| {
+            edit.set_list_style(a, c, Some(numbered))?;
+            edit.change_list_items(b, b, |level| level.label = ListLabel::None)
+        })
+        .unwrap();
+    // It takes no number, and the numbers go on after it.
+    assert_eq!(labels(&editor)[..3], ["1.", "", "2."]);
+    let document = editor.document();
+    let items = document.styles().list_items(document.body().iter());
+    let item = items[1].as_ref().expect("it is still an item");
+    assert_eq!(item.number, None);
+    assert_eq!(item.definition.text_indent, Length::from_points(18));
+    // A paragraph with no list and no indents is no item.
+    assert!(items[3].is_none());
+    // Another list style takes its place with nothing left of its own.
+    editor
+        .edit("List", |edit| edit.set_list_style(b, b, Some(numbered)))
+        .unwrap();
+    assert_eq!(labels(&editor)[..3], ["1.", "2.", "3."]);
+
+    // A paragraph outside a list takes the indents of one through None.
+    let none = add(&mut editor, ListStyle::none, "None");
+    let d = at(&editor, 3);
+    editor
+        .edit("Indent", |edit| {
+            edit.set_list_style(d, d, Some(none))?;
+            edit.change_list_items(d, d, |level| {
+                level.label_indent = Length::from_points(20);
+            })
+        })
+        .unwrap();
+    let document = editor.document();
+    let items = document.styles().list_items(document.body().iter());
+    let item = items[3].as_ref().expect("its indents make it one");
+    assert_eq!(item.definition.label_indent, Length::from_points(20));
+    // Return and Tab do not take it for an item of a list.
+    assert_eq!(document.list_level(3), None);
+}
+
+#[test]
+fn b125_lists_a_style_is_made_and_redefined_from_the_selection() {
+    let mut editor = editor();
+    let bullet = add(&mut editor, ListStyle::bullet, "Bullet");
+    let numbered = add(&mut editor, ListStyle::numbered, "Numbered");
+    let a = at(&editor, 0);
+    let made = editor
+        .edit("Style", |edit| {
+            edit.set_list_style(a, a, Some(bullet))?;
+            edit.change_list_items(a, a, |level| level.label = ListLabel::bullet("+"))?;
+            edit.new_list_style("Plus", a)
+        })
+        .unwrap();
+    let label = |editor: &Editor, id, level: usize| {
+        let styles = editor.document().styles();
+        styles.list(id).unwrap().levels[level].label.clone()
+    };
+    // The level that the item has of its own, and the others of its list.
+    assert_eq!(label(&editor, made, 0), ListLabel::bullet("+"));
+    assert_eq!(label(&editor, made, 1), ListLabel::bullet("\u{2022}"));
+    // Another style takes the look of the list at the selection, which
+    // keeps the one it has.
+    editor
+        .edit("Redefine", |edit| edit.redefine_style(numbered, a, a))
+        .unwrap();
+    assert_eq!(label(&editor, numbered, 0), ListLabel::bullet("+"));
+    assert_eq!(label(&editor, numbered, 1), ListLabel::bullet("\u{2022}"));
+    assert_eq!(label(&editor, bullet, 0), ListLabel::bullet("\u{2022}"));
+    assert!(editor.document().overrides(a, a).unwrap().list);
+    // Outside a list, there is nothing to take.
+    let b = at(&editor, 1);
+    editor
+        .edit("Redefine", |edit| edit.redefine_style(numbered, b, b))
+        .unwrap();
+    assert_eq!(label(&editor, numbered, 0), ListLabel::bullet("+"));
 }

@@ -1109,6 +1109,10 @@ impl DocumentWindow {
             this.show_new_presentation();
         }
         WINDOWS.with(|w| w.borrow_mut().push(this.clone()));
+        // The menus of the styles in the Inspector run the commands of the
+        // drawer.
+        this.root
+            .insert_action_group("styles", Some(this.drawer.actions()));
         let tab = frame.add(&this.root, this.clone());
         this.tab.set(tab).ok();
         this.show_title(info.name);
@@ -7007,7 +7011,14 @@ mod tests {
 
     #[test]
     fn mod_03_a_document_without_a_template_starts_with_basic_styles() {
-        let count = |target: &str| crate::new_text(target).styles().len();
+        let count = |target: &str| {
+            let document = crate::new_text(target);
+            let styles = document.styles();
+            let is_list = |s: &&desk_model::Style| s.family() == desk_model::StyleFamily::List;
+            // The list styles are the same in every document (LST-05).
+            assert_eq!(styles.iter().filter(is_list).count(), 8, "{target}");
+            styles.len() - 8
+        };
         // Body and the eight styles of the Blank templates of Pages 15.4.
         assert_eq!(count("blank"), 9);
         assert_eq!(count("layout"), 9);

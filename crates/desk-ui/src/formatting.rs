@@ -1538,7 +1538,7 @@ mod tests {
             }),
             ("text box", &|| editor.insert_shape(NewShape::TextBox)),
             ("image", &|| {
-                let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+                let picture = crate::bullet_pictures::default_picture().unwrap();
                 editor.insert_picture_at(picture, None);
             }),
             ("movie", &|| {
@@ -1639,7 +1639,7 @@ mod tests {
             let line = insert(&|| editor.insert_shape(crate::editing::NewShape::Line));
             let chart = insert(&|| editor.insert_chart(desk_model::chart::ChartKind::Column));
             let picture = insert(&|| {
-                let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+                let picture = crate::bullet_pictures::default_picture().unwrap();
                 editor.insert_picture_at(picture, None);
             });
             let select = |ids: &[desk_model::NodeId]| {

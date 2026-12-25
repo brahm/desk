@@ -116,6 +116,37 @@ writer/14, tables/19 and slides/14):
 - AC-28. Text typed or pasted over a selection has the style, the font and
   the color of the first letter it replaces. A link replaced whole goes.
   Text typed after the mark of a note is not raised.
+- AC-29. A new document has the list styles None, Bullet, Big Bullet, Dash,
+  Image, Numbered, Lettered, Harvard and Note Taking. The row List Style
+  names the one in use, with an asterisk when the items changed over it, and
+  opens the list of them, each with its label. A check marks the one in use.
+  The + makes a style from the selection, and the arrow of each opens Redefine
+  from Selection, Clear Override, Rename, Delete and Shortcut. Clear Override
+  is off when there is nothing to clear.
+- AC-30. The row Kind has No Bullets, Text Bullets, Image Bullets and Numbers,
+  and only the rows of that kind show, in the order of the mockups.
+- AC-31. A kind changes the items over their list style, and gives the ready
+  style of the kind to text with no list. No Bullets keeps the text where it
+  is, takes no number, and the next item goes on with the numbers.
+  Each item takes the label of its own level. Items that differ show Different
+  Values in the rows they do not share, and the value chosen goes to all: a
+  kind brings the text with no list into the list of the first item.
+- AC-32. Text with no list has the two indents of a list, and stays in no list
+  when they are set.
+- AC-33. Ready Bullets has twelve characters, and the field beside it takes any
+  text. Ready Images has sixty pictures of Desk's own, and Choose Image takes
+  one of the user.
+- AC-34. Tiered Numbers is a switch, which shows the numbers of the levels
+  above. It comes back with the file also on the first level, where there is
+  none above.
+- AC-35. Typing "1. ", "- ", "A. " and the like starts a list with the ready
+  style of its kind. Return, a second Return, Tab, Shift+Tab, the indent
+  buttons and a drag of the label work in the text of a page, a box, a shape,
+  a sheet and a slide.
+- AC-36. A list in a box, a shape, a title, a caption, a header or a footer
+  comes back from ODT, ODS and ODP as it was, and the lists that other
+  programs write there are read. In Word files, a web page and an EPUB, an
+  item with no label is a paragraph with its indents.
 
 ## Out of this item
 
@@ -124,8 +155,9 @@ writer/14, tables/19 and slides/14):
   paragraphs.
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
-- Kinds of list, their pictures and their ready styles are part 6. The
-  styles drawn in their looks are part 7.
+- The paragraph and character styles drawn in their looks are part 7.
+- The indents of a list on the ruler and the keys of the indent buttons are
+  part 9.
 - A dial for the angle of a gradient: the mockups draw a field with two
   buttons.
 - The filled outline in files of Word is B-321 (C6).
@@ -134,10 +166,10 @@ writer/14, tables/19 and slides/14):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-28, and
-  on a page for AC-12, AC-17 and AC-18.
+  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28 and AC-35,
+  and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
 - Tests of the layout for AC-21, in an oval.
-- Tests of the file for AC-7, AC-16 and AC-20, and the corpus files of
+- Tests of the file for AC-7, AC-16, AC-20 and AC-36, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
@@ -146,6 +178,5 @@ writer/14, tables/19 and slides/14):
 D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
 says it for the Layout tab, D-182 for the columns of a box, D-183
-for a selection with several values, and D-184 for text typed over other
-text. A reading
-on the Mac settles them.
+for a selection with several values, D-184 for text typed over other text,
+and D-185 for lists. A reading on the Mac settles them.

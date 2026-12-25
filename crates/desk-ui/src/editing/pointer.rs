@@ -10,7 +10,7 @@ use gtk::{gdk, glib};
 
 use crate::text_nav::{self, Selection, Spot};
 
-use super::{ItemDrag, TextEditor, cell_drag, link_at, pointers};
+use super::{TextEditor, cell_drag, link_at, pointers};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Unit {
@@ -128,36 +128,7 @@ impl TextEditor {
             }
             // A press on the label of a list item selects the item, and a
             // drag of it moves the item to another level (LST-02).
-            if presses == 1
-                && !shift
-                && !control
-                && let Some((page, px, py)) = this.view.page_at(x, y)
-                && let Some(paragraph) =
-                    text_nav::label_at(&this.state.borrow().layout, page, px, py)
-            {
-                let selection = text_nav::paragraph_at(
-                    &this.state.borrow().editor.snapshot(),
-                    Spot::new(paragraph, 0),
-                );
-                this.select(selection);
-                let mut state = this.state.borrow_mut();
-                let label = state
-                    .layout
-                    .pages
-                    .get(page)
-                    .and_then(|p| p.lines.iter().find(|l| l.paragraph == paragraph))
-                    .and_then(|l| l.line.label.clone())
-                    .map_or(0.0, |label| f64::from(label.start));
-                let level = state.editor.document().list_level(paragraph).unwrap_or(0);
-                state.typing = false;
-                state.drag_from = None;
-                state.item_drag = Some(ItemDrag {
-                    paragraph,
-                    from: px,
-                    label,
-                    level,
-                    target: None,
-                });
+            if presses == 1 && !shift && !control && this.press_list_label(x, y) {
                 return;
             }
             // A click on a link follows it, unless the document's links

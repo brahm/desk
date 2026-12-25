@@ -687,7 +687,7 @@ mod tests {
                 Document::new_spreadsheet("Sheet", "Table"),
                 Document::new_presentation(),
             ] {
-                let picture = crate::bullet_pictures::pictures().remove(0).1;
+                let picture = crate::bullet_pictures::default_picture().unwrap();
                 let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
                 editor.insert_shape(crate::editing::NewShape::Rectangle);
                 editor.insert_equation(equation("a + b + c"));

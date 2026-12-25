@@ -595,6 +595,29 @@ impl DrawObject {
         )
     }
 
+    /// Adds the lists that its text is in, and that of the objects of a
+    /// group.
+    pub(crate) fn list_members<'a>(&'a self, found: &mut Vec<&'a crate::text::ListMember>) {
+        let inside: Vec<&Paragraph> = match &self.kind {
+            DrawKind::TextBox { paragraphs, .. } => paragraphs.iter().collect(),
+            DrawKind::Gallery { images, .. } => images.iter().flat_map(|i| &i.caption).collect(),
+            DrawKind::Table(table) => {
+                let cells = table.rows.iter().flat_map(|r| &r.cells);
+                cells.flat_map(|c| &c.paragraphs).collect()
+            }
+            DrawKind::Group(objects) => {
+                for object in objects {
+                    object.list_members(found);
+                }
+                Vec::new()
+            }
+            _ => Vec::new(),
+        };
+        for paragraph in inside.into_iter().chain(&self.text) {
+            paragraph.list_members(found);
+        }
+    }
+
     /// The embedded objects of the package, as charts, that it and the
     /// objects of a group link to.
     pub(crate) fn embedded(&self) -> Vec<&str> {
@@ -1086,18 +1109,18 @@ const MAX_DEPTH: usize = 16;
 /// read, in characters, against hostile files (W095).
 pub(crate) const MAX_NAME: usize = 256;
 
-/// A drawing object, if the element is one Desk reads. `paragraph` reads
+/// A drawing object, if the element is one Desk reads. `flow` reads
 /// the paragraphs of a text box.
 pub(crate) fn draw_object(
     e: &Element,
-    paragraph: &dyn Fn(&Element) -> Paragraph,
+    flow: &dyn Fn(&Element) -> Vec<Paragraph>,
 ) -> Option<DrawObject> {
-    draw_object_at(e, paragraph, 0)
+    draw_object_at(e, flow, 0)
 }
 
 fn draw_object_at(
     e: &Element,
-    paragraph: &dyn Fn(&Element) -> Paragraph,
+    flow: &dyn Fn(&Element) -> Vec<Paragraph>,
     depth: usize,
 ) -> Option<DrawObject> {
     if e.name.ns != DRAW || depth > MAX_DEPTH {
@@ -1108,7 +1131,7 @@ fn draw_object_at(
         let link = e.attr(XLINK, "href").map(str::to_owned);
         let mut object = e
             .elements()
-            .find_map(|child| draw_object_at(child, paragraph, depth + 1))?;
+            .find_map(|child| draw_object_at(child, flow, depth + 1))?;
         object.link = link.or(object.link);
         return Some(object);
     }
@@ -1196,7 +1219,7 @@ fn draw_object_at(
                     latex: object.attr(DESK, "latex").map(str::to_owned),
                 }
             } else if let Some(table) = table {
-                DrawKind::Table(crate::table::read_table(table, paragraph))
+                DrawKind::Table(crate::table::read_table(table, flow))
             } else if let Some(gallery) = e.child(DESK, "gallery") {
                 // docs/odf-extensions.md: desk:gallery.
                 let written = gallery
@@ -1222,11 +1245,7 @@ fn draw_object_at(
                         href: href.to_owned(),
                         description: i.attr(DESK, "description").unwrap_or_default().to_owned(),
                         file_name: i.attr(DESK, "file-name").map(str::to_owned),
-                        caption: i
-                            .elements()
-                            .filter(|p| p.name.is(TEXT, "p") || p.name.is(TEXT, "h"))
-                            .map(paragraph)
-                            .collect(),
+                        caption: flow(i),
                         scale: i.attr(DESK, "image-scale").and_then(parse_percent),
                         x: i.attr(DESK, "image-x").and_then(parse_percent),
                         y: i.attr(DESK, "image-y").and_then(parse_percent),
@@ -1288,11 +1307,7 @@ fn draw_object_at(
             } else {
                 let text = e.child(DRAW, "text-box")?;
                 DrawKind::TextBox {
-                    paragraphs: text
-                        .elements()
-                        .filter(|p| p.name.is(TEXT, "p") || p.name.is(TEXT, "h"))
-                        .map(paragraph)
-                        .collect(),
+                    paragraphs: flow(text),
                     chain_next: text.attr(DRAW, "chain-next-name").map(str::to_owned),
                     thread: text.attr(DESK, "thread") == Some("true"),
                 }
@@ -1300,7 +1315,7 @@ fn draw_object_at(
         }
         "g" => DrawKind::Group(
             e.elements()
-                .filter_map(|c| draw_object_at(c, paragraph, depth + 1))
+                .filter_map(|c| draw_object_at(c, flow, depth + 1))
                 .collect(),
         ),
         _ => return None,
@@ -1316,14 +1331,7 @@ fn draw_object_at(
             | DrawKind::Polygon { .. }
             | DrawKind::CustomShape { .. }
     );
-    let text = if shape {
-        e.elements()
-            .filter(|p| p.name.is(TEXT, "p") || p.name.is(TEXT, "h"))
-            .map(paragraph)
-            .collect()
-    } else {
-        Vec::new()
-    };
+    let text = if shape { flow(e) } else { Vec::new() };
     // What a click on it does, of the events that it answers (S202).
     let listener = e.child(OFFICE, "event-listeners").and_then(|events| {
         let mut listeners = events.children_named(PRESENTATION, "event-listener");
@@ -1511,12 +1519,12 @@ fn contour_path(e: &Element) -> Vec<Vec<(i32, i32)>> {
     parts
 }
 
-/// Writes a drawing object. `paragraph` writes the paragraphs of a text
+/// Writes a drawing object. `flow` writes the paragraphs of a text
 /// box.
 pub(crate) fn write_draw_object(
     w: &mut Writer,
     object: &DrawObject,
-    paragraph: &dyn Fn(&mut Writer, &Paragraph),
+    flow: &dyn Fn(&mut Writer, &[Paragraph]),
 ) {
     // A linked object goes in a `draw:a` (W102), but one that goes to a
     // slide, which a listener inside it answers (S202).
@@ -1524,10 +1532,10 @@ pub(crate) fn write_draw_object(
         w.start("draw:a")
             .attr("xlink:type", "simple")
             .attr("xlink:href", link);
-        write_shape(w, object, paragraph);
+        write_shape(w, object, flow);
         w.end();
     } else {
-        write_shape(w, object, paragraph);
+        write_shape(w, object, flow);
     }
 }
 
@@ -1550,7 +1558,7 @@ fn write_listener(w: &mut Writer, object: &DrawObject) {
     w.end();
 }
 
-fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writer, &Paragraph)) {
+fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &[Paragraph])) {
     let name = match &object.kind {
         DrawKind::Rect { .. } => "draw:rect",
         DrawKind::Ellipse => "draw:ellipse",
@@ -1691,9 +1699,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
         } => {
             write_listener(w, object);
             // The text comes before the geometry.
-            for p in &object.text {
-                paragraph(w, p);
-            }
+            flow(w, &object.text);
             w.start("draw:enhanced-geometry");
             if let Some((x, y, width, height)) = view_box {
                 let numbers = [x, y, width, height].map(|n| decimal(*n));
@@ -1765,9 +1771,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                         w.attr(name, &format!("{}%", decimal(value)));
                     }
                 }
-                for p in &image.caption {
-                    paragraph(w, p);
-                }
+                flow(w, &image.caption);
                 w.end();
             }
             w.end();
@@ -1825,7 +1829,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
         }
         DrawKind::Table(table) => {
             w.start("draw:text-box");
-            crate::table::write_table(w, table, paragraph);
+            crate::table::write_table(w, table, flow);
             w.end();
         }
         DrawKind::Object { href, desk, latex } => {
@@ -1849,9 +1853,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
                 // docs/odf-extensions.md: desk:thread.
                 w.attr("desk:thread", "true");
             }
-            for p in paragraphs {
-                paragraph(w, p);
-            }
+            flow(w, paragraphs);
             w.end();
         }
     }
@@ -1904,13 +1906,11 @@ fn write_shape(w: &mut Writer, object: &DrawObject, paragraph: &dyn Fn(&mut Writ
     }
     if let DrawKind::Group(objects) = &object.kind {
         for child in objects {
-            write_draw_object(w, child, paragraph);
+            write_draw_object(w, child, flow);
         }
     }
     if object.holds_text() && !matches!(object.kind, DrawKind::CustomShape { .. }) {
-        for p in &object.text {
-            paragraph(w, p);
-        }
+        flow(w, &object.text);
     }
     for annotation in &object.annotations {
         crate::write::write_annotation(w, true, annotation);

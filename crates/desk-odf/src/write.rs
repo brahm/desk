@@ -90,12 +90,12 @@ pub fn write_streams(document: &TextDocument) -> Streams {
     w.end();
     w.start("office:body");
     if let Some(slides) = &document.slides {
-        crate::slides::write_presentation(&mut w, slides, &write_paragraph);
+        crate::slides::write_presentation(&mut w, slides, &write_flow);
         w.end().end();
         return finish_streams(document, &fonts, w.finish());
     }
     if let Some(sheets) = &document.sheets {
-        crate::sheet::write_spreadsheet(&mut w, sheets, &document.named_ranges, &write_paragraph);
+        crate::sheet::write_spreadsheet(&mut w, sheets, &document.named_ranges, &write_flow);
         w.end().end();
         return finish_streams(document, &fonts, w.finish());
     }
@@ -105,7 +105,7 @@ pub fn write_streams(document: &TextDocument) -> Streams {
     let mut names = Names::default();
     write_tracked_changes(&mut w, document, &mut names);
     for object in &document.page_objects {
-        crate::draw::write_draw_object(&mut w, object, &write_paragraph);
+        crate::draw::write_draw_object(&mut w, object, &write_flow);
     }
     write_page_templates(&mut w, &document.page_templates);
     write_body(&mut w, &document.body, &document.toc_levels, &mut names);
@@ -163,6 +163,9 @@ fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: Stri
     for style in &document.master_styles {
         write_style(&mut w, style);
     }
+    for style in &document.master_list_styles {
+        write_list_style(&mut w, style);
+    }
     let masters: Vec<(&str, &MasterPage)> = std::iter::once(("Standard", &document.master))
         .chain(document.masters.iter().map(|(n, m)| (n.as_str(), m)))
         .collect();
@@ -216,7 +219,7 @@ fn finish_streams(document: &TextDocument, fonts: &BTreeSet<&str>, content: Stri
             }
         }
         for object in &master.objects {
-            crate::draw::write_draw_object(&mut w, object, &write_paragraph);
+            crate::draw::write_draw_object(&mut w, object, &write_flow);
         }
         w.end();
     }
@@ -611,7 +614,10 @@ fn write_list_style(w: &mut Writer, style: &ListStyle) {
                     w.attr("style:num-suffix", suffix);
                 }
                 w.attr("style:num-format", format);
-                if *display_levels > 1 {
+                if *display_levels > level.level {
+                    // docs/odf-extensions.md: desk:tiered.
+                    w.attr("desk:tiered", "true");
+                } else if *display_levels > 1 {
                     w.attr("text:display-levels", &display_levels.to_string());
                 }
                 if *start != 1 {
@@ -760,6 +766,24 @@ fn start_toc(w: &mut Writer, number: usize, levels: &[TocLevel], scope: Option<&
 struct Names {
     sections: usize,
     tocs: usize,
+    /// The field of a header or a footer that the paragraphs are in, when
+    /// it is one other than the left (W096).
+    header_field: Option<&'static str>,
+}
+
+/// Writes the paragraphs of a text box, a shape or a cell, with its lists.
+fn write_flow(w: &mut Writer, paragraphs: &[Paragraph]) {
+    write_header_flow(w, paragraphs, None);
+}
+
+/// Writes the paragraphs of a header or a footer, those of `field` when
+/// it is one other than the left (W096).
+fn write_header_flow(w: &mut Writer, paragraphs: &[Paragraph], field: Option<&'static str>) {
+    let mut names = Names {
+        header_field: field,
+        ..Names::default()
+    };
+    write_body(w, paragraphs, &[], &mut names);
 }
 
 fn write_body(w: &mut Writer, body: &[Paragraph], toc_levels: &[TocLevel], names: &mut Names) {
@@ -804,12 +828,12 @@ fn write_body(w: &mut Writer, body: &[Paragraph], toc_levels: &[TocLevel], names
                 start_toc(w, names.tocs, toc_levels, paragraph.toc_scope.as_deref());
                 in_toc = true;
             }
-            write_paragraph(w, paragraph);
+            write_paragraph(w, paragraph, names.header_field);
             continue;
         }
         let Some(member) = &paragraph.list else {
             close_to(w, &mut open, 0);
-            write_paragraph(w, paragraph);
+            write_paragraph(w, paragraph, names.header_field);
             continue;
         };
         if open.is_empty() || member.first || style != Some(member.style.as_str()) {
@@ -862,7 +886,7 @@ fn write_body(w: &mut Writer, body: &[Paragraph], toc_levels: &[TocLevel], names
                 *item = true;
             }
         }
-        write_paragraph(w, paragraph);
+        write_paragraph(w, paragraph, names.header_field);
     }
     close_to(w, &mut open, 0);
     if in_toc {
@@ -1271,14 +1295,10 @@ fn write_header_footer(w: &mut Writer, name: &'static str, part: &HeaderFooter) 
     if !part.display {
         w.attr("style:display", "false");
     }
-    for paragraph in &part.paragraphs {
-        write_paragraph(w, paragraph);
-    }
+    write_flow(w, &part.paragraphs);
     // The centre and right fields (W096).
     for (field, paragraphs) in [("center", &part.centre), ("right", &part.right)] {
-        for paragraph in paragraphs {
-            write_paragraph_in(w, paragraph, Some(field));
-        }
+        write_header_flow(w, paragraphs, Some(field));
     }
     w.end();
 }
@@ -1438,13 +1458,9 @@ fn flush(w: &mut Writer, plain: &mut String) {
     }
 }
 
-fn write_paragraph(w: &mut Writer, paragraph: &Paragraph) {
-    write_paragraph_in(w, paragraph, None);
-}
-
 /// Writes a paragraph, of a field of a header or footer when it is in one
 /// other than the left (W096).
-fn write_paragraph_in(w: &mut Writer, paragraph: &Paragraph, header_field: Option<&str>) {
+fn write_paragraph(w: &mut Writer, paragraph: &Paragraph, header_field: Option<&str>) {
     match paragraph.outline_level {
         Some(level) => {
             w.start("text:h")
@@ -1460,7 +1476,7 @@ fn write_paragraph_in(w: &mut Writer, paragraph: &Paragraph, header_field: Optio
         w.start("text:bookmark").attr("text:name", mark).end();
     }
     for object in &paragraph.frames {
-        crate::draw::write_draw_object(w, object, &write_paragraph);
+        crate::draw::write_draw_object(w, object, &write_flow);
     }
     let mut text = TextWriter { after_space: true };
     let mut link: Option<&str> = None;
@@ -1566,7 +1582,7 @@ fn write_page_templates(w: &mut Writer, templates: &[crate::PageTemplate]) {
             write_drawing_page_properties(w, fill);
         }
         for object in &template.objects {
-            crate::draw::write_draw_object(w, object, &write_paragraph);
+            crate::draw::write_draw_object(w, object, &write_flow);
         }
         w.end();
     }
@@ -1674,7 +1690,7 @@ fn write_comment(w: &mut Writer, annotation: &crate::Annotation) {
 fn write_field(w: &mut Writer, field: &Field, shown: &str) {
     match field {
         Field::Object(object) => {
-            crate::draw::write_draw_object(w, object, &write_paragraph);
+            crate::draw::write_draw_object(w, object, &write_flow);
             return;
         }
         Field::Annotation(annotation) => {
@@ -1760,7 +1776,7 @@ fn write_field(w: &mut Writer, field: &Field, shown: &str) {
             w.end();
             w.start("text:note-body");
             // With the lists its paragraphs are items of (B-075).
-            write_body(w, &note.body, &[], &mut Names::default());
+            write_flow(w, &note.body);
             w.end().end();
             return;
         }

@@ -141,7 +141,7 @@ T137	3.9 Text and styles	Character spacing, ligatures	Equal	Equal in both	-	In	D
 T138	3.9 Text and styles	Font smoothing	Only '09	'09, in the form of the 15	D-002	Not applicable to GNOME (D-005)	Not applicable	-	-	Font smoothing belongs to the system
 T139	3.9 Text and styles	Paragraph, character and list styles	Only 15	15.4	D-001	In	Started	-	C3	Paragraph, character and list styles of Writer
 T140	3.9 Text and styles	Alignment, spacing, indents, tabs	Equal	Equal in both	-	In	Started	-	C3	Paragraph of Writer
-T141	3.9 Text and styles	Lists with bullets, numbers, levels	Equal	Equal in both	-	In	Started	-	C3	Lists of Writer
+T141	3.9 Text and styles	Lists with bullets, numbers, levels	Equal	Equal in both	-	In	Done	-	C3	Lists of Writer
 T142	3.9 Text and styles	Columns in a text box	Equal	Equal in both	-	In	Done	-	C3	Columns in boxes of Writer
 T143	3.9 Text and styles	Drop cap, automatic fractions, review highlight	Only 15	15.4	D-001	In	Done	-	C3	Drop cap and highlight in a box or a shape, fractions also in a cell
 T144	3.9 Text and styles	Smart quotes and dashes	Different	15.4	D-001	In	Started	-	C3	Quotes and dashes of Writer, in the style chosen in the preferences; Writer tables already take them in their cells

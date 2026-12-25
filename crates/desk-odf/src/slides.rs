@@ -7,7 +7,7 @@
 use std::collections::HashSet;
 
 use crate::draw::DrawObject;
-use crate::ns::{DRAW, OFFICE, OFFICEOOO, PRESENTATION, STYLE, TEXT};
+use crate::ns::{DRAW, OFFICE, OFFICEOOO, PRESENTATION, STYLE};
 use crate::text::Paragraph;
 use crate::xml::{Element, Writer};
 
@@ -68,7 +68,7 @@ pub(crate) fn write_hidden_style(w: &mut Writer) {
 pub(crate) fn write_presentation(
     w: &mut Writer,
     slides: &[SlideBody],
-    paragraph: &dyn Fn(&mut Writer, &Paragraph),
+    flow: &dyn Fn(&mut Writer, &[Paragraph]),
 ) {
     w.start("office:presentation");
     for (index, slide) in slides.iter().enumerate() {
@@ -80,15 +80,13 @@ pub(crate) fn write_presentation(
             w.attr("draw:style-name", HIDDEN);
         }
         for object in &slide.shapes {
-            crate::draw::write_draw_object(w, object, paragraph);
+            crate::draw::write_draw_object(w, object, flow);
         }
         if !slide.notes.is_empty() {
             w.start("presentation:notes");
             w.start("draw:frame").attr("presentation:class", "notes");
             w.start("draw:text-box");
-            for p in &slide.notes {
-                paragraph(w, p);
-            }
+            flow(w, &slide.notes);
             w.end().end().end();
         }
         for comment in &slide.annotations {
@@ -105,7 +103,7 @@ pub(crate) fn write_presentation(
 pub(crate) fn read_presentation(
     e: &Element,
     hidden: &dyn Fn(&str) -> bool,
-    paragraph: &dyn Fn(&Element) -> Paragraph,
+    flow: &dyn Fn(&Element) -> Vec<Paragraph>,
 ) -> (Vec<SlideBody>, usize) {
     let left_out = e
         .children_named(DRAW, "page")
@@ -123,7 +121,7 @@ pub(crate) fn read_presentation(
             hidden: page.attr(DRAW, "style-name").is_some_and(hidden),
             shapes: page
                 .elements()
-                .filter_map(|o| crate::draw::draw_object(o, paragraph))
+                .filter_map(|o| crate::draw::draw_object(o, flow))
                 .collect(),
             notes: page
                 .child(PRESENTATION, "notes")
@@ -131,8 +129,7 @@ pub(crate) fn read_presentation(
                 .flat_map(|notes| notes.children_named(DRAW, "frame"))
                 .filter(|f| f.attr(PRESENTATION, "class") == Some("notes"))
                 .flat_map(|f| f.children_named(DRAW, "text-box"))
-                .flat_map(note_paragraphs)
-                .map(paragraph)
+                .flat_map(flow)
                 .collect(),
             annotations: crate::read::placed_annotations(page, |c| {
                 c.name.is(OFFICEOOO, "annotation") || c.name.is(OFFICE, "annotation")
@@ -140,25 +137,6 @@ pub(crate) fn read_presentation(
         })
         .collect();
     (slides, left_out)
-}
-
-/// The paragraphs of the text box of the notes, with those of its lists,
-/// which LibreOffice Impress writes for bullets, in order.
-fn note_paragraphs(e: &Element) -> Vec<&Element> {
-    e.elements()
-        .flat_map(|child| {
-            if child.name.is(TEXT, "p") || child.name.is(TEXT, "h") {
-                vec![child]
-            } else if child.name.is(TEXT, "list")
-                || child.name.is(TEXT, "list-item")
-                || child.name.is(TEXT, "list-header")
-            {
-                note_paragraphs(child)
-            } else {
-                Vec::new()
-            }
-        })
-        .collect()
 }
 
 /// The names of the automatic styles of pages that make the presentation

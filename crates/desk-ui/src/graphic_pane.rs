@@ -1055,7 +1055,7 @@ mod tests {
 
             // Only a shape and a text box have a Fill (AC-5 of
             // docs/specs/B-233-inspector-panes.md).
-            let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+            let picture = crate::bullet_pictures::default_picture().unwrap();
             editor.insert_picture_at(picture, None);
             show();
             assert!(!fill_shown());

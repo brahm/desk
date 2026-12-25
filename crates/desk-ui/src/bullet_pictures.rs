@@ -11,127 +11,181 @@ use desk_model::Picture;
 use gtk::cairo;
 use gtk::prelude::*;
 
-use crate::i18n::tr;
+use crate::i18n::{n_, tr};
 
 /// The side of a picture that comes with Desk, in pixels.
 const SIDE: i32 = 64;
 
 /// How a picture that comes with Desk is drawn.
 #[derive(Clone, Copy)]
-enum Shape {
-    /// A shiny ball of a color.
-    Ball(f64, f64, f64),
-    /// A check mark.
+enum Form {
+    /// A ball with a light on it.
+    Ball,
+    /// A check mark on a square.
     Check,
-    /// A rounded square of a color.
-    Square(f64, f64, f64),
-    /// An arrow to the right.
-    Arrow,
+    /// A circle with a hole in it.
+    Ring,
+    /// A circle with a white point in it.
+    Dot,
+    /// The corners of a polygon, from -1 to 1.
+    Polygon(&'static [(f64, f64)]),
 }
 
-/// How many pictures come with Desk.
-const SHAPES: usize = 8;
+/// The corners of a star: ten, far and near in turn.
+const STAR: [(f64, f64); 10] = [
+    (0.0, -1.2),
+    (0.294, -0.405),
+    (1.141, -0.371),
+    (0.476, 0.155),
+    (0.705, 0.971),
+    (0.0, 0.5),
+    (-0.705, 0.971),
+    (-0.476, 0.155),
+    (-1.141, -0.371),
+    (-0.294, -0.405),
+];
 
-/// The pictures that come with Desk, with their names.
-fn shapes() -> [(String, Shape); SHAPES] {
-    [
-        (tr("Blue Ball"), Shape::Ball(0.2, 0.45, 0.9)),
-        (tr("Red Ball"), Shape::Ball(0.85, 0.2, 0.2)),
-        (tr("Green Ball"), Shape::Ball(0.25, 0.65, 0.3)),
-        (tr("Orange Ball"), Shape::Ball(0.95, 0.55, 0.15)),
-        (tr("Gray Ball"), Shape::Ball(0.5, 0.5, 0.52)),
-        (tr("Check Mark"), Shape::Check),
-        (tr("Blue Square"), Shape::Square(0.2, 0.45, 0.9)),
-        (tr("Arrow"), Shape::Arrow),
-    ]
+/// The forms of the pictures, with the name of each.
+const FORMS: [(&str, Form); 10] = [
+    (n_("Ball"), Form::Ball),
+    (n_("Check Mark"), Form::Check),
+    (n_("Star"), Form::Polygon(&STAR)),
+    (
+        n_("Diamond"),
+        Form::Polygon(&[(0.0, -1.2), (1.2, 0.0), (0.0, 1.2), (-1.2, 0.0)]),
+    ),
+    (
+        n_("Triangle"),
+        Form::Polygon(&[(-0.8, -1.0), (1.1, 0.0), (-0.8, 1.0)]),
+    ),
+    (
+        n_("Arrow"),
+        Form::Polygon(&[
+            (-1.1, -0.4),
+            (0.1, -0.4),
+            (0.1, -1.0),
+            (1.1, 0.0),
+            (0.1, 1.0),
+            (0.1, 0.4),
+            (-1.1, 0.4),
+        ]),
+    ),
+    (n_("Ring"), Form::Ring),
+    (
+        n_("Hexagon"),
+        Form::Polygon(&[
+            (1.0, 0.0),
+            (0.5, 0.866),
+            (-0.5, 0.866),
+            (-1.0, 0.0),
+            (-0.5, -0.866),
+            (0.5, -0.866),
+        ]),
+    ),
+    (
+        n_("Cross"),
+        Form::Polygon(&[
+            (-0.35, -1.0),
+            (0.35, -1.0),
+            (0.35, -0.35),
+            (1.0, -0.35),
+            (1.0, 0.35),
+            (0.35, 0.35),
+            (0.35, 1.0),
+            (-0.35, 1.0),
+            (-0.35, 0.35),
+            (-1.0, 0.35),
+            (-1.0, -0.35),
+            (-0.35, -0.35),
+        ]),
+    ),
+    (n_("Dot"), Form::Dot),
+];
+
+/// The colors of the pictures, with the name of each.
+const COLORS: [(&str, (f64, f64, f64)); 6] = [
+    (n_("Blue"), (0.21, 0.52, 0.89)),
+    (n_("Green"), (0.18, 0.76, 0.49)),
+    (n_("Orange"), (0.9, 0.38, 0.0)),
+    (n_("Purple"), (0.57, 0.25, 0.67)),
+    (n_("Red"), (0.88, 0.11, 0.14)),
+    (n_("Gray"), (0.37, 0.36, 0.39)),
+];
+
+/// How many colors each form comes in, which is a row of their grid.
+pub const PER_ROW: usize = COLORS.len();
+
+/// How many pictures come with Desk: each form in each color.
+pub const READY: usize = FORMS.len() * PER_ROW;
+
+/// The name of a picture that comes with Desk, as "Star, Red".
+pub fn ready_name(index: usize) -> String {
+    let (form, color) = (FORMS[index / PER_ROW].0, COLORS[index % PER_ROW].0);
+    // Translators: the name of a small picture, such as "Star, Red".
+    tr("{shape}, {color}")
+        .replace("{shape}", &tr(form))
+        .replace("{color}", &tr(color))
 }
 
-fn draw(cr: &cairo::Context, shape: Shape) -> Result<(), cairo::Error> {
-    let side = f64::from(SIDE);
-    match shape {
-        Shape::Ball(r, g, b) => {
-            let gradient = cairo::RadialGradient::new(
-                side * 0.38,
-                side * 0.32,
-                side * 0.04,
-                side * 0.5,
-                side * 0.5,
-                side * 0.48,
-            );
-            gradient.add_color_stop_rgb(0.0, 1.0, 1.0, 1.0);
-            gradient.add_color_stop_rgb(0.25, r, g, b);
-            gradient.add_color_stop_rgb(1.0, r * 0.45, g * 0.45, b * 0.45);
-            cr.arc(side / 2.0, side / 2.0, side * 0.46, 0.0, 2.0 * PI);
-            cr.set_source(&gradient)?;
-            cr.fill()?;
+/// Draws a picture that comes with Desk in a square of `side`.
+pub fn draw_ready(cr: &cairo::Context, index: usize, side: f64) -> Result<(), cairo::Error> {
+    let (_, form) = FORMS[index / PER_ROW];
+    let (_, (red, green, blue)) = COLORS[index % PER_ROW];
+    cr.translate(side / 2.0, side / 2.0);
+    // The farthest corner is 1.2 from the middle.
+    cr.scale(side / 2.4, side / 2.4);
+    cr.set_source_rgb(red, green, blue);
+    match form {
+        Form::Polygon(corners) => {
+            for &(x, y) in corners {
+                cr.line_to(x, y);
+            }
+            cr.fill()
         }
-        Shape::Check => {
-            cr.set_source_rgb(0.15, 0.6, 0.25);
-            cr.set_line_width(side * 0.14);
-            cr.set_line_cap(cairo::LineCap::Round);
-            cr.set_line_join(cairo::LineJoin::Round);
-            cr.move_to(side * 0.15, side * 0.55);
-            cr.line_to(side * 0.4, side * 0.8);
-            cr.line_to(side * 0.85, side * 0.2);
-            cr.stroke()?;
-        }
-        Shape::Square(r, g, b) => {
-            let (x, y, w, radius) = (side * 0.1, side * 0.1, side * 0.8, side * 0.14);
-            cr.new_sub_path();
-            cr.arc(x + w - radius, y + radius, radius, -PI / 2.0, 0.0);
-            cr.arc(x + w - radius, y + w - radius, radius, 0.0, PI / 2.0);
-            cr.arc(x + radius, y + w - radius, radius, PI / 2.0, PI);
-            cr.arc(x + radius, y + radius, radius, PI, 1.5 * PI);
-            cr.close_path();
-            let gradient = cairo::LinearGradient::new(0.0, y, 0.0, y + w);
-            gradient.add_color_stop_rgb(0.0, r * 0.6 + 0.4, g * 0.6 + 0.4, b * 0.6 + 0.4);
-            gradient.add_color_stop_rgb(1.0, r * 0.7, g * 0.7, b * 0.7);
-            cr.set_source(&gradient)?;
+        Form::Check => {
+            cr.rectangle(-1.0, -1.0, 2.0, 2.0);
             cr.fill()?;
+            cr.set_source_rgb(1.0, 1.0, 1.0);
+            cr.set_line_width(0.3);
+            for (x, y) in [(-0.5, 0.0), (-0.1, 0.45), (0.6, -0.5)] {
+                cr.line_to(x, y);
+            }
+            cr.stroke()
         }
-        Shape::Arrow => {
-            cr.set_source_rgb(0.25, 0.25, 0.28);
-            cr.move_to(side * 0.1, side * 0.38);
-            cr.line_to(side * 0.52, side * 0.38);
-            cr.line_to(side * 0.52, side * 0.15);
-            cr.line_to(side * 0.92, side * 0.5);
-            cr.line_to(side * 0.52, side * 0.85);
-            cr.line_to(side * 0.52, side * 0.62);
-            cr.line_to(side * 0.1, side * 0.62);
-            cr.close_path();
+        Form::Ring => {
+            cr.set_line_width(0.45);
+            cr.arc(0.0, 0.0, 0.8, 0.0, 2.0 * PI);
+            cr.stroke()
+        }
+        Form::Ball | Form::Dot => {
+            cr.arc(0.0, 0.0, 1.0, 0.0, 2.0 * PI);
             cr.fill()?;
+            let (at, light) = match form {
+                Form::Ball => (-0.3, 0.45),
+                _ => (0.0, 1.0),
+            };
+            cr.set_source_rgba(1.0, 1.0, 1.0, light);
+            cr.arc(at, at, 0.35, 0.0, 2.0 * PI);
+            cr.fill()
         }
     }
-    Ok(())
 }
 
-fn picture_of(shape: Shape) -> Option<Picture> {
+/// A picture that comes with Desk.
+pub fn ready(index: usize) -> Option<Picture> {
     let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).ok()?;
     {
         let cr = cairo::Context::new(&surface).ok()?;
-        draw(&cr, shape).ok()?;
+        draw_ready(&cr, index, f64::from(SIDE)).ok()?;
     }
     let mut png = Vec::new();
     surface.write_to_png(&mut png).ok()?;
     Picture::from_png(png)
 }
 
-thread_local! {
-    static PICTURES: Vec<(String, Picture)> = shapes()
-        .into_iter()
-        .filter_map(|(name, shape)| Some((name, picture_of(shape)?)))
-        .collect();
-}
-
-/// The pictures that come with Desk, with their names, in the order of
-/// their menu.
-pub fn pictures() -> Vec<(String, Picture)> {
-    PICTURES.with(Clone::clone)
-}
-
 /// The picture that a new image bullet takes.
 pub fn default_picture() -> Option<Picture> {
-    PICTURES.with(|p| p.first().map(|(_, picture)| picture.clone()))
+    ready(0)
 }
 
 /// The picture of an image file, in any format that GTK reads, as PNG.
@@ -511,12 +565,14 @@ mod tests {
     }
 
     #[test]
-    fn lst_03_desk_has_pictures_for_image_bullets() {
-        let pictures = pictures();
-        assert_eq!(pictures.len(), SHAPES);
-        for (_, picture) in &pictures {
+    fn b125_lists_desk_has_sixty_pictures_for_image_bullets() {
+        let pictures: Vec<Picture> = (0..READY).filter_map(ready).collect();
+        assert_eq!(pictures.len(), 60);
+        for (index, picture) in pictures.iter().enumerate() {
             assert_eq!((picture.width(), picture.height()), (64, 64));
+            assert!(!pictures[..index].contains(picture), "{index} is a copy");
         }
-        assert_ne!(pictures[0].1, pictures[1].1);
+        assert_eq!(ready_name(0), "Ball, Blue");
+        assert_eq!(ready_name(PER_ROW * 2 + 4), "Star, Red");
     }
 }

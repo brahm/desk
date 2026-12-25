@@ -92,9 +92,9 @@ S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Done	-	C3	Set as Defaul
 S088	3.7 Paragraph, lists and columns	Alignment, line and paragraph spacing, inset margin	Equal	Equal in both	-	In	Done	-	C3	Paragraph of Writer
 S089	3.7 Paragraph, lists and columns	Tabs and indents	Different	15.4	D-001	In	Done	-	C3	Tabs and indents of Writer
 S090	3.7 Paragraph, lists and columns	Paragraph borders, rules and background	Only 15	15.4	D-001	In	Done	-	C3	Paragraph borders and background of Writer
-S091	3.7 Paragraph, lists and columns	Automatic lists	Equal	Equal in both	-	In	Started	-	C3	Automatic lists of Writer
-S092	3.7 Paragraph, lists and columns	Text bullets, image bullets and numbers	Different	15.4	D-001	In	Started	-	C3	Bullets of Writer
-S093	3.7 Paragraph, lists and columns	Reorder items by dragging	Different	15.4	D-001	In	Missing	-	C3	Reorder items by dragging in the text
+S091	3.7 Paragraph, lists and columns	Automatic lists	Equal	Equal in both	-	In	Done	-	C3	Automatic lists of Writer
+S092	3.7 Paragraph, lists and columns	Text bullets, image bullets and numbers	Different	15.4	D-001	In	Done	-	C3	Bullets of Writer
+S093	3.7 Paragraph, lists and columns	Reorder items by dragging	Different	15.4	D-001	In	Done	-	C3	Reorder items by dragging in the text
 S094	3.7 Paragraph, lists and columns	Text columns	Equal	Equal in both	-	In	Done	-	C3	Columns of Writer
 S095	3.8 Objects: images and shapes	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	PNG, JPEG, SVG, HEIC and PDF, with the mask, Replace and the size kept or fitted to the slide
 S096	3.8 Objects: images and shapes	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C2	That of the 15 uses AI; the Instant Alpha of Writer holds

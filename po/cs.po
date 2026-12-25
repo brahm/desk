@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-24 23:56+0000\n"
+"POT-Creation-Date: 2026-12-25 02:52+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Czech\n"
@@ -96,13 +96,13 @@ msgid "Table Styles"
 msgstr "Styly tabulek"
 
 #: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5911
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5915
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "Komentáře"
 
 #: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:5925
+#: crates/desk-ui/src/window.rs:5929
 msgid "Search Results"
 msgstr "Výsledky hledání"
 
@@ -114,7 +114,8 @@ msgstr "Seznam vzorců"
 msgid "Basic (No Grid)"
 msgstr "Základní (bez mřížky)"
 
-#: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/chart_pane.rs:59
+#: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/bullet_pictures.rs:112
+#: crates/desk-ui/src/chart_pane.rs:59
 #: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Gray"
 msgstr "Šedá"
@@ -135,7 +136,8 @@ msgstr "Béžová"
 msgid "Ledger"
 msgstr "Účetní kniha"
 
-#: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/color_popover.rs:43
+#: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/bullet_pictures.rs:107
+#: crates/desk-ui/src/color_popover.rs:43
 #: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/table_styles.rs:22
 #: crates/desk-ui/src/window/header.rs:648
@@ -162,14 +164,14 @@ msgstr "Zde se zobrazují vzorce dokumentu i s jejich výsledky."
 msgid "In “{sheet}”"
 msgstr "V listu „{sheet}“"
 
-#: crates/desk-tables/src/area.rs:506 crates/desk-ui/src/undo_names.rs:179
+#: crates/desk-tables/src/area.rs:506 crates/desk-ui/src/undo_names.rs:180
 msgid "Rename Sheet"
 msgstr "Přejmenovat list"
 
 #: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
-#: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
-#: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:226
+#: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:638
+#: crates/desk-ui/src/styles_drawer.rs:706 crates/desk-ui/src/table_pane.rs:226
 #: crates/desk-ui/src/window/format_actions.rs:472
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -184,19 +186,19 @@ msgstr "Název"
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
-#: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/record_dialog.rs:117
+#: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/record_dialog.rs:118
 #: crates/desk-ui/src/reduce.rs:630 crates/desk-ui/src/reduce.rs:666
-#: crates/desk-ui/src/styles_drawer.rs:622
-#: crates/desk-ui/src/styles_drawer.rs:684
-#: crates/desk-ui/src/styles_drawer.rs:810
-#: crates/desk-ui/src/styles_drawer.rs:883 crates/desk-ui/src/thumbnails.rs:788
-#: crates/desk-ui/src/window.rs:2450 crates/desk-ui/src/window.rs:2587
-#: crates/desk-ui/src/window.rs:2778 crates/desk-ui/src/window.rs:2930
-#: crates/desk-ui/src/window.rs:2969 crates/desk-ui/src/window.rs:3021
-#: crates/desk-ui/src/window.rs:3140 crates/desk-ui/src/window.rs:3202
-#: crates/desk-ui/src/window.rs:3540 crates/desk-ui/src/window.rs:3682
-#: crates/desk-ui/src/window.rs:3941 crates/desk-ui/src/window.rs:4188
-#: crates/desk-ui/src/window.rs:4242 crates/desk-ui/src/window.rs:5234
+#: crates/desk-ui/src/styles_drawer.rs:657
+#: crates/desk-ui/src/styles_drawer.rs:709
+#: crates/desk-ui/src/styles_drawer.rs:835
+#: crates/desk-ui/src/styles_drawer.rs:908 crates/desk-ui/src/thumbnails.rs:788
+#: crates/desk-ui/src/window.rs:2454 crates/desk-ui/src/window.rs:2591
+#: crates/desk-ui/src/window.rs:2782 crates/desk-ui/src/window.rs:2934
+#: crates/desk-ui/src/window.rs:2973 crates/desk-ui/src/window.rs:3025
+#: crates/desk-ui/src/window.rs:3144 crates/desk-ui/src/window.rs:3206
+#: crates/desk-ui/src/window.rs:3544 crates/desk-ui/src/window.rs:3686
+#: crates/desk-ui/src/window.rs:3945 crates/desk-ui/src/window.rs:4192
+#: crates/desk-ui/src/window.rs:4246 crates/desk-ui/src/window.rs:5238
 #: crates/desk-ui/src/window/format_actions.rs:478
 #: crates/desk-ui/src/window/format_actions.rs:616
 #: crates/desk-ui/src/window/objects.rs:487
@@ -204,8 +206,8 @@ msgstr "Název"
 msgid "_Cancel"
 msgstr "_Zrušit"
 
-#: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:685
-#: crates/desk-ui/src/window.rs:3141
+#: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:710
+#: crates/desk-ui/src/window.rs:3145
 #: crates/desk-ui/src/window/format_actions.rs:479
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
@@ -281,7 +283,7 @@ msgid "SUM"
 msgstr "SUM"
 
 #: crates/desk-tables/src/bars.rs:118 crates/desk-tables/src/bars.rs:121
-#: crates/desk-ui/src/undo_names.rs:174
+#: crates/desk-ui/src/undo_names.rs:175
 msgid "Add Sheet"
 msgstr "Přidat list"
 
@@ -305,7 +307,7 @@ msgstr[1] "{n} buňky"
 msgstr[2] "{n} buněk"
 
 #: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:282
-#: crates/desk-ui/src/undo_names.rs:167
+#: crates/desk-ui/src/undo_names.rs:168
 msgid "Sort"
 msgstr "Seřadit"
 
@@ -455,10 +457,10 @@ msgstr "Posunout vp_ravo"
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
 #: crates/desk-ui/src/commands.rs:1095 crates/desk-ui/src/commands.rs:1691
 #: crates/desk-ui/src/custom_format.rs:305
-#: crates/desk-ui/src/record_dialog.rs:92
-#: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:562
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3203
-#: crates/desk-ui/src/window.rs:3942 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/record_dialog.rs:93
+#: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:570
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3207
+#: crates/desk-ui/src/window.rs:3946 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "Smaza_t"
 
@@ -660,7 +662,7 @@ msgstr "Teplota"
 msgid "Tint"
 msgstr "Odstín"
 
-#: crates/desk-ui/src/adjust_dialog.rs:192 crates/desk-ui/src/undo_names.rs:201
+#: crates/desk-ui/src/adjust_dialog.rs:192 crates/desk-ui/src/undo_names.rs:202
 msgid "Auto Levels"
 msgstr "Automatické úrovně"
 
@@ -675,16 +677,16 @@ msgid "Adjustments"
 msgstr "Úpravy"
 
 #: crates/desk-ui/src/adjust_dialog.rs:210
-#: crates/desk-ui/src/picture_pane.rs:110 crates/desk-ui/src/undo_names.rs:256
+#: crates/desk-ui/src/picture_pane.rs:110 crates/desk-ui/src/undo_names.rs:257
 msgid "Reset Image"
 msgstr "Vrátit obrázek"
 
 #: crates/desk-ui/src/adjust_dialog.rs:211
-#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:220
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:221
 msgid "Enhance"
 msgstr "Vylepšit"
 
-#: crates/desk-ui/src/adjust_dialog.rs:276 crates/desk-ui/src/undo_names.rs:200
+#: crates/desk-ui/src/adjust_dialog.rs:276 crates/desk-ui/src/undo_names.rs:201
 msgid "Adjust Image"
 msgstr "Upravit obrázek"
 
@@ -697,9 +699,9 @@ msgid "Stay on Page"
 msgstr "Zůstat na stránce"
 
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
-#: crates/desk-ui/src/fill_rows.rs:94
+#: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:868
 #: crates/desk-ui/src/object_styles_pane.rs:329
-#: crates/desk-ui/src/object_text_pane.rs:419 crates/desk-ui/src/ready.rs:589
+#: crates/desk-ui/src/object_text_pane.rs:419 crates/desk-ui/src/ready.rs:624
 #: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:144
 #: crates/desk-ui/src/rows.rs:394 crates/desk-ui/src/rows/pane.rs:174
 #: crates/desk-ui/src/table_pane.rs:1039
@@ -719,7 +721,7 @@ msgid "Corner"
 msgstr "Lomená"
 
 #: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:347
-#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4513
+#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4517
 msgid "Arrange"
 msgstr "Uspořádání"
 
@@ -811,7 +813,7 @@ msgid "On"
 msgstr "Zapnuto"
 
 #: crates/desk-ui/src/arrange_pane.rs:338 crates/desk-ui/src/fill_rows.rs:38
-#: crates/desk-ui/src/undo_names.rs:295
+#: crates/desk-ui/src/undo_names.rs:296
 msgid "Original Size"
 msgstr "Původní velikost"
 
@@ -819,7 +821,7 @@ msgstr "Původní velikost"
 msgid "The size it was made at"
 msgstr "Velikost, ve které byl vytvořen"
 
-#: crates/desk-ui/src/arrange_pane.rs:342 crates/desk-ui/src/undo_names.rs:300
+#: crates/desk-ui/src/arrange_pane.rs:342 crates/desk-ui/src/undo_names.rs:301
 msgid "Rotate"
 msgstr "Otočit"
 
@@ -912,7 +914,7 @@ msgstr "Mezera navíc"
 #: crates/desk-ui/src/document_controls.rs:155
 #: crates/desk-ui/src/format_pane.rs:202 crates/desk-ui/src/format_pane.rs:205
 #: crates/desk-ui/src/format_pane.rs:207 crates/desk-ui/src/format_pane.rs:211
-#: crates/desk-ui/src/undo_names.rs:231
+#: crates/desk-ui/src/undo_names.rs:232
 msgid "Link"
 msgstr "Odkaz"
 
@@ -938,7 +940,7 @@ msgid "Bottom"
 msgstr "Dole"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:302
+#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:303
 msgid "Title Position"
 msgstr "Umístění nadpisu"
 
@@ -971,7 +973,7 @@ msgstr "{page} z {pages}"
 msgid "Page {page} of {pages}"
 msgstr "Strana {page} z {pages}"
 
-#: crates/desk-ui/src/auto_numbers.rs:51 crates/desk-ui/src/undo_names.rs:204
+#: crates/desk-ui/src/auto_numbers.rs:51 crates/desk-ui/src/undo_names.rs:205
 msgid "Auto Page Numbers"
 msgstr "Automatická čísla stran"
 
@@ -1043,62 +1045,111 @@ msgstr "Celý dokument"
 #: crates/desk-ui/src/auto_numbers.rs:92
 #: crates/desk-ui/src/contents_page.rs:120
 #: crates/desk-ui/src/equation_editor.rs:123
-#: crates/desk-ui/src/record_dialog.rs:121
+#: crates/desk-ui/src/record_dialog.rs:122
 #: crates/desk-ui/src/shape_popover.rs:714
 #: crates/desk-ui/src/window/header.rs:86
 msgid "_Insert"
 msgstr "Vlož_it"
 
-#: crates/desk-ui/src/bullet_pictures.rs:38
-msgid "Blue Ball"
-msgstr "Modrá kulička"
+#: crates/desk-ui/src/bullet_pictures.rs:50
+msgid "Ball"
+msgstr "Koule"
 
-#: crates/desk-ui/src/bullet_pictures.rs:39
-msgid "Red Ball"
-msgstr "Červená kulička"
-
-#: crates/desk-ui/src/bullet_pictures.rs:40
-msgid "Green Ball"
-msgstr "Zelená kulička"
-
-#: crates/desk-ui/src/bullet_pictures.rs:41
-msgid "Orange Ball"
-msgstr "Oranžová kulička"
-
-#: crates/desk-ui/src/bullet_pictures.rs:42
-msgid "Gray Ball"
-msgstr "Šedá kulička"
-
-#: crates/desk-ui/src/bullet_pictures.rs:43
+#: crates/desk-ui/src/bullet_pictures.rs:51
 #: crates/desk-ui/src/shape_library.rs:591
 msgid "Check Mark"
 msgstr "Zatržítko"
 
-#: crates/desk-ui/src/bullet_pictures.rs:44
-msgid "Blue Square"
-msgstr "Modrý čtverec"
+#: crates/desk-ui/src/bullet_pictures.rs:52
+#: crates/desk-ui/src/picture_pane.rs:92
+msgid "Star"
+msgstr "Hvězda"
 
-#: crates/desk-ui/src/bullet_pictures.rs:45
-#: crates/desk-ui/src/picture_pane.rs:90 crates/desk-ui/src/ready.rs:654
+#: crates/desk-ui/src/bullet_pictures.rs:54
+#: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/ready.rs:691
+msgid "Diamond"
+msgstr "Kosočtverec"
+
+#: crates/desk-ui/src/bullet_pictures.rs:58
+#: crates/desk-ui/src/chart_pane.rs:577 crates/desk-ui/src/picture_pane.rs:87
+msgid "Triangle"
+msgstr "Trojúhelník"
+
+#: crates/desk-ui/src/bullet_pictures.rs:62
+#: crates/desk-ui/src/picture_pane.rs:90 crates/desk-ui/src/ready.rs:689
 msgid "Arrow"
 msgstr "Šipka"
 
-#: crates/desk-ui/src/bullet_pictures.rs:342
+#: crates/desk-ui/src/bullet_pictures.rs:73
+#: crates/desk-ui/src/shape_library.rs:443
+msgid "Ring"
+msgstr "Prstenec"
+
+#: crates/desk-ui/src/bullet_pictures.rs:75
+#: crates/desk-ui/src/shape_library.rs:374
+msgid "Hexagon"
+msgstr "Šestiúhelník"
+
+#: crates/desk-ui/src/bullet_pictures.rs:86
+#: crates/desk-ui/src/shape_library.rs:421
+msgid "Cross"
+msgstr "Kříž"
+
+#: crates/desk-ui/src/bullet_pictures.rs:102 crates/desk-ui/src/effects.rs:88
+msgid "Dot"
+msgstr "Tečka"
+
+#: crates/desk-ui/src/bullet_pictures.rs:108
+#: crates/desk-ui/src/color_popover.rs:47
+#: crates/desk-ui/src/object_styles_pane.rs:34
+#: crates/desk-ui/src/table_styles.rs:23
+#: crates/desk-ui/src/window/header.rs:647
+msgid "Green"
+msgstr "Zelená"
+
+#: crates/desk-ui/src/bullet_pictures.rs:109
+#: crates/desk-ui/src/color_popover.rs:55
+#: crates/desk-ui/src/object_styles_pane.rs:35
+#: crates/desk-ui/src/table_styles.rs:24
+#: crates/desk-ui/src/window/header.rs:652
+msgid "Orange"
+msgstr "Oranžová"
+
+#: crates/desk-ui/src/bullet_pictures.rs:110
+#: crates/desk-ui/src/color_popover.rs:63
+#: crates/desk-ui/src/window/header.rs:650
+msgid "Purple"
+msgstr "Fialová"
+
+#: crates/desk-ui/src/bullet_pictures.rs:111
+#: crates/desk-ui/src/color_popover.rs:59
+#: crates/desk-ui/src/object_styles_pane.rs:41
+#: crates/desk-ui/src/window/header.rs:653
+msgid "Red"
+msgstr "Červená"
+
+#. Translators: the name of a small picture, such as "Star, Red".
+#: crates/desk-ui/src/bullet_pictures.rs:125
+msgid "{shape}, {color}"
+msgstr "{shape}, {color}"
+
+#: crates/desk-ui/src/bullet_pictures.rs:396
 msgid "3D Objects"
 msgstr "3D objekty"
 
-#: crates/desk-ui/src/bullet_pictures.rs:351
+#: crates/desk-ui/src/bullet_pictures.rs:405
 #: crates/desk-ui/src/gallery_pane.rs:93 crates/desk-ui/src/gallery_pane.rs:116
-#: crates/desk-ui/src/lists_pane.rs:519 crates/desk-ui/src/ready_fills.rs:167
+#: crates/desk-ui/src/lists_pane.rs:762 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Obrázky"
 
-#: crates/desk-ui/src/bullet_pictures.rs:356
+#: crates/desk-ui/src/bullet_pictures.rs:410
 #: crates/desk-ui/src/replace_file.rs:64
 msgid "Movies and Sounds"
 msgstr "Filmy a zvuky"
 
-#: crates/desk-ui/src/bullet_pictures.rs:362
+#: crates/desk-ui/src/bullet_pictures.rs:416
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Obrázky, filmy, zvuky a 3D objekty"
 
@@ -1114,8 +1165,8 @@ msgstr ""
 "vložit znovu."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2962
-#: crates/desk-ui/src/window.rs:3133
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2966
+#: crates/desk-ui/src/window.rs:3137
 msgid "_Name"
 msgstr "_Název"
 
@@ -1124,8 +1175,8 @@ msgid "Captured"
 msgstr "Zachyceno"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:140 crates/desk-ui/src/window.rs:4483
-#: crates/desk-ui/src/window.rs:4491 crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/function_browser.rs:140 crates/desk-ui/src/window.rs:4487
+#: crates/desk-ui/src/window.rs:4495 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "Vložit"
@@ -1135,15 +1186,15 @@ msgstr "Vložit"
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6374
+#: crates/desk-ui/src/window.rs:6378
 msgid "Delete"
 msgstr "Smazat"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
-#: crates/desk-ui/src/lib.rs:222 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:224 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2607
-#: crates/desk-ui/src/window.rs:3836 crates/desk-ui/src/window.rs:5843
+#: crates/desk-ui/src/styles_drawer.rs:595 crates/desk-ui/src/window.rs:2611
+#: crates/desk-ui/src/window.rs:3840 crates/desk-ui/src/window.rs:5847
 #: crates/desk-ui/src/window/format_actions.rs:501
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1265,7 +1316,7 @@ msgstr "Data grafu"
 msgid "Stacked Column"
 msgstr "Skládaný sloupcový"
 
-#: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/ready.rs:663
+#: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/ready.rs:698
 #: crates/desk-ui/src/window/tables.rs:152
 #: crates/desk-ui/src/window/tables.rs:180
 msgid "Bar"
@@ -1363,15 +1414,14 @@ msgstr "Textury"
 #: crates/desk-ui/src/format_pane.rs:298 crates/desk-ui/src/format_pane.rs:334
 #: crates/desk-ui/src/format_pane.rs:340 crates/desk-ui/src/formatting.rs:1489
 #: crates/desk-ui/src/graphic_pane.rs:192 crates/desk-ui/src/links_pane.rs:385
-#: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
-#: crates/desk-ui/src/media_pane.rs:136
+#: crates/desk-ui/src/mail_merge.rs:153 crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/paragraph_borders.rs:157 crates/desk-ui/src/ready.rs:653
-#: crates/desk-ui/src/styles_drawer.rs:857
-#: crates/desk-ui/src/styles_drawer.rs:1015
-#: crates/desk-ui/src/styles_drawer.rs:1020
-#: crates/desk-ui/src/styles_drawer.rs:1089 crates/desk-ui/src/tab_stops.rs:50
+#: crates/desk-ui/src/paragraph_borders.rs:157 crates/desk-ui/src/ready.rs:688
+#: crates/desk-ui/src/styles_drawer.rs:882
+#: crates/desk-ui/src/styles_drawer.rs:1040
+#: crates/desk-ui/src/styles_drawer.rs:1045
+#: crates/desk-ui/src/styles_drawer.rs:1148 crates/desk-ui/src/tab_stops.rs:50
 #: crates/desk-ui/src/table_pane.rs:325 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "Žádný"
@@ -1458,7 +1508,7 @@ msgstr "Hodnota (Y2)"
 msgid "Chart Type"
 msgstr "Typ grafu"
 
-#: crates/desk-ui/src/chart_pane.rs:328 crates/desk-ui/src/undo_names.rs:272
+#: crates/desk-ui/src/chart_pane.rs:328 crates/desk-ui/src/undo_names.rs:273
 #: crates/desk-ui/src/window/tables.rs:191
 msgid "3D"
 msgstr "3D"
@@ -1481,8 +1531,8 @@ msgstr "Mezera mezi pruhy"
 #: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
 #: crates/desk-ui/src/effects.rs:406 crates/desk-ui/src/fill_rows.rs:259
 #: crates/desk-ui/src/fill_rows.rs:266 crates/desk-ui/src/fill_rows.rs:268
-#: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:225
-#: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:268
+#: crates/desk-ui/src/fonts.rs:557 crates/desk-ui/src/graphic_pane.rs:225
+#: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:489
 msgid "Percent"
 msgstr "Procento"
 
@@ -1600,8 +1650,8 @@ msgid "Font"
 msgstr "Písmo"
 
 #: crates/desk-ui/src/chart_pane.rs:421 crates/desk-ui/src/equation_pane.rs:37
-#: crates/desk-ui/src/fonts.rs:442 crates/desk-ui/src/fonts.rs:500
-#: crates/desk-ui/src/lists_pane.rs:267
+#: crates/desk-ui/src/fonts.rs:443 crates/desk-ui/src/fonts.rs:501
+#: crates/desk-ui/src/lists_pane.rs:488
 #: crates/desk-ui/src/object_text_pane.rs:113
 #: crates/desk-ui/src/properties.rs:66 crates/desk-ui/src/table_pane.rs:347
 msgid "Size"
@@ -1611,7 +1661,7 @@ msgstr "Velikost"
 #: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
 #: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
 #: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/equation_pane.rs:38
-#: crates/desk-ui/src/fonts.rs:564 crates/desk-ui/src/fonts.rs:572
+#: crates/desk-ui/src/fonts.rs:565 crates/desk-ui/src/fonts.rs:573
 #: crates/desk-ui/src/formatting.rs:250 crates/desk-ui/src/graphic_pane.rs:208
 #: crates/desk-ui/src/graphic_pane.rs:230
 #: crates/desk-ui/src/graphic_pane.rs:232
@@ -1786,7 +1836,7 @@ msgstr "Referenční čáry"
 msgid "Series"
 msgstr "Řada"
 
-#: crates/desk-ui/src/chart_pane.rs:564 crates/desk-ui/src/undo_names.rs:289
+#: crates/desk-ui/src/chart_pane.rs:564 crates/desk-ui/src/undo_names.rs:290
 msgid "Label Position"
 msgstr "Umístění popisku"
 
@@ -1808,22 +1858,13 @@ msgid "Data Symbol"
 msgstr "Symbol dat"
 
 #: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/effects.rs:91
-#: crates/desk-ui/src/ready.rs:655
+#: crates/desk-ui/src/ready.rs:690
 msgid "Circle"
 msgstr "Kruh"
 
-#: crates/desk-ui/src/chart_pane.rs:577 crates/desk-ui/src/picture_pane.rs:87
-msgid "Triangle"
-msgstr "Trojúhelník"
-
-#: crates/desk-ui/src/chart_pane.rs:578 crates/desk-ui/src/ready.rs:659
+#: crates/desk-ui/src/chart_pane.rs:578 crates/desk-ui/src/ready.rs:694
 msgid "Square"
 msgstr "Čtverec"
-
-#: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/picture_pane.rs:89
-#: crates/desk-ui/src/ready.rs:656
-msgid "Diamond"
-msgstr "Kosočtverec"
 
 #: crates/desk-ui/src/chart_pane.rs:582
 msgid "Trendline"
@@ -1854,7 +1895,7 @@ msgid "Copy Style"
 msgstr "Kopírovat styl"
 
 #: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:384
-#: crates/desk-ui/src/undo_names.rs:154
+#: crates/desk-ui/src/undo_names.rs:155
 msgid "Paste Style"
 msgstr "Vložit styl"
 
@@ -1886,36 +1927,11 @@ msgstr "Čára {number}"
 msgid "Chart Style {number}"
 msgstr "Styl grafu {number}"
 
-#: crates/desk-ui/src/color_popover.rs:47
-#: crates/desk-ui/src/object_styles_pane.rs:34
-#: crates/desk-ui/src/table_styles.rs:23
-#: crates/desk-ui/src/window/header.rs:647
-msgid "Green"
-msgstr "Zelená"
-
 #: crates/desk-ui/src/color_popover.rs:51
 #: crates/desk-ui/src/object_styles_pane.rs:44
 #: crates/desk-ui/src/window/header.rs:646
 msgid "Yellow"
 msgstr "Žlutá"
-
-#: crates/desk-ui/src/color_popover.rs:55
-#: crates/desk-ui/src/object_styles_pane.rs:35
-#: crates/desk-ui/src/table_styles.rs:24
-#: crates/desk-ui/src/window/header.rs:652
-msgid "Orange"
-msgstr "Oranžová"
-
-#: crates/desk-ui/src/color_popover.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:41
-#: crates/desk-ui/src/window/header.rs:653
-msgid "Red"
-msgstr "Červená"
-
-#: crates/desk-ui/src/color_popover.rs:63
-#: crates/desk-ui/src/window/header.rs:650
-msgid "Purple"
-msgstr "Fialová"
 
 #: crates/desk-ui/src/color_popover.rs:67
 #: crates/desk-ui/src/window/header.rs:654
@@ -1982,11 +1998,11 @@ msgstr "_Vymazat seznam"
 msgid "Clear the list of recent documents"
 msgstr "Vymazat seznam nedávných dokumentů"
 
-#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:2892
+#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:2896
 msgid "Save"
 msgstr "Uložit"
 
-#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:4190
+#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:4194
 msgid "_Save"
 msgstr "_Uložit"
 
@@ -2162,7 +2178,7 @@ msgid "Find & Replace"
 msgstr "Najít a nahradit"
 
 #: crates/desk-ui/src/commands.rs:773 crates/desk-ui/src/find.rs:318
-#: crates/desk-ui/src/undo_names.rs:158
+#: crates/desk-ui/src/undo_names.rs:159
 msgid "Replace"
 msgstr "Nahradit"
 
@@ -2208,7 +2224,7 @@ msgstr "V_ýsledky hledání"
 msgid "Spelling and Grammar"
 msgstr "Pravopis a gramatika"
 
-#: crates/desk-ui/src/commands.rs:837 crates/desk-ui/src/window.rs:6101
+#: crates/desk-ui/src/commands.rs:837 crates/desk-ui/src/window.rs:6105
 msgid "Spe_lling and Grammar"
 msgstr "Pravopis a _gramatika"
 
@@ -2256,7 +2272,7 @@ msgstr "Zpět"
 msgid "Redo"
 msgstr "Znovu"
 
-#: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:215
+#: crates/desk-ui/src/commands.rs:881 crates/desk-ui/src/undo_names.rs:216
 msgid "Cut"
 msgstr "Vyjmout"
 
@@ -2273,7 +2289,7 @@ msgstr "Kopírovat"
 msgid "_Copy"
 msgstr "Kop_írovat"
 
-#: crates/desk-ui/src/commands.rs:887 crates/desk-ui/src/undo_names.rs:153
+#: crates/desk-ui/src/commands.rs:887 crates/desk-ui/src/undo_names.rs:154
 msgid "Paste"
 msgstr "Vložit"
 
@@ -2301,7 +2317,7 @@ msgstr "Vybr_at vše"
 msgid "Deselect all"
 msgstr "Zrušit výběr"
 
-#: crates/desk-ui/src/commands.rs:915 crates/desk-ui/src/window.rs:3647
+#: crates/desk-ui/src/commands.rs:915 crates/desk-ui/src/window.rs:3651
 msgid "_Deselect All"
 msgstr "Zrušit vý_běr"
 
@@ -2357,8 +2373,8 @@ msgstr "_Tučné"
 msgid "_Italic"
 msgstr "Ku_rzíva"
 
-#: crates/desk-ui/src/commands.rs:972 crates/desk-ui/src/fonts.rs:507
-#: crates/desk-ui/src/fonts.rs:508 crates/desk-ui/src/fonts.rs:522
+#: crates/desk-ui/src/commands.rs:972 crates/desk-ui/src/fonts.rs:508
+#: crates/desk-ui/src/fonts.rs:509 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/object_text_pane.rs:49
 msgid "Underline"
 msgstr "Podtržení"
@@ -2495,7 +2511,7 @@ msgstr "Změní masku obrázku"
 msgid "_Edit Mask"
 msgstr "Upravit masku"
 
-#: crates/desk-ui/src/commands.rs:1147 crates/desk-ui/src/window.rs:6298
+#: crates/desk-ui/src/commands.rs:1147 crates/desk-ui/src/window.rs:6302
 msgid "Mask with Selection"
 msgstr "Maskovat výběrem"
 
@@ -2531,7 +2547,7 @@ msgstr "Odsunout do pozadí"
 msgid "Send to Bac_k"
 msgstr "Odsunout _do pozadí"
 
-#: crates/desk-ui/src/commands.rs:1187 crates/desk-ui/src/undo_names.rs:284
+#: crates/desk-ui/src/commands.rs:1187 crates/desk-ui/src/undo_names.rs:285
 msgid "Group"
 msgstr "Seskupit"
 
@@ -2539,7 +2555,7 @@ msgstr "Seskupit"
 msgid "_Group"
 msgstr "_Seskupit"
 
-#: crates/desk-ui/src/commands.rs:1196 crates/desk-ui/src/undo_names.rs:303
+#: crates/desk-ui/src/commands.rs:1196 crates/desk-ui/src/undo_names.rs:304
 msgid "Ungroup"
 msgstr "Zrušit seskupení"
 
@@ -2674,8 +2690,8 @@ msgid "Comment on the slide"
 msgstr "Komentář ke snímku"
 
 #: crates/desk-ui/src/commands.rs:1330 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6115 crates/desk-ui/src/window.rs:6219
-#: crates/desk-ui/src/window.rs:6268
+#: crates/desk-ui/src/window.rs:6119 crates/desk-ui/src/window.rs:6223
+#: crates/desk-ui/src/window.rs:6272
 msgid "_Add Comment"
 msgstr "Přidat koment_ář"
 
@@ -3083,27 +3099,27 @@ msgstr "Překlopit s_visle"
 msgid "Make _Editable"
 msgstr "Zpřístupnit úprav_y"
 
-#: crates/desk-ui/src/commands.rs:1501 crates/desk-ui/src/undo_names.rs:234
+#: crates/desk-ui/src/commands.rs:1501 crates/desk-ui/src/undo_names.rs:235
 msgid "Make Sharp Point"
 msgstr "Změnit na ostrý bod"
 
-#: crates/desk-ui/src/commands.rs:1502 crates/desk-ui/src/undo_names.rs:235
+#: crates/desk-ui/src/commands.rs:1502 crates/desk-ui/src/undo_names.rs:236
 msgid "Make Smooth Point"
 msgstr "Změnit na hladký bod"
 
-#: crates/desk-ui/src/commands.rs:1503 crates/desk-ui/src/undo_names.rs:236
+#: crates/desk-ui/src/commands.rs:1503 crates/desk-ui/src/undo_names.rs:237
 msgid "Make Bézier Point"
 msgstr "Změnit na Bézierův bod"
 
-#: crates/desk-ui/src/commands.rs:1505 crates/desk-ui/src/undo_names.rs:237
+#: crates/desk-ui/src/commands.rs:1505 crates/desk-ui/src/undo_names.rs:238
 msgid "Join"
 msgstr "Spojit"
 
-#: crates/desk-ui/src/commands.rs:1506 crates/desk-ui/src/undo_names.rs:238
+#: crates/desk-ui/src/commands.rs:1506 crates/desk-ui/src/undo_names.rs:239
 msgid "Divide Path"
 msgstr "Rozdělit cestu"
 
-#: crates/desk-ui/src/commands.rs:1507 crates/desk-ui/src/undo_names.rs:239
+#: crates/desk-ui/src/commands.rs:1507 crates/desk-ui/src/undo_names.rs:240
 msgid "Close Path"
 msgstr "Uzavřít cestu"
 
@@ -3291,11 +3307,11 @@ msgstr "Přijmou_t změnu"
 msgid "Re_ject Change"
 msgstr "_Odmítnout změnu"
 
-#: crates/desk-ui/src/commands.rs:1614 crates/desk-ui/src/window.rs:5236
+#: crates/desk-ui/src/commands.rs:1614 crates/desk-ui/src/window.rs:5240
 msgid "_Accept All Changes"
 msgstr "Př_ijmout všechny změny"
 
-#: crates/desk-ui/src/commands.rs:1615 crates/desk-ui/src/window.rs:5235
+#: crates/desk-ui/src/commands.rs:1615 crates/desk-ui/src/window.rs:5239
 msgid "_Reject All Changes"
 msgstr "Odmítnout _všechny změny"
 
@@ -3446,13 +3462,12 @@ msgid "New _List Style from Selection…"
 msgstr "Nový sty_l seznamu z výběru…"
 
 #: crates/desk-ui/src/commands.rs:1680
-#: crates/desk-ui/src/object_styles_pane.rs:226
-msgid "Re_define Style from Selection"
-msgstr "Pře_definovat styl podle výběru"
+msgid "Re_define from Selection"
+msgstr "Pře_definovat podle výběru"
 
 #: crates/desk-ui/src/commands.rs:1681
-msgid "Re_vert to Defined Style"
-msgstr "Vrá_tit na definovaný styl"
+msgid "Clear O_verride"
+msgstr "Vymaza_t změny"
 
 #: crates/desk-ui/src/commands.rs:1682
 msgid "_Select All Uses"
@@ -3586,8 +3601,8 @@ msgstr "_Obtékání"
 #: crates/desk-ui/src/commands.rs:1734
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:130 crates/desk-ui/src/format_pane.rs:159
-#: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:585
-#: crates/desk-ui/src/undo_names.rs:152
+#: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:620
+#: crates/desk-ui/src/undo_names.rs:153
 msgid "Paragraph Style"
 msgstr "Styl odstavce"
 
@@ -3632,7 +3647,7 @@ msgid "_Mail Merge Field"
 msgstr "_Slučovací pole"
 
 #: crates/desk-ui/src/commands.rs:1745 crates/desk-ui/src/mail_merge.rs:255
-#: crates/desk-ui/src/undo_names.rs:155
+#: crates/desk-ui/src/undo_names.rs:156
 msgid "Populate With"
 msgstr "Naplnit z"
 
@@ -3640,7 +3655,7 @@ msgstr "Naplnit z"
 msgid "_Shortcut"
 msgstr "_Zkratka"
 
-#: crates/desk-ui/src/commands.rs:1894 crates/desk-ui/src/window.rs:5890
+#: crates/desk-ui/src/commands.rs:1894 crates/desk-ui/src/window.rs:5894
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Strany"
@@ -3667,7 +3682,7 @@ msgstr "Včera v {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:26
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/table_pane.rs:313 crates/desk-ui/src/undo_names.rs:214
+#: crates/desk-ui/src/table_pane.rs:313 crates/desk-ui/src/undo_names.rs:215
 #: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Komentář"
@@ -3723,21 +3738,21 @@ msgstr "Zobrazit"
 msgid "New Comment"
 msgstr "Nový komentář"
 
-#: crates/desk-ui/src/comments_page.rs:592 crates/desk-ui/src/undo_names.rs:182
+#: crates/desk-ui/src/comments_page.rs:592 crates/desk-ui/src/undo_names.rs:183
 msgid "Edit Comment"
 msgstr "Upravit komentář"
 
 #: crates/desk-ui/src/comments_page.rs:593
 #: crates/desk-ui/src/surface_comments.rs:237
-#: crates/desk-ui/src/undo_names.rs:183
+#: crates/desk-ui/src/undo_names.rs:184
 msgid "Delete Comment"
 msgstr "Smazat komentář"
 
-#: crates/desk-ui/src/comments_page.rs:648 crates/desk-ui/src/undo_names.rs:185
+#: crates/desk-ui/src/comments_page.rs:648 crates/desk-ui/src/undo_names.rs:186
 msgid "Edit Reply"
 msgstr "Upravit odpověď"
 
-#: crates/desk-ui/src/comments_page.rs:649 crates/desk-ui/src/undo_names.rs:188
+#: crates/desk-ui/src/comments_page.rs:649 crates/desk-ui/src/undo_names.rs:189
 msgid "Delete Reply"
 msgstr "Smazat odpověď"
 
@@ -3762,7 +3777,7 @@ msgstr "Komentář od: {author}"
 
 #: crates/desk-ui/src/comments_page.rs:757
 #: crates/desk-ui/src/drawing_bar.rs:101 crates/desk-ui/src/object_bar.rs:96
-#: crates/desk-ui/src/record_dialog.rs:119 crates/desk-ui/src/window.rs:5855
+#: crates/desk-ui/src/record_dialog.rs:120 crates/desk-ui/src/window.rs:5859
 msgid "_Done"
 msgstr "_Hotovo"
 
@@ -3771,7 +3786,7 @@ msgid "Highlight"
 msgstr "Zvýraznění"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:261 crates/desk-ui/src/window.rs:5897
+#: crates/desk-ui/src/undo_names.rs:262 crates/desk-ui/src/window.rs:5901
 msgid "Table of Contents"
 msgstr "Obsah"
 
@@ -3816,14 +3831,14 @@ msgstr "Číslo"
 #: crates/desk-ui/src/editing/threads.rs:528
 #: crates/desk-ui/src/editing/threads.rs:543
 #: crates/desk-ui/src/editing/threads.rs:573
-#: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:524
+#: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:525
 #: crates/desk-ui/src/formatting.rs:395 crates/desk-ui/src/formatting.rs:486
 #: crates/desk-ui/src/formatting.rs:522
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
 #: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:36
-#: crates/desk-ui/src/undo_names.rs:171
+#: crates/desk-ui/src/undo_names.rs:172
 msgid "Text"
 msgstr "Text"
 
@@ -3933,7 +3948,7 @@ msgstr "Vytvořit vlastní formát"
 
 #: crates/desk-ui/src/custom_format.rs:117
 #: crates/desk-ui/src/format_pane.rs:255 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4512
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4516
 msgid "Format"
 msgstr "Formát"
 
@@ -4047,12 +4062,12 @@ msgstr "Strana"
 
 #: crates/desk-ui/src/document_controls.rs:152
 #: crates/desk-ui/src/formatting.rs:538 crates/desk-ui/src/layout_pane.rs:599
-#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:259
+#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:260
 msgid "Section"
 msgstr "Oddíl"
 
 #: crates/desk-ui/src/document_controls.rs:153
-#: crates/desk-ui/src/undo_names.rs:148
+#: crates/desk-ui/src/undo_names.rs:149
 msgid "Note"
 msgstr "Poznámka"
 
@@ -4216,7 +4231,7 @@ msgid "_Edit Drawing"
 msgstr "Upravit kr_esbu"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4510 crates/desk-ui/src/window.rs:4511
+#: crates/desk-ui/src/window.rs:4514 crates/desk-ui/src/window.rs:4515
 msgid "Edit"
 msgstr "Úpravy"
 
@@ -4251,7 +4266,7 @@ msgstr "Po skončení začne znovu"
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:319 crates/desk-ui/src/window.rs:4486
+#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4490
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -4364,8 +4379,8 @@ msgid "Redefine Style from Selection"
 msgstr "Předefinovat styl podle výběru"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:307
-#: crates/desk-ui/src/styles_drawer.rs:722
-#: crates/desk-ui/src/styles_drawer.rs:739 crates/desk-ui/src/undo_names.rs:48
+#: crates/desk-ui/src/styles_drawer.rs:747
+#: crates/desk-ui/src/styles_drawer.rs:764 crates/desk-ui/src/undo_names.rs:48
 msgid "Delete Style"
 msgstr "Smazat styl"
 
@@ -4383,7 +4398,7 @@ msgstr "Strana {n}"
 #: crates/desk-ui/src/editing/comments.rs:1796
 #: crates/desk-ui/src/inspector.rs:118 crates/desk-ui/src/shape_library.rs:1256
 #: crates/desk-ui/src/shape_library.rs:1641
-#: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:165
+#: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:166
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:417
 msgid "Shape"
@@ -4541,10 +4556,6 @@ msgstr "Řetězec {number}"
 msgid "Dot Below"
 msgstr "Tečka pod"
 
-#: crates/desk-ui/src/effects.rs:88
-msgid "Dot"
-msgstr "Tečka"
-
 #: crates/desk-ui/src/effects.rs:89
 msgid "Sesame"
 msgstr "Sezam"
@@ -4657,11 +4668,11 @@ msgstr "Čtvercové tečky"
 msgid "Dashes"
 msgstr "Čárky"
 
-#: crates/desk-ui/src/effects.rs:183 crates/desk-ui/src/ready.rs:306
+#: crates/desk-ui/src/effects.rs:183 crates/desk-ui/src/ready.rs:341
 msgid "Long Dashes"
 msgstr "Dlouhé čárky"
 
-#: crates/desk-ui/src/effects.rs:184 crates/desk-ui/src/ready.rs:307
+#: crates/desk-ui/src/effects.rs:184 crates/desk-ui/src/ready.rs:342
 msgid "Round Dots"
 msgstr "Kulaté tečky"
 
@@ -4677,7 +4688,7 @@ msgstr "Silný štětec"
 msgid "Chisel Pen"
 msgstr "Seříznuté pero"
 
-#: crates/desk-ui/src/effects.rs:188 crates/desk-ui/src/ready.rs:311
+#: crates/desk-ui/src/effects.rs:188 crates/desk-ui/src/ready.rs:346
 msgid "Dry Brush"
 msgstr "Suchý štětec"
 
@@ -4685,30 +4696,30 @@ msgstr "Suchý štětec"
 msgid "Uneven Ink"
 msgstr "Nerovnoměrný inkoust"
 
-#: crates/desk-ui/src/effects.rs:334 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/effects.rs:334 crates/desk-ui/src/undo_names.rs:212
 msgid "Character Spacing"
 msgstr "Prostrkání znaků"
 
-#: crates/desk-ui/src/effects.rs:337 crates/desk-ui/src/fonts.rs:597
+#: crates/desk-ui/src/effects.rs:337 crates/desk-ui/src/fonts.rs:598
 #: crates/desk-ui/src/undo_names.rs:136
 msgid "Ligatures"
 msgstr "Ligatury"
 
-#: crates/desk-ui/src/effects.rs:341 crates/desk-ui/src/undo_names.rs:205
+#: crates/desk-ui/src/effects.rs:341 crates/desk-ui/src/undo_names.rs:206
 msgid "Baseline"
 msgstr "Účaří"
 
-#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:206
+#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:207
 msgid "Baseline Shift"
 msgstr "Posun účaří"
 
-#: crates/desk-ui/src/effects.rs:349 crates/desk-ui/src/undo_names.rs:209
+#: crates/desk-ui/src/effects.rs:349 crates/desk-ui/src/undo_names.rs:210
 msgid "Capitalization"
 msgstr "Velká písmena"
 
 #: crates/desk-ui/src/effects.rs:352
 #: crates/desk-ui/src/object_styles_pane.rs:43
-#: crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/undo_names.rs:248
 msgid "Outline"
 msgstr "Obrys"
 
@@ -4724,7 +4735,7 @@ msgstr "Barva obrysu"
 msgid "Outline Width"
 msgstr "Šířka obrysu"
 
-#: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/undo_names.rs:211
 msgid "Character Background"
 msgstr "Pozadí znaků"
 
@@ -4732,31 +4743,31 @@ msgstr "Pozadí znaků"
 msgid "Language"
 msgstr "Jazyk"
 
-#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/undo_names.rs:219
+#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/undo_names.rs:220
 msgid "Emphasis Marks"
 msgstr "Zdůrazňovací značky"
 
 #: crates/desk-ui/src/effects.rs:387 crates/desk-ui/src/effects.rs:408
-#: crates/desk-ui/src/undo_names.rs:263
+#: crates/desk-ui/src/undo_names.rs:264
 msgid "Text Shadow"
 msgstr "Stín textu"
 
-#: crates/desk-ui/src/effects.rs:395 crates/desk-ui/src/fonts.rs:578
+#: crates/desk-ui/src/effects.rs:395 crates/desk-ui/src/fonts.rs:579
 #: crates/desk-ui/src/graphic_pane.rs:227
 msgid "Shadow Angle"
 msgstr "Úhel stínu"
 
-#: crates/desk-ui/src/effects.rs:400 crates/desk-ui/src/fonts.rs:570
+#: crates/desk-ui/src/effects.rs:400 crates/desk-ui/src/fonts.rs:571
 #: crates/desk-ui/src/graphic_pane.rs:229
 msgid "Shadow Offset"
 msgstr "Posun stínu"
 
-#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/fonts.rs:562
+#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/fonts.rs:563
 #: crates/desk-ui/src/graphic_pane.rs:231
 msgid "Shadow Blur"
 msgstr "Rozostření stínu"
 
-#: crates/desk-ui/src/effects.rs:403 crates/desk-ui/src/fonts.rs:554
+#: crates/desk-ui/src/effects.rs:403 crates/desk-ui/src/fonts.rs:555
 #: crates/desk-ui/src/graphic_pane.rs:233
 msgid "Shadow Opacity"
 msgstr "Krytí stínu"
@@ -4790,12 +4801,12 @@ msgid "{name} is written twice on the same base."
 msgstr "{name} je na stejném základu napsáno dvakrát."
 
 #: crates/desk-ui/src/equation_editor.rs:65
-#: crates/desk-ui/src/undo_names.rs:227
+#: crates/desk-ui/src/undo_names.rs:228
 msgid "Insert Equation"
 msgstr "Vložit rovnici"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:283
 msgid "Edit Equation"
 msgstr "Upravit rovnici"
 
@@ -4856,7 +4867,7 @@ msgstr "Kniha EPUB"
 msgid "Word document"
 msgstr "Dokument Word"
 
-#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2925
+#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2929
 msgid "Save as Template"
 msgstr "Uložit jako šablonu"
 
@@ -4872,17 +4883,17 @@ msgstr "Exportovat do EPUB"
 msgid "Export to Word"
 msgstr "Exportovat do Wordu"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3535
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3539
 msgid "Replace {name}?"
 msgstr "Nahradit {name}?"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3537
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3541
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "Soubor s tímto názvem již existuje. Nahrazením přepíšete jeho obsah."
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3022 crates/desk-ui/src/window.rs:3541
+#: crates/desk-ui/src/window.rs:3026 crates/desk-ui/src/window.rs:3545
 msgid "_Replace"
 msgstr "Nah_radit"
 
@@ -5126,7 +5137,7 @@ msgstr "Obsah knihy uvádí styly obsahu"
 msgid "_Embed Fonts"
 msgstr "_Vložit písma"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2931
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2935
 msgid "_Save…"
 msgstr "_Uložit…"
 
@@ -5187,7 +5198,7 @@ msgid "Fill"
 msgstr "Výplň"
 
 #: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:384
-#: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:250
+#: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:469
 #: crates/desk-ui/src/picture_pane.rs:126
 msgid "Image"
 msgstr "Obrázek"
@@ -5287,7 +5298,7 @@ msgstr "Nedávná hledání"
 msgid "Find"
 msgstr "Najít"
 
-#: crates/desk-ui/src/find.rs:214 crates/desk-ui/src/undo_names.rs:212
+#: crates/desk-ui/src/find.rs:214 crates/desk-ui/src/undo_names.rs:213
 msgid "Clear"
 msgstr "Vymazání"
 
@@ -5444,7 +5455,7 @@ msgstr "Neproporcionální"
 msgid "Recently Used"
 msgstr "Nedávno použitá"
 
-#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:638
+#: crates/desk-ui/src/fonts.rs:168 crates/desk-ui/src/ready.rs:673
 msgid "Thin"
 msgstr "Tenké"
 
@@ -5513,103 +5524,103 @@ msgid "Single"
 msgstr "Jednoduché"
 
 #: crates/desk-ui/src/fonts.rs:193 crates/desk-ui/src/format_pane.rs:35
-#: crates/desk-ui/src/ready.rs:639
+#: crates/desk-ui/src/ready.rs:674
 msgid "Double"
 msgstr "Dvojité"
 
-#: crates/desk-ui/src/fonts.rs:334 crates/desk-ui/src/fonts.rs:495
+#: crates/desk-ui/src/fonts.rs:334 crates/desk-ui/src/fonts.rs:496
 #: crates/desk-ui/src/object_text_pane.rs:100
 msgid "Family"
 msgstr "Rodina"
 
-#: crates/desk-ui/src/fonts.rs:418 crates/desk-ui/src/fonts.rs:478
+#: crates/desk-ui/src/fonts.rs:419 crates/desk-ui/src/fonts.rs:479
 msgid "Collection"
 msgstr "Kolekce"
 
-#: crates/desk-ui/src/fonts.rs:435 crates/desk-ui/src/fonts.rs:499
-#: crates/desk-ui/src/undo_names.rs:265
+#: crates/desk-ui/src/fonts.rs:436 crates/desk-ui/src/fonts.rs:500
+#: crates/desk-ui/src/undo_names.rs:266
 msgid "Typeface"
 msgstr "Řez"
 
-#: crates/desk-ui/src/fonts.rs:446 crates/desk-ui/src/preferences.rs:1539
-#: crates/desk-ui/src/undo_names.rs:223
+#: crates/desk-ui/src/fonts.rs:447 crates/desk-ui/src/preferences.rs:1539
+#: crates/desk-ui/src/undo_names.rs:224
 msgid "Font Size"
 msgstr "Velikost písma"
 
-#: crates/desk-ui/src/fonts.rs:448 crates/desk-ui/src/fonts.rs:451
+#: crates/desk-ui/src/fonts.rs:449 crates/desk-ui/src/fonts.rs:452
 msgid "Search Fonts"
 msgstr "Hledat písma"
 
-#: crates/desk-ui/src/fonts.rs:455 crates/desk-ui/src/fonts.rs:706
+#: crates/desk-ui/src/fonts.rs:456 crates/desk-ui/src/fonts.rs:706
 msgid "Add to Favorites"
 msgstr "Přidat do oblíbených"
 
-#: crates/desk-ui/src/fonts.rs:457
+#: crates/desk-ui/src/fonts.rs:458
 msgid "Favorite"
 msgstr "Oblíbené"
 
-#: crates/desk-ui/src/fonts.rs:482
+#: crates/desk-ui/src/fonts.rs:483
 msgid "Manage Fonts…"
 msgstr "Spravovat písma…"
 
-#: crates/desk-ui/src/fonts.rs:513 crates/desk-ui/src/fonts.rs:514
-#: crates/desk-ui/src/fonts.rs:523 crates/desk-ui/src/object_text_pane.rs:54
+#: crates/desk-ui/src/fonts.rs:514 crates/desk-ui/src/fonts.rs:515
+#: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/object_text_pane.rs:54
 msgid "Strikethrough"
 msgstr "Přeškrtnutí"
 
-#: crates/desk-ui/src/fonts.rs:516 crates/desk-ui/src/fonts.rs:517
-#: crates/desk-ui/src/fonts.rs:519 crates/desk-ui/src/object_text_pane.rs:137
+#: crates/desk-ui/src/fonts.rs:517 crates/desk-ui/src/fonts.rs:518
+#: crates/desk-ui/src/fonts.rs:520 crates/desk-ui/src/object_text_pane.rs:137
 #: crates/desk-ui/src/object_text_pane.rs:143
 #: crates/desk-ui/src/object_text_pane.rs:144
 #: crates/desk-ui/src/object_text_pane.rs:146
-#: crates/desk-ui/src/undo_names.rs:262
+#: crates/desk-ui/src/undo_names.rs:263
 msgid "Text Color"
 msgstr "Barva textu"
 
-#: crates/desk-ui/src/fonts.rs:536
+#: crates/desk-ui/src/fonts.rs:537
 msgid "Underline Color"
 msgstr "Barva podtržení"
 
-#: crates/desk-ui/src/fonts.rs:539 crates/desk-ui/src/fonts.rs:543
+#: crates/desk-ui/src/fonts.rs:540 crates/desk-ui/src/fonts.rs:544
 msgid "Otherwise the color of the text"
 msgstr "Jinak barva textu"
 
-#: crates/desk-ui/src/fonts.rs:540
+#: crates/desk-ui/src/fonts.rs:541
 msgid "Strikethrough Color"
 msgstr "Barva přeškrtnutí"
 
-#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/paragraph_borders.rs:156
-#: crates/desk-ui/src/undo_names.rs:249
+#: crates/desk-ui/src/fonts.rs:545 crates/desk-ui/src/paragraph_borders.rs:156
+#: crates/desk-ui/src/undo_names.rs:250
 msgid "Paragraph Background"
 msgstr "Pozadí odstavce"
 
-#: crates/desk-ui/src/fonts.rs:545 crates/desk-ui/src/graphic_pane.rs:215
+#: crates/desk-ui/src/fonts.rs:546 crates/desk-ui/src/graphic_pane.rs:215
 #: crates/desk-ui/src/object_styles_pane.rs:48
-#: crates/desk-ui/src/undo_names.rs:260
+#: crates/desk-ui/src/undo_names.rs:261
 msgid "Shadow"
 msgstr "Stín"
 
-#: crates/desk-ui/src/fonts.rs:580 crates/desk-ui/src/graphic_pane.rs:223
+#: crates/desk-ui/src/fonts.rs:581 crates/desk-ui/src/graphic_pane.rs:223
 msgid "Degrees"
 msgstr "Stupně"
 
-#: crates/desk-ui/src/fonts.rs:586
+#: crates/desk-ui/src/fonts.rs:587
 msgid "Effects"
 msgstr "Efekty"
 
-#: crates/desk-ui/src/fonts.rs:601 crates/desk-ui/src/undo_names.rs:266
+#: crates/desk-ui/src/fonts.rs:602 crates/desk-ui/src/undo_names.rs:267
 msgid "Typography"
 msgstr "Typografie"
 
-#: crates/desk-ui/src/fonts.rs:602
+#: crates/desk-ui/src/fonts.rs:603
 msgid "Features of the font, where it has them"
 msgstr "Vlastnosti písma, pokud je má"
 
-#: crates/desk-ui/src/fonts.rs:606
+#: crates/desk-ui/src/fonts.rs:607
 msgid "Font Features"
 msgstr "Vlastnosti písma"
 
-#: crates/desk-ui/src/fonts.rs:644 crates/desk-ui/src/object_text_pane.rs:104
+#: crates/desk-ui/src/fonts.rs:645 crates/desk-ui/src/object_text_pane.rs:104
 msgid "Fonts"
 msgstr "Písma"
 
@@ -5629,11 +5640,12 @@ msgstr "1,5 řádku"
 msgid "Bullets"
 msgstr "Odrážky"
 
-#: crates/desk-ui/src/format_pane.rs:42 crates/desk-ui/src/lists_pane.rs:62
+#: crates/desk-ui/src/format_pane.rs:42 crates/desk-ui/src/lists_pane.rs:55
 msgid "Numbers"
 msgstr "Čísla"
 
-#: crates/desk-ui/src/format_pane.rs:43 crates/desk-ui/src/lists_pane.rs:63
+#: crates/desk-ui/src/format_pane.rs:43 crates/desk-ui/src/lists_pane.rs:478
+#: crates/desk-ui/src/undo_names.rs:142
 msgid "Tiered Numbers"
 msgstr "Víceúrovňová čísla"
 
@@ -5666,8 +5678,8 @@ msgid "Justify"
 msgstr "Zarovnat do bloku"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:127
-#: crates/desk-ui/src/styles_drawer.rs:186
-#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3604
+#: crates/desk-ui/src/styles_drawer.rs:184
+#: crates/desk-ui/src/styles_drawer.rs:195 crates/desk-ui/src/window.rs:3608
 msgid "Paragraph Styles"
 msgstr "Styly odstavců"
 
@@ -5684,13 +5696,13 @@ msgid "Paragraph style"
 msgstr "Styl odstavce"
 
 #: crates/desk-ui/src/format_pane.rs:172
-#: crates/desk-ui/src/styles_drawer.rs:199
-#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3605
+#: crates/desk-ui/src/styles_drawer.rs:197
+#: crates/desk-ui/src/styles_drawer.rs:208 crates/desk-ui/src/window.rs:3609
 msgid "Character Styles"
 msgstr "Styly znaků"
 
 #: crates/desk-ui/src/format_pane.rs:175 crates/desk-ui/src/format_pane.rs:177
-#: crates/desk-ui/src/styles_drawer.rs:586 crates/desk-ui/src/undo_names.rs:30
+#: crates/desk-ui/src/styles_drawer.rs:621 crates/desk-ui/src/undo_names.rs:30
 msgid "Character Style"
 msgstr "Styl znaků"
 
@@ -5701,6 +5713,8 @@ msgstr "Webová stránka, e-mail nebo záložka"
 #: crates/desk-ui/src/format_pane.rs:403 crates/desk-ui/src/format_pane.rs:406
 #: crates/desk-ui/src/object_styles_pane.rs:174
 #: crates/desk-ui/src/object_styles_pane.rs:177
+#: crates/desk-ui/src/styles_popover.rs:59
+#: crates/desk-ui/src/styles_popover.rs:61
 msgid "New Style from Selection"
 msgstr "Nový styl z výběru"
 
@@ -5770,7 +5784,7 @@ msgstr "Používat ligatury"
 msgid "In the whole document"
 msgstr "V celém dokumentu"
 
-#: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/undo_names.rs:221
+#: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/undo_names.rs:222
 msgid "Facing Pages"
 msgstr "Protilehlé strany"
 
@@ -5778,7 +5792,7 @@ msgstr "Protilehlé strany"
 msgid "Left and right pages swap their margins, as in a book"
 msgstr "Levé a pravé strany si prohazují okraje, jako v knize"
 
-#: crates/desk-ui/src/formatting.rs:316 crates/desk-ui/src/undo_names.rs:281
+#: crates/desk-ui/src/formatting.rs:316 crates/desk-ui/src/undo_names.rs:282
 msgid "Document Body"
 msgstr "Tělo dokumentu"
 
@@ -5789,7 +5803,7 @@ msgstr ""
 "stran"
 
 #: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:270
-#: crates/desk-ui/src/undo_names.rs:229
+#: crates/desk-ui/src/undo_names.rs:230
 msgid "Layout"
 msgstr "Rozvržení"
 
@@ -5808,7 +5822,7 @@ msgid "Sound"
 msgstr "Zvuk"
 
 #: crates/desk-ui/src/formatting.rs:422
-#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:634
+#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:669
 msgid "Gallery"
 msgstr "Galerie"
 
@@ -5970,7 +5984,7 @@ msgstr "Konec čáry"
 msgid "Shadow Kind"
 msgstr "Druh stínu"
 
-#: crates/desk-ui/src/graphic_pane.rs:220 crates/desk-ui/src/ready.rs:353
+#: crates/desk-ui/src/graphic_pane.rs:220 crates/desk-ui/src/ready.rs:388
 msgid "Contact Shadow"
 msgstr "Kontaktní stín"
 
@@ -5996,7 +6010,7 @@ msgstr "Barva stínu"
 
 #: crates/desk-ui/src/graphic_pane.rs:236
 #: crates/desk-ui/src/object_styles_pane.rs:49
-#: crates/desk-ui/src/undo_names.rs:255
+#: crates/desk-ui/src/undo_names.rs:256
 msgid "Reflection"
 msgstr "Odraz"
 
@@ -6052,7 +6066,7 @@ msgstr "Okraj zápatí"
 msgid "From the bottom of the paper"
 msgstr "Od dolního okraje papíru"
 
-#: crates/desk-ui/src/headers_pane.rs:194 crates/desk-ui/src/undo_names.rs:225
+#: crates/desk-ui/src/headers_pane.rs:194 crates/desk-ui/src/undo_names.rs:226
 msgid "Headers and Footers"
 msgstr "Záhlaví a zápatí"
 
@@ -6205,12 +6219,12 @@ msgstr "3D objekt"
 
 #: crates/desk-ui/src/inspector.rs:132 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4519
+#: crates/desk-ui/src/window.rs:4523
 msgid "Objects"
 msgstr "Objekty"
 
 #: crates/desk-ui/src/inspector.rs:134 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:875 crates/desk-ui/src/window.rs:4485
+#: crates/desk-ui/src/window.rs:875 crates/desk-ui/src/window.rs:4489
 #: crates/desk-ui/src/window/slides.rs:408
 msgid "Slide"
 msgstr "Snímek"
@@ -6756,16 +6770,16 @@ msgstr "Bílý bod"
 msgid "Histogram of the colors of the picture"
 msgstr "Histogram barev obrázku"
 
-#: crates/desk-ui/src/lib.rs:217
+#: crates/desk-ui/src/lib.rs:219
 msgid "Cannot Open Help"
 msgstr "Nápovědu nelze otevřít"
 
-#: crates/desk-ui/src/lib.rs:219
+#: crates/desk-ui/src/lib.rs:221
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr ""
 "Ke čtení příručky je potřeba prohlížeč nápovědy pracovního prostředí, Yelp."
 
-#: crates/desk-ui/src/lib.rs:672
+#: crates/desk-ui/src/lib.rs:674
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -6773,7 +6787,7 @@ msgstr ""
 "Písmo {requested} není nainstalováno, proto se používá {used}, které má "
 "stejné rozměry."
 
-#: crates/desk-ui/src/lib.rs:675
+#: crates/desk-ui/src/lib.rs:677
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -6781,7 +6795,7 @@ msgstr ""
 "Písmo {requested} není nainstalováno, proto se používá podobně vypadající "
 "{used}; řádky se mohou zalomit jinde."
 
-#: crates/desk-ui/src/lib.rs:678
+#: crates/desk-ui/src/lib.rs:680
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -6789,41 +6803,41 @@ msgstr ""
 "Písmo {requested} není nainstalováno, proto se používá {used}; řádky se "
 "mohou zalomit jinde."
 
-#: crates/desk-ui/src/lib.rs:1025 crates/desk-ui/src/window.rs:1636
-#: crates/desk-ui/src/window.rs:3425
+#: crates/desk-ui/src/lib.rs:1027 crates/desk-ui/src/window.rs:1640
+#: crates/desk-ui/src/window.rs:3429
 msgid "Untitled"
 msgstr "Bez názvu"
 
-#: crates/desk-ui/src/lib.rs:1028
+#: crates/desk-ui/src/lib.rs:1030
 msgid "Recover Unsaved Changes?"
 msgstr "Obnovit neuložené změny?"
 
-#: crates/desk-ui/src/lib.rs:1034
+#: crates/desk-ui/src/lib.rs:1036
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "{app} se neočekávaně ukončil. Změny tohoto dokumentu byly zachovány: {names}."
 
-#: crates/desk-ui/src/lib.rs:1036
+#: crates/desk-ui/src/lib.rs:1038
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "{app} se neočekávaně ukončil. Změny těchto dokumentů byly zachovány: {names}."
 
-#: crates/desk-ui/src/lib.rs:1042 crates/desk-ui/src/window.rs:4189
-#: crates/desk-ui/src/window.rs:4243
+#: crates/desk-ui/src/lib.rs:1044 crates/desk-ui/src/window.rs:4193
+#: crates/desk-ui/src/window.rs:4247
 msgid "_Discard"
 msgstr "Zaho_dit"
 
-#: crates/desk-ui/src/lib.rs:1043
+#: crates/desk-ui/src/lib.rs:1045
 msgid "_Recover"
 msgstr "_Obnovit"
 
-#: crates/desk-ui/src/lib.rs:1078
+#: crates/desk-ui/src/lib.rs:1080
 msgid "Open a Document"
 msgstr "Otevřít dokument"
 
-#: crates/desk-ui/src/lib.rs:1100
+#: crates/desk-ui/src/lib.rs:1102
 msgid "All Documents"
 msgstr "Všechny dokumenty"
 
@@ -6839,7 +6853,7 @@ msgstr "Přesně"
 msgid "Between"
 msgstr "Mezi"
 
-#: crates/desk-ui/src/line_spacing.rs:109 crates/desk-ui/src/undo_names.rs:230
+#: crates/desk-ui/src/line_spacing.rs:109 crates/desk-ui/src/undo_names.rs:231
 msgid "Line Spacing"
 msgstr "Řádkování"
 
@@ -7072,75 +7086,98 @@ msgstr "Zobrazit číslo strany"
 msgid "Headings, once a table is inserted"
 msgstr "Nadpisy, jakmile je obsah vložen"
 
-#: crates/desk-ui/src/lists_pane.rs:60
+#: crates/desk-ui/src/lists_pane.rs:52
+msgid "No Bullets"
+msgstr "Bez odrážek"
+
+#: crates/desk-ui/src/lists_pane.rs:53
 msgid "Text Bullets"
 msgstr "Textové odrážky"
 
-#: crates/desk-ui/src/lists_pane.rs:61
+#: crates/desk-ui/src/lists_pane.rs:54
 msgid "Image Bullets"
 msgstr "Obrázkové odrážky"
 
-#: crates/desk-ui/src/lists_pane.rs:235
+#: crates/desk-ui/src/lists_pane.rs:394
 msgid "Bullets & Numbering"
 msgstr "Odrážky a číslování"
 
-#: crates/desk-ui/src/lists_pane.rs:238 crates/desk-ui/src/undo_names.rs:138
-msgid "List"
-msgstr "Seznam"
+#: crates/desk-ui/src/lists_pane.rs:398 crates/desk-ui/src/styles_drawer.rs:215
+#: crates/desk-ui/src/styles_drawer.rs:226 crates/desk-ui/src/window.rs:3610
+msgid "List Styles"
+msgstr "Styly seznamů"
 
-#: crates/desk-ui/src/lists_pane.rs:242
-msgid "Indent Level"
-msgstr "Úroveň odsazení"
+#: crates/desk-ui/src/lists_pane.rs:412 crates/desk-ui/src/lists_pane.rs:413
+#: crates/desk-ui/src/styles_drawer.rs:625 crates/desk-ui/src/undo_names.rs:141
+msgid "List Style"
+msgstr "Styl seznamu"
 
-#: crates/desk-ui/src/lists_pane.rs:243 crates/desk-ui/src/undo_names.rs:274
+#: crates/desk-ui/src/lists_pane.rs:417
+msgid "Kind"
+msgstr "Druh"
+
+#: crates/desk-ui/src/lists_pane.rs:425 crates/desk-ui/src/lists_pane.rs:441
+#: crates/desk-ui/src/undo_names.rs:275
 msgid "Bullet"
 msgstr "Odrážka"
 
-#: crates/desk-ui/src/lists_pane.rs:248
-msgid "Choose the Picture of the Bullets"
-msgstr "Zvolte obrázek odrážek"
+#: crates/desk-ui/src/lists_pane.rs:427
+msgid "Ready Bullets"
+msgstr "Hotové odrážky"
 
-#: crates/desk-ui/src/lists_pane.rs:254 crates/desk-ui/src/undo_names.rs:293
-msgid "Number Format"
-msgstr "Formát čísla"
-
-#: crates/desk-ui/src/lists_pane.rs:258
-msgid "Continue from Previous"
-msgstr "Pokračovat z předchozího"
-
-#: crates/desk-ui/src/lists_pane.rs:261
-msgid "Start At"
-msgstr "Začít od"
-
-#: crates/desk-ui/src/lists_pane.rs:263
-msgid "Bullet Indent"
-msgstr "Odsazení odrážky"
-
-#: crates/desk-ui/src/lists_pane.rs:265
-msgid "Text Indent"
-msgstr "Odsazení textu"
-
-#: crates/desk-ui/src/lists_pane.rs:270
-msgid "Scale with Text"
-msgstr "Měnit velikost s textem"
-
-#: crates/desk-ui/src/lists_pane.rs:273 crates/desk-ui/src/undo_names.rs:273
-msgid "Align"
-msgstr "Zarovnání"
-
-#: crates/desk-ui/src/lists_pane.rs:274
-msgid "Points above the baseline"
-msgstr "Bodů nad účařím"
-
-#: crates/desk-ui/src/lists_pane.rs:276 crates/desk-ui/src/undo_names.rs:288
-msgid "Label Color"
-msgstr "Barva značky"
-
-#: crates/desk-ui/src/lists_pane.rs:509
+#: crates/desk-ui/src/lists_pane.rs:447
 msgid "Choose Image…"
 msgstr "Zvolit obrázek…"
 
-#: crates/desk-ui/src/lists_pane.rs:524
+#: crates/desk-ui/src/lists_pane.rs:451
+msgid "Ready Images"
+msgstr "Hotové obrázky"
+
+#: crates/desk-ui/src/lists_pane.rs:474 crates/desk-ui/src/undo_names.rs:294
+msgid "Number Format"
+msgstr "Formát čísla"
+
+#: crates/desk-ui/src/lists_pane.rs:479
+msgid "As in 1.1 and 1.2"
+msgstr "Jako 1.1 a 1.2"
+
+#: crates/desk-ui/src/lists_pane.rs:482
+msgid "Continue from Previous"
+msgstr "Pokračovat z předchozího"
+
+#: crates/desk-ui/src/lists_pane.rs:485
+msgid "Start At"
+msgstr "Začít od"
+
+#: crates/desk-ui/src/lists_pane.rs:486 crates/desk-ui/src/undo_names.rs:289
+msgid "Label Color"
+msgstr "Barva značky"
+
+#: crates/desk-ui/src/lists_pane.rs:491
+msgid "Scale with Text"
+msgstr "Měnit velikost s textem"
+
+#: crates/desk-ui/src/lists_pane.rs:494 crates/desk-ui/src/undo_names.rs:274
+msgid "Align"
+msgstr "Zarovnání"
+
+#: crates/desk-ui/src/lists_pane.rs:495
+msgid "Points above the baseline"
+msgstr "Bodů nad účařím"
+
+#: crates/desk-ui/src/lists_pane.rs:498
+msgid "Indent Level"
+msgstr "Úroveň odsazení"
+
+#: crates/desk-ui/src/lists_pane.rs:500
+msgid "Bullet Indent"
+msgstr "Odsazení odrážky"
+
+#: crates/desk-ui/src/lists_pane.rs:502
+msgid "Text Indent"
+msgstr "Odsazení textu"
+
+#: crates/desk-ui/src/lists_pane.rs:767
 msgid "Choose an Image for the Bullets"
 msgstr "Zvolte obrázek pro odrážky"
 
@@ -7256,7 +7293,7 @@ msgstr "Stejný název"
 msgid "The document has no merge fields."
 msgstr "Dokument nemá žádná slučovací pole."
 
-#: crates/desk-ui/src/mail_merge.rs:671 crates/desk-ui/src/undo_names.rs:170
+#: crates/desk-ui/src/mail_merge.rs:671 crates/desk-ui/src/undo_names.rs:171
 msgid "Substitute Closest Match"
 msgstr "Nahradit nejbližší shodou"
 
@@ -7326,7 +7363,7 @@ msgstr "Oříznout"
 msgid "Start"
 msgstr "Začátek"
 
-#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:250
+#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:251
 msgid "Poster Frame"
 msgstr "Úvodní snímek"
 
@@ -7349,12 +7386,12 @@ msgstr "Popis"
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "Říká, co zobrazuje nebo přehrává, těm, kdo nevidí nebo neslyší"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:251
+#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:252
 msgid "Volume"
 msgstr "Hlasitost"
 
-#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/record_dialog.rs:119
-#: crates/desk-ui/src/undo_names.rs:254
+#: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/record_dialog.rs:120
+#: crates/desk-ui/src/undo_names.rs:255
 msgid "Edit Recording"
 msgstr "Upravit nahrávku"
 
@@ -7362,7 +7399,7 @@ msgstr "Upravit nahrávku"
 msgid "Reduce"
 msgstr "Zkrátit"
 
-#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:253
+#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:254
 msgid "Reduce Media"
 msgstr "Zkrátit média"
 
@@ -7407,7 +7444,7 @@ msgid "Edit Movie"
 msgstr "Upravit film"
 
 #: crates/desk-ui/src/media_pane.rs:426 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:317
+#: crates/desk-ui/src/record_dialog.rs:318
 msgid "Pause"
 msgstr "Pozastavit"
 
@@ -7487,7 +7524,7 @@ msgstr "Zabránit osamoceným řádkům"
 msgid "Same Style"
 msgstr "Stejný styl"
 
-#: crates/desk-ui/src/more_pane.rs:113 crates/desk-ui/src/undo_names.rs:208
+#: crates/desk-ui/src/more_pane.rs:113 crates/desk-ui/src/undo_names.rs:209
 msgid "Pagination and Breaks"
 msgstr "Stránkování a zalomení"
 
@@ -7495,9 +7532,9 @@ msgstr "Stránkování a zalomení"
 msgid "Following Paragraph"
 msgstr "Následující odstavec"
 
-#: crates/desk-ui/src/more_pane.rs:163 crates/desk-ui/src/styles_drawer.rs:797
-#: crates/desk-ui/src/styles_drawer.rs:808
-#: crates/desk-ui/src/styles_drawer.rs:823
+#: crates/desk-ui/src/more_pane.rs:163 crates/desk-ui/src/styles_drawer.rs:822
+#: crates/desk-ui/src/styles_drawer.rs:833
+#: crates/desk-ui/src/styles_drawer.rs:848
 msgid "Following Paragraph Style"
 msgstr "Styl následujícího odstavce"
 
@@ -7505,7 +7542,7 @@ msgstr "Styl následujícího odstavce"
 msgid "Sidebar Content"
 msgstr "Obsah postranního panelu"
 
-#: crates/desk-ui/src/notes_pane.rs:134 crates/desk-ui/src/undo_names.rs:149
+#: crates/desk-ui/src/notes_pane.rs:134 crates/desk-ui/src/undo_names.rs:150
 msgid "Notes"
 msgstr "Poznámky"
 
@@ -7628,12 +7665,18 @@ msgstr "Karta"
 msgid "Thin Border"
 msgstr "Tenké ohraničení"
 
-#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:633
+#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:668
 msgid "Photo"
 msgstr "Fotografie"
 
+#: crates/desk-ui/src/object_styles_pane.rs:226
+msgid "Re_define Style from Selection"
+msgstr "Pře_definovat styl podle výběru"
+
 #: crates/desk-ui/src/object_styles_pane.rs:274
 #: crates/desk-ui/src/object_styles_pane.rs:277
+#: crates/desk-ui/src/styles_popover.rs:163
+#: crates/desk-ui/src/styles_popover.rs:166
 msgid "Style Commands"
 msgstr "Příkazy stylu"
 
@@ -7667,7 +7710,7 @@ msgstr "Přechod se táhne přes celou stranu"
 
 #: crates/desk-ui/src/object_text_pane.rs:183
 #: crates/desk-ui/src/tab_stops.rs:282 crates/desk-ui/src/table_pane.rs:350
-#: crates/desk-ui/src/undo_names.rs:202
+#: crates/desk-ui/src/undo_names.rs:203
 msgid "Alignment"
 msgstr "Zarovnání"
 
@@ -7683,7 +7726,7 @@ msgstr "Vodorovně"
 
 #: crates/desk-ui/src/object_text_pane.rs:211 crates/desk-ui/src/ruler.rs:600
 #: crates/desk-ui/src/ruler.rs:615 crates/desk-ui/src/ruler.rs:679
-#: crates/desk-ui/src/undo_names.rs:286
+#: crates/desk-ui/src/undo_names.rs:287
 msgid "Indent"
 msgstr "Odsazení"
 
@@ -7692,7 +7735,7 @@ msgid "Type in the shape to format its text"
 msgstr "Pište do tvaru a formátujte jeho text"
 
 #: crates/desk-ui/src/objects_pane.rs:57 crates/desk-ui/src/table_pane.rs:360
-#: crates/desk-ui/src/undo_names.rs:269
+#: crates/desk-ui/src/undo_names.rs:270
 msgid "Vertical Alignment"
 msgstr "Svislé zarovnání"
 
@@ -7775,7 +7818,7 @@ msgid "_Make Template"
 msgstr "_Vytvořit šablonu"
 
 #: crates/desk-ui/src/page_templates_pane.rs:31
-#: crates/desk-ui/src/undo_names.rs:241 crates/desk-ui/src/window/header.rs:97
+#: crates/desk-ui/src/undo_names.rs:242 crates/desk-ui/src/window/header.rs:97
 msgid "Media"
 msgstr "Média"
 
@@ -7933,7 +7976,7 @@ msgstr "_Vyžadovat heslo k otevření"
 msgid "The file opens only with this password, which cannot be recovered"
 msgstr "Soubor lze otevřít jen s tímto heslem, které nelze obnovit"
 
-#: crates/desk-ui/src/picture_pane.rs:80 crates/desk-ui/src/undo_names.rs:217
+#: crates/desk-ui/src/picture_pane.rs:80 crates/desk-ui/src/undo_names.rs:218
 msgid "Edit Mask"
 msgstr "Upravit masku"
 
@@ -7956,10 +7999,6 @@ msgstr "Pravoúhlý trojúhelník"
 #: crates/desk-ui/src/picture_pane.rs:91
 msgid "Double Arrow"
 msgstr "Dvojitá šipka"
-
-#: crates/desk-ui/src/picture_pane.rs:92
-msgid "Star"
-msgstr "Hvězda"
 
 #: crates/desk-ui/src/picture_pane.rs:93
 msgid "Polygon"
@@ -7998,7 +8037,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Říká, co obrázek zobrazuje, těm, kdo ho nevidí"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:252 crates/desk-ui/src/window.rs:2522
+#: crates/desk-ui/src/undo_names.rs:253 crates/desk-ui/src/window.rs:2526
 msgid "Reduce File Size"
 msgstr "Zmenšit velikost souboru"
 
@@ -8120,7 +8159,7 @@ msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "Zmenší je při vkládání tak, jak je přehrávají telefony a tablety"
 
-#: crates/desk-ui/src/preferences.rs:1039 crates/desk-ui/src/window.rs:4493
+#: crates/desk-ui/src/preferences.rs:1039 crates/desk-ui/src/window.rs:4497
 msgid "View"
 msgstr "Zobrazení"
 
@@ -8435,123 +8474,123 @@ msgstr "Klíčová slova oddělená čárkami"
 msgid "Document Info"
 msgstr "Informace o dokumentu"
 
-#: crates/desk-ui/src/ready.rs:270
+#: crates/desk-ui/src/ready.rs:305
 msgid "Line Styles"
 msgstr "Styly čar"
 
-#: crates/desk-ui/src/ready.rs:303
+#: crates/desk-ui/src/ready.rs:338
 msgid "Thin Line"
 msgstr "Tenká čára"
 
-#: crates/desk-ui/src/ready.rs:304
+#: crates/desk-ui/src/ready.rs:339
 msgid "Medium Line"
 msgstr "Střední čára"
 
-#: crates/desk-ui/src/ready.rs:305
+#: crates/desk-ui/src/ready.rs:340
 msgid "Thick Line"
 msgstr "Tlustá čára"
 
-#: crates/desk-ui/src/ready.rs:326
+#: crates/desk-ui/src/ready.rs:361
 msgid "Ready Strokes"
 msgstr "Hotové tahy"
 
-#: crates/desk-ui/src/ready.rs:328
+#: crates/desk-ui/src/ready.rs:363
 msgid "No Stroke"
 msgstr "Bez tahu"
 
-#: crates/desk-ui/src/ready.rs:341
+#: crates/desk-ui/src/ready.rs:376
 msgid "Shadow at the Bottom Right"
 msgstr "Stín vpravo dole"
 
-#: crates/desk-ui/src/ready.rs:342
+#: crates/desk-ui/src/ready.rs:377
 msgid "Shadow Below"
 msgstr "Stín dole"
 
-#: crates/desk-ui/src/ready.rs:343
+#: crates/desk-ui/src/ready.rs:378
 msgid "Shadow at the Bottom Left"
 msgstr "Stín vlevo dole"
 
-#: crates/desk-ui/src/ready.rs:344
+#: crates/desk-ui/src/ready.rs:379
 msgid "Shadow All Around"
 msgstr "Stín kolem dokola"
 
-#: crates/desk-ui/src/ready.rs:355
+#: crates/desk-ui/src/ready.rs:390
 msgid "Sharp Shadow"
 msgstr "Ostrý stín"
 
-#: crates/desk-ui/src/ready.rs:366
+#: crates/desk-ui/src/ready.rs:401
 msgid "Ready Shadows"
 msgstr "Hotové stíny"
 
-#: crates/desk-ui/src/ready.rs:368
+#: crates/desk-ui/src/ready.rs:403
 msgid "No Shadow"
 msgstr "Bez stínu"
 
-#: crates/desk-ui/src/ready.rs:624
+#: crates/desk-ui/src/ready.rs:659
 msgid "Frames"
 msgstr "Rámečky"
 
-#: crates/desk-ui/src/ready.rs:627 crates/desk-ui/src/shape_library.rs:456
+#: crates/desk-ui/src/ready.rs:662 crates/desk-ui/src/shape_library.rs:456
 msgid "Frame"
 msgstr "Rámeček"
 
-#: crates/desk-ui/src/ready.rs:635
+#: crates/desk-ui/src/ready.rs:670
 msgid "Classic"
 msgstr "Klasický"
 
-#: crates/desk-ui/src/ready.rs:636
+#: crates/desk-ui/src/ready.rs:671
 msgid "Metal"
 msgstr "Kov"
 
-#: crates/desk-ui/src/ready.rs:637
+#: crates/desk-ui/src/ready.rs:672
 msgid "Tape"
 msgstr "Lepicí páska"
 
-#: crates/desk-ui/src/ready.rs:640
+#: crates/desk-ui/src/ready.rs:675
 msgid "Oak"
 msgstr "Dub"
 
-#: crates/desk-ui/src/ready.rs:641
+#: crates/desk-ui/src/ready.rs:676
 msgid "Walnut"
 msgstr "Ořech"
 
-#: crates/desk-ui/src/ready.rs:642 crates/desk-ui/src/ready_fills.rs:46
+#: crates/desk-ui/src/ready.rs:677 crates/desk-ui/src/ready_fills.rs:46
 msgid "Linen"
 msgstr "Len"
 
-#: crates/desk-ui/src/ready.rs:643
+#: crates/desk-ui/src/ready.rs:678
 msgid "Stamp"
 msgstr "Poštovní známka"
 
-#: crates/desk-ui/src/ready.rs:644
+#: crates/desk-ui/src/ready.rs:679
 msgid "Corners"
 msgstr "Růžky"
 
-#: crates/desk-ui/src/ready.rs:645
+#: crates/desk-ui/src/ready.rs:680
 msgid "Film"
 msgstr "Filmový pás"
 
-#: crates/desk-ui/src/ready.rs:646
+#: crates/desk-ui/src/ready.rs:681
 msgid "Rounded"
 msgstr "Zaoblený"
 
-#: crates/desk-ui/src/ready.rs:657
+#: crates/desk-ui/src/ready.rs:692
 msgid "Open Arrow"
 msgstr "Otevřená šipka"
 
-#: crates/desk-ui/src/ready.rs:658 crates/desk-ui/src/shape_library.rs:559
+#: crates/desk-ui/src/ready.rs:693 crates/desk-ui/src/shape_library.rs:559
 msgid "Notched Arrow"
 msgstr "Šipka se zářezem"
 
-#: crates/desk-ui/src/ready.rs:660
+#: crates/desk-ui/src/ready.rs:695
 msgid "Open Square"
 msgstr "Prázdný čtverec"
 
-#: crates/desk-ui/src/ready.rs:661
+#: crates/desk-ui/src/ready.rs:696
 msgid "Open Circle"
 msgstr "Prázdný kruh"
 
-#: crates/desk-ui/src/ready.rs:662
+#: crates/desk-ui/src/ready.rs:697
 msgid "Reversed Arrow"
 msgstr "Obrácená šipka"
 
@@ -8609,35 +8648,35 @@ msgstr ""
 msgid "The file of saved fills cannot be read or written."
 msgstr "Soubor uložených výplní nelze číst ani zapisovat."
 
-#: crates/desk-ui/src/record_dialog.rs:92
+#: crates/desk-ui/src/record_dialog.rs:93
 msgid "_Trim"
 msgstr "_Oříznout"
 
-#: crates/desk-ui/src/record_dialog.rs:121
+#: crates/desk-ui/src/record_dialog.rs:122
 msgid "Record Audio"
 msgstr "Nahrát zvuk"
 
-#: crates/desk-ui/src/record_dialog.rs:325
+#: crates/desk-ui/src/record_dialog.rs:326
 msgid "Stop Recording"
 msgstr "Zastavit nahrávání"
 
-#: crates/desk-ui/src/record_dialog.rs:328
+#: crates/desk-ui/src/record_dialog.rs:329
 msgid "Record Again"
 msgstr "Nahrát znovu"
 
-#: crates/desk-ui/src/record_dialog.rs:330
+#: crates/desk-ui/src/record_dialog.rs:331
 msgid "Start Recording"
 msgstr "Spustit nahrávání"
 
-#: crates/desk-ui/src/record_dialog.rs:422
+#: crates/desk-ui/src/record_dialog.rs:423
 msgid "Nothing was recorded"
 msgstr "Nic nebylo nahráno"
 
-#: crates/desk-ui/src/record_dialog.rs:442
+#: crates/desk-ui/src/record_dialog.rs:443
 msgid "Desk cannot record: {error}"
 msgstr "Desk nemůže nahrávat: {error}"
 
-#: crates/desk-ui/src/record_dialog.rs:540
+#: crates/desk-ui/src/record_dialog.rs:535
 msgid "Audio Recording"
 msgstr "Zvuková nahrávka"
 
@@ -8743,7 +8782,7 @@ msgstr "Nahradit film nebo zvuk"
 msgid "Replace the 3D Object"
 msgstr "Nahradit 3D objekt"
 
-#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1628
+#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1632
 #: crates/desk-ui/src/window/objects.rs:333
 #: crates/desk-ui/src/window/objects.rs:366
 msgid "Cannot open {name}"
@@ -9019,10 +9058,6 @@ msgid "favorite"
 msgstr "oblíbené"
 
 #: crates/desk-ui/src/shape_library.rs:374
-msgid "Hexagon"
-msgstr "Šestiúhelník"
-
-#: crates/desk-ui/src/shape_library.rs:374
 msgid "polygon six"
 msgstr "mnohoúhelník šest"
 
@@ -9074,10 +9109,6 @@ msgstr "Rovnoběžník"
 msgid "quadrilateral slanted"
 msgstr "čtyřúhelník šikmý"
 
-#: crates/desk-ui/src/shape_library.rs:421
-msgid "Cross"
-msgstr "Kříž"
-
 #: crates/desk-ui/src/shape_library.rs:422
 msgid "plus add"
 msgstr "plus přidat"
@@ -9097,10 +9128,6 @@ msgstr "Čtvrtkruh"
 #: crates/desk-ui/src/shape_library.rs:437
 msgid "pie wedge sector"
 msgstr "výseč klín sektor"
-
-#: crates/desk-ui/src/shape_library.rs:443
-msgid "Ring"
-msgstr "Prstenec"
 
 #: crates/desk-ui/src/shape_library.rs:444
 msgid "donut circle hole"
@@ -9516,7 +9543,7 @@ msgstr "Návrhy"
 msgid "Reset Suggestions"
 msgstr "Vynulovat návrhy"
 
-#: crates/desk-ui/src/shape_popover.rs:717 crates/desk-ui/src/templates.rs:561
+#: crates/desk-ui/src/shape_popover.rs:717 crates/desk-ui/src/templates.rs:569
 msgid "_Rename…"
 msgstr "_Přejmenovat…"
 
@@ -9604,121 +9631,112 @@ msgstr "Jazyk: {language}"
 msgid "(Delete)"
 msgstr "(Smazat)"
 
-#: crates/desk-ui/src/styles_drawer.rs:184 crates/desk-ui/src/undo_names.rs:169
-#: crates/desk-ui/src/window.rs:5904
+#: crates/desk-ui/src/styles_drawer.rs:182 crates/desk-ui/src/undo_names.rs:170
+#: crates/desk-ui/src/window.rs:5908
 msgid "Styles"
 msgstr "Styly"
 
-#: crates/desk-ui/src/styles_drawer.rs:217
-#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3606
-msgid "List Styles"
-msgstr "Styly seznamů"
-
-#: crates/desk-ui/src/styles_drawer.rs:261
-#: crates/desk-ui/src/styles_drawer.rs:264
-#: crates/desk-ui/src/styles_drawer.rs:637 crates/desk-ui/src/undo_names.rs:147
+#: crates/desk-ui/src/styles_drawer.rs:259
+#: crates/desk-ui/src/styles_drawer.rs:262
+#: crates/desk-ui/src/styles_drawer.rs:672 crates/desk-ui/src/undo_names.rs:148
 msgid "New Style"
 msgstr "Nový styl"
 
-#: crates/desk-ui/src/styles_drawer.rs:268
-#: crates/desk-ui/src/styles_drawer.rs:271
+#: crates/desk-ui/src/styles_drawer.rs:266
+#: crates/desk-ui/src/styles_drawer.rs:269
 msgid "Show Character Styles"
 msgstr "Zobrazit styly znaků"
 
-#: crates/desk-ui/src/styles_drawer.rs:275
-#: crates/desk-ui/src/styles_drawer.rs:278
+#: crates/desk-ui/src/styles_drawer.rs:273
+#: crates/desk-ui/src/styles_drawer.rs:276
 msgid "Show List Styles"
 msgstr "Zobrazit styly seznamů"
 
-#: crates/desk-ui/src/styles_drawer.rs:454 crates/desk-ui/src/undo_names.rs:163
-msgid "Revert to Defined Style"
-msgstr "Vrátit na definovaný styl"
+#: crates/desk-ui/src/styles_drawer.rs:472 crates/desk-ui/src/undo_names.rs:164
+msgid "Clear Override"
+msgstr "Vymazat změny"
 
-#: crates/desk-ui/src/styles_drawer.rs:466
+#: crates/desk-ui/src/styles_drawer.rs:484
 msgid "Cannot Revert to the Style"
 msgstr "Styl nelze vrátit"
 
-#: crates/desk-ui/src/styles_drawer.rs:511 crates/desk-ui/src/undo_names.rs:168
+#: crates/desk-ui/src/styles_drawer.rs:539 crates/desk-ui/src/undo_names.rs:169
 msgid "Style Shortcut"
 msgstr "Zkratka stylu"
 
-#: crates/desk-ui/src/styles_drawer.rs:514
+#: crates/desk-ui/src/styles_drawer.rs:542
 msgid "Cannot Set the Shortcut"
 msgstr "Zkratku nelze nastavit"
 
-#: crates/desk-ui/src/styles_drawer.rs:552
+#: crates/desk-ui/src/styles_drawer.rs:587
 #: crates/desk-ui/src/window/format_actions.rs:494
 msgid "A style needs a name."
 msgstr "Styl potřebuje název."
 
-#: crates/desk-ui/src/styles_drawer.rs:555
+#: crates/desk-ui/src/styles_drawer.rs:590
 #: crates/desk-ui/src/window/format_actions.rs:496
 msgid "Another style is already named “{name}”."
 msgstr "Jiný styl se už jmenuje „{name}“."
 
-#: crates/desk-ui/src/styles_drawer.rs:569 crates/desk-ui/src/undo_names.rs:156
+#: crates/desk-ui/src/styles_drawer.rs:604 crates/desk-ui/src/undo_names.rs:157
 msgid "Redefine Style"
 msgstr "Předefinovat styl"
 
-#: crates/desk-ui/src/styles_drawer.rs:572
+#: crates/desk-ui/src/styles_drawer.rs:607
 msgid "Cannot Redefine the Style"
 msgstr "Styl nelze předefinovat"
 
-#: crates/desk-ui/src/styles_drawer.rs:590 crates/desk-ui/src/undo_names.rs:141
-msgid "List Style"
-msgstr "Styl seznamu"
-
-#: crates/desk-ui/src/styles_drawer.rs:593
+#: crates/desk-ui/src/styles_drawer.rs:628
 msgid "New Paragraph Style"
 msgstr "Nový styl odstavce"
 
-#: crates/desk-ui/src/styles_drawer.rs:594
+#: crates/desk-ui/src/styles_drawer.rs:629
 msgid "New Character Style"
 msgstr "Nový styl znaků"
 
-#: crates/desk-ui/src/styles_drawer.rs:595
+#: crates/desk-ui/src/styles_drawer.rs:630
 msgid "New List Style"
 msgstr "Nový styl seznamu"
 
-#: crates/desk-ui/src/styles_drawer.rs:610
+#: crates/desk-ui/src/styles_drawer.rs:645
 msgid "Only Formatting That Differs from the Paragraph"
 msgstr "Jen formátování odlišné od odstavce"
 
-#: crates/desk-ui/src/styles_drawer.rs:617
+#: crates/desk-ui/src/styles_drawer.rs:652
 msgid "Apply This New Style on Creation"
 msgstr "Při vytvoření nový styl použít"
 
-#: crates/desk-ui/src/styles_drawer.rs:623
+#: crates/desk-ui/src/styles_drawer.rs:658
 msgid "C_reate"
 msgstr "_Vytvořit"
 
-#: crates/desk-ui/src/styles_drawer.rs:666
+#: crates/desk-ui/src/styles_drawer.rs:691
 msgid "Cannot Make the Style"
 msgstr "Styl nelze vytvořit"
 
-#: crates/desk-ui/src/styles_drawer.rs:676
-#: crates/desk-ui/src/styles_drawer.rs:697 crates/desk-ui/src/undo_names.rs:157
+#: crates/desk-ui/src/styles_drawer.rs:701
+#: crates/desk-ui/src/styles_drawer.rs:722 crates/desk-ui/src/undo_names.rs:158
 #: crates/desk-ui/src/window/format_actions.rs:466
 #: crates/desk-ui/src/window/format_actions.rs:500
 msgid "Rename Style"
 msgstr "Přejmenovat styl"
 
-#: crates/desk-ui/src/styles_drawer.rs:700
+#: crates/desk-ui/src/styles_drawer.rs:725
 msgid "Cannot Rename the Style"
 msgstr "Styl nelze přejmenovat"
 
-#: crates/desk-ui/src/styles_drawer.rs:716
-#: crates/desk-ui/src/styles_drawer.rs:725
-#: crates/desk-ui/src/styles_drawer.rs:757
+#: crates/desk-ui/src/styles_drawer.rs:741
+#: crates/desk-ui/src/styles_drawer.rs:750
+#: crates/desk-ui/src/styles_drawer.rs:782
 msgid "Cannot Delete the Style"
 msgstr "Styl nelze smazat"
 
-#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3199
+#: crates/desk-ui/src/styles_drawer.rs:758 crates/desk-ui/src/window.rs:3203
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "Smazat „{name}“?"
 
-#: crates/desk-ui/src/styles_drawer.rs:734
+#: crates/desk-ui/src/styles_drawer.rs:759
 msgid ""
 "The style you want to delete is used in the document. Choose a style to "
 "replace it."
@@ -9726,11 +9744,11 @@ msgstr ""
 "Styl, který chcete smazat, se v dokumentu používá. Zvolte styl, který ho "
 "nahradí."
 
-#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:3016
+#: crates/desk-ui/src/styles_drawer.rs:796 crates/desk-ui/src/window.rs:3020
 msgid "Replace “{name}”?"
 msgstr "Nahradit „{name}“?"
 
-#: crates/desk-ui/src/styles_drawer.rs:772
+#: crates/desk-ui/src/styles_drawer.rs:797
 msgid ""
 "All the text that uses the style, in text boxes and shapes too, takes the "
 "style chosen."
@@ -9738,45 +9756,49 @@ msgstr ""
 "Veškerý text, který styl používá, i v textových polích a tvarech, dostane "
 "zvolený styl."
 
-#: crates/desk-ui/src/styles_drawer.rs:780 crates/desk-ui/src/undo_names.rs:162
+#: crates/desk-ui/src/styles_drawer.rs:805 crates/desk-ui/src/undo_names.rs:163
 msgid "Replace Style"
 msgstr "Nahradit styl"
 
-#: crates/desk-ui/src/styles_drawer.rs:783
+#: crates/desk-ui/src/styles_drawer.rs:808
 msgid "Cannot Replace the Style"
 msgstr "Styl nelze nahradit"
 
-#: crates/desk-ui/src/styles_drawer.rs:799
+#: crates/desk-ui/src/styles_drawer.rs:824
 msgid "Return after a paragraph of “{name}” starts one of this style."
 msgstr "Enter po odstavci „{name}“ začne odstavec tohoto stylu."
 
-#: crates/desk-ui/src/styles_drawer.rs:811
+#: crates/desk-ui/src/styles_drawer.rs:836
 msgid "_Set"
 msgstr "Na_stavit"
 
-#: crates/desk-ui/src/styles_drawer.rs:826
+#: crates/desk-ui/src/styles_drawer.rs:851
 msgid "Cannot Set the Following Style"
 msgstr "Následující styl nelze nastavit"
 
-#: crates/desk-ui/src/styles_drawer.rs:853
+#: crates/desk-ui/src/styles_drawer.rs:878
 msgid "Free Form"
 msgstr "Volný tvar"
 
-#: crates/desk-ui/src/styles_drawer.rs:881
+#: crates/desk-ui/src/styles_drawer.rs:906
 msgid "Replace With"
 msgstr "Nahradit čím"
 
-#: crates/desk-ui/src/styles_drawer.rs:1048
+#: crates/desk-ui/src/styles_drawer.rs:1073
 msgid "The formatting differs from the style"
 msgstr "Formátování se liší od stylu"
 
+#: crates/desk-ui/src/styles_popover.rs:148
+msgid "In use"
+msgstr "Používá se"
+
 #: crates/desk-ui/src/surface_comments.rs:437
-#: crates/desk-ui/src/undo_names.rs:187
+#: crates/desk-ui/src/undo_names.rs:188
 msgid "Resize Comment"
 msgstr "Změnit velikost komentáře"
 
 #: crates/desk-ui/src/surface_comments.rs:439
-#: crates/desk-ui/src/undo_names.rs:186
+#: crates/desk-ui/src/undo_names.rs:187
 msgid "Move Comment"
 msgstr "Přesunout komentář"
 
@@ -9954,7 +9976,7 @@ msgstr "Zalamovat text v buňce"
 msgid "No Borders"
 msgstr "Bez ohraničení"
 
-#: crates/desk-ui/src/table_pane.rs:307 crates/desk-ui/src/undo_names.rs:207
+#: crates/desk-ui/src/table_pane.rs:307 crates/desk-ui/src/undo_names.rs:208
 msgid "Borders"
 msgstr "Ohraničení"
 
@@ -9962,7 +9984,7 @@ msgstr "Ohraničení"
 msgid "Highlight When"
 msgstr "Zvýraznit, když"
 
-#: crates/desk-ui/src/table_pane.rs:334 crates/desk-ui/src/undo_names.rs:275
+#: crates/desk-ui/src/table_pane.rs:334 crates/desk-ui/src/undo_names.rs:276
 msgid "Conditional Highlighting"
 msgstr "Podmíněné zvýraznění"
 
@@ -10014,35 +10036,35 @@ msgstr "Klasická obálka"
 msgid "Modern Envelope"
 msgstr "Moderní obálka"
 
-#: crates/desk-ui/src/templates.rs:312
+#: crates/desk-ui/src/templates.rs:320
 msgid "Your Name"
 msgstr "Vaše jméno"
 
-#: crates/desk-ui/src/templates.rs:313 crates/desk-ui/src/templates.rs:318
+#: crates/desk-ui/src/templates.rs:321 crates/desk-ui/src/templates.rs:326
 msgid "Street Address"
 msgstr "Ulice a číslo"
 
-#: crates/desk-ui/src/templates.rs:314 crates/desk-ui/src/templates.rs:319
+#: crates/desk-ui/src/templates.rs:322 crates/desk-ui/src/templates.rs:327
 msgid "City and Postal Code"
 msgstr "Město a PSČ"
 
-#: crates/desk-ui/src/templates.rs:317
+#: crates/desk-ui/src/templates.rs:325
 msgid "Recipient Name"
 msgstr "Jméno příjemce"
 
-#: crates/desk-ui/src/templates.rs:482
+#: crates/desk-ui/src/templates.rs:490
 msgid "My Templates"
 msgstr "Moje šablony"
 
-#: crates/desk-ui/src/templates.rs:488
+#: crates/desk-ui/src/templates.rs:496
 msgid "_Open a Document…"
 msgstr "_Otevřít dokument…"
 
-#: crates/desk-ui/src/templates.rs:570
+#: crates/desk-ui/src/templates.rs:578
 msgid "Template Options"
 msgstr "Volby šablony"
 
-#: crates/desk-ui/src/templates.rs:575
+#: crates/desk-ui/src/templates.rs:583
 msgid "Options of {name}"
 msgstr "Volby pro {name}"
 
@@ -10054,11 +10076,11 @@ msgstr "Miniatury stran"
 msgid "{slide}, skipped"
 msgstr "{slide}, přeskočen"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3928
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3932
 msgid "Delete Page?"
 msgstr "Smazat stranu?"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3934
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3938
 msgid "Delete Pages?"
 msgstr "Smazat strany?"
 
@@ -10253,8 +10275,8 @@ msgstr "Vymazat všechna vodítka"
 msgid "Paste Guides"
 msgstr "Vložit vodítka"
 
-#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3564
-#: crates/desk-ui/src/window.rs:3593 crates/desk-ui/src/window.rs:3712
+#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3568
+#: crates/desk-ui/src/window.rs:3597 crates/desk-ui/src/window.rs:3716
 msgid "Import Styles"
 msgstr "Import stylů"
 
@@ -10366,6 +10388,10 @@ msgstr "Vložení textového pole"
 msgid "Links"
 msgstr "Odkazy"
 
+#: crates/desk-ui/src/undo_names.rs:138
+msgid "List"
+msgstr "Seznam"
+
 #: crates/desk-ui/src/undo_names.rs:139
 msgid "List Level"
 msgstr "Úroveň seznamu"
@@ -10374,307 +10400,307 @@ msgstr "Úroveň seznamu"
 msgid "List Start"
 msgstr "Začátek seznamu"
 
-#: crates/desk-ui/src/undo_names.rs:142
+#: crates/desk-ui/src/undo_names.rs:143
 msgid "Make Lower Case"
 msgstr "Převod na malá písmena"
 
-#: crates/desk-ui/src/undo_names.rs:143
+#: crates/desk-ui/src/undo_names.rs:144
 msgid "Make Upper Case"
 msgstr "Převod na velká písmena"
 
-#: crates/desk-ui/src/undo_names.rs:144
+#: crates/desk-ui/src/undo_names.rs:145
 msgid "Merge Cells"
 msgstr "Sloučit buňky"
 
-#: crates/desk-ui/src/undo_names.rs:145
+#: crates/desk-ui/src/undo_names.rs:146
 msgid "Move"
 msgstr "Přesunout"
 
-#: crates/desk-ui/src/undo_names.rs:146
+#: crates/desk-ui/src/undo_names.rs:147
 msgid "Move Topic"
 msgstr "Přesun tématu"
 
-#: crates/desk-ui/src/undo_names.rs:150
+#: crates/desk-ui/src/undo_names.rs:151
 msgid "Nudge"
 msgstr "Posun o kousek"
 
-#: crates/desk-ui/src/undo_names.rs:151
+#: crates/desk-ui/src/undo_names.rs:152
 msgid "Outline Level"
 msgstr "Úroveň osnovy"
 
-#: crates/desk-ui/src/undo_names.rs:159
+#: crates/desk-ui/src/undo_names.rs:160
 msgid "Replace All"
 msgstr "Nahrazení všeho"
 
-#: crates/desk-ui/src/undo_names.rs:160
+#: crates/desk-ui/src/undo_names.rs:161
 msgid "Replace File"
 msgstr "Nahrazení souboru"
 
-#: crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/undo_names.rs:162
 msgid "Replace Font"
 msgstr "Nahrazení písma"
 
-#: crates/desk-ui/src/undo_names.rs:164
+#: crates/desk-ui/src/undo_names.rs:165
 msgid "Set as Default Text Box Appearance"
 msgstr "Nastavení výchozího vzhledu textového pole"
 
-#: crates/desk-ui/src/undo_names.rs:166
+#: crates/desk-ui/src/undo_names.rs:167
 msgid "Skip Slide"
 msgstr "Přeskočení snímku"
 
-#: crates/desk-ui/src/undo_names.rs:172
+#: crates/desk-ui/src/undo_names.rs:173
 msgid "Typing"
 msgstr "Psaní"
 
-#: crates/desk-ui/src/undo_names.rs:173
+#: crates/desk-ui/src/undo_names.rs:174
 msgid "Unmerge Cells"
 msgstr "Rozdělení buněk"
 
-#: crates/desk-ui/src/undo_names.rs:175
+#: crates/desk-ui/src/undo_names.rs:176
 msgid "Change Table"
 msgstr "Změnit tabulku"
 
-#: crates/desk-ui/src/undo_names.rs:176
+#: crates/desk-ui/src/undo_names.rs:177
 msgid "Delete Sheet"
 msgstr "Smazat list"
 
-#: crates/desk-ui/src/undo_names.rs:177
+#: crates/desk-ui/src/undo_names.rs:178
 msgid "Duplicate Sheet"
 msgstr "Duplikovat list"
 
-#: crates/desk-ui/src/undo_names.rs:178
+#: crates/desk-ui/src/undo_names.rs:179
 msgid "Move Sheet"
 msgstr "Přesunout list"
 
-#: crates/desk-ui/src/undo_names.rs:180
+#: crates/desk-ui/src/undo_names.rs:181
 msgid "Rename Table"
 msgstr "Přejmenovat tabulku"
 
-#: crates/desk-ui/src/undo_names.rs:181
+#: crates/desk-ui/src/undo_names.rs:182
 msgid "Add Comment"
 msgstr "Přidání komentáře"
 
-#: crates/desk-ui/src/undo_names.rs:184
+#: crates/desk-ui/src/undo_names.rs:185
 msgid "Add Reply"
 msgstr "Přidání odpovědi"
 
-#: crates/desk-ui/src/undo_names.rs:190
+#: crates/desk-ui/src/undo_names.rs:191
 msgid "Track Changes"
 msgstr "Sledování změn"
 
-#: crates/desk-ui/src/undo_names.rs:191
+#: crates/desk-ui/src/undo_names.rs:192
 msgid "Pause Tracking"
 msgstr "Pozastavení sledování"
 
-#: crates/desk-ui/src/undo_names.rs:192
+#: crates/desk-ui/src/undo_names.rs:193
 msgid "Turn Off Tracking"
 msgstr "Vypnutí sledování"
 
-#: crates/desk-ui/src/undo_names.rs:193
+#: crates/desk-ui/src/undo_names.rs:194
 msgid "Accept Change"
 msgstr "Přijetí změny"
 
-#: crates/desk-ui/src/undo_names.rs:194
+#: crates/desk-ui/src/undo_names.rs:195
 msgid "Reject Change"
 msgstr "Odmítnutí změny"
 
-#: crates/desk-ui/src/undo_names.rs:195
+#: crates/desk-ui/src/undo_names.rs:196
 msgid "Accept Changes"
 msgstr "Přijetí změn"
 
-#: crates/desk-ui/src/undo_names.rs:196
+#: crates/desk-ui/src/undo_names.rs:197
 msgid "Reject Changes"
 msgstr "Odmítnutí změn"
 
-#: crates/desk-ui/src/undo_names.rs:197
+#: crates/desk-ui/src/undo_names.rs:198
 msgid "Accept All Changes"
 msgstr "Přijetí všech změn"
 
-#: crates/desk-ui/src/undo_names.rs:198
+#: crates/desk-ui/src/undo_names.rs:199
 msgid "Reject All Changes"
 msgstr "Odmítnutí všech změn"
 
-#: crates/desk-ui/src/undo_names.rs:203
+#: crates/desk-ui/src/undo_names.rs:204
 msgid "Author Color"
 msgstr "Barva autora"
 
-#: crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/undo_names.rs:214
 msgid "Column Width"
 msgstr "Šířka sloupce"
 
-#: crates/desk-ui/src/undo_names.rs:216
+#: crates/desk-ui/src/undo_names.rs:217
 msgid "Distribute"
 msgstr "Rozmístění"
 
-#: crates/desk-ui/src/undo_names.rs:218
+#: crates/desk-ui/src/undo_names.rs:219
 msgid "Edit Page Templates"
 msgstr "Úprava šablon stran"
 
-#: crates/desk-ui/src/undo_names.rs:222
+#: crates/desk-ui/src/undo_names.rs:223
 msgid "Field Format"
 msgstr "Formát pole"
 
-#: crates/desk-ui/src/undo_names.rs:224
+#: crates/desk-ui/src/undo_names.rs:225
 msgid "Header and Footer"
 msgstr "Záhlaví a zápatí"
 
-#: crates/desk-ui/src/undo_names.rs:226
+#: crates/desk-ui/src/undo_names.rs:227
 msgid "Insert Bookmark"
 msgstr "Vložení záložky"
 
-#: crates/desk-ui/src/undo_names.rs:228
+#: crates/desk-ui/src/undo_names.rs:229
 msgid "Inset"
 msgstr "Vnitřní okraj"
 
-#: crates/desk-ui/src/undo_names.rs:232
+#: crates/desk-ui/src/undo_names.rs:233
 msgid "Mail Merge Source"
 msgstr "Zdroj hromadné korespondence"
 
-#: crates/desk-ui/src/undo_names.rs:233
+#: crates/desk-ui/src/undo_names.rs:234
 msgid "Make Editable"
 msgstr "Zpřístupnění úprav"
 
-#: crates/desk-ui/src/undo_names.rs:240
+#: crates/desk-ui/src/undo_names.rs:241
 msgid "Mask with Shape"
 msgstr "Maskování tvarem"
 
-#: crates/desk-ui/src/undo_names.rs:242
+#: crates/desk-ui/src/undo_names.rs:243
 msgid "Merge Contact"
 msgstr "Sloučení kontaktu"
 
-#: crates/desk-ui/src/undo_names.rs:243
+#: crates/desk-ui/src/undo_names.rs:244
 msgid "Move to Page"
 msgstr "Přesun na stranu"
 
-#: crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/undo_names.rs:245
 msgid "Move to Section Master"
 msgstr "Přesun na předlohu oddílu"
 
-#: crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/undo_names.rs:246
 msgid "Note Mark"
 msgstr "Značka poznámky"
 
-#: crates/desk-ui/src/undo_names.rs:246
+#: crates/desk-ui/src/undo_names.rs:247
 msgid "Note Text"
 msgstr "Text poznámky"
 
-#: crates/desk-ui/src/undo_names.rs:248
+#: crates/desk-ui/src/undo_names.rs:249
 msgid "Page Setup"
 msgstr "Nastavení strany"
 
-#: crates/desk-ui/src/undo_names.rs:257
+#: crates/desk-ui/src/undo_names.rs:258
 msgid "Reset Mask"
 msgstr "Vrácení masky"
 
-#: crates/desk-ui/src/undo_names.rs:258
+#: crates/desk-ui/src/undo_names.rs:259
 msgid "Restore Colors"
 msgstr "Obnovit barvy"
 
-#: crates/desk-ui/src/undo_names.rs:264
+#: crates/desk-ui/src/undo_names.rs:265
 msgid "Text Wrap"
 msgstr "Obtékání textem"
 
-#: crates/desk-ui/src/undo_names.rs:267
+#: crates/desk-ui/src/undo_names.rs:268
 msgid "Update Fields"
 msgstr "Aktualizace polí"
 
-#: crates/desk-ui/src/undo_names.rs:268
+#: crates/desk-ui/src/undo_names.rs:269
 msgid "Update Table of Contents"
 msgstr "Aktualizace obsahu"
 
-#: crates/desk-ui/src/undo_names.rs:270
+#: crates/desk-ui/src/undo_names.rs:271
 msgid "Wrap Text"
 msgstr "Zalamování textu v buňce"
 
-#: crates/desk-ui/src/undo_names.rs:276
+#: crates/desk-ui/src/undo_names.rs:277
 msgid "Convert to Page Layout"
 msgstr "Převod na rozvržení stran"
 
-#: crates/desk-ui/src/undo_names.rs:277
+#: crates/desk-ui/src/undo_names.rs:278
 msgid "Copy Pages"
 msgstr "Kopírování stran"
 
-#: crates/desk-ui/src/undo_names.rs:278
+#: crates/desk-ui/src/undo_names.rs:279
 msgid "Copy Sections"
 msgstr "Kopírování oddílů"
 
-#: crates/desk-ui/src/undo_names.rs:279
+#: crates/desk-ui/src/undo_names.rs:280
 msgid "Define Default Style"
 msgstr "Určení výchozího stylu"
 
-#: crates/desk-ui/src/undo_names.rs:280
+#: crates/desk-ui/src/undo_names.rs:281
 msgid "Delete Page"
 msgstr "Smazání strany"
 
-#: crates/desk-ui/src/undo_names.rs:283
+#: crates/desk-ui/src/undo_names.rs:284
 msgid "Edit Points"
 msgstr "Úprava bodů"
 
-#: crates/desk-ui/src/undo_names.rs:285
+#: crates/desk-ui/src/undo_names.rs:286
 msgid "Image Bullet"
 msgstr "Obrázková odrážka"
 
-#: crates/desk-ui/src/undo_names.rs:287
+#: crates/desk-ui/src/undo_names.rs:288
 msgid "Insert Page"
 msgstr "Vložení strany"
 
-#: crates/desk-ui/src/undo_names.rs:290
+#: crates/desk-ui/src/undo_names.rs:291
 msgid "Label Size"
 msgstr "Velikost značky"
 
-#: crates/desk-ui/src/undo_names.rs:291
+#: crates/desk-ui/src/undo_names.rs:292
 msgid "Move Pages"
 msgstr "Přesun stran"
 
-#: crates/desk-ui/src/undo_names.rs:292
+#: crates/desk-ui/src/undo_names.rs:293
 msgid "Move Sections"
 msgstr "Přesun oddílů"
 
-#: crates/desk-ui/src/undo_names.rs:294
+#: crates/desk-ui/src/undo_names.rs:295
 msgid "Object Style"
 msgstr "Styl objektu"
 
-#: crates/desk-ui/src/undo_names.rs:296
+#: crates/desk-ui/src/undo_names.rs:297
 msgid "Paste Pages"
 msgstr "Vložení stran ze schránky"
 
-#: crates/desk-ui/src/undo_names.rs:297
+#: crates/desk-ui/src/undo_names.rs:298
 msgid "Paste Sections"
 msgstr "Vložení oddílů ze schránky"
 
-#: crates/desk-ui/src/undo_names.rs:298
+#: crates/desk-ui/src/undo_names.rs:299
 msgid "Reapply Defaults"
 msgstr "Opětovné použití výchozích"
 
-#: crates/desk-ui/src/undo_names.rs:299
+#: crates/desk-ui/src/undo_names.rs:300
 msgid "Reset Text and Object Handles"
 msgstr "Obnovení úchytů textu a objektu"
 
-#: crates/desk-ui/src/undo_names.rs:301
+#: crates/desk-ui/src/undo_names.rs:302
 msgid "Text Direction"
 msgstr "Směr textu"
 
-#: crates/desk-ui/src/undo_names.rs:304
+#: crates/desk-ui/src/undo_names.rs:305
 msgid "Update Style"
 msgstr "Aktualizace stylu"
 
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:358
+#: crates/desk-ui/src/undo_names.rs:359
 msgid "_Undo {action}"
 msgstr "Z_pět: {action}"
 
-#: crates/desk-ui/src/undo_names.rs:359
+#: crates/desk-ui/src/undo_names.rs:360
 msgid "_Undo"
 msgstr "Z_pět"
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:367
+#: crates/desk-ui/src/undo_names.rs:368
 msgid "_Redo {action}"
 msgstr "_Znovu: {action}"
 
-#: crates/desk-ui/src/undo_names.rs:368
+#: crates/desk-ui/src/undo_names.rs:369
 msgid "_Redo"
 msgstr "_Znovu"
 
@@ -10727,11 +10753,11 @@ msgid ""
 "This app is at an early stage of development and cannot open documents yet."
 msgstr "Tato aplikace je v rané fázi vývoje a zatím neumí otevírat dokumenty."
 
-#: crates/desk-ui/src/window.rs:1292
+#: crates/desk-ui/src/window.rs:1296
 msgid "“{name}” Was Changed by Another Program"
 msgstr "„{name}“ změnil jiný program"
 
-#: crates/desk-ui/src/window.rs:1293
+#: crates/desk-ui/src/window.rs:1297
 msgid ""
 "Desk stopped saving your changes in the file, so that it does not replace "
 "the other ones. Choose Save to save over the file or in a new file."
@@ -10739,11 +10765,11 @@ msgstr ""
 "Desk přestal ukládat vaše změny do souboru, aby nenahradil ty ostatní. "
 "Volbou Uložit uložíte přes soubor nebo do nového."
 
-#: crates/desk-ui/src/window.rs:1346
+#: crates/desk-ui/src/window.rs:1350
 msgid "Cannot Keep the Original of {name}"
 msgstr "Originál souboru {name} nelze zachovat"
 
-#: crates/desk-ui/src/window.rs:1348
+#: crates/desk-ui/src/window.rs:1352
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -10751,34 +10777,34 @@ msgstr ""
 "Desk nemohl uchovat kopii souboru v podobě, v jaké byl otevřen, proto ho sám "
 "nepřepíše. Změny do souboru uložíte volbou Uložit."
 
-#: crates/desk-ui/src/window.rs:1412
+#: crates/desk-ui/src/window.rs:1416
 msgid "The save stopped before it ended."
 msgstr "Ukládání skončilo předčasně."
 
-#: crates/desk-ui/src/window.rs:1450 crates/desk-ui/src/window.rs:2569
-#: crates/desk-ui/src/window.rs:2668 crates/desk-ui/src/window.rs:2691
-#: crates/desk-ui/src/window.rs:3050 crates/desk-ui/src/window.rs:3083
-#: crates/desk-ui/src/window.rs:3244
+#: crates/desk-ui/src/window.rs:1454 crates/desk-ui/src/window.rs:2573
+#: crates/desk-ui/src/window.rs:2672 crates/desk-ui/src/window.rs:2695
+#: crates/desk-ui/src/window.rs:3054 crates/desk-ui/src/window.rs:3087
+#: crates/desk-ui/src/window.rs:3248
 msgid "Cannot save {name}"
 msgstr "{name} nelze uložit"
 
-#: crates/desk-ui/src/window.rs:1634
+#: crates/desk-ui/src/window.rs:1638
 msgid "Untitled Presentation"
 msgstr "Prezentace bez názvu"
 
-#: crates/desk-ui/src/window.rs:2172
+#: crates/desk-ui/src/window.rs:2176
 msgid "Edit Page Template: {name}"
 msgstr "Upravit šablonu strany: {name}"
 
-#: crates/desk-ui/src/window.rs:2329 crates/desk-ui/src/window/header.rs:378
+#: crates/desk-ui/src/window.rs:2333 crates/desk-ui/src/window/header.rs:378
 msgid "_View"
 msgstr "_Zobrazení"
 
-#: crates/desk-ui/src/window.rs:2445
+#: crates/desk-ui/src/window.rs:2449
 msgid "Convert to Page Layout?"
 msgstr "Převést na rozvržení stran?"
 
-#: crates/desk-ui/src/window.rs:2447
+#: crates/desk-ui/src/window.rs:2451
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -10786,27 +10812,27 @@ msgstr ""
 "Text těla a objekty v jeho řádcích se odstraní. Objekty, které se pohybují s "
 "textem, zůstanou tam, kde jsou, pevně na svých stranách."
 
-#: crates/desk-ui/src/window.rs:2451
+#: crates/desk-ui/src/window.rs:2455
 msgid "_Convert"
 msgstr "_Převést"
 
-#: crates/desk-ui/src/window.rs:2506 crates/desk-ui/src/window.rs:2566
+#: crates/desk-ui/src/window.rs:2510 crates/desk-ui/src/window.rs:2570
 msgid "File size reduced"
 msgstr "Velikost souboru zmenšena"
 
-#: crates/desk-ui/src/window.rs:2513
+#: crates/desk-ui/src/window.rs:2517
 msgid "Nothing could be made smaller"
 msgstr "Nic nebylo možné zmenšit"
 
-#: crates/desk-ui/src/window.rs:2521 crates/desk-ui/src/window.rs:6563
+#: crates/desk-ui/src/window.rs:2525 crates/desk-ui/src/window.rs:6567
 msgid "{name} copy"
 msgstr "{name} – kopie"
 
-#: crates/desk-ui/src/window.rs:2582
+#: crates/desk-ui/src/window.rs:2586
 msgid "Edit Page Templates?"
 msgstr "Upravit šablony stran?"
 
-#: crates/desk-ui/src/window.rs:2584
+#: crates/desk-ui/src/window.rs:2588
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -10814,15 +10840,15 @@ msgstr ""
 "Změna šablony strany změní každou stranu, která ji používá; strany si "
 "ponechají obsah svých zástupných symbolů. Až skončíte, klepněte na Hotovo."
 
-#: crates/desk-ui/src/window.rs:2588
+#: crates/desk-ui/src/window.rs:2592
 msgid "_Edit Templates"
 msgstr "_Upravit šablony"
 
-#: crates/desk-ui/src/window.rs:2749
+#: crates/desk-ui/src/window.rs:2753
 msgid "Cannot Keep the Version"
 msgstr "Verzi nelze zachovat"
 
-#: crates/desk-ui/src/window.rs:2767
+#: crates/desk-ui/src/window.rs:2771
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -10830,7 +10856,7 @@ msgstr ""
 "Soubor změnil jiný program poté, co ho Desk otevřel. Uložení přes něj tyto "
 "změny vynechá. Soubor v nynější podobě zůstane mezi jeho verzemi."
 
-#: crates/desk-ui/src/window.rs:2771
+#: crates/desk-ui/src/window.rs:2775
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -10840,95 +10866,95 @@ msgstr ""
 "přes něj vynechá, co Desk nenačetl. Soubor v podobě, v jaké byl otevřen, "
 "zůstane mezi jeho verzemi."
 
-#: crates/desk-ui/src/window.rs:2775
+#: crates/desk-ui/src/window.rs:2779
 msgid "Save Over “{name}”?"
 msgstr "Uložit přes „{name}“?"
 
-#: crates/desk-ui/src/window.rs:2779 crates/desk-ui/src/window.rs:4245
+#: crates/desk-ui/src/window.rs:2783 crates/desk-ui/src/window.rs:4249
 msgid "Save as _New File"
 msgstr "Uložit jako _nový soubor"
 
-#: crates/desk-ui/src/window.rs:2780 crates/desk-ui/src/window.rs:4244
+#: crates/desk-ui/src/window.rs:2784 crates/desk-ui/src/window.rs:4248
 msgid "Save _Over"
 msgstr "Ul_ožit přes"
 
-#: crates/desk-ui/src/window.rs:2852
+#: crates/desk-ui/src/window.rs:2856
 msgid "Cannot Keep the Changes"
 msgstr "Změny nelze zachovat"
 
-#: crates/desk-ui/src/window.rs:2908
+#: crates/desk-ui/src/window.rs:2912
 msgid "Save a Copy"
 msgstr "Uložit kopii"
 
-#: crates/desk-ui/src/window.rs:2927
+#: crates/desk-ui/src/window.rs:2931
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Přidejte šablonu do výběru šablon, nebo ji uložte jako soubor."
 
-#: crates/desk-ui/src/window.rs:2932
+#: crates/desk-ui/src/window.rs:2936
 msgid "_Add to Template Chooser"
 msgstr "Přid_at do výběru šablon"
 
-#: crates/desk-ui/src/window.rs:2952
+#: crates/desk-ui/src/window.rs:2956
 msgid "Add to Template Chooser"
 msgstr "Přidat do výběru šablon"
 
-#: crates/desk-ui/src/window.rs:2954
+#: crates/desk-ui/src/window.rs:2958
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Šablona se zobrazí v Mých šablonách ve výběru šablon."
 
-#: crates/desk-ui/src/window.rs:2970
+#: crates/desk-ui/src/window.rs:2974
 msgid "_Add"
 msgstr "Přid_at"
 
-#: crates/desk-ui/src/window.rs:3018
+#: crates/desk-ui/src/window.rs:3022
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr "Moje šablony už mají šablonu s tímto názvem. Nahrazením ji přepíšete."
 
-#: crates/desk-ui/src/window.rs:3048
+#: crates/desk-ui/src/window.rs:3052
 msgid "Added “{name}” to My Templates"
 msgstr "„{name}“ přidáno do Mých šablon"
 
-#: crates/desk-ui/src/window.rs:3080
+#: crates/desk-ui/src/window.rs:3084
 msgid "Saved {name}"
 msgstr "{name} uloženo"
 
-#: crates/desk-ui/src/window.rs:3100
+#: crates/desk-ui/src/window.rs:3104
 msgid "There is no document."
 msgstr "Žádný dokument není."
 
-#: crates/desk-ui/src/window.rs:3125
+#: crates/desk-ui/src/window.rs:3129
 msgid "Rename Template"
 msgstr "Přejmenovat šablonu"
 
-#: crates/desk-ui/src/window.rs:3126
+#: crates/desk-ui/src/window.rs:3130
 msgid "Rename “{name}” in My Templates."
 msgstr "Přejmenujte „{name}“ v Mých šablonách."
 
-#: crates/desk-ui/src/window.rs:3175 crates/desk-ui/src/window.rs:3179
+#: crates/desk-ui/src/window.rs:3179 crates/desk-ui/src/window.rs:3183
 msgid "Cannot rename {name}"
 msgstr "{name} nelze přejmenovat"
 
-#: crates/desk-ui/src/window.rs:3176
+#: crates/desk-ui/src/window.rs:3180
 msgid "My Templates has a template of this name."
 msgstr "Moje šablony už mají šablonu s tímto názvem."
 
-#: crates/desk-ui/src/window.rs:3200
+#: crates/desk-ui/src/window.rs:3204
 msgid "The template goes to the trash."
 msgstr "Šablona půjde do koše."
 
-#: crates/desk-ui/src/window.rs:3220
+#: crates/desk-ui/src/window.rs:3224
 msgid "Cannot delete {name}"
 msgstr "{name} nelze smazat"
 
-#: crates/desk-ui/src/window.rs:3235
+#: crates/desk-ui/src/window.rs:3239
 msgid "{name} (Final)"
 msgstr "{name} (konečná verze)"
 
-#: crates/desk-ui/src/window.rs:3236
+#: crates/desk-ui/src/window.rs:3240
 msgid "Save a Copy as Final"
 msgstr "Uložit kopii jako konečnou"
 
-#: crates/desk-ui/src/window.rs:3245
+#: crates/desk-ui/src/window.rs:3249
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -10936,106 +10962,106 @@ msgstr ""
 "Konečná kopie nemůže nahradit dokument, ze kterého vznikla. Zvolte jiný "
 "název nebo složku."
 
-#: crates/desk-ui/src/window.rs:3293
+#: crates/desk-ui/src/window.rs:3297
 msgid "Exported {name}"
 msgstr "{name} exportováno"
 
-#: crates/desk-ui/src/window.rs:3296
+#: crates/desk-ui/src/window.rs:3300
 msgid "Cannot export {name}"
 msgstr "{name} nelze exportovat"
 
-#: crates/desk-ui/src/window.rs:3349
+#: crates/desk-ui/src/window.rs:3353
 msgid "Cannot print the document"
 msgstr "Dokument nelze vytisknout"
 
-#: crates/desk-ui/src/window.rs:3429
+#: crates/desk-ui/src/window.rs:3433
 msgid "{name} (recovered)"
 msgstr "{name} (obnoveno)"
 
-#: crates/desk-ui/src/window.rs:3594
+#: crates/desk-ui/src/window.rs:3598
 msgid "Choose the styles of “{name}” to import."
 msgstr "Zvolte styly z „{name}“ k importu."
 
-#: crates/desk-ui/src/window.rs:3643
+#: crates/desk-ui/src/window.rs:3647
 msgid "_Select All"
 msgstr "_Vybrat vše"
 
-#: crates/desk-ui/src/window.rs:3666
+#: crates/desk-ui/src/window.rs:3670
 msgid "Replace Duplicates"
 msgstr "Nahradit duplikáty"
 
-#: crates/desk-ui/src/window.rs:3667
+#: crates/desk-ui/src/window.rs:3671
 msgid "Styles with the same names take the imported ones"
 msgstr "Styly se stejným názvem převezmou importované"
 
-#: crates/desk-ui/src/window.rs:3683
+#: crates/desk-ui/src/window.rs:3687
 msgid "_Import"
 msgstr "_Importovat"
 
-#: crates/desk-ui/src/window.rs:3715
+#: crates/desk-ui/src/window.rs:3719
 msgid "Cannot Import the Styles"
 msgstr "Styly nelze importovat"
 
-#: crates/desk-ui/src/window.rs:3744
+#: crates/desk-ui/src/window.rs:3748
 msgid "Cannot Follow Link"
 msgstr "Odkaz nelze následovat"
 
-#: crates/desk-ui/src/window.rs:3745
+#: crates/desk-ui/src/window.rs:3749
 msgid "Save this document first: the link names a file from its folder."
 msgstr "Nejdřív tento dokument uložte: odkaz jmenuje soubor z jeho složky."
 
-#: crates/desk-ui/src/window.rs:3827
+#: crates/desk-ui/src/window.rs:3831
 msgid "Merged Document"
 msgstr "Sloučený dokument"
 
-#: crates/desk-ui/src/window.rs:3833
+#: crates/desk-ui/src/window.rs:3837
 msgid "Cannot Merge"
 msgstr "Nelze sloučit"
 
-#: crates/desk-ui/src/window.rs:3888
+#: crates/desk-ui/src/window.rs:3892
 msgid "Some content is hidden in Screen View"
 msgstr "Část obsahu je v zobrazení na obrazovce skrytá"
 
-#: crates/desk-ui/src/window.rs:3890
+#: crates/desk-ui/src/window.rs:3894
 msgid "Screen View is on"
 msgstr "Zobrazení na obrazovce zapnuto"
 
-#: crates/desk-ui/src/window.rs:3896
+#: crates/desk-ui/src/window.rs:3900
 msgid "Screen View is off"
 msgstr "Zobrazení na obrazovce vypnuto"
 
-#: crates/desk-ui/src/window.rs:3929
+#: crates/desk-ui/src/window.rs:3933
 msgid "Everything on page {n} will be deleted."
 msgstr "Vše na straně {n} bude smazáno."
 
-#: crates/desk-ui/src/window.rs:3935
+#: crates/desk-ui/src/window.rs:3939
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "Strany {first} až {last}, oddíl této strany, budou smazány."
 
-#: crates/desk-ui/src/window.rs:3999
+#: crates/desk-ui/src/window.rs:4003
 msgid "Cannot Revert"
 msgstr "Nelze vrátit"
 
-#: crates/desk-ui/src/window.rs:4000
+#: crates/desk-ui/src/window.rs:4004
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Verze dokumentu z doby otevření už není uchována."
 
-#: crates/desk-ui/src/window.rs:4087 crates/desk-ui/src/window.rs:4118
+#: crates/desk-ui/src/window.rs:4091 crates/desk-ui/src/window.rs:4122
 msgid "Cannot Restore the Version"
 msgstr "Verzi nelze obnovit"
 
-#: crates/desk-ui/src/window.rs:4182 crates/desk-ui/src/window.rs:4239
+#: crates/desk-ui/src/window.rs:4186 crates/desk-ui/src/window.rs:4243
 msgid "Save Changes?"
 msgstr "Uložit změny?"
 
-#: crates/desk-ui/src/window.rs:4184
+#: crates/desk-ui/src/window.rs:4188
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
 msgstr ""
 "„{name}“ obsahuje neuložené změny. Neuložené změny budou nenávratně ztraceny."
 
-#: crates/desk-ui/src/window.rs:4231
+#: crates/desk-ui/src/window.rs:4235
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -11045,7 +11071,7 @@ msgstr ""
 "Desk otevřel. Uložení přes něj tyto změny vynechá a uložení jako nový soubor "
 "ponechá soubor, jak je."
 
-#: crates/desk-ui/src/window.rs:4235
+#: crates/desk-ui/src/window.rs:4239
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -11055,72 +11081,72 @@ msgstr ""
 "uvádí Upozornění dokumentu: uložení přes něj vynechá, co Desk nenačetl, a "
 "uložení jako nový soubor ponechá soubor, jak je."
 
-#: crates/desk-ui/src/window.rs:4508 crates/desk-ui/src/window.rs:4509
+#: crates/desk-ui/src/window.rs:4512 crates/desk-ui/src/window.rs:4513
 #: crates/desk-ui/src/window/header.rs:130
 #: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "Hlavní nabídka"
 
-#: crates/desk-ui/src/window.rs:5229
+#: crates/desk-ui/src/window.rs:5233
 msgid "Turn Off Change Tracking"
 msgstr "Vypnout sledování změn"
 
-#: crates/desk-ui/src/window.rs:5231
+#: crates/desk-ui/src/window.rs:5235
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Chcete-li vypnout sledování změn, musíte všechny změny přijmout nebo "
 "odmítnout."
 
-#: crates/desk-ui/src/window.rs:5841
+#: crates/desk-ui/src/window.rs:5845
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr "Obrazovka je menší než 1280 × 720, takže se části okna nemusí vejít"
 
-#: crates/desk-ui/src/window.rs:5847
+#: crates/desk-ui/src/window.rs:5851
 msgid "Some of the document might not show as it was made"
 msgstr "Část dokumentu se nemusí zobrazit tak, jak byla vytvořena"
 
-#: crates/desk-ui/src/window.rs:5848
+#: crates/desk-ui/src/window.rs:5852
 msgid "_See Warnings"
 msgstr "Zo_brazit upozornění"
 
-#: crates/desk-ui/src/window.rs:5854
+#: crates/desk-ui/src/window.rs:5858
 msgid "Edit Page Template"
 msgstr "Upravit šablonu strany"
 
-#: crates/desk-ui/src/window.rs:5860
+#: crates/desk-ui/src/window.rs:5864
 msgid "This document is locked"
 msgstr "Tento dokument je zamčený"
 
-#: crates/desk-ui/src/window.rs:5861
+#: crates/desk-ui/src/window.rs:5865
 msgid "_Unlock"
 msgstr "Odemkno_ut"
 
-#: crates/desk-ui/src/window.rs:6099
+#: crates/desk-ui/src/window.rs:6103
 msgid "_Look Up"
 msgstr "Vy_hledat"
 
-#: crates/desk-ui/src/window.rs:6102
+#: crates/desk-ui/src/window.rs:6106
 msgid "Su_bstitutions"
 msgstr "Nah_razování"
 
-#: crates/desk-ui/src/window.rs:6110
+#: crates/desk-ui/src/window.rs:6114
 msgid "Add _Bookmark"
 msgstr "_Přidat záložku"
 
-#: crates/desk-ui/src/window.rs:6124
+#: crates/desk-ui/src/window.rs:6128
 msgid "_Font"
 msgstr "Pís_mo"
 
-#: crates/desk-ui/src/window.rs:6153
+#: crates/desk-ui/src/window.rs:6157
 msgid "Add _Link…"
 msgstr "_Vložení odkazu…"
 
-#: crates/desk-ui/src/window.rs:6209
+#: crates/desk-ui/src/window.rs:6213
 msgid "Auto_fill Cells"
 msgstr "Automaticky vyplnit _buňky"
 
-#: crates/desk-ui/src/window.rs:6669
+#: crates/desk-ui/src/window.rs:6673
 msgid "Show _Spelling and Grammar"
 msgstr "Zobrazit pravopi_s a gramatiku"
 
@@ -11533,6 +11559,30 @@ msgstr ""
 "Desk Writer otevírá texty OpenDocument (.odt), dokumenty Pages (.pages) a "
 "dokumenty Word (.docx)."
 
+#~ msgid "Blue Ball"
+#~ msgstr "Modrá kulička"
+
+#~ msgid "Green Ball"
+#~ msgstr "Zelená kulička"
+
+#~ msgid "Orange Ball"
+#~ msgstr "Oranžová kulička"
+
+#~ msgid "Gray Ball"
+#~ msgstr "Šedá kulička"
+
+#~ msgid "Blue Square"
+#~ msgstr "Modrý čtverec"
+
+#~ msgid "Re_vert to Defined Style"
+#~ msgstr "Vrá_tit na definovaný styl"
+
+#~ msgid "Choose the Picture of the Bullets"
+#~ msgstr "Zvolte obrázek odrážek"
+
+#~ msgid "Revert to Defined Style"
+#~ msgstr "Vrátit na definovaný styl"
+
 #~ msgid "The columns and margins of the layout at the cursor"
 #~ msgstr "Sloupce a okraje rozvržení u kurzoru"
 
@@ -11838,9 +11888,6 @@ msgstr ""
 
 #~ msgid "Sentences start with a capital"
 #~ msgstr "Věty začínají velkým písmenem"
-
-#~ msgid "As in 1st and 2nd"
-#~ msgstr "Jako v 1st a 2nd"
 
 #~ msgid "Detect Email and Web Addresses"
 #~ msgstr "Rozpoznávat e-mailové a webové adresy"

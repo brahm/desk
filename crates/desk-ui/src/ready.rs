@@ -223,6 +223,41 @@ impl<T: Copy + PartialEq + 'static> Ready<T> {
         Self::with_choices(button, choices)
     }
 
+    /// Small samples in rows of `columns`, and a last button under them for
+    /// what is not among them.
+    pub fn samples(
+        title: &str,
+        columns: i32,
+        items: Vec<(T, String, gtk::Widget)>,
+        other: Option<&gtk::Button>,
+    ) -> Rc<Self> {
+        let (button, content) = popover_button(title);
+        content.append(&heading(title));
+        let grid = gtk::Grid::new();
+        let mut choices = Vec::new();
+        for (i, (value, name, sample)) in (0..).zip(items) {
+            let choice = gtk::Button::builder()
+                .child(&sample)
+                .tooltip_text(&name)
+                .css_classes(["flat"])
+                .build();
+            labelled(&choice, &name);
+            grid.attach(&choice, i % columns, i / columns, 1, 1);
+            choices.push((value, choice, None));
+        }
+        content.append(&grid);
+        if let Some(other) = other {
+            content.append(other);
+            let button = button.downgrade();
+            other.connect_clicked(move |_| {
+                if let Some(button) = button.upgrade() {
+                    button.popdown();
+                }
+            });
+        }
+        Self::with_choices(button, choices)
+    }
+
     /// The button, for the end of a row.
     pub fn button(&self) -> &gtk::MenuButton {
         &self.button

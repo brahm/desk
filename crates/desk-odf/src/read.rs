@@ -96,6 +96,9 @@ pub fn read_streams(
             document
                 .master_styles
                 .extend(automatic.elements().filter_map(|e| reader.style(e)));
+            document
+                .master_list_styles
+                .extend(automatic.elements().filter_map(|e| reader.list_style(e)));
         }
         if let Some(master) = master_page(styles) {
             document.master = read_master(styles, master);
@@ -156,11 +159,8 @@ pub fn read_streams(
             .child(OFFICE, "automatic-styles")
             .map(crate::slides::hidden_styles)
             .unwrap_or_default();
-        let (slides, left_out) = crate::slides::read_presentation(
-            presentation,
-            &|style| hidden.contains(style),
-            &paragraph,
-        );
+        let (slides, left_out) =
+            crate::slides::read_presentation(presentation, &|style| hidden.contains(style), &flow);
         document.slides = Some(slides);
         if left_out > 0 {
             document.skipped.push(("page".to_owned(), left_out));
@@ -170,7 +170,7 @@ pub fn read_streams(
         .child(OFFICE, "body")
         .and_then(|body| body.child(OFFICE, "spreadsheet"))
     {
-        let (sheets, ranges, left_out) = crate::sheet::read_spreadsheet(spreadsheet, &paragraph);
+        let (sheets, ranges, left_out) = crate::sheet::read_spreadsheet(spreadsheet, &flow);
         document.sheets = Some(sheets);
         document.named_ranges = ranges;
         for (element, count) in [("table", left_out.sheets), ("table-row", left_out.rows)] {
@@ -217,7 +217,7 @@ fn read_page_templates(e: &Element) -> Vec<crate::PageTemplate> {
             .collect();
         let objects = template
             .elements()
-            .filter_map(|o| crate::draw::draw_object(o, &paragraph))
+            .filter_map(|o| crate::draw::draw_object(o, &flow))
             .collect();
         // What fills its pages (B-091).
         let background = template
@@ -342,6 +342,7 @@ impl Reader {
                         display_levels: e
                             .attr(TEXT, "display-levels")
                             .and_then(|l| l.trim().parse().ok())
+                            .or_else(|| (e.attr(DESK, "tiered") == Some("true")).then_some(2))
                             .unwrap_or(1),
                         start: e
                             .attr(TEXT, "start-value")
@@ -1028,7 +1029,7 @@ fn left_out(e: &Element, body: bool, out: &mut Vec<(String, usize)>) {
             // A link reads its first object only (W102).
             let extra = child
                 .elements()
-                .filter(|c| crate::draw::draw_object(c, &|_| Paragraph::default()).is_some())
+                .filter(|c| crate::draw::draw_object(c, &|_| Vec::new()).is_some())
                 .count()
                 .saturating_sub(1);
             if extra > 0 {
@@ -1050,7 +1051,7 @@ fn left_out(e: &Element, body: bool, out: &mut Vec<(String, usize)>) {
         } else if name.ns == DRAW && name.local != "a" {
             // Only objects that the reader drops: what is inside the
             // others is theirs.
-            if crate::draw::draw_object(child, &|_| Paragraph::default()).is_none() {
+            if crate::draw::draw_object(child, &|_| Vec::new()).is_none() {
                 Some("object")
             } else {
                 continue;
@@ -1149,6 +1150,21 @@ fn page_fill(p: &Element) -> Option<PageFill> {
     })
 }
 
+/// What a header or a footer has, with the paragraphs of its lists in the
+/// place of each.
+fn header_children<'a>(e: &'a Element, out: &mut Vec<&'a Element>) {
+    for child in e.elements() {
+        if ["list", "list-item", "list-header"]
+            .iter()
+            .any(|name| child.name.is(TEXT, name))
+        {
+            header_children(child, out);
+        } else {
+            out.push(child);
+        }
+    }
+}
+
 /// The headers and footers of a master page, and its background.
 fn read_master(styles: &Element, master: &Element) -> MasterPage {
     let before = crate::budget::table_left();
@@ -1157,14 +1173,12 @@ fn read_master(styles: &Element, master: &Element) -> MasterPage {
             let mut paragraphs = Vec::new();
             collect_paragraphs(e, None, None, &mut paragraphs, &mut Vec::new());
             // The paragraphs of the centre and right fields, last (W096).
-            let children: Vec<&Element> = e.elements().collect();
+            let mut children = Vec::new();
+            header_children(e, &mut children);
             let fields: Vec<&str> = children
                 .into_iter()
                 .rev()
-                .map_while(|c| {
-                    let paragraph = c.name.is(TEXT, "p") || c.name.is(TEXT, "h");
-                    c.attr(DESK, "header-field").filter(|_| paragraph)
-                })
+                .map_while(|c| c.attr(DESK, "header-field"))
                 .collect();
             let mut centre = Vec::new();
             let mut right = Vec::new();
@@ -1200,7 +1214,7 @@ fn read_master(styles: &Element, master: &Element) -> MasterPage {
             .map(str::to_owned),
         objects: master
             .elements()
-            .filter_map(|e| crate::draw::draw_object(e, &paragraph))
+            .filter_map(|e| crate::draw::draw_object(e, &flow))
             .collect(),
         weight: Weight::default(),
     };
@@ -1393,37 +1407,7 @@ fn collect_paragraphs(
             }
             out.push(paragraph);
         } else if name.is(TEXT, "list") {
-            let style = child.attr(TEXT, "style-name").map(str::to_owned);
-            let inner = match list {
-                Some(outer) => InList {
-                    style: style.or_else(|| outer.style.clone()),
-                    level: (outer.level + 1).min(9),
-                    start: None,
-                    style_override: None,
-                    ..outer.clone()
-                },
-                None => InList {
-                    style,
-                    level: 0,
-                    start: None,
-                    style_override: None,
-                    continues: child.attr(TEXT, "continue-numbering") == Some("true")
-                        || child.attr(TEXT, "continue-list").is_some(),
-                    first: std::rc::Rc::new(std::cell::Cell::new(true)),
-                    header: false,
-                },
-            };
-            for item in child.elements() {
-                let item_list = InList {
-                    start: item
-                        .attr(TEXT, "start-value")
-                        .and_then(|v| v.trim().parse().ok()),
-                    style_override: item.attr(TEXT, "style-override").map(str::to_owned),
-                    header: item.name.is(TEXT, "list-header"),
-                    ..inner.clone()
-                };
-                collect_paragraphs(item, Some(&item_list), section, out, objects);
-            }
+            collect_list(child, list, section, out, objects);
         } else if name.is(TEXT, "table-of-content") {
             // The entries, after the title of the table if it has one.
             let scope = child.attr(DESK, "toc-scope").map(str::to_owned);
@@ -1442,7 +1426,7 @@ fn collect_paragraphs(
         } else if name.is(TABLE, "table") {
             // A table in the text, in a line of its own.
             let mut object = crate::draw::DrawObject::new(crate::draw::DrawKind::Table(
-                crate::table::read_table(child, &paragraph),
+                crate::table::read_table(child, &flow),
             ));
             object.anchor = Some("as-char".into());
             out.push(Paragraph {
@@ -1454,7 +1438,7 @@ fn collect_paragraphs(
             });
         } else if name.ns == DRAW {
             // Objects outside paragraphs, as those anchored to pages.
-            objects.extend(crate::draw::draw_object(child, &paragraph));
+            objects.extend(crate::draw::draw_object(child, &flow));
         } else if name.is(OFFICE, "annotation")
             || name.is(TEXT, "tracked-changes")
             || name.is(OFFICE, "change-info")
@@ -1472,6 +1456,62 @@ fn collect_paragraphs(
             resume = false;
         }
     }
+}
+
+/// Collects the paragraphs of the items of a `text:list`, which `list` is
+/// the outer one of.
+fn collect_list(
+    element: &Element,
+    list: Option<&InList>,
+    section: Option<&str>,
+    out: &mut Vec<Paragraph>,
+    objects: &mut Vec<crate::draw::DrawObject>,
+) {
+    let style = element.attr(TEXT, "style-name").map(str::to_owned);
+    let inner = match list {
+        Some(outer) => InList {
+            style: style.or_else(|| outer.style.clone()),
+            level: (outer.level + 1).min(9),
+            start: None,
+            style_override: None,
+            ..outer.clone()
+        },
+        None => InList {
+            style,
+            level: 0,
+            start: None,
+            style_override: None,
+            continues: element.attr(TEXT, "continue-numbering") == Some("true")
+                || element.attr(TEXT, "continue-list").is_some(),
+            first: std::rc::Rc::new(std::cell::Cell::new(true)),
+            header: false,
+        },
+    };
+    for item in element.elements() {
+        let item_list = InList {
+            start: item
+                .attr(TEXT, "start-value")
+                .and_then(|v| v.trim().parse().ok()),
+            style_override: item.attr(TEXT, "style-override").map(str::to_owned),
+            header: item.name.is(TEXT, "list-header"),
+            ..inner.clone()
+        };
+        collect_paragraphs(item, Some(&item_list), section, out, objects);
+    }
+}
+
+/// The paragraphs of a text box, a shape or a cell, with those of its
+/// lists.
+pub(crate) fn flow(element: &Element) -> Vec<Paragraph> {
+    let mut out = Vec::new();
+    for child in element.elements() {
+        if child.name.is(TEXT, "p") || child.name.is(TEXT, "h") {
+            out.push(paragraph(child));
+        } else if child.name.is(TEXT, "list") {
+            collect_list(child, None, None, &mut out, &mut Vec::new());
+        }
+    }
+    out
 }
 
 /// Builds the spans of a paragraph, collapsing white space as ODF says:
@@ -1724,7 +1764,7 @@ impl SpanBuilder {
             }
         }
         if name.ns == DRAW {
-            match crate::draw::draw_object(e, &paragraph) {
+            match crate::draw::draw_object(e, &flow) {
                 Some(object) if object.anchor.as_deref() == Some("as-char") => {
                     // In the line of the text, where it is.
                     self.spans.push(Span {

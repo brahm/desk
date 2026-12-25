@@ -80,6 +80,9 @@ pub struct TextDocument {
     /// The automatic styles of `styles.xml`, which the paragraphs of the
     /// headers and footers name.
     pub master_styles: Vec<Style>,
+    /// The automatic list styles of `styles.xml`, which those paragraphs
+    /// name.
+    pub master_list_styles: Vec<ListStyle>,
     /// What the tables of contents list (`text:table-of-content-source`),
     /// level by level: those of the first table, written in each.
     pub toc_levels: Vec<TocLevel>,
@@ -1137,6 +1140,22 @@ pub struct Paragraph {
 }
 
 impl Paragraph {
+    /// Adds the list it is in, and those of the notes and the objects in
+    /// its text.
+    pub(crate) fn list_members<'a>(&'a self, found: &mut Vec<&'a ListMember>) {
+        found.extend(&self.list);
+        for span in &self.spans {
+            if let Some(Field::Note(note)) = &span.field {
+                for paragraph in &note.body {
+                    paragraph.list_members(found);
+                }
+            }
+        }
+        for object in self.objects() {
+            object.list_members(found);
+        }
+    }
+
     /// Its drawing objects: those anchored to it, and those in its text.
     pub fn objects(&self) -> impl Iterator<Item = &crate::draw::DrawObject> {
         self.frames
@@ -1156,6 +1175,48 @@ impl Paragraph {
             }
         }
         all
+    }
+}
+
+impl TextDocument {
+    /// The lists that the paragraphs name with the styles of
+    /// `content.xml`: those of the body, of the text that deletions took,
+    /// of notes and of objects.
+    pub fn list_members(&self) -> Vec<&ListMember> {
+        let mut found = Vec::new();
+        for paragraph in self
+            .body
+            .iter()
+            .chain(self.tracked_changes.iter().flat_map(|r| &r.deleted))
+            .chain(self.slides.iter().flatten().flat_map(|s| &s.notes))
+        {
+            paragraph.list_members(&mut found);
+        }
+        for object in self
+            .page_objects
+            .iter()
+            .chain(self.page_templates.iter().flat_map(|t| &t.objects))
+            .chain(self.sheets.iter().flatten().flat_map(|s| &s.shapes))
+            .chain(self.slides.iter().flatten().flat_map(|s| &s.shapes))
+        {
+            object.list_members(&mut found);
+        }
+        found
+    }
+
+    /// The lists that the headers, the footers and the objects of the
+    /// master pages name with the styles of `styles.xml`.
+    pub fn master_list_members(&self) -> Vec<&ListMember> {
+        let mut found = Vec::new();
+        for page in std::iter::once(&self.master).chain(self.masters.iter().map(|(_, m)| m)) {
+            for paragraph in page.paragraphs() {
+                paragraph.list_members(&mut found);
+            }
+            for object in &page.objects {
+                object.list_members(&mut found);
+            }
+        }
+        found
     }
 }
 
