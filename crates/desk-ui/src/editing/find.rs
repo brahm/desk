@@ -109,7 +109,12 @@ fn shown_cells(table: &Table, locale: &desk_model::table::Locale) -> Vec<((u32, 
     let values = table.values(desk_model::table::now(), locale);
     let cells = (0..table.rows()).flat_map(|r| (0..table.cols()).map(move |c| (r, c)));
     cells
-        .filter(|&(r, c)| !table.cell(r, c).content.is_empty() && !table.is_covered(r, c))
+        // A cell that the array of a formula fills shows its value too.
+        .filter(|&(r, c)| {
+            let empty = table.cell(r, c).content.is_empty();
+            (!empty || *values.get(r, c) != desk_model::table::Value::Empty)
+                && !table.is_covered(r, c)
+        })
         .map(|(r, c)| ((r, c), table.shown(&values, r, c, locale).text))
         .collect()
 }

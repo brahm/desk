@@ -416,7 +416,7 @@ The *Text* tab, and the keys of bold, italic, underline and alignment, change th
 
 ### Formulas
 
-A cell that starts with <kbd>=</kbd> holds a formula. Click other cells to add them to it, or type their names, such as `B2`. The function browser (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lists the functions by category with their help. Drag the handle of a cell to fill the cells beside it, and use *Sort* to order the rows by a column.
+A cell that starts with <kbd>=</kbd> holds a formula. Click other cells to add them to it, or type their names, such as `B2`. The function browser (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lists the functions by category with their help. A formula that gives several values, such as `=SORT(A2:A9)`, fills the empty cells beside it, and shows `#SPILL!` when one of them has something. Drag the handle of a cell to fill the cells beside it, and use *Sort* to order the rows by a column.
 
 ## Charts
 

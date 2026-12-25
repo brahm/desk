@@ -11,22 +11,47 @@ use std::sync::LazyLock;
 
 use unicode_segmentation::UnicodeSegmentation;
 
-use crate::eval::{Area, Arg, Eval, Index, Key, MAX_TEXT, Totals, compare};
+use crate::eval::{Area, Arg, Cells, Eval, Index, Key, MAX_TEXT, Totals, compare};
 use crate::parse::{BinaryOp, Expr};
 use crate::value::{ErrorKind, Kind, Value, date_from_days, days_from_date, number, read_duration};
 
+/// A function of the list. One that gives an array starts with `array`, and
+/// one that gives cells, when its arguments do, with what gives them.
 macro_rules! f {
+    (array $name:literal, $cat:literal, $syntax:literal, $summary:literal, |$e:pat_param, $a:pat_param| $run:expr) => {
+        FunctionInfo {
+            name: $name,
+            category: $cat,
+            syntax: $syntax,
+            summary: $summary,
+            run: {
+                fn run<'a>($e: &Eval<'a>, $a: &[Expr]) -> Result<Arg<'a>> {
+                    $run
+                }
+                Run::Array(|e, a| run(e, a).unwrap_or_else(|e| Arg::Scalar(Value::Error(e))))
+            },
+            cells: None,
+        }
+    };
+    (cells $cells:path, $name:literal, $cat:literal, $syntax:literal, $summary:literal, |$e:pat_param, $a:pat_param| $run:expr) => {
+        FunctionInfo {
+            cells: Some($cells),
+            ..f!(array $name, $cat, $syntax, $summary, |$e, $a| $run)
+        }
+    };
     ($name:literal, $cat:literal, $syntax:literal, $summary:literal, $run:expr) => {
         FunctionInfo {
             name: $name,
             category: $cat,
             syntax: $syntax,
             summary: $summary,
-            run: |e, a| wrap(($run)(e, a)),
+            run: Run::Value(|e, a| wrap(($run)(e, a))),
+            cells: None,
         }
     };
 }
 
+mod arrays;
 mod dates;
 mod distributions;
 mod engineering;
@@ -34,13 +59,23 @@ mod financial;
 mod logic;
 mod matching;
 mod numeric;
+mod references;
 mod statistics;
 mod texts;
 mod trigonometry;
 
-pub(crate) use matching::Expression;
+pub(crate) use matching::{Expression, expression};
 
 type Result<T> = std::result::Result<T, ErrorKind>;
+
+/// What computes a function.
+#[derive(Clone, Copy)]
+pub(crate) enum Run {
+    /// One that gives a value.
+    Value(fn(&Eval<'_>, &[Expr]) -> Value),
+    /// One that gives an array, or a value of its arguments as it is.
+    Array(for<'a> fn(&Eval<'a>, &[Expr]) -> Arg<'a>),
+}
 
 /// A function of formulas.
 pub struct FunctionInfo {
@@ -54,7 +89,9 @@ pub struct FunctionInfo {
     pub syntax: &'static str,
     /// What it gives, in one sentence.
     pub summary: &'static str,
-    pub(crate) run: fn(&Eval<'_>, &[Expr]) -> Value,
+    pub(crate) run: Run,
+    /// The cells that it gives, for one that gives a reference.
+    pub(crate) cells: Option<fn(&Eval<'_>, &[Expr]) -> Cells>,
 }
 
 impl std::fmt::Debug for FunctionInfo {
@@ -208,9 +245,13 @@ fn kinded_a(e: &Eval<'_>, args: &[Expr]) -> Result<(Vec<f64>, Kind)> {
 fn totals(e: &Eval<'_>, args: &[Expr]) -> Result<Totals> {
     let mut out = Totals::default();
     for a in args {
-        match e.totals(a) {
-            Some(range) => out = out.with(range?),
-            None => out.add(&quantity(e, &e.scalar(a))?),
+        if let Some(range) = e.totals(a) {
+            out = out.with(range?);
+        } else {
+            match e.arg(a) {
+                Arg::Scalar(v) => out.add(&quantity(e, &v)?),
+                many => many.values().into_iter().for_each(|v| out.add(v)),
+            }
         }
         if let Some(err) = out.error {
             return Err(err);
@@ -232,7 +273,11 @@ fn value_totals(e: &Eval<'_>, args: &[Expr]) -> Totals {
         out.with(match e.totals(a) {
             Some(Ok(range)) => range,
             Some(Err(err)) => one(&Value::Error(err)),
-            None => one(&e.scalar(a)),
+            None => {
+                let mut all = Totals::default();
+                e.arg(a).values().into_iter().for_each(|v| all.add(v));
+                all
+            }
         })
     })
 }
@@ -526,17 +571,6 @@ fn spend_matching(e: &Eval<'_>, pattern: &Value, texts: &[&Value], wild: &[char]
     }
 }
 
-/// Whether a value has what a regular expression looks for, in `=` and
-/// `<>` with REGEX on one side; none without one.
-pub(crate) fn compared_by_expression(e: &Eval<'_>, a: &Expr, b: &Expr) -> Option<Result<bool>> {
-    let (expression, other) = match (matching::expression(e, b), matching::expression(e, a)) {
-        (Some(expression), _) => (expression, a),
-        (_, Some(expression)) => (expression, b),
-        _ => return None,
-    };
-    Some((|| expression?.is_in(e, &text(e, other)?))())
-}
-
 /// Where the values of a range that meet a condition are, by rows from 0.
 fn places(e: &Eval<'_>, range: &Expr, criterion: &Expr) -> Result<Vec<usize>> {
     let (condition, criterion) = Criterion::of(e, criterion)?;
@@ -584,10 +618,11 @@ fn numbers_at(e: &Eval<'_>, range: &Expr, places: &[usize]) -> Result<(Vec<f64>,
     };
     let area = match e.area(range) {
         Some(area) => area?,
-        // A value is a range of one place.
         None => {
-            let value = number(&e.scalar(range)).filter(|_| places.contains(&0));
-            return Ok((value.into_iter().collect(), kind));
+            let values = e.arg(range);
+            let values = values.values();
+            let met = places.iter().filter_map(|i| number(values.get(*i)?));
+            return Ok((met.collect(), kind));
         }
     };
     let cells = places.iter().filter_map(|i| area.nth(*i));
@@ -668,6 +703,16 @@ fn looked_up(
     Ok(lookup_position(needle, hay, to))
 }
 
+/// Whether two values are of one kind: text is not next to a number.
+fn alike(value: &Value, needle: &Value) -> bool {
+    match (value, needle) {
+        (Value::Empty | Value::Error(_), _) => false,
+        (Value::Text(_), Value::Text(_)) | (Value::Bool(_), Value::Bool(_)) => true,
+        (Value::Text(_) | Value::Bool(_), _) | (_, Value::Text(_) | Value::Bool(_)) => false,
+        _ => true,
+    }
+}
+
 fn lookup_position(needle: &Value, hay: &[&Value], to: Match) -> Option<usize> {
     if to == Match::Exact {
         let pattern = match needle {
@@ -679,20 +724,13 @@ fn lookup_position(needle: &Value, hay: &[&Value], to: Match) -> Option<usize> {
             _ => compare(v, needle) == Ordering::Equal && !matches!(v, Value::Empty),
         });
     }
-    // Text is not next to a number.
-    let alike = |v: &Value| match (v, needle) {
-        (Value::Empty | Value::Error(_), _) => false,
-        (Value::Text(_), Value::Text(_)) | (Value::Bool(_), Value::Bool(_)) => true,
-        (Value::Text(_) | Value::Bool(_), _) | (_, Value::Text(_) | Value::Bool(_)) => false,
-        _ => true,
-    };
     let (beyond, nearer) = match to {
         Match::Above => (Ordering::Less, Ordering::Less),
         _ => (Ordering::Greater, Ordering::Greater),
     };
     let mut found: Option<(usize, &Value)> = None;
     for (i, v) in hay.iter().enumerate() {
-        if !alike(v) || compare(v, needle) == beyond {
+        if !alike(v, needle) || compare(v, needle) == beyond {
             continue;
         }
         // Of some that are the same, the last of a list that goes up.
@@ -746,12 +784,14 @@ fn length_of(e: &Eval<'_>, a: &[Expr], i: usize, or: f64) -> Result<usize> {
 pub static FUNCTIONS: LazyLock<Vec<&FunctionInfo>> = LazyLock::new(|| {
     let mut all: Vec<&FunctionInfo> = [
         BASICS,
+        arrays::ARRAYS,
         dates::DATES,
         distributions::DISTRIBUTIONS,
         engineering::ENGINEERING,
         financial::FINANCIAL,
         logic::LOGIC,
         numeric::NUMERIC,
+        references::REFERENCES,
         statistics::STATISTICS,
         texts::TEXTS,
         trigonometry::TRIGONOMETRY,
@@ -1052,7 +1092,9 @@ static BASICS: &[FunctionInfo] = &[
         "Whether a cell is empty.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
-            Ok(Value::Bool(matches!(e.scalar(at(a, 0)?), Value::Empty)))
+            // Of several cells it is false, even with nothing in them.
+            let cell = e.arg(at(a, 0)?);
+            Ok(Value::Bool(cell.is_one() && *cell.at(0, 0) == Value::Empty))
         }
     ),
     f!(
@@ -1714,27 +1756,6 @@ static BASICS: &[FunctionInfo] = &[
         }
     ),
     f!(
-        "INDEX",
-        "lookup",
-        "INDEX(range, row, [column])",
-        "The value at a row and a column of a range.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 2, 3)?;
-            let r = e.arg(at(a, 0)?);
-            let (rows, cols) = r.shape();
-            let mut row = int(e, at(a, 1)?)?;
-            let mut col = if a.len() > 2 { int(e, at(a, 2)?)? } else { 1 };
-            if rows == 1 && a.len() == 2 {
-                col = row;
-                row = 1;
-            }
-            if row < 1 || col < 1 || row as usize > rows || col as usize > cols {
-                return Err(ErrorKind::Reference);
-            }
-            Ok(r.at(row as usize - 1, col as usize - 1).clone())
-        }
-    ),
-    f!(
         "MATCH",
         "lookup",
         "MATCH(value, range, [kind])",
@@ -1848,14 +1869,12 @@ static BASICS: &[FunctionInfo] = &[
         "How many rows a range has.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let (from, to) = match at(a, 0)? {
-                Expr::Cell(c) => (c, c),
-                Expr::Range(p, q) => (p, q),
-                other => return Ok(Value::Number(e.arg(other).shape().0 as f64)),
-            };
             // The size of a range is in its reference: its cells are
             // not read.
-            let (from, to) = (from.row.min(to.row), from.row.max(to.row));
+            let (from, to) = match e.area(at(a, 0)?) {
+                Some(area) => (area?.start().0, area?.end().0),
+                None => return Ok(Value::Number(e.arg(at(a, 0)?).shape().0 as f64)),
+            };
             if optional(e, a, 1, 0.0)? == 0.0 {
                 return Ok(Value::Number(f64::from(to - from + 1)));
             }
@@ -1871,14 +1890,12 @@ static BASICS: &[FunctionInfo] = &[
         "How many columns a range has.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let (from, to) = match at(a, 0)? {
-                Expr::Cell(c) => (c, c),
-                Expr::Range(p, q) => (p, q),
-                other => return Ok(Value::Number(e.arg(other).shape().1 as f64)),
-            };
             // The size of a range is in its reference: its cells are
             // not read.
-            let (from, to) = (from.col.min(to.col), from.col.max(to.col));
+            let (from, to) = match e.area(at(a, 0)?) {
+                Some(area) => (area?.start().1, area?.end().1),
+                None => return Ok(Value::Number(e.arg(at(a, 0)?).shape().1 as f64)),
+            };
             if optional(e, a, 1, 0.0)? == 0.0 {
                 return Ok(Value::Number(f64::from(to - from + 1)));
             }
@@ -1894,12 +1911,11 @@ static BASICS: &[FunctionInfo] = &[
         "The number of the row of a cell.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 0, 1)?;
-            let cell = match a.first() {
-                None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?,
-                Some(Expr::Cell(c) | Expr::Range(c, _)) => *c,
-                Some(_) => return Err(ErrorKind::Value),
+            let row = match a.first() {
+                None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?.row,
+                Some(x) => e.area(x).ok_or(ErrorKind::Value)??.start().0,
             };
-            Ok(Value::Number(f64::from(cell.row + 1)))
+            Ok(Value::Number(f64::from(row + 1)))
         }
     ),
     f!(
@@ -1909,12 +1925,11 @@ static BASICS: &[FunctionInfo] = &[
         "The number of the column of a cell.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 0, 1)?;
-            let cell = match a.first() {
-                None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?,
-                Some(Expr::Cell(c) | Expr::Range(c, _)) => *c,
-                Some(_) => return Err(ErrorKind::Value),
+            let col = match a.first() {
+                None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?.col,
+                Some(x) => e.area(x).ok_or(ErrorKind::Value)??.start().1,
             };
-            Ok(Value::Number(f64::from(cell.col + 1)))
+            Ok(Value::Number(f64::from(col + 1)))
         }
     ),
     // Text.

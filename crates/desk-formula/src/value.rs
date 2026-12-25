@@ -45,11 +45,14 @@ pub enum ErrorKind {
     Circular,
     /// A formula that could not be read.
     Syntax,
+    /// An array with no room for its values: a cell on their way has
+    /// something, or the table ends.
+    Spill,
 }
 
 impl ErrorKind {
     /// Every error.
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
         Self::DivisionByZero,
         Self::Value,
         Self::Reference,
@@ -58,6 +61,7 @@ impl ErrorKind {
         Self::NotAvailable,
         Self::Circular,
         Self::Syntax,
+        Self::Spill,
     ];
 
     /// The error as a cell shows it.
@@ -71,6 +75,7 @@ impl ErrorKind {
             Self::NotAvailable => "#N/A",
             Self::Circular => "#CIRC!",
             Self::Syntax => "#ERROR!",
+            Self::Spill => "#SPILL!",
         }
     }
 }

@@ -4,7 +4,7 @@
 //! Formulas in OpenFormula, the syntax of formulas in ODF, as
 //! `of:=SUM([.A1:.B2];3)`.
 
-use crate::parse::{Formula, ParseError};
+use crate::parse::{Expr, Formula, ParseError, UnaryOp, map, map_operands};
 
 /// The functions with another name in a file, by their names here.
 ///
@@ -13,7 +13,7 @@ use crate::parse::{Formula, ParseError};
 /// distribution. LibreOffice writes another prefix before those that Excel
 /// has and OpenFormula has not. And its DURATION is that of a bond, which
 /// has another name in iWork.
-const NAMES: [(&str, &str); 18] = [
+const NAMES: &[(&str, &str)] = &[
     ("BONDDURATION", "DURATION"),
     ("BONDMDURATION", "MDURATION"),
     // Its own rounds a number below 0 up, and FLOOR down.
@@ -21,42 +21,151 @@ const NAMES: [(&str, &str); 18] = [
     ("CHIDIST", "LEGACY.CHIDIST"),
     ("CHIINV", "LEGACY.CHIINV"),
     ("CHITEST", "LEGACY.CHITEST"),
+    ("CHOOSECOLS", "COM.MICROSOFT.CHOOSECOLS"),
+    ("CHOOSEROWS", "COM.MICROSOFT.CHOOSEROWS"),
     ("CONCAT", "COM.MICROSOFT.CONCAT"),
+    ("DROP", "COM.MICROSOFT.DROP"),
     ("DURATION", "BR.COM.BRAHM.DESK.DURATION"),
+    ("EXPAND", "COM.MICROSOFT.EXPAND"),
     ("FDIST", "LEGACY.FDIST"),
+    ("FILTER", "COM.MICROSOFT.FILTER"),
     ("FINV", "LEGACY.FINV"),
     ("FLOOR", "COM.MICROSOFT.FLOOR"),
+    ("FORMULATEXT", "FORMULA"),
+    ("HSTACK", "COM.MICROSOFT.HSTACK"),
     ("IFS", "COM.MICROSOFT.IFS"),
+    ("LET", "COM.MICROSOFT.LET"),
     ("MAXIFS", "COM.MICROSOFT.MAXIFS"),
     ("MINIFS", "COM.MICROSOFT.MINIFS"),
     ("NORMSDIST", "LEGACY.NORMSDIST"),
     ("NORMSINV", "LEGACY.NORMSINV"),
+    ("RANDARRAY", "COM.MICROSOFT.RANDARRAY"),
+    ("SEQUENCE", "COM.MICROSOFT.SEQUENCE"),
+    ("SORT", "COM.MICROSOFT.SORT"),
+    ("SORTBY", "COM.MICROSOFT.SORTBY"),
     ("SWITCH", "COM.MICROSOFT.SWITCH"),
+    ("TAKE", "COM.MICROSOFT.TAKE"),
+    ("TEXTAFTER", "COM.MICROSOFT.TEXTAFTER"),
+    ("TEXTBEFORE", "COM.MICROSOFT.TEXTBEFORE"),
     ("TEXTJOIN", "COM.MICROSOFT.TEXTJOIN"),
+    ("TEXTSPLIT", "COM.MICROSOFT.TEXTSPLIT"),
+    ("TOCOL", "COM.MICROSOFT.TOCOL"),
+    ("TOROW", "COM.MICROSOFT.TOROW"),
+    ("UNIQUE", "COM.MICROSOFT.UNIQUE"),
+    ("VSTACK", "COM.MICROSOFT.VSTACK"),
+    ("WRAPCOLS", "COM.MICROSOFT.WRAPCOLS"),
+    ("WRAPROWS", "COM.MICROSOFT.WRAPROWS"),
+    ("XLOOKUP", "COM.MICROSOFT.XLOOKUP"),
+    ("XMATCH", "COM.MICROSOFT.XMATCH"),
 ];
 
+/// The functions that stand for `@x` and `A1#` in a file, which
+/// OpenFormula has no operators for.
+const SINGLE: &str = "BR.COM.BRAHM.DESK.SINGLE";
+const SPILLED: &str = "BR.COM.BRAHM.DESK.SPILLED";
+
+/// The operators that only Desk has as functions.
+fn with_functions(expr: &Expr) -> Expr {
+    map(expr, &mut |part| match part {
+        Expr::Unary(UnaryOp::Single, a) => {
+            Some(Expr::Call(SINGLE.to_owned(), vec![with_functions(a)]))
+        }
+        Expr::Spilled(cell) => Some(Expr::Call(SPILLED.to_owned(), vec![Expr::Cell(*cell)])),
+        _ => None,
+    })
+}
+
+/// The functions of [`with_functions`] as operators again.
+fn with_operators(expr: &Expr) -> Expr {
+    map(expr, &mut |part| match part {
+        Expr::Call(name, args) => match (name.as_str(), args.as_slice()) {
+            (SINGLE, [a]) => Some(Expr::Unary(UnaryOp::Single, Box::new(with_operators(a)))),
+            (SPILLED, [Expr::Cell(cell)]) => Some(Expr::Spilled(*cell)),
+            _ => None,
+        },
+        _ => None,
+    })
+}
+
+/// The functions that LibreOffice computes with whole ranges, also in a
+/// formula that is no array: what is in them stays as it is.
+const WHOLE: &[&str] = &[
+    "CHITEST",
+    "CORREL",
+    "COVAR",
+    "FILTER",
+    "FORECAST",
+    "FREQUENCY",
+    "FTEST",
+    "INTERCEPT",
+    "LINEST",
+    "LOOKUP",
+    "MDETERM",
+    "MINVERSE",
+    "MMULT",
+    "MODE",
+    "PEARSON",
+    "PROB",
+    "RSQ",
+    "SLOPE",
+    "SORT",
+    "SORTBY",
+    "STEYX",
+    "SUMPRODUCT",
+    "SUMX2MY2",
+    "SUMX2PY2",
+    "SUMXMY2",
+    "TRANSPOSE",
+    "TTEST",
+    "UNIQUE",
+    "XLOOKUP",
+    "XMATCH",
+    "ZTEST",
+];
+
+/// What the parentheses and braces of a formula are around.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Group {
+    /// The arguments of a function.
+    Arguments,
+    /// A part of the formula, or several references.
+    Part,
+    /// The values of an array.
+    Array,
+}
+
 impl Formula {
+    /// The formula as a file has it, without the operators that only Desk
+    /// has.
+    pub(crate) fn with_functions(&self) -> Self {
+        Self {
+            expr: with_functions(&self.expr),
+        }
+    }
+
     /// The formula in OpenFormula, with the `of:` namespace prefix.
     pub fn to_odf(&self) -> String {
-        let text = self.to_string();
+        let text = self.with_functions().to_string();
+        let mut groups: Vec<Group> = Vec::new();
         let mut out = String::from("of:");
         let mut chars = text.chars().peekable();
         let mut in_text = false;
         let mut in_quote = false;
         let mut token = String::new();
         let flush = |token: &mut String, out: &mut String| {
-            if token.is_empty() {
-                return;
-            }
-            if let Some((a, b)) = token.split_once(':')
-                && crate::CellRef::parse(a).is_some()
-                && crate::CellRef::parse(b).is_some()
-            {
-                out.push_str(&format!("[.{a}:.{b}]"));
-            } else if crate::CellRef::parse(token).is_some() {
-                out.push_str(&format!("[.{token}]"));
-            } else {
-                out.push_str(token);
+            // Two cells are a range, and any other : joins two references.
+            let is_cell = |part: &&str| crate::CellRef::parse(part).is_some();
+            let mut parts = token.split(':').peekable();
+            while let Some(part) = parts.next() {
+                let end = is_cell(&part).then(|| parts.next_if(is_cell));
+                out.push_str(&match end {
+                    Some(Some(end)) => format!("[.{part}:.{end}]"),
+                    Some(None) => format!("[.{part}]"),
+                    None => part.to_owned(),
+                });
+                if parts.peek().is_some() {
+                    out.push(':');
+                }
             }
             token.clear();
         };
@@ -93,13 +202,38 @@ impl Formula {
                 c if c.is_alphanumeric() || c == '$' || c == ':' || c == '.' || c == '_' => {
                     token.push(c);
                 }
-                ',' => {
+                // The union of references, the values of a row and the rows
+                // of an array have separators of their own.
+                ',' | ';' => {
                     flush(&mut token, &mut out);
-                    out.push(';');
+                    out.push(match (c, groups.last()) {
+                        (_, Some(Group::Part)) => '~',
+                        (';', _) => '|',
+                        _ => ';',
+                    });
+                }
+                '{' => {
+                    groups.push(Group::Array);
+                    out.push(c);
+                }
+                ')' | '}' => {
+                    groups.pop();
+                    flush(&mut token, &mut out);
+                    out.push(c);
                 }
                 // A name before a parenthesis is a function, whatever
                 // it looks like: LOG10 is also a cell.
                 '(' => {
+                    if let Some(at) = token.rfind(':') {
+                        let name = token.split_off(at + 1);
+                        flush(&mut token, &mut out);
+                        token = name;
+                    }
+                    groups.push(if token.is_empty() {
+                        Group::Part
+                    } else {
+                        Group::Arguments
+                    });
                     let name = NAMES.iter().find(|n| n.0 == token);
                     out.push_str(name.map_or(token.as_str(), |n| n.1));
                     token.clear();
@@ -113,6 +247,39 @@ impl Formula {
         }
         flush(&mut token, &mut out);
         out
+    }
+
+    /// The formula of a file that says of a cell whether its formula is an
+    /// array, when this one is none: a range that stands for one value is
+    /// its cell in the row or the column of the formula, `@A1:A3`.
+    // shortcut: a range where a function takes one value stays an array, when a file needs it
+    #[must_use]
+    pub fn of_one_value(&self) -> Self {
+        Self {
+            expr: map_operands(&self.expr, true, &mut |part, operand| match part {
+                Expr::Range(..) | Expr::Header(_) if operand => {
+                    Some(Expr::Unary(UnaryOp::Single, Box::new(part.clone())))
+                }
+                Expr::Call(name, _) if WHOLE.contains(&name.as_str()) => Some(part.clone()),
+                _ => None,
+            }),
+        }
+    }
+
+    /// What [`Formula::of_one_value`] reads as this formula: other programs
+    /// take one cell of a range by themselves, and know no `@`.
+    #[must_use]
+    pub fn as_one_value(&self) -> Self {
+        Self {
+            expr: map_operands(&self.expr, true, &mut |part, operand| match part {
+                Expr::Unary(UnaryOp::Single, a) if operand => {
+                    let range = matches!(**a, Expr::Range(..) | Expr::Header(_));
+                    range.then(|| (**a).clone())
+                }
+                Expr::Call(name, _) if WHOLE.contains(&name.as_str()) => Some(part.clone()),
+                _ => None,
+            }),
+        }
     }
 
     /// Reads a formula in OpenFormula, with or without a namespace prefix
@@ -129,6 +296,7 @@ impl Formula {
         let mut chars = body.chars().peekable();
         let mut in_text = false;
         let mut in_quote = false;
+        let mut in_array = false;
         while let Some(c) = chars.next() {
             if in_text {
                 out.push(c);
@@ -197,10 +365,20 @@ impl Formula {
                         out.push_str(&cells.join(":"));
                     }
                 }
+                '{' | '}' => {
+                    in_array = c == '{';
+                    out.push(c);
+                }
+                ';' if in_array => out.push(','),
+                '|' if in_array => out.push(';'),
+                '~' => out.push(','),
                 _ => out.push(c),
             }
         }
-        Self::parse(&out)
+        let read = Self::parse(&out)?;
+        Ok(Self {
+            expr: with_operators(&read.expr),
+        })
     }
 }
 
@@ -217,6 +395,108 @@ mod tests {
             Formula::parse_odf("of:=[Sheet2.A1]+1").unwrap().to_string(),
             "=#REF!+1"
         );
+    }
+
+    #[test]
+    fn t107_a_reference_beside_a_colon_has_its_brackets_in_a_file() {
+        for (formula, file) in [
+            ("=A1:INDEX(B1:B9,2)", "of:=[.A1]:INDEX([.B1:.B9];2)"),
+            ("=A1:B2:C3", "of:=[.A1:.B2]:[.C3]"),
+            ("=A1:(B1:C1)", "of:=[.A1]:([.B1:.C1])"),
+            ("=A1:VSTACK(A2)", "of:=[.A1]:COM.MICROSOFT.VSTACK([.A2])"),
+        ] {
+            let read = Formula::parse(formula).unwrap();
+            assert_eq!(read.to_odf(), file);
+            assert_eq!(Formula::parse_odf(file).as_ref(), Ok(&read));
+        }
+    }
+
+    #[test]
+    fn t107_a_formula_that_reads_is_written_so_that_it_reads_again() {
+        let at = |n: usize| format!("={}SUM(A1:B1:B^A3)", "@".repeat(n));
+        // The fuzz test found the last one: each @ took a parenthesis.
+        for formula in [
+            "=A1:(B1:C1)",
+            "=@(@A1)",
+            "=LAMBDA(x,)",
+            "=LET(x,,)",
+            &at(106),
+        ] {
+            let read = Formula::parse(formula).unwrap();
+            assert_eq!(Formula::parse(&read.to_string()).as_ref(), Ok(&read));
+            assert_eq!(Formula::parse_odf(&read.to_odf()).as_ref(), Ok(&read));
+        }
+        assert_eq!(Formula::parse(&at(106)).unwrap().to_string().len(), 124);
+        // A header where a name stands would read again as the name.
+        for formula in ["=LAMBDA(1B,2)", "=LET((f),1,2)"] {
+            assert!(Formula::parse(formula).is_err(), "{formula}");
+        }
+        // A form that is written longer, or deeper, than it was typed is
+        // refused at the depth where it would no longer read.
+        let call = |n: usize| {
+            let (open, close) = ("LAMBDA(".repeat(n), ")(1)".repeat(n));
+            format!("={open}1{close}")
+        };
+        let sums = |n: usize| format!("={}1{}+A1#", "(".repeat(n), "+1)".repeat(n));
+        let named = |n: usize| {
+            let (open, close) = ("f(".repeat(n), ")".repeat(n));
+            format!("=LET(f,LAMBDA(x,x),{open}{close})")
+        };
+        let forms: [&dyn Fn(usize) -> String; 4] = [&at, &call, &sums, &named];
+        for form in forms {
+            let mut refused = false;
+            for n in 1..300 {
+                let Ok(read) = Formula::parse(&form(n)) else {
+                    refused = true;
+                    continue;
+                };
+                assert!(!refused, "{}", form(n));
+                assert_eq!(Formula::parse(&read.to_string()).as_ref(), Ok(&read));
+                assert_eq!(Formula::parse_odf(&read.to_odf()).as_ref(), Ok(&read));
+            }
+            assert!(refused, "{}", form(1));
+        }
+    }
+
+    #[test]
+    fn t107_a_formula_that_is_no_array_takes_one_cell_of_a_range() {
+        for (formula, one) in [
+            ("=A1:A3", "=@A1:A3"),
+            ("=A1:A3*2-B1:B3", "=@A1:A3*2-@B1:B3"),
+            ("=SUM(A1:A3)*SUM(B1:B3+1)", "=SUM(A1:A3)*SUM(@B1:B3+1)"),
+            (
+                "=SUMPRODUCT(A1:A3*B1:B3)+-A1:A3",
+                "=SUMPRODUCT(A1:A3*B1:B3)+-@A1:A3",
+            ),
+            ("=@A1:A3", "=@A1:A3"),
+        ] {
+            let read = Formula::parse(formula).unwrap().of_one_value();
+            assert_eq!(read.to_string(), one, "{formula}");
+            assert_eq!(read.as_one_value().of_one_value(), read);
+            assert_eq!(Formula::parse_odf(&read.to_odf()).unwrap(), read);
+        }
+    }
+
+    #[test]
+    fn t107_arrays_and_their_functions_go_to_odf_and_back() {
+        for (formula, odf) in [
+            (
+                "=SORT(FILTER(A1:B3,A1:A3>1),2)",
+                "of:=COM.MICROSOFT.SORT(COM.MICROSOFT.FILTER([.A1:.B3];[.A1:.A3]>1);2)",
+            ),
+            ("=SUM({1,2;3,-4})", "of:=SUM({1;2|3;-4})"),
+            ("=AREAS((A1:B2,C3))", "of:=AREAS(([.A1:.B2]~[.C3]))"),
+            ("=LET(x,1,x+A1)", "of:=COM.MICROSOFT.LET(x;1;x+[.A1])"),
+            (
+                "=SUM(A1#)+@B1:B3",
+                "of:=SUM(BR.COM.BRAHM.DESK.SPILLED([.A1]))+BR.COM.BRAHM.DESK.SINGLE([.B1:.B3])",
+            ),
+            ("=FORMULATEXT(A1)", "of:=FORMULA([.A1])"),
+        ] {
+            let f = Formula::parse(formula).unwrap();
+            assert_eq!(f.to_odf(), odf);
+            assert_eq!(Formula::parse_odf(odf).unwrap(), f);
+        }
     }
 
     #[test]

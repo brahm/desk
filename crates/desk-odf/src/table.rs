@@ -74,6 +74,10 @@ pub struct TableCell {
     pub currency: Option<String>,
     /// `table:formula`, as written, as `of:=SUM([.A1:.A3])`.
     pub formula: Option<String>,
+    /// The columns and rows that the formula fills, of an array:
+    /// `table:number-matrix-columns-spanned` and `-rows-spanned`. None for
+    /// a formula that gives one value from one value of each range.
+    pub matrix: Option<(u32, u32)>,
     /// `table:number-columns-spanned`.
     pub columns_spanned: u32,
     /// `table:number-rows-spanned`.
@@ -374,6 +378,13 @@ fn read_row(e: &Element, flow: &dyn Fn(&Element) -> Vec<Paragraph>) -> (TableRow
             value,
             currency: c.attr(OFFICE, "currency").map(str::to_owned),
             formula: c.attr(TABLE, "formula").map(str::to_owned),
+            matrix: {
+                let side = |name| {
+                    let side = c.attr(TABLE, name)?.trim().parse::<u32>().ok();
+                    side.filter(|n| *n > 0)
+                };
+                side("number-matrix-columns-spanned").zip(side("number-matrix-rows-spanned"))
+            },
             columns_spanned: c
                 .attr(TABLE, "number-columns-spanned")
                 .and_then(|n| n.trim().parse().ok())
@@ -501,6 +512,10 @@ fn write_cell(w: &mut Writer, cell: &TableCell, flow: &dyn Fn(&mut Writer, &[Par
         }
     }
     w.attr_opt("table:formula", cell.formula.as_deref());
+    if let Some((columns, rows)) = cell.matrix.filter(|_| !cell.covered) {
+        w.attr("table:number-matrix-columns-spanned", &columns.to_string());
+        w.attr("table:number-matrix-rows-spanned", &rows.to_string());
+    }
     if let Some(kind) = &cell.value_type {
         w.attr("office:value-type", kind);
         w.attr_opt("office:currency", cell.currency.as_deref());

@@ -302,7 +302,7 @@ pub(crate) fn export_table(
             let shown = table.shown(&values, r, c, locale);
             let value = values.get(r, c);
             let mut paragraphs = text_paragraphs(&shown.text);
-            if let Some(link) = cell.linked() {
+            if let Some(link) = table.link(&values, r, c) {
                 for span in paragraphs.iter_mut().flat_map(|p| &mut p.spans) {
                     span.link = Some(link.to_string());
                 }
@@ -317,6 +317,12 @@ pub(crate) fn export_table(
             if let Content::Formula(f) = &cell.content
                 && let Ok(parsed) = desk_formula::Formula::parse(f.trim_start_matches('='))
             {
+                out_cell.matrix = values.array(r, c).map(|(rows, cols)| (cols, rows));
+                let parsed = if out_cell.matrix.is_none() {
+                    parsed.as_one_value()
+                } else {
+                    parsed
+                };
                 out_cell.formula = Some(parsed.to_odf());
             }
             use desk_formula::Value;
@@ -459,6 +465,9 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
         }
     }
     let mut merges = Vec::new();
+    // The cells that the formula of another fills, which their values here
+    // would keep it from filling.
+    let mut filled = vec![false; rows as usize * cols as usize];
     for (r, row) in odf_table.rows.iter().enumerate() {
         let r = r as u32;
         if let Some(t) = style_of(source, odf::Family::TableRow, row.style.as_deref())
@@ -498,9 +507,31 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
                 .formula
                 .as_deref()
                 .and_then(|f| desk_formula::Formula::parse_odf(f).ok())
-                .map(|f| f.to_string());
+                .map(|f| {
+                    let f = if cell.matrix.is_some() {
+                        f
+                    } else {
+                        f.of_one_value()
+                    };
+                    f.to_string()
+                });
+            let place = |r: u32, c: u32| r as usize * cols as usize + c as usize;
+            let is_filled = filled.get(place(r, c)) == Some(&true);
+            if let Some((wide, high)) = cell.matrix.filter(|_| formula.is_some() && !is_filled) {
+                for row in r..r.saturating_add(high).min(rows) {
+                    let from = place(row, c);
+                    let to = from + wide.min(cols - c) as usize;
+                    filled
+                        .iter_mut()
+                        .take(to)
+                        .skip(from)
+                        .for_each(|f| *f = true);
+                }
+            }
             let content = if let Some(f) = formula {
                 Content::Formula(f)
+            } else if is_filled {
+                Content::Empty
             } else {
                 match cell.value_type.as_deref() {
                     Some("float" | "percentage" | "currency") => {

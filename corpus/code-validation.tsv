@@ -244,7 +244,8 @@ T096	numbers	Started	T3	SF-63	Tables	0	0	0	12	review	The engine is there and the
 T103	numbers	Started	C4	SF-53	Table	0	0	0	21	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122	Formula editor
 T104	numbers	Started	C4	SF-54	Table	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function browser
 T105	numbers	Started	C4	SF-53	Table	0	1	0	4	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-137	Quick formulas
-T106	numbers	Partial	C4	SF-54	Table	302	0	0	50	reusable	Every row of the survey that cites it was seen to work.	-	Number of functions 🌐 (in 15)
+T106	numbers	Done	C4	SF-54	Table	347	1	0	4	adjust	Differ or are absent: NS-0951 REFERENCE.NAME.	B-336	Number of functions 🌐 (in 15)
+T107	numbers	Done	C4	SF-54	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spilling arrays
 T108	numbers	Started	C4	SF-53	Table	0	1	0	7	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-137	References to another table and sheet, header names, absolute references
 T109	numbers	Started	C4	SF-53	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122	Error indication
 T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-143 B-159 B-160 B-161	Warning for a formula that points to an empty cell

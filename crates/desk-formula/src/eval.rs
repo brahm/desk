@@ -10,7 +10,7 @@ use std::ops::Range;
 use std::rc::Rc;
 
 use crate::functions;
-use crate::parse::{BinaryOp, CellRef, Expr, Formula, UnaryOp};
+use crate::parse::{Axis, BinaryOp, CellRef, Expr, Formula, NESTING_COST, OPERATOR_COST, UnaryOp};
 use crate::value::{ErrorKind, Kind, Value};
 
 /// What a formula reads: the values of the cells of its table.
@@ -137,6 +137,31 @@ pub trait Context {
         true
     }
 
+    /// The rows and columns that the formula of a cell fills with its
+    /// values; none for a cell with no formula.
+    fn filled(&self, _at: CellRef) -> Option<(u32, u32)> {
+        None
+    }
+
+    /// The formula of a cell, as it is typed.
+    fn formula(&self, _at: CellRef) -> Option<String> {
+        None
+    }
+
+    /// The names of the headers over a column or beside a row that name
+    /// its cells, from the nearest to them.
+    fn header_names(&self, _axis: Axis, _index: u32) -> Vec<String> {
+        Vec::new()
+    }
+
+    /// The name of the table.
+    fn table_name(&self) -> String {
+        String::new()
+    }
+
+    /// Makes the cell whose formula is computed a link to an address.
+    fn link(&self, _address: &str) {}
+
     /// What the formulas of the table keep for each other; none by
     /// default.
     fn memo(&self) -> Option<&Memo> {
@@ -220,6 +245,61 @@ impl Area {
             first: (a.row.min(b.row), a.col.min(b.col)),
             last: (a.row.max(b.row), a.col.max(b.col)),
         }
+    }
+
+    /// The smallest range with this one and another.
+    fn with(self, other: Self) -> Self {
+        Self {
+            first: (
+                self.first.0.min(other.first.0),
+                self.first.1.min(other.first.1),
+            ),
+            last: (self.last.0.max(other.last.0), self.last.1.max(other.last.1)),
+        }
+    }
+
+    /// The cells that are in this range and in another.
+    pub(crate) fn common(self, other: Self) -> Option<Self> {
+        let first = (
+            self.first.0.max(other.first.0),
+            self.first.1.max(other.first.1),
+        );
+        let last = (self.last.0.min(other.last.0), self.last.1.min(other.last.1));
+        (first.0 <= last.0 && first.1 <= last.1).then_some(Self { first, last })
+    }
+
+    /// The first row and column.
+    pub(crate) fn start(&self) -> (u32, u32) {
+        self.first
+    }
+
+    /// The last row and column.
+    pub(crate) fn end(&self) -> (u32, u32) {
+        self.last
+    }
+
+    /// A part of it, by its first row and column from 0 and how many there
+    /// are of each; none when it is not all inside.
+    pub(crate) fn part(&self, at: (usize, usize), size: (usize, usize)) -> Option<Self> {
+        let (rows, cols) = self.shape();
+        let inside = size.0 > 0 && size.1 > 0 && at.0 + size.0 <= rows && at.1 + size.1 <= cols;
+        let first = (self.first.0 + at.0 as u32, self.first.1 + at.1 as u32);
+        inside.then(|| Self {
+            first,
+            last: (first.0 + size.0 as u32 - 1, first.1 + size.1 as u32 - 1),
+        })
+    }
+
+    /// The one cell of it in the row and the column of another cell, or in
+    /// one of them when the range is of one column or of one row.
+    fn beside(&self, cell: CellRef) -> Option<CellRef> {
+        let one = |first: u32, last: u32, at: u32| match first == last {
+            true => Some(first),
+            false => (first..=last).contains(&at).then_some(at),
+        };
+        let row = one(self.first.0, self.last.0, cell.row)?;
+        let col = one(self.first.1, self.last.1, cell.col)?;
+        Some(CellRef::new(col, row))
     }
 
     /// The rows and columns.
@@ -377,22 +457,89 @@ impl Totals {
 /// of a cell in other spreadsheets.
 pub const MAX_TEXT: usize = 32_767;
 
-/// Computes a formula.
-pub fn evaluate(formula: &Formula, context: &dyn Context) -> Value {
-    let eval = Eval { context };
-    match eval.scalar(&formula.expr) {
-        Value::Number(n) if !n.is_finite() => Value::Error(ErrorKind::Number),
-        v => v,
+/// What a formula gives: a value, or the values of the cells that it fills
+/// from its own on, by rows.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Computed {
+    /// The values, at least one.
+    pub values: Vec<Value>,
+    /// How many of them are in a row.
+    pub cols: usize,
+    /// Whether an array was computed on the way, so that an application
+    /// that computes one value for each cell needs to know it.
+    pub arrays: bool,
+}
+
+impl Computed {
+    /// One value.
+    pub fn one(value: Value) -> Self {
+        Self {
+            values: vec![value],
+            cols: 1,
+            arrays: false,
+        }
+    }
+
+    /// The first value.
+    pub fn first(&self) -> &Value {
+        self.values.first().unwrap_or(&Value::Empty)
+    }
+
+    /// The rows and columns.
+    pub fn shape(&self) -> (usize, usize) {
+        let cols = self.cols.max(1);
+        (self.values.len() / cols, cols)
     }
 }
 
-/// An argument of a function: one value, or the values of a range by
-/// rows, which stay in their cells.
+/// Computes a formula.
+pub fn evaluate(formula: &Formula, context: &dyn Context) -> Computed {
+    let eval = Eval::new(context);
+    let out = eval.arg(&formula.expr);
+    let finite = |value: Value| match value {
+        Value::Number(n) if !n.is_finite() => Value::Error(ErrorKind::Number),
+        v => v,
+    };
+    let (_, cols) = out.shape();
+    let values = match out {
+        Arg::Scalar(v) => vec![finite(v)],
+        out if out.is_one() => vec![finite(eval.copied(out.at(0, 0)))],
+        // An empty cell gives 0 in an array. The values of cells are copied
+        // here, and those that a function gives were paid for.
+        out => {
+            let (rows, cols) = out.shape();
+            if matches!(out, Arg::Range { .. })
+                && let Err(e) = eval.room(rows, cols)
+            {
+                return Computed::one(Value::Error(e));
+            }
+            eval.arrays.set(true);
+            let filled = out.values().into_iter().map(|v| match v {
+                Value::Empty => Value::Number(0.0),
+                v => finite(eval.copied(v)),
+            });
+            filled.collect()
+        }
+    };
+    Computed {
+        values,
+        cols,
+        arrays: eval.arrays.get(),
+    }
+}
+
+/// An argument of a function: one value, the values of a range by rows,
+/// which stay in their cells, or those that another function gives.
 #[derive(Clone, Debug)]
 pub(crate) enum Arg<'a> {
     Scalar(Value),
     Range { values: Vec<&'a Value>, cols: usize },
+    Array { values: Rc<Vec<Value>>, cols: usize },
 }
+
+/// What a function gives in place of a value of a list that is shorter
+/// than another.
+const MISSING: &Value = &Value::Error(ErrorKind::NotAvailable);
 
 impl Arg<'_> {
     /// The values, one for a scalar.
@@ -400,11 +547,31 @@ impl Arg<'_> {
         match self {
             Self::Scalar(v) => vec![v],
             Self::Range { values, .. } => values.clone(),
+            Self::Array { values, .. } => values.iter().collect(),
         }
     }
 
+    /// Whether it is a range or an array, whose text is no number.
     pub(crate) fn is_range(&self) -> bool {
-        matches!(self, Self::Range { .. })
+        !matches!(self, Self::Scalar(_))
+    }
+
+    /// Whether it is one value or one cell.
+    pub(crate) fn is_one(&self) -> bool {
+        self.shape() == (1, 1)
+    }
+
+    /// The value for a row and a column of a result: a list of one row
+    /// goes for all of them, and so does one of one column.
+    pub(crate) fn beside(&self, row: usize, col: usize) -> &Value {
+        let (rows, cols) = self.shape();
+        let row = if rows == 1 { 0 } else { row };
+        let col = if cols == 1 { 0 } else { col };
+        if row < rows && col < cols {
+            self.at(row, col)
+        } else {
+            MISSING
+        }
     }
 
     /// The rows and columns.
@@ -412,6 +579,7 @@ impl Arg<'_> {
         match self {
             Self::Scalar(_) => (1, 1),
             Self::Range { values, cols } => (values.len() / (*cols).max(1), *cols),
+            Self::Array { values, cols } => (values.len() / (*cols).max(1), *cols),
         }
     }
 
@@ -420,22 +588,104 @@ impl Arg<'_> {
         const OUTSIDE: &Value = &Value::Error(ErrorKind::Reference);
         match self {
             Self::Scalar(v) => v,
-            Self::Range { cols, .. } if col >= *cols => OUTSIDE,
+            Self::Range { cols, .. } | Self::Array { cols, .. } if col >= *cols => OUTSIDE,
             Self::Range { values, cols } => {
                 values.get(row * cols + col).copied().unwrap_or(OUTSIDE)
             }
+            Self::Array { values, cols } => values.get(row * cols + col).unwrap_or(OUTSIDE),
         }
     }
 }
 
+/// How deep a formula is computed: as deep as one is read.
+const MAX_NESTING: usize = crate::parse::MAX_NESTING + 2 * NESTING_COST;
+
 /// The most cells a range has: a larger one is a mistake.
-const MAX_RANGE: u64 = 1_000_000;
+pub(crate) const MAX_RANGE: u64 = 1_000_000;
+
+/// What a call of a function costs beside what it reads.
+const CALL_COST: u64 = 5;
+
+/// What a value of an array costs: it takes memory while the formula, or
+/// the name that LET gives it, needs it.
+const VALUE_COST: u64 = 16;
+
+/// The cells that an argument names: none for one that is a value.
+pub(crate) type Cells = Option<Result<Area, ErrorKind>>;
+
+/// A function being computed. One that takes a value and is given a list is
+/// computed for each value of it, as Numbers does: `ABS(A1:A3)` gives three
+/// values.
+#[derive(Default)]
+struct Frame<'a> {
+    /// The value of the lists that it is computed for now.
+    at: (usize, usize),
+    /// The rows and columns of the lists found where it takes a value;
+    /// none while it was given none.
+    shape: Option<(usize, usize)>,
+    /// The arguments computed, by where they are in the formula.
+    args: HashMap<*const Expr, Arg<'a>>,
+}
+
+/// What a name of LET or LAMBDA stands for.
+#[derive(Clone, Debug)]
+pub(crate) enum Bound<'a> {
+    Cells(Area),
+    Value(Arg<'a>),
+    /// A parameter that LAMBDA.APPLY was given nothing for.
+    Omitted,
+    Function(Lambda),
+}
+
+/// A function that a formula makes with LAMBDA.
+#[derive(Clone, Debug)]
+pub(crate) struct Lambda {
+    /// The names of its parameters, and what it computes.
+    parts: Rc<[Expr]>,
+    /// The names known where it was made.
+    known: usize,
+}
+
+/// A name of LET or LAMBDA.
+struct Binding<'a> {
+    /// In lower case.
+    name: String,
+    bound: Bound<'a>,
+    /// The names known before it, as [`Eval::known`].
+    before: usize,
+}
 
 pub(crate) struct Eval<'a> {
     pub(crate) context: &'a dyn Context,
+    /// The functions being computed, each an argument of the one before.
+    frames: RefCell<Vec<Frame<'a>>>,
+    /// The names given by the parts of the formula being computed.
+    names: RefCell<Vec<Binding<'a>>>,
+    /// The last name known here, by its place from 1 in the list, which
+    /// leads to those before it; 0 when none is.
+    known: Cell<usize>,
+    /// Whether what a function of LAMBDA computes is being computed.
+    in_lambda: Cell<bool>,
+    /// How deep the part being computed is, as the parser counts it: a
+    /// function of LAMBDA adds its own depth to that of its call.
+    depth: Cell<usize>,
+    /// Whether an array was computed.
+    arrays: Cell<bool>,
 }
 
 impl<'a> Eval<'a> {
+    pub(crate) fn new(context: &'a dyn Context) -> Self {
+        Self {
+            context,
+            frames: RefCell::default(),
+            names: RefCell::default(),
+            known: Cell::new(0),
+            in_lambda: Cell::new(false),
+            depth: Cell::new(0),
+            arrays: Cell::new(false),
+        }
+    }
+
     /// A value as text, with a date and the decimals of a number as the
     /// document writes them.
     pub(crate) fn text_of(&self, value: &Value) -> Result<String, ErrorKind> {
@@ -461,7 +711,12 @@ impl<'a> Eval<'a> {
     /// The value of a cell, whose text is copied: a million cells that
     /// each repeat a long text would fill the memory.
     fn cell(&self, at: CellRef) -> Value {
-        match self.context.cell(at) {
+        self.copied(self.context.cell(at))
+    }
+
+    /// A value copied.
+    pub(crate) fn copied(&self, value: &Value) -> Value {
+        match value {
             Value::Text(t) if !self.context.spend_done(t.len() as u64) => {
                 Value::Error(ErrorKind::Value)
             }
@@ -469,9 +724,33 @@ impl<'a> Eval<'a> {
         }
     }
 
-    /// The cells that a range, a cell or a header names; none for an
-    /// argument that is a value.
-    pub(crate) fn area(&self, expr: &Expr) -> Option<Result<Area, ErrorKind>> {
+    /// Takes the cost of an array before it is made.
+    pub(crate) fn room(&self, rows: usize, cols: usize) -> Result<(), ErrorKind> {
+        let values = (rows as u64).saturating_mul(cols as u64);
+        if values == 0 {
+            return Err(ErrorKind::Value);
+        }
+        if values > MAX_RANGE || !self.context.spend(values * VALUE_COST) {
+            return Err(ErrorKind::Number);
+        }
+        Ok(())
+    }
+
+    /// An array of values by rows, for which there was [`Eval::room`].
+    pub(crate) fn array(&self, mut values: Vec<Value>, cols: usize) -> Arg<'a> {
+        self.arrays.set(true);
+        match values.len() {
+            1 => Arg::Scalar(values.pop().unwrap_or_default()),
+            _ => Arg::Array {
+                values: Rc::new(values),
+                cols,
+            },
+        }
+    }
+
+    /// The cells that a range, a cell, a header or a function that gives
+    /// a reference names; none for an argument that is a value.
+    pub(crate) fn area(&self, expr: &Expr) -> Cells {
         let area = match expr {
             Expr::Range(a, b) => Area::between(*a, *b),
             Expr::Cell(c) => Area::between(*c, *c),
@@ -479,6 +758,28 @@ impl<'a> Eval<'a> {
                 Some((a, b)) => Area::between(a, b),
                 None => return Some(Err(ErrorKind::Name)),
             },
+            Expr::Spilled(c) => {
+                let Some((rows, cols)) = self.context.filled(*c) else {
+                    return Some(Err(ErrorKind::Reference));
+                };
+                let to = |from: u32, by: u32| from.saturating_add(by.saturating_sub(1));
+                Area::between(*c, CellRef::new(to(c.col, cols), to(c.row, rows)))
+            }
+            Expr::Between(a, b) => match (self.area(a)?, self.area(b)?) {
+                (Ok(a), Ok(b)) => a.with(b),
+                (Err(e), _) | (_, Err(e)) => return Some(Err(e)),
+            },
+            Expr::Name(name) => match self.bound(name) {
+                Some(Bound::Cells(area)) => area,
+                _ => return None,
+            },
+            Expr::Call(name, args) => {
+                let cells = functions::function(name)?.cells?;
+                match self.cells_of(cells, args)? {
+                    Ok(area) => area,
+                    Err(e) => return Some(Err(e)),
+                }
+            }
             _ => return None,
         };
         // A range larger than any table is a mistake; keep it bounded.
@@ -489,7 +790,35 @@ impl<'a> Eval<'a> {
         })
     }
 
-    fn range(&self, area: Area) -> Result<Arg<'a>, ErrorKind> {
+    /// The cells that a function names; none when it takes a list for a
+    /// value, and gives one value for each.
+    fn cells_of(&self, cells: fn(&Eval<'_>, &[Expr]) -> Cells, args: &[Expr]) -> Cells {
+        if !self.context.spend(CALL_COST) {
+            return Some(Err(ErrorKind::Value));
+        }
+        let found = self.deeper(NESTING_COST, || {
+            self.frames.borrow_mut().push(Frame::default());
+            let found = cells(self, args);
+            let frame = self.frames.borrow_mut().pop();
+            found.filter(|_| frame.is_some_and(|f| f.shape.is_none()))
+        });
+        found.unwrap_or(Some(Err(ErrorKind::Value)))
+    }
+
+    /// Computes a part that is deeper by `cost`; none past the depth that
+    /// the stack is sure to hold.
+    fn deeper<T>(&self, cost: usize, part: impl FnOnce() -> T) -> Option<T> {
+        let depth = self.depth.get();
+        if depth + cost > MAX_NESTING {
+            return None;
+        }
+        self.depth.set(depth + cost);
+        let out = part();
+        self.depth.set(depth);
+        Some(out)
+    }
+
+    pub(crate) fn range(&self, area: Area) -> Result<Arg<'a>, ErrorKind> {
         if !self.context.spend(area.len()) {
             return Err(ErrorKind::Value);
         }
@@ -584,66 +913,362 @@ impl<'a> Eval<'a> {
         Ok(Some(index))
     }
 
-    /// An argument, keeping ranges whole.
+    /// An argument, keeping ranges and arrays whole.
     pub(crate) fn arg(&self, expr: &Expr) -> Arg<'a> {
-        match self.area(expr) {
-            None => Arg::Scalar(self.scalar(expr)),
-            Some(area) => area
-                .and_then(|area| self.range(area))
-                .unwrap_or_else(|e| Arg::Scalar(Value::Error(e))),
+        let error = |e: ErrorKind| Arg::Scalar(Value::Error(e));
+        match expr {
+            Expr::Unary(op, a) => self
+                .deeper(OPERATOR_COST, || self.unary(*op, a))
+                .unwrap_or(error(ErrorKind::Value)),
+            Expr::Binary(..) => self
+                .deeper(OPERATOR_COST, || self.operations(expr))
+                .unwrap_or(error(ErrorKind::Value)),
+            Expr::Name(name) => match self.bound(name) {
+                Some(Bound::Cells(area)) => self.range(area).unwrap_or_else(error),
+                Some(Bound::Value(value)) => value,
+                Some(Bound::Omitted) => Arg::Scalar(Value::Empty),
+                Some(Bound::Function(_)) => error(ErrorKind::Value),
+                None => error(ErrorKind::Name),
+            },
+            Expr::Array(values, cols) => match self.room(values.len(), 1) {
+                Ok(()) => self.array(values.iter().map(|v| self.copied(v)).collect(), *cols),
+                Err(e) => error(e),
+            },
+            Expr::Call(name, args) => match functions::function(name) {
+                None => error(ErrorKind::Name),
+                Some(f) => match f.cells.and_then(|cells| self.cells_of(cells, args)) {
+                    Some(area) => area.and_then(|area| self.range(area)).unwrap_or_else(error),
+                    None => self
+                        .deeper(NESTING_COST, || self.call(f, args))
+                        .unwrap_or(error(ErrorKind::Value)),
+                },
+            },
+            Expr::Range(..)
+            | Expr::Header(_)
+            | Expr::Spilled(_)
+            | Expr::Between(..)
+            | Expr::Cell(_) => match self.area(expr) {
+                Some(area) => area.and_then(|area| self.range(area)).unwrap_or_else(error),
+                None => error(ErrorKind::Value),
+            },
+            // Several references are an argument only of the functions
+            // that say so.
+            Expr::List(_) => error(ErrorKind::Value),
+            Expr::Omitted | Expr::Number(_) | Expr::Text(_) | Expr::Bool(_) | Expr::Error(_) => {
+                Arg::Scalar(self.scalar(expr))
+            }
         }
     }
 
-    /// One value: a range of one cell gives that cell.
+    /// One value. A function that asks for the value of a list is computed
+    /// again for each of its values.
     pub(crate) fn scalar(&self, expr: &Expr) -> Value {
         match expr {
-            Expr::Number(n) => Value::Number(*n),
-            Expr::Text(t) => Value::Text(t.clone()),
-            Expr::Bool(b) => Value::Bool(*b),
-            Expr::Error(e) => Value::Error(*e),
-            Expr::Omitted => Value::Empty,
-            Expr::Cell(c) => self.cell(*c),
-            Expr::Range(..) | Expr::Header(_) => match self.arg(expr) {
-                Arg::Scalar(v) => v,
-                Arg::Range { values, .. } => match values.as_slice() {
-                    [one] => (*one).clone(),
-                    _ => Value::Error(ErrorKind::Value),
-                },
-            },
-            Expr::Unary(op, a) => {
-                let v = self.scalar(a);
-                let n = match self.number_of(&v) {
-                    Ok(n) => n,
-                    Err(e) => return Value::Error(e),
-                };
-                match op {
-                    UnaryOp::Negate => match v {
-                        Value::Duration(_) => Value::Duration(-n),
-                        _ => Value::Number(-n),
-                    },
-                    UnaryOp::Plus => v,
-                    UnaryOp::Percent => Value::Number(n / 100.0),
-                }
-            }
-            Expr::Binary(op @ (BinaryOp::Equal | BinaryOp::NotEqual), a, b)
-                if let Some(is) = functions::compared_by_expression(self, a, b) =>
-            {
-                match is {
-                    Ok(is) => Value::Bool(is == (*op == BinaryOp::Equal)),
-                    Err(e) => Value::Error(e),
-                }
-            }
-            Expr::Binary(op, a, b) => self.binary(*op, &self.scalar(a), &self.scalar(b)),
-            Expr::Call(name, args) => match functions::function(name) {
-                Some(f) => match (f.run)(self, args) {
-                    Value::Text(t) if !self.context.spend_done(t.len() as u64) => {
-                        Value::Error(ErrorKind::Value)
-                    }
-                    v => v,
-                },
-                None => Value::Error(ErrorKind::Name),
-            },
+            Expr::Number(n) => return Value::Number(*n),
+            Expr::Text(t) => return Value::Text(t.clone()),
+            Expr::Bool(b) => return Value::Bool(*b),
+            Expr::Error(e) => return Value::Error(*e),
+            Expr::Omitted => return Value::Empty,
+            Expr::Cell(c) => return self.cell(*c),
+            _ => {}
         }
+        if !self.context.spend(1) {
+            return Value::Error(ErrorKind::Value);
+        }
+        let known = self.frames.borrow().last().and_then(|frame| {
+            let arg = frame.args.get(&std::ptr::from_ref(expr))?;
+            Some(self.copied(arg.beside(frame.at.0, frame.at.1)))
+        });
+        if let Some(value) = known {
+            return value;
+        }
+        let arg = self.arg(expr);
+        let one = arg.is_one();
+        let mut frames = self.frames.borrow_mut();
+        let Some(frame) = frames.last_mut() else {
+            return if one {
+                self.copied(arg.at(0, 0))
+            } else {
+                Value::Error(ErrorKind::Value)
+            };
+        };
+        if !one {
+            let (rows, cols) = arg.shape();
+            let (r, c) = frame.shape.unwrap_or((1, 1));
+            frame.shape = Some((rows.max(r), cols.max(c)));
+        }
+        let value = self.copied(arg.beside(frame.at.0, frame.at.1));
+        if frame.shape.is_some() {
+            frame.args.insert(std::ptr::from_ref(expr), arg);
+        }
+        value
+    }
+
+    /// Computes a function, once or for each value of the lists that it is
+    /// given in place of values.
+    fn call(&self, f: &functions::FunctionInfo, args: &[Expr]) -> Arg<'a> {
+        if !self.context.spend(CALL_COST) {
+            return Arg::Scalar(Value::Error(ErrorKind::Value));
+        }
+        self.frames.borrow_mut().push(Frame::default());
+        let mut out = self.run(f, args);
+        let shape = || self.frames.borrow().last().and_then(|frame| frame.shape);
+        let mut done = None;
+        // An argument asked for only by one of the values may be a longer
+        // list than the others.
+        while let Some((rows, cols)) = shape().filter(|s| Some(*s) != done) {
+            if let Err(e) = self.room(rows, cols) {
+                out = Arg::Scalar(Value::Error(e));
+                break;
+            }
+            let mut values = Vec::with_capacity(rows * cols);
+            for i in 0..rows * cols {
+                if let Some(frame) = self.frames.borrow_mut().last_mut() {
+                    frame.at = (i / cols, i % cols);
+                }
+                values.push(match self.run(f, args) {
+                    Arg::Scalar(v) => v,
+                    many => self.copied(many.at(0, 0)),
+                });
+            }
+            out = self.array(values, cols);
+            done = Some((rows, cols));
+        }
+        self.frames.borrow_mut().pop();
+        out
+    }
+
+    fn run(&self, f: &functions::FunctionInfo, args: &[Expr]) -> Arg<'a> {
+        if !self.context.spend(CALL_COST) {
+            return Arg::Scalar(Value::Error(ErrorKind::Value));
+        }
+        match f.run {
+            functions::Run::Value(run) => Arg::Scalar(match run(self, args) {
+                Value::Text(t) if !self.context.spend_done(t.len() as u64) => {
+                    Value::Error(ErrorKind::Value)
+                }
+                v => v,
+            }),
+            functions::Run::Array(run) => run(self, args),
+        }
+    }
+
+    /// What an operator is put to: a cell is one value.
+    fn operand(&self, expr: &Expr) -> Arg<'a> {
+        match expr {
+            Expr::Cell(c) => Arg::Scalar(self.cell(*c)),
+            _ => self.arg(expr),
+        }
+    }
+
+    /// An operator put to each pair of values of two lists.
+    pub(crate) fn each(
+        &self,
+        a: &Arg<'a>,
+        b: &Arg<'a>,
+        f: impl Fn(&Value, &Value) -> Value,
+    ) -> Arg<'a> {
+        if a.is_one() && b.is_one() {
+            return Arg::Scalar(f(a.at(0, 0), b.at(0, 0)));
+        }
+        let (x, y) = (a.shape(), b.shape());
+        let (rows, cols) = (x.0.max(y.0), x.1.max(y.1));
+        if let Err(e) = self.room(rows, cols) {
+            return Arg::Scalar(Value::Error(e));
+        }
+        let places = (0..rows * cols).map(|i| (i / cols, i % cols));
+        let values = places.map(|(r, c)| f(a.beside(r, c), b.beside(r, c)));
+        self.array(values.collect(), cols)
+    }
+
+    fn unary(&self, op: UnaryOp, a: &Expr) -> Arg<'a> {
+        if op == UnaryOp::Single {
+            return Arg::Scalar(self.single(a));
+        }
+        let of = |v: &Value| {
+            let n = match self.number_of(v) {
+                Ok(n) => n,
+                Err(e) => return Value::Error(e),
+            };
+            match (op, v) {
+                (UnaryOp::Negate, Value::Duration(_)) => Value::Duration(-n),
+                (UnaryOp::Negate, _) => Value::Number(-n),
+                (UnaryOp::Percent, _) => Value::Number(n / 100.0),
+                _ => self.copied(v),
+            }
+        };
+        self.each(&self.operand(a), &Arg::Scalar(Value::Empty), |v, _| of(v))
+    }
+
+    /// The value of `@x`: that of the cell of a range in the row or in the
+    /// column of the formula, or the first one of an array.
+    fn single(&self, x: &Expr) -> Value {
+        match self.area(x) {
+            None => self.copied(self.arg(x).at(0, 0)),
+            Some(Err(e)) => Value::Error(e),
+            Some(Ok(area)) => {
+                let cell = self.context.here().and_then(|here| area.beside(here));
+                cell.map_or(Value::Error(ErrorKind::Value), |c| self.cell(c))
+            }
+        }
+    }
+
+    /// A chain of operators, as `A1+A2+A3`, from its first one on: each is
+    /// put to what those before it give, and not from inside them.
+    fn operations(&self, expr: &Expr) -> Arg<'a> {
+        let mut chain = Vec::new();
+        let mut first = expr;
+        while let Expr::Binary(op, a, b) = first {
+            chain.push((*op, a, b));
+            first = a;
+        }
+        let mut out = None;
+        while let Some((op, a, b)) = chain.pop() {
+            out = Some(self.operation(op, a, out, b));
+        }
+        out.unwrap_or(Arg::Scalar(Value::Empty))
+    }
+
+    /// An operator put to two parts, the first one computed before when it
+    /// is a chain of operators.
+    fn operation(&self, op: BinaryOp, a: &Expr, before: Option<Arg<'a>>, b: &Expr) -> Arg<'a> {
+        if matches!(op, BinaryOp::Equal | BinaryOp::NotEqual) {
+            // What a regular expression of REGEX, on one side, finds in the
+            // values on the other.
+            let found = match functions::expression(self, b) {
+                Some(expression) => Some((expression, Some(a))),
+                None if before.is_none() => functions::expression(self, a).map(|x| (x, None)),
+                None => None,
+            };
+            if let Some((expression, first)) = found {
+                let values = match first {
+                    Some(a) => before.unwrap_or_else(|| self.operand(a)),
+                    None => self.operand(b),
+                };
+                return match expression {
+                    Err(e) => Arg::Scalar(Value::Error(e)),
+                    Ok(expression) => self.each(&values, &Arg::Scalar(Value::Empty), |v, _| {
+                        let is = self.text_of(v).and_then(|t| expression.is_in(self, &t));
+                        let met = |is| Value::Bool(is == (op == BinaryOp::Equal));
+                        is.map_or_else(Value::Error, met)
+                    }),
+                };
+            }
+        }
+        let (a, b) = (before.unwrap_or_else(|| self.operand(a)), self.operand(b));
+        self.each(&a, &b, |a, b| self.binary(op, a, b))
+    }
+
+    /// What a name stands for here.
+    pub(crate) fn bound(&self, name: &str) -> Option<Bound<'a>> {
+        let name = name.to_lowercase();
+        let names = self.names.borrow();
+        let mut known = self.known.get();
+        let mut steps = 0;
+        while let Some(binding) = known.checked_sub(1).and_then(|i| names.get(i)) {
+            steps += 1;
+            if binding.name == name {
+                let len = match &binding.bound {
+                    Bound::Value(Arg::Scalar(Value::Text(t))) => t.len() as u64,
+                    _ => 0,
+                };
+                if !self.context.spend_done(1 + steps / 16 + len) {
+                    return Some(Bound::Value(Arg::Scalar(Value::Error(ErrorKind::Value))));
+                }
+                return Some(binding.bound.clone());
+            }
+            known = binding.before;
+        }
+        None
+    }
+
+    /// Gives a name to a value, up to the end of the [`Eval::within`]
+    /// around it.
+    pub(crate) fn bind(&self, name: &Expr, bound: Bound<'a>) -> Result<(), ErrorKind> {
+        let Expr::Name(name) = name else {
+            return Err(ErrorKind::Name);
+        };
+        let mut names = self.names.borrow_mut();
+        names.push(Binding {
+            name: name.to_lowercase(),
+            bound,
+            before: self.known.get(),
+        });
+        self.known.set(names.len());
+        Ok(())
+    }
+
+    /// Computes a part whose names are of no use after it.
+    pub(crate) fn within<T>(&self, part: impl FnOnce() -> T) -> T {
+        let known = self.known.get();
+        let len = self.names.borrow().len();
+        let out = part();
+        self.names.borrow_mut().truncate(len);
+        self.known.set(known);
+        out
+    }
+
+    /// What a name that LET gives stands for: the cells of a reference, a
+    /// function of LAMBDA or a value.
+    pub(crate) fn meaning(&self, expr: &Expr) -> Result<Bound<'a>, ErrorKind> {
+        if let Some(lambda) = self.lambda(expr) {
+            return Ok(Bound::Function(lambda?));
+        }
+        Ok(match self.area(expr) {
+            Some(area) => Bound::Cells(area?),
+            None => Bound::Value(self.arg(expr)),
+        })
+    }
+
+    /// The function that an argument is; none for any other argument.
+    pub(crate) fn lambda(&self, expr: &Expr) -> Option<Result<Lambda, ErrorKind>> {
+        match expr {
+            // As in Numbers, one is not made inside another.
+            Expr::Call(name, parts) if name == "LAMBDA" => {
+                let refused = self.in_lambda.get() || parts.is_empty();
+                Some(if refused {
+                    Err(ErrorKind::Value)
+                } else {
+                    Ok(Lambda {
+                        parts: parts.as_slice().into(),
+                        known: self.known.get(),
+                    })
+                })
+            }
+            Expr::Name(name) => match self.bound(name) {
+                Some(Bound::Function(lambda)) => Some(Ok(lambda)),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    /// Computes a function of LAMBDA with values for its parameters; one
+    /// that is left out is [`Bound::Omitted`].
+    pub(crate) fn apply(&self, lambda: &Lambda, values: Vec<Bound<'a>>) -> Arg<'a> {
+        let error = |e: ErrorKind| Arg::Scalar(Value::Error(e));
+        let Some((body, names)) = lambda.parts.split_last() else {
+            return error(ErrorKind::Value);
+        };
+        if values.len() > names.len() || !self.context.spend(CALL_COST * 6) {
+            return error(ErrorKind::Value);
+        }
+        let known = self.known.get();
+        let len = self.names.borrow().len();
+        self.known.set(lambda.known);
+        let mut values = values.into_iter();
+        let bound: Result<(), ErrorKind> = names
+            .iter()
+            .try_for_each(|name| self.bind(name, values.next().unwrap_or(Bound::Omitted)));
+        let in_lambda = self.in_lambda.replace(true);
+        let out = match bound {
+            Ok(()) => self.deeper(NESTING_COST, || self.arg(body)),
+            Err(e) => Some(error(e)),
+        };
+        self.in_lambda.set(in_lambda);
+        self.names.borrow_mut().truncate(len);
+        self.known.set(known);
+        out.unwrap_or(error(ErrorKind::Value))
     }
 
     fn binary(&self, op: BinaryOp, a: &Value, b: &Value) -> Value {
@@ -817,6 +1442,8 @@ pub(crate) mod tests {
 
     pub(crate) fn run(sheet: &Sheet, text: &str) -> Value {
         evaluate(&Formula::parse(text).unwrap(), sheet)
+            .first()
+            .clone()
     }
 
     #[test]

@@ -5,11 +5,11 @@
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::hash_map::RandomState;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ops::Range;
 use std::sync::OnceLock;
 
-use desk_formula::{CellRef, Context, ErrorKind, Expr, Formula, Memo, Value};
+use desk_formula::{Axis, CellRef, Computed, Context, ErrorKind, Expr, Formula, Memo, Value};
 
 use crate::cell::{CellText, Content};
 use crate::conditional::{self, RuleStyle};
@@ -22,6 +22,11 @@ pub struct Values {
     cols: u32,
     values: Vec<Value>,
     now: f64,
+    /// The rows and columns that each formula fills when it computes an
+    /// array: one of each for a formula that gives one value of it.
+    arrays: BTreeMap<(u32, u32), (u32, u32)>,
+    /// The addresses that HYPERLINK gives to the cells.
+    links: BTreeMap<(u32, u32), String>,
 }
 
 impl Values {
@@ -34,6 +39,17 @@ impl Values {
         self.values
             .get(row as usize * self.cols as usize + col as usize)
             .unwrap_or(&EMPTY)
+    }
+
+    /// The rows and columns of the cells that the formula of a cell fills;
+    /// none for a formula that computes no array.
+    pub fn array(&self, row: u32, col: u32) -> Option<(u32, u32)> {
+        self.arrays.get(&(row, col)).copied()
+    }
+
+    /// The address that the formula of a cell makes a link to.
+    pub fn link(&self, row: u32, col: u32) -> Option<&str> {
+        self.links.get(&(row, col)).map(String::as_str)
     }
 }
 
@@ -128,7 +144,20 @@ impl Drop for WorkScope {
 const MAX_RANGE_CELLS: u64 = 1_000_000;
 
 /// The functions that read where their cell or range is, not its values.
-const POSITION_FUNCTIONS: [&str; 4] = ["ROW", "COLUMN", "ROWS", "COLUMNS"];
+const POSITION_FUNCTIONS: [&str; 8] = [
+    "AREAS",
+    "COLUMN",
+    "COLUMNS",
+    "FORMULATEXT",
+    "OFFSET",
+    "REFERENCE.NAME",
+    "ROW",
+    "ROWS",
+];
+
+/// How many times a table is computed to find the cells that its formulas
+/// fill before those that still change are refused.
+const MAX_PASSES: usize = 8;
 
 /// The formula cells of a table not computed yet, by column. A formula
 /// asks for those in the ranges it reads, and a running total reads the
@@ -140,8 +169,11 @@ struct Pending {
 }
 
 impl Pending {
-    fn new<T: CellText>(table: &Table<T>) -> Self {
-        let is_formula = |r, c| matches!(table.cell(r, c).content, Content::Formula(_));
+    fn new<T: CellText>(table: &Table<T>, spills: &Spills) -> Self {
+        let is_formula = |r, c| {
+            matches!(table.cell(r, c).content, Content::Formula(_))
+                || spills.filled.contains_key(&(r, c))
+        };
         let column = |c| {
             (0..table.rows())
                 .map(|r| if is_formula(r, c) { r } else { r + 1 })
@@ -176,13 +208,74 @@ impl Pending {
     }
 }
 
+/// The cells that the formulas of a table fill with their arrays, as found
+/// when it was computed before: what reads one waits for its formula.
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Spills {
+    /// The rows and columns that each formula fills, its own cell among
+    /// them.
+    granted: HashMap<(u32, u32), (u32, u32)>,
+    /// The formula that fills each cell.
+    filled: HashMap<(u32, u32), (u32, u32)>,
+    /// The formulas with no room: a cell on their way has something, or
+    /// the table ends.
+    refused: HashSet<(u32, u32)>,
+    /// The formulas that depend on the cells that they fill.
+    circular: HashSet<(u32, u32)>,
+}
+
+impl Spills {
+    /// Gives the cells that the formulas ask for: to the first of them
+    /// when two ask for one.
+    fn of<T: CellText>(
+        table: &Table<T>,
+        wanted: &BTreeMap<(u32, u32), (u32, u32)>,
+        circular: HashSet<(u32, u32)>,
+    ) -> Self {
+        let mut out = Self {
+            circular,
+            ..Self::default()
+        };
+        for (&(row, col), &(rows, cols)) in wanted {
+            if (rows, cols) == (1, 1) || out.circular.contains(&(row, col)) {
+                continue;
+            }
+            let fits = rows <= table.rows() - row && cols <= table.cols() - col;
+            let cells = || {
+                let rows = row..row.saturating_add(rows);
+                rows.flat_map(move |r| (col..col.saturating_add(cols)).map(move |c| (r, c)))
+            };
+            let free = |(r, c): (u32, u32)| {
+                let own = (r, c) == (row, col);
+                let span = table.span(r, c);
+                let alone = (span.rows, span.cols) == (1, 1) && !table.is_covered(r, c);
+                let empty = matches!(table.cell(r, c).content, Content::Empty);
+                alone && (own || empty) && !out.filled.contains_key(&(r, c))
+            };
+            if fits && cells().all(free) {
+                out.granted.insert((row, col), (rows, cols));
+                let filled = cells().filter(|at| *at != (row, col));
+                out.filled.extend(filled.map(|at| (at, (row, col))));
+            } else {
+                out.refused.insert((row, col));
+            }
+        }
+        out
+    }
+}
+
 struct Evaluator<'a, T> {
     table: &'a Table<T>,
+    spills: &'a Spills,
+    /// The rows and columns that the formulas ask for.
+    wanted: RefCell<BTreeMap<(u32, u32), (u32, u32)>>,
+    links: RefCell<BTreeMap<(u32, u32), String>>,
+    /// The formula cells that the one being computed read and that are not
+    /// computed: functions such as OFFSET say only then what they read.
+    needed: RefCell<Vec<(u32, u32)>>,
     /// The values computed, by rows.
     values: Vec<OnceCell<Value>>,
     pending: RefCell<Pending>,
-    /// The formula cells being computed.
-    visiting: RefCell<HashSet<(u32, u32)>>,
     /// The formula cell being computed.
     here: std::cell::Cell<Option<CellRef>>,
     memo: Memo,
@@ -190,8 +283,10 @@ struct Evaluator<'a, T> {
     locale: &'a Locale,
     /// The cells whose formula has a subtotal, once one was asked for.
     subtotals: OnceCell<HashSet<(u32, u32)>>,
-    /// Where the numbers by chance are, once one was asked for.
-    random: std::cell::Cell<Option<u64>>,
+    /// What the numbers by chance start from, once one was asked for.
+    random: OnceCell<u64>,
+    /// How many of them the formula being computed took.
+    randoms: std::cell::Cell<u64>,
     /// What is left of [`MAX_WORK`].
     work_left: std::cell::Cell<u64>,
 }
@@ -242,7 +337,7 @@ impl<T: CellText> Evaluator<'_, T> {
             }
         };
         match expr {
-            Expr::Cell(a) => rect(*a, *a),
+            Expr::Cell(a) | Expr::Spilled(a) => rect(*a, *a),
             Expr::Range(a, b) => rect(*a, *b),
             Expr::Header(name) => {
                 if self.spend(self.header_cost())
@@ -252,23 +347,33 @@ impl<T: CellText> Evaluator<'_, T> {
                 }
             }
             Expr::Unary(_, e) => self.dependencies(e, out),
-            Expr::Binary(_, a, b) => {
+            Expr::Binary(_, a, b) | Expr::Between(a, b) => {
                 self.dependencies(a, out);
                 self.dependencies(b, out);
             }
             // The place of a cell or a range is not its value: =ROW(A2)
             // in A2 is not circular.
-            Expr::Call(name, args)
-                if POSITION_FUNCTIONS.contains(&name.as_str())
-                    && args
-                        .iter()
-                        .all(|a| matches!(a, Expr::Cell(_) | Expr::Range(..))) => {}
-            Expr::Call(_, args) => {
-                for a in args {
+            Expr::Call(name, args) => {
+                let by_place = POSITION_FUNCTIONS.contains(&name.as_str());
+                let read = |a: &&Expr| {
+                    !by_place || !matches!(a, Expr::Cell(_) | Expr::Range(..) | Expr::Header(_))
+                };
+                for a in args.iter().filter(read) {
                     self.dependencies(a, out);
                 }
             }
-            Expr::Omitted | Expr::Number(_) | Expr::Text(_) | Expr::Bool(_) | Expr::Error(_) => {}
+            Expr::List(parts) => {
+                for part in parts {
+                    self.dependencies(part, out);
+                }
+            }
+            Expr::Omitted
+            | Expr::Number(_)
+            | Expr::Text(_)
+            | Expr::Bool(_)
+            | Expr::Error(_)
+            | Expr::Array(..)
+            | Expr::Name(_) => {}
         }
     }
 
@@ -291,8 +396,18 @@ impl<T: CellText> Evaluator<'_, T> {
                         // cycle.
                         let start = path.iter().rposition(|&p| p == (r, c)).unwrap_or(0);
                         for &(r, c) in path.get(start..).unwrap_or_default() {
-                            self.computed(r, c, Value::Error(ErrorKind::Circular));
+                            self.failed(r, c, ErrorKind::Circular);
                         }
+                        continue;
+                    }
+                    // The value of a cell that a formula fills is computed
+                    // with it.
+                    if let Some(&(row, col)) = self.spills.filled.get(&(r, c)) {
+                        steps.push(Step::Enter(row, col));
+                        continue;
+                    }
+                    if self.spills.circular.contains(&(r, c)) {
+                        self.failed(r, c, ErrorKind::Circular);
                         continue;
                     }
                     let formula = match &self.table.cell(r, c).content {
@@ -314,28 +429,73 @@ impl<T: CellText> Evaluator<'_, T> {
                     if !self.pending.borrow().holds(r, c) {
                         continue;
                     }
-                    self.visiting.borrow_mut().insert((r, c));
-                    let before = self.here.replace(Some(CellRef::new(c, r)));
-                    let v = match formula {
-                        // With the work spent, a formula is not computed:
-                        // what it refers to may not have been prepared, and
-                        // computing it would recurse.
-                        _ if self.work_left.get() == 0 => Value::Error(ErrorKind::Value),
-                        Some(f) => desk_formula::evaluate(&f, self),
-                        None => Value::Error(ErrorKind::Syntax),
+                    let Some(formula) = formula else {
+                        self.failed(r, c, ErrorKind::Syntax);
+                        continue;
                     };
-                    self.here.set(before);
-                    self.visiting.borrow_mut().remove(&(r, c));
-                    self.computed(r, c, v);
+                    // With the work spent, a formula is not computed: what
+                    // it refers to may not have been either.
+                    if self.work_left.get() == 0 {
+                        self.failed(r, c, ErrorKind::Value);
+                        continue;
+                    }
+                    self.here.set(Some(CellRef::new(c, r)));
+                    self.randoms.set(0);
+                    let computed = desk_formula::evaluate(&formula, self);
+                    let needed = self.needed.take();
+                    if needed.is_empty() || self.work_left.get() == 0 {
+                        self.computed(r, c, computed);
+                        continue;
+                    }
+                    // Again, once what it read is computed.
+                    path.push((r, c));
+                    on_path.insert((r, c));
+                    steps.push(Step::Leave(r, c, Some(formula)));
+                    steps.extend(needed.into_iter().map(|(r, c)| Step::Enter(r, c)));
                 }
             }
         }
     }
 
-    /// Keeps the value of a formula cell.
-    fn computed(&self, row: u32, col: u32, value: Value) {
-        let _ = self.values[self.index(row, col)].set(value);
-        self.pending.borrow_mut().done(row, col);
+    /// Keeps an error as what the formula of a cell gives.
+    fn failed(&self, row: u32, col: u32, error: ErrorKind) {
+        self.computed(row, col, Computed::one(Value::Error(error)));
+    }
+
+    /// Keeps what the formula of a cell gives, in the cells that it fills.
+    fn computed(&self, row: u32, col: u32, computed: Computed) {
+        let shape = computed.shape();
+        let (rows, cols) = (shape.0 as u32, shape.1 as u32);
+        if computed.arrays {
+            self.wanted.borrow_mut().insert((row, col), (rows, cols));
+        }
+        let mut pending = self.pending.borrow_mut();
+        let mut keep = |r: u32, c: u32, value: Value| {
+            let _ = self.values[self.index(r, c)].set(value);
+            pending.done(r, c);
+        };
+        let refused = self.spills.refused.contains(&(row, col)) && (rows, cols) != (1, 1);
+        // The cells found before, that others wait for: when the array has
+        // another shape now, the table is computed again.
+        if let Some(&(height, width)) = self.spills.granted.get(&(row, col)) {
+            for r in 0..height {
+                for c in (0..width).filter(|c| (r, *c) != (0, 0)) {
+                    let i = r as usize * shape.1 + c as usize;
+                    let inside = c < cols && !refused;
+                    let value = computed.values.get(i).filter(|_| inside);
+                    keep(row + r, col + c, value.cloned().unwrap_or_default());
+                }
+            }
+        }
+        keep(
+            row,
+            col,
+            if refused {
+                Value::Error(ErrorKind::Spill)
+            } else {
+                computed.values.into_iter().next().unwrap_or_default()
+            },
+        );
     }
 
     fn index(&self, row: u32, col: u32) -> usize {
@@ -350,20 +510,18 @@ impl<T: CellText> Evaluator<'_, T> {
         if let Some(v) = slot.get() {
             return v;
         }
+        // One that waits for its formula, or for the formula that fills it.
+        if self.pending.borrow().holds(row, col) {
+            self.needed.borrow_mut().push((row, col));
+            return &Value::Empty;
+        }
         let v = match &self.table.cell(row, col).content {
-            Content::Empty => Value::Empty,
+            Content::Empty | Content::Formula(_) => Value::Empty,
             Content::Text(t) => Value::Text(t.plain()),
             Content::Number(n) => Value::Number(n.0),
             Content::Bool(b) => Value::Bool(*b),
             Content::Date(d) => Value::Date(d.0),
             Content::Duration(d) => Value::Duration(d.0),
-            Content::Formula(_) => {
-                if self.visiting.borrow().contains(&(row, col)) {
-                    return &Value::Error(ErrorKind::Circular);
-                }
-                self.prepare(row, col);
-                return slot.get().unwrap_or(&Value::Empty);
-            }
         };
         slot.get_or_init(|| v)
     }
@@ -422,14 +580,18 @@ impl<T: CellText> Context for Evaluator<'_, T> {
         // By the cells of the table and a key of this run: the same until
         // a cell changes, whatever draws or saves the table.
         static KEYS: OnceLock<RandomState> = OnceLock::new();
-        let state = self
+        let table = self
             .random
-            .get()
-            .unwrap_or_else(|| self.table.fingerprint(KEYS.get_or_init(RandomState::new)));
-        self.random
-            .set(Some(state.wrapping_add(0x9E37_79B9_7F4A_7C15)));
+            .get_or_init(|| self.table.fingerprint(KEYS.get_or_init(RandomState::new)));
+        // By the cell too, so that they do not go by the order in which the
+        // cells are computed.
+        let here = self.here.get().map_or(0, |at| {
+            (u64::from(at.row) << 32 | u64::from(at.col)).wrapping_mul(0xFF51_AFD7_ED55_8CCD)
+        });
+        let taken = self.randoms.get();
+        self.randoms.set(taken + 1);
         // The SplitMix64 generator, and the 53 bits that a number holds.
-        let mut n = state;
+        let mut n = (table ^ here).wrapping_add(taken.wrapping_mul(0x9E37_79B9_7F4A_7C15));
         n = (n ^ (n >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
         n = (n ^ (n >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
         ((n ^ (n >> 31)) >> 11) as f64 / (1_u64 << 53) as f64
@@ -458,6 +620,51 @@ impl<T: CellText> Context for Evaluator<'_, T> {
             accounting: false,
         };
         format.show(&Value::Number(amount), self.locale).text
+    }
+
+    fn filled(&self, at: CellRef) -> Option<(u32, u32)> {
+        let inside = at.row < self.table.rows() && at.col < self.table.cols();
+        let is_formula =
+            inside && matches!(self.table.cell(at.row, at.col).content, Content::Formula(_));
+        let granted = self.spills.granted.get(&(at.row, at.col)).copied();
+        is_formula.then(|| granted.unwrap_or((1, 1)))
+    }
+
+    fn formula(&self, at: CellRef) -> Option<String> {
+        if at.row >= self.table.rows() || at.col >= self.table.cols() {
+            return None;
+        }
+        match &self.table.cell(at.row, at.col).content {
+            Content::Formula(f) => Some(f.clone()),
+            _ => None,
+        }
+    }
+
+    fn header_names(&self, axis: Axis, index: u32) -> Vec<String> {
+        let t = self.table;
+        let name = |r: u32, c: u32| header_text(t, r, c).filter(|n| !n.is_empty());
+        match axis {
+            Axis::Columns if index < t.cols() => (0..t.header_rows())
+                .rev()
+                .filter_map(|r| name(r, index))
+                .collect(),
+            Axis::Rows if index < t.rows() => (0..t.header_cols())
+                .rev()
+                .filter_map(|c| name(index, c))
+                .collect(),
+            _ => Vec::new(),
+        }
+    }
+
+    fn table_name(&self) -> String {
+        self.table.name.clone()
+    }
+
+    fn link(&self, address: &str) {
+        if let Some(here) = self.here.get() {
+            let at = (here.row, here.col);
+            self.links.borrow_mut().insert(at, address.to_owned());
+        }
     }
 
     fn memo(&self) -> Option<&Memo> {
@@ -496,16 +703,21 @@ impl<T: CellText> Context for Evaluator<'_, T> {
     }
 }
 
+/// The name that a header cell gives.
+fn header_text<T: CellText>(table: &Table<T>, row: u32, col: u32) -> Option<String> {
+    match &table.cell(row, col).content {
+        Content::Text(t) => Some(t.plain().trim().to_owned()),
+        Content::Number(n) => Value::Number(n.0).to_text().ok(),
+        _ => None,
+    }
+}
+
 /// The body cells that the text of a header names: the column under a
 /// header of a header row, or the row beside a header of a header column
 /// (TAB-12).
 pub fn header_range<T: CellText>(table: &Table<T>, name: &str) -> Option<(CellRef, CellRef)> {
     let wanted = name.trim().to_lowercase();
-    let text = |r: u32, c: u32| match &table.cell(r, c).content {
-        Content::Text(t) => Some(t.plain().trim().to_lowercase()),
-        Content::Number(n) => Some(desk_formula::Value::Number(n.0).to_text().ok()?),
-        _ => None,
-    };
+    let text = |r: u32, c: u32| Some(header_text(table, r, c)?.to_lowercase());
     let (start, end) = (table.body_start(), table.body_end());
     for r in 0..table.header_rows() {
         for c in 0..table.cols() {
@@ -580,32 +792,82 @@ impl<T: CellText> Table<T> {
 
     /// [`Table::values_within`], with the work spent.
     fn values_spent(&self, now: f64, locale: &Locale, work: u64) -> (Values, u64) {
-        let eval = Evaluator {
-            table: self,
-            values: vec![OnceCell::new(); self.rows() as usize * self.cols() as usize],
-            pending: RefCell::new(Pending::new(self)),
-            visiting: RefCell::default(),
-            here: std::cell::Cell::new(None),
-            memo: Memo::default(),
-            now,
-            locale,
-            subtotals: OnceCell::new(),
-            random: std::cell::Cell::new(None),
-            work_left: std::cell::Cell::new(work),
-        };
-        for r in 0..self.rows() {
-            for c in 0..self.cols() {
-                eval.value(r, c);
+        let mut spills = Spills::default();
+        let mut work_left = work;
+        // The table is computed again while the cells that its formulas fill
+        // change, as others may read them. A table with no arrays is
+        // computed once.
+        let mut pass = 0;
+        loop {
+            let eval = Evaluator {
+                table: self,
+                spills: &spills,
+                wanted: RefCell::default(),
+                links: RefCell::default(),
+                needed: RefCell::default(),
+                values: vec![OnceCell::new(); self.rows() as usize * self.cols() as usize],
+                pending: RefCell::new(Pending::new(self, &spills)),
+                here: std::cell::Cell::new(None),
+                memo: Memo::default(),
+                now,
+                locale,
+                subtotals: OnceCell::new(),
+                random: OnceCell::new(),
+                randoms: std::cell::Cell::new(0),
+                work_left: std::cell::Cell::new(work_left),
+            };
+            for r in 0..self.rows() {
+                for c in 0..self.cols() {
+                    if eval.pending.borrow().holds(r, c) {
+                        eval.prepare(r, c);
+                    }
+                    eval.value(r, c);
+                }
             }
+            work_left = eval.work_left.get();
+            let wanted = eval.wanted.into_inner();
+            let mut circular = spills.circular.clone();
+            let is_circular = |at: &(u32, u32)| {
+                let value = eval
+                    .values
+                    .get(at.0 as usize * self.cols() as usize + at.1 as usize);
+                value.and_then(OnceCell::get) == Some(&Value::Error(ErrorKind::Circular))
+            };
+            circular.extend(spills.granted.keys().filter(|at| is_circular(at)));
+            // What does not settle depends on the cells that it fills.
+            if pass >= MAX_PASSES {
+                let changed = |at: &(u32, u32), shape: &(u32, u32)| {
+                    pass >= 2 * MAX_PASSES || spills.granted.get(at) != Some(shape)
+                };
+                let many = wanted.iter().filter(|(_, shape)| **shape != (1, 1));
+                circular.extend(
+                    many.filter(|(at, shape)| changed(at, shape))
+                        .map(|(at, _)| *at),
+                );
+            }
+            let next = Spills::of(self, &wanted, circular);
+            if next != spills {
+                spills = next;
+                pass += 1;
+                continue;
+            }
+            let arrays = wanted.into_iter().map(|(at, shape)| {
+                let granted = spills.granted.contains_key(&at);
+                (at, if granted { shape } else { (1, 1) })
+            });
+            let values = Values {
+                cols: self.cols(),
+                arrays: arrays.collect(),
+                links: eval.links.into_inner(),
+                values: eval
+                    .values
+                    .into_iter()
+                    .map(|v| v.into_inner().unwrap_or_default())
+                    .collect(),
+                now,
+            };
+            return (values, work - work_left);
         }
-        let spent = work - eval.work_left.get();
-        let values = eval.values.into_iter();
-        let values = Values {
-            cols: self.cols(),
-            values: values.map(|v| v.into_inner().unwrap_or_default()).collect(),
-            now,
-        };
-        (values, spent)
     }
 
     /// A cell as it shows: its value in its format.
@@ -613,6 +875,13 @@ impl<T: CellText> Table<T> {
         self.cell(row, col)
             .format
             .show(values.get(row, col), locale)
+    }
+
+    /// Where the text of a cell links to: to the place that it was given,
+    /// or to the one that its formula names with HYPERLINK.
+    pub fn link<'a>(&'a self, values: &'a Values, row: u32, col: u32) -> Option<&'a str> {
+        let own = self.cell(row, col).linked();
+        own.map(|link| &**link).or_else(|| values.link(row, col))
     }
 
     /// What the rules of conditional formatting of a cell change in it

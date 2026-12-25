@@ -124,7 +124,7 @@ impl Expression {
     }
 
     /// Whether a text has a match.
-    pub(super) fn is_in(&self, e: &Eval<'_>, text: &str) -> Result<bool> {
+    pub(crate) fn is_in(&self, e: &Eval<'_>, text: &str) -> Result<bool> {
         self.spend(e, text)?;
         timed(e, || self.regex.is_match(text))?.map_err(|_| ErrorKind::Value)
     }
@@ -132,7 +132,7 @@ impl Expression {
 
 /// The regular expression that an argument gives: REGEX, or several put
 /// together with `&`. None for any other argument.
-pub(super) fn expression(e: &Eval<'_>, x: &Expr) -> Option<Result<Rc<Expression>>> {
+pub(crate) fn expression(e: &Eval<'_>, x: &Expr) -> Option<Result<Rc<Expression>>> {
     /// The text of one, and whether it goes by any case.
     fn parts(e: &Eval<'_>, x: &Expr) -> Option<Result<(String, bool)>> {
         match x {
@@ -255,7 +255,7 @@ mod tests {
     #[test]
     fn t106_the_time_of_an_expression_counts_as_work() {
         let context = Limited(Cell::new(1_000_000));
-        let e = Eval { context: &context };
+        let e = Eval::new(&context);
         assert!(charge(&e, Duration::from_millis(5)).is_ok());
         assert_eq!(context.0.get(), 750_000);
         // Past what is left, nothing else runs.

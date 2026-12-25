@@ -173,7 +173,7 @@ impl Found<'_> {
                 let cells = path.filter(|_| around.is_some_and(|around| around.cells(table)));
                 for cell in &laid.cells {
                     let path = cells.map(|path| tags::cell(path, table, cell.row, cell.col));
-                    let link = table.get(cell.row, cell.col).and_then(|cell| cell.linked());
+                    let link = cell.link.as_ref();
                     let (cx, cy, cw, ch) = cell.rect;
                     for line in &cell.lines {
                         let Some(link) = link else { break };

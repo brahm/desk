@@ -609,7 +609,7 @@ impl<'a> Book<'a> {
                 let lines: Vec<String> = shown.text.split('\n').map(escape).collect();
                 let lines = lines.join("<br/>");
                 // As the links of the text, but those to a page (B-079).
-                let link = t.cell(r, c).linked();
+                let link = t.link(&values, r, c);
                 match link.filter(|l| desk_model::linked_page(l).is_none()) {
                     Some(link) => {
                         let href = escape(&self.href(link, here));

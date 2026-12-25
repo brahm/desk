@@ -981,7 +981,8 @@ fn computable(formula: &str) -> bool {
                 desk_formula::function(name).is_some() && args.iter().all(known)
             }
             Expr::Unary(_, e) => known(e),
-            Expr::Binary(_, a, b) => known(a) && known(b),
+            Expr::Binary(_, a, b) | Expr::Between(a, b) => known(a) && known(b),
+            Expr::List(parts) => parts.iter().all(known),
             _ => true,
         }
     }

@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use crate::value::{ErrorKind, formula_number};
+use crate::value::{ErrorKind, Value, formula_number};
 
 /// A cell that a formula names, by its column and row from 0.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -128,6 +128,9 @@ pub enum UnaryOp {
     Plus,
     /// `x%`, a hundredth of x.
     Percent,
+    /// `@x`, the one value of a range in the row or the column of the
+    /// formula, or the first value of an array.
+    Single,
 }
 
 /// An operator with two operands.
@@ -213,6 +216,19 @@ pub enum Expr {
     /// The text of a header cell, which names the cells of its column or
     /// row (TAB-12, TAB-32).
     Header(String),
+    /// The cells that the formula of a cell fills, `A1#`.
+    Spilled(CellRef),
+    /// The cells from one reference to another that functions give, as in
+    /// `A1:INDEX(A2:A9,3)`.
+    Between(Box<Expr>, Box<Expr>),
+    /// Several references as one argument, `(A1:A3,C1:C3)`.
+    List(Vec<Expr>),
+    /// Values written in the formula by rows, `{1,2;3,4}`, with the number
+    /// of columns.
+    Array(Vec<Value>, usize),
+    /// A name that LET or LAMBDA gives to a value, in the part of the
+    /// formula that knows it.
+    Name(String),
     /// An operator with one operand.
     Unary(UnaryOp, Box<Expr>),
     /// An operator with two operands.
@@ -257,6 +273,20 @@ pub struct Formula {
 impl Formula {
     /// Reads a formula, with or without the `=` it starts with.
     pub fn parse(text: &str) -> Result<Self, ParseError> {
+        let (formula, deepest) = Self::read(text)?;
+        // A form may nest deeper written than typed, up to three times:
+        // `@A1` is a function in a file. What would not read again there is
+        // refused now, and not when the document opens.
+        if deepest > MAX_NESTING / 4 {
+            for written in [formula.to_string(), formula.with_functions().to_string()] {
+                Self::read(&written).map_err(|e| ParseError { at: 0, ..e })?;
+            }
+        }
+        Ok(formula)
+    }
+
+    /// The formula of a text, and how deep it nests as the text writes it.
+    fn read(text: &str) -> Result<(Self, usize), ParseError> {
         let body = text.trim_start();
         let offset = text.len() - body.len();
         let body = body.strip_prefix('=').unwrap_or(body);
@@ -269,6 +299,8 @@ impl Formula {
             tokens: &tokens,
             pos: 0,
             depth: 0,
+            deepest: 0,
+            names: Vec::new(),
         };
         let expr = parser.expr(0).map_err(|mut e| {
             e.at += offset;
@@ -280,7 +312,7 @@ impl Formula {
                 message: format!("unexpected {token:?}"),
             });
         }
-        Ok(Self { expr })
+        Ok((Self { expr }, parser.deepest))
     }
 
     /// The ranges that the formula reads, single cells as ranges of one
@@ -288,7 +320,7 @@ impl Formula {
     pub fn references(&self) -> Vec<(CellRef, CellRef)> {
         let mut out = Vec::new();
         visit(&self.expr, &mut |e| match e {
-            Expr::Cell(c) => out.push((*c, *c)),
+            Expr::Cell(c) | Expr::Spilled(c) => out.push((*c, *c)),
             Expr::Range(a, b) => out.push((*a, *b)),
             _ => {}
         });
@@ -351,31 +383,88 @@ fn visit(expr: &Expr, f: &mut impl FnMut(&Expr)) {
     f(expr);
     match expr {
         Expr::Unary(_, a) => visit(a, f),
-        Expr::Binary(_, a, b) => {
+        Expr::Binary(_, a, b) | Expr::Between(a, b) => {
             visit(a, f);
             visit(b, f);
         }
-        Expr::Call(_, args) => args.iter().for_each(|a| visit(a, f)),
-        _ => {}
+        Expr::Call(_, args) | Expr::List(args) => args.iter().for_each(|a| visit(a, f)),
+        Expr::Omitted
+        | Expr::Number(_)
+        | Expr::Text(_)
+        | Expr::Bool(_)
+        | Expr::Error(_)
+        | Expr::Cell(_)
+        | Expr::Range(..)
+        | Expr::Header(_)
+        | Expr::Spilled(_)
+        | Expr::Array(..)
+        | Expr::Name(_) => {}
     }
 }
 
-fn map_refs(expr: &Expr, f: &mut impl FnMut(CellRef) -> Option<CellRef>) -> Expr {
-    match expr {
-        Expr::Cell(c) => f(*c).map_or(Expr::Error(ErrorKind::Reference), Expr::Cell),
-        Expr::Range(a, b) => match (f(*a), f(*b)) {
-            (Some(a), Some(b)) => Expr::Range(a, b),
-            _ => Expr::Error(ErrorKind::Reference),
-        },
-        Expr::Unary(op, a) => Expr::Unary(*op, Box::new(map_refs(a, f))),
-        Expr::Binary(op, a, b) => {
-            Expr::Binary(*op, Box::new(map_refs(a, f)), Box::new(map_refs(b, f)))
+/// An expression with some of its parts changed: `change` gives what stands
+/// for a part, or none to look inside it.
+pub(crate) fn map(expr: &Expr, change: &mut dyn FnMut(&Expr) -> Option<Expr>) -> Expr {
+    map_operands(expr, false, &mut |part, _| change(part))
+}
+
+/// [`map`] that also tells whether a part is what an operator takes.
+pub(crate) fn map_operands(
+    expr: &Expr,
+    mut operand: bool,
+    change: &mut dyn FnMut(&Expr, bool) -> Option<Expr>,
+) -> Expr {
+    // A chain of operators is as long as a formula: it is gone through from
+    // its first one on, and not one inside the other.
+    let mut chain = Vec::new();
+    let mut first = expr;
+    let mut out = loop {
+        if let Some(changed) = change(first, operand) {
+            break changed;
         }
-        Expr::Call(name, args) => {
-            Expr::Call(name.clone(), args.iter().map(|a| map_refs(a, f)).collect())
+        if let Expr::Binary(op, a, b) = first {
+            chain.push((*op, b));
+            first = a;
+            operand = true;
+            continue;
         }
-        other => other.clone(),
+        let mut all = |parts: &[Expr]| {
+            let parts = parts.iter();
+            parts.map(|p| map_operands(p, false, change)).collect()
+        };
+        break match first {
+            Expr::Unary(op, a) => {
+                let operand = *op != UnaryOp::Single;
+                Expr::Unary(*op, Box::new(map_operands(a, operand, change)))
+            }
+            Expr::Between(a, b) => {
+                let [a, b] = [a, b].map(|end| Box::new(map_operands(end, false, change)));
+                Expr::Between(a, b)
+            }
+            Expr::List(parts) => Expr::List(all(parts)),
+            Expr::Call(name, args) => Expr::Call(name.clone(), all(args)),
+            other => other.clone(),
+        };
+    };
+    while let Some((op, b)) = chain.pop() {
+        let b = map_operands(b, true, change);
+        out = Expr::Binary(op, Box::new(out), Box::new(b));
     }
+    out
+}
+
+/// An expression with its references moved: `#REF!` for one that is gone.
+fn map_refs(expr: &Expr, f: &mut dyn FnMut(CellRef) -> Option<CellRef>) -> Expr {
+    let gone = Expr::Error(ErrorKind::Reference);
+    map(expr, &mut |part| match part {
+        Expr::Cell(c) => Some(f(*c).map_or(gone.clone(), Expr::Cell)),
+        Expr::Spilled(c) => Some(f(*c).map_or(gone.clone(), Expr::Spilled)),
+        Expr::Range(a, b) => Some(match (f(*a), f(*b)) {
+            (Some(a), Some(b)) => Expr::Range(a, b),
+            _ => gone.clone(),
+        }),
+        _ => None,
+    })
 }
 
 /// An index after `count` rows or columns are added at `at` or deleted
@@ -403,63 +492,83 @@ fn shift_ref(r: CellRef, axis: Axis, at: u32, count: i64) -> Option<CellRef> {
 }
 
 fn shift_expr(expr: &Expr, axis: Axis, at: u32, count: i64) -> Expr {
-    match expr {
-        Expr::Cell(c) => {
-            shift_ref(*c, axis, at, count).map_or(Expr::Error(ErrorKind::Reference), Expr::Cell)
-        }
-        Expr::Range(a, b) => {
-            // The ends of a range move apart or together; a range all of
-            // whose cells are deleted becomes #REF!.
-            let index = |r: &CellRef| match axis {
-                Axis::Rows => r.row,
-                Axis::Columns => r.col,
-            };
-            let (lo, hi) = (index(a).min(index(b)), index(a).max(index(b)));
-            let new_lo = if count < 0 {
-                let end = i64::from(at) - count;
-                if i64::from(lo) >= i64::from(at) && i64::from(lo) < end {
-                    u32::try_from(i64::from(at)).ok()
+    map(expr, &mut |part| {
+        Some(match part {
+            Expr::Cell(c) => {
+                shift_ref(*c, axis, at, count).map_or(Expr::Error(ErrorKind::Reference), Expr::Cell)
+            }
+            Expr::Spilled(c) => shift_ref(*c, axis, at, count)
+                .map_or(Expr::Error(ErrorKind::Reference), Expr::Spilled),
+            Expr::Range(a, b) => {
+                // The ends of a range move apart or together; a range all of
+                // whose cells are deleted becomes #REF!.
+                let index = |r: &CellRef| match axis {
+                    Axis::Rows => r.row,
+                    Axis::Columns => r.col,
+                };
+                let (lo, hi) = (index(a).min(index(b)), index(a).max(index(b)));
+                let new_lo = if count < 0 {
+                    let end = i64::from(at) - count;
+                    if i64::from(lo) >= i64::from(at) && i64::from(lo) < end {
+                        u32::try_from(i64::from(at)).ok()
+                    } else {
+                        shift_index(lo, at, count)
+                    }
                 } else {
                     shift_index(lo, at, count)
-                }
-            } else {
-                shift_index(lo, at, count)
-            };
-            let new_hi = if count < 0 {
-                let end = i64::from(at) - count;
-                if i64::from(hi) >= i64::from(at) && i64::from(hi) < end {
-                    at.checked_sub(1)
+                };
+                let new_hi = if count < 0 {
+                    let end = i64::from(at) - count;
+                    if i64::from(hi) >= i64::from(at) && i64::from(hi) < end {
+                        at.checked_sub(1)
+                    } else {
+                        shift_index(hi, at, count)
+                    }
                 } else {
                     shift_index(hi, at, count)
+                };
+                match (new_lo, new_hi) {
+                    (Some(lo2), Some(hi2)) if lo2 <= hi2 => {
+                        let set = |r: CellRef, v: u32| match axis {
+                            Axis::Rows => CellRef { row: v, ..r },
+                            Axis::Columns => CellRef { col: v, ..r },
+                        };
+                        let (first, last) = if index(a) <= index(b) { (a, b) } else { (b, a) };
+                        Expr::Range(set(*first, lo2), set(*last, hi2))
+                    }
+                    _ => Expr::Error(ErrorKind::Reference),
                 }
-            } else {
-                shift_index(hi, at, count)
-            };
-            match (new_lo, new_hi) {
-                (Some(lo2), Some(hi2)) if lo2 <= hi2 => {
-                    let set = |r: CellRef, v: u32| match axis {
-                        Axis::Rows => CellRef { row: v, ..r },
-                        Axis::Columns => CellRef { col: v, ..r },
-                    };
-                    let (first, last) = if index(a) <= index(b) { (a, b) } else { (b, a) };
-                    Expr::Range(set(*first, lo2), set(*last, hi2))
-                }
-                _ => Expr::Error(ErrorKind::Reference),
             }
+            _ => return None,
+        })
+    })
+}
+
+/// A list of parts with a comma between them.
+fn write_list(f: &mut fmt::Formatter<'_>, parts: &[Expr]) -> fmt::Result {
+    for (i, part) in parts.iter().enumerate() {
+        if i > 0 {
+            f.write_str(",")?;
         }
-        Expr::Unary(op, a) => Expr::Unary(*op, Box::new(shift_expr(a, axis, at, count))),
-        Expr::Binary(op, a, b) => Expr::Binary(
-            *op,
-            Box::new(shift_expr(a, axis, at, count)),
-            Box::new(shift_expr(b, axis, at, count)),
-        ),
-        Expr::Call(name, args) => Expr::Call(
-            name.clone(),
-            args.iter()
-                .map(|a| shift_expr(a, axis, at, count))
-                .collect(),
-        ),
-        other => other.clone(),
+        write!(f, "{}", ExprDisplay(part, 0))?;
+    }
+    Ok(())
+}
+
+/// Whether a name of LET or LAMBDA reads back without quotes.
+fn is_plain_name(name: &str) -> bool {
+    name.starts_with(|c: char| c.is_alphabetic() || c == '_')
+        && name.chars().all(|c| is_name_char(c) && c != '$')
+        && CellRef::parse(name).is_none()
+        && truth(name).is_none()
+}
+
+/// The value of a word that is true or false.
+fn truth(word: &str) -> Option<bool> {
+    match word.to_uppercase().as_str() {
+        "TRUE" | "VERDADEIRO" => Some(true),
+        "FALSE" | "FALSO" => Some(false),
+        _ => None,
     }
 }
 
@@ -477,6 +586,41 @@ impl fmt::Display for ExprDisplay<'_> {
             Expr::Cell(c) => write!(f, "{c}"),
             Expr::Range(a, b) => write!(f, "{a}:{b}"),
             Expr::Header(h) => write!(f, "'{}'", h.replace('\'', "''")),
+            Expr::Name(name) if is_plain_name(name) => f.write_str(name),
+            Expr::Name(name) => write!(f, "'{}'", name.replace('\'', "''")),
+            Expr::Spilled(c) => write!(f, "{c}#"),
+            Expr::Between(a, b) if matches!(**b, Expr::Range(..)) => {
+                write!(f, "{}:({b})", ExprDisplay(a, 8), b = ExprDisplay(b, 0))
+            }
+            Expr::Between(a, b) => write!(f, "{}:{}", ExprDisplay(a, 8), ExprDisplay(b, 8)),
+            Expr::List(parts) => {
+                f.write_str("(")?;
+                write_list(f, parts)?;
+                f.write_str(")")
+            }
+            Expr::Array(values, cols) => {
+                f.write_str("{")?;
+                for (i, value) in values.iter().enumerate() {
+                    if i > 0 {
+                        f.write_str(if i.is_multiple_of(*cols) { ";" } else { "," })?;
+                    }
+                    let part = match value {
+                        Value::Number(n) => Expr::Number(*n),
+                        Value::Text(t) => Expr::Text(t.clone()),
+                        Value::Bool(b) => Expr::Bool(*b),
+                        Value::Error(e) => Expr::Error(*e),
+                        Value::Empty | Value::Date(_) | Value::Duration(_) => Expr::Omitted,
+                    };
+                    write!(f, "{}", ExprDisplay(&part, 0))?;
+                }
+                f.write_str("}")
+            }
+            // What stands beside : is one reference.
+            Expr::Unary(..) if parent > 7 => write!(f, "({})", ExprDisplay(self.0, 0)),
+            Expr::Unary(UnaryOp::Single, a) => {
+                let another = matches!(**a, Expr::Unary(UnaryOp::Single, _));
+                write!(f, "@{}", ExprDisplay(a, if another { 7 } else { 8 }))
+            }
             Expr::Unary(UnaryOp::Percent, a) => write!(f, "{}%", ExprDisplay(a, 7)),
             Expr::Unary(op, a) => {
                 let sign = if *op == UnaryOp::Negate { "-" } else { "+" };
@@ -488,32 +632,29 @@ impl fmt::Display for ExprDisplay<'_> {
                     write!(f, "{sign}{}", ExprDisplay(a, 6))
                 }
             }
-            Expr::Binary(op, a, b) => {
-                let p = op.precedence();
-                let open = p < parent;
-                if open {
-                    f.write_str("(")?;
+            // From the first of a chain on, and not from inside each.
+            Expr::Binary(..) => {
+                let mut chain = Vec::new();
+                let (mut first, mut around) = (self.0, parent);
+                while let Expr::Binary(op, a, b) = first {
+                    let p = op.precedence();
+                    let open = p < around;
+                    if open {
+                        f.write_str("(")?;
+                    }
+                    chain.push((*op, b, open));
+                    (first, around) = (a, p);
                 }
-                write!(
-                    f,
-                    "{}{}{}",
-                    ExprDisplay(a, p),
-                    op.symbol(),
-                    ExprDisplay(b, p + 1)
-                )?;
-                if open {
-                    f.write_str(")")?;
+                write!(f, "{}", ExprDisplay(first, around))?;
+                while let Some((op, b, open)) = chain.pop() {
+                    let b = ExprDisplay(b, op.precedence() + 1);
+                    write!(f, "{}{b}{}", op.symbol(), if open { ")" } else { "" })?;
                 }
                 Ok(())
             }
             Expr::Call(name, args) => {
                 write!(f, "{name}(")?;
-                for (i, a) in args.iter().enumerate() {
-                    if i > 0 {
-                        f.write_str(",")?;
-                    }
-                    write!(f, "{}", ExprDisplay(a, 0))?;
-                }
+                write_list(f, args)?;
                 f.write_str(")")
             }
         }
@@ -530,7 +671,13 @@ enum Token {
     Op(&'static str),
     Open,
     Close,
+    /// `{` and `}`.
+    OpenArray,
+    CloseArray,
     Comma,
+    /// Between arguments the same as a comma, and between the rows of an
+    /// array.
+    Semicolon,
     Colon,
 }
 
@@ -613,7 +760,7 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
             // character a code may hold, #REF!/0 was one unknown code.
             '#' => {
                 let rest = text.get(at..).unwrap_or_default();
-                let (kind, len) = ErrorKind::ALL
+                let known = ErrorKind::ALL
                     .iter()
                     .map(|k| (*k, k.code()))
                     .filter(|(_, code)| {
@@ -621,8 +768,15 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
                             .is_some_and(|p| p.eq_ignore_ascii_case(code))
                     })
                     .map(|(k, code)| (k, code.len()))
-                    .max_by_key(|(_, len)| *len)
-                    .ok_or_else(|| err(at, "unknown error"))?;
+                    .max_by_key(|(_, len)| *len);
+                // Right after a cell, the cells that it fills.
+                let after_name = i.checked_sub(1).is_some_and(|i| is_name_char(ch(i)));
+                if known.is_none() && after_name {
+                    out.push((at, Token::Op("#")));
+                    i += 1;
+                    continue;
+                }
+                let (kind, len) = known.ok_or_else(|| err(at, "unknown error"))?;
                 // Codes are ASCII: as many characters as bytes.
                 i += len;
                 out.push((at, Token::Error(kind)));
@@ -635,8 +789,16 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
                 out.push((at, Token::Close));
                 i += 1;
             }
-            ',' | ';' => {
-                out.push((at, Token::Comma));
+            '{' | '}' | ',' | ';' => {
+                out.push((
+                    at,
+                    match c {
+                        '{' => Token::OpenArray,
+                        '}' => Token::CloseArray,
+                        ',' => Token::Comma,
+                        _ => Token::Semicolon,
+                    },
+                ));
                 i += 1;
             }
             ':' => {
@@ -666,7 +828,7 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
                 ));
                 i += 1;
             }
-            '+' | '-' | '*' | '/' | '^' | '&' | '=' | '%' | '×' | '÷' | '−' => {
+            '+' | '-' | '*' | '/' | '^' | '&' | '=' | '%' | '@' | '×' | '÷' | '−' => {
                 out.push((
                     at,
                     Token::Op(match c {
@@ -677,6 +839,7 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
                         '^' => "^",
                         '&' => "&",
                         '=' => "=",
+                        '@' => "@",
                         _ => "%",
                     }),
                 ));
@@ -714,11 +877,37 @@ pub const OPERATOR_COST: usize = 2;
 /// [`MAX_NESTING`].
 pub const NESTING_COST: usize = 8;
 
+/// The function that gives values to a function of the formula itself, as
+/// Numbers writes it.
+const APPLY: &str = "LAMBDA.APPLY";
+
+/// The most names of LET and LAMBDA that a part of a formula knows: Numbers
+/// takes 126 in one and 253 in the other.
+const MAX_NAMES: usize = 1_000;
+
+/// Whether an expression may give the cells of a reference.
+fn gives_cells(expr: &Expr) -> bool {
+    matches!(
+        expr,
+        Expr::Cell(_)
+            | Expr::Range(..)
+            | Expr::Spilled(_)
+            | Expr::Header(_)
+            | Expr::Name(_)
+            | Expr::Call(..)
+            | Expr::Error(_)
+    )
+}
+
 struct Parser<'a> {
     tokens: &'a [(usize, Token)],
     pos: usize,
     /// How deep the expression being read now is.
     depth: usize,
+    /// The deepest that it went.
+    deepest: usize,
+    /// The names that LET and LAMBDA gave around it, in lower case.
+    names: Vec<String>,
 }
 
 impl Parser<'_> {
@@ -763,6 +952,7 @@ impl Parser<'_> {
     /// Goes one level deeper, or refuses a formula that nests too deep.
     fn enter(&mut self, cost: usize) -> Result<(), ParseError> {
         self.depth += cost;
+        self.deepest = self.deepest.max(self.depth);
         if self.depth > MAX_NESTING {
             return Err(self.error("the formula nests too deep"));
         }
@@ -810,7 +1000,7 @@ impl Parser<'_> {
 
     fn postfix(&mut self) -> Result<Expr, ParseError> {
         let depth = self.depth;
-        let mut e = self.primary()?;
+        let mut e = self.reference()?;
         while self.peek() == Some(&Token::Op("%")) {
             self.enter(NESTING_COST)?;
             self.pos += 1;
@@ -818,6 +1008,159 @@ impl Parser<'_> {
         }
         self.depth = depth;
         Ok(e)
+    }
+
+    /// Moves past a token when it is the next one.
+    fn takes(&mut self, token: &Token) -> bool {
+        let is = self.peek() == Some(token);
+        self.pos += usize::from(is);
+        is
+    }
+
+    /// One value, or the cells from a reference to another.
+    fn reference(&mut self) -> Result<Expr, ParseError> {
+        if self.takes(&Token::Op("@")) {
+            self.enter(NESTING_COST)?;
+            let e = self.reference()?;
+            self.depth -= NESTING_COST;
+            return Ok(Expr::Unary(UnaryOp::Single, Box::new(e)));
+        }
+        let mut e = self.primary()?;
+        // Excel gives the values of a function of its own after it.
+        while matches!(&e, Expr::Call(name, _) if name == "LAMBDA") && self.takes(&Token::Open) {
+            let mut args = self.arguments()?;
+            args.push(e);
+            e = Expr::Call(APPLY.to_owned(), args);
+        }
+        let depth = self.depth;
+        while self.takes(&Token::Colon) {
+            self.enter(NESTING_COST)?;
+            let other = self.primary()?;
+            e = match (e, other) {
+                (Expr::Cell(a), Expr::Cell(b)) => Expr::Range(a, b),
+                (a, b) if gives_cells(&a) && gives_cells(&b) => {
+                    Expr::Between(Box::new(a), Box::new(b))
+                }
+                _ => return Err(self.error("a cell must be beside :")),
+            };
+        }
+        self.depth = depth;
+        Ok(e)
+    }
+
+    /// The arguments of a function up to its last parenthesis.
+    fn arguments(&mut self) -> Result<Vec<Expr>, ParseError> {
+        let mut args = Vec::new();
+        if self.takes(&Token::Close) {
+            return Ok(args);
+        }
+        loop {
+            args.push(self.argument()?);
+            if self.takes(&Token::Close) {
+                return Ok(args);
+            }
+            if !self.takes(&Token::Comma) && !self.takes(&Token::Semicolon) {
+                return Err(self.error("missing ) or ,"));
+            }
+        }
+    }
+
+    fn argument(&mut self) -> Result<Expr, ParseError> {
+        match self.peek() {
+            Some(Token::Comma | Token::Semicolon | Token::Close) => Ok(Expr::Omitted),
+            _ => self.expr(0),
+        }
+    }
+
+    /// The name at the place of an argument that is followed by another
+    /// one: a new name of LET or LAMBDA.
+    fn new_name(&mut self) -> Option<String> {
+        let next = self.tokens.get(self.pos + 1).map(|t| &t.1);
+        if !matches!(next, Some(Token::Comma | Token::Semicolon)) {
+            return None;
+        }
+        let name = match self.peek()? {
+            Token::Name(name) if is_plain_name(name) => name.clone(),
+            Token::Quoted(name) => name.clone(),
+            _ => return None,
+        };
+        self.pos += 1;
+        Some(name)
+    }
+
+    /// The arguments of LET, `name, value, ..., calculation`, or of LAMBDA,
+    /// `name, ..., calculation`. Each name is known in what follows it.
+    fn named_arguments(&mut self, with_values: bool) -> Result<Vec<Expr>, ParseError> {
+        let known = self.names.len();
+        let mut args = Vec::new();
+        while let Some(name) = self.new_name() {
+            self.pos += 1;
+            args.push(Expr::Name(name.clone()));
+            if with_values {
+                args.push(self.argument()?);
+                if !self.takes(&Token::Comma) && !self.takes(&Token::Semicolon) {
+                    return Err(self.error("missing ,"));
+                }
+            }
+            if self.names.len() >= MAX_NAMES {
+                return Err(self.error("too many names"));
+            }
+            self.names.push(name.to_lowercase());
+        }
+        let mut calculation = self.arguments()?;
+        // A header before another argument would read back as a name.
+        if let [Expr::Header(_) | Expr::Name(_), _, ..] = calculation.as_slice() {
+            return Err(self.error("one calculation stands after the names"));
+        }
+        if calculation.is_empty() && !args.is_empty() {
+            calculation.push(Expr::Omitted);
+        }
+        args.extend(calculation);
+        self.names.truncate(known);
+        Ok(args)
+    }
+
+    /// Whether LET or LAMBDA gave a name.
+    fn knows(&self, name: &str) -> bool {
+        !self.names.is_empty() && self.names.contains(&name.to_lowercase())
+    }
+
+    /// The values of an array written in the formula, up to its `}`.
+    fn array(&mut self) -> Result<Expr, ParseError> {
+        let mut values = Vec::new();
+        let mut cols = None;
+        let mut row = 0;
+        loop {
+            let negative = self.takes(&Token::Op("-"));
+            let value = match self.peek() {
+                Some(Token::Number(n)) => Value::Number(if negative { -n } else { *n }),
+                _ if negative => return Err(self.error("a number is missing")),
+                Some(Token::Text(t)) => Value::Text(t.clone()),
+                Some(Token::Error(e)) => Value::Error(*e),
+                Some(Token::Name(n)) => match truth(n) {
+                    Some(b) => Value::Bool(b),
+                    None => return Err(self.error("an array holds no names")),
+                },
+                _ => return Err(self.error("a value is missing")),
+            };
+            values.push(value);
+            self.pos += 1;
+            if self.takes(&Token::Comma) {
+                continue;
+            }
+            // Each row is as long as the first one.
+            let width = *cols.get_or_insert(values.len());
+            if values.len() - row != width {
+                return Err(self.error("a row of another length"));
+            }
+            row = values.len();
+            if self.takes(&Token::CloseArray) {
+                return Ok(Expr::Array(values, width));
+            }
+            if !self.takes(&Token::Semicolon) {
+                return Err(self.error("missing }"));
+            }
+        }
     }
 
     fn primary(&mut self) -> Result<Expr, ParseError> {
@@ -828,66 +1171,60 @@ impl Parser<'_> {
         match token {
             Token::Number(n) => Ok(Expr::Number(n)),
             Token::Text(t) => Ok(Expr::Text(t)),
+            Token::Quoted(q) if self.knows(&q) => Ok(Expr::Name(q)),
             Token::Quoted(q) => Ok(Expr::Header(q)),
+            Token::OpenArray => self.array(),
             Token::Error(e) => Ok(Expr::Error(e)),
             Token::Open => {
                 // With the sign or the operand around it, a parenthesis
                 // costs twice.
                 self.enter(NESTING_COST)?;
-                let e = self.expr(0)?;
+                let mut parts = vec![self.expr(0)?];
+                while self.takes(&Token::Comma) || self.takes(&Token::Semicolon) {
+                    parts.push(self.expr(0)?);
+                }
                 self.depth -= NESTING_COST;
-                if self.peek() != Some(&Token::Close) {
+                if !self.takes(&Token::Close) {
                     return Err(self.error("missing )"));
                 }
-                self.pos += 1;
-                Ok(e)
+                match parts.pop() {
+                    Some(one) if parts.is_empty() => Ok(one),
+                    last => {
+                        parts.extend(last);
+                        Ok(Expr::List(parts))
+                    }
+                }
             }
             Token::Name(name) => {
-                if self.peek() == Some(&Token::Open) {
-                    self.pos += 1;
+                if self.takes(&Token::Open) {
                     self.enter(NESTING_COST)?;
-                    let mut args = Vec::new();
-                    if self.peek() == Some(&Token::Close) {
-                        self.pos += 1;
-                    } else {
-                        loop {
-                            args.push(match self.peek() {
-                                Some(Token::Comma | Token::Close) => Expr::Omitted,
-                                _ => self.expr(0)?,
-                            });
-                            match self.peek() {
-                                Some(Token::Comma) => self.pos += 1,
-                                Some(Token::Close) => {
-                                    self.pos += 1;
-                                    break;
-                                }
-                                _ => return Err(self.error("missing ) or ,")),
-                            }
-                        }
-                    }
+                    let mut args = match name.to_ascii_uppercase().as_str() {
+                        "LET" => self.named_arguments(true)?,
+                        "LAMBDA" => self.named_arguments(false)?,
+                        _ => self.arguments()?,
+                    };
                     self.depth -= NESTING_COST;
+                    // A function of the formula itself, by its name.
+                    if self.knows(&name) {
+                        args.push(Expr::Name(name));
+                        return Ok(Expr::Call(APPLY.to_owned(), args));
+                    }
                     // The names of functions are ASCII: the capital of
                     // another letter, such as ǰ, may be two characters
                     // that no name holds.
                     return Ok(Expr::Call(name.to_ascii_uppercase(), args));
                 }
-                if let Some(a) = CellRef::parse(&name) {
-                    if self.peek() == Some(&Token::Colon) {
-                        self.pos += 1;
-                        let Some(Token::Name(other)) = self.peek().cloned() else {
-                            return Err(self.error("a cell must follow :"));
-                        };
-                        let b = CellRef::parse(&other).ok_or_else(|| self.error("bad cell"))?;
-                        self.pos += 1;
-                        return Ok(Expr::Range(a, b));
-                    }
-                    return Ok(Expr::Cell(a));
+                if self.knows(&name) {
+                    return Ok(Expr::Name(name));
                 }
-                match name.to_uppercase().as_str() {
-                    "TRUE" | "VERDADEIRO" => Ok(Expr::Bool(true)),
-                    "FALSE" | "FALSO" => Ok(Expr::Bool(false)),
-                    _ => Ok(Expr::Header(name)),
+                if let Some(cell) = CellRef::parse(&name) {
+                    return Ok(if self.takes(&Token::Op("#")) {
+                        Expr::Spilled(cell)
+                    } else {
+                        Expr::Cell(cell)
+                    });
                 }
+                Ok(truth(&name).map_or(Expr::Header(name), Expr::Bool))
             }
             _ => {
                 self.pos -= 1;
