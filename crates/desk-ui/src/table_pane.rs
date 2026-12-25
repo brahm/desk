@@ -18,6 +18,7 @@ use desk_model::table::{
 
 use std::sync::Arc;
 
+use crate::fill_rows::{DIFFERENT, say_different};
 use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::{n_, tr, trc};
 use crate::rows;
@@ -140,8 +141,6 @@ pub(crate) fn toggle(icon: &str, tip: &str) -> gtk::ToggleButton {
 type Run = Box<dyn Fn(&TableGroups, &crate::editing::TextEditor)>;
 /// What a control of the pane does to the whole table.
 type TableChange = fn(&TableGroups, &mut desk_model::Table);
-/// What a toggle of the pane does to the text of the cells.
-type TextChange = fn(&mut desk_model::table::TextStyle, bool);
 
 /// The groups of the tabs of a selected table.
 pub struct TableGroups {
@@ -198,10 +197,8 @@ pub struct TableGroups {
     condition: rows::ComboRow,
     operand: rows::EntryRow,
     highlight_color: gtk::ColorDialogButton,
-    bold: gtk::ToggleButton,
-    italic: gtk::ToggleButton,
-    underline: gtk::ToggleButton,
-    strike: gtk::ToggleButton,
+    /// The row of the marks of the letters and their color.
+    font_row: rows::ActionRow,
     text_color: gtk::ColorDialogButton,
     text_size: rows::SpinRow,
     h_align: rows::ComboRow,
@@ -339,16 +336,14 @@ impl TableGroups {
         highlight.add(&condition);
         highlight.add(&operand);
 
-        let bold = toggle("format-text-bold-symbolic", n_("Bold"));
-        let italic = toggle("format-text-italic-symbolic", n_("Italic"));
-        let underline = toggle("format-text-underline-symbolic", n_("Underline"));
-        let strike = toggle("format-text-strikethrough-symbolic", n_("Strikethrough"));
         let text_color = color_button();
-        let styles = rows::ActionRow::builder().title(tr("Font")).build();
-        for b in [&bold, &italic, &underline, &strike] {
-            styles.add_suffix(b);
+        let font_row = rows::ActionRow::builder().title(tr("Font")).build();
+        for (icon, action, name) in crate::object_text_pane::STYLES {
+            let button = toggle(icon, name);
+            button.set_action_name(Some(action));
+            font_row.add_suffix(&button);
         }
-        styles.add_suffix(&text_color);
+        font_row.add_suffix(&text_color);
         let text_size = spin(n_("Size"), 0.0, 400.0);
         text_size.set_subtitle(&tr("Points; 0 for that of the table"));
         let h_align = combo(
@@ -366,7 +361,7 @@ impl TableGroups {
             &[n_("Top"), n_("Middle"), n_("Bottom")],
         );
         let text = rows::Group::builder().title(tr("Cell Text")).build();
-        text.add(&styles);
+        text.add(&font_row);
         text.add(&text_size);
         text.add(&h_align);
         text.add(&v_align);
@@ -456,10 +451,7 @@ impl TableGroups {
             condition,
             operand,
             highlight_color,
-            bold,
-            italic,
-            underline,
-            strike,
+            font_row,
             text_color,
             text_size,
             h_align,
@@ -758,26 +750,6 @@ impl TableGroups {
         }
         self.highlight_color.connect_rgba_notify(move |_| rule());
         // The text of the cells.
-        let toggles: [(&gtk::ToggleButton, &'static str, TextChange); 4] = [
-            (&self.bold, "Bold", |t, on| t.bold = on),
-            (&self.italic, "Italic", |t, on| t.italic = on),
-            (&self.underline, "Underline", |t, on| t.underline = on),
-            (&self.strike, "Strikethrough", |t, on| t.strike = on),
-        ];
-        for (button, name, set) in toggles {
-            let weak = Rc::downgrade(self);
-            let editor = editor.clone();
-            button.connect_toggled(move |b| {
-                let Some(this) = weak.upgrade() else { return };
-                if this.updating.get() {
-                    return;
-                }
-                if let Some(editor) = editor() {
-                    let on = b.is_active();
-                    editor.set_cell_text(name, |t| set(t, on));
-                }
-            });
-        }
         {
             let f = run(
                 self,
@@ -994,16 +966,16 @@ impl TableGroups {
             self.highlight_color.set_rgba(&to_gdk(fill));
         }
         let text = &style.text;
-        self.bold.set_active(text.bold);
-        self.italic.set_active(text.italic);
-        self.underline.set_active(text.underline);
-        self.strike.set_active(text.strike);
+        let color = editor.shared_by_cells(|s| s.text.color);
         self.text_color
-            .set_rgba(&to_gdk(text.color.unwrap_or(Rgba::BLACK)));
+            .set_rgba(&color.map_or(DIFFERENT, |color| to_gdk(color.unwrap_or(Rgba::BLACK))));
+        say_different(&self.font_row, color.is_none());
         set_spin(
             &self.text_size,
             text.size.map_or(0.0, |s| f64::from(s) / 1000.0),
         );
+        self.text_size
+            .set_different(editor.shared_by_cells(|s| s.text.size).is_none());
         self.h_align.set_selected(match style.h_align {
             HAlign::Auto => 0,
             HAlign::Left => 1,
@@ -1011,11 +983,15 @@ impl TableGroups {
             HAlign::Right => 3,
             HAlign::Justify => 4,
         });
+        self.h_align
+            .set_different(editor.shared_by_cells(|s| s.h_align).is_none());
         self.v_align.set_selected(match style.v_align {
             VAlign::Top => 0,
             VAlign::Middle => 1,
             VAlign::Bottom => 2,
         });
+        self.v_align
+            .set_different(editor.shared_by_cells(|s| s.v_align).is_none());
         // The cells' tabs say nothing while the whole table is selected.
         let cells = editor.selected_cells().is_some();
         self.cell.set_sensitive(cells);
@@ -1033,5 +1009,49 @@ mod tests {
         for i in 0..FORMATS.len() as u32 {
             assert_eq!(format_index(&format_at(i, Some(2), true, "R$")), i);
         }
+    }
+
+    #[test]
+    fn t140_t133_cells_with_different_values_say_so() {
+        use crate::editing::surfaces_test::{last, on_every_surface, select_cells};
+        crate::with_gtk(|| {
+            on_every_surface(|editor, surface| {
+                let of = editor.clone();
+                let pane = TableGroups::new(Rc::new(move || Some(of.clone())));
+                editor.insert_table();
+                let id = last(editor);
+                let table = || editor.table_selection().unwrap().0;
+                let style = |row, col| table().cell(row, col).style.clone();
+                select_cells(editor, id, (1, 1), (1, 1));
+                editor.set_cell_style("Look", |s| {
+                    s.h_align = HAlign::Right;
+                    s.v_align = VAlign::Bottom;
+                    s.text.size = Some(20_000);
+                    s.text.color = Some(Rgba::rgb(255, 0, 0));
+                });
+                pane.show(editor);
+                assert!(pane.h_align.get_visible() && pane.v_align.get_visible());
+                assert_eq!(pane.font_row.subtitle().unwrap_or_default(), "");
+                select_cells(editor, id, (1, 1), (2, 2));
+                pane.show(editor);
+                assert!(!pane.h_align.get_visible() && !pane.v_align.get_visible());
+                assert_eq!(pane.text_color.rgba(), DIFFERENT, "on a {surface}");
+                assert_eq!(pane.font_row.subtitle().unwrap(), tr("Different Values"));
+                // The value of the first cell too goes to all of them.
+                pane.h_align.choose_different(4);
+                pane.v_align.choose_different(3);
+                pane.text_size.type_different("20");
+                for (row, col) in [(1, 1), (2, 2)] {
+                    let style = style(row, col);
+                    assert_eq!(style.h_align, HAlign::Right, "on a {surface}");
+                    assert_eq!(style.v_align, VAlign::Bottom, "on a {surface}");
+                    assert_eq!(style.text.size, Some(20_000), "on a {surface}");
+                }
+                pane.show(editor);
+                assert!(pane.h_align.get_visible() && pane.v_align.get_visible());
+                // The color is still that of each one.
+                assert_eq!(style(2, 2).text.color, None);
+            });
+        });
     }
 }

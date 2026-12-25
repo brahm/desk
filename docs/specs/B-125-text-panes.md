@@ -106,9 +106,19 @@ writer/14, tables/19 and slides/14):
   step to undo, also when it is the value that the start has. The rows of an
   outline, a shadow, a border and a drop cap change their own part of each one
   there is. The switch gives those of the start to the text that has none.
+- AC-27. The keys and the buttons of Bold, Italic, Underline, Strikethrough
+  and the alignments change the cells selected in a table, in one step to
+  undo. A mark is on when all of them have it. Ctrl+Alt+U, or Auto-Align Table
+  Cell in Search Commands, aligns them by what they hold. It does nothing
+  outside a table. The rows of Cell Text say when the cells do not share a
+  value, and a value chosen there goes to all of them. Cells hidden under
+  merged ones do not count.
 
 ## Out of this item
 
+- The rest of the text of a cell, which needs rich text there. B-324 (C4) has
+  its fonts, styles, fills and spacing, and B-323 (C4) the layout of its
+  paragraphs.
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
 - Kinds of list, their pictures and their ready styles are part 6. The
@@ -121,7 +131,7 @@ writer/14, tables/19 and slides/14):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-26, and
+  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15 and AC-20 to AC-27, and
   on a page for AC-12, AC-17 and AC-18.
 - Tests of the layout for AC-21, in an oval.
 - Tests of the file for AC-7, AC-16 and AC-20, and the corpus files of

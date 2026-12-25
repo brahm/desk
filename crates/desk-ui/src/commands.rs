@@ -1007,6 +1007,15 @@ pub const SHARED: &[Command] = &[
         Nothing,
     ),
     Command::run(
+        "win.table-auto-align",
+        n_("Align a cell automatically"),
+        &["<Control><Alt>u"],
+        Text,
+        Nothing,
+    )
+    .iwork(n_("Auto-Align Table Cell"))
+    .when(When::Cells),
+    Command::run(
         "win.copy-paragraph-style",
         n_("Copy paragraph style"),
         &["<Control><Alt>c"],
@@ -2452,6 +2461,7 @@ mod tests {
             "Next Page" | "Previous Page" => "navigate",
             "Zoom to Selection" => "zoom-to-selection",
             "Align Left" | "Center" | "Align Right" | "Justify" => "align",
+            "Auto-align Table Cell" => "table-auto-align",
             "Bookmark" => "insert-bookmark",
             "Add Link" => "insert-link",
             "Edit Link" => "edit-link",
@@ -2489,6 +2499,7 @@ mod tests {
             "table-delete-row",
             "table-delete-column",
             "table-clear-cells",
+            "table-auto-align",
             "table-sort-ascending",
             "table-sort-descending",
         ] {

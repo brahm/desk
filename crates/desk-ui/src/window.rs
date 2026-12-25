@@ -19,11 +19,11 @@ use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use adw::prelude::*;
-use desk_model::{CharAttrs, Document, Field, LineStyle, ParaAttrs};
+use desk_model::{Document, Field};
 use gtk::{gdk, gio, glib};
 
 use crate::app_area::{AppArea, SidebarPage};
-use crate::editing::{BreakKind, FieldKind, Match, TextEditor};
+use crate::editing::{BreakKind, FieldKind, LetterMark, Match, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
 use crate::formatting::{self, EditorOf, Inspector};
@@ -508,15 +508,6 @@ thread_local! {
     /// any window (STY-08).
     static COPIED_STYLE: RefCell<Option<desk_model::CopiedStyle>> = const { RefCell::new(None) };
 }
-
-/// The character toggles of the Format pane and the keyboard: an action
-/// and what it sets.
-const TOGGLES: [(&str, &str); 4] = [
-    ("bold", "Bold"),
-    ("italic", "Italic"),
-    ("underline", "Underline"),
-    ("strikethrough", "Strikethrough"),
-];
 
 impl DocumentWindow {
     /// The window that holds the tab of the document now.
@@ -1872,24 +1863,11 @@ impl DocumentWindow {
         for ruler in [&self.ruler, &self.vertical_ruler] {
             ruler.show(setup, format.layout, &format.paragraph, text);
         }
-        let character = &format.character;
-        type IsOn = fn(&desk_model::CharFormat) -> bool;
-        let toggles: [(&str, IsOn); 4] = [
-            ("bold", |c| c.weight.is_bold()),
-            ("italic", |c| c.italic),
-            ("underline", |c| c.underline != LineStyle::None),
-            ("strikethrough", |c| c.strikethrough != LineStyle::None),
-        ];
-        // On when the text of every selected object has it.
-        for (name, is_on) in toggles {
-            let on = is_on(character) && !format.characters_differ(is_on);
-            formatting::set_state(&self.actions, name, on.to_variant());
+        for mark in LetterMark::ALL {
+            let on = editor.has_mark(mark, &format);
+            formatting::set_state(&self.actions, mark.action(), on.to_variant());
         }
-        let alignment = if format.paragraphs_differ(|t| t.paragraph.alignment) {
-            ""
-        } else {
-            formatting::alignment_name(format.paragraph.alignment)
-        };
+        let alignment = editor.alignment(&format);
         formatting::set_state(&self.actions, "align", alignment.to_variant());
         let is_rtl = format.paragraph.direction.is_rtl()
             && !format.paragraphs_differ(|t| t.paragraph.direction);
@@ -4787,8 +4765,8 @@ impl DocumentWindow {
     /// The toggles of the Format pane, Show Invisibles and the Inspector,
     /// whose states follow the selection.
     fn add_format_actions(self: &Rc<Self>) {
-        for (name, label) in TOGGLES {
-            let action = gio::SimpleAction::new_stateful(name, None, &false.to_variant());
+        for mark in LetterMark::ALL {
+            let action = gio::SimpleAction::new_stateful(mark.action(), None, &false.to_variant());
             let weak = Rc::downgrade(self);
             action.connect_change_state(move |action, value| {
                 let (Some(this), Some(on)) = (weak.upgrade(), value.and_then(|v| v.get::<bool>()))
@@ -4796,33 +4774,9 @@ impl DocumentWindow {
                     return;
                 };
                 action.set_state(&on.to_variant());
-                let Some(editor) = this.editor() else { return };
-                let line = Some(if on {
-                    LineStyle::Single
-                } else {
-                    LineStyle::None
-                });
-                let attrs = match name {
-                    // A light face turned bold is bold, and a black face
-                    // stays as it is.
-                    "bold" => CharAttrs {
-                        weight: Some(editor.format().character.weight.with_bold(on)),
-                        ..CharAttrs::default()
-                    },
-                    "italic" => CharAttrs {
-                        italic: Some(on),
-                        ..CharAttrs::default()
-                    },
-                    "underline" => CharAttrs {
-                        underline: line,
-                        ..CharAttrs::default()
-                    },
-                    _ => CharAttrs {
-                        strikethrough: line,
-                        ..CharAttrs::default()
-                    },
-                };
-                editor.set_character_attrs(label, &attrs);
+                if let Some(editor) = this.editor() {
+                    editor.set_mark(mark, on);
+                }
             });
             self.actions.add_action(&action);
         }
@@ -4837,21 +4791,12 @@ impl DocumentWindow {
             let (Some(this), Some(value)) = (weak.upgrade(), value) else {
                 return;
             };
-            let Some(alignment) = value
-                .get::<String>()
-                .and_then(|v| formatting::alignment_of(&v))
-            else {
+            let Some(target) = value.get::<String>() else {
                 return;
             };
             action.set_state(value);
             if let Some(editor) = this.editor() {
-                editor.set_paragraph_attrs(
-                    "Alignment",
-                    &ParaAttrs {
-                        alignment: Some(alignment),
-                        ..ParaAttrs::default()
-                    },
-                );
+                editor.align(&target);
             }
         });
         self.actions.add_action(&align);

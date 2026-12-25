@@ -400,6 +400,8 @@ The *Table* tab sets the number of header rows, header columns and footer rows, 
 
 The *Cell* tab sets the format of the numbers: number, currency, percentage, fraction, scientific, date and time, duration, or a custom format of your own, as well as the borders and fill of the cells. *Conditional Highlighting* colours cells by their value, such as negative numbers in red.
 
+The *Text* tab, and the keys of bold, italic, underline and alignment, change the text of all the selected cells. Text starts at the left and numbers end at the right until you choose an alignment; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd> goes back to that.
+
 ### Formulas
 
 A cell that starts with <kbd>=</kbd> holds a formula. Click other cells to add them to it, or type their names, such as `B2`. The function browser (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lists the functions by category with their help. Drag the handle of a cell to fill the cells beside it, and use *Sort* to order the rows by a column.

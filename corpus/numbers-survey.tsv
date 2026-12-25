@@ -203,10 +203,10 @@ NS-0169	Organize	Collapse All Groups	Option-Shift-Cmd-8	In	NTAB-30 T100	mapped	T
 NS-0170	Organize	Expand	-	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
 NS-0171	Organize	Expand All Groups	Option-Shift-Cmd-9	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
 NS-0172	Format	Font > Show Fonts	Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Ctrl+T is a new document in Desk (D-022)
-NS-0173	Format	Font > Bold	Cmd-B	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Style, inactive	planned	rule	-	-
-NS-0174	Format	Font > Italic	Cmd-I	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Style, inactive	planned	rule	-	-
-NS-0175	Format	Font > Underline	Cmd-U	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Style, inactive	planned	rule	-	-
-NS-0176	Format	Font > Strikethrough	-	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	-
+NS-0173	Format	Font > Bold	Cmd-B	In	NOBJ-03 T133	mapped	C3	Ctrl+B; Format pane > Text > Style, and Cell Text > Font for cells	same	test	-	B-125 AC-27
+NS-0174	Format	Font > Italic	Cmd-I	In	NOBJ-03 T133	mapped	C3	Ctrl+I; Format pane > Text > Style, and Cell Text > Font for cells	same	test	-	B-125 AC-27
+NS-0175	Format	Font > Underline	Cmd-U	In	NOBJ-03 T133	mapped	C3	Ctrl+U; Format pane > Text > Style, and Cell Text > Font for cells	same	test	-	B-125 AC-27
+NS-0176	Format	Font > Strikethrough	-	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Style, and Cell Text > Font for cells; Search Commands	same	test	-	B-125 AC-27
 NS-0177	Format	Font > Bigger	Cmd-+	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	Ctrl++ zooms in Desk (D-022)
 NS-0178	Format	Font > Smaller	Cmd-−	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	Ctrl+− zooms in Desk (D-022)
 NS-0179	Format	Font > Replace Fonts…	-	In	NDOC-05 NINT-15 T013	mapped	C1	Document Warnings > Replace… of a missing font	differs	test	B-127	Desk replaces only missing fonts, from Document Warnings, as in Desk Writer (PS-0207)
@@ -214,8 +214,8 @@ NS-0180	Format	Font > Character Spacing > Use None, Tighten, Loosen	-	In	NOBJ-03
 NS-0181	Format	Font > Ligature > Use Default, Use None, Use All	-	In	NOBJ-03 T137	mapped	C3	-	planned	rule	-	-
 NS-0182	Format	Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower	-	In	NOBJ-03 T136	mapped	C3	-	planned	rule	-	-
 NS-0183	Format	Font > Capitalization > None, All Caps, Small Caps, Title Case, Start Case	-	In	NOBJ-03 T135	mapped	C3	-	planned	rule	-	-
-NS-0184	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	NCEL-02 NOBJ-03 T140	mapped	C3	Format pane > Text > Alignment > Horizontal, four buttons	planned	rule	-	The keys were not read on the screen: they are those of the guide
-NS-0185	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Format pane > Text > Alignment has four buttons	differs	screen	B-139	No fifth button for the automatic alignment of a cell (text left, numbers right)
+NS-0184	Format	Text > Align Left, Center, Align Right, Justify	Cmd-{, Cmd-|, Cmd-}, Option-Cmd-|	In	NCEL-02 NOBJ-03 T140	mapped	C3	Format pane > Text > Cell Text > Alignment; Ctrl+{, Ctrl+| and Ctrl+}	differs	test	B-125	B-125 AC-27. The key of Justify is part 9. The keys were not read on the screen: they are those of the guide
+NS-0185	Format	Text > Auto-Align Table Cell	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Alignment > Automatic; Ctrl+Alt+U; Search Commands	same	test	-	B-125 AC-27
 NS-0186	Format	Text > Reverse Text Direction	-	In	NGNM-08 T148	mapped	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows between the alignments and the indents once Numbers is reopened. It was run once, on a cell with Latin text of a table already reversed, where what it changed could not be told; the button of the Text tab has its own row
 NS-0187	Format	Text > Increase Indent Level, Decrease Indent Level	Cmd-], Cmd-[	In	NOBJ-04 T141	mapped	C3	Search Commands > Increase Indent Level, Decrease Indent Level	moved	test	-	B-125-text-panes AC-5; no key, as Ctrl+] and Ctrl+[ order the objects (D-022)
 NS-0188	Format	Sheet > Rename…	-	In	NTAB-04 T039	mapped	done	Context menu of the sheet > Rename…; Inspector > Document > Sheet > Name	same	test	-	-
@@ -445,21 +445,21 @@ NS-0410	Conditional Highlighting	Styles: Red Fill, Orange Fill, Yellow Fill, Gre
 NS-0411	Conditional Highlighting	Styles: Custom Style	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
 NS-0412	Conditional Highlighting	The menu at the foot: Select Cells with Matching Rules, Clear All Rules	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
 NS-0413	Conditional Highlighting	The rule takes effect as its value is typed	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
-NS-0414	Format: Text (cell)	The button of the paragraph style, which opens the list of paragraph styles	-	In	NOBJ-03 NXVI-58 T139	added	C3	-	planned	rule	-	NOBJ-03 says Numbers has no styles of text; 16.0 has them
-NS-0415	Format: Text (cell)	Style and Layout segments	-	In	NXVI-58 T133 T139	added	C3	-	planned	rule	-	-
-NS-0416	Format: Text (cell)	Font: family, typeface, size with arrows	-	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Font: Family, Size, inactive	planned	rule	-	No menu of the typeface in Desk
-NS-0417	Format: Text (cell)	Font: Bold, Italic, Underline, Strikethrough buttons	-	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Style: three buttons, inactive	planned	rule	-	No Strikethrough button in Desk
-NS-0418	Format: Text (cell)	Font: the gear, More Text Options (Character Spacing; Baseline Shift; Baseline menu; Capitalization menu; Ligatures menu; Outline; Shadow; Text Background)	-	In	NOBJ-03 T133 T136 T137	mapped	C3	-	planned	rule	-	-
-NS-0419	Format: Text (cell)	Character Style menu	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
-NS-0420	Format: Text (cell)	Text Color: Text Color, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	NOBJ-03 NXVI-59 T134	added	C3	Format pane > Text > Text Color, inactive	planned	rule	-	-
-NS-0421	Format: Text (cell)	Horizontal alignment: left, centre, right, justified	-	In	NCEL-02 T140	mapped	C3	Format pane > Text > Alignment > Horizontal, four buttons, inactive	planned	rule	-	-
-NS-0422	Format: Text (cell)	Horizontal alignment: automatic for the cell (text left, numbers right)	-	In	NCEL-02 T140	mapped	C3	-	absent	screen	B-139	No fifth button in Desk
+NS-0414	Format: Text (cell)	The button of the paragraph style, which opens the list of paragraph styles	-	In	NOBJ-03 NXVI-58 T139	added	C4	-	planned	rule	B-324	NOBJ-03 says Numbers has no styles of text; 16.0 has them
+NS-0415	Format: Text (cell)	Style and Layout segments	-	In	NXVI-58 T133 T139	added	C4	-	planned	rule	B-324	-
+NS-0416	Format: Text (cell)	Font: family, typeface, size with arrows	-	In	NOBJ-03 T133	mapped	C4	Format pane > Text > Font: Family, Size, inactive	planned	rule	B-324	The size is in Cell Text; the family and the typeface are not
+NS-0417	Format: Text (cell)	Font: Bold, Italic, Underline, Strikethrough buttons	-	In	NOBJ-03 T133	mapped	C3	Format pane > Text > Cell Text > Font, and the keys	same	test	-	B-125 AC-27
+NS-0418	Format: Text (cell)	Font: the gear, More Text Options (Character Spacing; Baseline Shift; Baseline menu; Capitalization menu; Ligatures menu; Outline; Shadow; Text Background)	-	In	NOBJ-03 T133 T136 T137	mapped	C4	-	planned	rule	B-324	-
+NS-0419	Format: Text (cell)	Character Style menu	-	In	NXVI-58 T139	added	C4	-	planned	rule	B-324	-
+NS-0420	Format: Text (cell)	Text Color: Text Color, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	NOBJ-03 NXVI-59 T134	added	C4	Format pane > Text > Text Color, inactive	planned	rule	B-324	The color is in Cell Text; the fills are not
+NS-0421	Format: Text (cell)	Horizontal alignment: left, centre, right, justified	-	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Alignment	same	test	-	B-125 AC-27. A list in place of the buttons, as mockup tables/12 draws it
+NS-0422	Format: Text (cell)	Horizontal alignment: automatic for the cell (text left, numbers right)	-	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Alignment > Automatic; Ctrl+Alt+U	same	test	-	B-125 AC-27
 NS-1747	Format: Text (cell)	Text direction: a button at the end of the row of the alignments	-	In	NGNM-08 T148	mapped	C3	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows once Numbers is reopened, in the Text tab of a cell. A click on it left the style of the cell marked as changed, with Update
-NS-0423	Format: Text (cell)	Indent: two buttons	-	In	NOBJ-04 T140	mapped	C3	-	planned	rule	-	-
-NS-0424	Format: Text (cell)	Vertical alignment: top, middle, bottom	-	In	NCEL-02 T140	mapped	C3	-	planned	rule	-	No vertical alignment in the Text tab of Desk
+NS-0423	Format: Text (cell)	Indent: two buttons	-	In	NOBJ-04 T140	mapped	C4	-	planned	rule	B-323	-
+NS-0424	Format: Text (cell)	Vertical alignment: top, middle, bottom	-	In	NCEL-02 T140	mapped	C3	Format pane > Text > Cell Text > Vertical Alignment	same	test	-	B-125 AC-27
 NS-0425	Format: Text (cell)	Wrap text in cell checkbox	-	In	NCEL-05 T083	mapped	C4	Format pane > Cell > Cells > Wrap Text in Cell, which does nothing yet	planned	rule	-	Numbers has it in the Text tab; Desk in the Cell tab
-NS-0426	Format: Text (cell)	Spacing: the menu (1.0 Single, 1.2, 1.5, 2.0 Double) and Lines, Before Paragraph, After Paragraph	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
-NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C3	-	planned	rule	-	-
+NS-0426	Format: Text (cell)	Spacing: the menu (1.0 Single, 1.2, 1.5, 2.0 Double) and Lines, Before Paragraph, After Paragraph	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-324	-
+NS-0427	Format: Text (cell)	Layout: Text Inset	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-324	-
 NS-0428	Format: Text (cell)	Layout: Indents; Tabs	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-323	-
 NS-0429	Format: Text (cell)	Layout: Paragraph Borders (line, colour, width, four positions and the whole box), Border Offset, Rounded Corners	-	In	NXVI-60 T140	added	C4	-	planned	rule	B-323	-
 NS-0430	Format: Text (cell)	Layout: Paragraph Background	-	In	NOBJ-03 T140	mapped	C4	-	planned	rule	B-323	-
@@ -1539,9 +1539,9 @@ NS-1465	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	NO
 NS-1466	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1467	Keys: Formatting text	Show the Fonts window	Cmd-T	In	NINT-14 T012	mapped	C3	-	planned	rule	-	Ctrl+T is a new document in Desk (D-022)
 NS-1468	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	-	planned	rule	-	-
-NS-1469	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
-NS-1470	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
-NS-1471	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	NOBJ-03 NGNM-11 T133	mapped	C3	-	planned	rule	-	-
+NS-1469	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+B	same	test	-	B-125 AC-27
+NS-1470	Keys: Formatting text	Apply italic to selected text	Cmd-I	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+I	same	test	-	B-125 AC-27
+NS-1471	Keys: Formatting text	Apply underline to selected text	Cmd-U	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+U	same	test	-	B-125 AC-27
 NS-1472	Keys: Formatting text	Delete the previous character or selection	Delete or Ctrl-H	In	NCEL-01 T080	mapped	C4	Backspace	same	test	-	B-169 AC-27
 NS-1473	Keys: Formatting text	Delete the next character or selection	Forward Delete or Ctrl-D	In	NCEL-01 T080	mapped	C4	Delete	same	test	-	B-169 AC-27
 NS-1474	Keys: Formatting text	Delete the word before the insertion point	Option-Delete	In	NCEL-01 T080	mapped	C4	Ctrl+Backspace	same	test	-	B-169 AC-27
@@ -1684,7 +1684,7 @@ NS-1610	Keys: Tables	Check or uncheck a checkbox in a selected cell	Space bar, Y
 NS-1611	Keys: Tables	Set the number of stars for a selected star rating cell	0, 1, 2, 3, 4, or 5	In	NXVI-24 T089	added	C4	-	planned	rule	-	-
 NS-1612	Keys: Tables	Set the value for a slider in a selected cell	Type a value that’s within the slider range	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
 NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
-NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	-	planned	rule	-	-
+NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1617	Keys: Tables	Move the selected table one point	Press an arrow key	In	NTAB-08 T171	mapped	C2	An arrow key	same	test	-	b124_t172_s111_s112 of editing/objects.rs

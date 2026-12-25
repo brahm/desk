@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-24 22:10+0000\n"
+"POT-Creation-Date: 2026-12-24 23:56+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Indonesian\n"
@@ -49,7 +49,7 @@ msgstr "Putih"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
 #: crates/desk-tables/src/inspector.rs:132
 #: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:165
-#: crates/desk-tables/src/main.rs:174 crates/desk-ui/src/formatting.rs:441
+#: crates/desk-tables/src/main.rs:174 crates/desk-ui/src/formatting.rs:458
 #: crates/desk-ui/src/inspector.rs:136 crates/desk-ui/src/inspector.rs:175
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
@@ -59,8 +59,8 @@ msgstr "Lembar"
 #: crates/desk-tables/src/main.rs:165 crates/desk-tables/src/main.rs:174
 #: crates/desk-ui/src/editing/sheets.rs:63
 #: crates/desk-ui/src/editing/tables.rs:310
-#: crates/desk-ui/src/formatting.rs:465 crates/desk-ui/src/inspector.rs:126
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:255
+#: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
 msgstr "Tabel"
@@ -91,18 +91,18 @@ msgid "Tables and Charts"
 msgstr "Tabel dan Bagan"
 
 #: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:739
-#: crates/desk-ui/src/table_pane.rs:397 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/table_pane.rs:392 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "Gaya Tabel"
 
 #: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5964
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5911
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "Komentar"
 
 #: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:5978
+#: crates/desk-ui/src/window.rs:5925
 msgid "Search Results"
 msgstr "Hasil Pencarian"
 
@@ -169,7 +169,7 @@ msgstr "Ubah Nama Lembar"
 #: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:603
-#: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:229
+#: crates/desk-ui/src/styles_drawer.rs:681 crates/desk-ui/src/table_pane.rs:226
 #: crates/desk-ui/src/window/format_actions.rs:472
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -190,13 +190,13 @@ msgstr "Nama"
 #: crates/desk-ui/src/styles_drawer.rs:684
 #: crates/desk-ui/src/styles_drawer.rs:810
 #: crates/desk-ui/src/styles_drawer.rs:883 crates/desk-ui/src/thumbnails.rs:788
-#: crates/desk-ui/src/window.rs:2475 crates/desk-ui/src/window.rs:2612
-#: crates/desk-ui/src/window.rs:2803 crates/desk-ui/src/window.rs:2955
-#: crates/desk-ui/src/window.rs:2994 crates/desk-ui/src/window.rs:3046
-#: crates/desk-ui/src/window.rs:3165 crates/desk-ui/src/window.rs:3227
-#: crates/desk-ui/src/window.rs:3565 crates/desk-ui/src/window.rs:3707
-#: crates/desk-ui/src/window.rs:3966 crates/desk-ui/src/window.rs:4213
-#: crates/desk-ui/src/window.rs:4267 crates/desk-ui/src/window.rs:5287
+#: crates/desk-ui/src/window.rs:2450 crates/desk-ui/src/window.rs:2587
+#: crates/desk-ui/src/window.rs:2778 crates/desk-ui/src/window.rs:2930
+#: crates/desk-ui/src/window.rs:2969 crates/desk-ui/src/window.rs:3021
+#: crates/desk-ui/src/window.rs:3140 crates/desk-ui/src/window.rs:3202
+#: crates/desk-ui/src/window.rs:3540 crates/desk-ui/src/window.rs:3682
+#: crates/desk-ui/src/window.rs:3941 crates/desk-ui/src/window.rs:4188
+#: crates/desk-ui/src/window.rs:4242 crates/desk-ui/src/window.rs:5234
 #: crates/desk-ui/src/window/format_actions.rs:478
 #: crates/desk-ui/src/window/format_actions.rs:616
 #: crates/desk-ui/src/window/objects.rs:487
@@ -205,7 +205,7 @@ msgid "_Cancel"
 msgstr "_Batal"
 
 #: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:685
-#: crates/desk-ui/src/window.rs:3166
+#: crates/desk-ui/src/window.rs:3141
 #: crates/desk-ui/src/window/format_actions.rs:479
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
@@ -302,7 +302,7 @@ msgid "{n} cell"
 msgid_plural "{n} cells"
 msgstr[0] "{n} sel"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:285
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:282
 #: crates/desk-ui/src/undo_names.rs:167
 msgid "Sort"
 msgstr "Urutkan"
@@ -343,14 +343,14 @@ msgstr "Bagan"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:316 crates/desk-ui/src/formatting.rs:514
+#: crates/desk-ui/src/formatting.rs:321 crates/desk-ui/src/formatting.rs:528
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumen"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:527
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:541
 msgid "Info"
 msgstr "Info"
 
@@ -438,7 +438,7 @@ msgstr "_Lembar"
 msgid "_Duplicate Sheet"
 msgstr "_Duplikat Lembar"
 
-#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1361
+#: crates/desk-tables/src/main.rs:122 crates/desk-ui/src/commands.rs:1370
 msgid "Re_name…"
 msgstr "_Ubah Nama…"
 
@@ -451,12 +451,12 @@ msgid "Move _Right"
 msgstr "Pindah ke K_anan"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:1086 crates/desk-ui/src/commands.rs:1683
+#: crates/desk-ui/src/commands.rs:1095 crates/desk-ui/src/commands.rs:1691
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/record_dialog.rs:92
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:562
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3228
-#: crates/desk-ui/src/window.rs:3967 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3203
+#: crates/desk-ui/src/window.rs:3942 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "_Hapus"
 
@@ -583,16 +583,16 @@ msgctxt "insert menu"
 msgid "Ch_oose…"
 msgstr "P_ilih…"
 
-#: crates/desk-tables/src/menus.rs:138
+#: crates/desk-tables/src/menus.rs:139
 msgid "_Blank Sheet"
 msgstr "Lembar _Kosong"
 
-#: crates/desk-tables/src/menus.rs:149 crates/desk-ui/src/commands.rs:617
+#: crates/desk-tables/src/menus.rs:150 crates/desk-ui/src/commands.rs:617
 msgid "_Duplicate"
 msgstr "_Duplikat"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:489 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:506 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Bagan"
@@ -604,7 +604,7 @@ msgid "Group"
 msgstr "Grup"
 
 #: crates/desk-ui/src/access.rs:41 crates/desk-ui/src/inspector.rs:121
-#: crates/desk-ui/src/objects_pane.rs:63
+#: crates/desk-ui/src/objects_pane.rs:62
 #: crates/desk-ui/src/window/header.rs:106
 msgid "Text Box"
 msgstr "Kotak Teks"
@@ -697,9 +697,10 @@ msgstr "Tetap di Halaman"
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
 #: crates/desk-ui/src/fill_rows.rs:94
 #: crates/desk-ui/src/object_styles_pane.rs:329
-#: crates/desk-ui/src/object_text_pane.rs:448 crates/desk-ui/src/ready.rs:589
+#: crates/desk-ui/src/object_text_pane.rs:419 crates/desk-ui/src/ready.rs:589
 #: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:144
 #: crates/desk-ui/src/rows.rs:394 crates/desk-ui/src/rows/pane.rs:174
+#: crates/desk-ui/src/table_pane.rs:1039
 msgid "Different Values"
 msgstr "Nilai Berbeda"
 
@@ -715,8 +716,8 @@ msgstr "Melengkung"
 msgid "Corner"
 msgstr "Bersudut"
 
-#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:334
-#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4533
+#: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:347
+#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4513
 msgid "Arrange"
 msgstr "Atur"
 
@@ -821,7 +822,7 @@ msgid "Rotate"
 msgstr "Putar"
 
 #: crates/desk-ui/src/arrange_pane.rs:343 crates/desk-ui/src/chart_pane.rs:478
-#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:379
+#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:398
 #: crates/desk-ui/src/fill_rows.rs:204 crates/desk-ui/src/graphic_pane.rs:228
 #: crates/desk-ui/src/shape_pane.rs:170
 msgid "Degrees, counterclockwise"
@@ -849,8 +850,8 @@ msgid "Moves with the text, as a character"
 msgstr "Bergerak bersama teks, sebagai karakter"
 
 #: crates/desk-ui/src/arrange_pane.rs:371 crates/desk-ui/src/format_pane.rs:48
-#: crates/desk-ui/src/preferences.rs:1088 crates/desk-ui/src/table_pane.rs:27
-#: crates/desk-ui/src/table_pane.rs:357
+#: crates/desk-ui/src/preferences.rs:1088 crates/desk-ui/src/table_pane.rs:28
+#: crates/desk-ui/src/table_pane.rs:352
 msgid "Automatic"
 msgstr "Otomatis"
 
@@ -907,8 +908,8 @@ msgstr "Ruang Tambahan"
 #: crates/desk-ui/src/arrange_pane.rs:405
 #: crates/desk-ui/src/arrange_pane.rs:408
 #: crates/desk-ui/src/document_controls.rs:155
-#: crates/desk-ui/src/format_pane.rs:164 crates/desk-ui/src/format_pane.rs:167
-#: crates/desk-ui/src/format_pane.rs:169 crates/desk-ui/src/format_pane.rs:173
+#: crates/desk-ui/src/format_pane.rs:202 crates/desk-ui/src/format_pane.rs:205
+#: crates/desk-ui/src/format_pane.rs:207 crates/desk-ui/src/format_pane.rs:211
 #: crates/desk-ui/src/undo_names.rs:231
 msgid "Link"
 msgstr "Tautan"
@@ -924,13 +925,13 @@ msgstr "Judul dan Keterangan"
 #: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:50
 #: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1201
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
-#: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/table_pane.rs:232
+#: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/table_pane.rs:229
 msgid "Title"
 msgstr "Judul"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:54
-#: crates/desk-ui/src/table_pane.rs:366
+#: crates/desk-ui/src/table_pane.rs:361
 msgid "Bottom"
 msgstr "Bawah"
 
@@ -941,13 +942,13 @@ msgstr "Posisi Judul"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:54
-#: crates/desk-ui/src/table_pane.rs:366
+#: crates/desk-ui/src/table_pane.rs:361
 msgid "Top"
 msgstr "Atas"
 
 #: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:332
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
-#: crates/desk-ui/src/table_pane.rs:234
+#: crates/desk-ui/src/table_pane.rs:231
 msgid "Caption"
 msgstr "Keterangan"
 
@@ -985,27 +986,27 @@ msgstr "Header"
 msgid "_Position"
 msgstr "_Posisi"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1710
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1718
 msgid "_Alignment"
 msgstr "Perataa_n"
 
-#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:248
-#: crates/desk-ui/src/paragraph_borders.rs:43
-#: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:358
+#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:254
+#: crates/desk-ui/src/paragraph_borders.rs:44
+#: crates/desk-ui/src/tab_stops.rs:41 crates/desk-ui/src/table_pane.rs:353
 msgid "Left"
 msgstr "Kiri"
 
 #: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:997
 #: crates/desk-ui/src/format_pane.rs:61
 #: crates/desk-ui/src/object_text_pane.rs:61 crates/desk-ui/src/tab_stops.rs:42
-#: crates/desk-ui/src/table_pane.rs:359
+#: crates/desk-ui/src/table_pane.rs:354
 msgid "Center"
 msgstr "Tengah"
 
 #: crates/desk-ui/src/auto_numbers.rs:59 crates/desk-ui/src/fill_rows.rs:212
-#: crates/desk-ui/src/formatting.rs:249
-#: crates/desk-ui/src/paragraph_borders.rs:44
-#: crates/desk-ui/src/tab_stops.rs:43 crates/desk-ui/src/table_pane.rs:360
+#: crates/desk-ui/src/formatting.rs:255
+#: crates/desk-ui/src/paragraph_borders.rs:45
+#: crates/desk-ui/src/tab_stops.rs:43 crates/desk-ui/src/table_pane.rs:355
 msgid "Right"
 msgstr "Kanan"
 
@@ -1086,7 +1087,7 @@ msgstr "Objek 3D"
 
 #: crates/desk-ui/src/bullet_pictures.rs:351
 #: crates/desk-ui/src/gallery_pane.rs:93 crates/desk-ui/src/gallery_pane.rs:116
-#: crates/desk-ui/src/lists_pane.rs:512 crates/desk-ui/src/ready_fills.rs:167
+#: crates/desk-ui/src/lists_pane.rs:519 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Gambar"
 
@@ -1110,8 +1111,8 @@ msgstr ""
 "Tangkap bagian di kursor untuk menyisipkan halamannya lagi ke dokumen ini."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2987
-#: crates/desk-ui/src/window.rs:3158
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:2962
+#: crates/desk-ui/src/window.rs:3133
 msgid "_Name"
 msgstr "_Nama"
 
@@ -1120,26 +1121,26 @@ msgid "Captured"
 msgstr "Ditangkap"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:140 crates/desk-ui/src/window.rs:4508
-#: crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/function_browser.rs:140 crates/desk-ui/src/window.rs:4483
+#: crates/desk-ui/src/window.rs:4491 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "Sisipkan"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1496
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1504
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6427
+#: crates/desk-ui/src/window.rs:6374
 msgid "Delete"
 msgstr "Hapus"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
 #: crates/desk-ui/src/lib.rs:222 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2632
-#: crates/desk-ui/src/window.rs:3861 crates/desk-ui/src/window.rs:5896
+#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/window.rs:2607
+#: crates/desk-ui/src/window.rs:3836 crates/desk-ui/src/window.rs:5843
 #: crates/desk-ui/src/window/format_actions.rs:501
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1196,12 +1197,12 @@ msgid "{n} Paragraph"
 msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} Paragraf"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:468
-#: crates/desk-ui/src/table_pane.rs:317
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:485
+#: crates/desk-ui/src/table_pane.rs:314
 msgid "Cell"
 msgstr "Sel"
 
-#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:425
+#: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:442
 msgid "Object"
 msgstr "Objek"
 
@@ -1242,8 +1243,8 @@ msgid "Row"
 msgstr "Baris"
 
 #: crates/desk-ui/src/chart_data.rs:237 crates/desk-ui/src/chart_pane.rs:30
-#: crates/desk-ui/src/window/tables.rs:148
-#: crates/desk-ui/src/window/tables.rs:177
+#: crates/desk-ui/src/window/tables.rs:150
+#: crates/desk-ui/src/window/tables.rs:179
 msgid "Column"
 msgstr "Kolom"
 
@@ -1255,60 +1256,60 @@ msgstr "Selesai"
 msgid "Chart Data"
 msgstr "Data Bagan"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:149
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:151
 msgid "Stacked Column"
 msgstr "Kolom Bertumpuk"
 
 #: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/ready.rs:663
-#: crates/desk-ui/src/window/tables.rs:150
-#: crates/desk-ui/src/window/tables.rs:178
+#: crates/desk-ui/src/window/tables.rs:152
+#: crates/desk-ui/src/window/tables.rs:180
 msgid "Bar"
 msgstr "Batang"
 
-#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:151
+#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:153
 msgid "Stacked Bar"
 msgstr "Batang Bertumpuk"
 
 #: crates/desk-ui/src/chart_pane.rs:34 crates/desk-ui/src/inspector.rs:119
-#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:152
+#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:154
 msgid "Line"
 msgstr "Garis"
 
-#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:153
+#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:155
 msgid "Area"
 msgstr "Area"
 
-#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:154
+#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:156
 msgid "Stacked Area"
 msgstr "Area Bertumpuk"
 
-#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:155
+#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:157
 msgid "Pie"
 msgstr "Pai"
 
-#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:156
+#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:158
 msgid "Donut"
 msgstr "Donat"
 
-#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:157
-#: crates/desk-ui/src/window/tables.rs:179
+#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:159
+#: crates/desk-ui/src/window/tables.rs:181
 msgid "Scatter"
 msgstr "Sebar"
 
-#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:158
-#: crates/desk-ui/src/window/tables.rs:180
+#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:160
+#: crates/desk-ui/src/window/tables.rs:182
 msgid "Bubble"
 msgstr "Gelembung"
 
-#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:159
+#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:161
 msgid "Radar"
 msgstr "Radar"
 
-#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:160
+#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:162
 msgid "Mixed"
 msgstr "Campuran"
 
-#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:161
+#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:163
 msgid "2-Axis"
 msgstr "2 Sumbu"
 
@@ -1331,7 +1332,7 @@ msgstr "Sumbu Kategori"
 #: crates/desk-ui/src/chart_pane.rs:57
 #: crates/desk-ui/src/editing/object_looks.rs:159
 #: crates/desk-ui/src/editing/object_looks.rs:187
-#: crates/desk-ui/src/effects.rs:99 crates/desk-ui/src/export.rs:81
+#: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Bawaan"
 
@@ -1349,23 +1350,24 @@ msgstr "Tekstur"
 
 #: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:108
 #: crates/desk-ui/src/chart_pane.rs:441 crates/desk-ui/src/chart_pane.rs:575
-#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:84
-#: crates/desk-ui/src/effects.rs:108 crates/desk-ui/src/export_dialog.rs:240
+#: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:86
+#: crates/desk-ui/src/effects.rs:110 crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:191
-#: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:125
-#: crates/desk-ui/src/format_pane.rs:147 crates/desk-ui/src/format_pane.rs:259
-#: crates/desk-ui/src/format_pane.rs:295 crates/desk-ui/src/format_pane.rs:302
+#: crates/desk-ui/src/format_pane.rs:40 crates/desk-ui/src/format_pane.rs:141
+#: crates/desk-ui/src/format_pane.rs:166 crates/desk-ui/src/format_pane.rs:185
+#: crates/desk-ui/src/format_pane.rs:298 crates/desk-ui/src/format_pane.rs:334
+#: crates/desk-ui/src/format_pane.rs:340 crates/desk-ui/src/formatting.rs:1489
 #: crates/desk-ui/src/graphic_pane.rs:192 crates/desk-ui/src/links_pane.rs:385
 #: crates/desk-ui/src/lists_pane.rs:59 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
-#: crates/desk-ui/src/paragraph_borders.rs:156 crates/desk-ui/src/ready.rs:653
+#: crates/desk-ui/src/paragraph_borders.rs:157 crates/desk-ui/src/ready.rs:653
 #: crates/desk-ui/src/styles_drawer.rs:857
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1020
 #: crates/desk-ui/src/styles_drawer.rs:1089 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:328 crates/desk-ui/src/window/slides.rs:411
+#: crates/desk-ui/src/table_pane.rs:325 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "Tidak Ada"
 
@@ -1419,7 +1421,7 @@ msgid "Fixed Value"
 msgstr "Nilai Tetap"
 
 #: crates/desk-ui/src/chart_pane.rs:110 crates/desk-ui/src/chart_pane.rs:462
-#: crates/desk-ui/src/table_pane.rs:30
+#: crates/desk-ui/src/table_pane.rs:31
 msgid "Percentage"
 msgstr "Persentase"
 
@@ -1452,7 +1454,7 @@ msgid "Chart Type"
 msgstr "Jenis Bagan"
 
 #: crates/desk-ui/src/chart_pane.rs:328 crates/desk-ui/src/undo_names.rs:272
-#: crates/desk-ui/src/window/tables.rs:189
+#: crates/desk-ui/src/window/tables.rs:191
 msgid "3D"
 msgstr "3D"
 
@@ -1471,11 +1473,11 @@ msgstr "Jarak Antarbatang"
 #: crates/desk-ui/src/chart_pane.rs:336 crates/desk-ui/src/chart_pane.rs:340
 #: crates/desk-ui/src/chart_pane.rs:342 crates/desk-ui/src/chart_pane.rs:347
 #: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/custom_format.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:85 crates/desk-ui/src/effects.rs:316
-#: crates/desk-ui/src/effects.rs:387 crates/desk-ui/src/fill_rows.rs:259
+#: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
+#: crates/desk-ui/src/effects.rs:406 crates/desk-ui/src/fill_rows.rs:259
 #: crates/desk-ui/src/fill_rows.rs:266 crates/desk-ui/src/fill_rows.rs:268
 #: crates/desk-ui/src/fonts.rs:556 crates/desk-ui/src/graphic_pane.rs:225
-#: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:258
+#: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:268
 msgid "Percent"
 msgstr "Persen"
 
@@ -1488,7 +1490,7 @@ msgid "Inner Radius"
 msgstr "Jari-jari Dalam"
 
 #: crates/desk-ui/src/chart_pane.rs:341
-#: crates/desk-ui/src/paragraph_borders.rs:184
+#: crates/desk-ui/src/paragraph_borders.rs:185
 msgid "Rounded Corners"
 msgstr "Sudut Membulat"
 
@@ -1578,44 +1580,42 @@ msgstr "Teks dari"
 
 #: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:968
 #: crates/desk-ui/src/fonts.rs:180 crates/desk-ui/src/object_text_pane.rs:44
-#: crates/desk-ui/src/table_pane.rs:342
 msgid "Bold"
 msgstr "Tebal"
 
 #: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:969
 #: crates/desk-ui/src/fonts.rs:175 crates/desk-ui/src/object_text_pane.rs:45
-#: crates/desk-ui/src/table_pane.rs:343
 msgid "Italic"
 msgstr "Miring"
 
 #: crates/desk-ui/src/chart_pane.rs:416
-#: crates/desk-ui/src/object_text_pane.rs:100
-#: crates/desk-ui/src/preferences.rs:1535 crates/desk-ui/src/table_pane.rs:347
+#: crates/desk-ui/src/object_text_pane.rs:99
+#: crates/desk-ui/src/preferences.rs:1535 crates/desk-ui/src/table_pane.rs:340
 msgid "Font"
 msgstr "Fon"
 
 #: crates/desk-ui/src/chart_pane.rs:421 crates/desk-ui/src/equation_pane.rs:37
 #: crates/desk-ui/src/fonts.rs:442 crates/desk-ui/src/fonts.rs:500
-#: crates/desk-ui/src/lists_pane.rs:257
-#: crates/desk-ui/src/object_text_pane.rs:114
-#: crates/desk-ui/src/properties.rs:66 crates/desk-ui/src/table_pane.rs:352
+#: crates/desk-ui/src/lists_pane.rs:267
+#: crates/desk-ui/src/object_text_pane.rs:113
+#: crates/desk-ui/src/properties.rs:66 crates/desk-ui/src/table_pane.rs:347
 msgid "Size"
 msgstr "Ukuran"
 
-#: crates/desk-ui/src/chart_pane.rs:422 crates/desk-ui/src/drop_cap_pane.rs:71
-#: crates/desk-ui/src/drop_cap_pane.rs:76 crates/desk-ui/src/effects.rs:327
-#: crates/desk-ui/src/effects.rs:343 crates/desk-ui/src/effects.rs:381
-#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/equation_pane.rs:38
+#: crates/desk-ui/src/chart_pane.rs:422 crates/desk-ui/src/drop_cap_pane.rs:82
+#: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
+#: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
+#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/equation_pane.rs:38
 #: crates/desk-ui/src/fonts.rs:564 crates/desk-ui/src/fonts.rs:572
-#: crates/desk-ui/src/formatting.rs:244 crates/desk-ui/src/graphic_pane.rs:208
+#: crates/desk-ui/src/formatting.rs:250 crates/desk-ui/src/graphic_pane.rs:208
 #: crates/desk-ui/src/graphic_pane.rs:230
 #: crates/desk-ui/src/graphic_pane.rs:232
 #: crates/desk-ui/src/line_spacing.rs:170
-#: crates/desk-ui/src/object_text_pane.rs:115
-#: crates/desk-ui/src/paragraph_borders.rs:177
+#: crates/desk-ui/src/object_text_pane.rs:114
+#: crates/desk-ui/src/paragraph_borders.rs:178
 #: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_pane.rs:242 crates/desk-ui/src/table_pane.rs:312
+#: crates/desk-ui/src/table_pane.rs:239 crates/desk-ui/src/table_pane.rs:309
 msgid "Points"
 msgstr "Poin"
 
@@ -1645,12 +1645,12 @@ msgid "Slider and Buttons"
 msgstr "Penggeser dan Tombol"
 
 #: crates/desk-ui/src/chart_pane.rs:441
-#: crates/desk-ui/src/paragraph_borders.rs:41
+#: crates/desk-ui/src/paragraph_borders.rs:42
 msgid "Above"
 msgstr "Di Atas"
 
 #: crates/desk-ui/src/chart_pane.rs:441
-#: crates/desk-ui/src/paragraph_borders.rs:42
+#: crates/desk-ui/src/paragraph_borders.rs:43
 msgid "Below"
 msgstr "Di Bawah"
 
@@ -1691,7 +1691,7 @@ msgstr "Garis Kisi"
 msgid "Value Labels"
 msgstr "Label Nilai"
 
-#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:301
+#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:298
 msgid "Decimals"
 msgstr "Desimal"
 
@@ -1703,7 +1703,7 @@ msgstr "-1 untuk otomatis"
 msgid "Axis Title"
 msgstr "Judul Sumbu"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:492
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:509
 msgid "Axis"
 msgstr "Sumbu"
 
@@ -1752,11 +1752,11 @@ msgid "Remove Reference Line"
 msgstr "Hapus Garis Acuan"
 
 #: crates/desk-ui/src/chart_pane.rs:534 crates/desk-ui/src/custom_format.rs:114
-#: crates/desk-ui/src/object_text_pane.rs:108
+#: crates/desk-ui/src/object_text_pane.rs:107
 msgid "Type"
 msgstr "Jenis"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:332
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:329
 msgid "Value"
 msgstr "Nilai"
 
@@ -1777,7 +1777,7 @@ msgid "Reference Lines"
 msgstr "Garis Acuan"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:493
+#: crates/desk-ui/src/formatting.rs:510
 msgid "Series"
 msgstr "Seri"
 
@@ -1790,7 +1790,7 @@ msgid "Inside End"
 msgstr "Ujung Dalam"
 
 #: crates/desk-ui/src/chart_pane.rs:568 crates/desk-ui/src/objects_pane.rs:54
-#: crates/desk-ui/src/table_pane.rs:366
+#: crates/desk-ui/src/table_pane.rs:361
 msgid "Middle"
 msgstr "Tengah"
 
@@ -1802,7 +1802,7 @@ msgstr "Dasar Dalam"
 msgid "Data Symbol"
 msgstr "Simbol Data"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/effects.rs:89
+#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/effects.rs:91
 #: crates/desk-ui/src/ready.rs:655
 msgid "Circle"
 msgstr "Lingkaran"
@@ -1844,16 +1844,16 @@ msgstr "Bilah Galat"
 msgid "Amount"
 msgstr "Jumlah"
 
-#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:388
+#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:383
 msgid "Copy Style"
 msgstr "Salin Gaya"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:389
+#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:384
 #: crates/desk-ui/src/undo_names.rs:154
 msgid "Paste Style"
 msgstr "Tempel Gaya"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:390
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:385
 msgid "Create Style"
 msgstr "Buat Gaya"
 
@@ -1977,11 +1977,11 @@ msgstr "_Bersihkan Daftar"
 msgid "Clear the list of recent documents"
 msgstr "Bersihkan daftar dokumen terbaru"
 
-#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:2917
+#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:2892
 msgid "Save"
 msgstr "Simpan"
 
-#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:4215
+#: crates/desk-ui/src/commands.rs:600 crates/desk-ui/src/window.rs:4190
 msgid "_Save"
 msgstr "Sim_pan"
 
@@ -2001,7 +2001,7 @@ msgstr "Cetak"
 msgid "_Print…"
 msgstr "_Cetak…"
 
-#: crates/desk-ui/src/commands.rs:612 crates/desk-ui/src/commands.rs:1076
+#: crates/desk-ui/src/commands.rs:612 crates/desk-ui/src/commands.rs:1085
 #: crates/desk-ui/src/undo_names.rs:68
 msgid "Duplicate"
 msgstr "Duplikat"
@@ -2203,7 +2203,7 @@ msgstr "_Hasil Pencarian"
 msgid "Spelling and Grammar"
 msgstr "Ejaan dan Tata Bahasa"
 
-#: crates/desk-ui/src/commands.rs:837 crates/desk-ui/src/window.rs:6154
+#: crates/desk-ui/src/commands.rs:837 crates/desk-ui/src/window.rs:6101
 msgid "Spe_lling and Grammar"
 msgstr "E_jaan dan Tata Bahasa"
 
@@ -2255,7 +2255,7 @@ msgstr "Ulangi"
 msgid "Cut"
 msgstr "Potong"
 
-#: crates/desk-ui/src/commands.rs:882 crates/desk-ui/src/commands.rs:1679
+#: crates/desk-ui/src/commands.rs:882 crates/desk-ui/src/commands.rs:1687
 msgid "Cu_t"
 msgstr "P_otong"
 
@@ -2263,7 +2263,7 @@ msgstr "P_otong"
 msgid "Copy"
 msgstr "Salin"
 
-#: crates/desk-ui/src/commands.rs:885 crates/desk-ui/src/commands.rs:1680
+#: crates/desk-ui/src/commands.rs:885 crates/desk-ui/src/commands.rs:1688
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "Sal_in"
@@ -2272,7 +2272,7 @@ msgstr "Sal_in"
 msgid "Paste"
 msgstr "Tempel"
 
-#: crates/desk-ui/src/commands.rs:888 crates/desk-ui/src/commands.rs:1681
+#: crates/desk-ui/src/commands.rs:888 crates/desk-ui/src/commands.rs:1689
 msgid "_Paste"
 msgstr "Tem_pel"
 
@@ -2288,7 +2288,7 @@ msgstr "Tempel dan _Cocokkan Gaya"
 msgid "Select all"
 msgstr "Pilih semua"
 
-#: crates/desk-ui/src/commands.rs:907 crates/desk-ui/src/commands.rs:1684
+#: crates/desk-ui/src/commands.rs:907 crates/desk-ui/src/commands.rs:1692
 msgid "Select _All"
 msgstr "Pilih Semu_a"
 
@@ -2296,7 +2296,7 @@ msgstr "Pilih Semu_a"
 msgid "Deselect all"
 msgstr "Batalkan semua pilihan"
 
-#: crates/desk-ui/src/commands.rs:915 crates/desk-ui/src/window.rs:3672
+#: crates/desk-ui/src/commands.rs:915 crates/desk-ui/src/window.rs:3647
 msgid "_Deselect All"
 msgstr "Batalkan Semua Pili_han"
 
@@ -2355,7 +2355,6 @@ msgstr "Miri_ng"
 #: crates/desk-ui/src/commands.rs:972 crates/desk-ui/src/fonts.rs:507
 #: crates/desk-ui/src/fonts.rs:508 crates/desk-ui/src/fonts.rs:522
 #: crates/desk-ui/src/object_text_pane.rs:49
-#: crates/desk-ui/src/table_pane.rs:344
 msgid "Underline"
 msgstr "Garis Bawah"
 
@@ -2384,1259 +2383,1268 @@ msgid "Align right"
 msgstr "Rata kanan"
 
 #: crates/desk-ui/src/commands.rs:1011
+msgid "Align a cell automatically"
+msgstr "Ratakan sel secara otomatis"
+
+#: crates/desk-ui/src/commands.rs:1016
+msgid "Auto-Align Table Cell"
+msgstr "Ratakan Otomatis Sel Tabel"
+
+#: crates/desk-ui/src/commands.rs:1020
 msgid "Copy paragraph style"
 msgstr "Salin gaya paragraf"
 
-#: crates/desk-ui/src/commands.rs:1016
+#: crates/desk-ui/src/commands.rs:1025
 msgid "Copy _Paragraph Style"
 msgstr "Salin Gaya _Paragraf"
 
-#: crates/desk-ui/src/commands.rs:1020
+#: crates/desk-ui/src/commands.rs:1029
 msgid "Copy character style"
 msgstr "Salin gaya karakter"
 
-#: crates/desk-ui/src/commands.rs:1025
+#: crates/desk-ui/src/commands.rs:1034
 msgid "Copy C_haracter Style"
 msgstr "Salin Gaya Ka_rakter"
 
-#: crates/desk-ui/src/commands.rs:1029
+#: crates/desk-ui/src/commands.rs:1038
 msgid "Paste style"
 msgstr "Tempel gaya"
 
-#: crates/desk-ui/src/commands.rs:1034
+#: crates/desk-ui/src/commands.rs:1043
 msgid "Paste Sty_le"
 msgstr "Tempel Ga_ya"
 
-#: crates/desk-ui/src/commands.rs:1036
+#: crates/desk-ui/src/commands.rs:1045
 msgid "Apply the style of the key"
 msgstr "Terapkan gaya tombol"
 
-#: crates/desk-ui/src/commands.rs:1051
+#: crates/desk-ui/src/commands.rs:1060
 msgid "Apply a style and drop the formatting over it"
 msgstr "Terapkan gaya dan buang pemformatan di atasnya"
 
-#: crates/desk-ui/src/commands.rs:1058
+#: crates/desk-ui/src/commands.rs:1067
 msgid "Find the next misspelled word"
 msgstr "Cari kata salah eja berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1063
+#: crates/desk-ui/src/commands.rs:1072
 msgid "_Check Document Now"
 msgstr "_Periksa Dokumen Sekarang"
 
-#: crates/desk-ui/src/commands.rs:1069
+#: crates/desk-ui/src/commands.rs:1078
 msgid "Select the next object"
 msgstr "Pilih objek berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1081
+#: crates/desk-ui/src/commands.rs:1090
 msgid "Dupl_icate"
 msgstr "D_uplikat"
 
-#: crates/desk-ui/src/commands.rs:1089
+#: crates/desk-ui/src/commands.rs:1098
 msgid "Replace _Image…"
 msgstr "Ga_nti Gambar…"
 
-#: crates/desk-ui/src/commands.rs:1092
+#: crates/desk-ui/src/commands.rs:1101
 msgid "Replace Mo_vie…"
 msgstr "Ganti Film…"
 
-#: crates/desk-ui/src/commands.rs:1095
+#: crates/desk-ui/src/commands.rs:1104
 msgid "Edit E_quation…"
 msgstr "Sunting Persamaan…"
 
-#: crates/desk-ui/src/commands.rs:1101
+#: crates/desk-ui/src/commands.rs:1110
 msgid "Choose an image, movie or sound"
 msgstr "Pilih gambar, film, atau suara"
 
-#: crates/desk-ui/src/commands.rs:1106
+#: crates/desk-ui/src/commands.rs:1115
 msgid "_Image, Movie or Sound…"
 msgstr "Gambar, _Film, atau Suara…"
 
-#: crates/desk-ui/src/commands.rs:1107 crates/desk-ui/src/fill_rows.rs:192
+#: crates/desk-ui/src/commands.rs:1116 crates/desk-ui/src/fill_rows.rs:192
 msgid "Choose…"
 msgstr "Pilih…"
 
-#: crates/desk-ui/src/commands.rs:1111
+#: crates/desk-ui/src/commands.rs:1120
 msgid "Insert an equation"
 msgstr "Sisipkan Persamaan"
 
-#: crates/desk-ui/src/commands.rs:1116
+#: crates/desk-ui/src/commands.rs:1125
 msgid "_Equation…"
 msgstr "_Persamaan…"
 
-#: crates/desk-ui/src/commands.rs:1121
+#: crates/desk-ui/src/commands.rs:1130
 msgid "Draw with the pen"
 msgstr "Gambar dengan pena"
 
-#: crates/desk-ui/src/commands.rs:1126 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1135 crates/desk-ui/src/shape_popover.rs:148
 msgid "Pe_n"
 msgstr "Pe_na"
 
-#: crates/desk-ui/src/commands.rs:1127
+#: crates/desk-ui/src/commands.rs:1136
 msgid "Draw with Pen"
 msgstr "Gambar dengan Pena"
 
-#: crates/desk-ui/src/commands.rs:1132
+#: crates/desk-ui/src/commands.rs:1141
 msgid "Change the mask of the image"
 msgstr "Mengubah masker gambar"
 
-#: crates/desk-ui/src/commands.rs:1137
+#: crates/desk-ui/src/commands.rs:1146
 msgid "_Edit Mask"
 msgstr "Sunting Masker"
 
-#: crates/desk-ui/src/commands.rs:1138 crates/desk-ui/src/window.rs:6351
+#: crates/desk-ui/src/commands.rs:1147 crates/desk-ui/src/window.rs:6298
 msgid "Mask with Selection"
 msgstr "Masker dengan Pilihan"
 
-#: crates/desk-ui/src/commands.rs:1142
+#: crates/desk-ui/src/commands.rs:1151
 msgid "Bring to front"
 msgstr "Bawa ke depan"
 
-#: crates/desk-ui/src/commands.rs:1147
+#: crates/desk-ui/src/commands.rs:1156
 msgid "Bring to _Front"
 msgstr "Ba_wa ke Depan"
 
-#: crates/desk-ui/src/commands.rs:1151
+#: crates/desk-ui/src/commands.rs:1160
 msgid "Bring forward"
 msgstr "Bawa maju"
 
-#: crates/desk-ui/src/commands.rs:1156
+#: crates/desk-ui/src/commands.rs:1165
 msgid "Bring _Forward"
 msgstr "Ba_wa Maju"
 
-#: crates/desk-ui/src/commands.rs:1160
+#: crates/desk-ui/src/commands.rs:1169
 msgid "Send backward"
 msgstr "Kirim mundur"
 
-#: crates/desk-ui/src/commands.rs:1165
+#: crates/desk-ui/src/commands.rs:1174
 msgid "Send _Backward"
 msgstr "Kirim _Mundur"
 
-#: crates/desk-ui/src/commands.rs:1169
+#: crates/desk-ui/src/commands.rs:1178
 msgid "Send to back"
 msgstr "Kirim ke belakang"
 
-#: crates/desk-ui/src/commands.rs:1174
+#: crates/desk-ui/src/commands.rs:1183
 msgid "Send to Bac_k"
 msgstr "Kirim ke _Belakang"
 
-#: crates/desk-ui/src/commands.rs:1178 crates/desk-ui/src/undo_names.rs:284
+#: crates/desk-ui/src/commands.rs:1187 crates/desk-ui/src/undo_names.rs:284
 msgid "Group"
 msgstr "Grupkan"
 
-#: crates/desk-ui/src/commands.rs:1183
+#: crates/desk-ui/src/commands.rs:1192
 msgid "_Group"
 msgstr "G_rupkan"
 
-#: crates/desk-ui/src/commands.rs:1187 crates/desk-ui/src/undo_names.rs:303
+#: crates/desk-ui/src/commands.rs:1196 crates/desk-ui/src/undo_names.rs:303
 msgid "Ungroup"
 msgstr "Pisahkan grup"
 
-#: crates/desk-ui/src/commands.rs:1192
+#: crates/desk-ui/src/commands.rs:1201
 msgid "_Ungroup"
 msgstr "Pisahkan _Grup"
 
-#: crates/desk-ui/src/commands.rs:1194
+#: crates/desk-ui/src/commands.rs:1203
 msgid "Lock"
 msgstr "Kunci"
 
-#: crates/desk-ui/src/commands.rs:1195
+#: crates/desk-ui/src/commands.rs:1204
 msgid "_Lock"
 msgstr "_Kunci"
 
-#: crates/desk-ui/src/commands.rs:1199
+#: crates/desk-ui/src/commands.rs:1208
 msgid "Unlock"
 msgstr "Buka kunci"
 
-#: crates/desk-ui/src/commands.rs:1204
+#: crates/desk-ui/src/commands.rs:1213
 msgid "U_nlock"
 msgstr "Buka Kun_ci"
 
-#: crates/desk-ui/src/commands.rs:1210
+#: crates/desk-ui/src/commands.rs:1219
 msgid "Define as text placeholder"
 msgstr "Tetapkan sebagai tempat penampung teks"
 
-#: crates/desk-ui/src/commands.rs:1218
+#: crates/desk-ui/src/commands.rs:1227
 msgid "Define as media placeholder"
 msgstr "Tetapkan sebagai tempat penampung media"
 
-#: crates/desk-ui/src/commands.rs:1225
+#: crates/desk-ui/src/commands.rs:1234
 msgid "Nudge the selected objects"
 msgstr "Geser sedikit objek yang dipilih"
 
-#: crates/desk-ui/src/commands.rs:1230
+#: crates/desk-ui/src/commands.rs:1239
 msgid "Deselect the objects"
 msgstr "Batalkan pilihan objek"
 
-#: crates/desk-ui/src/commands.rs:1234
+#: crates/desk-ui/src/commands.rs:1243
 msgid "Show ruler"
 msgstr "Tampilkan penggaris"
 
-#: crates/desk-ui/src/commands.rs:1239
+#: crates/desk-ui/src/commands.rs:1248
 msgid "_Ruler"
 msgstr "P_enggaris"
 
-#: crates/desk-ui/src/commands.rs:1240
+#: crates/desk-ui/src/commands.rs:1249
 msgid "Show Rulers"
 msgstr "Tampilkan Penggaris"
 
-#: crates/desk-ui/src/commands.rs:1243
+#: crates/desk-ui/src/commands.rs:1252
 msgid "Show invisibles (breaks and spaces)"
 msgstr "Tampilkan karakter tersembunyi (pemisah dan spasi)"
 
-#: crates/desk-ui/src/commands.rs:1248
+#: crates/desk-ui/src/commands.rs:1257
 msgid "_Invisibles"
 msgstr "K_arakter Tersembunyi"
 
-#: crates/desk-ui/src/commands.rs:1251
+#: crates/desk-ui/src/commands.rs:1260
 msgid "Show layout"
 msgstr "Tampilkan tata letak"
 
-#: crates/desk-ui/src/commands.rs:1256
+#: crates/desk-ui/src/commands.rs:1265
 msgid "_Layout"
 msgstr "_Tata Letak"
 
-#: crates/desk-ui/src/commands.rs:1259
+#: crates/desk-ui/src/commands.rs:1268
 msgid "Screen View"
 msgstr "Tampilan Layar"
 
-#: crates/desk-ui/src/commands.rs:1264
+#: crates/desk-ui/src/commands.rs:1273
 msgid "Scr_een View"
 msgstr "Tampilan _Layar"
 
-#: crates/desk-ui/src/commands.rs:1265
+#: crates/desk-ui/src/commands.rs:1274
 msgid "Enter Screen View"
 msgstr "Tampilan Layar"
 
-#: crates/desk-ui/src/commands.rs:1269
+#: crates/desk-ui/src/commands.rs:1278
 msgid "Comment on the selection or the word"
 msgstr "Komentari pilihan atau kata"
 
-#: crates/desk-ui/src/commands.rs:1274 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1283 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "Komenta_r"
 
-#: crates/desk-ui/src/commands.rs:1278
+#: crates/desk-ui/src/commands.rs:1287
 msgid "Next comment"
 msgstr "Komentar berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1283 crates/desk-ui/src/comments_page.rs:233
+#: crates/desk-ui/src/commands.rs:1292 crates/desk-ui/src/comments_page.rs:233
 #: crates/desk-ui/src/surface_comments.rs:235
 msgid "Next Comment"
 msgstr "Komentar Berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1284
+#: crates/desk-ui/src/commands.rs:1293
 msgid "Show Next Comment or Change"
 msgstr "Komentar atau Perubahan Berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1288
+#: crates/desk-ui/src/commands.rs:1297
 msgid "Previous comment"
 msgstr "Komentar sebelumnya"
 
-#: crates/desk-ui/src/commands.rs:1293 crates/desk-ui/src/comments_page.rs:231
+#: crates/desk-ui/src/commands.rs:1302 crates/desk-ui/src/comments_page.rs:231
 #: crates/desk-ui/src/surface_comments.rs:233
 msgid "Previous Comment"
 msgstr "Komentar Sebelumnya"
 
-#: crates/desk-ui/src/commands.rs:1294
+#: crates/desk-ui/src/commands.rs:1303
 msgid "Show Previous Comment or Change"
 msgstr "Komentar atau Perubahan Sebelumnya"
 
-#: crates/desk-ui/src/commands.rs:1300
+#: crates/desk-ui/src/commands.rs:1309
 msgid "New slide"
 msgstr "Salindia baru"
 
-#: crates/desk-ui/src/commands.rs:1305
+#: crates/desk-ui/src/commands.rs:1314
 msgid "_New Slide"
 msgstr "_Salindia Baru"
 
-#: crates/desk-ui/src/commands.rs:1308
+#: crates/desk-ui/src/commands.rs:1317
 msgid "Skip slide"
 msgstr "Lewati Salindia"
 
-#: crates/desk-ui/src/commands.rs:1313
+#: crates/desk-ui/src/commands.rs:1322
 msgid "_Skip Slide"
 msgstr "_Lewati Salindia"
 
-#: crates/desk-ui/src/commands.rs:1316
+#: crates/desk-ui/src/commands.rs:1325
 msgid "Comment on the slide"
 msgstr "Komentari salindia"
 
-#: crates/desk-ui/src/commands.rs:1321 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6168 crates/desk-ui/src/window.rs:6272
-#: crates/desk-ui/src/window.rs:6321
+#: crates/desk-ui/src/commands.rs:1330 crates/desk-ui/src/comments_page.rs:247
+#: crates/desk-ui/src/window.rs:6115 crates/desk-ui/src/window.rs:6219
+#: crates/desk-ui/src/window.rs:6268
 msgid "_Add Comment"
 msgstr "_Tambah Komentar"
 
-#: crates/desk-ui/src/commands.rs:1324 crates/desk-ui/src/editing/find.rs:365
+#: crates/desk-ui/src/commands.rs:1333 crates/desk-ui/src/editing/find.rs:365
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
 msgstr "Catatan Penyaji"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1338
 msgid "Presenter _Notes"
 msgstr "_Catatan Penyaji"
 
-#: crates/desk-ui/src/commands.rs:1330
+#: crates/desk-ui/src/commands.rs:1339
 msgid "Show Presenter Notes"
 msgstr "Tampilkan Catatan Penyaji"
 
-#: crates/desk-ui/src/commands.rs:1332
+#: crates/desk-ui/src/commands.rs:1341
 msgid "Previous or next slide"
 msgstr "Salindia sebelumnya atau berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1338
+#: crates/desk-ui/src/commands.rs:1347
 msgid "First or last slide"
 msgstr "Salindia pertama atau terakhir"
 
-#: crates/desk-ui/src/commands.rs:1345
+#: crates/desk-ui/src/commands.rs:1354
 msgid "Play the presentation"
 msgstr "Putar presentasi"
 
-#: crates/desk-ui/src/commands.rs:1350
+#: crates/desk-ui/src/commands.rs:1359
 msgid "Play from _Start"
 msgstr "Putar dari _Awal"
 
-#: crates/desk-ui/src/commands.rs:1352
+#: crates/desk-ui/src/commands.rs:1361
 msgid "Browse All Versions…"
 msgstr "Jelajahi Semua Versi…"
 
-#: crates/desk-ui/src/commands.rs:1352
+#: crates/desk-ui/src/commands.rs:1361
 msgid "_Browse Versions…"
 msgstr "_Jelajahi Versi…"
 
-#: crates/desk-ui/src/commands.rs:1353
+#: crates/desk-ui/src/commands.rs:1362
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/commands.rs:1354
+#: crates/desk-ui/src/commands.rs:1363
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/commands.rs:1355
+#: crates/desk-ui/src/commands.rs:1364
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/commands.rs:1356
+#: crates/desk-ui/src/commands.rs:1365
 msgid "_Lock Document"
 msgstr "_Kunci Dokumen"
 
-#: crates/desk-ui/src/commands.rs:1357
+#: crates/desk-ui/src/commands.rs:1366
 msgid "_Language and Region…"
 msgstr "Bahasa dan _Wilayah…"
 
-#: crates/desk-ui/src/commands.rs:1358
+#: crates/desk-ui/src/commands.rs:1367
 msgid "Language & Region…"
 msgstr "Bahasa dan Wilayah…"
 
-#: crates/desk-ui/src/commands.rs:1359
+#: crates/desk-ui/src/commands.rs:1368
 msgid "Reduce File _Size…"
 msgstr "Kurangi _Ukuran Berkas…"
 
-#: crates/desk-ui/src/commands.rs:1360
+#: crates/desk-ui/src/commands.rs:1369
 msgid "Save a _Copy…"
 msgstr "Simpan _Salinan…"
 
-#: crates/desk-ui/src/commands.rs:1362
+#: crates/desk-ui/src/commands.rs:1371
 msgid "_Move To…"
 msgstr "_Pindahkan ke…"
 
-#: crates/desk-ui/src/commands.rs:1363
+#: crates/desk-ui/src/commands.rs:1372
 msgid "Revert to _Last Opened"
 msgstr "_Kembalikan ke Versi Terakhir Dibuka"
 
-#: crates/desk-ui/src/commands.rs:1364
+#: crates/desk-ui/src/commands.rs:1373
 msgid "_Import Styles…"
 msgstr "Impor _Gaya…"
 
-#: crates/desk-ui/src/commands.rs:1365
+#: crates/desk-ui/src/commands.rs:1374
 msgid "Page _Thumbnails"
 msgstr "Mi_niatur Halaman"
 
-#: crates/desk-ui/src/commands.rs:1366
+#: crates/desk-ui/src/commands.rs:1375
 msgid "Table of C_ontents"
 msgstr "Daftar _Isi"
 
-#: crates/desk-ui/src/commands.rs:1367
+#: crates/desk-ui/src/commands.rs:1376
 msgid "Show Comments Pane"
 msgstr "Tampilkan Panel Komentar"
 
-#: crates/desk-ui/src/commands.rs:1367
+#: crates/desk-ui/src/commands.rs:1376
 msgid "_Comments"
 msgstr "K_omentar"
 
-#: crates/desk-ui/src/commands.rs:1368
+#: crates/desk-ui/src/commands.rs:1377
 msgid "Edit Page _Templates"
 msgstr "Su_nting Templat Halaman"
 
-#: crates/desk-ui/src/commands.rs:1370
+#: crates/desk-ui/src/commands.rs:1379
 msgid "Show _Guides"
 msgstr "_Tampilkan Panduan"
 
-#: crates/desk-ui/src/commands.rs:1371
+#: crates/desk-ui/src/commands.rs:1380
 msgid "Show Page _Template Guides"
 msgstr "Tampilkan Panduan Templat _Halaman"
 
-#: crates/desk-ui/src/commands.rs:1372
+#: crates/desk-ui/src/commands.rs:1381
 msgid "_Clear All Guides"
 msgstr "_Bersihkan Semua Panduan"
 
-#: crates/desk-ui/src/commands.rs:1373
+#: crates/desk-ui/src/commands.rs:1382
 msgid "C_opy Guides"
 msgstr "_Salin Panduan"
 
-#: crates/desk-ui/src/commands.rs:1376
+#: crates/desk-ui/src/commands.rs:1385
 msgid "_Paste Guides"
 msgstr "Tem_pel Panduan"
 
-#: crates/desk-ui/src/commands.rs:1379
+#: crates/desk-ui/src/commands.rs:1388
 msgid "Document _Warnings"
 msgstr "Peringatan _Dokumen"
 
-#: crates/desk-ui/src/commands.rs:1379
+#: crates/desk-ui/src/commands.rs:1388
 msgid "Show Warnings"
 msgstr "Tampilkan Peringatan Dokumen"
 
-#: crates/desk-ui/src/commands.rs:1380
+#: crates/desk-ui/src/commands.rs:1389
 msgid "As _Outline"
 msgstr "Sebaga_i Kerangka"
 
-#: crates/desk-ui/src/commands.rs:1381
+#: crates/desk-ui/src/commands.rs:1390
 msgid "_Auto"
 msgstr "_Otomatis"
 
-#: crates/desk-ui/src/commands.rs:1382
+#: crates/desk-ui/src/commands.rs:1391
 msgid "_Bigger"
 msgstr "Lebih _Besar"
 
-#: crates/desk-ui/src/commands.rs:1383
+#: crates/desk-ui/src/commands.rs:1392
 msgid "_Smaller"
 msgstr "Lebih _Kecil"
 
-#: crates/desk-ui/src/commands.rs:1384
+#: crates/desk-ui/src/commands.rs:1393
 msgid "_Table"
 msgstr "_Tabel"
 
-#: crates/desk-ui/src/commands.rs:1385 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1394 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "K_otak Teks"
 
-#: crates/desk-ui/src/commands.rs:1386
+#: crates/desk-ui/src/commands.rs:1395
 msgid "3D _Object…"
 msgstr "Ob_jek 3D…"
 
-#: crates/desk-ui/src/commands.rs:1387
+#: crates/desk-ui/src/commands.rs:1396
 msgid "Record _Audio…"
 msgstr "Rekam _Audio…"
 
-#: crates/desk-ui/src/commands.rs:1388
+#: crates/desk-ui/src/commands.rs:1397
 msgid "Image _Gallery"
 msgstr "Ga_leri Gambar"
 
-#: crates/desk-ui/src/commands.rs:1389 crates/desk-ui/src/shape_popover.rs:149
+#: crates/desk-ui/src/commands.rs:1398 crates/desk-ui/src/shape_popover.rs:149
 msgid "Dra_wing"
 msgstr "_Gambar Bebas"
 
-#: crates/desk-ui/src/commands.rs:1392
+#: crates/desk-ui/src/commands.rs:1401
 msgid "_Blank Page"
 msgstr "Ha_laman Kosong"
 
-#: crates/desk-ui/src/commands.rs:1393 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1402 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:74 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:672
 msgid "Add Page"
 msgstr "Tambah Halaman"
 
-#: crates/desk-ui/src/commands.rs:1395
+#: crates/desk-ui/src/commands.rs:1404
 msgid "_Page Break"
 msgstr "Pemisah _Halaman"
 
-#: crates/desk-ui/src/commands.rs:1396
+#: crates/desk-ui/src/commands.rs:1405
 msgid "Insert page break"
 msgstr "Sisipkan pemisah halaman"
 
-#: crates/desk-ui/src/commands.rs:1399
+#: crates/desk-ui/src/commands.rs:1408
 msgid "_Column Break"
 msgstr "Pemisah _Kolom"
 
-#: crates/desk-ui/src/commands.rs:1400
+#: crates/desk-ui/src/commands.rs:1409
 msgid "Insert column break"
 msgstr "Sisipkan pemisah kolom"
 
-#: crates/desk-ui/src/commands.rs:1403
+#: crates/desk-ui/src/commands.rs:1411
 msgid "_Layout Break"
 msgstr "_Pemisah Tata Letak"
 
-#: crates/desk-ui/src/commands.rs:1404
+#: crates/desk-ui/src/commands.rs:1412
 msgid "Insert layout break"
 msgstr "Sisipkan pemisah tata letak"
 
-#: crates/desk-ui/src/commands.rs:1406
+#: crates/desk-ui/src/commands.rs:1414
 msgid "_Section Break"
 msgstr "Pemisah _Bagian"
 
-#: crates/desk-ui/src/commands.rs:1407
+#: crates/desk-ui/src/commands.rs:1415
 msgid "Insert section break"
 msgstr "Sisipkan pemisah bagian"
 
-#: crates/desk-ui/src/commands.rs:1410
+#: crates/desk-ui/src/commands.rs:1418
 msgid "_Captured Pages…"
 msgstr "Halaman _Tangkapan…"
 
-#: crates/desk-ui/src/commands.rs:1411
+#: crates/desk-ui/src/commands.rs:1419
 msgid "_Auto Page Numbers…"
 msgstr "Nomor Halaman _Otomatis…"
 
-#: crates/desk-ui/src/commands.rs:1412
+#: crates/desk-ui/src/commands.rs:1420
 msgid "Page _Number"
 msgstr "_Nomor Halaman"
 
-#: crates/desk-ui/src/commands.rs:1413
+#: crates/desk-ui/src/commands.rs:1421
 msgid "Page Co_unt"
 msgstr "_Jumlah Halaman"
 
-#: crates/desk-ui/src/commands.rs:1414
+#: crates/desk-ui/src/commands.rs:1422
 msgid "_Date"
 msgstr "Tangga_l"
 
-#: crates/desk-ui/src/commands.rs:1415
+#: crates/desk-ui/src/commands.rs:1423
 msgid "Date & Time"
 msgstr "Tanggal dan Waktu"
 
-#: crates/desk-ui/src/commands.rs:1417
+#: crates/desk-ui/src/commands.rs:1425
 msgid "_File Name"
 msgstr "N_ama Berkas"
 
-#: crates/desk-ui/src/commands.rs:1418
+#: crates/desk-ui/src/commands.rs:1426
 msgid "Foot_note"
 msgstr "_Catatan Kaki"
 
-#: crates/desk-ui/src/commands.rs:1421
+#: crates/desk-ui/src/commands.rs:1429
 msgid "Ne_xt Note"
 msgstr "Catatan Berikutn_ya"
 
-#: crates/desk-ui/src/commands.rs:1422
+#: crates/desk-ui/src/commands.rs:1430
 msgid "Pre_vious Note"
 msgstr "Catatan Sebelu_mnya"
 
-#: crates/desk-ui/src/commands.rs:1423
+#: crates/desk-ui/src/commands.rs:1431
 msgid "Update Table of C_ontents"
 msgstr "Perbarui _Daftar Isi"
 
-#: crates/desk-ui/src/commands.rs:1424
+#: crates/desk-ui/src/commands.rs:1432
 msgid "_Bookmark"
 msgstr "P_enanda"
 
-#: crates/desk-ui/src/commands.rs:1429
+#: crates/desk-ui/src/commands.rs:1437
 msgid "Manage Bookmark _Suggestions"
 msgstr "Kelola Sara_n Penanda"
 
-#: crates/desk-ui/src/commands.rs:1431
+#: crates/desk-ui/src/commands.rs:1439
 msgid "Edit _Link…"
 msgstr "Sunting Tautan…"
 
-#: crates/desk-ui/src/commands.rs:1432
+#: crates/desk-ui/src/commands.rs:1440
 msgid "_Remove Link"
 msgstr "Hapu_s Tautan"
 
-#: crates/desk-ui/src/commands.rs:1433
+#: crates/desk-ui/src/commands.rs:1441
 msgid "Add _Linked Text Box"
 msgstr "Tambah _Kotak Teks Tertaut"
 
-#: crates/desk-ui/src/commands.rs:1434
+#: crates/desk-ui/src/commands.rs:1442
 msgid "Start _Thread"
 msgstr "_Mulai Alur"
 
-#: crates/desk-ui/src/commands.rs:1437
+#: crates/desk-ui/src/commands.rs:1445
 msgid "_New Thread"
 msgstr "Alu_r Baru"
 
-#: crates/desk-ui/src/commands.rs:1438 crates/desk-ui/src/undo_names.rs:34
+#: crates/desk-ui/src/commands.rs:1446 crates/desk-ui/src/undo_names.rs:34
 msgid "Create New Thread"
 msgstr "Buat Alur Baru"
 
-#: crates/desk-ui/src/commands.rs:1441
+#: crates/desk-ui/src/commands.rs:1449
 msgid "_Layout Order"
 msgstr "_Urutan Tata Letak"
 
-#: crates/desk-ui/src/commands.rs:1446
+#: crates/desk-ui/src/commands.rs:1454
 msgid "_Select All Text Boxes in the Thread"
 msgstr "Pilih Semua Kotak Teks dalam Alur"
 
-#: crates/desk-ui/src/commands.rs:1450
+#: crates/desk-ui/src/commands.rs:1458
 msgid "_Remove from the Thread"
 msgstr "_Hapus dari Alur"
 
-#: crates/desk-ui/src/commands.rs:1453
+#: crates/desk-ui/src/commands.rs:1461
 msgid "S_traight Connection Line"
 msgstr "Ga_ris Sambungan Lurus"
 
-#: crates/desk-ui/src/commands.rs:1456 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1464 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "Garis Sambungan Melengkung"
 
-#: crates/desk-ui/src/commands.rs:1460
+#: crates/desk-ui/src/commands.rs:1468
 msgid "Corn_er Connection Line"
 msgstr "Garis Sambungan Bersudut"
 
-#: crates/desk-ui/src/commands.rs:1462
+#: crates/desk-ui/src/commands.rs:1470
 msgid "Right Angle Connection Line"
 msgstr "Garis Sambungan Siku-Siku"
 
-#: crates/desk-ui/src/commands.rs:1463 crates/desk-ui/src/undo_names.rs:101
+#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:101
 msgid "Change Line Type"
 msgstr "Ubah Jenis Garis"
 
-#: crates/desk-ui/src/commands.rs:1464
+#: crates/desk-ui/src/commands.rs:1472
 msgid "Save as _Template…"
 msgstr "S_impan sebagai Templat…"
 
-#: crates/desk-ui/src/commands.rs:1465
+#: crates/desk-ui/src/commands.rs:1473
 msgid "Convert to Page _Layout…"
 msgstr "Ubah ke Tata _Letak Halaman…"
 
-#: crates/desk-ui/src/commands.rs:1468
+#: crates/desk-ui/src/commands.rs:1476
 msgid "Convert to _Word Processing"
 msgstr "Ubah k_e Pengolahan Kata"
 
-#: crates/desk-ui/src/commands.rs:1471
+#: crates/desk-ui/src/commands.rs:1479
 msgid "_Find…"
 msgstr "Cari…"
 
-#: crates/desk-ui/src/commands.rs:1472
+#: crates/desk-ui/src/commands.rs:1480
 msgid "Play from _This Slide"
 msgstr "Putar dari Salindia _Ini"
 
-#: crates/desk-ui/src/commands.rs:1473
+#: crates/desk-ui/src/commands.rs:1481
 msgid "_Rehearse Slideshow"
 msgstr "_Latih Pertunjukan Salindia"
 
-#: crates/desk-ui/src/commands.rs:1474
+#: crates/desk-ui/src/commands.rs:1482
 msgid "Re_cord Slideshow…"
 msgstr "_Rekam Pertunjukan Salindia…"
 
-#: crates/desk-ui/src/commands.rs:1475
+#: crates/desk-ui/src/commands.rs:1483
 msgid "_Presenter Display"
 msgstr "Tampilan _Penyaji"
 
-#: crates/desk-ui/src/commands.rs:1476
+#: crates/desk-ui/src/commands.rs:1484
 msgid "Play in a _Window"
 msgstr "Putar di _Jendela"
 
-#: crates/desk-ui/src/commands.rs:1477
+#: crates/desk-ui/src/commands.rs:1485
 msgid "_Outline"
 msgstr "_Kerangka"
 
-#: crates/desk-ui/src/commands.rs:1478
+#: crates/desk-ui/src/commands.rs:1486
 msgid "_Master Slides"
 msgstr "Salindia _Induk"
 
-#: crates/desk-ui/src/commands.rs:1479
+#: crates/desk-ui/src/commands.rs:1487
 msgid "Light _Table"
 msgstr "_Meja Cahaya"
 
-#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/commands.rs:1715
+#: crates/desk-ui/src/commands.rs:1488 crates/desk-ui/src/commands.rs:1723
 msgid "C_hart"
 msgstr "_Bagan"
 
-#: crates/desk-ui/src/commands.rs:1481
+#: crates/desk-ui/src/commands.rs:1489
 msgid "_Duplicate Slide"
 msgstr "_Duplikat Salindia"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1490
 msgid "_Delete Slide"
 msgstr "_Hapus Salindia"
 
-#: crates/desk-ui/src/commands.rs:1485
+#: crates/desk-ui/src/commands.rs:1493
 msgid "_Horizontally"
 msgstr "_Horizontal"
 
-#: crates/desk-ui/src/commands.rs:1488
+#: crates/desk-ui/src/commands.rs:1496
 msgid "_Vertically"
 msgstr "_Vertikal"
 
-#: crates/desk-ui/src/commands.rs:1489
+#: crates/desk-ui/src/commands.rs:1497
 msgid "_Evenly"
 msgstr "_Merata"
 
-#: crates/desk-ui/src/commands.rs:1490
+#: crates/desk-ui/src/commands.rs:1498
 msgid "Flip _Horizontally"
 msgstr "Balik Hori_zontal"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1499
 msgid "Flip _Vertically"
 msgstr "Balik _Vertikal"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1500
 msgid "Make _Editable"
 msgstr "Jadikan _Dapat Disunting"
 
-#: crates/desk-ui/src/commands.rs:1493 crates/desk-ui/src/undo_names.rs:234
+#: crates/desk-ui/src/commands.rs:1501 crates/desk-ui/src/undo_names.rs:234
 msgid "Make Sharp Point"
 msgstr "Jadikan Titik Tajam"
 
-#: crates/desk-ui/src/commands.rs:1494 crates/desk-ui/src/undo_names.rs:235
+#: crates/desk-ui/src/commands.rs:1502 crates/desk-ui/src/undo_names.rs:235
 msgid "Make Smooth Point"
 msgstr "Jadikan Titik Halus"
 
-#: crates/desk-ui/src/commands.rs:1495 crates/desk-ui/src/undo_names.rs:236
+#: crates/desk-ui/src/commands.rs:1503 crates/desk-ui/src/undo_names.rs:236
 msgid "Make Bézier Point"
 msgstr "Jadikan Titik Bézier"
 
-#: crates/desk-ui/src/commands.rs:1497 crates/desk-ui/src/undo_names.rs:237
+#: crates/desk-ui/src/commands.rs:1505 crates/desk-ui/src/undo_names.rs:237
 msgid "Join"
 msgstr "Sambung"
 
-#: crates/desk-ui/src/commands.rs:1498 crates/desk-ui/src/undo_names.rs:238
+#: crates/desk-ui/src/commands.rs:1506 crates/desk-ui/src/undo_names.rs:238
 msgid "Divide Path"
 msgstr "Pisahkan Jalur"
 
-#: crates/desk-ui/src/commands.rs:1499 crates/desk-ui/src/undo_names.rs:239
+#: crates/desk-ui/src/commands.rs:1507 crates/desk-ui/src/undo_names.rs:239
 msgid "Close Path"
 msgstr "Tutup Jalur"
 
-#: crates/desk-ui/src/commands.rs:1500
+#: crates/desk-ui/src/commands.rs:1508
 msgid "Smoo_th Path"
 msgstr "_Haluskan Jalur"
 
-#: crates/desk-ui/src/commands.rs:1501
+#: crates/desk-ui/src/commands.rs:1509
 msgid "Sha_rpen Path"
 msgstr "Tajamka_n Jalur"
 
-#: crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:1512
 msgid "_Reset Text and Object Handles"
 msgstr "Atur Ula_ng Pegangan Teks dan Objek"
 
-#: crates/desk-ui/src/commands.rs:1507
+#: crates/desk-ui/src/commands.rs:1515
 msgid "Reset _Mask"
 msgstr "_Atur Ulang Masker"
 
-#: crates/desk-ui/src/commands.rs:1514
+#: crates/desk-ui/src/commands.rs:1522
 msgid "Add row above"
 msgstr "Tambah Baris di Atas"
 
-#: crates/desk-ui/src/commands.rs:1519
+#: crates/desk-ui/src/commands.rs:1527
 msgid "Add Row _Above"
 msgstr "Tambah Baris di _Atas"
 
-#: crates/desk-ui/src/commands.rs:1523
+#: crates/desk-ui/src/commands.rs:1531
 msgid "Add row below"
 msgstr "Tambah Baris di Bawah"
 
-#: crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:1536
 msgid "Add Row _Below"
 msgstr "Tambah Baris di _Bawah"
 
-#: crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/commands.rs:1538
 msgid "_Delete Row"
 msgstr "_Hapus Baris"
 
-#: crates/desk-ui/src/commands.rs:1533
+#: crates/desk-ui/src/commands.rs:1541
 msgid "Add column before"
 msgstr "Tambah Kolom Sebelum"
 
-#: crates/desk-ui/src/commands.rs:1538
+#: crates/desk-ui/src/commands.rs:1546
 msgid "Add Column B_efore"
 msgstr "Ta_mbah Kolom Sebelum"
 
-#: crates/desk-ui/src/commands.rs:1542
+#: crates/desk-ui/src/commands.rs:1550
 msgid "Add column after"
 msgstr "Tambah Kolom Sesudah"
 
-#: crates/desk-ui/src/commands.rs:1547
+#: crates/desk-ui/src/commands.rs:1555
 msgid "Add Column A_fter"
 msgstr "Tambah Kolom _Sesudah"
 
-#: crates/desk-ui/src/commands.rs:1549
+#: crates/desk-ui/src/commands.rs:1557
 msgid "Delete Co_lumn"
 msgstr "Hap_us Kolom"
 
-#: crates/desk-ui/src/commands.rs:1550
+#: crates/desk-ui/src/commands.rs:1558
 msgid "C_lear"
 msgstr "Koso_ngkan"
 
-#: crates/desk-ui/src/commands.rs:1551
+#: crates/desk-ui/src/commands.rs:1559
 msgid "Clear All"
 msgstr "Bersihkan Semua"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1561
 msgid "Sort _Ascending"
 msgstr "U_rutkan Menaik"
 
-#: crates/desk-ui/src/commands.rs:1554
+#: crates/desk-ui/src/commands.rs:1562
 msgid "Sort _Descending"
 msgstr "Urutkan M_enurun"
 
-#: crates/desk-ui/src/commands.rs:1555
+#: crates/desk-ui/src/commands.rs:1563
 msgid "_Merge Cells"
 msgstr "Gabung_kan Sel"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1564
 msgid "Autofill _Down"
 msgstr "Isi ke Ba_wah"
 
-#: crates/desk-ui/src/commands.rs:1557
+#: crates/desk-ui/src/commands.rs:1565
 msgid "Autofill _Right"
 msgstr "Isi ke _Kanan"
 
-#: crates/desk-ui/src/commands.rs:1558 crates/desk-ui/src/undo_names.rs:127
+#: crates/desk-ui/src/commands.rs:1566 crates/desk-ui/src/undo_names.rs:127
 msgid "Break Apart"
 msgstr "Pisahkan"
 
-#: crates/desk-ui/src/commands.rs:1559
+#: crates/desk-ui/src/commands.rs:1567
 msgid "Save to My Shapes…"
 msgstr "Simpan ke Bentuk Saya…"
 
-#: crates/desk-ui/src/commands.rs:1560
+#: crates/desk-ui/src/commands.rs:1568
 msgid "Move to Section _Master"
 msgstr "Pindahkan ke _Induk Bagian"
 
-#: crates/desk-ui/src/commands.rs:1562
+#: crates/desk-ui/src/commands.rs:1570
 msgid "Move Object to Section Layout"
 msgstr "Pindahkan Objek ke Tata Letak Bagian"
 
-#: crates/desk-ui/src/commands.rs:1564
+#: crates/desk-ui/src/commands.rs:1572
 msgid "Move to _Page"
 msgstr "_Pindahkan ke Halaman"
 
-#: crates/desk-ui/src/commands.rs:1567
+#: crates/desk-ui/src/commands.rs:1575
 msgid "Make Background Objects _Selectable"
 msgstr "_Jadikan Objek Latar Dapat Dipilih"
 
-#: crates/desk-ui/src/commands.rs:1572
+#: crates/desk-ui/src/commands.rs:1580
 msgid "Make Master _Objects Selectable"
 msgstr "Jadikan _Objek Induk Dapat Dipilih"
 
-#: crates/desk-ui/src/commands.rs:1575
+#: crates/desk-ui/src/commands.rs:1583
 msgid "Make Layout Objects Selectable"
 msgstr "Buat Objek Tata Letak Dapat Dipilih"
 
-#: crates/desk-ui/src/commands.rs:1577 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1585 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "_Sorot"
 
-#: crates/desk-ui/src/commands.rs:1578
+#: crates/desk-ui/src/commands.rs:1586
 msgid "_Remove Highlights and Comments"
 msgstr "Hapus S_orotan dan Komentar"
 
-#: crates/desk-ui/src/commands.rs:1580
+#: crates/desk-ui/src/commands.rs:1588
 msgid "_Show Comments"
 msgstr "_Tampilkan Komentar"
 
-#: crates/desk-ui/src/commands.rs:1581
+#: crates/desk-ui/src/commands.rs:1589
 msgid "Delete _Page…"
 msgstr "Ha_pus Halaman…"
 
-#: crates/desk-ui/src/commands.rs:1582
+#: crates/desk-ui/src/commands.rs:1590
 msgid "No Guesses Found"
 msgstr "Tidak Ada Tebakan"
 
-#: crates/desk-ui/src/commands.rs:1583
+#: crates/desk-ui/src/commands.rs:1591
 msgid "_Automatically Update on Open"
 msgstr "Perb_arui Otomatis Saat Dibuka"
 
-#: crates/desk-ui/src/commands.rs:1584
+#: crates/desk-ui/src/commands.rs:1592
 msgid "Show _Directory Path"
 msgstr "Tampilkan Jalur _Direktori"
 
-#: crates/desk-ui/src/commands.rs:1587
+#: crates/desk-ui/src/commands.rs:1595
 msgid "Always Show File_name Extension"
 msgstr "Selalu Tampil_kan Ekstensi Nama Berkas"
 
-#: crates/desk-ui/src/commands.rs:1589
+#: crates/desk-ui/src/commands.rs:1597
 msgid "Use as _Sender Field"
 msgstr "Gun_akan sebagai Kolom Isian Pengirim"
 
-#: crates/desk-ui/src/commands.rs:1590
+#: crates/desk-ui/src/commands.rs:1598
 msgid "Fill With _My Card"
 msgstr "Isi _dengan Kartu Saya"
 
-#: crates/desk-ui/src/commands.rs:1591
+#: crates/desk-ui/src/commands.rs:1599
 msgid "Single _Line Address"
 msgstr "Alamat Satu Ba_ris"
 
-#: crates/desk-ui/src/commands.rs:1592
+#: crates/desk-ui/src/commands.rs:1600
 msgid "_Fonts…"
 msgstr "_Fon…"
 
-#: crates/desk-ui/src/commands.rs:1593
+#: crates/desk-ui/src/commands.rs:1601
 msgid "P_honetic Guide Text…"
 msgstr "Teks P_anduan Fonetik…"
 
-#: crates/desk-ui/src/commands.rs:1596
+#: crates/desk-ui/src/commands.rs:1604
 msgid "_Remove Phonetic Guide Text"
 msgstr "_Hapus Teks Panduan Fonetik"
 
-#: crates/desk-ui/src/commands.rs:1599 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:1607 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "_Lacak Perubahan"
 
-#: crates/desk-ui/src/commands.rs:1600
+#: crates/desk-ui/src/commands.rs:1608
 msgid "Acc_ept Change"
 msgstr "Terima Perubaha_n"
 
-#: crates/desk-ui/src/commands.rs:1603
+#: crates/desk-ui/src/commands.rs:1611
 msgid "Re_ject Change"
 msgstr "Tolak Per_ubahan"
 
-#: crates/desk-ui/src/commands.rs:1606 crates/desk-ui/src/window.rs:5289
+#: crates/desk-ui/src/commands.rs:1614 crates/desk-ui/src/window.rs:5236
 msgid "_Accept All Changes"
 msgstr "Terima Semua _Perubahan"
 
-#: crates/desk-ui/src/commands.rs:1607 crates/desk-ui/src/window.rs:5288
+#: crates/desk-ui/src/commands.rs:1615 crates/desk-ui/src/window.rs:5235
 msgid "_Reject All Changes"
 msgstr "To_lak Semua Perubahan"
 
-#: crates/desk-ui/src/commands.rs:1608
+#: crates/desk-ui/src/commands.rs:1616
 msgid "_Save a Copy as Final…"
 msgstr "_Simpan Salinan sebagai Final…"
 
-#: crates/desk-ui/src/commands.rs:1609
+#: crates/desk-ui/src/commands.rs:1617
 msgid "Convert _Quotes"
 msgstr "Ubah _Tanda Kutip"
 
-#: crates/desk-ui/src/commands.rs:1610
+#: crates/desk-ui/src/commands.rs:1618
 msgid "Make _Upper Case"
 msgstr "Jadikan Huruf _Besar"
 
-#: crates/desk-ui/src/commands.rs:1611
+#: crates/desk-ui/src/commands.rs:1619
 msgid "Make _Lower Case"
 msgstr "Jadikan Huruf _Kecil"
 
-#: crates/desk-ui/src/commands.rs:1612
+#: crates/desk-ui/src/commands.rs:1620
 msgid "_Capitalize"
 msgstr "Ka_pitalkan"
 
-#: crates/desk-ui/src/commands.rs:1615
+#: crates/desk-ui/src/commands.rs:1623
 msgid "Check Spelling While _Typing"
 msgstr "Periksa Ejaan Saat _Mengetik"
 
-#: crates/desk-ui/src/commands.rs:1619
+#: crates/desk-ui/src/commands.rs:1627
 msgid "Check _Grammar While Typing"
 msgstr "Periksa _Tata Bahasa Saat Mengetik"
 
-#: crates/desk-ui/src/commands.rs:1623
+#: crates/desk-ui/src/commands.rs:1631
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Cari di _Kamus dan Tesaurus"
 
-#: crates/desk-ui/src/commands.rs:1625
+#: crates/desk-ui/src/commands.rs:1633
 msgid "Search the _Web"
 msgstr "Cari di _Web"
 
-#: crates/desk-ui/src/commands.rs:1626
+#: crates/desk-ui/src/commands.rs:1634
 msgid "Search in Wi_kipedia"
 msgstr "_Cari di Wikipedia"
 
-#: crates/desk-ui/src/commands.rs:1627
+#: crates/desk-ui/src/commands.rs:1635
 msgid "Show _Statistics"
 msgstr "Tampilkan _Statistik"
 
-#: crates/desk-ui/src/commands.rs:1628
+#: crates/desk-ui/src/commands.rs:1636
 msgid "_Strikethrough"
 msgstr "Core_t"
 
-#: crates/desk-ui/src/commands.rs:1629
+#: crates/desk-ui/src/commands.rs:1637
 msgid "_Right to Left"
 msgstr "K_anan ke Kiri"
 
-#: crates/desk-ui/src/commands.rs:1630
+#: crates/desk-ui/src/commands.rs:1638
 msgid "_Decrease Indent"
 msgstr "Kurangi _Inden"
 
-#: crates/desk-ui/src/commands.rs:1631
+#: crates/desk-ui/src/commands.rs:1639
 msgid "Decrease Indent Level"
 msgstr "Kurangi Tingkat Inden"
 
-#: crates/desk-ui/src/commands.rs:1633
+#: crates/desk-ui/src/commands.rs:1641
 msgid "_Increase Indent"
 msgstr "Ta_mbah Inden"
 
-#: crates/desk-ui/src/commands.rs:1634
+#: crates/desk-ui/src/commands.rs:1642
 msgid "Increase Indent Level"
 msgstr "Tambah Tingkat Inden"
 
-#: crates/desk-ui/src/commands.rs:1636
+#: crates/desk-ui/src/commands.rs:1644
 msgid "_Instant Alpha"
 msgstr "Al_fa Instan"
 
-#: crates/desk-ui/src/commands.rs:1637
+#: crates/desk-ui/src/commands.rs:1645
 msgid "Restore _Colors"
 msgstr "Pu_lihkan Warna"
 
-#: crates/desk-ui/src/commands.rs:1638
+#: crates/desk-ui/src/commands.rs:1646
 msgid "Reapply _Defaults to Selection"
 msgstr "Terapkan Ulang _Bawaan ke Pilihan"
 
-#: crates/desk-ui/src/commands.rs:1641
+#: crates/desk-ui/src/commands.rs:1649
 msgid "Set as Default _Text Box Appearance"
 msgstr "_Jadikan Tampilan Bawaan Kotak Teks"
 
-#: crates/desk-ui/src/commands.rs:1644
+#: crates/desk-ui/src/commands.rs:1652
 msgid "Show Co_nnection Lines"
 msgstr "Tampilkan Garis _Penghubung"
 
-#: crates/desk-ui/src/commands.rs:1645
+#: crates/desk-ui/src/commands.rs:1653
 msgid "_First Slide"
 msgstr "Salindia _Pertama"
 
-#: crates/desk-ui/src/commands.rs:1646
+#: crates/desk-ui/src/commands.rs:1654
 msgid "_Last Slide"
 msgstr "Salindia _Terakhir"
 
-#: crates/desk-ui/src/commands.rs:1647
+#: crates/desk-ui/src/commands.rs:1655
 msgid "_First Page"
 msgstr "Halaman _Pertama"
 
-#: crates/desk-ui/src/commands.rs:1650
+#: crates/desk-ui/src/commands.rs:1658
 msgid "_Last Page"
 msgstr "Halaman _Terakhir"
 
-#: crates/desk-ui/src/commands.rs:1653
+#: crates/desk-ui/src/commands.rs:1661
 msgid "Zoom to Fit _Content"
 msgstr "Perbesar agar _Isi Muat"
 
-#: crates/desk-ui/src/commands.rs:1654
+#: crates/desk-ui/src/commands.rs:1662
 msgid "_Auto-Center"
 msgstr "Tengahkan _Otomatis"
 
-#: crates/desk-ui/src/commands.rs:1657
+#: crates/desk-ui/src/commands.rs:1665
 msgid "_Update Style from Selection"
 msgstr "_Perbarui Gaya dari Pilihan"
 
-#: crates/desk-ui/src/commands.rs:1659 crates/desk-ui/src/commands.rs:1704
+#: crates/desk-ui/src/commands.rs:1667 crates/desk-ui/src/commands.rs:1712
 msgid "_New Style from Selection"
 msgstr "_Gaya Baru dari Pilihan"
 
-#: crates/desk-ui/src/commands.rs:1660
+#: crates/desk-ui/src/commands.rs:1668
 msgid "Define as _Default Style"
 msgstr "Tetapkan sebagai Gaya _Bawaan"
 
-#: crates/desk-ui/src/commands.rs:1661 crates/desk-ui/src/commands.rs:1677
+#: crates/desk-ui/src/commands.rs:1669 crates/desk-ui/src/commands.rs:1685
 #: crates/desk-ui/src/object_styles_pane.rs:229
 msgid "_Rename Style…"
 msgstr "_Ubah Nama Gaya…"
 
-#: crates/desk-ui/src/commands.rs:1662
+#: crates/desk-ui/src/commands.rs:1670
 #: crates/desk-ui/src/object_styles_pane.rs:230
 msgid "De_lete Style"
 msgstr "_Hapus Gaya"
 
-#: crates/desk-ui/src/commands.rs:1665
+#: crates/desk-ui/src/commands.rs:1673
 msgid "New _Paragraph Style from Selection…"
 msgstr "Gaya _Paragraf Baru dari Pilihan…"
 
-#: crates/desk-ui/src/commands.rs:1669
+#: crates/desk-ui/src/commands.rs:1677
 msgid "New _Character Style from Selection…"
 msgstr "Gaya _Karakter Baru dari Pilihan…"
 
-#: crates/desk-ui/src/commands.rs:1671
+#: crates/desk-ui/src/commands.rs:1679
 msgid "New _List Style from Selection…"
 msgstr "Gaya _Daftar Baru dari Pilihan…"
 
-#: crates/desk-ui/src/commands.rs:1672
+#: crates/desk-ui/src/commands.rs:1680
 #: crates/desk-ui/src/object_styles_pane.rs:226
 msgid "Re_define Style from Selection"
 msgstr "_Definisikan Ulang Gaya dari Pilihan"
 
-#: crates/desk-ui/src/commands.rs:1673
+#: crates/desk-ui/src/commands.rs:1681
 msgid "Re_vert to Defined Style"
 msgstr "_Kembalikan ke Gaya yang Didefinisikan"
 
-#: crates/desk-ui/src/commands.rs:1674
+#: crates/desk-ui/src/commands.rs:1682
 msgid "_Select All Uses"
 msgstr "_Pilih Semua Penggunaan"
 
-#: crates/desk-ui/src/commands.rs:1675
+#: crates/desk-ui/src/commands.rs:1683
 msgid "Re_place All Uses…"
 msgstr "_Ganti Semua Penggunaan…"
 
-#: crates/desk-ui/src/commands.rs:1676
+#: crates/desk-ui/src/commands.rs:1684
 msgid "_Following Paragraph Style…"
 msgstr "Gaya Paragraf _Berikutnya…"
 
-#: crates/desk-ui/src/commands.rs:1678
+#: crates/desk-ui/src/commands.rs:1686
 msgid "_Delete Style…"
 msgstr "_Hapus Gaya…"
 
-#: crates/desk-ui/src/commands.rs:1682
+#: crates/desk-ui/src/commands.rs:1690
 msgid "D_uplicate"
 msgstr "D_uplikat"
 
-#: crates/desk-ui/src/commands.rs:1685
+#: crates/desk-ui/src/commands.rs:1693
 msgid "_One Page"
 msgstr "_Satu Halaman"
 
-#: crates/desk-ui/src/commands.rs:1686
+#: crates/desk-ui/src/commands.rs:1694
 msgid "_Two Pages"
 msgstr "_Dua Halaman"
 
-#: crates/desk-ui/src/commands.rs:1687
+#: crates/desk-ui/src/commands.rs:1695
 msgid "Unite Shapes"
 msgstr "Gabungkan Bentuk"
 
-#: crates/desk-ui/src/commands.rs:1688
+#: crates/desk-ui/src/commands.rs:1696
 msgid "Intersect Shapes"
 msgstr "Irisan Bentuk"
 
-#: crates/desk-ui/src/commands.rs:1689
+#: crates/desk-ui/src/commands.rs:1697
 msgid "Subtract Shapes"
 msgstr "Kurangi Bentuk"
 
-#: crates/desk-ui/src/commands.rs:1690
+#: crates/desk-ui/src/commands.rs:1698
 msgid "Exclude Shapes"
 msgstr "Kecualikan Bentuk"
 
-#: crates/desk-ui/src/commands.rs:1691
+#: crates/desk-ui/src/commands.rs:1699
 msgid "_Ignore Spelling"
 msgstr "Le_wati Ejaan"
 
-#: crates/desk-ui/src/commands.rs:1692
+#: crates/desk-ui/src/commands.rs:1700
 msgid "_Learn Spelling"
 msgstr "Pela_jari Ejaan"
 
-#: crates/desk-ui/src/commands.rs:1693
+#: crates/desk-ui/src/commands.rs:1701
 msgid "Never _Hyphenate"
 msgstr "Jangan Perna_h Penggal"
 
-#: crates/desk-ui/src/commands.rs:1694
+#: crates/desk-ui/src/commands.rs:1702
 msgid "Allow _Hyphenation"
 msgstr "I_zinkan Pemenggalan"
 
-#: crates/desk-ui/src/commands.rs:1695
+#: crates/desk-ui/src/commands.rs:1703
 msgid "Set Pass_word…"
 msgstr "Atur Kata San_di…"
 
-#: crates/desk-ui/src/commands.rs:1696
+#: crates/desk-ui/src/commands.rs:1704
 msgid "Change Pass_word…"
 msgstr "Uba_h Kata Sandi…"
 
-#: crates/desk-ui/src/commands.rs:1697
+#: crates/desk-ui/src/commands.rs:1705
 msgid "Page _Templates…"
 msgstr "T_emplat Halaman…"
 
-#: crates/desk-ui/src/commands.rs:1698
+#: crates/desk-ui/src/commands.rs:1706
 msgid "_Reapply Page Template"
 msgstr "Terapkan _Ulang Templat Halaman"
 
-#: crates/desk-ui/src/commands.rs:1701
+#: crates/desk-ui/src/commands.rs:1709
 msgid "_Mail Merge…"
 msgstr "_Gabungan Surat…"
 
-#: crates/desk-ui/src/commands.rs:1706
+#: crates/desk-ui/src/commands.rs:1714
 msgid "_About {app}"
 msgstr "Tentan_g {app}"
 
-#: crates/desk-ui/src/commands.rs:1709
+#: crates/desk-ui/src/commands.rs:1717
 msgid "_Zoom"
 msgstr "_Zoom"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1719
 msgid "_Align Objects"
 msgstr "Ra_takan Objek"
 
-#: crates/desk-ui/src/commands.rs:1712
+#: crates/desk-ui/src/commands.rs:1720
 msgid "Mask with S_hape"
 msgstr "Mask_er dengan Bentuk"
 
-#: crates/desk-ui/src/commands.rs:1713
+#: crates/desk-ui/src/commands.rs:1721
 msgid "_Author Color"
 msgstr "_Warna Penulis"
 
-#: crates/desk-ui/src/commands.rs:1714
+#: crates/desk-ui/src/commands.rs:1722
 msgid "Change _Markup"
 msgstr "Ubah _Markah"
 
-#: crates/desk-ui/src/commands.rs:1716
+#: crates/desk-ui/src/commands.rs:1724
 msgid "S_hape"
 msgstr "_Bentuk"
 
-#: crates/desk-ui/src/commands.rs:1717
+#: crates/desk-ui/src/commands.rs:1725
 msgid "_Table of Contents"
 msgstr "Daf_tar Isi"
 
-#: crates/desk-ui/src/commands.rs:1720
+#: crates/desk-ui/src/commands.rs:1728
 msgid "Previous or Next Place"
 msgstr "Tempat Sebelumnya atau Berikutnya"
 
-#: crates/desk-ui/src/commands.rs:1723
+#: crates/desk-ui/src/commands.rs:1731
 msgid "Navigate _By"
 msgstr "Na_vigasi Menurut"
 
-#: crates/desk-ui/src/commands.rs:1724
+#: crates/desk-ui/src/commands.rs:1732
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Jumlah Kata"
 
-#: crates/desk-ui/src/commands.rs:1725
+#: crates/desk-ui/src/commands.rs:1733
 msgid "_Wrap"
 msgstr "L_ilitan"
 
-#: crates/desk-ui/src/commands.rs:1726
+#: crates/desk-ui/src/commands.rs:1734
 #: crates/desk-ui/src/document_controls.rs:157
-#: crates/desk-ui/src/format_pane.rs:114 crates/desk-ui/src/more_pane.rs:123
-#: crates/desk-ui/src/styles_drawer.rs:585 crates/desk-ui/src/undo_names.rs:152
+#: crates/desk-ui/src/format_pane.rs:130 crates/desk-ui/src/format_pane.rs:159
+#: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:585
+#: crates/desk-ui/src/undo_names.rs:152
 msgid "Paragraph Style"
 msgstr "Gaya Paragraf"
 
-#: crates/desk-ui/src/commands.rs:1727
+#: crates/desk-ui/src/commands.rs:1735
 msgid "C_haracter Style"
 msgstr "Gaya _Karakter"
 
-#: crates/desk-ui/src/commands.rs:1728
+#: crates/desk-ui/src/commands.rs:1736
 msgid "L_ist"
 msgstr "_Daftar"
 
-#: crates/desk-ui/src/commands.rs:1729
+#: crates/desk-ui/src/commands.rs:1737
 msgid "_Line Spacing"
 msgstr "_Spasi Baris"
 
-#: crates/desk-ui/src/commands.rs:1730
+#: crates/desk-ui/src/commands.rs:1738
 msgid "Col_umns"
 msgstr "K_olom"
 
-#: crates/desk-ui/src/commands.rs:1731 crates/desk-ui/src/spelling_window.rs:55
+#: crates/desk-ui/src/commands.rs:1739 crates/desk-ui/src/spelling_window.rs:55
 msgid "Guesses"
 msgstr "Tebakan"
 
-#: crates/desk-ui/src/commands.rs:1732
+#: crates/desk-ui/src/commands.rs:1740
 msgid "Number _Format"
 msgstr "_Format Angka"
 
-#: crates/desk-ui/src/commands.rs:1733
+#: crates/desk-ui/src/commands.rs:1741
 msgid "Date and Time _Format"
 msgstr "_Format Tanggal dan Waktu"
 
-#: crates/desk-ui/src/commands.rs:1734
+#: crates/desk-ui/src/commands.rs:1742
 msgid "Change _Field"
 msgstr "Ubah _Kolom Isian"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1743
 msgid "_Sender Field"
 msgstr "Kolom Isian _Pengirim"
 
-#: crates/desk-ui/src/commands.rs:1736
+#: crates/desk-ui/src/commands.rs:1744
 msgid "_Mail Merge Field"
 msgstr "Kolom Isian _Gabungan Surat"
 
-#: crates/desk-ui/src/commands.rs:1737 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:1745 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:155
 msgid "Populate With"
 msgstr "Isi dengan"
 
-#: crates/desk-ui/src/commands.rs:1738
+#: crates/desk-ui/src/commands.rs:1746
 msgid "_Shortcut"
 msgstr "_Pintasan"
 
-#: crates/desk-ui/src/commands.rs:1886 crates/desk-ui/src/window.rs:5943
+#: crates/desk-ui/src/commands.rs:1894 crates/desk-ui/src/window.rs:5890
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Halaman"
 
-#: crates/desk-ui/src/commands.rs:1887
+#: crates/desk-ui/src/commands.rs:1895
 msgid "Sheets and Tables"
 msgstr "Lembar dan Tabel"
 
-#: crates/desk-ui/src/commands.rs:1888
+#: crates/desk-ui/src/commands.rs:1896
 msgid "Slides"
 msgstr "Salindia"
 
@@ -3654,7 +3662,7 @@ msgstr "Kemarin pukul {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:26
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/table_pane.rs:316 crates/desk-ui/src/undo_names.rs:214
+#: crates/desk-ui/src/table_pane.rs:313 crates/desk-ui/src/undo_names.rs:214
 #: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "Komentar"
@@ -3748,7 +3756,7 @@ msgstr "Komentar oleh {author}"
 
 #: crates/desk-ui/src/comments_page.rs:757
 #: crates/desk-ui/src/drawing_bar.rs:101 crates/desk-ui/src/object_bar.rs:96
-#: crates/desk-ui/src/record_dialog.rs:119 crates/desk-ui/src/window.rs:5908
+#: crates/desk-ui/src/record_dialog.rs:119 crates/desk-ui/src/window.rs:5855
 msgid "_Done"
 msgstr "_Selesai"
 
@@ -3757,7 +3765,7 @@ msgid "Highlight"
 msgstr "Sorotan"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:261 crates/desk-ui/src/window.rs:5950
+#: crates/desk-ui/src/undo_names.rs:261 crates/desk-ui/src/window.rs:5897
 msgid "Table of Contents"
 msgstr "Daftar Isi"
 
@@ -3783,13 +3791,13 @@ msgstr "Sisipkan daftar isi di kursor"
 
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/function_browser.rs:17
-#: crates/desk-ui/src/table_pane.rs:31
+#: crates/desk-ui/src/table_pane.rs:32
 msgid "Date and Time"
 msgstr "Tanggal dan Waktu"
 
 #: crates/desk-ui/src/custom_format.rs:20
 #: crates/desk-ui/src/language_region.rs:275
-#: crates/desk-ui/src/table_pane.rs:28
+#: crates/desk-ui/src/table_pane.rs:29
 msgid "Number"
 msgstr "Angka"
 
@@ -3798,16 +3806,17 @@ msgstr "Angka"
 #: crates/desk-ui/src/custom_format.rs:95
 #: crates/desk-ui/src/editing/object_inserts.rs:280
 #: crates/desk-ui/src/editing/threads.rs:140
-#: crates/desk-ui/src/editing/threads.rs:493
-#: crates/desk-ui/src/editing/threads.rs:527
-#: crates/desk-ui/src/editing/threads.rs:540
-#: crates/desk-ui/src/editing/threads.rs:581 crates/desk-ui/src/fonts.rs:524
-#: crates/desk-ui/src/formatting.rs:380 crates/desk-ui/src/formatting.rs:469
-#: crates/desk-ui/src/formatting.rs:506
+#: crates/desk-ui/src/editing/threads.rs:494
+#: crates/desk-ui/src/editing/threads.rs:528
+#: crates/desk-ui/src/editing/threads.rs:543
+#: crates/desk-ui/src/editing/threads.rs:573
+#: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:524
+#: crates/desk-ui/src/formatting.rs:395 crates/desk-ui/src/formatting.rs:486
+#: crates/desk-ui/src/formatting.rs:522
 #: crates/desk-ui/src/function_browser.rs:23
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
-#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:35
+#: crates/desk-ui/src/shortcuts.rs:17 crates/desk-ui/src/table_pane.rs:36
 #: crates/desk-ui/src/undo_names.rs:171
 msgid "Text"
 msgstr "Teks"
@@ -3822,7 +3831,7 @@ msgstr "Desimal"
 
 #: crates/desk-ui/src/custom_format.rs:33
 #: crates/desk-ui/src/language_region.rs:275
-#: crates/desk-ui/src/table_pane.rs:29
+#: crates/desk-ui/src/table_pane.rs:30
 msgid "Currency"
 msgstr "Mata Uang"
 
@@ -3904,7 +3913,7 @@ msgstr "Triliunan"
 msgid "Trillions (T)"
 msgstr "Triliunan (T)"
 
-#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:34
+#: crates/desk-ui/src/custom_format.rs:71 crates/desk-ui/src/table_pane.rs:35
 msgid "Scientific"
 msgstr "Ilmiah"
 
@@ -3917,8 +3926,8 @@ msgid "Create Custom Format"
 msgstr "Buat Format Khusus"
 
 #: crates/desk-ui/src/custom_format.rs:117
-#: crates/desk-ui/src/format_pane.rs:216 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4532
+#: crates/desk-ui/src/format_pane.rs:255 crates/desk-ui/src/inspector.rs:172
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4512
 msgid "Format"
 msgstr "Format"
 
@@ -4014,14 +4023,14 @@ msgid_plural "{n} pages"
 msgstr[0] "{n} halaman"
 
 #: crates/desk-ui/src/document_controls.rs:151
-#: crates/desk-ui/src/formatting.rs:448 crates/desk-ui/src/inspector.rs:135
-#: crates/desk-ui/src/layout_pane.rs:251 crates/desk-ui/src/layout_pane.rs:600
+#: crates/desk-ui/src/formatting.rs:465 crates/desk-ui/src/inspector.rs:135
+#: crates/desk-ui/src/layout_pane.rs:242 crates/desk-ui/src/layout_pane.rs:599
 #: crates/desk-ui/src/links.rs:104
 msgid "Page"
 msgstr "Halaman"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:524 crates/desk-ui/src/layout_pane.rs:600
+#: crates/desk-ui/src/formatting.rs:538 crates/desk-ui/src/layout_pane.rs:599
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:259
 msgid "Section"
 msgstr "Bagian"
@@ -4167,7 +4176,7 @@ msgid "Drawing Tools"
 msgstr "Alat Gambar"
 
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
-#: crates/desk-ui/src/effects.rs:211 crates/desk-ui/src/effects.rs:221
+#: crates/desk-ui/src/effects.rs:215 crates/desk-ui/src/effects.rs:225
 #: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:740
 #: crates/desk-ui/src/preferences.rs:1231
 msgid "Color"
@@ -4181,7 +4190,7 @@ msgstr "_Lebar"
 msgid "Draw with the pointer or a stylus"
 msgstr "Gambar dengan penunjuk atau stilus"
 
-#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:415
+#: crates/desk-ui/src/drawing_pane.rs:34 crates/desk-ui/src/formatting.rs:432
 #: crates/desk-ui/src/inspector.rs:130
 msgid "Drawing"
 msgstr "Gambar"
@@ -4191,7 +4200,7 @@ msgid "_Edit Drawing"
 msgstr "_Sunting Gambar"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4530 crates/desk-ui/src/window.rs:4531
+#: crates/desk-ui/src/window.rs:4510 crates/desk-ui/src/window.rs:4511
 msgid "Edit"
 msgstr "Sunting"
 
@@ -4207,7 +4216,7 @@ msgstr "Animasikan Gambar"
 msgid "Its lines are drawn again, in the order they were drawn"
 msgstr "Garisnya digambar lagi, sesuai urutan saat digambar"
 
-#: crates/desk-ui/src/drawing_pane.rs:53 crates/desk-ui/src/table_pane.rs:32
+#: crates/desk-ui/src/drawing_pane.rs:53 crates/desk-ui/src/table_pane.rs:33
 msgid "Duration"
 msgstr "Durasi"
 
@@ -4226,7 +4235,7 @@ msgstr "Mulai lagi saat selesai"
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:319 crates/desk-ui/src/window.rs:4511
+#: crates/desk-ui/src/record_dialog.rs:319 crates/desk-ui/src/window.rs:4486
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -4237,80 +4246,80 @@ msgstr "Putar"
 msgid "Stop"
 msgstr "Selesai"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:48
-#: crates/desk-ui/src/drop_cap_pane.rs:89 crates/desk-ui/src/undo_names.rs:66
+#: crates/desk-ui/src/drop_cap_pane.rs:59
+#: crates/desk-ui/src/drop_cap_pane.rs:100 crates/desk-ui/src/undo_names.rs:66
 msgid "Drop Cap"
 msgstr "Huruf Awal Besar"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:49
+#: crates/desk-ui/src/drop_cap_pane.rs:60
 msgid "The first letters as tall as several lines"
 msgstr "Huruf pertama setinggi beberapa baris"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:57 crates/desk-ui/src/line_spacing.rs:41
+#: crates/desk-ui/src/drop_cap_pane.rs:68 crates/desk-ui/src/line_spacing.rs:41
 #: crates/desk-ui/src/line_spacing.rs:167
 #: crates/desk-ui/src/writing_tools.rs:80
 msgid "Lines"
 msgstr "Baris"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:58 crates/desk-ui/src/effects.rs:349
-#: crates/desk-ui/src/formatting.rs:1022 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
+#: crates/desk-ui/src/formatting.rs:1071 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Karakter"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:59
+#: crates/desk-ui/src/drop_cap_pane.rs:70
 msgid "Raised Lines"
 msgstr "Baris Terangkat"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:60
+#: crates/desk-ui/src/drop_cap_pane.rs:71
 msgid "Above the first line of the text"
 msgstr "Di atas baris pertama teks"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:62
+#: crates/desk-ui/src/drop_cap_pane.rs:73
 msgid "Follow the Shape"
 msgstr "Ikuti Bentuk"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:63
+#: crates/desk-ui/src/drop_cap_pane.rs:74
 msgid "The text beside the letters follows their outline"
 msgstr "Teks di samping huruf mengikuti garis luarnya"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:65
+#: crates/desk-ui/src/drop_cap_pane.rs:76
 msgid "Outdent"
 msgstr "Menjorok ke Luar"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:68
+#: crates/desk-ui/src/drop_cap_pane.rs:79
 msgid "Percent of the width of the letters, in the margin"
 msgstr "Persen dari lebar huruf, di margin"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:70 crates/desk-ui/src/formatting.rs:281
+#: crates/desk-ui/src/drop_cap_pane.rs:81 crates/desk-ui/src/formatting.rs:286
 msgid "Spacing"
 msgstr "Jarak"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:73
+#: crates/desk-ui/src/drop_cap_pane.rs:84
 msgid "Background Shape"
 msgstr "Bentuk Latar"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:74
-#: crates/desk-ui/src/paragraph_borders.rs:159
+#: crates/desk-ui/src/drop_cap_pane.rs:85
+#: crates/desk-ui/src/paragraph_borders.rs:160
 msgid "Border"
 msgstr "Batas"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:75 crates/desk-ui/src/table_pane.rs:311
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:308
 msgid "Border Width"
 msgstr "Lebar Batas"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:78
+#: crates/desk-ui/src/drop_cap_pane.rs:89
 msgid "Border Style"
 msgstr "Gaya Batas"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:82
+#: crates/desk-ui/src/drop_cap_pane.rs:93
 msgid "Letter Size"
 msgstr "Ukuran Huruf"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:83
+#: crates/desk-ui/src/drop_cap_pane.rs:94
 msgid "Percent of the shape"
 msgstr "Persen dari bentuk"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:84 crates/desk-ui/src/shape_pane.rs:127
+#: crates/desk-ui/src/drop_cap_pane.rs:95 crates/desk-ui/src/shape_pane.rs:127
 msgid "Corner Radius"
 msgstr "Jari-jari Sudut"
 
@@ -4420,11 +4429,11 @@ msgid "Open at _Once"
 msgstr "Buka _Langsung"
 
 #: crates/desk-ui/src/editing/object_looks.rs:144
-#: crates/desk-ui/src/formatting.rs:337 crates/desk-ui/src/formatting.rs:344
-#: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/formatting.rs:388
-#: crates/desk-ui/src/formatting.rs:414 crates/desk-ui/src/formatting.rs:424
-#: crates/desk-ui/src/formatting.rs:436 crates/desk-ui/src/formatting.rs:501
-#: crates/desk-ui/src/object_text_pane.rs:132
+#: crates/desk-ui/src/formatting.rs:350 crates/desk-ui/src/formatting.rs:357
+#: crates/desk-ui/src/formatting.rs:383 crates/desk-ui/src/formatting.rs:405
+#: crates/desk-ui/src/formatting.rs:431 crates/desk-ui/src/formatting.rs:441
+#: crates/desk-ui/src/formatting.rs:453 crates/desk-ui/src/formatting.rs:518
+#: crates/desk-ui/src/object_text_pane.rs:131
 msgid "Style"
 msgstr "Gaya"
 
@@ -4510,226 +4519,226 @@ msgstr "%d objek dipilih"
 msgid "Thread {number}"
 msgstr "Alur {number}"
 
-#: crates/desk-ui/src/effects.rs:85
+#: crates/desk-ui/src/effects.rs:87
 msgid "Dot Below"
 msgstr "Titik di Bawah"
 
-#: crates/desk-ui/src/effects.rs:86
+#: crates/desk-ui/src/effects.rs:88
 msgid "Dot"
 msgstr "Titik"
 
-#: crates/desk-ui/src/effects.rs:87
+#: crates/desk-ui/src/effects.rs:89
 msgid "Sesame"
 msgstr "Wijen"
 
-#: crates/desk-ui/src/effects.rs:88
+#: crates/desk-ui/src/effects.rs:90
 msgid "Sesame Below"
 msgstr "Wijen di Bawah"
 
-#: crates/desk-ui/src/effects.rs:90
+#: crates/desk-ui/src/effects.rs:92
 msgid "Circle Below"
 msgstr "Lingkaran di Bawah"
 
-#: crates/desk-ui/src/effects.rs:91
+#: crates/desk-ui/src/effects.rs:93
 msgid "Filled Circle"
 msgstr "Lingkaran Penuh"
 
-#: crates/desk-ui/src/effects.rs:92
+#: crates/desk-ui/src/effects.rs:94
 msgid "Filled Circle Below"
 msgstr "Lingkaran Penuh di Bawah"
 
-#: crates/desk-ui/src/effects.rs:100
+#: crates/desk-ui/src/effects.rs:102
 msgid "Superscript"
 msgstr "Superskrip"
 
-#: crates/desk-ui/src/effects.rs:101
+#: crates/desk-ui/src/effects.rs:103
 msgid "Subscript"
 msgstr "Subskrip"
 
-#: crates/desk-ui/src/effects.rs:109
+#: crates/desk-ui/src/effects.rs:111
 msgid "All Caps"
 msgstr "Semua Kapital"
 
-#: crates/desk-ui/src/effects.rs:110
+#: crates/desk-ui/src/effects.rs:112
 msgid "Small Caps"
 msgstr "Kapital Kecil"
 
-#: crates/desk-ui/src/effects.rs:111
+#: crates/desk-ui/src/effects.rs:113
 msgid "Title Case"
 msgstr "Kapitalisasi Judul"
 
-#: crates/desk-ui/src/effects.rs:112
+#: crates/desk-ui/src/effects.rs:114
 msgid "Start Case"
 msgstr "Kapitalisasi Awal Kata"
 
-#: crates/desk-ui/src/effects.rs:120
+#: crates/desk-ui/src/effects.rs:122
 msgid "No Language"
 msgstr "Tanpa Bahasa"
 
-#: crates/desk-ui/src/effects.rs:121
+#: crates/desk-ui/src/effects.rs:123
 msgid "English (US)"
 msgstr "Inggris (AS)"
 
-#: crates/desk-ui/src/effects.rs:122
+#: crates/desk-ui/src/effects.rs:124
 msgid "English (UK)"
 msgstr "Inggris (Britania Raya)"
 
-#: crates/desk-ui/src/effects.rs:123 crates/desk-ui/src/language_region.rs:29
+#: crates/desk-ui/src/effects.rs:125 crates/desk-ui/src/language_region.rs:29
 msgid "English"
 msgstr "Inggris"
 
-#: crates/desk-ui/src/effects.rs:124
+#: crates/desk-ui/src/effects.rs:126
 msgid "Portuguese (Brazil)"
 msgstr "Portugis (Brasil)"
 
-#: crates/desk-ui/src/effects.rs:125
+#: crates/desk-ui/src/effects.rs:127
 msgid "Portuguese (Portugal)"
 msgstr "Portugis (Portugal)"
 
-#: crates/desk-ui/src/effects.rs:126 crates/desk-ui/src/language_region.rs:52
+#: crates/desk-ui/src/effects.rs:128 crates/desk-ui/src/language_region.rs:52
 msgid "Portuguese"
 msgstr "Portugis"
 
-#: crates/desk-ui/src/effects.rs:127 crates/desk-ui/src/language_region.rs:31
+#: crates/desk-ui/src/effects.rs:129 crates/desk-ui/src/language_region.rs:31
 msgid "Spanish"
 msgstr "Spanyol"
 
-#: crates/desk-ui/src/effects.rs:128 crates/desk-ui/src/language_region.rs:34
+#: crates/desk-ui/src/effects.rs:130 crates/desk-ui/src/language_region.rs:34
 msgid "French"
 msgstr "Prancis"
 
-#: crates/desk-ui/src/effects.rs:129 crates/desk-ui/src/language_region.rs:27
+#: crates/desk-ui/src/effects.rs:131 crates/desk-ui/src/language_region.rs:27
 msgid "German"
 msgstr "Jerman"
 
-#: crates/desk-ui/src/effects.rs:130 crates/desk-ui/src/language_region.rs:41
+#: crates/desk-ui/src/effects.rs:132 crates/desk-ui/src/language_region.rs:41
 msgid "Italian"
 msgstr "Italia"
 
-#: crates/desk-ui/src/effects.rs:170
+#: crates/desk-ui/src/effects.rs:172
 msgid "Use Default"
 msgstr "Gunakan Bawaan"
 
-#: crates/desk-ui/src/effects.rs:171
+#: crates/desk-ui/src/effects.rs:173
 msgid "Use None"
 msgstr "Tidak Gunakan"
 
-#: crates/desk-ui/src/effects.rs:172
+#: crates/desk-ui/src/effects.rs:174
 msgid "Use All"
 msgstr "Gunakan Semua"
 
-#: crates/desk-ui/src/effects.rs:178
+#: crates/desk-ui/src/effects.rs:180
 msgid "Solid"
 msgstr "Padat"
 
-#: crates/desk-ui/src/effects.rs:179
+#: crates/desk-ui/src/effects.rs:181
 msgid "Square Dots"
 msgstr "Titik Persegi"
 
-#: crates/desk-ui/src/effects.rs:180 crates/desk-ui/src/tab_stops.rs:52
+#: crates/desk-ui/src/effects.rs:182 crates/desk-ui/src/tab_stops.rs:52
 msgid "Dashes"
 msgstr "Garis Putus"
 
-#: crates/desk-ui/src/effects.rs:181 crates/desk-ui/src/ready.rs:306
+#: crates/desk-ui/src/effects.rs:183 crates/desk-ui/src/ready.rs:306
 msgid "Long Dashes"
 msgstr "Garis Putus Panjang"
 
-#: crates/desk-ui/src/effects.rs:182 crates/desk-ui/src/ready.rs:307
+#: crates/desk-ui/src/effects.rs:184 crates/desk-ui/src/ready.rs:307
 msgid "Round Dots"
 msgstr "Titik Bulat"
 
-#: crates/desk-ui/src/effects.rs:183
+#: crates/desk-ui/src/effects.rs:185
 msgid "Chalk"
 msgstr "Kapur"
 
-#: crates/desk-ui/src/effects.rs:184
+#: crates/desk-ui/src/effects.rs:186
 msgid "Thick Brush"
 msgstr "Kuas Tebal"
 
-#: crates/desk-ui/src/effects.rs:185
+#: crates/desk-ui/src/effects.rs:187
 msgid "Chisel Pen"
 msgstr "Pena Pahat"
 
-#: crates/desk-ui/src/effects.rs:186 crates/desk-ui/src/ready.rs:311
+#: crates/desk-ui/src/effects.rs:188 crates/desk-ui/src/ready.rs:311
 msgid "Dry Brush"
 msgstr "Kuas Kering"
 
-#: crates/desk-ui/src/effects.rs:187
+#: crates/desk-ui/src/effects.rs:189
 msgid "Uneven Ink"
 msgstr "Tinta Tak Rata"
 
-#: crates/desk-ui/src/effects.rs:315 crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/effects.rs:334 crates/desk-ui/src/undo_names.rs:211
 msgid "Character Spacing"
 msgstr "Jarak Karakter"
 
-#: crates/desk-ui/src/effects.rs:318 crates/desk-ui/src/fonts.rs:597
+#: crates/desk-ui/src/effects.rs:337 crates/desk-ui/src/fonts.rs:597
 #: crates/desk-ui/src/undo_names.rs:136
 msgid "Ligatures"
 msgstr "Ligatur"
 
-#: crates/desk-ui/src/effects.rs:322 crates/desk-ui/src/undo_names.rs:205
+#: crates/desk-ui/src/effects.rs:341 crates/desk-ui/src/undo_names.rs:205
 msgid "Baseline"
 msgstr "Garis Dasar"
 
-#: crates/desk-ui/src/effects.rs:326 crates/desk-ui/src/undo_names.rs:206
+#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:206
 msgid "Baseline Shift"
 msgstr "Geser Garis Dasar"
 
-#: crates/desk-ui/src/effects.rs:330 crates/desk-ui/src/undo_names.rs:209
+#: crates/desk-ui/src/effects.rs:349 crates/desk-ui/src/undo_names.rs:209
 msgid "Capitalization"
 msgstr "Kapitalisasi"
 
-#: crates/desk-ui/src/effects.rs:333
+#: crates/desk-ui/src/effects.rs:352
 #: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/undo_names.rs:247
 msgid "Outline"
 msgstr "Garis Luar"
 
-#: crates/desk-ui/src/effects.rs:335
+#: crates/desk-ui/src/effects.rs:354
 msgid "Outline Style"
 msgstr "Gaya Garis Luar"
 
-#: crates/desk-ui/src/effects.rs:340
+#: crates/desk-ui/src/effects.rs:359
 msgid "Outline Color"
 msgstr "Warna Garis Luar"
 
-#: crates/desk-ui/src/effects.rs:342
+#: crates/desk-ui/src/effects.rs:361
 msgid "Outline Width"
 msgstr "Lebar Garis Luar"
 
-#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/undo_names.rs:210
 msgid "Character Background"
 msgstr "Latar Karakter"
 
-#: crates/desk-ui/src/effects.rs:358 crates/desk-ui/src/undo_names.rs:135
+#: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/undo_names.rs:135
 msgid "Language"
 msgstr "Bahasa"
 
-#: crates/desk-ui/src/effects.rs:363 crates/desk-ui/src/undo_names.rs:219
+#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/undo_names.rs:219
 msgid "Emphasis Marks"
 msgstr "Tanda Penekanan"
 
-#: crates/desk-ui/src/effects.rs:368 crates/desk-ui/src/effects.rs:389
+#: crates/desk-ui/src/effects.rs:387 crates/desk-ui/src/effects.rs:408
 #: crates/desk-ui/src/undo_names.rs:263
 msgid "Text Shadow"
 msgstr "Bayangan Teks"
 
-#: crates/desk-ui/src/effects.rs:376 crates/desk-ui/src/fonts.rs:578
+#: crates/desk-ui/src/effects.rs:395 crates/desk-ui/src/fonts.rs:578
 #: crates/desk-ui/src/graphic_pane.rs:227
 msgid "Shadow Angle"
 msgstr "Sudut Bayangan"
 
-#: crates/desk-ui/src/effects.rs:381 crates/desk-ui/src/fonts.rs:570
+#: crates/desk-ui/src/effects.rs:400 crates/desk-ui/src/fonts.rs:570
 #: crates/desk-ui/src/graphic_pane.rs:229
 msgid "Shadow Offset"
 msgstr "Jarak Bayangan"
 
-#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/fonts.rs:562
+#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/fonts.rs:562
 #: crates/desk-ui/src/graphic_pane.rs:231
 msgid "Shadow Blur"
 msgstr "Kekaburan Bayangan"
 
-#: crates/desk-ui/src/effects.rs:384 crates/desk-ui/src/fonts.rs:554
+#: crates/desk-ui/src/effects.rs:403 crates/desk-ui/src/fonts.rs:554
 #: crates/desk-ui/src/graphic_pane.rs:233
 msgid "Shadow Opacity"
 msgstr "Opasitas Bayangan"
@@ -4829,7 +4838,7 @@ msgstr "Buku EPUB"
 msgid "Word document"
 msgstr "Dokumen Word"
 
-#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2950
+#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2925
 msgid "Save as Template"
 msgstr "Simpan sebagai Templat"
 
@@ -4845,17 +4854,17 @@ msgstr "Ekspor ke EPUB"
 msgid "Export to Word"
 msgstr "Ekspor ke Word"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3560
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3535
 msgid "Replace {name}?"
 msgstr "Ganti {name}?"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3562
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3537
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "Berkas dengan nama ini sudah ada. Menggantinya akan menimpa isinya."
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3047 crates/desk-ui/src/window.rs:3566
+#: crates/desk-ui/src/window.rs:3022 crates/desk-ui/src/window.rs:3541
 msgid "_Replace"
 msgstr "_Ganti"
 
@@ -5017,7 +5026,7 @@ msgstr ""
 
 #: crates/desk-ui/src/export_dialog.rs:135
 #: crates/desk-ui/src/export_dialog.rs:267
-#: crates/desk-ui/src/object_text_pane.rs:179
+#: crates/desk-ui/src/object_text_pane.rs:178
 msgid "Advanced Options"
 msgstr "Opsi Lanjutan"
 
@@ -5101,7 +5110,7 @@ msgstr "Isi buku mencantumkan gaya daftar isi"
 msgid "_Embed Fonts"
 msgstr "Sematkan _Fon"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2956
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:2931
 msgid "_Save…"
 msgstr "_Simpan…"
 
@@ -5130,12 +5139,12 @@ msgid "Tile"
 msgstr "Ubin"
 
 #: crates/desk-ui/src/fill_rows.rs:83 crates/desk-ui/src/graphic_pane.rs:190
-#: crates/desk-ui/src/layout_pane.rs:342
+#: crates/desk-ui/src/layout_pane.rs:334
 msgid "No Fill"
 msgstr "Tanpa Isian"
 
 #: crates/desk-ui/src/fill_rows.rs:183
-#: crates/desk-ui/src/object_text_pane.rs:160
+#: crates/desk-ui/src/object_text_pane.rs:159
 #: crates/desk-ui/src/ready_fills.rs:407
 msgid "Color Fill"
 msgstr "Isian Warna"
@@ -5156,13 +5165,13 @@ msgstr "Isian Gambar Berwarna"
 msgid "Advanced Gradient Fill"
 msgstr "Isian Gradien Lanjutan"
 
-#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:286
-#: crates/desk-ui/src/table_pane.rs:303 crates/desk-ui/src/undo_names.rs:88
+#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:283
+#: crates/desk-ui/src/table_pane.rs:300 crates/desk-ui/src/undo_names.rs:88
 msgid "Fill"
 msgstr "Isian"
 
-#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:371
-#: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:240
+#: crates/desk-ui/src/fill_rows.rs:195 crates/desk-ui/src/formatting.rs:384
+#: crates/desk-ui/src/inspector.rs:117 crates/desk-ui/src/lists_pane.rs:250
 #: crates/desk-ui/src/picture_pane.rs:126
 msgid "Image"
 msgstr "Gambar"
@@ -5487,7 +5496,7 @@ msgid "Double"
 msgstr "Ganda"
 
 #: crates/desk-ui/src/fonts.rs:334 crates/desk-ui/src/fonts.rs:495
-#: crates/desk-ui/src/object_text_pane.rs:101
+#: crates/desk-ui/src/object_text_pane.rs:100
 msgid "Family"
 msgstr "Keluarga"
 
@@ -5523,15 +5532,14 @@ msgstr "Kelola Fon…"
 
 #: crates/desk-ui/src/fonts.rs:513 crates/desk-ui/src/fonts.rs:514
 #: crates/desk-ui/src/fonts.rs:523 crates/desk-ui/src/object_text_pane.rs:54
-#: crates/desk-ui/src/table_pane.rs:345
 msgid "Strikethrough"
 msgstr "Coret"
 
 #: crates/desk-ui/src/fonts.rs:516 crates/desk-ui/src/fonts.rs:517
-#: crates/desk-ui/src/fonts.rs:519 crates/desk-ui/src/object_text_pane.rs:138
+#: crates/desk-ui/src/fonts.rs:519 crates/desk-ui/src/object_text_pane.rs:137
+#: crates/desk-ui/src/object_text_pane.rs:143
 #: crates/desk-ui/src/object_text_pane.rs:144
-#: crates/desk-ui/src/object_text_pane.rs:145
-#: crates/desk-ui/src/object_text_pane.rs:147
+#: crates/desk-ui/src/object_text_pane.rs:146
 #: crates/desk-ui/src/undo_names.rs:262
 msgid "Text Color"
 msgstr "Warna Teks"
@@ -5548,7 +5556,7 @@ msgstr "Jika tidak, warna teks"
 msgid "Strikethrough Color"
 msgstr "Warna Coretan"
 
-#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/paragraph_borders.rs:155
+#: crates/desk-ui/src/fonts.rs:544 crates/desk-ui/src/paragraph_borders.rs:156
 #: crates/desk-ui/src/undo_names.rs:249
 msgid "Paragraph Background"
 msgstr "Latar Paragraf"
@@ -5579,7 +5587,7 @@ msgstr "Fitur fon, jika fon memilikinya"
 msgid "Font Features"
 msgstr "Fitur Fon"
 
-#: crates/desk-ui/src/fonts.rs:644 crates/desk-ui/src/object_text_pane.rs:105
+#: crates/desk-ui/src/fonts.rs:644 crates/desk-ui/src/object_text_pane.rs:104
 msgid "Fonts"
 msgstr "Fon"
 
@@ -5608,7 +5616,7 @@ msgid "Tiered Numbers"
 msgstr "Angka Bertingkat"
 
 #: crates/desk-ui/src/format_pane.rs:49
-#: crates/desk-ui/src/paragraph_borders.rs:45
+#: crates/desk-ui/src/paragraph_borders.rs:46
 msgid "Around"
 msgstr "Mengelilingi"
 
@@ -5635,180 +5643,180 @@ msgstr "Rata Kanan"
 msgid "Justify"
 msgstr "Rata Kiri-Kanan"
 
-#: crates/desk-ui/src/format_pane.rs:104 crates/desk-ui/src/format_pane.rs:111
+#: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:127
 #: crates/desk-ui/src/styles_drawer.rs:186
-#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3629
+#: crates/desk-ui/src/styles_drawer.rs:197 crates/desk-ui/src/window.rs:3604
 msgid "Paragraph Styles"
 msgstr "Gaya Paragraf"
 
-#: crates/desk-ui/src/format_pane.rs:116
+#: crates/desk-ui/src/format_pane.rs:132
 msgid "Update"
 msgstr "Perbarui"
 
-#: crates/desk-ui/src/format_pane.rs:118
+#: crates/desk-ui/src/format_pane.rs:134
 msgid "Redefine the Style from the Selection"
 msgstr "Definisikan Ulang Gaya dari Pilihan"
 
-#: crates/desk-ui/src/format_pane.rs:126
+#: crates/desk-ui/src/format_pane.rs:142
 msgid "Paragraph style"
 msgstr "Gaya paragraf"
 
-#: crates/desk-ui/src/format_pane.rs:153
+#: crates/desk-ui/src/format_pane.rs:172
 #: crates/desk-ui/src/styles_drawer.rs:199
-#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3630
+#: crates/desk-ui/src/styles_drawer.rs:210 crates/desk-ui/src/window.rs:3605
 msgid "Character Styles"
 msgstr "Gaya Karakter"
 
-#: crates/desk-ui/src/format_pane.rs:156 crates/desk-ui/src/format_pane.rs:158
+#: crates/desk-ui/src/format_pane.rs:175 crates/desk-ui/src/format_pane.rs:177
 #: crates/desk-ui/src/styles_drawer.rs:586 crates/desk-ui/src/undo_names.rs:30
 msgid "Character Style"
 msgstr "Gaya Karakter"
 
-#: crates/desk-ui/src/format_pane.rs:170
+#: crates/desk-ui/src/format_pane.rs:208
 msgid "A web page, an email or a bookmark"
 msgstr "Halaman web, email, atau penanda"
 
-#: crates/desk-ui/src/format_pane.rs:337 crates/desk-ui/src/format_pane.rs:340
+#: crates/desk-ui/src/format_pane.rs:403 crates/desk-ui/src/format_pane.rs:406
 #: crates/desk-ui/src/object_styles_pane.rs:174
 #: crates/desk-ui/src/object_styles_pane.rs:177
 msgid "New Style from Selection"
 msgstr "Gaya Baru dari Pilihan"
 
-#: crates/desk-ui/src/format_pane.rs:411
+#: crates/desk-ui/src/format_pane.rs:477
 msgid "1 Column"
 msgstr "1 Kolom"
 
-#: crates/desk-ui/src/format_pane.rs:412
+#: crates/desk-ui/src/format_pane.rs:478
 msgid "2 Columns"
 msgstr "2 Kolom"
 
-#: crates/desk-ui/src/format_pane.rs:413
+#: crates/desk-ui/src/format_pane.rs:479
 msgid "3 Columns"
 msgstr "3 Kolom"
 
-#: crates/desk-ui/src/format_pane.rs:414
+#: crates/desk-ui/src/format_pane.rs:480
 msgid "4 Columns"
 msgstr "4 Kolom"
 
-#: crates/desk-ui/src/format_pane.rs:461
+#: crates/desk-ui/src/format_pane.rs:527
 #: crates/desk-ui/src/window/objects.rs:724
 msgctxt "Arrange"
 msgid "Dupl_icate"
 msgstr "D_uplikat"
 
-#: crates/desk-ui/src/formatting.rs:241
+#: crates/desk-ui/src/formatting.rs:247
 msgid "Before Paragraph"
 msgstr "Sebelum Paragraf"
 
-#: crates/desk-ui/src/formatting.rs:242
+#: crates/desk-ui/src/formatting.rs:248
 msgid "After Paragraph"
 msgstr "Sesudah Paragraf"
 
-#: crates/desk-ui/src/formatting.rs:247
+#: crates/desk-ui/src/formatting.rs:253
 msgid "First Line"
 msgstr "Baris Pertama"
 
-#: crates/desk-ui/src/formatting.rs:287
+#: crates/desk-ui/src/formatting.rs:292
 msgid "Indents"
 msgstr "Inden"
 
-#: crates/desk-ui/src/formatting.rs:292
+#: crates/desk-ui/src/formatting.rs:297
 msgid "Hyphenate Words"
 msgstr "Pemenggalan Kata"
 
-#: crates/desk-ui/src/formatting.rs:293
+#: crates/desk-ui/src/formatting.rs:298
 msgid "At the ends of lines, in the language of the text"
 msgstr "Di akhir baris, dalam bahasa teks"
 
-#: crates/desk-ui/src/formatting.rs:295 crates/desk-ui/src/undo_names.rs:96
+#: crates/desk-ui/src/formatting.rs:300 crates/desk-ui/src/undo_names.rs:96
 msgid "Hyphenation"
 msgstr "Pemenggalan"
 
-#: crates/desk-ui/src/formatting.rs:299
+#: crates/desk-ui/src/formatting.rs:304
 msgid "Hyphenate the Document"
 msgstr "Penggal Kata di Dokumen"
 
-#: crates/desk-ui/src/formatting.rs:300
+#: crates/desk-ui/src/formatting.rs:305
 msgid "In every paragraph that allows it"
 msgstr "Di setiap paragraf yang mengizinkannya"
 
-#: crates/desk-ui/src/formatting.rs:303
+#: crates/desk-ui/src/formatting.rs:308
 msgid "Use Ligatures"
 msgstr "Gunakan Ligatur"
 
-#: crates/desk-ui/src/formatting.rs:304
+#: crates/desk-ui/src/formatting.rs:309
 msgid "In the whole document"
 msgstr "Di seluruh dokumen"
 
-#: crates/desk-ui/src/formatting.rs:307 crates/desk-ui/src/undo_names.rs:221
+#: crates/desk-ui/src/formatting.rs:312 crates/desk-ui/src/undo_names.rs:221
 msgid "Facing Pages"
 msgstr "Halaman Berhadapan"
 
-#: crates/desk-ui/src/formatting.rs:308
+#: crates/desk-ui/src/formatting.rs:313
 msgid "Left and right pages swap their margins, as in a book"
 msgstr "Halaman kiri dan kanan bertukar margin, seperti di buku"
 
-#: crates/desk-ui/src/formatting.rs:311 crates/desk-ui/src/undo_names.rs:281
+#: crates/desk-ui/src/formatting.rs:316 crates/desk-ui/src/undo_names.rs:281
 msgid "Document Body"
 msgstr "Badan Dokumen"
 
-#: crates/desk-ui/src/formatting.rs:313
+#: crates/desk-ui/src/formatting.rs:318
 msgid "Text that flows from page to page; off, a page layout document"
 msgstr ""
 "Teks yang mengalir dari halaman ke halaman; jika mati, dokumen tata letak "
 "halaman"
 
-#: crates/desk-ui/src/formatting.rs:357 crates/desk-ui/src/layout_pane.rs:279
+#: crates/desk-ui/src/formatting.rs:370 crates/desk-ui/src/layout_pane.rs:270
 #: crates/desk-ui/src/undo_names.rs:229
 msgid "Layout"
 msgstr "Tata Letak"
 
-#: crates/desk-ui/src/formatting.rs:362
+#: crates/desk-ui/src/formatting.rs:375
 msgid "More"
 msgstr "Lainnya"
 
-#: crates/desk-ui/src/formatting.rs:389 crates/desk-ui/src/inspector.rs:122
+#: crates/desk-ui/src/formatting.rs:406 crates/desk-ui/src/inspector.rs:122
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Movie"
 msgstr "Film"
 
-#: crates/desk-ui/src/formatting.rs:397 crates/desk-ui/src/inspector.rs:123
+#: crates/desk-ui/src/formatting.rs:414 crates/desk-ui/src/inspector.rs:123
 #: crates/desk-ui/src/media_pane.rs:411
 msgid "Sound"
 msgstr "Suara"
 
-#: crates/desk-ui/src/formatting.rs:405
+#: crates/desk-ui/src/formatting.rs:422
 #: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:634
 msgid "Gallery"
 msgstr "Galeri"
 
-#: crates/desk-ui/src/formatting.rs:526 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:540 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Penanda"
 
-#: crates/desk-ui/src/formatting.rs:1013
+#: crates/desk-ui/src/formatting.rs:1062
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Statistik"
 
-#: crates/desk-ui/src/formatting.rs:1015
+#: crates/desk-ui/src/formatting.rs:1064
 msgid "Show All"
 msgstr "Tampilkan Semua"
 
-#: crates/desk-ui/src/formatting.rs:1021 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1070 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Kata"
 
-#: crates/desk-ui/src/formatting.rs:1023 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1072 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Paragraf"
 
-#: crates/desk-ui/src/formatting.rs:1024 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1073 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Bagian"
 
-#: crates/desk-ui/src/formatting.rs:1025 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1074 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Grafik"
 
@@ -6172,12 +6180,12 @@ msgstr "Objek 3D"
 
 #: crates/desk-ui/src/inspector.rs:132 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4539
+#: crates/desk-ui/src/window.rs:4519
 msgid "Objects"
 msgstr "Objek"
 
 #: crates/desk-ui/src/inspector.rs:134 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:884 crates/desk-ui/src/window.rs:4510
+#: crates/desk-ui/src/window.rs:875 crates/desk-ui/src/window.rs:4485
 #: crates/desk-ui/src/window/slides.rs:408
 msgid "Slide"
 msgstr "Salindia"
@@ -6552,157 +6560,158 @@ msgstr "JIS B5"
 msgid "Other Size"
 msgstr "Ukuran Lain"
 
-#: crates/desk-ui/src/layout_pane.rs:238
+#: crates/desk-ui/src/layout_pane.rs:229
 msgid "Paper"
 msgstr "Kertas"
 
-#: crates/desk-ui/src/layout_pane.rs:241
+#: crates/desk-ui/src/layout_pane.rs:232
 msgid "Landscape"
 msgstr "Lanskap"
 
-#: crates/desk-ui/src/layout_pane.rs:245
+#: crates/desk-ui/src/layout_pane.rs:236
 msgid "Vertical Text"
 msgstr "Teks Vertikal"
 
-#: crates/desk-ui/src/layout_pane.rs:247
+#: crates/desk-ui/src/layout_pane.rs:238
 msgid "Top Margin"
 msgstr "Margin Atas"
 
-#: crates/desk-ui/src/layout_pane.rs:248
+#: crates/desk-ui/src/layout_pane.rs:239
 msgid "Bottom Margin"
 msgstr "Margin Bawah"
 
-#: crates/desk-ui/src/layout_pane.rs:249 crates/desk-ui/src/layout_pane.rs:639
+#: crates/desk-ui/src/layout_pane.rs:240 crates/desk-ui/src/layout_pane.rs:652
 msgid "Left Page Margin"
 msgstr "Margin Halaman Kiri"
 
-#: crates/desk-ui/src/layout_pane.rs:250 crates/desk-ui/src/layout_pane.rs:639
+#: crates/desk-ui/src/layout_pane.rs:241 crates/desk-ui/src/layout_pane.rs:652
 msgid "Right Page Margin"
 msgstr "Margin Halaman Kanan"
 
-#: crates/desk-ui/src/layout_pane.rs:258 crates/desk-ui/src/objects_pane.rs:62
-#: crates/desk-ui/src/ruler.rs:648 crates/desk-ui/src/ruler.rs:670
+#: crates/desk-ui/src/layout_pane.rs:249 crates/desk-ui/src/objects_pane.rs:61
+#: crates/desk-ui/src/ruler.rs:649 crates/desk-ui/src/ruler.rs:673
 #: crates/desk-ui/src/undo_names.rs:31
 msgid "Columns"
 msgstr "Kolom"
 
-#: crates/desk-ui/src/layout_pane.rs:259
+#: crates/desk-ui/src/layout_pane.rs:250
 msgid "Gap Between Columns"
 msgstr "Jarak Antarkolom"
 
-#: crates/desk-ui/src/layout_pane.rs:261
+#: crates/desk-ui/src/layout_pane.rs:252
 msgid "Equal Column Width"
 msgstr "Lebar Kolom Sama"
 
-#: crates/desk-ui/src/layout_pane.rs:268
+#: crates/desk-ui/src/layout_pane.rs:259
 msgid "Column {n}"
 msgstr "Kolom {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:271
+#: crates/desk-ui/src/layout_pane.rs:262
 msgid "Gap {n}"
 msgstr "Jarak {n}"
 
-#: crates/desk-ui/src/layout_pane.rs:275
+#: crates/desk-ui/src/layout_pane.rs:266
 msgid "Before Layout"
 msgstr "Sebelum Tata Letak"
 
-#: crates/desk-ui/src/layout_pane.rs:276
+#: crates/desk-ui/src/layout_pane.rs:267
 msgid "After Layout"
 msgstr "Sesudah Tata Letak"
 
-#: crates/desk-ui/src/layout_pane.rs:277
+#: crates/desk-ui/src/layout_pane.rs:268
 msgid "Left Margin"
 msgstr "Margin Kiri"
 
-#: crates/desk-ui/src/layout_pane.rs:278
+#: crates/desk-ui/src/layout_pane.rs:269
 msgid "Right Margin"
 msgstr "Margin Kanan"
 
-#: crates/desk-ui/src/layout_pane.rs:293
-msgid "Section Starts On"
-msgstr "Bagian Dimulai di"
-
-#: crates/desk-ui/src/layout_pane.rs:295
-msgid "Any Page"
-msgstr "Halaman Mana Pun"
-
-#: crates/desk-ui/src/layout_pane.rs:296
-msgid "Left Page"
-msgstr "Halaman Kiri"
-
-#: crates/desk-ui/src/layout_pane.rs:297
-msgid "Right Page"
-msgstr "Halaman Kanan"
-
-#: crates/desk-ui/src/layout_pane.rs:301
-msgid "Continue Page Numbers"
-msgstr "Lanjutkan Nomor Halaman"
-
-#: crates/desk-ui/src/layout_pane.rs:302
-msgid "From the section before"
-msgstr "Dari bagian sebelumnya"
-
-#: crates/desk-ui/src/layout_pane.rs:304
-msgid "Start Page Numbers At"
-msgstr "Mulai Nomor Halaman dari"
-
-#: crates/desk-ui/src/layout_pane.rs:306
-msgid "Page Number Format"
-msgstr "Format Nomor Halaman"
-
-#: crates/desk-ui/src/layout_pane.rs:316
-msgid "Hide on First Page"
-msgstr "Sembunyikan di Halaman Pertama"
-
-#: crates/desk-ui/src/layout_pane.rs:317
-msgid "No header and footer on the first page of the section"
-msgstr "Tanpa header dan footer di halaman pertama bagian"
-
-#: crates/desk-ui/src/layout_pane.rs:320
-msgid "Different First Page"
-msgstr "Halaman Pertama Berbeda"
-
-#: crates/desk-ui/src/layout_pane.rs:321
-msgid "With a header and footer of its own"
-msgstr "Dengan header dan footer sendiri"
-
-#: crates/desk-ui/src/layout_pane.rs:324
-msgid "Different Left and Right Pages"
-msgstr "Halaman Kiri dan Kanan Berbeda"
-
-#: crates/desk-ui/src/layout_pane.rs:325
-msgid "Left pages have a header and footer of their own"
-msgstr "Halaman kiri memiliki header dan footer sendiri"
-
-#: crates/desk-ui/src/layout_pane.rs:328
-msgid "Use Previous Headers and Footers"
-msgstr "Gunakan Header dan Footer Sebelumnya"
-
-#: crates/desk-ui/src/layout_pane.rs:329
-msgid "Those of the section before, rather than its own"
-msgstr "Milik bagian sebelumnya, bukan miliknya sendiri"
-
-#: crates/desk-ui/src/layout_pane.rs:347
-msgid "New Section"
-msgstr "Bagian Baru"
-
-#: crates/desk-ui/src/layout_pane.rs:348
-msgid "A section break at the cursor"
-msgstr "Pemisah bagian di kursor"
-
-#: crates/desk-ui/src/layout_pane.rs:351
-msgid "Create"
-msgstr "Buat"
-
-#: crates/desk-ui/src/layout_pane.rs:568
-msgid "Width, {unit}"
-msgstr "Lebar, {unit}"
-
-#: crates/desk-ui/src/layout_pane.rs:637
+#: crates/desk-ui/src/layout_pane.rs:280 crates/desk-ui/src/layout_pane.rs:650
+#: crates/desk-ui/src/objects_pane.rs:53
 msgid "Inside Margin"
 msgstr "Margin Dalam"
 
-#: crates/desk-ui/src/layout_pane.rs:637
+#: crates/desk-ui/src/layout_pane.rs:285
+msgid "Section Starts On"
+msgstr "Bagian Dimulai di"
+
+#: crates/desk-ui/src/layout_pane.rs:287
+msgid "Any Page"
+msgstr "Halaman Mana Pun"
+
+#: crates/desk-ui/src/layout_pane.rs:288
+msgid "Left Page"
+msgstr "Halaman Kiri"
+
+#: crates/desk-ui/src/layout_pane.rs:289
+msgid "Right Page"
+msgstr "Halaman Kanan"
+
+#: crates/desk-ui/src/layout_pane.rs:293
+msgid "Continue Page Numbers"
+msgstr "Lanjutkan Nomor Halaman"
+
+#: crates/desk-ui/src/layout_pane.rs:294
+msgid "From the section before"
+msgstr "Dari bagian sebelumnya"
+
+#: crates/desk-ui/src/layout_pane.rs:296
+msgid "Start Page Numbers At"
+msgstr "Mulai Nomor Halaman dari"
+
+#: crates/desk-ui/src/layout_pane.rs:298
+msgid "Page Number Format"
+msgstr "Format Nomor Halaman"
+
+#: crates/desk-ui/src/layout_pane.rs:308
+msgid "Hide on First Page"
+msgstr "Sembunyikan di Halaman Pertama"
+
+#: crates/desk-ui/src/layout_pane.rs:309
+msgid "No header and footer on the first page of the section"
+msgstr "Tanpa header dan footer di halaman pertama bagian"
+
+#: crates/desk-ui/src/layout_pane.rs:312
+msgid "Different First Page"
+msgstr "Halaman Pertama Berbeda"
+
+#: crates/desk-ui/src/layout_pane.rs:313
+msgid "With a header and footer of its own"
+msgstr "Dengan header dan footer sendiri"
+
+#: crates/desk-ui/src/layout_pane.rs:316
+msgid "Different Left and Right Pages"
+msgstr "Halaman Kiri dan Kanan Berbeda"
+
+#: crates/desk-ui/src/layout_pane.rs:317
+msgid "Left pages have a header and footer of their own"
+msgstr "Halaman kiri memiliki header dan footer sendiri"
+
+#: crates/desk-ui/src/layout_pane.rs:320
+msgid "Use Previous Headers and Footers"
+msgstr "Gunakan Header dan Footer Sebelumnya"
+
+#: crates/desk-ui/src/layout_pane.rs:321
+msgid "Those of the section before, rather than its own"
+msgstr "Milik bagian sebelumnya, bukan miliknya sendiri"
+
+#: crates/desk-ui/src/layout_pane.rs:339
+msgid "New Section"
+msgstr "Bagian Baru"
+
+#: crates/desk-ui/src/layout_pane.rs:340
+msgid "A section break at the cursor"
+msgstr "Pemisah bagian di kursor"
+
+#: crates/desk-ui/src/layout_pane.rs:343
+msgid "Create"
+msgstr "Buat"
+
+#: crates/desk-ui/src/layout_pane.rs:566
+msgid "Width, {unit}"
+msgstr "Lebar, {unit}"
+
+#: crates/desk-ui/src/layout_pane.rs:650
 msgid "Outside Margin"
 msgstr "Margin Luar"
 
@@ -6754,8 +6763,8 @@ msgstr ""
 "Fon {requested} tidak terpasang, jadi {used} digunakan; baris dapat terputus "
 "di tempat lain."
 
-#: crates/desk-ui/src/lib.rs:1025 crates/desk-ui/src/window.rs:1645
-#: crates/desk-ui/src/window.rs:3450
+#: crates/desk-ui/src/lib.rs:1025 crates/desk-ui/src/window.rs:1636
+#: crates/desk-ui/src/window.rs:3425
 msgid "Untitled"
 msgstr "Tanpa Judul"
 
@@ -6777,8 +6786,8 @@ msgstr ""
 "{app} tertutup secara tak terduga. Perubahan pada dokumen-dokumen ini "
 "disimpan: {names}."
 
-#: crates/desk-ui/src/lib.rs:1042 crates/desk-ui/src/window.rs:4214
-#: crates/desk-ui/src/window.rs:4268
+#: crates/desk-ui/src/lib.rs:1042 crates/desk-ui/src/window.rs:4189
+#: crates/desk-ui/src/window.rs:4243
 msgid "_Discard"
 msgstr "B_uang"
 
@@ -7047,69 +7056,67 @@ msgstr "Butir Teks"
 msgid "Image Bullets"
 msgstr "Butir Gambar"
 
-#: crates/desk-ui/src/lists_pane.rs:225
+#: crates/desk-ui/src/lists_pane.rs:235
 msgid "Bullets & Numbering"
 msgstr "Butir & Penomoran"
 
-#: crates/desk-ui/src/lists_pane.rs:228
-#: crates/desk-ui/src/object_text_pane.rs:217
-#: crates/desk-ui/src/undo_names.rs:138
+#: crates/desk-ui/src/lists_pane.rs:238 crates/desk-ui/src/undo_names.rs:138
 msgid "List"
 msgstr "Daftar"
 
-#: crates/desk-ui/src/lists_pane.rs:232
+#: crates/desk-ui/src/lists_pane.rs:242
 msgid "Indent Level"
 msgstr "Level Inden"
 
-#: crates/desk-ui/src/lists_pane.rs:233 crates/desk-ui/src/undo_names.rs:274
+#: crates/desk-ui/src/lists_pane.rs:243 crates/desk-ui/src/undo_names.rs:274
 msgid "Bullet"
 msgstr "Butir"
 
-#: crates/desk-ui/src/lists_pane.rs:238
+#: crates/desk-ui/src/lists_pane.rs:248
 msgid "Choose the Picture of the Bullets"
 msgstr "Pilih Gambar Butir"
 
-#: crates/desk-ui/src/lists_pane.rs:244 crates/desk-ui/src/undo_names.rs:293
+#: crates/desk-ui/src/lists_pane.rs:254 crates/desk-ui/src/undo_names.rs:293
 msgid "Number Format"
 msgstr "Format Angka"
 
-#: crates/desk-ui/src/lists_pane.rs:248
+#: crates/desk-ui/src/lists_pane.rs:258
 msgid "Continue from Previous"
 msgstr "Lanjutkan dari Sebelumnya"
 
-#: crates/desk-ui/src/lists_pane.rs:251
+#: crates/desk-ui/src/lists_pane.rs:261
 msgid "Start At"
 msgstr "Mulai dari"
 
-#: crates/desk-ui/src/lists_pane.rs:253
+#: crates/desk-ui/src/lists_pane.rs:263
 msgid "Bullet Indent"
 msgstr "Inden Butir"
 
-#: crates/desk-ui/src/lists_pane.rs:255
+#: crates/desk-ui/src/lists_pane.rs:265
 msgid "Text Indent"
 msgstr "Inden Teks"
 
-#: crates/desk-ui/src/lists_pane.rs:260
+#: crates/desk-ui/src/lists_pane.rs:270
 msgid "Scale with Text"
 msgstr "Skalakan dengan Teks"
 
-#: crates/desk-ui/src/lists_pane.rs:263 crates/desk-ui/src/undo_names.rs:273
+#: crates/desk-ui/src/lists_pane.rs:273 crates/desk-ui/src/undo_names.rs:273
 msgid "Align"
 msgstr "Ratakan"
 
-#: crates/desk-ui/src/lists_pane.rs:264
+#: crates/desk-ui/src/lists_pane.rs:274
 msgid "Points above the baseline"
 msgstr "Poin di atas garis dasar"
 
-#: crates/desk-ui/src/lists_pane.rs:266 crates/desk-ui/src/undo_names.rs:288
+#: crates/desk-ui/src/lists_pane.rs:276 crates/desk-ui/src/undo_names.rs:288
 msgid "Label Color"
 msgstr "Warna Label"
 
-#: crates/desk-ui/src/lists_pane.rs:502
+#: crates/desk-ui/src/lists_pane.rs:509
 msgid "Choose Image…"
 msgstr "Pilih Gambar…"
 
-#: crates/desk-ui/src/lists_pane.rs:517
+#: crates/desk-ui/src/lists_pane.rs:524
 msgid "Choose an Image for the Bullets"
 msgstr "Pilih Gambar untuk Butir"
 
@@ -7189,7 +7196,7 @@ msgstr "Entri Berikutnya"
 msgid "Record"
 msgstr "Entri"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:284
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:281
 msgid "Merge"
 msgstr "Gabungkan"
 
@@ -7454,7 +7461,7 @@ msgstr "Mulai Paragraf di Halaman Baru"
 msgid "Prevent Widow and Orphan Lines"
 msgstr "Cegah Baris Janda dan Yatim"
 
-#: crates/desk-ui/src/more_pane.rs:84 crates/desk-ui/src/more_pane.rs:245
+#: crates/desk-ui/src/more_pane.rs:84 crates/desk-ui/src/more_pane.rs:246
 msgid "Same Style"
 msgstr "Gaya yang Sama"
 
@@ -7630,45 +7637,41 @@ msgstr "bawaan"
 msgid "No style"
 msgstr "Tanpa gaya"
 
-#: crates/desk-ui/src/object_text_pane.rs:171
+#: crates/desk-ui/src/object_text_pane.rs:170
 msgid "Apply Gradient to Entire Page"
 msgstr "Terapkan Gradien ke Seluruh Halaman"
 
-#: crates/desk-ui/src/object_text_pane.rs:172
+#: crates/desk-ui/src/object_text_pane.rs:171
 msgid "The gradient stretches across the page"
 msgstr "Gradien membentang di seluruh halaman"
 
-#: crates/desk-ui/src/object_text_pane.rs:184
-#: crates/desk-ui/src/tab_stops.rs:282 crates/desk-ui/src/table_pane.rs:355
+#: crates/desk-ui/src/object_text_pane.rs:183
+#: crates/desk-ui/src/tab_stops.rs:282 crates/desk-ui/src/table_pane.rs:350
 #: crates/desk-ui/src/undo_names.rs:202
 msgid "Alignment"
 msgstr "Perataan"
 
-#: crates/desk-ui/src/object_text_pane.rs:203
-#: crates/desk-ui/src/object_text_pane.rs:205
-#: crates/desk-ui/src/table_pane.rs:246
+#: crates/desk-ui/src/object_text_pane.rs:202
+#: crates/desk-ui/src/object_text_pane.rs:204
+#: crates/desk-ui/src/table_pane.rs:243
 msgid "Right to Left"
 msgstr "Kanan ke Kiri"
 
-#: crates/desk-ui/src/object_text_pane.rs:208
+#: crates/desk-ui/src/object_text_pane.rs:207
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: crates/desk-ui/src/object_text_pane.rs:222 crates/desk-ui/src/ruler.rs:596
-#: crates/desk-ui/src/ruler.rs:611 crates/desk-ui/src/ruler.rs:676
+#: crates/desk-ui/src/object_text_pane.rs:211 crates/desk-ui/src/ruler.rs:600
+#: crates/desk-ui/src/ruler.rs:615 crates/desk-ui/src/ruler.rs:679
 #: crates/desk-ui/src/undo_names.rs:286
 msgid "Indent"
 msgstr "Inden"
 
-#: crates/desk-ui/src/object_text_pane.rs:403
+#: crates/desk-ui/src/object_text_pane.rs:374
 msgid "Type in the shape to format its text"
 msgstr "Ketik di bentuk untuk memformat teksnya"
 
-#: crates/desk-ui/src/objects_pane.rs:53 crates/desk-ui/src/undo_names.rs:228
-msgid "Inset"
-msgstr "Sisipan"
-
-#: crates/desk-ui/src/objects_pane.rs:57 crates/desk-ui/src/table_pane.rs:365
+#: crates/desk-ui/src/objects_pane.rs:57 crates/desk-ui/src/table_pane.rs:360
 #: crates/desk-ui/src/undo_names.rs:269
 msgid "Vertical Alignment"
 msgstr "Perataan Vertikal"
@@ -7807,33 +7810,33 @@ msgid ""
 "Carries the content to the placeholder of the same tag of another template"
 msgstr "Membawa isi ke tempat penampung dengan tag yang sama di templat lain"
 
-#: crates/desk-ui/src/paragraph_borders.rs:172
+#: crates/desk-ui/src/paragraph_borders.rs:173
 #: crates/desk-ui/src/shape_pane.rs:145
 msgid "Sides"
 msgstr "Sisi"
 
-#: crates/desk-ui/src/paragraph_borders.rs:174
+#: crates/desk-ui/src/paragraph_borders.rs:175
 msgid "Line Color"
 msgstr "Warna Garis"
 
-#: crates/desk-ui/src/paragraph_borders.rs:176
+#: crates/desk-ui/src/paragraph_borders.rs:177
 msgid "Line Width"
 msgstr "Lebar Garis"
 
-#: crates/desk-ui/src/paragraph_borders.rs:180
+#: crates/desk-ui/src/paragraph_borders.rs:181
 #: crates/desk-ui/src/undo_names.rs:102
 msgid "Offset"
 msgstr "Jarak"
 
-#: crates/desk-ui/src/paragraph_borders.rs:181
+#: crates/desk-ui/src/paragraph_borders.rs:182
 msgid "Points from the text"
 msgstr "Poin dari teks"
 
-#: crates/desk-ui/src/paragraph_borders.rs:187
+#: crates/desk-ui/src/paragraph_borders.rs:188
 msgid "With a border around"
 msgstr "Dengan batas di sekeliling"
 
-#: crates/desk-ui/src/paragraph_borders.rs:189
+#: crates/desk-ui/src/paragraph_borders.rs:190
 msgid "Background and Borders"
 msgstr "Latar dan Batas"
 
@@ -7978,7 +7981,7 @@ msgstr ""
 "Menjelaskan apa yang ditampilkan gambar, bagi yang tidak dapat melihatnya"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:252 crates/desk-ui/src/window.rs:2547
+#: crates/desk-ui/src/undo_names.rs:252 crates/desk-ui/src/window.rs:2522
 msgid "Reduce File Size"
 msgstr "Kurangi Ukuran Berkas"
 
@@ -8104,7 +8107,7 @@ msgstr ""
 "Membuatnya lebih kecil saat disisipkan, sebagaimana diputar oleh ponsel dan "
 "tablet"
 
-#: crates/desk-ui/src/preferences.rs:1039 crates/desk-ui/src/window.rs:4513
+#: crates/desk-ui/src/preferences.rs:1039 crates/desk-ui/src/window.rs:4493
 msgid "View"
 msgstr "Tampilan"
 
@@ -8729,7 +8732,7 @@ msgstr "Ganti Film atau Suara"
 msgid "Replace the 3D Object"
 msgstr "Ganti Objek 3D"
 
-#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1637
+#: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1628
 #: crates/desk-ui/src/window/objects.rs:333
 #: crates/desk-ui/src/window/objects.rs:366
 msgid "Cannot open {name}"
@@ -8810,13 +8813,13 @@ msgstr "Penggaris Vertikal"
 msgid "Ruler"
 msgstr "Penggaris"
 
-#: crates/desk-ui/src/ruler.rs:583 crates/desk-ui/src/ruler.rs:593
-#: crates/desk-ui/src/ruler.rs:714 crates/desk-ui/src/tab_stops.rs:110
+#: crates/desk-ui/src/ruler.rs:587 crates/desk-ui/src/ruler.rs:597
+#: crates/desk-ui/src/ruler.rs:717 crates/desk-ui/src/tab_stops.rs:110
 #: crates/desk-ui/src/tab_stops.rs:366
 msgid "Tab Stops"
 msgstr "Tab Henti"
 
-#: crates/desk-ui/src/ruler.rs:624
+#: crates/desk-ui/src/ruler.rs:628
 msgid "Margins"
 msgstr "Margin"
 
@@ -9587,12 +9590,12 @@ msgid "(Delete)"
 msgstr "(Hapus)"
 
 #: crates/desk-ui/src/styles_drawer.rs:184 crates/desk-ui/src/undo_names.rs:169
-#: crates/desk-ui/src/window.rs:5957
+#: crates/desk-ui/src/window.rs:5904
 msgid "Styles"
 msgstr "Gaya"
 
 #: crates/desk-ui/src/styles_drawer.rs:217
-#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3631
+#: crates/desk-ui/src/styles_drawer.rs:228 crates/desk-ui/src/window.rs:3606
 msgid "List Styles"
 msgstr "Gaya Daftar"
 
@@ -9695,7 +9698,7 @@ msgstr "Tidak Dapat Mengubah Nama Gaya"
 msgid "Cannot Delete the Style"
 msgstr "Tidak Dapat Menghapus Gaya"
 
-#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3224
+#: crates/desk-ui/src/styles_drawer.rs:733 crates/desk-ui/src/window.rs:3199
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "Hapus “{name}”?"
@@ -9708,7 +9711,7 @@ msgstr ""
 "Gaya yang ingin Anda hapus digunakan di dokumen. Pilih gaya untuk "
 "menggantinya."
 
-#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:3041
+#: crates/desk-ui/src/styles_drawer.rs:771 crates/desk-ui/src/window.rs:3016
 msgid "Replace “{name}”?"
 msgstr "Ganti “{name}”?"
 
@@ -9795,184 +9798,184 @@ msgstr "Pengisi"
 msgid "Remove Tab Stop"
 msgstr "Hapus Tab Henti"
 
-#: crates/desk-ui/src/table_pane.rs:33
+#: crates/desk-ui/src/table_pane.rs:34
 msgid "Fraction"
 msgstr "Pecahan"
 
-#: crates/desk-ui/src/table_pane.rs:40
+#: crates/desk-ui/src/table_pane.rs:41
 msgid "All Borders"
 msgstr "Semua Batas"
 
-#: crates/desk-ui/src/table_pane.rs:41
+#: crates/desk-ui/src/table_pane.rs:42
 msgid "Outside Borders"
 msgstr "Batas Luar"
 
-#: crates/desk-ui/src/table_pane.rs:42
+#: crates/desk-ui/src/table_pane.rs:43
 msgid "Inside Borders"
 msgstr "Batas Dalam"
 
-#: crates/desk-ui/src/table_pane.rs:43
+#: crates/desk-ui/src/table_pane.rs:44
 msgid "Top Border"
 msgstr "Batas Atas"
 
-#: crates/desk-ui/src/table_pane.rs:44
+#: crates/desk-ui/src/table_pane.rs:45
 msgid "Bottom Border"
 msgstr "Batas Bawah"
 
-#: crates/desk-ui/src/table_pane.rs:45
+#: crates/desk-ui/src/table_pane.rs:46
 msgid "Left Border"
 msgstr "Batas Kiri"
 
-#: crates/desk-ui/src/table_pane.rs:46
+#: crates/desk-ui/src/table_pane.rs:47
 msgid "Right Border"
 msgstr "Batas Kanan"
 
-#: crates/desk-ui/src/table_pane.rs:51
+#: crates/desk-ui/src/table_pane.rs:52
 msgid "Greater Than"
 msgstr "Lebih Besar dari"
 
-#: crates/desk-ui/src/table_pane.rs:52
+#: crates/desk-ui/src/table_pane.rs:53
 msgid "Less Than"
 msgstr "Lebih Kecil dari"
 
-#: crates/desk-ui/src/table_pane.rs:53
+#: crates/desk-ui/src/table_pane.rs:54
 msgid "Equal To"
 msgstr "Sama dengan"
 
-#: crates/desk-ui/src/table_pane.rs:54
+#: crates/desk-ui/src/table_pane.rs:55
 msgid "Text Contains"
 msgstr "Teks Berisi"
 
-#: crates/desk-ui/src/table_pane.rs:55
+#: crates/desk-ui/src/table_pane.rs:56
 msgid "Date Is Before Today"
 msgstr "Tanggal Sebelum Hari Ini"
 
-#: crates/desk-ui/src/table_pane.rs:56
+#: crates/desk-ui/src/table_pane.rs:57
 msgid "Cell Is Empty"
 msgstr "Sel Kosong"
 
-#: crates/desk-ui/src/table_pane.rs:235 crates/desk-ui/src/undo_names.rs:52
+#: crates/desk-ui/src/table_pane.rs:232 crates/desk-ui/src/undo_names.rs:52
 msgid "Outline Table Title"
 msgstr "Garis Tepi Judul Tabel"
 
-#: crates/desk-ui/src/table_pane.rs:236
+#: crates/desk-ui/src/table_pane.rs:233
 msgid "Header Rows"
 msgstr "Baris Header"
 
-#: crates/desk-ui/src/table_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:234
 msgid "Header Columns"
 msgstr "Kolom Header"
 
-#: crates/desk-ui/src/table_pane.rs:238
+#: crates/desk-ui/src/table_pane.rs:235
 msgid "Footer Rows"
 msgstr "Baris Footer"
 
-#: crates/desk-ui/src/table_pane.rs:239
+#: crates/desk-ui/src/table_pane.rs:236
 msgid "Repeat Header Rows on Each Page"
 msgstr "Ulangi Baris Header di Setiap Halaman"
 
-#: crates/desk-ui/src/table_pane.rs:240
+#: crates/desk-ui/src/table_pane.rs:237
 msgid "Alternating Row Color"
 msgstr "Warna Baris Berselang-seling"
 
-#: crates/desk-ui/src/table_pane.rs:241
+#: crates/desk-ui/src/table_pane.rs:238
 msgid "Table Font Size"
 msgstr "Ukuran Fon Tabel"
 
-#: crates/desk-ui/src/table_pane.rs:243
+#: crates/desk-ui/src/table_pane.rs:240
 msgid "Return Moves to Next Cell"
 msgstr "Enter Pindah ke Sel Berikutnya"
 
-#: crates/desk-ui/src/table_pane.rs:244
+#: crates/desk-ui/src/table_pane.rs:241
 msgid "Suggest Values of the Column"
 msgstr "Sarankan Nilai Kolom"
 
-#: crates/desk-ui/src/table_pane.rs:248
+#: crates/desk-ui/src/table_pane.rs:245
 msgid "Tab in the Last Cell"
 msgstr "Tab di Sel Terakhir"
 
-#: crates/desk-ui/src/table_pane.rs:250
+#: crates/desk-ui/src/table_pane.rs:247
 msgid "Adds a Row"
 msgstr "Menambah Baris"
 
-#: crates/desk-ui/src/table_pane.rs:251
+#: crates/desk-ui/src/table_pane.rs:248
 msgid "Adds a Column"
 msgstr "Menambah Kolom"
 
-#: crates/desk-ui/src/table_pane.rs:252
+#: crates/desk-ui/src/table_pane.rs:249
 msgid "Goes to the First Cell"
 msgstr "Menuju Sel Pertama"
 
-#: crates/desk-ui/src/table_pane.rs:271
+#: crates/desk-ui/src/table_pane.rs:268
 msgid "Rows"
 msgstr "Baris"
 
-#: crates/desk-ui/src/table_pane.rs:275
+#: crates/desk-ui/src/table_pane.rs:272
 msgctxt "table"
 msgid "Columns"
 msgstr "Kolom"
 
-#: crates/desk-ui/src/table_pane.rs:276
+#: crates/desk-ui/src/table_pane.rs:273
 msgid "Rows and Columns"
 msgstr "Baris dan Kolom"
 
-#: crates/desk-ui/src/table_pane.rs:296 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/table_pane.rs:293 crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "Format Data"
 
-#: crates/desk-ui/src/table_pane.rs:298
+#: crates/desk-ui/src/table_pane.rs:295
 msgid "Edit Custom Format…"
 msgstr "Sunting Format Khusus…"
 
-#: crates/desk-ui/src/table_pane.rs:302
+#: crates/desk-ui/src/table_pane.rs:299
 msgid "Thousands Separator"
 msgstr "Pemisah Ribuan"
 
-#: crates/desk-ui/src/table_pane.rs:306
+#: crates/desk-ui/src/table_pane.rs:303
 msgid "Wrap Text in Cell"
 msgstr "Lilit Teks di Sel"
 
-#: crates/desk-ui/src/table_pane.rs:307
+#: crates/desk-ui/src/table_pane.rs:304
 msgid "No Borders"
 msgstr "Tanpa Batas"
 
-#: crates/desk-ui/src/table_pane.rs:310 crates/desk-ui/src/undo_names.rs:207
+#: crates/desk-ui/src/table_pane.rs:307 crates/desk-ui/src/undo_names.rs:207
 msgid "Borders"
 msgstr "Batas"
 
-#: crates/desk-ui/src/table_pane.rs:331
+#: crates/desk-ui/src/table_pane.rs:328
 msgid "Highlight When"
 msgstr "Sorot Jika"
 
-#: crates/desk-ui/src/table_pane.rs:337 crates/desk-ui/src/undo_names.rs:275
+#: crates/desk-ui/src/table_pane.rs:334 crates/desk-ui/src/undo_names.rs:275
 msgid "Conditional Highlighting"
 msgstr "Penyorotan Bersyarat"
 
-#: crates/desk-ui/src/table_pane.rs:353
+#: crates/desk-ui/src/table_pane.rs:348
 msgid "Points; 0 for that of the table"
 msgstr "Poin; 0 untuk ukuran tabel"
 
-#: crates/desk-ui/src/table_pane.rs:361
+#: crates/desk-ui/src/table_pane.rs:356
 msgid "Justified"
 msgstr "Rata Kiri-Kanan"
 
-#: crates/desk-ui/src/table_pane.rs:368
+#: crates/desk-ui/src/table_pane.rs:363
 msgid "Cell Text"
 msgstr "Teks Sel"
 
-#: crates/desk-ui/src/table_pane.rs:391
+#: crates/desk-ui/src/table_pane.rs:386
 msgid "Copy Table Style"
 msgstr "Salin Gaya Tabel"
 
-#: crates/desk-ui/src/table_pane.rs:392 crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/table_pane.rs:387 crates/desk-ui/src/undo_names.rs:60
 msgid "Paste Table Style"
 msgstr "Tempel Gaya Tabel"
 
-#: crates/desk-ui/src/table_pane.rs:393 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/table_pane.rs:388 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Table Style"
 msgstr "Buat Gaya Tabel"
 
-#: crates/desk-ui/src/table_pane.rs:874
+#: crates/desk-ui/src/table_pane.rs:846
 msgid "Create Custom Format…"
 msgstr "Buat Format Khusus…"
 
@@ -10036,11 +10039,11 @@ msgstr "Miniatur Halaman"
 msgid "{slide}, skipped"
 msgstr "{slide}, dilewati"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3953
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:3928
 msgid "Delete Page?"
 msgstr "Hapus Halaman?"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3959
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:3934
 msgid "Delete Pages?"
 msgstr "Hapus Halaman?"
 
@@ -10070,8 +10073,8 @@ msgstr "Tambah Kotak Teks Tertaut"
 msgid "Add to Thread"
 msgstr "Tambah ke Alur"
 
-#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:753
-#: crates/desk-ui/src/window.rs:755 crates/desk-ui/src/window.rs:759
+#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:744
+#: crates/desk-ui/src/window.rs:746 crates/desk-ui/src/window.rs:750
 msgid "Background"
 msgstr "Latar"
 
@@ -10231,8 +10234,8 @@ msgstr "Bersihkan Semua Panduan"
 msgid "Paste Guides"
 msgstr "Tempel Panduan"
 
-#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3589
-#: crates/desk-ui/src/window.rs:3618 crates/desk-ui/src/window.rs:3737
+#: crates/desk-ui/src/undo_names.rs:97 crates/desk-ui/src/window.rs:3564
+#: crates/desk-ui/src/window.rs:3593 crates/desk-ui/src/window.rs:3712
 msgid "Import Styles"
 msgstr "Impor Gaya"
 
@@ -10500,6 +10503,10 @@ msgstr "Header dan Footer"
 msgid "Insert Bookmark"
 msgstr "Sisipkan Penanda"
 
+#: crates/desk-ui/src/undo_names.rs:228
+msgid "Inset"
+msgstr "Sisipan"
+
 #: crates/desk-ui/src/undo_names.rs:232
 msgid "Mail Merge Source"
 msgstr "Sumber Gabung Surat"
@@ -10693,22 +10700,22 @@ msgstr "Peringatan Dokumen"
 msgid "Loudness"
 msgstr "Kenyaringan"
 
-#: crates/desk-ui/src/window.rs:745 crates/desk-ui/src/window.rs:749
+#: crates/desk-ui/src/window.rs:736 crates/desk-ui/src/window.rs:740
 msgid "Leave Fullscreen"
 msgstr "Keluar dari Layar Penuh"
 
-#: crates/desk-ui/src/window.rs:780
+#: crates/desk-ui/src/window.rs:771
 msgid ""
 "This app is at an early stage of development and cannot open documents yet."
 msgstr ""
 "Aplikasi ini masih dalam tahap awal pengembangan dan belum dapat membuka "
 "dokumen."
 
-#: crates/desk-ui/src/window.rs:1301
+#: crates/desk-ui/src/window.rs:1292
 msgid "“{name}” Was Changed by Another Program"
 msgstr "“{name}” Diubah oleh Program Lain"
 
-#: crates/desk-ui/src/window.rs:1302
+#: crates/desk-ui/src/window.rs:1293
 msgid ""
 "Desk stopped saving your changes in the file, so that it does not replace "
 "the other ones. Choose Save to save over the file or in a new file."
@@ -10717,11 +10724,11 @@ msgstr ""
 "perubahan yang lain. Pilih Simpan untuk menimpa berkas atau menyimpan ke "
 "berkas baru."
 
-#: crates/desk-ui/src/window.rs:1355
+#: crates/desk-ui/src/window.rs:1346
 msgid "Cannot Keep the Original of {name}"
 msgstr "Tidak Dapat Menyimpan Asli {name}"
 
-#: crates/desk-ui/src/window.rs:1357
+#: crates/desk-ui/src/window.rs:1348
 msgid ""
 "Desk could not keep a copy of the file as it was opened, so it will not save "
 "over the file on its own. Choose Save to save the changes in a file."
@@ -10730,34 +10737,34 @@ msgstr ""
 "tidak akan menimpa berkas dengan sendirinya. Pilih Simpan untuk menyimpan "
 "perubahan dalam berkas."
 
-#: crates/desk-ui/src/window.rs:1421
+#: crates/desk-ui/src/window.rs:1412
 msgid "The save stopped before it ended."
 msgstr "Penyimpanan berhenti sebelum selesai."
 
-#: crates/desk-ui/src/window.rs:1459 crates/desk-ui/src/window.rs:2594
-#: crates/desk-ui/src/window.rs:2693 crates/desk-ui/src/window.rs:2716
-#: crates/desk-ui/src/window.rs:3075 crates/desk-ui/src/window.rs:3108
-#: crates/desk-ui/src/window.rs:3269
+#: crates/desk-ui/src/window.rs:1450 crates/desk-ui/src/window.rs:2569
+#: crates/desk-ui/src/window.rs:2668 crates/desk-ui/src/window.rs:2691
+#: crates/desk-ui/src/window.rs:3050 crates/desk-ui/src/window.rs:3083
+#: crates/desk-ui/src/window.rs:3244
 msgid "Cannot save {name}"
 msgstr "Tidak dapat menyimpan {name}"
 
-#: crates/desk-ui/src/window.rs:1643
+#: crates/desk-ui/src/window.rs:1634
 msgid "Untitled Presentation"
 msgstr "Presentasi Tanpa Judul"
 
-#: crates/desk-ui/src/window.rs:2197
+#: crates/desk-ui/src/window.rs:2172
 msgid "Edit Page Template: {name}"
 msgstr "Sunting Templat Halaman: {name}"
 
-#: crates/desk-ui/src/window.rs:2354 crates/desk-ui/src/window/header.rs:378
+#: crates/desk-ui/src/window.rs:2329 crates/desk-ui/src/window/header.rs:378
 msgid "_View"
 msgstr "Ta_mpilan"
 
-#: crates/desk-ui/src/window.rs:2470
+#: crates/desk-ui/src/window.rs:2445
 msgid "Convert to Page Layout?"
 msgstr "Ubah ke Tata Letak Halaman?"
 
-#: crates/desk-ui/src/window.rs:2472
+#: crates/desk-ui/src/window.rs:2447
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -10765,27 +10772,27 @@ msgstr ""
 "Teks badan dan objek di barisnya dihapus. Objek yang bergerak bersama teks "
 "tetap di tempatnya, tetap di halamannya."
 
-#: crates/desk-ui/src/window.rs:2476
+#: crates/desk-ui/src/window.rs:2451
 msgid "_Convert"
 msgstr "_Ubah"
 
-#: crates/desk-ui/src/window.rs:2531 crates/desk-ui/src/window.rs:2591
+#: crates/desk-ui/src/window.rs:2506 crates/desk-ui/src/window.rs:2566
 msgid "File size reduced"
 msgstr "Ukuran berkas dikurangi"
 
-#: crates/desk-ui/src/window.rs:2538
+#: crates/desk-ui/src/window.rs:2513
 msgid "Nothing could be made smaller"
 msgstr "Tidak ada yang dapat dibuat lebih kecil"
 
-#: crates/desk-ui/src/window.rs:2546 crates/desk-ui/src/window.rs:6616
+#: crates/desk-ui/src/window.rs:2521 crates/desk-ui/src/window.rs:6563
 msgid "{name} copy"
 msgstr "Salinan {name}"
 
-#: crates/desk-ui/src/window.rs:2607
+#: crates/desk-ui/src/window.rs:2582
 msgid "Edit Page Templates?"
 msgstr "Sunting Templat Halaman?"
 
-#: crates/desk-ui/src/window.rs:2609
+#: crates/desk-ui/src/window.rs:2584
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -10794,15 +10801,15 @@ msgstr ""
 "halaman tetap menyimpan isi tempat penampungnya. Klik Selesai setelah Anda "
 "selesai."
 
-#: crates/desk-ui/src/window.rs:2613
+#: crates/desk-ui/src/window.rs:2588
 msgid "_Edit Templates"
 msgstr "_Sunting Templat"
 
-#: crates/desk-ui/src/window.rs:2774
+#: crates/desk-ui/src/window.rs:2749
 msgid "Cannot Keep the Version"
 msgstr "Tidak Dapat Menyimpan Versi"
 
-#: crates/desk-ui/src/window.rs:2792
+#: crates/desk-ui/src/window.rs:2767
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -10811,7 +10818,7 @@ msgstr ""
 "menghilangkan perubahan itu. Berkas seperti sekarang tetap ada di antara "
 "versinya."
 
-#: crates/desk-ui/src/window.rs:2796
+#: crates/desk-ui/src/window.rs:2771
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -10821,97 +10828,97 @@ msgstr ""
 "Dokumen. Menimpanya akan menghilangkan apa yang tidak dibaca Desk. Berkas "
 "seperti saat dibuka tetap ada di antara versinya."
 
-#: crates/desk-ui/src/window.rs:2800
+#: crates/desk-ui/src/window.rs:2775
 msgid "Save Over “{name}”?"
 msgstr "Timpa “{name}”?"
 
-#: crates/desk-ui/src/window.rs:2804 crates/desk-ui/src/window.rs:4270
+#: crates/desk-ui/src/window.rs:2779 crates/desk-ui/src/window.rs:4245
 msgid "Save as _New File"
 msgstr "_Simpan sebagai Berkas Baru"
 
-#: crates/desk-ui/src/window.rs:2805 crates/desk-ui/src/window.rs:4269
+#: crates/desk-ui/src/window.rs:2780 crates/desk-ui/src/window.rs:4244
 msgid "Save _Over"
 msgstr "_Timpa"
 
-#: crates/desk-ui/src/window.rs:2877
+#: crates/desk-ui/src/window.rs:2852
 msgid "Cannot Keep the Changes"
 msgstr "Tidak Dapat Menyimpan Perubahan"
 
-#: crates/desk-ui/src/window.rs:2933
+#: crates/desk-ui/src/window.rs:2908
 msgid "Save a Copy"
 msgstr "Simpan Salinan"
 
-#: crates/desk-ui/src/window.rs:2952
+#: crates/desk-ui/src/window.rs:2927
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Tambahkan templat ke pemilih templat, atau simpan sebagai berkas."
 
-#: crates/desk-ui/src/window.rs:2957
+#: crates/desk-ui/src/window.rs:2932
 msgid "_Add to Template Chooser"
 msgstr "_Tambah ke Pemilih Templat"
 
-#: crates/desk-ui/src/window.rs:2977
+#: crates/desk-ui/src/window.rs:2952
 msgid "Add to Template Chooser"
 msgstr "Tambah ke Pemilih Templat"
 
-#: crates/desk-ui/src/window.rs:2979
+#: crates/desk-ui/src/window.rs:2954
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Templat muncul di Templat Saya pada pemilih templat."
 
-#: crates/desk-ui/src/window.rs:2995
+#: crates/desk-ui/src/window.rs:2970
 msgid "_Add"
 msgstr "_Tambah"
 
-#: crates/desk-ui/src/window.rs:3043
+#: crates/desk-ui/src/window.rs:3018
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "Templat Saya sudah memiliki templat dengan nama ini. Menggantinya akan "
 "menimpanya."
 
-#: crates/desk-ui/src/window.rs:3073
+#: crates/desk-ui/src/window.rs:3048
 msgid "Added “{name}” to My Templates"
 msgstr "“{name}” ditambahkan ke Templat Saya"
 
-#: crates/desk-ui/src/window.rs:3105
+#: crates/desk-ui/src/window.rs:3080
 msgid "Saved {name}"
 msgstr "{name} disimpan"
 
-#: crates/desk-ui/src/window.rs:3125
+#: crates/desk-ui/src/window.rs:3100
 msgid "There is no document."
 msgstr "Tidak ada dokumen."
 
-#: crates/desk-ui/src/window.rs:3150
+#: crates/desk-ui/src/window.rs:3125
 msgid "Rename Template"
 msgstr "Ubah Nama Templat"
 
-#: crates/desk-ui/src/window.rs:3151
+#: crates/desk-ui/src/window.rs:3126
 msgid "Rename “{name}” in My Templates."
 msgstr "Ubah nama “{name}” di Templat Saya."
 
-#: crates/desk-ui/src/window.rs:3200 crates/desk-ui/src/window.rs:3204
+#: crates/desk-ui/src/window.rs:3175 crates/desk-ui/src/window.rs:3179
 msgid "Cannot rename {name}"
 msgstr "Tidak dapat mengubah nama {name}"
 
-#: crates/desk-ui/src/window.rs:3201
+#: crates/desk-ui/src/window.rs:3176
 msgid "My Templates has a template of this name."
 msgstr "Templat Saya sudah memiliki templat dengan nama ini."
 
-#: crates/desk-ui/src/window.rs:3225
+#: crates/desk-ui/src/window.rs:3200
 msgid "The template goes to the trash."
 msgstr "Templat dipindahkan ke tempat sampah."
 
-#: crates/desk-ui/src/window.rs:3245
+#: crates/desk-ui/src/window.rs:3220
 msgid "Cannot delete {name}"
 msgstr "Tidak dapat menghapus {name}"
 
-#: crates/desk-ui/src/window.rs:3260
+#: crates/desk-ui/src/window.rs:3235
 msgid "{name} (Final)"
 msgstr "{name} (Final)"
 
-#: crates/desk-ui/src/window.rs:3261
+#: crates/desk-ui/src/window.rs:3236
 msgid "Save a Copy as Final"
 msgstr "Simpan Salinan sebagai Final"
 
-#: crates/desk-ui/src/window.rs:3270
+#: crates/desk-ui/src/window.rs:3245
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -10919,99 +10926,99 @@ msgstr ""
 "Salinan final tidak dapat menggantikan dokumen asalnya. Pilih nama atau "
 "folder lain."
 
-#: crates/desk-ui/src/window.rs:3318
+#: crates/desk-ui/src/window.rs:3293
 msgid "Exported {name}"
 msgstr "{name} diekspor"
 
-#: crates/desk-ui/src/window.rs:3321
+#: crates/desk-ui/src/window.rs:3296
 msgid "Cannot export {name}"
 msgstr "Tidak dapat mengekspor {name}"
 
-#: crates/desk-ui/src/window.rs:3374
+#: crates/desk-ui/src/window.rs:3349
 msgid "Cannot print the document"
 msgstr "Tidak dapat mencetak dokumen"
 
-#: crates/desk-ui/src/window.rs:3454
+#: crates/desk-ui/src/window.rs:3429
 msgid "{name} (recovered)"
 msgstr "{name} (dipulihkan)"
 
-#: crates/desk-ui/src/window.rs:3619
+#: crates/desk-ui/src/window.rs:3594
 msgid "Choose the styles of “{name}” to import."
 msgstr "Pilih gaya “{name}” yang akan diimpor."
 
-#: crates/desk-ui/src/window.rs:3668
+#: crates/desk-ui/src/window.rs:3643
 msgid "_Select All"
 msgstr "_Pilih Semua"
 
-#: crates/desk-ui/src/window.rs:3691
+#: crates/desk-ui/src/window.rs:3666
 msgid "Replace Duplicates"
 msgstr "Ganti Duplikat"
 
-#: crates/desk-ui/src/window.rs:3692
+#: crates/desk-ui/src/window.rs:3667
 msgid "Styles with the same names take the imported ones"
 msgstr "Gaya dengan nama yang sama memakai gaya yang diimpor"
 
-#: crates/desk-ui/src/window.rs:3708
+#: crates/desk-ui/src/window.rs:3683
 msgid "_Import"
 msgstr "I_mpor"
 
-#: crates/desk-ui/src/window.rs:3740
+#: crates/desk-ui/src/window.rs:3715
 msgid "Cannot Import the Styles"
 msgstr "Tidak Dapat Mengimpor Gaya"
 
-#: crates/desk-ui/src/window.rs:3769
+#: crates/desk-ui/src/window.rs:3744
 msgid "Cannot Follow Link"
 msgstr "Tidak Dapat Mengikuti Tautan"
 
-#: crates/desk-ui/src/window.rs:3770
+#: crates/desk-ui/src/window.rs:3745
 msgid "Save this document first: the link names a file from its folder."
 msgstr "Simpan dokumen ini dulu: tautan menyebut berkas dari foldernya."
 
-#: crates/desk-ui/src/window.rs:3852
+#: crates/desk-ui/src/window.rs:3827
 msgid "Merged Document"
 msgstr "Dokumen Gabungan"
 
-#: crates/desk-ui/src/window.rs:3858
+#: crates/desk-ui/src/window.rs:3833
 msgid "Cannot Merge"
 msgstr "Tidak Dapat Menggabungkan"
 
-#: crates/desk-ui/src/window.rs:3913
+#: crates/desk-ui/src/window.rs:3888
 msgid "Some content is hidden in Screen View"
 msgstr "Sebagian isi tersembunyi di Tampilan Layar"
 
-#: crates/desk-ui/src/window.rs:3915
+#: crates/desk-ui/src/window.rs:3890
 msgid "Screen View is on"
 msgstr "Tampilan Layar aktif"
 
-#: crates/desk-ui/src/window.rs:3921
+#: crates/desk-ui/src/window.rs:3896
 msgid "Screen View is off"
 msgstr "Tampilan Layar nonaktif"
 
-#: crates/desk-ui/src/window.rs:3954
+#: crates/desk-ui/src/window.rs:3929
 msgid "Everything on page {n} will be deleted."
 msgstr "Semua isi halaman {n} akan dihapus."
 
-#: crates/desk-ui/src/window.rs:3960
+#: crates/desk-ui/src/window.rs:3935
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "Halaman {first} sampai {last}, bagian dari halaman ini, akan dihapus."
 
-#: crates/desk-ui/src/window.rs:4024
+#: crates/desk-ui/src/window.rs:3999
 msgid "Cannot Revert"
 msgstr "Tidak Dapat Mengembalikan"
 
-#: crates/desk-ui/src/window.rs:4025
+#: crates/desk-ui/src/window.rs:4000
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Versi dokumen seperti saat dibuka tidak lagi disimpan."
 
-#: crates/desk-ui/src/window.rs:4112 crates/desk-ui/src/window.rs:4143
+#: crates/desk-ui/src/window.rs:4087 crates/desk-ui/src/window.rs:4118
 msgid "Cannot Restore the Version"
 msgstr "Tidak Dapat Memulihkan Versi"
 
-#: crates/desk-ui/src/window.rs:4207 crates/desk-ui/src/window.rs:4264
+#: crates/desk-ui/src/window.rs:4182 crates/desk-ui/src/window.rs:4239
 msgid "Save Changes?"
 msgstr "Simpan Perubahan?"
 
-#: crates/desk-ui/src/window.rs:4209
+#: crates/desk-ui/src/window.rs:4184
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -11019,7 +11026,7 @@ msgstr ""
 "“{name}” berisi perubahan yang belum disimpan. Perubahan yang tidak disimpan "
 "akan hilang selamanya."
 
-#: crates/desk-ui/src/window.rs:4256
+#: crates/desk-ui/src/window.rs:4231
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -11029,7 +11036,7 @@ msgstr ""
 "berkas setelah Desk membukanya. Menimpanya akan menghilangkan perubahan itu, "
 "dan menyimpan sebagai berkas baru mempertahankan berkas apa adanya."
 
-#: crates/desk-ui/src/window.rs:4260
+#: crates/desk-ui/src/window.rs:4235
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -11040,73 +11047,73 @@ msgstr ""
 "menghilangkan apa yang tidak dibaca Desk, dan menyimpan sebagai berkas baru "
 "mempertahankan berkas apa adanya."
 
-#: crates/desk-ui/src/window.rs:4528 crates/desk-ui/src/window.rs:4529
+#: crates/desk-ui/src/window.rs:4508 crates/desk-ui/src/window.rs:4509
 #: crates/desk-ui/src/window/header.rs:130
 #: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "Menu Utama"
 
-#: crates/desk-ui/src/window.rs:5282
+#: crates/desk-ui/src/window.rs:5229
 msgid "Turn Off Change Tracking"
 msgstr "Matikan Pelacakan Perubahan"
 
-#: crates/desk-ui/src/window.rs:5284
+#: crates/desk-ui/src/window.rs:5231
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Untuk mematikan pelacakan perubahan, Anda harus menerima atau menolak semua "
 "perubahan."
 
-#: crates/desk-ui/src/window.rs:5894
+#: crates/desk-ui/src/window.rs:5841
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr ""
 "Layar lebih kecil dari 1280 × 720, jadi sebagian jendela mungkin tidak muat"
 
-#: crates/desk-ui/src/window.rs:5900
+#: crates/desk-ui/src/window.rs:5847
 msgid "Some of the document might not show as it was made"
 msgstr "Sebagian dokumen mungkin tidak tampil seperti saat dibuat"
 
-#: crates/desk-ui/src/window.rs:5901
+#: crates/desk-ui/src/window.rs:5848
 msgid "_See Warnings"
 msgstr "_Lihat Peringatan"
 
-#: crates/desk-ui/src/window.rs:5907
+#: crates/desk-ui/src/window.rs:5854
 msgid "Edit Page Template"
 msgstr "Sunting Templat Halaman"
 
-#: crates/desk-ui/src/window.rs:5913
+#: crates/desk-ui/src/window.rs:5860
 msgid "This document is locked"
 msgstr "Dokumen ini terkunci"
 
-#: crates/desk-ui/src/window.rs:5914
+#: crates/desk-ui/src/window.rs:5861
 msgid "_Unlock"
 msgstr "_Buka Kunci"
 
-#: crates/desk-ui/src/window.rs:6152
+#: crates/desk-ui/src/window.rs:6099
 msgid "_Look Up"
 msgstr "Ca_ri"
 
-#: crates/desk-ui/src/window.rs:6155
+#: crates/desk-ui/src/window.rs:6102
 msgid "Su_bstitutions"
 msgstr "Su_bstitusi"
 
-#: crates/desk-ui/src/window.rs:6163
+#: crates/desk-ui/src/window.rs:6110
 msgid "Add _Bookmark"
 msgstr "Ta_mbah Penanda"
 
-#: crates/desk-ui/src/window.rs:6177
+#: crates/desk-ui/src/window.rs:6124
 msgid "_Font"
 msgstr "_Fon"
 
-#: crates/desk-ui/src/window.rs:6206
+#: crates/desk-ui/src/window.rs:6153
 msgid "Add _Link…"
 msgstr "Sisipkan Tautan…"
 
-#: crates/desk-ui/src/window.rs:6262
+#: crates/desk-ui/src/window.rs:6209
 msgid "Auto_fill Cells"
 msgstr "Isi Otomatis _Sel"
 
-#: crates/desk-ui/src/window.rs:6722
+#: crates/desk-ui/src/window.rs:6669
 msgid "Show _Spelling and Grammar"
 msgstr "Tampilkan _Ejaan dan Tata Bahasa"
 
@@ -11419,11 +11426,11 @@ msgstr "Meja Cahaya"
 msgid "Skipped"
 msgstr "Dilewati"
 
-#: crates/desk-ui/src/window/tables.rs:188
+#: crates/desk-ui/src/window/tables.rs:190
 msgid "2D"
 msgstr "2D"
 
-#: crates/desk-ui/src/window/tables.rs:190
+#: crates/desk-ui/src/window/tables.rs:192
 msgid "Interactive"
 msgstr "Interaktif"
 
