@@ -48,6 +48,7 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
         let mut graphic = style.properties.graphic.clone();
         // LibreOffice Draw and Impress say it with the paragraphs alone.
         let of_text = style.properties.paragraph.writing_mode;
+        let of_text = of_text.filter(|mode| *mode == odf::WritingMode::TbRl);
         graphic.writing_mode = graphic.writing_mode.or(of_text);
         chain.push(graphic);
         next.clone_from(&style.parent);
@@ -2070,7 +2071,8 @@ fn import_one(
     if let Some(columns) = g.columns.as_ref().filter(|c| c.count > 1) {
         let width = built.text_width();
         if let Some(text) = built.text_box_mut() {
-            text.columns = crate::sections::columns(columns, width);
+            let columns = crate::sections::columns(columns, width);
+            text.columns = crate::sections::ordered(columns, g.writing_mode);
         }
     }
     Ok(Some(built))
@@ -2822,6 +2824,15 @@ impl super::tables::TableStyles for Exporter<'_> {
     }
 }
 
+/// The way of the lines of the text of an object, or of its columns.
+fn text_mode(text: &TextBox) -> Option<odf::WritingMode> {
+    if text.top_to_bottom {
+        Some(odf::WritingMode::TbRl)
+    } else {
+        crate::sections::order(&text.columns)
+    }
+}
+
 impl Exporter<'_> {
     /// The number of an object in the file, as [`numbers`] gives it.
     fn number(&self, id: NodeId) -> String {
@@ -3477,7 +3488,7 @@ impl Exporter<'_> {
                 } else {
                     g.auto_grow_height = text.grows.then_some(true);
                 }
-                g.writing_mode = text.top_to_bottom.then_some(odf::WritingMode::TbRl);
+                g.writing_mode = text_mode(text);
                 odf::DrawKind::TextBox {
                     paragraphs: {
                         let mut track = super::Track::new(self.document);
@@ -3547,7 +3558,7 @@ impl Exporter<'_> {
                 .into(),
             );
             g.columns = crate::sections::odf_columns(&inside.columns, object.text_width());
-            g.writing_mode = inside.top_to_bottom.then_some(odf::WritingMode::TbRl);
+            g.writing_mode = text_mode(inside);
             let mut track = super::Track::new(self.document);
             text = self.story(&inside.paragraphs, &mut track);
         }
@@ -3568,9 +3579,10 @@ impl Exporter<'_> {
             parent,
             None,
             odf::Properties {
-                // Where LibreOffice reads the way of the lines.
+                // Where LibreOffice reads the way of the lines. The order of
+                // the columns is not that of the letters of a paragraph.
                 paragraph: odf::ParagraphProperties {
-                    writing_mode: g.writing_mode,
+                    writing_mode: g.writing_mode.filter(|m| *m == odf::WritingMode::TbRl),
                     ..Default::default()
                 },
                 graphic: g,

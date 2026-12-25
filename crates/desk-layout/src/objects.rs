@@ -1664,7 +1664,7 @@ fn box_room(placed: &PlacedObject) -> BoxRoom {
             } else {
                 text.vertical
             },
-            text.columns,
+            text.placed_columns(),
         ),
         // The text about to be typed in a shape.
         None if placed.object.holds_text() => (4.0, VerticalAlignment::Middle, one),

@@ -55,6 +55,10 @@ pub(crate) const STYLES: [(&str, &str, &str); 4] = [
     ),
 ];
 
+/// The style class that turns the pictures of the alignments a quarter turn,
+/// for lines that go from top to bottom (B-327).
+const VERTICAL: &str = "desk-vertical";
+
 /// The alignments: an icon, the target of `win.align` and a name.
 const ALIGNMENTS: [(&str, &str, &str); 4] = [
     ("format-justify-left-symbolic", "left", n_("Align Left")),
@@ -67,6 +71,8 @@ const ALIGNMENTS: [(&str, &str, &str); 4] = [
 pub struct ObjectTextGroups {
     font: rows::Group,
     alignment: rows::Group,
+    /// The buttons of the alignments.
+    alignments: gtk::Box,
     /// The family, whose row opens the Fonts popover.
     family: adw::ActionRow,
     family_label: gtk::Label,
@@ -181,10 +187,12 @@ impl ObjectTextGroups {
         font.add(&advanced);
 
         let alignment = rows::Group::builder().title(tr("Alignment")).build();
-        let alignments = gtk::Box::builder()
+        let directed = gtk::Box::builder()
             .spacing(2)
             .valign(gtk::Align::Center)
             .build();
+        let alignments = gtk::Box::builder().spacing(2).build();
+        directed.append(&alignments);
         for (icon, target, name) in ALIGNMENTS {
             let button = gtk::ToggleButton::builder()
                 .icon_name(icon)
@@ -197,15 +205,16 @@ impl ObjectTextGroups {
         }
         // The direction of the paragraph, beside the alignments as in
         // Pages 15.4, and always there, as GNOME shows it (W071, D-022).
+        // The way of the letters keeps its picture in vertical text.
         let direction = gtk::ToggleButton::builder()
             .icon_name("format-text-direction-rtl-symbolic")
             .tooltip_text(tr("Right to Left"))
             .build();
         labelled(&direction, &tr("Right to Left"));
         direction.set_action_name(Some("win.text-direction"));
-        alignments.append(&direction);
+        directed.append(&direction);
         let horizontal = rows::ActionRow::builder().title(tr("Horizontal")).build();
-        horizontal.add_suffix(&alignments);
+        horizontal.add_suffix(&directed);
         alignment.add(&horizontal);
         alignment.add(&rows::buttons(
             &tr("Indent"),
@@ -218,6 +227,7 @@ impl ObjectTextGroups {
         let this = Rc::new(Self {
             font,
             alignment,
+            alignments,
             family,
             family_label,
             typeface,
@@ -417,6 +427,11 @@ impl ObjectTextGroups {
     /// Shows the font, its size and its color at the selection.
     fn show_characters(&self, format: &Format) {
         self.updating.set(true);
+        if format.vertical {
+            self.alignments.add_css_class(VERTICAL);
+        } else {
+            self.alignments.remove_css_class(VERTICAL);
+        }
         let character = &format.character;
         let families_differ = format.characters_differ(|c| c.font_family.clone());
         let different = families_differ.then(|| tr("Different Values"));
@@ -479,6 +494,31 @@ mod tests {
     use desk_model::{Fill, Rgba};
 
     use crate::text_nav::{Selection, Spot};
+
+    /// B-125-text-panes AC-83 (T148, S080, W071): the buttons of the alignment
+    /// show lines from top to bottom while the text is vertical.
+    #[test]
+    fn t148_s080_the_alignments_of_vertical_text_have_their_pictures() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, id| {
+                let held = editor.clone();
+                let groups = ObjectTextGroups::new(Rc::new(move || Some(held.clone())));
+                let turned = || {
+                    groups.show_text(&editor.format());
+                    groups.alignments.has_css_class(VERTICAL)
+                };
+                assert!(!turned(), "on a {surface}");
+                editor.leave_story(None);
+                editor.select_objects(vec![id]);
+                editor.set_vertical_text(true);
+                assert!(turned(), "on a {surface}");
+                editor.edit_text_box(id, 0, None);
+                assert!(turned(), "on a {surface}");
+                editor.undo();
+                assert!(!turned(), "on a {surface}");
+            });
+        });
+    }
 
     /// B-125-text-panes AC-8 (S066, T134): the letters of an outlined text
     /// can have nothing inside, and get their fill back.

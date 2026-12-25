@@ -34,7 +34,7 @@ pub fn odf_columns(columns: &Columns, width: f64) -> Option<odf::Columns> {
     if columns.count < 2 {
         return None;
     }
-    let spans = columns.spans(f64::from(PARTS));
+    let spans = columns.from_left().spans(f64::from(PARTS));
     let gaps: Vec<f64> = spans
         .windows(2)
         .map(|pair| pair[1].0 - (pair[0].0 + pair[0].1))
@@ -97,7 +97,22 @@ pub fn columns(columns: &odf::Columns, width: f64) -> Columns {
         equal,
         widths,
         gaps,
+        reversed: false,
     }
+}
+
+/// The columns of the model for text that ODF runs in a mode: from right
+/// to left, the first column is at the right (PXV-60).
+pub fn ordered(columns: Columns, mode: Option<odf::WritingMode>) -> Columns {
+    Columns {
+        reversed: columns.count > 1 && mode == Some(odf::WritingMode::RlTb),
+        ..columns
+    }
+}
+
+/// The mode of ODF for the order of columns.
+pub fn order(columns: &Columns) -> Option<odf::WritingMode> {
+    (columns.count > 1 && columns.reversed).then_some(odf::WritingMode::RlTb)
 }
 
 /// The section style of ODF for a layout of the model, and the section
@@ -115,6 +130,7 @@ pub fn section_style(
         margin_left: some(layout.left),
         margin_right: some(layout.right),
         columns: odf_columns(&layout.columns, width),
+        writing_mode: order(&layout.columns),
         space_before: some(layout.before),
         space_after: some(layout.after),
         new_page: layout.new_page.then_some(true),
@@ -137,10 +153,9 @@ pub fn layout(style: &odf::SectionStyle, setup: &PageSetup) -> Layout {
     let right = style.margin_right.map_or(Length::ZERO, length);
     let width = layout_width(setup, left, right);
     Layout {
-        columns: style
-            .columns
-            .as_ref()
-            .map_or(Columns::ONE, |c| columns(c, width)),
+        columns: style.columns.as_ref().map_or(Columns::ONE, |c| {
+            ordered(columns(c, width), style.writing_mode)
+        }),
         before: style.space_before.map_or(Length::ZERO, length),
         after: style.space_after.map_or(Length::ZERO, length),
         left,

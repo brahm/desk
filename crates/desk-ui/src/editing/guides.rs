@@ -111,7 +111,8 @@ pub(super) fn outlines(document: &Document, layout: &DocumentLayout) -> Vec<Outl
                 let y1 = if i + 1 == count { bottom } else { y1 };
                 let from = left + layout.left.to_pt();
                 let across = right - from - layout.right.to_pt();
-                for (x, w) in layout.columns.spans(across.max(1.0)) {
+                let columns = document.page_setup().columns_of(&layout);
+                for (x, w) in columns.spans(across.max(1.0)) {
                     add(from + x, y0, w, y1 - y0);
                 }
             }

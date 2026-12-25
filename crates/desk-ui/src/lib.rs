@@ -826,6 +826,7 @@ fn load_css() {
          .desk-plain-list > button { background: none; box-shadow: none; font-weight: normal; \
          padding-left: 0; padding-right: 0; }\n\
          .desk-fill { padding: 3px; min-width: 0; min-height: 0; }\n\
+         .desk-vertical image { -gtk-icon-transform: rotate(90deg); }\n\
          .desk-shapes { background: none; }\n\
          .desk-shapes > row { padding: 0; background: none; }\n\
          .desk-guesses > row:selected { background: none; color: inherit; }\n\

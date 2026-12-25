@@ -1266,6 +1266,16 @@ pub struct TextBox {
 }
 
 impl TextBox {
+    /// Its columns as they stand: those of text that runs from top to
+    /// bottom have one order (PXV-60).
+    pub fn placed_columns(&self) -> Columns {
+        if self.top_to_bottom {
+            self.columns.from_left()
+        } else {
+            self.columns
+        }
+    }
+
     /// The text of a shape: in the middle of it, with the inset of
     /// Pages.
     pub fn in_shape(paragraphs: Arc<[Paragraph]>) -> Self {

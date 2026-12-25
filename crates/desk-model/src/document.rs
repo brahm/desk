@@ -388,6 +388,16 @@ impl PageSetup {
         self.vertical && !self.is_page_layout()
     }
 
+    /// The columns of a layout as they stand: those of text that runs from
+    /// top to bottom are one below the other, and have one order (PXV-60).
+    pub fn columns_of(&self, layout: &Layout) -> Columns {
+        if self.turns_text() {
+            layout.columns.from_left()
+        } else {
+            layout.columns
+        }
+    }
+
     /// The page that the text is laid out on: the paper itself, or for
     /// vertical text the paper turned a quarter turn counterclockwise, so
     /// that lines laid out from left to right and from top to bottom,

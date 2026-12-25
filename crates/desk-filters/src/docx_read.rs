@@ -1124,6 +1124,7 @@ impl<'a> Converter<'a> {
                     gap: Some(twips(i64::from(section.columns.1))),
                     columns: Vec::new(),
                 }),
+                writing_mode: section.bidi.then_some(odf::WritingMode::RlTb),
                 new_page: (index > 0 && new_page).then_some(true),
                 section_start: (index == 0 || new_page).then_some(match section.start {
                     w::SectionStart::EvenPage => odf::SectionStart::Left,

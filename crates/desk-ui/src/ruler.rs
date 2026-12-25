@@ -300,7 +300,7 @@ impl Ruler {
                             ruler.to_pixels(text_start + b),
                         )
                     {
-                        band(cr, a, b);
+                        band(cr, a.min(b), a.max(b));
                     }
                 }
                 let _ = cr.fill();
@@ -628,48 +628,12 @@ impl Ruler {
                     editor.set_margins(&tr("Margins"), setup, shift);
                     return;
                 }
-                (Some(Marker::ColumnEnd(index)), true) => {
+                (Some(marker @ (Marker::ColumnEnd(_) | Marker::ColumnStart(_))), true) => {
                     let (setup, layout) = {
                         let state = ruler.state.borrow();
                         (state.setup, state.layout)
                     };
-                    let start = column_edges(&setup, &layout)
-                        .into_iter()
-                        .find(|(m, _)| *m == Marker::ColumnStart(index))
-                        .map_or(layout.left.to_pt(), |(_, p)| p);
-                    let start = if index == 0 {
-                        layout.left.to_pt()
-                    } else {
-                        start
-                    };
-                    let width = crate::layout_pane::layout_width(&setup, &layout);
-                    let end = drag.position - start;
-                    let columns =
-                        crate::layout_pane::set_column(&layout.columns, width, index, false, end);
-                    editor.set_layout(&tr("Columns"), desk_model::Layout { columns, ..layout });
-                    return;
-                }
-                (Some(Marker::ColumnStart(index)), true) => {
-                    let (setup, layout) = {
-                        let state = ruler.state.borrow();
-                        (state.setup, state.layout)
-                    };
-                    let Some(end) = column_edges(&setup, &layout)
-                        .into_iter()
-                        .find(|(m, _)| *m == Marker::ColumnEnd(index - 1))
-                        .map(|(_, p)| p)
-                    else {
-                        return;
-                    };
-                    let width = crate::layout_pane::layout_width(&setup, &layout);
-                    let gap = drag.position - end;
-                    let columns = crate::layout_pane::set_column(
-                        &layout.columns,
-                        width,
-                        index - 1,
-                        true,
-                        gap,
-                    );
+                    let columns = moved_edge(&setup, &layout, marker, drag.position);
                     editor.set_layout(&tr("Columns"), desk_model::Layout { columns, ..layout });
                     return;
                 }
@@ -828,6 +792,15 @@ impl WeakRuler {
     }
 }
 
+/// Which way the columns of a layout go: 1 to the right, -1 to the left.
+fn way(setup: &PageSetup, layout: &desk_model::Layout) -> f64 {
+    if setup.columns_of(layout).reversed {
+        -1.0
+    } else {
+        1.0
+    }
+}
+
 /// The edges of the columns of a layout between the first and the last,
 /// in points from the left edge of the text: the end of each column but
 /// the last, each followed by the start of the next.
@@ -836,15 +809,53 @@ fn column_edges(setup: &PageSetup, layout: &desk_model::Layout) -> Vec<(Marker, 
         return Vec::new();
     }
     let left = layout.left.to_pt();
-    let spans = layout
-        .columns
-        .spans(crate::layout_pane::layout_width(setup, layout));
+    let width = crate::layout_pane::layout_width(setup, layout);
+    let spans = layout.columns.from_left().spans(width);
+    // From the right when the columns go that way (PXV-60).
+    let way = way(setup, layout);
+    let place = |x: f64| left + if way < 0.0 { width - x } else { x };
     let mut out = Vec::new();
     for (i, pair) in spans.windows(2).enumerate() {
-        out.push((Marker::ColumnEnd(i), left + pair[0].0 + pair[0].1));
-        out.push((Marker::ColumnStart(i + 1), left + pair[1].0));
+        out.push((Marker::ColumnEnd(i), place(pair[0].0 + pair[0].1)));
+        out.push((Marker::ColumnStart(i + 1), place(pair[1].0)));
     }
     out
+}
+
+/// The columns of a layout with one of their edges dragged to `position`, in
+/// points from the left edge of the text: a column or a gap gets wider.
+fn moved_edge(
+    setup: &PageSetup,
+    layout: &desk_model::Layout,
+    marker: Marker,
+    position: f64,
+) -> desk_model::Columns {
+    let (index, gap) = match marker {
+        Marker::ColumnEnd(index) => (index, false),
+        Marker::ColumnStart(index) if index > 0 => (index - 1, true),
+        _ => return layout.columns,
+    };
+    let width = crate::layout_pane::layout_width(setup, layout);
+    let way = way(setup, layout);
+    // What gets wider starts at the edge before it.
+    let from = match (index, gap) {
+        (0, false) if way < 0.0 => layout.left.to_pt() + width,
+        (0, false) => layout.left.to_pt(),
+        _ => {
+            let before = if gap {
+                Marker::ColumnEnd(index)
+            } else {
+                Marker::ColumnStart(index)
+            };
+            let edges = column_edges(setup, layout);
+            let Some((_, at)) = edges.into_iter().find(|(m, _)| *m == before) else {
+                return layout.columns;
+            };
+            at
+        }
+    };
+    let size = (position - from) * way;
+    crate::layout_pane::set_column(&layout.columns, width, index, gap, size)
 }
 
 /// The markers of a paragraph in text `width` points wide, and their
@@ -953,6 +964,43 @@ fn format_number(value: f64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// EST-07 and PXV-60: the edges of the columns, and what dragging one
+    /// does, are those of the other side with the columns the other way.
+    #[test]
+    fn est_07_pxv_60_the_edges_of_the_columns_follow_their_order() {
+        use Marker::{ColumnEnd, ColumnStart};
+        let setup = PageSetup {
+            width: Length::from_points(400),
+            margin_left: Length::from_points(50),
+            margin_right: Length::from_points(50),
+            ..PageSetup::default()
+        };
+        // Three columns of 90 points, 15 apart.
+        let layout = desk_model::Layout {
+            columns: desk_model::Columns::equal(3, desk_model::Columns::DEFAULT_GAP),
+            ..Default::default()
+        };
+        let mut reversed = layout;
+        reversed.columns.reversed = true;
+        let edges = |layout| column_edges(&setup, &layout).into_iter();
+        let mirrored: Vec<_> = edges(layout).map(|(m, x)| (m, 300.0 - x)).collect();
+        assert_eq!(edges(layout).next(), Some((ColumnEnd(0), 90.0)));
+        assert_eq!(edges(reversed).collect::<Vec<_>>(), mirrored);
+        for (marker, to, widths) in [
+            (ColumnEnd(0), 100.0, [100.0, 80.0, 90.0]),
+            (ColumnEnd(1), 185.0, [90.0, 80.0, 100.0]),
+            (ColumnStart(1), 115.0, [90.0, 80.0, 90.0]),
+        ] {
+            for (layout, to) in [(layout, to), (reversed, 300.0 - to)] {
+                let columns = moved_edge(&setup, &layout, marker, to);
+                let spans = columns.spans(300.0).into_iter();
+                let found: Vec<_> = spans.map(|(_, w)| w.round()).collect();
+                assert_eq!(found, widths, "{marker:?} to {to}");
+                assert_eq!(columns.reversed, layout.columns.reversed);
+            }
+        }
+    }
 
     #[test]
     fn int_17_the_ruler_marks_indents_and_stops() {

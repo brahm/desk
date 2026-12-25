@@ -5,7 +5,9 @@
 
 use std::sync::Arc;
 
-use desk_model::{Layout, Length, NodeId, PageSetup, ParaAttrs, Section, Start, Story, TextBox};
+use desk_model::{
+    Columns, Layout, Length, NodeId, PageSetup, ParaAttrs, Section, Start, Story, TextBox,
+};
 
 use super::{State, TextEditor, at_spot};
 
@@ -181,7 +183,8 @@ impl TextEditor {
                 if let Some(text) = text_of(object)
                     && text.columns.count != count
                 {
-                    text.columns = with_columns(count, gap(&text.columns, width), width);
+                    let held = text.columns;
+                    text.columns = with_columns(&held, count, gap(&held, width), width);
                 }
             });
             return;
@@ -190,7 +193,8 @@ impl TextEditor {
         let Some(width) = format.columns_width else {
             return;
         };
-        let columns = with_columns(count, gap(&format.layout.columns, width), width);
+        let held = &format.layout.columns;
+        let columns = with_columns(held, count, gap(held, width), width);
         if count != format.layout.columns.count || !self.selection().is_empty() {
             let layout = Layout {
                 columns,
@@ -198,6 +202,55 @@ impl TextEditor {
             };
             self.set_columns("Columns", layout);
         }
+    }
+
+    /// Makes the text go through its columns the other way (PXV-60), in
+    /// the selected objects, in the box being edited or in the layout at the
+    /// cursor.
+    pub fn reverse_columns(&self) {
+        let name = "Reverse Column Order";
+        if self.story().is_none() && self.has_selected_objects() {
+            // They all go the way that the first one takes.
+            let to = !self.columns_at_selection().reversed;
+            self.set_each_object(name, |object, _| {
+                if let Some(text) = object.text_box_mut() {
+                    text.columns.reversed = to;
+                }
+            });
+            return;
+        }
+        let mut layout = self.format().layout;
+        layout.columns.reversed = !layout.columns.reversed;
+        self.set_layout(name, layout);
+    }
+
+    /// The columns, side by side, that the text at the selection goes through,
+    /// or that of the first of the selected objects that holds text. Those of
+    /// vertical text are one below the other, and count as one.
+    fn columns_at_selection(&self) -> Columns {
+        let state = self.state.borrow();
+        let document = Self::main_document(&state);
+        if document.page_setup().turns_text() {
+            return Columns::ONE;
+        }
+        let object = state
+            .text_object()
+            .and_then(|id| document.objects().get(id));
+        if let Some(object) = object {
+            let text = object.text_box().filter(|text| !text.top_to_bottom);
+            return text.map(|text| text.columns).unwrap_or_default();
+        }
+        if state.story.is_some() || !state.objects.is_empty() {
+            return Columns::ONE;
+        }
+        let (start, _) = state.selection.ordered();
+        document.layout_at(start.paragraph).1.columns
+    }
+
+    /// Whether the text at the selection goes through columns that can go
+    /// the other way: more than one, side by side.
+    pub fn can_reverse_columns(&self) -> bool {
+        self.columns_at_selection().count > 1
     }
 
     /// Gives the columns of a layout to the selected paragraphs of the

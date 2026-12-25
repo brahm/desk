@@ -1449,7 +1449,8 @@ impl Paginator<'_> {
             - right
             - inner_left
             - layout.right.to_pt() as f32;
-        let spans = layout.columns.spans(f64::from(width.max(1.0)));
+        let columns = self.setup.columns_of(layout);
+        let spans = columns.spans(f64::from(width.max(1.0)));
         let (cx, cw) = spans[column.min(spans.len() - 1)];
         (left + inner_left + cx as f32, cw as f32)
     }

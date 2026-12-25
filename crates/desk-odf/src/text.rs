@@ -324,6 +324,8 @@ pub struct SectionStyle {
     pub margin_right: Option<Length>,
     /// `style:columns`.
     pub columns: Option<Columns>,
+    /// `style:writing-mode`: with `rl-tb` the first column is at the right.
+    pub writing_mode: Option<WritingMode>,
     /// `desk:space-before`: the space above the section.
     pub space_before: Option<Length>,
     /// `desk:space-after`: the space below the section.

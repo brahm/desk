@@ -347,6 +347,29 @@ fn est_07_text_fills_the_columns_one_after_the_other() {
     assert_eq!(lines[3].line.width, lines[0].line.width);
 }
 
+/// PXV-60: the text of the body starts in the column at the right, except
+/// in vertical text, whose columns are one below the other.
+#[test]
+fn pxv_60_the_columns_go_from_right_to_left() {
+    let mut system = TextSystem::new();
+    let h = line_height(&mut system);
+    let mut page = setup(h * 3.0 + 1.0);
+    page.layout = columns(2);
+    page.layout.columns.reversed = true;
+    let lefts = |page, system: &mut TextSystem| {
+        let layout = paginate_texts(page, &[para(8, ParaFormat::default())], system);
+        assert_eq!(counts(&layout), [vec![(0, 6)], vec![(0, 2)]]);
+        let lines = &layout.pages[0].lines;
+        (lines[0].origin.0, lines[3].origin.0)
+    };
+    assert_eq!(lefts(page, &mut system), (155.0, 50.0));
+    let vertical = desk_model::PageSetup {
+        vertical: true,
+        ..page
+    };
+    assert!(!vertical.columns_of(&page.layout).reversed);
+}
+
 #[test]
 fn est_08_a_column_break_starts_the_next_column() {
     let mut system = TextSystem::new();
@@ -937,6 +960,18 @@ fn obj_13_obj_16_fmt_13_fmt_19_text_boxes_flow_through_columns_and_sit_where_ask
             .iter()
             .all(|l| l.bottom() <= 295.01 || l.origin.0 == 257.25)
     );
+    // From the column at the right (PXV-60).
+    let from_right = Columns {
+        reversed: true,
+        ..two()
+    };
+    let layout = paginate(
+        &with_text_box(from_right, VerticalAlignment::Top, 150),
+        &mut system,
+    );
+    let lines = &layout.pages[0].objects[0].lines;
+    assert_eq!((lines[0].origin.0, lines[0].top()), (257.25, 105.0));
+    assert_eq!(lines.last().unwrap().origin.0, 105.0);
     // A short text in the middle and at the bottom of the box.
     let top = paginate(
         &with_text_box(Columns::ONE, VerticalAlignment::Top, 3),

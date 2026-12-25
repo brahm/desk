@@ -106,10 +106,13 @@ pub fn gap(columns: &Columns, width: f64) -> f64 {
 }
 
 /// `count` columns as wide as each other, `gap` points apart, in text
-/// `width` points wide.
-pub fn with_columns(count: u8, gap: f64, width: f64) -> Columns {
+/// `width` points wide, in the order of the columns it had.
+pub fn with_columns(columns: &Columns, count: u8, gap: f64, width: f64) -> Columns {
     let parts = (gap / width).clamp(0.0, 0.5) * f64::from(PARTS);
-    Columns::equal(count, parts.round() as u32)
+    Columns {
+        reversed: columns.reversed,
+        ..Columns::equal(count, parts.round() as u32)
+    }
 }
 
 /// The width of a column, or the gap after it, set to `points`, as the
@@ -124,7 +127,7 @@ pub fn set_column(columns: &Columns, width: f64, index: usize, gap: bool, points
         return columns;
     }
     // Uneven, from what the columns are now.
-    let spans = columns.spans(width);
+    let spans = columns.from_left().spans(width);
     let mut widths: Vec<f64> = spans.iter().map(|(_, w)| *w).collect();
     let mut gaps: Vec<f64> = (0..count)
         .map(|i| match spans.get(i + 1) {
@@ -482,7 +485,7 @@ impl LayoutGroups {
                 let (columns, width) = (shown.columns, this.width.get());
                 let columns = if row.is_active() {
                     // Equal again, with the gap shown.
-                    with_columns(columns.count, gap(&columns, width), width)
+                    with_columns(&columns, columns.count, gap(&columns, width), width)
                 } else {
                     // Uneven, but as wide as before until a width changes.
                     let first = columns.spans(width).first().map_or(0.0, |s| s.1);
@@ -682,7 +685,7 @@ impl LayoutGroups {
         self.equal.set_sensitive(count > 1);
         self.gap.set_sensitive(count > 1);
         rows::Row::show(&self.gap, !uneven);
-        let spans = layout.columns.spans(width);
+        let spans = layout.columns.from_left().spans(width);
         for (i, row) in self.widths.iter().enumerate() {
             rows::Row::show(row, uneven && i < count);
             if let Some((_, w)) = spans.get(i) {
@@ -791,7 +794,7 @@ impl LayoutGroups {
                 layout_width(&setup, &margins)
             };
             Layout {
-                columns: with_columns(count, new_gap, width),
+                columns: with_columns(&shown.columns, count, new_gap, width),
                 ..margins
             }
         } else {
@@ -859,7 +862,7 @@ mod tests {
     #[test]
     fn est_07_a_column_wider_makes_the_next_one_narrower() {
         let width = 451.0;
-        let three = with_columns(3, 12.0, width);
+        let three = with_columns(&Columns::ONE, 3, 12.0, width);
         let before = three.spans(width);
         let wider = set_column(&three, width, 0, false, before[0].1 + 30.0);
         assert!(!wider.equal);
@@ -896,7 +899,7 @@ mod tests {
     #[test]
     fn est_07_columns_keep_the_gap_in_points() {
         let width = 451.0;
-        let columns = with_columns(3, 18.0, width);
+        let columns = with_columns(&Columns::ONE, 3, 18.0, width);
         assert_eq!(columns.count, 3);
         assert!((gap(&columns, width) - 18.0).abs() < 0.01);
         let spans = columns.spans(width);

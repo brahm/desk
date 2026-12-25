@@ -58,6 +58,9 @@ pub struct Format {
     /// The width that its columns share, in points: none for a text with no
     /// columns, as that of a header, a note or a cell.
     pub columns_width: Option<f64>,
+    /// Whether the lines of the text go from top to bottom, those of the
+    /// document or of the box whose text is selected (W071, PXV-41).
+    pub vertical: bool,
     /// The room between the box whose text is selected and that text.
     pub inset: Option<desk_model::Length>,
     /// The section that the selection starts in.
@@ -265,6 +268,8 @@ impl TextEditor {
             setup: *document.page_setup(),
             layout,
             columns_width,
+            vertical: document.page_setup().turns_text()
+                || held.is_some_and(|text| text.top_to_bottom),
             inset: held.map(|text| text.inset),
             section: document.section_at(start.paragraph).1,
             first_section: document.section_at(start.paragraph).0.is_none(),

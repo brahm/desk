@@ -334,7 +334,7 @@ To move an item with its sub-items, drag its bullet in the text, or use the Outl
 
 ### Columns
 
-The *Layout* tab sets the number of columns, their widths and the space between them, for the section or only for the selected paragraphs. Columns of selected paragraphs are balanced when text follows them. *Insert › Break › Column Break* moves the text after the cursor to the next column. While you edit the text of a shape or a text box, the tab sets the columns and the *Inside Margin* of that box.
+The *Layout* tab sets the number of columns, their widths and the space between them, for the section or only for the selected paragraphs. Columns of selected paragraphs are balanced when text follows them. *Insert › Break › Column Break* moves the text after the cursor to the next column. To read the columns from right to left, press <kbd>Ctrl</kbd>+<kbd>/</kbd> and choose *Reverse Column Order*. While you edit the text of a shape or a text box, the tab sets the columns and the *Inside Margin* of that box.
 
 ### Text boxes and linked text
 
