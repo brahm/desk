@@ -293,7 +293,7 @@ Open *Paragraph Style* at the top of the Format pane, or *Character Style* in th
 
 ### Changing a style
 
-When you change the look of a paragraph that has a style, its name shows with an asterisk. *Update*, beside the name, applies the change to the style, so that all its paragraphs follow. The arrow of a style in the list opens its commands: *Clear Override* takes the change back, and the others rename the style, delete it or give it a shortcut. The *+* over the list creates a style from the selection. The styles in the sidebar have the same commands in their menu. The buttons at the bottom of the sidebar show the character and list styles, and the styles in use.
+When you change the look of a paragraph that has a style, its name shows with an asterisk. *Update*, beside the name, applies the change to the style, so that all its paragraphs follow. The arrow of a style in the list opens its commands: *Clear Override* takes the change back, and the others rename the style, delete it or give it a shortcut. The *+* over the list creates a style from the selection. The styles in the sidebar have the same commands in their menu. The buttons at the bottom of the sidebar show or hide the character and the list styles. The menu of the *+* there has *Show Only Styles in Use*. It leaves only the styles that some text of the document has.
 
 ### Copying a look
 

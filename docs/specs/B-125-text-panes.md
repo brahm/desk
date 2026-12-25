@@ -208,6 +208,11 @@ writer/14, tables/19 and slides/14):
   samples. An image dropped on the sample does the same. The color most seen
   fills it, and the next one is that of its line. A style with a line alone
   gives the first color to the line. The object selected stays as it is.
+- AC-54. The button at the foot of the Styles page has Show Only Styles in Use
+  in its menu. It leaves the styles that some text of the document has. The text
+  may be in the body, a header, a footer, a note, an object or a caption. A list
+  style is also in use when the style of a paragraph gives it. The styles at the
+  cursor stay in the lists.
 
 ## Out of this item
 
@@ -231,6 +236,7 @@ writer/14, tables/19 and slides/14):
   AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
+- A test of the Styles page for AC-54.
 - Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48 and AC-52, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
