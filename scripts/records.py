@@ -16,6 +16,9 @@ written by hand: the decisions with their reasons, and the history
 from before the markers. A begin marker may name the commit after which
 to start (`<!-- records: begin, after 1a2b3c4 -->`).
 
+A pull request merged with an empty title takes the one that the table
+[records.titles] of docs/kit.toml gives its number, as main is never rewritten.
+
 It reads main as it is, so a pull request carries the records of the
 changes merged before it; running it again after merging main fixes a
 conflict. --check fails when a file lags behind main. Without git it
@@ -74,11 +77,20 @@ def clean_body(body):
     return '\n\n'.join(paras)
 
 
+def settings():
+    """docs/kit.toml as a dictionary; empty when it cannot be read."""
+    try:
+        import tomllib
+        return tomllib.loads((ROOT / 'docs' / 'kit.toml').read_text(encoding='utf-8'))
+    except (ImportError, OSError, ValueError):
+        return {}
+
+
 def changes(ref, after=None):
     """[(sha, date, tags, title, body)] of the first-parent commits of ref, newest first."""
     span = f'{after}..{ref}' if after else ref
     out = git('log', '--first-parent', f'--format=%H{SEP}%cs{SEP}%D{SEP}%s{SEP}%b{REC}', span)
-    rows = []
+    rows, titles = [], settings().get('records', {}).get('titles', {})
     for record in out.split(REC):
         if not record.strip():
             continue
@@ -88,6 +100,8 @@ def changes(ref, after=None):
         if merged:                      # a merge commit: the title is the first line of its body
             first, _, body = body.strip().partition('\n')
             title = f'{first.strip() or title} (#{merged[1]})'
+        elif untitled := re.fullmatch(r'\s*\(#(\d+)\)', title):
+            title = f'{titles.get(untitled[1], "")} {title.strip()}'
         elif re.match(r"Merge (branch|remote-tracking branch) ", title):
             continue
         rows.append((sha, date, tags, title.strip(), clean_body(body)))
@@ -103,12 +117,8 @@ WORDS = {'en': {'release': '## Changes in {tag} ({date})', 'unreleased': '## Cha
 
 def words():
     """The headings for the language of the repository; English when it is another or unknown."""
-    try:
-        import tomllib
-        data = tomllib.loads((ROOT / 'docs' / 'kit.toml').read_text(encoding='utf-8'))
-        language = data.get('project', {}).get('repo_language') or data.get('repo_language', '')
-    except (ImportError, OSError, ValueError, AttributeError):
-        language = ''
+    data = settings()
+    language = data.get('project', {}).get('repo_language') or data.get('repo_language', '')
     return WORDS['pt' if re.search(r'(?i)portugu|^pt\b', str(language)) else 'en']
 
 

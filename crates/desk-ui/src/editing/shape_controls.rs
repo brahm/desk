@@ -812,4 +812,67 @@ mod tests {
             assert!(controls(&shape, 100.0, 100.0).is_empty());
         }
     }
+
+    /// B-261, the survey of Pages (PS-1072, PS-1587, PS-2576, PS-2578): a
+    /// line has a handle at each end and the other shapes eight; the
+    /// green point of a polygon sets its sides, and a square, a circle, a
+    /// triangle and a diamond have none.
+    #[test]
+    fn b261_the_handles_and_the_controls_of_each_shape() {
+        use crate::editing::NewShape as New;
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                desk_model::Document::new_word_processing(),
+            );
+            let shape = |new| {
+                editor.insert_shape(new);
+                let id = editor.selected_objects()[0];
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, id).unwrap();
+                (page, placed.into_owned())
+            };
+            for (new, handles, controls) in [
+                (New::Line, 2, 0),
+                (New::Rectangle, 8, 0),
+                (New::Ellipse, 8, 0),
+                (New::Triangle, 8, 0),
+                (New::Diamond, 8, 0),
+                (New::RoundedRectangle, 8, 1),
+                (New::Star, 8, 2),
+            ] {
+                let (_, placed) = shape(new);
+                let found = super::super::handles::handles(&placed).len();
+                assert_eq!(found, handles, "{new:?}");
+                let found = shape_controls(&placed, editor.view.scale()).len();
+                assert_eq!(found, controls, "{new:?}");
+            }
+            // The handles of a locked one show as gray crosses (PS-1418).
+            editor.set_object("Place", |o| o.anchor = desk_model::Anchor::Page(0));
+            for locked in [false, true] {
+                editor.lock_objects(locked);
+                let state = editor.state.borrow();
+                let (page, placed) = find(&state.layout, state.objects[0]).unwrap();
+                let mark = super::super::objects::mark(page, &placed);
+                assert_eq!((mark.locked, mark.handles.len()), (locked, 8));
+            }
+            let (page, placed) = shape(New::Polygon);
+            let area = |x: f32, y: f32| {
+                let at = editor.view.to_area(page, f64::from(x), f64::from(y));
+                at.unwrap()
+            };
+            let (_, _, (x, y)) = shape_controls(&placed, editor.view.scale())[0];
+            let (x, y) = area(x, y);
+            assert!(editor.press_object(1, x, y, gtk::gdk::ModifierType::empty()));
+            let (x, y) = around(count_angle(7, TAU / 9.0), placed.width, placed.height);
+            let (x, y) = placed.to_page(x, y);
+            let (x, y) = area(x, y);
+            assert!(editor.drag_shape_control(x, y));
+            editor.end_control_drag();
+            let id = editor.selected_objects()[0];
+            let kind = editor.document().objects().get(id).unwrap().kind.clone();
+            let sides = matches!(kind, ObjectKind::Shape(Shape::RegularPolygon { sides: 7 }));
+            assert!(sides, "{kind:?}");
+        });
+    }
 }

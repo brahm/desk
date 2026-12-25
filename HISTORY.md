@@ -12,7 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
-* (#635)
+* Break the page with Ctrl+Return and test the panes of text (B-261) (#635)
 * Turn on and off the commands of sheets and slides as iWork does (B-261) (#634)
 * Number lists as Chinese, Japanese and Korean do (PXV-45, PXV-46) (#633)
 * Let the text go through its columns the other way (PXV-60) (#632)

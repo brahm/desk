@@ -22,3 +22,7 @@ profile = "guided"
 [agents]
 tools = "all"
 copy_skills = false
+
+# Titles of the pull requests that reached main with none, by their numbers (scripts/records.py).
+[records.titles]
+635 = "Break the page with Ctrl+Return and test the panes of text (B-261)"

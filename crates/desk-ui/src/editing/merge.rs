@@ -320,6 +320,36 @@ mod tests {
     use crate::text_nav::{Selection, Spot};
     use desk_model::FIELD_CHARACTER;
 
+    /// B-261, the survey of Pages (PS-1077): a merge field copied and
+    /// pasted keeps what it is, in another document too.
+    #[test]
+    fn b261_a_merge_field_is_pasted_with_what_it_is() {
+        crate::with_gtk(|| {
+            let new = || {
+                TextEditor::new(
+                    &crate::view::DocumentView::new(),
+                    Document::new_word_processing(),
+                )
+            };
+            let (editor, other) = (new(), new());
+            editor.insert_merge_field("Company", true);
+            editor.select_all();
+            editor.copy();
+            let fields = |editor: &TextEditor| -> Vec<Field> {
+                let document = editor.document();
+                let paragraph = document.body().get(0).unwrap();
+                let runs = paragraph.runs();
+                runs.filter_map(|run| run.attrs.field.clone().flatten())
+                    .collect()
+            };
+            let copied = fields(&editor);
+            assert_eq!(copied.len(), 1);
+            other.paste();
+            crate::optimize::tests::wait(|| !fields(&other).is_empty());
+            assert_eq!(fields(&other), copied);
+        });
+    }
+
     /// PS-2048 (B-169 AC-13).
     #[test]
     fn w102_text_with_a_merge_field_is_no_link() {

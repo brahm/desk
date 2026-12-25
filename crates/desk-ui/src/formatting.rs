@@ -1692,6 +1692,8 @@ mod tests {
             editor.insert_shape(crate::editing::NewShape::Line);
             inspector.show(&editor.format());
             assert!(has("style") && has("arrange") && !has("text") && !has("page"));
+            // The rules of cells need a table (PS-2167, PS-2500).
+            assert!(!has("cell"));
 
             editor.convert_to_word_processing();
             inspector.show(&editor.format());
@@ -1827,6 +1829,27 @@ mod tests {
             let all = at(0).text_settings.hyphenation;
             inspector.document_hyphenation.set_active(!all);
             assert_eq!(at(0).text_settings.hyphenation, !all);
+        });
+    }
+
+    /// B-261, the survey of Pages (PS-1271 to PS-1276 and the rows of the
+    /// menu states like them): what Pages turns off for an object is in a
+    /// tab that shows only with one that has it, and so are the rows of a
+    /// placeholder (PS-2437, PS-2438).
+    #[test]
+    fn b261_each_object_has_only_the_tabs_of_its_kind() {
+        crate::with_gtk(|| {
+            let _ = adw::init();
+            let document = desk_model::Document::new_word_processing();
+            with_each_object(document, &|kind, inspector| {
+                for (tab, of) in [("cell", "table"), ("image", "image"), ("movie", "movie")] {
+                    assert_eq!(inspector.levels.show_tab(tab), kind == of, "{tab}: {kind}");
+                }
+                // A new text box is typed in, with the tabs of text.
+                let typed = ["text", "text box"].contains(&kind);
+                let arranged = inspector.levels.show_tab(crate::inspector::ARRANGE);
+                assert_eq!(arranged, !typed, "{kind}");
+            });
         });
     }
 }

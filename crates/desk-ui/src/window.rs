@@ -8380,4 +8380,70 @@ mod tests {
             assert!(!rules[action].holds(&text), "{action}");
         }
     }
+
+    /// B-261, the survey of Pages (PS-1213, PS-1708, PS-1926, PS-2059,
+    /// PS-2071, PS-2570, PS-3139): what the menus of objects and pages hold,
+    /// and when.
+    #[test]
+    fn b261_the_menus_of_the_objects_and_the_pages_of_pages() {
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let labels = |menu: &gio::Menu| -> Vec<String> {
+            crate::menu_keys::levels(menu.upcast_ref(), "")
+                .concat()
+                .iter()
+                .map(|label| label.replace('_', ""))
+                .collect()
+        };
+        let mut masks = labels(&objects::mask_menu());
+        masks.sort();
+        assert_eq!(
+            masks,
+            [
+                "Arrow",
+                "Callout",
+                "Diamond",
+                "Double Arrow",
+                "Oval",
+                "Polygon",
+                "Quote Bubble",
+                "Rectangle",
+                "Right Triangle",
+                "Rounded Rectangle",
+                "Star",
+                "Triangle"
+            ]
+        );
+        let shapes = commands::State {
+            objects: 2,
+            shapes: 2,
+            ..Default::default()
+        };
+        let menu = actions_of(objects_menu(&PAGES, &shapes).upcast_ref());
+        let rules = PAGES.rules();
+        for (action, on) in [
+            ("make-editable", true),
+            ("break-apart", false),
+            ("save-to-my-shapes", true),
+        ] {
+            assert!(menu.contains(&format!("win.{action}")), "{action}");
+            assert_eq!(rules[action].holds(&shapes), on, "{action}");
+        }
+        // Colors come back once some were taken out.
+        let image = |cleared| commands::State {
+            objects: 1,
+            images: 1,
+            cleared,
+            ..Default::default()
+        };
+        assert!(!rules["restore-colors"].holds(&image(0)));
+        assert!(rules["restore-colors"].holds(&image(1)));
+        // Use Selection for Replace needs text selected.
+        assert!(!rules["use-selection-for-replace"].holds(&commands::State::default()));
+        // Bookmark Suggestions is on whatever is selected.
+        assert!(!rules.contains_key("inspector-tab"));
+        let pages = labels(&crate::thumbnails::thumbnails_menu(false));
+        for item in ["Cut", "Copy", "Delete", "Duplicate", "Select All"] {
+            assert!(pages.iter().any(|label| label == item), "{item}: {pages:?}");
+        }
+    }
 }

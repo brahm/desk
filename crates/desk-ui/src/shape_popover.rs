@@ -843,6 +843,19 @@ mod tests {
         assert!(!names(&rows).contains(&"My Shapes:".to_owned()));
     }
 
+    /// B-261, the survey of Pages (PS-3227, PS-3228): a shape of the
+    /// library is only inserted, and one of the user's renamed and deleted.
+    #[test]
+    fn b261_a_saved_shape_is_renamed_and_deleted_from_its_menu() {
+        let labels = |tile: &Tile| -> Vec<String> {
+            let levels = crate::menu_keys::levels(tile_menu(tile).upcast_ref(), "");
+            levels.concat().iter().map(|l| l.replace('_', "")).collect()
+        };
+        assert_eq!(labels(&Tile::Mine(mine())), ["Insert", "Rename…", "Delete"]);
+        let entry = shape_library::entries().iter().next().unwrap();
+        assert_eq!(labels(&Tile::Library(entry)), ["Insert"]);
+    }
+
     #[test]
     fn w113_a_search_puts_the_names_first() {
         // Every category is searched, and there are no titles.

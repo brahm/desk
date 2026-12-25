@@ -74,10 +74,13 @@ impl Edit {
             }
             self.replace_object(object)?;
         }
-        // The text of the body goes, whatever is tracked: what a page
-        // layout document has no body for.
+        // The text of the body goes, whatever is tracked, and so does the
+        // tracking: a page layout document has no body for them.
         let (start, end) = (self.document().start(), self.document().end());
         self.untracked(|edit| edit.delete(start, end))?;
+        let mut settings = self.document().text_settings().clone();
+        settings.tracking = crate::Tracking::Off;
+        self.set_text_settings(settings)?;
         let mut setup = *self.document().page_setup();
         setup.layout_pages = Some(pages.max(1));
         self.set_page_setup(setup)
