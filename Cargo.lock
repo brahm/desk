@@ -577,8 +577,10 @@ name = "desk-table"
 version = "0.1.0"
 dependencies = [
  "desk-formula",
+ "glib",
  "proptest",
  "serde",
+ "serde_json",
 ]
 
 [[package]]

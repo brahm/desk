@@ -43,14 +43,6 @@ fn odf_locale(source: &odf::TextDocument) -> Locale {
     }
 }
 
-/// The day now, for TODAY and NOW.
-pub(crate) fn today() -> f64 {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs());
-    25_569.0 + secs as f64 / 86_400.0
-}
-
 fn pt(thousandths: u32) -> odf::Length {
     odf::Length(f64::from(thousandths) / 1000.0)
 }
@@ -221,7 +213,7 @@ pub(crate) fn export_table(
     styles: &mut dyn TableStyles,
     document: &Document,
 ) -> odf::Table {
-    let values = table.values(today());
+    let values = table.values(desk_table::now());
     // The comments of the cells are their annotations; the identifiers
     // the cells keep are those of this document only.
     // So are those of the objects in the cells, which are written in the
@@ -437,7 +429,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
         .desk
         .as_deref()
         .and_then(|d| serde_json::from_str::<Table>(d).ok())
-        .filter(|t| t.rows() == rows && t.cols() == cols && t.is_consistent())
+        .filter(|t| t.rows() == rows && t.cols() == cols)
     {
         return table;
     }

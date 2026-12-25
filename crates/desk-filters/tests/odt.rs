@@ -5320,7 +5320,7 @@ fn tab_a_table_whose_desk_json_disagrees_with_its_size_is_read_from_odf() {
             _ => None,
         })
         .unwrap();
-    assert!(table.is_consistent());
+    assert_eq!((table.rows(), table.cols()), (2, 2));
     assert_eq!(
         table.cell(0, 0).content,
         desk_table::Content::Text("Cell".to_owned())

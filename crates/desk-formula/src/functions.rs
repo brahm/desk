@@ -5,10 +5,11 @@
 //! (TAB-32).
 
 use std::cmp::Ordering;
+use std::collections::HashMap;
 
-use crate::eval::{Eval, MAX_TEXT, compare};
+use crate::eval::{Area, Arg, Eval, Index, Key, MAX_TEXT, Totals, compare};
 use crate::parse::Expr;
-use crate::value::{ErrorKind, Value, date_from_days, days_from_date};
+use crate::value::{ErrorKind, Value, date_from_days, days_from_date, number};
 
 type Result<T> = std::result::Result<T, ErrorKind>;
 
@@ -76,39 +77,80 @@ fn numbers(e: &Eval<'_>, args: &[Expr]) -> Result<Vec<f64>> {
     let mut out = Vec::new();
     for a in args {
         let arg = e.arg(a);
-        if arg.is_range() {
-            for v in arg.values() {
-                match v {
-                    Value::Number(n) | Value::Date(n) | Value::Duration(n) => out.push(n),
-                    Value::Error(err) => return Err(err),
-                    _ => {}
-                }
+        if !arg.is_range() {
+            out.push(arg.at(0, 0).to_number()?);
+            continue;
+        }
+        for v in arg.values() {
+            match v {
+                Value::Number(n) | Value::Date(n) | Value::Duration(n) => out.push(*n),
+                Value::Error(err) => return Err(*err),
+                _ => {}
             }
-        } else {
-            let first = arg.values().into_iter().next();
-            out.push(first.ok_or(ErrorKind::Value)?.to_number()?);
         }
     }
     Ok(out)
 }
 
-/// The values of the arguments, as COUNTA takes them.
-fn all_values(e: &Eval<'_>, args: &[Expr]) -> Vec<Value> {
-    args.iter().flat_map(|a| e.arg(a).values()).collect()
+/// The totals of [`numbers`], without a list of them.
+fn totals(e: &Eval<'_>, args: &[Expr]) -> Result<Totals> {
+    let mut out = Totals::default();
+    for a in args {
+        match e.totals(a) {
+            Some(range) => out = out.with(range?),
+            None => out.add_number(num(e, a)?),
+        }
+        if let Some(err) = out.error {
+            return Err(err);
+        }
+    }
+    Ok(out)
+}
+
+/// The totals of the values of the arguments, as COUNT and COUNTA take
+/// them: a text that reads as a number is no number, and an error counts
+/// as a value.
+fn value_totals(e: &Eval<'_>, args: &[Expr]) -> Totals {
+    args.iter().fold(Totals::default(), |out, a| {
+        let one = |v: &Value| {
+            let mut one = Totals::default();
+            one.add(v);
+            one
+        };
+        out.with(match e.totals(a) {
+            Some(Ok(range)) => range,
+            Some(Err(err)) => one(&Value::Error(err)),
+            None => one(&e.scalar(a)),
+        })
+    })
+}
+
+/// The values of the arguments, as AND takes them.
+fn all_values(
+    e: &Eval<'_>,
+    args: &[Expr],
+    mut each: impl FnMut(&Value) -> Result<()>,
+) -> Result<()> {
+    for a in args {
+        for v in e.arg(a).values() {
+            each(v)?;
+        }
+    }
+    Ok(())
 }
 
 /// The numbers of the arguments with text and true and false counted, as
 /// AVERAGEA takes them.
 fn numbers_a(e: &Eval<'_>, args: &[Expr]) -> Result<Vec<f64>> {
     let mut out = Vec::new();
-    for v in all_values(e, args) {
+    all_values(e, args, |v| {
         match v {
             Value::Empty => {}
             Value::Text(_) => out.push(0.0),
-            Value::Error(err) => return Err(err),
             v => out.push(v.to_number()?),
         }
-    }
+        Ok(())
+    })?;
     Ok(out)
 }
 
@@ -167,58 +209,100 @@ fn variance(v: &[f64], sample: bool) -> Result<f64> {
     Ok(ss / if sample { (n - 1) as f64 } else { n as f64 })
 }
 
-/// Whether a value meets a condition of COUNTIF and SUMIF, such as
-/// `">5"`, `"<>x"`, `"ab*"` or a value.
-fn matches(value: &Value, criterion: &Value) -> bool {
-    let (op, operand) = match criterion {
-        Value::Text(t) => {
-            let ops = [">=", "<=", "<>", "=", ">", "<"];
-            match ops.iter().find(|op| t.starts_with(**op)) {
-                Some(op) => (*op, Value::Text(t[op.len()..].to_owned())),
+/// A condition of COUNTIF and SUMIF, such as `">5"`, `"<>x"`, `"ab*"` or
+/// a value, made once for all the values it is put to.
+struct Criterion {
+    op: &'static str,
+    /// What the values are compared with: a number when it reads as one.
+    operand: Value,
+    /// The text of the operand as a pattern, for `=` and `<>`.
+    pattern: Option<Pattern>,
+}
+
+impl Criterion {
+    fn new(criterion: &Value) -> Self {
+        const OPS: [&str; 6] = [">=", "<=", "<>", "=", ">", "<"];
+        let (op, operand) = match criterion {
+            Value::Text(t) => match OPS.iter().find_map(|op| Some((*op, t.strip_prefix(op)?))) {
+                Some((op, rest)) => (op, Value::Text(rest.to_owned())),
                 None => ("=", criterion.clone()),
-            }
-        }
-        _ => ("=", criterion.clone()),
-    };
-    // The operand as a number when it reads as one.
-    let operand = match &operand {
-        Value::Text(t) => t
-            .trim()
-            .parse::<f64>()
-            .map_or_else(|_| operand.clone(), Value::Number),
-        _ => operand,
-    };
-    if let (Value::Text(pattern), "=" | "<>") = (&operand, op) {
-        let hit = match value {
-            Value::Text(t) => wildcard(&pattern.to_lowercase(), &t.to_lowercase()),
-            Value::Empty => pattern.is_empty(),
-            _ => false,
+            },
+            _ => ("=", criterion.clone()),
         };
-        return if op == "=" { hit } else { !hit };
+        let operand = match operand {
+            Value::Text(t) => number(&t).map_or(Value::Text(t), Value::Number),
+            other => other,
+        };
+        let pattern = match (&operand, op) {
+            (Value::Text(t), "=" | "<>") => Some(Pattern::new(t)),
+            _ => None,
+        };
+        Self {
+            op,
+            operand,
+            pattern,
+        }
     }
-    if matches!(value, Value::Empty) && op != "<>" {
-        return false;
+
+    /// The value looked for, when the condition is to be equal to one, and
+    /// not to be like a pattern.
+    fn key(&self) -> Option<Key> {
+        match &self.pattern {
+            _ if self.op != "=" => None,
+            Some(p) if p.is_empty() || p.has_wildcards() => None,
+            _ => Key::of(&self.operand),
+        }
     }
-    if operand.is_numeric() != value.is_numeric() {
-        return op == "<>";
-    }
-    let ord = compare(value, &operand);
-    match op {
-        "=" => ord == Ordering::Equal,
-        "<>" => ord != Ordering::Equal,
-        ">" => ord == Ordering::Greater,
-        "<" => ord == Ordering::Less,
-        ">=" => ord != Ordering::Less,
-        _ => ord != Ordering::Greater,
+
+    fn matches(&self, value: &Value) -> bool {
+        let op = self.op;
+        if let Some(pattern) = &self.pattern {
+            let hit = match value {
+                Value::Text(t) => pattern.matches(t),
+                Value::Empty => pattern.is_empty(),
+                _ => false,
+            };
+            return hit == (op == "=");
+        }
+        if matches!(value, Value::Empty) && op != "<>" {
+            return false;
+        }
+        if self.operand.is_numeric() != value.is_numeric() {
+            return op == "<>";
+        }
+        let ord = compare(value, &self.operand);
+        match op {
+            "=" => ord == Ordering::Equal,
+            "<>" => ord != Ordering::Equal,
+            ">" => ord == Ordering::Greater,
+            "<" => ord == Ordering::Less,
+            ">=" => ord != Ordering::Less,
+            _ => ord != Ordering::Greater,
+        }
     }
 }
 
-/// Whether text matches a pattern with `*` for any text and `?` for one
-/// character.
-fn wildcard(pattern: &str, text: &str) -> bool {
-    let p: Vec<char> = pattern.chars().collect();
-    let t: Vec<char> = text.chars().collect();
-    wildcard_chars(&p, &t)
+/// A text with `*` for any text and `?` for one character, in lower case.
+struct Pattern(Vec<char>);
+
+impl Pattern {
+    fn new(text: &str) -> Self {
+        Self(text.to_lowercase().chars().collect())
+    }
+
+    fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    fn has_wildcards(&self) -> bool {
+        self.0.iter().any(|c| matches!(c, '*' | '?'))
+    }
+
+    /// Whether a text matches, in any case.
+    fn matches(&self, text: &str) -> bool {
+        let text: Vec<char> = text.to_lowercase().chars().collect();
+        wildcard_chars(&self.0, &text)
+    }
 }
 
 /// Whether `part`, with `?` for any character, matches `text` at `at`.
@@ -245,7 +329,7 @@ fn parts_in_order(parts: &[&[char]], text: &[char], from: usize) -> Option<usize
     Some(at)
 }
 
-/// [`wildcard`] on characters, in time of the pattern by the text at most.
+/// Whether text matches a pattern, in time of the pattern by the text at most.
 fn wildcard_chars(p: &[char], t: &[char]) -> bool {
     let parts: Vec<&[char]> = p.split(|c| *c == '*').collect();
     let (Some(first), Some(last)) = (parts.first(), parts.last()) else {
@@ -271,7 +355,7 @@ fn wildcard_chars(p: &[char], t: &[char]) -> bool {
 /// pattern prepared for it: the pattern and the text, for each. When the
 /// pattern holds one of `wild`, matching tries it from many places: the
 /// pattern by each text.
-fn spend_matching(e: &Eval<'_>, pattern: &Value, texts: &[Value], wild: &[char]) -> Result<()> {
+fn spend_matching(e: &Eval<'_>, pattern: &Value, texts: &[&Value], wild: &[char]) -> Result<()> {
     let Value::Text(p) = pattern else {
         return Ok(());
     };
@@ -295,6 +379,51 @@ fn spend_matching(e: &Eval<'_>, pattern: &Value, texts: &[Value], wild: &[char])
     }
 }
 
+/// Where the values of a range that meet a condition are, by rows from 0.
+fn places(e: &Eval<'_>, range: &Expr, criterion: &Value) -> Result<Vec<usize>> {
+    let condition = Criterion::new(criterion);
+    if let (Some(key), Some(area)) = (condition.key(), e.area(range))
+        && let Some(index) = e.index(area?)?
+    {
+        let found = index.get(&key).map_or(&[][..], Vec::as_slice);
+        return if e.context.spend(found.len() as u64 + 1) {
+            Ok(found.to_vec())
+        } else {
+            Err(ErrorKind::Value)
+        };
+    }
+    let test = e.arg(range);
+    let test = test.values();
+    spend_matching(e, criterion, &test, ANCHORED)?;
+    let met = test
+        .iter()
+        .enumerate()
+        .filter(|(_, v)| condition.matches(v));
+    Ok(met.map(|(i, _)| i).collect())
+}
+
+/// The numbers of a range at some places of it.
+fn numbers_at(e: &Eval<'_>, range: &Expr, places: &[usize]) -> Result<Vec<f64>> {
+    let number = |v: &Value| match v {
+        Value::Number(n) | Value::Date(n) | Value::Duration(n) => Some(*n),
+        _ => None,
+    };
+    let area = match e.area(range) {
+        Some(area) => area?,
+        // A value is a range of one place.
+        None => {
+            let value = number(&e.scalar(range));
+            return Ok(places
+                .iter()
+                .filter(|i| **i == 0)
+                .filter_map(|_| value)
+                .collect());
+        }
+    };
+    let cells = places.iter().filter_map(|i| area.nth(*i));
+    Ok(cells.filter_map(|c| number(e.context.cell(c))).collect())
+}
+
 fn pattern_has(pattern: &Value, wild: &[char]) -> bool {
     matches!(pattern, Value::Text(t) if t.contains(wild))
 }
@@ -309,10 +438,25 @@ fn date_parts(e: &Eval<'_>, x: &Expr) -> Result<(i32, u32, u32, f64)> {
     Ok((y, m, d, n - n.floor()))
 }
 
-fn lookup_position(needle: &Value, hay: &[Value], exact: bool) -> Option<usize> {
+/// The place of a value looked up exactly in a range that other formulas
+/// looked values up in: none when it is gone through instead.
+fn indexed_position(e: &Eval<'_>, needle: &Value, area: Area) -> Result<Option<Option<usize>>> {
+    let wild = matches!(needle, Value::Text(t) if t.is_empty() || Pattern::new(t).has_wildcards());
+    let Some(key) = Key::of(needle).filter(|_| !wild) else {
+        return Ok(None);
+    };
+    let first = |index: &Index| index.get(&key).and_then(|places| places.first().copied());
+    Ok(e.index(area)?.map(|index| first(&index)))
+}
+
+fn lookup_position(needle: &Value, hay: &[&Value], exact: bool) -> Option<usize> {
     if exact {
-        return hay.iter().position(|v| match (needle, v) {
-            (Value::Text(p), Value::Text(t)) => wildcard(&p.to_lowercase(), &t.to_lowercase()),
+        let pattern = match needle {
+            Value::Text(t) => Some(Pattern::new(t)),
+            _ => None,
+        };
+        return hay.iter().position(|v| match (&pattern, v) {
+            (Some(p), Value::Text(t)) => p.matches(t),
             _ => compare(v, needle) == Ordering::Equal && !matches!(v, Value::Empty),
         });
     }
@@ -664,14 +808,13 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "AND(expressão, ...)",
         "Whether all the conditions are true.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let vals = all_values(e, a);
             let mut out = true;
-            for v in vals
-                .iter()
-                .filter(|v| !matches!(v, Value::Empty | Value::Text(_)))
-            {
-                out &= v.to_bool()?;
-            }
+            all_values(e, a, |v| {
+                if !matches!(v, Value::Empty | Value::Text(_)) {
+                    out &= v.to_bool()?;
+                }
+                Ok(())
+            })?;
             Ok(Value::Bool(out))
         }
     ),
@@ -681,14 +824,13 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "OR(expressão, ...)",
         "Whether any of the conditions is true.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let vals = all_values(e, a);
             let mut out = false;
-            for v in vals
-                .iter()
-                .filter(|v| !matches!(v, Value::Empty | Value::Text(_)))
-            {
-                out |= v.to_bool()?;
-            }
+            all_values(e, a, |v| {
+                if !matches!(v, Value::Empty | Value::Text(_)) {
+                    out |= v.to_bool()?;
+                }
+                Ok(())
+            })?;
             Ok(Value::Bool(out))
         }
     ),
@@ -1059,11 +1201,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "numeric",
         "SUM(número, ...)",
         "The sum of the numbers.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            let v = numbers(e, a)?;
-            let s: f64 = v.iter().sum();
-            Ok(Value::Number(significant(s)))
-        }
+        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(significant(totals(e, a)?.sum()))) }
     ),
     f!(
         "SUMIF",
@@ -1072,23 +1210,9 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "The sum of the cells that meet a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
-            let test = e.arg(at(a, 0)?).values();
-            let crit = e.scalar(at(a, 1)?);
-            let sum = if a.len() > 2 {
-                e.arg(at(a, 2)?).values()
-            } else {
-                test.clone()
-            };
-            spend_matching(e, &crit, &test, ANCHORED)?;
-            let mut s = 0.0;
-            for (i, v) in test.iter().enumerate() {
-                if matches(v, &crit)
-                    && let Some(Value::Number(n) | Value::Date(n) | Value::Duration(n)) = sum.get(i)
-                {
-                    s += n;
-                }
-            }
-            Ok(Value::Number(s))
+            let places = places(e, at(a, 0)?, &e.scalar(at(a, 1)?))?;
+            let added = numbers_at(e, at(a, if a.len() > 2 { 2 } else { 0 })?, &places)?;
+            Ok(Value::Number(added.iter().fold(0.0, |s, n| s + n)))
         }
     ),
     f!(
@@ -1100,7 +1224,8 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
             if a.is_empty() {
                 return Err(ErrorKind::Value);
             }
-            let ranges: Vec<Vec<Value>> = a.iter().map(|x| e.arg(x).values()).collect();
+            let ranges: Vec<_> = a.iter().map(|x| e.arg(x)).collect();
+            let ranges: Vec<_> = ranges.iter().map(Arg::values).collect();
             let n = ranges.first().map_or(0, Vec::len);
             if ranges.iter().any(|r| r.len() != n) {
                 return Err(ErrorKind::Value);
@@ -1146,7 +1271,13 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "statistical",
         "AVERAGE(número, ...)",
         "The mean of the numbers.",
-        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(mean(&numbers(e, a)?)?)) }
+        |e: &Eval<'_>, a: &[Expr]| {
+            let t = totals(e, a)?;
+            if t.numbers == 0 {
+                return Err(ErrorKind::DivisionByZero);
+            }
+            Ok(Value::Number(t.sum() / t.numbers as f64))
+        }
     ),
     f!(
         "AVERAGEA",
@@ -1162,23 +1293,8 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "The mean of the cells that meet a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
-            let test = e.arg(at(a, 0)?).values();
-            let crit = e.scalar(at(a, 1)?);
-            let vals = if a.len() > 2 {
-                e.arg(at(a, 2)?).values()
-            } else {
-                test.clone()
-            };
-            spend_matching(e, &crit, &test, ANCHORED)?;
-            let picked: Vec<f64> = test
-                .iter()
-                .enumerate()
-                .filter(|(_, v)| matches(v, &crit))
-                .filter_map(|(i, _)| match vals.get(i) {
-                    Some(Value::Number(n) | Value::Date(n) | Value::Duration(n)) => Some(*n),
-                    _ => None,
-                })
-                .collect();
+            let places = places(e, at(a, 0)?, &e.scalar(at(a, 1)?))?;
+            let picked = numbers_at(e, at(a, if a.len() > 2 { 2 } else { 0 })?, &places)?;
             Ok(Value::Number(mean(&picked)?))
         }
     ),
@@ -1187,25 +1303,14 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "statistical",
         "COUNT(valor, ...)",
         "How many of the values are numbers.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            Ok(Value::Number(
-                all_values(e, a).iter().filter(|v| v.is_numeric()).count() as f64,
-            ))
-        }
+        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(value_totals(e, a).numbers as f64,)) }
     ),
     f!(
         "COUNTA",
         "statistical",
         "COUNTA(valor, ...)",
         "How many of the values are not empty.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            Ok(Value::Number(
-                all_values(e, a)
-                    .iter()
-                    .filter(|v| !matches!(v, Value::Empty))
-                    .count() as f64,
-            ))
-        }
+        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(value_totals(e, a).filled as f64,)) }
     ),
     f!(
         "COUNTBLANK",
@@ -1213,12 +1318,14 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "COUNTBLANK(intervalo)",
         "How many cells are empty.",
         |e: &Eval<'_>, a: &[Expr]| {
-            Ok(Value::Number(
-                all_values(e, a)
-                    .iter()
-                    .filter(|v| matches!(v, Value::Empty))
-                    .count() as f64,
-            ))
+            let mut empty = 0.0;
+            all_values(e, a, |v| {
+                if matches!(v, Value::Empty) {
+                    empty += 1.0;
+                }
+                Ok(())
+            })?;
+            Ok(Value::Number(empty))
         }
     ),
     f!(
@@ -1228,12 +1335,8 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "How many cells meet a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
-            let crit = e.scalar(at(a, 1)?);
-            let test = e.arg(at(a, 0)?).values();
-            spend_matching(e, &crit, &test, ANCHORED)?;
-            Ok(Value::Number(
-                test.iter().filter(|v| matches(v, &crit)).count() as f64,
-            ))
+            let places = places(e, at(a, 0)?, &e.scalar(at(a, 1)?))?;
+            Ok(Value::Number(places.len() as f64))
         }
     ),
     f!(
@@ -1276,12 +1379,8 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "MAX(número, ...)",
         "The largest number.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let v = numbers(e, a)?;
-            Ok(Value::Number(if v.is_empty() {
-                0.0
-            } else {
-                v.iter().copied().fold(f64::NEG_INFINITY, f64::max)
-            }))
+            let t = totals(e, a)?;
+            Ok(Value::Number(if t.numbers == 0 { 0.0 } else { t.max }))
         }
     ),
     f!(
@@ -1304,12 +1403,8 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "MIN(número, ...)",
         "The smallest number.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let v = numbers(e, a)?;
-            Ok(Value::Number(if v.is_empty() {
-                0.0
-            } else {
-                v.iter().copied().fold(f64::INFINITY, f64::min)
-            }))
+            let t = totals(e, a)?;
+            Ok(Value::Number(if t.numbers == 0 { 0.0 } else { t.min }))
         }
     ),
     f!(
@@ -1352,14 +1447,18 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         "The number that comes most often.",
         |e: &Eval<'_>, a: &[Expr]| {
             let v = numbers(e, a)?;
-            let mut best: Option<(f64, usize)> = None;
+            // -0 and 0 are one number.
+            let key = |x: f64| (x + 0.0).to_bits();
+            let mut times: HashMap<u64, usize> = HashMap::new();
             for x in &v {
-                let c = v.iter().filter(|y| *y == x).count();
-                if c > 1 && best.is_none_or(|(_, bc)| c > bc) {
-                    best = Some((*x, c));
-                }
+                *times.entry(key(*x)).or_default() += 1;
             }
-            best.map(|(x, _)| Value::Number(x))
+            // The first of those that come most often.
+            let most = times.values().copied().max().filter(|n| *n > 1);
+            v.iter()
+                .find(|x| times.get(&key(**x)).copied() == most)
+                .filter(|_| most.is_some())
+                .map(|x| Value::Number(*x))
                 .ok_or(ErrorKind::NotAvailable)
         }
     ),
@@ -1448,7 +1547,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
             if row < 1 || col < 1 || row as usize > rows || col as usize > cols {
                 return Err(ErrorKind::Reference);
             }
-            Ok(r.at(row as usize - 1, col as usize - 1))
+            Ok(r.at(row as usize - 1, col as usize - 1).clone())
         }
     ),
     f!(
@@ -1459,8 +1558,16 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
             let needle = e.scalar(at(a, 0)?);
-            let hay = e.arg(at(a, 1)?).values();
             let kind = if a.len() > 2 { int(e, at(a, 2)?)? } else { 1 };
+            let found = |i| Value::Number((i + 1) as f64);
+            if kind == 0
+                && let Some(area) = e.area(at(a, 1)?)
+                && let Some(place) = indexed_position(e, &needle, area?)?
+            {
+                return place.map(found).ok_or(ErrorKind::NotAvailable);
+            }
+            let hay = e.arg(at(a, 1)?);
+            let hay = hay.values();
             // Approximate, the needle is compared with each value.
             let wild = if kind == 0 { ANCHORED } else { &[] };
             spend_matching(e, &needle, &hay, wild)?;
@@ -1474,8 +1581,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                     .next_back(),
                 _ => lookup_position(&needle, &hay, false),
             };
-            pos.map(|p| Value::Number((p + 1) as f64))
-                .ok_or(ErrorKind::NotAvailable)
+            pos.map(found).ok_or(ErrorKind::NotAvailable)
         }
     ),
     f!(
@@ -1486,17 +1592,31 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 4)?;
             let needle = e.scalar(at(a, 0)?);
-            let r = e.arg(at(a, 1)?);
             let col = int(e, at(a, 2)?)?;
             let approx = a.len() < 4 || boolean(e, at(a, 3)?)?;
+            if !approx && let Some(area) = e.area(at(a, 1)?) {
+                let area = area?;
+                let (_, cols) = area.shape();
+                if col < 1 || col as usize > cols {
+                    return Err(ErrorKind::Reference);
+                }
+                if let Some(place) = indexed_position(e, &needle, area.first_col())? {
+                    let place = place.ok_or(ErrorKind::NotAvailable)?;
+                    let cell = area
+                        .nth(place * cols + col as usize - 1)
+                        .ok_or(ErrorKind::Reference)?;
+                    return Ok(e.context.cell(cell).clone());
+                }
+            }
+            let r = e.arg(at(a, 1)?);
             let (rows, cols) = r.shape();
             if col < 1 || col as usize > cols {
                 return Err(ErrorKind::Reference);
             }
-            let first: Vec<Value> = (0..rows).map(|i| r.at(i, 0)).collect();
+            let first: Vec<&Value> = (0..rows).map(|i| r.at(i, 0)).collect();
             spend_matching(e, &needle, &first, if approx { &[] } else { ANCHORED })?;
             let row = lookup_position(&needle, &first, !approx).ok_or(ErrorKind::NotAvailable)?;
-            Ok(r.at(row, col as usize - 1))
+            Ok(r.at(row, col as usize - 1).clone())
         }
     ),
     f!(
@@ -1507,17 +1627,31 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 4)?;
             let needle = e.scalar(at(a, 0)?);
-            let r = e.arg(at(a, 1)?);
             let row = int(e, at(a, 2)?)?;
             let approx = a.len() < 4 || boolean(e, at(a, 3)?)?;
+            if !approx && let Some(area) = e.area(at(a, 1)?) {
+                let area = area?;
+                let (rows, cols) = area.shape();
+                if row < 1 || row as usize > rows {
+                    return Err(ErrorKind::Reference);
+                }
+                if let Some(place) = indexed_position(e, &needle, area.first_row())? {
+                    let place = place.ok_or(ErrorKind::NotAvailable)?;
+                    let cell = area
+                        .nth((row as usize - 1) * cols + place)
+                        .ok_or(ErrorKind::Reference)?;
+                    return Ok(e.context.cell(cell).clone());
+                }
+            }
+            let r = e.arg(at(a, 1)?);
             let (rows, cols) = r.shape();
             if row < 1 || row as usize > rows {
                 return Err(ErrorKind::Reference);
             }
-            let first: Vec<Value> = (0..cols).map(|i| r.at(0, i)).collect();
+            let first: Vec<&Value> = (0..cols).map(|i| r.at(0, i)).collect();
             spend_matching(e, &needle, &first, if approx { &[] } else { ANCHORED })?;
             let col = lookup_position(&needle, &first, !approx).ok_or(ErrorKind::NotAvailable)?;
-            Ok(r.at(row as usize - 1, col))
+            Ok(r.at(row as usize - 1, col).clone())
         }
     ),
     f!(
@@ -1664,7 +1798,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
             spend_matching(
                 e,
                 &Value::Text(needle.clone()),
-                &[Value::Text(hay.clone())],
+                &[&Value::Text(hay.clone())],
                 &[],
             )?;
             find(
@@ -1686,7 +1820,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
             spend_matching(
                 e,
                 &Value::Text(needle.clone()),
-                &[Value::Text(hay.clone())],
+                &[&Value::Text(hay.clone())],
                 &['*', '?'],
             )?;
             find(
@@ -2010,6 +2144,7 @@ fn group_thousands(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use crate::eval::tests::{Sheet, run};
+    use crate::parse::CellRef;
     use crate::value::{ErrorKind, Value};
 
     fn sheet() -> Sheet {
@@ -2115,7 +2250,11 @@ mod tests {
             ("??", "çã", true),
             ("a**b", "ab", true),
         ] {
-            assert_eq!(super::wildcard(pattern, text), hit, "{pattern} {text}");
+            assert_eq!(
+                super::Pattern::new(pattern).matches(text),
+                hit,
+                "{pattern} {text}"
+            );
         }
         let s = sheet();
         assert_eq!(run(&s, "=COUNTIF(B1:B3,\"b*\")"), Value::Number(1.0));
@@ -2123,6 +2262,34 @@ mod tests {
         // every start (review of the pull request of RV batch 2).
         let slow = "=SEARCH(\"*\"&REPT(\"a\",1000)&\"b\",REPT(\"a\",30000))";
         assert_eq!(run(&s, slow), Value::Error(ErrorKind::Value));
+    }
+
+    #[test]
+    fn words_that_name_no_number_are_words() {
+        let mut s = Sheet::default();
+        for (row, text) in ["Nan", "Ann", "inf"].iter().enumerate() {
+            let at = CellRef::new(0, row as u32);
+            s.cells.insert(at, Value::Text((*text).to_owned()));
+        }
+        assert_eq!(run(&s, "=COUNTIF(A1:A3,\"nan\")"), Value::Number(1.0));
+        assert_eq!(run(&s, "=A3+1"), Value::Error(ErrorKind::Value));
+    }
+
+    #[test]
+    fn mode_is_the_first_of_the_numbers_that_come_most() {
+        let s = sheet();
+        assert_eq!(run(&s, "=MODE(3,1,2,1,3)"), Value::Number(3.0));
+        assert_eq!(run(&s, "=MODE(3,0,-0,2)"), Value::Number(0.0));
+        assert_eq!(run(&s, "=MODE(1,2)"), Value::Error(ErrorKind::NotAvailable));
+        // Each number was counted by going through all of them.
+        let mut s = Sheet::default();
+        for row in 0..100_000 {
+            s.cells
+                .insert(CellRef::new(0, row), Value::Number(f64::from(row / 2)));
+        }
+        let start = std::time::Instant::now();
+        assert_eq!(run(&s, "=MODE(A1:A100000)"), Value::Number(0.0));
+        assert!(start.elapsed().as_secs() < 5);
     }
 
     #[test]

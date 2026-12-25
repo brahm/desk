@@ -81,6 +81,12 @@ impl fmt::Display for ErrorKind {
     }
 }
 
+/// The number that a text reads as. Rust reads "nan" and "infinity" as
+/// numbers too, and in a cell they are words.
+pub(crate) fn number(text: &str) -> Option<f64> {
+    text.trim().parse().ok().filter(|n: &f64| n.is_finite())
+}
+
 impl Value {
     /// The value as a number, as arithmetic takes it: empty is 0, true is
     /// 1, and text that reads as a number is that number.
@@ -95,13 +101,10 @@ impl Value {
                     return Ok(0.0);
                 }
                 if let Some(p) = t.strip_suffix('%') {
-                    return p
-                        .trim()
-                        .parse::<f64>()
-                        .map(|n| n / 100.0)
-                        .map_err(|_| ErrorKind::Value);
+                    let n = number(p).ok_or(ErrorKind::Value)?;
+                    return Ok(n / 100.0);
                 }
-                t.parse::<f64>().map_err(|_| ErrorKind::Value)
+                number(t).ok_or(ErrorKind::Value)
             }
             Self::Error(e) => Err(*e),
         }

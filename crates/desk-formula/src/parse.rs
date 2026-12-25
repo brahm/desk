@@ -312,6 +312,22 @@ impl Formula {
         }
     }
 
+    /// The formula with every reference `cols` columns and `rows` rows
+    /// away, those with `$` too, as when all the cells it reads are put in
+    /// another place of a larger grid.
+    pub fn placed(&self, cols: i64, rows: i64) -> Self {
+        let place = |n: u32, by: i64| u32::try_from(i64::from(n) + by).ok();
+        Self {
+            expr: map_refs(&self.expr, &mut |r| {
+                Some(CellRef {
+                    col: place(r.col, cols)?,
+                    row: place(r.row, rows)?,
+                    ..r
+                })
+            }),
+        }
+    }
+
     /// The formula after `count` rows or columns were added before index
     /// `at` (`count` > 0) or deleted from `at` on (`count` < 0): the
     /// references that follow move, ranges grow or shrink, and a cell
@@ -1021,8 +1037,8 @@ mod tests {
         // without optimization.
         struct Cells;
         impl crate::Context for Cells {
-            fn cell(&self, _: CellRef) -> crate::Value {
-                crate::Value::Number(1.0)
+            fn cell(&self, _: CellRef) -> &crate::Value {
+                &crate::Value::Number(1.0)
             }
             fn header(&self, _: &str) -> Option<(CellRef, CellRef)> {
                 None

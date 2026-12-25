@@ -28,7 +28,6 @@ use desk_model::{
 
 use crate::css;
 use crate::odt::FilterError;
-use crate::odt::tables::today;
 
 /// How the text of a book flows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -535,7 +534,7 @@ impl<'a> Book<'a> {
             return String::new();
         };
         let locale = document.locale();
-        let values = t.values(today());
+        let values = t.values(desk_table::now());
         // The columns from the right, and the text of the cells from
         // right to left, as Desk lays them out (W139).
         let mut out = String::from(if t.options.right_to_left {

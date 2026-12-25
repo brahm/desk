@@ -3,7 +3,10 @@
 
 //! Evaluating formulas.
 
+use std::cell::{Cell, RefCell};
 use std::cmp::Ordering;
+use std::collections::HashMap;
+use std::rc::Rc;
 
 use crate::functions;
 use crate::parse::{BinaryOp, CellRef, Expr, Formula, UnaryOp};
@@ -14,7 +17,7 @@ pub trait Context {
     /// The value of a cell; [`Value::Empty`] outside the table. A formula
     /// cell gives its result, and a cell whose formula depends on itself
     /// gives [`ErrorKind::Circular`].
-    fn cell(&self, at: CellRef) -> Value;
+    fn cell(&self, at: CellRef) -> &Value;
 
     /// The cells that a header names: the body cells of the column under
     /// a header of a header row, or of the row beside a header of a
@@ -44,6 +47,217 @@ pub trait Context {
     fn spend_done(&self, work: u64) -> bool {
         self.spend(work)
     }
+
+    /// What the formulas of the table keep for each other; none by
+    /// default.
+    fn memo(&self) -> Option<&Memo> {
+        None
+    }
+}
+
+/// The first and the last column of a range, and its first row.
+type Columns = (u32, u32, u32);
+
+/// What the formulas of a table keep for each other while it is computed.
+#[derive(Debug, Default)]
+pub struct Memo {
+    /// The totals of the ranges read, by their first column, their last
+    /// column and their first row, down to the last row read. Each formula
+    /// of a running total, `=SUM(B$2:B3)` under `=SUM(B$2:B2)`, reads one
+    /// row more than the one above it, and not the whole column again.
+    totals: RefCell<HashMap<Columns, (u32, Totals)>>,
+    /// The totals of each [`BLOCK`] of rows read whole, by the first and the
+    /// last column and the first row. Totals that end in one row and start
+    /// each in its own, `=SUM(B2:B$900)` over `=SUM(B3:B$900)`, add them.
+    blocks: RefCell<HashMap<Columns, Totals>>,
+    /// Where each value is in the ranges looked up more than once: none for
+    /// a range looked up once, which was gone through. A column where each
+    /// row counts or looks up its own value among the others is read twice,
+    /// and not once for each row.
+    indexes: RefCell<HashMap<Area, Option<Rc<Index>>>>,
+    /// The cells that the indexes hold.
+    indexed: Cell<u64>,
+}
+
+/// How many rows the totals of a block are of.
+const BLOCK: u32 = 128;
+
+/// The most cells that the indexes of a table hold, some 200 MB of them.
+const MAX_INDEXED: u64 = 4_000_000;
+
+/// Where each value is in a range, by rows from 0.
+pub(crate) type Index = HashMap<Key, Vec<usize>>;
+
+/// A value as looked up exactly: text in any case, and a number whether it
+/// is a date, a duration or neither.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub(crate) enum Key {
+    Number(u64),
+    Text(String),
+    Bool(bool),
+}
+
+impl Key {
+    pub(crate) fn of(value: &Value) -> Option<Self> {
+        match value {
+            // 0 and -0 are one number.
+            Value::Number(n) | Value::Date(n) | Value::Duration(n) => {
+                Some(Self::Number((n + 0.0).to_bits()))
+            }
+            Value::Text(t) => Some(Self::Text(t.to_lowercase())),
+            Value::Bool(b) => Some(Self::Bool(*b)),
+            Value::Empty | Value::Error(_) => None,
+        }
+    }
+}
+
+/// The cells of a range, from the first to the last of its rows and
+/// columns.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub(crate) struct Area {
+    first: (u32, u32),
+    last: (u32, u32),
+}
+
+impl Area {
+    pub(crate) fn between(a: CellRef, b: CellRef) -> Self {
+        Self {
+            first: (a.row.min(b.row), a.col.min(b.col)),
+            last: (a.row.max(b.row), a.col.max(b.col)),
+        }
+    }
+
+    /// The rows and columns.
+    pub(crate) fn shape(&self) -> (usize, usize) {
+        (
+            (self.last.0 - self.first.0) as usize + 1,
+            (self.last.1 - self.first.1) as usize + 1,
+        )
+    }
+
+    pub(crate) fn len(&self) -> u64 {
+        let (rows, cols) = self.shape();
+        rows as u64 * cols as u64
+    }
+
+    /// The cell at a place, by rows from 0.
+    pub(crate) fn nth(&self, i: usize) -> Option<CellRef> {
+        let (rows, cols) = self.shape();
+        (i / cols < rows).then(|| {
+            CellRef::new(
+                self.first.1 + (i % cols) as u32,
+                self.first.0 + (i / cols) as u32,
+            )
+        })
+    }
+
+    /// The first column alone.
+    pub(crate) fn first_col(self) -> Self {
+        Self {
+            last: (self.last.0, self.first.1),
+            ..self
+        }
+    }
+
+    /// The first row alone.
+    pub(crate) fn first_row(self) -> Self {
+        Self {
+            last: (self.first.0, self.last.1),
+            ..self
+        }
+    }
+
+    fn cells(self) -> impl Iterator<Item = CellRef> {
+        (self.first.0..=self.last.0)
+            .flat_map(move |r| (self.first.1..=self.last.1).map(move |c| CellRef::new(c, r)))
+    }
+}
+
+/// What SUM, AVERAGE, COUNT, COUNTA, MIN and MAX take from the values of
+/// a range.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Totals {
+    /// How many are numbers, dates or durations.
+    pub(crate) numbers: usize,
+    /// How many are not empty.
+    pub(crate) filled: usize,
+    sum: f64,
+    /// What the sum lost to rounding: without it, twenty thousand times 0.1
+    /// is 1,999.99999999999.
+    lost: f64,
+    pub(crate) min: f64,
+    pub(crate) max: f64,
+    /// The first error among them.
+    pub(crate) error: Option<ErrorKind>,
+}
+
+impl Default for Totals {
+    fn default() -> Self {
+        Self {
+            numbers: 0,
+            filled: 0,
+            sum: 0.0,
+            lost: 0.0,
+            min: f64::INFINITY,
+            max: f64::NEG_INFINITY,
+            error: None,
+        }
+    }
+}
+
+impl Totals {
+    /// Takes one more value.
+    pub(crate) fn add(&mut self, value: &Value) {
+        match value {
+            Value::Empty => return,
+            Value::Number(n) | Value::Date(n) | Value::Duration(n) => self.add_number(*n),
+            Value::Error(e) => self.error = self.error.or(Some(*e)),
+            Value::Text(_) | Value::Bool(_) => {}
+        }
+        self.filled += 1;
+    }
+
+    /// Takes one more number.
+    pub(crate) fn add_number(&mut self, n: f64) {
+        self.numbers += 1;
+        self.add_to_sum(n);
+        self.min = self.min.min(n);
+        self.max = self.max.max(n);
+    }
+
+    fn add_to_sum(&mut self, n: f64) {
+        let sum = self.sum + n;
+        self.lost += if self.sum.abs() < n.abs() {
+            (n - sum) + self.sum
+        } else {
+            (self.sum - sum) + n
+        };
+        self.sum = sum;
+    }
+
+    /// The sum of the numbers.
+    pub(crate) fn sum(&self) -> f64 {
+        // Past the largest number, nothing is known of what was lost.
+        if self.sum.is_finite() {
+            self.sum + self.lost
+        } else {
+            self.sum
+        }
+    }
+
+    /// The two together.
+    pub(crate) fn with(mut self, other: Self) -> Self {
+        self.add_to_sum(other.sum);
+        Self {
+            numbers: self.numbers + other.numbers,
+            filled: self.filled + other.filled,
+            lost: self.lost + other.lost,
+            min: self.min.min(other.min),
+            max: self.max.max(other.max),
+            error: self.error.or(other.error),
+            ..self
+        }
+    }
 }
 
 /// The longest text a formula makes, in bytes, as the 32,767 characters
@@ -60,18 +274,18 @@ pub fn evaluate(formula: &Formula, context: &dyn Context) -> Value {
 }
 
 /// An argument of a function: one value, or the values of a range by
-/// rows.
+/// rows, which stay in their cells.
 #[derive(Clone, Debug)]
-pub(crate) enum Arg {
+pub(crate) enum Arg<'a> {
     Scalar(Value),
-    Range { values: Vec<Value>, cols: usize },
+    Range { values: Vec<&'a Value>, cols: usize },
 }
 
-impl Arg {
+impl Arg<'_> {
     /// The values, one for a scalar.
-    pub(crate) fn values(&self) -> Vec<Value> {
+    pub(crate) fn values(&self) -> Vec<&Value> {
         match self {
-            Self::Scalar(v) => vec![v.clone()],
+            Self::Scalar(v) => vec![v],
             Self::Range { values, .. } => values.clone(),
         }
     }
@@ -89,27 +303,26 @@ impl Arg {
     }
 
     /// The value at a row and a column, from 0.
-    pub(crate) fn at(&self, row: usize, col: usize) -> Value {
+    pub(crate) fn at(&self, row: usize, col: usize) -> &Value {
+        const OUTSIDE: &Value = &Value::Error(ErrorKind::Reference);
         match self {
-            Self::Scalar(v) => v.clone(),
+            Self::Scalar(v) => v,
+            Self::Range { cols, .. } if col >= *cols => OUTSIDE,
             Self::Range { values, cols } => {
-                if col >= *cols {
-                    return Value::Error(ErrorKind::Reference);
-                }
-                values
-                    .get(row * cols + col)
-                    .cloned()
-                    .unwrap_or(Value::Error(ErrorKind::Reference))
+                values.get(row * cols + col).copied().unwrap_or(OUTSIDE)
             }
         }
     }
 }
 
+/// The most cells a range has: a larger one is a mistake.
+const MAX_RANGE: u64 = 1_000_000;
+
 pub(crate) struct Eval<'a> {
     pub(crate) context: &'a dyn Context,
 }
 
-impl Eval<'_> {
+impl<'a> Eval<'a> {
     /// The value of a cell, whose text is copied: a million cells that
     /// each repeat a long text would fill the memory.
     fn cell(&self, at: CellRef) -> Value {
@@ -117,57 +330,132 @@ impl Eval<'_> {
             Value::Text(t) if !self.context.spend_done(t.len() as u64) => {
                 Value::Error(ErrorKind::Value)
             }
-            v => v,
+            v => v.clone(),
         }
     }
 
-    fn range(&self, a: CellRef, b: CellRef) -> Arg {
-        let (c0, c1) = (a.col.min(b.col), a.col.max(b.col));
-        let (r0, r1) = (a.row.min(b.row), a.row.max(b.row));
+    /// The cells that a range, a cell or a header names; none for an
+    /// argument that is a value.
+    pub(crate) fn area(&self, expr: &Expr) -> Option<Result<Area, ErrorKind>> {
+        let area = match expr {
+            Expr::Range(a, b) => Area::between(*a, *b),
+            Expr::Cell(c) => Area::between(*c, *c),
+            Expr::Header(name) => match self.context.header(name) {
+                Some((a, b)) => Area::between(a, b),
+                None => return Some(Err(ErrorKind::Name)),
+            },
+            _ => return None,
+        };
         // A range larger than any table is a mistake; keep it bounded.
-        let cells = u64::from(c1 - c0 + 1) * u64::from(r1 - r0 + 1);
-        if cells > 1_000_000 {
-            return Arg::Scalar(Value::Error(ErrorKind::Reference));
+        Some(if area.len() > MAX_RANGE {
+            Err(ErrorKind::Reference)
+        } else {
+            Ok(area)
+        })
+    }
+
+    fn range(&self, area: Area) -> Result<Arg<'a>, ErrorKind> {
+        if !self.context.spend(area.len()) {
+            return Err(ErrorKind::Value);
         }
-        if !self.context.spend(cells) {
-            return Arg::Scalar(Value::Error(ErrorKind::Value));
+        Ok(Arg::Range {
+            values: area.cells().map(|c| self.context.cell(c)).collect(),
+            cols: area.shape().1,
+        })
+    }
+
+    /// The totals of the cells that a range, a cell or a header names;
+    /// none for an argument that is a value.
+    pub(crate) fn totals(&self, expr: &Expr) -> Option<Result<Totals, ErrorKind>> {
+        Some(self.area(expr)?.and_then(|area| self.area_totals(area)))
+    }
+
+    fn area_totals(&self, area: Area) -> Result<Totals, ErrorKind> {
+        let key = (area.first.1, area.last.1, area.first.0);
+        let memo = self.context.memo().map(|m| &m.totals);
+        let read = memo.and_then(|m| m.borrow().get(&key).copied());
+        // What is read already, when it is a part of this range.
+        let (from, mut totals) = match read {
+            Some((last, totals)) if last <= area.last.0 => (last + 1, totals),
+            _ => (area.first.0, Totals::default()),
+        };
+        let mut row = from;
+        while row <= area.last.0 {
+            // To the end of the block that the row is in.
+            let last = (row / BLOCK * BLOCK + (BLOCK - 1)).min(area.last.0);
+            let part = Area {
+                first: (row, area.first.1),
+                last: (last, area.last.1),
+            };
+            let block = (area.first.1, area.last.1, row);
+            let blocks = self.context.memo().map(|m| &m.blocks);
+            let blocks = blocks.filter(|_| last - row == BLOCK - 1);
+            let known = blocks.and_then(|b| b.borrow().get(&block).copied());
+            if !self.context.spend(known.map_or(part.len(), |_| 1)) {
+                return Err(ErrorKind::Value);
+            }
+            let read = known.unwrap_or_else(|| {
+                let mut read = Totals::default();
+                part.cells().for_each(|c| read.add(self.context.cell(c)));
+                read
+            });
+            if let Some(blocks) = blocks {
+                blocks.borrow_mut().insert(block, read);
+            }
+            totals = totals.with(read);
+            row = last + 1;
         }
-        let mut values = Vec::new();
-        for row in r0..=r1 {
-            for col in c0..=c1 {
-                values.push(self.context.cell(CellRef::new(col, row)));
+        if let Some(memo) = memo {
+            memo.borrow_mut().insert(key, (area.last.0, totals));
+        }
+        Ok(totals)
+    }
+
+    /// Where each value of a range is, when other formulas looked values up
+    /// in it before: the first one goes through it.
+    pub(crate) fn index(&self, area: Area) -> Result<Option<Rc<Index>>, ErrorKind> {
+        let Some(memo) = self.context.memo() else {
+            return Ok(None);
+        };
+        let known = memo.indexes.borrow().get(&area).cloned();
+        match known {
+            Some(Some(index)) => return Ok(Some(index)),
+            Some(None) if memo.indexed.get() + area.len() <= MAX_INDEXED => {}
+            Some(None) => return Ok(None),
+            None => {
+                memo.indexes.borrow_mut().insert(area, None);
+                return Ok(None);
             }
         }
-        // The texts of the range are copied.
-        let bytes: usize = values
-            .iter()
-            .map(|v| match v {
-                Value::Text(t) => t.len(),
-                _ => 0,
-            })
-            .sum();
-        if !self.context.spend_done(bytes as u64) {
-            return Arg::Scalar(Value::Error(ErrorKind::Value));
+        // To keep a value costs some four times what it costs to read it.
+        if !self.context.spend(area.len() * 4) {
+            return Err(ErrorKind::Value);
         }
-        Arg::Range {
-            values,
-            cols: (c1 - c0 + 1) as usize,
+        let mut index = Index::new();
+        for (i, cell) in area.cells().enumerate() {
+            let value = self.context.cell(cell);
+            if let Value::Text(t) = value
+                && !self.context.spend_done(t.len() as u64)
+            {
+                return Err(ErrorKind::Value);
+            }
+            if let Some(key) = Key::of(value) {
+                index.entry(key).or_default().push(i);
+            }
         }
+        let index = Rc::new(index);
+        memo.indexed.set(memo.indexed.get() + area.len());
+        memo.indexes.borrow_mut().insert(area, Some(index.clone()));
+        Ok(Some(index))
     }
 
     /// An argument, keeping ranges whole.
-    pub(crate) fn arg(&self, expr: &Expr) -> Arg {
-        match expr {
-            Expr::Range(a, b) => self.range(*a, *b),
-            Expr::Cell(c) => Arg::Range {
-                values: vec![self.cell(*c)],
-                cols: 1,
-            },
-            Expr::Header(name) => match self.context.header(name) {
-                Some((a, b)) => self.range(a, b),
-                None => Arg::Scalar(Value::Error(ErrorKind::Name)),
-            },
-            other => Arg::Scalar(self.scalar(other)),
+    pub(crate) fn arg(&self, expr: &Expr) -> Arg<'a> {
+        match self.area(expr) {
+            None => Arg::Scalar(self.scalar(expr)),
+            Some(area) => area
+                .and_then(|area| self.range(area))
+                .unwrap_or_else(|e| Arg::Scalar(Value::Error(e))),
         }
     }
 
@@ -181,11 +469,10 @@ impl Eval<'_> {
             Expr::Cell(c) => self.cell(*c),
             Expr::Range(..) | Expr::Header(_) => match self.arg(expr) {
                 Arg::Scalar(v) => v,
-                Arg::Range { values, .. } if values.len() == 1 => values
-                    .into_iter()
-                    .next()
-                    .unwrap_or(Value::Error(ErrorKind::Value)),
-                Arg::Range { .. } => Value::Error(ErrorKind::Value),
+                Arg::Range { values, .. } => match values.as_slice() {
+                    [one] => (*one).clone(),
+                    _ => Value::Error(ErrorKind::Value),
+                },
             },
             Expr::Unary(op, a) => {
                 let v = self.scalar(a);
@@ -340,11 +627,10 @@ pub(crate) mod tests {
     }
 
     impl Context for Sheet {
-        fn cell(&self, at: CellRef) -> Value {
+        fn cell(&self, at: CellRef) -> &Value {
             self.cells
                 .get(&CellRef::new(at.col, at.row))
-                .cloned()
-                .unwrap_or_default()
+                .unwrap_or(&Value::Empty)
         }
         fn header(&self, name: &str) -> Option<(CellRef, CellRef)> {
             self.headers.get(name).copied()

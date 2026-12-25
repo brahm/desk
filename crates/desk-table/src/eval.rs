@@ -3,10 +3,10 @@
 
 //! The values of the cells, with the formulas computed (TAB-32).
 
-use std::cell::RefCell;
+use std::cell::{OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
 
-use desk_formula::{CellRef, Context, ErrorKind, Expr, Formula, Value};
+use desk_formula::{CellRef, Context, ErrorKind, Expr, Formula, Memo, Value};
 
 use crate::cell::{CellText, Content};
 use crate::conditional::{self, RuleStyle};
@@ -29,7 +29,7 @@ impl Values {
             return &EMPTY;
         }
         self.values
-            .get((row * self.cols + col) as usize)
+            .get(row as usize * self.cols as usize + col as usize)
             .unwrap_or(&EMPTY)
     }
 }
@@ -127,10 +127,60 @@ const MAX_RANGE_CELLS: u64 = 1_000_000;
 /// The functions that read where their cell or range is, not its values.
 const POSITION_FUNCTIONS: [&str; 4] = ["ROW", "COLUMN", "ROWS", "COLUMNS"];
 
+/// The formula cells of a table not computed yet, by column. A formula
+/// asks for those in the ranges it reads, and a running total reads the
+/// same rows again and again.
+struct Pending {
+    /// For each column, the first row from each row on that may hold one,
+    /// and the number of rows when none does.
+    next: Vec<Vec<u32>>,
+}
+
+impl Pending {
+    fn new<T: CellText>(table: &Table<T>) -> Self {
+        let is_formula = |r, c| matches!(table.cell(r, c).content, Content::Formula(_));
+        let column = |c| {
+            (0..table.rows())
+                .map(|r| if is_formula(r, c) { r } else { r + 1 })
+                .chain([table.rows()])
+                .collect()
+        };
+        Self {
+            next: (0..table.cols()).map(column).collect(),
+        }
+    }
+
+    /// The first row from `row` on with one; the number of rows when none
+    /// has. The rows gone through point at it from then on.
+    fn from(&mut self, row: u32, col: u32) -> u32 {
+        let next = &mut self.next[col as usize];
+        let mut row = row;
+        while next[row as usize] != row {
+            let after = next[row as usize];
+            next[row as usize] = next[after as usize];
+            row = after;
+        }
+        row
+    }
+
+    fn holds(&self, row: u32, col: u32) -> bool {
+        self.next[col as usize][row as usize] == row
+    }
+
+    /// The formula of a cell is computed.
+    fn done(&mut self, row: u32, col: u32) {
+        self.next[col as usize][row as usize] = row + 1;
+    }
+}
+
 struct Evaluator<'a, T> {
     table: &'a Table<T>,
-    cache: RefCell<HashMap<(u32, u32), Value>>,
-    visiting: RefCell<Vec<(u32, u32)>>,
+    /// The values computed, by rows.
+    values: Vec<OnceCell<Value>>,
+    pending: RefCell<Pending>,
+    /// The formula cells being computed.
+    visiting: RefCell<HashSet<(u32, u32)>>,
+    memo: Memo,
     now: f64,
     /// What is left of [`MAX_WORK`].
     work_left: std::cell::Cell<u64>,
@@ -141,7 +191,7 @@ enum Step {
     /// Look at a cell and what it depends on.
     Enter(u32, u32),
     /// Compute a cell, once what it depends on is computed.
-    Leave(u32, u32),
+    Leave(u32, u32, Option<Formula>),
 }
 
 impl<T: CellText> Evaluator<'_, T> {
@@ -152,16 +202,9 @@ impl<T: CellText> Evaluator<'_, T> {
             + u64::from(t.body_end().saturating_sub(t.body_start())) * u64::from(t.header_cols())
     }
 
-    fn is_pending_formula(&self, row: u32, col: u32) -> bool {
-        row < self.table.rows()
-            && col < self.table.cols()
-            && matches!(self.table.cell(row, col).content, Content::Formula(_))
-            && !self.cache.borrow().contains_key(&(row, col))
-    }
-
-    /// The formula cells not yet computed that a formula refers to. The
-    /// cells looked at are work: once it is spent, the formulas left give
-    /// `#VALUE!` when they are computed, without looking further.
+    /// The formula cells not yet computed that a formula refers to. Those
+    /// found are work: once it is spent, the formulas left give `#VALUE!`
+    /// when they are computed, without looking further.
     fn dependencies(&self, expr: &Expr, out: &mut Vec<(u32, u32)>) {
         let mut rect = |a: CellRef, b: CellRef| {
             let (rows, cols) = (
@@ -172,24 +215,19 @@ impl<T: CellText> Evaluator<'_, T> {
             if rows * cols > MAX_RANGE_CELLS {
                 return;
             }
-            // Only the part inside the table is looked at. A refused
-            // charge leaves the work for others: the formula then refuses
-            // the range too, as it costs at least as much.
+            // Only the part inside the table is looked at.
             let last_row = a.row.max(b.row).min(self.table.rows().saturating_sub(1));
             let last_col = a.col.max(b.col).min(self.table.cols().saturating_sub(1));
             let (first_row, first_col) = (a.row.min(b.row), a.col.min(b.col));
-            if first_row > last_row || first_col > last_col {
+            if first_row > last_row {
                 return;
             }
-            let inside = u64::from(last_row - first_row + 1) * u64::from(last_col - first_col + 1);
-            if !self.spend(inside) {
-                return;
-            }
-            for r in first_row..=last_row {
-                for c in first_col..=last_col {
-                    if self.is_pending_formula(r, c) {
-                        out.push((r, c));
-                    }
+            let mut pending = self.pending.borrow_mut();
+            for c in first_col..=last_col {
+                let mut r = pending.from(first_row, c);
+                while r <= last_row && self.spend(1) {
+                    out.push((r, c));
+                    r = pending.from(r + 1, c);
                 }
             }
         };
@@ -224,10 +262,10 @@ impl<T: CellText> Evaluator<'_, T> {
         }
     }
 
-    /// Computes the formulas a cell depends on, the deepest first, with a
-    /// stack of its own: computed by recursion, a chain of formulas that
-    /// each refer to the next, as a running balance from the bottom up,
-    /// overflowed the stack. The cells of a cycle are circular.
+    /// Computes a formula cell and those it depends on, the deepest first,
+    /// with a stack of its own: computed by recursion, a chain of formulas
+    /// that each refer to the next, as a running balance from the bottom
+    /// up, overflowed the stack. The cells of a cycle are circular.
     fn prepare(&self, row: u32, col: u32) {
         let mut steps = vec![Step::Enter(row, col)];
         let mut path: Vec<(u32, u32)> = Vec::new();
@@ -235,89 +273,97 @@ impl<T: CellText> Evaluator<'_, T> {
         while let Some(step) = steps.pop() {
             match step {
                 Step::Enter(r, c) => {
-                    if !self.is_pending_formula(r, c) {
+                    if !self.pending.borrow().holds(r, c) {
                         continue;
                     }
                     if on_path.contains(&(r, c)) {
                         // Every cell from this one up the path is in the
                         // cycle.
                         let start = path.iter().rposition(|&p| p == (r, c)).unwrap_or(0);
-                        let mut cache = self.cache.borrow_mut();
-                        for &p in path.get(start..).unwrap_or_default() {
-                            cache.insert(p, Value::Error(ErrorKind::Circular));
+                        for &(r, c) in path.get(start..).unwrap_or_default() {
+                            self.computed(r, c, Value::Error(ErrorKind::Circular));
                         }
                         continue;
                     }
-                    steps.push(Step::Leave(r, c));
+                    let formula = match &self.table.cell(r, c).content {
+                        Content::Formula(text) => Formula::parse(text).ok(),
+                        _ => None,
+                    };
+                    let mut deps = Vec::new();
+                    if let Some(f) = &formula {
+                        self.dependencies(&f.expr, &mut deps);
+                    }
                     path.push((r, c));
                     on_path.insert((r, c));
-                    if let Content::Formula(text) = &self.table.cell(r, c).content
-                        && let Ok(f) = Formula::parse(text)
-                    {
-                        let mut deps = Vec::new();
-                        self.dependencies(&f.expr, &mut deps);
-                        steps.extend(deps.into_iter().map(|(r, c)| Step::Enter(r, c)));
-                    }
+                    steps.push(Step::Leave(r, c, formula));
+                    steps.extend(deps.into_iter().map(|(r, c)| Step::Enter(r, c)));
                 }
-                Step::Leave(r, c) => {
+                Step::Leave(r, c, formula) => {
                     path.pop();
                     on_path.remove(&(r, c));
-                    self.value(r, c);
+                    if !self.pending.borrow().holds(r, c) {
+                        continue;
+                    }
+                    self.visiting.borrow_mut().insert((r, c));
+                    let v = match formula {
+                        // With the work spent, a formula is not computed:
+                        // what it refers to may not have been prepared, and
+                        // computing it would recurse.
+                        _ if self.work_left.get() == 0 => Value::Error(ErrorKind::Value),
+                        Some(f) => desk_formula::evaluate(&f, self),
+                        None => Value::Error(ErrorKind::Syntax),
+                    };
+                    self.visiting.borrow_mut().remove(&(r, c));
+                    self.computed(r, c, v);
                 }
             }
         }
     }
 
-    fn value(&self, row: u32, col: u32) -> Value {
+    /// Keeps the value of a formula cell.
+    fn computed(&self, row: u32, col: u32, value: Value) {
+        let _ = self.values[self.index(row, col)].set(value);
+        self.pending.borrow_mut().done(row, col);
+    }
+
+    fn index(&self, row: u32, col: u32) -> usize {
+        row as usize * self.table.cols() as usize + col as usize
+    }
+
+    fn value(&self, row: u32, col: u32) -> &Value {
         if row >= self.table.rows() || col >= self.table.cols() {
-            return Value::Empty;
+            return &Value::Empty;
         }
-        if let Some(v) = self.cache.borrow().get(&(row, col)) {
-            return v.clone();
+        let slot = &self.values[self.index(row, col)];
+        if let Some(v) = slot.get() {
+            return v;
         }
-        // A formula asked for from outside another one: what it depends
-        // on first, without recursion.
-        if self.visiting.borrow().is_empty() && self.is_pending_formula(row, col) {
-            self.visiting.borrow_mut().push((row, col));
-            self.prepare(row, col);
-            self.visiting.borrow_mut().pop();
-            if let Some(v) = self.cache.borrow().get(&(row, col)) {
-                return v.clone();
-            }
-        }
-        let cell = self.table.cell(row, col);
-        let v = match &cell.content {
+        let v = match &self.table.cell(row, col).content {
             Content::Empty => Value::Empty,
             Content::Text(t) => Value::Text(t.plain()),
             Content::Number(n) => Value::Number(n.0),
             Content::Bool(b) => Value::Bool(*b),
             Content::Date(d) => Value::Date(d.0),
             Content::Duration(d) => Value::Duration(d.0),
-            // With the work spent, a formula is not computed: what it
-            // refers to may not have been prepared, and computing it
-            // would recurse.
-            Content::Formula(_) if self.work_left.get() == 0 => Value::Error(ErrorKind::Value),
-            Content::Formula(text) => {
+            Content::Formula(_) => {
                 if self.visiting.borrow().contains(&(row, col)) {
-                    return Value::Error(ErrorKind::Circular);
+                    return &Value::Error(ErrorKind::Circular);
                 }
-                self.visiting.borrow_mut().push((row, col));
-                let v = match Formula::parse(text) {
-                    Ok(f) => desk_formula::evaluate(&f, self),
-                    Err(_) => Value::Error(ErrorKind::Syntax),
-                };
-                self.visiting.borrow_mut().pop();
-                v
+                self.prepare(row, col);
+                return slot.get().unwrap_or(&Value::Empty);
             }
         };
-        self.cache.borrow_mut().insert((row, col), v.clone());
-        v
+        slot.get_or_init(|| v)
     }
 }
 
 impl<T: CellText> Context for Evaluator<'_, T> {
-    fn cell(&self, at: CellRef) -> Value {
+    fn cell(&self, at: CellRef) -> &Value {
         self.value(at.row, at.col)
+    }
+
+    fn memo(&self) -> Option<&Memo> {
+        Some(&self.memo)
     }
 
     fn header(&self, name: &str) -> Option<(CellRef, CellRef)> {
@@ -437,21 +483,23 @@ impl<T: CellText> Table<T> {
     fn values_spent(&self, now: f64, work: u64) -> (Values, u64) {
         let eval = Evaluator {
             table: self,
-            cache: RefCell::new(HashMap::new()),
-            visiting: RefCell::new(Vec::new()),
+            values: vec![OnceCell::new(); self.rows() as usize * self.cols() as usize],
+            pending: RefCell::new(Pending::new(self)),
+            visiting: RefCell::default(),
+            memo: Memo::default(),
             now,
             work_left: std::cell::Cell::new(work),
         };
-        let mut values = Vec::with_capacity((self.rows() * self.cols()) as usize);
         for r in 0..self.rows() {
             for c in 0..self.cols() {
-                values.push(eval.value(r, c));
+                eval.value(r, c);
             }
         }
         let spent = work - eval.work_left.get();
+        let values = eval.values.into_iter();
         let values = Values {
             cols: self.cols(),
-            values,
+            values: values.map(|v| v.into_inner().unwrap_or_default()).collect(),
             now,
         };
         (values, spent)
@@ -528,8 +576,9 @@ mod tests {
         let mut t: Table<String> = Table::new(40, 2);
         for r in 0..40 {
             t.type_text(r, 0, "1", &en);
-            // Each reads 65,535 cells, most of them past the table.
-            t.type_text(r, 1, "=SUM(A1:A65535)", &en);
+            // Each reads 65,535 cells, most of them past the table: SUM
+            // would read them once for all.
+            t.type_text(r, 1, "=SUMSQ(A1:A65535)", &en);
         }
         let v = t.values_within(0.0, 1 << 20);
         assert_eq!(v.get(0, 1), &Value::Number(40.0));
@@ -540,13 +589,168 @@ mod tests {
     }
 
     #[test]
+    fn b_206_a_running_total_of_many_rows_is_computed() {
+        // Each row read the whole column above it, and past some
+        // sixteen thousand rows the work was spent.
+        let en = Locale::en_us();
+        let rows = 20_000;
+        let mut t: Table<String> = Table::new(rows, 3);
+        t.set_header_rows(0).unwrap();
+        for r in 0..rows {
+            let row = r + 1;
+            t.type_text(r, 0, "2", &en);
+            t.type_text(r, 1, &format!("=SUM(A$1:A{row})"), &en);
+            // A total of formulas too, and the other ways to read a range.
+            t.type_text(
+                r,
+                2,
+                &format!("=MAX(B$1:B{row})-MIN(B$1:B{row})+COUNT(A$1:A{row})"),
+                &en,
+            );
+        }
+        // An error is in the totals from its row on.
+        t.type_text(rows - 2, 0, "=1/0", &en);
+        let v = t.values_within(0.0, 1 << 20);
+        assert_eq!(v.get(0, 1), &Value::Number(2.0));
+        assert_eq!(v.get(9_999, 1), &Value::Number(20_000.0));
+        assert_eq!(v.get(9_999, 2), &Value::Number(19_998.0 + 10_000.0));
+        assert_eq!(v.get(rows - 3, 1), &Value::Number(39_996.0));
+        for row in [rows - 2, rows - 1] {
+            for col in [1, 2] {
+                assert_eq!(v.get(row, col), &Value::Error(ErrorKind::DivisionByZero));
+            }
+        }
+    }
+
+    #[test]
+    fn b_206_totals_of_the_rows_that_are_left_are_computed() {
+        // Each starts in its own row and ends in the last one.
+        let en = Locale::en_us();
+        let rows = 20_000;
+        let mut t: Table<String> = Table::new(rows, 2);
+        t.set_header_rows(0).unwrap();
+        for r in 0..rows {
+            t.type_text(r, 0, "0.1", &en);
+            t.type_text(r, 1, &format!("=SUM(A{}:A$20000)", r + 1), &en);
+        }
+        let v = t.values(0.0);
+        for (r, total) in [
+            (0, 2_000.0),
+            (1, 1_999.9),
+            (9_999, 1_000.1),
+            (rows - 1, 0.1),
+        ] {
+            assert_eq!(v.get(r, 1), &Value::Number(total), "row {r}");
+        }
+    }
+
+    #[test]
+    fn b_206_rows_that_look_their_own_value_up_are_computed() {
+        // Each row went through the whole column: past some hundreds of
+        // rows of text the work was spent.
+        let en = Locale::en_us();
+        let rows = 5_000;
+        let mut t: Table<String> = Table::new(rows, 7);
+        t.set_header_rows(0).unwrap();
+        for r in 0..rows {
+            let n = r + 1;
+            // Each name twice, in one case and the other.
+            let name = format!("{} {}", if r % 2 == 0 { "Name" } else { "NAME" }, r / 2);
+            t.type_text(r, 0, &name, &en);
+            t.type_text(r, 1, &n.to_string(), &en);
+            for (c, formula) in [
+                format!("=COUNTIF(A$1:A$5000,A{n})"),
+                format!("=SUMIF(A$1:A$5000,A{n},B$1:B$5000)"),
+                format!("=MATCH(A{n},A$1:A$5000,0)"),
+                format!("=VLOOKUP(A{n},A$1:B$5000,2,FALSE)"),
+                format!("=AVERAGEIF(B$1:B$5000,B{n})"),
+            ]
+            .iter()
+            .enumerate()
+            {
+                t.type_text(r, c as u32 + 2, formula, &en);
+            }
+        }
+        let v = t.values_within(0.0, 1 << 22);
+        for r in [0, 1, 2_500, rows - 1] {
+            let first = f64::from(r / 2 * 2 + 1);
+            let row: Vec<_> = (2..7).map(|c| v.get(r, c).clone()).collect();
+            let expected = [2.0, 2.0 * first + 1.0, first, first, f64::from(r + 1)];
+            assert_eq!(row, expected.map(Value::Number), "row {r}");
+        }
+    }
+
+    #[test]
+    fn b_206_values_are_looked_up_the_same_with_an_index_and_without() {
+        // The first formula goes through the range, and the next two look
+        // in what they keep of it.
+        let en = Locale::en_us();
+        let mut t: Table<String> = Table::new(9, 6);
+        t.set_header_rows(0).unwrap();
+        for (r, text) in ["b", "", "=1/0", "0", "TRUE", "5/3/2026", "B", "a*", "7"]
+            .iter()
+            .enumerate()
+        {
+            t.type_text(r as u32, 0, text, &en);
+            t.type_text(r as u32, 1, &(r * r).to_string(), &en);
+        }
+        let look = |formula: &str| {
+            let mut t = t.clone();
+            for r in 0..3 {
+                t.type_text(r, 4, formula, &en);
+            }
+            let v = t.values(0.0);
+            assert_eq!(v.get(0, 4), v.get(1, 4), "{formula}");
+            assert_eq!(v.get(0, 4), v.get(2, 4), "{formula}");
+            v.get(0, 4).clone()
+        };
+        let number = |n: f64| Value::Number(n);
+        assert_eq!(look("=COUNTIF(A$1:A$9,\"b\")"), number(2.0));
+        assert_eq!(look("=COUNTIF(A$1:A$9,\"?\")"), number(2.0));
+        assert_eq!(look("=COUNTIF(A$1:A$9,\"<>b\")"), number(7.0));
+        assert_eq!(look("=COUNTIF(A$1:A$9,\"=7\")"), number(1.0));
+        assert_eq!(look("=COUNTIF(A$1:A$9,-0)"), number(1.0));
+        assert_eq!(look("=COUNTIF(A$1:A$9,TRUE)"), number(1.0));
+        assert_eq!(look("=COUNTIF(A$1:A$9,A$6)"), number(1.0));
+        assert_eq!(look("=SUMIF(A$1:B$4,0)"), number(0.0));
+        assert_eq!(look("=SUMIF(A$1:A$9,\"b\",B$1:B$3)"), number(0.0));
+        assert_eq!(look("=SUMIF(A$1:A$9,\"b\",B$1:C$9)"), number(9.0));
+        assert_eq!(look("=MATCH(\"B\",A$1:A$9,0)"), number(1.0));
+        assert_eq!(look("=MATCH(\"a*\",A$1:A$9,0)"), number(8.0));
+        assert_eq!(look("=VLOOKUP(7,A$1:B$9,2,FALSE)"), number(64.0));
+        assert_eq!(look("=HLOOKUP(0,A$4:B$9,6,FALSE)"), number(7.0));
+        assert_eq!(
+            look("=VLOOKUP(8,A$1:B$9,2,FALSE)"),
+            Value::Error(ErrorKind::NotAvailable)
+        );
+        assert_eq!(
+            look("=VLOOKUP(7,A$1:B$9,3,FALSE)"),
+            Value::Error(ErrorKind::Reference)
+        );
+    }
+
+    #[test]
+    fn b_206_a_range_shorter_than_one_read_before_is_read_again() {
+        let en = Locale::en_us();
+        let mut t: Table<String> = Table::new(4, 2);
+        for r in 0..4 {
+            t.type_text(r, 0, &(r + 1).to_string(), &en);
+            // From the longest to the shortest.
+            t.type_text(r, 1, &format!("=SUM(A$1:A{})", 4 - r), &en);
+        }
+        let v = t.values(0.0);
+        let totals: Vec<_> = (0..4).map(|r| v.get(r, 1).clone()).collect();
+        assert_eq!(totals, [10.0, 6.0, 3.0, 1.0].map(Value::Number));
+    }
+
+    #[test]
     fn the_tables_of_a_document_share_their_work() {
         let en = Locale::en_us();
         let table = |n: &str| {
             let mut t: Table<String> = Table::new(12, 2);
             for r in 0..12 {
                 t.type_text(r, 0, n, &en);
-                t.type_text(r, 1, "=SUM(A1:A65535)", &en);
+                t.type_text(r, 1, "=SUMSQ(A1:A65535)", &en);
             }
             t
         };
@@ -572,7 +776,7 @@ mod tests {
         }
         // Out of the scope, each table has its own work again.
         assert!(SHARED_WORK.with(|w| w.borrow().is_none()));
-        assert_eq!(two.values(0.0).get(11, 1), &Value::Number(24.0));
+        assert_eq!(two.values(0.0).get(11, 1), &Value::Number(48.0));
     }
 
     #[test]
@@ -598,8 +802,8 @@ mod tests {
         }
         let v = t.values_within(0.0, 1 << 22);
         assert_eq!(v.get(0, 1), &Value::Number(100.0));
-        // Reading the range alone would leave work for a dozen.
-        assert_eq!(v.get(5, 1), &Value::Error(ErrorKind::Value));
+        // Reading the range alone would leave work for all of them.
+        assert_eq!(v.get(7, 1), &Value::Error(ErrorKind::Value));
     }
 
     #[test]

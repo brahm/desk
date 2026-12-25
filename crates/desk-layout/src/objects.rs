@@ -1580,7 +1580,8 @@ fn lay_out_text_within(
     match &placed.object.kind {
         ObjectKind::Table(table) => {
             let locale = document.locale();
-            let laid = crate::lay_out_table(document, table, system, &locale, crate::today());
+            let laid =
+                crate::lay_out_table(document, table, system, &locale, desk_model::table::now());
             // The objects in the lines of its cells, on the page where
             // the cells put them (W106).
             placed.inline = Vec::new();

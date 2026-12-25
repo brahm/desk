@@ -698,7 +698,7 @@ impl TextEditor {
         self.rearrange_table("Sort", |table, cells| {
             let area = cells.area(table);
             let rows = (area.rows > 1).then(|| (area.row, area.row_end()));
-            table.sort(cells.focus.1, ascending, rows, desk_layout::today());
+            table.sort(cells.focus.1, ascending, rows, desk_model::table::now());
         });
     }
 
@@ -800,7 +800,7 @@ impl TextEditor {
     pub(super) fn describe_table_or_chart(&self) {
         let cells = self.selected_cells().zip(self.table_selection());
         let text = if let Some((cells, (table, area))) = cells {
-            let values = table.values(desk_layout::today());
+            let values = table.values(desk_model::table::now());
             let (r, c) = cells.focus;
             let name = cell_name(r, c);
             let shown = table.shown(&values, r, c, &self.locale()).text;
@@ -1413,7 +1413,7 @@ impl TextEditor {
     pub fn cells_text(&self) -> Option<String> {
         let (table, area) = self.table_selection()?;
         self.selected_cells()?;
-        let values = table.values(desk_layout::today());
+        let values = table.values(desk_model::table::now());
         Some(table.area_text(area, &values, &self.locale()))
     }
 

@@ -14,19 +14,23 @@
 //! model, which holds tables.
 
 mod cell;
+mod clock;
 mod conditional;
 mod copy;
 mod drag;
 mod eval;
 mod format;
+mod merges;
 mod nav;
 mod ops;
+mod stored;
 mod table;
 mod words;
 
 pub use cell::{
     Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, TextStyle, Tracked, VAlign,
 };
+pub use clock::now;
 pub use conditional::{Condition, Operand, Rule, RuleStyle};
 pub use eval::{Values, WorkScope, header_range, share_work};
 pub use format::{

@@ -291,6 +291,71 @@ fn sf13_ac2_other_programs_read_a_grid_with_named_tables() {
 }
 
 #[test]
+fn b_266_the_formulas_of_a_second_table_read_its_own_cells() {
+    let document = spreadsheet();
+    let first = document.sheets().unwrap()[0].id;
+    // The second table of the first sheet, which starts in row 47 of the
+    // grid, with formulas that read its rows.
+    let object = document.sheet_objects(first)[1].clone();
+    let formulas = ["=SUM(B1:B2)", "=$B$2*A2+ROW(B1)"];
+    let ObjectKind::Table(cells) = &object.kind else {
+        unreachable!()
+    };
+    let mut cells = desk_model::Table::clone(cells);
+    cells.type_text(1, 1, "4", &Locale::en_us());
+    for (col, formula) in formulas.iter().enumerate() {
+        cells.type_text(2, col as u32, formula, &Locale::en_us());
+    }
+    let mut document = document.clone();
+    document
+        .apply(desk_model::Op::ReplaceObject {
+            object: Object {
+                kind: ObjectKind::Table(Arc::new(cells)),
+                ..object
+            },
+        })
+        .unwrap();
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    keep("second-table.ods", &bytes);
+    let mut source = odf::read_ods_document(&bytes).unwrap();
+    let grid = &source.sheets.as_ref().unwrap()[0].grid;
+    let written: Vec<&str> = grid.rows[48].cells[..2]
+        .iter()
+        .filter_map(|c| c.formula.as_deref())
+        .collect();
+    assert_eq!(
+        written,
+        ["of:=SUM([.B47:.B48])", "of:=[.$B$48]*[.A48]+ROW([.B47])"]
+    );
+    // The prefix of the formulas is declared, or LibreOffice shows an error
+    // in place of each.
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
+    let content = std::io::read_to_string(zip.by_name("content.xml").unwrap()).unwrap();
+    assert!(content.contains(r#" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2""#));
+    // The first table starts where the grid does.
+    assert_eq!(
+        grid.rows[3].cells[1].formula.as_deref(),
+        Some("of:=SUM([.B2:.B3])")
+    );
+    // Read from the grid, as when the copy of Desk does not agree with it,
+    // they are as they were.
+    for range in &mut source.named_ranges {
+        range.desk = Some("x".to_owned());
+    }
+    let read = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let object = read.sheet_objects(read.sheets().unwrap()[0].id)[1];
+    let ObjectKind::Table(table) = &object.kind else {
+        unreachable!()
+    };
+    for (col, formula) in formulas.iter().enumerate() {
+        assert_eq!(
+            table.cell(2, col as u32).content,
+            Content::Formula((*formula).into())
+        );
+    }
+}
+
+#[test]
 fn sf13_ac3_a_sheet_of_another_program_becomes_one_table() {
     // The content of a spreadsheet as another program writes it: a used
     // area, and empty rows and cells repeated to the end of the sheet.
