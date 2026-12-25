@@ -6,6 +6,35 @@
 
 use crate::parse::{Formula, ParseError};
 
+/// The functions with another name in a file, by their names here.
+///
+/// OpenFormula keeps a prefix for those of the first spreadsheets whose
+/// name it gave to others: its FDIST gives the other side of the
+/// distribution. LibreOffice writes another prefix before those that Excel
+/// has and OpenFormula has not. And its DURATION is that of a bond, which
+/// has another name in iWork.
+const NAMES: [(&str, &str); 18] = [
+    ("BONDDURATION", "DURATION"),
+    ("BONDMDURATION", "MDURATION"),
+    // Its own rounds a number below 0 up, and FLOOR down.
+    ("CEILING", "COM.MICROSOFT.CEILING"),
+    ("CHIDIST", "LEGACY.CHIDIST"),
+    ("CHIINV", "LEGACY.CHIINV"),
+    ("CHITEST", "LEGACY.CHITEST"),
+    ("CONCAT", "COM.MICROSOFT.CONCAT"),
+    ("DURATION", "BR.COM.BRAHM.DESK.DURATION"),
+    ("FDIST", "LEGACY.FDIST"),
+    ("FINV", "LEGACY.FINV"),
+    ("FLOOR", "COM.MICROSOFT.FLOOR"),
+    ("IFS", "COM.MICROSOFT.IFS"),
+    ("MAXIFS", "COM.MICROSOFT.MAXIFS"),
+    ("MINIFS", "COM.MICROSOFT.MINIFS"),
+    ("NORMSDIST", "LEGACY.NORMSDIST"),
+    ("NORMSINV", "LEGACY.NORMSINV"),
+    ("SWITCH", "COM.MICROSOFT.SWITCH"),
+    ("TEXTJOIN", "COM.MICROSOFT.TEXTJOIN"),
+];
+
 impl Formula {
     /// The formula in OpenFormula, with the `of:` namespace prefix.
     pub fn to_odf(&self) -> String {
@@ -71,7 +100,8 @@ impl Formula {
                 // A name before a parenthesis is a function, whatever
                 // it looks like: LOG10 is also a cell.
                 '(' => {
-                    out.push_str(&token);
+                    let name = NAMES.iter().find(|n| n.0 == token);
+                    out.push_str(name.map_or(token.as_str(), |n| n.1));
                     token.clear();
                     out.push(c);
                 }
@@ -111,13 +141,21 @@ impl Formula {
                 }
                 continue;
             }
-            // A header named in quotes may hold a bracket.
+            // A header named in quotes may hold a bracket, or the name of a
+            // function.
             if in_quote {
                 out.push(c);
                 if c == '\'' {
                     in_quote = false;
                 }
                 continue;
+            }
+            if c == '(' {
+                let is_name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '_');
+                let start = out.trim_end_matches(is_name).len();
+                let name = out.split_off(start);
+                let ours = NAMES.iter().find(|n| n.1.eq_ignore_ascii_case(&name));
+                out.push_str(ours.map_or(name.as_str(), |n| n.0));
             }
             match c {
                 '"' => {
@@ -187,6 +225,36 @@ mod tests {
         // [.LOG10](100), which no reader takes (review RV, batch 2).
         let f = Formula::parse("=LOG10(100)+A1").unwrap();
         assert_eq!(f.to_odf(), "of:=LOG10(100)+[.A1]");
+        assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+    }
+
+    #[test]
+    fn t106_functions_of_excel_have_the_name_libreoffice_reads() {
+        let f = Formula::parse("=IFS(A1>1,CONCAT(\"IFS(\",B1),TRUE,)").unwrap();
+        assert_eq!(
+            f.to_odf(),
+            "of:=COM.MICROSOFT.IFS([.A1]>1;COM.MICROSOFT.CONCAT(\"IFS(\";[.B1]);TRUE;)"
+        );
+        assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+        // The FDIST of OpenFormula gives the other side.
+        let f = Formula::parse("=FDIST(1,2,3)+CHIDIST(1,2)").unwrap();
+        assert_eq!(f.to_odf(), "of:=LEGACY.FDIST(1;2;3)+LEGACY.CHIDIST(1;2)");
+        assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+        // Its CEILING rounds -1.5 to -1, and that of Excel to -2.
+        let f = Formula::parse("=CEILING(A1,-1)").unwrap();
+        assert_eq!(f.to_odf(), "of:=COM.MICROSOFT.CEILING([.A1];-1)");
+        assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+        // And its DURATION is that of a bond.
+        let f = Formula::parse_odf("of:=DURATION(1;2;3;4;1)").unwrap();
+        assert_eq!(f.to_string(), "=BONDDURATION(1,2,3,4,1)");
+        assert_eq!(f.to_odf(), "of:=DURATION(1;2;3;4;1)");
+        let f = Formula::parse("=DURATION(1)").unwrap();
+        assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+    }
+
+    #[test]
+    fn t106_a_header_named_like_a_function_keeps_its_name() {
+        let f = Formula::parse("=SUM('Duration(min)')+DURATION(1)").unwrap();
         assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
     }
 

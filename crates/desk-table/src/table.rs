@@ -1151,7 +1151,7 @@ mod tests {
         assert_eq!(added, table);
         // Rows already in order stay.
         let mut sorted = table.clone();
-        sorted.sort(0, true, None, 0.0);
+        sorted.sort(0, true, None, 0.0, &crate::Locale::en_us());
         assert_eq!(own(&sorted), [0_usize; 0]);
     }
 

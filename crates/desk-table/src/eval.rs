@@ -4,13 +4,16 @@
 //! The values of the cells, with the formulas computed (TAB-32).
 
 use std::cell::{OnceCell, RefCell};
+use std::collections::hash_map::RandomState;
 use std::collections::{HashMap, HashSet};
+use std::ops::Range;
+use std::sync::OnceLock;
 
 use desk_formula::{CellRef, Context, ErrorKind, Expr, Formula, Memo, Value};
 
 use crate::cell::{CellText, Content};
 use crate::conditional::{self, RuleStyle};
-use crate::format::{Locale, Shown};
+use crate::format::{DateStyle, Format, Locale, Negative, Shown, TimeStyle};
 use crate::table::Table;
 
 /// The values of the cells of a table, computed once.
@@ -180,8 +183,15 @@ struct Evaluator<'a, T> {
     pending: RefCell<Pending>,
     /// The formula cells being computed.
     visiting: RefCell<HashSet<(u32, u32)>>,
+    /// The formula cell being computed.
+    here: std::cell::Cell<Option<CellRef>>,
     memo: Memo,
     now: f64,
+    locale: &'a Locale,
+    /// The cells whose formula has a subtotal, once one was asked for.
+    subtotals: OnceCell<HashSet<(u32, u32)>>,
+    /// Where the numbers by chance are, once one was asked for.
+    random: std::cell::Cell<Option<u64>>,
     /// What is left of [`MAX_WORK`].
     work_left: std::cell::Cell<u64>,
 }
@@ -258,7 +268,7 @@ impl<T: CellText> Evaluator<'_, T> {
                     self.dependencies(a, out);
                 }
             }
-            Expr::Number(_) | Expr::Text(_) | Expr::Bool(_) | Expr::Error(_) => {}
+            Expr::Omitted | Expr::Number(_) | Expr::Text(_) | Expr::Bool(_) | Expr::Error(_) => {}
         }
     }
 
@@ -305,6 +315,7 @@ impl<T: CellText> Evaluator<'_, T> {
                         continue;
                     }
                     self.visiting.borrow_mut().insert((r, c));
+                    let before = self.here.replace(Some(CellRef::new(c, r)));
                     let v = match formula {
                         // With the work spent, a formula is not computed:
                         // what it refers to may not have been prepared, and
@@ -313,6 +324,7 @@ impl<T: CellText> Evaluator<'_, T> {
                         Some(f) => desk_formula::evaluate(&f, self),
                         None => Value::Error(ErrorKind::Syntax),
                     };
+                    self.here.set(before);
                     self.visiting.borrow_mut().remove(&(r, c));
                     self.computed(r, c, v);
                 }
@@ -360,6 +372,92 @@ impl<T: CellText> Evaluator<'_, T> {
 impl<T: CellText> Context for Evaluator<'_, T> {
     fn cell(&self, at: CellRef) -> &Value {
         self.value(at.row, at.col)
+    }
+
+    fn day_name(&self, weekday: usize) -> &str {
+        self.locale.words.weekdays[weekday % 7]
+    }
+
+    fn month_name(&self, month: usize) -> &str {
+        self.locale.words.months[month % 12]
+    }
+
+    fn read_date(&self, text: &str) -> Option<f64> {
+        crate::format::parse_date(text.trim(), self.locale)
+    }
+
+    fn read_number(&self, text: &str) -> Option<f64> {
+        crate::format::parse_number(text, self.locale).map(|(n, _)| n)
+    }
+
+    fn marks(&self) -> (char, char) {
+        (self.locale.decimal, self.locale.group)
+    }
+
+    fn here(&self) -> Option<CellRef> {
+        self.here.get()
+    }
+
+    fn body_rows(&self) -> Range<u32> {
+        self.table.header_rows()..self.table.rows() - self.table.footer_rows()
+    }
+
+    fn body_cols(&self) -> Range<u32> {
+        self.table.header_cols()..self.table.cols()
+    }
+
+    fn write_date(&self, date: f64) -> String {
+        let format = Format::DateTime {
+            date: DateStyle::Short,
+            time: if date.fract() == 0.0 {
+                TimeStyle::None
+            } else {
+                TimeStyle::Short
+            },
+        };
+        format.show(&Value::Date(date), self.locale).text
+    }
+
+    fn random(&self) -> f64 {
+        // By the cells of the table and a key of this run: the same until
+        // a cell changes, whatever draws or saves the table.
+        static KEYS: OnceLock<RandomState> = OnceLock::new();
+        let state = self
+            .random
+            .get()
+            .unwrap_or_else(|| self.table.fingerprint(KEYS.get_or_init(RandomState::new)));
+        self.random
+            .set(Some(state.wrapping_add(0x9E37_79B9_7F4A_7C15)));
+        // The SplitMix64 generator, and the 53 bits that a number holds.
+        let mut n = state;
+        n = (n ^ (n >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        n = (n ^ (n >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        ((n ^ (n >> 31)) >> 11) as f64 / (1_u64 << 53) as f64
+    }
+
+    fn in_subtotal(&self, at: CellRef, _visible: bool) -> bool {
+        // TODO(B-122): leave the hidden rows out once rows hide.
+        let subtotals = self.subtotals.get_or_init(|| {
+            let has_one = |at: &(u32, u32)| {
+                let content = &self.table.cell(at.0, at.1).content;
+                matches!(content, Content::Formula(f) if f.to_uppercase().contains("SUBTOTAL("))
+            };
+            let rows = 0..self.table.rows();
+            let cells = rows.flat_map(|r| (0..self.table.cols()).map(move |c| (r, c)));
+            cells.filter(has_one).collect()
+        });
+        !subtotals.contains(&(at.row, at.col))
+    }
+
+    fn money(&self, amount: f64, decimals: u8) -> String {
+        let format = Format::Currency {
+            symbol: self.locale.currency.clone(),
+            decimals,
+            thousands: true,
+            negative: Negative::Parentheses,
+            accounting: false,
+        };
+        format.show(&Value::Number(amount), self.locale).text
     }
 
     fn memo(&self) -> Option<&Memo> {
@@ -432,8 +530,9 @@ pub fn header_range<T: CellText>(table: &Table<T>, name: &str) -> Option<(CellRe
 
 impl<T: CellText> Table<T> {
     /// The values of all the cells, with the formulas computed; `now` is
-    /// the date and time for TODAY and NOW, in days from 30 December 1899.
-    pub fn values(&self, now: f64) -> Values {
+    /// the date and time for TODAY and NOW, in days from 30 December 1899,
+    /// and `locale` how formulas read and write dates and money.
+    pub fn values(&self, now: f64, locale: &Locale) -> Values {
         let shared = SHARED_WORK.with(|w| {
             w.borrow_mut().as_mut().map(|w| {
                 let now = *w.now.get_or_insert(now);
@@ -441,14 +540,14 @@ impl<T: CellText> Table<T> {
             })
         });
         let Some((left, now, key)) = shared else {
-            return self.values_within(now, MAX_WORK);
+            return self.values_within(now, locale, MAX_WORK);
         };
         let done =
             SHARED_WORK.with(|w| w.borrow().as_ref().and_then(|w| w.done.get(&key).cloned()));
         if let Some(values) = done {
             return values;
         }
-        let (values, spent) = self.values_spent(now, MAX_WORK.min(left));
+        let (values, spent) = self.values_spent(now, locale, MAX_WORK.min(left));
         SHARED_WORK.with(|w| {
             if let Some(w) = w.borrow_mut().as_mut() {
                 w.left = w.left.saturating_sub(spent);
@@ -475,19 +574,23 @@ impl<T: CellText> Table<T> {
     }
 
     /// [`Table::values`] with `work` for the formulas to do.
-    fn values_within(&self, now: f64, work: u64) -> Values {
-        self.values_spent(now, work).0
+    fn values_within(&self, now: f64, locale: &Locale, work: u64) -> Values {
+        self.values_spent(now, locale, work).0
     }
 
     /// [`Table::values_within`], with the work spent.
-    fn values_spent(&self, now: f64, work: u64) -> (Values, u64) {
+    fn values_spent(&self, now: f64, locale: &Locale, work: u64) -> (Values, u64) {
         let eval = Evaluator {
             table: self,
             values: vec![OnceCell::new(); self.rows() as usize * self.cols() as usize],
             pending: RefCell::new(Pending::new(self)),
             visiting: RefCell::default(),
+            here: std::cell::Cell::new(None),
             memo: Memo::default(),
             now,
+            locale,
+            subtotals: OnceCell::new(),
+            random: std::cell::Cell::new(None),
             work_left: std::cell::Cell::new(work),
         };
         for r in 0..self.rows() {
@@ -563,7 +666,7 @@ mod tests {
         t.type_text(3, 2, "=C4+1", &en);
         t.set_footer_rows(1).unwrap();
         t.type_text(1, 2, "=B2*TODAY()", &en);
-        let v = t.values(2.0);
+        let v = t.values(2.0, &Locale::en_us());
         assert_eq!(v.get(3, 1), &Value::Number(15.0));
         assert_eq!(v.get(3, 2), &Value::Error(ErrorKind::Circular));
         assert_eq!(v.get(1, 2), &Value::Number(20.0));
@@ -580,11 +683,11 @@ mod tests {
             // would read them once for all.
             t.type_text(r, 1, "=SUMSQ(A1:A65535)", &en);
         }
-        let v = t.values_within(0.0, 1 << 20);
+        let v = t.values_within(0.0, &Locale::en_us(), 1 << 20);
         assert_eq!(v.get(0, 1), &Value::Number(40.0));
         assert_eq!(v.get(39, 1), &Value::Error(ErrorKind::Value));
         // A table of the size people make is far from the limit.
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert_eq!(v.get(39, 1), &Value::Number(40.0));
     }
 
@@ -610,7 +713,7 @@ mod tests {
         }
         // An error is in the totals from its row on.
         t.type_text(rows - 2, 0, "=1/0", &en);
-        let v = t.values_within(0.0, 1 << 20);
+        let v = t.values_within(0.0, &Locale::en_us(), 1 << 20);
         assert_eq!(v.get(0, 1), &Value::Number(2.0));
         assert_eq!(v.get(9_999, 1), &Value::Number(20_000.0));
         assert_eq!(v.get(9_999, 2), &Value::Number(19_998.0 + 10_000.0));
@@ -633,7 +736,7 @@ mod tests {
             t.type_text(r, 0, "0.1", &en);
             t.type_text(r, 1, &format!("=SUM(A{}:A$20000)", r + 1), &en);
         }
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         for (r, total) in [
             (0, 2_000.0),
             (1, 1_999.9),
@@ -671,7 +774,7 @@ mod tests {
                 t.type_text(r, c as u32 + 2, formula, &en);
             }
         }
-        let v = t.values_within(0.0, 1 << 22);
+        let v = t.values_within(0.0, &Locale::en_us(), 1 << 22);
         for r in [0, 1, 2_500, rows - 1] {
             let first = f64::from(r / 2 * 2 + 1);
             let row: Vec<_> = (2..7).map(|c| v.get(r, c).clone()).collect();
@@ -699,7 +802,7 @@ mod tests {
             for r in 0..3 {
                 t.type_text(r, 4, formula, &en);
             }
-            let v = t.values(0.0);
+            let v = t.values(0.0, &Locale::en_us());
             assert_eq!(v.get(0, 4), v.get(1, 4), "{formula}");
             assert_eq!(v.get(0, 4), v.get(2, 4), "{formula}");
             v.get(0, 4).clone()
@@ -738,7 +841,7 @@ mod tests {
             // From the longest to the shortest.
             t.type_text(r, 1, &format!("=SUM(A$1:A{})", 4 - r), &en);
         }
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         let totals: Vec<_> = (0..4).map(|r| v.get(r, 1).clone()).collect();
         assert_eq!(totals, [10.0, 6.0, 3.0, 1.0].map(Value::Number));
     }
@@ -764,19 +867,22 @@ mod tests {
             });
             // A scope opened inside shares the same budget.
             let _inner = share_work();
-            let first = one.values(0.0);
+            let first = one.values(0.0, &Locale::en_us());
             assert_eq!(first.get(11, 1), &Value::Number(12.0));
             // The same table again, as a layout does, takes no more work.
-            assert_eq!(one.values(0.0), first);
-            assert_eq!(one.clone().values(0.0), first);
+            assert_eq!(one.values(0.0, &Locale::en_us()), first);
+            assert_eq!(one.clone().values(0.0, &Locale::en_us()), first);
             // A second later, as a layout asks again, too.
-            assert_eq!(one.values(1.0 / 86_400.0), first);
-            let second = two.values(0.0);
+            assert_eq!(one.values(1.0 / 86_400.0, &Locale::en_us()), first);
+            let second = two.values(0.0, &Locale::en_us());
             assert_eq!(second.get(11, 1), &Value::Error(ErrorKind::Value));
         }
         // Out of the scope, each table has its own work again.
         assert!(SHARED_WORK.with(|w| w.borrow().is_none()));
-        assert_eq!(two.values(0.0).get(11, 1), &Value::Number(48.0));
+        assert_eq!(
+            two.values(0.0, &Locale::en_us()).get(11, 1),
+            &Value::Number(48.0)
+        );
     }
 
     #[test]
@@ -791,7 +897,7 @@ mod tests {
             t.type_text(r, 1, &format!("=COUNTIF($A$1:$A$1000,A{row})"), &en);
             t.type_text(r, 2, &format!("=MATCH(A{row},$A$1:$A$1000,0)"), &en);
         }
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert_eq!(v.get(999, 1), &Value::Number(1.0));
         assert_eq!(v.get(999, 2), &Value::Number(1000.0));
         // Approximate lookups compare each long text, and spend it.
@@ -800,7 +906,7 @@ mod tests {
             t.type_text(r, 0, &format!("x{r:0>2999}"), &en);
             t.type_text(r, 1, "=MATCH($A$100,$A$1:$A$100,1)", &en);
         }
-        let v = t.values_within(0.0, 1 << 22);
+        let v = t.values_within(0.0, &Locale::en_us(), 1 << 22);
         assert_eq!(v.get(0, 1), &Value::Number(100.0));
         // Reading the range alone would leave work for all of them.
         assert_eq!(v.get(7, 1), &Value::Error(ErrorKind::Value));
@@ -821,7 +927,7 @@ mod tests {
             },
         };
         t.cell_mut(0, 1).rules = std::sync::Arc::from(vec![rule; 10]);
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert_eq!(t.rule_style(&v, 0, 1).bold, Some(true));
         let _scope = share_work();
         assert_eq!(t.rule_style(&v, 0, 1).bold, Some(true));
@@ -849,7 +955,7 @@ mod tests {
             t.type_text(r, 0, "=$A$1", &en);
         }
         t.type_text(199, 1, "=1+1", &en);
-        let v = t.values_within(0.0, 1 << 20);
+        let v = t.values_within(0.0, &Locale::en_us(), 1 << 20);
         assert!(matches!(v.get(1, 0), Value::Text(_)));
         assert_eq!(v.get(199, 0), &Value::Error(ErrorKind::Value));
         // A text copied and refused spends the rest, so the formulas after
@@ -867,7 +973,7 @@ mod tests {
         t.type_text(1, 1, "=A1*3", &en);
         // Larger than the work left, but not than the limit of a range.
         t.type_text(2, 1, "=SUM(A1:A60000)", &en);
-        let v = t.values_within(0.0, 1_000);
+        let v = t.values_within(0.0, &Locale::en_us(), 1_000);
         assert_eq!(v.get(0, 1), &Value::Error(ErrorKind::Reference));
         assert_eq!(v.get(2, 1), &Value::Error(ErrorKind::Value));
         assert_eq!(v.get(1, 1), &Value::Number(6.0));
@@ -879,7 +985,7 @@ mod tests {
         let mut t: Table<String> = Table::new(3, 1);
         t.type_text(1, 0, "=ROW(A2)-1", &en);
         t.type_text(2, 0, "=ROWS(A1:A3)+COLUMN(A3)", &en);
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert_eq!(v.get(1, 0), &Value::Number(1.0));
         assert_eq!(v.get(2, 0), &Value::Number(4.0));
     }
@@ -895,7 +1001,7 @@ mod tests {
         }
         t.type_text(0, 1, "=SUBSTITUTE(A1,\"a\",A1)", &en);
         t.type_text(1, 1, "=CONCATENATE(A1,A1)", &en);
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert!(matches!(v.get(0, 0), Value::Text(s) if s.len() == 20_000));
         assert_eq!(v.get(1, 0), &Value::Error(ErrorKind::Value));
         assert_eq!(v.get(29, 0), &Value::Error(ErrorKind::Value));
@@ -906,7 +1012,7 @@ mod tests {
         for r in 0..100 {
             t.type_text(r, 0, "=REPT(\"a\",30000)", &en);
         }
-        let v = t.values_within(0.0, 1 << 20);
+        let v = t.values_within(0.0, &Locale::en_us(), 1 << 20);
         assert!(matches!(v.get(0, 0), Value::Text(_)));
         assert_eq!(v.get(99, 0), &Value::Error(ErrorKind::Value));
     }
@@ -920,7 +1026,10 @@ mod tests {
         t.type_text(0, 0, "1", &en);
         let sum = format!("=A1{}", "+A1".repeat(1_020));
         t.type_text(1, 0, &sum, &en);
-        assert_eq!(t.values(0.0).get(1, 0), &Value::Number(1_021.0));
+        assert_eq!(
+            t.values(0.0, &Locale::en_us()).get(1, 0),
+            &Value::Number(1_021.0)
+        );
         t.insert_rows(0, 1).unwrap();
         assert!(t.source_text(2, 0, &en).starts_with("=A2+A2"));
     }
@@ -936,11 +1045,11 @@ mod tests {
             t.type_text(r, 0, &format!("=A{}+1", r + 2), &en);
         }
         t.type_text(n - 1, 0, "1", &en);
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert_eq!(v.get(0, 0), &Value::Number(f64::from(n)));
         // A chain that closes on itself is circular in every cell.
         t.type_text(n - 1, 0, "=A1", &en);
-        let v = t.values(0.0);
+        let v = t.values(0.0, &Locale::en_us());
         assert_eq!(v.get(0, 0), &Value::Error(ErrorKind::Circular));
         assert_eq!(v.get(n - 1, 0), &Value::Error(ErrorKind::Circular));
     }

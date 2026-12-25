@@ -332,6 +332,8 @@ fn b_266_the_formulas_of_a_second_table_read_its_own_cells() {
     let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
     let content = std::io::read_to_string(zip.by_name("content.xml").unwrap()).unwrap();
     assert!(content.contains(r#" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2""#));
+    // It compares texts as Desk does only when the file says so (T106).
+    assert!(content.contains(r#" table:use-wildcards="true""#));
     // The first table starts where the grid does.
     assert_eq!(
         grid.rows[3].cells[1].formula.as_deref(),

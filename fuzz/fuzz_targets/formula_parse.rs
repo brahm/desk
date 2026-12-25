@@ -28,5 +28,5 @@ fuzz_target!(|data: &[u8]| {
     table.type_text(1, 0, "2,5", &pt);
     table.type_text(2, 0, "=A2*2", &pt);
     table.type_text(1, 1, &text, &pt);
-    let _ = table.values(45_000.0);
+    let _ = table.values(45_000.0, &pt);
 });

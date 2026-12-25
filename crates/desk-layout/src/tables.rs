@@ -296,7 +296,7 @@ pub fn lay_out_table(
     locale: &Locale,
     now: f64,
 ) -> TableLayout {
-    let values = table.values(now);
+    let values = table.values(now, locale);
     let pad = table.style.padding as f32 / 1000.0;
     let mut cols = vec![0.0f32];
     for c in 0..table.cols() {
