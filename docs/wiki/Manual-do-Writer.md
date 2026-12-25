@@ -193,7 +193,7 @@ Em qualquer documento, um objeto levado para o layout da seção, como um logoti
 
 ### Marcadores e links
 
-Um marcador dá nome a um lugar do documento. Adicione um com *Inserir › Marcador*; a aba *Marcadores* lista todos. *Inserir › Link* transforma o texto ou o objeto selecionado num link para uma página da web, um e-mail, um telefone, outro documento, um marcador ou, num documento de layout de página, uma página.
+Um marcador dá nome a um lugar do documento. Adicione um com *Inserir › Marcador*; a aba *Marcadores* lista todos. *Inserir › Link* transforma o texto ou o objeto selecionado num link para uma página da web, um e-mail, um telefone, outro documento, um marcador ou, num documento de layout de página, uma página. Um objeto com link mostra uma seta redonda no canto inferior direito. Clique nela para ver ou mudar o link, ou para abri-lo.
 
 ## Revisar e corrigir
 

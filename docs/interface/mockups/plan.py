@@ -1224,6 +1224,7 @@ OBJECT_SCENES = [
     ('object-points', 'the points of a shape', dict(context='shape', shows='points', mode_bar='points')),
     ('object-thread', 'linked text boxes', dict(context='shape', shows='thread')),
     ('object-pen', 'the pen', dict(context='shape', shows='pen', mode_bar='pen')),
+    ('object-link', 'an object with a link', dict(context='shape', shows='link')),
 ]
 READY = [('fills', 'ready fills', 'shape', 'insp.ready-fills'), ('strokes', 'ready strokes', 'shape', 'insp.ready-strokes'),
          ('shadows', 'ready shadows', 'shape', 'insp.ready-shadows'), ('frames', 'frames', 'effects', 'insp.frames'),

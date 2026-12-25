@@ -76,9 +76,15 @@ NS-1740), read on 17 December 2026, the Add Link menu of Keynote 16.0
 - AC-14. Add Link is off with only a cursor in the text, and over text
   with a merge field.
 
-A click on a link opens it, and does not open the popover that iWork opens
-first (D-030). An object with a link has no badge on the page, which no
-approved mockup draws.
+- AC-36. An object with a link has a badge, a round arrow inside its lower
+  right corner, in the place where Numbers 16.0 has it (NS-1734) and as
+  mockup 249 of the Writer draws it. It turns with the object, and an object
+  inside a group has it too. A click on it selects the object and opens the
+  popover of the link. The badge is no part of the document: print, PDF and
+  the files do not have it, and it hides while the object is dragged.
+
+A click on a link of the text opens it, and does not open the popover that
+iWork opens first (D-030).
 
 ## Links in cells (T093)
 

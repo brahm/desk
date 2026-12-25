@@ -506,6 +506,7 @@ impl TextEditor {
         self.view.set_mask_mark(mask);
         self.show_reference_tabs();
         self.show_threads();
+        self.show_link_badges();
         self.show_pins();
     }
 

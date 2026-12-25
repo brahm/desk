@@ -52,6 +52,7 @@ mod guides;
 mod handles;
 mod keyboard;
 mod letters;
+mod link_badges;
 mod links;
 mod list_items;
 mod mask;

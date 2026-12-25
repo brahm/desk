@@ -5,8 +5,9 @@ Slides. The maker approved them on 17 December 2026 (D-064), and the dark
 style, high contrast and the submenus of the main menu on 22 December
 (D-106), with the panes of every kind of object (D-112), and the text and
 its styles (D-157), the bar of the pen and the comment on a sheet or a
-slide itself (D-170) on 24 December. They are the visual reference of what
-phases C1 to C6 and the phases of each app build.*
+slide itself (D-170) on 24 December, and the badge of an object with a link
+(D-204) on 25 December. They are the visual reference of what phases C1 to
+C6 and the phases of each app build.*
 
 The plan of 17 December builds once every function that two or three apps
 share (D-058). These mockups draw the window that way: one shell, and a
