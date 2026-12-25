@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Keep the look of text typed over other text (B-125) (#617)
+
+##### What this changes
+
+Two faults of the text are fixed, in the three apps.
+
+- Text typed or pasted over a selection has the look of the first letter it replaces. Before, a bold word typed over came out plain. The look of Set as Default Text Box Appearance was lost the same way.
+- Text typed after the mark of a footnote is on the line. Before, it came out raised.
+- The Fonts popover goes away before the row it hangs on when a window closes. GTK warned about it.
+
+New tests prove what the panes already gave: the color and the fills of the letters, their capitals, baseline, spacing and ligatures, and the drop cap. They run on a page, a sheet and a slide.
+
+##### Inventory rows and decisions
+
+- T012, T134, T135, T136, T137 and T143 of Desk Tables are done. So are S066, S068, S069, S070, S072 and S087 of Desk Slides.
+- B-296 is closed: every control that the mockups of the text draw is in the panes.
+- 72 rows of the surveys of Numbers and Keynote were compared again.
+- `docs/specs/B-125-text-panes.md` has AC-28.
+
+##### Decisions assumed
+
+- D-184: text typed over a selection takes the look of the first letter it replaces, and a link replaced whole goes with its text. No reading in Pages 16.0 showed it yet.
+
+##### How it was tested
+
+- Three tests failed first: two for the text typed over other text, and one for the text beside the mark of a note.
+- The interface test of Desk Tables runs Ctrl+B and the alignments on cells, and opens the Colors and Fonts popovers. It failed first on the popover left behind.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app. So do the 13 interface tests and the 60 scenarios of the Writer.
+
+##### Risk of merging
+
+Low to medium. Every text typed over a selection goes through the changed code, tracked changes too, and a test covers them.
+
+##### Left undone
+
+- The keys and commands of the size of the font, the spacing, the baseline and Justify stay in B-125, part 9 of C3.
+- The same looks for the text of a cell stay in B-324, in C4. It now names the commands Fonts and Colors with a cell selected.
+
+##### Records updated
+
+The specification, the surveys, the inventory, the backlog, D-184, and the records of the pull request before.
+
 #### Format the selected cells with the keys of the text (T140, T133) (#616)
 
 ##### What this changes
