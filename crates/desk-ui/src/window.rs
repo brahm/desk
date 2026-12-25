@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 124] = [
+const DOCUMENT_ACTIONS: [&str; 123] = [
     "outline",
     "screen-view",
     "text-size",
@@ -488,7 +488,6 @@ const DOCUMENT_ACTIONS: [&str; 124] = [
     "use-selection-for-replace",
     "jump-to-selection",
     "search",
-    "recent-search",
     "look-up-dictionary",
     "look-up-web",
     "look-up-wikipedia",
@@ -1765,6 +1764,7 @@ impl DocumentWindow {
         let weak = Rc::downgrade(self);
         editor.connect_selection_changed(move || {
             if let Some(this) = weak.upgrade() {
+                this.find.show_place();
                 this.apply_rules();
                 this.show_format();
                 this.show_count();
@@ -5085,6 +5085,7 @@ impl DocumentWindow {
     /// bubble while the sidebar lists the results of the search.
     fn show_found(&self, found: &Match) {
         self.leave_light_table();
+        self.find.show_place();
         match found {
             Match::Notes { range, .. } => self.show_found_notes(range),
             Match::Comment { id, .. } => {
@@ -5576,17 +5577,6 @@ impl DocumentWindow {
             });
             self.actions.add_action(&action);
         }
-
-        let recent = gio::SimpleAction::new("recent-search", Some(glib::VariantTy::STRING));
-        let weak = Rc::downgrade(self);
-        recent.connect_activate(move |_, parameter| {
-            if let (Some(this), Some(text)) =
-                (weak.upgrade(), parameter.and_then(|p| p.get::<String>()))
-            {
-                this.search_sidebar.search_for(&text);
-            }
-        });
-        self.actions.add_action(&recent);
     }
 
     /// Spelling and proofreading (TXT-10, TXT-11).

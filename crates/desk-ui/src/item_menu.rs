@@ -63,7 +63,14 @@ pub(crate) fn open(item: &impl IsA<gtk::Widget>, menu: &gio::Menu, at: Option<(f
         let menu = menu.clone();
         glib::idle_add_local_once(move || menu.unparent());
     });
-    menu.popup();
+    // GTK puts the lines between the sections of a new menu in at its next
+    // idle time, and a menu that is open already does not grow for them.
+    let menu = menu.downgrade();
+    glib::idle_add_local_once(move || {
+        if let Some(menu) = menu.upgrade().filter(|menu| menu.parent().is_some()) {
+            menu.popup();
+        }
+    });
 }
 
 #[cfg(test)]

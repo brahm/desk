@@ -64,7 +64,7 @@ impl CellSelection {
 }
 
 /// The name of a cell, as "B2".
-fn cell_name(row: u32, col: u32) -> String {
+pub(super) fn cell_name(row: u32, col: u32) -> String {
     format!("{}{}", CellRef::column_name(col), row + 1)
 }
 

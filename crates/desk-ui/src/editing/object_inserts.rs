@@ -341,6 +341,9 @@ impl TextEditor {
         if self.under_cursor().is_some() {
             self.show_object(id);
         }
+        // What is typed next is for it, and not for the field that had the
+        // keyboard, such as the presenter notes.
+        self.focus();
     }
 
     /// The page of the line of the text that has the cursor, and the bottom

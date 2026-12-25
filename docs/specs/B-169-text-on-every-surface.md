@@ -136,6 +136,19 @@ The reference is the guides of
 - AC-23. Use Selection for Find and for Replace take the selected text, or
   what the selected cell shows. Jump to Selection scrolls to the text, the
   object or the cell that is selected.
+- AC-24. The bar is that of mockups 70 and 71. The count says which match
+  is selected and how many there are, "2 of 7", or how many there are when
+  none is, "7 found". The menu of the gear has Find, Find & Replace, Match
+  Case, Whole Words, Insert Tab, Insert Line Break and Show All Results in
+  the Sidebar. The magnifier opens the last ten searches, with Clear Recent
+  Searches at the end, and the context menu of the field has them too.
+- AC-25. The Search Results are those of mockups 53 and 54. They open with
+  the search of the bar. Each page, sheet or slide with a match heads its
+  own. A row has the words around the match, and under them what comes
+  next in the text, or the cell, the presenter notes or the comment that
+  the match is in. A search with no match says No Results.
+- AC-26. A new object takes the keyboard, so what is typed next goes in it
+  and not in the field that had the keyboard, such as the presenter notes.
 
 ## Not known
 
@@ -147,6 +160,9 @@ Slideshow, which Keynote '09 has (B-160, D-173).
 
 What Add Link does in Numbers 16.0 with a whole cell selected, and what a
 click on a link in a cell does there, were not read either (D-174).
+
+The title of a chart, which mockup 53 lists, comes with the text of
+charts (B-318, C5).
 
 The guides do not say whether Replace changes a comment. Whether the name
 of a table is found, and in which order iWork 16.0 goes through the objects

@@ -883,7 +883,7 @@ KS-0846	Set Password	Password, Verify, Password Hint (Recommended), Cancel and S
 KS-0847	Set Password	Open with Touch ID	-	NA	S028	-	-	-	n/a	rule	-	Touch ID of Apple (D-005)
 KS-0848	Save Theme	The question Create a custom Keynote theme?, with Add to Theme Chooser, Save… and Cancel	-	In	KDOC-10 S022	mapped	S1	-	planned	rule	-	-
 KS-0849	Add Web Video	A field for the address of a video of YouTube or Vimeo, with Cancel and Insert	-	Out	S119	-	-	-	out	rule	-	An online service (D-004)
-KS-0850	Find & Replace	A floating panel with a gear menu (Find, or Find & Replace; Whole Words; Match Case), the field and the arrows of previous and next	Cmd-F	In	KTXT-11 S163	mapped	C3	The bar under the header bar: the field, Previous, Next, Show Replace, Advanced	by decision	rule	-	A search bar of the window, as GNOME has it (D-022)
+KS-0850	Find & Replace	A floating panel with a gear menu (Find, or Find & Replace; Whole Words; Match Case), the field and the arrows of previous and next	Cmd-F	In	KTXT-11 S163	mapped	C3	The bar under the header bar: the field, the count, Previous, Next, Find Options	by decision	rule	-	A search bar of the window, as GNOME has it (D-022)
 KS-0851	Guide: basics	Welcome; Keyboard shortcut symbols; Copyright	-	NA	-	-	-	-	n/a	rule	-	Pages of the guide with no feature
 KS-0852	Guide: basics	What's new	-	In	KINT-18 S001	mapped	B1	-	absent	code	B-154	The list of 16.0: the Keynote Interchange Format for everyone, and the assistant, the external agents, the premium themes and the premium videos for subscribers; each has its row in this survey. Desk Slides has no guide yet
 KS-0853	Guide: basics	Get started with Keynote	-	In	KINT-01 KINT-05 S017	mapped	C1	-	planned	rule	-	-

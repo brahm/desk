@@ -373,7 +373,7 @@ fn gnm_09_dialogs_are_found_in_the_source() {
     };
     // The buttons of Save Changes?, the find bar and the drawing bar.
     assert!(has(&["_Discard", "_Save", "_Cancel"]), "{found:?}");
-    assert!(has(&["Replace _All", "_Replace", "Replace & _Find"]));
+    assert!(has(&["Replace _All", "_Replace", "Replace and _Find"]));
     assert!(has(&["_Pen", "C_rayon"]));
 }
 

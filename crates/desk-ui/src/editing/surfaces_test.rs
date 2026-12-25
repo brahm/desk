@@ -1284,6 +1284,95 @@ fn t173_s163_a_search_goes_through_all_that_a_surface_shows() {
     });
 }
 
+/// T173, S163 (B-169 AC-24, AC-25): the bar says which match is selected,
+/// and the sidebar lists them under their page, sheet or slide.
+#[test]
+fn t173_s163_the_bar_counts_and_the_sidebar_lists_the_matches() {
+    crate::with_gtk(|| {
+        let _ = adw::init();
+        on_every_surface(|editor, surface| {
+            let (text, _) = grouped(editor);
+            editor.edit_text_box(text, 0, None);
+            editor.select_all();
+            editor.replace_selection("Typing", "Brown rice");
+            editor.leave_story(None);
+            editor.insert_table();
+            let table = last(editor);
+            editor.select_cell(table, (0, 0));
+            editor.change_table("Typing", |table, _| {
+                table.type_text(1, 1, "rice", &desk_model::table::Locale::en_us());
+                table.name = "Food".into();
+                table.options.show_name = true;
+            });
+            editor.add_comment_on(CommentTarget::Object(table), "Ana", "Which rice?");
+            if editor.document().is_presentation() {
+                editor.set_slide_notes(0, "Rice.");
+            }
+            editor.select_objects(Vec::new());
+            let search = std::rc::Rc::new(crate::find::Search::default());
+            *search.query.borrow_mut() = desk_model::Query::new("rice");
+            let of = || {
+                let editor = editor.clone();
+                let of: crate::formatting::EditorOf =
+                    std::rc::Rc::new(move || Some(editor.clone()));
+                of
+            };
+            let bar = crate::find::FindWindow::new(of(), search.clone());
+            bar.present();
+            let slides = usize::from(editor.document().is_presentation());
+            let all = 3 + slides;
+            assert_eq!(bar.said(), format!("{all} found"), "on a {surface}");
+            assert!(crate::find::find_next(editor, &search, false));
+            assert!(crate::find::find_next(editor, &search, false));
+            bar.show_place();
+            assert_eq!(bar.said(), format!("2 of {all}"), "on a {surface}");
+            editor.select_objects(Vec::new());
+            bar.show_place();
+            assert_eq!(bar.said(), format!("{all} found"), "on a {surface}");
+            // The sidebar opens with the search of the bar.
+            let sidebar = crate::find::SearchSidebar::new(of(), search);
+            sidebar.set_shown(true);
+            let mut expected = vec![
+                vec![editor.page_name(0), "Brown rice".into()],
+                vec!["rice".into(), "Table “Food”, cell B2".into()],
+            ];
+            if slides > 0 {
+                expected.push(vec!["Rice.".into(), "Presenter Notes".into()]);
+            }
+            expected.push(vec!["Which rice?".into(), "Comment by Ana".into()]);
+            assert_eq!(sidebar.listed(), expected, "on a {surface}");
+            sidebar.choose(1);
+            assert_eq!(editor.selected_cells().map(|c| c.focus), Some((1, 1)));
+        });
+    });
+}
+
+/// B-169 AC-26: a new object takes the keyboard, so that what is typed next
+/// goes in it and not in the field that had it, such as the presenter notes.
+#[test]
+fn b169_a_new_object_takes_the_keyboard() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            use gtk::prelude::*;
+            let field = gtk::Entry::new();
+            let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
+            content.append(&field);
+            content.append(editor.view.widget());
+            let window = gtk::Window::builder().child(&content).build();
+            window.present();
+            field.grab_focus();
+            editor.insert_shape(NewShape::TextBox);
+            let focus = GtkWindowExt::focus(&window);
+            assert!(
+                focus.is_some_and(|w| w == *editor.view.area().upcast_ref::<gtk::Widget>()),
+                "on a {surface}"
+            );
+            content.remove(editor.view.widget());
+            window.destroy();
+        });
+    });
+}
+
 /// B-169 AC-5: a guess of the spelling takes the place of the word in the
 /// text of an object, and not in the body.
 #[test]
