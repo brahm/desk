@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Draw the find bar and the results as in the mockups (T173, S163) (#606)
+
+##### What this changes
+
+- The find bar looks like mockups 70 and 71 in the three apps. It has the field, the count, the two arrows, the gear and the close button, and a second row for the replacement.
+- The count says which match is selected, as in "2 of 7". With none selected it says "7 found".
+- The menu of the gear has Find, Find & Replace, Match Case, Whole Words, Insert Tab, Insert Line Break and Show All Results in the Sidebar.
+- The magnifier of the field opens the last ten searches, with Clear Recent Searches at the end. It is where iWork 16.0 has them.
+- The Search Results look like mockups 53 and 54. Each page, sheet or slide heads its matches. A row has the words around the match, and what comes next or the place it is in.
+- The sidebar opens with the search of the bar, and says No Results when there is none.
+- A new object takes the keyboard. Before, what was typed after inserting a text box could go to the presenter notes.
+- The menu of a thread of text boxes, and the others that open from an item, show whole. Their last row was cut.
+
+##### Inventory rows and decisions
+
+- T173 and S163 are Done.
+- PS-2019 and NS-1223 now match iWork. PS-0704, PS-2017, PS-2018, NS-1220 and KS-0850 name the new controls.
+- The specification has AC-24 to AC-26.
+
+##### Decisions assumed
+
+- D-176: the find bar and the results follow the approved mockups. Insert Tab, Insert Line Break and the last searches stay, though no mockup draws them. The names of the options stay as in the other panes. The screen reader says how many results there are, and the sidebar does not draw it.
+
+##### How it was tested
+
+- A test on a page, a sheet and a slide checks the count, the headings and the rows of the results.
+- Another checks that a new object takes the keyboard. It failed before the fix.
+- The bar, its two menus and the sidebar were seen on the screen in Desk Slides and Desk Tables, beside the mockups.
+- The unit and widget tests of desk-ui pass, and so do the interface tests.
+
+##### Risk of merging
+
+- Low. The bar and the sidebar draw the search of the change before this one.
+
+##### Left undone
+
+- The title of a chart, which mockup 53 lists among the results, moves to C5 with the text of charts (B-318).
+
+##### Records updated
+
+- The specification, the decisions, the backlog, the surveys, the inventory, the manual of Desk Writer and the translations.
+
 #### Find and replace in cells, notes and comments (T173, S163) (#605)
 
 ##### What this changes
