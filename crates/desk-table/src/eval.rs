@@ -872,7 +872,7 @@ impl<T: CellText> Context for Evaluator<'_, T> {
     }
 
     fn in_subtotal(&self, at: CellRef, _visible: bool) -> bool {
-        // TODO(B-122): leave the hidden rows out once rows hide.
+        // TODO(B-351): leave the hidden rows out once rows hide.
         let Some((part, col)) = self.part(at.col) else {
             return true;
         };

@@ -20,9 +20,10 @@ TAB-08, TAB-17, NTAB-14, NCEL-01, NCEL-02 and KTAB-05 of the matrices of iWork
 
 ### Through the cells
 
-- AC-3. Tab in the last column adds a column on a sheet. On a page and on a slide
-  it goes to the next row, and in the last cell it adds a row. The row Tab in the
-  Last Cell of the Table tab changes this for a table.
+- AC-3. Tab goes to the next cell and Shift+Tab to the one before. Tab in the last
+  column adds a column on a sheet. On a page and on a slide it goes to the next
+  row, and in the last cell it adds a row. The row Tab in the Last Cell of the
+  Table tab changes this for a table.
 - AC-4. Return in the last row adds a row and goes to the cell of it in the same
   column. With a footer, the new row stands over it.
 - AC-5. Return after Tab goes to the row below, in the column where Tab started.
