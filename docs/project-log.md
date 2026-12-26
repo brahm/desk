@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Fix what the audit of phase C3 found (#638)
+
+##### What this changes
+
+The code audit of phase C3, with the three defects that it found and fixed.
+
+- A table takes the width and the height that the Arrange tab gives it, and grows and shrinks with its group. Before, its frame changed and the table did not, and the next save lost the frame.
+- What floats on a page shows over an object in the line of the text. Before, that object covered the text boxes that float there and pushed their text aside, and a file opened again looked different.
+- Inline does nothing to an object inside a group. Before, it left a mark in the text with no object.
+- The test of random actions now writes in objects, makes lists, and changes the styles, the columns, the direction and the look of the text.
+- The interface test of Desk Slides writes, formats, copies, flips, aligns and groups on a slide with the app open, and then reads the saved file.
+
+##### Inventory rows and decisions
+
+- B-002, B-125 and B-169 close. The specification of the Arrange tab has two new criteria, AC-47 and AC-48.
+- `docs/audits/2026-12-25.md` is the report of the audit.
+
+##### Decisions assumed
+
+- D-201: an object in the line of the text belongs to the text, so what floats shows over it, and it takes no room from the text of a box that floats. What Pages does was not read.
+
+##### How it was tested
+
+- Each defect has a test that failed before its fix. The one of the table runs on a page, a sheet and a slide.
+- 900 documents with 80 random actions each, 300 in each app, have no difference after Undo, Redo, a save and an opening.
+- The unit and widget tests of the workspace, clippy and the checks of the kit pass.
+
+##### Risk of merging
+
+Low. A page with an object in the text and another that floats over it changes its order on the page.
+
+##### Left undone
+
+- Each letter typed lays out the whole document, which takes 0.13 s with 307 pages. It moves from C3 to W7 as B-333.
+- Rotate to Horizontal waits for phase X1, as B-100, and the text of whole cells for C4, as B-323 and B-324.
+- The security audit of the phase comes in a change of its own.
+
+##### Records updated
+
+The audit, the specification, the backlog, the survey of Pages, the list of shared functions, the decisions, and the records of the pull request before.
+
 #### Pin an object that moves with the text to the line above it (B-313) (#637)
 
 ##### What this changes

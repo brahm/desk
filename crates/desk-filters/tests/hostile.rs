@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Files made to make Desk do far more work than their size, found by
-//! the security audits of phases SA and C2.
+//! the security audits of phases SA, C2 and C3.
 
 use std::io::Write;
 use std::time::Duration;
@@ -488,4 +488,23 @@ fn s031_the_copies_of_master_pages_have_a_limit() {
     assert_eq!(sections(40), (40, false));
     let (whole, told) = sections(4000);
     assert!(whole > 40 && whole < 3000 && told, "{whole} {told}");
+}
+
+/// S-033: a paragraph of a web page takes the looks of all its words in one
+/// step, not in one for each of them.
+#[test]
+fn s033_a_page_with_many_links_pastes_in_linear_time() {
+    let pasting = |n: usize| {
+        let link = |i| format!(r##"<a href="#x{i}">w{i}</a> "##);
+        let html: String = (0..n).map(link).collect();
+        let started = Instant::now();
+        let read = desk_filters::html::read_html(&html).unwrap();
+        assert_eq!(read.paragraphs[0].runs.len(), 2 * n - 1);
+        started.elapsed()
+    };
+    let (few, many) = (pasting(300), pasting(3000));
+    assert!(
+        many < few * 30 + Duration::from_secs(1),
+        "{many:?} against {few:?}"
+    );
 }

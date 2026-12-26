@@ -963,7 +963,7 @@ pub(crate) struct Piece {
     /// Where the top of the paragraph would be on the page.
     pub origin: f32,
     /// The objects in the way.
-    pub exclusions: Vec<Exclusion>,
+    pub exclusions: Arc<[Exclusion]>,
     /// The shape whose outline the column is in, when it has columns.
     pub inside: Option<Arc<ShapeSpace>>,
 }
@@ -1023,7 +1023,13 @@ fn free_segments(piece: &Piece, width: f32, top: f32, height: f32) -> Vec<(f32, 
         Some(space) => space.within(piece.left, width, y0, height),
         None => vec![(0.0f32, width)],
     };
-    for e in &piece.exclusions {
+    for e in piece.exclusions.iter() {
+        if free.is_empty() {
+            break;
+        }
+        if e.y1 <= y0 || e.y0 >= y1 || e.x1 <= piece.left || e.x0 >= piece.left + width {
+            continue;
+        }
         let wrap = e.wrap.in_column(f64::from(e.width), f64::from(width));
         // On both sides, the text also runs between the parts of an
         // outline apart, as in Pages 15.4 (B-047).
@@ -1061,7 +1067,9 @@ fn free_segments(piece: &Piece, width: f32, top: f32, height: f32) -> Vec<(f32, 
 }
 
 /// What is left of the pieces `free`, each from a left to a right, once
-/// what is from `cut0` to `cut1` is taken out.
+/// what is from `cut0` to `cut1` is taken out, without those too narrow for
+/// a line: what rounding leaves beside a box as wide as the column kept the
+/// other boxes over it in the search for room (S-034).
 fn cut(free: Vec<(f32, f32)>, cut0: f32, cut1: f32) -> Vec<(f32, f32)> {
     free.into_iter()
         .flat_map(|(s, t)| {
@@ -1074,7 +1082,7 @@ fn cut(free: Vec<(f32, f32)>, cut0: f32, cut1: f32) -> Vec<(f32, f32)> {
             }
             out
         })
-        .filter(|(s, t)| t > s)
+        .filter(|(s, t)| t - s >= desk_text::MIN_SEGMENT_WIDTH)
         .collect()
 }
 
@@ -1865,7 +1873,7 @@ fn flow_shown(
                 from,
                 left,
                 origin: top + origin,
-                exclusions: boxes[b].wraps.to_vec(),
+                exclusions: boxes[b].wraps.clone(),
                 inside: inside.clone(),
             }
         };
@@ -2451,7 +2459,7 @@ mod tests {
             from: f32::NEG_INFINITY,
             left: 100.0,
             origin: 50.0,
-            exclusions: vec![Exclusion {
+            exclusions: Arc::from([Exclusion {
                 x0: 200.0,
                 y0: 100.0,
                 x1: 300.0,
@@ -2459,7 +2467,7 @@ mod tests {
                 wrap,
                 profile: None,
                 width: 100.0,
-            }],
+            }]),
             inside: None,
         }
     }
@@ -2755,17 +2763,17 @@ mod tests {
             from: 0.0,
             left: 0.0,
             origin: 0.0,
-            exclusions: vec![e.clone()],
+            exclusions: Arc::from([e.clone()]),
             inside: None,
         };
         let free = free_segments(&piece, 500.0, 150.0, 10.0);
         assert_eq!(free.len(), 3, "{free:?}");
         assert!((free[1].0 - 225.0).abs() < 0.01 && (free[1].1 - 50.0).abs() < 0.01);
         let piece = Piece {
-            exclusions: vec![Exclusion {
+            exclusions: Arc::from([Exclusion {
                 wrap: Wrap::Left,
                 ..e
-            }],
+            }]),
             ..piece
         };
         assert_eq!(free_segments(&piece, 500.0, 150.0, 10.0).len(), 1);

@@ -99,6 +99,8 @@ impl TextSystem {
         sized.font_size = desk_model::Length::from_pt(100.0);
         sized.tracking = 0;
         sized.baseline = Baseline::Normal;
+        // The letter itself, and not the value of its field again.
+        sized.field = None;
         let mut width = |s: &str| {
             let probe = ParagraphText::from_runs(
                 desk_model::ParaFormat::default(),

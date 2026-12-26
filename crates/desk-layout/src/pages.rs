@@ -19,6 +19,12 @@ use crate::objects::{Floating, Piece, Place, PlacedObject, WrapSpace, in_the_way
 /// count as fitting, to absorb rounding.
 const TOLERANCE: f32 = 0.01;
 
+/// How many objects pinned in one paragraph each have the lines laid out
+/// again around them before the next is placed; the others go all at once
+/// from the lines of the page. Thousands of them, in a file of some
+/// kilobytes, took minutes to open (S-036).
+const PINNED_ONE_BY_ONE: usize = 32;
+
 /// A line placed on a page.
 #[derive(Clone, Debug)]
 pub struct PlacedLine {
@@ -1515,35 +1521,40 @@ impl Paginator<'_> {
             .collect()
     }
 
-    /// The first object pinned in the text of a paragraph whose line is one
-    /// of those that a part of it takes, by its index, placed from that
-    /// line, with the top of the paragraph at `origin` on the page (B-313).
-    /// None when all of them are in `placed`.
-    fn pinned(
+    /// The objects pinned in the text of a paragraph, by index, in the
+    /// order of the text (B-313).
+    fn pinned(&self, paragraph: usize) -> Vec<usize> {
+        let mut pinned: Vec<usize> = (0..self.floats.len())
+            .filter(|&i| {
+                let float = &self.floats[i];
+                float.anchor == Place::Paragraph(paragraph) && float.pin.at > 0
+            })
+            .collect();
+        pinned.sort_by_key(|&i| self.floats[i].pin.at);
+        pinned
+    }
+
+    /// The object `index`, pinned in the text of a paragraph, placed from
+    /// its line, with the top of the paragraph at `origin` on the page.
+    /// None when its line comes after `end`.
+    fn place_pinned(
         &self,
+        index: usize,
         paragraph: usize,
         lines: &[Line],
-        part: std::ops::Range<usize>,
+        end: usize,
         origin: f32,
-        placed: &[usize],
-    ) -> Option<(usize, PlacedObject)> {
-        let line_of = |at: u32| {
-            let before = lines.partition_point(|l| l.range.start < at as usize);
-            before.saturating_sub(1)
-        };
-        let (line, index, float) = self
-            .floats
-            .iter()
-            .enumerate()
-            .filter(|(i, f)| {
-                f.anchor == Place::Paragraph(paragraph) && f.pin.at > 0 && !placed.contains(i)
-            })
-            .map(|(i, f)| (line_of(f.pin.at), i, f))
-            .filter(|(line, _, _)| part.contains(line))
-            .min_by_key(|(line, i, f)| (*line, f.pin.at, *i))?;
+    ) -> Option<PlacedObject> {
+        let float = &self.floats[index];
+        let line = lines
+            .partition_point(|l| l.range.start < float.pin.at as usize)
+            .saturating_sub(1);
+        if line >= end {
+            return None;
+        }
         let down = lines.get(line)?.top - lines.first()?.top;
         let dy = origin + down - float.pin.down.to_pt() as f32;
-        Some((index, float.place(Some(paragraph), dy)))
+        Some(float.place(Some(paragraph), dy))
     }
 
     /// Adds a page of the last section, numbered after the page before or
@@ -1903,9 +1914,11 @@ impl Paginator<'_> {
         // pages, and the lines as last laid out.
         let mut pieces: Vec<Piece> = Vec::new();
         let mut laid: Option<Rc<Block>> = None;
-        // The objects pinned in the lines so far, by index, and how many of
-        // them are on the page: the others go with the part laid out now.
-        let mut pinned: Vec<usize> = Vec::new();
+        // The objects pinned in the paragraph, how many of them are pinned
+        // in the lines so far, and how many of those are on the page: the
+        // others go with the part laid out now.
+        let pinned = self.pinned(i);
+        let mut pins = 0;
         let mut settled = 0;
         let mut beside: Vec<PlacedObject> = Vec::new();
         // Where the part laid out now starts in the paragraph, while it is
@@ -1977,7 +1990,7 @@ impl Paginator<'_> {
                 Vec::new()
             };
             anchored.extend(beside.iter().cloned());
-            let exclusions: Vec<_> = self.pages[cursor.page]
+            let exclusions = self.pages[cursor.page]
                 .objects
                 .iter()
                 .chain(&anchored)
@@ -2084,14 +2097,16 @@ impl Paginator<'_> {
             }
             // The objects pinned in these lines go from them, and the lines
             // are laid out again around each that the text goes around.
-            let part = a..a + k.min(rest);
+            // Past the first ones, all those of these lines go at once.
+            let end = a + k.min(rest);
             let mut around = false;
-            while !around
-                && let Some((index, object)) =
-                    self.pinned(i, &block.lines, part.clone(), origin, &pinned)
+            while (!around || pins > PINNED_ONE_BY_ONE)
+                && let Some(object) = pinned
+                    .get(pins)
+                    .and_then(|&index| self.place_pinned(index, i, &block.lines, end, origin))
             {
-                pinned.push(index);
-                around = object.exclusion_box().is_some();
+                pins += 1;
+                around |= object.exclusion_box().is_some();
                 anchored.push(object.clone());
                 beside.push(object);
             }
@@ -2108,7 +2123,7 @@ impl Paginator<'_> {
                     pieces.clear();
                     laid = None;
                 }
-                pinned.truncate(settled);
+                pins = settled;
                 beside.clear();
                 *cursor = self.next_column(*cursor);
                 continue;
@@ -2169,7 +2184,7 @@ impl Paginator<'_> {
             }
             page.lines.extend(lines);
             page.objects.extend(anchored);
-            settled = pinned.len();
+            settled = pins;
             beside.clear();
             if placed.is_visible() {
                 page.blocks.push(placed);

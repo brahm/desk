@@ -416,14 +416,7 @@ impl Describing<'_> {
         // it is under a tenth of an em; Desk places each letter, so
         // there it joins the letters of a word to read as one (B-023).
         let whole_words = moves.between > 0.0 && moves.between <= LETTERS_READ_TOGETHER;
-        let (run_text, clusters) = run_text(
-            source,
-            run,
-            glyph_run.style_index(),
-            &range,
-            glyphs.len(),
-            whole_words,
-        );
+        let (run_text, clusters) = run_text(source, spans, glyphs.len(), whole_words);
         drawn.runs.push(GlyphRun {
             font: run.font().clone(),
             size: run.font_size(),
@@ -486,6 +479,9 @@ pub(crate) struct ClusterSpan {
     pub(crate) x: f32,
     pub(crate) right: f32,
     pub(crate) glyphs: usize,
+    /// Whether it is a letter that a ligature of the font joins to the one
+    /// before it, which draws no glyph of its own.
+    joined: bool,
 }
 
 /// The glyph runs of a line met so far, to tell apart those of one run
@@ -494,60 +490,71 @@ pub(crate) struct ClusterSpan {
 /// comment does in the middle of text that is not, each time with a glyph
 /// run of its own.
 #[derive(Default)]
-pub(crate) struct GlyphRuns(HashMap<(usize, u16), usize>);
+pub(crate) struct GlyphRuns {
+    /// How many glyph runs were met of each run and format.
+    met: HashMap<(usize, u16), usize>,
+    /// The clusters of each run, read once: a line of tiny letters holds
+    /// thousands of glyph runs of one run (S-037).
+    clusters: HashMap<usize, Stretches>,
+}
+
+/// The clusters of a run by their format and the stretch of it that they
+/// are in, in visual order, with no place yet.
+type Stretches = HashMap<(u16, usize), Vec<ClusterSpan>>;
 
 impl GlyphRuns {
-    /// The clusters of the next glyph run of the line.
+    /// The clusters of the next glyph run of the line: those of its format,
+    /// in the first stretch of them not met yet.
     pub(crate) fn spans(&mut self, glyph_run: &parley::GlyphRun<'_, u32>) -> Vec<ClusterSpan> {
-        let seen = self
-            .0
-            .entry((glyph_run.run().index(), glyph_run.style_index()))
-            .or_default();
-        let block = *seen;
-        *seen += 1;
-        cluster_spans(glyph_run, block)
+        let run = glyph_run.run();
+        let style = glyph_run.style_index();
+        let met = self.met.entry((run.index(), style)).or_default();
+        let block = (style, *met);
+        *met += 1;
+        let mut spans = self
+            .clusters
+            .entry(run.index())
+            .or_insert_with(|| stretches(run))
+            .remove(&block)
+            .unwrap_or_default();
+        let xs: Vec<f32> = glyph_run.positioned_glyphs().map(|g| g.x).collect();
+        let end = glyph_run.offset() + glyph_run.advance();
+        let mut next = 0;
+        let mut left = end;
+        for span in &mut spans {
+            span.x = xs.get(next).copied().unwrap_or(end);
+            next += span.glyphs;
+        }
+        for span in spans.iter_mut().rev() {
+            span.right = std::mem::replace(&mut left, span.x);
+        }
+        spans
     }
 }
 
-/// The clusters of a glyph run, the `block`th of the line with its run and
-/// its format: those of that format, in the `block`th stretch of them in
-/// visual order.
-fn cluster_spans(glyph_run: &parley::GlyphRun<'_, u32>, block: usize) -> Vec<ClusterSpan> {
-    let xs: Vec<f32> = glyph_run.positioned_glyphs().map(|g| g.x).collect();
-    let end = glyph_run.offset() + glyph_run.advance();
-    let mut spans: Vec<ClusterSpan> = Vec::new();
-    let mut next = 0;
-    let style = glyph_run.style_index();
-    let mut stretch = 0;
-    let mut inside = false;
-    for cluster in glyph_run.run().visual_clusters() {
-        if cluster.style_index() != style {
-            if inside {
-                stretch += 1;
-                inside = false;
-            }
-            continue;
+/// The clusters of a run by format and stretch.
+fn stretches(run: &parley::Run<'_, u32>) -> Stretches {
+    let mut out = Stretches::new();
+    let mut counts: HashMap<u16, usize> = HashMap::new();
+    let mut last = None;
+    for cluster in run.visual_clusters() {
+        let style = cluster.style_index();
+        let count = counts.entry(style).or_default();
+        if last != Some(style) {
+            *count += 1;
+            last = Some(style);
         }
-        inside = true;
-        if stretch < block {
-            continue;
-        }
-        if stretch > block {
-            break;
-        }
-        let glyphs = cluster.glyphs().count();
-        spans.push(ClusterSpan {
-            range: cluster.text_range(),
-            x: xs.get(next).copied().unwrap_or(end),
-            right: end,
-            glyphs,
-        });
-        next += glyphs;
+        out.entry((style, *count - 1))
+            .or_default()
+            .push(ClusterSpan {
+                range: cluster.text_range(),
+                x: 0.0,
+                right: 0.0,
+                glyphs: cluster.glyphs().count(),
+                joined: cluster.is_ligature_continuation(),
+            });
     }
-    for i in 1..spans.len() {
-        spans[i - 1].right = spans[i].x;
-    }
-    spans
+    out
 }
 
 /// Adds a character of the laid-out text as the letters it stands for: a
@@ -566,14 +573,11 @@ fn push_letters(text: &mut String, c: char) {
 }
 
 /// The text that a run draws and its clusters, as [`GlyphRun::text`] and
-/// [`GlyphRun::clusters`] describe them, given the text that it covers, as
-/// another run of the line may have its style, and how many glyphs it has,
-/// tabs left out.
+/// [`GlyphRun::clusters`] describe them, given the clusters that it draws
+/// and how many glyphs it has, tabs left out.
 fn run_text(
     source: &str,
-    run: &parley::Run<'_, u32>,
-    style: u16,
-    range: &Range<usize>,
+    spans: &[ClusterSpan],
     glyphs: usize,
     whole_words: bool,
 ) -> (String, Vec<(u32, u32)>) {
@@ -584,23 +588,21 @@ fn run_text(
     let mut in_word = false;
     // The text of clusters without glyphs before the first with any.
     let mut pending = 0;
-    for cluster in run.visual_clusters() {
-        if cluster.style_index() != style || !range.contains(&cluster.text_range().start) {
-            continue;
-        }
+    for span in spans {
         // A tab draws no glyph, and its leader is a run of its own.
-        if source[cluster.text_range()].starts_with('\t') {
+        let letters = &source[span.range.clone()];
+        if letters.starts_with('\t') {
             in_word = false;
             continue;
         }
         let start = text.len();
-        for c in source[cluster.text_range()].chars() {
+        for c in letters.chars() {
             push_letters(&mut text, c);
         }
-        let n = cluster.glyphs().count();
+        let n = span.glyphs;
         count += n;
         let bytes = (text.len() - start) as u32;
-        if n == 0 && cluster.is_ligature_continuation() {
+        if n == 0 && span.joined {
             // A letter that a ligature of the font joins to the one before
             // it draws no glyph of its own: it goes with that ligature, so
             // that the ligature reads as all its letters.
@@ -609,7 +611,7 @@ fn run_text(
                 None => pending += bytes,
             }
         } else if n > 0 {
-            let letter = !source[cluster.text_range()].contains(char::is_whitespace);
+            let letter = !letters.contains(char::is_whitespace);
             match clusters.last_mut() {
                 // With its letters spread, a word is one cluster, so that
                 // a PDF reads it whole (B-023).
