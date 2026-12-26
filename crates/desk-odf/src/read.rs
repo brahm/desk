@@ -57,6 +57,7 @@ pub fn read_streams(
     let reader = Reader { fonts };
 
     let mut document = TextDocument::default();
+    let mut of_cells = TextProperties::default();
     if let Some(styles) = &styles {
         if let Some(common) = styles.child(OFFICE, "styles") {
             for element in common.elements() {
@@ -64,10 +65,16 @@ pub fn read_streams(
                     && element.attr(STYLE, "family") == Some("paragraph")
                 {
                     document.default_style = reader.properties(element);
+                } else if element.name.is(STYLE, "default-style")
+                    && element.attr(STYLE, "family") == Some("table-cell")
+                {
+                    of_cells = reader.properties(element).text;
                 } else if let Some(style) = reader.style(element) {
                     document.styles.push(style);
                 } else if let Some(list) = reader.list_style(element) {
                     document.list_styles.push(list);
+                } else if let Some(data) = crate::data_style::read(element) {
+                    document.common_data_styles.push(data);
                 } else if let Some(section) = section_style(element) {
                     document.section_styles.push(section);
                 } else if let Some(gradient) = crate::draw::gradient(element) {
@@ -91,6 +98,13 @@ pub fn read_streams(
                 }
             }
         }
+        // The spreadsheets of LibreOffice name their language only there.
+        let text = &mut document.default_style.text;
+        if text.language.is_none() {
+            text.language = of_cells.language;
+            text.script = of_cells.script;
+            text.country = of_cells.country;
+        }
         document.page_layout = page_layout(styles).unwrap_or_default();
         if let Some(automatic) = styles.child(OFFICE, "automatic-styles") {
             document
@@ -99,6 +113,9 @@ pub fn read_streams(
             document
                 .master_list_styles
                 .extend(automatic.elements().filter_map(|e| reader.list_style(e)));
+            document
+                .master_data_styles
+                .extend(automatic.elements().filter_map(crate::data_style::read));
         }
         if let Some(master) = master_page(styles) {
             document.master = read_master(styles, master);
@@ -121,6 +138,9 @@ pub fn read_streams(
         document
             .automatic_list_styles
             .extend(automatic.elements().filter_map(|e| reader.list_style(e)));
+        document
+            .data_styles
+            .extend(automatic.elements().filter_map(crate::data_style::read));
         document
             .section_styles
             .extend(automatic.elements().filter_map(section_style));
@@ -303,6 +323,8 @@ impl Reader {
             "table-cell" => Family::TableCell,
             _ => return None,
         };
+        let mut properties = self.properties(element);
+        properties.table.data_style = element.attr(STYLE, "data-style-name").map(str::to_owned);
         Some(Style {
             name: element.attr(STYLE, "name")?.to_owned(),
             display_name: element.attr(STYLE, "display-name").map(str::to_owned),
@@ -314,7 +336,7 @@ impl Reader {
                 .attr(STYLE, "master-page-name")
                 .filter(|n| !n.is_empty())
                 .map(str::to_owned),
-            properties: self.properties(element),
+            properties,
         })
     }
 

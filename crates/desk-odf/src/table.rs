@@ -148,6 +148,9 @@ pub struct TableProperties {
     pub vertical_align: Option<String>,
     /// `fo:wrap-option` of a cell: `wrap` or `no-wrap` (B-092).
     pub wrap_option: Option<String>,
+    /// `style:data-style-name` of the style of a cell: the data style that
+    /// writes its value.
+    pub data_style: Option<String>,
 }
 
 fn count(e: &Element, name: &str) -> usize {
@@ -601,6 +604,8 @@ pub(crate) fn table_properties(
         wrap_option: cell
             .and_then(|c| c.attr(fo, "wrap-option"))
             .map(str::to_owned),
+        // An attribute of the style itself, which its reader takes.
+        data_style: None,
     }
 }
 

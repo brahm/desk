@@ -13,7 +13,8 @@
 use desk_formula::{date_from_days, days_from_date};
 
 use crate::format::{
-    FractionPrecision, Locale, digits_with_groups, fraction_parts, plain_number, scientific,
+    FractionPrecision, Locale, digits_with_groups, fraction_parts, plain_number, rounded,
+    scientific,
 };
 
 /// What a custom format writes (NS-0379).
@@ -226,7 +227,8 @@ impl Test {
             .map_or("", |(sign, _)| sign)
     }
 
-    fn holds(self, n: f64, value: f64) -> bool {
+    /// Whether a number passes the test.
+    pub fn holds(self, n: f64, value: f64) -> bool {
         match self {
             Self::Less => n < value,
             Self::LessOrEqual => n <= value,
@@ -449,10 +451,13 @@ fn read_rule(tag: &str) -> Option<(Test, f64)> {
 }
 
 /// Adds text, to the text before it when there is some.
-fn push_text(pieces: &mut Vec<Piece>, text: &str) {
+pub(crate) fn push_text(pieces: &mut Vec<Piece>, text: &str) {
+    if text.is_empty() {
+        return;
+    }
     if let Some(Piece::Text(before)) = pieces.last_mut() {
         before.push_str(text);
-    } else if !text.is_empty() {
+    } else {
         pieces.push(Piece::Text(text.to_owned()));
     }
 }
@@ -770,7 +775,7 @@ fn write_piece(piece: &Piece, kind: PatternKind, out: &mut String) {
 /// a file takes no long time.
 fn digits_of(n: f64, places: u32) -> (String, String) {
     let known = places.min(20);
-    let text = format!("{:.*}", known as usize, n);
+    let text = rounded(n, known as usize);
     let (whole, decimals) = text.split_once('.').unwrap_or((&text, ""));
     (
         whole.trim_start_matches('0').to_owned(),
@@ -1090,7 +1095,7 @@ mod tests {
         }
         // The commas of the spreadsheets, with their letter or without it.
         assert_eq!(number("#,##0.0,,\"M\"", 2_500_000.0), "2.5M");
-        assert_eq!(number("#,##0, \"thousand\"", 2_500.0), "2 thousand");
+        assert_eq!(number("#,##0, \"thousand\"", 2_500.0), "3 thousand");
         assert_eq!(number("[$€] #,##0.00", 5.0), "€ 5.00");
         assert_eq!(number("[$R$-416] 0", 5.0), "R$ 5");
         assert_eq!(number("[$US$]* #,##0.00", -5.0), "US$|-5.00");

@@ -28,6 +28,8 @@ pub const DC: &str = "http://purl.org/dc/elements/1.1/";
 pub const MANIFEST: &str = "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0";
 /// `table:`.
 pub const TABLE: &str = "urn:oasis:names:tc:opendocument:xmlns:table:1.0";
+/// `number:`, of the data styles of cells.
+pub const NUMBER: &str = "urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0";
 /// `draw:`.
 pub const DRAW: &str = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
 /// `presentation:`, of the slides of a presentation.
