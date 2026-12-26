@@ -4350,6 +4350,56 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Give the letters their keys and submenus (T146, FMT-05, FMT-10) (#631)
+
+##### What this changes
+
+The context menu of a text gets the submenus of the approved mockup 415, in the three apps.
+
+- Font has Bigger and Smaller, which go by one point from the size that each part of the selection has. They also change the text of the selected cells.
+- Character Spacing has Tighten, Loosen and Use None. Baseline has Use Default, Superscript, Subscript, Raise and Lower.
+- Transformations is back in the menu. It has the two commands for the full and the half width forms of letters, digits, signs, spaces and katakana. Rotate to Horizontal shows off until vertical text has it.
+- Never Hyphenate follows Look Up and Phonetic Guide, where the mockup draws it.
+
+New keys: Ctrl+> and Ctrl+< for the size, Ctrl+Alt+[ and Ctrl+Alt+] for the spacing, Ctrl+Alt++ and Ctrl+Alt+- for superscript and subscript, Ctrl+Alt+| to justify, and Ctrl+Shift+Space for a nonbreaking space, in a cell too. While text is written, Ctrl+[ and Ctrl+] change its indent. With an object selected they still order it.
+
+In Screen View the keys of the zoom step through the sizes of Text Size. They used the steps of the zoom before, so one key could skip a size.
+
+A transformation that left the text longer or shorter kept the old ends of the selection. A second one then missed a part of the text, and with several pieces selected it changed other letters. Now the same text stays selected.
+
+##### Inventory rows and decisions
+
+- T146 is done. FMT-05, FMT-06, FMT-10, FMT-18, TXT-08, PXV-01 and PXV-43 have their commands and keys, with 55 rows of the surveys.
+- D-091 took Transformations out of the menu. The mockup approved later (D-157) draws it, so it is back.
+- D-022 decides the keys that differ from those of iWork.
+
+##### Decisions assumed
+
+- D-197: the keys, how far Tighten, Loosen, Raise and Lower go at each step, and that Superscript given again puts the text back on the line. Only the step of the size was read, so the others wait for a reading on the Mac.
+
+##### How it was tested
+
+- A test takes each step on a page, a sheet and a slide, with text of two sizes, with the box selected, and in cells. Another one presses the keys of the indent and of the nonbreaking space.
+- Tests of the model change every kana and sign to half width and back. Tests of the menus check that each command is there and in Search Commands, and when it is on.
+- A test in a window steps through the sizes of Screen View with the zoom.
+- A test that failed first changes the width and the case of two pieces of a text, there and back.
+- The access keys of the 39 languages do not repeat in any menu. The submenu Baseline has none in Italian, where every letter of its name is taken.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. Ctrl+[ and Ctrl+] did nothing while text was written, and no other key changes what it does outside Screen View.
+
+##### Left undone
+
+- Rotate to Horizontal is B-100, in phase X1.
+- In cells, the spacing and the baseline stay off until phase C4, with B-324.
+
+##### Records updated
+
+The decisions, the inventory, the surveys, the specification, the table of keys, both manuals and the 39 languages.
+
 #### Run the text of a box or a shape from top to bottom (T148, S080) (#630)
 
 ##### What this changes
