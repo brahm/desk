@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Number lists as Chinese, Japanese and Korean do (PXV-45, PXV-46) (#633)
 * Let the text go through its columns the other way (PXV-60) (#632)
 * Give the letters their keys and submenus (T146, FMT-05, FMT-10) (#631)
 * Run the text of a box or a shape from top to bottom (T148, S080) (#630)
