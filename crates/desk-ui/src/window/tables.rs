@@ -9,7 +9,7 @@
 use std::rc::Rc;
 
 use desk_model::chart::ChartKind;
-use desk_model::table::{FillDirection, Split, Step, TableKind};
+use desk_model::table::{BorderSet, FillDirection, Split, Step, TableKind};
 use gtk::prelude::*;
 use gtk::{gio, glib};
 
@@ -17,7 +17,7 @@ use super::DocumentWindow;
 use crate::editing::TextEditor;
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 40] = [
+pub(super) const TABLE_ACTIONS: [&str; 41] = [
     "insert-table",
     "insert-table-kind",
     "insert-chart",
@@ -54,6 +54,7 @@ pub(super) const TABLE_ACTIONS: [&str; 40] = [
     "table-auto-align",
     "table-distribute-rows",
     "table-distribute-columns",
+    "table-border",
     "conditional-highlighting",
     "show-highlighting-rules",
     "edit-chart-data",
@@ -141,6 +142,22 @@ impl DocumentWindow {
             let what = parameter.and_then(|p| p.get::<String>());
             if let Some((what, editor)) = what.zip(weak.upgrade().and_then(|this| this.editor())) {
                 select(&editor, &what);
+            }
+        });
+        self.actions.add_action(&action);
+        let weak = Rc::downgrade(self);
+        let action = gio::SimpleAction::new("table-border", Some(glib::VariantTy::STRING));
+        action.connect_activate(move |_, parameter| {
+            let side = parameter.and_then(|p| p.get::<String>());
+            let which = match side.as_deref() {
+                Some("top") => BorderSet::Top,
+                Some("bottom") => BorderSet::Bottom,
+                Some("left") => BorderSet::Left,
+                Some("right") => BorderSet::Right,
+                _ => return,
+            };
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.toggle_cell_border(which);
             }
         });
         self.actions.add_action(&action);

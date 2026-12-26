@@ -22,6 +22,7 @@ mod currency;
 mod drag;
 mod eval;
 mod format;
+mod lines;
 mod merges;
 mod nav;
 mod ops;
@@ -44,12 +45,13 @@ pub use format::{
     Locale, Negative, Place, REGIONS, Shown, TimeStyle, parse_date, parse_duration, parse_input,
     parse_number,
 };
+pub use lines::{Border, BorderSet, DEFAULT_BORDER, Line, LineStyle, Lines};
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};
 pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};
 pub use table::{
-    Area, Border, BorderSet, DEFAULT_BORDER, LastCellTab, LineStyle, MAX_CELLS, MAX_HEADERS,
-    MAX_INSET, Region, Table, TableError, TableOptions, TableStyle,
+    Area, LastCellTab, MAX_CELLS, MAX_HEADERS, MAX_INSET, Region, Table, TableError, TableOptions,
+    TableStyle,
 };
 pub use words::{WORDS, Words, of_tag, words_of};
 

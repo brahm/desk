@@ -377,11 +377,11 @@ NS-0343	Format: Table	Table Options: Title checkbox	-	In	NTAB-09 T064	mapped	don
 NS-0344	Format: Table	Table Options: Caption checkbox	-	In	NXVI-14 T168	added	C2	Table tab > Table: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0345	Format: Table	Headers & Footer: three menus (header columns, header rows, footer rows)	-	In	NTAB-19 T054	mapped	C4	Format pane > Table > Headers and Footer: Header Rows, Header Columns, Footer Rows, each with − and +	same	screen	-	A new table has 1, 1 and 0 in both; each menu of Numbers also holds Freeze, which is a switch in Desk (T055)
 NS-0346	Format: Table	Rows and Columns: two fields with arrows	-	In	NTAB-16 NTAB-18 T057	mapped	C4	Table tab > Rows and Columns > Rows and Columns	same	test	-	The table of the Blank template has 22 rows and 7 columns in both (B-274)
-NS-0347	Format: Table	Table Font Size: smaller and larger buttons	-	In	NXVI-15 T067	added	C4	-	planned	rule	-	-
-NS-0348	Format: Table	Table Outline: line style, colour and width	-	In	NCEL-09 NEST-01 T065	mapped	C4	-	planned	rule	-	-
-NS-0349	Format: Table	Table Outline: Outline table title checkbox	-	In	NXVI-16 T065	added	C4	-	planned	rule	-	-
-NS-0350	Format: Table	Gridlines: five buttons (body rows, body columns, header rows, header columns, footer rows)	-	In	NXVI-17 T065	added	C4	-	planned	rule	-	-
-NS-0351	Format: Table	Alternating Row Color: checkbox and colour	-	In	NTAB-22 T066	mapped	C4	-	planned	rule	-	-
+NS-0347	Format: Table	Table Font Size: smaller and larger buttons	-	In	NXVI-15 T067	added	C4	Table tab > Appearance > Table Font Size	same	test	-	B-122-look-of-tables AC-14: a field with two buttons (D-227)
+NS-0348	Format: Table	Table Outline: line style, colour and width	-	In	NCEL-09 NEST-01 T065	mapped	C4	Table tab > Appearance > Outline, Outline Color and Outline Width	same	test	-	B-122-look-of-tables AC-14
+NS-0349	Format: Table	Table Outline: Outline table title checkbox	-	In	NXVI-16 T065	added	C4	Table tab > Appearance > Outline Table Title	same	test	-	B-122-look-of-tables AC-14
+NS-0350	Format: Table	Gridlines: five buttons (body rows, body columns, header rows, header columns, footer rows)	-	In	NXVI-17 T065	added	C4	Table tab > Appearance > Body, Header and Footer Gridlines, five buttons	same	test	-	B-122-look-of-tables AC-14
+NS-0351	Format: Table	Alternating Row Color: checkbox and colour	-	In	NTAB-22 T066	mapped	C4	Table tab > Appearance > Alternating Row Color and Alternate Color	same	test	-	B-122-look-of-tables AC-14
 NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	-	In	NTAB-21 T061	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
 NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	C4	Table tab > Right to Left; Search Commands > Reverse Table Direction	moved	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-0353	Format: Table	A pivot table: no menus of headers and footer, the counts of rows and columns are read only	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
@@ -425,9 +425,9 @@ NS-0390	Format: Cell	Custom format, Date & Time: the tokens with no menu (era, w
 NS-0391	Format: Cell	Custom format, Text: the token of the text of the cell, and Include cell text in format	-	In	NCEL-19 T086	mapped	C4	Create Custom Format > Text: Cell Text, and Include cell text in the format	same	test	-	B-122-cell-formats AC-13
 NS-0392	Format: Cell	Custom format: the sample at the right shows the format on 1,234, on 5 January 2014 or on Sample Text	-	In	NCEL-19 NCEL-20 T086	mapped	C4	Create Custom Format: the sample at the right of the field	same	test	-	B-122-cell-formats AC-16
 NS-0393	Format: Cell	Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill	-	In	NCEL-07 NTAB-10 T167	mapped	C4	Cell tab > Cell Fill: one colour	differs	test	B-122	The gradient and image fills of a cell come with the tables, in C4 (T062); those of an object are the same (T167)
-NS-0394	Format: Cell	Border: the grid of nine buttons that choose the borders	-	In	NCEL-09 NTAB-13 T065	differs	C4	Format pane > Cell > Cell Borders, inactive	planned	rule	B-141	NTAB-13 chooses the borders with the Borders button or in a mode of the table; 16.0 has a grid of nine buttons
-NS-0395	Format: Cell	Border: Border Styles menu (Recents; Selected Styles, those of the borders selected; Table Styles, the seven of the style of the table; Default Style; No Border)	-	In	NXVI-21 T065	added	C4	-	planned	rule	-	-
-NS-0396	Format: Cell	Border: line style menu (solid, dashed, dotted, No Border), colour and width	-	In	NCEL-09 T065	mapped	C4	-	planned	rule	-	-
+NS-0394	Format: Cell	Border: the grid of nine buttons that choose the borders	-	In	NCEL-09 NTAB-13 T065	differs	C4	Cell tab > Border > Sides, nine buttons	same	test	-	B-122-look-of-tables AC-15
+NS-0395	Format: Cell	Border: Border Styles menu (Recents; Selected Styles, those of the borders selected; Table Styles, the seven of the style of the table; Default Style; No Border)	-	In	NXVI-21 T065	added	C4	Cell tab > Border > Border Style > Border Styles	same	test	-	B-122-look-of-tables AC-17: the borders selected are in the rows beside it (D-227)
+NS-0396	Format: Cell	Border: line style menu (solid, dashed, dotted, No Border), colour and width	-	In	NCEL-09 T065	mapped	C4	Cell tab > Border > Border Style, Border Color and Border Width	same	test	-	B-122-look-of-tables AC-16
 NS-0397	Format: Cell	Conditional Highlighting… button	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
 NS-0398	Format: Cell	A pivot table: Data Format and Fill alone, with no Border and no Conditional Highlighting	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
 NS-0399	Conditional Highlighting	The pane: Add a Rule, Done and the line that says what it does	-	In	NCEL-06 T090	mapped	C4	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
@@ -1344,9 +1344,9 @@ NS-1270	Guide: tables	Add or remove rows and columns	-	In	NTAB-16 NTAB-18 T057	m
 NS-1271	Guide: tables	Move rows and columns	-	In	NTAB-17 T058 T053	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 NS-1272	Guide: tables	Resize rows and columns	-	In	NTAB-21 T061	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-10 (D-215)
 NS-1273	Guide: tables	Merge or unmerge cells	-	In	NCEL-08 T062	mapped	C4	Context menu of the cells; Table tab > Rows and Columns > Cells	same	test	-	B-122-rows-columns-bars AC-1
-NS-1274	Guide: tables	Change how table text looks	-	In	NCEL-02 NXVI-15 T067	added	C4	-	planned	rule	-	-
+NS-1274	Guide: tables	Change how table text looks	-	In	NCEL-02 NXVI-15 T067	added	C4	Text tab, and Table tab > Appearance > Table Font Size	same	test	-	B-122-look-of-tables AC-14, and B-317-text-of-cells for the Text tab
 NS-1275	Guide: tables	Show, hide, or edit a table title	-	In	NTAB-09 NXVI-14 T064 T168	added	done C2	Table tab > Title and Name	same	test	-	ntab_09 of editing/sheets.rs
-NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	added	C4	-	planned	rule	-	-
+NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	added	C4	Table tab > Appearance > Outline and the gridlines; Cell tab > Border > Border Color	same	test	-	B-122-look-of-tables AC-14 and AC-16
 NS-1277	Guide: tables	Use table styles	-	In	NEST-01 NEST-02 NEST-03 NEST-06 T068	mapped	C4	-	planned	rule	-	-
 NS-1278	Guide: tables	Resize, move, or lock a table	-	In	NTAB-08 T061 T070	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked; B-122-rows-columns-bars AC-10 and AC-11
 NS-1279	Guide: tables	Add text to tables	-	In	NCEL-01 NCEL-02 T074 T076	mapped	C4	-	planned	rule	-	-
@@ -1723,10 +1723,10 @@ NS-1649	Keys: Tables	Expand the current selection to include the first populated
 NS-1650	Keys: Tables	Expand the current selection to include the last populated cell in the current column	Option-Shift-Cmd-Down Arrow	In	NXVI-18 T074	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 NS-1651	Keys: Tables	Merge selected cells	Ctrl-Cmd-M	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 NS-1652	Keys: Tables	Unmerge selected cells	Ctrl-Shift-Cmd-M	In	NCEL-08 T062	mapped	C4	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
-NS-1653	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
-NS-1654	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
-NS-1655	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
-NS-1656	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	NCEL-09 NXVI-20 T065	added	C4	-	planned	rule	-	-
+NS-1653	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	NCEL-09 NXVI-20 T065	added	C4	Alt+Shift+Up	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+NS-1654	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	NCEL-09 NXVI-20 T065	added	C4	Alt+Shift+Down	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+NS-1655	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	NCEL-09 NXVI-20 T065	added	C4	Alt+Shift+Right	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
+NS-1656	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	NCEL-09 NXVI-20 T065	added	C4	Alt+Shift+Left	by decision	test	-	B-122-look-of-tables AC-18: Ctrl+Shift+Alt and an arrow move the window to another workspace in GNOME (D-022, D-227)
 NS-1657	Keys: Tables	Turn on autofill mode	Cmd-\	In	NCEL-04 T078	mapped	C4	On the page, around the table; Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 NS-1658	Keys: Tables	Autofill from the column before	Ctrl-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 NS-1659	Keys: Tables	Autofill from the row above	Option-Cmd-\	In	NCEL-04 NXVI-23 T078	added	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
@@ -1789,7 +1789,7 @@ NS-1776	Only in Numbers '09	Format > Chart > Show Legend, which becomes Hide Leg
 NS-1693	Only in Numbers '09	The menu of a table style: Set as Default Style for New Tables	-	In	NEST-05 T068	mapped	C4	-	planned	rule	-	Not in Numbers 16.0, where a new table takes the first style
 NS-1694	Only in Numbers '09	Edit > Mark for Move, Move	-	In	NTAB-17 NCEL-10 T079	mapped	C4	-	planned	rule	-	Not in Numbers 16.0, which moves cells by dragging
 NS-1695	Only in Numbers '09	Insert > Copied Rows, Copied Columns	-	In	NTAB-17 T058	mapped	C4	-	planned	rule	-	Not in Numbers 16.0, where Paste on a selected row or column does it
-NS-1696	Only in Numbers '09	Table > Allow Border Selection	-	In	NTAB-13 NCEL-09 T065	mapped	C4	-	planned	rule	-	Not in Numbers 16.0, which chooses the borders in the grid of nine buttons
+NS-1696	Only in Numbers '09	Table > Allow Border Selection	-	In	NTAB-13 NCEL-09 T065	mapped	C4	Cell tab > Border > Sides, nine buttons	by decision	test	-	B-122-look-of-tables AC-15: the borders are chosen as in Numbers 16.0, which has no such mode (D-001)
 NS-1697	Only in Numbers '09	Table > Show Reorganize Panel; Enable All Categories	-	In	NTAB-24 NTAB-25 NTAB-26 T009 T096 T097 T100	mapped	T3	-	planned	rule	-	In Numbers 16.0 sort, filter and categories are tabs of the Organize sidebar
 NS-1698	Only in Numbers '09	View > Show Print View, Show Layout	-	In	NINT-05 NIMP-01 T045	mapped	T1	-	planned	rule	-	In Numbers 16.0 the Print view opens with File > Print…. Read on the Lion VM on 17 December: the shortcuts are Option-Cmd-P and Shift-Cmd-L; File > Show Print View, the menu of the View button and a button of the bottom bar open the Print View too; Show Layout draws the boxes of the header, of the body and of the footer on each page
 NS-1699	Only in Numbers '09	View > New Inspector	-	In	NINT-09 T005	mapped	B1	One Inspector in the window	by decision	rule	-	Numbers '09 opens several Inspector windows; Numbers 16.0 and Desk have one pane (D-008)

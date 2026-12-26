@@ -221,8 +221,9 @@ T061	numbers	Done	C4	SF-46	Table	12	0	0	0	reusable	Every row of the survey that 
 T062	numbers	Done	C4	SF-47	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Merge cells
 T063	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Split cells
 T064	numbers	Done	done	SF-46	Table	3	1	0	0	adjust	Differ or are absent: NS-1645 Select the table name.	B-136	Table name
-T065	numbers	Started	C4	SF-46	Table	0	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Table outline, grid and cell borders
-T066	numbers	Started	C4	SF-46	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Alternating colors
+T065	numbers	Done	C4	SF-46	Table	12	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table outline, grid and cell borders
+T066	numbers	Done	C4	SF-46	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Alternating colors
+T067	numbers	Done	C4	SF-46	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Font size of the whole table
 T069	numbers	Done	done	SF-39	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 T070	numbers	Done	C4	SF-46	Table	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Lock table
 T071	numbers	Done	C4	SF-46	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table direction (bidi)
@@ -399,9 +400,9 @@ S115	keynote	Done	C2	SF-28	Canvas	10	3	0	0	adjust	Differ or are absent: KS-0383 
 S118	keynote	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
 S121	keynote	Done	C2	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
 S122	keynote	Started	C4	SF-46	Table	3	0	1	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122 B-161	Insert table
-S123	keynote	Started	C4	SF-48	Table	51	0	1	27	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
+S123	keynote	Started	C4	SF-48	Table	54	0	1	24	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
 S124	keynote	Done	C4	SF-47	Table	6	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Merge and split cells
-S125	keynote	Done	C4	SF-51	Table	6	0	0	9	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Cell formats
+S125	keynote	Done	C4	SF-51	Table	12	0	0	3	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Cell formats
 S126	keynote	Started	C4	SF-53	Table	0	0	1	18	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-161	Formulas and functions 🌐 (in 15)
 S127	keynote	Started	C4	SF-52	Table	7	0	0	2	reusable	The app does not use it yet, so it takes the mark of its function. The rules of the cells are one group of the Cell tab for the three apps (B-122).	B-122	Conditional highlighting, sort, fill
 S128	keynote	Done	C4	SF-46	Table	5	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Table title, lock table, bidi direction

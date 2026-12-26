@@ -9,8 +9,9 @@ use std::sync::Arc;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::cell::{Cell, CellText};
+use crate::lines::{Border, Edge};
 use crate::merges::Merges;
-use crate::table::{Area, Border, MAX_CELLS, MAX_HEADERS, Row, Table, TableOptions, TableStyle};
+use crate::table::{Area, MAX_CELLS, MAX_HEADERS, Row, Table, TableOptions, TableStyle};
 
 /// The table written, with what it holds borrowed.
 #[derive(Serialize)]
@@ -24,12 +25,45 @@ struct Written<'a, T: CellText> {
     header_cols: u32,
     footer_rows: u32,
     merges: &'a [Area],
-    /// The lines above each row and below the last, for each column.
-    h_borders: Vec<&'a Option<Border>>,
+    /// The lines above each row and below the last, for each column; none
+    /// when all are those of the look of the table.
+    h_borders: Vec<StoredEdge>,
     /// The lines left of each column and right of the last, for each row.
-    v_borders: Vec<&'a Option<Border>>,
+    v_borders: Vec<StoredEdge>,
     style: &'a TableStyle,
     options: &'a TableOptions,
+    lines_in_look: bool,
+}
+
+/// A side of a cell in the lists of lines: the line, null for none, and true
+/// for that of the look of the table.
+#[derive(Clone, Copy, Serialize, Deserialize)]
+#[serde(untagged)]
+enum StoredEdge {
+    Look(bool),
+    Own(Option<Border>),
+}
+
+impl From<StoredEdge> for Edge {
+    fn from(stored: StoredEdge) -> Self {
+        match stored {
+            StoredEdge::Look(_) => Self::Look,
+            StoredEdge::Own(border) => Self::Own(border),
+        }
+    }
+}
+
+/// The sides of the cells as they are stored.
+fn stored<'a>(edges: impl Iterator<Item = &'a Edge>) -> Vec<StoredEdge> {
+    let stored = |edge: &Edge| match *edge {
+        Edge::Look => StoredEdge::Look(true),
+        Edge::Own(border) => StoredEdge::Own(border),
+    };
+    let all: Vec<StoredEdge> = edges.map(stored).collect();
+    match all.iter().all(|edge| matches!(edge, StoredEdge::Look(_))) {
+        true => Vec::new(),
+        false => all,
+    }
 }
 
 /// The table read.
@@ -44,10 +78,14 @@ struct Read<T: CellText> {
     header_cols: u32,
     footer_rows: u32,
     merges: Vec<Area>,
-    h_borders: Vec<Option<Border>>,
-    v_borders: Vec<Option<Border>>,
+    h_borders: Vec<StoredEdge>,
+    v_borders: Vec<StoredEdge>,
     style: TableStyle,
     options: TableOptions,
+    /// Whether the look of the table has lines. A file saved before it had
+    /// says those of each cell alone.
+    #[serde(default)]
+    lines_in_look: bool,
 }
 
 impl<T: CellText + Serialize> Serialize for Table<T> {
@@ -61,15 +99,11 @@ impl<T: CellText + Serialize> Serialize for Table<T> {
             header_cols: self.header_cols,
             footer_rows: self.footer_rows,
             merges: self.merges.areas(),
-            h_borders: self
-                .rows
-                .iter()
-                .flat_map(|r| &r.above)
-                .chain(&self.below)
-                .collect(),
-            v_borders: self.rows.iter().flat_map(|r| &r.left).collect(),
+            h_borders: stored(self.rows.iter().flat_map(|r| &r.above).chain(&self.below)),
+            v_borders: stored(self.rows.iter().flat_map(|r| &r.left)),
             style: &self.style,
             options: &self.options,
+            lines_in_look: true,
         }
         .serialize(serializer)
     }
@@ -96,11 +130,12 @@ fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
             && u64::from(m.row) + u64::from(m.rows) <= r
             && u64::from(m.col) + u64::from(m.cols) <= c
     };
+    let lines = |of: &[StoredEdge], wanted: usize| of.is_empty() || of.len() == wanted;
     if !fits(rows)
         || !fits(cols)
         || read.cells.len() != rows * cols
-        || read.h_borders.len() != (rows + 1) * cols
-        || read.v_borders.len() != rows * (cols + 1)
+        || !lines(&read.h_borders, (rows + 1) * cols)
+        || !lines(&read.v_borders, rows * (cols + 1))
         || read.header_rows > MAX_HEADERS
         || read.header_cols > MAX_HEADERS
         || u64::from(read.header_rows) + u64::from(read.footer_rows) > r
@@ -111,8 +146,19 @@ fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
     }
     let merges = Arc::new(Merges::new(&read.merges)?);
     let mut cells = read.cells.into_iter();
-    let mut above = read.h_borders.into_iter();
-    let mut left = read.v_borders.into_iter();
+    let looks = std::iter::repeat(Edge::Look);
+    let mut above = read
+        .h_borders
+        .into_iter()
+        .map(Edge::from)
+        .chain(looks.clone())
+        .take((rows + 1) * cols);
+    let mut left = read
+        .v_borders
+        .into_iter()
+        .map(Edge::from)
+        .chain(looks)
+        .take(rows * (cols + 1));
     let rows = read
         .heights
         .into_iter()
@@ -125,7 +171,7 @@ fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
             })
         })
         .collect();
-    Some(Table {
+    let mut table = Table {
         name: read.name,
         widths: read.widths,
         rows,
@@ -136,7 +182,11 @@ fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
         merges,
         style: read.style,
         options: read.options,
-    })
+    };
+    if !read.lines_in_look {
+        table.settle_lines();
+    }
+    Some(table)
 }
 
 #[cfg(test)]
@@ -150,6 +200,7 @@ mod tests {
         table.type_text(1, 0, "Name", &Locale::en_us());
         table.set_height(2, 33_000);
         table.set_h_border(3, 1, None);
+        table.set_v_border(0, 1, None);
         table
             .merge(Area::between((1, 1), (2, 1)), &Locale::en_us())
             .unwrap();
@@ -167,6 +218,7 @@ mod tests {
         assert_eq!(stored["heights"][2], 33_000);
         assert_eq!(stored["h_borders"].as_array().unwrap().len(), 8);
         assert!(stored["h_borders"][7].is_null());
+        assert_eq!(stored["h_borders"][0], true);
         assert_eq!(stored["v_borders"].as_array().unwrap().len(), 9);
     }
 

@@ -13,7 +13,8 @@ use desk_chart::{BarShape, Chart, ChartData, ChartKind};
 use desk_model::{Alignment, CharAttrs, CharFormat, Document, NodeId, Paragraph, RichText};
 use desk_odf as odf;
 use desk_table::{
-    Area, Border, CellFill, Content, Format, HAlign, LineStyle, Locale, Num, Rgba, VAlign,
+    Area, Border, CellFill, Content, Format, HAlign, Line, LineStyle, Lines, Locale, Num, Rgba,
+    TableStyle, VAlign,
 };
 
 use super::data_styles::{self, currency_code, currency_symbol};
@@ -742,6 +743,7 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
     for area in merges {
         let _ = table.merge(area, &locale);
     }
+    table.settle_lines();
     table
 }
 
@@ -908,24 +910,26 @@ pub(crate) fn import_chart(
     Some(chart)
 }
 
-/// The cell style of a part of a table style: its fill, its lines, the
-/// room in its cells and the font of its text.
+/// The cell style of a part of a table style: its fill, its lines above,
+/// below, left and right, the room in its cells and the font of its text.
 fn template_cell_style(
     name: String,
     fill: Option<Rgba>,
-    look: &desk_model::TableLook,
+    lines: [Line; 4],
+    look: &TableStyle,
 ) -> odf::Style {
     let mut properties = odf::Properties::default();
-    let border = odf_border(look.border).or(Some(odf::Border::None));
+    let [top, bottom, left, right] =
+        lines.map(|line| odf_border(line.drawn()).or(Some(odf::Border::None)));
     let t = &mut properties.table;
     t.background = fill.map(odf_color);
-    t.border_top = border;
-    t.border_bottom = border;
-    t.border_left = border;
-    t.border_right = border;
-    t.padding = Some(pt(look.style.padding));
-    properties.text.font_family = Some(look.style.font.clone());
-    properties.text.font_size = Some(pt(look.style.font_size));
+    t.border_top = top;
+    t.border_bottom = bottom;
+    t.border_left = left;
+    t.border_right = right;
+    t.padding = Some(pt(look.padding));
+    properties.text.font_family = Some(look.font.clone());
+    properties.text.font_size = Some(pt(look.font_size));
     odf::Style {
         name,
         family: odf::Family::TableCell,
@@ -939,22 +943,35 @@ fn template_cell_style(
 /// `Desk_Table_Style_`, which no other style of Desk takes.
 pub(crate) fn export_table_styles(document: &Document, out: &mut odf::TextDocument) {
     for (i, entry) in document.table_styles().iter().enumerate() {
-        let look = &entry.look;
-        let s = &look.style;
+        let s = &entry.look;
+        let l = &s.lines;
         let prefix = format!("Desk_Table_Style_{}", i + 1);
-        let mut part = |suffix: &str, fill: Option<Rgba>| {
+        let mut part = |suffix: &str, fill: Option<Rgba>, lines| {
             let name = format!("{prefix}.{suffix}");
             out.styles
-                .push(template_cell_style(name.clone(), fill, look));
+                .push(template_cell_style(name.clone(), fill, lines, s));
             Some(name)
         };
+        // The sides that are between two cells of a part have its gridlines,
+        // and the others the outline and the lines between the parts.
+        let across = |line: Line, top, bottom| [top, bottom, line, line];
+        let body = [l.body_rows, l.body_rows, l.body_columns, l.body_columns];
+        let down = [l.header_columns, l.header_columns, l.outline, l.separators];
         let template = odf::TableTemplate {
             name: entry.name.to_string(),
-            first_row: part("FirstRow", s.header_row_fill),
-            first_column: part("FirstColumn", s.header_column_fill),
-            last_row: part("LastRow", s.footer_fill),
-            even_rows: s.alternating.and_then(|c| part("EvenRows", Some(c))),
-            body: part("Body", s.body_fill),
+            first_row: part(
+                "FirstRow",
+                s.header_row_fill,
+                across(l.header_rows, l.outline, l.separators),
+            ),
+            first_column: part("FirstColumn", s.header_column_fill, down),
+            last_row: part(
+                "LastRow",
+                s.footer_fill,
+                across(l.footer_rows, l.separators, l.outline),
+            ),
+            even_rows: s.alternating.and_then(|c| part("EvenRows", Some(c), body)),
+            body: part("Body", s.body_fill, body),
         };
         out.table_templates.push(template);
     }
@@ -985,8 +1002,8 @@ pub(super) fn import_table_styles(
         let fill = |name: &Option<String>| {
             cell(name).and_then(|s| s.properties.table.background.map(rgba))
         };
-        let mut look = desk_model::TableLook::default();
-        let s = &mut look.style;
+        let mut look = TableStyle::default();
+        let s = &mut look;
         s.header_row_fill = fill(&template.first_row);
         s.header_column_fill = fill(&template.first_column);
         s.footer_fill = fill(&template.last_row);
@@ -1004,8 +1021,21 @@ pub(super) fn import_table_styles(
             if let Some(padding) = p.table.padding {
                 s.padding = thousandths(padding).min(desk_table::MAX_INSET);
             }
-            look.border = model_border(p.table.border_top);
         }
+        let line = |of: &Option<String>, side: fn(&odf::TableProperties) -> Option<odf::Border>| {
+            // A part that the template does not have is as the body.
+            let of = cell(of).or(body)?;
+            model_border(side(&of.properties.table))
+        };
+        look.lines = Lines::of([
+            line(&template.first_row, |t| t.border_top),
+            line(&template.first_row, |t| t.border_bottom),
+            line(&template.body, |t| t.border_top),
+            line(&template.body, |t| t.border_left),
+            line(&template.first_row, |t| t.border_left),
+            line(&template.first_column, |t| t.border_top),
+            line(&template.last_row, |t| t.border_left),
+        ]);
         let own = document
             .table_styles()
             .iter()

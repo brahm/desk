@@ -1826,6 +1826,44 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::Table),
     Command::menu("win.table-reverse", n_("Reverse Table _Direction")).when(When::Table),
+    // Ctrl-Option-Cmd and an arrow in iWork 16.0. Ctrl+Shift+Alt and an arrow
+    // move the window to another workspace in GNOME.
+    Command::run(
+        "win.table-border('top')",
+        n_("Add or Remove Top Border"),
+        &["<Alt><Shift>Up"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Add or Remove Top Border"))
+    .when(When::CellsLook),
+    Command::run(
+        "win.table-border('bottom')",
+        n_("Add or Remove Bottom Border"),
+        &["<Alt><Shift>Down"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Add or Remove Bottom Border"))
+    .when(When::CellsLook),
+    Command::run(
+        "win.table-border('left')",
+        n_("Add or Remove Left Border"),
+        &["<Alt><Shift>Left"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Add or Remove Left Border"))
+    .when(When::CellsLook),
+    Command::run(
+        "win.table-border('right')",
+        n_("Add or Remove Right Border"),
+        &["<Alt><Shift>Right"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Add or Remove Right Border"))
+    .when(When::CellsLook),
     // Table > Select of iWork 16.0. The arrows are those of the spreadsheets
     // of GNOME, and Ctrl+Alt with them changes the workspace.
     Command::run(

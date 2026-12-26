@@ -490,6 +490,7 @@ impl Inspector {
             table_typing,
             data_format,
             cell,
+            cell_borders,
             highlight,
             cell_alignment,
             cell_layout,
@@ -509,7 +510,11 @@ impl Inspector {
                         table_typing,
                     ],
                 ),
-                Tab::new("cell", n_("Cell"), &[data_format, cell, highlight]),
+                Tab::new(
+                    "cell",
+                    n_("Cell"),
+                    &[data_format, cell, cell_borders, highlight],
+                ),
                 // Whole cells take no list (B-317-text-of-cells AC-17).
                 Tab::new(
                     "text",

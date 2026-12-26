@@ -399,7 +399,10 @@ impl Document {
 }
 
 /// Paragraphs with a change made to the look of each of their runs.
-fn with_letters(paragraphs: &[Paragraph], change: impl Fn(&mut CharAttrs)) -> Vec<Paragraph> {
+pub(crate) fn with_letters(
+    paragraphs: &[Paragraph],
+    change: impl Fn(&mut CharAttrs),
+) -> Vec<Paragraph> {
     (paragraphs.iter())
         .map(|p| {
             let runs = p.runs().map(|run| {

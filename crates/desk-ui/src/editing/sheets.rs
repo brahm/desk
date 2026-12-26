@@ -69,7 +69,7 @@ impl TextEditor {
             {
                 let table = std::sync::Arc::make_mut(table);
                 if let Some(entry) = look {
-                    entry.look.apply_to(table);
+                    table.style = entry.look;
                 }
                 if let Some(kind) = kind {
                     table.set_kind(kind);

@@ -7,8 +7,8 @@
 //! tab of the Format pane, where a click gives the style to the selected
 //! table.
 
-use desk_model::table::Rgba;
-use desk_model::{StyleId, TableLook, TableStyleEntry};
+use desk_model::table::{Area, Border, Rgba, TableStyle};
+use desk_model::{StyleId, Table, TableStyleEntry};
 use gtk::prelude::*;
 
 use crate::i18n::{n_, tr};
@@ -29,67 +29,60 @@ const NAMES: [&str; 6] = [
 const WIDTH: i32 = 64;
 const HEIGHT: i32 = 46;
 /// The rows and columns of a picture: one of headers, three of body.
-const ROWS: usize = 4;
-const COLUMNS: usize = 4;
+const ROWS: u32 = 4;
+const COLUMNS: u32 = 4;
 
 fn rgb(c: Rgba) -> (f64, f64, f64) {
     let part = |v: u8| f64::from(v) / 255.0;
     (part(c.r), part(c.g), part(c.b))
 }
 
-/// The fill of a cell of the picture: the header row, the header column,
-/// every other body row, or the body.
-fn cell_fill(look: &TableLook, row: usize, col: usize) -> Option<Rgba> {
-    let s = &look.style;
-    if row == 0 {
-        s.header_row_fill
-    } else if col == 0 && s.header_column_fill.is_some() {
-        s.header_column_fill
-    } else if row.is_multiple_of(2) && s.alternating.is_some() {
-        s.alternating
-    } else {
-        s.body_fill
-    }
-}
-
 /// A small table in the look of a style.
-pub fn picture(look: &TableLook) -> gtk::DrawingArea {
+pub fn picture(look: &TableStyle) -> gtk::DrawingArea {
     let area = gtk::DrawingArea::builder()
         .content_width(WIDTH)
         .content_height(HEIGHT)
         .build();
-    let look = look.clone();
+    let mut table = Table::new(ROWS, COLUMNS);
+    table.style = look.clone();
     area.set_draw_func(move |_, cr, w, h| {
         let (w, h) = (f64::from(w), f64::from(h));
-        let (cw, ch) = (w / COLUMNS as f64, h / ROWS as f64);
+        let (cw, ch) = (w / f64::from(COLUMNS), h / f64::from(ROWS));
+        let x = |col: u32| (f64::from(col) * cw).round().clamp(0.5, w - 0.5);
+        let y = |row: u32| (f64::from(row) * ch).round().clamp(0.5, h - 0.5);
         cr.set_source_rgb(1.0, 1.0, 1.0);
         cr.rectangle(0.0, 0.0, w, h);
         cr.fill().ok();
-        for row in 0..ROWS {
-            for col in 0..COLUMNS {
-                if let Some(fill) = cell_fill(&look, row, col) {
-                    let (r, g, b) = rgb(fill);
-                    cr.set_source_rgb(r, g, b);
-                    cr.rectangle(col as f64 * cw, row as f64 * ch, cw, ch);
-                    cr.fill().ok();
-                }
+        let cells = Area::between((0, 0), (ROWS - 1, COLUMNS - 1));
+        for (row, col) in cells.cells() {
+            if let Some(fill) = table.background(row, col) {
+                let (r, g, b) = rgb(fill);
+                cr.set_source_rgb(r, g, b);
+                cr.rectangle(f64::from(col) * cw, f64::from(row) * ch, cw, ch);
+                cr.fill().ok();
             }
         }
-        if let Some(border) = look.border {
-            let (r, g, b) = rgb(border.color);
-            cr.set_source_rgb(r, g, b);
-            cr.set_line_width(1.0);
-            for i in 0..=ROWS {
-                let y = (i as f64 * ch).round().clamp(0.5, h - 0.5);
-                cr.move_to(0.0, y);
-                cr.line_to(w, y);
+        cr.set_line_width(1.0);
+        let line = |border: Option<Border>, from: (f64, f64), to: (f64, f64)| {
+            if let Some(border) = border {
+                let (r, g, b) = rgb(border.color);
+                cr.set_source_rgb(r, g, b);
+                cr.move_to(from.0, from.1);
+                cr.line_to(to.0, to.1);
+                cr.stroke().ok();
             }
-            for i in 0..=COLUMNS {
-                let x = (i as f64 * cw).round().clamp(0.5, w - 0.5);
-                cr.move_to(x, 0.0);
-                cr.line_to(x, h);
+        };
+        for row in 0..=ROWS {
+            for col in 0..COLUMNS {
+                let y = y(row);
+                line(table.h_border(row, col), (x(col), y), (x(col + 1), y));
             }
-            cr.stroke().ok();
+        }
+        for row in 0..ROWS {
+            for col in 0..=COLUMNS {
+                let x = x(col);
+                line(table.v_border(row, col), (x, y(row)), (x, y(row + 1)));
+            }
         }
     });
     area

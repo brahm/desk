@@ -1328,6 +1328,7 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
             }
         }
     }
+    table.settle_lines();
 }
 
 /// Puts on the cells of a table the comments of Pages '09 on them, which

@@ -14,8 +14,9 @@ use desk_model::{BorderSides, Length, ParaAttrs, ParaBorder, ParaFormat, Rgba};
 use crate::editing::{Format, differ};
 use crate::effects::{ColorRow, STYLES, style_name};
 use crate::fill_rows::{DIFFERENT, color_row, combo, say_different};
-use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
+use crate::formatting::{EditorOf, from_gdk, to_gdk};
 use crate::i18n::tr;
+use crate::line_button::{AROUND, Line, line_button};
 use crate::rows;
 
 /// A button of the Sides row.
@@ -78,53 +79,16 @@ impl Side {
         sides
     }
 
-    /// Its button, with a small square that has its line thick.
+    /// Its button.
     fn button(self) -> gtk::ToggleButton {
-        const SIDE: i32 = 18;
-        let picture = gtk::DrawingArea::builder()
-            .content_width(SIDE)
-            .content_height(SIDE)
-            .halign(gtk::Align::Center)
-            .valign(gtk::Align::Center)
-            .build();
-        picture.set_draw_func(move |area, cr, width, height| {
-            let (a, b) = (3.5, f64::from(width.min(height)) - 3.5);
-            let color = area.color();
-            let line = |points: &[(f64, f64)], width: f64, alpha: f32| {
-                cr.set_source_rgba(
-                    f64::from(color.red()),
-                    f64::from(color.green()),
-                    f64::from(color.blue()),
-                    f64::from(color.alpha() * alpha),
-                );
-                cr.set_line_width(width);
-                for (x, y) in points {
-                    cr.line_to(*x, *y);
-                }
-                if points.len() > 2 {
-                    cr.close_path();
-                }
-                // A context that failed draws nothing more.
-                let _ = cr.stroke();
-            };
-            let square = [(a, a), (b, a), (b, b), (a, b)];
-            line(&square, 1.0, 0.4);
-            match self {
-                Self::Above => line(&square[..2], 2.4, 1.0),
-                Self::Right => line(&square[1..3], 2.4, 1.0),
-                Self::Below => line(&square[2..], 2.4, 1.0),
-                Self::Left => line(&[(a, a), (a, b)], 2.4, 1.0),
-                Self::Around => line(&square, 2.4, 1.0),
-            }
-        });
-        let name = self.name();
-        let button = gtk::ToggleButton::builder()
-            .child(&picture)
-            .tooltip_text(&name)
-            .valign(gtk::Align::Center)
-            .build();
-        labelled(&button, &name);
-        button
+        let lines: &[Line] = match self {
+            Self::Above => &[Line::Across(0)],
+            Self::Below => &[Line::Across(2)],
+            Self::Left => &[Line::Down(0)],
+            Self::Right => &[Line::Down(2)],
+            Self::Around => &AROUND,
+        };
+        line_button(&self.name(), lines, false)
     }
 }
 
