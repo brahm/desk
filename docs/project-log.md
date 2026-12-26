@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Compute large tables whole, and write formulas that LibreOffice reads (#640)
+
+##### What this changes
+
+The first parts of phase C4, the tables: its plan, and an engine that a large table does not stop.
+
+- A total of the rows above, `=SUM(B$2:B3)`, reads one row more than the one above it. In 20,000 rows it takes 0.03 s. Before, it took 3.8 s and the last rows showed an error (B-206). Totals of the rows below, `=SUM(B2:B$20000)`, are computed too.
+- Totals keep what each sum loses to rounding: 20,000 times 0.1 is 2,000, and no longer 1,999.99999999999.
+- COUNTIF, SUMIF, AVERAGEIF, MATCH, VLOOKUP and HLOOKUP find a value in an index from the second time that a range is asked for. In 20,000 rows all the formulas are computed, in about 0.04 s. Before, some hundreds or thousands were and the others showed an error.
+- A copy of a table shares its rows, so the history keeps only the rows that an edit changes (B-054). Merged cells are found by row (B-056).
+- TODAY, NOW and the year of a date typed without one go by the local time, and not by UTC (B-207).
+- In a file of Desk Tables, the formulas of the second table of a sheet read its own cells in other programs (B-266).
+- LibreOffice showed `Err:510` in place of each formula that Desk saved, as the prefix of the formulas was not declared. It computes them now.
+- The words "nan" and "inf" are words in a formula, and no longer numbers. A number past the largest one stays as the text typed.
+- A table read from a file is refused when two merged cells overlap, as well as when its parts do not agree with its size.
+
+##### Inventory rows and decisions
+
+- B-054, B-056, B-206, B-207 and B-266 are closed.
+- S-038, of the class Resource and file handling in `crates/desk-formula/src`, is found and fixed here.
+- `docs/phases/C4.md` is the plan of the phase, in nine parts. The roadmap has its 55 rows and 238 functions.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- Each fix has a test with its id. The tests of the running total and of the lookups compute 20,000 and 5,000 rows within the limit of work. Another compares each function with an index and without one.
+- LibreOffice opened a file with two tables in a sheet, and computed the formulas of both.
+- The automatic review found that the test of the clock could fail about once in 120 runs, by rounding. It now compares in seconds, and passes in three time zones.
+- The unit and widget tests, the reading and writing tests, and random actions on 40 documents pass.
+
+##### Risk of merging
+
+- Medium. The table holds its cells in another way, under every command of rows, columns and cells. What a file holds did not change.
+
+##### Left undone
+
+- A column of SUMSQ, STDEV, MEDIAN or another function that reads all the rows above it still spends the limit of work, past about 16,000 rows, and its last rows show an error. This moves from C4 to T5 (B-335).
+- C4 starts before C3 closes. All of C3 is built except the badge of a link (B-316), which waits for the maker.
+
+##### Records updated
+
+- The plan of the phase, the roadmap, the backlog, the register of security and the validation of the code.
+
 #### Fix what the security audit of phase C3 found (#639)
 
 ##### What this changes
