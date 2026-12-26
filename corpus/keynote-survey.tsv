@@ -327,12 +327,12 @@ KS-0290	Format: Edit Slide Layouts	Slide Layout pane, Appearance: Title, Body, S
 KS-0291	Format: Edit Slide Layouts	Slide Layout pane: Allow Layering	-	In	KMES-12 S059	mapped	S1	-	planned	rule	-	-
 KS-0292	Format: Edit Slide Layouts	Slide Layout pane, Background: Standard and Dynamic	-	In	KMES-11 KXVI-15 S052 S053	added	S1	-	planned	rule	-	-
 KS-0293	Format: Edit Slide Layouts	A new, a duplicated, a renamed and a deleted layout; a layout dragged to another place in the list	-	In	KMES-03 KMES-05 S054	mapped	S1	-	planned	screen	-	Read on the Mac on 20 December 2026, in Portuguese. New Slide Layout makes a copy of the layout selected, named with (copy), right after it; Duplicate makes (copy 2); Rename edits the name under the thumbnail, and the blue bar follows; a drag opens a gap and the layout stays where it is dropped; Delete takes an unused layout away at once, with no question (KS-1409 for one in use)
-KS-0294	Format: text	The button of the paragraph style, Body in a new box, which opens the list of styles	-	In	KXVI-17 S081	added	C3	Text tab > Paragraph Style, a button that opens the styles	planned	rule	-	-
+KS-0294	Format: text	The button of the paragraph style, Body in a new box, which opens the list of styles	-	In	KXVI-17 S081	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37: t139_s081_s082_the_popovers_of_the_styles_give_one
 KS-0295	Format: text	The subtabs Style and Layout	-	In	KINT-14 S004 S088	mapped	B1 C3	Text tab > Style, Layout and More	planned	rule	-	-
 KS-0296	Format: text	Style: Font, with family, typeface, size with arrows	-	In	KTXT-02 S064	mapped	C3	Text tab > Font: Family, Type and Size	same	test	-	-
 KS-0297	Format: text	Style: Bold, Italic, Underline, Strikethrough	-	In	KTXT-02 S064	mapped	C3	Text tab > Style	same	test	-	-
 KS-0298	Format: text	Style: the gear of the advanced options (character spacing, baseline, capitalization, ligatures, outline, shadow, background colour)	-	In	KTXT-02 KXVI-22 S067 S069 S070 S066	added	C3	Text tab > Advanced Options, and the effects of the letters	same	test	-	-
-KS-0299	Format: text	Style: Character Styles, None at first	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	planned	rule	-	-
+KS-0299	Format: text	Style: Character Styles, None at first	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	same	test	-	B-125 AC-39: t139_s081_s082_the_popovers_of_the_styles_give_one
 KS-0300	Format: text	Style: Text Color, a menu of colour, gradient and image fill with a well	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
 KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment > Horizontal, four buttons and Right to Left	same	test	-	s088_t140_the_alignment_and_the_spacing_of_a_text_show
 KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	Style tab > Alignment > Indent	same	test	-	B-125-text-panes AC-5 and AC-6 (D-180)
@@ -971,13 +971,13 @@ KS-0934	Guide: text	Change the font or font size; Add bold, italic, underline, o
 KS-0935	Guide: text	Change the color of text	-	In	KTXT-02 KXVI-21 S066	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
 KS-0936	Guide: text	Change text capitalization	-	In	KXVI-23 S068	added	C3	Text tab > Advanced Options > Capitalization	same	test	-	-
 KS-0937	Guide: text	Add a shadow or outline to text	-	In	KTXT-02 S067	mapped	C3	Style tab > Characters > Outline, and Text Shadow	same	test	-	B-125-text-panes AC-7
-KS-0938	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style	-	In	KXVI-17 S081	added	C3	-	planned	rule	-	Keynote '09 had no named styles (KTXT-01)
-KS-0939	Guide: text	Use a keyboard shortcut to apply a style	-	In	KXVI-20 S084	added	C3	-	planned	rule	-	-
+KS-0938	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style	-	In	KXVI-17 S081	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37, AC-38 and AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface. The sizes of the ready styles are those of Desk (D-186)
+KS-0939	Guide: text	Use a keyboard shortcut to apply a style	-	In	KXVI-20 S084	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	same	test	-	B-125 AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface
 KS-0940	Guide: text	Adjust character spacing	-	In	KTXT-02 S070	mapped	C3	Text tab > Advanced Options > Character Spacing	same	test	-	-
 KS-0941	Guide: text	Add drop caps	-	In	KXVI-24 S072	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 KS-0942	Guide: text	Raise and lower characters and text	-	In	KTXT-02 S069	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	same	test	-	-
 KS-0943	Guide: text	Format fractions automatically	-	In	KXVI-25 S073	added	C3	-	planned	rule	-	-
-KS-0944	Guide: text	Create and use character styles	-	In	KXVI-18 S082	added	C3	-	planned	rule	-	-
+KS-0944	Guide: text	Create and use character styles	-	In	KXVI-18 S082	added	C3	Text tab > Font > Character Style	same	test	-	B-125 AC-39 and AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface
 KS-0945	Guide: text	Format dashes and quotation marks	-	In	KTXT-10 S074	mapped	C3	-	planned	rule	-	-
 KS-0946	Guide: text	Format Chinese, Japanese, or Korean text	-	In	KXVI-26 S080	added	C3	-	planned	rule	-	-
 KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops > Add Tab Stop	same	test	-	B-125-text-panes AC-10
@@ -1170,7 +1170,7 @@ KS-1133	Keys: Formatting text	Insert a paragraph break	Return	In	KTXT-12 S063	ma
 KS-1134	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O	In	KTXT-12 S063	mapped	C3	-	n/a	rule	-	Emacs key of macOS (D-022)
 KS-1135	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	KTXT-12 S076	mapped	C3	Ctrl+.	same	test	-	GNOME key (D-022); B-169 AC-28
 KS-1136	Keys: Formatting text	Transpose the characters on either side of the insertion point	Ctrl-T	NA	-	-	-	-	n/a	rule	-	A key of the text system of macOS
-KS-1137	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	Assign a shortcut key	In	KXVI-20 S084	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	planned	rule	-	-
+KS-1137	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	Assign a shortcut key	In	KXVI-20 S084	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	same	test	-	B-125 AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface. The keys are those of GNOME (STY-04)
 KS-1138	Keys: Finding and reviewing	Find	Cmd-F	In	KTXT-11 S163	mapped	C3	Ctrl+F	same	test	-	-
 KS-1139	Keys: Finding and reviewing	Find next (while in the Find window)	Cmd-G	In	KTXT-11 S163	mapped	C3	Ctrl+G	same	test	-	-
 KS-1140	Keys: Finding and reviewing	Find previous (while in the Find window)	Shift-Cmd-G	In	KTXT-11 S163	mapped	C3	Shift+Ctrl+G	same	test	-	-

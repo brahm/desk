@@ -17,7 +17,8 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::{
-    Length, ListLabel, ListLevel, ListStyle, NumberFormat, Position, Style, StyleId, Styles,
+    Length, ListLabel, ListLevel, ListStyle, NumberFormat, Position, Style, StyleFamily, StyleId,
+    Styles,
 };
 use gtk::{glib, pango};
 
@@ -28,7 +29,8 @@ use crate::formatting::{EditorOf, labelled};
 use crate::i18n::tr;
 use crate::preferences::Units;
 use crate::ready::Ready;
-use crate::styles_popover::{Entry, StylesPopover};
+use crate::style_looks::{shown_name, sorted};
+use crate::styles_popover::{Entry, StylesPopover, in_use};
 use crate::tab_stops::{self, string_list};
 
 /// The kinds of label, in the order of their list.
@@ -142,14 +144,18 @@ impl Shown {
     }
 }
 
+/// Whether a paragraph overrides its list style.
+fn is_changed(list: Option<&ListStyle>, paragraph: &desk_model::ParaFormat) -> bool {
+    list.is_some() && paragraph.list_override.is_some()
+}
+
 /// The name of the list style of a paragraph, with an asterisk when the
 /// paragraph overrides it.
 fn style_name(list: Option<&ListStyle>, paragraph: &desk_model::ParaFormat) -> String {
     let name = list
         .filter(|list| !is_none(list))
-        .map_or_else(|| tr(NONE), |list| list.name.to_string());
-    let overridden = list.is_some() && paragraph.list_override.is_some();
-    format!("{name}{}", if overridden { "*" } else { "" })
+        .map_or_else(|| tr(NONE), |list| shown_name(&list.name));
+    in_use(&name, is_changed(list, paragraph))
 }
 
 /// Whether a list style stands for no list style.
@@ -159,32 +165,24 @@ fn is_none(list: &ListStyle) -> bool {
 
 /// The list styles of a document after None, for their popover.
 fn entries(styles: &Styles, format: &Format) -> Vec<Entry> {
-    let current = format
-        .list
-        .as_ref()
-        .filter(|list| !is_none(list))
-        .map(|list| list.id);
-    let in_use = style_name(format.list.as_ref(), &format.paragraph);
-    let name = |id: Option<StyleId>, name: &str| {
-        if id == current {
-            in_use.clone()
-        } else {
-            name.to_owned()
+    let list = format.list.as_ref();
+    let current = list.filter(|list| !is_none(list)).map(|list| list.id);
+    let changed = is_changed(list, &format.paragraph);
+    let entry = |id: Option<StyleId>, name: String, sample| Entry {
+        id,
+        name,
+        look: None,
+        sample,
+        current: id == current,
+        changed: id == current && changed,
+    };
+    let none = entry(None, tr(NONE), None);
+    let lists = sorted(styles, StyleFamily::List);
+    let lists = lists.iter().filter_map(|style| match style {
+        Style::List(list) if !is_none(list) => {
+            let sample = sample(list.level(0));
+            Some(entry(Some(list.id), shown_name(&list.name), Some(sample)))
         }
-    };
-    let none = Entry {
-        id: None,
-        name: name(None, &tr(NONE)),
-        sample: None,
-        current: current.is_none(),
-    };
-    let lists = styles.iter().filter_map(|style| match style {
-        Style::List(list) if !is_none(list) => Some(Entry {
-            id: Some(list.id),
-            name: name(Some(list.id), &list.name),
-            sample: Some(sample(list.level(0))),
-            current: current == Some(list.id),
-        }),
         _ => None,
     });
     std::iter::once(none).chain(lists).collect()
@@ -398,6 +396,7 @@ impl ListsGroup {
             &tr("List Styles"),
             "styles.new-list",
             crate::styles_drawer::popover_menu(),
+            None,
             move || {
                 read().map_or_else(Vec::new, |editor| {
                     entries(&editor.styles(), &editor.format())
@@ -1011,7 +1010,7 @@ mod tests {
     /// The group over a new document of three lines, all selected.
     fn with_group(check: fn(&TextEditor, &ListsGroup, &dyn Fn())) {
         crate::with_gtk(move || {
-            let document = crate::templates::with_list_styles(Document::new_word_processing());
+            let document = crate::templates::with_ready_styles(Document::new_word_processing());
             let view = crate::DocumentView::new();
             let editor = TextEditor::new(&view, document);
             editor.replace_selection("Typing", "one\ntwo\nthree");

@@ -4348,6 +4348,62 @@ paragraph, and objects on a second page.
 <!-- records: begin, after fb77166 -->
 <!-- Built by scripts/records.py from the commits of main: edit the pull request, not these lines. -->
 
+### 2026-12-26
+
+#### Build the lists of the approved mockups (B-125) (#619)
+
+##### What this changes
+
+Bullets & Numbering is now as the approved mockups writer/400 to 413 draw it, on a page, a sheet and a slide. A bug that lost lists when a document was saved is fixed too.
+
+- Lists in a text box, a shape, a title, a caption, a header or a footer were lost when a document was saved in ODF. They now come back.
+- The text of a list in a box of a LibreOffice file did not show at all. It does now, with its list.
+- A new document has the list styles None, Bullet, Big Bullet, Dash, Image, Numbered, Lettered, Harvard and Note Taking.
+- List Style opens a list of them, each with its label. The + makes a style from the selection. The arrow of each opens Redefine from Selection, Clear Override, Rename, Delete and Shortcut.
+- Kind has No Bullets, Text Bullets, Image Bullets and Numbers, and only the rows of that kind show. No Bullets leaves the text where it is.
+- Ready Bullets has twelve characters. Ready Images has sixty pictures drawn by Desk.
+- Items that differ say Different Values in the rows they do not share, and the value chosen goes to all.
+- Tiered Numbers is a switch, and it comes back with the file on the first level too.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- T141, S091, S092 and S093 are done, and SF-36 is reusable. This is part 6 of C3 (B-125).
+- B-324 now names the lists of the text of a cell too.
+- D-185 is new.
+- `desk:tiered` is new in `docs/odf-extensions.md`: ODF has no place for tiered numbers on the first level.
+- The popover of the styles is in the component table of `docs/interface/proposals/README.md`.
+
+##### Decisions assumed
+
+D-185, for what no reading says of iWork 16.0:
+
+- A list style that is chosen leaves nothing of what the items had. Kind and the rows under it go over the list style, which shows with an asterisk.
+- Outside a list, a kind gives its ready style. Only the list style None takes the text out of its list.
+- The three apps have the same nine list styles. The sizes and marks of Big Bullet, Dash, Lettered and Note Taking are Desk's own.
+
+##### How it was tested
+
+- Tests by the criteria AC-29 to AC-36 of `docs/specs/B-125-text-panes.md`, in the model, the pane, the three surfaces and the files.
+- A document with lists in each kind of text comes back the same from odt, ods and odp. A file written as LibreOffice writes one opens with its lists.
+- The popovers and the pane were compared with the mockups in pictures of the running app.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app. The new ODF files are valid by the schema of ODF 1.3.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Medium. The reader and the writer of ODF now take the paragraphs of every text with their lists, so all documents pass through new code. An older Desk opens the new files, but does not show the text of a list in a box, as with files of LibreOffice.
+
+##### Left undone
+
+- The lists of the text of a cell moved from C3 to C4 (B-324).
+- The keys of the indents stay in part 9 of C3, and the popover for paragraph and character styles in part 7 (B-119).
+
+##### Records updated
+
+The inventory, the surveys of the three apps, the backlog, the decisions, the specification, the shared functions, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 ### 2026-12-25
 
 #### Play sound and movies with a player of Desk's own (B-322) (#618)

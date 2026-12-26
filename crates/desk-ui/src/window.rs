@@ -3609,7 +3609,7 @@ impl DocumentWindow {
             (desk_model::StyleFamily::Character, tr("Character Styles")),
             (desk_model::StyleFamily::List, tr("List Styles")),
         ] {
-            let styles = crate::styles_drawer::sorted(source.styles(), family);
+            let styles = crate::style_looks::sorted(source.styles(), family);
             if styles.is_empty() {
                 continue;
             }
@@ -3626,7 +3626,7 @@ impl DocumentWindow {
             for style in styles {
                 let check = gtk::CheckButton::new();
                 let row = adw::ActionRow::builder()
-                    .title(glib::markup_escape_text(style.name()))
+                    .title(glib::markup_escape_text(&crate::style_looks::shown(&style)))
                     .activatable_widget(&check)
                     .build();
                 row.add_prefix(&check);
@@ -5693,8 +5693,7 @@ impl DocumentWindow {
             if (modifiers == control || modifiers == shift)
                 && let Some(n) = style_key(key, keycode)
                 && let Some(editor) = &editor
-                // Text has styles, and cells take that of their table.
-                && (!editor.is_spreadsheet() || editor.story().is_some())
+                && editor.takes_styles()
                 && let Some(style) = editor.styles().by_shortcut(n).map(desk_model::Style::id)
             {
                 editor.apply_style(style, modifiers == shift);
@@ -7014,10 +7013,12 @@ mod tests {
         let count = |target: &str| {
             let document = crate::new_text(target);
             let styles = document.styles();
-            let is_list = |s: &&desk_model::Style| s.family() == desk_model::StyleFamily::List;
-            // The list styles are the same in every document (LST-05).
-            assert_eq!(styles.iter().filter(is_list).count(), 8, "{target}");
-            styles.len() - 8
+            let of = |family| styles.iter().filter(|s| s.family() == family).count();
+            // The list and the character styles are the same in every
+            // document (LST-05, PS-1396).
+            assert_eq!(of(desk_model::StyleFamily::List), 8, "{target}");
+            assert_eq!(of(desk_model::StyleFamily::Character), 7, "{target}");
+            of(desk_model::StyleFamily::Paragraph)
         };
         // Body and the eight styles of the Blank templates of Pages 15.4.
         assert_eq!(count("blank"), 9);

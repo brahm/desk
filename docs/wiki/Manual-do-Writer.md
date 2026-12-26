@@ -286,14 +286,14 @@ Um estilo é um conjunto de formatação com nome. Os estilos de parágrafo dão
 
 ### Aplicar um estilo
 
-Escolha um estilo em *Estilo de parágrafo*, no alto da aba Estilo, ou mostre os estilos na barra lateral com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> e clique num deles. As teclas <kbd>Ctrl</kbd>+<kbd>1</kbd> a <kbd>Ctrl</kbd>+<kbd>8</kbd> aplicam os estilos que você atribuir a elas.
+Abra *Estilo de parágrafo*, no alto do painel Formato, ou *Estilo de caractere*, no grupo Fonte, e escolha um estilo: cada nome aparece com a aparência do seu estilo. Você também pode mostrar os estilos na barra lateral com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> e clicar num deles. As teclas <kbd>Ctrl</kbd>+<kbd>1</kbd> a <kbd>Ctrl</kbd>+<kbd>8</kbd> aplicam os estilos que você atribuir a elas.
 
 [<img src="clips/pt-BR/writer/styles.webp" width="640" alt="Um título novo e o seu texto, com os estilos da barra lateral." />](clips/pt-BR/writer/styles.mp4)  
 *Um título novo e o seu texto, com os estilos da barra lateral.*
 
 ### Mudar um estilo
 
-Quando você muda a aparência de um parágrafo que tem um estilo, o estilo mostra que foi alterado. *Atualizar estilo* leva a mudança para o estilo, e todos os seus parágrafos a acompanham; *Reverter para estilo definido* desfaz a mudança. O menu de um estilo na barra lateral o renomeia, apaga, dá a ele um atalho ou cria um novo a partir da seleção. Os botões no pé da barra lateral mostram os estilos de caractere e de lista, e os estilos em uso.
+Quando você muda a aparência de um parágrafo que tem um estilo, o nome do estilo aparece com um asterisco. *Atualizar*, ao lado do nome, leva a mudança para o estilo, e todos os seus parágrafos a acompanham. A seta de um estilo na lista abre os seus comandos: *Limpar alterações* desfaz a mudança, e os outros renomeiam o estilo, o apagam ou dão a ele um atalho. O *+* acima da lista cria um estilo a partir da seleção. Os estilos da barra lateral têm os mesmos comandos no menu. Os botões no pé da barra lateral mostram os estilos de caractere e de lista, e os estilos em uso.
 
 ### Copiar uma aparência
 

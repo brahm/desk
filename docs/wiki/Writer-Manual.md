@@ -286,14 +286,14 @@ A style is a named set of formatting. Paragraph styles give their look to whole 
 
 ### Applying a style
 
-Choose a style from *Paragraph Style* at the top of the Style tab, or show the styles in the sidebar with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> and click one. The keys <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+<kbd>8</kbd> apply the styles you assign to them.
+Open *Paragraph Style* at the top of the Format pane, or *Character Style* in the group Font, and choose a style: each name shows in the look of its style. You can also show the styles in the sidebar with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> and click one. The keys <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+<kbd>8</kbd> apply the styles you assign to them.
 
 [<img src="clips/en/writer/styles.webp" width="640" alt="A new heading and its text, styled from the sidebar." />](clips/en/writer/styles.mp4)  
 *A new heading and its text, styled from the sidebar.*
 
 ### Changing a style
 
-When you change the look of a paragraph that has a style, the style shows that it was changed. *Update Style* applies the change to the style, so that all its paragraphs follow; *Revert to Defined Style* takes the change back. The menu of a style in the sidebar renames it, deletes it, gives it a shortcut, or creates a new one from the selection. The buttons at the bottom of the sidebar show the character and list styles, and the styles in use.
+When you change the look of a paragraph that has a style, its name shows with an asterisk. *Update*, beside the name, applies the change to the style, so that all its paragraphs follow. The arrow of a style in the list opens its commands: *Clear Override* takes the change back, and the others rename the style, delete it or give it a shortcut. The *+* over the list creates a style from the selection. The styles in the sidebar have the same commands in their menu. The buttons at the bottom of the sidebar show the character and list styles, and the styles in use.
 
 ### Copying a look
 

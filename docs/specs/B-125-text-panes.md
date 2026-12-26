@@ -147,6 +147,28 @@ writer/14, tables/19 and slides/14):
   comes back from ODT, ODS and ODP as it was, and the lists that other
   programs write there are read. In Word files, a web page and an EPUB, an
   item with no label is a paragraph with its indents.
+- AC-37. The button of the paragraph style opens the styles of the document,
+  each with its name in its own look: font, weight, slant, lines, capitals and
+  color, at a size from 9 to 18 points. Black takes the color of the
+  interface, and a letter that is nearly white stands on a gray. The style in
+  use is highlighted. The + makes a style from the selection, and the arrow of
+  each opens Redefine from Selection, Clear Override, Rename, Delete and
+  Shortcut.
+- AC-38. A style that the selection changed has an asterisk after its name, on
+  the button and in the list, where Update stands beside it. The names of the
+  character styles do the same, and None has the asterisk when the text was
+  changed with no character style.
+- AC-39. The button of the character style opens None and the character styles
+  by name, in the same way, with a check on the one in use.
+- AC-40. A new spreadsheet and a new presentation start with paragraph styles
+  too, and every new document starts with the character styles Emphasis,
+  Italic, Link, Red Bold, Strikethrough, Underline and White.
+- AC-41. The styles that Desk makes show their names in the language of the
+  user, wherever the interface lists them. The file keeps them in English. No
+  two styles of a kind show one name.
+- AC-42. The styles and their commands act on the text of a page, a sheet and
+  a slide: on the words selected, and on all the text of the objects selected.
+  Ctrl+1 to Ctrl+8 do so too.
 
 ## Out of this item
 
@@ -155,7 +177,8 @@ writer/14, tables/19 and slides/14):
   paragraphs.
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
-- The paragraph and character styles drawn in their looks are part 7.
+- Copy Style and Paste Style for objects and cells, and Movie Styles, are the
+  next pieces of part 7 (B-126).
 - The indents of a list on the ruler and the keys of the indent buttons are
   part 9.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -166,8 +189,10 @@ writer/14, tables/19 and slides/14):
 
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
-  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28 and AC-35,
-  and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
+  AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
+  to AC-39 and AC-42, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  AC-34.
+- Tests of the model for AC-40, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
 - Tests of the file for AC-7, AC-16, AC-20 and AC-36, and the corpus files of
   FMT-04 and FMT-14.
@@ -179,4 +204,5 @@ D-180 says what no reference shows: what a new outline looks like, how far
 an indent goes, and the measure that another kind of spacing starts with. D-181
 says it for the Layout tab, D-182 for the columns of a box, D-183
 for a selection with several values, D-184 for text typed over other text,
-and D-185 for lists. A reading on the Mac settles them.
+D-185 for lists, and D-186 for the ready styles and their names. A reading on
+the Mac settles them.

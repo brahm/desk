@@ -550,16 +550,16 @@ NS-0513	Format: shape	Eight handles to resize; a new shape is 100 by 100 points	
 NS-0514	Format: shape	Style: Shape Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Blue, Green, Orange, Red Outline, Gray; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166 T167	mapped	C2	Fill, Stroke, Shadow, Reflection and Opacity in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
-NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
+NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37: t139_s081_s082_the_popovers_of_the_styles_give_one
 NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	Text tab: Paragraph Style, Font, Alignment, Spacing, Bullets & Numbering, Text Box	same	test	-	B-125-text-panes AC-24
 NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	Text tab > Bullets & Numbering	same	test	-	B-125 AC-35: t141_s092_t139_each_kind_of_list_shows
 NS-0520	Format: shape	Arrange: the same as the table, with Rotate active	-	In	NOBJ-12 T172	mapped	C2	The same tab, with Rotate on	same	test	-	B-124 AC-7
 NS-0521	Format: text box	Two handles, left and right: the height follows the text	-	In	NOBJ-02 T132	mapped	C3	A handle on the left and on the right, and the height follows the text	same	test	-	B-169 AC-30, AC-31
-NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
+NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	Body in a new box	same	test	-	B-125 AC-40: t139_s081_s082_the_popovers_of_the_styles_give_one
 NS-0523	Format: text box	Text > Layout: Columns	-	In	NOBJ-02 T142	mapped	C3	Layout tab > Layout > Columns; Text tab > Text Box > Columns	same	test	-	B-125-text-panes AC-20
 NS-0524	Format: text box	Text > Layout: Text Inset, Indents, Tabs	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Layout > Inside Margin, Indents and Tab Stops	same	test	-	B-125-text-panes AC-10 and AC-23
 NS-0525	Format: text box	Text > Layout: Paragraph Borders, Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
-NS-0526	Format: text box	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	The list goes on past what the screen showed
+NS-0526	Format: text box	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more	-	In	NXVI-58 T139	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37 and AC-40. Heading Red and Label are left out by D-042, and Desk has Heading 2 and Heading 3
 NS-0527	Format: image	Eight handles	-	In	NOBJ-09 T155	mapped	C2	Eight square handles	same	test	-	The same handles of every object
 NS-0528	Format: image	Style: Image Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Plain, Thin Border, Shadow, Reflection, Photo, Gallery; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0529	Format: image	Style: Border, Shadow, Reflection, Opacity	-	In	NOBJ-13 T166	mapped	C2	Stroke, Shadow, Reflection and Opacity, with no Fill	same	test	-	B-233-inspector-panes AC-5
@@ -591,8 +591,8 @@ NS-1717	Format: movie, audio, web video	Audio > Audio: File Info; Controls; Volu
 NS-1718	Format: movie, audio, web video	Audio > Arrange: Back, Front, Backward, Forward; Align; Distribute; Position; Lock and Unlock; no Size, no Rotate and no Group, and a sound selected with another object leaves Group inactive	-	In	NOBJ-11 NOBJ-12 T165 T172	mapped	C2	The Arrange tab with Order, Align, Position and Locked, and no size, rotation or group	same	test	-	B-124 AC-2
 NS-0545	Format: movie, audio, web video	The pane of a web video	-	Out	T165	-	-	-	out	rule	-	Online (YouTube, Vimeo)
 NS-0546	Format: movie, audio, web video	The pane of a drawing	-	NA	T164	-	-	-	n/a	rule	-	A drawing comes from an iPhone or iPad (D-005); T164 keeps the freehand drawing with the pointer
-NS-0547	Format: Text (shape or text box)	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more, down to Label	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
-NS-0548	Format: Text (shape or text box)	Character Styles popover with +: None, Link, Italic, Emphasis, Strikethrough, Underline, Gray	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
+NS-0547	Format: Text (shape or text box)	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more, down to Label	-	In	NXVI-58 T139	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37 and AC-40. Heading Red and Label are left out by D-042, and Desk has Heading 2 and Heading 3
+NS-0548	Format: Text (shape or text box)	Character Styles popover with +: None, Link, Italic, Emphasis, Strikethrough, Underline, Gray	-	In	NXVI-58 T139	added	C3	Text tab > Font > Character Style	same	test	-	B-125 AC-39 and AC-40. Desk has Red Bold and White, which Pages has, in place of Gray (D-186)
 NS-0549	Format: Text (shape or text box)	Spacing open: the menu Lines, At Least, Exactly, Between, with its value; Before Paragraph; After Paragraph	-	In	NOBJ-03 T140	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
 NS-0550	Format: Text (shape or text box)	Bullets & Lists: List Styles popover with +: None, Bullet, Image, Lettered, Numbered	-	In	NOBJ-04 NXVI-58 T139 T141	added	C3	Text tab > Bullets & Numbering > List Style	same	test	-	B-125 AC-29. Desk has nine ready styles for the five of the box read (D-185)
 NS-0551	Format: Text (shape or text box)	Bullets & Lists: the menu No Bullets, Text Bullets, Image Bullets, Numbers; Indent of the bullet and of the text	-	In	NOBJ-04 T141	mapped	C3	Text tab > Bullets & Numbering > Kind	same	test	-	B-125 AC-30 to AC-32
@@ -1395,12 +1395,12 @@ NS-1321	Guide: text	Use vertical text	-	In	NXVI-63 T148	added	C3	-	planned	rule	
 NS-1322	Guide: text	Change the font or font size; Bold, italic, underline, and strikethrough; Add a shadow or outline to text	-	In	NOBJ-03 T133	mapped	C3	Text tab > Font, Style and Advanced Options	same	test	-	-
 NS-1323	Guide: text	Change the color of text	-	In	NOBJ-03 NXVI-59 T134	added	C3	Text tab > Color Fill and Text Color	same	test	-	-
 NS-1324	Guide: text	Change text capitalization	-	In	NOBJ-03 T135	mapped	C3	Text tab > Advanced Options > Capitalization	same	test	-	-
-NS-1325	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style; Use a keyboard shortcut to apply a style	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
+NS-1325	Guide: text	Intro to paragraph styles; Apply a paragraph style; Create, rename, or delete paragraph styles; Update or revert a paragraph style; Use a keyboard shortcut to apply a style	-	In	NXVI-58 T139	added	C3	Text tab > Paragraph Style	same	test	-	B-125 AC-37, AC-38 and AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface
 NS-1326	Guide: text	Adjust character spacing	-	In	NOBJ-03 T137	mapped	C3	Text tab > Advanced Options > Character Spacing	same	test	-	-
 NS-1327	Guide: text	Add drop caps	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 NS-1328	Guide: text	Raise and lower characters and text	-	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	same	test	-	-
 NS-1329	Guide: text	Format fractions automatically	-	In	NOBJ-07 T143	mapped	C3	Preferences > Auto-Correction > Format Fractions Automatically	same	test	-	-
-NS-1330	Guide: text	Create and use character styles	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
+NS-1330	Guide: text	Create and use character styles	-	In	NXVI-58 T139	added	C3	Text tab > Font > Character Style	same	test	-	B-125 AC-39 and AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface
 NS-1331	Guide: text	Format dashes and quotation marks	-	In	NOBJ-07 T144	mapped	C3	-	planned	rule	-	-
 NS-1332	Guide: text	Format Chinese, Japanese, or Korean text	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	-
 NS-1333	Guide: text	Set tab stops; Align text; Adjust line spacing	-	In	NOBJ-03 NCEL-02 T140	mapped	C3	-	planned	rule	-	-
@@ -1571,7 +1571,7 @@ NS-1497	Keys: Formatting text	Insert a paragraph break	Option-Return	In	NCEL-02 
 NS-1498	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1499	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	NOBJ-07 T146	mapped	C3	Ctrl+.	same	test	-	GNOME key (D-022); B-169 AC-28
 NS-1500	Keys: Formatting text	Transpose the characters on either side of the insertion point	Ctrl-T	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
-NS-1501	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	A key from F1 to F8 given to the style	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
+NS-1501	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	A key from F1 to F8 given to the style	In	NXVI-58 T139	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	same	test	-	B-125 AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface. The keys are those of GNOME (STY-04)
 NS-1502	Keys: Formatting text	Insert the current time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
 NS-1503	Keys: Formatting text	Insert the current date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
 NS-1504	Keys: Find, comments, spelling	Delete the previous character or selection	Delete	In	NCEL-01 T080	mapped	C4	Backspace	same	test	-	B-169 AC-27

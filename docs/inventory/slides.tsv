@@ -82,10 +82,10 @@ S077	3.5 Text and characters	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, onli
 S078	3.5 Text and characters	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
 S079	3.5 Text and characters	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation
 S080	3.5 Text and characters	Bidirectional, vertical, phonetic guide, CJK emphasis	Only 15	15.4	D-001	In	Missing	-	C3	Bidi, vertical, phonetic
-S081	3.6 Styles	Paragraph styles	Only 15	15.4	D-001	In	Started	-	C3	Paragraph styles of Writer; showing them in Slides is missing
-S082	3.6 Styles	Character styles	Only 15	15.4	D-001	In	Started	-	C3	Character styles of Writer
-S083	3.6 Styles	List styles	Only 15	15.4	D-001	In	Started	-	C3	List styles of Writer
-S084	3.6 Styles	F1–F8 shortcuts for styles	Only 15	15.4	D-001	In	Started	-	C3	Style shortcuts of Writer
+S081	3.6 Styles	Paragraph styles	Only 15	15.4	D-001	In	Done	-	C3	Paragraph styles in their look, with ready styles for slides
+S082	3.6 Styles	Character styles	Only 15	15.4	D-001	In	Done	-	C3	Character styles in their look, with the seven of a new document
+S083	3.6 Styles	List styles	Only 15	15.4	D-001	In	Done	-	C3	List styles of Writer
+S084	3.6 Styles	F1–F8 shortcuts for styles	Only 15	15.4	D-001	In	Done	-	C3	Ctrl+1 to Ctrl+8 give the style of the key to text and to objects
 S085	3.6 Styles	Copy and paste style	Equal	Equal in both	-	In	Started	-	C3	Copy and paste style of Writer
 S086	3.6 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Done	-	C2	Styles of objects, tables and charts, applied, made, updated and deleted; the text of a style and the place of a sample are B-300, in C3
 S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Done	-	C3	Set as Default Text Box Appearance

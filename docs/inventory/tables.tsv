@@ -139,7 +139,7 @@ T135	3.9 Text and styles	Capitalization	Different	15.4	D-001	In	Done	-	C3	All th
 T136	3.9 Text and styles	Superscript, subscript, baseline	Equal	Equal in both	-	In	Done	-	C3	With the shift in points; for a cell, B-324
 T137	3.9 Text and styles	Character spacing, ligatures	Equal	Equal in both	-	In	Done	-	C3	For a cell, B-324
 T138	3.9 Text and styles	Font smoothing	Only '09	'09, in the form of the 15	D-002	Not applicable to GNOME (D-005)	Not applicable	-	-	Font smoothing belongs to the system
-T139	3.9 Text and styles	Paragraph, character and list styles	Only 15	15.4	D-001	In	Started	-	C3	Paragraph, character and list styles of Writer
+T139	3.9 Text and styles	Paragraph, character and list styles	Only 15	15.4	D-001	In	Started	-	C3	Done for the text of boxes and shapes; the styles of the text of a cell are B-324, in C4
 T140	3.9 Text and styles	Alignment, spacing, indents, tabs	Equal	Equal in both	-	In	Started	-	C3	Paragraph of Writer
 T141	3.9 Text and styles	Lists with bullets, numbers, levels	Equal	Equal in both	-	In	Done	-	C3	Lists of Writer
 T142	3.9 Text and styles	Columns in a text box	Equal	Equal in both	-	In	Done	-	C3	Columns in boxes of Writer
