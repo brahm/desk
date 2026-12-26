@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 20:36+0000\n"
+"POT-Creation-Date: 2026-12-26 21:44+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Italian\n"
@@ -2291,15 +2291,15 @@ msgstr "Incolla stile del grafico"
 msgid "Create Chart Style"
 msgstr "Crea stile del grafico"
 
-#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:100
+#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "Stili dei grafici"
 
-#: crates/desk-ui/src/chart_pane.rs:1678
+#: crates/desk-ui/src/chart_pane.rs:1681
 msgid "Line {number}"
 msgstr "Linea {number}"
 
-#: crates/desk-ui/src/chart_styles.rs:96
+#: crates/desk-ui/src/chart_styles.rs:102
 msgid "Chart Style {number}"
 msgstr "Stile del grafico {number}"
 
@@ -3153,7 +3153,7 @@ msgstr "Commenta la diapositiva"
 msgid "_Add Comment"
 msgstr "A_ggiungi commento"
 
-#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:372
+#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:413
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
@@ -4550,7 +4550,7 @@ msgid "Highlight by {author}"
 msgstr "Evidenziazione di {author}"
 
 #: crates/desk-ui/src/comments_page.rs:724
-#: crates/desk-ui/src/editing/find.rs:377
+#: crates/desk-ui/src/editing/find.rs:418
 #: crates/desk-ui/src/surface_comments.rs:280
 msgid "Comment by {author}"
 msgstr "Commento di {author}"
@@ -5127,13 +5127,21 @@ msgstr "Pagina {n}"
 msgid "Shape"
 msgstr "Forma"
 
-#: crates/desk-ui/src/editing/find.rs:366
+#: crates/desk-ui/src/editing/find.rs:403
 msgid "Table, cell {cell}"
 msgstr "Tabella, cella {cell}"
 
-#: crates/desk-ui/src/editing/find.rs:368
+#: crates/desk-ui/src/editing/find.rs:405
 msgid "Table “{name}”, cell {cell}"
 msgstr "Tabella “{name}”, cella {cell}"
+
+#: crates/desk-ui/src/editing/find.rs:410
+msgid "Chart, title"
+msgstr "Grafico, titolo"
+
+#: crates/desk-ui/src/editing/find.rs:411
+msgid "Chart, axis title"
+msgstr "Grafico, titolo dell’asse"
 
 #: crates/desk-ui/src/editing/formula.rs:321
 msgid "Move the Formula Editor"
@@ -6220,7 +6228,7 @@ msgstr "Cerca"
 msgid "No Results"
 msgstr "Nessun risultato"
 
-#: crates/desk-ui/src/find.rs:915
+#: crates/desk-ui/src/find.rs:916
 msgid "{n} match"
 msgid_plural "{n} matches"
 msgstr[0] "{n} corrispondenza"

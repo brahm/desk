@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 20:36+0000\n"
+"POT-Creation-Date: 2026-12-26 21:44+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Korean\n"
@@ -2285,15 +2285,15 @@ msgstr "차트 스타일 붙여넣기"
 msgid "Create Chart Style"
 msgstr "차트 스타일 만들기"
 
-#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:100
+#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "차트 스타일"
 
-#: crates/desk-ui/src/chart_pane.rs:1678
+#: crates/desk-ui/src/chart_pane.rs:1681
 msgid "Line {number}"
 msgstr "{number}번 선"
 
-#: crates/desk-ui/src/chart_styles.rs:96
+#: crates/desk-ui/src/chart_styles.rs:102
 msgid "Chart Style {number}"
 msgstr "차트 스타일 {number}"
 
@@ -3147,7 +3147,7 @@ msgstr "슬라이드에 메모 달기"
 msgid "_Add Comment"
 msgstr "메모 추가(_A)"
 
-#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:372
+#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:413
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
@@ -4541,7 +4541,7 @@ msgid "Highlight by {author}"
 msgstr "{author}의 강조"
 
 #: crates/desk-ui/src/comments_page.rs:724
-#: crates/desk-ui/src/editing/find.rs:377
+#: crates/desk-ui/src/editing/find.rs:418
 #: crates/desk-ui/src/surface_comments.rs:280
 msgid "Comment by {author}"
 msgstr "{author}의 메모"
@@ -5112,13 +5112,21 @@ msgstr "{n}쪽"
 msgid "Shape"
 msgstr "도형"
 
-#: crates/desk-ui/src/editing/find.rs:366
+#: crates/desk-ui/src/editing/find.rs:403
 msgid "Table, cell {cell}"
 msgstr "표, 셀 {cell}"
 
-#: crates/desk-ui/src/editing/find.rs:368
+#: crates/desk-ui/src/editing/find.rs:405
 msgid "Table “{name}”, cell {cell}"
 msgstr "표 “{name}”, 셀 {cell}"
+
+#: crates/desk-ui/src/editing/find.rs:410
+msgid "Chart, title"
+msgstr "차트, 제목"
+
+#: crates/desk-ui/src/editing/find.rs:411
+msgid "Chart, axis title"
+msgstr "차트, 축 제목"
 
 #: crates/desk-ui/src/editing/formula.rs:321
 msgid "Move the Formula Editor"
@@ -6195,7 +6203,7 @@ msgstr "검색"
 msgid "No Results"
 msgstr "결과 없음"
 
-#: crates/desk-ui/src/find.rs:915
+#: crates/desk-ui/src/find.rs:916
 msgid "{n} match"
 msgid_plural "{n} matches"
 msgstr[0] "{n}개 일치"

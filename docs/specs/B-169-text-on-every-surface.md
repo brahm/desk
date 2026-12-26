@@ -138,6 +138,8 @@ The reference is the guides of
   a cell with a formula, a number or a date that shows less than it has,
   such as 3.14159 with two decimals, a locked object and a comment, and
   the count of Replace All leaves them out.
+- AC-37. A search goes through the titles that a chart shows too: its own and those
+  of its axes. A match selects the chart. A title with nothing left in it goes off.
 - AC-23. Use Selection for Find and for Replace take the selected text, or
   what the selected cell shows. Jump to Selection scrolls to the text, the
   object or the cell that is selected.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 20:36+0000\n"
+"POT-Creation-Date: 2026-12-26 21:44+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Slovak\n"
@@ -2290,15 +2290,15 @@ msgstr "Prilepiť štýl grafu"
 msgid "Create Chart Style"
 msgstr "Vytvoriť štýl grafu"
 
-#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:100
+#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "Štýly grafov"
 
-#: crates/desk-ui/src/chart_pane.rs:1678
+#: crates/desk-ui/src/chart_pane.rs:1681
 msgid "Line {number}"
 msgstr "Čiara {number}"
 
-#: crates/desk-ui/src/chart_styles.rs:96
+#: crates/desk-ui/src/chart_styles.rs:102
 msgid "Chart Style {number}"
 msgstr "Štýl grafu {number}"
 
@@ -3152,7 +3152,7 @@ msgstr "Komentár k snímke"
 msgid "_Add Comment"
 msgstr "Pridať _komentár"
 
-#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:372
+#: crates/desk-ui/src/commands.rs:1617 crates/desk-ui/src/editing/find.rs:413
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
@@ -4548,7 +4548,7 @@ msgid "Highlight by {author}"
 msgstr "Zvýraznenie od: {author}"
 
 #: crates/desk-ui/src/comments_page.rs:724
-#: crates/desk-ui/src/editing/find.rs:377
+#: crates/desk-ui/src/editing/find.rs:418
 #: crates/desk-ui/src/surface_comments.rs:280
 msgid "Comment by {author}"
 msgstr "Komentár od: {author}"
@@ -5129,13 +5129,21 @@ msgstr "Strana {n}"
 msgid "Shape"
 msgstr "Tvar"
 
-#: crates/desk-ui/src/editing/find.rs:366
+#: crates/desk-ui/src/editing/find.rs:403
 msgid "Table, cell {cell}"
 msgstr "Tabuľka, bunka {cell}"
 
-#: crates/desk-ui/src/editing/find.rs:368
+#: crates/desk-ui/src/editing/find.rs:405
 msgid "Table “{name}”, cell {cell}"
 msgstr "Tabuľka „{name}“, bunka {cell}"
+
+#: crates/desk-ui/src/editing/find.rs:410
+msgid "Chart, title"
+msgstr "Graf, nadpis"
+
+#: crates/desk-ui/src/editing/find.rs:411
+msgid "Chart, axis title"
+msgstr "Graf, názov osi"
 
 #: crates/desk-ui/src/editing/formula.rs:321
 msgid "Move the Formula Editor"
@@ -6218,7 +6226,7 @@ msgstr "Hľadať"
 msgid "No Results"
 msgstr "Žiadne výsledky"
 
-#: crates/desk-ui/src/find.rs:915
+#: crates/desk-ui/src/find.rs:916
 msgid "{n} match"
 msgid_plural "{n} matches"
 msgstr[0] "{n} zhoda"

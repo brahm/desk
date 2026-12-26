@@ -5,8 +5,8 @@
 //!
 //! A search goes through all that a document shows (W153, T173, S163): the
 //! body, and then page by page, sheet by sheet or slide by slide the
-//! headers, notes, text boxes and captions, the tables, the presenter
-//! notes and the comments. A cell matches by the text that it shows, and
+//! headers, notes, text boxes and captions, the tables, the titles of the
+//! charts, the presenter notes and the comments. A cell matches by the text that it shows, and
 //! not by its formula, and Replace passes over what cannot be typed in: a
 //! cell with a formula, a value that does not show whole, a locked object,
 //! and a comment, whose words are those of its author (D-175).
@@ -16,6 +16,7 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use desk_layout::PlacedObject;
+use desk_model::chart::ChartTitle;
 use desk_model::table::{Content, parse_input, share_work};
 use desk_model::{Document, NodeId, Object, ObjectKind, Query, Story, StyleId, Table};
 
@@ -37,6 +38,15 @@ pub enum Match {
         /// The row and the column of the cell.
         cell: (u32, u32),
         /// The range in the text that the cell shows, in bytes.
+        range: Range<usize>,
+    },
+    /// A piece of a title that a chart shows.
+    Chart {
+        /// The chart.
+        chart: NodeId,
+        /// Which of its titles.
+        title: ChartTitle,
+        /// The range in it, in bytes.
         range: Range<usize>,
     },
     /// A piece of the presenter notes of a slide.
@@ -84,15 +94,20 @@ pub struct Hit {
 enum Holder {
     Story(Story),
     Table(NodeId),
+    Chart(NodeId),
     Notes(usize),
     Comment(NodeId),
 }
 
-/// The tables of a placed object: itself, or those inside it.
-fn tables_in(placed: &PlacedObject) -> Vec<NodeId> {
-    let own = matches!(placed.object.kind, ObjectKind::Table(_)).then_some(placed.object.id);
+/// The tables and the charts of a placed object: itself, or those inside it.
+fn held_in(placed: &PlacedObject) -> Vec<Holder> {
+    let own = match placed.object.kind {
+        ObjectKind::Table(_) => Some(Holder::Table(placed.object.id)),
+        ObjectKind::Chart(_) => Some(Holder::Chart(placed.object.id)),
+        _ => None,
+    };
     let inside = placed.children.iter().chain(&placed.inline);
-    own.into_iter().chain(inside.flat_map(tables_in)).collect()
+    own.into_iter().chain(inside.flat_map(held_in)).collect()
 }
 
 /// A text with some of its pieces, in order, replaced.
@@ -215,11 +230,10 @@ impl TextEditor {
             .map(|(story, page)| (Holder::Story(story), page))
             .collect();
         for (index, page) in layout.pages.iter().enumerate() {
-            for id in page.objects.iter().flat_map(tables_in) {
+            for held in page.objects.iter().flat_map(held_in) {
                 // A table goes on over several pages.
-                let table = Holder::Table(id);
-                if !out.iter().any(|(holder, _)| *holder == table) {
-                    out.push((table, index));
+                if !out.iter().any(|(holder, _)| *holder == held) {
+                    out.push((held, index));
                 }
             }
         }
@@ -284,6 +298,23 @@ impl TextEditor {
                         }
                     }
                 }
+                Holder::Chart(id) => {
+                    let object = document.objects().get(id);
+                    let Some(ObjectKind::Chart(chart)) = object.map(|o| &o.kind) else {
+                        continue;
+                    };
+                    for (index, title) in ChartTitle::ALL.into_iter().enumerate() {
+                        let text = chart.title_of(title).unwrap_or_default();
+                        for range in query.matches_in(text) {
+                            let what = Match::Chart {
+                                chart: id,
+                                title,
+                                range: range.clone(),
+                            };
+                            add(on, index, range, what);
+                        }
+                    }
+                }
                 Holder::Notes(slide) => {
                     let notes = u32::try_from(slide).ok().and_then(|s| document.slide(s));
                     for range in notes.map_or(Vec::new(), |s| query.matches_in(&s.notes)) {
@@ -333,6 +364,12 @@ impl TextEditor {
                 }
                 _ => None,
             },
+            Match::Chart { chart, title, .. } => {
+                match document.objects().get(*chart).map(|o| &o.kind) {
+                    Some(ObjectKind::Chart(chart)) => chart.title_of(*title).map(str::to_owned),
+                    _ => None,
+                }
+            }
             Match::Notes { slide, .. } => {
                 let slide = u32::try_from(*slide).ok().and_then(|s| document.slide(s));
                 slide.map(|s| s.notes.clone())
@@ -348,7 +385,7 @@ impl TextEditor {
     }
 
     /// What a match outside the text of the page is in: a cell of a table,
-    /// the presenter notes or a comment.
+    /// a title of a chart, the presenter notes or a comment.
     pub fn holder_name(&self, found: &Match) -> Option<String> {
         let state = self.state.borrow();
         let document = Self::main_document(&state);
@@ -369,6 +406,10 @@ impl TextEditor {
                 };
                 Some(holder.replace("{cell}", &super::tables::cell_name(cell.0, cell.1)))
             }
+            Match::Chart { title, .. } => Some(match title {
+                ChartTitle::Chart => tr("Chart, title"),
+                _ => tr("Chart, axis title"),
+            }),
             Match::Notes { .. } => Some(tr("Presenter Notes")),
             Match::Comment { id, part, .. } => {
                 let comment = document.comments().get(*id)?;
@@ -445,8 +486,8 @@ impl TextEditor {
     }
 
     /// Selects what a search found, and shows it: the text in the header,
-    /// footer, note or text box it is in, the cell, the text of the
-    /// comment, or the slide of the notes.
+    /// footer, note or text box it is in, the cell, the chart, the text of
+    /// the comment, or the slide of the notes.
     pub fn select_found(&self, hit: &Hit) {
         match &hit.what {
             Match::Text(found) => {
@@ -462,6 +503,11 @@ impl TextEditor {
                 self.select_objects(vec![*table]);
                 self.select_cell(*table, *cell);
                 self.show_in_sight(*table, Some(*cell));
+            }
+            Match::Chart { chart, .. } => {
+                self.leave_story(None);
+                self.select_objects(vec![*chart]);
+                self.show_in_sight(*chart, None);
             }
             Match::Notes { slide, .. } => self.go_to_page(*slide),
             Match::Comment { id, .. } => {
@@ -569,6 +615,7 @@ impl TextEditor {
                     }
                 }
             }
+            Match::Chart { chart, .. } => open(*chart),
             Match::Notes { .. } => true,
             Match::Comment { .. } => false,
         }
@@ -605,6 +652,11 @@ impl TextEditor {
                     replace_in_cell(table, *cell, &text, &locale);
                 });
             }
+            Match::Chart { title, range, .. } => {
+                self.select_found(hit);
+                let text = replaced(&text, std::slice::from_ref(range), with);
+                self.change_chart("Replace", |chart| chart.set_title(*title, &text));
+            }
             Match::Notes { slide, range } => {
                 let notes = replaced(&text, std::slice::from_ref(range), with);
                 self.keeping_selection("Replace", |edit| {
@@ -625,6 +677,7 @@ impl TextEditor {
         let before = self.selection();
         let mut stories: Vec<Story> = Vec::new();
         let mut cells: BTreeMap<NodeId, CellRanges> = BTreeMap::new();
+        let mut titles: BTreeMap<(NodeId, ChartTitle), Vec<Range<usize>>> = BTreeMap::new();
         let mut notes: BTreeMap<usize, Vec<Range<usize>>> = BTreeMap::new();
         let mut count = 0;
         let hits = self.find(query);
@@ -647,6 +700,11 @@ impl TextEditor {
                     let cells = cells.entry(table).or_default();
                     cells.entry(cell).or_default().push(range);
                 }
+                Match::Chart {
+                    chart,
+                    title,
+                    range,
+                } => titles.entry((chart, title)).or_default().push(range),
                 Match::Notes { slide, range } => notes.entry(slide).or_default().push(range),
                 Match::Comment { .. } => {}
             }
@@ -685,6 +743,16 @@ impl TextEditor {
             count += edit.replace_everywhere(query, with, &stories)?;
             for table in tables {
                 edit.replace_object(table)?;
+            }
+            for ((id, title), ranges) in titles {
+                let Some(mut object) = edit.document().objects().get(id).cloned() else {
+                    continue;
+                };
+                if let ObjectKind::Chart(chart) = &mut object.kind {
+                    let new = replaced(chart.title_of(title).unwrap_or_default(), &ranges, with);
+                    Arc::make_mut(chart).set_title(title, &new);
+                    edit.replace_object(object)?;
+                }
             }
             for (slide, ranges) in notes {
                 let slide = u32::try_from(slide).unwrap_or(u32::MAX);
