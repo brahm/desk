@@ -783,7 +783,8 @@ impl Object {
     }
 
     /// This group with these members, in the frame that holds them all.
-    pub(crate) fn framed(&self, members: Vec<Self>) -> Self {
+    #[must_use]
+    pub fn framed(&self, members: Vec<Self>) -> Self {
         let frame = crate::frame_of_group(&members).unwrap_or(self.frame);
         // The group turns about its center, which moved: with this shift
         // nothing moves on the page.

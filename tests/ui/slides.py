@@ -510,6 +510,80 @@ FOREIGN_ODP = {
 }
 
 
+def text_and_objects(app, talk):
+    """The text and the objects of Desk Writer on a slide, with the app open:
+    written, dressed and joined with its own commands, and then in the file
+    (B-002)."""
+    activate("insert-text-box")
+    wait_for("the words of a new box", lambda: enabled("bold"))
+    type_text("Plan the launch")
+    wait_for("the words written", lambda: (text_of(app, talk.name) or "").strip() == "Plan the launch")
+    press("ctrl+a")
+
+    def selected():
+        try:
+            areas = [n for n in walk(app) if n.get_role() == Atspi.Role.TEXT and n.get_name() == talk.name]
+            return any(Atspi.Text.get_n_selections(area) > 0 for area in areas)
+        except GLib.GError:
+            return False
+
+    wait_for("the words selected", selected)
+    for command in ("bold", "italic", "underline"):
+        activate(command)
+        wait_for(command, lambda name=command: action_state(name) == "true")
+    activate("align", "'center'")
+    wait_for("the text in the middle", lambda: action_state("align") == "'center'")
+    activate("list-style", "'bullets'")
+    press("ctrl+z")
+    press("ctrl+shift+z")
+    check("Bold, Italic, Underline and Center go on the text of a slide (KTXT-04, S063)", True)
+    # Escape leaves the text with its box selected.
+    press("Escape")
+    wait_for("the box selected", lambda: enabled("duplicate-objects") and not enabled("group"))
+    activate("duplicate-objects")
+    activate("insert-shape", "'ellipse'")
+    wait_for("the oval selected", lambda: enabled("flip-horizontal"))
+    activate("flip-horizontal")
+    press("ctrl+a")
+    wait_for("the three objects selected", lambda: enabled("group"))
+    activate("align-objects", "'left'")
+    activate("group")
+    wait_for("the group", lambda: enabled("ungroup"))
+    press("ctrl+z")
+    wait_for("the group undone", lambda: not enabled("ungroup"))
+    press("ctrl+a")
+    wait_for("the objects apart", lambda: enabled("group") and not enabled("ungroup"))
+    press("ctrl+shift+z")
+    press("ctrl+a")
+    wait_for("the group again", lambda: enabled("ungroup") and not enabled("group"))
+    check("objects of a slide are copied, flipped, aligned and grouped, with Undo and Redo", True)
+    press("ctrl+s")
+
+    def content():
+        try:
+            with zipfile.ZipFile(talk) as package:
+                text = package.read("content.xml").decode()
+        except (zipfile.BadZipFile, KeyError, OSError):
+            return ""
+        return text if "<draw:g" in text else ""
+
+    text = wait_for("the group in the file", content)
+    group = text[text.index("<draw:g") : text.index("</draw:g>")]
+    check("the file has the group with the two boxes and the oval", group.count("Plan the launch") == 2)
+    for what, mark in (
+        ("the bullets", "<text:list"),
+        ("the oval", "ellipse"),
+    ):
+        check(f"and {what}", mark in group)
+    for what, mark in (
+        ("the bold", 'fo:font-weight="bold"'),
+        ("the italic", 'fo:font-style="italic"'),
+        ("the line under", "style:text-underline-style"),
+        ("the text in the middle", 'fo:text-align="center"'),
+    ):
+        check(f"and {what}", mark in text)
+
+
 def opens_and_saves():
     """Opens a presentation of another program, adds a slide, and saves it
     (SF-13 AC-5, AC-9)."""
@@ -543,6 +617,7 @@ def opens_and_saves():
         check("Save writes the presentation to its file, with its notes (S023, S026, SF-13 AC-4, AC-9)", True)
         with zipfile.ZipFile(talk) as package:
             check("the saved file is a presentation", package.read("mimetype").decode() == FOREIGN_ODP["mimetype"])
+        text_and_objects(app, talk)
     finally:
         slides.terminate()
         slides.wait(timeout=10)

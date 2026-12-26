@@ -50,6 +50,8 @@ Constrain Proportions:
   does: their switch cannot be changed.
 - AC-10. With it on, a handle keeps the proportions as it is dragged. A
   side handle does so about the middle of the side across from it.
+- AC-48. A table takes a new width or height in its columns and rows, given
+  with a handle, in the Arrange tab, or with the group it is in.
 
 The order and the room between objects:
 
@@ -181,6 +183,9 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
   is at the end of that line. Text added before the pin takes the object
   down, in the same paragraph too. Text added after it does not. On a page
   with no text, the object stays on the page (B-313, D-200).
+- AC-47. An object in the line of the text belongs to the text. What floats on
+  the page shows over it, and it takes no room from the text of a box that
+  floats. An object inside a group does not go in the text (D-201).
 - AC-35. A new object stands under the line that has the cursor, in the
   middle of the page across, and comes in sight. It moves with the text, with
   Text Wrap Automatic but for a text box and a table, and so do the copies of one

@@ -110,7 +110,7 @@ PS-0081	Edit	Substitutions > Text Replacement	-	In	TXT-07 W064	Preferences > Aut
 PS-0082	Edit	Transformations > Make Upper Case	-	In	PXV-05 W054	Context menu and Search Commands > Make Upper Case	same	test	-	-
 PS-0083	Edit	Transformations > Make Lower Case	-	In	PXV-05 W054	Context menu and Search Commands > Make Lower Case	same	test	-	-
 PS-0084	Edit	Transformations > Capitalize	-	In	PXV-05 W054	Context menu and Search Commands > Capitalize	same	test	-	-
-PS-0085	Edit	Transformations > Rotate to Horizontal	-	In	PXV-42 W071	-	absent	screen	B-125	Planned: numbers across the lines of vertical text, B-100 (X1)
+PS-0085	Edit	Transformations > Rotate to Horizontal	-	In	PXV-42 W071	-	absent	screen	B-100	Planned: numbers across the lines of vertical text, B-100 (X1)
 PS-0086	Edit	Transformations > Make Characters Full Width	-	In	PXV-43 W071	Context menu > Transformations	same	test	-	Half Width beside it
 PS-0087	Edit	Speech > Start Speaking, Stop Speaking	-	NA	GNM-04 W163	-	n/a	rule	-	Speech of macOS; the screen reader of GNOME reads the text
 PS-0088	Edit	Manage Bookmark Suggestions…	-	In	EST-26 W101	Insert > Manage Bookmark Suggestions	same	test	-	-
