@@ -6,12 +6,12 @@
 
 use std::f32::consts::PI;
 
-use desk_table::{Num, Rgba};
+use desk_table::{LineEnd, Num, Rgba, Shadow};
 
 use crate::model::{
-    BarShape, Chart, ChartKind, ChartPart, DataSetName, ErrorDirection, LabelPosition, Lighting,
-    NumberStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TrendKind, ValueAxis, darker,
-    lighter,
+    BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW, DataSetName, ErrorBars,
+    ErrorDirection, LabelPosition, Lighting, NumberStyle, Scale, SeriesFill, SeriesKind,
+    SeriesStyle, Symbol, TickPlace, TrendKind, ValueAxis, darker, lighter,
 };
 use crate::stats;
 
@@ -74,8 +74,10 @@ pub enum Mark {
         stroke: Option<(f32, Rgba, Vec<f32>)>,
         /// How opaque, from 0 to 1.
         opacity: f32,
-        /// Whether it casts a shadow.
-        shadow: bool,
+        /// The shadow it casts, if any.
+        shadow: Option<Shadow>,
+        /// What the start and the end of a line end in.
+        ends: (LineEnd, LineEnd),
     },
     /// A line of text.
     Text {
@@ -504,6 +506,9 @@ fn any_value_range(axis: &ValueAxis, lo: f64, hi: f64, zero: bool) -> Range {
     }
 }
 
+/// The color of the lines and the tick marks of the axes.
+const AXIS_COLOR: Rgba = Rgba::rgb(0x77, 0x76, 0x7b);
+
 struct Ctx<'a> {
     chart: &'a Chart,
     /// The chart with all its data sets, whose values the axes of an
@@ -569,7 +574,7 @@ impl Ctx<'_> {
         fill: Option<SeriesFill>,
         stroke: Option<(f32, Rgba, Vec<f32>)>,
         opacity: f32,
-        shadow: bool,
+        shadow: Option<Shadow>,
     ) {
         self.out.marks.push(Mark::Shape {
             path,
@@ -577,7 +582,44 @@ impl Ctx<'_> {
             stroke,
             opacity,
             shadow,
+            ends: (LineEnd::None, LineEnd::None),
         });
+    }
+
+    /// A line of a chart along a path, as its look says.
+    fn ruled(&mut self, path: Vec<PathOp>, look: &ChartLine, ends: LineEnd) {
+        let width = look.line.width as f32 / 1000.0;
+        if width > 0.0 {
+            self.out.marks.push(Mark::Shape {
+                path,
+                fill: None,
+                stroke: Some((width, look.line.color, look.line.style.dashes(width))),
+                opacity: 1.0,
+                shadow: look.shadow,
+                ends: (ends, ends),
+            });
+        }
+    }
+
+    /// A gridline between two points.
+    fn grid_line(&mut self, a: (f32, f32), b: (f32, f32), look: &ChartLine) {
+        let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
+        self.ruled(path, look, LineEnd::None);
+    }
+
+    /// A tick mark at a point of the edge of the plot, `out` of it.
+    fn tick(&mut self, at: (f32, f32), out: (f32, f32), place: TickPlace) {
+        let (inside, outside) = match place {
+            TickPlace::Inside => (3.0, 0.0),
+            TickPlace::Centered => (1.5, 1.5),
+            TickPlace::Outside => (0.0, 3.0),
+        };
+        self.line(
+            (at.0 - out.0 * inside, at.1 - out.1 * inside),
+            (at.0 + out.0 * outside, at.1 + out.1 * outside),
+            0.5,
+            AXIS_COLOR,
+        );
     }
 
     fn line(&mut self, a: (f32, f32), b: (f32, f32), width: f32, color: Rgba) {
@@ -586,7 +628,7 @@ impl Ctx<'_> {
             None,
             Some((width, color, Vec::new())),
             1.0,
-            false,
+            None,
         );
     }
 
@@ -709,19 +751,18 @@ fn data_set_errors(one: &mut Chart, full: &Chart, c: usize) {
         let points = chart_points(full);
         for (p, ps) in full.point_series().iter().enumerate() {
             let style = full.style(ps.y);
-            let (Some(errors), Some(pts)) = (&style.errors, points.get(p)) else {
-                continue;
-            };
+            let Some(pts) = points.get(p) else { continue };
             let Some(i) = pts.iter().position(|q| q.3 == c) else {
                 continue;
             };
-            let along: Vec<f64> = pts
-                .iter()
-                .map(|q| if errors.along_x { q.0 } else { q.1 })
-                .collect();
-            let amount = fixed(&errors.amount, &along, i);
-            if let Some(e) = series_style_mut(one, ps.y).errors.as_mut() {
-                e.amount = amount;
+            let own = series_style_mut(one, ps.y);
+            if let (Some(errors), Some(own)) = (&style.errors, own.errors.as_mut()) {
+                let along: Vec<f64> = pts.iter().map(|q| q.1).collect();
+                own.amount = fixed(&errors.amount, &along, i);
+            }
+            if let (Some(errors), Some(own)) = (&style.x_errors, own.x_errors.as_mut()) {
+                let along: Vec<f64> = pts.iter().map(|q| q.0).collect();
+                own.amount = fixed(&errors.amount, &along, i);
             }
         }
         return;
@@ -813,7 +854,7 @@ fn data_set_controls(
             Some(SeriesFill::Color(white)),
             Some((0.75, light, Vec::new())),
             1.0,
-            false,
+            None,
         );
         let k = r * 0.35;
         let d = if ahead { k } else { -k };
@@ -826,7 +867,7 @@ fn data_set_controls(
             None,
             Some((1.25, if on { gray } else { light }, Vec::new())),
             1.0,
-            false,
+            None,
         );
     }
     let slider = (slider_w > 0.0).then(|| {
@@ -837,7 +878,7 @@ fn data_set_controls(
             Some(SeriesFill::Color(light)),
             None,
             1.0,
-            false,
+            None,
         );
         let part = if last > 0 {
             shown as f32 / last as f32
@@ -851,7 +892,7 @@ fn data_set_controls(
                 Some(SeriesFill::Color(accent)),
                 None,
                 1.0,
-                false,
+                None,
             );
         }
         cx.shape(
@@ -859,7 +900,7 @@ fn data_set_controls(
             Some(SeriesFill::Color(white)),
             Some((0.75, gray, Vec::new())),
             1.0,
-            true,
+            Some(DEFAULT_SHADOW),
         );
         (x0, cy - r, slider_w, 2.0 * r)
     });
@@ -929,7 +970,7 @@ fn legend(cx: &mut Ctx<'_>, left: f32, right: f32, top: f32) -> f32 {
                 Some(style.fill.clone()),
                 None,
                 1.0,
-                false,
+                None,
             );
             cx.out.hits.push(Hit {
                 series: *s,
@@ -1078,7 +1119,7 @@ fn prism(
         Some(shade(fill, top_shade)),
         None,
         opacity,
-        false,
+        None,
     );
     cx.shape(
         polygon(&[
@@ -1090,14 +1131,14 @@ fn prism(
         Some(shade(fill, side_shade)),
         None,
         opacity,
-        false,
+        None,
     );
     cx.shape(
         rect(x, y, w, h),
         Some(fill.clone()),
         stroke_of(style),
         opacity,
-        style.shadow,
+        style.cast(),
     );
     // Beveled edges: the front catches the light on its top and left and
     // falls in shadow on its bottom and right (W145).
@@ -1116,7 +1157,7 @@ fn prism(
             Some(SeriesFill::Color(lighter(lighter(color)))),
             None,
             opacity * 0.8,
-            false,
+            None,
         );
         cx.shape(
             polygon(&[
@@ -1130,7 +1171,7 @@ fn prism(
             Some(SeriesFill::Color(darker(color))),
             None,
             opacity * 0.8,
-            false,
+            None,
         );
     }
     cx.out.hits.push(Hit {
@@ -1257,21 +1298,21 @@ fn cylinder(
         Some(fill.clone()),
         stroke_of(style),
         opacity,
-        style.shadow,
+        style.cast(),
     );
     cx.shape(
         shaded,
         Some(shade(fill, side_shade)),
         None,
         opacity * 0.6,
-        false,
+        None,
     );
     cx.shape(
         end,
         Some(shade(fill, end_shade)),
         stroke_of(style),
         opacity,
-        false,
+        None,
     );
     cx.out.hits.push(Hit {
         series: s,
@@ -1281,12 +1322,23 @@ fn cylinder(
 }
 
 fn stroke_of(style: &SeriesStyle) -> Option<(f32, Rgba, Vec<f32>)> {
-    style
-        .stroke
-        .map(|(w, c)| (w as f32 / 1000.0, c, Vec::new()))
+    style.stroke.map(|(w, c)| {
+        let width = w as f32 / 1000.0;
+        (width, c, style.stroke_style.dashes(width))
+    })
 }
 
-fn symbol(cx: &mut Ctx<'_>, kind: Symbol, x: f32, y: f32, size: f32, color: Rgba) {
+/// The line that connects the points of a series.
+fn line_of(style: &SeriesStyle) -> (f32, Rgba, Vec<f32>) {
+    let width = style.line_width as f32 / 1000.0;
+    (width, style.color(), style.line_style.dashes(width))
+}
+
+/// The mark of a point of a series, which is `kind` for a scatter chart that
+/// says none.
+fn symbol(cx: &mut Ctx<'_>, style: &SeriesStyle, kind: Symbol, x: f32, y: f32) {
+    let size = f32::from(style.symbol_size);
+    let color = style.point_color.unwrap_or(style.color());
     let r = size / 2.0;
     let path = match kind {
         Symbol::None => return,
@@ -1294,14 +1346,13 @@ fn symbol(cx: &mut Ctx<'_>, kind: Symbol, x: f32, y: f32, size: f32, color: Rgba
         Symbol::Square => rect(x - r, y - r, size, size),
         Symbol::Triangle => polygon(&[(x, y - r), (x + r, y + r), (x - r, y + r)]),
         Symbol::Diamond => polygon(&[(x, y - r), (x + r, y), (x, y + r), (x - r, y)]),
+        Symbol::InvertedTriangle => polygon(&[(x, y + r), (x - r, y - r), (x + r, y - r)]),
     };
-    cx.shape(
-        path,
-        Some(SeriesFill::Color(color)),
-        Some((0.75, Rgba::WHITE, Vec::new())),
-        1.0,
-        false,
-    );
+    let stroke = style.symbol_stroke.map(|line| {
+        let width = line.width as f32 / 1000.0;
+        (width, line.color, line.style.dashes(width))
+    });
+    cx.shape(path, Some(SeriesFill::Color(color)), stroke, 1.0, None);
 }
 
 /// The room the labels of a value axis take from the plot on a side of
@@ -1608,8 +1659,6 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if w <= 4.0 || h <= 4.0 {
         return;
     }
-    let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
-    let axis_color = Rgba::rgb(0x77, 0x76, 0x7b);
     // Where a value sits along the value axis, from the plot's origin.
     let pos = |r: &Range, v: f64| -> f32 {
         let f = r.fraction(v).clamp(-0.05, 1.05);
@@ -1637,16 +1686,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 } else {
                     ((x0, p), (x0 + w, p))
                 };
-                cx.shape(
-                    vec![
-                        PathOp::Move(a.0 + d.0, a.1 + d.1),
-                        PathOp::Line(b.0 + d.0, b.1 + d.1),
-                    ],
-                    None,
-                    Some((0.5, grid, vec![2.0, 2.0])),
-                    1.0,
-                    false,
-                );
+                let (a, b) = ((a.0 + d.0, a.1 + d.1), (b.0 + d.0, b.1 + d.1));
+                cx.grid_line(a, b, &axis.minor_grid);
             }
         }
         for (i, t) in ticks.iter().enumerate() {
@@ -1658,18 +1699,20 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     ((x0, p), (x0 + w, p))
                 };
                 if chart.three_d {
-                    cx.line(a, (a.0 + d.0, a.1 + d.1), 0.5, grid);
+                    cx.grid_line(a, (a.0 + d.0, a.1 + d.1), &axis.grid);
                 }
-                cx.line((a.0 + d.0, a.1 + d.1), (b.0 + d.0, b.1 + d.1), 0.5, grid);
+                let (a, b) = ((a.0 + d.0, a.1 + d.1), (b.0 + d.0, b.1 + d.1));
+                cx.grid_line(a, b, &axis.grid);
             }
             if axis.ticks {
-                if horizontal {
-                    cx.line((p, y0 + h), (p, y0 + h + 3.0), 0.5, axis_color);
+                let (at, out) = if horizontal {
+                    ((p, y0 + h), (0.0, 1.0))
                 } else if ri == 0 {
-                    cx.line((x0 - 3.0, p), (x0, p), 0.5, axis_color);
+                    ((x0, p), (-1.0, 0.0))
                 } else {
-                    cx.line((x0 + w + d.0, p), (x0 + w + d.0 + 3.0, p), 0.5, axis_color);
-                }
+                    ((x0 + w + d.0, p), (1.0, 0.0))
+                };
+                cx.tick(at, out, axis.tick_place);
             }
             if axis.labels && (i > 0 || axis.min_label) {
                 let text = axis_text(cx, axis, *t);
@@ -1685,11 +1728,11 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         if axis.line {
             if horizontal {
-                cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, axis_color);
+                cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, AXIS_COLOR);
             } else if ri == 0 {
-                cx.line((x0, y0), (x0, y0 + h), 0.75, axis_color);
+                cx.line((x0, y0), (x0, y0 + h), 0.75, AXIS_COLOR);
             } else {
-                cx.line((x0 + w + d.0, y0), (x0 + w + d.0, y0 + h), 0.75, axis_color);
+                cx.line((x0 + w + d.0, y0), (x0 + w + d.0, y0 + h), 0.75, AXIS_COLOR);
             }
         }
     }
@@ -1713,9 +1756,9 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     );
     if ca.line {
         if horizontal {
-            cx.line((base, y0), (base, y0 + h), 0.75, axis_color);
+            cx.line((base, y0), (base, y0 + h), 0.75, AXIS_COLOR);
         } else {
-            cx.line((x0, base), (x0 + w, base), 0.75, axis_color);
+            cx.line((x0, base), (x0 + w, base), 0.75, AXIS_COLOR);
         }
     }
     #[allow(clippy::needless_range_loop)]
@@ -1731,7 +1774,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             } else {
                 ((p, y0), (p, y0 + h))
             };
-            cx.line(a, b, 0.5, grid);
+            cx.grid_line(a, b, &ca.grid);
         }
         if ca.ticks {
             let p = if horizontal {
@@ -1739,11 +1782,12 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             } else {
                 x0 + cat_w * c as f32
             };
-            if horizontal {
-                cx.line((x0 - 3.0, p), (x0, p), 0.5, axis_color);
+            let (at, out) = if horizontal {
+                ((x0, p), (-1.0, 0.0))
             } else {
-                cx.line((p, y0 + h), (p, y0 + h + 3.0), 0.5, axis_color);
-            }
+                ((p, y0 + h), (0.0, 1.0))
+            };
+            cx.tick(at, out, ca.tick_place);
         }
         let every = usize::from(ca.every.max(1));
         let shown = c % every == 0 || (ca.last && c == nc - 1);
@@ -1854,7 +1898,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 Some(style.fill.clone()),
                                 stroke_of(&style),
                                 opacity,
-                                style.shadow,
+                                style.cast(),
                             );
                             cx.out.hits.push(Hit {
                                 series: s,
@@ -1938,7 +1982,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 Some(shade(&style.fill, darker)),
                                 None,
                                 opacity,
-                                false,
+                                None,
                             );
                             for win in top.windows(2) {
                                 let quad = [
@@ -1952,7 +1996,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                     Some(shade(&style.fill, lighter)),
                                     None,
                                     opacity,
-                                    false,
+                                    None,
                                 );
                             }
                         }
@@ -1961,7 +2005,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             Some(style.fill.clone()),
                             stroke_of(&style),
                             opacity,
-                            style.shadow,
+                            style.cast(),
                         );
                         let xs: Vec<f32> = poly.iter().map(|p| p.0).collect();
                         let ys: Vec<f32> = poly.iter().map(|p| p.1).collect();
@@ -1985,7 +2029,6 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         }
                     } else {
                         let xy: Vec<(f32, f32)> = pts.iter().map(|(c, v)| to_xy(*c, *v)).collect();
-                        let lw = style.line_width as f32 / 1000.0;
                         if chart.three_d {
                             for win in xy.windows(2) {
                                 let quad = [
@@ -1999,26 +2042,19 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                     Some(shade(&style.fill, lighter)),
                                     None,
                                     opacity,
-                                    false,
+                                    None,
                                 );
                             }
                         }
                         cx.shape(
                             polyline(&xy, style.curved),
                             None,
-                            Some((lw, style.color(), Vec::new())),
+                            Some(line_of(&style)),
                             opacity,
-                            style.shadow,
+                            style.cast(),
                         );
                         for (i, (c, v)) in pts.iter().enumerate() {
-                            symbol(
-                                cx,
-                                style.symbol,
-                                xy[i].0,
-                                xy[i].1,
-                                f32::from(style.symbol_size),
-                                style.point_color.unwrap_or(style.color()),
-                            );
+                            symbol(cx, &style, style.symbol, xy[i].0, xy[i].1);
                             cx.out.hits.push(Hit {
                                 series: s,
                                 category: Some(*c),
@@ -2200,7 +2236,6 @@ fn reference_lines(
     right: f32,
     ends: &dyn Fn(f64) -> ((f32, f32), (f32, f32)),
 ) {
-    let color = Rgba::rgb(0x5e, 0x5c, 0x64);
     let size = cx.size;
     let tall = cx.scaled(part, size);
     // A little past the ends, for the rounding of the steps.
@@ -2213,13 +2248,7 @@ fn reference_lines(
             continue;
         }
         let (a, b) = ends(v);
-        cx.shape(
-            vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)],
-            None,
-            Some((1.0, color, vec![4.0, 3.0])),
-            1.0,
-            false,
-        );
+        cx.grid_line(a, b, &line.line);
         let mut caption = Vec::new();
         if line.show_name && !line.name.is_empty() {
             caption.push(line.name.clone());
@@ -2291,6 +2320,16 @@ fn bar_label(
     }
 }
 
+/// From where to where an error bar goes at a value, by how long it is
+/// above and below it.
+fn reach(errors: &ErrorBars, v: f64, (up, down): (f64, f64)) -> (f64, f64) {
+    match errors.direction {
+        ErrorDirection::Both => (v - down, v + up),
+        ErrorDirection::Positive => (v, v + up),
+        ErrorDirection::Negative => (v - down, v),
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn error_bar(
     cx: &mut Ctx<'_>,
@@ -2309,24 +2348,15 @@ fn error_bar(
     let vals: Vec<f64> = row.iter().map(|v| v.unwrap_or(0.0)).collect();
     let lengths = stats::error_lengths(&errors.amount, &vals);
     let Some(v) = row[c] else { return };
-    let (up, down) = lengths[c];
-    let (hi, lo) = match errors.direction {
-        ErrorDirection::Both => (v + up, v - down),
-        ErrorDirection::Positive => (v + up, v),
-        ErrorDirection::Negative => (v, v - down),
-    };
+    let (lo, hi) = reach(errors, v, lengths[c]);
     let (a, b) = (pos(r, lo), pos(r, hi));
-    let color = Rgba::rgb(0x24, 0x1f, 0x31);
-    let cap = 3.0;
-    if horizontal {
-        cx.line((a, across), (b, across), 0.75, color);
-        cx.line((a, across - cap), (a, across + cap), 0.75, color);
-        cx.line((b, across - cap), (b, across + cap), 0.75, color);
+    let (a, b) = if horizontal {
+        ((a, across), (b, across))
     } else {
-        cx.line((across, a), (across, b), 0.75, color);
-        cx.line((across - cap, a), (across + cap, a), 0.75, color);
-        cx.line((across - cap, b), (across + cap, b), 0.75, color);
-    }
+        ((across, a), (across, b))
+    };
+    let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
+    cx.ruled(path, &errors.line, errors.ends);
 }
 
 fn trendline(
@@ -2339,6 +2369,8 @@ fn trendline(
     place: &dyn Fn(f64, f64) -> (f32, f32),
 ) {
     let color = trend.color.unwrap_or_else(|| darker(style.color()));
+    let size = cx.size;
+    let mut caption = Vec::new();
     let points: Vec<(f32, f32)> = if let TrendKind::MovingAverage(p) = trend.kind {
         stats::moving_average(xs, ys, p)
             .iter()
@@ -2348,16 +2380,6 @@ fn trendline(
         let Some(fit) = stats::fit(trend.kind, xs, ys) else {
             return;
         };
-        let (lo, hi) = (
-            xs.iter().copied().fold(f64::MAX, f64::min),
-            xs.iter().copied().fold(f64::MIN, f64::max),
-        );
-        let pts: Vec<(f32, f32)> = (0..=40)
-            .map(|i| lo + (hi - lo) * f64::from(i) / 40.0)
-            .map(|x| place(x, fit.at(x)))
-            .filter(|p| p.0.is_finite() && p.1.is_finite())
-            .collect();
-        let mut caption = Vec::new();
         if trend.show_equation {
             caption.push(fit.equation(cx.decimal));
         }
@@ -2369,33 +2391,33 @@ fn trendline(
                 format!("{r2:.4}").replace('.', &cx.decimal.to_string())
             ));
         }
-        if !trend.label.is_empty() {
-            caption.push(trend.label.clone());
-        }
-        if let Some(last) = pts.last() {
-            let mut y = last.1 - cx.size * 0.5;
-            for line in caption {
-                cx.text_in(
-                    part,
-                    last.0,
-                    y,
-                    line,
-                    cx.size * 0.85,
-                    Align::End,
-                    0.0,
-                    false,
-                );
-                y -= cx.scaled(part, cx.size);
-            }
-        }
-        pts
+        let (lo, hi) = (
+            xs.iter().copied().fold(f64::MAX, f64::min),
+            xs.iter().copied().fold(f64::MIN, f64::max),
+        );
+        (0..=40)
+            .map(|i| lo + (hi - lo) * f64::from(i) / 40.0)
+            .map(|x| place(x, fit.at(x)))
+            .filter(|p| p.0.is_finite() && p.1.is_finite())
+            .collect()
     };
+    if !trend.label.is_empty() {
+        caption.push(trend.label.clone());
+    }
+    if let Some(last) = points.last() {
+        let mut y = last.1 - size * 0.5;
+        for line in caption {
+            cx.text_in(part, last.0, y, line, size * 0.85, Align::End, 0.0, false);
+            y -= cx.scaled(part, size);
+        }
+    }
+    let width = trend.width as f32 / 1000.0;
     cx.shape(
         polyline(&points, false),
         None,
-        Some((1.0, color, vec![4.0, 2.0])),
+        Some((width, color, trend.style.dashes(width))),
         1.0,
-        false,
+        trend.shadow,
     );
 }
 
@@ -2557,7 +2579,6 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if w <= 4.0 || h <= 4.0 {
         return;
     }
-    let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
     // The largest bubble is a sixth of the shorter side at a scale of 100;
     // the values keep that far from the sides, so that no bubble spills
     // over the axes.
@@ -2569,33 +2590,25 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let pad = largest.min(w / 4.0).min(h / 4.0);
     let px = |v: f64| x0 + pad + rx.fraction(v) * (w - 2.0 * pad);
     let py = |v: f64| y0 + h - pad - ry.fraction(v) * (h - 2.0 * pad);
-    let axis_color = Rgba::rgb(0x77, 0x76, 0x7b);
-    // Minor gridlines go between the steps, dashed, as in the other
-    // charts, as many as Minor Steps says (B-087).
-    let mut dashed = Vec::new();
+    // Minor gridlines go between the steps, as many as Minor Steps says
+    // (B-087).
     if chart.value_axis.minor_gridlines {
-        let at = minor_values(&ry, chart.value_axis.minor_steps);
-        dashed.extend(at.into_iter().map(|v| ((x0, py(v)), (x0 + w, py(v)))));
+        for v in minor_values(&ry, chart.value_axis.minor_steps) {
+            let look = &chart.value_axis.minor_grid;
+            cx.grid_line((x0, py(v)), (x0 + w, py(v)), look);
+        }
     }
     if chart.x_axis.minor_gridlines {
-        let at = minor_values(&rx, chart.x_axis.minor_steps);
-        dashed.extend(at.into_iter().map(|v| ((px(v), y0), (px(v), y0 + h))));
-    }
-    for (a, b) in dashed {
-        cx.shape(
-            vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)],
-            None,
-            Some((0.5, grid, vec![2.0, 2.0])),
-            1.0,
-            false,
-        );
+        for v in minor_values(&rx, chart.x_axis.minor_steps) {
+            cx.grid_line((px(v), y0), (px(v), y0 + h), &chart.x_axis.minor_grid);
+        }
     }
     for (i, t) in ry.ticks().into_iter().enumerate() {
         if chart.value_axis.gridlines {
-            cx.line((x0, py(t)), (x0 + w, py(t)), 0.5, grid);
+            cx.grid_line((x0, py(t)), (x0 + w, py(t)), &chart.value_axis.grid);
         }
         if chart.value_axis.ticks {
-            cx.line((x0 - 3.0, py(t)), (x0, py(t)), 0.5, axis_color);
+            cx.tick((x0, py(t)), (-1.0, 0.0), chart.value_axis.tick_place);
         }
         if chart.value_axis.labels && (i > 0 || chart.value_axis.min_label) {
             let text = axis_text(cx, &chart.value_axis, t);
@@ -2612,10 +2625,10 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     }
     for (i, t) in rx.ticks().into_iter().enumerate() {
         if chart.x_axis.gridlines {
-            cx.line((px(t), y0), (px(t), y0 + h), 0.5, grid);
+            cx.grid_line((px(t), y0), (px(t), y0 + h), &chart.x_axis.grid);
         }
         if chart.x_axis.ticks {
-            cx.line((px(t), y0 + h), (px(t), y0 + h + 3.0), 0.5, axis_color);
+            cx.tick((px(t), y0 + h), (0.0, 1.0), chart.x_axis.tick_place);
         }
         if chart.x_axis.labels && (i > 0 || chart.x_axis.min_label) {
             let text = axis_text(cx, &chart.x_axis, t);
@@ -2627,10 +2640,10 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     // The lines of the axes, each as its Axis Line says: Pages 15.4
     // draws that of x and not that of y until they are changed.
     if chart.x_axis.line {
-        cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, axis_color);
+        cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, AXIS_COLOR);
     }
     if chart.value_axis.line {
-        cx.line((x0, y0), (x0, y0 + h), 0.75, axis_color);
+        cx.line((x0, y0), (x0, y0 + h), 0.75, AXIS_COLOR);
     }
     let radii = bubble_radii(chart, &points, &every, largest);
     for (p, pts) in points.iter().enumerate() {
@@ -2644,9 +2657,9 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             cx.shape(
                 polyline(&sorted, style.curved),
                 None,
-                Some((style.line_width as f32 / 1000.0, style.color(), Vec::new())),
+                Some(line_of(&style)),
                 1.0,
-                false,
+                style.cast(),
             );
         }
         let symbol_kind = if style.symbol == Symbol::None {
@@ -2678,7 +2691,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                         Vec::new(),
                     ))),
                     f32::from(style.opacity) / 100.0,
-                    style.shadow,
+                    style.cast(),
                 );
                 cx.out.hits.push(Hit {
                     series: p,
@@ -2686,32 +2699,27 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     rect: (x - r, y - r, 2.0 * r, 2.0 * r),
                 });
             } else {
-                symbol(cx, symbol_kind, x, y, f32::from(style.symbol_size), color);
+                symbol(cx, &style, symbol_kind, x, y);
                 cx.out.hits.push(Hit {
                     series: p,
                     category: Some(pts[i].3),
                     rect: (x - 4.0, y - 4.0, 8.0, 8.0),
                 });
             }
-            if let Some(errors) = &style.errors
-                && chart.kind.has_error_bars()
-            {
+            for (errors, along_x) in [(&style.x_errors, true), (&style.errors, false)] {
+                let Some(errors) = errors else { continue };
                 let along: Vec<f64> = pts
                     .iter()
-                    .map(|q| if errors.along_x { q.0 } else { q.1 })
+                    .map(|q| if along_x { q.0 } else { q.1 })
                     .collect();
-                let (up, down) = stats::error_lengths(&errors.amount, &along)[i];
-                let (lo, hi) = match errors.direction {
-                    ErrorDirection::Both => (along[i] - down, along[i] + up),
-                    ErrorDirection::Positive => (along[i], along[i] + up),
-                    ErrorDirection::Negative => (along[i] - down, along[i]),
-                };
-                let color = Rgba::rgb(0x24, 0x1f, 0x31);
-                if errors.along_x {
-                    cx.line((px(lo), y), (px(hi), y), 0.75, color);
+                let length = stats::error_lengths(&errors.amount, &along)[i];
+                let (lo, hi) = reach(errors, along[i], length);
+                let path = if along_x {
+                    vec![PathOp::Move(px(lo), y), PathOp::Line(px(hi), y)]
                 } else {
-                    cx.line((x, py(lo)), (x, py(hi)), 0.75, color);
-                }
+                    vec![PathOp::Move(x, py(lo)), PathOp::Line(x, py(hi))]
+                };
+                cx.ruled(path, &errors.line, errors.ends);
             }
             if style.labels.show {
                 // A bubble tells its size, in its middle; a point its y.
@@ -2813,8 +2821,6 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let a = angle(c);
         (ccx + r * f * a.cos(), ccy + r * f * a.sin())
     };
-    let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
-    let axis_color = Rgba::rgb(0x77, 0x76, 0x7b);
     let axis = &chart.value_axis;
     for (i, t) in range.ticks().iter().enumerate() {
         let f = range.fraction(*t).clamp(0.0, 1.0);
@@ -2824,7 +2830,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             } else {
                 polygon(&(0..nc).map(|c| at(c, f)).collect::<Vec<_>>())
             };
-            cx.shape(path, None, Some((0.5, grid, Vec::new())), 1.0, false);
+            cx.ruled(path, &axis.grid, LineEnd::None);
         }
         if axis.labels && (i > 0 || axis.min_label) {
             let (lx, ly) = at(0, f);
@@ -2844,7 +2850,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     // The spokes and the names of the categories at their ends.
     for c in 0..nc {
         if chart.category_axis.line || chart.category_axis.gridlines {
-            cx.line((ccx, ccy), at(c, 1.0), 0.5, axis_color);
+            cx.grid_line((ccx, ccy), at(c, 1.0), &chart.category_axis.radial);
         }
         if chart.category_axis.labels {
             let a = angle(c);
@@ -2879,11 +2885,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 at(c, f)
             })
             .collect();
-        let line = stroke_of(&style).or(Some((
-            style.line_width as f32 / 1000.0,
-            style.color(),
-            Vec::new(),
-        )));
+        let line = stroke_of(&style).or(Some(line_of(&style)));
         let present = |c: usize| chart.value(s, c).is_some();
         if (0..nc).all(present) {
             cx.shape(
@@ -2891,9 +2893,9 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 Some(style.fill.clone()),
                 None,
                 opacity * 0.35,
-                false,
+                None,
             );
-            cx.shape(polygon(&pts), None, line, opacity, style.shadow);
+            cx.shape(polygon(&pts), None, line, opacity, style.cast());
         } else {
             // An empty value breaks the line, rather than drawing it at
             // the minimum, and leaves the series unfilled.
@@ -2903,20 +2905,13 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     None,
                     line.clone(),
                     opacity,
-                    false,
+                    None,
                 );
             }
         }
         for (c, (x, y)) in pts.iter().enumerate() {
             let Some(v) = chart.value(s, c) else { continue };
-            symbol(
-                cx,
-                style.symbol,
-                *x,
-                *y,
-                f32::from(style.symbol_size),
-                style.point_color.unwrap_or(style.color()),
-            );
+            symbol(cx, &style, style.symbol, *x, *y);
             cx.out.hits.push(Hit {
                 series: s,
                 category: Some(c),
@@ -3022,7 +3017,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             })),
             None,
             1.0,
-            false,
+            None,
         );
     }
     if three_d {
@@ -3044,7 +3039,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     Some(shade(&style.fill, darker)),
                     None,
                     f32::from(style.opacity) / 100.0,
-                    false,
+                    None,
                 );
             }
         }
@@ -3058,7 +3053,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             vec![(sx, sy)]
         };
         pts.extend(arc_points(sx, sy, r, r * tilt, a0, a1));
-        let shadow = style.shadow && !chart.pie.group_shadow;
+        let shadow = style.cast().filter(|_| !chart.pie.group_shadow);
         cx.shape(
             polygon(&pts),
             Some(style.fill.clone()),
@@ -3080,7 +3075,7 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 None,
                 Some((2.0, lighter(lighter(style.color())), Vec::new())),
                 0.8,
-                false,
+                None,
             );
         }
         cx.out.hits.push(Hit {
@@ -3130,10 +3125,8 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::{
-        ChartText, ErrorAmount, ErrorBars, ReferenceKind, ReferenceLine, Trendline,
-    };
-    use desk_table::Num;
+    use crate::model::{ChartText, ErrorAmount, ReferenceKind, ReferenceLine, Trendline};
+    use desk_table::{Border, LineStyle};
 
     fn texts(d: &Drawing) -> Vec<String> {
         d.marks
@@ -3372,7 +3365,7 @@ mod tests {
         chart.series[0].errors = Some(ErrorBars {
             direction: ErrorDirection::Both,
             amount: ErrorAmount::Percent(Num(10.0)),
-            along_x: false,
+            ..ErrorBars::new(ErrorAmount::StandardError)
         });
         chart.series[0].trend = Some(Trendline {
             kind: TrendKind::Linear,
@@ -3380,6 +3373,7 @@ mod tests {
             show_r_squared: true,
             label: String::new(),
             color: None,
+            ..Trendline::new(TrendKind::Linear)
         });
         let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
         let t = texts(&d);
@@ -3416,6 +3410,7 @@ mod tests {
             name: name.to_owned(),
             show_name: true,
             show_value: true,
+            line: ChartLine::REFERENCE,
         }
     }
 
@@ -3622,12 +3617,12 @@ mod tests {
         chart.series[0].errors = Some(ErrorBars {
             direction: ErrorDirection::Both,
             amount: custom,
-            along_x: false,
+            ..ErrorBars::new(ErrorAmount::StandardError)
         });
         chart.series[1].errors = Some(ErrorBars {
             direction: ErrorDirection::Both,
             amount: ErrorAmount::StandardDeviation(Num(1.0)),
-            along_x: false,
+            ..ErrorBars::new(ErrorAmount::StandardError)
         });
         chart.series[1].trend = Some(Trendline {
             kind: TrendKind::Linear,
@@ -3635,6 +3630,7 @@ mod tests {
             show_r_squared: false,
             label: String::new(),
             color: None,
+            ..Trendline::new(TrendKind::Linear)
         });
         let mut one = chart.data_set(2);
         data_set_errors(&mut one, &chart, 2);
@@ -3659,7 +3655,7 @@ mod tests {
         scatter.series[1].errors = Some(ErrorBars {
             direction: ErrorDirection::Both,
             amount: ErrorAmount::Custom((1..=4).map(|i| (Num(f64::from(i)), Num(0.0))).collect()),
-            along_x: false,
+            ..ErrorBars::new(ErrorAmount::StandardError)
         });
         let mut one = scatter.data_set(1);
         data_set_errors(&mut one, &scatter, 1);
@@ -4231,6 +4227,7 @@ mod tests {
             show_r_squared: false,
             label: String::new(),
             color: None,
+            ..Trendline::new(TrendKind::Linear)
         });
         chart.set_kind(ChartKind::StackedColumn);
         assert!(!chart.series[0].labels.show);
@@ -4367,5 +4364,246 @@ mod tests {
         chart.series[1].kind = SeriesKind::Line;
         let (lines, fills) = lines_and_fills(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
         assert!(lines >= 1 && fills >= 4, "{lines} {fills}");
+    }
+
+    /// The lines of a drawing, with their paths.
+    type Ruled = (
+        Vec<PathOp>,
+        (f32, Rgba, Vec<f32>),
+        Option<Shadow>,
+        (LineEnd, LineEnd),
+    );
+
+    fn ruled(chart: &Chart, color: Rgba) -> Vec<Ruled> {
+        let d = draw(chart, 300.0, 200.0, &rough_width, ',', '.');
+        d.marks
+            .into_iter()
+            .filter_map(|m| match m {
+                Mark::Shape {
+                    path,
+                    fill: None,
+                    stroke: Some(stroke),
+                    shadow,
+                    ends,
+                    ..
+                } if stroke.1 == color => Some((path, stroke, shadow, ends)),
+                _ => None,
+            })
+            .collect()
+    }
+
+    const RED: Rgba = Rgba::rgb(200, 0, 0);
+    const TEAL: Rgba = Rgba::rgb(0, 128, 128);
+
+    fn look(color: Rgba) -> ChartLine {
+        ChartLine {
+            line: Border {
+                width: 1_500,
+                color,
+                style: LineStyle::Dotted,
+            },
+            shadow: Some(DEFAULT_SHADOW),
+        }
+    }
+
+    #[test]
+    fn t121_the_gridlines_have_a_line_and_a_shadow() {
+        // B-123 AC-1. T121: the gridlines of each axis, in every kind of
+        // chart that has them.
+        let kinds = [
+            ChartKind::Column,
+            ChartKind::StackedBar,
+            ChartKind::TwoAxis,
+            ChartKind::Scatter,
+        ];
+        for kind in kinds {
+            let mut chart = Chart::new(kind);
+            chart.value_axis.minor_gridlines = true;
+            chart.value_axis.grid = look(RED);
+            chart.value_axis.minor_grid = look(TEAL);
+            let axis = &mut chart.category_axis;
+            (axis.gridlines, axis.grid) = (true, look(Rgba::WHITE));
+            let axis = &mut chart.x_axis;
+            (axis.gridlines, axis.grid) = (true, look(Rgba::WHITE));
+            for color in [RED, TEAL, Rgba::WHITE] {
+                let lines = ruled(&chart, color);
+                assert!(lines.len() >= 3, "{kind:?} {color:?} {lines:?}");
+                for (_, stroke, shadow, _) in lines {
+                    assert_eq!(stroke, (1.5, color, vec![1.5, 1.5]), "{kind:?}");
+                    assert_eq!(shadow, Some(DEFAULT_SHADOW), "{kind:?}");
+                }
+            }
+            // A line of no width is not drawn, for Cairo draws one as thin
+            // as it can.
+            chart.value_axis.grid.line.width = 0;
+            assert!(ruled(&chart, RED).is_empty(), "{kind:?}");
+        }
+        let mut chart = Chart::new(ChartKind::Radar);
+        chart.value_axis.grid = look(RED);
+        chart.category_axis.radial = look(TEAL);
+        assert!(ruled(&chart, RED).len() >= 3);
+        assert_eq!(ruled(&chart, TEAL).len(), chart.category_count());
+        assert_eq!(ruled(&chart, TEAL)[0].1, (1.5, TEAL, vec![1.5, 1.5]));
+    }
+
+    #[test]
+    fn t121_the_tick_marks_are_inside_centred_or_outside() {
+        // B-123 AC-2. T121.
+        let marks = |kind: ChartKind, place: TickPlace| {
+            let mut chart = Chart::new(kind);
+            let axes = [&mut chart.value_axis, &mut chart.x_axis];
+            for axis in axes {
+                (axis.ticks, axis.tick_place, axis.line) = (true, place, false);
+            }
+            let axis = &mut chart.category_axis;
+            (axis.ticks, axis.tick_place, axis.line) = (true, place, false);
+            let of_y = |path: &[PathOp]| match *path {
+                [PathOp::Move(a, y), PathOp::Line(b, z)] if y == z => Some((a, b)),
+                _ => None,
+            };
+            let lines = ruled(&chart, AXIS_COLOR);
+            assert!(lines.len() >= 8, "{kind:?} {place:?}");
+            lines.iter().find_map(|l| of_y(&l.0)).unwrap()
+        };
+        for kind in [ChartKind::Column, ChartKind::Bar, ChartKind::Scatter] {
+            let outside = marks(kind, TickPlace::Outside);
+            let edge = outside.0;
+            assert_eq!(outside, (edge, edge - 3.0), "{kind:?}");
+            assert_eq!(marks(kind, TickPlace::Centered), (edge + 1.5, edge - 1.5));
+            assert_eq!(marks(kind, TickPlace::Inside), (edge + 3.0, edge));
+        }
+    }
+
+    #[test]
+    fn t124_error_bars_have_a_line_and_ends() {
+        // B-123 AC-3. T124.
+        let bars = ErrorBars {
+            line: look(RED),
+            ..ErrorBars::new(ErrorAmount::Fixed(Num(5.0)))
+        };
+        let open = ErrorBars {
+            line: look(TEAL),
+            ends: LineEnd::OpenCircle,
+            ..bars.clone()
+        };
+        for kind in [ChartKind::Column, ChartKind::Bar, ChartKind::Line] {
+            let mut chart = Chart::new(kind);
+            chart.series[0].errors = Some(bars.clone());
+            chart.series[1].errors = Some(open.clone());
+            for (color, end) in [(RED, LineEnd::Bar), (TEAL, LineEnd::OpenCircle)] {
+                let lines = ruled(&chart, color);
+                assert_eq!(lines.len(), chart.category_count(), "{kind:?}");
+                assert_eq!(lines[0].1, (1.5, color, vec![1.5, 1.5]));
+                assert_eq!((lines[0].2, lines[0].3), (Some(DEFAULT_SHADOW), (end, end)));
+            }
+        }
+        // A point has them along x and along y at once.
+        for kind in [ChartKind::Scatter, ChartKind::Bubble] {
+            let mut chart = Chart::new(kind);
+            let look = &mut chart.series[1];
+            (look.errors, look.x_errors) = (Some(bars.clone()), Some(open.clone()));
+            let level = |color| {
+                let lines = ruled(&chart, color);
+                assert!(!lines.is_empty(), "{kind:?}");
+                lines.iter().all(|line| match line.0[..] {
+                    [PathOp::Move(_, y), PathOp::Line(_, z)] => y == z,
+                    _ => false,
+                })
+            };
+            assert!(level(TEAL) && !level(RED), "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn t124_trendlines_and_reference_lines_have_a_line_and_a_shadow() {
+        // B-123 AC-4. T124, T125.
+        let mut chart = Chart::new(ChartKind::Line);
+        chart.series[0].trend = Some(Trendline {
+            color: Some(RED),
+            width: 3_000,
+            style: LineStyle::Solid,
+            shadow: Some(DEFAULT_SHADOW),
+            ..Trendline::new(TrendKind::Linear)
+        });
+        chart.value_axis.reference_lines.push(ReferenceLine {
+            line: look(TEAL),
+            ..reference(ReferenceKind::Average, "")
+        });
+        let [trend] = &ruled(&chart, RED)[..] else {
+            panic!("one trendline")
+        };
+        assert_eq!(
+            (&trend.1, trend.2),
+            (&(3.0, RED, vec![]), Some(DEFAULT_SHADOW))
+        );
+        let [line] = &ruled(&chart, TEAL)[..] else {
+            panic!("one line")
+        };
+        assert_eq!(
+            (&line.1, line.2),
+            (&(1.5, TEAL, vec![1.5, 1.5]), Some(DEFAULT_SHADOW))
+        );
+    }
+
+    #[test]
+    fn t124_a_moving_average_shows_its_name_alone() {
+        // B-123 AC-6. T124: the name was left out with the equation.
+        let mut chart = Chart::new(ChartKind::Line);
+        chart.series[0].trend = Some(Trendline {
+            show_equation: true,
+            show_r_squared: true,
+            label: "Smooth".into(),
+            ..Trendline::new(TrendKind::MovingAverage(2))
+        });
+        let written = texts(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
+        assert!(written.contains(&"Smooth".to_owned()), "{written:?}");
+        assert!(
+            !written
+                .iter()
+                .any(|t| t.contains("R²") || t.contains("y ="))
+        );
+    }
+
+    #[test]
+    fn t126_the_lines_of_a_series_are_dashed_and_its_symbols_outlined() {
+        // B-123 AC-5. T126.
+        let mut chart = Chart::new(ChartKind::Line);
+        let look = &mut chart.series[0];
+        look.fill = SeriesFill::Color(RED);
+        look.line_style = LineStyle::Dashed;
+        look.symbol = Symbol::InvertedTriangle;
+        look.symbol_stroke = Some(Border {
+            width: 1_000,
+            color: TEAL,
+            style: LineStyle::Dashed,
+        });
+        let outlined = |chart: &Chart, color: Rgba| {
+            let d = draw(chart, 300.0, 200.0, &rough_width, ',', '.');
+            let marks = d.marks.into_iter().filter_map(|m| match m {
+                Mark::Shape {
+                    path,
+                    fill: Some(_),
+                    stroke: Some(stroke),
+                    ..
+                } if stroke.1 == color => Some((path, stroke.2)),
+                _ => None,
+            });
+            marks.collect::<Vec<_>>()
+        };
+        assert_eq!(ruled(&chart, RED)[0].1, (2.0, RED, vec![4.0, 4.0]));
+        let symbols = outlined(&chart, TEAL);
+        assert_eq!(symbols.len(), chart.category_count());
+        assert_eq!(symbols[0].1, [2.0, 2.0]);
+        // Its corner is under its side.
+        let [PathOp::Move(_, corner), PathOp::Line(_, side), ..] = symbols[0].0[..] else {
+            panic!("a triangle");
+        };
+        assert!(corner > side);
+        chart.series[0].symbol_stroke = None;
+        assert!(outlined(&chart, TEAL).is_empty());
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.series[0].stroke = Some((1_000, TEAL));
+        chart.series[0].stroke_style = LineStyle::Dotted;
+        assert_eq!(outlined(&chart, TEAL)[0].1, [1.0, 1.0]);
     }
 }

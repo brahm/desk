@@ -11,12 +11,12 @@
 //! whose object is gone, grouped or put elsewhere lets go of it and stays
 //! where it was.
 
+use crate::Length;
 use crate::error::ModelError;
 use crate::id::NodeId;
 use crate::object::{Anchor, Frame, Object, ObjectKind, POLYGON_SCALE, Shape};
 use crate::shape_path::PathSegment;
 use crate::transaction::Edit;
-use crate::units::Length;
 
 /// The way that a connection line goes.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

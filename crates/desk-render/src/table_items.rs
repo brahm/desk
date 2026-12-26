@@ -179,13 +179,7 @@ pub(crate) fn table_items(
             closed: false,
             width,
             color: b.color,
-            dashes: match b.style {
-                desk_model::table::LineStyle::Solid => Vec::new(),
-                desk_model::table::LineStyle::Dashed => {
-                    vec![2.0 * width.max(0.5), 2.0 * width.max(0.5)]
-                }
-                desk_model::table::LineStyle::Dotted => vec![width.max(0.5), width.max(0.5)],
-            },
+            dashes: b.style.dashes(width),
         }
     };
     for r in 0..=table.rows() {

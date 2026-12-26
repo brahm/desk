@@ -121,7 +121,6 @@ mod table_text;
 mod text;
 mod toc;
 mod transaction;
-mod units;
 
 pub use arrange::{CapturedPages, SectionPages, SectionsClip};
 pub use author::{AuthorColor, AuthorPalette};
@@ -153,7 +152,7 @@ pub use format::{
     Alignment, Baseline, BorderSides, BorderStyle, Brush, Capitalization, CharAttrs, CharFormat,
     DEFAULT_TAB_INTERVAL, Direction, DropCap, DropCapShape, Emphasis, EmphasisMark, FontFeature,
     FontFeatures, FontWeight, Language, Ligatures, LineColor, LineSpacing, LineStyle, ParaAttrs,
-    ParaBorder, ParaFormat, Shadow, TabAlignment, TabLeader, TabStop, TabStops, TextOutline,
+    ParaBorder, ParaFormat, TabAlignment, TabLeader, TabStop, TabStops, TextOutline,
 };
 pub use header::{
     DateWriter, FIELD_CHARACTER, Field, HeadersFooters, MarginField, MarginKind, MarginPages,
@@ -169,9 +168,9 @@ pub use merge::{MergeSource, MergeValue, merge_document};
 pub use note::{Note, NoteFormat, NoteKind, NoteNumbering, NoteSettings, Notes};
 pub use object::{
     Adjustments, AlphaOutline, AlphaSeed, Anchor, ContourParts, Frame, FrameStyle, GraphicStyle,
-    Histogram, LineEnd, MAX_SHAPE_SIDES, Moved, Object, ObjectKind, ObjectShadow, Objects,
-    POLYGON_SCALE, PathPart, PathPoint, PictureFrame, PictureSettings, Pin, ShadowKind, Shape,
-    Stroke, TextBox, VerticalAlignment, Wrap,
+    Histogram, MAX_SHAPE_SIDES, Moved, Object, ObjectKind, ObjectShadow, Objects, POLYGON_SCALE,
+    PathPart, PathPoint, PictureFrame, PictureSettings, Pin, ShadowKind, Shape, Stroke, TextBox,
+    VerticalAlignment, Wrap,
 };
 pub use object_edit::{
     Distribution, Layer, LayoutPagesClip, ObjectAlignment, TextStyling, bounding_box,
@@ -199,7 +198,6 @@ pub use table_text::TextCells;
 pub use text::{LINE_BREAK, NO_BREAK_SPACE, Paragraph, Position, Run, TextFlow};
 pub use toc::{TocEntry, TocLevel, TocScope, TocSettings, tables_of_contents};
 pub use transaction::{Edit, Editor, MAX_UNDO, Signer, Tracker, Transaction, now};
-pub use units::Length;
 
 /// A table of a document: the table model shared by the apps, with the
 /// text of each cell plain, in the formatting of the cell, or in paragraphs
@@ -209,6 +207,6 @@ pub type Table = desk_table::Table<RichText>;
 pub use desk_chart::{self as chart, Chart};
 pub use desk_table as table;
 pub use desk_table::{
-    CellFill as Fill, Gradient, GradientStop, ImageFill, Picture, PictureFormat, Rgba, file_name,
-    is_heif, is_svg,
+    CellFill as Fill, Gradient, GradientStop, ImageFill, Length, LineEnd, Picture, PictureFormat,
+    Rgba, Shadow, file_name, is_heif, is_svg,
 };

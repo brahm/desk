@@ -17,6 +17,7 @@ use std::sync::Arc;
 
 use imbl::{OrdMap, Vector};
 
+use crate::Length;
 use crate::error::ModelError;
 use crate::format::{Alignment, BorderStyle, CharAttrs, ParaAttrs};
 use crate::id::NodeId;
@@ -29,7 +30,6 @@ use crate::story::Story;
 use crate::style::StyleId;
 use crate::text::Paragraph;
 use crate::transaction::Edit;
-use crate::units::Length;
 use crate::{Fill, Rgba};
 
 /// The kind of object that an object style is for.

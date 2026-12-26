@@ -13,12 +13,12 @@
 
 use std::sync::Arc;
 
+use crate::Length;
 use crate::document::Document;
 use crate::error::ModelError;
 use crate::format::ParaAttrs;
 use crate::text::Position;
 use crate::transaction::Edit;
-use crate::units::Length;
 
 /// The most columns a layout has, as in Pages.
 pub const MAX_COLUMNS: usize = 10;

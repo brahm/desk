@@ -5,7 +5,7 @@
 
 use std::rc::Rc;
 
-use desk_model::chart::{Chart, ChartKind, Interactive, ReferenceKind, ReferenceLine};
+use desk_model::chart::{Chart, ChartKind, ChartLine, Interactive, ReferenceKind, ReferenceLine};
 
 use super::ChartGroups;
 use crate::editing::surfaces_test::on_every_surface;
@@ -35,6 +35,7 @@ fn t121_a_choice_in_a_list_of_the_chart_stays() {
                     name: String::new(),
                     show_name: false,
                     show_value: false,
+                    line: ChartLine::REFERENCE,
                 };
                 chart.kind = ChartKind::Column;
                 chart.value_axis.reference_lines = vec![line.clone(), line];

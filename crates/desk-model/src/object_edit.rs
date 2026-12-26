@@ -12,11 +12,11 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use crate::Length;
 use crate::error::ModelError;
 use crate::id::NodeId;
 use crate::object::{Anchor, Frame, Object, ObjectKind};
 use crate::transaction::Edit;
-use crate::units::Length;
 
 /// Where objects are lined up, by their frames (OBJ-26).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

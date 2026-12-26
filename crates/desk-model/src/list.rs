@@ -20,6 +20,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::Arc;
 
+use crate::Length;
 use crate::document::Document;
 use crate::error::ModelError;
 use crate::format::{ParaAttrs, ParaFormat};
@@ -28,7 +29,6 @@ use crate::op::Op;
 use crate::style::{Style, StyleFamily, StyleId, Styles};
 use crate::text::{Paragraph, Position};
 use crate::transaction::Edit;
-use crate::units::Length;
 use crate::{Picture, Rgba};
 
 /// How many levels a list has, as in Pages.

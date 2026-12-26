@@ -16,9 +16,9 @@ use std::sync::Arc;
 
 use imbl::OrdMap;
 
+use crate::Length;
 use crate::id::NodeId;
 use crate::text::Paragraph;
-use crate::units::Length;
 
 /// A footnote or an endnote.
 #[derive(Clone, Debug, PartialEq, Eq)]

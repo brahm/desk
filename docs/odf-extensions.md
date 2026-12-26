@@ -436,21 +436,22 @@ which other programs draw solid.
 
 #### `desk:chart`
 
-- **Feature:** everything Desk keeps of a chart: its type, data, series,
+- Feature: everything Desk keeps of a chart: its type, data, series,
   axes with their reference lines (W144), minor steps and the angle of
-  their labels (B-087), the shape of 3D bars (B-086), labels and styles
+  their labels (B-087), the look of its gridlines, tick marks, error bars and
+  other lines (B-123), the shape of 3D bars (B-086), labels and styles
   (the GRF rows), the controls and the data set shown of an interactive
   chart (W141), and the text of its title, legend, axes and value labels when
   each is formatted apart (B-013).
-- **On:** the `draw:object` of a frame that holds a chart.
-- **Value:** the chart of `desk-model` (`desk_model::Chart`) as JSON,
+- On: the `draw:object` of a frame that holds a chart.
+- Value: the chart of `desk-model` (`desk_model::Chart`) as JSON,
   written with `serde_json`. Desk reads it back first; when it is absent
   or cannot be read, Desk reads the `chart:` object of the package.
-- **Fallback:** the chart object of the package (`Object N/content.xml`,
+- Fallback: the chart object of the package (`Object N/content.xml`,
   ODF chart), written with the same data, which other programs draw;
   types that ODF charts have no equivalent for are drawn as their nearest
   type, and an interactive chart as a static one with all its data sets.
-- **Versioning:** a field added to the model is read as its default from
+- Versioning: a field added to the model is read as its default from
   an older file. A field removed or changed in meaning gets a new
   attribute name (rule 6).
 

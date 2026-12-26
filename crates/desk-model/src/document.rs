@@ -7,6 +7,7 @@ use std::collections::BTreeSet;
 
 use unicode_segmentation::UnicodeSegmentation;
 
+use crate::Length;
 use crate::Picture;
 use crate::comment::{Comment, Comments};
 use crate::error::ModelError;
@@ -20,7 +21,6 @@ use crate::op::Op;
 use crate::section::{Columns, Layout, Section, SectionStart};
 use crate::style::{ParagraphStyle, Style, StyleFamily, StyleId, Styles};
 use crate::text::{Paragraph, Position, TextFlow};
-use crate::units::Length;
 
 /// Information about the document (DOC-19).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

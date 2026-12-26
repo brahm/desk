@@ -34,8 +34,10 @@ mod pattern;
 mod picture;
 mod quick;
 mod results;
+mod shadow;
 mod stored;
 mod table;
+mod units;
 mod words;
 
 pub use book::{Book, BookTable, Names};
@@ -53,7 +55,7 @@ pub use format::{
     Locale, Negative, Place, REGIONS, Shown, TimeStyle, parse_date, parse_duration, parse_input,
     parse_number,
 };
-pub use lines::{Border, BorderSet, DEFAULT_BORDER, Line, LineStyle, Lines};
+pub use lines::{Border, BorderSet, DEFAULT_BORDER, Line, LineEnd, LineStyle, Lines};
 pub use look::{PartText, PartTexts, most};
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};
@@ -61,10 +63,12 @@ pub use paste::{CopiedCells, Paste};
 pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};
 pub use picture::{Picture, PictureFormat, file_name, is_heif, is_svg};
 pub use quick::{CALCULATIONS, QUICK_FUNCTIONS, QuickPlaces, calculation, cells_text};
+pub use shadow::Shadow;
 pub use table::{
     Area, LastCellTab, LineChange, MAX_CELLS, MAX_HEADERS, MAX_INSET, Region, Table, TableError,
     TableOptions, TableStyle,
 };
+pub use units::Length;
 pub use words::{WORDS, Words, of_tag, words_of};
 
 pub use desk_formula::{

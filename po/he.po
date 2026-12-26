@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 19:03+0000\n"
+"POT-Creation-Date: 2026-12-26 20:36+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hebrew\n"
@@ -93,13 +93,13 @@ msgid "Table Styles"
 msgstr "סגנונות טבלה"
 
 #: crates/desk-tables/src/area.rs:55 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:6128
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:6129
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "הערות"
 
 #: crates/desk-tables/src/area.rs:58 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:6142
+#: crates/desk-ui/src/window.rs:6143
 msgid "Search Results"
 msgstr "תוצאות החיפוש"
 
@@ -151,10 +151,10 @@ msgstr "שם"
 #: crates/desk-ui/src/window.rs:2567 crates/desk-ui/src/window.rs:2704
 #: crates/desk-ui/src/window.rs:2905 crates/desk-ui/src/window.rs:3060
 #: crates/desk-ui/src/window.rs:3099 crates/desk-ui/src/window.rs:3151
-#: crates/desk-ui/src/window.rs:3270 crates/desk-ui/src/window.rs:3332
-#: crates/desk-ui/src/window.rs:3673 crates/desk-ui/src/window.rs:3815
-#: crates/desk-ui/src/window.rs:4075 crates/desk-ui/src/window.rs:4322
-#: crates/desk-ui/src/window.rs:4376 crates/desk-ui/src/window.rs:5428
+#: crates/desk-ui/src/window.rs:3271 crates/desk-ui/src/window.rs:3333
+#: crates/desk-ui/src/window.rs:3674 crates/desk-ui/src/window.rs:3816
+#: crates/desk-ui/src/window.rs:4076 crates/desk-ui/src/window.rs:4323
+#: crates/desk-ui/src/window.rs:4377 crates/desk-ui/src/window.rs:5429
 #: crates/desk-ui/src/window/format_actions.rs:538
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
@@ -162,7 +162,7 @@ msgid "_Cancel"
 msgstr "ביטול (_C)"
 
 #: crates/desk-tables/src/area.rs:509 crates/desk-ui/src/styles_drawer.rs:664
-#: crates/desk-ui/src/window.rs:3271
+#: crates/desk-ui/src/window.rs:3272
 #: crates/desk-ui/src/window/format_actions.rs:539
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
@@ -445,8 +445,8 @@ msgstr "הזזה ימינה (_R)"
 #: crates/desk-ui/src/custom_format.rs:642
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3333
-#: crates/desk-ui/src/window.rs:4076 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3334
+#: crates/desk-ui/src/window.rs:4077 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "מחיקה (_D)"
 
@@ -585,7 +585,7 @@ msgid "Sum"
 msgstr "סכום"
 
 #: crates/desk-tables/src/results.rs:26 crates/desk-ui/src/chart_pane.rs:77
-#: crates/desk-ui/src/chart_pane.rs:783
+#: crates/desk-ui/src/chart_pane.rs:784
 msgid "Average"
 msgstr "ממוצע"
 
@@ -793,7 +793,7 @@ msgid "Corner"
 msgstr "עם פינות"
 
 #: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:362
-#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4675
+#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4676
 msgid "Arrange"
 msgstr "סידור"
 
@@ -1001,7 +1001,7 @@ msgid "Title and Caption"
 msgstr "כותרת וכיתוב"
 
 #: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:50
-#: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1201
+#: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1204
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
 #: crates/desk-ui/src/table_pane.rs:130
@@ -1142,7 +1142,7 @@ msgid "Star"
 msgstr "כוכב"
 
 #: crates/desk-ui/src/bullet_pictures.rs:55
-#: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/chart_pane.rs:580 crates/desk-ui/src/picture_pane.rs:89
 #: crates/desk-ui/src/ready.rs:692
 msgid "Diamond"
 msgstr "מעוין"
@@ -1251,7 +1251,7 @@ msgstr "יש ללכוד את המקטע שבסמן כדי להכניס את עמ
 
 #: crates/desk-ui/src/captured_pages.rs:30
 #: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3092
-#: crates/desk-ui/src/window.rs:3263
+#: crates/desk-ui/src/window.rs:3264
 msgid "_Name"
 msgstr "שם (_N)"
 
@@ -1259,8 +1259,8 @@ msgstr "שם (_N)"
 msgid "Captured"
 msgstr "לכודים"
 
-#: crates/desk-ui/src/captured_pages.rs:45 crates/desk-ui/src/window.rs:4645
-#: crates/desk-ui/src/window.rs:4653 crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/captured_pages.rs:45 crates/desk-ui/src/window.rs:4646
+#: crates/desk-ui/src/window.rs:4654 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "הכנסה"
@@ -1269,7 +1269,7 @@ msgstr "הכנסה"
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:46
-#: crates/desk-ui/src/window.rs:6720
+#: crates/desk-ui/src/window.rs:6724
 msgid "Delete"
 msgstr "מחיקה"
 
@@ -1277,7 +1277,7 @@ msgstr "מחיקה"
 #: crates/desk-ui/src/lib.rs:234 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2724
-#: crates/desk-ui/src/window.rs:3970 crates/desk-ui/src/window.rs:6060
+#: crates/desk-ui/src/window.rs:3971 crates/desk-ui/src/window.rs:6061
 #: crates/desk-ui/src/window/format_actions.rs:561
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -2199,7 +2199,7 @@ msgstr "הוספת קו ייחוס"
 msgid "Reference Lines"
 msgstr "קווי ייחוס"
 
-#: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
+#: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:590
 #: crates/desk-ui/src/formatting.rs:556
 msgid "Series"
 msgstr "סדרות"
@@ -2230,63 +2230,67 @@ msgstr "סמל הנתונים"
 msgid "Circle"
 msgstr "עיגול"
 
-#: crates/desk-ui/src/chart_pane.rs:578 crates/desk-ui/src/ready.rs:695
+#: crates/desk-ui/src/chart_pane.rs:578
+msgid "Inverted Triangle"
+msgstr "משולש הפוך"
+
+#: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/ready.rs:695
 msgid "Square"
 msgstr "ריבוע"
 
-#: crates/desk-ui/src/chart_pane.rs:582
+#: crates/desk-ui/src/chart_pane.rs:583
 msgid "Trendline"
 msgstr "קו מגמה"
 
-#: crates/desk-ui/src/chart_pane.rs:583
+#: crates/desk-ui/src/chart_pane.rs:584
 msgid "Order or Period"
 msgstr "סדר או תקופה"
 
-#: crates/desk-ui/src/chart_pane.rs:584
+#: crates/desk-ui/src/chart_pane.rs:585
 msgid "Show Equation"
 msgstr "הצגת המשוואה"
 
-#: crates/desk-ui/src/chart_pane.rs:585
+#: crates/desk-ui/src/chart_pane.rs:586
 msgid "Show R²"
 msgstr "הצגת R²"
 
-#: crates/desk-ui/src/chart_pane.rs:586
+#: crates/desk-ui/src/chart_pane.rs:587
 msgid "Error Bars"
 msgstr "קווי שגיאה"
 
-#: crates/desk-ui/src/chart_pane.rs:587
+#: crates/desk-ui/src/chart_pane.rs:588
 msgid "Amount"
 msgstr "כמות"
 
-#: crates/desk-ui/src/chart_pane.rs:615
+#: crates/desk-ui/src/chart_pane.rs:616
 msgid "Copy Style"
 msgstr "העתקת הסגנון"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/undo_names.rs:166
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/undo_names.rs:166
 msgid "Paste Style"
 msgstr "הדבקת הסגנון"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_styles.rs:222
+#: crates/desk-ui/src/chart_pane.rs:618 crates/desk-ui/src/table_styles.rs:222
 msgid "Create Style"
 msgstr "יצירת סגנון"
 
-#: crates/desk-ui/src/chart_pane.rs:618
+#: crates/desk-ui/src/chart_pane.rs:619
 msgid "Copy Chart Style"
 msgstr "העתקת סגנון התרשים"
 
-#: crates/desk-ui/src/chart_pane.rs:619 crates/desk-ui/src/undo_names.rs:64
+#: crates/desk-ui/src/chart_pane.rs:620 crates/desk-ui/src/undo_names.rs:64
 msgid "Paste Chart Style"
 msgstr "הדבקת סגנון התרשים"
 
-#: crates/desk-ui/src/chart_pane.rs:620 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/chart_pane.rs:621 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Chart Style"
 msgstr "יצירת סגנון תרשים"
 
-#: crates/desk-ui/src/chart_pane.rs:624 crates/desk-ui/src/chart_styles.rs:100
+#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:100
 msgid "Chart Styles"
 msgstr "סגנונות תרשים"
 
-#: crates/desk-ui/src/chart_pane.rs:1674
+#: crates/desk-ui/src/chart_pane.rs:1678
 msgid "Line {number}"
 msgstr "קו {number}"
 
@@ -2370,7 +2374,7 @@ msgstr "ניקוי רשימת המסמכים האחרונים"
 msgid "Save"
 msgstr "שמירה"
 
-#: crates/desk-ui/src/commands.rs:803 crates/desk-ui/src/window.rs:4324
+#: crates/desk-ui/src/commands.rs:803 crates/desk-ui/src/window.rs:4325
 msgid "_Save"
 msgstr "שמירה (_S)"
 
@@ -2595,7 +2599,7 @@ msgstr "תוצאות החיפוש (_H)"
 msgid "Spelling and Grammar"
 msgstr "איות ודקדוק"
 
-#: crates/desk-ui/src/commands.rs:1042 crates/desk-ui/src/window.rs:6320
+#: crates/desk-ui/src/commands.rs:1042 crates/desk-ui/src/window.rs:6321
 msgid "Spe_lling and Grammar"
 msgstr "איות ודקדוק (_L)"
 
@@ -2708,7 +2712,7 @@ msgstr "בחירת הכול (_A)"
 msgid "Deselect all"
 msgstr "ביטול כל הבחירה"
 
-#: crates/desk-ui/src/commands.rs:1128 crates/desk-ui/src/window.rs:3780
+#: crates/desk-ui/src/commands.rs:1128 crates/desk-ui/src/window.rs:3781
 msgid "_Deselect All"
 msgstr "ביטול כל הבחירה (_D)"
 
@@ -2960,7 +2964,7 @@ msgstr "שינוי המסכה של התמונה"
 msgid "_Edit Mask"
 msgstr "עריכת המסכה (_E)"
 
-#: crates/desk-ui/src/commands.rs:1431 crates/desk-ui/src/window.rs:6644
+#: crates/desk-ui/src/commands.rs:1431 crates/desk-ui/src/window.rs:6648
 msgid "Mask with Selection"
 msgstr "מיסוך בבחירה"
 
@@ -3139,8 +3143,8 @@ msgid "Comment on the slide"
 msgstr "הערה על השקופית"
 
 #: crates/desk-ui/src/commands.rs:1614 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6334 crates/desk-ui/src/window.rs:6565
-#: crates/desk-ui/src/window.rs:6614
+#: crates/desk-ui/src/window.rs:6335 crates/desk-ui/src/window.rs:6569
+#: crates/desk-ui/src/window.rs:6618
 msgid "_Add Comment"
 msgstr "הוספת הערה (_A)"
 
@@ -3990,11 +3994,11 @@ msgstr "קבלת השינוי (_E)"
 msgid "Re_ject Change"
 msgstr "דחיית השינוי (_J)"
 
-#: crates/desk-ui/src/commands.rs:2161 crates/desk-ui/src/window.rs:5430
+#: crates/desk-ui/src/commands.rs:2161 crates/desk-ui/src/window.rs:5431
 msgid "_Accept All Changes"
 msgstr "קבלת כל השינויים (_A)"
 
-#: crates/desk-ui/src/commands.rs:2162 crates/desk-ui/src/window.rs:5429
+#: crates/desk-ui/src/commands.rs:2162 crates/desk-ui/src/window.rs:5430
 msgid "_Reject All Changes"
 msgstr "דחיית כל השינויים (_R)"
 
@@ -4425,7 +4429,7 @@ msgstr "מילוי עם"
 msgid "_Shortcut"
 msgstr "קיצור (_S)"
 
-#: crates/desk-ui/src/commands.rs:2484 crates/desk-ui/src/window.rs:6107
+#: crates/desk-ui/src/commands.rs:2484 crates/desk-ui/src/window.rs:6108
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "עמודים"
@@ -4548,7 +4552,7 @@ msgstr "הערה של {author}"
 #: crates/desk-ui/src/drawing_bar.rs:101
 #: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/window.rs:6072
+#: crates/desk-ui/src/window.rs:6073
 msgid "_Done"
 msgstr "סיום (_D)"
 
@@ -4557,7 +4561,7 @@ msgid "Highlight"
 msgstr "הדגשה"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:285 crates/desk-ui/src/window.rs:6114
+#: crates/desk-ui/src/undo_names.rs:285 crates/desk-ui/src/window.rs:6115
 msgid "Table of Contents"
 msgstr "תוכן עניינים"
 
@@ -4616,7 +4620,7 @@ msgstr "הוספת כלל"
 
 #: crates/desk-ui/src/custom_format.rs:250
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4674
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4675
 msgid "Format"
 msgstr "פורמט"
 
@@ -4914,7 +4918,7 @@ msgid "_Edit Drawing"
 msgstr "עריכת הציור (_E)"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4672 crates/desk-ui/src/window.rs:4673
+#: crates/desk-ui/src/window.rs:4673 crates/desk-ui/src/window.rs:4674
 msgid "Edit"
 msgstr "עריכה"
 
@@ -4941,7 +4945,7 @@ msgstr "מתחיל מחדש כשהוא מסתיים"
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4648
+#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4649
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -5708,17 +5712,17 @@ msgstr "ייצוא ל־EPUB"
 msgid "Export to Word"
 msgstr "ייצוא ל־Word"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3668
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3669
 msgid "Replace {name}?"
 msgstr "להחליף את {name}?"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3670
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3671
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr "כבר קיים קובץ בשם הזה. החלפתו תדרוס את תוכנו."
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3152 crates/desk-ui/src/window.rs:3674
+#: crates/desk-ui/src/window.rs:3152 crates/desk-ui/src/window.rs:3675
 msgid "_Replace"
 msgstr "החלפה (_R)"
 
@@ -6490,7 +6494,7 @@ msgstr "יישור לימין"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
 #: crates/desk-ui/src/styles_drawer.rs:125
-#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3737
+#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3738
 msgid "Paragraph Styles"
 msgstr "סגנונות פסקה"
 
@@ -6510,7 +6514,7 @@ msgstr "סגנון פסקה"
 
 #: crates/desk-ui/src/format_pane.rs:169
 #: crates/desk-ui/src/styles_drawer.rs:138
-#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3738
+#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3739
 msgid "Character Styles"
 msgstr "סגנונות תו"
 
@@ -7059,12 +7063,12 @@ msgstr "עצם תלת־ממדי"
 
 #: crates/desk-ui/src/inspector.rs:132 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4681
+#: crates/desk-ui/src/window.rs:4682
 msgid "Objects"
 msgstr "עצמים"
 
 #: crates/desk-ui/src/inspector.rs:134 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:898 crates/desk-ui/src/window.rs:4647
+#: crates/desk-ui/src/window.rs:898 crates/desk-ui/src/window.rs:4648
 #: crates/desk-ui/src/window/slides.rs:412
 msgid "Slide"
 msgstr "שקופית"
@@ -7696,7 +7700,7 @@ msgstr ""
 "במקום אחר."
 
 #: crates/desk-ui/src/lib.rs:1043 crates/desk-ui/src/window.rs:1692
-#: crates/desk-ui/src/window.rs:3558
+#: crates/desk-ui/src/window.rs:3559
 msgid "Untitled"
 msgstr "ללא שם"
 
@@ -7714,8 +7718,8 @@ msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} נסגר באופן בלתי צפוי. השינויים במסמכים האלה נשמרו: {names}."
 
-#: crates/desk-ui/src/lib.rs:1060 crates/desk-ui/src/window.rs:4323
-#: crates/desk-ui/src/window.rs:4377
+#: crates/desk-ui/src/lib.rs:1060 crates/desk-ui/src/window.rs:4324
+#: crates/desk-ui/src/window.rs:4378
 msgid "_Discard"
 msgstr "השלכה (_D)"
 
@@ -7992,7 +7996,7 @@ msgid "Bullets & Numbering"
 msgstr "תבליטים ומספור"
 
 #: crates/desk-ui/src/lists_pane.rs:412 crates/desk-ui/src/styles_drawer.rs:156
-#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3739
+#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3740
 msgid "List Styles"
 msgstr "סגנונות רשימה"
 
@@ -9263,7 +9267,7 @@ msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr "מקטין אותם בעת ההכנסה, כך שטלפונים ומחשבי לוח מנגנים אותם"
 
-#: crates/desk-ui/src/preferences.rs:1157 crates/desk-ui/src/window.rs:4655
+#: crates/desk-ui/src/preferences.rs:1157 crates/desk-ui/src/window.rs:4656
 msgid "View"
 msgstr "תצוגה"
 
@@ -11098,7 +11102,7 @@ msgid "Roman"
 msgstr "רומי"
 
 #: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:181
-#: crates/desk-ui/src/window.rs:6121
+#: crates/desk-ui/src/window.rs:6122
 msgid "Styles"
 msgstr "סגנונות"
 
@@ -11197,7 +11201,7 @@ msgstr "לא ניתן לשנות את שם הסגנון"
 msgid "Cannot Delete the Style"
 msgstr "לא ניתן למחוק את הסגנון"
 
-#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3329
+#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3330
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "למחוק את „{name}”?"
@@ -11582,11 +11586,11 @@ msgstr "תמונות ממוזערות של העמודים"
 msgid "{slide}, skipped"
 msgstr "{slide}, מדולגת"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:4062
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:4063
 msgid "Delete Page?"
 msgstr "למחוק את העמוד?"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:4068
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:4069
 msgid "Delete Pages?"
 msgstr "למחוק את העמודים?"
 
@@ -11787,8 +11791,8 @@ msgstr "ניקוי כל הקווים המנחים"
 msgid "Paste Guides"
 msgstr "הדבקת הקווים המנחים"
 
-#: crates/desk-ui/src/undo_names.rs:103 crates/desk-ui/src/window.rs:3697
-#: crates/desk-ui/src/window.rs:3726 crates/desk-ui/src/window.rs:3845
+#: crates/desk-ui/src/undo_names.rs:103 crates/desk-ui/src/window.rs:3698
+#: crates/desk-ui/src/window.rs:3727 crates/desk-ui/src/window.rs:3846
 msgid "Import Styles"
 msgstr "ייבוא סגנונות"
 
@@ -12248,7 +12252,7 @@ msgstr "ביצוע חוזר של {action} (_R)"
 msgid "_Redo"
 msgstr "ביצוע חוזר (_R)"
 
-#: crates/desk-ui/src/view.rs:2643
+#: crates/desk-ui/src/view.rs:2677
 msgid "Drag images here"
 msgstr "יש לגרור תמונות לכאן"
 
@@ -12328,7 +12332,7 @@ msgstr "השמירה נעצרה לפני שהסתיימה."
 #: crates/desk-ui/src/window.rs:1506 crates/desk-ui/src/window.rs:2686
 #: crates/desk-ui/src/window.rs:2785 crates/desk-ui/src/window.rs:2808
 #: crates/desk-ui/src/window.rs:3180 crates/desk-ui/src/window.rs:3213
-#: crates/desk-ui/src/window.rs:3375
+#: crates/desk-ui/src/window.rs:3376
 msgid "Cannot save {name}"
 msgstr "לא ניתן לשמור את {name}"
 
@@ -12368,7 +12372,7 @@ msgstr "גודל הקובץ הוקטן"
 msgid "Nothing could be made smaller"
 msgstr "לא ניתן היה להקטין דבר"
 
-#: crates/desk-ui/src/window.rs:2638 crates/desk-ui/src/window.rs:6924
+#: crates/desk-ui/src/window.rs:2638 crates/desk-ui/src/window.rs:6928
 msgid "{name} copy"
 msgstr "עותק של {name}"
 
@@ -12413,11 +12417,11 @@ msgstr ""
 msgid "Save Over “{name}”?"
 msgstr "לשמור על „{name}”?"
 
-#: crates/desk-ui/src/window.rs:2906 crates/desk-ui/src/window.rs:4379
+#: crates/desk-ui/src/window.rs:2906 crates/desk-ui/src/window.rs:4380
 msgid "Save as _New File"
 msgstr "שמירה כקובץ חדש (_N)"
 
-#: crates/desk-ui/src/window.rs:2907 crates/desk-ui/src/window.rs:4378
+#: crates/desk-ui/src/window.rs:2907 crates/desk-ui/src/window.rs:4379
 msgid "Save _Over"
 msgstr "שמירה על הקובץ (_O)"
 
@@ -12465,39 +12469,39 @@ msgstr "{name} נשמר"
 msgid "There is no document."
 msgstr "אין מסמך."
 
-#: crates/desk-ui/src/window.rs:3255
+#: crates/desk-ui/src/window.rs:3256
 msgid "Rename Template"
 msgstr "שינוי שם התבנית"
 
-#: crates/desk-ui/src/window.rs:3256
+#: crates/desk-ui/src/window.rs:3257
 msgid "Rename “{name}” in My Templates."
 msgstr "שינוי השם של „{name}” ב„התבניות שלי”."
 
-#: crates/desk-ui/src/window.rs:3305 crates/desk-ui/src/window.rs:3309
+#: crates/desk-ui/src/window.rs:3306 crates/desk-ui/src/window.rs:3310
 msgid "Cannot rename {name}"
 msgstr "לא ניתן לשנות את השם של {name}"
 
-#: crates/desk-ui/src/window.rs:3306
+#: crates/desk-ui/src/window.rs:3307
 msgid "My Templates has a template of this name."
 msgstr "ב„התבניות שלי” יש כבר תבנית בשם הזה."
 
-#: crates/desk-ui/src/window.rs:3330
+#: crates/desk-ui/src/window.rs:3331
 msgid "The template goes to the trash."
 msgstr "התבנית תועבר לאשפה."
 
-#: crates/desk-ui/src/window.rs:3350
+#: crates/desk-ui/src/window.rs:3351
 msgid "Cannot delete {name}"
 msgstr "לא ניתן למחוק את {name}"
 
-#: crates/desk-ui/src/window.rs:3366
+#: crates/desk-ui/src/window.rs:3367
 msgid "{name} (Final)"
 msgstr "{name} (סופי)"
 
-#: crates/desk-ui/src/window.rs:3367
+#: crates/desk-ui/src/window.rs:3368
 msgid "Save a Copy as Final"
 msgstr "שמירת עותק כסופי"
 
-#: crates/desk-ui/src/window.rs:3376
+#: crates/desk-ui/src/window.rs:3377
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -12505,105 +12509,105 @@ msgstr ""
 "עותק סופי אינו יכול להחליף את המסמך שממנו הוא נוצר. יש לבחור שם או תיקייה "
 "אחרים."
 
-#: crates/desk-ui/src/window.rs:3425
+#: crates/desk-ui/src/window.rs:3426
 msgid "Exported {name}"
 msgstr "{name} יוצא"
 
-#: crates/desk-ui/src/window.rs:3428
+#: crates/desk-ui/src/window.rs:3429
 msgid "Cannot export {name}"
 msgstr "לא ניתן לייצא את {name}"
 
-#: crates/desk-ui/src/window.rs:3482
+#: crates/desk-ui/src/window.rs:3483
 msgid "Cannot print the document"
 msgstr "לא ניתן להדפיס את המסמך"
 
-#: crates/desk-ui/src/window.rs:3562
+#: crates/desk-ui/src/window.rs:3563
 msgid "{name} (recovered)"
 msgstr "{name} (משוחזר)"
 
-#: crates/desk-ui/src/window.rs:3727
+#: crates/desk-ui/src/window.rs:3728
 msgid "Choose the styles of “{name}” to import."
 msgstr "יש לבחור את הסגנונות של „{name}” לייבוא."
 
-#: crates/desk-ui/src/window.rs:3776
+#: crates/desk-ui/src/window.rs:3777
 msgid "_Select All"
 msgstr "בחירת הכול (_S)"
 
-#: crates/desk-ui/src/window.rs:3799
+#: crates/desk-ui/src/window.rs:3800
 msgid "Replace Duplicates"
 msgstr "החלפת כפילויות"
 
-#: crates/desk-ui/src/window.rs:3800
+#: crates/desk-ui/src/window.rs:3801
 msgid "Styles with the same names take the imported ones"
 msgstr "סגנונות באותם שמות מקבלים את המיובאים"
 
-#: crates/desk-ui/src/window.rs:3816
+#: crates/desk-ui/src/window.rs:3817
 msgid "_Import"
 msgstr "ייבוא (_I)"
 
-#: crates/desk-ui/src/window.rs:3848
+#: crates/desk-ui/src/window.rs:3849
 msgid "Cannot Import the Styles"
 msgstr "לא ניתן לייבא את הסגנונות"
 
-#: crates/desk-ui/src/window.rs:3877
+#: crates/desk-ui/src/window.rs:3878
 msgid "Cannot Follow Link"
 msgstr "לא ניתן לעבור לקישור"
 
-#: crates/desk-ui/src/window.rs:3878
+#: crates/desk-ui/src/window.rs:3879
 msgid "Save this document first: the link names a file from its folder."
 msgstr "יש לשמור קודם את המסמך: הקישור מציין קובץ מהתיקייה שלו."
 
-#: crates/desk-ui/src/window.rs:3961
+#: crates/desk-ui/src/window.rs:3962
 msgid "Merged Document"
 msgstr "מסמך ממוזג"
 
-#: crates/desk-ui/src/window.rs:3967
+#: crates/desk-ui/src/window.rs:3968
 msgid "Cannot Merge"
 msgstr "לא ניתן למזג"
 
-#: crates/desk-ui/src/window.rs:4022
+#: crates/desk-ui/src/window.rs:4023
 msgid "Some content is hidden in Screen View"
 msgstr "חלק מהתוכן מוסתר בתצוגת מסך"
 
-#: crates/desk-ui/src/window.rs:4024
+#: crates/desk-ui/src/window.rs:4025
 msgid "Screen View is on"
 msgstr "תצוגת מסך פעילה"
 
-#: crates/desk-ui/src/window.rs:4030
+#: crates/desk-ui/src/window.rs:4031
 msgid "Screen View is off"
 msgstr "תצוגת מסך כבויה"
 
-#: crates/desk-ui/src/window.rs:4063
+#: crates/desk-ui/src/window.rs:4064
 msgid "Everything on page {n} will be deleted."
 msgstr "כל מה שבעמוד {n} יימחק."
 
-#: crates/desk-ui/src/window.rs:4069
+#: crates/desk-ui/src/window.rs:4070
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr "העמודים {first} עד {last}, המקטע של העמוד הזה, יימחקו."
 
-#: crates/desk-ui/src/window.rs:4133
+#: crates/desk-ui/src/window.rs:4134
 msgid "Cannot Revert"
 msgstr "לא ניתן לחזור"
 
-#: crates/desk-ui/src/window.rs:4134
+#: crates/desk-ui/src/window.rs:4135
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "הגרסה של המסמך כפי שנפתח אינה נשמרת עוד."
 
-#: crates/desk-ui/src/window.rs:4221 crates/desk-ui/src/window.rs:4252
+#: crates/desk-ui/src/window.rs:4222 crates/desk-ui/src/window.rs:4253
 msgid "Cannot Restore the Version"
 msgstr "לא ניתן לשחזר את הגרסה"
 
-#: crates/desk-ui/src/window.rs:4316 crates/desk-ui/src/window.rs:4373
+#: crates/desk-ui/src/window.rs:4317 crates/desk-ui/src/window.rs:4374
 msgid "Save Changes?"
 msgstr "לשמור את השינויים?"
 
-#: crates/desk-ui/src/window.rs:4318
+#: crates/desk-ui/src/window.rs:4319
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
 msgstr "ב„{name}” יש שינויים שלא נשמרו. שינויים שלא יישמרו יאבדו לצמיתות."
 
-#: crates/desk-ui/src/window.rs:4365
+#: crates/desk-ui/src/window.rs:4366
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -12613,7 +12617,7 @@ msgstr ""
 "אותו. שמירה עליו משמיטה את השינויים האלה, ושמירה כקובץ חדש משאירה את הקובץ "
 "כפי שהוא."
 
-#: crates/desk-ui/src/window.rs:4369
+#: crates/desk-ui/src/window.rs:4370
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -12623,123 +12627,123 @@ msgstr ""
 "באזהרות המסמך: שמירה עליו משמיטה את מה ש־Desk לא קרא, ושמירה כקובץ חדש "
 "משאירה את הקובץ כפי שהוא."
 
-#: crates/desk-ui/src/window.rs:4670 crates/desk-ui/src/window.rs:4671
+#: crates/desk-ui/src/window.rs:4671 crates/desk-ui/src/window.rs:4672
 #: crates/desk-ui/src/window/header.rs:136
 #: crates/desk-ui/src/window/header.rs:147
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
-#: crates/desk-ui/src/window.rs:5423
+#: crates/desk-ui/src/window.rs:5424
 msgid "Turn Off Change Tracking"
 msgstr "כיבוי המעקב אחר שינויים"
 
-#: crates/desk-ui/src/window.rs:5425
+#: crates/desk-ui/src/window.rs:5426
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr "כדי לכבות את המעקב אחר שינויים, יש לקבל או לדחות את כל השינויים."
 
-#: crates/desk-ui/src/window.rs:6058
+#: crates/desk-ui/src/window.rs:6059
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr "המסך קטן מ־1280 × 720, ולכן ייתכן שחלקים מהחלון לא ייכנסו"
 
-#: crates/desk-ui/src/window.rs:6064
+#: crates/desk-ui/src/window.rs:6065
 msgid "Some of the document might not show as it was made"
 msgstr "ייתכן שחלק מהמסמך לא יוצג כפי שנוצר"
 
-#: crates/desk-ui/src/window.rs:6065
+#: crates/desk-ui/src/window.rs:6066
 msgid "_See Warnings"
 msgstr "הצגת האזהרות (_S)"
 
-#: crates/desk-ui/src/window.rs:6071
+#: crates/desk-ui/src/window.rs:6072
 msgid "Edit Page Template"
 msgstr "עריכת תבנית העמוד"
 
-#: crates/desk-ui/src/window.rs:6077
+#: crates/desk-ui/src/window.rs:6078
 msgid "This document is locked"
 msgstr "המסמך הזה נעול"
 
-#: crates/desk-ui/src/window.rs:6078
+#: crates/desk-ui/src/window.rs:6079
 msgid "_Unlock"
 msgstr "שחרור הנעילה (_U)"
 
-#: crates/desk-ui/src/window.rs:6314
+#: crates/desk-ui/src/window.rs:6315
 msgid "_Look Up"
 msgstr "חיפוש (_L)"
 
-#: crates/desk-ui/src/window.rs:6321
+#: crates/desk-ui/src/window.rs:6322
 msgid "Su_bstitutions"
 msgstr "החלפות (_B)"
 
-#: crates/desk-ui/src/window.rs:6329
+#: crates/desk-ui/src/window.rs:6330
 msgid "Add _Bookmark"
 msgstr "הוספת סימנייה (_B)"
 
-#: crates/desk-ui/src/window.rs:6347
+#: crates/desk-ui/src/window.rs:6348
 msgid "_Font"
 msgstr "_גופן"
 
-#: crates/desk-ui/src/window.rs:6348 crates/desk-ui/src/window.rs:6944
+#: crates/desk-ui/src/window.rs:6349 crates/desk-ui/src/window.rs:6948
 msgid "C_haracter Spacing"
 msgstr "ריווח תווים (_H)"
 
-#: crates/desk-ui/src/window.rs:6349 crates/desk-ui/src/window.rs:6945
+#: crates/desk-ui/src/window.rs:6350 crates/desk-ui/src/window.rs:6949
 msgid "Baseli_ne"
 msgstr "קו בסיס (_N)"
 
-#: crates/desk-ui/src/window.rs:6350 crates/desk-ui/src/window.rs:7003
+#: crates/desk-ui/src/window.rs:6351 crates/desk-ui/src/window.rs:7007
 msgid "_Transformations"
 msgstr "המרות (_T)"
 
-#: crates/desk-ui/src/window.rs:6388
+#: crates/desk-ui/src/window.rs:6389
 msgid "Add _Link…"
 msgstr "הכנסת קישור (_L)…"
 
-#: crates/desk-ui/src/window.rs:6485
+#: crates/desk-ui/src/window.rs:6489
 #, c-format
 msgid "Add Cate_gory for “%s”"
 msgstr "הוספת קטגוריה עבור „%s” (_G)"
 
-#: crates/desk-ui/src/window.rs:6487
+#: crates/desk-ui/src/window.rs:6491
 msgid "P_aste Style"
 msgstr "הדבקת הסגנון (_A)"
 
-#: crates/desk-ui/src/window.rs:6488
+#: crates/desk-ui/src/window.rs:6492
 msgid "Loc_k"
 msgstr "נעילה (_K)"
 
-#: crates/desk-ui/src/window.rs:6489
+#: crates/desk-ui/src/window.rs:6493
 msgid "Send to _Back"
 msgstr "שליחה לרקע (_B)"
 
-#: crates/desk-ui/src/window.rs:6490
+#: crates/desk-ui/src/window.rs:6494
 msgid "Add Header Row _Above"
 msgstr "הוספת שורת כותרת מעל (_A)"
 
-#: crates/desk-ui/src/window.rs:6491
+#: crates/desk-ui/src/window.rs:6495
 msgid "Add Header Row _Below"
 msgstr "הוספת שורת כותרת מתחת (_B)"
 
-#: crates/desk-ui/src/window.rs:6492
+#: crates/desk-ui/src/window.rs:6496
 msgid "Add Header Column B_efore"
 msgstr "הוספת עמודת כותרת לפני (_E)"
 
-#: crates/desk-ui/src/window.rs:6493
+#: crates/desk-ui/src/window.rs:6497
 msgid "Add Header Column A_fter"
 msgstr "הוספת עמודת כותרת אחרי (_F)"
 
-#: crates/desk-ui/src/window.rs:6547
+#: crates/desk-ui/src/window.rs:6551
 msgid "Auto_fill Cells"
 msgstr "מילוי אוטומטי של תאים (_F)"
 
-#: crates/desk-ui/src/window.rs:6742
+#: crates/desk-ui/src/window.rs:6746
 msgid "Change Back to “{word}”"
 msgstr "חזרה אל ”{word}“"
 
-#: crates/desk-ui/src/window.rs:6743
+#: crates/desk-ui/src/window.rs:6747
 msgid "Never Correct “{word}”"
 msgstr "לא לתקן אף פעם את ”{word}“"
 
-#: crates/desk-ui/src/window.rs:7067
+#: crates/desk-ui/src/window.rs:7071
 msgid "Show _Spelling and Grammar"
 msgstr "הצגת איות ודקדוק (_S)"
 
