@@ -4350,6 +4350,57 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Copy the style of text, objects and cells with one command (B-126) (#621)
+
+##### What this changes
+
+Copy Style and Paste Style are one pair of commands for text, objects, cells and charts, as in iWork 16.0. Before, they copied the style of a text only, with one command for the paragraph and another for the letters.
+
+- Ctrl+Alt+C copies the style of what is selected, and Ctrl+Alt+V gives it to other text or objects, in the same document or another one. Ctrl+Shift+Alt+C is gone.
+- Over some letters of a paragraph, Paste Style changes the letters alone. With the cursor or over whole paragraphs, the paragraph style goes too.
+- The style of an object goes to all the objects selected, in one step to undo. A line, a picture and a movie take no fill, and a line keeps its ends.
+- The style of a cell goes to the cells selected: fill, text, alignment and borders.
+- The two commands are in the context menus of text and of objects, as the approved mockups 66 draw them.
+- Copy Style turns on and off as the menus of Pages, Numbers and Keynote do. It is off for a group, a whole table, an equation, an image gallery and several objects.
+- The buttons of the Table and Chart tabs share what was copied with the commands.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- S085 and T069 are done. T069 was planned for C4 and is built here, since the three apps share the command. This is the second piece of part 7 of C3.
+- B-126 loses the point of Copy Style. What stays in it is Movie Styles.
+- D-187 is new.
+
+##### Decisions assumed
+
+D-187, for what no reading says of iWork 16.0:
+
+- What Paste Style does with the cursor alone, over a part of a paragraph, and between a text and an object.
+- Which parts of a look each kind of object takes.
+- The borders of a cell go with its style, and its number format does not.
+
+##### How it was tested
+
+- Tests by the criteria AC-43 to AC-46 of `docs/specs/B-125-text-panes.md`, on a page, a sheet and a slide.
+- The state of the commands is checked against the rows of the surveys of Pages and Keynote.
+- Paste and Match Style is tested in a text box of the three apps, for S085.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass. One of them, on Go to Page, failed on the loaded machine and passed when run alone.
+
+##### Risk of merging
+
+Low. Who used Ctrl+Shift+Alt+C selects some letters and uses the two other keys.
+
+##### Left undone
+
+- Movie Styles is the next piece of part 7 (B-126).
+- The styles in use on the Styles page are B-265, in part 7 too.
+
+##### Records updated
+
+The inventory, the surveys of the three apps, the backlog, the decisions, the specification, the shared functions, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Show each paragraph and character style in its look (B-126) (#620)
 
 ##### What this changes
