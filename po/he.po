@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 06:02+0000\n"
+"POT-Creation-Date: 2026-12-25 07:19+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hebrew\n"
@@ -185,7 +185,7 @@ msgstr "שם"
 #: crates/desk-ui/src/editing/links.rs:329
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
-#: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
+#: crates/desk-ui/src/language_region.rs:432 crates/desk-ui/src/password.rs:72
 #: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/record_dialog.rs:118
 #: crates/desk-ui/src/reduce.rs:630 crates/desk-ui/src/reduce.rs:666
 #: crates/desk-ui/src/styles_drawer.rs:608
@@ -3771,8 +3771,10 @@ msgid "Comment by {author}"
 msgstr "הערה של {author}"
 
 #: crates/desk-ui/src/comments_page.rs:757
-#: crates/desk-ui/src/drawing_bar.rs:101 crates/desk-ui/src/object_bar.rs:96
-#: crates/desk-ui/src/record_dialog.rs:120 crates/desk-ui/src/window.rs:5847
+#: crates/desk-ui/src/drawing_bar.rs:101
+#: crates/desk-ui/src/language_region.rs:434
+#: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
+#: crates/desk-ui/src/window.rs:5847
 msgid "_Done"
 msgstr "סיום (_D)"
 
@@ -3811,9 +3813,7 @@ msgstr "הכנסת תוכן עניינים בסמן"
 msgid "Date and Time"
 msgstr "תאריך ושעה"
 
-#: crates/desk-ui/src/custom_format.rs:20
-#: crates/desk-ui/src/language_region.rs:275
-#: crates/desk-ui/src/table_pane.rs:29
+#: crates/desk-ui/src/custom_format.rs:20 crates/desk-ui/src/table_pane.rs:29
 msgid "Number"
 msgstr "מספר"
 
@@ -3845,9 +3845,7 @@ msgstr "שלם"
 msgid "Decimal"
 msgstr "עשרוני"
 
-#: crates/desk-ui/src/custom_format.rs:33
-#: crates/desk-ui/src/language_region.rs:275
-#: crates/desk-ui/src/table_pane.rs:30
+#: crates/desk-ui/src/custom_format.rs:33 crates/desk-ui/src/table_pane.rs:30
 msgid "Currency"
 msgstr "מטבע"
 
@@ -3950,7 +3948,6 @@ msgstr "פורמט"
 #: crates/desk-ui/src/custom_format.rs:119
 #: crates/desk-ui/src/drawing_pane.rs:60
 #: crates/desk-ui/src/equation_editor.rs:110
-#: crates/desk-ui/src/language_region.rs:273
 #: crates/desk-ui/src/mail_merge.rs:277
 msgid "Preview"
 msgstr "תצוגה מקדימה"
@@ -4601,7 +4598,7 @@ msgstr "אנגלית (ארה״ב)"
 msgid "English (UK)"
 msgstr "אנגלית (בריטניה)"
 
-#: crates/desk-ui/src/effects.rs:125 crates/desk-ui/src/language_region.rs:29
+#: crates/desk-ui/src/effects.rs:125 crates/desk-ui/src/language_region.rs:36
 msgid "English"
 msgstr "אנגלית"
 
@@ -4613,23 +4610,23 @@ msgstr "פורטוגזית (ברזיל)"
 msgid "Portuguese (Portugal)"
 msgstr "פורטוגזית (פורטוגל)"
 
-#: crates/desk-ui/src/effects.rs:128 crates/desk-ui/src/language_region.rs:52
+#: crates/desk-ui/src/effects.rs:128 crates/desk-ui/src/language_region.rs:62
 msgid "Portuguese"
 msgstr "פורטוגזית"
 
-#: crates/desk-ui/src/effects.rs:129 crates/desk-ui/src/language_region.rs:31
+#: crates/desk-ui/src/effects.rs:129 crates/desk-ui/src/language_region.rs:38
 msgid "Spanish"
 msgstr "ספרדית"
 
-#: crates/desk-ui/src/effects.rs:130 crates/desk-ui/src/language_region.rs:34
+#: crates/desk-ui/src/effects.rs:130 crates/desk-ui/src/language_region.rs:42
 msgid "French"
 msgstr "צרפתית"
 
-#: crates/desk-ui/src/effects.rs:131 crates/desk-ui/src/language_region.rs:27
+#: crates/desk-ui/src/effects.rs:131 crates/desk-ui/src/language_region.rs:34
 msgid "German"
 msgstr "גרמנית"
 
-#: crates/desk-ui/src/effects.rs:132 crates/desk-ui/src/language_region.rs:41
+#: crates/desk-ui/src/effects.rs:132 crates/desk-ui/src/language_region.rs:49
 msgid "Italian"
 msgstr "איטלקית"
 
@@ -4728,8 +4725,8 @@ msgstr "עובי קו המתאר"
 msgid "Character Background"
 msgstr "רקע התווים"
 
-#: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/spelling_page.rs:375
-#: crates/desk-ui/src/undo_names.rs:135
+#: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/language_region.rs:286
+#: crates/desk-ui/src/spelling_page.rs:375 crates/desk-ui/src/undo_names.rs:135
 msgid "Language"
 msgstr "שפה"
 
@@ -5111,7 +5108,7 @@ msgid "Cate_gory"
 msgstr "קטגוריה (_G)"
 
 #: crates/desk-ui/src/export_dialog.rs:273
-#: crates/desk-ui/src/language_region.rs:247
+#: crates/desk-ui/src/language_region.rs:297
 msgid "_Language"
 msgstr "שפה (_L)"
 
@@ -6218,331 +6215,389 @@ msgstr "נתונים"
 msgid "Nothing that this tab sets is selected."
 msgstr "שום דבר שהלשונית הזאת מגדירה אינו נבחר."
 
-#: crates/desk-ui/src/language_region.rs:23
+#: crates/desk-ui/src/language_region.rs:28
+msgid "Arabic"
+msgstr "ערבית"
+
+#: crates/desk-ui/src/language_region.rs:29
 msgid "Belarusian"
 msgstr "בלארוסית"
 
-#: crates/desk-ui/src/language_region.rs:24
+#: crates/desk-ui/src/language_region.rs:30
 msgid "Bulgarian"
 msgstr "בולגרית"
 
-#: crates/desk-ui/src/language_region.rs:25
+#: crates/desk-ui/src/language_region.rs:31
 msgid "Catalan"
 msgstr "קטלאנית"
 
-#: crates/desk-ui/src/language_region.rs:26
+#: crates/desk-ui/src/language_region.rs:32
 msgid "Czech"
 msgstr "צ׳כית"
 
-#: crates/desk-ui/src/language_region.rs:28
+#: crates/desk-ui/src/language_region.rs:33
+msgid "Danish"
+msgstr "דנית"
+
+#: crates/desk-ui/src/language_region.rs:35
 msgid "Greek"
 msgstr "יוונית"
 
-#: crates/desk-ui/src/language_region.rs:30
+#: crates/desk-ui/src/language_region.rs:37
 msgid "Esperanto"
 msgstr "אספרנטו"
 
-#: crates/desk-ui/src/language_region.rs:32
+#: crates/desk-ui/src/language_region.rs:39
 msgid "Basque"
 msgstr "בסקית"
 
-#: crates/desk-ui/src/language_region.rs:33
+#: crates/desk-ui/src/language_region.rs:40
 msgid "Persian"
 msgstr "פרסית"
 
-#: crates/desk-ui/src/language_region.rs:35
+#: crates/desk-ui/src/language_region.rs:41
+msgid "Finnish"
+msgstr "פינית"
+
+#: crates/desk-ui/src/language_region.rs:43
 msgid "Galician"
 msgstr "גליסית"
 
-#: crates/desk-ui/src/language_region.rs:36
+#: crates/desk-ui/src/language_region.rs:44
 msgid "Hebrew"
 msgstr "עברית"
 
-#: crates/desk-ui/src/language_region.rs:37
+#: crates/desk-ui/src/language_region.rs:45
 msgid "Hindi"
 msgstr "הינדי"
 
-#: crates/desk-ui/src/language_region.rs:38
+#: crates/desk-ui/src/language_region.rs:46
 msgid "Croatian"
 msgstr "קרואטית"
 
-#: crates/desk-ui/src/language_region.rs:39
+#: crates/desk-ui/src/language_region.rs:47
 msgid "Hungarian"
 msgstr "הונגרית"
 
-#: crates/desk-ui/src/language_region.rs:40
+#: crates/desk-ui/src/language_region.rs:48
 msgid "Indonesian"
 msgstr "אינדונזית"
 
-#: crates/desk-ui/src/language_region.rs:42
+#: crates/desk-ui/src/language_region.rs:50
+msgid "Japanese"
+msgstr "יפנית"
+
+#: crates/desk-ui/src/language_region.rs:51
 msgid "Kazakh"
 msgstr "קזחית"
 
-#: crates/desk-ui/src/language_region.rs:43
+#: crates/desk-ui/src/language_region.rs:52
 msgid "Korean"
 msgstr "קוריאנית"
 
-#: crates/desk-ui/src/language_region.rs:44
+#: crates/desk-ui/src/language_region.rs:53
 msgid "Lithuanian"
 msgstr "ליטאית"
 
-#: crates/desk-ui/src/language_region.rs:45
+#: crates/desk-ui/src/language_region.rs:54
 msgid "Latvian"
 msgstr "לטבית"
 
-#: crates/desk-ui/src/language_region.rs:46
+#: crates/desk-ui/src/language_region.rs:55
+msgid "Malay"
+msgstr "מלאית"
+
+#: crates/desk-ui/src/language_region.rs:56
 msgid "Norwegian Bokmål"
 msgstr "נורווגית ספרותית"
 
-#: crates/desk-ui/src/language_region.rs:47
+#: crates/desk-ui/src/language_region.rs:57
 msgid "Dutch"
 msgstr "הולנדית"
 
-#: crates/desk-ui/src/language_region.rs:48
+#: crates/desk-ui/src/language_region.rs:58
 msgid "Norwegian Nynorsk"
 msgstr "נורווגית חדשה"
 
-#: crates/desk-ui/src/language_region.rs:49
+#: crates/desk-ui/src/language_region.rs:59
 msgid "Occitan"
 msgstr "אוקסיטנית"
 
-#: crates/desk-ui/src/language_region.rs:50
+#: crates/desk-ui/src/language_region.rs:60
 msgid "Punjabi"
 msgstr "פנג׳אבית"
 
-#: crates/desk-ui/src/language_region.rs:51
+#: crates/desk-ui/src/language_region.rs:61
 msgid "Polish"
 msgstr "פולנית"
 
-#: crates/desk-ui/src/language_region.rs:53
+#: crates/desk-ui/src/language_region.rs:63
 msgid "Romanian"
 msgstr "רומנית"
 
-#: crates/desk-ui/src/language_region.rs:54
+#: crates/desk-ui/src/language_region.rs:64
 msgid "Russian"
 msgstr "רוסית"
 
-#: crates/desk-ui/src/language_region.rs:55
+#: crates/desk-ui/src/language_region.rs:65
 msgid "Slovak"
 msgstr "סלובקית"
 
-#: crates/desk-ui/src/language_region.rs:56
+#: crates/desk-ui/src/language_region.rs:66
 msgid "Slovenian"
 msgstr "סלובנית"
 
-#: crates/desk-ui/src/language_region.rs:57
+#: crates/desk-ui/src/language_region.rs:67
 msgid "Serbian"
 msgstr "סרבית"
 
-#: crates/desk-ui/src/language_region.rs:58
+#: crates/desk-ui/src/language_region.rs:68
 msgid "Serbian (Latin)"
 msgstr "סרבית (לטינית)"
 
-#: crates/desk-ui/src/language_region.rs:59
+#: crates/desk-ui/src/language_region.rs:69
 msgid "Swedish"
 msgstr "שוודית"
 
-#: crates/desk-ui/src/language_region.rs:60
+#: crates/desk-ui/src/language_region.rs:70
+msgid "Thai"
+msgstr "תאית"
+
+#: crates/desk-ui/src/language_region.rs:71
+msgid "Turkish"
+msgstr "טורקית"
+
+#: crates/desk-ui/src/language_region.rs:72
 msgid "Ukrainian"
 msgstr "אוקראינית"
 
-#: crates/desk-ui/src/language_region.rs:69
+#: crates/desk-ui/src/language_region.rs:73
+msgid "Vietnamese"
+msgstr "וייטנאמית"
+
+#: crates/desk-ui/src/language_region.rs:74
+msgid "Chinese (Simplified)"
+msgstr "סינית פשוטה"
+
+#: crates/desk-ui/src/language_region.rs:75
+msgid "Chinese (Traditional)"
+msgstr "סינית מסורתית"
+
+#: crates/desk-ui/src/language_region.rs:84
 msgid "Esperanto speakers"
 msgstr "דוברי אספרנטו"
 
-#: crates/desk-ui/src/language_region.rs:70
+#: crates/desk-ui/src/language_region.rs:85
 msgid "Argentina"
 msgstr "ארגנטינה"
 
-#: crates/desk-ui/src/language_region.rs:71
+#: crates/desk-ui/src/language_region.rs:86
 msgid "Austria"
 msgstr "אוסטריה"
 
-#: crates/desk-ui/src/language_region.rs:72
+#: crates/desk-ui/src/language_region.rs:87
 msgid "Australia"
 msgstr "אוסטרליה"
 
-#: crates/desk-ui/src/language_region.rs:73
+#: crates/desk-ui/src/language_region.rs:88
 msgid "Belgium"
 msgstr "בלגיה"
 
-#: crates/desk-ui/src/language_region.rs:74
+#: crates/desk-ui/src/language_region.rs:89
 msgid "Bulgaria"
 msgstr "בולגריה"
 
-#: crates/desk-ui/src/language_region.rs:75
+#: crates/desk-ui/src/language_region.rs:90
 msgid "Brazil"
 msgstr "ברזיל"
 
-#: crates/desk-ui/src/language_region.rs:76
+#: crates/desk-ui/src/language_region.rs:91
 msgid "Belarus"
 msgstr "בלארוס"
 
-#: crates/desk-ui/src/language_region.rs:77
+#: crates/desk-ui/src/language_region.rs:92
 msgid "Canada"
 msgstr "קנדה"
 
-#: crates/desk-ui/src/language_region.rs:78
+#: crates/desk-ui/src/language_region.rs:93
 msgid "Switzerland"
 msgstr "שווייץ"
 
-#: crates/desk-ui/src/language_region.rs:79
+#: crates/desk-ui/src/language_region.rs:94
 msgid "Czechia"
 msgstr "צ׳כיה"
 
-#: crates/desk-ui/src/language_region.rs:80
+#: crates/desk-ui/src/language_region.rs:95
 msgid "Germany"
 msgstr "גרמניה"
 
-#: crates/desk-ui/src/language_region.rs:81
+#: crates/desk-ui/src/language_region.rs:96
 msgid "Spain"
 msgstr "ספרד"
 
-#: crates/desk-ui/src/language_region.rs:82
+#: crates/desk-ui/src/language_region.rs:97
 msgid "France"
 msgstr "צרפת"
 
-#: crates/desk-ui/src/language_region.rs:83
+#: crates/desk-ui/src/language_region.rs:98
 msgid "United Kingdom"
 msgstr "הממלכה המאוחדת"
 
-#: crates/desk-ui/src/language_region.rs:84
+#: crates/desk-ui/src/language_region.rs:99
 msgid "Greece"
 msgstr "יוון"
 
-#: crates/desk-ui/src/language_region.rs:85
+#: crates/desk-ui/src/language_region.rs:100
 msgid "Croatia"
 msgstr "קרואטיה"
 
-#: crates/desk-ui/src/language_region.rs:86
+#: crates/desk-ui/src/language_region.rs:101
 msgid "Hungary"
 msgstr "הונגריה"
 
-#: crates/desk-ui/src/language_region.rs:87
+#: crates/desk-ui/src/language_region.rs:102
 msgid "Indonesia"
 msgstr "אינדונזיה"
 
-#: crates/desk-ui/src/language_region.rs:88
+#: crates/desk-ui/src/language_region.rs:103
 msgid "Israel"
 msgstr "ישראל"
 
-#: crates/desk-ui/src/language_region.rs:89
+#: crates/desk-ui/src/language_region.rs:104
 msgid "India"
 msgstr "הודו"
 
-#: crates/desk-ui/src/language_region.rs:90
+#: crates/desk-ui/src/language_region.rs:105
 msgid "Iran"
 msgstr "איראן"
 
-#: crates/desk-ui/src/language_region.rs:91
+#: crates/desk-ui/src/language_region.rs:106
 msgid "Italy"
 msgstr "איטליה"
 
-#: crates/desk-ui/src/language_region.rs:92
+#: crates/desk-ui/src/language_region.rs:107
 msgid "South Korea"
 msgstr "קוריאה הדרומית"
 
-#: crates/desk-ui/src/language_region.rs:93
+#: crates/desk-ui/src/language_region.rs:108
 msgid "Kazakhstan"
 msgstr "קזחסטן"
 
-#: crates/desk-ui/src/language_region.rs:94
+#: crates/desk-ui/src/language_region.rs:109
 msgid "Lithuania"
 msgstr "ליטא"
 
-#: crates/desk-ui/src/language_region.rs:95
+#: crates/desk-ui/src/language_region.rs:110
 msgid "Latvia"
 msgstr "לטביה"
 
-#: crates/desk-ui/src/language_region.rs:96
+#: crates/desk-ui/src/language_region.rs:111
 msgid "Montenegro"
 msgstr "מונטנגרו"
 
-#: crates/desk-ui/src/language_region.rs:97
+#: crates/desk-ui/src/language_region.rs:112
 msgid "Mexico"
 msgstr "מקסיקו"
 
-#: crates/desk-ui/src/language_region.rs:98
+#: crates/desk-ui/src/language_region.rs:113
 msgid "Netherlands"
 msgstr "הולנד"
 
-#: crates/desk-ui/src/language_region.rs:99
+#: crates/desk-ui/src/language_region.rs:114
 msgid "Norway"
 msgstr "נורווגיה"
 
-#: crates/desk-ui/src/language_region.rs:100
+#: crates/desk-ui/src/language_region.rs:115
 msgid "Poland"
 msgstr "פולין"
 
-#: crates/desk-ui/src/language_region.rs:101
+#: crates/desk-ui/src/language_region.rs:116
 msgid "Portugal"
 msgstr "פורטוגל"
 
-#: crates/desk-ui/src/language_region.rs:102
+#: crates/desk-ui/src/language_region.rs:117
 msgid "Romania"
 msgstr "רומניה"
 
-#: crates/desk-ui/src/language_region.rs:103
+#: crates/desk-ui/src/language_region.rs:118
 msgid "Serbia"
 msgstr "סרביה"
 
-#: crates/desk-ui/src/language_region.rs:104
+#: crates/desk-ui/src/language_region.rs:119
 msgid "Russia"
 msgstr "רוסיה"
 
-#: crates/desk-ui/src/language_region.rs:105
+#: crates/desk-ui/src/language_region.rs:120
 msgid "Sweden"
 msgstr "שוודיה"
 
-#: crates/desk-ui/src/language_region.rs:106
+#: crates/desk-ui/src/language_region.rs:121
 msgid "Slovenia"
 msgstr "סלובניה"
 
-#: crates/desk-ui/src/language_region.rs:107
+#: crates/desk-ui/src/language_region.rs:122
 msgid "Slovakia"
 msgstr "סלובקיה"
 
-#: crates/desk-ui/src/language_region.rs:108
+#: crates/desk-ui/src/language_region.rs:123
 msgid "Ukraine"
 msgstr "אוקראינה"
 
-#: crates/desk-ui/src/language_region.rs:109
+#: crates/desk-ui/src/language_region.rs:124
 msgid "United States"
 msgstr "ארצות הברית"
 
-#: crates/desk-ui/src/language_region.rs:110
+#: crates/desk-ui/src/language_region.rs:125
+msgid "Kosovo"
+msgstr "קוסובו"
+
+#: crates/desk-ui/src/language_region.rs:126
 msgid "South Africa"
 msgstr "דרום אפריקה"
 
-#: crates/desk-ui/src/language_region.rs:227
-msgid "Language and Region"
-msgstr "שפה ואזור"
+#: crates/desk-ui/src/language_region.rs:179
+msgid "Africa"
+msgstr "אפריקה"
 
-#: crates/desk-ui/src/language_region.rs:237
+#: crates/desk-ui/src/language_region.rs:180
+msgid "Americas"
+msgstr "אמריקה"
+
+#: crates/desk-ui/src/language_region.rs:181
+msgid "Asia"
+msgstr "אסיה"
+
+#: crates/desk-ui/src/language_region.rs:182
+msgid "Europe"
+msgstr "אירופה"
+
+#: crates/desk-ui/src/language_region.rs:183
+msgid "Oceania"
+msgstr "אוקיאניה"
+
+#: crates/desk-ui/src/language_region.rs:278
 msgid "System ({language})"
 msgstr "מערכת ({language})"
 
-#: crates/desk-ui/src/language_region.rs:241
+#: crates/desk-ui/src/language_region.rs:279
 msgid "System"
 msgstr "מערכת"
 
-#: crates/desk-ui/src/language_region.rs:259
-msgid "_Region"
-msgstr "אזור (_R)"
+#: crates/desk-ui/src/language_region.rs:303
+msgid "Example"
+msgstr "דוגמה"
 
-#: crates/desk-ui/src/language_region.rs:275
-msgid "Date"
-msgstr "תאריך"
+#: crates/desk-ui/src/language_region.rs:314
+msgid "Other Regions"
+msgstr "אזורים אחרים"
 
-#: crates/desk-ui/src/language_region.rs:275
-msgid "Time"
-msgstr "שעה"
+#: crates/desk-ui/src/language_region.rs:378
+msgid "Regions of {language}"
+msgstr "אזורים: {language}"
 
-#: crates/desk-ui/src/language_region.rs:330
-#: crates/desk-ui/src/object_styles_pane.rs:334
-#: crates/desk-ui/src/window/format_actions.rs:647
-msgid "_Apply"
-msgstr "החלה (_A)"
+#: crates/desk-ui/src/language_region.rs:448
+msgid "Language and Region"
+msgstr "שפה ואזור"
 
 #: crates/desk-ui/src/layout_pane.rs:60
 msgid "US Letter"
@@ -6778,39 +6833,39 @@ msgstr ""
 "הגופן {requested} אינו מותקן, ולכן נעשה שימוש ב־{used}; שורות עשויות להישבר "
 "במקום אחר."
 
-#: crates/desk-ui/src/lib.rs:1028 crates/desk-ui/src/window.rs:1637
+#: crates/desk-ui/src/lib.rs:1029 crates/desk-ui/src/window.rs:1637
 #: crates/desk-ui/src/window.rs:3426
 msgid "Untitled"
 msgstr "ללא שם"
 
-#: crates/desk-ui/src/lib.rs:1031
+#: crates/desk-ui/src/lib.rs:1032
 msgid "Recover Unsaved Changes?"
 msgstr "לשחזר שינויים שלא נשמרו?"
 
-#: crates/desk-ui/src/lib.rs:1037
+#: crates/desk-ui/src/lib.rs:1038
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr "{app} נסגר באופן בלתי צפוי. השינויים במסמך הזה נשמרו: {names}."
 
-#: crates/desk-ui/src/lib.rs:1039
+#: crates/desk-ui/src/lib.rs:1040
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr "{app} נסגר באופן בלתי צפוי. השינויים במסמכים האלה נשמרו: {names}."
 
-#: crates/desk-ui/src/lib.rs:1045 crates/desk-ui/src/window.rs:4190
+#: crates/desk-ui/src/lib.rs:1046 crates/desk-ui/src/window.rs:4190
 #: crates/desk-ui/src/window.rs:4244
 msgid "_Discard"
 msgstr "השלכה (_D)"
 
-#: crates/desk-ui/src/lib.rs:1046
+#: crates/desk-ui/src/lib.rs:1047
 msgid "_Recover"
 msgstr "שחזור (_R)"
 
-#: crates/desk-ui/src/lib.rs:1081
+#: crates/desk-ui/src/lib.rs:1082
 msgid "Open a Document"
 msgstr "פתיחת מסמך"
 
-#: crates/desk-ui/src/lib.rs:1103
+#: crates/desk-ui/src/lib.rs:1104
 msgid "All Documents"
 msgstr "כל המסמכים"
 
@@ -7642,6 +7697,11 @@ msgstr "תצלום"
 #: crates/desk-ui/src/styles_popover.rs:82
 msgid "New Style from Selection"
 msgstr "סגנון חדש מהבחירה"
+
+#: crates/desk-ui/src/object_styles_pane.rs:334
+#: crates/desk-ui/src/window/format_actions.rs:647
+msgid "_Apply"
+msgstr "החלה (_A)"
 
 #: crates/desk-ui/src/object_styles_pane.rs:336
 msgid "Apply Shape Style _Only"
@@ -11614,6 +11674,15 @@ msgid ""
 msgstr ""
 "Desk Writer פותח טקסטים של OpenDocument (.odt), מסמכי Pages (.pages) ומסמכי "
 "Word (.docx)."
+
+#~ msgid "_Region"
+#~ msgstr "אזור (_R)"
+
+#~ msgid "Date"
+#~ msgstr "תאריך"
+
+#~ msgid "Time"
+#~ msgstr "שעה"
 
 #~ msgid "Language: {language}"
 #~ msgstr "שפה: {language}"

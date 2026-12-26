@@ -9,7 +9,7 @@ use std::sync::Arc;
 use desk_formula::{Value, date_from_days, days_from_date};
 
 use crate::cell::{Content, Num};
-use crate::words::{Words, words_of};
+use crate::words::{Words, of_tag, words_of};
 
 /// How negative numbers are written.
 #[derive(
@@ -204,6 +204,22 @@ pub struct Locale {
     pub words: &'static Words,
 }
 
+/// A part of the world, which the list of regions of Language and Region
+/// goes by.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Continent {
+    /// Africa.
+    Africa,
+    /// The Americas and the Caribbean.
+    Americas,
+    /// Asia.
+    Asia,
+    /// Europe.
+    Europe,
+    /// Oceania.
+    Oceania,
+}
+
 /// A region: how its numbers, short dates and money are written (PXV-09).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Place {
@@ -211,6 +227,8 @@ pub struct Place {
     pub code: &'static str,
     /// The name in English, which the interface translates.
     pub name: &'static str,
+    /// Where it is.
+    pub continent: Continent,
     /// The decimal separator.
     pub decimal: char,
     /// The thousands separator.
@@ -225,52 +243,256 @@ pub struct Place {
     pub currency: &'static str,
 }
 
-/// The regions Desk knows, by code (PXV-09, B-043): those of the
-/// languages it is translated into, and a few more of the same languages.
+/// The regions Desk knows, by code (PXV-09, B-043, T149): those of ISO
+/// 3166 where somebody lives, Kosovo, and one for Esperanto. How each writes
+/// its numbers, short dates and money follows the Unicode CLDR.
 #[rustfmt::skip]
 pub const REGIONS: &[Place] = &[
-    Place { code: "001", name: "Esperanto speakers", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "€" },
-    Place { code: "AR", name: "Argentina", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
-    Place { code: "AT", name: "Austria", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "AU", name: "Australia", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
-    Place { code: "BE", name: "Belgium", decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
-    Place { code: "BG", name: "Bulgaria", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "BR", name: "Brazil", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "R$" },
-    Place { code: "BY", name: "Belarus", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Br" },
-    Place { code: "CA", name: "Canada", decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
-    Place { code: "CH", name: "Switzerland", decimal: '.', group: '’', day_first: true, year_first: false, separator: '.', currency: "CHF" },
-    Place { code: "CZ", name: "Czechia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Kč" },
-    Place { code: "DE", name: "Germany", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "ES", name: "Spain", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
-    Place { code: "FR", name: "France", decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
-    Place { code: "GB", name: "United Kingdom", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
-    Place { code: "GR", name: "Greece", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
-    Place { code: "HR", name: "Croatia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "HU", name: "Hungary", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '.', currency: "Ft" },
-    Place { code: "ID", name: "Indonesia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "Rp" },
-    Place { code: "IL", name: "Israel", decimal: '.', group: ',', day_first: true, year_first: false, separator: '.', currency: "₪" },
-    Place { code: "IN", name: "India", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "₹" },
-    Place { code: "IR", name: "Iran", decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "ریال" },
-    Place { code: "IT", name: "Italy", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
-    Place { code: "KR", name: "South Korea", decimal: '.', group: ',', day_first: false, year_first: true, separator: '.', currency: "₩" },
-    Place { code: "KZ", name: "Kazakhstan", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₸" },
-    Place { code: "LT", name: "Lithuania", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "€" },
-    Place { code: "LV", name: "Latvia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "ME", name: "Montenegro", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "MX", name: "Mexico", decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
-    Place { code: "NL", name: "Netherlands", decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "€" },
-    Place { code: "NO", name: "Norway", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "kr" },
-    Place { code: "PL", name: "Poland", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "zł" },
-    Place { code: "PT", name: "Portugal", decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
-    Place { code: "RO", name: "Romania", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "RON" },
-    Place { code: "RS", name: "Serbia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "RSD" },
-    Place { code: "RU", name: "Russia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₽" },
-    Place { code: "SE", name: "Sweden", decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "kr" },
-    Place { code: "SI", name: "Slovenia", decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "SK", name: "Slovakia", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
-    Place { code: "UA", name: "Ukraine", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₴" },
-    Place { code: "US", name: "United States", decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
-    Place { code: "ZA", name: "South Africa", decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "R" },
+    Place { code: "001", name: "Esperanto speakers", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "€" },
+    Place { code: "AD", name: "Andorra", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "AE", name: "United Arab Emirates", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "د.إ." },
+    Place { code: "AF", name: "Afghanistan", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "؋" },
+    Place { code: "AG", name: "Antigua and Barbuda", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "AI", name: "Anguilla", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "AL", name: "Albania", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Lekë" },
+    Place { code: "AM", name: "Armenia", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "֏" },
+    Place { code: "AO", name: "Angola", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "Kz" },
+    Place { code: "AR", name: "Argentina", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "AS", name: "American Samoa", continent: Continent::Oceania, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "AT", name: "Austria", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "AU", name: "Australia", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "AW", name: "Aruba", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "Afl." },
+    Place { code: "AX", name: "Åland Islands", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "AZ", name: "Azerbaijan", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "₼" },
+    Place { code: "BA", name: "Bosnia and Herzegovina", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "KM" },
+    Place { code: "BB", name: "Barbados", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "BD", name: "Bangladesh", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "৳" },
+    Place { code: "BE", name: "Belgium", continent: Continent::Europe, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "BF", name: "Burkina Faso", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "BG", name: "Bulgaria", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "BH", name: "Bahrain", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "د.ب." },
+    Place { code: "BI", name: "Burundi", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "FBu" },
+    Place { code: "BJ", name: "Benin", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "BL", name: "Saint Barthélemy", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "BM", name: "Bermuda", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "BN", name: "Brunei Darussalam", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "BO", name: "Bolivia", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "Bs" },
+    Place { code: "BQ", name: "Bonaire, Sint Eustatius and Saba", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "$" },
+    Place { code: "BR", name: "Brazil", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "R$" },
+    Place { code: "BS", name: "Bahamas", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "BT", name: "Bhutan", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '-', currency: "Nu." },
+    Place { code: "BW", name: "Botswana", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "P" },
+    Place { code: "BY", name: "Belarus", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Br" },
+    Place { code: "BZ", name: "Belize", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CA", name: "Canada", continent: Continent::Americas, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CC", name: "Cocos (Keeling) Islands", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CD", name: "Congo, The Democratic Republic of the", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FC" },
+    Place { code: "CF", name: "Central African Republic", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "FCFA" },
+    Place { code: "CG", name: "Congo", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FCFA" },
+    Place { code: "CH", name: "Switzerland", continent: Continent::Europe, decimal: '.', group: '’', day_first: true, year_first: false, separator: '.', currency: "CHF" },
+    Place { code: "CI", name: "Côte d'Ivoire", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "CK", name: "Cook Islands", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CL", name: "Chile", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "$" },
+    Place { code: "CM", name: "Cameroon", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FCFA" },
+    Place { code: "CN", name: "China", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "¥" },
+    Place { code: "CO", name: "Colombia", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CR", name: "Costa Rica", continent: Continent::Americas, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "₡" },
+    Place { code: "CU", name: "Cuba", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CV", name: "Cabo Verde", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "CVE" },
+    Place { code: "CW", name: "Curaçao", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "Cg" },
+    Place { code: "CX", name: "Christmas Island", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "CY", name: "Cyprus", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "CZ", name: "Czechia", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "Kč" },
+    Place { code: "DE", name: "Germany", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "DJ", name: "Djibouti", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "Fdj" },
+    Place { code: "DK", name: "Denmark", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "kr." },
+    Place { code: "DM", name: "Dominica", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "DO", name: "Dominican Republic", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "DZ", name: "Algeria", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "د.ج." },
+    Place { code: "EC", name: "Ecuador", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "EE", name: "Estonia", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "EG", name: "Egypt", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "E£" },
+    Place { code: "EH", name: "Western Sahara", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "د.م." },
+    Place { code: "ER", name: "Eritrea", continent: Continent::Africa, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "Nfk" },
+    Place { code: "ES", name: "Spain", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "ET", name: "Ethiopia", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ብር" },
+    Place { code: "FI", name: "Finland", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "FJ", name: "Fiji", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "FK", name: "Falkland Islands (Malvinas)", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "FM", name: "Micronesia, Federated States of", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "FO", name: "Faroe Islands", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "kr" },
+    Place { code: "FR", name: "France", continent: Continent::Europe, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "GA", name: "Gabon", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FCFA" },
+    Place { code: "GB", name: "United Kingdom", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "GD", name: "Grenada", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "GE", name: "Georgia", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₾" },
+    Place { code: "GF", name: "French Guiana", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "GG", name: "Guernsey", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "GH", name: "Ghana", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "GH₵" },
+    Place { code: "GI", name: "Gibraltar", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "GL", name: "Greenland", continent: Continent::Americas, decimal: ',', group: '.', day_first: false, year_first: true, separator: '-', currency: "kr" },
+    Place { code: "GM", name: "Gambia", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "D" },
+    Place { code: "GN", name: "Guinea", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FG" },
+    Place { code: "GP", name: "Guadeloupe", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "GQ", name: "Equatorial Guinea", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "FCFA" },
+    Place { code: "GR", name: "Greece", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "GT", name: "Guatemala", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "Q" },
+    Place { code: "GU", name: "Guam", continent: Continent::Oceania, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "GW", name: "Guinea-Bissau", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "GY", name: "Guyana", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "HK", name: "Hong Kong", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "HN", name: "Honduras", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "L" },
+    Place { code: "HR", name: "Croatia", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "HT", name: "Haiti", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "G" },
+    Place { code: "HU", name: "Hungary", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '.', currency: "Ft" },
+    Place { code: "ID", name: "Indonesia", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "Rp" },
+    Place { code: "IE", name: "Ireland", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "IL", name: "Israel", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '.', currency: "₪" },
+    Place { code: "IM", name: "Isle of Man", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "IN", name: "India", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "₹" },
+    Place { code: "IO", name: "British Indian Ocean Territory", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "IQ", name: "Iraq", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "د.ع." },
+    Place { code: "IR", name: "Iran", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "ریال" },
+    Place { code: "IS", name: "Iceland", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "kr." },
+    Place { code: "IT", name: "Italy", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "JE", name: "Jersey", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "JM", name: "Jamaica", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "JO", name: "Jordan", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "د.أ." },
+    Place { code: "JP", name: "Japan", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "¥" },
+    Place { code: "KE", name: "Kenya", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "Ksh" },
+    Place { code: "KG", name: "Kyrgyzstan", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "⃀" },
+    Place { code: "KH", name: "Cambodia", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "៛" },
+    Place { code: "KI", name: "Kiribati", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "KM", name: "Comoros", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "CF" },
+    Place { code: "KN", name: "Saint Kitts and Nevis", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "KP", name: "North Korea", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '.', currency: "₩" },
+    Place { code: "KR", name: "South Korea", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '.', currency: "₩" },
+    Place { code: "KW", name: "Kuwait", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "د.ك." },
+    Place { code: "KY", name: "Cayman Islands", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "KZ", name: "Kazakhstan", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₸" },
+    Place { code: "LA", name: "Laos", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "₭" },
+    Place { code: "LB", name: "Lebanon", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "L£" },
+    Place { code: "LC", name: "Saint Lucia", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "LI", name: "Liechtenstein", continent: Continent::Europe, decimal: '.', group: '’', day_first: true, year_first: false, separator: '.', currency: "Fr." },
+    Place { code: "LK", name: "Sri Lanka", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '-', currency: "රු." },
+    Place { code: "LR", name: "Liberia", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "LS", name: "Lesotho", continent: Continent::Africa, decimal: '.', group: ',', day_first: false, year_first: true, separator: '-', currency: "M" },
+    Place { code: "LT", name: "Lithuania", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "€" },
+    Place { code: "LU", name: "Luxembourg", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "LV", name: "Latvia", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "LY", name: "Libya", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "د.ل." },
+    Place { code: "MA", name: "Morocco", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "د.م." },
+    Place { code: "MC", name: "Monaco", continent: Continent::Europe, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "MD", name: "Moldova", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "L" },
+    Place { code: "ME", name: "Montenegro", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "MF", name: "Saint Martin (French part)", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "MG", name: "Madagascar", continent: Continent::Africa, decimal: '.', group: ',', day_first: false, year_first: true, separator: '-', currency: "Ar" },
+    Place { code: "MH", name: "Marshall Islands", continent: Continent::Oceania, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "MK", name: "North Macedonia", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "ден." },
+    Place { code: "ML", name: "Mali", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "MM", name: "Myanmar", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "K" },
+    Place { code: "MN", name: "Mongolia", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '.', currency: "₮" },
+    Place { code: "MO", name: "Macao", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "MOP$" },
+    Place { code: "MP", name: "Northern Mariana Islands", continent: Continent::Oceania, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "MQ", name: "Martinique", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "MR", name: "Mauritania", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "أ.م." },
+    Place { code: "MS", name: "Montserrat", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "MT", name: "Malta", continent: Continent::Europe, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "MU", name: "Mauritius", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "Rs" },
+    Place { code: "MV", name: "Maldives", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "MVR" },
+    Place { code: "MW", name: "Malawi", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "MK" },
+    Place { code: "MX", name: "Mexico", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "MY", name: "Malaysia", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "RM" },
+    Place { code: "MZ", name: "Mozambique", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "MTn" },
+    Place { code: "NA", name: "Namibia", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "$" },
+    Place { code: "NC", name: "New Caledonia", continent: Continent::Oceania, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FCFP" },
+    Place { code: "NE", name: "Niger", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "NF", name: "Norfolk Island", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "NG", name: "Nigeria", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "₦" },
+    Place { code: "NI", name: "Nicaragua", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "C$" },
+    Place { code: "NL", name: "Netherlands", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "€" },
+    Place { code: "NO", name: "Norway", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "kr" },
+    Place { code: "NP", name: "Nepal", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "रू" },
+    Place { code: "NR", name: "Nauru", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "NU", name: "Niue", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "NZ", name: "New Zealand", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "OM", name: "Oman", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ر.ع." },
+    Place { code: "PA", name: "Panama", continent: Continent::Americas, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "B/." },
+    Place { code: "PE", name: "Peru", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "S/" },
+    Place { code: "PF", name: "French Polynesia", continent: Continent::Oceania, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FCFP" },
+    Place { code: "PG", name: "Papua New Guinea", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "K" },
+    Place { code: "PH", name: "Philippines", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "₱" },
+    Place { code: "PK", name: "Pakistan", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "Rs" },
+    Place { code: "PL", name: "Poland", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "zł" },
+    Place { code: "PM", name: "Saint Pierre and Miquelon", continent: Continent::Americas, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "PN", name: "Pitcairn", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "PR", name: "Puerto Rico", continent: Continent::Americas, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "PS", name: "Palestine, State of", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "₪" },
+    Place { code: "PT", name: "Portugal", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "PW", name: "Palau", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "PY", name: "Paraguay", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "₲" },
+    Place { code: "QA", name: "Qatar", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ر.ق." },
+    Place { code: "RE", name: "Réunion", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "RO", name: "Romania", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "RON" },
+    Place { code: "RS", name: "Serbia", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "RSD" },
+    Place { code: "RU", name: "Russia", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₽" },
+    Place { code: "RW", name: "Rwanda", continent: Continent::Africa, decimal: ',', group: '.', day_first: false, year_first: true, separator: '-', currency: "RF" },
+    Place { code: "SA", name: "Saudi Arabia", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ر.س." },
+    Place { code: "SB", name: "Solomon Islands", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "SC", name: "Seychelles", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "SR" },
+    Place { code: "SD", name: "Sudan", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ج.س." },
+    Place { code: "SE", name: "Sweden", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: false, year_first: true, separator: '-', currency: "kr" },
+    Place { code: "SG", name: "Singapore", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "SH", name: "Saint Helena, Ascension and Tristan da Cunha", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "SI", name: "Slovenia", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "SJ", name: "Svalbard and Jan Mayen", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "kr" },
+    Place { code: "SK", name: "Slovakia", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "SL", name: "Sierra Leone", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "Le" },
+    Place { code: "SM", name: "San Marino", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "SN", name: "Senegal", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "F CFA" },
+    Place { code: "SO", name: "Somalia", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "S" },
+    Place { code: "SR", name: "Suriname", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '-', currency: "$" },
+    Place { code: "SS", name: "South Sudan", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "ST", name: "Sao Tome and Principe", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "Db" },
+    Place { code: "SV", name: "El Salvador", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "SX", name: "Sint Maarten (Dutch part)", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "Cg." },
+    Place { code: "SY", name: "Syria", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "£" },
+    Place { code: "SZ", name: "Eswatini", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "E" },
+    Place { code: "TC", name: "Turks and Caicos Islands", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "TD", name: "Chad", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "FCFA" },
+    Place { code: "TG", name: "Togo", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "F CFA" },
+    Place { code: "TH", name: "Thailand", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "฿" },
+    Place { code: "TJ", name: "Tajikistan", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "сом." },
+    Place { code: "TK", name: "Tokelau", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "TL", name: "Timor-Leste", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "TM", name: "Turkmenistan", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "TMT" },
+    Place { code: "TN", name: "Tunisia", continent: Continent::Africa, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "د.ت." },
+    Place { code: "TO", name: "Tonga", continent: Continent::Oceania, decimal: '.', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "T$" },
+    Place { code: "TR", name: "Türkiye", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '.', currency: "₺" },
+    Place { code: "TT", name: "Trinidad and Tobago", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "TV", name: "Tuvalu", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "TW", name: "Taiwan", continent: Continent::Asia, decimal: '.', group: ',', day_first: false, year_first: true, separator: '/', currency: "$" },
+    Place { code: "TZ", name: "Tanzania", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "TSh" },
+    Place { code: "UA", name: "Ukraine", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "₴" },
+    Place { code: "UG", name: "Uganda", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "USh" },
+    Place { code: "US", name: "United States", continent: Continent::Americas, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "UY", name: "Uruguay", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "UZ", name: "Uzbekistan", continent: Continent::Asia, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "soʻm" },
+    Place { code: "VA", name: "Holy See (Vatican City State)", continent: Continent::Europe, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "VC", name: "Saint Vincent and the Grenadines", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "VE", name: "Venezuela", continent: Continent::Americas, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "Bs.S" },
+    Place { code: "VG", name: "Virgin Islands, British", continent: Continent::Americas, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "$" },
+    Place { code: "VI", name: "Virgin Islands, U.S.", continent: Continent::Americas, decimal: '.', group: ',', day_first: false, year_first: false, separator: '/', currency: "$" },
+    Place { code: "VN", name: "Vietnam", continent: Continent::Asia, decimal: ',', group: '.', day_first: true, year_first: false, separator: '/', currency: "₫" },
+    Place { code: "VU", name: "Vanuatu", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "VT" },
+    Place { code: "WF", name: "Wallis and Futuna", continent: Continent::Oceania, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "FCFP" },
+    Place { code: "WS", name: "Samoa", continent: Continent::Oceania, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "WS$" },
+    Place { code: "XK", name: "Kosovo", continent: Continent::Europe, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '.', currency: "€" },
+    Place { code: "YE", name: "Yemen", continent: Continent::Asia, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ر.ي." },
+    Place { code: "YT", name: "Mayotte", continent: Continent::Africa, decimal: ',', group: '\u{202f}', day_first: true, year_first: false, separator: '/', currency: "€" },
+    Place { code: "ZA", name: "South Africa", continent: Continent::Africa, decimal: ',', group: '\u{a0}', day_first: true, year_first: false, separator: '/', currency: "R" },
+    Place { code: "ZM", name: "Zambia", continent: Continent::Africa, decimal: '.', group: ',', day_first: true, year_first: false, separator: '/', currency: "ZK" },
+    Place { code: "ZW", name: "Zimbabwe", continent: Continent::Africa, decimal: '.', group: ',', day_first: false, year_first: true, separator: '-', currency: "ZWG" },
 ];
 
 impl Locale {
@@ -290,7 +512,7 @@ impl Locale {
     pub fn of(language: &str, region: Option<&str>) -> Self {
         let words = words_of(language).unwrap_or(crate::words::WORDS[0]);
         // A language Desk has no words for keeps its region.
-        let fallback = words_of(language).map_or("US", |w| w.region);
+        let fallback = words_of(language).map_or("US", |w| w.regions[0]);
         let region = region
             .and_then(|r| REGIONS.iter().find(|g| g.code.eq_ignore_ascii_case(r)))
             .or_else(|| REGIONS.iter().find(|g| g.code == fallback))
@@ -381,31 +603,8 @@ impl Locale {
     /// The locale of a tag such as `pt-BR`, `en-GB` or `pt_BR.UTF-8`: its
     /// language and its region.
     pub fn from_tag(tag: &str) -> Self {
-        let full = tag;
-        let tag = tag.split(['.', '@']).next().unwrap_or_default();
-        let mut parts = tag.split(['-', '_']);
-        let language = parts.next().unwrap_or_default();
-        let rest: Vec<&str> = parts.collect();
-        // The region is the part of two letters or three digits, after a
-        // script of four letters if there is one.
-        let region = rest.iter().copied().find(|p| {
-            (p.len() == 2 && p.chars().all(|c| c.is_ascii_alphabetic()))
-                || (p.len() == 3 && p.chars().all(|c| c.is_ascii_digit()))
-        });
-        // A language written in two scripts has words for each, as
-        // Serbian, `sr-Latn` (B-043); `sr@latin` is the same of a system.
-        let script = rest
-            .iter()
-            .find(|p| p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()))
-            .map(|s| (*s).to_owned())
-            .or_else(|| full.contains("@latin").then(|| "Latn".to_owned()));
-        if let Some(script) = script {
-            let code = format!("{language}-{script}");
-            if words_of(&code).is_some() {
-                return Self::of(&code, region);
-            }
-        }
-        Self::of(language, region)
+        let (words, region) = of_tag(tag);
+        Self::of(words.map_or("", |w| w.code), region.map(|r| r.code))
     }
 }
 

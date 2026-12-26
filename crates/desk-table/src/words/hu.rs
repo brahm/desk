@@ -9,7 +9,7 @@ use super::{Words, one_form};
 pub static WORDS: Words = Words {
     code: "hu",
     name: "Hungarian",
-    region: "HU",
+    regions: &["HU"],
     months: ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"],
     months_of: ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"],
     short_months: ["jan", "febr", "márc", "ápr", "máj", "jún", "júl", "aug", "szept", "okt", "nov", "dec"],

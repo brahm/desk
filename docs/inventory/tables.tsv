@@ -149,7 +149,7 @@ T145	3.9 Text and styles	Text replacement	Different	15.4	D-001	In	Done	-	C3	Repl
 T146	3.9 Text and styles	Special characters, accents	Equal	Equal in both	-	In	Started	-	C3	GTK special characters
 T147	3.9 Text and styles	Date, file name, page number	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C3	Date, page number, number of pages and file name in the text of an object; in a cell, the date and the file name as text (B-169 AC-29)
 T148	3.9 Text and styles	Languages: bidirectional, vertical, phonetic guide, CJK	Only 15	15.4	D-001	In	Missing	-	C3	Bidi, vertical, phonetic
-T149	3.9 Text and styles	Formatting by spreadsheet language	Only 15	15.4	D-001	In	Missing	-	C3	Language per spreadsheet
+T149	3.9 Text and styles	Formatting by spreadsheet language	Only 15	15.4	D-001	In	Done	-	C3	Language and Region, in the main menu, kept in the ODS (NXVI-04)
 T150	3.9 Text and styles	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictation
 T151	3.9 Text and styles	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
 T152	3.9 Text and styles	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation

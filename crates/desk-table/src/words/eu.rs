@@ -9,7 +9,7 @@ use super::{Words, one_and_many};
 pub static WORDS: Words = Words {
     code: "eu",
     name: "Basque",
-    region: "ES",
+    regions: &["ES"],
     months: ["urtarrila", "otsaila", "martxoa", "apirila", "maiatza", "ekaina", "uztaila", "abuztua", "iraila", "urria", "azaroa", "abendua"],
     months_of: ["urtarrilaren", "otsailaren", "martxoaren", "apirilaren", "maiatzaren", "ekainaren", "uztailaren", "abuztuaren", "irailaren", "urriaren", "azaroaren", "abenduaren"],
     short_months: ["urt", "ots", "mar", "api", "mai", "eka", "uzt", "abu", "ira", "urr", "aza", "abe"],

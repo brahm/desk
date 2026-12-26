@@ -491,7 +491,7 @@ Writing in any language, and using Desk Writer with a screen reader or the keybo
 
 ### Language and region
 
-*Main Menu › Language and Region* sets the language and region of the document, which decide how dates, times, numbers and amounts are written, with a preview. The *Language* of the text, in the Style tab, sets the dictionary that checks it. The interface of Desk Writer is translated into 40 languages, and follows the language of your desktop.
+*Main Menu › Language and Region* sets the language and region of the document, which decide how dates, times, numbers and amounts are written. An example shows the result before *Done*. Choose the language first: its regions are listed below it, and *Other Regions* has the rest of the world by continent. With *System*, the document follows the system of who opens it. The *Language* of the text, in the Style tab, sets the dictionary that checks it. The interface of Desk Writer is translated into 40 languages, and follows the language of your desktop.
 
 ### Right to left
 

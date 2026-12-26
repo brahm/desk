@@ -9,7 +9,7 @@ use super::{Words, east_slavic};
 pub static WORDS: Words = Words {
     code: "hr",
     name: "Croatian",
-    region: "HR",
+    regions: &["HR", "BA"],
     months: ["siječanj", "veljača", "ožujak", "travanj", "svibanj", "lipanj", "srpanj", "kolovoz", "rujan", "listopad", "studeni", "prosinac"],
     months_of: ["siječnja", "veljače", "ožujka", "travnja", "svibnja", "lipnja", "srpnja", "kolovoza", "rujna", "listopada", "studenoga", "prosinca"],
     short_months: ["sij", "velj", "ožu", "tra", "svi", "lip", "srp", "kol", "ruj", "lis", "stu", "pro"],

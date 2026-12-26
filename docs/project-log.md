@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Bring Spelling and Grammar to its mockup (T177, S161, S162) (#627)
+
+##### What this changes
+
+Spelling and Grammar works as its approved mockups show, in the three apps.
+
+- It is a page of the sidebar, beside the thumbnails, the styles and the comments. Before, it took the place of the Inspector, and Desk Tables did not have it.
+- The page says which word is not in the dictionary, and marks the guess that Change takes. Guess finds guesses for a word typed in the field.
+- Language has Automatic and the dictionaries of the system. The language chosen there checks every text, and the marks in the document follow it.
+- Check Grammar is the same setting as Check Grammar While Typing.
+- The context menu of a word that Desk corrected starts with Change Back to and Never Correct, each with what was typed.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- S161 and S162 are done. T177 stays started, as Desk does not check the text of cells yet.
+- B-144 is closed: tests run the author of the comments, the two corrections and Ctrl+Q in Desk Tables.
+- B-325 is new, for phase C4: the spelling and the grammar of the text of cells.
+- D-193 is new.
+
+##### Decisions assumed
+
+D-193: the language chosen on the page is a preference, kept for the three apps. Desk keeps the last 200 corrections while the window is open. Never Correct puts the word back and learns it. No reading shows what Pages does to the words typed later.
+
+##### How it was tested
+
+- Tests run the page, the language and the two new commands on a text box of a page, of a sheet and of a slide.
+- The walk through Desk Writer uses the page in the sidebar, and passes.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. A word that the user taught to Desk is no longer corrected, not even its capital at the start of a sentence.
+
+##### Left undone
+
+The spelling and the grammar of the text of cells move from phase C3 to C4 (B-325). What Pages does after Never Correct is to read on the Mac.
+
+##### Records updated
+
+The backlog, the inventory, the surveys, the decisions, the specification, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Bring the Auto-Correction page to its mockup (T144, S073) (#626)
 
 ##### What this changes

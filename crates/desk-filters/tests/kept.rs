@@ -16,10 +16,15 @@ use desk_model::{
 
 #[test]
 fn the_three_kinds_keep_the_information_the_language_and_the_lock() {
-    for (format, document) in [
-        (Format::Odt, Document::new_word_processing()),
-        (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),
-        (Format::Odp, Document::new_presentation()),
+    // T149: the language with its region, and with its script.
+    for (format, document, language) in [
+        (Format::Odt, Document::new_word_processing(), "pt-BR"),
+        (
+            Format::Ods,
+            Document::new_spreadsheet("Sheet", "Table"),
+            "zh-Hant-TW",
+        ),
+        (Format::Odp, Document::new_presentation(), "ar-EG"),
     ] {
         let mut editor = Editor::new(document);
         let metadata = Metadata {
@@ -31,7 +36,7 @@ fn the_three_kinds_keep_the_information_the_language_and_the_lock() {
         editor
             .edit("Information", |edit| {
                 edit.set_metadata(metadata.clone())?;
-                edit.set_document_language(Language::new("pt-BR"))
+                edit.set_document_language(Language::new(language))
             })
             .unwrap();
         editor.set_locked(true);
@@ -43,7 +48,7 @@ fn the_three_kinds_keep_the_information_the_language_and_the_lock() {
         std::fs::remove_file(&path).unwrap();
         let document = read.unwrap().document;
         assert_eq!(document.metadata(), &metadata, "{format:?}");
-        assert_eq!(document.language(), Language::new("pt-BR"), "{format:?}");
+        assert_eq!(document.language(), Language::new(language), "{format:?}");
         assert!(document.is_locked(), "{format:?}");
     }
 }

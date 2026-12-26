@@ -9,7 +9,7 @@ use super::{Words, zero_one_and_many};
 pub static WORDS: Words = Words {
     code: "oc",
     name: "Occitan",
-    region: "FR",
+    regions: &["FR"],
     months: ["genièr", "febrièr", "març", "abril", "mai", "junh", "julhet", "agost", "setembre", "octòbre", "novembre", "decembre"],
     months_of: ["de genièr", "de febrièr", "de març", "d’abril", "de mai", "de junh", "de julhet", "d’agost", "de setembre", "d’octòbre", "de novembre", "de decembre"],
     short_months: ["gen", "feb", "març", "abr", "mai", "junh", "jul", "ago", "set", "oct", "nov", "dec"],

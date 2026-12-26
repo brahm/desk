@@ -9,7 +9,7 @@ use super::{Words, romanian};
 pub static WORDS: Words = Words {
     code: "ro",
     name: "Romanian",
-    region: "RO",
+    regions: &["RO", "MD"],
     months: ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"],
     months_of: ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"],
     short_months: ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sept", "oct", "nov", "dec"],

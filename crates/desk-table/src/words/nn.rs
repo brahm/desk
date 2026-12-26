@@ -9,7 +9,7 @@ use super::{Words, one_and_many};
 pub static WORDS: Words = Words {
     code: "nn",
     name: "Norwegian Nynorsk",
-    region: "NO",
+    regions: &["NO"],
     months: ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
     months_of: ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
     short_months: ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"],

@@ -9,7 +9,7 @@ use super::{Words, latvian};
 pub static WORDS: Words = Words {
     code: "lv",
     name: "Latvian",
-    region: "LV",
+    regions: &["LV"],
     months: ["janvāris", "februāris", "marts", "aprīlis", "maijs", "jūnijs", "jūlijs", "augusts", "septembris", "oktobris", "novembris", "decembris"],
     months_of: ["janvāris", "februāris", "marts", "aprīlis", "maijs", "jūnijs", "jūlijs", "augusts", "septembris", "oktobris", "novembris", "decembris"],
     short_months: ["janv", "febr", "marts", "apr", "maijs", "jūn", "jūl", "aug", "sept", "okt", "nov", "dec"],

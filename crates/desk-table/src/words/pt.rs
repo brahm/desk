@@ -8,7 +8,7 @@ use super::{Words, zero_one_and_many};
 pub static WORDS: Words = Words {
     code: "pt",
     name: "Portuguese",
-    region: "BR",
+    regions: &["BR", "AO", "CV", "GQ", "GW", "MO", "MZ", "PT", "ST", "TL"],
     months: [
         "janeiro",
         "fevereiro",

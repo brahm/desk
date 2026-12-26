@@ -9,7 +9,7 @@ use super::{Words, east_slavic};
 pub static WORDS: Words = Words {
     code: "sr-Latn",
     name: "Serbian (Latin)",
-    region: "RS",
+    regions: &["RS", "BA", "ME", "XK"],
     months: ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"],
     months_of: ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"],
     short_months: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"],

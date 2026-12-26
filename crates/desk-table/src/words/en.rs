@@ -8,7 +8,14 @@ use super::{Words, one_and_many};
 pub static WORDS: Words = Words {
     code: "en",
     name: "English",
-    region: "US",
+    regions: &[
+        "US", "AG", "AI", "AS", "AU", "BB", "BI", "BM", "BS", "BW", "BZ", "CA", "CC", "CK", "CM",
+        "CX", "DM", "ER", "FJ", "FK", "FM", "GB", "GD", "GG", "GH", "GI", "GM", "GU", "GY", "HK",
+        "IE", "IM", "IN", "IO", "JE", "JM", "KE", "KI", "KN", "KY", "LC", "LR", "LS", "MG", "MH",
+        "MP", "MS", "MT", "MU", "MW", "NA", "NF", "NG", "NR", "NU", "NZ", "PG", "PH", "PK", "PN",
+        "PR", "PW", "RW", "SB", "SC", "SD", "SG", "SH", "SL", "SS", "SX", "SZ", "TC", "TK", "TO",
+        "TT", "TV", "TZ", "UG", "VC", "VG", "VI", "VU", "WS", "ZA", "ZM", "ZW",
+    ],
     months: [
         "January",
         "February",
