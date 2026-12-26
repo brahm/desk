@@ -579,11 +579,11 @@ impl<'a> Book<'a> {
                     let format = styles.resolve_character(CELL_STYLE, None, letters);
                     css.push_str(&char_css(&format, &base));
                 }
-                let fill = match &style.fill {
-                    Some(desk_table::CellFill::Color(c)) => Some(*c),
-                    Some(desk_table::CellFill::Gradient { start, .. }) => Some(*start),
-                    _ => None,
-                };
+                // The text of a header can need the color under it.
+                let own = style.fill.is_some();
+                let fill = t
+                    .background(r, c)
+                    .filter(|c| own || *c != desk_model::Rgba::WHITE);
                 if let Some(fill) = fill {
                     let _ = write!(
                         css,

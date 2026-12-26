@@ -556,7 +556,7 @@ PS-0527	Table > Table (Desk only)	Right to Left	-	In	GNM-08	Table tab	moved	pres
 PS-0528	Table > Table (Desk only)	Merge, Sort, Fill buttons	-	In	TAB-23 TAB-15 TAB-19	Table tab: Merge, Sort and Fill, each one action	differs	code	B-122	Code (table_pane.rs): Merge merges the cells, Sort sorts ascending, Fill fills down; Unmerge, Sort Descending and Fill Right have no control
 PS-0529	Table > Cell	Data Format menu: Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration, Create Custom Format…	-	In	TAB-28 PXV-18	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 PS-0530	Table > Cell	Data Format: the controls of each format (decimals, negative numbers, thousands separator, currency symbol, accounting style; date and time forms; units of the duration; accuracy of the fraction)	-	In	TAB-28	Cell tab > Data Format and the rows under it	same	test	-	B-122-cell-formats AC-2 to AC-8
-PS-0531	Table > Cell	Fill	-	In	TAB-22	Cell tab: Fill switch with its colour	same	code	-	Code (table_pane.rs) and the dump of the pane
+PS-0531	Table > Cell	Fill	-	In	TAB-22	Cell tab > Fill, the rows of the fill of an object	same	test	-	B-122-look-of-tables AC-21 to AC-24 (D-228)
 PS-0532	Table > Cell	Border: grid of 9 buttons to choose which borders	-	In	TAB-25	Cell tab > Border > Sides, nine buttons	same	test	-	B-122-look-of-tables AC-15
 PS-0533	Table > Cell	Border: Border Styles menu	-	In	TAB-25	Cell tab > Border > Border Style > Border Styles	same	test	-	B-122-look-of-tables AC-17: the borders selected are in the rows beside it (D-227)
 PS-0534	Table > Cell	Border: line style, color, thickness	-	In	TAB-25	Cell tab > Border > Border Style, Border Color and Border Width	same	test	-	B-122-look-of-tables AC-16

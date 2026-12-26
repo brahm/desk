@@ -136,6 +136,8 @@ pub struct TableProperties {
     pub min_row_height: Option<Length>,
     /// `fo:background-color` of a cell.
     pub background: Option<Color>,
+    /// `style:background-image` of a cell.
+    pub background_image: Option<BackgroundImage>,
     /// `fo:border-top` of a cell.
     pub border_top: Option<Border>,
     /// `fo:border-bottom` of a cell.
@@ -156,6 +158,15 @@ pub struct TableProperties {
     /// The `style:map`s of the style of a cell: the styles that take its
     /// place under some conditions.
     pub maps: Vec<CellMap>,
+}
+
+/// `style:background-image`: the picture that fills a cell.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BackgroundImage {
+    /// `xlink:href`: the path of the picture in the package.
+    pub href: String,
+    /// `style:repeat`: `no-repeat`, `repeat` or `stretch`.
+    pub repeat: String,
 }
 
 /// `style:map` of the style of a cell: the style that takes its place while
@@ -639,6 +650,14 @@ pub(crate) fn table_properties(
         background: cell
             .and_then(|c| c.attr(fo, "background-color"))
             .and_then(Color::parse),
+        background_image: cell
+            .and_then(|c| c.child(STYLE, "background-image"))
+            .and_then(|image| {
+                Some(BackgroundImage {
+                    href: image.attr(crate::ns::XLINK, "href")?.to_owned(),
+                    repeat: image.attr(STYLE, "repeat").unwrap_or("repeat").to_owned(),
+                })
+            }),
         border_top: side("top"),
         border_bottom: side("bottom"),
         border_left: side("left"),
@@ -695,6 +714,7 @@ pub(crate) fn write_table_properties(
         ("fo:border-right", t.border_right),
     ];
     if t.background.is_some()
+        || t.background_image.is_some()
         || t.padding.is_some()
         || t.vertical_align.is_some()
         || t.wrap_option.is_some()
@@ -717,6 +737,15 @@ pub(crate) fn write_table_properties(
         }
         w.attr_opt("style:vertical-align", t.vertical_align.as_deref());
         w.attr_opt("fo:wrap-option", t.wrap_option.as_deref());
+        if let Some(image) = &t.background_image {
+            w.start("style:background-image")
+                .attr("xlink:href", &image.href)
+                .attr("xlink:type", "simple")
+                .attr("xlink:show", "embed")
+                .attr("xlink:actuate", "onLoad")
+                .attr("style:repeat", &image.repeat)
+                .end();
+        }
         w.end();
     }
 }

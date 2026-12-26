@@ -11,10 +11,10 @@
 
 use std::sync::Arc;
 
+use crate::Fill;
 use crate::Rgba;
 use crate::header::Field;
 use crate::list::ListLevel;
-use crate::object::Fill;
 use crate::section::Start;
 use crate::style::StyleId;
 use crate::units::Length;

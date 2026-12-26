@@ -21,18 +21,20 @@ mod copy;
 mod currency;
 mod drag;
 mod eval;
+mod fill;
 mod format;
 mod lines;
 mod merges;
 mod nav;
 mod ops;
 mod pattern;
+mod picture;
 mod results;
 mod stored;
 mod table;
 mod words;
 
-pub use cell::{Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
+pub use cell::{Cell, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
 pub use conditional::{
     Condition, DateUnit, FromToday, MOST_UNITS, Operand, Rule, RuleKind, RuleStyle, moved_rules,
@@ -40,6 +42,7 @@ pub use conditional::{
 pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};
 pub use eval::{Values, WorkScope, header_range, share_work};
+pub use fill::{Fill as CellFill, Gradient, GradientStop, ImageFill};
 pub use format::{
     Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
     Locale, Negative, Place, REGIONS, Shown, TimeStyle, parse_date, parse_duration, parse_input,
@@ -49,6 +52,7 @@ pub use lines::{Border, BorderSet, DEFAULT_BORDER, Line, LineStyle, Lines};
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};
 pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};
+pub use picture::{Picture, PictureFormat, file_name, is_heif, is_svg};
 pub use table::{
     Area, LastCellTab, MAX_CELLS, MAX_HEADERS, MAX_INSET, Region, Table, TableError, TableOptions,
     TableStyle,

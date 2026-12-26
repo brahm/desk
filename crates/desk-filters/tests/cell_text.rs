@@ -12,9 +12,9 @@ use desk_filters::epub::{EpubExtras, EpubOptions, write_epub};
 use desk_filters::files::{self, Format};
 use desk_model::table::{Area, CellText, Content};
 use desk_model::{
-    Alignment, Anchor, CELL_STYLE, CharAttrs, Direction, Document, Editor, Equation, FontWeight,
-    Frame, LineStyle, NodeId, Object, ObjectKind, ParaAttrs, Paragraph, Picture, Rgba, RichText,
-    Run, StyleFamily, Table,
+    Alignment, Anchor, CELL_STYLE, CharAttrs, Direction, Document, Editor, Equation, Fill,
+    FontWeight, Frame, LineStyle, NodeId, Object, ObjectKind, ParaAttrs, Paragraph, Picture, Rgba,
+    RichText, Run, StyleFamily, Table,
 };
 
 fn bold() -> CharAttrs {
@@ -328,6 +328,36 @@ fn b317_ac7_a_book_keeps_the_text_of_a_cell() {
     ] {
         assert!(cell.contains(part), "{part} in {cell}");
     }
+}
+
+/// TAB-22. A cell with nothing in it over a table with fills has no color in
+/// a book, where it was black; the others have theirs.
+#[test]
+fn tab_22_a_cell_without_fill_has_no_color_in_a_book() {
+    let mut table = Table::new(3, 2);
+    table.set_cell_fill(0, 0, None);
+    table.set_cell_fill(1, 0, None);
+    table.set_cell_fill(1, 1, Some(Fill::Color(Rgba::rgb(1, 2, 3))));
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Table", |edit| {
+            let frame = Frame::from_pt(10.0, 10.0, 300.0, 100.0);
+            let mut object = Object::new(edit.new_id(), ObjectKind::Table(Arc::new(table)), frame);
+            object.anchor = Anchor::Page(0);
+            edit.add_object(object)
+        })
+        .unwrap();
+    let options = EpubOptions::default();
+    let bytes = write_epub(editor.document(), &options, &EpubExtras::default()).unwrap();
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).unwrap();
+    let mut chapter = String::new();
+    std::io::Read::read_to_string(
+        &mut zip.by_name("OEBPS/text/chapter1.xhtml").unwrap(),
+        &mut chapter,
+    )
+    .unwrap();
+    assert!(!chapter.contains("background-color:#000000"), "{chapter}");
+    assert!(chapter.contains("background-color:#010203"), "{chapter}");
 }
 
 /// The document with looks on whole cells: a paragraph style with a color

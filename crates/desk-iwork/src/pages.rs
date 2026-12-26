@@ -339,6 +339,16 @@ impl PagesDocument {
                 paths.push(path.clone());
             }
             match &drawable.kind {
+                DrawableKind::Table(table) => {
+                    // The pictures that fill its cells (TAB-22).
+                    for look in &table.looks {
+                        if let Some(crate::sf::Value::TexturedFill { path, .. }) =
+                            look.cell.get("fill")
+                        {
+                            paths.push(path.clone());
+                        }
+                    }
+                }
                 DrawableKind::Image { path, .. } => paths.push(path.clone()),
                 DrawableKind::Media { path, poster, .. } => {
                     paths.push(path.clone());

@@ -105,7 +105,6 @@ mod outline;
 mod page_links;
 pub use page_links::{linked_page, page_link};
 mod page_templates;
-mod picture;
 mod pixel_outline;
 mod presentation;
 mod section;
@@ -165,10 +164,10 @@ pub use media::{Media, MediaFormat, Repeat};
 pub use merge::{MergeSource, MergeValue, merge_document};
 pub use note::{Note, NoteFormat, NoteKind, NoteNumbering, NoteSettings, Notes};
 pub use object::{
-    Adjustments, AlphaOutline, AlphaSeed, Anchor, ContourParts, Fill, Frame, FrameStyle, Gradient,
-    GradientStop, GraphicStyle, Histogram, ImageFill, LineEnd, MAX_SHAPE_SIDES, Moved, Object,
-    ObjectKind, ObjectShadow, Objects, POLYGON_SCALE, PathPart, PathPoint, PictureFrame,
-    PictureSettings, Pin, ShadowKind, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
+    Adjustments, AlphaOutline, AlphaSeed, Anchor, ContourParts, Frame, FrameStyle, GraphicStyle,
+    Histogram, LineEnd, MAX_SHAPE_SIDES, Moved, Object, ObjectKind, ObjectShadow, Objects,
+    POLYGON_SCALE, PathPart, PathPoint, PictureFrame, PictureSettings, Pin, ShadowKind, Shape,
+    Stroke, TextBox, VerticalAlignment, Wrap,
 };
 pub use object_edit::{
     Distribution, Layer, LayoutPagesClip, ObjectAlignment, TextStyling, bounding_box,
@@ -180,7 +179,6 @@ pub use object_style::{
 pub use op::Op;
 pub use outline::{MAX_OUTLINE_LEVEL, heading_level};
 pub use page_templates::{PageTemplate, PageTemplates, Placeholder, PlaceholderKind};
-pub use picture::{Picture, PictureFormat, file_name, is_heif, is_svg};
 pub use pixel_outline::{pixel_outline, pixel_outlines};
 pub use presentation::{Presentation, SLIDE_SIZE, Slide, Topics};
 pub use section::{Columns, Layout, MAX_COLUMNS, PARTS, Section, SectionStart, Start};
@@ -204,4 +202,7 @@ pub type Table = desk_table::Table<RichText>;
 
 pub use desk_chart::{self as chart, Chart};
 pub use desk_table as table;
-pub use desk_table::Rgba;
+pub use desk_table::{
+    CellFill as Fill, Gradient, GradientStop, ImageFill, Picture, PictureFormat, Rgba, file_name,
+    is_heif, is_svg,
+};

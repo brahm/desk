@@ -359,3 +359,84 @@ fn b122_ac19_t088_a_checkbox_and_stars_are_drawn() {
     assert!(stars[..5].iter().all(|part| *part > 0.2), "{stars:?}");
     assert!(stars[5..].iter().all(|part| *part < 0.02), "{stars:?}");
 }
+
+/// TAB-22 (B-122-look-of-tables AC-22): a gradient goes across its cell, and a
+/// picture larger than its cell stays inside it.
+#[test]
+fn b122_ac22_gradients_and_pictures_fill_cells() {
+    use desk_model::{Fill, ImageFill, Picture};
+    const SCALE: f64 = 2.0;
+    let picture = {
+        let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, 300, 300).unwrap();
+        let cr = cairo::Context::new(&surface).unwrap();
+        cr.set_source_rgb(0.0, 1.0, 0.0);
+        cr.paint().unwrap();
+        let mut png = Vec::new();
+        surface.write_to_png(&mut png).unwrap();
+        Picture::from_png(png).unwrap()
+    };
+    let mut table = Table::new(3, 3);
+    table.set_borders(Area::between((0, 0), (2, 2)), BorderSet::All, None);
+    table.style.header_row_fill = None;
+    table.style.header_column_fill = None;
+    table.set_cell_fill(
+        1,
+        0,
+        Some(Fill::Gradient {
+            from: Rgba::rgb(255, 0, 0),
+            to: Rgba::rgb(0, 0, 255),
+            angle: 0,
+        }),
+    );
+    table.set_cell_fill(
+        1,
+        1,
+        Some(Fill::Image {
+            picture,
+            mode: ImageFill::OriginalSize,
+            tint: None,
+        }),
+    );
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Table", |edit| {
+            edit.set_page_setup(PageSetup::a4())?;
+            let kind = ObjectKind::Table(Arc::new(table));
+            let frame = Frame::from_pt(72.0, 72.0, 300.0, 90.0);
+            let mut object = Object::new(edit.new_id(), kind, frame);
+            object.anchor = Anchor::Page(0);
+            edit.add_object(object)
+        })
+        .unwrap();
+    let mut system = TextSystem::new();
+    let layout = desk_layout::paginate(editor.document(), &mut system);
+    let laid = layout.pages[0].objects.iter().find_map(|o| o.table.clone());
+    let laid = laid.unwrap();
+    let page = &DisplayList::pages(&layout)[0];
+    let size = (f64::from(page.height) * SCALE).round();
+    let png = Painter::new()
+        .unwrap()
+        .thumbnail_png(page, size as u32)
+        .unwrap();
+    let mut surface = cairo::ImageSurface::create_from_png(&mut &png[..]).unwrap();
+    let stride = surface.stride() as usize;
+    let data = surface.data().unwrap();
+    // The color at a share of the width of a cell, half down it.
+    let color = |row: usize, col: usize, across: f32| {
+        let (x0, x1) = (laid.col_x(col), laid.col_x(col + 1));
+        let x = 72.0 + x0 + (x1 - x0) * across;
+        let y = 72.0 + (laid.rows[row] + laid.rows[row + 1]) / 2.0;
+        let at = |v: f32| (f64::from(v) * SCALE) as usize;
+        let at = at(y) * stride + at(x) * 4;
+        (data[at + 2], data[at + 1], data[at])
+    };
+    let (red, _, blue) = color(1, 0, 0.05);
+    assert!(red > 230 && blue < 25);
+    let (red, _, blue) = color(1, 0, 0.95);
+    assert!(red < 25 && blue > 230);
+    assert_eq!(color(1, 1, 0.1), (0, 255, 0));
+    assert_eq!(color(1, 1, 0.9), (0, 255, 0));
+    for (row, col) in [(0, 1), (2, 1), (1, 2)] {
+        assert_eq!(color(row, col, 0.5), (255, 255, 255), "{row} {col}");
+    }
+}

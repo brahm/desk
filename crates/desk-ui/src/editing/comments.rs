@@ -1265,96 +1265,6 @@ impl TextEditor {
             .map(|c| c.id)
     }
 
-    /// Writes the comment of each selected cell, as the Table pane does:
-    /// a cell without one gets one by `author`, now, a cell with one has
-    /// its text changed, and the text emptied deletes it (TAB-27).
-    pub fn set_cell_comments(&self, author: &str, text: &str) {
-        self.leave_cell_for_change();
-        let Some((table, areas)) = self.table_areas(false) else {
-            return;
-        };
-        let Some(id) = self.selected_cells().map(|c| c.id).or_else(|| {
-            let [id] = self.selected_objects()[..] else {
-                return None;
-            };
-            Some(id)
-        }) else {
-            return;
-        };
-        let text = typed(text);
-        let comments = self.document().cell_comments();
-        let mut changes: Vec<(u32, u32, Comment)> = Vec::new();
-        for (r, c) in areas.iter().flat_map(desk_model::table::Area::cells) {
-            if table.span(r, c).row != r || table.span(r, c).col != c {
-                continue;
-            }
-            let old = comments
-                .iter()
-                .find(|p| p.table == id && (p.row, p.col) == (r, c))
-                .and_then(|p| self.document().comments().get(p.id).cloned());
-            match (old, text.is_empty()) {
-                (Some(old), _) if old.text == text => {}
-                (Some(old), _) => changes.push((
-                    r,
-                    c,
-                    Comment {
-                        text: text.clone(),
-                        ..old
-                    },
-                )),
-                (None, true) => {}
-                (None, false) => changes.push((
-                    r,
-                    c,
-                    Comment {
-                        id: NodeId::new(1).expect("not zero"),
-                        author: author.into(),
-                        date: Some(crate::comments_page::now().into()),
-                        text: text.clone(),
-                        replies: Arc::new([]),
-                        surface: None,
-                    },
-                )),
-            }
-        }
-        if changes.is_empty() {
-            return;
-        }
-        self.format_edit("Comment", |edit| {
-            for (r, c, comment) in changes {
-                let had = edit
-                    .document()
-                    .cell_comments()
-                    .into_iter()
-                    .find(|p| p.table == id && (p.row, p.col) == (r, c))
-                    .map(|p| p.id);
-                match had {
-                    Some(old) if comment.text.is_empty() => edit.remove_comment(old)?,
-                    Some(old) => edit.set_comment(old, Some(Comment { id: old, ..comment }))?,
-                    None => {
-                        edit.add_cell_comment(id, r, c, comment)?;
-                    }
-                }
-            }
-            Ok(())
-        });
-    }
-
-    /// The text of the comment of the first of the cells selected in the
-    /// selected table, for the Table pane.
-    pub fn cell_comment_text(&self) -> Option<Arc<str>> {
-        let (_, area) = self.table_selection()?;
-        let [table] = self.selected_objects()[..] else {
-            return None;
-        };
-        let document = self.document();
-        let place = document
-            .cell_comments()
-            .into_iter()
-            .find(|p| p.table == table && (p.row, p.col) == (area.row, area.col))?;
-        document.comments().get(place.id).map(|c| c.text.clone())
-    }
-
     /// Where the target of a new comment is on the pages, for its bubble
     /// to point at.
     pub fn target_anchor(&self, target: CommentTarget) -> Option<SpanRect> {
@@ -1867,25 +1777,9 @@ mod tests {
             editor.select_objects(Vec::new());
             assert!(editor.select_comment(id));
             assert_eq!(editor.selected_cells().map(|c| c.focus), Some((1, 1)));
-            // The Table pane writes it, and emptied, it is deleted.
-            assert_eq!(editor.cell_comment_text().as_deref(), Some("Conferir"));
-            editor.set_cell_comments("Ana", "Conferido");
-            assert_eq!(editor.cell_comment_text().as_deref(), Some("Conferido"));
-            assert_eq!(editor.document().cell_comments(), [on]);
-            editor.set_cell_comments("Ana", "");
+            editor.delete_comment(id);
             assert!(editor.document().cell_comments().is_empty());
             assert!(editor.document().comments().is_empty());
-            // Written in the pane on a cell without one, it is a new one.
-            editor.set_cell_comments("Rui", "Novo");
-            let found = editor.document().cell_comments();
-            assert_eq!(found.len(), 1);
-            let comment = editor
-                .document()
-                .comments()
-                .get(found[0].id)
-                .cloned()
-                .unwrap();
-            assert_eq!((&*comment.author, &*comment.text), ("Rui", "Novo"));
         });
     }
 }

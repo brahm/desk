@@ -771,6 +771,16 @@ impl TextEditor {
         });
     }
 
+    /// Fills the selected cells, or takes their fill away (TAB-22).
+    pub fn set_cell_fill(&self, fill: Option<desk_model::Fill>) {
+        let areas = self.areas_to_change();
+        self.change_table("Fill", |table, _| {
+            for (row, col) in areas.iter().flat_map(Area::cells) {
+                table.set_cell_fill(row, col, fill.clone());
+            }
+        });
+    }
+
     /// Changes some of the borders of the selected cells, or of all those of
     /// the selected table (TAB-25).
     pub fn change_cell_borders(

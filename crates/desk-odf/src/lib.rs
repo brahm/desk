@@ -92,8 +92,8 @@ pub use slides::{
 /// ODF needs one: the epoch, which readers take as unknown.
 pub const UNKNOWN_DATE: &str = "1970-01-01T00:00:00";
 pub use table::{
-    CellMap, MAX_COLUMNS, MAX_ROWS, Table, TableCell, TableColumn, TableProperties, TableRow,
-    TableTemplate,
+    BackgroundImage, CellMap, MAX_COLUMNS, MAX_ROWS, Table, TableCell, TableColumn,
+    TableProperties, TableRow, TableTemplate,
 };
 pub use text::{
     Annotation, Background, Border, BorderLine, Break, ChangeKind, ChangedRegion, Column, Columns,

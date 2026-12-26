@@ -1837,7 +1837,7 @@ fn tab_04_14_21_28_the_tables_of_pages_09_keep_their_styles_formats_and_rules() 
     // among the lines of 1 point of the rest.
     assert!(matches!(
         look.cell(0, 2).style.fill,
-        Some(CellFill::Gradient { angle: 270, .. })
+        Some(CellFill::Gradient { angle: 27_000, .. })
     ));
     let width = |b: Option<desk_model::table::Border>| b.map(|b| b.width);
     assert_eq!(width(look.h_border(0, 2)), Some(3_000));

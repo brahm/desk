@@ -188,13 +188,12 @@ fn adjustments(properties: &[(String, f64)]) -> desk_model::Adjustments {
     }
 }
 
-/// The style of the model for the properties of a graphic style.
-fn graphic_style(
-    drawable: &Drawable,
+/// The fill of an object or of a cell; none when it says none or does not say.
+fn model_fill(
+    value: Option<&Value>,
     picture: impl Fn(&str) -> Option<desk_model::Picture>,
-) -> GraphicStyle {
-    let properties = &drawable.style;
-    let fill = match properties.get("fill") {
+) -> Option<Fill> {
+    match value {
         // A picture that fills it (OBJ-42).
         Some(Value::TexturedFill {
             technique,
@@ -248,7 +247,16 @@ fn graphic_style(
             }
         }
         _ => None,
-    };
+    }
+}
+
+/// The style of the model for the properties of a graphic style.
+fn graphic_style(
+    drawable: &Drawable,
+    picture: impl Fn(&str) -> Option<desk_model::Picture>,
+) -> GraphicStyle {
+    let properties = &drawable.style;
+    let fill = model_fill(properties.get("fill"), picture);
     let stroke = match properties.get("stroke") {
         Some(Value::Stroke(stroke))
             if stroke.width > 0.0 && stroke.pattern != StrokePattern::Empty =>
@@ -727,7 +735,9 @@ impl Builder<'_, '_> {
                 media.volume = (volume * 100.0).round().clamp(0.0, 100.0) as u8;
                 ObjectKind::Media(media)
             }
-            DrawableKind::Table(table) => ObjectKind::Table(Arc::new(table_of(table))),
+            DrawableKind::Table(table) => {
+                ObjectKind::Table(Arc::new(table_of(table, |path| self.picture(path))))
+            }
             // A 3D object of the current Pages keeps its file (B-088).
             DrawableKind::Model { path, turn } => {
                 let Some(model) = self
@@ -994,7 +1004,10 @@ fn computable(formula: &str) -> bool {
 /// merged cells (B-048, TAB-01), and its look (B-049): the fills of its
 /// parts and of its cells, the font, color, alignment and wrapping of
 /// their text, every other row filled, and its lines.
-fn table_of(source: &iwork::Table) -> desk_model::Table {
+fn table_of(
+    source: &iwork::Table,
+    picture: impl Fn(&str) -> Option<desk_model::Picture>,
+) -> desk_model::Table {
     use desk_model::table::{Area, Content, Num};
     let mut table = desk_model::Table::new(source.rows(), source.cols());
     table.name = source.name.clone();
@@ -1029,7 +1042,7 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
         };
         table.set_content(cell.row, cell.col, content);
     }
-    table_look(source, &mut table);
+    table_look(source, &mut table, picture);
     // Pages '09 writes numbers in the format of the system, as it shows
     // them, whatever the language of the document.
     let locale = desk_model::table::Locale::system();
@@ -1043,20 +1056,6 @@ fn table_of(source: &iwork::Table) -> desk_model::Table {
         let _ = table.merge(area, &locale);
     }
     table
-}
-
-/// The fill of a cell style: none when it says none or does not say.
-fn cell_fill(look: &iwork::CellLook) -> Option<desk_model::table::CellFill> {
-    use desk_model::table::CellFill;
-    match look.cell.get("fill")? {
-        Value::Color(color) => Some(CellFill::Color(rgba(*color))),
-        Value::Gradient { angle, stops, .. } if stops.len() >= 2 => Some(CellFill::Gradient {
-            start: rgba(stops[0].1),
-            end: rgba(stops[stops.len() - 1].1),
-            angle: (angle.to_degrees().round() as i64).rem_euclid(360) as i16,
-        }),
-        _ => None,
-    }
 }
 
 /// The format of a cell of Pages '09 as a format of tables (TAB-28).
@@ -1175,11 +1174,16 @@ fn cell_rule(rule: &iwork::CellRule) -> Option<desk_model::table::Rule> {
 }
 
 /// The look of a table of Pages '09 on a table of the model (B-049).
-fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
-    use desk_model::table::{Border, CellFill, HAlign, LineStyle, VAlign};
+fn table_look(
+    source: &iwork::Table,
+    table: &mut desk_model::Table,
+    picture: impl Fn(&str) -> Option<desk_model::Picture>,
+) {
+    use desk_model::table::{Border, HAlign, LineStyle, VAlign};
     let look = |i: Option<usize>| i.and_then(|i| source.looks.get(i));
-    let color_of = |i: Option<usize>| match look(i).and_then(cell_fill) {
-        Some(CellFill::Color(color)) => Some(color),
+    let fill_of = |look: &iwork::CellLook| model_fill(look.cell.get("fill"), &picture);
+    let color_of = |i: Option<usize>| match look(i).and_then(fill_of) {
+        Some(Fill::Color(color)) => Some(color),
         _ => None,
     };
     // The parts of the table, from its table style.
@@ -1228,14 +1232,11 @@ fn table_look(source: &iwork::Table, table: &mut desk_model::Table) {
                 desk_table::Region::Body => table.style.body_fill,
             };
             let style = &mut table.cell_mut(r, c).style;
-            let fill = cell_fill(look);
-            if fill != area_fill.map(CellFill::Color) {
+            let fill = fill_of(look);
+            if fill != area_fill.map(Fill::Color) {
                 // A cell without a fill in a part that has one shows the
-                // page through it, which is white: the fill of a cell of
-                // the model is none for that of its part.
-                style.fill = fill.or_else(|| {
-                    area_fill.map(|_| CellFill::Color(desk_model::table::Rgba::rgb(255, 255, 255)))
-                });
+                // page through it.
+                style.fill = Some(fill.unwrap_or(Fill::NOTHING));
             }
             let text = &look.text;
             let bold = |on: bool| on.then_some(FontWeight::BOLD);
@@ -1516,7 +1517,7 @@ mod tests {
             )],
             ..iwork::Table::default()
         };
-        let table = table_of(&source);
+        let table = table_of(&source, |_| None);
         assert_eq!(
             table.cell(0, 0).content,
             desk_model::table::Content::Number(desk_model::table::Num(3.0))

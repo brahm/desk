@@ -531,3 +531,76 @@ fn t093_the_link_of_a_cell_comes_back() {
         "{chapter}"
     );
 }
+
+/// TAB-22 (B-122-look-of-tables AC-23, NCEL-07, KTAB-06): the fills of cells
+/// stay in a file, and another program finds the picture and the first color.
+#[test]
+fn b122_ac23_the_fills_of_cells_come_back() {
+    use desk_model::{Fill, Gradient, GradientStop, ImageFill, Picture};
+    let (red, white) = (Rgba::rgb(255, 0, 0), Rgba::WHITE);
+    let side = |side: f64| {
+        let svg = format!(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='{side}' height='{side}'>\
+             <circle cx='5' cy='5' r='5' fill='#00aa00'/></svg>"
+        );
+        Picture::from_svg(svg.into_bytes(), side, side).unwrap()
+    };
+    let image = |picture, mode, tint| Fill::Image {
+        picture,
+        mode,
+        tint,
+    };
+    let fills = [
+        Fill::Gradient {
+            from: red,
+            to: white,
+            angle: 9000,
+        },
+        Fill::Advanced(Gradient {
+            stops: vec![GradientStop::new(500, white), GradientStop::new(0, red)],
+            angle: 0,
+            center: Some((500, 500)),
+        }),
+        image(side(20.0), ImageFill::Tile(50), None),
+        image(
+            side(20.0),
+            ImageFill::ScaleToFit,
+            Some(Rgba { a: 100, ..red }),
+        ),
+        image(side(30.0), ImageFill::OriginalSize, None),
+        Fill::NOTHING,
+    ];
+    let places = [(1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)];
+    let before = document_with(|table| {
+        for (&(row, col), fill) in places.iter().zip(&fills) {
+            table.cell_mut(row, col).style.fill = Some(fill.clone());
+        }
+    });
+    let bytes = write_odt(&before).unwrap();
+    if let Some(dir) = std::env::var_os("DESK_ODF_OUT") {
+        std::fs::write(std::path::Path::new(&dir).join("cell-fills.odt"), &bytes).unwrap();
+    }
+    let after = read_odt(&bytes).unwrap();
+    for (&(row, col), fill) in places.iter().zip(&fills) {
+        let read = table_of(&after).cell(row, col).style.fill.clone();
+        assert_eq!(read.as_ref(), Some(fill), "{row} {col}");
+    }
+    // The same without what Desk keeps of the table.
+    let mut source = odf::read_odt(&bytes).unwrap();
+    for object in objects(&mut source) {
+        if let odf::DrawKind::Table(table) = &mut object.kind {
+            table.desk = None;
+        }
+    }
+    let plain = desk_filters::odt::import(&source).unwrap();
+    let table = table_of(&plain);
+    let read = |row, col| table.cell_fill(row, col);
+    assert_eq!(read(1, 0), Some(Fill::Color(red)));
+    assert_eq!(read(1, 1), Some(Fill::Color(red)));
+    let tiled = image(side(20.0), ImageFill::Tile(100), None);
+    assert_eq!(read(1, 2), Some(tiled));
+    let stretched = image(side(20.0), ImageFill::Stretch, None);
+    assert_eq!(read(2, 0), Some(stretched));
+    assert_eq!(read(2, 1).as_ref(), Some(&fills[4]));
+    assert_eq!(read(2, 2), None);
+}

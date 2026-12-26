@@ -10,7 +10,9 @@
 //! data, and Desk keeps all of it in `desk:chart`.
 
 use desk_chart::{BarShape, Chart, ChartData, ChartKind};
-use desk_model::{Alignment, CharAttrs, CharFormat, Document, NodeId, Paragraph, RichText};
+use desk_model::{
+    Alignment, CharAttrs, CharFormat, Document, ImageFill, NodeId, Paragraph, Picture, RichText,
+};
 use desk_odf as odf;
 use desk_table::{
     Area, Border, CellFill, Content, Format, HAlign, Line, LineStyle, Lines, Locale, Num, Rgba,
@@ -197,6 +199,13 @@ pub(crate) trait TableStyles {
     /// (T089).
     fn validation(&mut self, format: &Format) -> Option<String>;
 
+    /// The path in the package of a picture that fills a cell (TAB-22).
+    fn cell_picture(&mut self, picture: &Picture) -> String;
+
+    /// Keeps the picture that filled a cell before a tracked change, by the
+    /// name of the change.
+    fn tracked_picture(&mut self, change: &str, picture: &Picture);
+
     /// The paragraphs of a cell that have looks of their own (B-317).
     fn cell_text(
         &mut self,
@@ -248,6 +257,7 @@ pub(crate) fn export_table(
     let values = table.values(desk_table::now(), locale);
     let mut track = super::Track::new(document);
     let slides = document.is_presentation();
+    let mut pictures = std::collections::HashMap::new();
     let (lines, letters) = desk_model::table_look(&table.style, table.options.right_to_left);
     let cell_styles = document.styles().with_cell_look(lines, letters);
     // The comments of the cells are their annotations; the identifiers
@@ -423,6 +433,11 @@ pub(crate) fn export_table(
             }
             let data_style = data_styles::export(written, value, locale);
             out_cell.validation = styles.validation(&cell.format);
+            if let Some(tracked) = &cell.tracked
+                && let Some(CellFill::Image { picture, .. }) = &tracked.style.fill
+            {
+                styles.tracked_picture(&super::changes::cell_change(tracked), picture);
+            }
             let style = &cell.style;
             let format = cell_styles.resolve_character(sample.style(), letter, look.letters());
             let mut letters = if letters_only {
@@ -436,6 +451,19 @@ pub(crate) fn export_table(
             let properties = odf::Properties {
                 table: odf::TableProperties {
                     background: table.background(r, c).map(odf_color),
+                    background_image: match table.cell_fill(r, c) {
+                        Some(CellFill::Image { picture, mode, .. }) => {
+                            // Many cells can share one, which is looked for
+                            // among those of the file once.
+                            let href = pictures.entry(picture.data().as_ptr());
+                            let href = href.or_insert_with(|| styles.cell_picture(&picture));
+                            Some(odf::BackgroundImage {
+                                href: href.clone(),
+                                repeat: repeat_of(mode).to_owned(),
+                            })
+                        }
+                        _ => None,
+                    },
                     padding: Some(pt(table.inset(r, c))),
                     border_top: odf_border(table.h_border(r, c)),
                     border_bottom: odf_border(table.h_border(span.row_end(), c)),
@@ -492,6 +520,79 @@ pub(super) fn keeps_heights(source: &Source<'_>, table: &odf::Table) -> bool {
     !table.rows.is_empty() && table.rows.iter().all(fixed)
 }
 
+/// How ODF repeats a picture that fills a cell. It has no word for one in its
+/// proportions, which `desk:table` keeps.
+fn repeat_of(mode: ImageFill) -> &'static str {
+    match mode {
+        ImageFill::Tile(_) => "repeat",
+        ImageFill::OriginalSize => "no-repeat",
+        ImageFill::ScaleToFill | ImageFill::ScaleToFit | ImageFill::Stretch => "stretch",
+    }
+}
+
+/// The picture that fills a cell in the style of the cell, and how.
+fn background_picture(source: &Source<'_>, style: &odf::Style) -> Option<(Picture, ImageFill)> {
+    let image = style.properties.table.background_image.as_ref()?;
+    let mode = match image.repeat.as_str() {
+        "stretch" => ImageFill::Stretch,
+        "no-repeat" => ImageFill::OriginalSize,
+        _ => ImageFill::Tile(100),
+    };
+    Some((picture_at(source, &image.href)?, mode))
+}
+
+/// A picture of the package.
+fn picture_at(source: &Source<'_>, href: &str) -> Option<Picture> {
+    let (path, bytes) = source.file(href)?;
+    crate::picture::picture_of(path, bytes, super::objects::MAX_SIDE)
+}
+
+/// Gives the cells of a table of `desk:table` that a picture fills the
+/// picture that their styles have, and to those with a tracked change the one
+/// that filled them before it.
+fn read_pictures(source: &Source<'_>, odf_table: &odf::Table, table: &mut Table) {
+    let is_picture = |fill: &Option<CellFill>| matches!(fill, Some(CellFill::Image { .. }));
+    let fill_with = |fill: &mut Option<CellFill>, read| match (&mut *fill, read) {
+        (Some(CellFill::Image { picture, .. }), Some(read)) => *picture = read,
+        _ => *fill = None,
+    };
+    let places = (0..table.rows()).flat_map(|r| (0..table.cols()).map(move |c| (r, c)));
+    let (mut filled, mut tracked) = (Vec::new(), Vec::new());
+    for (r, c) in places {
+        let cell = table.cell(r, c);
+        if is_picture(&cell.style.fill) {
+            filled.push((r, c));
+        }
+        if cell
+            .tracked
+            .as_ref()
+            .is_some_and(|t| is_picture(&t.style.fill))
+        {
+            tracked.push((r, c));
+        }
+    }
+    for (r, c) in filled {
+        let cell = odf_table.rows.get(r as usize);
+        let cell = cell.and_then(|row| row.cells.get(c as usize));
+        let style =
+            cell.and_then(|cell| style_of(source, odf::Family::TableCell, cell.style.as_deref()));
+        let read = style.and_then(|style| background_picture(source, style));
+        fill_with(
+            &mut table.cell_mut(r, c).style.fill,
+            read.map(|(read, _)| read),
+        );
+    }
+    for (r, c) in tracked {
+        let Some(tracked) = &mut table.cell_mut(r, c).tracked else {
+            continue;
+        };
+        let tracked = std::sync::Arc::make_mut(tracked);
+        let image = source.fill_image(&super::changes::cell_change(tracked));
+        let read = image.and_then(|image| picture_at(source, &image.href));
+        fill_with(&mut tracked.style.fill, read);
+    }
+}
+
 /// A table of the model from ODF.
 pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table {
     let rows = odf_table.rows.len().max(1) as u32;
@@ -499,12 +600,13 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
     // What Desk wrote, when the table still has the shape it had and its
     // parts agree with it: the JSON of a damaged file could name more
     // rows than it has cells, and the first cell read would panic.
-    if let Some(table) = odf_table
+    if let Some(mut table) = odf_table
         .desk
         .as_deref()
         .and_then(|d| serde_json::from_str::<Table>(d).ok())
         .filter(|t| t.rows() == rows && t.cols() == cols)
     {
+        read_pictures(source, odf_table, &mut table);
         return table;
     }
     let locale = odf_locale(source);
@@ -515,7 +617,13 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
         .is_some_and(|s| s.properties.table.writing_mode == Some(odf::WritingMode::RlTb));
     let _ = table.set_header_rows(odf_table.header_rows.min(5) as u32);
     let _ = table.set_header_cols(odf_table.header_columns.min(5) as u32);
-    // Tables of other programs have their borders on their cells.
+    // Tables of other programs have their fills on their cells, and what is
+    // under the table shows through one that has none.
+    table.style.header_row_fill = None;
+    table.style.header_column_fill = None;
+    table.style.footer_fill = None;
+    table.style.body_fill = None;
+    // They have their borders on their cells too.
     table.set_borders(
         Area {
             row: 0,
@@ -697,7 +805,14 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
             let p = &style.properties;
             let t = &p.text;
             let look = &mut target.style;
-            look.fill = p.table.background.map(|c| CellFill::Color(rgba(c)));
+            look.fill = match background_picture(source, style) {
+                Some((picture, mode)) => Some(CellFill::Image {
+                    picture,
+                    mode,
+                    tint: None,
+                }),
+                None => p.table.background.map(|c| CellFill::Color(rgba(c))),
+            };
             look.v_align = match p.table.vertical_align.as_deref() {
                 Some("middle") => VAlign::Middle,
                 Some("bottom") => VAlign::Bottom,

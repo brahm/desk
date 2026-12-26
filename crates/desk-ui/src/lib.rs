@@ -25,6 +25,7 @@ mod auto_numbers;
 mod bullet_pictures;
 mod canvas_objects;
 mod captured_pages;
+mod cell_fill;
 mod cell_format_pane;
 mod change_bubble;
 mod chart_data;
