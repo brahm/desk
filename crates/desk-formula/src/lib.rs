@@ -25,16 +25,23 @@
 #![deny(clippy::indexing_slicing, clippy::unwrap_used)]
 #![cfg_attr(test, allow(clippy::indexing_slicing, clippy::unwrap_used))]
 
+mod blanks;
 mod eval;
 mod functions;
+mod help;
 mod odf;
 mod parse;
 mod pieces;
 mod value;
 mod why;
 
+pub use blanks::{
+    Blank, after_comma, before_close, blanks, call, filled, function_at, functions_of, masked,
+    typed_name,
+};
 pub use eval::{Computed, Context, MAX_TEXT, Memo, TABLE_COLUMNS, evaluate, table_start};
 pub use functions::{FUNCTIONS, FunctionInfo, function};
+pub use help::Choice;
 pub use parse::{
     Axis, BinaryOp, CellRef, Expr, Formula, MAX_NESTING, ParseError, Reorder, TableName, UnaryOp,
 };

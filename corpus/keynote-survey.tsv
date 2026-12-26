@@ -296,7 +296,7 @@ KS-0259	Window	The list of the open windows	-	In	KGNM-01 S013	mapped	B1	The Open
 KS-0260	Help	Search	-	In	KGNM-10 S001	mapped	B1	Main Menu > Search Commands… (Ctrl+/)	moved	screen	-	-
 KS-0261	Help	Keynote Help	-	In	KINT-18 S001	mapped	B1	-	absent	code	B-154	Desk Slides has no guide yet, so the main menu has no Help
 KS-0262	Help	Keyboard Shortcuts	-	In	KINT-17 S001	mapped	B1	Main Menu > Keyboard Shortcuts (Ctrl+?)	same	screen	-	-
-KS-0263	Help	Formulas and Functions Help	-	In	KTAB-10 KINT-18 S126	mapped	C4	-	planned	rule	-	-
+KS-0263	Help	Formulas and Functions Help	-	In	KTAB-10 KINT-18 S126	mapped	C4	Function Browser, with Ctrl+Shift+F3, which Search Commands finds by this name too	moved	test	-	T104-functions-browser AC-8; the help of each function is in the pane, with no internet
 KS-0264	Help	What's New in Keynote	-	In	KINT-18 S001	mapped	B1	-	absent	code	B-154	-
 KS-0265	Help	About Premium Features	-	Out	S187	-	-	-	out	rule	-	-
 KS-0266	Help	Service and Support	-	NA	-	-	-	-	n/a	rule	-	Opens Apple's support page

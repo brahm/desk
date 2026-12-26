@@ -15,7 +15,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use gtk::glib;
 
-use desk_model::table::CALCULATIONS;
+use desk_model::table::{CALCULATIONS, function};
 use desk_model::{AutoCorrect, QuoteStyle, Quotes, Replacement, Rgba};
 
 use crate::TemplateFormat;
@@ -286,6 +286,9 @@ pub struct Preferences {
     /// The names of the instant calculations that the bar at the foot of Desk
     /// Tables shows (NS-0618).
     pub calculations: Vec<String>,
+    /// The names of the last functions put in a formula, the newest first
+    /// (T104).
+    pub recent_functions: Vec<String>,
     /// Whether a table that grows moves the objects beside and under it
     /// aside, as Pages '09 did (TAB-09).
     pub move_objects_aside: bool,
@@ -395,6 +398,7 @@ impl Default for Preferences {
             header_labels: true,
             cell_suggestions: true,
             calculations: CALCULATIONS[..5].iter().map(|c| (*c).to_owned()).collect(),
+            recent_functions: Vec::new(),
             move_objects_aside: true,
             open_links: None,
             author: String::new(),
@@ -403,6 +407,9 @@ impl Default for Preferences {
         }
     }
 }
+
+/// How many functions the list of the last ones has.
+const MOST_RECENT_FUNCTIONS: usize = 10;
 
 const RULERS: &str = "rulers";
 const EDITING: &str = "editing";
@@ -617,6 +624,11 @@ impl Preferences {
                 .map(str::to_owned)
                 .collect();
         }
+        if let Ok(names) = file.string(EDITING, "recent-functions") {
+            let known = |name: &&str| function(name).is_some();
+            let names = names.split(',').filter(known).map(str::to_owned);
+            out.recent_functions = names.take(MOST_RECENT_FUNCTIONS).collect();
+        }
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
         out.guides_at_edges = editing("guides-at-edges", out.guides_at_edges);
         out.guides_relative_sizing = editing("guides-relative-sizing", out.guides_relative_sizing);
@@ -739,6 +751,11 @@ impl Preferences {
             "instant-calculations",
             &self.calculations.join(","),
         );
+        file.set_string(
+            EDITING,
+            "recent-functions",
+            &self.recent_functions.join(","),
+        );
         file.set_boolean(EDITING, "guides-at-edges", self.guides_at_edges);
         file.set_boolean(
             EDITING,
@@ -830,6 +847,15 @@ pub fn show_calculation(name: &str, on: bool) {
             .filter(shows)
             .map(str::to_owned)
             .collect();
+    });
+}
+
+/// Keeps a function among the last ones put in a formula.
+pub(crate) fn used_function(name: &str) {
+    change(|p| {
+        p.recent_functions.retain(|known| known != name);
+        p.recent_functions.insert(0, name.to_owned());
+        p.recent_functions.truncate(MOST_RECENT_FUNCTIONS);
     });
 }
 
@@ -2081,6 +2107,7 @@ mod tests {
             header_labels: false,
             cell_suggestions: false,
             calculations: vec!["MEDIAN".into(), "GCD".into()],
+            recent_functions: vec!["SUM".into(), "IF".into()],
             move_objects_aside: false,
             open_links: Some(OpenLinks::Never),
             author: "Ana Souza".into(),

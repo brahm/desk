@@ -27,6 +27,7 @@ use crate::editing::{BarMenu, BreakKind, FieldKind, LetterMark, LetterStep, Matc
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
 use crate::formatting::{self, EditorOf, Inspector};
+use crate::functions_pane::FunctionsPane;
 use crate::geometry;
 use crate::i18n::{n_, tr};
 use crate::nav_sidebar::{self, NavSidebar};
@@ -122,6 +123,11 @@ pub struct DocumentWindow {
     warnings: RefCell<Vec<crate::Warning>>,
     editor: Rc<RefCell<Option<TextEditor>>>,
     inspector: Rc<Inspector>,
+    /// The functions, which take the place of the Inspector while a formula is
+    /// edited (T104).
+    functions: Rc<FunctionsPane>,
+    /// The Inspector or the functions.
+    side: gtk::Stack,
     /// The styles, a page of the navigation sidebar (INT-18).
     drawer: Rc<StylesDrawer>,
     /// The Fonts window (INT-15), made when first shown.
@@ -930,9 +936,25 @@ impl DocumentWindow {
             .hscrollbar_policy(gtk::PolicyType::Never)
             .vscrollbar_policy(gtk::PolicyType::Never)
             .build();
+        let (of, leave) = (editor_of(), editor_of());
+        let functions = FunctionsPane::new(
+            move |name| {
+                if let Some(editor) = of() {
+                    editor.insert_function(name);
+                }
+            },
+            move || {
+                if let Some(editor) = leave() {
+                    editor.focus_formula();
+                }
+            },
+        );
+        let side = gtk::Stack::new();
+        side.add_child(&side_scroller);
+        side.add_child(functions.widget());
         let split = adw::OverlaySplitView::builder()
             .content(&content)
-            .sidebar(&side_scroller)
+            .sidebar(&side)
             .min_sidebar_width(INSPECTOR_WIDTH)
             .max_sidebar_width(INSPECTOR_WIDTH)
             .sidebar_position(gtk::PackType::End)
@@ -1038,6 +1060,8 @@ impl DocumentWindow {
             warnings: RefCell::new(Vec::new()),
             editor,
             inspector,
+            functions,
+            side,
             drawer,
             fonts: FontsSlot::default(),
             split,
@@ -1784,6 +1808,12 @@ impl DocumentWindow {
             }
         });
         let weak = Rc::downgrade(self);
+        editor.connect_formula_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                this.sync_functions();
+            }
+        });
+        let weak = Rc::downgrade(self);
         editor.connect_comment_clicked(move |id| {
             if let Some(this) = weak.upgrade() {
                 this.show_bubble(id);
@@ -1830,6 +1860,7 @@ impl DocumentWindow {
             self.add_area_actions();
             self.open_inspector();
         }
+        self.sync_functions();
         if let Some(area) = &self.area {
             area.clone().follow(editor);
         }
@@ -5010,11 +5041,47 @@ impl DocumentWindow {
         self.split.set_max_sidebar_width(width);
     }
 
+    /// Shows the functions in the place of the Inspector while a formula is
+    /// edited (T104 AC-1).
+    fn sync_functions(&self) {
+        let editor = self.editor().filter(TextEditor::formula_open);
+        let functions = self.functions.widget();
+        let shown = self.side.visible_child().as_ref() == Some(functions);
+        match (&editor, shown) {
+            (Some(editor), false) => {
+                self.functions.open(editor.locale());
+                self.side.set_visible_child(functions);
+                self.functions.follow(editor.function_in_formula());
+            }
+            (Some(editor), true) => self.functions.follow(editor.function_in_formula()),
+            (None, true) => {
+                if let Some(inspector) = self.side.first_child() {
+                    self.side.set_visible_child(&inspector);
+                }
+            }
+            _ => {}
+        }
+    }
+
     /// Shows the Inspector in the right sidebar, or hides it.
     fn show_side(&self, on: bool) {
         self.split.set_show_sidebar(on);
         self.fit_side();
         self.sync_side();
+    }
+
+    /// Gives the keyboard back to the document, or to the formula, when a
+    /// sidebar over it goes away: Libadwaita gives it to the header bar.
+    fn focus_after(&self, split: &adw::OverlaySplitView) {
+        if !split.is_collapsed() || split.shows_sidebar() {
+            return;
+        }
+        let editor = self.editor();
+        glib::idle_add_local_once(move || match editor {
+            Some(editor) if editor.formula_open() => editor.focus_formula(),
+            Some(editor) => editor.focus(),
+            None => {}
+        });
     }
 
     /// Puts the state of the toggle of the right sidebar in step with what
@@ -8532,6 +8599,61 @@ mod tests {
                 Some(wrong) => assert_eq!(wrong, [], "{id}"),
                 None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
             }
+        }
+    }
+
+    // T104 AC-1, T104 AC-8.
+    #[test]
+    fn t010_t104_the_functions_take_the_place_of_the_inspector() {
+        const TABLES: Profile =
+            crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.FunctionsTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let mut out = Vec::new();
+            for start in [
+                Document::new_spreadsheet("Sheet", "Table"),
+                Document::new_page_layout(),
+                Document::new_presentation(),
+            ] {
+                let document = DocumentWindow::new_window(&app, &TABLES);
+                document.load_untitled(start, document.untitled());
+                let editor = document.editor().expect("a document");
+                editor.insert_table();
+                let show = || {
+                    let child = document.side.visible_child();
+                    let functions = child.as_ref() == Some(document.functions.widget());
+                    (functions, document.split.shows_sidebar())
+                };
+                let mut shown = vec![show()];
+                // Typing a formula leaves the sidebar hidden.
+                editor.edit_cell(Some("="));
+                shown.push(show());
+                editor.cancel_formula();
+                document.apply_rules();
+                let browser = "function-browser";
+                assert!(document.actions.is_action_enabled(browser));
+                document.actions.activate_action(browser, None);
+                assert!(editor.formula_open());
+                shown.push(show());
+                document
+                    .functions
+                    .follow(desk_model::table::function("SUM"));
+                editor.accept_formula();
+                shown.push(show());
+                out.push(shown);
+                document.window().destroy();
+            }
+            out
+        });
+        let all = vec![(false, false), (true, false), (true, true), (false, true)];
+        match found {
+            Some(found) => assert_eq!(found, vec![all; 3]),
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
         }
     }
 

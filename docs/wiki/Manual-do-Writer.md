@@ -418,7 +418,7 @@ A aba *Texto*, e as teclas de negrito, itálico, sublinhado e alinhamento, mudam
 
 ### Fórmulas
 
-Uma célula que começa com <kbd>=</kbd> tem uma fórmula. Clique em outras células para incluí-las, ou digite os seus nomes, como `B2`. O navegador de funções (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lista as funções por categoria, com a sua ajuda. Uma fórmula que dá vários valores, como `=SORT(A2:A9)`, preenche as células vazias ao lado, e mostra `#SPILL!` quando uma delas tem algo. Arraste a alça de uma célula para preencher as células ao lado, e use *Ordenar* para pôr as linhas em ordem por uma coluna.
+Uma célula que começa com <kbd>=</kbd> tem uma fórmula. Clique em outras células para incluí-las, ou digite os seus nomes, como `B2`. Enquanto você edita uma fórmula, *Funções* fica no lugar do Inspetor: tem as funções por categoria, uma busca e a ajuda de cada uma, com um exemplo. *Inserir função* põe a função na fórmula com os argumentos a preencher: digite sobre o que está selecionado ou clique em uma célula, e a vírgula passa ao próximo. Os nomes das funções também são sugeridos enquanto você digita; <kbd>Tab</kbd> aceita o marcado. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd> leva à busca das funções. Uma fórmula que dá vários valores, como `=SORT(A2:A9)`, preenche as células vazias ao lado, e mostra `#SPILL!` quando uma delas tem algo. Arraste a alça de uma célula para preencher as células ao lado, e use *Ordenar* para pôr as linhas em ordem por uma coluna.
 
 ## Gráficos
 

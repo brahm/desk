@@ -39,7 +39,7 @@ TITLE = "Untitled"
 HEADER = ("Sidebar", "Insert", "Find", "Inspector", "Open Documents", "Main Menu")
 OBJECTS = ("Insert Formula", "Table", "Chart", "Text Box", "Shape", "Media", "Comment")
 # The key symbols of the function keys the test presses.
-FUNCTION_KEYS = {"shift+F4": 0xFFC1, "F9": 0xFFC6, "F10": 0xFFC7, "shift+F10": 0xFFC7, "F11": 0xFFC8}
+FUNCTION_KEYS = {"ctrl+shift+F3": 0xFFC0, "shift+F4": 0xFFC1, "F9": 0xFFC6, "F10": 0xFFC7, "shift+F10": 0xFFC7, "F11": 0xFFC8}
 # The switcher of the pages of the sidebar, named after the page shown.
 SIDEBAR = "Tables and Charts"
 
@@ -106,13 +106,14 @@ def press(*keys):
     for key in keys:
         if key in FUNCTION_KEYS:
             # The xdotool of Ubuntu 26.10 sends a function key with Alt;
-            # AT-SPI sends it plain, with Shift locked for the time of it.
-            shift = key.startswith("shift+")
-            if shift:
-                Atspi.generate_keyboard_event(1, None, Atspi.KeySynthType.LOCKMODIFIERS)
+            # AT-SPI sends it plain, with Shift, which is 1, and Ctrl, which
+            # is 4, locked for the time of it.
+            held = ("shift+" in key) + 4 * ("ctrl+" in key)
+            if held:
+                Atspi.generate_keyboard_event(held, None, Atspi.KeySynthType.LOCKMODIFIERS)
             Atspi.generate_keyboard_event(FUNCTION_KEYS[key], None, Atspi.KeySynthType.SYM)
-            if shift:
-                Atspi.generate_keyboard_event(1, None, Atspi.KeySynthType.UNLOCKMODIFIERS)
+            if held:
+                Atspi.generate_keyboard_event(held, None, Atspi.KeySynthType.UNLOCKMODIFIERS)
         else:
             subprocess.run(["xdotool", "key", key], check=True)
         time.sleep(0.08)
@@ -359,7 +360,9 @@ def main():
         content = showing_named(app, "Cell Content")
 
         def typed_in_bar():
-            return Atspi.Text.get_text(content, 0, -1)
+            # The arguments still to fill stand between signs with no width.
+            text = Atspi.Text.get_text(content, 0, -1)
+            return "".join(c for c in text if c not in "\u2061\u2062\u2063")
 
         check("the formula bar is empty for an empty cell", typed_in_bar() == "")
         check("and has no Cancel nor Accept", showing_named(app, "Accept") is None)
@@ -380,6 +383,15 @@ def main():
         check("the formula bar shows and takes the content of the cell (T103)", True)
         type_text("=1+")
         wait_for("the editor again", lambda: showing_named(app, "Formula Editor"))
+        # A long formula takes more lines (T103 AC-2).
+        height = extents(showing_named(app, "Formula Editor")).height
+        type_text("+sum(b1:b9)+sum(b1:b8)+sum(b1:b7)+sum(b1:b6)+sum(b1:b5)+")
+        wait_for(
+            "the lines of a long formula",
+            lambda: extents(showing_named(app, "Formula Editor")).height > height + 20,
+        )
+        press("Escape")
+        type_text("=1+")
         press("alt+Up")
         wait_for("the cell above in the formula", lambda: typed_in_bar() == "=1+B1")
         result = showing_named(app, "Formula Result")
@@ -412,6 +424,31 @@ def main():
         check("Show Formula Message says why a formula has an error (T109)", True)
         press("Escape", "ctrl+z")
         wait_for("C4 once more", lambda: typed_in_bar() == "")
+
+        # The functions take the place of the Inspector, and one of them goes
+        # in the formula with its arguments to fill (T104, T115).
+        press("ctrl+shift+F3")
+        wait_for("the functions", lambda: showing_named(app, "Search Functions"))
+        type_text("average")
+        wait_for("the help of AVERAGE", lambda: showing_named(app, "AVERAGE"))
+        press("Return")
+        wait_for("AVERAGE in the formula", lambda: typed_in_bar() == "=AVERAGE(value)")
+        type_text("b1:b2")
+        wait_for("the cells in the place of the argument", lambda: typed_in_bar() == "=AVERAGE(b1:b2)")
+        press("Return")
+        wait_for("the Inspector again", lambda: showing_named(app, "Search Functions") is None)
+        press("Up")
+        wait_for("the average", lambda: selected(app, "Sheet 1") == "Table 1, C4: 45")
+        check("the pane of the functions puts one in the formula (T104)", True)
+        press("ctrl+z")
+        wait_for("C4 empty again", lambda: typed_in_bar() == "")
+        type_text("=averagei")
+        wait_for("the suggestions", lambda: showing_named(app, "Suggested Functions"))
+        press("Tab")
+        wait_for("the function suggested", lambda: typed_in_bar().startswith("=AVERAGEIF("))
+        check("a function is suggested while its name is typed (T104)", True)
+        press("Escape")
+        wait_for("the editor closed", lambda: showing_named(app, "Formula Editor") is None)
 
         # The bar at the foot computes the selected cells, its menu chooses
         # the functions, and Insert Formula puts one in the table.

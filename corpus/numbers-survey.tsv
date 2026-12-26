@@ -310,7 +310,7 @@ NS-0276	Window	The list of the open windows	-	In	NGNM-01 T016	mapped	B1	The Open
 NS-0277	Help	Search	-	In	NGNM-10 T001	mapped	C1	Main Menu > Search Commands… (Ctrl+/)	moved	test	B-138	Finds a command and runs it; it does not search the help
 NS-0278	Help	Numbers Help	-	In	NINT-17 T001	mapped	C1	-	absent	screen	B-138	Desk Tables has no Help item and no F1: the help of Desk is that of Desk Writer
 NS-0279	Help	Keyboard Shortcuts	-	In	NINT-16 T001	mapped	C1	Main Menu > Keyboard Shortcuts (Ctrl+?)	same	test	-	-
-NS-0280	Help	Formulas and Functions Help	-	In	NINT-17 T115	mapped	C4	-	planned	rule	-	-
+NS-0280	Help	Formulas and Functions Help	-	In	NINT-17 T115	mapped	C4	Function Browser, with Ctrl+Shift+F3, which Search Commands finds by this name too	moved	test	-	T104-functions-browser AC-8; the help of each function is in the pane, with no internet
 NS-0281	Help	What's New in Numbers	-	In	NINT-17 T001	mapped	C1	-	absent	screen	B-138	No item tells what is new in a release (the same gap as in Desk Writer, B-127)
 NS-0282	Help	About Premium Features	-	Out	T187	-	-	-	out	rule	-	New in 16.0
 NS-0283	Help	Service and Support	-	NA	-	-	-	-	n/a	rule	-	Opens Apple's support page
@@ -791,13 +791,13 @@ NS-0735	Formula editor	The names of the functions are typed in the language of t
 NS-0736	Formula editor	Numbers has no formula bar: the formula is edited in the editor over the cell	-	In	NINT-10 NFOR-06 T004	mapped	T2	The formula bar under the header bar, with the cell in focus, the Function button and the content	by decision	rule	-	NINT-10 and NFOR-06 keep the formula bar of Numbers '09 (D-002)
 NS-0737	Formula editor	Edit > Edit Cell as Formula (Ctrl-=) opens the editor with the content of the cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	Edit Cell as Formula in Search Commands, with no key	moved	test	-	T103-formula-editor AC-5 (D-233): Ctrl+= is the zoom of GNOME
 NS-0738	Formula editor	A formula that returns an array spills over the cells beside it	-	In	NXVI-45 T107	added	C4	crates/desk-table/src/eval.rs, in the test t107_an_array_fills_the_cells_beside_its_formula	same	test	-	From the guide of formulas and functions; not read in Numbers (D-203)
-NS-0739	Functions sidebar	The Format sidebar becomes Functions while the editor is open	-	In	NFOR-07 NINT-11 T010 T104	differs	C4	-	planned	rule	B-141	NFOR-07 is a window of its own; in 16.0 it is the sidebar
-NS-0740	Functions sidebar	Search field	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
-NS-0741	Functions sidebar	The column of categories: All, Recent; Date and Time, Duration, Engineering, Financial, Logical and Information, Numeric, Reference, Statistical, Text, Trigonometric	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
-NS-0742	Functions sidebar	The column of the functions of the category chosen	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
-NS-0743	Functions sidebar	Back and forward buttons of the help, and Insert Function	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
-NS-0744	Functions sidebar	The help of the function chosen: name, summary, syntax with each argument, Notes, Examples	-	In	NFOR-07 T115	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
-NS-0745	Functions sidebar	A function goes in with its arguments as placeholders	-	In	NFOR-07 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
+NS-0739	Functions sidebar	The Format sidebar becomes Functions while the editor is open	-	In	NFOR-07 NINT-11 T010 T104	differs	C4	The pane Functions in the place of the Inspector, on a page, a sheet and a slide	same	test	-	T104-functions-browser AC-1; a sidebar that is hidden stays hidden (D-236)
+NS-0740	Functions sidebar	Search field	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	The pane Functions in the place of the Inspector, on a page, a sheet and a slide	same	test	-	T104-functions-browser AC-4
+NS-0741	Functions sidebar	The column of categories: All, Recent; Date and Time, Duration, Engineering, Financial, Logical and Information, Numeric, Reference, Statistical, Text, Trigonometric	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	The pane Functions in the place of the Inspector, on a page, a sheet and a slide	same	test	-	T104-functions-browser AC-2 and AC-3
+NS-0742	Functions sidebar	The column of the functions of the category chosen	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	The pane Functions in the place of the Inspector, on a page, a sheet and a slide	same	test	-	T104-functions-browser AC-2
+NS-0743	Functions sidebar	Back and forward buttons of the help, and Insert Function	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	The pane Functions in the place of the Inspector, on a page, a sheet and a slide	same	test	-	T104-functions-browser AC-6 and AC-7
+NS-0744	Functions sidebar	The help of the function chosen: name, summary, syntax with each argument, Notes, Examples	-	In	NFOR-07 T115	mapped	C4	The pane Functions in the place of the Inspector, on a page, a sheet and a slide	same	test	-	T104-functions-browser AC-5; the texts and the examples are our own, in English until B-349
+NS-0745	Functions sidebar	A function goes in with its arguments as placeholders	-	In	NFOR-07 T104	mapped	C4	The arguments to fill in the formula editor	same	test	-	T104-functions-browser AC-9 to AC-13
 NS-0746	Quick formulas	Insert > Formula and the Insert button: Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1; the button of the header bar too
 NS-0747	Quick formulas	The result goes under the column selected, or at the right of the row selected	-	In	NFOR-04 T105	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-2 to AC-5
 NS-0748	Functions: Date and time	DATE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -1372,7 +1372,7 @@ NS-1298	Guide: tables	Refresh a pivot table	-	In	NXVI-40 T101	added	T3	-	planned
 NS-1299	Guide: tables	View the source data for a pivot table value	-	In	NXVI-41 T101	added	T3	-	planned	rule	-	-
 NS-1300	Guide: tables	Quickly calculate a sum, average, and more	-	In	NINT-13 NFOR-03 NFOR-04 NFOR-05 T008 T105 T114	mapped	T2 C4	The bar at the foot and Insert > Formula	same	test	-	T105-quick-formulas AC-1 to AC-10; the editor as a calculator is T109-formula-errors AC-11
 NS-1301	Guide: tables	Calculate values using data in table cells	-	In	NFOR-01 NFOR-05 NFOR-09 NFOR-11 T103 T108	mapped	C4	The editor over the cell and the formula bar	same	test	-	T103-formula-editor and T108-references: formulas of the table and of others, by their cells and by their headers
-NS-1302	Guide: tables	Use the Formulas and Functions Help	-	In	NINT-17 NFOR-07 T115	mapped	C4	-	planned	rule	-	-
+NS-1302	Guide: tables	Use the Formulas and Functions Help	-	In	NINT-17 NFOR-07 T115	mapped	C4	Function Browser, with Ctrl+Shift+F3, which Search Commands finds by this name too	moved	test	-	T104-functions-browser AC-5 and AC-8
 NS-1303	Guide: charts	Select data to make a chart	-	In	NGRF-03 T117	mapped	C5	-	planned	rule	-	-
 NS-1304	Guide: charts	Add column, bar, line, area, pie, donut, and radar charts	-	In	NGRF-01 NXVI-46 T116	added	C5	-	planned	rule	-	-
 NS-1305	Guide: charts	Add scatter and bubble charts	-	In	NGRF-17 NXVI-46 T116	added	C5	-	planned	rule	-	-

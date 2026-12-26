@@ -10,8 +10,10 @@ use std::ops::Range;
 use std::rc::{Rc, Weak};
 
 use adw::prelude::*;
-use desk_model::table::{Expr, PieceKind, pieces};
+use desk_model::table::{Expr, PieceKind, function, pieces};
 use gtk::{gdk, glib};
+
+use crate::i18n::tr;
 
 /// The colors that tell the references of a formula apart, in the field and
 /// on their cells: the blue, the green, the orange, the purple, the red and
@@ -39,6 +41,13 @@ pub(crate) enum Stands {
     /// Some cells, as the document keeps their name, with the place of their
     /// color in [`COLORS`].
     Reference(Expr, usize),
+    /// An argument that is still to fill (T104).
+    Blank {
+        /// The function that it is of, or nothing.
+        function: &'static str,
+        /// Whether it may be left out.
+        optional: bool,
+    },
 }
 
 /// A token of the formula.
@@ -65,6 +74,9 @@ pub(crate) struct Answers {
     pub menu: Box<Menu>,
     /// Called when the text changes.
     pub changed: Box<dyn Fn()>,
+    /// Called once GTK is done with a key or a click, with whether the cursor
+    /// or the selection moved with nothing told.
+    pub settled: Box<dyn Fn(bool)>,
 }
 
 /// A token in the field: its place, the text that it is and what it shows.
@@ -79,6 +91,8 @@ struct Placed {
 pub(crate) struct FormulaField {
     view: gtk::TextView,
     placed: RefCell<Vec<Placed>>,
+    /// The rest of the name that is being typed, after the cursor.
+    rest: gtk::Label,
     answers: RefCell<Option<Answers>>,
     /// Whether it shows no tokens.
     plain: Cell<bool>,
@@ -86,6 +100,8 @@ pub(crate) struct FormulaField {
     filling: Cell<bool>,
     /// Whether the tokens will be looked for once GTK is done.
     waiting: Cell<bool>,
+    /// The text and the selection when it last told of a change.
+    told: RefCell<(String, Range<usize>)>,
     /// The texts typed before, each with the place of the cursor, and which of
     /// them shows.
     steps: RefCell<Vec<(String, usize)>>,
@@ -125,13 +141,21 @@ impl FormulaField {
         view.update_property(&[gtk::accessible::Property::Label(name)]);
         // The steps of the field are its own: those of GTK forget the tokens.
         view.buffer().set_enable_undo(false);
+        let rest = gtk::Label::builder()
+            .css_classes(["dimmed"])
+            .can_target(false)
+            .visible(false)
+            .build();
+        view.add_overlay(&rest, 0, 0);
         let field = Rc::new(Self {
             view,
+            rest,
             placed: RefCell::default(),
             answers: RefCell::default(),
             plain: Cell::default(),
             filling: Cell::default(),
             waiting: Cell::default(),
+            told: RefCell::default(),
             steps: RefCell::default(),
             step: Cell::default(),
         });
@@ -182,6 +206,7 @@ impl FormulaField {
     }
 
     fn tell(&self) {
+        self.told.replace((self.text(), self.selected()));
         if let Some(answers) = &*self.answers.borrow() {
             (answers.changed)();
         }
@@ -328,6 +353,7 @@ impl FormulaField {
     pub(crate) fn select(self: &Rc<Self>, part: Range<usize>) {
         let text = self.text();
         self.fill(&text, (part.end, part.start));
+        self.tell();
     }
 
     /// Types at the cursor, in place of what is selected.
@@ -414,6 +440,21 @@ impl FormulaField {
             self.fill_with(&text, (cursor, bound), new);
         }
         self.mark_selected();
+        let now = (self.text(), self.selected());
+        let moved = self.told.replace(now.clone()) != now;
+        if let Some(answers) = &*self.answers.borrow() {
+            (answers.settled)(moved);
+        }
+    }
+
+    /// Shows the rest of a name in grey after the cursor, or nothing.
+    pub(crate) fn show_rest(&self, rest: &str) {
+        self.rest.set_visible(!rest.is_empty());
+        self.rest.set_label(rest);
+        if !rest.is_empty() {
+            let at = self.view.cursor_locations(None).0;
+            self.view.move_overlay(&self.rest, at.x(), at.y());
+        }
     }
 
     /// The tokens that show.
@@ -513,7 +554,9 @@ impl FormulaField {
         let places = self.content().1;
         let (cursor, bound) = self.ends(&places);
         let selected = cursor.min(bound)..cursor.max(bound);
-        for placed in self.placed.borrow().iter() {
+        let placed = self.placed.borrow();
+        // What is typed over a token takes it out before the text is settled.
+        for placed in placed.iter().filter(|token| !token.anchor.is_deleted()) {
             let start = self.place_of(&placed.anchor, &places);
             let inside = selected.start <= start && start + placed.text.len() <= selected.end;
             if inside && !selected.is_empty() {
@@ -541,6 +584,23 @@ impl FormulaField {
         if let Stands::Reference(_, color) = &token.stands {
             widget.add_css_class(&format!("color{}", color % COLORS.len()));
         }
+        let mut opens = true;
+        if let Stands::Blank {
+            function: of,
+            optional,
+        } = &token.stands
+        {
+            widget.add_css_class("blank");
+            if *optional {
+                widget.add_css_class("optional");
+            }
+            let of = function(of);
+            let about = of.map_or("", |of| of.about(&token.label));
+            if !about.is_empty() {
+                widget.set_tooltip_text(Some(&tr(about)));
+            }
+            opens = of.is_some_and(|of| !of.choices(&token.label).is_empty());
+        }
         let label = gtk::Label::new(Some(&token.label));
         // The text around it gives a token the least width that it takes.
         if token.label.chars().count() > LONGEST {
@@ -556,6 +616,7 @@ impl FormulaField {
             .build();
         crate::formatting::labelled(&arrow, &token.label);
         arrow.update_property(&[gtk::accessible::Property::HasPopup(true)]);
+        arrow.set_visible(opens);
         widget.append(&label);
         widget.append(&arrow);
         let press = gtk::GestureClick::new();
@@ -639,6 +700,9 @@ impl FormulaField {
             at.forward_char();
         }
         line += measure(&mut text);
+        if self.rest.get_visible() {
+            line += self.rest.measure(gtk::Orientation::Horizontal, -1).1;
+        }
         widest.max(line) + SLACK
     }
 }
@@ -666,6 +730,21 @@ pub(crate) fn css() -> String {
   background-color: color-mix(in srgb, currentColor 10%, transparent);
 }
 .formula-token button { padding: 5px 7px; min-width: 0; min-height: 0; }
+.formula-token.blank { font-weight: normal; padding-right: 7px; }
+.formula-token.blank label { min-height: 26px; }
+.formula-token.blank.optional label { opacity: var(--dim-opacity); }
+.formula-suggestions {
+  padding: 3px;
+  border-radius: 9px;
+  background-color: var(--popover-bg-color);
+  color: var(--popover-fg-color);
+  box-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.formula-suggestions button { padding: 3px 9px; min-height: 0; }
+.formula-suggestions button.marked {
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+}
 .formula-token.selected { box-shadow: inset 0 0 0 2px var(--accent-color); }
 ",
     );

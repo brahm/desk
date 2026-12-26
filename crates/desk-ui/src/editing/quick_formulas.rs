@@ -50,11 +50,8 @@ impl TextEditor {
             Err(_) => return self.view.area().error_bell(),
             Ok(None) => {
                 // Nothing to read: the function waits for its cells.
-                self.edit_cell(Some(&format!("={function}()")));
-                if let Some(editor) = self.formula_editor() {
-                    let inside = function.len() + 1;
-                    editor.field.select(inside..inside);
-                }
+                self.edit_cell(Some("="));
+                self.insert_function(function);
                 return;
             }
         };
@@ -74,6 +71,16 @@ impl TextEditor {
     /// Opens the editor of formulas in the selected cell.
     pub fn new_formula(&self) {
         self.edit_cell(Some("="));
+    }
+
+    /// Edits the formula of the selected cell, or starts one in the place of
+    /// what it holds.
+    pub fn open_formula(&self) {
+        let source = self.cell_source().filter(|source| source.starts_with('='));
+        match source {
+            Some(_) => self.edit_cell(None),
+            None => self.new_formula(),
+        }
     }
 
     /// The cells that the instant calculations read: two or more of a table.

@@ -420,7 +420,7 @@ The *Text* tab, and the keys of bold, italic, underline and alignment, change th
 
 ### Formulas
 
-A cell that starts with <kbd>=</kbd> holds a formula. Click other cells to add them to it, or type their names, such as `B2`. The function browser (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) lists the functions by category with their help. A formula that gives several values, such as `=SORT(A2:A9)`, fills the empty cells beside it, and shows `#SPILL!` when one of them has something. Drag the handle of a cell to fill the cells beside it, and use *Sort* to order the rows by a column.
+A cell that starts with <kbd>=</kbd> holds a formula. Click other cells to add them to it, or type their names, such as `B2`. While you edit a formula, *Functions* takes the place of the Inspector: it has the functions by category, a search and the help of each one, with an example. *Insert Function* puts one in the formula with its arguments to fill: type over the one selected or click a cell, and a comma goes to the next. The names of functions are also suggested as you type them; <kbd>Tab</kbd> takes the one marked. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd> goes to the search of the functions. A formula that gives several values, such as `=SORT(A2:A9)`, fills the empty cells beside it, and shows `#SPILL!` when one of them has something. Drag the handle of a cell to fill the cells beside it, and use *Sort* to order the rows by a column.
 
 ## Charts
 

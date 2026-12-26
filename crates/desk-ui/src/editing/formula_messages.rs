@@ -7,7 +7,7 @@
 
 use adw::prelude::*;
 use desk_model::NodeId;
-use desk_model::table::{Area, CellRef, ErrorKind, Expr, Fault, Reason, TableName};
+use desk_model::table::{Area, CellRef, ErrorKind, Expr, Fault, Reason, TableName, blanks, filled};
 use gtk::{gdk, glib};
 
 use super::objects::find;
@@ -231,13 +231,18 @@ impl TextEditor {
         let editor = self.formula_editor()?;
         let (id, row, col) = editor.cell()?;
         let text = editor.field.text();
-        if text.trim().is_empty() {
+        let whole = filled(&text);
+        // Nor is there one before every argument is filled.
+        let waits = blanks(&text).iter().any(|blank| !blank.optional);
+        if waits || whole.trim().is_empty() {
             return Some(Ok(String::new()));
         }
+        let whole = format!("={whole}");
         let selected = editor.field.selected_reference();
-        let part = selected.and_then(|token| text.get(token.range));
+        let part = selected.and_then(|token| Some(format!("={}", text.get(token.range)?)));
         let document = self.document();
-        let result = document.formula_result(id, (row, col), &text, part, &document.locale());
+        let result =
+            document.formula_result(id, (row, col), &whole, part.as_deref(), &document.locale());
         result.map(|result| result.map_err(|reason| message(&reason)))
     }
 

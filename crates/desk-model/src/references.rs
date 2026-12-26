@@ -164,8 +164,8 @@ impl Document {
         book.reason((at, row, col), now, locale)
     }
 
-    /// What a formula typed in a cell of a table gives, or a `part` of it, with
-    /// nothing changed (NS-0733, NS-0734).
+    /// What a formula typed in a cell of a table gives, or a `part` of it, both
+    /// with their `=`, with nothing changed (NS-0733, NS-0734).
     pub fn formula_result(
         &self,
         id: NodeId,

@@ -934,7 +934,9 @@ pub const SHARED: &[Command] = &[
         &["<Control><Shift>F3"],
         Panes,
         Nothing,
-    ),
+    )
+    .iwork(n_("Formulas and Functions Help"))
+    .when(When::OneCell),
     Command::run(
         "win.find",
         n_("Find & Replace"),
