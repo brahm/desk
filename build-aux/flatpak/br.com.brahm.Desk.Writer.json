@@ -608,7 +608,10 @@
                 "install -Dm644 data/fonts/desk-marker/OFL-Kalam.txt /app/share/licenses/br.com.brahm.Desk.Writer/desk-marker/OFL-Kalam.txt",
                 "install -Dm644 data/shapes/README.md /app/share/licenses/br.com.brahm.Desk.Writer/shapes/README.md",
                 "install -Dm644 LICENSES/MIT.txt /app/share/licenses/br.com.brahm.Desk.Writer/shapes/MIT.txt",
-                "install -Dm644 LICENSES/Unicode-3.0.txt /app/share/licenses/br.com.brahm.Desk.Writer/shapes/Unicode-3.0.txt"
+                "install -Dm644 LICENSES/Unicode-3.0.txt /app/share/licenses/br.com.brahm.Desk.Writer/shapes/Unicode-3.0.txt",
+                "install -Dm644 crates/desk-lang/data/README.md /app/share/licenses/br.com.brahm.Desk.Writer/readings/README.md",
+                "install -Dm644 LICENSES/BSD-3-Clause.txt /app/share/licenses/br.com.brahm.Desk.Writer/readings/BSD-3-Clause.txt",
+                "install -Dm644 LICENSES/Unicode-3.0.txt /app/share/licenses/br.com.brahm.Desk.Writer/readings/Unicode-3.0.txt"
             ],
             "sources": [
                 {

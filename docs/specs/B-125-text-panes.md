@@ -259,12 +259,25 @@ Language and Region (T149), as in mockup 416:
   and region chosen. The files of the three apps keep them, with the script of
   the language when it has more than one.
 
+Phonetic Guide (PXV-39, NXVI-64, KXVI-27), as in mockup 414:
+
+- AC-67. Phonetic Guide opens a popover on the text selected, from its context
+  menu and from Search Commands. Text with no guide takes the first suggestion
+  at once.
+- AC-68. The popover lists the readings in hiragana, katakana, Latin letters and
+  zhuyin, with a mark on the one in the field. A click takes another one, and the
+  field takes a text of one's own.
+- AC-69. What the popover does is one step to undo. Remove Phonetic Guide takes the
+  guide away and closes it.
+- AC-70. The guide goes over the text of a page, a sheet and a slide.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
   its fonts, styles, fills and spacing, and B-323 (C4) the layout of its
   paragraphs.
-- The spelling of the text of a cell is B-325 (C4).
+- The spelling of the text of a cell is B-325 (C4), and its phonetic guide
+  B-326 (C4).
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
 - The indents of a list on the ruler and the keys of the indent buttons are
@@ -279,7 +292,7 @@ Language and Region (T149), as in mockup 416:
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
   to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62
-  and AC-66, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
+  and AC-66 to AC-70, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
 - A test of the Styles page for AC-54, and of the dialog for AC-63 to AC-65.
@@ -296,4 +309,5 @@ says it for the Layout tab, D-182 for the columns of a box, D-183
 for a selection with several values, D-184 for text typed over other text,
 D-185 for lists, D-186 for the ready styles and their names, D-192 for the
 quotes of the lists and for what reads as a phone number, D-193 for the
-language to check by and Never Correct, and D-194 for the regions of a language. A reading on the Mac settles them.
+language to check by and Never Correct, D-194 for the regions of a language, and
+D-195 for the readings of the phonetic guide. A reading on the Mac settles them.

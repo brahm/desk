@@ -251,8 +251,8 @@ NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	-	planned
 NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). A cell links all of its text (AC-15, D-174)
 NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Context menu > Edit Link…	same	test	-	B-169 AC-13
 NS-0220	Format	Remove Link	-	In	NOBJ-06 T154	mapped	C3	Context menu > Remove Link	same	test	-	B-169 AC-13
-NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text
-NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	-
+NS-0221	Format	Phonetic Guide Text…	-	In	NXVI-64 T148	added	C3	Phonetic Guide…, in the context menu of the text and in Search Commands	differs	test	B-326	Run on 17 December with Japanese among the languages of the system, on the text of a cell: a popover with a field that holds the reading proposed, a list of four readings (hiragana, katakana, the text itself and one in what looks like bopomofo) and Remove Phonetic Guide Text. The guide shows in small type over the text. In Desk it goes over the text of boxes, shapes, captions and notes; the text of cells is B-326 (C4)
+NS-0222	Format	Remove Phonetic Guide Text	-	In	NXVI-64 T148	added	C3	Remove Phonetic Guide, in the popover and in Search Commands	differs	test	B-326	In the text of boxes, shapes, captions and notes; the text of cells is B-326 (C4)
 NS-0223	Format	Advanced > Create Table Style	-	In	NEST-06 T068	mapped	C4	-	planned	rule	-	-
 NS-0224	Format	Advanced > Define as Text Placeholder	Ctrl-Option-Cmd-T	In	NXVI-80 T026	added	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	A text box takes it, and the text of a shape while it is typed
 NS-0225	Format	Advanced > Define as Media Placeholder	Ctrl-Option-Cmd-I	In	NMOD-06 T026	mapped	C2	The search of commands, its key, and Arrange > Placeholder	same	test	-	An image, a movie or a sound takes it
@@ -349,7 +349,7 @@ NS-0315	Menus: a group	Arrange: Ungroup is active, Group is not	-	In	NOBJ-12 T17
 NS-0316	Menus: a group	Format > Shapes and Lines: every item is inactive; Copy Style is inactive	-	In	NOBJ-10 T160	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-11
 NS-0317	Menus: text being edited in a shape	Edit: Undo Typing; Cut, Copy, Paste, Paste and Match Style, Delete, Deselect All and Select Parent are active; Duplicate Selection is not	-	In	NOBJ-01 T132	mapped	C3	-	planned	rule	-	-
 NS-0318	Menus: text being edited in a shape	Insert: Line Break, Column Break, Page Number, Page Count, Date & Time and Highlight become active	-	In	NOBJ-05 NVMI-03 NXVI-62 T143 T147	added	C3	-	planned	rule	-	-
-NS-0319	Menus: text being edited in a shape	Format: Add Link (Webpage with Cmd-K, Email, Phone Number, Sheet) and Phonetic Guide Text… are active	-	In	NOBJ-06 NXVI-65 NXVI-64 T148 T154	added	C3	-	planned	rule	-	-
+NS-0319	Menus: text being edited in a shape	Format: Add Link (Webpage with Cmd-K, Email, Phone Number, Sheet) and Phonetic Guide Text… are active	-	In	NOBJ-06 NXVI-65 NXVI-64 T148 T154	added	C3	Add Link and Phonetic Guide… are on with text of a shape selected	same	test	-	-
 NS-0320	Menus: text being edited in a shape	Format > Advanced: Define as Text Placeholder and Set as Default Text Box Appearance become active	-	In	NMOD-04 NXVI-80 T026	added	C2	Define as Text Placeholder and Set as Default Text Box Appearance are on, in Search Commands	same	test	-	B-125 AC-51: s087_the_default_appearance_is_set_from_the_text_being_edited
 NS-0321	Menus: an image	Arrange: as a shape, with the two Flip items	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
 NS-0322	Menus: an image	Format > Image: Edit Mask (Shift-Cmd-M), Mask with Shape and Remove Background are active; Reset Mask and Reset Background wait for a mask or a removed background	-	In	NOBJ-09 T155 T156	mapped	C2	The same rules of the commands; Reset Mask waits for a mask, and Restore Colors for a color taken out	same	test	-	B-124-images AC-9 and AC-13
@@ -1389,7 +1389,7 @@ NS-1315	Guide: text	Select text; Add text; Copy and paste text	-	In	NOBJ-01 NOBJ
 NS-1316	Guide: text	Use dictation to enter text	-	Out	T150	-	-	-	out	rule	-	-
 NS-1317	Guide: text	Use accents and special characters	-	In	NOBJ-07 T146	mapped	C3	Ctrl+., and Special Characters in Search Commands	same	test	-	The chooser of GNOME, and the keyboard for accents (D-005)
 NS-1318	Guide: text	Format a spreadsheet for another language	-	In	NXVI-04 T149	added	C3	-	planned	rule	-	-
-NS-1319	Guide: text	Use phonetic guides	-	In	NXVI-64 T148	added	C3	-	planned	rule	-	-
+NS-1319	Guide: text	Use phonetic guides	-	In	NXVI-64 T148	added	C3	Phonetic Guide…, in the context menu of the text and in Search Commands	differs	test	B-326	In the text of boxes, shapes, captions and notes; the text of cells is B-326 (C4)
 NS-1320	Guide: text	Use bidirectional text	-	In	NGNM-08 T148	mapped	C3	-	planned	rule	-	-
 NS-1321	Guide: text	Use vertical text	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	-
 NS-1322	Guide: text	Change the font or font size; Bold, italic, underline, and strikethrough; Add a shadow or outline to text	-	In	NOBJ-03 T133	mapped	C3	Text tab > Font, Style and Advanced Options	same	test	-	-
