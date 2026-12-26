@@ -1121,8 +1121,7 @@ pub fn lay_out_chart(
         );
         lines_width(&lines)
     };
-    let drawing =
-        desk_model::chart::draw(chart, width, height, &measure, locale.decimal, locale.group);
+    let drawing = desk_model::chart::draw(chart, width, height, &measure, locale);
     let system = cell.into_inner();
     let mut labels = Vec::new();
     for mark in &drawing.marks {

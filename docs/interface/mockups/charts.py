@@ -561,7 +561,7 @@ def series_pane(how='column', which='All Series', opened=False):
             labels += [*format_rows(), combo('Position', 'Outside'), switch('Fit Automatically', True)]
         out.append(('Value Labels', '', labels))
     if stacked:
-        out.append(('Summary Labels', '', [switch('Summary Labels', True), *format_rows()]))
+        out.append(('Summary Labels', '', [switch('Summary Labels', True), *format_rows(), spin('Offset', 'pt', 0)]))
     if how in ('line', 'scatter', 'area', 'stacked-area', 'radar'):
         rows = [combo('Data Symbol', 'Circle'), spin('Symbol Size', 'pt', 7)]
         out.append(('Data Symbols', '', rows))

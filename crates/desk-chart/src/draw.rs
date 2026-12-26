@@ -6,12 +6,13 @@
 
 use std::f32::consts::PI;
 
-use desk_table::{CellFill, LineEnd, Num, Rgba, Shadow};
+use desk_table::{CellFill, Format, LineEnd, Locale, Negative, Num, Rgba, Shadow};
 
 use crate::model::{
-    BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW, DataSetName, ErrorBars,
-    ErrorDirection, LabelPosition, Lighting, NumberStyle, Scale, SeriesFill, SeriesKind,
-    SeriesStyle, Symbol, TickPlace, TrendKind, ValueAxis, darker, lighter,
+    AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW, DataSetName,
+    ErrorBars, ErrorDirection, LabelPosition, Lighting, NumberStyle, PointPlace, PointValue, Scale,
+    SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace, TrendKind, ValueAxis, ValueLabels,
+    darker, lighter,
 };
 use crate::stats;
 
@@ -541,9 +542,32 @@ struct Ctx<'a> {
     full: &'a Chart,
     measure: Measure<'a>,
     size: f32,
-    decimal: char,
-    group: char,
+    locale: &'a Locale,
+    /// The frames of the error bars drawn so far, and whether each goes
+    /// along x.
+    error_bars: Vec<(bool, (f32, f32, f32, f32))>,
     out: Drawing,
+}
+
+/// The value label of a point, or the sum of a stack, before it is known to
+/// have room.
+struct Label {
+    part: ChartPart,
+    /// Where its first line sits.
+    at: (f32, f32),
+    lines: Vec<String>,
+    size: f32,
+    align: Align,
+    /// Whether it is left out where it would cover another.
+    fit: bool,
+}
+
+/// How far a line of a label is from the one above it, in sizes of its text.
+const LABEL_LINE: f32 = 1.1;
+
+/// Whether two frames cover a part of each other.
+fn overlap(a: (f32, f32, f32, f32), b: (f32, f32, f32, f32)) -> bool {
+    a.0 < b.0 + b.2 && b.0 < a.0 + a.2 && a.1 < b.1 + b.3 && b.1 < a.1 + a.3
 }
 
 impl Ctx<'_> {
@@ -701,7 +725,105 @@ impl Ctx<'_> {
     }
 
     fn number(&self, style: &NumberStyle, v: f64) -> String {
-        style.write(v, self.decimal, self.group)
+        style.write(v, self.locale)
+    }
+
+    /// A part of a whole, from 0 to 100, in a format: that of percentages
+    /// takes it as a fraction.
+    fn part_of_whole(&self, style: &NumberStyle, v: f64) -> String {
+        match style.format {
+            Some(Format::Percent { .. }) => self.number(style, v / 100.0),
+            _ => self.number(style, v),
+        }
+    }
+
+    /// The value label of a point, `reach` away from it at its place.
+    fn point_label(
+        &self,
+        part: ChartPart,
+        labels: &ValueLabels,
+        (x, y): (f32, f32),
+        reach: f32,
+        lines: Vec<String>,
+    ) -> Label {
+        let size = self.size * 0.9;
+        let tall = self.scaled(part, size);
+        let below = (lines.len().max(1) - 1) as f32 * tall * LABEL_LINE;
+        let (right, down) = labels.place.unwrap_or(PointPlace::Top).way();
+        let y = if down < 0.0 {
+            y - reach - below
+        } else if down > 0.0 {
+            y + reach + tall * 0.8
+        } else {
+            y + tall * 0.35 - below / 2.0
+        };
+        Label {
+            part,
+            at: (x + right * reach, y),
+            lines,
+            size,
+            align: match right {
+                r if r < 0.0 => Align::End,
+                r if r > 0.0 => Align::Start,
+                _ => Align::Middle,
+            },
+            fit: labels.fit,
+        }
+    }
+
+    /// Writes labels, but those that would cover one written before and are
+    /// left out then (T122).
+    fn labels(&mut self, labels: Vec<Label>) {
+        let mut taken: Vec<(f32, f32, f32, f32)> = Vec::new();
+        for label in labels {
+            let tall = self.scaled(label.part, label.size);
+            let line = tall * LABEL_LINE;
+            let wide = label
+                .lines
+                .iter()
+                .map(|text| self.width_in(label.part, text, label.size))
+                .fold(0.0, f32::max);
+            let (x, y) = label.at;
+            let left = match label.align {
+                Align::Start => x,
+                Align::Middle => x - wide / 2.0,
+                Align::End => x - wide,
+            };
+            let frame = (
+                left,
+                y - tall * 0.8,
+                wide,
+                tall + (label.lines.len().max(1) - 1) as f32 * line,
+            );
+            if label.fit && taken.iter().any(|other| overlap(*other, frame)) {
+                continue;
+            }
+            taken.push(frame);
+            for (i, text) in label.lines.into_iter().enumerate() {
+                let y = y + i as f32 * line;
+                self.text_in(label.part, x, y, text, label.size, label.align, 0.0, false);
+            }
+        }
+    }
+
+    /// An error bar between two points, but one that is left out where it
+    /// would cover another that goes the same way.
+    fn error_line(&mut self, errors: &ErrorBars, a: (f32, f32), b: (f32, f32), along_x: bool) {
+        // As far as the bars at its ends reach.
+        let half = (errors.line.line.width as f32 / 1000.0 * 1.5).max(3.0);
+        let frame = (
+            a.0.min(b.0) - half,
+            a.1.min(b.1) - half,
+            (a.0 - b.0).abs() + 2.0 * half,
+            (a.1 - b.1).abs() + 2.0 * half,
+        );
+        let covers = |(way, other): &(bool, _)| *way == along_x && overlap(*other, frame);
+        if errors.fit && self.error_bars.iter().any(covers) {
+            return;
+        }
+        self.error_bars.push((along_x, frame));
+        let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
+        self.ruled(path, &errors.line, errors.ends);
     }
 
     /// How wide text of a part is, in the size of that part (B-013).
@@ -719,14 +841,13 @@ impl Ctx<'_> {
 }
 
 /// Draws a chart in a frame of a width and a height in points, with the
-/// decimal and thousands separators of the locale.
+/// numbers written as a locale writes them.
 pub fn draw(
     chart: &Chart,
     width: f32,
     height: f32,
     measure: Measure<'_>,
-    decimal: char,
-    group: char,
+    locale: &Locale,
 ) -> Drawing {
     let size = chart.text.size as f32 / 1000.0;
     // An interactive chart draws the data set it shows (W141).
@@ -748,8 +869,8 @@ pub fn draw(
         full: chart,
         measure,
         size,
-        decimal,
-        group,
+        locale,
+        error_bars: Vec::new(),
         out: Drawing::default(),
     };
     let pad = 6.0;
@@ -1560,11 +1681,44 @@ fn axis_label(
 }
 
 fn axis_text(cx: &Ctx<'_>, axis: &ValueAxis, v: f64) -> String {
-    let mut s = cx.number(&axis.number, v);
-    if axis.scale == Scale::Percent && axis.number.suffix.is_empty() {
+    if axis.scale != Scale::Percent {
+        return cx.number(&axis.number, v);
+    }
+    let mut s = cx.part_of_whole(&axis.number, v);
+    if axis.number.suffix.is_empty() && !matches!(axis.number.format, Some(Format::Percent { .. }))
+    {
         s.push('%');
     }
     s
+}
+
+/// How many categories go from one label of the axis to the next so that
+/// none covers another, each `apart` from the next along the axis (T121).
+fn label_step(cx: &Ctx<'_>, texts: &[String], angle: i16, side: Side, apart: f32) -> usize {
+    let part = ChartPart::CategoryAxis;
+    let tall = cx.scaled(part, cx.size);
+    let widest = texts
+        .iter()
+        .map(|t| cx.width_in(part, t, cx.size))
+        .fold(0.0, f32::max);
+    let a = label_angle(angle).to_radians();
+    // Along the axis a label takes its width or, turned enough, the height
+    // of its line.
+    let (along, across) = match side {
+        Side::Below => (a.cos().abs(), a.sin().abs()),
+        _ => (a.sin().abs(), a.cos().abs()),
+    };
+    let takes = (widest * along + tall * across + tall * 0.3).min(if across > 0.01 {
+        tall * 1.2 / across
+    } else {
+        f32::MAX
+    });
+    let step = (takes / apart).ceil();
+    if step.is_finite() {
+        (step as usize).max(1)
+    } else {
+        1
+    }
 }
 
 #[allow(clippy::too_many_lines)]
@@ -1685,6 +1839,67 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     };
     let value_label_w = axis_label_width(cx, &chart.value_axis, &r1, value_side);
     let ca = &chart.category_axis;
+    let stacked = chart.kind.is_stacked();
+    let column_series: Vec<usize> = (0..ns)
+        .filter(|s| kind_of(*s) == SeriesKind::Column)
+        .collect();
+    let bars = if stacked {
+        1
+    } else {
+        column_series.len().max(1)
+    };
+    let gap = f32::from(chart.bar_gap) / 100.0;
+    let set_gap = f32::from(chart.set_gap) / 100.0;
+    let bar_in = |along: f32| along / (bars as f32 + gap * (bars as f32 - 1.0) + set_gap);
+    // The sums of stacks have room past the end of the axis.
+    let sums = chart.summary.as_ref().filter(|_| stacked);
+    let sum_of = |c: usize| {
+        let own: Vec<f64> = (0..ns).filter_map(|s| chart.value(s, c)).collect();
+        let sums = sums.filter(|_| !own.is_empty())?;
+        Some(cx.number(&sums.number, own.iter().sum()))
+    };
+    let sum_texts: Vec<Option<String>> = (0..nc).map(sum_of).collect();
+    if let Some(sums) = sums {
+        let offset = f32::from(sums.offset).max(0.0);
+        if horizontal {
+            let widest = sum_texts
+                .iter()
+                .flatten()
+                .map(|t| cx.width_in(ChartPart::Summary, t, size * 0.9))
+                .fold(0.0, f32::max);
+            w -= widest + 6.0 + offset;
+        } else {
+            let room = cx.scaled(ChartPart::Summary, size) * 1.2 + offset;
+            y0 += room;
+            h -= room;
+        }
+    }
+    // The names of the series, at the foot of their bars, are level where
+    // the bars are wide enough for them.
+    let foot: Vec<String> = if ca.series_names && !stacked {
+        column_series
+            .iter()
+            .map(|s| chart.series_name(*s).to_owned())
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let foot_widest = foot
+        .iter()
+        .map(|t| cx.width_in(ChartPart::CategoryAxis, t, size))
+        .fold(0.0, f32::max);
+    let foot_angle = if horizontal || foot_widest <= bar_in((w - value_label_w) / nc as f32) {
+        0
+    } else {
+        90
+    };
+    let foot_room = if foot.is_empty() {
+        0.0
+    } else {
+        label_room(cx, ChartPart::CategoryAxis, &foot, foot_angle, cat_side)
+    };
+    // The value axis of a chart in 3D can be at its right.
+    let to_right = chart.three_d && !horizontal && chart.value_axis.side == AxisSide::Right;
     let cat_label_w = if ca.labels {
         label_room(
             cx,
@@ -1697,8 +1912,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         0.0
     };
     if horizontal {
-        x0 += cat_label_w;
-        w -= cat_label_w;
+        x0 += cat_label_w + foot_room;
+        w -= cat_label_w + foot_room;
         h -= value_label_w;
         if chart.value_axis.labels {
             let texts: Vec<String> = r1
@@ -1710,8 +1925,11 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             keep_turned_labels_in(cx, part, &texts, angle, area, &mut x0, &mut w);
         }
     } else {
-        x0 += value_label_w;
+        if !to_right {
+            x0 += value_label_w;
+        }
         w -= value_label_w;
+        h -= foot_room;
         if ca.labels {
             h -= label_room(
                 cx,
@@ -1754,6 +1972,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     .enumerate()
     {
         let Some(r) = r else { continue };
+        let at_right = ri == 1 || to_right;
         let ticks = r.ticks();
         if axis.minor_gridlines && ri == 0 {
             for m in minor_values(r, axis.minor_steps) {
@@ -1784,7 +2003,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             if axis.ticks {
                 let (at, out) = if horizontal {
                     ((p, y0 + h), (0.0, 1.0))
-                } else if ri == 0 {
+                } else if !at_right {
                     ((x0, p), (-1.0, 0.0))
                 } else {
                     ((x0 + w + d.0, p), (1.0, 0.0))
@@ -1795,7 +2014,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 let text = axis_text(cx, axis, *t);
                 let (at, side) = if horizontal {
                     ((p, y0 + h), Side::Below)
-                } else if ri == 0 {
+                } else if !at_right {
                     ((x0, p), Side::Left)
                 } else {
                     ((x0 + w + d.0, p), Side::Right)
@@ -1806,7 +2025,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         if axis.line {
             if horizontal {
                 cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, AXIS_COLOR);
-            } else if ri == 0 {
+            } else if !at_right {
                 cx.line((x0, y0), (x0, y0 + h), 0.75, AXIS_COLOR);
             } else {
                 cx.line((x0 + w + d.0, y0), (x0 + w + d.0, y0 + h), 0.75, AXIS_COLOR);
@@ -1838,6 +2057,11 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             cx.line((x0, base), (x0 + w, base), 0.75, AXIS_COLOR);
         }
     }
+    let every = if ca.fit {
+        label_step(cx, &cat_labels, ca.label_angle, cat_side, cat_w)
+    } else {
+        usize::from(ca.every.max(1))
+    };
     #[allow(clippy::needless_range_loop)]
     for c in 0..nc {
         if ca.gridlines && c > 0 {
@@ -1866,11 +2090,19 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             };
             cx.tick(at, out, ca.tick_place);
         }
-        let every = usize::from(ca.every.max(1));
-        let shown = c % every == 0 || (ca.last && c == nc - 1);
+        // The last one takes the place of one too near to it.
+        let shown = if ca.last && ca.fit {
+            c == nc - 1 || (c % every == 0 && nc - 1 - c >= every)
+        } else {
+            c % every == 0 || (ca.last && c == nc - 1)
+        };
         if ca.labels && shown {
             let p = cat_center(c);
-            let at = if horizontal { (x0, p) } else { (p, y0 + h) };
+            let at = if horizontal {
+                (x0 - foot_room, p)
+            } else {
+                (p, y0 + h + foot_room)
+            };
             let text = cat_labels[c].clone();
             axis_label(
                 cx,
@@ -1883,18 +2115,16 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
     }
     // The series.
-    let column_series: Vec<usize> = (0..ns)
-        .filter(|s| kind_of(*s) == SeriesKind::Column)
-        .collect();
-    let stacked = chart.kind.is_stacked();
-    let bars = if stacked {
-        1
-    } else {
-        column_series.len().max(1)
-    };
-    let gap = f32::from(chart.bar_gap) / 100.0;
-    let set_gap = f32::from(chart.set_gap) / 100.0;
-    let bar = cat_w / (bars as f32 + gap * (bars as f32 - 1.0) + set_gap);
+    let bar = bar_in(cat_w);
+    for c in 0..nc {
+        for (k, name) in foot.iter().enumerate() {
+            let start = cat_center(c) - cat_w / 2.0 + bar * set_gap / 2.0;
+            let p = start + k as f32 * bar * (1.0 + gap) + bar / 2.0;
+            let at = if horizontal { (x0, p) } else { (p, y0 + h) };
+            let part = ChartPart::CategoryAxis;
+            axis_label(cx, part, at, cat_side, name.clone(), foot_angle);
+        }
+    }
     let d = depth_offset(chart, bar);
     let mut pos_stack = vec![0.0f64; nc];
     let mut neg_stack = vec![0.0f64; nc];
@@ -1907,7 +2137,16 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             .copied()
             .find(|s| values[*s][c].is_some_and(|v| (v < 0.0) == negative && v != 0.0))
     };
-    let mut labels: Vec<(f32, f32, String, Align, usize)> = Vec::new();
+    let mut labels: Vec<Label> = Vec::new();
+    // The value labels of stacks as parts of a whole.
+    let parts_of_whole = stacked && chart.value_axis.scale == Scale::Percent;
+    let value_text = |cx: &Ctx<'_>, style: &SeriesStyle, v: f64| {
+        if parts_of_whole {
+            cx.part_of_whole(&style.labels.number, v)
+        } else {
+            cx.number(&style.labels.number, v)
+        }
+    };
     let draw_order: Vec<usize> = (0..ns).collect();
     if !chart.three_d {
         cx.border((x0, y0, w, h));
@@ -2002,9 +2241,14 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             horizontal,
                         );
                         if style.labels.show {
-                            let text = cx.number(&style.labels.number, v);
-                            let (lx, ly, al) = bar_label(
-                                style.labels.position,
+                            // Out of a part of a stack is the next one, or
+                            // the sum.
+                            let place = match style.labels.position {
+                                LabelPosition::Outside if stacked => LabelPosition::InsideEnd,
+                                place => place,
+                            };
+                            let (lx, ly, align) = bar_label(
+                                place,
                                 x,
                                 y,
                                 bw,
@@ -2013,7 +2257,14 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 horizontal,
                                 cx.scaled(ChartPart::Series(s), size),
                             );
-                            labels.push((lx, ly, text, al, s));
+                            labels.push(Label {
+                                part: ChartPart::Series(s),
+                                at: (lx, ly),
+                                lines: vec![value_text(cx, &style, v)],
+                                size: size * 0.9,
+                                align,
+                                fit: style.labels.fit,
+                            });
                         }
                     }
                 }
@@ -2054,7 +2305,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             })
                             .collect();
                         let mut poly = top.clone();
-                        poly.extend(bottom);
+                        poly.extend(bottom.iter().copied());
                         if chart.three_d {
                             let back: Vec<(f32, f32)> =
                                 poly.iter().map(|p| (p.0 + d.0, p.1 + d.1)).collect();
@@ -2103,6 +2354,25 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             category: None,
                             rect: (minx, miny, maxx - minx, maxy - miny),
                         });
+                        for (c, _) in &pts {
+                            let across = cat_center(*c);
+                            error_bar(cx, &style, &values[s], *c, r, &pos, across, horizontal);
+                        }
+                        if style.labels.show {
+                            for (i, (_, v)) in pts.iter().enumerate() {
+                                let lines = vec![value_text(cx, &style, *v)];
+                                let part = ChartPart::Series(s);
+                                let mut own = style.labels.clone();
+                                let mut at = top[i];
+                                // In the middle of its part of a stack.
+                                if stacked_area && own.place.is_none() {
+                                    let under = bottom[pts.len() - 1 - i];
+                                    at = ((at.0 + under.0) / 2.0, (at.1 + under.1) / 2.0);
+                                    own.place = Some(PointPlace::Middle);
+                                }
+                                labels.push(cx.point_label(part, &own, at, 5.0, lines));
+                            }
+                        }
                         if stacked_area {
                             for (c, v) in &pts {
                                 area_base[*c] += v;
@@ -2135,7 +2405,10 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             style.cast(),
                         );
                         for (i, (c, v)) in pts.iter().enumerate() {
-                            symbol(cx, &style, style.symbol, xy[i].0, xy[i].1);
+                            // The ribbon of a line in 3D has no marks.
+                            if !chart.three_d {
+                                symbol(cx, &style, style.symbol, xy[i].0, xy[i].1);
+                            }
                             cx.out.hits.push(Hit {
                                 series: s,
                                 category: Some(*c),
@@ -2152,19 +2425,16 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                                 horizontal,
                             );
                             if style.labels.show {
-                                labels.push((
-                                    xy[i].0,
-                                    xy[i].1 - 5.0,
-                                    cx.number(&style.labels.number, *v),
-                                    Align::Middle,
-                                    s,
-                                ));
+                                let lines = vec![value_text(cx, &style, *v)];
+                                let part = ChartPart::Series(s);
+                                labels.push(cx.point_label(part, &style.labels, xy[i], 5.0, lines));
                             }
                         }
                     }
                     // Trendlines over categories, numbered from 1.
                     if let Some(trend) = &style.trend
                         && chart.kind.has_trendlines()
+                        && !chart.three_d
                     {
                         let xs: Vec<f64> = pts.iter().map(|(c, _)| *c as f64 + 1.0).collect();
                         let ys: Vec<f64> = pts.iter().map(|(_, v)| *v).collect();
@@ -2195,6 +2465,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             if pass == SeriesKind::Column
                 && let Some(trend) = &style.trend
                 && chart.kind.has_trendlines()
+                && !chart.three_d
             {
                 let pts: Vec<(usize, f64)> = (0..nc)
                     .filter_map(|c| values[s][c].map(|v| (c, v)))
@@ -2243,18 +2514,36 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             }
         });
     }
-    for (x, y, text, align, s) in labels {
-        cx.text_in(
-            ChartPart::Series(s),
-            x,
-            y,
-            text,
-            size * 0.9,
-            align,
-            0.0,
-            false,
-        );
+    if let Some(sums) = sums {
+        let tall = cx.scaled(ChartPart::Summary, size * 0.9);
+        let offset = f32::from(sums.offset) + 3.0;
+        for (c, text) in sum_texts.into_iter().enumerate() {
+            let Some(text) = text else { continue };
+            // Areas go down where a value does; bars grow both ways.
+            let area = chart.kind == ChartKind::StackedArea;
+            let end: f64 = values
+                .iter()
+                .filter_map(|row| row[c])
+                .filter(|v| area || *v > 0.0)
+                .sum();
+            let (end, across) = (pos(&r1, end), cat_center(c));
+            let (at, align) = if horizontal {
+                let at = (end + d.0 + offset, across + d.1 / 2.0 + tall * 0.35);
+                (at, Align::Start)
+            } else {
+                ((across + d.0 / 2.0, end + d.1 - offset), Align::Middle)
+            };
+            labels.push(Label {
+                part: ChartPart::Summary,
+                at,
+                lines: vec![text],
+                size: size * 0.9,
+                align,
+                fit: false,
+            });
+        }
     }
+    cx.labels(labels);
 }
 
 /// The values a value axis shows, which its reference lines are of
@@ -2424,7 +2713,8 @@ fn error_bar(
     horizontal: bool,
 ) {
     let Some(errors) = &style.errors else { return };
-    if !cx.chart.kind.has_error_bars() {
+    // A chart in 3D has none.
+    if !cx.chart.kind.has_error_bars() || cx.chart.three_d {
         return;
     }
     let vals: Vec<f64> = row.iter().map(|v| v.unwrap_or(0.0)).collect();
@@ -2437,8 +2727,7 @@ fn error_bar(
     } else {
         ((across, a), (across, b))
     };
-    let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
-    cx.ruled(path, &errors.line, errors.ends);
+    cx.error_line(errors, a, b, horizontal);
 }
 
 fn trendline(
@@ -2463,14 +2752,14 @@ fn trendline(
             return;
         };
         if trend.show_equation {
-            caption.push(fit.equation(cx.decimal));
+            caption.push(fit.equation(cx.locale.decimal));
         }
         if trend.show_r_squared
             && let Some(r2) = fit.r_squared
         {
             caption.push(format!(
                 "R² = {}",
-                format!("{r2:.4}").replace('.', &cx.decimal.to_string())
+                format!("{r2:.4}").replace('.', &cx.locale.decimal.to_string())
             ));
         }
         let (lo, hi) = (
@@ -2730,6 +3019,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     }
     cx.border((x0, y0, w, h));
     let radii = bubble_radii(chart, &points, &every, largest);
+    let mut labels = Vec::new();
     for (p, pts) in points.iter().enumerate() {
         // A plotted series takes the look of its series of y values, as
         // the inspector and ODT do.
@@ -2798,30 +3088,32 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                     .collect();
                 let length = stats::error_lengths(&errors.amount, &along)[i];
                 let (lo, hi) = reach(errors, along[i], length);
-                let path = if along_x {
-                    vec![PathOp::Move(px(lo), y), PathOp::Line(px(hi), y)]
+                let (a, b) = if along_x {
+                    ((px(lo), y), (px(hi), y))
                 } else {
-                    vec![PathOp::Move(x, py(lo)), PathOp::Line(x, py(hi))]
+                    ((x, py(lo)), (x, py(hi)))
                 };
-                cx.ruled(path, &errors.line, errors.ends);
+                cx.error_line(errors, a, b, along_x);
             }
-            if style.labels.show {
+            let mut own = style.labels.clone();
+            let mut lines = Vec::new();
+            if own.series_name {
+                lines.push(chart.series_name(plotted[p].y).to_owned());
+            }
+            if own.show {
                 // A bubble tells its size, in its middle; a point its y.
-                let (value, ly) = match pts[i].2 {
-                    Some(v) => (v, y + size * 0.35),
-                    None => (pts[i].1, y - 5.0),
+                let value = match (own.value, pts[i].2) {
+                    (Some(PointValue::X), _) => pts[i].0,
+                    (None | Some(PointValue::Size), Some(size)) => size,
+                    _ => pts[i].1,
                 };
-                let text = cx.number(&style.labels.number, value);
-                cx.text_in(
-                    ChartPart::Series(plotted[p].y),
-                    x,
-                    ly,
-                    text,
-                    size * 0.9,
-                    Align::Middle,
-                    0.0,
-                    false,
-                );
+                lines.push(cx.number(&own.number, value));
+            }
+            if !lines.is_empty() {
+                own.place = own.place.or(bubble.then_some(PointPlace::Middle));
+                let reach = radii[p][i].map_or(5.0, |r| r + 2.0);
+                let part = ChartPart::Series(plotted[p].y);
+                labels.push(cx.point_label(part, &own, (x, y), reach, lines));
             }
         }
         if let Some(trend) = &style.trend
@@ -2866,6 +3158,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         x0 + w,
         &|v| ((px(v), y0 + h), (px(v), y0)),
     );
+    cx.labels(labels);
 }
 
 /// A radar chart: a spoke for each category from the center, the grid
@@ -2880,6 +3173,7 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let cs = cx.scaled(ChartPart::CategoryAxis, size);
     let ns = chart.series_count();
     let nc = chart.category_count();
+    let mut labels = Vec::new();
     if nc == 0 {
         return;
     }
@@ -3003,20 +3297,13 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 rect: (x - 4.0, y - 4.0, 8.0, 8.0),
             });
             if style.labels.show {
-                let text = cx.number(&style.labels.number, v);
-                cx.text_in(
-                    ChartPart::Series(s),
-                    *x,
-                    *y - 5.0,
-                    text,
-                    size * 0.9,
-                    Align::Middle,
-                    0.0,
-                    false,
-                );
+                let lines = vec![cx.number(&style.labels.number, v)];
+                let part = ChartPart::Series(s);
+                labels.push(cx.point_label(part, &style.labels, (*x, *y), 5.0, lines));
             }
         }
     }
+    cx.labels(labels);
 }
 
 fn arc_points(cx0: f32, cy0: f32, rx: f32, ry: f32, a0: f32, a1: f32) -> Vec<(f32, f32)> {
@@ -3156,16 +3443,29 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             lines.push(chart.series_name(s).to_owned());
         }
         if style.labels.show {
-            if chart.pie.percentages {
-                let pct = NumberStyle {
-                    suffix: "%".into(),
-                    decimals: style.labels.number.decimals.or(Some(0)),
-                    ..style.labels.number.clone()
-                };
-                lines.push(cx.number(&pct, v / total * 100.0));
-            } else {
-                lines.push(cx.number(&style.labels.number, v));
+            let mut number = style.labels.number.clone();
+            // The format of percentages is of the part of the whole too.
+            let part_format = matches!(number.format, Some(Format::Percent { .. }));
+            if chart.pie.percentages && !part_format {
+                number.suffix = "%".into();
+                number.format = Some(match number.format {
+                    Some(
+                        own @ Format::Number {
+                            decimals: Some(_), ..
+                        },
+                    ) => own,
+                    _ => Format::Number {
+                        decimals: Some(0),
+                        thousands: true,
+                        negative: Negative::Minus,
+                    },
+                });
             }
+            lines.push(if chart.pie.percentages || part_format {
+                cx.part_of_whole(&number, v / total * 100.0)
+            } else {
+                cx.number(&number, v)
+            });
         }
         let n = lines.len() as f32;
         for (i, line) in lines.into_iter().enumerate() {
@@ -3189,6 +3489,15 @@ fn pie(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A locale that writes 1.234,5.
+    fn comma() -> Locale {
+        Locale {
+            decimal: ',',
+            group: '.',
+            ..Locale::default()
+        }
+    }
     use crate::model::{ChartText, ErrorAmount, ReferenceKind, ReferenceLine, Trendline};
     use desk_table::{Border, LineStyle};
 
@@ -3215,7 +3524,7 @@ mod tests {
             for three_d in [false, true] {
                 let mut chart = Chart::new(kind);
                 chart.three_d = three_d && kind.has_3d();
-                let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+                let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
                 assert!(shapes(&d) > 0, "{kind:?} {three_d}");
                 assert!(!d.hits.is_empty(), "{kind:?}");
             }
@@ -3227,15 +3536,15 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Column);
         chart.title = Some("Vendas".into());
         chart.value_axis.title = Some("Milhares".into());
-        let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
+        let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
         assert!(t.contains(&"Vendas".to_string()));
         assert!(t.contains(&"Região 1".to_string()));
         assert!(t.contains(&"2008".to_string()));
         assert!(t.contains(&"100".to_string()));
         assert!(t.contains(&"Milhares".to_string()));
         chart.legend = false;
-        chart.category_axis.every = 2;
-        let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
+        (chart.category_axis.every, chart.category_axis.fit) = (2, false);
+        let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
         assert!(!t.contains(&"Região 1".to_string()));
         assert!(!t.contains(&"2008".to_string()));
         assert!(t.contains(&"2009".to_string()));
@@ -3253,7 +3562,7 @@ mod tests {
             bold: false,
             italic: true,
         };
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let mut count = 0;
         for mark in &d.marks {
             if let Mark::Text {
@@ -3330,7 +3639,7 @@ mod tests {
                     chart.data.set(r, k, Some(value));
                 }
             }
-            draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            draw(&chart, 300.0, 200.0, &rough_width, &comma());
         }
         let r = value_range(&ValueAxis::default(), 0.0, 1e-323, true);
         assert!(r.min.is_finite() && r.max > r.min && r.step > 0.0);
@@ -3402,9 +3711,9 @@ mod tests {
             }
             assert_eq!(chart.category_count(), 0);
             assert!(chart.series_count() > 0);
-            draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            draw(&chart, 300.0, 200.0, &rough_width, &comma());
             chart.series_in_rows = false;
-            draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            draw(&chart, 300.0, 200.0, &rough_width, &comma());
         }
     }
 
@@ -3412,14 +3721,18 @@ mod tests {
     fn grf_12_grf_15_labels_of_values_and_slices() {
         let mut chart = Chart::new(ChartKind::Pie);
         chart.series[0].labels.show = true;
-        chart.series[0].labels.number.decimals = Some(0);
+        chart.series[0].labels.number.format = Some(Format::Number {
+            decimals: Some(0),
+            thousands: true,
+            negative: Negative::Minus,
+        });
         chart.pie.series_names = true;
-        let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
+        let t = texts(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
         // 17 of 72 is 24%.
         assert!(t.contains(&"24%".to_string()), "{t:?}");
         let mut col = Chart::new(ChartKind::Column);
         col.series[1].labels.show = true;
-        let t = texts(&draw(&col, 300.0, 200.0, &rough_width, ',', '.'));
+        let t = texts(&draw(&col, 300.0, 200.0, &rough_width, &comma()));
         assert!(t.contains(&"70".to_string()));
     }
 
@@ -3439,7 +3752,7 @@ mod tests {
             color: None,
             ..Trendline::new(TrendKind::Linear)
         });
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let t = texts(&d);
         assert!(t.iter().any(|s| s.starts_with("y = ")), "{t:?}");
         assert!(t.iter().any(|s| s.starts_with("R² = 0,")), "{t:?}");
@@ -3496,7 +3809,7 @@ mod tests {
             // Past the top of the axis, which ends at 100.
             reference(ReferenceKind::Custom(Num(1000.0)), "Far"),
         ];
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let lines = reference_marks(&d);
         assert_eq!(lines.len(), 2, "{lines:?}");
         // Across the plot, the greatest value above the least.
@@ -3514,7 +3827,7 @@ mod tests {
         let mut bars = chart.clone();
         bars.set_kind(ChartKind::Bar);
         bars.value_axis = chart.value_axis.clone();
-        for (a, b) in reference_marks(&draw(&bars, 300.0, 200.0, &rough_width, ',', '.')) {
+        for (a, b) in reference_marks(&draw(&bars, 300.0, 200.0, &rough_width, &comma())) {
             assert_eq!(a.0, b.0);
         }
         let mut scatter = Chart::new(ChartKind::Scatter);
@@ -3523,7 +3836,7 @@ mod tests {
             show_value: false,
             ..reference(ReferenceKind::Average, "x")
         }];
-        let d = draw(&scatter, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&scatter, 300.0, 200.0, &rough_width, &comma());
         assert_eq!(reference_marks(&d).len(), 2);
         assert!(texts(&d).contains(&"x".to_owned()));
 
@@ -3531,14 +3844,14 @@ mod tests {
         let mut log = Chart::new(ChartKind::Column);
         log.value_axis.scale = Scale::Logarithmic;
         log.value_axis.reference_lines = vec![reference(ReferenceKind::Custom(Num(0.0)), "Zero")];
-        let d = draw(&log, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&log, 300.0, 200.0, &rough_width, &comma());
         assert!(reference_marks(&d).is_empty());
         // Stacked, a line is of the tops of the stacks: 17 + 55 at most
         // of the first year, 96 + 58 of the last.
         let mut stacked = Chart::new(ChartKind::StackedColumn);
         stacked.value_axis.reference_lines = vec![reference(ReferenceKind::Maximum, "Top")];
         assert!(
-            texts(&draw(&stacked, 300.0, 200.0, &rough_width, ',', '.'))
+            texts(&draw(&stacked, 300.0, 200.0, &rough_width, &comma()))
                 .contains(&"Top: 154".to_owned())
         );
         assert_eq!(value_axis_values(&stacked), [72.0, 69.0, 123.0, 154.0]);
@@ -3546,7 +3859,7 @@ mod tests {
         let mut bars = Chart::new(ChartKind::Bar);
         bars.value_axis.max = Some(Num(96.0));
         bars.value_axis.reference_lines = vec![reference(ReferenceKind::Maximum, "Maximum")];
-        let d = draw(&bars, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&bars, 300.0, 200.0, &rough_width, &comma());
         let align = d.marks.iter().find_map(|m| match m {
             Mark::Text { text, align, .. } if text == "Maximum: 96" => Some(*align),
             _ => None,
@@ -3562,7 +3875,7 @@ mod tests {
             shown: 1,
             ..Interactive::default()
         });
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         // One bar for each region, of 2008: the name of the data set
         // below, and no other year.
         assert_eq!(d.hits.iter().filter(|h| h.category == Some(1)).count(), 2);
@@ -3598,8 +3911,7 @@ mod tests {
             300.0,
             200.0,
             &rough_width,
-            ',',
-            '.',
+            &comma(),
         );
         assert!(plain.controls.is_none());
 
@@ -3609,7 +3921,7 @@ mod tests {
             name: DataSetName::None,
             shown: 9,
         });
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let controls = d.controls.expect("controls");
         assert_eq!((controls.slider, controls.shown), (None, 3));
         assert!(texts(&d).contains(&"2010".to_owned()));
@@ -3619,14 +3931,14 @@ mod tests {
         // 3D, and kinds that are not interactive, show all.
         chart.three_d = true;
         assert!(
-            draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+            draw(&chart, 300.0, 200.0, &rough_width, &comma())
                 .controls
                 .is_none()
         );
         let mut line = Chart::new(ChartKind::Line);
         line.interactive = Some(Interactive::default());
         assert!(
-            draw(&line, 300.0, 200.0, &rough_width, ',', '.')
+            draw(&line, 300.0, 200.0, &rough_width, &comma())
                 .controls
                 .is_none()
         );
@@ -3636,7 +3948,7 @@ mod tests {
         empty.data.cols.clear();
         empty.data.normalize();
         assert!(
-            draw(&empty, 300.0, 200.0, &rough_width, ',', '.')
+            draw(&empty, 300.0, 200.0, &rough_width, &comma())
                 .controls
                 .is_none()
         );
@@ -3644,7 +3956,7 @@ mod tests {
         // A bubble chart: one bubble a year, as big as among all years.
         let mut bubble = Chart::new(ChartKind::Bubble);
         bubble.interactive = Some(Interactive::default());
-        let d = draw(&bubble, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&bubble, 300.0, 200.0, &rough_width, &comma());
         let hits: Vec<_> = d.hits.iter().filter(|h| h.category.is_some()).collect();
         assert_eq!(hits.len(), 1);
         assert_eq!(hits[0].category, Some(0));
@@ -3653,7 +3965,7 @@ mod tests {
             shown: 2,
             ..Interactive::default()
         });
-        let d = draw(&bubble, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&bubble, 300.0, 200.0, &rough_width, &comma());
         let largest = d.hits.iter().find(|h| h.category.is_some()).unwrap();
         let ratio = hits[0].rect.2 / largest.rect.2;
         assert!((ratio - (30.0f32 / 45.0).sqrt()).abs() < 0.01, "{ratio}");
@@ -3664,7 +3976,7 @@ mod tests {
             shown: 3,
             ..Interactive::default()
         });
-        let controls = draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+        let controls = draw(&chart, 300.0, 200.0, &rough_width, &comma())
             .controls
             .unwrap();
         let slider = controls.slider.unwrap();
@@ -3745,7 +4057,7 @@ mod tests {
         chart.change_text(ChartPart::Legend, |t| t.italic = true);
         chart.change_text(ChartPart::CategoryAxis, |t| t.color = Rgba::rgb(0xff, 0, 0));
         chart.change_text(ChartPart::Series(0), |t| t.bold = true);
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let mark = |name: &str| {
             d.marks
                 .iter()
@@ -3779,7 +4091,7 @@ mod tests {
         // Review of #282: a title of its own not bold is not; the labels
         // of a bigger category axis leave the plot more room below.
         let plot_bottom = |chart: &Chart| {
-            let d = draw(chart, 300.0, 200.0, &rough_width, ',', '.');
+            let d = draw(chart, 300.0, 200.0, &rough_width, &comma());
             d.hits
                 .iter()
                 .filter(|h| h.category.is_some())
@@ -3789,7 +4101,7 @@ mod tests {
         let mut plain = Chart::new(ChartKind::Column);
         plain.title = Some("Vendas".into());
         plain.change_text(ChartPart::Title, |t| t.bold = false);
-        let d = draw(&plain, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&plain, 300.0, 200.0, &rough_width, &comma());
         assert!(
             d.marks
                 .iter()
@@ -3803,7 +4115,7 @@ mod tests {
         let mut scatter = Chart::new(ChartKind::Scatter);
         scatter.x_axis.reference_lines = vec![reference(ReferenceKind::Average, "x")];
         scatter.change_text(ChartPart::CategoryAxis, |t| t.color = Rgba::rgb(0xff, 0, 0));
-        let d = draw(&scatter, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&scatter, 300.0, 200.0, &rough_width, &comma());
         assert!(d.marks.iter().any(|m| matches!(
             m,
             Mark::Text { text, color, .. } if text.starts_with("x:") && *color == Rgba::rgb(0xff, 0, 0)
@@ -3814,7 +4126,7 @@ mod tests {
     fn grf_18_scatter_pairs_and_odd_series() {
         let mut chart = Chart::new(ChartKind::Scatter);
         chart.data.insert_row(2, "Sobra".into());
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         // One pair of four points; the third series has no pair.
         assert_eq!(d.hits.iter().filter(|h| h.category.is_some()).count(), 4);
     }
@@ -3854,7 +4166,7 @@ mod tests {
         // The distances from the center of the points of the first slice,
         // the center being that of the box of all the slices.
         let reach = |chart: &Chart| -> (f32, f32) {
-            let d = draw(chart, 300.0, 300.0, &rough_width, ',', '.');
+            let d = draw(chart, 300.0, 300.0, &rough_width, &comma());
             let (x0, y0, x1, y1) =
                 d.hits
                     .iter()
@@ -3887,7 +4199,7 @@ mod tests {
     fn w141_a_radar_has_a_spoke_for_each_category() {
         let mut chart = Chart::new(ChartKind::Radar);
         chart.legend = false;
-        let d = draw(&chart, 300.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 300.0, &rough_width, &comma());
         // A point for each value of each series, and the names around.
         assert_eq!(d.hits.iter().filter(|h| h.category.is_some()).count(), 8);
         let t = texts(&d);
@@ -3908,7 +4220,7 @@ mod tests {
         };
         assert_eq!(curves(&d), 0);
         chart.radar_circular = true;
-        let round = draw(&chart, 300.0, 300.0, &rough_width, ',', '.');
+        let round = draw(&chart, 300.0, 300.0, &rough_width, &comma());
         assert!(curves(&round) > 0);
     }
 
@@ -3917,7 +4229,7 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Bubble);
         // Sizes 30, 12, 45 and 20; by area the radius goes as the root.
         let radius = |chart: &Chart, c: usize| {
-            let d = draw(chart, 400.0, 300.0, &rough_width, ',', '.');
+            let d = draw(chart, 400.0, 300.0, &rough_width, &comma());
             hit(&d, 0, c).2 / 2.0
         };
         let (small, large) = (radius(&chart, 1), radius(&chart, 2));
@@ -3929,10 +4241,10 @@ mod tests {
         assert!((radius(&chart, 2) - large / 2.0).abs() < 0.05);
         // A negative bubble shows only when asked to, as a ring.
         chart.data.set(2, 0, Some(-30.0));
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         assert!(!d.hits.iter().any(|h| h.category == Some(0)));
         chart.bubble.negative = true;
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         assert!(d.hits.iter().any(|h| h.category == Some(0)));
         // The legend names the series of the y values.
         assert!(texts(&d).contains(&"Região 2".to_string()));
@@ -3946,7 +4258,7 @@ mod tests {
             chart.data.set(2, c, Some(10.0 * c as f64));
         }
         chart.share_x = true;
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         // Two series of four points, each point of a category on the
         // same x.
         assert_eq!(d.hits.iter().filter(|h| h.category.is_some()).count(), 8);
@@ -3984,7 +4296,7 @@ mod tests {
         let axis = Rgba::rgb(0x77, 0x76, 0x7b);
         let grid = Rgba::rgb(0xd0, 0xd0, 0xd0);
         let mut chart = Chart::new(ChartKind::Scatter);
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         // As Pages 15.4 starts: the line of x and not that of y, no tick
         // marks, the least values written.
         let shown = lines(&d, axis, false);
@@ -4000,7 +4312,7 @@ mod tests {
         chart.x_axis.min_label = false;
         chart.x_axis.minor_gridlines = true;
         chart.x_axis.number.prefix = "R$".into();
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         let shown = lines(&d, axis, false);
         // The line of y stands; the ticks of x hang under the plot.
         let (standing, short): (Vec<_>, Vec<_>) =
@@ -4026,10 +4338,10 @@ mod tests {
         };
         let mut chart = Chart::new(ChartKind::Column);
         chart.value_axis.minor_gridlines = true;
-        let one = dashed(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        let one = dashed(&draw(&chart, 400.0, 300.0, &rough_width, &comma()));
         assert!(one > 0);
         chart.value_axis.minor_steps = 3;
-        let three = dashed(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        let three = dashed(&draw(&chart, 400.0, 300.0, &rough_width, &comma()));
         assert_eq!(three, one * 3);
 
         // The lowest a label of the categories sits, and its angle.
@@ -4051,14 +4363,14 @@ mod tests {
                 })
                 .collect()
         };
-        let level = category(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        let level = category(&draw(&chart, 400.0, 300.0, &rough_width, &comma()));
         assert!(
             level
                 .iter()
                 .all(|(_, a, al)| *a == 0.0 && *al == Align::Middle)
         );
         chart.category_axis.label_angle = 45;
-        let turned = category(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        let turned = category(&draw(&chart, 400.0, 300.0, &rough_width, &comma()));
         assert_eq!(turned.len(), level.len());
         // Written up to the right, they end at their category and take
         // more room, so the plot stands higher.
@@ -4069,7 +4381,7 @@ mod tests {
         );
         assert!(turned[0].0 < level[0].0, "{turned:?} {level:?}");
         chart.category_axis.label_angle = -45;
-        let down = category(&draw(&chart, 400.0, 300.0, &rough_width, ',', '.'));
+        let down = category(&draw(&chart, 400.0, 300.0, &rough_width, &comma()));
         assert!(
             down.iter()
                 .all(|(_, a, al)| *a == -45.0 && *al == Align::Start)
@@ -4082,7 +4394,7 @@ mod tests {
         let names = chart.data.cols.clone();
         for angle in [45, 90, -45, -90] {
             chart.category_axis.label_angle = angle;
-            let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+            let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
             let mut seen = 0;
             for m in &d.marks {
                 if let Mark::Text {
@@ -4112,7 +4424,7 @@ mod tests {
 
         // The labels of a value axis turn too, centred on their ticks.
         chart.value_axis.label_angle = 90;
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         assert!(d.marks.iter().any(|m| matches!(
             m,
             Mark::Text { text, angle, align: Align::Middle, .. } if text == "0" && *angle == 90.0
@@ -4135,16 +4447,16 @@ mod tests {
             let mut chart = Chart::new(kind);
             chart.three_d = true;
             let color = chart.style(0).color();
-            let boxes = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            let boxes = draw(&chart, 300.0, 200.0, &rough_width, &comma());
             assert!(!curved(&boxes, color), "{kind:?}");
             chart.scene.bar_shape = BarShape::Cylinder;
-            let round = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            let round = draw(&chart, 300.0, 200.0, &rough_width, &comma());
             assert!(curved(&round, color), "{kind:?}");
             // As many bars to click as before.
             assert_eq!(round.hits.len(), boxes.hits.len());
             // A flat chart keeps its bars.
             chart.three_d = false;
-            let flat = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+            let flat = draw(&chart, 300.0, 200.0, &rough_width, &comma());
             assert!(!curved(&flat, color), "{kind:?}");
         }
     }
@@ -4155,15 +4467,15 @@ mod tests {
         let mut chart = Chart::new(ChartKind::StackedColumn);
         chart.legend = false;
         let (first, second) = (chart.style(0).color(), chart.style(1).color());
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         assert!(!curved(&filled_with(&d, first)[0]));
         chart.corner_radius = 30;
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         assert!(filled_with(&d, first).iter().all(|p| curved(p)));
         assert!(filled_with(&d, second).iter().all(|p| curved(p)));
         // Outside Corners Only rounds the top of the stack alone.
         chart.outside_corners_only = true;
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         assert!(filled_with(&d, first).iter().all(|p| !curved(p)));
         let top = &filled_with(&d, second)[0];
         assert!(curved(top));
@@ -4182,14 +4494,14 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Bubble);
         chart.legend = false;
         let radius = |chart: &Chart| {
-            let d = draw(chart, 400.0, 300.0, &rough_width, ',', '.');
+            let d = draw(chart, 400.0, 300.0, &rough_width, &comma());
             hit(&d, 0, 2).2 / 2.0
         };
         let before = radius(&chart);
         chart.data.set(2, 0, Some(-1000.0));
         assert!((radius(&chart) - before).abs() < 0.01);
         // No bubble spills over the frame of the plot.
-        let d = draw(&chart, 400.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&chart, 400.0, 300.0, &rough_width, &comma());
         for h in &d.hits {
             let (x, y, w, hh) = h.rect;
             assert!(x >= 0.0 && y >= 0.0 && x + w <= 400.0 && y + hh <= 300.0);
@@ -4199,7 +4511,7 @@ mod tests {
         donut.legend = false;
         donut.inner_radius = 90;
         donut.series[0].labels.show = true;
-        let d = draw(&donut, 300.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&donut, 300.0, 300.0, &rough_width, &comma());
         let label = d
             .marks
             .iter()
@@ -4237,7 +4549,7 @@ mod tests {
         column.outside_corners_only = true;
         column.value_axis.min = Some(desk_table::Num(50.0));
         column.data.set(0, 0, Some(30.0));
-        let d = draw(&column, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&column, 300.0, 200.0, &rough_width, &comma());
         let bar = &filled_with(&d, column.style(0).color())[0];
         let pts = points(bar);
         let top = pts.iter().map(|p| p.1).fold(f32::MAX, f32::min);
@@ -4255,7 +4567,7 @@ mod tests {
         let mut radar = Chart::new(ChartKind::Radar);
         radar.legend = false;
         radar.data.set(0, 1, None);
-        let d = draw(&radar, 300.0, 300.0, &rough_width, ',', '.');
+        let d = draw(&radar, 300.0, 300.0, &rough_width, &comma());
         // Only its marks, which are circles, are filled.
         assert!(
             filled_with(&d, radar.style(0).color())
@@ -4269,11 +4581,11 @@ mod tests {
         for kind in [ChartKind::Column, ChartKind::Pie] {
             let mut chart = Chart::new(kind);
             chart.three_d = true;
-            let plain = draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+            let plain = draw(&chart, 300.0, 200.0, &rough_width, &comma())
                 .marks
                 .len();
             chart.scene.bevel = true;
-            let beveled = draw(&chart, 300.0, 200.0, &rough_width, ',', '.')
+            let beveled = draw(&chart, 300.0, 200.0, &rough_width, &comma())
                 .marks
                 .len();
             assert!(beveled > plain, "{kind:?}");
@@ -4313,7 +4625,7 @@ mod tests {
         assert_eq!((chart.series_count(), chart.category_count()), (2, 4));
         chart.series_in_rows = false;
         assert_eq!((chart.series_count(), chart.category_count()), (4, 2));
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         let mut series: Vec<usize> = d.hits.iter().map(|h| h.series).collect();
         series.dedup();
         series.sort_unstable();
@@ -4325,17 +4637,17 @@ mod tests {
     #[test]
     fn grf_05_edited_data_redraws() {
         let mut chart = Chart::new(ChartKind::Column);
-        let before = hit(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'), 0, 0);
+        let before = hit(&draw(&chart, 300.0, 200.0, &rough_width, &comma()), 0, 0);
         chart.data.set(0, 0, Some(90.0));
-        let after = hit(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'), 0, 0);
+        let after = hit(&draw(&chart, 300.0, 200.0, &rough_width, &comma()), 0, 0);
         assert!(after.3 > before.3 * 4.0, "{before:?} {after:?}");
     }
 
     #[test]
     fn grf_09_a_larger_frame_draws_larger() {
         let chart = Chart::new(ChartKind::Column);
-        let small = hit(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'), 1, 3);
-        let large = hit(&draw(&chart, 600.0, 400.0, &rough_width, ',', '.'), 1, 3);
+        let small = hit(&draw(&chart, 300.0, 200.0, &rough_width, &comma()), 1, 3);
+        let large = hit(&draw(&chart, 600.0, 400.0, &rough_width, &comma()), 1, 3);
         assert!(large.2 > small.2 * 1.8 && large.3 > small.3 * 1.8);
     }
 
@@ -4344,7 +4656,7 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Column);
         let red = Rgba::rgb(200, 0, 0);
         chart.series[0].fill = SeriesFill::Color(red);
-        let d = draw(&chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(&chart, 300.0, 200.0, &rough_width, &comma());
         assert!(d.marks.iter().any(|m| matches!(
             m,
             Mark::Shape { fill: Some(SeriesFill::Color(c)), .. } if *c == red
@@ -4359,8 +4671,7 @@ mod tests {
                 300.0,
                 200.0,
                 &rough_width,
-                ',',
-                '.',
+                &comma(),
             ),
             0,
             3,
@@ -4372,8 +4683,7 @@ mod tests {
                 300.0,
                 200.0,
                 &rough_width,
-                ',',
-                '.',
+                &comma(),
             ),
             0,
             3,
@@ -4406,8 +4716,7 @@ mod tests {
             300.0,
             200.0,
             &rough_width,
-            ',',
-            '.',
+            &comma(),
         ));
         assert!(line.0 >= 2, "{line:?}");
         let area = draw(
@@ -4415,8 +4724,7 @@ mod tests {
             300.0,
             200.0,
             &rough_width,
-            ',',
-            '.',
+            &comma(),
         );
         assert!(shapes(&area) >= 2);
     }
@@ -4426,7 +4734,7 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Mixed);
         chart.series[0].kind = SeriesKind::Column;
         chart.series[1].kind = SeriesKind::Line;
-        let (lines, fills) = lines_and_fills(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
+        let (lines, fills) = lines_and_fills(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
         assert!(lines >= 1 && fills >= 4, "{lines} {fills}");
     }
 
@@ -4439,7 +4747,7 @@ mod tests {
     );
 
     fn ruled(chart: &Chart, color: Rgba) -> Vec<Ruled> {
-        let d = draw(chart, 300.0, 200.0, &rough_width, ',', '.');
+        let d = draw(chart, 300.0, 200.0, &rough_width, &comma());
         d.marks
             .into_iter()
             .filter_map(|m| match m {
@@ -4543,6 +4851,7 @@ mod tests {
         // B-123 AC-3. T124.
         let bars = ErrorBars {
             line: look(RED),
+            fit: false,
             ..ErrorBars::new(ErrorAmount::Fixed(Num(5.0)))
         };
         let open = ErrorBars {
@@ -4619,7 +4928,7 @@ mod tests {
             label: "Smooth".into(),
             ..Trendline::new(TrendKind::MovingAverage(2))
         });
-        let written = texts(&draw(&chart, 300.0, 200.0, &rough_width, ',', '.'));
+        let written = texts(&draw(&chart, 300.0, 200.0, &rough_width, &comma()));
         assert!(written.contains(&"Smooth".to_owned()), "{written:?}");
         assert!(
             !written
@@ -4642,7 +4951,7 @@ mod tests {
             style: LineStyle::Dashed,
         });
         let outlined = |chart: &Chart, color: Rgba| {
-            let d = draw(chart, 300.0, 200.0, &rough_width, ',', '.');
+            let d = draw(chart, 300.0, 200.0, &rough_width, &comma());
             let marks = d.marks.into_iter().filter_map(|m| match m {
                 Mark::Shape {
                     path,
@@ -4672,7 +4981,7 @@ mod tests {
     }
 
     fn drawn(chart: &Chart) -> Vec<Mark> {
-        draw(chart, 300.0, 200.0, &rough_width, ',', '.').marks
+        draw(chart, 300.0, 200.0, &rough_width, &comma()).marks
     }
 
     /// The fills and the shadows of the shapes of a chart.
@@ -4787,7 +5096,7 @@ mod tests {
             let expected = if one { (0, vec![each]) } else { (each, vec![]) };
             assert_eq!(own(&chart), expected, "{kind:?}");
             // An error bar has a shadow of its own all the same.
-            if kind.has_bars() && kind.has_error_bars() {
+            if one && kind.has_error_bars() {
                 let count = chart.category_count();
                 chart.series[0].errors = Some(ErrorBars {
                     line: ChartLine {
@@ -4799,5 +5108,353 @@ mod tests {
                 assert_eq!(own(&chart), (count, vec![each]), "{kind:?}");
             }
         }
+    }
+
+    /// The lines of text of a chart as big as `size`, with where each sits.
+    fn written(chart: &Chart, size: (f32, f32)) -> Vec<(String, f32, f32, Align, f32)> {
+        draw(chart, size.0, size.1, &rough_width, &comma())
+            .marks
+            .into_iter()
+            .filter_map(|m| match m {
+                Mark::Text {
+                    text,
+                    x,
+                    y,
+                    align,
+                    angle,
+                    ..
+                } => Some((text, x, y, align, angle)),
+                _ => None,
+            })
+            .collect()
+    }
+
+    fn find(chart: &Chart, text: &str) -> (f32, f32, Align, f32) {
+        let all = written(chart, (400.0, 300.0));
+        let found = all.iter().find(|t| t.0 == text);
+        let (_, x, y, align, angle) = found.unwrap_or_else(|| panic!("{text}: {all:?}"));
+        (*x, *y, *align, *angle)
+    }
+
+    fn style_of(format: Format) -> NumberStyle {
+        NumberStyle {
+            format: Some(format),
+            prefix: "~".into(),
+            suffix: " t".into(),
+        }
+    }
+
+    #[test]
+    fn t122_the_numbers_of_a_chart_have_the_formats_of_cells() {
+        // B-123 AC-12. T122, T121: on the value axis and on the values.
+        let number = |negative| Format::Number {
+            decimals: Some(1),
+            thousands: true,
+            negative,
+        };
+        let percent = Format::Percent {
+            decimals: Some(1),
+            thousands: false,
+            negative: Negative::Minus,
+        };
+        let scientific = Format::Scientific { decimals: Some(1) };
+        let fine = Format::Number {
+            decimals: Some(8),
+            thousands: true,
+            negative: Negative::Minus,
+        };
+        for (format, value, shown) in [
+            (number(Negative::Minus), -1234.0, "-~1.234,0 t"),
+            (number(Negative::Parentheses), -1234.0, "(~1.234,0 t)"),
+            (percent.clone(), 0.5, "~50,0% t"),
+            (scientific, 1234.0, "~1,2E+03 t"),
+            (fine, 0.123_456_789, "~0,12345679 t"),
+        ] {
+            assert_eq!(style_of(format).write(value, &comma()), shown);
+        }
+        assert_eq!(NumberStyle::default().write(-1234.5, &comma()), "-1.234,5");
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.value_axis.number = style_of(number(Negative::Minus));
+        chart.series[0].labels.show = true;
+        chart.series[0].labels.number = style_of(number(Negative::Minus));
+        find(&chart, "~100,0 t");
+        find(&chart, "~17,0 t");
+        // A percentage of parts of a whole is of the whole.
+        let mut chart = Chart::new(ChartKind::StackedColumn);
+        chart.value_axis.scale = Scale::Percent;
+        chart.value_axis.number.format = Some(percent.clone());
+        find(&chart, "100,0%");
+        let mut chart = Chart::new(ChartKind::Pie);
+        chart.series[0].labels.show = true;
+        chart.series[0].labels.number.format = Some(percent);
+        find(&chart, "23,6%");
+    }
+
+    #[test]
+    fn t122_the_numbers_of_an_older_chart_stay_as_they_were() {
+        // B-123 AC-12: and an older Desk still reads those of now.
+        let old = r#"{"decimals":2,"prefix":"$","suffix":"","thousands":false,"parentheses":true}"#;
+        let style: NumberStyle = serde_json::from_str(old).unwrap();
+        assert_eq!(style.write(-1234.5, &comma()), "($1234,50)");
+        let now = serde_json::to_value(&style).unwrap();
+        assert_eq!(now["decimals"], 2);
+        assert_eq!(
+            (&now["thousands"], &now["parentheses"]),
+            (&false.into(), &true.into())
+        );
+        assert_eq!(serde_json::from_value::<NumberStyle>(now).unwrap(), style);
+        let plain =
+            r#"{"decimals":null,"prefix":"","suffix":"","thousands":true,"parentheses":false}"#;
+        let plain: NumberStyle = serde_json::from_str(plain).unwrap();
+        assert_eq!(plain, NumberStyle::default());
+    }
+
+    #[test]
+    fn t123_the_sums_are_past_the_end_of_each_stack() {
+        // B-123 AC-13. T123: with a format, a text and a distance of their own.
+        for kind in ChartKind::ALL {
+            let mut chart = Chart::new(kind);
+            chart.summary = Some(crate::model::SummaryLabels::default());
+            chart.summary.as_mut().unwrap().number.prefix = "= ".into();
+            let sums = |chart: &Chart| {
+                let all = written(chart, (400.0, 300.0));
+                all.into_iter()
+                    .filter(|t| t.0.starts_with("= "))
+                    .collect::<Vec<_>>()
+            };
+            if !kind.is_stacked() {
+                assert!(sums(&chart).is_empty(), "{kind:?}");
+                continue;
+            }
+            let near = sums(&chart);
+            let of_first: f64 = (0..chart.series_count())
+                .filter_map(|s| chart.value(s, 0))
+                .sum();
+            assert_eq!(near.len(), chart.category_count(), "{kind:?}");
+            assert_eq!(near[0].0, format!("= {of_first}"), "{kind:?}");
+            let bars = draw(&chart, 400.0, 300.0, &rough_width, &comma()).hits;
+            let of = |f: fn(&Hit) -> f32| bars.iter().filter(|h| h.category == Some(0)).map(f);
+            if kind == ChartKind::StackedBar {
+                let end = of(|h| h.rect.0 + h.rect.2).fold(0.0, f32::max);
+                assert!((near[0].1 - end - 3.0).abs() < 0.01, "{kind:?}");
+            } else if kind == ChartKind::StackedColumn {
+                let end = of(|h| h.rect.1).fold(f32::MAX, f32::min);
+                assert!((end - near[0].2 - 3.0).abs() < 0.01, "{kind:?}");
+            }
+            // The values of the parts stay clear of them.
+            let mut full = chart.clone();
+            for style in &mut full.series {
+                (style.labels.show, style.labels.number.prefix) = (true, "part ".into());
+            }
+            let sum = sums(&full)[0].clone();
+            let own = written(&full, (400.0, 300.0));
+            for part in own.iter().filter(|t| t.0.starts_with("part ")) {
+                let near = (part.1 - sum.1).abs() < 1.0 && (part.2 - sum.2).abs() < 10.0;
+                assert!(!near, "{kind:?} {part:?} {sum:?}");
+            }
+            // In percent, they still are the sums of the data.
+            chart.value_axis.scale = Scale::Percent;
+            assert_eq!(sums(&chart)[0].0, near[0].0, "{kind:?}");
+            chart.value_axis.scale = Scale::Linear;
+            chart.change_text(ChartPart::Summary, |t| t.bold = true);
+            assert!(chart.text_of(ChartPart::Summary).bold && !chart.text.bold);
+            chart.three_d = true;
+            assert_eq!(sums(&chart).len(), near.len(), "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn t122_a_point_tells_its_series_and_any_of_its_values() {
+        // B-123 AC-14. T122: nine places beside a point.
+        for kind in [ChartKind::Scatter, ChartKind::Bubble] {
+            let mut chart = Chart::new(kind);
+            let ps = chart.point_series()[0];
+            let name = chart.series_name(ps.y).to_owned();
+            let labels = |chart: &mut Chart, change: &dyn Fn(&mut ValueLabels)| {
+                while chart.series.len() <= ps.y {
+                    let next = chart.style(chart.series.len());
+                    chart.series.push(next);
+                }
+                change(&mut chart.series[ps.y].labels);
+            };
+            labels(&mut chart, &|l| {
+                (l.show, l.fit, l.number.suffix) = (true, false, " u".into());
+            });
+            let value = |chart: &Chart, s: usize| format!("{} u", chart.value(s, 0).unwrap());
+            let first = ps.size.unwrap_or(ps.y);
+            let at = |chart: &Chart, s: usize| find(chart, &value(chart, s).replace('.', ","));
+            let middle = at(&chart, first);
+            for (which, s) in [
+                (PointValue::X, ps.x),
+                (PointValue::Y, ps.y),
+                (PointValue::Size, first),
+            ] {
+                labels(&mut chart, &|l| l.value = Some(which));
+                at(&chart, s);
+            }
+            labels(&mut chart, &|l| l.place = Some(PointPlace::Middle));
+            let middle = (middle.0, at(&chart, first).1);
+            for (place, right, down) in [
+                (PointPlace::TopLeft, -1.0, -1.0),
+                (PointPlace::Top, 0.0, -1.0),
+                (PointPlace::TopRight, 1.0, -1.0),
+                (PointPlace::Left, -1.0, 0.0),
+                (PointPlace::Middle, 0.0, 0.0),
+                (PointPlace::Right, 1.0, 0.0),
+                (PointPlace::BottomLeft, -1.0, 1.0),
+                (PointPlace::Bottom, 0.0, 1.0),
+                (PointPlace::BottomRight, 1.0, 1.0),
+            ] {
+                labels(&mut chart, &|l| l.place = Some(place));
+                let (x, y, ..) = at(&chart, first);
+                let way = |v: f32| if v.abs() < 0.01 { 0.0 } else { v.signum() };
+                assert_eq!(
+                    (way(x - middle.0), way(y - middle.1)),
+                    (right, down),
+                    "{kind:?} {place:?}"
+                );
+            }
+            // The name of the series goes over the value, or alone.
+            labels(&mut chart, &|l| l.series_name = true);
+            chart.legend = false;
+            assert!(find(&chart, &name).1 < at(&chart, first).1);
+            labels(&mut chart, &|l| l.show = false);
+            find(&chart, &name);
+        }
+    }
+
+    #[test]
+    fn t124_error_bars_and_trendlines_are_of_charts_in_2d() {
+        // B-123 AC-15. T124: an area has them too, and a stack of areas has
+        // not.
+        for kind in ChartKind::ALL {
+            let mut chart = Chart::new(kind);
+            let y = chart.point_series().first().map_or(0, |ps| ps.y);
+            while chart.series.len() <= y {
+                let next = chart.style(chart.series.len());
+                chart.series.push(next);
+            }
+            chart.series[y].errors = Some(ErrorBars {
+                line: look(RED),
+                fit: false,
+                ..ErrorBars::new(ErrorAmount::Fixed(Num(5.0)))
+            });
+            let mut trend = Trendline::new(TrendKind::Linear);
+            trend.color = Some(TEAL);
+            chart.series[y].trend = Some(trend);
+            let count = |chart: &Chart| (ruled(chart, RED).len(), ruled(chart, TEAL).len());
+            let bars = if kind.has_error_bars() { 4 } else { 0 };
+            let line = usize::from(kind.has_trendlines());
+            assert_eq!(count(&chart), (bars, line), "{kind:?}");
+            if kind.has_3d() {
+                chart.three_d = true;
+                assert_eq!(count(&chart), (0, 0), "{kind:?}");
+                // Nor are there marks at its points.
+                chart.series[y].symbol = Symbol::Diamond;
+                chart.series[y].point_color = Some(TEAL);
+                let marks = filled(&chart);
+                let own = SeriesFill::Color(TEAL);
+                assert!(marks.iter().all(|(fill, _)| *fill != own), "{kind:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn t122_labels_and_error_bars_that_would_cover_others_are_left_out() {
+        // B-123 AC-15. T122, T124: on in a new chart.
+        for kind in [ChartKind::Column, ChartKind::Line, ChartKind::Scatter] {
+            let mut chart = Chart::new(kind);
+            assert!(chart.series.iter().all(|s| s.labels.fit), "{kind:?}");
+            for style in &mut chart.series {
+                style.labels.show = true;
+                style.labels.number.suffix = " tonnes of any of the things of it".into();
+                let errors = ErrorBars::new(ErrorAmount::Fixed(Num(60.0)));
+                assert!(errors.fit);
+                style.errors = Some(ErrorBars {
+                    line: look(RED),
+                    ..errors
+                });
+            }
+            let count = |chart: &Chart| {
+                let shown = written(chart, (200.0, 150.0));
+                let labels = shown.iter().filter(|t| t.0.ends_with("of it")).count();
+                (labels, ruled(chart, RED).len())
+            };
+            let fitted = count(&chart);
+            for style in &mut chart.series {
+                style.labels.fit = false;
+                style.errors.as_mut().unwrap().fit = false;
+            }
+            let all = count(&chart);
+            assert!(
+                fitted.0 >= 1 && fitted.0 < all.0,
+                "{kind:?} {fitted:?} {all:?}"
+            );
+            assert!(
+                fitted.1 >= 1 && fitted.1 <= all.1,
+                "{kind:?} {fitted:?} {all:?}"
+            );
+            assert_eq!(fitted.1 < all.1, kind == ChartKind::Line, "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn t121_the_labels_of_categories_fit_and_the_series_are_named_at_the_foot() {
+        // B-123 AC-16. T121.
+        for (kind, narrow) in [
+            (ChartKind::Column, (110.0, 200.0)),
+            (ChartKind::Bar, (300.0, 50.0)),
+        ] {
+            let mut chart = Chart::new(kind);
+            chart.legend = false;
+            let count = chart.category_count();
+            assert!(chart.category_axis.fit);
+            let names = |chart: &Chart, size: (f32, f32)| {
+                let shown = written(chart, size);
+                (0..count)
+                    .filter(|c| shown.iter().any(|t| t.0 == chart.category_name(*c)))
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(names(&chart, (600.0, 600.0)).len(), count, "{kind:?}");
+            let few = names(&chart, narrow);
+            assert!(few.len() < count && few[0] == 0, "{kind:?} {few:?}");
+            chart.category_axis.last = true;
+            assert_eq!(names(&chart, narrow).last(), Some(&(count - 1)));
+            chart.category_axis.fit = false;
+            assert_eq!(names(&chart, narrow).len(), count, "{kind:?}");
+            // The names of the series are one for each bar.
+            chart.category_axis.series_names = true;
+            let name = chart.series_name(0).to_owned();
+            let named = |chart: &Chart, size| {
+                let shown = written(chart, size);
+                shown
+                    .into_iter()
+                    .filter(|t| t.0 == name)
+                    .map(|t| t.4)
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(named(&chart, (900.0, 400.0)), vec![0.0; count], "{kind:?}");
+            let turned = if kind == ChartKind::Column { 90.0 } else { 0.0 };
+            assert_eq!(
+                named(&chart, (200.0, 200.0)),
+                vec![turned; count],
+                "{kind:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn t121_the_value_axis_in_3d_can_be_at_the_right() {
+        // B-123 AC-17. T121.
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.three_d = true;
+        let left = find(&chart, "100");
+        chart.value_axis.side = AxisSide::Right;
+        let right = find(&chart, "100");
+        assert!(left.0 < 60.0 && left.2 == Align::End, "{left:?}");
+        assert!(right.0 > 340.0 && right.2 == Align::Start, "{right:?}");
+        // A chart in 2D and one of bars have it where it was.
+        chart.three_d = false;
+        assert_eq!(find(&chart, "100").2, Align::End);
     }
 }

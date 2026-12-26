@@ -42,9 +42,29 @@ The fills and the shadows:
 - AC-11. The pictures of a chart come back from its file. When one cannot be read, the
   background goes away and the series takes the colour of a new one.
 
+The labels:
+
+- AC-12. The numbers of a value axis, of the value labels and of the sums have the formats
+  of a cell, or that of the data, between a prefix and a suffix. In a pie, a donut
+  and a stack in percent, the format of percentages is of the part of the whole. The
+  numbers of an older file show as they did, and an older Desk reads those of now.
+- AC-13. A stacked chart can show the sum of each stack past its end, with a format, a
+  text and a distance of its own. The plot leaves room for the sums.
+- AC-14. The label of a point of a scatter or a bubble chart shows its x, its y or its
+  size, and the name of its series. It has nine places. The points of lines, areas and
+  radar charts have the same places, and the points of an area have labels too.
+- AC-15. A value label or an error bar that would cover another can be left out. A new chart
+  does so, and one of an older file shows them all, as before. Error bars are in every
+  chart in 2D but a pie, a donut, a radar and a stack of areas.
+- AC-16. The labels of the categories show at each category, at every few of them, or at
+  as many as have room, with the last one or not. A new chart shows those that have
+  room. The name of its series can be at the foot of each bar.
+- AC-17. The value axis of a chart in 3D is at its left or at its right.
+
 ## Decided on the record
 
-What no guide says is in D-244 for the lines, and in D-245 for the fills and the shadows.
+What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, and
+in D-246 for the labels.
 
 ## Not here
 
