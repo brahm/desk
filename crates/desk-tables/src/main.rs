@@ -111,7 +111,8 @@ const COMMANDS: &[Command] = &[
     Command::menu(
         "win.show-highlighting-rules",
         n_("Show _Highlighting Rules…"),
-    ),
+    )
+    .when(When::Table),
     // What the menus of the bars of a table have with a later phase, as
     // mockups tables/517 to 519 draw them: off until then (D-094).
     Command::menu("win.table-hide-row", n_("Hide Ro_w")),

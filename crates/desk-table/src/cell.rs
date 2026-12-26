@@ -312,7 +312,7 @@ impl<T: CellText> Cell<T> {
         {
             self.content = Content::Formula(parsed.moved(cols, rows).to_string());
         }
-        self.rules = crate::conditional::map_rule_cells(&self.rules, &mut |r| r.moved(cols, rows));
+        self.rules = crate::conditional::moved_rules(&self.rules, cols, rows);
     }
 
     /// An empty cell that looks like this one, as a row added takes the

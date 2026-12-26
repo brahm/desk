@@ -33,13 +33,16 @@ mod words;
 
 pub use cell::{Cell, CellFill, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
-pub use conditional::{Condition, Operand, Rule, RuleStyle};
+pub use conditional::{
+    Condition, DateUnit, FromToday, MOST_UNITS, Operand, Rule, RuleKind, RuleStyle, moved_rules,
+};
 pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};
 pub use eval::{Values, WorkScope, header_range, share_work};
 pub use format::{
     Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
-    Locale, Negative, Place, REGIONS, Shown, TimeStyle, parse_date, parse_input, parse_number,
+    Locale, Negative, Place, REGIONS, Shown, TimeStyle, parse_date, parse_duration, parse_input,
+    parse_number,
 };
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};

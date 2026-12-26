@@ -243,7 +243,7 @@ T086	numbers	Done	C4	SF-51	Table	16	0	0	0	review	The inventory asks for a second
 T087	numbers	Done	C4	SF-51	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full list of currencies
 T088	numbers	Done	C4	SF-51	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Checkbox, slider, stepper, pop-up menu
 T089	numbers	Done	C4	SF-51	Table	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Star rating
-T090	numbers	Started	C4	SF-52	Table	0	0	0	18	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-122).	B-122	Conditional highlighting
+T090	numbers	Done	C4	SF-52	Table	18	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Conditional highlighting
 T092	numbers	Done	C3	SF-45	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Comments on cells
 T093	numbers	Done	C3	SF-43	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links in cells
 T095	numbers	Started	C4	SF-50	Table	1	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122).	B-122	Sort by the column
@@ -403,7 +403,7 @@ S123	keynote	Started	C4	SF-48	Table	51	0	1	27	adjust	The app does not use it yet
 S124	keynote	Done	C4	SF-47	Table	6	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Merge and split cells
 S125	keynote	Done	C4	SF-51	Table	6	0	0	9	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Cell formats
 S126	keynote	Started	C4	SF-53	Table	0	0	1	18	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-161	Formulas and functions 🌐 (in 15)
-S127	keynote	Started	C4	SF-52	Table	4	0	0	5	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-122).	B-122	Conditional highlighting, sort, fill
+S127	keynote	Started	C4	SF-52	Table	7	0	0	2	reusable	The app does not use it yet, so it takes the mark of its function. The rules of the cells are one group of the Cell tab for the three apps (B-122).	B-122	Conditional highlighting, sort, fill
 S128	keynote	Done	C4	SF-46	Table	5	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Table title, lock table, bidi direction
 S129	keynote	Started	C5	SF-55	Chart	0	0	0	6	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types
 S130	keynote	Started	C5	SF-55	Chart	0	0	1	3	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133 B-161	Interactive chart

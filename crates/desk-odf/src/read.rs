@@ -326,6 +326,9 @@ impl Reader {
         };
         let mut properties = self.properties(element);
         properties.table.data_style = element.attr(STYLE, "data-style-name").map(str::to_owned);
+        if family == Family::TableCell {
+            properties.table.maps = crate::table::read_maps(element);
+        }
         Some(Style {
             name: element.attr(STYLE, "name")?.to_owned(),
             display_name: element.attr(STYLE, "display-name").map(str::to_owned),

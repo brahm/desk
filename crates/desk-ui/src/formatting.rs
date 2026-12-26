@@ -979,6 +979,11 @@ impl Inspector {
         }
     }
 
+    /// Puts the keyboard on the rules of the cells, whose tab shows.
+    pub fn show_rules(&self) {
+        self.table.show_rules();
+    }
+
     /// Shows the formatting at the selection.
     pub fn show(&self, format: &Format) {
         *self.shown.borrow_mut() = Some(format.clone());

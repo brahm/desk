@@ -27,6 +27,7 @@ mod cell_areas;
 pub(crate) mod cell_controls;
 mod cell_drag;
 mod cell_links;
+mod cell_rules;
 mod cell_spelling;
 mod cell_typing;
 mod changes;
@@ -203,6 +204,8 @@ struct State {
     surface_comments: Rc<crate::surface_comments::SurfaceComments>,
     /// The slider, the buttons or the menu of the selected cell.
     cell_control: Rc<cell_controls::CellControl>,
+    /// The value of a rule that waits for a click on a cell.
+    pick: Option<cell_rules::Pick>,
     selection: Selection,
     /// The distance from the left of the page that Up and Down keep.
     goal: Option<f64>,
@@ -568,6 +571,7 @@ impl TextEditor {
                 comments_hidden: false,
                 surface_comments: Rc::default(),
                 cell_control: Rc::default(),
+                pick: None,
                 selection: Selection::default(),
                 goal: None,
                 undo: Selections::default(),

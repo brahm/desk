@@ -23,6 +23,8 @@ pub struct Values {
     cols: u32,
     values: Vec<Value>,
     now: f64,
+    /// The day that starts a week, from 0 for Sunday.
+    week_starts: u8,
     /// The rows and columns that each formula fills when it computes an
     /// array: one of each for a formula that gives one value of it.
     arrays: BTreeMap<(u32, u32), (u32, u32)>,
@@ -939,6 +941,7 @@ impl<T: CellText> Table<T> {
                     .map(|v| v.into_inner().unwrap_or_default())
                     .collect(),
                 now,
+                week_starts: locale.week.0,
             };
             return (values, work - work_left);
         }
@@ -985,7 +988,12 @@ impl<T: CellText> Table<T> {
         let refused = std::cell::Cell::new(false);
         let style = conditional::apply(
             &cell.rules,
-            value,
+            &conditional::Tested {
+                value,
+                checkbox: cell.format == Format::Checkbox,
+                now: values.now,
+                week_starts: values.week_starts,
+            },
             &|r: CellRef| match values.get(r.row, r.col) {
                 Value::Text(t) if !spend_on_rules(t.len() as u64) => {
                     refused.set(true);
@@ -993,7 +1001,6 @@ impl<T: CellText> Table<T> {
                 }
                 v => v.clone(),
             },
-            values.now,
         );
         if refused.get() {
             return RuleStyle::default();
@@ -1272,6 +1279,7 @@ mod tests {
         t.type_text(0, 0, &"a".repeat(30_000), &en);
         t.type_text(0, 1, &"a".repeat(30_000), &en);
         let rule = Rule {
+            kind: Default::default(),
             condition: Condition::Equal(Operand::Cell(CellRef::new(0, 0))),
             style: RuleStyle {
                 bold: Some(true),

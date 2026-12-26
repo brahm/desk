@@ -210,7 +210,7 @@ KS-0173	Format	Copy Style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Copy Style (Ctr
 KS-0174	Format	Paste Style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Paste Style (Ctrl+Alt+V), in the context menu and in Search Commands	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
 KS-0175	Format	Copy Animation	-	In	KCMP-12 S142	mapped	S3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0176	Format	Paste Animation	-	In	KCMP-12 S142	mapped	S3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0177	Format	Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0177	Format	Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	Search Commands > Conditional Highlighting…, which opens the Cell tab at the rules	moved	test	-	B-122-look-of-tables AC-10 (D-226). Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0178	Format	Add Link > Slide	Cmd-K	In	KLNK-01 KLNK-04 S202	mapped	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, which starts with a link to a slide (B-169 AC-13)
 KS-0179	Format	Add Link > Webpage	-	In	KLNK-01 KLNK-02 S202	mapped	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	Link To > Webpage of the popover
 KS-0180	Format	Add Link > Email	-	In	KLNK-01 KLNK-03 S202	mapped	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	Link To > Email Message of the popover
@@ -435,7 +435,7 @@ KS-0398	Format: table	Cell: Data Format, with Automatic, Number, Currency, Perce
 KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, star rating, slider, stepper, pop-up menu)	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format, which has no controls on a slide	same	test	-	B-122-cell-formats AC-23 (D-225)
 KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
+KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	Cell tab > Conditional Highlighting, with Add Rule	moved	test	-	B-122-look-of-tables AC-1: the rules stand in the tab, with no pane and no Done, as mockup tables/508 draws them (D-205)
 KS-0403	Format: table	Text: the paragraph style, Style and Layout, Font, the character style, Text Color, five alignment buttons with the automatic one of the cell, indent, vertical alignment, Wrap Text in Cell and Spacing	-	In	KTAB-06 KTXT-07 S125	mapped	C4	Format pane > Text, with a table or cells selected	same	test	-	B-317-text-of-cells AC-13 (D-210)
 KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute; Size; Position; Lock; Group; Rotate is inactive	-	In	KOBJ-04 S110 S122	mapped	C2 C4	The Arrange tab, with Rotate, Flip and Constrain Proportions off	same	test	-	B-124 AC-7
 KS-0405	Format: table	Lock of a table and the direction of a table for a language that runs from right to left	-	In	KGNM-08 KXVI-50 S128	added	C4	Arrange tab > Lock; Table tab > Right to Left	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
@@ -999,7 +999,7 @@ KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-
-KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
+KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	Cell tab > Conditional Highlighting	same	test	-	B-122-look-of-tables AC-1 to AC-9 (D-226)
 KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	Table tab > Right to Left, and the direction of the text of a cell	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4	-	planned	rule	-	-
 KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-

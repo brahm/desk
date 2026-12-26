@@ -338,6 +338,11 @@ fn quoted(sheet: &str) -> String {
     format!("'{}'", sheet.replace('\'', "''"))
 }
 
+/// The address of a cell of a sheet, as `'Sheet 1'.A1`.
+pub(crate) fn address(sheet: &str, row: u32, column: u32) -> String {
+    format!("{}.{}{}", quoted(sheet), column_letters(column), row + 1)
+}
+
 impl NamedRange {
     /// `table:cell-range-address`, as `$'Sheet 1'.$A$1:.$C$5`.
     pub fn address(&self) -> String {
@@ -364,7 +369,7 @@ impl NamedRange {
 
 /// The sheet, row and column of a cell address, as `$'Sheet 1'.$A$1`,
 /// `Sheet1.B2` or `.C5`, which then has the sheet `sheet`.
-fn cell_address(text: &str, sheet: &str) -> Option<(String, u32, u32)> {
+pub(crate) fn cell_address(text: &str, sheet: &str) -> Option<(String, u32, u32)> {
     let text = text.trim();
     let (name, cell) = match text.strip_prefix('$').unwrap_or(text) {
         quoted if quoted.starts_with('\'') => {

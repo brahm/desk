@@ -1820,6 +1820,11 @@ pub const SHARED: &[Command] = &[
     )
     .when(When::ManyColumns),
     Command::menu("win.table-wrap", n_("W_rap Text")).when(When::CellsLook),
+    Command::menu(
+        "win.conditional-highlighting",
+        n_("Conditional _Highlighting…"),
+    )
+    .when(When::Table),
     Command::menu("win.table-reverse", n_("Reverse Table _Direction")).when(When::Table),
     // Table > Select of iWork 16.0. The arrows are those of the spreadsheets
     // of GNOME, and Ctrl+Alt with them changes the workspace.
@@ -2946,6 +2951,7 @@ mod tests {
             "Reject Change" => "reject-change",
             "Remove Highlights and Comments" => "remove-comments",
             "Use Selection for Find" => "use-selection-for-find",
+            "Conditional Highlighting…" => "conditional-highlighting",
             "Make Upper Case" => "make-upper-case",
             "Make Lower Case" => "make-lower-case",
             "Capitalize" => "capitalize",

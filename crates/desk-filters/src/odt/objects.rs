@@ -3202,6 +3202,15 @@ impl Exporter<'_> {
         name
     }
 
+    /// The name of the style of a cell that is the automatic style `name`
+    /// with rules.
+    pub(super) fn cell_style_with(&mut self, name: &str, maps: Vec<odf::CellMap>) -> String {
+        let style = self.automatic.iter().find(|style| style.name == name);
+        let mut properties = style.map_or_else(Default::default, |s| s.properties.clone());
+        properties.table.maps = maps;
+        self.style("Ce", odf::Family::TableCell, None, None, properties)
+    }
+
     /// The name of a gradient like this one, added when there is none
     /// yet.
     fn gradient(&mut self, gradient: odf::Gradient) -> String {

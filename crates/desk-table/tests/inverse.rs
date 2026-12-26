@@ -49,6 +49,7 @@ fn table(fills: &[(u8, u8, Fill)]) -> Table<String> {
             Fill::Rule(row, col, fixed) => {
                 let at = CellRef::parse(&name(*row, *col, *fixed)).unwrap();
                 t.cell_mut(r, c).rules = Arc::from([Rule {
+                    kind: Default::default(),
                     condition: Condition::Greater(Operand::Cell(at)),
                     style: RuleStyle::default(),
                 }]);
@@ -102,6 +103,7 @@ proptest! {
             format!("{}{}", char::from(b'A' + col), row + 1)
         }).unwrap();
         t.cell_mut(model, 0).rules = Arc::from([Rule {
+            kind: Default::default(),
             condition: Condition::Greater(Operand::Cell(target)),
             style: RuleStyle::default(),
         }]);

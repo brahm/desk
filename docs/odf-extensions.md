@@ -707,6 +707,15 @@ document.
   as a list, which LibreOffice shows as a menu, and the range of the
   other numbers. A cell of another program with such a list opens as a
   pop-up menu.
+  The rules of conditional highlighting (T090, D-226) are under `rules` of
+  each cell: `kind`, the values it looks at, `condition` and `style`. In a
+  spreadsheet other programs have them as the `style:map`s of the style of
+  the cell, with a common style named Highlight and a number for each look.
+  The condition is `cell-content()` or `cell-content-is-between()` with a
+  number, or else `is-true-formula()` with the test as a formula. LibreOffice
+  takes the whole look from the first that holds, and dates, lengths of time
+  and true or false for numbers. Desk reads the same conditions back from a
+  file with no JSON, and leaves out those that are none of its tests.
 - Versioning: as for `desk:chart`.
 
 #### `desk:paragraph-style-name`, `desk:text-style-name`

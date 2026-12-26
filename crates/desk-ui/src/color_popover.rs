@@ -128,7 +128,7 @@ fn document_colors(widget: &gtk::Widget) -> Vec<Rgba> {
 }
 
 /// A square that shows a color.
-fn swatch(color: gdk::RGBA, size: i32) -> gtk::DrawingArea {
+pub(crate) fn swatch(color: gdk::RGBA, size: i32) -> gtk::DrawingArea {
     let area = gtk::DrawingArea::builder()
         .content_width(size)
         .content_height(size)
@@ -138,7 +138,7 @@ fn swatch(color: gdk::RGBA, size: i32) -> gtk::DrawingArea {
 }
 
 /// Draws `color` in a swatch, with a thin outline so that white shows.
-fn set_swatch(area: &gtk::DrawingArea, color: gdk::RGBA) {
+pub(crate) fn set_swatch(area: &gtk::DrawingArea, color: gdk::RGBA) {
     area.set_draw_func(move |_, cr, width, height| {
         let (w, h) = (f64::from(width), f64::from(height));
         cr.rectangle(0.5, 0.5, w - 1.0, h - 1.0);
