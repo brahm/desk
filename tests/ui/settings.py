@@ -39,9 +39,9 @@ RULERS = [
 ]
 AUTO = [
     "Correct Spelling Automatically", "Capitalize Words Automatically", "Ignored Words",
-    "Use Smart Quotes and Dashes", "Double Quotes", "Single Quotes",
+    "Use Smart Quotes", "Use Smart Dashes", "Double Quotes", "Single Quotes",
     "Automatically Detect Lists", "Make Links of Web Pages and Emails",
-    "-Make Links of Phone Numbers", "-Apply Link Style", "Superscript Numerical Suffixes",
+    "Make Links of Phone Numbers", "Apply Link Style", "Superscript Numerical Suffixes",
     "Format Fractions Automatically", "Symbol and Text Substitution", "Replacements",
 ]
 

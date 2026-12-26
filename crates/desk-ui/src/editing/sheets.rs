@@ -419,6 +419,7 @@ mod tests {
                 let (_, editor, _) = three_sheets();
                 let change = |p: &mut crate::preferences::Preferences| {
                     p.smart_quotes = on;
+                    p.smart_dashes = on;
                     p.detect_links = on;
                     p.autocorrect.ordinals = on;
                     p.autocorrect.fractions = on;

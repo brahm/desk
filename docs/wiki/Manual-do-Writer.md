@@ -256,7 +256,9 @@ Ligue *Capitular* na aba Estilo para que as primeiras letras de um parágrafo fi
 
 ### Ajudas de digitação
 
-- Aspas e travessões inteligentes. As aspas retas viram as aspas curvas do seu idioma enquanto você digita, e dois hifens viram um travessão. As Preferências definem quais aspas usar.
+- Aspas inteligentes. As aspas retas viram aspas curvas enquanto você digita. Nas Preferências, *Aspas duplas* e *Aspas simples* têm oito estilos cada.
+- Travessões inteligentes. Dois hifens viram um travessão. A chave é separada da chave das aspas.
+- Links. Um endereço da web ou de email vira link quando você digita um espaço depois dele. Ligue *Criar links de números de telefone* para os telefones. Com *Aplicar o estilo de link* ligado, o texto de um link novo recebe o estilo de caractere Link, azul e sublinhado.
 - Frações automáticas. Com *Formatar frações automaticamente* ligado, 1/2 vira ½.
 - Substituição de texto. Uma lista nas Preferências troca o que você digita, como (c) por ©.
 - Caracteres especiais. <kbd>Ctrl</kbd>+<kbd>.</kbd> abre o seletor de emojis e símbolos do GNOME.

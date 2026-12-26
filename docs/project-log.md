@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Show only the styles in use on the Styles page (W079) (#625)
+
+##### What this changes
+
+The Styles page of the sidebar can show only the styles in use, as the drawer of Pages '09 does.
+
+- The button at the foot of the page has Show Only Styles in Use in its menu, with a mark.
+- It leaves the styles that some text of the document has. The text may be in the body, a header, a footer, a note, an object or a caption.
+- A list style that a paragraph style gives is in use too. The styles at the cursor stay in the lists.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- W079 is done and B-265 is closed. This is the last piece of part 7 of C3.
+- D-191 is new.
+
+##### Decisions assumed
+
+D-191: the command is in the menu of the button at the foot of the page. The approved picture of the page draws no control for it, and that menu is not in the picture. No reading or manual at hand shows where the drawer of Pages '09 has it. The page starts with every style, and the choice lasts while the window is open.
+
+##### How it was tested
+
+- `w079_only_the_styles_in_use_show` works on a document with a title, a text box and a list. A style enters the lists with the first text that takes it, and goes with the last.
+- The test of the access keys now reads the menu of that button too, in the 40 languages.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. With the command off, the page lists what it listed.
+
+##### Left undone
+
+Nothing of this row. Where Pages '09 has the command is to read on the Lion virtual machine, when the Mac is free.
+
+##### Records updated
+
+The backlog, the inventory, the decisions, the specification, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Move the samples of the object styles and make one from an image (B-300) (#624)
 
 ##### What this changes

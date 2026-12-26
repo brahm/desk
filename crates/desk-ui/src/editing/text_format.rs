@@ -212,7 +212,7 @@ impl TextEditor {
             // The character after the start of the selection.
             start.offset + 1
         };
-        let (style, mut attrs) = paragraph.format_at(at);
+        let (style, mut attrs) = document.typed_format(paragraph, at);
         if start == end
             && object_text.is_none()
             && let Some(pending) = &state.pending
@@ -513,7 +513,7 @@ impl TextEditor {
     /// dashes for Pages 15.4.
     pub fn convert_quotes(&self) {
         let preferences = crate::preferences::get();
-        let (style, dashes) = (preferences.quotes, preferences.smart_quotes);
+        let (style, dashes) = (preferences.quotes, preferences.smart_dashes);
         let name = "Convert Quotes";
         // Inside a text box with nothing selected, as with a selection:
         // the whole text is that of the body.
@@ -847,13 +847,14 @@ impl TextEditor {
             let first = paragraphs.first()?;
             return first.format_at(usize::from(!first.is_empty())).0;
         }
-        let paragraph = state.editor.document().body().get(start.paragraph)?;
+        let document = state.editor.document();
+        let paragraph = document.body().get(start.paragraph)?;
         let at = if start == end || start.offset >= paragraph.len() {
             start.offset
         } else {
             start.offset + 1
         };
-        paragraph.format_at(at).0
+        document.typed_format(paragraph, at).0
     }
 
     /// Selects every use of a style in the body (STY-09). Returns false

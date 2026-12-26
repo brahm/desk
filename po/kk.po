@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 05:21+0000\n"
+"POT-Creation-Date: 2026-12-25 05:40+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Kazakh\n"
@@ -58,7 +58,7 @@ msgstr "Парақ"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
 #: crates/desk-tables/src/main.rs:166 crates/desk-tables/src/main.rs:176
 #: crates/desk-ui/src/editing/sheets.rs:63
-#: crates/desk-ui/src/editing/tables.rs:310
+#: crates/desk-ui/src/editing/tables.rs:309
 #: crates/desk-ui/src/formatting.rs:482 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:252
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
@@ -182,7 +182,7 @@ msgstr "Атауы"
 #: crates/desk-ui/src/comments_page.rs:755
 #: crates/desk-ui/src/custom_format.rs:270
 #: crates/desk-ui/src/custom_format.rs:304
-#: crates/desk-ui/src/editing/links.rs:227
+#: crates/desk-ui/src/editing/links.rs:327
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
@@ -500,7 +500,7 @@ msgstr ""
 "Жаңа электрондық кестені бастаңыз немесе OpenDocument электрондық кестесін "
 "ашыңыз."
 
-#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1434
+#: crates/desk-tables/src/main.rs:161 crates/desk-ui/src/preferences.rs:1466
 #: crates/desk-ui/src/templates.rs:231 crates/desk-ui/src/window/slides.rs:410
 msgid "Blank"
 msgstr "Бос"
@@ -854,7 +854,7 @@ msgid "Moves with the text, as a character"
 msgstr "Мәтінмен бірге таңба ретінде жылжиды"
 
 #: crates/desk-ui/src/arrange_pane.rs:371 crates/desk-ui/src/format_pane.rs:50
-#: crates/desk-ui/src/preferences.rs:1088 crates/desk-ui/src/table_pane.rs:28
+#: crates/desk-ui/src/preferences.rs:1105 crates/desk-ui/src/table_pane.rs:28
 #: crates/desk-ui/src/table_pane.rs:352
 msgid "Automatic"
 msgstr "Автоматты"
@@ -1646,7 +1646,7 @@ msgstr "Курсив"
 
 #: crates/desk-ui/src/chart_pane.rs:416
 #: crates/desk-ui/src/object_text_pane.rs:99
-#: crates/desk-ui/src/preferences.rs:1535 crates/desk-ui/src/table_pane.rs:340
+#: crates/desk-ui/src/preferences.rs:1567 crates/desk-ui/src/table_pane.rs:340
 msgid "Font"
 msgstr "Қаріп"
 
@@ -2080,7 +2080,7 @@ msgstr "Келесі не алдыңғы құжат"
 msgid "First to ninth document"
 msgstr "Біріншіден тоғызыншыға дейінгі құжат"
 
-#: crates/desk-ui/src/commands.rs:687 crates/desk-ui/src/preferences.rs:940
+#: crates/desk-ui/src/commands.rs:687 crates/desk-ui/src/preferences.rs:957
 msgid "Preferences"
 msgstr "Баптаулар"
 
@@ -4017,7 +4017,7 @@ msgid ","
 msgstr " "
 
 #: crates/desk-ui/src/document_controls.rs:136
-#: crates/desk-ui/src/preferences.rs:1668
+#: crates/desk-ui/src/preferences.rs:1700
 msgid "{n} word"
 msgid_plural "{n} words"
 msgstr[0] "{n} сөз"
@@ -4061,7 +4061,7 @@ msgid "Note"
 msgstr "Ескертпе"
 
 #: crates/desk-ui/src/document_controls.rs:156
-#: crates/desk-ui/src/editing/links.rs:638 crates/desk-ui/src/links.rs:103
+#: crates/desk-ui/src/editing/links.rs:741 crates/desk-ui/src/links.rs:103
 #: crates/desk-ui/src/links_pane.rs:581 crates/desk-ui/src/links_pane.rs:679
 #: crates/desk-ui/src/shape_library.rs:737
 msgid "Bookmark"
@@ -4198,7 +4198,7 @@ msgstr "Сызу құралдары"
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
 #: crates/desk-ui/src/effects.rs:215 crates/desk-ui/src/effects.rs:225
 #: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:740
-#: crates/desk-ui/src/preferences.rs:1231
+#: crates/desk-ui/src/preferences.rs:1248
 msgid "Color"
 msgstr "Түс"
 
@@ -4406,19 +4406,19 @@ msgstr "«{name}» кестесі, {cell} ұяшығы"
 msgid "Add Images"
 msgstr "Суреттер қосу"
 
-#: crates/desk-ui/src/editing/links.rs:161
+#: crates/desk-ui/src/editing/links.rs:261
 msgid "Goes to {place}"
 msgstr "Мұнда өтеді: {place}"
 
-#: crates/desk-ui/src/editing/links.rs:224
+#: crates/desk-ui/src/editing/links.rs:324
 msgid "Open This Link?"
 msgstr "Бұл сілтемені ашу керек пе?"
 
-#: crates/desk-ui/src/editing/links.rs:228 crates/desk-ui/src/password.rs:73
+#: crates/desk-ui/src/editing/links.rs:328 crates/desk-ui/src/password.rs:73
 msgid "_Open"
 msgstr "Аш_у"
 
-#: crates/desk-ui/src/editing/links.rs:233
+#: crates/desk-ui/src/editing/links.rs:333
 msgid ""
 "{link}\n"
 "\n"
@@ -4432,19 +4432,19 @@ msgstr ""
 "алдымен сұрай алады не ешқашан ашпайды. Басқа құжаттарға сілтемелер әрқашан "
 "ашылады. Мұны Баптауларда өзгертуге болады."
 
-#: crates/desk-ui/src/editing/links.rs:235
+#: crates/desk-ui/src/editing/links.rs:335
 msgid "Open Links to the Web?"
 msgstr "Интернетке сілтемелерді ашу керек пе?"
 
-#: crates/desk-ui/src/editing/links.rs:236
+#: crates/desk-ui/src/editing/links.rs:336
 msgid "_Never Open"
 msgstr "_Ешқашан ашпау"
 
-#: crates/desk-ui/src/editing/links.rs:237
+#: crates/desk-ui/src/editing/links.rs:337
 msgid "_Ask First"
 msgstr "_Алдымен сұрау"
 
-#: crates/desk-ui/src/editing/links.rs:238
+#: crates/desk-ui/src/editing/links.rs:338
 msgid "Open at _Once"
 msgstr "Б_ірден ашу"
 
@@ -4522,16 +4522,16 @@ msgstr "Ұяшықты өзгерткен: %s"
 msgid "Table Style {number}"
 msgstr "{number}-кесте стилі"
 
-#: crates/desk-ui/src/editing/tables.rs:388
+#: crates/desk-ui/src/editing/tables.rs:387
 msgid "Region"
 msgstr "Аймақ"
 
-#: crates/desk-ui/src/editing/tables.rs:798
+#: crates/desk-ui/src/editing/tables.rs:797
 #, c-format
 msgid "%d cells selected"
 msgstr "%d ұяшық белгіленді"
 
-#: crates/desk-ui/src/editing/tables.rs:814
+#: crates/desk-ui/src/editing/tables.rs:813
 #, c-format
 msgid "%d objects selected"
 msgstr "%d нысан белгіленді"
@@ -5527,7 +5527,7 @@ msgstr "Жинақ"
 msgid "Typeface"
 msgstr "Қаріп нұсқасы"
 
-#: crates/desk-ui/src/fonts.rs:447 crates/desk-ui/src/preferences.rs:1539
+#: crates/desk-ui/src/fonts.rs:447 crates/desk-ui/src/preferences.rs:1571
 #: crates/desk-ui/src/undo_names.rs:224
 msgid "Font Size"
 msgstr "Қаріп өлшемі"
@@ -7386,7 +7386,7 @@ msgstr "Оңтайландыру"
 msgid "Optimize for Phones and Tablets"
 msgstr "Телефондар мен планшеттерге оңтайландыру"
 
-#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1147
+#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1164
 msgid "Playing"
 msgstr "Ойнату"
 
@@ -8065,7 +8065,7 @@ msgstr "см"
 msgid "in"
 msgstr "дюйм"
 
-#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1111
+#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1128
 #: crates/desk-ui/src/rows/pane.rs:61
 msgid "pt"
 msgstr "pt"
@@ -8086,332 +8086,336 @@ msgstr "Бірден ашу"
 msgid "Never Open"
 msgstr "Ешқашан ашпау"
 
-#: crates/desk-ui/src/preferences.rs:961
+#: crates/desk-ui/src/preferences.rs:978
 msgid "General"
 msgstr "Жалпы"
 
-#: crates/desk-ui/src/preferences.rs:966
+#: crates/desk-ui/src/preferences.rs:983
 msgid "For New Documents"
 msgstr "Жаңа құжаттар үшін"
 
-#: crates/desk-ui/src/preferences.rs:967
+#: crates/desk-ui/src/preferences.rs:984
 msgid "For New Spreadsheets"
 msgstr "Жаңа электрондық кестелер үшін"
 
-#: crates/desk-ui/src/preferences.rs:968
+#: crates/desk-ui/src/preferences.rs:985
 msgid "For New Presentations"
 msgstr "Жаңа презентациялар үшін"
 
-#: crates/desk-ui/src/preferences.rs:980
+#: crates/desk-ui/src/preferences.rs:997
 msgid "Editing"
 msgstr "Түзету"
 
-#: crates/desk-ui/src/preferences.rs:982
+#: crates/desk-ui/src/preferences.rs:999
 msgid "Show Size and Position When Moving Objects"
 msgstr "Нысанды жылжытқанда өлшемі мен орнын көрсету"
 
-#: crates/desk-ui/src/preferences.rs:988
+#: crates/desk-ui/src/preferences.rs:1005
 msgid "Curves Default to Bézier"
 msgstr "Қисықтар бастапқыда Безье түрінде"
 
-#: crates/desk-ui/src/preferences.rs:995
+#: crates/desk-ui/src/preferences.rs:1012
 msgid "Show Word Count"
 msgstr "Сөздер санын көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1003
+#: crates/desk-ui/src/preferences.rs:1020
 msgid "Use Header Names as Labels"
 msgstr "Тақырып атауларын белгі ретінде қолдану"
 
-#: crates/desk-ui/src/preferences.rs:1007
+#: crates/desk-ui/src/preferences.rs:1024
 msgid "Show Suggestions When Editing Cells"
 msgstr "Ұяшықтарды түзету кезінде ұсыныстарды көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1011
+#: crates/desk-ui/src/preferences.rs:1028
 msgid "Scale Placed Images to Fit on Slide"
 msgstr "Қойылған суреттерді слайдқа сыйғызу"
 
-#: crates/desk-ui/src/preferences.rs:1019
+#: crates/desk-ui/src/preferences.rs:1036
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr "Слайд қосу кезінде макеттерді көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1023
+#: crates/desk-ui/src/preferences.rs:1040
 msgid "Move Objects Aside as Tables Grow"
 msgstr "Кесте ұлғайғанда нысандарды ығыстыру"
 
-#: crates/desk-ui/src/preferences.rs:1024
+#: crates/desk-ui/src/preferences.rs:1041
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr ""
 "Кестеге қосылған жолдар мен бағандар жанындағы және астындағы нысандарды "
 "итереді"
 
-#: crates/desk-ui/src/preferences.rs:1030
+#: crates/desk-ui/src/preferences.rs:1047
 msgid "Optimize Movies and Sounds"
 msgstr "Фильмдер мен дыбыстарды оңтайландыру"
 
-#: crates/desk-ui/src/preferences.rs:1031
+#: crates/desk-ui/src/preferences.rs:1048
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr ""
 "Кірістірілгенде оларды телефондар мен планшеттер ойнататындай кішірейтеді"
 
-#: crates/desk-ui/src/preferences.rs:1039 crates/desk-ui/src/window.rs:4489
+#: crates/desk-ui/src/preferences.rs:1056 crates/desk-ui/src/window.rs:4489
 msgid "View"
 msgstr "Көрініс"
 
-#: crates/desk-ui/src/preferences.rs:1043
+#: crates/desk-ui/src/preferences.rs:1060
 msgid "Invisibles"
 msgstr "Көрінбейтін таңбалар"
 
-#: crates/desk-ui/src/preferences.rs:1051
+#: crates/desk-ui/src/preferences.rs:1068
 msgid "Open New Documents in Screen View"
 msgstr "Жаңа құжаттарды экран көрінісінде ашу"
 
-#: crates/desk-ui/src/preferences.rs:1052
+#: crates/desk-ui/src/preferences.rs:1069
 msgid "The text flows to the width of the window, without pages"
 msgstr "Мәтін беттерсіз, терезе еніне қарай ағады"
 
-#: crates/desk-ui/src/preferences.rs:1058
+#: crates/desk-ui/src/preferences.rs:1075
 msgid "Show Document Warnings"
 msgstr "Құжат ескертулерін көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1059
+#: crates/desk-ui/src/preferences.rs:1076
 msgid "When a document opens with problems"
 msgstr "Құжат ақаулармен ашылғанда"
 
-#: crates/desk-ui/src/preferences.rs:1065
+#: crates/desk-ui/src/preferences.rs:1082
 msgid "Include Preview in Document"
 msgstr "Құжатқа алдын ала көріністі қосу"
 
-#: crates/desk-ui/src/preferences.rs:1066
+#: crates/desk-ui/src/preferences.rs:1083
 msgid "A picture of the first page, which file managers show"
 msgstr "Файл басқарушылары көрсететін бірінші беттің суреті"
 
-#: crates/desk-ui/src/preferences.rs:1094
+#: crates/desk-ui/src/preferences.rs:1111
 msgid "Default Zoom"
 msgstr "Әдепкі масштаб"
 
-#: crates/desk-ui/src/preferences.rs:1113
+#: crates/desk-ui/src/preferences.rs:1130
 msgid "Text Size"
 msgstr "Мәтін өлшемі"
 
-#: crates/desk-ui/src/preferences.rs:1143
+#: crates/desk-ui/src/preferences.rs:1160
 msgid "Slideshow"
 msgstr "Слайдшоу"
 
-#: crates/desk-ui/src/preferences.rs:1148
+#: crates/desk-ui/src/preferences.rs:1165
 msgid "Scale Slideshow to Fit the Display"
 msgstr "Слайдшоуды экранға сыйдыру"
 
-#: crates/desk-ui/src/preferences.rs:1149
+#: crates/desk-ui/src/preferences.rs:1166
 msgid "Play Movies and Sounds Across Slides"
 msgstr "Фильмдер мен дыбыстарды бірнеше слайдта ойнату"
 
-#: crates/desk-ui/src/preferences.rs:1151
+#: crates/desk-ui/src/preferences.rs:1168
 msgid "Show the Pointer Only on a Link or a Movie"
 msgstr "Курсорды тек сілтеме не фильм үстінде көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1155
+#: crates/desk-ui/src/preferences.rs:1172
 msgid "Pointer"
 msgstr "Курсор"
 
-#: crates/desk-ui/src/preferences.rs:1156
+#: crates/desk-ui/src/preferences.rs:1173
 msgid "Always Show"
 msgstr "Әрқашан көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1156
+#: crates/desk-ui/src/preferences.rs:1173
 msgid "Hide When Idle"
 msgstr "Әрекетсіздік кезінде жасыру"
 
-#: crates/desk-ui/src/preferences.rs:1160
+#: crates/desk-ui/src/preferences.rs:1177
 msgid "Exiting"
 msgstr "Шығу"
 
-#: crates/desk-ui/src/preferences.rs:1161
+#: crates/desk-ui/src/preferences.rs:1178
 msgid "Require a Password to Exit"
 msgstr "Шығу үшін парольді талап ету"
 
-#: crates/desk-ui/src/preferences.rs:1162
+#: crates/desk-ui/src/preferences.rs:1179
 msgid "Exit After the Last Slide"
 msgstr "Соңғы слайдтан кейін шығу"
 
-#: crates/desk-ui/src/preferences.rs:1164
+#: crates/desk-ui/src/preferences.rs:1181
 msgid "Presenter Display"
 msgstr "Баяндамашы дисплейі"
 
-#: crates/desk-ui/src/preferences.rs:1166
+#: crates/desk-ui/src/preferences.rs:1183
 msgid "Show On"
 msgstr "Көрсету орны"
 
-#: crates/desk-ui/src/preferences.rs:1167
+#: crates/desk-ui/src/preferences.rs:1184
 msgid "Second Display"
 msgstr "Екінші экран"
 
-#: crates/desk-ui/src/preferences.rs:1167
+#: crates/desk-ui/src/preferences.rs:1184
 msgid "This Display"
 msgstr "Осы экран"
 
-#: crates/desk-ui/src/preferences.rs:1170
+#: crates/desk-ui/src/preferences.rs:1187
 msgid "Show the Presenter Notes"
 msgstr "Баяндамашы жазбаларын көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1179
+#: crates/desk-ui/src/preferences.rs:1196
 msgid "Rulers"
 msgstr "Сызғыштар"
 
-#: crates/desk-ui/src/preferences.rs:1184
+#: crates/desk-ui/src/preferences.rs:1201
 msgid "Ruler Units"
 msgstr "Сызғыш бірліктері"
 
-#: crates/desk-ui/src/preferences.rs:1206
+#: crates/desk-ui/src/preferences.rs:1223
 msgid "Units"
 msgstr "Бірліктер"
 
-#: crates/desk-ui/src/preferences.rs:1209
+#: crates/desk-ui/src/preferences.rs:1226
 msgid "Show Units as Percentage"
 msgstr "Бірліктерді пайызбен көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1215
+#: crates/desk-ui/src/preferences.rs:1232
 msgid "Place Origin at Center of Ruler"
 msgstr "Санақ басын сызғыш ортасына қою"
 
-#: crates/desk-ui/src/preferences.rs:1222
+#: crates/desk-ui/src/preferences.rs:1239
 msgid "Show Vertical Ruler"
 msgstr "Тік сызғышты көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1229
+#: crates/desk-ui/src/preferences.rs:1246
 msgid "Alignment Guides"
 msgstr "Туралау сызықтары"
 
-#: crates/desk-ui/src/preferences.rs:1238
+#: crates/desk-ui/src/preferences.rs:1255
 msgid "Page Template Guides"
 msgstr "Бет үлгісінің сызықтары"
 
-#: crates/desk-ui/src/preferences.rs:1245
+#: crates/desk-ui/src/preferences.rs:1262
 msgid "Show Guides at Object Center"
 msgstr "Нысан ортасындағы сызықтарды көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1251
+#: crates/desk-ui/src/preferences.rs:1268
 msgid "Show Guides at Object Edges"
 msgstr "Нысан шеттеріндегі сызықтарды көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1257
+#: crates/desk-ui/src/preferences.rs:1274
 msgid "Show Guides for Relative Sizing"
 msgstr "Салыстырмалы өлшем сызықтарын көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1263
+#: crates/desk-ui/src/preferences.rs:1280
 msgid "Show Guides for Relative Spacing"
 msgstr "Салыстырмалы аралық сызықтарын көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1279
+#: crates/desk-ui/src/preferences.rs:1296
 msgid "Auto-Correction"
 msgstr "Автотүзету"
 
-#: crates/desk-ui/src/preferences.rs:1283
+#: crates/desk-ui/src/preferences.rs:1300
 msgid "Spelling"
 msgstr "Емле"
 
-#: crates/desk-ui/src/preferences.rs:1285
+#: crates/desk-ui/src/preferences.rs:1302
 msgid "Correct Spelling Automatically"
 msgstr "Емлені автоматты түрде түзету"
 
-#: crates/desk-ui/src/preferences.rs:1291
+#: crates/desk-ui/src/preferences.rs:1308
 msgid "Capitalize Words Automatically"
 msgstr "Бас әріптерді автоматты түрде қою"
 
-#: crates/desk-ui/src/preferences.rs:1298
+#: crates/desk-ui/src/preferences.rs:1315
 msgid "Formatting"
 msgstr "Пішімдеу"
 
-#: crates/desk-ui/src/preferences.rs:1300
-msgid "Use Smart Quotes and Dashes"
-msgstr "Ақылды тырнақшалар мен сызықшалар"
+#: crates/desk-ui/src/preferences.rs:1317
+msgid "Use Smart Quotes"
+msgstr "Ақылды тырнақшалар"
 
-#: crates/desk-ui/src/preferences.rs:1306
+#: crates/desk-ui/src/preferences.rs:1323
+msgid "Use Smart Dashes"
+msgstr "Ақылды сызықшалар"
+
+#: crates/desk-ui/src/preferences.rs:1329
 msgid "Double Quotes"
 msgstr "Қос тырнақшалар"
 
-#: crates/desk-ui/src/preferences.rs:1312
+#: crates/desk-ui/src/preferences.rs:1335
 msgid "Single Quotes"
 msgstr "Жалқы тырнақшалар"
 
-#: crates/desk-ui/src/preferences.rs:1318
+#: crates/desk-ui/src/preferences.rs:1341
 msgid "Automatically Detect Lists"
 msgstr "Тізімдерді автоматты анықтау"
 
-#: crates/desk-ui/src/preferences.rs:1324
+#: crates/desk-ui/src/preferences.rs:1347
 msgid "Make Links of Web Pages and Emails"
 msgstr "Веб-беттер мен эл. пошталардан сілтеме жасау"
 
-#: crates/desk-ui/src/preferences.rs:1330
+#: crates/desk-ui/src/preferences.rs:1353
 msgid "Make Links of Phone Numbers"
 msgstr "Телефон нөмірлерінен сілтеме жасау"
 
-#: crates/desk-ui/src/preferences.rs:1331
+#: crates/desk-ui/src/preferences.rs:1359
 msgid "Apply Link Style"
 msgstr "Сілтеме стилін іске асыру"
 
-#: crates/desk-ui/src/preferences.rs:1333
+#: crates/desk-ui/src/preferences.rs:1365
 msgid "Superscript Numerical Suffixes"
 msgstr "Реттік жалғауларды жоғарғы индекспен"
 
-#: crates/desk-ui/src/preferences.rs:1339
+#: crates/desk-ui/src/preferences.rs:1371
 msgid "Format Fractions Automatically"
 msgstr "Бөлшектерді автоматты пішімдеу"
 
-#: crates/desk-ui/src/preferences.rs:1340
+#: crates/desk-ui/src/preferences.rs:1372
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "Ондай таңба бар болса, 1/2 ½ болады"
 
-#: crates/desk-ui/src/preferences.rs:1345
+#: crates/desk-ui/src/preferences.rs:1377
 msgid "Replacement"
 msgstr "Алмастыру"
 
-#: crates/desk-ui/src/preferences.rs:1347
+#: crates/desk-ui/src/preferences.rs:1379
 msgid "Symbol and Text Substitution"
 msgstr "Таңба мен мәтінді алмастыру"
 
-#: crates/desk-ui/src/preferences.rs:1372 crates/desk-ui/src/properties.rs:101
+#: crates/desk-ui/src/preferences.rs:1404 crates/desk-ui/src/properties.rs:101
 msgid "Author"
 msgstr "Автор"
 
-#: crates/desk-ui/src/preferences.rs:1394
+#: crates/desk-ui/src/preferences.rs:1426
 msgid "Comments and Changes"
 msgstr "Түсіндірмелер мен өзгерістер"
 
-#: crates/desk-ui/src/preferences.rs:1411
+#: crates/desk-ui/src/preferences.rs:1443
 msgid "When Creating One"
 msgstr "Жасау кезінде"
 
-#: crates/desk-ui/src/preferences.rs:1413 crates/desk-ui/src/templates.rs:189
+#: crates/desk-ui/src/preferences.rs:1445 crates/desk-ui/src/templates.rs:189
 msgid "Show the Template Chooser"
 msgstr "Үлгі таңдағышты көрсету"
 
-#: crates/desk-ui/src/preferences.rs:1414
+#: crates/desk-ui/src/preferences.rs:1446
 msgid "Use a Template"
 msgstr "Үлгіні таңдау"
 
-#: crates/desk-ui/src/preferences.rs:1419
-#: crates/desk-ui/src/preferences.rs:1458
+#: crates/desk-ui/src/preferences.rs:1451
+#: crates/desk-ui/src/preferences.rs:1490
 msgid "Template"
 msgstr "Үлгі"
 
-#: crates/desk-ui/src/preferences.rs:1512
+#: crates/desk-ui/src/preferences.rs:1544
 msgid "Default Font"
 msgstr "Әдепкі қаріп"
 
-#: crates/desk-ui/src/preferences.rs:1513
+#: crates/desk-ui/src/preferences.rs:1545
 msgid "Of new documents from the Blank templates"
 msgstr "Бос үлгілерден жасалған жаңа құжаттардың"
 
-#: crates/desk-ui/src/preferences.rs:1558
+#: crates/desk-ui/src/preferences.rs:1590
 msgid "Choose at the First Link"
 msgstr "Бірінші сілтемеде таңдау"
 
-#: crates/desk-ui/src/preferences.rs:1561
+#: crates/desk-ui/src/preferences.rs:1593
 msgid "Links to the Web"
 msgstr "Интернетке сілтемелер"
 
-#: crates/desk-ui/src/preferences.rs:1563
+#: crates/desk-ui/src/preferences.rs:1595
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
@@ -8419,28 +8423,28 @@ msgstr ""
 "Құжаттағы сілтемені шерткенде не болады. Басқа құжаттарға сілтемелер әрқашан "
 "ашылады"
 
-#: crates/desk-ui/src/preferences.rs:1617
-#: crates/desk-ui/src/preferences.rs:1642
+#: crates/desk-ui/src/preferences.rs:1649
+#: crates/desk-ui/src/preferences.rs:1674
 msgid "Replacements"
 msgstr "Алмастырулар"
 
-#: crates/desk-ui/src/preferences.rs:1660
-#: crates/desk-ui/src/preferences.rs:1680
+#: crates/desk-ui/src/preferences.rs:1692
+#: crates/desk-ui/src/preferences.rs:1712
 msgid "Ignored Words"
 msgstr "Елемейтін сөздер"
 
-#: crates/desk-ui/src/preferences.rs:1718
-#: crates/desk-ui/src/preferences.rs:1722
-#: crates/desk-ui/src/preferences.rs:1782
-#: crates/desk-ui/src/preferences.rs:1786
+#: crates/desk-ui/src/preferences.rs:1750
+#: crates/desk-ui/src/preferences.rs:1754
+#: crates/desk-ui/src/preferences.rs:1814
+#: crates/desk-ui/src/preferences.rs:1818
 msgid "Remove"
 msgstr "Алып тастау"
 
-#: crates/desk-ui/src/preferences.rs:1733
+#: crates/desk-ui/src/preferences.rs:1765
 msgid "Add a Word"
 msgstr "Сөз қосу"
 
-#: crates/desk-ui/src/preferences.rs:1801
+#: crates/desk-ui/src/preferences.rs:1833
 msgid "Add: text, a space and its replacement"
 msgstr "Қосу: мәтін, бос орын және оның орнына қойылатыны"
 

@@ -249,11 +249,15 @@ impl Edit {
                 continue;
             }
             let paragraph = self.doc.paragraph(position.paragraph)?;
-            let (mut style, mut attrs) = paragraph.format_at(position.offset);
+            let (mut style, mut attrs) = self.doc.typed_format(paragraph, position.offset);
             if let Some((like, look)) = look {
                 let bound = attrs.text_bound();
                 (style, attrs) = (*like, look.without_field());
                 attrs.merge(&bound);
+                // Text typed over a whole link is no link.
+                if look.link.is_some() && attrs.link.is_none() && self.doc.is_link_style(style) {
+                    style = None;
+                }
             }
             // Tracked, the text is added in an insertion (W148).
             if self.tracking() {
@@ -673,14 +677,21 @@ impl Edit {
     }
 
     /// Links the text between two positions to a place, or takes its
-    /// link away (EST-25).
+    /// link away (EST-25), and with it the look of a link.
     pub fn set_link(
         &mut self,
         start: Position,
         end: Position,
         link: Option<Arc<str>>,
     ) -> Result<(), ModelError> {
-        self.map_runs(start, end, |run| run.attrs.link = link.clone().map(Some))
+        let looks = self.doc.link_styles();
+        self.map_runs(start, end, |run| {
+            let look = run.style.is_some_and(|style| looks.contains(&style));
+            if link.is_none() && run.attrs.link.is_some() && look {
+                run.style = None;
+            }
+            run.attrs.link = link.clone().map(Some);
+        })
     }
 
     /// Puts a reading over the text between two positions, its phonetic

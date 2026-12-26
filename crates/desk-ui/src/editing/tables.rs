@@ -114,7 +114,7 @@ pub(crate) fn correct_in_cell(
         out.push(preferences.quotes.smart_quote(before, typed));
         return Some(out);
     }
-    if preferences.smart_quotes && desk_model::smart_dash(before, typed) {
+    if preferences.smart_dashes && desk_model::smart_dash(before, typed) {
         let mut out = before[..before.len() - 1].to_owned();
         out.push('\u{2014}');
         return Some(out);
@@ -133,12 +133,11 @@ pub(crate) fn correct_in_cell(
 }
 
 /// Where a cell goes when all that was typed in it is an email or web
-/// address, which becomes a link as in the text (TXT-07).
+/// address, or a phone number, which becomes a link as in the text (TXT-07,
+/// NS-0663).
 fn typed_link(text: &str) -> Option<Arc<str>> {
     let text = text.trim();
-    let (range, link) = crate::preferences::get()
-        .detect_links
-        .then(|| super::links::typed_address(text))??;
+    let (range, link) = super::links::typed_link(text, &crate::preferences::get())?;
     (range == (0..text.len())).then(|| link.into())
 }
 

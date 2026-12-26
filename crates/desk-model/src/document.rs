@@ -11,6 +11,7 @@ use crate::comment::{Comment, Comments};
 use crate::error::ModelError;
 use crate::header::HeadersFooters;
 use crate::id::{IdAllocator, NodeId};
+use crate::link_style::{LINK_STYLE, link_look};
 use crate::list::ListStyle;
 use crate::note::{Note, NoteSettings, Notes};
 use crate::object::{Object, Objects};
@@ -672,7 +673,7 @@ impl Document {
         let ready = [
             ("Emphasis", CharAttrs { weight: bold, ..plain() }),
             ("Italic", CharAttrs { italic: Some(true), ..plain() }),
-            ("Link", CharAttrs { underline: line, color: color(28, 113, 216), ..plain() }),
+            (LINK_STYLE, link_look()),
             ("Red Bold", CharAttrs { weight: bold, color: color(192, 28, 40), ..plain() }),
             ("Strikethrough", CharAttrs { strikethrough: line, ..plain() }),
             ("Underline", CharAttrs { underline: line, ..plain() }),

@@ -1650,6 +1650,12 @@ fn t154_s202_the_text_of_a_link_changes_on_every_surface() {
                 assert_eq!(whole(), format!("See the {changed} here"), "on a {surface}");
                 assert_eq!(editor.selected_text(), changed);
                 assert_eq!(editor.format().link.as_deref(), Some("https://a.org"));
+                let document = editor.document();
+                let paragraphs = document.story_paragraphs(Story::TextBox(text));
+                let mut runs = paragraphs[0].runs();
+                let look = runs.find(|run| run.attrs.link.is_some()).unwrap().style;
+                let look = document.styles().get(look.unwrap()).unwrap().name();
+                assert_eq!(look, "Link", "{changed} on a {surface}");
             }
             editor.undo();
             assert_eq!(whole(), "See the s here");
@@ -3593,6 +3599,151 @@ fn s085_text_is_pasted_with_its_look_or_with_that_of_its_place() {
                 assert_eq!(bold_at_the_end().1, keeps, "{keeps} on a {surface}");
                 editor.undo();
                 assert_eq!(bold_at_the_end().0, end + 1, "undo on a {surface}");
+            }
+        });
+    });
+}
+
+/// What the text typed in a box of each surface is, with whether each part
+/// links and wears the style Link.
+fn typed_parts(
+    editor: &TextEditor,
+    id: NodeId,
+    text: &str,
+) -> Vec<(String, Option<String>, Option<String>)> {
+    editor.edit_text_box(id, 0, None);
+    editor.select_all();
+    editor.replace_selection("Paste", "");
+    for c in text.chars() {
+        editor.replace_selection("Typing", &c.to_string());
+    }
+    let document = editor.document();
+    let paragraph = document.story_paragraphs(Story::TextBox(id)).remove(0);
+    let part = |run: &desk_model::Run| {
+        let style = run.style.and_then(|style| document.styles().get(style));
+        (
+            run.text().to_owned(),
+            run.attrs
+                .link
+                .clone()
+                .flatten()
+                .map(|link| link.to_string()),
+            style.map(|style| style.name().to_owned()),
+        )
+    };
+    paragraph.runs().map(part).collect()
+}
+
+/// PS-0077, PS-0078 and NS-0071: each of the two switches alone. NS-0668:
+/// the quotes chosen in the lists.
+#[test]
+fn t144_smart_quotes_and_dashes_are_apart_on_every_surface() {
+    crate::with_gtk(|| {
+        with_words("a", |editor, surface, id| {
+            let typed = |quotes: bool, dashes: bool| {
+                let change = |p: &mut crate::preferences::Preferences| {
+                    p.smart_quotes = quotes;
+                    p.smart_dashes = dashes;
+                    p.quotes.double = desk_model::Quotes::DOUBLE[6];
+                };
+                crate::preferences::with_changed(change, || {
+                    typed_parts(editor, id, "\"a\" --").remove(0).0
+                })
+            };
+            assert_eq!(typed(true, false), "『a』 --", "on a {surface}");
+            assert_eq!(typed(false, true), "\"a\" —", "on a {surface}");
+        });
+    });
+}
+
+/// NS-0663, NS-0664, PS-0080 and PS-2049.
+#[test]
+fn t154_typed_links_take_their_look_on_every_surface() {
+    crate::with_gtk(|| {
+        with_words("a", |editor, surface, id| {
+            let typed = |phones: bool, look: bool, text: &str| {
+                let change = |p: &mut crate::preferences::Preferences| {
+                    p.detect_phones = phones;
+                    p.link_style = look;
+                };
+                crate::preferences::with_changed(change, || typed_parts(editor, id, text))
+            };
+            let part = |text: &str, link: Option<&str>, style: Option<&str>| {
+                let owned = |s: Option<&str>| s.map(str::to_owned);
+                (text.to_owned(), owned(link), owned(style))
+            };
+            let web = "https://www.gnome.org";
+            assert_eq!(
+                typed(false, true, "www.gnome.org or 555-0100 b"),
+                [
+                    part("www.gnome.org", Some(web), Some("Link")),
+                    part(" or 555-0100 b", None, None),
+                ],
+                "on a {surface}"
+            );
+            assert_eq!(
+                typed(false, false, "www.gnome.org b"),
+                [
+                    part("www.gnome.org", Some(web), None),
+                    part(" b", None, None)
+                ],
+                "on a {surface}"
+            );
+            // The number links once it reads as one, and whole at its end.
+            assert_eq!(
+                typed(true, true, "+1 408 996 1010 b"),
+                [
+                    part("+1 408 996 1010", Some("tel:+14089961010"), Some("Link")),
+                    part(" b", None, None),
+                ],
+                "on a {surface}"
+            );
+            // A link of the user takes the look, and loses it with the link.
+            typed(false, true, "notes");
+            let style = || editor.character_style().is_some();
+            editor.select_all();
+            changes(editor, "Link", || editor.set_link("https://a.org"));
+            assert!(style(), "on a {surface}");
+            // Past the end of the link, the text is not of it.
+            pick(editor, (0, 5), (0, 5));
+            assert!(!style() && editor.has_link(), "on a {surface}");
+            changes(editor, "Remove Link", || editor.set_link(""));
+            editor.select_all();
+            assert!(!style(), "on a {surface}");
+        });
+    });
+}
+
+/// S073, S074, S075, S162, T143, T144 and T145: each correction of the
+/// Auto-Correction settings that a typed word takes, and the word as typed
+/// with the switches off.
+#[test]
+fn s162_typed_words_are_corrected_on_every_surface() {
+    crate::with_gtk(|| {
+        with_words("a", |editor, surface, id| {
+            let typed = |on: bool, text: &str| {
+                let change = |p: &mut crate::preferences::Preferences| {
+                    p.smart_quotes = on;
+                    p.smart_dashes = on;
+                    p.autocorrect.capitalization = on;
+                    p.autocorrect.fractions = on;
+                    p.autocorrect.ordinals = on;
+                    p.autocorrect.replace = on;
+                };
+                let parts =
+                    crate::preferences::with_changed(change, || typed_parts(editor, id, text));
+                parts.into_iter().map(|part| part.0).collect::<String>()
+            };
+            for (text, corrected) in [
+                ("\"A\" 'b' ", "“A” ‘b’ "),
+                ("One--two ", "One—two "),
+                ("one. two ", "One. Two "),
+                ("Add 1/2 cup ", "Add ½ cup "),
+                ("The 1st ", "The 1st "),
+                ("(c) Desk ", "© Desk "),
+            ] {
+                assert_eq!(typed(true, text), corrected, "on a {surface}");
+                assert_eq!(typed(false, text), text, "on a {surface}");
             }
         });
     });

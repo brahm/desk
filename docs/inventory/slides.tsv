@@ -74,9 +74,9 @@ S069	3.5 Text and characters	Superscript, subscript, baseline	Equal	Equal in bot
 S070	3.5 Text and characters	Character spacing and ligatures	Equal	Equal in both	-	In	Done	-	C3	-
 S071	3.5 Text and characters	Font smoothing	Only '09	'09, in the form of the 15	D-002	Not applicable to GNOME (D-005)	Not applicable	-	-	Font smoothing belongs to the system
 S072	3.5 Text and characters	Drop cap	Only 15	15.4	D-001	In	Done	-	C3	The switch, the ready styles and their rows
-S073	3.5 Text and characters	Automatic fractions	Only 15	15.4	D-001	In	Missing	-	C3	Automatic fractions
-S074	3.5 Text and characters	Smart quotes and dashes	Different	15.4	D-001	In	Started	-	C3	Quotes of Writer
-S075	3.5 Text and characters	Text replacement	Different	15.4	D-001	In	Started	-	C3	Replacement of Writer
+S073	3.5 Text and characters	Automatic fractions	Only 15	15.4	D-001	In	Done	-	C3	Automatic fractions
+S074	3.5 Text and characters	Smart quotes and dashes	Different	15.4	D-001	In	Done	-	C3	Quotes of Writer
+S075	3.5 Text and characters	Text replacement	Different	15.4	D-001	In	Done	-	C3	Replacement of Writer
 S076	3.5 Text and characters	Special characters, accents, emoji	Equal	Equal in both	-	In	Done	-	C3	Special Characters with its key (B-169 AC-28)
 S077	3.5 Text and characters	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictation
 S078	3.5 Text and characters	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
