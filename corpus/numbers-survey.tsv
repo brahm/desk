@@ -137,9 +137,9 @@ NS-0103	Insert	Insert from iPhone or iPad > Take Photo, Scan Documents, Add Sket
 NS-0104	Insert	Record Audio	-	In	NXVI-71 T165	added	C2	Insert > Record Audio…	same	presence	-	-
 NS-0105	Insert	Copied Rows	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-0106	Insert	Copied Columns	-	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-0107	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	Insert > Function and the Function button list the six, inactive	planned	rule	-	The cells take no content yet
+NS-0107	Insert	Formula > Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1 to AC-7; what the guide leaves open is D-235
 NS-0108	Insert	Formula > Stock Quote	-	Out	T091	-	-	-	out	rule	-	-
-NS-0109	Insert	Formula > New Formula	-	In	NFOR-05 T103	mapped	C4	More Functions…, inactive	planned	rule	-	-
+NS-0109	Insert	Formula > New Formula	-	In	NFOR-05 T103	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1
 NS-0110	Insert	Equation…	Option-Cmd-E	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation… (Ctrl+Alt+E)	same	presence	-	NOBJ-14 is MathType; 16.0 takes LaTeX and MathML
 NS-0111	Insert	Choose…	Shift-Cmd-V	In	NOBJ-09 NOBJ-11 T155 T165	mapped	C2	Insert > Choose… (Ctrl+Alt+P)	same	presence	-	The key follows GNOME, where Shift+Ctrl+V pastes with the style of the place (D-022)
 NS-0112	Table	Add Row Above	Option-Up	In	NTAB-16 T057	mapped	C4	Insert > Row Above and the context menu (Alt+Up)	same	test	-	-
@@ -634,7 +634,7 @@ NS-0578	Tables: the kinds and their sizes	The table of the Blank template has 22
 NS-0579	Tables: the kinds and their sizes	Headers & Footer: each of the three menus goes from 0 to 5	-	In	NTAB-19 T054	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 NS-0580	Toolbar	View menu button: Show Find & Replace; Show Rulers; Hide Comments	-	In	NINT-07 NGNM-12 T002 T006	mapped	B1	The Sidebar button (F9) and its switcher: Tables and Charts, Table Styles, Comments, Search Results, Formula List	differs	screen	B-136	The button of Numbers opens no sidebar: the sheets are in the tabs; Desk Tables has a navigation sidebar (NGNM-12) and has no Rulers or Find & Replace item in it
 NS-0581	Toolbar	The name of the spreadsheet with its state (Untitled, Edited)	-	In	NINT-02 NXVI-02 T016 T023	added	B1 C1	The title of the header bar: Untitled, then Edited	same	screen	-	A click on the title of Numbers renames the file; that of Desk comes with the files (T023)
-NS-0582	Toolbar	Insert menu button (formula): New Formula; Sum, Average, Minimum, Maximum, Count, Product; Stock Quote	-	In	NFOR-04 NINT-07 T105	mapped	C4	The Function button of the formula bar lists Sum, Average, Minimum, Maximum, Count, Product and More Functions…, all inactive	differs	screen	B-137	In Numbers it is a button of the toolbar; in Desk it is in the formula bar, and the Insert button of the header bar holds the objects, the sheet, rows and columns
+NS-0582	Toolbar	Insert menu button (formula): New Formula; Sum, Average, Minimum, Maximum, Count, Product; Stock Quote	-	In	NFOR-04 NINT-07 T105	mapped	C4	The Insert Formula button of the header bar	same	test	-	T105-quick-formulas AC-1; Stock Quote needs an online service and stays out (D-004)
 NS-0583	Toolbar	Add Category menu button: the list of the columns of the table	-	In	NTAB-26 T100	mapped	T3	-	planned	rule	-	-
 NS-0584	Toolbar	Pivot Table button	-	In	NXVI-37 T101	added	T3	-	planned	rule	-	-
 NS-0585	Toolbar	Generate Image button	-	Out	T159	-	-	-	out	rule	-	New in 16.0
@@ -668,9 +668,9 @@ NS-0612	Sheet tabs	The + button at the left of the tabs adds a sheet	-	In	NTAB-0
 NS-0613	Sheet tabs	The tabs of the sheets under the toolbar	-	In	NINT-03 NGNM-13 T006 T038	mapped	B1 T1	The bar of the sheets at the foot of the window	moved	screen	B-136	By NGNM-13
 NS-0614	Sheet tabs	A tab is dragged to reorder the sheets	-	In	NTAB-03 T039	mapped	done	Context menu of the sheet > Move Left, Move Right	moved	presence	B-136	Whether a tab can be dragged in Desk was not run
 NS-0615	Sheet tabs	The arrow of the tab of the sheet in view opens its menu	-	In	NTAB-03 T039	mapped	done	The context menu of the tab	moved	screen	B-136	-
-NS-0616	Instant calculations	With cells of numbers selected the bar at the foot shows SUM, AVERAGE, MIN, MAX and COUNTA	-	In	NINT-13 NFOR-03 T008	mapped	T2	The bottom bar shows SUM, AVERAGE, MIN, MAX and COUNT with a dash, and the count of cells	differs	screen	B-137	The fifth is COUNTA in Numbers and COUNT in Desk; the values do not show yet, since the cells take no content
-NS-0617	Instant calculations	Each result is a chip that is dragged to a cell to write its formula	-	In	NINT-13 NFOR-03 T008	mapped	T2	-	planned	rule	-	-
-NS-0618	Instant calculations	The gear menu chooses the functions shown: 31 functions, among them COUNT, COUNTBLANK, MEDIAN, MODE, PRODUCT, STDEV, VAR, AND, OR, GCD, LCM	-	In	NINT-13 NFOR-03 T008	differs	T2	-	planned	rule	B-141	NINT-13 and NFOR-03 have five fixed results; 16.0 lets the user choose among 31
+NS-0616	Instant calculations	With cells of numbers selected the bar at the foot shows SUM, AVERAGE, MIN, MAX and COUNTA	-	In	NINT-13 NFOR-03 T008	mapped	T2	The chips at the end of the bar at the foot	same	test	-	T105-quick-formulas AC-8, as mockup tables/01-window draws them
+NS-0617	Instant calculations	Each result is a chip that is dragged to a cell to write its formula	-	In	NINT-13 NFOR-03 T008	mapped	T2	The chips at the end of the bar at the foot	same	test	-	T105-quick-formulas AC-10
+NS-0618	Instant calculations	The gear menu chooses the functions shown: 31 functions, among them COUNT, COUNTBLANK, MEDIAN, MODE, PRODUCT, STDEV, VAR, AND, OR, GCD, LCM	-	In	NINT-13 NFOR-03 T008	differs	T2	The menu Choose the Functions after the chips	by decision	test	-	T105-quick-formulas AC-9; it has the 17 functions of mockup tables/521, approved, and not the 31 of Numbers (D-205, D-235)
 NS-0619	Instant calculations	With one cell the bar shows the kind of the value (Text, Real) and the content	-	In	NXVI-25 T094	added	T2	-	planned	rule	-	-
 NS-0620	Instant calculations	With a formula being edited the bar shows Formula Result with the live value, or the notice of a syntax error	-	In	NFOR-05 NFOR-08 T103 T109	mapped	C4	The chip Formula Result in the bar at the foot, while a formula is edited	same	test	-	T109-formula-errors AC-9, as mockup tables/520 draws it
 NS-0621	Instant calculations	In a categorized table the bar names the group (Group, Summary) and the function of the summary	-	In	NTAB-30 T100	mapped	T3	-	planned	rule	-	-
@@ -798,8 +798,8 @@ NS-0742	Functions sidebar	The column of the functions of the category chosen	-	I
 NS-0743	Functions sidebar	Back and forward buttons of the help, and Insert Function	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
 NS-0744	Functions sidebar	The help of the function chosen: name, summary, syntax with each argument, Notes, Examples	-	In	NFOR-07 T115	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
 NS-0745	Functions sidebar	A function goes in with its arguments as placeholders	-	In	NFOR-07 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
-NS-0746	Quick formulas	Insert > Formula and the Insert button: Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	-	planned	rule	-	Insert > Function lists Sum, Average, Minimum, Maximum, Count and Product, inactive
-NS-0747	Quick formulas	The result goes under the column selected, or at the right of the row selected	-	In	NFOR-04 T105	mapped	C4	-	planned	rule	-	Insert > Function lists Sum, Average, Minimum, Maximum, Count and Product, inactive
+NS-0746	Quick formulas	Insert > Formula and the Insert button: Sum, Average, Minimum, Maximum, Count, Product	-	In	NFOR-04 T105	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-1; the button of the header bar too
+NS-0747	Quick formulas	The result goes under the column selected, or at the right of the row selected	-	In	NFOR-04 T105	mapped	C4	Insert > Formula has the six and New Formula, on a page, a sheet and a slide	same	test	-	T105-quick-formulas AC-2 to AC-5
 NS-0748	Functions: Date and time	DATE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0749	Functions: Date and time	DATEDIF	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0750	Functions: Date and time	DATEVALUE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -1370,7 +1370,7 @@ NS-1296	Guide: tables	Intro to pivot tables; Create a pivot table	-	In	NXVI-37 T
 NS-1297	Guide: tables	Add and arrange pivot table data; Change how pivot table data is sorted, grouped, and more	-	In	NXVI-38 NXVI-39 T101	added	T3	-	planned	rule	-	-
 NS-1298	Guide: tables	Refresh a pivot table	-	In	NXVI-40 T101	added	T3	-	planned	rule	-	-
 NS-1299	Guide: tables	View the source data for a pivot table value	-	In	NXVI-41 T101	added	T3	-	planned	rule	-	-
-NS-1300	Guide: tables	Quickly calculate a sum, average, and more	-	In	NINT-13 NFOR-03 NFOR-04 NFOR-05 T008 T105 T114	mapped	T2 C4	-	planned	rule	-	The topic also uses the formula editor as a calculator, with numbers alone (T114)
+NS-1300	Guide: tables	Quickly calculate a sum, average, and more	-	In	NINT-13 NFOR-03 NFOR-04 NFOR-05 T008 T105 T114	mapped	T2 C4	The bar at the foot and Insert > Formula	same	test	-	T105-quick-formulas AC-1 to AC-10; the editor as a calculator is T109-formula-errors AC-11
 NS-1301	Guide: tables	Calculate values using data in table cells	-	In	NFOR-01 NFOR-05 NFOR-09 NFOR-11 T103 T108	mapped	C4	The editor over the cell and the formula bar	same	test	-	T103-formula-editor and T108-references: formulas of the table and of others, by their cells and by their headers
 NS-1302	Guide: tables	Use the Formulas and Functions Help	-	In	NINT-17 NFOR-07 T115	mapped	C4	-	planned	rule	-	-
 NS-1303	Guide: charts	Select data to make a chart	-	In	NGRF-03 T117	mapped	C5	-	planned	rule	-	-

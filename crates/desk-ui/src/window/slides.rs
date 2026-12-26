@@ -377,6 +377,10 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     inserts.append_item(&commands::item("win.insert-link"));
     menu.append_section(None, &inserts);
     let other = gio::Menu::new();
+    other.append_submenu(
+        Some(&trc("insert menu", "_Formula")),
+        &super::header::formula_menu(),
+    );
     other.append_item(&commands::item("win.special-characters"));
     other.append_item(&commands::item_as("win.insert-picture", &tr("C_hoose…")));
     menu.append_section(None, &other);

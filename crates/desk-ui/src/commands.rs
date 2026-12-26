@@ -348,6 +348,8 @@ pub enum When {
     FillBefore,
     /// Merged cells are among those selected: Unmerge Cells.
     Unmerge,
+    /// Cells of one table are selected, all together: the quick formulas.
+    OneRange,
     /// One cell is selected: Edit Cell as Formula.
     OneCell,
     /// One cell with an error or a warning is selected: Show Formula Message.
@@ -549,6 +551,7 @@ impl When {
             When::FillAbove => state.row_above && !state.scattered,
             When::FillBefore => state.column_before && !state.scattered,
             When::Unmerge => state.merges,
+            When::OneRange => state.rows > 0 && !state.scattered,
             When::OneCell => state.one_cell,
             When::FormulaMessage => state.has_message,
             When::SplitRows => state.split_rows,
@@ -2021,6 +2024,13 @@ pub const SHARED: &[Command] = &[
     )
     .iwork(n_("Unmerge Cells"))
     .when(When::Unmerge),
+    Command::menu("win.quick-formula('SUM')", n_("_Sum")).when(When::OneRange),
+    Command::menu("win.quick-formula('AVERAGE')", n_("_Average")).when(When::OneRange),
+    Command::menu("win.quick-formula('MIN')", n_("_Minimum")).when(When::OneRange),
+    Command::menu("win.quick-formula('MAX')", n_("Ma_ximum")).when(When::OneRange),
+    Command::menu("win.quick-formula('COUNT')", n_("_Count")).when(When::OneRange),
+    Command::menu("win.quick-formula('PRODUCT')", n_("_Product")).when(When::OneRange),
+    Command::menu("win.new-formula", n_("_New Formula")).when(When::OneCell),
     Command::menu("win.formula-message", n_("Show Formula Message")).when(When::FormulaMessage),
     Command::menu("win.table-split-rows", n_("Split into Rows")).when(When::SplitRows),
     Command::menu("win.table-split-columns", n_("Split into Columns")).when(When::SplitColumns),

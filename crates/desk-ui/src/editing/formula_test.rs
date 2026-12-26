@@ -21,7 +21,7 @@ const ALT: gdk::ModifierType = gdk::ModifierType::ALT_MASK;
 
 /// Runs a test on each surface, in a window, with a table of prices and
 /// another one of 5 rows and 4 columns or more.
-fn on_two_tables(
+pub(super) fn on_two_tables(
     test: impl Fn(&TextEditor, &str, NodeId, NodeId) + Send + std::panic::UnwindSafe + 'static,
 ) {
     crate::with_gtk(move || {
@@ -61,7 +61,7 @@ fn on_two_tables(
     });
 }
 
-fn fill(editor: &TextEditor, id: NodeId, cells: &[(u32, u32, &str)]) {
+pub(super) fn fill(editor: &TextEditor, id: NodeId, cells: &[(u32, u32, &str)]) {
     select_cells(editor, id, (1, 1), (1, 1));
     editor.change_table("Typing", |table, _| {
         for (row, col, text) in cells {

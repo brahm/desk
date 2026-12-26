@@ -14,7 +14,7 @@ use gtk::glib;
 
 use crate::app_area::Menu;
 use crate::formatting;
-use crate::i18n::tr;
+use crate::i18n::{tr, trc};
 use crate::{ContainerKind, Profile};
 
 /// The parts of the header bar that the window changes later.
@@ -99,6 +99,12 @@ impl Header {
         let chart_button = menu_button("desk-chart-symbolic", &tr("Chart"));
         // Its popover is the shape library (W113).
         let shape_button = menu_button("desk-shape-symbolic", &tr("Shape"));
+        // The quick formulas have a button in a window of sheets alone (NS-0582).
+        if profile.container == ContainerKind::Sheets {
+            let formula = menu_button("desk-function-symbolic", &tr("Insert Formula"));
+            formula.set_menu_model(Some(&formula_menu()));
+            objects.append(&formula);
+        }
         objects.append(&table_button);
         objects.append(&chart_button);
         objects.append(&object_button(
@@ -740,6 +746,7 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     structure.append_item(&commands::item("win.insert-link"));
     menu.append_section(None, &structure);
     let other = gio::Menu::new();
+    other.append_submenu(Some(&trc("insert menu", "_Formula")), &formula_menu());
     other.append_item(&commands::item("win.special-characters"));
     other.append_item(&commands::item("win.add-linked-text-box"));
     other.append_item(&commands::item_as("win.insert-picture", &tr("C_hoose…")));
@@ -752,6 +759,20 @@ pub(super) fn insert_menu(objects: bool, add: bool) -> gio::Menu {
     // Insert > Drawing of Pages 15.4 (W117).
     other.append_item(&commands::item("win.insert-drawing"));
     menu.append_section(None, &other);
+    menu
+}
+
+/// The quick formulas, and the editor of a new one (T105, NS-0746, PS-0166).
+pub fn formula_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    let quick = gio::Menu::new();
+    for function in desk_model::table::QUICK_FUNCTIONS {
+        quick.append_item(&commands::item(&format!("win.quick-formula('{function}')")));
+    }
+    menu.append_section(None, &quick);
+    let new = gio::Menu::new();
+    new.append_item(&commands::item("win.new-formula"));
+    menu.append_section(None, &new);
     menu
 }
 

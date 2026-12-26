@@ -179,6 +179,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
     );
     add("Arrange", objects::arrange_menu());
     add("Shapes", header::shape_menu());
+    add("Formula", header::formula_menu());
     add("Change Markup", header::markup_menu());
     add("Chart", tables::chart_menu());
     add("Add Page", header::add_page_menu(false));
@@ -310,7 +311,7 @@ const MENU_PARTS: &[&str] = &[
     "table_menu",
     "data_format_menu",
     "more_menu",
-    "function_menu",
+    "formula_menu",
     "thumbnails_menu",
     "menu_label",
 ];

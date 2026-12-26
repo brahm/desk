@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! What an app brings to the shared window beside its document (B-165
-//! AC-2, D-058): the formula bar and the bar of sheets around the canvas
-//! of a sheet, the pages of the sidebar and the panes of the Inspector that
-//! go with it, and its commands. The window has the document, its editor,
-//! the header bar, the sidebar, the frame of the Inspector, the menus, the
-//! keys and the tabs, and asks the area only for what it alone has (B-170).
+//! AC-2, D-058): the formula bar and the bar of sheets over and under it,
+//! the pages of the sidebar and the panes of the Inspector that go with it,
+//! and its commands. The window has the document, its editor, the header
+//! bar, the sidebar, the frame of the Inspector, the menus, the keys and
+//! the tabs, and asks the area only for what it alone has (B-170).
 
 use std::rc::Rc;
 
@@ -46,8 +46,22 @@ pub enum Menu {
     Context,
 }
 
+/// The bars of an area, across the window under the header bar and at its
+/// foot.
+pub struct AreaBars {
+    /// The one over the document and the Inspector.
+    pub top: gtk::Widget,
+    /// The one under them.
+    pub bottom: gtk::Widget,
+    /// What the lower one leaves out in a window narrower than 720 px (B-273).
+    pub wide: gtk::Widget,
+}
+
 /// What an app with an area of its own gives the shared window.
 pub trait AppArea {
+    /// Its bars.
+    fn bars(&self) -> AreaBars;
+
     /// The content of the tab under the header bar.
     fn widget(&self) -> gtk::Widget;
 

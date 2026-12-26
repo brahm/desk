@@ -75,6 +75,7 @@ fn prices() -> Sheets {
 
 /// AC-1 to AC-5: whole columns and rows are their body cells, and the text of
 /// headers names a column, a row, or the cell where they cross.
+// T108 AC-1, T108 AC-2, T108 AC-3, T108 AC-4, T108 AC-5.
 #[test]
 fn t108_whole_columns_headers_and_crossings() {
     let sheets = prices();
@@ -138,6 +139,7 @@ fn t108_whole_columns_headers_and_crossings() {
 
 /// AC-6, AC-7, AC-10, AC-11: cells of other tables, on the sheet of the
 /// formula first, and what reads where a cell is.
+// T108 AC-6, T108 AC-7, T108 AC-10, T108 AC-11.
 #[test]
 fn t108_b015_cells_of_other_tables() {
     let sheets = prices();
@@ -181,6 +183,7 @@ fn t108_b015_cells_of_other_tables() {
 
 /// AC-9: the formulas of the tables that one reads are computed, tables read
 /// one another, and a cell that reads itself through another is a cycle.
+// T108 AC-9.
 #[test]
 fn t108_tables_read_one_another() {
     let mut sheets: Sheets = vec![

@@ -698,9 +698,9 @@ pub fn substitution(choice: &FontChoice) -> String {
 
 #[cfg(feature = "testing")]
 pub use editing::random::act_at_random;
-pub use editing::{BarMenu, CellSelection, TextEditor};
+pub use editing::{BarMenu, CellSelection, DraggedCalculation, TextEditor};
 pub use inspector::Level;
-pub use preferences::Setting;
+pub use preferences::{Setting, calculations, show_calculation};
 pub use profile::{CellsMenu, ContainerKind, Profile};
 pub use templates::{TEXT_TEMPLATES, new_text, with_ready_styles};
 // What the document area of an app builds with (B-165 AC-2).
@@ -710,7 +710,7 @@ pub use nav_sidebar::WIDTH as SIDEBAR_WIDTH;
 pub use table_styles::TableStylesPage;
 pub use undo_names::{redo_label, undo_label};
 pub use window::{
-    append_author_colors, bar_menu, cells_menu, guides_menu, line_menu, window_menus,
+    append_author_colors, bar_menu, cells_menu, formula_menu, guides_menu, line_menu, window_menus,
 };
 
 /// Runs the app of `profile` until its last window closes, and returns

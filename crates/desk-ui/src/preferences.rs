@@ -15,6 +15,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use gtk::glib;
 
+use desk_model::table::CALCULATIONS;
 use desk_model::{AutoCorrect, QuoteStyle, Quotes, Replacement, Rgba};
 
 use crate::TemplateFormat;
@@ -282,6 +283,9 @@ pub struct Preferences {
     /// Whether a cell being typed is completed with the values of its column
     /// (NS-0642).
     pub cell_suggestions: bool,
+    /// The names of the instant calculations that the bar at the foot of Desk
+    /// Tables shows (NS-0618).
+    pub calculations: Vec<String>,
     /// Whether a table that grows moves the objects beside and under it
     /// aside, as Pages '09 did (TAB-09).
     pub move_objects_aside: bool,
@@ -390,6 +394,7 @@ impl Default for Preferences {
             curves_default_to_bezier: false,
             header_labels: true,
             cell_suggestions: true,
+            calculations: CALCULATIONS[..5].iter().map(|c| (*c).to_owned()).collect(),
             move_objects_aside: true,
             open_links: None,
             author: String::new(),
@@ -604,6 +609,14 @@ impl Preferences {
             editing("curves-default-to-bezier", out.curves_default_to_bezier);
         out.header_labels = editing("use-header-names-as-labels", out.header_labels);
         out.cell_suggestions = editing("show-cell-suggestions", out.cell_suggestions);
+        if let Ok(names) = file.string(EDITING, "instant-calculations") {
+            let on = |name: &&str| names.split(',').any(|on| on == *name);
+            out.calculations = CALCULATIONS
+                .into_iter()
+                .filter(on)
+                .map(str::to_owned)
+                .collect();
+        }
         out.guides_at_center = editing("guides-at-center", out.guides_at_center);
         out.guides_at_edges = editing("guides-at-edges", out.guides_at_edges);
         out.guides_relative_sizing = editing("guides-relative-sizing", out.guides_relative_sizing);
@@ -721,6 +734,11 @@ impl Preferences {
         );
         file.set_boolean(EDITING, "use-header-names-as-labels", self.header_labels);
         file.set_boolean(EDITING, "show-cell-suggestions", self.cell_suggestions);
+        file.set_string(
+            EDITING,
+            "instant-calculations",
+            &self.calculations.join(","),
+        );
         file.set_boolean(EDITING, "guides-at-edges", self.guides_at_edges);
         file.set_boolean(
             EDITING,
@@ -792,6 +810,27 @@ pub fn spelling_language() -> Option<String> {
 /// The preferences as they are now.
 pub fn get() -> Preferences {
     with_store(|s| s.preferences.clone())
+}
+
+/// The names of the instant calculations that show, in the order of
+/// [`CALCULATIONS`].
+pub fn calculations() -> Vec<String> {
+    with_store(|s| s.preferences.calculations.clone())
+}
+
+/// Shows an instant calculation, or leaves it out, from now on (NS-0618).
+pub fn show_calculation(name: &str, on: bool) {
+    change(|p| {
+        let shows = |known: &&str| match *known == name {
+            true => on,
+            false => p.calculations.iter().any(|shown| shown == known),
+        };
+        p.calculations = CALCULATIONS
+            .into_iter()
+            .filter(shows)
+            .map(str::to_owned)
+            .collect();
+    });
 }
 
 /// Runs a test with other preferences, which leave the file as it is.
@@ -2041,6 +2080,7 @@ mod tests {
             curves_default_to_bezier: true,
             header_labels: false,
             cell_suggestions: false,
+            calculations: vec!["MEDIAN".into(), "GCD".into()],
             move_objects_aside: false,
             open_links: Some(OpenLinks::Never),
             author: "Ana Souza".into(),

@@ -134,6 +134,7 @@ const NAMES: &[&str] = &[
     n_("Insert Note"),
     n_("Insert Shape"),
     n_("Insert Table"),
+    n_("Insert Formula"),
     n_("Insert Table of Contents"),
     n_("Insert Text Box"),
     n_("Instant Alpha"),

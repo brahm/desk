@@ -64,6 +64,19 @@ impl<T: CellText + 'static> Book<'_, T> {
         with: impl FnOnce(&Evaluator<'_, T>, &Formula) -> R,
     ) -> Option<R> {
         let formula = Formula::parse(text).ok()?;
+        Some(self.with_values((at, row, col), now, locale, |eval| {
+            with(eval, &eval.bind(0, &formula))
+        }))
+    }
+
+    /// Computes in the place of a cell, with the values that the tables have.
+    fn with_values<R>(
+        &self,
+        (at, row, col): Place,
+        now: f64,
+        locale: &Locale,
+        with: impl FnOnce(&Evaluator<'_, T>) -> R,
+    ) -> R {
         let tables = self.read_from(at);
         let places = tables.iter().copied().zip(0..).collect();
         let part = |place: &usize| {
@@ -74,8 +87,30 @@ impl<T: CellText + 'static> Book<'_, T> {
         let spills = Spills::default();
         let eval = Evaluator::new(self, (&parts, &places), &spills, (now, locale), MAX_WORK);
         eval.here.set(Some(CellRef::new(col, row)));
-        let bound = eval.bind(0, &formula);
-        Some(with(&eval, &bound))
+        with(&eval)
+    }
+
+    /// What some formulas give in a table, as text; none for one with an error
+    /// (T105-quick-formulas AC-8).
+    pub fn calculations(
+        &self,
+        at: usize,
+        formulas: &[String],
+        now: f64,
+        locale: &Locale,
+    ) -> Vec<Option<String>> {
+        let _scope = share_work();
+        self.with_values((at, 0, 0), now, locale, |eval| {
+            let of = |text: &String| {
+                let formula = eval.bind(0, &Formula::parse(text).ok()?);
+                let computed = evaluate(&formula, eval);
+                let error = |value: &Value| matches!(value, Value::Error(_));
+                let format = format_of(&formula.expr, eval).unwrap_or_default();
+                let fails = computed.values.iter().any(error);
+                (!fails).then(|| list(&computed, &format, locale))
+            };
+            formulas.iter().map(of).collect()
+        })
     }
 
     /// Why a cell of a table has an error, or what it warns of; none for one

@@ -19,7 +19,7 @@ use desk_model::table::CellRef;
 use desk_model::{Document, Edit, ModelError, NodeId, ObjectKind};
 use gtk::{gio, glib};
 
-use desk_ui::app_area::{AppArea, Menu, SidebarPage};
+use desk_ui::app_area::{AppArea, AreaBars, Menu, SidebarPage};
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{DocumentView, TableStylesPage, TextEditor};
 
@@ -71,7 +71,7 @@ enum MenuTarget {
 
 /// A document of Desk Tables and what shows it.
 pub(crate) struct SheetsArea {
-    /// The bars and the sheet, under the header bar of the window.
+    /// The sheet, between the bars.
     root: gtk::Box,
     /// The commands of the document, which the window answers as `win.`.
     actions: gio::SimpleActionGroup,
@@ -178,9 +178,7 @@ impl SheetsArea {
         let root = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .build();
-        root.append(&formula_revealer);
         root.append(&sheet_overlay);
-        root.append(&bottom.bar);
 
         let this = Rc::new(Self {
             root,
@@ -245,7 +243,6 @@ impl SheetsArea {
 
     /// Shows the document, the sheet and the selection everywhere.
     fn refresh(&self) {
-        let cells_in = |area: &desk_model::table::Area| u64::from(area.rows) * u64::from(area.cols);
         let Some(editor) = self.editor() else { return };
         let document = editor.document();
         let current = self.current();
@@ -261,12 +258,7 @@ impl SheetsArea {
         self.styles.show(&editor);
         let table = item.is_some_and(crate::view::SheetItem::is_table);
         self.inspector.show(view::counts(&document), &sheet, table);
-        self.bottom.show_count(
-            cells
-                .as_ref()
-                .map(|(_, (_, areas))| areas.iter().map(cells_in).sum()),
-        );
-        self.bottom.show_result(&editor);
+        self.bottom.results.show(&editor);
         // The cells, or the table, in the formula bar.
         let reference = match (&cells, item) {
             (Some((cells, (table, _))), _) => cells.name(table),
@@ -832,6 +824,14 @@ fn empty_page(icon: &str, title: &str, description: &str) -> gtk::Widget {
 }
 
 impl AppArea for SheetsArea {
+    fn bars(&self) -> AreaBars {
+        AreaBars {
+            top: self.formula_revealer.clone().upcast(),
+            bottom: self.bottom.bar.clone().upcast(),
+            wide: self.bottom.results.widget.clone().upcast(),
+        }
+    }
+
     fn widget(&self) -> gtk::Widget {
         self.root.clone().upcast()
     }

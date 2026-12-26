@@ -44,7 +44,7 @@ mod access_keys;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
-pub use header::{append_author_colors, guides_menu, line_menu};
+pub use header::{append_author_colors, formula_menu, guides_menu, line_menu};
 mod insert_actions;
 pub(crate) use header::{author_color_name, clear_recent_action, markup_menu, tab_menu};
 mod objects;
@@ -966,6 +966,14 @@ impl DocumentWindow {
         }
         let find = FindWindow::new(editor_of(), search.clone());
         toolbar_view.add_top_bar(find.widget());
+        let bars = area.as_ref().map(|area| area.bars());
+        if let Some(bars) = &bars {
+            toolbar_view.add_top_bar(&bars.top);
+            toolbar_view.add_bottom_bar(&bars.bottom);
+            // They wait for a document.
+            bars.top.set_visible(false);
+            bars.bottom.set_visible(false);
+        }
         toolbar_view.set_content(Some(&split));
 
         // The navigation sidebar is as high as the window, beside the
@@ -1000,6 +1008,10 @@ impl DocumentWindow {
             &controls,
             &insert,
         ) {
+            // Every breakpoint is of a window narrower than 720 px.
+            if let Some(bars) = &bars {
+                breakpoint.add_setter(&bars.wide, "visible", Some(&false.to_value()));
+            }
             root.add_breakpoint(breakpoint);
         }
         for split in [&nav_split, &split] {
@@ -1110,6 +1122,10 @@ impl DocumentWindow {
                 }
                 for button in &parts.document_buttons {
                     button.set_visible(document);
+                }
+                if let Some(bars) = &bars {
+                    bars.top.set_visible(document);
+                    bars.bottom.set_visible(document);
                 }
             });
         }

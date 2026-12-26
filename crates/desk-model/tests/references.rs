@@ -101,6 +101,7 @@ fn both(formula: &str, shown: &str) -> (String, String) {
 }
 
 /// AC-5, AC-7, AC-8, AC-12: a formula typed keeps the names in full.
+// T108 AC-5, T108 AC-7, T108 AC-8, T108 AC-12.
 #[test]
 fn t108_a_typed_formula_names_the_other_table() {
     for (name, mut editor, prices, sum) in documents() {
@@ -134,6 +135,7 @@ fn t108_a_typed_formula_names_the_other_table() {
 
 /// AC-13, AC-14: rows, columns, headers and names change the formulas that
 /// read them in the same step, which Undo and Redo take back and do again.
+// T108 AC-13, T108 AC-14.
 #[test]
 fn t108_b015_formulas_follow_the_tables_that_they_read() {
     for (name, mut editor, prices, sum) in documents() {
@@ -228,6 +230,7 @@ fn t108_b015_formulas_follow_the_tables_that_they_read() {
 
 /// AC-13: a cell dragged to another one of its table is followed, and a range
 /// when all of it goes.
+// T108 AC-13.
 #[test]
 fn t108_formulas_follow_the_cells_dragged() {
     use desk_model::table::Area;
@@ -247,6 +250,7 @@ fn t108_formulas_follow_the_cells_dragged() {
 
 /// AC-14: a header that loses its text leaves the letters of its column, and
 /// one that goes to another row is still the one named.
+// T108 AC-14.
 #[test]
 fn t108_a_header_without_text_leaves_its_letters() {
     for (name, mut editor, prices, sum) in documents() {
@@ -265,6 +269,7 @@ fn t108_a_header_without_text_leaves_its_letters() {
 
 /// AC-10: a table deleted gives an error, and its formulas compute again with
 /// Undo.
+// T108 AC-10.
 #[test]
 fn t108_a_deleted_table_is_an_error_until_undo() {
     for (name, mut editor, prices, sum) in documents() {
@@ -289,6 +294,7 @@ fn t108_a_deleted_table_is_an_error_until_undo() {
 /// AC-7, AC-8, AC-14, AC-15: tables of other sheets have the name of their
 /// sheet, a new name of a sheet goes to the formulas, a copy of a table reads
 /// the same cells, and a copy of a sheet reads its own.
+// T108 AC-7, T108 AC-8, T108 AC-14, T108 AC-15.
 #[test]
 fn t108_b106_formulas_read_other_sheets() {
     let (_, mut editor, prices, sum) = documents().remove(0);
