@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Pin an object that moves with the text to the line above it (B-313) (#637)
+
+##### What this changes
+
+An object that moves with the text now keeps its distance from the last line above it, as in Pages. Before, it kept its distance from the start of its paragraph.
+
+- Lines added above the object in its own paragraph take it down. Text added after its pin does not.
+- The blue pin shows at the end of that line.
+- An object in the middle of a long paragraph shows on the page that the paragraph goes on to.
+- When the text around the pin is deleted, the object stays at the seam. When a paragraph is split, the object goes with its words.
+- An ODF file keeps the pin in `desk:pin`. The place that other programs read is measured again at each save, so they show the object where it is.
+- A Word file has the place from the line, and Desk reads it back.
+
+##### Inventory rows and decisions
+
+- W106 and OBJ-01 have the pin of Pages, and B-313 closes.
+- PS-1070 of the survey of Pages is the same now, by a test.
+
+##### Decisions assumed
+
+- D-200: how the pin behaves when the text around it changes, and how files keep it. It changes D-148 in the place of the pin.
+
+##### How it was tested
+
+- New tests of the model, the layout, the editor, ODF and Word. The one of the model types, deletes, splits and joins around the pin, with Undo.
+- After the automatic review, a test compares a template with a saved document. It failed before the fix. The tests of the window, of the file filters and of the pins ran again.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- LibreOffice opens the ODF and the Word file with the object under the line of its pin, with the text around it.
+
+##### Risk of merging
+
+Medium. The layout of a paragraph with an object in the middle of it is new: the lines are laid out again around each such object. A document whose objects are pinned at the start of a paragraph, as every file from before is, takes the same path as before.
+
+##### Left undone
+
+- When a paragraph goes on to the page of its object, other programs show the object higher than Desk does. ODF has no place for it, and `docs/odf-extensions.md` says so.
+- What Pages does with text typed right at the pin was not read on the Mac. It waits with the readings of B-310.
+
+##### Records updated
+
+The specification of the Arrange tab, the ODF extensions, the survey of Pages, the backlog, the decisions, and the records of the pull request before.
+
 #### Test the controls of objects that the survey of Pages read from code (B-261) (#636)
 
 ##### What this changes
