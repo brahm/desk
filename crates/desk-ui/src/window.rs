@@ -1903,6 +1903,13 @@ impl DocumentWindow {
             "table-wrap",
             editor.cells_wrap().to_variant(),
         );
+        for (action, rows) in tables::FREEZE_ACTIONS {
+            formatting::set_state(
+                &self.actions,
+                action,
+                editor.headers_stay(rows).to_variant(),
+            );
+        }
         let is_rtl = format.paragraph.direction.is_rtl()
             && !format.paragraphs_differ(|t| t.paragraph.direction);
         formatting::set_state(&self.actions, "text-direction", is_rtl.to_variant());
@@ -2287,6 +2294,7 @@ impl DocumentWindow {
         let text = cells || (state.objects == 0 && !editor.selection().is_empty());
         let in_text =
             cells || (state.objects == 0 && (!editor.is_page_layout() || editor.story().is_some()));
+        let table = editor.table_shown(true).map(|(table, _)| table);
         let formats = self.window().clipboard().formats();
         Some(commands::State {
             in_text,
@@ -2308,6 +2316,8 @@ impl DocumentWindow {
             text_overrides: state.objects == 0 && editor.overrides().text,
             object_text: editor.selected_objects_have_text(),
             cells_look: editor.formats_cells(),
+            header_rows: table.as_ref().is_some_and(|t| t.header_rows() > 0),
+            header_columns: table.is_some_and(|t| t.header_cols() > 0),
             indented: editor.can_outdent(),
             box_text: matches!(editor.story(), Some(desk_model::Story::TextBox(_))),
             mixed: editor.different_kinds().is_some(),

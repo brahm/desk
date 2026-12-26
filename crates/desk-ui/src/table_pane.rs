@@ -194,6 +194,8 @@ pub struct TableGroups {
     pub(crate) caption: rows::SwitchRow,
     outline_name: rows::SwitchRow,
     header_rows: rows::SpinRow,
+    /// Freeze Header Rows and Freeze Header Columns, on sheets (T055).
+    freeze: [rows::SwitchRow; 2],
     header_cols: rows::SpinRow,
     footer_rows: rows::SpinRow,
     repeat_headers: rows::SwitchRow,
@@ -289,8 +291,11 @@ impl TableGroups {
         let headers = rows::Group::builder()
             .title(tr("Headers and Footer"))
             .build();
+        let freeze = [n_("Freeze Header Rows"), n_("Freeze Header Columns")].map(switch);
         headers.add(&header_rows);
+        headers.add(&freeze[0]);
         headers.add(&header_cols);
+        headers.add(&freeze[1]);
         headers.add(&footer_rows);
         headers.add(&repeat_headers);
         let appearance = rows::Group::builder().title(tr("Appearance")).build();
@@ -485,6 +490,7 @@ impl TableGroups {
             caption,
             outline_name,
             header_rows,
+            freeze,
             header_cols,
             footer_rows,
             repeat_headers,
@@ -593,7 +599,7 @@ impl TableGroups {
             );
             self.caption.connect_active_notify(move |_| f());
         }
-        let switches: [(&rows::SwitchRow, &'static str, TableChange); 6] = [
+        let switches: [(&rows::SwitchRow, &'static str, TableChange); 8] = [
             (&self.outline_name, "Outline Table Title", |this, t| {
                 t.options.name_outline = this.outline_name.is_active();
             }),
@@ -611,6 +617,12 @@ impl TableGroups {
             }),
             (&self.autocomplete, "Table Options", |this, t| {
                 t.options.autocomplete = this.autocomplete.is_active();
+            }),
+            (&self.freeze[0], "Freeze Header Rows", |this, t| {
+                t.options.freeze_rows = this.freeze[0].is_active();
+            }),
+            (&self.freeze[1], "Freeze Header Columns", |this, t| {
+                t.options.freeze_columns = this.freeze[1].is_active();
             }),
             (&self.right_to_left, "Table Direction", |this, t| {
                 t.options.right_to_left = this.right_to_left.is_active();
@@ -977,6 +989,15 @@ impl TableGroups {
             row.adjustment().set_upper(f64::from(most));
             set_spin(row, f64::from(count));
         }
+        let stay = [
+            (top > 0, table.options.freeze_rows),
+            (left > 0, table.options.freeze_columns),
+        ];
+        for (row, (has, on)) in self.freeze.iter().zip(stay) {
+            row.set_visible(editor.is_spreadsheet());
+            row.set_sensitive(has);
+            set_switch(row, on);
+        }
         set_switch(&self.repeat_headers, table.options.repeat_headers);
         set_switch(&self.alternating, table.style.alternating.is_some());
         set_spin(&self.font_size, f64::from(table.style.font_size) / 1000.0);
@@ -1246,6 +1267,26 @@ mod tests {
                 select_cells(editor, id, (3, 3), (3, 3));
                 assert_eq!(full(), (false, false), "on a {surface}");
                 assert!(!editor.header_selected(true), "on a {surface}");
+
+                // The headers stay in sight on a sheet alone (T055).
+                pane.show(editor);
+                let stay = |table: &desk_model::Table| {
+                    (table.options.freeze_rows, table.options.freeze_columns)
+                };
+                for row in &pane.freeze {
+                    assert_eq!(row.is_visible(), surface == "sheet");
+                    assert!(row.is_sensitive(), "on a {surface}");
+                }
+                pane.freeze[0].set_active(true);
+                assert_eq!(stay(&table()), (true, false), "on a {surface}");
+                pane.freeze[1].set_active(true);
+                assert_eq!(stay(&table()), (true, true), "on a {surface}");
+                editor.toggle_headers_stay(false);
+                pane.header_rows.set_value(0.0);
+                pane.show(editor);
+                let [rows, columns] = &pane.freeze;
+                assert!(!rows.is_sensitive() && columns.is_sensitive());
+                assert!(rows.is_active() && !columns.is_active());
             });
         });
     }

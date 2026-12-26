@@ -17,7 +17,7 @@ use super::DocumentWindow;
 use crate::editing::TextEditor;
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 33] = [
+pub(super) const TABLE_ACTIONS: [&str; 35] = [
     "insert-table",
     "insert-chart",
     "insert-chart-kind",
@@ -45,6 +45,8 @@ pub(super) const TABLE_ACTIONS: [&str; 33] = [
     "table-reverse",
     "table-select",
     "table-wrap",
+    "table-freeze-rows",
+    "table-freeze-columns",
     "table-clear-cells",
     "table-auto-align",
     "table-distribute-rows",
@@ -74,6 +76,11 @@ pub(crate) fn chart_kind(name: &str) -> (ChartKind, bool) {
     };
     (kind, three_d && kind.has_3d())
 }
+
+/// The commands that keep the headers of a table in sight, and whether they
+/// are for its header rows (T055).
+pub(super) const FREEZE_ACTIONS: [(&str, bool); 2] =
+    [("table-freeze-rows", true), ("table-freeze-columns", false)];
 
 type EditorAction = fn(&TextEditor);
 
@@ -138,6 +145,16 @@ impl DocumentWindow {
             }
         });
         self.actions.add_action(&action);
+        for (name, rows) in FREEZE_ACTIONS {
+            let weak = Rc::downgrade(self);
+            let action = gio::SimpleAction::new_stateful(name, None, &false.to_variant());
+            action.connect_activate(move |_, _| {
+                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                    editor.toggle_headers_stay(rows);
+                }
+            });
+            self.actions.add_action(&action);
+        }
         let weak = Rc::downgrade(self);
         let action = gio::SimpleAction::new("insert-chart-kind", Some(glib::VariantTy::STRING));
         action.connect_activate(move |_, parameter| {

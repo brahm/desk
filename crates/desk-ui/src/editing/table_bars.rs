@@ -265,7 +265,22 @@ impl TextEditor {
         let Some(mut drag) = self.state.borrow().bar_drag.filter(|d| d.keys.is_none()) else {
             return false;
         };
-        let Some(to) = self.view.from_area(drag.page, x, y) else {
+        // A size and a button follow the pointer from where it was pressed,
+        // and the others take the cell that shows under it.
+        let follows = matches!(
+            drag.part,
+            Part::ColumnEdge(_)
+                | Part::RowEdge(_)
+                | Part::AddColumns
+                | Part::AddRows
+                | Part::AddBoth
+        );
+        let to = if follows {
+            self.view.from_area(drag.page, x, y)
+        } else {
+            self.view.point_under(drag.page, x, y)
+        };
+        let Some(to) = to else {
             return true;
         };
         let scale = self.view.scale();

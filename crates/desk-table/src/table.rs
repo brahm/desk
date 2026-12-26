@@ -230,6 +230,11 @@ pub struct TableOptions {
     /// does not fit, rather than grow with it: Resize Rows to Fit Cell
     /// Contents turned off (PS-0522).
     pub fixed_rows: bool,
+    /// Whether the header rows stay in sight while the sheet scrolls
+    /// (NTAB-20).
+    pub freeze_rows: bool,
+    /// The same for the header columns.
+    pub freeze_columns: bool,
 }
 
 impl Default for TableOptions {
@@ -244,6 +249,8 @@ impl Default for TableOptions {
             autocomplete: true,
             right_to_left: false,
             fixed_rows: false,
+            freeze_rows: false,
+            freeze_columns: false,
         }
     }
 }

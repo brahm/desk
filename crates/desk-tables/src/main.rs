@@ -15,7 +15,7 @@ mod view;
 use std::path::Path;
 
 use desk_filters::files::{self, Format};
-use desk_ui::commands::{Command, Needs, Section};
+use desk_ui::commands::{Command, Needs, Section, When};
 use desk_ui::gtk::glib;
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{
@@ -118,8 +118,9 @@ const COMMANDS: &[Command] = &[
     Command::menu("win.table-hide-column", n_("_Hide Column")),
     Command::menu("win.table-unhide-rows", n_("Unhide All Ro_ws")),
     Command::menu("win.table-unhide-columns", n_("Un_hide All Columns")),
-    Command::menu("win.table-freeze-rows", n_("Free_ze Header Rows")),
-    Command::menu("win.table-freeze-columns", n_("Freeze Header Col_umns")),
+    Command::menu("win.table-freeze-rows", n_("Free_ze Header Rows")).when(When::HeaderRows),
+    Command::menu("win.table-freeze-columns", n_("Freeze Header Col_umns"))
+        .when(When::HeaderColumns),
     Command::menu("win.table-sort-options", n_("Show Sort _Options")),
     Command::menu("win.table-quick-filter", n_("_Quick Filter…")),
     Command::menu("win.table-filter-options", n_("Show Filter Opt_ions")),

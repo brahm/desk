@@ -229,6 +229,8 @@ const NAMES: &[&str] = &[
     n_("Facing Pages"),
     n_("Field Format"),
     n_("Font Size"),
+    n_("Freeze Header Rows"),
+    n_("Freeze Header Columns"),
     n_("Header and Footer"),
     n_("Headers and Footers"),
     n_("Insert Bookmark"),

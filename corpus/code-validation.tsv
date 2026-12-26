@@ -213,6 +213,7 @@ T039	numbers	Done	done	SF-62	Tables	10	2	3	1	adjust	Differ or are absent: NS-029
 T050	numbers	Done	done	SF-62	Tables	0	1	0	0	adjust	Differ or are absent: NS-1104 The circle at the top left corner selects and moves the table.	B-136	Several free tables on a sheet
 T051	numbers	Partial	C4	SF-46	Table	2	4	0	2	adjust	Differ or are absent: NS-0087 Table > Headers, Basic, Plain, Sums, Checklist; NS-0577 A new sheet comes with one table of the kind Headers, of 10 rows by 5 ; NS-0578 The table of the Blank template has 22 rows and 7 columns, with its ti; and 1 more.	B-136 B-140	Insert table
 T054	numbers	Done	C4	SF-46	Table	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Header and footer rows and columns
+T055	numbers	Done	C4	SF-46	Table	6	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Freeze headers
 T057	numbers	Done	C4	SF-47	Table	23	1	0	0	adjust	Differ or are absent: NS-0346 Rows and Columns: two fields with arrows.	B-136	Add and delete rows and columns
 T058	numbers	Done	C4	SF-46	Table	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Move rows and columns by dragging
 T061	numbers	Done	C4	SF-46	Table	11	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Resize rows and columns

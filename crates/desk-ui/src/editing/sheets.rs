@@ -14,6 +14,7 @@ use desk_render::DisplayList;
 
 use super::TextEditor;
 use super::objects::{find, hit};
+use crate::frozen::FrozenTable;
 use crate::i18n::tr;
 use crate::reference_tabs::{ReferenceTabs, Side};
 
@@ -138,6 +139,12 @@ impl TextEditor {
             self.view.turn_to(tabs.page);
         }
         self.view.set_reference_tabs(tabs);
+        let frozen = if self.is_spreadsheet() {
+            frozen_tables(&self.state.borrow().layout)
+        } else {
+            Vec::new()
+        };
+        self.view.set_frozen(frozen);
     }
 
     /// Answers a right click on the reference tabs, or on a cell of a sheet:
@@ -216,6 +223,48 @@ impl TextEditor {
             self.view.turn_to(index.min(is.saturating_sub(1)));
         }
     }
+}
+
+/// The tables of the sheets with headers that stay in sight, where they are
+/// laid out (T055). One that is turned scrolls with its headers.
+fn frozen_tables(layout: &DocumentLayout) -> Vec<FrozenTable> {
+    let mut frozen = Vec::new();
+    for (page, sheet) in layout.pages.iter().enumerate() {
+        for placed in sheet.objects.iter().filter(|o| o.object.rotation == 0) {
+            let (Some(laid), ObjectKind::Table(table)) = (&placed.table, &placed.object.kind)
+            else {
+                continue;
+            };
+            let (left, top) = (f64::from(placed.x), f64::from(placed.y));
+            let (rows, columns) = (table.header_rows() as usize, table.header_cols() as usize);
+            let edge = |col: usize| left + f64::from(laid.col_x(col));
+            let (first, last) = (edge(0), edge(table.cols() as usize));
+            let bottom = laid.rows.last().copied().unwrap_or_default();
+            let options = &table.options;
+            let (rows, columns) = (
+                laid.rows
+                    .get(rows)
+                    .filter(|_| options.freeze_rows && rows > 0)
+                    .map(|bottom| top + f64::from(*bottom)),
+                (options.freeze_columns && columns > 0).then(|| edge(columns)),
+            );
+            if rows.is_some() || columns.is_some() {
+                frozen.push(FrozenTable {
+                    page,
+                    grid: (
+                        first.min(last),
+                        top,
+                        first.max(last),
+                        top + f64::from(bottom),
+                    ),
+                    rows,
+                    columns,
+                    rtl: laid.rtl,
+                });
+            }
+        }
+    }
+    frozen
 }
 
 /// The reference tabs of the table of `cells`, where it is laid out.
@@ -555,6 +604,122 @@ mod tests {
             editor.undo();
             let cells = editor.selected_cells().expect("cells");
             assert_eq!((cells.anchor, cells.focus), ((44, 2), (44, 2)));
+        });
+    }
+
+    /// T055 (AC-17, AC-18): the headers of a table stay in sight while its
+    /// sheet scrolls, and what is under the pointer there is the headers.
+    #[test]
+    fn t055_the_headers_stay_in_sight() {
+        crate::with_gtk(|| {
+            let (view, editor, _) = three_sheets();
+            let id = editor.document().objects().iter().next().unwrap().id;
+            editor.select_cell(id, (0, 0));
+            editor.change_table("Test", |table, _| {
+                table.set_rows(90).unwrap();
+                table.set_header_rows(2).unwrap();
+                table.set_header_cols(1).unwrap();
+            });
+            let scroll = |x: f64, y: f64| {
+                let sides = [view.widget().hadjustment(), view.widget().vadjustment()];
+                for (side, to) in sides.into_iter().zip([x, y]) {
+                    side.configure(to, 0.0, 9_999.0, 1.0, 1.0, 400.0);
+                }
+            };
+            // Where the middle of a cell shows, and the cell there.
+            let middle = |cell: (u32, u32)| {
+                let tabs = {
+                    let state = editor.state.borrow();
+                    let cells = super::super::tables::CellSelection {
+                        id,
+                        anchor: cell,
+                        focus: cell,
+                    };
+                    reference_tabs(&state.layout, cells, false).unwrap()
+                };
+                let (x0, y0, x1, y1) = tabs.around(tabs.lit).unwrap();
+                (f64::midpoint(x0, x1), f64::midpoint(y0, y1))
+            };
+            let shown = |cell| {
+                let (x, y) = middle(cell);
+                view.to_area(0, x, y).unwrap()
+            };
+            let under = |(x, y): (f64, f64)| {
+                let (page, x, y) = view.page_at(x, y).unwrap();
+                assert_eq!(page, 0);
+                let state = editor.state.borrow();
+                let (_, placed) = find(&state.layout, id)?;
+                let (x, y) = (x as f32 - placed.x, y as f32 - placed.y);
+                placed.table.as_ref()?.cell_at(x, y)
+            };
+            scroll(0.0, 0.0);
+            let still = shown((1, 0));
+            scroll(300.0, 700.0);
+            assert_eq!(shown((1, 0)), still, "they go with the rest at first");
+
+            editor.toggle_headers_stay(true);
+            assert!(editor.headers_stay(true) && !editor.headers_stay(false));
+            let (x, y) = shown((1, 2));
+            assert!((700.0..760.0).contains(&y), "{y}");
+            assert_eq!(under((x, y)), Some((1, 2)));
+            assert_eq!(shown((1, 0)).0, still.0, "the columns go along");
+            editor.toggle_headers_stay(false);
+            for cell in [(1, 0), (0, 5), (40, 0), (40, 6)] {
+                let at = shown(cell);
+                assert_eq!(under(at), Some(cell), "{at:?}");
+            }
+            let (x, y) = shown((1, 0));
+            assert!((300.0..400.0).contains(&x) && (700.0..760.0).contains(&y));
+            // A press there selects the header, and a drag from it goes on
+            // among the headers.
+            view.hold(Some((x, y)));
+            let (at, held) = (view.from_area(0, x, y).unwrap(), middle((1, 0)));
+            assert!((at.0 - held.0).abs() < 0.01 && (at.1 - held.1).abs() < 0.01);
+            view.hold(None);
+
+            // A drag from the letter of a header takes the columns up to the
+            // one that shows under the pointer.
+            editor.select_cell(id, (1, 0));
+            let letter = |col| {
+                let top = middle((0, col)).1 - middle((0, 0)).1;
+                let (x, y) = (middle((0, col)).0, top + 36.0 - 10.0 / view.scale());
+                view.to_area(0, x, y).unwrap()
+            };
+            let (from, to) = (letter(0), letter(5));
+            assert!(to.0 - from.0 < 300.0, "column 5 shows by the header");
+            view.hold(Some(from));
+            assert!(editor.press_object(1, from.0, from.1, gtk::gdk::ModifierType::empty()));
+            assert!(editor.drag_bar(to.0, to.1, false));
+            editor.end_bar_drag();
+            view.hold(None);
+            let cells = editor.selected_cells().unwrap();
+            assert_eq!((cells.anchor.1, cells.focus.1), (0, 5));
+            scroll(300.0, 700.0);
+
+            // Nothing scrolls to show a header that is in sight, and a cell
+            // that goes in sight is not under the headers.
+            let place = || {
+                let widget = view.widget();
+                (widget.hadjustment().value(), widget.vadjustment().value())
+            };
+            let to = |cell| {
+                let (x, y) = middle(cell);
+                view.scroll_to_box(0, (x - 5.0, y - 5.0, x + 5.0, y + 5.0));
+            };
+            to((1, 0));
+            assert_eq!(place(), (300.0, 700.0));
+            to((10, 2));
+            assert!(place().1 < 700.0);
+            assert_eq!(under(shown((10, 2))), Some((10, 2)));
+
+            // The end of the table takes them along, and Undo lets them go.
+            let foot = view.to_area(0, 0.0, middle((89, 0)).1).unwrap().1;
+            scroll(0.0, foot + 100.0);
+            assert!(shown((1, 2)).1 < foot + 100.0);
+            editor.undo();
+            editor.undo();
+            scroll(300.0, 700.0);
+            assert_eq!(shown((1, 0)), still);
         });
     }
 }

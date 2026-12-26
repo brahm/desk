@@ -54,6 +54,7 @@ mod find;
 mod fonts;
 mod format_pane;
 mod formatting;
+mod frozen;
 mod function_browser;
 mod gallery_pane;
 pub mod geometry;
