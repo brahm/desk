@@ -95,8 +95,10 @@ pub(crate) fn first_free<'a>(
 
 /// A table of `rows` by `columns` on the sheet `sheet`, called `name`,
 /// with its top left corner at `origin`, in points. It has one header
-/// row and one header column, and the sizes of the cells of Numbers 16.0.
+/// row and one header column, the sizes of the cells of Numbers 16.0 and the
+/// look of new tables.
 fn sheet_table(
+    styles: &crate::TableStyles,
     id: NodeId,
     sheet: NodeId,
     name: &str,
@@ -105,6 +107,7 @@ fn sheet_table(
 ) -> Object {
     let mut table = crate::Table::new(rows, columns);
     table.name = name.to_owned();
+    styles.dress(&mut table, None);
     // Thousandths of a point.
     let height = (ROW_HEIGHT * 1000.0).round() as u32;
     let width = (COLUMN_WIDTH * 1000.0).round() as u32;
@@ -126,8 +129,14 @@ fn sheet_table(
 
 /// The first table of a sheet, called `name`, at its top left (NTAB-01,
 /// NTAB-02).
-fn first_table(id: NodeId, sheet: NodeId, name: &str, size: (u32, u32)) -> Object {
-    sheet_table(id, sheet, name, size, FIRST_TABLE_ORIGIN)
+fn first_table(
+    styles: &crate::TableStyles,
+    id: NodeId,
+    sheet: NodeId,
+    name: &str,
+    size: (u32, u32),
+) -> Object {
+    sheet_table(styles, id, sheet, name, size, FIRST_TABLE_ORIGIN)
 }
 
 impl Document {
@@ -141,7 +150,8 @@ impl Document {
             name: format!("{sheet} 1"),
         };
         let name = format!("{table} 1");
-        let mut table = first_table(document.new_id(), first.id, &name, BLANK_TABLE);
+        let table = document.new_id();
+        let mut table = first_table(document.table_styles(), table, first.id, &name, BLANK_TABLE);
         if let ObjectKind::Table(table) = &mut table.kind {
             Arc::make_mut(table).options.show_name = true;
         }
@@ -339,7 +349,9 @@ impl Edit {
         let id = new.id;
         self.apply(Op::InsertSheet { index, sheet: new })?;
         self.make_room(index)?;
-        let table = first_table(self.new_id(), id, &format!("{table} 1"), NEW_TABLE);
+        let name = format!("{table} 1");
+        let table = self.new_id();
+        let table = first_table(self.document().table_styles(), table, id, &name, NEW_TABLE);
         self.add_object(table)?;
         Ok(id)
     }
@@ -595,6 +607,7 @@ impl Edit {
         };
         let id = self.new_id();
         let object = sheet_table(
+            self.document().table_styles(),
             id,
             sheet,
             &name,

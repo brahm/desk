@@ -327,8 +327,18 @@ impl DocumentWindow {
         let apply: OneStyle = |_, editor, style| editor.apply_object_style(style);
         let only: OneStyle = |_, editor, style| editor.apply_object_look(style);
         let redefine: OneStyle = |_, editor, style| editor.redefine_object_style(style);
-        let image: OneStyle = |this, _, style| this.object_style_from_image(style);
-        let rename: OneStyle = |this, editor, style| this.rename_object_style(editor, style);
+        let image: OneStyle = |this, _, style| {
+            this.style_from_image(move |editor, picture| {
+                editor.new_style_from_image(style, picture)
+            });
+        };
+        let rename: OneStyle = |this, editor, id| {
+            if let Some(style) = editor.document().object_styles().get(id) {
+                this.rename_style(&style.name, move |editor, name| {
+                    editor.rename_object_style(id, name)
+                });
+            }
+        };
         let delete: OneStyle = |_, editor, style| editor.delete_object_style(style);
         // On the style of the selected object, and on the one whose menu
         // is open, which the target names. Apply is not `object-style`,
@@ -461,13 +471,16 @@ impl DocumentWindow {
         ] {
             // Through the rules: New Style from Selection also needs one
             // object (D-090).
-            self.enable(name, on);
+            self.enable_for_selection(name, on);
         }
     }
 
-    /// Asks for an image, and makes an object style like `style` with its
-    /// colors: Create Style from Image (B-300).
-    fn object_style_from_image(self: &Rc<Self>, style: desk_model::StyleId) {
+    /// Asks for an image, with which `make` makes a style of objects or of
+    /// tables with its colors: Create Style from Image (B-300).
+    pub(super) fn style_from_image(
+        self: &Rc<Self>,
+        make: impl Fn(&TextEditor, &desk_model::Picture) -> bool + 'static,
+    ) {
         let dialog = gtk::FileDialog::builder()
             .title(crate::i18n::tr("Choose an Image for the Style"))
             .modal(true)
@@ -477,18 +490,22 @@ impl DocumentWindow {
         let window = self.window();
         dialog.open(Some(&window), gio::Cancellable::NONE, move |result| {
             if let (Some(this), Ok(file)) = (weak.upgrade(), result) {
-                this.make_style_from_image(style, &file);
+                this.make_style_from_image(&make, &file);
             }
         });
     }
 
-    /// Makes an object style with the colors of the image of a file, or says
-    /// that it cannot.
-    fn make_style_from_image(&self, style: desk_model::StyleId, file: &gio::File) {
+    /// Makes a style with the colors of the image of a file, or says that it
+    /// cannot.
+    fn make_style_from_image(
+        &self,
+        make: &dyn Fn(&TextEditor, &desk_model::Picture) -> bool,
+        file: &gio::File,
+    ) {
         use crate::i18n::tr;
         let Some(editor) = self.editor() else { return };
         let picture = crate::bullet_pictures::document_picture_from_file(file);
-        if !picture.is_some_and(|picture| editor.new_style_from_image(style, &picture)) {
+        if !picture.is_some_and(|picture| make(&editor, &picture)) {
             let name = file.basename().unwrap_or_default();
             self.alert(
                 &tr("Cannot open {name}").replace("{name}", &name.to_string_lossy()),
@@ -497,15 +514,15 @@ impl DocumentWindow {
         }
     }
 
-    /// Asks for a new name of an object style, and renames it; a name
-    /// that another style of its kind has is refused, and an alert says
-    /// so.
-    fn rename_object_style(self: &Rc<Self>, editor: &TextEditor, id: desk_model::StyleId) {
+    /// Asks for a new name of the style of objects or of tables called `name`,
+    /// which `rename` gives it; a name that another style of its kind has is
+    /// refused, and an alert says so.
+    pub(super) fn rename_style(
+        self: &Rc<Self>,
+        name: &str,
+        rename: impl Fn(&TextEditor, &str) -> Result<(), desk_model::ModelError> + 'static,
+    ) {
         use adw::prelude::*;
-        let document = editor.document();
-        let Some(style) = document.object_styles().get(id) else {
-            return;
-        };
         let dialog = adw::AlertDialog::new(Some(&crate::i18n::tr("Rename Style")), None);
         let list = gtk::ListBox::builder()
             .selection_mode(gtk::SelectionMode::None)
@@ -515,7 +532,7 @@ impl DocumentWindow {
             .title(crate::i18n::tr("Name"))
             .activates_default(true)
             .build();
-        entry.set_text(&crate::object_styles_pane::style_name(&style.name));
+        entry.set_text(&crate::object_styles_pane::style_name(name));
         list.append(&entry);
         dialog.set_extra_child(Some(&list));
         dialog.add_response("cancel", &crate::i18n::tr("_Cancel"));
@@ -524,14 +541,14 @@ impl DocumentWindow {
         dialog.set_default_response(Some("rename"));
         dialog.set_close_response("cancel");
         let weak = Rc::downgrade(self);
-        let editor = editor.clone();
         dialog.connect_response(None, move |_, response| {
             let Some(this) = weak.upgrade() else { return };
+            let Some(editor) = this.editor() else { return };
             if response != "rename" {
                 return;
             }
             if let Err(desk_model::ModelError::DuplicateStyleName(name)) =
-                editor.rename_object_style(id, &entry.text())
+                rename(&editor, &entry.text())
             {
                 let body = if name.is_empty() {
                     crate::i18n::tr("A style needs a name.")

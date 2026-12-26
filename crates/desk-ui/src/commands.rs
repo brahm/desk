@@ -2161,6 +2161,31 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.default-object-style", n_("Define as _Default Style")),
     Command::menu("win.rename-object-style", n_("_Rename Style…")),
     Command::menu("win.delete-object-style", n_("De_lete Style")),
+    Command::menu("win.copy-table-style", n_("Copy Table Style")).when(When::Table),
+    Command::menu("win.paste-table-style", n_("Paste Table Style")).when(When::Table),
+    Command::menu("win.create-table-style", n_("Create Table Style")).when(When::Table),
+    Command::menu(
+        "win.reapply-table-style",
+        n_("Reapply Table Style to Selection"),
+    )
+    .when(When::Table),
+    Command::menu(
+        "win.clear-table-style",
+        n_("Clear _Overrides and Apply Style"),
+    )
+    .when(When::Table),
+    Command::menu(
+        "win.redefine-table-style",
+        n_("Re_define Style from Selection"),
+    )
+    .when(When::Table),
+    Command::menu(
+        "win.table-style-from-image",
+        n_("Create Style from _Image…"),
+    )
+    .when(When::Table),
+    Command::menu("win.rename-table-style", n_("_Rename Style…")).when(When::Table),
+    Command::menu("win.delete-table-style", n_("De_lete Style")).when(When::Table),
     Command::menu(
         "styles.new-paragraph",
         n_("New _Paragraph Style from Selection…"),

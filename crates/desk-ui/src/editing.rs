@@ -126,7 +126,7 @@ use list_items::{ItemDrag, in_list};
 pub use mask::PICTURE_SIZES;
 pub use merge::MergePreview;
 pub use navigate::Navigate;
-pub use object_info::{ObjectInfo, ObjectStylesInfo};
+pub use object_info::ObjectInfo;
 pub use object_inserts::{NewShape, ShapeToSave};
 pub(crate) use objects::refresh_contour;
 pub use outline::OutlineRow;
@@ -136,6 +136,7 @@ pub use points::PointChange;
 pub(crate) use printing::pdf_target;
 pub use sections::has_sections_clip;
 pub(crate) use speech::say;
+pub use table_looks::TableStylesInfo;
 pub use tables::CellSelection;
 pub use text_format::Format;
 pub(crate) use text_format::differ;
@@ -198,6 +199,8 @@ struct State {
     /// The comments and changes in their order, for the document they
     /// were found in, which moving the cursor does not find again.
     review_order: std::cell::RefCell<Option<comments::ReviewOrder>>,
+    /// Whether tables have looks of their own, as last read.
+    own_looks: std::cell::RefCell<table_looks::OwnLooks>,
     /// Whether the marks of the comments are hidden (NS-0247).
     comments_hidden: bool,
     /// The boxes of the comments on the sheets and the slides themselves.
@@ -568,6 +571,7 @@ impl TextEditor {
                 layout,
                 reviewed: None,
                 review_order: std::cell::RefCell::new(None),
+                own_looks: std::cell::RefCell::default(),
                 comments_hidden: false,
                 surface_comments: Rc::default(),
                 cell_control: Rc::default(),

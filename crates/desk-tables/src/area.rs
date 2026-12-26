@@ -20,7 +20,7 @@ use gtk::{gio, glib};
 
 use desk_ui::app_area::{AppArea, Menu, SidebarPage};
 use desk_ui::i18n::{n_, tr};
-use desk_ui::{DocumentView, TextEditor};
+use desk_ui::{DocumentView, TableStylesPage, TextEditor};
 
 use crate::bars::{BottomBar, FormulaBar};
 use crate::inspector::Inspector;
@@ -57,21 +57,6 @@ const NAV_PAGES: [(&str, &str, &str, f64); 5] = [
     ("formulas", "formula-list", n_("Formula List"), SEARCH_WIDTH),
 ];
 
-/// The table styles of the Blank template of Numbers '09, in its order
-/// (NTAB-30), which the sidebar lists.
-const TABLE_STYLES: [&str; 10] = [
-    n_("Basic"),
-    n_("Basic (No Grid)"),
-    n_("Gray"),
-    n_("Gray Headers"),
-    n_("Gray Fill"),
-    n_("Beige"),
-    n_("Ledger"),
-    n_("Blue"),
-    n_("Blue Headers"),
-    n_("Blue Fill"),
-];
-
 /// What an action of the window does.
 type AreaAction = fn(&Rc<SheetsArea>);
 
@@ -90,6 +75,8 @@ pub(crate) struct SheetsArea {
     actions: gio::SimpleActionGroup,
     /// The pages of the sidebar: name, action, title, width and child.
     pages: Vec<(&'static str, &'static str, String, f64, Option<gtk::Widget>)>,
+    /// The page of the table styles (NINT-12).
+    styles: TableStylesPage,
     /// The sheets, of which it shows one.
     view: DocumentView,
     /// The view of the sheet, under the zoom that floats over it.
@@ -148,12 +135,18 @@ impl SheetsArea {
         let items_section = adw::SidebarSection::new();
         items_section.set_menu_model(Some(&menus::item_menu()));
         sidebar.append(items_section.clone());
+        let slot: Rc<RefCell<Option<std::rc::Weak<Self>>>> = Rc::new(RefCell::new(None));
+        let area = slot.clone();
+        let styles = TableStylesPage::new(move || {
+            let this = area.borrow().as_ref().and_then(std::rc::Weak::upgrade);
+            this.and_then(|this| this.editor())
+        });
         let pages = NAV_PAGES
             .into_iter()
             .map(|(name, action, title, width)| {
                 let child: gtk::Widget = match name {
                     "sheets" => sidebar.clone().upcast(),
-                    "table-styles" => table_styles_page().upcast(),
+                    "table-styles" => styles.widget().clone(),
                     // The window has them.
                     "comments" | "search" => return (name, action, tr(title), width, None),
                     _ => empty_page(
@@ -166,9 +159,8 @@ impl SheetsArea {
             })
             .collect();
 
-        let inspector_slot: Rc<RefCell<Option<std::rc::Weak<Self>>>> = Rc::new(RefCell::new(None));
         let inspector = {
-            let slot = inspector_slot.clone();
+            let slot = slot.clone();
             Inspector::new(move |name| {
                 let this = slot.borrow().as_ref().and_then(std::rc::Weak::upgrade);
                 if let Some(this) = this
@@ -192,6 +184,7 @@ impl SheetsArea {
             root,
             actions: gio::SimpleActionGroup::new(),
             pages,
+            styles,
             editor: RefCell::new(None),
             view,
             sheet_overlay,
@@ -204,7 +197,7 @@ impl SheetsArea {
             bottom,
             inspector,
         });
-        *inspector_slot.borrow_mut() = Some(Rc::downgrade(&this));
+        *slot.borrow_mut() = Some(Rc::downgrade(&this));
         this.add_actions();
         this.connect_sidebar();
         this.connect_view();
@@ -263,6 +256,7 @@ impl SheetsArea {
             .area()
             .update_property(&[gtk::accessible::Property::Label(&sheet.name)]);
         self.fill_sidebar(&document, current, &sheet, selected);
+        self.styles.show(&editor);
         let table = item.is_some_and(crate::view::SheetItem::is_table);
         self.inspector.show(view::counts(&document), &sheet, table);
         self.bottom.show_count(
@@ -735,28 +729,6 @@ fn empty_page(icon: &str, title: &str, description: &str) -> gtk::Widget {
         .upcast()
 }
 
-/// The table styles of the document, as the Styles pane of Numbers listed
-/// them (NTAB-30).
-fn table_styles_page() -> gtk::ScrolledWindow {
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["navigation-sidebar"])
-        .build();
-    desk_ui::labelled(&list, &tr("Table Styles"));
-    for style in TABLE_STYLES {
-        let row = adw::ActionRow::builder()
-            .title(tr(style))
-            .sensitive(false)
-            .build();
-        list.append(&row);
-    }
-    gtk::ScrolledWindow::builder()
-        .child(&list)
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .build()
-}
-
 impl AppArea for SheetsArea {
     fn widget(&self) -> gtk::Widget {
         self.root.clone().upcast()
@@ -888,10 +860,5 @@ mod tests {
                 "win.insert-comment",
             ]
         );
-    }
-
-    #[test]
-    fn ntab_30_the_styles_are_those_of_the_blank_template() {
-        assert_eq!(TABLE_STYLES.len(), 10);
     }
 }

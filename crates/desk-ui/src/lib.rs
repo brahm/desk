@@ -706,6 +706,7 @@ pub use templates::{TEXT_TEMPLATES, new_text, with_ready_styles};
 pub use document_controls::{grouped, show_zoom, zoom_menu, zoom_pill};
 pub use formatting::{labelled, set_state};
 pub use nav_sidebar::WIDTH as SIDEBAR_WIDTH;
+pub use table_styles::TableStylesPage;
 pub use undo_names::{redo_label, undo_label};
 pub use window::{
     append_author_colors, bar_menu, cells_menu, guides_menu, line_menu, window_menus,

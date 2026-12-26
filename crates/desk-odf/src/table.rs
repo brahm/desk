@@ -24,6 +24,8 @@ pub struct Table {
     pub name: Option<String>,
     /// `table:style-name`.
     pub style: Option<String>,
+    /// `table:template-name`: the table template whose look it follows.
+    pub template: Option<String>,
     /// The columns, with their repetitions written out.
     pub columns: Vec<TableColumn>,
     /// How many of the first columns are in `table:table-header-columns`.
@@ -220,6 +222,7 @@ pub(crate) fn read_table(e: &Element, flow: &dyn Fn(&Element) -> Vec<Paragraph>)
     let mut table = Table {
         name: e.attr(TABLE, "name").map(str::to_owned),
         style: e.attr(TABLE, "style-name").map(str::to_owned),
+        template: e.attr(TABLE, "template-name").map(str::to_owned),
         desk: e.attr(DESK, "table").map(str::to_owned),
         ..Table::default()
     };
@@ -536,6 +539,7 @@ pub(crate) fn write_table_with(
     w.start("table:table");
     w.attr_opt("table:name", table.name.as_deref());
     w.attr_opt("table:style-name", table.style.as_deref());
+    w.attr_opt("table:template-name", table.template.as_deref());
     w.attr_opt("desk:table", table.desk.as_deref());
     first(w);
     let header_columns = table.header_columns.min(table.columns.len());
@@ -767,6 +771,8 @@ pub struct TableTemplate {
     pub body: Option<String>,
     /// The cell style of every other row (`table:even-rows`).
     pub even_rows: Option<String>,
+    /// `desk:default-table-style`: whether new tables take it.
+    pub default: bool,
 }
 
 /// The parts of a table template, by element, with how to reach them.
@@ -803,6 +809,7 @@ pub(crate) fn table_template(e: &Element) -> Option<TableTemplate> {
         first_column: part("first-column"),
         body: part("body"),
         even_rows: part("even-rows"),
+        default: e.attr(DESK, "default-table-style") == Some("true"),
     })
 }
 
@@ -816,6 +823,9 @@ pub(crate) fn write_table_template(w: &mut Writer, template: &TableTemplate) {
         .attr("table:first-row-end-column", "row")
         .attr("table:last-row-start-column", "row")
         .attr("table:last-row-end-column", "row");
+    if template.default {
+        w.attr("desk:default-table-style", "true");
+    }
     for (name, part) in TEMPLATE_PARTS {
         if let Some(style) = part(template) {
             w.start(name).attr("table:style-name", style);

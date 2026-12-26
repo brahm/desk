@@ -299,7 +299,8 @@ impl TextEditor {
     }
 
     /// Inserts the text of the clipboard over the selection with the
-    /// format at the cursor: Paste and Match Style (TXT-04).
+    /// format at the cursor: Paste and Match Style (TXT-04). A table comes with
+    /// the style of new tables (NEST-04).
     pub fn paste_matching_style(&self) {
         if self.refuse_if_locked() {
             return;
@@ -317,7 +318,7 @@ impl TextEditor {
         let cells = self.selected_cells().is_some();
         if match cells {
             true => self.paste_objects_in_cell(),
-            false => self.paste_objects(),
+            false => self.paste_objects(keep),
         } {
             return;
         }

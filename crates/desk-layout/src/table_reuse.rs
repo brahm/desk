@@ -88,14 +88,18 @@ impl Made {
                     && self.numbers == was.numbers
                     && self.locale == was.locale
                     && self.settings == was.settings
-                    && self.styles == was.styles;
+                    && self.styles == was.styles
+                    && self.table.header_cols() == was.table.header_cols();
                 if !alike {
                     return None;
                 }
                 for (row, from) in rows.iter_mut().enumerate() {
                     let row = row as u32;
                     *from = from.filter(|from| {
-                        !self.typed.contains(&row)
+                        // The text of a header looks as its part.
+                        self.table.region(row, 0) == was.table.region(*from, 0)
+                            && self.table.region(row, u32::MAX) == was.table.region(*from, u32::MAX)
+                            && !self.typed.contains(&row)
                             && !was.typed.contains(from)
                             && self.values.same_row(row, &was.values, *from)
                     });

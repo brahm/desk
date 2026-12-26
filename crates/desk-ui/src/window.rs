@@ -239,6 +239,8 @@ pub struct DocumentWindow {
     /// Whether each action that the window turned on or off should be
     /// on, before the rule of its command (B-168 AC-10).
     wanted: RefCell<std::collections::HashMap<String, bool>>,
+    /// The commands on styles that have nothing to do for what is selected.
+    idle: RefCell<std::collections::HashSet<&'static str>>,
     /// What is selected and what the document has, which the rules of the
     /// commands read; none without a document of pages.
     command_state: Cell<Option<commands::State>>,
@@ -1075,6 +1077,7 @@ impl DocumentWindow {
             missing: profile.missing(),
             area_actions: RefCell::default(),
             wanted: RefCell::default(),
+            idle: RefCell::default(),
             command_state: Cell::new(None),
             page_seen: Cell::new(None),
             context_popover: RefCell::new(None),
@@ -1903,6 +1906,7 @@ impl DocumentWindow {
             "table-wrap",
             editor.cells_wrap().to_variant(),
         );
+        self.show_table_style_states(&editor);
         for (action, rows) in tables::FREEZE_ACTIONS {
             formatting::set_state(
                 &self.actions,
@@ -2272,9 +2276,23 @@ impl DocumentWindow {
         }
     }
 
+    /// Says whether a command on styles has something to do for what is
+    /// selected, which stays when [`Self::refresh`] turns the commands on.
+    fn enable_for_selection(&self, name: &'static str, on: bool) {
+        match on {
+            true => self.idle.borrow_mut().remove(name),
+            false => self.idle.borrow_mut().insert(name),
+        };
+        let wanted = self.wanted.borrow().get(name).copied().unwrap_or(true);
+        self.enable(name, wanted);
+    }
+
     /// Whether the rule of the command of `name` holds for what is
     /// selected now (B-168 AC-10).
     fn allows(&self, name: &str) -> bool {
+        if self.idle.borrow().contains(name) {
+            return false;
+        }
         match (self.command_state.get(), self.rules.get(name)) {
             (Some(state), Some(when)) => when.holds(&state),
             _ => true,

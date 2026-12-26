@@ -312,6 +312,9 @@ pub struct NamedRange {
     pub end: (u32, u32),
     /// `desk:table`: the table of Desk, as on a `table:table`.
     pub desk: Option<String>,
+    /// `desk:template-name`: the table template whose look the table follows,
+    /// as `table:template-name` of a `table:table`.
+    pub template: Option<String>,
     /// `desk:x` and `desk:y`: where the table is on the sheet.
     pub at: Option<(crate::Length, crate::Length)>,
     /// `desk:z-index`: its place among the objects of the sheet, from
@@ -441,6 +444,7 @@ fn named_range(e: &Element) -> Option<NamedRange> {
         start: (start_row, start_column),
         end: (end_row, end_column),
         desk: e.attr(crate::ns::DESK, "table").map(str::to_owned),
+        template: e.attr(crate::ns::DESK, "template-name").map(str::to_owned),
         at: length("x").zip(length("y")),
         z_index: e
             .attr(crate::ns::DESK, "z-index")
@@ -575,6 +579,7 @@ pub(crate) fn write_spreadsheet(
                 .attr("table:base-cell-address", &range.base())
                 .attr("table:cell-range-address", &range.address());
             w.attr_opt("desk:table", range.desk.as_deref());
+            w.attr_opt("desk:template-name", range.template.as_deref());
             if let Some((x, y)) = range.at {
                 w.attr("desk:x", &x.to_string())
                     .attr("desk:y", &y.to_string());

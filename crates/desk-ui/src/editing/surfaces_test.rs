@@ -294,12 +294,14 @@ fn s086_t169_the_styles_of_objects_tables_and_charts() {
 
             editor.insert_table();
             let styles = editor.table_styles();
-            let now = editor.current_table_style();
+            let current = || editor.table_styles_info().current;
+            let now = current();
+            assert_eq!(now, Some(styles[0].id));
             let next = styles.iter().find(|s| Some(s.id) != now).unwrap().id;
             changes(editor, &say("a table style"), || {
-                editor.apply_table_style(next)
+                editor.apply_table_style(next, false)
             });
-            assert_eq!(editor.current_table_style(), Some(next));
+            assert_eq!(current(), Some(next));
             editor.create_table_style();
             assert_eq!(editor.table_styles().len(), styles.len() + 1);
 
@@ -313,6 +315,109 @@ fn s086_t169_the_styles_of_objects_tables_and_charts() {
             assert_eq!(editor.current_chart_style(), Some(next));
             editor.create_chart_style();
             assert_eq!(editor.chart_styles().len(), styles + 1);
+        });
+    });
+}
+
+/// NEST-01 to NEST-06, T068, S127, T007 (B-122-look-of-tables AC-26 to AC-31):
+/// the commands on the table styles.
+#[test]
+fn b122_t068_s127_t007_tables_follow_their_styles() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            editor.insert_table();
+            let first = selected(editor).id;
+            editor.insert_table();
+            let second = selected(editor).id;
+            let table = |id| editor.table_of(id).unwrap();
+            let info = || editor.table_styles_info();
+            let basic = info().styles[0].id;
+            assert!(info().selected);
+            assert_eq!((info().current, info().modified), (Some(basic), false));
+            assert_eq!(info().default, Some(basic));
+
+            // What a cell has of its own is said, and one command of the table
+            // or of the cells takes it off.
+            let red = desk_model::Rgba::rgb(200, 0, 0);
+            select_cells(editor, second, (1, 0), (2, 1));
+            editor.set_cell_fill(Some(desk_model::table::CellFill::Color(red)));
+            assert!(info().modified, "{}", say("a fill"));
+            select_cells(editor, second, (1, 0), (1, 1));
+            changes(editor, &say("reapply"), || editor.reapply_table_style());
+            let own = |row, col| table(second).cell(row, col).style.fill.clone();
+            assert_eq!((own(1, 0), own(1, 1)), (None, None));
+            assert!(own(2, 0).is_some() && own(2, 1).is_some());
+            editor.select_objects(vec![second]);
+            let kept = info().styles[2].id;
+            editor.apply_table_style(kept, false);
+            assert!(own(2, 0).is_some());
+            assert!(info().modified);
+            changes(editor, &say("clear"), || {
+                editor.apply_table_style(basic, true)
+            });
+            assert!(!table(second).has_own_looks());
+            assert_eq!((info().current, info().modified), (Some(basic), false));
+
+            // The other table of the style takes what the style takes.
+            select_cells(editor, second, (0, 0), (0, table(second).cols() - 1));
+            editor.set_cell_fill(Some(desk_model::table::CellFill::Color(red)));
+            let before = table(second).cell_fill(0, 2);
+            editor.redefine_table_style(basic);
+            assert_eq!(table(second).cell_fill(0, 2), before);
+            assert_eq!(table(second).cell(0, 2).style.fill, None);
+            assert_eq!(table(first).style.header_row_fill, Some(red));
+            assert!(!info().modified, "{}", say("redefined"));
+
+            // Two tables at once take a style, and a copied one.
+            editor.select_objects(vec![first, second]);
+            editor.apply_table_style(kept, false);
+            assert_eq!(info().current, Some(kept));
+            editor.select_objects(vec![first]);
+            editor.apply_table_style(basic, false);
+            editor.copy_table_style();
+            editor.select_objects(vec![first, second]);
+            assert_eq!(info().current, None);
+            editor.paste_table_style();
+            assert_eq!((info().current, info().modified), (Some(basic), false));
+
+            // New tables take the default.
+            editor.set_default_table_style(kept);
+            editor.insert_table();
+            assert_eq!(info().current, Some(kept));
+            let third = selected(editor).id;
+            // So does a table pasted to match, with nothing of its own.
+            select_cells(editor, second, (1, 0), (1, 1));
+            editor.set_cell_fill(Some(desk_model::table::CellFill::Color(red)));
+            editor.select_objects(vec![second]);
+            assert!(editor.copy_objects());
+            assert!(editor.paste_objects(true));
+            assert_eq!((info().current, info().modified), (Some(basic), true));
+            assert!(editor.paste_objects(false));
+            assert_eq!((info().current, info().modified), (Some(kept), false));
+            editor.delete_objects();
+
+            // A style of an image has its color, and the others of its look.
+            let image = desk_model::Picture::from_svg(
+                br##"<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9" fill="#208020"/></svg>"##
+                    .as_slice(),
+                9.0,
+                9.0,
+            );
+            assert!(editor.table_style_from_image(kept, &image.unwrap()));
+            let styles = info().styles;
+            assert_eq!(styles.len(), 13);
+            let green = desk_model::Rgba::rgb(0x20, 0x80, 0x20);
+            assert_eq!(styles[12].look.header_row_fill, Some(green));
+            assert_eq!(styles[12].look.font, styles[2].look.font);
+            editor.move_table_style(styles[12].id, 0);
+            assert_eq!(info().styles[0].id, styles[12].id);
+            assert!(editor.rename_table_style(kept, "Mine").is_ok());
+            assert!(editor.rename_table_style(kept, "Green").is_err());
+            let look = table(third).style.clone();
+            editor.delete_table_style(kept);
+            assert_eq!(table(third).style, look);
+            assert_eq!(info().styles.len(), 12);
         });
     });
 }

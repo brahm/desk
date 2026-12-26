@@ -551,7 +551,7 @@ mod tests {
 
                 editor.select_objects(vec![b]);
                 assert!(editor.copy_objects());
-                assert!(editor.paste_objects());
+                assert!(editor.paste_objects(true));
                 let copy = editor.selected_objects()[0];
                 assert_eq!(shown(copy), (at.0 + 10.0, at.1 + 10.0));
                 place(on_page, copy);

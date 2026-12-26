@@ -103,6 +103,7 @@ fn whole(document: &Document, sheet: bool) -> Vec<String> {
             }
             if let desk_model::ObjectKind::Table(table) = &mut object.kind {
                 let table = std::sync::Arc::make_mut(table);
+                table.follows = table.follows.map(|_| std::num::NonZeroU64::MIN);
                 for ((row, column), _) in table.comments() {
                     let id = std::num::NonZeroU64::MIN;
                     table.cell_mut(row, column).comment = (!sheet).then_some(id);
@@ -5196,6 +5197,11 @@ fn pxv_14_table_styles_are_kept_as_table_templates() {
                 line.border.width = 1_000 * width;
             }
             table.style.lines.outline.border.style = desk_table::LineStyle::Dashed;
+            // So have its letters (NEST-02, NEST-03).
+            table.style.texts.header_column = desk_table::PartText {
+                color: desk_table::Rgba::rgb(0x22, 0x55, 0x88),
+                bold: true,
+            };
             let id = edit.new_id();
             edit.add_object(desk_model::Object::new(
                 id,
@@ -5207,12 +5213,12 @@ fn pxv_14_table_styles_are_kept_as_table_templates() {
         .unwrap();
     editor
         .edit("Create Table Style", |edit| {
-            edit.create_table_style(id, "Table Style {number}")
-                .map(drop)
+            let style = edit.create_table_style(id, "Table Style {number}")?;
+            edit.set_default_table_style(style.expect("the object is a table"))
         })
         .unwrap();
     let document = editor.document();
-    assert_eq!(document.table_styles().len(), 7);
+    assert_eq!(document.table_styles().len(), 13);
     let bytes = write_odt(document).unwrap();
     keep("pxv-table-styles.odt", &bytes);
     let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
@@ -5229,6 +5235,20 @@ fn pxv_14_table_styles_are_kept_as_table_templates() {
             .collect()
     };
     assert_eq!(looks(&read), looks(document));
+    // The table still follows its style, which new tables take (NEST-04).
+    let followed = |d: &Document| -> Vec<String> {
+        let styles = d.table_styles();
+        d.objects()
+            .iter()
+            .filter_map(|object| match &object.kind {
+                desk_model::ObjectKind::Table(table) => styles.of_table(table),
+                _ => None,
+            })
+            .chain(styles.default_set().and_then(|id| styles.get(id)))
+            .map(|style| style.name.to_string())
+            .collect()
+    };
+    assert_eq!(followed(&read), ["Table Style 1", "Table Style 1"]);
 }
 
 #[test]

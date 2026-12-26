@@ -8,6 +8,7 @@
 
 use std::rc::Rc;
 
+use desk_model::StyleId;
 use desk_model::chart::ChartKind;
 use desk_model::table::{BorderSet, FillDirection, Split, Step, TableKind};
 use gtk::prelude::*;
@@ -15,9 +16,10 @@ use gtk::{gio, glib};
 
 use super::DocumentWindow;
 use crate::editing::TextEditor;
+use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 41] = [
+pub(super) const TABLE_ACTIONS: [&str; 58] = [
     "insert-table",
     "insert-table-kind",
     "insert-chart",
@@ -55,6 +57,23 @@ pub(super) const TABLE_ACTIONS: [&str; 41] = [
     "table-distribute-rows",
     "table-distribute-columns",
     "table-border",
+    "table-style",
+    "copy-table-style",
+    "paste-table-style",
+    "create-table-style",
+    "reapply-table-style",
+    "clear-table-style",
+    "redefine-table-style",
+    "table-style-from-image",
+    "rename-table-style",
+    "delete-table-style",
+    "apply-one-table-style",
+    "clear-one-table-style",
+    "redefine-one-table-style",
+    "image-one-table-style",
+    "default-one-table-style",
+    "rename-one-table-style",
+    "delete-one-table-style",
     "conditional-highlighting",
     "show-highlighting-rules",
     "edit-chart-data",
@@ -92,7 +111,12 @@ type EditorAction = fn(&TextEditor);
 
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 30] = [
+        self.add_table_style_actions();
+        let simple: [(&str, EditorAction); 34] = [
+            ("copy-table-style", TextEditor::copy_table_style),
+            ("paste-table-style", TextEditor::paste_table_style),
+            ("create-table-style", TextEditor::create_table_style),
+            ("reapply-table-style", TextEditor::reapply_table_style),
             ("insert-table", TextEditor::insert_table),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("table-add-row-above", |e| e.add_rows(false)),
@@ -252,6 +276,109 @@ impl DocumentWindow {
     }
 }
 
+impl DocumentWindow {
+    /// The commands on the table styles (PXV-14, NEST-01 to NEST-06): on that
+    /// of the selected table, and on the one whose sample has the menu, which
+    /// the target names.
+    fn add_table_style_actions(self: &Rc<Self>) {
+        /// A command on one of the table styles.
+        type OneStyle = fn(&Rc<DocumentWindow>, &TextEditor, StyleId);
+        // The style of the selected table is the state, and choosing another
+        // applies it.
+        let text = Some(glib::VariantTy::STRING);
+        let action = gio::SimpleAction::new_stateful("table-style", text, &"".to_variant());
+        let weak = Rc::downgrade(self);
+        action.connect_activate(move |_, target| {
+            let style = target.and_then(|t| style_of_target(t.str()?));
+            if let Some((style, editor)) = style.zip(weak.upgrade().and_then(|this| this.editor()))
+            {
+                editor.apply_table_style(style, false);
+            }
+        });
+        self.actions.add_action(&action);
+        let clear: OneStyle = |_, editor, style| editor.apply_table_style(style, true);
+        let redefine: OneStyle = |_, editor, style| editor.redefine_table_style(style);
+        let image: OneStyle = |this, _, style| {
+            this.style_from_image(move |editor, picture| {
+                editor.table_style_from_image(style, picture)
+            });
+        };
+        let rename: OneStyle = |this, editor, id| {
+            if let Some(style) = editor.document().table_styles().get(id) {
+                this.rename_style(&style.name, move |editor, name| {
+                    editor.rename_table_style(id, name)
+                });
+            }
+        };
+        let delete: OneStyle = |_, editor, style| editor.delete_table_style(style);
+        for (name, of_target, run) in [
+            ("clear-table-style", false, clear),
+            ("redefine-table-style", false, redefine),
+            ("table-style-from-image", false, image),
+            ("rename-table-style", false, rename),
+            ("delete-table-style", false, delete),
+            ("apply-one-table-style", true, |_, editor, style| {
+                editor.apply_table_style(style, false);
+            }),
+            ("clear-one-table-style", true, clear),
+            ("redefine-one-table-style", true, redefine),
+            ("image-one-table-style", true, image),
+            ("default-one-table-style", true, |_, editor, style| {
+                editor.set_default_table_style(style);
+            }),
+            ("rename-one-table-style", true, rename),
+            ("delete-one-table-style", true, delete),
+        ] {
+            let action = gio::SimpleAction::new(name, text.filter(|_| of_target));
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, target| {
+                let Some(this) = weak.upgrade() else { return };
+                let Some(editor) = this.editor() else { return };
+                let style = match target {
+                    Some(target) => target.str().and_then(style_of_target),
+                    None => editor.table_styles_info().current,
+                };
+                if let Some(style) = style {
+                    run(&this, &editor, style);
+                }
+            });
+            self.actions.add_action(&action);
+        }
+    }
+
+    /// Turns the commands on the table styles on and off, and shows the style
+    /// of the selected tables.
+    pub(super) fn show_table_style_states(&self, editor: &TextEditor) {
+        let info = editor.table_styles_info();
+        let current = info.current.map(style_target).unwrap_or_default();
+        crate::formatting::set_state(&self.actions, "table-style", current.to_variant());
+        let free = info.selected && !editor.selection_locked();
+        let one = info.styles.len() > 1;
+        let has = info.current.is_some();
+        for (name, on) in [
+            ("table-style", free),
+            ("copy-table-style", true),
+            ("paste-table-style", free && editor.can_paste_table_style()),
+            ("create-table-style", free),
+            ("reapply-table-style", free && has),
+            ("clear-table-style", free && has),
+            ("redefine-table-style", free && has && info.modified),
+            ("table-style-from-image", has),
+            ("rename-table-style", has),
+            ("delete-table-style", has && one),
+            ("apply-one-table-style", free),
+            ("clear-one-table-style", free),
+            ("redefine-one-table-style", free),
+            ("image-one-table-style", true),
+            ("default-one-table-style", true),
+            ("rename-one-table-style", true),
+            ("delete-one-table-style", one),
+        ] {
+            self.enable_for_selection(name, on);
+        }
+    }
+}
+
 /// Selects what a value of `win.table-select` names.
 fn select(editor: &TextEditor, what: &str) {
     let (extend, end) = match what.strip_prefix("to-") {
@@ -395,6 +522,72 @@ mod tests {
         });
         assert!(
             found.is_some() || std::env::var_os("CI").is_none(),
+            "no display in CI"
+        );
+    }
+
+    /// T007, T068, S127 (B-122-look-of-tables AC-25 to AC-29): the commands on
+    /// the table styles, in the menus and from the samples.
+    #[test]
+    fn b122_t068_the_commands_on_the_table_styles_follow_the_selection() {
+        const TABLES: crate::Profile =
+            crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.TableStylesTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &TABLES);
+            document.new_from_blank();
+            let editor = document.editor().unwrap();
+            let on = |name: &str| document.actions.is_action_enabled(name);
+            let run = |name: &str, style: Option<StyleId>| {
+                let target = style.map(|style| style_target(style).to_variant());
+                ActionGroupExt::activate_action(&document.actions, name, target.as_ref());
+            };
+            let of_table = [
+                "table-style",
+                "create-table-style",
+                "reapply-table-style",
+                "clear-table-style",
+                "rename-table-style",
+                "delete-table-style",
+                "apply-one-table-style",
+                "redefine-one-table-style",
+            ];
+            assert_eq!(of_table.map(on), [false; 8]);
+            assert!(on("default-one-table-style") && on("delete-one-table-style"));
+            editor.insert_table();
+            assert_eq!(of_table.map(on), [true; 8]);
+            let blue = editor.table_styles_info().styles[2].id;
+            run("table-style", Some(blue));
+            let state = document.actions.action_state("table-style");
+            let state = state.and_then(|state| state.get::<String>());
+            assert_eq!(state, Some(style_target(blue)));
+            // There is something to redefine once the table looks otherwise.
+            assert!(!on("redefine-table-style"));
+            editor.change_table("Change", |table, _| table.style.font_size = 20_000);
+            assert!(on("redefine-table-style"));
+            run("redefine-table-style", None);
+            let size = || editor.table_styles_info().styles[2].look.font_size;
+            assert_eq!(size(), 20_000);
+            assert!(!on("redefine-table-style"));
+            run("default-one-table-style", Some(blue));
+            assert_eq!(editor.table_styles_info().default, Some(blue));
+            run("delete-table-style", None);
+            assert_eq!(editor.table_styles().len(), 11);
+            assert!(!on("clear-table-style"), "the table has no style");
+            // So do those on the styles of objects.
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            assert!(on("default-object-style") && !on("update-object-style"));
+            assert!(!on("create-table-style"));
+            document.window().destroy();
+            true
+        });
+        assert!(
+            found == Some(true) || std::env::var_os("CI").is_none(),
             "no display in CI"
         );
     }

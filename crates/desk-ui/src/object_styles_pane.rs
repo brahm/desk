@@ -16,10 +16,10 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::ObjectStyle;
+use desk_model::{ObjectStyle, Picture, StyleId};
 use gtk::{gdk, gio, glib};
 
-use crate::editing::ObjectStylesInfo;
+use crate::editing::TextEditor;
 use crate::formatting::{EditorOf, labelled};
 use crate::gallery_pane::dropped_at;
 use crate::i18n::{n_, tr};
@@ -29,7 +29,7 @@ use crate::rows;
 /// The names of the styles of the library, translated where Desk made
 /// them; a name the user gave stays as it is.
 pub fn style_name(name: &str) -> String {
-    const LIBRARY: [&str; 20] = [
+    const LIBRARY: [&str; 25] = [
         n_("Basic"),
         n_("Blue"),
         n_("Green"),
@@ -50,6 +50,12 @@ pub fn style_name(name: &str) -> String {
         n_("Reflection"),
         n_("Photo"),
         n_("Gallery"),
+        // Those of tables, with the one that Desk had before.
+        n_("Light Gray"),
+        n_("Light Green"),
+        n_("Light Orange"),
+        n_("Light Red"),
+        n_("Striped"),
     ];
     if LIBRARY.contains(&name) {
         tr(name)
@@ -84,29 +90,86 @@ pub fn commands_menu() -> gio::Menu {
     menu
 }
 
-/// What a drag of a sample says before the number of its place.
-const DRAGGED: &str = "desk-object-style:";
-
-/// How many styles a page shows, in one line.
+/// How many styles a page shows.
 const PAGE: usize = 6;
 
-/// The previews of the styles of the selected object's kind, six a page,
-/// and after them the button that makes a style. There are two pages at
-/// least, as in iWork.
-pub struct StylePicker {
+/// The styles that a [`StylePicker`] shows.
+pub(crate) trait Sampled: Clone + PartialEq + 'static {
+    /// What a drag of a sample says before the number of its place.
+    const DRAGGED: &'static str;
+    /// The action that makes a style of the selection, and what it is called.
+    const MAKE: (&'static str, &'static str);
+
+    fn id(&self) -> StyleId;
+
+    /// The button of the style, drawn in its look, with its menu.
+    fn button(&self) -> gtk::ToggleButton;
+
+    /// Whether a style can take the colors of an image.
+    fn takes_image(&self) -> bool;
+
+    /// Moves the style to a place among the samples.
+    fn move_to(editor: &TextEditor, style: StyleId, to: usize);
+
+    /// Makes a style like this with the colors of an image, if it has any.
+    fn from_image(editor: &TextEditor, like: StyleId, picture: &Picture) -> bool;
+}
+
+impl Sampled for ObjectStyle {
+    const DRAGGED: &'static str = "desk-object-style:";
+    const MAKE: (&'static str, &'static str) =
+        ("win.new-object-style", n_("New Style from Selection"));
+
+    fn id(&self) -> StyleId {
+        self.id
+    }
+
+    fn button(&self) -> gtk::ToggleButton {
+        preview(self)
+    }
+
+    fn takes_image(&self) -> bool {
+        self.kind.has_text()
+    }
+
+    fn move_to(editor: &TextEditor, style: StyleId, to: usize) {
+        editor.move_object_style(style, to);
+    }
+
+    fn from_image(editor: &TextEditor, like: StyleId, picture: &Picture) -> bool {
+        editor.new_style_from_image(like, picture)
+    }
+}
+
+/// The height of the samples that are as wide as they can be, in pixels.
+const TALL: i32 = 52;
+
+/// How the samples of a [`StylePicker`] stand.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Samples {
+    /// Six a page, in lines of this many, and after them the button that makes
+    /// a style. There are two pages at least, as in iWork.
+    Pages(usize),
+    /// All of them as wide as they can be, in lines of this many.
+    All(usize),
+}
+
+/// The previews of the styles of the selected object's kind, or of the tables.
+pub struct StylePicker<S> {
     editor: EditorOf,
+    samples: Samples,
     root: gtk::Box,
     pages: adw::Carousel,
     /// The styles shown, to make the previews again only when they change,
     /// and that of the object, whose page shows.
-    shown: RefCell<(Vec<ObjectStyle>, Option<desk_model::StyleId>)>,
+    shown: RefCell<(Vec<S>, Option<StyleId>)>,
     /// The style just moved, whose sample keeps the focus.
-    moved: Cell<Option<desk_model::StyleId>>,
+    moved: Cell<Option<StyleId>>,
     page: Rc<PageToShow>,
 }
 
-impl StylePicker {
-    pub fn new(editor: EditorOf) -> Rc<Self> {
+impl<S: Sampled> StylePicker<S> {
+    pub(crate) fn new(editor: EditorOf, samples: Samples) -> Rc<Self> {
         let pages = adw::Carousel::builder()
             // The wheel scrolls the pane that the pages are in.
             .allow_scroll_wheel(false)
@@ -116,6 +179,7 @@ impl StylePicker {
         let dots = adw::CarouselIndicatorDots::builder()
             .carousel(&pages)
             .halign(gtk::Align::Center)
+            .visible(matches!(samples, Samples::Pages(_)))
             .build();
         let click = gtk::GestureClick::new();
         let shown = pages.clone();
@@ -144,9 +208,10 @@ impl StylePicker {
         Rc::new(Self {
             page: PageToShow::new(&pages),
             editor,
+            samples,
             root,
             pages,
-            shown: RefCell::default(),
+            shown: RefCell::new((Vec::new(), None)),
             moved: Cell::default(),
         })
     }
@@ -158,25 +223,34 @@ impl StylePicker {
     /// Shows the styles of the kind of the selected object, at the page of
     /// its own style when that or the styles are others, or at that of a
     /// style just moved or made.
-    pub fn show(self: &Rc<Self>, info: &ObjectStylesInfo) {
-        let now = (info.styles.clone(), info.current);
-        let old = self.shown.replace(now);
-        if old.0 != info.styles {
-            self.make_pages(info);
-        } else if old.1 == info.current {
-            return;
+    pub fn show(self: &Rc<Self>, styles: &[S], current: Option<StyleId>) {
+        let old = {
+            let shown = self.shown.borrow();
+            if shown.0 == styles && shown.1 == current {
+                return;
+            }
+            drop(shown);
+            self.shown.replace((styles.to_vec(), current))
+        };
+        if old.0 != styles {
+            self.make_pages(styles);
         }
         let moved = self.moved.take();
-        let made = match info.styles.strip_prefix(old.0.as_slice()) {
-            Some([made]) => Some(made.id),
+        let made = match styles.strip_prefix(old.0.as_slice()) {
+            Some([made]) => Some(made.id()),
             _ => None,
         };
-        let style = moved.or(made).or(info.current);
-        let place = info.styles.iter().position(|s| Some(s.id) == style);
+        let style = moved.or(made).or(current);
+        let place = styles.iter().position(|s| Some(s.id()) == style);
         let place = place.unwrap_or(0);
-        let page = self.pages.nth_page((place / PAGE) as u32);
+        let (page, columns) = match self.samples {
+            Samples::Pages(columns) => (PAGE, columns),
+            Samples::All(columns) => (usize::MAX, columns),
+        };
+        let (page, place) = (self.pages.nth_page((place / page) as u32), place % page);
         let samples = page.clone().downcast::<gtk::Grid>().ok();
-        let sample = samples.and_then(|s| s.child_at((place % PAGE) as i32, 0));
+        let (column, line) = (place % columns, place / columns);
+        let sample = samples.and_then(|s| s.child_at(column as i32, line as i32));
         self.page.show(page, move || {
             if let (Some(_), Some(sample)) = (moved, sample) {
                 sample.grab_focus();
@@ -184,38 +258,43 @@ impl StylePicker {
         });
     }
 
-    fn make_pages(self: &Rc<Self>, info: &ObjectStylesInfo) {
+    fn make_pages(self: &Rc<Self>, styles: &[S]) {
         while self.pages.n_pages() > 0 {
             self.pages.remove(&self.pages.nth_page(0));
         }
-        let add = gtk::Button::builder()
-            .icon_name("list-add-symbolic")
-            .action_name("win.new-object-style")
-            .tooltip_text(tr("New Style from Selection"))
-            .css_classes(["flat", "desk-fill"])
-            .build();
-        labelled(&add, &tr("New Style from Selection"));
-        let places: Vec<gtk::Widget> = info
-            .styles
+        let mut places: Vec<gtk::Widget> = styles
             .iter()
             .enumerate()
             .map(|(place, style)| self.sample(place, style).upcast())
-            .chain(std::iter::once(add.upcast()))
             .collect();
+        let columns = match self.samples {
+            Samples::Pages(columns) => columns,
+            Samples::All(columns) => {
+                for place in &places {
+                    place.set_hexpand(true);
+                    if let Some(picture) = place.first_child() {
+                        picture.set_height_request(TALL);
+                    }
+                }
+                self.add_page(&places, columns);
+                return;
+            }
+        };
+        places.push(make_button::<S>().upcast());
         for places in places.chunks(PAGE) {
-            self.add_page(places);
+            self.add_page(places, columns);
         }
         if self.pages.n_pages() < 2 {
-            self.add_page(&[]);
+            self.add_page(&[], columns);
         }
     }
 
     /// The sample of a style at a place, which a drag, or Alt with an arrow,
     /// moves to the place of another, and which takes an image dropped on it
     /// as Create Style from Image does (B-300).
-    fn sample(self: &Rc<Self>, place: usize, style: &ObjectStyle) -> gtk::ToggleButton {
-        let button = preview(style);
-        let id = style.id;
+    fn sample(self: &Rc<Self>, place: usize, style: &S) -> gtk::ToggleButton {
+        let button = style.button();
+        let id = style.id();
         let keys = gtk::ShortcutController::new();
         for (key, step) in [("<Alt>Left", -1), ("<Alt>Right", 1)] {
             let weak = Rc::downgrade(self);
@@ -238,7 +317,7 @@ impl StylePicker {
             let button = drag.widget()?;
             let icon = gtk::WidgetPaintable::new(Some(&button));
             drag.set_icon(Some(&icon), x as i32, y as i32);
-            let named = format!("{DRAGGED}{place}");
+            let named = format!("{}{place}", S::DRAGGED);
             Some(gdk::ContentProvider::for_value(&named.to_value()))
         });
         button.add_controller(drag);
@@ -249,11 +328,11 @@ impl StylePicker {
                 return false;
             };
             let count = this.shown.borrow().0.len();
-            let from = crate::formatting::dragged_index(drop, value, DRAGGED, count);
+            let from = crate::formatting::dragged_index(drop, value, S::DRAGGED, count);
             let Some(from) = from else { return false };
             let right = x > f64::from(button.width()) / 2.0;
             let after = right != (button.direction() == gtk::TextDirection::Rtl);
-            let moved = this.shown.borrow().0.get(from).map(|style| style.id);
+            let moved = this.shown.borrow().0.get(from).map(S::id);
             // Once the drag has ended, as the samples are made again.
             glib::idle_add_local_once(move || {
                 if let Some(moved) = moved {
@@ -263,7 +342,7 @@ impl StylePicker {
             true
         });
         button.add_controller(drop);
-        if style.kind.has_text() {
+        if style.takes_image() {
             let drop = gtk::DropTarget::new(gdk::FileList::static_type(), gdk::DragAction::COPY);
             let weak = Rc::downgrade(self);
             drop.connect_drop(move |_, value, _, _| {
@@ -275,7 +354,7 @@ impl StylePicker {
                     .files()
                     .first()
                     .and_then(crate::bullet_pictures::document_picture_from_file);
-                picture.is_some_and(|picture| editor.new_style_from_image(id, &picture))
+                picture.is_some_and(|picture| S::from_image(&editor, id, &picture))
             });
             button.add_controller(drop);
         }
@@ -283,26 +362,30 @@ impl StylePicker {
     }
 
     /// Moves a style to a place among the samples.
-    fn move_style(&self, id: desk_model::StyleId, to: usize) {
-        let other = self.shown.borrow().0.get(to).is_some_and(|s| s.id != id);
+    fn move_style(&self, id: StyleId, to: usize) {
+        let other = self.shown.borrow().0.get(to).is_some_and(|s| s.id() != id);
         if other && let Some(editor) = (self.editor)() {
             self.moved.set(Some(id));
-            editor.move_object_style(id, to);
+            S::move_to(&editor, id, to);
         }
     }
 
-    fn add_page(&self, places: &[gtk::Widget]) {
+    fn add_page(&self, places: &[gtk::Widget], columns: usize) {
         let page = gtk::Grid::builder()
             .column_homogeneous(true)
             .column_spacing(2)
-            .halign(gtk::Align::Center)
+            .halign(match self.samples {
+                Samples::Pages(_) => gtk::Align::Center,
+                Samples::All(_) => gtk::Align::Fill,
+            })
             .hexpand(true)
             .build();
-        for column in 0..PAGE {
-            match places.get(column) {
-                Some(place) => page.attach(place, column as i32, 0, 1, 1),
+        for place in 0..places.len().max(PAGE) {
+            let (column, line) = ((place % columns) as i32, (place / columns) as i32);
+            match places.get(place) {
+                Some(place) => page.attach(place, column, line, 1, 1),
                 // Keeps the places of the others.
-                None => page.attach(&gtk::Label::new(None), column as i32, 0, 1, 1),
+                None => page.attach(&gtk::Label::new(None), column, line, 1, 1),
             }
         }
         // The keyboard brings the page of what it reaches.
@@ -316,6 +399,20 @@ impl StylePicker {
         page.add_controller(focus);
         self.pages.append(&page);
     }
+}
+
+/// The button that makes a style of the selection.
+pub(crate) fn make_button<S: Sampled>() -> gtk::Button {
+    let (action, name) = S::MAKE;
+    let name = tr(name);
+    let make = gtk::Button::builder()
+        .icon_name("list-add-symbolic")
+        .action_name(action)
+        .tooltip_text(&name)
+        .css_classes(["flat", "desk-fill"])
+        .build();
+    labelled(&make, &name);
+    make
 }
 
 /// The menu of a style: the commands on it, whichever style the object
@@ -455,28 +552,18 @@ pub struct StylesGroup {
     more: gtk::MenuButton,
     /// In place of the styles while the objects are of several kinds.
     none: gtk::Label,
-    picker: Rc<StylePicker>,
+    picker: Rc<StylePicker<ObjectStyle>>,
 }
 
 impl StylesGroup {
     pub fn new(editor: EditorOf) -> Rc<Self> {
-        let picker = StylePicker::new(editor);
-        let more = gtk::MenuButton::builder()
-            .icon_name("view-more-symbolic")
-            .menu_model(&commands_menu())
-            .tooltip_text(tr("Style Commands"))
-            .valign(gtk::Align::Center)
-            .build();
-        labelled(&more, &tr("Style Commands"));
-        let name = rows::ActionRow::new();
+        let picker = StylePicker::new(editor, Samples::Pages(PAGE));
+        let (group, name, more) = head(&tr("Object Styles"), &commands_menu());
         let none = gtk::Label::builder()
             .label(tr("No styles"))
             .css_classes(["dimmed"])
             .build();
         name.add_suffix(&none);
-        name.add_suffix(&more);
-        let group = rows::Group::builder().title(tr("Object Styles")).build();
-        group.add(&name);
         group.widget().add(picker.widget());
         Rc::new(Self {
             group,
@@ -509,20 +596,49 @@ impl StylesGroup {
             self.name.set_title(&tr("Multiple Object Types"));
             return;
         }
-        self.picker.show(styles);
+        self.picker.show(&styles.styles, styles.current);
         let current = styles
             .current
             .and_then(|id| styles.styles.iter().find(|s| s.id == id));
         let name = match current {
-            Some(style) if styles.modified => format!("{}*", style_name(&style.name)),
-            Some(style) if Some(style.id) == styles.default => {
-                format!("{} ({})", style_name(&style.name), tr("default"))
+            Some(style) => {
+                let default = Some(style.id) == styles.default;
+                said_of(&style.name, styles.modified, default)
             }
-            Some(style) => style_name(&style.name),
             None if styles.different => tr("Different Values"),
             None => tr("No style"),
         };
         self.name.set_title(&glib::markup_escape_text(&name));
+    }
+}
+
+/// A group of styles with the row that says the name of that of the selection
+/// and has their commands.
+pub(crate) fn head(
+    title: &str,
+    commands: &gio::Menu,
+) -> (rows::Group, rows::ActionRow, gtk::MenuButton) {
+    let more = gtk::MenuButton::builder()
+        .icon_name("view-more-symbolic")
+        .menu_model(commands)
+        .tooltip_text(tr("Style Commands"))
+        .valign(gtk::Align::Center)
+        .build();
+    labelled(&more, &tr("Style Commands"));
+    let name = rows::ActionRow::new();
+    name.add_suffix(&more);
+    let group = rows::Group::builder().title(title).build();
+    group.add(&name);
+    (group, name, more)
+}
+
+/// The name of a style as the head of its group says it.
+pub(crate) fn said_of(name: &str, modified: bool, default: bool) -> String {
+    let name = style_name(name);
+    match (modified, default) {
+        (true, _) => format!("{name}*"),
+        (false, true) => format!("{name} ({})", tr("default")),
+        (false, false) => name,
     }
 }
 
@@ -532,7 +648,7 @@ mod tests {
     use desk_model::{ObjectStyleKind, ObjectStyles};
 
     /// The buttons of a page, by their names.
-    fn names(picker: &StylePicker, page: u32) -> Vec<String> {
+    fn names(picker: &StylePicker<ObjectStyle>, page: u32) -> Vec<String> {
         let mut names = Vec::new();
         let mut child = picker.pages.nth_page(page).first_child();
         while let Some(place) = child {
@@ -552,16 +668,12 @@ mod tests {
             });
             // Eight styles, as those of the library and two more.
             let styles: Vec<ObjectStyle> = all.iter().take(8).cloned().collect();
-            let picker = StylePicker::new(Rc::new(|| None));
+            let picker = StylePicker::new(Rc::new(|| None), Samples::Pages(PAGE));
             let window = gtk::Window::builder().child(picker.widget()).build();
             window.present();
             let context = glib::MainContext::default();
             let shown = |at: usize| {
-                picker.show(&ObjectStylesInfo {
-                    current: Some(styles[at].id),
-                    styles: styles.clone(),
-                    ..ObjectStylesInfo::default()
-                });
+                picker.show(&styles, Some(styles[at].id));
                 let end = std::time::Instant::now() + std::time::Duration::from_secs(2);
                 let page = (at / PAGE) as f64;
                 while picker.pages.position() != page && std::time::Instant::now() < end {
@@ -582,11 +694,7 @@ mod tests {
             picker.pages.add_tick_callback(move |_, _| {
                 let (after, more) = (after.clone(), more.clone());
                 glib::idle_add_local_full(glib::Priority::HIGH, move || {
-                    after.show(&ObjectStylesInfo {
-                        current: Some(made),
-                        styles: more.clone(),
-                        ..ObjectStylesInfo::default()
-                    });
+                    after.show(&more, Some(made));
                     glib::ControlFlow::Break
                 });
                 glib::ControlFlow::Break
@@ -610,28 +718,25 @@ mod tests {
                 desk_model::NodeId::new(id).unwrap()
             });
             let line: Vec<ObjectStyle> = all.of_kind(ObjectStyleKind::Line).cloned().collect();
-            let mut info = ObjectStylesInfo {
-                styles: line.clone(),
-                ..ObjectStylesInfo::default()
-            };
-            let picker = StylePicker::new(Rc::new(|| None));
-            picker.show(&info);
+            let mut styles = line.clone();
+            let picker = StylePicker::new(Rc::new(|| None), Samples::Pages(PAGE));
+            picker.show(&styles, None);
             assert_eq!(picker.pages.n_pages(), 2);
             let first = names(&picker, 0);
             assert_eq!(first, ["Basic", "Thick", "Dashed", "Dotted", "Blue", "Red"]);
             assert_eq!(names(&picker, 1), ["New Style from Selection"]);
             // A style more takes the place of the button, which moves on.
-            info.styles.push(line[1].clone());
-            picker.show(&info);
+            styles.push(line[1].clone());
+            picker.show(&styles, None);
             assert_eq!(names(&picker, 1), ["Thick", "New Style from Selection"]);
             // Few styles still have the second page.
-            info.styles.truncate(2);
-            picker.show(&info);
+            styles.truncate(2);
+            picker.show(&styles, None);
             assert_eq!(names(&picker, 0).len(), 3);
             assert_eq!(picker.pages.n_pages(), 2);
             // The button of a full second page is on a third.
-            info.styles = [line.clone(), line].concat();
-            picker.show(&info);
+            styles = [line.clone(), line].concat();
+            picker.show(&styles, None);
             assert_eq!(names(&picker, 2), ["New Style from Selection"]);
         });
     }

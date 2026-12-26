@@ -2182,6 +2182,7 @@ impl<'a> Converter<'a> {
         let table = odf::Table {
             name: None,
             style: Some(table_style),
+            template: None,
             columns,
             header_columns: 0,
             header_rows,

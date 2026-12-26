@@ -117,6 +117,7 @@ pub(super) fn export_object(
         start: (top as u32, 0),
         end: ((top + rows - 1) as u32, (columns - 1) as u32),
         desk: written.desk.take(),
+        template: written.template.take(),
         at: Some((
             odf::Length(object.frame.x.to_pt()),
             odf::Length(object.frame.y.to_pt()),
@@ -326,6 +327,7 @@ fn add_tables(
         let mut part = odf::Table {
             name: Some(range.name.clone()),
             desk: range.desk.clone(),
+            template: range.template.clone(),
             columns: cut(&body.grid.columns, range.start.1, range.end.1),
             rows: rows
                 .iter()

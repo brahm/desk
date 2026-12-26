@@ -744,7 +744,28 @@ document.
   alignment. When more than letters are set, each `text:p` of the cell
   names the whole look too, and Desk takes it away again on reading.
 
+### The table styles (`table:table-template`)
+
+#### `desk:default-table-style`
+
+- Feature: the table style that new tables take, as Set as Default Style for
+  New Tables of Numbers '09 chooses it (NEST-05).
+- On: the `table:table-template` of the style, in `office:styles`.
+- Value: `true`; absent on the others. With none, new tables take the first
+  style.
+- Fallback: none; other programs use their own defaults.
+
 ### The tables of a sheet (`table:named-range`)
+
+#### `desk:template-name`
+
+- Feature: the table style that a table of a sheet follows (NEST-01).
+- On: the `table:named-range` of the table (below).
+- Value: the `table:name` of a `table:table-template` of the document. A
+  table on a page or a slide says it with the standard
+  `table:template-name` of its `table:table`, which a part of the grid of a
+  sheet has not.
+- Fallback: the cells keep the whole look of the table.
 
 #### `desk:table`, `desk:x`, `desk:y` and `desk:z-index`
 

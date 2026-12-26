@@ -32,6 +32,7 @@ impl<T: CellText> Table<T> {
         let area = self.clamped(area);
         let mut out = Self::new(area.rows, area.cols);
         out.style = self.style.clone();
+        out.follows = self.follows;
         out.options = self.options.clone();
         for (r, c) in area.cells() {
             let (nr, nc) = (r - area.row, c - area.col);
