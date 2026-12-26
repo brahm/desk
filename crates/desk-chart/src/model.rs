@@ -1296,6 +1296,65 @@ pub struct PieOptions {
     /// Whether the shadow falls from the whole pie rather than from each
     /// slice.
     pub group_shadow: bool,
+    /// The lines from the slices to labels outside them, if any.
+    #[serde(default)]
+    pub leader: Option<LeaderLines>,
+    /// Whether the title is in the hole of a donut rather than over it.
+    #[serde(default)]
+    pub title_in_middle: bool,
+}
+
+/// The lines from the slices of a pie to their labels (T128).
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct LeaderLines {
+    /// Whether the labels are in a column on each side, at the end of a line
+    /// with an elbow, rather than around the pie at the end of a straight
+    /// one.
+    pub angled: bool,
+    /// Their kind, color and width.
+    pub line: Border,
+    /// What each ends in, at the slice and at the label.
+    pub ends: (LineEnd, LineEnd),
+}
+
+impl Default for LeaderLines {
+    fn default() -> Self {
+        Self {
+            angled: false,
+            line: Border::solid(500, Rgba::rgb(0x77, 0x76, 0x7b)),
+            ends: (LineEnd::None, LineEnd::None),
+        }
+    }
+}
+
+/// What a series of a radar chart draws (T130).
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
+pub enum RadarStyle {
+    /// The area inside its points.
+    Area,
+    /// The line through them.
+    Line,
+    /// Both.
+    #[default]
+    AreaAndLine,
+}
+
+/// The options of a radar chart (T130), beside
+/// [`Chart::radar_circular`].
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub struct RadarOptions {
+    /// What each series draws.
+    pub style: RadarStyle,
+    /// How far the first category is turned, clockwise from the top, in
+    /// degrees.
+    pub rotation: u16,
+    /// Whether the radial lines go on past the edge of the grid.
+    pub extend: bool,
+    /// How far the names of the categories are from the edge, in percent of
+    /// the radius.
+    pub label_distance: u16,
 }
 
 impl Default for PieOptions {
@@ -1306,6 +1365,8 @@ impl Default for PieOptions {
             series_names: false,
             percentages: true,
             group_shadow: true,
+            leader: None,
+            title_in_middle: false,
         }
     }
 }
@@ -1437,6 +1498,9 @@ pub struct Chart {
     /// polygons (W141).
     #[serde(default)]
     pub radar_circular: bool,
+    /// The other options of a radar chart.
+    #[serde(default)]
+    pub radar: RadarOptions,
     /// For a column, bar, scatter or bubble chart in 2D: the interactive
     /// chart, which shows one data set at a time (W141). None for a chart
     /// that shows them all.
@@ -1609,6 +1673,7 @@ impl Chart {
             summary: None,
             bubble: BubbleOptions::default(),
             radar_circular: false,
+            radar: RadarOptions::default(),
             interactive: None,
             part_text: PartText::default(),
         }
