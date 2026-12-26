@@ -117,6 +117,7 @@ mod story;
 mod style;
 mod styling;
 mod table_style;
+mod table_text;
 mod text;
 mod toc;
 mod transaction;
@@ -194,6 +195,7 @@ pub use style::{
 };
 pub use styling::{CopiedStyle, Fragment, FragmentParagraph, Overrides};
 pub use table_style::{TableStyleEntry, TableStyles, look_of_color, set_table_font_size};
+pub use table_text::TextCells;
 pub use text::{LINE_BREAK, NO_BREAK_SPACE, Paragraph, Position, Run, TextFlow};
 pub use toc::{TocEntry, TocLevel, TocScope, TocSettings, tables_of_contents};
 pub use transaction::{Edit, Editor, MAX_UNDO, Signer, Tracker, Transaction, now};

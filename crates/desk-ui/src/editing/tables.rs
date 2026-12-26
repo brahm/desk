@@ -136,7 +136,7 @@ pub(super) fn fitting<T>(
 }
 
 /// The size a table takes on the pages of a document, in points.
-fn size_in(document: &Document, table: &Table) -> (f64, f64) {
+pub(super) fn size_in(document: &Document, table: &Table) -> (f64, f64) {
     let (w, h) = crate::with_text_system(|system| desk_layout::table_size(document, table, system));
     (f64::from(w), f64::from(h))
 }
@@ -446,20 +446,26 @@ impl TextEditor {
         if self.insert_table_on_sheet(style, kind) {
             return;
         }
-        let setup = self.state.borrow().layout.setup;
-        let mut room = setup.width.to_pt() - setup.margin_left.to_pt() - setup.margin_right.to_pt();
-        // As wide as the first column of the text, when it has more.
-        let columns = setup.layout.columns;
-        if columns.count > 1 {
-            room *= f64::from(columns.widths[0]) / 1_000_000.0;
-        }
-        let mut table = new_table(room);
+        let mut table = new_table(self.room_for_table(), (5, 4), 1);
         self.document().table_styles().dress(&mut table, style);
         if let Some(kind) = kind {
             table.set_kind(kind);
         }
         let first = (table.header_rows(), 0);
         self.add_table(table, None, first, "Insert Table", |_| Ok(()));
+    }
+
+    /// How wide a new table is, in points: as the text, or as its first
+    /// column when it has more.
+    pub(super) fn room_for_table(&self) -> f64 {
+        let setup = self.state.borrow().layout.setup;
+        let room = setup.width.to_pt() - setup.margin_left.to_pt() - setup.margin_right.to_pt();
+        let columns = setup.layout.columns;
+        if columns.count > 1 {
+            room * f64::from(columns.widths[0]) / 1_000_000.0
+        } else {
+            room
+        }
     }
 
     /// The name of the next table: Table and the number after those of
@@ -1395,19 +1401,19 @@ impl TextEditor {
 /// The table that Insert Table makes, as Pages 15.4 makes it (B-097):
 /// five rows of 22.73 points and four columns as wide as the text, `room`
 /// in points, between them, one header row and no header column.
-fn new_table(room: f64) -> Table {
-    let mut table = Table::new(5, 4);
-    // A table of 5 by 4 has room for both, so neither fails.
+pub(super) fn new_table(room: f64, (rows, cols): (u32, u32), headers: u32) -> Table {
+    let mut table = Table::new(rows, cols);
+    // It has room for both, so neither fails.
     let _ = table.set_header_cols(0);
-    let _ = table.set_header_rows(1);
+    let _ = table.set_header_rows(headers);
     // Thousandths of a point; too narrow, the widths of Table.
-    let width = (room / 4.0 * 1000.0).floor();
-    for col in 0..4 {
+    let width = (room / f64::from(cols) * 1000.0).floor();
+    for col in 0..cols {
         if width.is_finite() && (18_000.0..=1_000_000.0).contains(&width) {
             table.set_width(col, width as u32);
         }
     }
-    for row in 0..5 {
+    for row in 0..rows {
         table.set_height(row, 22_730);
     }
     table
@@ -1453,13 +1459,13 @@ mod tests {
 
     #[test]
     fn b097_a_new_table_is_as_pages_makes_it() {
-        let table = new_table(481.5);
+        let table = new_table(481.5, (5, 4), 1);
         assert_eq!((table.rows(), table.cols()), (5, 4));
         assert_eq!((table.header_rows(), table.header_cols()), (1, 0));
         assert!((0..4).all(|c| table.width(c) == 120_375));
         assert!((0..5).all(|r| table.height(r) == 22_730));
         // A column too narrow for its text keeps the width of Table.
-        assert_eq!(new_table(10.0).width(0), 72_000);
+        assert_eq!(new_table(10.0, (5, 4), 1).width(0), 72_000);
     }
 
     #[test]

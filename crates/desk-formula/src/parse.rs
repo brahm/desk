@@ -829,6 +829,10 @@ pub(crate) fn is_several(expr: &Expr) -> bool {
     }
 }
 
+/// What stands before a `:`, where the cells of another table take
+/// parentheses: `T::A1:B2` is a range of that table.
+const BEFORE_COLON: u8 = 9;
+
 struct ExprDisplay<'a>(&'a Expr, u8);
 
 impl fmt::Display for ExprDisplay<'_> {
@@ -857,6 +861,7 @@ impl fmt::Display for ExprDisplay<'_> {
                     write!(f, "{}:{}", line(a), line(b))
                 }
             }
+            Expr::Of(..) if parent == BEFORE_COLON => write!(f, "({})", ExprDisplay(self.0, 0)),
             Expr::Of(table, part) => write!(f, "{table}{}", ExprDisplay(part, 8)),
             Expr::Header(h) if is_plain_header(h) => f.write_str(h),
             Expr::Header(h) => write!(f, "'{}'", h.replace('\'', "''")),
@@ -864,9 +869,13 @@ impl fmt::Display for ExprDisplay<'_> {
             Expr::Name(name) => write!(f, "'{}'", name.replace('\'', "''")),
             Expr::Spilled(c) => write!(f, "{c}#"),
             Expr::Between(a, b) if is_several(b) => {
-                write!(f, "{}:({b})", ExprDisplay(a, 8), b = ExprDisplay(b, 0))
+                let a = ExprDisplay(a, BEFORE_COLON);
+                write!(f, "{a}:({b})", b = ExprDisplay(b, 0))
             }
-            Expr::Between(a, b) => write!(f, "{}:{}", ExprDisplay(a, 8), ExprDisplay(b, 8)),
+            Expr::Between(a, b) => {
+                let a = ExprDisplay(a, BEFORE_COLON);
+                write!(f, "{a}:{}", ExprDisplay(b, 8))
+            }
             Expr::List(parts) => {
                 f.write_str("(")?;
                 write_list(f, parts)?;
@@ -1814,6 +1823,29 @@ mod tests {
             assert_eq!(Formula::parse(&f.to_string()).unwrap(), f, "{text}");
         }
         assert_eq!(Formula::parse("=(-A1)%").unwrap().to_string(), "=(-A1)%");
+    }
+
+    #[test]
+    fn cells_of_a_table_before_a_colon_keep_their_parentheses() {
+        // Found by fuzzing formula_parse: written as =Az::YL:(B), it read
+        // back as the columns YL to B of the table.
+        for text in [
+            "=(Az::YL):B",
+            "=(T::A1):B2",
+            "=(T::A1:B2):C3",
+            "=(T::A1):(U::B2)",
+            "=SUM((T::A1):INDEX(A1:B2,1,2))",
+            "=(S::T::A1):B2",
+        ] {
+            let f = Formula::parse(text).unwrap();
+            assert_eq!(Formula::parse(&f.to_string()).unwrap(), f, "{text} as {f}");
+            let odf = f.to_odf();
+            assert_eq!(Formula::parse_odf(&odf).unwrap(), f, "{text} as {odf}");
+        }
+        let written = |text: &str| Formula::parse(text).unwrap().to_string();
+        assert_eq!(written("=(T::A1):B2"), "=(T::A1):B2");
+        assert_eq!(written("=C3:T::A1"), "=C3:T::A1");
+        assert_eq!(written("=T::A1:B2"), "=T::A1:B2");
     }
 
     #[test]

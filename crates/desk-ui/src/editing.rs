@@ -126,6 +126,7 @@ pub(crate) mod surfaces_test;
 mod table_bars;
 mod table_commands;
 mod table_looks;
+mod table_text;
 mod tables;
 mod text_format;
 mod threads;

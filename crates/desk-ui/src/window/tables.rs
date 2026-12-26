@@ -19,7 +19,7 @@ use crate::editing::TextEditor;
 use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 67] = [
+pub(super) const TABLE_ACTIONS: [&str; 69] = [
     "paste-formula-results",
     "insert-copied-rows",
     "insert-copied-columns",
@@ -57,6 +57,8 @@ pub(super) const TABLE_ACTIONS: [&str; 67] = [
     "table-insert-date",
     "table-insert-time",
     "table-reverse",
+    "text-to-table",
+    "table-to-text",
     "table-select",
     "table-wrap",
     "table-freeze-rows",
@@ -121,7 +123,7 @@ type EditorAction = fn(&TextEditor);
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
-        let simple: [(&str, EditorAction); 42] = [
+        let simple: [(&str, EditorAction); 44] = [
             ("paste-formula-results", TextEditor::paste_formula_results),
             ("insert-copied-rows", |e| e.insert_copied_cells(Axis::Rows)),
             ("insert-copied-columns", |e| {
@@ -164,6 +166,8 @@ impl DocumentWindow {
             ("table-insert-date", |e| e.insert_now_in_cell(false)),
             ("table-insert-time", |e| e.insert_now_in_cell(true)),
             ("table-reverse", TextEditor::reverse_table),
+            ("text-to-table", TextEditor::text_to_table),
+            ("table-to-text", TextEditor::table_to_text),
             ("table-clear-cells", |e| e.clear_cells(true)),
             ("table-auto-align", |e| e.align("auto")),
             ("table-distribute-rows", |e| e.distribute_cells(true)),
