@@ -274,7 +274,11 @@ impl TextEditor {
     }
 
     /// Where a cell shows over the canvas.
-    fn cell_over(&self, id: NodeId, (row, col): (u32, u32)) -> Option<(f64, f64, f64, f64)> {
+    pub(super) fn cell_over(
+        &self,
+        id: NodeId,
+        (row, col): (u32, u32),
+    ) -> Option<(f64, f64, f64, f64)> {
         let (page, x, y, w, h) = {
             let state = self.state.borrow();
             let (page, placed) = find(&state.layout, id)?;
@@ -347,7 +351,8 @@ impl TextEditor {
                     let table = placed.table.as_ref()?;
                     let (row, col) = table.cell_at(x, y)?;
                     let cell = table.cells.iter().find(|c| (c.row, c.col) == (row, col))?;
-                    Some(((row, col), cell.mark?.mark, cell.along_mark(x, y)?))
+                    let mark = cell.mark.filter(|_| !cell.has_message())?.mark;
+                    Some(((row, col), mark, cell.along_mark(x, y)?))
                 })
         };
         let Some((at, mark, along)) = pressed else {
@@ -361,6 +366,7 @@ impl TextEditor {
         self.select_cell(id, at);
         self.change_controls(|_| {
             Some(match mark {
+                CellMark::Error(_) => return None,
                 CellMark::Checkbox(on) => Content::Bool(!on),
                 CellMark::Stars(now) => {
                     let star = f64::from(along * MOST_STARS as f32).floor() + 1.0;

@@ -9,7 +9,7 @@ use std::sync::Arc;
 use desk_layout::{
     CellLayout, CellMark, EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell,
 };
-use desk_model::table::{Format, Locale, Rgba, VAlign};
+use desk_model::table::{ErrorKind, Format, Locale, Rgba, VAlign};
 use desk_model::{Document, Table};
 use desk_text::TextSystem;
 
@@ -688,11 +688,38 @@ fn b122_t088_t089_a_checkbox_and_stars_show_in_place_of_the_value() {
     let large = lay_out(&table);
     assert!((mark(&large, 0).0.rect.2 - 44.0).abs() < 0.01);
     assert!(mark(&large, 0).1.3 >= 52.0);
-    // The result of a formula shows as the control, and an error as text.
+    // The result of a formula shows as the control, and an error as itself.
     table.type_text(1, 0, "=1=1", &en);
     assert_eq!(mark(&lay_out(&table), 0).0.mark, CellMark::Checkbox(true));
     table.type_text(1, 0, "=1/0", &en);
-    let error = lay_out(&table);
-    assert!(cell(&error, 1, 0).mark.is_none());
-    assert!(!cell(&error, 1, 0).lines.is_empty());
+    let error = CellMark::Error(ErrorKind::DivisionByZero);
+    assert_eq!(mark(&lay_out(&table), 0).0.mark, error);
+}
+
+/// T109 AC-1, T109 AC-2, T109 AC-8 (docs/specs/T109-formula-errors.md): an
+/// error takes the place of the value, in the middle of the cell whatever its
+/// alignment, and a warning stands in the corner beside the value.
+#[test]
+fn t109_an_error_and_a_warning_show_their_marks() {
+    let en = Locale::en_us();
+    let mut table = Table::new(3, 3);
+    table.type_text(1, 1, "=1/0", &en);
+    table.cell_mut(1, 1).style.v_align = VAlign::Top;
+    table.set_height(1, 60_000);
+    table.type_text(1, 2, "=DURATION(0,1)+1", &en);
+    let laid = lay_out(&table);
+    let error = cell(&laid, 1, 1);
+    let mark = error.mark.unwrap();
+    assert_eq!(mark.mark, CellMark::Error(ErrorKind::DivisionByZero));
+    assert!(error.lines.is_empty() && !error.overflow && !error.warns);
+    let (x, y, w, h) = mark.rect;
+    assert!((x + w / 2.0 - error.rect.2 / 2.0).abs() < 0.01);
+    assert!((y + h / 2.0 - error.rect.3 / 2.0).abs() < 0.01);
+    let middle = (error.rect.0 + x + w / 2.0, error.rect.1 + y + h / 2.0);
+    assert!(error.on_message(middle.0, middle.1));
+    assert!(!error.on_message(error.rect.0 + 1.0, error.rect.1 + 1.0));
+    let warned = cell(&laid, 1, 2);
+    assert!(warned.warns && warned.mark.is_none() && !warned.lines.is_empty());
+    assert!(warned.on_message(warned.rect.0 + 1.0, warned.rect.1 + 1.0));
+    assert!(!warned.on_message(warned.rect.0 + 20.0, warned.rect.1 + 5.0));
 }

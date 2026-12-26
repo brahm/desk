@@ -299,6 +299,7 @@ impl TextEditor {
         into.merged = table.merge_at(area.row, area.col) == Some(area);
         let one = one_place && table.span(area.row, area.col) == area;
         into.one_cell = one;
+        into.has_message = one && Self::has_message(&state, cells.id, (area.row, area.col));
         // Each half has room for a line of its text (T063).
         let style = &table.cell(area.row, area.col).style;
         let sample = desk_model::cell_sample(style);
@@ -890,8 +891,11 @@ impl TextEditor {
             let (r, c) = cells.focus;
             let name = cell_name(r, c);
             let format = &table.cell(r, c).format;
-            let shown = super::cell_controls::spoken(format, values.get(r, c))
+            let mut shown = super::cell_controls::spoken(format, values.get(r, c))
                 .unwrap_or_else(|| table.shown(&values, r, c, &self.locale()).text);
+            if let Some(message) = self.message_of(cells.id, cells.focus) {
+                shown = format!("{shown}. {message}");
+            }
             let cells: u32 = areas.iter().map(|area| area.rows * area.cols).sum();
             if cells > 1 {
                 format!(
@@ -999,6 +1003,10 @@ impl TextEditor {
         let Some(cell) = cell else {
             return false;
         };
+        // The mark of an error or of a warning shows its message (T109).
+        if !shift && !control && presses == 1 && self.press_message(id, page, x, y) {
+            return true;
+        }
         // A checkbox and stars take a press at once.
         if !shift && !control && self.press_control(id, page, x, y) {
             return true;

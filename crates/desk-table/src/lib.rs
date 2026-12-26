@@ -44,7 +44,7 @@ pub use conditional::{
 };
 pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};
-pub use eval::{Values, WorkScope, share_work};
+pub use eval::{Reason, Values, WorkScope, share_work};
 pub use fill::{Fill as CellFill, Gradient, GradientStop, ImageFill};
 pub use format::{
     Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
@@ -64,6 +64,6 @@ pub use table::{
 pub use words::{WORDS, Words, of_tag, words_of};
 
 pub use desk_formula::{
-    Axis, CellRef, ErrorKind, Expr, FUNCTIONS, Formula, FunctionInfo, Piece as FormulaPiece,
+    Axis, CellRef, ErrorKind, Expr, FUNCTIONS, Fault, Formula, FunctionInfo, Piece as FormulaPiece,
     PieceKind, TableName, Value, pieces,
 };

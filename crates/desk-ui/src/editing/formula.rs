@@ -77,6 +77,13 @@ pub(crate) struct FormulaEditor {
     picked: RefCell<Option<Picked>>,
 }
 
+impl FormulaEditor {
+    /// The cell whose formula is being edited: its table, row and column.
+    pub(super) fn cell(&self) -> Option<(NodeId, u32, u32)> {
+        self.cell.get()
+    }
+}
+
 /// The ends of a reference that names cells, rows or columns.
 fn ends(part: &mut Expr) -> Vec<&mut CellRef> {
     match part {
@@ -180,7 +187,7 @@ fn named(names: &mut FormulaNames<'_>, part: &Expr) -> Expr {
 }
 
 /// A part of a formula as it is written.
-fn written(part: Expr) -> String {
+pub(super) fn written(part: Expr) -> String {
     Formula { expr: part }.to_string().split_off(1)
 }
 
@@ -687,19 +694,30 @@ impl TextEditor {
         self.edit_cell(Some(&format!("={source}")));
     }
 
-    /// The content of the cell in focus as text, that of the formula being
-    /// edited with its signs and names (NFOR-06); none without a cell.
+    /// The content of the cell in focus as the formula bar shows it: the formula
+    /// being edited, that of the cell, or the text that it holds. None with no
+    /// cell in focus.
     pub fn cell_source(&self) -> Option<String> {
+        self.cell_in_bar().map(|(text, _)| text)
+    }
+
+    /// The same, with the name of the cell whose formula it is when that one
+    /// fills the cell in focus with its values (T109-formula-errors AC-12).
+    pub fn cell_in_bar(&self) -> Option<(String, Option<String>)> {
         if let Some(editor) = self.formula_editor() {
-            return Some(format!("={}", editor.field.text()));
+            return Some((format!("={}", editor.field.text()), None));
         }
         let cells = self.shown_cells()?;
         let table = self.table_of(cells.id)?;
-        let (row, col) = (cells.focus.0, cells.focus.1);
-        Some(match &table.cell(row, col).content {
+        let ((row, col), source) = match self.filled_from() {
+            Some((at, name)) => (at, Some(name)),
+            None => (cells.focus, None),
+        };
+        let text = match &table.cell(row, col).content {
             Content::Formula(text) => format!("={}", self.formula_shown(cells.id, text)),
             _ => table.source_text(row, col, &self.locale()),
-        })
+        };
+        Some((text, source))
     }
 
     /// Takes what is typed in the formula bar: a formula goes on in the editor

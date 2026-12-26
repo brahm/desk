@@ -55,6 +55,7 @@ mod equations;
 mod fields;
 mod find;
 mod formula;
+mod formula_messages;
 #[cfg(test)]
 mod formula_test;
 mod gallery;

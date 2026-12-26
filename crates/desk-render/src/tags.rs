@@ -362,12 +362,13 @@ pub(crate) fn cell(path: &[Element], table: &desk_model::Table, row: u32, col: u
     )
 }
 
-/// The elements of the checkbox or of the stars in a cell, a figure that a
-/// sign describes in any language.
+/// The elements of the checkbox, of the stars or of the error in a cell, a
+/// figure that a sign or the code of the error describes in any language.
 pub(crate) fn mark(cell: &[Element], mark: CellMark) -> Path {
     let sign = match mark {
         CellMark::Checkbox(true) => "☑".into(),
         CellMark::Checkbox(false) => "☐".into(),
+        CellMark::Error(error) => error.code().into(),
         CellMark::Stars(stars) => format!("{stars} ★").into(),
     };
     let figure = Element {

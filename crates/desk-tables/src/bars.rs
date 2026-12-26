@@ -53,6 +53,8 @@ pub(super) struct FormulaBar {
     /// another.
     pub reference: gtk::MenuButton,
     name: gtk::Label,
+    /// The cell whose formula fills the one in focus.
+    source: gtk::Button,
     content: gtk::Entry,
     cancel: gtk::Button,
     accept: gtk::Button,
@@ -93,6 +95,12 @@ impl FormulaBar {
             .build();
         desk_ui::labelled(&function, &tr("Function"));
         bar.append(&function);
+        let source = gtk::Button::builder()
+            .tooltip_text(tr("Go to the Cell of the Formula"))
+            .css_classes(["desk-formula-source"])
+            .visible(false)
+            .build();
+        bar.append(&source);
         let content = gtk::Entry::builder().hexpand(true).sensitive(false).build();
         desk_ui::labelled(&content, &tr("Cell Content"));
         bar.append(&content);
@@ -112,6 +120,7 @@ impl FormulaBar {
             bar,
             reference,
             name,
+            source,
             content,
             cancel,
             accept,
@@ -128,7 +137,10 @@ impl FormulaBar {
     pub fn show(&self, name: &str, editor: &TextEditor) {
         self.name.set_label(name);
         desk_ui::labelled(&self.reference, name);
-        let source = editor.cell_source();
+        let (source, filled_from) = editor.cell_in_bar().unzip();
+        let filled_from = filled_from.flatten();
+        self.source.set_visible(filled_from.is_some());
+        self.source.set_label(&filled_from.unwrap_or_default());
         self.content
             .set_sensitive(source.is_some() && !editor.is_locked());
         let here = self.filling.get() || self.typed.get() || self.types_formula(editor);
@@ -212,6 +224,12 @@ impl FormulaBar {
             this.filling.set(false);
             refresh();
         });
+        let weak = Rc::downgrade(self);
+        self.source.connect_clicked(move |_| {
+            if let Some((editor, _)) = weak.upgrade().and_then(|this| this.of()) {
+                editor.select_source();
+            }
+        });
         for (button, keep) in [(&self.cancel, false), (&self.accept, true)] {
             let weak = Rc::downgrade(self);
             button.connect_clicked(move |_| {
@@ -278,6 +296,46 @@ pub(super) struct BottomBar {
     /// The instant calculations of the cells selected.
     pub calculations: gtk::Box,
     pub count: gtk::Label,
+    result: Rc<FormulaResult>,
+}
+
+/// The result of the formula being edited, in the place of the calculations
+/// and of the count.
+struct FormulaResult {
+    chip: gtk::Box,
+    value: gtk::Label,
+    /// Whether it is about to be computed.
+    waits: Cell<bool>,
+}
+
+impl FormulaResult {
+    fn new() -> Rc<Self> {
+        let chip = gtk::Box::builder()
+            .spacing(5)
+            .css_classes(["desk-calc-chip"])
+            .visible(false)
+            .accessible_role(gtk::AccessibleRole::Group)
+            .build();
+        let name = tr("Formula Result");
+        desk_ui::labelled(&chip, &name);
+        chip.append(
+            &gtk::Label::builder()
+                .label(name.to_uppercase())
+                .css_classes(["caption", "dim-label"])
+                .build(),
+        );
+        let value = gtk::Label::builder()
+            .css_classes(["caption", "numeric"])
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .max_width_chars(60)
+            .build();
+        chip.append(&value);
+        Rc::new(Self {
+            chip,
+            value,
+            waits: Cell::default(),
+        })
+    }
 }
 
 impl BottomBar {
@@ -338,7 +396,9 @@ impl BottomBar {
             .margin_start(6)
             .margin_end(6)
             .build();
+        let result = FormulaResult::new();
         let end = gtk::Box::builder().spacing(6).build();
+        end.append(&result.chip);
         end.append(&calculations);
         end.append(&count);
         bar.pack_end(&end);
@@ -349,7 +409,34 @@ impl BottomBar {
             sheets,
             calculations,
             count,
+            result,
         }
+    }
+
+    /// Shows the result of the formula being edited in the place of the
+    /// calculations, and those again when none is edited (NS-0620, NS-0733).
+    /// The changes that come together are computed once.
+    pub fn show_result(&self, editor: &TextEditor) {
+        let open = editor.formula_open();
+        self.result.chip.set_visible(open);
+        if !open {
+            return;
+        }
+        self.calculations.set_visible(false);
+        self.count.set_visible(false);
+        if self.result.waits.replace(true) {
+            return;
+        }
+        let (result, editor) = (self.result.clone(), editor.clone());
+        glib::idle_add_local_once(move || {
+            result.waits.set(false);
+            let text = match editor.formula_result() {
+                Some(Ok(text) | Err(text)) => text,
+                None => return,
+            };
+            result.value.set_label(&text);
+            result.value.set_tooltip_text(Some(&text));
+        });
     }
 
     /// Shows the sheets in the switcher, with the one in sight chosen. The

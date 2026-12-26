@@ -199,6 +199,8 @@ pub struct State {
     /// The cells selected are one cell, or the one that others were merged
     /// into.
     pub one_cell: bool,
+    /// That cell shows the mark of an error or of a warning.
+    pub has_message: bool,
     /// The cells selected are one cell, with room to split into rows.
     pub split_rows: bool,
     /// The same into columns.
@@ -348,6 +350,8 @@ pub enum When {
     Unmerge,
     /// One cell is selected: Edit Cell as Formula.
     OneCell,
+    /// One cell with an error or a warning is selected: Show Formula Message.
+    FormulaMessage,
     /// One cell with room for two halves of a line is selected: Split into
     /// Rows.
     SplitRows,
@@ -546,6 +550,7 @@ impl When {
             When::FillBefore => state.column_before && !state.scattered,
             When::Unmerge => state.merges,
             When::OneCell => state.one_cell,
+            When::FormulaMessage => state.has_message,
             When::SplitRows => state.split_rows,
             When::SplitColumns => state.split_columns,
             When::Filled => state.filled || state.whole_table(),
@@ -2016,6 +2021,7 @@ pub const SHARED: &[Command] = &[
     )
     .iwork(n_("Unmerge Cells"))
     .when(When::Unmerge),
+    Command::menu("win.formula-message", n_("Show Formula Message")).when(When::FormulaMessage),
     Command::menu("win.table-split-rows", n_("Split into Rows")).when(When::SplitRows),
     Command::menu("win.table-split-columns", n_("Split into Columns")).when(When::SplitColumns),
     Command::run(
