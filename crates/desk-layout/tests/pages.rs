@@ -2637,7 +2637,7 @@ fn t172_a_sheet_is_as_large_as_what_is_on_it() {
     let layout = paginate(document, &mut TextSystem::new());
     let on: Vec<usize> = layout.pages.iter().map(|p| p.objects.len()).collect();
     assert_eq!(on, [1, 2]);
-    // The table of the Blank template ends 13 inches from its corner.
-    assert_eq!(layout.size_of(&layout.pages[0]).0, 36.0 + 13.0 * 72.0);
+    // The table of the Blank template ends 7 columns from its corner.
+    assert_eq!(layout.size_of(&layout.pages[0]).0, 36.0 + 7.0 * 98.0);
     assert_eq!(layout.size_of(&layout.pages[1]).0, 1600.0);
 }

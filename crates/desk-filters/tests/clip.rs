@@ -261,3 +261,69 @@ fn iop_33_copies_share_their_origin_through_the_clipboard_and_odt() {
     assert!(origin.is_some());
     assert_eq!(objects.get(copy).unwrap().origin, origin);
 }
+
+/// T073: a table keeps its cells, formulas, looks and options in another app.
+#[test]
+fn t073_a_table_pastes_in_the_other_apps() {
+    use desk_model::table::{Area, Border, Locale};
+    let sheets = || Document::new_spreadsheet("Sheet", "Table");
+    let mut editor = Editor::new(sheets());
+    let id = editor.document().objects().iter().next().unwrap().id;
+    editor
+        .edit("Cells", |edit| {
+            let mut object = edit.document().objects().get(id).cloned().unwrap();
+            if let ObjectKind::Table(table) = &mut object.kind {
+                let table = Arc::make_mut(table);
+                let en = Locale::en_us();
+                for (row, text) in ["12", "30", "=SUM(B2:B3)"].into_iter().enumerate() {
+                    table.type_text(row as u32 + 1, 1, text, &en);
+                }
+                table.merge(Area::between((5, 1), (5, 2)), &en).unwrap();
+                table.set_width(2, 150_000);
+                let red = Border::solid(2_000, desk_model::Rgba::rgb(200, 0, 0));
+                table.set_h_border(3, 1, Some(red));
+                table.cell_mut(1, 1).style.wrap = false;
+                table.options.right_to_left = true;
+                table.set_footer_rows(1).unwrap();
+            }
+            edit.replace_object(object)
+        })
+        .unwrap();
+    let table = |document: &Document| {
+        let tables = document.objects().iter().filter_map(|o| match &o.kind {
+            ObjectKind::Table(table) => Some(table.clone()),
+            _ => None,
+        });
+        tables.last().unwrap()
+    };
+    let copied: Vec<Object> = editor.document().objects().iter().cloned().collect();
+    let was = table(editor.document());
+    let mut bytes = write_objects(editor.document(), &copied).unwrap();
+    // From the sheet to a page, to a slide and back to a sheet.
+    for into in [
+        Document::new_page_layout(),
+        Document::new_presentation(),
+        sheets(),
+    ] {
+        let mut clip = read_objects(&bytes).unwrap().objects();
+        clip[0].anchor = into.anchor_on(0);
+        let pasted = {
+            let mut editor = Editor::new(into);
+            editor.edit("Paste", |edit| edit.add_copies(&clip)).unwrap();
+            editor.document().clone()
+        };
+        let now = table(&pasted);
+        for (row, col) in Area::between((0, 0), (was.rows() - 1, was.cols() - 1)).cells() {
+            let (now, was) = (now.cell(row, col), was.cell(row, col));
+            assert_eq!((&now.content, &now.style), (&was.content, &was.style));
+        }
+        assert_eq!(now.merges(), was.merges());
+        assert_eq!(
+            (now.width(2), now.h_border(3, 1)),
+            (150_000, was.h_border(3, 1))
+        );
+        assert_eq!((&now.options, now.footer_rows()), (&was.options, 1));
+        let last = pasted.objects().iter().last().cloned().unwrap();
+        bytes = write_objects(&pasted, &[last]).unwrap();
+    }
+}
