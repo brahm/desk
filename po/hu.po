@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 21:44+0000\n"
+"POT-Creation-Date: 2026-12-26 23:09+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Hungarian\n"
@@ -56,7 +56,7 @@ msgstr "Munkalap"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:633
 #: crates/desk-tables/src/main.rs:189 crates/desk-tables/src/main.rs:199
 #: crates/desk-ui/src/editing/sheets.rs:65
-#: crates/desk-ui/src/editing/tables.rs:480
+#: crates/desk-ui/src/editing/tables.rs:496
 #: crates/desk-ui/src/formatting.rs:503 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:147
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
@@ -124,7 +124,7 @@ msgid "Rename Sheet"
 msgstr "Munkalap átnevezése"
 
 #: crates/desk-tables/src/area.rs:506 crates/desk-tables/src/inspector.rs:129
-#: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:441
+#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/custom_format.rs:441
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
 #: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:127
 #: crates/desk-ui/src/window/format_actions.rs:532
@@ -266,14 +266,14 @@ msgstr "Diagramok"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:574
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:590
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumentum"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:587
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:603
 msgid "Info"
 msgstr "Információ"
 
@@ -586,20 +586,20 @@ msgstr "K_ettőzés"
 msgid "Sum"
 msgstr "Összeg"
 
-#: crates/desk-tables/src/results.rs:26 crates/desk-ui/src/chart_pane.rs:77
-#: crates/desk-ui/src/chart_pane.rs:784
+#: crates/desk-tables/src/results.rs:26 crates/desk-ui/src/chart_pane.rs:82
+#: crates/desk-ui/src/chart_pane.rs:760
 msgid "Average"
 msgstr "Átlag"
 
 #: crates/desk-tables/src/results.rs:27
 #: crates/desk-ui/src/cell_format_pane.rs:435
-#: crates/desk-ui/src/chart_pane.rs:79 crates/desk-ui/src/chart_pane.rs:455
+#: crates/desk-ui/src/chart_pane.rs:84 crates/desk-ui/src/chart_pane.rs:427
 msgid "Minimum"
 msgstr "Minimum"
 
 #: crates/desk-tables/src/results.rs:28
 #: crates/desk-ui/src/cell_format_pane.rs:436
-#: crates/desk-ui/src/chart_pane.rs:80 crates/desk-ui/src/chart_pane.rs:457
+#: crates/desk-ui/src/chart_pane.rs:85 crates/desk-ui/src/chart_pane.rs:429
 msgid "Maximum"
 msgstr "Maximum"
 
@@ -616,7 +616,7 @@ msgstr "Számok száma"
 msgid "Count Blank"
 msgstr "Üresek száma"
 
-#: crates/desk-tables/src/results.rs:32 crates/desk-ui/src/chart_pane.rs:78
+#: crates/desk-tables/src/results.rs:32 crates/desk-ui/src/chart_pane.rs:83
 msgid "Median"
 msgstr "Medián"
 
@@ -634,7 +634,7 @@ msgctxt "calculation"
 msgid "Range"
 msgstr "Terjedelem"
 
-#: crates/desk-tables/src/results.rs:36 crates/desk-ui/src/chart_pane.rs:111
+#: crates/desk-tables/src/results.rs:36 crates/desk-ui/src/chart_pane.rs:116
 msgid "Standard Deviation"
 msgstr "Szórás"
 
@@ -670,8 +670,8 @@ msgstr "Azonnali számítások"
 msgid "Choose the Functions"
 msgstr "Függvények kiválasztása"
 
-#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:552 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:352
+#: crates/desk-ui/src/formatting.rs:557 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Diagram"
@@ -783,10 +783,12 @@ msgid "Different Values"
 msgstr "Eltérő értékek"
 
 #: crates/desk-ui/src/arrange_pane.rs:116
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:190
 msgid "Straight"
 msgstr "Egyenes"
 
 #: crates/desk-ui/src/arrange_pane.rs:117
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:191
 msgid "Curved"
 msgstr "Íves"
 
@@ -895,12 +897,17 @@ msgstr "Eredeti méret"
 msgid "The size it was made at"
 msgstr "A méret, amelyben készült"
 
-#: crates/desk-ui/src/arrange_pane.rs:342 crates/desk-ui/src/undo_names.rs:326
+#: crates/desk-ui/src/arrange_pane.rs:342
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:170
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:177
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:215
+#: crates/desk-ui/src/undo_names.rs:326
 msgid "Rotate"
 msgstr "Forgatás"
 
-#: crates/desk-ui/src/arrange_pane.rs:343 crates/desk-ui/src/chart_pane.rs:478
-#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/effects.rs:398
+#: crates/desk-ui/src/arrange_pane.rs:343 crates/desk-ui/src/chart_pane.rs:450
+#: crates/desk-ui/src/chart_pane.rs:481
+#: crates/desk-ui/src/chart_pane/shadow.rs:78 crates/desk-ui/src/effects.rs:398
 #: crates/desk-ui/src/fill_rows.rs:204 crates/desk-ui/src/graphic_pane.rs:228
 #: crates/desk-ui/src/shape_pane.rs:170
 msgid "Degrees, counterclockwise"
@@ -1003,8 +1010,8 @@ msgstr "Hová visz az objektumra kattintás"
 msgid "Title and Caption"
 msgstr "Cím és felirat"
 
-#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:50
-#: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1204
+#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:55
+#: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1161
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
 #: crates/desk-ui/src/table_pane.rs:130
@@ -1018,17 +1025,20 @@ msgid "Bottom"
 msgstr "Lent"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:71
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:73
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:328
 msgid "Title Position"
 msgstr "Cím helyzete"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:72
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:55
 msgid "Top"
 msgstr "Fent"
 
-#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:332
+#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:330
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
 #: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:132
 msgid "Caption"
@@ -1079,8 +1089,10 @@ msgstr "_Igazítás"
 msgid "Left"
 msgstr "Balra"
 
-#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1282
-#: crates/desk-ui/src/format_pane.rs:63
+#: crates/desk-ui/src/auto_numbers.rs:58
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:22
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:72
+#: crates/desk-ui/src/commands.rs:1282 crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
 msgstr "Középre"
@@ -1097,7 +1109,7 @@ msgstr "Jobbra"
 msgid "Inside"
 msgstr "Belül"
 
-#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:566
+#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:538
 msgid "Outside"
 msgstr "Kívül"
 
@@ -1145,13 +1157,13 @@ msgid "Star"
 msgstr "Csillag"
 
 #: crates/desk-ui/src/bullet_pictures.rs:55
-#: crates/desk-ui/src/chart_pane.rs:580 crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/chart_pane.rs:552 crates/desk-ui/src/picture_pane.rs:89
 #: crates/desk-ui/src/ready.rs:692
 msgid "Diamond"
 msgstr "Rombusz"
 
 #: crates/desk-ui/src/bullet_pictures.rs:59
-#: crates/desk-ui/src/chart_pane.rs:577 crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/chart_pane.rs:549 crates/desk-ui/src/picture_pane.rs:87
 msgid "Triangle"
 msgstr "Háromszög"
 
@@ -1214,7 +1226,7 @@ msgid "Red"
 msgstr "Piros"
 
 #: crates/desk-ui/src/bullet_pictures.rs:113
-#: crates/desk-ui/src/chart_pane.rs:59
+#: crates/desk-ui/src/chart_pane.rs:64
 #: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Gray"
 msgstr "Szürke"
@@ -1292,8 +1304,10 @@ msgstr "_Bezárás"
 msgid "C_apture"
 msgstr "_Rögzítés"
 
-#: crates/desk-ui/src/cell_fill.rs:35 crates/desk-ui/src/fill_rows.rs:83
-#: crates/desk-ui/src/graphic_pane.rs:190 crates/desk-ui/src/layout_pane.rs:337
+#: crates/desk-ui/src/cell_fill.rs:35
+#: crates/desk-ui/src/chart_pane/controls.rs:274
+#: crates/desk-ui/src/fill_rows.rs:83 crates/desk-ui/src/graphic_pane.rs:190
+#: crates/desk-ui/src/layout_pane.rs:337
 msgid "No Fill"
 msgstr "Nincs kitöltés"
 
@@ -1315,7 +1329,7 @@ msgid "Currency"
 msgstr "Pénznem"
 
 #: crates/desk-ui/src/cell_format_pane.rs:31
-#: crates/desk-ui/src/chart_pane.rs:110 crates/desk-ui/src/chart_pane.rs:462
+#: crates/desk-ui/src/chart_pane.rs:115 crates/desk-ui/src/chart_pane.rs:434
 msgid "Percentage"
 msgstr "Százalék"
 
@@ -1342,7 +1356,7 @@ msgstr "Tudományos"
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
 #: crates/desk-ui/src/formatting.rs:410 crates/desk-ui/src/formatting.rs:521
-#: crates/desk-ui/src/formatting.rs:568 crates/desk-ui/src/functions_pane.rs:29
+#: crates/desk-ui/src/formatting.rs:584 crates/desk-ui/src/functions_pane.rs:29
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
 #: crates/desk-ui/src/rules_pane.rs:54 crates/desk-ui/src/shortcuts.rs:17
@@ -1464,7 +1478,7 @@ msgid "Data Format"
 msgstr "Adatformátum"
 
 #: crates/desk-ui/src/cell_format_pane.rs:415
-#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/pattern_field.rs:85
+#: crates/desk-ui/src/chart_pane.rs:438 crates/desk-ui/src/pattern_field.rs:85
 #: crates/desk-ui/src/pattern_field.rs:160
 #: crates/desk-ui/src/pattern_field.rs:164
 #: crates/desk-ui/src/pattern_field.rs:166
@@ -1496,7 +1510,7 @@ msgid "Increment"
 msgstr "Lépésköz"
 
 #: crates/desk-ui/src/cell_format_pane.rs:438
-#: crates/desk-ui/src/chart_pane.rs:441
+#: crates/desk-ui/src/chart_pane.rs:413
 #: crates/desk-ui/src/paragraph_borders.rs:44
 msgid "Below"
 msgstr "Alatta"
@@ -1549,7 +1563,7 @@ msgid "Time"
 msgstr "Idő"
 
 #: crates/desk-ui/src/cell_format_pane.rs:461
-#: crates/desk-ui/src/chart_pane.rs:81
+#: crates/desk-ui/src/chart_pane.rs:86
 msgid "Custom"
 msgstr "Egyéni"
 
@@ -1567,12 +1581,13 @@ msgid "Smallest Unit"
 msgstr "Legkisebb egység"
 
 #: crates/desk-ui/src/cell_format_pane.rs:464
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:198
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:365 crates/desk-ui/src/formatting.rs:372
 #: crates/desk-ui/src/formatting.rs:398 crates/desk-ui/src/formatting.rs:420
 #: crates/desk-ui/src/formatting.rs:446 crates/desk-ui/src/formatting.rs:456
-#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:564
+#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:580
 #: crates/desk-ui/src/object_text_pane.rs:168
 #: crates/desk-ui/src/rules_pane.rs:849
 msgid "Style"
@@ -1588,8 +1603,9 @@ msgstr "Minta"
 
 #: crates/desk-ui/src/cell_format_pane.rs:872
 #: crates/desk-ui/src/cell_format_pane.rs:884
-#: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/chart_pane.rs:108
-#: crates/desk-ui/src/chart_pane.rs:441 crates/desk-ui/src/chart_pane.rs:575
+#: crates/desk-ui/src/chart_pane.rs:70 crates/desk-ui/src/chart_pane.rs:113
+#: crates/desk-ui/src/chart_pane.rs:413 crates/desk-ui/src/chart_pane.rs:547
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:321
 #: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:86
 #: crates/desk-ui/src/effects.rs:110 crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:220
@@ -1597,7 +1613,7 @@ msgstr "Minta"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1550 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1566 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1607,7 +1623,7 @@ msgstr "Minta"
 #: crates/desk-ui/src/styles_drawer.rs:1010
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_lines.rs:279
+#: crates/desk-ui/src/table_lines.rs:286
 #: crates/desk-ui/src/window/slides.rs:415
 msgid "None"
 msgstr "Nincs"
@@ -1691,351 +1707,286 @@ msgstr "Objektum"
 msgid "Paragraph Break"
 msgstr "Bekezdéstörés"
 
-#: crates/desk-ui/src/chart_data.rs:178 crates/desk-ui/src/undo_names.rs:22
+#: crates/desk-ui/src/chart_data.rs:179 crates/desk-ui/src/undo_names.rs:22
 msgid "Add Row"
 msgstr "Sor hozzáadása"
 
-#: crates/desk-ui/src/chart_data.rs:179 crates/desk-ui/src/undo_names.rs:48
+#: crates/desk-ui/src/chart_data.rs:180 crates/desk-ui/src/undo_names.rs:48
 msgid "Delete Row"
 msgstr "Sor törlése"
 
-#: crates/desk-ui/src/chart_data.rs:180 crates/desk-ui/src/undo_names.rs:20
+#: crates/desk-ui/src/chart_data.rs:181 crates/desk-ui/src/undo_names.rs:20
 msgid "Add Column"
 msgstr "Oszlop hozzáadása"
 
-#: crates/desk-ui/src/chart_data.rs:181 crates/desk-ui/src/undo_names.rs:47
+#: crates/desk-ui/src/chart_data.rs:182 crates/desk-ui/src/undo_names.rs:47
 msgid "Delete Column"
 msgstr "Oszlop törlése"
 
-#: crates/desk-ui/src/chart_data.rs:195
+#: crates/desk-ui/src/chart_data.rs:196
 msgid "Series in Rows"
 msgstr "Adatsorok sorokban"
 
-#: crates/desk-ui/src/chart_data.rs:196
+#: crates/desk-ui/src/chart_data.rs:197
 msgid "Series in Columns"
 msgstr "Adatsorok oszlopokban"
 
-#: crates/desk-ui/src/chart_data.rs:216 crates/desk-ui/src/chart_pane.rs:344
+#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:337
 msgid "Share X Values"
 msgstr "Közös X értékek"
 
-#: crates/desk-ui/src/chart_data.rs:226
+#: crates/desk-ui/src/chart_data.rs:227
 msgid "Row"
 msgstr "Sor"
 
-#: crates/desk-ui/src/chart_data.rs:237 crates/desk-ui/src/chart_pane.rs:30
+#: crates/desk-ui/src/chart_data.rs:238 crates/desk-ui/src/chart_pane.rs:35
 #: crates/desk-ui/src/window/tables.rs:441
 #: crates/desk-ui/src/window/tables.rs:470
 msgid "Column"
 msgstr "Oszlop"
 
-#: crates/desk-ui/src/chart_data.rs:251
+#: crates/desk-ui/src/chart_data.rs:252
 msgid "Done"
 msgstr "Kész"
 
-#: crates/desk-ui/src/chart_data.rs:259 crates/desk-ui/src/chart_pane.rs:356
+#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:348
 msgid "Chart Data"
 msgstr "Diagramadatok"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:442
+#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:442
 msgid "Stacked Column"
 msgstr "Halmozott oszlop"
 
-#: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/ready.rs:699
+#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/ready.rs:699
 #: crates/desk-ui/src/window/tables.rs:443
 #: crates/desk-ui/src/window/tables.rs:471
 msgid "Bar"
 msgstr "Sáv"
 
-#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:444
+#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:444
 msgid "Stacked Bar"
 msgstr "Halmozott sáv"
 
-#: crates/desk-ui/src/chart_pane.rs:34 crates/desk-ui/src/inspector.rs:119
-#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:445
+#: crates/desk-ui/src/chart_pane.rs:39
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:201
+#: crates/desk-ui/src/inspector.rs:119 crates/desk-ui/src/tab_stops.rs:53
+#: crates/desk-ui/src/window/tables.rs:445
 msgid "Line"
 msgstr "Vonal"
 
-#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:446
+#: crates/desk-ui/src/chart_pane.rs:40
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:200
+#: crates/desk-ui/src/window/tables.rs:446
 msgid "Area"
 msgstr "Terület"
 
-#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:447
+#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:447
 msgid "Stacked Area"
 msgstr "Halmozott terület"
 
-#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:448
+#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:448
 msgid "Pie"
 msgstr "Kör"
 
-#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:449
+#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:449
 msgid "Donut"
 msgstr "Fánk"
 
-#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:450
+#: crates/desk-ui/src/chart_pane.rs:44 crates/desk-ui/src/window/tables.rs:450
 #: crates/desk-ui/src/window/tables.rs:472
 msgid "Scatter"
 msgstr "Pont"
 
-#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:451
+#: crates/desk-ui/src/chart_pane.rs:45 crates/desk-ui/src/window/tables.rs:451
 #: crates/desk-ui/src/window/tables.rs:473
 msgid "Bubble"
 msgstr "Buborék"
 
-#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:452
+#: crates/desk-ui/src/chart_pane.rs:46 crates/desk-ui/src/window/tables.rs:452
 msgid "Radar"
 msgstr "Radar"
 
-#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:453
+#: crates/desk-ui/src/chart_pane.rs:47 crates/desk-ui/src/window/tables.rs:453
 msgid "Mixed"
 msgstr "Vegyes"
 
-#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:454
+#: crates/desk-ui/src/chart_pane.rs:48 crates/desk-ui/src/window/tables.rs:454
 msgid "2-Axis"
 msgstr "Kéttengelyes"
 
-#: crates/desk-ui/src/chart_pane.rs:49
+#: crates/desk-ui/src/chart_pane.rs:54
 msgid "Whole Chart"
 msgstr "Teljes diagram"
 
-#: crates/desk-ui/src/chart_pane.rs:51 crates/desk-ui/src/chart_pane.rs:333
+#: crates/desk-ui/src/chart_pane.rs:56 crates/desk-ui/src/chart_pane.rs:331
 msgid "Legend"
 msgstr "Jelmagyarázat"
 
-#: crates/desk-ui/src/chart_pane.rs:52 crates/desk-ui/src/chart_pane.rs:482
+#: crates/desk-ui/src/chart_pane.rs:57 crates/desk-ui/src/chart_pane.rs:454
 msgid "Value Axis"
 msgstr "Értéktengely"
 
-#: crates/desk-ui/src/chart_pane.rs:53 crates/desk-ui/src/chart_pane.rs:510
+#: crates/desk-ui/src/chart_pane.rs:58 crates/desk-ui/src/chart_pane.rs:482
 msgid "Category Axis"
 msgstr "Kategóriatengely"
 
-#: crates/desk-ui/src/chart_pane.rs:57
+#: crates/desk-ui/src/chart_pane.rs:62
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:23
 #: crates/desk-ui/src/editing/object_looks.rs:212
 #: crates/desk-ui/src/editing/object_looks.rs:250
 #: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: crates/desk-ui/src/chart_pane.rs:58
+#: crates/desk-ui/src/chart_pane.rs:63
 msgid "Pastel"
 msgstr "Pasztell"
 
-#: crates/desk-ui/src/chart_pane.rs:60 crates/desk-ui/src/ready_fills.rs:166
+#: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Színátmenetek"
 
-#: crates/desk-ui/src/chart_pane.rs:61
+#: crates/desk-ui/src/chart_pane.rs:66
 msgid "Textures"
 msgstr "Textúrák"
 
-#: crates/desk-ui/src/chart_pane.rs:66 crates/desk-ui/src/chart_pane.rs:462
+#: crates/desk-ui/src/chart_pane.rs:71 crates/desk-ui/src/chart_pane.rs:434
 #: crates/desk-ui/src/fill_rows.rs:228
 msgid "Linear"
 msgstr "Lineáris"
 
-#: crates/desk-ui/src/chart_pane.rs:67 crates/desk-ui/src/chart_pane.rs:462
+#: crates/desk-ui/src/chart_pane.rs:72 crates/desk-ui/src/chart_pane.rs:434
 msgid "Logarithmic"
 msgstr "Logaritmikus"
 
-#: crates/desk-ui/src/chart_pane.rs:68
+#: crates/desk-ui/src/chart_pane.rs:73
 msgid "Polynomial"
 msgstr "Polinomiális"
 
-#: crates/desk-ui/src/chart_pane.rs:69
+#: crates/desk-ui/src/chart_pane.rs:74
 msgid "Power"
 msgstr "Hatvány"
 
-#: crates/desk-ui/src/chart_pane.rs:70
+#: crates/desk-ui/src/chart_pane.rs:75
 msgid "Exponential"
 msgstr "Exponenciális"
 
-#: crates/desk-ui/src/chart_pane.rs:71
+#: crates/desk-ui/src/chart_pane.rs:76
 msgid "Moving Average"
 msgstr "Mozgóátlag"
 
-#: crates/desk-ui/src/chart_pane.rs:109
+#: crates/desk-ui/src/chart_pane.rs:114
 msgid "Fixed Value"
 msgstr "Rögzített érték"
 
-#: crates/desk-ui/src/chart_pane.rs:112
+#: crates/desk-ui/src/chart_pane.rs:117
 msgid "Standard Error"
 msgstr "Standard hiba"
 
-#: crates/desk-ui/src/chart_pane.rs:289
+#: crates/desk-ui/src/chart_pane.rs:286
 msgid "Value (X)"
 msgstr "Érték (X)"
 
-#: crates/desk-ui/src/chart_pane.rs:289 crates/desk-ui/src/chart_pane.rs:291
+#: crates/desk-ui/src/chart_pane.rs:286 crates/desk-ui/src/chart_pane.rs:288
 msgid "Value (Y)"
 msgstr "Érték (Y)"
 
-#: crates/desk-ui/src/chart_pane.rs:290
+#: crates/desk-ui/src/chart_pane.rs:287
 msgid "Value (Y1)"
 msgstr "Érték (Y1)"
 
-#: crates/desk-ui/src/chart_pane.rs:290
+#: crates/desk-ui/src/chart_pane.rs:287
 msgid "Value (Y2)"
 msgstr "Érték (Y2)"
 
-#: crates/desk-ui/src/chart_pane.rs:327
+#: crates/desk-ui/src/chart_pane.rs:325
 msgid "Chart Type"
 msgstr "Diagramtípus"
 
-#: crates/desk-ui/src/chart_pane.rs:328 crates/desk-ui/src/undo_names.rs:297
+#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/undo_names.rs:297
 #: crates/desk-ui/src/window/tables.rs:482
 msgid "3D"
 msgstr "3D"
 
-#: crates/desk-ui/src/chart_pane.rs:330
+#: crates/desk-ui/src/chart_pane.rs:328
 msgid "Title Text"
 msgstr "Cím szövege"
 
-#: crates/desk-ui/src/chart_pane.rs:334
+#: crates/desk-ui/src/chart_pane.rs:332
 msgid "Chart Colors"
 msgstr "Diagramszínek"
 
-#: crates/desk-ui/src/chart_pane.rs:335
-msgid "Gap Between Bars"
-msgstr "Sávok közötti rés"
+#: crates/desk-ui/src/chart_pane.rs:333
+msgid "Values as Percentages"
+msgstr "Értékek százalékban"
 
-#: crates/desk-ui/src/chart_pane.rs:336 crates/desk-ui/src/chart_pane.rs:340
-#: crates/desk-ui/src/chart_pane.rs:342 crates/desk-ui/src/chart_pane.rs:347
-#: crates/desk-ui/src/chart_pane.rs:380 crates/desk-ui/src/drop_cap_pane.rs:96
-#: crates/desk-ui/src/effects.rs:335 crates/desk-ui/src/effects.rs:406
-#: crates/desk-ui/src/fill_rows.rs:259 crates/desk-ui/src/fill_rows.rs:266
-#: crates/desk-ui/src/fill_rows.rs:268 crates/desk-ui/src/fonts.rs:572
-#: crates/desk-ui/src/graphic_pane.rs:225
+#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:138
+msgid "Inner Radius"
+msgstr "Belső sugár"
+
+#: crates/desk-ui/src/chart_pane.rs:336 crates/desk-ui/src/chart_pane.rs:339
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:34
+#: crates/desk-ui/src/chart_pane/shadow.rs:84
+#: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
+#: crates/desk-ui/src/effects.rs:406 crates/desk-ui/src/fill_rows.rs:259
+#: crates/desk-ui/src/fill_rows.rs:266 crates/desk-ui/src/fill_rows.rs:268
+#: crates/desk-ui/src/fonts.rs:572 crates/desk-ui/src/graphic_pane.rs:225
 #: crates/desk-ui/src/graphic_pane.rs:234 crates/desk-ui/src/lists_pane.rs:504
 #: crates/desk-ui/src/pattern_field.rs:27
 msgid "Percent"
 msgstr "Százalék"
 
-#: crates/desk-ui/src/chart_pane.rs:337
-msgid "Values as Percentages"
-msgstr "Értékek százalékban"
-
-#: crates/desk-ui/src/chart_pane.rs:339 crates/desk-ui/src/shape_pane.rs:138
-msgid "Inner Radius"
-msgstr "Belső sugár"
-
-#: crates/desk-ui/src/chart_pane.rs:341
-#: crates/desk-ui/src/paragraph_borders.rs:149
-msgid "Rounded Corners"
-msgstr "Lekerekített sarkok"
-
-#: crates/desk-ui/src/chart_pane.rs:343
-msgid "Outside Corners Only"
-msgstr "Csak a külső sarkok"
-
-#: crates/desk-ui/src/chart_pane.rs:345
-msgid "Circular Grid"
-msgstr "Kör alakú rács"
-
-#: crates/desk-ui/src/chart_pane.rs:346
+#: crates/desk-ui/src/chart_pane.rs:338
 msgid "Bubble Size"
 msgstr "Buborékméret"
 
-#: crates/desk-ui/src/chart_pane.rs:348
+#: crates/desk-ui/src/chart_pane.rs:340
 msgid "Size by Diameter"
 msgstr "Méret átmérő szerint"
 
-#: crates/desk-ui/src/chart_pane.rs:349
+#: crates/desk-ui/src/chart_pane.rs:341
 msgid "Show Negative Bubbles"
 msgstr "Negatív buborékok megjelenítése"
 
-#: crates/desk-ui/src/chart_pane.rs:351
+#: crates/desk-ui/src/chart_pane.rs:343
 msgid "Edit Data"
 msgstr "Adatok szerkesztése"
 
-#: crates/desk-ui/src/chart_pane.rs:379
-msgid "Depth"
-msgstr "Mélység"
-
-#: crates/desk-ui/src/chart_pane.rs:381
-msgid "Flat"
-msgstr "Lapos"
-
-#: crates/desk-ui/src/chart_pane.rs:381
-msgid "Lighting"
-msgstr "Megvilágítás"
-
-#: crates/desk-ui/src/chart_pane.rs:381
-msgid "Soft"
-msgstr "Lágy"
-
-#: crates/desk-ui/src/chart_pane.rs:381
-msgid "Strong"
-msgstr "Erős"
-
-#: crates/desk-ui/src/chart_pane.rs:382
-msgid "Bevel Edges"
-msgstr "Ferde élek"
-
-#: crates/desk-ui/src/chart_pane.rs:383
-msgid "Bar Shape"
-msgstr "Sáv alakja"
-
-#: crates/desk-ui/src/chart_pane.rs:383 crates/desk-ui/src/shape_library.rs:477
-msgid "Cylinder"
-msgstr "Henger"
-
-#: crates/desk-ui/src/chart_pane.rs:383 crates/desk-ui/src/picture_pane.rs:84
-msgid "Rectangle"
-msgstr "Téglalap"
-
-#: crates/desk-ui/src/chart_pane.rs:386
-msgid "Rotation X"
-msgstr "X elforgatás"
-
-#: crates/desk-ui/src/chart_pane.rs:387
-msgid "Degrees, seen from above"
-msgstr "Fok, felülről nézve"
-
-#: crates/desk-ui/src/chart_pane.rs:388
-msgid "Rotation Y"
-msgstr "Y elforgatás"
-
-#: crates/desk-ui/src/chart_pane.rs:389
-msgid "Degrees, seen from the side"
-msgstr "Fok, oldalról nézve"
-
-#: crates/desk-ui/src/chart_pane.rs:390
-msgid "3D Scene"
-msgstr "3D jelenet"
-
-#: crates/desk-ui/src/chart_pane.rs:402
+#: crates/desk-ui/src/chart_pane.rs:374
 msgid "Text Of"
 msgstr "Szöveg ehhez"
 
-#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1182
+#: crates/desk-ui/src/chart_pane.rs:382 crates/desk-ui/src/commands.rs:1182
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
 msgid "Bold"
 msgstr "Félkövér"
 
-#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1185
+#: crates/desk-ui/src/chart_pane.rs:383 crates/desk-ui/src/commands.rs:1185
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
 msgstr "Dőlt"
 
-#: crates/desk-ui/src/chart_pane.rs:416
+#: crates/desk-ui/src/chart_pane.rs:388
 #: crates/desk-ui/src/object_text_pane.rs:136
 #: crates/desk-ui/src/preferences.rs:1668
 msgid "Font"
 msgstr "Betűkészlet"
 
-#: crates/desk-ui/src/chart_pane.rs:421 crates/desk-ui/src/equation_pane.rs:37
-#: crates/desk-ui/src/fonts.rs:457 crates/desk-ui/src/fonts.rs:516
-#: crates/desk-ui/src/lists_pane.rs:503
+#: crates/desk-ui/src/chart_pane.rs:393 crates/desk-ui/src/chart_pane.rs:1097
+#: crates/desk-ui/src/equation_pane.rs:37 crates/desk-ui/src/fonts.rs:457
+#: crates/desk-ui/src/fonts.rs:516 crates/desk-ui/src/lists_pane.rs:503
 #: crates/desk-ui/src/object_text_pane.rs:150
 #: crates/desk-ui/src/properties.rs:66
 msgid "Size"
 msgstr "Méret"
 
-#: crates/desk-ui/src/chart_pane.rs:422 crates/desk-ui/src/drop_cap_pane.rs:82
+#: crates/desk-ui/src/chart_pane.rs:394
+#: crates/desk-ui/src/chart_pane/shadow.rs:80
+#: crates/desk-ui/src/chart_pane/shadow.rs:82
+#: crates/desk-ui/src/drop_cap_pane.rs:82
 #: crates/desk-ui/src/drop_cap_pane.rs:87 crates/desk-ui/src/effects.rs:346
 #: crates/desk-ui/src/effects.rs:362 crates/desk-ui/src/effects.rs:400
 #: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/equation_pane.rs:38
@@ -2048,65 +1999,65 @@ msgstr "Méret"
 #: crates/desk-ui/src/paragraph_borders.rs:142
 #: crates/desk-ui/src/preferences.rs:71 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_lines.rs:159 crates/desk-ui/src/table_lines.rs:276
+#: crates/desk-ui/src/table_lines.rs:159 crates/desk-ui/src/table_lines.rs:283
 msgid "Points"
 msgstr "Pont"
 
-#: crates/desk-ui/src/chart_pane.rs:424
+#: crates/desk-ui/src/chart_pane.rs:396
 msgid "Use Chart Font"
 msgstr "Diagram betűkészletének használata"
 
-#: crates/desk-ui/src/chart_pane.rs:427 crates/desk-ui/src/undo_names.rs:36
+#: crates/desk-ui/src/chart_pane.rs:399 crates/desk-ui/src/undo_names.rs:36
 msgid "Chart Font"
 msgstr "Diagram betűkészlete"
 
-#: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:447
+#: crates/desk-ui/src/chart_pane.rs:408 crates/desk-ui/src/chart_pane.rs:419
 #: crates/desk-ui/src/undo_names.rs:42
 msgid "Interactive Chart"
 msgstr "Interaktív diagram"
 
-#: crates/desk-ui/src/chart_pane.rs:438 crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/media_pane.rs:121
 msgid "Controls"
 msgstr "Vezérlők"
 
-#: crates/desk-ui/src/chart_pane.rs:439
+#: crates/desk-ui/src/chart_pane.rs:411
 msgid "Buttons Only"
 msgstr "Csak gombok"
 
-#: crates/desk-ui/src/chart_pane.rs:439
+#: crates/desk-ui/src/chart_pane.rs:411
 msgid "Slider and Buttons"
 msgstr "Csúszka és gombok"
 
-#: crates/desk-ui/src/chart_pane.rs:441
+#: crates/desk-ui/src/chart_pane.rs:413
 #: crates/desk-ui/src/paragraph_borders.rs:43
 msgid "Above"
 msgstr "Fölötte"
 
-#: crates/desk-ui/src/chart_pane.rs:441
+#: crates/desk-ui/src/chart_pane.rs:413
 msgid "Data Set Name"
 msgstr "Adathalmaz neve"
 
-#: crates/desk-ui/src/chart_pane.rs:443 crates/desk-ui/src/undo_names.rs:41
+#: crates/desk-ui/src/chart_pane.rs:415 crates/desk-ui/src/undo_names.rs:41
 msgid "Data Set"
 msgstr "Adathalmaz"
 
-#: crates/desk-ui/src/chart_pane.rs:454
+#: crates/desk-ui/src/chart_pane.rs:426
 msgid "Fixed Minimum"
 msgstr "Rögzített minimum"
 
-#: crates/desk-ui/src/chart_pane.rs:456
+#: crates/desk-ui/src/chart_pane.rs:428
 msgid "Fixed Maximum"
 msgstr "Rögzített maximum"
 
-#: crates/desk-ui/src/chart_pane.rs:458
+#: crates/desk-ui/src/chart_pane.rs:430
 msgid "Steps"
 msgstr "Lépések"
 
-#: crates/desk-ui/src/chart_pane.rs:459
+#: crates/desk-ui/src/chart_pane.rs:431
 msgid "0 for automatic"
 msgstr "0: automatikus"
 
-#: crates/desk-ui/src/chart_pane.rs:461 crates/desk-ui/src/fill_rows.rs:199
+#: crates/desk-ui/src/chart_pane.rs:433 crates/desk-ui/src/fill_rows.rs:199
 #: crates/desk-ui/src/pattern_field.rs:86
 #: crates/desk-ui/src/pattern_field.rs:167
 #: crates/desk-ui/src/pattern_field.rs:170
@@ -2114,192 +2065,412 @@ msgstr "0: automatikus"
 msgid "Scale"
 msgstr "Skála"
 
-#: crates/desk-ui/src/chart_pane.rs:464 crates/desk-ui/src/chart_pane.rs:504
+#: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:476
 #: crates/desk-ui/src/undo_names.rs:243
 msgid "Gridlines"
 msgstr "Rácsvonalak"
 
-#: crates/desk-ui/src/chart_pane.rs:465 crates/desk-ui/src/chart_pane.rs:562
+#: crates/desk-ui/src/chart_pane.rs:437 crates/desk-ui/src/chart_pane.rs:534
 msgid "Value Labels"
 msgstr "Értékcímkék"
 
-#: crates/desk-ui/src/chart_pane.rs:467
+#: crates/desk-ui/src/chart_pane.rs:439
 msgid "-1 for automatic"
 msgstr "-1: automatikus"
 
-#: crates/desk-ui/src/chart_pane.rs:468 crates/desk-ui/src/chart_pane.rs:505
+#: crates/desk-ui/src/chart_pane.rs:440 crates/desk-ui/src/chart_pane.rs:477
 msgid "Axis Title"
 msgstr "Tengelycím"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:555
+#: crates/desk-ui/src/chart_pane.rs:442 crates/desk-ui/src/formatting.rs:571
 msgid "Axis"
 msgstr "Tengely"
 
-#: crates/desk-ui/src/chart_pane.rs:473 crates/desk-ui/src/chart_pane.rs:506
+#: crates/desk-ui/src/chart_pane.rs:445 crates/desk-ui/src/chart_pane.rs:478
 msgid "Axis Line"
 msgstr "Tengelyvonal"
 
-#: crates/desk-ui/src/chart_pane.rs:474
+#: crates/desk-ui/src/chart_pane.rs:446
 msgid "Show Minimum Value"
 msgstr "Minimális érték megjelenítése"
 
-#: crates/desk-ui/src/chart_pane.rs:475
+#: crates/desk-ui/src/chart_pane.rs:447
 msgid "Minor Gridlines"
 msgstr "Segédrácsvonalak"
 
-#: crates/desk-ui/src/chart_pane.rs:476
+#: crates/desk-ui/src/chart_pane.rs:448
 msgid "Minor Steps"
 msgstr "Seglépések"
 
-#: crates/desk-ui/src/chart_pane.rs:477 crates/desk-ui/src/chart_pane.rs:508
+#: crates/desk-ui/src/chart_pane.rs:449 crates/desk-ui/src/chart_pane.rs:480
 msgid "Label Angle"
 msgstr "Címke szöge"
 
-#: crates/desk-ui/src/chart_pane.rs:479 crates/desk-ui/src/chart_pane.rs:507
+#: crates/desk-ui/src/chart_pane.rs:451 crates/desk-ui/src/chart_pane.rs:479
 msgid "Tick Marks"
 msgstr "Osztásjelek"
 
-#: crates/desk-ui/src/chart_pane.rs:480
+#: crates/desk-ui/src/chart_pane.rs:452
 msgid "Prefix"
 msgstr "Előtag"
 
-#: crates/desk-ui/src/chart_pane.rs:481
+#: crates/desk-ui/src/chart_pane.rs:453
 msgid "Suffix"
 msgstr "Utótag"
 
-#: crates/desk-ui/src/chart_pane.rs:503
+#: crates/desk-ui/src/chart_pane.rs:475
 msgid "Category Labels"
 msgstr "Kategóriacímkék"
 
-#: crates/desk-ui/src/chart_pane.rs:521 crates/desk-ui/src/undo_names.rs:43
+#: crates/desk-ui/src/chart_pane.rs:493 crates/desk-ui/src/undo_names.rs:43
 msgid "Reference Line"
 msgstr "Referenciavonal"
 
-#: crates/desk-ui/src/chart_pane.rs:532
+#: crates/desk-ui/src/chart_pane.rs:504
 msgid "Remove Reference Line"
 msgstr "Referenciavonal eltávolítása"
 
-#: crates/desk-ui/src/chart_pane.rs:534 crates/desk-ui/src/custom_format.rs:142
+#: crates/desk-ui/src/chart_pane.rs:506 crates/desk-ui/src/custom_format.rs:142
 #: crates/desk-ui/src/object_text_pane.rs:144
 msgid "Type"
 msgstr "Típus"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/custom_format.rs:334
+#: crates/desk-ui/src/chart_pane.rs:507 crates/desk-ui/src/custom_format.rs:334
 #: crates/desk-ui/src/editing/cell_controls.rs:74
 #: crates/desk-ui/src/rules_pane.rs:835
 msgid "Value"
 msgstr "Érték"
 
-#: crates/desk-ui/src/chart_pane.rs:538
+#: crates/desk-ui/src/chart_pane.rs:510
 msgid "Show Name"
 msgstr "Név megjelenítése"
 
-#: crates/desk-ui/src/chart_pane.rs:539
+#: crates/desk-ui/src/chart_pane.rs:511
 msgid "Show Value"
 msgstr "Érték megjelenítése"
 
-#: crates/desk-ui/src/chart_pane.rs:541
+#: crates/desk-ui/src/chart_pane.rs:513
 msgid "Add Reference Line"
 msgstr "Referenciavonal hozzáadása"
 
-#: crates/desk-ui/src/chart_pane.rs:544
+#: crates/desk-ui/src/chart_pane.rs:516
 msgid "Reference Lines"
 msgstr "Referenciavonalak"
 
-#: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:590
-#: crates/desk-ui/src/formatting.rs:556
+#: crates/desk-ui/src/chart_pane.rs:526 crates/desk-ui/src/chart_pane.rs:562
+#: crates/desk-ui/src/formatting.rs:572
 msgid "Series"
 msgstr "Adatsor"
 
-#: crates/desk-ui/src/chart_pane.rs:564 crates/desk-ui/src/undo_names.rs:315
+#: crates/desk-ui/src/chart_pane.rs:536 crates/desk-ui/src/undo_names.rs:315
 msgid "Label Position"
 msgstr "Címke helyzete"
 
-#: crates/desk-ui/src/chart_pane.rs:567
+#: crates/desk-ui/src/chart_pane.rs:539
 msgid "Inside End"
 msgstr "Belső vég"
 
-#: crates/desk-ui/src/chart_pane.rs:568 crates/desk-ui/src/objects_pane.rs:56
+#: crates/desk-ui/src/chart_pane.rs:540 crates/desk-ui/src/objects_pane.rs:56
 #: crates/desk-ui/src/table_pane.rs:56
 msgid "Middle"
 msgstr "Közép"
 
-#: crates/desk-ui/src/chart_pane.rs:569
+#: crates/desk-ui/src/chart_pane.rs:541
 msgid "Inside Base"
 msgstr "Belső alap"
 
-#: crates/desk-ui/src/chart_pane.rs:573
+#: crates/desk-ui/src/chart_pane.rs:545
 msgid "Data Symbol"
 msgstr "Adatszimbólum"
 
-#: crates/desk-ui/src/chart_pane.rs:576 crates/desk-ui/src/effects.rs:91
+#: crates/desk-ui/src/chart_pane.rs:548 crates/desk-ui/src/effects.rs:91
 #: crates/desk-ui/src/ready.rs:691
 msgid "Circle"
 msgstr "Kör"
 
-#: crates/desk-ui/src/chart_pane.rs:578
+#: crates/desk-ui/src/chart_pane.rs:550
 msgid "Inverted Triangle"
 msgstr "Fordított háromszög"
 
-#: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/ready.rs:695
+#: crates/desk-ui/src/chart_pane.rs:551 crates/desk-ui/src/ready.rs:695
 msgid "Square"
 msgstr "Négyzet"
 
-#: crates/desk-ui/src/chart_pane.rs:583
+#: crates/desk-ui/src/chart_pane.rs:555
 msgid "Trendline"
 msgstr "Trendvonal"
 
-#: crates/desk-ui/src/chart_pane.rs:584
+#: crates/desk-ui/src/chart_pane.rs:556
 msgid "Order or Period"
 msgstr "Fokszám vagy periódus"
 
-#: crates/desk-ui/src/chart_pane.rs:585
+#: crates/desk-ui/src/chart_pane.rs:557
 msgid "Show Equation"
 msgstr "Egyenlet megjelenítése"
 
-#: crates/desk-ui/src/chart_pane.rs:586
+#: crates/desk-ui/src/chart_pane.rs:558
 msgid "Show R²"
 msgstr "R² megjelenítése"
 
-#: crates/desk-ui/src/chart_pane.rs:587
+#: crates/desk-ui/src/chart_pane.rs:559
 msgid "Error Bars"
 msgstr "Hibasávok"
 
-#: crates/desk-ui/src/chart_pane.rs:588
+#: crates/desk-ui/src/chart_pane.rs:560
 msgid "Amount"
 msgstr "Mennyiség"
 
-#: crates/desk-ui/src/chart_pane.rs:616
+#: crates/desk-ui/src/chart_pane.rs:588
 msgid "Copy Style"
 msgstr "Stílus másolása"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/undo_names.rs:166
+#: crates/desk-ui/src/chart_pane.rs:589 crates/desk-ui/src/undo_names.rs:166
 msgid "Paste Style"
 msgstr "Stílus beillesztése"
 
-#: crates/desk-ui/src/chart_pane.rs:618 crates/desk-ui/src/table_styles.rs:222
+#: crates/desk-ui/src/chart_pane.rs:590 crates/desk-ui/src/table_styles.rs:222
 msgid "Create Style"
 msgstr "Stílus létrehozása"
 
-#: crates/desk-ui/src/chart_pane.rs:619
+#: crates/desk-ui/src/chart_pane.rs:591
 msgid "Copy Chart Style"
 msgstr "Diagramstílus másolása"
 
-#: crates/desk-ui/src/chart_pane.rs:620 crates/desk-ui/src/undo_names.rs:64
+#: crates/desk-ui/src/chart_pane.rs:592 crates/desk-ui/src/undo_names.rs:64
 msgid "Paste Chart Style"
 msgstr "Diagramstílus beillesztése"
 
-#: crates/desk-ui/src/chart_pane.rs:621 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/chart_pane.rs:593 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Chart Style"
 msgstr "Diagramstílus létrehozása"
 
-#: crates/desk-ui/src/chart_pane.rs:625 crates/desk-ui/src/chart_styles.rs:106
+#: crates/desk-ui/src/chart_pane.rs:597 crates/desk-ui/src/chart_styles.rs:106
 msgid "Chart Styles"
 msgstr "Diagramstílusok"
 
-#: crates/desk-ui/src/chart_pane.rs:1681
+#: crates/desk-ui/src/chart_pane.rs:1592
 msgid "Line {number}"
 msgstr "{number}. vonal"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:20
+msgid "Soft Light"
+msgstr "Lágy fény"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:21
+msgid "Soft Fill"
+msgstr "Lágy derítőfény"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:24
+msgid "Center-Right"
+msgstr "Középen jobbra"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:25
+msgid "Center-Left"
+msgstr "Középen balra"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:26
+msgid "Glossy"
+msgstr "Fényes"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:55
+msgid "Large Data Set"
+msgstr "Nagy adathalmaz"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:62
+msgid "The chart shows a sample of its {count} points"
+msgstr "A diagram a(z) {count} pontjának egy mintáját mutatja"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:89
+#: crates/desk-ui/src/drop_cap_pane.rs:85
+#: crates/desk-ui/src/paragraph_borders.rs:124
+#: crates/desk-ui/src/table_lines.rs:486
+msgid "Border"
+msgstr "Szegély"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:90
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:323
+#: crates/desk-ui/src/undo_names.rs:221
+msgid "Borders"
+msgstr "Szegélyek"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:109
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:110
+msgid "3D Scene"
+msgstr "3D jelenet"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:117
+msgid "Depth"
+msgstr "Mélység"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:124
+msgid "Lighting Style"
+msgstr "Megvilágítás stílusa"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:135
+msgid "Bar Shape"
+msgstr "Sáv alakja"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
+#: crates/desk-ui/src/shape_library.rs:477
+msgid "Cylinder"
+msgstr "Henger"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:136
+#: crates/desk-ui/src/picture_pane.rs:84
+msgid "Rectangle"
+msgstr "Téglalap"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:151
+msgid "Show Bevels"
+msgstr "Élletörések megjelenítése"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:168
+msgid "Rotation X"
+msgstr "X elforgatás"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:169
+msgid "Degrees, seen from above"
+msgstr "Fok, felülről nézve"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:175
+msgid "Rotation Y"
+msgstr "Y elforgatás"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:176
+msgid "Degrees, seen from the side"
+msgstr "Fok, oldalról nézve"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:185
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:186
+msgid "Radar Chart"
+msgstr "Sugárdiagram"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:188
+msgid "Grid Shape"
+msgstr "Rács alakja"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:200
+msgid "Filled Area"
+msgstr "Kitöltött terület"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:202
+msgid "Area with Its Line"
+msgstr "Terület a vonalával"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:202
+msgid "Both"
+msgstr "Mindkettő"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:213
+msgid "Rotation Angle"
+msgstr "Elforgatás szöge"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:214
+msgid "Degrees, clockwise"
+msgstr "Fok, az óramutató járásával egyezően"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:228
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:229
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:231
+#: crates/desk-ui/src/paragraph_borders.rs:149
+msgid "Rounded Corners"
+msgstr "Lekerekített sarkok"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:239
+msgid "Outer Corners Only"
+msgstr "Csak a külső sarkok"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:274
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:275
+msgid "Gaps"
+msgstr "Közök"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:278
+msgid "Between Bars"
+msgstr "Sávok között"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:278
+msgid "Between Columns"
+msgstr "Oszlopok között"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:288
+msgid "Between Sets"
+msgstr "Csoportok között"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:298
+msgid "Between Series"
+msgstr "Adatsorok között"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:308
+msgid "Background and Border"
+msgstr "Háttér és szegély"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:311
+#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:759
+#: crates/desk-ui/src/window.rs:761 crates/desk-ui/src/window.rs:765
+msgid "Background"
+msgstr "Háttér"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:318
+msgid "Border Line"
+msgstr "Szegélyvonal"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:319
+#: crates/desk-ui/src/table_lines.rs:481
+msgid "Border Color"
+msgstr "Szegély színe"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:320
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:481
+msgid "Border Width"
+msgstr "Szegély vastagsága"
+
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:331
+#: crates/desk-ui/src/chart_pane/shadow.rs:73
+#: crates/desk-ui/src/chart_pane/shadow.rs:75 crates/desk-ui/src/fonts.rs:561
+#: crates/desk-ui/src/graphic_pane.rs:215
+#: crates/desk-ui/src/object_styles_pane.rs:49
+#: crates/desk-ui/src/undo_names.rs:284
+msgid "Shadow"
+msgstr "Árnyék"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:74
+#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:310
+msgid "Group"
+msgstr "Csoportosítás"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:74
+msgid "Individual"
+msgstr "Egyenként"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:74 crates/desk-ui/src/ready.rs:403
+msgid "No Shadow"
+msgstr "Nincs árnyék"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:76
+#: crates/desk-ui/src/graphic_pane.rs:226
+msgid "Shadow Color"
+msgstr "Árnyék színe"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:77 crates/desk-ui/src/effects.rs:395
+#: crates/desk-ui/src/fonts.rs:594 crates/desk-ui/src/graphic_pane.rs:227
+msgid "Shadow Angle"
+msgstr "Árnyék szöge"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:79 crates/desk-ui/src/effects.rs:400
+#: crates/desk-ui/src/fonts.rs:586 crates/desk-ui/src/graphic_pane.rs:229
+msgid "Shadow Offset"
+msgstr "Árnyék eltolása"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:81 crates/desk-ui/src/effects.rs:401
+#: crates/desk-ui/src/fonts.rs:578 crates/desk-ui/src/graphic_pane.rs:231
+msgid "Shadow Blur"
+msgstr "Árnyék elmosása"
+
+#: crates/desk-ui/src/chart_pane/shadow.rs:83 crates/desk-ui/src/effects.rs:403
+#: crates/desk-ui/src/fonts.rs:570 crates/desk-ui/src/graphic_pane.rs:233
+msgid "Shadow Opacity"
+msgstr "Árnyék átlátszatlansága"
 
 #: crates/desk-ui/src/chart_styles.rs:102
 msgid "Chart Style {number}"
@@ -3006,10 +3177,6 @@ msgstr "Hátraküldés legalulra"
 #: crates/desk-ui/src/commands.rs:1467
 msgid "Send to Bac_k"
 msgstr "Hátrakül_dés legalulra"
-
-#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:310
-msgid "Group"
-msgstr "Csoportosítás"
 
 #: crates/desk-ui/src/commands.rs:1476
 msgid "_Group"
@@ -4759,7 +4926,7 @@ msgid "Page"
 msgstr "Oldal"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:584 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/formatting.rs:600 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:283
 msgid "Section"
 msgstr "Szakasz"
@@ -4989,7 +5156,7 @@ msgid "Lines"
 msgstr "Sorok"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1132 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1148 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Karakterek"
 
@@ -5025,17 +5192,7 @@ msgstr "Térköz"
 msgid "Background Shape"
 msgstr "Háttéralakzat"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:85
-#: crates/desk-ui/src/paragraph_borders.rs:124
-#: crates/desk-ui/src/table_lines.rs:479
-msgid "Border"
-msgstr "Szegély"
-
-#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:474
-msgid "Border Width"
-msgstr "Szegély vastagsága"
-
-#: crates/desk-ui/src/drop_cap_pane.rs:89 crates/desk-ui/src/table_lines.rs:474
+#: crates/desk-ui/src/drop_cap_pane.rs:89 crates/desk-ui/src/table_lines.rs:481
 msgid "Border Style"
 msgstr "Szegély stílusa"
 
@@ -5391,16 +5548,16 @@ msgstr ""
 msgid "Table Style {number}"
 msgstr "{number}. táblázatstílus"
 
-#: crates/desk-ui/src/editing/tables.rs:558
+#: crates/desk-ui/src/editing/tables.rs:583
 msgid "Region"
 msgstr "Tartomány"
 
-#: crates/desk-ui/src/editing/tables.rs:924
+#: crates/desk-ui/src/editing/tables.rs:979
 #, c-format
 msgid "%d cells selected"
 msgstr "%d cella kijelölve"
 
-#: crates/desk-ui/src/editing/tables.rs:940
+#: crates/desk-ui/src/editing/tables.rs:995
 #, c-format
 msgid "%d objects selected"
 msgstr "%d objektum kijelölve"
@@ -5572,7 +5729,7 @@ msgstr "Nagybetűsítés"
 
 #: crates/desk-ui/src/effects.rs:352
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/table_lines.rs:278 crates/desk-ui/src/undo_names.rs:271
+#: crates/desk-ui/src/table_lines.rs:285 crates/desk-ui/src/undo_names.rs:271
 msgid "Outline"
 msgstr "Körvonal"
 
@@ -5580,11 +5737,11 @@ msgstr "Körvonal"
 msgid "Outline Style"
 msgstr "Körvonal stílusa"
 
-#: crates/desk-ui/src/effects.rs:359 crates/desk-ui/src/table_lines.rs:278
+#: crates/desk-ui/src/effects.rs:359 crates/desk-ui/src/table_lines.rs:285
 msgid "Outline Color"
 msgstr "Körvonal színe"
 
-#: crates/desk-ui/src/effects.rs:361 crates/desk-ui/src/table_lines.rs:278
+#: crates/desk-ui/src/effects.rs:361 crates/desk-ui/src/table_lines.rs:285
 msgid "Outline Width"
 msgstr "Körvonal vastagsága"
 
@@ -5605,26 +5762,6 @@ msgstr "Kiemelőjelek"
 #: crates/desk-ui/src/undo_names.rs:287
 msgid "Text Shadow"
 msgstr "Szövegárnyék"
-
-#: crates/desk-ui/src/effects.rs:395 crates/desk-ui/src/fonts.rs:594
-#: crates/desk-ui/src/graphic_pane.rs:227
-msgid "Shadow Angle"
-msgstr "Árnyék szöge"
-
-#: crates/desk-ui/src/effects.rs:400 crates/desk-ui/src/fonts.rs:586
-#: crates/desk-ui/src/graphic_pane.rs:229
-msgid "Shadow Offset"
-msgstr "Árnyék eltolása"
-
-#: crates/desk-ui/src/effects.rs:401 crates/desk-ui/src/fonts.rs:578
-#: crates/desk-ui/src/graphic_pane.rs:231
-msgid "Shadow Blur"
-msgstr "Árnyék elmosása"
-
-#: crates/desk-ui/src/effects.rs:403 crates/desk-ui/src/fonts.rs:570
-#: crates/desk-ui/src/graphic_pane.rs:233
-msgid "Shadow Opacity"
-msgstr "Árnyék átlátszatlansága"
 
 #: crates/desk-ui/src/equation_editor.rs:32
 msgid "This is not MathML."
@@ -6443,12 +6580,6 @@ msgstr "Áthúzás színe"
 msgid "Paragraph Background"
 msgstr "Bekezdésháttér"
 
-#: crates/desk-ui/src/fonts.rs:561 crates/desk-ui/src/graphic_pane.rs:215
-#: crates/desk-ui/src/object_styles_pane.rs:49
-#: crates/desk-ui/src/undo_names.rs:284
-msgid "Shadow"
-msgstr "Árnyék"
-
 #: crates/desk-ui/src/fonts.rs:596 crates/desk-ui/src/graphic_pane.rs:223
 msgid "Degrees"
 msgstr "Fok"
@@ -6663,33 +6794,33 @@ msgstr "Hang"
 msgid "Gallery"
 msgstr "Galéria"
 
-#: crates/desk-ui/src/formatting.rs:586 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:602 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Könyvjelzők"
 
-#: crates/desk-ui/src/formatting.rs:1123
+#: crates/desk-ui/src/formatting.rs:1139
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Statisztika"
 
-#: crates/desk-ui/src/formatting.rs:1125
+#: crates/desk-ui/src/formatting.rs:1141
 msgid "Show All"
 msgstr "Összes megjelenítése"
 
-#: crates/desk-ui/src/formatting.rs:1131 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1147 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Szavak"
 
-#: crates/desk-ui/src/formatting.rs:1133 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1149 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Bekezdések"
 
-#: crates/desk-ui/src/formatting.rs:1134 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1150 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Szakaszok"
 
-#: crates/desk-ui/src/formatting.rs:1135 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1151 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Grafika"
 
@@ -6698,7 +6829,7 @@ msgid "All"
 msgstr "Mind"
 
 #: crates/desk-ui/src/functions_pane.rs:20
-#: crates/desk-ui/src/table_lines.rs:604
+#: crates/desk-ui/src/table_lines.rs:611
 msgid "Recent"
 msgstr "Legutóbbiak"
 
@@ -6798,7 +6929,7 @@ msgstr "Kép leírása"
 msgid "Describes the image shown for those who cannot see it"
 msgstr "Leírja a megjelenített képet azoknak, akik nem látják"
 
-#: crates/desk-ui/src/gallery_pane.rs:109 crates/desk-ui/src/table_lines.rs:295
+#: crates/desk-ui/src/gallery_pane.rs:109 crates/desk-ui/src/table_lines.rs:302
 msgid "Appearance"
 msgstr "Megjelenés"
 
@@ -6881,10 +7012,6 @@ msgstr "Árnyék perspektívája"
 #: crates/desk-ui/src/graphic_pane.rs:224
 msgid "Shadow Curvature"
 msgstr "Árnyék görbülete"
-
-#: crates/desk-ui/src/graphic_pane.rs:226
-msgid "Shadow Color"
-msgstr "Árnyék színe"
 
 #: crates/desk-ui/src/graphic_pane.rs:236
 #: crates/desk-ui/src/object_styles_pane.rs:50
@@ -8680,7 +8807,7 @@ msgstr "Igazítás"
 
 #: crates/desk-ui/src/object_text_pane.rs:232
 #: crates/desk-ui/src/object_text_pane.rs:234
-#: crates/desk-ui/src/table_lines.rs:294
+#: crates/desk-ui/src/table_lines.rs:301
 msgid "Right to Left"
 msgstr "Jobbról balra"
 
@@ -8831,7 +8958,7 @@ msgid ""
 msgstr "A tartalmat egy másik sablon azonos címkéjű helyőrzőjébe viszi"
 
 #: crates/desk-ui/src/paragraph_borders.rs:137
-#: crates/desk-ui/src/shape_pane.rs:145 crates/desk-ui/src/table_lines.rs:471
+#: crates/desk-ui/src/shape_pane.rs:145 crates/desk-ui/src/table_lines.rs:478
 msgid "Sides"
 msgstr "Oldalak"
 
@@ -9233,7 +9360,7 @@ msgid "in"
 msgstr "in"
 
 #: crates/desk-ui/src/preferences.rs:81 crates/desk-ui/src/preferences.rs:1229
-#: crates/desk-ui/src/rows/pane.rs:61 crates/desk-ui/src/table_lines.rs:658
+#: crates/desk-ui/src/rows/pane.rs:61 crates/desk-ui/src/table_lines.rs:665
 msgid "pt"
 msgstr "pt"
 
@@ -9683,10 +9810,6 @@ msgstr "Éles árnyék"
 #: crates/desk-ui/src/ready.rs:401
 msgid "Ready Shadows"
 msgstr "Kész árnyékok"
-
-#: crates/desk-ui/src/ready.rs:403
-msgid "No Shadow"
-msgstr "Nincs árnyék"
 
 #: crates/desk-ui/src/ready.rs:660
 msgid "Frames"
@@ -11411,71 +11534,67 @@ msgstr "Vízszintes belső szegélyek"
 msgid "Bottom Border"
 msgstr "Alsó szegély"
 
-#: crates/desk-ui/src/table_lines.rs:275 crates/desk-ui/src/undo_names.rs:241
+#: crates/desk-ui/src/table_lines.rs:282 crates/desk-ui/src/undo_names.rs:241
 msgid "Table Font Size"
 msgstr "Táblázat betűmérete"
 
-#: crates/desk-ui/src/table_lines.rs:281 crates/desk-ui/src/undo_names.rs:53
+#: crates/desk-ui/src/table_lines.rs:288 crates/desk-ui/src/undo_names.rs:53
 msgid "Outline Table Title"
 msgstr "Táblázatcím keretezése"
 
-#: crates/desk-ui/src/table_lines.rs:284
+#: crates/desk-ui/src/table_lines.rs:291
 msgid "Horizontal Gridlines"
 msgstr "Vízszintes rácsvonalak"
 
-#: crates/desk-ui/src/table_lines.rs:285
+#: crates/desk-ui/src/table_lines.rs:292
 msgid "Vertical Gridlines"
 msgstr "Függőleges rácsvonalak"
 
-#: crates/desk-ui/src/table_lines.rs:286
+#: crates/desk-ui/src/table_lines.rs:293
 msgid "Vertical Gridlines of the Header Rows"
 msgstr "A fejlécsorok függőleges rácsvonalai"
 
-#: crates/desk-ui/src/table_lines.rs:287
+#: crates/desk-ui/src/table_lines.rs:294
 msgid "Horizontal Gridlines of the Header Columns"
 msgstr "A fejlécoszlopok vízszintes rácsvonalai"
 
-#: crates/desk-ui/src/table_lines.rs:288
+#: crates/desk-ui/src/table_lines.rs:295
 msgid "Vertical Gridlines of the Footer Rows"
 msgstr "A láblécsorok függőleges rácsvonalai"
 
-#: crates/desk-ui/src/table_lines.rs:291 crates/desk-ui/src/undo_names.rs:240
+#: crates/desk-ui/src/table_lines.rs:298 crates/desk-ui/src/undo_names.rs:240
 msgid "Alternating Row Color"
 msgstr "Váltakozó sorszín"
 
-#: crates/desk-ui/src/table_lines.rs:292
+#: crates/desk-ui/src/table_lines.rs:299
 msgid "Alternate Color"
 msgstr "Váltakozó szín"
 
-#: crates/desk-ui/src/table_lines.rs:302
+#: crates/desk-ui/src/table_lines.rs:309
 msgid "Body Gridlines"
 msgstr "A törzs rácsvonalai"
 
-#: crates/desk-ui/src/table_lines.rs:303
+#: crates/desk-ui/src/table_lines.rs:310
 msgid "Header Gridlines"
 msgstr "A fejléc rácsvonalai"
 
-#: crates/desk-ui/src/table_lines.rs:304
+#: crates/desk-ui/src/table_lines.rs:311
 msgid "Footer Gridlines"
 msgstr "A lábléc rácsvonalai"
 
-#: crates/desk-ui/src/table_lines.rs:474
-msgid "Border Color"
-msgstr "Szegély színe"
-
-#: crates/desk-ui/src/table_lines.rs:475 crates/desk-ui/src/table_lines.rs:638
+#: crates/desk-ui/src/table_lines.rs:482 crates/desk-ui/src/table_lines.rs:645
 msgid "No Border"
 msgstr "Nincs szegély"
 
-#: crates/desk-ui/src/table_lines.rs:477
+#: crates/desk-ui/src/table_lines.rs:484
 msgid "Border Styles"
 msgstr "Szegélystílusok"
 
-#: crates/desk-ui/src/table_lines.rs:605 crates/desk-ui/src/undo_names.rs:69
+#: crates/desk-ui/src/table_lines.rs:612 crates/desk-ui/src/undo_names.rs:69
 msgid "Table Style"
 msgstr "Táblázatstílus"
 
-#: crates/desk-ui/src/table_lines.rs:630
+#: crates/desk-ui/src/table_lines.rs:637
 msgid "Default Style"
 msgstr "Alapértelmezett stílus"
 
@@ -11691,11 +11810,6 @@ msgstr "Csatolt szövegdoboz hozzáadása"
 #: crates/desk-ui/src/undo_names.rs:23
 msgid "Add to Thread"
 msgstr "Hozzáadás a szálhoz"
-
-#: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:759
-#: crates/desk-ui/src/window.rs:761 crates/desk-ui/src/window.rs:765
-msgid "Background"
-msgstr "Háttér"
 
 #: crates/desk-ui/src/undo_names.rs:26
 msgid "Breaks"
@@ -12121,10 +12235,6 @@ msgstr "Minden módosítás elutasítása"
 #: crates/desk-ui/src/undo_names.rs:217
 msgid "Author Color"
 msgstr "Szerző színe"
-
-#: crates/desk-ui/src/undo_names.rs:221
-msgid "Borders"
-msgstr "Szegélyek"
 
 #: crates/desk-ui/src/undo_names.rs:229
 msgid "Table Size"
@@ -13241,6 +13351,24 @@ msgid ""
 msgstr ""
 "A Desk Writer OpenDocument szövegeket (.odt), Pages-dokumentumokat (.pages) "
 "és Word-dokumentumokat (.docx) nyit meg."
+
+#~ msgid "Circular Grid"
+#~ msgstr "Kör alakú rács"
+
+#~ msgid "Flat"
+#~ msgstr "Lapos"
+
+#~ msgid "Lighting"
+#~ msgstr "Megvilágítás"
+
+#~ msgid "Soft"
+#~ msgstr "Lágy"
+
+#~ msgid "Strong"
+#~ msgstr "Erős"
+
+#~ msgid "Bevel Edges"
+#~ msgstr "Ferde élek"
 
 #, fuzzy
 #~ msgid "Copied Rows"

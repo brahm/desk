@@ -445,10 +445,10 @@ KS-0408	Format: chart	Chart: Chart Styles, six a page on two pages	-	In	KXVI-58 
 KS-0409	Format: chart	Chart: Chart Options, with Title, Caption, Border and Legend	-	In	KGRF-03 KXVI-43 KXVI-57 S132 S108	added	C5	Chart tab > Chart: Title, Title Text, Caption and Legend	differs	test	B-123	A chart has no Border until C5
 KS-0410	Format: chart	Chart: Chart Font, with family, typeface, smaller and larger	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0411	Format: chart	Chart: Chart Colors	-	In	KGRF-03 S133	mapped	C5	-	planned	rule	-	-
-KS-0412	Format: chart	Chart: Rounded Corners, a control at 0% and Outer Corners Only	-	In	KXVI-55 S132	added	C5	-	planned	rule	-	-
-KS-0413	Format: chart	Chart: Gaps, Between Columns 10% and Between Sets 40%	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
+KS-0412	Format: chart	Chart: Rounded Corners, a control at 0% and Outer Corners Only	-	In	KXVI-55 S132	added	C5	Chart tab > Rounded Corners	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+KS-0413	Format: chart	Chart: Gaps, Between Columns 10% and Between Sets 40%	-	In	KGRF-03 S132	mapped	C5	Chart tab > Gaps: Between Columns, Between Sets	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 KS-0414	Format: chart	Chart: Background & Border Style, with No Background Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill, and the stroke, colour and width of the border	-	In	KXVI-57 S132	added	C5	-	planned	rule	-	-
-KS-0415	Format: chart	Chart: Shadow, with None, Individual and Group	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
+KS-0415	Format: chart	Chart: Shadow, with None, Individual and Group	-	In	KGRF-03 S132	mapped	C5	Chart tab > Shadow: No Shadow, Individual, Group	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 KS-0416	Format: chart	Chart: Chart Type, the 26 kinds	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	-	planned	rule	-	-
 KS-0417	Format: chart	Axis: the subtabs Value (Y) and Category (X)	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0418	Format: chart	Axis, Value: Axis Options, with Axis Name and Axis Line	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
@@ -1010,7 +1010,7 @@ KS-0973	Guide: charts	Move, resize, and rotate a chart	-	In	KGRF-03 S134	mapped	
 KS-0974	Guide: charts	Change the look of data series	-	In	KGRF-03 KXVI-55 S132	added	C5	-	planned	rule	-	-
 KS-0975	Guide: charts	Add a legend, gridlines, and other markings	-	In	KGRF-03 KXVI-56 S132	added	C5	-	planned	rule	-	-
 KS-0976	Guide: charts	Change the look of chart text and labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0977	Guide: charts	Add a chart border and background	-	In	KXVI-57 S132	added	C5	-	planned	rule	-	-
+KS-0977	Guide: charts	Add a chart border and background	-	In	KXVI-57 S132	added	C5	Chart tab > Background and Border	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 KS-0978	Guide: charts	Use chart styles	-	In	KXVI-58 S133	added	C5	-	planned	rule	-	-
 KS-0979	Guide: animation	Animate objects onto and off a slide	-	In	KCMP-01 KXVI-61 S138	added	S3	-	planned	rule	-	-
 KS-0980	Guide: animation	Animate objects on a slide	-	In	KCMP-02 KCMP-03 KXVI-62 KXVI-63 S139	added	S3	-	planned	rule	-	-

@@ -490,6 +490,11 @@ impl FillRows {
         &self._ready
     }
 
+    /// Names the kind of fill for what it fills, in place of Fill.
+    pub fn set_title(&self, title: &str) {
+        self.fill.set_title(title);
+    }
+
     /// The rows, in order, to put in a group.
     pub fn rows(&self) -> [&dyn rows::Row; 14] {
         [

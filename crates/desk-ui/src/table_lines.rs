@@ -119,7 +119,7 @@ fn used(border: Border, at: Place) {
 
 /// A change of one of the rows of a line.
 #[derive(Clone, Copy)]
-enum Change {
+pub(crate) enum Change {
     Style(Option<LineStyle>),
     Color(Rgba),
     Width(u32),
@@ -127,7 +127,7 @@ enum Change {
 
 impl Change {
     /// A line after the change; a new one is as `new`.
-    fn of(self, line: Option<Border>, new: Border) -> Option<Border> {
+    pub(crate) fn of(self, line: Option<Border>, new: Border) -> Option<Border> {
         match self {
             Self::Style(style) => Some(Border {
                 style: style?,
@@ -140,7 +140,7 @@ impl Change {
 }
 
 /// The rows of a line: its style, or none, its color and its width.
-struct LineRows {
+pub(crate) struct LineRows {
     style: rows::ComboRow,
     color_row: rows::ActionRow,
     color: gtk::ColorDialogButton,
@@ -149,7 +149,7 @@ struct LineRows {
 }
 
 impl LineRows {
-    fn new([style, color, width]: [&str; 3], none: &str) -> Self {
+    pub(crate) fn new([style, color, width]: [&str; 3], none: &str) -> Self {
         let names = STYLES.map(|(_, _, name)| tr(name));
         let names: Vec<String> = names.into_iter().chain([tr(none)]).collect();
         let style = combo(&tr(style), &names);
@@ -167,13 +167,20 @@ impl LineRows {
         }
     }
 
-    fn rows(&self) -> [&dyn rows::Row; 3] {
+    pub(crate) fn rows(&self) -> [&dyn rows::Row; 3] {
         [&self.style, &self.color_row, &self.width]
+    }
+
+    /// Has the rows there or not; [`Self::show`] then hides those of no line.
+    pub(crate) fn set_visible(&self, visible: bool) {
+        self.style.set_visible(visible);
+        self.color_row.set_visible(visible);
+        self.width.set_visible(visible);
     }
 
     /// Calls `f` with each change made in the rows of the line that `of`
     /// finds.
-    fn connect<T: 'static>(
+    pub(crate) fn connect<T: 'static>(
         this: &Rc<T>,
         of: fn(&T) -> &Self,
         f: impl Fn(&T, Change) + Clone + 'static,
@@ -200,7 +207,7 @@ impl LineRows {
     }
 
     /// Shows what some lines have, and Different Values where they differ.
-    fn show(&self, lines: impl IntoIterator<Item = Option<Border>>) {
+    pub(crate) fn show(&self, lines: impl IntoIterator<Item = Option<Border>>) {
         let mut lines = lines.into_iter();
         let first = lines.next().flatten();
         // The values of the lines that show, which are the ones that the

@@ -7,17 +7,22 @@
 //! axes; and the colors, value labels, trendlines and error bars of each
 //! series.
 
+mod chart_tab;
+#[cfg(test)]
+mod chart_tab_test;
+mod controls;
 #[cfg(test)]
 mod lists_test;
+mod shadow;
 
 use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::chart::{
-    BarShape, Chart, ChartKind, ChartLine, ChartPart, ChartText, Collection, DataSetName,
-    ErrorAmount, ErrorBars, LabelPosition, Lighting, NumberStyle, ReferenceKind, ReferenceLine,
-    Scale, SeriesFill, Symbol, TrendKind, Trendline, ValueAxis,
+    Chart, ChartKind, ChartLine, ChartPart, ChartText, Collection, DataSetName, ErrorAmount,
+    ErrorBars, LabelPosition, NumberStyle, ReferenceKind, ReferenceLine, Scale, SeriesFill, Symbol,
+    TrendKind, Trendline, ValueAxis,
 };
 use desk_model::table::{Format, Negative, Num};
 
@@ -27,6 +32,7 @@ use crate::formatting::{from_gdk, to_gdk};
 use crate::i18n::{n_, tr};
 use crate::rows;
 use crate::table_pane::toggle;
+use controls::Controls;
 
 /// The kinds of the menu, in the order of [`ChartKind::ALL`].
 pub(crate) const KINDS: [&str; 14] = [
@@ -171,7 +177,9 @@ pub struct ChartGroups {
     paste_style: gtk::Button,
     editor: EditorOf,
     chart: rows::Group,
-    scene: rows::Group,
+    /// What the kind of chart has, from the 3D scene down.
+    kind_groups: [rows::Group; 6],
+    rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
     font_group: rows::Group,
@@ -219,26 +227,14 @@ pub struct ChartGroups {
     pub(crate) caption: rows::SwitchRow,
     legend: rows::SwitchRow,
     colors: rows::ComboRow,
-    gap: rows::SpinRow,
     percentages: rows::SwitchRow,
     inner_radius: rows::SpinRow,
-    corners: rows::SpinRow,
-    outside_corners: rows::SwitchRow,
     share_x: rows::SwitchRow,
-    radar_circular: rows::SwitchRow,
     bubble_scale: rows::SpinRow,
     by_diameter: rows::SwitchRow,
     /// The button that opens the data, off for a chart of cells.
     data: rows::ActionRow,
     negative_bubbles: rows::SwitchRow,
-    depth: rows::SpinRow,
-    /// Rotation X and Y of the 3D Scene of Pages 15.4 (W146).
-    rotation_x: rows::SpinRow,
-    rotation_y: rows::SpinRow,
-    lighting: rows::ComboRow,
-    bevel: rows::SwitchRow,
-    /// Bar Shape of the 3D Scene of Pages 15.4 (B-086).
-    bar_shape: rows::ComboRow,
     min_on: rows::SwitchRow,
     min: rows::SpinRow,
     max_on: rows::SwitchRow,
@@ -329,6 +325,7 @@ impl ChartGroups {
                 .model(&gtk::StringList::new(&names))
                 .build()
         };
+        let controls_of = Controls::new(editor.clone());
         let kind = combo(n_("Chart Type"), &KINDS);
         let three_d = switch(n_("3D"));
         let title_on = switch(n_("Title"));
@@ -337,17 +334,11 @@ impl ChartGroups {
         let caption = switch(n_("Caption"));
         let legend = switch(n_("Legend"));
         let colors = combo(n_("Chart Colors"), &COLLECTIONS);
-        let gap = spin(n_("Gap Between Bars"), 0.0, 500.0, 5.0);
-        gap.set_unit(rows::Unit::Percent, &tr("Percent"));
         let percentages = switch(n_("Values as Percentages"));
-        // The shapes of Pages 15.4 (W141, W142, W145).
+        // The shapes of Pages 15.4 (W141, W142).
         let inner_radius = spin(n_("Inner Radius"), 0.0, 95.0, 5.0);
         inner_radius.set_unit(rows::Unit::Percent, &tr("Percent"));
-        let corners = spin(n_("Rounded Corners"), 0.0, 50.0, 5.0);
-        corners.set_unit(rows::Unit::Percent, &tr("Percent"));
-        let outside_corners = switch(n_("Outside Corners Only"));
         let share_x = switch(n_("Share X Values"));
-        let radar_circular = switch(n_("Circular Grid"));
         let bubble_scale = spin(n_("Bubble Size"), 10.0, 300.0, 10.0);
         bubble_scale.set_unit(rows::Unit::Percent, &tr("Percent"));
         let by_diameter = switch(n_("Size by Diameter"));
@@ -365,41 +356,21 @@ impl ChartGroups {
         let chart = rows::Group::builder().title(tr("Chart")).build();
         chart.add(&kind);
         chart.add(&data);
+        chart.add(&chart_tab::large_data_set(&controls_of));
         chart.add(&title_on);
         chart.add(&title);
-        chart.add(&caption);
+        chart.add(&chart_tab::title_position(&controls_of));
         chart.add(&legend);
+        chart.add(&caption);
+        chart.add(&chart_tab::border(&controls_of));
         chart.add(&colors);
-        chart.add(&gap);
-        chart.add(&corners);
-        chart.add(&outside_corners);
         chart.add(&inner_radius);
         chart.add(&percentages);
         chart.add(&share_x);
         chart.add(&bubble_scale);
         chart.add(&by_diameter);
         chart.add(&negative_bubbles);
-        chart.add(&radar_circular);
         chart.add(&three_d);
-        let depth = spin(n_("Depth"), 10.0, 400.0, 10.0);
-        depth.set_unit(rows::Unit::Percent, &tr("Percent"));
-        let lighting = combo(n_("Lighting"), &[n_("Soft"), n_("Strong"), n_("Flat")]);
-        let bevel = switch(n_("Bevel Edges"));
-        let bar_shape = combo(n_("Bar Shape"), &[n_("Rectangle"), n_("Cylinder")]);
-        // The angles the chart is seen from, as Rotation X and Y of Pages
-        // 15.4, within those that Desk draws.
-        let rotation_x = spin(n_("Rotation X"), 0.0, 45.0, 1.0);
-        rotation_x.set_unit(rows::Unit::Degrees, &tr("Degrees, seen from above"));
-        let rotation_y = spin(n_("Rotation Y"), -45.0, 45.0, 1.0);
-        rotation_y.set_unit(rows::Unit::Degrees, &tr("Degrees, seen from the side"));
-        let scene = rows::Group::builder().title(tr("3D Scene")).build();
-        scene.add(&depth);
-        scene.add(&rotation_x);
-        scene.add(&rotation_y);
-        scene.add(&lighting);
-        scene.add(&bevel);
-        scene.add(&bar_shape);
-
         // Chart Font (GRF-08): the font, style, color and size of the
         // text of the whole chart, or of its title, legend, axes or the
         // labels of one series apart (B-013).
@@ -649,8 +620,9 @@ impl ChartGroups {
             paste_style,
             editor: editor.clone(),
             chart,
-            scene,
             font_group,
+            kind_groups: chart_tab::groups(&controls_of),
+            rows: controls_of,
             text_part,
             font,
             text_bold,
@@ -689,23 +661,13 @@ impl ChartGroups {
             caption,
             legend,
             colors,
-            gap,
             percentages,
             inner_radius,
-            corners,
-            outside_corners,
             share_x,
-            radar_circular,
             bubble_scale,
             by_diameter,
             data,
             negative_bubbles,
-            depth,
-            rotation_x,
-            rotation_y,
-            lighting,
-            bevel,
-            bar_shape,
             min_on,
             min,
             max_on,
@@ -742,21 +704,33 @@ impl ChartGroups {
             updating: Cell::new(false),
         });
         this.connect(&editor);
+        // A row can have others come and go.
+        let weak = Rc::downgrade(&this);
+        this.rows.connect_changed(move |editor| {
+            if let Some(this) = weak.upgrade() {
+                this.show(editor);
+            }
+        });
         this.connect_references(&editor, &add_reference);
         this.connect_text(&editor);
         this
     }
 
-    /// The groups: Chart Styles, Chart, Chart Font, 3D Scene and Interactive Chart
-    /// for the Chart tab, the axes and their reference lines for the Axis
-    /// tab and Series for the Series tab.
-    pub fn groups(&self) -> [&rows::Group; 9] {
+    /// The groups: ten for the Chart tab, the axes and their reference lines
+    /// for the Axis tab and Series for the Series tab.
+    pub fn groups(&self) -> [&rows::Group; 14] {
+        let [scene, radar, corners, gaps, background, shadow] = &self.kind_groups;
         [
             &self.styles,
             &self.chart,
             &self.font_group,
-            &self.scene,
             &self.interactive,
+            scene,
+            radar,
+            corners,
+            gaps,
+            background,
+            shadow,
             &self.value_axis,
             &self.references,
             &self.category_axis,
@@ -1098,7 +1072,7 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&rows::ComboRow, &'static str, Change); 12] = [
+        let combos: [(&rows::ComboRow, &'static str, Change); 10] = [
             (&self.controls, "Interactive Chart", |this, c| {
                 if let Some(i) = c.interactive.as_mut() {
                     i.buttons_only = this.controls.selected() == 1;
@@ -1130,19 +1104,6 @@ impl ChartGroups {
                 if let Some(collection) = Collection::ALL.get(this.colors.selected() as usize) {
                     c.apply_collection(*collection);
                 }
-            }),
-            (&self.bar_shape, "Bar Shape", |this, c| {
-                c.scene.bar_shape = match this.bar_shape.selected() {
-                    1 => BarShape::Cylinder,
-                    _ => BarShape::Rectangle,
-                };
-            }),
-            (&self.lighting, "Lighting", |this, c| {
-                c.scene.lighting = match this.lighting.selected() {
-                    1 => Lighting::CenterLeft,
-                    2 => Lighting::Center,
-                    _ => Lighting::Default,
-                };
             }),
             (&self.scale, "Scale", |this, c| {
                 this.axis_of(c).scale = match this.scale.selected() {
@@ -1178,21 +1139,15 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&rows::SwitchRow, &'static str, Change); 26] = [
+        let switches: [(&rows::SwitchRow, &'static str, Change); 23] = [
             (&self.interactive_on, "Interactive Chart", |this, c| {
                 c.interactive = this
                     .interactive_on
                     .is_active()
                     .then(|| c.interactive.unwrap_or_default());
             }),
-            (&self.outside_corners, "Rounded Corners", |this, c| {
-                c.outside_corners_only = this.outside_corners.is_active();
-            }),
             (&self.share_x, "Share X Values", |this, c| {
                 c.share_x = this.share_x.is_active();
-            }),
-            (&self.radar_circular, "Circular Grid", |this, c| {
-                c.radar_circular = this.radar_circular.is_active();
             }),
             (&self.by_diameter, "Bubble Size", |this, c| {
                 c.bubble.by_diameter = this.by_diameter.is_active();
@@ -1214,9 +1169,6 @@ impl ChartGroups {
             }),
             (&self.percentages, "Percentages", |this, c| {
                 c.pie.percentages = this.percentages.is_active();
-            }),
-            (&self.bevel, "Bevel Edges", |this, c| {
-                c.scene.bevel = this.bevel.is_active()
             }),
             (&self.min_on, "Axis Scale", |this, c| {
                 this.axis_of(c).min = this.min_on.is_active().then(|| Num(this.min.value()));
@@ -1265,27 +1217,12 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&rows::SpinRow, &'static str, Change); 16] = [
+        let spins: [(&rows::SpinRow, &'static str, Change); 11] = [
             (&self.inner_radius, "Inner Radius", |this, c| {
                 c.inner_radius = this.inner_radius.value() as u8;
             }),
-            (&self.corners, "Rounded Corners", |this, c| {
-                c.corner_radius = this.corners.value() as u8;
-            }),
             (&self.bubble_scale, "Bubble Size", |this, c| {
                 c.bubble.scale = this.bubble_scale.value() as u16;
-            }),
-            (&self.gap, "Gap Between Bars", |this, c| {
-                c.bar_gap = this.gap.value() as u16
-            }),
-            (&self.depth, "Depth", |this, c| {
-                c.scene.depth = this.depth.value() as u16
-            }),
-            (&self.rotation_x, "Rotate", |this, c| {
-                c.scene.pitch = this.rotation_x.value().round().clamp(0.0, 45.0) as i8;
-            }),
-            (&self.rotation_y, "Rotate", |this, c| {
-                c.scene.yaw = this.rotation_y.value().round().clamp(-45.0, 45.0) as i8;
             }),
             (&self.min, "Axis Scale", |this, c| {
                 if this.min_on.is_active() {
@@ -1440,21 +1377,14 @@ impl ChartGroups {
         self.kind.set_selected(kind as u32);
         set_switch(&self.three_d, chart.three_d);
         self.three_d.set_sensitive(chart.kind.has_3d());
-        self.scene.set_visible(chart.three_d);
+        self.rows.show(&chart);
         set_switch(&self.title_on, chart.title.is_some());
         set_entry(&self.title, chart.title.as_deref().unwrap_or_default());
         set_switch(&self.caption, editor.caption_shown());
         set_switch(&self.legend, chart.legend);
-        self.gap.set_visible(chart.kind.has_bars());
-        set_spin(&self.gap, f64::from(chart.bar_gap));
         let pie = chart.kind.is_round();
         self.percentages.set_visible(pie);
         set_switch(&self.percentages, chart.pie.percentages);
-        self.corners.set_visible(chart.kind.has_bars());
-        set_spin(&self.corners, f64::from(chart.corner_radius));
-        self.outside_corners
-            .set_visible(chart.kind.has_bars() && chart.corner_radius > 0);
-        set_switch(&self.outside_corners, chart.outside_corners_only);
         self.inner_radius
             .set_visible(chart.kind == ChartKind::Donut);
         set_spin(&self.inner_radius, f64::from(chart.inner_radius));
@@ -1469,28 +1399,6 @@ impl ChartGroups {
         self.data.set_sensitive(chart.cells.is_none());
         set_switch(&self.by_diameter, chart.bubble.by_diameter);
         set_switch(&self.negative_bubbles, chart.bubble.negative);
-        self.radar_circular
-            .set_visible(chart.kind == ChartKind::Radar);
-        set_switch(&self.radar_circular, chart.radar_circular);
-        set_spin(&self.depth, f64::from(chart.scene.depth));
-        set_spin(&self.rotation_x, f64::from(chart.scene.pitch));
-        set_spin(&self.rotation_y, f64::from(chart.scene.yaw));
-        self.lighting.set_selected(match chart.scene.lighting {
-            Lighting::CenterLeft => 1,
-            Lighting::Center => 2,
-            _ => 0,
-        });
-        set_switch(&self.bevel, chart.scene.bevel);
-        // Columns and bars take a shape; pies, lines and areas none.
-        let bars = chart.kind.has_bars();
-        self.bar_shape.set_visible(bars);
-        // A cylinder has no edges to bevel.
-        self.bevel
-            .set_visible(!(bars && chart.scene.bar_shape == BarShape::Cylinder));
-        self.bar_shape.set_selected(match chart.scene.bar_shape {
-            BarShape::Rectangle => 0,
-            BarShape::Cylinder => 1,
-        });
         self.show_interactive(&chart);
         self.show_text(&chart);
         self.value_axis.set_visible(!pie);

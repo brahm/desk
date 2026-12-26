@@ -478,18 +478,18 @@ NS-0443	Sheet pane	Hide Sheet button	-	In	NXVI-08 T041	added	T1	-	planned	rule	-
 NS-0444	Sheet pane	Delete Sheet button	-	In	NTAB-02 T039	mapped	done	Context menu of the sheet > Delete	moved	test	B-136	-
 NS-1748	Sheet pane	Reverse Sheet Direction: a label with a button	-	In	NGNM-08 NXVI-10 T044	added	T1	-	planned	rule	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows at once, with Numbers open, and the arrows of the button turn when the sheet is reversed
 NS-0445	Format: Chart	Chart Styles: 6 thumbnails a page, 2 pages	-	In	NXVI-48 T127	added	C5	-	planned	rule	-	-
-NS-0446	Format: Chart	Chart Options: Title, Legend, Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
+NS-0446	Format: Chart	Chart Options: Title, Legend, Border	-	In	NGRF-11 T121 T131	mapped	C5	Chart tab > Chart: Title, Legend, Border	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0447	Format: Chart	Chart Options: Caption	-	In	NXVI-76 T168	added	C2	Chart tab > Chart: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0448	Format: Chart	Chart Options: Hidden Data	-	In	NGRF-06 T118	mapped	T2	-	planned	rule	B-356	-
 NS-0449	Format: Chart	Chart Font: family, typeface, smaller and larger buttons	-	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-0450	Format: Chart	Chart Colors: the button with the palette	-	In	NGRF-14 T126	mapped	C5	-	planned	rule	-	-
-NS-0451	Format: Chart	Rounded Corners: slider, field and Outer Corners Only	-	In	NXVI-50 T130	added	C5	-	planned	rule	-	-
-NS-0452	Format: Chart	Gaps: Between Columns, and Between Sets with more than one series	-	In	NGRF-17 T121	mapped	C5	-	planned	rule	-	Between Sets was read on a 3D chart
-NS-0453	Format: Chart	Background & Border Style: the fill menu (No Background Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill)	-	In	NXVI-49 T131	added	C5	-	planned	rule	-	-
-NS-0454	Format: Chart	Background & Border Style: the border line (None, solid, dashed, dotted), its colour and width	-	In	NXVI-49 T131	added	C5	-	planned	rule	-	-
-NS-0455	Format: Chart	Shadow menu of a column, bar, area or pie chart: No Shadow, Individual, Group	-	In	NGRF-14 NGRF-16 T126	mapped	C5	-	planned	rule	-	-
-NS-0456	Format: Chart	Shadow of a line, scatter, bubble or radar chart: On or Off	-	In	NGRF-14 NGRF-17 T126	mapped	C5	-	planned	rule	-	-
-NS-0457	Format: Chart	Shadow: Blur, Offset, Opacity, Angle (wheel and field) and colour	-	In	NGRF-14 T126	mapped	C5	-	planned	rule	-	-
+NS-0451	Format: Chart	Rounded Corners: slider, field and Outer Corners Only	-	In	NXVI-50 T130	added	C5	Chart tab > Rounded Corners: Rounded Corners, Outer Corners Only	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0452	Format: Chart	Gaps: Between Columns, and Between Sets with more than one series	-	In	NGRF-17 T121	mapped	C5	Chart tab > Gaps: Between Columns or Between Bars, Between Sets	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0453	Format: Chart	Background & Border Style: the fill menu (No Background Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Image Fill, Advanced Image Fill)	-	In	NXVI-49 T131	added	C5	Chart tab > Background and Border: Background	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0454	Format: Chart	Background & Border Style: the border line (None, solid, dashed, dotted), its colour and width	-	In	NXVI-49 T131	added	C5	Chart tab > Background and Border: Border Line, Border Color, Border Width	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0455	Format: Chart	Shadow menu of a column, bar, area or pie chart: No Shadow, Individual, Group	-	In	NGRF-14 NGRF-16 T126	mapped	C5	Chart tab > Shadow: No Shadow, Individual, Group	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0456	Format: Chart	Shadow of a line, scatter, bubble or radar chart: On or Off	-	In	NGRF-14 NGRF-17 T126	mapped	C5	Chart tab > Shadow: a switch	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0457	Format: Chart	Shadow: Blur, Offset, Opacity, Angle (wheel and field) and colour	-	In	NGRF-14 T126	mapped	C5	Chart tab > Shadow: Shadow Color, Shadow Angle, Shadow Offset, Shadow Blur, Shadow Opacity	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0458	Format: Chart	Chart Type menu with the 26 kinds	-	In	NGRF-01 NGRF-10 NXVI-46 T116	added	C5	-	planned	rule	-	-
 NS-0459	Format: Chart	A chart made with no table selected starts with sample data and Add Chart Data	-	In	NGRF-03 T117	mapped	C5	-	planned	rule	-	NGRF-03 makes a new table of sample data on the sheet; 16.0 keeps the sample in the chart until cells are chosen
 NS-0460	Format: Axis	Value (Y) and Category (X) segments	-	In	NGRF-13 T121	mapped	C5	-	planned	rule	-	-
@@ -518,7 +518,7 @@ NS-0482	Format: pie chart	Wedges: Leader Lines (Straight or Angled; line, colour
 NS-0483	Format: pie chart	Wedges: Wedge Position	-	In	NGRF-16 T128	mapped	C5	-	planned	rule	-	-
 NS-0484	Format: other charts	Scatter: the tabs Chart, Axis, Series and Arrange, with the same Chart Options	-	In	NGRF-17 T116	mapped	C5	-	planned	rule	-	-
 NS-0485	Format: other charts	3D: the rotation control in the middle of the chart	-	In	NGRF-19 T129	mapped	C5	-	planned	rule	-	-
-NS-0486	Format: other charts	3D Scene: Depth, Lighting Style, Bar Shape, Rotation X and Y	-	In	NGRF-19 T129	mapped	C5	-	planned	rule	-	-
+NS-0486	Format: other charts	3D Scene: Depth, Lighting Style, Bar Shape, Rotation X and Y	-	In	NGRF-19 T129	mapped	C5	Chart tab > 3D Scene	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0487	Format: other charts	Interactive Chart: the menu Slider and Buttons, and Data Set Name (Below)	-	In	NXVI-47 T116	added	C5	-	planned	rule	-	-
 NS-0488	Format: other charts	Interactive chart: the name of the data set shows under the chart	-	In	NXVI-47 T116	added	C5	-	planned	rule	-	-
 NS-0489	Format: other charts	Line: no Chart Colors button, no Rounded Corners and no Gaps; Series has Data Symbols (None, circle, triangle, inverted triangle, square, diamond; Size) and Connection Lines (Straight, Curved)	-	In	NGRF-17 T116 T121	mapped	C5	-	planned	rule	-	-
@@ -535,12 +535,12 @@ NS-0499	Format: other charts	Bubble: Series Data has X Value, Y Value, Size, Nam
 NS-0500	Format: other charts	Bubble: Bubble Labels (Show Series Names; Values of X, Y or Size; Value Data Format; Location in nine places)	-	In	NXVI-46 T122 T116	added	C5	-	planned	rule	-	-
 NS-0501	Format: other charts	Bubble: Bubble Data (Size Values as Bubble Area or Bubble Diameter; Show negative bubbles)	-	In	NXVI-46 T116	added	C5	-	planned	rule	-	-
 NS-0502	Format: other charts	Bubble: Trendlines; X Axis Error Bars and Y Axis Error Bars	-	In	NGRF-15 NXVI-46 T124 T116	added	C5	-	planned	rule	-	-
-NS-0503	Format: other charts	Radar: the section Radar Chart with Grid Shape (Straight, Curved), Style (three buttons: area, line, area with line) and Rotation Angle	-	In	NXVI-46 NXVI-52 T130 T116	added	C5	-	planned	rule	-	-
+NS-0503	Format: other charts	Radar: the section Radar Chart with Grid Shape (Straight, Curved), Style (three buttons: area, line, area with line) and Rotation Angle	-	In	NXVI-46 NXVI-52 T130 T116	added	C5	Chart tab > Radar Chart	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0504	Format: other charts	Radar: the axes are Value and Category; Value has no Axis Name and no Reference Lines	-	In	NXVI-46 T121 T116	added	C5	-	planned	rule	-	-
 NS-0505	Format: other charts	Radar: Series has Data Symbols and Connection Lines, with no Trendlines and no Error Bars	-	In	NXVI-46 T116	added	C5	-	planned	rule	-	-
 NS-0506	Format: other charts	Donut: the tabs Chart, Segments, Arrange	-	In	NXVI-46 T116	added	C5	-	planned	rule	-	-
-NS-0507	Format: other charts	Donut: the Title has a position menu (Top, Center)	-	In	NXVI-46 T121 T116	added	C5	-	planned	rule	-	-
-NS-0508	Format: other charts	Donut: Background alone (the fill menu), with no border	-	In	NXVI-49 T131	added	C5	-	planned	rule	-	-
+NS-0507	Format: other charts	Donut: the Title has a position menu (Top, Center)	-	In	NXVI-46 T121 T116	added	C5	Chart tab > Chart: Title Position	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
+NS-0508	Format: other charts	Donut: Background alone (the fill menu), with no border	-	In	NXVI-49 T131	added	C5	Chart tab > Background and Border: Background	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-0509	Format: other charts	Donut: Segments has Data, Labels, Value Data Format, Label Options (Distance from Center), Leader Lines, Segment Position (Rotation Angle)	-	In	NXVI-46 NXVI-54 T122 T128 T116	added	C5	-	planned	rule	-	-
 NS-0510	Format: other charts	Donut: Inner Radius, a slider and a field in percent	-	In	NXVI-51 T130	added	C5	-	planned	rule	-	-
 NS-0511	Format: other charts	The mode Edit Data References: the bar at the foot with Plot Rows as Series or Plot Columns as Series, the hint and Done	-	In	NGRF-04 NGRF-05 T117	mapped	C5	-	planned	rule	-	NGRF-04 has a dark frame over the cells with a button that swaps rows and columns; 16.0 has a mode with a bar at the foot of the window
@@ -1382,7 +1382,7 @@ NS-1309	Guide: charts	Modify chart data	-	In	NGRF-05 NGRF-06 NXVI-56 T117 T118 T
 NS-1310	Guide: charts	Change the look of data series	-	In	NGRF-14 NGRF-16 NGRF-17 NXVI-50 T126 T128 T130	added	C5	-	planned	rule	-	-
 NS-1311	Guide: charts	Add a legend, gridlines, and other markings	-	In	NGRF-11 NGRF-13 NGRF-15 NXVI-53 T121 T124 T125	added	C5	-	planned	rule	-	-
 NS-1312	Guide: charts	Change the look of chart text and labels	-	In	NGRF-11 NGRF-14 NXVI-55 T122 T123	added	C5	-	planned	rule	-	-
-NS-1313	Guide: charts	Add a chart border and background	-	In	NXVI-49 T131	added	C5	-	planned	rule	-	-
+NS-1313	Guide: charts	Add a chart border and background	-	In	NXVI-49 T131	added	C5	Chart tab > Background and Border	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
 NS-1314	Guide: charts	Use chart styles	-	In	NMOD-03 NXVI-48 T127	added	C5	-	planned	rule	-	-
 NS-1315	Guide: text	Select text; Add text; Copy and paste text	-	In	NOBJ-01 NOBJ-02 T132	mapped	C3	A text box, its keys, and copy and paste in it	same	test	-	B-169 AC-27, AC-30
 NS-1316	Guide: text	Use dictation to enter text	-	Out	T150	-	-	-	out	rule	-	-
