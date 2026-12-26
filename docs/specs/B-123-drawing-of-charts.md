@@ -72,10 +72,21 @@ The pie, the donut and the radar:
   or curved. The chart turns by an angle. The radial lines can go past the edge of the grid,
   the names of the categories have a distance from it, and both axes have tick marks.
 
+Mixed charts, charts in 3D and the legend:
+
+- AC-21. Each series of a 2-axis chart goes by the first or the second value axis. The
+  bars of a mixed and of a 2-axis chart have round corners as those of any other.
+- AC-22. The scene of a chart in 3D has seven lights. The series of a line and of an area
+  chart in 3D are one behind the other, with a gap that can change.
+- AC-23. The legend is over the plot, or in a frame of its own anywhere, and then the plot
+  takes its room. It has a fill, a line around it and a shadow. The name of a line has
+  the line and its mark beside it.
+
 ## Decided on the record
 
 What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, in
-D-246 for the labels, and in D-247 for the pie, the donut and the radar.
+D-246 for the labels, in D-247 for the pie, the donut and the radar, and in D-248 for the
+rest.
 
 ## Not here
 

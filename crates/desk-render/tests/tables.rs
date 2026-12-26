@@ -387,6 +387,42 @@ fn b123_the_labels_of_a_chart_are_drawn_on_every_surface() {
     );
 }
 
+/// B-123 AC-21 to AC-23 (T116, T121, T129, T130, S134): a 2-axis chart, ribbons in
+/// 3D and a legend in a frame of its own, on a page, a sheet and a slide.
+#[test]
+fn b123_two_axes_ribbons_and_a_placed_legend_are_drawn_on_every_surface() {
+    use desk_model::chart::{ChartKind, DEFAULT_SHADOW, LegendLook, Lighting};
+    let mut axes = Chart::new(ChartKind::TwoAxis);
+    axes.corner_radius = 30;
+    axes.legend_look = LegendLook {
+        frame: Some([60, 30, 110, 24].map(desk_model::Length::from_points)),
+        fill: Some(desk_model::Fill::Color(Rgba::rgb(0xf6, 0xf5, 0xf4))),
+        stroke: Some(Border::solid(500, Rgba::BLACK)),
+        shadow: Some(DEFAULT_SHADOW),
+    };
+    let mut ribbons = Chart::new(ChartKind::Line);
+    ribbons.three_d = true;
+    let mut bars = Chart::new(ChartKind::Column);
+    bars.three_d = true;
+    bars.scene.lighting = Lighting::Glossy;
+    charts_on_every_surface("axes", &[&axes, &ribbons, &bars], |name, document| {
+        let locale = document.locale();
+        let mut system = TextSystem::new();
+        let drawn = desk_layout::lay_out_chart(document, &axes, 340.0, 180.0, &mut system, &locale);
+        let first = drawn.drawing.marks.iter().find_map(|mark| match mark {
+            desk_model::chart::Mark::Text { text, x, y, .. } if text == axes.series_name(0) => {
+                Some((*x, *y))
+            }
+            _ => None,
+        });
+        let (x, y) = first.unwrap();
+        assert!(
+            (60.0..170.0).contains(&x) && (30.0..54.0).contains(&y),
+            "{name}"
+        );
+    });
+}
+
 /// B-123 AC-18 to AC-20 (T128, T130): the lines to the labels of a
 /// pie, the title in the hole of a donut and the radar, on a page, a sheet
 /// and a slide.
