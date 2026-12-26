@@ -602,7 +602,7 @@ def app_pane(key, app, prefix=None):
                 made = row()
                 built += made if isinstance(made, list) else [made]
                 continue
-            if 'tables' in row[3:] and app != 'tables':
+            if ('others' if app == 'tables' else 'tables') in row[3:]:
                 continue
             made = _pane_rows(*row[:3])
             for r in made if 'off' in row[3:] else []:
@@ -718,15 +718,19 @@ def inspector_width(app, level, context):
 # ---------------------------------------------------------------- document
 
 
-def tables_formula_bar(editing=False, text='=SUM(B2:E2)'):
-    """The formula bar: the active cell and its content. The quick formulas
+def tables_formula_bar(editing=False, text='=SUM(B2:E2)', cell='F2', source=None):
+    """The formula bar: the active cell and its content, after the name of the
+    cell whose formula fills it, when it is another one. The quick formulas
     are in the header bar, where Numbers 16.0 has them."""
-    ref = menu_button(text='F2', tip='Active cell', cid='formula.cell',
+    ref = menu_button(text=cell, tip='Active cell', cid='formula.cell',
                       menu=menu_model(['Go to cell…'], [{'title': 'Tables'}, 'Fixed expenses', 'Rates']))
     classes(ref, 'flat', 'numeric')
     entry = Gtk.Entry(text=text, hexpand=True)
     classes(entry, 'formula-entry')
     kids = [ref, tag(entry, 'formula.field')]
+    if source:
+        pill = Gtk.Button(label=source, tooltip_text='Go to the cell of the formula', valign=Gtk.Align.CENTER)
+        kids.insert(1, tag(classes(pill, 'pill-source'), 'formula.source'))
     if editing:
         kids += [icon_button('process-stop', 'Cancel', 'formula.cancel'),
                  icon_button('object-select', 'Accept', 'formula.accept')]
@@ -803,9 +807,13 @@ def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
         sel = context if context in ('text', 'shape', 'image') else 'text'
         return writer.doc_view(sel, rulers=not narrow, overlays=over)
     if app == 'tables':
-        if mode == 'formula':
-            over.append(cells.formula_editor())
-        kind = {'chart': 'chart'}.get(context, mode if mode in ('bars', 'formula') else 'range')
+        if mode in cells.EDITOR:
+            over.append(cells.formula_editor(cells.EDITOR[mode]))
+            mode = 'formula'
+        if mode == 'values':
+            over.append(cells.values_list())
+        kind = mode if mode in ('bars', 'formula', *canvas.ONE_CELL) else 'range'
+        kind = {'chart': 'chart'}.get(context, kind)
         return tables.sheet_view(kind, overlays=over)
     if view == 'light-table':
         table = Gtk.ScrolledWindow(child=canvas.light_table(12, 3, 196), vexpand=True, hexpand=True,
@@ -847,7 +855,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     width = min(inspector_width(app, level, context), 332) if narrow else inspector_width(app, level, context)
     old, shell.INSPECTOR_W = shell.INSPECTOR_W, width
     try:
-        pane = cells.functions_pane() if mode_bar == 'formula' else inspector(app, level, context, tab)
+        pane = cells.functions_pane() if mode_bar in cells.EDITOR else inspector(app, level, context, tab)
     finally:
         shell.INSPECTOR_W = old
     body = shell.split(pane, doc, width, Gtk.PackType.END, collapsed=small,
@@ -862,11 +870,11 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     if find:
         tops.append(find_bar(replace=find == 'replace'))
     if app == 'tables':
-        tops.append(tables_formula_bar(True, cells.FORMULA) if mode_bar == 'formula' else tables_formula_bar())
+        tops.append(tables_formula_bar(**cells.BAR.get(mode_bar, {})))
     for b in ([banner] if isinstance(banner, str) else (banner or [])):
         title, button, cid = BANNERS[b]
         tops.append(tag(Adw.Banner(title=title, button_label=button, revealed=True), cid))
-    bottom = [sheets_bar(bool(narrow), cells.RESULT if mode_bar == 'formula' else None)] if app == 'tables' else []
+    bottom = [sheets_bar(bool(narrow), cells.RESULT.get(mode_bar))] if app == 'tables' else []
     content = shell.toolbar_view(view_, top=tops, bottom=bottom)
     win.set_content(shell.split(sidebar(app, mode), content, shell.SIDEBAR_W, collapsed=bool(narrow),
                                 show=side_shown))
@@ -983,7 +991,8 @@ def settings_dialog(app, page_name='general'):
             edit += [switch_row('Show word count', True)]
         if app == 'tables':
             edit += [switch_row('Use header names as labels', True),
-                     switch_row('Show suggestions when editing cells', True)]
+                     switch_row('Show suggestions when editing cells', True),
+                     switch_row('Move objects aside as tables grow', True)]
         if app == 'slides':
             edit += [switch_row('Show slide layouts when adding a slide', True)]
         general.add(group('Editing', *edit, cid='pref.editing'))
@@ -1428,7 +1437,16 @@ def _scenes():
                     (523, 'menu-format-token', 'menu of a piece of a custom format', w(app, tab='cell'),
                      cells.custom_format('Number', token=True), (1280, 820)),
                     (524, 'menu-formula-token', 'menu of a reference in a formula', w(app, mode_bar='formula'),
-                     popup('editor.range'), (1280, 860))):
+                     popup('editor.range'), (1280, 860)),
+                    (525, 'formula-arguments', 'the arguments of a function', w(app, mode_bar='arguments'), None,
+                     (1280, 860)),
+                    (526, 'formula-suggestions', 'the functions suggested', w(app, mode_bar='suggestions'), None,
+                     (1280, 860)),
+                    (527, 'formula-error', 'the message of a formula', w(app, mode_bar='error'), cells.error_message,
+                     (1280, 860)),
+                    (528, 'formula-source', 'a cell that another formula fills', w(app, mode_bar='source'), None,
+                     (1280, 860)),
+                    (529, 'cell-values', 'the values of the column', w(app, mode_bar='values'), None, (1280, 860))):
                 add(app, n, slug, f'{nm} P · {title}', build, after, size=size)
         add(app, 522, 'table-bars', f'{nm} P · a table with its bars',
             w(app, context='table', **({'mode_bar': 'bars'} if app == 'tables' else {'shows': 'table-bars'})))
