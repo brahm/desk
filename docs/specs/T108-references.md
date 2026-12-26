@@ -59,7 +59,9 @@ the inventory: T108; of the backlog, B-015, B-106 and B-336.
 - AC-13. Rows and columns added, deleted or moved in a table change the formulas
   of the other tables that read it, in the same step of Undo. So do cells
   dragged to other cells of their table, and there the formulas of that table
-  too: a cell is followed, and a range when all of it moves (NFOR-12).
+  too: a cell is followed, and a range when all of it moves (NFOR-12). Cells
+  moved to another table keep reading the cells that they read, and what reads
+  them names the table where they are.
 - AC-14. A new name of a table, of a sheet or of a header changes the formulas
   that use it, in the same step.
 - AC-15. A copy of a table reads what the first one reads. A copy of a sheet

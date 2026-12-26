@@ -8,8 +8,8 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use desk_table::{
-    Area, Axis, Book, BookTable, CellRef, Content, Expr, Formula, LineChange, Locale, Names,
-    Reason, TableName, Values, calculation, cells_text, now,
+    Area, Axis, Book, BookTable, CellRef, Content, Expr, Formula, LineChange, Locale, MAX_CELLS,
+    Names, Reason, TableName, Values, calculation, cells_text, now,
 };
 
 use crate::sheets::same_name;
@@ -86,6 +86,18 @@ impl<'a> Tables<'a> {
             sheet: other.map(str::to_owned),
             table: to.table.name.clone(),
         })
+    }
+
+    /// What names some cells of a table in a formula of another one, or of
+    /// the same.
+    fn read_from(&self, from: usize, to: usize, part: Expr) -> Option<Expr> {
+        if from == to || matches!(part, Expr::Error(_)) {
+            return Some(part);
+        }
+        Some(Expr::Of(
+            Box::new(self.name_from(from, to)?),
+            Box::new(part),
+        ))
     }
 }
 
@@ -444,6 +456,37 @@ impl FormulaCells<'_> {
     }
 }
 
+/// Cells of a table that went to another one.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Carried {
+    from: NodeId,
+    area: Area,
+    to: NodeId,
+    at: (u32, u32),
+}
+
+impl Carried {
+    /// Where a cell of the other table was.
+    fn source(&self, (row, col): (u32, u32)) -> Option<(u32, u32)> {
+        let row = row.checked_sub(self.at.0).filter(|r| *r < self.area.rows)?;
+        let col = col.checked_sub(self.at.1).filter(|c| *c < self.area.cols)?;
+        Some((self.area.row + row, self.area.col + col))
+    }
+
+    /// What names some of the cells that went, where they are now; none for
+    /// other cells.
+    fn follow(&self, part: &Expr) -> Option<Expr> {
+        let place = |(row, col)| CellRef::new(col, row);
+        let first = place((self.area.row, self.area.col));
+        let size = (self.area.rows, self.area.cols);
+        // Cells that went to where they were count too, in the other table.
+        let away = CellRef::new(self.at.1 + MAX_CELLS, self.at.0 + MAX_CELLS);
+        let part = Formula { expr: part.clone() };
+        let gone = part.carried(first, size, away);
+        (gone != part).then(|| part.carried(first, size, place(self.at)).expr)
+    }
+}
+
 /// How a table that formulas read changed in an action.
 struct Followed {
     lines: Vec<LineChange>,
@@ -498,6 +541,13 @@ fn with_table(object: &Object, id: NodeId, table: &Arc<Table>) -> Object {
 }
 
 impl Edit {
+    /// Says that the cells of `area` of a table went to another one, from
+    /// `at` on, both changed in this edit already: their formulas keep reading
+    /// the same cells, and those that read them follow them.
+    pub fn carry_formulas(&mut self, from: NodeId, area: Area, to: NodeId, at: (u32, u32)) {
+        self.carried = Some(Carried { from, area, to, at });
+    }
+
     /// Takes the formulas of the tables along when the rows, the columns, the
     /// headers or the names of those that they read changed since `before`, in
     /// the same step of the history (T108-references AC-13, AC-14).
@@ -536,14 +586,17 @@ impl Edit {
         };
         let named = was.held.len() == now.held.len()
             && was.held.iter().zip(&now.held).all(|(a, b)| same(a, b));
-        if named && followed.is_empty() {
+        let carried = self.carried;
+        if named && followed.is_empty() && carried.is_none() {
             return Ok(());
         }
         let mut changed: Vec<(NodeId, Arc<Table>)> = Vec::new();
         for (at, held) in now.held.iter().enumerate() {
             let own = followed.get(&held.id);
             let renames = own.is_some_and(|own| own.names.is_some());
-            if !renames && !held.table.has_links() {
+            let gets = carried.filter(|carried| carried.to == held.id);
+            let all = renames || gets.is_some() || carried.is_some_and(|c| c.from == held.id);
+            if !all && !held.table.has_links() {
                 continue;
             }
             // A copy reads what the table that it is of reads.
@@ -551,12 +604,27 @@ impl Edit {
             let Some(old) = old_places.get(source).copied() else {
                 continue;
             };
-            let follow = |formula: &Formula| {
+            // `old` is the table where the formula was.
+            let follow = |formula: &Formula, old: usize| {
                 formula.map_references(&mut |name, part| {
-                    let Some(name) = name else {
-                        return own?.renamed(part);
+                    let id = match name {
+                        Some(name) => was.held.get(was.book.find(old, name)?)?.id,
+                        None => was.held.get(old)?.id,
                     };
-                    let id = was.held.get(was.book.find(old, name)?)?.id;
+                    let went = carried.filter(|carried| carried.from == id);
+                    if let Some((went, part)) = went.and_then(|c| Some((c, c.follow(part)?))) {
+                        return now.read_from(at, *new_places.get(&went.to)?, part);
+                    }
+                    let Some(name) = name else {
+                        if old_places.get(source) == Some(&old) {
+                            return own?.renamed(part);
+                        }
+                        let part = match followed.get(&id) {
+                            Some(followed) => followed.follow(part),
+                            None => part.clone(),
+                        };
+                        return now.read_from(at, *new_places.get(&id)?, part);
+                    };
                     let Some(&of) = new_places.get(&id) else {
                         // No other table of its name takes its place.
                         now.book.find(at, name)?;
@@ -574,6 +642,9 @@ impl Edit {
                     if let Expr::Error(_) = part {
                         return Some(part);
                     }
+                    if of == at && old_places.get(source) != Some(&old) {
+                        return Some(part);
+                    }
                     let name = if now.book.find(at, name) == Some(of) {
                         name.clone()
                     } else {
@@ -587,16 +658,28 @@ impl Edit {
                 let Content::Formula(text) = &held.table.cell(row, col).content else {
                     continue;
                 };
-                if !renames && !text.contains("::") {
+                if !all && !text.contains("::") {
                     continue;
                 }
-                let Ok(formula) = Formula::parse(text) else {
+                // A formula that went to this table, as it was in the other.
+                let went = gets.and_then(|carried| {
+                    let (row, col) = carried.source((row, col))?;
+                    let old = old_places.get(&carried.from).copied()?;
+                    match &was.held.get(old)?.table.get(row, col)?.content {
+                        Content::Formula(text) => Some((text, old)),
+                        _ => None,
+                    }
+                });
+                let (kept, old) = went.unwrap_or((text, old));
+                let Ok(formula) = Formula::parse(kept) else {
                     continue;
                 };
-                let new = follow(&formula);
-                if new != formula {
+                // One that reads what it did stays as it was typed.
+                let new = Some(follow(&formula, old)).filter(|new| *new != formula);
+                let new = new.map_or_else(|| kept.clone(), |new| new.to_string());
+                if new != *text {
                     let table = table.get_or_insert_with(|| Table::clone(held.table));
-                    table.set_content(row, col, Content::Formula(new.to_string()));
+                    table.set_content(row, col, Content::Formula(new));
                 }
             }
             changed.extend(table.map(|table| (held.id, Arc::new(table))));
