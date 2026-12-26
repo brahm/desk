@@ -97,5 +97,5 @@ pub fn grid(
             (picture(s).upcast(), name)
         })
         .collect();
-    crate::table_styles::pictures(&tr("Chart Styles"), items, current, pick)
+    crate::table_styles::pictures(&tr("Chart Styles"), items, 3, current, pick)
 }

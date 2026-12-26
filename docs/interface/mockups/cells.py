@@ -139,6 +139,68 @@ def _style(color, plain=False):
     return drawing(48, 34, draw)
 
 
+# What the popover of the Table button puts on the page, in every style: the
+# header rows, the header columns, the footer rows and whether the first column
+# has checkboxes.
+KINDS = [('Headers', 1, 1, 0, False), ('Basic', 1, 0, 0, False), ('Plain', 0, 0, 0, False),
+         ('Sums', 1, 1, 1, False), ('Checklist', 1, 0, 0, True), ('Sums Checklist', 1, 0, 1, True)]
+
+
+def _kind(color, kind):
+    """A sample of a new table of a kind, in a style."""
+    name, top, left, foot, boxes = kind
+    rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+
+    def draw(cr, w, h):
+        rows, columns = 5, 4
+        rh, narrow = h / rows, 0.6 if boxes else 1
+        cw = w / (columns - 1 + narrow)
+        edges = [0] + [(narrow + n) * cw for n in range(columns)]
+        cr.set_source_rgb(1, 1, 1)
+        cr.paint()
+        if left:
+            cr.set_source_rgba(*rgb, 0.12)
+            cr.rectangle(0, 0, cw, h)
+            cr.fill()
+        cr.set_source_rgba(*rgb, 1)
+        cr.rectangle(0, 0, w, rh * top)
+        cr.fill()
+        cr.set_source_rgba(*rgb, 0.3)
+        cr.rectangle(0, h - rh * foot, w, rh * foot)
+        cr.fill()
+        cr.set_source_rgba(*rgb, 0.55)
+        cr.set_line_width(0.8)
+        for n in range(rows + 1):
+            y = min(max(n * rh, 0.5), h - 0.5)
+            cr.move_to(0, y)
+            cr.line_to(w, y)
+        for x in edges:
+            cr.move_to(min(max(x, 0.5), w - 0.5), 0)
+            cr.line_to(min(max(x, 0.5), w - 0.5), h)
+        cr.stroke()
+        for n in range(top, rows - foot) if boxes else ():
+            side = 5
+            x, y = edges[1] / 2 - side / 2, (n + 0.5) * rh - side / 2
+            cr.set_source_rgba(*rgb, 1)
+            cr.set_line_width(1)
+            cr.rectangle(x, y, side, side)
+            cr.fill() if n % 2 else cr.stroke()
+    area = drawing(74, 52, draw)
+    area.set_tooltip_text(name)
+    return area
+
+
+def table_popover(app):
+    """The kinds of a new table, in a page for each style."""
+    kinds = KINDS if app == 'tables' else KINDS[:4]
+    pages = Adw.Carousel(spacing=12)
+    for color in SCHEMES:
+        pages.append(objects._grid([_kind(color, kind) for kind in kinds], 3 if app == 'tables' else 2))
+    box = vbox(pages, Adw.CarouselIndicatorDots(carousel=pages), spacing=6, margin_top=12, margin_bottom=6,
+               margin_start=12, margin_end=12)
+    return Gtk.Popover(child=box)
+
+
 def style_pages():
     """The twelve styles in two pages of six, as those of the objects."""
     pages = Adw.Carousel(spacing=12)

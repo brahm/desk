@@ -119,6 +119,12 @@ draw them (D-205).
   and one with sums, in the size of a new table of the app (T051, S122,
   NS-0087). The one with sums has a footer row that adds each column but the
   header.
+- AC-24. The Table button opens these kinds as small pictures, as mockups
+  `writer/62`, `tables/62` and `slides/62` draw them (NS-0588, PS-1458,
+  KS-0633). Each page of the popover is a table style, with its dot, and a click
+  puts a table of that kind and that style (D-230). Desk Tables has the two
+  checklists too. The pages are the first six styles of the document, and that
+  of new tables when it is another, whose page shows first (D-231).
 
 ### Cells here and there
 

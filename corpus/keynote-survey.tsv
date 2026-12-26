@@ -666,7 +666,7 @@ KS-0629	Toolbar	Play	-	In	KAPR-05 S147	mapped	S4	The Play button of the header b
 KS-0630	Toolbar	Add Slide: a popover with the 17 layouts of the theme	-	In	KSLD-01 KINT-03 S048 S054	mapped	S1	The + of the sidebar > Blank Slide	planned	rule	-	-
 KS-0631	Toolbar	Generate Slides, Generate Notes, Clean Up, Generate Image, Generate Shape, Super Resolution	-	Out	S019 S043 S062 S099	-	-	-	out	rule	-	AI of Apple Creator Studio (D-004)
 KS-0632	Toolbar	Content Hub	-	Out	S006 S199	-	-	-	out	rule	-	-
-KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4	The Table button puts a table with no popover of styles	planned	rule	-	The styles themselves are done; the popover of mockup slides/62 comes with the tables, in C4
+KS-0633	Toolbar	Table: a popover with four styles a page on six pages	-	In	KTAB-01 KXVI-30 S122 S086	added	C4	Table button > the kinds of table, on a page for each of six table styles	same	test	-	B-122-rows-columns-bars AC-24 (D-230)
 KS-0634	Toolbar	Chart: a popover with the tabs 2D, 3D and Interactive, on six pages of colours	-	In	KGRF-01 KXVI-58 S129 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
 KS-0635	Toolbar	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button	same	test	-	B-169 AC-30
 KS-0636	Toolbar	Shape: Text, a line, a curve, nine basic shapes (rounded square, circle, triangle, pentagon, square, diamond, capsule, parallelogram, arrow) and Draw with Pen	-	In	KOBJ-01 KXVI-37 S101	added	C2	The Shape button: Search Shapes, Categories, twelve shapes, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)

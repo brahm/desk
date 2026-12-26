@@ -3,15 +3,15 @@
 
 //! The table styles in view, as Pages 15 shows them (PXV-14): small
 //! tables drawn in the look of each style, in the popover of the Table
-//! button, where a click inserts a table of that style, and in the Table
+//! button, where a click inserts a table of a kind in that style, and in the Table
 //! tab of the Format pane and a page of the sidebar of Desk Tables, where a
 //! click gives the style to the selected tables.
 
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::table::{Area, Border, Rgba, TableStyle};
-use desk_model::{Picture, StyleId, Table, TableStyleEntry};
+use desk_model::table::{Area, Border, Content, Format, Rgba, TableKind, TableStyle};
+use desk_model::{Picture, StyleId, Table, TableStyleEntry, TableStyles};
 use gtk::{gio, glib};
 
 use crate::commands;
@@ -19,7 +19,8 @@ use crate::editing::{TableStylesInfo, TextEditor};
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{n_, tr};
 use crate::object_styles_pane::{
-    Sampled, Samples, StylePicker, head, make_button, said_of, style_name, style_target,
+    Sampled, Samples, StylePicker, head, make_button, page_dots, said_of, show_when_reached,
+    style_name, style_target,
 };
 use crate::rows;
 
@@ -37,27 +38,63 @@ fn rgb(c: Rgba) -> (f64, f64, f64) {
 
 /// A small table in the look of a style.
 pub fn picture(look: &TableStyle) -> gtk::DrawingArea {
-    let area = gtk::DrawingArea::builder()
-        .content_width(WIDTH)
-        .content_height(HEIGHT)
-        .build();
     let mut table = Table::new(ROWS, COLUMNS);
     table.style = look.clone();
+    drawn(table, WIDTH, HEIGHT)
+}
+
+/// A small table of a kind, in the look of a style.
+fn kind_picture(look: &TableStyle, kind: TableKind) -> gtk::DrawingArea {
+    let mut table = Table::new(5, 4);
+    table.style = look.clone();
+    table.set_kind(kind);
+    if table.cell(table.body_start(), 0).format == Format::Checkbox {
+        // Every other box checked, in a column wide enough to show them.
+        table.set_width(0, table.width(1) * 3 / 5);
+        for row in (table.body_start()..table.body_end()).step_by(2) {
+            table.set_content(row, 0, Content::Bool(true));
+        }
+    }
+    drawn(table, 74, 52)
+}
+
+/// The picture of a table, with its fills, its lines and its checkboxes.
+fn drawn(table: Table, width: i32, height: i32) -> gtk::DrawingArea {
+    let area = gtk::DrawingArea::builder()
+        .content_width(width)
+        .content_height(height)
+        .build();
     area.set_draw_func(move |_, cr, w, h| {
+        let (rows, columns) = (table.rows(), table.cols());
         let (w, h) = (f64::from(w), f64::from(h));
-        let (cw, ch) = (w / f64::from(COLUMNS), h / f64::from(ROWS));
-        let x = |col: u32| (f64::from(col) * cw).round().clamp(0.5, w - 0.5);
+        let widths = |end: u32| (0..end).map(|c| f64::from(table.width(c))).sum::<f64>();
+        let left = |col: u32| widths(col) / widths(columns) * w;
+        let ch = h / f64::from(rows);
+        let x = |col: u32| left(col).round().clamp(0.5, w - 0.5);
         let y = |row: u32| (f64::from(row) * ch).round().clamp(0.5, h - 0.5);
         cr.set_source_rgb(1.0, 1.0, 1.0);
         cr.rectangle(0.0, 0.0, w, h);
         cr.fill().ok();
-        let cells = Area::between((0, 0), (ROWS - 1, COLUMNS - 1));
+        let cells = Area::between((0, 0), (rows - 1, columns - 1));
         for (row, col) in cells.cells() {
+            let (top, wide) = (f64::from(row) * ch, left(col + 1) - left(col));
             if let Some(fill) = table.background(row, col) {
                 let (r, g, b) = rgb(fill);
                 cr.set_source_rgb(r, g, b);
-                cr.rectangle(f64::from(col) * cw, f64::from(row) * ch, cw, ch);
+                cr.rectangle(left(col), top, wide, ch);
                 cr.fill().ok();
+            }
+            if let Content::Bool(checked) = table.cell(row, col).content {
+                let (r, g, b) = rgb(table.background(0, 0).unwrap_or(Rgba::BLACK));
+                cr.set_source_rgb(r, g, b);
+                cr.set_line_width(1.0);
+                let side = 5.0;
+                let start = |from: f64, room: f64| (from + (room - side) / 2.0).round() + 0.5;
+                cr.rectangle(start(left(col), wide), start(top, ch), side, side);
+                if checked {
+                    cr.fill_preserve().ok();
+                }
+                cr.stroke().ok();
             }
         }
         cr.set_line_width(1.0);
@@ -70,14 +107,14 @@ pub fn picture(look: &TableStyle) -> gtk::DrawingArea {
                 cr.stroke().ok();
             }
         };
-        for row in 0..=ROWS {
-            for col in 0..COLUMNS {
+        for row in 0..=rows {
+            for col in 0..columns {
                 let y = y(row);
                 line(table.h_border(row, col), (x(col), y), (x(col + 1), y));
             }
         }
-        for row in 0..ROWS {
-            for col in 0..=COLUMNS {
+        for row in 0..rows {
+            for col in 0..=columns {
                 let x = x(col);
                 line(table.v_border(row, col), (x, y(row)), (x, y(row + 1)));
             }
@@ -86,20 +123,21 @@ pub fn picture(look: &TableStyle) -> gtk::DrawingArea {
     area
 }
 
-/// Pictures of styles in a grid of three a line, each with its name for
-/// the tooltip and the screen reader, the current one shown as chosen;
-/// `pick` runs with the place of the one a click chooses. The table
-/// styles and the chart styles show this way (PXV-14, W080).
+/// Pictures in a grid of some a line, each with its name for the tooltip
+/// and the screen reader, the current one shown as chosen; `pick` runs with
+/// the place of the one a click chooses. The kinds of a new table and the
+/// chart styles show this way (PXV-14, W080).
 pub fn pictures(
     label: &str,
     items: Vec<(gtk::Widget, String)>,
+    columns: u32,
     current: Option<usize>,
     pick: impl Fn(usize) + 'static,
 ) -> gtk::FlowBox {
     let flow = gtk::FlowBox::builder()
         .selection_mode(gtk::SelectionMode::Single)
-        .min_children_per_line(3)
-        .max_children_per_line(3)
+        .min_children_per_line(columns)
+        .max_children_per_line(columns)
         .homogeneous(true)
         .column_spacing(6)
         .row_spacing(6)
@@ -124,24 +162,65 @@ pub fn pictures(
     flow
 }
 
-/// The table styles of a document as a grid of pictures, the current one
-/// shown as chosen; `pick` runs with the style that a click chooses.
-pub fn grid(
-    styles: &[TableStyleEntry],
-    current: Option<StyleId>,
-    pick: impl Fn(StyleId) + 'static,
-) -> gtk::FlowBox {
-    let items = styles
-        .iter()
-        .map(|s| (picture(&s.look).upcast(), style_name(&s.name)))
-        .collect();
-    let chosen = styles.iter().position(|s| Some(s.id) == current);
-    let ids: Vec<StyleId> = styles.iter().map(|s| s.id).collect();
-    pictures(&tr("Table Styles"), items, chosen, move |i| {
-        if let Some(&id) = ids.get(i) {
-            pick(id);
+/// The kinds of a new table, with their names; the last two only where the
+/// document is a spreadsheet, which has checkboxes in its cells (T051).
+const KINDS: [(TableKind, &str); 6] = [
+    (TableKind::Headers, n_("Table With Headers")),
+    (TableKind::Basic, n_("Basic Table")),
+    (TableKind::Plain, n_("Plain Table")),
+    (TableKind::Sums, n_("Table With Sums")),
+    (TableKind::Checklist, n_("Checklist")),
+    (TableKind::SumsChecklist, n_("Checklist With Sums")),
+];
+
+/// The kinds of a new table in the popover of the Table button: a page for
+/// each of the first six styles of the document, and for that of new tables
+/// when it is another, which shows first (D-230). `pick` runs with the style
+/// and the kind that a click chooses.
+pub fn new_tables(
+    styles: &TableStyles,
+    spreadsheet: bool,
+    pick: impl Fn(StyleId, TableKind) + Clone + 'static,
+) -> gtk::Box {
+    let (kinds, columns) = if spreadsheet {
+        (&KINDS[..], 3)
+    } else {
+        (&KINDS[..4], 2)
+    };
+    let usual = styles.of_new_tables().map(|s| s.id);
+    let pages = adw::Carousel::builder().spacing(12).build();
+    for (place, style) in styles.iter().enumerate() {
+        let is_usual = Some(style.id) == usual;
+        if place >= 6 && !is_usual {
+            continue;
         }
-    })
+        let picture = |(kind, name): &(TableKind, &str)| {
+            (kind_picture(&style.look, *kind).upcast(), tr(name))
+        };
+        let (id, pick) = (style.id, pick.clone());
+        let page = pictures(
+            &style_name(&style.name),
+            kinds.iter().map(picture).collect(),
+            columns,
+            None,
+            move |place| pick(id, kinds[place].0),
+        );
+        show_when_reached(&pages, &page);
+        pages.append(&page);
+        if is_usual {
+            // Once the pages have their sizes.
+            let pages = pages.downgrade();
+            glib::idle_add_local_once(move || {
+                if let Some(pages) = pages.upgrade() {
+                    pages.scroll_to(&page, false);
+                }
+            });
+        }
+    }
+    let holder = gtk::Box::new(gtk::Orientation::Vertical, 6);
+    holder.append(&pages);
+    holder.append(&page_dots(&pages));
+    holder
 }
 
 impl Sampled for TableStyleEntry {
@@ -325,6 +404,50 @@ mod tests {
             }
         }
         found
+    }
+
+    /// The Table button has a page of kinds of table for each of the first
+    /// six styles, and one for the style of new tables; checkboxes only in a
+    /// spreadsheet (T051, S122, PXV-14, D-230).
+    #[test]
+    fn t051_s122_the_table_button_has_the_kinds_of_table_in_each_style() {
+        crate::with_gtk(|| {
+            let mut document = crate::with_ready_styles(Document::default());
+            let picked = Rc::new(std::cell::RefCell::new(Vec::new()));
+            let made = |styles: &TableStyles, spreadsheet| {
+                let picked = picked.clone();
+                let made = new_tables(styles, spreadsheet, move |style, kind| {
+                    picked.borrow_mut().push((style, kind));
+                });
+                made.first_child().and_downcast::<adw::Carousel>().unwrap()
+            };
+            let ids: Vec<_> = document.table_styles().iter().map(|s| s.id).collect();
+            let page = |pages: &adw::Carousel, n| {
+                let page = pages.nth_page(n).downcast::<gtk::FlowBox>();
+                page.unwrap()
+            };
+            let pages = made(document.table_styles(), false);
+            assert_eq!(pages.n_pages(), 6);
+            let names: Vec<_> = (0..5)
+                .map_while(|n| page(&pages, 1).child_at_index(n))
+                .map(|tile| tile.tooltip_text().unwrap_or_default().to_string())
+                .collect();
+            let kinds = KINDS[..4].iter().map(|(_, name)| tr(name));
+            assert_eq!(names, kinds.collect::<Vec<_>>());
+            page(&pages, 1).child_at_index(3).unwrap().activate();
+            assert_eq!(picked.take(), [(ids[1], TableKind::Sums)]);
+
+            document = {
+                let mut editor = desk_model::Editor::new(document);
+                let set = editor.edit("Style", |edit| edit.set_default_table_style(ids[8]));
+                set.unwrap();
+                editor.document().clone()
+            };
+            let pages = made(document.table_styles(), true);
+            assert_eq!(pages.n_pages(), 7);
+            page(&pages, 6).child_at_index(5).unwrap().activate();
+            assert_eq!(picked.take(), [(ids[8], TableKind::SumsChecklist)]);
+        });
     }
 
     /// The sidebar has the styles of the document, that of the table chosen,

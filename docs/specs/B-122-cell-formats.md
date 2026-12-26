@@ -104,8 +104,8 @@ B-137.
   file in ODF shows their value in LibreOffice, and the items of a pop-up menu
   as a menu there.
 - AC-24. Search Commands of Desk Tables makes a Checklist and a Checklist With
-  Sums, whose first column has checkboxes (T051). The Table button gets the
-  kinds when the maker approves their picture.
+  Sums, whose first column has checkboxes (T051), and so does the
+  popover of the Table button (D-230).
 
 ## Decided on the record
 
