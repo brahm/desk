@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Test the controls of objects that the survey of Pages read from code (B-261) (#636)
+
+##### What this changes
+
+The survey of Pages called many controls of the objects the same from reading their code. This pull request runs them, and writes down what differs. It is work of phase C2, which waits for two readings on the Mac.
+
+- Seven tests move the controls of the objects: the title, the caption, the opacity and the reflection of a shape, a text box, a line and an image; the handles and the green point of each shape; the marks of a locked object; the menus of shapes, images and pages; and the tabs that show only with a table, an image or a movie.
+- Turning off the body of a document that tracks its changes left the tracking on, so the review bar stayed over a page with no body. The tracking goes with the body now, as in Pages, and Undo brings both back.
+- 88 rows of the survey have a result: 82 by a test, one moved by reading the code, and five that differ.
+- Pull request 635 reached main with an empty title, by a fault of my merge script when the disk was full. `scripts/records.py` now takes the title of such a change from `docs/kit.toml`, because main is never rewritten.
+
+##### Inventory rows and decisions
+
+- B-261 goes on, with the rows of tables in C4, of charts in C5 and the rest in W7.
+- B-127 has the five differences: Blank Page in a word processing document, the context menu of a page, the menu of a template, the samples of the styles of a text box, and the line from a comment to its mark.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- The seven tests, and those that the rows cite from before.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+Low. The code of the apps changes in one place, the conversion to a page layout document, and Undo takes it back.
+
+##### Left undone
+
+- The five differences stay in phase W7, in B-127.
+- What Pages turns off for six rows was not read on the Mac, so they stay unchecked in B-133, in phase W7.
+
+##### Records updated
+
+The survey of Pages, the backlog, and the records of the pull request before.
+
 #### Break the page with Ctrl+Return and test the panes of text (B-261) (#635)
 
 ##### What this changes
