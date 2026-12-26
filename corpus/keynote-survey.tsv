@@ -90,7 +90,7 @@ KS-0053	Edit	Clear All	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Its state by
 KS-0054	Edit	Duplicate Selection	Cmd-D	In	KSLD-01 S048 S110	mapped	S1 C2	Context menu and Search Commands > Duplicate (Ctrl+D); Duplicate Slide in the menu of the slide	same	test	-	tests/ui/slides.py and the tests of editing/copies.rs
 KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in the context menu and in Search Commands	same	test	-	B-169 AC-27
 KS-0056	Edit	Deselect All	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Deselect All (Shift+Ctrl+A), in the context menu and in Search Commands	same	screen	-	-
-KS-0057	Edit	Select Parent	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Read in Portuguese on the screen and named by the same command of Numbers; inactive with nothing selected. Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0057	Edit	Select Parent	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 KS-0058	Edit	Remove Highlights and Comments	-	In	KSLD-14 KXVI-14 S158 S160	added	C3	Search Commands > Remove Highlights and Comments	by decision	test	-	The approved Edit actions draw no such item (D-151)
 KS-0059	Edit	Find > Find…	Cmd-F	In	KTXT-11 S163	mapped	C3	The Find button of the header bar (Ctrl+F)	same	test	-	-
 KS-0060	Edit	Find > Find Next	Cmd-G	In	KTXT-11 S163	mapped	C3	Ctrl+G; Search Commands > Find next	same	test	-	-
@@ -1272,7 +1272,7 @@ KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 
 KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
-KS-1239	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1239	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	KTAB-05 S123	mapped	C4	Ctrl+Return twice	same	test	-	A test on a page, a sheet and a slide
 KS-1240	Keys: Tables	Move the selected table one point	Press an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1241	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1242	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -1282,7 +1282,7 @@ KS-1245	Keys: Tables	Select the cell below	Return	In	KTAB-05 S123	mapped	C4	-	pl
 KS-1246	Keys: Tables	Select the cell above	Shift-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1247	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1248	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1249	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1249	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 KS-1250	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	KTAB-05 S123	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
 KS-1251	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Return	In	KTAB-05 S123	mapped	C4	Shift+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1252	Keys: Tables	Insert a paragraph break (hard return) when editing text in a cell	Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)

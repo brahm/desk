@@ -6,7 +6,6 @@
 //! values, with the rows of the format they have.
 
 use std::cell::{Cell, RefCell};
-use std::mem::discriminant;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -85,7 +84,7 @@ const AUTO: f64 = -1.0;
 /// The number of a menu for a format, which is not a custom one.
 fn place(format: &Format) -> usize {
     match format {
-        Format::Automatic | Format::Custom(_) => 0,
+        Format::Automatic | Format::Typed(_) | Format::Custom(_) => 0,
         Format::Number { .. } => 1,
         Format::Currency { .. } => 2,
         Format::Percent { .. } => 3,
@@ -130,8 +129,13 @@ fn decimals_of(format: &Format) -> Option<Option<u8>> {
 
 /// The format at a place of the menu for a cell that had another. The
 /// decimals, the separator and the negatives go from one format of numbers
-/// to the next (AC-2).
+/// to the next (AC-2), and an amount of money typed keeps its currency.
 fn format_at(place: usize, before: &Format, currency: &str) -> Format {
+    let before = before.written();
+    let currency = match before {
+        Format::Currency { symbol, .. } => symbol,
+        _ => currency,
+    };
     let (decimals, thousands, negative) =
         number_options(before).unwrap_or((decimals_of(before).flatten(), false, Negative::Minus));
     match place {
@@ -698,9 +702,8 @@ impl FormatRows {
         self.updating.set(true);
         let formats = editor.cell_formats();
         let first = formats.first();
-        let one_kind = formats
-            .iter()
-            .all(|f| Some(discriminant(f)) == first.map(discriminant));
+        let kind = |f: &Format| (place(f), matches!(f, Format::Custom(_)));
+        let one_kind = formats.iter().all(|f| Some(kind(f)) == first.map(kind));
         let custom = matches!(first, Some(Format::Custom(_)));
         let same_menu = one_kind && (!custom || formats.len() == 1);
         self.show_menu(editor, first);
@@ -1180,6 +1183,50 @@ mod tests {
         });
     }
 
+    /// AC-17, AC-18 (NS-0354): what is typed in an Automatic cell, or
+    /// computed there, shows as money, and the menu stays at Automatic.
+    #[test]
+    fn b122_ac17_a_cell_stays_automatic_with_what_is_typed_in_it() {
+        crate::with_gtk(|| {
+            on_every_surface(|editor, surface| {
+                editor.insert_table();
+                let id = last(editor);
+                let pane = pane(editor);
+                let on = format!("on a {surface}");
+                let locale = desk_model::table::Locale::en_us();
+                select_cells(editor, id, (1, 1), (1, 1));
+                editor.change_table("Typing", |table, _| {
+                    for (row, text) in ["$5", "8", "=B2+B3", "1h 30m"].into_iter().enumerate() {
+                        table.type_text(row as u32 + 1, 1, text, &locale);
+                    }
+                });
+                let shown = |row| {
+                    let table = editor.table_selection().unwrap().0;
+                    let values = table.values(0.0, &locale);
+                    table.shown(&values, row, 1, &locale).text
+                };
+                let texts = [1, 2, 3, 4].map(shown);
+                assert_eq!(texts, ["$5.00", "8", "$13.00", "1h 30m"], "{on}");
+                // Alone and with the others, whatever each was typed in.
+                for to in [1, 4] {
+                    select_cells(editor, id, (1, 1), (to, 1));
+                    pane.show(editor);
+                    assert!(pane.format.get_visible(), "{on}");
+                    assert_eq!(pane.format.selected(), 0, "{on}");
+                    let options = pane.options().into_iter().flat_map(rows::Row::lines);
+                    assert_eq!(options.filter(|line| line.get_visible()).count(), 0, "{on}");
+                }
+                // The format chosen for it starts as it shows.
+                select_cells(editor, id, (1, 1), (1, 1));
+                pane.show(editor);
+                pane.format.set_selected(2);
+                assert_eq!(shown(1), "$5.00", "{on}");
+                let table = editor.table_selection().unwrap().0;
+                assert!(!table.cell(1, 1).format.is_automatic(), "{on}");
+            });
+        });
+    }
+
     /// NCEL-17: what a cell holds when it becomes text, and back.
     #[test]
     fn b122_t084_a_number_in_a_text_cell_is_the_text_that_showed() {
@@ -1200,6 +1247,9 @@ mod tests {
                 );
                 editor.set_cell_format(Format::Automatic);
                 assert_eq!(text(), Content::Number(Num(0.5)), "on a {surface}");
+                let table = editor.table_selection().unwrap().0;
+                let kept = table.cell(1, 1).format.written().clone();
+                assert!(matches!(kept, Format::Percent { .. }), "on a {surface}");
                 // A negative that only its color told keeps its sign.
                 let mut red = format_at(1, &Format::Automatic, "$");
                 if let Format::Number { negative, .. } = &mut red {

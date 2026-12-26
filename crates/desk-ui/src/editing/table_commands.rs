@@ -345,7 +345,10 @@ impl TextEditor {
                 (now.floor(), DateStyle::Short, TimeStyle::None)
             };
             table.set_content(row, col, Content::Date(Num(value)));
-            table.cell_mut(row, col).format = Format::DateTime { date, time };
+            let cell = table.cell_mut(row, col);
+            if cell.format.is_automatic() {
+                cell.format = Format::Typed(Box::new(Format::DateTime { date, time }));
+            }
         });
     }
 
@@ -699,6 +702,22 @@ mod tests {
         });
     }
 
+    /// NS-0053, NS-1595, NS-1616, NS-1626 (T074): Ctrl+Return goes from the
+    /// text of a cell to the cell, and from the cells to their table.
+    #[test]
+    fn b122_ctrl_return_selects_the_table_of_the_cells() {
+        with_table(|editor, id| {
+            select_cells(editor, id, (1, 1), (1, 1));
+            editor.edit_cell(None);
+            let control = gtk::gdk::ModifierType::CONTROL_MASK;
+            assert!(editor.cell_text_key(gtk::gdk::Key::Return, control));
+            assert!(editor.selected_cells().is_some());
+            assert!(editor.table_key(gtk::gdk::Key::Return, control));
+            assert_eq!(editor.selected_objects(), [id]);
+            assert!(editor.selected_cells().is_none());
+        });
+    }
+
     /// AC-5, T062, S124, T071, T084.
     #[test]
     fn b122_ac5_the_other_commands_of_cells() {
@@ -713,7 +732,7 @@ mod tests {
             editor.select_cell(id, (2, 1));
             changes(editor, "the time", || editor.insert_now_in_cell(true));
             assert!(matches!(
-                cell(2, 1).format,
+                cell(2, 1).format.written(),
                 Format::DateTime {
                     date: DateStyle::None,
                     time: TimeStyle::Short

@@ -106,7 +106,7 @@ B-137.
 
 ## Decided on the record
 
-D-221, D-222 and D-223 have what no reading, guide or standard says.
+D-221 to D-224 have what no reading, guide or standard says.
 
 ## Not here
 

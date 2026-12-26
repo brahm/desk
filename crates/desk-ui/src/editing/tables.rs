@@ -1061,6 +1061,11 @@ impl TextEditor {
                 gdk::Key::Down | gdk::Key::KP_Down => Step::Down,
                 gdk::Key::Left | gdk::Key::KP_Left => left,
                 gdk::Key::Right | gdk::Key::KP_Right => right,
+                // The table of the cells, as Escape does (NS-0053).
+                gdk::Key::Return | gdk::Key::KP_Enter if !shift => {
+                    self.select_objects(self.selected_objects());
+                    return true;
+                }
                 _ => return false,
             };
             self.select_end(step, shift);

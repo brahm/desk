@@ -25,6 +25,7 @@ mod merges;
 mod nav;
 mod ops;
 mod pattern;
+mod results;
 mod stored;
 mod table;
 mod words;
