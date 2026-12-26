@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 05:05+0000\n"
+"POT-Creation-Date: 2026-12-25 05:21+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Dutch\n"
@@ -170,8 +170,8 @@ msgstr "Blad hernoemen"
 
 #: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
-#: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:573
-#: crates/desk-ui/src/styles_drawer.rs:644 crates/desk-ui/src/table_pane.rs:226
+#: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
+#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:226
 #: crates/desk-ui/src/window/format_actions.rs:516
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -188,10 +188,10 @@ msgstr "Naam"
 #: crates/desk-ui/src/language_region.rs:329 crates/desk-ui/src/password.rs:72
 #: crates/desk-ui/src/password.rs:144 crates/desk-ui/src/record_dialog.rs:118
 #: crates/desk-ui/src/reduce.rs:630 crates/desk-ui/src/reduce.rs:666
-#: crates/desk-ui/src/styles_drawer.rs:592
-#: crates/desk-ui/src/styles_drawer.rs:647
-#: crates/desk-ui/src/styles_drawer.rs:780
-#: crates/desk-ui/src/styles_drawer.rs:853 crates/desk-ui/src/thumbnails.rs:788
+#: crates/desk-ui/src/styles_drawer.rs:608
+#: crates/desk-ui/src/styles_drawer.rs:663
+#: crates/desk-ui/src/styles_drawer.rs:796
+#: crates/desk-ui/src/styles_drawer.rs:869 crates/desk-ui/src/thumbnails.rs:788
 #: crates/desk-ui/src/window.rs:2446 crates/desk-ui/src/window.rs:2583
 #: crates/desk-ui/src/window.rs:2774 crates/desk-ui/src/window.rs:2926
 #: crates/desk-ui/src/window.rs:2965 crates/desk-ui/src/window.rs:3017
@@ -206,7 +206,7 @@ msgstr "Naam"
 msgid "_Cancel"
 msgstr "Ann_uleren"
 
-#: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:648
+#: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:664
 #: crates/desk-ui/src/window.rs:3137
 #: crates/desk-ui/src/window/format_actions.rs:523
 #: crates/desk-ui/src/window/objects.rs:519
@@ -454,7 +454,7 @@ msgid "Move _Right"
 msgstr "Naar _rechts"
 
 #: crates/desk-tables/src/main.rs:125 crates/desk-tables/src/main.rs:133
-#: crates/desk-ui/src/commands.rs:1100 crates/desk-ui/src/commands.rs:1696
+#: crates/desk-ui/src/commands.rs:1100 crates/desk-ui/src/commands.rs:1697
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
@@ -993,7 +993,7 @@ msgstr "Koptekst"
 msgid "_Position"
 msgstr "_Positie"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1723
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:1724
 msgid "_Alignment"
 msgstr "Uitlijnin_g"
 
@@ -1196,7 +1196,7 @@ msgstr "Verwijderen"
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
 #: crates/desk-ui/src/lib.rs:225 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:530 crates/desk-ui/src/window.rs:2603
+#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2603
 #: crates/desk-ui/src/window.rs:3832 crates/desk-ui/src/window.rs:5838
 #: crates/desk-ui/src/window/format_actions.rs:545
 #: crates/desk-ui/src/window/insert_actions.rs:178
@@ -1421,10 +1421,10 @@ msgstr "Texturen"
 #: crates/desk-ui/src/page_templates_pane.rs:29
 #: crates/desk-ui/src/page_templates_pane.rs:126
 #: crates/desk-ui/src/paragraph_borders.rs:157 crates/desk-ui/src/ready.rs:689
-#: crates/desk-ui/src/styles_drawer.rs:827
-#: crates/desk-ui/src/styles_drawer.rs:985
-#: crates/desk-ui/src/styles_drawer.rs:990
-#: crates/desk-ui/src/styles_drawer.rs:1093 crates/desk-ui/src/tab_stops.rs:50
+#: crates/desk-ui/src/styles_drawer.rs:843
+#: crates/desk-ui/src/styles_drawer.rs:1010
+#: crates/desk-ui/src/styles_drawer.rs:1015
+#: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
 #: crates/desk-ui/src/table_pane.rs:325 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "Geen"
@@ -2280,7 +2280,7 @@ msgstr "Opnieuw"
 msgid "Cut"
 msgstr "Knippen"
 
-#: crates/desk-ui/src/commands.rs:895 crates/desk-ui/src/commands.rs:1692
+#: crates/desk-ui/src/commands.rs:895 crates/desk-ui/src/commands.rs:1693
 msgid "Cu_t"
 msgstr "K_nippen"
 
@@ -2288,7 +2288,7 @@ msgstr "K_nippen"
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: crates/desk-ui/src/commands.rs:898 crates/desk-ui/src/commands.rs:1693
+#: crates/desk-ui/src/commands.rs:898 crates/desk-ui/src/commands.rs:1694
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "Kopi_ëren"
@@ -2297,7 +2297,7 @@ msgstr "Kopi_ëren"
 msgid "Paste"
 msgstr "Plakken"
 
-#: crates/desk-ui/src/commands.rs:901 crates/desk-ui/src/commands.rs:1694
+#: crates/desk-ui/src/commands.rs:901 crates/desk-ui/src/commands.rs:1695
 msgid "_Paste"
 msgstr "_Plakken"
 
@@ -2313,7 +2313,7 @@ msgstr "Plakken en sti_jl aanpassen"
 msgid "Select all"
 msgstr "Alles selecteren"
 
-#: crates/desk-ui/src/commands.rs:920 crates/desk-ui/src/commands.rs:1697
+#: crates/desk-ui/src/commands.rs:920 crates/desk-ui/src/commands.rs:1698
 msgid "Select _All"
 msgstr "Alles sele_cteren"
 
@@ -3060,7 +3060,7 @@ msgstr "_Modeldia’s"
 msgid "Light _Table"
 msgstr "Lich_tbak"
 
-#: crates/desk-ui/src/commands.rs:1493 crates/desk-ui/src/commands.rs:1728
+#: crates/desk-ui/src/commands.rs:1493 crates/desk-ui/src/commands.rs:1729
 msgid "C_hart"
 msgstr "Di_agram"
 
@@ -3428,7 +3428,7 @@ msgstr "_Automatisch centreren"
 msgid "_Update Style from Selection"
 msgstr "_Stijl bijwerken op basis van selectie"
 
-#: crates/desk-ui/src/commands.rs:1672 crates/desk-ui/src/commands.rs:1717
+#: crates/desk-ui/src/commands.rs:1672 crates/desk-ui/src/commands.rs:1718
 msgid "_New Style from Selection"
 msgstr "_Nieuwe stijl op basis van selectie"
 
@@ -3436,7 +3436,7 @@ msgstr "_Nieuwe stijl op basis van selectie"
 msgid "Define as _Default Style"
 msgstr "Als standaardstijl _definiëren"
 
-#: crates/desk-ui/src/commands.rs:1674 crates/desk-ui/src/commands.rs:1690
+#: crates/desk-ui/src/commands.rs:1674 crates/desk-ui/src/commands.rs:1691
 #: crates/desk-ui/src/object_styles_pane.rs:345
 msgid "_Rename Style…"
 msgstr "Stijl he_rnoemen…"
@@ -3459,209 +3459,213 @@ msgid "New _List Style from Selection…"
 msgstr "Nieuwe _lijststijl op basis van selectie…"
 
 #: crates/desk-ui/src/commands.rs:1685
+msgid "Show Only Styles in _Use"
+msgstr "Alleen _gebruikte stijlen tonen"
+
+#: crates/desk-ui/src/commands.rs:1686
 msgid "Re_define from Selection"
 msgstr "_Herdefiniëren op basis van selectie"
 
-#: crates/desk-ui/src/commands.rs:1686
+#: crates/desk-ui/src/commands.rs:1687
 msgid "Clear O_verride"
 msgstr "_Wijzigingen wissen"
 
-#: crates/desk-ui/src/commands.rs:1687
+#: crates/desk-ui/src/commands.rs:1688
 msgid "_Select All Uses"
 msgstr "Alle toepassingen _selecteren"
 
-#: crates/desk-ui/src/commands.rs:1688
+#: crates/desk-ui/src/commands.rs:1689
 msgid "Re_place All Uses…"
 msgstr "Alle toe_passingen vervangen…"
 
-#: crates/desk-ui/src/commands.rs:1689
+#: crates/desk-ui/src/commands.rs:1690
 msgid "_Following Paragraph Style…"
 msgstr "_Volgende alineastijl…"
 
-#: crates/desk-ui/src/commands.rs:1691
+#: crates/desk-ui/src/commands.rs:1692
 msgid "_Delete Style…"
 msgstr "Stijl verwij_deren…"
 
-#: crates/desk-ui/src/commands.rs:1695
+#: crates/desk-ui/src/commands.rs:1696
 msgid "D_uplicate"
 msgstr "D_upliceren"
 
-#: crates/desk-ui/src/commands.rs:1698
+#: crates/desk-ui/src/commands.rs:1699
 msgid "_One Page"
 msgstr "_Eén pagina"
 
-#: crates/desk-ui/src/commands.rs:1699
+#: crates/desk-ui/src/commands.rs:1700
 msgid "_Two Pages"
 msgstr "_Twee pagina’s"
 
-#: crates/desk-ui/src/commands.rs:1700
+#: crates/desk-ui/src/commands.rs:1701
 msgid "Unite Shapes"
 msgstr "Vormen verenigen"
 
-#: crates/desk-ui/src/commands.rs:1701
+#: crates/desk-ui/src/commands.rs:1702
 msgid "Intersect Shapes"
 msgstr "Vormen snijden"
 
-#: crates/desk-ui/src/commands.rs:1702
+#: crates/desk-ui/src/commands.rs:1703
 msgid "Subtract Shapes"
 msgstr "Vormen aftrekken"
 
-#: crates/desk-ui/src/commands.rs:1703
+#: crates/desk-ui/src/commands.rs:1704
 msgid "Exclude Shapes"
 msgstr "Vormen uitsluiten"
 
-#: crates/desk-ui/src/commands.rs:1704
+#: crates/desk-ui/src/commands.rs:1705
 msgid "_Ignore Spelling"
 msgstr "Spellin_g negeren"
 
-#: crates/desk-ui/src/commands.rs:1705
+#: crates/desk-ui/src/commands.rs:1706
 msgid "_Learn Spelling"
 msgstr "Spelling _leren"
 
-#: crates/desk-ui/src/commands.rs:1706
+#: crates/desk-ui/src/commands.rs:1707
 msgid "Never _Hyphenate"
 msgstr "Nooit _afbreken"
 
-#: crates/desk-ui/src/commands.rs:1707
+#: crates/desk-ui/src/commands.rs:1708
 msgid "Allow _Hyphenation"
 msgstr "_Afbreken toestaan"
 
-#: crates/desk-ui/src/commands.rs:1708
+#: crates/desk-ui/src/commands.rs:1709
 msgid "Set Pass_word…"
 msgstr "_Wachtwoord instellen…"
 
-#: crates/desk-ui/src/commands.rs:1709
+#: crates/desk-ui/src/commands.rs:1710
 msgid "Change Pass_word…"
 msgstr "_Wachtwoord wijzigen…"
 
-#: crates/desk-ui/src/commands.rs:1710
+#: crates/desk-ui/src/commands.rs:1711
 msgid "Page _Templates…"
 msgstr "_Paginasjablonen…"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1712
 msgid "_Reapply Page Template"
 msgstr "Paginasjabloon _opnieuw toepassen"
 
-#: crates/desk-ui/src/commands.rs:1714
+#: crates/desk-ui/src/commands.rs:1715
 msgid "_Mail Merge…"
 msgstr "_Afdruk samenvoegen…"
 
-#: crates/desk-ui/src/commands.rs:1719
+#: crates/desk-ui/src/commands.rs:1720
 msgid "_About {app}"
 msgstr "O_ver {app}"
 
-#: crates/desk-ui/src/commands.rs:1722
+#: crates/desk-ui/src/commands.rs:1723
 msgid "_Zoom"
 msgstr "_Zoomen"
 
-#: crates/desk-ui/src/commands.rs:1724
+#: crates/desk-ui/src/commands.rs:1725
 msgid "_Align Objects"
 msgstr "_Objecten uitlijnen"
 
-#: crates/desk-ui/src/commands.rs:1725
+#: crates/desk-ui/src/commands.rs:1726
 msgid "Mask with S_hape"
 msgstr "Mas_keren met vorm"
 
-#: crates/desk-ui/src/commands.rs:1726
+#: crates/desk-ui/src/commands.rs:1727
 msgid "_Author Color"
 msgstr "A_uteurskleur"
 
-#: crates/desk-ui/src/commands.rs:1727
+#: crates/desk-ui/src/commands.rs:1728
 msgid "Change _Markup"
 msgstr "Wi_jzigingsmarkering"
 
-#: crates/desk-ui/src/commands.rs:1729
+#: crates/desk-ui/src/commands.rs:1730
 msgid "S_hape"
 msgstr "Vor_m"
 
-#: crates/desk-ui/src/commands.rs:1730
+#: crates/desk-ui/src/commands.rs:1731
 msgid "_Table of Contents"
 msgstr "In_houdsopgave"
 
-#: crates/desk-ui/src/commands.rs:1733
+#: crates/desk-ui/src/commands.rs:1734
 msgid "Previous or Next Place"
 msgstr "Vorige of volgende plaats"
 
-#: crates/desk-ui/src/commands.rs:1736
+#: crates/desk-ui/src/commands.rs:1737
 msgid "Navigate _By"
 msgstr "Nav_igeren per"
 
-#: crates/desk-ui/src/commands.rs:1737
+#: crates/desk-ui/src/commands.rs:1738
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Aantal woorden"
 
-#: crates/desk-ui/src/commands.rs:1738
+#: crates/desk-ui/src/commands.rs:1739
 msgid "_Wrap"
 msgstr "T_erugloop"
 
-#: crates/desk-ui/src/commands.rs:1739
+#: crates/desk-ui/src/commands.rs:1740
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
-#: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:555
+#: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
 #: crates/desk-ui/src/undo_names.rs:153
 msgid "Paragraph Style"
 msgstr "Alineastijl"
 
-#: crates/desk-ui/src/commands.rs:1740
+#: crates/desk-ui/src/commands.rs:1741
 msgid "C_haracter Style"
 msgstr "_Tekenstijl"
 
-#: crates/desk-ui/src/commands.rs:1741
+#: crates/desk-ui/src/commands.rs:1742
 msgid "L_ist"
 msgstr "L_ijst"
 
-#: crates/desk-ui/src/commands.rs:1742
+#: crates/desk-ui/src/commands.rs:1743
 msgid "_Line Spacing"
 msgstr "R_egelafstand"
 
-#: crates/desk-ui/src/commands.rs:1743
+#: crates/desk-ui/src/commands.rs:1744
 msgid "Col_umns"
 msgstr "_Kolommen"
 
-#: crates/desk-ui/src/commands.rs:1744 crates/desk-ui/src/spelling_window.rs:55
+#: crates/desk-ui/src/commands.rs:1745 crates/desk-ui/src/spelling_window.rs:55
 msgid "Guesses"
 msgstr "Suggesties"
 
-#: crates/desk-ui/src/commands.rs:1745
+#: crates/desk-ui/src/commands.rs:1746
 msgid "Number _Format"
 msgstr "Getalop_maak"
 
-#: crates/desk-ui/src/commands.rs:1746
+#: crates/desk-ui/src/commands.rs:1747
 msgid "Date and Time _Format"
 msgstr "Op_maak datum en tijd"
 
-#: crates/desk-ui/src/commands.rs:1747
+#: crates/desk-ui/src/commands.rs:1748
 msgid "Change _Field"
 msgstr "_Veld wijzigen"
 
-#: crates/desk-ui/src/commands.rs:1748
+#: crates/desk-ui/src/commands.rs:1749
 msgid "_Sender Field"
 msgstr "_Afzenderveld"
 
-#: crates/desk-ui/src/commands.rs:1749
+#: crates/desk-ui/src/commands.rs:1750
 msgid "_Mail Merge Field"
 msgstr "Sa_menvoegveld"
 
-#: crates/desk-ui/src/commands.rs:1750 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:1751 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:156
 msgid "Populate With"
 msgstr "Vullen met"
 
-#: crates/desk-ui/src/commands.rs:1751
+#: crates/desk-ui/src/commands.rs:1752
 msgid "_Shortcut"
 msgstr "_Sneltoets"
 
-#: crates/desk-ui/src/commands.rs:1899 crates/desk-ui/src/window.rs:5885
+#: crates/desk-ui/src/commands.rs:1900 crates/desk-ui/src/window.rs:5885
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Pagina’s"
 
-#: crates/desk-ui/src/commands.rs:1900
+#: crates/desk-ui/src/commands.rs:1901
 msgid "Sheets and Tables"
 msgstr "Bladen en tabellen"
 
-#: crates/desk-ui/src/commands.rs:1901
+#: crates/desk-ui/src/commands.rs:1902
 msgid "Slides"
 msgstr "Dia’s"
 
@@ -3677,7 +3681,7 @@ msgstr "Gisteren om {time}"
 #: crates/desk-ui/src/comments_page.rs:549
 #: crates/desk-ui/src/comments_page.rs:625
 #: crates/desk-ui/src/document_controls.rs:154
-#: crates/desk-ui/src/editing/speech.rs:26
+#: crates/desk-ui/src/editing/speech.rs:40
 #: crates/desk-ui/src/surface_comments.rs:251
 #: crates/desk-ui/src/table_pane.rs:313 crates/desk-ui/src/undo_names.rs:215
 #: crates/desk-ui/src/window/header.rs:113
@@ -4373,8 +4377,8 @@ msgid "Redefine Style from Selection"
 msgstr "Stijl herdefiniëren op basis van selectie"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:307
-#: crates/desk-ui/src/styles_drawer.rs:692
-#: crates/desk-ui/src/styles_drawer.rs:709 crates/desk-ui/src/undo_names.rs:48
+#: crates/desk-ui/src/styles_drawer.rs:708
+#: crates/desk-ui/src/styles_drawer.rs:725 crates/desk-ui/src/undo_names.rs:48
 msgid "Delete Style"
 msgstr "Stijl verwijderen"
 
@@ -4467,59 +4471,59 @@ msgstr "Stijl"
 msgid "Radius: {n} pt"
 msgstr "Straal: {n} pt"
 
-#: crates/desk-ui/src/editing/speech.rs:26
+#: crates/desk-ui/src/editing/speech.rs:40
 #, c-format
 msgid "Comment by %s"
 msgstr "Opmerking van %s"
 
-#: crates/desk-ui/src/editing/speech.rs:35
+#: crates/desk-ui/src/editing/speech.rs:49
 #, c-format
 msgid "%d reply"
 msgid_plural "%d replies"
 msgstr[0] "%d antwoord"
 msgstr[1] "%d antwoorden"
 
-#: crates/desk-ui/src/editing/speech.rs:42
+#: crates/desk-ui/src/editing/speech.rs:56
 msgid "Inserted"
 msgstr "Ingevoegd"
 
-#: crates/desk-ui/src/editing/speech.rs:42
+#: crates/desk-ui/src/editing/speech.rs:56
 #, c-format
 msgid "Inserted by %s"
 msgstr "Ingevoegd door %s"
 
-#: crates/desk-ui/src/editing/speech.rs:43
+#: crates/desk-ui/src/editing/speech.rs:57
 msgid "Deleted"
 msgstr "Verwijderd"
 
-#: crates/desk-ui/src/editing/speech.rs:43
+#: crates/desk-ui/src/editing/speech.rs:57
 #, c-format
 msgid "Deleted by %s"
 msgstr "Verwijderd door %s"
 
-#: crates/desk-ui/src/editing/speech.rs:44
+#: crates/desk-ui/src/editing/speech.rs:58
 msgid "Formatted"
 msgstr "Opgemaakt"
 
-#: crates/desk-ui/src/editing/speech.rs:44
+#: crates/desk-ui/src/editing/speech.rs:58
 #, c-format
 msgid "Formatted by %s"
 msgstr "Opgemaakt door %s"
 
-#: crates/desk-ui/src/editing/speech.rs:45
+#: crates/desk-ui/src/editing/speech.rs:59
 msgid "Moved"
 msgstr "Verplaatst"
 
-#: crates/desk-ui/src/editing/speech.rs:45
+#: crates/desk-ui/src/editing/speech.rs:59
 #, c-format
 msgid "Moved by %s"
 msgstr "Verplaatst door %s"
 
-#: crates/desk-ui/src/editing/speech.rs:46
+#: crates/desk-ui/src/editing/speech.rs:60
 msgid "Cell changed"
 msgstr "Cel gewijzigd"
 
-#: crates/desk-ui/src/editing/speech.rs:46
+#: crates/desk-ui/src/editing/speech.rs:60
 #, c-format
 msgid "Cell changed by %s"
 msgstr "Cel gewijzigd door %s"
@@ -5382,7 +5386,7 @@ msgstr "Zoeken"
 msgid "No Results"
 msgstr "Geen resultaten"
 
-#: crates/desk-ui/src/find.rs:916
+#: crates/desk-ui/src/find.rs:915
 msgid "{n} match"
 msgid_plural "{n} matches"
 msgstr[0] "{n} overeenkomst"
@@ -5676,8 +5680,8 @@ msgid "Justify"
 msgstr "Uitvullen"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
-#: crates/desk-ui/src/styles_drawer.rs:116
-#: crates/desk-ui/src/styles_drawer.rs:127 crates/desk-ui/src/window.rs:3600
+#: crates/desk-ui/src/styles_drawer.rs:125
+#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3600
 msgid "Paragraph Styles"
 msgstr "Alineastijlen"
 
@@ -5696,13 +5700,13 @@ msgid "Paragraph style"
 msgstr "Alineastijl"
 
 #: crates/desk-ui/src/format_pane.rs:169
-#: crates/desk-ui/src/styles_drawer.rs:129
-#: crates/desk-ui/src/styles_drawer.rs:140 crates/desk-ui/src/window.rs:3601
+#: crates/desk-ui/src/styles_drawer.rs:138
+#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3601
 msgid "Character Styles"
 msgstr "Tekenstijlen"
 
 #: crates/desk-ui/src/format_pane.rs:178 crates/desk-ui/src/format_pane.rs:180
-#: crates/desk-ui/src/styles_drawer.rs:556 crates/desk-ui/src/undo_names.rs:30
+#: crates/desk-ui/src/styles_drawer.rs:572 crates/desk-ui/src/undo_names.rs:30
 msgid "Character Style"
 msgstr "Tekenstijl"
 
@@ -7098,13 +7102,13 @@ msgstr "Afbeeldingsopsommingstekens"
 msgid "Bullets & Numbering"
 msgstr "Opsommingstekens en nummering"
 
-#: crates/desk-ui/src/lists_pane.rs:396 crates/desk-ui/src/styles_drawer.rs:147
-#: crates/desk-ui/src/styles_drawer.rs:158 crates/desk-ui/src/window.rs:3602
+#: crates/desk-ui/src/lists_pane.rs:396 crates/desk-ui/src/styles_drawer.rs:156
+#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3602
 msgid "List Styles"
 msgstr "Lijststijlen"
 
 #: crates/desk-ui/src/lists_pane.rs:411 crates/desk-ui/src/lists_pane.rs:412
-#: crates/desk-ui/src/styles_drawer.rs:560 crates/desk-ui/src/undo_names.rs:141
+#: crates/desk-ui/src/styles_drawer.rs:576 crates/desk-ui/src/undo_names.rs:141
 msgid "List Style"
 msgstr "Lijststijl"
 
@@ -7528,9 +7532,9 @@ msgstr "Paginering en overgangen"
 msgid "Following Paragraph"
 msgstr "Volgende alinea"
 
-#: crates/desk-ui/src/more_pane.rs:163 crates/desk-ui/src/styles_drawer.rs:767
-#: crates/desk-ui/src/styles_drawer.rs:778
-#: crates/desk-ui/src/styles_drawer.rs:793
+#: crates/desk-ui/src/more_pane.rs:163 crates/desk-ui/src/styles_drawer.rs:783
+#: crates/desk-ui/src/styles_drawer.rs:794
+#: crates/desk-ui/src/styles_drawer.rs:809
 msgid "Following Paragraph Style"
 msgstr "Volgende alineastijl"
 
@@ -9733,112 +9737,112 @@ msgstr "Met kleine letters"
 msgid "Roman"
 msgstr "Romeins"
 
-#: crates/desk-ui/src/styles_drawer.rs:114 crates/desk-ui/src/undo_names.rs:170
+#: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:170
 #: crates/desk-ui/src/window.rs:5899
 msgid "Styles"
 msgstr "Stijlen"
 
-#: crates/desk-ui/src/styles_drawer.rs:191
-#: crates/desk-ui/src/styles_drawer.rs:194
-#: crates/desk-ui/src/styles_drawer.rs:607 crates/desk-ui/src/undo_names.rs:148
+#: crates/desk-ui/src/styles_drawer.rs:193
+#: crates/desk-ui/src/styles_drawer.rs:196
+#: crates/desk-ui/src/styles_drawer.rs:623 crates/desk-ui/src/undo_names.rs:148
 msgid "New Style"
 msgstr "Nieuwe stijl"
 
-#: crates/desk-ui/src/styles_drawer.rs:198
-#: crates/desk-ui/src/styles_drawer.rs:201
+#: crates/desk-ui/src/styles_drawer.rs:200
+#: crates/desk-ui/src/styles_drawer.rs:203
 msgid "Show Character Styles"
 msgstr "Tekenstijlen tonen"
 
-#: crates/desk-ui/src/styles_drawer.rs:205
-#: crates/desk-ui/src/styles_drawer.rs:208
+#: crates/desk-ui/src/styles_drawer.rs:207
+#: crates/desk-ui/src/styles_drawer.rs:210
 msgid "Show List Styles"
 msgstr "Lijststijlen tonen"
 
-#: crates/desk-ui/src/styles_drawer.rs:407 crates/desk-ui/src/undo_names.rs:164
+#: crates/desk-ui/src/styles_drawer.rs:409 crates/desk-ui/src/undo_names.rs:164
 msgid "Clear Override"
 msgstr "Wijzigingen wissen"
 
-#: crates/desk-ui/src/styles_drawer.rs:419
+#: crates/desk-ui/src/styles_drawer.rs:421
 msgid "Cannot Revert to the Style"
 msgstr "Kan niet terugkeren naar de stijl"
 
-#: crates/desk-ui/src/styles_drawer.rs:474 crates/desk-ui/src/undo_names.rs:169
+#: crates/desk-ui/src/styles_drawer.rs:476 crates/desk-ui/src/undo_names.rs:169
 msgid "Style Shortcut"
 msgstr "Sneltoets voor stijl"
 
-#: crates/desk-ui/src/styles_drawer.rs:477
+#: crates/desk-ui/src/styles_drawer.rs:479
 msgid "Cannot Set the Shortcut"
 msgstr "Kan de sneltoets niet instellen"
 
-#: crates/desk-ui/src/styles_drawer.rs:522
+#: crates/desk-ui/src/styles_drawer.rs:538
 #: crates/desk-ui/src/window/format_actions.rs:538
 msgid "A style needs a name."
 msgstr "Een stijl heeft een naam nodig."
 
-#: crates/desk-ui/src/styles_drawer.rs:525
+#: crates/desk-ui/src/styles_drawer.rs:541
 #: crates/desk-ui/src/window/format_actions.rs:540
 msgid "Another style is already named “{name}”."
 msgstr "Er is al een stijl met de naam “{name}”."
 
-#: crates/desk-ui/src/styles_drawer.rs:539 crates/desk-ui/src/undo_names.rs:157
+#: crates/desk-ui/src/styles_drawer.rs:555 crates/desk-ui/src/undo_names.rs:157
 msgid "Redefine Style"
 msgstr "Stijl herdefiniëren"
 
-#: crates/desk-ui/src/styles_drawer.rs:542
+#: crates/desk-ui/src/styles_drawer.rs:558
 msgid "Cannot Redefine the Style"
 msgstr "Kan de stijl niet herdefiniëren"
 
-#: crates/desk-ui/src/styles_drawer.rs:563
+#: crates/desk-ui/src/styles_drawer.rs:579
 msgid "New Paragraph Style"
 msgstr "Nieuwe alineastijl"
 
-#: crates/desk-ui/src/styles_drawer.rs:564
+#: crates/desk-ui/src/styles_drawer.rs:580
 msgid "New Character Style"
 msgstr "Nieuwe tekenstijl"
 
-#: crates/desk-ui/src/styles_drawer.rs:565
+#: crates/desk-ui/src/styles_drawer.rs:581
 msgid "New List Style"
 msgstr "Nieuwe lijststijl"
 
-#: crates/desk-ui/src/styles_drawer.rs:580
+#: crates/desk-ui/src/styles_drawer.rs:596
 msgid "Only Formatting That Differs from the Paragraph"
 msgstr "Alleen opmaak die van de alinea afwijkt"
 
-#: crates/desk-ui/src/styles_drawer.rs:587
+#: crates/desk-ui/src/styles_drawer.rs:603
 msgid "Apply This New Style on Creation"
 msgstr "Deze nieuwe stijl toepassen bij het maken"
 
-#: crates/desk-ui/src/styles_drawer.rs:593
+#: crates/desk-ui/src/styles_drawer.rs:609
 msgid "C_reate"
 msgstr "_Maken"
 
-#: crates/desk-ui/src/styles_drawer.rs:629
+#: crates/desk-ui/src/styles_drawer.rs:645
 msgid "Cannot Make the Style"
 msgstr "Kan de stijl niet maken"
 
-#: crates/desk-ui/src/styles_drawer.rs:639
-#: crates/desk-ui/src/styles_drawer.rs:664 crates/desk-ui/src/undo_names.rs:158
+#: crates/desk-ui/src/styles_drawer.rs:655
+#: crates/desk-ui/src/styles_drawer.rs:680 crates/desk-ui/src/undo_names.rs:158
 #: crates/desk-ui/src/window/format_actions.rs:510
 #: crates/desk-ui/src/window/format_actions.rs:544
 msgid "Rename Style"
 msgstr "Stijl hernoemen"
 
-#: crates/desk-ui/src/styles_drawer.rs:670
+#: crates/desk-ui/src/styles_drawer.rs:686
 msgid "Cannot Rename the Style"
 msgstr "Kan de stijl niet hernoemen"
 
-#: crates/desk-ui/src/styles_drawer.rs:686
-#: crates/desk-ui/src/styles_drawer.rs:695
-#: crates/desk-ui/src/styles_drawer.rs:727
+#: crates/desk-ui/src/styles_drawer.rs:702
+#: crates/desk-ui/src/styles_drawer.rs:711
+#: crates/desk-ui/src/styles_drawer.rs:743
 msgid "Cannot Delete the Style"
 msgstr "Kan de stijl niet verwijderen"
 
-#: crates/desk-ui/src/styles_drawer.rs:703 crates/desk-ui/src/window.rs:3195
+#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3195
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "“{name}” verwijderen?"
 
-#: crates/desk-ui/src/styles_drawer.rs:704
+#: crates/desk-ui/src/styles_drawer.rs:720
 msgid ""
 "The style you want to delete is used in the document. Choose a style to "
 "replace it."
@@ -9846,11 +9850,11 @@ msgstr ""
 "De stijl die u wilt verwijderen, wordt in het document gebruikt. Kies een "
 "stijl om hem te vervangen."
 
-#: crates/desk-ui/src/styles_drawer.rs:741 crates/desk-ui/src/window.rs:3012
+#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3012
 msgid "Replace “{name}”?"
 msgstr "“{name}” vervangen?"
 
-#: crates/desk-ui/src/styles_drawer.rs:742
+#: crates/desk-ui/src/styles_drawer.rs:758
 msgid ""
 "All the text that uses the style, in text boxes and shapes too, takes the "
 "style chosen."
@@ -9858,35 +9862,35 @@ msgstr ""
 "Alle tekst die de stijl gebruikt, ook in tekstvakken en vormen, krijgt de "
 "gekozen stijl."
 
-#: crates/desk-ui/src/styles_drawer.rs:750 crates/desk-ui/src/undo_names.rs:163
+#: crates/desk-ui/src/styles_drawer.rs:766 crates/desk-ui/src/undo_names.rs:163
 msgid "Replace Style"
 msgstr "Stijl vervangen"
 
-#: crates/desk-ui/src/styles_drawer.rs:753
+#: crates/desk-ui/src/styles_drawer.rs:769
 msgid "Cannot Replace the Style"
 msgstr "Kan de stijl niet vervangen"
 
-#: crates/desk-ui/src/styles_drawer.rs:769
+#: crates/desk-ui/src/styles_drawer.rs:785
 msgid "Return after a paragraph of “{name}” starts one of this style."
 msgstr "Enter na een alinea met “{name}” begint er een met deze stijl."
 
-#: crates/desk-ui/src/styles_drawer.rs:781
+#: crates/desk-ui/src/styles_drawer.rs:797
 msgid "_Set"
 msgstr "In_stellen"
 
-#: crates/desk-ui/src/styles_drawer.rs:796
+#: crates/desk-ui/src/styles_drawer.rs:812
 msgid "Cannot Set the Following Style"
 msgstr "Kan de volgende stijl niet instellen"
 
-#: crates/desk-ui/src/styles_drawer.rs:823
+#: crates/desk-ui/src/styles_drawer.rs:839
 msgid "Free Form"
 msgstr "Vrije vorm"
 
-#: crates/desk-ui/src/styles_drawer.rs:851
+#: crates/desk-ui/src/styles_drawer.rs:867
 msgid "Replace With"
 msgstr "Vervangen door"
 
-#: crates/desk-ui/src/styles_drawer.rs:1018
+#: crates/desk-ui/src/styles_drawer.rs:1038
 msgid "The formatting differs from the style"
 msgstr "De opmaak wijkt af van de stijl"
 

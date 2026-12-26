@@ -4350,6 +4350,55 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Move the samples of the object styles and make one from an image (B-300) (#624)
+
+##### What this changes
+
+The samples of the object styles move, and an image gives its colors to a new style, as in Pages, Numbers and Keynote 16.0.
+
+- A drag puts a sample before or after another, and Alt with the left or the right arrow moves the one with the focus. The file keeps the order, and Undo brings the old one back.
+- Create Style from Image, in the menu of a style of a shape or a text box, makes a style like it with the colors of an image. An image dropped on the sample does the same.
+- The color most seen in the image fills the style, and the next one is that of its line. A style with a line alone gives the first color to the line.
+- The pages of samples no longer turn with a drag of the mouse, which now moves a sample. The dots, the keyboard and a swipe of the touchpad turn them.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- B-300 is closed. This is the fifth piece of part 7 of C3.
+- S086 and T169 were done, and their notes now name the two features.
+- D-190 is new.
+
+##### Decisions assumed
+
+D-190, for what no reading says of iWork 16.0:
+
+- A color counts more than a gray, so that a photo on white paper gives its own colors.
+- The new style is the last of the samples, and the object selected stays as it is.
+- Alt with an arrow moves a sample, as it moves an image of a gallery.
+
+##### How it was tested
+
+- Tests by the criteria AC-52 and AC-53 of `docs/specs/B-125-text-panes.md`, on a page, a sheet and a slide. The test of the file checks that the order comes back.
+- A scenario of Desk Writer moves a sample with Alt and the left arrow, twice, and then with a drag of the mouse.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The thumbnails of the image gallery stay smooth: the automatic review found that they had lost it, and a test that failed first now covers them.
+- The drag of a sample in the interface test failed in the CI. On a slow machine the app takes all the moves of the mouse in at once, and starts the drag only after the last of them. The test now goes on moving until the app has answered. With eight copies at the same time, 6 of 11 runs lost the drop before, and none of the 23 that reached it after.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. The styles of a document are now kept in the order of their samples, which is the order an earlier Desk wrote them in.
+
+##### Left undone
+
+- Create Style from Image for tables is B-141, in C4, and for charts it is row NS-1729 of the survey, in C5.
+- The styles in use on the Styles page are B-265, the last piece of part 7.
+
+##### Records updated
+
+The surveys of Numbers and Keynote, the backlog, the inventory, the decisions, the specification, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Keep how the text is set in the styles of shapes (B-300) (#623)
 
 ##### What this changes

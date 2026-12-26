@@ -3,6 +3,8 @@
 
 //! The document, its container and its metadata.
 
+use std::collections::BTreeSet;
+
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::comment::{Comment, Comments};
@@ -937,6 +939,38 @@ impl Document {
             .collect()
     }
 
+    /// Every paragraph of the document: those of the body, of the headers and
+    /// the footers, of the notes and of the objects.
+    fn every_paragraph(&self) -> impl Iterator<Item = &Paragraph> {
+        let margins = self.all_headers_footers().into_iter();
+        let objects = self.objects().iter();
+        self.body()
+            .iter()
+            .chain(margins.flat_map(|(_, margins)| margins.paragraphs()))
+            .chain(self.notes().paragraphs())
+            .chain(objects.flat_map(|object| object.every_paragraph()))
+    }
+
+    /// The styles of the paragraphs, the letters and the lists of the
+    /// document, for a list of those in use alone (W079).
+    pub fn styles_in_use(&self) -> BTreeSet<StyleId> {
+        let mut used = BTreeSet::new();
+        // Those of the paragraphs that take the list of their style.
+        let mut listing = BTreeSet::new();
+        for paragraph in self.every_paragraph() {
+            used.insert(paragraph.style());
+            used.extend(paragraph.runs().filter_map(|run| run.style));
+            match paragraph.attrs().list_style {
+                Some(own) => used.extend(own),
+                None => drop(listing.insert(paragraph.style())),
+            }
+        }
+        let none = crate::ParaAttrs::default();
+        let list = |style| self.styles.resolve_paragraph(style, &none).list_style;
+        used.extend(listing.into_iter().filter_map(list));
+        used
+    }
+
     /// The section whose headers and footers the paragraph at an index of
     /// the body shows: the paragraph that starts the nearest section at or
     /// before it with its own, or none for those of the first section
@@ -1527,13 +1561,7 @@ impl Document {
                     return Err(ModelError::UnknownStyle(style));
                 }
                 if self.styles.is_referenced(style)
-                    || self.body().iter().any(|p| p.uses_style(style))
-                    || self
-                        .all_headers_footers()
-                        .iter()
-                        .any(|(_, m)| m.paragraphs().any(|p| p.uses_style(style)))
-                    || self.notes().paragraphs().any(|p| p.uses_style(style))
-                    || self.objects().use_style(style)
+                    || self.every_paragraph().any(|p| p.uses_style(style))
                     || self.text_settings().toc.uses(style)
                     || self
                         .captured_pages()

@@ -293,7 +293,7 @@ Abra *Estilo de parágrafo*, no alto do painel Formato, ou *Estilo de caractere*
 
 ### Mudar um estilo
 
-Quando você muda a aparência de um parágrafo que tem um estilo, o nome do estilo aparece com um asterisco. *Atualizar*, ao lado do nome, leva a mudança para o estilo, e todos os seus parágrafos a acompanham. A seta de um estilo na lista abre os seus comandos: *Limpar alterações* desfaz a mudança, e os outros renomeiam o estilo, o apagam ou dão a ele um atalho. O *+* acima da lista cria um estilo a partir da seleção. Os estilos da barra lateral têm os mesmos comandos no menu. Os botões no pé da barra lateral mostram os estilos de caractere e de lista, e os estilos em uso.
+Quando você muda a aparência de um parágrafo que tem um estilo, o nome do estilo aparece com um asterisco. *Atualizar*, ao lado do nome, leva a mudança para o estilo, e todos os seus parágrafos a acompanham. A seta de um estilo na lista abre os seus comandos: *Limpar alterações* desfaz a mudança, e os outros renomeiam o estilo, o apagam ou dão a ele um atalho. O *+* acima da lista cria um estilo a partir da seleção. Os estilos da barra lateral têm os mesmos comandos no menu. Os botões no pé da barra lateral mostram ou escondem os estilos de caractere e de lista. O menu do *+* que fica ali tem *Mostrar só os estilos em uso*. Ele deixa só os estilos que algum texto do documento tem.
 
 ### Copiar uma aparência
 

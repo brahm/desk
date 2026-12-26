@@ -1682,6 +1682,7 @@ pub const SHARED: &[Command] = &[
         n_("New _Character Style from Selection…"),
     ),
     Command::menu("styles.new-list", n_("New _List Style from Selection…")),
+    Command::menu("styles.in-use", n_("Show Only Styles in _Use")),
     Command::menu("styles.redefine", n_("Re_define from Selection")),
     Command::menu("styles.revert", n_("Clear O_verride")),
     Command::menu("styles.select-uses", n_("_Select All Uses")),

@@ -12,6 +12,7 @@
 
 use crate::commands;
 use std::cell::{Cell, RefCell};
+use std::collections::BTreeSet;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -94,9 +95,17 @@ pub fn toc_entry_styles(document: &desk_model::Document) -> Vec<StyleId> {
 
 /// The styles that the drawer lists for a family. In a table of contents,
 /// as in Pages, the paragraph styles are only those of its entries
-/// (EST-22, INT-18).
-pub fn listed(styles: &Styles, family: StyleFamily, toc: Option<&[StyleId]>) -> Vec<Style> {
+/// (EST-22, INT-18). With Show Only Styles in Use, `used` alone (W079).
+pub fn listed(
+    styles: &Styles,
+    family: StyleFamily,
+    toc: Option<&[StyleId]>,
+    used: Option<&BTreeSet<StyleId>>,
+) -> Vec<Style> {
     let mut list = sorted(styles, family);
+    if let Some(used) = used {
+        list.retain(|s| used.contains(&s.id()));
+    }
     if let (StyleFamily::Paragraph, Some(entries)) = (family, toc) {
         list.retain(|s| entries.contains(&s.id()));
     }
@@ -177,16 +186,9 @@ impl StylesDrawer {
 
         // The bar at the bottom: new styles, and whether character styles
         // show.
-        let new_menu = gio::Menu::new();
-        new_menu.append_item(&commands::item("styles.new-paragraph"));
-        new_menu.append_item(&commands::item("styles.new-character"));
-        new_menu.append_item(&commands::item("styles.new-list"));
-        let import = gio::Menu::new();
-        import.append_item(&commands::item("win.import-styles"));
-        new_menu.append_section(None, &import);
         let add = gtk::MenuButton::builder()
             .icon_name("list-add-symbolic")
-            .menu_model(&new_menu)
+            .menu_model(&new_menu())
             .direction(gtk::ArrowType::Up)
             .tooltip_text(tr("New Style"))
             .css_classes(["flat"])
@@ -477,6 +479,20 @@ impl StylesDrawer {
             this.report(&tr("Cannot Set the Shortcut"), result);
         });
         self.actions.add_action(&shortcut);
+
+        // It lasts while the window is open, as the buttons of the character
+        // and the list styles do.
+        let in_use = gio::SimpleAction::new_stateful("in-use", None, &false.to_variant());
+        let weak = Rc::downgrade(self);
+        in_use.connect_change_state(move |action, value| {
+            if let (Some(this), Some(value)) = (weak.upgrade(), value) {
+                action.set_state(value);
+                if let Some(editor) = (this.editor)() {
+                    this.show(&editor);
+                }
+            }
+        });
+        self.actions.add_action(&in_use);
 
         for (name, family) in [
             ("new-paragraph", StyleFamily::Paragraph),
@@ -884,29 +900,38 @@ impl StylesDrawer {
         let toc = document
             .table_of_contents_at(editor.selection().focus.paragraph)
             .map(|_| toc_entry_styles(&document));
+        let paragraph = editor.format().style;
+        let character = editor.character_style();
+        let list = editor.list_style();
+        let in_use = self.actions.action_state("in-use");
+        let used = (in_use == Some(true.to_variant())).then(|| {
+            let mut used = document.styles_in_use();
+            // Those that text typed here takes too.
+            used.extend([paragraph, character, list].into_iter().flatten());
+            used
+        });
         let mut wanted = Vec::new();
+        let mut rows = Vec::new();
         for family in [
             StyleFamily::Paragraph,
             StyleFamily::Character,
             StyleFamily::List,
         ] {
-            for style in listed(&styles, family, toc.as_deref()) {
+            for style in listed(&styles, family, toc.as_deref(), used.as_ref()) {
                 wanted.push((
                     style.id(),
                     shown(&style),
                     style.shortcut(),
                     look(&styles, &style),
                 ));
+                rows.push(style);
             }
         }
         if *self.shown.borrow() != wanted {
-            self.rebuild(&styles, toc.as_deref());
+            self.rebuild(&styles, &rows);
             *self.shown.borrow_mut() = wanted;
         }
         self.updating.set(true);
-        let paragraph = editor.format().style;
-        let character = editor.character_style();
-        let list = editor.list_style();
         let overrides = editor.overrides();
         let rows = self.rows.borrow();
         let mut paragraph_row = None;
@@ -972,7 +997,7 @@ impl StylesDrawer {
         });
     }
 
-    fn rebuild(&self, styles: &Styles, toc: Option<&[StyleId]>) {
+    fn rebuild(&self, styles: &Styles, listed: &[Style]) {
         self.updating.set(true);
         self.paragraphs.remove_all();
         self.characters.remove_all();
@@ -990,48 +1015,42 @@ impl StylesDrawer {
             labelled(&none, &tr("None"));
             list.append(&none);
         }
-        for family in [
-            StyleFamily::Paragraph,
-            StyleFamily::Character,
-            StyleFamily::List,
-        ] {
-            for style in listed(styles, family, toc) {
-                let line = gtk::Box::builder().spacing(6).build();
-                let name = gtk::Label::builder()
-                    .label(markup(&shown(&style), &look(styles, &style)))
-                    .use_markup(true)
-                    .xalign(0.0)
-                    .hexpand(true)
-                    .ellipsize(pango::EllipsizeMode::End)
+        for style in listed {
+            let line = gtk::Box::builder().spacing(6).build();
+            let name = gtk::Label::builder()
+                .label(markup(&shown(style), &look(styles, style)))
+                .use_markup(true)
+                .xalign(0.0)
+                .hexpand(true)
+                .ellipsize(pango::EllipsizeMode::End)
+                .build();
+            line.append(&name);
+            if let Some(key) = style.shortcut() {
+                let key = gtk::Label::builder()
+                    .label(key_name(key))
+                    .css_classes(["dim-label", "caption"])
                     .build();
-                line.append(&name);
-                if let Some(key) = style.shortcut() {
-                    let key = gtk::Label::builder()
-                        .label(key_name(key))
-                        .css_classes(["dim-label", "caption"])
-                        .build();
-                    line.append(&key);
-                }
-                let arrow = gtk::Image::builder()
-                    .icon_name("pan-end-symbolic")
-                    .css_classes(["error"])
-                    .tooltip_text(tr("The formatting differs from the style"))
-                    .visible(false)
-                    .build();
-                line.append(&arrow);
-                let row = gtk::ListBoxRow::builder().child(&line).build();
-                labelled(&row, &shown(&style));
-                match family {
-                    StyleFamily::Paragraph => self.paragraphs.append(&row),
-                    StyleFamily::Character => self.characters.append(&row),
-                    StyleFamily::List => self.lists.append(&row),
-                }
-                rows.push(Row {
-                    id: style.id(),
-                    row,
-                    arrow,
-                });
+                line.append(&key);
             }
+            let arrow = gtk::Image::builder()
+                .icon_name("pan-end-symbolic")
+                .css_classes(["error"])
+                .tooltip_text(tr("The formatting differs from the style"))
+                .visible(false)
+                .build();
+            line.append(&arrow);
+            let row = gtk::ListBoxRow::builder().child(&line).build();
+            labelled(&row, &shown(style));
+            match style.family() {
+                StyleFamily::Paragraph => self.paragraphs.append(&row),
+                StyleFamily::Character => self.characters.append(&row),
+                StyleFamily::List => self.lists.append(&row),
+            }
+            rows.push(Row {
+                id: style.id(),
+                row,
+                arrow,
+            });
         }
         *self.rows.borrow_mut() = rows;
         self.updating.set(false);
@@ -1044,6 +1063,24 @@ fn holder(list: &gtk::ListBox) -> gtk::Box {
     let holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
     holder.append(list);
     holder
+}
+
+/// The menu of the button at the foot of the page: new styles, those of
+/// another document, and which styles show.
+pub(crate) fn new_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    let make = gio::Menu::new();
+    make.append_item(&commands::item("styles.new-paragraph"));
+    make.append_item(&commands::item("styles.new-character"));
+    make.append_item(&commands::item("styles.new-list"));
+    menu.append_section(None, &make);
+    let import = gio::Menu::new();
+    import.append_item(&commands::item("win.import-styles"));
+    menu.append_section(None, &import);
+    let show = gio::Menu::new();
+    show.append_item(&commands::item("styles.in-use"));
+    menu.append_section(None, &show);
+    menu
 }
 
 /// The menu of a style.
@@ -1189,6 +1226,47 @@ mod tests {
         });
     }
 
+    /// W079, B-265: Show Only Styles in Use leaves the styles of the text of
+    /// the document, wherever it is, and that of the cursor.
+    #[test]
+    fn w079_only_the_styles_in_use_show() {
+        crate::with_gtk(|| {
+            let view = crate::DocumentView::new();
+            let document = crate::with_ready_styles(Document::new_word_processing());
+            let editor = TextEditor::new(&view, document);
+            let held = editor.clone();
+            let drawer = StylesDrawer::new(Rc::new(move || Some(held.clone())));
+            let style = |family, name| editor.styles().by_name(family, name).expect(name).id();
+            let rows = || -> Vec<String> {
+                let rows = drawer.rows.borrow();
+                let styles = editor.styles();
+                let name = |row: &Row| styles.get(row.id).unwrap().name().to_owned();
+                rows.iter().map(name).collect()
+            };
+            editor.replace_selection("Typing", "One\nTwo");
+            editor.apply_style(style(StyleFamily::Paragraph, "Title"), true);
+            editor.insert_shape(crate::editing::NewShape::TextBox);
+            editor.apply_style(style(StyleFamily::Paragraph, "Caption"), true);
+            editor.set_list_style(Some(style(StyleFamily::List, "Numbered")));
+            drawer.show(&editor);
+            let all = rows();
+            assert!(all.len() > 15, "{all:?}");
+            let only = || drawer.actions.activate_action("in-use", None);
+            only();
+            assert_eq!(rows(), ["Title", "Body", "Caption", "Numbered"]);
+            // A style enters with the first text that takes it, and goes with
+            // the last.
+            editor.set_character_style(Some(style(StyleFamily::Character, "Red Bold")));
+            drawer.show(&editor);
+            assert_eq!(rows()[3..], ["Red Bold", "Numbered"]);
+            editor.undo();
+            drawer.show(&editor);
+            assert_eq!(rows().len(), 4);
+            only();
+            assert_eq!(rows(), all);
+        });
+    }
+
     #[test]
     fn int_18_est_22_in_a_table_of_contents_the_drawer_lists_its_styles() {
         let mut editor = Editor::new(Document::new_word_processing());
@@ -1218,7 +1296,7 @@ mod tests {
             .id();
         assert_eq!(entries, [entry]);
         let names = |toc| -> Vec<String> {
-            listed(styles, StyleFamily::Paragraph, toc)
+            listed(styles, StyleFamily::Paragraph, toc, None)
                 .iter()
                 .map(|s| s.name().to_owned())
                 .collect()
@@ -1229,7 +1307,7 @@ mod tests {
         assert!(names(None).contains(&"Quote".to_owned()));
         // Character styles stay as they are.
         assert_eq!(
-            listed(styles, StyleFamily::Character, Some(&entries)).len(),
+            listed(styles, StyleFamily::Character, Some(&entries), None).len(),
             sorted(styles, StyleFamily::Character).len()
         );
     }
