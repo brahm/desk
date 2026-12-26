@@ -17,7 +17,7 @@ use std::sync::Arc;
 
 use desk_layout::PlacedObject;
 use desk_model::table::{Content, parse_input, share_work};
-use desk_model::{NodeId, Object, ObjectKind, Query, Story, StyleId, Table};
+use desk_model::{Document, NodeId, Object, ObjectKind, Query, Story, StyleId, Table};
 
 use crate::i18n::tr;
 use crate::text_nav::{self, Selection, Spot};
@@ -105,8 +105,9 @@ fn replaced(text: &str, ranges: &[Range<usize>], with: &str) -> String {
 }
 
 /// What the cells of a table show, by row and column.
-fn shown_cells(table: &Table, locale: &desk_model::table::Locale) -> Vec<((u32, u32), String)> {
-    let values = table.values(desk_model::table::now(), locale);
+fn shown_cells(document: &Document, table: &Table) -> Vec<((u32, u32), String)> {
+    let locale = &document.locale();
+    let values = document.table_values(table, desk_model::table::now(), locale);
     let cells = (0..table.rows()).flat_map(|r| (0..table.cols()).map(move |c| (r, c)));
     cells
         // A cell that the array of a formula fills shows its value too.
@@ -263,7 +264,6 @@ impl TextEditor {
         }
         // The tables may read one another: each is computed once.
         let _work = share_work();
-        let locale = document.locale();
         for (rank, (holder, page)) in (1..).zip(holders) {
             let on = (rank, Some(page).filter(|page| *page != usize::MAX));
             match holder {
@@ -277,7 +277,7 @@ impl TextEditor {
                     let Some(ObjectKind::Table(cells)) = object.map(|o| &o.kind) else {
                         continue;
                     };
-                    for (cell, text) in shown_cells(cells, &locale) {
+                    for (cell, text) in shown_cells(document, cells) {
                         let index = (cell.0 * cells.cols() + cell.1) as usize;
                         for range in query.matches_in(&text) {
                             add(on, index, range.clone(), Match::Cell { table, cell, range });
@@ -323,7 +323,8 @@ impl TextEditor {
                     kind: ObjectKind::Table(table),
                     ..
                 }) => {
-                    let values = table.values(desk_model::table::now(), &document.locale());
+                    let values =
+                        document.table_values(table, desk_model::table::now(), &document.locale());
                     Some(
                         table
                             .shown(&values, cell.0, cell.1, &document.locale())
@@ -662,8 +663,8 @@ impl TextEditor {
                 let ObjectKind::Table(table) = &mut object.kind else {
                     return None;
                 };
+                let values = document.table_values(table, desk_model::table::now(), &locale);
                 let table = Arc::make_mut(table);
-                let values = table.values(desk_model::table::now(), &locale);
                 let texts: Vec<_> = cells
                     .into_iter()
                     .map(|((r, c), ranges)| {

@@ -132,7 +132,8 @@ fn change_cells(table: &mut Table, edit: &CellEdit) {
         }
         CellEdit::Sort(c, up) => {
             let c = rows(*c) % table.cols();
-            table.sort(c, *up, None, 0.0, &desk_model::table::Locale::en_us());
+            let values = table.values(0.0, &desk_model::table::Locale::en_us());
+            table.sort(c, *up, None, &values);
         }
     }
 }

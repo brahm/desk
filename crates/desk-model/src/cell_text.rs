@@ -610,7 +610,7 @@ impl Edit {
             Some(_) => typed(table, &with_letters(&linked, |attrs| attrs.link = None)),
             None => typed(table, &linked),
         };
-        let plain = text.plain();
+        let plain = self.document().typed_formula(id, &text.plain());
         // What the cell held, typed in a table of its own.
         let mut one = Table::new(1, 1);
         *one.cell_mut(0, 0) = was.clone();

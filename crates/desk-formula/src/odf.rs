@@ -4,7 +4,8 @@
 //! Formulas in OpenFormula, the syntax of formulas in ODF, as
 //! `of:=SUM([.A1:.B2];3)`.
 
-use crate::parse::{Expr, Formula, ParseError, UnaryOp, map, map_operands};
+use crate::ErrorKind;
+use crate::parse::{Expr, Formula, ParseError, TableName, UnaryOp, is_several, map, map_operands};
 
 /// The functions with another name in a file, by their names here.
 ///
@@ -59,10 +60,11 @@ const NAMES: &[(&str, &str)] = &[
     ("XMATCH", "COM.MICROSOFT.XMATCH"),
 ];
 
-/// The functions that stand for `@x` and `A1#` in a file, which
-/// OpenFormula has no operators for.
+/// The functions that stand for `@x`, for `A1#`, and for a header or an `A1#`
+/// of another table in a file, which OpenFormula has no other way to write.
 const SINGLE: &str = "BR.COM.BRAHM.DESK.SINGLE";
 const SPILLED: &str = "BR.COM.BRAHM.DESK.SPILLED";
+const OF: &str = "BR.COM.BRAHM.DESK.OF";
 
 /// The operators that only Desk has as functions.
 fn with_functions(expr: &Expr) -> Expr {
@@ -71,8 +73,127 @@ fn with_functions(expr: &Expr) -> Expr {
             Some(Expr::Call(SINGLE.to_owned(), vec![with_functions(a)]))
         }
         Expr::Spilled(cell) => Some(Expr::Call(SPILLED.to_owned(), vec![Expr::Cell(*cell)])),
+        Expr::Of(table, cells) if matches!(**cells, Expr::Header(_) | Expr::Spilled(_)) => {
+            let names = table.sheet.iter().chain([&table.table]);
+            let mut args: Vec<Expr> = names.cloned().map(Expr::Text).collect();
+            args.push(with_functions(cells));
+            Some(Expr::Call(OF.to_owned(), args))
+        }
         _ => None,
     })
+}
+
+/// A formula with whole rows and columns and the cells of other tables as
+/// names that no header has, which [`Formula::to_odf`] writes from the list.
+/// A table stands for the sheet of that name, and its sheet for a file.
+fn without_tables(expr: &Expr, tables: &mut Vec<String>) -> Expr {
+    let written = |cells: &Expr| {
+        let cells = match cells {
+            Expr::Cell(_) | Expr::Range(..) | Expr::Lines(..) => cells.clone(),
+            // No other program names cells by a header.
+            _ => return None,
+        };
+        // A column alone is a range for other programs.
+        let alone = matches!(&cells, Expr::Lines(_, a, b) if a == b);
+        let cells = Formula { expr: cells }.to_string();
+        let cells = cells.trim_start_matches('=');
+        Some(if alone && !cells.contains(':') {
+            format!("{cells}:.{cells}")
+        } else {
+            cells.replace(':', ":.")
+        })
+    };
+    map(expr, &mut |part| {
+        if let Expr::Between(a, b) = part
+            && is_several(b)
+        {
+            let a = without_tables(a, tables);
+            let b = without_tables(b, tables);
+            // After another : it stands in parentheses, as in a formula.
+            if let (Expr::Header(_), Some(last)) = (&b, tables.last_mut()) {
+                *last = format!("({last})");
+            }
+            return Some(Expr::Between(Box::new(a), Box::new(b)));
+        }
+        tables.push(match part {
+            Expr::Lines(..) => format!("[.{}]", written(part)?),
+            Expr::Header(name) => format!("'{}'", name.replace('\'', "''")),
+            Expr::Of(name, cells) => {
+                let quoted = |name: &str| format!("'{}'", name.replace('\'', "''"));
+                let file = name.sheet.as_deref().map(quoted);
+                let file = file.map_or(String::new(), |file| format!("{file}#"));
+                let Some(cells) = written(cells) else {
+                    return Some(Expr::Error(ErrorKind::Reference));
+                };
+                format!("[{file}${}.{cells}]", quoted(&name.table))
+            }
+            _ => return None,
+        });
+        Some(Expr::Header(format!("{OTHER}{}", tables.len() - 1)))
+    })
+}
+
+/// What starts the names of [`without_tables`].
+const OTHER: char = '\0';
+
+/// The cells that a reference of a file names, as a formula of Desk has them.
+fn read_reference(reference: &str) -> Option<String> {
+    // Where a character is outside quotes.
+    let outside = |text: &str, wanted: char, last: bool| {
+        let mut quoted = false;
+        let mut places = text.char_indices().filter(|(_, c)| {
+            quoted ^= *c == '\'';
+            !quoted && *c == wanted
+        });
+        let place = if last { places.last() } else { places.next() };
+        place.map(|(at, _)| at)
+    };
+    let name = |text: &str| {
+        let text = text.strip_prefix('$').unwrap_or(text);
+        let inner = text.strip_prefix('\'').and_then(|t| t.strip_suffix('\''));
+        inner.map_or(text.to_owned(), |inner| inner.replace("''", "'"))
+    };
+    let (file, rest) = match outside(reference, '#', false) {
+        Some(at) => (Some(name(&reference[..at])), &reference[at + 1..]),
+        None => (None, reference),
+    };
+    let mut table: Option<String> = None;
+    let mut cells = Vec::new();
+    let mut left = Some(rest);
+    while let Some(text) = left {
+        let (part, after) = match outside(text, ':', false) {
+            Some(at) => (&text[..at], Some(&text[at + 1..])),
+            None => (text, None),
+        };
+        left = after;
+        let dot = outside(part, '.', true)?;
+        let sheet = (dot > 0).then(|| name(&part[..dot]));
+        // A range over several sheets names cells of several tables.
+        if sheet.is_some() && (cells.is_empty() || sheet != table) {
+            if !cells.is_empty() {
+                return None;
+            }
+            table = sheet;
+        }
+        cells.push(&part[dot + 1..]);
+    }
+    // What was deleted has no name.
+    let empty = |name: &String| name.is_empty();
+    if file.as_ref().is_some_and(empty) || table.as_ref().is_some_and(empty) {
+        return None;
+    }
+    let cells = cells.join(":");
+    let table = table.map(|table| TableName { sheet: file, table });
+    Some(table.map_or(cells.clone(), |table| format!("{table}{cells}")))
+}
+
+/// Whether a part names several cells, as a range does.
+fn is_range(part: &Expr) -> bool {
+    match part {
+        Expr::Range(..) | Expr::Header(_) | Expr::Lines(..) => true,
+        Expr::Of(_, part) => is_range(part),
+        _ => false,
+    }
 }
 
 /// The functions of [`with_functions`] as operators again.
@@ -81,6 +202,17 @@ fn with_operators(expr: &Expr) -> Expr {
         Expr::Call(name, args) => match (name.as_str(), args.as_slice()) {
             (SINGLE, [a]) => Some(Expr::Unary(UnaryOp::Single, Box::new(with_operators(a)))),
             (SPILLED, [Expr::Cell(cell)]) => Some(Expr::Spilled(*cell)),
+            (OF, [names @ .., cells]) => {
+                let (sheet, table) = match names {
+                    [Expr::Text(table)] => (None, table),
+                    [Expr::Text(sheet), Expr::Text(table)] => (Some(sheet.clone()), table),
+                    _ => return None,
+                };
+                let table = table.clone();
+                let cells = with_operators(cells);
+                matches!(cells, Expr::Header(_) | Expr::Spilled(_))
+                    .then(|| Expr::Of(Box::new(TableName { sheet, table }), Box::new(cells)))
+            }
             _ => None,
         },
         _ => None,
@@ -145,7 +277,11 @@ impl Formula {
 
     /// The formula in OpenFormula, with the `of:` namespace prefix.
     pub fn to_odf(&self) -> String {
-        let text = self.with_functions().to_string();
+        let mut tables = Vec::new();
+        let text = Self {
+            expr: without_tables(&self.with_functions().expr, &mut tables),
+        }
+        .to_string();
         let mut groups: Vec<Group> = Vec::new();
         let mut out = String::from("of:");
         let mut chars = text.chars().peekable();
@@ -193,6 +329,12 @@ impl Formula {
                     flush(&mut token, &mut out);
                     in_text = true;
                     out.push(c);
+                }
+                '\'' if chars.peek() == Some(&OTHER) => {
+                    flush(&mut token, &mut out);
+                    let name: String = chars.by_ref().skip(1).take_while(|c| *c != '\'').collect();
+                    let table = name.parse::<usize>().ok().and_then(|at| tables.get(at));
+                    out.push_str(table.map_or("#REF!", String::as_str));
                 }
                 '\'' => {
                     flush(&mut token, &mut out);
@@ -257,7 +399,7 @@ impl Formula {
     pub fn of_one_value(&self) -> Self {
         Self {
             expr: map_operands(&self.expr, true, &mut |part, operand| match part {
-                Expr::Range(..) | Expr::Header(_) if operand => {
+                part if operand && is_range(part) => {
                     Some(Expr::Unary(UnaryOp::Single, Box::new(part.clone())))
                 }
                 Expr::Call(name, _) if WHOLE.contains(&name.as_str()) => Some(part.clone()),
@@ -272,10 +414,7 @@ impl Formula {
     pub fn as_one_value(&self) -> Self {
         Self {
             expr: map_operands(&self.expr, true, &mut |part, operand| match part {
-                Expr::Unary(UnaryOp::Single, a) if operand => {
-                    let range = matches!(**a, Expr::Range(..) | Expr::Header(_));
-                    range.then(|| (**a).clone())
-                }
+                Expr::Unary(UnaryOp::Single, a) if operand => is_range(a).then(|| (**a).clone()),
                 Expr::Call(name, _) if WHOLE.contains(&name.as_str()) => Some(part.clone()),
                 _ => None,
             }),
@@ -283,8 +422,9 @@ impl Formula {
     }
 
     /// Reads a formula in OpenFormula, with or without a namespace prefix
-    /// such as `of:` or `oooc:`; references to other sheets are kept as
-    /// `#REF!`, as a table of a document has no other sheets.
+    /// such as `of:` or `oooc:`. A cell of another sheet is one of the table
+    /// of that name, and one of another file has the name of the file as that
+    /// of its sheet; a range over several sheets is `#REF!`.
     pub fn parse_odf(text: &str) -> Result<Self, ParseError> {
         let body = text
             .split_once(':')
@@ -347,23 +487,8 @@ impl Formula {
                         }
                         reference.push(d);
                     }
-                    let parts: Vec<&str> = reference.split(':').collect();
-                    let mut cells = Vec::new();
-                    for part in parts {
-                        // A sheet before the dot names another table.
-                        match part.split_once('.') {
-                            Some(("", cell)) => cells.push(cell.to_owned()),
-                            _ => {
-                                cells.clear();
-                                break;
-                            }
-                        }
-                    }
-                    if cells.is_empty() {
-                        out.push_str("#REF!");
-                    } else {
-                        out.push_str(&cells.join(":"));
-                    }
+                    let cells = read_reference(&reference);
+                    out.push_str(cells.as_deref().unwrap_or("#REF!"));
                 }
                 '{' | '}' => {
                     in_array = c == '{';
@@ -391,10 +516,55 @@ mod tests {
         let f = Formula::parse("=SUM(A1:$B$2,3)&\"a,b\"").unwrap();
         assert_eq!(f.to_odf(), "of:=SUM([.A1:.$B$2];3)&\"a,b\"");
         assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
-        assert_eq!(
-            Formula::parse_odf("of:=[Sheet2.A1]+1").unwrap().to_string(),
-            "=#REF!+1"
-        );
+    }
+
+    /// T108 (T108-references AC-16, AC-17): whole columns and the cells of
+    /// other sheets.
+    #[test]
+    fn t108_other_tables_go_to_odf_and_back() {
+        for (formula, file) in [
+            ("=SUM(C:C)", "of:=SUM([.C:.C])"),
+            ("=SUM(B:$C)*A1", "of:=SUM([.B:.$C])*[.A1]"),
+            ("=SUM(2:6)", "of:=SUM([.2:.6])"),
+            ("=Table 2::B5+1", "of:=[$'Table 2'.B5]+1"),
+            (
+                "=SUM('R&D: ''26'::$B$5:C6,2)",
+                "of:=SUM([$'R&D: ''26'.$B$5:.C6];2)",
+            ),
+            ("=SUM(T::C:D)", "of:=SUM([$'T'.C:.D])"),
+            (
+                "=S::T::Price*2",
+                "of:=BR.COM.BRAHM.DESK.OF(\"S\";\"T\";'Price')*2",
+            ),
+            (
+                "=T::A1#",
+                "of:=BR.COM.BRAHM.DESK.OF(\"T\";BR.COM.BRAHM.DESK.SPILLED([.A1]))",
+            ),
+            (
+                "='file:///x [1].ods'::Sheet 1::A1",
+                "of:=['file:///x [1].ods'#$'Sheet 1'.A1]",
+            ),
+        ] {
+            let read = Formula::parse(formula).unwrap();
+            assert_eq!(read.to_odf(), file, "{formula}");
+            assert_eq!(Formula::parse_odf(file).unwrap(), read, "{file}");
+        }
+        for (file, formula) in [
+            ("of:=[Sheet2.A1]+1", "=Sheet2::A1+1"),
+            ("of:=SUM([$Sheet2.A1:$Sheet2.B2])", "=SUM(Sheet2::A1:B2)"),
+            ("of:=SUM([Sheet2.A1:Sheet4.B2])", "=SUM(#REF!)"),
+            ("of:=SUM([.A1:Sheet4.B2])", "=SUM(#REF!)"),
+            ("of:=[#REF!.A1]", "=#REF!"),
+            ("of:=[]", "=#REF!"),
+        ] {
+            let read = Formula::parse_odf(file).unwrap().to_string();
+            assert_eq!(read, formula, "{file}");
+        }
+        // A range of another table is one value too in a formula that is no
+        // array.
+        let one = Formula::parse("=T::A1:A3*2").unwrap().of_one_value();
+        assert_eq!(one.to_string(), "=@T::A1:A3*2");
+        assert_eq!(one.as_one_value().to_odf(), "of:=[$'T'.A1:.A3]*2");
     }
 
     #[test]
@@ -403,6 +573,8 @@ mod tests {
             ("=A1:INDEX(B1:B9,2)", "of:=[.A1]:INDEX([.B1:.B9];2)"),
             ("=A1:B2:C3", "of:=[.A1:.B2]:[.C3]"),
             ("=A1:(B1:C1)", "of:=[.A1]:([.B1:.C1])"),
+            ("=A1:(C)", "of:=[.A1]:([.C:.C])"),
+            ("=C:A1", "of:=[.C:.C]:[.A1]"),
             ("=A1:VSTACK(A2)", "of:=[.A1]:COM.MICROSOFT.VSTACK([.A2])"),
         ] {
             let read = Formula::parse(formula).unwrap();
@@ -546,7 +718,7 @@ mod tests {
             Formula::parse_odf("of:=['Plan [1]'.A1]+1")
                 .unwrap()
                 .to_string(),
-            "=#REF!+1"
+            "='Plan [1]'::A1+1"
         );
     }
 }

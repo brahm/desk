@@ -196,6 +196,42 @@ impl BinaryOp {
     }
 }
 
+/// A table that a formula names, as `Sheet 2::Table 2` before the cells of it.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct TableName {
+    /// The sheet that it is on, when the formula names it too.
+    pub sheet: Option<String>,
+    /// Its own name.
+    pub table: String,
+}
+
+impl fmt::Display for TableName {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        for name in self.sheet.iter().chain([&self.table]) {
+            if words_end(name) == name.len() && !name.is_empty() && name.trim() == name {
+                write!(f, "{name}::")?;
+            } else {
+                write!(f, "'{}'::", name.replace('\'', "''"))?;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Where the letters, digits and spaces that a name of a table has without
+/// quotes end in a text.
+fn words_end(text: &str) -> usize {
+    text.find(|c: char| !(c.is_alphanumeric() || matches!(c, ' ' | '_' | '.')))
+        .unwrap_or(text.len())
+}
+
+/// The columns that a table may have, as those that a letter alone names:
+/// `JAN` is a word.
+const MAX_COLUMNS: u32 = 1_000;
+
+/// The rows that a table may have, as those that a number names.
+const MAX_ROWS: u32 = 1_000_000;
+
 /// A part of a formula.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Expr {
@@ -214,8 +250,16 @@ pub enum Expr {
     /// The cells of a rectangle, from one corner to the other.
     Range(CellRef, CellRef),
     /// The text of a header cell, which names the cells of its column or
-    /// row (TAB-12, TAB-32).
+    /// row, or those of a column and of a row, which name the cell where
+    /// they cross (TAB-12, TAB-32).
     Header(String),
+    /// Whole rows or columns, from the first to the last, `2:6` or `B:C`:
+    /// the row of the ends says nothing in columns, and is 0 and absolute,
+    /// and so is their column in rows.
+    Lines(Axis, CellRef, CellRef),
+    /// The cells of another table that a cell, a range, a header or the like
+    /// names in it, `Table 2::B5`.
+    Of(Box<TableName>, Box<Expr>),
     /// The cells that the formula of a cell fills, `A1#`.
     Spilled(CellRef),
     /// The cells from one reference to another that functions give, as in
@@ -359,6 +403,7 @@ impl Formula {
             e
         })?;
         let mut parser = Parser {
+            text: body,
             tokens: &tokens,
             pos: 0,
             depth: 0,
@@ -378,14 +423,26 @@ impl Formula {
         Ok((Self { expr }, parser.deepest))
     }
 
-    /// The ranges that the formula reads, single cells as ranges of one
-    /// cell; headers are left out, as only the table knows them.
+    /// The ranges that the formula reads in its own table, single cells as
+    /// ranges of one cell; headers, whole rows and whole columns are left
+    /// out, as only the table knows them.
     pub fn references(&self) -> Vec<(CellRef, CellRef)> {
         let mut out = Vec::new();
         visit(&self.expr, &mut |e| match e {
             Expr::Cell(c) | Expr::Spilled(c) => out.push((*c, *c)),
             Expr::Range(a, b) => out.push((*a, *b)),
             _ => {}
+        });
+        out
+    }
+
+    /// The other tables that the formula names.
+    pub fn tables(&self) -> Vec<TableName> {
+        let mut out = Vec::new();
+        visit(&self.expr, &mut |e| {
+            if let Expr::Of(table, _) = e {
+                out.push((**table).clone());
+            }
         });
         out
     }
@@ -404,25 +461,68 @@ impl Formula {
     /// The formula copied to a cell `cols` columns and `rows` rows away:
     /// relative references move along, absolute ones stay (TAB-19).
     pub fn moved(&self, cols: i64, rows: i64) -> Self {
-        Self {
-            expr: map_refs(&self.expr, &mut |r| r.moved(cols, rows)),
-        }
+        let mut change = |r: CellRef| r.moved(cols, rows);
+        let expr = map(&self.expr, &mut |part| match part {
+            Expr::Of(table, part) => Some(match map_refs(part, &mut change) {
+                Expr::Error(e) => Expr::Error(e),
+                part => Expr::Of(table.clone(), Box::new(part)),
+            }),
+            _ => moved_ref(part, &mut change),
+        });
+        Self { expr }
+    }
+
+    /// The formula with what names cells changed: `change` gives what stands
+    /// for a cell, a range, a header, or whole rows or columns, in the table
+    /// that the formula names before it or in its own; none keeps it.
+    pub fn map_references(
+        &self,
+        change: &mut dyn FnMut(Option<&TableName>, &Expr) -> Option<Expr>,
+    ) -> Self {
+        let expr = map(&self.expr, &mut |part| match part {
+            Expr::Of(table, part) => change(Some(table), part),
+            Expr::Cell(_)
+            | Expr::Range(..)
+            | Expr::Spilled(_)
+            | Expr::Header(_)
+            | Expr::Lines(..) => change(None, part),
+            _ => None,
+        });
+        Self { expr }
+    }
+
+    /// The formula with a change of the cells of some of the other tables
+    /// that it names, as [`Formula::shifted`] is one of those of its own.
+    pub fn changed_in(
+        &self,
+        is: &dyn Fn(&TableName) -> bool,
+        change: &dyn Fn(&Self) -> Self,
+    ) -> Self {
+        self.map_references(&mut |table, part| {
+            let table = table.filter(|table| is(table))?;
+            let part = change(&Self { expr: part.clone() }).expr;
+            Some(match part {
+                Expr::Error(e) => Expr::Error(e),
+                part => Expr::Of(Box::new(table.clone()), Box::new(part)),
+            })
+        })
     }
 
     /// The formula with every reference `cols` columns and `rows` rows
     /// away, those with `$` too, as when all the cells it reads are put in
-    /// another place of a larger grid.
+    /// another place of a larger grid. Those of another table stay.
     pub fn placed(&self, cols: i64, rows: i64) -> Self {
         let place = |n: u32, by: i64| u32::try_from(i64::from(n) + by).ok();
-        Self {
-            expr: map_refs(&self.expr, &mut |r| {
+        self.map_references(&mut |table, part| {
+            let mut placed = |r: CellRef| {
                 Some(CellRef {
                     col: place(r.col, cols)?,
                     row: place(r.row, rows)?,
                     ..r
                 })
-            }),
-        }
+            };
+            table.is_none().then(|| moved_ref(part, &mut placed))?
+        })
     }
 
     /// The formula after `count` rows or columns were added before index
@@ -433,6 +533,28 @@ impl Formula {
         Self {
             expr: shift_expr(&self.expr, axis, at, count),
         }
+    }
+
+    /// The formula after so many rows and columns of cells from `from` on went
+    /// to `to`: a reference to one of them goes along, and so does a range that
+    /// they have whole (NFOR-12).
+    pub fn carried(&self, from: CellRef, (rows, cols): (u32, u32), to: CellRef) -> Self {
+        let one = |r: &CellRef| {
+            let row = r.row.checked_sub(from.row).filter(|row| *row < rows)?;
+            let col = r.col.checked_sub(from.col).filter(|col| *col < cols)?;
+            Some(CellRef {
+                row: to.row + row,
+                col: to.col + col,
+                ..*r
+            })
+        };
+        let expr = map(&self.expr, &mut |part| match part {
+            Expr::Cell(c) => one(c).map(Expr::Cell),
+            Expr::Spilled(c) => one(c).map(Expr::Spilled),
+            Expr::Range(a, b) => one(a).zip(one(b)).map(|(a, b)| Expr::Range(a, b)),
+            _ => None,
+        });
+        Self { expr }
     }
 
     /// The formula after rows or columns took another place: a reference goes
@@ -454,6 +576,11 @@ impl Formula {
                     let (first, last) = if index(a) <= index(b) { (a, b) } else { (b, a) };
                     let (lo, hi) = order.range(index(first), index(last));
                     Expr::Range(set(first, lo), set(last, hi))
+                }
+                Expr::Lines(axis, a, b) if *axis == order.axis => {
+                    let (first, last) = if index(a) <= index(b) { (a, b) } else { (b, a) };
+                    let (lo, hi) = order.range(index(first), index(last));
+                    Expr::Lines(*axis, set(first, lo), set(last, hi))
                 }
                 _ => return None,
             })
@@ -485,6 +612,8 @@ fn visit(expr: &Expr, f: &mut impl FnMut(&Expr)) {
         | Expr::Cell(_)
         | Expr::Range(..)
         | Expr::Header(_)
+        | Expr::Lines(..)
+        | Expr::Of(..)
         | Expr::Spilled(_)
         | Expr::Array(..)
         | Expr::Name(_) => {}
@@ -544,16 +673,27 @@ pub(crate) fn map_operands(
 
 /// An expression with its references moved: `#REF!` for one that is gone.
 fn map_refs(expr: &Expr, f: &mut dyn FnMut(CellRef) -> Option<CellRef>) -> Expr {
-    let gone = Expr::Error(ErrorKind::Reference);
-    map(expr, &mut |part| match part {
-        Expr::Cell(c) => Some(f(*c).map_or(gone.clone(), Expr::Cell)),
-        Expr::Spilled(c) => Some(f(*c).map_or(gone.clone(), Expr::Spilled)),
-        Expr::Range(a, b) => Some(match (f(*a), f(*b)) {
-            (Some(a), Some(b)) => Expr::Range(a, b),
-            _ => gone.clone(),
-        }),
-        _ => None,
-    })
+    map(expr, &mut |part| moved_ref(part, f))
+}
+
+/// What stands for a part of a formula that names cells of its own table;
+/// none for another part.
+fn moved_ref(part: &Expr, f: &mut dyn FnMut(CellRef) -> Option<CellRef>) -> Option<Expr> {
+    let moved = match part {
+        Expr::Cell(c) => f(*c).map(Expr::Cell),
+        Expr::Spilled(c) => f(*c).map(Expr::Spilled),
+        Expr::Range(a, b) => f(*a).zip(f(*b)).map(|(a, b)| Expr::Range(a, b)),
+        Expr::Lines(axis, a, b) => {
+            let line = |r: CellRef| match axis {
+                Axis::Rows => CellRef { col: 0, ..r },
+                Axis::Columns => CellRef { row: 0, ..r },
+            };
+            let ends = f(*a).zip(f(*b));
+            ends.map(|(a, b)| Expr::Lines(*axis, line(a), line(b)))
+        }
+        _ => return None,
+    };
+    Some(moved.unwrap_or(Expr::Error(ErrorKind::Reference)))
 }
 
 /// An index after `count` rows or columns are added at `at` or deleted
@@ -588,7 +728,8 @@ fn shift_expr(expr: &Expr, axis: Axis, at: u32, count: i64) -> Expr {
             }
             Expr::Spilled(c) => shift_ref(*c, axis, at, count)
                 .map_or(Expr::Error(ErrorKind::Reference), Expr::Spilled),
-            Expr::Range(a, b) => {
+            Expr::Lines(of, ..) if *of != axis => return None,
+            Expr::Range(a, b) | Expr::Lines(_, a, b) => {
                 // The ends of a range move apart or together; a range all of
                 // whose cells are deleted becomes #REF!.
                 let index = |r: &CellRef| match axis {
@@ -623,7 +764,11 @@ fn shift_expr(expr: &Expr, axis: Axis, at: u32, count: i64) -> Expr {
                             Axis::Columns => CellRef { col: v, ..r },
                         };
                         let (first, last) = if index(a) <= index(b) { (a, b) } else { (b, a) };
-                        Expr::Range(set(*first, lo2), set(*last, hi2))
+                        let (first, last) = (set(*first, lo2), set(*last, hi2));
+                        match part {
+                            Expr::Lines(..) => Expr::Lines(axis, first, last),
+                            _ => Expr::Range(first, last),
+                        }
                     }
                     _ => Expr::Error(ErrorKind::Reference),
                 }
@@ -652,12 +797,35 @@ fn is_plain_name(name: &str) -> bool {
         && truth(name).is_none()
 }
 
+/// Whether the text of a header reads back without quotes: it is no cell, no
+/// column, no number and no sign of a formula.
+fn is_plain_header(text: &str) -> bool {
+    let read = |text: &str| Formula::parse(&format!("={text}"));
+    // `11E` before `+0.1` would be the number 11E+0.
+    let last = text.rsplit(' ').next().unwrap_or_default();
+    let power = last.strip_suffix(['e', 'E']).is_some_and(|number| {
+        !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit() || b == b'.')
+    });
+    !power
+        && words_end(text) == text.len()
+        && matches!(read(text), Ok(Formula { expr: Expr::Header(read) }) if read == text)
+}
+
 /// The value of a word that is true or false.
 fn truth(word: &str) -> Option<bool> {
     match word.to_uppercase().as_str() {
         "TRUE" | "VERDADEIRO" => Some(true),
         "FALSE" | "FALSO" => Some(false),
         _ => None,
+    }
+}
+
+/// Whether a reference is written with a : of its own, now or in a file.
+pub(crate) fn is_several(expr: &Expr) -> bool {
+    match expr {
+        Expr::Range(..) | Expr::Lines(..) => true,
+        Expr::Of(_, part) => is_several(part),
+        _ => false,
     }
 }
 
@@ -674,11 +842,28 @@ impl fmt::Display for ExprDisplay<'_> {
             Expr::Error(e) => f.write_str(e.code()),
             Expr::Cell(c) => write!(f, "{c}"),
             Expr::Range(a, b) => write!(f, "{a}:{b}"),
+            Expr::Lines(axis, a, b) => {
+                let line = |r: &CellRef| match axis {
+                    Axis::Rows => format!("{}{}", if r.row_abs { "$" } else { "" }, r.row + 1),
+                    Axis::Columns => {
+                        let name = CellRef::column_name(r.col);
+                        format!("{}{name}", if r.col_abs { "$" } else { "" })
+                    }
+                };
+                // A row alone would be a number.
+                if a == b && *axis == Axis::Columns {
+                    f.write_str(&line(a))
+                } else {
+                    write!(f, "{}:{}", line(a), line(b))
+                }
+            }
+            Expr::Of(table, part) => write!(f, "{table}{}", ExprDisplay(part, 8)),
+            Expr::Header(h) if is_plain_header(h) => f.write_str(h),
             Expr::Header(h) => write!(f, "'{}'", h.replace('\'', "''")),
             Expr::Name(name) if is_plain_name(name) => f.write_str(name),
             Expr::Name(name) => write!(f, "'{}'", name.replace('\'', "''")),
             Expr::Spilled(c) => write!(f, "{c}#"),
-            Expr::Between(a, b) if matches!(**b, Expr::Range(..)) => {
+            Expr::Between(a, b) if is_several(b) => {
                 write!(f, "{}:({b})", ExprDisplay(a, 8), b = ExprDisplay(b, 0))
             }
             Expr::Between(a, b) => write!(f, "{}:{}", ExprDisplay(a, 8), ExprDisplay(b, 8)),
@@ -756,6 +941,8 @@ enum Token {
     Text(String),
     Name(String),
     Quoted(String),
+    /// The name of a table and the two colons after it.
+    Table(TableName),
     Error(ErrorKind),
     Op(&'static str),
     Open,
@@ -780,7 +967,18 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
     };
     // The character at an index, or none past the end.
     let ch = |i: usize| chars.get(i).map_or('\0', |c| c.1);
+    // Up to where no name of a table starts.
+    let mut looked = if text.contains("::") { 0 } else { chars.len() };
     while let Some(&(at, c)) = chars.get(i) {
+        if i >= looked && !c.is_whitespace() {
+            let (table, end) = table_name(&chars, i);
+            if let Some(table) = table {
+                out.push((at, Token::Table(table)));
+                i = end;
+                continue;
+            }
+            looked = end;
+        }
         match c {
             c if c.is_whitespace() => i += 1,
             '0'..='9' | '.' => {
@@ -947,6 +1145,62 @@ fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
     Ok(out)
 }
 
+/// The name of a table that a text has at a character, with the two colons
+/// after it, and the character after them; without one, where to look for
+/// the next.
+fn table_name(chars: &[(usize, char)], start: usize) -> (Option<TableName>, usize) {
+    let ch = |i: usize| chars.get(i).map(|c| c.1);
+    // A name between quotes or not, and the character after it.
+    let name = |start: usize| -> (String, usize) {
+        let mut name = String::new();
+        let mut i = start;
+        if ch(i) != Some('\'') {
+            while let Some(c) = ch(i).filter(|c| c.is_alphanumeric() || " _.".contains(*c)) {
+                name.push(c);
+                i += 1;
+            }
+            return (name.trim_end().to_owned(), i);
+        }
+        i += 1;
+        while let Some(c) = ch(i) {
+            i += 1;
+            if c == '\'' {
+                if ch(i) != Some('\'') {
+                    break;
+                }
+                i += 1;
+            }
+            name.push(c);
+        }
+        while ch(i) == Some(' ') {
+            i += 1;
+        }
+        (name, i)
+    };
+    let colons = |i: usize| ch(i) == Some(':') && ch(i + 1) == Some(':');
+    let (first, end) = name(start);
+    if first.is_empty() || !colons(end) {
+        return (None, end.max(start + 1));
+    }
+    let mut after = end + 2;
+    while ch(after) == Some(' ') {
+        after += 1;
+    }
+    let (second, end) = name(after);
+    if second.is_empty() || !colons(end) {
+        let table = TableName {
+            sheet: None,
+            table: first,
+        };
+        return (Some(table), after);
+    }
+    let table = TableName {
+        sheet: Some(first),
+        table: second,
+    };
+    (Some(table), end + 2)
+}
+
 fn is_name_char(c: char) -> bool {
     c.is_alphanumeric() || c == '_' || c == '$' || c == '.'
 }
@@ -982,13 +1236,44 @@ fn gives_cells(expr: &Expr) -> bool {
             | Expr::Range(..)
             | Expr::Spilled(_)
             | Expr::Header(_)
+            | Expr::Lines(..)
+            | Expr::Of(..)
             | Expr::Name(_)
             | Expr::Call(..)
             | Expr::Error(_)
     )
 }
 
+/// The whole column that a word names, as `C` or `$C`.
+fn column(name: &str) -> Option<CellRef> {
+    let cell = CellRef::parse(&format!("{name}$1"))?;
+    let letters = name.strip_prefix('$').unwrap_or(name);
+    let is = letters.bytes().all(|b| b.is_ascii_alphabetic()) && cell.col < MAX_COLUMNS;
+    is.then_some(cell)
+}
+
+/// The whole row that a number names, or `$2`.
+fn row(index: u32, row_abs: bool) -> Option<CellRef> {
+    (1..=MAX_ROWS).contains(&index).then(|| CellRef {
+        col_abs: true,
+        row_abs,
+        ..CellRef::new(0, index - 1)
+    })
+}
+
+/// The row that a part beside `:` names: a number, or `$2`.
+fn row_of(expr: &Expr) -> Option<CellRef> {
+    match expr {
+        Expr::Number(n) if n.fract() == 0.0 && *n >= 1.0 && *n <= f64::from(MAX_ROWS) => {
+            row(*n as u32, false)
+        }
+        Expr::Lines(Axis::Rows, a, b) if a == b => Some(*a),
+        _ => None,
+    }
+}
+
 struct Parser<'a> {
+    text: &'a str,
     tokens: &'a [(usize, Token)],
     pos: usize,
     /// How deep the expression being read now is.
@@ -1008,6 +1293,56 @@ impl Parser<'_> {
         self.tokens
             .get(self.pos)
             .map_or_else(|| self.tokens.last().map_or(0, |t| t.0 + 1), |t| t.0)
+    }
+
+    /// The words that follow one, with a space between them, as in the name of
+    /// a header with no quotes: `Net price`, or `2006 Revenue`. Some cells
+    /// one after the other name nothing.
+    fn words(&mut self, first: &str) -> Option<String> {
+        let mut name = first.to_owned();
+        let mut end = self.pos;
+        let mut is_name = CellRef::parse(first).is_none() && first.parse::<f64>().is_err();
+        loop {
+            let next = self.tokens.get(end + 1).map(|t| &t.1);
+            let word = match self.tokens.get(end).map(|t| &t.1) {
+                Some(Token::Name(word)) if next != Some(&Token::Open) => word.clone(),
+                Some(Token::Quoted(word)) => word.clone(),
+                Some(Token::Number(_)) => {
+                    let from = self.tokens.get(end)?.0;
+                    let to = self.tokens.get(end + 1).map_or(self.text.len(), |t| t.0);
+                    self.text.get(from..to)?.trim_end().to_owned()
+                }
+                _ => break,
+            };
+            is_name |= CellRef::parse(&word).is_none() && word.parse::<f64>().is_err();
+            name.push(' ');
+            name.push_str(&word);
+            end += 1;
+        }
+        let found = is_name && end > self.pos;
+        if found {
+            self.pos = end;
+        }
+        found.then_some(name)
+    }
+
+    /// The cells of another table, after its name.
+    fn cells_of(&mut self, table: TableName) -> Result<Expr, ParseError> {
+        self.enter(NESTING_COST)?;
+        let part = match self.reference()? {
+            Expr::Number(n) => Expr::Header(formula_number(n)),
+            part => part,
+        };
+        self.depth -= NESTING_COST;
+        match part {
+            Expr::Cell(_)
+            | Expr::Range(..)
+            | Expr::Spilled(_)
+            | Expr::Header(_)
+            | Expr::Lines(..) => Ok(Expr::Of(Box::new(table), Box::new(part))),
+            Expr::Error(e) => Ok(Expr::Error(e)),
+            _ => Err(self.error("a cell must follow ::")),
+        }
     }
 
     fn error(&self, message: &str) -> ParseError {
@@ -1127,11 +1462,21 @@ impl Parser<'_> {
             let other = self.primary()?;
             e = match (e, other) {
                 (Expr::Cell(a), Expr::Cell(b)) => Expr::Range(a, b),
+                (Expr::Lines(Axis::Columns, a, _), Expr::Lines(Axis::Columns, b, _)) => {
+                    Expr::Lines(Axis::Columns, a, b)
+                }
+                (a, b) if let (Some(a), Some(b)) = (row_of(&a), row_of(&b)) => {
+                    Expr::Lines(Axis::Rows, a, b)
+                }
                 (a, b) if gives_cells(&a) && gives_cells(&b) => {
                     Expr::Between(Box::new(a), Box::new(b))
                 }
                 _ => return Err(self.error("a cell must be beside :")),
             };
+        }
+        // A file has a column alone as a range, `[.C:.C]`.
+        if matches!(&e, Expr::Lines(..)) && self.depth == depth {
+            self.enter(NESTING_COST)?;
         }
         self.depth = depth;
         Ok(e)
@@ -1197,8 +1542,9 @@ impl Parser<'_> {
             self.names.push(name.to_lowercase());
         }
         let mut calculation = self.arguments()?;
-        // A header before another argument would read back as a name.
-        if let [Expr::Header(_) | Expr::Name(_), _, ..] = calculation.as_slice() {
+        // A header or a column before another argument would read back as a
+        // name.
+        if let [Expr::Header(_) | Expr::Name(_) | Expr::Lines(..), _, ..] = calculation.as_slice() {
             return Err(self.error("one calculation stands after the names"));
         }
         if calculation.is_empty() && !args.is_empty() {
@@ -1258,10 +1604,17 @@ impl Parser<'_> {
         };
         self.pos += 1;
         match token {
-            Token::Number(n) => Ok(Expr::Number(n)),
+            Token::Number(n) => {
+                let (from, to) = (self.tokens.get(self.pos - 1), self.tokens.get(self.pos));
+                let to = to.map_or(self.text.len(), |t| t.0);
+                let text = from.and_then(|t| self.text.get(t.0..to));
+                let words = text.and_then(|text| self.words(text.trim_end()));
+                Ok(words.map_or(Expr::Number(n), Expr::Header))
+            }
             Token::Text(t) => Ok(Expr::Text(t)),
             Token::Quoted(q) if self.knows(&q) => Ok(Expr::Name(q)),
-            Token::Quoted(q) => Ok(Expr::Header(q)),
+            Token::Quoted(q) => Ok(Expr::Header(self.words(&q).unwrap_or(q))),
+            Token::Table(table) => self.cells_of(table),
             Token::OpenArray => self.array(),
             Token::Error(e) => Ok(Expr::Error(e)),
             Token::Open => {
@@ -1306,12 +1659,22 @@ impl Parser<'_> {
                 if self.knows(&name) {
                     return Ok(Expr::Name(name));
                 }
+                if let Some(words) = self.words(&name) {
+                    return Ok(Expr::Header(words));
+                }
                 if let Some(cell) = CellRef::parse(&name) {
                     return Ok(if self.takes(&Token::Op("#")) {
                         Expr::Spilled(cell)
                     } else {
                         Expr::Cell(cell)
                     });
+                }
+                if let Some(cell) = column(&name) {
+                    return Ok(Expr::Lines(Axis::Columns, cell, cell));
+                }
+                let index = name.strip_prefix('$').and_then(|n| n.parse().ok());
+                if let Some(cell) = index.and_then(|index| row(index, true)) {
+                    return Ok(Expr::Lines(Axis::Rows, cell, cell));
                 }
                 Ok(truth(&name).map_or(Expr::Header(name), Expr::Bool))
             }
@@ -1339,8 +1702,9 @@ mod tests {
         assert_eq!(round_trip("=A1&\"x\"\"y\""), "=A1&\"x\"\"y\"");
         assert_eq!(round_trip("=-A1^2"), "=-A1^2");
         assert_eq!(round_trip("=50%"), "=50%");
-        assert_eq!(round_trip("=SUM('Total 2006')"), "=SUM('Total 2006')");
-        assert_eq!(round_trip("=SUM(Vendas)"), "=SUM('Vendas')");
+        assert_eq!(round_trip("=SUM('Total 2006')"), "=SUM(Total 2006)");
+        assert_eq!(round_trip("=SUM('Net/Gross')"), "=SUM('Net/Gross')");
+        assert_eq!(round_trip("=SUM(Vendas)"), "=SUM(Vendas)");
         assert_eq!(round_trip("=A1<>B1"), "=A1<>B1");
         assert_eq!(round_trip("=1-(2-3)"), "=1-(2-3)");
         assert!(Formula::parse("=SUM(1,").is_err());
@@ -1513,9 +1877,6 @@ mod tests {
             fn random(&self) -> f64 {
                 0.5
             }
-            fn header(&self, _: &str) -> Option<(CellRef, CellRef)> {
-                None
-            }
         }
         // The largest of each form that is read.
         let largest = |form: &dyn Fn(usize) -> String| {
@@ -1548,5 +1909,90 @@ mod tests {
         // them, is read (review of the pull request of RV batch 2).
         let sum = format!("=A1{}", "+A1".repeat(999));
         assert!(Formula::parse(&sum).is_ok());
+    }
+
+    /// T108 (T108-references AC-1, AC-4, AC-6): how a formula names whole
+    /// rows and columns, crossings, and the cells of other tables.
+    #[test]
+    fn t108_formulas_name_lines_crossings_and_other_tables() {
+        for (text, read) in [
+            ("=SUM(C)", "=SUM(C)"),
+            ("=SUM(b:$c)", "=SUM(B:$C)"),
+            ("=SUM(1:1)", "=SUM(1:1)"),
+            ("=SUM($2:6)", "=SUM($2:6)"),
+            ("=2006 Revenue*2", "=2006 Revenue*2"),
+            ("=SUM(Net price)", "=SUM(Net price)"),
+            ("='2006' 'Class Enrollment'", "=2006 Class Enrollment"),
+            ("=Table 2::B5", "=Table 2::B5"),
+            ("=table 2 :: $B$5:C6+1", "=table 2::$B$5:C6+1"),
+            ("=SUM(Sheet 2::Table 2::C)", "=SUM(Sheet 2::Table 2::C)"),
+            ("=Table 2::2:6", "=Table 2::2:6"),
+            (
+                "=Sheet 2::Table 2::2006 Class Enrollment",
+                "=Sheet 2::Table 2::2006 Class Enrollment",
+            ),
+            (
+                "='R&D ''26'::'Total: all'::A1",
+                "='R&D ''26'::'Total: all'::A1",
+            ),
+            ("=1+'Table 2'::A1#", "=1+Table 2::A1#"),
+            ("=Plan 1::A1&\"x::y\"", "=Plan 1::A1&\"x::y\""),
+            (
+                "=IF(A1,Table 1::A1,Table 2::2006)",
+                "=IF(A1,Table 1::A1,Table 2::'2006')",
+            ),
+            // A header that a sign and a digit would make a number (found by
+            // the fuzz test).
+            ("=D(Net price:11E+.1;1)", "=D(Net price:'11E'+0.1,1)"),
+        ] {
+            let formula = Formula::parse(text).unwrap_or_else(|e| panic!("{text}: {e:?}"));
+            assert_eq!(formula.to_string(), read, "{text}");
+            assert_eq!(Formula::parse(read).as_ref(), Ok(&formula), "{read}");
+        }
+        for text in [
+            "=Table 2::",
+            "=Table 2::SUM(A1)",
+            "=::A1",
+            "=A::B::C::D1",
+            "=A1 B2",
+            "=1 2",
+        ] {
+            assert!(Formula::parse(text).is_err(), "{text}");
+        }
+    }
+
+    /// T108 (T108-references AC-1, AC-13): they move with their table, and
+    /// those of another table with the other one.
+    #[test]
+    fn t108_lines_and_other_tables_move() {
+        let of = |text: &str| Formula::parse(text).unwrap();
+        let formula = of("=SUM(B:$C)+SUM(2:$3)+Table 2::B2+B2");
+        assert_eq!(
+            formula.moved(1, 1).to_string(),
+            "=SUM(C:$C)+SUM(3:$3)+Table 2::C3+C3"
+        );
+        assert_eq!(
+            formula.moved(0, -2).to_string(),
+            "=SUM(B:$C)+SUM(#REF!)+#REF!+#REF!"
+        );
+        assert_eq!(
+            formula.shifted(Axis::Columns, 1, 2).to_string(),
+            "=SUM(D:$E)+SUM(2:$3)+Table 2::B2+D2"
+        );
+        assert_eq!(
+            formula.shifted(Axis::Rows, 1, -1).to_string(),
+            "=SUM(B:$C)+SUM(2:$2)+Table 2::B2+#REF!"
+        );
+        let other = |name: &TableName| name.table == "Table 2";
+        let changed = |formula: &Formula| formula.shifted(Axis::Rows, 1, -1);
+        assert_eq!(
+            formula.changed_in(&other, &changed).to_string(),
+            "=SUM(B:$C)+SUM(2:$3)+#REF!+B2"
+        );
+        let changed = |formula: &Formula| formula.shifted(Axis::Rows, 0, 1);
+        assert_eq!(
+            formula.changed_in(&other, &changed).to_string(),
+            "=SUM(B:$C)+SUM(2:$3)+Table 2::B3+B2"
+        );
     }
 }

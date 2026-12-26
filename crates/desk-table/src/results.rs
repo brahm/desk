@@ -8,13 +8,11 @@ use desk_formula::{BinaryOp, CellRef, Expr, UnaryOp};
 
 use crate::format::{Format, Negative};
 
-/// What a formula reads of its table to know the format of its result.
+/// What a formula reads of the tables to know the format of its result.
 pub(crate) trait Formats {
     /// How a cell with a number, a date or a duration shows, when its
     /// format is one of [`rank`]; none for a cell with anything else.
     fn at(&self, cell: CellRef) -> Option<Option<Format>>;
-    /// The cells that a header names.
-    fn header(&self, name: &str) -> Option<(CellRef, CellRef)>;
 }
 
 /// The functions whose result is of the kind of the values they take.
@@ -104,10 +102,6 @@ pub(crate) fn format_of(expr: &Expr, table: &impl Formats) -> Option<Format> {
     match expr {
         Expr::Cell(at) | Expr::Spilled(at) => of_range(*at, *at, table),
         Expr::Range(a, b) => of_range(*a, *b, table),
-        Expr::Header(name) => {
-            let (a, b) = table.header(name)?;
-            of_range(a, b, table)
-        }
         Expr::List(parts) => sum(parts.iter().map(of)),
         Expr::Unary(UnaryOp::Percent, _) => Some(Format::Percent {
             decimals: None,

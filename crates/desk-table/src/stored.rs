@@ -182,6 +182,7 @@ fn table_of<T: CellText>(read: Read<T>) -> Option<Table<T>> {
         merges,
         style: read.style,
         follows: None,
+        changes: crate::table::Changes::default(),
         options: read.options,
     };
     if !read.lines_in_look {

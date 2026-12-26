@@ -254,7 +254,11 @@ pub(crate) fn export_table(
     styles: &mut dyn TableStyles,
     document: &Document,
 ) -> odf::Table {
-    let values = table.values(desk_table::now(), locale);
+    let values = document.table_values(table, desk_table::now(), locale);
+    let mut cells_of = document.formula_cells(table);
+    // Where the tables are in the sheets of the file.
+    let places =
+        (document.is_spreadsheet() && table.has_links()).then(|| super::sheets::places(document));
     let mut track = super::Track::new(document);
     let slides = document.is_presentation();
     let follows = (table.follows)
@@ -407,7 +411,11 @@ pub(crate) fn export_table(
                 } else {
                     parsed
                 };
-                out_cell.formula = Some(parsed.to_odf());
+                let mut read = cells_of.of(&parsed);
+                if let Some(places) = &places {
+                    read = super::sheets::in_sheets(&read, places);
+                }
+                out_cell.formula = Some(read.to_odf());
             }
             use desk_formula::Value;
             let written = table.format(&values, r, c);

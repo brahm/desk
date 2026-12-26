@@ -1003,7 +1003,7 @@ NS-0947	Functions: Reference	INTERSECT.RANGES	-	In	NFOR-16 T106	mapped	C4	desk-f
 NS-0948	Functions: Reference	LOOKUP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0949	Functions: Reference	MATCH	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0950	Functions: Reference	OFFSET	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
-NS-0951	Functions: Reference	REFERENCE.NAME	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	differs	test	B-336	Without the name of the sheet, which comes with the references between tables
+NS-0951	Functions: Reference	REFERENCE.NAME	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/references.rs	same	test	-	T108-references AC-11: with the name of the table and of the sheet when it is asked for them
 NS-0952	Functions: Reference	ROW	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0953	Functions: Reference	ROWS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0954	Functions: Reference	SORT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-

@@ -563,6 +563,13 @@ impl TextEditor {
         }
     }
 
+    /// The values of the cells of a table of the document, with its formulas
+    /// computed.
+    pub(super) fn table_values(&self, table: &Table) -> Arc<desk_model::table::Values> {
+        let document = self.document();
+        document.table_values(table, desk_model::table::now(), &document.locale())
+    }
+
     /// The size a table takes on the page, in points.
     pub(super) fn table_size(&self, table: &Table) -> (f64, f64) {
         size_in(&self.document(), table)
@@ -888,7 +895,7 @@ impl TextEditor {
     pub(super) fn describe_table_or_chart(&self) {
         let cells = self.selected_cells().zip(self.table_areas(false));
         let text = if let Some((cells, (table, areas))) = cells {
-            let values = table.values(desk_model::table::now(), &self.locale());
+            let values = self.table_values(&table);
             let (r, c) = cells.focus;
             let name = cell_name(r, c);
             let format = &table.cell(r, c).format;
@@ -1384,6 +1391,7 @@ impl TextEditor {
             .map(|(t, _)| t.source_text(r, c, &locale))
             .unwrap_or_default();
         if before != text {
+            let text = self.document().typed_formula(id, &text);
             self.change_table("Typing", |table, _| {
                 table.type_text(r, c, &text, &locale);
                 table.cell_mut(r, c).link = typed_link(&text);
@@ -1469,7 +1477,7 @@ impl TextEditor {
     pub fn cells_text(&self) -> Option<String> {
         let (table, areas) = self.table_areas(false)?;
         self.selected_cells()?;
-        let values = table.values(desk_model::table::now(), &self.locale());
+        let values = self.table_values(&table);
         Some(table.areas_text(&areas, &values, &self.locale()))
     }
 

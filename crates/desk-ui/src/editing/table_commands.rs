@@ -98,17 +98,15 @@ impl TextEditor {
 
     /// Sorts the body rows by the column of the cell selected (TAB-15).
     pub fn sort_rows(&self, ascending: bool) {
-        let locale = self.locale();
+        self.leave_cell_for_change();
+        let Some((table, _)) = self.table_selection() else {
+            return;
+        };
+        let values = self.table_values(&table);
         self.rearrange_table("Sort", |table, cells| {
             let area = cells.area(table);
             let rows = (area.rows > 1).then(|| (area.row, area.row_end()));
-            table.sort(
-                cells.focus.1,
-                ascending,
-                rows,
-                desk_model::table::now(),
-                &locale,
-            );
+            table.sort(cells.focus.1, ascending, rows, &values);
         });
     }
 
@@ -430,7 +428,7 @@ impl TextEditor {
         let Some(((table, _), cells)) = self.table_selection().zip(self.selected_cells()) else {
             return;
         };
-        let values = table.values(desk_model::table::now(), &self.locale());
+        let values = self.table_values(&table);
         let Some(focus) = table.end_value(cells.focus, step, &values) else {
             return;
         };

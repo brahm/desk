@@ -10,20 +10,35 @@ use std::ops::Range;
 use std::rc::Rc;
 
 use crate::functions;
-use crate::parse::{Axis, BinaryOp, CellRef, Expr, Formula, NESTING_COST, OPERATOR_COST, UnaryOp};
+use crate::parse::{
+    Axis, BinaryOp, CellRef, Expr, Formula, NESTING_COST, OPERATOR_COST, TableName, UnaryOp,
+};
 use crate::value::{ErrorKind, Kind, Value};
 
-/// What a formula reads: the values of the cells of its table.
+/// How many columns each table takes in what a [`Context`] gives: the cells
+/// of one table stand in the first ones, and those of each other table in as
+/// many after, so that a cell of any table is a [`CellRef`].
+pub const TABLE_COLUMNS: u32 = 1 << 16;
+
+/// Where the columns start of the table that a column is of.
+pub const fn table_start(col: u32) -> u32 {
+    col - col % TABLE_COLUMNS
+}
+
+/// What a formula reads: the values of the cells of its table, and of the
+/// others that it names.
 pub trait Context {
     /// The value of a cell; [`Value::Empty`] outside the table. A formula
     /// cell gives its result, and a cell whose formula depends on itself
     /// gives [`ErrorKind::Circular`].
     fn cell(&self, at: CellRef) -> &Value;
 
-    /// The cells that a header names: the body cells of the column under
-    /// a header of a header row, or of the row beside a header of a
-    /// header column; none when no header has that text (TAB-12).
-    fn header(&self, name: &str) -> Option<(CellRef, CellRef)>;
+    /// A formula with the cells that its headers, its whole rows and columns
+    /// and the names of other tables stand for, where [`Context::cell`] has
+    /// them; [`evaluate`] takes one that is so already.
+    fn bound(&self, formula: &Formula) -> Formula {
+        formula.clone()
+    }
 
     /// The date and time now, in days from 30 December 1899, for TODAY
     /// and NOW.
@@ -111,13 +126,14 @@ pub trait Context {
         None
     }
 
-    /// The rows that are neither headers nor footers.
-    fn body_rows(&self) -> Range<u32> {
+    /// The rows that are neither headers nor footers in the table that a
+    /// column is of.
+    fn body_rows(&self, _col: u32) -> Range<u32> {
         0..u32::MAX
     }
 
-    /// The columns that are no headers.
-    fn body_cols(&self) -> Range<u32> {
+    /// The columns that are no headers in the table that a column is of.
+    fn body_cols(&self, _col: u32) -> Range<u32> {
         0..u32::MAX
     }
 
@@ -148,15 +164,18 @@ pub trait Context {
         None
     }
 
-    /// The names of the headers over a column or beside a row that name
-    /// its cells, from the nearest to them.
-    fn header_names(&self, _axis: Axis, _index: u32) -> Vec<String> {
+    /// The names of the headers over the column of a cell or beside its row,
+    /// from the nearest to it.
+    fn header_names(&self, _axis: Axis, _at: CellRef) -> Vec<String> {
         Vec::new()
     }
 
-    /// The name of the table.
-    fn table_name(&self) -> String {
-        String::new()
+    /// The name of the table that a column is of, and of its sheet.
+    fn table_name(&self, _col: u32) -> TableName {
+        TableName {
+            sheet: None,
+            table: String::new(),
+        }
     }
 
     /// Makes the cell whose formula is computed a link to an address.
@@ -297,8 +316,10 @@ impl Area {
             true => Some(first),
             false => (first..=last).contains(&at).then_some(at),
         };
+        // The formula may be in another table.
+        let col = table_start(self.first.1) + cell.col % TABLE_COLUMNS;
         let row = one(self.first.0, self.last.0, cell.row)?;
-        let col = one(self.first.1, self.last.1, cell.col)?;
+        let col = one(self.first.1, self.last.1, col)?;
         Some(CellRef::new(col, row))
     }
 
@@ -308,6 +329,11 @@ impl Area {
             (self.last.0 - self.first.0) as usize + 1,
             (self.last.1 - self.first.1) as usize + 1,
         )
+    }
+
+    /// Whether all of its cells are of one table.
+    fn is_of_one_table(&self) -> bool {
+        table_start(self.first.1) == table_start(self.last.1)
     }
 
     pub(crate) fn len(&self) -> u64 {
@@ -754,10 +780,9 @@ impl<'a> Eval<'a> {
         let area = match expr {
             Expr::Range(a, b) => Area::between(*a, *b),
             Expr::Cell(c) => Area::between(*c, *c),
-            Expr::Header(name) => match self.context.header(name) {
-                Some((a, b)) => Area::between(a, b),
-                None => return Some(Err(ErrorKind::Name)),
-            },
+            // What [`Context::bound`] found no cells for.
+            Expr::Header(_) => return Some(Err(ErrorKind::Name)),
+            Expr::Lines(..) | Expr::Of(..) => return Some(Err(ErrorKind::Reference)),
             Expr::Spilled(c) => {
                 let Some((rows, cols)) = self.context.filled(*c) else {
                     return Some(Err(ErrorKind::Reference));
@@ -783,7 +808,7 @@ impl<'a> Eval<'a> {
             _ => return None,
         };
         // A range larger than any table is a mistake; keep it bounded.
-        Some(if area.len() > MAX_RANGE {
+        Some(if area.len() > MAX_RANGE || !area.is_of_one_table() {
             Err(ErrorKind::Reference)
         } else {
             Ok(area)
@@ -945,6 +970,8 @@ impl<'a> Eval<'a> {
             },
             Expr::Range(..)
             | Expr::Header(_)
+            | Expr::Lines(..)
+            | Expr::Of(..)
             | Expr::Spilled(_)
             | Expr::Between(..)
             | Expr::Cell(_) => match self.area(expr) {
@@ -1399,9 +1426,6 @@ pub(crate) mod tests {
         fn cell(&self, _: CellRef) -> &Value {
             &Value::Empty
         }
-        fn header(&self, _: &str) -> Option<(CellRef, CellRef)> {
-            None
-        }
         fn random(&self) -> f64 {
             0.5
         }
@@ -1441,8 +1465,11 @@ pub(crate) mod tests {
         fn random(&self) -> f64 {
             0.5
         }
-        fn header(&self, name: &str) -> Option<(CellRef, CellRef)> {
-            self.headers.get(name).copied()
+        fn bound(&self, formula: &Formula) -> Formula {
+            formula.map_references(&mut |_, part| match part {
+                Expr::Header(name) => self.headers.get(name).map(|(a, b)| Expr::Range(*a, *b)),
+                _ => None,
+            })
         }
         fn now(&self) -> f64 {
             45_000.5
@@ -1450,7 +1477,7 @@ pub(crate) mod tests {
     }
 
     pub(crate) fn run(sheet: &Sheet, text: &str) -> Value {
-        evaluate(&Formula::parse(text).unwrap(), sheet)
+        evaluate(&sheet.bound(&Formula::parse(text).unwrap()), sheet)
             .first()
             .clone()
     }

@@ -2272,6 +2272,69 @@ fn t107_a_formula_makes_a_link_on_every_surface() {
     });
 }
 
+/// T108 (T108-references AC-5, AC-13, AC-14): a formula reads another table,
+/// shows what changes there, and follows the names of both.
+#[test]
+fn t108_a_formula_reads_another_table_on_every_surface() {
+    use gtk::prelude::GtkWindowExt;
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            // The field of a formula opens only in a window.
+            let window = gtk::Window::builder().child(editor.view.widget()).build();
+            window.present();
+            editor.insert_table();
+            let prices = last(editor);
+            editor.insert_table();
+            let total = last(editor);
+            let named = |id| editor.table_of(id).unwrap().name.clone();
+            assert_ne!(named(prices), named(total), "on a {surface}");
+            let write = |id, cells: &[(u32, u32, &str)]| {
+                select_cells(editor, id, (1, 1), (1, 1));
+                editor.change_table("Typing", |table, _| {
+                    let locale = desk_model::table::Locale::en_us();
+                    for (row, col, text) in cells {
+                        table.type_text(*row, *col, text, &locale);
+                    }
+                });
+            };
+            write(prices, &[(0, 2, "Price"), (1, 2, "4"), (2, 2, "5")]);
+            select_cells(editor, total, (1, 1), (1, 1));
+            editor.edit_cell(Some("="));
+            // Only the other table has the header.
+            assert!(editor.insert_in_cell("sum(price)"), "on a {surface}");
+            editor.close_cell_editor(true);
+            let formula = || {
+                let table = editor.table_of(total).unwrap();
+                table.source_text(1, 1, &editor.locale())
+            };
+            let shown = || {
+                let state = editor.state.borrow();
+                let (_, placed) = super::objects::find(&state.layout, total).unwrap();
+                let layout = placed.table.as_ref().unwrap();
+                let at = |c: &&std::sync::Arc<desk_layout::CellLayout>| (c.row, c.col) == (1, 1);
+                let drawn = layout.cells.iter().find(at).unwrap().lines[0]
+                    .line
+                    .range
+                    .len();
+                drop(state);
+                let table = editor.table_of(total).unwrap();
+                let values = editor.table_values(&table);
+                (table.shown(&values, 1, 1, &editor.locale()).text, drawn)
+            };
+            let name = named(prices);
+            assert_eq!(formula(), format!("=SUM({name}::Price)"), "on a {surface}");
+            assert_eq!(shown(), ("9".to_owned(), 1), "on a {surface}");
+            write(prices, &[(1, 2, "4000"), (0, 2, "Cost")]);
+            assert_eq!(shown(), ("4005".to_owned(), 4), "on a {surface}");
+            assert_eq!(formula(), format!("=SUM({name}::Cost)"), "on a {surface}");
+            editor.undo();
+            assert_eq!(formula(), format!("=SUM({name}::Price)"), "on a {surface}");
+            assert_eq!(shown(), ("9".to_owned(), 1), "on a {surface}");
+            window.destroy();
+        });
+    });
+}
+
 /// T093 (B-169 AC-15 to AC-17): the links of the cells of a table.
 #[test]
 fn t093_cells_link_on_every_surface() {

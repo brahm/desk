@@ -159,7 +159,7 @@ impl TextEditor {
     pub fn column_title(&self) -> Option<String> {
         let (table, area) = self.table_selection()?;
         let locale = self.locale();
-        let values = table.values(desk_model::table::now(), &locale);
+        let values = self.table_values(&table);
         let shown = if table.body_start() > 0 {
             table.shown(&values, 0, area.col, &locale).text
         } else {

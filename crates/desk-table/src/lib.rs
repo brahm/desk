@@ -13,6 +13,7 @@
 //! [`CellText`] trait, so that this crate does not depend on the document
 //! model, which holds tables.
 
+mod book;
 mod cell;
 mod clock;
 mod conditional;
@@ -35,6 +36,7 @@ mod stored;
 mod table;
 mod words;
 
+pub use book::{Book, BookTable, Names};
 pub use cell::{Cell, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
 pub use conditional::{
@@ -42,7 +44,7 @@ pub use conditional::{
 };
 pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};
-pub use eval::{Values, WorkScope, header_range, share_work};
+pub use eval::{Values, WorkScope, share_work};
 pub use fill::{Fill as CellFill, Gradient, GradientStop, ImageFill};
 pub use format::{
     Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
@@ -56,9 +58,11 @@ pub use ops::{FillDirection, Split, TableKind};
 pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};
 pub use picture::{Picture, PictureFormat, file_name, is_heif, is_svg};
 pub use table::{
-    Area, LastCellTab, MAX_CELLS, MAX_HEADERS, MAX_INSET, Region, Table, TableError, TableOptions,
-    TableStyle,
+    Area, LastCellTab, LineChange, MAX_CELLS, MAX_HEADERS, MAX_INSET, Region, Table, TableError,
+    TableOptions, TableStyle,
 };
 pub use words::{WORDS, Words, of_tag, words_of};
 
-pub use desk_formula::{CellRef, ErrorKind, FUNCTIONS, Formula, FunctionInfo, Value};
+pub use desk_formula::{
+    Axis, CellRef, ErrorKind, Expr, FUNCTIONS, Formula, FunctionInfo, TableName, Value,
+};
