@@ -200,6 +200,14 @@ writer/14, tables/19 and slides/14):
 - AC-51. Set as Default Text Box Appearance is on while the text of a box or of
   a shape is edited, takes the look and the text of that object, and leaves the
   cursor where it was.
+- AC-52. A drag of a sample moves it before or after another, and Alt with the
+  left or the right arrow moves the one with the focus by a place. The file
+  keeps the order. The default of the kind stays the same.
+- AC-53. Create Style from Image, in the menu of a style of a shape or a text
+  box, makes a style like it with the colors of an image, the last of the
+  samples. An image dropped on the sample does the same. The color most seen
+  fills it, and the next one is that of its line. A style with a line alone
+  gives the first color to the line. The object selected stays as it is.
 
 ## Out of this item
 
@@ -219,11 +227,11 @@ writer/14, tables/19 and slides/14):
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39 and AC-42 to AC-51, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  to AC-39 and AC-42 to AC-53, and on a page for AC-12, AC-17, AC-18 and AC-29 to
   AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
-- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47 and AC-48, and the corpus files of
+- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48 and AC-52, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 

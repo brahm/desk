@@ -430,8 +430,8 @@ impl GalleryGroup {
     }
 }
 
-/// The place of an image dropped on the row at `on`, before it or after.
-fn dropped_at(from: usize, on: usize, after: bool) -> usize {
+/// The place of an item dropped on the one at `on`, before it or after.
+pub(crate) fn dropped_at(from: usize, on: usize, after: bool) -> usize {
     let before = on + usize::from(after);
     if before > from { before - 1 } else { before }
 }

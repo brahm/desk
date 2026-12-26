@@ -4890,6 +4890,8 @@ fn b300_the_text_of_an_object_style_is_kept() {
             let style =
                 edit.add_object_style(ObjectStyleKind::Shape, "Note", object.style, text)?;
             edit.apply_object_look(&[set, other], style)?;
+            // The first of its samples.
+            edit.move_object_style(style, 0)?;
             Ok([set, other])
         })
         .unwrap()
@@ -4905,6 +4907,8 @@ fn b300_the_text_of_an_object_style_is_kept() {
     let (mut wanted, found) = (style(&document), style(&read));
     wanted.paragraph_style = Some(read.styles().default_paragraph());
     assert_eq!(found, wanted);
+    let first = read.object_styles().of_kind(ObjectStyleKind::Shape).next();
+    assert_eq!(first.map(|s| &*s.name), Some("Note"));
     // The one set as the style is as the style still, and the other keeps
     // its own text, with nothing of the style showing through.
     let objects: Vec<&Object> = read.objects().iter().collect();

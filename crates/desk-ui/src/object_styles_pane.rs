@@ -12,15 +12,16 @@
 //! the Inspector, the keyboard and the command search do the same.
 
 use crate::commands;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
 use desk_model::ObjectStyle;
-use gtk::{gdk, gio};
+use gtk::{gdk, gio, glib};
 
 use crate::editing::ObjectStylesInfo;
-use crate::formatting::labelled;
+use crate::formatting::{EditorOf, labelled};
+use crate::gallery_pane::dropped_at;
 use crate::i18n::{n_, tr};
 use crate::inspector::Context;
 use crate::rows;
@@ -83,6 +84,9 @@ pub fn commands_menu() -> gio::Menu {
     menu
 }
 
+/// What a drag of a sample says before the number of its place.
+const DRAGGED: &str = "desk-object-style:";
+
 /// How many styles a page shows, in one line.
 const PAGE: usize = 6;
 
@@ -90,18 +94,23 @@ const PAGE: usize = 6;
 /// and after them the button that makes a style. There are two pages at
 /// least, as in iWork.
 pub struct StylePicker {
+    editor: EditorOf,
     root: gtk::Box,
     pages: adw::Carousel,
     /// The styles shown, to make the previews again only when they change,
     /// and that of the object, whose page shows.
     shown: RefCell<(Vec<ObjectStyle>, Option<desk_model::StyleId>)>,
+    /// The style just moved, whose sample keeps the focus.
+    moved: Cell<Option<desk_model::StyleId>>,
 }
 
 impl StylePicker {
-    pub fn new() -> Rc<Self> {
+    pub fn new(editor: EditorOf) -> Rc<Self> {
         let pages = adw::Carousel::builder()
             // The wheel scrolls the pane that the pages are in.
             .allow_scroll_wheel(false)
+            // A drag moves a sample.
+            .allow_mouse_drag(false)
             .build();
         let dots = adw::CarouselIndicatorDots::builder()
             .carousel(&pages)
@@ -132,9 +141,11 @@ impl StylePicker {
         root.append(&dots);
         root.add_controller(look_alone());
         Rc::new(Self {
+            editor,
             root,
             pages,
             shown: RefCell::default(),
+            moved: Cell::default(),
         })
     }
 
@@ -143,8 +154,9 @@ impl StylePicker {
     }
 
     /// Shows the styles of the kind of the selected object, at the page of
-    /// its own style when that or the styles are others.
-    pub fn show(&self, info: &ObjectStylesInfo) {
+    /// its own style when that or the styles are others, or at that of a
+    /// style just moved or made.
+    pub fn show(self: &Rc<Self>, info: &ObjectStylesInfo) {
         let now = (info.styles.clone(), info.current);
         let old = self.shown.replace(now);
         if old.0 != info.styles {
@@ -152,20 +164,32 @@ impl StylePicker {
         } else if old.1 == info.current {
             return;
         }
-        let own = info.styles.iter().position(|s| Some(s.id) == info.current);
-        let page = self.pages.nth_page((own.unwrap_or(0) / PAGE) as u32);
+        let moved = self.moved.take();
+        let made = match info.styles.strip_prefix(old.0.as_slice()) {
+            Some([made]) => Some(made.id),
+            _ => None,
+        };
+        let style = moved.or(made).or(info.current);
+        let place = info.styles.iter().position(|s| Some(s.id) == style);
+        let place = place.unwrap_or(0);
+        let page = self.pages.nth_page((place / PAGE) as u32);
         // Once the pages have their sizes.
         let pages = self.pages.downgrade();
-        gtk::glib::idle_add_local_once(move || {
+        glib::idle_add_local_once(move || {
             if let Some(pages) = pages.upgrade()
                 && page.parent().is_some()
             {
                 pages.scroll_to(&page, false);
+                let samples = page.downcast::<gtk::Grid>().ok();
+                let sample = samples.and_then(|s| s.child_at((place % PAGE) as i32, 0));
+                if let (Some(_), Some(sample)) = (moved, sample) {
+                    sample.grab_focus();
+                }
             }
         });
     }
 
-    fn make_pages(&self, info: &ObjectStylesInfo) {
+    fn make_pages(self: &Rc<Self>, info: &ObjectStylesInfo) {
         while self.pages.n_pages() > 0 {
             self.pages.remove(&self.pages.nth_page(0));
         }
@@ -179,7 +203,8 @@ impl StylePicker {
         let places: Vec<gtk::Widget> = info
             .styles
             .iter()
-            .map(|style| preview(style).upcast())
+            .enumerate()
+            .map(|(place, style)| self.sample(place, style).upcast())
             .chain(std::iter::once(add.upcast()))
             .collect();
         for places in places.chunks(PAGE) {
@@ -187,6 +212,87 @@ impl StylePicker {
         }
         if self.pages.n_pages() < 2 {
             self.add_page(&[]);
+        }
+    }
+
+    /// The sample of a style at a place, which a drag, or Alt with an arrow,
+    /// moves to the place of another, and which takes an image dropped on it
+    /// as Create Style from Image does (B-300).
+    fn sample(self: &Rc<Self>, place: usize, style: &ObjectStyle) -> gtk::ToggleButton {
+        let button = preview(style);
+        let id = style.id;
+        let keys = gtk::ShortcutController::new();
+        for (key, step) in [("<Alt>Left", -1), ("<Alt>Right", 1)] {
+            let weak = Rc::downgrade(self);
+            let trigger = gtk::ShortcutTrigger::parse_string(key);
+            let action = gtk::CallbackAction::new(move |button, _| {
+                let back = button.direction() == gtk::TextDirection::Rtl;
+                let to = place.checked_add_signed(if back { -step } else { step });
+                if let (Some(this), Some(to)) = (weak.upgrade(), to) {
+                    this.move_style(id, to);
+                }
+                glib::Propagation::Stop
+            });
+            keys.add_shortcut(gtk::Shortcut::new(trigger, Some(action)));
+        }
+        button.add_controller(keys);
+        let drag = gtk::DragSource::builder()
+            .actions(gdk::DragAction::MOVE)
+            .build();
+        drag.connect_prepare(move |drag, x, y| {
+            let button = drag.widget()?;
+            let icon = gtk::WidgetPaintable::new(Some(&button));
+            drag.set_icon(Some(&icon), x as i32, y as i32);
+            let named = format!("{DRAGGED}{place}");
+            Some(gdk::ContentProvider::for_value(&named.to_value()))
+        });
+        button.add_controller(drag);
+        let drop = gtk::DropTarget::new(glib::Type::STRING, gdk::DragAction::MOVE);
+        let weak = Rc::downgrade(self);
+        drop.connect_drop(move |drop, value, x, _| {
+            let (Some(this), Some(button)) = (weak.upgrade(), drop.widget()) else {
+                return false;
+            };
+            let count = this.shown.borrow().0.len();
+            let from = crate::formatting::dragged_index(drop, value, DRAGGED, count);
+            let Some(from) = from else { return false };
+            let right = x > f64::from(button.width()) / 2.0;
+            let after = right != (button.direction() == gtk::TextDirection::Rtl);
+            let moved = this.shown.borrow().0.get(from).map(|style| style.id);
+            // Once the drag has ended, as the samples are made again.
+            glib::idle_add_local_once(move || {
+                if let Some(moved) = moved {
+                    this.move_style(moved, dropped_at(from, place, after));
+                }
+            });
+            true
+        });
+        button.add_controller(drop);
+        if style.kind.has_text() {
+            let drop = gtk::DropTarget::new(gdk::FileList::static_type(), gdk::DragAction::COPY);
+            let weak = Rc::downgrade(self);
+            drop.connect_drop(move |_, value, _, _| {
+                let editor = weak.upgrade().and_then(|this| (this.editor)());
+                let (Some(editor), Ok(files)) = (editor, value.get::<gdk::FileList>()) else {
+                    return false;
+                };
+                let picture = files
+                    .files()
+                    .first()
+                    .and_then(crate::bullet_pictures::document_picture_from_file);
+                picture.is_some_and(|picture| editor.new_style_from_image(id, &picture))
+            });
+            button.add_controller(drop);
+        }
+        button
+    }
+
+    /// Moves a style to a place among the samples.
+    fn move_style(&self, id: desk_model::StyleId, to: usize) {
+        let other = self.shown.borrow().0.get(to).is_some_and(|s| s.id != id);
+        if other && let Some(editor) = (self.editor)() {
+            self.moved.set(Some(id));
+            editor.move_object_style(id, to);
         }
     }
 
@@ -218,8 +324,8 @@ impl StylePicker {
 }
 
 /// The menu of a style: the commands on it, whichever style the object
-/// has (PXV-48), with the one that leaves the text as it is for the styles
-/// that set it (B-300).
+/// has (PXV-48), with those of the styles that fill and set text (B-300):
+/// the look alone, and a style with the colors of an image.
 pub(crate) fn one_style_menu(style: &str, sets_text: bool) -> gio::Menu {
     let menu = gio::Menu::new();
     let add = |label: String, action: &str| {
@@ -233,6 +339,9 @@ pub(crate) fn one_style_menu(style: &str, sets_text: bool) -> gio::Menu {
         tr("Re_define Style from Selection"),
         "redefine-one-object-style",
     );
+    if sets_text {
+        add(tr("Create Style from _Image…"), "object-style-from-image");
+    }
     add(tr("_Rename Style…"), "rename-one-object-style");
     add(tr("De_lete Style"), "delete-one-object-style");
     menu
@@ -299,8 +408,8 @@ pub struct StylesGroup {
 }
 
 impl StylesGroup {
-    pub fn new() -> Rc<Self> {
-        let picker = StylePicker::new();
+    pub fn new(editor: EditorOf) -> Rc<Self> {
+        let picker = StylePicker::new(editor);
         let more = gtk::MenuButton::builder()
             .icon_name("view-more-symbolic")
             .menu_model(&commands_menu())
@@ -362,7 +471,7 @@ impl StylesGroup {
             None if styles.different => tr("Different Values"),
             None => tr("No style"),
         };
-        self.name.set_title(&gtk::glib::markup_escape_text(&name));
+        self.name.set_title(&glib::markup_escape_text(&name));
     }
 }
 
@@ -392,10 +501,10 @@ mod tests {
             });
             // Eight styles, as those of the library and two more.
             let styles: Vec<ObjectStyle> = all.iter().take(8).cloned().collect();
-            let picker = StylePicker::new();
+            let picker = StylePicker::new(Rc::new(|| None));
             let window = gtk::Window::builder().child(picker.widget()).build();
             window.present();
-            let context = gtk::glib::MainContext::default();
+            let context = glib::MainContext::default();
             let shown = |at: usize| {
                 picker.show(&ObjectStylesInfo {
                     current: Some(styles[at].id),
@@ -430,7 +539,7 @@ mod tests {
                 styles: line.clone(),
                 ..ObjectStylesInfo::default()
             };
-            let picker = StylePicker::new();
+            let picker = StylePicker::new(Rc::new(|| None));
             picker.show(&info);
             assert_eq!(picker.pages.n_pages(), 2);
             let first = names(&picker, 0);
@@ -475,6 +584,8 @@ mod tests {
         assert_eq!(actions(false), wanted);
         // NS-1731: a style that sets the text can leave it as it is.
         wanted.insert(1, "win.apply-one-object-look");
+        // NS-1731: Create Style from Image.
+        wanted.insert(3, "win.object-style-from-image");
         assert_eq!(actions(true), wanted);
     }
 }

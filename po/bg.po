@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 04:33+0000\n"
+"POT-Creation-Date: 2026-12-25 05:05+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Bulgarian\n"
@@ -36,7 +36,7 @@ msgstr "Започнете нова презентация или отворет
 
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
-#: crates/desk-ui/src/object_styles_pane.rs:32
+#: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/shape_library.rs:75 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
@@ -114,9 +114,9 @@ msgstr "Списък с формули"
 msgid "Basic (No Grid)"
 msgstr "Основен (без мрежа)"
 
-#: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/bullet_pictures.rs:112
+#: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/bullet_pictures.rs:113
 #: crates/desk-ui/src/chart_pane.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:37
+#: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Gray"
 msgstr "Сиво"
 
@@ -136,9 +136,9 @@ msgstr "Бежово"
 msgid "Ledger"
 msgstr "Счетоводна книга"
 
-#: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/bullet_pictures.rs:107
+#: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/bullet_pictures.rs:108
 #: crates/desk-ui/src/color_popover.rs:43
-#: crates/desk-ui/src/object_styles_pane.rs:33
+#: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/table_styles.rs:22
 #: crates/desk-ui/src/window/header.rs:648
 msgid "Blue"
@@ -172,7 +172,7 @@ msgstr "Преименуване на листа"
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:573
 #: crates/desk-ui/src/styles_drawer.rs:644 crates/desk-ui/src/table_pane.rs:226
-#: crates/desk-ui/src/window/format_actions.rs:480
+#: crates/desk-ui/src/window/format_actions.rs:516
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
@@ -199,8 +199,8 @@ msgstr "Име"
 #: crates/desk-ui/src/window.rs:3536 crates/desk-ui/src/window.rs:3678
 #: crates/desk-ui/src/window.rs:3937 crates/desk-ui/src/window.rs:4184
 #: crates/desk-ui/src/window.rs:4238 crates/desk-ui/src/window.rs:5230
-#: crates/desk-ui/src/window/format_actions.rs:486
-#: crates/desk-ui/src/window/format_actions.rs:610
+#: crates/desk-ui/src/window/format_actions.rs:522
+#: crates/desk-ui/src/window/format_actions.rs:646
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
 msgid "_Cancel"
@@ -208,7 +208,7 @@ msgstr "Отк_аз"
 
 #: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:648
 #: crates/desk-ui/src/window.rs:3137
-#: crates/desk-ui/src/window/format_actions.rs:487
+#: crates/desk-ui/src/window/format_actions.rs:523
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
@@ -701,7 +701,7 @@ msgstr "Оставане на страницата"
 
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:867
-#: crates/desk-ui/src/object_styles_pane.rs:362
+#: crates/desk-ui/src/object_styles_pane.rs:471
 #: crates/desk-ui/src/object_text_pane.rs:419 crates/desk-ui/src/ready.rs:625
 #: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:144
 #: crates/desk-ui/src/rows.rs:394 crates/desk-ui/src/rows/pane.rs:174
@@ -1054,105 +1054,105 @@ msgstr "Целия документ"
 msgid "_Insert"
 msgstr "_Вмъкване"
 
-#: crates/desk-ui/src/bullet_pictures.rs:50
+#: crates/desk-ui/src/bullet_pictures.rs:51
 msgid "Ball"
 msgstr "Топка"
 
-#: crates/desk-ui/src/bullet_pictures.rs:51
+#: crates/desk-ui/src/bullet_pictures.rs:52
 #: crates/desk-ui/src/shape_library.rs:591
 msgid "Check Mark"
 msgstr "Отметка"
 
-#: crates/desk-ui/src/bullet_pictures.rs:52
+#: crates/desk-ui/src/bullet_pictures.rs:53
 #: crates/desk-ui/src/picture_pane.rs:92
 msgid "Star"
 msgstr "Звезда"
 
-#: crates/desk-ui/src/bullet_pictures.rs:54
+#: crates/desk-ui/src/bullet_pictures.rs:55
 #: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/picture_pane.rs:89
 #: crates/desk-ui/src/ready.rs:692
 msgid "Diamond"
 msgstr "Ромб"
 
-#: crates/desk-ui/src/bullet_pictures.rs:58
+#: crates/desk-ui/src/bullet_pictures.rs:59
 #: crates/desk-ui/src/chart_pane.rs:577 crates/desk-ui/src/picture_pane.rs:87
 msgid "Triangle"
 msgstr "Триъгълник"
 
-#: crates/desk-ui/src/bullet_pictures.rs:62
+#: crates/desk-ui/src/bullet_pictures.rs:63
 #: crates/desk-ui/src/picture_pane.rs:90 crates/desk-ui/src/ready.rs:690
 msgid "Arrow"
 msgstr "Стрелка"
 
-#: crates/desk-ui/src/bullet_pictures.rs:73
+#: crates/desk-ui/src/bullet_pictures.rs:74
 #: crates/desk-ui/src/shape_library.rs:443
 msgid "Ring"
 msgstr "Пръстен"
 
-#: crates/desk-ui/src/bullet_pictures.rs:75
+#: crates/desk-ui/src/bullet_pictures.rs:76
 #: crates/desk-ui/src/shape_library.rs:374
 msgid "Hexagon"
 msgstr "Шестоъгълник"
 
-#: crates/desk-ui/src/bullet_pictures.rs:86
+#: crates/desk-ui/src/bullet_pictures.rs:87
 #: crates/desk-ui/src/shape_library.rs:421
 msgid "Cross"
 msgstr "Кръст"
 
-#: crates/desk-ui/src/bullet_pictures.rs:102 crates/desk-ui/src/effects.rs:88
+#: crates/desk-ui/src/bullet_pictures.rs:103 crates/desk-ui/src/effects.rs:88
 msgid "Dot"
 msgstr "Точка"
 
-#: crates/desk-ui/src/bullet_pictures.rs:108
+#: crates/desk-ui/src/bullet_pictures.rs:109
 #: crates/desk-ui/src/color_popover.rs:47
-#: crates/desk-ui/src/object_styles_pane.rs:34
+#: crates/desk-ui/src/object_styles_pane.rs:35
 #: crates/desk-ui/src/table_styles.rs:23
 #: crates/desk-ui/src/window/header.rs:647
 msgid "Green"
 msgstr "Зелено"
 
-#: crates/desk-ui/src/bullet_pictures.rs:109
+#: crates/desk-ui/src/bullet_pictures.rs:110
 #: crates/desk-ui/src/color_popover.rs:55
-#: crates/desk-ui/src/object_styles_pane.rs:35
+#: crates/desk-ui/src/object_styles_pane.rs:36
 #: crates/desk-ui/src/table_styles.rs:24
 #: crates/desk-ui/src/window/header.rs:652
 msgid "Orange"
 msgstr "Оранжево"
 
-#: crates/desk-ui/src/bullet_pictures.rs:110
+#: crates/desk-ui/src/bullet_pictures.rs:111
 #: crates/desk-ui/src/color_popover.rs:63
 #: crates/desk-ui/src/window/header.rs:650
 msgid "Purple"
 msgstr "Лилаво"
 
-#: crates/desk-ui/src/bullet_pictures.rs:111
+#: crates/desk-ui/src/bullet_pictures.rs:112
 #: crates/desk-ui/src/color_popover.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:41
+#: crates/desk-ui/src/object_styles_pane.rs:42
 #: crates/desk-ui/src/window/header.rs:653
 msgid "Red"
 msgstr "Червено"
 
 #. Translators: the name of a small picture, such as "Star, Red".
-#: crates/desk-ui/src/bullet_pictures.rs:125
+#: crates/desk-ui/src/bullet_pictures.rs:126
 msgid "{shape}, {color}"
 msgstr "{shape}, {color}"
 
-#: crates/desk-ui/src/bullet_pictures.rs:396
+#: crates/desk-ui/src/bullet_pictures.rs:397
 msgid "3D Objects"
 msgstr "3D обекти"
 
-#: crates/desk-ui/src/bullet_pictures.rs:405
+#: crates/desk-ui/src/bullet_pictures.rs:406
 #: crates/desk-ui/src/gallery_pane.rs:93 crates/desk-ui/src/gallery_pane.rs:116
 #: crates/desk-ui/src/lists_pane.rs:761 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Изображения"
 
-#: crates/desk-ui/src/bullet_pictures.rs:410
+#: crates/desk-ui/src/bullet_pictures.rs:411
 #: crates/desk-ui/src/replace_file.rs:64
 msgid "Movies and Sounds"
 msgstr "Филми и звуци"
 
-#: crates/desk-ui/src/bullet_pictures.rs:416
+#: crates/desk-ui/src/bullet_pictures.rs:417
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Изображения, филми, звуци и 3D обекти"
 
@@ -1198,7 +1198,7 @@ msgstr "Изтриване"
 #: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:530 crates/desk-ui/src/window.rs:2603
 #: crates/desk-ui/src/window.rs:3832 crates/desk-ui/src/window.rs:5838
-#: crates/desk-ui/src/window/format_actions.rs:509
+#: crates/desk-ui/src/window/format_actions.rs:545
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
 msgstr "_Затваряне"
@@ -1388,8 +1388,8 @@ msgid "Category Axis"
 msgstr "Ос на категориите"
 
 #: crates/desk-ui/src/chart_pane.rs:57
-#: crates/desk-ui/src/editing/object_looks.rs:172
-#: crates/desk-ui/src/editing/object_looks.rs:210
+#: crates/desk-ui/src/editing/object_looks.rs:214
+#: crates/desk-ui/src/editing/object_looks.rs:252
 #: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Стандартно"
@@ -1932,7 +1932,7 @@ msgid "Chart Style {number}"
 msgstr "Стил на диаграма {number}"
 
 #: crates/desk-ui/src/color_popover.rs:51
-#: crates/desk-ui/src/object_styles_pane.rs:44
+#: crates/desk-ui/src/object_styles_pane.rs:45
 #: crates/desk-ui/src/window/header.rs:646
 msgid "Yellow"
 msgstr "Жълто"
@@ -3437,12 +3437,12 @@ msgid "Define as _Default Style"
 msgstr "Задаване като _стандартен стил"
 
 #: crates/desk-ui/src/commands.rs:1674 crates/desk-ui/src/commands.rs:1690
-#: crates/desk-ui/src/object_styles_pane.rs:236
+#: crates/desk-ui/src/object_styles_pane.rs:345
 msgid "_Rename Style…"
 msgstr "П_реименуване на стила…"
 
 #: crates/desk-ui/src/commands.rs:1675
-#: crates/desk-ui/src/object_styles_pane.rs:237
+#: crates/desk-ui/src/object_styles_pane.rs:346
 msgid "De_lete Style"
 msgstr "_Изтриване на стила"
 
@@ -4452,6 +4452,7 @@ msgid "Open at _Once"
 msgstr "_Веднага"
 
 #: crates/desk-ui/src/editing/object_looks.rs:156
+#: crates/desk-ui/src/editing/object_looks.rs:185
 #: crates/desk-ui/src/formatting.rs:350 crates/desk-ui/src/formatting.rs:357
 #: crates/desk-ui/src/formatting.rs:383 crates/desk-ui/src/formatting.rs:405
 #: crates/desk-ui/src/formatting.rs:431 crates/desk-ui/src/formatting.rs:441
@@ -4709,7 +4710,7 @@ msgid "Capitalization"
 msgstr "Главни букви"
 
 #: crates/desk-ui/src/effects.rs:352
-#: crates/desk-ui/src/object_styles_pane.rs:43
+#: crates/desk-ui/src/object_styles_pane.rs:44
 #: crates/desk-ui/src/undo_names.rs:248
 msgid "Outline"
 msgstr "Контур"
@@ -5586,7 +5587,7 @@ msgid "Paragraph Background"
 msgstr "Фон на абзаца"
 
 #: crates/desk-ui/src/fonts.rs:546 crates/desk-ui/src/graphic_pane.rs:215
-#: crates/desk-ui/src/object_styles_pane.rs:48
+#: crates/desk-ui/src/object_styles_pane.rs:49
 #: crates/desk-ui/src/undo_names.rs:261
 msgid "Shadow"
 msgstr "Сянка"
@@ -5807,7 +5808,7 @@ msgid "Sound"
 msgstr "Звук"
 
 #: crates/desk-ui/src/formatting.rs:422
-#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:670
+#: crates/desk-ui/src/object_styles_pane.rs:52 crates/desk-ui/src/ready.rs:670
 msgid "Gallery"
 msgstr "Галерия"
 
@@ -5995,7 +5996,7 @@ msgid "Shadow Color"
 msgstr "Цвят на сянката"
 
 #: crates/desk-ui/src/graphic_pane.rs:236
-#: crates/desk-ui/src/object_styles_pane.rs:49
+#: crates/desk-ui/src/object_styles_pane.rs:50
 #: crates/desk-ui/src/undo_names.rs:256
 msgid "Reflection"
 msgstr "Отражение"
@@ -6548,8 +6549,8 @@ msgid "Time"
 msgstr "Час"
 
 #: crates/desk-ui/src/language_region.rs:330
-#: crates/desk-ui/src/object_styles_pane.rs:228
-#: crates/desk-ui/src/window/format_actions.rs:611
+#: crates/desk-ui/src/object_styles_pane.rs:334
+#: crates/desk-ui/src/window/format_actions.rs:647
 msgid "_Apply"
 msgstr "_Прилагане"
 
@@ -7621,82 +7622,86 @@ msgstr ""
 msgid "Click a color, and drag to take out more or less"
 msgstr "Щракнете върху цвят и плъзнете, за да премахнете повече или по-малко"
 
-#: crates/desk-ui/src/object_styles_pane.rs:36
+#: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Red Outline"
 msgstr "Червен контур"
 
-#: crates/desk-ui/src/object_styles_pane.rs:38
+#: crates/desk-ui/src/object_styles_pane.rs:39
 msgid "Thick"
 msgstr "Дебел"
 
-#: crates/desk-ui/src/object_styles_pane.rs:39
+#: crates/desk-ui/src/object_styles_pane.rs:40
 msgid "Dashed"
 msgstr "Прекъсната"
 
-#: crates/desk-ui/src/object_styles_pane.rs:40
+#: crates/desk-ui/src/object_styles_pane.rs:41
 msgid "Dotted"
 msgstr "Пунктирна"
 
-#: crates/desk-ui/src/object_styles_pane.rs:42
+#: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/table_styles.rs:21
 msgid "Plain"
 msgstr "Обикновен"
 
-#: crates/desk-ui/src/object_styles_pane.rs:45
+#: crates/desk-ui/src/object_styles_pane.rs:46
 msgid "Light Blue"
 msgstr "Светлосин"
 
-#: crates/desk-ui/src/object_styles_pane.rs:46
+#: crates/desk-ui/src/object_styles_pane.rs:47
 msgid "Card"
 msgstr "Карта"
 
-#: crates/desk-ui/src/object_styles_pane.rs:47
+#: crates/desk-ui/src/object_styles_pane.rs:48
 msgid "Thin Border"
 msgstr "Тънка рамка"
 
-#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:669
+#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:669
 msgid "Photo"
 msgstr "Снимка"
 
-#: crates/desk-ui/src/object_styles_pane.rs:175
-#: crates/desk-ui/src/object_styles_pane.rs:178
+#: crates/desk-ui/src/object_styles_pane.rs:199
+#: crates/desk-ui/src/object_styles_pane.rs:202
 #: crates/desk-ui/src/styles_popover.rs:80
 #: crates/desk-ui/src/styles_popover.rs:82
 msgid "New Style from Selection"
 msgstr "Нов стил от селекцията"
 
-#: crates/desk-ui/src/object_styles_pane.rs:230
+#: crates/desk-ui/src/object_styles_pane.rs:336
 msgid "Apply Shape Style _Only"
 msgstr "Прилагане само на стила на _формата"
 
-#: crates/desk-ui/src/object_styles_pane.rs:233
+#: crates/desk-ui/src/object_styles_pane.rs:339
 msgid "Re_define Style from Selection"
 msgstr "Предефиниране на стила _от избраното"
 
-#: crates/desk-ui/src/object_styles_pane.rs:307
-#: crates/desk-ui/src/object_styles_pane.rs:310
+#: crates/desk-ui/src/object_styles_pane.rs:343
+msgid "Create Style from _Image…"
+msgstr "Създаване на стил от изобр_ажение…"
+
+#: crates/desk-ui/src/object_styles_pane.rs:416
+#: crates/desk-ui/src/object_styles_pane.rs:419
 #: crates/desk-ui/src/styles_popover.rs:217
 #: crates/desk-ui/src/styles_popover.rs:220
 msgid "Style Commands"
 msgstr "Команди за стила"
 
-#: crates/desk-ui/src/object_styles_pane.rs:313
+#: crates/desk-ui/src/object_styles_pane.rs:422
 msgid "No styles"
 msgstr "Няма стилове"
 
-#: crates/desk-ui/src/object_styles_pane.rs:318
+#: crates/desk-ui/src/object_styles_pane.rs:427
 msgid "Object Styles"
 msgstr "Стилове на обекти"
 
-#: crates/desk-ui/src/object_styles_pane.rs:349
+#: crates/desk-ui/src/object_styles_pane.rs:458
 msgid "Multiple Object Types"
 msgstr "Няколко вида обекти"
 
-#: crates/desk-ui/src/object_styles_pane.rs:359
+#: crates/desk-ui/src/object_styles_pane.rs:468
 msgid "default"
 msgstr "стандартен"
 
-#: crates/desk-ui/src/object_styles_pane.rs:363
+#: crates/desk-ui/src/object_styles_pane.rs:472
 msgid "No style"
 msgstr "Без стил"
 
@@ -8790,6 +8795,7 @@ msgid "Replace the 3D Object"
 msgstr "Замяна на 3D обекта"
 
 #: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1625
+#: crates/desk-ui/src/window/format_actions.rs:495
 #: crates/desk-ui/src/window/objects.rs:333
 #: crates/desk-ui/src/window/objects.rs:366
 msgid "Cannot open {name}"
@@ -9746,12 +9752,12 @@ msgid "Cannot Set the Shortcut"
 msgstr "Комбинацията не може да бъде зададена"
 
 #: crates/desk-ui/src/styles_drawer.rs:522
-#: crates/desk-ui/src/window/format_actions.rs:502
+#: crates/desk-ui/src/window/format_actions.rs:538
 msgid "A style needs a name."
 msgstr "Стилът се нуждае от име."
 
 #: crates/desk-ui/src/styles_drawer.rs:525
-#: crates/desk-ui/src/window/format_actions.rs:504
+#: crates/desk-ui/src/window/format_actions.rs:540
 msgid "Another style is already named “{name}”."
 msgstr "Друг стил вече се казва „{name}“."
 
@@ -9793,8 +9799,8 @@ msgstr "Стилът не може да бъде създаден"
 
 #: crates/desk-ui/src/styles_drawer.rs:639
 #: crates/desk-ui/src/styles_drawer.rs:664 crates/desk-ui/src/undo_names.rs:158
-#: crates/desk-ui/src/window/format_actions.rs:474
-#: crates/desk-ui/src/window/format_actions.rs:508
+#: crates/desk-ui/src/window/format_actions.rs:510
+#: crates/desk-ui/src/window/format_actions.rs:544
 msgid "Rename Style"
 msgstr "Преименуване на стила"
 
@@ -11249,11 +11255,21 @@ msgstr "Команди"
 msgid "No Commands Found"
 msgstr "Няма намерени команди"
 
-#: crates/desk-ui/src/window/format_actions.rs:603
+#: crates/desk-ui/src/window/format_actions.rs:473
+msgid "Choose an Image for the Style"
+msgstr "Избор на изображение за стила"
+
+#: crates/desk-ui/src/window/format_actions.rs:496
+#: crates/desk-ui/src/window/objects.rs:372
+msgid "The file is not an image, movie, sound or 3D object that Desk can read."
+msgstr ""
+"Файлът не е изображение, филм, звук или 3D обект, който Desk може да прочете."
+
+#: crates/desk-ui/src/window/format_actions.rs:639
 msgid "Phonetic Guide Text"
 msgstr "Фонетични указания"
 
-#: crates/desk-ui/src/window/format_actions.rs:608
+#: crates/desk-ui/src/window/format_actions.rs:644
 msgid "Reading"
 msgstr "Четене"
 
@@ -11351,11 +11367,6 @@ msgstr "Изберете 3D обект"
 #: crates/desk-ui/src/window/objects.rs:351
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "Изберете изображение, филм, звук или 3D обект"
-
-#: crates/desk-ui/src/window/objects.rs:372
-msgid "The file is not an image, movie, sound or 3D object that Desk can read."
-msgstr ""
-"Файлът не е изображение, филм, звук или 3D обект, който Desk може да прочете."
 
 #: crates/desk-ui/src/window/objects.rs:432
 msgid "This shape cannot be saved to My Shapes."

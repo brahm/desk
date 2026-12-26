@@ -4350,6 +4350,55 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Keep how the text is set in the styles of shapes (B-300) (#623)
+
+##### What this changes
+
+The styles of shapes and text boxes keep how the text is set, as in Pages, Numbers and Keynote 16.0. Before, a style kept the fill, the line and the effects, and only the default text box kept its text.
+
+- New Style from Selection and Redefine Style keep the room around the text, its place, its paragraph style and the formatting of its first letters.
+- A click on the style gives them to all the text of the object. Lists, links, comments and tracked changes stay as they are.
+- Apply Shape Style Only, in the menu of the style, leaves the text as it is. Alt with a click on the style does the same, as Option does in iWork.
+- A style updated goes to the objects whose text was all as it said. One with a word formatted by hand keeps its text.
+- The first text typed in a new shape is set as the default style says.
+- Set as Default Text Box Appearance is also on while the text of a box or of a shape is edited, and leaves the cursor where it was.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- B-300 loses its points of text. The order of the samples and Create Style from Image stay in it. This is the fourth piece of part 7 of C3.
+- T169, S086 and S087 were done, and their tests now cover the text of a style.
+- D-189 is new.
+
+##### Decisions assumed
+
+D-189, for what no reading says of iWork 16.0:
+
+- The styles of a new document say nothing of the text, so a click on one leaves it as it is. No formatting is lost by trying a color.
+- All the text of the object takes the formatting of the first letters that the style kept.
+- A shape whose text is being edited can give its look to new text boxes.
+
+##### How it was tested
+
+- Tests by the criteria AC-48 to AC-51 of `docs/specs/B-125-text-panes.md`, on a page, a sheet and a slide, and one of the file.
+- A scenario of Desk Writer clicks on a style with Alt and without it, and reads the saved text.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass. One of them, `document_controls`, failed with the machine busy and passes alone.
+
+##### Risk of merging
+
+Medium. A click on a style that the user made now changes the text too. Undo takes it back in one step, and the menu has the command that leaves the text alone.
+
+##### Left undone
+
+- The order of the samples by dragging and Create Style from Image are the next piece of part 7 (B-300).
+- The styles in use on the Styles page are B-265, in part 7 too.
+
+##### Records updated
+
+The surveys of Numbers and Keynote, the backlog, the decisions, the specification, the shared functions, the extensions of ODF, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Give movies the object styles of pictures (B-126) (#622)
 
 ##### What this changes

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-25 04:33+0000\n"
+"POT-Creation-Date: 2026-12-25 05:05+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Esperanto\n"
@@ -36,7 +36,7 @@ msgstr "Komencu novan prezentaĵon, aŭ malfermu OpenDocument-prezentaĵon."
 
 #: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/area.rs:63
 #: crates/desk-tables/src/main.rs:158
-#: crates/desk-ui/src/object_styles_pane.rs:32
+#: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/shape_library.rs:75 crates/desk-ui/src/table_styles.rs:20
 #: crates/desk-ui/src/templates.rs:227
 msgid "Basic"
@@ -114,9 +114,9 @@ msgstr "Listo de formuloj"
 msgid "Basic (No Grid)"
 msgstr "Baza (sen krado)"
 
-#: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/bullet_pictures.rs:112
+#: crates/desk-tables/src/area.rs:65 crates/desk-ui/src/bullet_pictures.rs:113
 #: crates/desk-ui/src/chart_pane.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:37
+#: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Gray"
 msgstr "Griza"
 
@@ -136,9 +136,9 @@ msgstr "Beĝa"
 msgid "Ledger"
 msgstr "Kontolibro"
 
-#: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/bullet_pictures.rs:107
+#: crates/desk-tables/src/area.rs:70 crates/desk-ui/src/bullet_pictures.rs:108
 #: crates/desk-ui/src/color_popover.rs:43
-#: crates/desk-ui/src/object_styles_pane.rs:33
+#: crates/desk-ui/src/object_styles_pane.rs:34
 #: crates/desk-ui/src/table_styles.rs:22
 #: crates/desk-ui/src/window/header.rs:648
 msgid "Blue"
@@ -172,7 +172,7 @@ msgstr "Alinomi la folion"
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:573
 #: crates/desk-ui/src/styles_drawer.rs:644 crates/desk-ui/src/table_pane.rs:226
-#: crates/desk-ui/src/window/format_actions.rs:480
+#: crates/desk-ui/src/window/format_actions.rs:516
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
 msgid "Name"
@@ -199,8 +199,8 @@ msgstr "Nomo"
 #: crates/desk-ui/src/window.rs:3536 crates/desk-ui/src/window.rs:3678
 #: crates/desk-ui/src/window.rs:3937 crates/desk-ui/src/window.rs:4184
 #: crates/desk-ui/src/window.rs:4238 crates/desk-ui/src/window.rs:5230
-#: crates/desk-ui/src/window/format_actions.rs:486
-#: crates/desk-ui/src/window/format_actions.rs:610
+#: crates/desk-ui/src/window/format_actions.rs:522
+#: crates/desk-ui/src/window/format_actions.rs:646
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
 msgid "_Cancel"
@@ -208,7 +208,7 @@ msgstr "Nu_ligi"
 
 #: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:648
 #: crates/desk-ui/src/window.rs:3137
-#: crates/desk-ui/src/window/format_actions.rs:487
+#: crates/desk-ui/src/window/format_actions.rs:523
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
@@ -699,7 +699,7 @@ msgstr "Resti sur la paĝo"
 
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:867
-#: crates/desk-ui/src/object_styles_pane.rs:362
+#: crates/desk-ui/src/object_styles_pane.rs:471
 #: crates/desk-ui/src/object_text_pane.rs:419 crates/desk-ui/src/ready.rs:625
 #: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:144
 #: crates/desk-ui/src/rows.rs:394 crates/desk-ui/src/rows/pane.rs:174
@@ -1052,105 +1052,105 @@ msgstr "Tuta dokumento"
 msgid "_Insert"
 msgstr "_Enmeti"
 
-#: crates/desk-ui/src/bullet_pictures.rs:50
+#: crates/desk-ui/src/bullet_pictures.rs:51
 msgid "Ball"
 msgstr "Pilko"
 
-#: crates/desk-ui/src/bullet_pictures.rs:51
+#: crates/desk-ui/src/bullet_pictures.rs:52
 #: crates/desk-ui/src/shape_library.rs:591
 msgid "Check Mark"
 msgstr "Hoketo"
 
-#: crates/desk-ui/src/bullet_pictures.rs:52
+#: crates/desk-ui/src/bullet_pictures.rs:53
 #: crates/desk-ui/src/picture_pane.rs:92
 msgid "Star"
 msgstr "Stelo"
 
-#: crates/desk-ui/src/bullet_pictures.rs:54
+#: crates/desk-ui/src/bullet_pictures.rs:55
 #: crates/desk-ui/src/chart_pane.rs:579 crates/desk-ui/src/picture_pane.rs:89
 #: crates/desk-ui/src/ready.rs:692
 msgid "Diamond"
 msgstr "Rombo"
 
-#: crates/desk-ui/src/bullet_pictures.rs:58
+#: crates/desk-ui/src/bullet_pictures.rs:59
 #: crates/desk-ui/src/chart_pane.rs:577 crates/desk-ui/src/picture_pane.rs:87
 msgid "Triangle"
 msgstr "Triangulo"
 
-#: crates/desk-ui/src/bullet_pictures.rs:62
+#: crates/desk-ui/src/bullet_pictures.rs:63
 #: crates/desk-ui/src/picture_pane.rs:90 crates/desk-ui/src/ready.rs:690
 msgid "Arrow"
 msgstr "Sago"
 
-#: crates/desk-ui/src/bullet_pictures.rs:73
+#: crates/desk-ui/src/bullet_pictures.rs:74
 #: crates/desk-ui/src/shape_library.rs:443
 msgid "Ring"
 msgstr "Ringo"
 
-#: crates/desk-ui/src/bullet_pictures.rs:75
+#: crates/desk-ui/src/bullet_pictures.rs:76
 #: crates/desk-ui/src/shape_library.rs:374
 msgid "Hexagon"
 msgstr "Seslatero"
 
-#: crates/desk-ui/src/bullet_pictures.rs:86
+#: crates/desk-ui/src/bullet_pictures.rs:87
 #: crates/desk-ui/src/shape_library.rs:421
 msgid "Cross"
 msgstr "Kruco"
 
-#: crates/desk-ui/src/bullet_pictures.rs:102 crates/desk-ui/src/effects.rs:88
+#: crates/desk-ui/src/bullet_pictures.rs:103 crates/desk-ui/src/effects.rs:88
 msgid "Dot"
 msgstr "Punkto"
 
-#: crates/desk-ui/src/bullet_pictures.rs:108
+#: crates/desk-ui/src/bullet_pictures.rs:109
 #: crates/desk-ui/src/color_popover.rs:47
-#: crates/desk-ui/src/object_styles_pane.rs:34
+#: crates/desk-ui/src/object_styles_pane.rs:35
 #: crates/desk-ui/src/table_styles.rs:23
 #: crates/desk-ui/src/window/header.rs:647
 msgid "Green"
 msgstr "Verda"
 
-#: crates/desk-ui/src/bullet_pictures.rs:109
+#: crates/desk-ui/src/bullet_pictures.rs:110
 #: crates/desk-ui/src/color_popover.rs:55
-#: crates/desk-ui/src/object_styles_pane.rs:35
+#: crates/desk-ui/src/object_styles_pane.rs:36
 #: crates/desk-ui/src/table_styles.rs:24
 #: crates/desk-ui/src/window/header.rs:652
 msgid "Orange"
 msgstr "Oranĝa"
 
-#: crates/desk-ui/src/bullet_pictures.rs:110
+#: crates/desk-ui/src/bullet_pictures.rs:111
 #: crates/desk-ui/src/color_popover.rs:63
 #: crates/desk-ui/src/window/header.rs:650
 msgid "Purple"
 msgstr "Purpura"
 
-#: crates/desk-ui/src/bullet_pictures.rs:111
+#: crates/desk-ui/src/bullet_pictures.rs:112
 #: crates/desk-ui/src/color_popover.rs:59
-#: crates/desk-ui/src/object_styles_pane.rs:41
+#: crates/desk-ui/src/object_styles_pane.rs:42
 #: crates/desk-ui/src/window/header.rs:653
 msgid "Red"
 msgstr "Ruĝa"
 
 #. Translators: the name of a small picture, such as "Star, Red".
-#: crates/desk-ui/src/bullet_pictures.rs:125
+#: crates/desk-ui/src/bullet_pictures.rs:126
 msgid "{shape}, {color}"
 msgstr "{shape}, {color}"
 
-#: crates/desk-ui/src/bullet_pictures.rs:396
+#: crates/desk-ui/src/bullet_pictures.rs:397
 msgid "3D Objects"
 msgstr "3D-objektoj"
 
-#: crates/desk-ui/src/bullet_pictures.rs:405
+#: crates/desk-ui/src/bullet_pictures.rs:406
 #: crates/desk-ui/src/gallery_pane.rs:93 crates/desk-ui/src/gallery_pane.rs:116
 #: crates/desk-ui/src/lists_pane.rs:761 crates/desk-ui/src/ready_fills.rs:167
 msgid "Images"
 msgstr "Bildoj"
 
-#: crates/desk-ui/src/bullet_pictures.rs:410
+#: crates/desk-ui/src/bullet_pictures.rs:411
 #: crates/desk-ui/src/replace_file.rs:64
 msgid "Movies and Sounds"
 msgstr "Filmoj kaj sonoj"
 
-#: crates/desk-ui/src/bullet_pictures.rs:416
+#: crates/desk-ui/src/bullet_pictures.rs:417
 msgid "Images, Movies, Sounds and 3D Objects"
 msgstr "Bildoj, filmoj, sonoj kaj 3D-objektoj"
 
@@ -1196,7 +1196,7 @@ msgstr "Forigi"
 #: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:530 crates/desk-ui/src/window.rs:2603
 #: crates/desk-ui/src/window.rs:3832 crates/desk-ui/src/window.rs:5838
-#: crates/desk-ui/src/window/format_actions.rs:509
+#: crates/desk-ui/src/window/format_actions.rs:545
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
 msgstr "_Fermi"
@@ -1386,8 +1386,8 @@ msgid "Category Axis"
 msgstr "Kategoria akso"
 
 #: crates/desk-ui/src/chart_pane.rs:57
-#: crates/desk-ui/src/editing/object_looks.rs:172
-#: crates/desk-ui/src/editing/object_looks.rs:210
+#: crates/desk-ui/src/editing/object_looks.rs:214
+#: crates/desk-ui/src/editing/object_looks.rs:252
 #: crates/desk-ui/src/effects.rs:101 crates/desk-ui/src/export.rs:81
 msgid "Default"
 msgstr "Defaŭlta"
@@ -1930,7 +1930,7 @@ msgid "Chart Style {number}"
 msgstr "Stilo de diagramo {number}"
 
 #: crates/desk-ui/src/color_popover.rs:51
-#: crates/desk-ui/src/object_styles_pane.rs:44
+#: crates/desk-ui/src/object_styles_pane.rs:45
 #: crates/desk-ui/src/window/header.rs:646
 msgid "Yellow"
 msgstr "Flava"
@@ -3435,12 +3435,12 @@ msgid "Define as _Default Style"
 msgstr "Difini kiel _defaŭltan stilon"
 
 #: crates/desk-ui/src/commands.rs:1674 crates/desk-ui/src/commands.rs:1690
-#: crates/desk-ui/src/object_styles_pane.rs:236
+#: crates/desk-ui/src/object_styles_pane.rs:345
 msgid "_Rename Style…"
 msgstr "Alin_omi la stilon…"
 
 #: crates/desk-ui/src/commands.rs:1675
-#: crates/desk-ui/src/object_styles_pane.rs:237
+#: crates/desk-ui/src/object_styles_pane.rs:346
 msgid "De_lete Style"
 msgstr "_Forigi la stilon"
 
@@ -4449,6 +4449,7 @@ msgid "Open at _Once"
 msgstr "Malfermi _tuj"
 
 #: crates/desk-ui/src/editing/object_looks.rs:156
+#: crates/desk-ui/src/editing/object_looks.rs:185
 #: crates/desk-ui/src/formatting.rs:350 crates/desk-ui/src/formatting.rs:357
 #: crates/desk-ui/src/formatting.rs:383 crates/desk-ui/src/formatting.rs:405
 #: crates/desk-ui/src/formatting.rs:431 crates/desk-ui/src/formatting.rs:441
@@ -4706,7 +4707,7 @@ msgid "Capitalization"
 msgstr "Uskligo"
 
 #: crates/desk-ui/src/effects.rs:352
-#: crates/desk-ui/src/object_styles_pane.rs:43
+#: crates/desk-ui/src/object_styles_pane.rs:44
 #: crates/desk-ui/src/undo_names.rs:248
 msgid "Outline"
 msgstr "Konturo"
@@ -5584,7 +5585,7 @@ msgid "Paragraph Background"
 msgstr "Fono de la alineo"
 
 #: crates/desk-ui/src/fonts.rs:546 crates/desk-ui/src/graphic_pane.rs:215
-#: crates/desk-ui/src/object_styles_pane.rs:48
+#: crates/desk-ui/src/object_styles_pane.rs:49
 #: crates/desk-ui/src/undo_names.rs:261
 msgid "Shadow"
 msgstr "Ombro"
@@ -5805,7 +5806,7 @@ msgid "Sound"
 msgstr "Sono"
 
 #: crates/desk-ui/src/formatting.rs:422
-#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:670
+#: crates/desk-ui/src/object_styles_pane.rs:52 crates/desk-ui/src/ready.rs:670
 msgid "Gallery"
 msgstr "Galerio"
 
@@ -5991,7 +5992,7 @@ msgid "Shadow Color"
 msgstr "Koloro de la ombro"
 
 #: crates/desk-ui/src/graphic_pane.rs:236
-#: crates/desk-ui/src/object_styles_pane.rs:49
+#: crates/desk-ui/src/object_styles_pane.rs:50
 #: crates/desk-ui/src/undo_names.rs:256
 msgid "Reflection"
 msgstr "Spegulbildo"
@@ -6544,8 +6545,8 @@ msgid "Time"
 msgstr "Horo"
 
 #: crates/desk-ui/src/language_region.rs:330
-#: crates/desk-ui/src/object_styles_pane.rs:228
-#: crates/desk-ui/src/window/format_actions.rs:611
+#: crates/desk-ui/src/object_styles_pane.rs:334
+#: crates/desk-ui/src/window/format_actions.rs:647
 msgid "_Apply"
 msgstr "_Apliki"
 
@@ -7618,82 +7619,86 @@ msgstr ""
 msgid "Click a color, and drag to take out more or less"
 msgstr "Alklaku koloron, kaj trenu por forpreni pli aŭ malpli"
 
-#: crates/desk-ui/src/object_styles_pane.rs:36
+#: crates/desk-ui/src/object_styles_pane.rs:37
 msgid "Red Outline"
 msgstr "Ruĝa konturo"
 
-#: crates/desk-ui/src/object_styles_pane.rs:38
+#: crates/desk-ui/src/object_styles_pane.rs:39
 msgid "Thick"
 msgstr "Dika"
 
-#: crates/desk-ui/src/object_styles_pane.rs:39
+#: crates/desk-ui/src/object_styles_pane.rs:40
 msgid "Dashed"
 msgstr "Streka"
 
-#: crates/desk-ui/src/object_styles_pane.rs:40
+#: crates/desk-ui/src/object_styles_pane.rs:41
 msgid "Dotted"
 msgstr "Punkta"
 
-#: crates/desk-ui/src/object_styles_pane.rs:42
+#: crates/desk-ui/src/object_styles_pane.rs:43
 #: crates/desk-ui/src/table_styles.rs:21
 msgid "Plain"
 msgstr "Simpla"
 
-#: crates/desk-ui/src/object_styles_pane.rs:45
+#: crates/desk-ui/src/object_styles_pane.rs:46
 msgid "Light Blue"
 msgstr "Helblua"
 
-#: crates/desk-ui/src/object_styles_pane.rs:46
+#: crates/desk-ui/src/object_styles_pane.rs:47
 msgid "Card"
 msgstr "Karto"
 
-#: crates/desk-ui/src/object_styles_pane.rs:47
+#: crates/desk-ui/src/object_styles_pane.rs:48
 msgid "Thin Border"
 msgstr "Maldika bordero"
 
-#: crates/desk-ui/src/object_styles_pane.rs:50 crates/desk-ui/src/ready.rs:669
+#: crates/desk-ui/src/object_styles_pane.rs:51 crates/desk-ui/src/ready.rs:669
 msgid "Photo"
 msgstr "Foto"
 
-#: crates/desk-ui/src/object_styles_pane.rs:175
-#: crates/desk-ui/src/object_styles_pane.rs:178
+#: crates/desk-ui/src/object_styles_pane.rs:199
+#: crates/desk-ui/src/object_styles_pane.rs:202
 #: crates/desk-ui/src/styles_popover.rs:80
 #: crates/desk-ui/src/styles_popover.rs:82
 msgid "New Style from Selection"
 msgstr "Nova stilo el la elekto"
 
-#: crates/desk-ui/src/object_styles_pane.rs:230
+#: crates/desk-ui/src/object_styles_pane.rs:336
 msgid "Apply Shape Style _Only"
 msgstr "Apliki _nur la stilon de la formo"
 
-#: crates/desk-ui/src/object_styles_pane.rs:233
+#: crates/desk-ui/src/object_styles_pane.rs:339
 msgid "Re_define Style from Selection"
 msgstr "_Redifini la stilon laŭ la elektaĵo"
 
-#: crates/desk-ui/src/object_styles_pane.rs:307
-#: crates/desk-ui/src/object_styles_pane.rs:310
+#: crates/desk-ui/src/object_styles_pane.rs:343
+msgid "Create Style from _Image…"
+msgstr "Krei stilon el _bildo…"
+
+#: crates/desk-ui/src/object_styles_pane.rs:416
+#: crates/desk-ui/src/object_styles_pane.rs:419
 #: crates/desk-ui/src/styles_popover.rs:217
 #: crates/desk-ui/src/styles_popover.rs:220
 msgid "Style Commands"
 msgstr "Stilaj komandoj"
 
-#: crates/desk-ui/src/object_styles_pane.rs:313
+#: crates/desk-ui/src/object_styles_pane.rs:422
 msgid "No styles"
 msgstr "Neniuj stiloj"
 
-#: crates/desk-ui/src/object_styles_pane.rs:318
+#: crates/desk-ui/src/object_styles_pane.rs:427
 msgid "Object Styles"
 msgstr "Stiloj de objektoj"
 
-#: crates/desk-ui/src/object_styles_pane.rs:349
+#: crates/desk-ui/src/object_styles_pane.rs:458
 msgid "Multiple Object Types"
 msgstr "Pluraj specoj de objektoj"
 
-#: crates/desk-ui/src/object_styles_pane.rs:359
+#: crates/desk-ui/src/object_styles_pane.rs:468
 msgid "default"
 msgstr "defaŭlta"
 
-#: crates/desk-ui/src/object_styles_pane.rs:363
+#: crates/desk-ui/src/object_styles_pane.rs:472
 msgid "No style"
 msgstr "Neniu stilo"
 
@@ -8791,6 +8796,7 @@ msgid "Replace the 3D Object"
 msgstr "Anstataŭigi la 3D-objekton"
 
 #: crates/desk-ui/src/replace_file.rs:106 crates/desk-ui/src/window.rs:1625
+#: crates/desk-ui/src/window/format_actions.rs:495
 #: crates/desk-ui/src/window/objects.rs:333
 #: crates/desk-ui/src/window/objects.rs:366
 msgid "Cannot open {name}"
@@ -9747,12 +9753,12 @@ msgid "Cannot Set the Shortcut"
 msgstr "Ne eblas agordi la klavkombinon"
 
 #: crates/desk-ui/src/styles_drawer.rs:522
-#: crates/desk-ui/src/window/format_actions.rs:502
+#: crates/desk-ui/src/window/format_actions.rs:538
 msgid "A style needs a name."
 msgstr "Stilo bezonas nomon."
 
 #: crates/desk-ui/src/styles_drawer.rs:525
-#: crates/desk-ui/src/window/format_actions.rs:504
+#: crates/desk-ui/src/window/format_actions.rs:540
 msgid "Another style is already named “{name}”."
 msgstr "Alia stilo jam nomiĝas “{name}”."
 
@@ -9794,8 +9800,8 @@ msgstr "Ne eblas fari la stilon"
 
 #: crates/desk-ui/src/styles_drawer.rs:639
 #: crates/desk-ui/src/styles_drawer.rs:664 crates/desk-ui/src/undo_names.rs:158
-#: crates/desk-ui/src/window/format_actions.rs:474
-#: crates/desk-ui/src/window/format_actions.rs:508
+#: crates/desk-ui/src/window/format_actions.rs:510
+#: crates/desk-ui/src/window/format_actions.rs:544
 msgid "Rename Style"
 msgstr "Alinomi la stilon"
 
@@ -11256,11 +11262,21 @@ msgstr "Komandoj"
 msgid "No Commands Found"
 msgstr "Neniu komando trovita"
 
-#: crates/desk-ui/src/window/format_actions.rs:603
+#: crates/desk-ui/src/window/format_actions.rs:473
+msgid "Choose an Image for the Style"
+msgstr "Elekti bildon por la stilo"
+
+#: crates/desk-ui/src/window/format_actions.rs:496
+#: crates/desk-ui/src/window/objects.rs:372
+msgid "The file is not an image, movie, sound or 3D object that Desk can read."
+msgstr ""
+"La dosiero ne estas bildo, filmo, sono aŭ 3D-objekto, kiun Desk povas legi."
+
+#: crates/desk-ui/src/window/format_actions.rs:639
 msgid "Phonetic Guide Text"
 msgstr "Teksto de fonetika gvido"
 
-#: crates/desk-ui/src/window/format_actions.rs:608
+#: crates/desk-ui/src/window/format_actions.rs:644
 msgid "Reading"
 msgstr "Legado"
 
@@ -11358,11 +11374,6 @@ msgstr "Elekti 3D-objekton"
 #: crates/desk-ui/src/window/objects.rs:351
 msgid "Choose an Image, Movie, Sound or 3D Object"
 msgstr "Elekti bildon, filmon, sonon aŭ 3D-objekton"
-
-#: crates/desk-ui/src/window/objects.rs:372
-msgid "The file is not an image, movie, sound or 3D object that Desk can read."
-msgstr ""
-"La dosiero ne estas bildo, filmo, sono aŭ 3D-objekto, kiun Desk povas legi."
 
 #: crates/desk-ui/src/window/objects.rs:432
 msgid "This shape cannot be saved to My Shapes."

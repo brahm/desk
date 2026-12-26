@@ -21,7 +21,7 @@ use crate::formatting;
 use crate::tr;
 
 /// The formatting actions, which need a document.
-pub(super) const FORMAT_BAR_ACTIONS: [&str; 28] = [
+pub(super) const FORMAT_BAR_ACTIONS: [&str; 29] = [
     "paragraph-style",
     "new-paragraph-style",
     "update-paragraph-style",
@@ -48,6 +48,7 @@ pub(super) const FORMAT_BAR_ACTIONS: [&str; 28] = [
     "apply-one-object-style",
     "apply-one-object-look",
     "redefine-one-object-style",
+    "object-style-from-image",
     "rename-one-object-style",
     "delete-one-object-style",
 ];
@@ -327,6 +328,7 @@ impl DocumentWindow {
         let apply: OneStyle = |_, editor, style| editor.apply_object_style(style);
         let only: OneStyle = |_, editor, style| editor.apply_object_look(style);
         let redefine: OneStyle = |_, editor, style| editor.redefine_object_style(style);
+        let image: OneStyle = |this, _, style| this.object_style_from_image(style);
         let rename: OneStyle = |this, editor, style| this.rename_object_style(editor, style);
         let delete: OneStyle = |_, editor, style| editor.delete_object_style(style);
         // On the style of the selected object, and on the one whose menu
@@ -338,6 +340,7 @@ impl DocumentWindow {
             ("apply-one-object-style", true, apply),
             ("apply-one-object-look", true, only),
             ("redefine-one-object-style", true, redefine),
+            ("object-style-from-image", true, image),
             ("rename-one-object-style", true, rename),
             ("delete-one-object-style", true, delete),
         ] {
@@ -445,6 +448,7 @@ impl DocumentWindow {
             ("apply-one-object-style", has_styles && !locked),
             ("apply-one-object-look", has_styles && !locked),
             ("redefine-one-object-style", has_styles && !locked),
+            ("object-style-from-image", has_styles),
             ("rename-one-object-style", has_styles),
             (
                 "delete-one-object-style",
@@ -459,6 +463,38 @@ impl DocumentWindow {
             // Through the rules: New Style from Selection also needs one
             // object (D-090).
             self.enable(name, on);
+        }
+    }
+
+    /// Asks for an image, and makes an object style like `style` with its
+    /// colors: Create Style from Image (B-300).
+    fn object_style_from_image(self: &Rc<Self>, style: desk_model::StyleId) {
+        let dialog = gtk::FileDialog::builder()
+            .title(crate::i18n::tr("Choose an Image for the Style"))
+            .modal(true)
+            .filters(&crate::bullet_pictures::document_picture_filters(false))
+            .build();
+        let weak = Rc::downgrade(self);
+        let window = self.window();
+        dialog.open(Some(&window), gio::Cancellable::NONE, move |result| {
+            if let (Some(this), Ok(file)) = (weak.upgrade(), result) {
+                this.make_style_from_image(style, &file);
+            }
+        });
+    }
+
+    /// Makes an object style with the colors of the image of a file, or says
+    /// that it cannot.
+    fn make_style_from_image(&self, style: desk_model::StyleId, file: &gio::File) {
+        use crate::i18n::tr;
+        let Some(editor) = self.editor() else { return };
+        let picture = crate::bullet_pictures::document_picture_from_file(file);
+        if !picture.is_some_and(|picture| editor.new_style_from_image(style, &picture)) {
+            let name = file.basename().unwrap_or_default();
+            self.alert(
+                &tr("Cannot open {name}").replace("{name}", &name.to_string_lossy()),
+                &tr("The file is not an image, movie, sound or 3D object that Desk can read."),
+            );
         }
     }
 
