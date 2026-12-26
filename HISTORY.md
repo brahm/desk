@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Show each paragraph and character style in its look (B-126) (#620)
 * Build the lists of the approved mockups (B-125) (#619)
 * Play sound and movies with a player of Desk's own (B-322) (#618)
 * Keep the look of text typed over other text (B-125) (#617)
