@@ -15,7 +15,7 @@ use adw::prelude::*;
 use desk_model::{Anchor, LineSpacing, ObjectShadow, ParaAttrs, StyleFamily, Wrap};
 use gtk::{gio, glib};
 
-use super::{COPIED_STYLE, DocumentWindow, WINDOWS, when_shown};
+use super::{DocumentWindow, WINDOWS, when_shown};
 use crate::editing::{Format, ObjectInfo, TextEditor};
 use crate::formatting;
 use crate::tr;
@@ -556,37 +556,23 @@ impl DocumentWindow {
         });
         self.actions.add_action(&colors);
 
-        // Pages copies the style of the paragraph and that of the
-        // characters apart, and pastes only what was copied (STY-08).
-        for (name, parts) in [
-            ("copy-paragraph-style", desk_model::StyleParts::Paragraph),
-            ("copy-character-style", desk_model::StyleParts::Character),
-        ] {
-            let copy_style = gio::SimpleAction::new(name, None);
-            let weak = Rc::downgrade(self);
-            copy_style.connect_activate(move |_, _| {
-                if let Some(copied) = weak
-                    .upgrade()
-                    .and_then(|this| this.editor())
-                    .and_then(|editor| editor.copy_style())
-                {
-                    COPIED_STYLE.with(|c| *c.borrow_mut() = Some(copied.only(parts)));
-                    let windows = WINDOWS.with(|w| w.borrow().clone());
-                    for window in windows {
-                        window.refresh();
-                    }
+        let copy_style = gio::SimpleAction::new("copy-style", None);
+        let weak = Rc::downgrade(self);
+        copy_style.connect_activate(move |_, _| {
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.copy_style();
+                // Paste Style may now run in the other windows too.
+                for window in WINDOWS.with(|w| w.borrow().clone()) {
+                    window.refresh();
                 }
-            });
-            self.actions.add_action(&copy_style);
-        }
+            }
+        });
+        self.actions.add_action(&copy_style);
         let paste_style = gio::SimpleAction::new("paste-style", None);
         let weak = Rc::downgrade(self);
         paste_style.connect_activate(move |_, _| {
-            let Some(editor) = weak.upgrade().and_then(|this| this.editor()) else {
-                return;
-            };
-            if let Some(copied) = COPIED_STYLE.with(|c| c.borrow().clone()) {
-                editor.paste_style(&copied);
+            if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                editor.paste_style();
             }
         });
         self.actions.add_action(&paste_style);

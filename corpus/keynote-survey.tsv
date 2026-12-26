@@ -82,7 +82,7 @@ KS-0045	Edit	Redo	Shift-Cmd-Z	In	KDOC-13 S016	mapped	B1	Context menu > Redo (Shi
 KS-0046	Edit	Cut	Cmd-X	In	KSLD-03 S048	mapped	S1	Context menu > Cut (Ctrl+X)	planned	rule	-	-
 KS-0047	Edit	Copy	Cmd-C	In	KSLD-03 S048	mapped	S1	Context menu > Copy (Ctrl+C)	planned	rule	-	-
 KS-0048	Edit	Paste	Cmd-V	In	KSLD-03 S048	mapped	S1	Context menu > Paste (Ctrl+V)	planned	rule	-	-
-KS-0049	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	Paste and Match Style (Shift+Ctrl+V), in the context menu and in Search Commands	planned	rule	-	-
+KS-0049	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	Paste and Match Style (Shift+Ctrl+V), in the context menu and in Search Commands	same	test	-	s085_text_is_pasted_with_its_look_or_with_that_of_its_place
 KS-0050	Edit	Paste and Preserve Style	-	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	The Option form of Paste and Match Style; Desk has one command for the two (D-055)
 KS-0051	Edit	Paste Formula Results	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0052	Edit	Delete	-	In	KSLD-05 S048	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
@@ -206,8 +206,8 @@ KS-0169	Format	Image > Super Resolution	-	Out	S099	-	-	-	out	rule	-	-
 KS-0170	Format	Image > Remove Background, Reset Background	-	In	KOBJ-01 S096	mapped	C2	Image tab > Instant Alpha; Restore Colors in the context menu	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 KS-0171	Format	Movie > Optimize for iPhone and iPad	-	In	KXVI-49 S121	added	C2	Movie tab > Optimize for Phones and Tablets	moved	test	-	B-124-media AC-5. It is off for a selection of another kind, as the tab does not show (PS-0272)
 KS-0172	Format	Remove Watermarks	-	Out	S199	-	-	-	out	rule	-	-
-KS-0173	Format	Copy Style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Copy Paragraph Style (Ctrl+Alt+C) and Copy Character Style (Shift+Ctrl+Alt+C)	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0174	Format	Paste Style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Paste Style (Ctrl+Alt+V)	planned	rule	-	-
+KS-0173	Format	Copy Style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Copy Style (Ctrl+Alt+C), in the context menu and in Search Commands	same	test	-	Its state by selection was read on the Mac in KS-1400 to KS-1410. B-125 AC-43: b247_the_menus_of_desk_slides_turn_on_and_off_as_keynote_does
+KS-0174	Format	Paste Style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Paste Style (Ctrl+Alt+V), in the context menu and in Search Commands	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
 KS-0175	Format	Copy Animation	-	In	KCMP-12 S142	mapped	S3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0176	Format	Paste Animation	-	In	KCMP-12 S142	mapped	S3	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0177	Format	Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
@@ -1159,10 +1159,10 @@ KS-1122	Keys: Formatting text	Increase the indent level of a list item or headli
 KS-1123	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	KLNK-01 S202	mapped	C3	Insert > Hyperlink	same	test	-	Ctrl+K (B-169 AC-13)
 KS-1124	Keys: Formatting text	Cut the selection	Cmd-X	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
 KS-1125	Keys: Formatting text	Copy the selection	Cmd-C	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
-KS-1126	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+C	planned	rule	-	-
+KS-1126	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+C	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
 KS-1127	Keys: Formatting text	Paste the selection	Cmd-V	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
-KS-1128	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+V	planned	rule	-	-
-KS-1129	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	Shift+Ctrl+V	planned	rule	-	-
+KS-1128	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+V	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
+KS-1129	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	Shift+Ctrl+V	same	test	-	s085_text_is_pasted_with_its_look_or_with_that_of_its_place
 KS-1130	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	KTXT-12 S063	mapped	C3	Ctrl+click and drag	same	screen	-	Seen on a text box: B-169 AC-27
 KS-1131	Keys: Formatting text	Insert a nonbreaking space	Option-Space bar	In	KTXT-12 S076	mapped	C3	-	planned	rule	-	-
 KS-1132	Keys: Formatting text	Insert a line break (soft return)	Shift-Return	In	KTXT-12 S063	mapped	C3	Shift+Return	same	test	-	B-169 AC-27
@@ -1201,8 +1201,8 @@ KS-1164	Keys: Objects	Move the selected object one point	Press an arrow key	In	K
 KS-1165	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	Shift and an arrow key	same	test	-	B-124, tested on a sheet and on a slide
 KS-1166	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	KOBJ-04 S110	mapped	C2	An arrow key moves it one point	same	test	-	b124_t172_s111_s112 of editing/objects.rs
 KS-1167	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	KOBJ-04 S110	mapped	C2	Shift and an arrow key move it ten points	same	test	-	b124_t172_s111_s112 of editing/objects.rs
-KS-1168	Keys: Objects	Copy the graphic style of text	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	-	planned	rule	-	-
-KS-1169	Keys: Objects	Paste the graphic style of text	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	-	planned	rule	-	-
+KS-1168	Keys: Objects	Copy the graphic style of text	Option-Cmd-C	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+C	same	test	-	B-125 AC-45: s085_t069_b126_the_style_of_an_object_goes_to_others
+KS-1169	Keys: Objects	Paste the graphic style of text	Option-Cmd-V	In	KOBJ-05 S085	mapped	C3	Ctrl+Alt+V	same	test	-	B-125 AC-45: s085_t069_b126_the_style_of_an_object_goes_to_others
 KS-1170	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
 KS-1171	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	KOBJ-04 S111	mapped	C2	Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
 KS-1172	Keys: Objects	Bring the selected object to the front	Shift-Cmd-F	In	KOBJ-04 S111	mapped	C2	Shift+Ctrl+]	same	test	-	B-124, tested on a sheet and on a slide
@@ -1262,8 +1262,8 @@ KS-1225	Keys: Tables	Delete the selected table, or the contents of selected cell
 KS-1226	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1227	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1228	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1229	Keys: Tables	Copy cell style	Option-Cmd-C	In	KOBJ-05 KTAB-06 S085	mapped	C3	-	planned	rule	-	-
-KS-1230	Keys: Tables	Paste cell style	Option-Cmd-V	In	KOBJ-05 KTAB-06 S085	mapped	C3	-	planned	rule	-	-
+KS-1229	Keys: Tables	Copy cell style	Option-Cmd-C	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+C	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
+KS-1230	Keys: Tables	Paste cell style	Option-Cmd-V	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 KS-1231	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	Desk has one command for the two (D-055)
 KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-

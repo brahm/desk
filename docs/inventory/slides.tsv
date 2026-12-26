@@ -86,7 +86,7 @@ S081	3.6 Styles	Paragraph styles	Only 15	15.4	D-001	In	Done	-	C3	Paragraph style
 S082	3.6 Styles	Character styles	Only 15	15.4	D-001	In	Done	-	C3	Character styles in their look, with the seven of a new document
 S083	3.6 Styles	List styles	Only 15	15.4	D-001	In	Done	-	C3	List styles of Writer
 S084	3.6 Styles	F1–F8 shortcuts for styles	Only 15	15.4	D-001	In	Done	-	C3	Ctrl+1 to Ctrl+8 give the style of the key to text and to objects
-S085	3.6 Styles	Copy and paste style	Equal	Equal in both	-	In	Started	-	C3	Copy and paste style of Writer
+S085	3.6 Styles	Copy and paste style	Equal	Equal in both	-	In	Done	-	done	One Copy Style and one Paste Style for the text, the objects, the cells and the charts (B-126)
 S086	3.6 Styles	Object, table and chart styles	Only 15	15.4	D-001	In	Done	-	C2	Styles of objects, tables and charts, applied, made, updated and deleted; the text of a style and the place of a sample are B-300, in C3
 S087	3.6 Styles	Default text box	Different	15.4	D-001	In	Done	-	C3	Set as Default Text Box Appearance
 S088	3.7 Paragraph, lists and columns	Alignment, line and paragraph spacing, inset margin	Equal	Equal in both	-	In	Done	-	C3	Paragraph of Writer

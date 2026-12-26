@@ -863,19 +863,6 @@ impl TextEditor {
         paragraph.format_at(at).0
     }
 
-    /// Takes the style of the text at the selection (STY-08).
-    pub fn copy_style(&self) -> Option<desk_model::CopiedStyle> {
-        let (start, _) = self.selected_positions()?;
-        self.state.borrow().editor.document().copy_style(start).ok()
-    }
-
-    /// Pastes a copied style over the selection.
-    pub fn paste_style(&self, copied: &desk_model::CopiedStyle) {
-        self.format_ranges("Paste Style", |edit, from, to| {
-            edit.paste_style(from, to, copied)
-        });
-    }
-
     /// Selects every use of a style in the body (STY-09). Returns false
     /// when nothing uses it.
     pub fn select_uses(&self, style: StyleId) -> bool {

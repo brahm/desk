@@ -4350,6 +4350,58 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Show each paragraph and character style in its look (B-126) (#620)
+
+##### What this changes
+
+The paragraph styles and the character styles of the Format pane open as the approved mockups writer/67 and 411 draw them, in the three apps.
+
+- Each name shows in the look of its style: font, weight, slant, lines, capitals and color.
+- The paragraph style in use is highlighted, and the character style in use has a check. A style that the text changed has an asterisk, on the button and in the list. Update stands beside the paragraph style in the list.
+- The arrow of each style opens Redefine from Selection, Clear Override, Rename, Delete and Shortcut. They were in the sidebar alone.
+- Clear Override is on only for the style in use, when there is something to clear.
+- A new spreadsheet and a new presentation start with paragraph styles. Every new document starts with the character styles Emphasis, Italic, Link, Red Bold, Strikethrough, Underline and White.
+- The names of the ready styles show in the language of the user, wherever the interface lists them. Two styles of a kind cannot show one name.
+- Ctrl+1 to Ctrl+8 act on the text of a box selected on a sheet. They did nothing there.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- S081, S082, S083 and S084 are done. T139 is done for boxes and shapes. This is the first piece of part 7 of C3.
+- B-116, B-117 and B-119 close. B-126 loses the two points built here.
+- D-186 is new.
+
+##### Decisions assumed
+
+D-186, for what no reading says of iWork 16.0:
+
+- A sheet leaves out Footnote, and a slide leaves out Header & Footer and Footnote. The sizes of the styles of a slide are Desk's own.
+- The three apps start with the character styles read in Pages.
+- The file keeps the names in English, by which Desk finds the headings of an outline. Another program shows them in English.
+- Desk refuses to delete only the style that new text takes.
+
+##### How it was tested
+
+- Tests by the criteria AC-37 to AC-42 of `docs/specs/B-125-text-panes.md`, on a page, a sheet and a slide.
+- The popovers were compared with the mockups in pictures of the running app.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass. One of them, on Go to Page, failed on the loaded machine and passed when run alone.
+
+##### Risk of merging
+
+Low. The popovers read the document each time they open. New documents hold more styles, and files already saved do not change.
+
+##### Left undone
+
+- The styles of the text of a cell stay in C4 (B-324).
+- Copy Style as one command, for objects and cells too, and Movie Styles are the next pieces of part 7 (B-126).
+- The styles in use on the Styles page are B-265, in part 7 too.
+
+##### Records updated
+
+The inventory, the surveys of the three apps, the backlog, the decisions, the specification, the shared functions, the component table, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Build the lists of the approved mockups (B-125) (#619)
 
 ##### What this changes

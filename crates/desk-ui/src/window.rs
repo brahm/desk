@@ -375,7 +375,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 125] = [
+const DOCUMENT_ACTIONS: [&str; 124] = [
     "outline",
     "screen-view",
     "text-size",
@@ -437,8 +437,7 @@ const DOCUMENT_ACTIONS: [&str; 125] = [
     "inspector",
     "fonts",
     "styles-drawer",
-    "copy-paragraph-style",
-    "copy-character-style",
+    "copy-style",
     "import-styles",
     "add-page",
     "insert-page-break",
@@ -502,12 +501,6 @@ const DOCUMENT_ACTIONS: [&str; 125] = [
     "never-hyphenate",
     "allow-hyphenation",
 ];
-
-thread_local! {
-    /// The style that Copy Style took, which Paste Style puts on text of
-    /// any window (STY-08).
-    static COPIED_STYLE: RefCell<Option<desk_model::CopiedStyle>> = const { RefCell::new(None) };
-}
 
 impl DocumentWindow {
     /// The window that holds the tab of the document now.
@@ -2107,9 +2100,6 @@ impl DocumentWindow {
             "export-epub",
             has_document && self.profile.files.is_some_and(|o| o.epub.is_some()),
         );
-        // Paste Style is off until a style is copied, as in Pages.
-        let copied = COPIED_STYLE.with(|c| c.borrow().is_some());
-        self.enable("paste-style", has_document && copied);
         // Screen View is for word processing documents, and while it is
         // on the pages, their thumbnails and their layout do not show
         // (PXV-01).
@@ -2257,10 +2247,11 @@ impl DocumentWindow {
         editor.points_state(&mut state);
         editor.selected_cell_state(&mut state);
         let text = cells || (state.objects == 0 && !editor.selection().is_empty());
+        let in_text =
+            cells || (state.objects == 0 && (!editor.is_page_layout() || editor.story().is_some()));
         let formats = self.window().clipboard().formats();
         Some(commands::State {
-            in_text: cells
-                || (state.objects == 0 && (!editor.is_page_layout() || editor.story().is_some())),
+            in_text,
             text,
             clipboard: !formats.mime_types().is_empty() || !formats.types().is_empty(),
             comments: editor.review_position().1 > 0,
@@ -2283,6 +2274,7 @@ impl DocumentWindow {
             surface: editor.nothing_selected() && !self.profile.writes(),
             guides: !editor.guides_on_page().is_empty(),
             copied_guides: TextEditor::has_copied_guides(),
+            copied_look: (in_text || state.objects > 0) && editor.can_paste_style(),
             ..state
         })
     }
@@ -6094,6 +6086,7 @@ fn context_menu(profile: &Profile, styles: &gio::Menu, link: bool) -> ContextMen
     edit.append_item(&commands::item("win.paste"));
     edit.append_item(&commands::item("win.paste-match-style"));
     menu.append_section(None, &edit);
+    menu.append_section(None, &style_items());
     let tools = gio::Menu::new();
     // One Look Up, as mockup 66 draws it: the dictionary. The Web and
     // Wikipedia stay in Search Commands, with Edit (B-248).
@@ -6144,6 +6137,15 @@ struct ContextMenu {
     hyphenation: gio::Menu,
     field: gio::Menu,
     change: gio::Menu,
+}
+
+/// Copy Style and Paste Style, as the context menus of text and of objects
+/// have them.
+fn style_items() -> gio::Menu {
+    let styles = gio::Menu::new();
+    styles.append_item(&commands::item("win.copy-style"));
+    styles.append_item(&commands::item("win.paste-style"));
+    styles
 }
 
 /// Adds to a context menu the item of the link: Add Link, or Edit Link and
@@ -6261,7 +6263,7 @@ fn objects_menu(profile: &Profile, state: &commands::State) -> gio::Menu {
     layers.append_item(&commands::item("win.send-backward"));
     layers.append_item(&commands::item("win.send-to-back"));
     let placing = objects::placing_menu();
-    let link = gio::Menu::new();
+    let link = style_items();
     if links {
         link_items(&link, state.link);
     }
@@ -6573,8 +6575,7 @@ pub(crate) fn format_menu() -> gio::Menu {
     fonts.append_item(&commands::item("win.colors"));
     fonts.append_item(&commands::item("win.special-characters"));
     let styles = gio::Menu::new();
-    styles.append_item(&commands::item("win.copy-paragraph-style"));
-    styles.append_item(&commands::item("win.copy-character-style"));
+    styles.append_item(&commands::item("win.copy-style"));
     styles.append_item(&commands::item("win.paste-style"));
     styles.append_item(&commands::item("win.paste-match-style"));
     // Format > Phonetic Guide Text… of Pages 15.4 (W071).
@@ -7678,7 +7679,8 @@ mod tests {
         // (KS-1400 to KS-1406, KS-1410).
         const SLIDES: Profile =
             crate::profile::tests::profile("Slides", crate::ContainerKind::Slides);
-        const OBJECT: [&str; 8] = [
+        const OBJECT: [&str; 9] = [
+            "copy-style",
             "cut",
             "copy",
             "flip-horizontal",
@@ -7692,6 +7694,8 @@ mod tests {
         // items need three (KS-0271, NS-0311, PS-3198).
         const NOT_ONE: [&str; 4] = ["unlock", "group", "ungroup", "distribute-objects"];
         const ORDER: [&str; 4] = ["cut", "copy", "send-backward", "send-to-back"];
+        // Of a table cell and of a chart (KS-1403, KS-1404, NS-0303).
+        const FLIPS: [&str; 3] = ["copy-style", "flip-horizontal", "flip-vertical"];
         let found = crate::with_gtk(|| {
             let _ = adw::init();
             let app = adw::Application::builder()
@@ -7709,7 +7713,7 @@ mod tests {
                     .map(|name| document.actions.is_action_enabled(name))
                     .collect()
             };
-            let nothing = read(&["copy-paragraph-style", "cut", "copy"]);
+            let nothing = read(&["copy-style", "cut", "copy"]);
             // The text box first, so that it stays at the back.
             editor.insert_shape(crate::editing::NewShape::TextBox);
             editor.replace_selection("Typing", "x");
@@ -7734,36 +7738,56 @@ mod tests {
             editor.insert_media(desk_model::Media::from_bytes(mov).unwrap(), None);
             let movie = read(&OBJECT);
             editor.insert_table();
-            let cell = read(&["flip-horizontal", "flip-vertical"]);
+            let cell = read(&FLIPS);
             editor.insert_chart(desk_model::chart::ChartKind::Column);
-            let chart = read(&["flip-horizontal", "flip-vertical"]);
+            let chart = read(&FLIPS);
+            // Paste Style, once a look that fits was copied, and with
+            // nothing selected (KS-0270).
+            editor.copy_style();
+            let pasted = read(&["paste-style"]);
+            editor.select_objects(Vec::new());
+            let unselected = read(&["paste-style"]);
             // The box selected as an object, behind all the others.
             editor.select_objects(vec![text_box]);
             let at_back = read(&ORDER);
             document.window().destroy();
             (
-                nothing, line, behind, image, movie, cell, chart, in_box, at_back,
+                nothing,
+                line,
+                behind,
+                image,
+                movie,
+                cell,
+                chart,
+                in_box,
+                at_back,
+                [pasted, unselected].concat(),
             )
         });
-        let Some((nothing, line, behind, image, movie, cell, chart, in_box, at_back)) = found
+        let Some((nothing, line, behind, image, movie, cell, chart, in_box, at_back, paste)) =
+            found
         else {
             assert!(std::env::var_os("CI").is_none(), "no display in CI");
             return;
         };
         // KS-1406: Copy Style is off with nothing selected, as Cut and Copy.
         assert_eq!(nothing, [false; 3]);
+        assert_eq!(paste, [true, false]);
         // KS-1400: a line in front of the others; Arrange cannot move it
         // forward, and Unlock, Group and Ungroup are off.
-        let in_front = [true, true, true, true, true, true, false, false];
+        let in_front = [true, true, true, true, true, true, true, false, false];
         assert_eq!(line, (in_front.to_vec(), vec![false; 4]));
         // KS-1401: a shape with the line in front of it.
-        assert_eq!(behind, (vec![true; 8], vec![false; 4]));
+        assert_eq!(behind, (vec![true; 9], vec![false; 4]));
         // KS-1405: an image, as a shape, here in front.
         assert_eq!(image, (in_front.to_vec(), vec![false; 4]));
         // KS-1410: a movie in front: the flips and Lock are on.
         assert_eq!(movie, in_front);
         // KS-1403 and KS-1404: a table cell and a chart are not flipped.
-        assert_eq!((cell, chart), (vec![false; 2], vec![false; 2]));
+        assert_eq!(
+            (cell, chart),
+            (vec![true, false, false], vec![true, false, false])
+        );
         // KS-1402: text in a box at the back, with no text selected: Cut,
         // Copy, Send Backward and Send to Back are off.
         assert_eq!(in_box, [false; 4]);

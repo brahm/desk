@@ -89,7 +89,7 @@ W072	pages	Done	W1	SF-19	Documents	3	3	0	0	adjust	Differ or are absent: PS-0013 
 W073	pages	Done	W1	SF-39	Text	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Paragraph, character and list styles
 W074	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Show and update overrides
 W075	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Shortcuts for styles
-W076	pages	Done	done	SF-39	Text	36	7	2	0	adjust	Differ or are absent: PS-0274 Copy Style; PS-1170 Copy Style (on); PS-1662 Copy Style (on); and 4 more.	B-126 B-133	Copy and paste style
+W076	pages	Done	done	SF-39	Text	45	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 W077	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Import styles from another document
 W078	pages	Done	done	SF-39	Text	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Find and replace styles
 W080	pages	Done	done	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object, table and chart styles
@@ -220,7 +220,7 @@ T063	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, 
 T064	numbers	Done	done	SF-46	Table	2	2	0	0	adjust	Differ or are absent: NS-0343 Table Options: Title checkbox; NS-1645 Select the table name.	B-136	Table name
 T065	numbers	Started	C4	SF-46	Table	0	0	0	12	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Table outline, grid and cell borders
 T066	numbers	Started	C4	SF-46	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Alternating colors
-T069	numbers	Started	C4	SF-39	Text	0	0	0	10	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126: one Copy Style for text, objects and cells, and Movie Styles.	B-126	Copy and paste style
+T069	numbers	Done	done	SF-39	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 T070	numbers	Started	C4	SF-46	Table	5	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Lock table
 T073	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Copy a table between apps
 T074	numbers	Started	C4	SF-48	Table	35	0	0	38	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Type and edit in cells
@@ -263,7 +263,7 @@ T134	numbers	Done	C3	SF-35	Text	2	0	0	1	reusable	Every row of the survey that ci
 T135	numbers	Done	C3	SF-44	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Capitalization
 T136	numbers	Done	C3	SF-35	Text	2	3	0	2	adjust	Differ or are absent: NS-0182 Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower; NS-1481 Make the text superscript; NS-1482 Make the text subscript.	B-125	Superscript, subscript, baseline
 T137	numbers	Done	C3	SF-35	Text	2	3	0	2	adjust	Differ or are absent: NS-0180 Font > Character Spacing > Use None, Tighten, Loosen; NS-1479 Decrease the space between selected characters; NS-1480 Increase the space between selected characters.	B-125	Character spacing, ligatures
-T139	numbers	Started	C3	SF-39	Text	9	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126: one Copy Style for text, objects and cells, and Movie Styles.	B-126	Paragraph, character and list styles
+T139	numbers	Started	C3	SF-39	Text	9	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. The gap is in B-126: Movie Styles.	B-126	Paragraph, character and list styles
 T140	numbers	Started	C3	SF-35	Text	16	1	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Alignment, spacing, indents, tabs
 T141	numbers	Done	C3	SF-36	Text	9	1	0	2	adjust	Differ or are absent: NS-0661 Formatting: Automatically detect lists.	B-139	Lists with bullets, numbers, levels
 T142	numbers	Done	C3	SF-35	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Columns in a text box
@@ -354,7 +354,7 @@ S081	keynote	Done	C3	SF-39	Text	3	0	0	0	reusable	Every row of the survey that ci
 S082	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Character styles
 S083	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	List styles
 S084	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	F1–F8 shortcuts for styles
-S085	keynote	Started	C3	SF-39	Text	3	0	0	11	adjust	The app does not use it yet, so it takes the mark of its function. The gaps are in B-126: one Copy Style for text, objects and cells, and Movie Styles.	B-126	Copy and paste style
+S085	keynote	Done	done	SF-39	Text	13	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
 S086	keynote	Done	C2	SF-21	Canvas	4	5	0	1	adjust	Differ or are absent: KS-0315 Style tab: Shape Styles, six a page on two pages; KS-0367 Style: Movie Styles, six a page on two pages; KS-0388 Table: Table Styles, six a page on two pages; and 2 more.	B-122 B-126 B-300	Object, table and chart styles
 S087	keynote	Done	C3	SF-39	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box
 S088	keynote	Done	C3	SF-35	Text	11	2	0	1	adjust	Differ or are absent: KS-0137 Text > Align Left, Center, Align Right, Justify; KS-1118 Align the text flush left and flush right (justify).	B-125	Alignment, line and paragraph spacing, inset margin

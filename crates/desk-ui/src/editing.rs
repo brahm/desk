@@ -38,6 +38,7 @@ pub(crate) use gallery::{
 pub(crate) use model3d::HANDLE_RADIUS as MODEL_HANDLE_RADIUS;
 pub(crate) use shape_controls::CONTROL_RADIUS;
 mod connections;
+mod copied_looks;
 mod copies;
 mod custom_formats;
 mod document_kind;

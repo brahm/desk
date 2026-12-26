@@ -197,6 +197,7 @@ impl TextEditor {
             into.groups += count(matches!(o.kind, ObjectKind::Group(_)));
             into.locked += count(o.locked);
             into.flippable += count(o.kind.turns());
+            into.styled += count(super::copied_looks::has_look(&o.kind));
             into.inline += count(!o.locked && o.anchor == Anchor::InText);
             into.with_text += count(!o.locked && moves_with_text(o));
             into.text_box |= selected.len() == 1 && matches!(o.kind, ObjectKind::TextBox(_));

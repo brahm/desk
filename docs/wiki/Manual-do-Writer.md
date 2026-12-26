@@ -297,7 +297,7 @@ Quando você muda a aparência de um parágrafo que tem um estilo, o nome do est
 
 ### Copiar uma aparência
 
-Para dar a aparência de um trecho a outro, selecione-o e pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (parágrafo) ou <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (caractere), depois selecione o outro trecho e pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. *Importar estilos*, no menu dos estilos, traz os estilos de outro documento para este.
+*Copiar estilo* e *Colar estilo* dão a aparência de uma coisa a outra. Selecione um trecho e pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>, depois selecione o outro trecho e pressione <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. Com só algumas letras selecionadas, as letras mudam e o parágrafo fica como está; com parágrafos inteiros, o estilo de parágrafo vai junto. Os mesmos dois comandos, que também estão no menu de contexto, valem para uma forma, uma imagem, uma linha, um gráfico e as células de uma tabela, e você pode colar em vários de uma vez. *Importar estilos*, no menu dos estilos, traz os estilos de outro documento para este.
 
 ### Estilos de objeto, de tabela e de gráfico
 
@@ -515,7 +515,7 @@ As teclas das tarefas mais comuns. O Desk Writer segue os atalhos do GNOME onde 
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Desfazer e refazer, com o nome da mudança |
 | <kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd>                           | Negrito, itálico, sublinhado              |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>8</kbd>                                          | Aplicar o estilo da tecla                 |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copiar e colar um estilo de parágrafo     |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copiar e colar um estilo                  |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd>                      | Buscar, e substituir                      |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd>                                                             | Buscar o próximo                          |
 | <kbd>Ctrl</kbd>+<kbd>;</kbd>                                                             | Próxima palavra com erro                  |

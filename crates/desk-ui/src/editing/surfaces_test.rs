@@ -3191,3 +3191,189 @@ fn t141_s093_an_item_is_dragged_by_its_label() {
         });
     });
 }
+
+/// S085, T069, STY-08 and B-126 (B-125-text-panes AC-43 to AC-46): one Copy
+/// Style and one Paste Style act on the text, on an object and on cells.
+#[test]
+fn s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects() {
+    crate::with_gtk(|| {
+        with_words("one two", |editor, surface, id| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            let weights = || {
+                let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+                [1, 5].map(|at| {
+                    let (style, attrs) = paragraphs[0].format_at(at);
+                    let document = editor.document();
+                    let styles = document.styles();
+                    let look = styles.resolve_character(paragraphs[0].style(), style, &attrs);
+                    look.weight.is_bold()
+                })
+            };
+            pick(editor, (0, 0), (0, 3));
+            editor.set_mark(LetterMark::Bold, true);
+            editor.copy_style();
+            pick(editor, (0, 4), (0, 7));
+            assert!(editor.can_paste_style(), "{}", say("text"));
+            changes(editor, &say("to text"), || editor.paste_style());
+            assert_eq!(weights(), [true, true], "{}", say("to text"));
+            // To the text of a shape selected.
+            let shape = shape(editor, NewShape::Rectangle, (60.0, 60.0, 160.0, 120.0));
+            editor.edit_text_box(shape, 0, None);
+            editor.replace_selection("Typing", "three");
+            editor.leave_story(None);
+            editor.select_objects(vec![shape]);
+            assert!(editor.can_paste_style(), "{}", say("shape"));
+            changes(editor, &say("to a shape"), || editor.paste_style());
+            let text = editor.document().story_paragraphs(Story::TextBox(shape));
+            assert_eq!(text[0].format_at(1).1.weight, Some(FontWeight::BOLD));
+            // A line has no text to take it.
+            editor.insert_shape(NewShape::Line);
+            assert!(!editor.can_paste_style(), "{}", say("line"));
+        });
+    });
+}
+
+#[test]
+fn s085_t069_b126_the_style_of_an_object_goes_to_others() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            let red = Fill::Color(Rgba::rgb(200, 0, 0));
+            let from = shape(editor, NewShape::Rectangle, (40.0, 40.0, 100.0, 60.0));
+            editor.style_objects("Look", |style, _| {
+                style.fill = Some(red.clone());
+                style.stroke = Some(Stroke::new(Rgba::rgb(0, 0, 200), Length::from_points(3)));
+                style.opacity = 60;
+            });
+            editor.edit_text_box(from, 0, None);
+            editor.replace_selection("Typing", "Word");
+            editor.select_all();
+            editor.set_mark(LetterMark::Italic, true);
+            editor.leave_story(None);
+            editor.select_objects(vec![from]);
+            let look = selected(editor).style;
+            editor.copy_style();
+            let star = shape(editor, NewShape::Star, (180.0, 40.0, 80.0, 80.0));
+            editor.edit_text_box(star, 0, None);
+            editor.replace_selection("Typing", "Star");
+            let line = shape(editor, NewShape::Line, (40.0, 140.0, 90.0, 20.0));
+            editor.style_objects("Ends", |style, _| {
+                style.stroke.as_mut().unwrap().end = desk_model::LineEnd::Arrow;
+            });
+            let ends = selected(editor).style.stroke.unwrap().end;
+            editor.insert_picture_at(two_colors(), None);
+            let picture = last(editor);
+            // Several objects, each of its kind, in one step.
+            editor.select_objects(vec![star, line, picture]);
+            assert!(editor.can_paste_style(), "{}", say("objects"));
+            changes(editor, &say("to objects"), || editor.paste_style());
+            let document = editor.document();
+            let of = |id| document.objects().get(id).unwrap().style.clone();
+            assert_eq!(of(star), look, "{}", say("star"));
+            assert_eq!(of(line).stroke.unwrap().end, ends, "{}", say("line"));
+            assert_eq!((of(line).fill, of(line).opacity), (None, 60));
+            assert_eq!((of(picture).fill, of(picture).opacity), (None, 60));
+            assert_eq!(of(picture).stroke, look.stroke);
+            let text = document.story_paragraphs(Story::TextBox(star));
+            assert_eq!(text[0].format_at(1).1.italic, Some(true));
+            // One of a group, or of two objects, is not taken: what was
+            // copied stays (NS-0312, NS-0316).
+            editor.select_objects(vec![star, line]);
+            editor.copy_style();
+            editor.group_objects();
+            editor.copy_style();
+            assert!(!editor.can_paste_style(), "{}", say("group"));
+            editor.select_objects(vec![picture]);
+            assert!(editor.can_paste_style(), "{}", say("picture"));
+            editor.lock_objects(true);
+            assert!(!editor.can_paste_style(), "{}", say("locked"));
+        });
+    });
+}
+
+#[test]
+fn s085_t069_b126_the_style_of_a_cell_goes_to_cells() {
+    use desk_model::table::{Area, Border, BorderSet, CellFill};
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            editor.insert_table();
+            let id = last(editor);
+            let line = Some(Border::solid(2000, Rgba::rgb(200, 0, 0)));
+            let one = |row, col| Area {
+                row,
+                col,
+                rows: 1,
+                cols: 1,
+            };
+            select_cells(editor, id, (1, 1), (1, 1));
+            editor.change_table("Look", |table, _| {
+                table.cell_mut(1, 1).style.fill = Some(CellFill::Color(Rgba::rgb(0, 120, 0)));
+                table.cell_mut(1, 1).style.text.bold = true;
+                table.set_borders(one(1, 1), BorderSet::All, None);
+                table.set_borders(one(1, 1), BorderSet::Bottom, line);
+            });
+            let look = editor.table_of(id).unwrap().cell(1, 1).style.clone();
+            editor.copy_style();
+            select_cells(editor, id, (2, 2), (3, 3));
+            assert!(editor.can_paste_style(), "{}", say("cells"));
+            changes(editor, &say("to cells"), || editor.paste_style());
+            let table = editor.table_of(id).unwrap();
+            for (row, col) in [(2, 2), (2, 3), (3, 2), (3, 3)] {
+                assert_eq!(table.cell(row, col).style, look, "{}", say("cell"));
+            }
+            assert_eq!((table.h_border(4, 2), table.v_border(3, 2)), (line, None));
+            // Not to the whole table, which takes the look of a table.
+            editor.select_objects(vec![id]);
+            assert!(!editor.can_paste_style(), "{}", say("table"));
+            editor.copy_style();
+            assert!(!editor.can_paste_table_style(), "{}", say("table"));
+            editor.copy_table_style();
+            assert!(editor.can_paste_style(), "{}", say("table"));
+            // A chart gives its look to a chart.
+            editor.insert_chart(desk_model::chart::ChartKind::Column);
+            assert!(!editor.can_paste_style(), "{}", say("chart"));
+            editor.copy_style();
+            assert!(editor.can_paste_chart_style(), "{}", say("chart"));
+            let now = editor.current_chart_style();
+            let next = (0..editor.chart_styles().len()).find(|i| Some(*i) != now);
+            editor.apply_chart_style(next.unwrap());
+            changes(editor, &say("to a chart"), || editor.paste_style());
+            assert_eq!(editor.current_chart_style(), now);
+        });
+    });
+}
+
+/// S085 and TXT-04: Paste and Match Style gives the text copied the look of
+/// the text it goes to, and Paste keeps its own.
+#[test]
+fn s085_text_is_pasted_with_its_look_or_with_that_of_its_place() {
+    crate::with_gtk(|| {
+        with_words("one two", |editor, surface, id| {
+            let bold_at_the_end = || {
+                let text = editor.document().story_paragraphs(Story::TextBox(id));
+                let end = text[0].len();
+                (
+                    end,
+                    text[0].format_at(end).1.weight == Some(FontWeight::BOLD),
+                )
+            };
+            pick(editor, (0, 0), (0, 3));
+            editor.set_mark(LetterMark::Bold, true);
+            editor.copy();
+            for (keeps, paste) in [
+                (true, TextEditor::paste as fn(&TextEditor)),
+                (false, TextEditor::paste_matching_style),
+            ] {
+                let (end, _) = bold_at_the_end();
+                pick(editor, (0, end), (0, end));
+                editor.replace_selection("Typing", " ");
+                paste(editor);
+                crate::optimize::tests::wait(|| bold_at_the_end().0 == end + 4);
+                assert_eq!(bold_at_the_end().1, keeps, "{keeps} on a {surface}");
+                editor.undo();
+                assert_eq!(bold_at_the_end().0, end + 1, "undo on a {surface}");
+            }
+        });
+    });
+}

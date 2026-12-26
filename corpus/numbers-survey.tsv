@@ -245,8 +245,8 @@ NS-0211	Format	Image > Super Resolution	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0212	Format	Image > Remove Background, Reset Background	-	In	NOBJ-09 T156	mapped	C2	Image tab > Instant Alpha; Restore Colors in the context menu	same	test	-	B-124-images AC-13. Instant Alpha in the place of the AI of 16.0 (D-003)
 NS-0213	Format	Movie > Optimize for iPhone and iPad	-	In	NOBJ-11 T165	mapped	C2	Movie tab > Optimize for Phones and Tablets	moved	test	-	B-124-media AC-5. It is off for a selection of another kind, as the tab does not show (PS-0272)
 NS-0214	Format	Remove Watermarks	-	Out	T199	-	-	-	out	rule	-	New in 16.0: the watermark of premium content
-NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Copy Style, inactive	planned	rule	-	-
-NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Format pane > Cell > More Cell Options > Paste Style, inactive	planned	rule	-	-
+NS-0215	Format	Copy Style	Option-Cmd-C	In	NTAB-10 NEST-04 T069	mapped	C4	Copy Style (Ctrl+Alt+C), in the context menu and in Search Commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
+NS-0216	Format	Paste Style	Option-Cmd-V	In	NTAB-10 NEST-04 T069	mapped	C4	Paste Style (Ctrl+Alt+V), in the context menu and in Search Commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-0217	Format	Conditional Highlighting…	-	In	NCEL-06 T090	mapped	C4	-	planned	rule	-	-
 NS-0218	Format	Add Link > Webpage, Email, Phone Number, Sheet	Cmd-K	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; context menu > Add Link…	moved	test	-	One item, Add Link…, with Ctrl+K, and the kinds in Link To of the popover (B-169 AC-13). A cell links all of its text (AC-15, D-174)
 NS-0219	Format	Edit Link	Cmd-K	In	NOBJ-06 T154	mapped	C3	Context menu > Edit Link…	same	test	-	B-169 AC-13
@@ -333,7 +333,7 @@ NS-0299	Menus: a chart	Edit: Cut, Copy, Paste, Paste and Match Style, Delete, Du
 NS-0300	Menus: a chart	Insert: as with nothing selected, with Equation… inactive	-	In	NGNM-10 T001	mapped	C1	-	planned	rule	-	-
 NS-0301	Menus: a chart	Table: Select alone; Organize: the three Show Options items	-	In	NGNM-10 T001	mapped	C1	-	planned	rule	-	-
 NS-0302	Menus: a chart	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects and Lock are active; Flip, Unlock, Group and Ungroup are not, nor Bring Forward for the object in front	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
-NS-0303	Menus: a chart	Format: Copy Style is active, Paste Style is not	-	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
+NS-0303	Menus: a chart	Format: Copy Style is active, Paste Style is not	-	In	NEST-04 T069	mapped	C4	The same rules of the commands	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-0304	Menus: a chart	Format > Chart: Chart Type; Edit Chart Data…; Show Title; Hide Legend; Show Border; the items of the Y, Y2 and X axes; Show Series Names; Show Series Value Labels	-	In	NGRF-11 NGRF-13 T121	mapped	C5	-	planned	rule	-	The items of the Y2 axis are inactive but in a 2-axis chart
 NS-0305	Menus: a shape	Arrange: Send Backward, Send to Back, Align Objects, Distribute Objects, Flip Horizontally, Flip Vertically and Lock are active	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9, B-124 AC-11
 NS-0306	Menus: a shape	Format > Font: all its items are active	-	In	NOBJ-03 T133	mapped	C3	-	planned	rule	-	-
@@ -342,7 +342,7 @@ NS-0308	Menus: a shape	Format > Shapes and Lines: Make Editable, Reset Text and 
 NS-0309	Menus: a shape	Format > Image: Mask with Shape alone is active	-	In	NOBJ-09 T155	mapped	C2	Mask with Shape is off for a shape	by decision	test	-	The submenu of Numbers opens, and its items act on an image alone. Desk turns off a command that would do nothing (PXV-62, D-086)
 NS-0310	Menus: a shape	Format > Advanced: Create Shape Style is active; the two placeholders and Set as Default Text Box Appearance are not	-	In	NXVI-77 T169	added	C2	New Style from Selection is on; the placeholders and Set as Default Text Box Appearance are off	same	test	-	B-168 AC-10 and AC-11
 NS-0311	Menus: two shapes	Arrange: Group becomes active; the six Align Objects items are active; Distribute Objects needs three objects	-	In	NOBJ-12 T171 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
-NS-0312	Menus: two shapes	Format: Copy Style is inactive with two objects	-	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
+NS-0312	Menus: two shapes	Format: Copy Style is inactive with two objects	-	In	NEST-04 T069	mapped	C4	The same rules of the commands	same	test	-	B-125 AC-43: b168_ac11_the_rules_turn_commands_on_and_off_as_pages_does
 NS-0313	Menus: two shapes	Format > Shapes and Lines: Unite, Intersect, Subtract and Exclude Shapes become active	-	In	NXVI-72 T160	added	C2	The same rules of the commands	same	test	-	B-168 AC-9 and AC-11
 NS-0314	Menus: a group	The Format sidebar shows Arrange alone, with Title and Caption at its end	-	In	NOBJ-12 NXVI-76 T168 T172	added	C2	The title Group, the content of the Arrange tab, and Title and Caption at the end	same	test	-	B-124 AC-4
 NS-0315	Menus: a group	Arrange: Ungroup is active, Group is not	-	In	NOBJ-12 T172	mapped	C2	The same rules of the commands	same	test	-	B-168 AC-9
@@ -1560,9 +1560,9 @@ NS-1486	Keys: Formatting text	Increase the indent level of a list item or headli
 NS-1487	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
 NS-1488	Keys: Formatting text	Cut the selection	Cmd-X	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1489	Keys: Formatting text	Copy the selection	Cmd-C	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-1490	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
+NS-1490	Keys: Formatting text	Copy the paragraph style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
 NS-1491	Keys: Formatting text	Paste the selection	Cmd-V	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-1492	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
+NS-1492	Keys: Formatting text	Paste the paragraph style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	Ctrl+Alt+V	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
 NS-1493	Keys: Formatting text	Paste and match the style of the destination text	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	-	planned	rule	-	-
 NS-1494	Keys: Formatting text	Add a range to (or remove it from) the selection	Shift-drag or Cmd-drag	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+click and drag	same	screen	-	Seen on a text box: B-169 AC-27
 NS-1495	Keys: Formatting text	Insert a nonbreaking space	Option-Space bar	In	NOBJ-07 T146	mapped	C3	-	planned	rule	-	-
@@ -1604,8 +1604,8 @@ NS-1530	Keys: Objects	Move the selected object one point	Press an arrow key	In	N
 NS-1531	Keys: Objects	Move the selected object ten points	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and an arrow key	same	test	-	B-124, tested on a sheet and on a slide
 NS-1532	Keys: Objects	Move the selected object one screen pixel	Press an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	An arrow key moves it one point	same	test	-	b124_t172_s111_s112 of editing/objects.rs. The guide lists the move by a point and by a screen pixel with the same key
 NS-1533	Keys: Objects	Move the selected object ten screen pixels	Press Shift and an arrow key	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift and an arrow key move it ten points	same	test	-	b124_t172_s111_s112 of editing/objects.rs
-NS-1534	Keys: Objects	Copy the graphic style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
-NS-1535	Keys: Objects	Paste the graphic style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
+NS-1534	Keys: Objects	Copy the graphic style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-45: s085_t069_b126_the_style_of_an_object_goes_to_others
+NS-1535	Keys: Objects	Paste the graphic style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	Ctrl+Alt+V	same	test	-	B-125 AC-45: s085_t069_b126_the_style_of_an_object_goes_to_others
 NS-1536	Keys: Objects	Apply the shape style, but not the text style	Press Option and click a shape or text box style in the sidebar	In	NXVI-77 T169	added	C2	-	absent	code	B-300	A style holds no formatting of text, so there is nothing to leave out (B-300, C3)
 NS-1537	Keys: Objects	Send the selected object to the back	Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	Shift+Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
 NS-1538	Keys: Objects	Send the selected object one layer back	Option-Shift-Cmd-B	In	NOBJ-12 NGNM-11 T172	mapped	C2	Ctrl+[	same	test	-	B-124, tested on a sheet and on a slide
@@ -1672,8 +1672,8 @@ NS-1598	Keys: Tables	Delete the selected table, or the contents of selected cell
 NS-1599	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	NTAB-08 T171	mapped	C2	Shift+drag	same	test	-	Every object moves the same way (TAB-03)
 NS-1600	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1601	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
-NS-1602	Keys: Tables	Copy cell style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
-NS-1603	Keys: Tables	Paste cell style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	-	planned	rule	-	-
+NS-1602	Keys: Tables	Copy cell style	Option-Cmd-C	In	NEST-04 T069	mapped	C4	Ctrl+Alt+C	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
+NS-1603	Keys: Tables	Paste cell style	Option-Cmd-V	In	NEST-04 T069	mapped	C4	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 NS-1604	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	NEST-04 T079	mapped	C4	-	planned	rule	-	-
 NS-1605	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1606	Keys: Tables	Edit a cell	Option-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-

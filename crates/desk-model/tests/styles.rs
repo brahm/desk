@@ -7,7 +7,7 @@
 use desk_model::FontWeight;
 use desk_model::{
     Alignment, CharAttrs, CharacterStyle, Document, Editor, Length, ModelError, ParaAttrs,
-    ParagraphStyle, Position, Style, StyleFamily, StyleId, StyleParts,
+    ParagraphStyle, Position, Style, StyleFamily, StyleId,
 };
 
 /// A document with "one two three" in a paragraph and "four" in another,
@@ -448,7 +448,7 @@ fn sty_08_paste_style_brings_the_style_into_another_document() {
             edit.insert_text(start, "plain text").map(drop)
         })
         .unwrap();
-    let (x, y) = (at(&target, 0, 0), at(&target, 0, 5));
+    let (x, y) = (at(&target, 0, 0), at(&target, 0, 10));
     let text_before = paragraph(&target, 0).text();
     target
         .edit("Paste Style", |edit| edit.paste_style(x, y, &copied))
@@ -463,12 +463,10 @@ fn sty_08_paste_style_brings_the_style_into_another_document() {
     let format = look(&target, 0, 0);
     assert!(format.weight.is_bold() && format.italic);
     assert_eq!(format.font_size, Length::from_points(18));
-    // The text after the selection only takes the paragraph style.
-    assert!(!look(&target, 0, 7).italic);
 }
 
 #[test]
-fn sty_08_paragraph_and_character_styles_are_copied_apart() {
+fn sty_08_b126_paste_style_goes_by_what_is_selected() {
     let (mut source, heading) = editor();
     let (a, b) = (at(&source, 0, 4), at(&source, 0, 7));
     source
@@ -479,7 +477,7 @@ fn sty_08_paragraph_and_character_styles_are_copied_apart() {
         })
         .unwrap();
     let copied = source.document().copy_style(a).unwrap();
-    let paste = |parts| {
+    let paste = |from, to| {
         let mut target = Editor::new(Document::new_word_processing());
         let start = target.document().start();
         target
@@ -487,31 +485,37 @@ fn sty_08_paragraph_and_character_styles_are_copied_apart() {
                 edit.insert_text(start, "plain text").map(drop)
             })
             .unwrap();
-        let (x, y) = (at(&target, 0, 0), at(&target, 0, 5));
-        let copied = copied.clone().only(parts);
+        let (x, y) = (at(&target, 0, from), at(&target, 0, to));
         target
             .edit("Paste Style", |edit| edit.paste_style(x, y, &copied))
             .unwrap();
         target
     };
-    // A character style pasted leaves the paragraph alone.
-    let target = paste(StyleParts::Character);
+    let heading_of = |target: &Editor| {
+        let styles = target.document().styles();
+        let heading = styles.by_name(StyleFamily::Paragraph, "Heading");
+        heading.map(desk_model::Style::id)
+    };
+    // Over a part of the paragraph: the letters look as those copied, the
+    // look of their paragraph too, and the paragraph stays.
+    let target = paste(0, 5);
     let body = target.document().styles().default_paragraph();
     assert_eq!(paragraph(&target, 0).style(), body);
-    assert!(look(&target, 0, 0).italic);
-    assert_ne!(look(&target, 0, 0).font_size, Length::from_points(18));
-    assert!(
-        target
-            .document()
-            .styles()
-            .by_name(StyleFamily::Paragraph, "Heading")
-            .is_none()
-    );
-    // A paragraph style pasted leaves the characters alone.
-    let target = paste(StyleParts::Paragraph);
-    assert_ne!(paragraph(&target, 0).style(), body);
-    assert!(!look(&target, 0, 0).italic);
-    assert_eq!(look(&target, 0, 0).font_size, Length::from_points(18));
+    assert_eq!(heading_of(&target), None);
+    let format = look(&target, 0, 0);
+    assert!(format.weight.is_bold() && format.italic);
+    assert_eq!(format.font_size, Length::from_points(18));
+    let after = look(&target, 0, 7);
+    assert!(!after.weight.is_bold() && !after.italic);
+    // With the cursor alone: the paragraph, and not the letters.
+    let target = paste(3, 3);
+    assert_eq!(Some(paragraph(&target, 0).style()), heading_of(&target));
+    let format = look(&target, 0, 0);
+    assert!(format.weight.is_bold() && !format.italic);
+    // Over the whole paragraph: both.
+    let target = paste(0, 10);
+    assert_eq!(Some(paragraph(&target, 0).style()), heading_of(&target));
+    assert!(look(&target, 0, 9).italic);
 }
 
 #[test]

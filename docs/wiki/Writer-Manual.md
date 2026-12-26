@@ -297,7 +297,7 @@ When you change the look of a paragraph that has a style, its name shows with an
 
 ### Copying a look
 
-To give the look of some text to another, select it and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (paragraph) or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (character), then select the other text and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. *Import Styles*, in the menu of the styles, brings the styles of another document into this one.
+*Copy Style* and *Paste Style* give the look of one thing to another. Select some text and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>, then select the other text and press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. With only some letters selected, the letters change and the paragraph stays as it is; with whole paragraphs, the paragraph style goes too. The same two commands, which the context menu has as well, act on a shape, a picture, a line, a chart and the cells of a table, and you can paste on several at once. *Import Styles*, in the menu of the styles, brings the styles of another document into this one.
 
 ### Object, table and chart styles
 
@@ -517,7 +517,7 @@ The keys of the most common tasks. Desk Writer follows the shortcuts of GNOME wh
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Undo and redo, with the name of the change |
 | <kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd>                           | Bold, italic, underline                    |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>8</kbd>                                          | Apply the style of the key                 |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copy and paste a paragraph style           |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>                       | Copy and paste a style                     |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd>                      | Find, and replace                          |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd>                                                             | Find next                                  |
 | <kbd>Ctrl</kbd>+<kbd>;</kbd>                                                             | Next misspelled word                       |
