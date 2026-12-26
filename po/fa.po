@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 00:47+0000\n"
+"POT-Creation-Date: 2026-12-26 01:02+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Persian\n"
@@ -58,9 +58,9 @@ msgstr "برگه"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:565
 #: crates/desk-tables/src/main.rs:181 crates/desk-tables/src/main.rs:191
 #: crates/desk-ui/src/editing/sheets.rs:63
-#: crates/desk-ui/src/editing/tables.rs:413
-#: crates/desk-ui/src/formatting.rs:498 crates/desk-ui/src/inspector.rs:126
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:260
+#: crates/desk-ui/src/editing/tables.rs:419
+#: crates/desk-ui/src/formatting.rs:501 crates/desk-ui/src/inspector.rs:126
+#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:285
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
 msgstr "جدول"
@@ -91,18 +91,18 @@ msgid "Tables and Charts"
 msgstr "جدول‌ها و نمودارها"
 
 #: crates/desk-tables/src/area.rs:47 crates/desk-tables/src/area.rs:744
-#: crates/desk-ui/src/table_pane.rs:402 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/table_pane.rs:448 crates/desk-ui/src/table_styles.rs:149
 msgid "Table Styles"
 msgstr "سبک‌های جدول"
 
 #: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5981
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:5983
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "یادداشت‌ها"
 
 #: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:5995
+#: crates/desk-ui/src/window.rs:5997
 msgid "Search Results"
 msgstr "نتایج جست‌وجو"
 
@@ -171,7 +171,7 @@ msgstr "تغییر نام برگه"
 #: crates/desk-tables/src/area.rs:516 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:110
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
-#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:234
+#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:259
 #: crates/desk-ui/src/window/format_actions.rs:515
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -304,7 +304,7 @@ msgid_plural "{n} cells"
 msgstr[0] "{n} خانه"
 msgstr[1] "{n} خانه"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:290
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:340
 #: crates/desk-ui/src/undo_names.rs:171
 msgid "Sort"
 msgstr "مرتب‌سازی"
@@ -345,14 +345,14 @@ msgstr "نمودارها"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:558
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:568
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "سند"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:571
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:581
 msgid "Info"
 msgstr "اطلاعات"
 
@@ -492,7 +492,7 @@ msgstr "برگه (_S)"
 msgid "_Duplicate Sheet"
 msgstr "تکثیر برگه (_D)"
 
-#: crates/desk-tables/src/main.rs:137 crates/desk-ui/src/commands.rs:1559
+#: crates/desk-tables/src/main.rs:137 crates/desk-ui/src/commands.rs:1569
 msgid "Re_name…"
 msgstr "تغییر نام (_N)…"
 
@@ -505,7 +505,7 @@ msgid "Move _Right"
 msgstr "انتقال به راست (_R)"
 
 #: crates/desk-tables/src/main.rs:140 crates/desk-tables/src/main.rs:148
-#: crates/desk-ui/src/commands.rs:1284 crates/desk-ui/src/commands.rs:2094
+#: crates/desk-ui/src/commands.rs:1294 crates/desk-ui/src/commands.rs:2104
 #: crates/desk-ui/src/custom_format.rs:305
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
@@ -641,12 +641,12 @@ msgstr "گزینش (_O)…"
 msgid "_Blank Sheet"
 msgstr "برگهٔ خالی (_B)"
 
-#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:735
+#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:745
 msgid "_Duplicate"
 msgstr "تکثیر (_D)"
 
 #: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:360
-#: crates/desk-ui/src/formatting.rs:536 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-ui/src/formatting.rs:546 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "نمودار"
@@ -752,8 +752,8 @@ msgstr "ماندن در صفحه"
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:883
 #: crates/desk-ui/src/object_styles_pane.rs:471
 #: crates/desk-ui/src/object_text_pane.rs:455 crates/desk-ui/src/ready.rs:625
-#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:144
-#: crates/desk-ui/src/rows.rs:394 crates/desk-ui/src/rows/pane.rs:174
+#: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:150
+#: crates/desk-ui/src/rows.rs:400 crates/desk-ui/src/rows/pane.rs:174
 msgid "Different Values"
 msgstr "مقدارهای متفاوت"
 
@@ -852,12 +852,12 @@ msgid "Constrain Proportions"
 msgstr "حفظ تناسب"
 
 #: crates/desk-ui/src/arrange_pane.rs:335 crates/desk-ui/src/export.rs:83
-#: crates/desk-ui/src/rows/pane.rs:448
+#: crates/desk-ui/src/rows/pane.rs:454
 msgid "Off"
 msgstr "خاموش"
 
 #: crates/desk-ui/src/arrange_pane.rs:335 crates/desk-ui/src/export.rs:82
-#: crates/desk-ui/src/review_bar.rs:146 crates/desk-ui/src/rows/pane.rs:448
+#: crates/desk-ui/src/review_bar.rs:146 crates/desk-ui/src/rows/pane.rs:454
 msgid "On"
 msgstr "روشن"
 
@@ -979,13 +979,13 @@ msgstr "عنوان و شرح"
 #: crates/desk-ui/src/chart_pane.rs:329 crates/desk-ui/src/chart_pane.rs:1201
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
-#: crates/desk-ui/src/table_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:262
 msgid "Title"
 msgstr "عنوان"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:145
+#: crates/desk-ui/src/table_pane.rs:161
 msgid "Bottom"
 msgstr "پایین"
 
@@ -996,13 +996,13 @@ msgstr "موقعیت عنوان"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:143
+#: crates/desk-ui/src/table_pane.rs:159
 msgid "Top"
 msgstr "بالا"
 
 #: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:332
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
-#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:239
+#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:264
 msgid "Caption"
 msgstr "زیرنویس"
 
@@ -1040,7 +1040,7 @@ msgstr "سرصفحه"
 msgid "_Position"
 msgstr "موقعیت (_P)"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2121
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2131
 msgid "_Alignment"
 msgstr "تراز (_A)"
 
@@ -1050,7 +1050,7 @@ msgstr "تراز (_A)"
 msgid "Left"
 msgstr "چپ"
 
-#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1187
+#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1197
 #: crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
@@ -1230,12 +1230,12 @@ msgstr "گرفته‌شده"
 msgid "Insert"
 msgstr "درج"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1693
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1703
 #: crates/desk-ui/src/custom_format.rs:262
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:45
-#: crates/desk-ui/src/window.rs:6569
+#: crates/desk-ui/src/window.rs:6575
 msgid "Delete"
 msgstr "حذف"
 
@@ -1243,7 +1243,7 @@ msgstr "حذف"
 #: crates/desk-ui/src/lib.rs:226 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
 #: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2651
-#: crates/desk-ui/src/window.rs:3881 crates/desk-ui/src/window.rs:5913
+#: crates/desk-ui/src/window.rs:3881 crates/desk-ui/src/window.rs:5915
 #: crates/desk-ui/src/window/format_actions.rs:544
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1301,8 +1301,8 @@ msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} بند"
 msgstr[1] "{n} بند"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:501
-#: crates/desk-ui/src/table_pane.rs:322
+#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:511
+#: crates/desk-ui/src/table_pane.rs:368
 msgid "Cell"
 msgstr "خانه"
 
@@ -1461,7 +1461,7 @@ msgstr "بافت‌ها"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1529 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1539 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1471,7 +1471,7 @@ msgstr "بافت‌ها"
 #: crates/desk-ui/src/styles_drawer.rs:1010
 #: crates/desk-ui/src/styles_drawer.rs:1015
 #: crates/desk-ui/src/styles_drawer.rs:1130 crates/desk-ui/src/tab_stops.rs:50
-#: crates/desk-ui/src/table_pane.rs:332 crates/desk-ui/src/window/slides.rs:411
+#: crates/desk-ui/src/table_pane.rs:378 crates/desk-ui/src/window/slides.rs:411
 msgid "None"
 msgstr "هیچ"
 
@@ -1682,12 +1682,12 @@ msgstr "صحنهٔ سه‌بعدی"
 msgid "Text Of"
 msgstr "متنِ"
 
-#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1087
+#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1097
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 msgid "Bold"
 msgstr "پررنگ"
 
-#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1090
+#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1100
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
@@ -1720,7 +1720,7 @@ msgstr "اندازه"
 #: crates/desk-ui/src/paragraph_borders.rs:178
 #: crates/desk-ui/src/preferences.rs:70 crates/desk-ui/src/shape_pane.rs:128
 #: crates/desk-ui/src/shape_pane.rs:180 crates/desk-ui/src/shape_pane.rs:190
-#: crates/desk-ui/src/table_pane.rs:247 crates/desk-ui/src/table_pane.rs:317
+#: crates/desk-ui/src/table_pane.rs:272 crates/desk-ui/src/table_pane.rs:363
 msgid "Points"
 msgstr "پوینت"
 
@@ -1796,7 +1796,7 @@ msgstr "خطوط شبکه"
 msgid "Value Labels"
 msgstr "برچسب‌های مقدار"
 
-#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:306
+#: crates/desk-ui/src/chart_pane.rs:466 crates/desk-ui/src/table_pane.rs:352
 msgid "Decimals"
 msgstr "اعشار"
 
@@ -1808,7 +1808,7 @@ msgstr "-1 برای خودکار"
 msgid "Axis Title"
 msgstr "عنوان محور"
 
-#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:539
+#: crates/desk-ui/src/chart_pane.rs:470 crates/desk-ui/src/formatting.rs:549
 msgid "Axis"
 msgstr "محور"
 
@@ -1861,7 +1861,7 @@ msgstr "برداشتن خط مرجع"
 msgid "Type"
 msgstr "نوع"
 
-#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:336
+#: crates/desk-ui/src/chart_pane.rs:535 crates/desk-ui/src/table_pane.rs:382
 msgid "Value"
 msgstr "مقدار"
 
@@ -1882,7 +1882,7 @@ msgid "Reference Lines"
 msgstr "خطوط مرجع"
 
 #: crates/desk-ui/src/chart_pane.rs:554 crates/desk-ui/src/chart_pane.rs:589
-#: crates/desk-ui/src/formatting.rs:540
+#: crates/desk-ui/src/formatting.rs:550
 msgid "Series"
 msgstr "سری"
 
@@ -1895,7 +1895,7 @@ msgid "Inside End"
 msgstr "انتهای داخلی"
 
 #: crates/desk-ui/src/chart_pane.rs:568 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:144
+#: crates/desk-ui/src/table_pane.rs:160
 msgid "Middle"
 msgstr "میانه"
 
@@ -1940,16 +1940,16 @@ msgstr "میله‌های خطا"
 msgid "Amount"
 msgstr "مقدار"
 
-#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:393
+#: crates/desk-ui/src/chart_pane.rs:615 crates/desk-ui/src/table_pane.rs:439
 msgid "Copy Style"
 msgstr "کپی سبک"
 
-#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:394
+#: crates/desk-ui/src/chart_pane.rs:616 crates/desk-ui/src/table_pane.rs:440
 #: crates/desk-ui/src/undo_names.rs:158
 msgid "Paste Style"
 msgstr "چسباندن سبک"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:395
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_pane.rs:441
 msgid "Create Style"
 msgstr "ساختن سبک"
 
@@ -2012,1897 +2012,1898 @@ msgstr "رنگ سند"
 msgid "Custom…"
 msgstr "سفارشی…"
 
-#: crates/desk-ui/src/commands.rs:682 crates/desk-ui/src/commands.rs:693
+#: crates/desk-ui/src/commands.rs:692 crates/desk-ui/src/commands.rs:703
 msgid "New document"
 msgstr "سند تازه"
 
-#: crates/desk-ui/src/commands.rs:687
+#: crates/desk-ui/src/commands.rs:697
 msgid "_New Document"
 msgstr "سند تازه (_N)"
 
-#: crates/desk-ui/src/commands.rs:688 crates/desk-ui/src/commands.rs:706
+#: crates/desk-ui/src/commands.rs:698 crates/desk-ui/src/commands.rs:716
 msgid "New…"
 msgstr "تازه…"
 
-#: crates/desk-ui/src/commands.rs:700
+#: crates/desk-ui/src/commands.rs:710
 msgid "New window"
 msgstr "پنجرهٔ تازه"
 
-#: crates/desk-ui/src/commands.rs:705
+#: crates/desk-ui/src/commands.rs:715
 msgid "_New Window"
 msgstr "پنجرهٔ تازه (_N)"
 
-#: crates/desk-ui/src/commands.rs:709
+#: crates/desk-ui/src/commands.rs:719
 msgid "Open a document"
 msgstr "باز کردن یک سند"
 
-#: crates/desk-ui/src/commands.rs:714
+#: crates/desk-ui/src/commands.rs:724
 msgid "_Open…"
 msgstr "باز کردن (_O)…"
 
-#: crates/desk-ui/src/commands.rs:715
+#: crates/desk-ui/src/commands.rs:725
 msgid "_Clear List"
 msgstr "پاک کردن فهرست (_C)"
 
-#: crates/desk-ui/src/commands.rs:716
+#: crates/desk-ui/src/commands.rs:726
 msgid "Clear the list of recent documents"
 msgstr "پاک کردن فهرست سندهای اخیر"
 
-#: crates/desk-ui/src/commands.rs:718 crates/desk-ui/src/window.rs:2937
+#: crates/desk-ui/src/commands.rs:728 crates/desk-ui/src/window.rs:2937
 msgid "Save"
 msgstr "ذخیره"
 
-#: crates/desk-ui/src/commands.rs:718 crates/desk-ui/src/window.rs:4235
+#: crates/desk-ui/src/commands.rs:728 crates/desk-ui/src/window.rs:4235
 msgid "_Save"
 msgstr "ذخیره (_S)"
 
-#: crates/desk-ui/src/commands.rs:721
+#: crates/desk-ui/src/commands.rs:731
 msgid "Save As"
 msgstr "ذخیره با نام"
 
-#: crates/desk-ui/src/commands.rs:726
+#: crates/desk-ui/src/commands.rs:736
 msgid "Save _As…"
 msgstr "ذخیره با نام (_A)…"
 
-#: crates/desk-ui/src/commands.rs:727
+#: crates/desk-ui/src/commands.rs:737
 msgid "Print"
 msgstr "چاپ"
 
-#: crates/desk-ui/src/commands.rs:727
+#: crates/desk-ui/src/commands.rs:737
 msgid "_Print…"
 msgstr "چاپ (_P)…"
 
-#: crates/desk-ui/src/commands.rs:730 crates/desk-ui/src/commands.rs:1274
+#: crates/desk-ui/src/commands.rs:740 crates/desk-ui/src/commands.rs:1284
 #: crates/desk-ui/src/undo_names.rs:70
 msgid "Duplicate"
 msgstr "تکثیر"
 
-#: crates/desk-ui/src/commands.rs:738
+#: crates/desk-ui/src/commands.rs:748
 msgid "Document info"
 msgstr "اطلاعات سند"
 
-#: crates/desk-ui/src/commands.rs:743
+#: crates/desk-ui/src/commands.rs:753
 msgid "Document _Info"
 msgstr "اطلاعات سند (_I)"
 
-#: crates/desk-ui/src/commands.rs:747
+#: crates/desk-ui/src/commands.rs:757
 msgid "Close the document"
 msgstr "بستن سند"
 
-#: crates/desk-ui/src/commands.rs:752
+#: crates/desk-ui/src/commands.rs:762
 msgid "C_lose"
 msgstr "بستن (_L)"
 
-#: crates/desk-ui/src/commands.rs:755
+#: crates/desk-ui/src/commands.rs:765
 msgid "Close the window"
 msgstr "بستن پنجره"
 
-#: crates/desk-ui/src/commands.rs:760
+#: crates/desk-ui/src/commands.rs:770
 msgid "Close _Window"
 msgstr "بستن پنجره (_W)"
 
-#: crates/desk-ui/src/commands.rs:763
+#: crates/desk-ui/src/commands.rs:773
 msgid "Close all windows"
 msgstr "بستن همهٔ پنجره‌ها"
 
-#: crates/desk-ui/src/commands.rs:768
+#: crates/desk-ui/src/commands.rs:778
 msgid "Close _All Windows"
 msgstr "بستن همهٔ پنجره‌ها (_A)"
 
-#: crates/desk-ui/src/commands.rs:769
+#: crates/desk-ui/src/commands.rs:779
 msgid "Move Tab to _New Window"
 msgstr "جابه‌جایی زبانه به پنجرهٔ تازه (_N)"
 
-#: crates/desk-ui/src/commands.rs:770
+#: crates/desk-ui/src/commands.rs:780
 msgid "_Merge All Windows"
 msgstr "ادغام همهٔ پنجره‌ها (_M)"
 
-#: crates/desk-ui/src/commands.rs:773
+#: crates/desk-ui/src/commands.rs:783
 msgid "Previous or next document"
 msgstr "سند قبلی یا بعدی"
 
-#: crates/desk-ui/src/commands.rs:779
+#: crates/desk-ui/src/commands.rs:789
 msgid "Next or previous document"
 msgstr "سند بعدی یا قبلی"
 
-#: crates/desk-ui/src/commands.rs:785
+#: crates/desk-ui/src/commands.rs:795
 msgid "First to ninth document"
 msgstr "سند اول تا نهم"
 
-#: crates/desk-ui/src/commands.rs:792 crates/desk-ui/src/preferences.rs:973
+#: crates/desk-ui/src/commands.rs:802 crates/desk-ui/src/preferences.rs:973
 msgid "Preferences"
 msgstr "ترجیحات"
 
-#: crates/desk-ui/src/commands.rs:797
+#: crates/desk-ui/src/commands.rs:807
 msgid "_Preferences"
 msgstr "ترجیحات (_P)"
 
-#: crates/desk-ui/src/commands.rs:798
+#: crates/desk-ui/src/commands.rs:808
 msgid "Settings…"
 msgstr "ترجیحات…"
 
-#: crates/desk-ui/src/commands.rs:801
+#: crates/desk-ui/src/commands.rs:811
 msgid "Keyboard shortcuts"
 msgstr "میان‌برهای صفحه‌کلید"
 
-#: crates/desk-ui/src/commands.rs:806
+#: crates/desk-ui/src/commands.rs:816
 msgid "_Keyboard Shortcuts"
 msgstr "میان‌برهای صفحه‌کلید (_K)"
 
-#: crates/desk-ui/src/commands.rs:809
+#: crates/desk-ui/src/commands.rs:819
 msgid "Search commands"
 msgstr "جست‌وجوی فرمان‌ها"
 
-#: crates/desk-ui/src/commands.rs:814
+#: crates/desk-ui/src/commands.rs:824
 msgid "Search _Commands…"
 msgstr "جست‌وجوی فرمان‌ها (_C)…"
 
-#: crates/desk-ui/src/commands.rs:815
+#: crates/desk-ui/src/commands.rs:825
 msgid "Help"
 msgstr "راهنما"
 
-#: crates/desk-ui/src/commands.rs:815
+#: crates/desk-ui/src/commands.rs:825
 msgid "_Help"
 msgstr "راهنما (_H)"
 
-#: crates/desk-ui/src/commands.rs:816
+#: crates/desk-ui/src/commands.rs:826
 msgid "Main menu"
 msgstr "منوی اصلی"
 
-#: crates/desk-ui/src/commands.rs:818
+#: crates/desk-ui/src/commands.rs:828
 msgid "Context menu"
 msgstr "منوی زمینه"
 
-#: crates/desk-ui/src/commands.rs:823
+#: crates/desk-ui/src/commands.rs:833
 msgid "Quit"
 msgstr "خروج"
 
-#: crates/desk-ui/src/commands.rs:827
+#: crates/desk-ui/src/commands.rs:837
 msgid "Show the sidebar"
 msgstr "نمایش نوار کناری"
 
-#: crates/desk-ui/src/commands.rs:834 crates/desk-ui/src/window/header.rs:146
+#: crates/desk-ui/src/commands.rs:844 crates/desk-ui/src/window/header.rs:146
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Inspector"
 msgstr "بازرس"
 
-#: crates/desk-ui/src/commands.rs:844
+#: crates/desk-ui/src/commands.rs:854
 msgid "Next tab of the Inspector"
 msgstr "نمایش زبانهٔ بعدی بازرس"
 
-#: crates/desk-ui/src/commands.rs:849
+#: crates/desk-ui/src/commands.rs:859
 msgid "Show Next Inspector Tab"
 msgstr "نمایش زبانهٔ بعدی بازرس"
 
-#: crates/desk-ui/src/commands.rs:852
+#: crates/desk-ui/src/commands.rs:862
 msgid "Previous tab of the Inspector"
 msgstr "نمایش زبانهٔ قبلی بازرس"
 
-#: crates/desk-ui/src/commands.rs:857
+#: crates/desk-ui/src/commands.rs:867
 msgid "Show Previous Inspector Tab"
 msgstr "نمایش زبانهٔ قبلی بازرس"
 
-#: crates/desk-ui/src/commands.rs:860
+#: crates/desk-ui/src/commands.rs:870
 msgid "Show the styles in the sidebar"
 msgstr "نمایش سبک‌ها در نوار کناری"
 
-#: crates/desk-ui/src/commands.rs:865
+#: crates/desk-ui/src/commands.rs:875
 msgid "_Styles"
 msgstr "سبک‌ها (_S)"
 
-#: crates/desk-ui/src/commands.rs:868
+#: crates/desk-ui/src/commands.rs:878
 msgid "Show colors"
 msgstr "نمایش رنگ‌ها"
 
-#: crates/desk-ui/src/commands.rs:873
+#: crates/desk-ui/src/commands.rs:883
 msgid "_Colors…"
 msgstr "رنگ‌ها (_C)…"
 
-#: crates/desk-ui/src/commands.rs:877
+#: crates/desk-ui/src/commands.rs:887
 msgid "Show the functions"
 msgstr "نمایش تابع‌ها"
 
-#: crates/desk-ui/src/commands.rs:884 crates/desk-ui/src/find.rs:285
+#: crates/desk-ui/src/commands.rs:894 crates/desk-ui/src/find.rs:285
 #: crates/desk-ui/src/find.rs:378
 msgid "Find & Replace"
 msgstr "یافتن و جایگزینی"
 
-#: crates/desk-ui/src/commands.rs:891 crates/desk-ui/src/find.rs:318
+#: crates/desk-ui/src/commands.rs:901 crates/desk-ui/src/find.rs:318
 #: crates/desk-ui/src/undo_names.rs:162
 msgid "Replace"
 msgstr "جایگزینی"
 
-#: crates/desk-ui/src/commands.rs:898
+#: crates/desk-ui/src/commands.rs:908
 msgid "Find next"
 msgstr "یافتن بعدی"
 
-#: crates/desk-ui/src/commands.rs:905
+#: crates/desk-ui/src/commands.rs:915
 msgid "Find previous"
 msgstr "یافتن قبلی"
 
-#: crates/desk-ui/src/commands.rs:912
+#: crates/desk-ui/src/commands.rs:922
 msgid "Use selection for Find"
 msgstr "استفاده از گزینش برای یافتن"
 
-#: crates/desk-ui/src/commands.rs:921
+#: crates/desk-ui/src/commands.rs:931
 msgid "Use Selection for Replace"
 msgstr "استفاده از گزینش برای جایگزینی"
 
-#: crates/desk-ui/src/commands.rs:926
+#: crates/desk-ui/src/commands.rs:936
 msgid "Jump to the selection"
 msgstr "پرش به گزینش"
 
-#: crates/desk-ui/src/commands.rs:933
+#: crates/desk-ui/src/commands.rs:943
 #: crates/desk-ui/src/document_controls.rs:441
 msgid "Go to Page"
 msgstr "رفتن به صفحه"
 
-#: crates/desk-ui/src/commands.rs:938
+#: crates/desk-ui/src/commands.rs:948
 msgid "Page…"
 msgstr "صفحه…"
 
-#: crates/desk-ui/src/commands.rs:942
+#: crates/desk-ui/src/commands.rs:952
 msgid "Show the search results in the sidebar"
 msgstr "نمایش نتایج جست‌وجو در نوار کناری"
 
-#: crates/desk-ui/src/commands.rs:947
+#: crates/desk-ui/src/commands.rs:957
 msgid "Searc_h Results"
 msgstr "نتایج جست‌وجو (_H)"
 
-#: crates/desk-ui/src/commands.rs:950 crates/desk-ui/src/window.rs:874
+#: crates/desk-ui/src/commands.rs:960 crates/desk-ui/src/window.rs:874
 msgid "Spelling and Grammar"
 msgstr "املا و دستور زبان"
 
-#: crates/desk-ui/src/commands.rs:955 crates/desk-ui/src/window.rs:6173
+#: crates/desk-ui/src/commands.rs:965 crates/desk-ui/src/window.rs:6175
 msgid "Spe_lling and Grammar"
 msgstr "املا و دستور زبان (_L)"
 
-#: crates/desk-ui/src/commands.rs:956
+#: crates/desk-ui/src/commands.rs:966
 msgid "Show Spelling and Grammar"
 msgstr "نمایش املا و دستور زبان"
 
-#: crates/desk-ui/src/commands.rs:959
+#: crates/desk-ui/src/commands.rs:969
 msgid "Zoom in"
 msgstr "بزرگ‌نمایی"
 
-#: crates/desk-ui/src/commands.rs:966
+#: crates/desk-ui/src/commands.rs:976
 msgid "Zoom out"
 msgstr "کوچک‌نمایی"
 
-#: crates/desk-ui/src/commands.rs:973
+#: crates/desk-ui/src/commands.rs:983
 msgid "Actual size"
 msgstr "اندازهٔ واقعی"
 
-#: crates/desk-ui/src/commands.rs:980
+#: crates/desk-ui/src/commands.rs:990
 msgid "Zoom to the selection"
 msgstr "بزرگنمایی تا گزینش"
 
-#: crates/desk-ui/src/commands.rs:985
+#: crates/desk-ui/src/commands.rs:995
 msgid "Zoom to _Selection"
 msgstr "بزرگنمایی تا گزینش (_S)"
 
-#: crates/desk-ui/src/commands.rs:987
+#: crates/desk-ui/src/commands.rs:997
 msgid "Fullscreen"
 msgstr "تمام‌صفحه"
 
-#: crates/desk-ui/src/commands.rs:988
+#: crates/desk-ui/src/commands.rs:998
 msgid "_Fullscreen"
 msgstr "تمام‌صفحه (_F)"
 
-#: crates/desk-ui/src/commands.rs:989
+#: crates/desk-ui/src/commands.rs:999
 msgid "Enter Full Screen"
 msgstr "تمام‌صفحه"
 
-#: crates/desk-ui/src/commands.rs:991
+#: crates/desk-ui/src/commands.rs:1001
 msgid "Undo"
 msgstr "واگرد"
 
-#: crates/desk-ui/src/commands.rs:994
+#: crates/desk-ui/src/commands.rs:1004
 msgid "Redo"
 msgstr "از نو"
 
-#: crates/desk-ui/src/commands.rs:999 crates/desk-ui/src/undo_names.rs:223
+#: crates/desk-ui/src/commands.rs:1009 crates/desk-ui/src/undo_names.rs:223
 msgid "Cut"
 msgstr "برش"
 
-#: crates/desk-ui/src/commands.rs:1000 crates/desk-ui/src/commands.rs:2090
+#: crates/desk-ui/src/commands.rs:1010 crates/desk-ui/src/commands.rs:2100
 msgid "Cu_t"
 msgstr "برش (_T)"
 
-#: crates/desk-ui/src/commands.rs:1002
+#: crates/desk-ui/src/commands.rs:1012
 msgid "Copy"
 msgstr "کپی"
 
-#: crates/desk-ui/src/commands.rs:1003 crates/desk-ui/src/commands.rs:2091
+#: crates/desk-ui/src/commands.rs:1013 crates/desk-ui/src/commands.rs:2101
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "کپی (_C)"
 
-#: crates/desk-ui/src/commands.rs:1005 crates/desk-ui/src/undo_names.rs:157
+#: crates/desk-ui/src/commands.rs:1015 crates/desk-ui/src/undo_names.rs:157
 msgid "Paste"
 msgstr "چسباندن"
 
-#: crates/desk-ui/src/commands.rs:1006 crates/desk-ui/src/commands.rs:2092
+#: crates/desk-ui/src/commands.rs:1016 crates/desk-ui/src/commands.rs:2102
 msgid "_Paste"
 msgstr "چسباندن (_P)"
 
-#: crates/desk-ui/src/commands.rs:1011
+#: crates/desk-ui/src/commands.rs:1021
 msgid "Paste and match style"
 msgstr "چسباندن و هماهنگ کردن سبک"
 
-#: crates/desk-ui/src/commands.rs:1016
+#: crates/desk-ui/src/commands.rs:1026
 msgid "Paste and _Match Style"
 msgstr "چسباندن و هماهنگ کردن سبک (_M)"
 
-#: crates/desk-ui/src/commands.rs:1020
+#: crates/desk-ui/src/commands.rs:1030
 msgid "Select all"
 msgstr "گزینش همه"
 
-#: crates/desk-ui/src/commands.rs:1025 crates/desk-ui/src/commands.rs:2095
+#: crates/desk-ui/src/commands.rs:1035 crates/desk-ui/src/commands.rs:2105
 msgid "Select _All"
 msgstr "گزینش همه (_A)"
 
-#: crates/desk-ui/src/commands.rs:1028
+#: crates/desk-ui/src/commands.rs:1038
 msgid "Deselect all"
 msgstr "لغو گزینش همه"
 
-#: crates/desk-ui/src/commands.rs:1033 crates/desk-ui/src/window.rs:3692
+#: crates/desk-ui/src/commands.rs:1043 crates/desk-ui/src/window.rs:3692
 msgid "_Deselect All"
 msgstr "لغو گزینش همه (_D)"
 
-#: crates/desk-ui/src/commands.rs:1036
+#: crates/desk-ui/src/commands.rs:1046
 msgid "Special characters"
 msgstr "نویسه‌های ویژه"
 
-#: crates/desk-ui/src/commands.rs:1041
+#: crates/desk-ui/src/commands.rs:1051
 msgid "Special _Characters…"
 msgstr "نویسه‌های ویژه (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1042
+#: crates/desk-ui/src/commands.rs:1052
 msgid "Emoji & Symbols"
 msgstr "اموجی و نمادها"
 
-#: crates/desk-ui/src/commands.rs:1043
+#: crates/desk-ui/src/commands.rs:1053
 msgid "Line break"
 msgstr "شکست سطر"
 
-#: crates/desk-ui/src/commands.rs:1044 crates/desk-ui/src/commands.rs:1594
+#: crates/desk-ui/src/commands.rs:1054 crates/desk-ui/src/commands.rs:1604
 msgid "Insert page break"
 msgstr "درج شکست صفحه"
 
-#: crates/desk-ui/src/commands.rs:1046
+#: crates/desk-ui/src/commands.rs:1056
 msgid "Delete the word before"
 msgstr "حذف واژهٔ پیشین"
 
-#: crates/desk-ui/src/commands.rs:1052
+#: crates/desk-ui/src/commands.rs:1062
 msgid "Move by word"
 msgstr "جابه‌جایی واژه به واژه"
 
-#: crates/desk-ui/src/commands.rs:1058
+#: crates/desk-ui/src/commands.rs:1068
 msgid "Move by paragraph"
 msgstr "جابه‌جایی بند به بند"
 
-#: crates/desk-ui/src/commands.rs:1064
+#: crates/desk-ui/src/commands.rs:1074
 msgid "Start or end of the line"
 msgstr "آغاز یا پایان سطر"
 
-#: crates/desk-ui/src/commands.rs:1070
+#: crates/desk-ui/src/commands.rs:1080
 msgid "Start or end of the document"
 msgstr "آغاز یا پایان سند"
 
-#: crates/desk-ui/src/commands.rs:1076
+#: crates/desk-ui/src/commands.rs:1086
 msgid "Select while moving"
 msgstr "گزینش هنگام جابه‌جایی"
 
-#: crates/desk-ui/src/commands.rs:1082
+#: crates/desk-ui/src/commands.rs:1092
 msgid "Change the level of a list item alone"
 msgstr "تغییر سطح تنها یک مورد فهرست"
 
-#: crates/desk-ui/src/commands.rs:1088
+#: crates/desk-ui/src/commands.rs:1098
 msgid "_Bold"
 msgstr "پررنگ (_B)"
 
-#: crates/desk-ui/src/commands.rs:1091
+#: crates/desk-ui/src/commands.rs:1101
 msgid "_Italic"
 msgstr "کج (_I)"
 
-#: crates/desk-ui/src/commands.rs:1095 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/commands.rs:1105 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
 #: crates/desk-ui/src/object_text_pane.rs:49
 #: crates/desk-ui/src/style_looks.rs:52
 msgid "Underline"
 msgstr "زیرخط"
 
-#: crates/desk-ui/src/commands.rs:1100
+#: crates/desk-ui/src/commands.rs:1110
 msgid "_Underline"
 msgstr "زیرخط (_U)"
 
-#: crates/desk-ui/src/commands.rs:1104
+#: crates/desk-ui/src/commands.rs:1114
 msgid "Make the text bigger"
 msgstr "بزرگ‌تر کردن متن"
 
-#: crates/desk-ui/src/commands.rs:1109
+#: crates/desk-ui/src/commands.rs:1119
 msgid "Bi_gger"
 msgstr "بزرگ‌تر (_G)"
 
-#: crates/desk-ui/src/commands.rs:1113
+#: crates/desk-ui/src/commands.rs:1123
 msgid "Make the text smaller"
 msgstr "کوچک‌تر کردن متن"
 
-#: crates/desk-ui/src/commands.rs:1118
+#: crates/desk-ui/src/commands.rs:1128
 msgid "S_maller"
 msgstr "کوچک‌تر (_M)"
 
-#: crates/desk-ui/src/commands.rs:1122
+#: crates/desk-ui/src/commands.rs:1132
 msgid "Tighten the character spacing"
 msgstr "فشرده کردن فاصلهٔ نویسه‌ها"
 
-#: crates/desk-ui/src/commands.rs:1127
+#: crates/desk-ui/src/commands.rs:1137
 msgid "_Tighten"
 msgstr "فشرده کردن (_T)"
 
-#: crates/desk-ui/src/commands.rs:1131
+#: crates/desk-ui/src/commands.rs:1141
 msgid "Loosen the character spacing"
 msgstr "باز کردن فاصلهٔ نویسه‌ها"
 
-#: crates/desk-ui/src/commands.rs:1136
+#: crates/desk-ui/src/commands.rs:1146
 msgid "_Loosen"
 msgstr "باز کردن (_L)"
 
-#: crates/desk-ui/src/commands.rs:1140 crates/desk-ui/src/effects.rs:102
+#: crates/desk-ui/src/commands.rs:1150 crates/desk-ui/src/effects.rs:102
 msgid "Superscript"
 msgstr "بالانویس"
 
-#: crates/desk-ui/src/commands.rs:1145
+#: crates/desk-ui/src/commands.rs:1155
 msgid "_Superscript"
 msgstr "بالانویس (_S)"
 
-#: crates/desk-ui/src/commands.rs:1149 crates/desk-ui/src/effects.rs:103
+#: crates/desk-ui/src/commands.rs:1159 crates/desk-ui/src/effects.rs:103
 msgid "Subscript"
 msgstr "زیرنویس"
 
-#: crates/desk-ui/src/commands.rs:1154
+#: crates/desk-ui/src/commands.rs:1164
 msgid "Su_bscript"
 msgstr "زیرنویس (_B)"
 
-#: crates/desk-ui/src/commands.rs:1157
+#: crates/desk-ui/src/commands.rs:1167
 msgid "Decrease or increase the indent"
 msgstr "کاهش یا افزایش تورفتگی"
 
-#: crates/desk-ui/src/commands.rs:1163
+#: crates/desk-ui/src/commands.rs:1173
 msgid "Type a nonbreaking space"
 msgstr "نوشتن فاصلهٔ نشکن"
 
-#: crates/desk-ui/src/commands.rs:1170
+#: crates/desk-ui/src/commands.rs:1180
 msgid "Add or edit a link"
 msgstr "افزودن یا ویرایش پیوند"
 
-#: crates/desk-ui/src/commands.rs:1175
+#: crates/desk-ui/src/commands.rs:1185
 msgid "_Hyperlink"
 msgstr "ابرپیوند (_H)"
 
-#: crates/desk-ui/src/commands.rs:1176
+#: crates/desk-ui/src/commands.rs:1186
 msgid "Add Link…"
 msgstr "درج پیوند…"
 
-#: crates/desk-ui/src/commands.rs:1180
+#: crates/desk-ui/src/commands.rs:1190
 msgid "Align left"
 msgstr "چپ‌چین"
 
-#: crates/desk-ui/src/commands.rs:1194
+#: crates/desk-ui/src/commands.rs:1204
 msgid "Align right"
 msgstr "راست‌چین"
 
-#: crates/desk-ui/src/commands.rs:1201 crates/desk-ui/src/format_pane.rs:65
+#: crates/desk-ui/src/commands.rs:1211 crates/desk-ui/src/format_pane.rs:65
 #: crates/desk-ui/src/object_text_pane.rs:67
 msgid "Justify"
 msgstr "هم‌ترازی دوطرفه"
 
-#: crates/desk-ui/src/commands.rs:1208
+#: crates/desk-ui/src/commands.rs:1218
 msgid "Align a cell automatically"
 msgstr "تراز خودکار خانه"
 
-#: crates/desk-ui/src/commands.rs:1213 crates/desk-ui/src/table_pane.rs:351
+#: crates/desk-ui/src/commands.rs:1223 crates/desk-ui/src/table_pane.rs:397
 msgid "Auto-Align Table Cell"
 msgstr "تراز خودکار خانهٔ جدول"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1227
 msgid "Copy style"
 msgstr "کپی سبک"
 
-#: crates/desk-ui/src/commands.rs:1222
+#: crates/desk-ui/src/commands.rs:1232
 msgid "Cop_y Style"
 msgstr "کپی _سبک"
 
-#: crates/desk-ui/src/commands.rs:1226
+#: crates/desk-ui/src/commands.rs:1236
 msgid "Paste style"
 msgstr "چسباندن سبک"
 
-#: crates/desk-ui/src/commands.rs:1231
+#: crates/desk-ui/src/commands.rs:1241
 msgid "Paste Sty_le"
 msgstr "چسباندن سبک (_L)"
 
-#: crates/desk-ui/src/commands.rs:1234
+#: crates/desk-ui/src/commands.rs:1244
 msgid "Apply the style of the key"
 msgstr "اعمال سبکِ آن کلید"
 
-#: crates/desk-ui/src/commands.rs:1249
+#: crates/desk-ui/src/commands.rs:1259
 msgid "Apply a style and drop the formatting over it"
 msgstr "اعمال یک سبک و کنار گذاشتن قالب‌بندی روی آن"
 
-#: crates/desk-ui/src/commands.rs:1256
+#: crates/desk-ui/src/commands.rs:1266
 msgid "Find the next misspelled word"
 msgstr "یافتن واژهٔ غلط بعدی"
 
-#: crates/desk-ui/src/commands.rs:1261
+#: crates/desk-ui/src/commands.rs:1271
 msgid "_Check Document Now"
 msgstr "بررسی سند هم‌اکنون (_C)"
 
-#: crates/desk-ui/src/commands.rs:1267
+#: crates/desk-ui/src/commands.rs:1277
 msgid "Select the next object"
 msgstr "گزینش شیء بعدی"
 
-#: crates/desk-ui/src/commands.rs:1279
+#: crates/desk-ui/src/commands.rs:1289
 msgid "Dupl_icate"
 msgstr "تکثیر (_I)"
 
-#: crates/desk-ui/src/commands.rs:1287
+#: crates/desk-ui/src/commands.rs:1297
 msgid "Replace _Image…"
 msgstr "_جایگزینی تصویر…"
 
-#: crates/desk-ui/src/commands.rs:1290
+#: crates/desk-ui/src/commands.rs:1300
 msgid "Replace Mo_vie…"
 msgstr "جایگزینی _فیلم…"
 
-#: crates/desk-ui/src/commands.rs:1293
+#: crates/desk-ui/src/commands.rs:1303
 msgid "Edit E_quation…"
 msgstr "_ویرایش معادله…"
 
-#: crates/desk-ui/src/commands.rs:1299
+#: crates/desk-ui/src/commands.rs:1309
 msgid "Choose an image, movie or sound"
 msgstr "گزینش تصویر، فیلم یا صدا"
 
-#: crates/desk-ui/src/commands.rs:1304
+#: crates/desk-ui/src/commands.rs:1314
 msgid "_Image, Movie or Sound…"
 msgstr "تصویر، فیلم یا صدا (_I)…"
 
-#: crates/desk-ui/src/commands.rs:1305 crates/desk-ui/src/fill_rows.rs:192
+#: crates/desk-ui/src/commands.rs:1315 crates/desk-ui/src/fill_rows.rs:192
 msgid "Choose…"
 msgstr "انتخاب…"
 
-#: crates/desk-ui/src/commands.rs:1309
+#: crates/desk-ui/src/commands.rs:1319
 msgid "Insert an equation"
 msgstr "درج معادله"
 
-#: crates/desk-ui/src/commands.rs:1314
+#: crates/desk-ui/src/commands.rs:1324
 msgid "_Equation…"
 msgstr "معادله (_E)…"
 
-#: crates/desk-ui/src/commands.rs:1319
+#: crates/desk-ui/src/commands.rs:1329
 msgid "Draw with the pen"
 msgstr "کشیدن با قلم"
 
-#: crates/desk-ui/src/commands.rs:1324 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1334 crates/desk-ui/src/shape_popover.rs:148
 msgid "Pe_n"
 msgstr "قلم (_N)"
 
-#: crates/desk-ui/src/commands.rs:1325
+#: crates/desk-ui/src/commands.rs:1335
 msgid "Draw with Pen"
 msgstr "کشیدن با قلم"
 
-#: crates/desk-ui/src/commands.rs:1330
+#: crates/desk-ui/src/commands.rs:1340
 msgid "Change the mask of the image"
 msgstr "ماسک تصویر را تغییر می‌دهد"
 
-#: crates/desk-ui/src/commands.rs:1335
+#: crates/desk-ui/src/commands.rs:1345
 msgid "_Edit Mask"
 msgstr "ویرایش ماسک (_E)"
 
-#: crates/desk-ui/src/commands.rs:1336 crates/desk-ui/src/window.rs:6493
+#: crates/desk-ui/src/commands.rs:1346 crates/desk-ui/src/window.rs:6499
 msgid "Mask with Selection"
 msgstr "ماسک با گزینش"
 
-#: crates/desk-ui/src/commands.rs:1340
+#: crates/desk-ui/src/commands.rs:1350
 msgid "Bring to front"
 msgstr "آوردن به جلوترین"
 
-#: crates/desk-ui/src/commands.rs:1345
+#: crates/desk-ui/src/commands.rs:1355
 msgid "Bring to _Front"
 msgstr "آوردن به جلوترین (_F)"
 
-#: crates/desk-ui/src/commands.rs:1349
+#: crates/desk-ui/src/commands.rs:1359
 msgid "Bring forward"
 msgstr "یک لایه جلوتر"
 
-#: crates/desk-ui/src/commands.rs:1354
+#: crates/desk-ui/src/commands.rs:1364
 msgid "Bring _Forward"
 msgstr "یک لایه جلوتر (_F)"
 
-#: crates/desk-ui/src/commands.rs:1358
+#: crates/desk-ui/src/commands.rs:1368
 msgid "Send backward"
 msgstr "یک لایه عقب‌تر"
 
-#: crates/desk-ui/src/commands.rs:1363
+#: crates/desk-ui/src/commands.rs:1373
 msgid "Send _Backward"
 msgstr "یک لایه عقب‌تر (_B)"
 
-#: crates/desk-ui/src/commands.rs:1367
+#: crates/desk-ui/src/commands.rs:1377
 msgid "Send to back"
 msgstr "فرستادن به پشت‌ترین"
 
-#: crates/desk-ui/src/commands.rs:1372
+#: crates/desk-ui/src/commands.rs:1382
 msgid "Send to Bac_k"
 msgstr "فرستادن به پشت‌ترین (_K)"
 
-#: crates/desk-ui/src/commands.rs:1376 crates/desk-ui/src/undo_names.rs:295
+#: crates/desk-ui/src/commands.rs:1386 crates/desk-ui/src/undo_names.rs:295
 msgid "Group"
 msgstr "گروه کردن"
 
-#: crates/desk-ui/src/commands.rs:1381
+#: crates/desk-ui/src/commands.rs:1391
 msgid "_Group"
 msgstr "گروه کردن (_G)"
 
-#: crates/desk-ui/src/commands.rs:1385 crates/desk-ui/src/undo_names.rs:314
+#: crates/desk-ui/src/commands.rs:1395 crates/desk-ui/src/undo_names.rs:314
 msgid "Ungroup"
 msgstr "لغو گروه"
 
-#: crates/desk-ui/src/commands.rs:1390
+#: crates/desk-ui/src/commands.rs:1400
 msgid "_Ungroup"
 msgstr "لغو گروه (_U)"
 
-#: crates/desk-ui/src/commands.rs:1392
+#: crates/desk-ui/src/commands.rs:1402
 msgid "Lock"
 msgstr "قفل"
 
-#: crates/desk-ui/src/commands.rs:1393
+#: crates/desk-ui/src/commands.rs:1403
 msgid "_Lock"
 msgstr "قفل (_L)"
 
-#: crates/desk-ui/src/commands.rs:1397
+#: crates/desk-ui/src/commands.rs:1407
 msgid "Unlock"
 msgstr "باز کردن قفل"
 
-#: crates/desk-ui/src/commands.rs:1402
+#: crates/desk-ui/src/commands.rs:1412
 msgid "U_nlock"
 msgstr "باز کردن قفل (_N)"
 
-#: crates/desk-ui/src/commands.rs:1408
+#: crates/desk-ui/src/commands.rs:1418
 msgid "Define as text placeholder"
 msgstr "تعریف به‌عنوان جانگهدار متن"
 
-#: crates/desk-ui/src/commands.rs:1416
+#: crates/desk-ui/src/commands.rs:1426
 msgid "Define as media placeholder"
 msgstr "تعریف به‌عنوان جانگهدار رسانه"
 
-#: crates/desk-ui/src/commands.rs:1423
+#: crates/desk-ui/src/commands.rs:1433
 msgid "Nudge the selected objects"
 msgstr "تکان دادن اشیای گزیده"
 
-#: crates/desk-ui/src/commands.rs:1428
+#: crates/desk-ui/src/commands.rs:1438
 msgid "Deselect the objects"
 msgstr "لغو گزینش اشیا"
 
-#: crates/desk-ui/src/commands.rs:1432
+#: crates/desk-ui/src/commands.rs:1442
 msgid "Show ruler"
 msgstr "نمایش خط‌کش"
 
-#: crates/desk-ui/src/commands.rs:1437
+#: crates/desk-ui/src/commands.rs:1447
 msgid "_Ruler"
 msgstr "خط‌کش (_R)"
 
-#: crates/desk-ui/src/commands.rs:1438
+#: crates/desk-ui/src/commands.rs:1448
 msgid "Show Rulers"
 msgstr "نمایش خط‌کش‌ها"
 
-#: crates/desk-ui/src/commands.rs:1441
+#: crates/desk-ui/src/commands.rs:1451
 msgid "Show invisibles (breaks and spaces)"
 msgstr "نمایش نویسه‌های نامرئی (شکست‌ها و فاصله‌ها)"
 
-#: crates/desk-ui/src/commands.rs:1446
+#: crates/desk-ui/src/commands.rs:1456
 msgid "_Invisibles"
 msgstr "نویسه‌های نامرئی (_I)"
 
-#: crates/desk-ui/src/commands.rs:1449
+#: crates/desk-ui/src/commands.rs:1459
 msgid "Show layout"
 msgstr "نمایش چیدمان"
 
-#: crates/desk-ui/src/commands.rs:1454
+#: crates/desk-ui/src/commands.rs:1464
 msgid "_Layout"
 msgstr "چیدمان (_L)"
 
-#: crates/desk-ui/src/commands.rs:1457
+#: crates/desk-ui/src/commands.rs:1467
 msgid "Screen View"
 msgstr "نمای صفحه‌نمایش"
 
-#: crates/desk-ui/src/commands.rs:1462
+#: crates/desk-ui/src/commands.rs:1472
 msgid "Scr_een View"
 msgstr "نمای صفحه‌نمایش (_E)"
 
-#: crates/desk-ui/src/commands.rs:1463
+#: crates/desk-ui/src/commands.rs:1473
 msgid "Enter Screen View"
 msgstr "نمای صفحه‌نمایش"
 
-#: crates/desk-ui/src/commands.rs:1467
+#: crates/desk-ui/src/commands.rs:1477
 msgid "Comment on the selection or the word"
 msgstr "یادداشت روی گزینش یا واژه"
 
-#: crates/desk-ui/src/commands.rs:1472 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1482 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "یادداشت (_M)"
 
-#: crates/desk-ui/src/commands.rs:1476
+#: crates/desk-ui/src/commands.rs:1486
 msgid "Next comment"
 msgstr "یادداشت بعدی"
 
-#: crates/desk-ui/src/commands.rs:1481 crates/desk-ui/src/comments_page.rs:233
+#: crates/desk-ui/src/commands.rs:1491 crates/desk-ui/src/comments_page.rs:233
 #: crates/desk-ui/src/surface_comments.rs:235
 msgid "Next Comment"
 msgstr "یادداشت بعدی"
 
-#: crates/desk-ui/src/commands.rs:1482
+#: crates/desk-ui/src/commands.rs:1492
 msgid "Show Next Comment or Change"
 msgstr "یادداشت یا تغییر بعدی"
 
-#: crates/desk-ui/src/commands.rs:1486
+#: crates/desk-ui/src/commands.rs:1496
 msgid "Previous comment"
 msgstr "یادداشت قبلی"
 
-#: crates/desk-ui/src/commands.rs:1491 crates/desk-ui/src/comments_page.rs:231
+#: crates/desk-ui/src/commands.rs:1501 crates/desk-ui/src/comments_page.rs:231
 #: crates/desk-ui/src/surface_comments.rs:233
 msgid "Previous Comment"
 msgstr "یادداشت قبلی"
 
-#: crates/desk-ui/src/commands.rs:1492
+#: crates/desk-ui/src/commands.rs:1502
 msgid "Show Previous Comment or Change"
 msgstr "یادداشت یا تغییر قبلی"
 
-#: crates/desk-ui/src/commands.rs:1498
+#: crates/desk-ui/src/commands.rs:1508
 msgid "New slide"
 msgstr "اسلاید تازه"
 
-#: crates/desk-ui/src/commands.rs:1503
+#: crates/desk-ui/src/commands.rs:1513
 msgid "_New Slide"
 msgstr "اسلاید تازه (_N)"
 
-#: crates/desk-ui/src/commands.rs:1506
+#: crates/desk-ui/src/commands.rs:1516
 msgid "Skip slide"
 msgstr "رد شدن از اسلاید"
 
-#: crates/desk-ui/src/commands.rs:1511
+#: crates/desk-ui/src/commands.rs:1521
 msgid "_Skip Slide"
 msgstr "رد شدن از اسلاید (_S)"
 
-#: crates/desk-ui/src/commands.rs:1514
+#: crates/desk-ui/src/commands.rs:1524
 msgid "Comment on the slide"
 msgstr "یادداشت روی اسلاید"
 
-#: crates/desk-ui/src/commands.rs:1519 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6187 crates/desk-ui/src/window.rs:6414
-#: crates/desk-ui/src/window.rs:6463
+#: crates/desk-ui/src/commands.rs:1529 crates/desk-ui/src/comments_page.rs:247
+#: crates/desk-ui/src/window.rs:6189 crates/desk-ui/src/window.rs:6420
+#: crates/desk-ui/src/window.rs:6469
 msgid "_Add Comment"
 msgstr "افزودن یادداشت (_A)"
 
-#: crates/desk-ui/src/commands.rs:1522 crates/desk-ui/src/editing/find.rs:370
+#: crates/desk-ui/src/commands.rs:1532 crates/desk-ui/src/editing/find.rs:370
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
 msgstr "یادداشت‌های ارائه‌دهنده"
 
-#: crates/desk-ui/src/commands.rs:1527
+#: crates/desk-ui/src/commands.rs:1537
 msgid "Presenter _Notes"
 msgstr "یادداشت‌های ارائه‌دهنده (_N)"
 
-#: crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:1538
 msgid "Show Presenter Notes"
 msgstr "نمایش یادداشت‌های ارائه‌دهنده"
 
-#: crates/desk-ui/src/commands.rs:1530
+#: crates/desk-ui/src/commands.rs:1540
 msgid "Previous or next slide"
 msgstr "اسلاید قبلی یا بعدی"
 
-#: crates/desk-ui/src/commands.rs:1536
+#: crates/desk-ui/src/commands.rs:1546
 msgid "First or last slide"
 msgstr "اسلاید نخست یا آخر"
 
-#: crates/desk-ui/src/commands.rs:1543
+#: crates/desk-ui/src/commands.rs:1553
 msgid "Play the presentation"
 msgstr "پخش ارائه"
 
-#: crates/desk-ui/src/commands.rs:1548
+#: crates/desk-ui/src/commands.rs:1558
 msgid "Play from _Start"
 msgstr "پخش از آغاز (_S)"
 
-#: crates/desk-ui/src/commands.rs:1550
+#: crates/desk-ui/src/commands.rs:1560
 msgid "Browse All Versions…"
 msgstr "مرور همهٔ نسخه‌ها…"
 
-#: crates/desk-ui/src/commands.rs:1550
+#: crates/desk-ui/src/commands.rs:1560
 msgid "_Browse Versions…"
 msgstr "مرور نسخه‌ها (_B)…"
 
-#: crates/desk-ui/src/commands.rs:1551
+#: crates/desk-ui/src/commands.rs:1561
 msgid "_PDF…"
 msgstr "PDF (_P)…"
 
-#: crates/desk-ui/src/commands.rs:1552
+#: crates/desk-ui/src/commands.rs:1562
 msgid "_Word…"
 msgstr "Word (_W)…"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1563
 msgid "_EPUB…"
 msgstr "EPUB (_E)…"
 
-#: crates/desk-ui/src/commands.rs:1554
+#: crates/desk-ui/src/commands.rs:1564
 msgid "_Lock Document"
 msgstr "قفل کردن سند (_L)"
 
-#: crates/desk-ui/src/commands.rs:1555
+#: crates/desk-ui/src/commands.rs:1565
 msgid "_Language and Region…"
 msgstr "زبان و منطقه (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1566
 msgid "Language & Region…"
 msgstr "زبان و منطقه…"
 
-#: crates/desk-ui/src/commands.rs:1557
+#: crates/desk-ui/src/commands.rs:1567
 msgid "Reduce File _Size…"
 msgstr "کاهش اندازهٔ پرونده (_S)…"
 
-#: crates/desk-ui/src/commands.rs:1558
+#: crates/desk-ui/src/commands.rs:1568
 msgid "Save a _Copy…"
 msgstr "ذخیرهٔ یک رونوشت (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1560
+#: crates/desk-ui/src/commands.rs:1570
 msgid "_Move To…"
 msgstr "انتقال به (_M)…"
 
-#: crates/desk-ui/src/commands.rs:1561
+#: crates/desk-ui/src/commands.rs:1571
 msgid "Revert to _Last Opened"
 msgstr "بازگشت به آخرین باز شده (_L)"
 
-#: crates/desk-ui/src/commands.rs:1562
+#: crates/desk-ui/src/commands.rs:1572
 msgid "_Import Styles…"
 msgstr "درون‌ریزی سبک‌ها (_I)…"
 
-#: crates/desk-ui/src/commands.rs:1563
+#: crates/desk-ui/src/commands.rs:1573
 msgid "Page _Thumbnails"
 msgstr "تصاویر کوچک صفحه‌ها (_T)"
 
-#: crates/desk-ui/src/commands.rs:1564
+#: crates/desk-ui/src/commands.rs:1574
 msgid "Table of C_ontents"
 msgstr "فهرست مطالب (_O)"
 
-#: crates/desk-ui/src/commands.rs:1565
+#: crates/desk-ui/src/commands.rs:1575
 msgid "Show Comments Pane"
 msgstr "نمایش قاب یادداشت‌ها"
 
-#: crates/desk-ui/src/commands.rs:1565
+#: crates/desk-ui/src/commands.rs:1575
 msgid "_Comments"
 msgstr "یادداشت‌ها (_C)"
 
-#: crates/desk-ui/src/commands.rs:1566
+#: crates/desk-ui/src/commands.rs:1576
 msgid "Edit Page _Templates"
 msgstr "ویرایش الگوهای صفحه (_T)"
 
-#: crates/desk-ui/src/commands.rs:1568
+#: crates/desk-ui/src/commands.rs:1578
 msgid "Show _Guides"
 msgstr "نمایش راهنماها (_G)"
 
-#: crates/desk-ui/src/commands.rs:1569
+#: crates/desk-ui/src/commands.rs:1579
 msgid "Show Page _Template Guides"
 msgstr "نمایش راهنماهای الگوی صفحه (_T)"
 
-#: crates/desk-ui/src/commands.rs:1570
+#: crates/desk-ui/src/commands.rs:1580
 msgid "_Clear All Guides"
 msgstr "پاک کردن همهٔ راهنماها (_C)"
 
-#: crates/desk-ui/src/commands.rs:1571
+#: crates/desk-ui/src/commands.rs:1581
 msgid "C_opy Guides"
 msgstr "رونوشت از راهنماها (_O)"
 
-#: crates/desk-ui/src/commands.rs:1574
+#: crates/desk-ui/src/commands.rs:1584
 msgid "_Paste Guides"
 msgstr "چسباندن راهنماها (_P)"
 
-#: crates/desk-ui/src/commands.rs:1577
+#: crates/desk-ui/src/commands.rs:1587
 msgid "Document _Warnings"
 msgstr "هشدارهای سند (_W)"
 
-#: crates/desk-ui/src/commands.rs:1577
+#: crates/desk-ui/src/commands.rs:1587
 msgid "Show Warnings"
 msgstr "نمایش هشدارهای سند"
 
-#: crates/desk-ui/src/commands.rs:1578
+#: crates/desk-ui/src/commands.rs:1588
 msgid "As _Outline"
 msgstr "به‌صورت طرح کلی (_O)"
 
-#: crates/desk-ui/src/commands.rs:1579
+#: crates/desk-ui/src/commands.rs:1589
 msgid "_Auto"
 msgstr "خودکار (_A)"
 
-#: crates/desk-ui/src/commands.rs:1580
+#: crates/desk-ui/src/commands.rs:1590
 msgid "_Bigger"
 msgstr "بزرگ‌تر (_B)"
 
-#: crates/desk-ui/src/commands.rs:1581
+#: crates/desk-ui/src/commands.rs:1591
 msgid "_Smaller"
 msgstr "کوچک‌تر (_S)"
 
-#: crates/desk-ui/src/commands.rs:1582
+#: crates/desk-ui/src/commands.rs:1592
 msgid "_Table"
 msgstr "جدول (_T)"
 
-#: crates/desk-ui/src/commands.rs:1583 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1593 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "جعبهٔ متن (_X)"
 
-#: crates/desk-ui/src/commands.rs:1584
+#: crates/desk-ui/src/commands.rs:1594
 msgid "3D _Object…"
 msgstr "شیء سه‌بعدی (_O)…"
 
-#: crates/desk-ui/src/commands.rs:1585
+#: crates/desk-ui/src/commands.rs:1595
 msgid "Record _Audio…"
 msgstr "ضبط صدا (_A)…"
 
-#: crates/desk-ui/src/commands.rs:1586
+#: crates/desk-ui/src/commands.rs:1596
 msgid "Image _Gallery"
 msgstr "نگارخانهٔ تصاویر (_G)"
 
-#: crates/desk-ui/src/commands.rs:1587 crates/desk-ui/src/shape_popover.rs:149
+#: crates/desk-ui/src/commands.rs:1597 crates/desk-ui/src/shape_popover.rs:149
 msgid "Dra_wing"
 msgstr "طرح (_W)"
 
-#: crates/desk-ui/src/commands.rs:1590
+#: crates/desk-ui/src/commands.rs:1600
 msgid "_Blank Page"
 msgstr "صفحهٔ خالی (_B)"
 
-#: crates/desk-ui/src/commands.rs:1591 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1601 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:76 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:672
 msgid "Add Page"
 msgstr "افزودن صفحه"
 
-#: crates/desk-ui/src/commands.rs:1593
+#: crates/desk-ui/src/commands.rs:1603
 msgid "_Page Break"
 msgstr "شکست صفحه (_P)"
 
-#: crates/desk-ui/src/commands.rs:1597
+#: crates/desk-ui/src/commands.rs:1607
 msgid "_Column Break"
 msgstr "شکست ستون (_C)"
 
-#: crates/desk-ui/src/commands.rs:1598
+#: crates/desk-ui/src/commands.rs:1608
 msgid "Insert column break"
 msgstr "درج شکست ستون"
 
-#: crates/desk-ui/src/commands.rs:1600
+#: crates/desk-ui/src/commands.rs:1610
 msgid "_Layout Break"
 msgstr "شکست چیدمان (_L)"
 
-#: crates/desk-ui/src/commands.rs:1601
+#: crates/desk-ui/src/commands.rs:1611
 msgid "Insert layout break"
 msgstr "درج شکست چیدمان"
 
-#: crates/desk-ui/src/commands.rs:1603
+#: crates/desk-ui/src/commands.rs:1613
 msgid "_Section Break"
 msgstr "شکست بخش (_S)"
 
-#: crates/desk-ui/src/commands.rs:1604
+#: crates/desk-ui/src/commands.rs:1614
 msgid "Insert section break"
 msgstr "درج شکست بخش"
 
-#: crates/desk-ui/src/commands.rs:1607
+#: crates/desk-ui/src/commands.rs:1617
 msgid "_Captured Pages…"
 msgstr "صفحه‌های گرفته‌شده (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1608
+#: crates/desk-ui/src/commands.rs:1618
 msgid "_Auto Page Numbers…"
 msgstr "شماره‌گذاری خودکار صفحه (_A)…"
 
-#: crates/desk-ui/src/commands.rs:1609
+#: crates/desk-ui/src/commands.rs:1619
 msgid "Page _Number"
 msgstr "شمارهٔ صفحه (_N)"
 
-#: crates/desk-ui/src/commands.rs:1610
+#: crates/desk-ui/src/commands.rs:1620
 msgid "Page Co_unt"
 msgstr "شمار صفحه‌ها (_U)"
 
-#: crates/desk-ui/src/commands.rs:1611
+#: crates/desk-ui/src/commands.rs:1621
 msgid "_Date"
 msgstr "تاریخ (_D)"
 
-#: crates/desk-ui/src/commands.rs:1612
+#: crates/desk-ui/src/commands.rs:1622
 msgid "Date & Time"
 msgstr "تاریخ و زمان"
 
-#: crates/desk-ui/src/commands.rs:1614
+#: crates/desk-ui/src/commands.rs:1624
 msgid "_File Name"
 msgstr "نام پرونده (_F)"
 
-#: crates/desk-ui/src/commands.rs:1615
+#: crates/desk-ui/src/commands.rs:1625
 msgid "Foot_note"
 msgstr "پاورقی (_N)"
 
-#: crates/desk-ui/src/commands.rs:1618
+#: crates/desk-ui/src/commands.rs:1628
 msgid "Ne_xt Note"
 msgstr "پانوشت بعدی (_X)"
 
-#: crates/desk-ui/src/commands.rs:1619
+#: crates/desk-ui/src/commands.rs:1629
 msgid "Pre_vious Note"
 msgstr "پانوشت قبلی (_V)"
 
-#: crates/desk-ui/src/commands.rs:1620
+#: crates/desk-ui/src/commands.rs:1630
 msgid "Update Table of C_ontents"
 msgstr "به‌روزرسانی فهرست مطالب (_O)"
 
-#: crates/desk-ui/src/commands.rs:1621
+#: crates/desk-ui/src/commands.rs:1631
 msgid "_Bookmark"
 msgstr "نشانک (_B)"
 
-#: crates/desk-ui/src/commands.rs:1626
+#: crates/desk-ui/src/commands.rs:1636
 msgid "Manage Bookmark _Suggestions"
 msgstr "مدیریت پیشنهادهای نشانک (_S)"
 
-#: crates/desk-ui/src/commands.rs:1628
+#: crates/desk-ui/src/commands.rs:1638
 msgid "Edit _Link…"
 msgstr "ویرایش پیوند (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1629
+#: crates/desk-ui/src/commands.rs:1639
 msgid "_Remove Link"
 msgstr "برداشتن پیوند (_R)"
 
-#: crates/desk-ui/src/commands.rs:1630
+#: crates/desk-ui/src/commands.rs:1640
 msgid "Add _Linked Text Box"
 msgstr "افزودن جعبهٔ متن پیوسته (_L)"
 
-#: crates/desk-ui/src/commands.rs:1631
+#: crates/desk-ui/src/commands.rs:1641
 msgid "Start _Thread"
 msgstr "آغاز رشته (_K)"
 
-#: crates/desk-ui/src/commands.rs:1634
+#: crates/desk-ui/src/commands.rs:1644
 msgid "_New Thread"
 msgstr "رشتهٔ تازه (_E)"
 
-#: crates/desk-ui/src/commands.rs:1635 crates/desk-ui/src/undo_names.rs:34
+#: crates/desk-ui/src/commands.rs:1645 crates/desk-ui/src/undo_names.rs:34
 msgid "Create New Thread"
 msgstr "ساختن رشتهٔ تازه"
 
-#: crates/desk-ui/src/commands.rs:1638
+#: crates/desk-ui/src/commands.rs:1648
 msgid "_Layout Order"
 msgstr "ترتیب چیدمان (_M)"
 
-#: crates/desk-ui/src/commands.rs:1643
+#: crates/desk-ui/src/commands.rs:1653
 msgid "_Select All Text Boxes in the Thread"
 msgstr "گزینش همهٔ جعبه‌های متن رشته (_R)"
 
-#: crates/desk-ui/src/commands.rs:1647
+#: crates/desk-ui/src/commands.rs:1657
 msgid "_Remove from the Thread"
 msgstr "برداشتن از رشته (_X)"
 
-#: crates/desk-ui/src/commands.rs:1650
+#: crates/desk-ui/src/commands.rs:1660
 msgid "S_traight Connection Line"
 msgstr "خط اتصال راست (_T)"
 
-#: crates/desk-ui/src/commands.rs:1653 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1663 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "خط اتصال خمیده (_U)"
 
-#: crates/desk-ui/src/commands.rs:1657
+#: crates/desk-ui/src/commands.rs:1667
 msgid "Corn_er Connection Line"
 msgstr "خط اتصال گوشه‌دار (_E)"
 
-#: crates/desk-ui/src/commands.rs:1659
+#: crates/desk-ui/src/commands.rs:1669
 msgid "Right Angle Connection Line"
 msgstr "خط اتصال با زاویهٔ قائمه"
 
-#: crates/desk-ui/src/commands.rs:1660 crates/desk-ui/src/undo_names.rs:103
+#: crates/desk-ui/src/commands.rs:1670 crates/desk-ui/src/undo_names.rs:103
 msgid "Change Line Type"
 msgstr "تغییر نوع خط"
 
-#: crates/desk-ui/src/commands.rs:1661
+#: crates/desk-ui/src/commands.rs:1671
 msgid "Save as _Template…"
 msgstr "ذخیره به‌عنوان الگو (_T)…"
 
-#: crates/desk-ui/src/commands.rs:1662
+#: crates/desk-ui/src/commands.rs:1672
 msgid "Convert to Page _Layout…"
 msgstr "تبدیل به چیدمان صفحه (_L)…"
 
-#: crates/desk-ui/src/commands.rs:1665
+#: crates/desk-ui/src/commands.rs:1675
 msgid "Convert to _Word Processing"
 msgstr "تبدیل به واژه‌پردازی (_W)"
 
-#: crates/desk-ui/src/commands.rs:1668
+#: crates/desk-ui/src/commands.rs:1678
 msgid "_Find…"
 msgstr "یافتن (_F)…"
 
-#: crates/desk-ui/src/commands.rs:1669
+#: crates/desk-ui/src/commands.rs:1679
 msgid "Play from _This Slide"
 msgstr "پخش از این اسلاید (_T)"
 
-#: crates/desk-ui/src/commands.rs:1670
+#: crates/desk-ui/src/commands.rs:1680
 msgid "_Rehearse Slideshow"
 msgstr "تمرین نمایش اسلاید (_R)"
 
-#: crates/desk-ui/src/commands.rs:1671
+#: crates/desk-ui/src/commands.rs:1681
 msgid "Re_cord Slideshow…"
 msgstr "ضبط نمایش اسلاید (_C)…"
 
-#: crates/desk-ui/src/commands.rs:1672
+#: crates/desk-ui/src/commands.rs:1682
 msgid "_Presenter Display"
 msgstr "نمایشگر ارائه‌دهنده (_P)"
 
-#: crates/desk-ui/src/commands.rs:1673
+#: crates/desk-ui/src/commands.rs:1683
 msgid "Play in a _Window"
 msgstr "پخش در پنجره (_W)"
 
-#: crates/desk-ui/src/commands.rs:1674
+#: crates/desk-ui/src/commands.rs:1684
 msgid "_Outline"
 msgstr "طرح کلی (_O)"
 
-#: crates/desk-ui/src/commands.rs:1675
+#: crates/desk-ui/src/commands.rs:1685
 msgid "_Master Slides"
 msgstr "اسلایدهای الگو (_M)"
 
-#: crates/desk-ui/src/commands.rs:1676
+#: crates/desk-ui/src/commands.rs:1686
 msgid "Light _Table"
 msgstr "میز نور (_T)"
 
-#: crates/desk-ui/src/commands.rs:1677 crates/desk-ui/src/commands.rs:2126
+#: crates/desk-ui/src/commands.rs:1687 crates/desk-ui/src/commands.rs:2136
 msgid "C_hart"
 msgstr "نمودار (_H)"
 
-#: crates/desk-ui/src/commands.rs:1678
+#: crates/desk-ui/src/commands.rs:1688
 msgid "_Duplicate Slide"
 msgstr "تکثیر اسلاید (_D)"
 
-#: crates/desk-ui/src/commands.rs:1679
+#: crates/desk-ui/src/commands.rs:1689
 msgid "_Delete Slide"
 msgstr "حذف اسلاید (_D)"
 
-#: crates/desk-ui/src/commands.rs:1682
+#: crates/desk-ui/src/commands.rs:1692
 msgid "_Horizontally"
 msgstr "افقی (_H)"
 
-#: crates/desk-ui/src/commands.rs:1685
+#: crates/desk-ui/src/commands.rs:1695
 msgid "_Vertically"
 msgstr "عمودی (_V)"
 
-#: crates/desk-ui/src/commands.rs:1686
+#: crates/desk-ui/src/commands.rs:1696
 msgid "_Evenly"
 msgstr "یکنواخت (_E)"
 
-#: crates/desk-ui/src/commands.rs:1687
+#: crates/desk-ui/src/commands.rs:1697
 msgid "Flip _Horizontally"
 msgstr "وارونه‌سازی افقی (_H)"
 
-#: crates/desk-ui/src/commands.rs:1688
+#: crates/desk-ui/src/commands.rs:1698
 msgid "Flip _Vertically"
 msgstr "وارونه‌سازی عمودی (_V)"
 
-#: crates/desk-ui/src/commands.rs:1689
+#: crates/desk-ui/src/commands.rs:1699
 msgid "Make _Editable"
 msgstr "ویرایش‌پذیر کردن (_E)"
 
-#: crates/desk-ui/src/commands.rs:1690 crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/commands.rs:1700 crates/desk-ui/src/undo_names.rs:244
 msgid "Make Sharp Point"
 msgstr "تبدیل به نقطهٔ تیز"
 
-#: crates/desk-ui/src/commands.rs:1691 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/commands.rs:1701 crates/desk-ui/src/undo_names.rs:245
 msgid "Make Smooth Point"
 msgstr "تبدیل به نقطهٔ نرم"
 
-#: crates/desk-ui/src/commands.rs:1692 crates/desk-ui/src/undo_names.rs:246
+#: crates/desk-ui/src/commands.rs:1702 crates/desk-ui/src/undo_names.rs:246
 msgid "Make Bézier Point"
 msgstr "تبدیل به نقطهٔ بزیه"
 
-#: crates/desk-ui/src/commands.rs:1694 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/commands.rs:1704 crates/desk-ui/src/undo_names.rs:247
 msgid "Join"
 msgstr "پیوستن"
 
-#: crates/desk-ui/src/commands.rs:1695 crates/desk-ui/src/undo_names.rs:248
+#: crates/desk-ui/src/commands.rs:1705 crates/desk-ui/src/undo_names.rs:248
 msgid "Divide Path"
 msgstr "تقسیم مسیر"
 
-#: crates/desk-ui/src/commands.rs:1696 crates/desk-ui/src/undo_names.rs:249
+#: crates/desk-ui/src/commands.rs:1706 crates/desk-ui/src/undo_names.rs:249
 msgid "Close Path"
 msgstr "بستن مسیر"
 
-#: crates/desk-ui/src/commands.rs:1697
+#: crates/desk-ui/src/commands.rs:1707
 msgid "Smoo_th Path"
 msgstr "نرم کردن مسیر (_T)"
 
-#: crates/desk-ui/src/commands.rs:1698
+#: crates/desk-ui/src/commands.rs:1708
 msgid "Sha_rpen Path"
 msgstr "تیز کردن مسیر (_R)"
 
-#: crates/desk-ui/src/commands.rs:1701
+#: crates/desk-ui/src/commands.rs:1711
 msgid "_Reset Text and Object Handles"
 msgstr "بازنشانی دستگیره‌های متن و شیء (_R)"
 
-#: crates/desk-ui/src/commands.rs:1704
+#: crates/desk-ui/src/commands.rs:1714
 msgid "Reset _Mask"
 msgstr "بازنشانی ماسک (_M)"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1721
 msgid "Add row above"
 msgstr "افزودن ردیف در بالا"
 
-#: crates/desk-ui/src/commands.rs:1716
+#: crates/desk-ui/src/commands.rs:1726
 msgid "Add Row _Above"
 msgstr "افزودن ردیف در بالا (_A)"
 
-#: crates/desk-ui/src/commands.rs:1720
+#: crates/desk-ui/src/commands.rs:1730
 msgid "Add row below"
 msgstr "افزودن ردیف در پایین"
 
-#: crates/desk-ui/src/commands.rs:1725
+#: crates/desk-ui/src/commands.rs:1735
 msgid "Add Row _Below"
 msgstr "افزودن ردیف در پایین (_B)"
 
-#: crates/desk-ui/src/commands.rs:1730
+#: crates/desk-ui/src/commands.rs:1740
 msgid "Delete the rows"
 msgstr "حذف ردیف‌ها"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1745
 msgid "_Delete Row"
 msgstr "حذف ردیف (_D)"
 
-#: crates/desk-ui/src/commands.rs:1739
+#: crates/desk-ui/src/commands.rs:1749
 msgid "Add column before"
 msgstr "افزودن ستون پیش از"
 
-#: crates/desk-ui/src/commands.rs:1744
+#: crates/desk-ui/src/commands.rs:1754
 msgid "Add Column B_efore"
 msgstr "افزودن ستون پیش از (_E)"
 
-#: crates/desk-ui/src/commands.rs:1748
+#: crates/desk-ui/src/commands.rs:1758
 msgid "Add column after"
 msgstr "افزودن ستون پس از"
 
-#: crates/desk-ui/src/commands.rs:1753
+#: crates/desk-ui/src/commands.rs:1763
 msgid "Add Column A_fter"
 msgstr "افزودن ستون پس از (_F)"
 
-#: crates/desk-ui/src/commands.rs:1757
+#: crates/desk-ui/src/commands.rs:1767
 msgid "Delete the columns"
 msgstr "حذف ستون‌ها"
 
-#: crates/desk-ui/src/commands.rs:1762
+#: crates/desk-ui/src/commands.rs:1772
 msgid "Delete Colum_n"
 msgstr "حذف ستون (_N)"
 
-#: crates/desk-ui/src/commands.rs:1764
+#: crates/desk-ui/src/commands.rs:1774
 msgid "Fit _Height to Content"
 msgstr "تطبیق ارتفاع با محتوا (_H)"
 
-#: crates/desk-ui/src/commands.rs:1765
+#: crates/desk-ui/src/commands.rs:1775
 msgid "Resize Row to Fit Content"
 msgstr "تطبیق ردیف با محتوا"
 
-#: crates/desk-ui/src/commands.rs:1767
+#: crates/desk-ui/src/commands.rs:1777
 msgid "Fit _Width to Content"
 msgstr "تطبیق پهنا با محتوا (_W)"
 
-#: crates/desk-ui/src/commands.rs:1768
+#: crates/desk-ui/src/commands.rs:1778
 msgid "Resize Column to Fit Content"
 msgstr "تطبیق ستون با محتوا"
 
-#: crates/desk-ui/src/commands.rs:1770
+#: crates/desk-ui/src/commands.rs:1780
 msgid "Distribute _Rows Evenly"
 msgstr "توزیع یکنواخت ردیف‌ها (_R)"
 
-#: crates/desk-ui/src/commands.rs:1773
+#: crates/desk-ui/src/commands.rs:1783
 msgid "Distribute Colum_ns Evenly"
 msgstr "توزیع یکنواخت ستون‌ها (_N)"
 
-#: crates/desk-ui/src/commands.rs:1776
+#: crates/desk-ui/src/commands.rs:1786
 msgid "W_rap Text"
 msgstr "شکستن متن (_R)"
 
-#: crates/desk-ui/src/commands.rs:1777
+#: crates/desk-ui/src/commands.rs:1787
 msgid "Reverse Table _Direction"
 msgstr "وارونه کردن جهت جدول (_D)"
 
-#: crates/desk-ui/src/commands.rs:1782
+#: crates/desk-ui/src/commands.rs:1792
 msgid "Select the rows"
 msgstr "گزینش ردیف‌ها"
 
-#: crates/desk-ui/src/commands.rs:1790
+#: crates/desk-ui/src/commands.rs:1800
 msgid "Select the columns"
 msgstr "گزینش ستون‌ها"
 
-#: crates/desk-ui/src/commands.rs:1798
+#: crates/desk-ui/src/commands.rs:1808
 msgid "Go to the first value in the row"
 msgstr "رفتن به نخستین مقدار ردیف"
 
-#: crates/desk-ui/src/commands.rs:1806
+#: crates/desk-ui/src/commands.rs:1816
 msgid "Go to the last value in the row"
 msgstr "رفتن به واپسین مقدار ردیف"
 
-#: crates/desk-ui/src/commands.rs:1814
+#: crates/desk-ui/src/commands.rs:1824
 msgid "Go to the first value in the column"
 msgstr "رفتن به نخستین مقدار ستون"
 
-#: crates/desk-ui/src/commands.rs:1822
+#: crates/desk-ui/src/commands.rs:1832
 msgid "Go to the last value in the column"
 msgstr "رفتن به واپسین مقدار ستون"
 
-#: crates/desk-ui/src/commands.rs:1830
+#: crates/desk-ui/src/commands.rs:1840
 msgid "Extend to the first value in the row"
 msgstr "گسترش گزینش تا نخستین مقدار ردیف"
 
-#: crates/desk-ui/src/commands.rs:1838
+#: crates/desk-ui/src/commands.rs:1848
 msgid "Extend to the last value in the row"
 msgstr "گسترش گزینش تا واپسین مقدار ردیف"
 
-#: crates/desk-ui/src/commands.rs:1846
+#: crates/desk-ui/src/commands.rs:1856
 msgid "Extend to the first value in the column"
 msgstr "گسترش گزینش تا نخستین مقدار ستون"
 
-#: crates/desk-ui/src/commands.rs:1854
+#: crates/desk-ui/src/commands.rs:1864
 msgid "Extend to the last value in the column"
 msgstr "گسترش گزینش تا واپسین مقدار ستون"
 
-#: crates/desk-ui/src/commands.rs:1861
+#: crates/desk-ui/src/commands.rs:1871
 msgid "Go to the first or the last value in the row or the column"
 msgstr "رفتن به نخستین یا واپسین مقدار ردیف یا ستون"
 
-#: crates/desk-ui/src/commands.rs:1872
+#: crates/desk-ui/src/commands.rs:1882
 msgid "Extend to the first or the last value in the row or the column"
 msgstr "گسترش گزینش تا نخستین یا واپسین مقدار ردیف یا ستون"
 
-#: crates/desk-ui/src/commands.rs:1884
+#: crates/desk-ui/src/commands.rs:1894
 msgid "Insert the date in the cell"
 msgstr "درج تاریخ در خانه"
 
-#: crates/desk-ui/src/commands.rs:1889
+#: crates/desk-ui/src/commands.rs:1899
 msgid "Insert Current Date"
 msgstr "درج تاریخ کنونی"
 
-#: crates/desk-ui/src/commands.rs:1894
+#: crates/desk-ui/src/commands.rs:1904
 msgid "Insert the time in the cell"
 msgstr "درج ساعت در خانه"
 
-#: crates/desk-ui/src/commands.rs:1899
+#: crates/desk-ui/src/commands.rs:1909
 msgid "Insert Current Time"
 msgstr "درج ساعت کنونی"
 
-#: crates/desk-ui/src/commands.rs:1901
+#: crates/desk-ui/src/commands.rs:1911
 msgid "C_lear"
 msgstr "پاک‌سازی (_L)"
 
-#: crates/desk-ui/src/commands.rs:1902
+#: crates/desk-ui/src/commands.rs:1912
 msgid "Clear All"
 msgstr "پاک کردن همه"
 
-#: crates/desk-ui/src/commands.rs:1904
+#: crates/desk-ui/src/commands.rs:1914
 msgid "Sort _Ascending"
 msgstr "مرتب‌سازی صعودی (_A)"
 
-#: crates/desk-ui/src/commands.rs:1905
+#: crates/desk-ui/src/commands.rs:1915
 msgid "Sort _Descending"
 msgstr "مرتب‌سازی نزولی (_D)"
 
-#: crates/desk-ui/src/commands.rs:1908
+#: crates/desk-ui/src/commands.rs:1918
 msgid "Merge the cells"
 msgstr "ادغام خانه‌ها"
 
-#: crates/desk-ui/src/commands.rs:1913
+#: crates/desk-ui/src/commands.rs:1923
 msgid "_Merge Cells"
 msgstr "ادغام خانه‌ها (_M)"
 
-#: crates/desk-ui/src/commands.rs:1917
+#: crates/desk-ui/src/commands.rs:1927
 msgid "Unmerge the cells"
 msgstr "جدا کردن خانه‌ها"
 
-#: crates/desk-ui/src/commands.rs:1922 crates/desk-ui/src/undo_names.rs:177
+#: crates/desk-ui/src/commands.rs:1932 crates/desk-ui/src/table_pane.rs:334
+#: crates/desk-ui/src/undo_names.rs:177
 msgid "Unmerge Cells"
 msgstr "جدا کردن خانه‌ها"
 
-#: crates/desk-ui/src/commands.rs:1926
+#: crates/desk-ui/src/commands.rs:1936
 msgid "Autofill with the arrows"
 msgstr "پر کردن خودکار با پیکان‌ها"
 
-#: crates/desk-ui/src/commands.rs:1931
+#: crates/desk-ui/src/commands.rs:1941
 msgid "Autofill _With the Arrows"
 msgstr "پر کردن خودکار با پیکان‌ها (_W)"
 
-#: crates/desk-ui/src/commands.rs:1933
+#: crates/desk-ui/src/commands.rs:1943
 msgid "Autofill _Right"
 msgstr "پر کردن خودکار به راست (_R)"
 
-#: crates/desk-ui/src/commands.rs:1934
+#: crates/desk-ui/src/commands.rs:1944
 msgid "Autofill _Left"
 msgstr "پر کردن خودکار به چپ (_L)"
 
-#: crates/desk-ui/src/commands.rs:1935
+#: crates/desk-ui/src/commands.rs:1945
 msgid "Autofill _Down"
 msgstr "پر کردن خودکار به پایین (_D)"
 
-#: crates/desk-ui/src/commands.rs:1936
+#: crates/desk-ui/src/commands.rs:1946
 msgid "Autofill _Up"
 msgstr "پر کردن خودکار به بالا (_U)"
 
-#: crates/desk-ui/src/commands.rs:1939
+#: crates/desk-ui/src/commands.rs:1949
 msgid "Fill the cells from the row above"
 msgstr "پر کردن خانه‌ها از ردیف بالا"
 
-#: crates/desk-ui/src/commands.rs:1944
+#: crates/desk-ui/src/commands.rs:1954
 msgid "Autofill from Row _Above"
 msgstr "پر کردن خودکار از ردیف بالا (_A)"
 
-#: crates/desk-ui/src/commands.rs:1948
+#: crates/desk-ui/src/commands.rs:1958
 msgid "Fill the cells from the column before"
 msgstr "پر کردن خانه‌ها از ستون پیشین"
 
-#: crates/desk-ui/src/commands.rs:1953
+#: crates/desk-ui/src/commands.rs:1963
 msgid "Autofill from Column _Before"
 msgstr "پر کردن خودکار از ستون پیشین (_B)"
 
-#: crates/desk-ui/src/commands.rs:1955 crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/commands.rs:1965 crates/desk-ui/src/undo_names.rs:130
 msgid "Break Apart"
 msgstr "از هم جدا کردن"
 
-#: crates/desk-ui/src/commands.rs:1956
+#: crates/desk-ui/src/commands.rs:1966
 msgid "Save to My Shapes…"
 msgstr "ذخیره در شکل‌های من…"
 
-#: crates/desk-ui/src/commands.rs:1957
+#: crates/desk-ui/src/commands.rs:1967
 msgid "Move to Section _Master"
 msgstr "انتقال به الگوی بخش (_M)"
 
-#: crates/desk-ui/src/commands.rs:1959
+#: crates/desk-ui/src/commands.rs:1969
 msgid "Move Object to Section Layout"
 msgstr "جابه‌جایی شیء به چیدمان بخش"
 
-#: crates/desk-ui/src/commands.rs:1961
+#: crates/desk-ui/src/commands.rs:1971
 msgid "Move to _Page"
 msgstr "انتقال به صفحه (_P)"
 
-#: crates/desk-ui/src/commands.rs:1964
+#: crates/desk-ui/src/commands.rs:1974
 msgid "Make Background Objects _Selectable"
 msgstr "گزینش‌پذیر کردن اشیای پس‌زمینه (_S)"
 
-#: crates/desk-ui/src/commands.rs:1969
+#: crates/desk-ui/src/commands.rs:1979
 msgid "Make Master _Objects Selectable"
 msgstr "گزینش‌پذیر کردن اشیای الگو (_O)"
 
-#: crates/desk-ui/src/commands.rs:1972
+#: crates/desk-ui/src/commands.rs:1982
 msgid "Make Layout Objects Selectable"
 msgstr "گزینش‌پذیر کردن اشیای چیدمان"
 
-#: crates/desk-ui/src/commands.rs:1974 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:1984 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "برجسته‌سازی (_H)"
 
-#: crates/desk-ui/src/commands.rs:1975
+#: crates/desk-ui/src/commands.rs:1985
 msgid "_Remove Highlights and Comments"
 msgstr "برداشتن برجسته‌سازی‌ها و یادداشت‌ها (_R)"
 
-#: crates/desk-ui/src/commands.rs:1977
+#: crates/desk-ui/src/commands.rs:1987
 msgid "_Show Comments"
 msgstr "نمایش یادداشت‌ها (_S)"
 
-#: crates/desk-ui/src/commands.rs:1978
+#: crates/desk-ui/src/commands.rs:1988
 msgid "Delete _Page…"
 msgstr "حذف صفحه (_P)…"
 
-#: crates/desk-ui/src/commands.rs:1979
+#: crates/desk-ui/src/commands.rs:1989
 msgid "No Guesses Found"
 msgstr "حدسی پیدا نشد"
 
-#: crates/desk-ui/src/commands.rs:1980
+#: crates/desk-ui/src/commands.rs:1990
 msgid "_Automatically Update on Open"
 msgstr "به‌روزرسانی خودکار هنگام باز کردن (_A)"
 
-#: crates/desk-ui/src/commands.rs:1981
+#: crates/desk-ui/src/commands.rs:1991
 msgid "Show _Directory Path"
 msgstr "نمایش مسیر شاخه (_D)"
 
-#: crates/desk-ui/src/commands.rs:1984
+#: crates/desk-ui/src/commands.rs:1994
 msgid "Always Show File_name Extension"
 msgstr "همیشه نمایش پسوند نام پرونده (_N)"
 
-#: crates/desk-ui/src/commands.rs:1986
+#: crates/desk-ui/src/commands.rs:1996
 msgid "Use as _Sender Field"
 msgstr "استفاده به‌عنوان فیلد فرستنده (_S)"
 
-#: crates/desk-ui/src/commands.rs:1987
+#: crates/desk-ui/src/commands.rs:1997
 msgid "Fill With _My Card"
 msgstr "پر کردن با کارت من (_M)"
 
-#: crates/desk-ui/src/commands.rs:1988
+#: crates/desk-ui/src/commands.rs:1998
 msgid "Single _Line Address"
 msgstr "نشانی تک‌سطری (_L)"
 
-#: crates/desk-ui/src/commands.rs:1989
+#: crates/desk-ui/src/commands.rs:1999
 msgid "_Fonts…"
 msgstr "قلم‌ها (_F)…"
 
-#: crates/desk-ui/src/commands.rs:1990
+#: crates/desk-ui/src/commands.rs:2000
 msgid "P_honetic Guide…"
 msgstr "راهنمای آوایی (_H)…"
 
-#: crates/desk-ui/src/commands.rs:1991
+#: crates/desk-ui/src/commands.rs:2001
 #: crates/desk-ui/src/phonetic_popover.rs:67
 msgid "_Remove Phonetic Guide"
 msgstr "برداشتن راهنمای آوایی (_R)"
 
-#: crates/desk-ui/src/commands.rs:1992 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:2002 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "ردیابی تغییرات (_T)"
 
-#: crates/desk-ui/src/commands.rs:1993
+#: crates/desk-ui/src/commands.rs:2003
 msgid "Acc_ept Change"
 msgstr "پذیرفتن تغییر (_E)"
 
-#: crates/desk-ui/src/commands.rs:1996
+#: crates/desk-ui/src/commands.rs:2006
 msgid "Re_ject Change"
 msgstr "رد کردن تغییر (_J)"
 
-#: crates/desk-ui/src/commands.rs:1999 crates/desk-ui/src/window.rs:5285
+#: crates/desk-ui/src/commands.rs:2009 crates/desk-ui/src/window.rs:5285
 msgid "_Accept All Changes"
 msgstr "پذیرفتن همهٔ تغییرات (_A)"
 
-#: crates/desk-ui/src/commands.rs:2000 crates/desk-ui/src/window.rs:5284
+#: crates/desk-ui/src/commands.rs:2010 crates/desk-ui/src/window.rs:5284
 msgid "_Reject All Changes"
 msgstr "رد کردن همهٔ تغییرات (_R)"
 
-#: crates/desk-ui/src/commands.rs:2001
+#: crates/desk-ui/src/commands.rs:2011
 msgid "_Save a Copy as Final…"
 msgstr "ذخیرهٔ یک رونوشت به‌عنوان نهایی (_S)…"
 
-#: crates/desk-ui/src/commands.rs:2002
+#: crates/desk-ui/src/commands.rs:2012
 msgid "Convert _Quotes"
 msgstr "تبدیل گیومه‌ها (_Q)"
 
-#: crates/desk-ui/src/commands.rs:2003
+#: crates/desk-ui/src/commands.rs:2013
 msgid "Make _Upper Case"
 msgstr "بزرگ کردن حروف (_U)"
 
-#: crates/desk-ui/src/commands.rs:2004
+#: crates/desk-ui/src/commands.rs:2014
 msgid "Make _Lower Case"
 msgstr "کوچک کردن حروف (_L)"
 
-#: crates/desk-ui/src/commands.rs:2005
+#: crates/desk-ui/src/commands.rs:2015
 msgid "_Capitalize"
 msgstr "بزرگ کردن حرف آغاز (_C)"
 
-#: crates/desk-ui/src/commands.rs:2007
+#: crates/desk-ui/src/commands.rs:2017
 msgid "_Rotate to Horizontal"
 msgstr "چرخاندن به حالت افقی (_R)"
 
-#: crates/desk-ui/src/commands.rs:2008
+#: crates/desk-ui/src/commands.rs:2018
 msgid "Make Characters _Full Width"
 msgstr "نویسه‌های تمام‌عرض (_F)"
 
-#: crates/desk-ui/src/commands.rs:2009
+#: crates/desk-ui/src/commands.rs:2019
 msgid "Make Characters _Half Width"
 msgstr "نویسه‌های نیم‌عرض (_H)"
 
-#: crates/desk-ui/src/commands.rs:2010
+#: crates/desk-ui/src/commands.rs:2020
 msgid "Use _None"
 msgstr "هیچ‌کدام (_N)"
 
-#: crates/desk-ui/src/commands.rs:2011
+#: crates/desk-ui/src/commands.rs:2021
 msgid "No character spacing"
 msgstr "بدون فاصلهٔ نویسه‌ها"
 
-#: crates/desk-ui/src/commands.rs:2013
+#: crates/desk-ui/src/commands.rs:2023
 msgid "Use _Default"
 msgstr "استفاده از پیش‌فرض (_D)"
 
-#: crates/desk-ui/src/commands.rs:2014
+#: crates/desk-ui/src/commands.rs:2024
 msgid "Default baseline"
 msgstr "خط پایهٔ پیش‌فرض"
 
-#: crates/desk-ui/src/commands.rs:2016
+#: crates/desk-ui/src/commands.rs:2026
 msgid "_Raise"
 msgstr "بالا بردن (_R)"
 
-#: crates/desk-ui/src/commands.rs:2017
+#: crates/desk-ui/src/commands.rs:2027
 msgid "Raise the text"
 msgstr "بالا بردن متن"
 
-#: crates/desk-ui/src/commands.rs:2019
+#: crates/desk-ui/src/commands.rs:2029
 msgid "_Lower"
 msgstr "پایین آوردن (_L)"
 
-#: crates/desk-ui/src/commands.rs:2020
+#: crates/desk-ui/src/commands.rs:2030
 msgid "Lower the text"
 msgstr "پایین آوردن متن"
 
-#: crates/desk-ui/src/commands.rs:2024
+#: crates/desk-ui/src/commands.rs:2034
 msgid "Check Spelling While _Typing"
 msgstr "بررسی املا هنگام نوشتن (_T)"
 
-#: crates/desk-ui/src/commands.rs:2028
+#: crates/desk-ui/src/commands.rs:2038
 msgid "Check _Grammar While Typing"
 msgstr "بررسی دستور زبان هنگام نوشتن (_G)"
 
-#: crates/desk-ui/src/commands.rs:2032
+#: crates/desk-ui/src/commands.rs:2042
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "جست‌وجو در واژه‌نامه و فرهنگ مترادف (_D)"
 
-#: crates/desk-ui/src/commands.rs:2034
+#: crates/desk-ui/src/commands.rs:2044
 msgid "Search the _Web"
 msgstr "جست‌وجو در وب (_W)"
 
-#: crates/desk-ui/src/commands.rs:2035
+#: crates/desk-ui/src/commands.rs:2045
 msgid "Search in Wi_kipedia"
 msgstr "جست‌وجو در ویکی‌پدیا (_K)"
 
-#: crates/desk-ui/src/commands.rs:2036
+#: crates/desk-ui/src/commands.rs:2046
 msgid "Show _Statistics"
 msgstr "نمایش آمار (_S)"
 
-#: crates/desk-ui/src/commands.rs:2037
+#: crates/desk-ui/src/commands.rs:2047
 msgid "_Strikethrough"
 msgstr "خط‌خورده (_S)"
 
-#: crates/desk-ui/src/commands.rs:2038
+#: crates/desk-ui/src/commands.rs:2048
 msgid "_Right to Left"
 msgstr "راست به چپ (_R)"
 
-#: crates/desk-ui/src/commands.rs:2039
+#: crates/desk-ui/src/commands.rs:2049
 msgid "Re_verse Column Order"
 msgstr "_وارونه کردن ترتیب ستون‌ها"
 
-#: crates/desk-ui/src/commands.rs:2040
+#: crates/desk-ui/src/commands.rs:2050
 msgid "_Decrease Indent"
 msgstr "_کاهش تورفتگی"
 
-#: crates/desk-ui/src/commands.rs:2041
+#: crates/desk-ui/src/commands.rs:2051
 msgid "Decrease Indent Level"
 msgstr "کاهش سطح تورفتگی"
 
-#: crates/desk-ui/src/commands.rs:2043
+#: crates/desk-ui/src/commands.rs:2053
 msgid "_Increase Indent"
 msgstr "_افزایش تورفتگی"
 
-#: crates/desk-ui/src/commands.rs:2044
+#: crates/desk-ui/src/commands.rs:2054
 msgid "Increase Indent Level"
 msgstr "افزایش سطح تورفتگی"
 
-#: crates/desk-ui/src/commands.rs:2046
+#: crates/desk-ui/src/commands.rs:2056
 msgid "_Instant Alpha"
 msgstr "آلفای فوری (_I)"
 
-#: crates/desk-ui/src/commands.rs:2047
+#: crates/desk-ui/src/commands.rs:2057
 msgid "Restore _Colors"
 msgstr "بازگرداندن رنگ‌ها (_C)"
 
-#: crates/desk-ui/src/commands.rs:2048
+#: crates/desk-ui/src/commands.rs:2058
 msgid "Reapply _Defaults to Selection"
 msgstr "اعمال دوبارهٔ پیش‌فرض‌ها بر گزینش (_D)"
 
-#: crates/desk-ui/src/commands.rs:2051
+#: crates/desk-ui/src/commands.rs:2061
 msgid "Set as Default _Text Box Appearance"
 msgstr "تنظیم به‌عنوان ظاهر پیش‌فرض جعبهٔ متن (_T)"
 
-#: crates/desk-ui/src/commands.rs:2054
+#: crates/desk-ui/src/commands.rs:2064
 msgid "Show Co_nnection Lines"
 msgstr "نمایش خطوط اتصال (_N)"
 
-#: crates/desk-ui/src/commands.rs:2055
+#: crates/desk-ui/src/commands.rs:2065
 msgid "_First Slide"
 msgstr "اسلاید اول (_F)"
 
-#: crates/desk-ui/src/commands.rs:2056
+#: crates/desk-ui/src/commands.rs:2066
 msgid "_Last Slide"
 msgstr "اسلاید آخر (_L)"
 
-#: crates/desk-ui/src/commands.rs:2057
+#: crates/desk-ui/src/commands.rs:2067
 msgid "_First Page"
 msgstr "صفحهٔ اول (_F)"
 
-#: crates/desk-ui/src/commands.rs:2060
+#: crates/desk-ui/src/commands.rs:2070
 msgid "_Last Page"
 msgstr "صفحهٔ آخر (_L)"
 
-#: crates/desk-ui/src/commands.rs:2063
+#: crates/desk-ui/src/commands.rs:2073
 msgid "Zoom to Fit _Content"
 msgstr "بزرگنمایی به اندازهٔ محتوا (_C)"
 
-#: crates/desk-ui/src/commands.rs:2064
+#: crates/desk-ui/src/commands.rs:2074
 msgid "_Auto-Center"
 msgstr "وسط‌چین خودکار (_A)"
 
-#: crates/desk-ui/src/commands.rs:2067
+#: crates/desk-ui/src/commands.rs:2077
 msgid "_Update Style from Selection"
 msgstr "به‌روزرسانی سبک از گزینش (_U)"
 
-#: crates/desk-ui/src/commands.rs:2069 crates/desk-ui/src/commands.rs:2115
+#: crates/desk-ui/src/commands.rs:2079 crates/desk-ui/src/commands.rs:2125
 msgid "_New Style from Selection"
 msgstr "سبک تازه از گزینش (_N)"
 
-#: crates/desk-ui/src/commands.rs:2070
+#: crates/desk-ui/src/commands.rs:2080
 msgid "Define as _Default Style"
 msgstr "تعریف به‌عنوان سبک پیش‌فرض (_D)"
 
-#: crates/desk-ui/src/commands.rs:2071 crates/desk-ui/src/commands.rs:2088
+#: crates/desk-ui/src/commands.rs:2081 crates/desk-ui/src/commands.rs:2098
 #: crates/desk-ui/src/object_styles_pane.rs:345
 msgid "_Rename Style…"
 msgstr "تغییر نام سبک (_R)…"
 
-#: crates/desk-ui/src/commands.rs:2072
+#: crates/desk-ui/src/commands.rs:2082
 #: crates/desk-ui/src/object_styles_pane.rs:346
 msgid "De_lete Style"
 msgstr "حذف سبک (_L)"
 
-#: crates/desk-ui/src/commands.rs:2075
+#: crates/desk-ui/src/commands.rs:2085
 msgid "New _Paragraph Style from Selection…"
 msgstr "سبک بند تازه از گزینش (_P)…"
 
-#: crates/desk-ui/src/commands.rs:2079
+#: crates/desk-ui/src/commands.rs:2089
 msgid "New _Character Style from Selection…"
 msgstr "سبک نویسهٔ تازه از گزینش (_C)…"
 
-#: crates/desk-ui/src/commands.rs:2081
+#: crates/desk-ui/src/commands.rs:2091
 msgid "New _List Style from Selection…"
 msgstr "سبک فهرست تازه از گزینش (_L)…"
 
-#: crates/desk-ui/src/commands.rs:2082
+#: crates/desk-ui/src/commands.rs:2092
 msgid "Show Only Styles in _Use"
 msgstr "نمایش تنها سبک‌های در حال استفاده (_U)"
 
-#: crates/desk-ui/src/commands.rs:2083
+#: crates/desk-ui/src/commands.rs:2093
 msgid "Re_define from Selection"
 msgstr "_تعریف دوباره از گزینش"
 
-#: crates/desk-ui/src/commands.rs:2084
+#: crates/desk-ui/src/commands.rs:2094
 msgid "Clear O_verride"
 msgstr "_پاک کردن تغییرها"
 
-#: crates/desk-ui/src/commands.rs:2085
+#: crates/desk-ui/src/commands.rs:2095
 msgid "_Select All Uses"
 msgstr "گزینش همهٔ کاربردها (_S)"
 
-#: crates/desk-ui/src/commands.rs:2086
+#: crates/desk-ui/src/commands.rs:2096
 msgid "Re_place All Uses…"
 msgstr "جایگزینی همهٔ کاربردها (_P)…"
 
-#: crates/desk-ui/src/commands.rs:2087
+#: crates/desk-ui/src/commands.rs:2097
 msgid "_Following Paragraph Style…"
 msgstr "سبک بند بعدی (_F)…"
 
-#: crates/desk-ui/src/commands.rs:2089
+#: crates/desk-ui/src/commands.rs:2099
 msgid "_Delete Style…"
 msgstr "حذف سبک (_D)…"
 
-#: crates/desk-ui/src/commands.rs:2093
+#: crates/desk-ui/src/commands.rs:2103
 msgid "D_uplicate"
 msgstr "تکثیر (_U)"
 
-#: crates/desk-ui/src/commands.rs:2096
+#: crates/desk-ui/src/commands.rs:2106
 msgid "_One Page"
 msgstr "یک صفحه (_O)"
 
-#: crates/desk-ui/src/commands.rs:2097
+#: crates/desk-ui/src/commands.rs:2107
 msgid "_Two Pages"
 msgstr "دو صفحه (_T)"
 
-#: crates/desk-ui/src/commands.rs:2098
+#: crates/desk-ui/src/commands.rs:2108
 msgid "Unite Shapes"
 msgstr "یکی کردن شکل‌ها"
 
-#: crates/desk-ui/src/commands.rs:2099
+#: crates/desk-ui/src/commands.rs:2109
 msgid "Intersect Shapes"
 msgstr "اشتراک شکل‌ها"
 
-#: crates/desk-ui/src/commands.rs:2100
+#: crates/desk-ui/src/commands.rs:2110
 msgid "Subtract Shapes"
 msgstr "تفریق شکل‌ها"
 
-#: crates/desk-ui/src/commands.rs:2101
+#: crates/desk-ui/src/commands.rs:2111
 msgid "Exclude Shapes"
 msgstr "استثنای شکل‌ها"
 
-#: crates/desk-ui/src/commands.rs:2102
+#: crates/desk-ui/src/commands.rs:2112
 msgid "_Ignore Spelling"
 msgstr "نادیده گرفتن املا (_I)"
 
-#: crates/desk-ui/src/commands.rs:2103
+#: crates/desk-ui/src/commands.rs:2113
 msgid "_Learn Spelling"
 msgstr "یاد گرفتن املا (_L)"
 
-#: crates/desk-ui/src/commands.rs:2104
+#: crates/desk-ui/src/commands.rs:2114
 msgid "Never _Hyphenate"
 msgstr "هرگز خط تیره نگذار (_H)"
 
-#: crates/desk-ui/src/commands.rs:2105
+#: crates/desk-ui/src/commands.rs:2115
 msgid "Allow _Hyphenation"
 msgstr "اجازهٔ خط تیره‌گذاری (_H)"
 
-#: crates/desk-ui/src/commands.rs:2106
+#: crates/desk-ui/src/commands.rs:2116
 msgid "Set Pass_word…"
 msgstr "تنظیم گذرواژه (_W)…"
 
-#: crates/desk-ui/src/commands.rs:2107
+#: crates/desk-ui/src/commands.rs:2117
 msgid "Change Pass_word…"
 msgstr "تغییر گذرواژه (_W)…"
 
-#: crates/desk-ui/src/commands.rs:2108
+#: crates/desk-ui/src/commands.rs:2118
 msgid "Page _Templates…"
 msgstr "الگوهای صفحه (_T)…"
 
-#: crates/desk-ui/src/commands.rs:2109
+#: crates/desk-ui/src/commands.rs:2119
 msgid "_Reapply Page Template"
 msgstr "اعمال دوبارهٔ الگوی صفحه (_R)"
 
-#: crates/desk-ui/src/commands.rs:2112
+#: crates/desk-ui/src/commands.rs:2122
 msgid "_Mail Merge…"
 msgstr "ادغام نامه (_M)…"
 
-#: crates/desk-ui/src/commands.rs:2117
+#: crates/desk-ui/src/commands.rs:2127
 msgid "_About {app}"
 msgstr "دربارهٔ {app} (_A)"
 
-#: crates/desk-ui/src/commands.rs:2120
+#: crates/desk-ui/src/commands.rs:2130
 msgid "_Zoom"
 msgstr "بزرگ‌نمایی (_Z)"
 
-#: crates/desk-ui/src/commands.rs:2122
+#: crates/desk-ui/src/commands.rs:2132
 msgid "_Align Objects"
 msgstr "تراز کردن اشیا (_A)"
 
-#: crates/desk-ui/src/commands.rs:2123
+#: crates/desk-ui/src/commands.rs:2133
 msgid "Mask with S_hape"
 msgstr "ماسک با شکل (_H)"
 
-#: crates/desk-ui/src/commands.rs:2124
+#: crates/desk-ui/src/commands.rs:2134
 msgid "_Author Color"
 msgstr "رنگ نویسنده (_A)"
 
-#: crates/desk-ui/src/commands.rs:2125
+#: crates/desk-ui/src/commands.rs:2135
 msgid "Change _Markup"
 msgstr "نشانه‌گذاری تغییر (_M)"
 
-#: crates/desk-ui/src/commands.rs:2127
+#: crates/desk-ui/src/commands.rs:2137
 msgid "S_hape"
 msgstr "شکل (_H)"
 
-#: crates/desk-ui/src/commands.rs:2128
+#: crates/desk-ui/src/commands.rs:2138
 msgid "_Table of Contents"
 msgstr "فهرست مطالب (_T)"
 
-#: crates/desk-ui/src/commands.rs:2131
+#: crates/desk-ui/src/commands.rs:2141
 msgid "Previous or Next Place"
 msgstr "جای قبلی یا بعدی"
 
-#: crates/desk-ui/src/commands.rs:2134
+#: crates/desk-ui/src/commands.rs:2144
 msgid "Navigate _By"
 msgstr "پیمایش بر پایهٔ (_B)"
 
-#: crates/desk-ui/src/commands.rs:2135
+#: crates/desk-ui/src/commands.rs:2145
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "شمار واژه‌ها"
 
-#: crates/desk-ui/src/commands.rs:2136
+#: crates/desk-ui/src/commands.rs:2146
 msgid "_Wrap"
 msgstr "پیچش (_W)"
 
-#: crates/desk-ui/src/commands.rs:2137
+#: crates/desk-ui/src/commands.rs:2147
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
@@ -3910,65 +3911,65 @@ msgstr "پیچش (_W)"
 msgid "Paragraph Style"
 msgstr "سبک بند"
 
-#: crates/desk-ui/src/commands.rs:2138
+#: crates/desk-ui/src/commands.rs:2148
 msgid "C_haracter Style"
 msgstr "سبک نویسه (_H)"
 
-#: crates/desk-ui/src/commands.rs:2139
+#: crates/desk-ui/src/commands.rs:2149
 msgid "L_ist"
 msgstr "فهرست (_I)"
 
-#: crates/desk-ui/src/commands.rs:2140
+#: crates/desk-ui/src/commands.rs:2150
 msgid "_Line Spacing"
 msgstr "فاصلهٔ سطرها (_L)"
 
-#: crates/desk-ui/src/commands.rs:2141
+#: crates/desk-ui/src/commands.rs:2151
 msgid "Col_umns"
 msgstr "ستون‌ها (_U)"
 
-#: crates/desk-ui/src/commands.rs:2142 crates/desk-ui/src/spelling_page.rs:56
+#: crates/desk-ui/src/commands.rs:2152 crates/desk-ui/src/spelling_page.rs:56
 msgid "Guesses"
 msgstr "حدس‌ها"
 
-#: crates/desk-ui/src/commands.rs:2143
+#: crates/desk-ui/src/commands.rs:2153
 msgid "Number _Format"
 msgstr "قالب عدد (_F)"
 
-#: crates/desk-ui/src/commands.rs:2144
+#: crates/desk-ui/src/commands.rs:2154
 msgid "Date and Time _Format"
 msgstr "قالب تاریخ و زمان (_F)"
 
-#: crates/desk-ui/src/commands.rs:2145
+#: crates/desk-ui/src/commands.rs:2155
 msgid "Change _Field"
 msgstr "تغییر فیلد (_F)"
 
-#: crates/desk-ui/src/commands.rs:2146
+#: crates/desk-ui/src/commands.rs:2156
 msgid "_Sender Field"
 msgstr "فیلد فرستنده (_S)"
 
-#: crates/desk-ui/src/commands.rs:2147
+#: crates/desk-ui/src/commands.rs:2157
 msgid "_Mail Merge Field"
 msgstr "فیلد ادغام نامه (_M)"
 
-#: crates/desk-ui/src/commands.rs:2148 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:2158 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:159
 msgid "Populate With"
 msgstr "پر کردن با"
 
-#: crates/desk-ui/src/commands.rs:2149
+#: crates/desk-ui/src/commands.rs:2159
 msgid "_Shortcut"
 msgstr "میان‌بر (_S)"
 
-#: crates/desk-ui/src/commands.rs:2297 crates/desk-ui/src/window.rs:5960
+#: crates/desk-ui/src/commands.rs:2307 crates/desk-ui/src/window.rs:5962
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "صفحه‌ها"
 
-#: crates/desk-ui/src/commands.rs:2298
+#: crates/desk-ui/src/commands.rs:2308
 msgid "Sheets and Tables"
 msgstr "برگه‌ها و جدول‌ها"
 
-#: crates/desk-ui/src/commands.rs:2299
+#: crates/desk-ui/src/commands.rs:2309
 msgid "Slides"
 msgstr "اسلایدها"
 
@@ -3986,7 +3987,7 @@ msgstr "دیروز ساعت {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:40
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/table_pane.rs:321 crates/desk-ui/src/undo_names.rs:222
+#: crates/desk-ui/src/table_pane.rs:367 crates/desk-ui/src/undo_names.rs:222
 #: crates/desk-ui/src/window/header.rs:113
 msgid "Comment"
 msgstr "یادداشت"
@@ -4084,7 +4085,7 @@ msgstr "یادداشت از {author}"
 #: crates/desk-ui/src/drawing_bar.rs:101
 #: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/window.rs:5925
+#: crates/desk-ui/src/window.rs:5927
 msgid "_Done"
 msgstr "انجام شد (_D)"
 
@@ -4093,7 +4094,7 @@ msgid "Highlight"
 msgstr "برجسته‌سازی"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:271 crates/desk-ui/src/window.rs:5967
+#: crates/desk-ui/src/undo_names.rs:271 crates/desk-ui/src/window.rs:5969
 msgid "Table of Contents"
 msgstr "فهرست مطالب"
 
@@ -4137,8 +4138,8 @@ msgstr "عدد"
 #: crates/desk-ui/src/editing/threads.rs:543
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
-#: crates/desk-ui/src/formatting.rs:410 crates/desk-ui/src/formatting.rs:505
-#: crates/desk-ui/src/formatting.rs:552
+#: crates/desk-ui/src/formatting.rs:410 crates/desk-ui/src/formatting.rs:515
+#: crates/desk-ui/src/formatting.rs:562
 #: crates/desk-ui/src/function_browser.rs:25
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
@@ -4358,7 +4359,7 @@ msgid "Page"
 msgstr "صفحه"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:568 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/formatting.rs:578 crates/desk-ui/src/layout_pane.rs:602
 #: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:269
 msgid "Section"
 msgstr "بخش"
@@ -4592,7 +4593,7 @@ msgid "Lines"
 msgstr "سطرها"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1111 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1121 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "نویسه‌ها"
 
@@ -4633,7 +4634,7 @@ msgstr "شکل پس‌زمینه"
 msgid "Border"
 msgstr "حاشیه"
 
-#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:316
+#: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_pane.rs:362
 msgid "Border Width"
 msgstr "پهنای حاشیه"
 
@@ -4763,7 +4764,7 @@ msgstr "بی‌درنگ باز شود (_O)"
 #: crates/desk-ui/src/formatting.rs:365 crates/desk-ui/src/formatting.rs:372
 #: crates/desk-ui/src/formatting.rs:398 crates/desk-ui/src/formatting.rs:420
 #: crates/desk-ui/src/formatting.rs:446 crates/desk-ui/src/formatting.rs:456
-#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:548
+#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:558
 #: crates/desk-ui/src/object_text_pane.rs:168
 msgid "Style"
 msgstr "سبک"
@@ -4837,16 +4838,16 @@ msgstr "پر کردن خودکار: خانه‌ها را با پیکان‌ها 
 msgid "Table Style {number}"
 msgstr "سبک جدول {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:491
+#: crates/desk-ui/src/editing/tables.rs:497
 msgid "Region"
 msgstr "ناحیه"
 
-#: crates/desk-ui/src/editing/tables.rs:753
+#: crates/desk-ui/src/editing/tables.rs:768
 #, c-format
 msgid "%d cells selected"
 msgstr "%d خانه گزیده شده"
 
-#: crates/desk-ui/src/editing/tables.rs:769
+#: crates/desk-ui/src/editing/tables.rs:784
 #, c-format
 msgid "%d objects selected"
 msgstr "%d شیء گزیده شده"
@@ -5490,8 +5491,8 @@ msgstr "پرکردن با تصویر رنگی"
 msgid "Advanced Gradient Fill"
 msgstr "پرکردن گرادیانی پیشرفته"
 
-#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:291
-#: crates/desk-ui/src/table_pane.rs:308 crates/desk-ui/src/undo_names.rs:90
+#: crates/desk-ui/src/fill_rows.rs:190 crates/desk-ui/src/table_pane.rs:354
+#: crates/desk-ui/src/undo_names.rs:90
 msgid "Fill"
 msgstr "پرکردن"
 
@@ -6086,7 +6087,7 @@ msgid "Text that flows from page to page; off, a page layout document"
 msgstr "متنی که از صفحه‌ای به صفحهٔ دیگر روان است؛ خاموش، سند چیدمان صفحه"
 
 #: crates/desk-ui/src/formatting.rs:385 crates/desk-ui/src/layout_pane.rs:273
-#: crates/desk-ui/src/table_pane.rs:375 crates/desk-ui/src/undo_names.rs:237
+#: crates/desk-ui/src/table_pane.rs:421 crates/desk-ui/src/undo_names.rs:237
 msgid "Layout"
 msgstr "چیدمان"
 
@@ -6109,33 +6110,33 @@ msgstr "صدا"
 msgid "Gallery"
 msgstr "نگارخانه"
 
-#: crates/desk-ui/src/formatting.rs:570 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:580 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "نشانک‌ها"
 
-#: crates/desk-ui/src/formatting.rs:1102
+#: crates/desk-ui/src/formatting.rs:1112
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "آمار"
 
-#: crates/desk-ui/src/formatting.rs:1104
+#: crates/desk-ui/src/formatting.rs:1114
 msgid "Show All"
 msgstr "نمایش همه"
 
-#: crates/desk-ui/src/formatting.rs:1110 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1120 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "واژه‌ها"
 
-#: crates/desk-ui/src/formatting.rs:1112 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1122 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "بندها"
 
-#: crates/desk-ui/src/formatting.rs:1113 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1123 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "بخش‌ها"
 
-#: crates/desk-ui/src/formatting.rs:1114 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1124 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "گرافیک‌ها"
 
@@ -6208,7 +6209,7 @@ msgstr "توضیح تصویر"
 msgid "Describes the image shown for those who cannot see it"
 msgstr "تصویر نمایش‌داده‌شده را برای کسانی که نمی‌توانند ببینند توضیح می‌دهد"
 
-#: crates/desk-ui/src/gallery_pane.rs:109
+#: crates/desk-ui/src/gallery_pane.rs:109 crates/desk-ui/src/table_pane.rs:296
 msgid "Appearance"
 msgstr "ظاهر"
 
@@ -7009,7 +7010,7 @@ msgid "Right Margin"
 msgstr "حاشیهٔ راست"
 
 #: crates/desk-ui/src/layout_pane.rs:283 crates/desk-ui/src/layout_pane.rs:653
-#: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:376
+#: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:422
 msgid "Inside Margin"
 msgstr "حاشیهٔ داخلی"
 
@@ -7599,7 +7600,7 @@ msgstr "رکورد بعدی"
 msgid "Record"
 msgstr "رکورد"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:289
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:328
 msgid "Merge"
 msgstr "ادغام"
 
@@ -8075,19 +8076,19 @@ msgid "The gradient stretches across the page"
 msgstr "گرادیان در سراسر صفحه کشیده می‌شود"
 
 #: crates/desk-ui/src/object_text_pane.rs:220
-#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:346
+#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:392
 #: crates/desk-ui/src/undo_names.rs:208
 msgid "Alignment"
 msgstr "تراز"
 
 #: crates/desk-ui/src/object_text_pane.rs:232
 #: crates/desk-ui/src/object_text_pane.rs:234
-#: crates/desk-ui/src/table_pane.rs:251
+#: crates/desk-ui/src/table_pane.rs:276
 msgid "Right to Left"
 msgstr "راست به چپ"
 
 #: crates/desk-ui/src/object_text_pane.rs:237
-#: crates/desk-ui/src/table_pane.rs:347
+#: crates/desk-ui/src/table_pane.rs:393
 msgid "Horizontal"
 msgstr "افقی"
 
@@ -10096,7 +10097,7 @@ msgid "Roman"
 msgstr "رومی"
 
 #: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:173
-#: crates/desk-ui/src/window.rs:5974
+#: crates/desk-ui/src/window.rs:5976
 msgid "Styles"
 msgstr "سبک‌ها"
 
@@ -10355,120 +10356,156 @@ msgstr "تاریخ پیش از امروز است"
 msgid "Cell Is Empty"
 msgstr "خانه خالی است"
 
-#: crates/desk-ui/src/table_pane.rs:240 crates/desk-ui/src/undo_names.rs:52
+#: crates/desk-ui/src/table_pane.rs:265 crates/desk-ui/src/undo_names.rs:52
 msgid "Outline Table Title"
 msgstr "کادر دور عنوان جدول"
 
-#: crates/desk-ui/src/table_pane.rs:241
+#: crates/desk-ui/src/table_pane.rs:266
 msgid "Header Rows"
 msgstr "ردیف‌های سرستون"
 
-#: crates/desk-ui/src/table_pane.rs:242
+#: crates/desk-ui/src/table_pane.rs:267
 msgid "Header Columns"
 msgstr "ستون‌های سرردیف"
 
-#: crates/desk-ui/src/table_pane.rs:243
+#: crates/desk-ui/src/table_pane.rs:268
 msgid "Footer Rows"
 msgstr "ردیف‌های پایانی"
 
-#: crates/desk-ui/src/table_pane.rs:244
+#: crates/desk-ui/src/table_pane.rs:269
 msgid "Repeat Header Rows on Each Page"
 msgstr "تکرار ردیف‌های سرستون در هر صفحه"
 
-#: crates/desk-ui/src/table_pane.rs:245
+#: crates/desk-ui/src/table_pane.rs:270
 msgid "Alternating Row Color"
 msgstr "رنگ یک‌درمیان ردیف‌ها"
 
-#: crates/desk-ui/src/table_pane.rs:246
+#: crates/desk-ui/src/table_pane.rs:271
 msgid "Table Font Size"
 msgstr "اندازهٔ قلم جدول"
 
-#: crates/desk-ui/src/table_pane.rs:248
+#: crates/desk-ui/src/table_pane.rs:273
 msgid "Return Moves to Next Cell"
 msgstr "کلید Enter به خانهٔ بعدی می‌رود"
 
-#: crates/desk-ui/src/table_pane.rs:249
+#: crates/desk-ui/src/table_pane.rs:274
 msgid "Suggest Values of the Column"
 msgstr "پیشنهاد مقادیر ستون"
 
-#: crates/desk-ui/src/table_pane.rs:253
+#: crates/desk-ui/src/table_pane.rs:278
 msgid "Tab in the Last Cell"
 msgstr "جهش در آخرین خانه"
 
-#: crates/desk-ui/src/table_pane.rs:255
+#: crates/desk-ui/src/table_pane.rs:280
 msgid "Adds a Row"
 msgstr "ردیفی می‌افزاید"
 
-#: crates/desk-ui/src/table_pane.rs:256
+#: crates/desk-ui/src/table_pane.rs:281
 msgid "Adds a Column"
 msgstr "ستونی می‌افزاید"
 
-#: crates/desk-ui/src/table_pane.rs:257
+#: crates/desk-ui/src/table_pane.rs:282
 msgid "Goes to the First Cell"
 msgstr "به خانهٔ اول می‌رود"
 
-#: crates/desk-ui/src/table_pane.rs:276
+#: crates/desk-ui/src/table_pane.rs:290
+msgid "Headers and Footer"
+msgstr "سرستون‌ها و پایانی"
+
+#: crates/desk-ui/src/table_pane.rs:301 crates/desk-ui/src/undo_names.rs:176
+msgid "Typing"
+msgstr "نوشتن"
+
+#: crates/desk-ui/src/table_pane.rs:306
 msgid "Rows"
 msgstr "ردیف‌ها"
 
-#: crates/desk-ui/src/table_pane.rs:280
+#: crates/desk-ui/src/table_pane.rs:310
 msgctxt "table"
 msgid "Columns"
 msgstr "ستون‌ها"
 
-#: crates/desk-ui/src/table_pane.rs:281
+#: crates/desk-ui/src/table_pane.rs:311
 msgid "Rows and Columns"
 msgstr "ردیف‌ها و ستون‌ها"
 
-#: crates/desk-ui/src/table_pane.rs:301 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/table_pane.rs:317
+msgid "Fit"
+msgstr "اندازه کردن"
+
+#: crates/desk-ui/src/table_pane.rs:321 crates/desk-ui/src/undo_names.rs:220
+msgid "Row Height"
+msgstr "ارتفاع ردیف"
+
+#: crates/desk-ui/src/table_pane.rs:322 crates/desk-ui/src/undo_names.rs:219
+msgid "Column Width"
+msgstr "پهنای ستون"
+
+#: crates/desk-ui/src/table_pane.rs:323
+msgid "Resize Rows to Fit Cell Contents"
+msgstr "تنظیم ارتفاع ردیف‌ها با محتوای خانه‌ها"
+
+#: crates/desk-ui/src/table_pane.rs:325
+msgid "Cells"
+msgstr "خانه‌ها"
+
+#: crates/desk-ui/src/table_pane.rs:329 crates/desk-ui/src/undo_names.rs:148
+msgid "Merge Cells"
+msgstr "ادغام خانه‌ها"
+
+#: crates/desk-ui/src/table_pane.rs:333
+msgid "Unmerge"
+msgstr "جدا کردن"
+
+#: crates/desk-ui/src/table_pane.rs:347 crates/desk-ui/src/undo_names.rs:39
 msgid "Data Format"
 msgstr "قالب داده"
 
-#: crates/desk-ui/src/table_pane.rs:303
+#: crates/desk-ui/src/table_pane.rs:349
 msgid "Edit Custom Format…"
 msgstr "ویرایش قالب سفارشی…"
 
-#: crates/desk-ui/src/table_pane.rs:307
+#: crates/desk-ui/src/table_pane.rs:353
 msgid "Thousands Separator"
 msgstr "جداکنندهٔ هزارگان"
 
-#: crates/desk-ui/src/table_pane.rs:311
+#: crates/desk-ui/src/table_pane.rs:357
 msgid "Wrap Text in Cell"
 msgstr "پیچش متن در خانه"
 
-#: crates/desk-ui/src/table_pane.rs:312
+#: crates/desk-ui/src/table_pane.rs:358
 msgid "No Borders"
 msgstr "بدون حاشیه"
 
-#: crates/desk-ui/src/table_pane.rs:315 crates/desk-ui/src/undo_names.rs:213
+#: crates/desk-ui/src/table_pane.rs:361 crates/desk-ui/src/undo_names.rs:213
 msgid "Borders"
 msgstr "حاشیه‌ها"
 
-#: crates/desk-ui/src/table_pane.rs:335
+#: crates/desk-ui/src/table_pane.rs:381
 msgid "Highlight When"
 msgstr "برجسته‌سازی وقتی"
 
-#: crates/desk-ui/src/table_pane.rs:341 crates/desk-ui/src/undo_names.rs:286
+#: crates/desk-ui/src/table_pane.rs:387 crates/desk-ui/src/undo_names.rs:286
 msgid "Conditional Highlighting"
 msgstr "برجسته‌سازی شرطی"
 
-#: crates/desk-ui/src/table_pane.rs:370
+#: crates/desk-ui/src/table_pane.rs:416
 msgid "Vertical"
 msgstr "عمودی"
 
-#: crates/desk-ui/src/table_pane.rs:396
+#: crates/desk-ui/src/table_pane.rs:442
 msgid "Copy Table Style"
 msgstr "کپی سبک جدول"
 
-#: crates/desk-ui/src/table_pane.rs:397 crates/desk-ui/src/undo_names.rs:62
+#: crates/desk-ui/src/table_pane.rs:443 crates/desk-ui/src/undo_names.rs:62
 msgid "Paste Table Style"
 msgstr "چسباندن سبک جدول"
 
-#: crates/desk-ui/src/table_pane.rs:398 crates/desk-ui/src/undo_names.rs:38
+#: crates/desk-ui/src/table_pane.rs:444 crates/desk-ui/src/undo_names.rs:38
 msgid "Create Table Style"
 msgstr "ساختن سبک جدول"
 
-#: crates/desk-ui/src/table_pane.rs:840
+#: crates/desk-ui/src/table_pane.rs:917
 msgid "Create Custom Format…"
 msgstr "ساختن قالب سفارشی…"
 
@@ -10874,10 +10911,6 @@ msgstr "کوچک کردن حروف"
 msgid "Make Upper Case"
 msgstr "بزرگ کردن حروف"
 
-#: crates/desk-ui/src/undo_names.rs:148
-msgid "Merge Cells"
-msgstr "ادغام خانه‌ها"
-
 #: crates/desk-ui/src/undo_names.rs:149
 msgid "Move"
 msgstr "انتقال"
@@ -10913,10 +10946,6 @@ msgstr "تنظیم به‌عنوان ظاهر پیش‌فرض جعبهٔ متن"
 #: crates/desk-ui/src/undo_names.rs:170
 msgid "Skip Slide"
 msgstr "رد شدن از اسلاید"
-
-#: crates/desk-ui/src/undo_names.rs:176
-msgid "Typing"
-msgstr "نوشتن"
 
 #: crates/desk-ui/src/undo_names.rs:179
 msgid "Change Table"
@@ -10989,14 +11018,6 @@ msgstr "رد کردن همهٔ تغییرات"
 #: crates/desk-ui/src/undo_names.rs:209
 msgid "Author Color"
 msgstr "رنگ نویسنده"
-
-#: crates/desk-ui/src/undo_names.rs:219
-msgid "Column Width"
-msgstr "پهنای ستون"
-
-#: crates/desk-ui/src/undo_names.rs:220
-msgid "Row Height"
-msgstr "ارتفاع ردیف"
 
 #: crates/desk-ui/src/undo_names.rs:221
 msgid "Table Size"
@@ -11308,7 +11329,7 @@ msgstr "اندازهٔ پرونده کاهش یافت"
 msgid "Nothing could be made smaller"
 msgstr "چیزی کوچک‌تر نشد"
 
-#: crates/desk-ui/src/window.rs:2565 crates/desk-ui/src/window.rs:6773
+#: crates/desk-ui/src/window.rs:2565 crates/desk-ui/src/window.rs:6779
 msgid "{name} copy"
 msgstr "رونوشت {name}"
 
@@ -11583,94 +11604,110 @@ msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "برای خاموش کردن ردیابی تغییرات، باید همهٔ تغییرات را بپذیرید یا رد کنید."
 
-#: crates/desk-ui/src/window.rs:5911
+#: crates/desk-ui/src/window.rs:5913
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr ""
 "صفحه‌نمایش کوچک‌تر از 1280 × 720 است، پس ممکن است بخش‌هایی از پنجره جا نشوند"
 
-#: crates/desk-ui/src/window.rs:5917
+#: crates/desk-ui/src/window.rs:5919
 msgid "Some of the document might not show as it was made"
 msgstr "ممکن است بخشی از سند آن‌گونه که ساخته شده بود نمایش داده نشود"
 
-#: crates/desk-ui/src/window.rs:5918
+#: crates/desk-ui/src/window.rs:5920
 msgid "_See Warnings"
 msgstr "دیدن هشدارها (_S)"
 
-#: crates/desk-ui/src/window.rs:5924
+#: crates/desk-ui/src/window.rs:5926
 msgid "Edit Page Template"
 msgstr "ویرایش الگوی صفحه"
 
-#: crates/desk-ui/src/window.rs:5930
+#: crates/desk-ui/src/window.rs:5932
 msgid "This document is locked"
 msgstr "این سند قفل است"
 
-#: crates/desk-ui/src/window.rs:5931
+#: crates/desk-ui/src/window.rs:5933
 msgid "_Unlock"
 msgstr "باز کردن قفل (_U)"
 
-#: crates/desk-ui/src/window.rs:6167
+#: crates/desk-ui/src/window.rs:6169
 msgid "_Look Up"
 msgstr "جست‌وجو (_L)"
 
-#: crates/desk-ui/src/window.rs:6174
+#: crates/desk-ui/src/window.rs:6176
 msgid "Su_bstitutions"
 msgstr "جایگزینی‌ها (_B)"
 
-#: crates/desk-ui/src/window.rs:6182
+#: crates/desk-ui/src/window.rs:6184
 msgid "Add _Bookmark"
 msgstr "افزودن نشانک (_B)"
 
-#: crates/desk-ui/src/window.rs:6200
+#: crates/desk-ui/src/window.rs:6202
 msgid "_Font"
 msgstr "_قلم"
 
-#: crates/desk-ui/src/window.rs:6201 crates/desk-ui/src/window.rs:6793
+#: crates/desk-ui/src/window.rs:6203 crates/desk-ui/src/window.rs:6799
 msgid "C_haracter Spacing"
 msgstr "فاصلهٔ نویسه‌ها (_H)"
 
-#: crates/desk-ui/src/window.rs:6202 crates/desk-ui/src/window.rs:6794
+#: crates/desk-ui/src/window.rs:6204 crates/desk-ui/src/window.rs:6800
 msgid "Baseli_ne"
 msgstr "خط پایه (_N)"
 
-#: crates/desk-ui/src/window.rs:6203 crates/desk-ui/src/window.rs:6852
+#: crates/desk-ui/src/window.rs:6205 crates/desk-ui/src/window.rs:6858
 msgid "_Transformations"
 msgstr "تبدیل‌ها (_T)"
 
-#: crates/desk-ui/src/window.rs:6241
+#: crates/desk-ui/src/window.rs:6243
 msgid "Add _Link…"
 msgstr "درج پیوند (_L)…"
 
-#: crates/desk-ui/src/window.rs:6338
+#: crates/desk-ui/src/window.rs:6340
 #, c-format
 msgid "Add Cate_gory for “%s”"
 msgstr "افزودن دسته برای «%s» (_G)"
 
-#: crates/desk-ui/src/window.rs:6340
+#: crates/desk-ui/src/window.rs:6342
 msgid "P_aste Style"
 msgstr "چسباندن سبک (_A)"
 
-#: crates/desk-ui/src/window.rs:6341
+#: crates/desk-ui/src/window.rs:6343
 msgid "Loc_k"
 msgstr "قفل (_K)"
 
-#: crates/desk-ui/src/window.rs:6342
+#: crates/desk-ui/src/window.rs:6344
 msgid "Send to _Back"
 msgstr "فرستادن به پشت‌ترین (_B)"
 
-#: crates/desk-ui/src/window.rs:6396
+#: crates/desk-ui/src/window.rs:6345
+msgid "Add Header Row _Above"
+msgstr "افزودن ردیف سرستون در بالا (_A)"
+
+#: crates/desk-ui/src/window.rs:6346
+msgid "Add Header Row _Below"
+msgstr "افزودن ردیف سرستون در پایین (_B)"
+
+#: crates/desk-ui/src/window.rs:6347
+msgid "Add Header Column B_efore"
+msgstr "افزودن ستون سرردیف پیش از (_E)"
+
+#: crates/desk-ui/src/window.rs:6348
+msgid "Add Header Column A_fter"
+msgstr "افزودن ستون سرردیف پس از (_F)"
+
+#: crates/desk-ui/src/window.rs:6402
 msgid "Auto_fill Cells"
 msgstr "پر کردن خودکار خانه‌ها (_F)"
 
-#: crates/desk-ui/src/window.rs:6591
+#: crates/desk-ui/src/window.rs:6597
 msgid "Change Back to “{word}”"
 msgstr "بازگرداندن به «{word}»"
 
-#: crates/desk-ui/src/window.rs:6592
+#: crates/desk-ui/src/window.rs:6598
 msgid "Never Correct “{word}”"
 msgstr "هرگز «{word}» اصلاح نشود"
 
-#: crates/desk-ui/src/window.rs:6916
+#: crates/desk-ui/src/window.rs:6922
 msgid "Show _Spelling and Grammar"
 msgstr "نمایش املا و دستور زبان (_S)"
 
@@ -12317,9 +12354,6 @@ msgstr ""
 #~ msgid "More Cell Options"
 #~ msgstr "گزینه‌های بیشتر خانه"
 
-#~ msgid "Cells"
-#~ msgstr "خانه‌ها"
-
 #~ msgid "_Automatic"
 #~ msgstr "خودکار (_A)"
 
@@ -12352,9 +12386,6 @@ msgstr ""
 
 #~ msgid "Select a table to see its format."
 #~ msgstr "برای دیدن قالب، جدولی را برگزینید."
-
-#~ msgid "Headers and Footer"
-#~ msgstr "سرستون‌ها و ردیف پایانی"
 
 #~ msgid "Show Table _Name"
 #~ msgstr "نمایش نام جدول (_N)"

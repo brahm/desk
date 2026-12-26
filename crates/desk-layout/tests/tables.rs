@@ -9,7 +9,7 @@ use std::sync::Arc;
 use desk_layout::{
     CellLayout, EditedCell, TableLayout, lay_out_table, table_size, with_edited_cell,
 };
-use desk_model::table::{Locale, Rgba};
+use desk_model::table::{Locale, Rgba, VAlign};
 use desk_model::{Document, Table};
 use desk_text::TextSystem;
 
@@ -49,6 +49,46 @@ fn tab_14_alternating_rows_take_their_color() {
         })
         .collect();
     assert_eq!(fills, [false, true, false]);
+}
+
+/// B-122, T061 (AC-15): rows that keep their height cut the text after its
+/// first lines, and the one being typed in grows.
+#[test]
+fn b122_ac15_rows_that_keep_their_height_cut_their_text() {
+    let pt = Locale::pt_br();
+    let mut table = Table::new(4, 2);
+    table.type_text(1, 1, &"palavra ".repeat(40), &pt);
+    let grown = lay_out(&table).height();
+    table.options.fixed_rows = true;
+    for (align, name) in [(VAlign::Top, "top"), (VAlign::Middle, "middle")] {
+        table.cell_mut(1, 1).style.v_align = align;
+        let laid = lay_out(&table);
+        let text = cell(&laid, 1, 1);
+        let height = table.height(1) as f32 / 1000.0;
+        assert!((text.rect.3 - height).abs() < 0.01, "{name}");
+        assert!(text.overflow, "{name}");
+        // Its first line shows.
+        assert!(text.lines[0].origin.1 >= text.rect.1, "{name}");
+    }
+    assert!(lay_out(&table).height() < grown);
+    // What each row needs, whatever it is set to be.
+    table.set_height(3, 90_000);
+    let document = Document::new_word_processing();
+    let needs = desk_layout::row_needs(&document, &table, &mut TextSystem::new());
+    assert!(needs[1] > 60.0 && needs[3] < 30.0, "{needs:?}");
+    // The row being typed in grows, and the others do not.
+    let mut editor = desk_model::Editor::new(document);
+    (editor.edit("Table", |edit| {
+        let frame = desk_model::Frame::from_pt(50.0, 50.0, 300.0, 100.0);
+        let kind = desk_model::ObjectKind::Table(Arc::new(table));
+        let id = edit.new_id();
+        edit.add_object(desk_model::Object::new(id, kind, frame))
+    }))
+    .unwrap();
+    let (_, laid) = typed(editor.document(), (2, 0), &"word ".repeat(60));
+    let height = |row: usize| laid.rows[row + 1] - laid.rows[row];
+    assert!(height(2) > 60.0 && height(1) < 30.0, "{:?}", laid.rows);
+    assert!(!cell(&laid, 2, 0).overflow);
 }
 
 #[test]

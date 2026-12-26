@@ -13,8 +13,8 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::Length;
 use desk_model::table::{
-    Border, BorderSet, CellFill, Condition, DateStyle, Format, LastCellTab, LineStyle, MAX_INSET,
-    Negative, Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
+    Border, BorderSet, CellFill, Condition, DateStyle, Format, LastCellTab, LineStyle, MAX_HEADERS,
+    MAX_INSET, Negative, Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
 };
 
 use std::sync::Arc;
@@ -120,6 +120,22 @@ pub(crate) fn format_at(index: u32, decimals: Option<u8>, thousands: bool, symbo
     }
 }
 
+/// The least and the most height of a row and width of a column, in points.
+const LEAST_SIZE: f64 = 6.0;
+const MOST_SIZE: f64 = 10_000.0;
+
+/// A button with a word that runs a command, whose tooltip says it whole.
+fn command_button(label: &str, tip: &str, action: &str) -> gtk::Button {
+    let button = gtk::Button::builder()
+        .label(tr(label))
+        .action_name(action)
+        .valign(gtk::Align::Center)
+        .build();
+    button.set_tooltip_text(Some(tip));
+    button.update_property(&[gtk::accessible::Property::Label(tip)]);
+    button
+}
+
 fn color_button() -> gtk::ColorDialogButton {
     gtk::ColorDialogButton::builder()
         .dialog(&gtk::ColorDialog::new())
@@ -166,7 +182,10 @@ pub struct TableGroups {
     paste_style: gtk::Button,
     editor: EditorOf,
     table: rows::Group,
+    headers: rows::Group,
     rows_cols: rows::Group,
+    appearance: rows::Group,
+    typing: rows::Group,
     cell: rows::Group,
     highlight: rows::Group,
     text: rows::Group,
@@ -187,6 +206,12 @@ pub struct TableGroups {
     last_tab: rows::ComboRow,
     rows: rows::SpinRow,
     cols: rows::SpinRow,
+    /// The height of the selected rows and the width of the selected columns
+    /// (PS-0520, PS-0521).
+    height: rows::SpinRow,
+    width: rows::SpinRow,
+    /// Resize Rows to Fit Cell Contents (PS-0522).
+    grow: rows::SwitchRow,
     format: rows::ComboRow,
     /// The custom formats that the Data Format menu lists after the
     /// others: those of the document, and the one of the cell when it is
@@ -261,17 +286,22 @@ impl TableGroups {
         table.add(&name);
         table.add(&show_name);
         table.add(&caption);
-        table.add(&outline_name);
-        table.add(&header_rows);
-        table.add(&header_cols);
-        table.add(&footer_rows);
-        table.add(&repeat_headers);
-        table.add(&alternating);
-        table.add(&font_size);
-        table.add(&return_moves);
-        table.add(&autocomplete);
-        table.add(&right_to_left);
-        table.add(&last_tab);
+        let headers = rows::Group::builder()
+            .title(tr("Headers and Footer"))
+            .build();
+        headers.add(&header_rows);
+        headers.add(&header_cols);
+        headers.add(&footer_rows);
+        headers.add(&repeat_headers);
+        let appearance = rows::Group::builder().title(tr("Appearance")).build();
+        appearance.add(&font_size);
+        appearance.add(&outline_name);
+        appearance.add(&alternating);
+        appearance.add(&right_to_left);
+        let typing = rows::Group::builder().title(tr("Typing")).build();
+        typing.add(&return_moves);
+        typing.add(&autocomplete);
+        typing.add(&last_tab);
 
         let rows = spin(n_("Rows"), 1.0, 9999.0);
         // The columns of a table, which some languages name otherwise
@@ -281,22 +311,38 @@ impl TableGroups {
         let rows_cols = rows::Group::builder().title(tr("Rows and Columns")).build();
         rows_cols.add(&rows);
         rows_cols.add(&cols);
-        let actions = gtk::Box::builder()
-            .spacing(6)
-            .halign(gtk::Align::End)
-            .build();
-        for (label, action) in [
-            (n_("Merge"), "win.table-merge-cells"),
-            (n_("Sort"), "win.table-sort-ascending"),
-            (n_("Fill"), "win.table-fill-down"),
-        ] {
-            let b = gtk::Button::builder()
-                .label(tr(label))
-                .action_name(action)
-                .build();
-            actions.append(&b);
-        }
-        rows_cols.add(&actions);
+        let sized = |title: &str, action: &'static str| {
+            let row = spin(title, 0.0, 1.0);
+            let tip = crate::i18n::without_mnemonic(&crate::commands::label(action));
+            row.add_button(|| command_button(n_("Fit"), &tip, action));
+            rows_cols.add(&row);
+            row
+        };
+        let height = sized(n_("Row Height"), "win.table-fit-row");
+        let width = sized(n_("Column Width"), "win.table-fit-column");
+        let grow = switch(n_("Resize Rows to Fit Cell Contents"));
+        rows_cols.add(&grow);
+        let cells = rows::ActionRow::builder().title(tr("Cells")).build();
+        let merging = gtk::Box::builder().spacing(6).build();
+        merging.append(&command_button(
+            n_("Merge"),
+            &tr("Merge Cells"),
+            "win.table-merge-cells",
+        ));
+        merging.append(&command_button(
+            n_("Unmerge"),
+            &tr("Unmerge Cells"),
+            "win.table-unmerge-cells",
+        ));
+        cells.add_suffix(&merging);
+        rows_cols.add(&cells);
+        rows_cols.add(&crate::rows::buttons(
+            &tr("Sort"),
+            &[
+                ("view-sort-ascending-symbolic", "win.table-sort-ascending"),
+                ("view-sort-descending-symbolic", "win.table-sort-descending"),
+            ],
+        ));
 
         let format = combo(n_("Data Format"), &FORMATS);
         let edit_format = gtk::Button::builder()
@@ -427,7 +473,10 @@ impl TableGroups {
             paste_style,
             editor: editor.clone(),
             table,
+            headers,
             rows_cols,
+            appearance,
+            typing,
             cell,
             highlight,
             text,
@@ -447,6 +496,9 @@ impl TableGroups {
             last_tab,
             rows,
             cols,
+            height,
+            width,
+            grow,
             format,
             custom_formats: std::cell::RefCell::new(Vec::new()),
             edit_format,
@@ -472,14 +524,18 @@ impl TableGroups {
         this
     }
 
-    /// The groups: Table Styles, Table and Rows and Columns for the Table
-    /// tab, Cell and Conditional Highlighting for the Cell tab, and
-    /// Alignment and Layout for the Text tab.
-    pub fn groups(&self) -> [&rows::Group; 7] {
+    /// The groups: Table Styles, Table, Headers and Footer, Rows and Columns,
+    /// Appearance and Typing for the Table tab, Cell and Conditional
+    /// Highlighting for the Cell tab, and Alignment and Layout for the Text
+    /// tab.
+    pub fn groups(&self) -> [&rows::Group; 10] {
         [
             &self.styles,
             &self.table,
+            &self.headers,
             &self.rows_cols,
+            &self.appearance,
+            &self.typing,
             &self.cell,
             &self.highlight,
             &self.text,
@@ -781,6 +837,24 @@ impl TableGroups {
             }),
         );
         self.inset.connect_value_notify(move |_| f());
+        for (row, of_rows) in [(&self.height, true), (&self.width, false)] {
+            let f = run(
+                self,
+                Box::new(move |this, editor| {
+                    let row = if of_rows { &this.height } else { &this.width };
+                    let size = tab_stops::from_units(row.value(), this.units.get());
+                    editor.set_cells_size(of_rows, size.to_pt());
+                    // Rows are never lower than their text.
+                    this.show(editor);
+                }),
+            );
+            row.connect_value_notify(move |_| f());
+        }
+        let f = run(
+            self,
+            Box::new(|this, editor| editor.set_rows_grow(this.grow.is_active())),
+        );
+        self.grow.connect_active_notify(move |_| f());
     }
 
     /// The row Inside Margin.
@@ -794,6 +868,9 @@ impl TableGroups {
         self.updating.set(true);
         self.units.set(units);
         tab_stops::set_units(&self.inset, units, 0.0, f64::from(MAX_INSET) / 1000.0);
+        for row in [&self.height, &self.width] {
+            tab_stops::set_units(row, units, LEAST_SIZE, MOST_SIZE);
+        }
         self.updating.set(false);
     }
 
@@ -885,9 +962,21 @@ impl TableGroups {
         set_switch(&self.caption, editor.caption_shown());
         set_switch(&self.outline_name, table.options.name_outline);
         self.outline_name.set_sensitive(table.options.show_name);
-        set_spin(&self.header_rows, f64::from(table.header_rows()));
-        set_spin(&self.header_cols, f64::from(table.header_cols()));
-        set_spin(&self.footer_rows, f64::from(table.footer_rows()));
+        // As many as leave a row and a column of the body.
+        let (top, left, foot) = (
+            table.header_rows(),
+            table.header_cols(),
+            table.footer_rows(),
+        );
+        for (row, count, room) in [
+            (&self.header_rows, top, table.rows() - foot),
+            (&self.header_cols, left, table.cols()),
+            (&self.footer_rows, foot, table.rows() - top),
+        ] {
+            let most = room.saturating_sub(1).min(MAX_HEADERS).max(count);
+            row.adjustment().set_upper(f64::from(most));
+            set_spin(row, f64::from(count));
+        }
         set_switch(&self.repeat_headers, table.options.repeat_headers);
         set_switch(&self.alternating, table.style.alternating.is_some());
         set_spin(&self.font_size, f64::from(table.style.font_size) / 1000.0);
@@ -904,8 +993,21 @@ impl TableGroups {
                 LastCellTab::AddColumn => 1,
                 LastCellTab::Wrap => 2,
             });
-        set_spin(&self.rows, f64::from(table.rows()));
-        set_spin(&self.cols, f64::from(table.cols()));
+        for (row, count, taken) in [
+            (&self.rows, table.rows(), top + foot),
+            (&self.cols, table.cols(), left),
+        ] {
+            row.adjustment().set_lower(f64::from(count.min(taken + 1)));
+            set_spin(row, f64::from(count));
+        }
+        for (row, of_rows) in [(&self.height, true), (&self.width, false)] {
+            let size = editor.cells_size(of_rows);
+            row.set_different(size.is_none());
+            if let Some(size) = size {
+                set_spin(row, size / self.units.get().points());
+            }
+        }
+        set_switch(&self.grow, !table.options.fixed_rows);
         let cell = table.cell(area.row, area.col);
         self.show_format(editor, &cell.format);
         set_spin(
@@ -1033,6 +1135,117 @@ mod tests {
                     assert_eq!(style.v_align, VAlign::Bottom, "on a {surface}");
                     assert!(style.wrap, "on a {surface}");
                 }
+            });
+        });
+    }
+
+    /// B-122, T054, T061, S123 (AC-14 to AC-16): the size of the selected rows
+    /// and columns, the rows that keep their height, and the headers.
+    #[test]
+    fn b122_ac14_the_table_tab_sizes_rows_and_columns() {
+        use crate::editing::surfaces_test::{changes, last, on_every_surface, select_cells};
+        crate::with_gtk(|| {
+            on_every_surface(|editor, surface| {
+                let of = editor.clone();
+                let pane = TableGroups::new(Rc::new(move || Some(of.clone())));
+                editor.insert_table();
+                let id = last(editor);
+                let table = || editor.table_selection().unwrap().0;
+                let on = |what: &str| format!("{what} on a {surface}");
+                select_cells(editor, id, (1, 1), (2, 2));
+                pane.show(editor);
+                changes(editor, &on("a height"), || pane.height.set_value(50.0));
+                select_cells(editor, id, (1, 1), (2, 2));
+                pane.show(editor);
+                assert_eq!(pane.height.value(), 50.0, "on a {surface}");
+                changes(editor, &on("a width"), || pane.width.set_value(90.0));
+                let sizes = || {
+                    let table = table();
+                    let height = [1, 2, 3].map(|row| table.height(row) / 1000);
+                    (height, [1, 2, 3].map(|col| table.width(col) / 1000))
+                };
+                let (height, width) = sizes();
+                assert_eq!((height[0], height[1], width[0], width[1]), (50, 50, 90, 90));
+                assert!(height[2] != 50 && width[2] != 90, "on a {surface}");
+                // Rows and columns that differ take what is typed.
+                select_cells(editor, id, (2, 2), (3, 3));
+                pane.show(editor);
+                assert!(!pane.height.get_visible() && !pane.width.get_visible());
+                pane.height.type_different("30");
+                pane.width.type_different("60");
+                assert_eq!(sizes(), ([50, 30, 30], [90, 60, 60]), "on a {surface}");
+                assert!(pane.height.get_visible() && pane.width.get_visible());
+
+                // No lower than the text, until the rows keep their height.
+                select_cells(editor, id, (1, 1), (1, 1));
+                editor.change_table("Test", |table, _| {
+                    table.type_text(
+                        1,
+                        1,
+                        &"word ".repeat(30),
+                        &desk_model::table::Locale::en_us(),
+                    );
+                });
+                pane.show(editor);
+                pane.height.set_value(20.0);
+                let tall = pane.height.value();
+                assert!(tall > 50.0, "{tall} on a {surface}");
+                assert!(pane.grow.is_active(), "on a {surface}");
+                pane.grow.set_active(false);
+                assert_eq!(
+                    (f64::from(table().height(1)) / 1000.0).round(),
+                    tall.round()
+                );
+                select_cells(editor, id, (1, 1), (1, 1));
+                pane.show(editor);
+                pane.height.set_value(20.0);
+                assert_eq!(pane.height.value(), 20.0, "on a {surface}");
+                assert_eq!(table().height(1), 20_000, "on a {surface}");
+                editor.fit_cells(true);
+                pane.show(editor);
+                let fit = pane.height.value();
+                assert!((fit - tall).abs() < 1.0, "{fit}, {tall} on a {surface}");
+                pane.grow.set_active(true);
+                assert!(!table().options.fixed_rows, "on a {surface}");
+
+                // The headers leave a row and a column of the body.
+                pane.show(editor);
+                let most = f64::from(table().rows() - 1).min(5.0);
+                assert_eq!(pane.header_rows.adjustment().upper(), most);
+                pane.rows.set_value(4.0);
+                pane.footer_rows.set_value(1.0);
+                pane.show(editor);
+                assert_eq!(pane.header_rows.adjustment().upper(), 2.0);
+                assert_eq!(pane.footer_rows.adjustment().upper(), 2.0);
+                assert_eq!(pane.rows.adjustment().lower(), 3.0, "on a {surface}");
+
+                // One more next to a header is a header.
+                pane.header_cols.set_value(1.0);
+                let headers = || (table().header_rows(), table().header_cols());
+                assert_eq!(headers(), (1, 1), "on a {surface}");
+                editor.select_cell(id, (0, 0));
+                assert!(editor.header_selected(true) && editor.header_selected(false));
+                for (rows, after) in [(true, true), (true, false), (false, true), (false, false)] {
+                    editor.select_cell(id, (0, 0));
+                    if rows {
+                        editor.add_rows(after);
+                    } else {
+                        editor.add_cols(after);
+                    }
+                }
+                assert_eq!(headers(), (3, 3), "on a {surface}");
+                let full = || {
+                    let mut state = crate::commands::State::default();
+                    editor.selected_cell_state(&mut state);
+                    let rows = crate::commands::When::RowsBelow.holds(&state);
+                    (!rows, !crate::commands::When::MoreColumns.holds(&state))
+                };
+                assert_eq!(full(), (false, false), "on a {surface}");
+                select_cells(editor, id, (0, 0), (2, 2));
+                assert_eq!(full(), (true, true), "on a {surface}");
+                select_cells(editor, id, (3, 3), (3, 3));
+                assert_eq!(full(), (false, false), "on a {surface}");
+                assert!(!editor.header_selected(true), "on a {surface}");
             });
         });
     }

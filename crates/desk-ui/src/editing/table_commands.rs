@@ -162,11 +162,77 @@ impl TextEditor {
         });
     }
 
+    /// The height of the selected rows, or the width of the selected columns,
+    /// in points: none when they differ (PS-0520, PS-0521).
+    pub fn cells_size(&self, rows: bool) -> Option<f64> {
+        let (table, area) = self.table_shown(true)?;
+        let size = if rows {
+            let shown = self.row_heights();
+            let mut sizes = (area.row..area.row_end()).map(|row| {
+                let set = table.height(row);
+                let shown = shown.get(row as usize).copied();
+                shown.filter(|_| !table.options.fixed_rows).unwrap_or(set)
+            });
+            let first = sizes.next()?;
+            sizes.all(|size| size.abs_diff(first) < 10).then_some(first)
+        } else {
+            let mut sizes = (area.col..area.col_end()).map(|col| table.width(col));
+            let first = sizes.next()?;
+            sizes.all(|size| size == first).then_some(first)
+        };
+        size.map(|size| f64::from(size) / 1000.0)
+    }
+
+    /// Gives the selected rows a height, or the selected columns a width, in
+    /// points.
+    pub fn set_cells_size(&self, rows: bool, points: f64) {
+        let size = (points * 1000.0).round() as u32;
+        let name = if rows { "Row Height" } else { "Column Width" };
+        self.rearrange_table(name, |table, cells| {
+            let area = cells.area(table);
+            if rows {
+                (area.row..area.row_end()).for_each(|row| table.set_height(row, size));
+            } else {
+                (area.col..area.col_end()).for_each(|col| table.set_width(col, size));
+            }
+        });
+    }
+
+    /// Makes the rows of the selected table grow with the text of their
+    /// cells, or keep the height they show (PS-0522).
+    pub fn set_rows_grow(&self, grow: bool) {
+        self.leave_cell_for_change();
+        let heights = self.row_heights();
+        self.rearrange_table("Row Height", |table, _| {
+            if !grow && !table.options.fixed_rows {
+                for (row, height) in (0..).zip(&heights) {
+                    table.set_height(row, *height);
+                }
+            }
+            table.options.fixed_rows = !grow;
+        });
+    }
+
+    /// Whether the rows, or the columns, selected are all headers, where one
+    /// more is a header too (PS-1050, PS-1053).
+    pub fn header_selected(&self, rows: bool) -> bool {
+        self.table_selection().is_some_and(|(table, area)| {
+            if rows {
+                area.row_end() <= table.header_rows()
+            } else {
+                area.col_end() <= table.header_cols()
+            }
+        })
+    }
+
     /// How high the rows of the selected table show, in thousandths of a
     /// point.
     fn row_heights(&self) -> Vec<u32> {
+        let id = self.shown_cells().map(|cells| cells.id);
         let state = self.state.borrow();
-        let placed = (state.objects.first()).and_then(|id| find(&state.layout, *id));
+        let id = id.or(state.objects.first().copied());
+        let layout = Self::main_layout(&state);
+        let placed = id.and_then(|id| find(layout, id));
         let laid = placed.and_then(|(_, placed)| placed.table.clone());
         laid.map_or_else(Vec::new, |laid| {
             let height = |edges: &[f32]| ((edges[1] - edges[0]) * 1000.0).round() as u32;
@@ -190,14 +256,23 @@ impl TextEditor {
         let Some((table, _)) = self.table_selection() else {
             return;
         };
+        let fixed = table.options.fixed_rows;
         if rows {
+            let needs = if fixed {
+                let document = self.document();
+                crate::with_text_system(|system| desk_layout::row_needs(&document, &table, system))
+            } else {
+                Vec::new()
+            };
             let filled =
                 |row: &u32| (0..table.cols()).any(|col| !table.cell(*row, col).content.is_empty());
             let rows: Vec<u32> = (area.row..area.row_end()).filter(filled).collect();
             self.rearrange_table("Row Height", |table, _| {
-                // The text makes the row as high as it needs.
+                // The text makes the row as high as it needs, unless the rows
+                // keep their height.
                 for row in rows {
-                    table.set_height(row, 0);
+                    let need = needs.get(row as usize).copied().unwrap_or_default();
+                    table.set_height(row, (need * 1000.0).ceil() as u32);
                 }
             });
             return;

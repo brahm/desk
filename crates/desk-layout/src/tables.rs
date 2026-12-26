@@ -609,10 +609,11 @@ impl<'a> Cells<'a> {
         let pad = p.pad;
         let inner_w = (width - 2.0 * pad).max(1.0);
         let text_h = p.height();
+        // Text taller than its cell shows from its first line.
         let dy = match style.v_align {
             VAlign::Top => pad,
-            VAlign::Middle => (h - text_h) / 2.0,
-            VAlign::Bottom => h - pad - text_h,
+            VAlign::Middle => ((h - text_h) / 2.0).max(pad),
+            VAlign::Bottom => (h - pad - text_h).max(pad),
         };
         let mut overflow = false;
         if style.wrap {
@@ -765,11 +766,17 @@ pub(crate) fn lay_out_typed(
     }
     // Row heights: at least the height set, and enough for the text of
     // the cells that start in the row and take one row; merged cells
-    // taller than their rows make the last of them grow.
+    // taller than their rows make the last of them grow. Where the rows
+    // keep their height, only the text being typed makes them grow.
     let mut heights: Vec<f32> = (0..table.rows())
         .map(|r| table.height(r) as f32 / 1000.0)
         .collect();
-    let needs: Vec<(u32, u32, f32)> = waiting.iter().map(|cell| look.needs(cell)).collect();
+    let grows = |row| !table.options.fixed_rows || edited.is_some_and(|e| e.cell.0 == row);
+    let needs: Vec<(u32, u32, f32)> = waiting
+        .iter()
+        .map(|cell| look.needs(cell))
+        .map(|(row, count, need)| (row, count, if grows(row) { need } else { 0.0 }))
+        .collect();
     for (row, _, need) in needs.iter().filter(|(_, rows, _)| *rows == 1) {
         let h = &mut heights[*row as usize];
         *h = h.max(*need);
@@ -867,6 +874,25 @@ pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -
             &FieldValues::default(),
         );
         (layout.width(), layout.height())
+    })
+}
+
+/// The heights that the rows of a table take when they grow with their text,
+/// and are no higher than it needs, in points.
+pub fn row_needs(document: &Document, table: &Table, system: &mut TextSystem) -> Vec<f32> {
+    let mut open = table.clone();
+    open.options.fixed_rows = false;
+    for row in 0..open.rows() {
+        open.set_height(row, 0);
+    }
+    crate::with_vertical(document, system, |system| {
+        let now = desk_model::table::now();
+        let numbers = FieldValues::default();
+        let laid = lay_out_table(document, &open, system, &document.locale(), now, &numbers);
+        laid.rows
+            .windows(2)
+            .map(|edges| edges[1] - edges[0])
+            .collect()
     })
 }
 

@@ -989,9 +989,10 @@ fn table(x: &mut Xml, t: &Table, part: &mut Part) {
         if row.header || row.height.is_some() {
             x.open("w:trPr", &[]);
             if let Some(height) = row.height {
+                let rule = if row.exact { "exact" } else { "atLeast" };
                 x.empty(
                     "w:trHeight",
-                    &[("w:val", &height.to_string()), ("w:hRule", "atLeast")],
+                    &[("w:val", &height.to_string()), ("w:hRule", rule)],
                 );
             }
             if row.header {

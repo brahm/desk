@@ -484,7 +484,10 @@ impl Inspector {
         let [
             table_styles,
             table_group,
+            table_headers,
             rows_cols,
+            table_look,
+            table_typing,
             cell,
             highlight,
             cell_alignment,
@@ -496,7 +499,14 @@ impl Inspector {
                 Tab::new(
                     "table",
                     n_("Table"),
-                    &[table_styles, table_group, rows_cols],
+                    &[
+                        table_styles,
+                        table_group,
+                        table_headers,
+                        rows_cols,
+                        table_look,
+                        table_typing,
+                    ],
                 ),
                 Tab::new("cell", n_("Cell"), &[cell, highlight]),
                 // Whole cells take no list (B-317-text-of-cells AC-17).

@@ -112,6 +112,12 @@ impl NumberRow {
         vec![self.spin.clone().upcast(), self.mixed.clone().upcast()]
     }
 
+    /// Adds a button at the end of both lines, made by `button`.
+    pub fn add_button(&self, button: impl Fn() -> gtk::Button) {
+        self.spin.add_suffix(&button());
+        self.mixed.add_suffix(&button());
+    }
+
     /// Adds the row to a group.
     pub fn add_to(&self, group: &adw::PreferencesGroup) {
         group.add(&self.spin);

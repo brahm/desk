@@ -2160,13 +2160,15 @@ impl<'a> Converter<'a> {
             }
             cells.truncate(grid.len());
             let style = row.height.map(|height| {
+                let height = Some(twips(i64::from(height)));
                 self.automatic_style(
                     odf::Family::TableRow,
                     None,
                     None,
                     odf::Properties {
                         table: odf::TableProperties {
-                            min_row_height: Some(twips(i64::from(height))),
+                            row_height: height.filter(|_| row.exact),
+                            min_row_height: height.filter(|_| !row.exact),
                             ..odf::TableProperties::default()
                         },
                         ..odf::Properties::default()

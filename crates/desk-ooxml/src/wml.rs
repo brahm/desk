@@ -972,6 +972,9 @@ pub struct Table {
 pub struct Row {
     /// Its least height, in twips.
     pub height: Option<u32>,
+    /// `w:hRule` of its height: whether it is that height and no more, and
+    /// cuts the text that does not fit.
+    pub exact: bool,
     /// Whether it repeats at the top of each page.
     pub header: bool,
     /// The cells.

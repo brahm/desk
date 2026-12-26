@@ -423,14 +423,14 @@ KS-0386	Format: audio	On the slide: a speaker icon, which the slideshow does not
 KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	mapped	C4	-	planned	rule	-	-
 KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C4	Table Styles: six on one page; Copy Style, Paste Style and Create Style	differs	test	B-122	The pages of the styles and the commands of a sample come with the tables, in C4
 KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C2	Table tab > Table: Title and Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
-KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	-	planned	rule	-	-
+KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-0392	Format: table	Table: Table Font Size, smaller and larger	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0393	Format: table	Table: Table Outline, with a stroke, a colour and a width, and Outline Table Title	-	In	KTAB-06 KXVI-50 S128	added	C4	-	planned	rule	-	-
 KS-0394	Format: table	Table: Gridlines, five buttons	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
 KS-0395	Format: table	Table: Alternating Row Color	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0396	Format: table	Table: Row & Column Size, with Height, Width and Fit	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
-KS-0397	Format: table	Table: Resize rows to fit cell contents	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
+KS-0396	Format: table	Table: Row & Column Size, with Height, Width and Fit	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
+KS-0397	Format: table	Table: Resize rows to fit cell contents	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Resize Rows to Fit Cell Contents	same	test	-	B-122-rows-columns-bars AC-15 (D-216)
 KS-0398	Format: table	Cell: Data Format, with Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration and Create Custom Format…	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-
 KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, star rating, slider, stepper, pop-up menu)	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	As the matrix says for Keynote '09
 KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
@@ -991,7 +991,7 @@ KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 
 KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	-	planned	rule	-	-
 KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	-	planned	rule	-	-
 KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Resize rows and columns	-	In	KTAB-04 KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 to AC-11 (D-215)
-KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	-	planned	rule	-	-
+KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	Context menu of the cells; Table tab > Rows and Columns > Cells	same	test	-	B-122-rows-columns-bars AC-1
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	-	planned	rule	-	-
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
