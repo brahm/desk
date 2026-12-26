@@ -31,21 +31,50 @@ pub(super) struct ItemDrag {
     pub(super) target: Option<(usize, u8)>,
 }
 
-/// Whether a paragraph is an item of a list: its list style has a label at
-/// its level.
+/// Whether a paragraph is an item of a list.
 pub(super) fn in_list(document: &Document, paragraph: desk_model::NodeId) -> bool {
     let Ok(paragraph) = document.paragraph(paragraph) else {
         return false;
     };
     let styles = document.styles();
-    let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
-    format
-        .list_style
-        .and_then(|id| styles.list(id))
-        .is_some_and(|list| list.level(format.list_level).label.is_some())
+    styles.in_list(&styles.resolve_paragraph(paragraph.style(), paragraph.attrs()))
 }
 
 impl TextEditor {
+    /// Selects the text of the list item whose label is at a point of the
+    /// window, from where a drag moves it to another place or level
+    /// (LST-02). False when no label is there.
+    pub(super) fn press_list_label(&self, x: f64, y: f64) -> bool {
+        let Some((page, px, py)) = self.view.page_at(x, y) else {
+            return false;
+        };
+        let found = text_nav::label_at(&self.state.borrow().layout, page, px, py);
+        let Some(paragraph) = found else {
+            return false;
+        };
+        let snapshot = self.state.borrow().editor.snapshot();
+        self.select(text_nav::paragraph_at(&snapshot, Spot::new(paragraph, 0)));
+        let mut state = self.state.borrow_mut();
+        let label = state
+            .layout
+            .pages
+            .get(page)
+            .and_then(|p| p.lines.iter().find(|l| l.paragraph == paragraph))
+            .and_then(|l| l.line.label.as_ref())
+            .map_or(0.0, |label| f64::from(label.start));
+        let level = state.editor.document().list_level(paragraph).unwrap_or(0);
+        state.typing = false;
+        state.drag_from = None;
+        state.item_drag = Some(ItemDrag {
+            paragraph,
+            from: px,
+            label,
+            level,
+            target: None,
+        });
+        true
+    }
+
     /// Shows where a list item dragged by its label to a point of the
     /// window would go, and at which level: a level for each step of the
     /// indent of a level that the pointer moved sideways, at most one

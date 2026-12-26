@@ -1099,7 +1099,8 @@ impl<'a> Importer<'a> {
     /// met: a named style keeps its name, and an anonymous one, which is
     /// how Pages saves changes to the list of a paragraph, takes the
     /// style with the same levels or a new one named after its parent.
-    /// `None` for a list style without labels, as None.
+    /// `None` for a list style without labels, as None, unless its first
+    /// level has indents, which the paragraphs keep (LST-02).
     fn list(&mut self, style: &sf::ListStyle) -> Result<Option<StyleId>, FilterError> {
         let key = style
             .id
@@ -1111,7 +1112,7 @@ impl<'a> Importer<'a> {
         }
         let sheet = self.sheet;
         let levels = list_levels(sheet, style, self.pictures);
-        let found = if levels.iter().all(|l| !l.label.is_some()) {
+        let found = if levels[0].is_plain() && levels.iter().all(|l| !l.label.is_some()) {
             None
         } else {
             let same = self.list_levels.get(&levels).copied();

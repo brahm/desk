@@ -153,6 +153,24 @@ impl ListLabel {
     pub fn is_some(&self) -> bool {
         !matches!(self, Self::None)
     }
+
+    /// Whether two labels are of one kind: both none, both text, both
+    /// pictures, or numbers written in one way.
+    fn same_kind(&self, other: &Self) -> bool {
+        match (self, other) {
+            (
+                Self::Number {
+                    format, tiered: t, ..
+                },
+                Self::Number {
+                    format: g,
+                    tiered: u,
+                    ..
+                },
+            ) => format == g && t == u,
+            _ => std::mem::discriminant(self) == std::mem::discriminant(other),
+        }
+    }
 }
 
 /// A level of a list style.
@@ -213,6 +231,14 @@ impl ListLevel {
             followed_by: LabelFollow::Tab,
         }
     }
+
+    /// Whether the level does nothing to a paragraph: it has no label, and
+    /// no indents of its own, which a level with no label keeps (LST-02).
+    pub fn is_plain(&self) -> bool {
+        !self.label.is_some()
+            && self.label_indent == Length::ZERO
+            && self.text_indent == Length::ZERO
+    }
 }
 
 impl Default for ListLevel {
@@ -255,7 +281,74 @@ impl ListStyle {
         })
     }
 
-    /// Numbers, as the Numbered List style of Pages: 1. at every level.
+    /// No label at any level, for a paragraph that has the indents of a
+    /// list and no label (LST-02).
+    pub fn none(id: StyleId, name: &str) -> Self {
+        Self::from_levels(id, name, |level| {
+            ListLevel::new(ListLabel::None, level, Length::ZERO)
+        })
+    }
+
+    /// Bullets half as large again, a little lower to stay on the middle
+    /// of the letters.
+    pub fn big_bullet(id: StyleId, name: &str) -> Self {
+        Self::from_levels(id, name, |level| ListLevel {
+            raise: Length::from_points(-2),
+            size: 150,
+            ..ListLevel::new(
+                ListLabel::bullet("\u{2022}"),
+                level,
+                Length::from_points(12),
+            )
+        })
+    }
+
+    /// Dashes.
+    pub fn dash(id: StyleId, name: &str) -> Self {
+        Self::from_levels(id, name, |level| {
+            ListLevel::new(
+                ListLabel::bullet("\u{2013}"),
+                level,
+                Length::from_points(12),
+            )
+        })
+    }
+
+    /// Image bullets of one picture.
+    pub fn image(id: StyleId, name: &str, picture: &Picture) -> Self {
+        Self::from_levels(id, name, |level| {
+            ListLevel::new(
+                ListLabel::Image(picture.clone()),
+                level,
+                Length::from_points(18),
+            )
+        })
+    }
+
+    /// Capital letters: A. at every level.
+    pub fn lettered(id: StyleId, name: &str) -> Self {
+        Self::from_levels(id, name, |level| {
+            ListLevel::new(
+                ListLabel::number(NumberFormat::UpperAlpha, "."),
+                level,
+                Length::from_points(18),
+            )
+        })
+    }
+
+    /// Notes: a triangle, a dash and a bullet, and the same again deeper.
+    pub fn note_taking(id: StyleId, name: &str) -> Self {
+        const LABELS: [&str; 3] = ["\u{25B8}", "\u{2013}", "\u{2022}"];
+        Self::from_levels(id, name, |level| {
+            ListLevel::new(
+                ListLabel::bullet(LABELS[level % LABELS.len()]),
+                level,
+                Length::from_points(14),
+            )
+        })
+    }
+
+    /// Numbers, as the Numbered style of Pages: 1. at every level.
     pub fn numbered(id: StyleId, name: &str) -> Self {
         Self::from_levels(id, name, |level| {
             ListLevel::new(
@@ -316,6 +409,17 @@ impl ListStyle {
         &self.levels[usize::from(level).min(LIST_LEVELS - 1)]
     }
 
+    /// The levels, with the one that an item of this formatting has of its
+    /// own in its place.
+    fn levels_with(&self, format: &ParaFormat) -> Arc<[ListLevel; LIST_LEVELS]> {
+        let mut levels = self.levels.clone();
+        if let Some(own) = &format.list_override {
+            let level = usize::from(format.list_level).min(LIST_LEVELS - 1);
+            Arc::make_mut(&mut levels)[level] = (**own).clone();
+        }
+        levels
+    }
+
     /// Whether any level has a label.
     pub fn has_labels(&self) -> bool {
         self.levels.iter().any(|l| l.label.is_some())
@@ -361,12 +465,12 @@ impl Numbering {
             .as_deref()
             .unwrap_or(&style.levels[level])
             .clone();
-        if !definition.label.is_some() {
+        if definition.is_plain() {
             return None;
         }
-        // A header has no label and takes no number: its text starts
-        // where the text of the items starts (B-052).
-        if format.list_header {
+        // A header, or an item with no label, takes no number: its text
+        // starts where the text of the items starts (B-052, LST-02).
+        if format.list_header || !definition.label.is_some() {
             definition.label = ListLabel::None;
             return Some(ListItem {
                 style: id,
@@ -461,11 +565,11 @@ impl MarkerKind {
             Self::Bullet('-') => "Dash",
             Self::Bullet('+') => "Plus",
             Self::Bullet(_) => "Asterisk",
-            Self::Number(NumberFormat::Decimal, _) => "Numbered List",
+            Self::Number(NumberFormat::Decimal, _) => "Numbered",
             Self::Number(NumberFormat::UpperRoman, _) => "Roman",
             Self::Number(NumberFormat::LowerRoman, _) => "Lower Roman",
-            Self::Number(NumberFormat::UpperAlpha, _) => "Upper Lettered",
-            Self::Number(NumberFormat::LowerAlpha, _) => "Lettered",
+            Self::Number(NumberFormat::UpperAlpha, _) => "Lettered",
+            Self::Number(NumberFormat::LowerAlpha, _) => "Lower Lettered",
             Self::Parenthesized(_) => "Numbered Parenthesis",
         }
     }
@@ -546,10 +650,11 @@ pub fn detect_marker(text: &str) -> Option<Marker> {
 impl Styles {
     /// Whether a paragraph of this formatting is an item of a list.
     pub fn in_list(&self, format: &ParaFormat) -> bool {
+        let own = format.list_override.as_ref();
         format
             .list_style
             .and_then(|id| self.list(id))
-            .is_some_and(ListStyle::has_labels)
+            .is_some_and(|list| list.has_labels() || own.is_some_and(|l| l.label.is_some()))
     }
 
     /// Whether a paragraph of this formatting can go a step out: an item
@@ -636,7 +741,8 @@ impl Edit {
     }
 
     /// Makes the paragraphs between two positions items of a list style,
-    /// or takes them out of their list with `None` (LST-02).
+    /// or takes them out of their list with `None` (LST-02). The items
+    /// lose the level of their own that they had over the style before.
     pub fn set_list_style(
         &mut self,
         start: Position,
@@ -657,6 +763,7 @@ impl Edit {
                 .list_style;
             self.set_list_attrs(id, |attrs| {
                 attrs.list_style = (inherited != style).then_some(style);
+                attrs.list_override = None;
                 // Made an item, or taken out, it is no header (B-052).
                 attrs.list_header = None;
                 if style.is_none() {
@@ -668,19 +775,39 @@ impl Edit {
         Ok(())
     }
 
-    /// The list style with the name of a style, or the style added with a
-    /// new identifier: how a new list gets a style of Pages, as Bullet.
+    /// The list style that a new list gets, as Bullet: the style of the
+    /// document with that name, while its first level still has a label of
+    /// that kind, or else one with labels like them, or else the style
+    /// added with a new identifier.
     pub fn list_style_or_add(
         &mut self,
         name: &str,
         make: impl FnOnce(StyleId, &str) -> ListStyle,
     ) -> Result<StyleId, ModelError> {
-        if let Some(found) = self.document().styles().by_name(StyleFamily::List, name) {
-            return Ok(found.id());
-        }
         let id = self.new_id();
+        let made = make(id, name);
+        let styles = self.document().styles();
+        let named = styles
+            .by_name(StyleFamily::List, name)
+            .and_then(|style| styles.list(style.id()))
+            .filter(|list| list.levels[0].label.same_kind(&made.levels[0].label));
+        let labels = |list: &ListStyle| list.levels.each_ref().map(|l| (l.label.clone(), l.size));
+        let alike = || {
+            let wanted = labels(&made);
+            styles.iter().find_map(|style| match style {
+                Style::List(list) if labels(list) == wanted => Some(list),
+                _ => None,
+            })
+        };
+        if let Some(found) = named.or_else(alike) {
+            return Ok(found.id);
+        }
+        let name = styles.unique_name(StyleFamily::List, name);
         self.apply(Op::PutStyle {
-            style: Style::List(make(id, name)),
+            style: Style::List(ListStyle {
+                name: name.as_str().into(),
+                ..made
+            }),
         })?;
         Ok(id)
     }
@@ -846,6 +973,7 @@ impl Edit {
     /// (LST-03 to LST-05): the items get levels of their own over their
     /// list style, which [`Edit::redefine_list_style`] takes into it. An
     /// item whose level comes back to the one of its style loses its own.
+    /// A paragraph with no list style stays as it is.
     pub fn change_list_items(
         &mut self,
         start: Position,
@@ -861,9 +989,6 @@ impl Edit {
                 continue;
             };
             let defined = style.level(format.list_level).clone();
-            if !defined.label.is_some() {
-                continue;
-            }
             let mut level = format.list_override.as_deref().unwrap_or(&defined).clone();
             change(&mut level);
             let own = (level != defined).then(|| Arc::new(level));
@@ -874,11 +999,14 @@ impl Edit {
         Ok(())
     }
 
-    /// Takes the level of its own of the item at a position into its list
-    /// style: Redefine List Style from Selection (STY-06). The items
-    /// between the positions with that style and level lose their own.
+    /// Gives a list style the look of the list at a position: Redefine List
+    /// Style from Selection (STY-06). The style of the item takes the level
+    /// that the item has of its own, which the items between the positions
+    /// with that style and level lose, and another style takes all the
+    /// levels of the list.
     pub fn redefine_list_style(
         &mut self,
+        id: StyleId,
         start: Position,
         end: Position,
     ) -> Result<(), ModelError> {
@@ -886,7 +1014,17 @@ impl Edit {
         let styles = document.styles();
         let p = document.paragraph(start.paragraph)?;
         let format = styles.resolve_paragraph(p.style(), p.attrs());
-        let (Some(style), Some(own)) = (format.list_style, format.list_override.clone()) else {
+        let Some(list) = format.list_style.and_then(|id| styles.list(id)) else {
+            return Ok(());
+        };
+        if list.id != id {
+            let mut redefined = styles.list(id).ok_or(ModelError::UnknownStyle(id))?.clone();
+            redefined.levels = list.levels_with(&format);
+            return self.apply(Op::PutStyle {
+                style: Style::List(redefined),
+            });
+        }
+        let (style, Some(own)) = (id, format.list_override.clone()) else {
             return Ok(());
         };
         let level = format.list_level;
@@ -938,18 +1076,25 @@ impl Edit {
         })
     }
 
-    /// Makes a list style named `name` with the levels of another
-    /// (STY-02).
-    pub fn new_list_style(&mut self, name: &str, from: StyleId) -> Result<StyleId, ModelError> {
+    /// Makes a list style named `name` from the list at a position, with
+    /// the level that its item has of its own, or from Bullet outside a
+    /// list (STY-02, STY-03).
+    pub fn new_list_style(&mut self, name: &str, from: Position) -> Result<StyleId, ModelError> {
         let styles = self.document().styles();
         if styles.by_name(StyleFamily::List, name).is_some() {
             return Err(ModelError::DuplicateStyleName(name.to_owned()));
         }
-        let levels = styles
-            .list(from)
-            .ok_or(ModelError::UnknownStyle(from))?
-            .levels
-            .clone();
+        let paragraph = self.document().paragraph(from.paragraph)?;
+        let format = styles.resolve_paragraph(paragraph.style(), paragraph.attrs());
+        let levels = match format.list_style.and_then(|id| styles.list(id)) {
+            Some(list) => list.levels_with(&format),
+            None => {
+                let bullet = self.list_style_or_add("Bullet", ListStyle::bullet)?;
+                let styles = self.document().styles();
+                let list = styles.list(bullet);
+                list.ok_or(ModelError::UnknownStyle(bullet))?.levels.clone()
+            }
+        };
         let id = self.new_id();
         self.apply(Op::PutStyle {
             style: Style::List(ListStyle {

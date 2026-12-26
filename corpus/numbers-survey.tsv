@@ -552,7 +552,7 @@ NS-0515	Format: shape	Style: Fill, Border, Shadow, Reflection, Opacity	-	In	NOBJ
 NS-0516	Format: shape	Style: Title (with the menu Top) and Caption	-	In	NXVI-76 T168	added	C2	Title, Title Position (Top, Bottom) and Caption in the Style tab	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 NS-0517	Format: shape	Text: the menu of the paragraph style; Style and Layout	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0518	Format: shape	Text: Font, Character Style, Text Color, alignment, indent, vertical alignment, Spacing	-	In	NOBJ-03 T133 T140	mapped	C3	Text tab: Paragraph Style, Font, Alignment, Spacing, Bullets & Numbering, Text Box	same	test	-	B-125-text-panes AC-24
-NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
+NS-0519	Format: shape	Text: Bullets & Lists	-	In	NOBJ-04 T141	mapped	C3	Text tab > Bullets & Numbering	same	test	-	B-125 AC-35: t141_s092_t139_each_kind_of_list_shows
 NS-0520	Format: shape	Arrange: the same as the table, with Rotate active	-	In	NOBJ-12 T172	mapped	C2	The same tab, with Rotate on	same	test	-	B-124 AC-7
 NS-0521	Format: text box	Two handles, left and right: the height follows the text	-	In	NOBJ-02 T132	mapped	C3	A handle on the left and on the right, and the height follows the text	same	test	-	B-169 AC-30, AC-31
 NS-0522	Format: text box	A new box takes the paragraph style Body	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
@@ -594,8 +594,8 @@ NS-0546	Format: movie, audio, web video	The pane of a drawing	-	NA	T164	-	-	-	n/
 NS-0547	Format: Text (shape or text box)	Paragraph Styles popover with +: Title, Subtitle, Heading, Heading Red, Body, Caption and more, down to Label	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0548	Format: Text (shape or text box)	Character Styles popover with +: None, Link, Italic, Emphasis, Strikethrough, Underline, Gray	-	In	NXVI-58 T139	added	C3	-	planned	rule	-	-
 NS-0549	Format: Text (shape or text box)	Spacing open: the menu Lines, At Least, Exactly, Between, with its value; Before Paragraph; After Paragraph	-	In	NOBJ-03 T140	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
-NS-0550	Format: Text (shape or text box)	Bullets & Lists: List Styles popover with +: None, Bullet, Image, Lettered, Numbered	-	In	NOBJ-04 NXVI-58 T139 T141	added	C3	-	planned	rule	-	-
-NS-0551	Format: Text (shape or text box)	Bullets & Lists: the menu No Bullets, Text Bullets, Image Bullets, Numbers; Indent of the bullet and of the text	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
+NS-0550	Format: Text (shape or text box)	Bullets & Lists: List Styles popover with +: None, Bullet, Image, Lettered, Numbered	-	In	NOBJ-04 NXVI-58 T139 T141	added	C3	Text tab > Bullets & Numbering > List Style	same	test	-	B-125 AC-29. Desk has nine ready styles for the five of the box read (D-185)
+NS-0551	Format: Text (shape or text box)	Bullets & Lists: the menu No Bullets, Text Bullets, Image Bullets, Numbers; Indent of the bullet and of the text	-	In	NOBJ-04 T141	mapped	C3	Text tab > Bullets & Numbering > Kind	same	test	-	B-125 AC-30 to AC-32
 NS-0552	Format: Text (shape or text box)	Drop Cap: the checkbox and the menu of styles	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 NS-1719	Format: Text (shape or text box)	Drop Cap Styles popover: six ready styles in the first page (a light letter over three lines, a small raised one, a large heavy one, two heavy ones of two lines, a white letter on a dark box), and a second page of six empty places, the first with +	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
 NS-1720	Format: Text (shape or text box)	Drop Cap on: Lines and Characters, each a field with a stepper, and the Options button	-	In	NXVI-61 T143	added	C3	Text tab > Drop Cap: the switch, the ready styles and their rows	same	test	-	Rows in place of a popover, as in Desk Writer
@@ -1405,7 +1405,7 @@ NS-1331	Guide: text	Format dashes and quotation marks	-	In	NOBJ-07 T144	mapped	C
 NS-1332	Guide: text	Format Chinese, Japanese, or Korean text	-	In	NXVI-63 T148	added	C3	-	planned	rule	-	-
 NS-1333	Guide: text	Set tab stops; Align text; Adjust line spacing	-	In	NOBJ-03 NCEL-02 T140	mapped	C3	-	planned	rule	-	-
 NS-1334	Guide: text	Format text into columns	-	In	NOBJ-02 NVMI-03 T142	mapped	C3	-	planned	rule	-	-
-NS-1335	Guide: text	Format lists	-	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
+NS-1335	Guide: text	Format lists	-	In	NOBJ-04 T141	mapped	C3	Text tab > Bullets & Numbering	same	test	-	B-125 AC-29 to AC-35
 NS-1336	Guide: text	Add and edit equations	-	In	NOBJ-14 NXVI-67 T153	added	C2	Insert > Equation…, and a double click to edit it	same	test	-	W104
 NS-1337	Guide: text	Add a highlight effect to text	-	In	NXVI-59 T134	added	C3	Text tab > Advanced Options > Character Background	same	test	-	-
 NS-1338	Guide: text	Add links	-	In	NOBJ-06 NXVI-65 T093 T154	added	C3	Insert > Hyperlink; popover of the link	differs	test	B-317	B-169 AC-8 to AC-18. A part of the text of a cell links in C4
@@ -1535,8 +1535,8 @@ NS-1461	Keys: Selecting text	Extend the selection to the beginning of the curren
 NS-1462	Keys: Selecting text	Extend the selection to the end of the current paragraph	Option-Shift-Down Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Down or Alt+Shift+Down	same	test	-	B-169 AC-27
 NS-1463	Keys: Selecting text	Extend the selection to the beginning of the text	Shift-Cmd-Up Arrow or Shift-Home	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+Home	same	test	-	B-169 AC-27
 NS-1464	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Ctrl+Shift+End	same	test	-	B-169 AC-27
-NS-1465	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-1466	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
+NS-1465	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	NOBJ-04 T141	mapped	C3	click the bullet	same	test	-	t141_s093_an_item_is_dragged_by_its_label
+NS-1466	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	NOBJ-04 T141	mapped	C3	drag the bullet	same	test	-	t141_s093_an_item_is_dragged_by_its_label
 NS-1467	Keys: Formatting text	Show the Fonts window	Cmd-T	In	NINT-14 T012	mapped	C3	Search Commands > Fonts…; the Family row of the Text tab	by decision	rule	-	No key: Ctrl+T opens a document in a tab in GNOME (D-024)
 NS-1468	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	NINT-14 T012	mapped	C3	Search Commands > Colors… (Shift+Ctrl+C)	same	test	-	A popover in place of the window (D-024)
 NS-1469	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	NOBJ-03 NGNM-11 T133	mapped	C3	Ctrl+B	same	test	-	B-125 AC-27
@@ -1555,8 +1555,8 @@ NS-1481	Keys: Formatting text	Make the text superscript	Ctrl-Cmd-+	In	NOBJ-03 T1
 NS-1482	Keys: Formatting text	Make the text subscript	Ctrl-Cmd--	In	NOBJ-03 T136	mapped	C3	Text tab > Advanced Options > Baseline and Baseline Shift	differs	test	B-125	No keys (part 9)
 NS-1483	Keys: Formatting text	Decrease the indent level of a block of text or a list item	Cmd-[	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
 NS-1484	Keys: Formatting text	Increase the indent level of a block of text or a list item	Cmd-]	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-1485	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
-NS-1486	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	NOBJ-04 T141	mapped	C3	-	planned	rule	-	-
+NS-1485	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	NOBJ-04 T141	mapped	C3	Shift+Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
+NS-1486	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	NOBJ-04 T141	mapped	C3	Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
 NS-1487	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	NOBJ-06 T154	mapped	C3	-	planned	rule	-	-
 NS-1488	Keys: Formatting text	Cut the selection	Cmd-X	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-
 NS-1489	Keys: Formatting text	Copy the selection	Cmd-C	In	NCEL-10 T079	mapped	C4	-	planned	rule	-	-

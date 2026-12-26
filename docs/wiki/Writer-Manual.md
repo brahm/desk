@@ -318,7 +318,11 @@ Start a line with a number and a full stop, a letter, or a hyphen, then type a s
 [<img src="clips/en/writer/lists.webp" width="640" alt="A numbered list typed as text, with a second level." />](clips/en/writer/lists.mp4)  
 *A numbered list typed as text, with a second level.*
 
-*Bullets & Numbering* in the Style tab chooses the kind of list: text bullets, picture bullets, numbers or letters, or tiered numbers such as 1.1 and 1.2 for legal documents. In the Outline view, or by dragging the bullet of an item in the text, you move an item with its sub-items.
+*Bullets & Numbering* in the Style tab has the look of a list. *List Style* opens the ready styles, such as *Bullet*, *Lettered* and *Harvard*. Click one to use it, or press *+* to make one from the selection. The arrow of each style opens its commands. *Redefine from Selection* gives the style the look of your list. *Clear Override* takes your changes away. An asterisk after the name says that the list has changes of its own.
+
+*Kind* chooses text bullets, image bullets or numbers. *No Bullets* takes the labels away and leaves the text where it is. *Ready Bullets* and *Ready Images* have bullets to choose from. *Tiered Numbers* writes 1.1 and 1.2, for legal documents. The rows below set the look, the level and the indents of the labels.
+
+To move an item with its sub-items, drag its bullet in the text, or use the Outline view.
 
 ### Columns
 

@@ -449,11 +449,11 @@ pub(crate) struct LeftOut {
 }
 
 /// Reads the sheets and the named ranges of the `office:spreadsheet` of a
-/// document, and what they left out. `paragraph` reads the paragraphs of
+/// document, and what they left out. `flow` reads the paragraphs of
 /// a cell or a shape.
 pub(crate) fn read_spreadsheet(
     e: &Element,
-    paragraph: &dyn Fn(&Element) -> crate::text::Paragraph,
+    flow: &dyn Fn(&Element) -> Vec<crate::text::Paragraph>,
 ) -> (Vec<SheetBody>, Vec<NamedRange>, LeftOut) {
     let mut left_out = LeftOut {
         sheets: e
@@ -466,7 +466,7 @@ pub(crate) fn read_spreadsheet(
         .children_named(TABLE, "table")
         .take(MAX_SHEETS)
         .map(|table| {
-            let grid = crate::table::read_table(table, paragraph);
+            let grid = crate::table::read_table(table, flow);
             let kept = grid
                 .rows
                 .iter()
@@ -486,7 +486,7 @@ pub(crate) fn read_spreadsheet(
                 .map(|shapes| {
                     shapes
                         .elements()
-                        .filter_map(|o| crate::draw::draw_object(o, paragraph))
+                        .filter_map(|o| crate::draw::draw_object(o, flow))
                         .collect()
                 })
                 .unwrap_or_default(),
@@ -512,7 +512,7 @@ pub(crate) fn write_spreadsheet(
     w: &mut crate::xml::Writer,
     sheets: &[SheetBody],
     ranges: &[NamedRange],
-    paragraph: &dyn Fn(&mut crate::xml::Writer, &crate::text::Paragraph),
+    flow: &dyn Fn(&mut crate::xml::Writer, &[crate::text::Paragraph]),
 ) {
     w.start("office:spreadsheet");
     for sheet in sheets {
@@ -529,7 +529,7 @@ pub(crate) fn write_spreadsheet(
                 });
             }
         }
-        crate::table::write_table_with(w, &grid, paragraph, &|w| {
+        crate::table::write_table_with(w, &grid, flow, &|w| {
             for comment in &sheet.annotations {
                 crate::write::write_placed_annotation(w, "desk:annotation", comment);
             }
@@ -538,7 +538,7 @@ pub(crate) fn write_spreadsheet(
             }
             w.start("table:shapes");
             for object in &sheet.shapes {
-                crate::draw::write_draw_object(w, object, paragraph);
+                crate::draw::write_draw_object(w, object, flow);
             }
             w.end();
         });

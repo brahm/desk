@@ -338,7 +338,7 @@ KS-0301	Format: text	Style: alignment, four buttons	-	In	KTXT-07 S088	mapped	C3	
 KS-0302	Format: text	Style: Decrease Indent, Increase Indent	-	In	KTXT-04 S089	mapped	C3	Style tab > Alignment > Indent	same	test	-	B-125-text-panes AC-5 and AC-6 (D-180)
 KS-0303	Format: text	Style: vertical alignment, Top, Middle, Bottom	-	In	KTXT-07 S088	mapped	C3	Text tab > Text Box > Vertical Alignment: Top, Middle, Bottom	moved	test	-	A menu and not three buttons, as mockup slides/14 draws it
 KS-0304	Format: text	Style: Spacing, with the menu Lines and its value, Before Paragraph, After Paragraph	-	In	KTXT-07 S088	mapped	C3	Text tab > Spacing: Line Spacing, Spacing Between Lines, Before Paragraph, After Paragraph	same	test	-	B-125-text-panes AC-4 (D-180)
-KS-0305	Format: text	Style: Bullets & Lists, with the list style None, the kind No Bullets, and Indent of the bullet and of the text	-	In	KTXT-04 KXVI-19 S083 S092	added	C3	Text tab > Bullets & Numbering > List	planned	rule	-	-
+KS-0305	Format: text	Style: Bullets & Lists, with the list style None, the kind No Bullets, and Indent of the bullet and of the text	-	In	KTXT-04 KXVI-19 S083 S092	added	C3	Text tab > Bullets & Numbering	same	test	-	B-125 AC-30 to AC-32
 KS-0306	Format: text	Layout: Columns, a counter with its detail	-	In	KTXT-08 S094	mapped	C3	Layout tab > Layout > Columns, with Equal Column Width and a row for each width and each gap; Text tab > Text Box > Columns	same	test	-	B-125-text-panes AC-20 and AC-21
 KS-0307	Format: text	Layout: Text Inset	-	In	KTXT-07 S088	mapped	C3	Layout tab > Layout > Inside Margin; Text tab > Text Box > Inside Margin	same	test	-	B-125-text-panes AC-23
 KS-0308	Format: text	Layout: Indents (First, Left, Right)	-	In	KTXT-07 S089	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
@@ -983,7 +983,7 @@ KS-0946	Guide: text	Format Chinese, Japanese, or Korean text	-	In	KXVI-26 S080	a
 KS-0947	Guide: text	Set tab stops	-	In	KTXT-07 S089	mapped	C3	Layout tab > Tab Stops > Add Tab Stop	same	test	-	B-125-text-panes AC-10
 KS-0948	Guide: text	Align text; Adjust line spacing	-	In	KTXT-07 S088	mapped	C3	Text tab > Alignment and Spacing	same	test	-	B-125-text-panes AC-4
 KS-0949	Guide: text	Format text into columns	-	In	KTXT-08 S094	mapped	C3	Layout tab > Layout > Columns	same	test	-	B-125-text-panes AC-20
-KS-0950	Guide: text	Format lists	-	In	KTXT-04 KXVI-19 KXVI-29 S091 S092 S093 S083	added	C3	-	planned	rule	-	-
+KS-0950	Guide: text	Format lists	-	In	KTXT-04 KXVI-19 KXVI-29 S091 S092 S093 S083	added	C3	Text tab > Bullets & Numbering	same	test	-	B-125 AC-29 to AC-35
 KS-0951	Guide: text	Add a highlight effect to text	-	In	KXVI-22 S066	added	C3	Text tab > Advanced Options > Character Background	same	test	-	-
 KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert > Equation…	same	test	-	W104
 KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	Popover of the link	same	test	-	B-169 AC-8 to AC-13
@@ -1130,8 +1130,8 @@ KS-1093	Keys: Selecting text	Extend the selection to the beginning of the curren
 KS-1094	Keys: Selecting text	Extend the selection to the end of the current paragraph	Option-Shift-Down Arrow	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Down or Alt+Shift+Down	same	test	-	B-169 AC-27
 KS-1095	Keys: Selecting text	Extend the selection to the beginning of the text	Shift-Cmd-Up Arrow or Shift-Home	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+Home	same	test	-	B-169 AC-27
 KS-1096	Keys: Selecting text	Extend the selection to the end of the text	Shift-Cmd-Down Arrow or Shift-End	In	KTXT-12 S063	mapped	C3	Ctrl+Shift+End	same	test	-	B-169 AC-27
-KS-1097	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
-KS-1098	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	KTXT-04 KXVI-29 S093	added	C3	-	planned	rule	-	-
+KS-1097	Keys: Selecting text	Select a bullet and its text	Click the bullet	In	KTXT-04 S091	mapped	C3	click the bullet	same	test	-	t141_s093_an_item_is_dragged_by_its_label
+KS-1098	Keys: Selecting text	Move a bullet and its text, with its sub-bullets and text	Click the bullet and drag	In	KTXT-04 KXVI-29 S093	added	C3	drag the bullet	same	test	-	t141_s093_an_item_is_dragged_by_its_label
 KS-1099	Keys: Formatting text	Show the Fonts window	Cmd-T	In	KINT-15 S007	mapped	B1	Fonts…, in Search Commands	moved	screen	-	Ctrl+T opens a document in GNOME (D-022)
 KS-1100	Keys: Formatting text	Show the Colors window	Shift-Cmd-C	In	KINT-15 S007	mapped	B1	Shift+Ctrl+C	same	test	-	-
 KS-1101	Keys: Formatting text	Apply boldface to selected text	Cmd-B	In	KTXT-02 S064	mapped	C3	Ctrl+B	same	test	-	-
@@ -1154,8 +1154,8 @@ KS-1117	Keys: Formatting text	Align the text flush right	Cmd-Right Brace (})	In	
 KS-1118	Keys: Formatting text	Align the text flush left and flush right (justify)	Option-Cmd-Vertical Bar (|)	In	KTXT-07 S088	mapped	C3	Text tab > Alignment	differs	test	B-125	No key (part 9)
 KS-1119	Keys: Formatting text	Decrease the indent level of a block of text or a list item	Cmd-Left Bracket ([)	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
 KS-1120	Keys: Formatting text	Increase the indent level of a block of text or a list item	Cmd-Right Bracket (])	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
-KS-1121	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
-KS-1122	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	KTXT-04 S091	mapped	C3	-	planned	rule	-	-
+KS-1121	Keys: Formatting text	Decrease the indent level of a list item or headline	Shift-Tab	In	KTXT-04 S091	mapped	C3	Shift+Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
+KS-1122	Keys: Formatting text	Increase the indent level of a list item or headline	Tab	In	KTXT-04 S091	mapped	C3	Tab	same	test	-	t141_s091_lists_are_typed_in_a_text_box
 KS-1123	Keys: Formatting text	Turn text or an object into a link	Cmd-K	In	KLNK-01 S202	mapped	C3	Insert > Hyperlink	same	test	-	Ctrl+K (B-169 AC-13)
 KS-1124	Keys: Formatting text	Cut the selection	Cmd-X	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-
 KS-1125	Keys: Formatting text	Copy the selection	Cmd-C	In	KSLD-03 S048	mapped	S1	-	planned	rule	-	-

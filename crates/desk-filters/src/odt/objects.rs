@@ -1027,13 +1027,34 @@ fn gallery_place(image: &odf::GalleryImage) -> desk_model::ImagePlace {
     }
 }
 
+/// Reads a paragraph of the text of an object, whose lists start again as
+/// the restarts of its text say.
+pub(super) type ReadParagraph<'a> = dyn FnMut(
+        &mut Document,
+        &odf::Paragraph,
+        &mut super::ListRestarts,
+    ) -> Result<Paragraph, FilterError>
+    + 'a;
+
+/// The paragraphs of a text of an object, with its lists (S092).
+fn story(
+    document: &mut Document,
+    text: &[odf::Paragraph],
+    paragraph: &mut ReadParagraph<'_>,
+) -> Result<Vec<Paragraph>, FilterError> {
+    let mut restarts = super::ListRestarts::default();
+    text.iter()
+        .map(|p| paragraph(document, p, &mut restarts))
+        .collect()
+}
+
 /// The kind of an object, or none when Desk cannot hold it, as a picture
 /// that it cannot read.
 fn kind(
     source: &Source<'_>,
     document: &mut Document,
     object: &odf::DrawObject,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
     padding: Option<odf::Length>,
     setup: &PageSetup,
     depth: usize,
@@ -1151,10 +1172,7 @@ fn kind(
                     continue;
                 };
                 picture.name = image.file_name.as_deref().and_then(desk_model::file_name);
-                let mut caption = Vec::with_capacity(image.caption.len());
-                for p in &image.caption {
-                    caption.push(paragraph(document, p)?);
-                }
+                let caption = story(document, &image.caption, paragraph)?;
                 if at == *shown {
                     kept_shown = built.len();
                 }
@@ -1253,10 +1271,7 @@ fn kind(
         odf::DrawKind::TextBox {
             paragraphs, thread, ..
         } => {
-            let mut built = Vec::with_capacity(paragraphs.len());
-            for p in paragraphs {
-                built.push(paragraph(document, p)?);
-            }
+            let mut built = story(document, paragraphs, paragraph)?;
             // The objects in its lines (W106).
             import_text_objects(
                 source,
@@ -1786,7 +1801,7 @@ fn import_one(
     object: &odf::DrawObject,
     anchor: Option<NodeId>,
     setup: &PageSetup,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
     depth: usize,
 ) -> Result<Option<Object>, FilterError> {
     // The frame that Desk writes around an object with a title or a
@@ -1818,10 +1833,7 @@ fn import_one(
                 at += 1;
                 continue;
             };
-            let mut read = Vec::with_capacity(count);
-            for p in &paragraphs[at..at + count] {
-                read.push(paragraph(document, p)?);
-            }
+            let read = story(document, &paragraphs[at..at + count], paragraph)?;
             at += count;
             let caption = captions.get_mut(title);
             caption.shown = shown;
@@ -2016,10 +2028,7 @@ fn import_one(
     }
     if built.holds_text() && !object.text.is_empty() && built.text_box().is_none() {
         // The text of a shape, in its middle unless it says otherwise.
-        let mut paragraphs = Vec::with_capacity(object.text.len());
-        for p in &object.text {
-            paragraphs.push(paragraph(document, p)?);
-        }
+        let mut paragraphs = story(document, &object.text, paragraph)?;
         // The objects in its lines (W106).
         import_text_objects(
             source,
@@ -2177,7 +2186,7 @@ fn import_inline_objects(
     source: &Source<'_>,
     document: &mut Document,
     setup: &PageSetup,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
 ) -> Result<(), FilterError> {
     for (index, p) in source.body.iter().enumerate() {
         let inline: Vec<&odf::DrawObject> = p
@@ -2242,7 +2251,7 @@ pub(super) fn import_story_inline_objects(
     document: &mut Document,
     odf: &[odf::Paragraph],
     model: &mut [Paragraph],
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
 ) -> Result<(), FilterError> {
     import_text_objects(source, document, odf, model, paragraph, 0)
 }
@@ -2259,7 +2268,7 @@ fn import_text_objects(
     document: &mut Document,
     odf: &[odf::Paragraph],
     model: &mut [Paragraph],
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
     depth: usize,
 ) -> Result<(), FilterError> {
     let setup = *document.page_setup();
@@ -2318,7 +2327,7 @@ fn import_cell_objects(
     document: &mut Document,
     table: &mut desk_table::Table<String>,
     odf_table: &odf::Table,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
     depth: usize,
 ) -> Result<(), FilterError> {
     for ((r, c), _) in table.cell_objects() {
@@ -2521,7 +2530,7 @@ pub(super) fn parse_moved_from(value: &str) -> Option<(&str, Result<u32, usize>,
 pub(super) fn import_objects<'a>(
     source: &'a Source<'a>,
     document: &mut Document,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
 ) -> Result<Vec<(NodeId, &'a str)>, FilterError> {
     import_object_styles(source, document)?;
     super::tables::import_table_styles(source, document)?;
@@ -2546,7 +2555,7 @@ fn place_objects<'a>(
     document: &mut Document,
     mut found: Vec<(&'a odf::DrawObject, Option<NodeId>)>,
     template_ids: &HashMap<&str, NodeId>,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
 ) -> Result<Vec<(NodeId, &'a str)>, FilterError> {
     let setup = *document.page_setup();
     found.sort_by_key(|(o, _)| o.z_index.unwrap_or(u32::MAX));
@@ -2675,7 +2684,7 @@ fn import_page_templates<'a>(
     source: &'a Source<'a>,
     document: &mut Document,
     setup: &PageSetup,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
 ) -> Result<HashMap<&'a str, NodeId>, FilterError> {
     let mut ids = HashMap::new();
     // The page setup takes the count of pages after the objects.
@@ -2773,6 +2782,8 @@ pub(super) struct Exporter<'a> {
     pub formulas: Vec<(String, String)>,
     /// The gradients and pictures that fill letters.
     pub text_fills: &'a mut super::TextFills,
+    /// The list styles of the items with levels of their own.
+    pub list_overrides: &'a mut super::ListOverrides,
     /// The annotations of the comments on their text (W149).
     pub comments: &'a super::CommentMarks,
     /// Whether the objects are those of master pages, whose automatic
@@ -2790,7 +2801,7 @@ impl super::tables::TableStyles for Exporter<'_> {
             odf::Family::TableRow => "Ro",
             _ => "Ce",
         };
-        self.style(prefix, family, None, properties)
+        self.style(prefix, family, None, None, properties)
     }
 }
 
@@ -2818,11 +2829,13 @@ impl Exporter<'_> {
         prefix: &str,
         family: odf::Family,
         parent: Option<String>,
+        list_style: Option<String>,
         properties: odf::Properties,
     ) -> String {
         if let Some(existing) = self.automatic.iter().find(|s| {
             s.family == family
                 && s.parent == parent
+                && s.list_style == list_style
                 && s.properties == properties
                 && s.name.starts_with(prefix)
         }) {
@@ -2838,6 +2851,7 @@ impl Exporter<'_> {
             name: name.clone(),
             family,
             parent,
+            list_style,
             properties,
             ..odf::Style::default()
         });
@@ -2893,16 +2907,28 @@ impl Exporter<'_> {
         dash.name
     }
 
-    /// A paragraph of a text box, with automatic styles for what is set
-    /// on it and its text.
+    /// The paragraphs of a text of an object, with its lists.
+    fn story(&mut self, paragraphs: &[Paragraph], track: &mut super::Track) -> Vec<odf::Paragraph> {
+        let mut lists = super::StoryLists::new(self.document, paragraphs);
+        paragraphs
+            .iter()
+            .map(|p| odf::Paragraph {
+                list: lists.member(p, self.names, self.list_overrides, self.pictures),
+                ..self.paragraph(p, track)
+            })
+            .collect()
+    }
+
+    /// A paragraph of the text of an object, with automatic styles for
+    /// what is set on it and its text.
     fn paragraph(&mut self, paragraph: &Paragraph, track: &mut super::Track) -> odf::Paragraph {
         let styles = self.document.styles();
-        let style_name = self.names[&paragraph.style()].clone();
+        let names = self.names;
+        let style_name = names[&paragraph.style()].clone();
         let own = ParaAttrs {
             list_level: None,
             list_start: None,
             list_override: None,
-            list_style: None,
             ..paragraph.attrs().without_structure()
         };
         let style = if own.is_empty() {
@@ -2917,9 +2943,15 @@ impl Exporter<'_> {
                 ..Default::default()
             };
             let prefix = if self.master { "MOP" } else { "OP" };
-            self.style(prefix, odf::Family::Paragraph, Some(style_name), properties)
+            let list = super::list_style_name(&own, names);
+            self.style(
+                prefix,
+                odf::Family::Paragraph,
+                Some(style_name),
+                list,
+                properties,
+            )
         };
-        let names = self.names;
         let comments = self.comments;
         let mut spans = export_spans(paragraph, None, comments, Some(track), |run| {
             let attrs = run.attrs.without_field();
@@ -2936,7 +2968,7 @@ impl Exporter<'_> {
                     ..Default::default()
                 };
                 let prefix = if self.master { "MOT" } else { "OT" };
-                Some(self.style(prefix, odf::Family::Text, named, properties))
+                Some(self.style(prefix, odf::Family::Text, named, None, properties))
             }
         });
         super::paragraph_change(
@@ -2952,7 +2984,6 @@ impl Exporter<'_> {
                     list_level: None,
                     list_start: None,
                     list_override: None,
-                    list_style: None,
                     ..before.attrs.without_structure()
                 };
                 if own.is_empty() {
@@ -2967,7 +2998,14 @@ impl Exporter<'_> {
                     ..Default::default()
                 };
                 let prefix = if self.master { "MOP" } else { "OP" };
-                self.style(prefix, odf::Family::Paragraph, Some(parent), properties)
+                let list = super::list_style_name(&own, names);
+                self.style(
+                    prefix,
+                    odf::Family::Paragraph,
+                    Some(parent),
+                    list,
+                    properties,
+                )
             },
         );
         odf::Paragraph {
@@ -3336,10 +3374,7 @@ impl Exporter<'_> {
                             description: image.description.clone(),
                             file_name: image.picture.name.as_deref().map(str::to_owned),
                             caption: if gallery.each_caption {
-                                caption
-                                    .iter()
-                                    .map(|p| self.paragraph(p, &mut track))
-                                    .collect()
+                                self.story(caption, &mut track)
                             } else {
                                 Vec::new()
                             },
@@ -3424,10 +3459,7 @@ impl Exporter<'_> {
                 odf::DrawKind::TextBox {
                     paragraphs: {
                         let mut track = super::Track::new(self.document);
-                        text.paragraphs
-                            .iter()
-                            .map(|p| self.paragraph(p, &mut track))
-                            .collect()
+                        self.story(&text.paragraphs, &mut track)
                     },
                     chain_next: text.next.map(|id| self.text_box_name(id)),
                     thread: text.thread,
@@ -3494,11 +3526,7 @@ impl Exporter<'_> {
             );
             g.columns = crate::sections::odf_columns(&inside.columns, object.text_width());
             let mut track = super::Track::new(self.document);
-            text = inside
-                .paragraphs
-                .iter()
-                .map(|p| self.paragraph(p, &mut track))
-                .collect();
+            text = self.story(&inside.paragraphs, &mut track);
         }
         // The object style it took is the parent of its own, which says
         // all of its look, so that nothing of the parent shows through
@@ -3515,6 +3543,7 @@ impl Exporter<'_> {
             "gr",
             odf::Family::Graphic,
             parent,
+            None,
             odf::Properties {
                 graphic: g,
                 ..Default::default()
@@ -3669,8 +3698,7 @@ impl Exporter<'_> {
         for (title, caption) in hidden {
             let name = if title { "title-off" } else { "caption-off" };
             parts.push(format!("{name}={}", caption.paragraphs.len()));
-            for p in caption.paragraphs.iter() {
-                let mut written = self.paragraph(p, &mut track);
+            for mut written in self.story(&caption.paragraphs, &mut track) {
                 // An automatic style cannot be a parent: its own parent
                 // and properties are taken, with the text hidden.
                 let named = written.style.take();
@@ -3679,14 +3707,14 @@ impl Exporter<'_> {
                         .iter()
                         .find(|s| s.family == odf::Family::Paragraph && s.name == name)
                 });
-                let (parent, mut properties) = match own {
-                    Some(s) => (s.parent.clone(), s.properties.clone()),
-                    None => (named, odf::Properties::default()),
+                let (parent, list, mut properties) = match own {
+                    Some(s) => (s.parent.clone(), s.list_style.clone(), s.properties.clone()),
+                    None => (named, None, odf::Properties::default()),
                 };
                 properties.text.hidden = true;
                 let prefix = if self.master { "MOP" } else { "OP" };
                 written.style =
-                    Some(self.style(prefix, odf::Family::Paragraph, parent, properties));
+                    Some(self.style(prefix, odf::Family::Paragraph, parent, list, properties));
                 paragraphs.push(written);
             }
         }
@@ -3726,6 +3754,7 @@ impl Exporter<'_> {
             "gr",
             odf::Family::Graphic,
             None,
+            None,
             odf::Properties {
                 graphic: g,
                 ..Default::default()
@@ -3760,9 +3789,7 @@ impl Exporter<'_> {
     ) {
         let name = if title { "title" } else { "caption" };
         parts.push(format!("{name}={}", caption.paragraphs.len()));
-        for p in caption.paragraphs.iter() {
-            paragraphs.push(self.paragraph(p, track));
-        }
+        paragraphs.extend(self.story(&caption.paragraphs, track));
     }
 }
 
@@ -4330,12 +4357,14 @@ fn export_page_templates(exporter: &mut Exporter<'_>, out: &mut odf::TextDocumen
 /// pages, with their styles among the automatic styles of `styles.xml`
 /// (INT-05). `masters` names the master page of each section that has
 /// one; the objects of another go on the first.
+#[allow(clippy::too_many_arguments)]
 pub(super) fn export_master_objects(
     document: &Document,
     names: &HashMap<desk_model::StyleId, String>,
     masters: &HashMap<NodeId, String>,
     pictures: &mut Vec<(String, Vec<u8>)>,
     text_fills: &mut super::TextFills,
+    list_overrides: &mut super::ListOverrides,
     comments: &super::CommentMarks,
     out: &mut odf::TextDocument,
 ) {
@@ -4354,6 +4383,7 @@ pub(super) fn export_master_objects(
         charts: Vec::new(),
         formulas: Vec::new(),
         text_fills,
+        list_overrides,
         comments,
         master: true,
     };
@@ -4435,7 +4465,7 @@ pub(super) fn import_master_objects(
     section: Option<NodeId>,
     framed: &[(Vec<odf::DrawObject>, f64)],
     document: &mut Document,
-    paragraph: &mut dyn FnMut(&mut Document, &odf::Paragraph) -> Result<Paragraph, FilterError>,
+    paragraph: &mut ReadParagraph<'_>,
 ) -> Result<(), FilterError> {
     let on_page = master
         .objects

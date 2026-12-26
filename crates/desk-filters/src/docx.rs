@@ -1257,12 +1257,13 @@ impl<'a> Exporter<'a> {
         else {
             return;
         };
-        if !definition.label.is_some() {
+        if definition.is_plain() {
             return;
         }
-        // A header of a list has no number in Word: it starts where the
-        // text of the items does (B-052).
-        if format.list_header {
+        // A header of a list, or an item with no label, has no number in
+        // Word: it starts where the text of the items does (B-052,
+        // LST-02).
+        if format.list_header || !definition.label.is_some() {
             props.left = Some(level_indents(format.left_indent, &definition).0);
             props.first_line = Some(0);
             return;

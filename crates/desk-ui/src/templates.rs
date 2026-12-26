@@ -255,6 +255,13 @@ pub const TEXT_TEMPLATES: &[TemplateSection] = &[
     },
 ];
 
+/// A new spreadsheet or presentation, with the list styles that every new
+/// document starts with (LST-05).
+pub fn with_list_styles(mut document: desk_model::Document) -> desk_model::Document {
+    document.add_list_styles(crate::bullet_pictures::default_picture().as_ref());
+    document
+}
+
 /// A new text from one of [`TEXT_TEMPLATES`], in the Default Font of the
 /// preferences when it is set (PXV-03).
 pub fn new_text(target: &str) -> desk_model::Document {
@@ -268,6 +275,7 @@ pub fn new_text(target: &str) -> desk_model::Document {
     if matches!(target, "blank" | "layout") {
         document.add_basic_styles();
     }
+    let mut document = with_list_styles(document);
     let preferences = crate::preferences::get();
     if preferences.set_default_font {
         document.set_default_font(&preferences.default_font, preferences.default_font_size);

@@ -318,7 +318,9 @@ Comece uma linha com um número e um ponto, uma letra ou um hífen e digite um e
 [<img src="clips/pt-BR/writer/lists.webp" width="640" alt="Uma lista numerada digitada como texto, com um segundo nível." />](clips/pt-BR/writer/lists.mp4)  
 *Uma lista numerada digitada como texto, com um segundo nível.*
 
-*Marcadores e numeração*, na aba Estilo, escolhe o tipo de lista: marcadores de texto, marcadores de imagem, números ou letras, ou números em níveis, como 1.1 e 1.2, para documentos jurídicos. Na Estrutura de tópicos, ou arrastando o marcador de um item no texto, você move um item com os seus subitens.
+*Marcadores e numeração*, na aba Estilo, tem a aparência da lista. *Estilo de lista* abre os estilos prontos, como *Bullet*, *Lettered* e *Harvard*: clique num deles para usá-lo, ou aperte *+* para criar um a partir da seleção. A seta de cada estilo tem os seus comandos. *Redefinir pela seleção* dá ao estilo a aparência da lista que você mudou, e *Limpar alterações* desfaz as suas mudanças. Um asterisco depois do nome diz que a lista tem mudanças próprias.
+
+*Tipo* escolhe entre marcadores de texto, marcadores de imagem e números, e *Sem marcadores* tira os marcadores e deixa o texto no lugar. *Marcadores prontos* e *Imagens prontas* têm marcadores para escolher. *Números em níveis* escreve 1.1 e 1.2, para documentos jurídicos. As linhas abaixo definem a cor, o tamanho e o lugar dos marcadores, o nível e os recuos. Na Estrutura de tópicos, ou arrastando o marcador de um item no texto, você move um item com os seus subitens.
 
 ### Colunas
 

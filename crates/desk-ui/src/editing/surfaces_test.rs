@@ -2940,3 +2940,168 @@ fn w125_a_selection_says_what_its_text_does_not_share() {
         });
     });
 }
+
+/// The labels and the levels of the items of the text being edited, with
+/// their texts.
+fn items(editor: &TextEditor) -> Vec<(String, u8, String)> {
+    let state = editor.state.borrow();
+    let document = state.editor.document();
+    let items = document.styles().list_items(document.body().iter());
+    let body = document.body().iter().zip(items);
+    body.map(|(paragraph, item)| {
+        let (label, level) = item.map_or_else(Default::default, |i| (i.label, i.level));
+        (label, level, paragraph.text())
+    })
+    .collect()
+}
+
+fn item(label: &str, level: u8, text: &str) -> (String, u8, String) {
+    (label.to_owned(), level, text.to_owned())
+}
+
+/// S091, T141: a list that is typed starts by itself, goes on with Return,
+/// ends with a second Return, and Tab and the indent buttons change the
+/// level of an item, on a page, a sheet and a slide.
+#[test]
+fn t141_s091_lists_are_typed_in_a_text_box() {
+    use gdk::{Key, ModifierType as Held};
+    crate::with_gtk(|| {
+        with_words("1. one", |editor, surface, id| {
+            let end = |editor: &TextEditor| {
+                let last = items(editor).len() - 1;
+                let length = items(editor)[last].2.len();
+                editor.select(Selection::cursor(Spot::new(last, length)));
+            };
+            let key = |key: Key, held: Held| assert!(editor.handle_key(key, held), "{surface}");
+            let none = Held::empty();
+            end(editor);
+            key(Key::Return, none);
+            editor.replace_selection("Typing", "two");
+            assert_eq!(
+                items(editor),
+                [item("1.", 0, "one"), item("2.", 0, "two")],
+                "{surface}"
+            );
+            key(Key::Tab, none);
+            assert_eq!(items(editor)[1], item("1.", 1, "two"), "{surface}");
+            key(Key::Tab, Held::SHIFT_MASK);
+            assert_eq!(items(editor)[1], item("2.", 0, "two"), "{surface}");
+            editor.indent(false);
+            assert_eq!(items(editor)[1], item("1.", 1, "two"), "{surface}");
+            editor.indent(true);
+            assert_eq!(items(editor)[1], item("2.", 0, "two"), "{surface}");
+            key(Key::Return, none);
+            key(Key::Return, none);
+            assert_eq!(items(editor)[2], item("", 0, ""), "{surface}");
+            // The box keeps the list when it is left.
+            editor.leave_story(None);
+            let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+            let styles = editor.styles();
+            let labels: Vec<_> = styles
+                .list_items(paragraphs.iter())
+                .into_iter()
+                .map(|item| item.map(|i| i.label))
+                .collect();
+            let label = |text: &str| Some(text.to_owned());
+            assert_eq!(labels, [label("1."), label("2."), None], "{surface}");
+        });
+    });
+}
+
+/// S092, T141 and T139: each kind of list shows, on a page, a sheet and a
+/// slide, and so does the text that keeps its place with no label.
+#[test]
+fn t141_s092_t139_each_kind_of_list_shows() {
+    use crate::bullet_pictures;
+    use desk_model::{ListLabel, ListStyle, Position};
+    crate::with_gtk(|| {
+        with_words("one", |editor, surface, id| {
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            let list = |name: &'static str, make: fn(NodeId, &str) -> ListStyle| {
+                editor.format_object_texts("List Style", |edit, from, to| {
+                    let style = edit.list_style_or_add(name, make)?;
+                    edit.set_list_style(from, to, Some(style))
+                });
+            };
+            let change = |label: ListLabel| {
+                editor.format_object_texts("Bullet", |edit, from: Position, to| {
+                    edit.change_list_items(from, to, |level| level.label = label.clone())
+                });
+            };
+            changes(editor, &format!("bullets, {surface}"), || {
+                list("Bullet", ListStyle::bullet);
+            });
+            for (name, make) in [
+                ("Big Bullet", ListStyle::big_bullet as fn(NodeId, &str) -> _),
+                ("Dash", ListStyle::dash),
+                ("Lettered", ListStyle::lettered),
+                ("Harvard", ListStyle::harvard),
+                ("Note Taking", ListStyle::note_taking),
+                ("Numbered", ListStyle::numbered),
+            ] {
+                changes(editor, &format!("{name}, {surface}"), || list(name, make));
+            }
+            let picture = bullet_pictures::ready(16).unwrap();
+            changes(editor, &format!("image, {surface}"), || {
+                change(ListLabel::Image(picture));
+            });
+            changes(editor, &format!("no label, {surface}"), || {
+                change(ListLabel::None);
+            });
+            changes(editor, &format!("no list, {surface}"), || {
+                editor.set_list_style(None);
+            });
+        });
+    });
+}
+
+/// S093, T141: the label of an item selects it, and moves it with the items
+/// under it, to where a drag of it ends.
+#[test]
+fn t141_s093_an_item_is_dragged_by_its_label() {
+    crate::with_gtk(|| {
+        with_words("one\ntwo\nthree\nfour", |editor, surface, _| {
+            crate::lists_pane::set_list(editor, "numbers");
+            editor.select(Selection::cursor(Spot::new(2, 0)));
+            assert!(editor.change_list_level(1, false), "{surface}");
+            // The middle of the label of an item, on the view.
+            let label = |index: usize| {
+                let state = editor.state.borrow();
+                let mut pages = state.layout.pages.iter().enumerate();
+                let found = pages.find_map(|(page, p)| {
+                    let line = p.lines.iter().find(|l| l.paragraph == index)?;
+                    let label = line.line.label.as_ref()?;
+                    let x = f64::from(line.origin.0 + (label.start + label.end) / 2.0);
+                    let y = f64::from(line.top() + line.bottom()) / 2.0;
+                    Some((page, x, y))
+                });
+                let (page, x, y) = found.expect("the item has a label");
+                editor.view.to_area(page, x, y).unwrap()
+            };
+            let (x, y) = label(1);
+            assert!(editor.press_list_label(x, y), "{surface}");
+            let whole = Selection {
+                anchor: Spot::new(1, 0),
+                focus: Spot::new(1, 3),
+            };
+            assert_eq!(editor.selection(), whole, "{surface}");
+            // Up over the first item: "three", under "two", goes along.
+            let drag = editor.state.borrow().item_drag.unwrap();
+            let (_, top) = label(0);
+            editor.drag_list_item(drag, x, top - 10.0);
+            editor.end_item_drag();
+            let moved = [
+                item("1.", 0, "two"),
+                item("1.", 1, "three"),
+                item("2.", 0, "one"),
+                item("3.", 0, "four"),
+            ];
+            assert_eq!(items(editor), moved, "{surface}");
+            editor.undo();
+            assert_eq!(items(editor)[0], item("1.", 0, "one"), "{surface}");
+            // A press beside the labels is for the text.
+            assert!(!editor.press_list_label(x + 200.0, y), "{surface}");
+        });
+    });
+}

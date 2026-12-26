@@ -80,12 +80,22 @@ pub fn write_html(fragment: &Fragment) -> String {
         paragraph.style.paragraph.apply_to(&mut format);
         paragraph.attrs.apply_to(&mut format);
         let level = usize::from(format.list_level).min(LIST_LEVELS - 1);
-        let label = format
+        let list = format
             .list_style
-            .and_then(|id| fragment.lists.iter().find(|l| l.id == id))
-            .map(|list| &list.levels)
-            .filter(|levels| levels[level].label.is_some());
-        let Some(levels) = label else {
+            .and_then(|id| fragment.lists.iter().find(|l| l.id == id));
+        let item = list.map(|list| {
+            let own = format.list_override.clone();
+            let own = own.map_or_else(|| list.levels[level].clone(), |own| (*own).clone());
+            (&list.levels, own)
+        });
+        // An item with no label is a paragraph with its indents (LST-02).
+        if let Some((_, own)) = item.as_ref().filter(|(_, own)| !own.label.is_some())
+            && !own.is_plain()
+        {
+            format.left_indent = format.left_indent + own.label_indent + own.text_indent;
+            format.first_line_indent = desk_model::Length::ZERO;
+        }
+        let Some((levels, own)) = item.filter(|(_, own)| own.label.is_some()) else {
             close_lists(&mut out, &mut lists, 0);
             out.push_str("<p style=\"");
             out.push_str(&paragraph_css(&format, false));
@@ -94,7 +104,7 @@ pub fn write_html(fragment: &Fragment) -> String {
             out.push_str("</p>");
             continue;
         };
-        let element = list_element(&levels[level].label);
+        let element = list_element(&own.label);
         close_lists(&mut out, &mut lists, level + 1);
         match lists.get_mut(level) {
             // Another kind of list at the same level starts a list.
@@ -106,7 +116,11 @@ pub fn write_html(fragment: &Fragment) -> String {
             _ => {}
         }
         while lists.len() <= level {
-            let label = &levels[lists.len()].label;
+            let label = if lists.len() == level {
+                &own.label
+            } else {
+                &levels[lists.len()].label
+            };
             let element = list_element(label);
             out.push('<');
             out.push_str(element);
@@ -1005,6 +1019,50 @@ mod tests {
             read_html(&written).unwrap().text(),
             "before\na\nb\nc\none\nafter"
         );
+    }
+
+    #[test]
+    fn b125_lists_an_item_with_no_label_is_a_paragraph_in_html() {
+        let mut editor = Editor::new(Document::new_word_processing());
+        let (body, list) = editor
+            .edit("Setup", |edit| Ok((edit.new_id(), edit.new_id())))
+            .unwrap();
+        let numbered = desk_model::ListStyle::numbered(list, "Numbered");
+        let item = |text: &str, own: Option<ListLabel>| FragmentParagraph {
+            style: desk_model::ParagraphStyle::new(body, "Body"),
+            attrs: ParaAttrs {
+                list_style: Some(Some(list)),
+                list_override: own.map(|label| {
+                    Some(std::sync::Arc::new(desk_model::ListLevel {
+                        label,
+                        ..numbered.levels[0].clone()
+                    }))
+                }),
+                ..ParaAttrs::default()
+            },
+            runs: vec![(text.to_owned(), None, CharAttrs::default())],
+        };
+        let written = write_html(&Fragment {
+            paragraphs: vec![
+                item("one", None),
+                item("beside", Some(ListLabel::None)),
+                item("point", Some(ListLabel::bullet("\u{2022}"))),
+            ],
+            whole_start: true,
+            lists: vec![numbered.clone()],
+            notes: Vec::new(),
+            objects: Vec::new(),
+            from: editor.document().clone(),
+        });
+        let at = |text: &str| written.find(text).unwrap_or_else(|| panic!("{written}"));
+        let before = |text: &str| &written[..at(text)];
+        assert!(before("one").contains("<ol"));
+        // The list ends, and the text stays where the text of the items is.
+        assert_eq!(before("beside").matches("</ol>").count(), 1);
+        let paragraph = &written[before("beside").rfind("<p").unwrap()..at("beside")];
+        assert!(paragraph.contains("margin-left:18pt"), "{paragraph}");
+        // The label of its own says the kind of list.
+        assert!(written[at("beside")..at("point")].contains("<ul"));
     }
 
     #[test]

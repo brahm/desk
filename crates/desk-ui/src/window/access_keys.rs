@@ -183,6 +183,7 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         crate::mail_merge::source_menu(&["Family".to_owned()]),
     );
     add("styles", crate::styles_drawer::style_menu());
+    add("styles popover", crate::styles_drawer::popover_menu());
     add("object styles", crate::object_styles_pane::commands_menu());
     add("line spacing", crate::format_pane::line_spacing_menu());
     add("lists", crate::format_pane::list_menu());

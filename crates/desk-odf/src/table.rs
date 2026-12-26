@@ -138,8 +138,8 @@ fn count(e: &Element, name: &str) -> usize {
         .max(1)
 }
 
-/// Reads a `table:table`. `paragraph` reads the paragraphs of a cell.
-pub(crate) fn read_table(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph) -> Table {
+/// Reads a `table:table`. `flow` reads the paragraphs of a cell.
+pub(crate) fn read_table(e: &Element, flow: &dyn Fn(&Element) -> Vec<Paragraph>) -> Table {
     let mut table = Table {
         name: e.attr(TABLE, "name").map(str::to_owned),
         style: e.attr(TABLE, "style-name").map(str::to_owned),
@@ -155,7 +155,7 @@ pub(crate) fn read_table(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph)
         next: 0,
         last_content: rows.iter().rposition(|r| row_has_content(r)),
     };
-    read_parts(e, &mut table, paragraph, false, false, &mut cursor);
+    read_parts(e, &mut table, flow, false, false, &mut cursor);
     // Repeated cells and columns past the last that holds anything, as
     // spreadsheets write to fill the sheet, are left out.
     let used = table
@@ -223,7 +223,7 @@ fn all_rows<'a>(e: &'a Element, out: &mut Vec<&'a Element>) {
 fn read_parts(
     e: &Element,
     table: &mut Table,
-    paragraph: &dyn Fn(&Element) -> Paragraph,
+    flow: &dyn Fn(&Element) -> Vec<Paragraph>,
     header_columns: bool,
     header_rows: bool,
     rows: &mut Rows,
@@ -250,16 +250,16 @@ fn read_parts(
                 }
             }
             "table-columns" | "table-column-group" => {
-                read_parts(child, table, paragraph, false, header_rows, rows)
+                read_parts(child, table, flow, false, header_rows, rows)
             }
-            "table-header-columns" => read_parts(child, table, paragraph, true, header_rows, rows),
+            "table-header-columns" => read_parts(child, table, flow, true, header_rows, rows),
             "table-rows" | "table-row-group" => {
-                read_parts(child, table, paragraph, header_columns, false, rows)
+                read_parts(child, table, flow, header_columns, false, rows)
             }
-            "table-header-rows" => read_parts(child, table, paragraph, header_columns, true, rows),
+            "table-header-rows" => read_parts(child, table, flow, header_columns, true, rows),
             "table-row" => {
                 let before = budget::table_left();
-                let (row, bytes) = read_row(child, paragraph);
+                let (row, bytes) = read_row(child, flow);
                 // Each copy of the row costs again the cells it read, and
                 // the bytes of what they hold.
                 let cost = Cost {
@@ -340,7 +340,7 @@ fn row_has_content(r: &Element) -> bool {
 /// Reads a row, and what the bytes of one copy of it weigh. A cell that
 /// the budget of the document refuses ends the row: the cells after it
 /// would otherwise move into its place.
-fn read_row(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph) -> (TableRow, usize) {
+fn read_row(e: &Element, flow: &dyn Fn(&Element) -> Vec<Paragraph>) -> (TableRow, usize) {
     let mut row = TableRow {
         style: e.attr(TABLE, "style-name").map(str::to_owned),
         cells: Vec::new(),
@@ -382,11 +382,7 @@ fn read_row(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph) -> (TableRow
                 .attr(TABLE, "number-rows-spanned")
                 .and_then(|n| n.trim().parse().ok())
                 .unwrap_or(1),
-            paragraphs: c
-                .elements()
-                .filter(|p| p.name.is(TEXT, "p") || p.name.is(TEXT, "h"))
-                .map(paragraph)
-                .collect(),
+            paragraphs: flow(c),
             annotations: c
                 .elements()
                 .filter(|a| a.name.is(OFFICE, "annotation") || a.name.is(DESK, "annotation"))
@@ -434,13 +430,9 @@ fn read_row(e: &Element, paragraph: &dyn Fn(&Element) -> Paragraph) -> (TableRow
     (row, bytes)
 }
 
-/// Writes a `table:table`. `paragraph` writes the paragraphs of a cell.
-pub(crate) fn write_table(
-    w: &mut Writer,
-    table: &Table,
-    paragraph: &dyn Fn(&mut Writer, &Paragraph),
-) {
-    write_table_with(w, table, paragraph, &|_| {});
+/// Writes a `table:table`. `flow` writes the paragraphs of a cell.
+pub(crate) fn write_table(w: &mut Writer, table: &Table, flow: &dyn Fn(&mut Writer, &[Paragraph])) {
+    write_table_with(w, table, flow, &|_| {});
 }
 
 /// Writes a `table:table` with what `first` writes before its columns,
@@ -448,7 +440,7 @@ pub(crate) fn write_table(
 pub(crate) fn write_table_with(
     w: &mut Writer,
     table: &Table,
-    paragraph: &dyn Fn(&mut Writer, &Paragraph),
+    flow: &dyn Fn(&mut Writer, &[Paragraph]),
     first: &dyn Fn(&mut Writer),
 ) {
     w.start("table:table");
@@ -480,7 +472,7 @@ pub(crate) fn write_table_with(
         w.start("table:table-row");
         w.attr_opt("table:style-name", row.style.as_deref());
         for cell in &row.cells {
-            write_cell(w, cell, paragraph);
+            write_cell(w, cell, flow);
         }
         w.end();
         if i + 1 == header_rows {
@@ -490,7 +482,7 @@ pub(crate) fn write_table_with(
     w.end();
 }
 
-fn write_cell(w: &mut Writer, cell: &TableCell, paragraph: &dyn Fn(&mut Writer, &Paragraph)) {
+fn write_cell(w: &mut Writer, cell: &TableCell, flow: &dyn Fn(&mut Writer, &[Paragraph])) {
     w.start(if cell.covered {
         "table:covered-table-cell"
     } else {
@@ -526,9 +518,7 @@ fn write_cell(w: &mut Writer, cell: &TableCell, paragraph: &dyn Fn(&mut Writer, 
     for (n, annotation) in cell.annotations.iter().enumerate() {
         crate::write::write_annotation(w, n > 0, annotation);
     }
-    for p in &cell.paragraphs {
-        paragraph(w, p);
-    }
+    flow(w, &cell.paragraphs);
     w.end();
 }
 
@@ -721,7 +711,7 @@ mod tests {
             r#"<table:table xmlns:table="{TABLE}" xmlns:text="{TEXT}" xmlns:office="{OFFICE}">{xml}</table:table>"#
         );
         let e = crate::xml::parse(&xml).unwrap();
-        read_table(&e, &|_| Paragraph::default())
+        read_table(&e, &crate::read::flow)
     }
 
     #[test]

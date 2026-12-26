@@ -672,8 +672,7 @@ impl Edit {
                 }
                 Ok(())
             }
-            // A list style takes the level of its own of the item.
-            Some(Style::List(_)) => self.redefine_list_style(start, end),
+            Some(Style::List(_)) => self.redefine_list_style(id, start, end),
             Some(Style::Character(mut style)) => {
                 let attrs = if run_style == Some(id) {
                     run_attrs

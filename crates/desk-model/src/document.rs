@@ -9,9 +9,11 @@ use crate::comment::{Comment, Comments};
 use crate::error::ModelError;
 use crate::header::HeadersFooters;
 use crate::id::{IdAllocator, NodeId};
+use crate::list::ListStyle;
 use crate::note::{Note, NoteSettings, Notes};
 use crate::object::{Object, Objects};
 use crate::op::Op;
+use crate::picture::Picture;
 use crate::section::{Columns, Layout, Section, SectionStart};
 use crate::style::{ParagraphStyle, Style, StyleFamily, StyleId, Styles};
 use crate::text::{Paragraph, Position, TextFlow};
@@ -638,6 +640,29 @@ impl Document {
                 _ => {}
             }
             self.styles.insert(Style::from(style));
+        }
+    }
+
+    /// Gives a new document the list styles that a blank document of Pages
+    /// 16.0 has (LST-05): Bullet, Big Bullet, Dash, Image, of the picture
+    /// given, Numbered, Lettered, Harvard and Note Taking. It is not a
+    /// step of the history, as [`Document::add_basic_styles`] is not.
+    pub fn add_list_styles(&mut self, picture: Option<&Picture>) {
+        let mut id = || self.ids.allocate();
+        let mut lists = vec![
+            ListStyle::bullet(id(), "Bullet"),
+            ListStyle::big_bullet(id(), "Big Bullet"),
+            ListStyle::dash(id(), "Dash"),
+        ];
+        lists.extend(picture.map(|picture| ListStyle::image(id(), "Image", picture)));
+        lists.extend([
+            ListStyle::numbered(id(), "Numbered"),
+            ListStyle::lettered(id(), "Lettered"),
+            ListStyle::harvard(id(), "Harvard"),
+            ListStyle::note_taking(id(), "Note Taking"),
+        ]);
+        for list in lists {
+            self.styles.insert(Style::List(list));
         }
     }
 

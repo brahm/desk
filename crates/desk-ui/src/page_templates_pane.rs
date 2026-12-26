@@ -274,7 +274,7 @@ mod tests {
             let editor = crate::editing::TextEditor::new(&crate::DocumentView::new(), document);
             let held = editor.clone();
             let pane = PlaceholderGroup::new(Rc::new(move || Some(held.clone())));
-            let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+            let picture = crate::bullet_pictures::default_picture().unwrap();
             editor.insert_picture_at(picture, None);
             assert!(editor.set_placeholder_kind(Some(PlaceholderKind::Media)));
             pane.show(&editor.format(), Context::Image);

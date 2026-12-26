@@ -147,6 +147,7 @@ fn read_package(bytes: &[u8], media_types: [&str; 2]) -> Result<TextDocument, Od
         .list_styles
         .iter()
         .chain(&document.automatic_list_styles)
+        .chain(&document.master_list_styles)
         .flat_map(|s| &s.levels)
         .filter_map(|l| match &l.label {
             crate::text::ListLabel::Image { href, .. } => Some(href.clone()),

@@ -4350,6 +4350,47 @@ paragraph, and objects on a second page.
 
 ### 2026-12-25
 
+#### Play sound and movies with a player of Desk's own (B-322) (#618)
+
+##### What this changes
+
+Desk plays movies and sounds with a player of its own, on the page, in Record Audio and in the search for a poster frame.
+
+- The program no longer goes down when a player is let go. With the player of GTK it did in about one test run of four hundred.
+- A player goes at once with its file. Before, it stayed one more second.
+- Nothing else changes for the person: the frames, the colors, the volume and the turned movies of a phone are as before.
+
+The player is `crates/desk-ui/src/playback.rs`, over the `playbin` of GStreamer, a crate that Desk already used. A first try over the newer `playbin3` stopped for good now and then, so it was left.
+
+##### Inventory rows and decisions
+
+- B-322 is closed (W118).
+- L-014 is new, and L-013 points to it.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test opens and drops forty players in every state. It ran 168 times in a row, 6,720 players, with no crash and no stop.
+- Tests check the colors of six kinds of pictures, a turned movie, a clear one, a file that is no movie, and a movie sent to several places and played to its end.
+- A test plays MPEG-4 and VP8 movies of widths of 166 and 1366, which their decoders pad, and finds each line of the picture in its place.
+- Side by side with the player of GTK, four movies gave the same size, format and colors. One of them is in 10 bits (HLG) and one is turned. A movie of 1920 by 1080 took the same time of the processor.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app, the 13 interface tests and the 60 scenarios of Writer. One scenario (the focus of Go to Page) failed while the machine was busy, and passed when it ran again alone.
+
+##### Risk of merging
+
+Medium. The player is new code, and it reads files that come from outside through GStreamer, as the one of GTK did. A sound was not heard here, as the machine of the tests has no sound card.
+
+##### Left undone
+
+Nothing moved to a later phase.
+
+##### Records updated
+
+The lessons, the backlog, and the records of the pull request before.
+
 #### Keep the look of text typed over other text (B-125) (#617)
 
 ##### What this changes

@@ -879,7 +879,7 @@ mod tests {
     fn b124_shapes_ac54_a_picture_that_repeats_has_a_scale() {
         crate::with_gtk(|| {
             let rows = FillRows::new(&[Kind::Plain, Kind::Image], "No Fill");
-            let (_, picture) = crate::bullet_pictures::pictures().remove(0);
+            let picture = crate::bullet_pictures::default_picture().unwrap();
             let image = |mode| Fill::Image {
                 picture: picture.clone(),
                 mode,

@@ -162,7 +162,7 @@ const OPENER: Opener = Opener {
                 look: Look::Table,
             }],
         }],
-        start: |_| Document::new_spreadsheet(&tr("Sheet"), &tr("Table")),
+        start: |_| desk_ui::with_list_styles(Document::new_spreadsheet(&tr("Sheet"), &tr("Table"))),
     }),
 };
 

@@ -15,9 +15,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{
-    CharAttrs, CharFormat, ListStyle, ModelError, Style, StyleFamily, StyleId, Styles,
-};
+use desk_model::{CharAttrs, CharFormat, ModelError, Style, StyleFamily, StyleId, Styles};
 use gtk::{gdk, gio, glib, pango};
 
 use crate::editing::TextEditor;
@@ -312,6 +310,12 @@ impl StylesDrawer {
         this
     }
 
+    /// The commands of the styles, for the menus of styles elsewhere in the
+    /// window. They act on the style that `styles.choose` names.
+    pub fn actions(&self) -> &gio::SimpleActionGroup {
+        &self.actions
+    }
+
     /// The widget to put at the side of the window.
     pub fn widget(&self) -> &gtk::Box {
         &self.root
@@ -423,27 +427,41 @@ impl StylesDrawer {
     }
 
     fn open_menu(&self, id: StyleId, popover: &gtk::PopoverMenu, x: i32, y: i32) {
-        self.context.set(Some(id));
-        let key = (self.editor)()
-            .and_then(|e| e.styles().get(id).and_then(Style::shortcut))
-            .unwrap_or(0);
-        if let Some(action) = self
-            .actions
-            .lookup_action("shortcut")
-            .and_then(|a| a.downcast::<gio::SimpleAction>().ok())
-        {
-            action.set_state(&key.to_string().to_variant());
-        }
-        let paragraph = (self.editor)().is_some_and(|e| e.styles().paragraph(id).is_some());
-        if let Some(action) = self
-            .actions
-            .lookup_action("next-style")
-            .and_then(|a| a.downcast::<gio::SimpleAction>().ok())
-        {
-            action.set_enabled(paragraph);
-        }
+        self.choose(id);
         popover.set_pointing_to(Some(&gdk::Rectangle::new(x, y, 1, 1)));
         popover.popup();
+    }
+
+    /// Makes a style the one that the commands act on, and turns off those
+    /// that it does not take: a list style has nothing to take from text
+    /// outside a list, nor anything to clear from an item without a level
+    /// of its own.
+    fn choose(&self, id: StyleId) {
+        self.context.set(Some(id));
+        let Some(editor) = (self.editor)() else {
+            return;
+        };
+        let styles = editor.styles();
+        let Some(style) = styles.get(id) else {
+            return;
+        };
+        let action = |name: &str| {
+            let action = self.actions.lookup_action(name);
+            action
+                .and_downcast::<gio::SimpleAction>()
+                .expect("the drawer has the action")
+        };
+        let key = style.shortcut().unwrap_or(0);
+        action("shortcut").set_state(&key.to_string().to_variant());
+        action("next-style").set_enabled(style.family() == StyleFamily::Paragraph);
+        let (mut redefine, mut revert) = (true, true);
+        if style.family() == StyleFamily::List {
+            let paragraph = editor.format().paragraph;
+            redefine = paragraph.list_style.is_some();
+            revert = paragraph.list_style == Some(id) && paragraph.list_override.is_some();
+        }
+        action("redefine").set_enabled(redefine);
+        action("revert").set_enabled(revert);
     }
 
     fn add_actions(self: &Rc<Self>) {
@@ -451,7 +469,7 @@ impl StylesDrawer {
         let on_style: [(&str, StyleAction); 7] = [
             ("redefine", |this, editor, id| this.redefine(editor, id)),
             ("revert", |this, editor, id| {
-                let result = editor.text_edit(&tr("Revert to Defined Style"), |edit, from, to| {
+                let result = editor.text_edit(&tr("Clear Override"), |edit, from, to| {
                     let list = edit
                         .document()
                         .styles()
@@ -489,6 +507,16 @@ impl StylesDrawer {
             });
             self.actions.add_action(&action);
         }
+
+        let choose = gio::SimpleAction::new("choose", Some(glib::VariantTy::UINT64));
+        let weak = Rc::downgrade(self);
+        choose.connect_activate(move |_, style| {
+            let style = style.and_then(|s| s.get::<u64>());
+            if let (Some(this), Some(id)) = (weak.upgrade(), style.and_then(StyleId::new)) {
+                this.choose(id);
+            }
+        });
+        self.actions.add_action(&choose);
 
         let shortcut = gio::SimpleAction::new_stateful(
             "shortcut",
@@ -541,7 +569,14 @@ impl StylesDrawer {
                 editor.focus();
             }
         });
-        dialog.present(Some(&self.root));
+        // Over the window, also of an app that has no such drawer in it.
+        let window = gio::Application::default()
+            .and_downcast::<gtk::Application>()
+            .and_then(|app| app.active_window());
+        match self.root.root() {
+            None if window.is_some() => dialog.present(window.as_ref()),
+            _ => dialog.present(Some(&self.root)),
+        }
     }
 
     /// Says why a change of the styles was refused.
@@ -646,17 +681,7 @@ impl StylesDrawer {
                     edit.new_character_style(&name, attrs, from, to, apply)
                 }
                 StyleFamily::List => {
-                    let paragraph = edit.document().paragraph(from.paragraph)?;
-                    let current = edit
-                        .document()
-                        .styles()
-                        .resolve_paragraph(paragraph.style(), paragraph.attrs())
-                        .list_style;
-                    let source = match current {
-                        Some(id) => id,
-                        None => edit.list_style_or_add("Bullet", ListStyle::bullet)?,
-                    };
-                    let id = edit.new_list_style(&name, source)?;
+                    let id = edit.new_list_style(&name, from)?;
                     if apply {
                         edit.set_list_style(from, to, Some(id))?;
                     }
@@ -1085,6 +1110,40 @@ pub(crate) fn style_menu() -> gio::Menu {
     change.append_item(&commands::item("styles.select-uses"));
     change.append_item(&commands::item("styles.replace-uses"));
     menu.append_section(None, &change);
+    let keys = gio::Menu::new();
+    keys.append_item(&commands::item("styles.next-style"));
+    append_shortcut(&keys);
+    menu.append_section(None, &keys);
+    menu.append_section(None, &manage_menu());
+    menu
+}
+
+/// The menu of a style in the popover of the styles of its kind (mockup
+/// writer/410), as that of iWork.
+pub(crate) fn popover_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    let change = gio::Menu::new();
+    change.append_item(&commands::item("styles.redefine"));
+    change.append_item(&commands::item("styles.revert"));
+    menu.append_section(None, &change);
+    menu.append_section(None, &manage_menu());
+    let keys = gio::Menu::new();
+    append_shortcut(&keys);
+    menu.append_section(None, &keys);
+    menu
+}
+
+/// Rename and Delete.
+fn manage_menu() -> gio::Menu {
+    let manage = gio::Menu::new();
+    manage.append_item(&commands::item("styles.rename"));
+    manage.append_item(&commands::item("styles.delete"));
+    manage
+}
+
+/// Appends the menu of the shortcuts of a style: none, and Ctrl+1 to
+/// Ctrl+8.
+fn append_shortcut(menu: &gio::Menu) {
     let shortcut = gio::Menu::new();
     let item = gio::MenuItem::new(Some(&tr("None")), None);
     item.set_action_and_target_value(Some("styles.shortcut"), Some(&"0".to_variant()));
@@ -1097,15 +1156,7 @@ pub(crate) fn style_menu() -> gio::Menu {
         );
         shortcut.append_item(&item);
     }
-    let keys = gio::Menu::new();
-    keys.append_item(&commands::item("styles.next-style"));
-    keys.append_submenu(Some(&commands::label("styles.shortcut")), &shortcut);
-    menu.append_section(None, &keys);
-    let manage = gio::Menu::new();
-    manage.append_item(&commands::item("styles.rename"));
-    manage.append_item(&commands::item("styles.delete"));
-    menu.append_section(None, &manage);
-    menu
+    menu.append_submenu(Some(&commands::label("styles.shortcut")), &shortcut);
 }
 
 #[cfg(test)]

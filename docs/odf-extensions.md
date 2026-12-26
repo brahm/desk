@@ -998,7 +998,16 @@ It is written only when it is not the markup, which is what a file
 without it shows. Other programs ignore the item and show changes as
 their own setting says.
 
-### Text: lists (`text:list-level-style-image`)
+### Text: lists (`text:list-level-style-image`, `text:list-level-style-number`)
+
+#### `desk:tiered`
+
+- Feature: the numbers of the first level of a list are tiered (LST-05). The
+  switch shows it, and the levels made under it go on so.
+- On: `text:list-level-style-number` of the first level. The others use
+  `text:display-levels`, which cannot say it where there is no level above.
+- Value: `true`; without it the numbers are not tiered.
+- Fallback: none; the label of the first level is the same.
 
 #### `desk:relative-size`
 
