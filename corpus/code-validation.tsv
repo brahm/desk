@@ -249,7 +249,7 @@ T089	numbers	Done	C4	SF-51	Table	4	0	0	0	reusable	Every row of the survey that c
 T090	numbers	Done	C4	SF-52	Table	18	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Conditional highlighting
 T092	numbers	Done	C3	SF-45	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Comments on cells
 T093	numbers	Done	C3	SF-43	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links in cells
-T095	numbers	Started	C4	SF-50	Table	1	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122).	B-122	Sort by the column
+T095	numbers	Done	C4	SF-50	Table	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Sort by the column
 T096	numbers	Started	T3	SF-63	Tables	0	0	0	12	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-030	Sort rules with several columns
 T103	numbers	Done	C4	SF-53	Table	21	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Formula editor
 T104	numbers	Done	C4	SF-54	Table	6	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Function browser
@@ -407,7 +407,7 @@ S123	keynote	Done	C4	SF-48	Table	77	1	1	0	adjust	Differ or are absent: KS-1263 S
 S124	keynote	Done	C4	SF-47	Table	6	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Merge and split cells
 S125	keynote	Done	C4	SF-51	Table	15	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Cell formats
 S126	keynote	Done	C4	SF-53	Table	18	0	1	0	review	Not run on screen: KS-0406 The formula editor of a cell and the Functions browser.	B-161	Formulas and functions 🌐 (in 15)
-S127	keynote	Done	C4	SF-52	Table	8	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Conditional highlighting, sort, fill
+S127	keynote	Done	C4	SF-52	Table	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Conditional highlighting, sort, fill
 S128	keynote	Done	C4	SF-46	Table	5	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Table title, lock table, bidi direction
 S129	keynote	Started	C5	SF-55	Chart	0	0	0	6	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types
 S130	keynote	Started	C5	SF-55	Chart	0	0	1	3	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133 B-161	Interactive chart

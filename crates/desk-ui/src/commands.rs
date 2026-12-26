@@ -211,6 +211,8 @@ pub struct State {
     pub split_columns: bool,
     /// There are merged cells among them.
     pub merges: bool,
+    /// Their rows, or those of the table for one row, can be sorted.
+    pub sorts: bool,
     /// They are in more than one place.
     pub scattered: bool,
     /// The arrows can fill others from them.
@@ -388,6 +390,8 @@ pub enum When {
     /// commands of rows, columns and cells. Off elsewhere, so that Option
     /// and an arrow copy a selected object, as in Pages (OBJ-22).
     Cells,
+    /// The rows of the cells selected can be sorted: Sort (T095).
+    Sorts,
     /// Cells of a table are selected in one place, with something to fill
     /// others with when they are whole rows or columns.
     Autofill,
@@ -573,6 +577,7 @@ impl When {
             When::ManyColumns => state.columns > 1 || state.scattered || state.whole_table(),
             When::Table => state.rows > 0 || state.whole_table(),
             When::Cells => state.rows > 0,
+            When::Sorts => state.sorts,
             When::Autofill => state.autofills,
             When::RowsAbove => !state.every_row && When::RowsBelow.holds(state),
             When::RowsBelow => When::Table.holds(state) && !state.rows_full,
@@ -2030,8 +2035,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.table-clear-cells", n_("C_lear"))
         .iwork(n_("Clear All"))
         .when(When::Cells),
-    Command::menu("win.table-sort-ascending", n_("Sort _Ascending")).when(When::Cells),
-    Command::menu("win.table-sort-descending", n_("Sort _Descending")).when(When::Cells),
+    Command::menu("win.table-sort-ascending", n_("Sort _Ascending")).when(When::Sorts),
+    Command::menu("win.table-sort-descending", n_("Sort _Descending")).when(When::Sorts),
     Command::run(
         "win.table-merge-cells",
         n_("Merge the cells"),
@@ -3173,6 +3178,7 @@ mod tests {
             in_text: true,
             rows: 1,
             columns: 1,
+            sorts: true,
             cells_look: true,
             ..State::default()
         };

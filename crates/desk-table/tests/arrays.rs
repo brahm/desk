@@ -216,6 +216,26 @@ fn t107_arrays_sorted_and_filtered() {
     );
 }
 
+/// T095 AC-6: letters with an accent have the places that Sort gives them.
+#[test]
+fn t095_functions_and_signs_order_accents_as_sort() {
+    check(
+        &[
+            &["fig", "1"],
+            &["Água", "2"],
+            &["agua", "3"],
+            &["Azul", "4"],
+        ],
+        &[
+            ("=SORT(A1:A4)", "agua;Água;Azul;fig"),
+            ("=SORTBY(B1:B4,A1:A4,-1)", "1;4;2;3"),
+            ("=A2<A4", "TRUE"),
+            ("=A2>A3", "TRUE"),
+            ("=A2=A3", "FALSE"),
+        ],
+    );
+}
+
 #[test]
 fn t107_names_and_functions_of_a_formula() {
     check(

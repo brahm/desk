@@ -1427,6 +1427,24 @@ impl<'a> Eval<'a> {
     }
 }
 
+/// What a text is ordered by, whatever the case of its letters: the letters
+/// alone first, so that "Água" comes with the words of A, and then with their
+/// accents.
+// shortcut: one order for every language, when Swedish or Spanish users ask for
+// the letters that their alphabet puts at other places.
+pub fn text_key(text: &str) -> (String, String) {
+    let text = text.to_lowercase();
+    if text.is_ascii() {
+        return (text, String::new());
+    }
+    let split = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();
+    let text = split.normalize(&text).into_owned();
+    let accent = |c: &char| ('\u{300}'..'\u{370}').contains(c);
+    let letters: String = text.chars().filter(|c| !accent(c)).collect();
+    let with = if letters == text { String::new() } else { text };
+    (letters, with)
+}
+
 /// The order of two values: numbers before text, text before true and
 /// false, and empty as 0 or as empty text.
 pub(crate) fn compare(a: &Value, b: &Value) -> Ordering {
@@ -1441,7 +1459,7 @@ pub(crate) fn compare(a: &Value, b: &Value) -> Ordering {
     match (a, b) {
         (Value::Empty, Value::Text(t)) => "".cmp(t.to_lowercase().as_str()),
         (Value::Text(t), Value::Empty) => t.to_lowercase().as_str().cmp(""),
-        (Value::Text(x), Value::Text(y)) => x.to_lowercase().cmp(&y.to_lowercase()),
+        (Value::Text(x), Value::Text(y)) => text_key(x).cmp(&text_key(y)),
         (Value::Bool(x), Value::Bool(y)) => x.cmp(y),
         _ if rank(a) == 0 && rank(b) == 0 => {
             let x = a.to_number().unwrap_or(0.0);

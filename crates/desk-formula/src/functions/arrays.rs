@@ -87,17 +87,17 @@ fn goes_down(e: &Eval<'_>, x: Option<&Expr>) -> Result<bool> {
 struct SortKey {
     rank: u8,
     number: f64,
-    text: String,
+    text: (String, String),
 }
 
 impl SortKey {
     fn of(value: &Value) -> Self {
         let (rank, number, text) = match value {
-            Value::Number(n) | Value::Date(n) | Value::Duration(n) => (0, *n, String::new()),
-            Value::Text(t) => (1, 0.0, t.to_lowercase()),
-            Value::Bool(b) => (2, f64::from(u8::from(*b)), String::new()),
-            Value::Error(_) => (3, 0.0, String::new()),
-            Value::Empty => (4, 0.0, String::new()),
+            Value::Number(n) | Value::Date(n) | Value::Duration(n) => (0, *n, Default::default()),
+            Value::Text(t) => (1, 0.0, crate::text_key(t)),
+            Value::Bool(b) => (2, f64::from(u8::from(*b)), Default::default()),
+            Value::Error(_) => (3, 0.0, Default::default()),
+            Value::Empty => (4, 0.0, Default::default()),
         };
         Self { rank, number, text }
     }

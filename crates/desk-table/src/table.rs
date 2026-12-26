@@ -795,7 +795,7 @@ impl<T: CellText> Table<T> {
     }
 
     /// Changes each of the merged cells, which stay apart.
-    fn move_merges(&mut self, change: impl FnMut(&Area) -> Option<Area>) {
+    pub(crate) fn move_merges(&mut self, change: impl FnMut(&Area) -> Option<Area>) {
         if self.merges().is_empty() {
             return;
         }

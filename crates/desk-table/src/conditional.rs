@@ -484,7 +484,7 @@ impl Condition {
                 (Some(a), Some(b)) => whole(a).partial_cmp(&whole(b)),
                 _ => match (value, &other) {
                     (Value::Text(a), Value::Text(b)) => {
-                        Some(a.to_lowercase().cmp(&b.to_lowercase()))
+                        Some(desk_formula::text_key(a).cmp(&desk_formula::text_key(b)))
                     }
                     _ => None,
                 },
@@ -630,6 +630,21 @@ mod tests {
             assert!(!holds(RuleKind::Text, condition.clone(), text(no), 0.0));
             assert!(!holds(RuleKind::Text, condition, Value::Empty, 0.0));
         }
+        // T095 AC-6: letters with an accent have the places that Sort gives them.
+        for word in ["água", "AZUL"] {
+            assert!(holds(
+                RuleKind::Any,
+                Greater(Operand::Text("Agua".into())),
+                text(word),
+                0.0
+            ));
+        }
+        assert!(holds(
+            RuleKind::Any,
+            Less(Operand::Text("azul".into())),
+            text("Água"),
+            0.0
+        ));
         let cell = |c: Condition, v: Value| holds(RuleKind::Cell, c, v, 0.0);
         assert!(cell(Empty, Value::Empty) && !cell(Empty, text("")));
         assert!(cell(NotEmpty, Value::Number(0.0)) && !cell(NotEmpty, Value::Empty));
