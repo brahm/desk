@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Give movies the object styles of pictures (B-126) (#622)
+
+##### What this changes
+
+Movies have styles, as in Pages, Numbers and Keynote 16.0. Before, the Style tab of a movie had its line, its shadow and the rest, and no styles.
+
+- The Style tab of a movie starts with the group Object Styles, as the approved mockup 205 draws it: six samples a page, the button that makes a style, and a menu for each.
+- A new document has six Movie Styles, and a new movie takes the first. A sound has no look of its own, and no styles.
+- The file keeps the styles of movies. A file written before them takes those of a new document.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- B-126 is closed: this was the last of its 18 rows. This is the third piece of part 7 of C3.
+- No row of the inventory changes its status. W080, T169 and S086 were done with the styles of the other objects.
+- D-188 is new.
+
+##### Decisions assumed
+
+D-188: no reading shows the looks of the Movie Styles of iWork 16.0, so a movie takes the six of a picture, with the same names.
+
+##### How it was tested
+
+- Tests by the criterion AC-47 of `docs/specs/B-125-text-panes.md`, on a page, a sheet and a slide, and one of a file with no Movie Styles.
+- The scenario of Desk Writer that puts a movie on the page opens its Style tab and finds the styles.
+- The pane was compared with mockup 205 in pictures of the running app.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass. One of them, `document_controls`, failed with the machine busy and passes alone.
+
+##### Risk of merging
+
+Low. An older Desk that opens a new file leaves the styles of its movies out, and the movies keep their look.
+
+##### Left undone
+
+- The text of an object style is the next piece of part 7 (B-300).
+- The styles in use on the Styles page are B-265, in part 7 too.
+
+##### Records updated
+
+The surveys of the three apps, the backlog, the decisions, the specification, the shared functions, the extensions of ODF, the manuals in English and Portuguese, and the records of the pull request before.
+
 #### Copy the style of text, objects and cells with one command (B-126) (#621)
 
 ##### What this changes
