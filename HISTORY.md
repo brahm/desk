@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Suggest readings in the phonetic guide (T148) (#629)
 * Bring Language and Region to its mockup (T149) (#628)
 * Bring Spelling and Grammar to its mockup (T177, S161, S162) (#627)
 * Bring the Auto-Correction page to its mockup (T144, S073) (#626)
