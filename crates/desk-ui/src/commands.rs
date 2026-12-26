@@ -157,6 +157,10 @@ pub struct State {
     pub back: bool,
     /// The tables among the objects selected.
     pub tables: usize,
+    /// The charts among them.
+    pub charts: usize,
+    /// The document is a text, and no spreadsheet or presentation.
+    pub writes: bool,
     /// The rows and the columns of the cells selected, none without.
     pub rows: u32,
     /// See `rows`.
@@ -333,11 +337,9 @@ pub enum When {
     Step,
     /// Reapply Page Template would put something back on the page.
     Template,
-    /// The selection is not objects of different kinds: the alignment of
-    /// the text.
-    Alike,
-    /// A table alone, with none of its cells, is not what is selected:
-    /// Equation, which goes beside any other object.
+    /// A table alone, with none of its cells, is not what is selected, nor
+    /// on a sheet or a slide a chart or cells: Equation, which goes beside
+    /// any other object (NS-0300, KS-1403, KS-1404).
     Equation,
     /// The selected text has phonetic guide text to remove.
     Phonetic,
@@ -362,7 +364,8 @@ pub enum When {
     /// The text goes through more than one column, side by side: Reverse
     /// Column Order.
     InColumns,
-    /// As `Letters`, and no object of another kind: Increase Indent.
+    /// As `Letters`, and no object of another kind: Increase Indent and the
+    /// alignment.
     Paragraphs,
     /// Those paragraphs have an indent to lose too: Decrease Indent.
     Indented,
@@ -446,8 +449,11 @@ impl When {
             When::CopiedGuides => state.copied_guides,
             When::Look => state.in_text || (state.objects == 1 && state.styled == 1),
             When::CopiedLook => state.copied_look,
-            When::Alike => !state.mixed,
-            When::Equation => state.objects != 1 || state.tables != 1 || state.rows > 0,
+            When::Equation => {
+                let table = state.tables == 1 && (state.rows == 0 || !state.writes);
+                let chart = state.charts == 1 && !state.writes;
+                state.objects != 1 || !(table || chart)
+            }
             When::Phonetic => state.phonetic,
             When::NoTemplates => !state.templates,
             When::MergeFields => state.merge_fields,
@@ -998,8 +1004,12 @@ pub const SHARED: &[Command] = &[
         Text,
         Nothing,
     ),
-    Command::run("win.bold", n_("Bold"), &["<Control>b"], Text, Nothing).label(n_("_Bold")),
-    Command::run("win.italic", n_("Italic"), &["<Control>i"], Text, Nothing).label(n_("_Italic")),
+    Command::run("win.bold", n_("Bold"), &["<Control>b"], Text, Nothing)
+        .label(n_("_Bold"))
+        .when(When::Letters),
+    Command::run("win.italic", n_("Italic"), &["<Control>i"], Text, Nothing)
+        .label(n_("_Italic"))
+        .when(When::Letters),
     Command::run(
         "win.underline",
         n_("Underline"),
@@ -1007,7 +1017,8 @@ pub const SHARED: &[Command] = &[
         Text,
         Nothing,
     )
-    .label(n_("_Underline")),
+    .label(n_("_Underline"))
+    .when(When::Letters),
     Command::run(
         "win.font-bigger",
         n_("Make the text bigger"),
@@ -1743,7 +1754,7 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.look-up-web", n_("Search the _Web")),
     Command::menu("win.look-up-wikipedia", n_("Search in Wi_kipedia")),
     Command::menu("win.statistics", n_("Show _Statistics")).needs(Words),
-    Command::menu("win.strikethrough", n_("_Strikethrough")),
+    Command::menu("win.strikethrough", n_("_Strikethrough")).when(When::Letters),
     // Of a paragraph: the text of a cell has none (B-323).
     Command::menu("win.text-direction", n_("_Right to Left")).when(When::Spacing),
     Command::menu("win.reverse-columns", n_("Re_verse Column Order")).when(When::InColumns),
@@ -1828,7 +1839,7 @@ pub const SHARED: &[Command] = &[
     // The commands of an action with a parameter: the items of the menus
     // are its values, under its label, or named by what they go to.
     Command::menu("win.zoom", n_("_Zoom")),
-    Command::menu("win.align", n_("_Alignment")).when(When::Alike),
+    Command::menu("win.align", n_("_Alignment")).when(When::Paragraphs),
     Command::menu("win.align-objects", n_("_Align Objects")).when(When::Object),
     Command::menu("win.mask-with-shape", n_("Mask with S_hape")).when(When::Image),
     Command::menu("win.author-color", n_("_Author Color")),
@@ -1844,11 +1855,11 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.navigate-by", n_("Navigate _By")).needs(Pages),
     Command::menu("win.count", n_("Word Count")).needs(Pages),
     Command::menu("win.object-wrap", n_("_Wrap")).needs(Words),
-    Command::menu("win.paragraph-style", n_("Paragraph Style")),
-    Command::menu("win.character-style", n_("C_haracter Style")),
-    Command::menu("win.list-style", n_("L_ist")),
-    Command::menu("win.line-spacing", n_("_Line Spacing")),
-    Command::menu("win.columns", n_("Col_umns")),
+    Command::menu("win.paragraph-style", n_("Paragraph Style")).when(When::Letters),
+    Command::menu("win.character-style", n_("C_haracter Style")).when(When::Letters),
+    Command::menu("win.list-style", n_("L_ist")).when(When::Letters),
+    Command::menu("win.line-spacing", n_("_Line Spacing")).when(When::Letters),
+    Command::menu("win.columns", n_("Col_umns")).when(When::Letters),
     Command::menu("win.correct-spelling", n_("Guesses")),
     Command::menu("win.field-number-format", n_("Number _Format")),
     Command::menu("win.field-date-format", n_("Date and Time _Format")),

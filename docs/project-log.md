@@ -4350,6 +4350,52 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Number lists as Chinese, Japanese and Korean do (PXV-45, PXV-46) (#633)
+
+##### What this changes
+
+The menu Number Format of a list ends with the numbers and letters of Chinese, Japanese and Korean, in the three apps: ①, 一, the numbers for amounts (壹 in two scripts and 壱), the heavenly stems, the earthly branches, the katakana in two orders, and the syllables, the consonants and the numbers of Korean.
+
+- ODF files keep them by the names that LibreOffice gives them, and Word files by those of Word. HTML names them in CSS.
+- A number that a sequence cannot write, as 11 in the ten stems, shows in digits.
+- A list of another program with a sequence that Desk does not know counts in digits. Before, its numbers were gone.
+
+With the region China mainland in the system, the list of sizes in Fonts starts with the sixteen sizes of the standard of China, by their names.
+
+An item of a list with a look of its own lost its starting number in a Word file. It keeps it now.
+
+##### Inventory rows and decisions
+
+- PXV-45 and PXV-46 have their code and their tests, for W071, T148 and S080.
+- Seven rows of the surveys have their result. Five more, about the language menu of the template chooser, go to B-330.
+
+##### Decisions assumed
+
+- D-199: which sequences, their order, that the menu always shows them, and where the sizes stand. The guide of Pages does not name the sequences of Pages, so they wait for a reading on the Mac.
+
+##### How it was tested
+
+- A test compares each sequence with what LibreOffice writes from a Word file, from 1 to 12,345.
+- A test writes and reads the twelve in ODF and in Word. LibreOffice shows the same labels from both files.
+- The same test does so for the numbers of pages, which a file can count that way though no menu offers it. They were read back as digits before.
+- A test chooses the sizes by their names on a page, a sheet and a slide.
+- The test of the Word file failed first on the starting number.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. The new formats are more items at the end of a menu. An older Desk shows the lists of the new files without their numbers.
+
+##### Left undone
+
+- The language menu of the template chooser, in the three apps, goes to phase W7, as B-330. The surveys had it in phase C1, which did not build it.
+- The sequences in files of iWork moved from phase C3 to C6, as B-331.
+
+##### Records updated
+
+The decisions, the backlog, the surveys, the specification and both manuals.
+
 #### Let the text go through its columns the other way (PXV-60) (#632)
 
 ##### What this changes
