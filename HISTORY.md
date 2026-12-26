@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Keep how the text is set in the styles of shapes (B-300) (#623)
 * Give movies the object styles of pictures (B-126) (#622)
 * Copy the style of text, objects and cells with one command (B-126) (#621)
 * Show each paragraph and character style in its look (B-126) (#620)
