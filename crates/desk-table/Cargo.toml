@@ -11,9 +11,11 @@ publish.workspace = true
 [dependencies]
 serde = { workspace = true, features = ["rc"] }
 desk-formula.workspace = true
+glib.workspace = true
 
 [lints]
 workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+serde_json.workspace = true

@@ -150,7 +150,7 @@ impl TextEditor {
         let file = self.file_name();
         // A new format of a file name or date shows at once.
         let locale = self.locale();
-        let date = |pattern: &str| crate::fields::format_date(pattern, &locale);
+        let date = |pattern: &str| Some(crate::fields::format_date(pattern, &locale));
         let field = field.refreshed(&file, Some(&date)).unwrap_or(field);
         self.format_edit("Field Format", move |edit| {
             let at = at_spot(edit.document(), spot)?;

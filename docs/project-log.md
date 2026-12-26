@@ -4350,6 +4350,46 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Fix what the security audit of phase C3 found (#639)
+
+##### What this changes
+
+The security audit of phase C3, with four of its five findings fixed. All five are of medium severity and of one class, Resource and file handling: content made on purpose could stop the app for minutes. None of them reads or changes data.
+
+- S-033, in `crates/desk-filters/src`: a paragraph that is pasted takes the looks of its words in one step.
+- S-034, in `crates/desk-layout/src`: the text of a box looks for room without asking again what it already knows.
+- S-036, in `crates/desk-layout/src`: the objects that move with a paragraph are put in order once. Past the first 32 of one paragraph, those of a page are placed together.
+- S-037, in `crates/desk-text/src`: the letters of a font are read once for each line and paragraph, whatever the number of looks.
+- The letter before a tab is measured by its own format. Before, a page number after a tab could stand a point out of its place.
+
+##### Inventory rows and decisions
+
+- `docs/security/audits.tsv` and `docs/security/findings.tsv` have the audit and its findings.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- Each fix has a test that compares the time of a small and of a large case. The four failed before the fixes and pass after.
+- A probe measured made ODF files, Word files, PDFs and pasted pages, before and after.
+- The unit and widget tests, the reading and writing tests, and random actions on 120 documents pass. The interface tests of the three apps pass too.
+- One agent did every role of the audit in turn, so nobody else checked the findings. The probes ran in the development container, with limits of time and memory.
+
+##### Risk of merging
+
+- Low to medium. The code that lays out every line changed. The tests that compare the lines with those of Pages give the same results.
+
+##### Left undone
+
+- S-035, of the same class in `crates/desk-layout/src`, moves from C3 to W7 (B-334). It needs the layout that goes on from a page, which B-333 builds there.
+- The writer of ODF still finds the styles of paragraphs by a walk. B-308, in C6, now says so.
+
+##### Records updated
+
+- The register of security, the backlog and the validation of the code.
+
 #### Fix what the audit of phase C3 found (#638)
 
 ##### What this changes

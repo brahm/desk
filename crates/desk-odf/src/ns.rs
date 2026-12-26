@@ -46,6 +46,11 @@ pub const LOEXT: &str = "urn:org:documentfoundation:names:experimental:office:xm
 /// comments of a slide.
 pub const OFFICEOOO: &str = "http://openoffice.org/2009/office";
 
+/// `of:`, the prefix of the formulas of OpenFormula. It is in the values of
+/// attributes and names none, and a file that does not say what it stands
+/// for has only errors in the formulas that LibreOffice reads.
+pub const OF: &str = "urn:oasis:names:tc:opendocument:xmlns:of:1.2";
+
 /// `xlink:`, for the links to pictures in the package.
 pub const XLINK: &str = "http://www.w3.org/1999/xlink";
 

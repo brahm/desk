@@ -50,24 +50,17 @@ pub fn number_format(name: &str) -> NumberFormat {
         .map_or(NumberFormat::Decimal, |(f, _, _)| *f)
 }
 
-/// Now, in days from 30 December 1899, in the time of the system.
-pub fn now() -> Option<f64> {
-    let now = glib::DateTime::now_local().ok()?;
-    let seconds = now.to_unix() as f64 + now.utc_offset().as_seconds() as f64;
-    Some(25_569.0 + seconds / 86_400.0)
-}
-
 /// Today's date written in a pattern of LDML, in the language and region
 /// of a document (PXV-09).
-pub fn format_date(pattern: &str, locale: &desk_model::table::Locale) -> Option<String> {
-    Some(locale.date(now()?, pattern))
+pub fn format_date(pattern: &str, locale: &desk_model::table::Locale) -> String {
+    locale.date(desk_model::table::now(), pattern)
 }
 
 /// A field of today's date, as Insert puts it in a document of a locale.
 pub fn today(locale: &desk_model::table::Locale) -> Field {
     Field::DateTime {
         pattern: DATE_PATTERN.into(),
-        shown: format_date(DATE_PATTERN, locale).unwrap_or_default().into(),
+        shown: format_date(DATE_PATTERN, locale).into(),
         update: false,
     }
 }
@@ -82,7 +75,7 @@ pub fn opened(document: desk_model::Document, file: &str) -> desk_model::Documen
     let locked = document.is_locked();
     let mut editor = desk_model::Editor::new(document);
     editor.set_locked(false);
-    let date = |pattern: &str| format_date(pattern, &locale);
+    let date = |pattern: &str| Some(format_date(pattern, &locale));
     let refreshed = editor.edit("Open", |edit| edit.refresh_fields(file, Some(&date)));
     if let Err(error) = refreshed {
         glib::g_warning!("desk", "cannot update the fields: {error}");

@@ -106,7 +106,7 @@ fn replaced(text: &str, ranges: &[Range<usize>], with: &str) -> String {
 
 /// What the cells of a table show, by row and column.
 fn shown_cells(table: &Table, locale: &desk_model::table::Locale) -> Vec<((u32, u32), String)> {
-    let values = table.values(desk_layout::today());
+    let values = table.values(desk_model::table::now());
     let cells = (0..table.rows()).flat_map(|r| (0..table.cols()).map(move |c| (r, c)));
     cells
         .filter(|&(r, c)| !table.cell(r, c).content.is_empty() && !table.is_covered(r, c))
@@ -317,7 +317,7 @@ impl TextEditor {
                     kind: ObjectKind::Table(table),
                     ..
                 }) => {
-                    let values = table.values(desk_layout::today());
+                    let values = table.values(desk_model::table::now());
                     Some(
                         table
                             .shown(&values, cell.0, cell.1, &document.locale())
@@ -651,7 +651,7 @@ impl TextEditor {
                     return None;
                 };
                 let table = Arc::make_mut(table);
-                let values = table.values(desk_layout::today());
+                let values = table.values(desk_model::table::now());
                 let texts: Vec<_> = cells
                     .into_iter()
                     .map(|((r, c), ranges)| {

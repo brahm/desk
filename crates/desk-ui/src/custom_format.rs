@@ -91,7 +91,7 @@ fn kind_of(pattern: &str) -> u32 {
 fn sample(kind: u32) -> Value {
     match kind {
         0 => Value::Number(-1234.5),
-        1 => Value::Date(crate::fields::now().unwrap_or(0.0)),
+        1 => Value::Date(desk_model::table::now()),
         _ => Value::Text(tr("Text")),
     }
 }

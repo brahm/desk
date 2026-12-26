@@ -59,7 +59,6 @@ pub use outline::{outline_document, paginate_outline, paginate_view};
 pub use screen::{SCREEN_MARGIN, paginate_screen, screen_document};
 pub use tables::{
     CellLayout, ChartLabel, ChartLayout, TableLayout, lay_out_chart, lay_out_table, table_size,
-    today,
 };
 
 pub use pages::{

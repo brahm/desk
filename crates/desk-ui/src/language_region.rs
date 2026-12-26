@@ -308,7 +308,7 @@ impl Choice {
             region: Cell::new(region),
             own_rows: RefCell::default(),
             other_rows: RefCell::default(),
-            day: crate::fields::now().unwrap_or(0.0),
+            day: desk_model::table::now(),
         });
         this.regions.append(&*this.own);
         let continents = rows::Group::builder().title(tr("Other Regions")).build();

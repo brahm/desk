@@ -98,6 +98,7 @@ pub(super) fn export_object(
             .extend(written.columns.drain(grid.columns.len()..));
     }
     let rows = written.rows.len().max(1);
+    place_formulas(&mut written.rows, 0, top as i64);
     grid.rows.append(&mut written.rows);
     while grid.rows.len() < top + rows {
         grid.rows.push(empty_row());
@@ -114,6 +115,21 @@ pub(super) fn export_object(
         )),
         z_index: Some(z as u32),
     });
+}
+
+/// Puts the references of the formulas of a table, which count from its
+/// first cell, `cols` columns and `rows` rows away: a sheet of ODF is one
+/// grid, and a table is a part of it.
+fn place_formulas(table: &mut [odf::TableRow], cols: i64, rows: i64) {
+    if (cols, rows) == (0, 0) {
+        return;
+    }
+    let cells = table.iter_mut().flat_map(|row| &mut row.cells);
+    for formula in cells.filter_map(|cell| cell.formula.as_mut()) {
+        if let Ok(parsed) = desk_formula::Formula::parse_odf(formula) {
+            *formula = parsed.placed(cols, rows).to_odf();
+        }
+    }
 }
 
 /// A row of one empty cell, as ODF has a row hold one cell at least.
@@ -298,7 +314,7 @@ fn add_tables(
         for row in taken[index].iter_mut().skip(top).take(rows.len()) {
             row.push((first as usize, last as usize));
         }
-        let part = odf::Table {
+        let mut part = odf::Table {
             name: Some(range.name.clone()),
             desk: range.desk.clone(),
             columns: cut(&body.grid.columns, range.start.1, range.end.1),
@@ -311,6 +327,7 @@ fn add_tables(
                 .collect(),
             ..odf::Table::default()
         };
+        place_formulas(&mut part.rows, -i64::from(first), -i64::from(range.start.0));
         let mut table = drawn(part, range.at.map_or((0.0, 0.0), |(x, y)| (x.0, y.0)));
         table.z_index = range.z_index;
         let stands = range

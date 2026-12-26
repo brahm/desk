@@ -38,3 +38,4 @@ S-034	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12
 S-035	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12-25	audit 2026-12-25	B-334	open	-	4bb3a066cd56
 S-036	confirmed	medium	Resource and file handling	crates/desk-layout/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	1bd250dff045
 S-037	confirmed	medium	Resource and file handling	crates/desk-text/src	2026-12-25	audit 2026-12-25	-	fixed	2026-12-25 C3 part 139	dcd5b07c89ba
+S-038	confirmed	medium	Resource and file handling	crates/desk-formula/src	2026-12-25	work 2026-12-25	-	fixed	2026-12-25 C4 part 140	-

@@ -5379,9 +5379,7 @@ impl DocumentWindow {
             change(&this, &|field| match field {
                 Field::DateTime { update, .. } => Field::DateTime {
                     pattern: pattern.into(),
-                    shown: crate::fields::format_date(pattern, &locale)
-                        .unwrap_or_default()
-                        .into(),
+                    shown: crate::fields::format_date(pattern, &locale).into(),
                     update,
                 },
                 other => other,
@@ -6563,8 +6561,7 @@ fn field_items(
             state("field-date-update", update.to_variant());
             let formats = gio::Menu::new();
             for pattern in crate::fields::DATE_FORMATS {
-                let shown =
-                    crate::fields::format_date(pattern, locale).unwrap_or_else(|| pattern.into());
+                let shown = crate::fields::format_date(pattern, locale);
                 let item = gio::MenuItem::new(Some(&shown.replace('_', "__")), None);
                 item.set_action_and_target_value(
                     Some("win.field-date-format"),

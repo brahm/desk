@@ -1539,7 +1539,8 @@ pub fn parse_number(text: &str, locale: &Locale) -> Option<(f64, Option<Format>)
     {
         return None;
     }
-    let n: f64 = normalized.parse().ok()?;
+    // 1E999 is past the largest number.
+    let n: f64 = normalized.parse().ok().filter(|n: &f64| n.is_finite())?;
     if has_exp && format.is_none() {
         format = Some(Format::Scientific { decimals: 2 });
     }
@@ -1562,12 +1563,9 @@ fn grouped_by(s: &str, sep: char) -> bool {
             .all(|p| p.len() == 3 && p.chars().all(|c| c.is_ascii_digit()))
 }
 
-/// The year it is now, by the clock of the system in UTC.
+/// The year it is now.
 fn this_year() -> i32 {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs());
-    date_from_days(25_569 + (secs / 86_400) as i64).0
+    date_from_days(crate::now().floor() as i64).0
 }
 
 /// A date or a time typed with slashes, hyphens or colons, in days from

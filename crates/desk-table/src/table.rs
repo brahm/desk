@@ -4,9 +4,12 @@
 //! The table: its grid of cells, the sizes of its rows and columns, its
 //! headers and footer, merged cells and borders.
 
+use std::sync::Arc;
+
 use desk_formula::{Axis, Formula};
 
 use crate::cell::{Cell, CellText, Content, Rgba};
+use crate::merges::Merges;
 
 /// The most header rows, header columns or footer rows a table has
 /// (TAB-12).
@@ -263,29 +266,38 @@ impl std::fmt::Display for TableError {
 
 impl std::error::Error for TableError {}
 
-/// A table.
-#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+/// A row of a table.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub(crate) struct Row<T> {
+    /// The least height, in thousandths of a point; the row grows to fit
+    /// its text.
+    pub(crate) height: u32,
+    /// The cells.
+    pub(crate) cells: Vec<Cell<T>>,
+    /// The line above each cell.
+    pub(crate) above: Vec<Option<Border>>,
+    /// The line left of each cell, and right of the last.
+    pub(crate) left: Vec<Option<Border>>,
+}
+
+/// A table. A copy shares the rows with the table it copies until one of
+/// the two changes them: the history of a document keeps a table for each
+/// edit of its cells, and only the rows edited are more than one.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Table<T> {
     /// The name, as Table 1, which formulas of other tables use.
     pub name: String,
     /// The widths of the columns, in thousandths of a point.
-    widths: Vec<u32>,
-    /// The least heights of the rows, in thousandths of a point; a row
-    /// grows to fit its text.
-    heights: Vec<u32>,
-    /// The cells, by rows.
-    cells: Vec<Cell<T>>,
-    header_rows: u32,
-    header_cols: u32,
-    footer_rows: u32,
+    pub(crate) widths: Vec<u32>,
+    /// The rows, each with a cell for each column.
+    pub(crate) rows: Vec<Arc<Row<T>>>,
+    /// The line below each cell of the last row.
+    pub(crate) below: Vec<Option<Border>>,
+    pub(crate) header_rows: u32,
+    pub(crate) header_cols: u32,
+    pub(crate) footer_rows: u32,
     /// The merged cells.
-    merges: Vec<Area>,
-    /// The lines above each row and below the last, for each column:
-    /// `(rows + 1) × cols`.
-    h_borders: Vec<Option<Border>>,
-    /// The lines left of each column and right of the last, for each
-    /// row: `rows × (cols + 1)`.
-    v_borders: Vec<Option<Border>>,
+    pub(crate) merges: Arc<Merges>,
     /// The look of its parts.
     pub style: TableStyle,
     /// The options.
@@ -302,20 +314,22 @@ impl<T: CellText> Table<T> {
     pub fn new(rows: u32, cols: u32) -> Self {
         let rows = rows.clamp(1, MAX_CELLS);
         let cols = cols.clamp(1, MAX_CELLS);
-        // In usize: the product of the largest sizes only just fits u32.
-        let (r, c) = (rows as usize, cols as usize);
-        let n = r * c;
+        let c = cols as usize;
+        let row = Arc::new(Row {
+            height: 20_000,
+            cells: vec![Cell::default(); c],
+            above: vec![Some(DEFAULT_BORDER); c],
+            left: vec![Some(DEFAULT_BORDER); c + 1],
+        });
         Self {
             name: String::new(),
-            widths: vec![72_000; cols as usize],
-            heights: vec![20_000; rows as usize],
-            cells: vec![Cell::default(); n],
+            widths: vec![72_000; c],
+            rows: vec![row; rows as usize],
+            below: vec![Some(DEFAULT_BORDER); c],
             header_rows: u32::from(rows > 1),
             header_cols: u32::from(cols > 1),
             footer_rows: 0,
-            merges: Vec::new(),
-            h_borders: vec![Some(DEFAULT_BORDER); (r + 1) * c],
-            v_borders: vec![Some(DEFAULT_BORDER); r * (c + 1)],
+            merges: Arc::default(),
             style: TableStyle::default(),
             options: TableOptions::default(),
         }
@@ -336,33 +350,9 @@ impl<T: CellText> Table<T> {
         table
     }
 
-    /// Whether the parts of the table agree with its size: as many cells
-    /// and lines as rows and columns call for, headers and footers that
-    /// fit, and merges inside it. A table made by these methods always
-    /// does; one read from a file may not, and indexing it would panic.
-    pub fn is_consistent(&self) -> bool {
-        let (rows, cols) = (self.heights.len() as u64, self.widths.len() as u64);
-        let fits = |n: u64| (1..=u64::from(MAX_CELLS)).contains(&n);
-        fits(rows)
-            && fits(cols)
-            && self.cells.len() as u64 == rows * cols
-            && self.h_borders.len() as u64 == (rows + 1) * cols
-            && self.v_borders.len() as u64 == rows * (cols + 1)
-            && self.header_rows <= MAX_HEADERS
-            && self.header_cols <= MAX_HEADERS
-            && u64::from(self.header_rows) + u64::from(self.footer_rows) <= rows
-            && u64::from(self.header_cols) <= cols
-            && self.merges.iter().all(|m| {
-                m.rows > 0
-                    && m.cols > 0
-                    && u64::from(m.row) + u64::from(m.rows) <= rows
-                    && u64::from(m.col) + u64::from(m.cols) <= cols
-            })
-    }
-
     /// How many rows.
     pub fn rows(&self) -> u32 {
-        self.heights.len() as u32
+        self.rows.len() as u32
     }
 
     /// How many columns.
@@ -395,8 +385,9 @@ impl<T: CellText> Table<T> {
         self.rows() - self.footer_rows
     }
 
-    fn index(&self, row: u32, col: u32) -> usize {
-        (row * self.cols() + col) as usize
+    /// A row to change, which the tables that share it keep as it is.
+    pub(crate) fn row_mut(&mut self, row: u32) -> &mut Row<T> {
+        Arc::make_mut(&mut self.rows[row as usize])
     }
 
     /// A cell.
@@ -409,12 +400,12 @@ impl<T: CellText> Table<T> {
             row < self.rows() && col < self.cols(),
             "cell out of the table"
         );
-        &self.cells[self.index(row, col)]
+        &self.rows[row as usize].cells[col as usize]
     }
 
     /// A cell, if it is in the table.
     pub fn get(&self, row: u32, col: u32) -> Option<&Cell<T>> {
-        (row < self.rows() && col < self.cols()).then(|| &self.cells[self.index(row, col)])
+        self.rows.get(row as usize)?.cells.get(col as usize)
     }
 
     /// A cell to change.
@@ -427,8 +418,7 @@ impl<T: CellText> Table<T> {
             row < self.rows() && col < self.cols(),
             "cell out of the table"
         );
-        let i = self.index(row, col);
-        &mut self.cells[i]
+        &mut self.row_mut(row).cells[col as usize]
     }
 
     /// Sets what a cell holds.
@@ -463,7 +453,7 @@ impl<T: CellText> Table<T> {
 
     /// The least height of a row, in thousandths of a point.
     pub fn height(&self, row: u32) -> u32 {
-        self.heights[row as usize]
+        self.rows[row as usize].height
     }
 
     /// Sets the width of a column, at least 6 points (TAB-13).
@@ -475,8 +465,9 @@ impl<T: CellText> Table<T> {
 
     /// Sets the least height of a row, at least 6 points (TAB-13).
     pub fn set_height(&mut self, row: u32, height: u32) {
-        if let Some(h) = self.heights.get_mut(row as usize) {
-            *h = height.max(6_000);
+        let height = height.max(6_000);
+        if row < self.rows() && self.height(row) != height {
+            self.row_mut(row).height = height;
         }
     }
 
@@ -531,12 +522,12 @@ impl<T: CellText> Table<T> {
 
     /// The merged cells.
     pub fn merges(&self) -> &[Area] {
-        &self.merges
+        self.merges.areas()
     }
 
     /// The merged cells that a cell is part of.
     pub fn merge_at(&self, row: u32, col: u32) -> Option<Area> {
-        self.merges.iter().copied().find(|m| m.contains(row, col))
+        self.merges.at(row, col)
     }
 
     /// Whether a cell is hidden under the first cell of merged cells.
@@ -550,40 +541,53 @@ impl<T: CellText> Table<T> {
         self.merge_at(row, col).unwrap_or(Area::cell(row, col))
     }
 
-    pub(crate) fn merges_mut(&mut self) -> &mut Vec<Area> {
-        &mut self.merges
+    pub(crate) fn merges_mut(&mut self) -> &mut Merges {
+        Arc::make_mut(&mut self.merges)
+    }
+
+    /// Changes each of the merged cells, which stay apart.
+    fn move_merges(&mut self, change: impl FnMut(&Area) -> Option<Area>) {
+        if self.merges().is_empty() {
+            return;
+        }
+        let moved: Vec<Area> = self.merges().iter().filter_map(change).collect();
+        self.merges = Arc::new(Merges::new(&moved).unwrap_or_default());
     }
 
     /// The line above a row (or below the last, for `row == rows`) over a
     /// column.
     pub fn h_border(&self, row: u32, col: u32) -> Option<Border> {
-        self.h_borders
-            .get((row * self.cols() + col) as usize)
-            .copied()
-            .flatten()
+        let lines = match self.rows.get(row as usize) {
+            Some(r) => &r.above,
+            None if row == self.rows() => &self.below,
+            None => return None,
+        };
+        lines.get(col as usize).copied().flatten()
     }
 
     /// The line left of a column (or right of the last) beside a row.
     pub fn v_border(&self, row: u32, col: u32) -> Option<Border> {
-        self.v_borders
-            .get((row * (self.cols() + 1) + col) as usize)
-            .copied()
-            .flatten()
+        let lines = &self.rows.get(row as usize)?.left;
+        lines.get(col as usize).copied().flatten()
     }
 
     /// Sets the line above a row over a column (TAB-25).
     pub fn set_h_border(&mut self, row: u32, col: u32, border: Option<Border>) {
-        let i = (row * self.cols() + col) as usize;
-        if let Some(b) = self.h_borders.get_mut(i) {
-            *b = border;
+        if col >= self.cols() || row > self.rows() || self.h_border(row, col) == border {
+            return;
         }
+        let lines = if row == self.rows() {
+            &mut self.below
+        } else {
+            &mut self.row_mut(row).above
+        };
+        lines[col as usize] = border;
     }
 
     /// Sets the line left of a column beside a row (TAB-25).
     pub fn set_v_border(&mut self, row: u32, col: u32, border: Option<Border>) {
-        let i = (row * (self.cols() + 1) + col) as usize;
-        if let Some(b) = self.v_borders.get_mut(i) {
-            *b = border;
+        if row < self.rows() && col <= self.cols() && self.v_border(row, col) != border {
+            self.row_mut(row).left[col as usize] = border;
         }
     }
 
@@ -628,48 +632,44 @@ impl<T: CellText> Table<T> {
             .map(|c| self.cell(model_row, c).cleared())
             .collect();
         self.shift_formulas(Axis::Rows, at, i64::from(count));
-        let mut new_cells = Vec::with_capacity((count * cols) as usize);
+        // The new rows take the lines and the height of the row they copy.
+        let above: Vec<Option<Border>> = (0..cols)
+            .map(|c| self.h_border(at.max(1).min(self.rows()), c))
+            .collect();
+        let left = self.rows[model_row as usize].left.clone();
+        let height = self.height(model_row);
+        let mut new_rows = Vec::with_capacity(count as usize);
         for k in 0..count {
-            for c in 0..cols {
-                let mut cell = model[c as usize].clone();
+            let mut cells = model.clone();
+            for (cell, repeated) in cells.iter_mut().zip(&repeated) {
                 cell.comment = None;
                 let delta = i64::from(at + k) - i64::from(model_row);
                 cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut |r| {
                     copied_ref(r, Axis::Rows, at, count, delta)
                 });
-                if let Some(f) = &repeated[c as usize]
+                if let Some(f) = repeated
                     && let Ok(formula) = Formula::parse(f)
                 {
                     cell.content = Content::Formula(formula.moved(0, i64::from(k) + 1).to_string());
                 }
-                new_cells.push(cell);
             }
+            new_rows.push(Arc::new(Row {
+                height,
+                cells,
+                above: above.clone(),
+                left: left.clone(),
+            }));
         }
-        let i = (at * cols) as usize;
-        self.cells.splice(i..i, new_cells);
-        let h = self.heights[model_row as usize];
-        self.heights.splice(
-            at as usize..at as usize,
-            std::iter::repeat_n(h, count as usize),
-        );
-        // Borders: the new rows take the lines of the row they copy.
-        let above: Vec<Option<Border>> = (0..cols)
-            .map(|c| self.h_border(at.max(1).min(self.rows()), c))
-            .collect();
-        let hi = (at * cols) as usize;
-        let new_h: Vec<Option<Border>> = (0..count).flat_map(|_| above.clone()).collect();
-        self.h_borders.splice(hi..hi, new_h);
-        let side: Vec<Option<Border>> = (0..=cols).map(|c| self.v_border(model_row, c)).collect();
-        let vi = (at * (cols + 1)) as usize;
-        let new_v: Vec<Option<Border>> = (0..count).flat_map(|_| side.clone()).collect();
-        self.v_borders.splice(vi..vi, new_v);
-        for m in &mut self.merges {
+        self.rows.splice(at as usize..at as usize, new_rows);
+        self.move_merges(|m| {
+            let mut m = *m;
             if m.row >= at {
                 m.row += count;
             } else if m.row_end() > at {
                 m.rows += count;
             }
-        }
+            Some(m)
+        });
         if at < self.header_rows {
             self.header_rows = (self.header_rows + count).min(MAX_HEADERS);
         } else if self.footer_rows > 0 && at > self.rows() - count - self.footer_rows {
@@ -735,7 +735,6 @@ impl<T: CellText> Table<T> {
         if at > self.cols() || count == 0 || self.cols() + count > MAX_CELLS {
             return Err(TableError::OutOfRange);
         }
-        let old_cols = self.cols();
         let model_col = if at > 0 { at - 1 } else { 0 };
         let rows = self.rows();
         // The column copied is taken before the references move, and its
@@ -744,69 +743,37 @@ impl<T: CellText> Table<T> {
             .map(|r| self.cell(r, model_col).cleared())
             .collect();
         self.shift_formulas(Axis::Columns, at, i64::from(count));
-        let copy = |r: u32, k: u32| {
-            let mut cell = model[r as usize].clone();
-            cell.comment = None;
-            let delta = i64::from(at + k) - i64::from(model_col);
-            cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut |x| {
-                copied_ref(x, Axis::Columns, at, count, delta)
+        let at_col = at as usize;
+        for (r, row) in self.rows.iter_mut().enumerate() {
+            let row = Arc::make_mut(row);
+            let new_cells = (0..count).map(|k| {
+                let mut cell = model[r].clone();
+                cell.comment = None;
+                let delta = i64::from(at + k) - i64::from(model_col);
+                cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut |x| {
+                    copied_ref(x, Axis::Columns, at, count, delta)
+                });
+                cell
             });
-            cell
-        };
-        let mut cells = Vec::with_capacity(((old_cols + count) * rows) as usize);
-        for r in 0..rows {
-            for c in 0..old_cols {
-                if c == at {
-                    cells.extend((0..count).map(|k| copy(r, k)));
-                }
-                cells.push(self.cell(r, c).clone());
-            }
-            if at == old_cols {
-                cells.extend((0..count).map(|k| copy(r, k)));
-            }
+            row.cells.splice(at_col..at_col, new_cells);
+            repeat_line(&mut row.above, model_col, at, count);
+            repeat_line(&mut row.left, at, at, count);
         }
-        let mut h = Vec::with_capacity(((rows + 1) * (old_cols + count)) as usize);
-        for r in 0..=rows {
-            for c in 0..old_cols {
-                if c == at {
-                    for _ in 0..count {
-                        h.push(self.h_border(r, model_col));
-                    }
-                }
-                h.push(self.h_border(r, c));
-            }
-            if at == old_cols {
-                for _ in 0..count {
-                    h.push(self.h_border(r, model_col));
-                }
-            }
-        }
-        let mut v = Vec::with_capacity((rows * (old_cols + count + 1)) as usize);
-        for r in 0..rows {
-            for c in 0..=old_cols {
-                if c == at {
-                    for _ in 0..count {
-                        v.push(self.v_border(r, at.min(old_cols)));
-                    }
-                }
-                v.push(self.v_border(r, c));
-            }
-        }
-        self.cells = cells;
-        self.h_borders = h;
-        self.v_borders = v;
+        repeat_line(&mut self.below, model_col, at, count);
         let w = self.widths[model_col as usize];
         self.widths.splice(
             at as usize..at as usize,
             std::iter::repeat_n(w, count as usize),
         );
-        for m in &mut self.merges {
+        self.move_merges(|m| {
+            let mut m = *m;
             if m.col >= at {
                 m.col += count;
             } else if m.col_end() > at {
                 m.cols += count;
             }
-        }
+            Some(m)
+        });
         if at < self.header_cols {
             self.header_cols = (self.header_cols + count).min(MAX_HEADERS);
         }
@@ -819,28 +786,15 @@ impl<T: CellText> Table<T> {
         if count == 0 || at + count > self.rows() || count >= self.rows() {
             return Err(TableError::OutOfRange);
         }
-        let cols = self.cols();
         let end = at + count;
         let headers_gone = self.header_rows.min(end).saturating_sub(at);
         let footer_start = self.body_end();
         let footers_gone = end.min(self.rows()).saturating_sub(at.max(footer_start));
-        self.cells
-            .drain((at * cols) as usize..(end * cols) as usize);
-        self.heights.drain(at as usize..end as usize);
-        self.h_borders
-            .drain((at * cols) as usize..(end * cols) as usize);
-        self.v_borders
-            .drain((at * (cols + 1)) as usize..(end * (cols + 1)) as usize);
-        self.merges = shrink_merges(
-            &self.merges,
-            |m| (m.row, m.rows),
-            |m, v, n| {
-                m.row = v;
-                m.rows = n;
-            },
-            at,
-            count,
-        );
+        self.rows.drain(at as usize..end as usize);
+        self.move_merges(|m| {
+            let (row, rows) = shrunk(m.row, m.rows, at, count)?;
+            (rows * m.cols > 1).then_some(Area { row, rows, ..*m })
+        });
         self.header_rows -= headers_gone;
         self.footer_rows -= footers_gone;
         self.shift_formulas(Axis::Rows, at, -i64::from(count));
@@ -874,42 +828,21 @@ impl<T: CellText> Table<T> {
         if count == 0 || at + count > self.cols() || count >= self.cols() {
             return Err(TableError::OutOfRange);
         }
-        let old_cols = self.cols();
         let end = at + count;
-        let rows = self.rows();
-        let keep = |c: u32| c < at || c >= end;
-        let mut cells = Vec::new();
-        for r in 0..rows {
-            for c in (0..old_cols).filter(|c| keep(*c)) {
-                cells.push(self.cell(r, c).clone());
-            }
+        let gone = at as usize..end as usize;
+        for row in &mut self.rows {
+            let row = Arc::make_mut(row);
+            row.cells.drain(gone.clone());
+            row.above.drain(gone.clone());
+            // The line left of the first column deleted stays.
+            row.left.drain(at as usize + 1..=end as usize);
         }
-        let mut h = Vec::new();
-        for r in 0..=rows {
-            for c in (0..old_cols).filter(|c| keep(*c)) {
-                h.push(self.h_border(r, c));
-            }
-        }
-        let mut v = Vec::new();
-        for r in 0..rows {
-            for c in (0..=old_cols).filter(|c| *c <= at || *c > end) {
-                v.push(self.v_border(r, c));
-            }
-        }
-        self.cells = cells;
-        self.h_borders = h;
-        self.v_borders = v;
-        self.widths.drain(at as usize..end as usize);
-        self.merges = shrink_merges(
-            &self.merges,
-            |m| (m.col, m.cols),
-            |m, v, n| {
-                m.col = v;
-                m.cols = n;
-            },
-            at,
-            count,
-        );
+        self.below.drain(gone.clone());
+        self.widths.drain(gone);
+        self.move_merges(|m| {
+            let (col, cols) = shrunk(m.col, m.cols, at, count)?;
+            (m.rows * cols > 1).then_some(Area { col, cols, ..*m })
+        });
         let headers_gone = self.header_cols.min(end).saturating_sub(at);
         self.header_cols -= headers_gone;
         self.shift_formulas(Axis::Columns, at, -i64::from(count));
@@ -928,23 +861,28 @@ impl<T: CellText> Table<T> {
             desk_formula::Expr::Cell(r) => Some(r),
             _ => None,
         };
-        for cell in &mut self.cells {
-            if let Content::Formula(text) = &cell.content
-                && let Ok(f) = Formula::parse(text)
-            {
-                cell.content = Content::Formula(f.shifted(axis, at, count).to_string());
+        for row in &mut self.rows {
+            for c in 0..row.cells.len() {
+                let cell = &row.cells[c];
+                let formula = match &cell.content {
+                    Content::Formula(text) => Formula::parse(text)
+                        .ok()
+                        .map(|f| f.shifted(axis, at, count).to_string())
+                        .filter(|shifted| shifted != text),
+                    _ => None,
+                };
+                let rules = crate::conditional::map_rule_cells(&cell.rules, &mut shift);
+                // A row where nothing moves stays the one of the history.
+                if formula.is_none() && rules == cell.rules {
+                    continue;
+                }
+                let cell = &mut Arc::make_mut(row).cells[c];
+                if let Some(formula) = formula {
+                    cell.content = Content::Formula(formula);
+                }
+                cell.rules = rules;
             }
-            cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut shift);
         }
-    }
-
-    /// The cells by rows, for the crate's operations.
-    pub(crate) fn cells_mut(&mut self) -> &mut Vec<Cell<T>> {
-        &mut self.cells
-    }
-
-    pub(crate) fn heights_mut(&mut self) -> &mut Vec<u32> {
-        &mut self.heights
     }
 
     pub(crate) fn widths_mut(&mut self) -> &mut Vec<u32> {
@@ -1036,12 +974,6 @@ impl<T: CellText> Table<T> {
         }
     }
 
-    /// The table with the cells of a column moved, for operations.
-    pub(crate) fn replace_cells(&mut self, cells: Vec<Cell<T>>) {
-        debug_assert_eq!(cells.len(), self.cells.len());
-        self.cells = cells;
-    }
-
     /// The objects in the lines of the cells, by cell, row by row, each
     /// cell's in its order (W106).
     pub fn cell_objects(&self) -> Vec<((u32, u32), std::num::NonZeroU64)> {
@@ -1058,11 +990,14 @@ impl<T: CellText> Table<T> {
 
     /// The cells whose text links somewhere, row by row (T093).
     pub fn linked_cells(&self) -> Vec<(u32, u32)> {
-        let cols = self.cols();
-        let linked = self.cells.iter().enumerate();
-        linked
-            .filter(|(_, cell)| cell.linked().is_some())
-            .map(|(i, _)| (i as u32 / cols, i as u32 % cols))
+        let cells = Area {
+            rows: self.rows(),
+            cols: self.cols(),
+            ..Area::default()
+        };
+        cells
+            .cells()
+            .filter(|(r, c)| self.cell(*r, *c).linked().is_some())
             .collect()
     }
 
@@ -1113,39 +1048,25 @@ pub enum BorderSet {
     Right,
 }
 
-/// The merges after `count` rows or columns are deleted from `at`: those
-/// all inside the deleted ones go, and the rest shrink or move.
-fn shrink_merges(
-    merges: &[Area],
-    get: impl Fn(&Area) -> (u32, u32),
-    set: impl Fn(&mut Area, u32, u32),
-    at: u32,
-    count: u32,
-) -> Vec<Area> {
+/// Where merged cells that start at `start` and go over `len` rows or
+/// columns are once `count` are deleted from `at`: none when all of theirs
+/// are.
+fn shrunk(start: u32, len: u32, at: u32, count: u32) -> Option<(u32, u32)> {
     let end = at + count;
-    let mut out = Vec::new();
-    for m in merges {
-        let (start, len) = get(m);
-        let m_end = start + len;
-        let overlap = m_end.min(end).saturating_sub(start.max(at));
-        let new_len = len - overlap;
-        let new_start = if start >= end {
-            start - count
-        } else if start >= at {
-            at
-        } else {
-            start
-        };
-        if new_len == 0 {
-            continue;
-        }
-        let mut merged = *m;
-        set(&mut merged, new_start, new_len);
-        if merged.rows * merged.cols > 1 {
-            out.push(merged);
-        }
-    }
-    out
+    let gone = (start + len).min(end).saturating_sub(start.max(at));
+    let start = if start >= end {
+        start - count
+    } else {
+        start.min(at)
+    };
+    (gone < len).then_some((start, len - gone))
+}
+
+/// Repeats the line of a column `count` times before column `at`.
+fn repeat_line(lines: &mut Vec<Option<Border>>, model: u32, at: u32, count: u32) {
+    let line = lines.get(model as usize).copied().flatten();
+    let at = at as usize;
+    lines.splice(at..at, std::iter::repeat_n(line, count as usize));
 }
 
 /// A reference of a rule copied into a row or column added at `at`,
@@ -1184,28 +1105,6 @@ mod tests {
     }
 
     #[test]
-    fn tables_made_here_are_consistent_and_broken_ones_are_not() {
-        let mut table = t(3, 2);
-        assert!(table.is_consistent());
-        table
-            .merge(Area::between((1, 1), (2, 1)), &crate::Locale::en_us())
-            .unwrap();
-        assert!(table.is_consistent());
-        let mut short = t(3, 2);
-        short.cells.pop();
-        assert!(!short.is_consistent());
-        let mut lines = t(3, 2);
-        lines.v_borders.pop();
-        assert!(!lines.is_consistent());
-        let mut outside = t(3, 2);
-        outside.merges.push(Area::between((2, 1), (3, 1)));
-        assert!(!outside.is_consistent());
-        let mut headers = t(3, 2);
-        headers.footer_rows = 3;
-        assert!(!headers.is_consistent());
-    }
-
-    #[test]
     fn tab_01_new_tables_have_headers() {
         let table = t(4, 3);
         assert_eq!((table.rows(), table.cols()), (4, 3));
@@ -1213,6 +1112,47 @@ mod tests {
         assert_eq!(table.region(0, 2), Region::HeaderRow);
         assert_eq!(table.region(2, 0), Region::HeaderColumn);
         assert_eq!(table.region(2, 2), Region::Body);
+    }
+
+    #[test]
+    fn b_054_a_copy_shares_the_rows_that_do_not_change() {
+        let en = Locale::en_us();
+        let mut table = t(100, 4);
+        for r in 0..100 {
+            table.type_text(r, 0, &r.to_string(), &en);
+        }
+        table.type_text(50, 1, "=A60", &en);
+        // The rows of `after` that are not those of the table before.
+        let own = |after: &Table<String>| -> Vec<usize> {
+            let before = &table.rows;
+            after
+                .rows
+                .iter()
+                .enumerate()
+                .filter(|(_, row)| !before.iter().any(|b| Arc::ptr_eq(b, row)))
+                .map(|(r, _)| r)
+                .collect()
+        };
+        let mut typed = table.clone();
+        typed.type_text(7, 2, "x", &en);
+        assert_eq!(own(&typed), [7]);
+        // The line of a row, set to what it is and to another.
+        let mut lined = table.clone();
+        lined.set_h_border(3, 0, Some(DEFAULT_BORDER));
+        assert_eq!(own(&lined), [0_usize; 0]);
+        lined.set_h_border(3, 0, None);
+        assert_eq!(own(&lined), [3]);
+        // A row added, and the one whose formula points past it.
+        let mut added = table.clone();
+        added.insert_rows(55, 1).unwrap();
+        assert_eq!(own(&added), [50, 55]);
+        added.delete_rows(55, 1).unwrap();
+        assert_eq!(own(&added), [50]);
+        assert_eq!(added, table);
+        // Rows already in order stay.
+        let mut sorted = table.clone();
+        sorted.sort(0, true, None, 0.0);
+        assert_eq!(own(&sorted), [0_usize; 0]);
     }
 
     #[test]
@@ -1272,7 +1212,7 @@ mod tests {
         assert_eq!((table.header_rows(), table.footer_rows()), (1, 0));
         assert_eq!(table.set_rows(0), Err(TableError::OutOfRange));
         table.set_rows(1).unwrap();
-        assert!(table.is_consistent());
+        assert_eq!(table.rows(), 1);
     }
 
     #[test]

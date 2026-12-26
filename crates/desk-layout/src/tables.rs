@@ -154,14 +154,6 @@ impl TableLayout {
     }
 }
 
-/// The day now, in days from 30 December 1899, for TODAY and NOW.
-pub fn today() -> f64 {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs());
-    25_569.0 + secs as f64 / 86_400.0
-}
-
 /// The character attributes of text of a table: the font of the table,
 /// the formatting of the cell and the changes of its rules.
 fn char_attrs(
@@ -593,7 +585,13 @@ pub fn lay_out_table(
 /// which its frame takes.
 pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -> (f32, f32) {
     crate::with_vertical(document, system, |system| {
-        let layout = lay_out_table(document, table, system, &document.locale(), today());
+        let layout = lay_out_table(
+            document,
+            table,
+            system,
+            &document.locale(),
+            desk_model::table::now(),
+        );
         (layout.width(), layout.height())
     })
 }

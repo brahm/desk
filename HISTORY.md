@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Fix what the security audit of phase C3 found (#639)
 * Fix what the audit of phase C3 found (#638)
 * Pin an object that moves with the text to the line above it (B-313) (#637)
 * Test the controls of objects that the survey of Pages read from code (B-261) (#636)

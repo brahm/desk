@@ -35,13 +35,9 @@ pub(crate) fn table_items(
     }
     // The borders, by segment, but those inside merged cells.
     let inside = |r: u32, c: u32, horizontal: bool| {
-        table.merges().iter().any(|m| {
-            if horizontal {
-                r > m.row && r < m.row_end() && c >= m.col && c < m.col_end()
-            } else {
-                c > m.col && c < m.col_end() && r >= m.row && r < m.row_end()
-            }
-        })
+        table
+            .merge_at(r, c)
+            .is_some_and(|m| if horizontal { r > m.row } else { c > m.col })
     };
     let stroke = |b: desk_model::table::Border, a: (f32, f32), z: (f32, f32)| {
         let width = b.width as f32 / 1000.0;

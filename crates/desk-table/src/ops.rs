@@ -170,23 +170,22 @@ impl<T: CellText> Table<T> {
                 o
             }
         });
-        let cols = self.cols();
-        let old: Vec<Cell<T>> = self.cells_mut().clone();
-        let mut cells = old.clone();
-        let heights = self.heights_mut().clone();
-        let mut new_heights = heights.clone();
-        for (i, from) in order.iter().enumerate() {
-            let to = start + i as u32;
-            for c in 0..cols {
-                let mut cell = old[(from * cols + c) as usize].clone();
-                // A formula and the rules move with their row.
-                cell.move_references(0, i64::from(to) - i64::from(*from));
-                cells[(to * cols + c) as usize] = cell;
+        let old = self.rows.clone();
+        for (to, from) in (start..).zip(order) {
+            if to == from {
+                continue;
             }
-            new_heights[to as usize] = heights[*from as usize];
+            let from_row = &old[from as usize];
+            let mut cells = from_row.cells.clone();
+            for cell in &mut cells {
+                // A formula and the rules move with their row.
+                cell.move_references(0, i64::from(to) - i64::from(from));
+            }
+            // The lines stay where they are.
+            let row = self.row_mut(to);
+            row.cells = cells;
+            row.height = from_row.height;
         }
-        self.replace_cells(cells);
-        *self.heights_mut() = new_heights;
     }
 
     /// Fills cells from the selected ones in a direction, up to `count`
@@ -308,14 +307,12 @@ impl<T: CellText> Table<T> {
         // Merged cells inside the area are taken in; ones that cross its
         // edge make it fail.
         let mut whole = area;
-        for m in self.merges() {
-            if m.overlaps(&area) {
-                if !(area.contains(m.row, m.col) && area.contains(m.row_end() - 1, m.col_end() - 1))
-                {
-                    return Err(TableError::CutsMerge);
-                }
-                whole = whole.union(m);
+        let inside = self.merges.over(&area);
+        for m in &inside {
+            if !(area.contains(m.row, m.col) && area.contains(m.row_end() - 1, m.col_end() - 1)) {
+                return Err(TableError::CutsMerge);
             }
+            whole = whole.union(m);
         }
         let mut row_texts = Vec::new();
         let mut first_value: Option<Content<T>> = None;
@@ -366,8 +363,10 @@ impl<T: CellText> Table<T> {
         merged.objects = objects.into();
         merged.link = link;
         let merges = self.merges_mut();
-        merges.retain(|m| !m.overlaps(&whole));
-        merges.push(whole);
+        for m in inside {
+            merges.remove(m);
+        }
+        merges.add(whole);
         Ok(())
     }
 
@@ -379,7 +378,9 @@ impl<T: CellText> Table<T> {
 
     /// Splits merged cells back into their cells.
     pub fn unmerge(&mut self, row: u32, col: u32) {
-        self.merges_mut().retain(|m| !m.contains(row, col));
+        if let Some(merged) = self.merge_at(row, col) {
+            self.merges_mut().remove(merged);
+        }
     }
 
     /// Splits a cell into two rows or two columns of the same size
@@ -398,7 +399,7 @@ impl<T: CellText> Table<T> {
         };
         if len >= 2 {
             let first = len.div_ceil(2);
-            self.merges_mut().retain(|m| *m != span);
+            self.merges_mut().remove(span);
             let (a, b) = match how {
                 Split::Rows => (
                     Area {
@@ -425,7 +426,7 @@ impl<T: CellText> Table<T> {
             };
             for part in [a, b] {
                 if part.rows * part.cols > 1 {
-                    self.merges_mut().push(part);
+                    self.merges_mut().add(part);
                 }
             }
             return Ok(());
@@ -450,8 +451,8 @@ impl<T: CellText> Table<T> {
                             rows: s.rows + 1,
                             ..s
                         };
-                        self.merges_mut().retain(|m| *m != s);
-                        self.merges_mut().push(grown);
+                        self.merges_mut().remove(s);
+                        self.merges_mut().add(grown);
                     }
                 }
                 for c in span.col..span.col_end() {
@@ -475,8 +476,8 @@ impl<T: CellText> Table<T> {
                             cols: s.cols + 1,
                             ..s
                         };
-                        self.merges_mut().retain(|m| *m != s);
-                        self.merges_mut().push(grown);
+                        self.merges_mut().remove(s);
+                        self.merges_mut().add(grown);
                     }
                 }
             }
