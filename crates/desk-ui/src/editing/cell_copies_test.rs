@@ -235,10 +235,14 @@ fn t080_delete_empties_a_cell_and_clear_makes_it_new() {
     });
 }
 
-/// T079 AC-11: an object in the line of a cell is copied with it.
+/// T079 AC-11: an object in the line of a cell is copied with it. On a sheet
+/// and on a slide a cell takes none (T082).
 #[test]
 fn t079_an_object_goes_with_its_cell() {
     on_two_tables(|editor, surface, prices, total| {
+        if !editor.cells_hold_objects() {
+            return;
+        }
         let held = |id| {
             let table = editor.object_by_id(id);
             editor.document().objects_in_texts_of(&[table])

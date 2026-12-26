@@ -327,20 +327,17 @@ impl TextEditor {
 
     fn paste_as(&self, how: Paste) {
         let keep = how != Paste::MatchStyle;
-        // An object goes in a cell, and not in its text.
-        if self.types_in_cell() && self.objects_to_paste() {
-            self.close_cell_editor(true);
-        }
-        // Into selected cells, from the focused one (IOP-19), where
-        // pictures, shapes and equations go too (W106).
+        // Into selected cells, from the focused one (IOP-19), where objects
+        // go too (W106, T082). Those do so also from the text of a cell.
         let cells = self.selected_cells().is_some();
+        let typing = self.types_in_cell();
         if cells && self.selection_locked() {
             return;
         }
         if self.paste_copied_cells(how) || !cells && self.paste_cells_as_table(how) {
             return;
         }
-        if match cells {
+        if match cells || typing {
             true => self.paste_objects_in_cell(),
             false => self.paste_objects(keep),
         } {
@@ -349,7 +346,7 @@ impl TextEditor {
         if keep && self.paste_text_of_other_apps() {
             return;
         }
-        if !cells && self.paste_picture_of_other_programs() {
+        if self.paste_picture_of_other_programs() {
             return;
         }
         if keep && self.paste_formatted_text_of_other_programs() {
@@ -466,7 +463,8 @@ impl TextEditor {
     }
 
     /// Pastes the picture that another program put on the clipboard with
-    /// no text, in the line of the text at the cursor (TXT-04).
+    /// no text, in the line of the text at the cursor (TXT-04) or in the
+    /// selected cells (T082).
     fn paste_picture_of_other_programs(&self) -> bool {
         let clipboard = self.view.area().clipboard();
         let formats = clipboard.formats();
@@ -508,6 +506,9 @@ impl TextEditor {
             };
             let Some(this) = weak.upgrade() else { return };
             match picture {
+                Ok(picture) if this.selected_cells().is_some() || this.types_in_cell() => {
+                    this.paste_picture_in_cells(picture);
+                }
                 Ok(picture) => this.insert_picture_in_line(picture),
                 Err(error) => {
                     gtk::glib::g_warning!("desk", "cannot paste the picture: {error}");

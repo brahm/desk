@@ -997,7 +997,7 @@ KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > the gridlines and Alternating Row Color	same	test	-	B-122-look-of-tables AC-14
 KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles in the Table tab, with the menu of the style and of each sample	same	test	-	B-122-look-of-tables AC-25 to AC-31 (D-229)
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
-KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	In the cell itself, on the slide	same	test	-	B-317-text-of-cells AC-8 to AC-12, on a page, a sheet and a slide
+KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	In the cell itself, on the slide	same	test	-	B-317-text-of-cells AC-8 to AC-12, on a page, a sheet and a slide. Objects: T082-objects-in-cells AC-1 to AC-5
 KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats, on a page, a sheet and a slide
 KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	Cell tab > Conditional Highlighting	same	test	-	B-122-look-of-tables AC-1 to AC-9 (D-226)
 KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	Table tab > Right to Left, and the direction of the text of a cell	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked

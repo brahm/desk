@@ -230,35 +230,16 @@ impl TextEditor {
         true
     }
 
-    /// Whether the clipboard holds objects of Desk, or the picture of another
-    /// program with no text.
-    pub(super) fn objects_to_paste(&self) -> bool {
-        let clipboard = self.view.area().clipboard();
-        if clipboard.is_local() {
-            return COPIED_OBJECTS.with(|c| c.borrow().is_some());
-        }
-        let formats = clipboard.formats();
-        let types: Vec<_> = formats.mime_types();
-        crate::objects_format().is_some_and(|f| formats.contain_mime_type(f.media_type))
-            || (formats.contains_type(gdk::Texture::static_type())
-                && super::clipboard::text_type(types.iter().map(|t| t.as_str())).is_none())
-    }
-
-    /// Pastes copied objects that go in a line of text, the picture, the
-    /// shape and the equation, into the focused cell of the selected
-    /// table, after its text (W106). False when the clipboard holds no
-    /// such objects, and the cells take its text.
+    /// Pastes copied objects into the selected cells, or into the one whose
+    /// text is edited (W106, T082). False when the clipboard holds none that
+    /// goes there, and the cells take its text.
     pub(super) fn paste_objects_in_cell(&self) -> bool {
         let clipboard = self.view.area().clipboard();
         if clipboard.is_local() {
             let Some(copied) = COPIED_OBJECTS.with(|c| c.borrow().clone()) else {
                 return false;
             };
-            if !in_cell(&copied) {
-                return false;
-            }
-            self.paste_in_cell(&copied);
-            return true;
+            return self.put_in_cells(&copied);
         }
         let Some(format) = crate::objects_format() else {
             return false;
@@ -280,9 +261,7 @@ impl TextEditor {
                 }
             };
             let Some(this) = weak.upgrade() else { return };
-            let copied = CopiedObjects::of(0, document);
-            if in_cell(&copied) {
-                this.paste_in_cell(&copied);
+            if this.put_in_cells(&CopiedObjects::of(0, document)) {
                 return;
             }
             // The cells take the text, as before there were objects.
@@ -293,12 +272,19 @@ impl TextEditor {
         true
     }
 
-    /// Adds copies of objects to the focused cell of the selected table,
-    /// after those it holds, and makes the frame of the table as big as
-    /// the table with them (W106).
-    fn paste_in_cell(&self, copied: &CopiedObjects) {
+    /// Adds copies of the pictures, shapes and equations copied to the
+    /// focused cell of the selected table, after those it holds, and makes
+    /// the frame of the table as big as the table with them (W106). False
+    /// when some of the objects do not go in a line of text.
+    pub(super) fn put_objects_in_cell(&self, copied: &CopiedObjects) -> bool {
+        if !copied.objects.iter().all(nests_in_text) {
+            return false;
+        }
+        if self.types_in_cell() {
+            self.close_cell_editor(true);
+        }
         let Some(cells) = self.selected_cells() else {
-            return;
+            return false;
         };
         let objects = for_a_text(copied);
         let table = cells.id;
@@ -326,6 +312,7 @@ impl TextEditor {
         });
         self.show_cells();
         self.selection_changed();
+        true
     }
 
     /// Pastes the objects that another app of Desk put on the clipboard,
@@ -825,12 +812,6 @@ fn stands_at(placed: &PlacedObject, object: &Object, offset: Length) -> bool {
         || (placed.members().iter()).any(|member| stands_at(member, object, offset))
 }
 
-/// Whether copied objects go in a cell: some, and each one that goes in
-/// a line of text (W106).
-fn in_cell(copied: &CopiedObjects) -> bool {
-    !copied.objects.is_empty() && copied.objects.iter().all(nests_in_text)
-}
-
 /// Copied objects, to put in a text. A locked one would not go there.
 fn for_a_text(copied: &CopiedObjects) -> Vec<Object> {
     let placed = copied.objects.iter().map(|o| Object {
@@ -1074,8 +1055,7 @@ mod tests {
                 nested: Vec::new(),
                 document: editor.document().clone(),
             };
-            assert!(super::in_cell(&copied));
-            text.paste_in_cell(&copied);
+            assert!(text.put_objects_in_cell(&copied));
             let document = text.document();
             let marks = document.cell_object_marks();
             assert_eq!(marks.len(), 1, "{marks:?}");
@@ -1089,7 +1069,7 @@ mod tests {
             // A table does not go in a cell.
             let mut other = copied.clone();
             other.objects[0].kind = ObjectKind::Table(Arc::new(desk_model::Table::new(1, 1)));
-            assert!(!super::in_cell(&other));
+            assert!(!text.put_in_cells(&other));
             // Undone in one step.
             text.undo();
             assert!(text.document().cell_object_marks().is_empty());

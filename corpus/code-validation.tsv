@@ -118,7 +118,7 @@ W101	pages	Done	W3	SF-59	Writer	8	4	3	0	adjust	Differ or are absent: PS-0157 Boo
 W102	pages	Done	W3	SF-43	Text	62	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links
 W104	pages	Done	W3	SF-29	Canvas	19	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Equations 🧩 (in '09)
 W105	pages	Done	W3	SF-60	Writer	11	3	1	0	adjust	Differ or are absent: PS-2007 File > Mail Merge… is off until the document has a merge field; PS-2011 Menu of a row: Full Name, First Name, Last Name, Address (Home), Addre; PS-2014 File with a Choose… button and the count of records; Preview and Merge.	B-130 B-133	Mail merge
-W106	pages	Done	W4	SF-20	Canvas	0	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Floating and inline objects
+W106	pages	Done	W4	SF-20	Canvas	0	1	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170 B-350	Floating and inline objects
 W107	pages	Done	W4	SF-20	Canvas	0	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Text wrap
 W108	pages	Done	W4	SF-26	Canvas	44	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Images 🌐💲 (in 15)
 W109	pages	Done	W4	SF-26	Canvas	20	0	2	0	review	Not run on screen: PS-3178 Reset Background (off); PS-3186 Reset Background (off).	B-133	Remove background 🤖 (in 15)
@@ -238,7 +238,7 @@ T078	numbers	Done	C4	SF-47	Table	9	0	0	0	reusable	Every row of the survey that c
 T079	numbers	Done	C4	SF-09	Commands	25	0	0	0	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Copy, move, paste values
 T080	numbers	Done	C4	SF-47	Table	11	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Clear
 T081	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Highlight the row and column under the pointer
-T082	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The table styles, the lines and the fills are one code for the three apps (B-122). The pane and the engine know nothing of the page. The Table popover and the last commands of tables come in parts 8 and 9 of C4.	B-122	Objects inside cells
+T082	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Objects inside cells
 T083	numbers	Done	C4	SF-46	Table	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Wrap text in the cell
 T084	numbers	Done	C4	SF-51	Table	16	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats
 T085	numbers	Done	C4	SF-51	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Numeral system (bases 2 to 36, two's complement)

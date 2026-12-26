@@ -32,6 +32,9 @@ mod cell_drag;
 #[cfg(test)]
 mod cell_keys_test;
 mod cell_links;
+mod cell_pictures;
+#[cfg(test)]
+mod cell_pictures_test;
 mod cell_rules;
 mod cell_spelling;
 mod cell_typing;
