@@ -29,9 +29,22 @@ The lines:
 - AC-7. A chart of an older file has the lines that it had, and one saved comes back the
   same.
 
+The fills and the shadows:
+
+- AC-8. The plot of a chart in 2D has a background, which is a colour, a gradient or a
+  picture, and a line around it. A pie, a donut and a radar chart have the background
+  alone, and a chart in 3D has neither.
+- AC-9. A series has any fill that an object has: a colour, a gradient at an angle, a
+  gradient of several colours or a picture. In 3D its sides are darker.
+- AC-10. The columns, bars, areas and slices of a chart cast a shadow each, or one
+  together. Lines, points, bubbles and radar charts have it on or off. A shadow has a
+  blur, an offset, an opacity, an angle and a colour.
+- AC-11. The pictures of a chart come back from its file. When one cannot be read, the
+  background goes away and the series takes the colour of a new one.
+
 ## Decided on the record
 
-What no guide says is in D-244.
+What no guide says is in D-244 for the lines, and in D-245 for the fills and the shadows.
 
 ## Not here
 

@@ -206,3 +206,59 @@ fn s095_s096_s106_s107_s108_s109_t155_t156_t166_t167_t168_t170_the_look_of_objec
         }
     }
 }
+
+/// T131 (B-123-drawing-of-charts AC-11). The background of a chart and the
+/// fills of its series, with their pictures, on a page, a sheet and a slide.
+#[test]
+fn t131_the_fills_and_the_pictures_of_a_chart_come_back() {
+    use desk_chart::{Chart, ChartKind, SeriesFill};
+    let picture = |side: u8| {
+        let svg = format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="{side}" height="9"/>"#);
+        Fill::Image {
+            picture: Picture::from_svg(svg.into_bytes(), f64::from(side), 9.0).unwrap(),
+            mode: desk_model::ImageFill::ScaleToFill,
+            tint: None,
+        }
+    };
+    let mut chart = Chart::new(ChartKind::Column);
+    chart.background = Some(picture(10));
+    chart.border = Some(desk_model::table::Border::solid(1_000, Rgba::BLACK));
+    chart.series[0].fill = SeriesFill::Fill(Fill::Gradient {
+        from: Rgba::WHITE,
+        to: Rgba::BLACK,
+        angle: 4_500,
+    });
+    chart.series[1].fill = SeriesFill::Fill(picture(20));
+    for (format, document) in [
+        (Format::Odt, Document::new_word_processing()),
+        (Format::Ods, Document::new_spreadsheet("Sheet", "Table")),
+        (Format::Odp, Document::new_presentation()),
+    ] {
+        let anchor = match document.sheets() {
+            Some(sheets) => Anchor::Sheet(sheets[0].id),
+            None => Anchor::Page(0),
+        };
+        let mut editor = Editor::new(document);
+        editor
+            .edit("Chart", |edit| {
+                let kind = ObjectKind::Chart(Arc::new(chart.clone()));
+                let frame = Frame::from_pt(20.0, 20.0, 300.0, 200.0);
+                let mut object = Object::new(edit.new_id(), kind, frame);
+                object.anchor = anchor;
+                edit.add_object(object)
+            })
+            .unwrap();
+        let bytes = files::write(editor.document(), format, None, None).unwrap();
+        let path =
+            std::env::temp_dir().join(format!("desk-chart-{}.{format:?}", std::process::id()));
+        std::fs::write(&path, bytes).unwrap();
+        let read = files::read(&path, format, None, ("Sheet", "Table"));
+        std::fs::remove_file(&path).unwrap();
+        let document = read.unwrap().document;
+        let back = document.objects().iter().find_map(|o| match &o.kind {
+            ObjectKind::Chart(chart) => Some(chart.clone()),
+            _ => None,
+        });
+        assert_eq!(back.as_deref(), Some(&chart), "{format:?}");
+    }
+}

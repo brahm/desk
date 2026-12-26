@@ -282,6 +282,65 @@ fn b123_the_lines_of_a_chart_are_drawn_on_every_surface() {
     }
 }
 
+/// B-123 (B-123-drawing-of-charts AC-8 to AC-10), T126 and T131. The
+/// background and the border of a chart, and the one shadow of its series.
+#[test]
+fn b123_the_background_and_the_one_shadow_of_a_chart_are_drawn() {
+    use desk_model::Fill;
+    use desk_model::chart::{ChartKind, DEFAULT_SHADOW, SeriesFill};
+    use desk_render::Item;
+    let blend = |from, to, angle| Fill::Gradient { from, to, angle };
+    for kind in [ChartKind::Column, ChartKind::StackedArea, ChartKind::Pie] {
+        let mut chart = Chart::new(kind);
+        let (sky, white) = (Rgba::rgb(0x99, 0xc1, 0xf1), Rgba::WHITE);
+        chart.background = Some(blend(white, sky, 9_000));
+        chart.border = Some(Border::solid(1_000, Rgba::BLACK));
+        chart.group_shadow = true;
+        for style in &mut chart.series {
+            style.shadow = true;
+            style.shadow_look.offset = desk_model::Length::from_points(6);
+        }
+        let dark = Rgba::rgb(0x1a, 0x5f, 0xb4);
+        chart.series[0].fill = SeriesFill::Fill(blend(sky, dark, 0));
+        let mut editor = Editor::new(Document::new_word_processing());
+        editor
+            .edit("Chart", |edit| {
+                let kind = ObjectKind::Chart(Arc::new(chart.clone()));
+                let frame = Frame::from_pt(20.0, 20.0, 300.0, 200.0);
+                let mut object = Object::new(edit.new_id(), kind, frame);
+                object.anchor = Anchor::Page(0);
+                object.wrap = Wrap::Through;
+                edit.add_object(object)
+            })
+            .unwrap();
+        let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+        let page = &DisplayList::pages(&layout)[0];
+        if let Ok(dir) = std::env::var("DESK_SNAPSHOTS") {
+            let png = Painter::new().unwrap().thumbnail_png(page, 1200).unwrap();
+            let name = format!("shadow-{kind:?}.png");
+            std::fs::write(std::path::Path::new(&dir).join(name), png).unwrap();
+        }
+        // One shadow under every bar, area or slice.
+        let mut shadows = Vec::new();
+        let mut groups = vec![&page.items];
+        while let Some(items) = groups.pop() {
+            for item in items {
+                match item {
+                    Item::Group { items, .. } | Item::Tagged { items, .. } => groups.push(items),
+                    Item::CastShadow { items, blur, .. } => shadows.push((items.len(), *blur)),
+                    _ => {}
+                }
+            }
+        }
+        let shapes = match kind {
+            ChartKind::Column => 8,
+            _ => 2,
+        };
+        let blur = DEFAULT_SHADOW.blur.to_pt() as f32;
+        assert_eq!(shadows, [(shapes, blur)], "{kind:?}");
+    }
+}
+
 /// B-317 (B-317-text-of-cells AC-7), T093. A link over part of the text of
 /// a cell is over its letters alone, and that of the cell over all of them.
 #[test]

@@ -557,7 +557,7 @@ fn background_picture(source: &Source<'_>, style: &odf::Style) -> Option<(Pictur
 }
 
 /// A picture of the package.
-fn picture_at(source: &Source<'_>, href: &str) -> Option<Picture> {
+pub(super) fn picture_at(source: &Source<'_>, href: &str) -> Option<Picture> {
     let (path, bytes) = source.file(href)?;
     crate::picture::picture_of(path, bytes, super::objects::MAX_SIDE)
 }

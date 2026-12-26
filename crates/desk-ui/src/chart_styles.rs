@@ -46,6 +46,12 @@ fn paint(cr: &gtk::cairo::Context, fill: &SeriesFill, top: f64, bottom: f64) {
             let (r, g, b) = rgb(lighter(t.base()));
             cr.set_source_rgb(r, g, b);
         }
+        // shortcut: only the first color of the fill shows, until a style can
+        // be made from a chart with one (B-123).
+        SeriesFill::Fill(fill) => {
+            let (r, g, b) = rgb(fill.one_color().unwrap_or(Rgba::WHITE));
+            cr.set_source_rgb(r, g, b);
+        }
     }
 }
 

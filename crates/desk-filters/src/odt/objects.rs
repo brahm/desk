@@ -1326,7 +1326,13 @@ fn kind(
             }
             let chart = source.chart(href);
             match super::tables::import_chart(desk.as_deref(), chart) {
-                Some(chart) => ObjectKind::Chart(Arc::new(chart)),
+                Some(mut chart) => {
+                    chart.read_pictures(|at| {
+                        let image = source.fill_image(&chart_picture(href, at))?;
+                        super::tables::picture_at(source, &image.href)
+                    });
+                    ObjectKind::Chart(Arc::new(chart))
+                }
                 None => return Ok(None),
             }
         }
@@ -1814,6 +1820,15 @@ fn model_look(source: &Source<'_>, g: &odf::GraphicProperties) -> desk_model::Gr
         style.opacity = opacity.round().clamp(0.0, 100.0) as u8;
     }
     look
+}
+
+/// The name of a picture that fills a part of a chart, by the folder of the
+/// chart and the place of the picture in it (B-123).
+fn chart_picture(href: &str, at: usize) -> String {
+    format!(
+        "Chart_{}_{at}",
+        href.trim_start_matches("./").replace(' ', "_")
+    )
 }
 
 /// An object of ODF, anchored to a paragraph of the body when it is in
@@ -3850,6 +3865,13 @@ impl Exporter<'_> {
             ObjectKind::Chart(chart) => {
                 // Named by the object, apart from those of master pages.
                 let href = format!("./Object {}", object.id);
+                for (at, picture) in chart.pictures().enumerate() {
+                    let image = self.picture(picture);
+                    self.fill_images.push(odf::FillImage {
+                        name: chart_picture(&href, at),
+                        href: image,
+                    });
+                }
                 self.charts
                     .push((href.clone(), super::tables::export_chart(chart, w, h)));
                 odf::DrawKind::Object {

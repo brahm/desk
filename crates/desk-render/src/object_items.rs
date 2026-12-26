@@ -634,6 +634,10 @@ pub(crate) fn moved_lines(lines: &[PlacedLine], dx: f32, dy: f32) -> Vec<PlacedL
 
 fn chart_paint(paint: &desk_model::chart::SeriesFill, bounds: (f32, f32, f32, f32)) -> Paint {
     match paint {
+        desk_model::chart::SeriesFill::Fill(fill) => {
+            let (left, top, right, bottom) = bounds;
+            fill_paint(fill.clone(), (left, top, right - left, bottom - top))
+        }
         desk_model::chart::SeriesFill::Color(c) => Paint::Color(*c),
         desk_model::chart::SeriesFill::Gradient(a, b) => Paint::Linear {
             start: (bounds.0, bounds.1),
@@ -705,6 +709,77 @@ pub(crate) fn equation_items(
     }]
 }
 
+/// A shape of a chart, at a place on the page, without its shadow.
+fn chart_shape(mark: &desk_model::chart::Mark, x: f32, y: f32) -> Vec<Item> {
+    let desk_model::chart::Mark::Shape {
+        path,
+        fill,
+        stroke,
+        opacity,
+        ends,
+        ..
+    } = mark
+    else {
+        return Vec::new();
+    };
+    let ops: Vec<PathOp> = path
+        .iter()
+        .map(|op| op.moved(|a, b| (x + a, y + b)))
+        .collect();
+    let points: Vec<(f32, f32)> = ops
+        .iter()
+        .filter_map(|op| match *op {
+            PathOp::Move(a, b) | PathOp::Line(a, b) | PathOp::Curve(_, _, _, _, a, b) => {
+                Some((a, b))
+            }
+            PathOp::Close => None,
+        })
+        .collect();
+    let bounds = points
+        .iter()
+        .fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |b, p| {
+            (b.0.min(p.0), b.1.min(p.1), b.2.max(p.0), b.3.max(p.1))
+        });
+    let stroke = stroke.as_ref().map(|(w, c, d)| PathStroke {
+        width: *w,
+        color: *c,
+        dashes: d.clone(),
+        brush: None,
+        round: false,
+    });
+    let drawn = match stroke {
+        Some(stroke) if *ends != (LineEnd::None, LineEnd::None) => {
+            line_items(ops, stroke, ends.0, ends.1)
+        }
+        stroke => vec![Item::Path {
+            path: ops,
+            fill: fill.as_ref().map(|f| chart_paint(f, bounds)),
+            stroke,
+        }],
+    };
+    if *opacity < 1.0 {
+        return vec![Item::Group {
+            transform: [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+            opacity: *opacity,
+            items: drawn,
+        }];
+    }
+    drawn
+}
+
+/// The shadow that items of a chart cast.
+fn chart_shadow(shadow: &desk_model::Shadow, items: Vec<Item>) -> Item {
+    let (dx, dy) = shadow.displacement();
+    let mut color = shadow.color;
+    color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
+    Item::CastShadow {
+        items,
+        offset: (dx as f32, dy as f32),
+        blur: shadow.blur.to_pt() as f32,
+        color,
+    }
+}
+
 /// What a chart draws, at a place on the page (GRF-01).
 fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
     use desk_model::chart::Mark;
@@ -712,69 +787,16 @@ fn chart_items(laid: &desk_layout::ChartLayout, x: f32, y: f32) -> Vec<Item> {
     let mut labels = laid.labels.iter();
     for mark in &laid.drawing.marks {
         match mark {
-            Mark::Shape {
-                path,
-                fill,
-                stroke,
-                opacity,
-                shadow,
-                ends,
-            } => {
-                let ops: Vec<PathOp> = path
-                    .iter()
-                    .map(|op| op.moved(|a, b| (x + a, y + b)))
-                    .collect();
-                let points: Vec<(f32, f32)> = ops
-                    .iter()
-                    .filter_map(|op| match *op {
-                        PathOp::Move(a, b)
-                        | PathOp::Line(a, b)
-                        | PathOp::Curve(_, _, _, _, a, b) => Some((a, b)),
-                        PathOp::Close => None,
-                    })
-                    .collect();
-                let bounds = points
-                    .iter()
-                    .fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |b, p| {
-                        (b.0.min(p.0), b.1.min(p.1), b.2.max(p.0), b.3.max(p.1))
-                    });
-                let stroke = stroke.as_ref().map(|(w, c, d)| PathStroke {
-                    width: *w,
-                    color: *c,
-                    dashes: d.clone(),
-                    brush: None,
-                    round: false,
-                });
-                let drawn = match stroke {
-                    Some(stroke) if *ends != (LineEnd::None, LineEnd::None) => {
-                        line_items(ops, stroke, ends.0, ends.1)
-                    }
-                    stroke => vec![Item::Path {
-                        path: ops,
-                        fill: fill.as_ref().map(|f| chart_paint(f, bounds)),
-                        stroke,
-                    }],
-                };
+            Mark::Shape { shadow, .. } => {
+                let drawn = chart_shape(mark, x, y);
                 if let Some(shadow) = shadow {
-                    let (dx, dy) = shadow.displacement();
-                    let mut color = shadow.color;
-                    color.a = (u16::from(color.a) * u16::from(shadow.opacity.min(100)) / 100) as u8;
-                    items.push(Item::CastShadow {
-                        items: drawn.clone(),
-                        offset: (dx as f32, dy as f32),
-                        blur: shadow.blur.to_pt() as f32,
-                        color,
-                    });
+                    items.push(chart_shadow(shadow, drawn.clone()));
                 }
-                if *opacity < 1.0 {
-                    items.push(Item::Group {
-                        transform: [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
-                        opacity: *opacity,
-                        items: drawn,
-                    });
-                } else {
-                    items.extend(drawn);
-                }
+                items.extend(drawn);
+            }
+            Mark::Shadow { shapes, shadow } => {
+                let drawn = shapes.iter().flat_map(|shape| chart_shape(shape, x, y));
+                items.push(chart_shadow(shadow, drawn.collect()));
             }
             Mark::Text { .. } => {
                 let Some(label) = labels.next() else { continue };
