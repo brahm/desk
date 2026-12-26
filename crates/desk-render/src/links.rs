@@ -125,7 +125,7 @@ impl Found<'_> {
                 let x = [from, to].map(|at| line.origin.0 + line.line.caret_x(at));
                 let sides = (x[0].min(x[1]), x[0].max(x[1]));
                 let rect = (sides.0, line.top(), sides.1, line.bottom());
-                self.add(link, rect, path, to_page);
+                self.add(link, line.on_page(rect), path, to_page);
             }
         }
     }
@@ -217,7 +217,7 @@ impl Found<'_> {
                     self.line(line, paragraph, path.map(|(_, path)| path), turned);
                 }
                 for inline in &placed.inline {
-                    if inline.y + inline.height <= bottom + 0.5 {
+                    if placed.shows_inline(inline) {
                         let around = around
                             .zip(paths.as_deref())
                             .and_then(|(a, text)| a.line(&inline.object, text));

@@ -11,7 +11,7 @@ use gtk::prelude::*;
 
 use crate::i18n::tr;
 use crate::links::{Kind, SLIDES};
-use crate::text_nav::{self, Selection, SpanRect, Spot};
+use crate::text_nav::{self, Selection, Spot};
 
 use super::{TextEditor, at_spot};
 
@@ -497,13 +497,7 @@ impl TextEditor {
                     let rects = text_nav::selection_rects(&state.layout, &state.selection);
                     rects.first().copied().or_else(|| {
                         let caret = text_nav::caret(&state.layout, state.selection.focus)?;
-                        Some(SpanRect {
-                            page: caret.page,
-                            x0: caret.x,
-                            y0: caret.top,
-                            x1: caret.x + 1.0,
-                            y1: caret.bottom,
-                        })
+                        Some(caret.span())
                     })
                 }
             }

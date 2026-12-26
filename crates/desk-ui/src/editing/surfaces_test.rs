@@ -1869,7 +1869,7 @@ fn t132_s087_a_text_box_is_as_tall_as_its_text() {
             let shown = || {
                 let state = editor.state.borrow();
                 let (_, placed) = find(&state.layout, id).unwrap();
-                (placed.height_of_text(), placed.height)
+                (placed.depth_of_text(), placed.height)
             };
             let fits = |what: &str| {
                 let (text, height) = shown();
@@ -3843,6 +3843,157 @@ fn s161_the_spelling_page_corrects_the_words_of_every_surface() {
                 let (mistake, text) = editor.next_mistake(true, false).unwrap();
                 assert_eq!(&text[mistake.range], "We", "on a {surface}");
             });
+        });
+    });
+}
+
+/// PXV-41, NXVI-63, KXVI-26, S080, T148: Vertical Text sets the text of a box and of a
+/// shape from top to bottom, on a page, a sheet and a slide, and the cursor,
+/// the selection and the keys follow it.
+#[test]
+fn pxv_41_the_text_of_a_box_is_vertical_on_every_surface() {
+    use gdk::{Key, ModifierType as Held};
+    crate::with_gtk(|| {
+        with_words("One two", |editor, surface, id| {
+            let grows = surface != "page";
+            let frame = |id| {
+                let shown = editor.document().objects().shown(id).unwrap().frame;
+                [shown.x, shown.y, shown.width, shown.height].map(Length::to_pt)
+            };
+            let near = |a: f64, b: f64| (a - b).abs() < 0.1;
+            editor.select(Selection::cursor(Spot::new(0, 7)));
+            editor.split();
+            editor.replace_selection("Typing", "Four");
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            let across = frame(id);
+            let of_editor = editor.clone();
+            let pane = crate::objects_pane::ObjectGroups::new(
+                Rc::new(move || Some(of_editor.clone())),
+                crate::preferences::Units::Points,
+            );
+            let show = || pane.show(editor.object_info().as_ref());
+            show();
+            assert!(!pane.vertical_text().is_active());
+            changes(editor, &format!("Vertical Text on a {surface}"), || {
+                pane.vertical_text().set_active(true);
+            });
+            show();
+            assert!(pane.vertical_text().is_active());
+            let down = frame(id);
+            if grows {
+                // A box as tall as its text stands on its side.
+                assert!(near(down[3], across[2]), "{down:?} {across:?}");
+                assert!(near(down[1], across[1]), "{down:?} {across:?}");
+            } else {
+                assert_eq!(down, across);
+            }
+
+            // The cursor lies across its line, the first at the right.
+            editor.edit_text_box(id, 0, None);
+            let caret = |at: Spot| {
+                editor.select(Selection::cursor(at));
+                editor.view.caret().unwrap()
+            };
+            let (first, second) = (caret(Spot::new(0, 0)), caret(Spot::new(1, 0)));
+            assert!(first.width > 0.0 && near(first.top, first.bottom));
+            assert!(near(first.top, second.top) && second.x < first.x - 1.0);
+            let right = down[0] + down[2];
+            assert!(
+                (1.0..10.0).contains(&(right - first.x - first.width)),
+                "on a {surface}: {first:?} {down:?}"
+            );
+            // A click finds the spot that the cursor shows.
+            for at in [Spot::new(0, 0), Spot::new(0, 5), Spot::new(1, 2)] {
+                let caret = caret(at);
+                let state = editor.state.borrow();
+                let (x, y) = (caret.x + caret.width / 2.0, caret.top);
+                let found = crate::text_nav::hit(&state.layout, caret.page, x, y);
+                assert_eq!(found, Some(at), "on a {surface}");
+            }
+            // Down and Up go along the line, and Left to the next one.
+            for (from, key, held, to) in [
+                ((0, 1), Key::Down, Held::empty(), (0, 2)),
+                ((0, 1), Key::Up, Held::empty(), (0, 0)),
+                ((0, 0), Key::Left, Held::empty(), (1, 0)),
+                ((1, 0), Key::Right, Held::empty(), (0, 0)),
+                ((0, 0), Key::Down, Held::CONTROL_MASK, (0, 3)),
+                ((1, 2), Key::Home, Held::empty(), (1, 0)),
+                ((1, 2), Key::End, Held::empty(), (1, 4)),
+            ] {
+                editor.select(Selection::cursor(Spot::new(from.0, from.1)));
+                assert!(editor.handle_key(key, held));
+                let reached = Selection::cursor(Spot::new(to.0, to.1));
+                assert_eq!(editor.selection(), reached, "{key:?} on a {surface}");
+            }
+            // The selection of a word is a stretch down its line.
+            pick(editor, (0, 0), (0, 3));
+            {
+                let state = editor.state.borrow();
+                let rects = crate::text_nav::selection_rects(&state.layout, &state.selection);
+                let [rect] = rects.as_slice() else {
+                    panic!("{rects:?}")
+                };
+                assert!(rect.turned && near(rect.x0, first.x) && near(rect.y0, first.top));
+                assert!(near(rect.x1, first.x + first.width) && rect.y1 > rect.y0 + 5.0);
+                let marks = crate::text_nav::invisibles(state.editor.document(), &state.layout);
+                assert!(marks.iter().any(|mark| mark.turn.is_some()));
+                // A list item goes between the lines, as they are laid out.
+                let turn =
+                    crate::text_nav::turn_at(&state.layout, first.page, second.x, second.top);
+                let (_, y) = turn.unwrap().laid_out(second.x as f32, second.top as f32);
+                let drop = crate::text_nav::list_drop_at(&state.layout, first.page, turn, y.into());
+                assert_eq!(drop.unwrap().before, 2);
+            }
+            // More lines go to the left, and the right side stays.
+            editor.select(Selection::cursor(Spot::new(1, 4)));
+            editor.split();
+            editor.replace_selection("Typing", "Five");
+            let wide = frame(id);
+            assert_eq!(wide[2] > down[2] + 1.0, grows, "on a {surface}");
+            assert!(near(wide[0] + wide[2], right) && near(wide[1], down[1]));
+            pick(editor, (1, 0), (1, 4));
+            let link = CharAttrs {
+                link: Some(Some("https://box.example".into())),
+                ..CharAttrs::default()
+            };
+            editor.set_character_attrs("Link", &link);
+            // In a PDF the link stands as its letters do.
+            let options = desk_render::PrintOptions::default();
+            let (sheets, _) = crate::export::sheets_and_outline(editor, options, None);
+            let [link] = sheets[0].1.links.as_slice() else {
+                panic!("on a {surface}: {:?}", sheets[0].1.links)
+            };
+            let (x, y, across, down) = link.rect;
+            let [x, y, across, down] = [x, y, across, down].map(f64::from);
+            assert!(down > across && x > wide[0] && x + across < wide[0] + wide[2]);
+            assert!(y >= wide[1] && y + down <= wide[1] + wide[3]);
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            // Its height is the width of the lines: a lower box has more of
+            // them.
+            changes(editor, &format!("height on a {surface}"), || {
+                editor.set_object("Resize", |o| o.frame.height = Length::from_points(24));
+            });
+            assert_eq!(frame(id)[2] > wide[2] + 1.0, grows, "on a {surface}");
+            assert!(near(frame(id)[0] + frame(id)[2], right));
+            editor.undo();
+            show();
+            changes(editor, &format!("horizontal text on a {surface}"), || {
+                pane.vertical_text().set_active(false);
+            });
+            assert!(near(frame(id)[2], wide[3]) || !grows);
+
+            // A shape keeps its frame, and one with no text takes it later.
+            editor.insert_shape(NewShape::Ellipse);
+            let oval = last(editor);
+            let before = frame(oval);
+            editor.set_vertical_text(true);
+            assert_eq!(frame(oval), before);
+            editor.edit_text_box(oval, 0, None);
+            editor.replace_selection("Typing", "Six");
+            assert!(editor.view.caret().unwrap().width > 0.0, "on a {surface}");
+            editor.leave_story(None);
         });
     });
 }

@@ -266,9 +266,11 @@ impl TextEditor {
             let state = self.state.borrow();
             text_nav::caret(&state.layout, state.selection.focus)?
         };
-        let (x, y, _, h) =
-            self.view
-                .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))?;
+        let (x, y, _, h) = self.view.to_area_rect(
+            caret.page,
+            (caret.x, caret.top),
+            (caret.x + caret.width, caret.bottom),
+        )?;
         Some((x, y + h))
     }
 

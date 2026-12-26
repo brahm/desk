@@ -10,6 +10,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use desk_layout::Turn;
 use desk_render::{DisplayList, Painter};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
@@ -196,6 +197,9 @@ pub struct ListDropMark {
     pub at: (f64, f64),
     /// Where the line ends on the right.
     pub right: f64,
+    /// How the lines of the text are turned on the page, for the vertical
+    /// text of an object: the places are those before (PXV-41).
+    pub turn: Option<Turn>,
 }
 
 /// What a drag of objects tells next to the pointer: where the objects
@@ -2006,11 +2010,31 @@ fn draw_marks(
         return;
     }
     cr.set_source_rgb(0.0, 0.0, 0.0);
-    let x = (rect.x + caret.x * scale).round() + 0.5;
+    let (left, top) = (rect.x + caret.x * scale, rect.y + caret.top * scale);
     cr.set_line_width(1.0);
-    cr.move_to(x, rect.y + caret.top * scale);
-    cr.line_to(x, rect.y + caret.bottom * scale);
+    if caret.width > 0.0 {
+        // In the vertical text of an object it lies across the line.
+        let y = top.round() + 0.5;
+        cr.move_to(left, y);
+        cr.line_to(left + caret.width * scale, y);
+    } else {
+        let x = left.round() + 0.5;
+        cr.move_to(x, top);
+        cr.line_to(x, rect.y + caret.bottom * scale);
+    }
     cr.stroke().ok();
+}
+
+/// Turns what is drawn next, at the places of the lines of a page as they
+/// are laid out, as the vertical text of an object is (PXV-41).
+fn turn_marks(cr: &gtk::cairo::Context, rect: &PageRect, scale: f64, turn: Option<Turn>) {
+    let Some(turn) = turn else { return };
+    let (right, down) = turn.on_page(0.0, 0.0);
+    let right = rect.x + f64::from(right) * scale;
+    let down = rect.y + f64::from(down) * scale;
+    cr.translate(right, down);
+    cr.rotate(std::f64::consts::FRAC_PI_2);
+    cr.translate(-rect.x, -rect.y);
 }
 
 /// Where a dragged list item would go: a line in the accent color, with
@@ -2030,6 +2054,7 @@ fn draw_list_drop(
     let right = rect.x + mark.right * scale;
     const SIZE: f64 = 6.0;
     cr.save().ok();
+    turn_marks(cr, rect, scale, mark.turn);
     cr.set_source_rgb(0.21, 0.52, 0.89);
     cr.rectangle(x, y - 1.0, (right - x).max(0.0), 2.0);
     cr.fill().ok();
@@ -2697,6 +2722,13 @@ fn draw_squiggles(
         cr.set_dash(&[2.0, 2.0], 0.0);
         for line in lines {
             let span = &line.span;
+            if span.turned {
+                // The bottom of a vertical line is at its left.
+                let x = (rect.x + span.x0 * scale + 1.5).round() - 0.25;
+                cr.move_to(x, rect.y + span.y0 * scale);
+                cr.line_to(x, rect.y + span.y1 * scale);
+                continue;
+            }
             // A little above the bottom of the line, under the descenders.
             let y = (rect.y + span.y1 * scale - 1.5).round() + 0.25;
             cr.move_to(rect.x + span.x0 * scale, y);
@@ -2934,28 +2966,36 @@ fn draw_invisibles(
         gtk::cairo::FontWeight::Normal,
     );
     for mark in marks {
-        let size = (mark.ascent * 0.7 * scale).max(4.0);
-        let Some(text) = mark.kind.mark() else {
-            draw_break(
-                cr,
-                mark.kind,
-                rect.x + mark.x0 * scale + 1.0,
-                rect.y + mark.baseline * scale,
-                size,
-            );
-            continue;
-        };
-        cr.set_font_size(size);
-        let Ok(extents) = cr.text_extents(text) else {
-            continue;
-        };
-        let x = match mark.kind {
-            Invisible::Paragraph | Invisible::LineBreak => mark.x0 * scale + 1.0,
-            _ => (mark.x0 + mark.x1) / 2.0 * scale - extents.x_advance() / 2.0,
-        };
-        cr.move_to(rect.x + x, rect.y + mark.baseline * scale);
-        cr.show_text(text).ok();
+        cr.save().ok();
+        turn_marks(cr, rect, scale, mark.turn);
+        draw_invisible(cr, mark, rect, scale);
+        cr.restore().ok();
     }
+}
+
+/// The mark of an invisible character.
+fn draw_invisible(cr: &gtk::cairo::Context, mark: &InvisibleMark, rect: &PageRect, scale: f64) {
+    let size = (mark.ascent * 0.7 * scale).max(4.0);
+    let Some(text) = mark.kind.mark() else {
+        draw_break(
+            cr,
+            mark.kind,
+            rect.x + mark.x0 * scale + 1.0,
+            rect.y + mark.baseline * scale,
+            size,
+        );
+        return;
+    };
+    cr.set_font_size(size);
+    let Ok(extents) = cr.text_extents(text) else {
+        return;
+    };
+    let x = match mark.kind {
+        Invisible::Paragraph | Invisible::LineBreak => mark.x0 * scale + 1.0,
+        _ => (mark.x0 + mark.x1) / 2.0 * scale - extents.x_advance() / 2.0,
+    };
+    cr.move_to(rect.x + x, rect.y + mark.baseline * scale);
+    cr.show_text(text).ok();
 }
 
 /// The mark of a break, as the table of invisibles of Pages draws it: a

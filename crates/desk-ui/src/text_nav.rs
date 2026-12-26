@@ -8,7 +8,7 @@
 //! and a byte offset in its text. The window turns spots into positions of
 //! the model when it edits.
 
-use desk_layout::{DocumentLayout, PlacedLine};
+use desk_layout::{DocumentLayout, PlacedLine, Turn};
 use desk_model::{Document, Position};
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -79,12 +79,34 @@ impl Selection {
 pub struct CaretRect {
     /// The page.
     pub page: usize,
-    /// Where the cursor stands.
+    /// Where the cursor stands, or its left in vertical text.
     pub x: f64,
-    /// The top of its line.
+    /// The top of its line, or its own in vertical text.
     pub top: f64,
-    /// The bottom of its line.
+    /// The bottom of its line, or its own in vertical text.
     pub bottom: f64,
+    /// How wide it is in the vertical text of an object, where it lies
+    /// across the line; zero where it stands (PXV-41).
+    pub width: f64,
+}
+
+impl CaretRect {
+    /// How much of the line it goes through.
+    pub fn length(&self) -> f64 {
+        self.width.max(self.bottom - self.top)
+    }
+
+    /// The rectangle it stands on.
+    pub fn span(&self) -> SpanRect {
+        SpanRect {
+            page: self.page,
+            x0: self.x,
+            y0: self.top,
+            x1: self.x + self.width,
+            y1: self.bottom,
+            turned: self.width > 0.0,
+        }
+    }
 }
 
 /// A rectangle of a selection on a page, in points.
@@ -100,6 +122,25 @@ pub struct SpanRect {
     pub x1: f64,
     /// The bottom.
     pub y1: f64,
+    /// Whether it is of the vertical text of an object, whose lines have
+    /// their bottom at the left (PXV-41).
+    pub turned: bool,
+}
+
+impl SpanRect {
+    /// The rectangle of the page that one of a line covers, both as left,
+    /// top, right and bottom.
+    fn of_line(page: usize, line: &PlacedLine, rect: (f32, f32, f32, f32)) -> Self {
+        let (x0, y0, x1, y1) = line.on_page(rect);
+        Self {
+            page,
+            x0: f64::from(x0),
+            y0: f64::from(y0),
+            x1: f64::from(x1),
+            y1: f64::from(y1),
+            turned: line.turn.is_some(),
+        }
+    }
 }
 
 fn text_of(document: &Document, paragraph: usize) -> String {
@@ -158,12 +199,28 @@ fn line_of(layout: &DocumentLayout, spot: Spot) -> Option<(usize, &PlacedLine)> 
 /// Where the cursor at a spot is drawn.
 pub fn caret(layout: &DocumentLayout, spot: Spot) -> Option<CaretRect> {
     let (page, line) = line_of(layout, spot)?;
+    let x = line.origin.0 + line.line.caret_x(spot.offset);
+    let rect = SpanRect::of_line(page, line, (x, line.top(), x, line.bottom()));
     Some(CaretRect {
         page,
-        x: f64::from(line.origin.0 + line.line.caret_x(spot.offset)),
-        top: f64::from(line.top()),
-        bottom: f64::from(line.bottom()),
+        x: rect.x0,
+        top: rect.y0,
+        bottom: rect.y1,
+        width: rect.x1 - rect.x0,
     })
+}
+
+/// How far along its line the cursor at a spot is, as the lines are laid
+/// out: what [`move_line`] keeps.
+pub fn along(layout: &DocumentLayout, spot: Spot) -> Option<f64> {
+    let (_, line) = line_of(layout, spot)?;
+    Some(f64::from(line.origin.0 + line.line.caret_x(spot.offset)))
+}
+
+/// Whether the line of a spot is of the vertical text of an object
+/// (PXV-41).
+pub fn is_turned(layout: &DocumentLayout, spot: Spot) -> bool {
+    line_of(layout, spot).is_some_and(|(_, line)| line.turn.is_some())
 }
 
 /// How far `x` is from the space a line was given, across the page.
@@ -173,12 +230,12 @@ fn across(line: &PlacedLine, x: f32) -> f32 {
     (left - x).max(x - right).max(0.0)
 }
 
-/// The spot nearest to a point of a page, in points.
-pub fn hit(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<Spot> {
+/// The line nearest to a point of a page.
+fn nearest(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> Option<&PlacedLine> {
     let lines = &layout.pages.get(page)?.lines;
-    let (x, y) = (x as f32, y as f32);
-    let line = lines.iter().min_by(|a, b| {
+    lines.iter().min_by(|a, b| {
         let distance = |l: &PlacedLine| {
+            let (_, y) = l.laid_out(x, y);
             if y < l.top() {
                 l.top() - y
             } else if y >= l.bottom() {
@@ -191,8 +248,21 @@ pub fn hit(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<Spot>
         // nearest across.
         distance(a)
             .total_cmp(&distance(b))
-            .then(across(a, x).total_cmp(&across(b, x)))
-    })?;
+            .then(across(a, a.laid_out(x, y).0).total_cmp(&across(b, b.laid_out(x, y).0)))
+    })
+}
+
+/// How the vertical text of an object nearest to a point of a page is
+/// turned; none for text across it (PXV-41).
+pub fn turn_at(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<Turn> {
+    nearest(layout, page, x as f32, y as f32)?.turn
+}
+
+/// The spot nearest to a point of a page, in points.
+pub fn hit(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<Spot> {
+    let (x, y) = (x as f32, y as f32);
+    let line = nearest(layout, page, x, y)?;
+    let (x, _) = line.laid_out(x, y);
     Some(Spot::new(
         line.paragraph,
         line.line.offset_at(x - line.origin.0),
@@ -206,6 +276,7 @@ pub fn label_at(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<
     let (x, y) = (x as f32, y as f32);
     layout.pages.get(page)?.lines.iter().find_map(|line| {
         let label = line.line.label.as_ref()?;
+        let (x, y) = line.laid_out(x, y);
         let x = x - line.origin.0;
         (y >= line.top() && y < line.bottom() && x >= label.start - SLACK && x <= label.end + SLACK)
             .then_some(line.paragraph)
@@ -228,9 +299,16 @@ pub struct ListDrop {
 
 /// The place between paragraphs of the body nearest to a height of a
 /// page: the top of a paragraph, or the bottom of the last one on the
-/// page (PXV-11).
-pub fn list_drop_at(layout: &DocumentLayout, page: usize, y: f64) -> Option<ListDrop> {
-    let lines = &layout.pages.get(page)?.lines;
+/// page (PXV-11). The height and the place are those of the lines with a
+/// turn, as they are laid out.
+pub fn list_drop_at(
+    layout: &DocumentLayout,
+    page: usize,
+    turn: Option<Turn>,
+    y: f64,
+) -> Option<ListDrop> {
+    let lines = layout.pages.get(page)?.lines.iter();
+    let lines: Vec<&PlacedLine> = lines.filter(|line| line.turn == turn).collect();
     let right_of = |origin: f32| {
         lines
             .iter()
@@ -311,13 +389,8 @@ pub fn selection_rects(layout: &DocumentLayout, selection: &Selection) -> Vec<Sp
                 x1 += 4.0;
             }
             if x1 > x0 {
-                rects.push(SpanRect {
-                    page,
-                    x0: f64::from(x0),
-                    y0: f64::from(line.top()),
-                    x1: f64::from(x1),
-                    y1: f64::from(line.bottom()),
-                });
+                let rect = (x0, line.top(), x1, line.bottom());
+                rects.push(SpanRect::of_line(page, line, rect));
             }
         }
     }
@@ -640,10 +713,10 @@ pub fn document_edge(document: &Document, end: bool) -> Spot {
     }
 }
 
-/// The spot on the line above or below, nearest to `goal`, the distance
-/// from the left of the page that the cursor keeps while it goes up and
-/// down. `lines` is how many lines to go: one for an arrow, a screenful
-/// for Page Up and Page Down.
+/// The spot on the line above or below, nearest to `goal`, how far
+/// [`along`] its line the cursor stays while it goes up and down. `lines` is
+/// how many lines to go: one for an arrow, a screenful for Page Up and Page
+/// Down.
 pub fn move_line(layout: &DocumentLayout, spot: Spot, goal: f64, down: bool, lines: usize) -> Spot {
     let all: Vec<(usize, &PlacedLine)> = layout
         .pages
@@ -782,6 +855,9 @@ pub struct InvisibleMark {
     pub baseline: f64,
     /// The height of its line above the baseline.
     pub ascent: f64,
+    /// How the line it is in is turned on the page, for the vertical text
+    /// of an object: the places above are those of the line before (PXV-41).
+    pub turn: Option<Turn>,
 }
 
 /// The invisible characters of a document as laid out.
@@ -856,6 +932,7 @@ fn line_invisibles(
             x1: x(offset + c.len_utf8()),
             baseline,
             ascent,
+            turn: line.turn,
         });
     }
     // No mark for a break that does not show (B-071).
@@ -871,6 +948,7 @@ fn line_invisibles(
             x1: end,
             baseline,
             ascent,
+            turn: line.turn,
         });
     }
 }
@@ -1241,15 +1319,15 @@ mod tests {
         let (first, second, third) = (&lines[0], &lines[1], &lines[2]);
         // Just above the middle of the second paragraph: before it.
         let y = f64::from(second.top() + second.line.height * 0.4);
-        let drop = list_drop_at(&layout, 0, y).unwrap();
+        let drop = list_drop_at(&layout, 0, None, y).unwrap();
         assert_eq!(drop.before, 1);
         assert_eq!(drop.y, f64::from(second.top()));
         assert!(drop.left <= f64::from(first.origin.0));
         assert!(drop.right > drop.left);
         // Below the last paragraph: after it.
         let y = f64::from(third.bottom() + 20.0);
-        assert_eq!(list_drop_at(&layout, 0, y).unwrap().before, 3);
+        assert_eq!(list_drop_at(&layout, 0, None, y).unwrap().before, 3);
         // Above the first: before it.
-        assert_eq!(list_drop_at(&layout, 0, 0.0).unwrap().before, 0);
+        assert_eq!(list_drop_at(&layout, 0, None, 0.0).unwrap().before, 0);
     }
 }

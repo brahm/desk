@@ -35,6 +35,54 @@ pub struct PlacedLine {
     /// What is behind and around its paragraph. None when nothing is, and
     /// for a line of the body, whose page has [`Page::blocks`].
     pub around: Option<Around>,
+    /// How a line of the vertical text of a box or a shape is turned onto
+    /// the page; none for a line across it (PXV-41).
+    pub turn: Option<Turn>,
+}
+
+/// The quarter turn, clockwise, that puts on the page the lines of the
+/// vertical text of an object. They are laid out across, in the frame of
+/// the object on its side: at its top left corner, as wide as it is high
+/// (PXV-41).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Turn {
+    /// The left on the page of what is laid out at the top.
+    right: f32,
+    /// The top on the page of what is laid out at the left.
+    down: f32,
+}
+
+impl Turn {
+    /// The turn of the text of an object from its frame on the page.
+    pub(crate) const fn of(x: f32, y: f32, width: f32) -> Self {
+        Self {
+            right: x + width + y,
+            down: y - x,
+        }
+    }
+
+    /// Where a point of the lines falls on the page.
+    pub fn on_page(self, x: f32, y: f32) -> (f32, f32) {
+        (self.right - y, self.down + x)
+    }
+
+    /// The point of the lines that falls on one of the page.
+    pub fn laid_out(self, x: f32, y: f32) -> (f32, f32) {
+        (y - self.down, self.right - x)
+    }
+
+    /// The matrix that draws the lines on the page.
+    pub const fn matrix(self) -> [f32; 6] {
+        [0.0, 1.0, -1.0, 0.0, self.right, self.down]
+    }
+
+    /// The turn of lines moved, as they are laid out and with their object.
+    pub(crate) fn moved(self, dx: f32, dy: f32) -> Self {
+        Self {
+            right: self.right + dx + dy,
+            down: self.down + dy - dx,
+        }
+    }
 }
 
 /// What is behind and around the paragraph of a line that is not of the
@@ -95,6 +143,21 @@ pub(crate) fn rule_space(border: &ParaBorder) -> (f32, f32) {
 }
 
 impl PlacedLine {
+    /// The rectangle of the page that one of the line covers, both as left,
+    /// top, right and bottom.
+    pub fn on_page(&self, (x0, y0, x1, y1): (f32, f32, f32, f32)) -> (f32, f32, f32, f32) {
+        let Some(turn) = self.turn else {
+            return (x0, y0, x1, y1);
+        };
+        let ((right, top), (left, bottom)) = (turn.on_page(x0, y0), turn.on_page(x1, y1));
+        (left, top, right, bottom)
+    }
+
+    /// The point of the line, as it is laid out, at a point of the page.
+    pub fn laid_out(&self, x: f32, y: f32) -> (f32, f32) {
+        self.turn.map_or((x, y), |turn| turn.laid_out(x, y))
+    }
+
     /// The bottom of the line, below the space of the rule under its
     /// paragraph, for a line that is not of the body.
     pub fn outer_bottom(&self) -> f32 {
@@ -930,6 +993,7 @@ fn margin_shown(
                 line: line.clone(),
                 origin: (0.0, dy),
                 around: around(n, laid.len()),
+                turn: None,
             });
         }
         y = bottom + below;
@@ -1315,6 +1379,7 @@ impl Footnotes {
                         line: line.clone(),
                         origin: (page.margins.0, y + dy - top),
                         around: around.clone(),
+                        turn: None,
                     });
                     page.note_parts
                         .push(self.parts[note].get(index).copied().unwrap_or(0));
@@ -1996,6 +2061,7 @@ impl Paginator<'_> {
                     line: line.clone(),
                     origin: (x, dy),
                     around: None,
+                    turn: None,
                 })
                 .collect();
             let last = a + k == n;

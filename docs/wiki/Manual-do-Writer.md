@@ -497,7 +497,7 @@ Para árabe, hebraico, persa e outros idiomas escritos da direita para a esquerd
 
 ### Texto vertical, guias fonéticos e marcas de ênfase
 
-Para chinês, japonês e coreano escritos em colunas, ligue *Texto vertical* na aba Documento: as linhas correm de cima para baixo e da direita da página para a esquerda. Para mostrar acima de uma palavra como ela se lê, selecione-a e escolha *Guia fonético* no menu de contexto. O Desk põe sobre a palavra a primeira leitura que sugere, em hiragana, katakana, letras latinas ou zhuyin. Clique em outra ou digite a sua. *Remover guia fonético* a tira. *Marcas de ênfase*, na aba Estilo, põe um ponto, um gergelim ou um círculo junto a cada caractere.
+Para chinês, japonês e coreano escritos em colunas, ligue *Texto vertical* na aba Documento: as linhas correm de cima para baixo e da direita da página para a esquerda. Para mostrar acima de uma palavra como ela se lê, selecione-a e escolha *Guia fonético* no menu de contexto. O Desk põe sobre a palavra a primeira leitura que sugere, em hiragana, katakana, letras latinas ou zhuyin. Clique em outra ou digite a sua. *Remover guia fonético* a tira. Para uma só caixa de texto ou forma, selecione-a e ligue *Texto vertical* na aba Texto. *Marcas de ênfase*, na aba Estilo, põe um ponto, um gergelim ou um círculo junto a cada caractere.
 
 ### Leitor de tela e teclado
 

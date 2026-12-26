@@ -217,7 +217,7 @@ fn object_body_item(placed: &PlacedObject, around: Option<Around>, path: Option<
                 placed
                     .inline
                     .iter()
-                    .filter(|o| o.y + o.height <= y + h + 0.5)
+                    .filter(|o| placed.shows_inline(o))
                     .map(inline),
             );
         }

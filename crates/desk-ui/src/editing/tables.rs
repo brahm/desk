@@ -764,6 +764,7 @@ impl TextEditor {
             y0: y0 + f64::from(first.1),
             x1: x0 + f64::from(right),
             y1: y0 + f64::from(last.1 + last.3),
+            turned: false,
         }])
     }
 

@@ -42,6 +42,9 @@ pub struct ObjectInfo {
     pub rotates: bool,
     /// Whether the height of every selected object follows its text.
     pub grows: bool,
+    /// Whether they are on pages of vertical text, which turn the text of
+    /// their objects too (W071).
+    pub on_vertical_pages: bool,
     /// The measures of the selected objects.
     pub measures: Measures,
 }
@@ -318,6 +321,7 @@ impl TextEditor {
             turns: selected.iter().any(|(o, _)| o.kind.turns()),
             rotates: selected.iter().any(|(o, _)| o.kind.rotates()),
             grows,
+            on_vertical_pages: document.page_setup().turns_text(),
             measures,
             styles,
             object,

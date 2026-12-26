@@ -9,16 +9,16 @@ use std::collections::BTreeMap;
 use desk_layout::{DocumentLayout, PlacedObject};
 use desk_model::{Editor, Frame, Length, NodeId, Object};
 
-/// The height that the text of each box that grows takes, with the height
-/// that the box has.
+/// The height that the text of each box that grows takes, or the width for
+/// vertical text, with the one that the box has.
 pub(super) type Heights = BTreeMap<NodeId, (f32, f32)>;
 
 /// The heights of the boxes that grow with their text on the pages of a
 /// layout, those in groups too.
 pub(super) fn heights(layout: &DocumentLayout) -> Heights {
     fn add(placed: &PlacedObject, heights: &mut Heights) {
-        if let Some(text) = placed.height_of_text() {
-            heights.insert(placed.object.id, (text, placed.height));
+        if let Some(text) = placed.depth_of_text() {
+            heights.insert(placed.object.id, (text, placed.depth()));
         }
         for child in &placed.children {
             add(child, heights);
@@ -59,7 +59,7 @@ pub(super) fn grow(editor: &mut Editor, before: &Heights, layout: &DocumentLayou
             if let Some(mut object) = edit.document().objects().shown(id) {
                 // A new box stays in the middle of where it was put.
                 let new = !before.contains_key(&id);
-                object.frame = with_height(&object, f64::from(height), new);
+                object.frame = with_depth(&object, f64::from(height), new);
                 edit.replace_shown(object)?;
             }
         }
@@ -77,19 +77,41 @@ fn near(a: f32, b: f32) -> bool {
     (a - b).abs() < 0.01
 }
 
-/// The frame of an object with another height: its top left corner stays
-/// where it is on the page, as the object is turned, or its middle does.
-fn with_height(object: &Object, height: f64, from_middle: bool) -> Frame {
-    let mut frame = object.frame;
-    let half = (height - frame.height.to_pt()) / 2.0;
-    let (across, down) = if from_middle {
-        (0.0, 0.0)
+/// The frame of an object with another height, or another width for vertical
+/// text: the corner where its text starts, the top left or the top right,
+/// stays where it is on the page, as the object is turned, or its middle
+/// does.
+fn with_depth(object: &Object, depth: f64, from_middle: bool) -> Frame {
+    let (mut width, mut height) = (object.frame.width.to_pt(), object.frame.height.to_pt());
+    let vertical = object.text_box().is_some_and(|text| text.top_to_bottom);
+    if vertical {
+        width = depth;
     } else {
-        let (sin, cos) = (f64::from(object.rotation) / 100.0).to_radians().sin_cos();
-        (half * sin, half * cos)
+        height = depth;
+    }
+    let corner = match (from_middle, vertical) {
+        (true, _) => (0.0, 0.0),
+        (false, true) => (1.0, -1.0),
+        (false, false) => (-1.0, -1.0),
     };
-    frame.x = frame.x + Length::from_pt(across);
-    frame.y = frame.y + Length::from_pt(down - half);
+    resized(object, width, height, corner)
+}
+
+/// The frame of an object with another size. The point of it that stays
+/// where it is on the page, as the object is turned, goes from -1 at the
+/// left and the top to 1 at the right and the bottom.
+pub(super) fn resized(object: &Object, width: f64, height: f64, stays: (f64, f64)) -> Frame {
+    let mut frame = object.frame;
+    let (dx, dy) = (
+        (width - frame.width.to_pt()) / 2.0,
+        (height - frame.height.to_pt()) / 2.0,
+    );
+    // The middle moves from the point that stays.
+    let (across, down) = (-stays.0 * dx, -stays.1 * dy);
+    let (sin, cos) = (f64::from(object.rotation) / 100.0).to_radians().sin_cos();
+    frame.x = frame.x + Length::from_pt(across * cos + down * sin - dx);
+    frame.y = frame.y + Length::from_pt(down * cos - across * sin - dy);
+    frame.width = Length::from_pt(width);
     frame.height = Length::from_pt(height);
     frame
 }

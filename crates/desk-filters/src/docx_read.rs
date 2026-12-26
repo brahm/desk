@@ -2034,6 +2034,7 @@ impl<'a> Converter<'a> {
                 }
                 .to_owned(),
             );
+            graphic.writing_mode = shape.vertical.then_some(odf::WritingMode::TbRl);
         }
         if custom_geometry {
             graphic.fill = Some("none".to_owned());

@@ -476,13 +476,7 @@ impl crate::area::AccessPlaces for WeakEditor {
         // of the cursor.
         if rects.is_empty() {
             let at = text_nav::caret(&state.layout, selection.anchor)?;
-            rects.push(text_nav::SpanRect {
-                page: at.page,
-                x0: at.x,
-                y0: at.top,
-                x1: at.x,
-                y1: at.bottom,
-            });
+            rects.push(at.span());
         }
         rects
             .iter()
@@ -908,9 +902,11 @@ impl TextEditor {
         let chooser = gtk::EmojiChooser::new();
         chooser.set_parent(area);
         if let Some(caret) = caret
-            && let Some((x, y, w, h)) =
-                self.view
-                    .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))
+            && let Some((x, y, w, h)) = self.view.to_area_rect(
+                caret.page,
+                (caret.x, caret.top),
+                (caret.x + caret.width, caret.bottom),
+            )
         {
             chooser.set_pointing_to(Some(&gdk::Rectangle::new(
                 x as i32, y as i32, w as i32, h as i32,
@@ -1298,10 +1294,11 @@ impl TextEditor {
         let body_only = self.is_page_layout() && self.story().is_none();
         if let Some(caret) = caret.filter(|_| !self.has_selected_objects() && !body_only) {
             self.view.scroll_to(&caret);
-            if let Some((x, y, w, h)) =
-                self.view
-                    .to_area_rect(caret.page, (caret.x, caret.top), (caret.x, caret.bottom))
-            {
+            if let Some((x, y, w, h)) = self.view.to_area_rect(
+                caret.page,
+                (caret.x, caret.top),
+                (caret.x + caret.width, caret.bottom),
+            ) {
                 self.im.set_cursor_location(&gdk::Rectangle::new(
                     x as i32, y as i32, w as i32, h as i32,
                 ));

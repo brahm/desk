@@ -271,6 +271,23 @@ Phonetic Guide (PXV-39, NXVI-64, KXVI-27), as in mockup 414:
   guide away and closes it.
 - AC-70. The guide goes over the text of a page, a sheet and a slide.
 
+Vertical Text (PXV-41, NXVI-63, KXVI-26), as the Text Box group of the mockups
+draws it:
+
+- AC-71. The switch in the Text tab of a text box or a shape runs its text from
+  top to bottom, its lines from the right to the left. Chinese, Japanese and
+  Korean letters stand upright, and Latin letters lie on their side.
+- AC-72. A box as tall as its text stands on its side when the switch goes on,
+  and from then on its width follows the text. Its columns share its height, and
+  linked boxes take the way of the first one.
+- AC-73. The cursor lies across the line. Down and Up go along it, Left goes to
+  the next line and Right to the one before. A click, the selection, the spelling
+  marks and the invisible characters follow the lines.
+- AC-74. AC-71 to AC-73 hold on a page, a sheet and a slide. A PDF has the links
+  where the letters show.
+- AC-75. The files of the three apps keep it so that LibreOffice shows it too, and
+  so do files of Word, for text in one column.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
@@ -278,8 +295,8 @@ Phonetic Guide (PXV-39, NXVI-64, KXVI-27), as in mockup 414:
   paragraphs.
 - The spelling of the text of a cell is B-325 (C4), and its phonetic guide
   B-326 (C4).
-- Vertical Text, which the mockups draw in the Text Box group, is part 8
-  (T148, S080).
+- The pictures of the alignment buttons for vertical text are B-327 (C3), and
+  vertical text of a box in files of iWork is B-328 (C6).
 - The indents of a list on the ruler and the keys of the indent buttons are
   part 9.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -292,12 +309,13 @@ Phonetic Guide (PXV-39, NXVI-64, KXVI-27), as in mockup 414:
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
   to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62
-  and AC-66 to AC-70, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
+  and AC-66 to AC-74, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
-- Tests of the layout for AC-21, in an oval.
+- Tests of the layout for AC-21, in an oval, and of the layout and the drawing
+  for AC-71 and AC-72.
 - A test of the Styles page for AC-54, and of the dialog for AC-63 to AC-65.
-- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52, AC-58
-  and AC-66, and the corpus files of
+- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52, AC-58,
+  AC-66 and AC-75, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
@@ -309,5 +327,6 @@ says it for the Layout tab, D-182 for the columns of a box, D-183
 for a selection with several values, D-184 for text typed over other text,
 D-185 for lists, D-186 for the ready styles and their names, D-192 for the
 quotes of the lists and for what reads as a phone number, D-193 for the
-language to check by and Never Correct, D-194 for the regions of a language, and
-D-195 for the readings of the phonetic guide. A reading on the Mac settles them.
+language to check by and Never Correct, D-194 for the regions of a language,
+D-195 for the readings of the phonetic guide, and D-196 for the frame and the
+thread of a box with vertical text. A reading on the Mac settles them.

@@ -1537,6 +1537,8 @@ impl Reader<'_> {
                 Some("b") => TextAnchor::Bottom,
                 _ => TextAnchor::Top,
             },
+            // Those with the letters of Chinese on their side too.
+            vertical: matches!(body.and_then(|b| b.attr("vert")), Some("eaVert" | "vert")),
             text,
         }
     }

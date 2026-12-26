@@ -45,7 +45,11 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             // own style says the whole look.
             break;
         }
-        chain.push(style.properties.graphic.clone());
+        let mut graphic = style.properties.graphic.clone();
+        // LibreOffice Draw and Impress say it with the paragraphs alone.
+        let of_text = style.properties.paragraph.writing_mode;
+        graphic.writing_mode = graphic.writing_mode.or(of_text);
+        chain.push(graphic);
         next.clone_from(&style.parent);
     }
     let mut out = odf::GraphicProperties::default();
@@ -113,7 +117,9 @@ fn graphic(source: &Source<'_>, name: Option<&str>) -> odf::GraphicProperties {
             vertical_pos,
             vertical_rel,
             textarea_vertical_align,
+            writing_mode,
             auto_grow_height,
+            auto_grow_width,
             columns
         );
     }
@@ -1859,7 +1865,13 @@ fn import_one(
             _ => VerticalAlignment::Top,
         };
         // Not a placeholder, which keeps the size that its layout has.
-        text.grows = g.auto_grow_height == Some(true) && object.placeholder.is_none();
+        text.top_to_bottom = g.writing_mode == Some(odf::WritingMode::TbRl);
+        let grows = if text.top_to_bottom {
+            g.auto_grow_width
+        } else {
+            g.auto_grow_height
+        };
+        text.grows = grows == Some(true) && object.placeholder.is_none();
     }
     let (mut x, mut y, w, h, rotation) = placement(object);
     let anchor_type = object.anchor.as_deref().unwrap_or("paragraph");
@@ -2051,6 +2063,7 @@ fn import_one(
             Some("bottom") => VerticalAlignment::Bottom,
             _ => VerticalAlignment::Middle,
         };
+        text.top_to_bottom = g.writing_mode == Some(odf::WritingMode::TbRl);
         built.text = Some(text);
     }
     // Of the width of its text, which its inset and its stroke say.
@@ -3459,7 +3472,12 @@ impl Exporter<'_> {
                     VerticalAlignment::Bottom => Some("bottom".into()),
                 };
                 g.columns = crate::sections::odf_columns(&text.columns, object.text_width());
-                g.auto_grow_height = text.grows.then_some(true);
+                if text.top_to_bottom {
+                    g.auto_grow_width = text.grows.then_some(true);
+                } else {
+                    g.auto_grow_height = text.grows.then_some(true);
+                }
+                g.writing_mode = text.top_to_bottom.then_some(odf::WritingMode::TbRl);
                 odf::DrawKind::TextBox {
                     paragraphs: {
                         let mut track = super::Track::new(self.document);
@@ -3529,6 +3547,7 @@ impl Exporter<'_> {
                 .into(),
             );
             g.columns = crate::sections::odf_columns(&inside.columns, object.text_width());
+            g.writing_mode = inside.top_to_bottom.then_some(odf::WritingMode::TbRl);
             let mut track = super::Track::new(self.document);
             text = self.story(&inside.paragraphs, &mut track);
         }
@@ -3549,6 +3568,11 @@ impl Exporter<'_> {
             parent,
             None,
             odf::Properties {
+                // Where LibreOffice reads the way of the lines.
+                paragraph: odf::ParagraphProperties {
+                    writing_mode: g.writing_mode,
+                    ..Default::default()
+                },
                 graphic: g,
                 ..Default::default()
             },

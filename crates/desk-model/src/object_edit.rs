@@ -606,7 +606,8 @@ impl Edit {
 
     /// Links a text box after the last of the boxes linked from another,
     /// so that the text that does not fit goes on in it (OBJ-13). Its own
-    /// text is added at the end of theirs.
+    /// text is added at the end of theirs, and its lines run as those of
+    /// the first (D-196).
     pub fn link_text_box(&mut self, from: NodeId, to: NodeId) -> Result<(), ModelError> {
         let head = self.document().text_box_head(from);
         let chain = self.document().text_box_chain(head);
@@ -614,6 +615,8 @@ impl Edit {
             return Ok(());
         }
         let last = *chain.last().unwrap_or(&head);
+        let first = self.object(head)?.text_box();
+        let top_to_bottom = first.is_some_and(|text| text.top_to_bottom);
         let mut moved = self.object(to)?.clone();
         let ObjectKind::TextBox(added) = &mut moved.kind else {
             return Ok(());
@@ -631,6 +634,7 @@ impl Edit {
             .unwrap_or_else(|| self.document().styles().default_paragraph());
         added.paragraphs =
             std::sync::Arc::from([crate::text::Paragraph::new(self.new_id(), style)]);
+        added.top_to_bottom = top_to_bottom;
         self.replace_object(moved)?;
         if !text.is_empty() {
             let mut first = self.object(head)?.clone();
@@ -1993,9 +1997,22 @@ mod tests {
             })
             .collect();
         let [a, b, c] = boxes[..] else { unreachable!() };
+        editor
+            .edit("Vertical Text", |e| {
+                let mut first = e.object(a)?.clone();
+                first.text_box_mut().unwrap().top_to_bottom = true;
+                e.replace_object(first)
+            })
+            .unwrap();
         editor.edit("Link", |e| e.link_text_box(a, b)).unwrap();
         editor.edit("Link", |e| e.link_text_box(b, c)).unwrap();
         let document = editor.document();
+        // The lines of all run as those of the first.
+        let object = |id| document.objects().get(id).unwrap();
+        assert!([a, b, c].map(object).iter().all(|o| {
+            let text = o.text_box().unwrap();
+            text.top_to_bottom
+        }));
         assert_eq!(document.text_box_chain(a), vec![a, b, c]);
         assert_eq!(document.text_box_head(c), a);
         // The text of b went to the end of that of a.

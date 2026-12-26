@@ -267,6 +267,7 @@ fn text_lines_in(
                 origin: (0.0, y - first_top),
                 line,
                 around: None,
+                turn: None,
             });
         }
         y = bottom;
@@ -289,6 +290,7 @@ pub(crate) fn shift(lines: &mut [PlacedLine], dx: f32, dy: f32) {
     for l in lines {
         l.origin.0 += dx;
         l.origin.1 += dy;
+        l.turn = l.turn.map(|turn| turn.moved(dx, dy));
     }
 }
 

@@ -128,6 +128,48 @@ impl TextEditor {
         self.set_edited_box("Inset", |text| text.inset = inset);
     }
 
+    /// Sets the lines of the text of the selected boxes and shapes, and of
+    /// the boxes linked with them, from top to bottom or across (PXV-41). A
+    /// box as tall as its text stands on its side, for its lines to keep
+    /// their length (D-196).
+    pub fn set_vertical_text(&self, on: bool) {
+        let (ids, growing) = {
+            let state = self.state.borrow();
+            let document = state.editor.document();
+            let mut ids = Vec::new();
+            for &id in &state.objects {
+                for id in document.text_box_chain(document.text_box_head(id)) {
+                    if !ids.contains(&id) {
+                        ids.push(id);
+                    }
+                }
+            }
+            let growing = ids.iter().filter(|id| {
+                let object = document.objects().shown(**id);
+                object.is_some_and(|object| document.grows(&object))
+            });
+            let growing: Vec<NodeId> = growing.copied().collect();
+            (ids, growing)
+        };
+        self.change_objects("Vertical Text", &ids, |object, _| {
+            if object.text_box().is_some_and(|text| text.top_to_bottom) == on {
+                return;
+            }
+            if let Some(text) = text_of(object) {
+                text.top_to_bottom = on;
+                if growing.contains(&object.id) {
+                    let (width, height) = (object.frame.width, object.frame.height);
+                    object.frame = super::growing::resized(
+                        object,
+                        height.to_pt(),
+                        width.to_pt(),
+                        (-1.0, -1.0),
+                    );
+                }
+            }
+        });
+    }
+
     /// Gives the text a number of columns with the gap that it has: the
     /// text of the selected objects or of the box being edited, or the
     /// layout at the cursor.

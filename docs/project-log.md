@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Suggest readings in the phonetic guide (T148) (#629)
+
+##### What this changes
+
+The phonetic guide opens in a popover beside the text selected, as its approved mockup shows, in the three apps. It was a dialog with an empty field, found only in Search Commands.
+
+- The popover suggests how the text reads: in hiragana, katakana, Latin letters and zhuyin, and in pinyin for Chinese. The first suggestion goes over the text at once.
+- A click takes another suggestion, and the field takes a text of one's own.
+- Remove Phonetic Guide has a button there. All that the popover does is one step to undo.
+- The command is in the context menu of the text.
+
+Desk carries two files of readings, of about 1 MB in all. One has 150,000 words of Japanese from UniDic, under the BSD licence. The other has 27,166 Chinese characters from the CLDR, under the Unicode License. A script in the repository makes them again.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- T148 and S080 start: vertical text in a box is the part of them still to come.
+- Eleven rows of the surveys of Pages, Numbers and Keynote now have the popover, three of them without the text of cells.
+- D-195 and B-326 are new.
+
+##### Decisions assumed
+
+D-195: the order of the readings, and pinyin or zhuyin first for a text in Chinese. A word is read by the longest words of the dictionary, so a reading may need a correction by hand. A word of another alphabet has no suggestion. No reading shows what Pages suggests for several words, nor its order for a text in Chinese.
+
+##### How it was tested
+
+- A test opens the popover on a page, a sheet and a slide, takes suggestions, types one, removes it and undoes each step.
+- Tests check readings of Japanese, Chinese and Latin words, and that every reading of the file of Mandarin has its zhuyin.
+- The popover was compared on screen with its mockup.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. The files of readings come from the repository, never from a document. They are unpacked the first time that the popover needs them.
+
+##### Left undone
+
+The phonetic guide over the text of a cell moves from phase C3 to C4 (B-326), with the rest of the looks of that text.
+
+##### Records updated
+
+The inventory, the surveys, the shared functions, the backlog, the specification, the decisions and the two manuals.
+
 #### Bring Language and Region to its mockup (T149) (#628)
 
 ##### What this changes
