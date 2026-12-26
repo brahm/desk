@@ -252,6 +252,7 @@ const MENU_PARTS: &[&str] = &[
     "placing_menu",
     "mask_menu",
     "fill_guesses",
+    "fill_correction",
     "fill_hyphenation",
     "spelling_items",
     "hyphenation_item",

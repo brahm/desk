@@ -163,8 +163,8 @@ S202	3.13 Presenting	Links on text and objects (in both)	Different	16.0, plus wh
 S158	3.14 Review and writing tools	Comments	Different	15.4	D-001	In	Done	-	C3	Comments on an object, a cell, the text of a box and the slide itself, kept in ODP. On the presenter display: S4 (S149). In print: S5 (S166)
 S159	3.14 Review and writing tools	Author name and color	Only 15	15.4	D-001	In	Done	-	C3	The author of Preferences, and View > Author Color, kept in ODP (B-169)
 S160	3.14 Review and writing tools	Review highlight	Only 15	15.4	D-001	In	Done	-	C3	Highlight in Search Commands, on the text of a box or a shape (B-169, D-151)
-S161	3.14 Review and writing tools	Spelling and grammar	Equal	Equal in both	-	In	Started	the window changes (D-008)	C3	Spelling of Writer
-S162	3.14 Review and writing tools	Autocorrection	Different	15.4	D-001	In	Started	the window changes (D-008)	C3	Autocorrection of Writer, with fractions and the quote style
+S161	3.14 Review and writing tools	Spelling and grammar	Equal	Equal in both	-	In	Done	the window changes (D-008)	C3	Spelling of Writer, as a page of the sidebar
+S162	3.14 Review and writing tools	Autocorrection	Different	15.4	D-001	In	Done	the window changes (D-008)	C3	Autocorrection of Writer, with fractions, the quote style and Change Back to
 S163	3.14 Review and writing tools	Find and replace	Different	15.4	D-001	In	Done	-	C3	Live search bar of Writer
 S164	3.14 Review and writing tools	Dictionary 🌐 (in 15, partial)	Equal	Equal in both	-	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictionary (online part)
 S165	3.14 Review and writing tools	Writing Tools 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Writing Tools

@@ -229,11 +229,29 @@ writer/14, tables/19 and slides/14):
   it away. A link there already keeps its look.
 - AC-58. The link of a file of LibreOffice keeps its character style.
 
+Spelling and Grammar (T177, S161), as in mockup 417:
+
+- AC-59. Spelling and Grammar is a page of the sidebar in the three apps. It shows
+  the mistake selected, or the next one, with what is wrong, the correction in a
+  field, the guesses with a mark on the one chosen, and Change, Find Next, Guess,
+  Ignore, Learn and Forget. Guess lists the guesses for the word in the field.
+- AC-60. Language has Automatic and the dictionaries of the system. A language
+  chosen there checks every text, and the marks in the document follow it. Check
+  Grammar is the setting Check Grammar While Typing.
+- AC-61. The page finds and changes the words of a page, a sheet and a slide.
+
+Corrections of typing (S162), as in mockup 415:
+
+- AC-62. The context menu of a word that typing corrected starts with Change Back
+  to and Never Correct, each with what was typed. The first puts it back, in one
+  step to undo. The second puts it back and learns the word.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
   its fonts, styles, fills and spacing, and B-323 (C4) the layout of its
   paragraphs.
+- The spelling of the text of a cell is B-325 (C4).
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
 - The indents of a list on the ruler and the keys of the indent buttons are
@@ -247,7 +265,7 @@ writer/14, tables/19 and slides/14):
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39, AC-42 to AC-53 and AC-55 to AC-57, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62, and on a page for AC-12, AC-17, AC-18 and AC-29 to
   AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
@@ -263,5 +281,5 @@ an indent goes, and the measure that another kind of spacing starts with. D-181
 says it for the Layout tab, D-182 for the columns of a box, D-183
 for a selection with several values, D-184 for text typed over other text,
 D-185 for lists, D-186 for the ready styles and their names, and D-192 for the
-quotes of the lists and for what reads as a phone number. A reading on
-the Mac settles them.
+quotes of the lists and for what reads as a phone number, and D-193 for the
+language to check by and Never Correct. A reading on the Mac settles them.

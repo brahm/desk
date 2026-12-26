@@ -113,7 +113,7 @@ mod shape_pane;
 mod shape_popover;
 pub mod shortcuts;
 mod spelling;
-mod spelling_window;
+mod spelling_page;
 mod style_looks;
 mod styles_drawer;
 mod styles_popover;
@@ -827,6 +827,7 @@ fn load_css() {
          .desk-fill { padding: 3px; min-width: 0; min-height: 0; }\n\
          .desk-shapes { background: none; }\n\
          .desk-shapes > row { padding: 0; background: none; }\n\
+         .desk-guesses > row:selected { background: none; color: inherit; }\n\
          .desk-osd-pill { border-radius: 999px; padding: 2px 6px; }\n\
          .desk-object-bar { border-radius: 12px; padding: 6px 10px; }\n\
          .desk-histogram { border-radius: 8px; \

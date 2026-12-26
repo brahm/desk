@@ -53,7 +53,7 @@ impl Mistake {
         }
     }
 
-    /// What is wrong, as the Spelling and Grammar window says it.
+    /// What is wrong, as the Spelling and Grammar page says it.
     pub fn description(&self) -> String {
         match &self.kind {
             MistakeKind::Spelling { .. } => tr("Not in the dictionary"),
@@ -113,6 +113,10 @@ fn with_words<T>(f: impl FnOnce(&mut Words) -> T) -> T {
 }
 
 fn save(learned: &BTreeSet<String>) {
+    // A test leaves the words of the user as they are.
+    if cfg!(test) {
+        return;
+    }
     let path = path();
     if let Some(dir) = path.parent() {
         let _ = std::fs::create_dir_all(dir);
@@ -186,9 +190,29 @@ pub fn default_language() -> String {
     LANGUAGE.with(Clone::clone)
 }
 
-/// The language of each run of a paragraph, by its byte range; text in no
-/// language takes the language of the interface.
-fn languages(styles: &Styles, paragraph: &Paragraph) -> Vec<(Range<usize>, String)> {
+/// The language that the user chose to check every text by, while the system
+/// has its dictionary (PS-2025); none checks each text in its own.
+fn chosen_language() -> Option<String> {
+    let chosen = crate::preferences::spelling_language()?;
+    desk_lang::speller(&chosen).map(|_| chosen)
+}
+
+/// The language that a word of no text is checked in.
+pub fn language_now() -> String {
+    chosen_language().unwrap_or_else(default_language)
+}
+
+/// The language of each run of a paragraph, by its byte range: the one
+/// chosen for every text, or that of the run. Text in no language takes the
+/// language of the interface.
+fn languages(
+    styles: &Styles,
+    paragraph: &Paragraph,
+    chosen: Option<&str>,
+) -> Vec<(Range<usize>, String)> {
+    if let Some(chosen) = chosen {
+        return vec![(0..paragraph.len(), chosen.to_owned())];
+    }
     let mut start = 0;
     paragraph
         .runs()
@@ -238,10 +262,11 @@ pub fn mistakes(
         return Vec::new();
     }
     let text = paragraph.text();
-    let languages = languages(styles, paragraph);
+    let chosen = chosen_language();
+    let languages = languages(styles, paragraph, chosen.as_deref());
     let key = {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
-        (&text, &languages, spelling, proofreading).hash(&mut hasher);
+        (&text, &languages, &chosen, spelling, proofreading).hash(&mut hasher);
         hasher.finish()
     };
     if let Some(found) = with_words(|w| w.cache.get(&key).cloned()) {
@@ -263,7 +288,7 @@ pub fn mistakes(
             }
             if let Some(speller) = desk_lang::speller(language)
                 && !speller.check(word)
-                && !in_other_language(language, word)
+                && (chosen.is_some() || !in_other_language(language, word))
             {
                 out.push(Mistake {
                     range,

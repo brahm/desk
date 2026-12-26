@@ -274,7 +274,9 @@ Press <kbd>Ctrl</kbd>+<kbd>F</kbd> to find text: the matches light up as you typ
 
 ### Spelling and grammar
 
-Misspelled words are underlined as you type, in the language of the text. Right-click one to choose a correction, learn the word or ignore it, or press <kbd>Ctrl</kbd>+<kbd>;</kbd> to go to the next one. *Spelling and Grammar* (<kbd>Ctrl</kbd>+<kbd>:</kbd>) checks the grammar too. The menu of a word also looks it up in the dictionary.
+Misspelled words are underlined as you type, in the language of the text. Right-click one to choose a correction, learn the word or ignore it, or press <kbd>Ctrl</kbd>+<kbd>;</kbd> to go to the next one. *Spelling and Grammar* (<kbd>Ctrl</kbd>+<kbd>:</kbd>) is a page of the sidebar. It shows each mistake with guesses for it, and *Guess* finds more for the word in the field. *Language* chooses the dictionary for every text, and *Check Grammar* marks the grammar too. The menu of a word also looks it up in the dictionary.
+
+Right-click a word that Desk corrected to put back what you typed, or to never correct it again.
 
 ### Hyphenation
 

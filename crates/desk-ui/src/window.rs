@@ -67,6 +67,8 @@ const INSPECTOR_WIDTH: f64 = 332.0;
 const STYLES_WIDTH: f64 = 220.0;
 /// The width of the sidebar while it shows the search results (TXT-13).
 const SEARCH_WIDTH: f64 = 260.0;
+/// The width of the sidebar while it shows Spelling and Grammar.
+const SPELLING_WIDTH: f64 = 232.0;
 /// The widths below which the window changes, in pixels (GNM-01): the
 /// navigation sidebar covers the pages, and the Inspector covers them
 /// too. Desk asks for a screen of 1280 × 720 at least, and a window can
@@ -155,11 +157,8 @@ pub struct DocumentWindow {
     nav_split: adw::OverlaySplitView,
     /// Whether the navigation sidebar showed before full screen hid it.
     nav_before_fullscreen: Cell<bool>,
-    /// The pages of the right sidebar: the Inspector and Spelling and
-    /// Grammar, one at a time.
-    side: gtk::Stack,
-    /// Spelling and Grammar, made when first shown.
-    spelling: std::cell::OnceCell<Rc<crate::spelling_window::SpellingWindow>>,
+    /// The Spelling and Grammar page of the sidebar.
+    spelling: Rc<crate::spelling_page::SpellingPage>,
     /// Media in the header bar, whose popover holds the Media Browser
     /// (INT-14).
     media_button: gtk::MenuButton,
@@ -375,7 +374,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 124] = [
+const DOCUMENT_ACTIONS: [&str; 126] = [
     "outline",
     "screen-view",
     "text-size",
@@ -496,6 +495,8 @@ const DOCUMENT_ACTIONS: [&str; 124] = [
     "check-spelling",
     "spelling",
     "correct-spelling",
+    "change-back",
+    "never-correct",
     "ignore-spelling",
     "learn-spelling",
     "never-hyphenate",
@@ -843,7 +844,8 @@ impl DocumentWindow {
         // The header of the sidebar has its content switcher alone: Add
         // Page and Add Slide are in the header bar (D-066).
         let nav = NavSidebar::new(None);
-        let pages = if let Some(area) = &area {
+        let spelling = crate::spelling_page::SpellingPage::new(editor_of());
+        let mut pages = if let Some(area) = &area {
             area.sidebar_pages(
                 comments.widget().upcast_ref(),
                 search_sidebar.widget().upcast_ref(),
@@ -853,6 +855,13 @@ impl DocumentWindow {
         } else {
             words_pages(&thumbnails, &contents, &drawer, &comments, &search_sidebar)
         };
+        pages.push(SidebarPage {
+            name: "spelling",
+            action: "spelling",
+            title: tr("Spelling and Grammar"),
+            width: SPELLING_WIDTH,
+            child: spelling.widget().clone().upcast(),
+        });
         let mut nav_pages = Vec::new();
         for page in pages {
             nav.add_page(page.name, &page.title, page.width, &page.child);
@@ -884,10 +893,6 @@ impl DocumentWindow {
             }
             inspector.keep_levels(profile.levels);
         }
-        let side = gtk::Stack::builder()
-            .transition_type(gtk::StackTransitionType::Crossfade)
-            .build();
-        side.add_named(inspector.widget(), Some("inspector"));
         // The Inspector is a utility pane of a fixed width at the end.
         // The zoom and the count float over the document (GNM-13).
         let document_overlay = gtk::Overlay::builder().child(&stack).build();
@@ -906,7 +911,7 @@ impl DocumentWindow {
         // In a window narrower than the Inspector, it scrolls sideways
         // (HEADER_TINY), so that the window can still reach 360 px.
         let side_scroller = gtk::ScrolledWindow::builder()
-            .child(&side)
+            .child(inspector.widget())
             .hscrollbar_policy(gtk::PolicyType::Never)
             .vscrollbar_policy(gtk::PolicyType::Never)
             .build();
@@ -1026,8 +1031,7 @@ impl DocumentWindow {
             nav,
             nav_split,
             nav_before_fullscreen: Cell::new(false),
-            side,
-            spelling: std::cell::OnceCell::new(),
+            spelling,
             media_button: parts.media_button,
             table_button: parts.table_button,
             chart_button: parts.chart_button,
@@ -1933,6 +1937,7 @@ impl DocumentWindow {
                 "contents" => self.contents.set_shown(on),
                 "comments" => self.comments.set_shown(on),
                 "styles" => self.show_format(),
+                "spelling" if on => self.spelling.present(),
                 "topics" => {
                     if let Some(slides) = &self.slides {
                         slides.topics.set_shown(on);
@@ -4858,53 +4863,30 @@ impl DocumentWindow {
     }
 
     /// Gives the right sidebar the width of the level and the tabs of the
-    /// Inspector, or the narrowest below 720 px and while it shows another
-    /// page, such as Spelling. Libadwaita never gives the sidebar less
-    /// than its minimum, so a language whose titles do not fit widens the
-    /// pane past this width instead of cutting them (D-080, B-232).
+    /// Inspector, or the narrowest below 720 px. Libadwaita never gives the
+    /// sidebar less than its minimum, so a language whose titles do not fit
+    /// widens the pane past this width instead of cutting them (D-080, B-232).
     fn fit_side(&self) {
-        let inspector = self.side.visible_child_name().as_deref() == Some("inspector");
-        let width = if inspector && !self.nav_split.is_collapsed() {
-            f64::from(self.inspector.width())
-        } else {
+        let width = if self.nav_split.is_collapsed() {
             INSPECTOR_WIDTH
+        } else {
+            f64::from(self.inspector.width())
         };
         self.split.set_min_sidebar_width(width);
         self.split.set_max_sidebar_width(width);
     }
 
-    /// Shows `page` in the right sidebar, or hides the sidebar if it shows
-    /// that page and `on` is false. Spelling is made the first time it is
-    /// asked for.
-    fn show_side(self: &Rc<Self>, page: &str, on: bool) {
-        if page == "spelling" && self.side.child_by_name(page).is_none() {
-            let cell = self.editor.clone();
-            let spelling = self
-                .spelling
-                .get_or_init(|| {
-                    crate::spelling_window::SpellingWindow::new(Rc::new(move || {
-                        cell.borrow().clone()
-                    }))
-                })
-                .clone();
-            self.side.add_named(spelling.widget(), Some("spelling"));
-        }
-        if on {
-            self.side.set_visible_child_name(page);
-            self.split.set_show_sidebar(true);
-        } else if self.side.visible_child_name().as_deref() == Some(page) {
-            self.split.set_show_sidebar(false);
-        }
+    /// Shows the Inspector in the right sidebar, or hides it.
+    fn show_side(&self, on: bool) {
+        self.split.set_show_sidebar(on);
         self.fit_side();
         self.sync_side();
     }
 
-    /// Puts the states of the toggles of the right sidebar in step with
-    /// what it shows.
+    /// Puts the state of the toggle of the right sidebar in step with what
+    /// it shows.
     fn sync_side(&self) {
-        let shown = self.split.shows_sidebar();
-        let page = self.side.visible_child_name();
-        let on = shown && page.as_deref() == Some("inspector");
+        let on = self.split.shows_sidebar();
         formatting::set_state(&self.actions, "inspector", on.to_variant());
         self.sync_inspector_tabs();
         // Update of the paragraph style is worked out only while the
@@ -4917,9 +4899,7 @@ impl DocumentWindow {
     /// Turns the next and the previous tab of the Inspector on while it
     /// shows a level with more than one, as Pages does (PS-1313).
     fn sync_inspector_tabs(&self) {
-        let on = self.split.shows_sidebar()
-            && self.side.visible_child_name().as_deref() == Some("inspector")
-            && self.inspector.has_other_tabs();
+        let on = self.split.shows_sidebar() && self.inspector.has_other_tabs();
         for action in ["next-inspector-tab", "previous-inspector-tab"] {
             self.enable(action, on);
         }
@@ -5538,16 +5518,10 @@ impl DocumentWindow {
 
     /// Spelling and proofreading (TXT-10, TXT-11).
     fn add_spelling_actions(self: &Rc<Self>) {
-        let simple: [(&str, WindowAction); 4] = [
+        let simple: [(&str, WindowAction); 3] = [
             ("check-spelling", |this| {
                 if let Some(editor) = this.editor() {
                     editor.next_mistake(true, preferences::get().proofread);
-                }
-            }),
-            ("spelling", |this| {
-                this.show_side("spelling", true);
-                if let Some(spelling) = this.spelling.get() {
-                    spelling.present();
                 }
             }),
             ("ignore-spelling", |this| {
@@ -5593,6 +5567,19 @@ impl DocumentWindow {
                             settings.never_hyphenate.remove(&word);
                         }
                     });
+                }
+            });
+            self.actions.add_action(&action);
+        }
+        for (name, never) in [("change-back", false), ("never-correct", true)] {
+            let action = gio::SimpleAction::new(name, Some(glib::VariantTy::STRING));
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, parameter| {
+                if let (Some(editor), Some(typed)) = (
+                    weak.upgrade().and_then(|this| this.editor()),
+                    parameter.and_then(|p| p.get::<String>()),
+                ) {
+                    editor.change_back(&typed, never);
                 }
             });
             self.actions.add_action(&action);
@@ -5665,7 +5652,11 @@ impl DocumentWindow {
                 editor.select_field_at(x, y);
             }
             let mistake = editor.as_ref().and_then(|e| e.mistake_at(x, y));
-            this.open_context_menu(mistake, (x, y));
+            let corrected = editor
+                .as_ref()
+                .filter(|_| mistake.is_none())
+                .and_then(|e| e.correction_at(x, y));
+            this.open_context_menu(mistake, corrected, (x, y));
         });
         self.view.area().add_controller(click);
 
@@ -5710,7 +5701,11 @@ impl DocumentWindow {
                 .or_else(|| this.selection_in_sight())
                 .filter(|&(x, y)| (0.0..=width).contains(&x) && (0.0..=height).contains(&y))
                 .unwrap_or_else(|| this.view.middle_in_sight());
-            this.open_context_menu(mistake, at);
+            let corrected = editor
+                .as_ref()
+                .filter(|_| mistake.is_none())
+                .and_then(TextEditor::correction_here);
+            this.open_context_menu(mistake, corrected, at);
             glib::Propagation::Stop
         });
         self.view.area().add_controller(keys);
@@ -5741,6 +5736,7 @@ impl DocumentWindow {
     fn open_context_menu(
         &self,
         mistake: Option<(crate::spelling::Mistake, String)>,
+        corrected: Option<String>,
         (x, y): (f64, f64),
     ) {
         let Some(popover) = self.context_popover.borrow().clone() else {
@@ -5760,6 +5756,7 @@ impl DocumentWindow {
                     state.link,
                 );
                 fill_guesses(&menu.guesses, mistake);
+                fill_correction(&menu.guesses, corrected.as_deref());
                 fill_hyphenation(&menu.hyphenation, editor.as_ref());
                 fill_change(&menu.change, editor.as_ref());
                 if let Some(window) = window_of(self.view.area()) {
@@ -6389,6 +6386,23 @@ fn fill_guesses(menu: &gio::Menu, found: Option<(crate::spelling::Mistake, Strin
         for item in spelling_items() {
             menu.append_item(&item);
         }
+    }
+}
+
+/// Fills the section of the context menu with what a word that Desk
+/// corrected offers (PS-1066): the text typed again, and never correcting
+/// it.
+fn fill_correction(menu: &gio::Menu, typed: Option<&str>) {
+    let Some(typed) = typed else { return };
+    for (action, label) in [
+        ("win.change-back", tr("Change Back to “{word}”")),
+        ("win.never-correct", tr("Never Correct “{word}”")),
+    ] {
+        // Underscores would be mnemonics.
+        let label = label.replace("{word}", &typed.replace('_', "__"));
+        let item = gio::MenuItem::new(Some(&label), None);
+        item.set_action_and_target_value(Some(action), Some(&typed.to_variant()));
+        menu.append_item(&item);
     }
 }
 

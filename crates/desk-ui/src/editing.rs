@@ -269,6 +269,8 @@ struct State {
     /// The text that Check Spelling was limited to, by selecting it
     /// first (TXT-10), while it goes through it.
     spelling_scope: Option<(Spot, Spot)>,
+    /// The words that typing corrected, the last at the end.
+    corrected: Vec<spelling::Corrected>,
     /// More selected ranges, which Select All Uses adds (STY-09). Changes
     /// of formatting apply to them too; moving the cursor drops them.
     others: Vec<Selection>,
@@ -585,6 +587,7 @@ impl TextEditor {
                 changed_thread: None,
                 access: AccessText::default(),
                 spelling_scope: None,
+                corrected: Vec::new(),
                 others: Vec::new(),
                 adding: false,
                 squiggle_skip: None,

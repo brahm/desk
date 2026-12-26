@@ -563,7 +563,7 @@ def main():
         check("Replace All replaces the matches", True)
         press("Escape")
 
-        # Ctrl+: shows Spelling and Grammar beside the pages (TXT-10).
+        # Ctrl+: shows Spelling and Grammar in the sidebar (TXT-10).
         subprocess.run(
             ["xdotool", "search", "--sync", "--name", "Letter.odt", "windowfocus", "--sync"],
             check=True,
@@ -580,21 +580,20 @@ def main():
                 (
                     n
                     for n in walk(app)
-                    if n.get_role() == Atspi.Role.CHECK_BOX
+                    if n.get_role() == Atspi.Role.SWITCH
                     and n.get_name() == "Check Grammar"
                     and showing(n)
                 ),
                 None,
             ),
         )
-        # A check button of GTK has no action through AT-SPI: it is clicked.
         if not grammar.get_state_set().contains(Atspi.StateType.CHECKED):
             click_node(grammar, "Letter.odt")
         wait_for(
             "Check Grammar on",
             lambda: grammar.get_state_set().contains(Atspi.StateType.CHECKED),
         )
-        # The click gave the check button the keyboard: the document
+        # The click gave the switch the keyboard: the document
         # takes it back with a click of its own.
         click_node(document, "Letter.odt")
         wait_for(

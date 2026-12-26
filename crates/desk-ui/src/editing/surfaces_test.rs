@@ -3734,6 +3734,18 @@ fn s162_typed_words_are_corrected_on_every_surface() {
                     crate::preferences::with_changed(change, || typed_parts(editor, id, text));
                 parts.into_iter().map(|part| part.0).collect::<String>()
             };
+            // Correct Spelling Automatically, with the one suggestion that
+            // the dictionary has.
+            if desk_lang::speller("en-US").is_some() {
+                let change = |p: &mut crate::preferences::Preferences| {
+                    p.accept_single_suggestion = true;
+                    p.spelling_language = Some("en-US".into());
+                };
+                let parts = crate::preferences::with_changed(change, || {
+                    typed_parts(editor, id, "We acheive ")
+                });
+                assert_eq!(parts[0].0, "We achieve ", "on a {surface}");
+            }
             for (text, corrected) in [
                 ("\"A\" 'b' ", "“A” ‘b’ "),
                 ("One--two ", "One—two "),
@@ -3745,6 +3757,92 @@ fn s162_typed_words_are_corrected_on_every_surface() {
                 assert_eq!(typed(true, text), corrected, "on a {surface}");
                 assert_eq!(typed(false, text), text, "on a {surface}");
             }
+        });
+    });
+}
+
+/// PS-1066: the word that Desk corrected offers what was typed, and Never
+/// Correct leaves the word from then on.
+#[test]
+fn s162_a_correction_goes_back_to_what_was_typed_on_every_surface() {
+    crate::with_gtk(|| {
+        with_words("a", |editor, surface, id| {
+            let typed = |text: &str| {
+                let change = |p: &mut crate::preferences::Preferences| {
+                    p.autocorrect.capitalization = true;
+                    p.autocorrect.replace = true;
+                };
+                crate::preferences::with_changed(change, || typed_parts(editor, id, text));
+            };
+            let words = || {
+                let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+                paragraphs[0].text()
+            };
+            typed("Desk (c) one ");
+            assert_eq!(words(), "Desk © one ", "on a {surface}");
+            pick(editor, (0, 1), (0, 1));
+            assert_eq!(editor.correction_here(), None, "on a {surface}");
+            // What is selected around the word stays selected.
+            pick(editor, (0, 5), (0, 11));
+            assert_eq!(editor.correction_here(), None, "on a {surface}");
+            pick(editor, (0, 6), (0, 6));
+            assert_eq!(editor.correction_here().as_deref(), Some("(c)"));
+            editor.change_back("(c)", false);
+            assert_eq!(words(), "Desk (c) one ", "on a {surface}");
+            pick(editor, (0, 6), (0, 6));
+            assert_eq!(editor.correction_here(), None, "on a {surface}");
+            editor.undo();
+            assert_eq!(words(), "Desk © one ", "on a {surface}");
+
+            typed("one. two (c) ");
+            assert_eq!(words(), "One. Two © ", "on a {surface}");
+            pick(editor, (0, 7), (0, 7));
+            assert_eq!(editor.correction_here().as_deref(), Some("two"));
+            editor.change_back("two", true);
+            assert_eq!(words(), "One. two © ", "on a {surface}");
+            typed("one. two ");
+            assert_eq!(words(), "One. two ", "on a {surface}");
+            crate::spelling::forget("two");
+        });
+    });
+}
+
+/// S161 and PS-2025: the page finds the mistakes of the words of an object,
+/// changes them, and checks them by the language chosen.
+#[test]
+fn s161_the_spelling_page_corrects_the_words_of_every_surface() {
+    let installed = |tag: &str| desk_lang::speller(tag).is_some();
+    if !installed("en-US") || !installed("pt-BR") {
+        return;
+    }
+    crate::with_gtk(|| {
+        with_words("a", |editor, surface, id| {
+            let words = || {
+                let paragraphs = editor.document().story_paragraphs(Story::TextBox(id));
+                paragraphs[0].text()
+            };
+            let english = |p: &mut crate::preferences::Preferences| {
+                p.spelling_language = Some("en-US".into());
+            };
+            crate::preferences::with_changed(english, || {
+                editor.replace_selection("Paste", "We acheive a janela");
+                let own = editor.clone();
+                let page =
+                    crate::spelling_page::SpellingPage::new(Rc::new(move || Some(own.clone())));
+                page.present();
+                assert_eq!(page.word(), "achieve", "on a {surface}");
+                page.press("Change");
+                assert_eq!(words(), "We achieve a janela", "on a {surface}");
+                assert!(page.says("janela"), "on a {surface}");
+            });
+            let portuguese = |p: &mut crate::preferences::Preferences| {
+                p.spelling_language = Some("pt-BR".into());
+            };
+            crate::preferences::with_changed(portuguese, || {
+                editor.select_all();
+                let (mistake, text) = editor.next_mistake(true, false).unwrap();
+                assert_eq!(&text[mistake.range], "We", "on a {surface}");
+            });
         });
     });
 }

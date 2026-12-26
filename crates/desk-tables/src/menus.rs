@@ -31,6 +31,7 @@ pub(crate) fn view_section() -> gio::Menu {
     panes.append_item(&PROFILE.item("win.comments"));
     panes.append_item(&PROFILE.item("win.search"));
     panes.append_item(&PROFILE.item("win.formula-list"));
+    panes.append_item(&PROFILE.item("win.spelling"));
     let bars = gio::Menu::new();
     bars.append_item(&PROFILE.item("win.formula-bar"));
     // The rulers and the guides of a sheet, as in Numbers 16.0 (T171).

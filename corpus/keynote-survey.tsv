@@ -100,11 +100,11 @@ KS-0063	Edit	Find > Use Selection for Find	Cmd-E	In	KTXT-11 S163	mapped	C3	Ctrl+
 KS-0064	Edit	Find > Use Selection for Replace	-	In	KTXT-11 S163	mapped	C3	Search Commands > Use Selection for Replace	same	test	-	-
 KS-0065	Edit	Find > Jump to Selection	Cmd-J	In	KTXT-11 S163	mapped	C3	Ctrl+J; Search Commands	same	test	-	-
 KS-0066	Edit	Writing Tools (11 items)	-	Out	S165	-	-	-	out	rule	-	Show Writing Tools, Proofread, Rewrite, Friendly, Professional, Concise, Summary, Key Points, List, Table, Compose…; AI of macOS
-KS-0067	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	KTXT-09 S161	mapped	C3	View > Spelling and Grammar (Ctrl+:)	planned	rule	-	-
-KS-0068	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
-KS-0069	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
-KS-0070	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
-KS-0071	Edit	Spelling and Grammar > Correct Spelling Automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
+KS-0067	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	KTXT-09 S161	mapped	C3	View > Spelling and Grammar (Ctrl+:), a page of the sidebar	same	test	-	-
+KS-0068	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	KTXT-09 S161	mapped	C3	Spelling and Grammar > Check Document Now (Ctrl+;)	same	test	-	-
+KS-0069	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	KTXT-09 S161	mapped	C3	Spelling and Grammar > Check Spelling While Typing	same	test	-	-
+KS-0070	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	KTXT-09 S161	mapped	C3	Spelling and Grammar > Check Grammar While Typing, and Check Grammar of the page	same	test	-	-
+KS-0071	Edit	Spelling and Grammar > Correct Spelling Automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	same	test	-	-
 KS-0072	Edit	Substitutions > Show Substitutions	-	In	KTXT-10 S075	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	moved	test	-	The window of macOS has the switches and the table, which are in Preferences
 KS-0073	Edit	Substitutions > Smart Quotes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes	moved	test	-	A switch of its own. Only in Preferences
 KS-0074	Edit	Substitutions > Smart Dashes	-	In	KTXT-10 S074	mapped	C3	Preferences > Auto-Correction > Use Smart Dashes	moved	test	-	A switch of its own. Only in Preferences
@@ -746,7 +746,7 @@ KS-0709	Settings: Rulers	Alignment Guides: Show guides for relative sizing, Show
 KS-0710	Settings: Rulers	Alignment Guides: Use haptic feedback when snapping to guides	-	NA	S046	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
 KS-0711	Settings: Rulers	Slide Layout Guides: the colour	-	In	KMES-13 S046	mapped	S1	-	planned	rule	B-279	With the slide layouts, in S1
 KS-0712	Settings: Remote	Keynote Remote: Enable, and the list of the paired devices (iPhone, iPad, Apple Watch)	-	In	KAPR-12 S153	mapped	S4	-	planned	rule	-	The app of the remote is of Apple; S153 keeps a remote over the local network
-KS-0713	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	planned	rule	-	-
+KS-0713	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	same	test	-	-
 KS-0714	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	KTXT-10 S162	mapped	C3	Preferences > Auto-Correction > Capitalize Words Automatically	same	test	-	-
 KS-0715	Settings: Auto-Correction	Spelling: Ignored Words…	-	In	KTXT-09 S161	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
 KS-0716	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	KTXT-04 KTXT-10 S091	mapped	C3	Preferences > Auto-Correction > Automatically Detect Lists	same	test	-	-
@@ -1025,7 +1025,7 @@ KS-0988	Guide: presenting	Require a password to exit a presentation	-	In	KDOC-15
 KS-0989	Guide: presenting	Play a slideshow with multiple presenters	-	Out	S154	-	-	-	out	rule	-	-
 KS-0990	Guide: presenting	Rehearse on your Mac	-	In	KAPR-06 S151	mapped	S4	-	planned	rule	-	-
 KS-0991	Guide: presenting	Record presentations	-	In	KOBJ-08 S117	mapped	S2	-	planned	rule	-	-
-KS-0992	Guide: review	Check spelling	-	In	KTXT-09 S161	mapped	C3	-	planned	rule	-	-
+KS-0992	Guide: review	Check spelling	-	In	KTXT-09 S161	mapped	C3	View > Spelling and Grammar (Ctrl+:), a page of the sidebar	same	test	-	-
 KS-0993	Guide: review	Look up words	-	Out	S164	-	-	-	out	rule	-	-
 KS-0994	Guide: review	Find and replace text	-	In	KTXT-11 S163	mapped	C3	The bar of Find & Replace; Search Results in the sidebar	same	test	-	-
 KS-0995	Guide: review	Replace text automatically	-	In	KTXT-10 S075 S162	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	same	test	-	-
@@ -1180,8 +1180,8 @@ KS-1143	Keys: Finding and reviewing	Scroll the window to show the selected text 
 KS-1144	Keys: Finding and reviewing	Hide the Find window	Esc	In	KTXT-11 S163	mapped	C3	Escape	same	test	-	-
 KS-1145	Keys: Finding and reviewing	Look up the word at the insertion point	Ctrl-Cmd-D	Out	S164	-	-	-	out	rule	-	-
 KS-1146	Keys: Finding and reviewing	Display a list of words to complete the selected word	Option-Esc	NA	-	-	-	-	n/a	rule	-	A key of the text system of macOS
-KS-1147	Keys: Finding and reviewing	Check spelling and grammar	Cmd-Semicolon (;)	In	KTXT-09 S161	mapped	C3	Ctrl+;	planned	rule	-	-
-KS-1148	Keys: Finding and reviewing	Show the “Spelling and Grammar” window	Shift-Cmd-Colon (:)	In	KTXT-09 S161	mapped	C3	Ctrl+:	planned	rule	-	-
+KS-1147	Keys: Finding and reviewing	Check spelling and grammar	Cmd-Semicolon (;)	In	KTXT-09 S161	mapped	C3	Ctrl+;	same	test	-	-
+KS-1148	Keys: Finding and reviewing	Show the “Spelling and Grammar” window	Shift-Cmd-Colon (:)	In	KTXT-09 S161	mapped	C3	Ctrl+:	same	test	-	-
 KS-1149	Keys: Finding and reviewing	Open a new comment for the selected text, object, or table cell	Shift-Cmd-K	In	KSLD-14 S158	mapped	C3	Shift+Ctrl+K	same	test	-	-
 KS-1150	Keys: Finding and reviewing	Save a comment	Cmd-Return	In	KSLD-14 S158	mapped	C3	Ctrl+Return	same	test	-	-
 KS-1151	Keys: Finding and reviewing	Show the next comment	Option-Cmd-K	In	KSLD-14 KXVI-12 S158	added	C3	Ctrl+Alt+K	same	test	-	-

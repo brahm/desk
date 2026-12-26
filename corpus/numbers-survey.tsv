@@ -94,10 +94,10 @@ NS-0060	Edit	Find > Use Selection for Find	Cmd-E	In	NOBJ-08 T173	mapped	C3	Ctrl+
 NS-0061	Edit	Find > Use Selection for Replace	-	In	NOBJ-08 T173	mapped	C3	Search Commands > Use Selection for Replace	same	test	-	-
 NS-0062	Edit	Find > Jump to Selection	Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+J; Search Commands	same	test	-	-
 NS-0063	Edit	Writing Tools (11 items)	-	Out	T179	-	-	-	out	rule	-	Apple Intelligence
-NS-0064	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
-NS-0065	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
-NS-0066	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
-NS-0067	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
+NS-0064	Edit	Spelling and Grammar > Show Spelling and Grammar	Cmd-:	In	NOBJ-07 T177	mapped	C3	View > Spelling and Grammar (Ctrl+:), a page of the sidebar	same	test	-	-
+NS-0065	Edit	Spelling and Grammar > Check Document Now	Cmd-;	In	NOBJ-07 T177	mapped	C3	Spelling and Grammar > Check Document Now (Ctrl+;)	differs	test	B-325	In the text of boxes, shapes, captions and notes; the text of cells is B-325 (C4)
+NS-0066	Edit	Spelling and Grammar > Check Spelling While Typing	-	In	NOBJ-07 T177	mapped	C3	Spelling and Grammar > Check Spelling While Typing	differs	test	B-325	In the text of boxes, shapes, captions and notes; the text of cells is B-325 (C4)
+NS-0067	Edit	Spelling and Grammar > Check Grammar With Spelling	-	In	NOBJ-07 T177	mapped	C3	Spelling and Grammar > Check Grammar While Typing, and Check Grammar of the page	differs	test	B-325	In the text of boxes, shapes, captions and notes; the text of cells is B-325 (C4)
 NS-0068	Edit	Spelling and Grammar > Correct Spelling Automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	moved	screen	B-138	Only in Preferences; the cells take no text yet
 NS-0069	Edit	Substitutions > Show Substitutions	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	moved	test	-	The window of macOS has the switches and the table, which are in Preferences
 NS-0070	Edit	Substitutions > Smart Quotes	-	In	NOBJ-07 T144	mapped	C3	Preferences > Auto-Correction > Use Smart Quotes	moved	test	-	A switch of its own. Only in Preferences
@@ -700,7 +700,7 @@ NS-0644	Settings: General	Cell Reference: Use header names as labels	-	In	NFOR-1
 NS-0645	Settings: General	Adding Media: Paste YouTube and Vimeo links as web videos	-	Out	T165	-	-	-	out	rule	-	Online
 NS-0646	Settings: General	Adding Media: Optimize media for iPhone and iPad; Optimize media for older devices	-	In	NOBJ-11 T165	mapped	C2	Preferences > Objects > Optimize Movies and Sounds	moved	presence	-	One switch in Desk
 NS-0647	Settings: General	Touch ID: Use Touch ID to open spreadsheets with a password	-	NA	T028	-	-	-	n/a	rule	-	Hardware of Apple (D-005); the keyring of GNOME can keep the password (T028)
-NS-0648	Settings: General	Author: the name used in comments	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author	same	presence	B-144	-
+NS-0648	Settings: General	Author: the name used in comments	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author	same	test	-	-
 NS-0649	Settings: General	Text Size of comments: 12, 13, 14, 15, 16, 18, 22, 24, 28 points	-	In	NCEL-11 T174	mapped	C3	Preferences > General > Comments and Changes > Text Size	same	test	-	The shared Preferences, as in Desk Writer (D-083)
 NS-0650	Settings: General	External agents (MCP): Allow external assistants to connect, Copy URL, Show Connections	-	In	NXVI-81 T197	added	X1	-	planned	rule	-	The section shows to subscribers of the Apple Creator Studio alone: this Mac does not show it, and the rows of the guide describe it
 NS-0651	Settings: Rulers	Ruler Units: Points, Inches, Centimeters	-	In	NXVI-79 T171	added	C2	Preferences > Rulers > Ruler Units	same	test	-	The units show in the rulers and in the words of a drag
@@ -710,8 +710,8 @@ NS-0654	Settings: Rulers	Show guides at object center; Show guides at object edg
 NS-0655	Settings: Rulers	Show guides for relative sizing; Show guides for relative spacing	-	In	NOBJ-12 T171	mapped	C2	Preferences > Rulers > Show Guides for Relative Sizing, Show Guides for Relative Spacing	same	test	-	B-124 AC-28 and AC-29. Only Keynote was read, and Desk Tables draws the lines as it does (D-159)
 NS-0656	Settings: Rulers	Use haptic feedback when snapping to guides	-	NA	-	-	-	-	n/a	rule	-	The trackpad of Apple (D-005)
 NS-0657	Settings: Rulers	Preferences of Desk with no match in Numbers: Show Units as Percentage, Place Origin at Center, Show Vertical Ruler	-	In	NGNM-10 T018	mapped	B1	Preferences > Rulers	same	test	-	Show Units as Percentage and Place Origin at Center of Ruler work on the rulers of a sheet (D-119), as in Keynote. Show Vertical Ruler is in Desk Writer alone
-NS-0658	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	same	presence	B-144	-
-NS-0659	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	same	presence	B-144	-
+NS-0658	Settings: Auto-Correction	Spelling: Correct spelling automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Use Spelling Suggestion	differs	test	B-325	In a box; in cells it comes with the spelling of their text
+NS-0659	Settings: Auto-Correction	Spelling: Capitalize words automatically	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Fix Capitalization	same	test	-	-
 NS-0660	Settings: Auto-Correction	Spelling: Ignored Words…, a sheet with the list of words, + and −	-	In	NOBJ-07 T177	mapped	C3	Preferences > Auto-Correction > Ignored Words, on a subpage with Add a Word and Remove	same	test	-	The shared Preferences, as in Desk Writer
 NS-0661	Settings: Auto-Correction	Formatting: Automatically detect lists	-	In	NOBJ-04 T141	mapped	C3	Preferences > Auto-Correction > Automatically Detect Lists	same	test	-	-
 NS-0662	Settings: Auto-Correction	Formatting: Automatically add links to webpages and emails	-	In	NOBJ-06 T154	mapped	C3	Preferences > Auto-Correction > Detect Email and Web Addresses	same	test	-	-
@@ -1432,7 +1432,7 @@ NS-1358	Guide: objects	Use object styles	-	In	NXVI-77 T169	added	C2	Object Style
 NS-1359	Guide: review and files	Look up words	-	Out	T178	-	-	-	out	rule	-	-
 NS-1360	Guide: review and files	Find and replace text	-	In	NOBJ-08 NFOR-15 T173	mapped	C3	The bar of Find & Replace; Search Results in the sidebar	same	test	-	-
 NS-1361	Guide: review and files	Replace text automatically	-	In	NOBJ-07 T145	mapped	C3	Preferences > Auto-Correction > Symbol and Text Substitution, Replacements	same	test	-	-
-NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
+NS-1362	Guide: review and files	Check spelling	-	In	NOBJ-07 T177	mapped	C3	View > Spelling and Grammar (Ctrl+:), a page of the sidebar	differs	test	B-325	In the text of boxes, shapes, captions and notes; the text of cells is B-325 (C4)
 NS-1363	Guide: review and files	Set author name and comment color	-	In	NXVI-29 T175	added	C3	Preferences > Comments and Changes > Author, and View > Author Color	same	test	-	-
 NS-1364	Guide: review and files	Highlight text	-	In	NXVI-62 T143	added	C3	Search Commands > Highlight, on the text of a box or a shape	same	test	-	-
 NS-1365	Guide: review and files	Add and print comments	-	In	NCEL-11 NXVI-28 T092 T174	added	C3	Insert > Comment and Shift+Ctrl+K: on a cell, an object, the text of a box, or, with nothing selected, on the sheet itself	same	test	-	The box of 240 by 140 points is in the middle, read on the Mac on 24 December 2026 (D-168). Printing them comes in T5 (NS-1193, T035)
@@ -1492,7 +1492,7 @@ NS-1418	Keys: General	Hide Numbers	Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management
 NS-1419	Keys: General	Hide other windows	Option-Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management of macOS; GNOME Shell does it
 NS-1420	Keys: General	Undo the last action	Cmd-Z	In	NDOC-08 T019	mapped	B1	Ctrl+Z	same	test	-	-
 NS-1421	Keys: General	Redo the last action	Shift-Cmd-Z	In	NDOC-08 T019	mapped	B1	Shift+Ctrl+Z, Ctrl+Y	same	test	-	-
-NS-1422	Keys: General	Quit Numbers	Cmd-Q	In	NGNM-11 T001	mapped	C1	Ctrl+Q	same	presence	B-144	Listed in Keyboard Shortcuts; not run
+NS-1422	Keys: General	Quit Numbers	Cmd-Q	In	NGNM-11 T001	mapped	C1	Ctrl+Q	same	test	-	tests/ui/tables.py
 NS-1423	Keys: General	Quit Numbers and keep windows open	Option-Cmd-Q	NA	-	-	-	-	n/a	rule	-	Resume of macOS, which reopens the windows at the next start
 NS-1424	Keys: General	Select one of the first seven sheets	Cmd-1 through Cmd-7	In	NXVI-11 T038	added	T1	-	planned	rule	-	Alt+1 to Alt+9 choose a document in Desk
 NS-1425	Keys: Moving in text	Move one character to the left	Left Arrow	In	NOBJ-01 NGNM-11 T074 T132	mapped	C4 C3	Left	same	test	-	B-169 AC-27
@@ -1585,8 +1585,8 @@ NS-1511	Keys: Find, comments, spelling	Scroll the window to show the selected te
 NS-1512	Keys: Find, comments, spelling	Hide the Find window	Esc	In	NOBJ-08 NGNM-11 T173	mapped	C3	Escape	same	test	-	-
 NS-1513	Keys: Find, comments, spelling	Look up the word at the insertion point	Ctrl-Cmd-D	Out	T178	-	-	-	out	rule	-	-
 NS-1514	Keys: Find, comments, spelling	Display a list of words to complete the selected word	Option-Esc	NA	-	-	-	-	n/a	rule	-	Completion of the text system of macOS
-NS-1515	Keys: Find, comments, spelling	Check spelling and grammar	Cmd-;	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
-NS-1516	Keys: Find, comments, spelling	Show the Spelling and Grammar window	Shift-Cmd-:	In	NOBJ-07 T177	mapped	C3	-	planned	rule	-	-
+NS-1515	Keys: Find, comments, spelling	Check spelling and grammar	Cmd-;	In	NOBJ-07 T177	mapped	C3	Ctrl+;	differs	test	B-325	In the text of boxes, shapes, captions and notes; the text of cells is B-325 (C4)
+NS-1516	Keys: Find, comments, spelling	Show the Spelling and Grammar window	Shift-Cmd-:	In	NOBJ-07 T177	mapped	C3	Ctrl+:	same	test	-	-
 NS-1517	Keys: Find, comments, spelling	Open a new comment for the selected text, object, or table cell	Shift-Cmd-K	In	NCEL-11 T092 T174	mapped	C3	Shift+Ctrl+K	same	test	-	-
 NS-1518	Keys: Find, comments, spelling	Save a comment	Cmd-Return	In	NCEL-11 T174	mapped	C3	Ctrl+Return	same	test	-	-
 NS-1519	Keys: Find, comments, spelling	Show the next comment	Option-Cmd-K	In	NCEL-11 T174	mapped	C3	Ctrl+Alt+K	same	test	-	-
