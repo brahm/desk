@@ -842,7 +842,7 @@ KS-0805	Context menu: table cell	Add to Playground…	-	Out	S100	-	-	-	out	rule	
 KS-0806	Context menu: not read	The context menu of a drawing	-	NA	KINT-17 S105	-	-	-	n/a	rule	-	A drawing is made on an iPhone or an iPad alone, which is out of scope (D-155). The other menus of this row were read on 22 December 2026: KS-1411 to KS-1415
 KS-0807	Context menu: not read	The rows of the object list have no context menu	-	In	KXVI-09 S040	added	S1	-	planned	rule	-	-
 KS-0808	Handles	An object: eight white handles	-	In	KOBJ-04 S112	mapped	C2	Eight square handles	same	test	-	B-124-arrange; one handle for each side and corner, as in the three apps
-KS-0809	Handles	A selected table: the bar of the columns (A, B, C) and of the rows (1, 2, 3), the handle of the corner that selects the table, and the handles that add a column and a row	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-0809	Handles	A selected table: the bar of the columns (A, B, C) and of the rows (1, 2, 3), the handle of the corner that selects the table, and the handles that add a column and a row	-	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-7 to AC-12 (D-215)
 KS-0810	Handles	A connection line: a handle at each end and a green handle for the curve	-	In	KXVI-39 S103	added	C2	Three handles: one at each end and one in the middle that bends the line	same	test	-	B-124-shapes-and-lines AC-4
 KS-0811	Handles	A media placeholder and an image gallery: the media button at the corner	-	In	KMES-08 KXVI-32 S057 S098	added	S1	An empty gallery has the button; a slide has no media placeholder yet	planned	rule	-	B-124-images AC-27 for the gallery. The media placeholder is S1 (S057)
 KS-0812	Handles	A movie: the play button over the frame; a sound: the speaker icon	-	In	KOBJ-09 KOBJ-06 S114 S115	mapped	C2	A round button in the middle of a movie, and a round button with a speaker for a sound	same	test	-	B-124-media AC-9 and AC-13
@@ -990,7 +990,7 @@ KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	
 KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Border and Sides	same	test	-	B-125-text-panes AC-13 and AC-14 (D-181)
 KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	-	planned	rule	-	-
 KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	-	planned	rule	-	-
-KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Resize rows and columns	-	In	KTAB-04 KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Resize rows and columns	-	In	KTAB-04 KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 to AC-11 (D-215)
 KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	-	planned	rule	-	-
 KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	-	planned	rule	-	-
@@ -1248,15 +1248,15 @@ KS-1211	Keys: Tables	Add a column to the right of the selected cells	Option-Righ
 KS-1212	Keys: Tables	Add a column to the left of the selected cells	Option-Left Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-1213	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Option-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1214	Keys: Tables	Insert a column on the right of the table	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1215	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1215	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 KS-1216	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
 KS-1217	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
 KS-1218	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1219	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1220	Keys: Tables	Select additional cells	Shift-click	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1221	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1221	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 KS-1222	Keys: Tables	Move the cell selection to the beginning of the next row	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1223	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1223	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 KS-1224	Keys: Tables	Select all content in a table	Cmd-A	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1225	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1226	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
@@ -1309,7 +1309,7 @@ KS-1272	Keys: Tables	Add or remove the top border	Ctrl-Option-Cmd-Up Arrow	In	KT
 KS-1273	Keys: Tables	Add or remove the bottom border	Ctrl-Option-Cmd-Down Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-1274	Keys: Tables	Add or remove the right border	Ctrl-Option-Cmd-Right Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-1275	Keys: Tables	Add or remove the left border	Ctrl-Option-Cmd-Left Arrow	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
-KS-1276	Keys: Tables	Turn on autofill mode	Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	-	planned	rule	-	-
+KS-1276	Keys: Tables	Turn on autofill mode	Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	On the page, around the table; Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 KS-1277	Keys: Tables	Autofill from the column before	Ctrl-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 KS-1278	Keys: Tables	Autofill from the row above	Option-Cmd-Backslash (\)	In	KTAB-05 S127	mapped	C4	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
 KS-1279	Keys: Chart data	Show or hide the Chart Data Editor	Shift-Cmd-D	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
@@ -1447,6 +1447,6 @@ KS-1410	Menus: by selection	A movie selected: Edit has Paste and Match Style and
 KS-1411	Context menu: line	Bring to Front, Send to Back; Align Objects, Distribute Objects; Cut, Copy, Paste, Duplicate, Lock; Add Link; Reapply Slide Layout to Object, Make Editable, Break Apart, Save to My Shapes	-	In	KOBJ-04 S103 S111	added	C2	Context menu of objects, with no Reapply Slide Layout to Object	differs	code	B-302	Read on the Mac on 22 December 2026. Reapply Slide Layout to Object comes with the layouts, in S1 (KS-0783)
 KS-1412	Context menu: equation	The items of the line up to Add Link; Reapply Slide Layout to Object; Replace; Remove Background; Edit Equation…	-	In	KINT-17 S113	added	C2	The items of the menu of objects, with Replace Image… and Edit Equation…	differs	test	B-302	B-124-equations AC-7 and AC-13. Reapply Slide Layout to Object comes with the layouts of slides (S1). Remove Background was off in Pages for an equation
 KS-1413	Context menu: audio	The items of the line up to Lock, and Reapply Slide Layout to Object; no Add Link and no Replace	-	In	KINT-17 S115	added	C2	The same items up to Lock, with no Add Link and no Replace	differs	test	B-302	B-124-media AC-22. Reapply Slide Layout to Object comes with the layouts of slides (S1)
-KS-1414	Context menu: row bar of a table	Add Row Above, Add Row Below; Delete Row; Fit Height to Content; Cut, Copy, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	KTAB-05 S123	added	C4	Desk has no row bar	absent	code	B-122	Read on the Mac on 22 December 2026. The bar of a header row has Show Table Title and Add Header Row Above and Below
-KS-1415	Context menu: column bar of a table	Sort Ascending, Sort Descending; Add Column Before, Add Column After; Delete Column; Fit Width to Content; Cut, Copy, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	KTAB-05 S123	added	C4	Desk has no column bar	absent	code	B-122	Read on the Mac on 22 December 2026. The bar of a header column has Add Header Column Before and After
+KS-1414	Context menu: row bar of a table	Add Row Above, Add Row Below; Delete Row; Fit Height to Content; Cut, Copy, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	KTAB-05 S123	added	C4	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
+KS-1415	Context menu: column bar of a table	Sort Ascending, Sort Descending; Add Column Before, Add Column After; Delete Column; Fit Width to Content; Cut, Copy, Paste, Paste and Match Style, Clear All; Wrap Text	-	In	KTAB-05 S123	added	C4	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 KS-1416	Colors window	Five tabs: the wheel; the sliders of gray, RGB, CMYK and HSB; the palettes of colors; the palettes of images; the pencils. Each has the opacity, the color picker and a grid that keeps colors	-	In	KINT-15 S007	added	B1	A popover on the color buttons, with the colors of GNOME	by decision	code	-	Read on the Mac on 22 December 2026. GNOME has no such window (D-024)

@@ -160,6 +160,12 @@ fn menus() -> Vec<(String, gio::MenuModel)> {
         for (kind, menu) in kinds {
             add(&format!("{app} context menu of {kind}"), menu());
         }
+        for bar in [BarMenu::Column, BarMenu::Row, BarMenu::Table] {
+            add(
+                &format!("{app} {bar:?} of a table"),
+                bar_menu(profile, bar, "Total"),
+            );
+        }
     }
     add("Slides Add Slide", slides::add_slide_menu());
     add("Slides Play", slides::play_menu());
@@ -247,6 +253,7 @@ const MENU_PARTS: &[&str] = &[
     "fill_undo",
     "fill_change",
     "cells_menu",
+    "bar_menu",
     "objects_menu",
     "page_menu",
     "placing_menu",

@@ -237,6 +237,69 @@ pub enum Expr {
     Call(String, Vec<Expr>),
 }
 
+/// Some rows or columns, one after the other, taken to another place of
+/// their table.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Reorder {
+    /// Whether they are rows or columns.
+    pub axis: Axis,
+    /// The first of them.
+    pub from: u32,
+    /// How many.
+    pub count: u32,
+    /// Where the first of them lands, counted with them in their new place.
+    pub to: u32,
+}
+
+impl Reorder {
+    /// Where the row or the column at an index goes.
+    pub fn place(&self, index: u32) -> u32 {
+        let end = self.from.saturating_add(self.count);
+        if (self.from..end).contains(&index) {
+            return self.to + (index - self.from);
+        }
+        let without = if index >= end {
+            index - self.count
+        } else {
+            index
+        };
+        if without >= self.to {
+            without.saturating_add(self.count)
+        } else {
+            without
+        }
+    }
+
+    /// Where the range between two indexes goes. One that moves whole goes
+    /// along. One that rows leave gets shorter, and one that rows enter gets
+    /// longer.
+    fn range(&self, lo: u32, hi: u32) -> (u32, u32) {
+        let Self {
+            from, count, to, ..
+        } = *self;
+        let end = from.saturating_add(count);
+        if lo >= from && hi < end {
+            return (self.place(lo), self.place(hi));
+        }
+        // Without the rows moved.
+        let first = if lo >= end { lo - count } else { lo.min(from) };
+        let after = if hi >= end {
+            hi - count + 1
+        } else {
+            (hi + 1).min(from)
+        };
+        // Those of the range stay in it at its edges too.
+        let own = lo <= from && end <= hi.saturating_add(1);
+        if own && (first..=after).contains(&to) || first < to && to < after {
+            (first, after + count - 1)
+        } else if to <= first {
+            (first + count, after + count - 1)
+        } else {
+            (first, after - 1)
+        }
+    }
+}
+
 /// Which way rows or columns are added or deleted.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Axis {
@@ -370,6 +433,32 @@ impl Formula {
         Self {
             expr: shift_expr(&self.expr, axis, at, count),
         }
+    }
+
+    /// The formula after rows or columns took another place: a reference goes
+    /// with its cell, and a range keeps the rows that it had (TAB-13).
+    pub fn reordered(&self, order: Reorder) -> Self {
+        let index = |r: &CellRef| match order.axis {
+            Axis::Rows => r.row,
+            Axis::Columns => r.col,
+        };
+        let set = |r: &CellRef, at: u32| match order.axis {
+            Axis::Rows => CellRef { row: at, ..*r },
+            Axis::Columns => CellRef { col: at, ..*r },
+        };
+        let expr = map(&self.expr, &mut |part| {
+            Some(match part {
+                Expr::Cell(c) => Expr::Cell(set(c, order.place(index(c)))),
+                Expr::Spilled(c) => Expr::Spilled(set(c, order.place(index(c)))),
+                Expr::Range(a, b) => {
+                    let (first, last) = if index(a) <= index(b) { (a, b) } else { (b, a) };
+                    let (lo, hi) = order.range(index(first), index(last));
+                    Expr::Range(set(first, lo), set(last, hi))
+                }
+                _ => return None,
+            })
+        });
+        Self { expr }
     }
 }
 
@@ -1262,6 +1351,44 @@ mod tests {
     fn tab_19_copies_move_relative_references() {
         let f = Formula::parse("=A1+$B$1+C$2+$D3").unwrap();
         assert_eq!(f.moved(1, 2).to_string(), "=B3+$B$1+D$2+$D5");
+    }
+
+    #[test]
+    fn tab_13_rows_and_columns_moved_take_their_references() {
+        let after = |text: &str, (from, count, to): (u32, u32, u32), axis| {
+            let order = Reorder {
+                axis,
+                from,
+                count,
+                to,
+            };
+            Formula::parse(text).unwrap().reordered(order).to_string()
+        };
+        let rows = |text: &str, order| after(text, order, Axis::Rows);
+        // Rows 2 and 3 go after row 5.
+        assert_eq!(
+            rows("=A2+A3+A4+A5+A6+$A$1", (1, 2, 3)),
+            "=A4+A5+A2+A3+A6+$A$1"
+        );
+        // Row 5 goes before row 2.
+        assert_eq!(rows("=A2+A5+A4", (4, 1, 1)), "=A3+A2+A5");
+        // A range keeps the rows that change places in it, at its edges too.
+        for order in [(1, 1, 3), (4, 1, 1), (2, 1, 1), (2, 2, 3)] {
+            assert_eq!(rows("=SUM(A2:A5)", order), "=SUM(A2:A5)", "{order:?}");
+        }
+        // One that leaves it, one that enters it and one that passes it.
+        assert_eq!(rows("=SUM(A2:A5)", (4, 1, 6)), "=SUM(A2:A4)");
+        assert_eq!(rows("=SUM(A2:A5)", (1, 1, 6)), "=SUM(A2:A4)");
+        assert_eq!(rows("=SUM(A2:A5)", (6, 1, 2)), "=SUM(A2:A6)");
+        assert_eq!(rows("=SUM(A2:A5)", (6, 1, 0)), "=SUM(A3:A6)");
+        assert_eq!(rows("=SUM(A2:A5)", (6, 1, 1)), "=SUM(A3:A6)");
+        assert_eq!(rows("=SUM(A2:A5)", (0, 1, 4)), "=SUM(A1:A4)");
+        // A range that moves whole goes along.
+        assert_eq!(rows("=SUM(A2:A3)", (1, 3, 4)), "=SUM(A5:A6)");
+        assert_eq!(
+            after("=SUM(B1:C1)+D1", (3, 1, 0), Axis::Columns),
+            "=SUM(C1:D1)+A1"
+        );
     }
 
     #[test]

@@ -17,7 +17,7 @@ use super::DocumentWindow;
 use crate::editing::TextEditor;
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 32] = [
+pub(super) const TABLE_ACTIONS: [&str; 33] = [
     "insert-table",
     "insert-chart",
     "insert-chart-kind",
@@ -31,6 +31,7 @@ pub(super) const TABLE_ACTIONS: [&str; 32] = [
     "table-unmerge-cells",
     "table-sort-ascending",
     "table-sort-descending",
+    "table-autofill",
     "table-fill-down",
     "table-fill-right",
     "table-fill-up",
@@ -78,11 +79,12 @@ type EditorAction = fn(&TextEditor);
 
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
-        let simple: [(&str, EditorAction); 27] = [
+        let simple: [(&str, EditorAction); 28] = [
             ("insert-table", TextEditor::insert_table),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("table-add-row-above", |e| e.add_rows(false)),
             ("table-add-row-below", |e| e.add_rows(true)),
+            ("table-autofill", |e| e.start_autofill()),
             ("table-add-column-before", |e| e.add_cols(false)),
             ("table-add-column-after", |e| e.add_cols(true)),
             ("table-delete-row", TextEditor::delete_rows),

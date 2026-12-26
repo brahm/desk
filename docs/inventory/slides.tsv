@@ -124,7 +124,7 @@ S119	3.9 Sound and video	Web video 🌐	Only 15	15.4	D-001	Out: AI, online or pa
 S120	3.9 Sound and video	Live video	Only 15	15.4	D-001	In	Missing	-	S2	Live video from the camera
 S121	3.9 Sound and video	Media formats	Different	15.4	D-001	In	Done	-	C2	Media made smaller as it is inserted, by command and by Reduce File Size
 S122	3.10 Tables	Insert table	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	Insert table of Writer; styles are missing
-S123	3.10 Tables	Rows, columns, headers, footer	Equal	Equal in both	-	In	Started	the window changes (D-008)	C4	Rows and columns of Writer
+S123	3.10 Tables	Rows, columns, headers, footer	Equal	Equal in both	-	In	Started	the window changes (D-008)	C4	Rows and columns of Writer, with the bars, their buttons and their menus (B-122); headers that stay in sight and the fields of size are step 3 of part 5 of C4
 S124	3.10 Tables	Merge and split cells	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	the target changed; the window changes (D-008)	C4	Merge Cells and Unmerge Cells, with their keys (B-122)
 S125	3.10 Tables	Cell formats	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed; the window changes (D-008)	C4	Formats of Writer
 S126	3.10 Tables	Formulas and functions 🌐 (in 15)	Different	15.4	D-001	In	Started	the window changes (D-008)	C4	The functions of T106, as in Desk Tables

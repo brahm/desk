@@ -23,7 +23,7 @@ use desk_model::{CaseChange, Document, Field};
 use gtk::{gdk, gio, glib};
 
 use crate::app_area::{AppArea, SidebarPage};
-use crate::editing::{BreakKind, FieldKind, LetterMark, LetterStep, Match, TextEditor};
+use crate::editing::{BarMenu, BreakKind, FieldKind, LetterMark, LetterStep, Match, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
 use crate::formatting::{self, EditorOf, Inspector};
@@ -1774,6 +1774,13 @@ impl DocumentWindow {
         editor.connect_found(move |found| {
             if let Some(this) = weak.upgrade() {
                 this.show_found(found);
+            }
+        });
+        let weak = Rc::downgrade(self);
+        editor.connect_bar_menu(move |x, y| {
+            if let Some(this) = weak.upgrade() {
+                let bar = this.editor().and_then(|e| e.bar_menu_at(x, y));
+                this.open_context_menu(None, None, bar, (x, y));
             }
         });
         let weak = Rc::downgrade(self);
@@ -5704,6 +5711,7 @@ impl DocumentWindow {
             };
             gesture.set_state(gtk::EventSequenceState::Claimed);
             let editor = this.editor();
+            let bar = editor.as_ref().and_then(|e| e.bar_menu_at(x, y));
             // What the click lands on is selected first, as in Pages.
             if let Some(editor) = &editor
                 && !editor.select_point_at(x, y)
@@ -5716,7 +5724,7 @@ impl DocumentWindow {
                 .as_ref()
                 .filter(|_| mistake.is_none())
                 .and_then(|e| e.correction_at(x, y));
-            this.open_context_menu(mistake, corrected, (x, y));
+            this.open_context_menu(mistake, corrected, bar, (x, y));
         });
         self.view.area().add_controller(click);
 
@@ -5765,7 +5773,7 @@ impl DocumentWindow {
                 .as_ref()
                 .filter(|_| mistake.is_none())
                 .and_then(TextEditor::correction_here);
-            this.open_context_menu(mistake, corrected, at);
+            this.open_context_menu(mistake, corrected, None, at);
             glib::Propagation::Stop
         });
         self.view.area().add_controller(keys);
@@ -5797,6 +5805,7 @@ impl DocumentWindow {
         &self,
         mistake: Option<(crate::spelling::Mistake, String)>,
         corrected: Option<String>,
+        bar: Option<BarMenu>,
         (x, y): (f64, f64),
     ) {
         let Some(popover) = self.context_popover.borrow().clone() else {
@@ -5808,31 +5817,36 @@ impl DocumentWindow {
         let cells = editor
             .as_ref()
             .is_some_and(|e| e.selected_cells().is_some());
-        let menu = match ContextKind::of(&state, cells) {
-            ContextKind::Text => {
-                let menu = context_menu(
-                    self.profile,
-                    &self.inspector.text().styles_menu(),
-                    state.link,
-                );
-                fill_guesses(&menu.guesses, mistake);
-                fill_correction(&menu.guesses, corrected.as_deref());
-                fill_hyphenation(&menu.hyphenation, editor.as_ref());
-                fill_change(&menu.change, editor.as_ref());
-                if let Some(window) = window_of(self.view.area()) {
-                    fill_field(&menu.field, &window, editor.as_ref());
+        let menu = if let Some(bar) = bar {
+            let title = editor.as_ref().and_then(TextEditor::column_title);
+            bar_menu(self.profile, bar, &title.unwrap_or_default())
+        } else {
+            match ContextKind::of(&state, cells) {
+                ContextKind::Text => {
+                    let menu = context_menu(
+                        self.profile,
+                        &self.inspector.text().styles_menu(),
+                        state.link,
+                    );
+                    fill_guesses(&menu.guesses, mistake);
+                    fill_correction(&menu.guesses, corrected.as_deref());
+                    fill_hyphenation(&menu.hyphenation, editor.as_ref());
+                    fill_change(&menu.change, editor.as_ref());
+                    if let Some(window) = window_of(self.view.area()) {
+                        fill_field(&menu.field, &window, editor.as_ref());
+                    }
+                    menu.menu
                 }
-                menu.menu
-            }
-            ContextKind::Cells => cells_menu(self.profile),
-            ContextKind::Points => points_menu(),
-            ContextKind::Objects => objects_menu(self.profile, &state),
-            ContextKind::Page => {
-                let own = self.area.as_ref();
-                header::with_section(
-                    page_menu(self.profile),
-                    own.and_then(|area| area.menu(crate::app_area::Menu::Context)),
-                )
+                ContextKind::Cells => cells_menu(self.profile),
+                ContextKind::Points => points_menu(),
+                ContextKind::Objects => objects_menu(self.profile, &state),
+                ContextKind::Page => {
+                    let own = self.area.as_ref();
+                    header::with_section(
+                        page_menu(self.profile),
+                        own.and_then(|area| area.menu(crate::app_area::Menu::Context)),
+                    )
+                }
             }
         };
         popover.set_menu_model(Some(&menu));
@@ -6234,6 +6248,105 @@ fn fill_change(menu: &gio::Menu, editor: Option<&TextEditor>) {
     }
 }
 
+/// The menu of the letter of a column, of the number of a row, or of the
+/// table, on its bars, as mockups `517-menu-column` to `519-menu-table` of
+/// Desk Tables draw them, without what the app does not have (NS-1126 to
+/// NS-1150, PS-1048 to PS-1054). `title` names the column in the item that
+/// makes a category of it.
+pub fn bar_menu(profile: &Profile, bar: BarMenu, title: &str) -> gio::Menu {
+    let paste = "win.paste-match-style";
+    let edit = [
+        "win.cut",
+        "win.copy",
+        "win.paste",
+        paste,
+        "win.table-clear-cells",
+    ];
+    let of_table = [&edit[..], &["win.delete-objects"]].concat();
+    let sections: &[&[&str]] = match bar {
+        BarMenu::Column => &[
+            &edit,
+            &[
+                "win.table-add-column-before",
+                "win.table-add-column-after",
+                "win.table-delete-column",
+                "win.table-hide-column",
+            ],
+            &[
+                "win.table-fit-column",
+                "win.table-wrap",
+                "win.table-freeze-columns",
+            ],
+            &[
+                "win.table-sort-ascending",
+                "win.table-sort-descending",
+                "win.table-sort-options",
+            ],
+            &["win.table-quick-filter", "win.table-filter-options"],
+            &["win.table-add-category", "win.table-category-options"],
+        ],
+        BarMenu::Row => &[
+            &edit,
+            &[
+                "win.table-add-row-above",
+                "win.table-add-row-below",
+                "win.table-delete-row",
+                "win.table-hide-row",
+            ],
+            &[
+                "win.table-fit-row",
+                "win.table-wrap",
+                "win.table-freeze-rows",
+            ],
+            &["win.table-sort-options", "win.table-filter-options"],
+            &["win.table-group-row", "win.table-category-options"],
+        ],
+        BarMenu::Table => &[
+            &of_table,
+            &[
+                "win.table-distribute-rows",
+                "win.table-distribute-columns",
+                "win.table-unhide-rows",
+                "win.table-unhide-columns",
+            ],
+            &["win.table-freeze-rows", "win.table-freeze-columns"],
+            &[
+                "win.table-sort-options",
+                "win.table-filter-options",
+                "win.table-category-options",
+                "win.table-pivot",
+            ],
+            &["win.copy-style", "win.paste-style"],
+            &["win.lock", "win.bring-to-front", "win.send-to-back"],
+        ],
+    };
+    let menu = gio::Menu::new();
+    for actions in sections {
+        let section = gio::Menu::new();
+        for &action in *actions {
+            if profile.command(action).is_none() {
+                continue;
+            }
+            // Those of the menus of objects have other keys here.
+            let label = match action {
+                "win.table-add-category" => {
+                    let title = title.replace('_', "__");
+                    tr("Add Cate_gory for “%s”").replace("%s", &title)
+                }
+                "win.paste-style" => tr("P_aste Style"),
+                "win.lock" => tr("Loc_k"),
+                "win.send-to-back" => tr("Send to _Back"),
+                _ => profile.label(action),
+            };
+            section.append_item(&profile.item_as(action, &label));
+        }
+        if section.n_items() > 0 {
+            menu.append_section(None, &section);
+        }
+    }
+    menu
+}
+
 /// The context menu of cells of a table in the three apps, as screen
 /// `66-menu-context` of Desk Tables draws it, with what the profile of the
 /// app adds (B-249, PS-1038 to PS-1046). An item whose command the app
@@ -6284,6 +6397,7 @@ pub fn cells_menu(profile: &Profile) -> gio::Menu {
             "win.table-fill-up",
             "win.table-fill-from-above",
             "win.table-fill-from-before",
+            "win.table-autofill",
         ]),
     );
     menu.append_section(None, &cells);

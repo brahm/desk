@@ -56,11 +56,15 @@ impl TextEditor {
         if self.in_typed_cell(page, px, py) {
             return Some("text");
         }
+        if let Some(part) = self.bar_at(page, px, py) {
+            return Some(Self::bar_pointer(part));
+        }
+        let cells = self.shown_cells().is_some();
         let reach = (REACH / self.view.scale()) as f32;
         let screen = self.screen_view();
         let state = self.state.borrow();
         let in_text = |placed: &PlacedObject| placed.object.anchor == Anchor::InText;
-        if state.story.is_none() {
+        if state.story.is_none() && !cells {
             for &id in &state.objects {
                 if let Some((p, placed)) = find(&state.layout, id)
                     && p == page
@@ -171,10 +175,10 @@ impl TextEditor {
         if presses == 1 && !shift && !control && self.press_shape_control(page, px, py) {
             return true;
         }
-        if self.press_reference_tabs(page, px, py) {
+        if self.press_bar((page, px, py), presses, shift) {
             return true;
         }
-        let cells = self.sheet_cells().is_some();
+        let cells = self.shown_cells().is_some();
         let (mut grabbed, hit_id) = {
             let state = self.state.borrow();
             let mut grabbed = None;

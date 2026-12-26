@@ -161,6 +161,7 @@ impl TextEditor {
             }
         });
     }
+
     /// How high the rows of the selected table show, in thousandths of a
     /// point.
     fn row_heights(&self) -> Vec<u32> {
@@ -178,7 +179,15 @@ impl TextEditor {
     /// as they are.
     pub fn fit_cells(&self, rows: bool) {
         self.leave_cell_for_change();
-        let Some((table, area)) = self.table_selection() else {
+        if let Some((_, area)) = self.table_selection() {
+            self.fit_area(rows, area);
+        }
+    }
+
+    /// The same with the rows or the columns of some cells of the selected
+    /// table.
+    pub(super) fn fit_area(&self, rows: bool, area: Area) {
+        let Some((table, _)) = self.table_selection() else {
             return;
         };
         if rows {
@@ -260,7 +269,7 @@ impl TextEditor {
         } else {
             ((0, area.col), (table.rows() - 1, area.col_end() - 1))
         };
-        self.put_cells(CellSelection {
+        self.mark_cells(CellSelection {
             anchor,
             focus,
             ..cells

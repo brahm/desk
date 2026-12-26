@@ -259,7 +259,8 @@ impl TextEditor {
             }
             // Esc takes the cursor from a header, footer or note back to
             // the body.
-            if this.drawing_key(key)
+            if this.bar_key(key)
+                || this.drawing_key(key)
                 || this.pen_key(key)
                 || this.points_key(key, modifiers)
                 || this.mask_key(key, modifiers)

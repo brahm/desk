@@ -181,6 +181,7 @@ pub(crate) fn item_menu() -> gio::Menu {
 mod tests {
     use super::*;
     use adw::prelude::*;
+    use desk_ui::BarMenu;
 
     /// The menus of a window of Desk Tables, with what it adds, and its
     /// own: each menu that GTK shows together, with the label of the
@@ -202,6 +203,10 @@ mod tests {
         add("sheet", sheet_menu());
         add("item", item_menu());
         add("cells", desk_ui::cells_menu(&crate::PROFILE));
+        for bar in [BarMenu::Column, BarMenu::Row, BarMenu::Table] {
+            let menu = desk_ui::bar_menu(&crate::PROFILE, bar, "Total");
+            add(&format!("{bar:?}"), menu);
+        }
         add("functions", crate::bars::function_menu());
         out
     }

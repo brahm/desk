@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use desk_formula::{Axis, Formula};
+use desk_formula::{Axis, Formula, Reorder};
 
 use crate::cell::{Cell, CellFill, CellText, Content, Rgba};
 use crate::merges::Merges;
@@ -912,10 +912,136 @@ impl<T: CellText> Table<T> {
         Ok(())
     }
 
+    /// Takes `count` rows from row `from` to another place of the same part
+    /// of the table, where the first of them lands on row `to`. The formulas
+    /// follow the cells that they read, and the merged cells go along
+    /// (TAB-13). Rows that would leave their part, or cut merged cells, stay.
+    pub fn move_rows(&mut self, from: u32, count: u32, to: u32) -> Result<(), TableError> {
+        let parts = [self.header_rows, self.body_end(), self.rows()];
+        self.reorder(
+            Reorder {
+                axis: Axis::Rows,
+                from,
+                count,
+                to,
+            },
+            &parts,
+        )
+    }
+
+    /// The same with columns.
+    pub fn move_cols(&mut self, from: u32, count: u32, to: u32) -> Result<(), TableError> {
+        let parts = [self.header_cols, self.cols()];
+        self.reorder(
+            Reorder {
+                axis: Axis::Columns,
+                from,
+                count,
+                to,
+            },
+            &parts,
+        )
+    }
+
+    fn reorder(&mut self, order: Reorder, parts: &[u32]) -> Result<(), TableError> {
+        let Reorder {
+            axis,
+            from,
+            count,
+            to,
+        } = order;
+        // The part that the first is in, and the one that ends it.
+        let end = parts.iter().copied().find(|end| from < *end);
+        let end = end.ok_or(TableError::OutOfRange)?;
+        let start = parts
+            .iter()
+            .copied()
+            .filter(|end| *end <= from)
+            .max()
+            .unwrap_or(0);
+        let last = |first: u32| first.checked_add(count).filter(|last| *last <= end);
+        if count == 0 || to < start || last(from).is_none() || last(to).is_none() {
+            return Err(TableError::MixedRegions);
+        }
+        if from == to {
+            return Ok(());
+        }
+        let area = |merge: &Area| match axis {
+            Axis::Rows => (merge.row, merge.rows),
+            Axis::Columns => (merge.col, merge.cols),
+        };
+        let cut = self.merges().iter().any(|merge| {
+            let (first, count) = area(merge);
+            let places = (first..first + count).map(|index| order.place(index));
+            !places
+                .zip(order.place(first)..)
+                .all(|(place, expected)| place == expected)
+        });
+        if cut {
+            return Err(TableError::CutsMerge);
+        }
+        let turn = |first: usize, last: usize, mid: usize| (first..last, mid);
+        let (range, mid) = if from < to {
+            turn(from as usize, (to + count) as usize, count as usize)
+        } else {
+            turn(to as usize, (from + count) as usize, (from - to) as usize)
+        };
+        match axis {
+            Axis::Rows => {
+                self.rows[range].rotate_left(mid);
+                // The line around the table stays where it is.
+                let was = order.place(0) as usize;
+                if self.rows[0].above != self.rows[was].above {
+                    let top = self.rows[was].above.clone();
+                    let above = std::mem::replace(&mut Arc::make_mut(&mut self.rows[0]).above, top);
+                    Arc::make_mut(&mut self.rows[was]).above = above;
+                }
+            }
+            Axis::Columns => {
+                self.widths[range.clone()].rotate_left(mid);
+                self.below[range.clone()].rotate_left(mid);
+                for row in &mut self.rows {
+                    let row = Arc::make_mut(row);
+                    let edge = row.left[0];
+                    row.cells[range.clone()].rotate_left(mid);
+                    row.above[range.clone()].rotate_left(mid);
+                    row.left[range.clone()].rotate_left(mid);
+                    let moved = std::mem::replace(&mut row.left[0], edge);
+                    row.left[order.place(0) as usize] = moved;
+                }
+            }
+        }
+        self.move_merges(|merge| {
+            let place = order.place(area(merge).0);
+            Some(match axis {
+                Axis::Rows => Area {
+                    row: place,
+                    ..*merge
+                },
+                Axis::Columns => Area {
+                    col: place,
+                    ..*merge
+                },
+            })
+        });
+        let place = |r: desk_formula::CellRef| match axis {
+            Axis::Rows => desk_formula::CellRef {
+                row: order.place(r.row),
+                ..r
+            },
+            Axis::Columns => desk_formula::CellRef {
+                col: order.place(r.col),
+                ..r
+            },
+        };
+        self.change_references(|formula| formula.reordered(order), |r| Some(place(r)));
+        Ok(())
+    }
+
     fn shift_formulas(&mut self, axis: Axis, at: u32, count: i64) {
         // A cell a rule compares with moves as a formula's reference does,
         // and is deleted with its row or column.
-        let mut shift = |r: desk_formula::CellRef| match (Formula {
+        let shift = |r: desk_formula::CellRef| match (Formula {
             expr: desk_formula::Expr::Cell(r),
         })
         .shifted(axis, at, count)
@@ -924,17 +1050,26 @@ impl<T: CellText> Table<T> {
             desk_formula::Expr::Cell(r) => Some(r),
             _ => None,
         };
+        self.change_references(|formula| formula.shifted(axis, at, count), shift);
+    }
+
+    /// Changes the formulas and the cells that rules compare with.
+    fn change_references(
+        &mut self,
+        change: impl Fn(&Formula) -> Formula,
+        mut place: impl FnMut(desk_formula::CellRef) -> Option<desk_formula::CellRef>,
+    ) {
         for row in &mut self.rows {
             for c in 0..row.cells.len() {
                 let cell = &row.cells[c];
                 let formula = match &cell.content {
                     Content::Formula(text) => Formula::parse(text)
                         .ok()
-                        .map(|f| f.shifted(axis, at, count).to_string())
-                        .filter(|shifted| shifted != text),
+                        .map(|formula| change(&formula).to_string())
+                        .filter(|changed| changed != text),
                     _ => None,
                 };
-                let rules = crate::conditional::map_rule_cells(&cell.rules, &mut shift);
+                let rules = crate::conditional::map_rule_cells(&cell.rules, &mut place);
                 // A row where nothing moves stays the one of the history.
                 if formula.is_none() && rules == cell.rules {
                     continue;
@@ -1276,6 +1411,65 @@ mod tests {
         assert_eq!(table.set_rows(0), Err(TableError::OutOfRange));
         table.set_rows(1).unwrap();
         assert_eq!(table.rows(), 1);
+    }
+
+    #[test]
+    fn tab_13_rows_and_columns_change_places() {
+        let us = crate::Locale::en_us();
+        let mut table = Table::<String>::new(6, 4);
+        for row in 1..6 {
+            table.type_text(row, 1, &row.to_string(), &us);
+            table.type_text(row, 2, &format!("=B{}*10", row + 1), &us);
+        }
+        table.type_text(0, 3, "=SUM(B2:B6)", &us);
+        table.set_height(4, 50_000);
+        let line = Some(Border::solid(1_000, Rgba::rgb(0, 0, 0)));
+        table.set_h_border(4, 1, line);
+        let text = |table: &Table<String>, row, col| table.source_text(row, col, &us);
+        // Rows 5 and 6 go to the top of the body.
+        table.move_rows(4, 2, 1).unwrap();
+        assert_eq!(
+            (text(&table, 1, 1), text(&table, 3, 1)),
+            ("4".into(), "1".into())
+        );
+        assert_eq!(
+            (text(&table, 1, 2), text(&table, 3, 2)),
+            ("=B2*10".into(), "=B4*10".into())
+        );
+        assert_eq!(text(&table, 0, 3), "=SUM(B2:B6)");
+        assert_eq!((table.height(1), table.h_border(1, 1)), (50_000, line));
+        table.move_rows(1, 2, 4).unwrap();
+        assert_eq!(text(&table, 4, 1), "4");
+        // A row stays in its part of the table, and a merged cell whole.
+        assert!(table.move_rows(1, 1, 0).is_err() && table.move_rows(0, 1, 1).is_err());
+        assert!(table.move_rows(5, 1, 6).is_err() && table.move_rows(9, 1, 1).is_err());
+        table
+            .merge(
+                Area {
+                    row: 2,
+                    col: 1,
+                    rows: 2,
+                    cols: 2,
+                },
+                &us,
+            )
+            .unwrap();
+        assert!(table.move_rows(2, 1, 5).is_err() && table.move_rows(5, 1, 3).is_err());
+        table.move_rows(2, 2, 4).unwrap();
+        assert_eq!(table.merges()[0].row, 4);
+        table.unmerge(4, 1);
+        // Columns go with their widths and lines, and the line around the
+        // table stays.
+        table.set_header_cols(0).unwrap();
+        table.set_width(3, 90_000);
+        table.set_v_border(1, 0, line);
+        table.move_cols(3, 1, 0).unwrap();
+        assert_eq!(
+            (table.width(0), text(&table, 0, 0)),
+            (90_000, "=SUM(C2:C6)".into())
+        );
+        assert_eq!(table.v_border(1, 0), line);
+        assert_ne!(table.v_border(1, 1), line);
     }
 
     #[test]

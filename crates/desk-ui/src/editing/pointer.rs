@@ -186,7 +186,8 @@ impl TextEditor {
             };
             this.show_grabbing();
             let copying = cell_drag::copying(gesture.current_event_state());
-            if this.drag_cells(dx, dy, copying)
+            if this.drag_bar(x + dx, y + dy, copying)
+                || this.drag_cells(dx, dy, copying)
                 || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
                 || this.drag_shape_control(x + dx, y + dy)
@@ -238,6 +239,7 @@ impl TextEditor {
                 let copying = cell_drag::copying(gesture.current_event_state());
                 this.end_cell_drag(x + dx, y + dy, copying);
             }
+            this.end_bar_drag();
             this.end_object_drag();
             this.end_media_click();
             this.end_slider_drag();
@@ -293,7 +295,13 @@ impl TextEditor {
             }
         });
         let last = at.clone();
-        motion.connect_leave(move |_| last.set(None));
+        let weak = self.downgrade();
+        motion.connect_leave(move |_| {
+            last.set(None);
+            if let Some(this) = weak.upgrade() {
+                this.view.hover_bars(None);
+            }
+        });
         self.attach(motion);
         // Ctrl makes a handle turn its object (B-112).
         let keys = gtk::EventControllerKey::new();
@@ -335,6 +343,7 @@ impl TextEditor {
         if self.drawing_on() || self.pen_on() || self.instant_alpha_on() {
             return;
         }
+        self.view.hover_bars(self.view.page_at(x, y));
         pointers::show(self.view.area(), self.pointer_at(x, y, state));
     }
 
