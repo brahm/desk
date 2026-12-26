@@ -19,11 +19,12 @@ use crate::editing::TextEditor;
 use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 58] = [
+pub(super) const TABLE_ACTIONS: [&str; 59] = [
     "insert-table",
     "insert-table-kind",
     "insert-chart",
     "insert-chart-kind",
+    "edit-cell-as-formula",
     "table-add-row-above",
     "table-add-row-below",
     "table-add-column-before",
@@ -112,13 +113,14 @@ type EditorAction = fn(&TextEditor);
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
-        let simple: [(&str, EditorAction); 34] = [
+        let simple: [(&str, EditorAction); 35] = [
             ("copy-table-style", TextEditor::copy_table_style),
             ("paste-table-style", TextEditor::paste_table_style),
             ("create-table-style", TextEditor::create_table_style),
             ("reapply-table-style", TextEditor::reapply_table_style),
             ("insert-table", TextEditor::insert_table),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
+            ("edit-cell-as-formula", TextEditor::edit_as_formula),
             ("table-add-row-above", |e| e.add_rows(false)),
             ("table-add-row-below", |e| e.add_rows(true)),
             ("table-autofill", |e| e.start_autofill()),
@@ -267,7 +269,7 @@ impl DocumentWindow {
             let Some(editor) = this.editor() else { return };
             let window = this.window().clone().upcast::<gtk::Window>();
             crate::function_browser::open(Some(&window), move |text| {
-                if !editor.insert_in_cell(text) && editor.shown_cells().is_some() {
+                if !editor.type_in_formula(text) && editor.shown_cells().is_some() {
                     editor.edit_cell(Some(&format!("={text}")));
                 }
             });

@@ -29,8 +29,8 @@ impl TextEditor {
     /// Keeps the boxes of the comments over their sheets and slides, from
     /// now on.
     pub(super) fn follow_surface_comments(&self) {
-        self.view
-            .add_over(self.state.borrow().surface_comments.widget());
+        let layer = self.state.borrow().surface_comments.widget().clone();
+        self.lay_over(layer);
         let weak = self.downgrade();
         // The view tells that its pages moved while it is laid out, when
         // no box can move.
@@ -40,6 +40,7 @@ impl TextEditor {
                 if let Some(this) = weak.upgrade() {
                     this.show_surface_comments();
                     this.show_cell_control();
+                    this.show_formula();
                 }
             });
         });

@@ -64,5 +64,6 @@ pub use table::{
 pub use words::{WORDS, Words, of_tag, words_of};
 
 pub use desk_formula::{
-    Axis, CellRef, ErrorKind, Expr, FUNCTIONS, Formula, FunctionInfo, TableName, Value,
+    Axis, CellRef, ErrorKind, Expr, FUNCTIONS, Formula, FunctionInfo, Piece as FormulaPiece,
+    PieceKind, TableName, Value, pieces,
 };

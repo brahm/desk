@@ -144,7 +144,7 @@ W129	pages	Partial	C4	SF-47	Table	0	0	0	0	review	No row of the survey cites it a
 W130	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Create a table from cells
 W131	pages	Done	W1	SF-47	Table	18	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found Unmerge without a control (B-122).	B-172	Merge and split cells
 W132	pages	Done	done	SF-51	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Cell formats
-W133	pages	Partial	C4	SF-53	Table	5	25	0	10	adjust	Differ or are absent: PS-0052 Paste Formula Results; PS-0166 Formula > Sum; PS-0167 Formula > Average; and 22 more.	B-122	Formulas and functions 🌐 (in 15)
+W133	pages	Partial	C4	SF-53	Table	11	25	0	4	adjust	Differ or are absent: PS-0052 Paste Formula Results; PS-0166 Formula > Sum; PS-0167 Formula > Average; and 22 more.	B-122	Formulas and functions 🌐 (in 15)
 W134	pages	Done	done	SF-52	Table	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Conditional highlighting
 W135	pages	Done	done	SF-50	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Sort
 W136	pages	Done	done	SF-47	Table	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autofill and autocomplete
@@ -233,9 +233,9 @@ T072	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, 
 T073	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy a table between apps
 T074	numbers	Started	C4	SF-48	Table	65	0	0	8	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Type and edit in cells
 T075	numbers	Started	C4	SF-48	Table	2	0	2	3	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-143	Return key moves to the next cell
-T076	numbers	Started	C4	SF-48	Table	0	1	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-137	Autocomplete with the values of the column
+T076	numbers	Started	C4	SF-48	Table	1	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Autocomplete with the values of the column
 T078	numbers	Done	C4	SF-47	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autofill
-T079	numbers	Started	C4	SF-09	Commands	4	0	0	21	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Copy, move, paste values
+T079	numbers	Started	C4	SF-09	Commands	5	0	0	20	refactor	Desk Tables changes its document outside desk-model, against the rule that every change is an operation with an inverse (docs/architecture.md, section 3; B-167, B-168).	B-167 B-168	Copy, move, paste values
 T080	numbers	Started	C4	SF-47	Table	7	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. The commands, their keys, the bars of letters and numbers and their menus are one code for the three apps (B-122). Hide, filters, categories and pivot tables show off until T2 and T3.	B-122	Clear
 T081	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Highlight the row and column under the pointer
 T082	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The table styles, the lines and the fills are one code for the three apps (B-122). The pane and the engine know nothing of the page. The Table popover and the last commands of tables come in parts 8 and 9 of C4.	B-122	Objects inside cells
@@ -251,13 +251,13 @@ T092	numbers	Done	C3	SF-45	Text	10	0	0	0	reusable	Every row of the survey that c
 T093	numbers	Done	C3	SF-43	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links in cells
 T095	numbers	Started	C4	SF-50	Table	1	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122).	B-122	Sort by the column
 T096	numbers	Started	T3	SF-63	Tables	0	0	0	12	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-030	Sort rules with several columns
-T103	numbers	Started	C4	SF-53	Table	0	0	0	21	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122	Formula editor
+T103	numbers	Started	C4	SF-53	Table	17	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. The three apps have the editor over the cell and its keys (T103-formula-editor). The result while it is typed, the messages of errors and the quick formulas are missing (B-031, B-035, B-338).	B-031 B-035 B-338	Formula editor
 T104	numbers	Started	C4	SF-54	Table	0	0	0	6	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function browser
-T105	numbers	Started	C4	SF-53	Table	0	1	0	4	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-137	Quick formulas
+T105	numbers	Started	C4	SF-53	Table	0	1	0	4	adjust	The app does not use it yet, so it takes the mark of its function. The three apps have the editor over the cell and its keys (T103-formula-editor). The result while it is typed, the messages of errors and the quick formulas are missing (B-031, B-035, B-338).	B-031 B-035 B-137 B-338	Quick formulas
 T106	numbers	Done	C4	SF-54	Table	348	0	0	4	reusable	Every row of the survey that cites it was seen to work.	-	Number of functions 🌐 (in 15)
 T107	numbers	Done	C4	SF-54	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Spilling arrays
-T108	numbers	Started	C4	SF-53	Table	0	1	0	7	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-137	References to another table and sheet, header names, absolute references
-T109	numbers	Started	C4	SF-53	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122	Error indication
+T108	numbers	Started	C4	SF-53	Table	8	0	0	0	adjust	The app does not use it yet, so it takes the mark of its function. The three apps have the editor over the cell and its keys (T103-formula-editor). The result while it is typed, the messages of errors and the quick formulas are missing (B-031, B-035, B-338).	B-031 B-035 B-338	References to another table and sheet, header names, absolute references
+T109	numbers	Started	C4	SF-53	Table	0	0	0	2	adjust	The app does not use it yet, so it takes the mark of its function. The three apps have the editor over the cell and its keys (T103-formula-editor). The result while it is typed, the messages of errors and the quick formulas are missing (B-031, B-035, B-338).	B-031 B-035 B-338	Error indication
 T110	numbers	Started	T2	SF-67	Tables and Slides	0	0	0	1	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-143 B-159 B-160 B-161	Warning for a formula that points to an empty cell
 T111	numbers	Partial	T2	SF-67	Tables and Slides	0	0	1	0	review	Not run on screen: NS-1685 View > Show Formula List: a pane under the sheet with Find & Replace… .	B-143	Formula List
 T115	numbers	Started	C4	SF-54	Table	0	0	0	3	adjust	The app does not use it yet, so it takes the mark of its function. The engine has 111 of the 355 (B-042, B-143).	B-042 B-143	Function help
@@ -405,7 +405,7 @@ S122	keynote	Started	C4	SF-46	Table	4	0	1	1	adjust	The app does not use it yet, 
 S123	keynote	Started	C4	SF-48	Table	54	0	1	24	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
 S124	keynote	Done	C4	SF-47	Table	6	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Merge and split cells
 S125	keynote	Done	C4	SF-51	Table	13	0	0	2	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Cell formats
-S126	keynote	Started	C4	SF-53	Table	0	0	1	18	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-161	Formulas and functions 🌐 (in 15)
+S126	keynote	Started	C4	SF-53	Table	11	0	1	7	adjust	The app does not use it yet, so it takes the mark of its function. The three apps have the editor over the cell and its keys (T103-formula-editor). The result while it is typed, the messages of errors and the quick formulas are missing (B-031, B-035, B-338).	B-031 B-035 B-161 B-338	Formulas and functions 🌐 (in 15)
 S127	keynote	Done	C4	SF-52	Table	7	0	0	2	review	The inventory asks for a second look: the window changes (D-008).	-	Conditional highlighting, sort, fill
 S128	keynote	Done	C4	SF-46	Table	5	0	0	1	review	The inventory asks for a second look: the window changes (D-008).	-	Table title, lock table, bidi direction
 S129	keynote	Started	C5	SF-55	Chart	0	0	0	6	review	The engine is there and the app does not use it, so no row of the survey could be run.	B-133	Types

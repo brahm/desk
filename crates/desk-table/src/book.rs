@@ -372,6 +372,67 @@ impl Names {
         }
     }
 
+    /// The cell, the rows or the columns that a header of a typed formula
+    /// names, by their letters and numbers, so that they move along when the
+    /// formula is copied (T103-formula-editor AC-13). None for another part,
+    /// for a text that names nothing, and for a column whose letters are the
+    /// text of another one.
+    pub fn located(&self, part: &Expr) -> Option<Expr> {
+        let Some(Expr::Header(name)) = self.spelled(part) else {
+            return None;
+        };
+        self.find(&name).filter(|found| match found {
+            Expr::Lines(Axis::Columns, a, b) => self.is_letter(a.col) && self.is_letter(b.col),
+            _ => true,
+        })
+    }
+
+    /// Whether the letters of a column are not the text of another one.
+    fn is_letter(&self, col: u32) -> bool {
+        let named = self.columns.get(&folded(&CellRef::column_name(col)));
+        named.is_none_or(|(first, last, _)| (*first, *last) == (col, col))
+    }
+
+    /// Whole columns that a formula names by their letters: as they stay when
+    /// it is copied if these are the text of another header.
+    pub fn letters(&self, first: u32, last: u32) -> Expr {
+        match lines(Axis::Columns, first, last) {
+            Expr::Lines(axis, a, b) if !(self.is_letter(first) && self.is_letter(last)) => {
+                let kept = |line: CellRef| CellRef {
+                    col_abs: true,
+                    ..line
+                };
+                Expr::Lines(axis, kept(a), kept(b))
+            }
+            lines => lines,
+        }
+    }
+
+    /// The text of the headers of a cell, or of whole rows or columns, which
+    /// names them in a formula, as `2006 Revenue`. None for a part that has a
+    /// `$`, for a range, and for cells whose headers have no text or name
+    /// others too.
+    pub fn label(&self, part: &Expr) -> Option<String> {
+        let text = |axis: Axis, first: u32, last: u32| {
+            let names = match axis {
+                Axis::Columns => &self.columns,
+                Axis::Rows => &self.rows,
+            };
+            let named = names.values().filter(|(a, b, _)| (*a, *b) == (first, last));
+            named.map(|(.., text)| text.as_str()).min()
+        };
+        let label = match part {
+            Expr::Cell(a) => {
+                let row = text(Axis::Rows, a.row, a.row)?;
+                format!("{row} {}", text(Axis::Columns, a.col, a.col)?)
+            }
+            Expr::Lines(Axis::Columns, a, b) => text(Axis::Columns, a.col, b.col)?.to_owned(),
+            Expr::Lines(Axis::Rows, a, b) => text(Axis::Rows, a.row, b.row)?.to_owned(),
+            _ => return None,
+        };
+        (self.find(&label).as_ref() == Some(part)).then_some(label)
+    }
+
     /// What finding the cells of a name costs: one with many words is looked
     /// for split at each of them.
     pub(crate) fn cost(name: &str) -> u64 {

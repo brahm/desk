@@ -66,8 +66,13 @@ fn change(editor: &mut Editor, id: NodeId, change: impl FnOnce(&mut Table)) {
 /// Types in a cell, as the apps do.
 fn write(editor: &mut Editor, id: NodeId, row: u32, col: u32, text: &str) {
     let text = editor.document().typed_formula(id, text);
+    put(editor, id, row, col, &text);
+}
+
+/// Puts in a cell what a file has, where a formula may name headers.
+fn put(editor: &mut Editor, id: NodeId, row: u32, col: u32, text: &str) {
     change(editor, id, |table| {
-        table.type_text(row, col, &text, &Locale::en_us());
+        table.type_text(row, col, text, &Locale::en_us());
     });
 }
 
@@ -101,9 +106,9 @@ fn t108_a_typed_formula_names_the_other_table() {
     for (name, mut editor, prices, sum) in documents() {
         for (typed, kept, shown) in [
             ("=SUM(prices::B)", "=SUM(Prices::B)", "30"),
-            ("=SUM(net price)", "=SUM(Prices::Net price)", "30"),
-            ("=net price tea", "=Prices::net price tea", "10"),
-            ("=Prices::tax Milk+1", "=Prices::tax Milk+1", "3"),
+            ("=SUM(net price)", "=SUM(Prices::B)", "30"),
+            ("=net price tea", "=Prices::B2", "10"),
+            ("=Prices::tax Milk+1", "=Prices::C3+1", "3"),
             ("=Sum::A3", "=A3", ""),
             ("=Gross", "=Gross", "#NAME?"),
             ("=1+ 1", "=1+1", "2"),
@@ -116,8 +121,12 @@ fn t108_a_typed_formula_names_the_other_table() {
                 assert_eq!(now, shown, "{typed} on a {name}");
             }
         }
-        // A header that is also the letters of a column is the header.
+        // A header that is also the letters of a column is the header, and
+        // stays its name when its own letters are the text of another.
         write(&mut editor, prices, 0, 1, "Abr");
+        write(&mut editor, prices, 4, 2, "=SUM(abr)");
+        assert_eq!(read(&editor, prices, 4, 2), both("=SUM(B)", "30"));
+        write(&mut editor, prices, 0, 2, "B");
         write(&mut editor, prices, 4, 2, "=SUM(abr)");
         assert_eq!(read(&editor, prices, 4, 2), both("=SUM('Abr')", "30"));
     }
@@ -129,10 +138,10 @@ fn t108_a_typed_formula_names_the_other_table() {
 fn t108_b015_formulas_follow_the_tables_that_they_read() {
     for (name, mut editor, prices, sum) in documents() {
         write(&mut editor, sum, 1, 1, "=SUM(Prices::B2:B3)");
-        write(&mut editor, sum, 2, 1, "=Prices::Net price Milk");
-        write(&mut editor, sum, 3, 1, "=SUM(Prices::Net price)");
+        put(&mut editor, sum, 2, 1, "=Prices::Net price Milk");
+        put(&mut editor, sum, 3, 1, "=SUM(Prices::Net price)");
         write(&mut editor, sum, 4, 1, "=SUM(Prices::C)");
-        write(&mut editor, prices, 4, 1, "=SUM(Tax)");
+        put(&mut editor, prices, 4, 1, "=SUM(Tax)");
         let all = |editor: &Editor| -> Vec<(String, String)> {
             let own = read(editor, prices, table(editor, prices).rows() - 1, 1);
             let rows = (1..5).map(|row| read(editor, sum, row, 1));
@@ -241,13 +250,8 @@ fn t108_formulas_follow_the_cells_dragged() {
 #[test]
 fn t108_a_header_without_text_leaves_its_letters() {
     for (name, mut editor, prices, sum) in documents() {
-        write(
-            &mut editor,
-            sum,
-            1,
-            1,
-            "=SUM(Prices::Net price)+Prices::Tea Tax",
-        );
+        let named = "=SUM(Prices::Net price)+Prices::Tea Tax";
+        put(&mut editor, sum, 1, 1, named);
         change(&mut editor, prices, |t| t.move_rows(1, 1, 3).unwrap());
         let shown = "31";
         let kept = both("=SUM(Prices::Net price)+Prices::Tea Tax", shown);
@@ -294,7 +298,7 @@ fn t108_b106_formulas_read_other_sheets() {
     let other = add(&mut editor, "Prices", Anchor::Sheet(second));
     write(&mut editor, other, 1, 1, "7");
     let there = add(&mut editor, "Report", Anchor::Sheet(second));
-    write(&mut editor, there, 1, 1, "=Sheet 1::Prices::Net price Tea");
+    put(&mut editor, there, 1, 1, "=Sheet 1::Prices::Net price Tea");
     write(&mut editor, there, 2, 1, "=Prices::B2");
     write(&mut editor, there, 3, 1, "=Sheet 2::Prices::B2");
     write(&mut editor, sum, 1, 1, "=Prices::B2");
@@ -337,4 +341,93 @@ fn t108_b106_formulas_read_other_sheets() {
         read(&editor, sum, 1, 1),
         both("='R&D'::Prices::B2", "#REF!")
     );
+}
+
+/// T103, NFOR-10 (T103-formula-editor AC-7, AC-11, AC-13): what the formulas
+/// of a table name, the cells of it, and how cells chosen are named.
+#[test]
+fn t103_the_editor_of_formulas_knows_what_is_named() {
+    use desk_model::table::{Area, Axis, Expr, Formula};
+    let shown = |part: Expr| Formula { expr: part }.to_string();
+    let read = |text: &str| Formula::parse(text).unwrap().expr;
+    for (name, editor, prices, sum) in documents() {
+        let mut names = editor.document().formula_names(sum).unwrap();
+        for (text, cells, label) in [
+            ("=B2", Some((sum, Area::cell(1, 1))), "=B2"),
+            (
+                "=Prices::B2",
+                Some((prices, Area::cell(1, 1))),
+                "=Tea Net price",
+            ),
+            (
+                "=Prices::$B2",
+                Some((prices, Area::cell(1, 1))),
+                "=Prices::$B2",
+            ),
+            (
+                "=Prices::B4",
+                Some((prices, Area::cell(3, 1))),
+                "=Prices::B4",
+            ),
+            (
+                "=net price",
+                Some((prices, Area::between((1, 1), (4, 1)))),
+                "=Net price",
+            ),
+            (
+                "=Prices::2:2",
+                Some((prices, Area::between((1, 1), (1, 2)))),
+                "=Tea",
+            ),
+            (
+                "=Prices::B2:C3",
+                Some((prices, Area::between((1, 1), (2, 2)))),
+                "=Prices::B2:C3",
+            ),
+            ("=Gross", None, "=Gross"),
+            ("=Z99", None, "=Z99"),
+        ] {
+            assert_eq!(names.cells(&read(text)), cells, "{text} on a {name}");
+            assert_eq!(
+                shown(names.labelled(&read(text))),
+                label,
+                "{text} on a {name}"
+            );
+        }
+        for (table, area, whole, text) in [
+            (sum, Area::cell(1, 1), None, "=B2"),
+            (
+                prices,
+                Area::between((1, 1), (2, 2)),
+                None,
+                "=Prices::B2:C3",
+            ),
+            (
+                prices,
+                Area::between((0, 1), (4, 1)),
+                Some(Axis::Columns),
+                "=Prices::B",
+            ),
+            (
+                prices,
+                Area::between((1, 0), (2, 2)),
+                Some(Axis::Rows),
+                "=Prices::2:3",
+            ),
+        ] {
+            let named = names.naming(table, area, whole).map(shown);
+            assert_eq!(named.as_deref(), Some(text), "{name}");
+        }
+    }
+    // A header that both tables have goes with the name of the other one.
+    let (_, mut editor, _, sum) = documents().remove(0);
+    write(&mut editor, sum, 0, 1, "Tax");
+    let mut names = editor.document().formula_names(sum).unwrap();
+    let label = names.labelled(&read("=Prices::C"));
+    assert_eq!(shown(label), "=Prices::Tax");
+    // Of two tables with one name, a formula reads the first.
+    let (_, mut editor, prices, sum) = documents().remove(0);
+    change(&mut editor, sum, |table| table.name = "Prices".into());
+    let mut names = editor.document().formula_names(prices).unwrap();
+    assert_eq!(names.naming(sum, Area::cell(1, 1), None), None);
 }

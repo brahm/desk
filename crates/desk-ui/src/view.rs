@@ -25,6 +25,19 @@ use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
 /// Four-sided parts of a page, by its index and their corners in points.
 pub(crate) type Cross = (usize, Vec<[(f64, f64); 4]>);
 
+/// The radius of the dots of the cells that a formula reads, in pixels.
+const REFERENCE_HANDLE: f64 = 4.0;
+
+/// The mark on some cells that a formula reads, in the color of their
+/// reference.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct ReferenceMark {
+    pub(crate) at: SpanRect,
+    pub(crate) color: (u8, u8, u8),
+    /// Whether the dots at two of its corners change the cells.
+    pub(crate) handles: bool,
+}
+
 struct State {
     pages: Rc<Vec<DisplayList>>,
     zoom: f64,
@@ -66,6 +79,9 @@ struct State {
     invisibles_color: desk_model::Rgba,
     /// The lines under misspelled words and mistakes (TXT-10, TXT-11).
     squiggles: Vec<Squiggle>,
+    /// The cells that the formula being edited reads, each in the color of
+    /// its reference (NFOR-06).
+    reference_marks: Vec<ReferenceMark>,
     /// The text under comments, marked as with a highlighter, each in the
     /// colour of its author (W149, W150).
     comment_marks: Vec<(SpanRect, desk_model::AuthorColor)>,
@@ -569,6 +585,7 @@ impl DocumentView {
             template_guide_color: crate::preferences::TEMPLATE_GUIDE_COLOR,
             dragged_guide: None,
             squiggles: Vec::new(),
+            reference_marks: Vec::new(),
             comment_marks: Vec::new(),
             comment_flags: Vec::new(),
             change_marks: Vec::new(),
@@ -1209,6 +1226,32 @@ impl DocumentView {
         if changed {
             self.area.queue_draw();
         }
+    }
+
+    /// Marks the cells that the formula being edited reads.
+    pub(crate) fn set_reference_marks(&self, marks: Vec<ReferenceMark>) {
+        let changed = {
+            let mut state = self.state.borrow_mut();
+            let changed = state.reference_marks != marks;
+            state.reference_marks = marks;
+            changed
+        };
+        if changed {
+            self.area.queue_draw();
+        }
+    }
+
+    /// The cells marked for the formula being edited, with their colors.
+    #[cfg(test)]
+    pub(crate) fn shown_reference_marks(&self) -> Vec<ReferenceMark> {
+        self.state.borrow().reference_marks.clone()
+    }
+
+    /// The part of the area that is in sight: its left, its top, its width and
+    /// its height, in pixels.
+    pub(crate) fn sight(&self) -> (f64, f64, f64, f64) {
+        let (h, v) = (self.scrolled.hadjustment(), self.scrolled.vadjustment());
+        (h.value(), v.value(), h.page_size(), v.page_size())
     }
 
     /// Marks the text under comments (W149).
@@ -2263,6 +2306,8 @@ fn draw_marks(
     if let Some(tabs) = tabs {
         tabs.draw(cr, rect, scale);
     }
+    draw_reference_marks(cr, state, page, rect, scale);
+    cr.set_source_rgba(0.21, 0.52, 0.89, alpha);
     for span in state.shown_selection(page) {
         cr.rectangle(
             rect.x + span.x0 * scale,
@@ -2299,6 +2344,45 @@ fn draw_marks(
         cr.line_to(x, rect.y + caret.bottom * scale);
     }
     cr.stroke().ok();
+}
+
+/// Draws the cells that the formula being edited reads, in the colors of
+/// their references.
+fn draw_reference_marks(
+    cr: &gtk::cairo::Context,
+    state: &State,
+    page: usize,
+    rect: &PageRect,
+    scale: f64,
+) {
+    let here = state.reference_marks.iter();
+    for mark in here.filter(|mark| mark.at.page == page) {
+        let (at, (r, g, b)) = (mark.at, mark.color);
+        let part = |color: u8| f64::from(color) / 255.0;
+        let (r, g, b) = (part(r), part(g), part(b));
+        cr.rectangle(
+            rect.x + at.x0 * scale + 1.0,
+            rect.y + at.y0 * scale + 1.0,
+            (at.x1 - at.x0) * scale - 2.0,
+            (at.y1 - at.y0) * scale - 2.0,
+        );
+        cr.set_source_rgba(r, g, b, 0.22);
+        cr.fill_preserve().ok();
+        cr.set_source_rgb(r, g, b);
+        cr.set_line_width(2.0);
+        cr.stroke().ok();
+        for (x, y) in [(at.x0, at.y0), (at.x1, at.y1)] {
+            if !mark.handles {
+                break;
+            }
+            let (x, y) = (rect.x + x * scale, rect.y + y * scale);
+            cr.arc(x, y, REFERENCE_HANDLE, 0.0, std::f64::consts::TAU);
+            cr.set_source_rgb(1.0, 1.0, 1.0);
+            cr.fill_preserve().ok();
+            cr.set_source_rgb(r, g, b);
+            cr.stroke().ok();
+        }
+    }
 }
 
 /// Turns what is drawn next, at the places of the lines of a page as they

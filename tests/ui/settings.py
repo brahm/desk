@@ -57,8 +57,8 @@ APPS = [
         "Rulers": ["Show Vertical Ruler", "Page Template Guides"],
     }, ["Use Header Names as Labels", "Show Slide Layouts When Adding a Slide"]),
     ("desk-tables", ["General", "Rulers", "Auto-Correction"], {
-        "General": ["When Creating One", "Template", "-Use Header Names as Labels",
-                    "-Show Suggestions When Editing Cells"],
+        "General": ["When Creating One", "Template", "Use Header Names as Labels",
+                    "Show Suggestions When Editing Cells"],
     }, ["Show Word Count", "Show Vertical Ruler", "Invisibles", "Default Font",
         "Page Template Guides"]),
     ("desk-slides", ["General", "Slideshow", "Rulers", "Auto-Correction"], {

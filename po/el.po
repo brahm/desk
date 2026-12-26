@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 09:59+0000\n"
+"POT-Creation-Date: 2026-12-26 13:00+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Greek\n"
@@ -34,7 +34,7 @@ msgstr "Επιλογή θέματος"
 msgid "Start a new presentation, or open an OpenDocument presentation."
 msgstr "Ξεκινήστε μια νέα παρουσίαση ή ανοίξτε μια παρουσίαση OpenDocument."
 
-#: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/main.rs:182
+#: crates/desk-slides/src/main.rs:46 crates/desk-tables/src/main.rs:186
 #: crates/desk-ui/src/object_styles_pane.rs:33
 #: crates/desk-ui/src/shape_library.rs:75 crates/desk-ui/src/templates.rs:227
 msgid "Basic"
@@ -44,19 +44,19 @@ msgstr "Βασικό"
 msgid "White"
 msgstr "Λευκό"
 
-#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
+#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:640
 #: crates/desk-tables/src/inspector.rs:132
-#: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:190
-#: crates/desk-tables/src/main.rs:200 crates/desk-ui/src/formatting.rs:473
+#: crates/desk-tables/src/inspector.rs:153 crates/desk-tables/src/main.rs:194
+#: crates/desk-tables/src/main.rs:204 crates/desk-ui/src/formatting.rs:473
 #: crates/desk-ui/src/inspector.rs:136 crates/desk-ui/src/inspector.rs:175
 #: crates/desk-ui/src/links.rs:105 crates/desk-writer/src/main.rs:234
 msgid "Sheet"
 msgstr "Φύλλο"
 
-#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:560
-#: crates/desk-tables/src/main.rs:190 crates/desk-tables/src/main.rs:200
+#: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:640
+#: crates/desk-tables/src/main.rs:194 crates/desk-tables/src/main.rs:204
 #: crates/desk-ui/src/editing/sheets.rs:65
-#: crates/desk-ui/src/editing/tables.rs:467
+#: crates/desk-ui/src/editing/tables.rs:457
 #: crates/desk-ui/src/formatting.rs:503 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:147
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
@@ -84,47 +84,46 @@ msgstr "Διαφάνεια…"
 msgid "Power_Point…"
 msgstr "Power_Point…"
 
-#: crates/desk-tables/src/area.rs:41 crates/desk-tables/src/main.rs:142
+#: crates/desk-tables/src/area.rs:43 crates/desk-tables/src/main.rs:142
 msgid "Tables and Charts"
 msgstr "Πίνακες και γραφήματα"
 
-#: crates/desk-tables/src/area.rs:47 crates/desk-ui/src/table_styles.rs:140
-#: crates/desk-ui/src/table_styles.rs:235
+#: crates/desk-tables/src/area.rs:49 crates/desk-ui/src/table_styles.rs:314
 msgid "Table Styles"
 msgstr "Στυλ πινάκων"
 
-#: crates/desk-tables/src/area.rs:53 crates/desk-ui/src/comments_page.rs:206
-#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:6011
+#: crates/desk-tables/src/area.rs:55 crates/desk-ui/src/comments_page.rs:206
+#: crates/desk-ui/src/properties.rs:106 crates/desk-ui/src/window.rs:6027
 #: crates/desk-ui/src/window/slides.rs:123
 msgid "Comments"
 msgstr "Σχόλια"
 
-#: crates/desk-tables/src/area.rs:56 crates/desk-ui/src/find.rs:732
-#: crates/desk-ui/src/window.rs:6025
+#: crates/desk-tables/src/area.rs:58 crates/desk-ui/src/find.rs:732
+#: crates/desk-ui/src/window.rs:6041
 msgid "Search Results"
 msgstr "Αποτελέσματα αναζήτησης"
 
-#: crates/desk-tables/src/area.rs:57
+#: crates/desk-tables/src/area.rs:59
 msgid "Formula List"
 msgstr "Λίστα τύπων"
 
-#: crates/desk-tables/src/area.rs:154
+#: crates/desk-tables/src/area.rs:156
 msgid "No Formulas"
 msgstr "Κανένας τύπος"
 
-#: crates/desk-tables/src/area.rs:155
+#: crates/desk-tables/src/area.rs:157
 msgid "The formulas of the document show here, with their results."
 msgstr "Οι τύποι του εγγράφου εμφανίζονται εδώ, με τα αποτελέσματά τους."
 
-#: crates/desk-tables/src/area.rs:294
+#: crates/desk-tables/src/area.rs:296
 msgid "In “{sheet}”"
 msgstr "Στο «{sheet}»"
 
-#: crates/desk-tables/src/area.rs:506 crates/desk-ui/src/undo_names.rs:186
+#: crates/desk-tables/src/area.rs:508 crates/desk-ui/src/undo_names.rs:186
 msgid "Rename Sheet"
 msgstr "Μετονομασία φύλλου"
 
-#: crates/desk-tables/src/area.rs:511 crates/desk-tables/src/inspector.rs:129
+#: crates/desk-tables/src/area.rs:513 crates/desk-tables/src/inspector.rs:129
 #: crates/desk-ui/src/chart_pane.rs:537 crates/desk-ui/src/custom_format.rs:441
 #: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
 #: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:127
@@ -134,7 +133,8 @@ msgstr "Μετονομασία φύλλου"
 msgid "Name"
 msgstr "Όνομα"
 
-#: crates/desk-tables/src/area.rs:513 crates/desk-ui/src/auto_numbers.rs:91
+#: crates/desk-tables/src/area.rs:515 crates/desk-tables/src/area.rs:552
+#: crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:755
 #: crates/desk-ui/src/custom_format.rs:537
 #: crates/desk-ui/src/custom_format.rs:641
@@ -148,113 +148,138 @@ msgstr "Όνομα"
 #: crates/desk-ui/src/styles_drawer.rs:663
 #: crates/desk-ui/src/styles_drawer.rs:796
 #: crates/desk-ui/src/styles_drawer.rs:869 crates/desk-ui/src/thumbnails.rs:788
-#: crates/desk-ui/src/window.rs:2522 crates/desk-ui/src/window.rs:2659
-#: crates/desk-ui/src/window.rs:2851 crates/desk-ui/src/window.rs:3003
-#: crates/desk-ui/src/window.rs:3042 crates/desk-ui/src/window.rs:3094
-#: crates/desk-ui/src/window.rs:3213 crates/desk-ui/src/window.rs:3275
-#: crates/desk-ui/src/window.rs:3613 crates/desk-ui/src/window.rs:3755
-#: crates/desk-ui/src/window.rs:4014 crates/desk-ui/src/window.rs:4261
-#: crates/desk-ui/src/window.rs:4315 crates/desk-ui/src/window.rs:5311
+#: crates/desk-ui/src/window.rs:2517 crates/desk-ui/src/window.rs:2654
+#: crates/desk-ui/src/window.rs:2855 crates/desk-ui/src/window.rs:3010
+#: crates/desk-ui/src/window.rs:3049 crates/desk-ui/src/window.rs:3101
+#: crates/desk-ui/src/window.rs:3220 crates/desk-ui/src/window.rs:3282
+#: crates/desk-ui/src/window.rs:3623 crates/desk-ui/src/window.rs:3765
+#: crates/desk-ui/src/window.rs:4025 crates/desk-ui/src/window.rs:4272
+#: crates/desk-ui/src/window.rs:4326 crates/desk-ui/src/window.rs:5327
 #: crates/desk-ui/src/window/format_actions.rs:538
 #: crates/desk-ui/src/window/objects.rs:487
 #: crates/desk-ui/src/window/objects.rs:518
 msgid "_Cancel"
 msgstr "Ακύ_ρωση"
 
-#: crates/desk-tables/src/area.rs:514 crates/desk-ui/src/styles_drawer.rs:664
-#: crates/desk-ui/src/window.rs:3214
+#: crates/desk-tables/src/area.rs:516 crates/desk-ui/src/styles_drawer.rs:664
+#: crates/desk-ui/src/window.rs:3221
 #: crates/desk-ui/src/window/format_actions.rs:539
 #: crates/desk-ui/src/window/objects.rs:519
 #: crates/desk-ui/src/window/rename.rs:43
 msgid "_Rename"
 msgstr "_Μετονομασία"
 
-#: crates/desk-tables/src/area.rs:570
+#: crates/desk-tables/src/area.rs:545
+msgid "Go to Cell"
+msgstr "Μετάβαση σε κελί"
+
+#: crates/desk-tables/src/area.rs:550 crates/desk-ui/src/change_bubble.rs:185
+#: crates/desk-ui/src/formatting.rs:515 crates/desk-ui/src/rules_pane.rs:102
+msgid "Cell"
+msgstr "Κελί"
+
+#: crates/desk-tables/src/area.rs:553
+msgid "_Go"
+msgstr "_Μετάβαση"
+
+#: crates/desk-tables/src/area.rs:603 crates/desk-tables/src/inspector.rs:142
+msgid "Tables"
+msgstr "Πίνακες"
+
+#: crates/desk-tables/src/area.rs:650
 msgid "(copy)"
 msgstr "(αντίγραφο)"
 
-#: crates/desk-tables/src/bars.rs:26
+#: crates/desk-tables/src/bars.rs:29
 msgid "_Sum"
 msgstr "Ά_θροισμα"
 
-#: crates/desk-tables/src/bars.rs:27
+#: crates/desk-tables/src/bars.rs:30
 msgid "_Average"
 msgstr "_Μέσος όρος"
 
-#: crates/desk-tables/src/bars.rs:28
+#: crates/desk-tables/src/bars.rs:31
 msgid "_Minimum"
 msgstr "Ε_λάχιστο"
 
-#: crates/desk-tables/src/bars.rs:29
+#: crates/desk-tables/src/bars.rs:32
 msgid "Ma_ximum"
 msgstr "Μέ_γιστο"
 
-#: crates/desk-tables/src/bars.rs:30
+#: crates/desk-tables/src/bars.rs:33
 msgid "_Count"
 msgstr "_Πλήθος"
 
-#: crates/desk-tables/src/bars.rs:31
+#: crates/desk-tables/src/bars.rs:34
 msgid "_Product"
 msgstr "Γ_ινόμενο"
 
-#: crates/desk-tables/src/bars.rs:39
+#: crates/desk-tables/src/bars.rs:42
 msgid "More _Functions…"
 msgstr "Περισσότερες _συναρτήσεις…"
 
-#: crates/desk-tables/src/bars.rs:59
+#: crates/desk-tables/src/bars.rs:76
 msgid "Formula Bar"
 msgstr "Γραμμή τύπων"
 
-#: crates/desk-tables/src/bars.rs:66
+#: crates/desk-tables/src/bars.rs:85
 msgid "Cell in Focus"
 msgstr "Ενεργό κελί"
 
-#: crates/desk-tables/src/bars.rs:71 crates/desk-tables/src/bars.rs:73
+#: crates/desk-tables/src/bars.rs:92 crates/desk-tables/src/bars.rs:94
 msgid "Function"
 msgstr "Συνάρτηση"
 
-#: crates/desk-tables/src/bars.rs:76
+#: crates/desk-tables/src/bars.rs:97
 msgid "Cell Content"
 msgstr "Περιεχόμενο κελιού"
 
-#: crates/desk-tables/src/bars.rs:90
+#: crates/desk-tables/src/bars.rs:109 crates/desk-ui/src/editing/formula.rs:328
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: crates/desk-tables/src/bars.rs:110 crates/desk-ui/src/editing/formula.rs:329
+msgid "Accept"
+msgstr "Αποδοχή"
+
+#: crates/desk-tables/src/bars.rs:264
 msgid "AVERAGE"
 msgstr "AVERAGE"
 
-#: crates/desk-tables/src/bars.rs:90
+#: crates/desk-tables/src/bars.rs:264
 msgid "COUNT"
 msgstr "COUNT"
 
-#: crates/desk-tables/src/bars.rs:90
+#: crates/desk-tables/src/bars.rs:264
 msgid "MAX"
 msgstr "MAX"
 
-#: crates/desk-tables/src/bars.rs:90
+#: crates/desk-tables/src/bars.rs:264
 msgid "MIN"
 msgstr "MIN"
 
-#: crates/desk-tables/src/bars.rs:90
+#: crates/desk-tables/src/bars.rs:264
 msgid "SUM"
 msgstr "SUM"
 
-#: crates/desk-tables/src/bars.rs:118 crates/desk-tables/src/bars.rs:121
+#: crates/desk-tables/src/bars.rs:292 crates/desk-tables/src/bars.rs:295
 #: crates/desk-ui/src/undo_names.rs:181
 msgid "Add Sheet"
 msgstr "Προσθήκη φύλλου"
 
-#: crates/desk-tables/src/bars.rs:128 crates/desk-tables/src/inspector.rs:141
+#: crates/desk-tables/src/bars.rs:302 crates/desk-tables/src/inspector.rs:141
 msgid "Sheets"
 msgstr "Φύλλα"
 
-#: crates/desk-tables/src/bars.rs:142
+#: crates/desk-tables/src/bars.rs:316
 msgid "Instant Calculations"
 msgstr "Άμεσοι υπολογισμοί"
 
-#: crates/desk-tables/src/bars.rs:218
+#: crates/desk-tables/src/bars.rs:392
 msgid "{name} ({n} of {count})"
 msgstr "{name} ({n} από {count})"
 
-#: crates/desk-tables/src/bars.rs:226
+#: crates/desk-tables/src/bars.rs:400
 msgid "{n} cell"
 msgid_plural "{n} cells"
 msgstr[0] "{n} κελί"
@@ -292,10 +317,6 @@ msgid "Select a table to sort, filter and categorize it."
 msgstr ""
 "Επιλέξτε έναν πίνακα για να τον ταξινομήσετε, να τον φιλτράρετε και να τον "
 "κατηγοριοποιήσετε."
-
-#: crates/desk-tables/src/inspector.rs:142
-msgid "Tables"
-msgstr "Πίνακες"
 
 #: crates/desk-tables/src/inspector.rs:143
 msgid "Charts"
@@ -394,11 +415,11 @@ msgstr "Εμφάνιση όλων _των γραμμών"
 msgid "Un_hide All Columns"
 msgstr "Εμφάνιση _όλων των στηλών"
 
-#: crates/desk-tables/src/main.rs:124
+#: crates/desk-tables/src/main.rs:124 crates/desk-ui/src/table_styles.rs:172
 msgid "Checklist"
 msgstr "Λίστα ελέγχου"
 
-#: crates/desk-tables/src/main.rs:127
+#: crates/desk-tables/src/main.rs:127 crates/desk-ui/src/table_styles.rs:173
 msgid "Checklist With Sums"
 msgstr "Λίστα ελέγχου με αθροίσματα"
 
@@ -450,82 +471,94 @@ msgstr "_CSV…"
 msgid "For_mula Bar"
 msgstr "_Γραμμή τύπων"
 
-#: crates/desk-tables/src/main.rs:144
+#: crates/desk-tables/src/main.rs:145
+msgid "Edit Cell as Formula"
+msgstr "Επεξεργασία κελιού ως τύπου"
+
+#: crates/desk-tables/src/main.rs:146
+msgid "Go to _Cell…"
+msgstr "_Μετάβαση σε κελί…"
+
+#: crates/desk-tables/src/main.rs:147
+msgid "Go to Table"
+msgstr "Μετάβαση σε πίνακα"
+
+#: crates/desk-tables/src/main.rs:148
 msgid "_Sheet"
 msgstr "_Φύλλο"
 
-#: crates/desk-tables/src/main.rs:145
+#: crates/desk-tables/src/main.rs:149
 msgid "_Duplicate Sheet"
 msgstr "_Διπλότυπο φύλλου"
 
-#: crates/desk-tables/src/main.rs:146 crates/desk-ui/src/commands.rs:1601
+#: crates/desk-tables/src/main.rs:150 crates/desk-ui/src/commands.rs:1607
 msgid "Re_name…"
 msgstr "_Μετονομασία…"
 
-#: crates/desk-tables/src/main.rs:147
+#: crates/desk-tables/src/main.rs:151
 msgid "Move _Left"
 msgstr "Μετακίνηση _αριστερά"
 
-#: crates/desk-tables/src/main.rs:148
+#: crates/desk-tables/src/main.rs:152
 msgid "Move _Right"
 msgstr "Μ_ετακίνηση δεξιά"
 
-#: crates/desk-tables/src/main.rs:149 crates/desk-tables/src/main.rs:157
-#: crates/desk-ui/src/commands.rs:1326 crates/desk-ui/src/commands.rs:2210
+#: crates/desk-tables/src/main.rs:153 crates/desk-tables/src/main.rs:161
+#: crates/desk-ui/src/commands.rs:1332 crates/desk-ui/src/commands.rs:2216
 #: crates/desk-ui/src/custom_format.rs:642
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
-#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3276
-#: crates/desk-ui/src/window.rs:4015 crates/desk-ui/src/window/objects.rs:488
+#: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3283
+#: crates/desk-ui/src/window.rs:4026 crates/desk-ui/src/window/objects.rs:488
 msgid "_Delete"
 msgstr "Δ_ιαγραφή"
 
-#: crates/desk-tables/src/main.rs:150
+#: crates/desk-tables/src/main.rs:154
 msgid "Move _Up"
 msgstr "Μετακίνηση _πάνω"
 
-#: crates/desk-tables/src/main.rs:151
+#: crates/desk-tables/src/main.rs:155
 msgid "Move Do_wn"
 msgstr "Μετακίνηση _κάτω"
 
-#: crates/desk-tables/src/main.rs:154
+#: crates/desk-tables/src/main.rs:158
 msgid "Move to the _Previous Sheet"
 msgstr "_Μετακίνηση στο προηγούμενο φύλλο"
 
-#: crates/desk-tables/src/main.rs:156
+#: crates/desk-tables/src/main.rs:160
 msgid "Move to the _Next Sheet"
 msgstr "Μετακίνηση στο _επόμενο φύλλο"
 
-#: crates/desk-tables/src/main.rs:160
+#: crates/desk-tables/src/main.rs:164
 msgid "_Function"
 msgstr "_Συνάρτηση"
 
-#: crates/desk-tables/src/main.rs:165 crates/desk-tables/src/main.rs:167
+#: crates/desk-tables/src/main.rs:169 crates/desk-tables/src/main.rs:171
 msgid "OpenDocument Spreadsheet"
 msgstr "Υπολογιστικό φύλλο OpenDocument"
 
-#: crates/desk-tables/src/main.rs:173
+#: crates/desk-tables/src/main.rs:177
 msgid "OpenDocument Spreadsheet Template"
 msgstr "Πρότυπο υπολογιστικού φύλλου OpenDocument"
 
-#: crates/desk-tables/src/main.rs:178 crates/desk-writer/src/main.rs:100
+#: crates/desk-tables/src/main.rs:182 crates/desk-writer/src/main.rs:100
 msgid "Choose a Template"
 msgstr "Επιλογή προτύπου"
 
-#: crates/desk-tables/src/main.rs:179
+#: crates/desk-tables/src/main.rs:183
 msgid "Start a new spreadsheet, or open an OpenDocument spreadsheet."
 msgstr ""
 "Ξεκινήστε ένα νέο υπολογιστικό φύλλο ή ανοίξτε ένα υπολογιστικό φύλλο "
 "OpenDocument."
 
-#: crates/desk-tables/src/main.rs:185
+#: crates/desk-tables/src/main.rs:189
 #: crates/desk-ui/src/cell_format_pane/items.rs:62
-#: crates/desk-ui/src/preferences.rs:1482 crates/desk-ui/src/templates.rs:231
+#: crates/desk-ui/src/preferences.rs:1502 crates/desk-ui/src/templates.rs:231
 #: crates/desk-ui/src/window/slides.rs:410
 msgid "Blank"
 msgstr "Κενό"
 
-#: crates/desk-tables/src/main.rs:203
+#: crates/desk-tables/src/main.rs:207
 msgid "Desk Tables opens OpenDocument spreadsheets (.ods)."
 msgstr "Το Desk Tables ανοίγει υπολογιστικά φύλλα OpenDocument (.ods)."
 
@@ -611,7 +644,7 @@ msgstr "Επ_ιλογή…"
 msgid "_Blank Sheet"
 msgstr "_Κενό φύλλο"
 
-#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:777
+#: crates/desk-tables/src/menus.rs:151 crates/desk-ui/src/commands.rs:783
 msgid "_Duplicate"
 msgstr "_Διπλότυπο"
 
@@ -720,7 +753,7 @@ msgstr "Παραμονή στη σελίδα"
 
 #: crates/desk-ui/src/arrange_pane.rs:45 crates/desk-ui/src/arrange_pane.rs:335
 #: crates/desk-ui/src/fill_rows.rs:94 crates/desk-ui/src/lists_pane.rs:883
-#: crates/desk-ui/src/object_styles_pane.rs:557
+#: crates/desk-ui/src/object_styles_pane.rs:567
 #: crates/desk-ui/src/object_text_pane.rs:455 crates/desk-ui/src/ready.rs:625
 #: crates/desk-ui/src/rows.rs:81 crates/desk-ui/src/rows.rs:150
 #: crates/desk-ui/src/rows.rs:400 crates/desk-ui/src/rows/pane.rs:174
@@ -740,7 +773,7 @@ msgid "Corner"
 msgstr "Γωνιακή"
 
 #: crates/desk-ui/src/arrange_pane.rs:263 crates/desk-ui/src/formatting.rs:362
-#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4594
+#: crates/desk-ui/src/inspector.rs:133 crates/desk-ui/src/window.rs:4610
 msgid "Arrange"
 msgstr "Τακτοποίηση"
 
@@ -832,7 +865,7 @@ msgid "On"
 msgstr "Ενεργή"
 
 #: crates/desk-ui/src/arrange_pane.rs:338 crates/desk-ui/src/fill_rows.rs:38
-#: crates/desk-ui/src/undo_names.rs:315
+#: crates/desk-ui/src/undo_names.rs:316
 msgid "Original Size"
 msgstr "Αρχικό μέγεθος"
 
@@ -840,7 +873,7 @@ msgstr "Αρχικό μέγεθος"
 msgid "The size it was made at"
 msgstr "Το μέγεθος στο οποίο φτιάχτηκε"
 
-#: crates/desk-ui/src/arrange_pane.rs:342 crates/desk-ui/src/undo_names.rs:320
+#: crates/desk-ui/src/arrange_pane.rs:342 crates/desk-ui/src/undo_names.rs:321
 msgid "Rotate"
 msgstr "Περιστροφή"
 
@@ -875,7 +908,7 @@ msgstr "Κινείται μαζί με το κείμενο, ως χαρακτή�
 #: crates/desk-ui/src/arrange_pane.rs:371
 #: crates/desk-ui/src/cell_format_pane.rs:461
 #: crates/desk-ui/src/cell_format_pane.rs:820
-#: crates/desk-ui/src/format_pane.rs:50 crates/desk-ui/src/preferences.rs:1121
+#: crates/desk-ui/src/format_pane.rs:50 crates/desk-ui/src/preferences.rs:1141
 #: crates/desk-ui/src/spelling_page.rs:371
 msgid "Automatic"
 msgstr "Αυτόματα"
@@ -964,7 +997,7 @@ msgid "Bottom"
 msgstr "Κάτω"
 
 #: crates/desk-ui/src/arrange_pane.rs:417
-#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:322
+#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:323
 msgid "Title Position"
 msgstr "Θέση τίτλου"
 
@@ -1015,7 +1048,7 @@ msgstr "Κεφαλίδα"
 msgid "_Position"
 msgstr "_Θέση"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2237
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2243
 msgid "_Alignment"
 msgstr "Στ_οίχιση"
 
@@ -1025,7 +1058,7 @@ msgstr "Στ_οίχιση"
 msgid "Left"
 msgstr "Αριστερά"
 
-#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1229
+#: crates/desk-ui/src/auto_numbers.rs:58 crates/desk-ui/src/commands.rs:1235
 #: crates/desk-ui/src/format_pane.rs:63
 #: crates/desk-ui/src/object_text_pane.rs:65 crates/desk-ui/src/tab_stops.rs:42
 msgid "Center"
@@ -1201,8 +1234,8 @@ msgstr ""
 "αυτό το έγγραφο."
 
 #: crates/desk-ui/src/captured_pages.rs:30
-#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3035
-#: crates/desk-ui/src/window.rs:3206
+#: crates/desk-ui/src/page_templates.rs:32 crates/desk-ui/src/window.rs:3042
+#: crates/desk-ui/src/window.rs:3213
 msgid "_Name"
 msgstr "Ό_νομα"
 
@@ -1211,25 +1244,25 @@ msgid "Captured"
 msgstr "Καταγράφηκε"
 
 #: crates/desk-ui/src/captured_pages.rs:45
-#: crates/desk-ui/src/function_browser.rs:143 crates/desk-ui/src/window.rs:4564
-#: crates/desk-ui/src/window.rs:4572 crates/desk-ui/src/window/header.rs:92
+#: crates/desk-ui/src/function_browser.rs:143 crates/desk-ui/src/window.rs:4580
+#: crates/desk-ui/src/window.rs:4588 crates/desk-ui/src/window/header.rs:92
 #: crates/desk-ui/src/window/header.rs:95
 msgid "Insert"
 msgstr "Εισαγωγή"
 
-#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1739
+#: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1745
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
 #: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:46
-#: crates/desk-ui/src/window.rs:6603
+#: crates/desk-ui/src/window.rs:6619
 msgid "Delete"
 msgstr "Διαγραφή"
 
 #: crates/desk-ui/src/captured_pages.rs:78 crates/desk-ui/src/export.rs:213
-#: crates/desk-ui/src/lib.rs:233 crates/desk-ui/src/page_templates.rs:106
+#: crates/desk-ui/src/lib.rs:234 crates/desk-ui/src/page_templates.rs:106
 #: crates/desk-ui/src/replace_file.rs:113
-#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2679
-#: crates/desk-ui/src/window.rs:3909 crates/desk-ui/src/window.rs:5943
+#: crates/desk-ui/src/styles_drawer.rs:546 crates/desk-ui/src/window.rs:2674
+#: crates/desk-ui/src/window.rs:3920 crates/desk-ui/src/window.rs:5959
 #: crates/desk-ui/src/window/format_actions.rs:561
 #: crates/desk-ui/src/window/insert_actions.rs:178
 msgid "_Close"
@@ -1299,7 +1332,7 @@ msgid "Text"
 msgstr "Κείμενο"
 
 #: crates/desk-ui/src/cell_format_pane.rs:36
-#: crates/desk-ui/src/commands.rs:1658 crates/desk-ui/src/custom_format.rs:29
+#: crates/desk-ui/src/commands.rs:1664 crates/desk-ui/src/custom_format.rs:29
 msgid "Date & Time"
 msgstr "Ημερομηνία και ώρα"
 
@@ -1513,7 +1546,7 @@ msgid "Custom"
 msgstr "Προσαρμοσμένο"
 
 #: crates/desk-ui/src/cell_format_pane.rs:461
-#: crates/desk-ui/src/preferences.rs:1239
+#: crates/desk-ui/src/preferences.rs:1259
 msgid "Units"
 msgstr "Μονάδες"
 
@@ -1640,11 +1673,6 @@ msgid_plural "{n} Paragraphs"
 msgstr[0] "{n} παράγραφος"
 msgstr[1] "{n} παράγραφοι"
 
-#: crates/desk-ui/src/change_bubble.rs:185 crates/desk-ui/src/formatting.rs:515
-#: crates/desk-ui/src/rules_pane.rs:102
-msgid "Cell"
-msgstr "Κελί"
-
 #: crates/desk-ui/src/change_bubble.rs:187 crates/desk-ui/src/formatting.rs:457
 msgid "Object"
 msgstr "Αντικείμενο"
@@ -1686,8 +1714,8 @@ msgid "Row"
 msgstr "Γραμμή"
 
 #: crates/desk-ui/src/chart_data.rs:237 crates/desk-ui/src/chart_pane.rs:30
-#: crates/desk-ui/src/window/tables.rs:406
-#: crates/desk-ui/src/window/tables.rs:435
+#: crates/desk-ui/src/window/tables.rs:408
+#: crates/desk-ui/src/window/tables.rs:437
 msgid "Column"
 msgstr "Στήλη"
 
@@ -1699,60 +1727,60 @@ msgstr "Τέλος"
 msgid "Chart Data"
 msgstr "Δεδομένα γραφήματος"
 
-#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:407
+#: crates/desk-ui/src/chart_pane.rs:31 crates/desk-ui/src/window/tables.rs:409
 msgid "Stacked Column"
 msgstr "Στοιβαγμένες στήλες"
 
 #: crates/desk-ui/src/chart_pane.rs:32 crates/desk-ui/src/ready.rs:699
-#: crates/desk-ui/src/window/tables.rs:408
-#: crates/desk-ui/src/window/tables.rs:436
+#: crates/desk-ui/src/window/tables.rs:410
+#: crates/desk-ui/src/window/tables.rs:438
 msgid "Bar"
 msgstr "Ράβδοι"
 
-#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:409
+#: crates/desk-ui/src/chart_pane.rs:33 crates/desk-ui/src/window/tables.rs:411
 msgid "Stacked Bar"
 msgstr "Στοιβαγμένες ράβδοι"
 
 #: crates/desk-ui/src/chart_pane.rs:34 crates/desk-ui/src/inspector.rs:119
-#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:410
+#: crates/desk-ui/src/tab_stops.rs:53 crates/desk-ui/src/window/tables.rs:412
 msgid "Line"
 msgstr "Γραμμή"
 
-#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:411
+#: crates/desk-ui/src/chart_pane.rs:35 crates/desk-ui/src/window/tables.rs:413
 msgid "Area"
 msgstr "Περιοχή"
 
-#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:412
+#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:414
 msgid "Stacked Area"
 msgstr "Στοιβαγμένη περιοχή"
 
-#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:413
+#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/window/tables.rs:415
 msgid "Pie"
 msgstr "Πίτα"
 
-#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:414
+#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:416
 msgid "Donut"
 msgstr "Δακτύλιος"
 
-#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:415
-#: crates/desk-ui/src/window/tables.rs:437
+#: crates/desk-ui/src/chart_pane.rs:39 crates/desk-ui/src/window/tables.rs:417
+#: crates/desk-ui/src/window/tables.rs:439
 msgid "Scatter"
 msgstr "Διασπορά"
 
-#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:416
-#: crates/desk-ui/src/window/tables.rs:438
+#: crates/desk-ui/src/chart_pane.rs:40 crates/desk-ui/src/window/tables.rs:418
+#: crates/desk-ui/src/window/tables.rs:440
 msgid "Bubble"
 msgstr "Φυσαλίδες"
 
-#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:417
+#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:419
 msgid "Radar"
 msgstr "Ραντάρ"
 
-#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:418
+#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:420
 msgid "Mixed"
 msgstr "Μικτό"
 
-#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:419
+#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:421
 msgid "2-Axis"
 msgstr "Δύο αξόνων"
 
@@ -1857,7 +1885,7 @@ msgid "Chart Type"
 msgstr "Τύπος γραφήματος"
 
 #: crates/desk-ui/src/chart_pane.rs:328 crates/desk-ui/src/undo_names.rs:292
-#: crates/desk-ui/src/window/tables.rs:447
+#: crates/desk-ui/src/window/tables.rs:449
 msgid "3D"
 msgstr "3Δ"
 
@@ -1982,13 +2010,13 @@ msgstr "Τρισδιάστατη σκηνή"
 msgid "Text Of"
 msgstr "Κείμενο του"
 
-#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1129
+#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/commands.rs:1135
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
 msgid "Bold"
 msgstr "Έντονα"
 
-#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1132
+#: crates/desk-ui/src/chart_pane.rs:411 crates/desk-ui/src/commands.rs:1138
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
 #: crates/desk-ui/src/style_looks.rs:48
@@ -1997,7 +2025,7 @@ msgstr "Πλάγια"
 
 #: crates/desk-ui/src/chart_pane.rs:416
 #: crates/desk-ui/src/object_text_pane.rs:136
-#: crates/desk-ui/src/preferences.rs:1583
+#: crates/desk-ui/src/preferences.rs:1603
 msgid "Font"
 msgstr "Γραμματοσειρά"
 
@@ -2185,7 +2213,7 @@ msgstr "Γραμμές αναφοράς"
 msgid "Series"
 msgstr "Σειρά"
 
-#: crates/desk-ui/src/chart_pane.rs:564 crates/desk-ui/src/undo_names.rs:309
+#: crates/desk-ui/src/chart_pane.rs:564 crates/desk-ui/src/undo_names.rs:310
 msgid "Label Position"
 msgstr "Θέση ετικέτας"
 
@@ -2247,7 +2275,7 @@ msgstr "Αντιγραφή στυλ"
 msgid "Paste Style"
 msgstr "Επικόλληση στυλ"
 
-#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_styles.rs:149
+#: crates/desk-ui/src/chart_pane.rs:617 crates/desk-ui/src/table_styles.rs:228
 msgid "Create Style"
 msgstr "Δημιουργία στυλ"
 
@@ -2311,1974 +2339,1974 @@ msgstr "Χρώμα εγγράφου"
 msgid "Custom…"
 msgstr "Προσαρμοσμένο…"
 
-#: crates/desk-ui/src/commands.rs:724 crates/desk-ui/src/commands.rs:735
+#: crates/desk-ui/src/commands.rs:730 crates/desk-ui/src/commands.rs:741
 msgid "New document"
 msgstr "Νέο έγγραφο"
 
-#: crates/desk-ui/src/commands.rs:729
+#: crates/desk-ui/src/commands.rs:735
 msgid "_New Document"
 msgstr "Νέ_ο έγγραφο"
 
-#: crates/desk-ui/src/commands.rs:730 crates/desk-ui/src/commands.rs:748
+#: crates/desk-ui/src/commands.rs:736 crates/desk-ui/src/commands.rs:754
 msgid "New…"
 msgstr "Νέο…"
 
-#: crates/desk-ui/src/commands.rs:742
+#: crates/desk-ui/src/commands.rs:748
 msgid "New window"
 msgstr "Νέο παράθυρο"
 
-#: crates/desk-ui/src/commands.rs:747
+#: crates/desk-ui/src/commands.rs:753
 msgid "_New Window"
 msgstr "_Νέο παράθυρο"
 
-#: crates/desk-ui/src/commands.rs:751
+#: crates/desk-ui/src/commands.rs:757
 msgid "Open a document"
 msgstr "Άνοιγμα εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:756
+#: crates/desk-ui/src/commands.rs:762
 msgid "_Open…"
 msgstr "Ά_νοιγμα…"
 
-#: crates/desk-ui/src/commands.rs:757
+#: crates/desk-ui/src/commands.rs:763
 msgid "_Clear List"
 msgstr "_Εκκαθάριση λίστας"
 
-#: crates/desk-ui/src/commands.rs:758
+#: crates/desk-ui/src/commands.rs:764
 msgid "Clear the list of recent documents"
 msgstr "Εκκαθάριση της λίστας πρόσφατων εγγράφων"
 
-#: crates/desk-ui/src/commands.rs:760 crates/desk-ui/src/window.rs:2965
+#: crates/desk-ui/src/commands.rs:766 crates/desk-ui/src/window.rs:2970
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: crates/desk-ui/src/commands.rs:760 crates/desk-ui/src/window.rs:4263
+#: crates/desk-ui/src/commands.rs:766 crates/desk-ui/src/window.rs:4274
 msgid "_Save"
 msgstr "Απο_θήκευση"
 
-#: crates/desk-ui/src/commands.rs:763
+#: crates/desk-ui/src/commands.rs:769
 msgid "Save As"
 msgstr "Αποθήκευση ως"
 
-#: crates/desk-ui/src/commands.rs:768
+#: crates/desk-ui/src/commands.rs:774
 msgid "Save _As…"
 msgstr "Αποθήκευση _ως…"
 
-#: crates/desk-ui/src/commands.rs:769
+#: crates/desk-ui/src/commands.rs:775
 msgid "Print"
 msgstr "Εκτύπωση"
 
-#: crates/desk-ui/src/commands.rs:769
+#: crates/desk-ui/src/commands.rs:775
 msgid "_Print…"
 msgstr "Εκ_τύπωση…"
 
-#: crates/desk-ui/src/commands.rs:772 crates/desk-ui/src/commands.rs:1316
+#: crates/desk-ui/src/commands.rs:778 crates/desk-ui/src/commands.rs:1322
 #: crates/desk-ui/src/undo_names.rs:71
 msgid "Duplicate"
 msgstr "Διπλότυπο"
 
-#: crates/desk-ui/src/commands.rs:780
+#: crates/desk-ui/src/commands.rs:786
 msgid "Document info"
 msgstr "Πληροφορίες εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:785
+#: crates/desk-ui/src/commands.rs:791
 msgid "Document _Info"
 msgstr "_Πληροφορίες εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:789
+#: crates/desk-ui/src/commands.rs:795
 msgid "Close the document"
 msgstr "Κλείσιμο του εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:794
+#: crates/desk-ui/src/commands.rs:800
 msgid "C_lose"
 msgstr "_Κλείσιμο"
 
-#: crates/desk-ui/src/commands.rs:797
+#: crates/desk-ui/src/commands.rs:803
 msgid "Close the window"
 msgstr "Κλείσιμο του παραθύρου"
 
-#: crates/desk-ui/src/commands.rs:802
+#: crates/desk-ui/src/commands.rs:808
 msgid "Close _Window"
 msgstr "Κλείσιμο _παραθύρου"
 
-#: crates/desk-ui/src/commands.rs:805
+#: crates/desk-ui/src/commands.rs:811
 msgid "Close all windows"
 msgstr "Κλείσιμο όλων των παραθύρων"
 
-#: crates/desk-ui/src/commands.rs:810
+#: crates/desk-ui/src/commands.rs:816
 msgid "Close _All Windows"
 msgstr "Κλείσιμο όλων των _παραθύρων"
 
-#: crates/desk-ui/src/commands.rs:811
+#: crates/desk-ui/src/commands.rs:817
 msgid "Move Tab to _New Window"
 msgstr "Μετακίνηση καρτέλας σε _νέο παράθυρο"
 
-#: crates/desk-ui/src/commands.rs:812
+#: crates/desk-ui/src/commands.rs:818
 msgid "_Merge All Windows"
 msgstr "_Συγχώνευση όλων των παραθύρων"
 
-#: crates/desk-ui/src/commands.rs:815
+#: crates/desk-ui/src/commands.rs:821
 msgid "Previous or next document"
 msgstr "Προηγούμενο ή επόμενο έγγραφο"
 
-#: crates/desk-ui/src/commands.rs:821
+#: crates/desk-ui/src/commands.rs:827
 msgid "Next or previous document"
 msgstr "Επόμενο ή προηγούμενο έγγραφο"
 
-#: crates/desk-ui/src/commands.rs:827
+#: crates/desk-ui/src/commands.rs:833
 msgid "First to ninth document"
 msgstr "Πρώτο έως ένατο έγγραφο"
 
-#: crates/desk-ui/src/commands.rs:834 crates/desk-ui/src/preferences.rs:973
+#: crates/desk-ui/src/commands.rs:840 crates/desk-ui/src/preferences.rs:985
 msgid "Preferences"
 msgstr "Προτιμήσεις"
 
-#: crates/desk-ui/src/commands.rs:839
+#: crates/desk-ui/src/commands.rs:845
 msgid "_Preferences"
 msgstr "Π_ροτιμήσεις"
 
-#: crates/desk-ui/src/commands.rs:840
+#: crates/desk-ui/src/commands.rs:846
 msgid "Settings…"
 msgstr "Προτιμήσεις…"
 
-#: crates/desk-ui/src/commands.rs:843
+#: crates/desk-ui/src/commands.rs:849
 msgid "Keyboard shortcuts"
 msgstr "Συντομεύσεις πληκτρολογίου"
 
-#: crates/desk-ui/src/commands.rs:848
+#: crates/desk-ui/src/commands.rs:854
 msgid "_Keyboard Shortcuts"
 msgstr "Σ_υντομεύσεις πληκτρολογίου"
 
-#: crates/desk-ui/src/commands.rs:851
+#: crates/desk-ui/src/commands.rs:857
 msgid "Search commands"
 msgstr "Αναζήτηση εντολών"
 
-#: crates/desk-ui/src/commands.rs:856
+#: crates/desk-ui/src/commands.rs:862
 msgid "Search _Commands…"
 msgstr "Αναζήτηση _εντολών…"
 
-#: crates/desk-ui/src/commands.rs:857
+#: crates/desk-ui/src/commands.rs:863
 msgid "Help"
 msgstr "Βοήθεια"
 
-#: crates/desk-ui/src/commands.rs:857
+#: crates/desk-ui/src/commands.rs:863
 msgid "_Help"
 msgstr "_Βοήθεια"
 
-#: crates/desk-ui/src/commands.rs:858
+#: crates/desk-ui/src/commands.rs:864
 msgid "Main menu"
 msgstr "Κύριο μενού"
 
-#: crates/desk-ui/src/commands.rs:860
+#: crates/desk-ui/src/commands.rs:866
 msgid "Context menu"
 msgstr "Μενού περιεχομένου"
 
-#: crates/desk-ui/src/commands.rs:865
+#: crates/desk-ui/src/commands.rs:871
 msgid "Quit"
 msgstr "Έξοδος"
 
-#: crates/desk-ui/src/commands.rs:869
+#: crates/desk-ui/src/commands.rs:875
 msgid "Show the sidebar"
 msgstr "Εμφάνιση πλευρικής στήλης"
 
-#: crates/desk-ui/src/commands.rs:876 crates/desk-ui/src/window/header.rs:146
+#: crates/desk-ui/src/commands.rs:882 crates/desk-ui/src/window/header.rs:146
 #: crates/desk-ui/src/window/header.rs:148
 msgid "Inspector"
 msgstr "Επιθεωρητής"
 
-#: crates/desk-ui/src/commands.rs:886
+#: crates/desk-ui/src/commands.rs:892
 msgid "Next tab of the Inspector"
 msgstr "Εμφάνιση επόμενης καρτέλας επιθεωρητή"
 
-#: crates/desk-ui/src/commands.rs:891
+#: crates/desk-ui/src/commands.rs:897
 msgid "Show Next Inspector Tab"
 msgstr "Εμφάνιση επόμενης καρτέλας επιθεωρητή"
 
-#: crates/desk-ui/src/commands.rs:894
+#: crates/desk-ui/src/commands.rs:900
 msgid "Previous tab of the Inspector"
 msgstr "Εμφάνιση προηγούμενης καρτέλας επιθεωρητή"
 
-#: crates/desk-ui/src/commands.rs:899
+#: crates/desk-ui/src/commands.rs:905
 msgid "Show Previous Inspector Tab"
 msgstr "Εμφάνιση προηγούμενης καρτέλας επιθεωρητή"
 
-#: crates/desk-ui/src/commands.rs:902
+#: crates/desk-ui/src/commands.rs:908
 msgid "Show the styles in the sidebar"
 msgstr "Εμφάνιση των στυλ στην πλευρική στήλη"
 
-#: crates/desk-ui/src/commands.rs:907
+#: crates/desk-ui/src/commands.rs:913
 msgid "_Styles"
 msgstr "Στ_υλ"
 
-#: crates/desk-ui/src/commands.rs:910
+#: crates/desk-ui/src/commands.rs:916
 msgid "Show colors"
 msgstr "Εμφάνιση χρωμάτων"
 
-#: crates/desk-ui/src/commands.rs:915
+#: crates/desk-ui/src/commands.rs:921
 msgid "_Colors…"
 msgstr "Χρώ_ματα…"
 
-#: crates/desk-ui/src/commands.rs:919
+#: crates/desk-ui/src/commands.rs:925
 msgid "Show the functions"
 msgstr "Εμφάνιση των συναρτήσεων"
 
-#: crates/desk-ui/src/commands.rs:926 crates/desk-ui/src/find.rs:285
+#: crates/desk-ui/src/commands.rs:932 crates/desk-ui/src/find.rs:285
 #: crates/desk-ui/src/find.rs:378
 msgid "Find & Replace"
 msgstr "Εύρεση και αντικατάσταση"
 
-#: crates/desk-ui/src/commands.rs:933 crates/desk-ui/src/find.rs:318
+#: crates/desk-ui/src/commands.rs:939 crates/desk-ui/src/find.rs:318
 #: crates/desk-ui/src/undo_names.rs:165
 msgid "Replace"
 msgstr "Αντικατάσταση"
 
-#: crates/desk-ui/src/commands.rs:940
+#: crates/desk-ui/src/commands.rs:946
 msgid "Find next"
 msgstr "Εύρεση επόμενου"
 
-#: crates/desk-ui/src/commands.rs:947
+#: crates/desk-ui/src/commands.rs:953
 msgid "Find previous"
 msgstr "Εύρεση προηγούμενου"
 
-#: crates/desk-ui/src/commands.rs:954
+#: crates/desk-ui/src/commands.rs:960
 msgid "Use selection for Find"
 msgstr "Χρήση της επιλογής για εύρεση"
 
-#: crates/desk-ui/src/commands.rs:963
+#: crates/desk-ui/src/commands.rs:969
 msgid "Use Selection for Replace"
 msgstr "Χρήση της επιλογής για αντικατάσταση"
 
-#: crates/desk-ui/src/commands.rs:968
+#: crates/desk-ui/src/commands.rs:974
 msgid "Jump to the selection"
 msgstr "Μετάβαση στην επιλογή"
 
-#: crates/desk-ui/src/commands.rs:975
+#: crates/desk-ui/src/commands.rs:981
 #: crates/desk-ui/src/document_controls.rs:441
 msgid "Go to Page"
 msgstr "Μετάβαση σε σελίδα"
 
-#: crates/desk-ui/src/commands.rs:980
+#: crates/desk-ui/src/commands.rs:986
 msgid "Page…"
 msgstr "Σελίδα…"
 
-#: crates/desk-ui/src/commands.rs:984
+#: crates/desk-ui/src/commands.rs:990
 msgid "Show the search results in the sidebar"
 msgstr "Εμφάνιση των αποτελεσμάτων αναζήτησης στην πλευρική στήλη"
 
-#: crates/desk-ui/src/commands.rs:989
+#: crates/desk-ui/src/commands.rs:995
 msgid "Searc_h Results"
 msgstr "Αποτελέσματα ανα_ζήτησης"
 
-#: crates/desk-ui/src/commands.rs:992 crates/desk-ui/src/window.rs:876
+#: crates/desk-ui/src/commands.rs:998 crates/desk-ui/src/window.rs:876
 msgid "Spelling and Grammar"
 msgstr "Ορθογραφία και γραμματική"
 
-#: crates/desk-ui/src/commands.rs:997 crates/desk-ui/src/window.rs:6203
+#: crates/desk-ui/src/commands.rs:1003 crates/desk-ui/src/window.rs:6219
 msgid "Spe_lling and Grammar"
 msgstr "Ορ_θογραφία και γραμματική"
 
-#: crates/desk-ui/src/commands.rs:998
+#: crates/desk-ui/src/commands.rs:1004
 msgid "Show Spelling and Grammar"
 msgstr "Εμφάνιση ορθογραφίας και γραμματικής"
 
-#: crates/desk-ui/src/commands.rs:1001
+#: crates/desk-ui/src/commands.rs:1007
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
-#: crates/desk-ui/src/commands.rs:1008
+#: crates/desk-ui/src/commands.rs:1014
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
-#: crates/desk-ui/src/commands.rs:1015
+#: crates/desk-ui/src/commands.rs:1021
 msgid "Actual size"
 msgstr "Πραγματικό μέγεθος"
 
-#: crates/desk-ui/src/commands.rs:1022
+#: crates/desk-ui/src/commands.rs:1028
 msgid "Zoom to the selection"
 msgstr "Εστίαση στην επιλογή"
 
-#: crates/desk-ui/src/commands.rs:1027
+#: crates/desk-ui/src/commands.rs:1033
 msgid "Zoom to _Selection"
 msgstr "Εστίαση στην _επιλογή"
 
-#: crates/desk-ui/src/commands.rs:1029
+#: crates/desk-ui/src/commands.rs:1035
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
-#: crates/desk-ui/src/commands.rs:1030
+#: crates/desk-ui/src/commands.rs:1036
 msgid "_Fullscreen"
 msgstr "Πλή_ρης οθόνη"
 
-#: crates/desk-ui/src/commands.rs:1031
+#: crates/desk-ui/src/commands.rs:1037
 msgid "Enter Full Screen"
 msgstr "Πλήρης οθόνη"
 
-#: crates/desk-ui/src/commands.rs:1033
+#: crates/desk-ui/src/commands.rs:1039
 msgid "Undo"
 msgstr "Αναίρεση"
 
-#: crates/desk-ui/src/commands.rs:1036
+#: crates/desk-ui/src/commands.rs:1042
 msgid "Redo"
 msgstr "Επανάληψη"
 
-#: crates/desk-ui/src/commands.rs:1041 crates/desk-ui/src/undo_names.rs:226
+#: crates/desk-ui/src/commands.rs:1047 crates/desk-ui/src/undo_names.rs:226
 msgid "Cut"
 msgstr "Αποκοπή"
 
-#: crates/desk-ui/src/commands.rs:1042 crates/desk-ui/src/commands.rs:2206
+#: crates/desk-ui/src/commands.rs:1048 crates/desk-ui/src/commands.rs:2212
 msgid "Cu_t"
 msgstr "Απο_κοπή"
 
-#: crates/desk-ui/src/commands.rs:1044
+#: crates/desk-ui/src/commands.rs:1050
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#: crates/desk-ui/src/commands.rs:1045 crates/desk-ui/src/commands.rs:2207
+#: crates/desk-ui/src/commands.rs:1051 crates/desk-ui/src/commands.rs:2213
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "Αντιγραφ_ή"
 
-#: crates/desk-ui/src/commands.rs:1047 crates/desk-ui/src/undo_names.rs:160
+#: crates/desk-ui/src/commands.rs:1053 crates/desk-ui/src/undo_names.rs:160
 msgid "Paste"
 msgstr "Επικόλληση"
 
-#: crates/desk-ui/src/commands.rs:1048 crates/desk-ui/src/commands.rs:2208
+#: crates/desk-ui/src/commands.rs:1054 crates/desk-ui/src/commands.rs:2214
 msgid "_Paste"
 msgstr "Επικό_λληση"
 
-#: crates/desk-ui/src/commands.rs:1053
+#: crates/desk-ui/src/commands.rs:1059
 msgid "Paste and match style"
 msgstr "Επικόλληση με προσαρμογή στυλ"
 
-#: crates/desk-ui/src/commands.rs:1058
+#: crates/desk-ui/src/commands.rs:1064
 msgid "Paste and _Match Style"
 msgstr "Επικόλλ_ηση με προσαρμογή στυλ"
 
-#: crates/desk-ui/src/commands.rs:1062
+#: crates/desk-ui/src/commands.rs:1068
 msgid "Select all"
 msgstr "Επιλογή όλων"
 
-#: crates/desk-ui/src/commands.rs:1067 crates/desk-ui/src/commands.rs:2211
+#: crates/desk-ui/src/commands.rs:1073 crates/desk-ui/src/commands.rs:2217
 msgid "Select _All"
 msgstr "Επιλ_ογή όλων"
 
-#: crates/desk-ui/src/commands.rs:1070
+#: crates/desk-ui/src/commands.rs:1076
 msgid "Deselect all"
 msgstr "Αποεπιλογή όλων"
 
-#: crates/desk-ui/src/commands.rs:1075 crates/desk-ui/src/window.rs:3720
+#: crates/desk-ui/src/commands.rs:1081 crates/desk-ui/src/window.rs:3730
 msgid "_Deselect All"
 msgstr "_Αποεπιλογή όλων"
 
-#: crates/desk-ui/src/commands.rs:1078
+#: crates/desk-ui/src/commands.rs:1084
 msgid "Special characters"
 msgstr "Ειδικοί χαρακτήρες"
 
-#: crates/desk-ui/src/commands.rs:1083
+#: crates/desk-ui/src/commands.rs:1089
 msgid "Special _Characters…"
 msgstr "Ειδικοί χα_ρακτήρες…"
 
-#: crates/desk-ui/src/commands.rs:1084
+#: crates/desk-ui/src/commands.rs:1090
 msgid "Emoji & Symbols"
 msgstr "Emoji και σύμβολα"
 
-#: crates/desk-ui/src/commands.rs:1085
+#: crates/desk-ui/src/commands.rs:1091
 msgid "Line break"
 msgstr "Αλλαγή γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1086 crates/desk-ui/src/commands.rs:1640
+#: crates/desk-ui/src/commands.rs:1092 crates/desk-ui/src/commands.rs:1646
 msgid "Insert page break"
 msgstr "Εισαγωγή αλλαγής σελίδας"
 
-#: crates/desk-ui/src/commands.rs:1088
+#: crates/desk-ui/src/commands.rs:1094
 msgid "Delete the word before"
 msgstr "Διαγραφή της προηγούμενης λέξης"
 
-#: crates/desk-ui/src/commands.rs:1094
+#: crates/desk-ui/src/commands.rs:1100
 msgid "Move by word"
 msgstr "Μετακίνηση ανά λέξη"
 
-#: crates/desk-ui/src/commands.rs:1100
+#: crates/desk-ui/src/commands.rs:1106
 msgid "Move by paragraph"
 msgstr "Μετακίνηση ανά παράγραφο"
 
-#: crates/desk-ui/src/commands.rs:1106
+#: crates/desk-ui/src/commands.rs:1112
 msgid "Start or end of the line"
 msgstr "Αρχή ή τέλος της γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1112
+#: crates/desk-ui/src/commands.rs:1118
 msgid "Start or end of the document"
 msgstr "Αρχή ή τέλος του εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:1118
+#: crates/desk-ui/src/commands.rs:1124
 msgid "Select while moving"
 msgstr "Επιλογή κατά τη μετακίνηση"
 
-#: crates/desk-ui/src/commands.rs:1124
+#: crates/desk-ui/src/commands.rs:1130
 msgid "Change the level of a list item alone"
 msgstr "Αλλαγή επιπέδου μόνο ενός στοιχείου λίστας"
 
-#: crates/desk-ui/src/commands.rs:1130
+#: crates/desk-ui/src/commands.rs:1136
 msgid "_Bold"
 msgstr "Έ_ντονα"
 
-#: crates/desk-ui/src/commands.rs:1133
+#: crates/desk-ui/src/commands.rs:1139
 msgid "_Italic"
 msgstr "Πλά_για"
 
-#: crates/desk-ui/src/commands.rs:1137 crates/desk-ui/src/fonts.rs:523
+#: crates/desk-ui/src/commands.rs:1143 crates/desk-ui/src/fonts.rs:523
 #: crates/desk-ui/src/fonts.rs:524 crates/desk-ui/src/fonts.rs:538
 #: crates/desk-ui/src/object_text_pane.rs:49
 #: crates/desk-ui/src/rules_pane.rs:443 crates/desk-ui/src/style_looks.rs:52
 msgid "Underline"
 msgstr "Υπογράμμιση"
 
-#: crates/desk-ui/src/commands.rs:1142
+#: crates/desk-ui/src/commands.rs:1148
 msgid "_Underline"
 msgstr "_Υπογράμμιση"
 
-#: crates/desk-ui/src/commands.rs:1146
+#: crates/desk-ui/src/commands.rs:1152
 msgid "Make the text bigger"
 msgstr "Μεγέθυνση του κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1151
+#: crates/desk-ui/src/commands.rs:1157
 msgid "Bi_gger"
 msgstr "_Μεγαλύτερο"
 
-#: crates/desk-ui/src/commands.rs:1155
+#: crates/desk-ui/src/commands.rs:1161
 msgid "Make the text smaller"
 msgstr "Σμίκρυνση του κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1160
+#: crates/desk-ui/src/commands.rs:1166
 msgid "S_maller"
 msgstr "Μ_ικρότερο"
 
-#: crates/desk-ui/src/commands.rs:1164
+#: crates/desk-ui/src/commands.rs:1170
 msgid "Tighten the character spacing"
 msgstr "Πύκνωση της απόστασης χαρακτήρων"
 
-#: crates/desk-ui/src/commands.rs:1169
+#: crates/desk-ui/src/commands.rs:1175
 msgid "_Tighten"
 msgstr "_Πύκνωση"
 
-#: crates/desk-ui/src/commands.rs:1173
+#: crates/desk-ui/src/commands.rs:1179
 msgid "Loosen the character spacing"
 msgstr "Αραίωση της απόστασης χαρακτήρων"
 
-#: crates/desk-ui/src/commands.rs:1178
+#: crates/desk-ui/src/commands.rs:1184
 msgid "_Loosen"
 msgstr "_Αραίωση"
 
-#: crates/desk-ui/src/commands.rs:1182 crates/desk-ui/src/effects.rs:102
+#: crates/desk-ui/src/commands.rs:1188 crates/desk-ui/src/effects.rs:102
 msgid "Superscript"
 msgstr "Εκθέτης"
 
-#: crates/desk-ui/src/commands.rs:1187
+#: crates/desk-ui/src/commands.rs:1193
 msgid "_Superscript"
 msgstr "_Εκθέτης"
 
-#: crates/desk-ui/src/commands.rs:1191 crates/desk-ui/src/effects.rs:103
+#: crates/desk-ui/src/commands.rs:1197 crates/desk-ui/src/effects.rs:103
 msgid "Subscript"
 msgstr "Δείκτης"
 
-#: crates/desk-ui/src/commands.rs:1196
+#: crates/desk-ui/src/commands.rs:1202
 msgid "Su_bscript"
 msgstr "_Δείκτης"
 
-#: crates/desk-ui/src/commands.rs:1199
+#: crates/desk-ui/src/commands.rs:1205
 msgid "Decrease or increase the indent"
 msgstr "Μείωση ή αύξηση της εσοχής"
 
-#: crates/desk-ui/src/commands.rs:1205
+#: crates/desk-ui/src/commands.rs:1211
 msgid "Type a nonbreaking space"
 msgstr "Πληκτρολόγηση αδιάσπαστου διαστήματος"
 
-#: crates/desk-ui/src/commands.rs:1212
+#: crates/desk-ui/src/commands.rs:1218
 msgid "Add or edit a link"
 msgstr "Προσθήκη ή επεξεργασία συνδέσμου"
 
-#: crates/desk-ui/src/commands.rs:1217
+#: crates/desk-ui/src/commands.rs:1223
 msgid "_Hyperlink"
 msgstr "Υπερσ_ύνδεσμος"
 
-#: crates/desk-ui/src/commands.rs:1218
+#: crates/desk-ui/src/commands.rs:1224
 msgid "Add Link…"
 msgstr "Εισαγωγή συνδέσμου…"
 
-#: crates/desk-ui/src/commands.rs:1222
+#: crates/desk-ui/src/commands.rs:1228
 msgid "Align left"
 msgstr "Στοίχιση αριστερά"
 
-#: crates/desk-ui/src/commands.rs:1236
+#: crates/desk-ui/src/commands.rs:1242
 msgid "Align right"
 msgstr "Στοίχιση δεξιά"
 
-#: crates/desk-ui/src/commands.rs:1243 crates/desk-ui/src/format_pane.rs:65
+#: crates/desk-ui/src/commands.rs:1249 crates/desk-ui/src/format_pane.rs:65
 #: crates/desk-ui/src/object_text_pane.rs:67
 msgid "Justify"
 msgstr "Πλήρης στοίχιση"
 
-#: crates/desk-ui/src/commands.rs:1250
+#: crates/desk-ui/src/commands.rs:1256
 msgid "Align a cell automatically"
 msgstr "Αυτόματη στοίχιση κελιού"
 
-#: crates/desk-ui/src/commands.rs:1255 crates/desk-ui/src/table_pane.rs:219
+#: crates/desk-ui/src/commands.rs:1261 crates/desk-ui/src/table_pane.rs:219
 msgid "Auto-Align Table Cell"
 msgstr "Αυτόματη στοίχιση κελιού πίνακα"
 
-#: crates/desk-ui/src/commands.rs:1259
+#: crates/desk-ui/src/commands.rs:1265
 msgid "Copy style"
 msgstr "Αντιγραφή στυλ"
 
-#: crates/desk-ui/src/commands.rs:1264
+#: crates/desk-ui/src/commands.rs:1270
 msgid "Cop_y Style"
 msgstr "Αντιγραφή _στυλ"
 
-#: crates/desk-ui/src/commands.rs:1268
+#: crates/desk-ui/src/commands.rs:1274
 msgid "Paste style"
 msgstr "Επικόλληση στυλ"
 
-#: crates/desk-ui/src/commands.rs:1273
+#: crates/desk-ui/src/commands.rs:1279
 msgid "Paste Sty_le"
 msgstr "Επικόλληση στ_υλ"
 
-#: crates/desk-ui/src/commands.rs:1276
+#: crates/desk-ui/src/commands.rs:1282
 msgid "Apply the style of the key"
 msgstr "Εφαρμογή του στυλ του πλήκτρου"
 
-#: crates/desk-ui/src/commands.rs:1291
+#: crates/desk-ui/src/commands.rs:1297
 msgid "Apply a style and drop the formatting over it"
 msgstr "Εφαρμογή στυλ και κατάργηση της μορφοποίησης πάνω του"
 
-#: crates/desk-ui/src/commands.rs:1298
+#: crates/desk-ui/src/commands.rs:1304
 msgid "Find the next misspelled word"
 msgstr "Εύρεση της επόμενης ανορθόγραφης λέξης"
 
-#: crates/desk-ui/src/commands.rs:1303
+#: crates/desk-ui/src/commands.rs:1309
 msgid "_Check Document Now"
 msgstr "Έλεγχος _εγγράφου τώρα"
 
-#: crates/desk-ui/src/commands.rs:1309
+#: crates/desk-ui/src/commands.rs:1315
 msgid "Select the next object"
 msgstr "Επιλογή του επόμενου αντικειμένου"
 
-#: crates/desk-ui/src/commands.rs:1321
+#: crates/desk-ui/src/commands.rs:1327
 msgid "Dupl_icate"
 msgstr "_Διπλότυπο"
 
-#: crates/desk-ui/src/commands.rs:1329
+#: crates/desk-ui/src/commands.rs:1335
 msgid "Replace _Image…"
 msgstr "Α_ντικατάσταση της εικόνας…"
 
-#: crates/desk-ui/src/commands.rs:1332
+#: crates/desk-ui/src/commands.rs:1338
 msgid "Replace Mo_vie…"
 msgstr "Αντικατάστασ_η της ταινίας…"
 
-#: crates/desk-ui/src/commands.rs:1335
+#: crates/desk-ui/src/commands.rs:1341
 msgid "Edit E_quation…"
 msgstr "Επε_ξεργασία εξίσωσης…"
 
-#: crates/desk-ui/src/commands.rs:1341
+#: crates/desk-ui/src/commands.rs:1347
 msgid "Choose an image, movie or sound"
 msgstr "Επιλογή εικόνας, ταινίας ή ήχου"
 
-#: crates/desk-ui/src/commands.rs:1346
+#: crates/desk-ui/src/commands.rs:1352
 msgid "_Image, Movie or Sound…"
 msgstr "Εικόνα, _ταινία ή ήχος…"
 
-#: crates/desk-ui/src/commands.rs:1347 crates/desk-ui/src/fill_rows.rs:192
+#: crates/desk-ui/src/commands.rs:1353 crates/desk-ui/src/fill_rows.rs:192
 msgid "Choose…"
 msgstr "Επιλογή…"
 
-#: crates/desk-ui/src/commands.rs:1351
+#: crates/desk-ui/src/commands.rs:1357
 msgid "Insert an equation"
 msgstr "Εισαγωγή εξίσωσης"
 
-#: crates/desk-ui/src/commands.rs:1356
+#: crates/desk-ui/src/commands.rs:1362
 msgid "_Equation…"
 msgstr "Ε_ξίσωση…"
 
-#: crates/desk-ui/src/commands.rs:1361
+#: crates/desk-ui/src/commands.rs:1367
 msgid "Draw with the pen"
 msgstr "Σχεδίαση με πένα"
 
-#: crates/desk-ui/src/commands.rs:1366 crates/desk-ui/src/shape_popover.rs:148
+#: crates/desk-ui/src/commands.rs:1372 crates/desk-ui/src/shape_popover.rs:148
 msgid "Pe_n"
 msgstr "_Πένα"
 
-#: crates/desk-ui/src/commands.rs:1367
+#: crates/desk-ui/src/commands.rs:1373
 msgid "Draw with Pen"
 msgstr "Σχεδίαση με πένα"
 
-#: crates/desk-ui/src/commands.rs:1372
+#: crates/desk-ui/src/commands.rs:1378
 msgid "Change the mask of the image"
 msgstr "Αλλάζει τη μάσκα της εικόνας"
 
-#: crates/desk-ui/src/commands.rs:1377
+#: crates/desk-ui/src/commands.rs:1383
 msgid "_Edit Mask"
 msgstr "Ε_πεξεργασία μάσκας"
 
-#: crates/desk-ui/src/commands.rs:1378 crates/desk-ui/src/window.rs:6527
+#: crates/desk-ui/src/commands.rs:1384 crates/desk-ui/src/window.rs:6543
 msgid "Mask with Selection"
 msgstr "Μάσκα με την επιλογή"
 
-#: crates/desk-ui/src/commands.rs:1382
+#: crates/desk-ui/src/commands.rs:1388
 msgid "Bring to front"
 msgstr "Μεταφορά μπροστά από όλα"
 
-#: crates/desk-ui/src/commands.rs:1387
+#: crates/desk-ui/src/commands.rs:1393
 msgid "Bring to _Front"
 msgstr "_Μεταφορά μπροστά από όλα"
 
-#: crates/desk-ui/src/commands.rs:1391
+#: crates/desk-ui/src/commands.rs:1397
 msgid "Bring forward"
 msgstr "Μεταφορά ένα επίπεδο μπροστά"
 
-#: crates/desk-ui/src/commands.rs:1396
+#: crates/desk-ui/src/commands.rs:1402
 msgid "Bring _Forward"
 msgstr "Μεταφορά ένα επίπεδο _μπροστά"
 
-#: crates/desk-ui/src/commands.rs:1400
+#: crates/desk-ui/src/commands.rs:1406
 msgid "Send backward"
 msgstr "Μεταφορά ένα επίπεδο πίσω"
 
-#: crates/desk-ui/src/commands.rs:1405
+#: crates/desk-ui/src/commands.rs:1411
 msgid "Send _Backward"
 msgstr "Μεταφορά _ένα επίπεδο πίσω"
 
-#: crates/desk-ui/src/commands.rs:1409
+#: crates/desk-ui/src/commands.rs:1415
 msgid "Send to back"
 msgstr "Μεταφορά πίσω από όλα"
 
-#: crates/desk-ui/src/commands.rs:1414
+#: crates/desk-ui/src/commands.rs:1420
 msgid "Send to Bac_k"
 msgstr "Μεταφορά π_ίσω από όλα"
 
-#: crates/desk-ui/src/commands.rs:1418 crates/desk-ui/src/undo_names.rs:304
+#: crates/desk-ui/src/commands.rs:1424 crates/desk-ui/src/undo_names.rs:305
 msgid "Group"
 msgstr "Ομαδοποίηση"
 
-#: crates/desk-ui/src/commands.rs:1423
+#: crates/desk-ui/src/commands.rs:1429
 msgid "_Group"
 msgstr "_Ομαδοποίηση"
 
-#: crates/desk-ui/src/commands.rs:1427 crates/desk-ui/src/undo_names.rs:323
+#: crates/desk-ui/src/commands.rs:1433 crates/desk-ui/src/undo_names.rs:324
 msgid "Ungroup"
 msgstr "Κατάργηση ομαδοποίησης"
 
-#: crates/desk-ui/src/commands.rs:1432
+#: crates/desk-ui/src/commands.rs:1438
 msgid "_Ungroup"
 msgstr "Κατάρ_γηση ομαδοποίησης"
 
-#: crates/desk-ui/src/commands.rs:1434
+#: crates/desk-ui/src/commands.rs:1440
 msgid "Lock"
 msgstr "Κλείδωμα"
 
-#: crates/desk-ui/src/commands.rs:1435
+#: crates/desk-ui/src/commands.rs:1441
 msgid "_Lock"
 msgstr "Κλείδ_ωμα"
 
-#: crates/desk-ui/src/commands.rs:1439
+#: crates/desk-ui/src/commands.rs:1445
 msgid "Unlock"
 msgstr "Ξεκλείδωμα"
 
-#: crates/desk-ui/src/commands.rs:1444
+#: crates/desk-ui/src/commands.rs:1450
 msgid "U_nlock"
 msgstr "Ξ_εκλείδωμα"
 
-#: crates/desk-ui/src/commands.rs:1450
+#: crates/desk-ui/src/commands.rs:1456
 msgid "Define as text placeholder"
 msgstr "Ορισμός ως σύμβολο κράτησης θέσης κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1458
+#: crates/desk-ui/src/commands.rs:1464
 msgid "Define as media placeholder"
 msgstr "Ορισμός ως σύμβολο κράτησης θέσης πολυμέσων"
 
-#: crates/desk-ui/src/commands.rs:1465
+#: crates/desk-ui/src/commands.rs:1471
 msgid "Nudge the selected objects"
 msgstr "Ελαφριά μετακίνηση των επιλεγμένων αντικειμένων"
 
-#: crates/desk-ui/src/commands.rs:1470
+#: crates/desk-ui/src/commands.rs:1476
 msgid "Deselect the objects"
 msgstr "Αποεπιλογή των αντικειμένων"
 
-#: crates/desk-ui/src/commands.rs:1474
+#: crates/desk-ui/src/commands.rs:1480
 msgid "Show ruler"
 msgstr "Εμφάνιση χάρακα"
 
-#: crates/desk-ui/src/commands.rs:1479
+#: crates/desk-ui/src/commands.rs:1485
 msgid "_Ruler"
 msgstr "_Χάρακας"
 
-#: crates/desk-ui/src/commands.rs:1480
+#: crates/desk-ui/src/commands.rs:1486
 msgid "Show Rulers"
 msgstr "Εμφάνιση χαράκων"
 
-#: crates/desk-ui/src/commands.rs:1483
+#: crates/desk-ui/src/commands.rs:1489
 msgid "Show invisibles (breaks and spaces)"
 msgstr "Εμφάνιση αόρατων χαρακτήρων (αλλαγές και κενά)"
 
-#: crates/desk-ui/src/commands.rs:1488
+#: crates/desk-ui/src/commands.rs:1494
 msgid "_Invisibles"
 msgstr "Αόρατ_οι χαρακτήρες"
 
-#: crates/desk-ui/src/commands.rs:1491
+#: crates/desk-ui/src/commands.rs:1497
 msgid "Show layout"
 msgstr "Εμφάνιση διάταξης"
 
-#: crates/desk-ui/src/commands.rs:1496
+#: crates/desk-ui/src/commands.rs:1502
 msgid "_Layout"
 msgstr "_Διάταξη"
 
-#: crates/desk-ui/src/commands.rs:1499
+#: crates/desk-ui/src/commands.rs:1505
 msgid "Screen View"
 msgstr "Προβολή οθόνης"
 
-#: crates/desk-ui/src/commands.rs:1504
+#: crates/desk-ui/src/commands.rs:1510
 msgid "Scr_een View"
 msgstr "Προ_βολή οθόνης"
 
-#: crates/desk-ui/src/commands.rs:1505
+#: crates/desk-ui/src/commands.rs:1511
 msgid "Enter Screen View"
 msgstr "Προβολή οθόνης"
 
-#: crates/desk-ui/src/commands.rs:1509
+#: crates/desk-ui/src/commands.rs:1515
 msgid "Comment on the selection or the word"
 msgstr "Σχόλιο στην επιλογή ή στη λέξη"
 
-#: crates/desk-ui/src/commands.rs:1514 crates/desk-ui/src/review_bar.rs:76
+#: crates/desk-ui/src/commands.rs:1520 crates/desk-ui/src/review_bar.rs:76
 msgid "Co_mment"
 msgstr "Σχό_λιο"
 
-#: crates/desk-ui/src/commands.rs:1518
+#: crates/desk-ui/src/commands.rs:1524
 msgid "Next comment"
 msgstr "Επόμενο σχόλιο"
 
-#: crates/desk-ui/src/commands.rs:1523 crates/desk-ui/src/comments_page.rs:233
+#: crates/desk-ui/src/commands.rs:1529 crates/desk-ui/src/comments_page.rs:233
 #: crates/desk-ui/src/surface_comments.rs:235
 msgid "Next Comment"
 msgstr "Επόμενο σχόλιο"
 
-#: crates/desk-ui/src/commands.rs:1524
+#: crates/desk-ui/src/commands.rs:1530
 msgid "Show Next Comment or Change"
 msgstr "Επόμενο σχόλιο ή αλλαγή"
 
-#: crates/desk-ui/src/commands.rs:1528
+#: crates/desk-ui/src/commands.rs:1534
 msgid "Previous comment"
 msgstr "Προηγούμενο σχόλιο"
 
-#: crates/desk-ui/src/commands.rs:1533 crates/desk-ui/src/comments_page.rs:231
+#: crates/desk-ui/src/commands.rs:1539 crates/desk-ui/src/comments_page.rs:231
 #: crates/desk-ui/src/surface_comments.rs:233
 msgid "Previous Comment"
 msgstr "Προηγούμενο σχόλιο"
 
-#: crates/desk-ui/src/commands.rs:1534
+#: crates/desk-ui/src/commands.rs:1540
 msgid "Show Previous Comment or Change"
 msgstr "Προηγούμενο σχόλιο ή αλλαγή"
 
-#: crates/desk-ui/src/commands.rs:1540
+#: crates/desk-ui/src/commands.rs:1546
 msgid "New slide"
 msgstr "Νέα διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:1545
+#: crates/desk-ui/src/commands.rs:1551
 msgid "_New Slide"
 msgstr "_Νέα διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:1548
+#: crates/desk-ui/src/commands.rs:1554
 msgid "Skip slide"
 msgstr "Παράλειψη διαφάνειας"
 
-#: crates/desk-ui/src/commands.rs:1553
+#: crates/desk-ui/src/commands.rs:1559
 msgid "_Skip Slide"
 msgstr "_Παράλειψη διαφάνειας"
 
-#: crates/desk-ui/src/commands.rs:1556
+#: crates/desk-ui/src/commands.rs:1562
 msgid "Comment on the slide"
 msgstr "Σχόλιο στη διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:1561 crates/desk-ui/src/comments_page.rs:247
-#: crates/desk-ui/src/window.rs:6217 crates/desk-ui/src/window.rs:6448
-#: crates/desk-ui/src/window.rs:6497
+#: crates/desk-ui/src/commands.rs:1567 crates/desk-ui/src/comments_page.rs:247
+#: crates/desk-ui/src/window.rs:6233 crates/desk-ui/src/window.rs:6464
+#: crates/desk-ui/src/window.rs:6513
 msgid "_Add Comment"
 msgstr "Προσθήκη σ_χολίου"
 
-#: crates/desk-ui/src/commands.rs:1564 crates/desk-ui/src/editing/find.rs:371
+#: crates/desk-ui/src/commands.rs:1570 crates/desk-ui/src/editing/find.rs:372
 #: crates/desk-ui/src/window/slides.rs:140
 #: crates/desk-ui/src/window/slides.rs:149
 msgid "Presenter Notes"
 msgstr "Σημειώσεις ομιλητή"
 
-#: crates/desk-ui/src/commands.rs:1569
+#: crates/desk-ui/src/commands.rs:1575
 msgid "Presenter _Notes"
 msgstr "Σημειώσεις ομι_λητή"
 
-#: crates/desk-ui/src/commands.rs:1570
+#: crates/desk-ui/src/commands.rs:1576
 msgid "Show Presenter Notes"
 msgstr "Εμφάνιση σημειώσεων ομιλητή"
 
-#: crates/desk-ui/src/commands.rs:1572
+#: crates/desk-ui/src/commands.rs:1578
 msgid "Previous or next slide"
 msgstr "Προηγούμενη ή επόμενη διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:1578
+#: crates/desk-ui/src/commands.rs:1584
 msgid "First or last slide"
 msgstr "Πρώτη ή τελευταία διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:1585
+#: crates/desk-ui/src/commands.rs:1591
 msgid "Play the presentation"
 msgstr "Αναπαραγωγή της παρουσίασης"
 
-#: crates/desk-ui/src/commands.rs:1590
+#: crates/desk-ui/src/commands.rs:1596
 msgid "Play from _Start"
 msgstr "Αναπαραγωγή από _την αρχή"
 
-#: crates/desk-ui/src/commands.rs:1592
+#: crates/desk-ui/src/commands.rs:1598
 msgid "Browse All Versions…"
 msgstr "Περιήγηση όλων των εκδόσεων…"
 
-#: crates/desk-ui/src/commands.rs:1592
+#: crates/desk-ui/src/commands.rs:1598
 msgid "_Browse Versions…"
 msgstr "Περ_ιήγηση εκδόσεων…"
 
-#: crates/desk-ui/src/commands.rs:1593
+#: crates/desk-ui/src/commands.rs:1599
 msgid "_PDF…"
 msgstr "_PDF…"
 
-#: crates/desk-ui/src/commands.rs:1594
+#: crates/desk-ui/src/commands.rs:1600
 msgid "_Word…"
 msgstr "_Word…"
 
-#: crates/desk-ui/src/commands.rs:1595
+#: crates/desk-ui/src/commands.rs:1601
 msgid "_EPUB…"
 msgstr "_EPUB…"
 
-#: crates/desk-ui/src/commands.rs:1596
+#: crates/desk-ui/src/commands.rs:1602
 msgid "_Lock Document"
 msgstr "_Κλείδωμα εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:1597
+#: crates/desk-ui/src/commands.rs:1603
 msgid "_Language and Region…"
 msgstr "_Γλώσσα και περιοχή…"
 
-#: crates/desk-ui/src/commands.rs:1598
+#: crates/desk-ui/src/commands.rs:1604
 msgid "Language & Region…"
 msgstr "Γλώσσα και περιοχή…"
 
-#: crates/desk-ui/src/commands.rs:1599
+#: crates/desk-ui/src/commands.rs:1605
 msgid "Reduce File _Size…"
 msgstr "Μείωση _μεγέθους αρχείου…"
 
-#: crates/desk-ui/src/commands.rs:1600
+#: crates/desk-ui/src/commands.rs:1606
 msgid "Save a _Copy…"
 msgstr "Αποθήκευση _αντιγράφου…"
 
-#: crates/desk-ui/src/commands.rs:1602
+#: crates/desk-ui/src/commands.rs:1608
 msgid "_Move To…"
 msgstr "_Μετακίνηση σε…"
 
-#: crates/desk-ui/src/commands.rs:1603
+#: crates/desk-ui/src/commands.rs:1609
 msgid "Revert to _Last Opened"
 msgstr "Επαναφορά στο _τελευταίο άνοιγμα"
 
-#: crates/desk-ui/src/commands.rs:1604
+#: crates/desk-ui/src/commands.rs:1610
 msgid "_Import Styles…"
 msgstr "_Εισαγωγή στυλ…"
 
-#: crates/desk-ui/src/commands.rs:1605
+#: crates/desk-ui/src/commands.rs:1611
 msgid "Page _Thumbnails"
 msgstr "_Μικρογραφίες σελίδων"
 
-#: crates/desk-ui/src/commands.rs:1606
+#: crates/desk-ui/src/commands.rs:1612
 msgid "Table of C_ontents"
 msgstr "Πίνακας περιεχομέν_ων"
 
-#: crates/desk-ui/src/commands.rs:1607
+#: crates/desk-ui/src/commands.rs:1613
 msgid "Show Comments Pane"
 msgstr "Εμφάνιση πίνακα σχολίων"
 
-#: crates/desk-ui/src/commands.rs:1607
+#: crates/desk-ui/src/commands.rs:1613
 msgid "_Comments"
 msgstr "Σχόλ_ια"
 
-#: crates/desk-ui/src/commands.rs:1608
+#: crates/desk-ui/src/commands.rs:1614
 msgid "Edit Page _Templates"
 msgstr "Επε_ξεργασία προτύπων σελίδων"
 
-#: crates/desk-ui/src/commands.rs:1610
+#: crates/desk-ui/src/commands.rs:1616
 msgid "Show _Guides"
 msgstr "_Εμφάνιση οδηγών"
 
-#: crates/desk-ui/src/commands.rs:1611
+#: crates/desk-ui/src/commands.rs:1617
 msgid "Show Page _Template Guides"
 msgstr "Εμφάνιση οδηγών _προτύπου σελίδας"
 
-#: crates/desk-ui/src/commands.rs:1612
+#: crates/desk-ui/src/commands.rs:1618
 msgid "_Clear All Guides"
 msgstr "_Διαγραφή όλων των οδηγών"
 
-#: crates/desk-ui/src/commands.rs:1613
+#: crates/desk-ui/src/commands.rs:1619
 msgid "C_opy Guides"
 msgstr "_Αντιγραφή οδηγών"
 
-#: crates/desk-ui/src/commands.rs:1616
+#: crates/desk-ui/src/commands.rs:1622
 msgid "_Paste Guides"
 msgstr "Επι_κόλληση οδηγών"
 
-#: crates/desk-ui/src/commands.rs:1619
+#: crates/desk-ui/src/commands.rs:1625
 msgid "Document _Warnings"
 msgstr "Προειδοποιήσεις _εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:1619
+#: crates/desk-ui/src/commands.rs:1625
 msgid "Show Warnings"
 msgstr "Εμφάνιση προειδοποιήσεων εγγράφου"
 
-#: crates/desk-ui/src/commands.rs:1620
+#: crates/desk-ui/src/commands.rs:1626
 msgid "As _Outline"
 msgstr "_Ως διάρθρωση"
 
-#: crates/desk-ui/src/commands.rs:1621
+#: crates/desk-ui/src/commands.rs:1627
 msgid "_Auto"
 msgstr "_Αυτόματο"
 
-#: crates/desk-ui/src/commands.rs:1622
+#: crates/desk-ui/src/commands.rs:1628
 msgid "_Bigger"
 msgstr "_Μεγαλύτερο"
 
-#: crates/desk-ui/src/commands.rs:1623
+#: crates/desk-ui/src/commands.rs:1629
 msgid "_Smaller"
 msgstr "Μ_ικρότερο"
 
-#: crates/desk-ui/src/commands.rs:1624
+#: crates/desk-ui/src/commands.rs:1630
 msgid "_Table"
 msgstr "_Πίνακας"
 
-#: crates/desk-ui/src/commands.rs:1625
+#: crates/desk-ui/src/commands.rs:1631 crates/desk-ui/src/table_styles.rs:168
 msgid "Table With Headers"
 msgstr "Πίνακας με κεφαλίδες"
 
-#: crates/desk-ui/src/commands.rs:1626
+#: crates/desk-ui/src/commands.rs:1632 crates/desk-ui/src/table_styles.rs:169
 msgid "Basic Table"
 msgstr "Βασικός πίνακας"
 
-#: crates/desk-ui/src/commands.rs:1627
+#: crates/desk-ui/src/commands.rs:1633 crates/desk-ui/src/table_styles.rs:170
 msgid "Plain Table"
 msgstr "Απλός πίνακας"
 
-#: crates/desk-ui/src/commands.rs:1628
+#: crates/desk-ui/src/commands.rs:1634 crates/desk-ui/src/table_styles.rs:171
 msgid "Table With Sums"
 msgstr "Πίνακας με αθροίσματα"
 
-#: crates/desk-ui/src/commands.rs:1629 crates/desk-ui/src/shape_library.rs:298
+#: crates/desk-ui/src/commands.rs:1635 crates/desk-ui/src/shape_library.rs:298
 msgid "Te_xt Box"
 msgstr "Πλαίσιο _κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1630
+#: crates/desk-ui/src/commands.rs:1636
 msgid "3D _Object…"
 msgstr "Τρισδιάστατο α_ντικείμενο…"
 
-#: crates/desk-ui/src/commands.rs:1631
+#: crates/desk-ui/src/commands.rs:1637
 msgid "Record _Audio…"
 msgstr "Η_χογράφηση ήχου…"
 
-#: crates/desk-ui/src/commands.rs:1632
+#: crates/desk-ui/src/commands.rs:1638
 msgid "Image _Gallery"
 msgstr "Συλλογή _εικόνων"
 
-#: crates/desk-ui/src/commands.rs:1633 crates/desk-ui/src/shape_popover.rs:149
+#: crates/desk-ui/src/commands.rs:1639 crates/desk-ui/src/shape_popover.rs:149
 msgid "Dra_wing"
 msgstr "Σχέδ_ιο"
 
-#: crates/desk-ui/src/commands.rs:1636
+#: crates/desk-ui/src/commands.rs:1642
 msgid "_Blank Page"
 msgstr "_Κενή σελίδα"
 
-#: crates/desk-ui/src/commands.rs:1637 crates/desk-ui/src/page_templates.rs:57
+#: crates/desk-ui/src/commands.rs:1643 crates/desk-ui/src/page_templates.rs:57
 #: crates/desk-ui/src/undo_names.rs:77 crates/desk-ui/src/window/header.rs:262
 #: crates/desk-ui/src/window/header.rs:672
 msgid "Add Page"
 msgstr "Προσθήκη σελίδας"
 
-#: crates/desk-ui/src/commands.rs:1639
+#: crates/desk-ui/src/commands.rs:1645
 msgid "_Page Break"
 msgstr "Α_λλαγή σελίδας"
 
-#: crates/desk-ui/src/commands.rs:1643
+#: crates/desk-ui/src/commands.rs:1649
 msgid "_Column Break"
 msgstr "Αλλαγή _στήλης"
 
-#: crates/desk-ui/src/commands.rs:1644
+#: crates/desk-ui/src/commands.rs:1650
 msgid "Insert column break"
 msgstr "Εισαγωγή αλλαγής στήλης"
 
-#: crates/desk-ui/src/commands.rs:1646
+#: crates/desk-ui/src/commands.rs:1652
 msgid "_Layout Break"
 msgstr "Αλλαγή _διάταξης"
 
-#: crates/desk-ui/src/commands.rs:1647
+#: crates/desk-ui/src/commands.rs:1653
 msgid "Insert layout break"
 msgstr "Εισαγωγή αλλαγής διάταξης"
 
-#: crates/desk-ui/src/commands.rs:1649
+#: crates/desk-ui/src/commands.rs:1655
 msgid "_Section Break"
 msgstr "Αλλαγή _ενότητας"
 
-#: crates/desk-ui/src/commands.rs:1650
+#: crates/desk-ui/src/commands.rs:1656
 msgid "Insert section break"
 msgstr "Εισαγωγή αλλαγής ενότητας"
 
-#: crates/desk-ui/src/commands.rs:1653
+#: crates/desk-ui/src/commands.rs:1659
 msgid "_Captured Pages…"
 msgstr "Κα_ταγεγραμμένες σελίδες…"
 
-#: crates/desk-ui/src/commands.rs:1654
+#: crates/desk-ui/src/commands.rs:1660
 msgid "_Auto Page Numbers…"
 msgstr "Α_υτόματη αρίθμηση σελίδων…"
 
-#: crates/desk-ui/src/commands.rs:1655
+#: crates/desk-ui/src/commands.rs:1661
 msgid "Page _Number"
 msgstr "_Αριθμός σελίδας"
 
-#: crates/desk-ui/src/commands.rs:1656
+#: crates/desk-ui/src/commands.rs:1662
 msgid "Page Co_unt"
 msgstr "_Πλήθος σελίδων"
 
-#: crates/desk-ui/src/commands.rs:1657
+#: crates/desk-ui/src/commands.rs:1663
 msgid "_Date"
 msgstr "_Ημερομηνία"
 
-#: crates/desk-ui/src/commands.rs:1660
+#: crates/desk-ui/src/commands.rs:1666
 msgid "_File Name"
 msgstr "Ό_νομα αρχείου"
 
-#: crates/desk-ui/src/commands.rs:1661
+#: crates/desk-ui/src/commands.rs:1667
 msgid "Foot_note"
 msgstr "_Υποσημείωση"
 
-#: crates/desk-ui/src/commands.rs:1664
+#: crates/desk-ui/src/commands.rs:1670
 msgid "Ne_xt Note"
 msgstr "Επόμενη σημεί_ωση"
 
-#: crates/desk-ui/src/commands.rs:1665
+#: crates/desk-ui/src/commands.rs:1671
 msgid "Pre_vious Note"
 msgstr "Προηγούμενη σ_ημείωση"
 
-#: crates/desk-ui/src/commands.rs:1666
+#: crates/desk-ui/src/commands.rs:1672
 msgid "Update Table of C_ontents"
 msgstr "Ε_νημέρωση πίνακα περιεχομένων"
 
-#: crates/desk-ui/src/commands.rs:1667
+#: crates/desk-ui/src/commands.rs:1673
 msgid "_Bookmark"
 msgstr "Σελιδοδείκτη_ς"
 
-#: crates/desk-ui/src/commands.rs:1672
+#: crates/desk-ui/src/commands.rs:1678
 msgid "Manage Bookmark _Suggestions"
 msgstr "_Διαχείριση προτάσεων σελιδοδεικτών"
 
-#: crates/desk-ui/src/commands.rs:1674
+#: crates/desk-ui/src/commands.rs:1680
 msgid "Edit _Link…"
 msgstr "Επεξεργασία σ_υνδέσμου…"
 
-#: crates/desk-ui/src/commands.rs:1675
+#: crates/desk-ui/src/commands.rs:1681
 msgid "_Remove Link"
 msgstr "_Αφαίρεση συνδέσμου"
 
-#: crates/desk-ui/src/commands.rs:1676
+#: crates/desk-ui/src/commands.rs:1682
 msgid "Add _Linked Text Box"
 msgstr "Προσ_θήκη συνδεδεμένου πλαισίου κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1677
+#: crates/desk-ui/src/commands.rs:1683
 msgid "Start _Thread"
 msgstr "_Έναρξη νήματος"
 
-#: crates/desk-ui/src/commands.rs:1680
+#: crates/desk-ui/src/commands.rs:1686
 msgid "_New Thread"
 msgstr "Νέ_ο νήμα"
 
-#: crates/desk-ui/src/commands.rs:1681 crates/desk-ui/src/undo_names.rs:35
+#: crates/desk-ui/src/commands.rs:1687 crates/desk-ui/src/undo_names.rs:35
 msgid "Create New Thread"
 msgstr "Δημιουργία νέου νήματος"
 
-#: crates/desk-ui/src/commands.rs:1684
+#: crates/desk-ui/src/commands.rs:1690
 msgid "_Layout Order"
 msgstr "_Σειρά διάταξης"
 
-#: crates/desk-ui/src/commands.rs:1689
+#: crates/desk-ui/src/commands.rs:1695
 msgid "_Select All Text Boxes in the Thread"
 msgstr "Επιλογή _όλων των πλαισίων κειμένου του νήματος"
 
-#: crates/desk-ui/src/commands.rs:1693
+#: crates/desk-ui/src/commands.rs:1699
 msgid "_Remove from the Thread"
 msgstr "Αφαίρεση από _το νήμα"
 
-#: crates/desk-ui/src/commands.rs:1696
+#: crates/desk-ui/src/commands.rs:1702
 msgid "S_traight Connection Line"
 msgstr "Ε_υθεία γραμμή σύνδεσης"
 
-#: crates/desk-ui/src/commands.rs:1699 crates/desk-ui/src/shape_library.rs:311
+#: crates/desk-ui/src/commands.rs:1705 crates/desk-ui/src/shape_library.rs:311
 msgid "C_urved Connection Line"
 msgstr "_Καμπύλη γραμμή σύνδεσης"
 
-#: crates/desk-ui/src/commands.rs:1703
+#: crates/desk-ui/src/commands.rs:1709
 msgid "Corn_er Connection Line"
 msgstr "Γωνιακ_ή γραμμή σύνδεσης"
 
-#: crates/desk-ui/src/commands.rs:1705
+#: crates/desk-ui/src/commands.rs:1711
 msgid "Right Angle Connection Line"
 msgstr "Γραμμή σύνδεσης ορθής γωνίας"
 
-#: crates/desk-ui/src/commands.rs:1706 crates/desk-ui/src/undo_names.rs:105
+#: crates/desk-ui/src/commands.rs:1712 crates/desk-ui/src/undo_names.rs:105
 msgid "Change Line Type"
 msgstr "Αλλαγή τύπου γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1707
+#: crates/desk-ui/src/commands.rs:1713
 msgid "Save as _Template…"
 msgstr "_Αποθήκευση ως πρότυπο…"
 
-#: crates/desk-ui/src/commands.rs:1708
+#: crates/desk-ui/src/commands.rs:1714
 msgid "Convert to Page _Layout…"
 msgstr "Μετατροπή σε _διάταξη σελίδας…"
 
-#: crates/desk-ui/src/commands.rs:1711
+#: crates/desk-ui/src/commands.rs:1717
 msgid "Convert to _Word Processing"
 msgstr "Μετατροπ_ή σε επεξεργασία κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1714
+#: crates/desk-ui/src/commands.rs:1720
 msgid "_Find…"
 msgstr "Εύρεση…"
 
-#: crates/desk-ui/src/commands.rs:1715
+#: crates/desk-ui/src/commands.rs:1721
 msgid "Play from _This Slide"
 msgstr "Αναπαραγωγή από _αυτή τη διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:1716
+#: crates/desk-ui/src/commands.rs:1722
 msgid "_Rehearse Slideshow"
 msgstr "_Πρόβα παρουσίασης"
 
-#: crates/desk-ui/src/commands.rs:1717
+#: crates/desk-ui/src/commands.rs:1723
 msgid "Re_cord Slideshow…"
 msgstr "_Καταγραφή παρουσίασης…"
 
-#: crates/desk-ui/src/commands.rs:1718
+#: crates/desk-ui/src/commands.rs:1724
 msgid "_Presenter Display"
 msgstr "Οθόνη _ομιλητή"
 
-#: crates/desk-ui/src/commands.rs:1719
+#: crates/desk-ui/src/commands.rs:1725
 msgid "Play in a _Window"
 msgstr "Α_ναπαραγωγή σε παράθυρο"
 
-#: crates/desk-ui/src/commands.rs:1720
+#: crates/desk-ui/src/commands.rs:1726
 msgid "_Outline"
 msgstr "_Διάρθρωση"
 
-#: crates/desk-ui/src/commands.rs:1721
+#: crates/desk-ui/src/commands.rs:1727
 msgid "_Master Slides"
 msgstr "_Υποδείγματα διαφανειών"
 
-#: crates/desk-ui/src/commands.rs:1722
+#: crates/desk-ui/src/commands.rs:1728
 msgid "Light _Table"
 msgstr "_Φωτεινό τραπέζι"
 
-#: crates/desk-ui/src/commands.rs:1723 crates/desk-ui/src/commands.rs:2242
+#: crates/desk-ui/src/commands.rs:1729 crates/desk-ui/src/commands.rs:2248
 msgid "C_hart"
 msgstr "_Γράφημα"
 
-#: crates/desk-ui/src/commands.rs:1724
+#: crates/desk-ui/src/commands.rs:1730
 msgid "_Duplicate Slide"
 msgstr "_Διπλότυπο διαφάνειας"
 
-#: crates/desk-ui/src/commands.rs:1725
+#: crates/desk-ui/src/commands.rs:1731
 msgid "_Delete Slide"
 msgstr "Δια_γραφή διαφάνειας"
 
-#: crates/desk-ui/src/commands.rs:1728
+#: crates/desk-ui/src/commands.rs:1734
 msgid "_Horizontally"
 msgstr "_Οριζόντια"
 
-#: crates/desk-ui/src/commands.rs:1731
+#: crates/desk-ui/src/commands.rs:1737
 msgid "_Vertically"
 msgstr "_Κατακόρυφα"
 
-#: crates/desk-ui/src/commands.rs:1732
+#: crates/desk-ui/src/commands.rs:1738
 msgid "_Evenly"
 msgstr "Ο_μοιόμορφα"
 
-#: crates/desk-ui/src/commands.rs:1733
+#: crates/desk-ui/src/commands.rs:1739
 msgid "Flip _Horizontally"
 msgstr "Οριζόντια _αναστροφή"
 
-#: crates/desk-ui/src/commands.rs:1734
+#: crates/desk-ui/src/commands.rs:1740
 msgid "Flip _Vertically"
 msgstr "Κατακόρυφη α_ναστροφή"
 
-#: crates/desk-ui/src/commands.rs:1735
+#: crates/desk-ui/src/commands.rs:1741
 msgid "Make _Editable"
 msgstr "Μετατρο_πή σε επεξεργάσιμο"
 
-#: crates/desk-ui/src/commands.rs:1736 crates/desk-ui/src/undo_names.rs:253
+#: crates/desk-ui/src/commands.rs:1742 crates/desk-ui/src/undo_names.rs:253
 msgid "Make Sharp Point"
 msgstr "Μετατροπή σε γωνιακό σημείο"
 
-#: crates/desk-ui/src/commands.rs:1737 crates/desk-ui/src/undo_names.rs:254
+#: crates/desk-ui/src/commands.rs:1743 crates/desk-ui/src/undo_names.rs:254
 msgid "Make Smooth Point"
 msgstr "Μετατροπή σε ομαλό σημείο"
 
-#: crates/desk-ui/src/commands.rs:1738 crates/desk-ui/src/undo_names.rs:255
+#: crates/desk-ui/src/commands.rs:1744 crates/desk-ui/src/undo_names.rs:255
 msgid "Make Bézier Point"
 msgstr "Μετατροπή σε σημείο Bézier"
 
-#: crates/desk-ui/src/commands.rs:1740 crates/desk-ui/src/undo_names.rs:256
+#: crates/desk-ui/src/commands.rs:1746 crates/desk-ui/src/undo_names.rs:256
 msgid "Join"
 msgstr "Ένωση"
 
-#: crates/desk-ui/src/commands.rs:1741 crates/desk-ui/src/undo_names.rs:257
+#: crates/desk-ui/src/commands.rs:1747 crates/desk-ui/src/undo_names.rs:257
 msgid "Divide Path"
 msgstr "Διαίρεση διαδρομής"
 
-#: crates/desk-ui/src/commands.rs:1742 crates/desk-ui/src/undo_names.rs:258
+#: crates/desk-ui/src/commands.rs:1748 crates/desk-ui/src/undo_names.rs:258
 msgid "Close Path"
 msgstr "Κλείσιμο διαδρομής"
 
-#: crates/desk-ui/src/commands.rs:1743
+#: crates/desk-ui/src/commands.rs:1749
 msgid "Smoo_th Path"
 msgstr "Ε_ξομάλυνση διαδρομής"
 
-#: crates/desk-ui/src/commands.rs:1744
+#: crates/desk-ui/src/commands.rs:1750
 msgid "Sha_rpen Path"
 msgstr "Όξυν_ση διαδρομής"
 
-#: crates/desk-ui/src/commands.rs:1747
+#: crates/desk-ui/src/commands.rs:1753
 msgid "_Reset Text and Object Handles"
 msgstr "Επαναφορά λα_βών κειμένου και αντικειμένου"
 
-#: crates/desk-ui/src/commands.rs:1750
+#: crates/desk-ui/src/commands.rs:1756
 msgid "Reset _Mask"
 msgstr "Επαναφο_ρά μάσκας"
 
-#: crates/desk-ui/src/commands.rs:1757
+#: crates/desk-ui/src/commands.rs:1763
 msgid "Add row above"
 msgstr "Προσθήκη γραμμής πάνω"
 
-#: crates/desk-ui/src/commands.rs:1762
+#: crates/desk-ui/src/commands.rs:1768
 msgid "Add Row _Above"
 msgstr "Προσθήκη γραμμής _πάνω"
 
-#: crates/desk-ui/src/commands.rs:1766
+#: crates/desk-ui/src/commands.rs:1772
 msgid "Add row below"
 msgstr "Προσθήκη γραμμής κάτω"
 
-#: crates/desk-ui/src/commands.rs:1771
+#: crates/desk-ui/src/commands.rs:1777
 msgid "Add Row _Below"
 msgstr "Προσθήκη _γραμμής κάτω"
 
-#: crates/desk-ui/src/commands.rs:1776
+#: crates/desk-ui/src/commands.rs:1782
 msgid "Delete the rows"
 msgstr "Διαγραφή των γραμμών"
 
-#: crates/desk-ui/src/commands.rs:1781
+#: crates/desk-ui/src/commands.rs:1787
 msgid "_Delete Row"
 msgstr "_Διαγραφή γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1785
+#: crates/desk-ui/src/commands.rs:1791
 msgid "Add column before"
 msgstr "Προσθήκη στήλης πριν"
 
-#: crates/desk-ui/src/commands.rs:1790
+#: crates/desk-ui/src/commands.rs:1796
 msgid "Add Column B_efore"
 msgstr "Π_ροσθήκη στήλης πριν"
 
-#: crates/desk-ui/src/commands.rs:1794
+#: crates/desk-ui/src/commands.rs:1800
 msgid "Add column after"
 msgstr "Προσθήκη στήλης μετά"
 
-#: crates/desk-ui/src/commands.rs:1799
+#: crates/desk-ui/src/commands.rs:1805
 msgid "Add Column A_fter"
 msgstr "Προσθήκη στήλης _μετά"
 
-#: crates/desk-ui/src/commands.rs:1803
+#: crates/desk-ui/src/commands.rs:1809
 msgid "Delete the columns"
 msgstr "Διαγραφή των στηλών"
 
-#: crates/desk-ui/src/commands.rs:1808
+#: crates/desk-ui/src/commands.rs:1814
 msgid "Delete Colum_n"
 msgstr "Δ_ιαγραφή στήλης"
 
-#: crates/desk-ui/src/commands.rs:1810
+#: crates/desk-ui/src/commands.rs:1816
 msgid "Fit _Height to Content"
 msgstr "Προσαρμογή ύ_ψους στο περιεχόμενο"
 
-#: crates/desk-ui/src/commands.rs:1811
+#: crates/desk-ui/src/commands.rs:1817
 msgid "Resize Row to Fit Content"
 msgstr "Προσαρμογή γραμμής στο περιεχόμενο"
 
-#: crates/desk-ui/src/commands.rs:1813
+#: crates/desk-ui/src/commands.rs:1819
 msgid "Fit _Width to Content"
 msgstr "Προσαρμογή _πλάτους στο περιεχόμενο"
 
-#: crates/desk-ui/src/commands.rs:1814
+#: crates/desk-ui/src/commands.rs:1820
 msgid "Resize Column to Fit Content"
 msgstr "Προσαρμογή στήλης στο περιεχόμενο"
 
-#: crates/desk-ui/src/commands.rs:1816
+#: crates/desk-ui/src/commands.rs:1822
 msgid "Distribute _Rows Evenly"
 msgstr "Ομοιόμορφη κατανομή _γραμμών"
 
-#: crates/desk-ui/src/commands.rs:1819
+#: crates/desk-ui/src/commands.rs:1825
 msgid "Distribute Colum_ns Evenly"
 msgstr "_Ομοιόμορφη κατανομή στηλών"
 
-#: crates/desk-ui/src/commands.rs:1822
+#: crates/desk-ui/src/commands.rs:1828
 msgid "W_rap Text"
 msgstr "Αναδ_ίπλωση κειμένου"
 
-#: crates/desk-ui/src/commands.rs:1825
+#: crates/desk-ui/src/commands.rs:1831
 msgid "Conditional _Highlighting…"
 msgstr "Επισήμανση υπό όρους…"
 
-#: crates/desk-ui/src/commands.rs:1828
+#: crates/desk-ui/src/commands.rs:1834
 msgid "Reverse Table _Direction"
 msgstr "Αντιστ_ροφή κατεύθυνσης πίνακα"
 
-#: crates/desk-ui/src/commands.rs:1833 crates/desk-ui/src/commands.rs:1838
+#: crates/desk-ui/src/commands.rs:1839 crates/desk-ui/src/commands.rs:1844
 msgid "Add or Remove Top Border"
 msgstr "Προσθήκη ή αφαίρεση πάνω περιγράμματος"
 
-#: crates/desk-ui/src/commands.rs:1842 crates/desk-ui/src/commands.rs:1847
+#: crates/desk-ui/src/commands.rs:1848 crates/desk-ui/src/commands.rs:1853
 msgid "Add or Remove Bottom Border"
 msgstr "Προσθήκη ή αφαίρεση κάτω περιγράμματος"
 
-#: crates/desk-ui/src/commands.rs:1851 crates/desk-ui/src/commands.rs:1856
+#: crates/desk-ui/src/commands.rs:1857 crates/desk-ui/src/commands.rs:1862
 msgid "Add or Remove Left Border"
 msgstr "Προσθήκη ή αφαίρεση αριστερού περιγράμματος"
 
-#: crates/desk-ui/src/commands.rs:1860 crates/desk-ui/src/commands.rs:1865
+#: crates/desk-ui/src/commands.rs:1866 crates/desk-ui/src/commands.rs:1871
 msgid "Add or Remove Right Border"
 msgstr "Προσθήκη ή αφαίρεση δεξιού περιγράμματος"
 
-#: crates/desk-ui/src/commands.rs:1871
+#: crates/desk-ui/src/commands.rs:1877
 msgid "Select the rows"
 msgstr "Επιλογή των γραμμών"
 
-#: crates/desk-ui/src/commands.rs:1879
+#: crates/desk-ui/src/commands.rs:1885
 msgid "Select the columns"
 msgstr "Επιλογή των στηλών"
 
-#: crates/desk-ui/src/commands.rs:1887
+#: crates/desk-ui/src/commands.rs:1893
 msgid "Go to the first value in the row"
 msgstr "Μετάβαση στην πρώτη τιμή της γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1895
+#: crates/desk-ui/src/commands.rs:1901
 msgid "Go to the last value in the row"
 msgstr "Μετάβαση στην τελευταία τιμή της γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1903
+#: crates/desk-ui/src/commands.rs:1909
 msgid "Go to the first value in the column"
 msgstr "Μετάβαση στην πρώτη τιμή της στήλης"
 
-#: crates/desk-ui/src/commands.rs:1911
+#: crates/desk-ui/src/commands.rs:1917
 msgid "Go to the last value in the column"
 msgstr "Μετάβαση στην τελευταία τιμή της στήλης"
 
-#: crates/desk-ui/src/commands.rs:1919
+#: crates/desk-ui/src/commands.rs:1925
 msgid "Extend to the first value in the row"
 msgstr "Επέκταση επιλογής έως την πρώτη τιμή της γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1927
+#: crates/desk-ui/src/commands.rs:1933
 msgid "Extend to the last value in the row"
 msgstr "Επέκταση επιλογής έως την τελευταία τιμή της γραμμής"
 
-#: crates/desk-ui/src/commands.rs:1935
+#: crates/desk-ui/src/commands.rs:1941
 msgid "Extend to the first value in the column"
 msgstr "Επέκταση επιλογής έως την πρώτη τιμή της στήλης"
 
-#: crates/desk-ui/src/commands.rs:1943
+#: crates/desk-ui/src/commands.rs:1949
 msgid "Extend to the last value in the column"
 msgstr "Επέκταση επιλογής έως την τελευταία τιμή της στήλης"
 
-#: crates/desk-ui/src/commands.rs:1950
+#: crates/desk-ui/src/commands.rs:1956
 msgid "Go to the first or the last value in the row or the column"
 msgstr "Μετάβαση στην πρώτη ή την τελευταία τιμή της γραμμής ή της στήλης"
 
-#: crates/desk-ui/src/commands.rs:1961
+#: crates/desk-ui/src/commands.rs:1967
 msgid "Extend to the first or the last value in the row or the column"
 msgstr ""
 "Επέκταση επιλογής έως την πρώτη ή την τελευταία τιμή της γραμμής ή της στήλης"
 
-#: crates/desk-ui/src/commands.rs:1973
+#: crates/desk-ui/src/commands.rs:1979
 msgid "Insert the date in the cell"
 msgstr "Εισαγωγή της ημερομηνίας στο κελί"
 
-#: crates/desk-ui/src/commands.rs:1978
+#: crates/desk-ui/src/commands.rs:1984
 msgid "Insert Current Date"
 msgstr "Εισαγωγή τρέχουσας ημερομηνίας"
 
-#: crates/desk-ui/src/commands.rs:1983
+#: crates/desk-ui/src/commands.rs:1989
 msgid "Insert the time in the cell"
 msgstr "Εισαγωγή της ώρας στο κελί"
 
-#: crates/desk-ui/src/commands.rs:1988
+#: crates/desk-ui/src/commands.rs:1994
 msgid "Insert Current Time"
 msgstr "Εισαγωγή τρέχουσας ώρας"
 
-#: crates/desk-ui/src/commands.rs:1990
+#: crates/desk-ui/src/commands.rs:1996
 msgid "C_lear"
 msgstr "_Εκκαθάριση"
 
-#: crates/desk-ui/src/commands.rs:1991
+#: crates/desk-ui/src/commands.rs:1997
 msgid "Clear All"
 msgstr "Εκκαθάριση όλων"
 
-#: crates/desk-ui/src/commands.rs:1993
+#: crates/desk-ui/src/commands.rs:1999
 msgid "Sort _Ascending"
 msgstr "_Ταξινόμηση με αύξουσα σειρά"
 
-#: crates/desk-ui/src/commands.rs:1994
+#: crates/desk-ui/src/commands.rs:2000
 msgid "Sort _Descending"
 msgstr "Ταξινόμηση με _φθίνουσα σειρά"
 
-#: crates/desk-ui/src/commands.rs:1997
+#: crates/desk-ui/src/commands.rs:2003
 msgid "Merge the cells"
 msgstr "Συγχώνευση των κελιών"
 
-#: crates/desk-ui/src/commands.rs:2002
+#: crates/desk-ui/src/commands.rs:2008
 msgid "_Merge Cells"
 msgstr "Συγχ_ώνευση κελιών"
 
-#: crates/desk-ui/src/commands.rs:2006
+#: crates/desk-ui/src/commands.rs:2012
 msgid "Unmerge the cells"
 msgstr "Κατάργηση συγχώνευσης των κελιών"
 
-#: crates/desk-ui/src/commands.rs:2011 crates/desk-ui/src/table_pane.rs:195
+#: crates/desk-ui/src/commands.rs:2017 crates/desk-ui/src/table_pane.rs:195
 #: crates/desk-ui/src/undo_names.rs:180
 msgid "Unmerge Cells"
 msgstr "Κατάργηση συγχώνευσης κελιών"
 
-#: crates/desk-ui/src/commands.rs:2013
+#: crates/desk-ui/src/commands.rs:2019
 msgid "Split into Rows"
 msgstr "Διαίρεση σε γραμμές"
 
-#: crates/desk-ui/src/commands.rs:2014
+#: crates/desk-ui/src/commands.rs:2020
 msgid "Split into Columns"
 msgstr "Διαίρεση σε στήλες"
 
-#: crates/desk-ui/src/commands.rs:2017
+#: crates/desk-ui/src/commands.rs:2023
 msgid "Autofill with the arrows"
 msgstr "Αυτόματη συμπλήρωση με τα βέλη"
 
-#: crates/desk-ui/src/commands.rs:2022
+#: crates/desk-ui/src/commands.rs:2028
 msgid "Autofill _With the Arrows"
 msgstr "_Αυτόματη συμπλήρωση με τα βέλη"
 
-#: crates/desk-ui/src/commands.rs:2024
+#: crates/desk-ui/src/commands.rs:2030
 msgid "Autofill _Right"
 msgstr "Συμπλήρωση προς τα _δεξιά"
 
-#: crates/desk-ui/src/commands.rs:2025
+#: crates/desk-ui/src/commands.rs:2031
 msgid "Autofill _Left"
 msgstr "Συμπλήρωση προς τα α_ριστερά"
 
-#: crates/desk-ui/src/commands.rs:2026
+#: crates/desk-ui/src/commands.rs:2032
 msgid "Autofill _Down"
 msgstr "Συμπλήρωση προς τα _κάτω"
 
-#: crates/desk-ui/src/commands.rs:2027
+#: crates/desk-ui/src/commands.rs:2033
 msgid "Autofill _Up"
 msgstr "Συμπλήρωση προς τα _πάνω"
 
-#: crates/desk-ui/src/commands.rs:2030
+#: crates/desk-ui/src/commands.rs:2036
 msgid "Fill the cells from the row above"
 msgstr "Συμπλήρωση των κελιών από την επάνω γραμμή"
 
-#: crates/desk-ui/src/commands.rs:2035
+#: crates/desk-ui/src/commands.rs:2041
 msgid "Autofill from Row _Above"
 msgstr "Συμπλήρωση από την επάνω _γραμμή"
 
-#: crates/desk-ui/src/commands.rs:2039
+#: crates/desk-ui/src/commands.rs:2045
 msgid "Fill the cells from the column before"
 msgstr "Συμπλήρωση των κελιών από την προηγούμενη στήλη"
 
-#: crates/desk-ui/src/commands.rs:2044
+#: crates/desk-ui/src/commands.rs:2050
 msgid "Autofill from Column _Before"
 msgstr "Συμπλήρωση από την προηγούμενη _στήλη"
 
-#: crates/desk-ui/src/commands.rs:2046 crates/desk-ui/src/undo_names.rs:132
+#: crates/desk-ui/src/commands.rs:2052 crates/desk-ui/src/undo_names.rs:132
 msgid "Break Apart"
 msgstr "Διάσπαση"
 
-#: crates/desk-ui/src/commands.rs:2047
+#: crates/desk-ui/src/commands.rs:2053
 msgid "Save to My Shapes…"
 msgstr "Αποθήκευση στα σχήματά μου…"
 
-#: crates/desk-ui/src/commands.rs:2048
+#: crates/desk-ui/src/commands.rs:2054
 msgid "Move to Section _Master"
 msgstr "Μετακίνηση στο _υπόδειγμα της ενότητας"
 
-#: crates/desk-ui/src/commands.rs:2050
+#: crates/desk-ui/src/commands.rs:2056
 msgid "Move Object to Section Layout"
 msgstr "Μετακίνηση αντικειμένου στη διάταξη ενότητας"
 
-#: crates/desk-ui/src/commands.rs:2052
+#: crates/desk-ui/src/commands.rs:2058
 msgid "Move to _Page"
 msgstr "Μετα_κίνηση στη σελίδα"
 
-#: crates/desk-ui/src/commands.rs:2055
+#: crates/desk-ui/src/commands.rs:2061
 msgid "Make Background Objects _Selectable"
 msgstr "Αντικείμενα _φόντου επιλέξιμα"
 
-#: crates/desk-ui/src/commands.rs:2060
+#: crates/desk-ui/src/commands.rs:2066
 msgid "Make Master _Objects Selectable"
 msgstr "Αντ_ικείμενα υποδείγματος επιλέξιμα"
 
-#: crates/desk-ui/src/commands.rs:2063
+#: crates/desk-ui/src/commands.rs:2069
 msgid "Make Layout Objects Selectable"
 msgstr "Δυνατότητα επιλογής αντικειμένων διάταξης"
 
-#: crates/desk-ui/src/commands.rs:2065 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:2071 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "Επισή_μανση"
 
-#: crates/desk-ui/src/commands.rs:2066
+#: crates/desk-ui/src/commands.rs:2072
 msgid "_Remove Highlights and Comments"
 msgstr "Αφαίρεση _επισημάνσεων και σχολίων"
 
-#: crates/desk-ui/src/commands.rs:2068
+#: crates/desk-ui/src/commands.rs:2074
 msgid "_Show Comments"
 msgstr "Εμ_φάνιση σχολίων"
 
-#: crates/desk-ui/src/commands.rs:2069
+#: crates/desk-ui/src/commands.rs:2075
 msgid "Delete _Page…"
 msgstr "Διαγραφή _σελίδας…"
 
-#: crates/desk-ui/src/commands.rs:2070
+#: crates/desk-ui/src/commands.rs:2076
 msgid "No Guesses Found"
 msgstr "Δεν βρέθηκαν προτάσεις"
 
-#: crates/desk-ui/src/commands.rs:2071
+#: crates/desk-ui/src/commands.rs:2077
 msgid "_Automatically Update on Open"
 msgstr "Αυτόματη ενημέρ_ωση στο άνοιγμα"
 
-#: crates/desk-ui/src/commands.rs:2072
+#: crates/desk-ui/src/commands.rs:2078
 msgid "Show _Directory Path"
 msgstr "Εμφάνιση διαδρομής _φακέλου"
 
-#: crates/desk-ui/src/commands.rs:2075
+#: crates/desk-ui/src/commands.rs:2081
 msgid "Always Show File_name Extension"
 msgstr "Πάντα εμφάνιση κατάλη_ξης ονόματος αρχείου"
 
-#: crates/desk-ui/src/commands.rs:2077
+#: crates/desk-ui/src/commands.rs:2083
 msgid "Use as _Sender Field"
 msgstr "Χρήση _ως πεδίο αποστολέα"
 
-#: crates/desk-ui/src/commands.rs:2078
+#: crates/desk-ui/src/commands.rs:2084
 msgid "Fill With _My Card"
 msgstr "Συμπλήρωσ_η με την κάρτα μου"
 
-#: crates/desk-ui/src/commands.rs:2079
+#: crates/desk-ui/src/commands.rs:2085
 msgid "Single _Line Address"
 msgstr "Διεύ_θυνση σε μία γραμμή"
 
-#: crates/desk-ui/src/commands.rs:2080
+#: crates/desk-ui/src/commands.rs:2086
 msgid "_Fonts…"
 msgstr "_Γραμματοσειρές…"
 
-#: crates/desk-ui/src/commands.rs:2081
+#: crates/desk-ui/src/commands.rs:2087
 msgid "P_honetic Guide…"
 msgstr "Φωνητικό_ς οδηγός…"
 
-#: crates/desk-ui/src/commands.rs:2082
+#: crates/desk-ui/src/commands.rs:2088
 #: crates/desk-ui/src/phonetic_popover.rs:67
 msgid "_Remove Phonetic Guide"
 msgstr "_Αφαίρεση φωνητικού οδηγού"
 
-#: crates/desk-ui/src/commands.rs:2083 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:2089 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "_Παρακολούθηση αλλαγών"
 
-#: crates/desk-ui/src/commands.rs:2084
+#: crates/desk-ui/src/commands.rs:2090
 msgid "Acc_ept Change"
 msgstr "Απ_οδοχή αλλαγής"
 
-#: crates/desk-ui/src/commands.rs:2087
+#: crates/desk-ui/src/commands.rs:2093
 msgid "Re_ject Change"
 msgstr "Απόρρ_ιψη αλλαγής"
 
-#: crates/desk-ui/src/commands.rs:2090 crates/desk-ui/src/window.rs:5313
+#: crates/desk-ui/src/commands.rs:2096 crates/desk-ui/src/window.rs:5329
 msgid "_Accept All Changes"
 msgstr "_Αποδοχή όλων των αλλαγών"
 
-#: crates/desk-ui/src/commands.rs:2091 crates/desk-ui/src/window.rs:5312
+#: crates/desk-ui/src/commands.rs:2097 crates/desk-ui/src/window.rs:5328
 msgid "_Reject All Changes"
 msgstr "Απόρριψη ό_λων των αλλαγών"
 
-#: crates/desk-ui/src/commands.rs:2092
+#: crates/desk-ui/src/commands.rs:2098
 msgid "_Save a Copy as Final…"
 msgstr "Αποθήκευση αντιγράφου _ως τελικού…"
 
-#: crates/desk-ui/src/commands.rs:2093
+#: crates/desk-ui/src/commands.rs:2099
 msgid "Convert _Quotes"
 msgstr "Με_τατροπή εισαγωγικών"
 
-#: crates/desk-ui/src/commands.rs:2094
+#: crates/desk-ui/src/commands.rs:2100
 msgid "Make _Upper Case"
 msgstr "Μετατροπή σε _κεφαλαία"
 
-#: crates/desk-ui/src/commands.rs:2095
+#: crates/desk-ui/src/commands.rs:2101
 msgid "Make _Lower Case"
 msgstr "_Μετατροπή σε πεζά"
 
-#: crates/desk-ui/src/commands.rs:2096
+#: crates/desk-ui/src/commands.rs:2102
 msgid "_Capitalize"
 msgstr "Κεφαλαίο _στην αρχή"
 
-#: crates/desk-ui/src/commands.rs:2098
+#: crates/desk-ui/src/commands.rs:2104
 msgid "_Rotate to Horizontal"
 msgstr "_Περιστροφή σε οριζόντια θέση"
 
-#: crates/desk-ui/src/commands.rs:2099
+#: crates/desk-ui/src/commands.rs:2105
 msgid "Make Characters _Full Width"
 msgstr "_Χαρακτήρες πλήρους πλάτους"
 
-#: crates/desk-ui/src/commands.rs:2100
+#: crates/desk-ui/src/commands.rs:2106
 msgid "Make Characters _Half Width"
 msgstr "Χ_αρακτήρες μισού πλάτους"
 
-#: crates/desk-ui/src/commands.rs:2101
+#: crates/desk-ui/src/commands.rs:2107
 msgid "Use _None"
 msgstr "_Καμία"
 
-#: crates/desk-ui/src/commands.rs:2102
+#: crates/desk-ui/src/commands.rs:2108
 msgid "No character spacing"
 msgstr "Χωρίς απόσταση χαρακτήρων"
 
-#: crates/desk-ui/src/commands.rs:2104
+#: crates/desk-ui/src/commands.rs:2110
 msgid "Use _Default"
 msgstr "_Χρήση προεπιλογής"
 
-#: crates/desk-ui/src/commands.rs:2105
+#: crates/desk-ui/src/commands.rs:2111
 msgid "Default baseline"
 msgstr "Προεπιλεγμένη γραμμή βάσης"
 
-#: crates/desk-ui/src/commands.rs:2107
+#: crates/desk-ui/src/commands.rs:2113
 msgid "_Raise"
 msgstr "_Ανύψωση"
 
-#: crates/desk-ui/src/commands.rs:2108
+#: crates/desk-ui/src/commands.rs:2114
 msgid "Raise the text"
 msgstr "Ανύψωση του κειμένου"
 
-#: crates/desk-ui/src/commands.rs:2110
+#: crates/desk-ui/src/commands.rs:2116
 msgid "_Lower"
 msgstr "Χα_μήλωμα"
 
-#: crates/desk-ui/src/commands.rs:2111
+#: crates/desk-ui/src/commands.rs:2117
 msgid "Lower the text"
 msgstr "Χαμήλωμα του κειμένου"
 
-#: crates/desk-ui/src/commands.rs:2115
+#: crates/desk-ui/src/commands.rs:2121
 msgid "Check Spelling While _Typing"
 msgstr "Έλεγχος ορθογραφίας κατά την _πληκτρολόγηση"
 
-#: crates/desk-ui/src/commands.rs:2119
+#: crates/desk-ui/src/commands.rs:2125
 msgid "Check _Grammar While Typing"
 msgstr "Έλεγχος _γραμματικής κατά την πληκτρολόγηση"
 
-#: crates/desk-ui/src/commands.rs:2123
+#: crates/desk-ui/src/commands.rs:2129
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Αναζήτηση στο _λεξικό και στον θησαυρό"
 
-#: crates/desk-ui/src/commands.rs:2125
+#: crates/desk-ui/src/commands.rs:2131
 msgid "Search the _Web"
 msgstr "Αναζήτηση στον _ιστό"
 
-#: crates/desk-ui/src/commands.rs:2126
+#: crates/desk-ui/src/commands.rs:2132
 msgid "Search in Wi_kipedia"
 msgstr "Αναζήτηση στη _Βικιπαίδεια"
 
-#: crates/desk-ui/src/commands.rs:2127
+#: crates/desk-ui/src/commands.rs:2133
 msgid "Show _Statistics"
 msgstr "Ε_μφάνιση στατιστικών"
 
-#: crates/desk-ui/src/commands.rs:2128
+#: crates/desk-ui/src/commands.rs:2134
 msgid "_Strikethrough"
 msgstr "_Διακριτή διαγραφή"
 
-#: crates/desk-ui/src/commands.rs:2129
+#: crates/desk-ui/src/commands.rs:2135
 msgid "_Right to Left"
 msgstr "Από _δεξιά προς τα αριστερά"
 
-#: crates/desk-ui/src/commands.rs:2130
+#: crates/desk-ui/src/commands.rs:2136
 msgid "Re_verse Column Order"
 msgstr "Α_ντιστροφή σειράς στηλών"
 
-#: crates/desk-ui/src/commands.rs:2131
+#: crates/desk-ui/src/commands.rs:2137
 msgid "_Decrease Indent"
 msgstr "Μείωση _εσοχής"
 
-#: crates/desk-ui/src/commands.rs:2132
+#: crates/desk-ui/src/commands.rs:2138
 msgid "Decrease Indent Level"
 msgstr "Μείωση επιπέδου εσοχής"
 
-#: crates/desk-ui/src/commands.rs:2134
+#: crates/desk-ui/src/commands.rs:2140
 msgid "_Increase Indent"
 msgstr "Α_ύξηση εσοχής"
 
-#: crates/desk-ui/src/commands.rs:2135
+#: crates/desk-ui/src/commands.rs:2141
 msgid "Increase Indent Level"
 msgstr "Αύξηση επιπέδου εσοχής"
 
-#: crates/desk-ui/src/commands.rs:2137
+#: crates/desk-ui/src/commands.rs:2143
 msgid "_Instant Alpha"
 msgstr "Στιγμιαίο _άλφα"
 
-#: crates/desk-ui/src/commands.rs:2138
+#: crates/desk-ui/src/commands.rs:2144
 msgid "Restore _Colors"
 msgstr "Επανα_φορά χρωμάτων"
 
-#: crates/desk-ui/src/commands.rs:2139
+#: crates/desk-ui/src/commands.rs:2145
 msgid "Reapply _Defaults to Selection"
 msgstr "Επα_ναφορά προεπιλογών στην επιλογή"
 
-#: crates/desk-ui/src/commands.rs:2142
+#: crates/desk-ui/src/commands.rs:2148
 msgid "Set as Default _Text Box Appearance"
 msgstr "Ορισμός ως προεπιλεγμένη εμφάνιση _πλαισίου κειμένου"
 
-#: crates/desk-ui/src/commands.rs:2145
+#: crates/desk-ui/src/commands.rs:2151
 msgid "Show Co_nnection Lines"
 msgstr "_Εμφάνιση γραμμών σύνδεσης"
 
-#: crates/desk-ui/src/commands.rs:2146
+#: crates/desk-ui/src/commands.rs:2152
 msgid "_First Slide"
 msgstr "Πρώτ_η διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:2147
+#: crates/desk-ui/src/commands.rs:2153
 msgid "_Last Slide"
 msgstr "_Τελευταία διαφάνεια"
 
-#: crates/desk-ui/src/commands.rs:2148
+#: crates/desk-ui/src/commands.rs:2154
 msgid "_First Page"
 msgstr "Π_ρώτη σελίδα"
 
-#: crates/desk-ui/src/commands.rs:2151
+#: crates/desk-ui/src/commands.rs:2157
 msgid "_Last Page"
 msgstr "Τελευταία σελί_δα"
 
-#: crates/desk-ui/src/commands.rs:2154
+#: crates/desk-ui/src/commands.rs:2160
 msgid "Zoom to Fit _Content"
 msgstr "Εστίαση ώστε να χωρά το _περιεχόμενο"
 
-#: crates/desk-ui/src/commands.rs:2155
+#: crates/desk-ui/src/commands.rs:2161
 msgid "_Auto-Center"
 msgstr "_Αυτόματο κεντράρισμα"
 
-#: crates/desk-ui/src/commands.rs:2158
+#: crates/desk-ui/src/commands.rs:2164
 msgid "_Update Style from Selection"
 msgstr "_Ενημέρωση στυλ από την επιλογή"
 
-#: crates/desk-ui/src/commands.rs:2160 crates/desk-ui/src/commands.rs:2231
+#: crates/desk-ui/src/commands.rs:2166 crates/desk-ui/src/commands.rs:2237
 msgid "_New Style from Selection"
 msgstr "_Νέο στυλ από την επιλογή"
 
-#: crates/desk-ui/src/commands.rs:2161
+#: crates/desk-ui/src/commands.rs:2167
 msgid "Define as _Default Style"
 msgstr "_Ορισμός ως προεπιλεγμένο στυλ"
 
-#: crates/desk-ui/src/commands.rs:2162 crates/desk-ui/src/commands.rs:2187
-#: crates/desk-ui/src/commands.rs:2204
-#: crates/desk-ui/src/object_styles_pane.rs:442
-#: crates/desk-ui/src/table_styles.rs:216
+#: crates/desk-ui/src/commands.rs:2168 crates/desk-ui/src/commands.rs:2193
+#: crates/desk-ui/src/commands.rs:2210
+#: crates/desk-ui/src/object_styles_pane.rs:452
+#: crates/desk-ui/src/table_styles.rs:295
 msgid "_Rename Style…"
 msgstr "_Μετονομασία στυλ…"
 
-#: crates/desk-ui/src/commands.rs:2163 crates/desk-ui/src/commands.rs:2188
-#: crates/desk-ui/src/object_styles_pane.rs:443
-#: crates/desk-ui/src/table_styles.rs:217
+#: crates/desk-ui/src/commands.rs:2169 crates/desk-ui/src/commands.rs:2194
+#: crates/desk-ui/src/object_styles_pane.rs:453
+#: crates/desk-ui/src/table_styles.rs:296
 msgid "De_lete Style"
 msgstr "_Διαγραφή στυλ"
 
-#: crates/desk-ui/src/commands.rs:2164
+#: crates/desk-ui/src/commands.rs:2170
 msgid "Copy Table Style"
 msgstr "Αντιγραφή στυλ πίνακα"
 
-#: crates/desk-ui/src/commands.rs:2165 crates/desk-ui/src/undo_names.rs:63
+#: crates/desk-ui/src/commands.rs:2171 crates/desk-ui/src/undo_names.rs:63
 msgid "Paste Table Style"
 msgstr "Επικόλληση στυλ πίνακα"
 
-#: crates/desk-ui/src/commands.rs:2166 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/commands.rs:2172 crates/desk-ui/src/undo_names.rs:39
 msgid "Create Table Style"
 msgstr "Δημιουργία στυλ πίνακα"
 
-#: crates/desk-ui/src/commands.rs:2169 crates/desk-ui/src/undo_names.rs:80
+#: crates/desk-ui/src/commands.rs:2175 crates/desk-ui/src/undo_names.rs:80
 msgid "Reapply Table Style to Selection"
 msgstr "Επαναφορά στυλ πίνακα στην επιλογή"
 
-#: crates/desk-ui/src/commands.rs:2174 crates/desk-ui/src/table_styles.rs:212
+#: crates/desk-ui/src/commands.rs:2180 crates/desk-ui/src/table_styles.rs:291
 msgid "Clear _Overrides and Apply Style"
 msgstr "Απαλοιφή αλλαγών _και εφαρμογή στυλ"
 
-#: crates/desk-ui/src/commands.rs:2179
-#: crates/desk-ui/src/object_styles_pane.rs:436
-#: crates/desk-ui/src/table_styles.rs:213
+#: crates/desk-ui/src/commands.rs:2185
+#: crates/desk-ui/src/object_styles_pane.rs:446
+#: crates/desk-ui/src/table_styles.rs:292
 msgid "Re_define Style from Selection"
 msgstr "Επαναπροσδιορισμός στυλ _από την επιλογή"
 
-#: crates/desk-ui/src/commands.rs:2184
-#: crates/desk-ui/src/object_styles_pane.rs:440
-#: crates/desk-ui/src/table_styles.rs:214
+#: crates/desk-ui/src/commands.rs:2190
+#: crates/desk-ui/src/object_styles_pane.rs:450
+#: crates/desk-ui/src/table_styles.rs:293
 msgid "Create Style from _Image…"
 msgstr "Δημιουργία στυλ από _εικόνα…"
 
-#: crates/desk-ui/src/commands.rs:2191
+#: crates/desk-ui/src/commands.rs:2197
 msgid "New _Paragraph Style from Selection…"
 msgstr "Νέο στυλ _παραγράφου από την επιλογή…"
 
-#: crates/desk-ui/src/commands.rs:2195
+#: crates/desk-ui/src/commands.rs:2201
 msgid "New _Character Style from Selection…"
 msgstr "Νέο στυλ _χαρακτήρων από την επιλογή…"
 
-#: crates/desk-ui/src/commands.rs:2197
+#: crates/desk-ui/src/commands.rs:2203
 msgid "New _List Style from Selection…"
 msgstr "Νέο στυλ _λίστας από την επιλογή…"
 
-#: crates/desk-ui/src/commands.rs:2198
+#: crates/desk-ui/src/commands.rs:2204
 msgid "Show Only Styles in _Use"
 msgstr "Εμφάνιση _μόνο των στυλ σε χρήση"
 
-#: crates/desk-ui/src/commands.rs:2199
+#: crates/desk-ui/src/commands.rs:2205
 msgid "Re_define from Selection"
 msgstr "Επ_αναπροσδιορισμός από την επιλογή"
 
-#: crates/desk-ui/src/commands.rs:2200
+#: crates/desk-ui/src/commands.rs:2206
 msgid "Clear O_verride"
 msgstr "Απαλοι_φή αλλαγών"
 
-#: crates/desk-ui/src/commands.rs:2201
+#: crates/desk-ui/src/commands.rs:2207
 msgid "_Select All Uses"
 msgstr "_Επιλογή όλων των χρήσεων"
 
-#: crates/desk-ui/src/commands.rs:2202
+#: crates/desk-ui/src/commands.rs:2208
 msgid "Re_place All Uses…"
 msgstr "Αντικατάσταση όλων των _χρήσεων…"
 
-#: crates/desk-ui/src/commands.rs:2203
+#: crates/desk-ui/src/commands.rs:2209
 msgid "_Following Paragraph Style…"
 msgstr "Στυλ επόμενης _παραγράφου…"
 
-#: crates/desk-ui/src/commands.rs:2205
+#: crates/desk-ui/src/commands.rs:2211
 msgid "_Delete Style…"
 msgstr "_Διαγραφή στυλ…"
 
-#: crates/desk-ui/src/commands.rs:2209
+#: crates/desk-ui/src/commands.rs:2215
 msgid "D_uplicate"
 msgstr "_Διπλότυπο"
 
-#: crates/desk-ui/src/commands.rs:2212
+#: crates/desk-ui/src/commands.rs:2218
 msgid "_One Page"
 msgstr "_Μία σελίδα"
 
-#: crates/desk-ui/src/commands.rs:2213
+#: crates/desk-ui/src/commands.rs:2219
 msgid "_Two Pages"
 msgstr "_Δύο σελίδες"
 
-#: crates/desk-ui/src/commands.rs:2214
+#: crates/desk-ui/src/commands.rs:2220
 msgid "Unite Shapes"
 msgstr "Ένωση σχημάτων"
 
-#: crates/desk-ui/src/commands.rs:2215
+#: crates/desk-ui/src/commands.rs:2221
 msgid "Intersect Shapes"
 msgstr "Τομή σχημάτων"
 
-#: crates/desk-ui/src/commands.rs:2216
+#: crates/desk-ui/src/commands.rs:2222
 msgid "Subtract Shapes"
 msgstr "Αφαίρεση σχημάτων"
 
-#: crates/desk-ui/src/commands.rs:2217
+#: crates/desk-ui/src/commands.rs:2223
 msgid "Exclude Shapes"
 msgstr "Αποκλεισμός σχημάτων"
 
-#: crates/desk-ui/src/commands.rs:2218
+#: crates/desk-ui/src/commands.rs:2224
 msgid "_Ignore Spelling"
 msgstr "Αγν_όηση ορθογραφίας"
 
-#: crates/desk-ui/src/commands.rs:2219
+#: crates/desk-ui/src/commands.rs:2225
 msgid "_Learn Spelling"
 msgstr "Εκμά_θηση ορθογραφίας"
 
-#: crates/desk-ui/src/commands.rs:2220
+#: crates/desk-ui/src/commands.rs:2226
 msgid "Never _Hyphenate"
 msgstr "Ποτέ συλλα_βισμός"
 
-#: crates/desk-ui/src/commands.rs:2221
+#: crates/desk-ui/src/commands.rs:2227
 msgid "Allow _Hyphenation"
 msgstr "Να επιτρέπεται συλλα_βισμός"
 
-#: crates/desk-ui/src/commands.rs:2222
+#: crates/desk-ui/src/commands.rs:2228
 msgid "Set Pass_word…"
 msgstr "Ορισμός κωδικού πρόσβασ_ης…"
 
-#: crates/desk-ui/src/commands.rs:2223
+#: crates/desk-ui/src/commands.rs:2229
 msgid "Change Pass_word…"
 msgstr "Α_λλαγή κωδικού πρόσβασης…"
 
-#: crates/desk-ui/src/commands.rs:2224
+#: crates/desk-ui/src/commands.rs:2230
 msgid "Page _Templates…"
 msgstr "_Πρότυπα σελίδων…"
 
-#: crates/desk-ui/src/commands.rs:2225
+#: crates/desk-ui/src/commands.rs:2231
 msgid "_Reapply Page Template"
 msgstr "Επανε_φαρμογή προτύπου σελίδας"
 
-#: crates/desk-ui/src/commands.rs:2228
+#: crates/desk-ui/src/commands.rs:2234
 msgid "_Mail Merge…"
 msgstr "_Συγχώνευση αλληλογραφίας…"
 
-#: crates/desk-ui/src/commands.rs:2233
+#: crates/desk-ui/src/commands.rs:2239
 msgid "_About {app}"
 msgstr "_Σχετικά με το {app}"
 
-#: crates/desk-ui/src/commands.rs:2236
+#: crates/desk-ui/src/commands.rs:2242
 msgid "_Zoom"
 msgstr "Εστί_αση"
 
-#: crates/desk-ui/src/commands.rs:2238
+#: crates/desk-ui/src/commands.rs:2244
 msgid "_Align Objects"
 msgstr "Στοί_χιση αντικειμένων"
 
-#: crates/desk-ui/src/commands.rs:2239
+#: crates/desk-ui/src/commands.rs:2245
 msgid "Mask with S_hape"
 msgstr "Μάσκ_α με σχήμα"
 
-#: crates/desk-ui/src/commands.rs:2240
+#: crates/desk-ui/src/commands.rs:2246
 msgid "_Author Color"
 msgstr "Χρώμα _συντάκτη"
 
-#: crates/desk-ui/src/commands.rs:2241
+#: crates/desk-ui/src/commands.rs:2247
 msgid "Change _Markup"
 msgstr "Αλλαγή σ_ημάνσεων"
 
-#: crates/desk-ui/src/commands.rs:2243
+#: crates/desk-ui/src/commands.rs:2249
 msgid "S_hape"
 msgstr "Σχή_μα"
 
-#: crates/desk-ui/src/commands.rs:2244
+#: crates/desk-ui/src/commands.rs:2250
 msgid "_Table of Contents"
 msgstr "Πίνακας _περιεχομένων"
 
-#: crates/desk-ui/src/commands.rs:2247
+#: crates/desk-ui/src/commands.rs:2253
 msgid "Previous or Next Place"
 msgstr "Προηγούμενη ή επόμενη θέση"
 
-#: crates/desk-ui/src/commands.rs:2250
+#: crates/desk-ui/src/commands.rs:2256
 msgid "Navigate _By"
 msgstr "Πλοήγηση _κατά"
 
-#: crates/desk-ui/src/commands.rs:2251
+#: crates/desk-ui/src/commands.rs:2257
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Πλήθος λέξεων"
 
-#: crates/desk-ui/src/commands.rs:2252
+#: crates/desk-ui/src/commands.rs:2258
 msgid "_Wrap"
 msgstr "_Αναδίπλωση"
 
-#: crates/desk-ui/src/commands.rs:2253
+#: crates/desk-ui/src/commands.rs:2259
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
@@ -4286,65 +4314,65 @@ msgstr "_Αναδίπλωση"
 msgid "Paragraph Style"
 msgstr "Στυλ παραγράφου"
 
-#: crates/desk-ui/src/commands.rs:2254
+#: crates/desk-ui/src/commands.rs:2260
 msgid "C_haracter Style"
 msgstr "Στυλ _χαρακτήρων"
 
-#: crates/desk-ui/src/commands.rs:2255
+#: crates/desk-ui/src/commands.rs:2261
 msgid "L_ist"
 msgstr "_Λίστα"
 
-#: crates/desk-ui/src/commands.rs:2256
+#: crates/desk-ui/src/commands.rs:2262
 msgid "_Line Spacing"
 msgstr "Δ_ιάστιχο"
 
-#: crates/desk-ui/src/commands.rs:2257
+#: crates/desk-ui/src/commands.rs:2263
 msgid "Col_umns"
 msgstr "Σ_τήλες"
 
-#: crates/desk-ui/src/commands.rs:2258 crates/desk-ui/src/spelling_page.rs:56
+#: crates/desk-ui/src/commands.rs:2264 crates/desk-ui/src/spelling_page.rs:56
 msgid "Guesses"
 msgstr "Προτάσεις"
 
-#: crates/desk-ui/src/commands.rs:2259
+#: crates/desk-ui/src/commands.rs:2265
 msgid "Number _Format"
 msgstr "Μορ_φή αριθμού"
 
-#: crates/desk-ui/src/commands.rs:2260
+#: crates/desk-ui/src/commands.rs:2266
 msgid "Date and Time _Format"
 msgstr "Μορ_φή ημερομηνίας και ώρας"
 
-#: crates/desk-ui/src/commands.rs:2261
+#: crates/desk-ui/src/commands.rs:2267
 msgid "Change _Field"
 msgstr "Αλλα_γή πεδίου"
 
-#: crates/desk-ui/src/commands.rs:2262
+#: crates/desk-ui/src/commands.rs:2268
 msgid "_Sender Field"
 msgstr "Πεδίο _αποστολέα"
 
-#: crates/desk-ui/src/commands.rs:2263
+#: crates/desk-ui/src/commands.rs:2269
 msgid "_Mail Merge Field"
 msgstr "Πεδίο _συγχώνευσης αλληλογραφίας"
 
-#: crates/desk-ui/src/commands.rs:2264 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:2270 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:162
 msgid "Populate With"
 msgstr "Συμπλήρωση με"
 
-#: crates/desk-ui/src/commands.rs:2265
+#: crates/desk-ui/src/commands.rs:2271
 msgid "_Shortcut"
 msgstr "_Συντόμευση"
 
-#: crates/desk-ui/src/commands.rs:2413 crates/desk-ui/src/window.rs:5990
+#: crates/desk-ui/src/commands.rs:2419 crates/desk-ui/src/window.rs:6006
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Σελίδες"
 
-#: crates/desk-ui/src/commands.rs:2414
+#: crates/desk-ui/src/commands.rs:2420
 msgid "Sheets and Tables"
 msgstr "Φύλλα και πίνακες"
 
-#: crates/desk-ui/src/commands.rs:2415
+#: crates/desk-ui/src/commands.rs:2421
 msgid "Slides"
 msgstr "Διαφάνειες"
 
@@ -4450,7 +4478,7 @@ msgid "Highlight by {author}"
 msgstr "Επισήμανση από {author}"
 
 #: crates/desk-ui/src/comments_page.rs:724
-#: crates/desk-ui/src/editing/find.rs:376
+#: crates/desk-ui/src/editing/find.rs:377
 #: crates/desk-ui/src/surface_comments.rs:280
 msgid "Comment by {author}"
 msgstr "Σχόλιο από {author}"
@@ -4460,7 +4488,7 @@ msgstr "Σχόλιο από {author}"
 #: crates/desk-ui/src/drawing_bar.rs:101
 #: crates/desk-ui/src/language_region.rs:433
 #: crates/desk-ui/src/object_bar.rs:96 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/window.rs:5955
+#: crates/desk-ui/src/window.rs:5971
 msgid "_Done"
 msgstr "_Τέλος"
 
@@ -4469,7 +4497,7 @@ msgid "Highlight"
 msgstr "Επισήμανση"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:280 crates/desk-ui/src/window.rs:5997
+#: crates/desk-ui/src/undo_names.rs:280 crates/desk-ui/src/window.rs:6013
 msgid "Table of Contents"
 msgstr "Πίνακας περιεχομένων"
 
@@ -4528,7 +4556,7 @@ msgstr "Προσθήκη κανόνα"
 
 #: crates/desk-ui/src/custom_format.rs:250
 #: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4593
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4609
 msgid "Format"
 msgstr "Μορφή"
 
@@ -4618,7 +4646,7 @@ msgid ","
 msgstr "."
 
 #: crates/desk-ui/src/document_controls.rs:136
-#: crates/desk-ui/src/preferences.rs:1716
+#: crates/desk-ui/src/preferences.rs:1736
 msgid "{n} word"
 msgid_plural "{n} words"
 msgstr[0] "{n} λέξη"
@@ -4804,7 +4832,7 @@ msgstr "Εργαλεία σχεδίασης"
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
 #: crates/desk-ui/src/effects.rs:215 crates/desk-ui/src/effects.rs:225
 #: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:740
-#: crates/desk-ui/src/preferences.rs:1264
+#: crates/desk-ui/src/preferences.rs:1284
 msgid "Color"
 msgstr "Χρώμα"
 
@@ -4826,7 +4854,7 @@ msgid "_Edit Drawing"
 msgstr "_Επεξεργασία σχεδίου"
 
 #: crates/desk-ui/src/drawing_pane.rs:36 crates/desk-ui/src/picture_pane.rs:80
-#: crates/desk-ui/src/window.rs:4591 crates/desk-ui/src/window.rs:4592
+#: crates/desk-ui/src/window.rs:4607 crates/desk-ui/src/window.rs:4608
 msgid "Edit"
 msgstr "Επεξεργασία"
 
@@ -4853,7 +4881,7 @@ msgstr "Ξεκινά ξανά όταν τελειώσει"
 #: crates/desk-ui/src/drawing_pane.rs:60 crates/desk-ui/src/drawing_pane.rs:142
 #: crates/desk-ui/src/media_pane.rs:115 crates/desk-ui/src/media_pane.rs:428
 #: crates/desk-ui/src/model_pane.rs:74 crates/desk-ui/src/model_pane.rs:187
-#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4567
+#: crates/desk-ui/src/record_dialog.rs:320 crates/desk-ui/src/window.rs:4583
 #: crates/desk-ui/src/window/slides.rs:301
 #: crates/desk-ui/src/window/slides.rs:304
 msgid "Play"
@@ -5026,13 +5054,52 @@ msgstr "Σελίδα {n}"
 msgid "Shape"
 msgstr "Σχήμα"
 
-#: crates/desk-ui/src/editing/find.rs:365
+#: crates/desk-ui/src/editing/find.rs:366
 msgid "Table, cell {cell}"
 msgstr "Πίνακας, κελί {cell}"
 
-#: crates/desk-ui/src/editing/find.rs:367
+#: crates/desk-ui/src/editing/find.rs:368
 msgid "Table “{name}”, cell {cell}"
 msgstr "Πίνακας «{name}», κελί {cell}"
+
+#: crates/desk-ui/src/editing/formula.rs:304
+msgid "Move the Formula Editor"
+msgstr "Μετακίνηση του επεξεργαστή τύπων"
+
+#: crates/desk-ui/src/editing/formula.rs:311
+msgid "_Show Formula as Text"
+msgstr "_Εμφάνιση τύπου ως κειμένου"
+
+#: crates/desk-ui/src/editing/formula.rs:315
+msgid "_Convert Formula to Text in Cell"
+msgstr "_Μετατροπή τύπου σε κείμενο στο κελί"
+
+#: crates/desk-ui/src/editing/formula.rs:321
+#: crates/desk-ui/src/editing/formula.rs:325
+#: crates/desk-ui/src/editing/formula.rs:326
+msgid "Formula"
+msgstr "Τύπος"
+
+#: crates/desk-ui/src/editing/formula.rs:336
+msgid "Formula Editor"
+msgstr "Επεξεργαστής τύπων"
+
+#: crates/desk-ui/src/editing/formula.rs:1209
+msgid "Preserve Row"
+msgstr "Διατήρηση γραμμής"
+
+#: crates/desk-ui/src/editing/formula.rs:1210
+msgid "Preserve Column"
+msgstr "Διατήρηση στήλης"
+
+#: crates/desk-ui/src/editing/formula.rs:1241
+#: crates/desk-ui/src/media_pane.rs:127 crates/desk-ui/src/waveform.rs:55
+msgid "Start"
+msgstr "Έναρξη"
+
+#: crates/desk-ui/src/editing/formula.rs:1242
+msgid "End"
+msgstr "Τέλος"
 
 #: crates/desk-ui/src/editing/gallery.rs:387
 #: crates/desk-ui/src/undo_names.rs:118
@@ -5151,16 +5218,16 @@ msgstr "Αυτόματη συμπλήρωση: επιλέξτε τα κελιά 
 msgid "Table Style {number}"
 msgstr "Στυλ πίνακα {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:545
+#: crates/desk-ui/src/editing/tables.rs:535
 msgid "Region"
 msgstr "Περιοχή"
 
-#: crates/desk-ui/src/editing/tables.rs:900
+#: crates/desk-ui/src/editing/tables.rs:898
 #, c-format
 msgid "%d cells selected"
 msgstr "%d επιλεγμένα κελιά"
 
-#: crates/desk-ui/src/editing/tables.rs:916
+#: crates/desk-ui/src/editing/tables.rs:914
 #, c-format
 msgid "%d objects selected"
 msgstr "%d επιλεγμένα αντικείμενα"
@@ -5416,7 +5483,7 @@ msgid "Insert Equation"
 msgstr "Εισαγωγή εξίσωσης"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:302
+#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:303
 msgid "Edit Equation"
 msgstr "Επεξεργασία εξίσωσης"
 
@@ -5477,7 +5544,7 @@ msgstr "Βιβλίο EPUB"
 msgid "Word document"
 msgstr "Έγγραφο Word"
 
-#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:2998
+#: crates/desk-ui/src/export.rs:270 crates/desk-ui/src/window.rs:3005
 msgid "Save as Template"
 msgstr "Αποθήκευση ως πρότυπο"
 
@@ -5493,11 +5560,11 @@ msgstr "Εξαγωγή σε EPUB"
 msgid "Export to Word"
 msgstr "Εξαγωγή σε Word"
 
-#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3608
+#: crates/desk-ui/src/export.rs:555 crates/desk-ui/src/window.rs:3618
 msgid "Replace {name}?"
 msgstr "Αντικατάσταση του {name};"
 
-#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3610
+#: crates/desk-ui/src/export.rs:557 crates/desk-ui/src/window.rs:3620
 msgid ""
 "A file with this name already exists. Replacing it overwrites its contents."
 msgstr ""
@@ -5505,7 +5572,7 @@ msgstr ""
 "περιεχόμενά του."
 
 #: crates/desk-ui/src/export.rs:561 crates/desk-ui/src/find.rs:326
-#: crates/desk-ui/src/window.rs:3095 crates/desk-ui/src/window.rs:3614
+#: crates/desk-ui/src/window.rs:3102 crates/desk-ui/src/window.rs:3624
 msgid "_Replace"
 msgstr "Α_ντικατάσταση"
 
@@ -5754,7 +5821,7 @@ msgstr "Τα περιεχόμενα του βιβλίου παραθέτουν �
 msgid "_Embed Fonts"
 msgstr "Ε_νσωμάτωση γραμματοσειρών"
 
-#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:3004
+#: crates/desk-ui/src/export_dialog.rs:456 crates/desk-ui/src/window.rs:3011
 msgid "_Save…"
 msgstr "_Αποθήκευση…"
 
@@ -6148,7 +6215,7 @@ msgstr "Συλλογή"
 msgid "Typeface"
 msgstr "Τεχνοτροπία"
 
-#: crates/desk-ui/src/fonts.rs:462 crates/desk-ui/src/preferences.rs:1587
+#: crates/desk-ui/src/fonts.rs:462 crates/desk-ui/src/preferences.rs:1607
 #: crates/desk-ui/src/undo_names.rs:234
 msgid "Font Size"
 msgstr "Μέγεθος γραμματοσειράς"
@@ -6281,7 +6348,7 @@ msgstr "Στοίχιση δεξιά"
 
 #: crates/desk-ui/src/format_pane.rs:118 crates/desk-ui/src/format_pane.rs:131
 #: crates/desk-ui/src/styles_drawer.rs:125
-#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3677
+#: crates/desk-ui/src/styles_drawer.rs:136 crates/desk-ui/src/window.rs:3687
 msgid "Paragraph Styles"
 msgstr "Στυλ παραγράφου"
 
@@ -6301,7 +6368,7 @@ msgstr "Στυλ παραγράφου"
 
 #: crates/desk-ui/src/format_pane.rs:169
 #: crates/desk-ui/src/styles_drawer.rs:138
-#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3678
+#: crates/desk-ui/src/styles_drawer.rs:149 crates/desk-ui/src/window.rs:3688
 msgid "Character Styles"
 msgstr "Στυλ χαρακτήρων"
 
@@ -6390,7 +6457,7 @@ msgstr ""
 "Οι αριστερές και οι δεξιές σελίδες αντιμεταθέτουν τα περιθώριά τους, όπως σε "
 "βιβλίο"
 
-#: crates/desk-ui/src/formatting.rs:324 crates/desk-ui/src/undo_names.rs:301
+#: crates/desk-ui/src/formatting.rs:324 crates/desk-ui/src/undo_names.rs:302
 msgid "Document Body"
 msgstr "Σώμα εγγράφου"
 
@@ -6824,12 +6891,12 @@ msgstr "Τρισδιάστατο αντικείμενο"
 
 #: crates/desk-ui/src/inspector.rs:132 crates/desk-ui/src/outline_view.rs:741
 #: crates/desk-ui/src/shape_library.rs:77 crates/desk-ui/src/shortcuts.rs:18
-#: crates/desk-ui/src/window.rs:4600
+#: crates/desk-ui/src/window.rs:4616
 msgid "Objects"
 msgstr "Αντικείμενα"
 
 #: crates/desk-ui/src/inspector.rs:134 crates/desk-ui/src/links.rs:106
-#: crates/desk-ui/src/window.rs:892 crates/desk-ui/src/window.rs:4566
+#: crates/desk-ui/src/window.rs:892 crates/desk-ui/src/window.rs:4582
 #: crates/desk-ui/src/window/slides.rs:408
 msgid "Slide"
 msgstr "Διαφάνεια"
@@ -7433,17 +7500,17 @@ msgstr "Λευκό σημείο"
 msgid "Histogram of the colors of the picture"
 msgstr "Ιστόγραμμα των χρωμάτων της εικόνας"
 
-#: crates/desk-ui/src/lib.rs:228
+#: crates/desk-ui/src/lib.rs:229
 msgid "Cannot Open Help"
 msgstr "Δεν είναι δυνατό το άνοιγμα της βοήθειας"
 
-#: crates/desk-ui/src/lib.rs:230
+#: crates/desk-ui/src/lib.rs:231
 msgid "The help browser of the desktop, Yelp, is needed to read the guide."
 msgstr ""
 "Για την ανάγνωση του οδηγού χρειάζεται το πρόγραμμα βοήθειας της επιφάνειας "
 "εργασίας, το Yelp."
 
-#: crates/desk-ui/src/lib.rs:683
+#: crates/desk-ui/src/lib.rs:684
 msgid ""
 "The font {requested} is not installed, so {used} is used, which has the same "
 "metrics."
@@ -7451,7 +7518,7 @@ msgstr ""
 "Η γραμματοσειρά {requested} δεν είναι εγκατεστημένη, οπότε χρησιμοποιείται η "
 "{used}, που έχει τις ίδιες διαστάσεις."
 
-#: crates/desk-ui/src/lib.rs:686
+#: crates/desk-ui/src/lib.rs:687
 msgid ""
 "The font {requested} is not installed, so {used} is used, which looks alike; "
 "lines may break elsewhere."
@@ -7459,7 +7526,7 @@ msgstr ""
 "Η γραμματοσειρά {requested} δεν είναι εγκατεστημένη, οπότε χρησιμοποιείται η "
 "{used}, που μοιάζει· οι γραμμές μπορεί να αλλάζουν αλλού."
 
-#: crates/desk-ui/src/lib.rs:689
+#: crates/desk-ui/src/lib.rs:690
 msgid ""
 "The font {requested} is not installed, so {used} is used; lines may break "
 "elsewhere."
@@ -7467,43 +7534,43 @@ msgstr ""
 "Η γραμματοσειρά {requested} δεν είναι εγκατεστημένη, οπότε χρησιμοποιείται η "
 "{used}· οι γραμμές μπορεί να αλλάζουν αλλού."
 
-#: crates/desk-ui/src/lib.rs:1042 crates/desk-ui/src/window.rs:1652
-#: crates/desk-ui/src/window.rs:3498
+#: crates/desk-ui/src/lib.rs:1043 crates/desk-ui/src/window.rs:1652
+#: crates/desk-ui/src/window.rs:3508
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
-#: crates/desk-ui/src/lib.rs:1045
+#: crates/desk-ui/src/lib.rs:1046
 msgid "Recover Unsaved Changes?"
 msgstr "Ανάκτηση μη αποθηκευμένων αλλαγών;"
 
-#: crates/desk-ui/src/lib.rs:1051
+#: crates/desk-ui/src/lib.rs:1052
 msgid ""
 "{app} closed unexpectedly. The changes to this document were kept: {names}."
 msgstr ""
 "Το {app} έκλεισε απρόσμενα. Οι αλλαγές σε αυτό το έγγραφο διατηρήθηκαν: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1053
+#: crates/desk-ui/src/lib.rs:1054
 msgid ""
 "{app} closed unexpectedly. The changes to these documents were kept: {names}."
 msgstr ""
 "Το {app} έκλεισε απρόσμενα. Οι αλλαγές σε αυτά τα έγγραφα διατηρήθηκαν: "
 "{names}."
 
-#: crates/desk-ui/src/lib.rs:1059 crates/desk-ui/src/window.rs:4262
-#: crates/desk-ui/src/window.rs:4316
+#: crates/desk-ui/src/lib.rs:1060 crates/desk-ui/src/window.rs:4273
+#: crates/desk-ui/src/window.rs:4327
 msgid "_Discard"
 msgstr "_Εγκατάλειψη"
 
-#: crates/desk-ui/src/lib.rs:1060
+#: crates/desk-ui/src/lib.rs:1061
 msgid "_Recover"
 msgstr "_Ανάκτηση"
 
-#: crates/desk-ui/src/lib.rs:1095
+#: crates/desk-ui/src/lib.rs:1096
 msgid "Open a Document"
 msgstr "Άνοιγμα εγγράφου"
 
-#: crates/desk-ui/src/lib.rs:1117
+#: crates/desk-ui/src/lib.rs:1118
 msgid "All Documents"
 msgstr "Όλα τα έγγραφα"
 
@@ -7773,7 +7840,7 @@ msgid "Bullets & Numbering"
 msgstr "Κουκκίδες και αρίθμηση"
 
 #: crates/desk-ui/src/lists_pane.rs:412 crates/desk-ui/src/styles_drawer.rs:156
-#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3679
+#: crates/desk-ui/src/styles_drawer.rs:167 crates/desk-ui/src/window.rs:3689
 msgid "List Styles"
 msgstr "Στυλ λίστας"
 
@@ -7803,7 +7870,7 @@ msgstr "Επιλογή εικόνας…"
 msgid "Ready Images"
 msgstr "Έτοιμες εικόνες"
 
-#: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:313
+#: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:314
 msgid "Number Format"
 msgstr "Μορφή αριθμού"
 
@@ -7819,7 +7886,7 @@ msgstr "Συνέχεια από την προηγούμενη"
 msgid "Start At"
 msgstr "Έναρξη από"
 
-#: crates/desk-ui/src/lists_pane.rs:501 crates/desk-ui/src/undo_names.rs:308
+#: crates/desk-ui/src/lists_pane.rs:501 crates/desk-ui/src/undo_names.rs:309
 msgid "Label Color"
 msgstr "Χρώμα ετικέτας"
 
@@ -8029,10 +8096,6 @@ msgstr "Γρήγορα εμπρός"
 msgid "Trim"
 msgstr "Περικοπή"
 
-#: crates/desk-ui/src/media_pane.rs:127 crates/desk-ui/src/waveform.rs:55
-msgid "Start"
-msgstr "Έναρξη"
-
 #: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:269
 msgid "Poster Frame"
 msgstr "Καρέ αφίσας"
@@ -8082,7 +8145,7 @@ msgstr "Βελτιστοποίηση"
 msgid "Optimize for Phones and Tablets"
 msgstr "Βελτιστοποίηση για τηλέφωνα και tablet"
 
-#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1180
+#: crates/desk-ui/src/media_pane.rs:163 crates/desk-ui/src/preferences.rs:1200
 msgid "Playing"
 msgstr "Αναπαραγωγή"
 
@@ -8367,46 +8430,46 @@ msgstr "Ριγέ"
 msgid "New Style from Selection"
 msgstr "Νέο στιλ από την επιλογή"
 
-#: crates/desk-ui/src/object_styles_pane.rs:431
-#: crates/desk-ui/src/table_styles.rs:211
+#: crates/desk-ui/src/object_styles_pane.rs:441
+#: crates/desk-ui/src/table_styles.rs:290
 msgid "_Apply"
 msgstr "Ε_φαρμογή"
 
-#: crates/desk-ui/src/object_styles_pane.rs:433
+#: crates/desk-ui/src/object_styles_pane.rs:443
 msgid "Apply Shape Style _Only"
 msgstr "Εφαρμογή μόνο του στυλ _σχήματος"
 
-#: crates/desk-ui/src/object_styles_pane.rs:510
+#: crates/desk-ui/src/object_styles_pane.rs:520
 msgid "Object Styles"
 msgstr "Στυλ αντικειμένων"
 
-#: crates/desk-ui/src/object_styles_pane.rs:512
+#: crates/desk-ui/src/object_styles_pane.rs:522
 msgid "No styles"
 msgstr "Κανένα στυλ"
 
-#: crates/desk-ui/src/object_styles_pane.rs:545
+#: crates/desk-ui/src/object_styles_pane.rs:555
 msgid "Multiple Object Types"
 msgstr "Πολλοί τύποι αντικειμένων"
 
-#: crates/desk-ui/src/object_styles_pane.rs:558
-#: crates/desk-ui/src/table_styles.rs:259
+#: crates/desk-ui/src/object_styles_pane.rs:568
+#: crates/desk-ui/src/table_styles.rs:338
 msgid "No style"
 msgstr "Χωρίς στυλ"
 
-#: crates/desk-ui/src/object_styles_pane.rs:573
-#: crates/desk-ui/src/object_styles_pane.rs:576
+#: crates/desk-ui/src/object_styles_pane.rs:583
+#: crates/desk-ui/src/object_styles_pane.rs:586
 #: crates/desk-ui/src/styles_popover.rs:217
 #: crates/desk-ui/src/styles_popover.rs:220
 msgid "Style Commands"
 msgstr "Εντολές στυλ"
 
-#: crates/desk-ui/src/object_styles_pane.rs:589
+#: crates/desk-ui/src/object_styles_pane.rs:599
 msgid "default"
 msgstr "προεπιλογή"
 
 #: crates/desk-ui/src/object_text_pane.rs:93 crates/desk-ui/src/ruler.rs:600
 #: crates/desk-ui/src/ruler.rs:615 crates/desk-ui/src/ruler.rs:643
-#: crates/desk-ui/src/undo_names.rs:306
+#: crates/desk-ui/src/undo_names.rs:307
 msgid "Indent"
 msgstr "Εσοχή"
 
@@ -8949,7 +9012,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Λέει τι δείχνει η εικόνα, για όσους δεν μπορούν να τη δουν"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:271 crates/desk-ui/src/window.rs:2594
+#: crates/desk-ui/src/undo_names.rs:271 crates/desk-ui/src/window.rs:2589
 msgid "Reduce File Size"
 msgstr "Μείωση μεγέθους αρχείου"
 
@@ -8986,7 +9049,7 @@ msgstr "cm"
 msgid "in"
 msgstr "in"
 
-#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1144
+#: crates/desk-ui/src/preferences.rs:80 crates/desk-ui/src/preferences.rs:1164
 #: crates/desk-ui/src/rows/pane.rs:61 crates/desk-ui/src/table_lines.rs:658
 msgid "pt"
 msgstr "pt"
@@ -9007,332 +9070,332 @@ msgstr "Άνοιγμα αμέσως"
 msgid "Never Open"
 msgstr "Ποτέ"
 
-#: crates/desk-ui/src/preferences.rs:994
+#: crates/desk-ui/src/preferences.rs:1006
 msgid "General"
 msgstr "Γενικά"
 
-#: crates/desk-ui/src/preferences.rs:999
+#: crates/desk-ui/src/preferences.rs:1011
 msgid "For New Documents"
 msgstr "Για νέα έγγραφα"
 
-#: crates/desk-ui/src/preferences.rs:1000
+#: crates/desk-ui/src/preferences.rs:1012
 msgid "For New Spreadsheets"
 msgstr "Για νέα υπολογιστικά φύλλα"
 
-#: crates/desk-ui/src/preferences.rs:1001
+#: crates/desk-ui/src/preferences.rs:1013
 msgid "For New Presentations"
 msgstr "Για νέες παρουσιάσεις"
 
-#: crates/desk-ui/src/preferences.rs:1013
+#: crates/desk-ui/src/preferences.rs:1025
 msgid "Editing"
 msgstr "Επεξεργασία"
 
-#: crates/desk-ui/src/preferences.rs:1015
+#: crates/desk-ui/src/preferences.rs:1027
 msgid "Show Size and Position When Moving Objects"
 msgstr "Εμφάνιση μεγέθους και θέσης κατά τη μετακίνηση αντικειμένων"
 
-#: crates/desk-ui/src/preferences.rs:1021
+#: crates/desk-ui/src/preferences.rs:1033
 msgid "Curves Default to Bézier"
 msgstr "Προεπιλογή καμπυλών Bézier"
 
-#: crates/desk-ui/src/preferences.rs:1028
+#: crates/desk-ui/src/preferences.rs:1040
 msgid "Show Word Count"
 msgstr "Εμφάνιση πλήθους λέξεων"
 
-#: crates/desk-ui/src/preferences.rs:1036
+#: crates/desk-ui/src/preferences.rs:1048
 msgid "Use Header Names as Labels"
 msgstr "Χρήση ονομάτων κεφαλίδων ως ετικετών"
 
-#: crates/desk-ui/src/preferences.rs:1040
+#: crates/desk-ui/src/preferences.rs:1056
 msgid "Show Suggestions When Editing Cells"
 msgstr "Εμφάνιση προτάσεων κατά την επεξεργασία κελιών"
 
-#: crates/desk-ui/src/preferences.rs:1044
+#: crates/desk-ui/src/preferences.rs:1064
 msgid "Scale Placed Images to Fit on Slide"
 msgstr "Προσαρμογή των εικόνων που τοποθετούνται στη διαφάνεια"
 
-#: crates/desk-ui/src/preferences.rs:1052
+#: crates/desk-ui/src/preferences.rs:1072
 msgid "Show Slide Layouts When Adding a Slide"
 msgstr "Εμφάνιση διατάξεων κατά την προσθήκη διαφάνειας"
 
-#: crates/desk-ui/src/preferences.rs:1056
+#: crates/desk-ui/src/preferences.rs:1076
 msgid "Move Objects Aside as Tables Grow"
 msgstr "Μετακίνηση αντικειμένων στο πλάι καθώς μεγαλώνουν οι πίνακες"
 
-#: crates/desk-ui/src/preferences.rs:1057
+#: crates/desk-ui/src/preferences.rs:1077
 msgid "Rows and columns added to a table push the objects beside and under it"
 msgstr ""
 "Οι γραμμές και οι στήλες που προστίθενται σε πίνακα σπρώχνουν τα αντικείμενα "
 "δίπλα και κάτω από αυτόν"
 
-#: crates/desk-ui/src/preferences.rs:1063
+#: crates/desk-ui/src/preferences.rs:1083
 msgid "Optimize Movies and Sounds"
 msgstr "Βελτιστοποίηση ταινιών και ήχων"
 
-#: crates/desk-ui/src/preferences.rs:1064
+#: crates/desk-ui/src/preferences.rs:1084
 msgid ""
 "Makes them smaller as they are inserted, as phones and tablets play them"
 msgstr ""
 "Τα μικραίνει καθώς εισάγονται, ώστε να τα αναπαράγουν τηλέφωνα και tablet"
 
-#: crates/desk-ui/src/preferences.rs:1072 crates/desk-ui/src/window.rs:4574
+#: crates/desk-ui/src/preferences.rs:1092 crates/desk-ui/src/window.rs:4590
 msgid "View"
 msgstr "Προβολή"
 
-#: crates/desk-ui/src/preferences.rs:1076
+#: crates/desk-ui/src/preferences.rs:1096
 msgid "Invisibles"
 msgstr "Αόρατοι χαρακτήρες"
 
-#: crates/desk-ui/src/preferences.rs:1084
+#: crates/desk-ui/src/preferences.rs:1104
 msgid "Open New Documents in Screen View"
 msgstr "Άνοιγμα νέων εγγράφων σε προβολή οθόνης"
 
-#: crates/desk-ui/src/preferences.rs:1085
+#: crates/desk-ui/src/preferences.rs:1105
 msgid "The text flows to the width of the window, without pages"
 msgstr "Το κείμενο ρέει στο πλάτος του παραθύρου, χωρίς σελίδες"
 
-#: crates/desk-ui/src/preferences.rs:1091
+#: crates/desk-ui/src/preferences.rs:1111
 msgid "Show Document Warnings"
 msgstr "Εμφάνιση προειδοποιήσεων εγγράφου"
 
-#: crates/desk-ui/src/preferences.rs:1092
+#: crates/desk-ui/src/preferences.rs:1112
 msgid "When a document opens with problems"
 msgstr "Όταν ένα έγγραφο ανοίγει με προβλήματα"
 
-#: crates/desk-ui/src/preferences.rs:1098
+#: crates/desk-ui/src/preferences.rs:1118
 msgid "Include Preview in Document"
 msgstr "Συμπερίληψη προεπισκόπησης στο έγγραφο"
 
-#: crates/desk-ui/src/preferences.rs:1099
+#: crates/desk-ui/src/preferences.rs:1119
 msgid "A picture of the first page, which file managers show"
 msgstr "Μια εικόνα της πρώτης σελίδας, που δείχνουν οι διαχειριστές αρχείων"
 
-#: crates/desk-ui/src/preferences.rs:1127
+#: crates/desk-ui/src/preferences.rs:1147
 msgid "Default Zoom"
 msgstr "Προεπιλεγμένη εστίαση"
 
-#: crates/desk-ui/src/preferences.rs:1146
+#: crates/desk-ui/src/preferences.rs:1166
 msgid "Text Size"
 msgstr "Μέγεθος κειμένου"
 
-#: crates/desk-ui/src/preferences.rs:1176
+#: crates/desk-ui/src/preferences.rs:1196
 msgid "Slideshow"
 msgstr "Παρουσίαση διαφανειών"
 
-#: crates/desk-ui/src/preferences.rs:1181
+#: crates/desk-ui/src/preferences.rs:1201
 msgid "Scale Slideshow to Fit the Display"
 msgstr "Προσαρμογή παρουσίασης στην οθόνη"
 
-#: crates/desk-ui/src/preferences.rs:1182
+#: crates/desk-ui/src/preferences.rs:1202
 msgid "Play Movies and Sounds Across Slides"
 msgstr "Αναπαραγωγή ταινιών και ήχων σε πολλές διαφάνειες"
 
-#: crates/desk-ui/src/preferences.rs:1184
+#: crates/desk-ui/src/preferences.rs:1204
 msgid "Show the Pointer Only on a Link or a Movie"
 msgstr "Εμφάνιση δείκτη μόνο πάνω από σύνδεσμο ή ταινία"
 
-#: crates/desk-ui/src/preferences.rs:1188
+#: crates/desk-ui/src/preferences.rs:1208
 msgid "Pointer"
 msgstr "Δείκτης"
 
-#: crates/desk-ui/src/preferences.rs:1189
+#: crates/desk-ui/src/preferences.rs:1209
 msgid "Always Show"
 msgstr "Να εμφανίζεται πάντα"
 
-#: crates/desk-ui/src/preferences.rs:1189
+#: crates/desk-ui/src/preferences.rs:1209
 msgid "Hide When Idle"
 msgstr "Απόκρυψη σε αδράνεια"
 
-#: crates/desk-ui/src/preferences.rs:1193
+#: crates/desk-ui/src/preferences.rs:1213
 msgid "Exiting"
 msgstr "Έξοδος"
 
-#: crates/desk-ui/src/preferences.rs:1194
+#: crates/desk-ui/src/preferences.rs:1214
 msgid "Require a Password to Exit"
 msgstr "Απαίτηση κωδικού για έξοδο"
 
-#: crates/desk-ui/src/preferences.rs:1195
+#: crates/desk-ui/src/preferences.rs:1215
 msgid "Exit After the Last Slide"
 msgstr "Έξοδος μετά την τελευταία διαφάνεια"
 
-#: crates/desk-ui/src/preferences.rs:1197
+#: crates/desk-ui/src/preferences.rs:1217
 msgid "Presenter Display"
 msgstr "Οθόνη ομιλητή"
 
-#: crates/desk-ui/src/preferences.rs:1199
+#: crates/desk-ui/src/preferences.rs:1219
 msgid "Show On"
 msgstr "Εμφάνιση σε"
 
-#: crates/desk-ui/src/preferences.rs:1200
+#: crates/desk-ui/src/preferences.rs:1220
 msgid "Second Display"
 msgstr "Δεύτερη οθόνη"
 
-#: crates/desk-ui/src/preferences.rs:1200
+#: crates/desk-ui/src/preferences.rs:1220
 msgid "This Display"
 msgstr "Αυτή η οθόνη"
 
-#: crates/desk-ui/src/preferences.rs:1203
+#: crates/desk-ui/src/preferences.rs:1223
 msgid "Show the Presenter Notes"
 msgstr "Εμφάνιση σημειώσεων ομιλητή"
 
-#: crates/desk-ui/src/preferences.rs:1212
+#: crates/desk-ui/src/preferences.rs:1232
 msgid "Rulers"
 msgstr "Χάρακες"
 
-#: crates/desk-ui/src/preferences.rs:1217
+#: crates/desk-ui/src/preferences.rs:1237
 msgid "Ruler Units"
 msgstr "Μονάδες χάρακα"
 
-#: crates/desk-ui/src/preferences.rs:1242
+#: crates/desk-ui/src/preferences.rs:1262
 msgid "Show Units as Percentage"
 msgstr "Εμφάνιση μονάδων ως ποσοστό"
 
-#: crates/desk-ui/src/preferences.rs:1248
+#: crates/desk-ui/src/preferences.rs:1268
 msgid "Place Origin at Center of Ruler"
 msgstr "Τοποθέτηση αρχής στο κέντρο του χάρακα"
 
-#: crates/desk-ui/src/preferences.rs:1255
+#: crates/desk-ui/src/preferences.rs:1275
 msgid "Show Vertical Ruler"
 msgstr "Εμφάνιση κατακόρυφου χάρακα"
 
-#: crates/desk-ui/src/preferences.rs:1262
+#: crates/desk-ui/src/preferences.rs:1282
 msgid "Alignment Guides"
 msgstr "Οδηγοί στοίχισης"
 
-#: crates/desk-ui/src/preferences.rs:1271
+#: crates/desk-ui/src/preferences.rs:1291
 msgid "Page Template Guides"
 msgstr "Οδηγοί προτύπου σελίδας"
 
-#: crates/desk-ui/src/preferences.rs:1278
+#: crates/desk-ui/src/preferences.rs:1298
 msgid "Show Guides at Object Center"
 msgstr "Οδηγοί στο κέντρο αντικειμένων"
 
-#: crates/desk-ui/src/preferences.rs:1284
+#: crates/desk-ui/src/preferences.rs:1304
 msgid "Show Guides at Object Edges"
 msgstr "Οδηγοί στις άκρες αντικειμένων"
 
-#: crates/desk-ui/src/preferences.rs:1290
+#: crates/desk-ui/src/preferences.rs:1310
 msgid "Show Guides for Relative Sizing"
 msgstr "Εμφάνιση οδηγών σχετικού μεγέθους"
 
-#: crates/desk-ui/src/preferences.rs:1296
+#: crates/desk-ui/src/preferences.rs:1316
 msgid "Show Guides for Relative Spacing"
 msgstr "Εμφάνιση οδηγών σχετικής απόστασης"
 
-#: crates/desk-ui/src/preferences.rs:1312
+#: crates/desk-ui/src/preferences.rs:1332
 msgid "Auto-Correction"
 msgstr "Αυτόματη διόρθωση"
 
-#: crates/desk-ui/src/preferences.rs:1316
+#: crates/desk-ui/src/preferences.rs:1336
 msgid "Spelling"
 msgstr "Ορθογραφία"
 
-#: crates/desk-ui/src/preferences.rs:1318
+#: crates/desk-ui/src/preferences.rs:1338
 msgid "Correct Spelling Automatically"
 msgstr "Αυτόματη διόρθωση ορθογραφίας"
 
-#: crates/desk-ui/src/preferences.rs:1324
+#: crates/desk-ui/src/preferences.rs:1344
 msgid "Capitalize Words Automatically"
 msgstr "Αυτόματα κεφαλαία γράμματα"
 
-#: crates/desk-ui/src/preferences.rs:1331
+#: crates/desk-ui/src/preferences.rs:1351
 msgid "Formatting"
 msgstr "Μορφοποίηση"
 
-#: crates/desk-ui/src/preferences.rs:1333
+#: crates/desk-ui/src/preferences.rs:1353
 msgid "Use Smart Quotes"
 msgstr "Έξυπνα εισαγωγικά"
 
-#: crates/desk-ui/src/preferences.rs:1339
+#: crates/desk-ui/src/preferences.rs:1359
 msgid "Use Smart Dashes"
 msgstr "Έξυπνες παύλες"
 
-#: crates/desk-ui/src/preferences.rs:1345
+#: crates/desk-ui/src/preferences.rs:1365
 msgid "Double Quotes"
 msgstr "Διπλά εισαγωγικά"
 
-#: crates/desk-ui/src/preferences.rs:1351
+#: crates/desk-ui/src/preferences.rs:1371
 msgid "Single Quotes"
 msgstr "Μονά εισαγωγικά"
 
-#: crates/desk-ui/src/preferences.rs:1357
+#: crates/desk-ui/src/preferences.rs:1377
 msgid "Automatically Detect Lists"
 msgstr "Αυτόματος εντοπισμός λιστών"
 
-#: crates/desk-ui/src/preferences.rs:1363
+#: crates/desk-ui/src/preferences.rs:1383
 msgid "Make Links of Web Pages and Emails"
 msgstr "Δημιουργία συνδέσμων από ιστοσελίδες και email"
 
-#: crates/desk-ui/src/preferences.rs:1369
+#: crates/desk-ui/src/preferences.rs:1389
 msgid "Make Links of Phone Numbers"
 msgstr "Δημιουργία συνδέσμων από αριθμούς τηλεφώνου"
 
-#: crates/desk-ui/src/preferences.rs:1375
+#: crates/desk-ui/src/preferences.rs:1395
 msgid "Apply Link Style"
 msgstr "Εφαρμογή στυλ συνδέσμου"
 
-#: crates/desk-ui/src/preferences.rs:1381
+#: crates/desk-ui/src/preferences.rs:1401
 msgid "Superscript Numerical Suffixes"
 msgstr "Εκθέτες σε αριθμητικές καταλήξεις"
 
-#: crates/desk-ui/src/preferences.rs:1387
+#: crates/desk-ui/src/preferences.rs:1407
 msgid "Format Fractions Automatically"
 msgstr "Αυτόματη μορφοποίηση κλασμάτων"
 
-#: crates/desk-ui/src/preferences.rs:1388
+#: crates/desk-ui/src/preferences.rs:1408
 msgid "1/2 becomes ½, where there is such a character"
 msgstr "Το 1/2 γίνεται ½, όπου υπάρχει τέτοιος χαρακτήρας"
 
-#: crates/desk-ui/src/preferences.rs:1393
+#: crates/desk-ui/src/preferences.rs:1413
 msgid "Replacement"
 msgstr "Αντικατάσταση"
 
-#: crates/desk-ui/src/preferences.rs:1395
+#: crates/desk-ui/src/preferences.rs:1415
 msgid "Symbol and Text Substitution"
 msgstr "Αντικατάσταση συμβόλων και κειμένου"
 
-#: crates/desk-ui/src/preferences.rs:1420 crates/desk-ui/src/properties.rs:101
+#: crates/desk-ui/src/preferences.rs:1440 crates/desk-ui/src/properties.rs:101
 msgid "Author"
 msgstr "Συντάκτης"
 
-#: crates/desk-ui/src/preferences.rs:1442
+#: crates/desk-ui/src/preferences.rs:1462
 msgid "Comments and Changes"
 msgstr "Σχόλια και αλλαγές"
 
-#: crates/desk-ui/src/preferences.rs:1459
+#: crates/desk-ui/src/preferences.rs:1479
 msgid "When Creating One"
 msgstr "Κατά τη δημιουργία"
 
-#: crates/desk-ui/src/preferences.rs:1461 crates/desk-ui/src/templates.rs:189
+#: crates/desk-ui/src/preferences.rs:1481 crates/desk-ui/src/templates.rs:189
 msgid "Show the Template Chooser"
 msgstr "Εμφάνιση της επιλογής προτύπων"
 
-#: crates/desk-ui/src/preferences.rs:1462
+#: crates/desk-ui/src/preferences.rs:1482
 msgid "Use a Template"
 msgstr "Επιλογή προτύπου"
 
-#: crates/desk-ui/src/preferences.rs:1467
-#: crates/desk-ui/src/preferences.rs:1506
+#: crates/desk-ui/src/preferences.rs:1487
+#: crates/desk-ui/src/preferences.rs:1526
 msgid "Template"
 msgstr "Πρότυπο"
 
-#: crates/desk-ui/src/preferences.rs:1560
+#: crates/desk-ui/src/preferences.rs:1580
 msgid "Default Font"
 msgstr "Προεπιλεγμένη γραμματοσειρά"
 
-#: crates/desk-ui/src/preferences.rs:1561
+#: crates/desk-ui/src/preferences.rs:1581
 msgid "Of new documents from the Blank templates"
 msgstr "Των νέων εγγράφων από τα κενά πρότυπα"
 
-#: crates/desk-ui/src/preferences.rs:1606
+#: crates/desk-ui/src/preferences.rs:1626
 msgid "Choose at the First Link"
 msgstr "Επιλογή στον πρώτο σύνδεσμο"
 
-#: crates/desk-ui/src/preferences.rs:1609
+#: crates/desk-ui/src/preferences.rs:1629
 msgid "Links to the Web"
 msgstr "Σύνδεσμοι προς τον ιστό"
 
-#: crates/desk-ui/src/preferences.rs:1611
+#: crates/desk-ui/src/preferences.rs:1631
 msgid ""
 "What a click on a link of a document does. Links to other documents always "
 "open"
@@ -9340,28 +9403,28 @@ msgstr ""
 "Τι κάνει ένα κλικ σε σύνδεσμο ενός εγγράφου. Οι σύνδεσμοι προς άλλα έγγραφα "
 "ανοίγουν πάντα"
 
-#: crates/desk-ui/src/preferences.rs:1665
-#: crates/desk-ui/src/preferences.rs:1690
+#: crates/desk-ui/src/preferences.rs:1685
+#: crates/desk-ui/src/preferences.rs:1710
 msgid "Replacements"
 msgstr "Αντικαταστάσεις"
 
-#: crates/desk-ui/src/preferences.rs:1708
 #: crates/desk-ui/src/preferences.rs:1728
+#: crates/desk-ui/src/preferences.rs:1748
 msgid "Ignored Words"
 msgstr "Λέξεις που αγνοούνται"
 
-#: crates/desk-ui/src/preferences.rs:1766
-#: crates/desk-ui/src/preferences.rs:1770
-#: crates/desk-ui/src/preferences.rs:1830
-#: crates/desk-ui/src/preferences.rs:1834
+#: crates/desk-ui/src/preferences.rs:1786
+#: crates/desk-ui/src/preferences.rs:1790
+#: crates/desk-ui/src/preferences.rs:1850
+#: crates/desk-ui/src/preferences.rs:1854
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: crates/desk-ui/src/preferences.rs:1781
+#: crates/desk-ui/src/preferences.rs:1801
 msgid "Add a Word"
 msgstr "Προσθήκη λέξης"
 
-#: crates/desk-ui/src/preferences.rs:1849
+#: crates/desk-ui/src/preferences.rs:1869
 msgid "Add: text, a space and its replacement"
 msgstr "Προσθήκη: κείμενο, ένα κενό και η αντικατάστασή του"
 
@@ -10921,7 +10984,7 @@ msgid "Roman"
 msgstr "Ρωμαϊκό"
 
 #: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:176
-#: crates/desk-ui/src/window.rs:6004
+#: crates/desk-ui/src/window.rs:6020
 msgid "Styles"
 msgstr "Στυλ"
 
@@ -11020,7 +11083,7 @@ msgstr "Δεν είναι δυνατή η μετονομασία του στυλ
 msgid "Cannot Delete the Style"
 msgstr "Δεν είναι δυνατή η διαγραφή του στυλ"
 
-#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3272
+#: crates/desk-ui/src/styles_drawer.rs:719 crates/desk-ui/src/window.rs:3279
 #: crates/desk-ui/src/window/objects.rs:482
 msgid "Delete “{name}”?"
 msgstr "Διαγραφή του «{name}»;"
@@ -11033,7 +11096,7 @@ msgstr ""
 "Το στυλ που θέλετε να διαγράψετε χρησιμοποιείται στο έγγραφο. Επιλέξτε ένα "
 "στυλ για να το αντικαταστήσει."
 
-#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3089
+#: crates/desk-ui/src/styles_drawer.rs:757 crates/desk-ui/src/window.rs:3096
 msgid "Replace “{name}”?"
 msgstr "Αντικατάσταση του «{name}»;"
 
@@ -11341,19 +11404,19 @@ msgstr "Αναδίπλωση κειμένου στο κελί"
 msgid "Vertical"
 msgstr "Κατακόρυφα"
 
-#: crates/desk-ui/src/table_styles.rs:187
+#: crates/desk-ui/src/table_styles.rs:266
 msgid "_Copy Style"
 msgstr "Αντιγραφή _στυλ"
 
-#: crates/desk-ui/src/table_styles.rs:188
+#: crates/desk-ui/src/table_styles.rs:267
 msgid "_Paste Style"
 msgstr "Ε_πικόλληση στυλ"
 
-#: crates/desk-ui/src/table_styles.rs:195
+#: crates/desk-ui/src/table_styles.rs:274
 msgid "Cr_eate Style"
 msgstr "Δ_ημιουργία στυλ"
 
-#: crates/desk-ui/src/table_styles.rs:215
+#: crates/desk-ui/src/table_styles.rs:294
 msgid "_Set as Default Style for New Tables"
 msgstr "_Ορισμός ως προεπιλεγμένου στυλ για νέους πίνακες"
 
@@ -11413,11 +11476,11 @@ msgstr "Μικρογραφίες σελίδων"
 msgid "{slide}, skipped"
 msgstr "{slide}, παραλείπεται"
 
-#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:4001
+#: crates/desk-ui/src/thumbnails.rs:757 crates/desk-ui/src/window.rs:4012
 msgid "Delete Page?"
 msgstr "Διαγραφή σελίδας;"
 
-#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:4007
+#: crates/desk-ui/src/thumbnails.rs:759 crates/desk-ui/src/window.rs:4018
 msgid "Delete Pages?"
 msgstr "Διαγραφή σελίδων;"
 
@@ -11618,8 +11681,8 @@ msgstr "Διαγραφή όλων των οδηγών"
 msgid "Paste Guides"
 msgstr "Επικόλληση οδηγών"
 
-#: crates/desk-ui/src/undo_names.rs:101 crates/desk-ui/src/window.rs:3637
-#: crates/desk-ui/src/window.rs:3666 crates/desk-ui/src/window.rs:3785
+#: crates/desk-ui/src/undo_names.rs:101 crates/desk-ui/src/window.rs:3647
+#: crates/desk-ui/src/window.rs:3676 crates/desk-ui/src/window.rs:3795
 msgid "Import Styles"
 msgstr "Εισαγωγή στυλ"
 
@@ -11972,98 +12035,102 @@ msgid "Wrap Text"
 msgstr "Αναδίπλωση κειμένου"
 
 #: crates/desk-ui/src/undo_names.rs:296
+msgid "Convert Formula to Text"
+msgstr "Μετατροπή τύπου σε κείμενο"
+
+#: crates/desk-ui/src/undo_names.rs:297
 msgid "Convert to Page Layout"
 msgstr "Μετατροπή σε διάταξη σελίδας"
 
-#: crates/desk-ui/src/undo_names.rs:297
+#: crates/desk-ui/src/undo_names.rs:298
 msgid "Copy Pages"
 msgstr "Αντιγραφή σελίδων"
 
-#: crates/desk-ui/src/undo_names.rs:298
+#: crates/desk-ui/src/undo_names.rs:299
 msgid "Copy Sections"
 msgstr "Αντιγραφή ενοτήτων"
 
-#: crates/desk-ui/src/undo_names.rs:299
+#: crates/desk-ui/src/undo_names.rs:300
 msgid "Define Default Style"
 msgstr "Ορισμός προεπιλεγμένου στυλ"
 
-#: crates/desk-ui/src/undo_names.rs:300
+#: crates/desk-ui/src/undo_names.rs:301
 msgid "Delete Page"
 msgstr "Διαγραφή σελίδας"
 
-#: crates/desk-ui/src/undo_names.rs:303
+#: crates/desk-ui/src/undo_names.rs:304
 msgid "Edit Points"
 msgstr "Επεξεργασία σημείων"
 
-#: crates/desk-ui/src/undo_names.rs:305
+#: crates/desk-ui/src/undo_names.rs:306
 msgid "Image Bullet"
 msgstr "Κουκκίδα εικόνας"
 
-#: crates/desk-ui/src/undo_names.rs:307
+#: crates/desk-ui/src/undo_names.rs:308
 msgid "Insert Page"
 msgstr "Εισαγωγή σελίδας"
 
-#: crates/desk-ui/src/undo_names.rs:310
+#: crates/desk-ui/src/undo_names.rs:311
 msgid "Label Size"
 msgstr "Μέγεθος ετικέτας"
 
-#: crates/desk-ui/src/undo_names.rs:311
+#: crates/desk-ui/src/undo_names.rs:312
 msgid "Move Pages"
 msgstr "Μετακίνηση σελίδων"
 
-#: crates/desk-ui/src/undo_names.rs:312
+#: crates/desk-ui/src/undo_names.rs:313
 msgid "Move Sections"
 msgstr "Μετακίνηση ενοτήτων"
 
-#: crates/desk-ui/src/undo_names.rs:314
+#: crates/desk-ui/src/undo_names.rs:315
 msgid "Object Style"
 msgstr "Στυλ αντικειμένου"
 
-#: crates/desk-ui/src/undo_names.rs:316
+#: crates/desk-ui/src/undo_names.rs:317
 msgid "Paste Pages"
 msgstr "Επικόλληση σελίδων"
 
-#: crates/desk-ui/src/undo_names.rs:317
+#: crates/desk-ui/src/undo_names.rs:318
 msgid "Paste Sections"
 msgstr "Επικόλληση ενοτήτων"
 
-#: crates/desk-ui/src/undo_names.rs:318
+#: crates/desk-ui/src/undo_names.rs:319
 msgid "Reapply Defaults"
 msgstr "Επαναφορά προεπιλογών"
 
-#: crates/desk-ui/src/undo_names.rs:319
+#: crates/desk-ui/src/undo_names.rs:320
 msgid "Reset Text and Object Handles"
 msgstr "Επαναφορά λαβών κειμένου και αντικειμένου"
 
-#: crates/desk-ui/src/undo_names.rs:321
+#: crates/desk-ui/src/undo_names.rs:322
 msgid "Text Direction"
 msgstr "Κατεύθυνση κειμένου"
 
-#: crates/desk-ui/src/undo_names.rs:324
+#: crates/desk-ui/src/undo_names.rs:325
 msgid "Update Style"
 msgstr "Ενημέρωση στυλ"
 
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:378
+#: crates/desk-ui/src/undo_names.rs:379
 msgid "_Undo {action}"
 msgstr "Αναί_ρεση: {action}"
 
-#: crates/desk-ui/src/undo_names.rs:379
+#: crates/desk-ui/src/undo_names.rs:380
 msgid "_Undo"
 msgstr "Αναί_ρεση"
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:387
+#: crates/desk-ui/src/undo_names.rs:388
 msgid "_Redo {action}"
 msgstr "Επανάλη_ψη: {action}"
 
-#: crates/desk-ui/src/undo_names.rs:388
+#: crates/desk-ui/src/undo_names.rs:389
 msgid "_Redo"
 msgstr "Επανάλη_ψη"
 
-#: crates/desk-ui/src/view.rs:2557
+#: crates/desk-ui/src/view.rs:2641
 msgid "Drag images here"
 msgstr "Σύρετε εικόνες εδώ"
 
@@ -12145,10 +12212,10 @@ msgstr ""
 msgid "The save stopped before it ended."
 msgstr "Η αποθήκευση σταμάτησε πριν τελειώσει."
 
-#: crates/desk-ui/src/window.rs:1466 crates/desk-ui/src/window.rs:2641
-#: crates/desk-ui/src/window.rs:2740 crates/desk-ui/src/window.rs:2763
-#: crates/desk-ui/src/window.rs:3123 crates/desk-ui/src/window.rs:3156
-#: crates/desk-ui/src/window.rs:3317
+#: crates/desk-ui/src/window.rs:1466 crates/desk-ui/src/window.rs:2636
+#: crates/desk-ui/src/window.rs:2735 crates/desk-ui/src/window.rs:2758
+#: crates/desk-ui/src/window.rs:3130 crates/desk-ui/src/window.rs:3163
+#: crates/desk-ui/src/window.rs:3325
 msgid "Cannot save {name}"
 msgstr "Δεν είναι δυνατή η αποθήκευση του {name}"
 
@@ -12160,15 +12227,15 @@ msgstr "Παρουσίαση χωρίς τίτλο"
 msgid "Edit Page Template: {name}"
 msgstr "Επεξεργασία προτύπου σελίδας: {name}"
 
-#: crates/desk-ui/src/window.rs:2401 crates/desk-ui/src/window/header.rs:378
+#: crates/desk-ui/src/window.rs:2396 crates/desk-ui/src/window/header.rs:378
 msgid "_View"
 msgstr "_Προβολή"
 
-#: crates/desk-ui/src/window.rs:2517
+#: crates/desk-ui/src/window.rs:2512
 msgid "Convert to Page Layout?"
 msgstr "Μετατροπή σε διάταξη σελίδας;"
 
-#: crates/desk-ui/src/window.rs:2519
+#: crates/desk-ui/src/window.rs:2514
 msgid ""
 "The text of the body and the objects in its lines are removed. Objects that "
 "move with the text stay where they are, fixed on their pages."
@@ -12177,27 +12244,27 @@ msgstr ""
 "αντικείμενα που κινούνται με το κείμενο μένουν εκεί που είναι, σταθερά στις "
 "σελίδες τους."
 
-#: crates/desk-ui/src/window.rs:2523
+#: crates/desk-ui/src/window.rs:2518
 msgid "_Convert"
 msgstr "_Μετατροπή"
 
-#: crates/desk-ui/src/window.rs:2578 crates/desk-ui/src/window.rs:2638
+#: crates/desk-ui/src/window.rs:2573 crates/desk-ui/src/window.rs:2633
 msgid "File size reduced"
 msgstr "Το μέγεθος του αρχείου μειώθηκε"
 
-#: crates/desk-ui/src/window.rs:2585
+#: crates/desk-ui/src/window.rs:2580
 msgid "Nothing could be made smaller"
 msgstr "Τίποτα δεν μπόρεσε να μικρύνει"
 
-#: crates/desk-ui/src/window.rs:2593 crates/desk-ui/src/window.rs:6807
+#: crates/desk-ui/src/window.rs:2588 crates/desk-ui/src/window.rs:6823
 msgid "{name} copy"
 msgstr "{name} αντίγραφο"
 
-#: crates/desk-ui/src/window.rs:2654
+#: crates/desk-ui/src/window.rs:2649
 msgid "Edit Page Templates?"
 msgstr "Επεξεργασία προτύπων σελίδων;"
 
-#: crates/desk-ui/src/window.rs:2656
+#: crates/desk-ui/src/window.rs:2651
 msgid ""
 "A change to a page template changes every page that uses it; the pages keep "
 "what their placeholders hold. Click Done when you finish."
@@ -12206,15 +12273,15 @@ msgstr ""
 "σελίδες κρατούν ό,τι περιέχουν τα σύμβολα κράτησης θέσης τους. Κάντε κλικ "
 "στο Τέλος όταν τελειώσετε."
 
-#: crates/desk-ui/src/window.rs:2660
+#: crates/desk-ui/src/window.rs:2655
 msgid "_Edit Templates"
 msgstr "_Επεξεργασία προτύπων"
 
-#: crates/desk-ui/src/window.rs:2822
+#: crates/desk-ui/src/window.rs:2826
 msgid "Cannot Keep the Version"
 msgstr "Δεν είναι δυνατή η διατήρηση της έκδοσης"
 
-#: crates/desk-ui/src/window.rs:2840
+#: crates/desk-ui/src/window.rs:2844
 msgid ""
 "Another program changed the file after Desk opened it. Saving over it leaves "
 "out those changes. The file as it is now stays among its versions."
@@ -12223,7 +12290,7 @@ msgstr ""
 "του αφήνει έξω αυτές τις αλλαγές. Το αρχείο όπως είναι τώρα μένει στις "
 "εκδόσεις του."
 
-#: crates/desk-ui/src/window.rs:2844
+#: crates/desk-ui/src/window.rs:2848
 msgid ""
 "Desk did not read everything in this file, as Document Warnings lists. "
 "Saving over it leaves out what Desk did not read. The file as it was opened "
@@ -12233,97 +12300,97 @@ msgstr ""
 "εγγράφου. Η αποθήκευση πάνω του αφήνει έξω ό,τι δεν διάβασε το Desk. Το "
 "αρχείο όπως άνοιξε μένει στις εκδόσεις του."
 
-#: crates/desk-ui/src/window.rs:2848
+#: crates/desk-ui/src/window.rs:2852
 msgid "Save Over “{name}”?"
 msgstr "Αποθήκευση πάνω στο «{name}»;"
 
-#: crates/desk-ui/src/window.rs:2852 crates/desk-ui/src/window.rs:4318
+#: crates/desk-ui/src/window.rs:2856 crates/desk-ui/src/window.rs:4329
 msgid "Save as _New File"
 msgstr "Αποθήκευση ως _νέο αρχείο"
 
-#: crates/desk-ui/src/window.rs:2853 crates/desk-ui/src/window.rs:4317
+#: crates/desk-ui/src/window.rs:2857 crates/desk-ui/src/window.rs:4328
 msgid "Save _Over"
 msgstr "Αποθήκευση _πάνω του"
 
-#: crates/desk-ui/src/window.rs:2925
+#: crates/desk-ui/src/window.rs:2929
 msgid "Cannot Keep the Changes"
 msgstr "Δεν είναι δυνατή η διατήρηση των αλλαγών"
 
-#: crates/desk-ui/src/window.rs:2981
+#: crates/desk-ui/src/window.rs:2987
 msgid "Save a Copy"
 msgstr "Αποθήκευση αντιγράφου"
 
-#: crates/desk-ui/src/window.rs:3000
+#: crates/desk-ui/src/window.rs:3007
 msgid "Add the template to the template chooser, or save it as a file."
 msgstr "Προσθέστε το πρότυπο στην επιλογή προτύπων ή αποθηκεύστε το ως αρχείο."
 
-#: crates/desk-ui/src/window.rs:3005
+#: crates/desk-ui/src/window.rs:3012
 msgid "_Add to Template Chooser"
 msgstr "_Προσθήκη στην επιλογή προτύπων"
 
-#: crates/desk-ui/src/window.rs:3025
+#: crates/desk-ui/src/window.rs:3032
 msgid "Add to Template Chooser"
 msgstr "Προσθήκη στην επιλογή προτύπων"
 
-#: crates/desk-ui/src/window.rs:3027
+#: crates/desk-ui/src/window.rs:3034
 msgid "The template shows in My Templates of the template chooser."
 msgstr "Το πρότυπο εμφανίζεται στα «Τα πρότυπά μου» της επιλογής προτύπων."
 
-#: crates/desk-ui/src/window.rs:3043
+#: crates/desk-ui/src/window.rs:3050
 msgid "_Add"
 msgstr "_Προσθήκη"
 
-#: crates/desk-ui/src/window.rs:3091
+#: crates/desk-ui/src/window.rs:3098
 msgid "My Templates has a template of this name. Replacing it writes over it."
 msgstr ""
 "Τα πρότυπά μου έχουν ήδη πρότυπο με αυτό το όνομα. Η αντικατάσταση γράφει "
 "πάνω του."
 
-#: crates/desk-ui/src/window.rs:3121
+#: crates/desk-ui/src/window.rs:3128
 msgid "Added “{name}” to My Templates"
 msgstr "Το «{name}» προστέθηκε στα «Τα πρότυπά μου»"
 
-#: crates/desk-ui/src/window.rs:3153
+#: crates/desk-ui/src/window.rs:3160
 msgid "Saved {name}"
 msgstr "Το {name} αποθηκεύτηκε"
 
-#: crates/desk-ui/src/window.rs:3173
+#: crates/desk-ui/src/window.rs:3180
 msgid "There is no document."
 msgstr "Δεν υπάρχει έγγραφο."
 
-#: crates/desk-ui/src/window.rs:3198
+#: crates/desk-ui/src/window.rs:3205
 msgid "Rename Template"
 msgstr "Μετονομασία προτύπου"
 
-#: crates/desk-ui/src/window.rs:3199
+#: crates/desk-ui/src/window.rs:3206
 msgid "Rename “{name}” in My Templates."
 msgstr "Μετονομασία του «{name}» στα «Τα πρότυπά μου»."
 
-#: crates/desk-ui/src/window.rs:3248 crates/desk-ui/src/window.rs:3252
+#: crates/desk-ui/src/window.rs:3255 crates/desk-ui/src/window.rs:3259
 msgid "Cannot rename {name}"
 msgstr "Δεν είναι δυνατή η μετονομασία του {name}"
 
-#: crates/desk-ui/src/window.rs:3249
+#: crates/desk-ui/src/window.rs:3256
 msgid "My Templates has a template of this name."
 msgstr "Τα πρότυπά μου έχουν ήδη πρότυπο με αυτό το όνομα."
 
-#: crates/desk-ui/src/window.rs:3273
+#: crates/desk-ui/src/window.rs:3280
 msgid "The template goes to the trash."
 msgstr "Το πρότυπο πηγαίνει στα απορρίμματα."
 
-#: crates/desk-ui/src/window.rs:3293
+#: crates/desk-ui/src/window.rs:3300
 msgid "Cannot delete {name}"
 msgstr "Δεν είναι δυνατή η διαγραφή του {name}"
 
-#: crates/desk-ui/src/window.rs:3308
+#: crates/desk-ui/src/window.rs:3316
 msgid "{name} (Final)"
 msgstr "{name} (τελικό)"
 
-#: crates/desk-ui/src/window.rs:3309
+#: crates/desk-ui/src/window.rs:3317
 msgid "Save a Copy as Final"
 msgstr "Αποθήκευση αντιγράφου ως τελικού"
 
-#: crates/desk-ui/src/window.rs:3318
+#: crates/desk-ui/src/window.rs:3326
 msgid ""
 "A copy as final cannot replace the document it is made from. Choose another "
 "name or folder."
@@ -12331,102 +12398,102 @@ msgstr ""
 "Ένα τελικό αντίγραφο δεν μπορεί να αντικαταστήσει το έγγραφο από το οποίο "
 "φτιάχτηκε. Επιλέξτε άλλο όνομα ή φάκελο."
 
-#: crates/desk-ui/src/window.rs:3366
+#: crates/desk-ui/src/window.rs:3375
 msgid "Exported {name}"
 msgstr "Το {name} εξήχθη"
 
-#: crates/desk-ui/src/window.rs:3369
+#: crates/desk-ui/src/window.rs:3378
 msgid "Cannot export {name}"
 msgstr "Δεν είναι δυνατή η εξαγωγή του {name}"
 
-#: crates/desk-ui/src/window.rs:3422
+#: crates/desk-ui/src/window.rs:3432
 msgid "Cannot print the document"
 msgstr "Δεν είναι δυνατή η εκτύπωση του εγγράφου"
 
-#: crates/desk-ui/src/window.rs:3502
+#: crates/desk-ui/src/window.rs:3512
 msgid "{name} (recovered)"
 msgstr "{name} (ανακτημένο)"
 
-#: crates/desk-ui/src/window.rs:3667
+#: crates/desk-ui/src/window.rs:3677
 msgid "Choose the styles of “{name}” to import."
 msgstr "Επιλέξτε τα στυλ του «{name}» για εισαγωγή."
 
-#: crates/desk-ui/src/window.rs:3716
+#: crates/desk-ui/src/window.rs:3726
 msgid "_Select All"
 msgstr "Επι_λογή όλων"
 
-#: crates/desk-ui/src/window.rs:3739
+#: crates/desk-ui/src/window.rs:3749
 msgid "Replace Duplicates"
 msgstr "Αντικατάσταση διπλότυπων"
 
-#: crates/desk-ui/src/window.rs:3740
+#: crates/desk-ui/src/window.rs:3750
 msgid "Styles with the same names take the imported ones"
 msgstr "Τα στυλ με τα ίδια ονόματα παίρνουν τα εισαγόμενα"
 
-#: crates/desk-ui/src/window.rs:3756
+#: crates/desk-ui/src/window.rs:3766
 msgid "_Import"
 msgstr "_Εισαγωγή"
 
-#: crates/desk-ui/src/window.rs:3788
+#: crates/desk-ui/src/window.rs:3798
 msgid "Cannot Import the Styles"
 msgstr "Δεν είναι δυνατή η εισαγωγή των στυλ"
 
-#: crates/desk-ui/src/window.rs:3817
+#: crates/desk-ui/src/window.rs:3827
 msgid "Cannot Follow Link"
 msgstr "Δεν είναι δυνατή η μετάβαση στον σύνδεσμο"
 
-#: crates/desk-ui/src/window.rs:3818
+#: crates/desk-ui/src/window.rs:3828
 msgid "Save this document first: the link names a file from its folder."
 msgstr ""
 "Αποθηκεύστε πρώτα αυτό το έγγραφο: ο σύνδεσμος ονομάζει ένα αρχείο από τον "
 "φάκελό του."
 
-#: crates/desk-ui/src/window.rs:3900
+#: crates/desk-ui/src/window.rs:3911
 msgid "Merged Document"
 msgstr "Συγχωνευμένο έγγραφο"
 
-#: crates/desk-ui/src/window.rs:3906
+#: crates/desk-ui/src/window.rs:3917
 msgid "Cannot Merge"
 msgstr "Δεν είναι δυνατή η συγχώνευση"
 
-#: crates/desk-ui/src/window.rs:3961
+#: crates/desk-ui/src/window.rs:3972
 msgid "Some content is hidden in Screen View"
 msgstr "Μέρος του περιεχομένου είναι κρυφό στην προβολή οθόνης"
 
-#: crates/desk-ui/src/window.rs:3963
+#: crates/desk-ui/src/window.rs:3974
 msgid "Screen View is on"
 msgstr "Η προβολή οθόνης είναι ενεργή"
 
-#: crates/desk-ui/src/window.rs:3969
+#: crates/desk-ui/src/window.rs:3980
 msgid "Screen View is off"
 msgstr "Η προβολή οθόνης είναι ανενεργή"
 
-#: crates/desk-ui/src/window.rs:4002
+#: crates/desk-ui/src/window.rs:4013
 msgid "Everything on page {n} will be deleted."
 msgstr "Όλα όσα υπάρχουν στη σελίδα {n} θα διαγραφούν."
 
-#: crates/desk-ui/src/window.rs:4008
+#: crates/desk-ui/src/window.rs:4019
 msgid "Pages {first} to {last}, the section of this page, will be deleted."
 msgstr ""
 "Οι σελίδες {first} έως {last}, η ενότητα αυτής της σελίδας, θα διαγραφούν."
 
-#: crates/desk-ui/src/window.rs:4072
+#: crates/desk-ui/src/window.rs:4083
 msgid "Cannot Revert"
 msgstr "Δεν είναι δυνατή η επαναφορά"
 
-#: crates/desk-ui/src/window.rs:4073
+#: crates/desk-ui/src/window.rs:4084
 msgid "The version of the document as it was opened is no longer kept."
 msgstr "Η έκδοση του εγγράφου όπως άνοιξε δεν διατηρείται πια."
 
-#: crates/desk-ui/src/window.rs:4160 crates/desk-ui/src/window.rs:4191
+#: crates/desk-ui/src/window.rs:4171 crates/desk-ui/src/window.rs:4202
 msgid "Cannot Restore the Version"
 msgstr "Δεν είναι δυνατή η επαναφορά της έκδοσης"
 
-#: crates/desk-ui/src/window.rs:4255 crates/desk-ui/src/window.rs:4312
+#: crates/desk-ui/src/window.rs:4266 crates/desk-ui/src/window.rs:4323
 msgid "Save Changes?"
 msgstr "Αποθήκευση αλλαγών;"
 
-#: crates/desk-ui/src/window.rs:4257
+#: crates/desk-ui/src/window.rs:4268
 msgid ""
 "“{name}” contains unsaved changes. Changes which are not saved will be "
 "permanently lost."
@@ -12434,7 +12501,7 @@ msgstr ""
 "Το «{name}» περιέχει μη αποθηκευμένες αλλαγές. Οι αλλαγές που δεν "
 "αποθηκεύονται θα χαθούν οριστικά."
 
-#: crates/desk-ui/src/window.rs:4304
+#: crates/desk-ui/src/window.rs:4315
 msgid ""
 "“{name}” contains unsaved changes, and another program changed the file "
 "after Desk opened it. Saving over it leaves out those changes, and saving as "
@@ -12444,7 +12511,7 @@ msgstr ""
 "αρχείο αφότου το άνοιξε το Desk. Η αποθήκευση πάνω του αφήνει έξω αυτές τις "
 "αλλαγές, ενώ η αποθήκευση ως νέο αρχείο κρατά το αρχείο όπως είναι."
 
-#: crates/desk-ui/src/window.rs:4308
+#: crates/desk-ui/src/window.rs:4319
 msgid ""
 "“{name}” contains unsaved changes. Desk did not read everything in this "
 "file, as Document Warnings lists: saving over it leaves out what Desk did "
@@ -12455,127 +12522,127 @@ msgstr ""
 "αφήνει έξω ό,τι δεν διάβασε το Desk, ενώ η αποθήκευση ως νέο αρχείο κρατά το "
 "αρχείο όπως είναι."
 
-#: crates/desk-ui/src/window.rs:4589 crates/desk-ui/src/window.rs:4590
+#: crates/desk-ui/src/window.rs:4605 crates/desk-ui/src/window.rs:4606
 #: crates/desk-ui/src/window/header.rs:130
 #: crates/desk-ui/src/window/header.rs:141
 msgid "Main Menu"
 msgstr "Κύριο μενού"
 
-#: crates/desk-ui/src/window.rs:5306
+#: crates/desk-ui/src/window.rs:5322
 msgid "Turn Off Change Tracking"
 msgstr "Απενεργοποίηση παρακολούθησης αλλαγών"
 
-#: crates/desk-ui/src/window.rs:5308
+#: crates/desk-ui/src/window.rs:5324
 msgid "To turn off change tracking, you must accept or reject all changes."
 msgstr ""
 "Για να απενεργοποιήσετε την παρακολούθηση αλλαγών, πρέπει να αποδεχτείτε ή "
 "να απορρίψετε όλες τις αλλαγές."
 
-#: crates/desk-ui/src/window.rs:5941
+#: crates/desk-ui/src/window.rs:5957
 msgid ""
 "The screen is smaller than 1280 × 720, so parts of the window might not fit"
 msgstr ""
 "Η οθόνη είναι μικρότερη από 1280 × 720, οπότε μέρη του παραθύρου ίσως να μη "
 "χωρούν"
 
-#: crates/desk-ui/src/window.rs:5947
+#: crates/desk-ui/src/window.rs:5963
 msgid "Some of the document might not show as it was made"
 msgstr "Μέρος του εγγράφου ίσως να μην εμφανίζεται όπως φτιάχτηκε"
 
-#: crates/desk-ui/src/window.rs:5948
+#: crates/desk-ui/src/window.rs:5964
 msgid "_See Warnings"
 msgstr "_Εμφάνιση προειδοποιήσεων"
 
-#: crates/desk-ui/src/window.rs:5954
+#: crates/desk-ui/src/window.rs:5970
 msgid "Edit Page Template"
 msgstr "Επεξεργασία προτύπου σελίδας"
 
-#: crates/desk-ui/src/window.rs:5960
+#: crates/desk-ui/src/window.rs:5976
 msgid "This document is locked"
 msgstr "Αυτό το έγγραφο είναι κλειδωμένο"
 
-#: crates/desk-ui/src/window.rs:5961
+#: crates/desk-ui/src/window.rs:5977
 msgid "_Unlock"
 msgstr "_Ξεκλείδωμα"
 
-#: crates/desk-ui/src/window.rs:6197
+#: crates/desk-ui/src/window.rs:6213
 msgid "_Look Up"
 msgstr "Ανα_ζήτηση"
 
-#: crates/desk-ui/src/window.rs:6204
+#: crates/desk-ui/src/window.rs:6220
 msgid "Su_bstitutions"
 msgstr "Α_ντικαταστάσεις"
 
-#: crates/desk-ui/src/window.rs:6212
+#: crates/desk-ui/src/window.rs:6228
 msgid "Add _Bookmark"
 msgstr "Π_ροσθήκη σελιδοδείκτη"
 
-#: crates/desk-ui/src/window.rs:6230
+#: crates/desk-ui/src/window.rs:6246
 msgid "_Font"
 msgstr "_Γραμματοσειρά"
 
-#: crates/desk-ui/src/window.rs:6231 crates/desk-ui/src/window.rs:6827
+#: crates/desk-ui/src/window.rs:6247 crates/desk-ui/src/window.rs:6843
 msgid "C_haracter Spacing"
 msgstr "Α_πόσταση χαρακτήρων"
 
-#: crates/desk-ui/src/window.rs:6232 crates/desk-ui/src/window.rs:6828
+#: crates/desk-ui/src/window.rs:6248 crates/desk-ui/src/window.rs:6844
 msgid "Baseli_ne"
 msgstr "Γραμμή β_άσης"
 
-#: crates/desk-ui/src/window.rs:6233 crates/desk-ui/src/window.rs:6886
+#: crates/desk-ui/src/window.rs:6249 crates/desk-ui/src/window.rs:6902
 msgid "_Transformations"
 msgstr "_Μετασχηματισμοί"
 
-#: crates/desk-ui/src/window.rs:6271
+#: crates/desk-ui/src/window.rs:6287
 msgid "Add _Link…"
 msgstr "Εισαγωγή σ_υνδέσμου…"
 
-#: crates/desk-ui/src/window.rs:6368
+#: crates/desk-ui/src/window.rs:6384
 #, c-format
 msgid "Add Cate_gory for “%s”"
 msgstr "Πρ_οσθήκη κατηγορίας για «%s»"
 
-#: crates/desk-ui/src/window.rs:6370
+#: crates/desk-ui/src/window.rs:6386
 msgid "P_aste Style"
 msgstr "Επικόλληση στ_υλ"
 
-#: crates/desk-ui/src/window.rs:6371
+#: crates/desk-ui/src/window.rs:6387
 msgid "Loc_k"
 msgstr "Κλείδ_ωμα"
 
-#: crates/desk-ui/src/window.rs:6372
+#: crates/desk-ui/src/window.rs:6388
 msgid "Send to _Back"
 msgstr "Μεταφορά π_ίσω από όλα"
 
-#: crates/desk-ui/src/window.rs:6373
+#: crates/desk-ui/src/window.rs:6389
 msgid "Add Header Row _Above"
 msgstr "Προσθήκη γραμμής κεφαλίδας _πάνω"
 
-#: crates/desk-ui/src/window.rs:6374
+#: crates/desk-ui/src/window.rs:6390
 msgid "Add Header Row _Below"
 msgstr "Προσθήκη _γραμμής κεφαλίδας κάτω"
 
-#: crates/desk-ui/src/window.rs:6375
+#: crates/desk-ui/src/window.rs:6391
 msgid "Add Header Column B_efore"
 msgstr "Π_ροσθήκη στήλης κεφαλίδας πριν"
 
-#: crates/desk-ui/src/window.rs:6376
+#: crates/desk-ui/src/window.rs:6392
 msgid "Add Header Column A_fter"
 msgstr "Προσθήκη στήλης κεφαλίδας _μετά"
 
-#: crates/desk-ui/src/window.rs:6430
+#: crates/desk-ui/src/window.rs:6446
 msgid "Auto_fill Cells"
 msgstr "_Αυτόματη συμπλήρωση κελιών"
 
-#: crates/desk-ui/src/window.rs:6625
+#: crates/desk-ui/src/window.rs:6641
 msgid "Change Back to “{word}”"
 msgstr "Επαναφορά σε «{word}»"
 
-#: crates/desk-ui/src/window.rs:6626
+#: crates/desk-ui/src/window.rs:6642
 msgid "Never Correct “{word}”"
 msgstr "Να μη διορθώνεται ποτέ το «{word}»"
 
-#: crates/desk-ui/src/window.rs:6950
+#: crates/desk-ui/src/window.rs:6966
 msgid "Show _Spelling and Grammar"
 msgstr "Εμφάνιση _ορθογραφίας και γραμματικής"
 
@@ -12892,11 +12959,11 @@ msgstr "Φωτεινό τραπέζι"
 msgid "Skipped"
 msgstr "Παραλείπεται"
 
-#: crates/desk-ui/src/window/tables.rs:446
+#: crates/desk-ui/src/window/tables.rs:448
 msgid "2D"
 msgstr "2Δ"
 
-#: crates/desk-ui/src/window/tables.rs:448
+#: crates/desk-ui/src/window/tables.rs:450
 msgid "Interactive"
 msgstr "Διαδραστικό"
 
@@ -13314,9 +13381,6 @@ msgstr ""
 
 #~ msgid "Show in _Inspector"
 #~ msgstr "Εμφάνιση στον _επιθεωρητή"
-
-#~ msgid "_Wrap Text in Cell"
-#~ msgstr "Αναδίπλωση _κειμένου στο κελί"
 
 #~ msgid "{name}, {rows} rows by {columns} columns"
 #~ msgstr "{name}, {rows} γραμμές επί {columns} στήλες"

@@ -15,13 +15,15 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::{Document, Edit, ModelError, NodeId};
+use desk_model::table::CellRef;
+use desk_model::{Document, Edit, ModelError, NodeId, ObjectKind};
 use gtk::{gio, glib};
 
 use desk_ui::app_area::{AppArea, Menu, SidebarPage};
 use desk_ui::i18n::{n_, tr};
 use desk_ui::{DocumentView, TableStylesPage, TextEditor};
 
+use crate::PROFILE;
 use crate::bars::{BottomBar, FormulaBar};
 use crate::inspector::Inspector;
 use crate::menus;
@@ -91,7 +93,7 @@ pub(crate) struct SheetsArea {
     /// Whether the sidebar is being filled, when its selection changes
     /// without anyone choosing.
     filling: Cell<bool>,
-    formula: FormulaBar,
+    formula: Rc<FormulaBar>,
     formula_revealer: gtk::Revealer,
     bottom: BottomBar,
     inspector: Rc<Inspector>,
@@ -270,7 +272,7 @@ impl SheetsArea {
             (None, Some(item)) => item.name.clone(),
             (None, None) => String::new(),
         };
-        self.formula.show_reference(&reference);
+        self.formula.show(&reference, &editor);
         self.update_actions();
     }
 
@@ -525,6 +527,83 @@ impl SheetsArea {
         entry.grab_focus();
     }
 
+    /// The table that Go to Cell is for: the selected one, or the first of the
+    /// sheet.
+    fn table_in_sight(&self) -> Option<NodeId> {
+        let tables = self.sheet(self.current()).items;
+        let mut tables = tables
+            .iter()
+            .filter(|item| item.is_table())
+            .map(|item| item.id);
+        let selected = self.selected();
+        let first = tables.clone().next();
+        tables.find(|id| Some(*id) == selected).or(first)
+    }
+
+    /// Asks for the name of a cell, in a dialog, and goes to it.
+    fn ask_cell(self: &Rc<Self>) {
+        let dialog = adw::AlertDialog::new(Some(&tr("Go to Cell")), None);
+        let entry = gtk::Entry::builder()
+            .placeholder_text("B2")
+            .activates_default(true)
+            .build();
+        desk_ui::labelled(&entry, &tr("Cell"));
+        dialog.set_extra_child(Some(&entry));
+        dialog.add_response("cancel", &tr("_Cancel"));
+        dialog.add_response("go", &tr("_Go"));
+        dialog.set_response_appearance("go", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("go"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        let field = entry.clone();
+        dialog.choose(Some(&self.root), gio::Cancellable::NONE, move |response| {
+            if let (Some(this), "go") = (weak.upgrade(), response.as_str())
+                && !this.go_to_cell(&field.text())
+            {
+                this.root.error_bell();
+            }
+        });
+        entry.grab_focus();
+    }
+
+    /// Selects the cell with a name, as "B2". Whether the table has one.
+    fn go_to_cell(&self, name: &str) -> bool {
+        let Some((editor, id)) = self.editor().zip(self.table_in_sight()) else {
+            return false;
+        };
+        let document = editor.document();
+        let Some(ObjectKind::Table(table)) = document.objects().get(id).map(|o| &o.kind) else {
+            return false;
+        };
+        let cell = CellRef::parse(&name.trim().to_uppercase())
+            .filter(|cell| cell.row < table.rows() && cell.col < table.cols());
+        if let Some(cell) = cell {
+            editor.select_cell(id, (cell.row, cell.col));
+            editor.show_in_sight(id, Some((cell.row, cell.col)));
+            editor.focus();
+        }
+        cell.is_some()
+    }
+
+    /// The menu of the cell in focus in the formula bar: Go to Cell, and the
+    /// tables of the sheet.
+    fn places_menu(&self) -> gio::Menu {
+        let menu = gio::Menu::new();
+        let cell = gio::Menu::new();
+        cell.append_item(&PROFILE.item("win.go-to-cell"));
+        menu.append_section(None, &cell);
+        let tables = gio::Menu::new();
+        let items = self.sheet(self.current()).items;
+        for table in items.iter().filter(|item| item.is_table()) {
+            let item = gio::MenuItem::new(Some(&table.name.replace('_', "__")), None);
+            let target = table.id.get().to_string().to_variant();
+            item.set_action_and_target_value(Some("win.go-to-table"), Some(&target));
+            tables.append_item(&item);
+        }
+        menu.append_section(Some(&tr("Tables")), &tables);
+        menu
+    }
+
     /// Sets which actions can run, and the states that follow the
     /// selection.
     fn update_actions(&self) {
@@ -543,6 +622,7 @@ impl SheetsArea {
             ("next-sheet", current + 1 < count),
             ("delete-item", free),
             ("move-item", free),
+            ("go-to-cell", self.table_in_sight().is_some()),
         ] {
             if let Some(action) = self
                 .actions
@@ -555,7 +635,7 @@ impl SheetsArea {
     }
 
     fn add_actions(self: &Rc<Self>) {
-        let simple: [(&str, AreaAction); 7] = [
+        let simple: [(&str, AreaAction); 8] = [
             ("add-sheet", |this| {
                 let (sheet, table) = (tr("Sheet"), tr("Table"));
                 let after = this.sheet_id(this.current());
@@ -598,6 +678,7 @@ impl SheetsArea {
                 }
             }),
             ("next-sheet", |this| this.show_sheet(this.current() + 1)),
+            ("go-to-cell", |this| this.ask_cell()),
         ];
         for (name, f) in simple {
             let action = gio::SimpleAction::new(name, None);
@@ -683,6 +764,24 @@ impl SheetsArea {
             }
         });
         self.actions.add_action(&move_item);
+
+        let go_to_table = gio::SimpleAction::new("go-to-table", Some(glib::VariantTy::STRING));
+        let weak = Rc::downgrade(self);
+        go_to_table.connect_activate(move |_, value| {
+            let id = value.and_then(|v| NodeId::new(v.str()?.parse().ok()?));
+            if let Some((id, editor)) = id.zip(weak.upgrade().and_then(|this| this.editor())) {
+                editor.select_objects(vec![id]);
+                editor.show_in_sight(id, None);
+                editor.focus();
+            }
+        });
+        self.actions.add_action(&go_to_table);
+        let weak = Rc::downgrade(self);
+        self.formula.reference.set_create_popup_func(move |button| {
+            if let Some(this) = weak.upgrade() {
+                button.set_menu_model(Some(&this.places_menu()));
+            }
+        });
 
         // The formula bar, which View shows and hides (AC-5).
         let formula_bar = gio::SimpleAction::new_stateful("formula-bar", None, &true.to_variant());
@@ -796,6 +895,18 @@ impl AppArea for SheetsArea {
         });
         let weak = Rc::downgrade(&self);
         editor.connect_selection_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
+        let weak = Rc::downgrade(&self);
+        editor.connect_formula_changed(move || {
+            if let Some(this) = weak.upgrade() {
+                this.refresh();
+            }
+        });
+        let weak = Rc::downgrade(&self);
+        self.formula.follow(&editor, move || {
             if let Some(this) = weak.upgrade() {
                 this.refresh();
             }

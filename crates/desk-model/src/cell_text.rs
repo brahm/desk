@@ -538,6 +538,7 @@ impl Document {
         let text = text.into_iter().map(|p| p.with_id(document.new_id()));
         let text = text.collect();
         document = document.with_body(text);
+        document.cell_letter = sample.runs().next().cloned();
         let (lines, letters) = table_look(&table.style, table.options.right_to_left);
         document.styles = document.styles.with_cell_look(lines, letters);
         // The change that is tracked is that of the cell.

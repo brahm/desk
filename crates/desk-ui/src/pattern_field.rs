@@ -726,7 +726,11 @@ fn open_button(label: &str) -> gtk::Button {
 
 /// Opens a popover at a piece. It belongs to the field: GTK gives no height
 /// to the popover of a menu button that is inside a text view.
-fn open(view: &glib::WeakRef<gtk::TextView>, at: &gtk::Button, popover: &gtk::Popover) {
+pub(crate) fn open(
+    view: &glib::WeakRef<gtk::TextView>,
+    at: &impl IsA<gtk::Widget>,
+    popover: &gtk::Popover,
+) {
     let Some(view) = view.upgrade() else { return };
     popover.set_parent(&view);
     popover.set_pointing_to(
@@ -742,7 +746,14 @@ fn open(view: &glib::WeakRef<gtk::TextView>, at: &gtk::Button, popover: &gtk::Po
         let popover = popover.clone();
         glib::idle_add_local_once(move || popover.unparent());
     });
-    popover.popup();
+    // The sections of a new menu get their titles at the next idle time, and
+    // a menu that is open does not grow for them (see `item_menu::open`).
+    let popover = popover.downgrade();
+    glib::idle_add_local_once(move || {
+        if let Some(popover) = popover.upgrade().filter(|it| it.parent().is_some()) {
+            popover.popup();
+        }
+    });
 }
 
 /// How the field and its pieces look.

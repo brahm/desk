@@ -141,6 +141,10 @@ const COMMANDS: &[Command] = &[
     Command::menu("win.export-csv", n_("_CSV…")),
     Command::menu("win.sheets", n_("Tables and Charts")),
     Command::menu("win.formula-bar", n_("For_mula Bar")),
+    // Only Numbers has it. Its key, Ctrl+=, is the zoom of GNOME (D-233).
+    Command::menu("win.edit-cell-as-formula", n_("Edit Cell as Formula")).when(When::OneCell),
+    Command::menu("win.go-to-cell", n_("Go to _Cell…")),
+    Command::menu("win.go-to-table", n_("Go to Table")),
     Command::menu("win.add-sheet", n_("_Sheet")),
     Command::menu("win.duplicate-sheet", n_("_Duplicate Sheet")),
     Command::menu("win.rename-sheet", n_("Re_name…")),

@@ -936,7 +936,7 @@ impl fmt::Display for ExprDisplay<'_> {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-enum Token {
+pub(crate) enum Token {
     Number(f64),
     Text(String),
     Name(String),
@@ -957,7 +957,7 @@ enum Token {
     Colon,
 }
 
-fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
+pub(crate) fn tokenize(text: &str) -> Result<Vec<(usize, Token)>, ParseError> {
     let chars: Vec<(usize, char)> = text.char_indices().collect();
     let mut out = Vec::new();
     let mut i = 0;
@@ -1272,16 +1272,16 @@ fn row_of(expr: &Expr) -> Option<CellRef> {
     }
 }
 
-struct Parser<'a> {
-    text: &'a str,
-    tokens: &'a [(usize, Token)],
-    pos: usize,
+pub(crate) struct Parser<'a> {
+    pub(crate) text: &'a str,
+    pub(crate) tokens: &'a [(usize, Token)],
+    pub(crate) pos: usize,
     /// How deep the expression being read now is.
-    depth: usize,
+    pub(crate) depth: usize,
     /// The deepest that it went.
-    deepest: usize,
+    pub(crate) deepest: usize,
     /// The names that LET and LAMBDA gave around it, in lower case.
-    names: Vec<String>,
+    pub(crate) names: Vec<String>,
 }
 
 impl Parser<'_> {
@@ -1442,7 +1442,7 @@ impl Parser<'_> {
     }
 
     /// One value, or the cells from a reference to another.
-    fn reference(&mut self) -> Result<Expr, ParseError> {
+    pub(crate) fn reference(&mut self) -> Result<Expr, ParseError> {
         if self.takes(&Token::Op("@")) {
             self.enter(NESTING_COST)?;
             let e = self.reference()?;
@@ -1598,7 +1598,7 @@ impl Parser<'_> {
         }
     }
 
-    fn primary(&mut self) -> Result<Expr, ParseError> {
+    pub(crate) fn primary(&mut self) -> Result<Expr, ParseError> {
         let Some(token) = self.peek().cloned() else {
             return Err(self.error("formula ends too soon"));
         };

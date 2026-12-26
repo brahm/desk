@@ -54,6 +54,9 @@ mod drawing;
 mod equations;
 mod fields;
 mod find;
+mod formula;
+#[cfg(test)]
+mod formula_test;
 mod gallery;
 mod growing;
 mod guides;
@@ -355,8 +358,10 @@ struct State {
     bar_drag: Option<table_bars::BarDrag>,
     /// Opens the menu of a letter or a number at a point of the area.
     on_bar_menu: Option<Rc<dyn Fn(f64, f64)>>,
-    /// The field that edits the text of a cell.
-    cell_editor: Option<tables::CellEditor>,
+    /// The editor of formulas, once one was edited.
+    formula_editor: Option<Rc<formula::FormulaEditor>>,
+    /// What to call when the formula being edited changes, starts or ends.
+    on_formula: Vec<Rc<dyn Fn()>>,
     /// How wide the text flows in Screen View, in points, and its Text
     /// Size, while it is on (PXV-01).
     screen: Option<(f64, f64)>,
@@ -641,12 +646,14 @@ impl TextEditor {
                 raised_name: None,
                 bar_drag: None,
                 on_bar_menu: None,
-                cell_editor: None,
+                formula_editor: None,
+                on_formula: Vec::new(),
                 screen: None,
                 attached: Attached {
                     area: view.area().downgrade(),
                     controllers: Vec::new(),
                     handlers: Vec::new(),
+                    layers: Vec::new(),
                 },
                 merge_preview: None,
             })),
@@ -967,6 +974,9 @@ impl TextEditor {
 
     /// Undoes the last action.
     pub fn undo(&self) {
+        if self.undo_in_formula(true) {
+            return;
+        }
         if self.refuse_if_locked() {
             return;
         }
@@ -995,6 +1005,9 @@ impl TextEditor {
 
     /// Redoes the last undone action.
     pub fn redo(&self) {
+        if self.undo_in_formula(false) {
+            return;
+        }
         if self.refuse_if_locked() {
             return;
         }
@@ -1321,6 +1334,7 @@ impl TextEditor {
             None => (rects, caret),
         };
         self.view.set_marks(rects, caret);
+        self.show_read_cells();
         let (focus, range) = {
             let state = self.state.borrow();
             let document = state.editor.document();
@@ -1385,6 +1399,13 @@ impl TextEditor {
             .push(controller);
     }
 
+    /// Lays a widget over the view, for as long as the editor lives.
+    fn lay_over(&self, layer: impl IsA<gtk::Widget>) {
+        self.view.add_over(&layer);
+        let mut state = self.state.borrow_mut();
+        state.attached.layers.push(layer.upcast());
+    }
+
     /// Blinks the cursor, as GTK text views do, while the window lives.
     fn start_blinking(&self) {
         let blink = self.view.area().settings().is_gtk_cursor_blink();
@@ -1406,15 +1427,16 @@ impl TextEditor {
     }
 }
 
-/// The controllers that an editor added to its view. They go with the
-/// editor: a document shown again in the same view, as after Revert or
-/// Restore, has an editor of its own, and the controllers of the one
-/// before, with its input method, stayed on the view, as its blinking
-/// went on (review RV, batch 5).
+/// The controllers and the layers that an editor added to its view. They go
+/// with the editor: a document shown again in the same view, as after Revert
+/// or Restore, has an editor of its own, and the controllers of the one
+/// before, with its input method, stayed on the view, as its blinking went on
+/// (review RV, batch 5).
 struct Attached {
     area: glib::WeakRef<gtk::DrawingArea>,
     controllers: Vec<gtk::EventController>,
     handlers: Vec<glib::SignalHandlerId>,
+    layers: Vec<gtk::Widget>,
 }
 
 impl Drop for Attached {
@@ -1425,6 +1447,11 @@ impl Drop for Attached {
             }
             for handler in self.handlers.drain(..) {
                 area.disconnect(handler);
+            }
+            if let Some(overlay) = area.parent().and_downcast::<gtk::Overlay>() {
+                for layer in self.layers.drain(..) {
+                    overlay.remove_overlay(&layer);
+                }
             }
         }
     }
@@ -1447,12 +1474,19 @@ mod tests {
         // before, which stayed.
         crate::with_gtk(|| {
             let view = crate::view::DocumentView::new();
-            let count =
-                |view: &crate::view::DocumentView| view.area().observe_controllers().n_items();
+            // With what it lays over the view, as the editor of a formula.
+            let count = |view: &crate::view::DocumentView| {
+                let overlay = view.area().parent().unwrap();
+                let layers = overlay.observe_children().n_items();
+                (view.area().observe_controllers().n_items(), layers)
+            };
             let before = count(&view);
             let first = TextEditor::new(&view, Document::new_word_processing());
             let with_one = count(&view);
-            assert!(with_one > before);
+            assert!(with_one.0 > before.0 && with_one.1 > before.1);
+            first.insert_table();
+            first.edit_cell(Some("=1"));
+            assert!(first.formula_open());
             drop(first);
             let second = TextEditor::new(&view, Document::new_word_processing());
             assert_eq!(count(&view), with_one);
