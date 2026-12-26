@@ -623,7 +623,7 @@ PS-0594	Settings > General	Default Zoom menu	-	In	INT-07	Rulers > Default Zoom: 
 PS-0595	Settings > General	Default Font: set the font and size for new Basic documents	-	In	PXV-03	Editing > Default Font	same	test	-	-
 PS-0596	Settings > General	Screen View: always create Basic documents in Screen View	-	In	PXV-01	Window > Open New Documents in Screen View	same	test	-	-
 PS-0597	Settings > General	Editing: curves default to Bézier	-	In	OBJ-09 OBJ-10	Preferences > General > Curves Default to Bézier	same	test	-	B-124-shapes-and-lines AC-37, AC-40
-PS-0598	Settings > General	Editing: show suggestions when editing table cells	-	In	TAB-16	Table tab > Suggest Values of the Column, for each table	moved	presence	B-133	-
+PS-0598	Settings > General	Editing: show suggestions when editing table cells	-	In	TAB-16	Preferences > Editing > Show suggestions when editing cells, and Table tab > Suggest Values of the Column	same	test	-	T074-keys-of-cells AC-10
 PS-0599	Settings > General	Invisibles: color	-	In	INT-10	Window > Invisibles Color	same	test	-	The note of W044 still says this color does not exist
 PS-0600	Settings > General	Adding Media: paste YouTube and Vimeo links as web videos	-	Out	-	-	out	rule	-	Web video is an online service (D-004)
 PS-0601	Settings > General	Adding Media: optimize media for iPhone and iPad	-	In	OBJ-20	Objects > Optimize Movies and Sounds	same	test	-	-
@@ -964,7 +964,7 @@ PS-0935	Keys: Tables	Add a row above	Option-Up	In	TAB-10	Context menu of the cel
 PS-0936	Keys: Tables	Add a row below	Option-Down	In	TAB-10	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 PS-0937	Keys: Tables	Add a column to the right	Option-Right	In	TAB-10	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 PS-0938	Keys: Tables	Add a column to the left	Option-Left	In	TAB-10	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
-PS-0939	Keys: Tables	Add a row at the end of the table	Option-Return	In	TAB-10	Tab in the last cell; Rows field of the Table tab	differs	code	B-122	Another key, by an option of the table
+PS-0939	Keys: Tables	Add a row at the end of the table	Option-Return	In	TAB-10	Tab in the last cell, or Alt+Down in the last row	by decision	test	-	T074-keys-of-cells AC-3. Alt+Return is Document Info in GNOME (D-214, D-233)
 PS-0940	Keys: Tables	Select a whole row or column	click the letter of the column or the number of the row	In	TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 PS-0941	Keys: Tables	Select the rows of the selection	Option-Cmd-Return	In	TAB-07	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
 PS-0942	Keys: Tables	Select the columns of the selection	Ctrl-Cmd-Return	In	TAB-07	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
@@ -975,7 +975,7 @@ PS-0946	Keys: Tables	Select only the body cells of the row or column	double clic
 PS-0947	Keys: Tables	Go to the start of the next row	Tab in the last column	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
 PS-0948	Keys: Tables	Cancel the reordering of rows or columns	Esc during the drag	In	TAB-03	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 PS-0949	Keys: Tables	Select the table from a cell	Cmd-Return	In	TAB-07	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
-PS-0950	Keys: Tables	Select all the content of the table	Cmd-A with a cell selected	In	TAB-07	-	unchecked	none	B-133	Not probed
+PS-0950	Keys: Tables	Select all the content of the table	Cmd-A with a cell selected	In	TAB-07	Ctrl+A with a cell selected	same	test	-	T074-keys-of-cells AC-2
 PS-0951	Keys: Tables	Delete the table or the content of the cells	Delete	In	TAB-16	Delete or Backspace	same	presence	B-133	Read in the code (table_key, object_key)
 PS-0952	Keys: Tables	Swap the content of cells	drag the cell to another	In	TAB-26	-	unchecked	none	B-133	Not probed
 PS-0953	Keys: Tables	Copy the content to another cell	Option-drag the cell	In	TAB-26	-	unchecked	none	B-133	Not probed
@@ -992,7 +992,7 @@ PS-0963	Keys: Tables	Stop editing and select the table	Cmd-Return twice	In	TAB-1
 PS-0964	Keys: Tables	Move the table one point	arrow key	In	TAB-03	arrow key, with the table selected as an object	same	test	-	Read in the code (object_key)
 PS-0965	Keys: Tables	Move the table ten points	Shift-arrow key	In	TAB-03	Shift+arrow key	same	test	-	Read in the code (object_key)
 PS-0966	Keys: Tables	Constrain the movement of the table	Shift-drag	In	TAB-03	Shift+drag	same	test	-	Read in the code (drag_objects)
-PS-0967	Keys: Tables	Resize all the columns in proportion	Shift-drag a handle of the table	In	TAB-03	-	unchecked	none	B-133	Not probed
+PS-0967	Keys: Tables	Resize all the columns in proportion	Shift-drag a handle of the table	In	TAB-03	The handles of the table	same	test	-	A test cites TAB-03: the columns and the rows take the size in proportion
 PS-0968	Keys: Tables	Select the cell beside	arrow key	In	TAB-08	arrow key	same	test	-	Read in the code (table_key)
 PS-0969	Keys: Tables	Extend the selection by one cell	Shift-arrow key	In	TAB-07	Shift+arrow key	same	test	-	Read in the code (table_key)
 PS-0970	Keys: Tables	Next cell	Tab	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
@@ -1010,8 +1010,8 @@ PS-0981	Keys: Tables	First filled cell of the column	Option-Cmd-Up	In	TAB-08	Sea
 PS-0982	Keys: Tables	Last filled cell of the column	Option-Cmd-Down	In	TAB-08	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 PS-0983	Keys: Tables	Delete the selected rows	Option-Cmd-Delete	In	TAB-11	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 PS-0984	Keys: Tables	Delete the selected columns	Ctrl-Cmd-Delete	In	TAB-11	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
-PS-0985	Keys: Tables	Select the name of the table	Shift-Tab	In	PXV-15	-	unchecked	none	B-133	Not probed
-PS-0986	Keys: Tables	Select the first cell of the selected table	Return	In	TAB-07	click a cell	differs	code	B-122	Code: object_key has no Return for a selected table; a click on a selected table selects the cell
+PS-0985	Keys: Tables	Select the name of the table	Shift-Tab	In	PXV-15	-	absent	code	B-136	With the table selected, Shift+Tab goes to the object before; no key goes to the name of the table
+PS-0986	Keys: Tables	Select the first cell of the selected table	Return	In	TAB-07	Return with the table selected	same	test	-	T074-keys-of-cells AC-1
 PS-0987	Keys: Tables	Extend the selection to the first filled cell of the row	Option-Shift-Cmd-Left	In	TAB-07	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 PS-0988	Keys: Tables	Extend the selection to the last filled cell of the row	Option-Shift-Cmd-Right	In	TAB-07	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 PS-0989	Keys: Tables	Extend the selection to the first filled cell of the column	Option-Shift-Cmd-Up	In	TAB-07	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)

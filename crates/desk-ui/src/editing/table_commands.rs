@@ -420,6 +420,18 @@ impl TextEditor {
         });
     }
 
+    /// Selects all of the cells of the table; the first one stays the one of
+    /// the keyboard.
+    pub(super) fn select_table_cells(&self) {
+        if let Some(((table, _), cells)) = self.table_selection().zip(self.selected_cells()) {
+            self.mark_cells(CellSelection {
+                anchor: (table.rows() - 1, table.cols() - 1),
+                focus: (0, 0),
+                ..cells
+            });
+        }
+    }
+
     /// Goes to the first or the last cell with something in the row or the
     /// column of the cell in focus, or takes the selection there with
     /// `extend` (NS-0133 to NS-0136).

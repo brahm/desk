@@ -1985,6 +1985,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .when(When::Cells),
+    Command::keys(n_("Edit the cell"), &["F2"], Objects, Nothing),
     Command::keys(
         n_("Go to the first or the last value in the row or the column"),
         &[

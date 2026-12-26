@@ -22,8 +22,10 @@ use crate::{Area, CellText, LastCellTab, Table, Value, Values};
 pub enum Step {
     /// Up arrow, or Shift-Return.
     Up,
-    /// Down arrow, or Return when it moves to the next cell.
+    /// Down arrow.
     Down,
+    /// Return when it moves to the next cell.
+    Below,
     /// Left arrow.
     Left,
     /// Right arrow.
@@ -39,10 +41,10 @@ pub enum Step {
 pub enum Landing {
     /// On this cell, by row and column: the first cell of a merged cell.
     Cell(u32, u32),
-    /// Tab in the last cell, when the table adds a row: the app adds one
-    /// at the end and goes to its first cell.
+    /// Return in the last row, or Tab in the last cell when the table adds
+    /// a row: the app adds one at the end and goes to a cell of it.
     AddRow,
-    /// Tab in the last cell, when the table adds a column: the app adds
+    /// Tab in the last column, when the table adds a column: the app adds
     /// one at the end and goes to its cell in the same row.
     AddColumn,
 }
@@ -71,12 +73,13 @@ impl<T: CellText> Table<T> {
 
     /// Where `step` takes the cell in focus at `from` (TAB-08).
     ///
-    /// The arrows stop at the edges of the table. Tab goes right and then
-    /// to the first cell of the next row; Shift-Tab the other way, and
-    /// stops at the first cell. Tab in the last cell lands on
-    /// [`Landing::AddRow`] or [`Landing::AddColumn`], or wraps to the
-    /// first cell, as `options.last_cell_tab` says.
-    pub fn step(&self, from: (u32, u32), step: Step) -> Landing {
+    /// The arrows stop at the edges of the table. Return in the last row
+    /// lands on [`Landing::AddRow`]. Tab goes right and then to the first
+    /// cell of the next row; Shift-Tab the other way, and stops at the first
+    /// cell. Tab in the last cell lands on [`Landing::AddRow`] or wraps to
+    /// the first cell, and in the last column on [`Landing::AddColumn`], as
+    /// [`Self::last_cell_tab`] says for a table that is `on_sheet` or not.
+    pub fn step(&self, from: (u32, u32), step: Step, on_sheet: bool) -> Landing {
         let (rows, cols) = (self.rows(), self.cols());
         let (mut r, mut c) = from;
         // Out of a merged cell, from its edge.
@@ -84,19 +87,22 @@ impl<T: CellText> Table<T> {
         match step {
             Step::Up => r = span.row.saturating_sub(1),
             Step::Down => r = span.row_end().min(rows - 1),
+            Step::Below if span.row_end() >= rows => return Landing::AddRow,
+            Step::Below => r = span.row_end(),
             Step::Left => c = span.col.saturating_sub(1),
             Step::Right => c = span.col_end().min(cols - 1),
             Step::Next => {
+                let last = self.last_cell_tab(on_sheet);
                 if span.col_end() < cols {
                     c = span.col_end();
+                } else if last == LastCellTab::AddColumn {
+                    return Landing::AddColumn;
                 } else if r + 1 < rows {
                     (r, c) = (r + 1, 0);
+                } else if last == LastCellTab::AddRow {
+                    return Landing::AddRow;
                 } else {
-                    match self.options.last_cell_tab {
-                        LastCellTab::AddRow => return Landing::AddRow,
-                        LastCellTab::AddColumn => return Landing::AddColumn,
-                        LastCellTab::Wrap => (r, c) = (0, 0),
-                    }
+                    (r, c) = (0, 0);
                 }
             }
             Step::Previous => {
@@ -110,6 +116,22 @@ impl<T: CellText> Table<T> {
         // Onto a merged cell, at its first cell.
         let span = self.span(r, c);
         Landing::Cell(span.row, span.col)
+    }
+
+    /// What Tab does at the end of the table: what its option says, or what
+    /// it does in Numbers on a sheet and in Pages and Keynote elsewhere.
+    pub fn last_cell_tab(&self, on_sheet: bool) -> LastCellTab {
+        let usual = match on_sheet {
+            true => LastCellTab::AddColumn,
+            false => LastCellTab::AddRow,
+        };
+        self.options.last_cell_tab.unwrap_or(usual)
+    }
+
+    /// Whether Return goes to the next cell: what the option of the table
+    /// says, or what it does in Numbers, Pages and Keynote.
+    pub fn return_moves(&self, on_sheet: bool) -> bool {
+        self.options.return_moves.unwrap_or(on_sheet)
     }
 
     /// The first or the last cell that holds something in the row or the
@@ -127,7 +149,7 @@ impl<T: CellText> Table<T> {
             Step::Left | Step::Previous => (0..self.cols()).map(|c| (row, c)).find(holds),
             Step::Right | Step::Next => (0..self.cols()).rev().map(|c| (row, c)).find(holds),
             Step::Up => (0..self.rows()).map(|r| (r, col)).find(holds),
-            Step::Down => (0..self.rows()).rev().map(|r| (r, col)).find(holds),
+            Step::Down | Step::Below => (0..self.rows()).rev().map(|r| (r, col)).find(holds),
         }
     }
 }
@@ -173,32 +195,53 @@ mod tests {
     #[test]
     fn tab_08_arrows_stop_at_the_edges() {
         let t = table(3, 3);
-        assert_eq!(t.step((0, 0), Step::Up), Landing::Cell(0, 0));
-        assert_eq!(t.step((0, 0), Step::Left), Landing::Cell(0, 0));
-        assert_eq!(t.step((2, 2), Step::Down), Landing::Cell(2, 2));
-        assert_eq!(t.step((2, 2), Step::Right), Landing::Cell(2, 2));
-        assert_eq!(t.step((1, 1), Step::Down), Landing::Cell(2, 1));
-        assert_eq!(t.step((1, 1), Step::Right), Landing::Cell(1, 2));
+        assert_eq!(t.step((0, 0), Step::Up, false), Landing::Cell(0, 0));
+        assert_eq!(t.step((0, 0), Step::Left, false), Landing::Cell(0, 0));
+        assert_eq!(t.step((2, 2), Step::Down, false), Landing::Cell(2, 2));
+        assert_eq!(t.step((2, 2), Step::Right, false), Landing::Cell(2, 2));
+        assert_eq!(t.step((1, 1), Step::Down, false), Landing::Cell(2, 1));
+        assert_eq!(t.step((1, 1), Step::Right, false), Landing::Cell(1, 2));
     }
 
     #[test]
     fn tab_08_tab_goes_in_reading_order() {
         let t = table(2, 3);
-        assert_eq!(t.step((0, 1), Step::Next), Landing::Cell(0, 2));
-        assert_eq!(t.step((0, 2), Step::Next), Landing::Cell(1, 0));
-        assert_eq!(t.step((1, 0), Step::Previous), Landing::Cell(0, 2));
+        assert_eq!(t.step((0, 1), Step::Next, false), Landing::Cell(0, 2));
+        assert_eq!(t.step((0, 2), Step::Next, false), Landing::Cell(1, 0));
+        assert_eq!(t.step((1, 0), Step::Previous, false), Landing::Cell(0, 2));
         // Shift-Tab stops at the first cell.
-        assert_eq!(t.step((0, 0), Step::Previous), Landing::Cell(0, 0));
+        assert_eq!(t.step((0, 0), Step::Previous, false), Landing::Cell(0, 0));
     }
 
     #[test]
-    fn tab_08_tab_in_the_last_cell_follows_the_option_of_the_table() {
+    fn tab_08_ntab_14_tab_at_the_end_follows_the_option_of_the_table() {
         let mut t = table(2, 2);
-        assert_eq!(t.step((1, 1), Step::Next), Landing::AddRow);
-        t.options.last_cell_tab = LastCellTab::AddColumn;
-        assert_eq!(t.step((1, 1), Step::Next), Landing::AddColumn);
-        t.options.last_cell_tab = LastCellTab::Wrap;
-        assert_eq!(t.step((1, 1), Step::Next), Landing::Cell(0, 0));
+        let ends = |t: &Table<String>, on_sheet: bool| {
+            [(0, 1), (1, 1)].map(|from| t.step(from, Step::Next, on_sheet))
+        };
+        // Pages and Keynote go on in the next row, and add one at the end.
+        // Numbers adds a column to the row (NS-1586).
+        assert_eq!(ends(&t, false), [Landing::Cell(1, 0), Landing::AddRow]);
+        assert_eq!(ends(&t, true), [Landing::AddColumn; 2]);
+        for on_sheet in [true, false] {
+            t.options.last_cell_tab = Some(LastCellTab::AddRow);
+            assert_eq!(ends(&t, on_sheet), [Landing::Cell(1, 0), Landing::AddRow]);
+            t.options.last_cell_tab = Some(LastCellTab::AddColumn);
+            assert_eq!(ends(&t, on_sheet), [Landing::AddColumn; 2]);
+            t.options.last_cell_tab = Some(LastCellTab::Wrap);
+            let (next, first) = (Landing::Cell(1, 0), Landing::Cell(0, 0));
+            assert_eq!(ends(&t, on_sheet), [next, first]);
+        }
+    }
+
+    #[test]
+    fn ntab_14_return_in_the_last_row_adds_one() {
+        let mut t = table(4, 3);
+        assert_eq!(t.step((1, 2), Step::Below, true), Landing::Cell(2, 2));
+        assert_eq!(t.step((3, 1), Step::Below, true), Landing::AddRow);
+        t.merge(Area::between((2, 1), (3, 1)), &crate::Locale::en_us())
+            .unwrap();
+        assert_eq!(t.step((2, 1), Step::Below, true), Landing::AddRow);
     }
 
     #[test]
@@ -207,12 +250,12 @@ mod tests {
         t.merge(Area::between((1, 1), (2, 2)), &crate::Locale::en_us())
             .unwrap();
         // Into the merged cell: at its first cell, from any side.
-        assert_eq!(t.step((0, 2), Step::Down), Landing::Cell(1, 1));
-        assert_eq!(t.step((2, 0), Step::Right), Landing::Cell(1, 1));
+        assert_eq!(t.step((0, 2), Step::Down, false), Landing::Cell(1, 1));
+        assert_eq!(t.step((2, 0), Step::Right, false), Landing::Cell(1, 1));
         // Out of it: from its far edge, not from the cell in focus.
-        assert_eq!(t.step((1, 1), Step::Down), Landing::Cell(3, 1));
-        assert_eq!(t.step((1, 1), Step::Right), Landing::Cell(1, 3));
-        assert_eq!(t.step((1, 1), Step::Next), Landing::Cell(1, 3));
-        assert_eq!(t.step((1, 3), Step::Previous), Landing::Cell(1, 1));
+        assert_eq!(t.step((1, 1), Step::Down, false), Landing::Cell(3, 1));
+        assert_eq!(t.step((1, 1), Step::Right, false), Landing::Cell(1, 3));
+        assert_eq!(t.step((1, 1), Step::Next, false), Landing::Cell(1, 3));
+        assert_eq!(t.step((1, 3), Step::Previous, false), Landing::Cell(1, 1));
     }
 }

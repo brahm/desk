@@ -41,6 +41,7 @@ impl TextEditor {
                     this.show_surface_comments();
                     this.show_cell_control();
                     this.show_formula();
+                    this.suggest_values();
                 }
             });
         });

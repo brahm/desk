@@ -231,11 +231,10 @@ impl TextEditor {
                     // Of a gallery it places the image (B-124-images AC-29).
                     _ if self.place_gallery_image() => {}
                     _ if self.go_into_group() => {}
-                    // On a sheet it goes into the first cell of a table.
+                    // Of a table it selects the first cell (NS-1596, PS-0986).
                     (_, &[id])
-                        if self.is_spreadsheet()
-                            && find(&self.state.borrow().layout, id)
-                                .is_some_and(|(_, placed)| shows_cells(&placed)) =>
+                        if find(&self.state.borrow().layout, id)
+                            .is_some_and(|(_, placed)| shows_cells(&placed)) =>
                     {
                         self.select_cell(id, (0, 0));
                     }

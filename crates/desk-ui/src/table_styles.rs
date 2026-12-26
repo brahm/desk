@@ -19,8 +19,8 @@ use crate::editing::{TableStylesInfo, TextEditor};
 use crate::formatting::{EditorOf, labelled};
 use crate::i18n::{n_, tr};
 use crate::object_styles_pane::{
-    Sampled, Samples, StylePicker, head, make_button, page_dots, said_of, show_when_reached,
-    style_name, style_target,
+    PageToShow, Sampled, Samples, StylePicker, head, make_button, page_dots, said_of,
+    show_when_reached, style_name, style_target,
 };
 use crate::rows;
 
@@ -208,13 +208,7 @@ pub fn new_tables(
         show_when_reached(&pages, &page);
         pages.append(&page);
         if is_usual {
-            // Once the pages have their sizes.
-            let pages = pages.downgrade();
-            glib::idle_add_local_once(move || {
-                if let Some(pages) = pages.upgrade() {
-                    pages.scroll_to(&page, false);
-                }
-            });
+            PageToShow::new(&pages).show(page.upcast(), || {});
         }
     }
     let holder = gtk::Box::new(gtk::Orientation::Vertical, 6);

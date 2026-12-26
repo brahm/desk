@@ -29,6 +29,8 @@ mod cell_copies;
 #[cfg(test)]
 mod cell_copies_test;
 mod cell_drag;
+#[cfg(test)]
+mod cell_keys_test;
 mod cell_links;
 mod cell_rules;
 mod cell_spelling;
@@ -125,6 +127,7 @@ mod tables;
 mod text_format;
 mod threads;
 mod typing;
+mod value_suggestions;
 
 pub(crate) use clipboard::clipboard_text;
 use clipboard::{clipboard_bytes, forget_copied_text};
@@ -373,6 +376,10 @@ struct State {
     on_bar_menu: Option<Rc<dyn Fn(f64, f64)>>,
     /// The editor of formulas, once one was edited.
     formula_editor: Option<Rc<formula::FormulaEditor>>,
+    /// The list of values under the cell being typed in, once one was.
+    value_suggestions: Option<Rc<value_suggestions::ValueSuggestions>>,
+    /// Where Tab started, for the Return that ends the row.
+    tabbed: Option<tables::Tabbed>,
     /// What to call when the formula being edited changes, starts or ends.
     on_formula: Vec<Rc<dyn Fn()>>,
     /// How wide the text flows in Screen View, in points, and its Text
@@ -666,6 +673,8 @@ impl TextEditor {
                 bar_drag: None,
                 on_bar_menu: None,
                 formula_editor: None,
+                value_suggestions: None,
+                tabbed: None,
                 on_formula: Vec::new(),
                 screen: None,
                 attached: Attached {
@@ -933,6 +942,11 @@ impl TextEditor {
 
     /// Selects the whole document.
     pub fn select_all(&self) {
+        // With cells selected, those of their table (NS-1597).
+        if self.selected_cells().is_some() {
+            self.select_table_cells();
+            return;
+        }
         // Out of the text, it selects the objects (OBJ-21).
         if self.has_selected_objects() || (self.is_page_layout() && self.story().is_none()) {
             self.select_all_objects();
@@ -1276,6 +1290,8 @@ impl TextEditor {
                 state.more_cells = None;
             }
         }
+        self.forget_tabs();
+        self.suggest_values();
         self.follow_points();
         self.follow_mask();
         self.follow_placing();

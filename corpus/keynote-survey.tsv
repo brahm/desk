@@ -989,20 +989,20 @@ KS-0952	Guide: text	Add mathematical equations	-	In	KXVI-45 S113	added	C2	Insert
 KS-0953	Guide: text	Add links	-	In	KLNK-01 KLNK-02 KLNK-03 KLNK-04 KXVI-31 S202	added	C3	Popover of the link	same	test	-	B-169 AC-8 to AC-13
 KS-0954	Guide: text	Add borders and rules (lines) to separate text	-	In	KXVI-28 S090	added	C3	Layout tab > Background and Borders > Border and Sides	same	test	-	B-125-text-panes AC-13 and AC-14 (D-181)
 KS-0955	Guide: tables	Add or delete a table	-	In	KTAB-01 S122	mapped	C4	Table button; Search Commands; Delete	same	test	-	on every surface: b122_ac22_t051_s122_a_new_table_is_of_a_kind
-KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	-	planned	rule	-	-
+KS-0956	Guide: tables	Select tables, cells, rows, and columns	-	In	KTAB-05 KXVI-51 S123	added	C4	The mouse, the keys and the bars of the table	same	test	-	T074-keys-of-cells AC-1 and AC-2, with B-122-rows-columns-bars AC-8 and AC-23
 KS-0957	Guide: tables	Add or remove rows and columns; Move rows and columns; Resize rows and columns	-	In	KTAB-04 KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 to AC-11 (D-215)
 KS-0958	Guide: tables	Merge or unmerge cells	-	In	KTAB-05 S124	mapped	C4	Context menu of the cells; Table tab > Rows and Columns > Cells	same	test	-	B-122-rows-columns-bars AC-1
-KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
+KS-0959	Guide: tables	Change the look of table text	-	In	KTAB-06 S125	mapped	C4	Table tab > Table Font Size, and the Text tab	same	test	-	B-122-look-of-tables AC-14, on a page, a sheet and a slide
 KS-0960	Guide: tables	Show, hide, or edit a table title	-	In	KXVI-50 S128	added	C4	Table tab > Title and Name	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0961	Guide: tables	Change table gridlines and colors	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > the gridlines and Alternating Row Color	same	test	-	B-122-look-of-tables AC-14
 KS-0962	Guide: tables	Use table styles	-	In	KTAB-06 KMES-16 S086	mapped	C4	Table Styles in the Table tab, with the menu of the style and of each sample	same	test	-	B-122-look-of-tables AC-25 to AC-31 (D-229)
 KS-0963	Guide: tables	Resize, move, or lock a table	-	In	KTAB-06 S128	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
-KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	-	planned	rule	-	-
-KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-
+KS-0964	Guide: tables	Add and edit cell content	-	In	KTAB-05 S123 S127	mapped	C4	In the cell itself, on the slide	same	test	-	B-317-text-of-cells AC-8 to AC-12, on a page, a sheet and a slide
+KS-0965	Guide: tables	Format dates, currency, and more; Create a custom cell format	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats, on a page, a sheet and a slide
 KS-0966	Guide: tables	Highlight cells conditionally	-	In	KTAB-08 S127	mapped	C4	Cell tab > Conditional Highlighting	same	test	-	B-122-look-of-tables AC-1 to AC-9 (D-226)
 KS-0967	Guide: tables	Format tables for bidirectional text	-	In	KGNM-08 S128	mapped	C4	Table tab > Right to Left, and the direction of the text of a cell	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0968	Guide: tables	Alphabetize or sort table data	-	In	KTAB-07 S127	mapped	C4	-	planned	rule	-	-
-KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
+KS-0969	Guide: tables	Calculate values using data in table cells; Use the Formulas and Functions Help	-	In	KTAB-10 S126	mapped	C4	The formula editor, the pane of the functions and the quick formulas	same	test	-	T103-formula-editor, T104-functions-browser and T105-quick-formulas, on a page, a sheet and a slide
 KS-0970	Guide: charts	Add or delete a chart	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	-	planned	rule	-	-
 KS-0971	Guide: charts	Change a chart from one type to another	-	In	KGRF-01 S129	mapped	C5	-	planned	rule	-	-
 KS-0972	Guide: charts	Modify chart data	-	In	KGRF-01 S131	mapped	C5	-	planned	rule	-	-
@@ -1246,8 +1246,8 @@ KS-1209	Keys: Tables	Add a row above the selected cells	Option-Up Arrow	In	KTAB-
 KS-1210	Keys: Tables	Add a row below the selected cells	Option-Down Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-1211	Keys: Tables	Add a column to the right of the selected cells	Option-Right Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-1212	Keys: Tables	Add a column to the left of the selected cells	Option-Left Arrow	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
-KS-1213	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Option-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1214	Keys: Tables	Insert a column on the right of the table	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1213	Keys: Tables	Insert a row at the bottom of the table	Select a cell in the bottom row, then press Option-Return	In	KTAB-05 S123	mapped	C4	Tab in the last cell, or Alt+Down in the last row	by decision	test	-	T074-keys-of-cells AC-3. Alt+Return is Document Info in GNOME (D-214, D-233)
+KS-1214	Keys: Tables	Insert a column on the right of the table	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	Table tab > Tab in the Last Cell > Adds a Column	by decision	test	-	T074-keys-of-cells AC-3. The guide gives this key two uses (KS-1222), and Desk goes to the next row until the table says otherwise (D-238)
 KS-1215	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 KS-1216	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
 KS-1217	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
@@ -1255,17 +1255,17 @@ KS-1218	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	I
 KS-1219	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	KTAB-05 S123	mapped	C4	Shift and an arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 KS-1220	Keys: Tables	Select additional cells	Shift-click	In	KTAB-05 S123	mapped	C4	Shift+click selects the cells up to the one pressed	same	test	-	B-122-rows-columns-bars AC-23
 KS-1221	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
-KS-1222	Keys: Tables	Move the cell selection to the beginning of the next row	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1222	Keys: Tables	Move the cell selection to the beginning of the next row	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	Tab in the last column	same	test	-	T074-keys-of-cells AC-3
 KS-1223	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
-KS-1224	Keys: Tables	Select all content in a table	Cmd-A	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1225	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1226	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1224	Keys: Tables	Select all content in a table	Cmd-A	In	KTAB-05 S123	mapped	C4	Ctrl+A with a cell selected	same	test	-	T074-keys-of-cells AC-2
+KS-1225	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	KTAB-05 S123	mapped	C4	Delete	same	test	-	T079-copy-of-cells AC-16, on a page, a sheet and a slide
+KS-1226	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	KTAB-05 S123	mapped	C4	Shift+drag	same	test	-	Every object moves the same way (TAB-03)
 KS-1227	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	A drag of the selected cells	same	test	-	T079-copy-of-cells AC-14 and AC-15
 KS-1228	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	A drag of the selected cells with Alt	same	test	-	T079-copy-of-cells AC-12
 KS-1229	Keys: Tables	Copy cell style	Option-Cmd-C	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+C	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 KS-1230	Keys: Tables	Paste cell style	Option-Cmd-V	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 KS-1231	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	Desk has one command for the two (D-055)
-KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	KTAB-05 S123	mapped	C4	A click on a cell of the table selected, or a double click	same	test	-	A test on a page, a sheet and a slide
 KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
 KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	n/a	test	-	Keynote has no pop-up menus in its cells (KS-0399): a menu pasted from Desk Tables shows its value and does not open (D-225)
@@ -1273,15 +1273,15 @@ KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a
 KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1239	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	KTAB-05 S123	mapped	C4	Ctrl+Return twice	same	test	-	A test on a page, a sheet and a slide
-KS-1240	Keys: Tables	Move the selected table one point	Press an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1241	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1242	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1243	Keys: Tables	Select the next cell or, if the last cell is selected, add a new row	Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1244	Keys: Tables	Select the previous cell	Shift-Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1245	Keys: Tables	Select the cell below	Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1246	Keys: Tables	Select the cell above	Shift-Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1247	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1248	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1240	Keys: Tables	Move the selected table one point	Press an arrow key	In	KTAB-05 S123	mapped	C4	An arrow with the table selected	same	test	-	A test of the objects on a page, a sheet and a slide
+KS-1241	Keys: Tables	Move the selected table ten points	Press Shift and an arrow key	In	KTAB-05 S123	mapped	C4	Shift and an arrow with the table selected	same	test	-	A test of the objects on a page, a sheet and a slide
+KS-1242	Keys: Tables	Resize all columns in a table proportionately	Select the table, then Shift-drag a resize handle	In	KTAB-05 S123	mapped	C4	The handles of the table	same	test	-	A test cites TAB-03: the columns and the rows take the size in proportion
+KS-1243	Keys: Tables	Select the next cell or, if the last cell is selected, add a new row	Tab	In	KTAB-05 S123	mapped	C4	Tab	same	test	-	T074-keys-of-cells AC-3
+KS-1244	Keys: Tables	Select the previous cell	Shift-Tab	In	KTAB-05 S123	mapped	C4	Shift+Tab	same	test	-	T074-keys-of-cells AC-3
+KS-1245	Keys: Tables	Select the cell below	Return	In	KTAB-05 S123	mapped	C4	Down, or Return with Return Moves to Next Cell on	by decision	test	-	T074-keys-of-cells AC-6. The guide also gives Return to editing the cell (KS-1233), and Desk does that
+KS-1246	Keys: Tables	Select the cell above	Shift-Return	In	KTAB-05 S123	mapped	C4	Up, or Shift+Return	same	test	-	T074-keys-of-cells AC-4
+KS-1247	Keys: Tables	Select the cell to the left, right, up, or down	Press an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	An arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215), and the arrows stop at the edges of the table
+KS-1248	Keys: Tables	Extend the cell selection by one cell	Press Shift and an arrow key (from a selected cell)	In	KTAB-05 S123	mapped	C4	Shift and an arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215), and the arrows stop at the edges of the table
 KS-1249	Keys: Tables	Select the parent of the current selection	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return, or Esc	same	test	-	A test on a page, a sheet and a slide
 KS-1250	Keys: Tables	Insert a tab when editing text or a formula	Option-Tab	In	KTAB-05 S123	mapped	C4	Ctrl+Tab in a cell; Tab in the field of a formula goes to the next cell	moved	test	-	B-317-text-of-cells AC-10 (D-211). GNOME takes Alt+Tab
 KS-1251	Keys: Tables	Insert a line break (soft return) when editing text in a cell	Shift-Return	In	KTAB-05 S123	mapped	C4	Shift+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
@@ -1296,9 +1296,9 @@ KS-1259	Keys: Tables	Select the first populated cell in the current column	Optio
 KS-1260	Keys: Tables	Select the last populated cell in the current column	Option-Cmd-Down Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1261	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 KS-1262	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
-KS-1263	Keys: Tables	Select the table name	Shift-Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1263	Keys: Tables	Select the table name	Shift-Tab	In	KTAB-05 S123	mapped	C4	-	absent	code	B-136	With the table selected, Shift+Tab goes to the object before; no key goes to the name of the table
 KS-1264	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	KTAB-10 S126	mapped	C4	Search Commands > Paste Formula Results	by decision	test	-	T079-copy-of-cells AC-7. It has no key of its own, as Shift+Ctrl+V is Paste and Match Style in GNOME (D-055)
-KS-1265	Keys: Tables	Select the first cell in a selected table	Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1265	Keys: Tables	Select the first cell in a selected table	Return	In	KTAB-05 S123	mapped	C4	Return with the table selected	same	test	-	T074-keys-of-cells AC-1
 KS-1266	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1267	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1268	Keys: Tables	Expand the current selection to include the first populated cell in the current column	Option-Shift-Cmd-Up Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)

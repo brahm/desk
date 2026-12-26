@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 16:50+0000\n"
+"POT-Creation-Date: 2026-12-26 17:33+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Serbian (Latin)\n"
@@ -57,7 +57,7 @@ msgstr "List"
 #: crates/desk-slides/src/main.rs:61 crates/desk-tables/src/area.rs:633
 #: crates/desk-tables/src/main.rs:189 crates/desk-tables/src/main.rs:199
 #: crates/desk-ui/src/editing/sheets.rs:65
-#: crates/desk-ui/src/editing/tables.rs:458
+#: crates/desk-ui/src/editing/tables.rs:467
 #: crates/desk-ui/src/formatting.rs:503 crates/desk-ui/src/inspector.rs:126
 #: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:147
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
@@ -442,7 +442,7 @@ msgid "Move _Right"
 msgstr "P_omeri desno"
 
 #: crates/desk-tables/src/main.rs:151 crates/desk-tables/src/main.rs:159
-#: crates/desk-ui/src/commands.rs:1365 crates/desk-ui/src/commands.rs:2257
+#: crates/desk-ui/src/commands.rs:1365 crates/desk-ui/src/commands.rs:2258
 #: crates/desk-ui/src/custom_format.rs:642
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
@@ -1068,7 +1068,7 @@ msgstr "Zaglavlje"
 msgid "_Position"
 msgstr "_Položaj"
 
-#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2284
+#: crates/desk-ui/src/auto_numbers.rs:55 crates/desk-ui/src/commands.rs:2285
 msgid "_Alignment"
 msgstr "Po_ravnanje"
 
@@ -2653,7 +2653,7 @@ msgstr "Ponovi"
 msgid "Cut"
 msgstr "Iseci"
 
-#: crates/desk-ui/src/commands.rs:1073 crates/desk-ui/src/commands.rs:2253
+#: crates/desk-ui/src/commands.rs:1073 crates/desk-ui/src/commands.rs:2254
 msgid "Cu_t"
 msgstr "Ise_ci"
 
@@ -2661,7 +2661,7 @@ msgstr "Ise_ci"
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: crates/desk-ui/src/commands.rs:1076 crates/desk-ui/src/commands.rs:2254
+#: crates/desk-ui/src/commands.rs:1076 crates/desk-ui/src/commands.rs:2255
 #: crates/desk-ui/src/warnings.rs:82
 msgid "_Copy"
 msgstr "_Kopiraj"
@@ -2670,7 +2670,7 @@ msgstr "_Kopiraj"
 msgid "Paste"
 msgstr "Nalepi"
 
-#: crates/desk-ui/src/commands.rs:1079 crates/desk-ui/src/commands.rs:2255
+#: crates/desk-ui/src/commands.rs:1079 crates/desk-ui/src/commands.rs:2256
 msgid "_Paste"
 msgstr "_Nalepi"
 
@@ -2706,7 +2706,7 @@ msgstr "Premesti označene ćelije"
 msgid "Select all"
 msgstr "Izaberi sve"
 
-#: crates/desk-ui/src/commands.rs:1106 crates/desk-ui/src/commands.rs:2258
+#: crates/desk-ui/src/commands.rs:1106 crates/desk-ui/src/commands.rs:2259
 msgid "Select _All"
 msgstr "Izabe_ri sve"
 
@@ -3526,7 +3526,7 @@ msgstr "_Master slajdovi"
 msgid "Light _Table"
 msgstr "_Svetlosni sto"
 
-#: crates/desk-ui/src/commands.rs:1762 crates/desk-ui/src/commands.rs:2289
+#: crates/desk-ui/src/commands.rs:1762 crates/desk-ui/src/commands.rs:2290
 msgid "C_hart"
 msgstr "_Grafikon"
 
@@ -3742,623 +3742,627 @@ msgstr "Proširi izbor na prvu vrednost u koloni"
 msgid "Extend to the last value in the column"
 msgstr "Proširi izbor na poslednju vrednost u koloni"
 
-#: crates/desk-ui/src/commands.rs:1989
+#: crates/desk-ui/src/commands.rs:1988
+msgid "Edit the cell"
+msgstr "Uredi ćeliju"
+
+#: crates/desk-ui/src/commands.rs:1990
 msgid "Go to the first or the last value in the row or the column"
 msgstr "Idi na prvu ili poslednju vrednost u redu ili koloni"
 
-#: crates/desk-ui/src/commands.rs:2000
+#: crates/desk-ui/src/commands.rs:2001
 msgid "Extend to the first or the last value in the row or the column"
 msgstr "Proširi izbor na prvu ili poslednju vrednost u redu ili koloni"
 
-#: crates/desk-ui/src/commands.rs:2012
+#: crates/desk-ui/src/commands.rs:2013
 msgid "Insert the date in the cell"
 msgstr "Umetni datum u ćeliju"
 
-#: crates/desk-ui/src/commands.rs:2017
+#: crates/desk-ui/src/commands.rs:2018
 msgid "Insert Current Date"
 msgstr "Umetni trenutni datum"
 
-#: crates/desk-ui/src/commands.rs:2022
+#: crates/desk-ui/src/commands.rs:2023
 msgid "Insert the time in the cell"
 msgstr "Umetni vreme u ćeliju"
 
-#: crates/desk-ui/src/commands.rs:2027
+#: crates/desk-ui/src/commands.rs:2028
 msgid "Insert Current Time"
 msgstr "Umetni trenutno vreme"
 
-#: crates/desk-ui/src/commands.rs:2029
+#: crates/desk-ui/src/commands.rs:2030
 msgid "C_lear"
 msgstr "_Pražnjenje"
 
-#: crates/desk-ui/src/commands.rs:2030
+#: crates/desk-ui/src/commands.rs:2031
 msgid "Clear All"
 msgstr "Očisti sve"
 
-#: crates/desk-ui/src/commands.rs:2032
+#: crates/desk-ui/src/commands.rs:2033
 msgid "Sort _Ascending"
 msgstr "P_oređaj rastuće"
 
-#: crates/desk-ui/src/commands.rs:2033
+#: crates/desk-ui/src/commands.rs:2034
 msgid "Sort _Descending"
 msgstr "Por_eđaj opadajuće"
 
-#: crates/desk-ui/src/commands.rs:2036
+#: crates/desk-ui/src/commands.rs:2037
 msgid "Merge the cells"
 msgstr "Spoji ćelije"
 
-#: crates/desk-ui/src/commands.rs:2041
+#: crates/desk-ui/src/commands.rs:2042
 msgid "_Merge Cells"
 msgstr "_Spoji ćelije"
 
-#: crates/desk-ui/src/commands.rs:2045
+#: crates/desk-ui/src/commands.rs:2046
 msgid "Unmerge the cells"
 msgstr "Razdvoji ćelije"
 
-#: crates/desk-ui/src/commands.rs:2050 crates/desk-ui/src/table_pane.rs:195
+#: crates/desk-ui/src/commands.rs:2051 crates/desk-ui/src/table_pane.rs:195
 #: crates/desk-ui/src/undo_names.rs:183
 msgid "Unmerge Cells"
 msgstr "Razdvajanje ćelija"
 
-#: crates/desk-ui/src/commands.rs:2052
+#: crates/desk-ui/src/commands.rs:2053
 msgid "_Sum"
 msgstr "_Zbir"
 
-#: crates/desk-ui/src/commands.rs:2053
+#: crates/desk-ui/src/commands.rs:2054
 msgid "_Average"
 msgstr "Pr_osek"
 
-#: crates/desk-ui/src/commands.rs:2054
+#: crates/desk-ui/src/commands.rs:2055
 msgid "_Minimum"
 msgstr "M_inimum"
 
-#: crates/desk-ui/src/commands.rs:2055
+#: crates/desk-ui/src/commands.rs:2056
 msgid "Ma_ximum"
 msgstr "_Maksimum"
 
-#: crates/desk-ui/src/commands.rs:2056
+#: crates/desk-ui/src/commands.rs:2057
 msgid "_Count"
 msgstr "_Prebrojavanje"
 
-#: crates/desk-ui/src/commands.rs:2057
+#: crates/desk-ui/src/commands.rs:2058
 msgid "_Product"
 msgstr "P_roizvod"
 
-#: crates/desk-ui/src/commands.rs:2058
+#: crates/desk-ui/src/commands.rs:2059
 msgid "_New Formula"
 msgstr "_Nova formula"
 
-#: crates/desk-ui/src/commands.rs:2059
+#: crates/desk-ui/src/commands.rs:2060
 msgid "Show Formula Message"
 msgstr "Prikaži poruku formule"
 
-#: crates/desk-ui/src/commands.rs:2060
+#: crates/desk-ui/src/commands.rs:2061
 msgid "Split into Rows"
 msgstr "Podeli na redove"
 
-#: crates/desk-ui/src/commands.rs:2061
+#: crates/desk-ui/src/commands.rs:2062
 msgid "Split into Columns"
 msgstr "Podeli na kolone"
 
-#: crates/desk-ui/src/commands.rs:2064
+#: crates/desk-ui/src/commands.rs:2065
 msgid "Autofill with the arrows"
 msgstr "Samopopuni strelicama"
 
-#: crates/desk-ui/src/commands.rs:2069
+#: crates/desk-ui/src/commands.rs:2070
 msgid "Autofill _With the Arrows"
 msgstr "_Samopopuni strelicama"
 
-#: crates/desk-ui/src/commands.rs:2071
+#: crates/desk-ui/src/commands.rs:2072
 msgid "Autofill _Right"
 msgstr "_Popuni nadesno"
 
-#: crates/desk-ui/src/commands.rs:2072
+#: crates/desk-ui/src/commands.rs:2073
 msgid "Autofill _Left"
 msgstr "Popuni na_levo"
 
-#: crates/desk-ui/src/commands.rs:2073
+#: crates/desk-ui/src/commands.rs:2074
 msgid "Autofill _Down"
 msgstr "Popuni na_dole"
 
-#: crates/desk-ui/src/commands.rs:2074
+#: crates/desk-ui/src/commands.rs:2075
 msgid "Autofill _Up"
 msgstr "Popuni na_gore"
 
-#: crates/desk-ui/src/commands.rs:2077
+#: crates/desk-ui/src/commands.rs:2078
 msgid "Fill the cells from the row above"
 msgstr "Popuni ćelije iz reda iznad"
 
-#: crates/desk-ui/src/commands.rs:2082
+#: crates/desk-ui/src/commands.rs:2083
 msgid "Autofill from Row _Above"
 msgstr "Popuni iz _reda iznad"
 
-#: crates/desk-ui/src/commands.rs:2086
+#: crates/desk-ui/src/commands.rs:2087
 msgid "Fill the cells from the column before"
 msgstr "Popuni ćelije iz prethodne kolone"
 
-#: crates/desk-ui/src/commands.rs:2091
+#: crates/desk-ui/src/commands.rs:2092
 msgid "Autofill from Column _Before"
 msgstr "Popuni iz prethodne _kolone"
 
-#: crates/desk-ui/src/commands.rs:2093 crates/desk-ui/src/undo_names.rs:134
+#: crates/desk-ui/src/commands.rs:2094 crates/desk-ui/src/undo_names.rs:134
 msgid "Break Apart"
 msgstr "Rastavljanje"
 
-#: crates/desk-ui/src/commands.rs:2094
+#: crates/desk-ui/src/commands.rs:2095
 msgid "Save to My Shapes…"
 msgstr "Sačuvaj u Moje oblike…"
 
-#: crates/desk-ui/src/commands.rs:2095
+#: crates/desk-ui/src/commands.rs:2096
 msgid "Move to Section _Master"
 msgstr "Preme_sti na master odeljka"
 
-#: crates/desk-ui/src/commands.rs:2097
+#: crates/desk-ui/src/commands.rs:2098
 msgid "Move Object to Section Layout"
 msgstr "Premesti objekat u raspored odeljka"
 
-#: crates/desk-ui/src/commands.rs:2099
+#: crates/desk-ui/src/commands.rs:2100
 msgid "Move to _Page"
 msgstr "Pr_emesti na stranu"
 
-#: crates/desk-ui/src/commands.rs:2102
+#: crates/desk-ui/src/commands.rs:2103
 msgid "Make Background Objects _Selectable"
 msgstr "Omogući _biranje pozadinskih objekata"
 
-#: crates/desk-ui/src/commands.rs:2107
+#: crates/desk-ui/src/commands.rs:2108
 msgid "Make Master _Objects Selectable"
 msgstr "Omogući bira_nje master objekata"
 
-#: crates/desk-ui/src/commands.rs:2110
+#: crates/desk-ui/src/commands.rs:2111
 msgid "Make Layout Objects Selectable"
 msgstr "Omogući izbor objekata rasporeda"
 
-#: crates/desk-ui/src/commands.rs:2112 crates/desk-ui/src/review_bar.rs:81
+#: crates/desk-ui/src/commands.rs:2113 crates/desk-ui/src/review_bar.rs:81
 msgid "_Highlight"
 msgstr "_Istakni"
 
-#: crates/desk-ui/src/commands.rs:2113
+#: crates/desk-ui/src/commands.rs:2114
 msgid "_Remove Highlights and Comments"
 msgstr "Ukloni isticanja i _komentare"
 
-#: crates/desk-ui/src/commands.rs:2115
+#: crates/desk-ui/src/commands.rs:2116
 msgid "_Show Comments"
 msgstr "_Prikaži komentare"
 
-#: crates/desk-ui/src/commands.rs:2116
+#: crates/desk-ui/src/commands.rs:2117
 msgid "Delete _Page…"
 msgstr "_Obriši stranu…"
 
-#: crates/desk-ui/src/commands.rs:2117
+#: crates/desk-ui/src/commands.rs:2118
 msgid "No Guesses Found"
 msgstr "Nema nagađanja"
 
-#: crates/desk-ui/src/commands.rs:2118
+#: crates/desk-ui/src/commands.rs:2119
 msgid "_Automatically Update on Open"
 msgstr "_Samostalno ažuriraj pri otvaranju"
 
-#: crates/desk-ui/src/commands.rs:2119
+#: crates/desk-ui/src/commands.rs:2120
 msgid "Show _Directory Path"
 msgstr "Prika_ži putanju fascikle"
 
-#: crates/desk-ui/src/commands.rs:2122
+#: crates/desk-ui/src/commands.rs:2123
 msgid "Always Show File_name Extension"
 msgstr "Uvek prikaži na_stavak naziva datoteke"
 
-#: crates/desk-ui/src/commands.rs:2124
+#: crates/desk-ui/src/commands.rs:2125
 msgid "Use as _Sender Field"
 msgstr "Kori_sti kao polje pošiljaoca"
 
-#: crates/desk-ui/src/commands.rs:2125
+#: crates/desk-ui/src/commands.rs:2126
 msgid "Fill With _My Card"
 msgstr "Popun_i mojom karticom"
 
-#: crates/desk-ui/src/commands.rs:2126
+#: crates/desk-ui/src/commands.rs:2127
 msgid "Single _Line Address"
 msgstr "_Adresa u jednom redu"
 
-#: crates/desk-ui/src/commands.rs:2127
+#: crates/desk-ui/src/commands.rs:2128
 msgid "_Fonts…"
 msgstr "_Fontovi…"
 
-#: crates/desk-ui/src/commands.rs:2128
+#: crates/desk-ui/src/commands.rs:2129
 msgid "P_honetic Guide…"
 msgstr "Fonetski _vodič…"
 
-#: crates/desk-ui/src/commands.rs:2129
+#: crates/desk-ui/src/commands.rs:2130
 #: crates/desk-ui/src/phonetic_popover.rs:67
 msgid "_Remove Phonetic Guide"
 msgstr "_Ukloni fonetski vodič"
 
-#: crates/desk-ui/src/commands.rs:2130 crates/desk-ui/src/review_bar.rs:88
+#: crates/desk-ui/src/commands.rs:2131 crates/desk-ui/src/review_bar.rs:88
 msgid "_Track Changes"
 msgstr "Pr_ati izmene"
 
-#: crates/desk-ui/src/commands.rs:2131
+#: crates/desk-ui/src/commands.rs:2132
 msgid "Acc_ept Change"
 msgstr "Prihvati izmen_u"
 
-#: crates/desk-ui/src/commands.rs:2134
+#: crates/desk-ui/src/commands.rs:2135
 msgid "Re_ject Change"
 msgstr "O_dbij izmenu"
 
-#: crates/desk-ui/src/commands.rs:2137 crates/desk-ui/src/window.rs:5414
+#: crates/desk-ui/src/commands.rs:2138 crates/desk-ui/src/window.rs:5414
 msgid "_Accept All Changes"
 msgstr "Pri_hvati sve izmene"
 
-#: crates/desk-ui/src/commands.rs:2138 crates/desk-ui/src/window.rs:5413
+#: crates/desk-ui/src/commands.rs:2139 crates/desk-ui/src/window.rs:5413
 msgid "_Reject All Changes"
 msgstr "Odbi_j sve izmene"
 
-#: crates/desk-ui/src/commands.rs:2139
+#: crates/desk-ui/src/commands.rs:2140
 msgid "_Save a Copy as Final…"
 msgstr "_Sačuvaj primerak kao konačan…"
 
-#: crates/desk-ui/src/commands.rs:2140
+#: crates/desk-ui/src/commands.rs:2141
 msgid "Convert _Quotes"
 msgstr "Pretvori _navodnike"
 
-#: crates/desk-ui/src/commands.rs:2141
+#: crates/desk-ui/src/commands.rs:2142
 msgid "Make _Upper Case"
 msgstr "Pretvori u velika _slova"
 
-#: crates/desk-ui/src/commands.rs:2142
+#: crates/desk-ui/src/commands.rs:2143
 msgid "Make _Lower Case"
 msgstr "Pretvori _u mala slova"
 
-#: crates/desk-ui/src/commands.rs:2143
+#: crates/desk-ui/src/commands.rs:2144
 msgid "_Capitalize"
 msgstr "_Veliko početno slovo"
 
-#: crates/desk-ui/src/commands.rs:2145
+#: crates/desk-ui/src/commands.rs:2146
 msgid "_Rotate to Horizontal"
 msgstr "_Okreni vodoravno"
 
-#: crates/desk-ui/src/commands.rs:2146
+#: crates/desk-ui/src/commands.rs:2147
 msgid "Make Characters _Full Width"
 msgstr "_Pretvori znakove u punu širinu"
 
-#: crates/desk-ui/src/commands.rs:2147
+#: crates/desk-ui/src/commands.rs:2148
 msgid "Make Characters _Half Width"
 msgstr "Pretvori _znakove u pola širine"
 
-#: crates/desk-ui/src/commands.rs:2148
+#: crates/desk-ui/src/commands.rs:2149
 msgid "Use _None"
 msgstr "_Ne koristi ništa"
 
-#: crates/desk-ui/src/commands.rs:2149
+#: crates/desk-ui/src/commands.rs:2150
 msgid "No character spacing"
 msgstr "Bez razmaka znakova"
 
-#: crates/desk-ui/src/commands.rs:2151
+#: crates/desk-ui/src/commands.rs:2152
 msgid "Use _Default"
 msgstr "_Koristi podrazumevano"
 
-#: crates/desk-ui/src/commands.rs:2152
+#: crates/desk-ui/src/commands.rs:2153
 msgid "Default baseline"
 msgstr "Podrazumevana osnovna linija"
 
-#: crates/desk-ui/src/commands.rs:2154
+#: crates/desk-ui/src/commands.rs:2155
 msgid "_Raise"
 msgstr "_Podigni"
 
-#: crates/desk-ui/src/commands.rs:2155
+#: crates/desk-ui/src/commands.rs:2156
 msgid "Raise the text"
 msgstr "Podigni tekst"
 
-#: crates/desk-ui/src/commands.rs:2157
+#: crates/desk-ui/src/commands.rs:2158
 msgid "_Lower"
 msgstr "_Spusti"
 
-#: crates/desk-ui/src/commands.rs:2158
+#: crates/desk-ui/src/commands.rs:2159
 msgid "Lower the text"
 msgstr "Spusti tekst"
 
-#: crates/desk-ui/src/commands.rs:2162
+#: crates/desk-ui/src/commands.rs:2163
 msgid "Check Spelling While _Typing"
 msgstr "P_roveravaj pravopis tokom kucanja"
 
-#: crates/desk-ui/src/commands.rs:2166
+#: crates/desk-ui/src/commands.rs:2167
 msgid "Check _Grammar While Typing"
 msgstr "Proveravaj _gramatiku tokom kucanja"
 
-#: crates/desk-ui/src/commands.rs:2170
+#: crates/desk-ui/src/commands.rs:2171
 msgid "Look Up in _Dictionary and Thesaurus"
 msgstr "Potraži _u rečniku i tezaurusu"
 
-#: crates/desk-ui/src/commands.rs:2172
+#: crates/desk-ui/src/commands.rs:2173
 msgid "Search the _Web"
 msgstr "Pretraži _veb"
 
-#: crates/desk-ui/src/commands.rs:2173
+#: crates/desk-ui/src/commands.rs:2174
 msgid "Search in Wi_kipedia"
 msgstr "P_retraži Vikipediju"
 
-#: crates/desk-ui/src/commands.rs:2174
+#: crates/desk-ui/src/commands.rs:2175
 msgid "Show _Statistics"
 msgstr "Pri_kaži statistiku"
 
-#: crates/desk-ui/src/commands.rs:2175
+#: crates/desk-ui/src/commands.rs:2176
 msgid "_Strikethrough"
 msgstr "_Precrtano"
 
-#: crates/desk-ui/src/commands.rs:2176
+#: crates/desk-ui/src/commands.rs:2177
 msgid "_Right to Left"
 msgstr "_Zdesna nalevo"
 
-#: crates/desk-ui/src/commands.rs:2177
+#: crates/desk-ui/src/commands.rs:2178
 msgid "Re_verse Column Order"
 msgstr "_Obrni redosled kolona"
 
-#: crates/desk-ui/src/commands.rs:2178
+#: crates/desk-ui/src/commands.rs:2179
 msgid "_Decrease Indent"
 msgstr "S_manji uvlačenje"
 
-#: crates/desk-ui/src/commands.rs:2179
+#: crates/desk-ui/src/commands.rs:2180
 msgid "Decrease Indent Level"
 msgstr "Smanji nivo uvlačenja"
 
-#: crates/desk-ui/src/commands.rs:2181
+#: crates/desk-ui/src/commands.rs:2182
 msgid "_Increase Indent"
 msgstr "Pove_ćaj uvlačenje"
 
-#: crates/desk-ui/src/commands.rs:2182
+#: crates/desk-ui/src/commands.rs:2183
 msgid "Increase Indent Level"
 msgstr "Povećaj nivo uvlačenja"
 
-#: crates/desk-ui/src/commands.rs:2184
+#: crates/desk-ui/src/commands.rs:2185
 msgid "_Instant Alpha"
 msgstr "Tren_utna providnost"
 
-#: crates/desk-ui/src/commands.rs:2185
+#: crates/desk-ui/src/commands.rs:2186
 msgid "Restore _Colors"
 msgstr "Vrati bo_je"
 
-#: crates/desk-ui/src/commands.rs:2186
+#: crates/desk-ui/src/commands.rs:2187
 msgid "Reapply _Defaults to Selection"
 msgstr "Ponovo primeni podrazumevano _na izbor"
 
-#: crates/desk-ui/src/commands.rs:2189
+#: crates/desk-ui/src/commands.rs:2190
 msgid "Set as Default _Text Box Appearance"
 msgstr "Postavi kao podrazumevani _izgled okvira za tekst"
 
-#: crates/desk-ui/src/commands.rs:2192
+#: crates/desk-ui/src/commands.rs:2193
 msgid "Show Co_nnection Lines"
 msgstr "_Prikaži linije veza"
 
-#: crates/desk-ui/src/commands.rs:2193
+#: crates/desk-ui/src/commands.rs:2194
 msgid "_First Slide"
 msgstr "Prvi sla_jd"
 
-#: crates/desk-ui/src/commands.rs:2194
+#: crates/desk-ui/src/commands.rs:2195
 msgid "_Last Slide"
 msgstr "_Poslednji slajd"
 
-#: crates/desk-ui/src/commands.rs:2195
+#: crates/desk-ui/src/commands.rs:2196
 msgid "_First Page"
 msgstr "Prva stra_na"
 
-#: crates/desk-ui/src/commands.rs:2198
+#: crates/desk-ui/src/commands.rs:2199
 msgid "_Last Page"
 msgstr "Poslednja st_rana"
 
-#: crates/desk-ui/src/commands.rs:2201
+#: crates/desk-ui/src/commands.rs:2202
 msgid "Zoom to Fit _Content"
 msgstr "_Uklopi sadržaj"
 
-#: crates/desk-ui/src/commands.rs:2202
+#: crates/desk-ui/src/commands.rs:2203
 msgid "_Auto-Center"
 msgstr "_Samostalno centriraj"
 
-#: crates/desk-ui/src/commands.rs:2205
+#: crates/desk-ui/src/commands.rs:2206
 msgid "_Update Style from Selection"
 msgstr "_Ažuriraj stil prema izboru"
 
-#: crates/desk-ui/src/commands.rs:2207 crates/desk-ui/src/commands.rs:2278
+#: crates/desk-ui/src/commands.rs:2208 crates/desk-ui/src/commands.rs:2279
 msgid "_New Style from Selection"
 msgstr "_Novi stil iz izbora"
 
-#: crates/desk-ui/src/commands.rs:2208
+#: crates/desk-ui/src/commands.rs:2209
 msgid "Define as _Default Style"
 msgstr "_Odredi kao podrazumevani stil"
 
-#: crates/desk-ui/src/commands.rs:2209 crates/desk-ui/src/commands.rs:2234
-#: crates/desk-ui/src/commands.rs:2251
+#: crates/desk-ui/src/commands.rs:2210 crates/desk-ui/src/commands.rs:2235
+#: crates/desk-ui/src/commands.rs:2252
 #: crates/desk-ui/src/object_styles_pane.rs:452
 #: crates/desk-ui/src/table_styles.rs:295
 msgid "_Rename Style…"
 msgstr "P_reimenuj stil…"
 
-#: crates/desk-ui/src/commands.rs:2210 crates/desk-ui/src/commands.rs:2235
+#: crates/desk-ui/src/commands.rs:2211 crates/desk-ui/src/commands.rs:2236
 #: crates/desk-ui/src/object_styles_pane.rs:453
 #: crates/desk-ui/src/table_styles.rs:296
 msgid "De_lete Style"
 msgstr "Obriši _stil"
 
-#: crates/desk-ui/src/commands.rs:2211
+#: crates/desk-ui/src/commands.rs:2212
 msgid "Copy Table Style"
 msgstr "Kopiraj stil tabele"
 
-#: crates/desk-ui/src/commands.rs:2212 crates/desk-ui/src/undo_names.rs:65
+#: crates/desk-ui/src/commands.rs:2213 crates/desk-ui/src/undo_names.rs:65
 msgid "Paste Table Style"
 msgstr "Nalepi stil tabele"
 
-#: crates/desk-ui/src/commands.rs:2213 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/commands.rs:2214 crates/desk-ui/src/undo_names.rs:39
 msgid "Create Table Style"
 msgstr "Napravi stil tabele"
 
-#: crates/desk-ui/src/commands.rs:2216 crates/desk-ui/src/undo_names.rs:82
+#: crates/desk-ui/src/commands.rs:2217 crates/desk-ui/src/undo_names.rs:82
 msgid "Reapply Table Style to Selection"
 msgstr "Ponovo primeni stil tabele na izbor"
 
-#: crates/desk-ui/src/commands.rs:2221 crates/desk-ui/src/table_styles.rs:291
+#: crates/desk-ui/src/commands.rs:2222 crates/desk-ui/src/table_styles.rs:291
 msgid "Clear _Overrides and Apply Style"
 msgstr "Očisti _izmene i primeni stil"
 
-#: crates/desk-ui/src/commands.rs:2226
+#: crates/desk-ui/src/commands.rs:2227
 #: crates/desk-ui/src/object_styles_pane.rs:446
 #: crates/desk-ui/src/table_styles.rs:292
 msgid "Re_define Style from Selection"
 msgstr "Ponovo _odredi stil prema izboru"
 
-#: crates/desk-ui/src/commands.rs:2231
+#: crates/desk-ui/src/commands.rs:2232
 #: crates/desk-ui/src/object_styles_pane.rs:450
 #: crates/desk-ui/src/table_styles.rs:293
 msgid "Create Style from _Image…"
 msgstr "_Napravi stil od slike…"
 
-#: crates/desk-ui/src/commands.rs:2238
+#: crates/desk-ui/src/commands.rs:2239
 msgid "New _Paragraph Style from Selection…"
 msgstr "_Novi stil pasusa iz izbora…"
 
-#: crates/desk-ui/src/commands.rs:2242
+#: crates/desk-ui/src/commands.rs:2243
 msgid "New _Character Style from Selection…"
 msgstr "Novi stil _znakova iz izbora…"
 
-#: crates/desk-ui/src/commands.rs:2244
+#: crates/desk-ui/src/commands.rs:2245
 msgid "New _List Style from Selection…"
 msgstr "Novi _stil spiska iz izbora…"
 
-#: crates/desk-ui/src/commands.rs:2245
+#: crates/desk-ui/src/commands.rs:2246
 msgid "Show Only Styles in _Use"
 msgstr "_Prikaži samo korišćene stilove"
 
-#: crates/desk-ui/src/commands.rs:2246
+#: crates/desk-ui/src/commands.rs:2247
 msgid "Re_define from Selection"
 msgstr "_Ponovo odredi prema izboru"
 
-#: crates/desk-ui/src/commands.rs:2247
+#: crates/desk-ui/src/commands.rs:2248
 msgid "Clear O_verride"
 msgstr "_Ukloni izmene"
 
-#: crates/desk-ui/src/commands.rs:2248
+#: crates/desk-ui/src/commands.rs:2249
 msgid "_Select All Uses"
 msgstr "_Izaberi sva korišćenja"
 
-#: crates/desk-ui/src/commands.rs:2249
+#: crates/desk-ui/src/commands.rs:2250
 msgid "Re_place All Uses…"
 msgstr "_Zameni sva korišćenja…"
 
-#: crates/desk-ui/src/commands.rs:2250
+#: crates/desk-ui/src/commands.rs:2251
 msgid "_Following Paragraph Style…"
 msgstr "_Stil sledećeg pasusa…"
 
-#: crates/desk-ui/src/commands.rs:2252
+#: crates/desk-ui/src/commands.rs:2253
 msgid "_Delete Style…"
 msgstr "_Obriši stil…"
 
-#: crates/desk-ui/src/commands.rs:2256
+#: crates/desk-ui/src/commands.rs:2257
 msgid "D_uplicate"
 msgstr "_Udvostruči"
 
-#: crates/desk-ui/src/commands.rs:2259
+#: crates/desk-ui/src/commands.rs:2260
 msgid "_One Page"
 msgstr "_Jedna strana"
 
-#: crates/desk-ui/src/commands.rs:2260
+#: crates/desk-ui/src/commands.rs:2261
 msgid "_Two Pages"
 msgstr "_Dve strane"
 
-#: crates/desk-ui/src/commands.rs:2261
+#: crates/desk-ui/src/commands.rs:2262
 msgid "Unite Shapes"
 msgstr "Spoji oblike"
 
-#: crates/desk-ui/src/commands.rs:2262
+#: crates/desk-ui/src/commands.rs:2263
 msgid "Intersect Shapes"
 msgstr "Preseci oblike"
 
-#: crates/desk-ui/src/commands.rs:2263
+#: crates/desk-ui/src/commands.rs:2264
 msgid "Subtract Shapes"
 msgstr "Oduzmi oblike"
 
-#: crates/desk-ui/src/commands.rs:2264
+#: crates/desk-ui/src/commands.rs:2265
 msgid "Exclude Shapes"
 msgstr "Isključi oblike"
 
-#: crates/desk-ui/src/commands.rs:2265
+#: crates/desk-ui/src/commands.rs:2266
 msgid "_Ignore Spelling"
 msgstr "_Zanemari pravopis"
 
-#: crates/desk-ui/src/commands.rs:2266
+#: crates/desk-ui/src/commands.rs:2267
 msgid "_Learn Spelling"
 msgstr "Nau_či pravopis"
 
-#: crates/desk-ui/src/commands.rs:2267
+#: crates/desk-ui/src/commands.rs:2268
 msgid "Never _Hyphenate"
 msgstr "Nikad ne rasta_vljaj"
 
-#: crates/desk-ui/src/commands.rs:2268
+#: crates/desk-ui/src/commands.rs:2269
 msgid "Allow _Hyphenation"
 msgstr "Dozvoli _rastavljanje"
 
-#: crates/desk-ui/src/commands.rs:2269
+#: crates/desk-ui/src/commands.rs:2270
 msgid "Set Pass_word…"
 msgstr "Postavi _lozinku…"
 
-#: crates/desk-ui/src/commands.rs:2270
+#: crates/desk-ui/src/commands.rs:2271
 msgid "Change Pass_word…"
 msgstr "Promeni _lozinku…"
 
-#: crates/desk-ui/src/commands.rs:2271
+#: crates/desk-ui/src/commands.rs:2272
 msgid "Page _Templates…"
 msgstr "Ša_bloni strana…"
 
-#: crates/desk-ui/src/commands.rs:2272
+#: crates/desk-ui/src/commands.rs:2273
 msgid "_Reapply Page Template"
 msgstr "_Ponovo primeni šablon strane"
 
-#: crates/desk-ui/src/commands.rs:2275
+#: crates/desk-ui/src/commands.rs:2276
 msgid "_Mail Merge…"
 msgstr "_Objedinjavanje pošte…"
 
-#: crates/desk-ui/src/commands.rs:2280
+#: crates/desk-ui/src/commands.rs:2281
 msgid "_About {app}"
 msgstr "O pro_gramu {app}"
 
-#: crates/desk-ui/src/commands.rs:2283
+#: crates/desk-ui/src/commands.rs:2284
 msgid "_Zoom"
 msgstr "Uveli_čanje"
 
-#: crates/desk-ui/src/commands.rs:2285
+#: crates/desk-ui/src/commands.rs:2286
 msgid "_Align Objects"
 msgstr "_Poravnaj objekte"
 
-#: crates/desk-ui/src/commands.rs:2286
+#: crates/desk-ui/src/commands.rs:2287
 msgid "Mask with S_hape"
 msgstr "Maski_raj oblikom"
 
-#: crates/desk-ui/src/commands.rs:2287
+#: crates/desk-ui/src/commands.rs:2288
 msgid "_Author Color"
 msgstr "Boja _autora"
 
-#: crates/desk-ui/src/commands.rs:2288
+#: crates/desk-ui/src/commands.rs:2289
 msgid "Change _Markup"
 msgstr "Oznake iz_mena"
 
-#: crates/desk-ui/src/commands.rs:2290
+#: crates/desk-ui/src/commands.rs:2291
 msgid "S_hape"
 msgstr "O_blik"
 
-#: crates/desk-ui/src/commands.rs:2291
+#: crates/desk-ui/src/commands.rs:2292
 msgid "_Table of Contents"
 msgstr "_Sadržaj"
 
-#: crates/desk-ui/src/commands.rs:2294
+#: crates/desk-ui/src/commands.rs:2295
 msgid "Previous or Next Place"
 msgstr "Prethodno ili sledeće mesto"
 
-#: crates/desk-ui/src/commands.rs:2297
+#: crates/desk-ui/src/commands.rs:2298
 msgid "Navigate _By"
 msgstr "Kretanje _po"
 
-#: crates/desk-ui/src/commands.rs:2298
+#: crates/desk-ui/src/commands.rs:2299
 #: crates/desk-ui/src/document_controls.rs:427
 msgid "Word Count"
 msgstr "Broj reči"
 
-#: crates/desk-ui/src/commands.rs:2299
+#: crates/desk-ui/src/commands.rs:2300
 msgid "_Wrap"
 msgstr "_Obavijanje"
 
-#: crates/desk-ui/src/commands.rs:2300
+#: crates/desk-ui/src/commands.rs:2301
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
@@ -4366,65 +4370,65 @@ msgstr "_Obavijanje"
 msgid "Paragraph Style"
 msgstr "Stil pasusa"
 
-#: crates/desk-ui/src/commands.rs:2301
+#: crates/desk-ui/src/commands.rs:2302
 msgid "C_haracter Style"
 msgstr "Sti_l znakova"
 
-#: crates/desk-ui/src/commands.rs:2302
+#: crates/desk-ui/src/commands.rs:2303
 msgid "L_ist"
 msgstr "_Spisak"
 
-#: crates/desk-ui/src/commands.rs:2303
+#: crates/desk-ui/src/commands.rs:2304
 msgid "_Line Spacing"
 msgstr "Pror_ed"
 
-#: crates/desk-ui/src/commands.rs:2304
+#: crates/desk-ui/src/commands.rs:2305
 msgid "Col_umns"
 msgstr "Kolo_ne"
 
-#: crates/desk-ui/src/commands.rs:2305 crates/desk-ui/src/spelling_page.rs:56
+#: crates/desk-ui/src/commands.rs:2306 crates/desk-ui/src/spelling_page.rs:56
 msgid "Guesses"
 msgstr "Nagađanja"
 
-#: crates/desk-ui/src/commands.rs:2306
+#: crates/desk-ui/src/commands.rs:2307
 msgid "Number _Format"
 msgstr "_Format broja"
 
-#: crates/desk-ui/src/commands.rs:2307
+#: crates/desk-ui/src/commands.rs:2308
 msgid "Date and Time _Format"
 msgstr "_Format datuma i vremena"
 
-#: crates/desk-ui/src/commands.rs:2308
+#: crates/desk-ui/src/commands.rs:2309
 msgid "Change _Field"
 msgstr "Pro_meni polje"
 
-#: crates/desk-ui/src/commands.rs:2309
+#: crates/desk-ui/src/commands.rs:2310
 msgid "_Sender Field"
 msgstr "_Polje pošiljaoca"
 
-#: crates/desk-ui/src/commands.rs:2310
+#: crates/desk-ui/src/commands.rs:2311
 msgid "_Mail Merge Field"
 msgstr "_Polje objedinjavanja pošte"
 
-#: crates/desk-ui/src/commands.rs:2311 crates/desk-ui/src/mail_merge.rs:255
+#: crates/desk-ui/src/commands.rs:2312 crates/desk-ui/src/mail_merge.rs:255
 #: crates/desk-ui/src/undo_names.rs:165
 msgid "Populate With"
 msgstr "Popuni iz"
 
-#: crates/desk-ui/src/commands.rs:2312
+#: crates/desk-ui/src/commands.rs:2313
 msgid "_Shortcut"
 msgstr "Pr_ečica"
 
-#: crates/desk-ui/src/commands.rs:2460 crates/desk-ui/src/window.rs:6091
+#: crates/desk-ui/src/commands.rs:2461 crates/desk-ui/src/window.rs:6091
 #: crates/desk-ui/src/writing_tools.rs:85
 msgid "Pages"
 msgstr "Strane"
 
-#: crates/desk-ui/src/commands.rs:2461
+#: crates/desk-ui/src/commands.rs:2462
 msgid "Sheets and Tables"
 msgstr "Listovi i tabele"
 
-#: crates/desk-ui/src/commands.rs:2462
+#: crates/desk-ui/src/commands.rs:2463
 msgid "Slides"
 msgstr "Slajdovi"
 
@@ -5367,16 +5371,16 @@ msgstr "Samopopunjavanje: izaberite ćelije strelicama i pritisnite Enter"
 msgid "Table Style {number}"
 msgstr "Stil tabele {number}"
 
-#: crates/desk-ui/src/editing/tables.rs:536
+#: crates/desk-ui/src/editing/tables.rs:545
 msgid "Region"
 msgstr "Područje"
 
-#: crates/desk-ui/src/editing/tables.rs:902
+#: crates/desk-ui/src/editing/tables.rs:911
 #, c-format
 msgid "%d cells selected"
 msgstr "Izabrano ćelija: %d"
 
-#: crates/desk-ui/src/editing/tables.rs:918
+#: crates/desk-ui/src/editing/tables.rs:927
 #, c-format
 msgid "%d objects selected"
 msgstr "Izabrano objekata: %d"
@@ -5384,6 +5388,10 @@ msgstr "Izabrano objekata: %d"
 #: crates/desk-ui/src/editing/threads.rs:384
 msgid "Thread {number}"
 msgstr "Lanac {number}"
+
+#: crates/desk-ui/src/editing/value_suggestions.rs:122
+msgid "Values of the Column"
+msgstr "Vrednosti kolone"
 
 #: crates/desk-ui/src/effects.rs:87
 msgid "Dot Below"
