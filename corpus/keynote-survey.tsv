@@ -119,7 +119,7 @@ KS-0082	Edit	Start Dictation…	-	Out	S077	-	-	-	out	rule	-	-
 KS-0083	Edit	Emoji & Symbols	Globe	In	KTXT-12 S076	mapped	C3	Insert > Special Characters… (Ctrl+.)	same	test	-	B-169 AC-28
 KS-0084	Insert	Line Break	-	In	KTXT-12 S063	mapped	C3	Shift+Return, listed in Keyboard Shortcuts	same	test	-	B-169 AC-27
 KS-0085	Insert	Column Break	-	In	KVMI-05 S094	mapped	C3	Search Commands > Column Break	moved	test	-	B-125-text-panes AC-22; the mockup of the Insert menu does not draw it. Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	The Table button and Insert > Table put one kind of table	planned	rule	-	-
+KS-0086	Insert	Table > Headers, Basic, Plain, Sums	-	In	KTAB-01 S122	mapped	C4	Search Commands > Table With Headers, Basic Table, Plain Table and Table With Sums	moved	test	-	B-122-rows-columns-bars AC-22
 KS-0087	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	KGRF-01 KXVI-52 KXVI-53 S129 S130	added	C5	The Chart button opens six chart styles	planned	rule	-	-
 KS-0088	Insert	Text	-	In	KTXT-05 S087	mapped	C3	The Text Box button puts a box on the slide, and the Text tab of the Inspector shows	same	test	-	B-169 AC-30
 KS-0089	Insert	Shape > 12 shapes (Rectangle, Rounded Rectangle, Oval, Triangle, Right Triangle, Arrow, Double Arrow, Diamond, Quote Bubble, Callout, Polygon, Star)	-	In	KOBJ-01 S101	mapped	C2	The Shape button and Insert > Shape list the same twelve, with Line, Pen, Drawing and Connection Line	same	test	-	The menu of the three apps (NS-0091)
@@ -1267,7 +1267,7 @@ KS-1230	Keys: Tables	Paste cell style	Option-Cmd-V	In	KOBJ-05 KTAB-06 S085	mappe
 KS-1231	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	Desk has one command for the two (D-055)
 KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
-KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	-	planned	rule	-	-
+KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
 KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27

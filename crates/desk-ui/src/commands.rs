@@ -196,6 +196,10 @@ pub struct State {
     pub filled: bool,
     /// The cells selected are one merged cell.
     pub merged: bool,
+    /// The cells selected are one cell, with room to split into rows.
+    pub split_rows: bool,
+    /// The same into columns.
+    pub split_columns: bool,
     /// There are merged cells among them.
     pub merges: bool,
     /// The document has a merge field of a recipient.
@@ -335,6 +339,12 @@ pub enum When {
     FillBefore,
     /// Merged cells are among those selected: Unmerge Cells.
     Unmerge,
+    /// One cell with room for two halves of a line is selected: Split into
+    /// Rows.
+    SplitRows,
+    /// One cell with room for two halves of a letter is selected: Split into
+    /// Columns.
+    SplitColumns,
     /// Cells that hold something, or a table, are selected: the row and the
     /// column as large as what they hold.
     Filled,
@@ -522,6 +532,8 @@ impl When {
             When::FillAbove => state.row_above,
             When::FillBefore => state.column_before,
             When::Unmerge => state.merges,
+            When::SplitRows => state.split_rows,
+            When::SplitColumns => state.split_columns,
             When::Filled => state.filled || state.whole_table(),
             When::ManyRows => state.rows > 1 || state.whole_table(),
             When::ManyColumns => state.columns > 1 || state.whole_table(),
@@ -1601,6 +1613,10 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.text-size('bigger')", n_("_Bigger")).needs(Pages),
     Command::menu("win.text-size('smaller')", n_("_Smaller")).needs(Pages),
     Command::menu("win.insert-table", n_("_Table")),
+    Command::menu("win.insert-table-kind('headers')", n_("Table With Headers")),
+    Command::menu("win.insert-table-kind('basic')", n_("Basic Table")),
+    Command::menu("win.insert-table-kind('plain')", n_("Plain Table")),
+    Command::menu("win.insert-table-kind('sums')", n_("Table With Sums")),
     Command::menu("win.insert-text-box", n_("Te_xt Box")),
     Command::menu("win.insert-model", n_("3D _Object…")),
     Command::menu("win.record-audio", n_("Record _Audio…")).when(When::NoTemplates),
@@ -1942,6 +1958,8 @@ pub const SHARED: &[Command] = &[
     )
     .iwork(n_("Unmerge Cells"))
     .when(When::Unmerge),
+    Command::menu("win.table-split-rows", n_("Split into Rows")).when(When::SplitRows),
+    Command::menu("win.table-split-columns", n_("Split into Columns")).when(When::SplitColumns),
     Command::run(
         "win.table-autofill",
         n_("Autofill with the arrows"),

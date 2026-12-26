@@ -51,7 +51,7 @@ T047	3.3 Sheets and pages	Page numbering	Equal	Equal in both	-	In	Missing	-	T1	P
 T048	3.3 Sheets and pages	Margins	Different	15.4, plus what the '09 did	D-001, D-003	In	Missing	-	T1	Print margins
 T049	3.3 Sheets and pages	Paper size	Equal	Equal in both	-	In	Missing	-	T1	Paper size (NIMP-03)
 T050	3.4 Tables: structure	Several free tables on a sheet	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found no circle at the corner of the table to select and move it (B-136)	done	Several free tables on the sheet (NTAB-05)
-T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Partial	the target changed	C4	Insert table from the template (NTAB-05); ready-made formulas and styles in view are missing
+T051	3.4 Tables: structure	Insert table	Different	15.4, plus what the '09 did	D-001, D-003	In	Started	the target changed	C4	Four kinds of table in Search Commands, by their headers and their footer (B-122); the kinds in the Table button and those with checkboxes are missing
 T052	3.4 Tables: structure	Reusable tables (Capture Table)	Only '09	'09, in the form of the 15	D-002	In	Missing	-	T2	Reusable tables (phase 5)
 T053	3.4 Tables: structure	Create a table from cells	Only 15	15.4	D-001	In	Missing	-	C4	Create a table by dragging cells
 T054	3.4 Tables: structure	Header and footer rows and columns	Equal	Equal in both	-	In	Done	-	C4	Up to 5 header rows, header columns and footer rows on a page, a sheet and a slide, and one added next to a header is a header (B-122)
@@ -63,7 +63,7 @@ T059	3.4 Tables: structure	Transpose rows and columns	Only 15	15.4	D-001	In	Miss
 T060	3.4 Tables: structure	Hide and show	Equal	Equal in both	-	In	Missing	-	T2	Hide rows and columns (NTAB-23)
 T061	3.4 Tables: structure	Resize rows and columns	Equal	Equal in both	-	In	Done	-	C4	The edges of the bars and the fields of the Table tab resize one or several rows and columns, the handles the whole table, and the rows can keep their height (B-122)
 T062	3.4 Tables: structure	Merge cells	Equal	Equal in both	-	In	Done	-	C4	Merge Cells and Unmerge Cells, with their keys, in the three apps (B-122)
-T063	3.4 Tables: structure	Split cells	Only '09	'09, in the form of the 15	D-002	In	Started	-	C4	Split cells in the engine and in Writer
+T063	3.4 Tables: structure	Split cells	Only '09	'09, in the form of the 15	D-002	In	Done	-	C4	Split into Rows and Split into Columns, in Search Commands of the three apps (B-122)
 T064	3.4 Tables: structure	Table name	Equal	Equal in both	-	In	Done	the survey of Numbers 16.0 found the name hidden in a new table and no key that goes to it (B-136)	done	Table name (NTAB-09)
 T065	3.4 Tables: structure	Table outline, grid and cell borders	Different	15.4	D-001	In	Started	-	C4	Borders per segment in the engine; the ready-made border styles of the 15 are missing
 T066	3.4 Tables: structure	Alternating colors	Equal	Equal in both	-	In	Started	-	C4	Alternating colors in the engine and in Writer
@@ -81,7 +81,7 @@ T077	3.5 Cells: content, formats and controls	Magic Fill 🤖💲	Only 15	15.4	D
 T078	3.5 Cells: content, formats and controls	Autofill	Equal	Equal in both	-	In	Done	-	C4	The dot of the selection fills with the pointer, Ctrl+\ with the arrows, and Autofill Cells has its commands (B-122)
 T079	3.5 Cells: content, formats and controls	Copy, move, paste values	Equal	Equal in both	-	In	Started	-	C4	Copy and paste in Writer; pasting values and moving formulas are missing (NFOR-13)
 T080	3.5 Cells: content, formats and controls	Clear	Equal	Equal in both	-	In	Started	-	C4	Clear in the engine
-T081	3.5 Cells: content, formats and controls	Highlight the row and column under the pointer	Only 15	15.4	D-001	In	Missing	-	C4	Highlight the row and column under the pointer
+T081	3.5 Cells: content, formats and controls	Highlight the row and column under the pointer	Only 15	15.4	D-001	In	Done	-	C4	With Alt held, the row and the column of the cell under the pointer are tinted (B-122)
 T082	3.5 Cells: content, formats and controls	Objects inside cells	Different	15.4	D-001	In	Started	-	C4	Image as cell background in the engine; shape, chart and equation are missing
 T083	3.5 Cells: content, formats and controls	Wrap text in the cell	Equal	Equal in both	-	In	Done	-	C4	The text of a cell wraps while it is typed and the row grows with it, in the three apps (B-317); Wrap Text in Cell turns it off
 T084	3.5 Cells: content, formats and controls	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats	Equal	Equal in both	-	In	Started	-	C4	Formats in the engine and in Writer

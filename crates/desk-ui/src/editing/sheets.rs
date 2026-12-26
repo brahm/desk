@@ -9,6 +9,7 @@
 use std::rc::Rc;
 
 use desk_layout::DocumentLayout;
+use desk_model::table::TableKind;
 use desk_model::{NodeId, ObjectKind, Slide, StyleId};
 use desk_render::DisplayList;
 
@@ -51,10 +52,15 @@ impl TextEditor {
     }
 
     /// Puts a new table of 10 rows by 5 columns on the sheet in sight,
-    /// under what is there, in the look of a table style when one is given,
+    /// under what is there, in the look of a table style and as the kind of
+    /// table when they are given,
     /// and selects its first cell (NTAB-05). Whether the document is a
     /// spreadsheet.
-    pub(super) fn insert_table_on_sheet(&self, style: Option<StyleId>) -> bool {
+    pub(super) fn insert_table_on_sheet(
+        &self,
+        style: Option<StyleId>,
+        kind: Option<TableKind>,
+    ) -> bool {
         let Some(sheet) = self.sheet_shown() else {
             return false;
         };
@@ -62,11 +68,16 @@ impl TextEditor {
         let look = style.and_then(|s| self.document().table_styles().get(s).cloned());
         let made = self.change_document("Insert Table", |edit| {
             let id = edit.insert_table(sheet, &tr("Table"), rows, columns)?;
-            if let Some(entry) = look
-                && let Some(mut object) = edit.document().objects().get(id).cloned()
+            if let Some(mut object) = edit.document().objects().get(id).cloned()
                 && let ObjectKind::Table(table) = &mut object.kind
             {
-                entry.look.apply_to(std::sync::Arc::make_mut(table));
+                let table = std::sync::Arc::make_mut(table);
+                if let Some(entry) = look {
+                    entry.look.apply_to(table);
+                }
+                if let Some(kind) = kind {
+                    table.set_kind(kind);
+                }
                 edit.replace_object(object)?;
             }
             Ok(id)

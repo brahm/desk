@@ -22,6 +22,9 @@ use crate::i18n::tr;
 use crate::reference_tabs::{self, Part, ReferenceTabs};
 use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
 
+/// Four-sided parts of a page, by its index and their corners in points.
+pub(crate) type Cross = (usize, Vec<[(f64, f64); 4]>);
+
 struct State {
     pages: Rc<Vec<DisplayList>>,
     zoom: f64,
@@ -82,6 +85,9 @@ struct State {
     tabs: Option<ReferenceTabs>,
     /// The tables of the pages with headers that stay in sight (T055).
     frozen: Vec<FrozenTable>,
+    /// The row and the column of the cell under the pointer with Alt, by the
+    /// corners of each on a page (T081).
+    cross: Option<Cross>,
     /// How far from its place the header that was pressed is drawn, which a
     /// drag counts from.
     held: (f64, f64),
@@ -542,6 +548,7 @@ impl DocumentView {
             objects: Vec::new(),
             tabs: None,
             frozen: Vec::new(),
+            cross: None,
             held: (0.0, 0.0),
             guides: Vec::new(),
             guide_color: crate::preferences::GUIDE_COLOR,
@@ -853,6 +860,20 @@ impl DocumentView {
         if changed {
             self.area.queue_draw();
         }
+    }
+
+    /// Shows the row and the column of a cell, or none (T081).
+    pub(crate) fn set_cross(&self, cross: Option<Cross>) {
+        let was = std::mem::replace(&mut self.state.borrow_mut().cross, cross);
+        if was != self.state.borrow().cross {
+            self.area.queue_draw();
+        }
+    }
+
+    /// Whether it shows the row and the column of a cell.
+    #[cfg(test)]
+    pub(crate) fn has_cross(&self) -> bool {
+        self.state.borrow().cross.is_some()
     }
 
     /// Sets the color of the alignment guides, and of the guides fixed on
@@ -2228,6 +2249,16 @@ fn draw_marks(
     // The accent color of GNOME, lighter without focus.
     let alpha = if focused { 0.3 } else { 0.15 };
     cr.set_source_rgba(0.21, 0.52, 0.89, alpha);
+    if let Some((_, parts)) = state.cross.as_ref().filter(|cross| cross.0 == page) {
+        for corners in parts {
+            for &(x, y) in corners {
+                cr.line_to(rect.x + x * scale, rect.y + y * scale);
+            }
+            cr.close_path();
+            cr.new_sub_path();
+        }
+        cr.fill().ok();
+    }
     let tabs = state.tabs.as_ref().filter(|tabs| tabs.page == page);
     if let Some(tabs) = tabs {
         tabs.draw(cr, rect, scale);
