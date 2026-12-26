@@ -183,6 +183,10 @@ writer/14, tables/19 and slides/14):
 - AC-46. The style of a cell goes to the cells selected: the fill, the text,
   the alignment and the borders, and not the number format. A chart takes that
   of a chart, and a whole table that of the buttons of the Table tab.
+- AC-47. A movie has six styles in a new document, with the commands of the
+  styles of the other objects, and a new movie takes the first. A sound has
+  none. The file keeps them, and a file with none takes those of a new
+  document.
 
 ## Out of this item
 
@@ -191,7 +195,6 @@ writer/14, tables/19 and slides/14):
   paragraphs.
 - Vertical Text, which the mockups draw in the Text Box group, is part 8
   (T148, S080).
-- Movie Styles is the next piece of part 7 (B-126).
 - The indents of a list on the ruler and the keys of the indent buttons are
   part 9.
 - A dial for the angle of a gradient: the mockups draw a field with two
@@ -203,11 +206,11 @@ writer/14, tables/19 and slides/14):
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39 and AC-42 to AC-46, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  to AC-39 and AC-42 to AC-47, and on a page for AC-12, AC-17, AC-18 and AC-29 to
   AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
-- Tests of the file for AC-7, AC-16, AC-20 and AC-36, and the corpus files of
+- Tests of the file for AC-7, AC-16, AC-20, AC-36 and AC-47, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 

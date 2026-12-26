@@ -49,6 +49,8 @@ impl TextEditor {
             let id = edit.new_id();
             let mut object = Object::new(id, ObjectKind::Media(media), frame);
             object.anchor = edit.document().anchor_on(page);
+            // The default movie style, which a sound has none of (MOD-07).
+            edit.document().give_default_style(&mut object);
             super::placement::add_moving(edit, object)?;
             Ok(id)
         });

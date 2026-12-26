@@ -1777,6 +1777,9 @@ def chosen_movie(work):
         check("the chosen movie is on the page and selected (OBJ-18)", True)
         wait_for("the name in the File row", lambda: showing_named(app, "movie.mp4"))
         check("the Movie tab names the file (B-124)", True)
+        wait_for("the styles of a movie", lambda: tab_shown(app, "style", "Object Styles"))
+        check("the Style tab of a movie has the movie styles (B-126)", True)
+        wait_for("the Movie tab again", lambda: tab_shown(app, "movie", "Edit Movie"))
         press("ctrl+s")
         wait_for(
             "the saved movie",

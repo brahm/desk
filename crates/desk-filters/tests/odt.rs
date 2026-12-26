@@ -4764,6 +4764,26 @@ fn mod_04_mod_07_object_styles_and_the_objects_that_took_them_are_kept() {
 }
 
 #[test]
+fn b126_a_file_with_no_movie_styles_takes_those_of_the_library() {
+    use desk_model::{ObjectStyleKind, ObjectStyles};
+    let mut document = Document::new_word_processing();
+    let mut old = ObjectStyles::default();
+    for style in document.object_styles().iter() {
+        if style.kind != ObjectStyleKind::Movie {
+            old.insert(style.clone());
+        }
+    }
+    let count = old.iter().count();
+    document
+        .transact("Old", |edit| edit.set_object_styles(old))
+        .unwrap();
+    let read = read_odt(&write_odt(&document).unwrap()).unwrap();
+    let styles = read.object_styles();
+    assert_eq!(styles.iter().count(), count + 6);
+    assert_eq!(styles.of_kind(ObjectStyleKind::Movie).count(), 6);
+}
+
+#[test]
 fn pxv_10_the_default_text_box_appearance_is_kept() {
     use desk_model::{Frame, Object, ObjectKind, TextBox, VerticalAlignment, Wrap};
     let mut document = Document::new_word_processing();
@@ -4832,7 +4852,7 @@ fn mod_04_the_styles_of_the_library_come_back_as_they_were() {
     assert_eq!(read.object_styles(), new.object_styles());
     // A file of another program, without object styles, gets them too.
     let foreign = import(&foreign()).unwrap();
-    assert_eq!(foreign.object_styles().iter().count(), 24);
+    assert_eq!(foreign.object_styles().iter().count(), 30);
 }
 
 #[test]

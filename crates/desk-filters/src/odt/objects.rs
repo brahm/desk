@@ -1553,6 +1553,14 @@ fn import_object_styles(source: &Source<'_>, document: &mut Document) -> Result<
     if styles.is_empty() {
         return Ok(());
     }
+    // A file of a Desk with no movie styles keeps those of the library.
+    for kind in desk_model::ObjectStyleKind::ALL {
+        if styles.default_for(kind).is_none() {
+            for style in document.object_styles().of_kind(kind) {
+                styles.insert(style.clone());
+            }
+        }
+    }
     for id in defaults {
         styles.set_default(id);
     }

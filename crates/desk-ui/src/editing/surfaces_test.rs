@@ -266,6 +266,24 @@ fn s086_t169_the_styles_of_objects_tables_and_charts() {
             editor.delete_object_style(style);
             assert_eq!(kept(style), None);
 
+            // A movie has styles too, and a sound has none (B-126).
+            let mut mov = vec![0, 0, 0, 20];
+            mov.extend(b"ftypqt  \0\0\0\0qt  moov");
+            editor.insert_media(Media::from_bytes(mov).unwrap(), None);
+            let styles = editor.object_info().unwrap().styles;
+            assert_eq!(styles.styles.len(), 6, "{}", say("the styles of a movie"));
+            assert_eq!(styles.current, styles.default);
+            let framed = styles.styles.iter().find(|s| s.graphic.stroke.is_some());
+            let framed = framed.unwrap().id;
+            changes(editor, &say("a movie style"), || {
+                editor.apply_object_style(framed)
+            });
+            assert!(selected(editor).style.stroke.is_some());
+            editor.new_object_style();
+            assert_eq!(editor.object_info().unwrap().styles.styles.len(), 7);
+            editor.delete_object_style(selected(editor).object_style.unwrap());
+            assert_eq!(editor.object_info().unwrap().styles.styles.len(), 6);
+
             editor.insert_table();
             let styles = editor.table_styles();
             let now = editor.current_table_style();

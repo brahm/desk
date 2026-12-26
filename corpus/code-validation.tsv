@@ -263,7 +263,7 @@ T134	numbers	Done	C3	SF-35	Text	2	0	0	1	reusable	Every row of the survey that ci
 T135	numbers	Done	C3	SF-44	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Capitalization
 T136	numbers	Done	C3	SF-35	Text	2	3	0	2	adjust	Differ or are absent: NS-0182 Font > Baseline > Use Default, Superscript, Subscript, Raise, Lower; NS-1481 Make the text superscript; NS-1482 Make the text subscript.	B-125	Superscript, subscript, baseline
 T137	numbers	Done	C3	SF-35	Text	2	3	0	2	adjust	Differ or are absent: NS-0180 Font > Character Spacing > Use None, Tighten, Loosen; NS-1479 Decrease the space between selected characters; NS-1480 Increase the space between selected characters.	B-125	Character spacing, ligatures
-T139	numbers	Started	C3	SF-39	Text	9	0	0	4	adjust	The app does not use it yet, so it takes the mark of its function. The gap is in B-126: Movie Styles.	B-126	Paragraph, character and list styles
+T139	numbers	Started	C3	SF-39	Text	9	0	0	4	reusable	The app does not use it yet, so it takes the mark of its function. The same in the three apps, for text, objects, cells, tables and charts (B-125 AC-37 to AC-47).	B-125	Paragraph, character and list styles
 T140	numbers	Started	C3	SF-35	Text	16	1	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 23 rows of Pages differ or are absent (B-125) and 14 wait for a run.	B-125	Alignment, spacing, indents, tabs
 T141	numbers	Done	C3	SF-36	Text	9	1	0	2	adjust	Differ or are absent: NS-0661 Formatting: Automatically detect lists.	B-139	Lists with bullets, numbers, levels
 T142	numbers	Done	C3	SF-35	Text	3	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Columns in a text box
@@ -283,11 +283,11 @@ T161	numbers	Done	C2	SF-23	Canvas	23	0	0	0	reusable	Every row of the survey that
 T162	numbers	Done	C2	SF-25	Canvas	9	0	0	0	review	The inventory asks for a second look: the window changes (D-008).	-	Lines and connections
 T163	numbers	Done	C2	SF-32	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	3D objects (USDZ)
 T164	numbers	Done	C2	SF-32	Canvas	0	0	0	0	review	No row of the survey cites it as seen to work.	-	Drawings (Apple Pencil)
-T165	numbers	Done	C2	SF-28	Canvas	25	2	3	0	adjust	Differ or are absent: NS-1708 Movie > Style: Movie Styles, six thumbnails a page in two pages; NS-1732 Object style, on a movie: Apply Movie Style; Redefine Style from Selec.	B-126 B-139	Sound and video
+T165	numbers	Done	C2	SF-28	Canvas	27	0	3	0	review	Not run on screen: NS-0104 Record Audio; NS-0111 Choose…; NS-0646 Adding Media: Optimize media for iPhone and iPad; Optimize media for o.	B-139	Sound and video
 T166	numbers	Done	C2	SF-21	Canvas	7	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Borders, picture frames, shadow, reflection, opacity
 T167	numbers	Done	C2	SF-21	Canvas	2	1	0	0	adjust	Differ or are absent: NS-0393 Fill: No Fill, Color Fill, Gradient Fill, Advanced Gradient Fill, Imag.	B-122	Fill
 T168	numbers	Done	C2	SF-21	Canvas	8	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Object caption and title
-T169	numbers	Done	C2	SF-21	Canvas	6	6	0	0	adjust	Differ or are absent: NS-1708 Movie > Style: Movie Styles, six thumbnails a page in two pages; NS-1731 Object style, on a shape: a first item that applies the style of the s; NS-1732 Object style, on a movie: Apply Movie Style; Redefine Style from Selec; and 3 more.	B-126 B-300	Object styles
+T169	numbers	Done	C2	SF-21	Canvas	8	4	0	0	adjust	Differ or are absent: NS-1731 Object style, on a shape: a first item that applies the style of the s; NS-1733 Object style: the + after the last style; dragging to reorder; NS-1358 Use object styles; and 1 more.	B-300	Object styles
 T170	numbers	Done	C2	SF-21	Canvas	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Objects inside boxes and shapes
 T171	numbers	Done	C2	SF-20	Canvas	23	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Exact position, align, distribute, guides
 T172	numbers	Done	C2	SF-20	Canvas	72	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock, rotate, flip
@@ -355,7 +355,7 @@ S082	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that ci
 S083	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	List styles
 S084	keynote	Done	C3	SF-39	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	F1–F8 shortcuts for styles
 S085	keynote	Done	done	SF-39	Text	13	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Copy and paste style
-S086	keynote	Done	C2	SF-21	Canvas	4	5	0	1	adjust	Differ or are absent: KS-0315 Style tab: Shape Styles, six a page on two pages; KS-0367 Style: Movie Styles, six a page on two pages; KS-0388 Table: Table Styles, six a page on two pages; and 2 more.	B-122 B-126 B-300	Object, table and chart styles
+S086	keynote	Done	C2	SF-21	Canvas	5	4	0	1	adjust	Differ or are absent: KS-0315 Style tab: Shape Styles, six a page on two pages; KS-0388 Table: Table Styles, six a page on two pages; KS-0923 Use object styles; and 1 more.	B-122 B-300	Object, table and chart styles
 S087	keynote	Done	C3	SF-39	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Default text box
 S088	keynote	Done	C3	SF-35	Text	11	2	0	1	adjust	Differ or are absent: KS-0137 Text > Align Left, Center, Align Right, Justify; KS-1118 Align the text flush left and flush right (justify).	B-125	Alignment, line and paragraph spacing, inset margin
 S089	keynote	Done	C3	SF-35	Text	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Tabs and indents
