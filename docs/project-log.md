@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Turn on and off the commands of sheets and slides as iWork does (B-261) (#634)
+
+##### What this changes
+
+The surveys of Numbers and Keynote had 79 rows that still said planned for phases that ended. This change runs each one again and gives it a result: what Desk has, with the test that shows it, or the backlog row that has it.
+
+Three of them showed a difference, which it fixes in the window that the three apps share.
+
+- A new document that nobody changed closes with no question, as in iWork. Desk asked whether to save it, and its title had the dot of unsaved changes. A duplicate, a merged letter, an old version opened as a copy and a recovered document still ask, as they hold work that is in no file.
+- Bold, Italic, Underline, Strikethrough, the alignment, the styles and the lists are off with nothing selected on a sheet or a slide. They were on and did nothing.
+- Equation is off with a cell or a chart selected on a sheet or a slide, as in Numbers and Keynote. In Desk Writer it stays as it was read in Pages.
+
+##### Inventory rows and decisions
+
+- T020 to T025, T037, T200, S017 to S025, S034 and S201 were done already. Their rows of the surveys say so now.
+- PS-3261 of the survey of Pages is now the same.
+- B-330 takes the Recents of the template chooser too.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A test compares what is on in the menus of a sheet and of a slide with nothing, a cell and a chart selected. It failed before the change.
+- A test closes a new spreadsheet, one that changed, one whose change was undone, and a copy.
+- The test of the menus of a shape in Desk Tables ran on a text document. It runs on a spreadsheet now.
+- The interface tests of Desk Tables and Desk Writer change a new document before they close it, as an untouched one closes with no question.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass on this change and the next together.
+
+##### Risk of merging
+
+Low to medium. A mistake in what counts as changed would lose a document, so every way to open one with no file has its own case. A document that changed keeps its recovery draft as before.
+
+##### Left undone
+
+- The templates of Desk Tables moved from phase C1 to T5, as B-332. Numbers has 35 of its own, which cannot be copied.
+- The language menu and the Recents of the chooser are B-330, in phase W7.
+- The Show Options items of the menu Organize moved from phase C1 to T3 in the survey, where their own rows are.
+
+##### Records updated
+
+The surveys, the backlog, the specification SF-13 and the inventory of shared functions. `records.py` writes the history and the project log from this text when it is merged.
+
 #### Number lists as Chinese, Japanese and Korean do (PXV-45, PXV-46) (#633)
 
 ##### What this changes
