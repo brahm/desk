@@ -106,6 +106,9 @@ pub struct TextDocument {
     /// The named ranges of a spreadsheet, of its
     /// `table:named-expressions`.
     pub named_ranges: Vec<crate::sheet::NamedRange>,
+    /// What the cells of a spreadsheet can take, of its
+    /// `table:content-validations`.
+    pub validations: Vec<crate::validation::Validation>,
     /// The slides of a presentation (ODP), in order, which its body holds
     /// in place of text; none for another document.
     pub slides: Option<Vec<crate::slides::SlideBody>>,

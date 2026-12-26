@@ -9,6 +9,7 @@ use std::cmp::Ordering;
 use desk_formula::{CellRef, Formula, Value};
 
 use crate::cell::{Cell, CellText, Content, Num};
+use crate::format::Format;
 use crate::table::{Area, MAX_HEADERS, Region, Table, TableError};
 
 /// Which way cells are filled (TAB-19).
@@ -24,6 +25,10 @@ pub enum FillDirection {
     Up,
 }
 
+/// The width of the column of the checkboxes of a checklist, in thousandths
+/// of a point.
+const CHECKBOX_COLUMN: u32 = 30_000;
+
 /// The kinds of a new table, by its headers and its footer (T051).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TableKind {
@@ -36,6 +41,10 @@ pub enum TableKind {
     /// A header row, a header column and a footer row with the sum of each
     /// other column.
     Sums,
+    /// A header row, and checkboxes in a narrow first column.
+    Checklist,
+    /// The same, with a footer row that has the sum of each other column.
+    SumsChecklist,
 }
 
 /// How a cell is split (TAB-24).
@@ -408,12 +417,23 @@ impl<T: CellText> Table<T> {
             TableKind::Basic => (1, 0, 0),
             TableKind::Plain => (0, 0, 0),
             TableKind::Sums => (1, 1, 1),
+            TableKind::Checklist => (1, 0, 0),
+            TableKind::SumsChecklist => (1, 0, 1),
         };
+        let checked = matches!(kind, TableKind::Checklist | TableKind::SumsChecklist);
         if self.rows() <= rows + footer || self.cols() <= cols {
             return;
         }
         (self.header_rows, self.header_cols, self.footer_rows) = (rows, cols, footer);
-        for col in (0..self.cols()).filter(|col| footer > 0 && *col >= cols) {
+        if checked {
+            self.set_width(0, CHECKBOX_COLUMN);
+            for row in self.body_start()..self.body_end() {
+                let cell = self.cell_mut(row, 0);
+                (cell.format, cell.content) = (Format::Checkbox, Format::Checkbox.start());
+            }
+        }
+        let first = cols.max(u32::from(checked));
+        for col in (0..self.cols()).filter(|col| footer > 0 && *col >= first) {
             let ends = [self.body_start(), self.body_end() - 1].map(|row| CellRef::new(col, row));
             let sum = format!("=SUM({}:{})", ends[0], ends[1]);
             self.set_content(self.rows() - 1, col, Content::Formula(sum));
@@ -571,8 +591,8 @@ impl<T: CellText> Table<T> {
             } else {
                 let cell = self.cell_mut(r, c);
                 cell.content = Content::Empty;
-                if cell.format.is_automatic() {
-                    cell.format = crate::Format::Automatic;
+                if cell.format.is_automatic() || cell.format.is_control() {
+                    cell.format = Format::Automatic;
                 }
                 // The objects in its lines are of what it holds (W106).
                 cell.objects = Default::default();

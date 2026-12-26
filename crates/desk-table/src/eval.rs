@@ -582,9 +582,14 @@ impl<T: CellText> Formats for Evaluator<'_, T> {
                 Some(Value::Number(_) | Value::Date(_) | Value::Duration(_))
             ),
         };
-        let formats = self.formats.borrow();
-        let own = formats.get(&(row, col)).unwrap_or(cell.format.written());
-        number.then(|| rank(own).map(|_| own.clone()))
+        number.then(|| {
+            let formats = self.formats.borrow();
+            let own = formats.get(&(row, col)).unwrap_or_else(|| {
+                let value = cell.content.constant();
+                cell.format.written_for(&value.unwrap_or(Value::Empty))
+            });
+            rank(own).map(|_| own.clone())
+        })
     }
 
     fn header(&self, name: &str) -> Option<(CellRef, CellRef)> {
@@ -949,7 +954,10 @@ impl<T: CellText> Table<T> {
     /// money or the like that the formula of an Automatic cell computes.
     pub fn format<'a>(&'a self, values: &'a Values, row: u32, col: u32) -> &'a Format {
         let result = values.formats.get(&(row, col));
-        result.unwrap_or_else(|| self.cell(row, col).format.written())
+        result.unwrap_or_else(|| {
+            let value = values.get(row, col);
+            self.cell(row, col).format.written_for(value)
+        })
     }
 
     /// Where the text of a cell links to: to the place that it was given,

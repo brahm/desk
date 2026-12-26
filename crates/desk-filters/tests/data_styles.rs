@@ -11,8 +11,8 @@ use desk_model::{Document, Editor, Language, Object, ObjectKind, Table};
 use desk_odf as odf;
 use desk_odf::DataStyle;
 use desk_table::{
-    Content, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
-    Negative, Num, TimeStyle,
+    Choice, Choices, Content, CustomFormat, DateStyle, Dial, DurationStyle, DurationUnit, Format,
+    FractionPrecision, Negative, Num, TimeStyle,
 };
 
 /// Formats with a value for each.
@@ -562,4 +562,64 @@ fn b122_t084_a_damaged_data_style_takes_little() {
     assert_eq!(own.name.len(), 255);
     // The sign of a currency is in each cell too.
     assert_eq!(table.cell(4, 0).format, table.cell(1, 0).format);
+}
+
+/// T088, T089 (B-122-cell-formats AC-23, IOP-12): the controls come back
+/// from the file, and another program shows their values, with the items of
+/// a pop-up menu as a list of its own.
+#[test]
+fn b122_ac23_t088_t089_iop_12_controls_go_as_values_and_lists() {
+    let dial = |shown| {
+        Arc::new(Dial {
+            most: Num(10.0),
+            shown,
+            ..Dial::default()
+        })
+    };
+    let money = Format::Currency {
+        symbol: "$".into(),
+        decimals: Some(2),
+        thousands: false,
+        negative: Negative::Minus,
+        accounting: false,
+    };
+    let locale = desk_table::Locale::en_us();
+    let menu = Format::PopUp(Arc::new(Choices {
+        items: ["To \"do\"", "$5.00", "Done; or not"]
+            .map(|text| Choice::typed(text, &locale))
+            .into(),
+        blank: true,
+    }));
+    let cases = vec![
+        (Format::Checkbox, Content::Bool(true)),
+        (Format::Rating, number(3.5)),
+        (Format::Slider(dial(money.clone())), number(7.0)),
+        (Format::Stepper(dial(Format::Automatic)), number(2.0)),
+        (menu.clone(), number(5.0)),
+        (menu.clone(), Content::Text("Done; or not".into())),
+        (menu.clone(), Content::Empty),
+    ];
+    let document = spreadsheet("en-US", &cases);
+    // Desk reads its own copy.
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    let own = desk_filters::read_ods(&bytes, "Sheet", "Table").unwrap();
+    let own = table_of(&own);
+    for (row, (format, content)) in cases.iter().enumerate() {
+        let cell = own.cell(row as u32, 1);
+        assert_eq!((&cell.format, &cell.content), (format, content));
+    }
+    // Without it, the values and the menus are left.
+    let (source, read) = through_a_file("controls", &document);
+    assert_eq!(source.validations.len(), 4);
+    let table = table_of(&read);
+    let shown = shown(&read, &table);
+    assert_eq!(
+        shown,
+        ["TRUE", "3.5", "$7.00", "2", "$5.00", "Done; or not", ""]
+    );
+    for (row, (_, content)) in cases.iter().enumerate() {
+        let cell = table.cell(row as u32, 1);
+        assert_eq!(&cell.content, content);
+        assert_eq!(cell.format == menu, row > 3, "{row}");
+    }
 }

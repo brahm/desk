@@ -73,6 +73,8 @@ pub struct TableCell {
     pub covered: bool,
     /// `table:style-name`, of the family `table-cell`.
     pub style: Option<String>,
+    /// `table:content-validation-name`: what the cell can take.
+    pub validation: Option<String>,
     /// The look of the text of the whole cell, when `desk:table` has no
     /// place for it: the paragraph style and the text style in
     /// `desk:paragraph-style-name` and `desk:text-style-name`
@@ -392,6 +394,7 @@ fn read_row(e: &Element, flow: &dyn Fn(&Element) -> Vec<Paragraph>) -> (TableRow
         let cell = TableCell {
             covered,
             style: c.attr(TABLE, "style-name").map(str::to_owned),
+            validation: c.attr(TABLE, "content-validation-name").map(str::to_owned),
             look: {
                 let name = |name| c.attr(DESK, name).map(str::to_owned);
                 let (paragraph, text) = (name("paragraph-style-name"), name("text-style-name"));
@@ -523,6 +526,7 @@ fn write_cell(w: &mut Writer, cell: &TableCell, flow: &dyn Fn(&mut Writer, &[Par
         "table:table-cell"
     });
     w.attr_opt("table:style-name", cell.style.as_deref());
+    w.attr_opt("table:content-validation-name", cell.validation.as_deref());
     if let Some((paragraph, text)) = &cell.look {
         w.attr_opt("desk:paragraph-style-name", paragraph.as_deref());
         w.attr_opt("desk:text-style-name", text.as_deref());

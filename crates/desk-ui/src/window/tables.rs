@@ -168,6 +168,8 @@ impl DocumentWindow {
                 Some("basic") => TableKind::Basic,
                 Some("plain") => TableKind::Plain,
                 Some("sums") => TableKind::Sums,
+                Some("checklist") => TableKind::Checklist,
+                Some("sums-checklist") => TableKind::SumsChecklist,
                 _ => return,
             };
             if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {

@@ -540,7 +540,11 @@ impl Edit {
         let mut one = Table::new(1, 1);
         *one.cell_mut(0, 0) = was.clone();
         let before = one.source_text(0, 0, &locale);
-        if plain.is_empty() {
+        if one.cell(0, 0).format.is_control() {
+            // A control takes a value of its own, with no look, and keeps
+            // the one that it has when no text is left.
+            one.type_text(0, 0, &plain, &locale);
+        } else if plain.is_empty() {
             one.cell_mut(0, 0).content = Content::Empty;
         } else if !text.is_plain() {
             one.cell_mut(0, 0).content = Content::Text(text.clone());
@@ -1148,6 +1152,29 @@ mod tests {
     /// Types `text` in the only cell of a table that held `cell`, over all of
     /// it, and gives the cell after it.
     fn typed(cell: Cell<RichText>, text: &str, link: Option<(usize, usize)>) -> Cell<RichText> {
+        let (typed, document, id) = type_over(cell, text, link);
+        assert_eq!(typed.plain(), text);
+        // Whatever it holds, the cell gives back the text typed.
+        let again = document.with_cell_text(id, 0, 0).unwrap();
+        assert_eq!(again.body().get(0).unwrap().text(), text);
+        first_cell(&document, id)
+    }
+
+    /// The first cell of a table.
+    fn first_cell(document: &Document, id: NodeId) -> Cell<RichText> {
+        let ObjectKind::Table(table) = &document.objects().get(id).unwrap().kind else {
+            panic!()
+        };
+        table.cell(0, 0).clone()
+    }
+
+    /// Types a text over the one of a cell, and gives what was typed and the
+    /// document with its table.
+    fn type_over(
+        cell: Cell<RichText>,
+        text: &str,
+        link: Option<(usize, usize)>,
+    ) -> (RichText, Document, NodeId) {
         let mut table = Table::new(1, 1);
         *table.cell_mut(0, 0) = cell.clone();
         let mut document = Document::new_spreadsheet("Sheet", "Table");
@@ -1181,14 +1208,29 @@ mod tests {
         let typed = editor.edit("Typing", |edit| {
             edit.type_cell(id, (0, 0), &cell, copy.document(), address)
         });
-        assert_eq!(typed.unwrap().plain(), text);
-        // Whatever it holds, the cell gives back the text typed.
-        let again = editor.document().with_cell_text(id, 0, 0).unwrap();
-        assert_eq!(again.body().get(0).unwrap().text(), text);
-        let ObjectKind::Table(table) = &editor.document().objects().get(id).unwrap().kind else {
-            panic!()
-        };
-        table.cell(0, 0).clone()
+        (typed.unwrap(), editor.document().clone(), id)
+    }
+
+    /// T088, T089: a slider and a stepper whose text is all deleted keep
+    /// their number, as they do for a text that is no number.
+    #[test]
+    fn t088_a_control_with_no_text_keeps_its_value() {
+        let dial = Arc::new(desk_table::Dial::default());
+        for format in [
+            desk_table::Format::Slider(dial.clone()),
+            desk_table::Format::Stepper(dial),
+        ] {
+            let cell = Cell {
+                content: Content::Number(desk_table::Num(7.0)),
+                format,
+                ..Cell::default()
+            };
+            for text in ["", "tea"] {
+                let (_, document, id) = type_over(cell.clone(), text, None);
+                let kept = first_cell(&document, id).content;
+                assert_eq!(kept, Content::Number(desk_table::Num(7.0)), "{text:?}");
+            }
+        }
     }
 
     /// B-317-text-of-cells AC-11, AC-16.

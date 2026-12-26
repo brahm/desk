@@ -319,7 +319,7 @@ impl<T: CellText> Cell<T> {
     /// look of the row beside it, in no tracked change.
     pub fn cleared(&self) -> Self {
         Self {
-            content: Content::Empty,
+            content: self.format.start(),
             format: match &self.format {
                 Format::Typed(_) => Format::Automatic,
                 own => own.clone(),
@@ -335,19 +335,31 @@ impl<T: CellText> Cell<T> {
 
     /// Writes the value in another format. A number, a date or a duration
     /// in a cell that becomes Text is the text that showed, and a text that
-    /// was in one is what it says again (NCEL-17).
+    /// was in one is what it says again (NCEL-17). A cell whose value cannot
+    /// go to a control, or leave one, for that format stays as it is
+    /// (NS-1288).
     pub fn set_format(&mut self, mut format: Format, locale: &Locale) {
-        if format.is_text() != self.format.is_text() {
-            let value = match &self.content {
-                Content::Number(n) => Some(Value::Number(n.0)),
-                Content::Date(d) => Some(Value::Date(d.0)),
-                Content::Duration(d) => Some(Value::Duration(d.0)),
-                Content::Bool(b) => Some(Value::Bool(*b)),
-                Content::Empty | Content::Text(_) | Content::Formula(_) => None,
+        if format.is_control() || self.format.is_control() {
+            let Some(content) = self.format.hand_over(&self.content, &format, locale) else {
+                return;
             };
+            if let Some(value) = content.constant().filter(|_| format.is_automatic()) {
+                let own = self.format.written_for(&value);
+                if !own.is_automatic() {
+                    format = Format::Typed(Box::new(own.clone()));
+                }
+            }
+            if content != self.content {
+                self.content = content;
+                self.link = None;
+            }
+        }
+        if format.is_text() != self.format.is_text() {
+            let value = self.content.constant();
+            let value = value.filter(|value| !matches!(value, Value::Text(_)));
             if let Some(value) = value.filter(|_| format.is_text()) {
                 // Text has no red to tell that a number is negative.
-                let mut own = self.format.written().clone();
+                let mut own = self.format.written_for(&value).clone();
                 if let Format::Number { negative, .. }
                 | Format::Currency { negative, .. }
                 | Format::Percent { negative, .. } = &mut own

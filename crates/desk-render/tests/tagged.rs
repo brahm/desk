@@ -7,7 +7,7 @@
 use std::process::Command;
 use std::sync::Arc;
 
-use desk_model::table::{Area, Locale};
+use desk_model::table::{Area, Format, Locale};
 use desk_model::{
     Anchor, Document, Edit, Editor, Frame, Language, ListStyle, MarginKind, MarginPages,
     MarginPlace, ModelError, NodeId, Object, ObjectKind, PageSetup, ParaAttrs, Paragraph, Picture,
@@ -362,4 +362,36 @@ fn a_picture_of_a_pdf_is_a_figure_of_a_tagged_one() {
         shown,
         "Document\n  P (block)\n    \"Text\"\n  Figure\n    \"Inside\""
     );
+}
+
+/// T088 (AC-19 of docs/specs/B-122-cell-formats.md): a checkbox and the
+/// stars of a rating are figures that say their value.
+#[test]
+fn b122_ac19_t088_the_controls_of_cells_say_their_value() {
+    let mut table = Table::new(1, 3);
+    for (col, format, text) in [
+        (0, Format::Checkbox, "true"),
+        (1, Format::Checkbox, "false"),
+        (2, Format::Rating, "3.5"),
+    ] {
+        table.cell_mut(0, col).format = format;
+        table.type_text(0, col, text, &Locale::en_us());
+    }
+    let document = typed("Text", |edit| {
+        let object = placed(
+            edit,
+            ObjectKind::Table(Arc::new(table.clone())),
+            (72.0, 200.0),
+        );
+        edit.add_object(object)
+    });
+    let pdf = tagged(&document, &Printed::default(), false);
+    let file = lopdf::Document::load_mem(&pdf).unwrap();
+    let said: Vec<String> = file
+        .objects
+        .values()
+        .filter_map(|object| object.as_dict().ok()?.get(b"Alt").ok())
+        .map(|alt| lopdf::decode_text_string(alt).unwrap())
+        .collect();
+    assert_eq!(said, ["☑", "☐", "3.5 ★"]);
 }

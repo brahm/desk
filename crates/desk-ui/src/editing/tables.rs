@@ -855,7 +855,9 @@ impl TextEditor {
             let values = table.values(desk_model::table::now(), &self.locale());
             let (r, c) = cells.focus;
             let name = cell_name(r, c);
-            let shown = table.shown(&values, r, c, &self.locale()).text;
+            let format = &table.cell(r, c).format;
+            let shown = super::cell_controls::spoken(format, values.get(r, c))
+                .unwrap_or_else(|| table.shown(&values, r, c, &self.locale()).text);
             let cells: u32 = areas.iter().map(|area| area.rows * area.cols).sum();
             if cells > 1 {
                 format!(
@@ -958,6 +960,10 @@ impl TextEditor {
         let Some(cell) = cell else {
             return false;
         };
+        // A checkbox and stars take a press at once.
+        if !shift && !control && self.press_control(id, page, x, y) {
+            return true;
+        }
         // A click on a link follows it, unless the links of the document
         // are inactive, and selects its cell (T093, D-030).
         let inactive = self.document().text_settings().links_inactive;
@@ -1184,6 +1190,9 @@ impl TextEditor {
     pub(super) fn type_in_cell(&self, text: &str) -> bool {
         if self.selected_cells().is_none() {
             return false;
+        }
+        if self.type_on_control(text) {
+            return true;
         }
         self.edit_cell(Some(text));
         true

@@ -27,6 +27,7 @@ const NAMES: &[&str] = &[
     n_("Capitalize"),
     n_("Change Document Info"),
     n_("Change Language and Region"),
+    n_("Change Value"),
     n_("Character Style"),
     n_("Columns"),
     TABLE_COLUMNS,

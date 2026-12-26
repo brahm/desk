@@ -39,6 +39,7 @@ impl TextEditor {
             glib::idle_add_local_once(move || {
                 if let Some(this) = weak.upgrade() {
                     this.show_surface_comments();
+                    this.show_cell_control();
                 }
             });
         });

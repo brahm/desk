@@ -118,6 +118,13 @@ const COMMANDS: &[Command] = &[
     Command::menu("win.table-hide-column", n_("_Hide Column")),
     Command::menu("win.table-unhide-rows", n_("Unhide All Ro_ws")),
     Command::menu("win.table-unhide-columns", n_("Un_hide All Columns")),
+    // The kinds of table with checkboxes, which only a spreadsheet answers
+    // (T051, AC-24).
+    Command::menu("win.insert-table-kind('checklist')", n_("Checklist")),
+    Command::menu(
+        "win.insert-table-kind('sums-checklist')",
+        n_("Checklist With Sums"),
+    ),
     Command::menu("win.table-freeze-rows", n_("Free_ze Header Rows")).when(When::HeaderRows),
     Command::menu("win.table-freeze-columns", n_("Freeze Header Col_umns"))
         .when(When::HeaderColumns),

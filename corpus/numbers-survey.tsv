@@ -117,7 +117,7 @@ NS-0083	Insert	Column Break	-	In	NVMI-03 T142	mapped	C3	Search Commands > Column
 NS-0084	Insert	Page Number	-	In	NOBJ-05 T147	mapped	C3	Search Commands > Page Number	by decision	test	-	The approved Insert menu draws no such item (B-169 AC-29)
 NS-0085	Insert	Page Count	-	In	NOBJ-05 T147	mapped	C3	Search Commands > Page Count	by decision	test	-	The approved Insert menu draws no such item (B-169 AC-29)
 NS-0086	Insert	Date & Time	-	In	NOBJ-05 T147	mapped	C3	Insert > Date and Time	same	test	-	B-169 AC-29
-NS-0087	Insert	Table > Headers, Basic, Plain, Sums, Checklist	-	In	NTAB-05 T051	mapped	C4	Search Commands > Table With Headers, Basic Table, Plain Table and Table With Sums; the Table button opens the six table styles of the document	differs	test	B-136	Numbers has five kinds, all of 10 rows by 5 columns: Headers (1 header column, 1 header row), Basic (1 header row), Plain (no header), Sums (1, 1 and 1 footer row) and Checklist (1 header row and a narrow first column of checkboxes); Desk has the first four (B-122-rows-columns-bars AC-22), and Checklist waits for the cells with controls (T088)
+NS-0087	Insert	Table > Headers, Basic, Plain, Sums, Checklist	-	In	NTAB-05 T051	mapped	C4	Search Commands > Table With Headers, Basic Table, Plain Table, Table With Sums, Checklist and Checklist With Sums; the Table button opens the six table styles of the document	differs	test	B-136	Numbers has five kinds in the Table button; Desk has them in Search Commands (B-122-rows-columns-bars AC-22, B-122-cell-formats AC-24), with the size of a new table of Desk
 NS-0088	Insert	Table > Stocks	-	Out	T091	-	-	-	out	rule	-	A table of stock quotes, which needs the network
 NS-0089	Insert	Chart > the 26 kinds (14 in 2D, 8 in 3D, 4 interactive)	-	In	NGRF-01 NXVI-46 T116 T117	added	C5	The Chart button puts a chart in the colors chosen; Format > Chart > Type has the kinds	moved	test	-	In a narrow window Insert > Chart lists the 26 kinds
 NS-0090	Insert	Text	-	In	NOBJ-02 T132	mapped	C3	The Text Box button	same	test	-	-
@@ -390,8 +390,8 @@ NS-0355	Format: Cell	Data Format menu: Number, Currency, Percentage	-	In	NCEL-14
 NS-0356	Format: Cell	Data Format menu: Fraction, Scientific, Text	-	In	NCEL-15 NCEL-16 NCEL-17 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 NS-0357	Format: Cell	Data Format menu: Numeral System	-	In	NCEL-16 T085	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 NS-0358	Format: Cell	Data Format menu: Date & Time, Duration	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
-NS-0359	Format: Cell	Data Format menu: Checkbox, Slider, Stepper, Pop-Up Menu	-	In	NCEL-18 T088	mapped	C4	The Format menu has Checkbox alone	planned	rule	-	-
-NS-0360	Format: Cell	Data Format menu: Star Rating	-	In	NXVI-24 T089	added	C4	-	planned	rule	-	-
+NS-0359	Format: Cell	Data Format menu: Checkbox, Slider, Stepper, Pop-Up Menu	-	In	NCEL-18 T088	mapped	C4	Cell tab > Data Format > Checkbox, Slider, Stepper and Pop-Up Menu	same	test	-	B-122-cell-formats AC-19 to AC-22 (D-225)
+NS-0360	Format: Cell	Data Format menu: Star Rating	-	In	NXVI-24 T089	added	C4	Cell tab > Data Format > Star Rating	same	test	-	B-122-cell-formats AC-19 and AC-20 (D-225)
 NS-0361	Format: Cell	Data Format menu: Create Custom Format…	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	Cell tab > Data Format > Create Custom Format…, and Custom Formats > +	same	test	-	B-122-cell-formats AC-13
 NS-0362	Format: Cell	Number: Decimals field (Auto) with arrows	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Decimals, which starts at Auto	same	test	-	B-122-cell-formats AC-2
 NS-0363	Format: Cell	Number: menu of negatives (-100, 100 in red, (100), (100) in red)	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Negative Numbers	same	test	-	B-122-cell-formats AC-3
@@ -406,9 +406,9 @@ NS-0371	Format: Cell	Text: the note that all the content of the cell is kept as 
 NS-0372	Format: Cell	Date & Time: Date menu (None and 21 formats) and Time menu (None and 5 formats)	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format > Date and Time	same	test	-	B-122-cell-formats AC-7 (D-221)
 NS-0373	Format: Cell	Duration: Automatic Units or Custom Units	-	In	NCEL-15 T084	differs	C4	Cell tab > Data Format > Units	same	test	-	B-122-cell-formats AC-8 (D-221)
 NS-0374	Format: Cell	Duration: the six units to drag (wk, day, hr, min, sec, ms) and the Style menu (0, 0w, 0 weeks)	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format > Units, Largest Unit, Smallest Unit and Style	same	test	-	B-122-cell-formats AC-8 (D-221): two lists name the range, as mockup 505 draws (D-205)
-NS-0375	Format: Cell	Checkbox and Star Rating: no options	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	-	planned	rule	-	-
-NS-0376	Format: Cell	Slider and Stepper: Minimum, Maximum, Increment, Format menu, Decimals, negatives, Thousands Separator	-	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	NCEL-18 has the position of the slider, at the right or below, kept from Numbers '09 (D-002); 16.0 has no such option
-NS-0377	Format: Cell	Pop-Up Menu: the list of items with + and −, and Start with First Item or Start with Blank	-	In	NCEL-18 T088	differs	C4	-	planned	rule	B-141	NCEL-18 has the editable list alone; 16.0 adds the choice of the first item or a blank
+NS-0375	Format: Cell	Checkbox and Star Rating: no options	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	Cell tab > Data Format > Checkbox and Star Rating, with no rows under them	same	test	-	B-122-cell-formats AC-19
+NS-0376	Format: Cell	Slider and Stepper: Minimum, Maximum, Increment, Format menu, Decimals, negatives, Thousands Separator	-	In	NCEL-18 T088	mapped	C4	Cell tab > Data Format > Minimum, Maximum, Increment, Display As and the options of that format	same	test	-	B-122-cell-formats AC-21: the slider has Position too, kept from Numbers '09 (D-002)
+NS-0377	Format: Cell	Pop-Up Menu: the list of items with + and −, and Start with First Item or Start with Blank	-	In	NCEL-18 T088	differs	C4	Cell tab > Data Format > the items, Add Item and Start With	same	test	B-141	B-122-cell-formats AC-22, as mockup tables/507 draws it: each item has its button to delete it
 NS-0378	Format: Cell	A cell with a control: the bottom bar shows Actual and the real value	-	In	NXVI-25 T094	added	T2	-	planned	rule	-	-
 NS-0379	Format: Cell	Create Custom Format: Name and Type (Number, Date & Time, Text)	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	Create Custom Format > Name and Type	same	test	-	B-122-cell-formats AC-13 (D-222)
 NS-0380	Format: Cell	Create Custom Format, Number: the field of tokens with its sample, and Integers, Decimals, Scale, Currency and Spaces to drag	-	In	NCEL-19 T086	mapped	C4	Create Custom Format: the field and its pieces	same	test	-	B-122-cell-formats AC-13
@@ -1358,7 +1358,7 @@ NS-1284	Guide: tables	Copy, move, or delete cell content	-	In	NCEL-10 NCEL-01 T0
 NS-1285	Guide: tables	Create a snapshot of a table	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	-
 NS-1286	Guide: tables	Format dates, currency, and more	-	In	NCEL-12 NCEL-14 NCEL-15 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1 to AC-10
 NS-1287	Guide: tables	Create a custom cell format	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	Create Custom Format	same	test	-	B-122-cell-formats AC-13 to AC-16
-NS-1288	Guide: tables	Add checkboxes and other controls to cells	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	-	planned	rule	-	-
+NS-1288	Guide: tables	Add checkboxes and other controls to cells	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	Cell tab > Data Format, a click on the control and the keys	same	test	-	B-122-cell-formats AC-19 to AC-22 (D-225)
 NS-1289	Guide: tables	Format tables for bidirectional text	-	In	NGNM-08 NXVI-13 T071	added	C4	Table direction, and the direction of the text of a cell in the Text tab	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-1290	Guide: tables	Wrap text to fit in a cell	-	In	NCEL-05 T083	mapped	C4	-	planned	rule	-	-
 NS-1291	Guide: tables	Highlight cells	-	In	NCEL-06 NXVI-26 T090	added	C4	-	planned	rule	-	-
@@ -1678,11 +1678,11 @@ NS-1604	Keys: Tables	Paste and preserve the style of the destination cell	Option
 NS-1605	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
 NS-1606	Keys: Tables	Edit a cell	Option-Return	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-
 NS-1607	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	NXVI-19 T081	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
-NS-1608	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
-NS-1609	Keys: Tables	Select a value in a pop-up menu in a selected cell	Return or Space bar	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
-NS-1610	Keys: Tables	Check or uncheck a checkbox in a selected cell	Space bar, Y, or N	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
-NS-1611	Keys: Tables	Set the number of stars for a selected star rating cell	0, 1, 2, 3, 4, or 5	In	NXVI-24 T089	added	C4	-	planned	rule	-	-
-NS-1612	Keys: Tables	Set the value for a slider in a selected cell	Type a value that’s within the slider range	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
+NS-1608	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	NCEL-18 T088	mapped	C4	Space	same	test	-	B-122-cell-formats AC-22
+NS-1609	Keys: Tables	Select a value in a pop-up menu in a selected cell	Return or Space bar	In	NCEL-18 T088	mapped	C4	Return or Space, in the menu	same	screen	-	B-122-cell-formats AC-22: the menu of GTK
+NS-1610	Keys: Tables	Check or uncheck a checkbox in a selected cell	Space bar, Y, or N	In	NCEL-18 T088	mapped	C4	Space, Y, N, 1 and 0	same	test	-	B-122-cell-formats AC-20
+NS-1611	Keys: Tables	Set the number of stars for a selected star rating cell	0, 1, 2, 3, 4, or 5	In	NXVI-24 T089	added	C4	0 to 5, + and −, and the decimal point for a half	same	test	-	B-122-cell-formats AC-20
+NS-1612	Keys: Tables	Set the value for a slider in a selected cell	Type a value that’s within the slider range	In	NCEL-18 T088	mapped	C4	A number typed over the cell, brought into the range	same	test	-	B-122-cell-formats AC-21
 NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	NTAB-13 NGNM-11 T074	mapped	C4	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
@@ -1796,7 +1796,7 @@ NS-1699	Only in Numbers '09	View > New Inspector	-	In	NINT-09 T005	mapped	B1	One
 NS-1700	Only in Numbers '09	View > Show Document Warnings	-	In	NINT-15 T012	mapped	C3	Main Menu > Document Warnings	same	test	-	Numbers 16.0 shows the warnings in a sheet when the file opens
 NS-1701	Only in Numbers '09	View > Show Media Browser, Show Colors, Show Adjust Image	-	In	NINT-14 T011 T157	mapped	C2	The Media button, Colors… (Shift+Ctrl+C) and Image tab > Adjust Image…	by decision	rule	-	The windows of macOS are popovers and panes (D-024); Numbers 16.0 has them in the toolbar and in the Image tab too
 NS-1702	Only in Numbers '09	Share > Send via Mail > Numbers, Excel, PDF	-	Out	T036	-	-	-	out	rule	-	Sending stays out (D-004, D-054); NIMP-12 is marked out of scope
-NS-1703	Only in Numbers '09	Insert > Table > Sums Checklist, the sixth kind of table	-	In	NTAB-05 T051	mapped	C4	-	planned	rule	-	Numbers 16.0 has five kinds: Headers, Basic, Plain, Sums and Checklist
+NS-1703	Only in Numbers '09	Insert > Table > Sums Checklist, the sixth kind of table	-	In	NTAB-05 T051	mapped	C4	Search Commands > Checklist With Sums	same	test	-	B-122-cell-formats AC-24
 NS-1704	Only in Numbers '09	Edit > Find > Use Selection for Find, Jump to Selection	Cmd-E, Cmd-J	In	NOBJ-08 T173	mapped	C3	Ctrl+E; Ctrl+J	same	test	-	Not in the Find submenu of Numbers 16.0
 NS-1705	Only in Numbers '09	Format > Shape > Smooth Path, Sharpen Path	-	In	NOBJ-10 T161	mapped	C2	Smooth Path and Sharpen Path, in Search Commands	same	test	-	B-124-shapes-and-lines AC-31
 NS-1706	Only in Numbers '09	The formula editor over the cell: a dark floating field with the formula, a red cancel button and a green accept button, opened by a second click on the cell	-	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	Numbers 16.0 keeps this editor, and it is the only place where a formula is edited

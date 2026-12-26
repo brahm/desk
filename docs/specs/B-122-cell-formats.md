@@ -90,7 +90,8 @@ B-137.
   changes the value in one step of Undo.
 - AC-20. A checkbox is true or false. Space changes those selected by the first
   of them, 1 or Y turns them on, and 0 or N turns them off. A rating goes from
-  0 to 5, also in halves, by a click on a star, by a digit, and by + and −.
+  0 to 5, also in halves, by a click on a star, by a digit, and by + and −. The
+  decimal point adds a half, and a click on the only star takes it away.
 - AC-21. A slider and a stepper have Minimum, Maximum, Increment and the format
   of their number. The slider has Position too, at the right or below. A number
   typed in the cell is brought into the range.
@@ -100,13 +101,15 @@ B-137.
   Space opens the menu of the cell.
 - AC-23. A table with controls pasted in Desk Writer or Desk Slides keeps them
   as they show, and they answer there no more than any other cell (IOP-12). A
-  file in ODF shows their value in LibreOffice.
-- AC-24. The Table menu makes a Checklist and a Sums Checklist, whose first
-  column has checkboxes (T051).
+  file in ODF shows their value in LibreOffice, and the items of a pop-up menu
+  as a menu there.
+- AC-24. Search Commands of Desk Tables makes a Checklist and a Checklist With
+  Sums, whose first column has checkboxes (T051). The Table button gets the
+  kinds when the maker approves their picture.
 
 ## Decided on the record
 
-D-221 to D-224 have what no reading, guide or standard says.
+D-221 to D-225 have what no reading, guide or standard says.
 
 ## Not here
 

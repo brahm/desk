@@ -10,7 +10,7 @@ use desk_model::table::{Area, Border, BorderSet, Format, Locale, Negative, Rgba}
 use desk_model::{
     Anchor, Chart, Document, Editor, Frame, Metadata, Object, ObjectKind, PageSetup, Table, Wrap,
 };
-use desk_render::{DisplayList, Painter};
+use desk_render::{DisplayList, Painter, cairo};
 use desk_text::TextSystem;
 
 fn text_of(pdf: &[u8]) -> String {
@@ -282,4 +282,80 @@ fn t055_ac19_a_part_of_a_table_on_a_screen_is_drawn_the_same() {
         assert!(whole.iter().any(|byte| *byte != 0), "{at:?}");
         assert!(whole == drawn(Some(1.0), at), "{at:?}");
     }
+}
+
+/// T088, T089 (AC-19 of docs/specs/B-122-cell-formats.md): a checkbox and
+/// the stars of a rating are drawn in place of the value.
+#[test]
+fn b122_ac19_t088_a_checkbox_and_stars_are_drawn() {
+    let mut table = Table::new(1, 3);
+    for (col, format, text) in [
+        (0, Format::Checkbox, "true"),
+        (1, Format::Checkbox, "false"),
+        (2, Format::Rating, "2.5"),
+    ] {
+        table.cell_mut(0, col).format = format;
+        table.type_text(0, col, text, &Locale::en_us());
+    }
+    let mut editor = Editor::new(Document::new_word_processing());
+    editor
+        .edit("Table", |edit| {
+            let mut object = Object::new(
+                edit.new_id(),
+                ObjectKind::Table(Arc::new(table.clone())),
+                Frame::from_pt(72.0, 72.0, 300.0, 40.0),
+            );
+            object.anchor = Anchor::Page(0);
+            object.wrap = Wrap::Through;
+            edit.add_object(object)
+        })
+        .unwrap();
+    let layout = desk_layout::paginate(editor.document(), &mut TextSystem::new());
+    let placed = &layout.pages[0].objects[0];
+    let laid = placed.table.as_ref().unwrap();
+    let scale = 4.0;
+    let (width, height) = (1600, 480);
+    let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, width, height).unwrap();
+    {
+        let cr = cairo::Context::new(&surface).unwrap();
+        cr.set_source_rgb(1.0, 1.0, 1.0);
+        cr.paint().unwrap();
+        cr.scale(scale, scale);
+        let pages = DisplayList::pages(&layout);
+        Painter::new().unwrap().paint(&cr, &pages[0]).unwrap();
+    }
+    let stride = surface.stride() as usize;
+    let data = surface.data().unwrap();
+    // How many of the points in a part of the mark of a cell are of a color.
+    let share = |cell: usize, (from, to): (f32, f32), of: fn(u8, u8, u8) -> bool| {
+        let cell = &laid.cells[cell];
+        let (x, y, w, h) = cell.mark.unwrap().rect;
+        let left = placed.x + cell.rect.0 + x;
+        let top = placed.y + cell.rect.1 + y;
+        let at = |n: f32| (n * scale as f32) as usize;
+        let (mut all, mut found) = (0, 0);
+        for row in at(top)..at(top + h) {
+            for col in at(left + w * from)..at(left + w * to) {
+                let i = row * stride + col * 4;
+                all += 1;
+                found += i32::from(of(data[i + 2], data[i + 1], data[i]));
+            }
+        }
+        f64::from(found) / f64::from(all)
+    };
+    let blue = |r, _, b| r < 100 && b > 180;
+    let white = |r, g, b| (r, g, b) == (255, 255, 255);
+    let black = |r, g, b| r < 60 && g < 60 && b < 60;
+    // A white check on blue, and an empty box.
+    assert!(share(0, (0.0, 1.0), blue) > 0.6);
+    assert!(share(0, (0.3, 0.7), white) > 0.05);
+    assert_eq!(share(1, (0.0, 1.0), blue), 0.0);
+    assert!(share(1, (0.2, 0.8), white) > 0.7);
+    // Two stars, the left half of the third, and dots.
+    let stars: Vec<f64> = (0..10)
+        .map(|half| half as f32 / 10.0)
+        .map(|from| share(2, (from, from + 0.1), black))
+        .collect();
+    assert!(stars[..5].iter().all(|part| *part > 0.2), "{stars:?}");
+    assert!(stars[5..].iter().all(|part| *part < 0.02), "{stars:?}");
 }

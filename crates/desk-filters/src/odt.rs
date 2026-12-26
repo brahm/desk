@@ -1393,6 +1393,9 @@ struct Source<'a> {
     /// The formats of the data styles read so far, by the name of each and
     /// whether it writes dates.
     formats: RefCell<HashMap<(&'a str, bool), Option<desk_table::Format>>>,
+    validations_by_name: HashMap<&'a str, &'a odf::Validation>,
+    /// The menus of the cells read so far, by the name of the list of each.
+    menus: RefCell<HashMap<&'a str, Option<Arc<desk_table::Choices>>>>,
     /// The forms of the date of Desk, for those data styles.
     date_forms: OnceCell<data_styles::DateForms>,
 }
@@ -1452,6 +1455,8 @@ impl<'a> Source<'a> {
                     .map(|s| (s.name.as_str(), s)),
             ),
             formats: RefCell::default(),
+            validations_by_name: named(document.validations.iter().map(|v| (v.name.as_str(), v))),
+            menus: RefCell::default(),
             date_forms: OnceCell::new(),
         }
     }
@@ -1516,6 +1521,21 @@ impl<'a> Source<'a> {
             style = self.style(style.family, style.parent.as_deref()?)?;
         }
         None
+    }
+
+    /// The menu of the cells that take the values of a list.
+    fn menu(&self, name: &str, locale: &desk_table::Locale) -> Option<Arc<desk_table::Choices>> {
+        let list = *self.validations_by_name.get(name)?;
+        let read = || {
+            let values = list.values(desk_table::MOST_CHOICES)?;
+            let typed = |value: &String| desk_table::Choice::typed(value, locale);
+            Some(Arc::new(desk_table::Choices {
+                items: values.iter().map(typed).collect(),
+                blank: true,
+            }))
+        };
+        let mut menus = self.menus.borrow_mut();
+        menus.entry(&list.name).or_insert_with(read).clone()
     }
 
     /// A picture, a movie, a sound or a model of the package, with its
@@ -5508,6 +5528,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
             charts: Vec::new(),
             formulas: Vec::new(),
             data_styles: Vec::new(),
+            validations: Default::default(),
             text_fills: &mut fills,
             list_overrides: &mut list_overrides,
             comments: &comment_marks,

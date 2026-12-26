@@ -699,6 +699,14 @@ document.
   not in the JSON: each is a `draw:frame` anchored `as-char`, in a
   `text:p` of its own after the text of the `table:table-cell`, as ODF
   1.3 holds them, and Desk reads them from there into the cell.
+  A cell with a control (T088, T089, D-225) has the format of its
+  control in the JSON: `Checkbox`, `Rating`, `Slider` and `Stepper` with
+  their range, or `PopUp` with its items. For other programs it has its
+  value, `true` or `false`, a number or the item chosen, and a
+  `table:content-validation` of the standard: the items of a pop-up menu
+  as a list, which LibreOffice shows as a menu, and the range of the
+  other numbers. A cell of another program with such a list opens as a
+  pop-up menu.
 - Versioning: as for `desk:chart`.
 
 #### `desk:paragraph-style-name`, `desk:text-style-name`
@@ -1577,7 +1585,6 @@ specified here, by the rules above, in the phase that implements it.
 | Several free tables on a sheet, each with its name, headers and footers | Tables | An ODF sheet is one grid | Each table as a named range of the sheet, with `desk:table` (above, SF-13) |
 | Categories (grouped rows with summaries) | Tables | ODF has outline groups and subtotals, not categories | Outline groups and subtotal rows |
 | Pivot tables as iWork models them | Tables | ODF data pilot tables differ in options | An ODF data pilot table, plus the computed cells |
-| Cell controls: checkbox, slider, stepper, pop-up, star rating | Tables | ODF has form controls, not cell formats of this kind | The value, with a validation list where one applies |
 | Interactive charts, reference lines, summary labels, rounded corners | All | ODF chart has no such properties | A static chart |
 | Slide layouts with tagged placeholders, object defaults per master | Slides | ODF presentation layouts are simpler | ODF master pages and presentation classes |
 | Builds and transitions that SMIL in ODF cannot name (Magic Move by word and letter, the '09 effects kept by D-003) | Slides | ODF animation names a fixed set | The nearest standard effect |

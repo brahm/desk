@@ -24,6 +24,7 @@ use crate::text_nav::{self, Selection, Spot};
 use crate::view::{CommentFlag, DocumentView, WeakView};
 
 mod cell_areas;
+pub(crate) mod cell_controls;
 mod cell_drag;
 mod cell_links;
 mod cell_spelling;
@@ -200,6 +201,8 @@ struct State {
     comments_hidden: bool,
     /// The boxes of the comments on the sheets and the slides themselves.
     surface_comments: Rc<crate::surface_comments::SurfaceComments>,
+    /// The slider, the buttons or the menu of the selected cell.
+    cell_control: Rc<cell_controls::CellControl>,
     selection: Selection,
     /// The distance from the left of the page that Up and Down keep.
     goal: Option<f64>,
@@ -564,6 +567,7 @@ impl TextEditor {
                 review_order: std::cell::RefCell::new(None),
                 comments_hidden: false,
                 surface_comments: Rc::default(),
+                cell_control: Rc::default(),
                 selection: Selection::default(),
                 goal: None,
                 undo: Selections::default(),
@@ -665,6 +669,7 @@ impl TextEditor {
         view.access().set_places(Rc::new(this.downgrade()));
         this.follow_objects();
         this.follow_surface_comments();
+        this.follow_cell_controls();
         this.view.area().grab_focus();
         this
     }

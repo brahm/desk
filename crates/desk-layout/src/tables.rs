@@ -8,7 +8,7 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use desk_model::table::{CellText, Content, HAlign, Locale, VAlign, Values};
+use desk_model::table::{CellText, Content, Format, HAlign, Locale, VAlign, Value, Values};
 use desk_model::{
     Alignment, CellStyle, CharAttrs, Document, FontWeight, LineStyle, NodeId, ParaAttrs, Paragraph,
     Rgba, RichText, Run, Styles, Table, cell_sample, spread,
@@ -47,9 +47,54 @@ pub struct CellLayout {
     /// into a cell (W106): the object and its box from the top left
     /// corner of the frame.
     pub objects: Vec<(desk_model::NodeId, (f32, f32, f32, f32))>,
+    /// What it shows in place of its text.
+    pub mark: Option<PlacedMark>,
+}
+
+/// What a cell shows in place of its text (T088, T089).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CellMark {
+    /// A checkbox, and whether it is checked.
+    Checkbox(bool),
+    /// So many of the five stars.
+    Stars(f32),
+}
+
+/// The mark of a cell in its place.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PlacedMark {
+    /// What it is.
+    pub mark: CellMark,
+    /// Its box from the top left corner of the cell: left, top, width and
+    /// height.
+    pub rect: (f32, f32, f32, f32),
+    /// The color of the letters of the cell.
+    pub color: Rgba,
+}
+
+/// The sides of the checkboxes and of the stars, for letters of size one.
+const MARK_SIDE: f32 = 1.1;
+
+impl CellMark {
+    /// Its width for a height of one.
+    fn width(self) -> f32 {
+        match self {
+            Self::Checkbox(_) => 1.0,
+            Self::Stars(_) => desk_model::table::MOST_STARS as f32,
+        }
+    }
 }
 
 impl CellLayout {
+    /// Whether a point of the frame is on the mark of the cell, and how far
+    /// along it, from 0 to 1.
+    pub fn along_mark(&self, x: f32, y: f32) -> Option<f32> {
+        let (left, top, width, height) = self.mark?.rect;
+        let (x, y) = (x - self.rect.0 - left, y - self.rect.1 - top);
+        let on = (0.0..width).contains(&x) && (0.0..height).contains(&y);
+        on.then_some(x / width)
+    }
+
     /// Its lines where a page shows them, with the top left corner of the
     /// frame of the table at a point.
     pub fn lines_from(&self, x: f32, y: f32) -> Vec<PlacedLine> {
@@ -364,6 +409,9 @@ struct Prepared {
     fill: Option<Rgba>,
     symbol: Vec<PlacedLine>,
     objects: Vec<(NodeId, f32, f32)>,
+    /// What shows in place of the text, with the width and the height that
+    /// it has where there is room.
+    mark: Option<(CellMark, f32, f32, Rgba)>,
     /// The room between the borders and the text.
     pad: f32,
     rule: desk_model::table::RuleStyle,
@@ -451,7 +499,19 @@ impl<'a> Cells<'a> {
         } else {
             (styles.resolve_character(sample.style(), letter, look.letters())).into()
         };
+        let mark = match (&cell.format, self.values.get(r, c)) {
+            _ if typed.is_some() => None,
+            (Format::Checkbox, Value::Bool(on)) => Some(CellMark::Checkbox(*on)),
+            (Format::Rating, Value::Number(n)) => Some(CellMark::Stars(*n as f32)),
+            _ => None,
+        };
+        let mark = mark.map(|mark| {
+            let look = styles.resolve_character(sample.style(), letter, look.letters());
+            let side = look.font_size.to_pt() as f32 * MARK_SIDE;
+            (mark, side * mark.width(), side, look.color)
+        });
         let text = match (typed, &cell.content) {
+            _ if mark.is_some() => "".into(),
             (Some(typed), _) => typed.text.clone(),
             (None, Content::Text(text)) => text.clone(),
             _ => shown.text.as_str().into(),
@@ -468,6 +528,11 @@ impl<'a> Cells<'a> {
         };
         let turned = direction == desk_model::Direction::RightToLeft;
         let alignment = match (stands.alignment, numeric != turned) {
+            (Alignment::Auto, _) if matches!(mark, Some((CellMark::Checkbox(_), ..))) => {
+                Alignment::Center
+            }
+            (Alignment::Auto, _) if mark.is_some() && turned => Alignment::Right,
+            (Alignment::Auto, _) if mark.is_some() => Alignment::Left,
             (Alignment::Auto, false) => Alignment::Left,
             (Alignment::Auto, true) => Alignment::Right,
             (alignment, _) => alignment,
@@ -504,6 +569,7 @@ impl<'a> Cells<'a> {
             let depth = lines_height(&lines);
             (lines, depth)
         };
+        let depth = mark.map_or(depth, |(_, _, height, _)| height);
         let symbol = match &shown.left_symbol {
             Some(s) if typed.is_none() => {
                 text_lines(document, s, &attrs, Alignment::Left, inner, system)
@@ -528,6 +594,7 @@ impl<'a> Cells<'a> {
             },
             fill,
             symbol,
+            mark,
             pad,
             rule,
         }
@@ -649,6 +716,22 @@ impl<'a> Cells<'a> {
         }
         let symbol_h = lines_height(&p.symbol);
         shift(&mut p.symbol, x + pad, y + (h - symbol_h).max(0.0) / 2.0);
+        let mark = p.mark.map(|(mark, w, h, color)| {
+            let scale = (inner_w / w).min(1.0);
+            let (w, room) = (w * scale, inner_w - w * scale);
+            let across = match p.align {
+                HAlign::Center => room / 2.0,
+                HAlign::Right => room,
+                _ => 0.0,
+            };
+            // Smaller than its room, it stays in the middle of it.
+            let down = dy + (h - h * scale) / 2.0;
+            PlacedMark {
+                mark,
+                rect: (pad + across, down, w, h * scale),
+                color,
+            }
+        });
         // The objects under the text, each on its own line, set across
         // as the text is.
         let mut objects = Vec::with_capacity(p.objects.len());
@@ -678,6 +761,7 @@ impl<'a> Cells<'a> {
             link: table.link(self.values, p.row, p.col).map(Into::into),
             overflow,
             objects,
+            mark,
         }
     }
 }
@@ -927,6 +1011,7 @@ pub fn column_need(
             let own = cell_objects(document, table.cell(*row, col), f32::MAX);
             let objects = own.into_iter().map(|(_, width, _)| width);
             let text = lines_width(&cell.lines) + lines_width(&cell.symbol);
+            let text = cell.mark.map_or(text, |(_, width, ..)| width);
             let content = objects.fold(text, f32::max);
             (content, content + 2.0 * cell.pad)
         });

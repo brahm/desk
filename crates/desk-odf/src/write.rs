@@ -101,7 +101,7 @@ pub fn write_streams(document: &TextDocument) -> Streams {
         return finish_streams(document, &fonts, w.finish());
     }
     if let Some(sheets) = &document.sheets {
-        crate::sheet::write_spreadsheet(&mut w, sheets, &document.named_ranges, &write_flow);
+        crate::sheet::write_spreadsheet(&mut w, sheets, document, &write_flow);
         w.end().end();
         return finish_streams(document, &fonts, w.finish());
     }

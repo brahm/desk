@@ -432,7 +432,7 @@ KS-0395	Format: table	Table: Alternating Row Color	-	In	KTAB-06 S123	mapped	C4	-
 KS-0396	Format: table	Table: Row & Column Size, with Height, Width and Fit	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
 KS-0397	Format: table	Table: Resize rows to fit cell contents	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Resize Rows to Fit Cell Contents	same	test	-	B-122-rows-columns-bars AC-15 (D-216)
 KS-0398	Format: table	Cell: Data Format, with Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration and Create Custom Format…	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
-KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, star rating, slider, stepper, pop-up menu)	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	As the matrix says for Keynote '09
+KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, star rating, slider, stepper, pop-up menu)	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format, which has no controls on a slide	same	test	-	B-122-cell-formats AC-23 (D-225)
 KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0402	Format: table	Cell: Conditional Highlighting…	-	In	KTAB-08 S127	mapped	C4	-	planned	rule	-	-
@@ -1268,7 +1268,7 @@ KS-1231	Keys: Tables	Paste and preserve the style of the destination cell	Option
 KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-click a cell in an unselected table)	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
-KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	n/a	test	-	Keynote has no pop-up menus in its cells (KS-0399): a menu pasted from Desk Tables shows its value and does not open (D-225)
 KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)

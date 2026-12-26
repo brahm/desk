@@ -193,6 +193,7 @@ pub fn read_streams(
         let (sheets, ranges, left_out) = crate::sheet::read_spreadsheet(spreadsheet, &flow);
         document.sheets = Some(sheets);
         document.named_ranges = ranges;
+        document.validations = crate::validation::read_validations(spreadsheet);
         for (element, count) in [("table", left_out.sheets), ("table-row", left_out.rows)] {
             if count > 0 {
                 document.skipped.push((element.to_owned(), count));

@@ -114,6 +114,7 @@ fn shown_cells(table: &Table, locale: &desk_model::table::Locale) -> Vec<((u32, 
             let empty = table.cell(r, c).content.is_empty();
             (!empty || *values.get(r, c) != desk_model::table::Value::Empty)
                 && !table.is_covered(r, c)
+                && !table.cell(r, c).format.draws(values.get(r, c))
         })
         .map(|(r, c)| ((r, c), table.shown(&values, r, c, locale).text))
         .collect()
@@ -555,6 +556,8 @@ impl TextEditor {
                 let cell = table.cell(cell.0, cell.1);
                 match &cell.content {
                     Content::Formula(_) => false,
+                    // The item of a menu is chosen, and not written.
+                    _ if cell.format.is_control() => false,
                     Content::Text(_) => true,
                     // What it shows is typed again, which would lose the
                     // decimals or the time that it does not show.
