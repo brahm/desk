@@ -4,16 +4,17 @@
 //! What an object of a word processing document moves with: its page, as
 //! Stay on Page says, or the text, as Move with Text says (OBJ-01, B-124).
 //!
-//! An object that moves with the text keeps its place from the paragraph
-//! that starts nearest above it on its page. The commands that line up,
-//! join or move objects put them on the page first, where one measure
-//! holds for all, and give them their paragraphs again after.
+//! An object that moves with the text keeps its place from the last line
+//! above it on its page, where its pin is (B-313). The commands that line
+//! up, join or move objects put them on the page first, where one measure
+//! holds for all, and pin them in the text again after.
 
 use std::collections::HashSet;
 
-use desk_layout::DocumentLayout;
+use desk_layout::{DocumentLayout, PlacedLine};
 use desk_model::{
-    Anchor, Document, Edit, Length, ModelError, NodeId, Object, ObjectKind, Objects, Shape, Wrap,
+    Anchor, Document, Edit, Length, ModelError, NodeId, Object, ObjectKind, Objects, Op, Pin,
+    Shape, Wrap,
 };
 
 use super::TextEditor;
@@ -23,7 +24,7 @@ use crate::view::PinMark;
 
 /// How often the text is laid out until the objects stand where they were
 /// put, as the text that goes around them moves the paragraphs.
-const LAYOUTS: usize = 3;
+const LAYOUTS: usize = 4;
 
 /// How far from the top of an object the lines are that tell which column
 /// it is in, in points.
@@ -95,11 +96,12 @@ fn with_joined(objects: &Objects, ids: &[NodeId]) -> Vec<NodeId> {
     all
 }
 
-/// The paragraph that an object with its top left corner at a point of a
-/// page moves with, by its index, and where it starts on the page: the one
-/// that starts nearest above the point in the column there, or else the
-/// first one that starts on the page. None when none does.
-fn paragraph_at(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> Option<(usize, f32)> {
+/// Where an object with its top left corner at a point of a page moves with
+/// the text: the index of its paragraph, where that starts on the page, and
+/// the pin in it, at the end of the last line above the point in the column
+/// there, as in Pages (B-313), or else of the first line of the page. None
+/// when the page has no text.
+fn pin_at(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> Option<(usize, f32, Pin)> {
     let lines = &layout.pages.get(page)?.lines;
     let far = |top: f32, bottom: f32| {
         let away = (top - y).max(y - bottom).max(0.0);
@@ -111,24 +113,35 @@ fn paragraph_at(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> Option<
         .map(|l| (far(l.top(), l.bottom()), l.origin.0))
         .min_by(|a, b| a.0.total_cmp(&b.0).then(b.1.total_cmp(&a.1)))
         .map(|(_, left)| left);
-    let starts = || lines.iter().filter(|l| l.index == 0);
-    // One that starts where the object does is beside it, not above, as the
-    // line under that of the cursor is beside a new object.
-    let above = |l: &&desk_layout::PlacedLine| l.origin.1 + BESIDE < y;
-    starts()
-        .filter(above)
+    // How far a line is from the top of its paragraph, which may start on
+    // a page before.
+    let first = |paragraph: usize| {
+        let pages = layout.pages[..=page].iter().rev();
+        let mut found = pages.flat_map(|p| &p.lines);
+        found.find(|l| l.paragraph == paragraph && l.index == 0)
+    };
+    let down = |l: &PlacedLine| l.line.top - first(l.paragraph).map_or(0.0, |f| f.line.top);
+    // A line that starts where the object does is beside it, not above, as
+    // the line under that of the cursor is beside a new object.
+    let above = |l: &&PlacedLine| l.origin.1 + down(l) + BESIDE < y;
+    let last = lines
+        .iter()
         .filter(|l| column.is_none_or(|left| (l.origin.0 - left).abs() < 0.5))
-        .max_by(|a, b| a.origin.1.total_cmp(&b.origin.1))
-        .or_else(|| starts().rfind(above))
-        .or_else(|| starts().next())
-        .map(|l| (l.paragraph, l.origin.1))
+        .rfind(above)
+        .or_else(|| lines.iter().rfind(above))
+        .or_else(|| lines.first())?;
+    let pin = Pin {
+        at: u32::try_from(last.line.range.end).unwrap_or(u32::MAX),
+        down: Length::from_pt(f64::from(down(last))),
+    };
+    Some((last.paragraph, last.origin.1, pin))
 }
 
 /// Puts objects that move with the text on their pages, where they show.
 pub(super) fn fix_on_pages(edit: &mut Edit, moving: &[Moving]) -> Result<(), ModelError> {
     for m in moving {
         if let Some(object) = edit.document().objects().get(m.id)
-            && matches!(object.anchor, Anchor::Paragraph(_))
+            && matches!(object.anchor, Anchor::Paragraph(..))
         {
             let fixed = m.on_page(object);
             edit.replace_object(fixed)?;
@@ -169,54 +182,81 @@ pub(super) fn let_move(edit: &mut Edit, ids: &[NodeId]) -> Result<(), ModelError
     if together.is_empty() {
         return Ok(());
     }
-    for _ in 0..LAYOUTS {
-        let layout = crate::lay_out(edit.document());
+    // Each is pinned in the text as it goes with none of them in its way,
+    // which is how the layout finds the line of a pin.
+    let mut clear = edit.document().clone();
+    for object in together.iter().flatten().cloned() {
+        clear.apply(Op::ReplaceObject {
+            object: Object {
+                wrap: Wrap::Through,
+                ..object
+            },
+        })?;
+    }
+    let mut layout = crate::lay_out(&clear);
+    for pass in 0..LAYOUTS {
         let mut changed = false;
         for objects in &together {
             let topmost = objects.iter().min_by_key(|o| o.frame.y);
             let Some((top, Anchor::Page(page))) = topmost.map(|o| (o, o.anchor)) else {
                 continue;
             };
-            let start = paragraph_at(
-                &layout,
-                page as usize,
-                top.frame.x.to_pt() as f32,
-                top.frame.y.to_pt() as f32,
-            );
-            let start = start.and_then(|(index, y)| {
+            let page = page as usize;
+            let (x, y) = (top.frame.x.to_pt() as f32, top.frame.y.to_pt() as f32);
+            let start = pin_at(&layout, page, x, y).and_then(|(index, y, pin)| {
                 let paragraph = edit.document().body().get(index)?.id();
-                Some((paragraph, Length::from_pt(f64::from(y))))
+                let anchor = Anchor::Paragraph(paragraph, pin);
+                Some((anchor, Length::from_pt(f64::from(y))))
             });
+            // The first text that goes around them says the line above for
+            // good, as the lines beside the topmost are shorter.
+            let pinned = edit.document().objects().get(top.id).map(|o| o.anchor);
+            let place = |anchor| match anchor {
+                Anchor::Paragraph(paragraph, pin) => Some((paragraph, pin.at)),
+                _ => None,
+            };
+            let again = pass == 1 && pinned.and_then(place) != start.and_then(|s| place(s.0));
+            // Where the topmost shows now, and whether that is on its page.
+            let shown = (pass > 0).then(|| find(&layout, top.id)).flatten();
+            let off = match &shown {
+                Some((on, placed)) if *on == page && !again => {
+                    let off = top.frame.y - Length::from_pt(f64::from(placed.y));
+                    if off.to_pt().abs() < CLOSE {
+                        continue;
+                    }
+                    Some(off)
+                }
+                _ => None,
+            };
             for on_page in objects {
-                let object = start.map_or_else(
-                    || on_page.clone(),
-                    |(paragraph, y)| {
-                        let mut object =
-                            desk_model::translated(on_page, Length::ZERO, Length::ZERO - y);
-                        object.anchor = Anchor::Paragraph(paragraph);
-                        // The text goes under a sound, as in Pages 16.0
-                        // (D-171).
-                        if is_sound(&object) {
-                            object.wrap = Wrap::Through;
-                        }
-                        object
-                    },
-                );
-                let Some(now) = edit.document().objects().get(object.id) else {
+                let Some(now) = edit.document().objects().get(on_page.id).cloned() else {
                     continue;
                 };
-                let off = (now.frame.y - object.frame.y).to_pt().abs();
-                if now.anchor != object.anchor || off >= CLOSE {
-                    // The tracked change it is in may be another by now.
-                    let moved = now.moved;
-                    edit.replace_object(Object { moved, ..object })?;
+                let mut object = match (off, start) {
+                    // Off its place by what the other objects do to the text.
+                    (Some(off), _) => desk_model::translated(&now, Length::ZERO, off),
+                    (None, None) => on_page.clone(),
+                    (None, Some((anchor, y))) => Object {
+                        anchor,
+                        ..desk_model::translated(on_page, Length::ZERO, Length::ZERO - y)
+                    },
+                };
+                // The text goes under a sound, as in Pages 16.0 (D-171).
+                if is_sound(&object) && matches!(object.anchor, Anchor::Paragraph(..)) {
+                    object.wrap = Wrap::Through;
+                }
+                // The tracked change it is in may be another by now.
+                object.moved = now.moved;
+                if object != now {
+                    edit.replace_object(object)?;
                     changed = true;
                 }
             }
         }
-        if !changed {
+        if !changed || pass + 1 == LAYOUTS {
             break;
         }
+        layout = crate::lay_out(edit.document());
     }
     Ok(())
 }
@@ -242,8 +282,8 @@ pub(super) fn add_moving(edit: &mut Edit, mut object: Object) -> Result<(), Mode
     edit.untracked(|edit| let_move(edit, &[id]))
 }
 
-/// Gives objects that move with the text the paragraph above where they
-/// are, after a change moved some of them.
+/// Pins objects that move with the text in the line above where they are,
+/// after a change moved some of them.
 pub(super) fn follow_move(edit: &mut Edit, moving: &[Moving]) -> Result<(), ModelError> {
     fix_on_pages(edit, moving)?;
     let ids: Vec<NodeId> = moving.iter().map(|m| m.id).collect();
@@ -261,7 +301,7 @@ impl TextEditor {
         }
         let objects = document.objects();
         let moves = |id: &NodeId| {
-            own(objects, *id).is_some_and(|o| matches!(o.anchor, Anchor::Paragraph(_)))
+            own(objects, *id).is_some_and(|o| matches!(o.anchor, Anchor::Paragraph(..)))
         };
         // Nothing changes in a locked object.
         let free = |id: &NodeId| objects.get(*id).is_some_and(|o| !o.locked);
@@ -323,8 +363,8 @@ impl TextEditor {
     }
 
     /// Changes the selected objects as [`Self::arrange_objects`] does, and
-    /// gives those that move with the text the paragraph above where they
-    /// are after it, with `others` that it joins to them: for a move.
+    /// pins those that move with the text in the line above where they are
+    /// after it, with `others` that it joins to them: for a move.
     pub(super) fn arrange_moved(
         &self,
         name: &str,
@@ -361,8 +401,58 @@ impl TextEditor {
         });
     }
 
-    /// Shows a pin in the text where the paragraph starts that each
-    /// selected object moves with.
+    /// A document of the editor with the place of each object pinned in the
+    /// text measured again from the top of its paragraph, as it shows now:
+    /// what other programs read of it in the file (B-313). `changed` says
+    /// that it is a copy whose text is not that of the editor.
+    pub(crate) fn measured(&self, mut document: Document, changed: bool) -> Document {
+        let pinned: Vec<(Object, usize, Pin)> = document
+            .objects()
+            .iter()
+            .filter_map(|object| match object.anchor {
+                Anchor::Paragraph(paragraph, pin) if pin != Pin::START => {
+                    let index = document.body().index_of(paragraph)?;
+                    Some((object.clone(), index, pin))
+                }
+                _ => None,
+            })
+            .collect();
+        if pinned.is_empty() {
+            return document;
+        }
+        let state = self.state.borrow();
+        let own;
+        let layout = if changed || state.screen.is_some() || state.merge_preview.is_some() {
+            own = crate::lay_out(&document);
+            &own
+        } else {
+            &state.layout
+        };
+        for (object, paragraph, pin) in pinned {
+            // From the top of the paragraph, or where that would be on the
+            // page that the paragraph goes on to.
+            let now = find(layout, object.id).and_then(|(page, placed)| {
+                let mut lines = layout.pages.get(page)?.lines.iter();
+                let line = lines.find(|l| l.paragraph == paragraph)?;
+                Some(Length::from_pt(f64::from(placed.y - line.origin.1)))
+            });
+            let Some(now) = now else {
+                continue;
+            };
+            let by = now - object.frame.y;
+            let mut object = desk_model::translated(&object, Length::ZERO, by);
+            if let Anchor::Paragraph(_, now) = &mut object.anchor {
+                now.down = pin.down + by;
+            }
+            // Only the numbers change: it shows where it did.
+            if let Err(error) = document.apply(Op::ReplaceObject { object }) {
+                gtk::glib::g_warning!("desk", "cannot measure an object: {error}");
+            }
+        }
+        document
+    }
+
+    /// Shows the pin of each selected object that moves with the text.
     pub(super) fn show_pins(&self) {
         let pins = {
             let state = self.state.borrow();
@@ -373,26 +463,31 @@ impl TextEditor {
     }
 }
 
-/// The pins of the objects of `ids` that move with the text.
+/// The pins of the objects of `ids` that move with the text: at the end of
+/// the last line above each, or at the start of its paragraph (PS-1070).
 fn pins(document: &Document, layout: &DocumentLayout, ids: &[NodeId]) -> Vec<PinMark> {
     let with = |&id: &NodeId| match document.objects().get(id)?.anchor {
-        Anchor::Paragraph(paragraph) => document.body().index_of(paragraph),
+        Anchor::Paragraph(paragraph, pin) => {
+            Some((document.body().index_of(paragraph)?, pin.at as usize))
+        }
         _ => None,
     };
-    let paragraphs: HashSet<usize> = ids.iter().filter_map(with).collect();
-    if paragraphs.is_empty() {
-        return Vec::new();
-    }
-    let mut pins = Vec::new();
-    for (page, placed) in layout.pages.iter().enumerate() {
-        let starts = placed.lines.iter().filter(|l| l.index == 0);
-        for line in starts.filter(|l| paragraphs.contains(&l.paragraph)) {
-            let x = line.line.carets.first().map_or(line.line.x, |c| c.1);
-            let at = (f64::from(line.origin.0 + x), f64::from(line.top()));
-            pins.push(PinMark { page, at });
-        }
-    }
-    pins
+    let at: HashSet<(usize, usize)> = ids.iter().filter_map(with).collect();
+    at.into_iter()
+        .filter_map(|(paragraph, at)| {
+            // The last line that starts before the pin, or the first one.
+            let pages = layout.pages.iter().enumerate();
+            let mut lines = pages
+                .flat_map(|(page, placed)| placed.lines.iter().map(move |l| (page, l)))
+                .filter(|(_, l)| l.paragraph == paragraph);
+            let first = lines.next()?;
+            let last = lines.take_while(|(_, l)| l.line.range.start < at).last();
+            let (page, line) = last.unwrap_or(first);
+            let x = line.origin.0 + line.line.caret_x(at);
+            let at = (f64::from(x), f64::from(line.top()));
+            Some(PinMark { page, at })
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -427,7 +522,7 @@ mod tests {
     /// The paragraph that an object moves with, by its index.
     fn paragraph(editor: &TextEditor, id: NodeId) -> Option<usize> {
         match anchor(editor, id) {
-            Anchor::Paragraph(p) => editor.document().body().index_of(p),
+            Anchor::Paragraph(p, _) => editor.document().body().index_of(p),
             _ => None,
         }
     }
@@ -532,7 +627,7 @@ mod tests {
             // With an object selected, one goes on the page beside it.
             editor.insert_table();
             let floating = last();
-            assert!(matches!(floating.anchor, Anchor::Paragraph(_)));
+            assert!(matches!(floating.anchor, Anchor::Paragraph(..)));
             // Shift and a click do not add one in the line to the selection.
             editor.set_object("Move", |o| o.frame.y = Length::from_pt(400.0));
             let shift = gtk::gdk::ModifierType::SHIFT_MASK;
@@ -546,7 +641,7 @@ mod tests {
             editor.select(Selection::cursor(Spot::new(5, 0)));
             editor.insert_chart(desk_model::chart::ChartKind::Column);
             let chart = last();
-            assert!(matches!(chart.anchor, Anchor::Paragraph(_)));
+            assert!(matches!(chart.anchor, Anchor::Paragraph(..)));
             assert_eq!(chart.wrap, Wrap::Automatic);
         });
     }
@@ -645,8 +740,14 @@ mod tests {
             let at = place(&editor, shape);
             let pins = editor.view.pins();
             assert_eq!(pins.len(), 1);
+            // At the end of the word of the paragraph.
             let top = start(&editor, 3);
-            assert!((pins[0].at.1 - top).abs() < 0.5 && (pins[0].at.0 - 72.0).abs() < 1.0);
+            assert!((pins[0].at.1 - top).abs() < 0.5);
+            assert!(
+                pins[0].at.0 > 80.0 && pins[0].at.0 < 110.0,
+                "{}",
+                pins[0].at.0
+            );
             // It is not locked while it moves with the text.
             editor.lock_objects(true);
             assert!(!editor.object_info().unwrap().all_locked);
@@ -702,6 +803,73 @@ mod tests {
             editor.lock_objects(true);
             let locked = |id| editor.document().objects().get(id).unwrap().locked;
             assert!(locked(shape) && !locked(other));
+        });
+    }
+
+    #[test]
+    fn b313_an_object_is_pinned_to_the_last_line_above_it() {
+        crate::with_gtk(|| {
+            let editor = editor_with(&format!("one\n{}\nlast", "some words ".repeat(60)));
+            // The top of a line of the long paragraph, and what it has.
+            let line = |n: usize| {
+                let state = editor.state.borrow();
+                let mut lines = state.layout.pages.iter().flat_map(|p| &p.lines);
+                let line = lines.find(|l| l.paragraph == 1 && l.index == n).unwrap();
+                (f64::from(line.top()), line.line.range.end)
+            };
+            let (third, _) = line(2);
+            for wrap in [Wrap::Automatic, Wrap::Through, Wrap::AboveAndBelow] {
+                let shape = shape_at(&editor, 200.0, third + 5.0);
+                editor.set_object("Text Wrap", |o| o.wrap = wrap);
+                editor.set_object("Move", |o| {
+                    o.frame = desk_model::Frame::from_pt(200.0, third + 25.0, 80.0, 40.0);
+                });
+                assert_eq!(paragraph(&editor, shape), Some(1), "{wrap:?}");
+                let Anchor::Paragraph(_, pin) = anchor(&editor, shape) else {
+                    panic!("it moves with the text");
+                };
+                // The last line above it, as the text goes around it.
+                let above = (0..20)
+                    .map(line)
+                    .take_while(|(top, _)| *top + 1.0 < third + 25.0);
+                let (above, end) = above.last().unwrap();
+                assert_eq!(pin.at as usize, end, "{wrap:?}");
+                assert!((place(&editor, shape).2 - third - 25.0).abs() < 0.2);
+                // The pin is at the end of that line.
+                let pins = editor.view.pins();
+                assert_eq!(pins.len(), 1);
+                assert!((pins[0].at.1 - above).abs() < 0.5 && pins[0].at.0 > 200.0);
+
+                // Lines added before the pin in the same paragraph take it
+                // down, and those after the pin do not.
+                editor.select(Selection::cursor(Spot::new(1, end + 3)));
+                editor.replace_selection("Typing", &"more ".repeat(60));
+                assert!(
+                    (place(&editor, shape).2 - third - 25.0).abs() < 0.2,
+                    "{wrap:?}"
+                );
+                editor.undo();
+                editor.select(Selection::cursor(Spot::new(1, 5)));
+                editor.replace_selection("Typing", &"some words ".repeat(20));
+                let down = place(&editor, shape).2 - third - 25.0;
+                assert!(down > 20.0, "{wrap:?}: {down}");
+
+                // Saved, the place is measured from the top of the
+                // paragraph as it is now.
+                let top = start(&editor, 1);
+                let saved = editor.measured(editor.document(), false);
+                let object = saved.objects().get(shape).unwrap();
+                let y = place(&editor, shape).2;
+                assert!((object.frame.y.to_pt() - (y - top)).abs() < 0.2, "{wrap:?}");
+                let layout = crate::lay_out(&saved);
+                let (_, placed) = find(&layout, shape).unwrap();
+                assert!((f64::from(placed.y) - y).abs() < 0.2, "{wrap:?}");
+                let copy = editor.measured(editor.document(), true);
+                assert_eq!(copy.objects().get(shape), Some(object));
+                editor.undo();
+                editor.select_objects(vec![shape]);
+                editor.delete_objects();
+            }
         });
     }
 
@@ -771,7 +939,7 @@ mod tests {
             let at = place(&editor, shape);
             editor.set_object("Move", |o| o.frame.y = Length::from_pt(y));
             let first = moved().expect("it moved");
-            assert!(matches!(first.anchor, Anchor::Paragraph(_)));
+            assert!(matches!(first.anchor, Anchor::Paragraph(..)));
             editor.set_object("Move", |o| o.frame.y = Length::from_pt(at.2));
             assert_eq!(place(&editor, shape), at);
             assert!(moved().is_none());
@@ -852,7 +1020,7 @@ mod tests {
                 line.origin = (line.origin.0 + 250.0, line.origin.1 - down);
             }
             let y = page[half + 3].origin.1 + 2.0;
-            let of = |x| paragraph_at(&lines, 0, x, y).unwrap().0;
+            let of = |x| pin_at(&lines, 0, x, y).unwrap().0;
             assert_eq!(of(400.0), half + 3);
             assert_eq!(of(100.0), 3);
             assert_eq!(of(10.0), half + 3, "left of both, the last above it");

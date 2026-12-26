@@ -916,7 +916,7 @@ pub(super) fn import_moves(
     document.transact("Tracked Changes", |edit| {
         let mut changes: HashMap<ChangeKey<'_>, NodeId> = HashMap::new();
         for &(id, value) in moved {
-            let Some((name, anchor, frame)) = super::objects::parse_moved_from(value) else {
+            let Some((name, anchor, frame, pin)) = super::objects::parse_moved_from(value) else {
                 continue;
             };
             let Some(&region) = regions.get(name) else {
@@ -925,7 +925,11 @@ pub(super) fn import_moves(
             let anchor = match anchor {
                 Ok(page) => desk_model::Anchor::Page(page),
                 Err(index) => match body.get(index) {
-                    Some(&paragraph) => desk_model::Anchor::Paragraph(paragraph),
+                    Some(&paragraph) => {
+                        let text = edit.document().paragraph(paragraph)?.text();
+                        let pin = super::objects::parse_pin(&pin, &text);
+                        desk_model::Anchor::Paragraph(paragraph, pin.unwrap_or_default())
+                    }
                     None => continue,
                 },
             };

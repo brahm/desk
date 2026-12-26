@@ -45,7 +45,7 @@ impl Edit {
             .document()
             .objects()
             .iter()
-            .filter(|o| matches!(o.anchor, Anchor::Paragraph(_)))
+            .filter(|o| matches!(o.anchor, Anchor::Paragraph(..)))
             .cloned()
             .collect();
         for mut object in moving {

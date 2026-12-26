@@ -2759,7 +2759,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // The objects, once the body and the pages they go on are there, and
     // the comments of their text (W149).
     let mut object_comments: Vec<(NodeId, usize, odf::Field)> = Vec::new();
-    let moved = objects::import_objects(
+    let later = objects::import_objects(
         source,
         &mut document,
         &mut |document, paragraph, restarts| {
@@ -2952,7 +2952,8 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     }
     // Then the objects that changes moved, with the paragraphs they were
     // at all there.
-    changes::import_moves(source, &mut document, &moved)?;
+    objects::import_pins(&mut document, &later.pins)?;
+    changes::import_moves(source, &mut document, &later.moved)?;
     // And the cells of tables that changes changed (REV-05).
     changes::import_cells(source, &mut document)?;
 

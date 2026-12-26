@@ -344,16 +344,20 @@ impl Edit {
     /// Gives the objects that move with a paragraph that is gone, since
     /// the document was as in `before`, to the paragraph before it, which
     /// took its text if any did, or else to the first one after it (OBJ-01).
+    /// Each keeps the line of its pin where the text of the pin stays, and
+    /// goes to the line of the seam where it went (B-313).
     pub(crate) fn follow_paragraphs(&mut self, before: &crate::Document) -> Result<(), ModelError> {
         if !self.removed_paragraphs() {
             return Ok(());
         }
-        let left: Vec<(NodeId, NodeId)> = self
+        let left: Vec<(NodeId, NodeId, crate::Pin)> = self
             .document()
             .objects()
             .iter()
             .filter_map(|o| match o.anchor {
-                Anchor::Paragraph(id) if !self.document().body().contains(id) => Some((o.id, id)),
+                Anchor::Paragraph(id, pin) if !self.document().body().contains(id) => {
+                    Some((o.id, id, pin))
+                }
                 _ => None,
             })
             .collect();
@@ -362,27 +366,40 @@ impl Edit {
         }
         let body = self.document().body();
         let old = || before.body().iter().map(crate::Paragraph::id);
-        // Where the objects of each paragraph that is gone go.
+        // Where the objects of each paragraph that is gone go, and whether
+        // that is the paragraph before.
         let mut takes = HashMap::new();
         let mut near = old()
             .find(|&id| body.contains(id))
-            .or_else(|| body.get(0).map(crate::Paragraph::id));
+            .or_else(|| body.get(0).map(crate::Paragraph::id))
+            .map(|id| (id, false));
         for id in old() {
             if body.contains(id) {
-                near = Some(id);
+                near = Some((id, true));
             } else {
                 takes.insert(id, near);
             }
         }
-        for (id, gone) in left {
+        // The text of the last paragraph gone ends the one before it.
+        let text = |document: &crate::Document, id: NodeId| {
+            document.paragraph(id).map(crate::Paragraph::text)
+        };
+        for (id, gone, pin) in left {
             // One that was already gone stays as it was.
-            let (Some(&Some(near)), Some(object)) =
+            let (Some(&Some((near, is_before))), Some(object)) =
                 (takes.get(&gone), self.document().objects().get(id))
             else {
                 continue;
             };
             let mut object = object.clone();
-            object.anchor = Anchor::Paragraph(near);
+            let (now, was) = (text(self.document(), near)?, text(before, gone)?);
+            let stays: usize = (now.chars().rev().zip(was.chars().rev()))
+                .take_while(|(a, b)| a == b)
+                .map(|(c, _)| c.len_utf8())
+                .sum();
+            let from_end = (was.len().saturating_sub(pin.at as usize)).min(stays);
+            let at = if is_before { now.len() - from_end } else { 0 };
+            object.anchor = Anchor::Paragraph(near, pin.moved_to(at));
             // It follows the text, which is no move of its own (W148).
             self.untracked(|edit| edit.replace_object(object))?;
         }
@@ -1597,14 +1614,21 @@ mod tests {
         let frame = Frame::from_pt(10.0, 20.0, 30.0, 40.0);
         editor
             .edit("Place", |e| {
-                e.place_object(object, Anchor::Paragraph(second), frame)
+                e.place_object(object, Anchor::Paragraph(second, crate::Pin::START), frame)
             })
             .unwrap();
         // Joined with the paragraph before, as Backspace at its start does.
         editor.edit("Typing", |e| e.join_with_next(first)).unwrap();
-        assert_eq!(anchor(&editor), Anchor::Paragraph(first));
+        let seam = crate::Pin {
+            at: 3,
+            down: Length::ZERO,
+        };
+        assert_eq!(anchor(&editor), Anchor::Paragraph(first, seam));
         editor.undo().unwrap();
-        assert_eq!(anchor(&editor), Anchor::Paragraph(second));
+        assert_eq!(
+            anchor(&editor),
+            Anchor::Paragraph(second, crate::Pin::START)
+        );
         editor.redo().unwrap();
         // The first paragraph goes: the object goes to the one after it.
         editor
@@ -1612,7 +1636,93 @@ mod tests {
                 e.apply(crate::Op::RemoveParagraph { paragraph: first })
             })
             .unwrap();
-        assert_eq!(anchor(&editor), Anchor::Paragraph(third));
+        assert_eq!(anchor(&editor), Anchor::Paragraph(third, crate::Pin::START));
+    }
+
+    #[test]
+    fn b313_a_pin_keeps_its_place_in_the_text() {
+        use crate::{Pin, Position};
+        let mut editor = Editor::new(Document::new_word_processing());
+        let start = editor.document().start();
+        let (first, second, object) = editor
+            .edit("Text", |e| {
+                let end = e.insert_text(start, "One line")?;
+                let next = e.split_paragraph(end)?;
+                e.insert_text(next, "Some words of text")?;
+                let kind = ObjectKind::Shape(Shape::Rectangle);
+                let object = Object::new(e.new_id(), kind, Frame::from_pt(10.0, 20.0, 30.0, 40.0));
+                let id = object.id;
+                e.add_object(object)?;
+                Ok((start.paragraph, next.paragraph, id))
+            })
+            .unwrap();
+        let down = Length::from_pt(12.0);
+        // After "Some words".
+        let pin = |at| Pin { at, down };
+        editor
+            .edit("Place", |e| {
+                let frame = Frame::from_pt(10.0, 20.0, 30.0, 40.0);
+                e.place_object(object, Anchor::Paragraph(second, pin(10)), frame)
+            })
+            .unwrap();
+        let anchor = |editor: &Editor| editor.document().objects().get(object).unwrap().anchor;
+        let at = |offset| Position::new(second, offset);
+        let mut check = |what: &str, change: &dyn Fn(&mut Edit) -> Result<(), ModelError>, to| {
+            editor.edit("Typing", change).unwrap();
+            assert_eq!(anchor(&editor), to, "{what}");
+            editor.undo().unwrap();
+            assert_eq!(
+                anchor(&editor),
+                Anchor::Paragraph(second, pin(10)),
+                "{what}"
+            );
+        };
+        let same = |at| Anchor::Paragraph(second, pin(at));
+        check("before", &|e| e.insert_text(at(4), "ç").map(drop), same(12));
+        check(
+            "at it",
+            &|e| e.insert_text(at(10), " x").map(drop),
+            same(10),
+        );
+        check("after", &|e| e.insert_text(at(12), "x").map(drop), same(10));
+        check(
+            "gone before",
+            &|e| e.delete(at(0), at(5)).map(drop),
+            same(5),
+        );
+        check(
+            "gone around",
+            &|e| e.delete(at(5), at(14)).map(drop),
+            same(5),
+        );
+        check(
+            "split after",
+            &|e| e.split_paragraph(at(10)).map(drop),
+            same(10),
+        );
+        check(
+            "joined",
+            &|e| e.join_with_next(first),
+            Anchor::Paragraph(first, pin(18)),
+        );
+        check(
+            "gone from the paragraph before",
+            &|e| e.delete(Position::new(first, 3), at(5)).map(drop),
+            Anchor::Paragraph(first, pin(8)),
+        );
+        check(
+            "gone from the paragraph before to past it",
+            &|e| e.delete(Position::new(first, 3), at(14)).map(drop),
+            Anchor::Paragraph(first, pin(3)),
+        );
+        // Split before it, it goes with its words.
+        editor
+            .edit("Typing", |e| e.split_paragraph(at(5)).map(drop))
+            .unwrap();
+        let third = editor.document().body().get(2).unwrap().id();
+        assert_eq!(anchor(&editor), Anchor::Paragraph(third, pin(5)));
+        editor.undo().unwrap();
+        assert_eq!(anchor(&editor), same(10));
     }
 
     fn add(editor: &mut Editor, x: f64, y: f64, w: f64, h: f64) -> NodeId {

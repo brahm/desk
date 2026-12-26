@@ -813,7 +813,7 @@ fn with_object(wrap: desk_model::Wrap, anchor: Option<usize>) -> Document {
             object.wrap = wrap;
             object.wrap_margin = Length::ZERO;
             if anchor.is_some() {
-                object.anchor = desk_model::Anchor::Paragraph(second);
+                object.anchor = desk_model::Anchor::Paragraph(second, desk_model::Pin::START);
                 object.frame.y = Length::from_points(10);
             }
             edit.add_object(object)
@@ -879,6 +879,104 @@ fn obj_17_text_goes_around_a_floating_object() {
         through,
         paginate(&document, &mut system).pages[0].lines.len()
     );
+}
+
+/// The document of [`with_object`] with its object pinned `at` bytes in the
+/// second paragraph, on a line `down` points from its top, `below` points
+/// under that line.
+fn pinned(wrap: desk_model::Wrap, at: u32, down: f64, below: f64) -> Document {
+    let mut document = with_object(wrap, Some(1));
+    let mut object = document.objects().iter().next().unwrap().clone();
+    let desk_model::Anchor::Paragraph(paragraph, _) = object.anchor else {
+        panic!("it moves with the text");
+    };
+    let down = Length::from_pt(down);
+    object.anchor = desk_model::Anchor::Paragraph(paragraph, desk_model::Pin { at, down });
+    object.frame.y = down + Length::from_pt(below);
+    document
+        .apply(desk_model::Op::ReplaceObject { object })
+        .unwrap();
+    document
+}
+
+#[test]
+fn b313_an_object_goes_from_the_line_of_its_pin() {
+    use desk_model::Wrap;
+    let mut system = TextSystem::new();
+    for wrap in [Wrap::Through, Wrap::Both, Wrap::AboveAndBelow] {
+        // Of the fourth line, wherever that line was before.
+        let through = paginate(&pinned(Wrap::Through, 0, 0.0, 0.0), &mut system);
+        let line = |layout: &DocumentLayout, n: usize| {
+            let all = layout.pages.iter().enumerate();
+            let mut lines = all.flat_map(|(p, page)| page.lines.iter().map(move |l| (p, l)));
+            let (page, line) = lines
+                .find(|(_, l)| l.paragraph == 1 && l.index == n)
+                .unwrap();
+            (page, line.top(), line.bottom(), line.line.range.clone())
+        };
+        let (_, top, bottom, range) = line(&through, 3);
+        let end = u32::try_from(range.end).unwrap();
+        for down in [0.0, 100.0] {
+            let below = f64::from(bottom - top) + 1.0;
+            let layout = paginate(&pinned(wrap, end, down, below), &mut system);
+            let object = &layout.pages[0].objects[0];
+            let (page, top, bottom, same) = line(&layout, 3);
+            assert_eq!((page, same), (0, range.clone()), "{wrap:?}");
+            assert!((object.y - bottom - 1.0).abs() < 0.1, "{wrap:?} {top}");
+            assert_eq!(object.paragraph, Some(1));
+            let lines = beside(&layout, object.y + 0.5, object.y + object.height - 0.5);
+            match wrap {
+                Wrap::AboveAndBelow => assert!(lines.is_empty(), "{lines:?}"),
+                Wrap::Both => assert!(
+                    lines.iter().all(|&(a, b)| b <= 100.5 || a >= 169.5),
+                    "{lines:?}"
+                ),
+                _ => {}
+            }
+            // Every line of the paragraph once, in order.
+            let of = |layout: &DocumentLayout| -> Vec<usize> {
+                let lines = layout.pages.iter().flat_map(|p| &p.lines);
+                let of = lines.filter(|l| l.paragraph == 1);
+                of.map(|l| l.line.range.start).collect()
+            };
+            let starts = of(&layout);
+            assert!(starts.windows(2).all(|w| w[0] <= w[1]), "{starts:?}");
+            assert_eq!(starts[0], 0);
+            assert_eq!(
+                layout.pages.iter().map(|p| p.objects.len()).sum::<usize>(),
+                1
+            );
+        }
+        // One pinned where the paragraph goes on shows on that page.
+        let last = u32::try_from("words of text that wrap ".len() * 40).unwrap();
+        let mut editor = desk_model::Editor::new(pinned(wrap, last, 0.0, 20.0));
+        editor
+            .edit("Setup", |edit| edit.set_page_setup(setup(250.0)))
+            .unwrap();
+        let layout = paginate(editor.document(), &mut system);
+        let on: Vec<usize> = (layout.pages.iter().enumerate())
+            .filter(|(_, p)| !p.objects.is_empty())
+            .map(|(i, _)| i)
+            .collect();
+        let end = layout.pages.iter().rposition(|p| !p.lines.is_empty());
+        assert_eq!(on, [end.unwrap()], "{wrap:?}");
+        assert!(end > Some(0));
+        let lines = &layout.pages[on[0]].lines;
+        let object = &layout.pages[on[0]].objects[0];
+        let line = lines.iter().rfind(|l| l.paragraph == 1).unwrap();
+        assert!((object.y - line.top() - 20.0).abs() < 0.1, "{wrap:?}");
+    }
+}
+
+#[test]
+fn b313_a_pin_left_at_the_start_keeps_the_object_at_its_line() {
+    // As when the text before the pin goes: 10 points under the first line's
+    // top, where it was 10 under that of the line of the pin.
+    let mut system = TextSystem::new();
+    let layout = paginate(&pinned(desk_model::Wrap::Both, 0, 30.0, 10.0), &mut system);
+    let page = &layout.pages[0];
+    let first = page.lines.iter().find(|l| l.paragraph == 1).unwrap();
+    assert!((page.objects[0].y - first.top() - 10.0).abs() < 0.01);
 }
 
 #[test]

@@ -212,11 +212,62 @@ impl Edit {
         self.ops.iter().any(removes)
     }
 
-    /// Applies one operation.
+    /// Applies one operation. The objects pinned in the text it replaces
+    /// keep their place in what stays of it (B-313).
     pub fn apply(&mut self, op: Op) -> Result<(), ModelError> {
+        let text = match &op {
+            Op::ReplaceText {
+                paragraph,
+                range,
+                runs,
+            } => Some((*paragraph, range.clone(), runs.iter().map(Run::len).sum())),
+            _ => None,
+        };
         let inverse = self.doc.apply(op.clone())?;
         self.ops.push(op);
         self.inverse.push(inverse);
+        if let Some((paragraph, range, len)) = text {
+            self.pin_again(paragraph, |pin| (paragraph, pin.after(&range, len)))?;
+        }
+        Ok(())
+    }
+
+    /// Gives the objects that move with a paragraph, and the places they
+    /// were moved from, the paragraph and the pin that `now` says for the
+    /// pin of each. They follow the text, which is no move of their own
+    /// (W148).
+    pub(crate) fn pin_again(
+        &mut self,
+        paragraph: NodeId,
+        now: impl Fn(crate::Pin) -> (NodeId, crate::Pin),
+    ) -> Result<(), ModelError> {
+        let follow = |anchor: crate::Anchor| match anchor {
+            crate::Anchor::Paragraph(id, pin) if id == paragraph => {
+                let (id, pin) = now(pin);
+                crate::Anchor::Paragraph(id, pin)
+            }
+            other => other,
+        };
+        let followed: Vec<crate::Object> = self
+            .doc
+            .objects()
+            .iter()
+            .filter_map(|object| {
+                let anchor = follow(object.anchor);
+                let moved = object.moved.map(|moved| crate::Moved {
+                    anchor: follow(moved.anchor),
+                    ..moved
+                });
+                ((anchor, moved) != (object.anchor, object.moved)).then(|| crate::Object {
+                    anchor,
+                    moved,
+                    ..object.clone()
+                })
+            })
+            .collect();
+        for object in followed {
+            self.apply(Op::ReplaceObject { object })?;
+        }
         Ok(())
     }
 
@@ -349,6 +400,14 @@ impl Edit {
             })?;
         }
         let id = self.new_id();
+        // The objects pinned in the text that goes to the second go with
+        // it (B-313).
+        self.pin_again(at.paragraph, |pin| {
+            match (pin.at as usize).checked_sub(at.offset) {
+                Some(rest) if rest > 0 => (id, pin.moved_to(rest)),
+                _ => (at.paragraph, pin),
+            }
+        })?;
         if !tail.is_empty() {
             self.apply(Op::ReplaceText {
                 paragraph: at.paragraph,
@@ -1546,7 +1605,10 @@ impl Edit {
             return self.change_member(object.id, Some(object));
         }
         let floating = |anchor: crate::Anchor| {
-            matches!(anchor, crate::Anchor::Page(_) | crate::Anchor::Paragraph(_))
+            matches!(
+                anchor,
+                crate::Anchor::Page(_) | crate::Anchor::Paragraph(..)
+            )
         };
         let old = self.doc.objects().get(object.id).cloned();
         // A table holds each object of its cells once, of those in the

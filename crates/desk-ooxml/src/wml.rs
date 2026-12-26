@@ -406,6 +406,9 @@ pub enum AnchorFrom {
     Page,
     /// The left of the page and the top of the paragraph.
     Paragraph,
+    /// The left of the page and the top of the line that its place in the
+    /// text is in.
+    Line,
 }
 
 /// How the text goes around a floating drawing.

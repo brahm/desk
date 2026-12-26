@@ -920,3 +920,63 @@ fn w071_paragraphs_from_right_to_left_are_kept() {
     assert!(xml.contains("w:left=\"720\""), "{xml}");
     check(&again(&document), "Word");
 }
+
+#[test]
+fn b313_the_pin_of_an_object_goes_to_odf_and_word_and_comes_back() {
+    use desk_model::{Anchor, CharAttrs, Frame, Length, Object, Pin, Shape};
+    let mut editor = desk_model::Editor::new(Document::new_word_processing());
+    let start = editor.document().start();
+    let text = "Força de água em café e pão";
+    let at = u32::try_from("Força de água".len()).unwrap();
+    editor
+        .edit("Objects", |edit| {
+            let end = edit.insert_text(start, "One")?;
+            let next = edit.split_paragraph(end)?;
+            let end = edit.insert_text(next, text)?;
+            let from = desk_model::Position::new(next.paragraph, "Força ".len());
+            let underlined = CharAttrs {
+                underline: Some(desk_model::LineStyle::Single),
+                ..CharAttrs::default()
+            };
+            edit.set_character_attrs(from, end, &underlined)?;
+            let kind = ObjectKind::Shape(Shape::Rectangle);
+            let mut object =
+                Object::new(edit.new_id(), kind, Frame::from_pt(90.0, 32.0, 30.0, 30.0));
+            let down = Length::from_points(20);
+            object.anchor = Anchor::Paragraph(next.paragraph, Pin { at, down });
+            edit.add_object(object)
+        })
+        .unwrap();
+    let document = editor.document();
+    let pinned = |document: &Document| {
+        let object = document.objects().iter().next().unwrap();
+        let Anchor::Paragraph(paragraph, pin) = object.anchor else {
+            panic!("it moves with the text: {:?}", object.anchor);
+        };
+        let index = document.body().index_of(paragraph).unwrap();
+        (index, pin, object.frame)
+    };
+    let (_, _, frame) = pinned(document);
+    let odt = desk_filters::write_odt(document).unwrap();
+    let down = Length::from_points(20);
+    assert_eq!(
+        pinned(&read_odt(&odt).unwrap()),
+        (1, Pin { at, down }, frame)
+    );
+
+    // Word measures it from the line that it is in.
+    let bytes = write_docx(document, &DocxExtras::default()).unwrap();
+    let mut zip = zip::ZipArchive::new(Cursor::new(&bytes)).unwrap();
+    let mut body = String::new();
+    let mut part = zip.by_name("word/document.xml").unwrap();
+    std::io::Read::read_to_string(&mut part, &mut body).unwrap();
+    assert!(
+        body.contains("<wp:positionV relativeFrom=\"line\"><wp:posOffset>152400<"),
+        "{body}"
+    );
+    let back = read_docx(&bytes).unwrap();
+    assert_eq!(texts(&back), ["One", text]);
+    let (index, pin, frame) = pinned(&back);
+    assert_eq!((index, pin.at), (1, at));
+    assert!((frame.y - pin.down - Length::from_points(12)).to_pt().abs() < 0.1);
+}

@@ -797,7 +797,7 @@ impl<'a> Book<'a> {
         let first_id = body.first().map(|p| p.id());
         for object in document.objects().iter() {
             let paragraph = match object.anchor {
-                desk_model::Anchor::Paragraph(p) => Some(p),
+                desk_model::Anchor::Paragraph(p, _) => Some(p),
                 desk_model::Anchor::Page(page) => self
                     .extras
                     .page_starts

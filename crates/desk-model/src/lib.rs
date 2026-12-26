@@ -163,7 +163,7 @@ pub use object::{
     Adjustments, AlphaOutline, AlphaSeed, Anchor, ContourParts, Fill, Frame, FrameStyle, Gradient,
     GradientStop, GraphicStyle, Histogram, ImageFill, LineEnd, MAX_SHAPE_SIDES, Moved, Object,
     ObjectKind, ObjectShadow, Objects, POLYGON_SCALE, PathPart, PathPoint, PictureFrame,
-    PictureSettings, ShadowKind, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
+    PictureSettings, Pin, ShadowKind, Shape, Stroke, TextBox, VerticalAlignment, Wrap,
 };
 pub use object_edit::{
     Distribution, Layer, LayoutPagesClip, ObjectAlignment, TextStyling, bounding_box,

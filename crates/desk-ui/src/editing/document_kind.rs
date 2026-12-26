@@ -47,7 +47,7 @@ impl TextEditor {
                 .flat_map(|(page, laid)| {
                     laid.objects
                         .iter()
-                        .filter(|o| matches!(o.object.anchor, Anchor::Paragraph(_)))
+                        .filter(|o| matches!(o.object.anchor, Anchor::Paragraph(..)))
                         .map(move |o| PlacedOnPage {
                             object: o.object.id,
                             page: u32::try_from(page).unwrap_or(u32::MAX),
@@ -127,7 +127,7 @@ mod tests {
                 ObjectKind::Shape(Shape::Rectangle),
                 Frame::from_pt(10.0, 20.0, 100.0, 50.0),
             );
-            shape.anchor = Anchor::Paragraph(first);
+            shape.anchor = Anchor::Paragraph(first, desk_model::Pin::START);
             let id = shape.id;
             document
                 .apply(Op::InsertObject {

@@ -125,7 +125,10 @@ fn sf13_ac4_no_object_of_a_presentation_is_lost_on_saving() {
     editor
         .edit("Stray", |edit| {
             let paragraph = edit.document().body().get(0).map(|p| p.id());
-            let anchors = [Some(Anchor::Page(9)), paragraph.map(Anchor::Paragraph)];
+            let anchors = [
+                Some(Anchor::Page(9)),
+                paragraph.map(|p| Anchor::Paragraph(p, desk_model::Pin::START)),
+            ];
             for anchor in anchors.into_iter().flatten() {
                 let mut shape = Object::new(
                     edit.new_id(),

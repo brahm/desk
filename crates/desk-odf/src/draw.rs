@@ -501,6 +501,9 @@ pub struct DrawObject {
     /// change moved or resized it, as Desk writes it (W148, REV-01,
     /// odf-extensions.md).
     pub moved_from: Option<String>,
+    /// `desk:pin`: where in its paragraph an object that moves with the
+    /// text is pinned, as Desk writes it (B-313, odf-extensions.md).
+    pub pin: Option<String>,
     /// The `desk:annotation`s in it: the comments on the object itself,
     /// each with its replies after it (W149, odf-extensions.md).
     pub annotations: Vec<crate::Annotation>,
@@ -572,6 +575,7 @@ impl DrawObject {
             contour_parts: Vec::new(),
             origin: None,
             moved_from: None,
+            pin: None,
             annotations: Vec::new(),
             link: None,
             action: None,
@@ -1384,6 +1388,7 @@ fn draw_object_at(
         contour_parts,
         origin: e.attr(DESK, "origin").map(str::to_owned),
         moved_from: e.attr(DESK, "moved-from").map(str::to_owned),
+        pin: e.attr(DESK, "pin").map(str::to_owned),
         annotations: e
             .elements()
             .filter(|c| c.name.is(DESK, "annotation"))
@@ -1600,6 +1605,7 @@ fn write_shape(w: &mut Writer, object: &DrawObject, flow: &dyn Fn(&mut Writer, &
     }
     w.attr_opt("desk:origin", object.origin.as_deref());
     w.attr_opt("desk:moved-from", object.moved_from.as_deref());
+    w.attr_opt("desk:pin", object.pin.as_deref());
     if let Some(keep) = object.keep_proportions {
         w.attr("desk:keep-proportions", if keep { "true" } else { "false" });
     }

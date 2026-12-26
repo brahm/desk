@@ -217,7 +217,7 @@ fn rev_01_what_comes_after_a_deletion_stays_on_its_paragraph() {
     let (lines, _) = described(&document);
     assert_eq!(lines, ["One [-a-]¶-", "[-b-]¶-", "[-c-]two", "Three"]);
     let object = document.objects().iter().next().unwrap();
-    let desk_model::Anchor::Paragraph(at) = object.anchor else {
+    let desk_model::Anchor::Paragraph(at, _) = object.anchor else {
         panic!("{:?}", object.anchor);
     };
     assert_eq!(document.paragraph(at).unwrap().text(), "Three");
@@ -1410,6 +1410,10 @@ fn rev_01_objects_moved_or_resized_are_kept_in_odt() {
     use desk_model::{Anchor, Frame, Length, Object, Shape, TextSettings, Tracking};
     let mut editor = desk_model::Editor::new(Document::new_word_processing());
     let start = editor.document().start();
+    let pin = desk_model::Pin {
+        at: 2,
+        down: Length::from_points(3),
+    };
     let (fixed, moving) = editor
         .edit("Objects", |edit| {
             let end = edit.insert_text(start, "One")?;
@@ -1426,7 +1430,8 @@ fn rev_01_objects_moved_or_resized_are_kept_in_odt() {
                 Shape::Rectangle.into(),
                 Frame::from_pt(90.0, 10.0, 30.0, 30.0),
             );
-            moving.anchor = Anchor::Paragraph(next.paragraph);
+            // Pinned after its second letter (B-313).
+            moving.anchor = Anchor::Paragraph(next.paragraph, pin);
             let ids = (fixed.id, moving.id);
             edit.add_object(fixed)?;
             edit.add_object(moving)?;
@@ -1447,7 +1452,7 @@ fn rev_01_objects_moved_or_resized_are_kept_in_odt() {
             edit.move_objects(&[fixed], Length::from_pt(20.0), Length::from_pt(-10.0))?;
             edit.place_object(
                 moving,
-                Anchor::Paragraph(first),
+                Anchor::Paragraph(first, desk_model::Pin::START),
                 Frame::from_pt(80.0, 5.0, 60.0, 45.0),
             )
         })
@@ -1500,11 +1505,11 @@ fn rev_01_objects_moved_or_resized_are_kept_in_odt() {
                 ))
             ),
             (
-                Anchor::Paragraph(read_first),
+                Anchor::Paragraph(read_first, desk_model::Pin::START),
                 Frame::from_pt(80.0, 5.0, 60.0, 45.0),
                 Some((
                     ana,
-                    Anchor::Paragraph(second),
+                    Anchor::Paragraph(second, pin),
                     Frame::from_pt(90.0, 10.0, 30.0, 30.0)
                 ))
             ),
@@ -1528,7 +1533,7 @@ fn rev_01_objects_moved_or_resized_are_kept_in_odt() {
                 None
             ),
             (
-                Anchor::Paragraph(second),
+                Anchor::Paragraph(second, pin),
                 Frame::from_pt(90.0, 10.0, 30.0, 30.0),
                 None
             ),

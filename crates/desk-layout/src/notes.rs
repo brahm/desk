@@ -314,18 +314,18 @@ impl NotePlan {
             room.floats = std::sync::Arc::new(
                 room.floats
                     .iter()
-                    .map(|f| crate::objects::Floating {
-                        anchor: match f.anchor {
-                            crate::objects::Place::Paragraph(p) => joins
-                                .get(p)
-                                .copied()
-                                .flatten()
-                                .map_or(f.anchor, |(head, _)| {
-                                    crate::objects::Place::Paragraph(head)
-                                }),
-                            page => page,
-                        },
-                        ..f.clone()
+                    .map(|f| {
+                        let mut joined = f.clone();
+                        if let crate::objects::Place::Paragraph(p) = f.anchor
+                            && let Some((head, start)) = joins.get(p).copied().flatten()
+                        {
+                            joined.anchor = crate::objects::Place::Paragraph(head);
+                            if f.object.anchor != desk_model::Anchor::InText {
+                                let start = u32::try_from(start).unwrap_or(u32::MAX);
+                                joined.pin.at = joined.pin.at.saturating_add(start);
+                            }
+                        }
+                        joined
                     })
                     .collect(),
             );

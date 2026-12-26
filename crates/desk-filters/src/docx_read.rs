@@ -499,6 +499,23 @@ fn mark(field: odf::Field) -> odf::Span {
     }
 }
 
+/// How many characters the document has of a paragraph read so far: those
+/// of its text, and one for each field, note and object in it.
+fn characters(paragraph: &odf::Paragraph) -> usize {
+    let of = |span: &odf::Span| match &span.field {
+        None => span.text.chars().count(),
+        Some(
+            odf::Field::Annotation(_)
+            | odf::Field::AnnotationEnd { .. }
+            | odf::Field::Change { .. }
+            | odf::Field::ChangeStart { .. }
+            | odf::Field::ChangeEnd { .. },
+        ) => 0,
+        Some(_) => 1,
+    };
+    paragraph.spans.iter().map(of).sum()
+}
+
 /// Whether a paragraph has anything shown yet.
 fn has_text(paragraph: &odf::Paragraph) -> bool {
     !paragraph.frames.is_empty()
@@ -1843,6 +1860,10 @@ impl<'a> Converter<'a> {
                 distance,
             } => {
                 let page = *from == w::AnchorFrom::Page;
+                // From the line that it is in: the pin goes after the
+                // character that follows it there (B-313).
+                object.pin = (*from == w::AnchorFrom::Line)
+                    .then(|| format!("{} 0pt", characters(pieces.current()) + 1));
                 object.anchor = Some(if page { "page" } else { "paragraph" }.to_owned());
                 turn(&mut object, emu(offset.0), emu(offset.1));
                 object.z_index = Some(*order);

@@ -1358,9 +1358,10 @@ pub enum Anchor {
     /// the top left corner of the paper, as Pages keeps floating objects.
     Page(u32),
     /// Moving with a paragraph of the body, as other programs anchor
-    /// objects: the frame is measured from the left of the paper and the
-    /// top of the first line of the paragraph, on the page it starts on.
-    Paragraph(NodeId),
+    /// objects, from the line where its pin is (B-313): the frame is
+    /// measured from the left of the paper and the top of the paragraph,
+    /// as far up from that line as the pin says.
+    Paragraph(NodeId, Pin),
     /// In the line of the text of the body, as a character, where its
     /// mark is (see [`crate::Field::ObjectMark`]); the frame gives only its
     /// size, and the text does not wrap around it (OBJ-01).
@@ -1377,6 +1378,53 @@ pub enum Anchor {
     /// On a sheet of Desk Tables, by its identifier: the frame is
     /// measured from the top left corner of the sheet (D-059).
     Sheet(NodeId),
+}
+
+/// Where in its paragraph an object that moves with the text is pinned, as
+/// Pages pins it: at the end of the last line above its top, so that what is
+/// added before the pin takes the object down (B-313).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Pin {
+    /// The offset in the text of the paragraph, in bytes. The line of the
+    /// pin is the last one that starts before it, or the first one.
+    pub at: u32,
+    /// How far that line was from the top of the paragraph when the object
+    /// was put there: the object is as far from the line as its frame is
+    /// from this.
+    pub down: Length,
+}
+
+impl Pin {
+    /// The first line of the paragraph.
+    pub const START: Self = Self {
+        at: 0,
+        down: Length::ZERO,
+    };
+
+    /// The pin after the text of a range of its paragraph became `len`
+    /// bytes long. One in the text that goes stays where the text was, but
+    /// in text as long, which a change of format gives, it keeps its place.
+    pub(crate) fn after(self, range: &std::ops::Range<usize>, len: usize) -> Self {
+        let at = self.at as usize;
+        let at = if at <= range.start {
+            at
+        } else if at >= range.end {
+            at - range.len() + len
+        } else if range.len() == len {
+            at
+        } else {
+            range.start
+        };
+        self.moved_to(at)
+    }
+
+    /// The pin at another offset, in the same line.
+    pub(crate) fn moved_to(self, at: usize) -> Self {
+        Self {
+            at: u32::try_from(at).unwrap_or(u32::MAX),
+            ..self
+        }
+    }
 }
 
 impl Anchor {

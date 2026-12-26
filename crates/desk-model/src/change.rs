@@ -263,7 +263,7 @@ impl crate::Edit {
         for object in moved {
             let before = object.moved.expect("it was moved");
             let there = match before.anchor {
-                crate::Anchor::Paragraph(id) => self.document().paragraph(id).is_ok(),
+                crate::Anchor::Paragraph(id, _) => self.document().paragraph(id).is_ok(),
                 _ => true,
             };
             let mut placed = if accept || !there {

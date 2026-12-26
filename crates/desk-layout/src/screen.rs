@@ -96,10 +96,9 @@ pub fn paginate_screen(
             .iter()
             .filter(|o| {
                 before.is_some()
-                    && document
-                        .objects()
-                        .get(o.object.id)
-                        .is_some_and(|d| Some(d.anchor) == before.map(Anchor::Paragraph))
+                    && document.objects().get(o.object.id).is_some_and(
+                        |d| matches!(d.anchor, Anchor::Paragraph(p, _) if Some(p) == before),
+                    )
             })
             .map(|o| o.y)
             .fold(top, f32::min);
@@ -237,7 +236,9 @@ fn screen_document_with(document: &Document, width: f64, zoom: f64, fits: &Fits)
     // that go above it.
     let last = body.last().copied();
     let mut objects: Vec<_> = screen.objects().iter().cloned().collect();
-    objects.sort_by_key(|o| last.is_some_and(|p| o.anchor == Anchor::Paragraph(p)));
+    objects.sort_by_key(|o| {
+        last.is_some_and(|last| matches!(o.anchor, Anchor::Paragraph(p, _) if p == last))
+    });
     // How far down the objects already in the flow of each paragraph
     // reach, so that the next goes under them.
     let mut stacked: std::collections::HashMap<(desk_model::NodeId, bool), f64> =
@@ -249,7 +250,7 @@ fn screen_document_with(document: &Document, width: f64, zoom: f64, fits: &Fits)
                 apply(&mut screen, Op::ReplaceObject { object });
                 continue;
             }
-            Anchor::Paragraph(id) => index_of(id),
+            Anchor::Paragraph(id, _) => index_of(id),
             Anchor::Page(_) | Anchor::Master(..) | Anchor::Sheet(_) => None,
         };
         let Some(after) = after else {
@@ -290,7 +291,7 @@ fn screen_document_with(document: &Document, width: f64, zoom: f64, fits: &Fits)
         let top = stacked.entry((holder, below)).or_insert(start);
         object.frame.y = Length::from_pt(*top);
         *top += h + OBJECT_GAP;
-        object.anchor = Anchor::Paragraph(holder);
+        object.anchor = Anchor::Paragraph(holder, desk_model::Pin::START);
         object.wrap_margin = Length::from_pt(OBJECT_GAP);
         object.wrap = if below && fits.last.is_none() {
             Wrap::Through

@@ -1375,6 +1375,9 @@ impl Reader<'_> {
                 };
                 let (_, x) = offset("wp:positionH", true);
                 let (page, y) = offset("wp:positionV", false);
+                let line = a
+                    .child("wp:positionV")
+                    .is_some_and(|p| p.attr("relativeFrom") == Some("line"));
                 let wrap = if a.child("wp:wrapNone").is_some() {
                     WrapKind::None
                 } else if a.child("wp:wrapTopAndBottom").is_some() {
@@ -1395,6 +1398,8 @@ impl Reader<'_> {
                 Placement::Anchored {
                     from: if page {
                         AnchorFrom::Page
+                    } else if line {
+                        AnchorFrom::Line
                     } else {
                         AnchorFrom::Paragraph
                     },

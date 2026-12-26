@@ -23,9 +23,15 @@ fn shape(document: &mut Document, anchor: Anchor) -> Object {
 fn w017_a_document_converts_to_page_layout_and_back() {
     let mut document = Document::new_word_processing();
     let first = document.body().get(0).unwrap().id();
-    let moving = shape(&mut document, Anchor::Paragraph(first));
+    let moving = shape(
+        &mut document,
+        Anchor::Paragraph(first, desk_model::Pin::START),
+    );
     let fixed = shape(&mut document, Anchor::Page(1));
-    let lost = shape(&mut document, Anchor::Paragraph(first));
+    let lost = shape(
+        &mut document,
+        Anchor::Paragraph(first, desk_model::Pin::START),
+    );
     let (moving_id, fixed_id, lost_id) = (moving.id, fixed.id, lost.id);
     for (index, object) in [moving, fixed, lost].into_iter().enumerate() {
         document.apply(Op::InsertObject { index, object }).unwrap();

@@ -15,6 +15,7 @@
 //! of how it looks, which the caller draws: `desk-filters` has no
 //! renderer.
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 
 use desk_model::{
@@ -671,6 +672,18 @@ impl<'a> Exporter<'a> {
         })
     }
 
+    /// Where in the text of its paragraph an object that is pinned past
+    /// the start of it goes: before the last character of the line of its
+    /// pin, for Word to take that line (B-313).
+    fn pinned_at(&self, object: NodeId, paragraph: &Paragraph) -> Option<usize> {
+        let Anchor::Paragraph(_, pin) = self.document.objects().get(object)?.anchor else {
+            return None;
+        };
+        let text = paragraph.text();
+        let before = text.char_indices().map(|(i, _)| i);
+        before.take_while(|&i| i < pin.at as usize).last()
+    }
+
     /// The drawing of an object, in the line or floating, with the comments
     /// on it around it.
     fn drawing(&mut self, id: NodeId, line: &mut Line, inline: bool) {
@@ -696,7 +709,7 @@ impl<'a> Exporter<'a> {
             let setup = self.document.page_setup();
             let text = (setup.width - setup.margin_left - setup.margin_right).to_pt();
             let index = match object.anchor {
-                Anchor::Paragraph(id) => self.document.body().index_of(id).unwrap_or(0),
+                Anchor::Paragraph(id, _) => self.document.body().index_of(id).unwrap_or(0),
                 _ => 0,
             };
             let column = self
@@ -716,14 +729,23 @@ impl<'a> Exporter<'a> {
                 Wrap::Through => (w::WrapKind::None, false),
                 Wrap::Behind => (w::WrapKind::None, true),
             };
+            let mut y = object.frame.y;
             let (from, wrap, behind) = match object.anchor {
-                Anchor::Paragraph(_) => (w::AnchorFrom::Paragraph, wrap, behind),
+                Anchor::Paragraph(_, pin) => {
+                    y = y - pin.down;
+                    let from = if pin.at > 0 {
+                        w::AnchorFrom::Line
+                    } else {
+                        w::AnchorFrom::Paragraph
+                    };
+                    (from, wrap, behind)
+                }
                 Anchor::Master(..) => (w::AnchorFrom::Page, w::WrapKind::None, true),
                 _ => (w::AnchorFrom::Page, wrap, behind),
             };
             w::Placement::Anchored {
                 from,
-                offset: (emu(object.frame.x), emu(object.frame.y)),
+                offset: (emu(object.frame.x), emu(y)),
                 wrap,
                 behind,
                 order: self.order,
@@ -1023,6 +1045,8 @@ impl<'a> Exporter<'a> {
                 ..w::Run::default()
             }));
         }
+        // The objects pinned in the text, with where.
+        let mut pinned: Vec<(usize, NodeId)> = Vec::new();
         if story == Story::Body
             && let Some(objects) = self.anchored.get(&paragraph.id()).cloned()
         {
@@ -1033,12 +1057,21 @@ impl<'a> Exporter<'a> {
                 );
                 if is_table {
                     tables.push(object);
+                } else if let Some(at) = self.pinned_at(object, paragraph) {
+                    pinned.push((at, object));
                 } else {
                     self.drawing(object, &mut line, false);
                 }
             }
         }
-        for run in paragraph.runs() {
+        pinned.sort_by_key(|(at, _)| *at);
+        for (before, run) in &runs_between(paragraph, &pinned) {
+            // The objects pinned here go out of any link and change.
+            for &object in before {
+                line.close_link(self);
+                line.close_change(self);
+                self.drawing(object, &mut line, false);
+            }
             let resolved = self.resolved(style, run);
             // Comments that end before this run and those that start.
             let comments: Vec<NodeId> = resolved
@@ -1323,6 +1356,47 @@ impl<'a> Exporter<'a> {
         props.left = Some(left);
         props.first_line = Some(-hanging);
     }
+}
+
+/// The runs of a paragraph, each with the objects that go before it: those
+/// pinned at an offset, in the order of the text, cut the run there, but
+/// not one with a reading, which they go before.
+fn runs_between<'a>(
+    paragraph: &'a Paragraph,
+    pinned: &[(usize, NodeId)],
+) -> Vec<(Vec<NodeId>, Cow<'a, Run>)> {
+    let mut out = Vec::new();
+    let mut pinned = pinned.iter().copied().peekable();
+    let mut start = 0;
+    for run in paragraph.runs() {
+        let end = start + run.len();
+        let mut from = 0;
+        let mut before = Vec::new();
+        while let Some((at, object)) = pinned.next_if(|&(at, _)| at < end) {
+            let cut = if run.attrs.ruby.is_some() {
+                0
+            } else {
+                at.saturating_sub(start)
+            };
+            if cut > from
+                && let Some(text) = run.text().get(from..cut)
+            {
+                let part = Run::with_attrs(text, run.style, run.attrs.clone());
+                out.push((std::mem::take(&mut before), Cow::Owned(part)));
+                from = cut;
+            }
+            before.push(object);
+        }
+        let rest = if from == 0 {
+            Cow::Borrowed(run)
+        } else {
+            let text = run.text().get(from..).unwrap_or_default();
+            Cow::Owned(Run::with_attrs(text, run.style, run.attrs.clone()))
+        };
+        out.push((before, rest));
+        start = end;
+    }
+    out
 }
 
 /// Where the text of an item starts, and how far its label hangs to the
@@ -1949,7 +2023,7 @@ fn export(document: &Document, extras: &DocxExtras) -> w::WordDocument {
     let first = document.body().iter().next().map(Paragraph::id);
     for object in document.objects().iter() {
         let paragraph = match object.anchor {
-            Anchor::Paragraph(p) => Some(p),
+            Anchor::Paragraph(p, _) => Some(p),
             Anchor::Page(page) => extras.page_starts.get(page as usize).copied().or(first),
             _ => None,
         };

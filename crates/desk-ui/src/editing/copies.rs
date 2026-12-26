@@ -107,7 +107,7 @@ impl TextEditor {
                 page.get_or_insert(on);
                 let object = &placed.object;
                 match object.anchor {
-                    Anchor::Paragraph(_) => {
+                    Anchor::Paragraph(..) => {
                         moving.push(object.id);
                         let dx = Length::from_pt(f64::from(placed.x)) - object.frame.x;
                         let dy = Length::from_pt(f64::from(placed.y)) - object.frame.y;
@@ -803,11 +803,11 @@ mod tests {
             let own = place();
             let copied = editor.selected_on_page().unwrap();
             editor.duplicate_objects();
-            assert!(matches!(anchor(), Anchor::Paragraph(_)));
+            assert!(matches!(anchor(), Anchor::Paragraph(..)));
             // Pasted, it goes in the middle of what is in sight, and the next
             // one beside it (AC-46 of docs/specs/B-124-arrange.md).
             editor.paste_copied(&copied);
-            assert!(matches!(anchor(), Anchor::Paragraph(_)));
+            assert!(matches!(anchor(), Anchor::Paragraph(..)));
             let there = place();
             let (left, top, right, bottom) = editor.view.in_sight().unwrap();
             let (width, height) = editor.view.page_size(0).unwrap();
