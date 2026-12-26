@@ -503,7 +503,7 @@ def tables_canvas(selection='cell', editing=False):
             cr.line_to(xx, ty + 3 * rh)
         cr.stroke()
         if selection in OBJECTS:
-            info['image'] = (ox + 236, ty - 4, 190, 132)
+            info['image'] = (ox + 200, ty - 28, 330, 196) if selection.startswith('chart-') else (ox + 236, ty - 4, 190, 132)
             OBJECTS[selection](cr, *info['image'])
 
     area.set_draw_func(draw)
