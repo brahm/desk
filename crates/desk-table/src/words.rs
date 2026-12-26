@@ -104,6 +104,8 @@ pub struct Words {
     pub clock: &'static str,
     /// What says that a time is before or after noon.
     pub day_periods: [&'static str; 2],
+    /// The words of the era before and since the year 1.
+    pub eras: [&'static str; 2],
     /// True and false, as cells show them, in capitals.
     pub true_word: &'static str,
     /// See `true_word`.

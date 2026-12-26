@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd} {d} {mon} {y}",
     clock: "{h}:{min} {ap}",
     day_periods: ["fm", "em"],
+    eras: ["f.Kr.", "e.Kr."],
     true_word: "SANT",
     false_word: "FALSKT",
     plural: one_and_many,

@@ -1000,7 +1000,12 @@ the Data Format menu lists by name, are kept in the `CustomFormats` item
 of the `DeskTextSettings` set in `settings.xml`, written only when there
 is one. Each line is one format, in the order of the menu, as a JSON
 object with `name` and `pattern`, the pattern in the syntax of
-spreadsheets that `desk:table` keeps for a cell. A cell keeps its own
+spreadsheets that `desk:table` keeps for a cell. What that syntax has no
+sign for is a tag: `[Hundreds]`, `[Thousands]`, `[Millions]`, `[Billions]`,
+`[Trillions]` and `[Percent]` for a scale whose letter is not written,
+`[$` with a sign and `]` for a currency, and `[Text]` before a format of
+text that leaves the text of the cell out. A `*` with a space is the
+flexible space, and a rule is a test before its format, as `[<0]`. A cell keeps its own
 copy of its format in `desk:table`, so a format renamed or deleted in the
 menu stays on the cells that have it. Other programs ignore the item.
 

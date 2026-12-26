@@ -239,8 +239,8 @@ T082	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, 
 T083	numbers	Done	C4	SF-46	Table	1	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Wrap text in the cell
 T084	numbers	Started	C4	SF-51	Table	15	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122 B-137	Automatic, number, currency, percentage, date and time, duration, fraction, scientific and text formats
 T085	numbers	Done	C4	SF-51	Table	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Numeral system (bases 2 to 36, two's complement)
-T086	numbers	Started	C4	SF-51	Table	0	0	0	16	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122	Custom formats
-T087	numbers	Done	C4	SF-51	Table	2	0	0	1	reusable	Every row of the survey that cites it was seen to work.	-	Full list of currencies
+T086	numbers	Done	C4	SF-51	Table	16	0	0	0	review	The inventory asks for a second look: the target changed.	-	Custom formats
+T087	numbers	Done	C4	SF-51	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Full list of currencies
 T090	numbers	Started	C4	SF-52	Table	0	0	0	18	adjust	The app does not use it yet, so it takes the mark of its function. 12 rows of Pages differ or are absent (B-122).	B-122	Conditional highlighting
 T092	numbers	Done	C3	SF-45	Text	10	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Comments on cells
 T093	numbers	Done	C3	SF-43	Text	2	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Links in cells

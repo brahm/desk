@@ -24,6 +24,7 @@ mod format;
 mod merges;
 mod nav;
 mod ops;
+mod pattern;
 mod stored;
 mod table;
 mod words;
@@ -35,11 +36,11 @@ pub use currency::{CURRENCIES, Currency, currency};
 pub use eval::{Values, WorkScope, header_range, share_work};
 pub use format::{
     Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,
-    HUNDREDS, Locale, Negative, PERCENT, Place, REGIONS, Shown, TimeStyle, is_date_pattern,
-    parse_date, parse_input, parse_number,
+    Locale, Negative, Place, REGIONS, Shown, TimeStyle, parse_date, parse_input, parse_number,
 };
 pub use nav::{Landing, Step};
 pub use ops::{FillDirection, Split, TableKind};
+pub use pattern::{Fill, Pattern, PatternKind, Piece, Scale, Section, Space, Test};
 pub use table::{
     Area, Border, BorderSet, DEFAULT_BORDER, LastCellTab, LineStyle, MAX_CELLS, MAX_HEADERS,
     MAX_INSET, Region, Table, TableError, TableOptions, TableStyle,

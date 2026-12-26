@@ -26,6 +26,7 @@ pub static WORDS: Words = Words {
     weekday_date: "{wd}, {d} {mon} {y}",
     clock: "{h}:{min} {ap}",
     day_periods: ["AM", "PM"],
+    eras: ["ਈ. ਪੂ.", "ਸੰਨ"],
     true_word: "TRUE",
     false_word: "FALSE",
     plural: zero_one_and_many,
