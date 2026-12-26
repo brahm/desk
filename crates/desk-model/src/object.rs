@@ -1955,19 +1955,6 @@ impl Objects {
         }
     }
 
-    /// The rotation that the document holds for an object that shows
-    /// upright on the page: none, unless it is in a turned group.
-    pub fn upright(&self, id: NodeId) -> Option<i32> {
-        let shown = self.shown(id)?;
-        Some(
-            self.held(Object {
-                rotation: 0,
-                ..shown
-            })
-            .rotation,
-        )
-    }
-
     /// An object given as it shows on the page, as the group `group` would
     /// hold it.
     pub(crate) fn held_in(&self, group: NodeId, shown: Object) -> Object {

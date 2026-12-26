@@ -308,6 +308,18 @@ impl PlacedObject {
         self.lines.iter().any(|line| line.turn.is_some())
     }
 
+    /// Turns lines laid out in its frame as the page shows them, with it
+    /// (D-243).
+    pub fn turn_lines(&self, lines: &mut [PlacedLine]) {
+        if self.object.rotation == 0 {
+            return;
+        }
+        let turn = Turn::around(-self.angle(), self.center());
+        for line in lines {
+            line.turn = Some(line.turn.map_or(turn, |own| turn.after(own)));
+        }
+    }
+
     /// How far its lines go one after the other: down its height, or across
     /// its width for vertical text.
     pub fn depth(&self) -> f32 {

@@ -8,7 +8,9 @@
 //! and a byte offset in its text. The window turns spots into positions of
 //! the model when it edits.
 
-use desk_layout::{DocumentLayout, PlacedLine, Turn};
+use std::borrow::Cow;
+
+use desk_layout::{DocumentLayout, PlacedLine, PlacedObject, Turn};
 use desk_model::{Document, Position};
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -85,15 +87,17 @@ pub struct CaretRect {
     pub top: f64,
     /// The bottom of its line, or its own in vertical text.
     pub bottom: f64,
-    /// How wide it is in the vertical text of an object, where it lies
-    /// across the line; zero where it stands (PXV-41).
+    /// How wide the box that holds it is; zero where it stands.
     pub width: f64,
+    /// Where it is in its line, when that is turned.
+    pub laid_out: Option<LaidOut>,
 }
 
 impl CaretRect {
     /// How much of the line it goes through.
     pub fn length(&self) -> f64 {
-        self.width.max(self.bottom - self.top)
+        self.laid_out
+            .map_or(self.bottom - self.top, |at| at.y1 - at.y0)
     }
 
     /// The rectangle it stands on.
@@ -104,12 +108,29 @@ impl CaretRect {
             y0: self.top,
             x1: self.x + self.width,
             y1: self.bottom,
-            turned: self.width > 0.0,
+            laid_out: self.laid_out,
         }
     }
 }
 
-/// A rectangle of a selection on a page, in points.
+/// A rectangle of a line that is turned on its page, as it is laid out: in
+/// the vertical text of an object (PXV-41), or in an object turned (D-243).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct LaidOut {
+    /// How the line is turned.
+    pub turn: Turn,
+    /// The left edge.
+    pub x0: f64,
+    /// The top.
+    pub y0: f64,
+    /// The right edge.
+    pub x1: f64,
+    /// The bottom.
+    pub y1: f64,
+}
+
+/// A rectangle of a selection on a page, in points. When its line is turned,
+/// the upright one that holds it.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct SpanRect {
     /// The page.
@@ -122,9 +143,8 @@ pub struct SpanRect {
     pub x1: f64,
     /// The bottom.
     pub y1: f64,
-    /// Whether it is of the vertical text of an object, whose lines have
-    /// their bottom at the left (PXV-41).
-    pub turned: bool,
+    /// The rectangle itself, when its line is turned.
+    pub laid_out: Option<LaidOut>,
 }
 
 impl SpanRect {
@@ -138,7 +158,13 @@ impl SpanRect {
             y0: f64::from(y0),
             x1: f64::from(x1),
             y1: f64::from(y1),
-            turned: line.turn.is_some(),
+            laid_out: line.turn.map(|turn| LaidOut {
+                turn,
+                x0: f64::from(rect.0),
+                y0: f64::from(rect.1),
+                x1: f64::from(rect.2),
+                y1: f64::from(rect.3),
+            }),
         }
     }
 }
@@ -207,6 +233,7 @@ pub fn caret(layout: &DocumentLayout, spot: Spot) -> Option<CaretRect> {
         top: rect.y0,
         bottom: rect.y1,
         width: rect.x1 - rect.x0,
+        laid_out: rect.laid_out,
     })
 }
 
@@ -215,12 +242,6 @@ pub fn caret(layout: &DocumentLayout, spot: Spot) -> Option<CaretRect> {
 pub fn along(layout: &DocumentLayout, spot: Spot) -> Option<f64> {
     let (_, line) = line_of(layout, spot)?;
     Some(f64::from(line.origin.0 + line.line.caret_x(spot.offset)))
-}
-
-/// Whether the line of a spot is of the vertical text of an object
-/// (PXV-41).
-pub fn is_turned(layout: &DocumentLayout, spot: Spot) -> bool {
-    line_of(layout, spot).is_some_and(|(_, line)| line.turn.is_some())
 }
 
 /// How far `x` is from the space a line was given, across the page.
@@ -252,8 +273,8 @@ fn nearest(layout: &DocumentLayout, page: usize, x: f32, y: f32) -> Option<&Plac
     })
 }
 
-/// How the vertical text of an object nearest to a point of a page is
-/// turned; none for text across it (PXV-41).
+/// How the line nearest to a point of a page is turned; none for one across
+/// it.
 pub fn turn_at(layout: &DocumentLayout, page: usize, x: f64, y: f64) -> Option<Turn> {
     nearest(layout, page, x as f32, y as f32)?.turn
 }
@@ -861,8 +882,8 @@ pub struct InvisibleMark {
     pub baseline: f64,
     /// The height of its line above the baseline.
     pub ascent: f64,
-    /// How the line it is in is turned on the page, for the vertical text
-    /// of an object: the places above are those of the line before (PXV-41).
+    /// How the line it is in is turned on the page: the places above are
+    /// those of the line before.
     pub turn: Option<Turn>,
 }
 
@@ -879,13 +900,19 @@ pub fn invisibles(document: &Document, layout: &DocumentLayout) -> Vec<Invisible
                 break_hidden(document, i)
             });
         }
-        // Those of the text in text boxes and shapes, unless turned
-        // (INT-10).
-        let mut objects: Vec<&desk_layout::PlacedObject> = p.objects.iter().collect();
-        while let Some(placed) = objects.pop() {
-            objects.extend(&placed.children);
-            if placed.lines.is_empty() || placed.object.rotation != 0 {
+        // Those of the text in text boxes and shapes (INT-10).
+        let mut objects: Vec<Cow<'_, PlacedObject>> = p.objects.iter().map(Cow::Borrowed).collect();
+        while let Some(mut placed) = objects.pop() {
+            if !placed.children.is_empty() {
+                objects.extend(placed.members().into_iter().map(Cow::Owned));
+            }
+            if placed.lines.is_empty() {
                 continue;
+            }
+            if placed.object.rotation != 0 {
+                let mut lines = placed.lines.clone();
+                placed.turn_lines(&mut lines);
+                placed.to_mut().lines = lines;
             }
             let id = placed.object.id;
             let head = heads.get(&id).copied().unwrap_or(id);

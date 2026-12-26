@@ -83,7 +83,7 @@ impl TextEditor {
         let alt = modifiers.contains(gdk::ModifierType::ALT_MASK);
         // In vertical text, Down and Up go along the line, which the page
         // laid out has across, and Left goes to the next line (W071).
-        let key = if layout.setup.turns_text() || text_nav::is_turned(&layout, focus) {
+        let key = if layout.setup.turns_text() || self.types_downwards() {
             vertical_arrow(key)
         } else {
             key

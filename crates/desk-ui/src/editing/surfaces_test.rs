@@ -1127,15 +1127,15 @@ fn b277_the_text_of_an_object_inside_a_group_is_typed_in_place() {
                     editor.replace_selection("Typing", typed);
                 });
                 assert_eq!(words(id), typed);
-                // The cursor is over the object, which stands upright
-                // while its text is typed in.
+                // The cursor is over the object, which stays turned.
                 {
                     let caret = editor.view.caret().unwrap();
                     let state = editor.state.borrow();
                     let main = TextEditor::main_layout(&state);
                     let (_, placed) = find(main, id).unwrap();
-                    assert_eq!(placed.object.rotation, 0, "{}", say("upright"));
-                    let (x, y) = (caret.x as f32, caret.top as f32 + 2.0);
+                    assert_eq!(placed.object.rotation, turn, "{}", say("turned"));
+                    let (x, y) = (caret.x + caret.width / 2.0, caret.top + caret.bottom);
+                    let (x, y) = (x as f32, y as f32 / 2.0);
                     assert!(placed.contains(x, y, 1.0), "{}", say("the cursor"));
                 }
                 // Out of its text the object is selected, and turned.
@@ -1157,53 +1157,125 @@ fn b277_the_text_of_an_object_inside_a_group_is_typed_in_place() {
     });
 }
 
-/// D-172: a box turned by itself stands upright too.
+/// B-339 (D-243): a box turned by itself stays turned too, with the cursor, the
+/// selection and the marks of its text.
 #[test]
-fn b169_ac4_a_turned_box_stands_upright_while_its_text_is_typed_in() {
+fn b169_ac4_a_turned_box_stays_turned_while_its_text_is_typed_in() {
     crate::with_gtk(|| {
         on_every_surface(|editor, surface| {
-            let id = shape(editor, NewShape::TextBox, (100.0, 300.0, 200.0, 60.0));
-            editor.arrange_objects("Rotate", |edit, ids| {
-                edit.rotate_objects(ids, 9_000).map(|()| None)
-            });
-            let turned = drawn(editor);
-            let turn = || {
-                let state = editor.state.borrow();
-                let (_, placed) = find(TextEditor::main_layout(&state), id).unwrap();
-                placed.object.rotation
-            };
-            editor.edit_text_box(id, 0, None);
-            assert_eq!(turn(), 0, "on a {surface}");
-            assert!(drawn(editor) != turned, "on a {surface}");
-            assert_eq!(
-                editor.document().objects().get(id).unwrap().rotation,
-                9_000,
-                "on a {surface}"
-            );
-            // What is printed and saved in the meantime is turned.
-            for layout in [editor.printed_layout(), {
-                let state = editor.state.borrow();
-                TextEditor::saved_layout(&state).into_owned()
-            }] {
-                let (_, placed) = find(&layout, id).unwrap();
-                assert_eq!(placed.object.rotation, 9_000, "on a {surface}");
+            for turn in [9_000, 3_000] {
+                let say = |what: &str| format!("{what}, turned {turn} on a {surface}");
+                let id = shape(editor, NewShape::TextBox, (100.0, 300.0, 200.0, 60.0));
+                editor.arrange_objects("Rotate", |edit, ids| {
+                    edit.rotate_objects(ids, turn).map(|()| None)
+                });
+                let placed = || {
+                    let state = editor.state.borrow();
+                    let found = find(TextEditor::main_layout(&state), id);
+                    found.unwrap().1.into_owned()
+                };
+                let turned = drawn(editor);
+                editor.edit_text_box(id, 0, None);
+                assert_eq!(placed().object.rotation, turn, "{}", say("typing"));
+                assert!(drawn(editor) == turned, "{}", say("drawn"));
+                editor.replace_selection("Typing", "Wordz here\nTwo");
+                assert!(drawn(editor) != turned, "{}", say("drawn"));
+                // The cursor is where the letters show, and a click there
+                // finds it.
+                let width = |at: Spot| {
+                    let lines = placed().lines;
+                    let line = lines.iter().find(|line| line.paragraph == at.paragraph);
+                    let line = line.unwrap();
+                    let x = line.origin.0 + line.line.caret_x(at.offset);
+                    (x, (line.top() + line.bottom()) / 2.0)
+                };
+                let near = |a: f64, b: f32| (a - f64::from(b)).abs() < 0.1;
+                for at in [Spot::new(0, 0), Spot::new(0, 4), Spot::new(1, 2)] {
+                    editor.select(Selection::cursor(at));
+                    let caret = editor.view.caret().unwrap();
+                    let placed = placed();
+                    let (x, y) = width(at);
+                    let (x, y) = placed.to_page(x - placed.x, y - placed.y);
+                    let middle = (
+                        caret.x + caret.width / 2.0,
+                        (caret.top + caret.bottom) / 2.0,
+                    );
+                    let there = near(middle.0, x) && near(middle.1, y);
+                    assert!(there, "{}: {caret:?} {x} {y}", say("the cursor"));
+                    let (x, y) = editor.view.to_area(0, middle.0, middle.1).unwrap();
+                    assert_eq!(editor.spot_at(x, y), Some(at), "{}", say("a click"));
+                }
+                // The arrows go as the text reads.
+                assert!(editor.handle_key(gdk::Key::Up, gdk::ModifierType::empty()));
+                assert_eq!(editor.selection().focus.paragraph, 0, "{}", say("Up"));
+                editor.select(Selection::cursor(Spot::new(0, 1)));
+                assert!(editor.handle_key(gdk::Key::Right, gdk::ModifierType::empty()));
+                assert_eq!(
+                    editor.selection().focus,
+                    Spot::new(0, 2),
+                    "{}",
+                    say("Right")
+                );
+                // The selection is a rectangle turned as much.
+                editor.select(Selection {
+                    anchor: Spot::new(0, 0),
+                    focus: Spot::new(0, 5),
+                });
+                let spans = editor.view.shown_selection(0);
+                let angle = spans[0].laid_out.unwrap().turn.angle();
+                assert!(near(f64::from(-angle.to_degrees()) * 100.0, turn as f32));
+                // The tint under a comment is turned on paper too.
+                let of = (Spot::new(0, 0), Spot::new(0, 5));
+                editor.add_comment(of, "Ana", "Check this").unwrap();
+                editor.leave_story(None);
+                let printed = editor.printed("Ana", |author, _| (author.to_owned(), String::new()));
+                let turned = |place: &desk_render::PrintedPlace| {
+                    place
+                        .turn
+                        .is_some_and(|turn| near(turn.angle().into(), angle))
+                };
+                let mut places = printed.comments.iter().flat_map(|comment| &comment.places);
+                let tint = places.find(|place| turned(place));
+                assert!(tint.is_some(), "{}", say("tint"));
+                let sheets = crate::with_text_system(|system| {
+                    let options = desk_render::PrintOptions::default();
+                    desk_render::sheets(&editor.printed_layout(), &printed, options, system)
+                });
+                let matrix = tint.and_then(|at| at.turn).map(desk_layout::Turn::matrix);
+                let tinted = sheets.iter().flat_map(|sheet| &sheet.items).any(|item| {
+                    matches!(item, desk_render::Item::Group { transform, items, .. }
+                        if Some(*transform) == matrix
+                            && matches!(items[..], [desk_render::Item::Rect { .. }]))
+                });
+                assert!(tinted, "{}", say("tint on paper"));
+                assert_eq!(placed().object.rotation, turn, "{}", say("after"));
+                let marks = {
+                    let state = editor.state.borrow();
+                    crate::text_nav::invisibles(state.editor.document(), &state.layout)
+                };
+                let angles = marks.iter().filter_map(|mark| Some(mark.turn?.angle()));
+                assert!(
+                    angles
+                        .into_iter()
+                        .any(|a| near(f64::from(-a.to_degrees()) * 100.0, turn as f32))
+                );
+                // A double click puts the cursor where it was over the text.
+                let (x, y) = {
+                    let placed = placed();
+                    let (x, y) = width(Spot::new(0, 0));
+                    placed.to_page(x - placed.x + 1.0, y - placed.y)
+                };
+                let (x, y) = editor.view.to_area(0, x.into(), y.into()).unwrap();
+                editor.press_object(2, x, y, gdk::ModifierType::empty());
+                assert_eq!(editor.story(), Some(Story::TextBox(id)), "{}", say("press"));
+                assert_eq!(
+                    editor.selection().focus,
+                    Spot::new(0, 0),
+                    "{}",
+                    say("press")
+                );
+                editor.leave_story(None);
             }
-            editor.replace_selection("Typing", "Words");
-            editor.leave_story(None);
-            assert_eq!(turn(), 9_000, "on a {surface}");
-            assert!(drawn(editor) != turned, "on a {surface}");
-            // A double click puts the cursor where it was over the text,
-            // which reads up the page.
-            let (x, y) = {
-                let state = editor.state.borrow();
-                let (_, placed) = find(&state.layout, id).unwrap();
-                let first = placed.lines[0].origin;
-                placed.to_page(first.0 - placed.x + 1.0, first.1 - placed.y - 4.0)
-            };
-            let (x, y) = editor.view.to_area(0, x.into(), y.into()).unwrap();
-            editor.press_object(2, x, y, gdk::ModifierType::empty());
-            assert_eq!(editor.story(), Some(Story::TextBox(id)), "on a {surface}");
-            assert_eq!(editor.selection().focus.offset, 0, "on a {surface}");
         });
     });
 }
@@ -4811,7 +4883,9 @@ fn pxv_41_the_text_of_a_box_is_vertical_on_every_surface() {
                 let [rect] = rects.as_slice() else {
                     panic!("{rects:?}")
                 };
-                assert!(rect.turned && near(rect.x0, first.x) && near(rect.y0, first.top));
+                assert!(
+                    rect.laid_out.is_some() && near(rect.x0, first.x) && near(rect.y0, first.top)
+                );
                 assert!(near(rect.x1, first.x + first.width) && rect.y1 > rect.y0 + 5.0);
                 let marks = crate::text_nav::invisibles(state.editor.document(), &state.layout);
                 assert!(marks.iter().any(|mark| mark.turn.is_some()));

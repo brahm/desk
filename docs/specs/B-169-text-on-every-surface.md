@@ -23,11 +23,10 @@ The reference is the reading of Pages and Keynote 16.0 of 24 December
 - AC-3. Escape, or Ctrl+Return, leaves the text and selects the object,
   still inside the group. A press on another object of the group leaves the
   text and selects that object.
-- AC-4. An object that shows turned stands upright while its text is
-  typed in, so that the cursor, the selection and the text are in the same
-  place, and turns back when the cursor leaves. The document keeps its
-  turn all the time, and what is printed or saved in the meantime shows
-  it. The same goes for one turned by itself (D-172).
+- AC-4. An object that shows turned, by itself or with its group, stays
+  turned while its text is typed in. The cursor, the selection and the marks
+  of the text turn with it, the marks on paper too, and a click finds the
+  letter under it (D-243).
 - AC-5. The searches, the spelling and the ruler reach the text of the
   objects inside groups.
 - AC-6. In a word processing document, Tab on an object with text inside a

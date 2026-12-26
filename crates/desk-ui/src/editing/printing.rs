@@ -11,12 +11,12 @@
 use desk_model::ChangeKind;
 use desk_render::{
     LinkTarget, MarkKind, OutlineEntry, Printed, PrintedBar, PrintedComment, PrintedDestination,
-    PrintedLink, PrintedMark,
+    PrintedLink, PrintedMark, PrintedPlace,
 };
 
 use super::{Selection, Spot, TextEditor};
 use crate::links::{Slide, Target};
-use crate::text_nav;
+use crate::text_nav::{self, SpanRect};
 
 impl TextEditor {
     /// The document laid out on its pages, as they print.
@@ -46,13 +46,7 @@ impl TextEditor {
         let marks = marks
             .into_iter()
             .map(|(rect, kind, color)| PrintedMark {
-                page: rect.page,
-                rect: (
-                    rect.x0 as f32,
-                    rect.y0 as f32,
-                    rect.x1 as f32,
-                    rect.y1 as f32,
-                ),
+                place: printed_place(&rect),
                 kind: match kind {
                     ChangeKind::Insertion => MarkKind::Added,
                     ChangeKind::Deletion => MarkKind::Deleted,
@@ -80,17 +74,17 @@ impl TextEditor {
             .into_iter()
             .filter_map(|super::CommentOn { id, .. }| {
                 let comment = document.comments().get(id)?;
-                let rects: Vec<_> = placed
+                let places: Vec<_> = placed
                     .iter()
                     .filter(|(of, _)| *of == id)
-                    .map(|(_, r)| (r.page, (r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32)))
+                    .map(|(_, rect)| printed_place(rect))
                     .collect();
-                let page = rects.first()?.0;
+                let page = places.first()?.page;
                 let author = color(id);
                 let (who, when) = heading(&comment.author, comment.date.as_deref());
                 Some(PrintedComment {
                     page,
-                    rects,
+                    places,
                     color: author.ink(),
                     highlight: author.highlight(),
                     heading: who,
@@ -304,6 +298,19 @@ fn path(link: &str) -> bool {
     clean(link) && scheme(link).is_none_or(|s| s.eq_ignore_ascii_case("file"))
 }
 
+/// Where a mark of the view goes on paper.
+fn printed_place(span: &SpanRect) -> PrintedPlace {
+    let at = span.laid_out;
+    let rect = at.map_or((span.x0, span.y0, span.x1, span.y1), |at| {
+        (at.x0, at.y0, at.x1, at.y1)
+    });
+    PrintedPlace {
+        page: span.page,
+        rect: (rect.0 as f32, rect.1 as f32, rect.2 as f32, rect.3 as f32),
+        turn: at.map(|at| at.turn),
+    }
+}
+
 /// The gray of the mark of a cell that several authors changed, as the
 /// pages show it (REV-05).
 const SEVERAL_AUTHORS: desk_model::Rgba = desk_model::Rgba::rgb(119, 118, 123);
@@ -338,9 +345,9 @@ mod tests {
             assert_eq!(comment.text, "Check this");
             assert_eq!((&*comment.heading, &*comment.date), ("Ana", "true"));
             // Over "Hello", on the first line of the page.
-            let (page, (x0, _, x1, _)) = comment.rects[0];
-            assert_eq!(page, 0);
-            assert!(x1 > x0);
+            let place = comment.places[0];
+            assert_eq!((place.page, place.turn), (0, None));
+            assert!(place.rect.2 > place.rect.0);
             assert!(printed.marks.is_empty() && printed.bars.is_empty());
         });
     }
@@ -375,8 +382,9 @@ mod tests {
                 .unwrap();
             let printed = editor.printed("Ana", |author, _| (author.to_owned(), String::new()));
             assert_eq!(printed.comments.len(), 1);
-            let (page, rect) = printed.comments[0].rects[0];
-            assert_eq!((page, rect), (0, (200.0, 300.0, 300.0, 350.0)));
+            let place = printed.comments[0].places[0];
+            assert_eq!((place.page, place.turn), (0, None));
+            assert_eq!(place.rect, (200.0, 300.0, 300.0, 350.0));
         });
     }
     #[test]
