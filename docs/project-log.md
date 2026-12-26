@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Bring the Auto-Correction page to its mockup (T144, S073) (#626)
+
+##### What this changes
+
+The Auto-Correction page of the preferences works as its approved mockup shows.
+
+- Use Smart Quotes and Use Smart Dashes are two switches. Before, one switch did both.
+- The double and the single quotes have eight styles each. The two new ones are the corner brackets of Japanese and Chinese.
+- Make Links of Phone Numbers finds a phone number as it is typed. It starts turned off, as in Pages.
+- Apply Link Style gives the character style Link to a link that is typed or made from selected text. Remove Link takes that style away.
+
+A link in a file of LibreOffice names its look in the link itself, and Desk lost it on opening. It now stays, and text typed right after such a link does not take it.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- T144, T145, S073, S074 and S075 are done. T154 stays started, for the badge of an object with a link (B-316).
+- B-139 and B-239 are closed.
+- D-192 is new.
+- The text of a cell with a link takes no look yet. It is in B-324, for phase C4.
+
+##### Decisions assumed
+
+D-192: a phone number with a plus sign has 8 to 15 digits. Any other has an area code between parentheses, ends in four digits after a group of three to five, or starts with zero and goes in pairs. Dates, ranges of years and amounts stay text. Only text that had no link takes the look of a link. Nobody has read yet what iWork takes for a phone number.
+
+##### How it was tested
+
+- Tests type quotes, dashes, links, phone numbers and the other corrections in a text box of a page, of a sheet and of a slide.
+- A test of desk-odf opens a link with a look of its own.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. A user who had turned smart quotes off keeps the dashes off too, as the new switch starts with the value of the old one.
+
+##### Left undone
+
+The look of a link in a cell moves from phase C3 to C4 (B-324). What iWork takes for a phone number, and the look of a link made again, are to read on the Mac.
+
+##### Records updated
+
+The backlog, the inventory, the surveys, the decisions, the specification, the manuals in English and Portuguese, the 39 translations, and the records of the pull request before.
+
 #### Show only the styles in use on the Styles page (W079) (#625)
 
 ##### What this changes

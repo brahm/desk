@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Bring the Auto-Correction page to its mockup (T144, S073) (#626)
 * Show only the styles in use on the Styles page (W079) (#625)
 * Move the samples of the object styles and make one from an image (B-300) (#624)
 * Keep how the text is set in the styles of shapes (B-300) (#623)
