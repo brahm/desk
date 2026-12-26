@@ -520,6 +520,9 @@ fn section_props(x: &mut Xml, s: &Section, part: &mut Part) {
     if s.vertical {
         x.val("w:textDirection", "tbRl");
     }
+    if s.bidi {
+        x.empty("w:bidi", &[]);
+    }
     x.close("w:sectPr");
 }
 

@@ -100,6 +100,8 @@ pub struct State {
     pub widens: bool,
     /// The selected text has characters with a form of half width.
     pub narrows: bool,
+    /// The text goes through columns side by side.
+    pub in_columns: bool,
     /// The selected object is a text box.
     pub text_box: bool,
     /// It is in a thread of linked text boxes.
@@ -350,13 +352,16 @@ pub enum When {
     /// The cursor is in text, or an object with text is selected: Fonts
     /// and Colors, which open on the rows of the Inspector for that text.
     Letters,
-    /// As `Letters`, and not in cells, whose text has no spacing and no baseline
-    /// of its own (B-324).
+    /// As `Letters`, and not in cells, whose text has no spacing, no baseline
+    /// and no direction of its own (B-323, B-324).
     Spacing,
     /// The selected text has characters with a form of full width.
     Widens,
     /// The selected text has characters with a form of half width.
     Narrows,
+    /// The text goes through more than one column, side by side: Reverse
+    /// Column Order.
+    InColumns,
     /// As `Letters`, and no object of another kind: Increase Indent.
     Paragraphs,
     /// Those paragraphs have an indent to lose too: Decrease Indent.
@@ -451,6 +456,7 @@ impl When {
             When::Spacing => When::Letters.holds(state) && state.rows == 0,
             When::Widens => state.text && state.widens,
             When::Narrows => state.text && state.narrows,
+            When::InColumns => state.in_columns,
             When::Paragraphs => When::Letters.holds(state) && !state.mixed,
             When::Indented => When::Paragraphs.holds(state) && state.indented,
         }
@@ -1738,7 +1744,9 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.look-up-wikipedia", n_("Search in Wi_kipedia")),
     Command::menu("win.statistics", n_("Show _Statistics")).needs(Words),
     Command::menu("win.strikethrough", n_("_Strikethrough")),
-    Command::menu("win.text-direction", n_("_Right to Left")),
+    // Of a paragraph: the text of a cell has none (B-323).
+    Command::menu("win.text-direction", n_("_Right to Left")).when(When::Spacing),
+    Command::menu("win.reverse-columns", n_("Re_verse Column Order")).when(When::InColumns),
     Command::menu("win.decrease-indent", n_("_Decrease Indent"))
         .iwork(n_("Decrease Indent Level"))
         .when(When::Indented),
@@ -2264,6 +2272,7 @@ mod tests {
             ("tighten-spacing", false),
             ("superscript", false),
             ("raise-baseline", false),
+            ("text-direction", false),
         ] {
             let on = [writing, shape, line, cells].map(|state| rules[action].holds(&state));
             assert_eq!(on, [true, true, false, in_cells], "{action}");
@@ -2590,6 +2599,7 @@ mod tests {
             "Make Characters Full Width" => "full-width",
             "Make Characters Half Width" => "half-width",
             "Tighten" => "tighten-spacing",
+            "Reverse Column Order" => "reverse-columns",
             "Loosen" => "loosen-spacing",
             "Superscript" => "superscript",
             "Subscript" => "subscript",

@@ -374,7 +374,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 138] = [
+const DOCUMENT_ACTIONS: [&str; 139] = [
     "outline",
     "screen-view",
     "text-size",
@@ -441,6 +441,7 @@ const DOCUMENT_ACTIONS: [&str; 138] = [
     "lower-baseline",
     "align",
     "text-direction",
+    "reverse-columns",
     "decrease-indent",
     "increase-indent",
     "phonetic-guide",
@@ -2280,6 +2281,7 @@ impl DocumentWindow {
             phonetic: text && editor.phonetic_guide().is_some(),
             widens: text && !cells && editor.case_changes(CaseChange::FullWidth),
             narrows: text && !cells && editor.case_changes(CaseChange::HalfWidth),
+            in_columns: editor.can_reverse_columns(),
             merge_fields: editor.has_merge_fields(),
             // shortcut: reads every run of the selection, linear, keep a
             // flag of the edits once a long selection makes typing slow.
@@ -4761,6 +4763,7 @@ impl DocumentWindow {
                 e.change_case(CaseChange::HalfWidth);
             }),
             ("convert-quotes", TextEditor::convert_quotes),
+            ("reverse-columns", TextEditor::reverse_columns),
         ] {
             let weak = Rc::downgrade(self);
             let action = gio::SimpleAction::new(name, None);
@@ -7969,6 +7972,94 @@ mod tests {
         // The same box selected: the order commands that would move it
         // back are off for the place it has, not for the editing.
         assert_eq!(at_back, [true, true, false, false]);
+    }
+
+    /// NS-0306, NS-0307, NS-0317 and NS-0318 (B-125-text-panes AC-82): what
+    /// Numbers 16.0 has on with a shape selected and while its text is
+    /// written, for the items Desk Tables has. PXV-60: Reverse Column Order
+    /// needs columns.
+    #[test]
+    fn b125_the_menus_of_the_text_of_a_shape_turn_on_and_off_as_numbers_does() {
+        const TABLES: Profile =
+            crate::profile::tests::profile("Tables", crate::ContainerKind::Sheets);
+        const OF_TEXT: [&str; 18] = [
+            "fonts",
+            "bold",
+            "italic",
+            "underline",
+            "strikethrough",
+            "font-bigger",
+            "font-smaller",
+            "tighten-spacing",
+            "loosen-spacing",
+            "no-spacing",
+            "default-baseline",
+            "superscript",
+            "subscript",
+            "raise-baseline",
+            "lower-baseline",
+            "text-direction",
+            "align",
+            "increase-indent",
+        ];
+        const EDIT: [&str; 6] = [
+            "undo",
+            "cut",
+            "copy",
+            "paste",
+            "paste-match-style",
+            "deselect-all",
+        ];
+        const INSERT: [&str; 5] = [
+            "insert-column-break",
+            "insert-page-number",
+            "insert-page-count",
+            "insert-date",
+            "insert-highlight",
+        ];
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.NumbersMenuStateTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &TABLES);
+            document.new_from_blank();
+            let editor = document.editor().expect("a spreadsheet");
+            let off = |names: &[&str]| -> Vec<String> {
+                document.apply_rules();
+                let off = names.iter();
+                let off = off.filter(|name| !document.actions.is_action_enabled(name));
+                off.map(|name| (*name).to_owned()).collect()
+            };
+            editor.insert_shape(crate::editing::NewShape::Rectangle);
+            let id = editor.selected_objects()[0];
+            let on_sheet = off(&INSERT);
+            editor.edit_text_box(id, 0, None);
+            editor.replace_selection("Typing", "Words");
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            let shape = [off(&OF_TEXT), off(&["table-auto-align"])];
+            editor.edit_text_box(id, 0, None);
+            editor.select_all();
+            editor.copy();
+            let text = [off(&EDIT), off(&INSERT), off(&["duplicate-objects"])];
+            let one = off(&["reverse-columns"]);
+            editor.set_column_count(2);
+            let two = off(&["reverse-columns"]);
+            document.window().destroy();
+            (shape, on_sheet, text, one, two)
+        });
+        let Some((shape, on_sheet, text, one, two)) = found else {
+            assert!(std::env::var_os("CI").is_none(), "no display in CI");
+            return;
+        };
+        assert_eq!(shape, [vec![], vec!["table-auto-align".to_owned()]]);
+        assert_eq!(on_sheet, INSERT);
+        let copies = vec!["duplicate-objects".to_owned()];
+        assert_eq!(text, [vec![], vec![], copies]);
+        assert_eq!((one.len(), two.len()), (1, 0));
     }
 
     #[test]

@@ -191,6 +191,79 @@ fn pxv_41_vertical_text_of_a_box_survives_odf() {
     assert!(read.ends_with(&expected));
 }
 
+/// PXV-60: the order of the columns of the pages, of a layout in them and of
+/// a box is kept in ODF, and that of the text in Word.
+#[test]
+fn pxv_60_the_order_of_the_columns_survives() {
+    let columns = Columns {
+        reversed: true,
+        ..Columns::equal(2, 50_000)
+    };
+    let mut document = with_text_and_objects(columns);
+    let first = document.start();
+    document
+        .transact("Text", |edit| {
+            edit.insert_text(first, "a\nb\nc")?;
+            let mut setup = *edit.document().page_setup();
+            setup.layout.columns = columns;
+            edit.set_page_setup(setup)?;
+            edit.set_columns_between(1, 1, columns)
+        })
+        .unwrap();
+    let orders = |document: &Document| {
+        let body = (0..document.body().len()).map(|index| document.layout_at(index).1.columns);
+        let boxes = document.objects().iter().filter_map(|o| o.text_box());
+        let boxes = boxes.map(|text| text.placed_columns());
+        (
+            body.map(|c| (c.count, c.reversed)).collect::<Vec<_>>(),
+            boxes.map(|c| (c.count, c.reversed)).collect::<Vec<_>>(),
+        )
+    };
+    let expected = orders(&document);
+    assert_eq!(expected.0, [(2, true), (2, true), (2, true)]);
+    assert_eq!(expected.1, [(2, false), (2, false), (2, true)]);
+    let bytes = write_odt(&document).unwrap();
+    keep("pxv60-columns.odt", &bytes);
+    let read = read_odt(&bytes).unwrap();
+    assert_eq!(orders(&read), expected);
+    let body = |document: &Document| {
+        let style = document
+            .styles()
+            .paragraph(document.styles().default_paragraph());
+        style.map(|style| style.paragraph.clone())
+    };
+    assert_eq!(body(&read), body(&document));
+    // LibreOffice would give the letters the way of the columns.
+    let styles = part(&bytes, "styles.xml");
+    let start = styles.find("<style:default-style").unwrap();
+    let end = styles.find("</style:default-style>").unwrap();
+    let default = &styles[start..end];
+    assert!(
+        default.contains("style:writing-mode=\"lr-tb\""),
+        "{default}"
+    );
+
+    let bytes = write_docx(&document, &DocxExtras::default()).unwrap();
+    let body = part(&bytes, "word/document.xml");
+    assert!(body.contains("<w:bidi/></w:sectPr>"), "{body}");
+    assert_eq!(orders(&read_docx(&bytes).unwrap()).0, expected.0);
+
+    // One column has no order: Word would turn the page round for it.
+    let mut one = Document::new_word_processing();
+    one.transact("Columns", |edit| {
+        let mut setup = *edit.document().page_setup();
+        setup.layout.columns = Columns {
+            reversed: true,
+            ..Columns::equal(1, 0)
+        };
+        edit.set_page_setup(setup)
+    })
+    .unwrap();
+    let bytes = write_docx(&one, &DocxExtras::default()).unwrap();
+    let body = part(&bytes, "word/document.xml");
+    assert!(!body.contains("<w:bidi"), "{body}");
+}
+
 /// PXV-41: Word keeps it too, and reads the other vertical text of Word,
 /// with every letter on its side, as the same.
 #[test]

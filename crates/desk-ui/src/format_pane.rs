@@ -510,6 +510,7 @@ pub(crate) fn format_menu(character_menu: &gio::Menu) -> gio::Menu {
         columns.append_item(&item);
     }
     character.append_submenu(Some(&commands::label("win.columns")), &columns);
+    character.append_item(&commands::item("win.reverse-columns"));
     menu.append_section(None, &character);
     let paragraph = gio::Menu::new();
     let alignment = gio::Menu::new();

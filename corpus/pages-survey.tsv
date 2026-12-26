@@ -243,7 +243,7 @@ PS-0214	Format	Text > Align Right	Cmd-}	In	FMT-12 W082	Search Commands > Align R
 PS-0215	Format	Text > Justify	Option-Cmd-vertical bar	In	FMT-12 W082	Search Commands > Justify (Ctrl+Alt+vertical bar); Format pane	same	test	-	-
 PS-0216	Format	Text > Auto-align Table Cell	Option-Cmd-U	In	TAB-17 W128	Table > Text tab > Alignment > Automatic	differs	screen	B-122	No command or key in Desk
 PS-0217	Format	Text > Reverse Text Direction	-	In	GNM-08 W071	Search Commands > Right to Left; Format pane	same	presence	B-133	-
-PS-0218	Format	Text > Reverse Column Order	-	In	PXV-60 W071 W089	-	absent	screen	B-125	Seen in the list of menu titles of the Mac; not opened there yet
+PS-0218	Format	Text > Reverse Column Order	-	In	PXV-60 W071 W089	Search Commands > Reverse Column Order	same	test	-	B-125-text-panes AC-81 (D-198): pxv_60_the_order_of_the_columns_survives. Seen in the list of menu titles of the Mac; not opened there yet
 PS-0219	Format	Text > Increase Indent Level	Cmd-]	In	LST-02 FMT-18 W082	Search Commands > Increase Indent Level; Ctrl+]; Tab in a list	same	test	-	With an object selected the keys order it (D-197)
 PS-0220	Format	Text > Decrease Indent Level	Cmd-[	In	LST-02 FMT-18 W082	Search Commands > Decrease Indent Level; Ctrl+[; Shift+Tab in a list	same	test	-	With an object selected the keys order it (D-197)
 PS-0221	Format	Table > Add Row Above	-	In	TAB-10 W128	-	absent	screen	B-122	Desk has the action, but no menu, button or key reaches it; the Table tab only sets how many rows
@@ -1236,7 +1236,7 @@ PS-1207	Menu state with the pointer in the text: Edit	Reject Change (off: no cha
 PS-1208	Menu state with the pointer in the text: Edit	Remove Highlights and Comments (off: no selection)	-	In	PXV-19 REV-08 W059 PXV-62	Search Commands > Remove Highlights and Comments	moved	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1209	Menu state with the pointer in the text: Edit	Remove Smart Annotations (off)	-	In	PXV-54 W178	-	absent	screen	B-259	The smart annotations are phase W7 (W178)
 PS-1210	Menu state with the pointer in the text: Edit	EndNote Citations (submenu) (off: EndNote is not installed)	-	Out	EST-24 W103	-	out	rule	-	The row of the menu says why
-PS-1211	Menu state with the pointer in the text: Edit > Find	Hide Search Pane (off: the pane is not showing)	-	In	TXT-13 W154	View > Search Results (Ctrl+Alt+F)	differs	screen	B-125	A switch in Desk: View > Search Results shows and hides the page, and is on while the page is hidden
+PS-1211	Menu state with the pointer in the text: Edit > Find	Hide Search Pane (off: the pane is not showing)	-	In	TXT-13 W154	View > Search Results (Ctrl+Alt+F)	differs	test	-	A switch in Desk: View > Search Results shows and hides the page, and is on while the page is hidden. B-170-find-replace
 PS-1212	Menu state with the pointer in the text: Edit > Find	Use Selection for Find (off: no selection)	Cmd-E	In	TXT-12 W153 PXV-62	Ctrl+E	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1213	Menu state with the pointer in the text: Edit > Find	Use Selection for Replace (off: no selection)	-	In	TXT-12 W153	Edit > Find > Use Selection for Replace	same	code	-	Built with the find bar
 PS-1214	Menu state with the pointer in the text: Edit > Transformations	Make Upper Case (off: no selection)	-	In	PXV-05 W054 PXV-62	Context menu and Search Commands > Make Upper Case	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)

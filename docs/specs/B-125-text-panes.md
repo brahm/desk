@@ -306,6 +306,15 @@ PXV-43, NXVI-63), as mockup 415 draws them:
   The same text stays selected, in each piece of the selection.
 - AC-80. In Screen View the keys of the zoom go through the sizes of Text Size.
 
+The order of the columns and the last rows of the surveys (PXV-60, B-327):
+
+- AC-81. Reverse Column Order puts the first column at the right, on a page, in a
+  box and in a shape, and back. The ruler and its edges follow. The files keep it.
+- AC-82. With a shape selected, the commands of the letters, the alignment and the
+  indents are on. While its text is written, so are the breaks and the fields.
+- AC-83. In vertical text the buttons of the alignment show lines from top to
+  bottom.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
@@ -313,8 +322,7 @@ PXV-43, NXVI-63), as mockup 415 draws them:
   paragraphs.
 - The spelling of the text of a cell is B-325 (C4), and its phonetic guide
   B-326 (C4).
-- The pictures of the alignment buttons for vertical text are B-327 (C3), and
-  vertical text of a box in files of iWork is B-328 (C6).
+- Vertical text of a box in files of iWork is B-328 (C6).
 - Rotate to Horizontal shows off until vertical text has it, B-100 (X1).
 - A dial for the angle of a gradient: the mockups draw a field with two
   buttons.
@@ -326,14 +334,15 @@ PXV-43, NXVI-63), as mockup 415 draws them:
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
   to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62
-  and AC-66 to AC-74, AC-77 and AC-78, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
+  and AC-66 to AC-74, AC-77, AC-78, AC-81 and AC-83, and on a page for AC-12, AC-17, AC-18
+  and AC-29 to AC-34.
 - Tests of the model for AC-40, AC-44 and AC-79, and of the names for AC-41.
-- Tests of the menus for AC-76, and of a window for AC-80.
+- Tests of the menus for AC-76, and of a window for AC-80 and AC-82.
 - Tests of the layout for AC-21, in an oval, and of the layout and the drawing
   for AC-71 and AC-72.
 - A test of the Styles page for AC-54, and of the dialog for AC-63 to AC-65.
 - Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52, AC-58,
-  AC-66 and AC-75, and the corpus files of
+  AC-66, AC-75 and AC-81, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
@@ -347,5 +356,5 @@ D-185 for lists, D-186 for the ready styles and their names, D-192 for the
 quotes of the lists and for what reads as a phone number, D-193 for the
 language to check by and Never Correct, D-194 for the regions of a language,
 D-195 for the readings of the phonetic guide, D-196 for the frame and the
-thread of a box with vertical text, and D-197 for how far each command of the
-letters goes. A reading on the Mac settles them.
+thread of a box with vertical text, D-197 for how far each command of the
+letters goes, and D-198 for the order of the columns. A reading on the Mac settles them.

@@ -933,6 +933,7 @@ impl Reader<'_> {
             e.val("w:textDirection"),
             Some("tbRl" | "tbRlV" | "rl" | "rlV")
         );
+        s.bidi = on(e, "w:bidi").unwrap_or(false);
         if let Some(n) = e.child("w:pgNumType") {
             s.first_number = number(n.attr("w:start"));
             s.number_format = num_format(n.attr("w:fmt"));

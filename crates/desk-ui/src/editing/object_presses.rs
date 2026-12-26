@@ -351,7 +351,7 @@ impl TextEditor {
     /// Puts the cursor in the text of a text box: where a point of the
     /// view is, or at its end (OBJ-13). In a turned one the point is that
     /// of its text, which then stands upright (B-169 AC-4).
-    pub(super) fn edit_text_box(&self, id: NodeId, page: usize, at: Option<(f64, f64)>) {
+    pub(crate) fn edit_text_box(&self, id: NodeId, page: usize, at: Option<(f64, f64)>) {
         let at = at.map(|at| self.stood_upright(id, page, at).unwrap_or(at));
         {
             let mut state = self.state.borrow_mut();

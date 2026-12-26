@@ -1304,6 +1304,7 @@ fn section_style(e: &Element) -> Option<SectionStyle> {
         style.margin_left = length(p, FO, "margin-left");
         style.margin_right = length(p, FO, "margin-right");
         style.columns = p.child(STYLE, "columns").and_then(columns);
+        style.writing_mode = p.attr(STYLE, "writing-mode").and_then(WritingMode::parse);
         style.space_before = length(p, DESK, "space-before");
         style.space_after = length(p, DESK, "space-after");
         style.new_page = flag("new-page");

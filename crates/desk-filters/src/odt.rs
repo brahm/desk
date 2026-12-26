@@ -2255,6 +2255,11 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     if default_style.paragraph.default_tab_interval == Some(DEFAULT_TAB_INTERVAL) {
         default_style.paragraph.default_tab_interval = None;
     }
+    // The way of text that says none, which the export writes beside columns
+    // that go the other way (PXV-60).
+    if default_style.paragraph.direction == Some(Direction::LeftToRight) {
+        default_style.paragraph.direction = None;
+    }
     document.put_style(default_style)?;
 
     // ODF measures tab stops from the indent, unless the settings say
@@ -3797,10 +3802,10 @@ fn page_layout(source: &odf::TextDocument, setup: &PageSetup) -> Layout {
             .columns
             .as_ref()
             .map_or(desk_model::Columns::ONE, |c| {
-                sections::columns(
-                    c,
-                    (setup.width - setup.margin_left - setup.margin_right).to_pt(),
-                )
+                let width = setup.width - setup.margin_left - setup.margin_right;
+                let mode = source.page_layout.writing_mode.as_deref();
+                let mode = mode.and_then(odf::WritingMode::parse);
+                sections::ordered(sections::columns(c, width.to_pt()), mode)
             }),
         ..Layout::default()
     }
@@ -5437,6 +5442,18 @@ pub fn export(document: &Document) -> odf::TextDocument {
         page_layout_body(&mut out, &mut automatic, pages);
     }
     out.automatic_styles = automatic;
+    // The letters of a section or of a box take the way of its columns in
+    // LibreOffice unless a style says theirs (PXV-60).
+    let sections = section_styles.iter().map(|style| style.writing_mode);
+    let mut boxes = document.objects().iter().filter_map(|o| o.text_box());
+    if sections
+        .flatten()
+        .any(|mode| mode == odf::WritingMode::RlTb)
+        || boxes.any(|text| text.placed_columns().reversed)
+    {
+        let mode = &mut out.default_style.paragraph.writing_mode;
+        mode.get_or_insert(odf::WritingMode::LrTb);
+    }
     out.section_styles = section_styles;
     export_margins(
         document,

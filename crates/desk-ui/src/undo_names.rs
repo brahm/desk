@@ -194,6 +194,7 @@ const NAMES: &[&str] = &[
     n_("Phonetic Guide"),
     n_("Turn Off Tracking"),
     n_("Accept Change"),
+    n_("Reverse Column Order"),
     n_("Reject Change"),
     n_("Accept Changes"),
     n_("Reject Changes"),

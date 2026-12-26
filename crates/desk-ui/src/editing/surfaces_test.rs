@@ -2555,6 +2555,46 @@ fn columns_of(editor: &TextEditor, id: NodeId) -> (Vec<i32>, Vec<i32>) {
     (lefts.into_iter().collect(), widths.collect())
 }
 
+/// PXV-60 for S094 and T142 (B-125-text-panes AC-81): the text of a box starts
+/// in the column at the right, while it is edited and with the box selected,
+/// and keeps the order when the number of columns changes.
+#[test]
+fn pxv_60_s094_t142_the_columns_of_a_box_go_the_other_way() {
+    crate::with_gtk(|| {
+        // Words that differ, so that no two columns look the same.
+        let text: Vec<_> = (0..60).map(|n| n.to_string()).collect();
+        with_words(&text.join(" "), |editor, surface, id| {
+            let state = || {
+                let document = TextEditor::main_document(&editor.state.borrow()).clone();
+                let object = document.objects().get(id).unwrap().clone();
+                let columns = object.text_box().unwrap().columns;
+                (columns.count, columns.reversed)
+            };
+            assert!(!editor.can_reverse_columns(), "{surface}");
+            editor.set_column_count(2);
+            for reversed in [true, false, true] {
+                // Undo and Redo leave the text.
+                editor.edit_text_box(id, 0, None);
+                assert!(editor.can_reverse_columns(), "{surface}");
+                changes(editor, surface, || editor.reverse_columns());
+                assert_eq!(state(), (2, reversed), "{surface}");
+            }
+            editor.edit_text_box(id, 0, None);
+            editor.set_column_count(3);
+            assert_eq!(state(), (3, true), "{surface}");
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            changes(editor, surface, || editor.reverse_columns());
+            assert_eq!(state(), (3, false), "{surface}");
+            // Vertical text has its columns one below the other.
+            editor.select_objects(vec![id]);
+            assert!(editor.can_reverse_columns(), "{surface}");
+            editor.set_vertical_text(true);
+            assert!(!editor.can_reverse_columns(), "{surface}");
+        });
+    });
+}
+
 /// S094 and T142 (B-125-text-panes AC-20 and AC-21): the text of a box and
 /// of a shape goes through its columns, as wide as each other or not.
 #[test]

@@ -793,6 +793,8 @@ pub struct Section {
     /// Whether its text runs from top to bottom, its lines from right to
     /// left: `w:textDirection` of `tbRl` (W071).
     pub vertical: bool,
+    /// `w:bidi`: its first column is at the right.
+    pub bidi: bool,
 }
 
 impl Default for Section {
@@ -810,6 +812,7 @@ impl Default for Section {
             first_number: None,
             number_format: NumFormat::Decimal,
             vertical: false,
+            bidi: false,
         }
     }
 }

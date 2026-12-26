@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give the letters their keys and submenus (T146, FMT-05, FMT-10) (#631)
 * Run the text of a box or a shape from top to bottom (T148, S080) (#630)
 * Suggest readings in the phonetic guide (T148) (#629)
 * Bring Language and Region to its mockup (T149) (#628)

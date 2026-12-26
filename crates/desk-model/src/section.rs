@@ -40,6 +40,10 @@ pub struct Columns {
     /// The gap after each column, in millionths of the width of the
     /// layout.
     pub gaps: [u32; MAX_COLUMNS],
+    /// Whether the text starts in the column at the right and goes on to
+    /// the left: Reverse Column Order (PXV-60). Text that runs from top to
+    /// bottom has no such order.
+    pub reversed: bool,
 }
 
 impl Columns {
@@ -53,6 +57,7 @@ impl Columns {
         equal: true,
         widths: [PARTS, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         gaps: [Self::DEFAULT_GAP; MAX_COLUMNS],
+        reversed: false,
     };
 
     /// `count` columns as wide as each other, with a gap of `gap`
@@ -67,6 +72,7 @@ impl Columns {
             equal: true,
             widths: [0; MAX_COLUMNS],
             gaps: [gap; MAX_COLUMNS],
+            reversed: false,
         };
         for w in &mut columns.widths[..usize::from(count)] {
             *w = width;
@@ -74,9 +80,22 @@ impl Columns {
         columns
     }
 
+    /// The same columns with the first at the left.
+    pub fn from_left(self) -> Self {
+        Self {
+            reversed: false,
+            ..self
+        }
+    }
+
     /// The left edge and width of each column in a layout `width` wide,
-    /// from the left of the layout.
+    /// from the left of the layout, in the order that the text goes
+    /// through them.
     pub fn spans(&self, width: f64) -> Vec<(f64, f64)> {
+        if self.reversed {
+            let spans = self.from_left().spans(width);
+            return spans.into_iter().map(|(x, w)| (width - x - w, w)).collect();
+        }
         let count = usize::from(self.count.clamp(1, MAX_COLUMNS as u8));
         let part = |p: u32| width * f64::from(p) / f64::from(PARTS);
         if self.equal {
@@ -321,6 +340,14 @@ mod tests {
         assert_eq!(spans.len(), 2);
         assert!((spans[0].1 - 190.0).abs() < 1e-6);
         assert!((spans[1].0 - 210.0).abs() < 1e-6);
+        // PXV-60: from the right, each column as wide as before.
+        let from_right = Columns {
+            reversed: true,
+            ..columns
+        };
+        let mirrored: Vec<_> = spans.iter().map(|(x, w)| (400.0 - x - w, *w)).collect();
+        assert_eq!(from_right.spans(400.0), mirrored);
+        assert!(from_right.spans(400.0)[0].0 > from_right.spans(400.0)[1].0);
         let one = Columns::ONE.spans(300.0);
         assert_eq!(one, [(0.0, 300.0)]);
         let mut uneven = Columns::equal(2, 0);
