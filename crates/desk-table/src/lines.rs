@@ -355,6 +355,28 @@ impl<T: CellText> Table<T> {
         }
     }
 
+    /// Gives the cells from `at` on the lines that those of `area` of another
+    /// table have of their own. The lines around them stay as they are where
+    /// those have none.
+    pub(crate) fn put_own_lines(&mut self, at: (u32, u32), from: &Self, area: Area) {
+        let outer = |side: Side| match side {
+            Side::Above(row, _) => row == area.row || row == area.row_end(),
+            Side::Left(_, col) => col == area.col || col == area.col_end(),
+        };
+        for side in BorderSet::All.sides(area) {
+            let edge = from.edge(side).unwrap_or_default();
+            if edge == Edge::Look && outer(side) {
+                continue;
+            }
+            let to = |row: u32, col: u32| (at.0 + row - area.row, at.1 + col - area.col);
+            let side = match side {
+                Side::Above(row, col) => Side::Above(to(row, col).0, to(row, col).1),
+                Side::Left(row, col) => Side::Left(to(row, col).0, to(row, col).1),
+            };
+            self.set_edge(side, edge);
+        }
+    }
+
     /// Some of the borders of an area, but for those inside merged cells,
     /// which do not show.
     pub fn borders(&self, area: Area, which: BorderSet) -> impl Iterator<Item = Option<Border>> {

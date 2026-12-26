@@ -84,9 +84,9 @@ KS-0047	Edit	Copy	Cmd-C	In	KSLD-03 S048	mapped	S1	Context menu > Copy (Ctrl+C)	p
 KS-0048	Edit	Paste	Cmd-V	In	KSLD-03 S048	mapped	S1	Context menu > Paste (Ctrl+V)	planned	rule	-	-
 KS-0049	Edit	Paste and Match Style	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	Paste and Match Style (Shift+Ctrl+V), in the context menu and in Search Commands	same	test	-	s085_text_is_pasted_with_its_look_or_with_that_of_its_place
 KS-0050	Edit	Paste and Preserve Style	-	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	The Option form of Paste and Match Style; Desk has one command for the two (D-055)
-KS-0051	Edit	Paste Formula Results	-	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0051	Edit	Paste Formula Results	-	In	KTAB-10 S126	mapped	C4	Search Commands > Paste Formula Results	moved	test	-	T079-copy-of-cells AC-7. Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0052	Edit	Delete	-	In	KSLD-05 S048	mapped	S1	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
-KS-0053	Edit	Clear All	-	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	Its state by selection was read on the Mac in KS-1400 to KS-1410
+KS-0053	Edit	Clear All	-	In	KTAB-05 S123	mapped	C4	Context menu of cells > Clear	moved	test	-	T079-copy-of-cells AC-16. Its state by selection was read on the Mac in KS-1400 to KS-1410
 KS-0054	Edit	Duplicate Selection	Cmd-D	In	KSLD-01 S048 S110	mapped	S1 C2	Context menu and Search Commands > Duplicate (Ctrl+D); Duplicate Slide in the menu of the slide	same	test	-	tests/ui/slides.py and the tests of editing/copies.rs
 KS-0055	Edit	Select All	Cmd-A	In	KTXT-12 S063	mapped	C3	Select All (Ctrl+A), in the context menu and in Search Commands	same	test	-	B-169 AC-27
 KS-0056	Edit	Deselect All	Shift-Cmd-A	In	KVMI-01 S001	mapped	B1	Deselect All (Shift+Ctrl+A), in the context menu and in Search Commands	same	screen	-	-
@@ -836,7 +836,7 @@ KS-0799	Context menu: chart	Show Title, Show Legend, Show Border	-	In	KGRF-03 S1
 KS-0800	Context menu: table cell	Add Row Above, Add Row Below, Add Column Before, Add Column After	-	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-0801	Context menu: table cell	Delete Row, Delete Column	-	In	KTAB-05 S123	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 KS-0802	Context menu: table cell	Merge Cells, Unmerge Cells	-	In	KTAB-06 S124	mapped	C4	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
-KS-0803	Context menu: table cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	KTAB-05 KSLD-03 S123	mapped	C4	-	planned	rule	-	-
+KS-0803	Context menu: table cell	Cut, Copy, Paste, Paste and Match Style, Clear All	-	In	KTAB-05 KSLD-03 S123	mapped	C4	Context menu of cells > Cut, Copy, Paste, Paste and Match Style, Clear	same	test	-	T079-copy-of-cells AC-2, AC-6, AC-13 and AC-16
 KS-0804	Context menu: table cell	Wrap Text	-	In	KTAB-06 S125	mapped	C4	Search Commands; Format pane > Text > Wrap Text in Cell	same	test	-	B-122-rows-columns-bars AC-5 (D-214)
 KS-0805	Context menu: table cell	Add to Playground…	-	Out	S100	-	-	-	out	rule	-	-
 KS-0806	Context menu: not read	The context menu of a drawing	-	NA	KINT-17 S105	-	-	-	n/a	rule	-	A drawing is made on an iPhone or an iPad alone, which is out of scope (D-155). The other menus of this row were read on 22 December 2026: KS-1411 to KS-1415
@@ -1260,8 +1260,8 @@ KS-1223	Keys: Tables	Stop the reordering of rows or columns	Press Esc while drag
 KS-1224	Keys: Tables	Select all content in a table	Cmd-A	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1225	Keys: Tables	Delete the selected table, or the contents of selected cells	Delete	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1226	Keys: Tables	Constrain the movement of the table and snap to guides	Shift-drag the table	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1227	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1228	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1227	Keys: Tables	Replace the contents of the selected cell with the contents of the destination cell	Drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	A drag of the selected cells	same	test	-	T079-copy-of-cells AC-14 and AC-15
+KS-1228	Keys: Tables	Copy the contents of the selected cell into the destination cell	Option-drag the selected cell to another cell	In	KTAB-05 S123	mapped	C4	A drag of the selected cells with Alt	same	test	-	T079-copy-of-cells AC-12
 KS-1229	Keys: Tables	Copy cell style	Option-Cmd-C	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+C	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 KS-1230	Keys: Tables	Paste cell style	Option-Cmd-V	In	KOBJ-05 KTAB-06 S085	mapped	C3	Ctrl+Alt+V	same	test	-	B-125 AC-46: s085_t069_b126_the_style_of_a_cell_goes_to_cells
 KS-1231	Keys: Tables	Paste and preserve the style of the destination cell	Option-Shift-Cmd-V	In	KSLD-03 KOBJ-05 S085	mapped	C3	-	by decision	rule	-	Desk has one command for the two (D-055)
@@ -1297,7 +1297,7 @@ KS-1260	Keys: Tables	Select the last populated cell in the current column	Option
 KS-1261	Keys: Tables	Delete selected rows	Option-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Row	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Alt+Delete (D-214)
 KS-1262	Keys: Tables	Delete selected columns	Ctrl-Cmd-Delete	In	KTAB-05 S123	mapped	C4	Context menu of the cells > Delete Column	by decision	test	-	B-122-rows-columns-bars AC-1. Its key is Shift+Alt+Delete (D-214)
 KS-1263	Keys: Tables	Select the table name	Shift-Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1264	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	KTAB-10 S126	mapped	C4	-	planned	rule	-	-
+KS-1264	Keys: Tables	Paste a formula result	Shift-Cmd-V	In	KTAB-10 S126	mapped	C4	Search Commands > Paste Formula Results	by decision	test	-	T079-copy-of-cells AC-7. It has no key of its own, as Shift+Ctrl+V is Paste and Match Style in GNOME (D-055)
 KS-1265	Keys: Tables	Select the first cell in a selected table	Return	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1266	Keys: Tables	Expand the current selection to include the first populated cell in the current row	Option-Shift-Cmd-Left Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)
 KS-1267	Keys: Tables	Expand the current selection to include the last populated cell in the current row	Option-Shift-Cmd-Right Arrow	In	KXVI-51 S123	added	C4	Search Commands; Ctrl+Shift and an arrow	by decision	test	-	B-122-rows-columns-bars AC-2. The keys are those of the spreadsheets of GNOME (D-214)

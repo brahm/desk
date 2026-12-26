@@ -238,7 +238,7 @@ fn t108_formulas_follow_the_cells_dragged() {
         write(&mut editor, sum, 1, 1, "=SUM(Prices::B2:B3)+Prices::C2");
         let moved = Area::between((1, 1), (2, 1));
         change(&mut editor, prices, |t| {
-            t.move_cells(moved, (3, 1), false);
+            t.move_cells(moved, (3, 1));
         });
         let kept = both("=SUM(Prices::B4:B5)+Prices::C2", "31");
         assert_eq!(read(&editor, sum, 1, 1), kept, "{name}");

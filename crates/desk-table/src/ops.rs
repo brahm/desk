@@ -758,13 +758,21 @@ mod tests {
         t.fill(Area::between((0, 0), (0, 0)), FillDirection::Down, 2);
         assert!(t.cell(0, 0).tracked.is_some());
         assert!(t.cell(1, 0).tracked.is_none() && t.cell(2, 0).tracked.is_none());
-        let landed = t.move_cells(Area::between((0, 0), (0, 0)), (0, 1), true);
-        assert!(t.cell(landed.row, landed.col).tracked.is_none());
+        let copied = t.copy_cells(&[Area::cell(0, 0)], &t.values(0.0, &Locale::en_us()));
+        let whole = crate::Paste::Whole;
+        t.paste_cells(
+            &[Area::cell(0, 1)],
+            &copied.unwrap(),
+            whole,
+            &Locale::en_us(),
+        );
+        assert_eq!(t.cell(0, 1).content, t.cell(0, 0).content);
+        assert!(t.cell(0, 1).tracked.is_none());
         assert!(t.cell(0, 0).tracked.is_some());
         let out = t.sub_table(Area::between((0, 0), (0, 0)));
         assert!(out.cell(0, 0).tracked.is_none());
         // Moved, a cell keeps its change.
-        t.move_cells(Area::between((0, 0), (0, 0)), (2, 1), false);
+        t.move_cells(Area::between((0, 0), (0, 0)), (2, 1));
         assert!(t.cell(2, 1).tracked.is_some());
     }
 

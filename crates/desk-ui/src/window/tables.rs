@@ -10,7 +10,7 @@ use std::rc::Rc;
 
 use desk_model::StyleId;
 use desk_model::chart::ChartKind;
-use desk_model::table::{BorderSet, FillDirection, Split, Step, TableKind};
+use desk_model::table::{Axis, BorderSet, FillDirection, Split, Step, TableKind};
 use gtk::prelude::*;
 use gtk::{gio, glib};
 
@@ -19,7 +19,12 @@ use crate::editing::TextEditor;
 use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 62] = [
+pub(super) const TABLE_ACTIONS: [&str; 67] = [
+    "paste-formula-results",
+    "insert-copied-rows",
+    "insert-copied-columns",
+    "mark-for-move",
+    "move-marked",
     "insert-table",
     "insert-table-kind",
     "insert-chart",
@@ -116,7 +121,14 @@ type EditorAction = fn(&TextEditor);
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
-        let simple: [(&str, EditorAction); 37] = [
+        let simple: [(&str, EditorAction); 42] = [
+            ("paste-formula-results", TextEditor::paste_formula_results),
+            ("insert-copied-rows", |e| e.insert_copied_cells(Axis::Rows)),
+            ("insert-copied-columns", |e| {
+                e.insert_copied_cells(Axis::Columns)
+            }),
+            ("mark-for-move", TextEditor::mark_for_move),
+            ("move-marked", TextEditor::move_marked_cells),
             ("copy-table-style", TextEditor::copy_table_style),
             ("paste-table-style", TextEditor::paste_table_style),
             ("create-table-style", TextEditor::create_table_style),

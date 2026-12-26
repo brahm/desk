@@ -10,6 +10,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use desk_model::Story;
+use desk_model::table::Paste;
 
 use crate::text_nav::Spot;
 
@@ -201,11 +202,7 @@ impl TextEditor {
     /// with its formatting for the other programs that read it, and as
     /// text alone for the rest (TXT-04).
     pub fn copy(&self) {
-        // Cells go as lines of values between tabs, as spreadsheets read
-        // them (IOP-19).
-        if let Some(text) = self.cells_text() {
-            copies::forget_copied_objects();
-            self.view.area().clipboard().set_text(&text);
+        if self.copy_cells() {
             return;
         }
         if self.has_selected_objects() {
@@ -274,7 +271,18 @@ impl TextEditor {
         }
         if self.selected_cells().is_some() {
             self.copy();
-            self.clear_cells(false);
+            // The comment goes with the content (NCEL-10).
+            let areas = self.areas_to_change();
+            self.change_table("Cut", |table, _| {
+                for area in areas {
+                    table.clear(area, false);
+                    for (row, col) in area.cells() {
+                        if table.cell(row, col).comment.is_some() {
+                            table.cell_mut(row, col).comment = None;
+                        }
+                    }
+                }
+            });
             return;
         }
         if self.has_selected_objects() {
@@ -295,7 +303,7 @@ impl TextEditor {
         if self.refuse_if_locked() {
             return;
         }
-        self.paste_keeping_style(true);
+        self.paste_as(Paste::Whole);
     }
 
     /// Inserts the text of the clipboard over the selection with the
@@ -305,10 +313,20 @@ impl TextEditor {
         if self.refuse_if_locked() {
             return;
         }
-        self.paste_keeping_style(false);
+        self.paste_as(Paste::MatchStyle);
     }
 
-    fn paste_keeping_style(&self, keep: bool) {
+    /// Pastes the cells copied with the results of their formulas in place of
+    /// these: Paste Formula Results (NFOR-13).
+    pub fn paste_formula_results(&self) {
+        if self.refuse_if_locked() {
+            return;
+        }
+        self.paste_as(Paste::Results);
+    }
+
+    fn paste_as(&self, how: Paste) {
+        let keep = how != Paste::MatchStyle;
         // An object goes in a cell, and not in its text.
         if self.types_in_cell() && self.objects_to_paste() {
             self.close_cell_editor(true);
@@ -316,6 +334,12 @@ impl TextEditor {
         // Into selected cells, from the focused one (IOP-19), where
         // pictures, shapes and equations go too (W106).
         let cells = self.selected_cells().is_some();
+        if cells && self.selection_locked() {
+            return;
+        }
+        if self.paste_copied_cells(how) || !cells && self.paste_cells_as_table(how) {
+            return;
+        }
         if match cells {
             true => self.paste_objects_in_cell(),
             false => self.paste_objects(keep),

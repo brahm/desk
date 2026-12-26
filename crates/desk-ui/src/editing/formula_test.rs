@@ -71,7 +71,7 @@ pub(super) fn fill(editor: &TextEditor, id: NodeId, cells: &[(u32, u32, &str)]) 
 }
 
 /// The point in the middle of a cell, in points of its page.
-fn middle(editor: &TextEditor, id: NodeId, (row, col): (u32, u32)) -> (usize, f32, f32) {
+pub(super) fn middle(editor: &TextEditor, id: NodeId, (row, col): (u32, u32)) -> (usize, f32, f32) {
     let state = editor.state.borrow();
     let (page, placed) = find(&state.layout, id).unwrap();
     let (x, y, w, h) = placed.table.as_ref().unwrap().cell_rect(row, col).unwrap();

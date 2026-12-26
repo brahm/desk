@@ -2365,6 +2365,8 @@ impl DocumentWindow {
             in_text,
             text,
             clipboard: !formats.mime_types().is_empty() || !formats.types().is_empty(),
+            copied_cells: editor.copied_cells_have_formulas(),
+            marked_cells: editor.has_marked_cells(),
             comments: editor.review_position().1 > 0,
             change: !editor.changes_at_selection().is_empty(),
             pages: editor.page_count(),

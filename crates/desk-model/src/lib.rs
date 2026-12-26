@@ -52,6 +52,7 @@ mod autocorrect;
 mod balloon;
 mod captions;
 pub use captions::{CAPTION_STYLE, Caption, Captions};
+pub use cell_copies::{CellCopy, PastedCells};
 pub use cell_text::{
     CELL_STYLE, CellLook, CellStyle, RichText, cell_sample, gather, look_in, sample_at,
     set_cell_sample, shared_look, spread, table_look,
@@ -64,6 +65,7 @@ pub use drawing::{
 pub use gallery::{Gallery, GalleryImage, ImagePlace};
 pub use model3d::{MAX_PITCH, Model3d, ModelFormat, ModelImport, import_model, pack_gltf};
 mod case_change;
+mod cell_copies;
 mod cell_text;
 mod change;
 mod chart_style;

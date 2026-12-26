@@ -784,7 +784,7 @@ impl Edit {
     /// that holds the marks, and returns the copy of each. The objects
     /// and those in their texts are in `given`; a mark whose object is
     /// not there has none.
-    pub(crate) fn copy_marked_objects(
+    pub fn copy_marked_objects(
         &mut self,
         marks: &[NodeId],
         given: &[Object],

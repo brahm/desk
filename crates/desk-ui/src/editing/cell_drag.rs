@@ -17,6 +17,7 @@ use gtk::gdk;
 use gtk::prelude::*;
 
 use super::TextEditor;
+use super::cell_copies::{Put, selection_of};
 use super::objects::{REACH, Selectable, find, hit};
 use super::tables::CellSelection;
 
@@ -109,60 +110,33 @@ impl TextEditor {
                 c.saturating_sub(drag.grabbed.1 - drag.area.col),
             )
         };
+        let copy = |id, to| {
+            let copy = self.document().copy_cells(
+                drag.id,
+                &[drag.area],
+                desk_model::table::now(),
+                &self.locale(),
+            );
+            if let Some(copy) = copy {
+                self.lay_cells(id, &[to], &copy, Put::Drag);
+            }
+        };
         match target {
             Some((_, _, true)) => {}
+            Some((id, Some(cell), false)) if copying => {
+                let (row, col) = first(cell);
+                copy(id, Area::cell(row, col));
+            }
             Some((id, Some(cell), false)) if id == drag.id => {
                 let to = first(cell);
-                if to != (drag.area.row, drag.area.col) || copying {
-                    let name = if copying { "Copy Cells" } else { "Move Cells" };
-                    self.rearrange_table(name, |table, cells| {
-                        let landed = table.move_cells(drag.area, to, copying);
-                        *cells = select(id, landed);
-                    });
+                if to != (drag.area.row, drag.area.col) {
+                    self.move_cells_to(id, drag.area, id, to);
                 } else {
                     self.select_cell(drag.id, drag.grabbed);
                 }
             }
             Some((id, Some(cell), false)) => {
-                let Some(mut table) = self.table_of(id).map(|t| (*t).clone()) else {
-                    return true;
-                };
-                let landed = table.put_cells(first(cell), &source, drag.area);
-                let (w, h) = self.table_size(&table);
-                let mut left = (*source).clone();
-                if !copying {
-                    left.clear_cells(drag.area);
-                }
-                let name = if copying { "Copy Cells" } else { "Move Cells" };
-                let from = drag.id;
-                let aside = crate::preferences::get().move_objects_aside;
-                self.arrange_objects(name, move |edit, _| {
-                    let objects = edit.document().objects();
-                    let (Some(mut into), Some(mut out)) =
-                        (objects.get(id).cloned(), objects.get(from).cloned())
-                    else {
-                        return Ok(None);
-                    };
-                    let old = into.frame;
-                    into.kind = ObjectKind::Table(Arc::new(table));
-                    into.frame.width = desk_model::Length::from_pt(w);
-                    into.frame.height = desk_model::Length::from_pt(h);
-                    // Cells moved or copied are no tracked change of
-                    // their content (REV-05).
-                    edit.untracked(|edit| edit.replace_object(into))?;
-                    if aside {
-                        edit.move_aside(id, old)?;
-                    }
-                    if !copying {
-                        out.kind = ObjectKind::Table(Arc::new(left));
-                        edit.untracked(|edit| edit.replace_object(out))?;
-                    }
-                    Ok(Some(vec![id]))
-                });
-                self.state.borrow_mut().cells = Some(select(id, landed));
-                self.show_objects();
-                self.show_cells();
-                self.selection_changed();
+                self.move_cells_to(drag.id, drag.area, id, first(cell));
             }
             // Between the cells of a table, nothing changes.
             Some((_, None, false)) => self.select_cell(drag.id, drag.grabbed),
@@ -189,6 +163,50 @@ impl TextEditor {
         true
     }
 
+    /// Moves cells of a table to those of a table, its own or another, from
+    /// `to` on, as one step of the history, and selects them.
+    pub(super) fn move_cells_to(&self, from: NodeId, area: Area, id: NodeId, to: (u32, u32)) {
+        if from == id {
+            self.rearrange_table("Move Cells", |table, cells| {
+                *cells = selection_of(id, table.move_cells(area, to));
+            });
+            return;
+        }
+        let (Some(source), Some(table)) = (self.table_of(from), self.table_of(id)) else {
+            return;
+        };
+        let mut table = (*table).clone();
+        let landed = table.put_cells(to, &source, area);
+        let (w, h) = self.table_size(&table);
+        let mut left = (*source).clone();
+        left.clear_cells(area);
+        let aside = crate::preferences::get().move_objects_aside;
+        self.arrange_objects("Move Cells", move |edit, _| {
+            let objects = edit.document().objects();
+            let (Some(mut into), Some(mut out)) =
+                (objects.get(id).cloned(), objects.get(from).cloned())
+            else {
+                return Ok(None);
+            };
+            let old = into.frame;
+            into.kind = ObjectKind::Table(Arc::new(table));
+            into.frame.width = desk_model::Length::from_pt(w);
+            into.frame.height = desk_model::Length::from_pt(h);
+            // Cells moved are no tracked change of their content (REV-05).
+            edit.untracked(|edit| edit.replace_object(into))?;
+            if aside {
+                edit.move_aside(id, old)?;
+            }
+            out.kind = ObjectKind::Table(Arc::new(left));
+            edit.untracked(|edit| edit.replace_object(out))?;
+            Ok(Some(vec![id]))
+        });
+        self.state.borrow_mut().cells = Some(selection_of(id, landed));
+        self.show_objects();
+        self.show_cells();
+        self.selection_changed();
+    }
+
     /// The table of an object.
     pub(super) fn table_of(&self, id: NodeId) -> Option<Arc<desk_model::Table>> {
         let state = self.state.borrow();
@@ -212,15 +230,6 @@ impl TextEditor {
         self.show_objects();
         self.show_cells();
         self.selection_changed();
-    }
-}
-
-/// The selection of the cells of an area.
-fn select(id: NodeId, area: Area) -> CellSelection {
-    CellSelection {
-        id,
-        anchor: (area.row, area.col),
-        focus: (area.row_end() - 1, area.col_end() - 1),
     }
 }
 
