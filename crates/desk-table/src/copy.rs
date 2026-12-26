@@ -17,13 +17,21 @@ use crate::{Area, CellText, Locale, MAX_CELLS, Table, Values};
 const MAX_PASTED_CELLS: u64 = 1 << 20;
 
 impl<T: CellText> Table<T> {
-    /// The cells of `area` as text: a line per row, the values of a row
-    /// separated by tabs, each as the cell shows it.
-    pub fn area_text(&self, area: Area, values: &Values, locale: &Locale) -> String {
+    /// The cells of some areas as text: a line per row, the values of a row
+    /// separated by tabs, each as the cell shows it. Cells here and there
+    /// keep their places, with nothing in those between them.
+    pub fn areas_text(&self, areas: &[Area], values: &Values, locale: &Locale) -> String {
         let mut out = String::new();
-        for r in area.row..area.row_end() {
-            let row: Vec<String> = (area.col..area.col_end())
-                .map(|c| self.shown(values, r, c, locale).text)
+        let Some(around) = areas.iter().copied().reduce(|a, b| a.union(&b)) else {
+            return out;
+        };
+        let text = |r, c| {
+            let one = areas.iter().any(|area| area.contains(r, c));
+            one.then(|| self.shown(values, r, c, locale).text)
+        };
+        for r in around.row..around.row_end() {
+            let row: Vec<String> = (around.col..around.col_end())
+                .map(|c| text(r, c).unwrap_or_default())
                 .collect();
             out.push_str(&row.join("\t"));
             out.push('\n');
@@ -116,7 +124,7 @@ mod tests {
         t.type_text(2, 1, "=B2*2", &pt);
         t.type_text(2, 2, "Sul", &pt);
         let values = t.values(0.0, &crate::Locale::en_us());
-        let text = t.area_text(Area::between((1, 1), (2, 2)), &values, &pt);
+        let text = t.areas_text(&[Area::between((1, 1), (2, 2))], &values, &pt);
         // The formula goes as its value, the number in the locale.
         assert_eq!(text, "10\t2,5\n20\tSul\n");
     }
@@ -194,7 +202,7 @@ mod tests {
         from.type_text(2, 0, "Sul", &pt);
         from.type_text(2, 1, "7", &pt);
         let area = Area::between((1, 0), (2, 1));
-        let text = from.area_text(area, &from.values(0.0, &crate::Locale::en_us()), &pt);
+        let text = from.areas_text(&[area], &from.values(0.0, &crate::Locale::en_us()), &pt);
         let mut to: Table<String> = Table::new(3, 2);
         to.paste_text((1, 0), &text, &pt);
         for (r, c) in area.cells() {

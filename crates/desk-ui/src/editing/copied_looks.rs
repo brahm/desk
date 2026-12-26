@@ -8,7 +8,7 @@
 
 use std::cell::RefCell;
 
-use desk_model::table::{Border, BorderSet};
+use desk_model::table::{Area, Border, BorderSet};
 use desk_model::{
     CellStyle, ChartStyle, CopiedStyle, GraphicStyle, Length, Object, ObjectKind, ObjectStyleKind,
     Position, Story, StyleId, Table, TableLook, VerticalAlignment,
@@ -210,11 +210,14 @@ impl TextEditor {
                 }
             }
             Some(Copied::Object(look)) => self.paste_object_look(&look),
-            Some(Copied::Cell(look)) => self.rearrange_table("Paste Style", |table, cells| {
-                for place in cells.area(table).cells() {
-                    look.give(table, place);
-                }
-            }),
+            Some(Copied::Cell(look)) => {
+                let areas = self.areas_to_change();
+                self.rearrange_table("Paste Style", |table, _| {
+                    for place in areas.iter().flat_map(Area::cells) {
+                        look.give(table, place);
+                    }
+                });
+            }
             Some(Copied::Table(_)) => self.paste_table_style(),
             Some(Copied::Chart(_)) => self.paste_chart_style(),
         }

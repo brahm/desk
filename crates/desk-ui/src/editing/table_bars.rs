@@ -16,7 +16,7 @@ use gtk::gdk;
 use super::TextEditor;
 use super::object_drags::DragKind;
 use super::objects::{find, hit};
-use super::tables::CellSelection;
+use super::tables::{CellSelection, lines};
 use crate::reference_tabs::{Box, Part, ReferenceTabs, Side};
 use crate::view::{Cross, DragLabel};
 
@@ -128,9 +128,7 @@ impl TextEditor {
     /// Selects cells without scrolling to them: the end of a whole column
     /// may be far from the letter that was clicked.
     pub(super) fn mark_cells(&self, cells: CellSelection) {
-        self.state.borrow_mut().cells = Some(cells);
-        self.show_cells();
-        self.selection_changed();
+        self.mark_places(cells, Vec::new());
     }
 
     /// Selects what a right click on a part of the bars is about, unless it
@@ -150,7 +148,8 @@ impl TextEditor {
             }
         };
         self.close_cell_editor(true);
-        if !whole(&table, cells.area(&table), name) {
+        let areas = self.table_areas(false).map_or_else(Vec::new, |(_, a)| a);
+        if !areas.iter().any(|area| whole(&table, *area, name)) {
             self.mark_cells(all_of(&table, cells, name, name.1));
         }
     }
@@ -188,7 +187,7 @@ impl TextEditor {
         &self,
         (page, x, y): (usize, f32, f32),
         presses: i32,
-        shift: bool,
+        (shift, control): (bool, bool),
     ) -> bool {
         self.stop_bar_drag();
         let Some(part) = self.bar_at(page, x, y) else {
@@ -223,11 +222,19 @@ impl TextEditor {
             }
             Part::Column(at) | Part::Row(at) => {
                 let name = (matches!(part, Part::Row(_)), at);
+                if control && !shift {
+                    // It joins what is selected, or leaves it.
+                    if presses == 1 {
+                        let these = all_of(&table, cells, name, at).area(&table);
+                        self.toggle_cells(cells.id, these);
+                    }
+                    return true;
+                }
                 if presses > 1 {
                     self.mark_cells(body_of(&table, cells, name));
                     return true;
                 }
-                moves = !shift && whole(&table, area, name);
+                moves = !shift && !self.cells_scattered() && whole(&table, area, name);
                 if !moves {
                     // With Shift, from the one selected first.
                     let from = match (shift, name.0) {
@@ -236,12 +243,17 @@ impl TextEditor {
                         (true, false) => cells.anchor.1,
                     };
                     cells = all_of(&table, cells, (name.0, from), at);
-                    self.mark_cells(cells);
+                    if shift {
+                        self.extend_cells(cells);
+                    } else {
+                        self.mark_cells(cells);
+                    }
                 }
             }
             Part::ColumnEdge(at) | Part::RowEdge(at) if presses > 1 => {
                 let rows = matches!(part, Part::RowEdge(_));
-                self.fit_area(rows, resized(&table, area, (rows, at)));
+                let these = resized(&table, area, (rows, at));
+                self.fit_lines(rows, lines(&[these], rows));
                 return true;
             }
             _ => {}
@@ -299,7 +311,8 @@ impl TextEditor {
         {
             self.state.borrow_mut().bar_drag = Some(drag);
             if self.selected_cells() != Some(cells) {
-                self.put_cells(cells);
+                self.extend_cells(cells);
+                self.show_in_sight(cells.id, Some(cells.focus));
             }
             return true;
         }
@@ -404,7 +417,7 @@ impl TextEditor {
     /// fills them and Escape stops (NS-0137).
     pub fn start_autofill(&self) {
         self.leave_cell_for_change();
-        let Some(cells) = self.selected_cells() else {
+        let Some(cells) = self.selected_cells().filter(|_| !self.cells_scattered()) else {
             return;
         };
         self.stop_bar_drag();
@@ -1104,6 +1117,45 @@ mod tests {
         });
     }
 
+    /// AC-23: rows and columns here and there take a size, and go, together.
+    #[test]
+    fn b122_ac23_ctrl_and_a_click_add_rows_and_columns() {
+        with_table(|editor, id| {
+            let (rows, cols) = size(editor, id);
+            click(editor, Part::Row(1), 1, NONE);
+            click(editor, Part::Row(3), 1, CONTROL);
+            let areas = || editor.table_areas(false).unwrap().1;
+            let row = |row| Area {
+                row,
+                col: 0,
+                rows: 1,
+                cols,
+            };
+            assert_eq!(areas(), [row(3), row(1)]);
+            // Their dots are gone, and the menu of a letter leaves them be.
+            assert!(editor.view.with_bars(|tabs| Some(tabs.others.len())) == Some(1));
+            editor.select_bar(Part::RowMenu(1));
+            assert_eq!(areas().len(), 2);
+            editor.set_cells_size(true, 50.0);
+            let table = editor.table_of(id).unwrap();
+            assert_eq!(
+                [1, 2, 3].map(|r| table.height(r) == 50_000),
+                [true, false, true]
+            );
+            assert_eq!(editor.cells_size(true), Some(50.0));
+            // A column crosses them, and a click on its letter takes it away.
+            click(editor, Part::Column(2), 1, CONTROL);
+            let cells = || areas().iter().map(|a| a.cells().count()).sum::<usize>();
+            assert_eq!(cells() as u32, 2 * cols + rows - 2);
+            click(editor, Part::Column(2), 1, CONTROL);
+            assert_eq!(cells() as u32, 2 * cols - 2);
+            click(editor, Part::Column(0), 1, NONE);
+            click(editor, Part::Column(2), 1, CONTROL);
+            editor.delete_cols();
+            assert_eq!(size(editor, id), (rows, cols - 2));
+        });
+    }
+
     /// AC-9, T058, TAB-13, NS-1271, NS-1594, PS-0948, KS-1223.
     #[test]
     fn b122_ac9_selected_rows_and_columns_are_moved() {
@@ -1340,6 +1392,20 @@ mod tests {
             assert!(editor.state.borrow().bar_drag.is_some());
             press(editor, gdk::Key::Home, NONE);
             assert!(editor.state.borrow().bar_drag.is_none());
+            // A column with its header alone has nothing to go on with, as in
+            // Pages, and an empty cell may be the start (PS-1112, PS-2376).
+            let autofills = || {
+                let mut state = crate::commands::State::default();
+                editor.selected_cell_state(&mut state);
+                state.autofills
+            };
+            fill(editor, id, &[(0, 3, "Cost")]);
+            for (part, on) in [(Part::Column(3), false), (Part::Column(1), true)] {
+                click(editor, part, 1, NONE);
+                assert_eq!(autofills(), on);
+            }
+            editor.select_cell(id, (4, 3));
+            assert!(autofills());
         });
     }
 

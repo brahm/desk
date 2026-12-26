@@ -343,6 +343,19 @@ impl TextEditor {
         }
         let document = state.editor.document();
         let marks = equations::marks(document);
+        let of_cells = |id: &desk_model::NodeId| {
+            let areas = state.areas_of(document.objects().get(*id)?)?;
+            let texts = areas.into_iter().filter_map(|area| {
+                let cells = document.with_cells(*id, area)?;
+                Some(SelectedText {
+                    paragraph: cells.body().get(0)?.clone(),
+                    cells: Some(cells),
+                    has_text: true,
+                    at: 1,
+                })
+            });
+            Some(texts.collect::<Vec<_>>())
+        };
         let first = |id: &desk_model::NodeId| {
             let object = document.objects().get(*id)?;
             if let Some(mark) = marks.get(id) {
@@ -351,15 +364,6 @@ impl TextEditor {
                     paragraph: mark.paragraph(document)?,
                     has_text: true,
                     at: mark.to().offset,
-                });
-            }
-            if let Some(area) = state.cells_of(object) {
-                let cells = document.with_cells(*id, area)?;
-                return Some(SelectedText {
-                    paragraph: cells.body().get(0)?.clone(),
-                    cells: Some(cells),
-                    has_text: true,
-                    at: 1,
                 });
             }
             if !object.holds_text() {
@@ -377,7 +381,8 @@ impl TextEditor {
                 has_text,
             })
         };
-        state.objects.iter().filter_map(first).collect()
+        let texts = |id| of_cells(id).unwrap_or_else(|| first(id).into_iter().collect());
+        state.objects.iter().flat_map(texts).collect()
     }
 
     /// Whether the selected objects have text that the Text tab of the
@@ -405,8 +410,12 @@ impl TextEditor {
         }
         let objects = state.editor.document().objects();
         let selected = state.objects.iter().filter_map(|id| objects.get(*id));
-        let cells = |object: &Object| Some((object.id, state.cells_of(object)?));
-        selected.filter(|o| !o.locked).filter_map(cells).collect()
+        let cells = |object: &Object| {
+            let areas = state.areas_of(object).unwrap_or_default();
+            let id = object.id;
+            areas.into_iter().map(move |area| (id, area))
+        };
+        selected.filter(|o| !o.locked).flat_map(cells).collect()
     }
 
     /// Whether a change of the look of the text is for whole cells, which
@@ -788,13 +797,17 @@ impl TextEditor {
         if info.is_some_and(|info| is_equation_in_text(&info.object)) {
             return false;
         }
-        let cells: HashMap<_, _> = self.formatted_cells().into_iter().collect();
+        let mut cells: HashMap<_, Vec<_>> = HashMap::new();
+        for (id, area) in self.formatted_cells() {
+            cells.entry(id).or_default().push(area);
+        }
         self.arrange_objects(name, |edit, ids| {
             for &id in ids {
                 match cells.get(&id) {
-                    Some(&area) => {
-                        tables::fitting(edit, id, |edit| edit.style_cells(id, area, styling))?;
-                    }
+                    Some(areas) => tables::fitting(edit, id, |edit| {
+                        let mut areas = areas.iter();
+                        areas.try_for_each(|area| edit.style_cells(id, *area, styling))
+                    })?,
                     None => edit.style_object_text(id, styling)?,
                 }
             }

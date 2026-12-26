@@ -89,6 +89,30 @@ impl Area {
         }
     }
 
+    /// The parts of the area that are not in another: above it, below it, and
+    /// at its sides.
+    pub fn without(&self, other: &Self) -> Vec<Self> {
+        if !self.overlaps(other) {
+            return vec![*self];
+        }
+        let (top, bottom) = (self.row.max(other.row), self.row_end().min(other.row_end()));
+        let between = |rows: (u32, u32), cols: (u32, u32)| Self {
+            row: rows.0,
+            col: cols.0,
+            rows: rows.1.saturating_sub(rows.0),
+            cols: cols.1.saturating_sub(cols.0),
+        };
+        let across = (self.col, self.col_end());
+        let parts = [
+            between((self.row, top), across),
+            between((top, bottom), (self.col, other.col)),
+            between((top, bottom), (other.col_end(), self.col_end())),
+            between((bottom, self.row_end()), across),
+        ];
+        let some = parts.into_iter().filter(|a| a.rows > 0 && a.cols > 0);
+        some.collect()
+    }
+
     /// The cells, by rows.
     pub fn cells(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
         (self.row..self.row_end())

@@ -241,7 +241,7 @@ PS-0212	Format	Text > Align Left	Cmd-{	In	FMT-12 W082	Search Commands > Align Le
 PS-0213	Format	Text > Center	Cmd-vertical bar	In	FMT-12 W082	Search Commands > Center (Ctrl+vertical bar); Format pane	same	test	-	-
 PS-0214	Format	Text > Align Right	Cmd-}	In	FMT-12 W082	Search Commands > Align Right (Ctrl+}); Format pane	same	test	-	-
 PS-0215	Format	Text > Justify	Option-Cmd-vertical bar	In	FMT-12 W082	Search Commands > Justify (Ctrl+Alt+vertical bar); Format pane	same	test	-	-
-PS-0216	Format	Text > Auto-align Table Cell	Option-Cmd-U	In	TAB-17 W128	Table > Text tab > Alignment > Automatic	differs	screen	B-122	No command or key in Desk
+PS-0216	Format	Text > Auto-align Table Cell	Option-Cmd-U	In	TAB-17 W128	Text tab > Alignment > Automatic; Ctrl+Alt+U	same	test	-	b317 AC-14: t140_t133_the_keys_of_the_text_change_the_selected_cells. Ctrl+Alt+U
 PS-0217	Format	Text > Reverse Text Direction	-	In	GNM-08 W071	Search Commands > Right to Left; Format pane	same	test	-	-
 PS-0218	Format	Text > Reverse Column Order	-	In	PXV-60 W071 W089	Search Commands > Reverse Column Order	same	test	-	B-125-text-panes AC-81 (D-198): pxv_60_the_order_of_the_columns_survives. Seen in the list of menu titles of the Mac; not opened there yet
 PS-0219	Format	Text > Increase Indent Level	Cmd-]	In	LST-02 FMT-18 W082	Search Commands > Increase Indent Level; Ctrl+]; Tab in a list	same	test	-	With an object selected the keys order it (D-197)
@@ -261,7 +261,7 @@ PS-0232	Format	Table > Resize Column to Fit Content	-	In	TAB-13 W128	Search Comm
 PS-0233	Format	Table > Distribute Rows Evenly	-	In	TAB-13 W128	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
 PS-0234	Format	Table > Distribute Columns Evenly	-	In	TAB-13 W128	Search Commands	same	test	-	B-122-rows-columns-bars AC-4 (D-214)
 PS-0235	Format	Table > Select (submenu)	Option-Cmd-Return, Ctrl-Cmd-Return	In	TAB-07 W128	Search Commands; Ctrl and an arrow, with Shift to extend	by decision	test	-	B-122-rows-columns-bars AC-2. Its keys are those of GNOME (D-214)
-PS-0236	Format	Table > Autofill Cells (submenu)	Cmd-\\, Ctrl-Cmd-\\, Option-Cmd-\\	In	TAB-19 W136	Table tab > Fill (down)	differs	screen	B-122	Desk fills down only; Fill Right is an action that nothing reaches; the seven items of the submenu are in the rows of the menu state
+PS-0236	Format	Table > Autofill Cells (submenu)	Cmd-\\, Ctrl-Cmd-\\, Option-Cmd-\\	In	TAB-19 W136	Context menu of the cells > Autofill Cells	moved	test	-	B-122-rows-columns-bars AC-3 and AC-12 (D-214)
 PS-0237	Format	Table > Merge Cells	Ctrl-Cmd-M	In	TAB-23 W131	Context menu of the cells > Merge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Alt+M (D-214)
 PS-0238	Format	Table > Unmerge Cells	Ctrl-Shift-Cmd-M	In	TAB-24 W131	Context menu of the cells > Unmerge Cells	by decision	test	-	B-122-rows-columns-bars AC-1. Ctrl+Shift+Alt+M (D-214)
 PS-0239	Format	Table > Reverse Table Direction	-	In	PXV-61 W139	Table tab > Right to Left	same	presence	B-133	-
@@ -984,9 +984,9 @@ PS-0955	Keys: Tables	Paste the style of the cell	Option-Cmd-V	In	STY-08	Paste St
 PS-0956	Keys: Tables	Paste and match the style of the destination cell	Option-Shift-Cmd-V	In	TAB-26	-	unchecked	none	B-133	Not probed
 PS-0957	Keys: Tables	Extend the selection to a cell	Shift-click the cell	In	TAB-07	Shift+click	same	code	-	Code: press_table (editing/tables.rs)
 PS-0958	Keys: Tables	Select a cell	click (table selected) or double click (table not selected)	In	TAB-07	click on the selected table; a double click edits the cell	same	test	-	Read in the code
-PS-0959	Keys: Tables	Add or remove a cell of the selection	Cmd-click	In	TAB-07	-	absent	code	B-122	Code: press_table takes Shift only; a selection of cells is always one rectangle
+PS-0959	Keys: Tables	Add or remove a cell of the selection	Cmd-click	In	TAB-07	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 PS-0960	Keys: Tables	Start editing the cell	Return or Enter	In	TAB-16	Return or Enter	same	presence	B-133	Read in the code (table_key)
-PS-0961	Keys: Tables	Automatic alignment of the content	Option-Cmd-U	In	TAB-17	-	absent	code	B-122	No command and no key
+PS-0961	Keys: Tables	Automatic alignment of the content	Option-Cmd-U	In	TAB-17	Ctrl+Alt+U	same	test	-	b317 AC-14: t140_t133_the_keys_of_the_text_change_the_selected_cells. Ctrl+Alt+U
 PS-0962	Keys: Tables	Stop editing and select the cell	Cmd-Return	In	TAB-16	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 PS-0963	Keys: Tables	Stop editing and select the table	Cmd-Return twice	In	TAB-16	Esc, then Esc	differs	code	B-122	Code: Esc closes the field, and Esc with cells selected selects the table
 PS-0964	Keys: Tables	Move the table one point	arrow key	In	TAB-03	arrow key, with the table selected as an object	same	test	-	Read in the code (object_key)
@@ -1022,7 +1022,7 @@ PS-0993	Keys: Tables	Put or take the top border	Ctrl-Option-Cmd-Up	In	TAB-25	Cel
 PS-0994	Keys: Tables	Put or take the bottom border	Ctrl-Option-Cmd-Down	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
 PS-0995	Keys: Tables	Put or take the right border	Ctrl-Option-Cmd-Right	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
 PS-0996	Keys: Tables	Put or take the left border	Ctrl-Option-Cmd-Left	In	TAB-25	Cell tab > Borders	differs	code	B-122	No key
-PS-0997	Keys: Tables	Turn autofill on	Cmd-backslash	In	TAB-19	Table tab > Fill	differs	code	B-122	No key
+PS-0997	Keys: Tables	Turn autofill on	Cmd-backslash	In	TAB-19	Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 PS-0998	Keys: Tables	Fill from the column before	Ctrl-Cmd-backslash	In	TAB-19	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Ctrl+Alt+\ (D-214)
 PS-0999	Keys: Tables	Fill from the row above	Option-Cmd-backslash	In	TAB-19	Context menu of the cells > Autofill Cells	by decision	test	-	B-122-rows-columns-bars AC-3. Alt+\ (D-214)
 PS-1000	Keys: Chart data	Insert an equation	Option-Cmd-E	In	PXV-22	Ctrl+Alt+E	same	presence	B-133	-
@@ -1072,7 +1072,7 @@ PS-1043	Context: table cell	Unmerge Cells	-	In	TAB-24	Context menu of the cells 
 PS-1044	Context: table cell	Cut, Copy, Paste, Paste and Match Style	-	In	TAB-26	Cut, Copy, Paste, Paste and Match Style	same	test	-	-
 PS-1045	Context: table cell	Clear All	-	In	TAB-16	Context menu > Clear	by decision	test	-	Named Clear, as mockup tables/66 names it (D-094); Search Commands finds Clear All too
 PS-1046	Context: table cell	Wrap Text	-	In	TAB-20	Cell tab > Wrap Text in Cell	moved	test	-	-
-PS-1047	Context: column bar	Sort Ascending, Sort Descending	-	In	TAB-15	Table tab > Sort (ascending only)	differs	code	B-122	Code (table_pane.rs): the button sorts ascending; Sort Descending has no control; there is no column bar
+PS-1047	Context: column bar	Sort Ascending, Sort Descending	-	In	TAB-15	The menu of a letter > Sort Ascending, Sort Descending	same	test	-	B-122-rows-columns-bars AC-13
 PS-1048	Context: column bar	Add Column Before, Add Column After, Delete Column	-	In	TAB-10 TAB-11	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1049	Context: column bar	Resize the Width to Fit the Content	-	In	TAB-13	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1050	Context: column bar	Add Header Column Before, Add Header Column After (on a header column)	-	In	TAB-12	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-16
@@ -1137,7 +1137,7 @@ PS-1108	Menu state with a table cell selected: Format > Table > Select	Extend to
 PS-1109	Menu state with a table cell selected: Format > Table > Select	Extend to First Value in Column (on)	Option-Shift-Cmd-Up	In	TAB-07 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1110	Menu state with a table cell selected: Format > Table > Select	Extend to Last Value in Column (on)	Option-Shift-Cmd-Down	In	TAB-07 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1111	Menu state with a table cell selected: Format > Table	Autofill Cells (submenu, on)	-	In	TAB-19 W136	Context menu of the cells	same	test	-	Its commands turn on and off as those of Pages (B-168 AC-11, D-214)
-PS-1112	Menu state with a table cell selected: Format > Table > Autofill Cells	Autofill (on)	Cmd-\	In	TAB-19 W136	-	absent	code	B-122	Code: no command or key of Desk; a drag of the selected cells moves or copies them and does not fill
+PS-1112	Menu state with a table cell selected: Format > Table > Autofill Cells	Autofill (on)	Cmd-\	In	TAB-19 W136	Autofill Cells > Autofill With the Arrows	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-220)
 PS-1113	Menu state with a table cell selected: Format > Table > Autofill Cells	Autofill Right (off with one cell)	-	In	TAB-19 W136	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1114	Menu state with a table cell selected: Format > Table > Autofill Cells	Autofill Left (off with one cell)	-	In	TAB-19 W136	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-1115	Menu state with a table cell selected: Format > Table > Autofill Cells	Autofill Down (off with one cell)	-	In	TAB-19 W136 PXV-62	Table tab > Fill	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -2401,7 +2401,7 @@ PS-2372	Menu state with a table column selected: Format > Table > Select	Extend 
 PS-2373	Menu state with a table column selected: Format > Table > Select	Extend to Last Value in Row (on)	Option-Shift-Cmd-Right	In	TAB-07 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2374	Menu state with a table column selected: Format > Table > Select	Extend to First Value in Column (on)	Option-Shift-Cmd-Up	In	TAB-07 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2375	Menu state with a table column selected: Format > Table > Select	Extend to Last Value in Column (on)	Option-Shift-Cmd-Down	In	TAB-07 W128	Search Commands	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
-PS-2376	Menu state with a table column selected: Format > Table > Autofill Cells	Autofill (off: the cells are empty)	Cmd-\	In	TAB-19 W136	-	absent	code	B-122	Code: no command or key of Desk for it
+PS-2376	Menu state with a table column selected: Format > Table > Autofill Cells	Autofill (off: the cells are empty)	Cmd-\	In	TAB-19 W136	Autofill Cells > Autofill With the Arrows	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-220)
 PS-2377	Menu state with a table column selected: Format > Table > Autofill Cells	Autofill Right (off: the cells are empty)	-	In	TAB-19 W136	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2378	Menu state with a table column selected: Format > Table > Autofill Cells	Autofill Left (off: the cells are empty)	-	In	TAB-19 W136	Context menu of the cells	same	test	-	The rule of the command turns it on and off as Pages does (B-168 AC-11, D-214)
 PS-2379	Menu state with a table column selected: Format > Table > Autofill Cells	Autofill Down (off: the cells are empty)	-	In	TAB-19 W136 PXV-62	Table tab > Fill	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)

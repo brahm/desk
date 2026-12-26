@@ -15,7 +15,9 @@
 use std::sync::Arc;
 
 use desk_model::chart::{Chart, ChartKind};
-use desk_model::table::{Area, BorderSet, CellRef, Format, Landing, Locale, Step, TableKind};
+use desk_model::table::{
+    Area, BorderSet, CellRef, Format, Landing, Locale, Region, Step, TableKind,
+};
 use desk_model::{CellStyle, Document, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
@@ -215,6 +217,18 @@ pub(super) fn fit_tables(document: &Document, object: &mut Object, before: &Obje
     object.kind = ObjectKind::Table(Arc::new(table));
 }
 
+/// The rows, or the columns, that some areas cross, in order.
+pub(super) fn lines(areas: &[Area], rows: bool) -> std::collections::BTreeSet<u32> {
+    let of = |area: &Area| {
+        if rows {
+            area.row..area.row_end()
+        } else {
+            area.col..area.col_end()
+        }
+    };
+    areas.iter().flat_map(of).collect()
+}
+
 /// The rectangle of some cells of a table, on its page.
 pub(super) fn cells_rect(
     layout: &desk_layout::DocumentLayout,
@@ -274,10 +288,19 @@ impl TextEditor {
             return;
         };
         let area = cells.area(table);
+        let object = Self::main_document(&state).objects().get(cells.id);
+        let areas = if state.typed_cell().is_some() {
+            vec![area]
+        } else {
+            object.and_then(|o| state.areas_of(o)).unwrap_or_default()
+        };
+        // The commands of one range are off with cells here and there.
+        let one_place = areas.len() < 2;
         into.rows = area.rows;
         into.columns = area.cols;
-        into.every_row = area.rows == table.rows();
-        into.every_column = area.cols == table.cols();
+        into.scattered = !one_place;
+        into.every_row = lines(&areas, true).len() == table.rows() as usize;
+        into.every_column = lines(&areas, false).len() == table.cols() as usize;
         let full = |taken: u32, more: u32| taken + more > desk_model::table::MAX_HEADERS;
         into.rows_full = (area.row_end() <= table.header_rows()
             && full(table.header_rows(), area.rows))
@@ -285,7 +308,7 @@ impl TextEditor {
         into.columns_full =
             area.col_end() <= table.header_cols() && full(table.header_cols(), area.cols);
         into.merged = table.merge_at(area.row, area.col) == Some(area);
-        let one = table.span(area.row, area.col) == area;
+        let one = one_place && table.span(area.row, area.col) == area;
         // Each half has room for a line of its text (T063).
         let style = &table.cell(area.row, area.col).style;
         let sample = desk_model::cell_sample(style);
@@ -315,9 +338,13 @@ impl TextEditor {
         into.fill_left = (area.row..area.row_end()).any(|row| holds(row, area.col_end() - 1));
         into.row_above = area.row > 0;
         into.column_before = area.col > 0;
-        into.filled = area.cells().any(|(row, col)| holds(row, col));
+        let all = || areas.iter().flat_map(Area::cells);
+        into.filled = all().any(|(row, col)| holds(row, col));
+        let body = |(row, col)| holds(row, col) && table.region(row, col) == Region::Body;
+        let whole = into.every_row || into.every_column;
+        into.autofills = one_place && (!whole || area.cells().any(body));
         let first = |(row, col)| table.merge_at(row, col).is_some();
-        into.merges = area.cells().any(first);
+        into.merges = all().any(first);
     }
 
     /// Whether the selected object is locked: a locked table or chart is
@@ -607,6 +634,7 @@ impl TextEditor {
         cells.anchor = clamp(cells.anchor);
         cells.focus = clamp(cells.focus);
         let (w, h) = self.table_size(&changed);
+        let reshaped = (changed.rows(), changed.cols()) != (table.rows(), table.cols());
         let arranged = (arranged != *table).then(|| Arc::new(arranged));
         let changed = Arc::new(changed);
         let aside = crate::preferences::get().move_objects_aside;
@@ -633,6 +661,10 @@ impl TextEditor {
             }
             Ok(None)
         });
+        // The other places would be on other cells.
+        if reshaped {
+            self.state.borrow_mut().more_cells = None;
+        }
         // A table selected as an object stays so.
         if selected.is_some() {
             self.state.borrow_mut().cells = Some(cells);
@@ -682,8 +714,9 @@ impl TextEditor {
         name: &str,
         mut change: impl FnMut(&mut desk_model::table::Cell<desk_model::RichText>),
     ) {
-        self.change_table(name, |table, cells| {
-            for (r, c) in cells.area(table).cells() {
+        let areas = self.areas_to_change();
+        self.change_table(name, |table, _| {
+            for (r, c) in areas.iter().flat_map(Area::cells) {
                 change(table.cell_mut(r, c));
             }
         });
@@ -702,9 +735,10 @@ impl TextEditor {
     /// Sets the room between the borders of the selected cells and their
     /// text, in thousandths of a point (NS-0427).
     pub fn set_cell_inset(&self, inset: u32) {
-        self.change_table("Inset", |table, cells| {
+        let areas = self.areas_to_change();
+        self.change_table("Inset", |table, _| {
             let own = Some(inset).filter(|inset| *inset != table.style.padding);
-            for (row, col) in cells.area(table).cells() {
+            for (row, col) in areas.iter().flat_map(Area::cells) {
                 table.cell_mut(row, col).style.inset = own;
             }
         });
@@ -712,9 +746,11 @@ impl TextEditor {
 
     /// Sets the borders of the selected cells (TAB-25).
     pub fn set_cell_borders(&self, which: BorderSet, border: Option<desk_model::table::Border>) {
-        self.rearrange_table("Borders", |table, cells| {
-            let area = cells.area(table);
-            table.set_borders(area, which, border);
+        let areas = self.areas_to_change();
+        self.rearrange_table("Borders", |table, _| {
+            for area in areas {
+                table.set_borders(area, which, border);
+            }
         });
     }
 
@@ -758,7 +794,17 @@ impl TextEditor {
     /// The rectangles of the selected cells, on their page.
     pub(super) fn cell_rects(&self) -> Option<Vec<crate::text_nav::SpanRect>> {
         let cells = self.selected_cells()?;
-        Some(vec![cells_rect(&self.state.borrow().layout, cells)?])
+        let (_, areas) = self.table_areas(false)?;
+        let state = self.state.borrow();
+        let rects = areas.into_iter().map(|area| {
+            let cells = CellSelection {
+                id: cells.id,
+                anchor: (area.row, area.col),
+                focus: (area.row_end() - 1, area.col_end() - 1),
+            };
+            cells_rect(&state.layout, cells)
+        });
+        rects.collect()
     }
 
     /// Shows the selected cells.
@@ -777,13 +823,13 @@ impl TextEditor {
     /// the description of the page area, which changes with the cell, and
     /// an announcement of it.
     pub(super) fn describe_table_or_chart(&self) {
-        let cells = self.selected_cells().zip(self.table_selection());
-        let text = if let Some((cells, (table, area))) = cells {
+        let cells = self.selected_cells().zip(self.table_areas(false));
+        let text = if let Some((cells, (table, areas))) = cells {
             let values = table.values(desk_model::table::now(), &self.locale());
             let (r, c) = cells.focus;
             let name = cell_name(r, c);
             let shown = table.shown(&values, r, c, &self.locale()).text;
-            let cells = area.rows * area.cols;
+            let cells: u32 = areas.iter().map(|area| area.rows * area.cols).sum();
             if cells > 1 {
                 format!(
                     "{}, {name}: {shown} ({})",
@@ -836,7 +882,7 @@ impl TextEditor {
         x: f32,
         y: f32,
         presses: i32,
-        shift: bool,
+        (shift, control): (bool, bool),
     ) -> bool {
         let (selected, cell, chart, link) = {
             let state = self.state.borrow();
@@ -888,13 +934,26 @@ impl TextEditor {
         // A click on a link follows it, unless the links of the document
         // are inactive, and selects its cell (T093, D-030).
         let inactive = self.document().text_settings().links_inactive;
-        let link = link.filter(|_| presses == 1 && !shift && !inactive);
+        let link = link.filter(|_| presses == 1 && !shift && !control && !inactive);
+        // With Ctrl, a cell joins those selected in its table, or leaves them.
+        if control
+            && !shift
+            && presses == 1
+            && selected
+            && self.shown_cells().is_some_and(|cells| cells.id == id)
+            && let Some(table) = self.table_of(id)
+        {
+            self.close_cell_editor(true);
+            self.toggle_cells(id, table.span(cell.0, cell.1));
+            return true;
+        }
         // A press inside the selected cells may start dragging them
         // (TAB-26); without a drag, it selects the cell on release.
         if link.is_none()
             && selected
             && presses == 1
             && !shift
+            && !self.cells_scattered()
             && let Some(cells) = self.selected_cells().filter(|c| c.id == id)
             && let Some((table, _)) = self.table_selection()
             && cells.area(&table).contains(cell.0, cell.1)
@@ -924,14 +983,14 @@ impl TextEditor {
             cells.anchor = cell;
             cells.focus = cell;
         }
-        {
-            let mut state = self.state.borrow_mut();
-            state.objects = vec![id];
-            state.cells = Some(cells);
+        self.state.borrow_mut().objects = vec![id];
+        if shift {
+            self.extend_cells(cells);
+        } else {
+            self.mark_cells(cells);
         }
         self.show_objects();
         self.show_cells();
-        self.selection_changed();
         if presses > 1 {
             self.edit_cell(None);
             // The cursor goes where the press was in the text.
@@ -1055,15 +1114,18 @@ impl TextEditor {
             anchor: if extend { cells.anchor } else { at },
             focus: at,
         };
-        self.put_cells(moved);
+        if extend {
+            self.extend_cells(moved);
+            self.show_in_sight(cells.id, Some(at));
+        } else {
+            self.put_cells(moved);
+        }
     }
 
     /// Selects cells and shows the one in focus.
     pub(super) fn put_cells(&self, cells: CellSelection) {
-        self.state.borrow_mut().cells = Some(cells);
-        self.show_cells();
         self.show_in_sight(cells.id, Some(cells.focus));
-        self.selection_changed();
+        self.mark_cells(cells);
     }
 
     /// Scrolls to an object, or to a cell of a table, if it is out of
@@ -1323,10 +1385,10 @@ impl TextEditor {
     /// as Copy puts it for other programs; none when no cells are
     /// selected.
     pub fn cells_text(&self) -> Option<String> {
-        let (table, area) = self.table_selection()?;
+        let (table, areas) = self.table_areas(false)?;
         self.selected_cells()?;
         let values = table.values(desk_model::table::now(), &self.locale());
-        Some(table.area_text(area, &values, &self.locale()))
+        Some(table.areas_text(&areas, &values, &self.locale()))
     }
 
     /// Pastes text of tabs and lines into the cells from the focused one,
@@ -1540,7 +1602,7 @@ mod tests {
                 };
             // The button after shows 2008, and undo takes it back.
             let (page, x, y) = at(&editor, |c| c.next);
-            assert!(editor.press_table(id, page, x, y, 1, false));
+            assert!(editor.press_table(id, page, x, y, 1, (false, false)));
             assert_eq!(shown(&editor), Some(1));
             // The end of the slider shows the last year.
             let (page, x, y) = at(&editor, |c| c.slider.unwrap());
@@ -1557,7 +1619,7 @@ mod tests {
                     .slider
                     .unwrap()
             };
-            assert!(editor.press_table(id, page, x + slider.2 / 2.0, y, 1, false));
+            assert!(editor.press_table(id, page, x + slider.2 / 2.0, y, 1, (false, false)));
             // The press shows it on the page; the release keeps it.
             assert_eq!(shown(&editor), Some(1));
             editor.end_slider_drag();
@@ -1567,12 +1629,12 @@ mod tests {
             // A press elsewhere on the chart does not step.
             editor.select_objects(vec![id]);
             let (page, x, y) = at(&editor, |c| c.previous);
-            assert!(!editor.press_table(id, page, x, y - 80.0, 1, false));
+            assert!(!editor.press_table(id, page, x, y - 80.0, 1, (false, false)));
             assert_eq!(shown(&editor), Some(1));
             // Review of #281: with Shift, or twice, a press selects and
             // edits as on any chart.
             let (page, x, y) = at(&editor, |c| c.next);
-            assert!(!editor.press_table(id, page, x, y, 1, true));
+            assert!(!editor.press_table(id, page, x, y, 1, (true, false)));
             assert_eq!(shown(&editor), Some(1));
         });
     }
@@ -1619,7 +1681,7 @@ mod tests {
                 let px = placed_x + slider.0 + slider.2 * shown as f32 / (count - 1) as f32;
                 ox + f64::from(px) * editor.view.scale()
             };
-            assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, false));
+            assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, (false, false)));
             assert_eq!(on_page(&editor), 0);
             // The knob goes through the data sets, on the page alone.
             assert!(editor.drag_slider(pixel(2), 0.0));
@@ -1634,7 +1696,7 @@ mod tests {
             editor.undo();
             assert_eq!(shown_in_document(&editor), Some(0));
             // Dragged back to where it was, nothing changes.
-            assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, false));
+            assert!(editor.press_table(id, page, placed_x + slider.0, y, 1, (false, false)));
             assert!(editor.drag_slider(pixel(2), 0.0));
             assert!(editor.drag_slider(pixel(0), 0.0));
             editor.end_slider_drag();
