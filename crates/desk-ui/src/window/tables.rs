@@ -19,13 +19,14 @@ use crate::editing::TextEditor;
 use crate::object_styles_pane::{style_of_target, style_target};
 
 /// The actions of tables and charts, which need a document.
-pub(super) const TABLE_ACTIONS: [&str; 69] = [
+pub(super) const TABLE_ACTIONS: [&str; 70] = [
     "paste-formula-results",
     "insert-copied-rows",
     "insert-copied-columns",
     "mark-for-move",
     "move-marked",
     "insert-table",
+    "draw-table",
     "insert-table-kind",
     "insert-chart",
     "insert-chart-kind",
@@ -123,7 +124,7 @@ type EditorAction = fn(&TextEditor);
 impl DocumentWindow {
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
-        let simple: [(&str, EditorAction); 44] = [
+        let simple: [(&str, EditorAction); 45] = [
             ("paste-formula-results", TextEditor::paste_formula_results),
             ("insert-copied-rows", |e| e.insert_copied_cells(Axis::Rows)),
             ("insert-copied-columns", |e| {
@@ -136,6 +137,7 @@ impl DocumentWindow {
             ("create-table-style", TextEditor::create_table_style),
             ("reapply-table-style", TextEditor::reapply_table_style),
             ("insert-table", TextEditor::insert_table),
+            ("draw-table", TextEditor::start_table_drawing),
             ("insert-chart", |e| e.insert_chart(ChartKind::Column)),
             ("edit-cell-as-formula", TextEditor::edit_as_formula),
             ("formula-message", TextEditor::show_formula_message),

@@ -771,6 +771,7 @@ impl TextEditor {
             page: drag.page,
             from: point(from),
             to: point(to),
+            cells: (1, 1),
         }));
         true
     }

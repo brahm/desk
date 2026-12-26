@@ -1675,6 +1675,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.text-size('bigger')", n_("_Bigger")).needs(Pages),
     Command::menu("win.text-size('smaller')", n_("_Smaller")).needs(Pages),
     Command::menu("win.insert-table", n_("_Table")),
+    // A click on the Table button with Option, in iWork '09.
+    Command::menu("win.draw-table", n_("Draw a Table")),
     Command::menu("win.insert-table-kind('headers')", n_("Table With Headers")),
     Command::menu("win.insert-table-kind('basic')", n_("Basic Table")),
     Command::menu("win.insert-table-kind('plain')", n_("Plain Table")),

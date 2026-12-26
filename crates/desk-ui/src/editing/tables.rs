@@ -1403,7 +1403,7 @@ impl TextEditor {
 /// in points, between them, one header row and no header column.
 pub(super) fn new_table(room: f64, (rows, cols): (u32, u32), headers: u32) -> Table {
     let mut table = Table::new(rows, cols);
-    // It has room for both, so neither fails.
+    // Every caller asks for no more headers than fit, so neither fails.
     let _ = table.set_header_cols(0);
     let _ = table.set_header_rows(headers);
     // Thousandths of a point; too narrow, the widths of Table.

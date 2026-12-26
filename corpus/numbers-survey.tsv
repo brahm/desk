@@ -640,7 +640,7 @@ NS-0584	Toolbar	Pivot Table button	-	In	NXVI-37 T101	added	T3	-	planned	rule	-	-
 NS-0585	Toolbar	Generate Image button	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0586	Toolbar	Super Resolution button	-	Out	T159	-	-	-	out	rule	-	New in 16.0
 NS-0587	Toolbar	Content Hub button	-	Out	T011 T199	-	-	-	out	rule	-	New in 16.0
-NS-0588	Toolbar	Table button: a popover of six kinds a page (headers of row and column; header row; no header; headers and footer; checklist; stocks) and six pages of colours	-	In	NTAB-05 NINT-07 T051	mapped	C4	Table button > the kinds of table, on a page for each of six table styles: headers of row and column; header row; no header; headers and footer; checklist; checklist with sums. Each puts a table of 10 rows by 5 columns	differs	test	-	B-122-rows-columns-bars AC-24 (D-230, D-231). The sixth kind is that of iWork 09 (NS-1703), as the table of stocks needs an online service (D-004)
+NS-0588	Toolbar	Table button: a popover of six kinds a page (headers of row and column; header row; no header; headers and footer; checklist; stocks) and six pages of colours	-	In	NTAB-05 NINT-07 T051	mapped	C4	Table button: six kinds a page, a page for each table style	by decision	test	-	B-122-rows-columns-bars AC-24. The sixth kind is that of iWork 09 (NS-1703, D-230, D-231)
 NS-0589	Toolbar	Chart button: a popover with the tabs 2D, 3D and Interactive, the kinds of each and six pages of colours	-	In	NGRF-01 NGRF-03 T116 T117	mapped	C5	The Chart button is there and inactive	planned	rule	-	-
 NS-0590	Toolbar	Text button: puts a text box	-	In	NOBJ-02 T132	mapped	C3	Text Box button	same	test	-	Inserts a box ready to type in, on the sheet
 NS-0591	Toolbar	Shape button: a popover with Text, a line and a curve; nine basic shapes; Draw with Pen	-	In	NOBJ-10 T160 T161	mapped	C2	The Shape button: Search Shapes, Categories, the shapes of the library, Line, Pen, Drawing and Connection Line	same	test	-	The library of Desk (D-011), the same of the three apps (PS-1454)
@@ -1349,7 +1349,7 @@ NS-1275	Guide: tables	Show, hide, or edit a table title	-	In	NTAB-09 NXVI-14 T06
 NS-1276	Guide: tables	Change table grid colors	-	In	NCEL-09 NXVI-17 T065 T066	added	C4	Table tab > Appearance > Outline and the gridlines; Cell tab > Border > Border Color	same	test	-	B-122-look-of-tables AC-14 and AC-16
 NS-1277	Guide: tables	Use table styles	-	In	NEST-01 NEST-02 NEST-03 NEST-06 T068	mapped	C4	Table Styles in the Table tab, with the menu of the style and of each sample	same	test	-	B-122-look-of-tables AC-25 to AC-31 (D-229)
 NS-1278	Guide: tables	Resize, move, or lock a table	-	In	NTAB-08 T061 T070	mapped	C4	The handles of the table, its bars, and Lock	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked; B-122-rows-columns-bars AC-10 and AC-11
-NS-1279	Guide: tables	Add text to tables	-	In	NCEL-01 NCEL-02 T074 T076	mapped	C4	-	planned	rule	-	-
+NS-1279	Guide: tables	Add text to tables	-	In	NCEL-01 NCEL-02 T074 T076	mapped	C4	Type in a cell, in the formula bar, or paste into it	same	test	-	T074-keys-of-cells AC-1 to AC-10
 NS-1280	Guide: tables	Add objects to cells	-	In	NXVI-27 T082	added	C4	Edit > Paste with a cell selected	same	test	-	T082-objects-in-cells AC-1 to AC-5, on a sheet and on a slide
 NS-1281	Guide: tables	Add stock information	-	Out	T091	-	-	-	out	rule	-	-
 NS-1282	Guide: tables	Autofill cells	-	In	NCEL-04 T078	mapped	C4	On the page, around the table; Autofill Cells > Autofill With the Arrows, Ctrl+\	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
@@ -1572,8 +1572,8 @@ NS-1498	Keys: Formatting text	Insert a new line after the insertion point	Ctrl-O
 NS-1499	Keys: Formatting text	Enter special characters	Ctrl-Cmd-Space bar	In	NOBJ-07 T146	mapped	C3	Ctrl+.	same	test	-	GNOME key (D-022); B-169 AC-28
 NS-1500	Keys: Formatting text	Transpose the characters on either side of the insertion point	Ctrl-T	NA	-	-	-	-	n/a	rule	-	Emacs key of macOS; GNOME does not have it (D-022)
 NS-1501	Keys: Formatting text	Apply a paragraph, character, or list style using your own shortcut	A key from F1 to F8 given to the style	In	NXVI-58 T139	added	C3	Ctrl+1 to Ctrl+8 apply the style of the key	same	test	-	B-125 AC-42: t139_s081_s082_s083_s084_the_commands_of_a_style_on_every_surface. The keys are those of GNOME (STY-04)
-NS-1502	Keys: Formatting text	Insert the current time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
-NS-1503	Keys: Formatting text	Insert the current date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	-	planned	rule	-	-
+NS-1502	Keys: Formatting text	Insert the current time	Ctrl-Shift-Cmd-T	In	NXVI-22 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-5. Ctrl+Shift+Alt+H (D-214), as in the menu Table (NS-0143)
+NS-1503	Keys: Formatting text	Insert the current date	Ctrl-Shift-Cmd-D	In	NXVI-22 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-5. Ctrl+Shift+Alt+D (D-214), as in the menu Table (NS-0142)
 NS-1504	Keys: Find, comments, spelling	Delete the previous character or selection	Delete	In	NCEL-01 T080	mapped	C4	Backspace	same	test	-	B-169 AC-27
 NS-1505	Keys: Find, comments, spelling	Delete the next character or selection	Fn-Delete or Forward Delete	In	NCEL-01 T080	mapped	C4	Delete	same	test	-	B-169 AC-27
 NS-1506	Keys: Find, comments, spelling	Find	Cmd-F	In	NOBJ-08 NGNM-11 T173	mapped	C3	Ctrl+F	same	test	-	-

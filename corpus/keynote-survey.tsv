@@ -420,13 +420,13 @@ KS-0383	Format: audio	Audio: Start audio on click	-	In	KOBJ-06 S115	mapped	S4	-	
 KS-0384	Format: audio	Audio: Play audio across slides	-	In	KXVI-46 S115 S114	added	S4	-	absent	code	B-291	Start Movie on Click and Play Across Slides come with the slideshow (B-291, S4)
 KS-0385	Format: audio	Audio: Description	-	In	KXVI-33 S115 S095	added	C2	Description, a row of its own group	same	test	-	B-124-media AC-7
 KS-0386	Format: audio	On the slide: a speaker icon, which the slideshow does not show	-	In	KOBJ-06 S115	mapped	C2	A round button with a speaker on the slide	same	test	-	B-124-media AC-13. That the slideshow leaves it out comes with the slideshow, in S4
-KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	mapped	C4	-	planned	rule	-	-
+KS-0387	Format: table	The tabs Table, Cell, Text and Arrange	-	In	KTAB-06 S122	mapped	C4	The tabs Table, Cell, Text and Arrange	same	test	-	The tabs of a table are those of the approved picture (D-205); B-317 has the Text tab
 KS-0388	Format: table	Table: Table Styles, six a page on two pages	-	In	KXVI-30 S086	added	C4	Table tab > Table Styles: six samples a page, on two pages	same	test	-	B-122-look-of-tables AC-25 (D-229)
 KS-0389	Format: table	Table: Table Options, with Title and Caption	-	In	KXVI-50 KXVI-43 S128 S108	added	C2	Table tab > Table: Title and Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
 KS-0390	Format: table	Table: Headers & Footer, with header rows, header columns and footer rows	-	In	KTAB-04 S123	mapped	C4	Table tab > Headers and Footer > three fields	same	test	-	B-122-rows-columns-bars AC-16
 KS-0391	Format: table	Table: Rows and Columns, two counters	-	In	KTAB-05 S123	mapped	C4	Table tab > Rows and Columns > Rows, Columns	same	test	-	B-122-rows-columns-bars AC-14
 KS-0392	Format: table	Table: Table Font Size, smaller and larger	-	In	KTAB-06 S125	mapped	C4	Table tab > Appearance > Table Font Size	same	test	-	B-122-look-of-tables AC-14: a field with two buttons (D-227)
-KS-0393	Format: table	Table: Table Outline, with a stroke, a colour and a width, and Outline Table Title	-	In	KTAB-06 KXVI-50 S128	added	C4	-	planned	rule	-	-
+KS-0393	Format: table	Table: Table Outline, with a stroke, a colour and a width, and Outline Table Title	-	In	KTAB-06 KXVI-50 S128	added	C4	Table tab > Appearance > Table Outline and Outline Table Title	same	test	-	B-122-look-of-tables AC-14
 KS-0394	Format: table	Table: Gridlines, five buttons	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > Body, Header and Footer Gridlines, five buttons	same	test	-	B-122-look-of-tables AC-14
 KS-0395	Format: table	Table: Alternating Row Color	-	In	KTAB-06 S123	mapped	C4	Table tab > Appearance > Alternating Row Color and Alternate Color	same	test	-	B-122-look-of-tables AC-14
 KS-0396	Format: table	Table: Row & Column Size, with Height, Width and Fit	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14

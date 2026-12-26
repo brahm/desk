@@ -125,6 +125,11 @@ draw them (D-205).
   puts a table of that kind and that style (D-230). Desk Tables has the two
   checklists too. The pages are the first six styles of the document, and that
   of new tables when it is another, whose page shows first (D-231).
+- AC-25. A click on the Table button with Alt, or Draw a Table in Search Commands,
+  makes the pointer a cross. A drag then draws the frame of a new table with its
+  rows and columns, as many as fit in it, on a page, a sheet or a slide (TAB-01,
+  KTAB-01). With Alt the frame grows both ways from where the drag started. The
+  table takes the frame drawn. A click and Escape draw none (D-242).
 
 ### Cells here and there
 
