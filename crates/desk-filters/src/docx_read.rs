@@ -44,6 +44,7 @@ use desk_odf as odf;
 use desk_ooxml as w;
 
 use crate::log::{Content, ImportLog, Warning};
+use crate::numbers;
 use crate::odt::FilterError;
 
 /// The most columns a table of Word gets: a span of millions would
@@ -313,14 +314,7 @@ fn paragraph_properties(p: &w::ParaProps, inherited_rtl: bool) -> odf::Propertie
 
 /// How the numbers of pages are written in ODF, none for 1, 2, 3.
 fn num_format(format: w::NumFormat) -> Option<String> {
-    match format {
-        w::NumFormat::UpperRoman => Some("I"),
-        w::NumFormat::LowerRoman => Some("i"),
-        w::NumFormat::UpperLetter => Some("A"),
-        w::NumFormat::LowerLetter => Some("a"),
-        _ => None,
-    }
-    .map(str::to_owned)
+    crate::odt::num_format(numbers::from_word(format))
 }
 
 /// The format of numbers that the `\*` switch of a field asks for.
@@ -874,13 +868,7 @@ impl<'a> Converter<'a> {
                 start,
             },
             format => {
-                let format = match format {
-                    w::NumFormat::UpperRoman => "I",
-                    w::NumFormat::LowerRoman => "i",
-                    w::NumFormat::UpperLetter => "A",
-                    w::NumFormat::LowerLetter => "a",
-                    _ => "1",
-                };
+                let format = numbers::odf(numbers::from_word(format));
                 // The levels whose numbers the label shows, as %1.%2.
                 let text = &level.text;
                 let places: Vec<(usize, usize)> = text

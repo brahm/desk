@@ -26,6 +26,7 @@ use desk_model::{
 };
 use desk_ooxml as w;
 
+use crate::numbers;
 use crate::odt::FilterError;
 use crate::odt::tables::today;
 
@@ -83,24 +84,15 @@ fn rgb(color: Rgba) -> w::Rgb {
     w::Rgb(color.r, color.g, color.b)
 }
 
-fn num_format(format: NumberFormat) -> w::NumFormat {
-    match format {
-        NumberFormat::Decimal => w::NumFormat::Decimal,
-        NumberFormat::UpperRoman => w::NumFormat::UpperRoman,
-        NumberFormat::LowerRoman => w::NumFormat::LowerRoman,
-        NumberFormat::UpperAlpha => w::NumFormat::UpperLetter,
-        NumberFormat::LowerAlpha => w::NumFormat::LowerLetter,
-    }
-}
-
 /// The switch of a field that writes its number as `format` does.
 fn number_switch(format: NumberFormat) -> &'static str {
     match format {
-        NumberFormat::Decimal => "",
         NumberFormat::UpperRoman => " \\* ROMAN",
         NumberFormat::LowerRoman => " \\* roman",
         NumberFormat::UpperAlpha => " \\* ALPHABETIC",
         NumberFormat::LowerAlpha => " \\* alphabetic",
+        // The pages have no other formats.
+        _ => "",
     }
 }
 
@@ -1284,8 +1276,9 @@ impl<'a> Exporter<'a> {
             // An item with a level of its own keeps the definition of its
             // list, with that level changed, so that it counts with the
             // other items, as Word counts the instances of one list.
+            let start = paragraph.attrs().list_start.flatten();
             let key = (style, level, own.clone());
-            if let Some(num) = self.overrides.get(&key) {
+            if let Some(num) = self.overrides.get(&key).filter(|_| start.is_none()) {
                 *num
             } else {
                 let mut levels: Vec<ListLevel> = list.levels.iter().cloned().collect();
@@ -1299,7 +1292,7 @@ impl<'a> Exporter<'a> {
                     .map(|l| (level as u8, l));
                 self.out.nums.push(w::Num {
                     abstract_num: abstract_index,
-                    restarts: Vec::new(),
+                    restarts: start.map(|s| (level as u8, s)).into_iter().collect(),
                     levels: changed.into_iter().collect(),
                 });
                 let num = self.out.nums.len() as u32;
@@ -1377,7 +1370,7 @@ fn abstract_num(name: Option<&str>, levels: &[ListLevel]) -> w::AbstractNum {
                     format: match &l.label {
                         ListLabel::None => w::NumFormat::None,
                         ListLabel::Bullet(_) | ListLabel::Image(_) => w::NumFormat::Bullet,
-                        ListLabel::Number { format, .. } => num_format(*format),
+                        ListLabel::Number { format, .. } => numbers::word(*format),
                     },
                     text: level_text(levels, i),
                     suffix: match l.followed_by {
@@ -1709,7 +1702,7 @@ fn section(exporter: &mut Exporter, at: &SectionStartAt, first: bool) -> w::Sect
         } else {
             None
         },
-        number_format: num_format(at.section.number_format),
+        number_format: numbers::word(at.section.number_format),
         vertical: setup.turns_text(),
         bidi: crate::sections::order(&columns).is_some(),
     };

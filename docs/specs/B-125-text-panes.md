@@ -315,6 +315,14 @@ The order of the columns and the last rows of the surveys (PXV-60, B-327):
 - AC-83. In vertical text the buttons of the alignment show lines from top to
   bottom.
 
+The numbers and the sizes of East Asia (PXV-45, PXV-46):
+
+- AC-84. Number Format ends with the sequences of Chinese, Japanese and Korean. The
+  files of ODF and Word keep them, by the names that LibreOffice and Word give
+  them. A number that a sequence cannot write shows in digits.
+- AC-85. With the region China mainland in the system, the list Size of Fonts starts
+  with the sixteen sizes of the standard of China, by their names.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
@@ -334,15 +342,15 @@ The order of the columns and the last rows of the surveys (PXV-60, B-327):
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
   to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62
-  and AC-66 to AC-74, AC-77, AC-78, AC-81 and AC-83, and on a page for AC-12, AC-17, AC-18
+  and AC-66 to AC-74, AC-77, AC-78, AC-81, AC-83 and AC-85, and on a page for AC-12, AC-17, AC-18
   and AC-29 to AC-34.
-- Tests of the model for AC-40, AC-44 and AC-79, and of the names for AC-41.
+- Tests of the model for AC-40, AC-44, AC-79 and AC-84, and of the names for AC-41.
 - Tests of the menus for AC-76, and of a window for AC-80 and AC-82.
 - Tests of the layout for AC-21, in an oval, and of the layout and the drawing
   for AC-71 and AC-72.
 - A test of the Styles page for AC-54, and of the dialog for AC-63 to AC-65.
 - Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47, AC-48, AC-52, AC-58,
-  AC-66, AC-75 and AC-81, and the corpus files of
+  AC-66, AC-75, AC-81 and AC-84, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
@@ -357,4 +365,5 @@ quotes of the lists and for what reads as a phone number, D-193 for the
 language to check by and Never Correct, D-194 for the regions of a language,
 D-195 for the readings of the phonetic guide, D-196 for the frame and the
 thread of a box with vertical text, D-197 for how far each command of the
-letters goes, and D-198 for the order of the columns. A reading on the Mac settles them.
+letters goes, D-198 for the order of the columns, and D-199 for the sequences
+of the numbers of East Asia. A reading on the Mac settles them.

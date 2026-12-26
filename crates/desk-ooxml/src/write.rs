@@ -139,19 +139,6 @@ fn on(x: &mut Xml, name: &str, value: Option<bool>) {
     }
 }
 
-fn num_format(format: NumFormat) -> &'static str {
-    match format {
-        NumFormat::Decimal => "decimal",
-        NumFormat::UpperRoman => "upperRoman",
-        NumFormat::LowerRoman => "lowerRoman",
-        NumFormat::UpperLetter => "upperLetter",
-        NumFormat::LowerLetter => "lowerLetter",
-        NumFormat::Bullet => "bullet",
-        NumFormat::None => "none",
-        NumFormat::Chicago => "chicago",
-    }
-}
-
 /// Whether a date is one that `xsd:dateTime` takes, which Word needs:
 /// `2026-11-28T21:06:00`, with seconds, perhaps a fraction and a zone.
 fn date_time(date: &str) -> bool {
@@ -502,7 +489,7 @@ fn section_props(x: &mut Xml, s: &Section, part: &mut Part) {
             ("w:gutter", "0"),
         ],
     );
-    let mut numbers = vec![("w:fmt", num_format(s.number_format).to_owned())];
+    let mut numbers = vec![("w:fmt", s.number_format.name().to_owned())];
     if let Some(start) = s.first_number {
         numbers.push(("w:start", start.to_string()));
     }
@@ -1125,7 +1112,7 @@ fn styles_xml(d: &WordDocument) -> String {
 fn level(x: &mut Xml, index: usize, l: &Level) {
     x.open("w:lvl", &[("w:ilvl", &index.to_string())]);
     x.val("w:start", &l.start.to_string());
-    x.val("w:numFmt", num_format(l.format));
+    x.val("w:numFmt", l.format.name());
     x.val(
         "w:suff",
         match l.suffix {
@@ -1166,14 +1153,20 @@ fn numbering_xml(d: &WordDocument) -> String {
     for (index, num) in d.nums.iter().enumerate() {
         x.open("w:num", &[("w:numId", &(index + 1).to_string())]);
         x.val("w:abstractNumId", &num.abstract_num.to_string());
-        for (level, start) in &num.restarts {
-            x.open("w:lvlOverride", &[("w:ilvl", &level.to_string())]);
-            x.val("w:startOverride", &start.to_string());
-            x.close("w:lvlOverride");
-        }
-        for (index, l) in &num.levels {
+        // One element for each level, with both when it has both.
+        for index in 0..9 {
+            let start = num.restarts.iter().find(|(at, _)| *at == index);
+            let own = num.levels.iter().find(|(at, _)| *at == index);
+            if start.is_none() && own.is_none() {
+                continue;
+            }
             x.open("w:lvlOverride", &[("w:ilvl", &index.to_string())]);
-            level(&mut x, usize::from(*index), l);
+            if let Some((_, start)) = start {
+                x.val("w:startOverride", &start.to_string());
+            }
+            if let Some((_, own)) = own {
+                level(&mut x, usize::from(index), own);
+            }
             x.close("w:lvlOverride");
         }
         x.close("w:num");
@@ -1187,7 +1180,7 @@ fn note_props(x: &mut Xml, name: &str, p: NoteProps, endnotes_per_section: Optio
     if let Some(per_section) = endnotes_per_section {
         x.val("w:pos", if per_section { "sectEnd" } else { "docEnd" });
     }
-    x.val("w:numFmt", num_format(p.format));
+    x.val("w:numFmt", p.format.name());
     x.val(
         "w:numRestart",
         match p.restart {

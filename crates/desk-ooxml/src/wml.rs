@@ -738,6 +738,88 @@ pub enum NumFormat {
     None,
     /// The symbols of notes: *, †, ‡.
     Chicago,
+    /// ①, ②, ③.
+    CircledDecimal,
+    /// 一, 二, 三, in Chinese and Japanese.
+    Counting,
+    /// 壹, 贰, 叁.
+    LegalSimplified,
+    /// 壹, 貳, 參.
+    LegalTraditional,
+    /// 壱, 弐, 参.
+    LegalJapanese,
+    /// 甲, 乙, 丙.
+    Stems,
+    /// 子, 丑, 寅.
+    Branches,
+    /// ア, イ, ウ.
+    Aiueo,
+    /// イ, ロ, ハ.
+    Iroha,
+    /// 가, 나, 다.
+    Ganada,
+    /// ㄱ, ㄴ, ㄷ.
+    Chosung,
+    /// 일, 이, 삼.
+    KoreanCounting,
+}
+
+impl NumFormat {
+    /// The names of the formats in `w:numFmt`: the one written, then others
+    /// that are read as it.
+    const NAMES: [(Self, &[&str]); 20] = [
+        (Self::Decimal, &["decimal"]),
+        (Self::UpperRoman, &["upperRoman"]),
+        (Self::LowerRoman, &["lowerRoman"]),
+        (Self::UpperLetter, &["upperLetter"]),
+        (Self::LowerLetter, &["lowerLetter"]),
+        (Self::Bullet, &["bullet"]),
+        (Self::None, &["none"]),
+        (Self::Chicago, &["chicago"]),
+        (
+            Self::CircledDecimal,
+            &[
+                "decimalEnclosedCircle",
+                "decimalEnclosedCircleChinese",
+                "ideographEnclosedCircle",
+            ],
+        ),
+        (
+            Self::Counting,
+            &[
+                "chineseCountingThousand",
+                "chineseCounting",
+                "taiwaneseCounting",
+                "taiwaneseCountingThousand",
+                "japaneseCounting",
+                "ideographDigital",
+            ],
+        ),
+        (Self::LegalSimplified, &["chineseLegalSimplified"]),
+        (Self::LegalTraditional, &["ideographLegalTraditional"]),
+        (Self::LegalJapanese, &["japaneseLegal"]),
+        (Self::Stems, &["ideographTraditional"]),
+        (Self::Branches, &["ideographZodiac"]),
+        (Self::Aiueo, &["aiueoFullWidth", "aiueo"]),
+        (Self::Iroha, &["irohaFullWidth", "iroha"]),
+        (Self::Ganada, &["ganada"]),
+        (Self::Chosung, &["chosung"]),
+        (Self::KoreanCounting, &["koreanCounting"]),
+    ];
+
+    /// The value of `w:numFmt`.
+    pub fn name(self) -> &'static str {
+        let found = Self::NAMES.iter().find(|(format, _)| *format == self);
+        let names = found.map_or(&["decimal"][..], |(_, names)| names);
+        names.first().copied().unwrap_or("decimal")
+    }
+
+    /// The format of a value of `w:numFmt`: 1, 2, 3 for one that is not
+    /// known.
+    pub fn from_name(name: &str) -> Self {
+        let found = Self::NAMES.iter().find(|(_, names)| names.contains(&name));
+        found.map_or(Self::Decimal, |(format, _)| *format)
+    }
 }
 
 /// What follows the label of a list item.

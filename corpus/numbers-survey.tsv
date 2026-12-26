@@ -43,7 +43,7 @@ NS-0009	Numbers	Hide Others	Option-Cmd-H	NA	-	-	-	-	n/a	rule	-	Window management
 NS-0010	Numbers	Show All	-	NA	-	-	-	-	n/a	rule	-	Window management of macOS
 NS-0011	Numbers	Quit Numbers	Cmd-Q	In	NGNM-11 T001	mapped	C1	Ctrl+Q, listed in Keyboard Shortcuts	same	screen	-	GNOME apps have no Quit item (D-022)
 NS-0012	File	New…	Cmd-N	In	NINT-01 NDOC-01 T020	mapped	C1	Main Menu > New Document (Ctrl+N, Ctrl+T) starts from the Blank template	planned	rule	-	Numbers opens the template chooser; Desk Tables has no chooser yet
-NS-0013	File	New… with the Language menu	Option-Cmd-N	In	NXVI-01 T020 T149	added	C1 C3	-	planned	rule	-	-
+NS-0013	File	New… with the Language menu	Option-Cmd-N	In	NXVI-01 T020 T149	added	W7	-	planned	rule	B-330	-
 NS-0014	File	Open…	Cmd-O	In	NDOC-04 T032	mapped	T5	-	planned	rule	-	-
 NS-0015	File	Open Recent	-	In	NDOC-04 T037	mapped	C1	-	planned	rule	-	The list of the maker's files was not read
 NS-0016	File	Close	Cmd-W	In	NDOC-14 T016	mapped	B1	Close (Ctrl+W), in Search Commands	same	screen	-	The question to save comes with the files (T022)
@@ -606,7 +606,7 @@ NS-0554	Format: Text (shape or text box)	Layout: Text Inset	-	In	NOBJ-02 T140	ma
 NS-0555	Format: Text (shape or text box)	Layout: Indents (First, Left, Right)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Indents	same	test	-	B-125-text-panes AC-10
 NS-0556	Format: Text (shape or text box)	Layout: Tabs (Decimal Character; Default Spacing; the table of Stops, Alignment and Leader; + and −)	-	In	NOBJ-03 T140	mapped	C3	Layout tab > Tab Stops: Add Tab Stop, Default Tabs, Decimal Character and a row for each stop	same	test	-	B-125-text-panes AC-10 and AC-11
 NS-0557	Format: Text (shape or text box)	Layout: Paragraph Borders (line, colour, width; four positions and the box), Border Offset, Rounded Corners, Paragraph Background	-	In	NXVI-60 T140	added	C3	Layout tab > Background and Borders	same	test	-	B-125-text-panes AC-13 to AC-15 (D-181)
-NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	C3	Vertical Text, in the Text tab of a text box or a shape	differs	test	B-327	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line. Desk shows it always, and keeps the pictures of the alignment buttons (B-327)
+NS-1749	Format: Text (shape or text box)	Vertical Text checkbox	-	In	NXVI-63 T148	added	C3	Vertical Text, in the Text tab of a text box or a shape	same	test	-	Read on 17 December with Hebrew and Japanese added to the languages of the system: it shows in the Text tab of a text box at once, with Numbers open. Checked, the box stands upright, its text runs from top to bottom with the Latin letters on their side, and the buttons of the alignments change to those of a vertical line. Desk shows it always, and keeps the pictures of the alignment buttons (B-327)
 NS-0558	Format: line	The tabs are Style and Arrange	-	In	NOBJ-12 T162	mapped	C2	Tabs Style and Arrange	same	test	-	tests/ui/inspector.py
 NS-0559	Format: line	Style: Line Styles, 6 a page, 2 pages	-	In	NXVI-77 T169	added	C2	Object Styles: Basic, Thick, Dashed, Dotted, Blue, Red; six a page on two pages, with dots	same	test	-	B-124-shapes-and-lines AC-18 and AC-19
 NS-0560	Format: line	Style: Stroke (No Stroke or Line; the line style; colour; width; Endpoints, one menu for each end)	-	In	NOBJ-13 T162 T166	mapped	C2	Stroke, Stroke Color, Stroke Width; Start and End of the Line	same	test	-	B-124-shapes-and-lines AC-7 to AC-10
@@ -679,7 +679,7 @@ NS-0623	Instant calculations	The names of the functions show in the language of 
 NS-0624	Template chooser	The window Choose a Template, with Cancel and Create	-	In	NINT-01 NDOC-01 T020	mapped	C1	-	planned	rule	-	Desk Tables has no chooser yet: a new document starts from the Blank template
 NS-0625	Template chooser	The sidebar of categories: All Templates, Recents, Basic, Business, Personal, Education, Personal Finance	-	In	NINT-01 NDOC-01 T020	mapped	C1	-	planned	rule	-	Desk Tables has no chooser yet: a new document starts from the Blank template
 NS-0626	Template chooser	The sidebar: Premium, and the category Budgets, which holds premium templates alone	-	Out	T187	-	-	-	out	rule	-	New in 16.0 (D-004)
-NS-0627	Template chooser	The Language menu of the templates at the foot of the sidebar	-	In	NXVI-01 T020 T149	added	C1 C3	-	planned	rule	-	Desk Tables has no chooser yet: a new document starts from the Blank template
+NS-0627	Template chooser	The Language menu of the templates at the foot of the sidebar	-	In	NXVI-01 T020 T149	added	W7	-	planned	rule	B-330	The menu comes to the chooser of the three apps at once
 NS-0628	Template chooser	All Templates opens with the strip of the Apple Creator Studio	-	Out	T187	-	-	-	out	rule	-	New in 16.0
 NS-0629	Template chooser	Premium templates carry a badge and come first in each category: 52 in all	-	Out	T187	-	-	-	out	rule	-	New in 16.0
 NS-0630	Template chooser	Recents lists the templates used last	-	In	NINT-01 T020	mapped	C1	-	planned	rule	-	Desk Tables has no chooser yet: a new document starts from the Blank template
@@ -1265,7 +1265,7 @@ NS-1194	Export Your Spreadsheet	The dialog has the tabs PDF, Excel, CSV, TSV, Nu
 NS-1195	Export Your Spreadsheet	Send a Copy menu of the export dialog	-	Out	T036	-	-	-	out	rule	-	-
 NS-1196	Export Your Spreadsheet	PDF: the line that says each sheet is one page at its full size	-	In	NIMP-08 T195	mapped	T5	-	planned	rule	-	-
 NS-1197	Export Your Spreadsheet	PDF: Page Layout, Use print settings or Fit each sheet to a single page	-	In	NIMP-08 T195	mapped	T5	-	planned	rule	-	-
-NS-1198	Export Your Spreadsheet	PDF: Include comments	-	In	NIMP-08 T174 T195	mapped	C3 T5	-	planned	rule	-	-
+NS-1198	Export Your Spreadsheet	PDF: Include comments	-	In	NIMP-08 T174 T195	mapped	T5	-	planned	rule	-	-
 NS-1199	Export Your Spreadsheet	PDF: Image Quality (Good, Better, Best)	-	In	NIMP-08 T195	mapped	T5	-	planned	rule	-	The menu showed Best; the other two names are those of the guide
 NS-1200	Export Your Spreadsheet	PDF: Require password to open	-	In	NIMP-08 T195	mapped	T5	-	planned	rule	-	NIMP-08 has passwords to open, print and copy, kept from Numbers '09 (D-002); 16.0 has the one to open
 NS-1201	Export Your Spreadsheet	PDF: Advanced Options > Accessibility menu (Default), with the note on tables of less than 10,000 cells	-	In	NXVI-06 T195	added	T5	-	planned	rule	-	The other items of the menu were not opened
@@ -1452,7 +1452,7 @@ NS-1378	Guide: review and files	Create and manage custom templates	-	In	NDOC-12 
 NS-1379	Guide: review and files	Keyboard shortcuts; Keyboard shortcut symbols	-	In	NINT-16 T001	mapped	C1	-	planned	rule	-	The 290 lines of the topic are the rows Keys of this survey
 NS-1380	Keys: General	Start dictation	Fn-D	Out	T150	-	-	-	out	rule	-	-
 NS-1381	Keys: General	Open the template chooser	Cmd-N	In	NINT-01 NDOC-01 T020	mapped	C1	Ctrl+N and Ctrl+T start a document from the Blank template	planned	rule	-	No chooser yet
-NS-1382	Keys: General	Open the template chooser and show the Language pop-up menu	Option-Cmd-N	In	NXVI-01 T020 T149	added	C1 C3	-	planned	rule	-	-
+NS-1382	Keys: General	Open the template chooser and show the Language pop-up menu	Option-Cmd-N	In	NXVI-01 T020 T149	added	W7	-	planned	rule	B-330	-
 NS-1383	Keys: General	Open an existing spreadsheet	Cmd-O	In	NDOC-04 T032	mapped	T5	-	planned	rule	-	-
 NS-1384	Keys: General	Close the template chooser	Esc	In	NINT-01 T020	mapped	C1	-	planned	rule	-	-
 NS-1385	Keys: General	Save a spreadsheet	Cmd-S	In	NDOC-07 T022	mapped	C1	-	planned	rule	-	-

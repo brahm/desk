@@ -49,20 +49,170 @@ pub enum NumberFormat {
     UpperAlpha,
     /// a, b, c.
     LowerAlpha,
+    /// ①, ②, ③, to 50 (PXV-45).
+    Circled,
+    /// 一, 二, 三: the numbers of Chinese and Japanese.
+    Counting,
+    /// 壹, 贰, 叁: the numbers of simplified Chinese for amounts.
+    SimplifiedFormal,
+    /// 壹, 貳, 參: the numbers of traditional Chinese for amounts.
+    TraditionalFormal,
+    /// 壱, 弐, 参: the numbers of Japanese for amounts.
+    JapaneseFormal,
+    /// 甲, 乙, 丙: the ten heavenly stems.
+    Stems,
+    /// 子, 丑, 寅: the twelve earthly branches.
+    Branches,
+    /// ア, イ, ウ: the katakana in the order of the dictionary.
+    Katakana,
+    /// イ, ロ, ハ: the katakana in the order of the Iroha.
+    Iroha,
+    /// 가, 나, 다: syllables of Korean.
+    Hangul,
+    /// ㄱ, ㄴ, ㄷ: consonants of Korean.
+    Consonants,
+    /// 일, 이, 삼: the numbers of Korean.
+    Korean,
 }
 
 impl NumberFormat {
-    /// Writes a number. Roman numbers past 3999 and zero are written in
-    /// decimal, and letters go on after z as aa, ab.
+    /// Writes a number. One that a format has no way to write, as zero in
+    /// all but the decimal, is written in decimal. Letters go on after z as
+    /// aa, ab.
     pub fn write(self, n: u32) -> String {
-        match self {
-            Self::Decimal => n.to_string(),
-            Self::UpperRoman => roman(n).unwrap_or_else(|| n.to_string()),
-            Self::LowerRoman => roman(n).map_or_else(|| n.to_string(), |r| r.to_lowercase()),
-            Self::UpperAlpha => alpha(n).unwrap_or_else(|| n.to_string()),
-            Self::LowerAlpha => alpha(n).map_or_else(|| n.to_string(), |a| a.to_lowercase()),
-        }
+        let written = match self {
+            Self::Decimal => None,
+            Self::UpperRoman => roman(n),
+            Self::LowerRoman => roman(n).map(|r| r.to_lowercase()),
+            Self::UpperAlpha => letters(n, "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
+            Self::LowerAlpha => letters(n, "abcdefghijklmnopqrstuvwxyz"),
+            Self::Circled => circled(n),
+            Self::Counting => COUNTING.write(n),
+            Self::SimplifiedFormal => SIMPLIFIED.write(n),
+            Self::TraditionalFormal => TRADITIONAL.write(n),
+            Self::JapaneseFormal => JAPANESE.write(n),
+            Self::Stems => one_of(n, "甲乙丙丁戊己庚辛壬癸"),
+            Self::Branches => one_of(n, "子丑寅卯辰巳午未申酉戌亥"),
+            Self::Katakana => letters(
+                n,
+                "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン",
+            ),
+            Self::Iroha => letters(
+                n,
+                "イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン",
+            ),
+            Self::Hangul => letters(n, "가나다라마바사아자차카타파하"),
+            Self::Consonants => letters(n, "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"),
+            Self::Korean => KOREAN.write(n),
+        };
+        written.unwrap_or_else(|| n.to_string())
     }
+}
+
+/// How a language writes numbers with a sign for each digit and one for
+/// its place, as 三百二十.
+struct Places {
+    /// The signs of 0 to 9. That of 0 is a space in a language that says
+    /// nothing for the places without a digit.
+    digits: &'static str,
+    /// The signs of ten, a hundred, a thousand and ten thousand.
+    places: &'static str,
+    /// Where 1 is not said before its place.
+    one: SilentOne,
+}
+
+/// Where the digit 1 is not said before its place.
+#[derive(PartialEq)]
+enum SilentOne {
+    Never,
+    /// Before the ten that starts a number, as in 十二.
+    FirstTen,
+    /// Before every place, as in 백십.
+    Always,
+}
+
+const COUNTING: Places = Places {
+    digits: "零一二三四五六七八九",
+    places: "十百千万",
+    one: SilentOne::FirstTen,
+};
+const SIMPLIFIED: Places = Places {
+    digits: "零壹贰叁肆伍陆柒捌玖",
+    places: "拾佰仟万",
+    one: SilentOne::Never,
+};
+const TRADITIONAL: Places = Places {
+    digits: "零壹貳參肆伍陸柒捌玖",
+    places: "拾佰仟萬",
+    one: SilentOne::Never,
+};
+const JAPANESE: Places = Places {
+    digits: " 壱弐参四伍六七八九",
+    places: "拾百阡萬",
+    one: SilentOne::Never,
+};
+const KOREAN: Places = Places {
+    digits: " 일이삼사오육칠팔구",
+    places: "십백천만",
+    one: SilentOne::Always,
+};
+
+impl Places {
+    /// A number from 1 to 99,999,999.
+    fn write(&self, n: u32) -> Option<String> {
+        if n == 0 || n > 99_999_999 {
+            return None;
+        }
+        let mut out = String::new();
+        // Whether there are places without a digit since the last one.
+        let mut gap = false;
+        for power in (0..8).rev() {
+            let digit = n / 10_u32.pow(power) % 10;
+            let place = power as usize % 4;
+            if digit == 0 {
+                gap = !out.is_empty();
+            } else {
+                if gap {
+                    out.extend(self.digits.chars().next().filter(|c| *c != ' '));
+                    gap = false;
+                }
+                let silent = digit == 1
+                    && match self.one {
+                        SilentOne::Never => false,
+                        SilentOne::FirstTen => place == 1 && out.is_empty(),
+                        SilentOne::Always => place > 0 || power == 4 && out.is_empty(),
+                    };
+                if !silent {
+                    out.extend(self.digits.chars().nth(digit as usize));
+                }
+                if place > 0 {
+                    out.extend(self.places.chars().nth(place - 1));
+                }
+            }
+            if power == 4 && n >= 10_000 {
+                out.extend(self.places.chars().nth(3));
+                gap = false;
+            }
+        }
+        Some(out)
+    }
+}
+
+/// A number in a circle, which Unicode has to 50.
+fn circled(n: u32) -> Option<String> {
+    let code = match n {
+        1..=20 => 0x2460 + n - 1,
+        21..=35 => 0x3251 + n - 21,
+        36..=50 => 0x32B1 + n - 36,
+        _ => return None,
+    };
+    char::from_u32(code).map(String::from)
+}
+
+/// The sign of a place in a sequence that ends.
+fn one_of(n: u32, signs: &str) -> Option<String> {
+    let at = n.checked_sub(1)? as usize;
+    signs.chars().nth(at).map(String::from)
 }
 
 fn roman(mut n: u32) -> Option<String> {
@@ -94,15 +244,18 @@ fn roman(mut n: u32) -> Option<String> {
     Some(out)
 }
 
-fn alpha(mut n: u32) -> Option<String> {
+/// A number in the letters of an alphabet, which go on after the last one
+/// as aa, ab.
+fn letters(mut n: u32, alphabet: &str) -> Option<String> {
     if n == 0 {
         return None;
     }
+    let count = alphabet.chars().count() as u32;
     let mut out = Vec::new();
     while n > 0 {
         n -= 1;
-        out.push(char::from(b'A' + (n % 26) as u8));
-        n /= 26;
+        out.extend(alphabet.chars().nth((n % count) as usize));
+        n /= count;
     }
     Some(out.into_iter().rev().collect())
 }
@@ -565,11 +718,12 @@ impl MarkerKind {
             Self::Bullet('-') => "Dash",
             Self::Bullet('+') => "Plus",
             Self::Bullet(_) => "Asterisk",
-            Self::Number(NumberFormat::Decimal, _) => "Numbered",
             Self::Number(NumberFormat::UpperRoman, _) => "Roman",
             Self::Number(NumberFormat::LowerRoman, _) => "Lower Roman",
             Self::Number(NumberFormat::UpperAlpha, _) => "Lettered",
             Self::Number(NumberFormat::LowerAlpha, _) => "Lower Lettered",
+            // 1, 2, 3: no marker asks for the sequences of East Asia.
+            Self::Number(..) => "Numbered",
             Self::Parenthesized(_) => "Numbered Parenthesis",
         }
     }

@@ -41,6 +41,35 @@ const SIZES: [u32; 16] = [
     9, 10, 11, 12, 13, 14, 18, 24, 36, 48, 64, 72, 96, 144, 288, 1638,
 ];
 
+/// The sizes with a name in the standard of China, which Pages lists with
+/// the others when the region of the system is China mainland (PXV-46).
+const CHINESE_SIZES: [(&str, f64); 16] = [
+    ("初号", 42.0),
+    ("小初", 36.0),
+    ("一号", 26.0),
+    ("小一", 24.0),
+    ("二号", 22.0),
+    ("小二", 18.0),
+    ("三号", 16.0),
+    ("小三", 15.0),
+    ("四号", 14.0),
+    ("小四", 12.0),
+    ("五号", 10.5),
+    ("小五", 9.0),
+    ("六号", 7.5),
+    ("小六", 6.5),
+    ("七号", 5.5),
+    ("八号", 5.0),
+];
+
+/// The names and the sizes of the list in a region of the system.
+fn sizes_in(region: &str) -> Vec<(String, f64)> {
+    let named = CHINESE_SIZES.iter().filter(|_| region == "CN");
+    let named = named.map(|&(name, size)| (format!("{name} ({size})"), size));
+    let plain = SIZES.map(|size| (size.to_string(), f64::from(size)));
+    named.chain(plain).collect()
+}
+
 /// The largest font size, as Pages takes it.
 const MAX_SIZE: f64 = 1638.0;
 
@@ -263,24 +292,6 @@ fn fill(list: &gtk::ListBox, names: &[String]) {
     }
 }
 
-fn row_name(row: &gtk::ListBoxRow) -> Option<String> {
-    row.child()
-        .and_downcast::<gtk::Label>()
-        .map(|l| l.label().to_string())
-}
-
-fn select_named(list: &gtk::ListBox, name: &str) {
-    let mut i = 0;
-    while let Some(row) = list.row_at_index(i) {
-        if row_name(&row).is_some_and(|n| n.eq_ignore_ascii_case(name)) {
-            list.select_row(Some(&row));
-            return;
-        }
-        i += 1;
-    }
-    list.unselect_all();
-}
-
 /// The list of families, each name in its own font as mockup
 /// writer/68-popover-fonts draws it. Only the rows in sight load theirs.
 struct Families {
@@ -375,6 +386,8 @@ pub struct FontsWindow {
     /// The faces that the list of faces shows, for the family shown.
     face_list: RefCell<(String, Vec<Face>)>,
     sizes: gtk::ListBox,
+    /// The size of each row of the list.
+    size_list: Vec<f64>,
     size: gtk::SpinButton,
     search: gtk::SearchEntry,
     /// Adds the family chosen to Favorites, or takes it out.
@@ -404,8 +417,9 @@ pub struct FontsWindow {
 
 impl FontsWindow {
     /// The Fonts popover for an editor, with the fonts that a widget can
-    /// use. [`FontsSlot::present`] hangs it on one.
-    pub fn new(parent: &impl IsA<gtk::Widget>, editor: EditorOf) -> Rc<Self> {
+    /// use and the sizes of a region of the system. [`FontsSlot::present`]
+    /// hangs it on one.
+    fn new(parent: &impl IsA<gtk::Widget>, editor: EditorOf, region: &str) -> Rc<Self> {
         let mut installed: Vec<(String, bool)> = parent
             .upcast_ref::<gtk::Widget>()
             .pango_context()
@@ -441,7 +455,8 @@ impl FontsWindow {
             &basic.iter().copied().map(face_name).collect::<Vec<_>>(),
         );
         let (sizes, sizes_view) = name_list(&tr("Size"));
-        fill(&sizes, &SIZES.map(|s| s.to_string()));
+        let (size_names, size_list): (Vec<_>, _) = sizes_in(region).into_iter().unzip();
+        fill(&sizes, &size_names);
         let size = gtk::SpinButton::with_range(1.0, MAX_SIZE, 1.0);
         size.set_digits(1);
         labelled(&size, &tr("Font Size"));
@@ -662,6 +677,7 @@ impl FontsWindow {
             faces,
             face_list: RefCell::new((String::new(), basic)),
             sizes,
+            size_list,
             size,
             search,
             favorite,
@@ -859,8 +875,8 @@ impl FontsWindow {
             if this.updating.get() {
                 return;
             }
-            if let Some(size) = row_name(row).and_then(|n| n.parse::<f64>().ok()) {
-                this.size.set_value(size);
+            if let Some(size) = this.size_list.get(row.index() as usize) {
+                this.size.set_value(*size);
             }
         });
         let size = character("Font Size", |this| {
@@ -1045,7 +1061,11 @@ impl FontsWindow {
         if (self.size.value() - size).abs() > 0.01 {
             self.size.set_value(size);
         }
-        select_named(&self.sizes, &format!("{}", size));
+        // A size with a name shows on its row without one, when it has both.
+        let same = |listed: &f64| (listed - size).abs() < 0.01;
+        let row = self.size_list.iter().rposition(same);
+        let row = row.and_then(|at| self.sizes.row_at_index(at as i32));
+        self.sizes.select_row(row.as_ref());
         let line = |style| LINES.iter().position(|l| *l == style).unwrap_or(0) as u32;
         self.underline.set_selected(line(character.underline));
         self.strikethrough
@@ -1093,7 +1113,7 @@ impl FontsSlot {
         let fonts = self
             .0
             .borrow_mut()
-            .get_or_insert_with(|| FontsWindow::new(parent, editor))
+            .get_or_insert_with(|| FontsWindow::new(parent, editor, &crate::preferences::region()))
             .clone();
         // On the button it was asked from: the Family row of text in the
         // Format pane, or that of the Text tab of a shape (OBJ-13).
@@ -1141,6 +1161,40 @@ mod tests {
             assert!(FontFeature::new(tag, 1).is_some(), "{tag}");
         }
         assert!(SIZES.windows(2).all(|w| w[0] < w[1]));
+    }
+
+    /// PXV-46: with the region China mainland, the list has the sizes of the
+    /// standard of China by their names, and each gives its size to the text.
+    #[test]
+    fn pxv_46_the_sizes_of_china_have_their_names() {
+        assert_eq!(sizes_in("BR").len(), SIZES.len());
+        assert_eq!(sizes_in("TW").len(), SIZES.len());
+        let sizes = sizes_in("CN");
+        assert_eq!(sizes.len(), CHINESE_SIZES.len() + SIZES.len());
+        assert_eq!(sizes[0], ("初号 (42)".to_owned(), 42.0));
+        assert_eq!(sizes[10], ("五号 (10.5)".to_owned(), 10.5));
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("字", |editor, surface, _| {
+                let (label, held) = (gtk::Label::new(None), editor.clone());
+                let editor_of: EditorOf = Rc::new(move || Some(held.clone()));
+                let fonts = FontsWindow::new(&label, editor_of, "CN");
+                let selected = || {
+                    let format = editor.format();
+                    fonts.show(&format.character, &format.paragraph);
+                    let row = fonts.sizes.selected_row();
+                    let size = format.character.font_size.to_pt();
+                    (size, row.map(|row| row.index()))
+                };
+                for (chosen, shown, size) in [(10, 10, 10.5), (9, 19, 12.0), (15, 15, 5.0)] {
+                    selected();
+                    let row = fonts.sizes.row_at_index(chosen);
+                    fonts.sizes.select_row(row.as_ref());
+                    assert_eq!(selected(), (size, Some(shown)), "on a {surface}");
+                }
+                fonts.size.set_value(33.0);
+                assert_eq!(selected(), (33.0, None), "on a {surface}");
+            });
+        });
     }
 
     #[test]

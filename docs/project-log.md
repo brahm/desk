@@ -4350,6 +4350,54 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Let the text go through its columns the other way (PXV-60) (#632)
+
+##### What this changes
+
+Reverse Column Order makes the text start in the column at the right and go on to the left. It works on the layout at the cursor, on the text box or shape being edited and on the selected objects, in the three apps. Given again, it puts the order back. Each column keeps its width, and the letters keep their direction.
+
+- The command is in Search Commands, as no approved mockup draws it. It is on when the text goes through two columns or more, and off in vertical text.
+- The ruler of the Writer and the guides of the layout follow the order, and dragging the edge of a column works from the other side.
+- A new number of columns and Equal Column Widths keep the order.
+- ODF files keep the order of the pages, the layouts and the boxes, and Word files that of the pages and the layouts. LibreOffice draws the pages the same way.
+
+While the text is vertical, the buttons of the alignment show lines from top to bottom.
+
+Right to Left was on with cells selected and did nothing there. It is off now.
+
+##### Inventory rows and decisions
+
+- PXV-60 has its command and its tests, for W089, T142 and S094.
+- B-327 is closed.
+- 20 rows of the surveys of the three apps have their result.
+
+##### Decisions assumed
+
+- D-198: what the command does, when it is on and where it stands. The guides of Apple name it and do not explain it, so it was read from its name and waits for a reading on the Mac.
+
+##### How it was tested
+
+- A test turns the order of a box around on a page, a sheet and a slide, while the text is written and with the box selected, with Undo and Redo each time. Tests of the layout check where each line stands.
+- A test drags each edge of the columns on the ruler, in both orders.
+- A test writes and reads the order in ODF and in Word. The ODF file is valid by the schema of ODF 1.3 and was looked at in LibreOffice. The order of text in one column does not go to the Word file, which the review of this pull request found.
+- A test compares the menus with what Numbers 16.0 has on with a shape selected and while its text is written.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass.
+
+##### Risk of merging
+
+Low. A document without the new order is laid out as before. An older Desk opens the new files with the columns from left to right.
+
+##### Left undone
+
+- The direction of the text of a cell moved from phase C3 to C4, with B-323.
+- A link that opens another presentation moved from phase C3 to S4, as B-329.
+- Impress and Calc ignore the order of the columns of a box and show them from left to right.
+
+##### Records updated
+
+The decisions, the backlog, the surveys, the specification, both manuals and the 39 languages.
+
 #### Give the letters their keys and submenus (T146, FMT-05, FMT-10) (#631)
 
 ##### What this changes

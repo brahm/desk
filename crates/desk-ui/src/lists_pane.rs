@@ -301,8 +301,9 @@ fn set_level(editor: &TextEditor, level: u8) {
 }
 
 /// The number formats of the menu: how the number is written, and the
-/// text before and after it.
-const NUMBERS: [(NumberFormat, &str, &str); 15] = {
+/// text before and after it. After those of Latin letters come the
+/// sequences of Chinese, Japanese and Korean (PXV-45).
+const NUMBERS: [(NumberFormat, &str, &str); 30] = {
     use NumberFormat::*;
     [
         (Decimal, "", "."),
@@ -320,6 +321,21 @@ const NUMBERS: [(NumberFormat, &str, &str); 15] = {
         (LowerRoman, "(", ")"),
         (UpperAlpha, "(", ")"),
         (LowerAlpha, "(", ")"),
+        (Circled, "", ""),
+        (Counting, "", "、"),
+        (Counting, "(", ")"),
+        (SimplifiedFormal, "", "、"),
+        (TraditionalFormal, "", "、"),
+        (JapaneseFormal, "", "、"),
+        (Stems, "", "、"),
+        (Branches, "", "、"),
+        (Katakana, "", "."),
+        (Katakana, "(", ")"),
+        (Iroha, "", "."),
+        (Hangul, "", "."),
+        (Hangul, "(", ")"),
+        (Consonants, "", "."),
+        (Korean, "", "."),
     ]
 };
 
@@ -994,6 +1010,10 @@ mod tests {
     fn number_formats_look_like_their_labels() {
         assert_eq!(number_name(NUMBERS[0]), "1. 2. 3.");
         assert_eq!(number_name(NUMBERS[11]), "(I) (II) (III)");
+        // PXV-45: the sequences of Chinese, Japanese and Korean.
+        assert_eq!(number_name(NUMBERS[15]), "① ② ③");
+        assert_eq!(number_name(NUMBERS[16]), "一、 二、 三、");
+        assert_eq!(number_name(NUMBERS[29]), "일. 이. 삼.");
         let label = ListLabel::number(NumberFormat::LowerAlpha, ")");
         assert_eq!(number_index(&label), Some(9));
         // A label that the menu does not have shows its number format.

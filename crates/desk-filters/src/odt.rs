@@ -30,6 +30,7 @@ use desk_model::{
 use desk_odf as odf;
 
 use crate::log::{Content, FileProblem, ImportLog, Warning};
+use crate::numbers;
 use crate::sections;
 
 mod changes;
@@ -1609,14 +1610,7 @@ fn list_levels(style: &odf::ListStyle, source: &Source<'_>) -> [ListLevel; LIST_
                 display_levels,
                 start,
             } => {
-                let number = match format.as_str() {
-                    "1" => Some(NumberFormat::Decimal),
-                    "I" => Some(NumberFormat::UpperRoman),
-                    "i" => Some(NumberFormat::LowerRoman),
-                    "A" => Some(NumberFormat::UpperAlpha),
-                    "a" => Some(NumberFormat::LowerAlpha),
-                    _ => None,
-                };
+                let number = (!format.is_empty()).then(|| numbers::from_odf(format));
                 let label = match number {
                     Some(format) => ListLabel::Number {
                         format,
@@ -1819,18 +1813,7 @@ fn odf_list_style(
                     prefix,
                     suffix,
                     tiered,
-                } => number(
-                    match format {
-                        NumberFormat::Decimal => "1",
-                        NumberFormat::UpperRoman => "I",
-                        NumberFormat::LowerRoman => "i",
-                        NumberFormat::UpperAlpha => "A",
-                        NumberFormat::LowerAlpha => "a",
-                    },
-                    prefix,
-                    suffix,
-                    *tiered,
-                ),
+                } => number(numbers::odf(*format), prefix, suffix, *tiered),
             };
             let sized = level.size != 100 && level.scale_with_text;
             odf::ListLevelStyle {
@@ -3574,25 +3557,12 @@ fn import_note(
 
 /// How a number of a page is written, from `style:num-format`.
 pub(crate) fn number_format(format: Option<&str>) -> NumberFormat {
-    match format {
-        Some("i") => NumberFormat::LowerRoman,
-        Some("I") => NumberFormat::UpperRoman,
-        Some("a") => NumberFormat::LowerAlpha,
-        Some("A") => NumberFormat::UpperAlpha,
-        _ => NumberFormat::Decimal,
-    }
+    numbers::from_odf(format.unwrap_or_default())
 }
 
 /// The `style:num-format` of a number of a page, unless it is in digits.
 pub(crate) fn num_format(format: NumberFormat) -> Option<String> {
-    let format = match format {
-        NumberFormat::Decimal => return None,
-        NumberFormat::LowerRoman => "i",
-        NumberFormat::UpperRoman => "I",
-        NumberFormat::LowerAlpha => "a",
-        NumberFormat::UpperAlpha => "A",
-    };
-    Some(format.to_owned())
+    (format != NumberFormat::Decimal).then(|| numbers::odf(format).to_owned())
 }
 
 /// The source of data that the merge fields of ODF name (W105): the

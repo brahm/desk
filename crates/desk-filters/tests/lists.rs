@@ -35,6 +35,12 @@ fn keep(name: &str, bytes: &[u8]) {
     }
 }
 
+/// A part of a written file.
+fn part(bytes: &[u8], name: &str) -> String {
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).unwrap();
+    std::io::read_to_string(zip.by_name(name).unwrap()).unwrap()
+}
+
 /// The list style of a name.
 fn list(document: &Document, name: &str) -> StyleId {
     let found = document.styles().by_name(StyleFamily::List, name);
@@ -375,4 +381,103 @@ fn t141_a_list_of_a_header_takes_the_style_of_its_own_file() {
         header[0].starts_with(r#"header: Some(("→", 0"#),
         "{header:?}"
     );
+}
+
+/// PXV-45: the sequences of Chinese, Japanese and Korean go through the files
+/// of ODF and of Word by the names that LibreOffice and Word give them.
+#[test]
+fn pxv_45_the_numbers_of_east_asia_survive_odf_and_word() {
+    use NumberFormat::*;
+    const FORMATS: [(NumberFormat, &str, &str); 13] = [
+        (LowerAlpha, "a", "lowerLetter"),
+        (Circled, "①, ②, ③, ...", "decimalEnclosedCircle"),
+        (Counting, "一, 二, 三, ...", "chineseCountingThousand"),
+        (
+            SimplifiedFormal,
+            "壹, 贰, 叁, ...",
+            "chineseLegalSimplified",
+        ),
+        (
+            TraditionalFormal,
+            "壹, 貳, 參, ...",
+            "ideographLegalTraditional",
+        ),
+        (JapaneseFormal, "壱, 弐, 参, ...", "japaneseLegal"),
+        (Stems, "甲, 乙, 丙, ...", "ideographTraditional"),
+        (Branches, "子, 丑, 寅, ...", "ideographZodiac"),
+        (Katakana, "ア, イ, ウ, ...", "aiueoFullWidth"),
+        (Iroha, "イ, ロ, ハ, ...", "irohaFullWidth"),
+        (Hangul, "가, 나, 다, ...", "ganada"),
+        (Consonants, "ㄱ, ㄴ, ㄷ, ...", "chosung"),
+        (Korean, "일, 이, 삼, ...", "koreanCounting"),
+    ];
+    let mut document = Document::new_word_processing();
+    document.add_list_styles(None);
+    let body = document.styles().default_paragraph();
+    let numbered = list(&document, "Numbered");
+    let first = document.styles().list(numbered).unwrap().levels[0].clone();
+    let paragraphs = FORMATS.map(|(format, ..)| {
+        let level = ListLevel {
+            label: ListLabel::number(format, "、"),
+            ..first.clone()
+        };
+        let attrs = ParaAttrs {
+            list_style: Some(Some(numbered)),
+            list_override: Some(Some(Arc::new(level))),
+            list_start: Some(Some(3)),
+            ..ParaAttrs::default()
+        };
+        Paragraph::from_runs(document.new_id(), body, attrs, vec![Run::new("text")]).unwrap()
+    });
+    let mut editor = Editor::new(document);
+    editor
+        .edit("Text", |edit| {
+            for (index, paragraph) in paragraphs.into_iter().enumerate() {
+                edit.apply(Op::InsertParagraph { index, paragraph })?;
+            }
+            Ok(())
+        })
+        .unwrap();
+    let document = editor.document();
+    let labels = |document: &Document| {
+        let body: Vec<Paragraph> = document.body().iter().cloned().collect();
+        let items = document.styles().list_items(&body);
+        let items = items.into_iter().flatten();
+        items.map(|item| item.label.to_string()).collect::<Vec<_>>()
+    };
+    let expected = FORMATS.map(|(format, ..)| format!("{}、", format.write(3)));
+    assert_eq!(labels(document), expected);
+    let odt = write_odt(document).unwrap();
+    keep("pxv45-numbers.odt", &odt);
+    assert_eq!(labels(&read_odt(&odt).unwrap()), expected);
+    let docx = desk_filters::write_docx(document, &Default::default()).unwrap();
+    keep("pxv45-numbers.docx", &docx);
+    assert_eq!(labels(&desk_filters::read_docx(&docx).unwrap()), expected);
+    let (content, numbering) = (part(&odt, "content.xml"), part(&docx, "word/numbering.xml"));
+    for (format, odf, word) in FORMATS {
+        let odf = format!("style:num-format=\"{odf}\"");
+        assert!(content.contains(&odf), "{format:?}: {content}");
+        let word = format!("w:numFmt w:val=\"{word}\"");
+        assert!(numbering.contains(&word), "{format:?}: {numbering}");
+    }
+    // The numbers of pages keep theirs too, though no menu gives them one.
+    for (format, ..) in FORMATS {
+        editor
+            .edit("Setup", |edit| {
+                let mut setup = *edit.document().page_setup();
+                setup.section.number_format = format;
+                edit.set_page_setup(setup)
+            })
+            .unwrap();
+        let of = |document: Document| document.page_setup().section.number_format;
+        let odt = write_odt(editor.document()).unwrap();
+        assert_eq!(of(read_odt(&odt).unwrap()), format);
+        let docx = desk_filters::write_docx(editor.document(), &Default::default()).unwrap();
+        assert_eq!(of(desk_filters::read_docx(&docx).unwrap()), format);
+    }
+    // One that Desk does not know counts with digits, as in LibreOffice.
+    let other = content.replace("子, 丑, 寅, ...", "๑, ๒, ๓, ...");
+    let source = odf::read_streams(&other, Some(&part(&odt, "styles.xml")), None).unwrap();
+    let read = labels(&desk_filters::odt::import(&source).unwrap());
+    assert_eq!((&*read[6], &*read[7], &*read[8]), ("丙、", "3、", "ウ、"));
 }

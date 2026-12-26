@@ -384,16 +384,7 @@ fn rgb(value: Option<&str>) -> Option<Rgb> {
 }
 
 fn num_format(value: Option<&str>) -> NumFormat {
-    match value {
-        Some("upperRoman") => NumFormat::UpperRoman,
-        Some("lowerRoman") => NumFormat::LowerRoman,
-        Some("upperLetter") => NumFormat::UpperLetter,
-        Some("lowerLetter") => NumFormat::LowerLetter,
-        Some("bullet") => NumFormat::Bullet,
-        Some("none") => NumFormat::None,
-        Some("chicago") => NumFormat::Chicago,
-        _ => NumFormat::Decimal,
-    }
+    value.map_or(NumFormat::Decimal, NumFormat::from_name)
 }
 
 fn revision(e: &Element) -> Revision {
