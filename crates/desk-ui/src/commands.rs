@@ -1603,12 +1603,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.field-merge-own-card", n_("Fill With _My Card")),
     Command::menu("win.field-merge-single-line", n_("Single _Line Address")),
     Command::menu("win.fonts", n_("_Fonts…")).when(When::Letters),
-    Command::menu("win.phonetic-guide", n_("P_honetic Guide Text…")).when(When::Text),
-    Command::menu(
-        "win.remove-phonetic-guide",
-        n_("_Remove Phonetic Guide Text"),
-    )
-    .when(When::Phonetic),
+    Command::menu("win.phonetic-guide", n_("P_honetic Guide…")).when(When::Text),
+    Command::menu("win.remove-phonetic-guide", n_("_Remove Phonetic Guide")).when(When::Phonetic),
     Command::menu("win.track-changes", n_("_Track Changes")).needs(Pages),
     Command::menu("win.accept-change", n_("Acc_ept Change"))
         .when(When::Change)

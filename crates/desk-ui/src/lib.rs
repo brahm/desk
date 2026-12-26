@@ -91,6 +91,7 @@ mod page_templates;
 mod page_templates_pane;
 mod paragraph_borders;
 mod password;
+mod phonetic_popover;
 mod picture_pane;
 mod playback;
 mod preferences;

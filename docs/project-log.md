@@ -4350,6 +4350,50 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Bring Language and Region to its mockup (T149) (#628)
+
+##### What this changes
+
+Language and Region works as its approved mockup shows, in the three apps.
+
+- Desk writes dates, times, numbers and amounts in ten more languages: Arabic, Danish, Finnish, Japanese, Malay, Thai, Turkish, Vietnamese, and Chinese in its two scripts. They are those that Pages lists and Desk did not have.
+- The list of regions has 245 places, where it had 40. The regions of the language chosen come first, and all the others stand by continent.
+- The list of languages has a search.
+- One example shows the date and the time, a number and an amount, and follows each choice.
+- The language of a file in Chinese keeps its script, and the region decides it when the file names none.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- T149 is done, with a test on a page, a sheet and a slide.
+- Seven rows of the surveys of Pages, Numbers and Keynote now read the same as in Desk.
+- D-194 is new.
+
+##### Decisions assumed
+
+D-194: the regions of a language are those where the Unicode CLDR says that it is official. A new language keeps the region only if it is one of its own. With System, the region is that of the system. Every language uses Latin digits and the Gregorian calendar. No reading shows which regions Pages lists for each language.
+
+##### How it was tested
+
+- Tests write a date on a page, a sheet and a slide in the language chosen, and keep three languages in the files of the three apps.
+- Tests check that a language brings its regions, that the script of Chinese follows the region, and the six forms of the Arabic plural.
+- The dialog was compared on screen with its mockup, in English and in Portuguese.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass. One of them found that the list of languages had lost its access key, which is back.
+
+##### Risk of merging
+
+Low. The words of the ten languages come from the CLDR 49, and no speaker of them read the result.
+
+##### Left undone
+
+Nothing of this part. The names of the regions come from the iso-codes package of the system, which not every language covers in full. A region with no name there shows in English.
+
+##### Records updated
+
+The inventory, the surveys, the shared functions, the specification, the decisions and the two manuals.
+
 #### Bring Spelling and Grammar to its mockup (T177, S161, S162) (#627)
 
 ##### What this changes

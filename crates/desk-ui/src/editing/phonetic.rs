@@ -86,29 +86,74 @@ impl TextEditor {
         None
     }
 
-    /// Puts a reading over the selected text, or over the word at the
-    /// cursor, as Phonetic Guide Text of Pages 15.4 does; none, or an
-    /// empty one, takes it away (W071).
-    pub fn set_phonetic_guide(&self, reading: Option<&str>) {
+    /// The text that the phonetic guide goes over, with its language; none
+    /// when there is no word there, or the selection has several
+    /// paragraphs.
+    pub fn phonetic_text(&self) -> Option<(String, String)> {
         let (start, end) = self.selection_or_word();
-        if start == end {
+        if start == end || start.paragraph != end.paragraph {
+            return None;
+        }
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        let paragraph = document.body().get(start.paragraph)?;
+        let text = paragraph.text().get(start.offset..end.offset)?.to_owned();
+        let mut at = 0;
+        let run = paragraph.runs().find(|run| {
+            at += run.len();
+            start.offset < at
+        })?;
+        let format = document
+            .styles()
+            .resolve_character(paragraph.style(), run.style, &run.attrs);
+        Some((text, format.language.tag().to_owned()))
+    }
+
+    /// Puts a reading over the selected text, or over the word at the
+    /// cursor, as Phonetic Guide Text of Pages 15.4 does; an empty one
+    /// takes it away (W071). One that continues the change before is the
+    /// same step to undo.
+    pub fn set_phonetic_guide(&self, reading: &str, continuing: bool) {
+        let (start, end) = self.selection_or_word();
+        if start == end || self.refuse_if_locked() {
             return;
         }
-        let reading: Option<Arc<str>> = reading
-            .map(str::trim)
-            .filter(|r| !r.is_empty())
+        let reading: Option<Arc<str>> = Some(reading.trim())
+            .filter(|reading| !reading.is_empty())
             .map(Arc::from);
-        let name = if reading.is_some() {
-            "Phonetic Guide Text"
+        let name = if reading.is_some() || continuing {
+            "Phonetic Guide"
         } else {
-            "Remove Phonetic Guide Text"
+            "Remove Phonetic Guide"
         };
-        self.format_edit(name, move |edit| {
+        let edits = |edit: &mut desk_model::Edit| {
             let document = edit.document();
             let from = at_spot(document, start)?;
             let to = at_spot(document, end)?;
             edit.set_ruby(from, to, reading)
-        });
+        };
+        let selection = self.selection();
+        let depth = self.state.borrow().editor.recorded();
+        let result = {
+            let editor = &mut self.state.borrow_mut().editor;
+            if continuing {
+                editor.edit_continuing(name, edits).map(|_| ())
+            } else {
+                editor.edit(name, edits)
+            }
+        };
+        if let Err(error) = result {
+            gtk::glib::g_warning!("desk", "cannot put the phonetic guide: {error}");
+            return;
+        }
+        {
+            let mut state = self.state.borrow_mut();
+            state.typing = false;
+            if state.editor.recorded() > depth {
+                state.record(selection, selection);
+            }
+        }
+        self.after_change(selection);
     }
 }
 

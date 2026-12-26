@@ -10,6 +10,8 @@ publish.workspace = true
 
 [dependencies]
 encoding_rs.workspace = true
+flate2.workspace = true
+icu_normalizer.workspace = true
 spellbook.workspace = true
 unicode-segmentation.workspace = true
 

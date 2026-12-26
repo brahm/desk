@@ -499,7 +499,7 @@ For Arabic, Hebrew, Persian and other languages written from right to left, sele
 
 ### Vertical text, phonetic guides and emphasis marks
 
-For Chinese, Japanese and Korean written in columns, turn on *Vertical Text* in the Document tab: lines run from top to bottom and from the right of the page to the left. To show how a word reads above it, select it and choose *Phonetic Guide Text* from the command search. *Emphasis Marks*, in the Style tab, puts a dot, a sesame or a circle by each character.
+For Chinese, Japanese and Korean written in columns, turn on *Vertical Text* in the Document tab: lines run from top to bottom and from the right of the page to the left. To show how a word reads above it, select it and choose *Phonetic Guide* from its context menu. Desk puts the first reading it suggests over the word, in hiragana, katakana, Latin letters or zhuyin. Click another one, or type your own. *Remove Phonetic Guide* takes it away. *Emphasis Marks*, in the Style tab, puts a dot, a sesame or a circle by each character.
 
 ### Screen reader and keyboard
 

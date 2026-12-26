@@ -117,6 +117,7 @@ const NAMES: &[&str] = &[
     n_("Place Image"),
     n_("Remove Image"),
     n_("Remove Images"),
+    n_("Remove Phonetic Guide"),
     n_("Image Description"),
     n_("Caption for Each Image"),
     // Combining shapes, as in Pages 15.4 (W113).
@@ -190,6 +191,7 @@ const NAMES: &[&str] = &[
     // The tracking of changes (W148, REV-03, REV-06).
     n_("Track Changes"),
     n_("Pause Tracking"),
+    n_("Phonetic Guide"),
     n_("Turn Off Tracking"),
     n_("Accept Change"),
     n_("Reject Change"),

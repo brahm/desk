@@ -81,7 +81,7 @@ S076	3.5 Text and characters	Special characters, accents, emoji	Equal	Equal in b
 S077	3.5 Text and characters	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Dictation
 S078	3.5 Text and characters	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
 S079	3.5 Text and characters	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation
-S080	3.5 Text and characters	Bidirectional, vertical, phonetic guide, CJK emphasis	Only 15	15.4	D-001	In	Missing	-	C3	Bidi, vertical, phonetic
+S080	3.5 Text and characters	Bidirectional, vertical, phonetic guide, CJK emphasis	Only 15	15.4	D-001	In	Started	-	C3	The phonetic guide (KXVI-27)
 S081	3.6 Styles	Paragraph styles	Only 15	15.4	D-001	In	Done	-	C3	Paragraph styles in their look, with ready styles for slides
 S082	3.6 Styles	Character styles	Only 15	15.4	D-001	In	Done	-	C3	Character styles in their look, with the seven of a new document
 S083	3.6 Styles	List styles	Only 15	15.4	D-001	In	Done	-	C3	List styles of Writer

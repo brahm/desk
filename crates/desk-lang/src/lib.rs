@@ -21,11 +21,13 @@ mod charset;
 mod dictionaries;
 mod hyphen;
 mod proofread;
+mod readings;
 mod spell;
 
 pub use dictionaries::{Kind, find, installed, search_folders};
 pub use hyphen::Patterns;
 pub use proofread::{Issue, IssueKind, proofread, style_issues};
+pub use readings::{Reading, readings};
 pub use spell::{Speller, misspelled_words, words};
 
 use std::collections::HashMap;
