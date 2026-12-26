@@ -107,7 +107,7 @@ use clipboard::{clipboard_bytes, forget_copied_text};
 pub use fields::FieldKind;
 use fields::note_at;
 pub use find::{Hit, Match, Place};
-pub use letters::LetterMark;
+pub use letters::{LetterMark, LetterStep};
 pub use links::default_toc;
 use links::{bookmarks, detect_link, link_at};
 use list_items::{ItemDrag, in_list};

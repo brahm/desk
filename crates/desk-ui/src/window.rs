@@ -19,11 +19,11 @@ use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use adw::prelude::*;
-use desk_model::{Document, Field};
+use desk_model::{CaseChange, Document, Field};
 use gtk::{gdk, gio, glib};
 
 use crate::app_area::{AppArea, SidebarPage};
-use crate::editing::{BreakKind, FieldKind, LetterMark, Match, TextEditor};
+use crate::editing::{BreakKind, FieldKind, LetterMark, LetterStep, Match, TextEditor};
 use crate::find::{self, FindWindow, Search, SearchSidebar};
 use crate::fonts::FontsSlot;
 use crate::formatting::{self, EditorOf, Inspector};
@@ -374,7 +374,7 @@ thread_local! {
 }
 
 /// The actions that need a document.
-const DOCUMENT_ACTIONS: [&str; 126] = [
+const DOCUMENT_ACTIONS: [&str; 138] = [
     "outline",
     "screen-view",
     "text-size",
@@ -392,6 +392,8 @@ const DOCUMENT_ACTIONS: [&str; 126] = [
     "make-upper-case",
     "make-lower-case",
     "capitalize",
+    "full-width",
+    "half-width",
     "convert-quotes",
     "language-region",
     "save",
@@ -427,6 +429,16 @@ const DOCUMENT_ACTIONS: [&str; 126] = [
     "italic",
     "underline",
     "strikethrough",
+    "font-bigger",
+    "font-smaller",
+    "tighten-spacing",
+    "loosen-spacing",
+    "no-spacing",
+    "default-baseline",
+    "superscript",
+    "subscript",
+    "raise-baseline",
+    "lower-baseline",
     "align",
     "text-direction",
     "decrease-indent",
@@ -2266,6 +2278,8 @@ impl DocumentWindow {
             link: editor.has_link(),
             merge_text: text && !cells && editor.selection_has_merge_field(),
             phonetic: text && editor.phonetic_guide().is_some(),
+            widens: text && !cells && editor.case_changes(CaseChange::FullWidth),
+            narrows: text && !cells && editor.case_changes(CaseChange::HalfWidth),
             merge_fields: editor.has_merge_fields(),
             // shortcut: reads every run of the selection, linear, keep a
             // flag of the edits once a long selection makes typing slow.
@@ -4680,6 +4694,9 @@ impl DocumentWindow {
                 _ => value,
             };
             let zoom = match value.as_str() {
+                // Its keys are those of View > Text Size of Pages.
+                "in" if screen => geometry::text_bigger(view.zoom()),
+                "out" if screen => geometry::text_smaller(view.zoom()),
                 "in" => geometry::zoom_in(view.zoom()),
                 "out" => geometry::zoom_out(view.zoom()),
                 // The zoom then follows the window (INT-08).
@@ -4729,13 +4746,19 @@ impl DocumentWindow {
             ("next-object", TextEditor::go_to_next_object),
             ("special-characters", TextEditor::special_characters),
             ("make-upper-case", |e: &TextEditor| {
-                e.change_case(desk_model::CaseChange::Upper);
+                e.change_case(CaseChange::Upper);
             }),
             ("make-lower-case", |e: &TextEditor| {
-                e.change_case(desk_model::CaseChange::Lower);
+                e.change_case(CaseChange::Lower);
             }),
             ("capitalize", |e: &TextEditor| {
-                e.change_case(desk_model::CaseChange::Capitalize);
+                e.change_case(CaseChange::Capitalize);
+            }),
+            ("full-width", |e: &TextEditor| {
+                e.change_case(CaseChange::FullWidth);
+            }),
+            ("half-width", |e: &TextEditor| {
+                e.change_case(CaseChange::HalfWidth);
             }),
             ("convert-quotes", TextEditor::convert_quotes),
         ] {
@@ -4777,6 +4800,17 @@ impl DocumentWindow {
                 action.set_state(&on.to_variant());
                 if let Some(editor) = this.editor() {
                     editor.set_mark(mark, on);
+                }
+            });
+            self.actions.add_action(&action);
+        }
+
+        for step in LetterStep::ALL {
+            let action = gio::SimpleAction::new(step.action(), None);
+            let weak = Rc::downgrade(self);
+            action.connect_activate(move |_, _| {
+                if let Some(editor) = weak.upgrade().and_then(|this| this.editor()) {
+                    editor.step_letters(step);
                 }
             });
             self.actions.add_action(&action);
@@ -6068,9 +6102,6 @@ fn context_menu(profile: &Profile, styles: &gio::Menu, link: bool) -> ContextMen
     // menu opens on one (TXT-10, TXT-11).
     let guesses = gio::Menu::new();
     menu.append_section(None, &guesses);
-    // Never Hyphenate for the word at the cursor (TXT-09).
-    let hyphenation = gio::Menu::new();
-    menu.append_section(None, &hyphenation);
     // The format of the field at the cursor (EST-27).
     let field = gio::Menu::new();
     menu.append_section(None, &field);
@@ -6092,6 +6123,9 @@ fn context_menu(profile: &Profile, styles: &gio::Menu, link: bool) -> ContextMen
         &tr("_Look Up"),
     ));
     tools.append_item(&commands::item("win.phonetic-guide"));
+    // Never Hyphenate for the word at the cursor comes after these two
+    // (TXT-09).
+    let hyphenation = tools.clone();
     tools.append_submenu(Some(&tr("Spe_lling and Grammar")), &spelling_menu());
     tools.append_submenu(Some(&tr("Su_bstitutions")), &substitutions_menu());
     menu.append_section(None, &tools);
@@ -6114,8 +6148,15 @@ fn context_menu(profile: &Profile, styles: &gio::Menu, link: bool) -> ContextMen
     font.append_item(&commands::item("win.italic"));
     font.append_item(&commands::item("win.underline"));
     font.append_item(&commands::item("win.strikethrough"));
+    let size = gio::Menu::new();
+    size.append_item(&commands::item("win.font-bigger"));
+    size.append_item(&commands::item("win.font-smaller"));
+    font.append_section(None, &size);
     let format = gio::Menu::new();
     format.append_submenu(Some(&tr("_Font")), &font);
+    format.append_submenu(Some(&tr("C_haracter Spacing")), &spacing_menu());
+    format.append_submenu(Some(&tr("Baseli_ne")), &baseline_menu());
+    format.append_submenu(Some(&tr("_Transformations")), &transformations_menu());
     // The paragraph styles of the document, as the Text tab lists them.
     format.append_submenu(Some(&commands::label("win.paragraph-style")), styles);
     menu.append_section(None, &format);
@@ -6428,11 +6469,10 @@ fn hyphenation_item(never: bool, word: &str) -> gio::MenuItem {
     item
 }
 
-/// Fills the section of the context menu with Never Hyphenate, or Allow
-/// Hyphenation for a word that is never hyphenated, when the document is
-/// hyphenated and the cursor is in a word (TXT-09).
+/// Adds Never Hyphenate after Look Up and Phonetic Guide, as mockup 415
+/// draws it, or Allow Hyphenation for a word that is never hyphenated, when
+/// the document is hyphenated and the cursor is in a word (TXT-09).
 fn fill_hyphenation(menu: &gio::Menu, editor: Option<&TextEditor>) {
-    menu.remove_all();
     let Some(editor) = editor else { return };
     let Some(word) = editor.word_at_cursor() else {
         return;
@@ -6441,7 +6481,7 @@ fn fill_hyphenation(menu: &gio::Menu, editor: Option<&TextEditor>) {
     if !settings.hyphenation {
         return;
     }
-    menu.append_item(&hyphenation_item(settings.may_hyphenate(&word), &word));
+    menu.insert_item(2, &hyphenation_item(settings.may_hyphenate(&word), &word));
 }
 
 /// The window that holds a widget now: a tab can move to another window,
@@ -6597,8 +6637,14 @@ pub(crate) fn format_menu() -> gio::Menu {
     let guide = gio::Menu::new();
     guide.append_item(&commands::item("win.phonetic-guide"));
     guide.append_item(&commands::item("win.remove-phonetic-guide"));
+    // Two submenus of Format > Font of iWork (FMT-06, FMT-10): Bigger and
+    // Smaller are found by their keys.
+    let letters = gio::Menu::new();
+    letters.append_submenu(Some(&tr("C_haracter Spacing")), &spacing_menu());
+    letters.append_submenu(Some(&tr("Baseli_ne")), &baseline_menu());
     let menu = gio::Menu::new();
     menu.append_section(None, &fonts);
+    menu.append_section(None, &letters);
     menu.append_section(None, &styles);
     menu.append_section(None, &guide);
     menu
@@ -6652,7 +6698,9 @@ pub(crate) fn edit_menu() -> gio::Menu {
     tracking.append_item(&commands::item("win.reject-all-changes"));
     tracking.append_item(&commands::item("win.save-final"));
     menu.append_section(None, &tracking);
-    menu.append_section(None, &transformations_menu());
+    let characters = gio::Menu::new();
+    characters.append_submenu(Some(&tr("_Transformations")), &transformations_menu());
+    menu.append_section(None, &characters);
     menu.append_section(None, &substitutions_menu());
     menu.append_section(None, &writing_tools_menu());
     menu
@@ -6668,14 +6716,44 @@ fn substitutions_menu() -> gio::Menu {
     menu
 }
 
-/// Edit > Transformations of Pages 15.4, which change the case of the
-/// characters themselves (W054), in the context menu of the text and in
-/// the command search.
+/// Format > Font > Character Spacing of iWork (FMT-10), in the context menu
+/// of the text and in the command search.
+fn spacing_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    menu.append_item(&commands::item("win.tighten-spacing"));
+    menu.append_item(&commands::item("win.loosen-spacing"));
+    menu.append_item(&commands::item("win.no-spacing"));
+    menu
+}
+
+/// Format > Font > Baseline of iWork (FMT-06), in the context menu of the
+/// text and in the command search.
+fn baseline_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    menu.append_item(&commands::item("win.default-baseline"));
+    menu.append_item(&commands::item("win.superscript"));
+    menu.append_item(&commands::item("win.subscript"));
+    let shift = gio::Menu::new();
+    shift.append_item(&commands::item("win.raise-baseline"));
+    shift.append_item(&commands::item("win.lower-baseline"));
+    menu.append_section(None, &shift);
+    menu
+}
+
+/// Edit > Transformations of Pages, which change the characters themselves:
+/// their case (W054) and, for Chinese, Japanese and Korean, the room they
+/// take (PXV-43). In the context menu of the text and in the command
+/// search.
 fn transformations_menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append_item(&commands::item("win.make-upper-case"));
     menu.append_item(&commands::item("win.make-lower-case"));
     menu.append_item(&commands::item("win.capitalize"));
+    let width = gio::Menu::new();
+    width.append_item(&commands::item("win.rotate-to-horizontal"));
+    width.append_item(&commands::item("win.full-width"));
+    width.append_item(&commands::item("win.half-width"));
+    menu.append_section(None, &width);
     menu
 }
 
@@ -7295,6 +7373,60 @@ mod tests {
         }
     }
 
+    /// PXV-01 (PS-0306, PS-0748, PS-0749), FMT-05 and FMT-06: in Screen View
+    /// the keys of the zoom step through the text sizes, which have more
+    /// steps than the zoom, and the commands of the letters are of the
+    /// text.
+    #[test]
+    fn pxv_01_fmt_05_the_keys_of_the_zoom_and_of_the_letters_have_their_own_steps() {
+        const PAGES: Profile = crate::profile::tests::profile("Pages", crate::ContainerKind::Pages);
+        let found = crate::with_gtk(|| {
+            let _ = adw::init();
+            let app = adw::Application::builder()
+                .application_id("br.com.brahm.Desk.TextSizeTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            let _ = app.register(gio::Cancellable::NONE);
+            let document = DocumentWindow::new_window(&app, &PAGES);
+            document.new_from_blank();
+            let run = |name: &str, value: Option<&str>| {
+                let value = value.map(ToVariant::to_variant);
+                gio::prelude::ActionGroupExt::activate_action(
+                    &document.actions,
+                    name,
+                    value.as_ref(),
+                );
+            };
+            let zoom = |to: &str| {
+                run("zoom", Some(to));
+                document.view.zoom()
+            };
+            let pages = [zoom("1"), zoom("in"), zoom("out")];
+            document.show_screen_view(true);
+            let flow = [zoom("1"), zoom("in"), zoom("in"), zoom("out")];
+            document.show_screen_view(false);
+            let editor = document.editor().expect("a document");
+            editor.replace_selection("Typing", "Text");
+            editor.select_all();
+            document.apply_rules();
+            let size = || editor.format().character.font_size.to_pt();
+            let start = size();
+            run("font-bigger", None);
+            run("superscript", None);
+            let look = (size() - start, editor.format().character.baseline);
+            document.window().destroy();
+            (pages, flow, look)
+        });
+        match found {
+            Some((pages, flow, look)) => {
+                assert_eq!(pages, [1.0, geometry::zoom_in(1.0), 1.0]);
+                assert_eq!(flow, [1.0, 1.1, 1.2, 1.1]);
+                assert_eq!(look, (1.0, desk_model::Baseline::Superscript));
+            }
+            None => assert!(std::env::var_os("CI").is_none(), "no display in CI"),
+        }
+    }
+
     /// The actions of a menu and of its sections and submenus.
     fn actions_of(menu: &gio::MenuModel) -> Vec<String> {
         let mut found = Vec::new();
@@ -7400,6 +7532,33 @@ mod tests {
         let text = context_menu(&PAGES, &styles, false).menu;
         assert!(has(&text, "win.look-up-dictionary") && has(&text, "win.paragraph-style"));
         assert!(has(&text, "win.phonetic-guide"));
+        // The submenus of mockup 415 (PXV-43, FMT-05, FMT-06, FMT-10),
+        // which Search Commands finds too.
+        for action in [
+            "font-bigger",
+            "font-smaller",
+            "tighten-spacing",
+            "loosen-spacing",
+            "no-spacing",
+            "default-baseline",
+            "superscript",
+            "subscript",
+            "raise-baseline",
+            "lower-baseline",
+            "make-upper-case",
+            "rotate-to-horizontal",
+            "full-width",
+            "half-width",
+        ] {
+            let action = format!("win.{action}");
+            assert!(has(&text, &action), "{action}");
+            let mut found = Vec::new();
+            for menu in [format_menu(), edit_menu()] {
+                command_search::commands(&PAGES, menu.upcast_ref(), "", &mut found);
+            }
+            command_search::keyed(&PAGES, &mut found);
+            assert!(found.iter().any(|c| c.action == action), "{action}");
+        }
         // A link has Edit Link and Remove Link in the place of Add Link
         // (B-169 AC-13).
         let linked = context_menu(&PAGES, &styles, true).menu;

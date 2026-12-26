@@ -4350,6 +4350,51 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Run the text of a box or a shape from top to bottom (T148, S080) (#630)
+
+##### What this changes
+
+The Text tab of a text box and of a shape has Vertical Text, as its approved mockups draw it, in the three apps. Only a whole document of Desk Writer could have vertical text before.
+
+- The lines run from top to bottom and from the right to the left. Chinese, Japanese and Korean letters stand upright, and Latin letters lie on their side.
+- The cursor lies across the line, and the arrow keys go where they point. Clicks, the selection, the spelling marks, the invisible characters and a list item that is dragged follow the lines.
+- A text box of a sheet or a slide stands on its side when the switch goes on. From then on its width follows the text.
+- The columns share the height of the box, and linked boxes take the way of the first one.
+- ODF and Word keep it. LibreOffice shows the same in the files of the three apps.
+
+Phase C3 started while C2 waits for the Mac of the maker.
+
+##### Inventory rows and decisions
+
+- T148 and S080 go on: the keys of part 9 and the text of cells are still to come.
+- Four rows of the surveys of Pages, Numbers and Keynote now have the switch.
+- D-196, B-327 and B-328 are new.
+
+##### Decisions assumed
+
+D-196: what happens to the frame of a box when the switch goes on, that a thread takes the way of its first box, and that an object in the line stays upright. In a document of vertical text the switch shows on and cannot be changed. The command is only in the Text tab, as the mockups draw it, while Pages has it in the context menu too. No reading shows what iWork does with the frame, the thread and the objects in the line.
+
+##### How it was tested
+
+- A test sets it on a page, a sheet and a slide. It checks the frame, the cursor, clicks, keys, the selection, a list item, a link in a PDF, growing and undo.
+- Tests of the layout and of what is drawn cover a box, a rectangle, an oval, linked boxes, columns and an object in the line.
+- Tests save and open the files of the three apps and of Word. The ODF files are valid, and LibreOffice drew all four.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass. The scenario of the document controls failed once under load and passed alone.
+
+##### Risk of merging
+
+Low. The lines of other text are laid out and drawn as before.
+
+##### Left undone
+
+- The pictures of the alignment buttons for vertical lines stay in phase C3, for its part 9 (B-327).
+- Reading a vertical box from files of Pages, Numbers and Keynote moves from phase C3 to C6 (B-328).
+
+##### Records updated
+
+The inventory, the surveys, the backlog, the specification, the plan of the phase, the decisions and the two manuals.
+
 #### Suggest readings in the phonetic guide (T148) (#629)
 
 ##### What this changes

@@ -282,6 +282,8 @@ const MENU_PARTS: &[&str] = &[
     "edit_menu",
     "substitutions_menu",
     "transformations_menu",
+    "spacing_menu",
+    "baseline_menu",
     "spelling_menu",
     "writing_tools_menu",
     "actions_menu",

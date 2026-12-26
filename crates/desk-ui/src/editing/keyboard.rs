@@ -41,8 +41,24 @@ fn rtl_at(document: &desk_model::Document, spot: Spot) -> bool {
     })
 }
 
+/// The space that keeps two words on one line.
+pub(super) const NONBREAKING_SPACE: &str = "\u{a0}";
+
+/// Whether a key types it: Ctrl+Shift+Space, as in LibreOffice, for the
+/// Option-Space of macOS, since Alt+Space is the menu of the window in
+/// GNOME (TXT-08).
+pub(super) fn is_nonbreaking_space(key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
+    let held = modifiers & gtk::accelerator_get_default_mod_mask();
+    key == gdk::Key::space
+        && held == gdk::ModifierType::CONTROL_MASK | gdk::ModifierType::SHIFT_MASK
+}
+
 impl TextEditor {
     pub(super) fn handle_key(&self, key: gdk::Key, modifiers: gdk::ModifierType) -> bool {
+        if is_nonbreaking_space(key, modifiers) {
+            self.type_text(NONBREAKING_SPACE);
+            return true;
+        }
         // A sheet has no text of its own: with nothing selected the key is
         // for the window, so that Tab leaves the sheet.
         if self.is_spreadsheet() && self.story().is_none() {
@@ -177,6 +193,18 @@ impl TextEditor {
                 let by = if shift { -1 } else { 1 };
                 if !self.change_list_level(by, true) {
                     self.replace_selection("Typing", "\t");
+                }
+            }
+            // While text is written, Ctrl+[ and Ctrl+] change its indent as
+            // Cmd-[ and Cmd-] do in iWork. With an object selected they
+            // are Send Backward and Bring Forward, which are off here and
+            // leave the keys to the text (FMT-18).
+            gdk::Key::bracketleft | gdk::Key::bracketright
+                if control && !alt && !self.has_selected_objects() =>
+            {
+                let out = key == gdk::Key::bracketleft;
+                if !out || self.can_outdent() {
+                    self.indent(out);
                 }
             }
             gdk::Key::Insert if shift => self.paste(),

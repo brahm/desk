@@ -288,6 +288,24 @@ draws it:
 - AC-75. The files of the three apps keep it so that LibreOffice shows it too, and
   so do files of Word, for text in one column.
 
+The keys and the submenus of the text (FMT-05, FMT-06, FMT-10, FMT-18, TXT-08,
+PXV-43, NXVI-63), as mockup 415 draws them:
+
+- AC-76. The context menu of text has Font with Bigger and Smaller, Character
+  Spacing, Baseline and Transformations, and Never Hyphenate follows Look Up and
+  Phonetic Guide. Search Commands has every item too.
+- AC-77. Bigger and Smaller go by one point from the size that each part of the
+  selection has. Tighten, Loosen, Raise and Lower do so with the spacing and the
+  height. Superscript and Subscript go away when they are given again. In cells
+  Bigger and Smaller work, and the others are off.
+- AC-78. Ctrl+[ and Ctrl+] change the indent while text is written, and order the
+  objects while one is selected. Ctrl+Shift+Space types a nonbreaking space, in a
+  cell too. Ctrl+Alt+| justifies.
+- AC-79. Make Characters Full Width and Half Width change letters, digits, signs,
+  spaces and katakana. Each is off when the selection has nothing to change.
+  The same text stays selected, in each piece of the selection.
+- AC-80. In Screen View the keys of the zoom go through the sizes of Text Size.
+
 ## Out of this item
 
 - The rest of the text of a cell, which needs rich text there. B-324 (C4) has
@@ -297,8 +315,7 @@ draws it:
   B-326 (C4).
 - The pictures of the alignment buttons for vertical text are B-327 (C3), and
   vertical text of a box in files of iWork is B-328 (C6).
-- The indents of a list on the ruler and the keys of the indent buttons are
-  part 9.
+- Rotate to Horizontal shows off until vertical text has it, B-100 (X1).
 - A dial for the angle of a gradient: the mockups draw a field with two
   buttons.
 - The filled outline in files of Word is B-321 (C6).
@@ -309,8 +326,9 @@ draws it:
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
   to AC-39, AC-42 to AC-53 and AC-55 to AC-57 and AC-59 to AC-62
-  and AC-66 to AC-74, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
-- Tests of the model for AC-40 and AC-44, and of the names for AC-41.
+  and AC-66 to AC-74, AC-77 and AC-78, and on a page for AC-12, AC-17, AC-18 and AC-29 to AC-34.
+- Tests of the model for AC-40, AC-44 and AC-79, and of the names for AC-41.
+- Tests of the menus for AC-76, and of a window for AC-80.
 - Tests of the layout for AC-21, in an oval, and of the layout and the drawing
   for AC-71 and AC-72.
 - A test of the Styles page for AC-54, and of the dialog for AC-63 to AC-65.
@@ -328,5 +346,6 @@ for a selection with several values, D-184 for text typed over other text,
 D-185 for lists, D-186 for the ready styles and their names, D-192 for the
 quotes of the lists and for what reads as a phone number, D-193 for the
 language to check by and Never Correct, D-194 for the regions of a language,
-D-195 for the readings of the phonetic guide, and D-196 for the frame and the
-thread of a box with vertical text. A reading on the Mac settles them.
+D-195 for the readings of the phonetic guide, D-196 for the frame and the
+thread of a box with vertical text, and D-197 for how far each command of the
+letters goes. A reading on the Mac settles them.
