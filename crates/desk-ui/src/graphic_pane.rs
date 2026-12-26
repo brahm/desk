@@ -1069,4 +1069,60 @@ mod tests {
             assert!(fill_shown());
         });
     }
+
+    /// B-261, the survey of Pages (PS-0456 to PS-0458, PS-0483, PS-1413,
+    /// PS-1575, PS-1576): the title and its place, the caption, the opacity
+    /// and the reflection of each kind of object.
+    #[test]
+    fn b261_each_object_has_a_title_a_caption_and_its_effects() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_word_processing();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let held = editor.clone();
+            let pane = GraphicGroup::new(Rc::new(move || Some(held.clone())));
+            let picture = || {
+                let picture = crate::bullet_pictures::default_picture().unwrap();
+                editor.insert_picture_at(picture, None);
+            };
+            let kinds: [(&str, &dyn Fn()); 4] = [
+                ("shape", &|| editor.insert_shape(NewShape::Star)),
+                ("text box", &|| editor.insert_shape(NewShape::TextBox)),
+                ("line", &|| editor.insert_shape(NewShape::Line)),
+                ("image", &picture),
+            ];
+            for (kind, insert) in kinds {
+                insert();
+                // A new text box is typed in.
+                editor.leave_story(None);
+                let id = editor.document().objects().iter().last().unwrap().id;
+                editor.select_objects(vec![id]);
+                let now = || {
+                    let info = editor.object_info();
+                    pane.show(info.as_ref());
+                    info.unwrap().object
+                };
+                now();
+                assert!(!pane.title_position.is_visible(), "{kind}");
+                pane.title.set_active(true);
+                let captions = now().captions.unwrap();
+                assert!(captions.title.shown && !captions.title_below, "{kind}");
+                assert!(pane.title_position.is_visible(), "{kind}");
+                pane.title_position.set_selected(1);
+                assert!(now().captions.unwrap().title_below, "{kind}");
+                pane.caption.set_active(true);
+                assert!(now().captions.unwrap().caption.shown, "{kind}");
+                pane.title.set_active(false);
+                assert!(!now().captions.unwrap().title.shown, "{kind}");
+                assert!(!pane.title_position.is_visible(), "{kind}");
+                pane.opacity.slide(40.0);
+                assert_eq!(now().style.opacity, 40, "{kind}");
+                pane.reflection.set_active(true);
+                now();
+                pane.reflection_opacity.slide(70.0);
+                assert_eq!(now().style.reflection, Some(70), "{kind}");
+                pane.reflection.set_active(false);
+                assert_eq!(now().style.reflection, None, "{kind}");
+            }
+        });
+    }
 }

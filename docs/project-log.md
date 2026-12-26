@@ -4350,6 +4350,48 @@ paragraph, and objects on a second page.
 
 ### 2026-12-26
 
+#### Break the page with Ctrl+Return and test the panes of text (B-261) (#635)
+
+##### What this changes
+
+The survey of Pages called many controls of the text the same from reading their code, or from seeing them in the pane. Nineteen tests now move each of those controls and check what it changes, and 77 rows of the survey have a result from a test.
+
+- Ctrl+Return in the text of the body puts a page break, as Cmd-Return does in Pages. Desk Writer typed a plain paragraph. In a text box the key still leaves the text, and in a comment it still ends it.
+- The tests cover the lists, the drop cap, the fills of the letters, the ligatures and the shadow, the Fonts popover, the bookmarks and their suggestions, the notes, the table of contents, the page numbers of a section, the find bar, the comments and the tracked changes. The menu of the text is covered too.
+- The samples of the styles of a shape go six a page. A style just made could be on a page that did not come to sight, when the window drew slowly: the pages turned to it before it had been laid out. They now wait for that. An interface test fell in the CI of the pull request before this one at that place, and this is the likely cause.
+
+##### Inventory rows and decisions
+
+- W054 to W102, W148 and W150 were done already. Their rows of the survey say how they were checked.
+- D-055 settles Paste and Preserve Style (PS-3263): Desk has one command.
+- B-261 and B-133 stay open for the rows of the objects, the tables and the charts.
+
+##### Decisions assumed
+
+None. Ctrl+Return is no accelerator of the menu, as a text box and a comment have their own use for it.
+
+##### How it was tested
+
+- The nineteen tests, six of them on a page, a sheet and a slide.
+- The test of the key presses it in the body, with the main Enter and that of the number pad, and undoes it.
+- A test makes a style right after a frame of the window. Its page did not show before the correction.
+- The unit and widget tests of the workspace pass, and so do 40 random runs of each app.
+- The 13 interface tests, the walk through Desk Writer and its 60 scenarios pass on this change and the one before together.
+
+##### Risk of merging
+
+Low. The code of the apps changes in one key and in when the pages of the samples turn. The rest is tests and records.
+
+##### Left undone
+
+- Two differences found stay in phase W7, in B-127. The names in the lists of styles are plain text where Pages draws each in its style, and an empty table of contents does not say why it is empty.
+- Choosing a picture of a list or of a fill from a file is still checked from the code alone, as it opens the file dialog of the system.
+- The rows of the survey about objects are next, in phase C2.
+
+##### Records updated
+
+The survey of Pages, the backlog and both manuals. `records.py` writes the history and the project log from this text when it is merged.
+
 #### Turn on and off the commands of sheets and slides as iWork does (B-261) (#634)
 
 ##### What this changes

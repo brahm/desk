@@ -88,6 +88,35 @@ mod tests {
 
     use super::TextEditor;
 
+    /// B-261, the survey of Pages (PS-2537): the comments of the body, the
+    /// objects in its text and the tracking of its changes go with it.
+    #[test]
+    fn b261_what_goes_with_the_body_of_a_page_layout_document() {
+        crate::with_gtk(|| {
+            let editor = TextEditor::new(
+                &crate::view::DocumentView::new(),
+                Document::new_word_processing(),
+            );
+            editor.set_tracking(desk_model::Tracking::On);
+            editor.replace_selection("Typing", "Some text");
+            let picture = crate::bullet_pictures::default_picture().unwrap();
+            editor.insert_picture_in_line(picture);
+            let id = editor.document().objects().iter().last().unwrap().id;
+            let spot = |at| crate::text_nav::Spot::new(0, at);
+            let comment = editor.add_comment((spot(0), spot(4)), "Ana", "Why?");
+            assert!(comment.is_some());
+            editor.convert_to_page_layout();
+            let document = editor.document();
+            assert!(document.objects().get(id).is_none());
+            assert!(document.comments().get(comment.unwrap()).is_none());
+            assert_eq!(editor.tracking(), desk_model::Tracking::Off);
+            assert!(!editor.has_changes());
+            editor.undo();
+            assert_eq!(editor.tracking(), desk_model::Tracking::On);
+            assert!(editor.has_changes());
+        });
+    }
+
     #[test]
     fn w017_the_window_converts_to_page_layout_and_back() {
         crate::with_gtk(|| {
