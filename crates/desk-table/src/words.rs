@@ -87,15 +87,32 @@ pub struct Words {
     pub medium: &'static str,
     /// A full date, a long one with `{weekday}`.
     pub full: &'static str,
+    /// A month and its year, with `{alone}` a month of `months`.
+    pub month_year: &'static str,
+    /// The same with the short month.
+    pub mon_year: &'static str,
+    /// A day and its month.
+    pub day_month: &'static str,
+    /// The same with the short month.
+    pub day_mon: &'static str,
+    /// That with `{wd}`, the short day of the week.
+    pub weekday_day: &'static str,
+    /// A medium date with the short day of the week.
+    pub weekday_date: &'static str,
+    /// A time of twelve hours, with `{ap}` one of `day_periods`. `{h0}`
+    /// counts them from 0.
+    pub clock: &'static str,
+    /// What says that a time is before or after noon.
+    pub day_periods: [&'static str; 2],
     /// True and false, as cells show them, in capitals.
     pub true_word: &'static str,
     /// See `true_word`.
     pub false_word: &'static str,
     /// The plural form of a number: an index into the forms of the units.
     pub plural: fn(u64) -> usize,
-    /// The units of a duration, weeks, days, hours, minutes and seconds:
-    /// the abbreviation, and the word in each plural form.
-    pub units: [(&'static str, &'static [&'static str]); 5],
+    /// The units of a duration, from weeks to milliseconds: the
+    /// abbreviation, and the word in each plural form.
+    pub units: [(&'static str, &'static [&'static str]); 6],
     /// Whether the currency symbol goes after the amount, as "12,50 €".
     pub currency_after: bool,
     /// Whether a space parts the currency symbol from the amount.
@@ -341,6 +358,8 @@ mod tests {
                 let known = REGIONS.iter().any(|r| r.code == *code);
                 assert!(known, "{} {code}", words.code);
             }
+            assert!(words.clock.contains("{min}") && words.clock.contains("{ap}"));
+            assert_ne!(words.day_periods[0], words.day_periods[1], "{}", words.code);
             assert_ne!(words.true_word, words.false_word);
             assert_eq!(words.true_word, words.true_word.to_uppercase());
         }

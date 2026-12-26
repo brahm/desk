@@ -13,29 +13,17 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::Length;
 use desk_model::table::{
-    Border, BorderSet, CellFill, Condition, DateStyle, Format, LastCellTab, LineStyle, MAX_HEADERS,
-    MAX_INSET, Negative, Num, Operand, Rgba, Rule, RuleStyle, TimeStyle, VAlign,
+    Border, BorderSet, CellFill, Condition, LastCellTab, LineStyle, MAX_HEADERS, MAX_INSET, Num,
+    Operand, Rgba, Rule, RuleStyle, VAlign,
 };
 
 use std::sync::Arc;
 
+use crate::cell_format_pane::FormatRows;
 use crate::formatting::{EditorOf, from_gdk, labelled, to_gdk};
 use crate::i18n::{n_, tr, trc};
 use crate::preferences::Units;
 use crate::{rows, tab_stops};
-
-/// The data formats of the menu, in the order of iWork (TAB-28).
-pub(crate) const FORMATS: [&str; 9] = [
-    n_("Automatic"),
-    n_("Number"),
-    n_("Currency"),
-    n_("Percentage"),
-    n_("Date and Time"),
-    n_("Duration"),
-    n_("Fraction"),
-    n_("Scientific"),
-    n_("Text"),
-];
 
 /// The borders of the menu, after none.
 const BORDERS: [(BorderSet, &str); 7] = [
@@ -57,68 +45,6 @@ const CONDITIONS: [&str; 6] = [
     n_("Date Is Before Today"),
     n_("Cell Is Empty"),
 ];
-
-pub(crate) fn format_index(format: &Format) -> u32 {
-    match format {
-        Format::Automatic => 0,
-        Format::Number { .. } => 1,
-        Format::Currency { .. } => 2,
-        Format::Percent { .. } => 3,
-        Format::DateTime { .. } => 4,
-        Format::Duration { .. } => 5,
-        Format::Fraction { .. } => 6,
-        Format::Scientific { .. } => 7,
-        Format::Text => 8,
-        _ => 0,
-    }
-}
-
-fn format_decimals(format: &Format) -> Option<u8> {
-    match format {
-        Format::Number { decimals, .. } | Format::Percent { decimals, .. } => *decimals,
-        Format::Currency { decimals, .. } => Some(*decimals),
-        Format::Scientific { decimals } => Some(*decimals),
-        _ => None,
-    }
-}
-
-/// The format at an index of the menu, with decimals and separators.
-pub(crate) fn format_at(index: u32, decimals: Option<u8>, thousands: bool, symbol: &str) -> Format {
-    match index {
-        1 => Format::Number {
-            decimals,
-            thousands,
-            negative: Negative::Minus,
-        },
-        2 => Format::Currency {
-            symbol: symbol.to_owned(),
-            decimals: decimals.unwrap_or(2),
-            thousands,
-            negative: Negative::Minus,
-            accounting: false,
-        },
-        3 => Format::Percent {
-            decimals,
-            thousands,
-            negative: Negative::Minus,
-        },
-        4 => Format::DateTime {
-            date: DateStyle::default(),
-            time: TimeStyle::default(),
-        },
-        5 => Format::Duration {
-            style: Default::default(),
-        },
-        6 => Format::Fraction {
-            precision: desk_model::table::FractionPrecision::default(),
-        },
-        7 => Format::Scientific {
-            decimals: decimals.unwrap_or(2),
-        },
-        8 => Format::Text,
-        _ => Format::Automatic,
-    }
-}
 
 /// The least and the most height of a row and width of a column, in points.
 const LEAST_SIZE: f64 = 6.0;
@@ -214,15 +140,8 @@ pub struct TableGroups {
     width: rows::SpinRow,
     /// Resize Rows to Fit Cell Contents (PS-0522).
     grow: rows::SwitchRow,
-    format: rows::ComboRow,
-    /// The custom formats that the Data Format menu lists after the
-    /// others: those of the document, and the one of the cell when it is
-    /// not among them (PXV-18).
-    custom_formats: std::cell::RefCell<Vec<desk_model::table::CustomFormat>>,
-    /// Edit Custom Format, for a format of the document (PXV-18, TAB-31).
-    edit_format: gtk::Button,
-    decimals: rows::SpinRow,
-    thousands: rows::SwitchRow,
+    /// Data Format, of the Cell tab.
+    formats: Rc<FormatRows>,
     fill_on: rows::SwitchRow,
     fill: gtk::ColorDialogButton,
     wrap: rows::SwitchRow,
@@ -349,13 +268,7 @@ impl TableGroups {
             ],
         ));
 
-        let format = combo(n_("Data Format"), &FORMATS);
-        let edit_format = gtk::Button::builder()
-            .label(tr("Edit Custom Format…"))
-            .visible(false)
-            .build();
-        let decimals = spin(n_("Decimals"), 0.0, 10.0);
-        let thousands = switch(n_("Thousands Separator"));
+        let formats = FormatRows::new(editor.clone());
         let fill_on = switch(n_("Fill"));
         let fill = color_button();
         fill_on.add_suffix(&fill);
@@ -371,10 +284,6 @@ impl TableGroups {
         border_width.add_suffix(&border_color);
         let comment = rows::EntryRow::builder().title(tr("Comment")).build();
         let cell = rows::Group::builder().title(tr("Cell")).build();
-        cell.add(&format);
-        cell.add(&edit_format);
-        cell.add(&decimals);
-        cell.add(&thousands);
         cell.add(&fill_on);
         cell.add(&borders);
         cell.add(&border_width);
@@ -505,11 +414,7 @@ impl TableGroups {
             height,
             width,
             grow,
-            format,
-            custom_formats: std::cell::RefCell::new(Vec::new()),
-            edit_format,
-            decimals,
-            thousands,
+            formats,
             fill_on,
             fill,
             wrap,
@@ -531,10 +436,10 @@ impl TableGroups {
     }
 
     /// The groups: Table Styles, Table, Headers and Footer, Rows and Columns,
-    /// Appearance and Typing for the Table tab, Cell and Conditional
-    /// Highlighting for the Cell tab, and Alignment and Layout for the Text
+    /// Appearance and Typing for the Table tab, Data Format, Cell and
+    /// Conditional Highlighting for the Cell tab, and Alignment and Layout for the Text
     /// tab.
-    pub fn groups(&self) -> [&rows::Group; 10] {
+    pub fn groups(&self) -> [&rows::Group; 11] {
         [
             &self.styles,
             &self.table,
@@ -542,6 +447,7 @@ impl TableGroups {
             &self.rows_cols,
             &self.appearance,
             &self.typing,
+            self.formats.group(),
             &self.cell,
             &self.highlight,
             &self.text,
@@ -670,58 +576,6 @@ impl TableGroups {
                 };
             });
             self.last_tab.connect_selected_notify(move |_| f());
-        }
-        // The data format, its decimals and thousands.
-        let format = run(
-            self,
-            Box::new(|this, editor| {
-                // After the formats of iWork come the custom ones and
-                // Create Custom Format (PXV-18).
-                let at = this.format.selected();
-                if let Some(i) = at.checked_sub(FORMATS.len() as u32) {
-                    let custom = this.custom_formats.borrow().get(i as usize).cloned();
-                    match custom {
-                        Some(custom) => editor.set_cell_format(Format::Custom(custom)),
-                        None => {
-                            crate::custom_format::present(&*this.format, editor, None);
-                            this.show(editor);
-                        }
-                    }
-                    return;
-                }
-                let decimals = (this.format.selected() != 0 && this.decimals.value() >= 0.0)
-                    .then(|| this.decimals.value() as u8);
-                let symbol = editor.locale().currency.clone();
-                editor.set_cell_format(format_at(
-                    this.format.selected(),
-                    decimals,
-                    this.thousands.is_active(),
-                    &symbol,
-                ));
-            }),
-        );
-        {
-            let f = format.clone();
-            self.format.connect_selected_notify(move |_| f());
-        }
-        {
-            let f = format.clone();
-            self.decimals.connect_value_notify(move |_| f());
-        }
-        self.thousands.connect_active_notify(move |_| format());
-        {
-            let edit = run(
-                self,
-                Box::new(|this, editor| {
-                    let at = this.format.selected() as usize;
-                    if let Some(i) = at.checked_sub(FORMATS.len())
-                        && i < editor.custom_formats().len()
-                    {
-                        crate::custom_format::present(&*this.format, editor, Some(i));
-                    }
-                }),
-            );
-            self.edit_format.connect_clicked(move |_| edit());
         }
         // The fill of the cells.
         let fill = run(
@@ -908,42 +762,6 @@ impl TableGroups {
         *self.shown_styles.borrow_mut() = Some(shown);
     }
 
-    /// Shows the format of the cell in the Data Format menu, with the
-    /// custom formats after those of iWork, and Edit Custom Format for
-    /// one of the document (PXV-18).
-    fn show_format(&self, editor: &crate::editing::TextEditor, format: &Format) {
-        let mut custom = editor.custom_formats();
-        let saved = custom.len();
-        if let Format::Custom(c) = format
-            && !custom.contains(c)
-        {
-            custom.push(c.clone());
-        }
-        let items = (FORMATS.len() + custom.len() + 1) as u32;
-        let listed = self.format.model().map_or(0, |m| m.n_items());
-        if *self.custom_formats.borrow() != custom || listed != items {
-            let names: Vec<String> = FORMATS
-                .iter()
-                .map(|f| tr(f))
-                .chain(custom.iter().map(|c| c.name.clone()))
-                .chain(std::iter::once(tr("Create Custom Format…")))
-                .collect();
-            let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            self.format.set_model(Some(&gtk::StringList::new(&names)));
-            *self.custom_formats.borrow_mut() = custom.clone();
-        }
-        let position = match format {
-            Format::Custom(c) => custom.iter().position(|f| f == c),
-            _ => None,
-        };
-        self.format.set_selected(match position {
-            Some(i) => FORMATS.len() as u32 + i as u32,
-            None => format_index(format),
-        });
-        self.edit_format
-            .set_visible(position.is_some_and(|i| i < saved));
-    }
-
     /// Shows the selected table and cells.
     pub fn show(&self, editor: &crate::editing::TextEditor) {
         let Some((table, area)) = editor.table_shown(true) else {
@@ -1030,27 +848,7 @@ impl TableGroups {
         }
         set_switch(&self.grow, !table.options.fixed_rows);
         let cell = table.cell(area.row, area.col);
-        self.show_format(editor, &cell.format);
-        set_spin(
-            &self.decimals,
-            f64::from(format_decimals(&cell.format).unwrap_or(0)),
-        );
-        self.decimals
-            .set_sensitive(matches!(format_index(&cell.format), 1 | 2 | 3 | 7));
-        let thousands = matches!(
-            cell.format,
-            Format::Number {
-                thousands: true,
-                ..
-            } | Format::Currency {
-                thousands: true,
-                ..
-            } | Format::Percent {
-                thousands: true,
-                ..
-            }
-        );
-        set_switch(&self.thousands, thousands);
+        self.formats.show(editor);
         let style = &cell.style;
         set_switch(&self.fill_on, style.fill.is_some());
         if let Some(CellFill::Color(c)) = &style.fill {
@@ -1099,6 +897,7 @@ impl TableGroups {
         self.inset.set_different(inset.is_none());
         // The cells' tabs say nothing while the whole table is selected.
         let cells = editor.shown_cells().is_some();
+        self.formats.group().set_sensitive(cells && editable);
         self.cell.set_sensitive(cells);
         self.highlight.set_sensitive(cells);
         self.updating.set(false);
@@ -1108,13 +907,6 @@ impl TableGroups {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn tab_28_every_format_of_the_menu_comes_back_to_its_place() {
-        for i in 0..FORMATS.len() as u32 {
-            assert_eq!(format_index(&format_at(i, Some(2), true, "R$")), i);
-        }
-    }
 
     #[test]
     fn t140_t133_cells_with_different_values_say_so() {

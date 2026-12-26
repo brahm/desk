@@ -386,26 +386,26 @@ NS-0352	Format: Table	Row & Column Size: Height and Width fields, each with Fit	
 NS-1746	Format: Table	Table Direction: two buttons, left to right and right to left	-	In	NGNM-08 NXVI-13 T071	added	C4	Table tab > Right to Left; Search Commands > Reverse Table Direction	moved	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 NS-0353	Format: Table	A pivot table: no menus of headers and footer, the counts of rows and columns are read only	-	In	NXVI-42 T101	added	T3	-	planned	rule	-	-
 NS-0354	Format: Cell	Data Format menu: Automatic	-	In	NCEL-12 NCEL-13 T084	mapped	C4	Format pane > Cell > Data Format > Format shows Number on a new cell	differs	screen	B-137	A new cell of Numbers is Automatic; the menu of Desk lists Automatic, Number, Currency, Percentage, Checkbox, Date and Time, Duration, Fraction, Scientific, Text and More Formats, and did not open in this pass
-NS-0355	Format: Cell	Data Format menu: Number, Currency, Percentage	-	In	NCEL-14 T084	mapped	C4	In the Format menu of the Cell tab, which changes nothing yet	planned	rule	-	-
-NS-0356	Format: Cell	Data Format menu: Fraction, Scientific, Text	-	In	NCEL-15 NCEL-16 NCEL-17 T084	mapped	C4	In the Format menu of the Cell tab, which changes nothing yet	planned	rule	-	-
-NS-0357	Format: Cell	Data Format menu: Numeral System	-	In	NCEL-16 T085	mapped	C4	-	planned	rule	-	The menu of Desk has no Numeral System
-NS-0358	Format: Cell	Data Format menu: Date & Time, Duration	-	In	NCEL-15 T084	mapped	C4	In the Format menu of the Cell tab, which changes nothing yet	planned	rule	-	-
+NS-0355	Format: Cell	Data Format menu: Number, Currency, Percentage	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
+NS-0356	Format: Cell	Data Format menu: Fraction, Scientific, Text	-	In	NCEL-15 NCEL-16 NCEL-17 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
+NS-0357	Format: Cell	Data Format menu: Numeral System	-	In	NCEL-16 T085	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
+NS-0358	Format: Cell	Data Format menu: Date & Time, Duration	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 NS-0359	Format: Cell	Data Format menu: Checkbox, Slider, Stepper, Pop-Up Menu	-	In	NCEL-18 T088	mapped	C4	The Format menu has Checkbox alone	planned	rule	-	-
 NS-0360	Format: Cell	Data Format menu: Star Rating	-	In	NXVI-24 T089	added	C4	-	planned	rule	-	-
 NS-0361	Format: Cell	Data Format menu: Create Custom Format…	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	More Formats, in the Format menu of the Cell tab	planned	rule	-	-
-NS-0362	Format: Cell	Number: Decimals field (Auto) with arrows	-	In	NCEL-14 T084	mapped	C4	Format pane > Cell > Decimals (− and +), which changes nothing yet	planned	rule	-	-
-NS-0363	Format: Cell	Number: menu of negatives (-100, 100 in red, (100), (100) in red)	-	In	NCEL-14 T084	mapped	C4	-	planned	rule	-	-
-NS-0364	Format: Cell	Number: Thousands Separator checkbox	-	In	NCEL-14 T084	mapped	C4	-	planned	rule	-	-
-NS-0365	Format: Cell	Currency: Decimals, negatives, Thousands Separator, Accounting Style	-	In	NCEL-14 T084	mapped	C4	-	planned	rule	-	-
-NS-0366	Format: Cell	Currency: Currency menu with 37 currencies	-	In	NCEL-14 T087	differs	C4	-	planned	rule	B-141	NCEL-14 has the full list of currencies as a preference; 16.0 lists 37 currencies in the menu and has no such preference
-NS-0367	Format: Cell	Percentage: Decimals, negatives, Thousands Separator	-	In	NCEL-14 T084	mapped	C4	-	planned	rule	-	-
-NS-0368	Format: Cell	Fraction: Accuracy menu (up to 1, 2 or 3 digits, halves, quarters, eighths, sixteenths, tenths, hundredths)	-	In	NCEL-15 T084	mapped	C4	-	planned	rule	-	-
-NS-0369	Format: Cell	Numeral System: Base, Places, negatives as Minus Sign or Two's Complement	-	In	NCEL-16 T085	mapped	C4	-	planned	rule	-	-
-NS-0370	Format: Cell	Scientific: Decimals	-	In	NCEL-16 T084	mapped	C4	-	planned	rule	-	-
-NS-0371	Format: Cell	Text: the note that all the content of the cell is kept as text	-	In	NCEL-17 T084	mapped	C4	-	planned	rule	-	-
-NS-0372	Format: Cell	Date & Time: Date menu (None and 21 formats) and Time menu (None and 5 formats)	-	In	NCEL-15 T084	mapped	C4	-	planned	rule	-	-
-NS-0373	Format: Cell	Duration: Automatic Units or Custom Units	-	In	NCEL-15 T084	differs	C4	-	planned	rule	B-141	NCEL-15 has the slider of units alone; 16.0 adds Automatic Units
-NS-0374	Format: Cell	Duration: the six units to drag (wk, day, hr, min, sec, ms) and the Style menu (0, 0w, 0 weeks)	-	In	NCEL-15 T084	mapped	C4	-	planned	rule	-	-
+NS-0362	Format: Cell	Number: Decimals field (Auto) with arrows	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Decimals, which starts at Auto	same	test	-	B-122-cell-formats AC-2
+NS-0363	Format: Cell	Number: menu of negatives (-100, 100 in red, (100), (100) in red)	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Negative Numbers	same	test	-	B-122-cell-formats AC-3
+NS-0364	Format: Cell	Number: Thousands Separator checkbox	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Thousands Separator	same	test	-	B-122-cell-formats AC-3
+NS-0365	Format: Cell	Currency: Decimals, negatives, Thousands Separator, Accounting Style	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Decimals, Negative Numbers, Thousands Separator and Accounting Style	same	test	-	B-122-cell-formats AC-4 (D-221)
+NS-0366	Format: Cell	Currency: Currency menu with 37 currencies	-	In	NCEL-14 T087	differs	C4	Cell tab > Data Format > Currency, with a search	same	test	-	B-122-cell-formats AC-4 (D-221): the 37 currencies of iWork and the other ones in use
+NS-0367	Format: Cell	Percentage: Decimals, negatives, Thousands Separator	-	In	NCEL-14 T084	mapped	C4	Cell tab > Data Format > Decimals, Negative Numbers and Thousands Separator	same	test	-	B-122-cell-formats AC-2 and AC-3
+NS-0368	Format: Cell	Fraction: Accuracy menu (up to 1, 2 or 3 digits, halves, quarters, eighths, sixteenths, tenths, hundredths)	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format > Accuracy	same	test	-	B-122-cell-formats AC-5
+NS-0369	Format: Cell	Numeral System: Base, Places, negatives as Minus Sign or Two's Complement	-	In	NCEL-16 T085	mapped	C4	Cell tab > Data Format > Base, Places and Negative Numbers	same	test	-	B-122-cell-formats AC-6
+NS-0370	Format: Cell	Scientific: Decimals	-	In	NCEL-16 T084	mapped	C4	Cell tab > Data Format > Decimals	same	test	-	B-122-cell-formats AC-2
+NS-0371	Format: Cell	Text: the note that all the content of the cell is kept as text	-	In	NCEL-17 T084	mapped	C4	Cell tab > Data Format, a sentence that says the content is kept as typed	same	test	-	B-122-cell-formats AC-1
+NS-0372	Format: Cell	Date & Time: Date menu (None and 21 formats) and Time menu (None and 5 formats)	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format > Date and Time	same	test	-	B-122-cell-formats AC-7 (D-221)
+NS-0373	Format: Cell	Duration: Automatic Units or Custom Units	-	In	NCEL-15 T084	differs	C4	Cell tab > Data Format > Units	same	test	-	B-122-cell-formats AC-8 (D-221)
+NS-0374	Format: Cell	Duration: the six units to drag (wk, day, hr, min, sec, ms) and the Style menu (0, 0w, 0 weeks)	-	In	NCEL-15 T084	mapped	C4	Cell tab > Data Format > Units, Largest Unit, Smallest Unit and Style	same	test	-	B-122-cell-formats AC-8 (D-221): two lists name the range, as mockup 505 draws (D-205)
 NS-0375	Format: Cell	Checkbox and Star Rating: no options	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	-	planned	rule	-	-
 NS-0376	Format: Cell	Slider and Stepper: Minimum, Maximum, Increment, Format menu, Decimals, negatives, Thousands Separator	-	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	NCEL-18 has the position of the slider, at the right or below, kept from Numbers '09 (D-002); 16.0 has no such option
 NS-0377	Format: Cell	Pop-Up Menu: the list of items with + and −, and Start with First Item or Start with Blank	-	In	NCEL-18 T088	differs	C4	-	planned	rule	B-141	NCEL-18 has the editable list alone; 16.0 adds the choice of the first item or a blank
@@ -1356,7 +1356,7 @@ NS-1282	Guide: tables	Autofill cells	-	In	NCEL-04 T078	mapped	C4	On the page, ar
 NS-1283	Guide: tables	Use Magic Fill	-	Out	T077	-	-	-	out	rule	-	-
 NS-1284	Guide: tables	Copy, move, or delete cell content	-	In	NCEL-10 NCEL-01 T079 T080 T053	mapped	C4	-	planned	rule	-	Cells dragged outside the table make a new table (T053)
 NS-1285	Guide: tables	Create a snapshot of a table	-	In	NXVI-43 T102	added	T3	-	planned	rule	-	-
-NS-1286	Guide: tables	Format dates, currency, and more	-	In	NCEL-12 NCEL-14 NCEL-15 T084	mapped	C4	-	planned	rule	-	-
+NS-1286	Guide: tables	Format dates, currency, and more	-	In	NCEL-12 NCEL-14 NCEL-15 T084	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1 to AC-10
 NS-1287	Guide: tables	Create a custom cell format	-	In	NCEL-19 NCEL-20 NCEL-21 T086	mapped	C4	-	planned	rule	-	-
 NS-1288	Guide: tables	Add checkboxes and other controls to cells	-	In	NCEL-18 NXVI-24 T088 T089	added	C4	-	planned	rule	-	-
 NS-1289	Guide: tables	Format tables for bidirectional text	-	In	NGNM-08 NXVI-13 T071	added	C4	Table direction, and the direction of the text of a cell in the Text tab	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
@@ -1760,7 +1760,7 @@ NS-1679	Only in Numbers '09	Table > Split into Rows, Split into Columns: the cel
 NS-1680	Only in Numbers '09	Preferences > General > Editing: Automatically move objects when tables resize, on at first	-	In	NTAB-15 T072	mapped	C4	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)
 NS-1681	Only in Numbers '09	Table inspector > Table Options: Return key moves to next cell, for each table, on at first	-	In	NTAB-14 NTAB-06 T075	mapped	C4	-	planned	rule	-	In Numbers 16.0 Return always goes to the cell below; in '09 it is a checkbox of the table and not a preference
 NS-1682	Only in Numbers '09	Preferences > General > Formulas: Show warnings when formulas reference empty cells, off at first	-	In	NFOR-08 T110	mapped	T2	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)
-NS-1683	Only in Numbers '09	Preferences > General > Currencies: Show complete list of currencies in Cells inspector	-	In	NCEL-14 T087	mapped	C4	-	planned	rule	-	Numbers 16.0 lists 37 currencies in the menu and has no such preference
+NS-1683	Only in Numbers '09	Preferences > General > Currencies: Show complete list of currencies in Cells inspector	-	In	NCEL-14 T087	mapped	C4	Cell tab > Data Format > Currency, which always has the complete list	moved	test	-	B-122-cell-formats AC-4 (D-221)
 NS-1684	Only in Numbers '09	Preferences > General > Saving: Back up previous version when saving; Include preview in document by default; Save new documents as packages	-	In	NDOC-10 NDOC-07 T022 T024	mapped	C1	Every save keeps the version before it, and the file has its preview; there is no switch	by decision	test	-	Numbers 16.0 has none of the three switches: it saves by itself and keeps versions, as Desk does (NDOC-10). An ODF file is always one file (D-005)
 NS-1685	Only in Numbers '09	View > Show Formula List: a pane under the sheet with Find & Replace… and the columns Location, Results and Formula, by sheet, table and cell	Option-Cmd-F	In	NFOR-14 T111	mapped	T2	Main Menu > View > Formula List (Ctrl+Shift+F)	same	presence	B-143	Not in Numbers 16.0; the list of Desk opens, still with no formulas to show
 NS-1686	Only in Numbers '09	Find & Replace: In (Entire Document, Current Sheet Only, Formulas Only), Match case, Whole words, Repeat search; opened from the Formula List it starts at Formulas Only	-	In	NFOR-15 NOBJ-08 T112	mapped	T2	-	planned	rule	-	Not in Numbers 16.0; read in Numbers '09 on the Lion VM and kept (D-002)

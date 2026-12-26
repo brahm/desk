@@ -431,7 +431,7 @@ KS-0394	Format: table	Table: Gridlines, five buttons	-	In	KTAB-06 S123	mapped	C4
 KS-0395	Format: table	Table: Alternating Row Color	-	In	KTAB-06 S123	mapped	C4	-	planned	rule	-	-
 KS-0396	Format: table	Table: Row & Column Size, with Height, Width and Fit	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Row Height and Column Width, each with Fit	same	test	-	B-122-rows-columns-bars AC-14
 KS-0397	Format: table	Table: Resize rows to fit cell contents	-	In	KTAB-06 S123	mapped	C4	Table tab > Rows and Columns > Resize Rows to Fit Cell Contents	same	test	-	B-122-rows-columns-bars AC-15 (D-216)
-KS-0398	Format: table	Cell: Data Format, with Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration and Create Custom Format…	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	-
+KS-0398	Format: table	Cell: Data Format, with Automatic, Number, Currency, Percentage, Fraction, Numeral System, Scientific, Text, Date & Time, Duration and Create Custom Format…	-	In	KTAB-09 S125	mapped	C4	Cell tab > Data Format	same	test	-	B-122-cell-formats AC-1
 KS-0399	Format: table	Cell: none of the control formats of Numbers (checkbox, star rating, slider, stepper, pop-up menu)	-	In	KTAB-09 S125	mapped	C4	-	planned	rule	-	As the matrix says for Keynote '09
 KS-0400	Format: table	Cell: Fill	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-
 KS-0401	Format: table	Cell: Border, with nine positions, Border Styles, a stroke, a colour and a width	-	In	KTAB-06 S125	mapped	C4	-	planned	rule	-	-

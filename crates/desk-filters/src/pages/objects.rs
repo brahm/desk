@@ -1089,18 +1089,18 @@ fn cell_format(format: &iwork::CellFormat) -> desk_model::table::Format {
                 "JPY" => "¥".to_owned(),
                 code => code.to_owned(),
             },
-            decimals: n.decimals.unwrap_or(2).min(10),
+            decimals: n.decimals.map(|d| d.min(30)),
             thousands: n.thousands,
             negative: negative(n),
             accounting: n.accounting,
         },
         iwork::CellFormat::Percent(n) => Format::Percent {
-            decimals: n.decimals.map(|d| d.min(10)),
+            decimals: n.decimals.map(|d| d.min(30)),
             thousands: n.thousands,
             negative: negative(n),
         },
         iwork::CellFormat::Scientific(n) => Format::Scientific {
-            decimals: n.decimals.unwrap_or(2).min(10),
+            decimals: n.decimals.map(|d| d.min(30)),
         },
         iwork::CellFormat::Text => Format::Text,
         // The pattern of a date of Pages '09, as `dd/MM/yy HH:mm`, is in
@@ -1112,6 +1112,7 @@ fn cell_format(format: &iwork::CellFormat) -> desk_model::table::Format {
             } else {
                 DurationStyle::Compact
             },
+            units: duration_units(pattern),
         },
         iwork::CellFormat::Base(n) => Format::Base {
             base: n.base.filter(|b| (2..=36).contains(b)).unwrap_or(10),
@@ -1120,6 +1121,29 @@ fn cell_format(format: &iwork::CellFormat) -> desk_model::table::Format {
         },
         iwork::CellFormat::Custom(n) => custom(n.name.as_deref().unwrap_or(&n.pattern), &n.pattern),
     }
+}
+
+/// The units of a pattern of durations of Pages '09, such as
+/// `hhh mmm sss`: the first and the last one named.
+fn duration_units(
+    pattern: &str,
+) -> Option<(
+    desk_model::table::DurationUnit,
+    desk_model::table::DurationUnit,
+)> {
+    use desk_model::table::DurationUnit;
+    let mut units = pattern.chars().filter_map(|c| match c {
+        'w' => Some(DurationUnit::Weeks),
+        'd' => Some(DurationUnit::Days),
+        'h' => Some(DurationUnit::Hours),
+        'm' => Some(DurationUnit::Minutes),
+        's' => Some(DurationUnit::Seconds),
+        'f' | 'S' => Some(DurationUnit::Milliseconds),
+        _ => None,
+    });
+    let first = units.next()?;
+    let last = units.next_back().unwrap_or(first);
+    Some((first.min(last), first.max(last)))
 }
 
 /// A rule of conditional formatting of Pages '09 as one of tables

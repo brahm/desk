@@ -1867,10 +1867,56 @@ fn tab_04_14_21_28_the_tables_of_pages_09_keep_their_styles_formats_and_rules() 
     assert!(
         matches!(&formats.cell(1, 0).format, Format::Custom(c) if &*c.pattern == "dd/MM/yy HH:mm")
     );
-    assert!(matches!(formats.cell(1, 1).format, Format::Duration { .. }));
+    use desk_model::table::DurationUnit;
+    let units = |format: &Format| match format {
+        Format::Duration { units, .. } => *units,
+        other => panic!("{other:?}"),
+    };
+    let all = Some((DurationUnit::Hours, DurationUnit::Seconds));
+    assert_eq!(units(&formats.cell(1, 1).format), all, "hhh mmm sss");
+    // A cell with a format of its own.
+    let made = |kind: u32, property: &str, cell: &str| {
+        let style = format!(
+            r#"<sf:cell-style sfa:ID="cs"><sf:property-map><sf:SFTCellStylePropertyFormatType><sf:number sfa:number="{kind}" sfa:type="i"/></sf:SFTCellStylePropertyFormatType>{property}</sf:property-map></sf:cell-style>"#
+        );
+        let table = format!(
+            r#"<sl:drawables><sl:page-group sl:page="1"><sf:tabular-info><sf:tabular-model><sf:grid><sf:columns><sf:grid-column/></sf:columns><sf:rows><sf:grid-row/></sf:rows><sf:datasource>{cell}</sf:datasource></sf:grid></sf:tabular-model></sf:tabular-info></sl:page-group></sl:drawables>"#
+        );
+        let source = index(&format!("{STYLES}{style}"), &anon(), BODY).replace(
+            "<sf:text-storage sf:kind=\"body\"",
+            &format!("{table}<sf:text-storage sf:kind=\"body\""),
+        );
+        let document = read_pages(source.as_bytes()).unwrap();
+        let mut objects = document.objects().iter();
+        let format = objects.find_map(|object| match &object.kind {
+            ObjectKind::Table(table) => Some(table.cell(0, 0).format.clone()),
+            _ => None,
+        });
+        format.expect("a table")
+    };
+    let minutes = made(
+        268,
+        r#"<sf:SFTCellStylePropertyDurationFormat><sf:duration-format sf:fmt="mmm"/></sf:SFTCellStylePropertyDurationFormat>"#,
+        r#"<sf:du sf:du="90" sf:s="cs"/>"#,
+    );
+    let minute = DurationUnit::Minutes;
+    assert_eq!(units(&minutes), Some((minute, minute)));
+    // Pages writes 65534 decimals for as many as the number has.
+    for (written, decimals) in [("65534", None), ("2", Some(2))] {
+        let number = format!(
+            r#"<sf:SFTCellStylePropertyNumberFormat><sf:number-format sf:format-decimal-places="{written}" sf:format-currency-code="EUR"/></sf:SFTCellStylePropertyNumberFormat>"#
+        );
+        let cell = r#"<sf:n sf:v="1234.5" sf:s="cs"/>"#;
+        let currency = made(257, &number, cell);
+        assert!(
+            matches!(&currency, Format::Currency { symbol, decimals: d, .. } if symbol == "€" && *d == decimals),
+            "{currency:?}"
+        );
+        assert_eq!(made(259, &number, cell), Format::Scientific { decimals });
+    }
     assert_eq!(
         formats.cell(2, 1).format,
-        Format::Scientific { decimals: 2 }
+        Format::Scientific { decimals: Some(2) }
     );
     assert_eq!(formats.cell(2, 2).format, Format::Text);
     // The rule of conditional formatting: italic when not 50.

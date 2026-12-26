@@ -17,7 +17,7 @@ use crate::editing::TextEditor;
 use crate::i18n::{n_, tr};
 
 /// The kinds of the sheet.
-const KINDS: [&str; 3] = [n_("Number"), n_("Date and Time"), n_("Text")];
+const KINDS: [&str; 3] = [n_("Number"), n_("Date & Time"), n_("Text")];
 
 /// The pattern that a new format of each kind starts with.
 const STARTS: [&str; 3] = ["#,##0.00", "dd/MM/yyyy", "@"];
