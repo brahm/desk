@@ -12,7 +12,7 @@ use crate::model::{
     AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW, DataSetName,
     ErrorBars, ErrorDirection, LabelPosition, LeaderLines, Lighting, NumberStyle, PointPlace,
     PointValue, RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace,
-    TrendKind, ValueAxis, ValueLabels, darker, lighter,
+    TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 use crate::stats;
 
@@ -559,6 +559,9 @@ struct Ctx<'a> {
     /// interactive chart span, so that they stay as it steps (W141); the
     /// chart itself otherwise.
     full: &'a Chart,
+    /// The categories of `full` that `chart` has, when it is a sample of a
+    /// large one (T119).
+    kept: Option<Vec<usize>>,
     measure: Measure<'a>,
     size: f32,
     locale: &'a Locale,
@@ -884,9 +887,12 @@ pub fn draw(
         }
         one
     });
+    let kept = chart.sample();
+    let one = one.or_else(|| kept.as_ref().map(|kept| chart.with_categories(kept)));
     let mut cx = Ctx {
         chart: one.as_ref().unwrap_or(chart),
         full: chart,
+        kept,
         measure,
         size,
         locale,
@@ -942,12 +948,14 @@ pub fn draw(
         legend(&mut cx, x, x + w, y);
     }
     // The category of a part is that of the whole chart.
-    if let Some(c) = shown {
-        for hit in &mut cx.out.hits {
-            if hit.category.is_some() {
-                hit.category = Some(c);
-            }
-        }
+    for category in cx
+        .out
+        .hits
+        .iter_mut()
+        .filter_map(|hit| hit.category.as_mut())
+    {
+        let whole = cx.kept.as_ref().and_then(|kept| kept.get(*category));
+        *category = shown.or(whole.copied()).unwrap_or(*category);
     }
     cx.out
 }
@@ -1856,6 +1864,19 @@ fn label_step(cx: &Ctx<'_>, texts: &[String], angle: i16, side: Side, apart: f32
     }
 }
 
+/// Where a category of a large chart goes among those that are kept of it, or
+/// between two of them.
+pub(crate) fn place_among(kept: &[usize], category: f64) -> f64 {
+    let after = kept.partition_point(|c| (*c as f64) < category);
+    let at = |i: usize| kept.get(i).map(|c| *c as f64);
+    let before = after.checked_sub(1).and_then(|i| Some((i as f64, at(i)?)));
+    match (before, at(after)) {
+        (Some((i, from)), Some(to)) => i + (category - from) / (to - from),
+        (Some((i, from)), None) => i + (category - from).min(0.5),
+        (None, _) => 0.0,
+    }
+}
+
 #[allow(clippy::too_many_lines)]
 fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let chart = cx.chart;
@@ -1873,6 +1894,13 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let zero = !matches!(chart.kind, ChartKind::Line) || chart.value_axis.min.is_none();
     // The axes span the values of every data set (W141).
     let all = series_values(cx.full);
+    // What is computed from the values of a large chart is of all of them.
+    let kept = cx.kept.clone();
+    let (whole, whole_values) = if kept.is_some() {
+        (cx.full, &all)
+    } else {
+        (chart, &values)
+    };
     let (lo, hi) = axis_extent(cx.full, &all, |s| !on_y2(s));
     let r1 = value_range(&chart.value_axis, lo, hi, zero);
     let r2 = two_axes.then(|| {
@@ -2184,7 +2212,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let every = if ca.fit {
         label_step(cx, &cat_labels, ca.label_angle, cat_side, cat_w)
     } else {
-        usize::from(ca.every.max(1))
+        // An interval counts the categories of the whole chart.
+        (usize::from(ca.every) * nc / whole.category_count().max(1)).max(1)
     };
     #[allow(clippy::needless_range_loop)]
     for c in 0..nc {
@@ -2281,6 +2310,33 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             .copied()
             .find(|s| values[*s][c].is_some_and(|v| (v < 0.0) == negative && v != 0.0))
     };
+    // A trendline over the categories, numbered from 1.
+    let category_trend =
+        |cx: &mut Ctx<'_>, s: usize, trend: &Trendline, style: &SeriesStyle, r: &Range| {
+            let pts = (1..)
+                .zip(&whole_values[s])
+                .filter_map(|(x, v)| Some((f64::from(x), (*v)?)));
+            let (xs, ys): (Vec<f64>, Vec<f64>) = pts.unzip();
+            trendline(
+                cx,
+                ChartPart::Series(s),
+                trend,
+                style,
+                &xs,
+                &ys,
+                &|x: f64, y: f64| {
+                    let c = kept
+                        .as_ref()
+                        .map_or(x - 1.0, |kept| place_among(kept, x - 1.0));
+                    let along = cat_w * (c as f32 + 0.5);
+                    if horizontal {
+                        (pos(r, y), y0 + along)
+                    } else {
+                        (x0 + along, pos(r, y))
+                    }
+                },
+            );
+        };
     let mut labels: Vec<Label> = Vec::new();
     // The value labels of stacks as parts of a whole.
     let parts_of_whole = stacked && chart.value_axis.scale == Scale::Percent;
@@ -2311,7 +2367,11 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             };
             let opacity = f32::from(style.opacity) / 100.0;
             let errors = shown_errors(chart, &style).map_or(Vec::new(), |errors| {
-                stats::error_lengths(&errors.amount, &values[s])
+                let of_all = stats::error_lengths(&errors.amount, &whole_values[s]);
+                match &kept {
+                    Some(kept) => kept.iter().map(|c| of_all[*c]).collect(),
+                    None => of_all,
+                }
             });
             match pass {
                 SeriesKind::Column => {
@@ -2577,34 +2637,11 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                             }
                         }
                     }
-                    // Trendlines over categories, numbered from 1.
                     if let Some(trend) = &style.trend
                         && chart.kind.has_trendlines()
                         && !chart.three_d
                     {
-                        let xs: Vec<f64> = pts.iter().map(|(c, _)| *c as f64 + 1.0).collect();
-                        let ys: Vec<f64> = pts.iter().map(|(_, v)| *v).collect();
-                        trendline(
-                            cx,
-                            ChartPart::Series(s),
-                            trend,
-                            &style,
-                            &xs,
-                            &ys,
-                            &|x: f64, y: f64| {
-                                let c = x - 1.0;
-                                let p = if horizontal {
-                                    y0 + cat_w * (c as f32 + 0.5)
-                                } else {
-                                    x0 + cat_w * (c as f32 + 0.5)
-                                };
-                                if horizontal {
-                                    (pos(r, y), p)
-                                } else {
-                                    (p, pos(r, y))
-                                }
-                            },
-                        );
+                        category_trend(cx, s, trend, &style, r);
                     }
                 }
             }
@@ -2613,32 +2650,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 && chart.kind.has_trendlines()
                 && !chart.three_d
             {
-                let pts: Vec<(usize, f64)> = (0..nc)
-                    .filter_map(|c| values[s][c].map(|v| (c, v)))
-                    .collect();
-                let xs: Vec<f64> = pts.iter().map(|(c, _)| *c as f64 + 1.0).collect();
-                let ys: Vec<f64> = pts.iter().map(|(_, v)| *v).collect();
-                trendline(
-                    cx,
-                    ChartPart::Series(s),
-                    trend,
-                    &style,
-                    &xs,
-                    &ys,
-                    &|x: f64, y: f64| {
-                        let c = x - 1.0;
-                        let p = if horizontal {
-                            y0 + cat_w * (c as f32 + 0.5)
-                        } else {
-                            x0 + cat_w * (c as f32 + 0.5)
-                        };
-                        if horizontal {
-                            (pos(r, y), p)
-                        } else {
-                            (p, pos(r, y))
-                        }
-                    },
-                );
+                category_trend(cx, s, trend, &style, r);
             }
         }
     }
@@ -2650,7 +2662,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         (r2.as_ref(), &chart.value_axis2, true),
     ] {
         let Some(r) = r else { continue };
-        let shown = shown_values(chart, &values, |s| on_y2(s) == on);
+        let shown = shown_values(whole, whole_values, |s| on_y2(s) == on);
         reference_lines(cx, ChartPart::ValueAxis, axis, r, &shown, right, &|v| {
             let p = pos(r, v);
             if horizontal {
@@ -2872,7 +2884,7 @@ fn error_bar(
 fn trendline(
     cx: &mut Ctx<'_>,
     part: ChartPart,
-    trend: &crate::model::Trendline,
+    trend: &Trendline,
     style: &SeriesStyle,
     xs: &[f64],
     ys: &[f64],
