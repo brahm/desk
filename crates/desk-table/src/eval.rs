@@ -109,9 +109,15 @@ const MAX_DOCUMENT_WORK: u64 = 1 << 28;
 /// while it is laid out, apart from the work of its formulas.
 const MAX_RULE_WORK: u64 = 1 << 27;
 
+/// How many cells the charts of a scope read, so that a file with many of
+/// them, each of many cells, holds the app no longer than one does.
+const MAX_CHART_CELLS: u64 = 1 << 22;
+
 /// The work left and the tables evaluated while a [`WorkScope`] lives.
 struct SharedWork {
     left: u64,
+    /// What is left of [`MAX_CHART_CELLS`].
+    chart_cells_left: u64,
     /// What is left of [`MAX_RULE_WORK`].
     rules_left: u64,
     /// The time of every table of the scope: the first asked for, so that
@@ -150,6 +156,7 @@ pub fn share_work() -> WorkScope {
         if none {
             *w = Some(SharedWork {
                 left: MAX_DOCUMENT_WORK,
+                chart_cells_left: MAX_CHART_CELLS,
                 rules_left: MAX_RULE_WORK,
                 now: None,
                 done: HashMap::new(),
@@ -160,6 +167,18 @@ pub fn share_work() -> WorkScope {
         none
     });
     WorkScope { outermost }
+}
+
+/// Takes the cells that a chart is about to read from what those of the scope
+/// may read, if one lives. Whether there were so many left.
+pub fn spend_on_charts(cells: u64) -> bool {
+    SHARED_WORK.with(|w| {
+        let mut w = w.borrow_mut();
+        let Some(w) = w.as_mut() else { return true };
+        let left = w.chart_cells_left.checked_sub(cells);
+        w.chart_cells_left = left.unwrap_or(w.chart_cells_left);
+        left.is_some()
+    })
 }
 
 /// Takes `work` from what the rules of the scope may compare, if one

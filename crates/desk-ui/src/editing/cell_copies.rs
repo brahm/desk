@@ -150,6 +150,7 @@ impl TextEditor {
             objects: vec![object],
             nested: copy.objects.clone(),
             document: copy.document.clone(),
+            from: std::rc::Weak::new(),
         };
         self.paste_copied(&copied, how != Paste::MatchStyle);
         true

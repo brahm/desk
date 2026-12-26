@@ -119,7 +119,7 @@ impl TextEditor {
         let Some(mut chart) = self.chart_of(id) else {
             return;
         };
-        if let Some(interactive) = chart.interactive.as_mut() {
+        if let Some(interactive) = Arc::make_mut(&mut chart).interactive.as_mut() {
             interactive.shown = u32::try_from(shown).unwrap_or(u32::MAX);
         }
         self.relayout_chart(id, &chart);
@@ -127,18 +127,17 @@ impl TextEditor {
     }
 
     /// Lays out a chart again where it is placed, as `chart`.
-    fn relayout_chart(&self, id: NodeId, chart: &Chart) {
+    fn relayout_chart(&self, id: NodeId, chart: &Arc<Chart>) {
         let mut state = self.state.borrow_mut();
         let state = &mut *state;
         let document = state.editor.document();
         let locale = document.locale();
-        let chart = Arc::new(chart.clone());
         for page in &mut state.layout.pages {
             for placed in page.objects.iter_mut().filter_map(|o| o.inner_mut(id)) {
                 let laid = crate::with_text_system(|system| {
                     desk_layout::lay_out_chart(
                         document,
-                        &chart,
+                        chart,
                         placed.width,
                         placed.height,
                         system,
@@ -148,15 +147,6 @@ impl TextEditor {
                 placed.object.kind = ObjectKind::Chart(chart.clone());
                 placed.chart = Some(Arc::new(laid));
             }
-        }
-    }
-
-    /// The chart of an object, as the document has it.
-    fn chart_of(&self, id: NodeId) -> Option<Chart> {
-        let state = self.state.borrow();
-        match &state.editor.document().objects().get(id)?.kind {
-            ObjectKind::Chart(chart) => Some((**chart).clone()),
-            _ => None,
         }
     }
 }

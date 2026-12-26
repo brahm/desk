@@ -10,18 +10,22 @@
 //! between them, Shift extends the selection, Tab and Return go to the
 //! next cell, and typing replaces what the cell holds.
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
-use desk_model::chart::{Chart, ChartKind};
+use desk_model::chart::{Chart, ChartCells, ChartKind};
 use desk_model::table::{
     Area, Border, BorderSet, CellRef, Format, Landing, Locale, Region, Step, TableKind,
 };
-use desk_model::{CellStyle, Document, NodeId, Object, ObjectKind, Table, Wrap};
+use desk_model::{Anchor, CellStyle, Document, Length, NodeId, Object, ObjectKind, Table, Wrap};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use super::TextEditor;
 use super::objects::find;
+
+/// How far a chart of the cells of a table goes under it, in points.
+const UNDER_TABLE: f64 = 20.0;
 
 /// The rows that Sort takes: those of the cells selected, or all with cells of
 /// one row.
@@ -413,16 +417,28 @@ impl TextEditor {
         }
     }
 
-    /// The selected chart.
+    /// The selected chart, with what its cells show now.
     pub fn selected_chart(&self) -> Option<Arc<Chart>> {
-        let state = self.state.borrow();
-        let [id] = state.objects[..] else {
-            return None;
-        };
-        match &state.editor.document().objects().get(id)?.kind {
-            ObjectKind::Chart(chart) => Some(chart.clone()),
+        match self.state.borrow().objects[..] {
+            [id] => self.chart_of(id),
             _ => None,
         }
+    }
+
+    /// The chart of an object, with what its cells show now.
+    pub(super) fn chart_of(&self, id: NodeId) -> Option<Arc<Chart>> {
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        let ObjectKind::Chart(chart) = &document.objects().get(id)?.kind else {
+            return None;
+        };
+        let now = desk_model::table::now();
+        Some(
+            match document.chart_shown(id, chart, now, &document.locale()) {
+                Cow::Borrowed(_) => chart.clone(),
+                Cow::Owned(shown) => Arc::new(shown),
+            },
+        )
     }
 
     /// The language and region that tables and date fields write numbers
@@ -553,12 +569,20 @@ impl TextEditor {
     }
 
     fn insert_new_chart(&self, mut chart: Chart) {
-        // The names of the sample data, in the language of the app.
-        for (i, row) in chart.data.rows.iter_mut().enumerate() {
-            *row = format!("{} {}", crate::i18n::tr("Region"), i + 1);
-        }
-        let (page, frame) =
+        let (page, mut frame) =
             self.placed_frame(|(w, _)| (w.min(360.0), w.min(360.0) * 2.0 / 3.0), None);
+        if let Some((cells, (x, y))) = self.cells_to_chart(page) {
+            let document = self.document();
+            if let Anchor::Sheet(sheet) = document.anchor_on(page) {
+                chart = document.chart_with_cells(sheet, chart, cells);
+            }
+            (frame.x, frame.y) = (x, y);
+        } else {
+            // The names of the sample data, in the language of the app.
+            for (i, row) in chart.data.rows.iter_mut().enumerate() {
+                *row = format!("{} {}", crate::i18n::tr("Region"), i + 1);
+            }
+        }
         self.leave_story(None);
         self.close_cell_editor(false);
         let selection = self.selection();
@@ -571,9 +595,40 @@ impl TextEditor {
             Ok(id)
         });
         match result {
-            Ok(id) => self.select_new_object(selection, id),
+            Ok(id) => {
+                self.select_new_object(selection, id);
+                self.show_in_sight(id, None);
+            }
             Err(error) => glib::g_warning!("desk", "cannot insert a chart: {error}"),
         }
+    }
+
+    /// The cells that a new chart on a sheet shows, those selected or all of
+    /// the tables selected, and where it goes, under them (T117).
+    fn cells_to_chart(&self, page: usize) -> Option<(ChartCells, (Length, Length))> {
+        let state = self.state.borrow();
+        let document = state.editor.document();
+        let Anchor::Sheet(sheet) = document.anchor_on(page) else {
+            return None;
+        };
+        let mut areas = Vec::new();
+        let (mut x, mut y) = (f32::MAX, f32::MIN);
+        for id in &state.objects {
+            let Some(object) = document.objects().get(*id) else {
+                continue;
+            };
+            let Some(of_table) = state.areas_of(object) else {
+                continue;
+            };
+            areas.extend(of_table.into_iter().map(|area| (*id, area)));
+            if let Some((_, placed)) = find(&state.layout, *id) {
+                x = x.min(placed.x);
+                y = y.max(placed.y + placed.height);
+            }
+        }
+        let cells = document.chart_cells(sheet, &areas, None)?;
+        let y = f64::from(y) + UNDER_TABLE;
+        Some((cells, (Length::from_pt(f64::from(x)), Length::from_pt(y))))
     }
 
     /// The values of the cells of a table of the document, with its formulas
@@ -1338,7 +1393,7 @@ impl TextEditor {
 
     /// Opens the Chart Data Editor of the selected chart (GRF-02).
     pub fn edit_chart_data(&self) {
-        let Some(chart) = self.selected_chart() else {
+        let Some(chart) = self.selected_chart().filter(|c| c.cells.is_none()) else {
             return;
         };
         let parent = self.view.area().root().and_downcast::<gtk::Window>();

@@ -132,7 +132,7 @@ fn tab_01_tab_28_grf_01_tables_and_charts_are_drawn() {
         "R$",
         "3%",
         "Vendas por região",
-        "Região 1",
+        "Region 1",
         "2010",
     ] {
         if !text.contains(expected) {

@@ -11,15 +11,16 @@
 
 use std::cell::RefCell;
 use std::cmp::Ordering;
+use std::rc::{Rc, Weak};
 
 use desk_layout::PlacedObject;
 use desk_model::{Anchor, Edit, Length, ModelError, NodeId, Object, ObjectKind, Story};
 use gtk::gdk;
 use gtk::prelude::*;
 
-use super::TextEditor;
 use super::objects::{find, on_text};
 use super::player::is_sound;
+use super::{State, TextEditor};
 use crate::view::Marquee;
 
 /// How far Duplicate puts the copy from the object, across and down, in
@@ -44,6 +45,9 @@ pub(super) struct CopiedObjects {
     pub(super) nested: Vec<Object>,
     /// The document they are from, whose styles their text names.
     pub(super) document: desk_model::Document,
+    /// The editor of that document, when it is of this app: a chart that is
+    /// pasted there goes on showing its cells (T117).
+    pub(super) from: Weak<RefCell<State>>,
 }
 
 impl CopiedObjects {
@@ -62,6 +66,7 @@ impl CopiedObjects {
             objects,
             nested,
             document,
+            from: Weak::new(),
         }
     }
 
@@ -113,7 +118,7 @@ impl TextEditor {
     /// The selected objects as they stand on their page: an object that
     /// moves with a paragraph is fixed where it is, and one of a master
     /// stays on the master. The page is that of the first.
-    fn selected_on_page(&self) -> Option<CopiedObjects> {
+    pub(super) fn selected_on_page(&self) -> Option<CopiedObjects> {
         let state = self.state.borrow();
         let mut page = None;
         let mut moving = Vec::new();
@@ -143,12 +148,14 @@ impl TextEditor {
             })
             .collect();
         let document = state.editor.document();
+        let objects: Vec<Object> = objects.iter().map(|o| document.charts_apart(o)).collect();
         Some(CopiedObjects {
             page: page?,
             nested: document.objects_in_texts_of(&objects),
             objects,
             moving,
             document: document.clone(),
+            from: Rc::downgrade(&self.state),
         })
     }
 
@@ -398,6 +405,9 @@ impl TextEditor {
                 placed
             })
             .collect();
+        if !Weak::ptr_eq(&copied.from, &Rc::downgrade(&self.state)) {
+            objects.iter_mut().for_each(desk_model::without_cells);
+        }
         objects.extend(copied.nested.iter().cloned());
         let in_text: Vec<bool> = copied
             .objects
@@ -843,6 +853,8 @@ mod tests {
 
     use gtk::prelude::AdjustmentExt;
 
+    use std::rc::Weak;
+
     use super::{CopiedObjects, TextEditor};
 
     #[test]
@@ -959,6 +971,7 @@ mod tests {
                 objects: vec![square, other],
                 nested: Vec::new(),
                 document: editor.document().clone(),
+                from: Weak::new(),
             };
             text.paste_copied(&copied, true);
             text.leave_story(None);
@@ -1055,6 +1068,7 @@ mod tests {
                 objects: vec![square],
                 nested: Vec::new(),
                 document: editor.document().clone(),
+                from: Weak::new(),
             };
             assert!(text.put_objects_in_cell(&copied));
             let document = text.document();

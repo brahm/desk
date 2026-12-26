@@ -8,10 +8,12 @@
 //! display list of `desk-render` turns into what a page draws. The crate
 //! does not depend on the document model, which holds charts.
 
+mod cells;
 mod draw;
 mod model;
 mod stats;
 
+pub use cells::{ChartCells, SeriesCells};
 pub use draw::{
     Align, Controls, Drawing, Hit, Mark, Measure, PathOp, draw, rough_width, value_axis_values,
 };

@@ -3873,11 +3873,13 @@ impl Exporter<'_> {
                     });
                 }
                 let locale = self.document.locale();
+                let now = desk_model::table::now();
+                let chart = &*self.document.chart_shown(object.id, chart, now, &locale);
                 let written = super::tables::export_chart(chart, w, h, &locale);
                 self.charts.push((href.clone(), written));
                 odf::DrawKind::Object {
                     href,
-                    desk: serde_json::to_string(&**chart).ok(),
+                    desk: serde_json::to_string(chart).ok(),
                     latex: None,
                 }
             }

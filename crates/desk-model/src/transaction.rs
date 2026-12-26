@@ -1500,7 +1500,7 @@ impl Edit {
     }
 
     /// Changes an object, at the top or in a group.
-    fn change_object(
+    pub(crate) fn change_object(
         &mut self,
         object: NodeId,
         change: impl FnOnce(&mut crate::Object) -> Result<(), ModelError>,

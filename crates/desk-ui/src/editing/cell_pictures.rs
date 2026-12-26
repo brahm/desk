@@ -210,6 +210,7 @@ impl TextEditor {
             moving: Vec::new(),
             nested: Vec::new(),
             document,
+            from: std::rc::Weak::new(),
         });
     }
 

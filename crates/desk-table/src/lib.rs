@@ -48,7 +48,7 @@ pub use conditional::{
 };
 pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};
-pub use eval::{Reason, Values, WorkScope, share_work};
+pub use eval::{Reason, Values, WorkScope, share_work, spend_on_charts};
 pub use fill::{Fill as CellFill, Gradient, GradientStop, ImageFill};
 pub use format::{
     Continent, CustomFormat, DateStyle, DurationStyle, DurationUnit, Format, FractionPrecision,

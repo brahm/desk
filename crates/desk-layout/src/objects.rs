@@ -1664,9 +1664,11 @@ fn lay_out_text_within(
         }
         ObjectKind::Chart(chart) => {
             let locale = document.locale();
+            let now = desk_model::table::now();
+            let shown = document.chart_shown(placed.object.id, chart, now, &locale);
             let laid = crate::lay_out_chart(
                 document,
-                chart,
+                &shown,
                 placed.width,
                 placed.height,
                 system,

@@ -294,6 +294,52 @@ pub struct CustomFormat {
     pub pattern: Arc<str>,
 }
 
+impl Format {
+    /// The format that writes the number of a value as this one writes the
+    /// value, for what keeps the number alone, as a chart does. None when a
+    /// plain number says the same.
+    pub fn of_number_of(&self, value: &Value) -> Option<Self> {
+        let of = |kind| matches!(self, Self::Custom(custom) if custom.kind() == kind);
+        let own = match value {
+            Value::Number(_) => match self {
+                Self::Number { .. }
+                | Self::Currency { .. }
+                | Self::Percent { .. }
+                | Self::Fraction { .. }
+                | Self::Base { .. }
+                | Self::Scientific { .. } => self.clone(),
+                _ if of(PatternKind::Number) => self.clone(),
+                _ => return None,
+            },
+            Value::Duration(_) if matches!(self, Self::Duration { .. }) => self.clone(),
+            Value::Duration(_) => Self::Duration {
+                style: DurationStyle::default(),
+                units: None,
+            },
+            Value::Date(_) if matches!(self, Self::DateTime { .. }) || of(PatternKind::Date) => {
+                self.clone()
+            }
+            Value::Date(date) => {
+                let (date, time) = plain_date(*date);
+                Self::DateTime { date, time }
+            }
+            _ => return None,
+        };
+        Some(own)
+    }
+
+    /// The value that a number is for this format: days for a duration, and the
+    /// day for a date.
+    pub fn value_of(&self, number: f64) -> Value {
+        match self {
+            Self::Duration { .. } => Value::Duration(number),
+            Self::DateTime { .. } => Value::Date(number),
+            Self::Custom(custom) if custom.kind() == PatternKind::Date => Value::Date(number),
+            _ => Value::Number(number),
+        }
+    }
+}
+
 impl CustomFormat {
     /// What it writes.
     pub fn kind(&self) -> PatternKind {

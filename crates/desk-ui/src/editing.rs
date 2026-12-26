@@ -39,6 +39,8 @@ mod cell_rules;
 mod cell_spelling;
 mod cell_typing;
 mod changes;
+#[cfg(test)]
+mod chart_cells_test;
 mod chart_looks;
 mod clipboard;
 mod comments;

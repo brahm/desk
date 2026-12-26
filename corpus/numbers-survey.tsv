@@ -480,7 +480,7 @@ NS-1748	Sheet pane	Reverse Sheet Direction: a label with a button	-	In	NGNM-08 N
 NS-0445	Format: Chart	Chart Styles: 6 thumbnails a page, 2 pages	-	In	NXVI-48 T127	added	C5	-	planned	rule	-	-
 NS-0446	Format: Chart	Chart Options: Title, Legend, Border	-	In	NGRF-11 T121 T131	mapped	C5	-	planned	rule	-	-
 NS-0447	Format: Chart	Chart Options: Caption	-	In	NXVI-76 T168	added	C2	Chart tab > Chart: Caption	same	test	-	editing/surfaces_test.rs and tests/kept.rs run it on a page, a sheet and a slide
-NS-0448	Format: Chart	Chart Options: Hidden Data	-	In	NGRF-06 T118	mapped	C5	-	planned	rule	-	-
+NS-0448	Format: Chart	Chart Options: Hidden Data	-	In	NGRF-06 T118	mapped	T2	-	planned	rule	B-356	-
 NS-0449	Format: Chart	Chart Font: family, typeface, smaller and larger buttons	-	In	NGRF-11 T121	mapped	C5	-	planned	rule	-	-
 NS-0450	Format: Chart	Chart Colors: the button with the palette	-	In	NGRF-14 T126	mapped	C5	-	planned	rule	-	-
 NS-0451	Format: Chart	Rounded Corners: slider, field and Outer Corners Only	-	In	NXVI-50 T130	added	C5	-	planned	rule	-	-
@@ -1372,11 +1372,11 @@ NS-1299	Guide: tables	View the source data for a pivot table value	-	In	NXVI-41 
 NS-1300	Guide: tables	Quickly calculate a sum, average, and more	-	In	NINT-13 NFOR-03 NFOR-04 NFOR-05 T008 T105 T114	mapped	T2 C4	The bar at the foot and Insert > Formula	same	test	-	T105-quick-formulas AC-1 to AC-10; the editor as a calculator is T109-formula-errors AC-11
 NS-1301	Guide: tables	Calculate values using data in table cells	-	In	NFOR-01 NFOR-05 NFOR-09 NFOR-11 T103 T108	mapped	C4	The editor over the cell and the formula bar	same	test	-	T103-formula-editor and T108-references: formulas of the table and of others, by their cells and by their headers
 NS-1302	Guide: tables	Use the Formulas and Functions Help	-	In	NINT-17 NFOR-07 T115	mapped	C4	Function Browser, with Ctrl+Shift+F3, which Search Commands finds by this name too	moved	test	-	T104-functions-browser AC-5 and AC-8
-NS-1303	Guide: charts	Select data to make a chart	-	In	NGRF-03 T117	mapped	C5	-	planned	rule	-	-
+NS-1303	Guide: charts	Select data to make a chart	-	In	NGRF-03 T117	mapped	C5	Insert > Chart and the Chart button with a table or cells selected	same	test	-	T117-charts-of-cells AC-1 to AC-4; the choice of rows or columns comes with Edit Data References
 NS-1304	Guide: charts	Add column, bar, line, area, pie, donut, and radar charts	-	In	NGRF-01 NXVI-46 T116	added	C5	-	planned	rule	-	-
 NS-1305	Guide: charts	Add scatter and bubble charts	-	In	NGRF-17 NXVI-46 T116	added	C5	-	planned	rule	-	-
 NS-1306	Guide: charts	Interactive charts	-	In	NXVI-47 T116	added	C5	-	planned	rule	-	-
-NS-1307	Guide: charts	Delete a chart; Move and resize charts	-	In	NGRF-08 NGRF-12 T117	mapped	C5	-	planned	rule	-	-
+NS-1307	Guide: charts	Delete a chart; Move and resize charts	-	In	NGRF-08 NGRF-12 T117	mapped	C5	Edit > Delete, a drag, and the handles of the selection	same	test	-	T117-charts-of-cells AC-8 and AC-10; a chart whose data are deleted stays with none
 NS-1308	Guide: charts	Change a chart's type	-	In	NGRF-10 T116	mapped	C5	-	planned	rule	-	-
 NS-1309	Guide: charts	Modify chart data	-	In	NGRF-05 NGRF-06 NXVI-56 T117 T118 T119	added	C5	-	planned	rule	-	The guide adds the notice of a large data set, when a chart shows a sample of its points (T119); not seen on the screen, which had no table that large
 NS-1310	Guide: charts	Change the look of data series	-	In	NGRF-14 NGRF-16 NGRF-17 NXVI-50 T126 T128 T130	added	C5	-	planned	rule	-	-
