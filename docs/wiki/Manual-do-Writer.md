@@ -159,7 +159,7 @@ A aba *Documento* da página Documento do Inspetor define o papel, paisagem ou r
 
 ### Quebras
 
-*Inserir › Quebra* tem quebra de página, de coluna, de linha (também <kbd>Shift</kbd>+<kbd>Enter</kbd>), de seção e de layout. Para não deixar um parágrafo se dividir, ou para mantê-lo com o seguinte, use as opções de paginação da aba *Mais*; elas também controlam as viúvas e órfãs, as linhas sozinhas no alto ou no pé da página.
+*Inserir › Quebra* tem quebra de página (também <kbd>Ctrl</kbd>+<kbd>Enter</kbd>), de coluna, de linha (também <kbd>Shift</kbd>+<kbd>Enter</kbd>), de seção e de layout. Para não deixar um parágrafo se dividir, ou para mantê-lo com o seguinte, use as opções de paginação da aba *Mais*; elas também controlam as viúvas e órfãs, as linhas sozinhas no alto ou no pé da página.
 
 ### Seções
 
@@ -540,6 +540,7 @@ As teclas das tarefas mais comuns. O Desk Writer segue os atalhos do GNOME onde 
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>                                          | Inserir uma equação                       |
 | <kbd>Ctrl</kbd>+<kbd>.</kbd>                                                             | Emojis e caracteres especiais             |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd>                                                        | Quebra de linha                           |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd>                                                         | Quebra de página                          |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>                                          | Mostrar ou ocultar o Inspetor             |
 | <kbd>F9</kbd>                                                                                | Mostrar ou ocultar a barra lateral        |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>                                        | Mostrar os estilos na barra lateral       |

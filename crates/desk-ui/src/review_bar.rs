@@ -243,4 +243,45 @@ mod tests {
         assert_eq!(position_label(None, 2, false, false), "2 Comments");
         assert_eq!(position_label(None, 1, false, false), "1 Comment");
     }
+
+    /// B-261, the survey of Pages (PS-1336, PS-2094, PS-2095): the menu of
+    /// the bar has the seven items of Pages and three of Desk, and the ten
+    /// colors in its order.
+    #[test]
+    fn b261_the_menu_of_the_bar_has_the_items_of_pages() {
+        let levels = crate::menu_keys::levels(actions_menu().upcast_ref(), "");
+        let plain = |level: &[String]| -> Vec<String> {
+            level.iter().map(|label| label.replace('_', "")).collect()
+        };
+        assert_eq!(
+            plain(&levels[0]),
+            [
+                "Accept Change",
+                "Reject Change",
+                "Accept All Changes",
+                "Reject All Changes",
+                "Save a Copy as Final…",
+                "Markup",
+                "Markup Without Deletions",
+                "Final",
+                "Author Color",
+                "Turn Off Tracking"
+            ]
+        );
+        assert_eq!(
+            plain(&levels[1]),
+            [
+                "Yellow",
+                "Green",
+                "Blue",
+                "Pink",
+                "Purple",
+                "Teal",
+                "Orange",
+                "Red",
+                "Brown",
+                "Gray Blue"
+            ]
+        );
+    }
 }

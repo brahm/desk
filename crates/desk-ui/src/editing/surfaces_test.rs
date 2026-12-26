@@ -4222,3 +4222,81 @@ fn pxv_41_the_text_of_a_box_is_vertical_on_every_surface() {
         });
     });
 }
+
+/// B-261, the survey of Pages (PS-0854): Ctrl+Return in the body puts a
+/// page break, and in the text of a box it leaves the text.
+#[test]
+fn b261_ctrl_return_breaks_the_page_of_the_body() {
+    use gdk::{Key, ModifierType as Held};
+    crate::with_gtk(|| {
+        let mut document = Document::new_word_processing();
+        document
+            .transact("Text", |edit| {
+                let start = edit.document().start();
+                edit.insert_text(start, "One two").map(|_| ())
+            })
+            .unwrap();
+        let editor = TextEditor::new(&crate::DocumentView::new(), document);
+        for key in [Key::Return, Key::KP_Enter] {
+            editor.select(Selection::cursor(Spot::new(0, 4)));
+            assert!(editor.handle_key(key, Held::CONTROL_MASK));
+            let document = editor.document();
+            let texts: Vec<_> = document.body().iter().map(|p| p.text()).collect();
+            assert_eq!(texts, ["One ", "two"]);
+            let broken = |at: usize| {
+                let paragraph = document.body().get(at).unwrap();
+                paragraph.attrs().page_break_before == Some(true)
+            };
+            assert_eq!((broken(0), broken(1)), (false, true));
+            editor.undo();
+            assert_eq!(editor.document().body().len(), 1);
+        }
+    });
+}
+
+/// B-261, the survey of Pages (PS-0057, PS-0217, PS-0385, PS-2028): the
+/// commands of the Edit and Format menus over the text of the page and of
+/// a box on each surface.
+#[test]
+fn b261_the_text_is_let_go_turned_and_its_quotes_converted() {
+    crate::with_gtk(|| {
+        let check = |editor: &TextEditor, surface: &str, text: &dyn Fn() -> String| {
+            // Deselect All leaves the cursor where the selection ended.
+            editor.select_all();
+            editor.deselect_all();
+            let end = Selection::cursor(Spot::new(0, text().len()));
+            assert_eq!(editor.selection(), end, "on a {surface}");
+            // Right to Left, and back.
+            editor.select_all();
+            for direction in [
+                desk_model::Direction::RightToLeft,
+                desk_model::Direction::LeftToRight,
+            ] {
+                editor.set_paragraph_direction(direction);
+                let now = editor.format().paragraph.direction;
+                assert_eq!(now, direction, "on a {surface}");
+            }
+            // The quotes of the selection, then of all the text.
+            pick(editor, (0, 0), (0, 3));
+            editor.convert_quotes();
+            assert_eq!(text(), "\u{201c}a\u{201d} \"b\"", "on a {surface}");
+        };
+        let quoted = "\"a\" \"b\"";
+        let document = Document::new_word_processing();
+        let editor = TextEditor::new(&DocumentView::new(), document);
+        editor.replace_selection("Typing", quoted);
+        let body = || editor.document().body().get(0).unwrap().text();
+        check(&editor, "page of text", &body);
+        editor.deselect_all();
+        editor.convert_quotes();
+        assert_eq!(body(), "\u{201c}a\u{201d} \u{201c}b\u{201d}");
+        with_words(quoted, |editor, surface, id| {
+            let text = || {
+                let document = editor.document();
+                let paragraphs = document.story_paragraphs(Story::TextBox(id));
+                paragraphs[0].text()
+            };
+            check(editor, surface, &text);
+        });
+    });
+}

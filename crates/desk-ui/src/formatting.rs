@@ -1802,4 +1802,31 @@ mod tests {
         );
         assert_eq!(pt(Field::Right, -5.0).right_indent, Some(Length::ZERO));
     }
+
+    /// B-261, the survey of Pages (PS-0406): Hyphenate Words is of the
+    /// paragraph of the cursor, and the document has a switch of its own.
+    #[test]
+    fn b261_words_are_hyphenated_by_paragraph_or_in_the_document() {
+        crate::with_gtk(|| {
+            let document = desk_model::Document::new_word_processing();
+            let editor = TextEditor::new(&crate::DocumentView::new(), document);
+            editor.replace_selection("Typing", "one\ntwo");
+            let held = editor.clone();
+            let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+            let at = |paragraph: usize| {
+                editor.go_to_paragraph(paragraph);
+                let format = editor.format();
+                inspector.show(&format);
+                format
+            };
+            let before = at(1).paragraph.hyphenate;
+            inspector.hyphenate.set_active(!before);
+            assert_eq!(at(1).paragraph.hyphenate, !before);
+            assert_eq!(at(0).paragraph.hyphenate, before);
+            assert_eq!(inspector.hyphenate.is_active(), before);
+            let all = at(0).text_settings.hyphenation;
+            inspector.document_hyphenation.set_active(!all);
+            assert_eq!(at(0).text_settings.hyphenation, !all);
+        });
+    }
 }

@@ -365,4 +365,38 @@ mod tests {
             surface.write_to_png(&mut file).unwrap();
         }
     }
+
+    /// B-261, the survey of Pages (PS-1364, PS-1365 and PS-1377): a style
+    /// gives its drop cap, and the drop cap of the text makes a style, or
+    /// takes the place of one.
+    #[test]
+    fn b261_the_drop_cap_styles_are_given_saved_and_changed() {
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::with_words("Words", |editor, surface, _| {
+                let held = editor.clone();
+                let styles = StylesButton::new(Rc::new(move || Some(held.clone())));
+                styles.fill();
+                assert!(!styles.new.is_sensitive(), "on a {surface}");
+                let ready = DropCapStyle::library();
+                for (index, style) in ready.iter().enumerate() {
+                    styles.apply(index);
+                    assert_eq!(editor.drop_cap_style(), Some(*style), "on a {surface}");
+                }
+                let mut own = *ready.last().unwrap();
+                own.cap.lines = 7;
+                editor.apply_drop_cap_style(own);
+                styles.fill();
+                assert!(styles.new.is_sensitive());
+                styles.save_new();
+                assert_eq!(editor.drop_cap_styles().len(), ready.len() + 1);
+                assert_eq!(editor.drop_cap_styles().last(), Some(&own));
+                own.cap.lines = 8;
+                editor.apply_drop_cap_style(own);
+                styles.redefine(ready.len());
+                assert_eq!(editor.drop_cap_styles().last(), Some(&own));
+                styles.delete(ready.len());
+                assert_eq!(editor.drop_cap_styles(), ready, "on a {surface}");
+            });
+        });
+    }
 }

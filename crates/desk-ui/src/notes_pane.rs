@@ -374,4 +374,55 @@ mod tests {
         assert_eq!(changed.paragraphs[0].text(), "\u{fffc} Another");
         assert_eq!(text(changed), "Another ¶ Two");
     }
+
+    /// B-261, the survey of Pages (PS-2079 to PS-2081): each menu of the
+    /// notes has the choices of Pages, in its order, and sets its part.
+    #[test]
+    fn b261_each_menu_of_the_notes_sets_its_part() {
+        crate::with_gtk(|| {
+            let view = crate::view::DocumentView::new();
+            let editor = crate::editing::TextEditor::new(&view, Document::new_word_processing());
+            let shown = editor.clone();
+            let group = NotesGroup::new(Rc::new(move || Some(shown.clone())), Units::Points);
+            let names = |row: &rows::ComboRow| -> Vec<String> {
+                let model = row.model().unwrap();
+                (0..model.n_items())
+                    .filter_map(|i| model.item(i).and_downcast::<gtk::StringObject>())
+                    .map(|item| item.string().to_string())
+                    .collect()
+            };
+            assert_eq!(
+                names(&group.kind),
+                [
+                    "Footnotes",
+                    "Endnotes at the End of the Document",
+                    "Endnotes at the End of Each Section"
+                ]
+            );
+            assert_eq!(names(&group.format), ["1, 2, 3", "i, ii, iii", "*, †, ‡"]);
+            assert_eq!(
+                names(&group.numbering),
+                [
+                    "Continuous",
+                    "Restart on Each Page",
+                    "Restart on Each Section"
+                ]
+            );
+            let settings = || editor.format().text_settings.notes;
+            for at in [1, 2, 0] {
+                group.show(&editor.format());
+                group.kind.set_selected(at as u32);
+                assert_eq!(settings().kind, KINDS[at]);
+                group.show(&editor.format());
+                group.format.set_selected(at as u32);
+                assert_eq!(settings().format, FORMATS[at]);
+                group.show(&editor.format());
+                group.numbering.set_selected(at as u32);
+                assert_eq!(settings().numbering, NUMBERINGS[at]);
+                group.show(&editor.format());
+                group.gap.set_value(4.0 + at as f64);
+                assert_eq!(settings().gap, desk_model::Length::from_pt(4.0 + at as f64));
+            }
+        });
+    }
 }

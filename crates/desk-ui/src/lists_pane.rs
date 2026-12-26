@@ -1315,4 +1315,64 @@ mod tests {
             assert!(group.tiered.is_active());
         });
     }
+
+    /// B-261, the survey of Pages (PS-1349 to PS-1361): each row of a label
+    /// changes its own part of it, for the three kinds.
+    #[test]
+    fn b261_each_row_of_a_label_changes_its_part() {
+        with_group(|editor, group, show| {
+            let first = || items(editor)[0].clone().unwrap().definition;
+            for (step, kind) in [Kind::Bullets, Kind::Images, Kind::Numbers]
+                .into_iter()
+                .enumerate()
+            {
+                select_kind(group, kind);
+                show();
+                let by = step as f64;
+                let red = desk_model::Rgba::rgb(200, 0, step as u8);
+                group.label_indent.set_value(10.0 + by);
+                show();
+                group.text_indent.set_value(30.0 + by);
+                show();
+                group.size.set_value(80.0 + by);
+                show();
+                group.raise.set_value(3.0 + by);
+                show();
+                let now = first();
+                assert_eq!(now.label_indent, Length::from_pt(10.0 + by));
+                assert_eq!(now.text_indent, Length::from_pt(30.0 + by));
+                assert_eq!(now.size, 80 + step as u16);
+                assert_eq!(now.raise, Length::from_pt(3.0 + by));
+                if kind != Kind::Images {
+                    group.color.button.set_rgba(&crate::formatting::to_gdk(red));
+                    show();
+                    assert_eq!(first().color, Some(red));
+                    group.color.switch.set_active(false);
+                    show();
+                    assert_eq!(first().color, None);
+                }
+            }
+            // The numbers start where the field says, or go on.
+            group.continues.set_active(false);
+            show();
+            group.start.set_value(5.0);
+            show();
+            assert_eq!(labels(editor), ["5.", "6.", "7."]);
+            // The fifteen formats of Pages come first.
+            let mut found = Vec::new();
+            for index in 0..15 {
+                group.number.set_selected(index);
+                show();
+                assert_eq!(group.number.selected(), index);
+                found.push(labels(editor)[0].clone());
+            }
+            let each = |wrap: fn(&str) -> String| ["5", "V", "v", "E", "e"].map(wrap);
+            let expected = [
+                each(|n| format!("{n}.")),
+                each(|n| format!("{n})")),
+                each(|n| format!("({n})")),
+            ];
+            assert_eq!(found, expected.concat());
+        });
+    }
 }

@@ -102,6 +102,7 @@ pub struct StylePicker {
     shown: RefCell<(Vec<ObjectStyle>, Option<desk_model::StyleId>)>,
     /// The style just moved, whose sample keeps the focus.
     moved: Cell<Option<desk_model::StyleId>>,
+    page: Rc<PageToShow>,
 }
 
 impl StylePicker {
@@ -141,6 +142,7 @@ impl StylePicker {
         root.append(&dots);
         root.add_controller(look_alone());
         Rc::new(Self {
+            page: PageToShow::new(&pages),
             editor,
             root,
             pages,
@@ -173,18 +175,11 @@ impl StylePicker {
         let place = info.styles.iter().position(|s| Some(s.id) == style);
         let place = place.unwrap_or(0);
         let page = self.pages.nth_page((place / PAGE) as u32);
-        // Once the pages have their sizes.
-        let pages = self.pages.downgrade();
-        glib::idle_add_local_once(move || {
-            if let Some(pages) = pages.upgrade()
-                && page.parent().is_some()
-            {
-                pages.scroll_to(&page, false);
-                let samples = page.downcast::<gtk::Grid>().ok();
-                let sample = samples.and_then(|s| s.child_at((place % PAGE) as i32, 0));
-                if let (Some(_), Some(sample)) = (moved, sample) {
-                    sample.grab_focus();
-                }
+        let samples = page.clone().downcast::<gtk::Grid>().ok();
+        let sample = samples.and_then(|s| s.child_at((place % PAGE) as i32, 0));
+        self.page.show(page, move || {
+            if let (Some(_), Some(sample)) = (moved, sample) {
+                sample.grab_focus();
             }
         });
     }
@@ -345,6 +340,62 @@ pub(crate) fn one_style_menu(style: &str, sets_text: bool) -> gio::Menu {
     add(tr("_Rename Style…"), "rename-one-object-style");
     add(tr("De_lete Style"), "delete-one-object-style");
     menu
+}
+
+type Wanted = (gtk::Widget, Box<dyn FnOnce()>);
+
+/// The page that a carousel is to show at once. The carousel does not know
+/// where a page is before it lays it out, so one just put in it, or in a
+/// carousel out of sight, waits for that.
+pub(crate) struct PageToShow {
+    pages: glib::WeakRef<adw::Carousel>,
+    /// The page, and what follows once it shows.
+    wanted: RefCell<Option<Wanted>>,
+    waiting: Cell<bool>,
+}
+
+impl PageToShow {
+    pub(crate) fn new(pages: &adw::Carousel) -> Rc<Self> {
+        let this = Rc::new(Self {
+            pages: pages.downgrade(),
+            wanted: RefCell::default(),
+            waiting: Cell::default(),
+        });
+        let shown = this.clone();
+        pages.connect_map(move |_| shown.wait());
+        this
+    }
+
+    pub(crate) fn show(self: &Rc<Self>, page: gtk::Widget, then: impl FnOnce() + 'static) {
+        *self.wanted.borrow_mut() = Some((page, Box::new(then)));
+        self.wait();
+    }
+
+    fn wait(self: &Rc<Self>) {
+        let Some(pages) = self.pages.upgrade().filter(|pages| pages.is_mapped()) else {
+            return;
+        };
+        if self.waiting.replace(true) {
+            return;
+        }
+        let this = self.clone();
+        pages.add_tick_callback(move |pages, _| {
+            let laid_out = |(page, _): &Wanted| page.parent().is_none() || page.width() > 0;
+            let ready = this.wanted.borrow().as_ref().is_none_or(laid_out);
+            if pages.is_mapped() && !ready {
+                return glib::ControlFlow::Continue;
+            }
+            this.waiting.set(false);
+            if pages.is_mapped()
+                && let Some((page, then)) = this.wanted.take()
+                && page.parent().is_some()
+            {
+                pages.scroll_to(&page, false);
+                then();
+            }
+            glib::ControlFlow::Break
+        });
+    }
 }
 
 /// The action that gives the look of a style and leaves the text as it is.
@@ -522,6 +573,30 @@ mod tests {
             // Another object of the same kind has another of the styles.
             assert_eq!(shown(1), 0.0);
             assert_eq!(shown(6), 1.0);
+            // A style just made shows its page too, when it comes right after
+            // a frame and so waits for the next one to be laid out.
+            assert_eq!(shown(1), 0.0);
+            let mut more = styles.clone();
+            more.extend(all.iter().skip(8).take(1).cloned());
+            let (after, made) = (picker.clone(), more[8].id);
+            picker.pages.add_tick_callback(move |_, _| {
+                let (after, more) = (after.clone(), more.clone());
+                glib::idle_add_local_full(glib::Priority::HIGH, move || {
+                    after.show(&ObjectStylesInfo {
+                        current: Some(made),
+                        styles: more.clone(),
+                        ..ObjectStylesInfo::default()
+                    });
+                    glib::ControlFlow::Break
+                });
+                glib::ControlFlow::Break
+            });
+            picker.pages.queue_draw();
+            let end = std::time::Instant::now() + std::time::Duration::from_secs(2);
+            while picker.pages.position() != 1.0 && std::time::Instant::now() < end {
+                context.iteration(false);
+            }
+            assert_eq!(picker.pages.position(), 1.0);
             window.destroy();
         });
     }

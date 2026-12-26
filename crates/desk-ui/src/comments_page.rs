@@ -1028,6 +1028,67 @@ mod tests {
         });
     }
 
+    /// The widget of a page that `test` finds.
+    fn find_in(page: &CommentsPage, test: &dyn Fn(&gtk::Widget) -> bool) -> gtk::Widget {
+        let mut todo: Vec<gtk::Widget> = vec![page.widget().clone().upcast()];
+        while let Some(widget) = todo.pop() {
+            if test(&widget) {
+                return widget;
+            }
+            let mut child = widget.first_child();
+            while let Some(c) = child {
+                child = c.next_sibling();
+                todo.push(c);
+            }
+        }
+        panic!("not in the page");
+    }
+
+    /// B-261, the survey of Pages (PS-0874): Ctrl+Return keeps the comment
+    /// being written, and Escape lets it go.
+    #[test]
+    fn b261_ctrl_return_keeps_a_comment_and_escape_does_not() {
+        use gtk::gdk::{Key, ModifierType as Held};
+        crate::with_gtk(|| {
+            for (key, held, kept) in [
+                (Key::Escape, Held::empty(), 0),
+                (Key::Return, Held::empty(), 0),
+                (Key::Return, Held::CONTROL_MASK, 1),
+            ] {
+                let editor = one_two_three();
+                editor.go_to_paragraph(0);
+                let page = CommentsPage::new({
+                    let editor = editor.clone();
+                    Rc::new(move || Some(editor.clone()))
+                });
+                let (start, end) = editor.comment_range().unwrap();
+                page.start_comment(CommentTarget::Text(start, end));
+                page.set_shown(true);
+                let view = find_in(&page, &|w| w.is::<gtk::TextView>())
+                    .downcast::<gtk::TextView>()
+                    .unwrap();
+                view.buffer().set_text("Why?");
+                let controllers = view.observe_controllers();
+                let keys = (0..controllers.n_items())
+                    .filter_map(|i| {
+                        controllers
+                            .item(i)
+                            .and_downcast::<gtk::EventControllerKey>()
+                    })
+                    .collect::<Vec<_>>();
+                for keys in keys {
+                    if keys.emit_by_name::<bool>("key-pressed", &[&key, &0_u32, &held]) {
+                        break;
+                    }
+                }
+                // Return alone starts a line of the comment.
+                let writing = key == Key::Return && held.is_empty();
+                assert_eq!(page.writing.get(), writing, "{key:?} {held:?}");
+                assert_eq!(editor.document().comments().iter().count(), kept);
+            }
+        });
+    }
+
     #[test]
     fn w149_the_bubble_goes_once_its_comment_is_written() {
         crate::with_gtk(|| {
@@ -1044,20 +1105,7 @@ mod tests {
             bubble.start_comment(CommentTarget::Text(start, end));
             bubble.set_shown(true);
             assert!(!gone.get());
-            let find = |test: &dyn Fn(&gtk::Widget) -> bool| {
-                let mut todo: Vec<gtk::Widget> = vec![bubble.widget().clone().upcast()];
-                while let Some(widget) = todo.pop() {
-                    if test(&widget) {
-                        return widget;
-                    }
-                    let mut child = widget.first_child();
-                    while let Some(c) = child {
-                        child = c.next_sibling();
-                        todo.push(c);
-                    }
-                }
-                panic!("not in the bubble");
-            };
+            let find = |test: &dyn Fn(&gtk::Widget) -> bool| find_in(&bubble, test);
             find(&|w| w.is::<gtk::TextView>())
                 .downcast::<gtk::TextView>()
                 .unwrap()

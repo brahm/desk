@@ -1125,4 +1125,205 @@ mod tests {
             assert!(!links.display.is_visible());
         });
     }
+
+    /// B-261, the survey of Pages (PS-0088, PS-0435 to PS-0437, PS-2038,
+    /// PS-2039, PS-2052): the bookmarks of the document are listed, named,
+    /// found and taken away, and a link chooses one of them or a
+    /// paragraph of the styles suggested.
+    #[test]
+    fn b261_the_bookmarks_are_listed_and_a_link_chooses_one() {
+        crate::with_gtk(|| {
+            fn button(row: &impl IsA<gtk::Widget>, tooltip: &str) -> gtk::Button {
+                let mut todo: Vec<gtk::Widget> = vec![row.clone().upcast()];
+                while let Some(widget) = todo.pop() {
+                    if widget.tooltip_text().as_deref() == Some(tooltip) {
+                        return widget.downcast().unwrap();
+                    }
+                    let mut child = widget.first_child();
+                    while let Some(c) = child {
+                        child = c.next_sibling();
+                        todo.push(c);
+                    }
+                }
+                panic!("no button {tooltip}");
+            }
+            /// The names of the items of the popover, and one to press.
+            fn items(popover: &gtk::Popover) -> Vec<(String, Option<gtk::Button>)> {
+                let mut todo: Vec<gtk::Widget> = popover.child().into_iter().collect();
+                let mut found = Vec::new();
+                while let Some(widget) = todo.pop() {
+                    if let Some(label) = widget.downcast_ref::<gtk::Label>() {
+                        let button = widget.parent().and_downcast::<gtk::Button>();
+                        found.push((label.label().to_string(), button));
+                        continue;
+                    }
+                    let mut child = widget.last_child();
+                    while let Some(c) = child {
+                        child = c.prev_sibling();
+                        todo.push(c);
+                    }
+                }
+                found
+            }
+            let mut document = crate::with_ready_styles(Document::new_word_processing());
+            let heading = document
+                .styles()
+                .by_name(desk_model::StyleFamily::Paragraph, "Heading 2")
+                .unwrap()
+                .id();
+            document
+                .transact("Text", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "west\nA part\neast")?;
+                    let part = edit.document().body().get(1).unwrap().id();
+                    let part = desk_model::Position::new(part, 0);
+                    edit.set_paragraph_style(part, part, heading)
+                })
+                .unwrap();
+            let (_view, editor, links) = linked(document);
+            let show = || links.show(&editor.format());
+            let names = || -> Vec<String> {
+                let rows = links.rows.borrow();
+                rows.iter().map(|row| row.text().to_string()).collect()
+            };
+            show();
+            // With no bookmark, the group says how to add one.
+            assert!(names().is_empty());
+            assert!(links.bookmarks.description().is_some_and(|d| !d.is_empty()));
+            assert_eq!(
+                items(&links.bookmark_menu())
+                    .iter()
+                    .map(|(n, _)| n.as_str())
+                    .collect::<Vec<_>>(),
+                ["Suggested", "A part"]
+            );
+            for paragraph in [0, 2] {
+                editor.go_to_paragraph(paragraph);
+                editor.insert_bookmark();
+            }
+            show();
+            assert_eq!(names(), ["west", "east"]);
+            links.by_name.set_selected(1);
+            assert_eq!(names(), ["east", "west"]);
+            // A new name, then the place, then none.
+            let row = links.rows.borrow()[1].clone();
+            row.set_text("sunset");
+            row.emit_by_name::<()>("entry-activated", &[]);
+            show();
+            assert_eq!(names(), ["east", "sunset"]);
+            let row = links.rows.borrow()[1].clone();
+            button(&*row, "Go to Bookmark").emit_clicked();
+            assert_eq!(
+                editor.selection().ordered().0,
+                crate::text_nav::Spot::new(0, 0)
+            );
+            assert_eq!(
+                editor.selection().ordered().1,
+                crate::text_nav::Spot::new(0, 4)
+            );
+            // The paragraph east goes to each of them.
+            let press = |name: &str| {
+                let menu = links.bookmark_menu();
+                let found = items(&menu).into_iter().find(|(n, _)| n == name);
+                found.unwrap().1.unwrap().emit_clicked();
+                show();
+                editor.format().link.unwrap().to_string()
+            };
+            editor.go_to_bookmark("east");
+            editor.set_link("https://desk.example/");
+            show();
+            let bookmark = links
+                .offered
+                .borrow()
+                .0
+                .iter()
+                .position(|k| *k == Kind::Bookmark);
+            links.kind.set_selected(bookmark.unwrap() as u32);
+            assert_eq!(press("sunset"), "#sunset");
+            let to_part = press("A part");
+            assert_eq!(to_part, "#A part");
+            show();
+            assert_eq!(names(), ["A part", "east", "sunset"]);
+            let row = links.rows.borrow()[2].clone();
+            button(&*row, "Remove Bookmark").emit_clicked();
+            show();
+            assert_eq!(names(), ["A part", "east"]);
+            // Heading 2 and Heading 3 are suggested from the start, and the
+            // rows choose others.
+            let on = || -> Vec<String> {
+                let styles = editor.paragraph_styles();
+                let rows = links.suggestion_rows.borrow();
+                rows.iter()
+                    .filter(|(_, row)| row.is_active())
+                    .filter_map(|(id, _)| styles.iter().find(|(s, _)| s == id))
+                    .map(|(_, name)| name.clone())
+                    .collect()
+            };
+            assert_eq!(on(), ["Heading 2", "Heading 3"]);
+            assert_eq!(links.suggested.subtitle(), "2 styles");
+            let row = links
+                .suggestion_rows
+                .borrow()
+                .iter()
+                .find(|(id, _)| *id == heading)
+                .unwrap()
+                .1
+                .clone();
+            row.set_active(false);
+            show();
+            assert_eq!(on(), ["Heading 3"]);
+            assert!(editor.bookmark_choices().1.is_empty());
+        });
+    }
+
+    /// B-261, the survey of Pages (PS-2105, PS-2106): the group of the
+    /// table of contents sets its range, the styles that it lists, which
+    /// of them show the page, and whether the numbers are links.
+    #[test]
+    fn b261_the_rows_of_a_table_of_contents_change_it() {
+        crate::with_gtk(|| {
+            let document = crate::with_ready_styles(Document::new_word_processing());
+            let view = DocumentView::new();
+            let editor = TextEditor::new(&view, document);
+            editor.replace_selection("Typing", "Chapter one");
+            let shown = editor.clone();
+            let group = TocGroup::new(Rc::new(move || Some(shown.clone())));
+            let show = || group.show(&editor.format());
+            show();
+            // The range is that of a table, with none at the cursor.
+            assert!(!group.range.is_visible());
+            editor.insert_table_of_contents();
+            editor.go_to_paragraph(0);
+            show();
+            assert!(group.range.is_visible());
+            for (index, (scope, _)) in TOC_SCOPES.into_iter().enumerate().rev() {
+                group.range.set_selected(index as u32);
+                assert_eq!(editor.format().toc_scope, Some(scope));
+                show();
+            }
+            let row = |name: &str| {
+                let styles = editor.paragraph_styles();
+                let (id, _) = styles.iter().find(|(_, n)| n == name).unwrap();
+                let rows = group.rows.borrow();
+                let (_, row, number) = rows.iter().find(|(style, ..)| style == id).unwrap();
+                (*id, row.clone(), number.clone())
+            };
+            let (id, body, number) = row("Body");
+            let level = || {
+                show();
+                editor.format().text_settings.toc.level(id).copied()
+            };
+            assert!(level().is_none() && !number.is_sensitive());
+            body.set_active(true);
+            assert!(level().unwrap().page_number && number.is_sensitive());
+            number.set_active(false);
+            assert!(!level().unwrap().page_number);
+            body.set_active(false);
+            assert!(level().is_none());
+            let links = || editor.format().text_settings.toc.page_links;
+            let before = links();
+            group.page_links.set_active(!before);
+            assert_eq!(links(), !before);
+        });
+    }
 }

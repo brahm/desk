@@ -984,4 +984,90 @@ mod tests {
             })
         );
     }
+
+    /// B-261, the survey of Pages (PS-1381, PS-1382, PS-1385 to PS-1391): the rows
+    /// change the colors, the stops, the kind of the gradient, and the size
+    /// and the color of a picture.
+    #[test]
+    fn b261_each_row_of_a_fill_changes_its_part() {
+        crate::with_gtk(|| {
+            let kinds = [Kind::Plain, Kind::Gradient, Kind::Advanced, Kind::Image];
+            let rows = FillRows::new(&[&kinds[..], &[Kind::TintedImage]].concat(), "Color Fill");
+            let (red, blue) = (Rgba::rgb(200, 0, 0), Rgba::rgb(0, 0, 200));
+            rows.select(Kind::Gradient);
+            rows.fill_color.set_rgba(&to_gdk(red));
+            rows.gradient_end.set_rgba(&to_gdk(blue));
+            rows.gradient_angle.set_value(30.0);
+            let gradient = Fill::Gradient {
+                from: red,
+                to: blue,
+                angle: 3000,
+            };
+            assert_eq!(rows.value(), Some(gradient));
+            rows.reverse();
+            let reversed = Fill::Gradient {
+                from: blue,
+                to: red,
+                angle: 3000,
+            };
+            assert_eq!(rows.value(), Some(reversed));
+
+            let stops = |stops: &[(u16, Rgba)]| -> Vec<GradientStop> {
+                let stop = |&(at, color): &(u16, Rgba)| GradientStop::new(at, color);
+                stops.iter().map(stop).collect()
+            };
+            let advanced = Fill::Advanced(Gradient {
+                stops: stops(&[(0, red), (500, blue), (1000, Rgba::WHITE)]),
+                angle: 0,
+                center: None,
+            });
+            rows.show(Some(&advanced), Rgba::BLACK);
+            let now = || match rows.value() {
+                Some(Fill::Advanced(gradient)) => gradient,
+                other => panic!("{other:?}"),
+            };
+            rows.gradient_kind.set_selected(1);
+            assert!(now().center.is_some(), "radial");
+            rows.gradient_kind.set_selected(0);
+            assert_eq!(now().center, None, "linear");
+            rows.reverse();
+            let turned = stops(&[(0, Rgba::WHITE), (500, blue), (1000, red)]);
+            assert_eq!(now().stops, turned);
+            rows.reverse();
+            rows.stop_blend.set_value(30.0);
+            assert_ne!(now().stops[0], GradientStop::new(0, red), "its blend point");
+            assert_eq!(now().stops[1], GradientStop::new(500, blue));
+            rows.gradient_remove.emit_clicked();
+            assert_eq!(now().stops.len(), 2);
+
+            let picture = crate::bullet_pictures::default_picture().unwrap();
+            let image = |mode, tint| Fill::Image {
+                picture: picture.clone(),
+                mode,
+                tint,
+            };
+            let first = image(ImageFill::ScaleToFill, None);
+            rows.show(Some(&first), Rgba::BLACK);
+            for (index, mode) in [
+                ImageFill::ScaleToFill,
+                ImageFill::ScaleToFit,
+                ImageFill::Stretch,
+                ImageFill::OriginalSize,
+                ImageFill::Tile(100),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                rows.image_mode.set_selected(index as u32);
+                assert_eq!(rows.value(), Some(image(mode, None)));
+            }
+            rows.show(Some(&first), Rgba::BLACK);
+            rows.select(Kind::TintedImage);
+            rows.fill_color.set_rgba(&to_gdk(blue));
+            // An opaque tint would hide the picture: it goes to half.
+            let half = Rgba { a: 128, ..blue };
+            let tinted = image(ImageFill::ScaleToFill, Some(half));
+            assert_eq!(rows.value(), Some(tinted));
+        });
+    }
 }

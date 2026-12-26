@@ -1487,4 +1487,45 @@ mod tests {
             assert_eq!(editor.changes_at_selection(), [moved]);
         });
     }
+
+    /// B-261, the survey of Pages (PS-2121, PS-2094): a change is accepted
+    /// or rejected by itself, or with all the others, in one step to undo.
+    #[test]
+    fn b261_changes_are_accepted_and_rejected() {
+        crate::with_gtk(|| {
+            let mut document = Document::new_word_processing();
+            document
+                .transact("Changes", |edit| {
+                    let start = edit.document().start();
+                    edit.insert_text(start, "one two three")?;
+                    let p = start.paragraph;
+                    let added = edit.add_change(ChangeKind::Insertion, "Ana", None)?;
+                    let gone = edit.add_change(ChangeKind::Deletion, "Bo", None)?;
+                    edit.mark_change(Position::new(p, 0), Position::new(p, 4), added)?;
+                    edit.mark_change(Position::new(p, 7), Position::new(p, 13), gone)?;
+                    Ok(())
+                })
+                .unwrap();
+            let editor = TextEditor::new(&crate::view::DocumentView::new(), document);
+            let text = || editor.document().body().get(0).unwrap().text();
+            let left = || editor.document().changes().iter().count();
+            for (at, accept, words) in [
+                (1, true, "one two three"),
+                (1, false, "two three"),
+                (9, true, "one two"),
+                (9, false, "one two three"),
+            ] {
+                editor.select(Selection::cursor(Spot::new(0, at)));
+                assert_eq!(editor.resolve_selected_changes(accept), 1);
+                assert_eq!((text().as_str(), left()), (words, 1));
+                editor.undo();
+                assert_eq!((text().as_str(), left()), ("one two three", 2));
+                assert_eq!(editor.resolve_all_changes(accept), 2);
+                assert_eq!(left(), 0);
+                assert_eq!(text(), if accept { "one two" } else { "two three" });
+                editor.undo();
+                assert_eq!((text().as_str(), left()), ("one two three", 2));
+            }
+        });
+    }
 }
