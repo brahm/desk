@@ -19,14 +19,16 @@ use imbl::OrdMap;
 
 use crate::Rgba;
 use crate::error::ModelError;
-use crate::format::{BorderStyle, CharAttrs, ParaAttrs};
+use crate::format::{Alignment, BorderStyle, CharAttrs, ParaAttrs};
 use crate::id::NodeId;
 use crate::object::{
     Fill, FrameStyle, GraphicStyle, Object, ObjectKind, ObjectShadow, PictureFrame, Stroke,
-    VerticalAlignment, Wrap,
+    TextBox, VerticalAlignment, Wrap,
 };
 use crate::op::Op;
+use crate::story::Story;
 use crate::style::StyleId;
+use crate::text::Paragraph;
 use crate::transaction::Edit;
 use crate::units::Length;
 
@@ -76,6 +78,11 @@ impl ObjectStyleKind {
         }
     }
 
+    /// Whether objects of the kind hold text, which their styles set.
+    pub fn has_text(self) -> bool {
+        matches!(self, Self::Shape | Self::TextBox)
+    }
+
     /// Its name in files.
     pub fn name(self) -> &'static str {
         match self {
@@ -104,11 +111,54 @@ pub struct ObjectStyle {
     pub kind: ObjectStyleKind,
     /// How it fills and outlines the object.
     pub graphic: GraphicStyle,
+    /// How it sets the text of a shape or a text box, or none when it
+    /// says nothing of it, as the styles of a new document.
+    pub text: Option<Arc<ObjectText>>,
+}
+
+/// How the text of a shape or a text box is set, as an object style keeps
+/// it (B-300): the room around it, its place, and how its first letters are
+/// formatted. A list, a link and the like are of the text itself.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ObjectText {
+    /// The room between the frame and the text.
+    pub inset: Length,
+    /// Where the text sits in the frame.
+    pub vertical: VerticalAlignment,
+    /// The paragraph style of the text, or the default one of the document
+    /// when none.
+    pub paragraph_style: Option<StyleId>,
+    /// The paragraph formatting of the text.
+    pub paragraph: ParaAttrs,
+    /// The character formatting of the text.
+    pub character: CharAttrs,
+}
+
+impl ObjectText {
+    /// The text that no style sets: 4 pt from the frame, at the top of a
+    /// text box and in the middle of a shape, both ways.
+    pub fn plain(kind: ObjectStyleKind) -> Self {
+        let centered = kind != ObjectStyleKind::TextBox;
+        Self {
+            inset: Length::from_points(4),
+            vertical: if centered {
+                VerticalAlignment::Middle
+            } else {
+                VerticalAlignment::Top
+            },
+            paragraph_style: None,
+            paragraph: ParaAttrs {
+                alignment: centered.then_some(Alignment::Center),
+                ..ParaAttrs::default()
+            },
+            character: CharAttrs::default(),
+        }
+    }
 }
 
 impl ObjectStyle {
-    /// Whether an object looks as the style says. The ends of a line are
-    /// the line's own, and do not count.
+    /// Whether an object looks as the style says, its text aside. The ends
+    /// of a line are the line's own, and do not count.
     pub fn matches(&self, graphic: &GraphicStyle) -> bool {
         self.applied_to(graphic) == *graphic
     }
@@ -127,51 +177,24 @@ impl ObjectStyle {
     }
 }
 
-/// What a new text box of a document takes besides the look of its
-/// default style: the room around its text, where the text sits, how the
-/// body goes around it and how its text is formatted, as Format >
-/// Advanced > Set as Default Text Box Appearance of Pages 15.4 keeps them
-/// (PXV-10). Its size is not part of it.
+/// The object styles of a document, the default of each kind, and how the
+/// body goes around a new text box.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct TextBoxDefault {
-    /// The room between the frame and the text.
-    pub inset: Length,
-    /// Where the text sits in the frame.
-    pub vertical: VerticalAlignment,
-    /// How the text of the body goes around the box.
-    pub wrap: Wrap,
-    /// The paragraph style of its text, or the default one of the
-    /// document when none.
-    pub paragraph_style: Option<StyleId>,
-    /// The paragraph formatting of its text.
-    pub paragraph: ParaAttrs,
-    /// The character formatting of its text.
-    pub character: CharAttrs,
-}
-
-impl Default for TextBoxDefault {
-    /// A new text box of Desk until a document says otherwise: 4 pt
-    /// around the text, at the top, in front of the body, with the text
-    /// of the default paragraph style.
-    fn default() -> Self {
-        Self {
-            inset: Length::from_points(4),
-            vertical: VerticalAlignment::default(),
-            wrap: Wrap::Through,
-            paragraph_style: None,
-            paragraph: ParaAttrs::default(),
-            character: CharAttrs::default(),
-        }
-    }
-}
-
-/// The object styles of a document, the default of each kind, and what a
-/// new text box takes besides its look.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ObjectStyles {
     styles: OrdMap<StyleId, ObjectStyle>,
     defaults: OrdMap<ObjectStyleKind, StyleId>,
-    text_box: TextBoxDefault,
+    text_box_wrap: Wrap,
+}
+
+impl Default for ObjectStyles {
+    /// None, and new text boxes in front of the body.
+    fn default() -> Self {
+        Self {
+            styles: OrdMap::default(),
+            defaults: OrdMap::default(),
+            text_box_wrap: Wrap::Through,
+        }
+    }
 }
 
 /// The look of a style of the library: a fill, a line, a shadow, a
@@ -351,14 +374,14 @@ pub fn library(kind: ObjectStyleKind) -> [(&'static str, GraphicStyle); 6] {
 }
 
 impl ObjectStyles {
-    /// What a new text box takes besides its look (PXV-10).
-    pub fn text_box_default(&self) -> &TextBoxDefault {
-        &self.text_box
+    /// How the text of the body goes around a new text box (PXV-10).
+    pub fn text_box_wrap(&self) -> Wrap {
+        self.text_box_wrap
     }
 
-    /// Sets what a new text box takes besides its look (PXV-10).
-    pub fn set_text_box_default(&mut self, default: TextBoxDefault) {
-        self.text_box = default;
+    /// Sets how the text of the body goes around a new text box (PXV-10).
+    pub fn set_text_box_wrap(&mut self, wrap: Wrap) {
+        self.text_box_wrap = wrap;
     }
 
     /// The styles of the library, with identifiers from `new_id`: six
@@ -375,6 +398,7 @@ impl ObjectStyles {
                         name: name.into(),
                         kind,
                         graphic,
+                        text: None,
                     },
                 );
                 if index == 0 {
@@ -489,14 +513,141 @@ impl crate::Document {
             return false;
         };
         apply_object_style(object, style);
+        if let (Some(set), Some(text)) = (&style.text, object.text_box_mut()) {
+            (text.inset, text.vertical) = (set.inset, set.vertical);
+        }
         true
     }
 
     /// The style that an object took, and whether it still looks as the
-    /// style says.
+    /// style says, with the start of its text.
     pub fn object_style_of(&self, object: &Object) -> Option<(&ObjectStyle, bool)> {
         let style = self.object_styles.get(object.object_style?)?;
-        Some((style, style.matches(&object.style)))
+        let same = style.matches(&object.style)
+            && (style.text.is_none()
+                || self
+                    .object_text(object)
+                    .is_none_or(|text| text == self.text_of_style(style)));
+        Some((style, same))
+    }
+
+    /// The style that an object took, when a new object of the style would
+    /// look the same, with its text.
+    pub fn style_worn_by(&self, object: &Object) -> Option<&ObjectStyle> {
+        let (style, same) = self.object_style_of(object)?;
+        let text = self.object_text(object);
+        (same && text.is_none_or(|text| text == self.text_of_style(style))).then_some(style)
+    }
+
+    /// How a style sets the text of an object, in a paragraph style that
+    /// the document has.
+    fn text_of_style(&self, style: &ObjectStyle) -> ObjectText {
+        let mut text = style
+            .text
+            .as_deref()
+            .cloned()
+            .unwrap_or_else(|| ObjectText::plain(style.kind));
+        let styles = self.styles();
+        text.paragraph_style = text
+            .paragraph_style
+            .filter(|id| styles.paragraph(*id).is_some())
+            .or(Some(styles.default_paragraph()));
+        text
+    }
+
+    /// How the text of a new object of a kind is set, by its default style.
+    pub fn new_text(&self, kind: ObjectStyleKind) -> ObjectText {
+        let style = self.object_styles.default_for(kind);
+        style.map_or_else(
+            || ObjectText::plain(kind),
+            |style| self.text_of_style(style),
+        )
+    }
+
+    /// How the first text of an object is set, by the style that it took.
+    pub fn first_text(&self, object: &Object) -> ObjectText {
+        let own = object
+            .object_style
+            .and_then(|id| self.object_styles.get(id));
+        match own {
+            Some(style) => self.text_of_style(style),
+            None => {
+                let kind = ObjectStyleKind::of(&object.kind);
+                ObjectText::plain(kind.unwrap_or(ObjectStyleKind::Shape))
+            }
+        }
+    }
+
+    /// An empty paragraph for the first text of an object (OBJ-13).
+    pub fn first_paragraph(&self, object: &Object, id: NodeId) -> Paragraph {
+        let text = self.first_text(object);
+        let style = text
+            .paragraph_style
+            .unwrap_or_else(|| self.styles().default_paragraph());
+        Paragraph::from_runs(id, style, text.paragraph, [])
+            .unwrap_or_else(|_| Paragraph::new(id, style))
+    }
+
+    /// The first text of a shape, with the room and the place that its style
+    /// gives it.
+    pub(crate) fn first_text_box(&self, object: &Object, paragraphs: Vec<Paragraph>) -> TextBox {
+        let text = self.first_text(object);
+        TextBox {
+            inset: text.inset,
+            vertical: text.vertical,
+            ..TextBox::in_shape(paragraphs.into())
+        }
+    }
+
+    /// How the text of an object is set where it starts, or none when it
+    /// has no text.
+    pub fn object_text(&self, object: &Object) -> Option<ObjectText> {
+        let text = object.text_box()?;
+        let story = self.story_paragraphs(Story::TextBox(object.id));
+        let first = story.first()?;
+        Some(ObjectText {
+            inset: text.inset,
+            vertical: text.vertical,
+            paragraph_style: Some(first.style()),
+            paragraph: own_formatting(first),
+            character: first.runs().next().map_or_else(CharAttrs::default, |run| {
+                self.own_letters(run.style, &run.attrs)
+            }),
+        })
+    }
+
+    /// Whether every paragraph and every letter of an object is set as a
+    /// style would set it.
+    fn is_all_set_as(&self, object: &Object, set: &ObjectText) -> bool {
+        self.object_text(object).as_ref() == Some(set)
+            && self
+                .story_paragraphs(Story::TextBox(object.id))
+                .iter()
+                .all(|paragraph| {
+                    Some(paragraph.style()) == set.paragraph_style
+                        && own_formatting(paragraph) == set.paragraph
+                        && paragraph
+                            .runs()
+                            .all(|run| self.own_letters(run.style, &run.attrs) == set.character)
+                })
+    }
+
+    /// What letters have over their paragraph style: the attributes of
+    /// their character style and their own.
+    fn own_letters(&self, style: Option<StyleId>, attrs: &CharAttrs) -> CharAttrs {
+        let mut letters = style
+            .and_then(|id| self.flat_character_style(id))
+            .map_or_else(CharAttrs::default, |style| style.character);
+        letters.merge(&attrs.without_field());
+        letters
+    }
+}
+
+/// The formatting of a paragraph over its style that an object style keeps.
+fn own_formatting(paragraph: &Paragraph) -> ParaAttrs {
+    ParaAttrs {
+        list_style: None,
+        ..paragraph.attrs().without_structure()
     }
 }
 
@@ -519,9 +670,51 @@ impl Edit {
         self.set_object_styles(styles)
     }
 
-    /// Gives objects the look of a style, which they remember. Objects of
-    /// another kind than the style's, or locked, stay as they are.
+    /// Gives objects the look of a style, which they remember, and sets
+    /// their text as it says. Objects of another kind than the style's, or
+    /// locked, stay as they are.
     pub fn apply_object_style(&mut self, ids: &[NodeId], style: StyleId) -> Result<(), ModelError> {
+        self.apply_object_look(ids, style)?;
+        let document = self.document();
+        let Some(style) = document.object_styles().get(style) else {
+            return Ok(());
+        };
+        if style.text.is_none() {
+            return Ok(());
+        }
+        let text = document.text_of_style(style);
+        let of_style = |id: &NodeId| {
+            let object = document.objects().get(*id);
+            object.is_some_and(|o| !o.locked && o.object_style == Some(style.id))
+        };
+        for id in ids.iter().copied().filter(of_style).collect::<Vec<_>>() {
+            self.set_object_text(id, &text)?;
+        }
+        Ok(())
+    }
+
+    /// Sets the text of an object as a style says, all of it alike. A shape
+    /// with no text yet takes it with its first text, and a box that goes on
+    /// with the text of another only its own room and place.
+    fn set_object_text(&mut self, id: NodeId, set: &ObjectText) -> Result<(), ModelError> {
+        let Some(mut object) = self.document().objects().get(id).cloned() else {
+            return Ok(());
+        };
+        if let Some(text) = object.text_box_mut() {
+            (text.inset, text.vertical) = (set.inset, set.vertical);
+        }
+        self.replace_object(object)?;
+        let story = Story::TextBox(id);
+        if self.document().text_box_head(id) != id
+            || self.document().story_paragraphs(story).is_empty()
+        {
+            return Ok(());
+        }
+        self.format_whole_story(story, |edit, from, to| edit.set_text(from, to, set))
+    }
+
+    /// Gives objects the look of a style alone, as Apply Shape Style Only.
+    pub fn apply_object_look(&mut self, ids: &[NodeId], style: StyleId) -> Result<(), ModelError> {
         let style = self
             .document()
             .object_styles()
@@ -541,13 +734,14 @@ impl Edit {
         Ok(())
     }
 
-    /// Makes a new style of a kind with a look, named from `name`, and
-    /// gives back its identifier.
+    /// Makes a new style of a kind with a look and how it sets its text,
+    /// named from `name`, and gives back its identifier.
     pub fn add_object_style(
         &mut self,
         kind: ObjectStyleKind,
         name: &str,
         graphic: GraphicStyle,
+        text: Option<ObjectText>,
     ) -> Result<StyleId, ModelError> {
         let id = self.new_id();
         let name = self.document().object_styles().unique_name(kind, name);
@@ -557,6 +751,7 @@ impl Edit {
                 name: name.into(),
                 kind,
                 graphic,
+                text: text.map(Arc::new),
             });
             Ok(())
         })?;
@@ -564,12 +759,15 @@ impl Edit {
     }
 
     /// Gives a style a new look, as Update Style takes it from the
-    /// selection. The objects that took the style and still looked as it
-    /// did take the new look; those changed since keep theirs.
+    /// selection, and a new way to set its text, unless there is none. The
+    /// objects that took the style and still looked as it did take the new
+    /// look, and those whose text was all as it said the new text; those
+    /// changed since keep theirs.
     pub fn redefine_object_style(
         &mut self,
         id: StyleId,
         graphic: GraphicStyle,
+        text: Option<ObjectText>,
     ) -> Result<(), ModelError> {
         let old = self
             .document()
@@ -579,14 +777,22 @@ impl Edit {
             .ok_or(ModelError::UnknownStyle(id))?;
         let new = ObjectStyle {
             graphic,
+            text: text.map(Arc::new).or(old.text.clone()),
             ..old.clone()
         };
-        let followers: Vec<Object> = self
-            .document()
-            .objects()
-            .iter()
-            .filter(|o| o.object_style == Some(id) && old.matches(&o.style))
+        let document = self.document();
+        let set = document.text_of_style(&old);
+        let of_style = || {
+            let objects = document.objects().iter();
+            objects.filter(|o| o.object_style == Some(id))
+        };
+        let followers: Vec<Object> = of_style()
+            .filter(|o| old.matches(&o.style))
             .cloned()
+            .collect();
+        let with_text: Vec<NodeId> = of_style()
+            .filter(|o| new.text != old.text && document.is_all_set_as(o, &set))
+            .map(|o| o.id)
             .collect();
         self.change_object_styles(|styles| {
             styles.insert(new.clone());
@@ -595,6 +801,10 @@ impl Edit {
         for mut object in followers {
             object.style = new.applied_to(&object.style);
             self.replace_object(object)?;
+        }
+        let set = self.document().text_of_style(&new);
+        for id in with_text {
+            self.set_object_text(id, &set)?;
         }
         Ok(())
     }
@@ -630,55 +840,37 @@ impl Edit {
         })
     }
 
-    /// Makes a text box the appearance of the new text boxes of the
-    /// document, as Set as Default Text Box Appearance of Pages 15.4
-    /// (PXV-10): its look becomes the default text box style, its own
-    /// style when it still looks as it or a new one named `name`, and its
-    /// inset, the place of its text, its wrap and the formatting of the
-    /// start of its text are kept for the text of new boxes.
+    /// Makes a shape or a text box the appearance of the new text boxes of
+    /// the document, as Set as Default Text Box Appearance of Pages 15.4
+    /// (PXV-10): the style of the box, when it still looks as it, or a new
+    /// one named `name`, with how the start of its text is set, becomes the
+    /// default, and new boxes take its wrap too.
     pub fn set_default_text_box(&mut self, id: NodeId, name: &str) -> Result<(), ModelError> {
-        let object = self
-            .document()
+        let document = self.document();
+        let object = document
             .objects()
             .get(id)
             .cloned()
             .ok_or(ModelError::UnknownObject(id))?;
-        let ObjectKind::TextBox(text) = &object.kind else {
+        let Some(text) = document.object_text(&object) else {
             return Ok(());
         };
-        let style = match self
-            .document()
-            .object_style_of(&object)
-            .filter(|(_, same)| *same)
-        {
-            Some((style, _)) => style.id,
+        let own = document
+            .style_worn_by(&object)
+            .filter(|style| style.kind == ObjectStyleKind::TextBox)
+            .map(|style| style.id);
+        let style = match own {
+            Some(style) => style,
             None => {
-                let style =
-                    self.add_object_style(ObjectStyleKind::TextBox, name, object.style.clone())?;
-                self.apply_object_style(&[id], style)?;
+                let kind = ObjectStyleKind::TextBox;
+                let style = self.add_object_style(kind, name, object.style.clone(), Some(text))?;
+                self.apply_object_look(&[id], style)?;
                 style
             }
         };
-        let first = text.paragraphs.first();
-        let character = first
-            .and_then(|p| p.runs().next())
-            .map(|run| CharAttrs {
-                field: None,
-                link: None,
-                ..run.attrs.clone()
-            })
-            .unwrap_or_default();
-        let default = TextBoxDefault {
-            inset: text.inset,
-            vertical: text.vertical,
-            wrap: object.wrap,
-            paragraph_style: first.map(crate::Paragraph::style),
-            paragraph: first.map(|p| p.attrs().clone()).unwrap_or_default(),
-            character,
-        };
         self.change_object_styles(|styles| {
             styles.set_default(style);
-            styles.set_text_box_default(default);
+            styles.set_text_box_wrap(object.wrap);
             Ok(())
         })
     }
@@ -791,14 +983,14 @@ mod tests {
         let styles = document.object_styles();
         let style = styles.default_for(ObjectStyleKind::TextBox).unwrap();
         assert_eq!(style.graphic.opacity, 50);
-        let default = styles.text_box_default();
+        let default = style.text.as_deref().unwrap();
         assert_eq!(default.inset, Length::from_points(9));
         assert_eq!(default.vertical, VerticalAlignment::Middle);
-        assert_eq!(default.wrap, Wrap::AboveAndBelow);
+        assert_eq!(styles.text_box_wrap(), Wrap::AboveAndBelow);
         assert_eq!(default.paragraph_style, Some(body));
         assert_eq!(default.character, bold);
         assert_eq!(
-            TextBoxDefault::default().inset,
+            ObjectText::plain(ObjectStyleKind::TextBox).inset,
             Length::from_points(4),
             "the default of Desk"
         );
@@ -841,7 +1033,7 @@ mod tests {
         };
         document
             .transact("Update Style", |edit| {
-                edit.redefine_object_style(style, red.clone())
+                edit.redefine_object_style(style, red.clone(), None)
             })
             .unwrap();
         assert_eq!(document.objects().get(first).unwrap().style, red);
@@ -918,10 +1110,18 @@ mod tests {
         let mut document = Document::new_word_processing();
         let (a, b) = document
             .transact("New", |edit| {
-                let a =
-                    edit.add_object_style(ObjectStyleKind::Shape, "Blue", GraphicStyle::default())?;
-                let b =
-                    edit.add_object_style(ObjectStyleKind::Shape, "Mine", GraphicStyle::default())?;
+                let a = edit.add_object_style(
+                    ObjectStyleKind::Shape,
+                    "Blue",
+                    GraphicStyle::default(),
+                    None,
+                )?;
+                let b = edit.add_object_style(
+                    ObjectStyleKind::Shape,
+                    "Mine",
+                    GraphicStyle::default(),
+                    None,
+                )?;
                 Ok((a, b))
             })
             .unwrap()

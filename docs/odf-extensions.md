@@ -266,18 +266,19 @@ which other programs draw solid.
 
 #### `desk:text-box-paragraph-style`
 
-- **Feature:** the appearance of new text boxes of a document, as Set as
-  Default Text Box Appearance of Pages 15.4 sets it (PXV-10). The rest of
-  it is standard ODF on the same default text box style: `fo:padding`,
-  `draw:textarea-vertical-align`, `style:wrap` and `style:run-through`
-  in its graphic properties, and the formatting of the text in its
-  `style:paragraph-properties` and `style:text-properties`, which Desk
-  writes only once the document has set it.
-- **On:** the same element as `desk:object-style`, of the default text
-  box style.
-- **Value:** the name of the paragraph style of the text of new text
-  boxes.
-- **Fallback:** other programs give new text boxes their own text.
+- Feature: how an object style sets the text of a shape or a text box
+  (B-300), and so how the text of new text boxes is set, as Set as Default
+  Text Box Appearance of Pages 15.4 does (PXV-10). The rest of it is
+  standard ODF on the same style: `fo:padding` and
+  `draw:textarea-vertical-align` in its graphic properties, and the
+  formatting of the text in its `style:paragraph-properties` and
+  `style:text-properties`. A style that says nothing of the text has none
+  of them. The default text box style has `style:wrap` and
+  `style:run-through` too, once the document has set them.
+- On: the same element as `desk:object-style`, of a style of shapes or
+  text boxes.
+- Value: the name of the paragraph style of the text.
+- Fallback: other programs give new text boxes their own text.
 
 ### Master pages (`style:graphic-properties`)
 

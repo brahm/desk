@@ -2805,6 +2805,163 @@ fn s087_a_new_text_box_takes_the_default_appearance() {
     });
 }
 
+/// S086, T169 (B-125-text-panes AC-48 to AC-51): a style made from a shape or
+/// a text box sets the text too, unless the look alone is asked for.
+#[test]
+fn s086_t169_b300_a_style_of_a_shape_sets_its_text() {
+    use desk_model::{Alignment, FontWeight, ObjectText, ParaAttrs, VerticalAlignment};
+    crate::with_gtk(|| {
+        with_words("One\nTwo", |editor, surface, id| {
+            let say = |what: &str| format!("{what} on a {surface}");
+            let bold = CharAttrs {
+                weight: Some(FontWeight::BOLD),
+                font_size: Some(Length::from_points(23)),
+                ..CharAttrs::default()
+            };
+            let right = ParaAttrs {
+                alignment: Some(Alignment::Right),
+                ..ParaAttrs::default()
+            };
+            let text = |id: NodeId| -> ObjectText {
+                let document = editor.document();
+                let object = document.objects().get(id).unwrap();
+                document.object_text(object).unwrap()
+            };
+            let boxed = |x: f64, words: &str| {
+                let id = shape(editor, NewShape::TextBox, (x, 200.0, 120.0, 60.0));
+                editor.edit_text_box(id, 0, None);
+                editor.select_all();
+                editor.replace_selection("Typing", words);
+                editor.leave_story(None);
+                id
+            };
+            editor.set_character_attrs("Look", &bold);
+            editor.set_paragraph_attrs("Look", &right);
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            editor.set_object("Inset", |object| {
+                let text = object.text_box_mut().unwrap();
+                text.inset = Length::from_points(13);
+                text.vertical = VerticalAlignment::Bottom;
+                object.style.fill = Some(Fill::Color(Rgba::rgb(250, 220, 90)));
+            });
+            editor.new_object_style();
+            let style = selected(editor).object_style.unwrap();
+            let set = text(id);
+            assert_eq!(set.character, bold, "{}", say("the text of the style"));
+            assert!(!editor.object_info().unwrap().styles.modified);
+
+            // The whole text of another box takes it, and its list stays.
+            let other = boxed(60.0, "Three\nFour");
+            editor.select_objects(vec![other]);
+            let plain = text(other);
+            changes(editor, &say("the look alone"), || {
+                editor.apply_object_look(style);
+            });
+            assert_eq!(text(other), plain, "{}", say("the text left as it is"));
+            assert!(editor.object_info().unwrap().styles.modified);
+            changes(editor, &say("the style with its text"), || {
+                editor.apply_object_style(style);
+            });
+            assert_eq!(text(other), set);
+            let story = editor.document().story_paragraphs(Story::TextBox(other));
+            let last_run = story[1].runs().next().unwrap().attrs.clone();
+            assert_eq!((story[1].text(), last_run), ("Four".into(), bold.clone()));
+
+            // A style of the document says nothing of the text.
+            let blue = editor.object_info().unwrap().styles.styles[4].id;
+            changes(editor, &say("a ready style"), || {
+                editor.apply_object_style(blue);
+            });
+            assert_eq!(text(other), set);
+            changes(editor, &say("the style again"), || {
+                editor.apply_object_style(style);
+            });
+
+            // Updated, the boxes whose text was as it said follow it, and one
+            // with a word of its own keeps its text.
+            let own = boxed(200.0, "Five and six");
+            editor.select_objects(vec![own]);
+            editor.apply_object_style(style);
+            editor.edit_text_box(own, 0, None);
+            pick(editor, (0, 5), (0, 8));
+            let red = CharAttrs {
+                color: Some(Rgba::rgb(200, 0, 0)),
+                ..CharAttrs::default()
+            };
+            editor.set_character_attrs("Look", &red);
+            editor.leave_story(None);
+            editor.select_objects(vec![id]);
+            editor.set_object("Inset", |object| {
+                object.text_box_mut().unwrap().inset = Length::from_points(5);
+            });
+            changes(editor, &say("the style updated"), || {
+                editor.update_object_style();
+            });
+            let five = Length::from_points(5);
+            assert_eq!(
+                [id, other, own].map(|id| text(id).inset == five),
+                [true, true, false]
+            );
+
+            // The first text of a new shape takes that of the default style.
+            let made = shape(editor, NewShape::Rectangle, (60.0, 300.0, 120.0, 60.0));
+            editor.edit_text_box(made, 0, None);
+            editor.replace_selection("Typing", "Seven");
+            assert_eq!(editor.format().paragraph.alignment, Alignment::Center);
+            editor.select_all();
+            editor.set_character_attrs("Look", &bold);
+            editor.set_paragraph_attrs("Look", &right);
+            editor.leave_story(None);
+            editor.select_objects(vec![made]);
+            editor.set_default_object_style();
+            let next = shape(editor, NewShape::Rectangle, (200.0, 300.0, 120.0, 60.0));
+            editor.edit_text_box(next, 0, None);
+            editor.replace_selection("Typing", "Eight");
+            editor.leave_story(None);
+            assert_eq!(text(next), text(made), "{}", say("the first text"));
+        });
+    });
+}
+
+/// S087 (NS-0320): Set as Default Text Box Appearance while the text of a box
+/// or of a shape is edited, which goes on where it was.
+#[test]
+fn s087_the_default_appearance_is_set_from_the_text_being_edited() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let id = shape(editor, NewShape::Rectangle, (60.0, 60.0, 200.0, 160.0));
+            editor.edit_text_box(id, 0, None);
+            editor.replace_selection("Typing", "Words");
+            editor.select_all();
+            let attrs = CharAttrs {
+                font_size: Some(Length::from_points(31)),
+                ..CharAttrs::default()
+            };
+            editor.set_character_attrs("Look", &attrs);
+            pick(editor, (0, 2), (0, 4));
+            let fill = editor
+                .document()
+                .objects()
+                .get(id)
+                .unwrap()
+                .style
+                .fill
+                .clone();
+            editor.set_default_text_box();
+            assert_eq!(editor.story(), Some(Story::TextBox(id)));
+            assert_eq!(editor.selection().focus, Spot::new(0, 4));
+            editor.leave_story(None);
+            editor.insert_shape(NewShape::TextBox);
+            let look = editor.format().character;
+            assert_eq!(look.font_size, Length::from_points(31), "on a {surface}");
+            editor.leave_story(None);
+            editor.select_objects(vec![last(editor)]);
+            assert_eq!(selected(editor).style.fill, fill, "on a {surface}");
+        });
+    });
+}
+
 /// S088 (T140): each alignment of a text across and down its shape, and its
 /// spacing, show, and each is one action to undo.
 #[test]

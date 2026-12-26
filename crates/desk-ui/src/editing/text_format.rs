@@ -317,16 +317,9 @@ impl TextEditor {
             }
             let paragraphs = document.story_paragraphs(Story::TextBox(*id));
             let has_text = !paragraphs.is_empty();
-            let paragraph = paragraphs.into_iter().next().unwrap_or_else(|| {
-                // A shape with no text: how its first text is set.
-                let style = document.styles().default_paragraph();
-                let attrs = ParaAttrs {
-                    alignment: Some(desk_model::Alignment::Center),
-                    ..ParaAttrs::default()
-                };
-                desk_model::Paragraph::from_runs(object.id, style, attrs, [])
-                    .unwrap_or_else(|_| desk_model::Paragraph::new(object.id, style))
-            });
+            // A shape with no text: how its first text is set.
+            let first = || document.first_paragraph(object, object.id);
+            let paragraph = paragraphs.into_iter().next().unwrap_or_else(first);
             Some(SelectedText {
                 at: usize::from(!paragraph.is_empty()),
                 paragraph,

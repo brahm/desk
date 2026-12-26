@@ -21,7 +21,7 @@ use crate::formatting;
 use crate::tr;
 
 /// The formatting actions, which need a document.
-pub(super) const FORMAT_BAR_ACTIONS: [&str; 27] = [
+pub(super) const FORMAT_BAR_ACTIONS: [&str; 28] = [
     "paragraph-style",
     "new-paragraph-style",
     "update-paragraph-style",
@@ -46,6 +46,7 @@ pub(super) const FORMAT_BAR_ACTIONS: [&str; 27] = [
     "rename-object-style",
     "delete-object-style",
     "apply-one-object-style",
+    "apply-one-object-look",
     "redefine-one-object-style",
     "rename-one-object-style",
     "delete-one-object-style",
@@ -324,6 +325,7 @@ impl DocumentWindow {
         /// A command on one of the object styles.
         type OneStyle = fn(&Rc<DocumentWindow>, &TextEditor, desk_model::StyleId);
         let apply: OneStyle = |_, editor, style| editor.apply_object_style(style);
+        let only: OneStyle = |_, editor, style| editor.apply_object_look(style);
         let redefine: OneStyle = |_, editor, style| editor.redefine_object_style(style);
         let rename: OneStyle = |this, editor, style| this.rename_object_style(editor, style);
         let delete: OneStyle = |_, editor, style| editor.delete_object_style(style);
@@ -334,6 +336,7 @@ impl DocumentWindow {
             ("rename-object-style", false, rename),
             ("delete-object-style", false, delete),
             ("apply-one-object-style", true, apply),
+            ("apply-one-object-look", true, only),
             ("redefine-one-object-style", true, redefine),
             ("rename-one-object-style", true, rename),
             ("delete-one-object-style", true, delete),
@@ -440,6 +443,7 @@ impl DocumentWindow {
             ("new-object-style", has_styles && !locked),
             ("default-object-style", has_styles),
             ("apply-one-object-style", has_styles && !locked),
+            ("apply-one-object-look", has_styles && !locked),
             ("redefine-one-object-style", has_styles && !locked),
             ("rename-one-object-style", has_styles),
             (

@@ -187,6 +187,19 @@ writer/14, tables/19 and slides/14):
   styles of the other objects, and a new movie takes the first. A sound has
   none. The file keeps them, and a file with none takes those of a new
   document.
+- AC-48. A style made or updated from a shape or a text box with text keeps the
+  room around the text, its place, its paragraph style and the formatting of
+  its first letters. A click on the style gives them to all the text of the
+  object. A list, a link, a comment and a tracked change of the text stay.
+- AC-49. Apply Shape Style Only, in the menu of the style, and Alt with a click
+  on it give the look and leave the text as it is. The style of the object then
+  has its asterisk.
+- AC-50. A style updated goes to the text of the objects of the style whose
+  text was all as it said. One with a word formatted by hand keeps its text.
+  The first text typed in a shape is set as its style says.
+- AC-51. Set as Default Text Box Appearance is on while the text of a box or of
+  a shape is edited, takes the look and the text of that object, and leaves the
+  cursor where it was.
 
 ## Out of this item
 
@@ -206,11 +219,11 @@ writer/14, tables/19 and slides/14):
 - Tests of the model for AC-5 and AC-6, on lists and on both directions.
 - Tests of the rows and of the drawing on a page, a sheet and a slide for
   AC-4, AC-5, AC-7, AC-8, AC-11, AC-13 to AC-15, AC-20 to AC-28, AC-35, AC-37
-  to AC-39 and AC-42 to AC-47, and on a page for AC-12, AC-17, AC-18 and AC-29 to
+  to AC-39 and AC-42 to AC-51, and on a page for AC-12, AC-17, AC-18 and AC-29 to
   AC-34.
 - Tests of the model for AC-40 and AC-44, and of the names for AC-41.
 - Tests of the layout for AC-21, in an oval.
-- Tests of the file for AC-7, AC-16, AC-20, AC-36 and AC-47, and the corpus files of
+- Tests of the file for AC-7, AC-16, AC-20, AC-36, AC-47 and AC-48, and the corpus files of
   FMT-04 and FMT-14.
 - The UI tests of the Inspector for the names of the controls.
 
