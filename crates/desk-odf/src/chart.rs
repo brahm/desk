@@ -4,9 +4,14 @@
 //! Charts: the embedded objects (`draw:object`) whose package entry holds
 //! an `office:chart`, with their data in a table of their own.
 
+use std::collections::BTreeSet;
+
 use crate::budget::{self, Cost};
+use crate::data_style::DataStyle;
+use crate::draw::{Gradient, StrokeDash};
 use crate::error::OdfError;
 use crate::ns::{CHART, DESK, DRAW, OFFICE, STYLE, SVG, TABLE, TEXT};
+use crate::text::Properties;
 use crate::units::{Color, Length};
 use crate::write::VERSION;
 use crate::xml::{Element, Writer, parse};
@@ -48,6 +53,62 @@ pub struct ChartDocument {
     pub categories: Vec<String>,
     /// The series.
     pub series: Vec<ChartSeries>,
+    /// How it looks: written, and not read.
+    pub looks: Option<ChartLooks>,
+}
+
+/// The look of a part of a chart, as its style says it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ChartLook {
+    /// `style:chart-properties`: the name of each attribute and its value.
+    pub chart: Vec<(&'static str, String)>,
+    /// The other properties: its line, its fill and its text.
+    pub properties: Properties,
+    /// `style:data-style-name`: the name of one of [`ChartLooks::numbers`].
+    pub number: Option<String>,
+}
+
+/// The look of an axis of a chart.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct AxisLook {
+    /// The axis.
+    pub axis: ChartLook,
+    /// Its title.
+    pub title: ChartLook,
+    /// Its major gridlines, if it has them.
+    pub major: Option<ChartLook>,
+    /// Its minor gridlines, if it has them.
+    pub minor: Option<ChartLook>,
+}
+
+/// The looks of the parts of a chart, and what they name.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ChartLooks {
+    /// The whole chart: what is behind it, and its text.
+    pub chart: ChartLook,
+    /// Its title.
+    pub title: ChartLook,
+    /// Its legend.
+    pub legend: ChartLook,
+    /// The left and the top of its legend, when it has a place of its own.
+    pub legend_at: Option<(Length, Length)>,
+    /// `style:chart-properties` of the plot, beside those that
+    /// [`ChartDocument`] has.
+    pub plot: Vec<(&'static str, String)>,
+    /// What is behind the plot.
+    pub wall: ChartLook,
+    /// The axis of the categories, or of the values along x.
+    pub x: AxisLook,
+    /// The axis of the values.
+    pub y: AxisLook,
+    /// The second axis of the values, and its title.
+    pub y2: Option<(AxisLook, Option<String>)>,
+    /// The data styles of the numbers.
+    pub numbers: Vec<DataStyle>,
+    /// The dashes of the lines.
+    pub dashes: Vec<StrokeDash>,
+    /// The gradients of the fills.
+    pub gradients: Vec<Gradient>,
 }
 
 /// A series of a chart.
@@ -63,6 +124,38 @@ pub struct ChartSeries {
     pub x_values: Option<Vec<Option<f64>>>,
     /// The color it is filled with.
     pub color: Option<Color>,
+    /// The color of each of its points, when they have their own
+    /// (`chart:data-point`), as the slices of a pie do.
+    pub points: Vec<Option<Color>>,
+    /// How it looks, in the place of its color: written, and not read.
+    pub look: Option<SeriesLook>,
+}
+
+/// The look of a series of a chart and of what goes with it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct SeriesLook {
+    /// The series.
+    pub series: ChartLook,
+    /// Whether it goes by the second axis of the values.
+    pub second_axis: bool,
+    /// `chart:regression-curve`, and `chart:equation` in it.
+    pub trend: Option<(ChartLook, Option<TrendCaption>)>,
+    /// `chart:error-indicator`, along x or not.
+    pub errors: Vec<(bool, ChartLook)>,
+    /// `chart:data-point`: each of its points, in the place of
+    /// [`ChartSeries::points`].
+    pub points: Vec<ChartLook>,
+}
+
+/// What a trendline says of itself.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct TrendCaption {
+    /// `chart:display-equation`.
+    pub equation: bool,
+    /// `chart:display-r-square`.
+    pub r_squared: bool,
+    /// Its text and its numbers.
+    pub look: ChartLook,
 }
 
 /// A cell of the data of a chart: its text or its number.
@@ -280,6 +373,15 @@ fn title(e: Option<&Element>) -> Option<String> {
     Some(text.join("\n"))
 }
 
+/// The color of a series or of a point: that of its fill, or of its line.
+fn fill_of(style: Option<&Element>) -> Option<Color> {
+    let graphic = style?.child(STYLE, "graphic-properties")?;
+    let color = graphic.attr(DRAW, "fill-color");
+    color
+        .or_else(|| graphic.attr(SVG, "stroke-color"))
+        .and_then(Color::parse)
+}
+
 /// Reads the `content.xml` of a chart object.
 pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfError> {
     let root = parse(content)?;
@@ -363,19 +465,27 @@ pub(crate) fn read_chart(content: &str) -> Result<Option<ChartDocument>, OdfErro
         {
             out.cylinder = true;
         }
-        let color = own
-            .and_then(|s| s.child(STYLE, "graphic-properties"))
-            .and_then(|g| {
-                g.attr(DRAW, "fill-color")
-                    .or_else(|| g.attr(SVG, "stroke-color"))
-            })
-            .and_then(Color::parse);
+        let color = fill_of(own);
+        // The colors of the points, each for as many as it is repeated.
+        let mut points = Vec::new();
+        for point in series.children_named(CHART, "data-point") {
+            let repeated = point.attr(CHART, "repeated");
+            let count = repeated.and_then(|n| n.parse().ok()).unwrap_or(1);
+            let left = values.len().saturating_sub(points.len());
+            let color = fill_of(style(point.attr(CHART, "style-name")));
+            points.extend(std::iter::repeat_n(color, left.min(count)));
+        }
+        if points.iter().all(Option::is_none) {
+            points.clear();
+        }
         out.series.push(ChartSeries {
             name,
             class: class(series.attr(CHART, "class")).filter(|c| *c != out.class),
             values,
             x_values,
             color,
+            points,
+            look: None,
         });
     }
     // Charts with no ranges keep their data in the order of the table:
@@ -412,6 +522,7 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("xmlns:fo", crate::ns::FO)
         .attr("xmlns:svg", SVG)
         .attr("xmlns:chart", CHART)
+        .attr("xmlns:number", crate::ns::NUMBER)
         .attr("xmlns:desk", DESK)
         .attr("office:version", VERSION);
 }
@@ -433,11 +544,125 @@ fn number_cell(w: &mut Writer, value: Option<f64>) {
     w.end();
 }
 
+/// Writes a style of a chart.
+fn write_look(w: &mut Writer, name: &str, look: &ChartLook) {
+    w.start("style:style")
+        .attr("style:name", name)
+        .attr("style:family", "chart");
+    w.attr_opt("style:data-style-name", look.number.as_deref());
+    if !look.chart.is_empty() {
+        w.start("style:chart-properties");
+        for (name, value) in &look.chart {
+            w.attr(name, value);
+        }
+        w.end();
+    }
+    crate::write::write_properties(w, &look.properties);
+    w.end();
+}
+
+/// The name of the style of an axis and of its parts: `x`, `y` or `y2`,
+/// and the part.
+fn axis_looks<'a>(name: &str, axis: &'a AxisLook) -> Vec<(String, &'a ChartLook)> {
+    let mut out = vec![
+        (name.to_owned(), &axis.axis),
+        (format!("{name}-title"), &axis.title),
+    ];
+    out.extend(axis.major.iter().map(|m| (format!("{name}-major"), m)));
+    out.extend(axis.minor.iter().map(|m| (format!("{name}-minor"), m)));
+    out
+}
+
+/// The fonts that the looks of a chart name.
+fn fonts(chart: &ChartDocument) -> BTreeSet<&str> {
+    let looks = chart.looks.iter().flat_map(|looks| {
+        let axes = [
+            Some(&looks.x),
+            Some(&looks.y),
+            looks.y2.as_ref().map(|y| &y.0),
+        ];
+        let axes = axes.into_iter().flatten();
+        [&looks.chart, &looks.title, &looks.legend]
+            .into_iter()
+            .chain(axes.flat_map(|axis| [&axis.axis, &axis.title]))
+    });
+    let series = chart.series.iter().filter_map(|s| s.look.as_ref());
+    let series = series.flat_map(|look| {
+        let caption = look
+            .trend
+            .iter()
+            .filter_map(|(_, caption)| caption.as_ref());
+        std::iter::once(&look.series)
+            .chain(caption.map(|caption| &caption.look))
+            .chain(&look.points)
+    });
+    looks
+        .chain(series)
+        .filter_map(|look| look.properties.text.font_family.as_deref())
+        .collect()
+}
+
+/// Writes a title of a chart or of an axis, which names its style.
+fn write_title(w: &mut Writer, text: &str, style: Option<&str>) {
+    w.start("chart:title");
+    w.attr_opt("chart:style-name", style);
+    w.text_element("text:p", text);
+    w.end();
+}
+
+/// Writes an axis; `categories` is the range of their names.
+fn write_axis(
+    w: &mut Writer,
+    (dimension, name, style): (&str, &str, &str),
+    look: Option<&AxisLook>,
+    title: Option<&str>,
+    categories: Option<&str>,
+) {
+    w.start("chart:axis")
+        .attr("chart:dimension", dimension)
+        .attr("chart:name", name);
+    w.attr_opt("chart:style-name", look.map(|_| style));
+    if let Some(title) = title {
+        let own = look.map(|_| format!("{style}-title"));
+        write_title(w, title, own.as_deref());
+    }
+    if let Some(range) = categories {
+        w.start("chart:categories")
+            .attr("table:cell-range-address", range)
+            .end();
+    }
+    match look {
+        Some(look) => {
+            for (class, grid) in [("major", &look.major), ("minor", &look.minor)] {
+                if grid.is_some() {
+                    w.start("chart:grid")
+                        .attr("chart:style-name", &format!("{style}-{class}"))
+                        .attr("chart:class", class)
+                        .end();
+                }
+            }
+        }
+        None if dimension == "y" => {
+            w.start("chart:grid").attr("chart:class", "major").end();
+        }
+        None => {}
+    }
+    w.end();
+}
+
 /// Writes the `content.xml` and `styles.xml` of a chart object.
 pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     let mut w = Writer::new();
     root(&mut w, "office:document-content");
+    let looks = chart.looks.as_ref();
+    let fonts = fonts(chart);
+    if !fonts.is_empty() {
+        crate::write::font_faces(&mut w, &fonts);
+    }
     w.start("office:automatic-styles");
+    for number in looks.iter().flat_map(|looks| &looks.numbers) {
+        crate::data_style::write(&mut w, number);
+    }
     w.start("style:style")
         .attr("style:name", "pa")
         .attr("style:family", "chart");
@@ -455,19 +680,60 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     if chart.three_d && chart.cylinder {
         w.attr("chart:solid-type", "cylinder");
     }
+    for (name, value) in looks.iter().flat_map(|looks| &looks.plot) {
+        w.attr(name, value);
+    }
     w.end().end();
-    for (i, series) in chart.series.iter().enumerate() {
-        w.start("style:style")
-            .attr("style:name", &format!("s{}", i + 1))
-            .attr("style:family", "chart");
-        if let Some(color) = series.color {
-            w.start("style:graphic-properties")
-                .attr("draw:fill", "solid")
-                .attr("draw:fill-color", &color.to_string())
-                .attr("svg:stroke-color", &color.to_string())
-                .end();
+    if let Some(looks) = looks {
+        let mut named = vec![
+            ("chart".to_owned(), &looks.chart),
+            ("title".to_owned(), &looks.title),
+            ("legend".to_owned(), &looks.legend),
+            ("wall".to_owned(), &looks.wall),
+        ];
+        named.extend(axis_looks("x", &looks.x));
+        named.extend(axis_looks("y", &looks.y));
+        if let Some((axis, _)) = &looks.y2 {
+            named.extend(axis_looks("y2", axis));
         }
-        w.end();
+        for (name, look) in named {
+            write_look(&mut w, &name, look);
+        }
+    }
+    for (i, series) in chart.series.iter().enumerate() {
+        let name = format!("s{}", i + 1);
+        if let Some(look) = &series.look {
+            write_look(&mut w, &name, &look.series);
+            if let Some((trend, caption)) = &look.trend {
+                write_look(&mut w, &format!("{name}-trend"), trend);
+                if let Some(caption) = caption {
+                    write_look(&mut w, &format!("{name}-equation"), &caption.look);
+                }
+            }
+            for (along_x, errors) in &look.errors {
+                let along = if *along_x { "x" } else { "y" };
+                write_look(&mut w, &format!("{name}-errors-{along}"), errors);
+            }
+            for (at, point) in look.points.iter().enumerate() {
+                write_look(&mut w, &format!("{name}-{}", at + 1), point);
+            }
+            continue;
+        }
+        let points = (1..).zip(&series.points);
+        let points = points.map(|(at, color)| (format!("{name}-{at}"), *color));
+        for (name, color) in std::iter::once((name.clone(), series.color)).chain(points) {
+            w.start("style:style")
+                .attr("style:name", &name)
+                .attr("style:family", "chart");
+            if let Some(color) = color {
+                w.start("style:graphic-properties")
+                    .attr("draw:fill", "solid")
+                    .attr("draw:fill-color", &color.to_string())
+                    .attr("svg:stroke-color", &color.to_string())
+                    .end();
+            }
+            w.end();
+        }
     }
     w.end();
     w.start("office:body").start("office:chart");
@@ -479,15 +745,19 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     if let Some(height) = chart.height {
         w.attr("svg:height", &height.to_string());
     }
+    w.attr_opt("chart:style-name", looks.map(|_| "chart"));
     if let Some(title) = &chart.title {
-        w.start("chart:title");
-        w.text_element("text:p", title);
-        w.end();
+        write_title(&mut w, title, looks.map(|_| "title"));
     }
     if let Some(position) = &chart.legend {
         w.start("chart:legend")
-            .attr("chart:legend-position", position)
-            .end();
+            .attr("chart:legend-position", position);
+        if let Some((x, y)) = looks.and_then(|looks| looks.legend_at) {
+            w.attr("svg:x", &x.to_string())
+                .attr("svg:y", &y.to_string());
+        }
+        w.attr_opt("chart:style-name", looks.map(|_| "legend"));
+        w.end();
     }
     // The table: names in the first row, categories in the first column,
     // and for each series its values along x, if it has them, and its
@@ -516,30 +786,26 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
             &local_range((0, 0), (col.saturating_sub(1), rows)),
         )
         .attr("chart:data-source-has-labels", "both");
-    w.start("chart:axis")
-        .attr("chart:dimension", "x")
-        .attr("chart:name", "primary-x");
-    if let Some(t) = &chart.x_title {
-        w.start("chart:title");
-        w.text_element("text:p", t);
-        w.end();
+    let categories =
+        (rows > 0 && !chart.categories.is_empty()).then(|| local_range((0, 1), (0, rows)));
+    write_axis(
+        &mut w,
+        ("x", "primary-x", "x"),
+        looks.map(|looks| &looks.x),
+        chart.x_title.as_deref(),
+        categories.as_deref(),
+    );
+    write_axis(
+        &mut w,
+        ("y", "primary-y", "y"),
+        looks.map(|looks| &looks.y),
+        chart.y_title.as_deref(),
+        None,
+    );
+    if let Some((axis, title)) = looks.and_then(|looks| looks.y2.as_ref()) {
+        let names = ("y", "secondary-y", "y2");
+        write_axis(&mut w, names, Some(axis), title.as_deref(), None);
     }
-    if rows > 0 && !chart.categories.is_empty() {
-        w.start("chart:categories")
-            .attr("table:cell-range-address", &local_range((0, 1), (0, rows)))
-            .end();
-    }
-    w.end();
-    w.start("chart:axis")
-        .attr("chart:dimension", "y")
-        .attr("chart:name", "primary-y");
-    if let Some(t) = &chart.y_title {
-        w.start("chart:title");
-        w.text_element("text:p", t);
-        w.end();
-    }
-    w.start("chart:grid").attr("chart:class", "major").end();
-    w.end();
     for (i, (s, (x, col))) in chart.series.iter().zip(&columns).enumerate() {
         w.start("chart:series")
             .attr("chart:style-name", &format!("s{}", i + 1))
@@ -554,6 +820,10 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         if let Some(class) = &s.class {
             w.attr("chart:class", &format!("chart:{class}"));
         }
+        let look = s.look.as_ref();
+        if look.is_some_and(|look| look.second_axis) {
+            w.attr("chart:attached-axis", "secondary-y");
+        }
         if let Some(x) = x {
             w.start("chart:domain")
                 .attr(
@@ -562,7 +832,36 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
                 )
                 .end();
         }
+        let name = format!("s{}", i + 1);
+        if let Some((_, caption)) = look.and_then(|look| look.trend.as_ref()) {
+            w.start("chart:regression-curve")
+                .attr("chart:style-name", &format!("{name}-trend"));
+            if let Some(caption) = caption {
+                let flag = |on| if on { "true" } else { "false" };
+                w.start("chart:equation")
+                    .attr("chart:style-name", &format!("{name}-equation"))
+                    .attr("chart:display-equation", flag(caption.equation))
+                    .attr("chart:display-r-square", flag(caption.r_squared))
+                    .end();
+            }
+            w.end();
+        }
+        for (along_x, _) in look.iter().flat_map(|look| &look.errors) {
+            let along = if *along_x { "x" } else { "y" };
+            w.start("chart:error-indicator")
+                .attr("chart:style-name", &format!("{name}-errors-{along}"))
+                .attr("chart:dimension", along)
+                .end();
+        }
+        for at in 0..look.map_or(s.points.len(), |look| look.points.len()) {
+            w.start("chart:data-point")
+                .attr("chart:style-name", &format!("{name}-{}", at + 1))
+                .end();
+        }
         w.end();
+    }
+    if looks.is_some() {
+        w.start("chart:wall").attr("chart:style-name", "wall").end();
     }
     w.end();
     w.start("table:table").attr("table:name", "local-table");
@@ -611,7 +910,16 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     let content = w.finish();
     let mut w = Writer::new();
     root(&mut w, "office:document-styles");
-    w.start("office:styles").end();
+    w.start("office:styles");
+    if let Some(looks) = looks {
+        for gradient in &looks.gradients {
+            crate::draw::write_gradient(&mut w, gradient);
+        }
+        for dash in &looks.dashes {
+            crate::draw::write_stroke_dash(&mut w, dash);
+        }
+    }
+    w.end();
     w.end();
     (content, w.finish())
 }
@@ -633,6 +941,7 @@ mod tests {
                     name: "Norte".into(),
                     values: vec![Some(1.0), Some(2.5)],
                     color: Some(Color { r: 255, g: 0, b: 0 }),
+                    points: vec![None, Some(Color { r: 0, g: 0, b: 255 })],
                     ..ChartSeries::default()
                 },
                 ChartSeries {

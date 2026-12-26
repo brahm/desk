@@ -568,7 +568,7 @@ fn quote(family: &str) -> String {
     out
 }
 
-fn font_faces(w: &mut Writer, fonts: &BTreeSet<&str>) {
+pub(crate) fn font_faces(w: &mut Writer, fonts: &BTreeSet<&str>) {
     w.start("office:font-face-decls");
     for font in fonts {
         w.start("style:font-face")
@@ -938,7 +938,7 @@ fn write_body(w: &mut Writer, body: &[Paragraph], toc_levels: &[TocLevel], names
     }
 }
 
-fn write_properties(w: &mut Writer, properties: &Properties) {
+pub(crate) fn write_properties(w: &mut Writer, properties: &Properties) {
     crate::table::write_table_properties(w, &properties.table, &border_value);
     // ODF orders the graphic properties before those of the paragraph and
     // the text, in a graphic style.

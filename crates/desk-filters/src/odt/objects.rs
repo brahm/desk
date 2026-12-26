@@ -3872,8 +3872,9 @@ impl Exporter<'_> {
                         href: image,
                     });
                 }
-                self.charts
-                    .push((href.clone(), super::tables::export_chart(chart, w, h)));
+                let locale = self.document.locale();
+                let written = super::tables::export_chart(chart, w, h, &locale);
+                self.charts.push((href.clone(), written));
                 odf::DrawKind::Object {
                     href,
                     desk: serde_json::to_string(&**chart).ok(),

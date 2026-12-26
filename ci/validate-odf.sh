@@ -76,6 +76,12 @@ for file in "$out"/files/*.odt "$out"/files/*.ods "$out"/files/*.odp; do
     if [[ -f $dir/settings.xml ]]; then
         streams+=("$dir/settings.xml")
     fi
+    # The charts are documents of their own; the equations are MathML.
+    for object in "$dir"/*/content.xml; do
+        if [[ -f $object ]] && grep -q '<office:chart' "$object"; then
+            streams+=("$object" "$(dirname "$object")/styles.xml")
+        fi
+    done
     # Desk writes extensions in its own namespace, which an extended
     # document must conform without (ODF 1.3, part 3, section 3.17).
     if grep -qE ' desk:[a-z-]+=' "${streams[@]}"; then

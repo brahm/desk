@@ -9,7 +9,7 @@
 //! is an object of its own in the package, an `office:chart` with its
 //! data, and Desk keeps all of it in `desk:chart`.
 
-use desk_chart::{BarShape, Chart, ChartData, ChartKind};
+use desk_chart::{BarShape, Chart, ChartData, ChartKind, RadarStyle, Scale};
 use desk_model::{
     Alignment, CharAttrs, CharFormat, Document, ImageFill, NodeId, Paragraph, Picture, RichText,
 };
@@ -878,7 +878,12 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
 }
 
 /// A chart of the model as ODF.
-pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::ChartDocument {
+pub(crate) fn export_chart(
+    chart: &Chart,
+    width: f64,
+    height: f64,
+    locale: &Locale,
+) -> odf::ChartDocument {
     let class = match chart.kind {
         ChartKind::Column | ChartKind::StackedColumn | ChartKind::Bar | ChartKind::StackedBar => {
             "bar"
@@ -890,6 +895,7 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
         // A bubble chart goes to other programs as the scatter of its x
         // and y values; desk:chart keeps the sizes (W141).
         ChartKind::Scatter | ChartKind::Bubble => "scatter",
+        ChartKind::Radar if chart.radar.style != RadarStyle::Line => "filled-radar",
         ChartKind::Radar => "radar",
         ChartKind::Mixed | ChartKind::TwoAxis => "bar",
     };
@@ -898,10 +904,16 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
         width: Some(odf::Length(width)),
         height: Some(odf::Length(height)),
         title: chart.title.clone(),
-        legend: chart.legend.then(|| "end".into()),
+        legend: chart.legend.then(|| "top".into()),
         horizontal: chart.kind.is_horizontal(),
         stacked: chart.kind.is_stacked(),
+        percentage: chart.kind.is_stacked() && chart.value_axis.scale == Scale::Percent,
         three_d: chart.three_d,
+        x_title: match chart.kind.has_x_values() {
+            true => chart.x_axis.title.clone(),
+            false => chart.category_axis.title.clone(),
+        },
+        y_title: chart.value_axis.title.clone(),
         cylinder: chart.three_d
             && chart.kind.has_bars()
             && chart.scene.bar_shape == BarShape::Cylinder,
@@ -916,8 +928,19 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
             .map(|c| chart.value(s, c))
             .collect()
     };
-    if chart.kind.has_x_values() {
+    let mut written = Vec::new();
+    if chart.kind.is_round() {
+        // Other programs draw the values of one series as its slices, and
+        // Desk the first value of each series.
+        out.categories = (0..n).map(|s| chart.series_name(s).to_owned()).collect();
+        out.series.push(odf::ChartSeries {
+            name: chart.category_name(0).to_owned(),
+            values: (0..n).map(|s| chart.value(s, 0)).collect(),
+            ..odf::ChartSeries::default()
+        });
+    } else if chart.kind.has_x_values() {
         for ps in chart.point_series() {
+            written.push((ps.y, Some(ps.x)));
             out.series.push(odf::ChartSeries {
                 name: chart.series_name(ps.y).to_owned(),
                 values: values(ps.y),
@@ -937,6 +960,7 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
                 }
                 _ => None,
             };
+            written.push((s, None));
             out.series.push(odf::ChartSeries {
                 name: chart.series_name(s).to_owned(),
                 class,
@@ -945,6 +969,11 @@ pub(crate) fn export_chart(chart: &Chart, width: f64, height: f64) -> odf::Chart
                 ..odf::ChartSeries::default()
             });
         }
+    }
+    let (looks, series) = super::chart_looks::export(chart, locale, &written);
+    out.looks = Some(looks);
+    for (one, look) in out.series.iter_mut().zip(series) {
+        one.look = Some(look);
     }
     out
 }
@@ -983,6 +1012,11 @@ pub(crate) fn import_chart(
     chart.three_d = source.three_d && kind.has_3d();
     if source.cylinder && kind.has_bars() {
         chart.scene.bar_shape = BarShape::Cylinder;
+    }
+    match source.class.as_str() {
+        "radar" => chart.radar.style = RadarStyle::Line,
+        "filled-radar" => chart.radar.style = RadarStyle::Area,
+        _ => {}
     }
     chart.title = source.title.clone();
     chart.legend = source.legend.is_some();
@@ -1023,8 +1057,20 @@ pub(crate) fn import_chart(
         push(s.name.clone(), &s.values);
     }
     chart.data = data;
-    chart.series_in_rows = false;
     let mut series = Vec::new();
+    // Each slice is a series of Desk, and a category of ODF.
+    chart.series_in_rows = kind.is_round();
+    if let Some(one) = source.series.first().filter(|_| kind.is_round()) {
+        for (s, color) in one.points.iter().enumerate() {
+            let mut style = chart.style(s);
+            if let Some(color) = color {
+                style.fill = desk_chart::SeriesFill::Color(rgba(*color));
+            }
+            series.push(style);
+        }
+        chart.series = series;
+        return Some(chart);
+    }
     for (i, s) in source.series.iter().enumerate() {
         let index = if kind == ChartKind::Scatter {
             2 * i + 1

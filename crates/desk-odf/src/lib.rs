@@ -64,7 +64,10 @@ mod xml;
 pub use budget::{
     MAX_CHART_CELLS, MAX_CHART_VALUES, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_CELLS, MAX_MASTER_BYTES,
 };
-pub use chart::{CHART_TYPE, ChartDocument, ChartSeries};
+pub use chart::{
+    AxisLook, CHART_TYPE, ChartDocument, ChartLook, ChartLooks, ChartSeries, SeriesLook,
+    TrendCaption,
+};
 pub use crypt::{PASSWORD_HINT, decrypt_package, encrypt_package, is_encrypted, password_hint};
 pub use data_style::{DataKind, DataMap, DataPart, DataStyle, DateUnit};
 pub use draw::{

@@ -82,15 +82,22 @@ Mixed charts, charts in 3D and the legend:
   takes its room. It has a fill, a line around it and a shadow. The name of a line has
   the line and its mark beside it.
 
+In other programs (B-352):
+
+- AC-24. The chart object of an ODF file has the look that ODF has a place for: the axes
+  with their titles, marks, gridlines and numbers, the legend, the plot, and the fills,
+  lines, marks, labels, error bars and trendlines of the series. A pie or a donut has the
+  same slices there as in Desk, and one of another program has them in Desk.
+
 ## Decided on the record
 
 What no guide says is in D-244 for the lines, in D-245 for the fills and the shadows, in
-D-246 for the labels, in D-247 for the pie, the donut and the radar, and in D-248 for the
-rest.
+D-246 for the labels, in D-247 for the pie, the donut and the radar, in D-248 for the
+mixed and 3D charts and the legend, and in D-249 for other programs.
 
 ## Not here
 
 - The controls of all this are part 3 of the phase, and the click that selects a part
   of a chart is part 5.
-- An ODF chart of another program keeps its own lines when phase C6 reads them. A file of
+- An ODF chart of another program keeps its own look when phase C6 reads it (B-355). A file of
   Desk has the whole chart as `desk:chart`, and LibreOffice shows the ODF one beside it.

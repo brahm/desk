@@ -449,9 +449,12 @@ which other programs draw solid.
   written with `serde_json`. Desk reads it back first; when it is absent
   or cannot be read, Desk reads the `chart:` object of the package.
 - Fallback: the chart object of the package (`Object N/content.xml`,
-  ODF chart), written with the same data, which other programs draw;
-  types that ODF charts have no equivalent for are drawn as their nearest
-  type, and an interactive chart as a static one with all its data sets.
+  ODF chart) has the same data and the look that ODF has a place for (B-352). Other
+  programs draw it. A type without an equivalent goes as the nearest one, and an
+  interactive chart as a static one with all its data sets.
+- Not in the fallback: shadows, reference lines, sums of stacks, the lights and the gaps of
+  a scene in 3D, rounded corners and leader lines. Error bars of amounts for each point,
+  the sizes of bubbles and pictures as fills come with B-354.
 - Pictures: those that fill the background and the series are the standard
   `draw:fill-image` elements `Chart_Object_N_0`, `Chart_Object_N_1` and so on, by
   the folder of the object and in the order of the JSON, which has no data of
