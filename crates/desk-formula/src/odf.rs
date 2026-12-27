@@ -459,7 +459,7 @@ impl Formula {
                 continue;
             }
             if c == '(' {
-                let is_name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '_');
+                let is_name = |c: char| c.is_alphanumeric() || matches!(c, '.' | '_' | '$');
                 let start = out.trim_end_matches(is_name).len();
                 let name = out.split_off(start);
                 let ours = NAMES.iter().find(|n| n.1.eq_ignore_ascii_case(&name));
@@ -708,8 +708,11 @@ mod tests {
         let f = Formula::parse_odf("of:=DURATION(1;2;3;4;1)").unwrap();
         assert_eq!(f.to_string(), "=BONDDURATION(1,2,3,4,1)");
         assert_eq!(f.to_odf(), "of:=DURATION(1;2;3;4;1)");
-        let f = Formula::parse("=DURATION(1)").unwrap();
-        assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+        // A name that only ends as one of them is another name.
+        for text in ["=DURATION(1)", "=$$DURATION(1)", "=éDURATION(1)"] {
+            let f = Formula::parse(text).unwrap();
+            assert_eq!(Formula::parse_odf(&f.to_odf()).unwrap(), f);
+        }
     }
 
     #[test]

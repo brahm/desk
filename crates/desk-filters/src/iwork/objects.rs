@@ -38,13 +38,12 @@ fn shape(path: &ShapePath, natural: (f64, f64)) -> (Shape, bool) {
     let (w, h) = natural;
     let shape = match path {
         ShapePath::Bezier(path) => {
-            let (points, closed) =
-                match crate::odt::objects::path_shape(path, Some((0.0, 0.0, w, h))) {
-                    Some(Shape::Path { points, closed }) => (points, closed),
-                    // A shape of several parts, as a ring (W113).
-                    Some(compound @ Shape::Compound(_)) => return (compound, false),
-                    _ => return (Shape::Rectangle, false),
-                };
+            let (points, closed) = match crate::paths::path_shape(path, Some((0.0, 0.0, w, h))) {
+                Some(Shape::Path { points, closed }) => (points, closed),
+                // A shape of several parts, as a ring (W113).
+                Some(compound @ Shape::Compound(_)) => return (compound, false),
+                _ => return (Shape::Rectangle, false),
+            };
             let mut points = points.to_vec();
             let mut closed = closed;
             // Pages ends a closed curve where it starts, without closing it.
@@ -358,7 +357,7 @@ fn alpha_outline(path: &str, natural: (f64, f64)) -> Option<desk_model::AlphaOut
         // Against hostile files.
         .take(1024)
         .filter_map(|part| {
-            let shape = crate::odt::objects::path_shape(part, Some((0.0, 0.0, nw, nh)))?;
+            let shape = crate::paths::path_shape(part, Some((0.0, 0.0, nw, nh)))?;
             let edges = desk_model::flattened(&shape.outline(scale, scale));
             let mut points: Vec<(i32, i32)> = edges
                 .iter()
@@ -390,7 +389,7 @@ fn traced_outline(
     if nw <= 0.0 || nh <= 0.0 {
         return None;
     }
-    let outline = crate::odt::objects::path_shape(traced, Some((0.0, 0.0, nw, nh)))?;
+    let outline = crate::paths::path_shape(traced, Some((0.0, 0.0, nw, nh)))?;
     let outline = Object::new(
         desk_model::NodeId::new(1).expect("not zero"),
         ObjectKind::Shape(outline),

@@ -34,14 +34,14 @@ mod links;
 mod lists;
 mod masters;
 mod notes;
-pub(crate) mod objects;
+mod objects;
 mod rules;
 mod sheets;
 mod slides;
 mod source;
 mod stories;
 mod styles;
-pub(crate) mod tables;
+mod tables;
 mod text;
 mod tracked;
 
