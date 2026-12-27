@@ -336,6 +336,8 @@ The numbers and the sizes of East Asia (PXV-45, PXV-46):
 - AC-86. A file of Word keeps the line around letters: its color, its width, its
   dashes and whether the letters are filled. There a line in the color of the text
   has that color as its own, and the line of a brush is solid (B-321).
+- AC-87. A file keeps how clear each color of a gradient of two colors is, in letters,
+  shapes and pages.
 
 ## Out of this item
 

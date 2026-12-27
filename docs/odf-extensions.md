@@ -319,6 +319,14 @@ which other programs draw solid.
 - **Value:** a number from 0 to 1: where between this color and the next
   the two are blended half and half; 0.5 when absent.
 
+#### `desk:start-opacity` and `desk:end-opacity`
+
+- Feature: how opaque each color of a gradient of two colors is (OBJ-41).
+- On: `draw:gradient`.
+- Value: a percent from 0 to 100; 100 when absent. An advanced gradient has
+  `desk:opacity` in its stops instead.
+- Fallback: other programs draw both colors opaque.
+
 ### Drawing objects (`draw:` elements)
 
 #### `desk:origin`

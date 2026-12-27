@@ -121,8 +121,14 @@ pub(in crate::odt) fn model_gradient(gradient: &odf::Gradient) -> Fill {
     // ODF turns its gradient counterclockwise from going down; Desk
     // measures the way it goes counterclockwise from going right.
     let angle = (((gradient.angle + 270.0) * 100.0).round() as i64).rem_euclid(36000) as i32;
+    let shown = |color: desk_model::Rgba, opacity: Option<f64>| desk_model::Rgba {
+        a: opacity.map_or(color.a, |o| (o * 2.55).round().clamp(0.0, 255.0) as u8),
+        ..color
+    };
     let start = gradient.start_color.map_or(desk_model::Rgba::BLACK, rgba);
+    let start = shown(start, gradient.start_opacity);
     let end = gradient.end_color.map_or(desk_model::Rgba::WHITE, rgba);
+    let end = shown(end, gradient.end_opacity);
     let radial = matches!(
         gradient.style.as_str(),
         "radial" | "ellipsoid" | "square" | "rectangular"
@@ -137,10 +143,8 @@ pub(in crate::odt) fn model_gradient(gradient: &odf::Gradient) -> Fill {
         .iter()
         .take(Gradient::MAX_STOPS)
         .map(|stop| {
-            let mut color = stop.color.map_or(desk_model::Rgba::BLACK, rgba);
-            if let Some(opacity) = stop.opacity {
-                color.a = (opacity * 2.55).round().clamp(0.0, 255.0) as u8;
-            }
+            let color = stop.color.map_or(desk_model::Rgba::BLACK, rgba);
+            let color = shown(color, stop.opacity);
             GradientStop {
                 blend: stop
                     .blend
@@ -174,6 +178,11 @@ pub(in crate::odt) fn model_gradient(gradient: &odf::Gradient) -> Fill {
     })
 }
 
+/// How opaque a color of a gradient is, in percent, when it is not whole.
+fn opacity(color: desk_model::Rgba) -> Option<f64> {
+    (color.a != 255).then(|| f64::from(color.a) / 2.55)
+}
+
 /// The gradient of ODF that fills as Desk does, without its name.
 pub(in crate::odt) fn odf_gradient(
     from: desk_model::Rgba,
@@ -185,6 +194,8 @@ pub(in crate::odt) fn odf_gradient(
         style: "linear".into(),
         start_color: Some(odf_color(from)),
         end_color: Some(odf_color(to)),
+        start_opacity: opacity(from),
+        end_opacity: opacity(to),
         angle: (f64::from(angle) / 100.0 - 270.0).rem_euclid(360.0),
         border: Some(0.0),
         center: None,
@@ -200,7 +211,12 @@ pub(in crate::odt) fn odf_advanced_gradient(gradient: &desk_model::Gradient) -> 
     stops.sort_by_key(|s| s.at);
     let first = stops.first().map_or(desk_model::Rgba::BLACK, |s| s.color);
     let last = stops.last().map_or(desk_model::Rgba::WHITE, |s| s.color);
-    let mut out = odf_gradient(first, last, gradient.angle);
+    // Each stop says how opaque it is.
+    let mut out = odf::Gradient {
+        start_opacity: None,
+        end_opacity: None,
+        ..odf_gradient(first, last, gradient.angle)
+    };
     if let Some((cx, cy)) = gradient.center {
         out.style = "radial".into();
         // The start color of ODF is outside, and the end color in the
@@ -214,7 +230,7 @@ pub(in crate::odt) fn odf_advanced_gradient(gradient: &desk_model::Gradient) -> 
         .map(|stop| odf::GradientStop {
             offset: f64::from(stop.at) / 1000.0,
             color: Some(odf_color(stop.color)),
-            opacity: (stop.color.a != 255).then(|| f64::from(stop.color.a) / 2.55),
+            opacity: opacity(stop.color),
             blend: (stop.blend != 500).then(|| f64::from(stop.blend) / 1000.0),
         })
         .collect();

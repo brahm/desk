@@ -66,8 +66,15 @@ fn styled_objects(document: Document) -> Document {
     let picture = Picture::from_svg(svg.to_vec(), 40.0, 30.0).unwrap();
     let graphic = GraphicStyle {
         fill: Some(Fill::Gradient {
-            from: Rgba::rgb(200, 30, 30),
-            to: Rgba::rgb(30, 30, 200),
+            // B-125 AC-87: the file keeps how clear each color is.
+            from: Rgba {
+                a: 51,
+                ..Rgba::rgb(200, 30, 30)
+            },
+            to: Rgba {
+                a: 128,
+                ..Rgba::rgb(30, 30, 200)
+            },
             angle: 9_000,
         }),
         stroke: Some(Stroke::new(Rgba::rgb(0, 90, 0), Length::from_pt(3.0))),
