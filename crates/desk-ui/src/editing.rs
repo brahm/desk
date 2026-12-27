@@ -40,7 +40,7 @@ mod cell_spelling;
 mod cell_typing;
 mod changes;
 #[cfg(test)]
-mod chart_cells_test;
+pub(crate) mod chart_cells_test;
 mod chart_data_button;
 pub(crate) mod chart_fills;
 #[cfg(test)]

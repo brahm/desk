@@ -4,8 +4,8 @@
 //! Where the cells of a chart are, and the chart with other cells
 //! (C5-chart-references).
 
-use desk_chart::{Chart, ChartCells, SeriesCells};
-use desk_table::{Area, Formula};
+use desk_chart::{Chart, ChartCells, ChartKind, SeriesCells};
+use desk_table::{Area, Axis, Expr, Formula};
 
 use crate::chart_cells::remove_series;
 use crate::references::FormulaNames;
@@ -22,6 +22,50 @@ pub struct SeriesAt {
     /// The cells with its values, by the parts of its reference; none for a part
     /// that names nothing.
     pub values: Vec<Option<CellsAt>>,
+}
+
+/// What a field of the panes has the cells of (NGRF-07, C5-chart-references).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ChartField {
+    /// The values of a series.
+    Values(usize),
+    /// The name of a series.
+    Name(usize),
+    /// The names of the categories.
+    Categories,
+}
+
+impl ChartField {
+    /// The references of the field, as it shows them; none for a chart that has
+    /// no such cells.
+    pub fn text(self, chart: &Chart) -> Option<String> {
+        let cells = chart.cells.as_ref()?;
+        let series = |at: usize| cells.series.get(at);
+        Some(match self {
+            Self::Values(at) => series(at)?.values.join(", "),
+            Self::Name(at) => series(at)?.name.clone().unwrap_or_default(),
+            Self::Categories => cells.categories.join(", "),
+        })
+    }
+
+    /// The references of the field in the cells of a chart.
+    fn put(self, cells: &mut ChartCells, references: Vec<String>) -> Option<()> {
+        match self {
+            Self::Values(at) => cells.series.get_mut(at)?.values = references,
+            Self::Name(at) => cells.series.get_mut(at)?.name = references.into_iter().next(),
+            Self::Categories => cells.categories = references,
+        }
+        Some(())
+    }
+}
+
+/// Takes `size` things of a list to another place, counted by as many after
+/// the `first`.
+fn take_to<T>(all: &mut Vec<T>, (first, size): (usize, usize), from: usize, to: usize) {
+    let start = first + from * size;
+    let taken: Vec<T> = all.drain(start..start + size).collect();
+    let at = first + to * size;
+    all.splice(at..at, taken);
 }
 
 impl Document {
@@ -123,6 +167,101 @@ impl Document {
             name.clone_from(new);
         }
         Some(self.chart_with_cells(sheet, chart.clone(), cells))
+    }
+
+    /// A chart of cells with those of a field typed in, several of them between
+    /// commas. A reference without the name of a table is of the one that the
+    /// field had. No text takes the name away, or the names of the categories.
+    /// None for a text that names no cells for that field.
+    pub fn chart_with_field(&self, id: NodeId, field: ChartField, text: &str) -> Option<Chart> {
+        let (sheet, chart) = self.chart_on(id)?;
+        let mut cells = chart.cells.clone()?;
+        let all = Formula::parse(&format!("=SUM({text})")).ok()?;
+        let Expr::Call(_, parts) = all.expr else {
+            return None;
+        };
+        let parts = if text.trim().is_empty() {
+            Vec::new()
+        } else {
+            parts
+        };
+        let fits = match field {
+            ChartField::Values(_) => !parts.is_empty(),
+            ChartField::Name(_) => parts.len() < 2,
+            ChartField::Categories => true,
+        };
+        if !fits {
+            return None;
+        }
+        let on = self.sheets()?.iter().position(|own| own.id == sheet)?;
+        let mut names = self.chart_names(u32::try_from(on).ok());
+        let was = field.text(chart)?;
+        let was = was
+            .split(", ")
+            .next()
+            .and_then(|one| cells_at(&mut names, one));
+        let mut near = was.and_then(|(table, _)| self.formula_names(table));
+        let references = parts.iter().map(|part| {
+            let found = names.cells(part);
+            let (table, area) = found.or_else(|| near.as_mut()?.cells(part))?;
+            let one = (area.rows, area.cols) == (1, 1);
+            if !one && (matches!(field, ChartField::Name(_)) || area.rows > 1 && area.cols > 1) {
+                return None;
+            }
+            let of = self.objects().get(table)?;
+            let ObjectKind::Table(of) = &of.kind else {
+                return None;
+            };
+            let long = (of.body_start(), of.body_end()) == (area.row, area.row_end());
+            let wide = (of.header_cols(), of.cols()) == (area.col, area.col_end());
+            // Lines written whole go on taking the cells that they gain.
+            let own = match part {
+                Expr::Of(_, own) => own,
+                own => own,
+            };
+            let whole = match own {
+                Expr::Lines(..) | Expr::Header(_) if long && area.cols == 1 => Some(Axis::Columns),
+                Expr::Lines(..) | Expr::Header(_) if wide && area.rows == 1 => Some(Axis::Rows),
+                _ => None,
+            };
+            let expr = names.naming(table, area, whole)?;
+            Some(Formula { expr }.to_string().split_off(1))
+        });
+        let references: Option<Vec<String>> = references.collect();
+        field.put(&mut cells, references?)?;
+        Some(self.chart_with_cells(sheet, chart.clone(), cells))
+    }
+
+    /// A chart of cells with a series in the place of another, with its look.
+    /// A series of a scatter or bubble chart takes its sizes along, and its x
+    /// values when they are its own.
+    pub fn chart_reordered(&self, id: NodeId, from: usize, to: usize) -> Option<Chart> {
+        let (sheet, chart) = self.chart_on(id)?;
+        let mut chart = chart.clone();
+        let count = chart.series_count();
+        let group = 1 + usize::from(chart.kind == ChartKind::Bubble);
+        let lines = match (chart.kind.has_x_values(), chart.share_x) {
+            (false, _) => (0, 1),
+            (true, true) => (1, group),
+            (true, false) => (0, group + 1),
+        };
+        let places = count.saturating_sub(lines.0) / lines.1;
+        if from == to || from.max(to) >= places || chart.series_in_rows {
+            return None;
+        }
+        let mut cells = chart.cells.take().filter(|own| own.series.len() == count)?;
+        take_to(&mut cells.series, lines, from, to);
+        chart.styles_mut();
+        take_to(&mut chart.series, lines, from, to);
+        // What a series whose cells are gone goes on showing.
+        let data = &mut chart.data;
+        data.formats.resize(count, None);
+        take_to(&mut data.formats, lines, from, to);
+        take_to(&mut data.cols, lines, from, to);
+        for values in &mut data.values {
+            take_to(values, lines, from, to);
+        }
+        Some(self.chart_with_cells(sheet, chart, cells))
     }
 
     /// A chart of cells without one of its series.

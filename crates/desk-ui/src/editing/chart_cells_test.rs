@@ -13,7 +13,7 @@ use super::objects::find;
 use super::surfaces_test::{last, select_cells};
 
 /// Runs a test in a sheet with a table of two teas in two months.
-pub(super) fn on_a_sheet(
+pub(crate) fn on_a_sheet(
     test: impl Fn(&TextEditor, NodeId) + Send + std::panic::UnwindSafe + 'static,
 ) {
     crate::with_gtk(move || {

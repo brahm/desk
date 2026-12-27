@@ -12,6 +12,9 @@
 mod axis_tab;
 #[cfg(test)]
 mod axis_tab_test;
+mod cells_groups;
+#[cfg(test)]
+mod cells_groups_test;
 mod chart_tab;
 #[cfg(test)]
 mod chart_tab_test;
@@ -79,10 +82,12 @@ pub struct ChartGroups {
     /// What the kind of chart has, from the 3D scene down.
     kind_groups: [rows::Group; 7],
     /// The rows of one axis at a time.
-    axis_groups: [rows::Group; 9],
+    axis_groups: [rows::Group; 10],
     /// The list of the series, or of the slices of a pie, first in the tab of
     /// each.
     choice: rows::Group,
+    /// The cells of the series and its place, after the list.
+    cells: rows::Group,
     /// The rows of all the series, or of one of them.
     series_groups: [rows::Group; 10],
     /// The rows of all the slices of a pie or a donut, or of one of them.
@@ -226,6 +231,7 @@ impl ChartGroups {
             kind_groups: chart_tab::groups(&controls_of),
             axis_groups: axis_tab::groups(&controls_of),
             choice: series_tab::choice(&series),
+            cells: cells_groups::data(&series),
             series_groups: series_tab::groups(&series),
             wedge_groups: wedges_tab::groups(&series),
             style_groups: style_tab::groups(&series),
@@ -314,11 +320,11 @@ impl ChartGroups {
         [
             first.into_iter().chain(&self.kind_groups).collect(),
             self.axis_groups.iter().collect(),
-            [&self.choice]
+            [&self.choice, &self.cells]
                 .into_iter()
                 .chain(&self.series_groups)
                 .collect(),
-            [&self.choice]
+            [&self.choice, &self.cells]
                 .into_iter()
                 .chain(&self.wedge_groups)
                 .collect(),

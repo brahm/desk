@@ -8,7 +8,9 @@ use std::sync::Arc;
 
 use desk_model::chart::{ChartCells, ChartKind};
 use desk_model::table::{Area, Format, FractionPrecision, Locale, Negative, now};
-use desk_model::{Anchor, Chart, Document, Edit, Editor, Frame, NodeId, Object, ObjectKind, Table};
+use desk_model::{
+    Anchor, Chart, ChartField, Document, Edit, Editor, Frame, NodeId, Object, ObjectKind, Table,
+};
 
 /// A sheet with a table of 5 rows and 4 columns, with a header row and a
 /// header column: the sales of three teas in three months, and one row with
@@ -507,4 +509,93 @@ fn t117_a_chart_with_data_of_its_own_takes_cells() {
     let own = ObjectKind::Chart(Arc::new(Chart::new(ChartKind::Column)));
     let id = add(&mut text, own, Anchor::Page(0));
     assert!(text.document().chart_with_more(id, &[area]).is_none());
+}
+
+/// T117, C5-chart-references AC-14, AC-15 and AC-17: the cells of a series, of
+/// its name and of the categories, typed in.
+#[test]
+fn t117_the_cells_of_a_series_are_typed() {
+    let (mut editor, sheet, table) = sales();
+    let id = chart(
+        &mut editor,
+        sheet,
+        &[(table, Area::between((1, 1), (3, 2)))],
+    );
+    let field = |editor: &Editor, field: ChartField| field.text(kept(editor, id)).unwrap();
+    let typed = |editor: &Editor, field, text| editor.document().chart_with_field(id, field, text);
+    let values = field(&editor, ChartField::Values(1));
+    assert!(values.contains("::"), "{values}");
+    assert_eq!(
+        typed(&editor, ChartField::Values(1), &values).unwrap(),
+        *kept(&editor, id)
+    );
+
+    // Without a table, it is the one that the field had.
+    let new = typed(&editor, ChartField::Values(1), "C2:C3");
+    put(&mut editor, id, new);
+    assert_eq!(
+        shown(&editor, id),
+        "Jan Feb Mar | Green: 10 11 12 | Black: 20 21 -"
+    );
+    let new = typed(&editor, ChartField::Values(1), "C2, C4");
+    put(&mut editor, id, new);
+    assert_eq!(field(&editor, ChartField::Values(1)).split(", ").count(), 2);
+    let new = typed(&editor, ChartField::Name(1), "A1");
+    put(&mut editor, id, new);
+    let new = typed(&editor, ChartField::Name(0), "");
+    put(&mut editor, id, new);
+    let new = typed(&editor, ChartField::Categories, "A2, A3");
+    put(&mut editor, id, new);
+    assert_eq!(kept(&editor, id).category_name(0), "Jan");
+    assert_eq!(kept(&editor, id).category_name(2), "3");
+
+    // A whole column takes the rows that the table gains, and a range does not.
+    for (text, kept) in [("Black", "C"), ("C", "C"), ("C2:C4", "C2:C4")] {
+        let new = typed(&editor, ChartField::Values(1), text);
+        let new = ChartField::Values(1).text(&new.unwrap()).unwrap();
+        assert!(new.ends_with(&format!("::{kept}")), "{text}: {new}");
+    }
+
+    // What names no line of cells changes nothing.
+    for (field, text) in [
+        (ChartField::Values(0), ""),
+        (ChartField::Values(0), "12"),
+        (ChartField::Values(0), "B2:C4"),
+        (ChartField::Values(0), "Nowhere::B2:B4"),
+        (ChartField::Values(0), "B2:B4)+SUM(B2"),
+        (ChartField::Values(9), "B2:B4"),
+        (ChartField::Name(0), "B2:B4"),
+        (ChartField::Name(0), "A1, A2"),
+    ] {
+        assert!(typed(&editor, field, text).is_none(), "{field:?} {text}");
+    }
+}
+
+/// T117, C5-chart-references AC-16: a series goes to another place with its look.
+#[test]
+fn t117_the_order_of_the_series_changes() {
+    let (mut editor, sheet, table) = sales();
+    let id = chart(
+        &mut editor,
+        sheet,
+        &[(table, Area::between((1, 1), (3, 2)))],
+    );
+    let look = kept(&editor, id).style(1);
+    let new = editor.document().chart_reordered(id, 1, 0);
+    put(&mut editor, id, new);
+    assert_eq!(
+        shown(&editor, id),
+        "Jan Feb Mar | Black: 20 21 22 | Green: 10 11 12"
+    );
+    assert_eq!(kept(&editor, id).style(0), look);
+    for (from, to) in [(0, 0), (0, 2), (2, 0)] {
+        assert!(editor.document().chart_reordered(id, from, to).is_none());
+    }
+
+    // The x values that all share stay first.
+    let mut new = kept(&editor, id).clone();
+    new.set_kind(ChartKind::Scatter, "Size");
+    new.share_x = true;
+    put(&mut editor, id, Some(new));
+    assert!(editor.document().chart_reordered(id, 0, 1).is_none());
 }
