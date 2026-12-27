@@ -122,11 +122,11 @@ T118	3.8 Charts	Hidden data	Equal	Equal in both	-	In	Missing	-	T2	Hidden data, o
 T119	3.8 Charts	Many points (downsampling)	Only 15	15.4	D-001	In	Done	-	C5	Sampling of many points (D-252)
 T120	3.8 Charts	Linked chart in Pages and Keynote	Only '09	'09, in the form of the 15	D-002	In	Missing	-	X1	Linked chart in Writer and in Slides
 T121	3.8 Charts	Title, legend, axes, gridlines, tick marks	Equal	Equal in both	-	In	Started	-	C5	The three apps draw them (B-123), and the Axis tab has each axis; the legend is part 5 of C5
-T122	3.8 Charts	Value labels	Different	15.4	D-001	In	Started	-	C5	The labels of the axes have the formats of the cells; those of the series are of the Series tab, in part 3 of C5
-T123	3.8 Charts	Summary labels on stacked charts	Only 15	15.4	D-001	In	Started	-	C5	The sums past the end of each stack are drawn and kept (B-123); the pane is part 3 of C5
-T124	3.8 Charts	Error bars and trendlines	Equal	Equal in both	-	In	Started	-	C5	Error bars and trendline in the engine
+T122	3.8 Charts	Value labels	Different	15.4	D-001	In	Started	-	C5	The labels of the axes and of the series have the formats of the cells; a label changed alone is part 5 of C5
+T123	3.8 Charts	Summary labels on stacked charts	Only 15	15.4	D-001	In	Done	-	C5	-
+T124	3.8 Charts	Error bars and trendlines	Equal	Equal in both	-	In	Started	-	C5	The Series tab has them; the look of one that is clicked is part 5 of C5
 T125	3.8 Charts	Reference lines (average, median, min, max, value)	Only 15	15.4	D-001	In	Done	-	C5	-
-T126	3.8 Charts	Colors, textures and images per series	Equal	Equal in both	-	In	Started	-	C5	Colors and textures per series in the engine
+T126	3.8 Charts	Colors, textures and images per series	Equal	Equal in both	-	In	Started	-	C5	The Series tab has the symbols, the lines and one color of each series; its fill, stroke and shadow come with the Style tab, in part 3 of C5
 T127	3.8 Charts	Chart styles	Only 15	15.4	D-001	In	Missing	-	C5	Chart styles
 T128	3.8 Charts	Pie: explode wedges, shadows, rotate	Equal	Equal in both	-	In	Started	-	C5	Pie in the engine
 T129	3.8 Charts	3D scene (depth, light, rotate)	Equal	Equal in both	-	In	Started	-	C5	3D scene in the engine

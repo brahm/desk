@@ -11,9 +11,9 @@ use super::ChartGroups;
 use crate::editing::surfaces_test::on_every_surface;
 use crate::rows::ComboRow;
 
-/// T121, W141 and B-013: a choice in a list of the parts, the series or the
-/// data sets stays. Each once filled its list again while it told of the choice,
-/// which went round without an end.
+/// T121, W141 and B-013: a choice in a list of the parts or of the data sets
+/// stays. Each once filled its list again while it told of the choice, which
+/// went round without an end.
 #[test]
 fn t121_a_choice_in_a_list_of_the_chart_stays() {
     crate::with_gtk(|| {
@@ -27,7 +27,6 @@ fn t121_a_choice_in_a_list_of_the_chart_stays() {
                 assert_eq!(list.selected(), 1, "{name} on a {surface}");
             };
             choose("Text Of", &groups.text_part);
-            choose("Series", &groups.which);
             editor.change_chart("Interactive Chart", |chart: &mut Chart| {
                 chart.interactive = Some(Interactive::default());
             });

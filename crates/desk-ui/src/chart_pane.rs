@@ -18,17 +18,16 @@ mod controls;
 mod lists_test;
 #[cfg(test)]
 mod pane_test;
+mod series_tab;
+#[cfg(test)]
+mod series_tab_test;
 mod shadow;
 
 use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::chart::{
-    Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName, ErrorAmount, ErrorBars,
-    LabelPosition, SeriesFill, Symbol, TrendKind, Trendline,
-};
-use desk_model::table::Num;
+use desk_model::chart::{Chart, ChartKind, ChartPart, ChartText, Collection, DataSetName};
 
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
@@ -74,69 +73,6 @@ const COLLECTIONS: [&str; 5] = [
     n_("Textures"),
 ];
 
-const TRENDS: [&str; 7] = [
-    n_("None"),
-    n_("Linear"),
-    n_("Logarithmic"),
-    n_("Polynomial"),
-    n_("Power"),
-    n_("Exponential"),
-    n_("Moving Average"),
-];
-
-const ERRORS: [&str; 5] = [
-    n_("None"),
-    n_("Fixed Value"),
-    n_("Percentage"),
-    n_("Standard Deviation"),
-    n_("Standard Error"),
-];
-
-fn trend_index(trend: Option<&Trendline>) -> u32 {
-    match trend.map(|t| t.kind) {
-        None => 0,
-        Some(TrendKind::Linear) => 1,
-        Some(TrendKind::Logarithmic) => 2,
-        Some(TrendKind::Polynomial(_)) => 3,
-        Some(TrendKind::Power) => 4,
-        Some(TrendKind::Exponential) => 5,
-        Some(TrendKind::MovingAverage(_)) => 6,
-    }
-}
-
-fn trend_kind(index: u32, order: u8) -> Option<TrendKind> {
-    Some(match index {
-        1 => TrendKind::Linear,
-        2 => TrendKind::Logarithmic,
-        3 => TrendKind::Polynomial(order.clamp(2, 6)),
-        4 => TrendKind::Power,
-        5 => TrendKind::Exponential,
-        6 => TrendKind::MovingAverage(order.max(2)),
-        _ => return None,
-    })
-}
-
-fn error_index(errors: Option<&ErrorBars>) -> (u32, f64) {
-    match errors.map(|e| &e.amount) {
-        None => (0, 1.0),
-        Some(ErrorAmount::Fixed(n)) => (1, n.0),
-        Some(ErrorAmount::Percent(n)) => (2, n.0),
-        Some(ErrorAmount::StandardDeviation(n)) => (3, n.0),
-        Some(ErrorAmount::StandardError) => (4, 1.0),
-        Some(ErrorAmount::Custom(_)) => (1, 1.0),
-    }
-}
-
-fn error_amount(index: u32, value: f64) -> Option<ErrorAmount> {
-    Some(match index {
-        1 => ErrorAmount::Fixed(Num(value)),
-        2 => ErrorAmount::Percent(Num(value)),
-        3 => ErrorAmount::StandardDeviation(Num(value)),
-        4 => ErrorAmount::StandardError,
-        _ => return None,
-    })
-}
-
 /// The groups of the tabs of a selected chart.
 pub struct ChartGroups {
     /// The chart styles in view, with Copy, Paste and Create (W080).
@@ -152,6 +88,8 @@ pub struct ChartGroups {
     kind_groups: [rows::Group; 6],
     /// The rows of one axis at a time.
     axis_groups: [rows::Group; 9],
+    /// The rows of all the series, or of one of them.
+    series_groups: [rows::Group; 11],
     rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
@@ -171,7 +109,6 @@ pub struct ChartGroups {
     controls: rows::ComboRow,
     data_set_name: rows::ComboRow,
     data_set: rows::ComboRow,
-    series: rows::Group,
     kind: rows::ComboRow,
     three_d: rows::SwitchRow,
     title_on: rows::SwitchRow,
@@ -182,22 +119,8 @@ pub struct ChartGroups {
     percentages: rows::SwitchRow,
     inner_radius: rows::SpinRow,
     share_x: rows::SwitchRow,
-    bubble_scale: rows::SpinRow,
-    by_diameter: rows::SwitchRow,
     /// The button that opens the data, off for a chart of cells.
     data: rows::ActionRow,
-    negative_bubbles: rows::SwitchRow,
-    which: rows::ComboRow,
-    color: gtk::ColorDialogButton,
-    labels: rows::SwitchRow,
-    position: rows::ComboRow,
-    symbol: rows::ComboRow,
-    trend: rows::ComboRow,
-    order: rows::SpinRow,
-    equation: rows::SwitchRow,
-    r_squared: rows::SwitchRow,
-    errors: rows::ComboRow,
-    error_value: rows::SpinRow,
     updating: Cell<bool>,
 }
 
@@ -231,10 +154,6 @@ impl ChartGroups {
         let inner_radius = spin(n_("Inner Radius"), 0.0, 95.0, 5.0);
         inner_radius.set_unit(rows::Unit::Percent, &tr("Percent"));
         let share_x = switch(n_("Share X Values"));
-        let bubble_scale = spin(n_("Bubble Size"), 10.0, 300.0, 10.0);
-        bubble_scale.set_unit(rows::Unit::Percent, &tr("Percent"));
-        let by_diameter = switch(n_("Size by Diameter"));
-        let negative_bubbles = switch(n_("Show Negative Bubbles"));
         let edit = gtk::Button::builder()
             .label(tr("Edit Data"))
             .action_name("win.edit-chart-data")
@@ -259,9 +178,6 @@ impl ChartGroups {
         chart.add(&inner_radius);
         chart.add(&percentages);
         chart.add(&share_x);
-        chart.add(&bubble_scale);
-        chart.add(&by_diameter);
-        chart.add(&negative_bubbles);
         chart.add(&three_d);
         // Chart Font (GRF-08): the font, style, color and size of the
         // text of the whole chart, or of its title, legend, axes or the
@@ -319,55 +235,6 @@ impl ChartGroups {
         interactive.add(&data_set_name);
         interactive.add(&data_set);
 
-        let which = rows::ComboRow::builder()
-            .title(tr("Series"))
-            .model(&gtk::StringList::new(&[]))
-            .build();
-        let color = gtk::ColorDialogButton::builder()
-            .dialog(&gtk::ColorDialog::new())
-            .valign(gtk::Align::Center)
-            .build();
-        which.add_suffix(&color);
-        let labels = switch(n_("Value Labels"));
-        let position = combo(
-            n_("Label Position"),
-            &[
-                n_("Outside"),
-                n_("Inside End"),
-                n_("Middle"),
-                n_("Inside Base"),
-            ],
-        );
-        let symbol = combo(
-            n_("Data Symbol"),
-            &[
-                n_("None"),
-                n_("Circle"),
-                n_("Triangle"),
-                n_("Inverted Triangle"),
-                n_("Square"),
-                n_("Diamond"),
-            ],
-        );
-        let trend = combo(n_("Trendline"), &TRENDS);
-        let order = spin(n_("Order or Period"), 2.0, 6.0, 1.0);
-        let equation = switch(n_("Show Equation"));
-        let r_squared = switch(n_("Show R²"));
-        let errors = combo(n_("Error Bars"), &ERRORS);
-        let error_value = spin(n_("Amount"), 0.0, 1e9, 1.0);
-        error_value.set_digits(2);
-        let series = rows::Group::builder().title(tr("Series")).build();
-        series.add(&which);
-        series.add(&labels);
-        series.add(&position);
-        series.add(&symbol);
-        series.add(&trend);
-        series.add(&order);
-        series.add(&equation);
-        series.add(&r_squared);
-        series.add(&errors);
-        series.add(&error_value);
-
         let style_holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
         // One under the other, as the mockup of the pane draws them: side
         // by side they made the Inspector wider than its 404 px (AC-17 of
@@ -416,6 +283,7 @@ impl ChartGroups {
             font_group,
             kind_groups: chart_tab::groups(&controls_of),
             axis_groups: axis_tab::groups(&controls_of),
+            series_groups: series_tab::groups(&controls_of),
             rows: controls_of,
             text_part,
             font,
@@ -430,7 +298,6 @@ impl ChartGroups {
             controls,
             data_set_name,
             data_set,
-            series,
             kind,
             three_d,
             title_on,
@@ -441,21 +308,7 @@ impl ChartGroups {
             percentages,
             inner_radius,
             share_x,
-            bubble_scale,
-            by_diameter,
             data,
-            negative_bubbles,
-            which,
-            color,
-            labels,
-            position,
-            symbol,
-            trend,
-            order,
-            equation,
-            r_squared,
-            errors,
-            error_value,
             updating: Cell::new(false),
         });
         this.connect(&editor);
@@ -481,7 +334,7 @@ impl ChartGroups {
         [
             first.into_iter().chain(&self.kind_groups).collect(),
             self.axis_groups.iter().collect(),
-            vec![&self.series],
+            self.series_groups.iter().collect(),
         ]
     }
 
@@ -664,16 +517,6 @@ impl ChartGroups {
         }
     }
 
-    /// The series the Series group shows.
-    fn series_index(&self) -> usize {
-        let i = self.which.selected();
-        if i == gtk::INVALID_LIST_POSITION {
-            0
-        } else {
-            i as usize
-        }
-    }
-
     fn connect(self: &Rc<Self>, editor: &EditorOf) {
         type Change = fn(&ChartGroups, &mut Chart);
         let make = |this: &Rc<Self>, name: &'static str, f: Change| {
@@ -690,7 +533,7 @@ impl ChartGroups {
                 }
             }
         };
-        let combos: [(&rows::ComboRow, &'static str, Change); 9] = [
+        let combos: [(&rows::ComboRow, &'static str, Change); 5] = [
             (&self.controls, "Interactive Chart", |this, c| {
                 if let Some(i) = c.interactive.as_mut() {
                     i.buttons_only = this.controls.selected() == 1;
@@ -723,34 +566,12 @@ impl ChartGroups {
                     c.apply_collection(*collection);
                 }
             }),
-            (&self.position, "Value Labels", |this, c| {
-                let s = this.series_index();
-                series_style(c, s).labels.position = match this.position.selected() {
-                    1 => LabelPosition::InsideEnd,
-                    2 => LabelPosition::Middle,
-                    3 => LabelPosition::InsideBase,
-                    _ => LabelPosition::Outside,
-                };
-            }),
-            (&self.symbol, "Data Symbol", |this, c| {
-                let s = this.series_index();
-                series_style(c, s).symbol = match this.symbol.selected() {
-                    1 => Symbol::Circle,
-                    2 => Symbol::Triangle,
-                    3 => Symbol::InvertedTriangle,
-                    4 => Symbol::Square,
-                    5 => Symbol::Diamond,
-                    _ => Symbol::None,
-                };
-            }),
-            (&self.trend, "Trendline", set_trend),
-            (&self.errors, "Error Bars", set_errors),
         ];
         for (row, name, f) in combos {
             let f = make(self, name, f);
             row.connect_selected_notify(move |_| f());
         }
-        let switches: [(&rows::SwitchRow, &'static str, Change); 11] = [
+        let switches: [(&rows::SwitchRow, &'static str, Change); 6] = [
             (&self.interactive_on, "Interactive Chart", |this, c| {
                 c.interactive = this
                     .interactive_on
@@ -759,12 +580,6 @@ impl ChartGroups {
             }),
             (&self.share_x, "Share X Values", |this, c| {
                 c.share_x = this.share_x.is_active();
-            }),
-            (&self.by_diameter, "Bubble Size", |this, c| {
-                c.bubble.by_diameter = this.by_diameter.is_active();
-            }),
-            (&self.negative_bubbles, "Bubble Size", |this, c| {
-                c.bubble.negative = this.negative_bubbles.is_active();
             }),
             (&self.three_d, "3D", |this, c| {
                 c.three_d = this.three_d.is_active()
@@ -778,30 +593,18 @@ impl ChartGroups {
             (&self.legend, "Legend", |this, c| {
                 c.legend = this.legend.is_active()
             }),
-            (&self.percentages, "Percentages", |this, c| {
+            (&self.percentages, "Values as Percentages", |this, c| {
                 c.pie.percentages = this.percentages.is_active();
             }),
-            (&self.labels, "Value Labels", |this, c| {
-                let s = this.series_index();
-                series_style(c, s).labels.show = this.labels.is_active();
-            }),
-            (&self.equation, "Trendline", set_trend),
-            (&self.r_squared, "Trendline", set_trend),
         ];
         for (row, name, f) in switches {
             let f = make(self, name, f);
             row.connect_active_notify(move |_| f());
         }
-        let spins: [(&rows::SpinRow, &'static str, Change); 4] = [
-            (&self.inner_radius, "Inner Radius", |this, c| {
+        let spins: [(&rows::SpinRow, &'static str, Change); 1] =
+            [(&self.inner_radius, "Inner Radius", |this, c| {
                 c.inner_radius = this.inner_radius.value() as u8;
-            }),
-            (&self.bubble_scale, "Bubble Size", |this, c| {
-                c.bubble.scale = this.bubble_scale.value() as u16;
-            }),
-            (&self.order, "Trendline", set_trend),
-            (&self.error_value, "Error Bars", set_errors),
-        ];
+            })];
         for (row, name, f) in spins {
             let f = make(self, name, f);
             row.connect_value_notify(move |_| f());
@@ -815,25 +618,6 @@ impl ChartGroups {
             let f = make(self, name, f);
             row.connect_apply(move |_| f());
         }
-        {
-            let f = make(self, "Series Color", |this, c| {
-                let s = this.series_index();
-                series_style(c, s).fill = SeriesFill::Color(from_gdk(&this.color.rgba()));
-            });
-            self.color.connect_rgba_notify(move |_| f());
-        }
-        // Another series shows its settings.
-        let weak = Rc::downgrade(self);
-        let editor = editor.clone();
-        self.which.connect_selected_notify(move |_| {
-            let Some(this) = weak.upgrade() else { return };
-            if this.updating.get() {
-                return;
-            }
-            if let Some(editor) = editor() {
-                this.show(&editor);
-            }
-        });
     }
 
     /// The pictures of the chart styles, with the one the chart looks
@@ -905,144 +689,11 @@ impl ChartGroups {
         set_spin(&self.inner_radius, f64::from(chart.inner_radius));
         self.share_x.set_visible(chart.kind.has_x_values());
         set_switch(&self.share_x, chart.share_x);
-        let bubble = chart.kind == ChartKind::Bubble;
-        for row in [&self.by_diameter, &self.negative_bubbles] {
-            row.set_visible(bubble);
-        }
-        self.bubble_scale.set_visible(bubble);
-        set_spin(&self.bubble_scale, f64::from(chart.bubble.scale));
         self.data.set_sensitive(chart.cells.is_none());
-        set_switch(&self.by_diameter, chart.bubble.by_diameter);
-        set_switch(&self.negative_bubbles, chart.bubble.negative);
         self.show_interactive(&chart);
         self.show_text(&chart);
-        // The series, by name: of a scatter or a bubble chart, those of
-        // the y values that it plots (W142).
-        let names: Vec<String> = if chart.kind.has_x_values() {
-            chart
-                .point_series()
-                .iter()
-                .map(|ps| chart.series_name(ps.y).to_owned())
-                .collect()
-        } else {
-            (0..chart.series_count())
-                .map(|s| chart.series_name(s).to_owned())
-                .collect()
-        };
-        let names: Vec<&str> = names.iter().map(String::as_str).collect();
-        let shown = self.series_index().min(names.len().saturating_sub(1));
-        self.which.set_names(&names);
-        self.which.set_selected(shown as u32);
-        let style = chart.style(look_of(&chart, shown));
-        self.color.set_rgba(&to_gdk(style.color()));
-        set_switch(&self.labels, style.labels.show);
-        self.position.set_selected(match style.labels.position {
-            LabelPosition::Outside => 0,
-            LabelPosition::InsideEnd => 1,
-            LabelPosition::Middle => 2,
-            LabelPosition::InsideBase => 3,
-        });
-        let lines = matches!(
-            chart.kind,
-            ChartKind::Line
-                | ChartKind::Scatter
-                | ChartKind::Radar
-                | ChartKind::Mixed
-                | ChartKind::TwoAxis
-        );
-        self.symbol.set_visible(lines);
-        self.symbol.set_selected(match style.symbol {
-            Symbol::None => 0,
-            Symbol::Circle => 1,
-            Symbol::Triangle => 2,
-            Symbol::InvertedTriangle => 3,
-            Symbol::Square => 4,
-            Symbol::Diamond => 5,
-        });
-        // An interactive chart shows one value of a series at a time,
-        // which no trendline fits (W141).
-        let trends =
-            chart.kind.has_trendlines() && !chart.three_d && chart.shown_data_set().is_none();
-        self.trend.set_visible(trends);
-        self.trend.set_selected(trend_index(style.trend.as_ref()));
-        let order = match style.trend.as_ref().map(|t| t.kind) {
-            Some(TrendKind::Polynomial(n) | TrendKind::MovingAverage(n)) => f64::from(n),
-            _ => 2.0,
-        };
-        set_spin(&self.order, order);
-        let has_order = matches!(
-            style.trend.as_ref().map(|t| t.kind),
-            Some(TrendKind::Polynomial(_) | TrendKind::MovingAverage(_))
-        );
-        self.order.set_visible(trends && has_order);
-        let has_trend = trends && style.trend.is_some();
-        self.equation.set_visible(has_trend);
-        self.r_squared.set_visible(has_trend);
-        set_switch(
-            &self.equation,
-            style.trend.as_ref().is_some_and(|t| t.show_equation),
-        );
-        set_switch(
-            &self.r_squared,
-            style.trend.as_ref().is_some_and(|t| t.show_r_squared),
-        );
-        // Pages 15.4 offers no error bars on an interactive chart, which
-        // shows one value of a series at a time.
-        let errors =
-            chart.kind.has_error_bars() && !chart.three_d && chart.shown_data_set().is_none();
-        self.errors.set_visible(errors);
-        let (error, value) = error_index(style.errors.as_ref());
-        self.errors.set_selected(error);
-        set_spin(&self.error_value, value);
-        self.error_value
-            .set_visible(errors && matches!(error, 1..=3));
         self.updating.set(false);
     }
-}
-
-/// The series whose look the nth series of the Series group shows: of a
-/// scatter or a bubble chart, that of its y values (W142).
-fn look_of(chart: &Chart, shown: usize) -> usize {
-    if chart.kind.has_x_values() {
-        chart.point_series().get(shown).map_or(shown, |ps| ps.y)
-    } else {
-        shown
-    }
-}
-
-/// The style of a series, made when the chart has none of its own yet.
-fn series_style(chart: &mut Chart, s: usize) -> &mut desk_model::chart::SeriesStyle {
-    let s = look_of(chart, s);
-    while chart.series.len() <= s {
-        let n = chart.series.len();
-        chart.series.push(chart.style(n));
-    }
-    &mut chart.series[s]
-}
-
-fn set_trend(this: &ChartGroups, chart: &mut Chart) {
-    let s = this.series_index();
-    let order = this.order.value() as u8;
-    let kind = trend_kind(this.trend.selected(), order);
-    let equation = this.equation.is_active();
-    let r_squared = this.r_squared.is_active();
-    let style = series_style(chart, s);
-    style.trend = kind.map(|kind| Trendline {
-        kind,
-        show_equation: equation,
-        show_r_squared: r_squared,
-        ..style.trend.take().unwrap_or_else(|| Trendline::new(kind))
-    });
-}
-
-fn set_errors(this: &ChartGroups, chart: &mut Chart) {
-    let s = this.series_index();
-    let amount = error_amount(this.errors.selected(), this.error_value.value());
-    let style = series_style(chart, s);
-    style.errors = amount.map(|amount| match style.errors.take() {
-        Some(errors) => ErrorBars { amount, ..errors },
-        None => ErrorBars::new(amount),
-    });
 }
 
 #[cfg(test)]
@@ -1050,16 +701,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn grf_13_grf_14_the_menus_come_back_to_their_place() {
-        for i in 0..TRENDS.len() as u32 {
-            let kind = trend_kind(i, 3);
-            let line = kind.map(Trendline::new);
-            assert_eq!(trend_index(line.as_ref()), i);
-        }
-        for i in 0..ERRORS.len() as u32 {
-            let bars = error_amount(i, 2.0).map(ErrorBars::new);
-            assert_eq!(error_index(bars.as_ref()).0, i);
-        }
+    fn grf_01_each_kind_of_chart_has_its_name() {
         assert_eq!(KINDS.len(), ChartKind::ALL.len());
     }
 }

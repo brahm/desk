@@ -566,6 +566,11 @@ fn b_352_other_programs_draw_the_series_of_a_chart() {
         ],
     );
 
+    let mut points = Chart::new(ChartKind::Scatter);
+    points.series[1].symbol = Symbol::None;
+    let xml = chart_object("no-symbols", points);
+    has(style_named(&xml, "s1"), &["chart:symbol-type=\"none\""]);
+
     // Every kind goes to the validation, in 2D and in 3D.
     for kind in ChartKind::ALL {
         chart_object(&format!("{kind:?}"), Chart::new(kind));

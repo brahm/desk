@@ -260,15 +260,16 @@ impl Controls {
         row
     }
 
-    /// A number of any size, with the decimals it has.
+    /// A number of any size from `least` up, with the decimals it has.
     pub(super) fn number(
         self: &Rc<Self>,
         title: &str,
+        least: Option<f64>,
         name: &'static str,
         get: impl Fn(&Chart) -> Option<f64> + 'static,
         set: impl Fn(&mut Chart, f64) + 'static,
     ) -> rows::SpinRow {
-        let row = free_number(&tr(title), None, &self.locale);
+        let row = free_number(&tr(title), least, &self.locale);
         let change = self.changes(name, set);
         row.connect_value_notify(move |row| change(row.value()));
         let (shown, locale) = (row.clone(), self.locale.clone());
@@ -291,7 +292,14 @@ impl Controls {
         set: impl Fn(&mut Chart, String) + 'static,
     ) -> rows::EntryRow {
         let row = rows::EntryRow::builder().title(tr(title)).build();
-        let change = self.changes(name, set);
+        let get = Rc::new(get);
+        let was = get.clone();
+        // The line is left many times with no new text.
+        let change = self.changes(name, move |chart, text| {
+            if was(chart).as_ref() != Some(&text) {
+                set(chart, text);
+            }
+        });
         row.connect_apply(move |row| change(row.text().to_string()));
         let shown = row.clone();
         self.on_show(move |chart| {
@@ -304,36 +312,78 @@ impl Controls {
         row
     }
 
-    /// The rows of how a label writes its numbers: their format, and the text
-    /// before and after them.
+    /// A line of text of several parts of the chart: while they do not share
+    /// it, it is empty, and leaving it so changes none.
+    pub(super) fn shared_entry(
+        self: &Rc<Self>,
+        title: &str,
+        name: &'static str,
+        get: impl Fn(&Chart) -> Vec<String> + Clone + 'static,
+        set: impl Fn(&mut Chart, String) + 'static,
+    ) -> rows::EntryRow {
+        let same = |all: &[String]| all.iter().all(|text| Some(text) == all.first());
+        let read = get.clone();
+        let row = self.entry(
+            title,
+            name,
+            move |chart| {
+                let all = read(chart);
+                let one = same(&all);
+                all.into_iter()
+                    .next()
+                    .map(|text| if one { text } else { String::new() })
+            },
+            set,
+        );
+        let shown = row.clone();
+        self.on_show(move |chart| {
+            let differs = !same(&get(chart));
+            shown.set_subtitle(&if differs {
+                tr("Different Values")
+            } else {
+                String::new()
+            });
+        });
+        row
+    }
+
+    /// The rows of how labels write their numbers: their format, and the text
+    /// before and after them. The rows go away when no label shows.
     pub(super) fn numbers(
         self: &Rc<Self>,
         group: &rows::Group,
-        get: impl Fn(&Chart) -> Option<NumberStyle> + Clone + 'static,
-        style: impl Fn(&mut Chart) -> Option<&mut NumberStyle> + Clone + 'static,
+        get: impl Fn(&Chart) -> Vec<NumberStyle> + Clone + 'static,
+        styles: impl Fn(&mut Chart) -> Vec<&mut NumberStyle> + Clone + 'static,
     ) {
         const NAME: &str = n_("Number Format");
-        let (read, change, save) = (get.clone(), style.clone(), style.clone());
+        let (read, change, save) = (get.clone(), styles.clone(), styles.clone());
         let weak = Rc::downgrade(self);
         let formatted = Formatted {
             formats: Box::new(move |editor| {
-                let chart = editor.selected_chart();
-                let style = chart.and_then(|chart| read(&chart));
-                style.iter().map(|own| format_of(editor, own)).collect()
+                let styles = editor.selected_chart().map(|chart| read(&chart));
+                let mut formats: Vec<Format> = Vec::new();
+                for own in styles.unwrap_or_default() {
+                    let format = format_of(editor, &own);
+                    if !formats.contains(&format) {
+                        formats.push(format);
+                    }
+                }
+                formats
             }),
             change: Box::new(move |editor, edit| {
                 let Some(this) = weak.upgrade() else { return };
                 this.change(editor, NAME, |chart| {
-                    let Some(style) = change(chart) else { return };
-                    let mut format = format_of(editor, style);
-                    edit(&mut format);
-                    style.format = (format != Format::Automatic).then_some(format);
+                    for style in change(chart) {
+                        let mut format = format_of(editor, style);
+                        edit(&mut format);
+                        style.format = (format != Format::Automatic).then_some(format);
+                    }
                 });
             }),
             save: Rc::new(move |editor, index, format| {
                 editor.save_chart_format(index, format, |chart, format| {
-                    if let Some(style) = save(chart) {
-                        style.format = Some(format);
+                    for style in save(chart) {
+                        style.format = Some(format.clone());
                     }
                 });
             }),
@@ -346,7 +396,7 @@ impl Controls {
         let rows = FormatRows::of(self.editor.clone(), formatted, &tr("Format"), group);
         let (editor, shown) = (self.editor.clone(), get.clone());
         self.on_show(move |chart| match editor() {
-            Some(editor) if shown(chart).is_some() => rows.show(&editor),
+            Some(editor) if !shown(chart).is_empty() => rows.show(&editor),
             _ => rows.hide(),
         });
         type Part = fn(&mut NumberStyle) -> &mut String;
@@ -355,17 +405,16 @@ impl Controls {
             (n_("Suffix"), |style| &mut style.suffix),
         ];
         for (title, part) in parts {
-            let (get, style) = (get.clone(), style.clone());
-            group.add(&self.entry(
-                title,
-                NAME,
-                move |chart| get(chart).map(|mut own| std::mem::take(part(&mut own))),
-                move |chart, text| {
-                    if let Some(style) = style(chart) {
-                        *part(style) = text;
-                    }
-                },
-            ));
+            let (get, styles) = (get.clone(), styles.clone());
+            let texts = move |chart: &Chart| -> Vec<String> {
+                let own = |mut style: NumberStyle| std::mem::take(part(&mut style));
+                get(chart).into_iter().map(own).collect()
+            };
+            group.add(&self.shared_entry(title, NAME, texts, move |chart, text| {
+                for style in styles(chart) {
+                    part(style).clone_from(&text);
+                }
+            }));
         }
     }
 

@@ -78,3 +78,39 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-19. Tick Marks are None, Inside, Centered or Outside. An axis of values has Minor
   Tick Marks too, as in iWork '09, half as long. In 3D it has none of them, and no
   minor gridlines.
+
+## The Series tab
+
+- AC-20. The list Series has All Series and each series that the chart draws, by its
+  name. To choose one is no step of the history. With All Series, a row shows what
+  the series share, or that they have different values, and a new value goes to each
+  of them. A chart of points lists the series of its y values.
+- AC-21. A series of a mixed or of a 2-axis chart has Show Series As, with Columns, Lines
+  and Area. That of a 2-axis chart has Plot On too, with Y1 and Y2. All Series has
+  neither.
+- AC-22. Value Labels has the format of the numbers with its options, Prefix, Suffix,
+  Position and Fit Automatically. Bars have Outside, Inside End, Middle and Inside
+  Base, and those of a stack all but the first. A point has nine places. The row
+  Position goes away while bars and points are chosen together.
+- AC-23. A scatter chart adds Show Series Names, and Value Shown with X and Y. Its
+  labels show one of the two, both or none. In a bubble chart the group is Bubble
+  Labels, Value Shown has Size too, and there is no Fit Automatically.
+- AC-24. Bubble Data has Size Values As, with Bubble Area and Bubble Diameter, Show
+  Negative Bubbles, and Bubble Size.
+- AC-25. A stacked chart in 2D has Summary Labels, with the rows of the format, Prefix,
+  Suffix and Offset.
+- AC-26. Data Symbols has None and five symbols, for lines, areas, radars and points. A
+  symbol has a size, which can be Auto. None hides the points of a scatter chart. An
+  area has its own symbol, first None.
+- AC-27. Connection Lines are Straight or Curved for a line and a radar. A scatter
+  chart has No Line too. An area has none.
+- AC-28. Trendlines has None and six kinds. A polynomial has Order, and a moving
+  average Period. Name is that of every trendline of the chart. Show Equation and Show
+  R² Value are there for all but a moving average. Stacks and radars have no
+  trendline.
+- AC-29. Error Bars are None, Positive and Negative, Positive Only or Negative Only.
+  Use is Fixed Value, Percentage, Standard Deviation or Standard Error, and all but the
+  last have a Range. Fit Automatically leaves out one that covers another. Charts of
+  points have those of the X and of the Y axis apart.
+- AC-30. A chart in 3D has Value Labels alone. An interactive chart has no trendlines,
+  no error bars and no lines that join its points.
