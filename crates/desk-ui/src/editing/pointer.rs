@@ -194,6 +194,7 @@ impl TextEditor {
                 || this.drag_for_references(x + dx, y + dy)
                 || this.drag_bar(x + dx, y + dy, copying)
                 || this.drag_cells(dx, dy, copying)
+                || this.sweep_cells((x, y), (dx, dy))
                 || this.drag_slider(x + dx, y + dy)
                 || this.drag_model(x + dx, y + dy)
                 || this.drag_shape_control(x + dx, y + dy)
@@ -247,6 +248,7 @@ impl TextEditor {
                 let copying = cell_drag::copying(gesture.current_event_state());
                 this.end_cell_drag(x + dx, y + dy, copying);
             }
+            this.state.borrow_mut().cell_sweep = None;
             this.end_formula_drag();
             this.end_references_drag();
             this.end_bar_drag();

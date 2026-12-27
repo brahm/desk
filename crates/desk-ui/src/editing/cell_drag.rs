@@ -22,7 +22,7 @@ use super::objects::{REACH, Selectable, find, hit};
 use super::tables::CellSelection;
 
 /// How far, in pixels, the pointer goes before a press becomes a drag.
-const SLOP: f64 = 4.0;
+pub(super) const SLOP: f64 = 4.0;
 
 /// Selected cells being dragged.
 #[derive(Clone, Copy, Debug)]

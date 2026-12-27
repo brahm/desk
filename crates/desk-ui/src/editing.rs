@@ -296,6 +296,8 @@ struct State {
     item_drag: Option<ItemDrag>,
     /// Selected cells being dragged (TAB-26, PXV-17).
     cell_drag: Option<cell_drag::CellDrag>,
+    /// The table whose cells the pointer selects as it goes over them (B-362).
+    cell_sweep: Option<desk_model::NodeId>,
     /// The cells marked to move.
     marked_cells: Option<cell_copies::MarkedCells>,
     /// The picture that clicks take colors out of, while Instant Alpha
@@ -662,6 +664,7 @@ impl TextEditor {
                 drag_from: None,
                 item_drag: None,
                 cell_drag: None,
+                cell_sweep: None,
                 marked_cells: None,
                 alpha_pick: None,
                 pen: None,

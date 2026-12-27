@@ -133,6 +133,9 @@ draw them (D-205).
 
 ### Cells here and there
 
+- AC-26. A press on a cell that is not selected and a drag select the cells between
+  the two (TAB-07). With Ctrl held they join those selected. The page scrolls along.
+  A drag that starts on a selected cell moves the cells, as before (D-269).
 - AC-23. Ctrl and a click add a cell to those selected in its table, or take it
   away when it is selected; on a letter or a number they do it with the whole
   column or row (T074, NS-1613, KS-1236, PS-0959). The last cell stays selected.

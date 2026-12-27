@@ -1118,6 +1118,10 @@ impl TextEditor {
         {
             self.close_cell_editor(true);
             self.toggle_cells(id, table.span(cell.0, cell.1));
+            let added = self
+                .selected_cells()
+                .is_some_and(|cells| cells.focus == cell);
+            self.state.borrow_mut().cell_sweep = added.then_some(id);
             return true;
         }
         // A press inside the selected cells may start dragging them
@@ -1176,6 +1180,8 @@ impl TextEditor {
         }
         if let Some(link) = link {
             self.open_link(&link);
+        } else if presses == 1 {
+            self.state.borrow_mut().cell_sweep = Some(id);
         }
         true
     }
