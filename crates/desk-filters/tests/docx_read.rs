@@ -218,9 +218,11 @@ fn doc_23_fields_tables_and_pictures_come_back() {
     document
         .transact("Picture", |edit| {
             let start = edit.document().start();
+            let mut photo = Picture::from_png(png.clone()).unwrap();
+            photo.name = Some("Praia de março.png".into());
             let object = Object::new(
                 edit.new_id(),
-                ObjectKind::Image(Picture::from_png(png.clone()).unwrap()),
+                ObjectKind::Image(photo),
                 Frame::from_pt(0.0, 0.0, 72.0, 36.0),
             );
             edit.insert_object_in_text(Position::new(start.paragraph, 6), object)
@@ -254,6 +256,11 @@ fn doc_23_fields_tables_and_pictures_come_back() {
         .expect("the picture");
     assert!((image.frame.width.to_pt() - 72.0).abs() < 0.1);
     assert_eq!(image.anchor, desk_model::Anchor::InText);
+    // W108, B-124 AC-61: it says the file that it came from (B-288).
+    let ObjectKind::Image(photo) = &image.kind else {
+        unreachable!()
+    };
+    assert_eq!(photo.name.as_deref(), Some("Praia de março.png"));
     // The fields of the last paragraph.
     let last = back.body().iter().last().unwrap();
     let fields: Vec<_> = last

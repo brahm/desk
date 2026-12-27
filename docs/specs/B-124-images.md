@@ -101,6 +101,8 @@ The file (D-134):
   the document, and stays after Reduce File Size, Reduce Media and Optimize.
   One that came from no file, or from a document that does not say, shows the
   kind of its file, as PNG.
+- AC-61. A file of Word keeps the name of the file of an image, and Desk reads the one
+  that Word gives, with no folder (B-288).
 
 The Gallery tab (D-164):
 

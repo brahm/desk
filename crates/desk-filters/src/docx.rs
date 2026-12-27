@@ -588,7 +588,13 @@ impl<'a> Exporter<'a> {
             let Some((data, jpeg)) = pictures::of_object(&object, drawn) else {
                 return;
             };
-            w::DrawingContent::Picture(pictures::put(&mut self.out.media, data, jpeg))
+            w::DrawingContent::Picture {
+                media: pictures::put(&mut self.out.media, data, jpeg),
+                name: match &object.kind {
+                    ObjectKind::Image(picture) => picture.name.as_deref().map(str::to_owned),
+                    _ => None,
+                },
+            }
         };
         let size = (emu(frame.width), emu(frame.height));
         let placement = if inline {
