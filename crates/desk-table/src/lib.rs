@@ -44,7 +44,8 @@ pub use book::{Book, BookTable, Names};
 pub use cell::{Cell, CellStyle, CellText, Content, HAlign, Num, Rgba, Tracked, VAlign};
 pub use clock::now;
 pub use conditional::{
-    Condition, DateUnit, FromToday, MOST_UNITS, Operand, Rule, RuleKind, RuleStyle, moved_rules,
+    Condition, DateUnit, FromToday, MOST_UNITS, Operand, Rule, RuleKind, RuleStyle,
+    map_rule_references, moved_rules,
 };
 pub use control::{Choice, Choices, Dial, MOST_CHOICES, MOST_STARS};
 pub use currency::{CURRENCIES, Currency, currency};

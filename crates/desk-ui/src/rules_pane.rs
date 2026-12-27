@@ -12,9 +12,9 @@ use std::sync::Arc;
 use adw::prelude::*;
 use desk_model::NodeId;
 use desk_model::table::{
-    CellRef, Condition, DateStyle, DateUnit, DurationStyle, Format, FromToday, Locale, MOST_UNITS,
-    Negative, Num, Operand, Rgba, Rule, RuleKind, RuleStyle, TimeStyle, Value, parse_date,
-    parse_duration, parse_number,
+    Condition, DateStyle, DateUnit, DurationStyle, Format, FromToday, Locale, MOST_UNITS, Negative,
+    Num, Operand, Rgba, Rule, RuleKind, RuleStyle, TimeStyle, Value, parse_date, parse_duration,
+    parse_number,
 };
 use gtk::{gdk, gio, glib};
 
@@ -297,8 +297,9 @@ impl Parts {
 fn text_of(operand: &Operand, kind: RuleKind, locale: &Locale) -> String {
     let (value, format) = match operand {
         Operand::Text(text) => return text.clone(),
-        Operand::Cell(cell) => return cell.to_string(),
-        Operand::Deleted => return "#REF!".to_owned(),
+        Operand::Cell(_) | Operand::Of(..) | Operand::Deleted => {
+            return operand.address().unwrap_or_default();
+        }
         Operand::Number(Num(n)) => match kind {
             RuleKind::Date => (
                 Value::Date(*n),
@@ -329,13 +330,14 @@ fn text_of(operand: &Operand, kind: RuleKind, locale: &Locale) -> String {
 
 /// The value that a text typed in a rule is; none for no text, or for one that
 /// is of another kind.
-fn typed(text: &str, kind: RuleKind, of_a_cell: bool, locale: &Locale) -> Option<Operand> {
+fn typed(text: &str, kind: RuleKind, of_a_cell: bool, editor: &TextEditor) -> Option<Operand> {
+    let locale = &editor.locale();
     let trimmed = text.trim();
     if trimmed.is_empty() {
         return None;
     }
     if of_a_cell {
-        return CellRef::parse(&trimmed.to_uppercase()).map(Operand::Cell);
+        return editor.cell_of_rule(trimmed);
     }
     let number = match kind {
         RuleKind::Number => parse_number(trimmed, locale).map(|(n, _)| n),
@@ -744,7 +746,7 @@ impl RuleRows {
             self.waiting.set(None);
             editor.pick_cell(None);
             self.change_parts(index, false, |parts| {
-                if matches!(parts.operands[value], Operand::Cell(_) | Operand::Deleted) {
+                if parts.operands[value].address().is_some() {
                     parts.operands[value] = Operand::Text(String::new());
                 }
             });
@@ -753,12 +755,12 @@ impl RuleRows {
         }
         self.waiting.set(Some((index, value)));
         let weak = Rc::downgrade(self);
-        editor.pick_cell(Some(Rc::new(move |cell: CellRef| {
+        editor.pick_cell(Some(Rc::new(move |cell: Operand| {
             if let Some(this) = weak.upgrade() {
                 this.waiting.set(None);
                 this.joins.set(false);
                 this.change_parts(index, false, |parts| {
-                    parts.operands[value] = Operand::Cell(cell);
+                    parts.operands[value] = cell.clone();
                 });
                 if let Some(editor) = (this.editor)() {
                     this.show(&editor);
@@ -779,7 +781,7 @@ impl RuleRows {
         };
         let ValueRow { row: entry, cell } = &row.values[value];
         let kind = row.kind.get().unwrap_or_default();
-        let operand = typed(&entry.text(), kind, cell.is_active(), &editor.locale());
+        let operand = typed(&entry.text(), kind, cell.is_active(), &editor);
         match operand {
             Some(operand) => {
                 entry.remove_css_class("error");
@@ -1075,6 +1077,8 @@ impl RuleRows {
         );
         if self.of.replace(of) != of {
             self.start_again();
+            // A click would give a cell to a rule of other cells.
+            editor.pick_cell(None);
         }
         self.updating.set(true);
         self.differ.set_visible(shared.is_none());
@@ -1097,10 +1101,9 @@ impl RuleRows {
         if !editor.waits_for_cell() {
             self.waiting.set(None);
         }
-        let locale = editor.locale();
         for (index, (rule, row)) in rules.iter().zip(self.rules.borrow().iter()).enumerate() {
             let waiting = self.waiting.get().filter(|(at, _)| *at == index);
-            row.show(rule, waiting.map(|(_, value)| value), &locale);
+            row.show(rule, waiting.map(|(_, value)| value), editor);
         }
         for (name, on) in [("select", !rules.is_empty()), ("clear", self.any(editor))] {
             let action = self.commands.lookup_action(name);
@@ -1125,7 +1128,8 @@ impl RuleRow {
         tests.get(test) == Some(&"in this")
     }
 
-    fn show(&self, rule: &Rule, waiting: Option<usize>, locale: &Locale) {
+    fn show(&self, rule: &Rule, waiting: Option<usize>, editor: &TextEditor) {
+        let locale = &editor.locale();
         let kind = rule.of_kind();
         let test = test_of(kind, &rule.condition);
         let title = name_of(kind, test);
@@ -1148,10 +1152,10 @@ impl RuleRow {
             let Some(operand) = operands.get(at) else {
                 continue;
             };
-            let of_a_cell = matches!(operand, Operand::Cell(_) | Operand::Deleted);
+            let of_a_cell = operand.address().is_some();
             cell.set_active(of_a_cell || waiting == Some(at));
             // A text that is being typed stays as it is.
-            let own = typed(&row.text(), kind, of_a_cell, locale);
+            let own = typed(&row.text(), kind, of_a_cell, editor);
             if own.as_ref() != Some(operand) || !row.has_css_class("focused") {
                 let text = text_of(operand, kind, locale);
                 if row.text() != text {
@@ -1243,6 +1247,7 @@ mod tests {
     use super::*;
     use crate::editing::surfaces_test::{last, on_every_surface, select_cells};
     use crate::rows::Row;
+    use desk_model::table::CellRef;
 
     fn pane(editor: &TextEditor) -> Rc<RuleRows> {
         let of = editor.clone();
@@ -1467,7 +1472,7 @@ mod tests {
                 let row = pane.rules.borrow()[1].clone();
                 row.values[0].cell.set_active(true);
                 assert!(editor.waits_for_cell(), "on a {surface}");
-                assert!(editor.picks_cell((2, 0)), "on a {surface}");
+                assert!(editor.picks_cell(id, (2, 0)), "on a {surface}");
                 let cell = rules(editor)[1].condition.operands()[0].clone();
                 assert_eq!(cell, Operand::Cell(CellRef::new(0, 2)), "on a {surface}");
                 assert!(row.values[0].cell.is_active() && !editor.waits_for_cell());

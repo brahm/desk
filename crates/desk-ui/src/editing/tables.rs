@@ -1126,11 +1126,6 @@ impl TextEditor {
                 cell.and_then(|_| super::cell_links::link_at(&placed, cx, cy)),
             )
         };
-        if let Some(cell) = cell.filter(|_| selected)
-            && self.picks_cell(cell)
-        {
-            return true;
-        }
         if let Some((data_set, sliding)) = chart {
             // A single press without Shift; others select and edit as
             // on any chart.

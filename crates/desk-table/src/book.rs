@@ -5,12 +5,13 @@
 //! (T108).
 
 use std::collections::hash_map::Entry;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 
 use desk_formula::{Axis, CellRef, ErrorKind, Expr, Formula, TABLE_COLUMNS, TableName, Value};
 
 use crate::cell::{CellText, Content};
+use crate::conditional::{Operand, name_cells};
 use crate::table::{LineChange, Table};
 
 /// A table of a document and where it is.
@@ -99,6 +100,12 @@ impl<'a, T: CellText> Book<'a, T> {
                     found.push(at);
                 }
             };
+            let rules = self.places.get(at).map(|p| p.table.read_by_rules());
+            let names: HashSet<&TableName> =
+                rules.into_iter().flatten().map(|(name, _)| name).collect();
+            for name in names {
+                self.find(at, name).into_iter().for_each(&mut add);
+            }
             for text in self
                 .places
                 .get(at)
@@ -133,6 +140,31 @@ impl<T: CellText> Table<T> {
             })
     }
 
+    /// The cells of other tables that the rules of this one compare with.
+    /// Cells that share their rules give theirs once.
+    pub(crate) fn read_by_rules(&self) -> impl Iterator<Item = (&TableName, CellRef)> {
+        let mut last = None;
+        let cells = self.rows.iter().flat_map(|row| &row.cells);
+        let rules = cells.map(|cell| &cell.rules).filter(move |rules| {
+            let new = !rules.is_empty() && !last.is_some_and(|last| Arc::ptr_eq(last, rules));
+            if new {
+                last = Some(rules);
+            }
+            new
+        });
+        let operands = rules.flat_map(|rules| rules.iter().flat_map(|r| r.condition.operands()));
+        operands.filter_map(|operand| match operand {
+            Operand::Of(table, cell) => Some((table, *cell)),
+            _ => None,
+        })
+    }
+
+    /// The cells whose rules compare with cells.
+    pub fn cells_with_references(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
+        let cells = (0..self.rows()).flat_map(|r| (0..self.cols()).map(move |c| (r, c)));
+        cells.filter(|(r, c)| name_cells(&self.cell(*r, *c).rules))
+    }
+
     /// The cells with a formula.
     pub fn formulas(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
         let cells = (0..self.rows()).flat_map(|r| (0..self.cols()).map(move |c| (r, c)));
@@ -161,9 +193,9 @@ impl<T: CellText> Table<T> {
         any.then_some((old, new))
     }
 
-    /// Whether a formula of the table may read another table.
+    /// Whether a formula or a rule of the table may read another table.
     pub fn has_links(&self) -> bool {
-        self.links().next().is_some()
+        self.links().next().is_some() || self.read_by_rules().next().is_some()
     }
 
     /// The cells that a part of a formula names in this table: the body cells

@@ -320,9 +320,11 @@ impl<T: CellText> Table<T> {
                     },
                     _ => from.content.clone(),
                 };
-                cell.rules = crate::conditional::map_rule_cells(&cell.rules, &mut |at| {
-                    at.moved(i64::from(c) - i64::from(fc), i64::from(r) - i64::from(fr))
-                });
+                cell.rules = crate::conditional::moved_rules(
+                    &cell.rules,
+                    i64::from(c) - i64::from(fc),
+                    i64::from(r) - i64::from(fr),
+                );
                 *self.cell_mut(r, c) = cell;
             }
         }

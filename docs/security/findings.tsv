@@ -51,3 +51,4 @@ S-046	confirmed	medium	Resource and file handling	crates/desk-iwork/src	2026-12-
 S-047	confirmed	low	Resource and file handling	crates/desk-iwork/src	2026-12-27	review of B-284 2026-12-27	-	fixed	2026-12-27 C6 part 251	-
 S-048	confirmed	medium	Resource and file handling	crates/desk-ooxml/src	2026-12-27	audit 2026-12-27	-	fixed	2026-12-27 C6 part 254	f7b5ed6cf9da
 S-049	confirmed	low	Resource and file handling	crates/desk-odf/src	2026-12-27	audit 2026-12-27	-	fixed	2026-12-27 C6 part 254	3fea0cba72bd
+S-050	confirmed	low	Resource and file handling	crates/desk-filters/src	2026-12-27	review of B-348 2026-12-27	-	fixed	2026-12-27 W7 part 257	-

@@ -17,7 +17,7 @@ use desk_formula::{
 
 use crate::book::{Book, BookTable, Names, header_text};
 use crate::cell::{CellText, Content};
-use crate::conditional::{self, RuleStyle};
+use crate::conditional::{self, Operand, RuleStyle};
 use crate::format::{DateStyle, Format, Locale, Negative, Shown, TimeStyle};
 use crate::results::{Formats, format_of, rank};
 use crate::table::Table;
@@ -46,6 +46,9 @@ pub struct Values {
     circular: BTreeSet<(u32, u32)>,
     /// The cells whose formulas took the units off a duration.
     warned: BTreeSet<(u32, u32)>,
+    /// The cells of other tables that the rules of this one compare with, by
+    /// the names that they give the tables.
+    of_others: HashMap<TableName, HashMap<(u32, u32), Value>>,
 }
 
 impl Values {
@@ -58,6 +61,22 @@ impl Values {
         self.values
             .get(row as usize * self.cols as usize + col as usize)
             .unwrap_or(&EMPTY)
+    }
+
+    /// The value that a rule compares with, of a cell of its table or of
+    /// another one: `#REF!` for a table that is not there.
+    fn compared(&self, operand: &Operand) -> Value {
+        match operand {
+            Operand::Cell(at) => self.get(at.row, at.col).clone(),
+            Operand::Of(table, at) => {
+                let found = self
+                    .of_others
+                    .get(table)
+                    .and_then(|t| t.get(&(at.row, at.col)));
+                found.cloned().unwrap_or(Value::Error(ErrorKind::Reference))
+            }
+            _ => Value::Empty,
+        }
     }
 
     /// Whether the cells of a row have the values, and link to the places,
@@ -1119,12 +1138,12 @@ impl<T: CellText> Table<T> {
                 now: values.now,
                 week_starts: values.week_starts,
             },
-            &|r: CellRef| match values.get(r.row, r.col) {
+            &|operand| match values.compared(operand) {
                 Value::Text(t) if !spend_on_rules(t.len() as u64) => {
                     refused.set(true);
                     Value::Empty
                 }
-                v => v.clone(),
+                value => value,
             },
         );
         if refused.get() {
@@ -1210,6 +1229,46 @@ impl<T: CellText + 'static> Book<'_, T> {
 }
 
 impl<T: CellText> Book<'_, T> {
+    /// The values of the cells of other tables that the rules of one compare
+    /// with, among `parts`, once they are computed. Past the work left they
+    /// have none, and those rules do not apply.
+    fn read_by_rules(
+        &self,
+        of: &Part<'_, T>,
+        parts: &[Part<'_, T>],
+        places: &HashMap<usize, u32>,
+        work_left: &mut u64,
+    ) -> HashMap<TableName, HashMap<(u32, u32), Value>> {
+        let mut out: HashMap<TableName, HashMap<(u32, u32), Value>> = HashMap::new();
+        if of.done.is_some() {
+            return out;
+        }
+        for (name, at) in of.table.read_by_rules() {
+            let part = self.find(of.place, name).and_then(|at| places.get(&at));
+            let Some(part) = part.and_then(|part| parts.get(*part as usize)) else {
+                continue;
+            };
+            let inside = at.row < part.table.rows() && at.col < part.table.cols();
+            let value = inside.then(|| part.known(at.row, at.col)).flatten();
+            let value = value.unwrap_or(&Value::Empty);
+            let text = match value {
+                Value::Text(text) => text.len() as u64,
+                _ => 0,
+            };
+            let Some(left) = work_left.checked_sub(1 + name.table.len() as u64 + text) else {
+                break;
+            };
+            *work_left = left;
+            if !out.contains_key(name) {
+                out.insert(name.clone(), HashMap::new());
+            }
+            if let Some(cells) = out.get_mut(name) {
+                cells.insert((at.row, at.col), value.clone());
+            }
+        }
+        out
+    }
+
     /// The values of some tables that read no others but these, at the places
     /// given, and the work spent. Those known are not computed again, and the
     /// values given for them are empty.
@@ -1275,9 +1334,15 @@ impl<T: CellText> Book<'_, T> {
                 pass += 1;
                 continue;
             }
+            let of_others: Vec<_> = parts
+                .iter()
+                .map(|part| self.read_by_rules(part, &parts, &places, &mut work_left))
+                .collect();
             let mut out: Vec<Values> = parts
                 .into_iter()
-                .map(|part| Values {
+                .zip(of_others)
+                .map(|(part, of_others)| Values {
+                    of_others,
                     cols: part.table.cols(),
                     values: (part.values.into_iter())
                         .map(|v| v.into_inner().unwrap_or_default())

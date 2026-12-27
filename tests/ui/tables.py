@@ -846,6 +846,7 @@ def main():
             tables.wait(timeout=10)
     opens_and_saves()
     calculates_in_portuguese()
+    picks_on_another_sheet()
 
 
 # A spreadsheet of another program, as LibreOffice writes one: a sheet
@@ -941,6 +942,78 @@ def calculates_in_portuguese():
         for name in ("SOMA", "MÉDIA", "MÍNIMO"):
             wait_for(f"{name} at the foot", lambda: showing_named(app, name))
         check("and the calculations at the foot have the names of the language (T106)", True)
+    finally:
+        tables.terminate()
+        tables.wait(timeout=10)
+
+
+def picks_on_another_sheet():
+    """A formula and a rule of highlighting take a cell of another sheet, which
+    its tab shows while they wait for it."""
+    tables = subprocess.Popen([str(TABLES)])
+    try:
+        app = wait_for("Desk Tables on the accessibility bus", lambda: app_named("desk-tables"))
+        start_blank("Tables")
+        wait_for("the first cell", lambda: showing_named(app, "A1"))
+        subprocess.run(
+            ["xdotool", "search", "--sync", "--onlyvisible", "--class", "desk-tables", "windowfocus", "--sync"],
+            check=True,
+        )
+
+        def typed_in_bar():
+            return Atspi.Text.get_text(showing_named(app, "Cell Content"), 0, -1)
+
+        activate("add-sheet")
+        wait_for("the second sheet", lambda: sheet_in_view(app) == "Sheet 2 (2 of 2)")
+        activate("previous-sheet")
+        wait_for("the first sheet", lambda: sheet_in_view(app) == "Sheet 1 (1 of 2)")
+        def click_cell(sheet, row):
+            """A click on the first cell of a row, on the sheet shown."""
+            area = next(
+                n for n in walk(app) if n.get_role() == Atspi.Role.TEXT and n.get_name() == sheet and showing(n)
+            )
+            box = extents(area)
+            window = subprocess.run(
+                ["xdotool", "search", "--onlyvisible", "--class", "desk-tables"], capture_output=True, text=True, check=True
+            ).stdout.split()[0]
+            place = [str(box.x + 150), str(box.y + 113 + 33 * (row - 1))]
+            subprocess.run(["xdotool", "mousemove", "--sync", "--window", window, *place, "click", "1"], check=True)
+
+        def click_named(name, role):
+            node = wait_for(
+                name, lambda: next((n for n in walk(app) if n.get_name() == name and n.get_role() == role and showing(n)), None)
+            )
+            Atspi.Action.do_action(node, 0)
+            return node
+
+        click_cell("Sheet 1", 2)
+        wait_for("a cell in the bar", lambda: showing_named(app, "A1"))
+        type_text("=")
+        wait_for("the formula editor", lambda: typed_in_bar() == "=")
+        activate("next-sheet")
+        wait_for("the second sheet", lambda: sheet_in_view(app) == "Sheet 2 (2 of 2)")
+        check("a formula stays open on another sheet (T103)", typed_in_bar() == "=")
+        click_cell("Sheet 2", 2)
+        wait_for("the cell in the formula", lambda: typed_in_bar() == "=Sheet 2::Table 1::A2")
+        press("Return")
+        wait_for("the sheet of the formula", lambda: sheet_in_view(app) == "Sheet 1 (1 of 2)")
+        check("a formula takes a cell of another sheet, and Return goes back to its own (T108)", True)
+
+        activate("inspector-tab", "cell")
+        click_named("Add Rule", Atspi.Role.TOGGLE_BUTTON)
+        wait_for("the rules to choose", lambda: showing_named(app, "Choose a Rule"))
+        press("Tab", "Down", "Down", "Return")
+        wait_for("the rule chosen", lambda: showing_named(app, "Choose a Rule") is None)
+        value = click_named("Use the Value of a Cell", Atspi.Role.TOGGLE_BUTTON)
+        # GTK answers a button pressed by its action a moment after.
+        wait_for("the button to wait", lambda: value.get_state_set().contains(Atspi.StateType.PRESSED))
+        activate("next-sheet")
+        wait_for("the second sheet once more", lambda: sheet_in_view(app) == "Sheet 2 (2 of 2)")
+        click_cell("Sheet 2", 2)
+        wait_for("the sheet of the rule", lambda: sheet_in_view(app) == "Sheet 1 (1 of 2)")
+        rule = wait_for("the rule", lambda: showing_named(app, "Conditional Highlighting"))
+        texts = [Atspi.Text.get_text(n, 0, -1) for n in walk(rule) if n.get_role() == Atspi.Role.TEXT]
+        check("a rule of highlighting takes a cell of another sheet too (T090, B-348)", "Sheet 2::Table 1::A2" in texts)
     finally:
         tables.terminate()
         tables.wait(timeout=10)

@@ -84,5 +84,6 @@ D-232 has what no guide says.
 
 - The menus of a token and the choice of cells with the mouse came with the
   formula editor (T103-formula-editor).
-- The rules of cells that compare with a cell of another table are B-348.
+- The rules of cells that compare with a cell of another table are AC-32 of
+  B-122-look-of-tables.
 - The formulas of files of Pages that read another table are B-106 (X1).

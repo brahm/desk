@@ -141,10 +141,15 @@ T067, T068, T090 and S127; of the backlog, B-032, B-122 and B-297.
   one of the same name. Paste and Match Style gives it the style of new tables.
 - AC-31. All of it works in a table of a page, of a sheet and of a slide, stays in a
   file of ODF, and each change is one step of Undo.
+- AC-32. A rule compares with a cell of another table, chosen with a click there or
+  typed as `Table 2::B2`, on another sheet with its name before. It follows that
+  table as a formula does, and shows an error when the table is not there. A file
+  of ODS has it for the other programs.
 
 ## Decided on the record
 
-D-226 has what no reading, guide or standard says about the rules, D-227
+D-226 has what no reading, guide or standard says about the rules, D-286 about
+those that read another table, D-227
 about the lines, D-228 about the fills, and D-229 about the styles.
 
 ## Not here
@@ -153,5 +158,3 @@ about the lines, D-228 about the fills, and D-229 about the styles.
   (B-345). A cell has them on its own.
 - An object pasted in a cell, which becomes the image fill of the cell in Numbers
   (NXVI-27, T082), comes in part 9.
-- Cells of other tables, and cells named by their headers, come with the formulas
-  of part 8 (T108).
