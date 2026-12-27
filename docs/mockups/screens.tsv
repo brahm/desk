@@ -17,9 +17,9 @@ writer/19-format-table-table.webp	writer	Format, table, table	1280x720	panes/wri
 writer/20-format-table-cell.webp	writer	Format, table, cell	1280x720	panes/writer-format-table-cell.webp	table-cell whole-pane
 writer/21-format-table-text.webp	writer	Format, table, text	1280x720	panes/writer-format-table-text.webp	inspector-rows whole-pane text-additions
 writer/22-format-table-arrange.webp	writer	Format, table, arrange	1280x720	panes/writer-format-table-arrange.webp	object-arrange inspector-rows whole-pane
-writer/23-format-chart-chart.webp	writer	Format, chart, chart	1280x720	panes/writer-format-chart-chart.webp	chart whole-pane
-writer/24-format-chart-axis.webp	writer	Format, chart, axis	1280x720	panes/writer-format-chart-axis.webp	chart inspector-rows whole-pane
-writer/25-format-chart-series.webp	writer	Format, chart, series	1280x720	panes/writer-format-chart-series.webp	chart inspector-rows whole-pane
+writer/23-format-chart-chart.webp	writer	Format, chart, chart	1280x720	panes/writer-format-chart-chart.webp	chart whole-pane chart-types chart-styles
+writer/24-format-chart-axis.webp	writer	Format, chart, axis	1280x720	panes/writer-format-chart-axis.webp	chart inspector-rows whole-pane chart-axis
+writer/25-format-chart-series.webp	writer	Format, chart, series	1280x720	panes/writer-format-chart-series.webp	chart inspector-rows whole-pane chart-kinds
 writer/26-format-chart-arrange.webp	writer	Format, chart, arrange	1280x720	panes/writer-format-chart-arrange.webp	object-arrange inspector-rows whole-pane
 writer/40-document-doc.webp	writer	Document, doc	1280x720	panes/writer-document-doc.webp	writer-document whole-pane
 writer/41-document-section.webp	writer	Document, section	1280x720	panes/writer-document-section.webp	writer-document whole-pane
@@ -37,7 +37,7 @@ writer/59-menu-main-recent.webp	writer	Main menu, Open Recent	1280x720	-	main-me
 writer/60-menu-main.webp	writer	Main menu	1280x720	-	main-menu
 writer/61-menu-insert.webp	writer	Insert	1280x720	-	insert-menu
 writer/62-popover-table.webp	writer	Table	1280x720	-	object-popovers
-writer/63-popover-chart.webp	writer	Chart	1280x720	-	object-popovers
+writer/63-popover-chart.webp	writer	Chart	1280x720	-	object-popovers chart-types
 writer/64-popover-shape.webp	writer	Shape	1280x720	-	object-popovers
 writer/65-popover-media.webp	writer	Media	1280x720	-	object-popovers
 writer/66-menu-context.webp	writer	Context menu	1280x720	-	context-menu
@@ -120,16 +120,19 @@ writer/416-dialog-language-region.webp	writer	Language & Region	1280x900	-	text-
 writer/417-sidebar-spelling.webp	writer	Sidebar, Spelling and Grammar	1280x720	-	text-windows
 writer/418-settings-auto-whole.webp	writer	Settings, Auto-Correction, whole	1280x1700	-	text-windows
 writer/522-table-bars.webp	writer	A table with its bars	1280x720	-	table-bars
+writer/566-chart-data.webp	writer	Chart Data	1280x860	-	chart-data
+writer/567-menu-chart-data-row.webp	writer	Menu of a row of the data	1280x960	-	chart-data
+writer/569-format-chart-linked.webp	writer	Format, a chart with linked data	1280x720	panes/writer-format-chart-linked.webp	chart-linked whole-pane
 tables/01-window.webp	tables	The window	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/02-window-dark.webp	tables	The window, dark style	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
 tables/03-window-contrast.webp	tables	The window, high contrast	1280x720	-	one-window tables-formula object-buttons tables-category tables-formula-bar tables-levels sidebar-no-add tables-sidebar tables-sheet-bar tables-cursor
-tables/10-format-table-table.webp	tables	Format, table, table	1280x720	panes/tables-format-table-table.webp	table-pane tables-objects inspector-rows whole-pane
+tables/10-format-table-table.webp	tables	Format, table, table	1280x720	panes/tables-format-table-table.webp	table-pane tables-objects inspector-rows whole-pane cell-typing
 tables/11-format-table-cell.webp	tables	Format, table, cell	1280x720	panes/tables-format-table-cell.webp	table-cell whole-pane
 tables/12-format-table-text.webp	tables	Format, table, text	1280x720	panes/tables-format-table-text.webp	inspector-rows text-tables text-more whole-pane
 tables/13-format-table-arrange.webp	tables	Format, table, arrange	1280x720	panes/tables-format-table-arrange.webp	object-arrange inspector-rows whole-pane
-tables/14-format-chart-chart.webp	tables	Format, chart, chart	1280x720	panes/tables-format-chart-chart.webp	chart tables-objects whole-pane
-tables/15-format-chart-axis.webp	tables	Format, chart, axis	1280x720	panes/tables-format-chart-axis.webp	chart inspector-rows whole-pane
-tables/16-format-chart-series.webp	tables	Format, chart, series	1280x720	panes/tables-format-chart-series.webp	chart inspector-rows whole-pane
+tables/14-format-chart-chart.webp	tables	Format, chart, chart	1280x720	panes/tables-format-chart-chart.webp	chart tables-objects whole-pane chart-types chart-styles
+tables/15-format-chart-axis.webp	tables	Format, chart, axis	1280x720	panes/tables-format-chart-axis.webp	chart inspector-rows whole-pane chart-axis
+tables/16-format-chart-series.webp	tables	Format, chart, series	1280x720	panes/tables-format-chart-series.webp	chart inspector-rows whole-pane chart-kinds
 tables/17-format-chart-arrange.webp	tables	Format, chart, arrange	1280x720	panes/tables-format-chart-arrange.webp	object-arrange inspector-rows whole-pane
 tables/18-format-shape-style.webp	tables	Format, shape, style	1280x720	panes/tables-format-shape-style.webp	tables-objects object-styles whole-pane
 tables/19-format-shape-text.webp	tables	Format, shape, text	1280x720	panes/tables-format-shape-text.webp	inspector-rows whole-pane text-additions text-whole
@@ -155,7 +158,7 @@ tables/59-menu-main-recent.webp	tables	Main menu, Open Recent	1280x720	-	main-me
 tables/60-menu-main.webp	tables	Main menu	1280x720	-	main-menu
 tables/61-menu-insert.webp	tables	Insert	1280x720	-	insert-menu
 tables/62-popover-table.webp	tables	Table	1280x720	-	object-popovers
-tables/63-popover-chart.webp	tables	Chart	1280x720	-	object-popovers
+tables/63-popover-chart.webp	tables	Chart	1280x720	-	object-popovers chart-types
 tables/64-popover-shape.webp	tables	Shape	1280x720	-	object-popovers object-buttons
 tables/65-popover-media.webp	tables	Media	1280x720	-	object-popovers
 tables/66-menu-context.webp	tables	Context menu	1280x720	-	context-menu
@@ -166,7 +169,7 @@ tables/71-find-replace.webp	tables	Find and Replace	1280x720	-	find
 tables/72-notices.webp	tables	Notices	1024x600	-	notices
 tables/73-open-documents.webp	tables	Open documents	1280x720	-	open-documents
 tables/80-chooser.webp	tables	Template chooser	1280x720	-	chooser tables-chooser
-tables/81-settings-general.webp	tables	Settings, General	1280x720	-	settings settings-profile
+tables/81-settings-general.webp	tables	Settings, General	1280x720	-	settings settings-profile cell-typing
 tables/82-settings-rulers.webp	tables	Settings, Rulers	1280x720	-	settings
 tables/83-settings-auto.webp	tables	Settings, Auto-Correction	1280x720	-	settings text-windows
 tables/85-shortcuts.webp	tables	Keyboard Shortcuts	1280x720	-	shortcuts
@@ -228,6 +231,48 @@ tables/521-menu-calculations.webp	tables	Functions of the bar at the foot	1280x7
 tables/522-table-bars.webp	tables	A table with its bars	1280x720	-	table-bars
 tables/523-menu-format-token.webp	tables	Menu of a piece of a custom format	1280x820	-	table-formats
 tables/524-menu-formula-token.webp	tables	Menu of a reference in a formula	1280x860	-	table-formula
+tables/525-formula-arguments.webp	tables	The arguments of a function in a formula	1280x860	-	table-formula
+tables/526-formula-suggestions.webp	tables	The functions that a formula suggests	1280x860	-	table-formula
+tables/527-formula-error.webp	tables	The error of a formula	1280x860	-	table-formula
+tables/528-formula-source.webp	tables	A cell that shows a value of a formula of another cell	1280x860	-	table-formula
+tables/529-cell-values.webp	tables	The values of the column while a cell is typed in	1280x860	-	cell-typing
+tables/530-format-chart-category.webp	tables	Format, chart, category	1280x720	panes/tables-format-chart-category.webp	chart-axis whole-pane
+tables/531-format-chart-line.webp	tables	Format, chart, line	1280x720	panes/tables-format-chart-line.webp	chart-kinds whole-pane
+tables/532-format-chart-line-series.webp	tables	Format, chart, line series	1280x720	panes/tables-format-chart-line-series.webp	chart-kinds whole-pane
+tables/533-format-chart-stacked-series.webp	tables	Format, chart, stacked series	1280x720	panes/tables-format-chart-stacked-series.webp	chart-kinds whole-pane
+tables/534-format-chart-pie.webp	tables	Format, chart, pie	1280x720	panes/tables-format-chart-pie.webp	chart-kinds whole-pane
+tables/535-format-chart-pie-wedges.webp	tables	Format, chart, pie wedges	1280x720	panes/tables-format-chart-pie-wedges.webp	chart-kinds whole-pane
+tables/536-format-chart-donut.webp	tables	Format, chart, donut	1280x720	panes/tables-format-chart-donut.webp	chart-kinds whole-pane
+tables/537-format-chart-donut-segments.webp	tables	Format, chart, donut segments	1280x720	panes/tables-format-chart-donut-segments.webp	chart-kinds whole-pane
+tables/538-format-chart-scatter-series.webp	tables	Format, chart, scatter series	1280x720	panes/tables-format-chart-scatter-series.webp	chart-kinds whole-pane
+tables/539-format-chart-bubble-series.webp	tables	Format, chart, bubble series	1280x720	panes/tables-format-chart-bubble-series.webp	chart-kinds whole-pane
+tables/540-format-chart-bubble-axis.webp	tables	Format, chart, bubble axis	1280x720	panes/tables-format-chart-bubble-axis.webp	chart-axis whole-pane
+tables/541-format-chart-two-axes.webp	tables	Format, chart, two axes	1280x720	panes/tables-format-chart-two-axes.webp	chart-axis whole-pane
+tables/542-format-chart-two-axis-series.webp	tables	Format, chart, two axis series	1280x720	panes/tables-format-chart-two-axis-series.webp	chart-kinds whole-pane
+tables/543-format-chart-radar.webp	tables	Format, chart, radar	1280x720	panes/tables-format-chart-radar.webp	chart-kinds whole-pane
+tables/544-format-chart-radar-axis.webp	tables	Format, chart, radar axis	1280x720	panes/tables-format-chart-radar-axis.webp	chart-axis whole-pane
+tables/545-format-chart-3d.webp	tables	Format, a chart in 3D	1280x720	panes/tables-format-chart-3d.webp	chart-kinds whole-pane
+tables/546-format-chart-3d-axis.webp	tables	Format, the axis of a chart in 3D	1280x720	panes/tables-format-chart-3d-axis.webp	chart-axis whole-pane
+tables/547-format-chart-interactive.webp	tables	Format, chart, interactive	1280x720	panes/tables-format-chart-interactive.webp	chart-kinds whole-pane
+tables/548-format-chart-large.webp	tables	Format, a chart with a sample of its points	1280x720	panes/tables-format-chart-large.webp	chart-kinds whole-pane
+tables/549-format-chart-one-series.webp	tables	Format, chart, one series	1280x720	panes/tables-format-chart-one-series.webp	chart-parts whole-pane
+tables/550-format-chart-series-style.webp	tables	Format, chart, series style	1280x720	panes/tables-format-chart-series-style.webp	chart-parts whole-pane
+tables/551-format-chart-line-style.webp	tables	Format, chart, line style	1280x720	panes/tables-format-chart-line-style.webp	chart-parts whole-pane
+tables/552-format-chart-legend.webp	tables	Format, chart, legend	1280x720	panes/tables-format-chart-legend.webp	chart-parts whole-pane
+tables/553-format-chart-legend-arrange.webp	tables	Format, chart, legend arrange	1280x720	panes/tables-format-chart-legend-arrange.webp	chart-parts whole-pane
+tables/554-format-chart-title.webp	tables	Format, chart, title	1280x720	panes/tables-format-chart-title.webp	chart-parts whole-pane
+tables/555-format-chart-axis-labels.webp	tables	Format, chart, axis labels	1280x720	panes/tables-format-chart-axis-labels.webp	chart-parts whole-pane
+tables/556-format-chart-value-labels.webp	tables	Format, chart, value labels	1280x720	panes/tables-format-chart-value-labels.webp	chart-parts whole-pane
+tables/557-format-chart-error-bars.webp	tables	Format, chart, error bars	1280x720	panes/tables-format-chart-error-bars.webp	chart-parts whole-pane
+tables/558-format-chart-trendline.webp	tables	Format, chart, trendline	1280x720	panes/tables-format-chart-trendline.webp	chart-parts whole-pane
+tables/559-format-chart-reference-line.webp	tables	Format, chart, reference line	1280x720	panes/tables-format-chart-reference-line.webp	chart-parts whole-pane
+tables/560-popover-chart-type.webp	tables	Chart Type	1280x1100	-	chart-types
+tables/561-popover-chart-colors.webp	tables	Chart Colors	1280x1700	-	chart-kinds
+tables/562-menu-chart-style.webp	tables	Style Commands of a chart	1280x720	-	chart-styles
+tables/563-menu-context-chart.webp	tables	Context menu of a chart	1280x860	-	chart-menu
+tables/564-chart-references.webp	tables	The cells of a chart on the sheet	1280x720	-	chart-cells
+tables/565-menu-chart-series.webp	tables	Menu of a series on the sheet	1280x720	-	chart-cells
+tables/568-dialog-chart-style.webp	tables	Create Chart Style	1280x720	-	chart-styles
 slides/01-window.webp	slides	The window	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/02-window-dark.webp	slides	The window, dark style	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
 slides/03-window-contrast.webp	slides	The window, high contrast	1280x720	-	one-window add-slide sidebar-no-add slides-play slides-levels slides-slide object-buttons slides-zoom
@@ -244,9 +289,9 @@ slides/19-format-table-table.webp	slides	Format, table, table	1280x720	panes/sli
 slides/20-format-table-cell.webp	slides	Format, table, cell	1280x720	panes/slides-format-table-cell.webp	table-cell whole-pane
 slides/21-format-table-text.webp	slides	Format, table, text	1280x720	panes/slides-format-table-text.webp	inspector-rows whole-pane text-additions
 slides/22-format-table-arrange.webp	slides	Format, table, arrange	1280x720	panes/slides-format-table-arrange.webp	object-arrange inspector-rows whole-pane
-slides/23-format-chart-chart.webp	slides	Format, chart, chart	1280x720	panes/slides-format-chart-chart.webp	chart whole-pane
-slides/24-format-chart-axis.webp	slides	Format, chart, axis	1280x720	panes/slides-format-chart-axis.webp	chart inspector-rows whole-pane
-slides/25-format-chart-series.webp	slides	Format, chart, series	1280x720	panes/slides-format-chart-series.webp	chart inspector-rows whole-pane
+slides/23-format-chart-chart.webp	slides	Format, chart, chart	1280x720	panes/slides-format-chart-chart.webp	chart whole-pane chart-types chart-styles
+slides/24-format-chart-axis.webp	slides	Format, chart, axis	1280x720	panes/slides-format-chart-axis.webp	chart inspector-rows whole-pane chart-axis
+slides/25-format-chart-series.webp	slides	Format, chart, series	1280x720	panes/slides-format-chart-series.webp	chart inspector-rows whole-pane chart-kinds
 slides/26-format-chart-arrange.webp	slides	Format, chart, arrange	1280x720	panes/slides-format-chart-arrange.webp	object-arrange inspector-rows whole-pane
 slides/40-animate-transition.webp	slides	Animate, transition	1280x720	panes/slides-animate-transition.webp	slides-levels slides-animate
 slides/41-animate-build-in.webp	slides	Animate, build-in	1280x720	panes/slides-animate-build-in.webp	slides-animate
@@ -266,7 +311,7 @@ slides/59-menu-main-recent.webp	slides	Main menu, Open Recent	1280x720	-	main-me
 slides/60-menu-main.webp	slides	Main menu	1280x720	-	main-menu
 slides/61-menu-insert.webp	slides	Insert	1280x720	-	insert-menu
 slides/62-popover-table.webp	slides	Table	1280x720	-	object-popovers
-slides/63-popover-chart.webp	slides	Chart	1280x720	-	object-popovers
+slides/63-popover-chart.webp	slides	Chart	1280x720	-	object-popovers chart-types
 slides/64-popover-shape.webp	slides	Shape	1280x720	-	object-popovers
 slides/65-popover-media.webp	slides	Media	1280x720	-	object-popovers
 slides/66-menu-context.webp	slides	Context menu	1280x720	-	context-menu
@@ -320,3 +365,4 @@ slides/222-format-pictured-arrange.webp	slides	Format, shape and image together,
 slides/223-format-mixed-arrange.webp	slides	Format, objects of different kinds, arrange	1280x720	panes/slides-format-mixed-arrange.webp	object-arrange object-kinds
 slides/249-object-comment.webp	slides	A comment on the slide itself	1280x720	-	on-the-page
 slides/522-table-bars.webp	slides	A table with its bars	1280x720	-	table-bars
+slides/566-chart-data.webp	slides	Chart Data	1280x860	-	chart-data

@@ -6,8 +6,9 @@ style, high contrast and the submenus of the main menu on 22 December
 (D-106), with the panes of every kind of object (D-112), and the text and
 its styles (D-157), the bar of the pen and the comment on a sheet or a
 slide itself (D-170) on 24 December, and the badge of an object with a link
-(D-204) and the tables (D-205) on 25 December. They are the visual
-reference of what phases C1 to C6 and the phases of each app build.*
+(D-204) and the tables (D-205) on 25 December, and the formulas (D-281)
+and the charts (D-282) on 27 December. They are the visual reference of
+what phases C1 to C6 and the phases of each app build.*
 
 The plan of 17 December builds once every function that two or three apps
 share (D-058). These mockups draw the window that way: one shell, and a
@@ -61,8 +62,8 @@ decision that records it.
 | The second level of the Inspector of Desk Tables is named Data. | D-067 |
 | The Document level of Desk Slides has Document and Audio alone. | D-068 |
 | The chooser is one page now, and gains the list of categories with the templates. | D-069 |
-| Under 400 px, Find and Add leave the header bar (assumed). | D-070 |
-| Desk Slides says slide layouts, not master slides (assumed). | D-071 |
+| Under 400 px, Find and Add leave the header bar. | D-070 |
+| Desk Slides says slide layouts, not master slides. | D-071 |
 | What stands under a list, such as the samples of the styles, has a space of 12 pixels above it, in every screen. | D-112 |
 
 ## Where GNOME and iWork differ
@@ -92,10 +93,10 @@ decision that records it.
 
 ## What they leave out
 
-- The panes of the objects, of the text and of the tables show every control
-  they will have (D-112, D-157, D-205). Those of the charts show every
-  control of today and only the main additions of the plan. The rest is
-  drawn before each pane is built (B-272).
+- The panes of the objects, of the text, of the tables and of the charts
+  show every control they will have (D-112, D-157, D-205, D-282). The row
+  Hidden Data of a chart enters in phase T2 (T118), and the chart that
+  keeps its link to a spreadsheet in phase X1 (B-014).
 - The Data and Sheet levels of Desk Tables and the Animate and Document
   levels of Desk Slides were drawn from Numbers and Keynote 16.0. Today
   they do not exist, are empty, or show the pane of Desk Writer.
