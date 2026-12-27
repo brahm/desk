@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Follow what was read in Pages and Numbers on 25 December (B-310) (#645)
+
+##### What this changes
+
+- A copy of an object that moves with the text goes beside the object selected, 10 points across and down, and stays in what is in sight. With nothing selected it goes in the middle, as before.
+- The color of a shadow stays with its kind. Another kind chosen for the first time is black.
+- Another kind of line spacing in points keeps the points of the one before.
+- The rounded corners of the lines around a paragraph are as large as the distance of the lines.
+- A new text document keeps lone lines together.
+- In formulas, a duration times a number is a duration, and so is one divided by a number. The places of LINEST and TEXTSPLIT with nothing are errors.
+
+##### Inventory rows and decisions
+
+- B-310 is closed. B-338 is new.
+- The criteria are AC-46 of `B-124-arrange.md`, AC-58 of `B-124-shapes-and-lines.md`, and those of the borders and the spacing in `B-125-text-panes.md`.
+
+##### Decisions assumed
+
+- D-206 says what the reading of Pages and Numbers 16.0 of 25 December changes, and three differences that stay: the words Different Values, the line break of CHAR, and the name of the error of an empty place.
+
+##### How it was tested
+
+- Each change has a test with the values that the reading showed.
+- The tests of the workspace pass, with 40 random documents in each app.
+
+##### Risk of merging
+
+- Low. A spacing in points chosen before keeps its value, since only the choice of another kind changes. Rounded borders of documents already saved take the new radius.
+
+##### Left undone
+
+- The words that say why a formula has an error, and the source of a cell that an array fills in the formula bar, are B-338, for the formula editor of phase C4.
+- The reading goes on with the lists, the special text, the objects, the menus and the settings. What it changes comes in another part.
+
+##### Records updated
+
+- The specifications, the decisions and the backlog.
+
 #### Store the approved mockups of the tables (B-271) (#644)
 
 ##### What this changes
