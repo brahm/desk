@@ -1251,9 +1251,9 @@ KS-1214	Keys: Tables	Insert a column on the right of the table	Select a cell in 
 KS-1215	Keys: Tables	Select an entire row or column	Click the table, then click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 KS-1216	Keys: Tables	Select all rows that intersect the current selection	Option-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
 KS-1217	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	KTAB-05 S123	mapped	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
-KS-1218	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1219	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1220	Keys: Tables	Select additional cells	Shift-click	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1218	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	KTAB-05 S123	mapped	C4	Shift and an arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
+KS-1219	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	KTAB-05 S123	mapped	C4	Shift and an arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
+KS-1220	Keys: Tables	Select additional cells	Shift-click	In	KTAB-05 S123	mapped	C4	Shift+click selects the cells up to the one pressed	same	test	-	B-122-rows-columns-bars AC-23
 KS-1221	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 KS-1222	Keys: Tables	Move the cell selection to the beginning of the next row	Select a cell in the rightmost column, then press Tab	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
 KS-1223	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	KTAB-05 S123	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
@@ -1269,7 +1269,7 @@ KS-1232	Keys: Tables	Select a cell	Click a cell in a selected table (double-clic
 KS-1233	Keys: Tables	Edit a cell	Select a cell, then press Return	In	KTAB-05 S123	mapped	C4	Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1234	Keys: Tables	Highlight the row and column for a cell	Press Option as you move over a cell	In	KXVI-51 S123	added	C4	Alt held as the pointer goes over a cell	same	test	-	B-122-rows-columns-bars AC-21
 KS-1235	Keys: Tables	Open a pop-up menu in a selected cell	Space bar	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
-KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-
+KS-1236	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	KTAB-05 S123	mapped	C4	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 KS-1237	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	KTXT-07 KTAB-06 S125	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 KS-1238	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	KTAB-05 S123	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 KS-1239	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	KTAB-05 S123	mapped	C4	-	planned	rule	-	-

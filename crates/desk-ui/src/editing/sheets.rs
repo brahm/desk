@@ -119,7 +119,12 @@ impl TextEditor {
         let raise = crate::reference_tabs::raise(self.view.scale()) as f32;
         let (tabs, pages) = {
             let mut state = self.state.borrow_mut();
-            let tabs = cells.and_then(|cells| reference_tabs(&state.layout, cells, typing));
+            let mut tabs = cells.and_then(|cells| reference_tabs(&state.layout, cells, typing));
+            if let Some((tabs, cells)) = tabs.as_mut().zip(cells.filter(|_| !typing)) {
+                let object = state.editor.document().objects().get(cells.id);
+                let areas = object.and_then(|object| state.areas_of(object));
+                tabs.others = areas.unwrap_or_default().split_off(1);
+            }
             let named = |id| {
                 find(&state.layout, id)
                     .and_then(|(_, placed)| placed.table.as_ref().map(|t| !t.name.is_empty()))
@@ -177,12 +182,10 @@ impl TextEditor {
         let Some((id, cell)) = under else {
             return false;
         };
-        let inside = self.shown_cells().is_some_and(|cells| {
-            cells.id == id
-                && self
-                    .table_of(id)
-                    .is_some_and(|table| cells.area(&table).contains(cell.0, cell.1))
-        });
+        let inside = self.shown_cells().is_some_and(|cells| cells.id == id)
+            && self
+                .table_areas(true)
+                .is_some_and(|(_, areas)| areas.iter().any(|a| a.contains(cell.0, cell.1)));
         if !inside {
             self.select_cell(id, cell);
         }
@@ -302,6 +305,7 @@ fn reference_tabs(
         rows,
         rtl: laid.rtl,
         lit,
+        others: Vec::new(),
         range: Default::default(),
         start: Default::default(),
         typing,

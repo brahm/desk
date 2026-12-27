@@ -120,7 +120,9 @@ pub(crate) struct ReferenceTabs {
     pub rtl: bool,
     /// The cells selected.
     pub lit: Area,
-    /// Their box.
+    /// The cells selected in other places, which leave the first with no dots.
+    pub others: Vec<Area>,
+    /// The box of the first ones.
     pub range: Box,
     /// The box of the cell where the selection started.
     pub start: Box,
@@ -171,8 +173,12 @@ impl ReferenceTabs {
         ])
     }
 
-    /// The middle of each dot.
-    fn dots(&self) -> [(Part, (f64, f64)); 3] {
+    /// The middle of each dot: none while a text is edited, or with cells
+    /// selected in other places.
+    fn dots(&self) -> Vec<(Part, (f64, f64))> {
+        if self.typing || !self.others.is_empty() {
+            return Vec::new();
+        }
         let (x0, y0, x1, y1) = self.range;
         let fill = match self.side {
             Side::Bottom => ((x0 + x1) / 2.0, y1),
@@ -180,7 +186,7 @@ impl ReferenceTabs {
             Side::Left => (x0, (y0 + y1) / 2.0),
             Side::Right => (x1, (y0 + y1) / 2.0),
         };
-        [
+        vec![
             (Part::Start, (x0, y0)),
             (Part::End, (x1, y1)),
             (Part::Fill, fill),
@@ -198,9 +204,7 @@ impl ReferenceTabs {
         // The dots of a small cell leave its middle to the cell.
         let (x0, y0, x1, y1) = self.range;
         let small = (x1 - x0).min(y1 - y0) * scale;
-        if !self.typing
-            && let Some(dot) = near(&self.dots(), DOT_REACH.min(small * 0.3))
-        {
+        if let Some(dot) = near(&self.dots(), DOT_REACH.min(small * 0.3)) {
             return Some(dot);
         }
         if let Some(button) = near(&self.buttons(scale)?, BUTTON + 1.0) {
@@ -287,8 +291,8 @@ impl ReferenceTabs {
         let Some((left, top, right, bottom)) = self.grid() else {
             return;
         };
-        let columns = self.lit.col as usize..self.lit.col_end() as usize;
-        let rows = self.lit.row as usize..self.lit.row_end() as usize;
+        let areas = || std::iter::once(&self.lit).chain(&self.others);
+        let boxes = || self.others.iter().filter_map(|area| self.around(*area));
         cr.save().ok();
         cr.translate(rect.x, rect.y);
         cr.scale(scale, scale);
@@ -303,11 +307,13 @@ impl ReferenceTabs {
         cr.set_fill_rule(gtk::cairo::FillRule::EvenOdd);
         fill(self.range);
         fill(self.start);
+        boxes().for_each(fill);
         cr.fill().ok();
         cr.set_fill_rule(gtk::cairo::FillRule::Winding);
         cr.set_source_rgb(r, g, b);
         cr.set_line_width(2.0 * px);
         fill(self.range);
+        boxes().for_each(fill);
         cr.stroke().ok();
         // The bars.
         cr.set_source_rgb(0.902, 0.910, 0.933);
@@ -315,11 +321,15 @@ impl ReferenceTabs {
         fill((left - row_tab, top, left - gap, bottom));
         cr.fill().ok();
         cr.set_source_rgb(0.706, 0.800, 0.925);
-        for &(x0, x1) in self.columns.get(columns).unwrap_or_default() {
-            fill((x0, top - column_tab, x1, top - gap));
-        }
-        for &(y0, y1) in self.rows.get(rows).unwrap_or_default() {
-            fill((left - row_tab, y0, left - gap, y1));
+        for area in areas() {
+            let columns = self.columns.get(area.col as usize..area.col_end() as usize);
+            for &(x0, x1) in columns.unwrap_or_default() {
+                fill((x0, top - column_tab, x1, top - gap));
+            }
+            let rows = self.rows.get(area.row as usize..area.row_end() as usize);
+            for &(y0, y1) in rows.unwrap_or_default() {
+                fill((left - row_tab, y0, left - gap, y1));
+            }
         }
         cr.fill().ok();
         cr.set_source_rgb(0.33, 0.33, 0.36);
@@ -355,19 +365,17 @@ impl ReferenceTabs {
             fill(hint);
             cr.stroke().ok();
         }
-        if !self.typing {
-            cr.set_line_width(1.5 * px);
-            for (part, (x, y)) in self.dots() {
-                cr.arc(x, y, DOT * px, 0.0, 2.0 * PI);
-                if part == Part::Fill {
-                    cr.set_source_rgb(0.96, 0.76, 0.07);
-                } else {
-                    cr.set_source_rgb(1.0, 1.0, 1.0);
-                }
-                cr.fill_preserve().ok();
-                cr.set_source_rgb(r, g, b);
-                cr.stroke().ok();
+        cr.set_line_width(1.5 * px);
+        for (part, (x, y)) in self.dots() {
+            cr.arc(x, y, DOT * px, 0.0, 2.0 * PI);
+            if part == Part::Fill {
+                cr.set_source_rgb(0.96, 0.76, 0.07);
+            } else {
+                cr.set_source_rgb(1.0, 1.0, 1.0);
             }
+            cr.fill_preserve().ok();
+            cr.set_source_rgb(r, g, b);
+            cr.stroke().ok();
         }
         cr.restore().ok();
     }
@@ -470,6 +478,7 @@ mod tests {
             columns: vec![(36.0, 108.0), (108.0, 180.0)],
             rows: vec![(50.0, 80.0), (80.0, 110.0)],
             rtl: false,
+            others: Vec::new(),
             lit: Area {
                 row: 0,
                 col: 0,
@@ -521,6 +530,13 @@ mod tests {
             ..tabs.clone()
         };
         assert_eq!(typed.at(72.0, 82.0, 1.0), None);
+        // Nor do cells in several places, whose bars stay.
+        let many = ReferenceTabs {
+            others: vec![Area::cell(1, 1)],
+            ..tabs.clone()
+        };
+        assert_eq!(many.at(72.0, 82.0, 1.0), None);
+        assert_eq!(many.at(60.0, 45.0, 2.0), Some(Part::Column(0)));
         // The edge after a column is at its left from the right to the left.
         let turned = ReferenceTabs {
             rtl: true,

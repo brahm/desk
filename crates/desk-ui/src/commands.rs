@@ -202,6 +202,10 @@ pub struct State {
     pub split_columns: bool,
     /// There are merged cells among them.
     pub merges: bool,
+    /// They are in more than one place.
+    pub scattered: bool,
+    /// The arrows can fill others from them.
+    pub autofills: bool,
     /// The document has a merge field of a recipient.
     pub merge_fields: bool,
     /// The text at the selection sets attributes over its character
@@ -361,6 +365,9 @@ pub enum When {
     /// commands of rows, columns and cells. Off elsewhere, so that Option
     /// and an arrow copy a selected object, as in Pages (OBJ-22).
     Cells,
+    /// Cells of a table are selected in one place, with something to fill
+    /// others with when they are whole rows or columns.
+    Autofill,
     /// A table is selected, or cells of it and not of every row: Add Row
     /// Above.
     RowsAbove,
@@ -523,22 +530,24 @@ impl When {
             When::Cleared => state.cleared > 0,
             When::Merge => {
                 let part = !state.every_row && !state.every_column;
-                state.merged || ((state.rows > 1 || state.columns > 1) && part)
+                let many = state.rows > 1 || state.columns > 1;
+                !state.scattered && (state.merged || (many && part))
             }
-            When::FillDown => state.rows > 1 && state.fill_down,
-            When::FillRight => state.columns > 1 && state.fill_right,
-            When::FillUp => state.rows > 1 && state.fill_up,
-            When::FillLeft => state.columns > 1 && state.fill_left,
-            When::FillAbove => state.row_above,
-            When::FillBefore => state.column_before,
+            When::FillDown => state.rows > 1 && state.fill_down && !state.scattered,
+            When::FillRight => state.columns > 1 && state.fill_right && !state.scattered,
+            When::FillUp => state.rows > 1 && state.fill_up && !state.scattered,
+            When::FillLeft => state.columns > 1 && state.fill_left && !state.scattered,
+            When::FillAbove => state.row_above && !state.scattered,
+            When::FillBefore => state.column_before && !state.scattered,
             When::Unmerge => state.merges,
             When::SplitRows => state.split_rows,
             When::SplitColumns => state.split_columns,
             When::Filled => state.filled || state.whole_table(),
-            When::ManyRows => state.rows > 1 || state.whole_table(),
-            When::ManyColumns => state.columns > 1 || state.whole_table(),
+            When::ManyRows => state.rows > 1 || state.scattered || state.whole_table(),
+            When::ManyColumns => state.columns > 1 || state.scattered || state.whole_table(),
             When::Table => state.rows > 0 || state.whole_table(),
             When::Cells => state.rows > 0,
+            When::Autofill => state.autofills,
             When::RowsAbove => !state.every_row && When::RowsBelow.holds(state),
             When::RowsBelow => When::Table.holds(state) && !state.rows_full,
             When::MoreColumns => When::Table.holds(state) && !state.columns_full,
@@ -1968,7 +1977,7 @@ pub const SHARED: &[Command] = &[
         Nothing,
     )
     .label(n_("Autofill _With the Arrows"))
-    .when(When::Cells),
+    .when(When::Autofill),
     Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),
     Command::menu("win.table-fill-left", n_("Autofill _Left")).when(When::FillLeft),
     Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),
@@ -2905,6 +2914,7 @@ mod tests {
                     row_above: rows * columns == 1,
                     column_before: rows * columns == 1,
                     filled: rows * columns > 1,
+                    autofills: rows * columns == 1,
                     ..object
                 }
             }
@@ -2989,6 +2999,7 @@ mod tests {
             "Copy Style" => "copy-style",
             "Paste Style" => "paste-style",
             "Merge Cells" => "table-merge-cells",
+            "Autofill" => "table-autofill",
             "Autofill Down" => "table-fill-down",
             "Autofill Right" => "table-fill-right",
             "Autofill Left" => "table-fill-left",

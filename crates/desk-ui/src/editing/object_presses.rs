@@ -175,7 +175,7 @@ impl TextEditor {
         if presses == 1 && !shift && !control && self.press_shape_control(page, px, py) {
             return true;
         }
-        if self.press_bar((page, px, py), presses, shift) {
+        if self.press_bar((page, px, py), presses, (shift, control)) {
             return true;
         }
         let cells = self.shown_cells().is_some();
@@ -260,7 +260,7 @@ impl TextEditor {
         }
         // A click on a selected table selects its cells (TAB-05), and a
         // double click on a chart edits its data (GRF-02).
-        if self.press_table(id, page, px, py, presses, shift) {
+        if self.press_table(id, page, px, py, presses, (shift, control)) {
             return true;
         }
         // A click on a text placeholder selects all of its text, which

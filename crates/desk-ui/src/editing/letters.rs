@@ -5,6 +5,7 @@
 //! letters, their size, spacing and height, and the alignment, of text or
 //! of the cells of a table.
 
+use desk_model::table::Area;
 use desk_model::{
     Alignment, Baseline, CellStyle, CharAttrs, CharFormat, Length, LineStyle, ParaAttrs,
 };
@@ -248,9 +249,12 @@ impl TextEditor {
     /// selected table when none is; none when they differ. The cells hidden
     /// under merged ones do not count.
     pub fn shared_by_cells<T: PartialEq>(&self, read: impl Fn(&CellStyle) -> T) -> Option<T> {
-        let (table, area) = self.table_shown(true)?;
+        let (table, areas) = self.table_areas(true)?;
+        let area = areas.first()?;
         let first = read(&table.cell(area.row, area.col).style);
-        area.cells()
+        areas
+            .iter()
+            .flat_map(Area::cells)
             .all(|(row, col)| {
                 read(&table.cell(row, col).style) == first || table.is_covered(row, col)
             })

@@ -250,13 +250,14 @@ impl SheetsArea {
 
     /// Shows the document, the sheet and the selection everywhere.
     fn refresh(&self) {
+        let cells_in = |area: &desk_model::table::Area| u64::from(area.rows) * u64::from(area.cols);
         let Some(editor) = self.editor() else { return };
         let document = editor.document();
         let current = self.current();
         let sheet = self.sheet(current);
         let selected = self.selected();
         let item = sheet.items.iter().find(|i| Some(i.id) == selected);
-        let cells = editor.shown_cells().zip(editor.table_shown(true));
+        let cells = editor.shown_cells().zip(editor.table_areas(true));
         // A screen reader hears the sheet, and what is selected on it.
         self.view
             .area()
@@ -267,7 +268,7 @@ impl SheetsArea {
         self.bottom.show_count(
             cells
                 .as_ref()
-                .map(|(_, (_, area))| u64::from(area.rows) * u64::from(area.cols)),
+                .map(|(_, (_, areas))| areas.iter().map(cells_in).sum()),
         );
         // The cells, or the table, in the formula bar.
         let reference = match (&cells, item) {

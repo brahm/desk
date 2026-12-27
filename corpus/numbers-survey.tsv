@@ -1662,7 +1662,7 @@ NS-1588	Keys: Tables	Select all rows that intersect the current selection	Option
 NS-1589	Keys: Tables	Select all columns that intersect the current selection	Ctrl-Cmd-Return	In	NTAB-13 NXVI-18 T074	added	C4	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
 NS-1590	Keys: Tables	Select additional rows	Shift-Up Arrow or Shift-Down Arrow	In	NTAB-13 T074	mapped	C4	Shift and an arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 NS-1591	Keys: Tables	Select additional columns	Shift-Right Arrow or Shift-Left Arrow	In	NTAB-13 T074	mapped	C4	Shift and an arrow	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
-NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074	mapped	C4	Shift+click selects the cells up to the one pressed	same	code	-	Code: press_table selects the cells up to the one pressed with Shift (editing/tables.rs)
+NS-1592	Keys: Tables	Select additional cells	Shift-click	In	NTAB-13 NGNM-11 T074	mapped	C4	Shift+click selects the cells up to the one pressed	same	test	-	B-122-rows-columns-bars AC-23
 NS-1593	Keys: Tables	Select only body cells in a row or column	Double-click the letter for the column or the number for the row	In	NTAB-13 NGNM-11 T074	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 NS-1594	Keys: Tables	Stop the reordering of rows or columns	Press Esc while dragging	In	NTAB-17 T058	mapped	C4	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 NS-1595	Keys: Tables	Select a table from a cell selection	Cmd-Return	In	NTAB-13 T074	mapped	C4	Escape selects the table, then nothing	moved	test	B-137	No Ctrl+Return in Desk Tables
@@ -1683,7 +1683,7 @@ NS-1609	Keys: Tables	Select a value in a pop-up menu in a selected cell	Return o
 NS-1610	Keys: Tables	Check or uncheck a checkbox in a selected cell	Space bar, Y, or N	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
 NS-1611	Keys: Tables	Set the number of stars for a selected star rating cell	0, 1, 2, 3, 4, or 5	In	NXVI-24 T089	added	C4	-	planned	rule	-	-
 NS-1612	Keys: Tables	Set the value for a slider in a selected cell	Type a value that’s within the slider range	In	NCEL-18 T088	mapped	C4	-	planned	rule	-	-
-NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	NTAB-13 NGNM-11 T074	mapped	C4	-	planned	rule	-	-
+NS-1613	Keys: Tables	Add a cell to (or remove it from) the selection	Cmd-click a selected or unselected cell	In	NTAB-13 NGNM-11 T074	mapped	C4	Ctrl+click on a cell, a letter or a number	same	test	-	B-122-rows-columns-bars AC-23 (D-220)
 NS-1614	Keys: Tables	Auto-align cell content	Option-Cmd-U	In	NCEL-02 T140	mapped	C3	Ctrl+Alt+U	same	test	-	B-125 AC-27
 NS-1615	Keys: Tables	Stop editing the cell and select the cell	Cmd-Return	In	NCEL-01 T074	mapped	C4	Ctrl+Return	same	test	-	B-317-text-of-cells AC-10 (D-211)
 NS-1616	Keys: Tables	Stop editing the cell and select the table	Cmd-Return twice	In	NCEL-01 T074	mapped	C4	-	planned	rule	-	-

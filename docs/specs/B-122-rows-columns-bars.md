@@ -119,3 +119,16 @@ draw them (D-205).
   and one with sums, in the size of a new table of the app (T051, S122,
   NS-0087). The one with sums has a footer row that adds each column but the
   header.
+
+### Cells here and there
+
+- AC-23. Ctrl and a click add a cell to those selected in its table, or take it
+  away when it is selected; on a letter or a number they do it with the whole
+  column or row (T074, NS-1613, KS-1236, PS-0959). The last cell stays selected.
+  A range that loses a cell keeps the others, and merged cells stay whole.
+- The keyboard, Shift and typing work on the place clicked last. What changes
+  each cell changes all of them: the look, the format, the borders, the link,
+  the comment, Clear, Unmerge, the sizes and Delete Row or Column.
+- The dots go away, and so do the commands of one range: Merge, Split and
+  Autofill. Sort and Add Row or Column take the place clicked last.
+- Copy keeps the place of each cell, with nothing in those between them (D-220).

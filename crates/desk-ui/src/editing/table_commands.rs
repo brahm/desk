@@ -5,28 +5,50 @@
 //! on a page, a sheet and a slide: delete, merge, sort, fill, resize, select
 //! (B-122, SF-47).
 
+use std::collections::BTreeSet;
+
 use desk_model::table::{
     Area, Content, DateStyle, FillDirection, Format, Num, Split, Step, TimeStyle,
 };
 
 use super::TextEditor;
 use super::objects::find;
-use super::tables::CellSelection;
+use super::tables::{CellSelection, lines};
+
+/// Rows, or columns, that follow one another: the first and how many.
+fn runs(lines: &BTreeSet<u32>) -> Vec<(u32, u32)> {
+    let mut runs: Vec<(u32, u32)> = Vec::new();
+    for &line in lines {
+        match runs.last_mut() {
+            Some((first, count)) if *first + *count == line => *count += 1,
+            _ => runs.push((line, 1)),
+        }
+    }
+    runs
+}
 
 impl TextEditor {
     /// Deletes the selected rows (TAB-11).
     pub fn delete_rows(&self) {
-        self.rearrange_table("Delete Row", |table, cells| {
-            let area = cells.area(table);
-            let _ = table.delete_rows(area.row, area.rows);
+        let rows = lines(&self.areas_to_change(), true);
+        self.rearrange_table("Delete Row", |table, _| {
+            if rows.len() < table.rows() as usize {
+                for (row, count) in runs(&rows).into_iter().rev() {
+                    let _ = table.delete_rows(row, count);
+                }
+            }
         });
     }
 
     /// Deletes the selected columns (TAB-11).
     pub fn delete_cols(&self) {
-        self.rearrange_table("Delete Column", |table, cells| {
-            let area = cells.area(table);
-            let _ = table.delete_cols(area.col, area.cols);
+        let columns = lines(&self.areas_to_change(), false);
+        self.rearrange_table("Delete Column", |table, _| {
+            if columns.len() < table.cols() as usize {
+                for (column, count) in runs(&columns).into_iter().rev() {
+                    let _ = table.delete_cols(column, count);
+                }
+            }
         });
     }
 
@@ -49,8 +71,9 @@ impl TextEditor {
 
     /// Unmerges the selected merged cells (TAB-24).
     pub fn unmerge_cells(&self) {
-        self.rearrange_table("Unmerge Cells", |table, cells| {
-            for (r, c) in cells.area(table).cells() {
+        let areas = self.areas_to_change();
+        self.rearrange_table("Unmerge Cells", |table, _| {
+            for (r, c) in areas.iter().flat_map(Area::cells) {
                 if table
                     .merge_at(r, c)
                     .is_some_and(|m| (m.row, m.col) == (r, c))
@@ -122,9 +145,11 @@ impl TextEditor {
 
     /// Empties the selected cells; `all` takes their formatting too.
     pub fn clear_cells(&self, all: bool) {
-        self.change_table("Clear", |table, cells| {
-            let area = cells.area(table);
-            table.clear(area, all);
+        let areas = self.areas_to_change();
+        self.change_table("Clear", |table, _| {
+            for area in areas {
+                table.clear(area, all);
+            }
         });
     }
 
@@ -156,22 +181,21 @@ impl TextEditor {
     /// Makes the selected rows or columns as high or wide as each other
     /// (TAB-13).
     pub fn distribute_cells(&self, rows: bool) {
+        let areas = self.areas_to_change();
         let heights = self.row_heights();
-        self.rearrange_table("Distribute", |table, cells| {
-            let area = cells.area(table);
+        self.rearrange_table("Distribute", |table, _| {
+            let lines: Vec<u32> = lines(&areas, rows).into_iter().collect();
             if rows {
-                let rows: Vec<u32> = (area.row..area.row_end()).collect();
                 // As high as they show: text makes a row higher than it is
                 // set to be.
-                for row in &rows {
+                for row in &lines {
                     if let Some(height) = heights.get(*row as usize) {
                         table.set_height(*row, *height);
                     }
                 }
-                table.distribute_rows(&rows);
+                table.distribute_rows(&lines);
             } else {
-                let cols: Vec<u32> = (area.col..area.col_end()).collect();
-                table.distribute_cols(&cols);
+                table.distribute_cols(&lines);
             }
         });
     }
@@ -179,10 +203,11 @@ impl TextEditor {
     /// The height of the selected rows, or the width of the selected columns,
     /// in points: none when they differ (PS-0520, PS-0521).
     pub fn cells_size(&self, rows: bool) -> Option<f64> {
-        let (table, area) = self.table_shown(true)?;
+        let (table, areas) = self.table_areas(true)?;
+        let lines = lines(&areas, rows).into_iter();
         let size = if rows {
             let shown = self.row_heights();
-            let mut sizes = (area.row..area.row_end()).map(|row| {
+            let mut sizes = lines.map(|row| {
                 let set = table.height(row);
                 let shown = shown.get(row as usize).copied();
                 shown.filter(|_| !table.options.fixed_rows).unwrap_or(set)
@@ -190,7 +215,7 @@ impl TextEditor {
             let first = sizes.next()?;
             sizes.all(|size| size.abs_diff(first) < 10).then_some(first)
         } else {
-            let mut sizes = (area.col..area.col_end()).map(|col| table.width(col));
+            let mut sizes = lines.map(|col| table.width(col));
             let first = sizes.next()?;
             sizes.all(|size| size == first).then_some(first)
         };
@@ -202,12 +227,14 @@ impl TextEditor {
     pub fn set_cells_size(&self, rows: bool, points: f64) {
         let size = (points * 1000.0).round() as u32;
         let name = if rows { "Row Height" } else { "Column Width" };
-        self.rearrange_table(name, |table, cells| {
-            let area = cells.area(table);
-            if rows {
-                (area.row..area.row_end()).for_each(|row| table.set_height(row, size));
-            } else {
-                (area.col..area.col_end()).for_each(|col| table.set_width(col, size));
+        let areas = self.areas_to_change();
+        self.rearrange_table(name, |table, _| {
+            for line in lines(&areas, rows) {
+                if rows {
+                    table.set_height(line, size);
+                } else {
+                    table.set_width(line, size);
+                }
             }
         });
     }
@@ -258,15 +285,12 @@ impl TextEditor {
     /// their cells need (NS-0123, NS-0124). Those with nothing in them stay
     /// as they are.
     pub fn fit_cells(&self, rows: bool) {
-        self.leave_cell_for_change();
-        if let Some((_, area)) = self.table_selection() {
-            self.fit_area(rows, area);
-        }
+        let lines = lines(&self.areas_to_change(), rows);
+        self.fit_lines(rows, lines);
     }
 
-    /// The same with the rows or the columns of some cells of the selected
-    /// table.
-    pub(super) fn fit_area(&self, rows: bool, area: Area) {
+    /// The same with some rows, or columns, of the selected table.
+    pub(super) fn fit_lines(&self, rows: bool, lines: impl IntoIterator<Item = u32>) {
         let Some((table, _)) = self.table_selection() else {
             return;
         };
@@ -280,7 +304,7 @@ impl TextEditor {
             };
             let filled =
                 |row: &u32| (0..table.cols()).any(|col| !table.cell(*row, col).content.is_empty());
-            let rows: Vec<u32> = (area.row..area.row_end()).filter(filled).collect();
+            let rows: Vec<u32> = lines.into_iter().filter(filled).collect();
             self.rearrange_table("Row Height", |table, _| {
                 // The text makes the row as high as it needs, unless the rows
                 // keep their height.
@@ -293,7 +317,8 @@ impl TextEditor {
         }
         let document = self.document();
         let widths: Vec<(u32, u32)> = crate::with_text_system(|system| {
-            (area.col..area.col_end())
+            lines
+                .into_iter()
                 .filter_map(|col| {
                     let need = desk_layout::column_need(&document, &table, col, system)?;
                     // Not a hair less, which would break the longest line.
@@ -326,9 +351,9 @@ impl TextEditor {
 
     /// Whether the text of the selected cells wraps, all of it.
     pub fn cells_wrap(&self) -> bool {
-        self.table_shown(true).is_some_and(|(table, area)| {
-            area.cells()
-                .all(|(row, col)| table.cell(row, col).style.wrap)
+        self.table_areas(true).is_some_and(|(table, areas)| {
+            let mut cells = areas.iter().flat_map(Area::cells);
+            cells.all(|(row, col)| table.cell(row, col).style.wrap)
         })
     }
 

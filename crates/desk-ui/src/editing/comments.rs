@@ -1270,7 +1270,7 @@ impl TextEditor {
     /// its text changed, and the text emptied deletes it (TAB-27).
     pub fn set_cell_comments(&self, author: &str, text: &str) {
         self.leave_cell_for_change();
-        let Some((table, area)) = self.table_selection() else {
+        let Some((table, areas)) = self.table_areas(false) else {
             return;
         };
         let Some(id) = self.selected_cells().map(|c| c.id).or_else(|| {
@@ -1284,7 +1284,7 @@ impl TextEditor {
         let text = typed(text);
         let comments = self.document().cell_comments();
         let mut changes: Vec<(u32, u32, Comment)> = Vec::new();
-        for (r, c) in area.cells() {
+        for (r, c) in areas.iter().flat_map(desk_model::table::Area::cells) {
             if table.span(r, c).row != r || table.span(r, c).col != c {
                 continue;
             }

@@ -10,7 +10,7 @@
 use std::sync::Arc;
 
 use desk_model::ObjectKind;
-use desk_model::table::{CustomFormat, Format};
+use desk_model::table::{Area, CustomFormat, Format};
 
 use super::TextEditor;
 
@@ -24,7 +24,7 @@ impl TextEditor {
     /// others, and gives it to the selected cells.
     pub fn save_custom_format(&self, index: Option<usize>, format: CustomFormat) {
         self.leave_cell_for_change();
-        let Some((table, area)) = self.table_selection() else {
+        let Some((table, areas)) = self.table_areas(false) else {
             return;
         };
         if self.selection_locked() {
@@ -32,7 +32,7 @@ impl TextEditor {
         }
         let id = self.selected_objects()[0];
         let mut changed = (*table).clone();
-        for (r, c) in area.cells() {
+        for (r, c) in areas.iter().flat_map(Area::cells) {
             changed.cell_mut(r, c).format = Format::Custom(format.clone());
         }
         let (w, h) = self.table_size(&changed);
@@ -53,7 +53,7 @@ impl TextEditor {
                 return Ok(None);
             };
             let mut changed = (**saved).clone();
-            for (r, c) in area.cells() {
+            for (r, c) in areas.iter().flat_map(Area::cells) {
                 changed.cell_mut(r, c).format = custom.clone();
             }
             object.kind = ObjectKind::Table(Arc::new(changed));

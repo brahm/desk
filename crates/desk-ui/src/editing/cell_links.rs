@@ -63,8 +63,8 @@ pub(super) fn link_cells(
 impl TextEditor {
     /// The first link of the selected cells.
     pub(super) fn cells_link(&self) -> Option<Arc<str>> {
-        let (table, area) = self.table_selection()?;
-        let mut cells = area.cells();
+        let (table, areas) = self.table_areas(false)?;
+        let mut cells = areas.iter().flat_map(Area::cells);
         cells.find_map(|(row, col)| table.cell(row, col).linked().cloned())
     }
 
@@ -72,7 +72,7 @@ impl TextEditor {
     pub(super) fn linked_cell_text(&self) -> Option<String> {
         let (table, area) = self.table_selection()?;
         let cell = table.cell(area.row, area.col);
-        let one = table.span(area.row, area.col) == area;
+        let one = !self.cells_scattered() && table.span(area.row, area.col) == area;
         match &cell.content {
             Content::Text(text) if one && cell.link.is_some() => Some(text.plain()),
             _ => None,
@@ -89,8 +89,11 @@ impl TextEditor {
 
     /// Links the selected cells to a place, or takes their links away.
     pub(super) fn set_cell_links(&self, name: &str, link: Option<&Arc<str>>) {
-        self.rearrange_table(name, |table, cells| {
-            link_area(table, cells.area(table), link);
+        let areas = self.areas_to_change();
+        self.rearrange_table(name, |table, _| {
+            for area in areas {
+                link_area(table, area, link);
+            }
         });
     }
 

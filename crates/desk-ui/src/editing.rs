@@ -23,6 +23,7 @@ use crate::access::AccessText;
 use crate::text_nav::{self, Selection, Spot};
 use crate::view::{CommentFlag, DocumentView, WeakView};
 
+mod cell_areas;
 mod cell_drag;
 mod cell_links;
 mod cell_spelling;
@@ -335,6 +336,9 @@ struct State {
     guides: Vec<crate::view::Guide>,
     /// The cells selected in the selected table (TAB-05).
     cells: Option<CellSelection>,
+    /// The other places selected in its table, while that is what is selected
+    /// (NS-1613).
+    more_cells: Option<(CellSelection, Vec<desk_model::table::Area>)>,
     /// The table whose name is drawn above its reference tabs, and how far,
     /// in points (T058).
     raised_name: Option<(desk_model::NodeId, f32)>,
@@ -621,6 +625,7 @@ impl TextEditor {
                 selectable: objects::Selectable::default(),
                 guides: Vec::new(),
                 cells: None,
+                more_cells: None,
                 raised_name: None,
                 bar_drag: None,
                 on_bar_menu: None,
@@ -1216,7 +1221,15 @@ impl TextEditor {
     }
 
     fn selection_changed(&self) {
-        self.state.borrow_mut().found = None;
+        {
+            let mut state = self.state.borrow_mut();
+            state.found = None;
+            // Other places stay only with the cells that they were selected with.
+            let with = state.more_cells.as_ref().map(|(cells, _)| *cells);
+            if with != state.cells {
+                state.more_cells = None;
+            }
+        }
         self.follow_points();
         self.follow_mask();
         self.follow_placing();

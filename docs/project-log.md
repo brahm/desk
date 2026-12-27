@@ -4350,6 +4350,43 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Hold the icons that the apps show (#664)
+
+##### What this changes
+
+An app closed now and then as a window or a dialog opened. GTK 4.24 keeps the last hundred icons it looked up. A thread that loads an icon can let the oldest one go at the moment when a widget looks the same icon up, and the widget then gets a freed icon.
+
+Desk now holds the icons that it names and those of GTK and Libadwaita, in the size of buttons and rows, for each scale of the screens. It looks them up again after the theme changes.
+
+A test reads the sources and fails when they name an icon that is not held.
+
+##### Inventory rows and decisions
+
+- B-312 closes. The report to GTK is the maker's to send.
+
+##### Decisions assumed
+
+None.
+
+##### How it was tested
+
+- A program that opens windows while threads load icons met the fault in 1 of 12 runs of 12 seconds with no icon held, and in none of 30 runs with every icon held.
+- Two tests: every icon that the sources name is held, and a widget gets the held one.
+- Clippy of desk-ui and of the three apps passes. The interface tests run in the CI of this pull request.
+
+##### Risk of merging
+
+- Low. The apps look up some hundreds of small icons when they start, and keep them.
+
+##### Left undone
+
+- Icons of other sizes are not held. The code has a note that says when to do it.
+- The fault stays in GTK, and other apps can meet it.
+
+##### Records updated
+
+- The backlog.
+
 #### Give a new spreadsheet the table of Numbers 16.0 (B-274) (#663)
 
 ##### What this changes

@@ -139,7 +139,7 @@ W124	pages	Done	W4	SF-20	Canvas	13	0	0	0	refactor	It works on a page, which serv
 W125	pages	Done	done	SF-20	Canvas	203	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Layers, group, lock
 W126	pages	Done	done	SF-20	Canvas	42	0	0	0	refactor	It works on a page, which serves Desk Slides. A sheet has no page: the canvas of Desk Tables (tables/canvas.rs) draws outlines and edits nothing. 21 rows of Pages differ or are absent (B-124, B-170).	B-124 B-170	Resize, rotate, flip
 W127	pages	Done	done	SF-46	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Insert table
-W128	pages	Done	done	SF-47	Table	167	3	3	0	adjust	Differ or are absent: PS-0216 Text > Auto-align Table Cell; PS-2238 Delete Row (on); PS-2239 Delete Column (on).	B-122 B-133	Rows, columns, headers, footers, repeat header
+W128	pages	Done	done	SF-47	Table	168	2	3	0	adjust	Differ or are absent: PS-2238 Delete Row (on); PS-2239 Delete Column (on).	B-122 B-133	Rows, columns, headers, footers, repeat header
 W129	pages	Partial	C4	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Convert text to table
 W130	pages	Done	done	SF-47	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Create a table from cells
 W131	pages	Done	W1	SF-47	Table	18	0	0	0	review	The inventory asks for a second look: the survey of Pages 16.0 found Unmerge without a control (B-122).	B-172	Merge and split cells
@@ -147,7 +147,7 @@ W132	pages	Done	done	SF-51	Table	0	0	0	0	review	No row of the survey cites it as
 W133	pages	Partial	C4	SF-53	Table	5	25	0	10	adjust	Differ or are absent: PS-0052 Paste Formula Results; PS-0166 Formula > Sum; PS-0167 Formula > Average; and 22 more.	B-122	Formulas and functions 🌐 (in 15)
 W134	pages	Done	done	SF-52	Table	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Conditional highlighting
 W135	pages	Done	done	SF-50	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Sort
-W136	pages	Done	done	SF-47	Table	19	3	0	0	adjust	Differ or are absent: PS-0236 Table > Autofill Cells (submenu); PS-1112 Autofill (on); PS-2376 Autofill (off: the cells are empty).	B-122	Autofill and autocomplete
+W136	pages	Done	done	SF-47	Table	22	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autofill and autocomplete
 W137	pages	Done	done	SF-46	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Alternating colors
 W138	pages	Done	done	SF-46	Table	0	0	0	0	review	No row of the survey cites it as seen to work.	B-172	Table title
 W139	pages	Done	W6	SF-46	Table	0	0	1	0	review	Not run on screen: PS-0239 Table > Reverse Table Direction.	B-133	Table direction (bidi)
@@ -228,7 +228,7 @@ T070	numbers	Done	C4	SF-46	Table	7	0	0	0	reusable	Every row of the survey that c
 T071	numbers	Done	C4	SF-46	Table	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Table direction (bidi)
 T072	numbers	Started	C4	SF-46	Table	0	0	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122	Move objects when the table grows
 T073	numbers	Done	C4	SF-46	Table	1	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Copy a table between apps
-T074	numbers	Started	C4	SF-48	Table	63	0	0	10	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Type and edit in cells
+T074	numbers	Started	C4	SF-48	Table	64	0	0	9	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122	Type and edit in cells
 T075	numbers	Started	C4	SF-48	Table	2	0	2	3	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-143	Return key moves to the next cell
 T076	numbers	Started	C4	SF-48	Table	0	1	0	1	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-137	Autocomplete with the values of the column
 T078	numbers	Done	C4	SF-47	Table	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Autofill
@@ -397,7 +397,7 @@ S115	keynote	Done	C2	SF-28	Canvas	10	3	0	0	adjust	Differ or are absent: KS-0383 
 S118	keynote	Done	C2	SF-28	Canvas	3	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Record audio as an object
 S121	keynote	Done	C2	SF-28	Canvas	4	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Media formats
 S122	keynote	Started	C4	SF-46	Table	3	0	1	2	adjust	The app does not use it yet, so it takes the mark of its function. 13 rows of Pages differ or are absent (B-122). The pane and the engine know nothing of the page.	B-122 B-161	Insert table
-S123	keynote	Started	C4	SF-48	Table	43	0	1	35	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
+S123	keynote	Started	C4	SF-48	Table	47	0	1	31	adjust	The app does not use it yet, so it takes the mark of its function. 39 rows of Pages differ or are absent (B-122).	B-122 B-161	Rows, columns, headers, footer
 S124	keynote	Done	C4	SF-47	Table	6	0	0	0	review	The inventory asks for a second look: the target changed; the window changes (D-008).	-	Merge and split cells
 S125	keynote	Started	C4	SF-51	Table	4	0	0	11	adjust	The app does not use it yet, so it takes the mark of its function. 28 rows of Pages differ or are absent: rules and tokens of a custom format (B-122).	B-122	Cell formats
 S126	keynote	Started	C4	SF-53	Table	0	0	1	18	adjust	The app does not use it yet, so it takes the mark of its function. No app of Desk edits a formula in the cell (B-031, B-122).	B-031 B-122 B-161	Formulas and functions 🌐 (in 15)
