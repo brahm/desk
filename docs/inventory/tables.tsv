@@ -106,7 +106,7 @@ T102	3.6 Sort, filter, categories and pivot tables	Table snapshot	Only 15	15.4	D
 T103	3.7 Formulas and functions	Formula editor	Different	15.4	D-001	In	Started	-	C4	Formulas in the engine and in Writer; the movable editor and the tokens of the 15 are missing
 T104	3.7 Formulas and functions	Function browser	Different	15.4	D-001	In	Started	-	C4	Function Browser in Writer, as a dialog; the 15 puts it in a sidebar
 T105	3.7 Formulas and functions	Quick formulas	Equal	Equal in both	-	In	Started	-	C4	Quick formulas in the engine
-T106	3.7 Formulas and functions	Number of functions 🌐 (in 15)	Different	15.4	D-001	In	Partial	-	C4	111 functions in the engine, all of them among the 355 of Numbers 16.0 (corpus/numbers-survey.tsv has one row for each); the 15.4 has 355 (checked on the Mac: the 262 of the '09 and 93 new ones); STOCK, STOCKH, CURRENCY, CURRENCYH, CURRENCYCODE and CURRENCYCONVERT fetch from the internet and stay out
+T106	3.7 Formulas and functions	Number of functions 🌐 (in 15)	Different	15.4	D-001	In	Partial	-	C4	302 of the 349 functions of Numbers 16.0 that need no internet, each with the examples of its guide as a test (corpus/numbers-survey.tsv has one row for each); the 47 that take or give arrays, lambdas and references come with T107; STOCK, STOCKH, CURRENCY, CURRENCYH, CURRENCYCODE and CURRENCYCONVERT fetch from the internet
 T107	3.7 Formulas and functions	Spilling arrays	Only 15	15.4	D-001	In	Missing	-	C4	Spilling arrays
 T108	3.7 Formulas and functions	References to another table and sheet, header names, absolute references	Equal	Equal in both	-	In	Started	-	C4	References to other tables and by header name in the engine
 T109	3.7 Formulas and functions	Error indication	Equal	Equal in both	-	In	Started	-	C4	Errors in the engine

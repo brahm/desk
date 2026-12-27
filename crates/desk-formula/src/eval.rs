@@ -6,11 +6,12 @@
 use std::cell::{Cell, RefCell};
 use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::ops::Range;
 use std::rc::Rc;
 
 use crate::functions;
 use crate::parse::{BinaryOp, CellRef, Expr, Formula, UnaryOp};
-use crate::value::{ErrorKind, Value};
+use crate::value::{ErrorKind, Kind, Value};
 
 /// What a formula reads: the values of the cells of its table.
 pub trait Context {
@@ -48,6 +49,94 @@ pub trait Context {
         self.spend(work)
     }
 
+    /// The name of a day of the week, from 0 for Sunday, in the language
+    /// of the document.
+    fn day_name(&self, weekday: usize) -> &str {
+        const DAYS: [&str; 7] = [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+        ];
+        DAYS.get(weekday % 7).copied().unwrap_or_default()
+    }
+
+    /// The name of a month, from 0 for January, in the language of the
+    /// document.
+    fn month_name(&self, month: usize) -> &str {
+        const MONTHS: [&str; 12] = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+        ];
+        MONTHS.get(month % 12).copied().unwrap_or_default()
+    }
+
+    /// The date or the time that a text reads as in the document; by
+    /// default none does.
+    fn read_date(&self, _text: &str) -> Option<f64> {
+        None
+    }
+
+    /// A date as the document writes it.
+    fn write_date(&self, date: f64) -> String {
+        Value::Date(date).to_text().unwrap_or_default()
+    }
+
+    /// The number that a text reads as in the document, as `1.234,50` or
+    /// `$100.50`; by default, as formulas write numbers.
+    fn read_number(&self, text: &str) -> Option<f64> {
+        Value::Text(text.to_owned()).to_number().ok()
+    }
+
+    /// The marks of the decimals and between the thousands of a number.
+    fn marks(&self) -> (char, char) {
+        ('.', ',')
+    }
+
+    /// The cell whose formula is computed.
+    fn here(&self) -> Option<CellRef> {
+        None
+    }
+
+    /// The rows that are neither headers nor footers.
+    fn body_rows(&self) -> Range<u32> {
+        0..u32::MAX
+    }
+
+    /// The columns that are no headers.
+    fn body_cols(&self) -> Range<u32> {
+        0..u32::MAX
+    }
+
+    /// An amount in the money of the document, one below 0 between
+    /// parentheses.
+    fn money(&self, amount: f64, decimals: u8) -> String {
+        let n = format!("${:.*}", usize::from(decimals), amount.abs());
+        if amount < 0.0 { format!("({n})") } else { n }
+    }
+
+    /// A number from 0 to 1 by chance, which stays until a cell changes.
+    fn random(&self) -> f64;
+
+    /// Whether a cell counts in a subtotal: another subtotal does not, nor
+    /// one in a hidden row when only the `visible` ones do.
+    fn in_subtotal(&self, _at: CellRef, _visible: bool) -> bool {
+        true
+    }
+
     /// What the formulas of the table keep for each other; none by
     /// default.
     fn memo(&self) -> Option<&Memo> {
@@ -57,6 +146,9 @@ pub trait Context {
 
 /// The first and the last column of a range, and its first row.
 type Columns = (u32, u32, u32);
+
+/// A regular expression, none for one that could not be read.
+type Expression = Option<Rc<functions::Expression>>;
 
 /// What the formulas of a table keep for each other while it is computed.
 #[derive(Debug, Default)]
@@ -77,6 +169,9 @@ pub struct Memo {
     indexes: RefCell<HashMap<Area, Option<Rc<Index>>>>,
     /// The cells that the indexes hold.
     indexed: Cell<u64>,
+    /// The regular expressions read, by their text and whether they go by
+    /// any case: none for one that could not be read.
+    pub(crate) expressions: RefCell<HashMap<(String, bool), Expression>>,
 }
 
 /// How many rows the totals of a block are of.
@@ -167,7 +262,7 @@ impl Area {
         }
     }
 
-    fn cells(self) -> impl Iterator<Item = CellRef> {
+    pub(crate) fn cells(self) -> impl Iterator<Item = CellRef> {
         (self.first.0..=self.last.0)
             .flat_map(move |r| (self.first.1..=self.last.1).map(move |c| CellRef::new(c, r)))
     }
@@ -187,6 +282,10 @@ pub(crate) struct Totals {
     lost: f64,
     pub(crate) min: f64,
     pub(crate) max: f64,
+    /// What they are.
+    pub(crate) kind: Kind,
+    /// How many are dates.
+    dates: usize,
     /// The first error among them.
     pub(crate) error: Option<ErrorKind>,
 }
@@ -200,6 +299,8 @@ impl Default for Totals {
             lost: 0.0,
             min: f64::INFINITY,
             max: f64::NEG_INFINITY,
+            kind: Kind::None,
+            dates: 0,
             error: None,
         }
     }
@@ -210,19 +311,18 @@ impl Totals {
     pub(crate) fn add(&mut self, value: &Value) {
         match value {
             Value::Empty => return,
-            Value::Number(n) | Value::Date(n) | Value::Duration(n) => self.add_number(*n),
+            Value::Number(n) | Value::Date(n) | Value::Duration(n) => {
+                self.numbers += 1;
+                self.add_to_sum(*n);
+                self.min = self.min.min(*n);
+                self.max = self.max.max(*n);
+                self.kind = self.kind.with(Kind::of(value).unwrap_or_default());
+                self.dates += usize::from(matches!(value, Value::Date(_)));
+            }
             Value::Error(e) => self.error = self.error.or(Some(*e)),
             Value::Text(_) | Value::Bool(_) => {}
         }
         self.filled += 1;
-    }
-
-    /// Takes one more number.
-    pub(crate) fn add_number(&mut self, n: f64) {
-        self.numbers += 1;
-        self.add_to_sum(n);
-        self.min = self.min.min(n);
-        self.max = self.max.max(n);
     }
 
     fn add_to_sum(&mut self, n: f64) {
@@ -245,6 +345,17 @@ impl Totals {
         }
     }
 
+    /// The sum as a value: numbers count as days when they are added to
+    /// one date, and dates do not add to each other.
+    pub(crate) fn added(&self) -> Result<Value, ErrorKind> {
+        let sum = functions::significant(self.sum());
+        match (self.dates, self.kind) {
+            (0, Kind::Mixed) | (2.., _) => Err(ErrorKind::Value),
+            (0, kind) => Ok(kind.value(sum)),
+            _ => Ok(Value::Date(self.sum())),
+        }
+    }
+
     /// The two together.
     pub(crate) fn with(mut self, other: Self) -> Self {
         self.add_to_sum(other.sum);
@@ -254,6 +365,8 @@ impl Totals {
             lost: self.lost + other.lost,
             min: self.min.min(other.min),
             max: self.max.max(other.max),
+            kind: self.kind.with(other.kind),
+            dates: self.dates + other.dates,
             error: self.error.or(other.error),
             ..self
         }
@@ -323,6 +436,28 @@ pub(crate) struct Eval<'a> {
 }
 
 impl<'a> Eval<'a> {
+    /// A value as text, with a date and the decimals of a number as the
+    /// document writes them.
+    pub(crate) fn text_of(&self, value: &Value) -> Result<String, ErrorKind> {
+        match (value, self.context.marks()) {
+            (Value::Date(d), _) => Ok(self.context.write_date(*d)),
+            (Value::Number(_) | Value::Duration(_), (decimal, _)) if decimal != '.' => {
+                Ok(value.to_text()?.replace('.', &decimal.to_string()))
+            }
+            (v, _) => v.to_text(),
+        }
+    }
+
+    /// A value as a number, with a text read as the document writes it.
+    pub(crate) fn number_of(&self, value: &Value) -> Result<f64, ErrorKind> {
+        match value {
+            Value::Text(t) if !t.trim().is_empty() => {
+                self.context.read_number(t).ok_or(ErrorKind::Value)
+            }
+            v => v.to_number(),
+        }
+    }
+
     /// The value of a cell, whose text is copied: a million cells that
     /// each repeat a long text would fill the memory.
     fn cell(&self, at: CellRef) -> Value {
@@ -466,6 +601,7 @@ impl<'a> Eval<'a> {
             Expr::Text(t) => Value::Text(t.clone()),
             Expr::Bool(b) => Value::Bool(*b),
             Expr::Error(e) => Value::Error(*e),
+            Expr::Omitted => Value::Empty,
             Expr::Cell(c) => self.cell(*c),
             Expr::Range(..) | Expr::Header(_) => match self.arg(expr) {
                 Arg::Scalar(v) => v,
@@ -476,7 +612,7 @@ impl<'a> Eval<'a> {
             },
             Expr::Unary(op, a) => {
                 let v = self.scalar(a);
-                let n = match v.to_number() {
+                let n = match self.number_of(&v) {
                     Ok(n) => n,
                     Err(e) => return Value::Error(e),
                 };
@@ -487,6 +623,14 @@ impl<'a> Eval<'a> {
                     },
                     UnaryOp::Plus => v,
                     UnaryOp::Percent => Value::Number(n / 100.0),
+                }
+            }
+            Expr::Binary(op @ (BinaryOp::Equal | BinaryOp::NotEqual), a, b)
+                if let Some(is) = functions::compared_by_expression(self, a, b) =>
+            {
+                match is {
+                    Ok(is) => Value::Bool(is == (*op == BinaryOp::Equal)),
+                    Err(e) => Value::Error(e),
                 }
             }
             Expr::Binary(op, a, b) => self.binary(*op, &self.scalar(a), &self.scalar(b)),
@@ -510,7 +654,7 @@ impl<'a> Eval<'a> {
             return Value::Error(*e);
         }
         match op {
-            BinaryOp::Concat => match (a.to_text(), b.to_text()) {
+            BinaryOp::Concat => match (self.text_of(a), self.text_of(b)) {
                 (Ok(x), Ok(y)) => {
                     let len = x.len() + y.len();
                     if len > MAX_TEXT || !self.context.spend(len as u64) {
@@ -537,7 +681,7 @@ impl<'a> Eval<'a> {
                 })
             }
             _ => {
-                let (x, y) = match (a.to_number(), b.to_number()) {
+                let (x, y) = match (self.number_of(a), self.number_of(b)) {
                     (Ok(x), Ok(y)) => (x, y),
                     (Err(e), _) | (_, Err(e)) => return Value::Error(e),
                 };
@@ -611,7 +755,35 @@ pub(crate) fn compare(a: &Value, b: &Value) -> Ordering {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use std::cell::Cell;
     use std::collections::HashMap;
+
+    /// A table with no cells, and a limit of work.
+    pub(crate) struct Limited(pub(crate) Cell<u64>);
+
+    impl Context for Limited {
+        fn cell(&self, _: CellRef) -> &Value {
+            &Value::Empty
+        }
+        fn header(&self, _: &str) -> Option<(CellRef, CellRef)> {
+            None
+        }
+        fn random(&self) -> f64 {
+            0.5
+        }
+        fn spend(&self, work: u64) -> bool {
+            let left = self.0.get().checked_sub(work);
+            self.0.set(left.unwrap_or(self.0.get()));
+            left.is_some()
+        }
+        fn spend_done(&self, work: u64) -> bool {
+            let fits = self.spend(work);
+            if !fits {
+                self.0.set(0);
+            }
+            fits
+        }
+    }
 
     /// A table for the tests: cells by name, with values or formulas.
     #[derive(Default)]
@@ -631,6 +803,9 @@ pub(crate) mod tests {
             self.cells
                 .get(&CellRef::new(at.col, at.row))
                 .unwrap_or(&Value::Empty)
+        }
+        fn random(&self) -> f64 {
+            0.5
         }
         fn header(&self, name: &str) -> Option<(CellRef, CellRef)> {
             self.headers.get(name).copied()

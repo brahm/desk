@@ -6,10 +6,39 @@
 
 use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::rc::Rc;
+use std::sync::LazyLock;
+
+use unicode_segmentation::UnicodeSegmentation;
 
 use crate::eval::{Area, Arg, Eval, Index, Key, MAX_TEXT, Totals, compare};
-use crate::parse::Expr;
-use crate::value::{ErrorKind, Value, date_from_days, days_from_date, number};
+use crate::parse::{BinaryOp, Expr};
+use crate::value::{ErrorKind, Kind, Value, date_from_days, days_from_date, number, read_duration};
+
+macro_rules! f {
+    ($name:literal, $cat:literal, $syntax:literal, $summary:literal, $run:expr) => {
+        FunctionInfo {
+            name: $name,
+            category: $cat,
+            syntax: $syntax,
+            summary: $summary,
+            run: |e, a| wrap(($run)(e, a)),
+        }
+    };
+}
+
+mod dates;
+mod distributions;
+mod engineering;
+mod financial;
+mod logic;
+mod matching;
+mod numeric;
+mod statistics;
+mod texts;
+mod trigonometry;
+
+pub(crate) use matching::Expression;
 
 type Result<T> = std::result::Result<T, ErrorKind>;
 
@@ -17,10 +46,9 @@ type Result<T> = std::result::Result<T, ErrorKind>;
 pub struct FunctionInfo {
     /// The name, in capitals.
     pub name: &'static str,
-    /// The category of the Function Browser: Data e hora, Engenharia,
-    /// Financeira, Lógica, Numérica, Consulta, Estatística, Texto or
-    /// Trigonométrica, by their keys `date`, `financial`, `logical`,
-    /// `numeric`, `lookup`, `statistical`, `text` and `trigonometric`.
+    /// The category in the list of functions: `date`, `duration`,
+    /// `engineering`, `financial`, `logical`, `lookup`, `numeric`,
+    /// `statistical`, `text` or `trigonometric`.
     pub category: &'static str,
     /// How it is written, with its arguments.
     pub syntax: &'static str,
@@ -40,7 +68,8 @@ impl std::fmt::Debug for FunctionInfo {
 /// The function with a name, in any case.
 pub fn function(name: &str) -> Option<&'static FunctionInfo> {
     let upper = name.to_ascii_uppercase();
-    FUNCTIONS.iter().find(|f| f.name == upper)
+    let i = FUNCTIONS.binary_search_by(|f| f.name.cmp(&upper)).ok()?;
+    FUNCTIONS.get(i).copied()
 }
 
 fn wrap(r: Result<Value>) -> Value {
@@ -60,45 +89,128 @@ fn count(args: &[Expr], min: usize, max: usize) -> Result<()> {
 }
 
 fn num(e: &Eval<'_>, x: &Expr) -> Result<f64> {
-    e.scalar(x).to_number()
+    e.number_of(&e.scalar(x))
 }
 
 fn text(e: &Eval<'_>, x: &Expr) -> Result<String> {
-    e.scalar(x).to_text()
+    e.text_of(&e.scalar(x))
+}
+
+/// The date of an argument: a date, a number of days or the text of a
+/// date, as the document writes them.
+fn date(e: &Eval<'_>, x: &Expr) -> Result<f64> {
+    match e.scalar(x) {
+        Value::Text(t) => e.context.read_date(&t).ok_or(ErrorKind::Value),
+        v => in_reach(v.to_number()?),
+    }
+}
+
+/// A day that a date names: none is some millions of years from now.
+fn in_reach(day: f64) -> Result<f64> {
+    if day.abs() < 1e9 {
+        Ok(day)
+    } else {
+        Err(ErrorKind::Number)
+    }
+}
+
+/// An argument that may be left out, at the end or between commas.
+fn optional(e: &Eval<'_>, a: &[Expr], i: usize, or: f64) -> Result<f64> {
+    match a.get(i) {
+        None | Some(Expr::Omitted) => Ok(or),
+        Some(x) => num(e, x),
+    }
+}
+
+/// The value that a function chooses among its arguments: 0 for one left
+/// out between commas.
+fn chosen(e: &Eval<'_>, x: &Expr) -> Value {
+    match x {
+        Expr::Omitted => Value::Number(0.0),
+        x => e.scalar(x),
+    }
 }
 
 fn boolean(e: &Eval<'_>, x: &Expr) -> Result<bool> {
     e.scalar(x).to_bool()
 }
 
-/// The numbers of the arguments, as SUM takes them: in ranges only the
-/// numbers count, and other arguments must read as numbers.
-fn numbers(e: &Eval<'_>, args: &[Expr]) -> Result<Vec<f64>> {
+/// What an argument that is no range counts as: a number, a date or a
+/// duration, or the text of one.
+fn quantity(e: &Eval<'_>, value: &Value) -> Result<Value> {
+    match value {
+        Value::Text(t) => match (read_duration(t), e.context.read_date(t)) {
+            (Some(d), _) if number(t).is_none() => Ok(Value::Duration(d)),
+            (_, Some(d)) => Ok(Value::Date(d)),
+            _ => Ok(Value::Number(e.number_of(value)?)),
+        },
+        Value::Number(_) | Value::Date(_) | Value::Duration(_) => Ok(value.clone()),
+        v => Ok(Value::Number(v.to_number()?)),
+    }
+}
+
+/// The numbers of the arguments with what they are, as MAX takes them: in
+/// ranges only the numbers count, and other arguments must read as
+/// numbers.
+fn kinded(e: &Eval<'_>, args: &[Expr]) -> Result<(Vec<f64>, Kind)> {
+    kinded_with(e, args, |_| None)
+}
+
+/// The numbers of the arguments as [`kinded`] takes them, with the number
+/// that the text and the true and false of a range count as.
+fn kinded_with(
+    e: &Eval<'_>,
+    args: &[Expr],
+    other: fn(&Value) -> Option<f64>,
+) -> Result<(Vec<f64>, Kind)> {
     let mut out = Vec::new();
+    let mut kind = Kind::default();
+    let mut add = |v: &Value| {
+        if let Some(of) = Kind::of(v) {
+            kind = kind.with(of);
+            out.push(v.to_number()?);
+        }
+        Ok(())
+    };
     for a in args {
         let arg = e.arg(a);
         if !arg.is_range() {
-            out.push(arg.at(0, 0).to_number()?);
+            add(&quantity(e, arg.at(0, 0))?)?;
             continue;
         }
         for v in arg.values() {
-            match v {
-                Value::Number(n) | Value::Date(n) | Value::Duration(n) => out.push(*n),
-                Value::Error(err) => return Err(*err),
-                _ => {}
+            match (v, other(v)) {
+                (Value::Error(err), _) => return Err(*err),
+                (_, Some(n)) => add(&Value::Number(n))?,
+                _ => add(v)?,
             }
         }
     }
-    Ok(out)
+    Ok((out, kind))
 }
 
-/// The totals of [`numbers`], without a list of them.
+/// The numbers of the arguments, whatever they are.
+fn numbers(e: &Eval<'_>, args: &[Expr]) -> Result<Vec<f64>> {
+    Ok(kinded(e, args)?.0)
+}
+
+/// The numbers of the arguments with text as 0 and true as 1, as AVERAGEA
+/// takes them.
+fn kinded_a(e: &Eval<'_>, args: &[Expr]) -> Result<(Vec<f64>, Kind)> {
+    kinded_with(e, args, |v| match v {
+        Value::Text(_) => Some(0.0),
+        Value::Bool(b) => Some(f64::from(u8::from(*b))),
+        _ => None,
+    })
+}
+
+/// The totals of [`kinded`], without a list of the numbers.
 fn totals(e: &Eval<'_>, args: &[Expr]) -> Result<Totals> {
     let mut out = Totals::default();
     for a in args {
         match e.totals(a) {
             Some(range) => out = out.with(range?),
-            None => out.add_number(num(e, a)?),
+            None => out.add(&quantity(e, &e.scalar(a))?),
         }
         if let Some(err) = out.error {
             return Err(err);
@@ -139,21 +251,6 @@ fn all_values(
     Ok(())
 }
 
-/// The numbers of the arguments with text and true and false counted, as
-/// AVERAGEA takes them.
-fn numbers_a(e: &Eval<'_>, args: &[Expr]) -> Result<Vec<f64>> {
-    let mut out = Vec::new();
-    all_values(e, args, |v| {
-        match v {
-            Value::Empty => {}
-            Value::Text(_) => out.push(0.0),
-            v => out.push(v.to_number()?),
-        }
-        Ok(())
-    })?;
-    Ok(out)
-}
-
 /// An argument; a missing one is an error of value, though the count of
 /// arguments was checked before.
 fn at(a: &[Expr], i: usize) -> Result<&Expr> {
@@ -161,13 +258,22 @@ fn at(a: &[Expr], i: usize) -> Result<&Expr> {
 }
 
 fn int(e: &Eval<'_>, x: &Expr) -> Result<i64> {
-    Ok(num(e, x)?.trunc() as i64)
+    whole(num(e, x)?)
+}
+
+/// The whole part of a number, up to where a number has one.
+fn whole(n: f64) -> Result<i64> {
+    if n.abs() < 9e15 {
+        Ok(n as i64)
+    } else {
+        Err(ErrorKind::Number)
+    }
 }
 
 /// A number cut to 15 significant digits, as many as spreadsheets keep:
 /// the decimal digits a binary number misses come back, as 2.675 is
 /// stored a little under it, and 0.1 + 0.2 a little over 0.3.
-fn significant(n: f64) -> f64 {
+pub(crate) fn significant(n: f64) -> f64 {
     // A whole number has no error of binary fractions to take away, and
     // 15 significant digits would cut 1234567890123456.
     if !n.is_finite() || n.fract() == 0.0 {
@@ -188,10 +294,6 @@ fn round_to(n: f64, digits: i64, mode: fn(f64) -> f64) -> f64 {
     mode(significant(scaled)) / factor
 }
 
-fn round_half_away(x: f64) -> f64 {
-    x.round()
-}
-
 fn mean(v: &[f64]) -> Result<f64> {
     if v.is_empty() {
         return Err(ErrorKind::DivisionByZero);
@@ -201,7 +303,7 @@ fn mean(v: &[f64]) -> Result<f64> {
 
 fn variance(v: &[f64], sample: bool) -> Result<f64> {
     let n = v.len();
-    if n == 0 || (sample && n < 2) {
+    if n < 2 {
         return Err(ErrorKind::DivisionByZero);
     }
     let m = mean(v)?;
@@ -217,38 +319,66 @@ struct Criterion {
     operand: Value,
     /// The text of the operand as a pattern, for `=` and `<>`.
     pattern: Option<Pattern>,
+    /// The regular expression that REGEX gives in place of a condition.
+    expression: Option<Rc<Expression>>,
 }
 
 impl Criterion {
-    fn new(criterion: &Value) -> Self {
-        const OPS: [&str; 6] = [">=", "<=", "<>", "=", ">", "<"];
-        let (op, operand) = match criterion {
-            Value::Text(t) => match OPS.iter().find_map(|op| Some((*op, t.strip_prefix(op)?))) {
+    /// The condition that an argument is.
+    fn of(e: &Eval<'_>, x: &Expr) -> Result<(Self, Value)> {
+        // The operators, as they are typed and as they are read.
+        const OPS: [(&str, &str); 9] = [
+            (">=", ">="),
+            ("<=", "<="),
+            ("<>", "<>"),
+            ("≥", ">="),
+            ("≤", "<="),
+            ("≠", "<>"),
+            ("=", "="),
+            (">", ">"),
+            ("<", "<"),
+        ];
+        let expression = match matching::expression(e, x) {
+            Some(expression) => Some(expression?),
+            None => None,
+        };
+        let criterion = e.scalar(x);
+        let (op, operand) = match &criterion {
+            Value::Text(t) => match OPS
+                .iter()
+                .find_map(|(op, is)| Some((*is, t.strip_prefix(op)?)))
+            {
                 Some((op, rest)) => (op, Value::Text(rest.to_owned())),
                 None => ("=", criterion.clone()),
             },
             _ => ("=", criterion.clone()),
         };
         let operand = match operand {
-            Value::Text(t) => number(&t).map_or(Value::Text(t), Value::Number),
+            Value::Text(t) => match (number(&t), e.context.read_date(&t)) {
+                (Some(n), _) => Value::Number(n),
+                (_, Some(d)) => Value::Date(d),
+                _ => Value::Text(t),
+            },
             other => other,
         };
         let pattern = match (&operand, op) {
             (Value::Text(t), "=" | "<>") => Some(Pattern::new(t)),
             _ => None,
         };
-        Self {
+        let out = Self {
             op,
             operand,
             pattern,
-        }
+            expression,
+        };
+        Ok((out, criterion))
     }
 
     /// The value looked for, when the condition is to be equal to one, and
     /// not to be like a pattern.
     fn key(&self) -> Option<Key> {
         match &self.pattern {
-            _ if self.op != "=" => None,
+            _ if self.op != "=" || self.expression.is_some() => None,
             Some(p) if p.is_empty() || p.has_wildcards() => None,
             _ => Key::of(&self.operand),
         }
@@ -282,12 +412,29 @@ impl Criterion {
     }
 }
 
+/// Any text, in a pattern: the character is one that no text holds.
+const ANY: char = '\u{fdd0}';
+/// Any character, in a pattern.
+const ONE: char = '\u{fdd1}';
+
 /// A text with `*` for any text and `?` for one character, in lower case.
+/// The character after `~` stands for itself.
 struct Pattern(Vec<char>);
 
 impl Pattern {
     fn new(text: &str) -> Self {
-        Self(text.to_lowercase().chars().collect())
+        let text = text.to_lowercase();
+        let mut chars = text.chars().peekable();
+        let mut out = Vec::with_capacity(text.len());
+        while let Some(c) = chars.next() {
+            out.push(match c {
+                '*' => ANY,
+                '?' => ONE,
+                '~' if matches!(chars.peek(), Some('*' | '?' | '~')) => chars.next().unwrap_or(c),
+                c => c,
+            });
+        }
+        Self(out)
     }
 
     fn is_empty(&self) -> bool {
@@ -295,7 +442,7 @@ impl Pattern {
     }
 
     fn has_wildcards(&self) -> bool {
-        self.0.iter().any(|c| matches!(c, '*' | '?'))
+        self.0.iter().any(|c| matches!(*c, ANY | ONE))
     }
 
     /// Whether a text matches, in any case.
@@ -305,10 +452,10 @@ impl Pattern {
     }
 }
 
-/// Whether `part`, with `?` for any character, matches `text` at `at`.
+/// Whether `part`, with [`ONE`] for any character, matches `text` at `at`.
 fn part_at(part: &[char], text: &[char], at: usize) -> bool {
     text.get(at..at + part.len())
-        .is_some_and(|t| part.iter().zip(t).all(|(p, c)| *p == '?' || p == c))
+        .is_some_and(|t| part.iter().zip(t).all(|(p, c)| *p == ONE || p == c))
 }
 
 /// Where `part` first matches `text` from `from`.
@@ -331,7 +478,7 @@ fn parts_in_order(parts: &[&[char]], text: &[char], from: usize) -> Option<usize
 
 /// Whether text matches a pattern, in time of the pattern by the text at most.
 fn wildcard_chars(p: &[char], t: &[char]) -> bool {
-    let parts: Vec<&[char]> = p.split(|c| *c == '*').collect();
+    let parts: Vec<&[char]> = p.split(|c| *c == ANY).collect();
     let (Some(first), Some(last)) = (parts.first(), parts.last()) else {
         return t.is_empty();
     };
@@ -379,9 +526,20 @@ fn spend_matching(e: &Eval<'_>, pattern: &Value, texts: &[&Value], wild: &[char]
     }
 }
 
+/// Whether a value has what a regular expression looks for, in `=` and
+/// `<>` with REGEX on one side; none without one.
+pub(crate) fn compared_by_expression(e: &Eval<'_>, a: &Expr, b: &Expr) -> Option<Result<bool>> {
+    let (expression, other) = match (matching::expression(e, b), matching::expression(e, a)) {
+        (Some(expression), _) => (expression, a),
+        (_, Some(expression)) => (expression, b),
+        _ => return None,
+    };
+    Some((|| expression?.is_in(e, &text(e, other)?))())
+}
+
 /// Where the values of a range that meet a condition are, by rows from 0.
-fn places(e: &Eval<'_>, range: &Expr, criterion: &Value) -> Result<Vec<usize>> {
-    let condition = Criterion::new(criterion);
+fn places(e: &Eval<'_>, range: &Expr, criterion: &Expr) -> Result<Vec<usize>> {
+    let (condition, criterion) = Criterion::of(e, criterion)?;
     if let (Some(key), Some(area)) = (condition.key(), e.area(range))
         && let Some(index) = e.index(area?)?
     {
@@ -394,7 +552,19 @@ fn places(e: &Eval<'_>, range: &Expr, criterion: &Value) -> Result<Vec<usize>> {
     }
     let test = e.arg(range);
     let test = test.values();
-    spend_matching(e, criterion, &test, ANCHORED)?;
+    if let Some(expression) = &condition.expression {
+        let mut met = Vec::new();
+        for (i, v) in test.iter().enumerate() {
+            // An error is no text to look in.
+            if let Ok(t) = e.text_of(v)
+                && expression.is_in(e, &t)?
+            {
+                met.push(i);
+            }
+        }
+        return Ok(met);
+    }
+    spend_matching(e, &criterion, &test, ANCHORED)?;
     let met = test
         .iter()
         .enumerate()
@@ -402,26 +572,27 @@ fn places(e: &Eval<'_>, range: &Expr, criterion: &Value) -> Result<Vec<usize>> {
     Ok(met.map(|(i, _)| i).collect())
 }
 
-/// The numbers of a range at some places of it.
-fn numbers_at(e: &Eval<'_>, range: &Expr, places: &[usize]) -> Result<Vec<f64>> {
-    let number = |v: &Value| match v {
-        Value::Number(n) | Value::Date(n) | Value::Duration(n) => Some(*n),
+/// The numbers of a range at some places of it, with what they are.
+fn numbers_at(e: &Eval<'_>, range: &Expr, places: &[usize]) -> Result<(Vec<f64>, Kind)> {
+    let mut kind = Kind::default();
+    let mut number = |v: &Value| match v {
+        Value::Number(n) | Value::Date(n) | Value::Duration(n) => {
+            kind = kind.with(Kind::of(v)?);
+            Some(*n)
+        }
         _ => None,
     };
     let area = match e.area(range) {
         Some(area) => area?,
         // A value is a range of one place.
         None => {
-            let value = number(&e.scalar(range));
-            return Ok(places
-                .iter()
-                .filter(|i| **i == 0)
-                .filter_map(|_| value)
-                .collect());
+            let value = number(&e.scalar(range)).filter(|_| places.contains(&0));
+            return Ok((value.into_iter().collect(), kind));
         }
     };
     let cells = places.iter().filter_map(|i| area.nth(*i));
-    Ok(cells.filter_map(|c| number(e.context.cell(c))).collect())
+    let numbers = cells.filter_map(|c| number(e.context.cell(c))).collect();
+    Ok((numbers, kind))
 }
 
 fn pattern_has(pattern: &Value, wild: &[char]) -> bool {
@@ -433,7 +604,7 @@ fn pattern_has(pattern: &Value, wild: &[char]) -> bool {
 const ANCHORED: &[char] = &['*'];
 
 fn date_parts(e: &Eval<'_>, x: &Expr) -> Result<(i32, u32, u32, f64)> {
-    let n = num(e, x)?;
+    let n = date(e, x)?;
     let (y, m, d) = date_from_days(n.floor() as i64);
     Ok((y, m, d, n - n.floor()))
 }
@@ -449,8 +620,56 @@ fn indexed_position(e: &Eval<'_>, needle: &Value, area: Area) -> Result<Option<O
     Ok(e.index(area)?.map(|index| first(&index)))
 }
 
-fn lookup_position(needle: &Value, hay: &[&Value], exact: bool) -> Option<usize> {
-    if exact {
+/// What a value looked up may be next to when it is not in a list.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Match {
+    /// Nothing.
+    Exact,
+    /// The largest value that is not above it.
+    Below,
+    /// The smallest value that is not below it.
+    Above,
+}
+
+/// How VLOOKUP and HLOOKUP look a value up: closely unless told not to.
+fn closeness(e: &Eval<'_>, a: &[Expr]) -> Result<Match> {
+    Ok(match a.get(3) {
+        Some(x) if !matches!(x, Expr::Omitted) && !boolean(e, x)? => Match::Exact,
+        _ => Match::Below,
+    })
+}
+
+/// The place of a value, or of what a regular expression finds, in a list.
+fn looked_up(
+    e: &Eval<'_>,
+    argument: &Expr,
+    needle: &Value,
+    hay: &[&Value],
+    to: Match,
+) -> Result<Option<usize>> {
+    if to == Match::Exact
+        && let Some(expression) = matching::expression(e, argument)
+    {
+        let expression = expression?;
+        for (i, v) in hay.iter().enumerate() {
+            if let Ok(t) = e.text_of(v)
+                && expression.is_in(e, &t)?
+            {
+                return Ok(Some(i));
+            }
+        }
+        return Ok(None);
+    }
+    if let Value::Error(err) = needle {
+        return Err(*err);
+    }
+    let wild = if to == Match::Exact { ANCHORED } else { &[] };
+    spend_matching(e, needle, hay, wild)?;
+    Ok(lookup_position(needle, hay, to))
+}
+
+fn lookup_position(needle: &Value, hay: &[&Value], to: Match) -> Option<usize> {
+    if to == Match::Exact {
         let pattern = match needle {
             Value::Text(t) => Some(Pattern::new(t)),
             _ => None,
@@ -460,40 +679,97 @@ fn lookup_position(needle: &Value, hay: &[&Value], exact: bool) -> Option<usize>
             _ => compare(v, needle) == Ordering::Equal && !matches!(v, Value::Empty),
         });
     }
-    // The largest value not above the one looked for, in a sorted list.
-    let mut found = None;
+    // Text is not next to a number.
+    let alike = |v: &Value| match (v, needle) {
+        (Value::Empty | Value::Error(_), _) => false,
+        (Value::Text(_), Value::Text(_)) | (Value::Bool(_), Value::Bool(_)) => true,
+        (Value::Text(_) | Value::Bool(_), _) | (_, Value::Text(_) | Value::Bool(_)) => false,
+        _ => true,
+    };
+    let (beyond, nearer) = match to {
+        Match::Above => (Ordering::Less, Ordering::Less),
+        _ => (Ordering::Greater, Ordering::Greater),
+    };
+    let mut found: Option<(usize, &Value)> = None;
     for (i, v) in hay.iter().enumerate() {
-        if matches!(v, Value::Empty) {
+        if !alike(v) || compare(v, needle) == beyond {
             continue;
         }
-        if compare(v, needle) != Ordering::Greater {
-            found = Some(i);
-        } else {
-            break;
+        // Of some that are the same, the last of a list that goes up.
+        let better = found.is_none_or(|(_, best)| {
+            let order = compare(v, best);
+            order == nearer || (order == Ordering::Equal && to == Match::Below)
+        });
+        if better {
+            found = Some((i, v));
         }
     }
-    found
+    found.map(|(i, _)| i)
 }
 
-macro_rules! f {
-    ($name:literal, $cat:literal, $syntax:literal, $summary:literal, $run:expr) => {
-        FunctionInfo {
-            name: $name,
-            category: $cat,
-            syntax: $syntax,
-            summary: $summary,
-            run: |e, a| wrap(($run)(e, a)),
-        }
-    };
+/// The numbers of CEILING and FLOOR: one to round, and one of the same
+/// sign that it becomes a multiple of.
+fn multiple(e: &Eval<'_>, a: &[Expr]) -> Result<(f64, f64)> {
+    count(a, 1, 2)?;
+    let n = num(e, at(a, 0)?)?;
+    let m = optional(e, a, 1, 1.0)?;
+    if n * m < 0.0 {
+        return Err(ErrorKind::Number);
+    }
+    Ok((n, m))
 }
 
-/// The functions, by category and name.
-pub static FUNCTIONS: &[FunctionInfo] = &[
+/// The number at a rank of a set in an order, for LARGE and SMALL.
+fn ranked(e: &Eval<'_>, a: &[Expr], order: fn(&f64, &f64) -> Ordering) -> Result<Value> {
+    count(a, 2, 2)?;
+    let (mut v, kind) = kinded(e, a.get(..1).unwrap_or_default())?;
+    v.sort_by(order);
+    let rank = usize::try_from(int(e, at(a, 1)?)? - 1).map_err(|_| ErrorKind::Number)?;
+    Ok(kind.value(*v.get(rank).ok_or(ErrorKind::Number)?))
+}
+
+/// The second of the day of a time, from 0.
+fn second_of_day(e: &Eval<'_>, x: &Expr) -> Result<f64> {
+    let time = date(e, x)?;
+    // A second is no exact fraction of a day.
+    let second = ((time - time.floor()) * 86_400.0 + 1e-3).floor();
+    Ok(if second < 86_400.0 { second } else { 0.0 })
+}
+
+/// How many characters an argument asks for.
+fn length_of(e: &Eval<'_>, a: &[Expr], i: usize, or: f64) -> Result<usize> {
+    let n = optional(e, a, i, or)? as i64;
+    usize::try_from(n).map_err(|_| ErrorKind::Value)
+}
+
+/// The functions, by name.
+pub static FUNCTIONS: LazyLock<Vec<&FunctionInfo>> = LazyLock::new(|| {
+    let mut all: Vec<&FunctionInfo> = [
+        BASICS,
+        dates::DATES,
+        distributions::DISTRIBUTIONS,
+        engineering::ENGINEERING,
+        financial::FINANCIAL,
+        logic::LOGIC,
+        numeric::NUMERIC,
+        statistics::STATISTICS,
+        texts::TEXTS,
+        trigonometry::TRIGONOMETRY,
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    all.sort_by_key(|f| f.name);
+    all
+});
+
+/// The functions that the first documents asked for, by category.
+static BASICS: &[FunctionInfo] = &[
     // Date and time.
     f!(
         "DATE",
         "date",
-        "DATE(ano, mês, dia)",
+        "DATE(year, month, day)",
         "A date from its year, month and day.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 3)?;
@@ -507,11 +783,13 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "TIME",
         "date",
-        "TIME(hora, minuto, segundo)",
+        "TIME(hour, minute, second)",
         "A time of day.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 3)?;
-            let s = num(e, at(a, 0)?)? * 3600.0 + num(e, at(a, 1)?)? * 60.0 + num(e, at(a, 2)?)?;
+            // Any fraction of an argument is ignored.
+            let part = |i| Ok(num(e, at(a, i)?)?.trunc());
+            let s = part(0)? * 3600.0 + part(1)? * 60.0 + part(2)?;
             Ok(Value::Date((s / 86_400.0).rem_euclid(1.0)))
         }
     ),
@@ -538,7 +816,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "YEAR",
         "date",
-        "YEAR(data)",
+        "YEAR(date)",
         "The year of a date.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -548,7 +826,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "MONTH",
         "date",
-        "MONTH(data)",
+        "MONTH(date)",
         "The month of a date, from 1 to 12.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -558,7 +836,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "DAY",
         "date",
-        "DAY(data)",
+        "DAY(date)",
         "The day of the month of a date.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -568,53 +846,49 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "HOUR",
         "date",
-        "HOUR(hora)",
+        "HOUR(hour)",
         "The hour of a time, from 0 to 23.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
             Ok(Value::Number(
-                (date_parts(e, at(a, 0)?)?.3 * 24.0 + 1e-9).floor(),
+                (second_of_day(e, at(a, 0)?)? / 3600.0).floor(),
             ))
         }
     ),
     f!(
         "MINUTE",
         "date",
-        "MINUTE(hora)",
+        "MINUTE(hour)",
         "The minutes of a time.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
             Ok(Value::Number(
-                ((date_parts(e, at(a, 0)?)?.3 * 1440.0 + 1e-7).floor()) % 60.0,
+                (second_of_day(e, at(a, 0)?)? / 60.0).floor() % 60.0,
             ))
         }
     ),
     f!(
         "SECOND",
         "date",
-        "SECOND(hora)",
+        "SECOND(hour)",
         "The seconds of a time.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
-            Ok(Value::Number(
-                ((date_parts(e, at(a, 0)?)?.3 * 86_400.0).round()) % 60.0,
-            ))
+            Ok(Value::Number(second_of_day(e, at(a, 0)?)? % 60.0))
         }
     ),
     f!(
         "WEEKDAY",
         "date",
-        "WEEKDAY(data, [tipo])",
+        "WEEKDAY(date, [first-day])",
         "The day of the week, from 1 for Sunday.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let d = num(e, at(a, 0)?)?.floor() as i64;
-            let sunday_based = (d + 6).rem_euclid(7) + 1;
-            let kind = if a.len() > 1 { int(e, at(a, 1)?)? } else { 1 };
-            Ok(Value::Number(match kind {
-                1 => sunday_based,
-                2 => (d + 5).rem_euclid(7) + 1,
-                3 => (d + 5).rem_euclid(7),
+            let d = date(e, at(a, 0)?)?.floor() as i64;
+            Ok(Value::Number(match optional(e, a, 1, 1.0)?.trunc() {
+                1.0 => (d + 6).rem_euclid(7) + 1,
+                2.0 => (d + 5).rem_euclid(7) + 1,
+                3.0 => (d + 5).rem_euclid(7),
                 _ => return Err(ErrorKind::Number),
             } as f64))
         }
@@ -622,30 +896,24 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "DAYS360",
         "date",
-        "DAYS360(início, fim)",
+        "DAYS360(start-date, end-date, [use-euro-method])",
         "The days between two dates in a year of 360 days.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
-            let (y1, m1, mut d1, _) = date_parts(e, at(a, 0)?)?;
-            let (y2, m2, mut d2, _) = date_parts(e, at(a, 1)?)?;
-            d1 = d1.min(30);
-            if d2 == 31 && d1 == 30 {
-                d2 = 30;
-            }
-            Ok(Value::Number(f64::from(
-                (y2 - y1) * 360 + (m2 as i32 - m1 as i32) * 30 + (d2 as i32 - d1 as i32),
-            )))
+            let (from, to) = (dates::day(e, at(a, 0)?)?, dates::day(e, at(a, 1)?)?);
+            let european = optional(e, a, 2, 0.0)? != 0.0;
+            Ok(Value::Duration(dates::days_360(from, to, european) as f64))
         }
     ),
     f!(
         "DATEDIF",
         "date",
-        "DATEDIF(início, fim, unidade)",
+        "DATEDIF(start, end, unit)",
         "The years, months or days between two dates.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 3)?;
-            let s = num(e, at(a, 0)?)?.floor();
-            let t = num(e, at(a, 1)?)?.floor();
+            let s = date(e, at(a, 0)?)?.floor();
+            let t = date(e, at(a, 1)?)?.floor();
             if t < s {
                 return Err(ErrorKind::Number);
             }
@@ -663,6 +931,12 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                             days_from_date(y2, m2 as i32 - i32::from(d2 < d1), d1 as i32) as f64;
                         t - base
                     }
+                    "YD" => {
+                        // From the last one of the day it starts in.
+                        let passed = (m1, d1) <= (m2, d2);
+                        let year = if passed { y2 } else { y2 - 1 };
+                        t - days_from_date(year, m1 as i32, d1 as i32) as f64
+                    }
                     _ => return Err(ErrorKind::Number),
                 },
             ))
@@ -671,119 +945,26 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "EDATE",
         "date",
-        "EDATE(data, meses)",
+        "EDATE(date, months)",
         "The date some months before or after.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
-            let (y, m, d, _) = date_parts(e, at(a, 0)?)?;
-            let months = int(e, at(a, 1)?)?;
-            let target_first = days_from_date(y, m as i32 + months as i32, 1);
-            let (ty, tm, _) = date_from_days(target_first);
-            let last = date_from_days(days_from_date(ty, tm as i32 + 1, 1) - 1).2;
-            Ok(Value::Date(
-                days_from_date(ty, tm as i32, d.min(last) as i32) as f64,
-            ))
-        }
-    ),
-    // Financial.
-    f!(
-        "PMT",
-        "financial",
-        "PMT(taxa, períodos, valor-presente, [valor-futuro], [quando])",
-        "The payment of a loan for each period.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 3, 5)?;
-            let rate = num(e, at(a, 0)?)?;
-            let n = num(e, at(a, 1)?)?;
-            let pv = num(e, at(a, 2)?)?;
-            let fv = if a.len() > 3 { num(e, at(a, 3)?)? } else { 0.0 };
-            let when = if a.len() > 4 { num(e, at(a, 4)?)? } else { 0.0 };
-            if n == 0.0 {
-                return Err(ErrorKind::Number);
-            }
-            if rate == 0.0 {
-                return Ok(Value::Number(-(pv + fv) / n));
-            }
-            let f = (1.0 + rate).powf(n);
-            Ok(Value::Number(
-                -(rate * (pv * f + fv)) / ((1.0 + rate * when) * (f - 1.0)),
-            ))
-        }
-    ),
-    f!(
-        "FV",
-        "financial",
-        "FV(taxa, períodos, pagamento, [valor-presente], [quando])",
-        "The future value of an investment.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 3, 5)?;
-            let rate = num(e, at(a, 0)?)?;
-            let n = num(e, at(a, 1)?)?;
-            let pmt = num(e, at(a, 2)?)?;
-            let pv = if a.len() > 3 { num(e, at(a, 3)?)? } else { 0.0 };
-            let when = if a.len() > 4 { num(e, at(a, 4)?)? } else { 0.0 };
-            if rate == 0.0 {
-                return Ok(Value::Number(-(pv + pmt * n)));
-            }
-            let f = (1.0 + rate).powf(n);
-            Ok(Value::Number(
-                -(pv * f + pmt * (1.0 + rate * when) * (f - 1.0) / rate),
-            ))
-        }
-    ),
-    f!(
-        "PV",
-        "financial",
-        "PV(taxa, períodos, pagamento, [valor-futuro], [quando])",
-        "The present value of an investment.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 3, 5)?;
-            let rate = num(e, at(a, 0)?)?;
-            let n = num(e, at(a, 1)?)?;
-            let pmt = num(e, at(a, 2)?)?;
-            let fv = if a.len() > 3 { num(e, at(a, 3)?)? } else { 0.0 };
-            let when = if a.len() > 4 { num(e, at(a, 4)?)? } else { 0.0 };
-            if rate == 0.0 {
-                return Ok(Value::Number(-(fv + pmt * n)));
-            }
-            let f = (1.0 + rate).powf(n);
-            Ok(Value::Number(
-                -(fv + pmt * (1.0 + rate * when) * (f - 1.0) / rate) / f,
-            ))
-        }
-    ),
-    f!(
-        "NPV",
-        "financial",
-        "NPV(taxa, fluxo, ...)",
-        "The net present value of cash flows.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            if a.len() < 2 {
-                return Err(ErrorKind::Value);
-            }
-            let rate = num(e, at(a, 0)?)?;
-            let flows = numbers(e, a.get(1..).unwrap_or_default())?;
-            Ok(Value::Number(
-                flows
-                    .iter()
-                    .enumerate()
-                    .map(|(i, v)| v / (1.0 + rate).powi(i as i32 + 1))
-                    .sum(),
-            ))
+            let day = dates::months_after(dates::day(e, at(a, 0)?)?, int(e, at(a, 1)?)?)?;
+            Ok(Value::Date(day as f64))
         }
     ),
     // Logical.
     f!(
         "IF",
         "logical",
-        "IF(condição, se-verdadeiro, [se-falso])",
+        "IF(condition, if-true, [if-false])",
         "One value or another, as a condition is true.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
             if boolean(e, at(a, 0)?)? {
-                Ok(e.scalar(at(a, 1)?))
+                Ok(chosen(e, at(a, 1)?))
             } else if a.len() > 2 {
-                Ok(e.scalar(at(a, 2)?))
+                Ok(chosen(e, at(a, 2)?))
             } else {
                 Ok(Value::Bool(false))
             }
@@ -792,12 +973,12 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "IFERROR",
         "logical",
-        "IFERROR(valor, se-erro)",
+        "IFERROR(value, if-error)",
         "A value, or another when it is an error.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
             match e.scalar(at(a, 0)?) {
-                Value::Error(_) => Ok(e.scalar(at(a, 1)?)),
+                Value::Error(_) => Ok(chosen(e, at(a, 1)?)),
                 v => Ok(v),
             }
         }
@@ -805,7 +986,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "AND",
         "logical",
-        "AND(expressão, ...)",
+        "AND(expression, ...)",
         "Whether all the conditions are true.",
         |e: &Eval<'_>, a: &[Expr]| {
             let mut out = true;
@@ -821,7 +1002,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "OR",
         "logical",
-        "OR(expressão, ...)",
+        "OR(expression, ...)",
         "Whether any of the conditions is true.",
         |e: &Eval<'_>, a: &[Expr]| {
             let mut out = false;
@@ -837,7 +1018,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "NOT",
         "logical",
-        "NOT(expressão)",
+        "NOT(expression)",
         "The opposite of a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -867,7 +1048,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ISBLANK",
         "logical",
-        "ISBLANK(célula)",
+        "ISBLANK(cell)",
         "Whether a cell is empty.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -877,7 +1058,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ISERROR",
         "logical",
-        "ISERROR(valor)",
+        "ISERROR(value)",
         "Whether a value is an error.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -887,7 +1068,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ISNUMBER",
         "logical",
-        "ISNUMBER(valor)",
+        "ISNUMBER(value)",
         "Whether a value is a number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -897,7 +1078,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ISTEXT",
         "logical",
-        "ISTEXT(valor)",
+        "ISTEXT(value)",
         "Whether a value is text.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -907,7 +1088,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ISEVEN",
         "logical",
-        "ISEVEN(número)",
+        "ISEVEN(number)",
         "Whether a number is even.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -917,7 +1098,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ISODD",
         "logical",
-        "ISODD(número)",
+        "ISODD(number)",
         "Whether a number is odd.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -928,47 +1109,47 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ABS",
         "numeric",
-        "ABS(número)",
+        "ABS(number)",
         "The number without its sign.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
-            Ok(Value::Number(num(e, at(a, 0)?)?.abs()))
+            Ok(match quantity(e, &e.scalar(at(a, 0)?))? {
+                Value::Duration(d) => Value::Duration(d.abs()),
+                v => Value::Number(v.to_number()?.abs()),
+            })
         }
     ),
     f!(
         "CEILING",
         "numeric",
-        "CEILING(número, [múltiplo])",
-        "The number rounded up to a multiple.",
+        "CEILING(number, factor)",
+        "The number rounded away from 0 to a multiple.",
         |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 1, 2)?;
-            let n = num(e, at(a, 0)?)?;
-            let m = if a.len() > 1 { num(e, at(a, 1)?)? } else { 1.0 };
-            if m == 0.0 {
-                return Ok(Value::Number(0.0));
-            }
-            Ok(Value::Number((n / m - 1e-12).ceil() * m))
+            let (n, m) = multiple(e, a)?;
+            Ok(Value::Number(if m == 0.0 {
+                0.0
+            } else {
+                (n / m - 1e-12).ceil() * m + 0.0
+            }))
         }
     ),
     f!(
         "FLOOR",
         "numeric",
-        "FLOOR(número, [múltiplo])",
-        "The number rounded down to a multiple.",
+        "FLOOR(number, factor)",
+        "The number rounded toward 0 to a multiple.",
         |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 1, 2)?;
-            let n = num(e, at(a, 0)?)?;
-            let m = if a.len() > 1 { num(e, at(a, 1)?)? } else { 1.0 };
+            let (n, m) = multiple(e, a)?;
             if m == 0.0 {
                 return Err(ErrorKind::DivisionByZero);
             }
-            Ok(Value::Number((n / m + 1e-12).floor() * m))
+            Ok(Value::Number((n / m + 1e-12).floor() * m + 0.0))
         }
     ),
     f!(
         "EVEN",
         "numeric",
-        "EVEN(número)",
+        "EVEN(number)",
         "The number rounded away from 0 to an even number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -980,7 +1161,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ODD",
         "numeric",
-        "ODD(número)",
+        "ODD(number)",
         "The number rounded away from 0 to an odd number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -992,7 +1173,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "EXP",
         "numeric",
-        "EXP(número)",
+        "EXP(number)",
         "e raised to a number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1002,7 +1183,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "FACT",
         "numeric",
-        "FACT(número)",
+        "FACT(number)",
         "The factorial of a number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1016,7 +1197,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "INT",
         "numeric",
-        "INT(número)",
+        "INT(number)",
         "The number rounded down to a whole number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1026,7 +1207,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "LN",
         "numeric",
-        "LN(número)",
+        "LN(number)",
         "The natural logarithm.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1040,26 +1221,28 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "LOG",
         "numeric",
-        "LOG(número, [base])",
+        "LOG(number, [base])",
         "The logarithm in a base, 10 when none is given.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
             let n = num(e, at(a, 0)?)?;
-            let b = if a.len() > 1 {
-                num(e, at(a, 1)?)?
-            } else {
-                10.0
-            };
-            if n <= 0.0 || b <= 0.0 || b == 1.0 {
+            let b = optional(e, a, 1, 10.0)?;
+            if n <= 0.0 || b <= 0.0 {
                 return Err(ErrorKind::Number);
             }
-            Ok(Value::Number(n.log(b)))
+            // By the logarithms that give whole numbers for whole powers.
+            Ok(Value::Number(match b {
+                1.0 => return Err(ErrorKind::DivisionByZero),
+                2.0 => n.log2(),
+                10.0 => n.log10(),
+                b => n.ln() / b.ln(),
+            }))
         }
     ),
     f!(
         "LOG10",
         "numeric",
-        "LOG10(número)",
+        "LOG10(number)",
         "The logarithm in base 10.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1073,7 +1256,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "MOD",
         "numeric",
-        "MOD(dividendo, divisor)",
+        "MOD(dividend, divisor)",
         "The remainder of a division, with the sign of the divisor.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
@@ -1098,7 +1281,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "POWER",
         "numeric",
-        "POWER(número, expoente)",
+        "POWER(number, exponent)",
         "A number raised to a power.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
@@ -1108,14 +1291,14 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "PRODUCT",
         "numeric",
-        "PRODUCT(número, ...)",
+        "PRODUCT(number, ...)",
         "The product of the numbers.",
         |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(numbers(e, a)?.iter().product())) }
     ),
     f!(
         "QUOTIENT",
         "numeric",
-        "QUOTIENT(dividendo, divisor)",
+        "QUOTIENT(dividend, divisor)",
         "The whole part of a division.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
@@ -1129,37 +1312,33 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ROUND",
         "numeric",
-        "ROUND(número, casas)",
+        "ROUND(number, decimals)",
         "The number rounded to some decimal places.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let d = if a.len() > 1 { int(e, at(a, 1)?)? } else { 0 };
-            Ok(Value::Number(round_to(
-                num(e, at(a, 0)?)?,
-                d,
-                round_half_away,
-            )))
+            let d = optional(e, a, 1, 0.0)? as i64;
+            Ok(Value::Number(round_to(num(e, at(a, 0)?)?, d, f64::round)))
         }
     ),
     f!(
         "ROUNDDOWN",
         "numeric",
-        "ROUNDDOWN(número, casas)",
+        "ROUNDDOWN(number, decimals)",
         "The number rounded toward 0.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let d = if a.len() > 1 { int(e, at(a, 1)?)? } else { 0 };
+            let d = optional(e, a, 1, 0.0)? as i64;
             Ok(Value::Number(round_to(num(e, at(a, 0)?)?, d, f64::trunc)))
         }
     ),
     f!(
         "ROUNDUP",
         "numeric",
-        "ROUNDUP(número, casas)",
+        "ROUNDUP(number, decimals)",
         "The number rounded away from 0.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let d = if a.len() > 1 { int(e, at(a, 1)?)? } else { 0 };
+            let d = optional(e, a, 1, 0.0)? as i64;
             Ok(Value::Number(round_to(num(e, at(a, 0)?)?, d, |x| {
                 x.abs().ceil().copysign(x)
             })))
@@ -1168,7 +1347,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "SIGN",
         "numeric",
-        "SIGN(número)",
+        "SIGN(number)",
         "1, 0 or -1, by the sign of the number.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1185,7 +1364,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "SQRT",
         "numeric",
-        "SQRT(número)",
+        "SQRT(number)",
         "The square root.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1199,26 +1378,26 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "SUM",
         "numeric",
-        "SUM(número, ...)",
+        "SUM(value, ...)",
         "The sum of the numbers.",
-        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(significant(totals(e, a)?.sum()))) }
+        |e: &Eval<'_>, a: &[Expr]| totals(e, a)?.added()
     ),
     f!(
         "SUMIF",
         "numeric",
-        "SUMIF(valores-teste, condição, [valores-soma])",
+        "SUMIF(test-values, condition, [sum-values])",
         "The sum of the cells that meet a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
-            let places = places(e, at(a, 0)?, &e.scalar(at(a, 1)?))?;
-            let added = numbers_at(e, at(a, if a.len() > 2 { 2 } else { 0 })?, &places)?;
-            Ok(Value::Number(added.iter().fold(0.0, |s, n| s + n)))
+            let places = places(e, at(a, 0)?, at(a, 1)?)?;
+            let (added, kind) = numbers_at(e, at(a, if a.len() > 2 { 2 } else { 0 })?, &places)?;
+            Ok(kind.value(added.iter().fold(0.0, |s, n| s + n)))
         }
     ),
     f!(
         "SUMPRODUCT",
         "numeric",
-        "SUMPRODUCT(intervalo, intervalo, ...)",
+        "SUMPRODUCT(range, range, ...)",
         "The sum of the products of the matching cells.",
         |e: &Eval<'_>, a: &[Expr]| {
             if a.is_empty() {
@@ -1231,24 +1410,38 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                 return Err(ErrorKind::Value);
             }
             let mut s = 0.0;
+            let (mut numbers, mut durations) = (false, false);
             for i in 0..n {
                 let mut p = 1.0;
                 for r in &ranges {
                     p *= match r.get(i).ok_or(ErrorKind::Value)? {
-                        Value::Number(x) | Value::Date(x) | Value::Duration(x) => *x,
+                        Value::Number(x) => {
+                            numbers = true;
+                            *x
+                        }
+                        Value::Duration(x) => {
+                            durations = true;
+                            *x
+                        }
+                        Value::Date(_) => return Err(ErrorKind::Value),
                         Value::Error(err) => return Err(*err),
                         _ => 0.0,
                     };
                 }
                 s += p;
             }
-            Ok(Value::Number(s))
+            // Durations by numbers are durations, and by durations none.
+            Ok(if numbers && durations {
+                Value::Duration(s)
+            } else {
+                Value::Number(s)
+            })
         }
     ),
     f!(
         "SUMSQ",
         "numeric",
-        "SUMSQ(número, ...)",
+        "SUMSQ(number, ...)",
         "The sum of the squares of the numbers.",
         |e: &Eval<'_>, a: &[Expr]| {
             Ok(Value::Number(numbers(e, a)?.iter().map(|x| x * x).sum()))
@@ -1257,11 +1450,11 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "TRUNC",
         "numeric",
-        "TRUNC(número, [casas])",
+        "TRUNC(number, [decimals])",
         "The number cut to some decimal places.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let d = if a.len() > 1 { int(e, at(a, 1)?)? } else { 0 };
+            let d = optional(e, a, 1, 0.0)? as i64;
             Ok(Value::Number(round_to(num(e, at(a, 0)?)?, d, f64::trunc)))
         }
     ),
@@ -1269,55 +1462,59 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "AVERAGE",
         "statistical",
-        "AVERAGE(número, ...)",
+        "AVERAGE(value, ...)",
         "The mean of the numbers.",
         |e: &Eval<'_>, a: &[Expr]| {
             let t = totals(e, a)?;
             if t.numbers == 0 {
                 return Err(ErrorKind::DivisionByZero);
             }
-            Ok(Value::Number(t.sum() / t.numbers as f64))
+            Ok(t.kind.value(t.sum() / t.numbers as f64))
         }
     ),
     f!(
         "AVERAGEA",
         "statistical",
-        "AVERAGEA(valor, ...)",
+        "AVERAGEA(value, ...)",
         "The mean of the values, with text as 0.",
-        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(mean(&numbers_a(e, a)?)?)) }
+        |e: &Eval<'_>, a: &[Expr]| {
+            let (v, kind) = kinded_a(e, a)?;
+            Ok(kind.value(mean(&v)?))
+        }
     ),
     f!(
         "AVERAGEIF",
         "statistical",
-        "AVERAGEIF(valores-teste, condição, [valores-média])",
+        "AVERAGEIF(test-values, condition, [average-values])",
         "The mean of the cells that meet a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
-            let places = places(e, at(a, 0)?, &e.scalar(at(a, 1)?))?;
-            let picked = numbers_at(e, at(a, if a.len() > 2 { 2 } else { 0 })?, &places)?;
-            Ok(Value::Number(mean(&picked)?))
+            let places = places(e, at(a, 0)?, at(a, 1)?)?;
+            let (picked, kind) = numbers_at(e, at(a, if a.len() > 2 { 2 } else { 0 })?, &places)?;
+            Ok(kind.value(mean(&picked)?))
         }
     ),
     f!(
         "COUNT",
         "statistical",
-        "COUNT(valor, ...)",
+        "COUNT(value, ...)",
         "How many of the values are numbers.",
         |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(value_totals(e, a).numbers as f64,)) }
     ),
     f!(
         "COUNTA",
         "statistical",
-        "COUNTA(valor, ...)",
+        "COUNTA(value, ...)",
         "How many of the values are not empty.",
         |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(value_totals(e, a).filled as f64,)) }
     ),
     f!(
         "COUNTBLANK",
         "statistical",
-        "COUNTBLANK(intervalo)",
+        "COUNTBLANK(range)",
         "How many cells are empty.",
         |e: &Eval<'_>, a: &[Expr]| {
+            count(a, 1, 1)?;
             let mut empty = 0.0;
             all_values(e, a, |v| {
                 if matches!(v, Value::Empty) {
@@ -1331,66 +1528,46 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "COUNTIF",
         "statistical",
-        "COUNTIF(valores-teste, condição)",
+        "COUNTIF(test-values, condition)",
         "How many cells meet a condition.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
-            let places = places(e, at(a, 0)?, &e.scalar(at(a, 1)?))?;
+            let places = places(e, at(a, 0)?, at(a, 1)?)?;
             Ok(Value::Number(places.len() as f64))
         }
     ),
     f!(
         "LARGE",
         "statistical",
-        "LARGE(intervalo, posição)",
+        "LARGE(range, ranking)",
         "The nth largest number.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 2, 2)?;
-            let mut v = numbers(e, a.get(..1).ok_or(ErrorKind::Value)?)?;
-            let k = int(e, at(a, 1)?)?;
-            v.sort_by(|x, y| y.partial_cmp(x).unwrap_or(Ordering::Equal));
-            usize::try_from(k - 1)
-                .ok()
-                .and_then(|i| v.get(i))
-                .map(|n| Value::Number(*n))
-                .ok_or(ErrorKind::Number)
-        }
+        |e: &Eval<'_>, a: &[Expr]| ranked(e, a, |x, y| y.total_cmp(x))
     ),
     f!(
         "SMALL",
         "statistical",
-        "SMALL(intervalo, posição)",
+        "SMALL(range, ranking)",
         "The nth smallest number.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 2, 2)?;
-            let mut v = numbers(e, a.get(..1).ok_or(ErrorKind::Value)?)?;
-            let k = int(e, at(a, 1)?)?;
-            v.sort_by(|x, y| x.partial_cmp(y).unwrap_or(Ordering::Equal));
-            usize::try_from(k - 1)
-                .ok()
-                .and_then(|i| v.get(i))
-                .map(|n| Value::Number(*n))
-                .ok_or(ErrorKind::Number)
-        }
+        |e: &Eval<'_>, a: &[Expr]| ranked(e, a, |x, y| x.total_cmp(y))
     ),
     f!(
         "MAX",
         "statistical",
-        "MAX(número, ...)",
+        "MAX(value, ...)",
         "The largest number.",
         |e: &Eval<'_>, a: &[Expr]| {
             let t = totals(e, a)?;
-            Ok(Value::Number(if t.numbers == 0 { 0.0 } else { t.max }))
+            Ok(t.kind.value(if t.numbers == 0 { 0.0 } else { t.max }))
         }
     ),
     f!(
         "MAXA",
         "statistical",
-        "MAXA(valor, ...)",
+        "MAXA(value, ...)",
         "The largest value, with text as 0.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let v = numbers_a(e, a)?;
-            Ok(Value::Number(if v.is_empty() {
+            let (v, kind) = kinded_a(e, a)?;
+            Ok(kind.value(if v.is_empty() {
                 0.0
             } else {
                 v.iter().copied().fold(f64::NEG_INFINITY, f64::max)
@@ -1400,21 +1577,21 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "MIN",
         "statistical",
-        "MIN(número, ...)",
+        "MIN(value, ...)",
         "The smallest number.",
         |e: &Eval<'_>, a: &[Expr]| {
             let t = totals(e, a)?;
-            Ok(Value::Number(if t.numbers == 0 { 0.0 } else { t.min }))
+            Ok(t.kind.value(if t.numbers == 0 { 0.0 } else { t.min }))
         }
     ),
     f!(
         "MINA",
         "statistical",
-        "MINA(valor, ...)",
+        "MINA(value, ...)",
         "The smallest value, with text as 0.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let v = numbers_a(e, a)?;
-            Ok(Value::Number(if v.is_empty() {
+            let (v, kind) = kinded_a(e, a)?;
+            Ok(kind.value(if v.is_empty() {
                 0.0
             } else {
                 v.iter().copied().fold(f64::INFINITY, f64::min)
@@ -1424,17 +1601,14 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "MEDIAN",
         "statistical",
-        "MEDIAN(número, ...)",
+        "MEDIAN(value, ...)",
         "The middle number.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let mut v = numbers(e, a)?;
-            if v.is_empty() {
-                return Err(ErrorKind::Number);
-            }
-            v.sort_by(|x, y| x.partial_cmp(y).unwrap_or(Ordering::Equal));
+            let (mut v, kind) = kinded(e, a)?;
+            v.sort_by(f64::total_cmp);
             let (low, high) = v.split_at(v.len() / 2);
             let middle = high.first().copied().ok_or(ErrorKind::Number)?;
-            Ok(Value::Number(match low.last() {
+            Ok(kind.value(match low.last() {
                 Some(below) if v.len() % 2 == 0 => (below + middle) / 2.0,
                 _ => middle,
             }))
@@ -1443,10 +1617,10 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "MODE",
         "statistical",
-        "MODE(número, ...)",
+        "MODE(number, ...)",
         "The number that comes most often.",
         |e: &Eval<'_>, a: &[Expr]| {
-            let v = numbers(e, a)?;
+            let (v, kind) = kinded(e, a)?;
             // -0 and 0 are one number.
             let key = |x: f64| (x + 0.0).to_bits();
             let mut times: HashMap<u64, usize> = HashMap::new();
@@ -1458,20 +1632,24 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
             v.iter()
                 .find(|x| times.get(&key(**x)).copied() == most)
                 .filter(|_| most.is_some())
-                .map(|x| Value::Number(*x))
+                .map(|x| kind.value(*x))
                 .ok_or(ErrorKind::NotAvailable)
         }
     ),
     f!(
         "RANK",
         "statistical",
-        "RANK(número, intervalo, [ordem])",
+        "RANK(number, range, [order])",
         "The position of a number in a list.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
-            let n = num(e, at(a, 0)?)?;
-            let v = numbers(e, a.get(1..2).ok_or(ErrorKind::Value)?)?;
-            let ascending = a.len() > 2 && boolean(e, at(a, 2)?)?;
+            let (one, kind) = kinded(e, a.get(..1).unwrap_or_default())?;
+            let n = one.first().copied().ok_or(ErrorKind::Value)?;
+            let (v, of) = kinded(e, a.get(1..2).unwrap_or_default())?;
+            if kind.with(of) == Kind::Mixed {
+                return Err(ErrorKind::Value);
+            }
+            let ascending = optional(e, a, 2, 0.0)? != 0.0;
             if !v.contains(&n) {
                 return Err(ErrorKind::NotAvailable);
             }
@@ -1485,28 +1663,34 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "STDEV",
         "statistical",
-        "STDEV(número, ...)",
+        "STDEV(value, ...)",
         "The standard deviation of a sample.",
-        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(variance(&numbers(e, a)?, true)?.sqrt())) }
+        |e: &Eval<'_>, a: &[Expr]| {
+            let (v, kind) = kinded(e, a)?;
+            Ok(kind.length(variance(&v, true)?.sqrt()))
+        }
     ),
     f!(
         "STDEVP",
         "statistical",
-        "STDEVP(número, ...)",
+        "STDEVP(value, ...)",
         "The standard deviation of a population.",
-        |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(variance(&numbers(e, a)?, false)?.sqrt())) }
+        |e: &Eval<'_>, a: &[Expr]| {
+            let (v, kind) = kinded(e, a)?;
+            Ok(kind.length(variance(&v, false)?.sqrt()))
+        }
     ),
     f!(
         "VAR",
         "statistical",
-        "VAR(número, ...)",
+        "VAR(number, ...)",
         "The variance of a sample.",
         |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(variance(&numbers(e, a)?, true)?)) }
     ),
     f!(
         "VARP",
         "statistical",
-        "VARP(número, ...)",
+        "VARP(number, ...)",
         "The variance of a population.",
         |e: &Eval<'_>, a: &[Expr]| { Ok(Value::Number(variance(&numbers(e, a)?, false)?)) }
     ),
@@ -1514,7 +1698,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "CHOOSE",
         "lookup",
-        "CHOOSE(índice, valor, ...)",
+        "CHOOSE(index, value, ...)",
         "The value at a position in a list.",
         |e: &Eval<'_>, a: &[Expr]| {
             if a.len() < 2 {
@@ -1525,14 +1709,14 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                 .ok()
                 .filter(|i| *i >= 1)
                 .and_then(|i| a.get(i))
-                .map(|x| e.scalar(x))
+                .map(|x| chosen(e, x))
                 .ok_or(ErrorKind::Value)
         }
     ),
     f!(
         "INDEX",
         "lookup",
-        "INDEX(intervalo, linha, [coluna])",
+        "INDEX(range, row, [column])",
         "The value at a row and a column of a range.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
@@ -1553,48 +1737,48 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "MATCH",
         "lookup",
-        "MATCH(valor, intervalo, [tipo])",
+        "MATCH(value, range, [kind])",
         "The position of a value in a range.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 3)?;
             let needle = e.scalar(at(a, 0)?);
-            let kind = if a.len() > 2 { int(e, at(a, 2)?)? } else { 1 };
+            let kind = optional(e, a, 2, 1.0)? as i64;
             let found = |i| Value::Number((i + 1) as f64);
             if kind == 0
+                && matching::expression(e, at(a, 0)?).is_none()
                 && let Some(area) = e.area(at(a, 1)?)
                 && let Some(place) = indexed_position(e, &needle, area?)?
             {
                 return place.map(found).ok_or(ErrorKind::NotAvailable);
             }
             let hay = e.arg(at(a, 1)?);
-            let hay = hay.values();
-            // Approximate, the needle is compared with each value.
-            let wild = if kind == 0 { ANCHORED } else { &[] };
-            spend_matching(e, &needle, &hay, wild)?;
-            let pos = match kind {
-                0 => lookup_position(&needle, &hay, true),
-                -1 => hay
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, v)| compare(v, &needle) != Ordering::Less)
-                    .map(|(i, _)| i)
-                    .next_back(),
-                _ => lookup_position(&needle, &hay, false),
+            let (rows, cols) = hay.shape();
+            if rows > 1 && cols > 1 {
+                return Err(ErrorKind::Value);
+            }
+            let to = match kind {
+                0 => Match::Exact,
+                -1 => Match::Above,
+                _ => Match::Below,
             };
-            pos.map(found).ok_or(ErrorKind::NotAvailable)
+            let place = looked_up(e, at(a, 0)?, &needle, &hay.values(), to)?;
+            place.map(found).ok_or(ErrorKind::NotAvailable)
         }
     ),
     f!(
         "VLOOKUP",
         "lookup",
-        "VLOOKUP(valor, intervalo, coluna, [aproximado])",
+        "VLOOKUP(value, range, column, [close-match])",
         "A value from a column, in the row where the first column has a value.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 4)?;
             let needle = e.scalar(at(a, 0)?);
             let col = int(e, at(a, 2)?)?;
-            let approx = a.len() < 4 || boolean(e, at(a, 3)?)?;
-            if !approx && let Some(area) = e.area(at(a, 1)?) {
+            let to = closeness(e, a)?;
+            if to == Match::Exact
+                && matching::expression(e, at(a, 0)?).is_none()
+                && let Some(area) = e.area(at(a, 1)?)
+            {
                 let area = area?;
                 let (_, cols) = area.shape();
                 if col < 1 || col as usize > cols {
@@ -1614,22 +1798,25 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                 return Err(ErrorKind::Reference);
             }
             let first: Vec<&Value> = (0..rows).map(|i| r.at(i, 0)).collect();
-            spend_matching(e, &needle, &first, if approx { &[] } else { ANCHORED })?;
-            let row = lookup_position(&needle, &first, !approx).ok_or(ErrorKind::NotAvailable)?;
+            let row =
+                looked_up(e, at(a, 0)?, &needle, &first, to)?.ok_or(ErrorKind::NotAvailable)?;
             Ok(r.at(row, col as usize - 1).clone())
         }
     ),
     f!(
         "HLOOKUP",
         "lookup",
-        "HLOOKUP(valor, intervalo, linha, [aproximado])",
+        "HLOOKUP(value, range, row, [close-match])",
         "A value from a row, in the column where the first row has a value.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 4)?;
             let needle = e.scalar(at(a, 0)?);
             let row = int(e, at(a, 2)?)?;
-            let approx = a.len() < 4 || boolean(e, at(a, 3)?)?;
-            if !approx && let Some(area) = e.area(at(a, 1)?) {
+            let to = closeness(e, a)?;
+            if to == Match::Exact
+                && matching::expression(e, at(a, 0)?).is_none()
+                && let Some(area) = e.area(at(a, 1)?)
+            {
                 let area = area?;
                 let (rows, cols) = area.shape();
                 if row < 1 || row as usize > rows {
@@ -1649,88 +1836,102 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                 return Err(ErrorKind::Reference);
             }
             let first: Vec<&Value> = (0..cols).map(|i| r.at(0, i)).collect();
-            spend_matching(e, &needle, &first, if approx { &[] } else { ANCHORED })?;
-            let col = lookup_position(&needle, &first, !approx).ok_or(ErrorKind::NotAvailable)?;
+            let col =
+                looked_up(e, at(a, 0)?, &needle, &first, to)?.ok_or(ErrorKind::NotAvailable)?;
             Ok(r.at(row as usize - 1, col).clone())
         }
     ),
     f!(
         "ROWS",
         "lookup",
-        "ROWS(intervalo)",
+        "ROWS(range, [headers])",
         "How many rows a range has.",
         |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 1, 1)?;
+            count(a, 1, 2)?;
+            let (from, to) = match at(a, 0)? {
+                Expr::Cell(c) => (c, c),
+                Expr::Range(p, q) => (p, q),
+                other => return Ok(Value::Number(e.arg(other).shape().0 as f64)),
+            };
             // The size of a range is in its reference: its cells are
             // not read.
-            let (rows, _) = match at(a, 0)? {
-                Expr::Cell(_) => (1, 1),
-                Expr::Range(p, q) => (
-                    p.row.abs_diff(q.row) as usize + 1,
-                    p.col.abs_diff(q.col) as usize + 1,
-                ),
-                other => e.arg(other).shape(),
-            };
-            Ok(Value::Number(rows as f64))
+            let (from, to) = (from.row.min(to.row), from.row.max(to.row));
+            if optional(e, a, 1, 0.0)? == 0.0 {
+                return Ok(Value::Number(f64::from(to - from + 1)));
+            }
+            let body = e.context.body_rows();
+            let (from, to) = (from.max(body.start), (to + 1).min(body.end));
+            Ok(Value::Number(f64::from(to.saturating_sub(from))))
         }
     ),
     f!(
         "COLUMNS",
         "lookup",
-        "COLUMNS(intervalo)",
+        "COLUMNS(range, [headers])",
         "How many columns a range has.",
         |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 1, 1)?;
+            count(a, 1, 2)?;
+            let (from, to) = match at(a, 0)? {
+                Expr::Cell(c) => (c, c),
+                Expr::Range(p, q) => (p, q),
+                other => return Ok(Value::Number(e.arg(other).shape().1 as f64)),
+            };
             // The size of a range is in its reference: its cells are
             // not read.
-            let (_, cols) = match at(a, 0)? {
-                Expr::Cell(_) => (1, 1),
-                Expr::Range(p, q) => (
-                    p.row.abs_diff(q.row) as usize + 1,
-                    p.col.abs_diff(q.col) as usize + 1,
-                ),
-                other => e.arg(other).shape(),
-            };
-            Ok(Value::Number(cols as f64))
+            let (from, to) = (from.col.min(to.col), from.col.max(to.col));
+            if optional(e, a, 1, 0.0)? == 0.0 {
+                return Ok(Value::Number(f64::from(to - from + 1)));
+            }
+            let body = e.context.body_cols();
+            let (from, to) = (from.max(body.start), (to + 1).min(body.end));
+            Ok(Value::Number(f64::from(to.saturating_sub(from))))
         }
     ),
     f!(
         "ROW",
         "lookup",
-        "ROW(célula)",
+        "ROW([cell])",
         "The number of the row of a cell.",
-        |_e: &Eval<'_>, a: &[Expr]| {
-            count(a, 1, 1)?;
-            match at(a, 0)? {
-                Expr::Cell(c) | Expr::Range(c, _) => Ok(Value::Number(f64::from(c.row + 1))),
-                _ => Err(ErrorKind::Value),
-            }
+        |e: &Eval<'_>, a: &[Expr]| {
+            count(a, 0, 1)?;
+            let cell = match a.first() {
+                None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?,
+                Some(Expr::Cell(c) | Expr::Range(c, _)) => *c,
+                Some(_) => return Err(ErrorKind::Value),
+            };
+            Ok(Value::Number(f64::from(cell.row + 1)))
         }
     ),
     f!(
         "COLUMN",
         "lookup",
-        "COLUMN(célula)",
+        "COLUMN([cell])",
         "The number of the column of a cell.",
-        |_e: &Eval<'_>, a: &[Expr]| {
-            count(a, 1, 1)?;
-            match at(a, 0)? {
-                Expr::Cell(c) | Expr::Range(c, _) => Ok(Value::Number(f64::from(c.col + 1))),
-                _ => Err(ErrorKind::Value),
-            }
+        |e: &Eval<'_>, a: &[Expr]| {
+            count(a, 0, 1)?;
+            let cell = match a.first() {
+                None | Some(Expr::Omitted) => e.context.here().ok_or(ErrorKind::Reference)?,
+                Some(Expr::Cell(c) | Expr::Range(c, _)) => *c,
+                Some(_) => return Err(ErrorKind::Value),
+            };
+            Ok(Value::Number(f64::from(cell.col + 1)))
         }
     ),
     // Text.
     f!(
         "CHAR",
         "text",
-        "CHAR(código)",
+        "CHAR(code)",
         "The character of a code.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
+            // Of the control characters, those that part lines and columns
+            // of text, which files of other spreadsheets use.
             let c = u32::try_from(int(e, at(a, 0)?)?)
                 .ok()
+                .filter(|c| *c <= 0xffff)
                 .and_then(char::from_u32)
+                .filter(|c| !c.is_control() || matches!(c, '\t' | '\n' | '\r'))
                 .ok_or(ErrorKind::Value)?;
             Ok(Value::Text(c.to_string()))
         }
@@ -1738,7 +1939,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "CODE",
         "text",
-        "CODE(texto)",
+        "CODE(text)",
         "The code of the first character.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1749,22 +1950,19 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "CLEAN",
         "text",
-        "CLEAN(texto)",
+        "CLEAN(text)",
         "The text without the characters that do not print.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
             Ok(Value::Text(
-                text(e, at(a, 0)?)?
-                    .chars()
-                    .filter(|c| !c.is_control())
-                    .collect(),
+                text(e, at(a, 0)?)?.chars().filter(|c| *c >= ' ').collect(),
             ))
         }
     ),
     f!(
         "CONCATENATE",
         "text",
-        "CONCATENATE(texto, ...)",
+        "CONCATENATE(text, ...)",
         "The texts joined.",
         |e: &Eval<'_>, a: &[Expr]| {
             let mut s = String::new();
@@ -1780,7 +1978,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "EXACT",
         "text",
-        "EXACT(texto, texto)",
+        "EXACT(text, text)",
         "Whether two texts are the same, in the same case.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
@@ -1790,118 +1988,90 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "FIND",
         "text",
-        "FIND(procurar, texto, [início])",
+        "FIND(search, text, [start])",
         "Where a text starts in another, in the same case.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 2, 3)?;
-            let (needle, hay) = (text(e, at(a, 0)?)?, text(e, at(a, 1)?)?);
-            spend_matching(
-                e,
-                &Value::Text(needle.clone()),
-                &[&Value::Text(hay.clone())],
-                &[],
-            )?;
-            find(
-                &needle,
-                &hay,
-                if a.len() > 2 { int(e, at(a, 2)?)? } else { 1 },
-                false,
-            )
-        }
+        |e: &Eval<'_>, a: &[Expr]| find(e, a, false)
     ),
     f!(
         "SEARCH",
         "text",
-        "SEARCH(procurar, texto, [início])",
+        "SEARCH(search, text, [start])",
         "Where a text starts in another, in any case.",
-        |e: &Eval<'_>, a: &[Expr]| {
-            count(a, 2, 3)?;
-            let (needle, hay) = (text(e, at(a, 0)?)?, text(e, at(a, 1)?)?);
-            spend_matching(
-                e,
-                &Value::Text(needle.clone()),
-                &[&Value::Text(hay.clone())],
-                &['*', '?'],
-            )?;
-            find(
-                &needle,
-                &hay,
-                if a.len() > 2 { int(e, at(a, 2)?)? } else { 1 },
-                true,
-            )
-        }
+        |e: &Eval<'_>, a: &[Expr]| find(e, a, true)
     ),
     f!(
         "FIXED",
         "text",
-        "FIXED(número, [casas], [sem-separador])",
+        "FIXED(number, [places], [no-separators])",
         "The number as text with some decimal places.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 3)?;
-            let d = if a.len() > 1 {
-                int(e, at(a, 1)?)?.clamp(0, 15) as usize
-            } else {
-                2
-            };
-            let plain = a.len() > 2 && boolean(e, at(a, 2)?)?;
-            let s = format!("{:.*}", d, num(e, at(a, 0)?)?);
-            Ok(Value::Text(if plain { s } else { group_thousands(&s) }))
+            let places = optional(e, a, 1, 2.0)?.clamp(-15.0, 15.0) as i64;
+            let n = round_to(num(e, at(a, 0)?)?, places, f64::round) + 0.0;
+            let s = format!("{:.*}", places.max(0) as usize, n);
+            let (decimal, group) = e.context.marks();
+            let plain = optional(e, a, 2, 0.0)? != 0.0;
+            Ok(Value::Text(with_marks(
+                &s,
+                decimal,
+                (!plain).then_some(group),
+            )))
         }
     ),
     f!(
         "LEFT",
         "text",
-        "LEFT(texto, [quantos])",
+        "LEFT(text, [length])",
         "The first characters of a text.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let n = if a.len() > 1 { int(e, at(a, 1)?)? } else { 1 };
-            let n = usize::try_from(n).map_err(|_| ErrorKind::Value)?;
-            Ok(Value::Text(text(e, at(a, 0)?)?.chars().take(n).collect()))
+            let n = length_of(e, a, 1, 1.0)?;
+            Ok(Value::Text(
+                text(e, at(a, 0)?)?.graphemes(true).take(n).collect(),
+            ))
         }
     ),
     f!(
         "RIGHT",
         "text",
-        "RIGHT(texto, [quantos])",
+        "RIGHT(text, [length])",
         "The last characters of a text.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 2)?;
-            let n = if a.len() > 1 { int(e, at(a, 1)?)? } else { 1 };
-            let n = usize::try_from(n).map_err(|_| ErrorKind::Value)?;
-            let t: Vec<char> = text(e, at(a, 0)?)?.chars().collect();
-            let from = t.len().saturating_sub(n);
-            Ok(Value::Text(t.iter().skip(from).collect()))
+            let n = length_of(e, a, 1, 1.0)?;
+            let t = text(e, at(a, 0)?)?;
+            let from = t.graphemes(true).count().saturating_sub(n);
+            Ok(Value::Text(t.graphemes(true).skip(from).collect()))
         }
     ),
     f!(
         "MID",
         "text",
-        "MID(texto, início, quantos)",
+        "MID(text, start, length)",
         "Some characters from the middle of a text.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 3)?;
             let start = usize::try_from(int(e, at(a, 1)?)? - 1).map_err(|_| ErrorKind::Value)?;
-            let n = usize::try_from(int(e, at(a, 2)?)?).map_err(|_| ErrorKind::Value)?;
-            Ok(Value::Text(
-                text(e, at(a, 0)?)?.chars().skip(start).take(n).collect(),
-            ))
+            let n = length_of(e, a, 2, 0.0)?;
+            let t = text(e, at(a, 0)?)?;
+            Ok(Value::Text(t.graphemes(true).skip(start).take(n).collect()))
         }
     ),
     f!(
         "LEN",
         "text",
-        "LEN(texto)",
+        "LEN(text)",
         "How many characters a text has.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
-            Ok(Value::Number(text(e, at(a, 0)?)?.chars().count() as f64))
+            let t = text(e, at(a, 0)?)?;
+            Ok(Value::Number(t.graphemes(true).count() as f64))
         }
     ),
     f!(
         "LOWER",
         "text",
-        "LOWER(texto)",
+        "LOWER(text)",
         "The text in lower case.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1911,7 +2081,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "UPPER",
         "text",
-        "UPPER(texto)",
+        "UPPER(text)",
         "The text in capitals.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1921,7 +2091,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "PROPER",
         "text",
-        "PROPER(texto)",
+        "PROPER(text)",
         "The text with the first letter of each word in capitals.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -1937,7 +2107,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
                     start = false;
                 } else {
                     out.push(c);
-                    start = true;
+                    start = !matches!(c, '’' | '\'');
                 }
             }
             Ok(Value::Text(out))
@@ -1946,7 +2116,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "REPT",
         "text",
-        "REPT(texto, vezes)",
+        "REPT(text, times)",
         "The text repeated.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 2, 2)?;
@@ -1961,13 +2131,20 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "SUBSTITUTE",
         "text",
-        "SUBSTITUTE(texto, procurar, substituir, [ocorrência])",
+        "SUBSTITUTE(text, search, replacement, [occurrence])",
         "The text with a part replaced.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 3, 4)?;
             let t = text(e, at(a, 0)?)?;
             let old = text(e, at(a, 1)?)?;
             let new = text(e, at(a, 2)?)?;
+            let nth = match a.get(3) {
+                Some(x) => Some(int(e, x)?),
+                None => None,
+            };
+            if let Some(out) = texts::substituted(e, &t, at(a, 1)?, &new, nth) {
+                return out;
+            }
             if old.is_empty() {
                 return Ok(Value::Text(t));
             }
@@ -2002,13 +2179,14 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "TRIM",
         "text",
-        "TRIM(texto)",
+        "TRIM(text)",
         "The text without extra spaces.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
             Ok(Value::Text(
                 text(e, at(a, 0)?)?
-                    .split_whitespace()
+                    .split(' ')
+                    .filter(|word| !word.is_empty())
                     .collect::<Vec<_>>()
                     .join(" "),
             ))
@@ -2017,18 +2195,18 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "VALUE",
         "text",
-        "VALUE(texto)",
+        "VALUE(text)",
         "The number that a text writes.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
-            Ok(Value::Number(Value::Text(text(e, at(a, 0)?)?).to_number()?))
+            Ok(Value::Number(num(e, at(a, 0)?)?))
         }
     ),
     // Trigonometric.
     f!(
         "SIN",
         "trigonometric",
-        "SIN(ângulo)",
+        "SIN(angle)",
         "The sine of an angle in radians.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -2038,7 +2216,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "COS",
         "trigonometric",
-        "COS(ângulo)",
+        "COS(angle)",
         "The cosine of an angle in radians.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -2048,7 +2226,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "TAN",
         "trigonometric",
-        "TAN(ângulo)",
+        "TAN(angle)",
         "The tangent of an angle in radians.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -2058,7 +2236,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "ATAN",
         "trigonometric",
-        "ATAN(número)",
+        "ATAN(number)",
         "The angle of a tangent, in radians.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -2068,7 +2246,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "DEGREES",
         "trigonometric",
-        "DEGREES(radianos)",
+        "DEGREES(radians)",
         "An angle in degrees.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -2078,7 +2256,7 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     f!(
         "RADIANS",
         "trigonometric",
-        "RADIANS(graus)",
+        "RADIANS(degrees)",
         "An angle in radians.",
         |e: &Eval<'_>, a: &[Expr]| {
             count(a, 1, 1)?;
@@ -2087,63 +2265,103 @@ pub static FUNCTIONS: &[FunctionInfo] = &[
     ),
 ];
 
-fn find(needle: &str, hay: &str, start: i64, any_case: bool) -> Result<Value> {
-    let (needle, hay) = if any_case {
-        (needle.to_lowercase(), hay.to_lowercase())
-    } else {
-        (needle.to_owned(), hay.to_owned())
-    };
-    let start = usize::try_from(start - 1).map_err(|_| ErrorKind::Value)?;
-    let chars: Vec<(usize, char)> = hay.char_indices().collect();
-    let byte_start = match chars.get(start) {
-        Some(&(b, _)) => b,
-        None if start == chars.len() => hay.len(),
+/// Where a text, or what a regular expression finds, is in another from a
+/// place on, by characters from 1.
+fn find(e: &Eval<'_>, a: &[Expr], any_case: bool) -> Result<Value> {
+    count(a, 2, 3)?;
+    let hay = text(e, at(a, 1)?)?;
+    let start =
+        usize::try_from(whole(optional(e, a, 2, 1.0)?)? - 1).map_err(|_| ErrorKind::Value)?;
+    let starts = || hay.grapheme_indices(true).map(|(i, _)| i);
+    let from = match starts().nth(start) {
+        Some(i) => i,
+        None if start == starts().count() => hay.len(),
         None => return Err(ErrorKind::Value),
     };
-    let found = if any_case && (needle.contains('*') || needle.contains('?')) {
-        // The text matches from where the first part of the pattern first
-        // does, if the other parts follow it; from no later place
-        // otherwise, which leaves them less text.
-        let pattern: Vec<char> = needle.chars().collect();
-        let text: Vec<char> = chars.iter().map(|c| c.1).collect();
-        let parts: Vec<&[char]> = pattern.split(|c| *c == '*').collect();
-        let (first, rest) = parts.split_first().ok_or(ErrorKind::Value)?;
-        find_part(first, &text, start)
-            .filter(|&i| i < text.len() && parts_in_order(rest, &text, i + first.len()).is_some())
-    } else {
-        hay[byte_start..]
-            .find(&needle)
-            .map(|b| hay[..byte_start + b].chars().count())
+    let place = match matching::expression(e, at(a, 0)?) {
+        Some(expression) => {
+            let found = expression?.captures(e, &hay)?;
+            let mut places = found.iter().filter_map(|c| Some(c.get(0)?.start()));
+            places.find(|i| *i >= from)
+        }
+        None => {
+            let needle = text(e, at(a, 0)?)?;
+            let wild = any_case && needle.contains(['*', '?', '~']);
+            let (n, h) = (needle.len() as u64 + 1, hay.len() as u64 + 1);
+            if !e.context.spend(if wild { n * h } else { n + h }) {
+                return Err(ErrorKind::Value);
+            }
+            match (any_case, wild) {
+                (false, _) => hay
+                    .get(from..)
+                    .and_then(|h| h.find(&needle))
+                    .map(|i| i + from),
+                (_, false) => found_in_any_case(&needle, &hay, from),
+                _ => found_like(&needle, &hay, from),
+            }
+        }
     };
-    found
-        .map(|i| Value::Number((i + 1) as f64))
-        .ok_or(ErrorKind::Value)
+    let place = place.ok_or(ErrorKind::Value)?;
+    Ok(Value::Number(
+        starts().filter(|i| *i <= place).count().max(1) as f64,
+    ))
 }
 
-/// A number written with commas between the thousands.
-fn group_thousands(s: &str) -> String {
+/// Where a text is in another from a byte on, in any case.
+fn found_in_any_case(needle: &str, hay: &str, from: usize) -> Option<usize> {
+    let needle: String = needle.chars().map(matching::folded).collect();
+    let rest = hay.get(from..)?;
+    let folded: String = rest.chars().map(matching::folded).collect();
+    // Each character is one here too, though perhaps of another length.
+    let before = folded.get(..folded.find(&needle)?)?.chars().count();
+    let place = rest
+        .char_indices()
+        .nth(before)
+        .map_or(rest.len(), |(i, _)| i);
+    Some(from + place)
+}
+
+/// Where a pattern matches in a text from a byte on.
+fn found_like(pattern: &str, hay: &str, from: usize) -> Option<usize> {
+    let rest = hay.get(from..)?;
+    let chars: Vec<(usize, char)> = rest.char_indices().collect();
+    let text: Vec<char> = chars.iter().map(|(_, c)| matching::folded(*c)).collect();
+    // The text matches from where the first part of the pattern first
+    // does, if the other parts follow it; from no later place otherwise,
+    // which leaves them less text.
+    let pattern = Pattern::new(pattern);
+    let mut parts = pattern.0.split(|c| *c == ANY);
+    let first = parts.next()?;
+    let rest: Vec<&[char]> = parts.collect();
+    let i = find_part(first, &text, 0)?;
+    parts_in_order(&rest, &text, i + first.len())?;
+    chars.get(i).map(|(place, _)| from + place)
+}
+
+/// A number written with a point, with the marks of the document, and
+/// with none between the thousands when no mark is given.
+fn with_marks(s: &str, decimal: char, group: Option<char>) -> String {
     let (sign, rest) = s.strip_prefix('-').map_or(("", s), |r| ("-", r));
-    let (whole, frac) = rest
-        .split_once('.')
-        .map_or((rest, None), |(w, f)| (w, Some(f)));
-    let mut out = String::new();
+    let (whole, fraction) = rest.split_once('.').unwrap_or((rest, ""));
+    let mut out = sign.to_owned();
     for (i, c) in whole.chars().enumerate() {
         if i > 0 && (whole.len() - i) % 3 == 0 {
-            out.push(',');
+            out.extend(group);
         }
         out.push(c);
     }
-    let mut s = format!("{sign}{out}");
-    if let Some(f) = frac {
-        s.push('.');
-        s.push_str(f);
+    if !fraction.is_empty() {
+        out.push(decimal);
+        out.push_str(fraction);
     }
-    s
+    out
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::eval::tests::{Sheet, run};
+    use std::cell::Cell;
+
+    use crate::eval::tests::{Limited, Sheet, run};
     use crate::parse::CellRef;
     use crate::value::{ErrorKind, Value};
 
@@ -2156,6 +2374,35 @@ mod tests {
         s.set("B2", Value::Text("banana".into()));
         s.set("B3", Value::Text("Maçã".into()));
         s
+    }
+
+    /// Each list of up to three numbers at the ends of what a function
+    /// takes: one that never ends holds this test.
+    #[test]
+    fn t106_every_function_ends_with_any_three_numbers() {
+        let numbers = ["0", "1", "-1", "0.5", "3", "1E+16", "1E+300", "1.7E+308"];
+        for f in crate::FUNCTIONS.iter() {
+            for list in 0..numbers.len().pow(3) {
+                let digits = [list / 64, list / 8 % 8, list % 8];
+                let list = digits.map(|i| numbers[i]);
+                for size in 1..=3 {
+                    let text = format!("={}({})", f.name, list[..size].join(","));
+                    let formula = crate::Formula::parse(&text).unwrap();
+                    crate::evaluate(&formula, &Limited(Cell::new(1 << 20)));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn t106_a_binomial_of_too_many_trials_ends() {
+        // Past 2^53 the numbers are more than 1 apart: a search that
+        // steps by 1 stood still, and a file could stop the app.
+        let s = sheet();
+        for trials in ["1E+16", "1E+300", "1.7E+308"] {
+            let formula = format!("=CRITBINOM({trials},1,0.5)");
+            assert_eq!(run(&s, &formula), Value::Number(trials.parse().unwrap()));
+        }
     }
 
     #[test]

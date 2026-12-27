@@ -115,7 +115,7 @@ mod tests {
         t.type_text(1, 2, "2,5", &pt);
         t.type_text(2, 1, "=B2*2", &pt);
         t.type_text(2, 2, "Sul", &pt);
-        let values = t.values(0.0);
+        let values = t.values(0.0, &crate::Locale::en_us());
         let text = t.area_text(Area::between((1, 1), (2, 2)), &values, &pt);
         // The formula goes as its value, the number in the locale.
         assert_eq!(text, "10\t2,5\n20\tSul\n");
@@ -194,7 +194,7 @@ mod tests {
         from.type_text(2, 0, "Sul", &pt);
         from.type_text(2, 1, "7", &pt);
         let area = Area::between((1, 0), (2, 1));
-        let text = from.area_text(area, &from.values(0.0), &pt);
+        let text = from.area_text(area, &from.values(0.0, &crate::Locale::en_us()), &pt);
         let mut to: Table<String> = Table::new(3, 2);
         to.paste_text((1, 0), &text, &pt);
         for (r, c) in area.cells() {

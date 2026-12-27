@@ -407,7 +407,7 @@ mod tests {
             other => panic!("{other:?}"),
         };
         assert_eq!(operand(&t, 5, 1), Operand::Cell(CellRef::new(0, 1)));
-        let v = t.values(0.0);
+        let v = t.values(0.0, &crate::Locale::en_us());
         assert_eq!(t.rule_style(&v, 5, 1).bold, Some(true));
         // Copied down a row, a relative reference moves with it.
         t.fill(crate::Area::cell(5, 1), crate::FillDirection::Up, 1);
@@ -415,7 +415,7 @@ mod tests {
         // Deleted with its row, the rule no longer applies.
         t.delete_rows(1, 1).unwrap();
         assert_eq!(operand(&t, 4, 1), Operand::Deleted);
-        let v = t.values(0.0);
+        let v = t.values(0.0, &crate::Locale::en_us());
         assert_eq!(t.rule_style(&v, 4, 1).bold, None);
         // Rows and columns added in the middle copy the rules relatively,
         // from where their references were (B-053).

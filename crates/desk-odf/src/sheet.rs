@@ -515,6 +515,14 @@ pub(crate) fn write_spreadsheet(
     flow: &dyn Fn(&mut crate::xml::Writer, &[crate::text::Paragraph]),
 ) {
     w.start("office:spreadsheet");
+    // How the formulas of Desk compare: texts in any case, and `*` and `?`
+    // in the conditions. LibreOffice compares in another way without this.
+    w.start("table:calculation-settings")
+        .attr("table:case-sensitive", "false")
+        .attr("table:search-criteria-must-apply-to-whole-cell", "true")
+        .attr("table:use-regular-expressions", "false")
+        .attr("table:use-wildcards", "true");
+    w.end();
     for sheet in sheets {
         // ODF has a sheet hold one column and one row at least.
         let mut grid = std::borrow::Cow::Borrowed(&sheet.grid);

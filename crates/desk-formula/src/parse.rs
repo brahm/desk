@@ -196,6 +196,8 @@ impl BinaryOp {
 /// A part of a formula.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Expr {
+    /// An argument left out between commas, as in `DURATION(,,12)`.
+    Omitted,
     /// A number.
     Number(f64),
     /// Text, written between double quotes.
@@ -469,6 +471,7 @@ impl fmt::Display for ExprDisplay<'_> {
         match self.0 {
             Expr::Number(n) => f.write_str(&formula_number(*n)),
             Expr::Text(t) => write!(f, "\"{}\"", t.replace('"', "\"\"")),
+            Expr::Omitted => Ok(()),
             Expr::Bool(b) => f.write_str(if *b { "TRUE" } else { "FALSE" }),
             Expr::Error(e) => f.write_str(e.code()),
             Expr::Cell(c) => write!(f, "{c}"),
@@ -848,7 +851,10 @@ impl Parser<'_> {
                         self.pos += 1;
                     } else {
                         loop {
-                            args.push(self.expr(0)?);
+                            args.push(match self.peek() {
+                                Some(Token::Comma | Token::Close) => Expr::Omitted,
+                                _ => self.expr(0)?,
+                            });
                             match self.peek() {
                                 Some(Token::Comma) => self.pos += 1,
                                 Some(Token::Close) => {
@@ -1039,6 +1045,9 @@ mod tests {
         impl crate::Context for Cells {
             fn cell(&self, _: CellRef) -> &crate::Value {
                 &crate::Value::Number(1.0)
+            }
+            fn random(&self) -> f64 {
+                0.5
             }
             fn header(&self, _: &str) -> Option<(CellRef, CellRef)> {
                 None

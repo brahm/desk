@@ -147,8 +147,15 @@ impl<T: CellText> Table<T> {
     /// Sorts the body rows of an area by the values of a column, in the
     /// order of TAB-15; `rows` none sorts the whole body. Header and
     /// footer rows stay. Formulas are sorted by their values at `now`, in
-    /// days from 30 December 1899, for TODAY and NOW.
-    pub fn sort(&mut self, col: u32, ascending: bool, rows: Option<(u32, u32)>, now: f64) {
+    /// days from 30 December 1899, for TODAY and NOW, and in a locale.
+    pub fn sort(
+        &mut self,
+        col: u32,
+        ascending: bool,
+        rows: Option<(u32, u32)>,
+        now: f64,
+        locale: &crate::Locale,
+    ) {
         if col >= self.cols() {
             return;
         }
@@ -158,7 +165,7 @@ impl<T: CellText> Table<T> {
         if end <= start + 1 {
             return;
         }
-        let values = self.values(now);
+        let values = self.values(now, locale);
         let mut order: Vec<u32> = (start..end).collect();
         order.sort_by(|a, b| {
             let (x, y) = (values.get(*a, col), values.get(*b, col));
@@ -551,7 +558,7 @@ impl<T: CellText> Table<T> {
     /// between cells and a line between rows (TAB-05), with formulas as
     /// their values at `now`.
     pub fn to_text(&self, locale: &crate::Locale, now: f64) -> String {
-        let values = self.values(now);
+        let values = self.values(now, locale);
         let mut lines = Vec::new();
         for r in 0..self.rows() {
             let row: Vec<String> = (0..self.cols())
@@ -685,9 +692,9 @@ mod tests {
     fn tab_15_sort_puts_numbers_text_booleans_then_empty() {
         let mut t = table(&[&["Nome"], &["b"], &[""], &["TRUE"], &["10"], &["a"], &["2"]]);
         t.set_header_rows(1).unwrap();
-        t.sort(0, true, None, 0.0);
+        t.sort(0, true, None, 0.0, &Locale::en_us());
         assert_eq!(texts(&t, 0), ["Nome", "2", "10", "a", "b", "TRUE", ""]);
-        t.sort(0, false, None, 0.0);
+        t.sort(0, false, None, 0.0, &Locale::en_us());
         assert_eq!(texts(&t, 0), ["Nome", "TRUE", "b", "a", "10", "2", ""]);
     }
 
@@ -696,7 +703,7 @@ mod tests {
         let mut t = table(&[&["Dia"], &["=TODAY()"], &["1000"]]);
         t.set_header_rows(1).unwrap();
         // On day 45,000 TODAY is larger than 1,000, not 0.
-        t.sort(0, true, None, 45_000.0);
+        t.sort(0, true, None, 45_000.0, &Locale::en_us());
         assert_eq!(texts(&t, 0), ["Dia", "1000", "=TODAY()"]);
     }
 

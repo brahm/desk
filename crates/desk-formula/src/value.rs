@@ -87,6 +87,109 @@ pub(crate) fn number(text: &str) -> Option<f64> {
     text.trim().parse().ok().filter(|n: &f64| n.is_finite())
 }
 
+/// What some numbers are, which the result of a function of them is too:
+/// the largest of some dates is a date.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum Kind {
+    /// There are none yet.
+    #[default]
+    None,
+    /// Numbers.
+    Number,
+    /// Dates.
+    Date,
+    /// Durations.
+    Duration,
+    /// Some of one and some of another, which no function takes.
+    Mixed,
+}
+
+impl Kind {
+    /// What a value is; none for one that is no number.
+    pub(crate) fn of(value: &Value) -> Option<Self> {
+        match value {
+            Value::Number(_) => Some(Self::Number),
+            Value::Date(_) => Some(Self::Date),
+            Value::Duration(_) => Some(Self::Duration),
+            _ => None,
+        }
+    }
+
+    /// What they are with some more.
+    pub(crate) fn with(self, other: Self) -> Self {
+        match (self, other) {
+            (Self::None, kind) | (kind, Self::None) => kind,
+            (a, b) if a == b => a,
+            _ => Self::Mixed,
+        }
+    }
+
+    /// A number of the same kind.
+    pub(crate) fn value(self, n: f64) -> Value {
+        match self {
+            Self::None | Self::Number => Value::Number(n),
+            Self::Date => Value::Date(n),
+            Self::Duration => Value::Duration(n),
+            Self::Mixed => Value::Error(ErrorKind::Value),
+        }
+    }
+
+    /// How far one is from another: a duration between dates.
+    pub(crate) fn length(self, n: f64) -> Value {
+        match self {
+            Self::Date => Value::Duration(n),
+            kind => kind.value(n),
+        }
+    }
+}
+
+/// The length in days that a text reads as: `2w 3d 4h 5m 6s 7ms`, or
+/// numbers parted by colons, as `10:0:13:00:05.500`, from weeks down to
+/// seconds.
+pub fn read_duration(text: &str) -> Option<f64> {
+    const UNITS: [(&str, f64); 6] = [
+        ("ms", 86_400_000.0),
+        ("w", 1.0 / 7.0),
+        ("d", 1.0),
+        ("h", 24.0),
+        ("m", 1_440.0),
+        ("s", 86_400.0),
+    ];
+    let text = text.trim();
+    let (sign, text) = match text.strip_prefix(['-', '−']) {
+        Some(rest) => (-1.0, rest),
+        None => (1.0, text),
+    };
+    let is_number = |c: char| c.is_ascii_digit() || c == '.';
+    if text.contains(':') {
+        let parts: Vec<&str> = text.split(':').collect();
+        // The last is of seconds, and those before of larger units.
+        let units = [86_400.0, 1_440.0, 24.0, 1.0, 1.0 / 7.0];
+        if parts.len() > units.len() {
+            return None;
+        }
+        let mut days = 0.0;
+        for (part, in_a_day) in parts.iter().rev().zip(units) {
+            if !part.chars().all(is_number) {
+                return None;
+            }
+            days += number(part)? / in_a_day;
+        }
+        return Some(sign * days);
+    }
+    let mut rest = text;
+    let mut days = 0.0;
+    while !rest.is_empty() {
+        let end = rest.find(|c| !is_number(c))?;
+        let (amount, unit) = rest.split_at_checked(end)?;
+        let unit = unit.trim_start();
+        let (name, in_a_day) = UNITS.iter().find(|(name, _)| unit.starts_with(name))?;
+        days += number(amount)? / in_a_day;
+        rest = unit.strip_prefix(name)?.trim_start();
+    }
+    (!text.is_empty()).then_some(sign * days)
+}
+
 impl Value {
     /// The value as a number, as arithmetic takes it: empty is 0, true is
     /// 1, and text that reads as a number is that number.

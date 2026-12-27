@@ -1568,9 +1568,55 @@ fn this_year() -> i32 {
     date_from_days(crate::now().floor() as i64).0
 }
 
-/// A date or a time typed with slashes, hyphens or colons, in days from
-/// 30 December 1899.
+/// The day of a date typed with the name of its month, in the language of
+/// the document or in English: `Apr 6, 1988`, `6 de abril de 1988`.
+fn parse_named_date(text: &str, locale: &Locale) -> Option<f64> {
+    let words = text.split([' ', ',', '.', '\u{a0}']);
+    let words = words.filter(|w| !w.is_empty() && !matches!(*w, "de" | "do" | "del"));
+    let words: Vec<&str> = words.take(4).collect();
+    let [a, b, year] = words[..] else {
+        return None;
+    };
+    let english = Locale::en_us();
+    let is_month = |word: &str| {
+        let word = word.to_lowercase();
+        let words = [locale.words, english.words];
+        let names = words.iter().flat_map(|w| [&w.months, &w.months_of]);
+        names.into_iter().find_map(|months| {
+            months.iter().position(|month| {
+                let month = month.to_lowercase();
+                month == word || (word.chars().count() >= 3 && month.starts_with(&word))
+            })
+        })
+    };
+    let (month, day) = is_month(a).map_or_else(|| Some((is_month(b)?, a)), |m| Some((m, b)))?;
+    let digits = |s: &str, most: usize| {
+        let all = !s.is_empty() && s.len() <= most && s.bytes().all(|c| c.is_ascii_digit());
+        all.then(|| s.parse::<i32>().ok()).flatten()
+    };
+    let (day, year) = (
+        digits(day, 2)?,
+        digits(year, 4).filter(|_| year.len() == 4)?,
+    );
+    let days = days_from_date(year, month as i32 + 1, day);
+    // A day past the end of the month is no date.
+    (date_from_days(days).2 as i32 == day).then_some(days as f64)
+}
+
+/// A date or a time typed with slashes, hyphens or colons, or with the
+/// name of the month, in days from 30 December 1899.
 pub fn parse_date(text: &str, locale: &Locale) -> Option<f64> {
+    if text.contains(char::is_alphabetic) {
+        // The time is what follows the last space before its colon.
+        let time = text.find(':').and_then(|i| text[..i].rfind(' '));
+        let (date, time) = time.map_or((text, None), |i| (&text[..i], Some(&text[i + 1..])));
+        if let Some(day) = parse_named_date(date, locale) {
+            return match time {
+                Some(time) => Some(day + parse_date(time, locale)?),
+                None => Some(day),
+            };
+        }
+    }
     let (date, time) = match text.split_once(' ') {
         Some((d, t)) if t.contains(':') => (Some(d), Some(t)),
         _ if text.contains(':') && !text.contains(['/', '-']) => (None, Some(text)),

@@ -269,7 +269,7 @@ fn iop_15_formulas_that_name_headers_keep_the_names_and_compute() {
         table.cell(3, 2).content,
         Content::Formula("=SUM('fev')".into())
     );
-    let values = table.values(0.0);
+    let values = table.values(0.0, &desk_table::Locale::en_us());
     assert_eq!(values.get(3, 1), &desk_table::Value::Number(17.0));
     assert_eq!(values.get(3, 2), &desk_table::Value::Number(21.5));
 }

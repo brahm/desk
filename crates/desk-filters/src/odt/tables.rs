@@ -213,7 +213,7 @@ pub(crate) fn export_table(
     styles: &mut dyn TableStyles,
     document: &Document,
 ) -> odf::Table {
-    let values = table.values(desk_table::now());
+    let values = table.values(desk_table::now(), locale);
     // The comments of the cells are their annotations; the identifiers
     // the cells keep are those of this document only.
     // So are those of the objects in the cells, which are written in the

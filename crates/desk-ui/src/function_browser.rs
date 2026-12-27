@@ -12,9 +12,11 @@ use desk_model::table::{FUNCTIONS, FunctionInfo};
 use crate::i18n::{n_, tr};
 
 /// The categories, by their keys, in the order of iWork.
-const CATEGORIES: [(&str, &str); 9] = [
+const CATEGORIES: [(&str, &str); 11] = [
     ("", n_("All")),
     ("date", n_("Date and Time")),
+    ("duration", n_("Duration")),
+    ("engineering", n_("Engineering")),
     ("financial", n_("Financial")),
     ("logical", n_("Logical and Information")),
     ("lookup", n_("Reference")),
@@ -77,6 +79,7 @@ pub fn open(parent: Option<&gtk::Window>, insert: impl Fn(&str) + 'static) {
             let text = search.text().to_lowercase();
             let mut shown: Vec<&FunctionInfo> = FUNCTIONS
                 .iter()
+                .copied()
                 .filter(|f| matches(f, key, &text))
                 .collect();
             shown.sort_by_key(|f| f.name);
@@ -175,7 +178,7 @@ mod tests {
 
     #[test]
     fn tab_32_iop_05_every_function_is_in_a_category_of_the_browser() {
-        for f in FUNCTIONS {
+        for f in FUNCTIONS.iter() {
             assert!(
                 CATEGORIES
                     .iter()

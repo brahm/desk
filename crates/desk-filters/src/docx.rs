@@ -1503,7 +1503,7 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
     };
     let t = t.clone();
     let locale = document.locale();
-    let values = t.values(desk_table::now());
+    let values = t.values(desk_table::now(), &locale);
     let thousandths = |v: u32| (v / 50).max(1);
     let border = |b: Option<desk_table::Border>| {
         b.map(|b| w::Border {
