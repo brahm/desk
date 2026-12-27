@@ -790,7 +790,7 @@ NS-0734	Formula editor	With a reference token selected the bar shows its values,
 NS-0735	Formula editor	The names of the functions are typed in the language of the interface (SOMA for SUM)	-	In	NFOR-16 NGNM-09 T106	mapped	C4	-	planned	rule	-	Desk has to decide the language of the function names with the translations (T106)
 NS-0736	Formula editor	Numbers has no formula bar: the formula is edited in the editor over the cell	-	In	NINT-10 NFOR-06 T004	mapped	T2	The formula bar under the header bar, with the cell in focus, the Function button and the content	by decision	rule	-	NINT-10 and NFOR-06 keep the formula bar of Numbers '09 (D-002)
 NS-0737	Formula editor	Edit > Edit Cell as Formula (Ctrl-=) opens the editor with the content of the cell	Ctrl-=	In	NFOR-05 T103	mapped	C4	-	planned	rule	-	The formula bar of Desk Tables is there and inactive: the cells take no content yet
-NS-0738	Formula editor	A formula that returns an array spills over the cells beside it	-	In	NXVI-45 T107	added	C4	-	planned	rule	-	From the guide of formulas and functions
+NS-0738	Formula editor	A formula that returns an array spills over the cells beside it	-	In	NXVI-45 T107	added	C4	crates/desk-table/src/eval.rs, in the test t107_an_array_fills_the_cells_beside_its_formula	same	test	-	From the guide of formulas and functions; not read in Numbers (D-203)
 NS-0739	Functions sidebar	The Format sidebar becomes Functions while the editor is open	-	In	NFOR-07 NINT-11 T010 T104	differs	C4	-	planned	rule	B-141	NFOR-07 is a window of its own; in 16.0 it is the sidebar
 NS-0740	Functions sidebar	Search field	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
 NS-0741	Functions sidebar	The column of categories: All, Recent; Date and Time, Duration, Engineering, Financial, Logical and Information, Numeric, Reference, Statistical, Text, Trigonometric	-	In	NFOR-07 NINT-11 T010 T104	mapped	C4	-	planned	rule	-	Insert > Function > More Functions… is there and inactive
@@ -905,8 +905,8 @@ NS-0849	Functions: Financial	YIELD	-	In	NFOR-16 T106	mapped	C4	desk-formula, che
 NS-0850	Functions: Financial	YIELDDISC	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0851	Functions: Financial	YIELDMAT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0852	Functions: Logical and information	AND	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0853	Functions: Logical and information	BYCOL	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0854	Functions: Logical and information	BYROW	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0853	Functions: Logical and information	BYCOL	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0854	Functions: Logical and information	BYROW	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0855	Functions: Logical and information	FALSE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0856	Functions: Logical and information	IF	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0857	Functions: Logical and information	IFERROR	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -918,17 +918,17 @@ NS-0862	Functions: Logical and information	ISEVEN	-	In	NFOR-16 T106	mapped	C4	de
 NS-0863	Functions: Logical and information	ISNUMBER	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0864	Functions: Logical and information	ISNUMBERORDATE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0865	Functions: Logical and information	ISODD	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0866	Functions: Logical and information	ISOMITTED	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0866	Functions: Logical and information	ISOMITTED	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0867	Functions: Logical and information	ISTEXT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0868	Functions: Logical and information	LAMBDA	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0869	Functions: Logical and information	LAMBDA.APPLY	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0870	Functions: Logical and information	LET	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0871	Functions: Logical and information	MAKEARRAY	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0872	Functions: Logical and information	MAP	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0868	Functions: Logical and information	LAMBDA	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0869	Functions: Logical and information	LAMBDA.APPLY	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0870	Functions: Logical and information	LET	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0871	Functions: Logical and information	MAKEARRAY	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0872	Functions: Logical and information	MAP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0873	Functions: Logical and information	NOT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0874	Functions: Logical and information	OR	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0875	Functions: Logical and information	REDUCE	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0876	Functions: Logical and information	SCAN	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0875	Functions: Logical and information	REDUCE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0876	Functions: Logical and information	SCAN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0877	Functions: Logical and information	SWITCH	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0878	Functions: Logical and information	TRUE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0879	Functions: Logical and information	XOR	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -948,12 +948,12 @@ NS-0892	Functions: Numeric	LN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked 
 NS-0893	Functions: Numeric	LOG	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0894	Functions: Numeric	LOG10	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0895	Functions: Numeric	MDETERM	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0896	Functions: Numeric	MINVERSE	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0897	Functions: Numeric	MMULT	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0896	Functions: Numeric	MINVERSE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0897	Functions: Numeric	MMULT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0898	Functions: Numeric	MOD	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0899	Functions: Numeric	MROUND	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0900	Functions: Numeric	MULTINOMIAL	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0901	Functions: Numeric	MUNIT	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0901	Functions: Numeric	MUNIT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0902	Functions: Numeric	ODD	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0903	Functions: Numeric	PI	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0904	Functions: Numeric	POLYNOMIAL	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -961,13 +961,13 @@ NS-0905	Functions: Numeric	POWER	-	In	NFOR-16 T106	mapped	C4	desk-formula, check
 NS-0906	Functions: Numeric	PRODUCT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0907	Functions: Numeric	QUOTIENT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0908	Functions: Numeric	RAND	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0909	Functions: Numeric	RANDARRAY	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0909	Functions: Numeric	RANDARRAY	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0910	Functions: Numeric	RANDBETWEEN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0911	Functions: Numeric	ROMAN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0912	Functions: Numeric	ROUND	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0913	Functions: Numeric	ROUNDDOWN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0914	Functions: Numeric	ROUNDUP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0915	Functions: Numeric	SEQUENCE	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0915	Functions: Numeric	SEQUENCE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0916	Functions: Numeric	SERIESSUM	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0917	Functions: Numeric	SIGN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0918	Functions: Numeric	SQRT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -982,44 +982,44 @@ NS-0926	Functions: Numeric	SUMX2MY2	-	In	NFOR-16 T106	mapped	C4	desk-formula, ch
 NS-0927	Functions: Numeric	SUMX2PY2	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0928	Functions: Numeric	SUMXMY2	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0929	Functions: Numeric	TRUNC	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0930	Functions: Reference	ADDRESS	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0931	Functions: Reference	AREAS	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0930	Functions: Reference	ADDRESS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0931	Functions: Reference	AREAS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0932	Functions: Reference	CHOOSE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0933	Functions: Reference	CHOOSECOLS	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0934	Functions: Reference	CHOOSEROWS	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0933	Functions: Reference	CHOOSECOLS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0934	Functions: Reference	CHOOSEROWS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0935	Functions: Reference	COLUMN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0936	Functions: Reference	COLUMNS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0937	Functions: Reference	DROP	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0938	Functions: Reference	EXPAND	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0939	Functions: Reference	FILTER	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0940	Functions: Reference	FORMULATEXT	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0941	Functions: Reference	GETPIVOTDATA	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0937	Functions: Reference	DROP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0938	Functions: Reference	EXPAND	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0939	Functions: Reference	FILTER	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0940	Functions: Reference	FORMULATEXT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0941	Functions: Reference	GETPIVOTDATA	-	In	NFOR-16 T106	mapped	T3	-	planned	rule	B-337	-
 NS-0942	Functions: Reference	HLOOKUP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0943	Functions: Reference	HSTACK	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0944	Functions: Reference	HYPERLINK	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0945	Functions: Reference	INDEX	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0946	Functions: Reference	INDIRECT	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0947	Functions: Reference	INTERSECT.RANGES	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0948	Functions: Reference	LOOKUP	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0943	Functions: Reference	HSTACK	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0944	Functions: Reference	HYPERLINK	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0945	Functions: Reference	INDEX	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0946	Functions: Reference	INDIRECT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0947	Functions: Reference	INTERSECT.RANGES	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0948	Functions: Reference	LOOKUP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0949	Functions: Reference	MATCH	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0950	Functions: Reference	OFFSET	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0951	Functions: Reference	REFERENCE.NAME	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0950	Functions: Reference	OFFSET	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0951	Functions: Reference	REFERENCE.NAME	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	differs	test	B-336	Without the name of the sheet, which comes with the references between tables
 NS-0952	Functions: Reference	ROW	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0953	Functions: Reference	ROWS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0954	Functions: Reference	SORT	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0955	Functions: Reference	SORTBY	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0956	Functions: Reference	TAKE	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0957	Functions: Reference	TOCOL	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0958	Functions: Reference	TOROW	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0959	Functions: Reference	TRANSPOSE	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0960	Functions: Reference	UNION.RANGES	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0961	Functions: Reference	UNIQUE	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0954	Functions: Reference	SORT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0955	Functions: Reference	SORTBY	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0956	Functions: Reference	TAKE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0957	Functions: Reference	TOCOL	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0958	Functions: Reference	TOROW	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0959	Functions: Reference	TRANSPOSE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0960	Functions: Reference	UNION.RANGES	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0961	Functions: Reference	UNIQUE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0962	Functions: Reference	VLOOKUP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0963	Functions: Reference	VSTACK	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0964	Functions: Reference	WRAPCOLS	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0965	Functions: Reference	WRAPROWS	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0966	Functions: Reference	XLOOKUP	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
-NS-0967	Functions: Reference	XMATCH	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0963	Functions: Reference	VSTACK	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0964	Functions: Reference	WRAPCOLS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0965	Functions: Reference	WRAPROWS	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0966	Functions: Reference	XLOOKUP	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
+NS-0967	Functions: Reference	XMATCH	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0968	Functions: Statistical	AVEDEV	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0969	Functions: Statistical	AVERAGE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0970	Functions: Statistical	AVERAGEA	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -1047,7 +1047,7 @@ NS-0991	Functions: Statistical	FISHER	-	In	NFOR-16 T106	mapped	C4	desk-formula, 
 NS-0992	Functions: Statistical	FISHERINV	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0993	Functions: Statistical	FINV	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0994	Functions: Statistical	FORECAST	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-0995	Functions: Statistical	FREQUENCY	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-0995	Functions: Statistical	FREQUENCY	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-0996	Functions: Statistical	GAMMA	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0997	Functions: Statistical	GAMMADIST	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-0998	Functions: Statistical	GAMMAINV	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -1056,7 +1056,7 @@ NS-1000	Functions: Statistical	GEOMEAN	-	In	NFOR-16 T106	mapped	C4	desk-formula,
 NS-1001	Functions: Statistical	HARMEAN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1002	Functions: Statistical	INTERCEPT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1003	Functions: Statistical	LARGE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-1004	Functions: Statistical	LINEST	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-1004	Functions: Statistical	LINEST	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-1005	Functions: Statistical	LOGINV	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1006	Functions: Statistical	LOGNORMDIST	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1007	Functions: Statistical	MAX	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
@@ -1128,7 +1128,7 @@ NS-1072	Functions: Text	TEXTAFTER	-	In	NFOR-16 T106	mapped	C4	desk-formula, chec
 NS-1073	Functions: Text	TEXTBEFORE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1074	Functions: Text	TEXTBETWEEN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1075	Functions: Text	TEXTJOIN	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
-NS-1076	Functions: Text	TEXTSPLIT	-	In	NFOR-16 T106	mapped	C4	-	planned	rule	-	-
+NS-1076	Functions: Text	TEXTSPLIT	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/arrays.rs	same	test	-	-
 NS-1077	Functions: Text	TRIM	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1078	Functions: Text	UPPER	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-
 NS-1079	Functions: Text	VALUE	-	In	NFOR-16 T106	mapped	C4	desk-formula, checked by crates/desk-table/tests/functions.rs	same	test	-	-

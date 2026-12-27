@@ -1581,7 +1581,9 @@ fn table(exporter: &mut Exporter, id: NodeId) -> Option<w::Table> {
                 }
                 (desk_table::HAlign::Justify, _) => Some(w::Justification::Both),
             };
-            let link = cell.linked().and_then(|link| exporter.link_target(link));
+            let link = t
+                .link(&values, r, c)
+                .and_then(|link| exporter.link_target(link));
             let mut content: Vec<w::Block> = shown
                 .text
                 .split('\n')

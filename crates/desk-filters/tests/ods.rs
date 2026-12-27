@@ -357,6 +357,123 @@ fn b_266_the_formulas_of_a_second_table_read_its_own_cells() {
     }
 }
 
+/// The first table of the first sheet.
+fn first_table(document: &Document) -> desk_model::Table {
+    let sheet = document.sheets().unwrap()[0].id;
+    match &document.sheet_objects(sheet)[0].kind {
+        ObjectKind::Table(table) => desk_model::Table::clone(table),
+        _ => unreachable!(),
+    }
+}
+
+/// The columns and the rows that a formula fills in a file.
+type Matrix = Option<(u32, u32)>;
+
+#[test]
+fn t107_arrays_fill_their_cells_in_a_file_too() {
+    let mut document = spreadsheet();
+    let sheet = document.sheets().unwrap()[0].id;
+    let mut object = document.sheet_objects(sheet)[0].clone();
+    let mut table = first_table(&document);
+    let locale = Locale::en_us();
+    // Each formula, the columns and rows it fills, and its first value.
+    let formulas: [(u32, u32, &str, Matrix, &str); 10] = [
+        (5, 0, "=B2:B3*2", Some((1, 2)), "25"),
+        (5, 2, "=TRANSPOSE(B2:B3)", Some((2, 1)), "12.5"),
+        (6, 2, "=SUM(B2:B3*{1;10})", Some((1, 1)), "82.5"),
+        (7, 2, "=MMULT({1,2;3,4},{1,0;0,1})", Some((2, 2)), "1"),
+        (7, 4, "=@A6:A9", None, ""),
+        (6, 4, "=@A6:A9*2", None, "28"),
+        (
+            9,
+            0,
+            "=HYPERLINK(\"https://example.com/a\",\"A\")",
+            None,
+            "A",
+        ),
+        (10, 0, "=SUM(B2:B3)", None, "19.5"),
+        // No room beside it.
+        (4, 2, "=B2:B4", Some((1, 1)), "#SPILL!"),
+        (11, 0, "=FORMULATEXT(B4)", None, "=SUM(B2:B3)"),
+    ];
+    for (row, col, formula, ..) in formulas {
+        table.type_text(row, col, formula, &locale);
+    }
+    let shown = |table: &desk_model::Table| -> Vec<String> {
+        let values = table.values(0.0, &locale);
+        let cells = (0..12).flat_map(|r| (0..5).map(move |c| (r, c)));
+        cells
+            .map(|(r, c)| table.shown(&values, r, c, &locale).text)
+            .collect()
+    };
+    let before = shown(&table);
+    object.kind = ObjectKind::Table(Arc::new(table));
+    document
+        .apply(desk_model::Op::ReplaceObject { object })
+        .unwrap();
+    let bytes = write_ods_with_thumbnail(&document, None).unwrap();
+    keep("arrays.ods", &bytes);
+    let mut source = odf::read_ods_document(&bytes).unwrap();
+    let grid = &source.sheets.as_ref().unwrap()[0].grid;
+    for (row, col, formula, matrix, first) in formulas {
+        let cell = &grid.rows[row as usize].cells[col as usize];
+        assert!(cell.formula.is_some(), "{formula}");
+        assert_eq!(cell.matrix, matrix, "{formula}");
+        assert_eq!(before[(row * 5 + col) as usize], first, "{formula}");
+    }
+    // Other programs take one cell of a range by themselves.
+    let single = grid.rows[7].cells[4].formula.as_deref();
+    assert_eq!(single, Some("of:=[.A6:.A9]"));
+    // The cells it fills have their values, for other programs.
+    assert_eq!(grid.rows[6].cells[0].value.as_deref(), Some("14"));
+    let link = &grid.rows[9].cells[0].paragraphs[0].spans[0].link;
+    assert_eq!(link.as_deref(), Some("https://example.com/a"));
+    // Read from the grid, those cells are empty and filled again.
+    for range in &mut source.named_ranges {
+        range.desk = Some("x".to_owned());
+    }
+    let read = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let read = first_table(&read);
+    for (row, col, formula, ..) in formulas {
+        assert_eq!(
+            read.cell(row, col).content,
+            Content::Formula(formula.into())
+        );
+    }
+    assert_eq!(read.cell(6, 0).content, Content::Empty);
+    assert_eq!(shown(&read), before);
+}
+
+#[test]
+fn t107_a_formula_of_another_program_that_is_no_array_gives_one_value() {
+    let content = r#"<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" office:version="1.3">
+<office:body><office:spreadsheet>
+<table:table table:name="Data">
+<table:table-row><table:table-cell office:value-type="float" office:value="1"/><table:table-cell table:formula="of:=[.A1:.A3]*10" office:value-type="float" office:value="10"/><table:table-cell table:formula="of:=[.A1:.A3]*10" table:number-matrix-columns-spanned="1" table:number-matrix-rows-spanned="3" office:value-type="float" office:value="10"/></table:table-row>
+<table:table-row><table:table-cell office:value-type="float" office:value="2"/><table:table-cell table:formula="of:=[.A1:.A3]*10" office:value-type="float" office:value="20"/><table:table-cell office:value-type="float" office:value="20"/></table:table-row>
+<table:table-row><table:table-cell office:value-type="float" office:value="3"/><table:table-cell table:formula="of:=SUMPRODUCT([.A1:.A3]*[.A1:.A3])" office:value-type="float" office:value="14"/><table:table-cell office:value-type="float" office:value="30"/></table:table-row>
+</table:table></office:spreadsheet></office:body></office:document-content>"#;
+    let source = odf::read_streams(content, None, None).unwrap();
+    let document = desk_filters::odt::import_spreadsheet(&source, "Sheet", "Table").unwrap();
+    let table = first_table(&document);
+    let values = table.values(0.0, &Locale::en_us());
+    for (row, wanted) in [[10.0, 10.0], [20.0, 20.0], [14.0, 30.0]]
+        .iter()
+        .enumerate()
+    {
+        for (col, wanted) in wanted.iter().enumerate() {
+            let value = values.get(row as u32, col as u32 + 1);
+            assert_eq!(value, &desk_table::Value::Number(*wanted), "{row} {col}");
+        }
+    }
+    assert_eq!(
+        table.cell(1, 1).content,
+        Content::Formula("=@A1:A3*10".into())
+    );
+    assert_eq!(table.cell(1, 2).content, Content::Empty);
+}
+
 #[test]
 fn sf13_ac3_a_sheet_of_another_program_becomes_one_table() {
     // The content of a spreadsheet as another program writes it: a used

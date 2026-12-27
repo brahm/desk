@@ -32,6 +32,8 @@ pub struct CellLayout {
     pub fill: Option<Rgba>,
     /// Its text, from the top left corner of the frame.
     pub lines: Vec<PlacedLine>,
+    /// Where its text links to.
+    pub link: Option<Arc<str>>,
     /// Whether its text does not fit and is cut, with the + mark shown
     /// in the corner (TAB-20).
     pub overflow: bool,
@@ -476,7 +478,10 @@ pub fn lay_out_table(
     let filled: Vec<Vec<bool>> = (0..table.rows())
         .map(|r| {
             (0..table.cols())
-                .map(|c| !table.cell(r, c).content.is_empty())
+                .map(|c| {
+                    let empty = table.cell(r, c).content.is_empty();
+                    !empty || *values.get(r, c) != desk_model::table::Value::Empty
+                })
                 .collect()
         })
         .collect();
@@ -552,6 +557,7 @@ pub fn lay_out_table(
             rect: (x, y, p.width, h),
             fill: p.fill,
             lines,
+            link: table.link(&values, p.row, p.col).map(Into::into),
             overflow,
             objects,
         });

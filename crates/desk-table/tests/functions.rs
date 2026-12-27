@@ -1413,6 +1413,12 @@ fn t106_no_argument_stops_a_function() {
         "0.05",
         "A41:A80",
         "1/0",
+        "{1,2;3,4}",
+        "SEQUENCE(40,3)",
+        "(A1:A3,B2:B9)",
+        "LAMBDA(x,x*2)",
+        "LAMBDA(x,y,HSTACK(x,y))",
+        "LAMBDA(x,y,z,x+y+z)",
     ];
     // The same numbers by chance at each run.
     let mut seed = 12_345_u64;

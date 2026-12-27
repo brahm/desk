@@ -1883,6 +1883,36 @@ fn b311_bold_changes_each_part_from_the_weight_it_has() {
     });
 }
 
+/// T107: the address of a formula is the link of its cell.
+#[test]
+fn t107_a_formula_makes_a_link_on_every_surface() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            editor.insert_table();
+            let id = last(editor);
+            editor.change_table("Typing", |table, _| {
+                let locale = desk_model::table::Locale::en_us();
+                let formula = "=HYPERLINK(\"https://a.org\",\"The site\")";
+                table.type_text(1, 1, formula, &locale);
+                table.type_text(2, 1, "=SEQUENCE(1,2)", &locale);
+            });
+            let state = editor.state.borrow();
+            let (page, placed) = super::objects::find(&state.layout, id).unwrap();
+            let layout = placed.table.as_ref().unwrap();
+            let cell = |at| layout.cells.iter().find(|c| (c.row, c.col) == at).unwrap();
+            // The cell beside an array shows what the array fills it with.
+            assert_eq!(cell((2, 2)).lines.len(), 1, "on a {surface}");
+            let line = &cell((1, 1)).lines[0];
+            let x = placed.x + line.origin.0 + line.line.x + 2.0;
+            let y = placed.y + (line.top() + line.bottom()) / 2.0;
+            drop(state);
+            let (x, y) = editor.view.to_area(page, x.into(), y.into()).unwrap();
+            let link = editor.active_cell_link(x, y);
+            assert_eq!(link.as_deref(), Some("https://a.org"), "on a {surface}");
+        });
+    });
+}
+
 /// T093 (B-169 AC-15 to AC-17): the links of the cells of a table.
 #[test]
 fn t093_cells_link_on_every_surface() {

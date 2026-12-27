@@ -18,13 +18,10 @@ use crate::text_nav::SpanRect;
 
 /// The link of the text at a point of the frame of a table.
 pub(super) fn link_at(placed: &PlacedObject, x: f32, y: f32) -> Option<Arc<str>> {
-    let ObjectKind::Table(table) = &placed.object.kind else {
-        return None;
-    };
     let layout = placed.table.as_ref()?;
     let at = layout.cell_at(x, y)?;
-    let link = table.get(at.0, at.1)?.linked()?;
     let cell = layout.cells.iter().find(|c| (c.row, c.col) == at)?;
+    let link = cell.link.as_ref()?;
     let over = cell.lines.iter().any(|line| {
         let left = line.origin.0 + line.line.x;
         (left..left + line.line.width).contains(&x) && (line.top()..line.bottom()).contains(&y)
