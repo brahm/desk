@@ -149,6 +149,9 @@ writer/14, tables/19 and slides/14):
   comes back from ODT, ODS and ODP as it was, and the lists that other
   programs write there are read. In Word files, a web page and an EPUB, an
   item with no label is a paragraph with its indents.
+- AC-86. LibreOffice shows the numbers and the bullets of the lists in the boxes
+  and the cells of slides. Two list styles with the same levels stay
+  two.
 - AC-37. The button of the paragraph style opens the styles of the document,
   each with its name in its own look: font, weight, slant, lines, capitals and
   color, at a size from 9 to 18 points. Black takes the color of the

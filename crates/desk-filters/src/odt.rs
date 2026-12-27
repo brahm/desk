@@ -1661,15 +1661,53 @@ fn list_levels(style: &odf::ListStyle, source: &Source<'_>) -> [ListLevel; LIST_
     })
 }
 
-/// The automatic list styles of the items with levels of their own
-/// (LST-02).
-#[derive(Default)]
+/// The automatic list styles: those of the items with levels of their own
+/// (LST-02), and in a presentation the copies of the list styles.
 struct ListOverrides {
+    /// What their names start with, and no list style of the document.
+    prefix: String,
     names: HashMap<[ListLevel; LIST_LEVELS], String>,
+    /// The copy of each list style, which its items name in its place:
+    /// LibreOffice shows no label on a slide by a list style of the document
+    /// (B-125-text-panes AC-86).
+    copies: Option<HashMap<StyleId, String>>,
     styles: Vec<odf::ListStyle>,
 }
 
 impl ListOverrides {
+    fn new(document: &Document, names: &HashMap<StyleId, String>) -> Self {
+        let mut prefix = "LO".to_owned();
+        while names.values().any(|name| name.starts_with(&prefix)) {
+            prefix.push('O');
+        }
+        Self {
+            prefix,
+            names: HashMap::new(),
+            copies: document.is_presentation().then(HashMap::new),
+            styles: Vec::new(),
+        }
+    }
+
+    /// The name of the list style of an item.
+    fn style(
+        &mut self,
+        style: &ListStyle,
+        names: &HashMap<StyleId, String>,
+        pictures: &mut Vec<(String, Vec<u8>)>,
+    ) -> String {
+        let Some(copies) = &self.copies else {
+            return names[&style.id].clone();
+        };
+        if let Some(name) = copies.get(&style.id) {
+            return name.clone();
+        }
+        let name = self.add(style, pictures);
+        if let Some(copies) = &mut self.copies {
+            copies.insert(style.id, name.clone());
+        }
+        name
+    }
+
     /// The name of the automatic list style of an item whose level `own`
     /// is its own, made the first time.
     fn name(
@@ -1683,20 +1721,36 @@ impl ListOverrides {
         let style = styles.list(item.style)?;
         let mut levels = (*style.levels).clone();
         levels[usize::from(item.level)] = (*own).clone();
-        let count = self.names.len();
-        let name = self.names.entry(levels.clone()).or_insert_with(|| {
-            let name = format!("LO{}", count + 1);
-            self.styles.push(odf_list_style(
-                &ListStyle {
-                    levels: levels.into(),
-                    ..style.clone()
-                },
-                name.clone(),
-                pictures,
-            ));
-            name
-        });
-        Some(name.clone())
+        if let Some(name) = self.names.get(&levels) {
+            return Some(name.clone());
+        }
+        let style = ListStyle {
+            levels: levels.clone().into(),
+            ..style.clone()
+        };
+        let name = self.add(&style, pictures);
+        self.names.insert(levels, name.clone());
+        Some(name)
+    }
+
+    /// Adds a list style.
+    fn add(&mut self, style: &ListStyle, pictures: &mut Vec<(String, Vec<u8>)>) -> String {
+        let name = format!("{}{}", self.prefix, self.styles.len() + 1);
+        let mut written = odf_list_style(style, name.clone(), pictures);
+        if self.copies.is_some() {
+            // LibreOffice shows a label that says no size on a slide at less
+            // than half the size of the text.
+            for level in &mut written.levels {
+                if level.text.font_size.is_none() {
+                    level.text.font_size_percent.get_or_insert(100.0);
+                }
+                if matches!(level.label, odf::ListLabel::Bullet(_)) {
+                    level.relative_size = level.text.font_size_percent;
+                }
+            }
+        }
+        self.styles.push(written);
+        name
     }
 }
 
@@ -1737,8 +1791,9 @@ impl<'a> StoryLists<'a> {
         let start = attrs.list_start.flatten();
         let own = attrs.list_override.clone().flatten();
         let seen = !self.listed.insert(item.style);
+        let style = self.styles.list(item.style)?;
         Some(odf::ListMember {
-            style: names[&item.style].clone(),
+            style: overrides.style(style, names, pictures),
             level: item.level,
             start,
             style_override: overrides.name(self.styles, &item, own, pictures),
@@ -2069,6 +2124,7 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
     // The list styles by their levels, the first of each, and the names
     // they hold, so that each style is placed in one look (S-024).
     let mut by_levels: HashMap<[ListLevel; LIST_LEVELS], StyleId> = HashMap::new();
+    let mut by_name: HashMap<&str, StyleId> = HashMap::new();
     for style in document.styles().iter() {
         if let Style::List(list) = style {
             used_names.insert((odf::Family::List, list.name.to_string()));
@@ -2087,7 +2143,17 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
         if levels.iter().all(ListLevel::is_plain) {
             continue;
         }
-        let same = by_levels.get(&levels).copied();
+        // The copy of a list style has its name, as others may have its levels.
+        let of_name = (style.display_name.as_deref())
+            .filter(|_| automatic)
+            .and_then(|name| by_name.get(name).copied())
+            .filter(|id| {
+                document
+                    .styles()
+                    .list(*id)
+                    .is_some_and(|s| *s.levels == levels)
+            });
+        let same = of_name.or_else(|| by_levels.get(&levels).copied());
         let id = match same {
             Some(id) if automatic => id,
             _ => {
@@ -2125,6 +2191,9 @@ fn import_text(source: &odf::TextDocument) -> Result<Document, FilterError> {
             &mut lists
         };
         named.entry(style.name.as_str()).or_insert(id);
+        if !automatic {
+            by_name.entry(style.shown_name()).or_insert(id);
+        }
     }
     // By name with the other styles, for the lists of every text.
     for (name, id) in &lists {
@@ -5036,7 +5105,7 @@ pub fn export(document: &Document) -> odf::TextDocument {
         name
     };
     let mut lists = StoryLists::new(document, document.body().iter());
-    let mut list_overrides = ListOverrides::default();
+    let mut list_overrides = ListOverrides::new(document, &names);
     // The layouts and sections, as section styles: the first one when it
     // is not the plain one, and each one that starts at a paragraph.
     let setup = *document.page_setup();
@@ -5459,8 +5528,9 @@ pub fn export(document: &Document) -> odf::TextDocument {
         &comment_marks,
         &mut out,
     );
-    // Both files give the levels of their own of the items they hold.
-    let overridden = |m: &&odf::ListMember| m.style_override.is_some();
+    // Both files give the automatic list styles of the items they hold.
+    let overridden =
+        |m: &&odf::ListMember| document.is_presentation() || m.style_override.is_some();
     if out.master_list_members().iter().any(overridden) {
         out.master_list_styles.clone_from(&list_overrides.styles);
     }
