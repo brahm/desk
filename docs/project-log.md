@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Show the lists of slides in LibreOffice (S092) (#655)
+
+##### What this changes
+
+- LibreOffice Impress shows the numbers, the bullets and the pictures of the lists in the boxes, the shapes and the cells of a presentation that Desk saved. It showed the text alone.
+- The file gives the texts of slides an automatic copy of each list style that they use, with the name of the style. Desk gives them the style back when it reads the file.
+- The copies say the size of their labels. Impress shows a label with no size at less than half the size of the text.
+- An automatic list style no longer takes the name of a list style of the document. A list style called LO1 could be taken for one of them.
+
+##### Inventory rows and decisions
+
+- S092 stays done, with one more test.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A new test writes two list styles with the same levels, one with the name of a copy, and reads each text back with its own style.
+- A slide with lists in boxes, in shapes and in a cell was drawn by LibreOffice 24.2 and looked at.
+- The 129 ODF files that the tests write pass the ODF 1.3 schema.
+- All the tests of the ODF crates pass.
+
+##### Risk of merging
+
+- Low. Only the files of presentations change, and those of before open as they did.
+
+##### Left undone
+
+- LibreOffice Calc shows no labels in the lists of the boxes of a sheet, with the copies or without them. The files of spreadsheets stay as they were.
+
+##### Records updated
+
+- The specification of the text panes.
+
 #### Draw Inside Margin in the mockups of the Layout tab (D-213) (#654)
 
 ##### What this changes
