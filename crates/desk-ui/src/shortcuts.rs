@@ -43,7 +43,7 @@ pub fn dialog(profile: &Profile) -> adw::ShortcutsDialog {
         let section = adw::ShortcutsSection::new(Some(&tr(title)));
         for command in commands {
             section.add(adw::ShortcutsItem::new(
-                &tr(command.name),
+                &command.title(),
                 &command.keys.join(" "),
             ));
         }

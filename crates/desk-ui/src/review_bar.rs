@@ -49,13 +49,13 @@ impl ReviewBar {
         bar.append(&pane);
         let previous = gtk::Button::builder()
             .icon_name("go-previous-symbolic")
-            .action_name("win.previous-review-item")
+            .action_name("win.previous-comment")
             .tooltip_text(tr("Previous Comment or Change"))
             .build();
         crate::formatting::labelled(&previous, &tr("Previous Comment or Change"));
         let next = gtk::Button::builder()
             .icon_name("go-next-symbolic")
-            .action_name("win.next-review-item")
+            .action_name("win.next-comment")
             .tooltip_text(tr("Next Comment or Change"))
             .build();
         crate::formatting::labelled(&next, &tr("Next Comment or Change"));

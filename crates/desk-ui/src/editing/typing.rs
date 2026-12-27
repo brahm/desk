@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use desk_model::{CharAttrs, ModelError, ParaAttrs, Section, Start};
+use desk_model::{CharAttrs, ModelError, ParaAttrs, Position, Section, Start};
 
 use crate::text_nav::{self, Selection, Spot};
 
@@ -396,6 +396,48 @@ impl TextEditor {
                 };
                 edit.set_paragraph_attrs(after, after, &attrs)?;
                 Ok(Spot::of(edit.document(), after))
+            })
+        };
+        self.finish_edit(before, result);
+    }
+
+    /// Adds an empty page after the one of the cursor and puts the cursor
+    /// there (PS-2566). What followed starts the page after it.
+    pub fn add_page(&self) {
+        if self.is_page_layout() {
+            self.add_layout_page();
+            return;
+        }
+        self.leave_story(None);
+        let before = self.selection();
+        let page = self.cursor_page().unwrap_or(0);
+        let Some((_, end)) = self.page_text_range(page) else {
+            return;
+        };
+        if self.toc_refuses(end, end) {
+            return;
+        }
+        let result = {
+            let mut state = self.state.borrow_mut();
+            state.editor.edit("Add Page", |edit| {
+                let breaks = ParaAttrs {
+                    page_break_before: Some(true),
+                    ..ParaAttrs::default()
+                };
+                let blank = edit.split_paragraph(at_spot(edit.document(), end)?)?;
+                edit.set_paragraph_attrs(blank, blank, &breaks)?;
+                let body = edit.document().body();
+                let index = body.index_of(blank.paragraph).unwrap_or(0);
+                // The rest of a paragraph that went on to the next page, or
+                // the paragraph that began it.
+                let rest = match body.get(index).is_some_and(|p| !p.is_empty()) {
+                    true => Some(edit.split_paragraph(blank)?),
+                    false => body.get(index + 1).map(|next| Position::new(next.id(), 0)),
+                };
+                if let Some(rest) = rest {
+                    edit.set_paragraph_attrs(rest, rest, &breaks)?;
+                }
+                Ok(Spot::of(edit.document(), blank))
             })
         };
         self.finish_edit(before, result);

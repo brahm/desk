@@ -294,7 +294,7 @@ const NAMES: &[&str] = &[
     n_("Media"),
     n_("Merge Contact"),
     n_("Move to Page"),
-    n_("Move to Section Master"),
+    n_("Move to Section Layout"),
     n_("Note Mark"),
     n_("Note Text"),
     n_("Opacity"),

@@ -84,8 +84,8 @@ PS-0055	Edit	Duplicate Selection	Cmd-D	In	OBJ-22 W125	Context menu and Search Co
 PS-0056	Edit	Select All	Cmd-A	In	TXT-03 W049	Context menu and Search Commands > Select All (Ctrl+A)	same	test	-	-
 PS-0057	Edit	Deselect All	Shift-Cmd-A	In	VMI-01 W049	Context menu and Search Commands > Deselect All (Shift+Ctrl+A)	same	test	-	-
 PS-0058	Edit	Track Changes	-	In	REV-03 W148	Search Commands > Track Changes	same	test	-	-
-PS-0059	Edit	Accept Change	Option-Cmd-A	In	REV-06 W148	Search Commands > Accept Change; menu of the review bar	differs	screen	B-129	No key in Desk
-PS-0060	Edit	Reject Change	Option-Cmd-R	In	REV-06 W148	Search Commands > Reject Change; menu of the review bar	differs	screen	B-129	No key in Desk
+PS-0059	Edit	Accept Change	Option-Cmd-A	In	REV-06 W148	Edit > Accept Change (Ctrl+Alt+A)	same	test	-	-
+PS-0060	Edit	Reject Change	Option-Cmd-R	In	REV-06 W148	Edit > Reject Change (Ctrl+Alt+R)	same	test	-	-
 PS-0061	Edit	Remove Highlights and Comments	-	In	PXV-19 REV-08 W059	Search Commands > Remove Highlights and Comments	moved	test	-	Not listed in Search Commands
 PS-0062	Edit	Remove Smart Annotations	-	In	PXV-54 W178	-	absent	screen	B-259	The smart annotations are phase W7 (W178). Smart annotations are made with Apple Pencil on iPad; the Mac shows, hides and removes them
 PS-0063	Edit	Find > Find…	Cmd-F	In	TXT-12 W153	Find button of the header bar (Ctrl+F)	same	test	-	Not listed in Search Commands
@@ -119,7 +119,7 @@ PS-0090	Edit	AutoFill > Contact…, Passwords…, Credit Card…	-	NA	-	-	n/a	ru
 PS-0091	Edit	Start Dictation…	-	Out	W068	-	out	rule	-	-
 PS-0092	Edit	Emoji & Symbols	-	In	TXT-05 W065	Insert > Special Characters… (Ctrl+.)	same	test	-	-
 PS-0093	Insert	Section	-	In	EST-16 W094	Document pane > Section > New Section	moved	test	-	Not in the Insert menu of Desk. What the item of Pages does was not opened on the Mac
-PS-0094	Insert	Page Break	Cmd-Return	In	EST-04 W090	Insert > Break > Page Break; Add Page > Blank Page	differs	screen	B-127	No key in Desk
+PS-0094	Insert	Page Break	Cmd-Return	In	EST-04 W090	Insert > Break > Page Break; Add Page > Blank Page	same	screen	-	Ctrl+Return (commands.rs)
 PS-0095	Insert	Line Break	-	In	EST-06 W090	Shift+Return	same	test	-	Key only
 PS-0096	Insert	Section Break	-	In	EST-16 W090	Insert > Break > Section Break	same	test	-	-
 PS-0097	Insert	Column Break	-	In	EST-08 W090	Insert > Break > Column Break	same	test	-	-
@@ -182,7 +182,7 @@ PS-0153	Insert	Line > Right Angle Connection Line	-	In	OBJ-31 W115	Insert > Line
 PS-0154	Insert	Line > Draw with Pen	Option-Shift-Cmd-P	In	OBJ-09 W113	Insert > Line > Pen, Ctrl+Shift+Alt+P	same	test	-	B-124-shapes-and-lines AC-37
 PS-0155	Insert	Highlight	Shift-Cmd-H	In	PXV-19 W059	Insert > Highlight (Shift+Ctrl+H)	same	test	-	-
 PS-0156	Insert	Comment	Shift-Cmd-K	In	REV-08 W149	Insert > Comment (Shift+Ctrl+K); Comment button	same	test	-	-
-PS-0157	Insert	Bookmark	Option-Cmd-B	In	EST-26 W101	Insert > Bookmark	differs	screen	B-127	No key in Desk
+PS-0157	Insert	Bookmark	Option-Cmd-B	In	EST-26 W101	Insert > Bookmark	same	screen	-	Ctrl+Alt+B (D-284)
 PS-0158	Insert	Browse Content Hub	-	Out	W006 W177	-	out	rule	-	New in 16.0
 PS-0159	Insert	Generate Image	-	Out	W112	-	out	rule	-	New in 16.0
 PS-0160	Insert	Generate Shape	-	Out	W112	-	out	rule	-	New in 16.0
@@ -326,8 +326,8 @@ PS-0297	Arrange	Lock	Cmd-L	In	OBJ-32 W125	Search Commands > Lock (Ctrl+L); Arran
 PS-0298	Arrange	Unlock	Option-Cmd-L	In	OBJ-32 W125	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	-
 PS-0299	Arrange	Group	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	test	-	-
 PS-0300	Arrange	Ungroup	Option-Shift-Cmd-G	In	OBJ-30 W125	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	-
-PS-0301	Arrange	Section Layouts > Move Object to Section Layout	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master	differs	screen	B-127	Desk keeps the name of Pages '09
-PS-0302	Arrange	Section Layouts > Make Layout Objects Selectable	-	In	EST-21 INT-05 W097	Search Commands > Make Master Objects Selectable	differs	screen	B-127	Desk keeps the name of Pages '09
+PS-0301	Arrange	Section Layouts > Move Object to Section Layout	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout	same	test	-	-
+PS-0302	Arrange	Section Layouts > Make Layout Objects Selectable	-	In	EST-21 INT-05 W097	Search Commands > Make Layout Objects Selectable	same	test	-	-
 PS-0303	View	Show Tab Bar	-	In	GNM-01 W013	The tab bar shows with two documents	same	test	-	AdwTabView (D-007)
 PS-0304	View	Show All Tabs	-	In	GNM-01 W013	Open Documents button of the header bar	same	test	-	-
 PS-0305	View	Enter Screen View	Shift-Cmd-R	In	PXV-01 W043	View > Screen View (Shift+Ctrl+R)	same	test	-	-
@@ -335,14 +335,14 @@ PS-0306	View	Text Size > Auto, Bigger, Smaller	Cmd-+ and -	In	PXV-01 W043	View >
 PS-0307	View	Page Thumbnails	Option-Cmd-P	In	GNM-12 INT-19 W040	Ctrl+Shift+P; View > Page Thumbnails	same	test	-	Ctrl+Alt+P chooses a picture in Desk (D-102)
 PS-0308	View	Table of Contents	-	In	PXV-02 W041	View > Table of Contents	same	test	-	-
 PS-0309	View	Document Only	-	In	GNM-12 W011	Sidebar button of the header bar (F9)	same	test	-	-
-PS-0310	View	Edit Page Templates	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates	differs	screen	B-127	No key in Desk
+PS-0310	View	Edit Page Templates	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates (Ctrl+Shift+E)	same	test	-	-
 PS-0311	View	Inspector > Format, Document, Hide Inspector	Option-Cmd-I	In	INT-13 W004	Inspector button (Ctrl+Alt+I), with Format and Document at its top	same	test	-	-
 PS-0312	View	Show Word Count	Shift-Cmd-W	In	DOC-20 W155	Preferences > Window > Show Word and Page Count	moved	test	-	No command or key; Shift+Ctrl+W closes the window in Desk
 PS-0313	View	Show Ruler	Cmd-R	In	INT-17 W046	View > Ruler (Ctrl+R)	same	test	-	-
 PS-0314	View	Guides (submenu)	-	In	OBJ-28 W124	View > Guides	same	test	-	B-124 AC-21 to AC-24
 PS-0315	View	Show Layout	Shift-Cmd-L	In	INT-09 W045	View > Layout (Shift+Ctrl+L)	same	test	-	-
 PS-0316	View	Show Invisibles	Shift-Cmd-I	In	INT-10 W044	View > Invisibles (Shift+Ctrl+I)	same	test	-	-
-PS-0317	View	Show Comments Pane	Shift-Cmd-T	In	REV-08 W149	View > Comments	differs	screen	B-129	No key in Desk; Shift+Ctrl+T shows the styles
+PS-0317	View	Show Comments Pane	Shift-Cmd-T	In	REV-08 W149	View > Comments (Ctrl+Shift+Alt+C)	same	test	-	Another key: Shift+Ctrl+T shows the styles (D-284)
 PS-0318	View	Comments & Changes (submenu)	-	In	REV-04 W148 W150	View > Author Color, View > Change Markup, Insert > Next Comment	moved	code	-	Code: the items of the submenu are in three places of Desk; each is in the rows of View > Comments & Changes
 PS-0319	View	Hide Smart Annotations	-	In	PXV-54 W178	-	absent	screen	B-259	The smart annotations are phase W7 (W178). See Remove Smart Annotations
 PS-0320	View	Show Activity Pane	-	Out	W158	-	out	rule	-	-
@@ -454,7 +454,7 @@ PS-0425	Document > Document	Show ligatures checkbox	-	In	FMT-09	Use Ligatures sw
 PS-0426	Document > Document	Mail Merge button	-	In	MAL-04	Mail Merge group of the Document tab: Populate With, Add Merge Field, Match Fields, Preview, Merge	same	test	-	In the pane, with no sheet
 PS-0427	Document > Section	Background, with a fill sample	-	In	PXV-21	Fill: No Fill, Color Fill, Gradient Fill, Image Fill, Tinted Image Fill, Advanced Gradient Fill; Ready Fills	same	test	-	-
 PS-0428	Document > Section	Hide on the first page of the section	-	In	EST-19	Hide on First Page switch	same	test	-	-
-PS-0429	Document > Section	Match the previous section	-	In	EST-12 EST-19	-	absent	screen	B-127	No such control in the Section tab; the matrix row EST-12 names it
+PS-0429	Document > Section	Match the previous section	-	In	EST-12 EST-19	-	same	screen	-	Use the Headers and Footers of the section before, in the Section tab (layout_pane.rs)
 PS-0430	Document > Section	Left and right pages are different (with facing pages)	-	In	EST-19	Different Left and Right Pages switch	same	test	-	-
 PS-0431	Document > Section	Page Numbering: Format menu (1, 2, 3 and the others)	-	In	EST-18	Page Number Format: 1, 2, 3; i, ii, iii; I, II, III; a, b, c; A, B, C	same	test	-	-
 PS-0432	Document > Section	Page Numbering: Continue from previous section, or Start at	-	In	EST-18	Continue Page Numbers; Start Page Numbers At	same	test	-	-
@@ -465,7 +465,7 @@ PS-0436	Document > Bookmarks	List of bookmarks	-	In	EST-26	List, sorted By Page 
 PS-0437	Document > Bookmarks	Bookmark suggestions by paragraph style	-	In	EST-26	Bookmark Suggestions > Styles to Suggest	same	test	-	From the guide; not read on the Mac
 PS-0438	Document (Desk only)	Different First Page switch	-	In	EST-19	Section tab	same	test	-	Kept from Pages '09 (D-003)
 PS-0439	Document (Desk only)	Vertical Text switch	-	In	PXV-40	Text tab of the box > Vertical Text (D-196)	moved	test	-	-
-PS-0440	Document (Desk only)	Header and Footer text fields with {page}, {pages}, {date}, {file}	-	In	EST-12	Document tab > Headers and Footers	differs	screen	B-127	Pages edits the header and the footer on the page, in three fields; whether Desk also edits them on the page was not probed
+PS-0440	Document (Desk only)	Header and Footer text fields with {page}, {pages}, {date}, {file}	-	In	EST-12	Document tab > Headers and Footers	differs	screen	B-127	The header and the footer are typed on the page, in three fields each (W096); the group of the pane says which codes they take
 PS-0441	Document (Desk only)	Footnotes and Endnotes: Notes, Format, Numbering, Space Between Notes	-	In	EST-13 EST-15	Document tab	moved	test	-	Pages shows these in the Format pane (Footnotes tab) when a note is selected
 PS-0442	Document (Desk only)	Table of Contents: Update Now, Styles to Include, Make Page Numbers Links	-	In	EST-22 EST-23	Document tab	moved	test	-	Pages shows these in the Format pane when the table of contents is selected
 PS-0443	Document (Desk only)	Info tab: Words, Characters, Paragraphs, Sections, Graphics, Show All	-	In	DOC-20	Document pane > Info	same	test	-	Kept from Pages '09 (D-003); Pages 16 has the count at the foot of the window only
@@ -867,7 +867,7 @@ PS-0838	Keys: Formatting	Increase the indent of a block of text or a list item	C
 PS-0839	Keys: Formatting	Lower the level of a list item	Shift-Tab	In	LST-02	Shift+Tab	same	test	-	Test: lst_02_tab_moves_items_with_their_children
 PS-0840	Keys: Formatting	Raise the level of a list item	Tab	In	LST-02	Tab	same	test	-	Test: lst_02_tab_moves_items_with_their_children
 PS-0841	Keys: Formatting	Turn text or an object into a link	Cmd-K	In	EST-25	Insert > Hyperlink	same	test	-	Ctrl+K (B-169 AC-13)
-PS-0842	Keys: Formatting	Add a bookmark	Option-Cmd-B	In	EST-26	Insert > Bookmark	differs	code	B-127	No key: the list of accelerators in the code has none for Insert > Bookmark
+PS-0842	Keys: Formatting	Add a bookmark	Option-Cmd-B	In	EST-26	Insert > Bookmark (Ctrl+Alt+B)	same	test	-	-
 PS-0843	Keys: Formatting	Cut	Cmd-X	In	TXT-04	Ctrl+X	same	test	-	-
 PS-0844	Keys: Formatting	Copy	Cmd-C	In	TXT-04	Ctrl+C	same	test	-	-
 PS-0845	Keys: Formatting	Copy the style (paragraph, chart text)	Option-Cmd-C	In	STY-08	Copy Style (Ctrl+Alt+C)	same	test	-	B-125 AC-44: s085_t069_b126_the_style_of_a_text_goes_to_text_and_to_objects
@@ -902,10 +902,10 @@ PS-0873	Keys: Review	New comment on the selection	Shift-Cmd-K	In	REV-08	Ctrl+Shi
 PS-0874	Keys: Review	Save the comment	Cmd-Return	In	REV-08	Ctrl+Return	same	test	-	Return with Control saves and Esc cancels
 PS-0875	Keys: Review	Next comment	Option-Cmd-K	In	REV-08	Ctrl+Alt+K	same	test	-	-
 PS-0876	Keys: Review	Previous comment	Option-Shift-Cmd-K	In	REV-08	Ctrl+Shift+Alt+K	same	test	-	-
-PS-0877	Keys: Review	Accept the change	Option-Cmd-A	In	REV-06	Edit > Accept Change; review bar	differs	code	B-129	No key: the list of accelerators in the code has none
-PS-0878	Keys: Review	Reject the change	Option-Cmd-R	In	REV-06	Edit > Reject Change; review bar	differs	code	B-129	No key
+PS-0877	Keys: Review	Accept the change	Option-Cmd-A	In	REV-06	Edit > Accept Change (Ctrl+Alt+A)	same	test	-	-
+PS-0878	Keys: Review	Reject the change	Option-Cmd-R	In	REV-06	Edit > Reject Change (Ctrl+Alt+R)	same	test	-	-
 PS-0879	Keys: Review	Show or hide the word count	Shift-Cmd-W	In	DOC-20	Preferences > Window > Show Word and Page Count	moved	screen	-	Seen on the screen: Ctrl+Shift+W closes the window in Desk; the count is turned on and off in Preferences
-PS-0880	Keys: Review	Enter or leave Edit Page Templates	Shift-Cmd-E	In	PXV-20	View > Edit Page Templates	differs	code	B-127	No key: the list of accelerators in the code has none
+PS-0880	Keys: Review	Enter or leave Edit Page Templates	Shift-Cmd-E	In	PXV-20	View > Edit Page Templates (Ctrl+Shift+E)	same	test	-	-
 PS-0881	Keys: Objects	Select all the objects	Cmd-A	In	OBJ-21	Ctrl+A	same	test	-	-
 PS-0882	Keys: Objects	Deselect all the objects	Shift-Cmd-A	In	VMI-01	Ctrl+Shift+A; Esc	same	test	-	-
 PS-0883	Keys: Objects	Select by lasso (page layout); from the centre with Option	drag from an empty area	In	OBJ-21	drag from an empty place; with Alt, from the center	same	test	-	B-124 AC-15
@@ -1171,7 +1171,7 @@ PS-1142	Menu state with a chart selected: Arrange	Lock (off for an object that m
 PS-1143	Menu state with a chart selected: Arrange	Unlock (off: nothing is locked)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1144	Menu state with a chart selected: Arrange	Group (off with one object)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1145	Menu state with a chart selected: Arrange	Ungroup (off: no group is selected)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1146	Menu state with a chart selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1146	Menu state with a chart selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1147	Menu state with a chart selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	screen	-	Seen on 16 December: the action is on
 PS-1148	Menu state with a chart selected: Edit	Copy (on)	Cmd-C	In	TXT-04 W049	Context menu > Copy (Ctrl+C)	same	screen	-	Seen on 16 December: the action is on
 PS-1149	Menu state with a chart selected: Edit	Paste (off: the clipboard is empty)	Cmd-V	In	TXT-04 W049 PXV-62	Context menu > Paste (Ctrl+V)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
@@ -1334,7 +1334,7 @@ PS-1305	Menu state with the pointer in the text: Arrange > Align Objects	Bottom 
 PS-1306	Menu state with the pointer in the text: Arrange > Distribute Objects	Horizontally (off: no object is selected)	-	In	OBJ-26 W123 PXV-62	Search Commands > Distribute Objects > Horizontally	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1307	Menu state with the pointer in the text: Arrange > Distribute Objects	Vertically (off: no object is selected)	-	In	OBJ-26 W123 PXV-62	Search Commands > Distribute Objects > Vertically	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1308	Menu state with the pointer in the text: Arrange > Distribute Objects	Evenly (off: no object is selected)	-	In	OBJ-26 W123	Search Commands > Evenly, off	same	test	-	Needs three objects, as the other two (B-124 AC-12)
-PS-1309	Menu state with the pointer in the text: Arrange > Section Layouts	Move Object to Section Layout (off: no object is selected)	-	In	EST-21 INT-05 W097 PXV-62	Search Commands > Move to Section Master	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-1309	Menu state with the pointer in the text: Arrange > Section Layouts	Move Object to Section Layout (off: no object is selected)	-	In	EST-21 INT-05 W097 PXV-62	Search Commands > Move Object to Section Layout	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1310	Menu state with the pointer in the text: View	Edit Page Templates (off: only in a page layout document)	Shift-Cmd-E	In	PXV-20 W095	View > Edit Page Templates	same	screen	-	Seen on 16 December: the action is off, and Search Commands leaves it out
 PS-1311	Menu state with the pointer in the text: View	Show Activity Pane (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
 PS-1312	Menu state with the pointer in the text: View	Hide Participant Cursors (off: the document is not shared)	-	Out	W158	-	out	rule	-	The row of the menu says why
@@ -1359,8 +1359,8 @@ PS-1330	View > Guides	Hide Guides (reads Show Guides while they are hidden)	-	In
 PS-1331	View > Guides	Hide Page Template Guides (reads Show Page Template Guides while they are hidden)	-	In	OBJ-28 PXV-20 W124	View > Guides > Show Page Template Guides, with a check mark while they show	same	test	-	B-124 AC-24
 PS-1332	View > Guides	Clear All Guides on Page	-	In	OBJ-28 W124	View > Guides > Clear All Guides	same	test	-	B-124 AC-23
 PS-1333	View > Comments & Changes	Hide Comments (reads Show Comments while they are hidden)	-	In	REV-08 W148	Search Commands > Show Comments, a command with its state	by decision	test	-	The approved View menu draws no such item (D-151)
-PS-1334	View > Comments & Changes	Show Next Comment or Change	Option-Cmd-K	In	REV-04 REV-08 W148	Insert > Next Comment (Ctrl+Alt+K); the arrows of the review bar	differs	code	B-129	Code: the key of Desk goes through the comments only; the arrows of the review bar go through changes and comments
-PS-1335	View > Comments & Changes	Show Previous Comment or Change	Option-Shift-Cmd-K	In	REV-04 REV-08 W148	Insert > Previous Comment (Ctrl+Shift+Alt+K); the arrows of the review bar	differs	code	B-129	Code: see Show Next Comment or Change
+PS-1334	View > Comments & Changes	Show Next Comment or Change	Option-Cmd-K	In	REV-04 REV-08 W148	Insert > Next Comment (Ctrl+Alt+K); the arrows of the review bar	same	test	-	Both stop at comments and changes
+PS-1335	View > Comments & Changes	Show Previous Comment or Change	Option-Shift-Cmd-K	In	REV-04 REV-08 W148	Insert > Previous Comment (Ctrl+Shift+Alt+K); the arrows of the review bar	same	test	-	Both stop at comments and changes
 PS-1336	View > Comments & Changes	Author Color > Yellow, Green, Blue, Pink, Purple, Teal, Orange, Red, Brown, Gray Blue	-	In	REV-04 W150	View > Author Color: the same ten	same	test	-	The ten colours of desk-model, in the same order
 PS-1337	View > Go To	Next Page	-	In	INT-19 W047	View > Next Page	same	code	-	Code: the item follows Navigate By, which Pages does not have
 PS-1338	View > Go To	Previous Page	-	In	INT-19 W047	View > Previous Page	same	code	-	Code: see Next Page
@@ -1709,7 +1709,7 @@ PS-1680	Menu state with a movie inline with text selected: Arrange	Lock (off)	Cm
 PS-1681	Menu state with a movie inline with text selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1682	Menu state with a movie inline with text selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1683	Menu state with a movie inline with text selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1684	Menu state with a movie inline with text selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1684	Menu state with a movie inline with text selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1685	Menu state with a movie inline with text selected: Edit	Undo (off)	Cmd-Z	In	DOC-12 W016	Ctrl+Z; Search Commands > Edit names the change, as Undo Typing; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 16 December: the action undo is off until a change is made, so its state follows the history and not the selection. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-1686	Menu state with a movie inline with text selected: Edit	Redo (off)	Shift-Cmd-Z	In	DOC-12 W016	Ctrl+Shift+Z or Ctrl+Y; Search Commands > Edit lists Redo with the name of the change; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 16 December: the action redo is off. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-1687	Menu state with a movie inline with text selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	screen	-	Seen on 16 December: the action cut is on
@@ -1781,7 +1781,7 @@ PS-1752	Menu state with a movie on the page selected: Arrange	Lock (on)	Cmd-L	In
 PS-1753	Menu state with a movie on the page selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1754	Menu state with a movie on the page selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1755	Menu state with a movie on the page selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1756	Menu state with a movie on the page selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1756	Menu state with a movie on the page selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1757	Menu state with an image gallery selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1758	Menu state with an image gallery selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1759	Menu state with an image gallery selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -1811,7 +1811,7 @@ PS-1782	Menu state with an image gallery selected: Arrange	Lock (off: the object
 PS-1783	Menu state with an image gallery selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1784	Menu state with an image gallery selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1785	Menu state with an image gallery selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1786	Menu state with an image gallery selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1786	Menu state with an image gallery selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1787	Menu state with an image gallery selected: Insert	Section (on)	-	In	EST-16 W094	Document pane > Section > New Section	moved	screen	-	Seen on screen (movie-1-style): the Document side of the pane is there whatever is selected
 PS-1788	Menu state with an image gallery selected: Insert	Page Break (off)	Cmd-Return	In	EST-04 W090 PXV-62	Insert > Break > Page Break	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1789	Menu state with an image gallery selected: Insert	Line Break (off)	-	In	EST-06 W090	Shift+Return	same	test	-	Desk has no menu item for it, so there is no state to show
@@ -1854,7 +1854,7 @@ PS-1825	Menu state with a sound inline with text selected: Arrange	Lock (off)	Cm
 PS-1826	Menu state with a sound inline with text selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1827	Menu state with a sound inline with text selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1828	Menu state with a sound inline with text selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1829	Menu state with a sound inline with text selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1829	Menu state with a sound inline with text selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1830	Menu state with two shapes selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1831	Menu state with two shapes selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1832	Menu state with two shapes selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -1896,7 +1896,7 @@ PS-1867	Menu state with two shapes selected: Arrange	Lock (off: the object moves
 PS-1868	Menu state with two shapes selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1869	Menu state with two shapes selected: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 16 December: the action group is on
 PS-1870	Menu state with two shapes selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1871	Menu state with two shapes selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1871	Menu state with two shapes selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1872	Menu state with a group selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1873	Menu state with a group selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1874	Menu state with a group selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -1926,7 +1926,7 @@ PS-1897	Menu state with a group selected: Arrange	Lock (off: the object moves wi
 PS-1898	Menu state with a group selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1899	Menu state with a group selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1900	Menu state with a group selected: Arrange	Ungroup (on)	Option-Shift-Cmd-G	In	OBJ-30 W125	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	screen	-	Seen on 16 December: the action ungroup is on
-PS-1901	Menu state with a group selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1901	Menu state with a group selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1902	Menu state with a masked image selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1903	Menu state with a masked image selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-1904	Menu state with a masked image selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -1964,7 +1964,7 @@ PS-1935	Menu state with a masked image selected: Arrange	Lock (off)	Cmd-L	In	OBJ
 PS-1936	Menu state with a masked image selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1937	Menu state with a masked image selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-1938	Menu state with a masked image selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-1939	Menu state with a masked image selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-1939	Menu state with a masked image selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-1940	Menu state with a masked image selected: Edit	Undo Group (on)	Cmd-Z	In	DOC-12 W016	Ctrl+Z; Search Commands > Edit names the change, as Undo Typing; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 16 December: the action undo is off until a change is made, so its state follows the history and not the selection. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-1941	Menu state with a masked image selected: Edit	Redo (off)	Shift-Cmd-Z	In	DOC-12 W016	Ctrl+Shift+Z or Ctrl+Y; Search Commands > Edit lists Redo with the name of the change; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 16 December: the action redo is off. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-1942	Menu state with a masked image selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	screen	-	Seen on 16 December: the action cut is on
@@ -2108,7 +2108,7 @@ PS-2079	Footnote: pane	Footnotes tab: Type menu: Footnotes; Document Endnotes; S
 PS-2080	Footnote: pane	Footnotes tab: Format menu: 1, 2, 3; i, ii, iii; *, †, ‡	-	In	EST-13 W099	Format menu: 1, 2, 3; i, ii, iii; *, †, ‡	same	test	-	The three formats
 PS-2081	Footnote: pane	Footnotes tab: Numbering menu: Continuous; Restarts on Each Page; Restarts on Each Section	-	In	EST-13 W099	Numbering menu: Continuous; Restart on Each Page; Restart on Each Section	same	test	-	The three ways
 PS-2082	Footnote: pane	Footnotes tab: Space Between Notes, a field with arrows (10 pt)	-	In	EST-13 W099	Space Between Notes, in the unit of the rulers (0.35 cm)	same	screen	-	Seen on screen (b8-doc-1-document)
-PS-2083	Footnote	Insert > Footnote puts the superscript mark in the text, makes the note at the foot of the page with a rule above it, and takes the cursor to the note	-	In	EST-13 W099	The mark in the text and the note at the foot of the page, with its rule; the text of the note is typed in the field Note at the Cursor of the Document tab	differs	screen	B-127	Seen on screen (b8-note, b8-doc-3-bookmarks): the cursor stays in the body and the pane keeps the Text tabs; the note is edited in the pane and not on the page
+PS-2083	Footnote	Insert > Footnote puts the superscript mark in the text, makes the note at the foot of the page with a rule above it, and takes the cursor to the note	-	In	EST-13 W099	Insert > Footnote; the cursor goes to the note	same	test	-	-
 PS-2084	Footnote	Insert > Footnote with a word selected	-	In	EST-13 W099	The mark takes the place of the selected word	same	screen	-	Seen on screen (b8-comments-side): the word selected was gone and the count of words fell from 126 to 125. Pages does the same: read on the Mac on 16 December, the mark took the place of the word
 PS-2085	Document > Bookmarks	A table of two columns, Bookmarks and Page, sorted by a click on its header	-	In	EST-26 W101	A list of the names, sorted By Page or By Name in a menu	differs	screen	B-127	Seen on screen (b8-doc-3-bookmarks): no column with the page of each bookmark
 PS-2086	Document > Bookmarks	Insert > Bookmark makes the row with the selected text as its name	-	In	EST-26 W101	The same	same	screen	-	Seen on screen (b8-doc-3-bookmarks): the bookmark made on the word days has that name
@@ -2137,13 +2137,13 @@ PS-2108	Table of contents: pane	Text tab of the table: font, colour, alignment, 
 PS-2109	Handles: table of contents	The entries of one style get the colour of the selection and the whole table a thin outline; no handles	-	In	EST-22 W100	The cursor in the text of the entry	differs	screen	B-127	Seen on screen (b9-toc-click): no outline around the table and no selection of the entries of a style
 PS-2110	Context: table of contents	Cut, Copy, Paste	-	In	EST-22 W100	Cut, Copy, Paste	same	screen	-	Seen on screen (b9-toc-ctx): the one context menu of Desk
 PS-2111	Context: table of contents	Make Editable, Break Apart and Save to My Shapes, all off	-	In	EST-22 W100	Context menu of objects	same	test	-	Make Editable, Break Apart and Save to My Shapes need a shape
-PS-2112	Header and footer	The field shows a thin outline under the pointer and on a click; the cursor enters the field on the page	-	In	EST-12 W096	Document pane > Document > Headers and Footers: Header and Footer fields	differs	screen	B-127	The row of the Header and Footer fields has it: Desk edits them in the pane and not on the page
-PS-2113	Header and footer	A new document has three fields in the header and three in the footer: left, centre, right	-	In	EST-12 W096	One field for the header and one for the footer	differs	screen	B-127	Seen on screen (b8-doc-1-document): one Header field and one Footer field
-PS-2114	Header and footer	With the cursor in a field, the floating button Insert Page Number, with four choices: 1; 1 of 2; Page 1; Page 1 of 2	-	In	EST-12 EST-27 W096	The codes {page} and {pages}, typed in the field	differs	screen	B-127	Seen on screen (b8-doc-1-document): the group says which codes the fields take, and no button puts them
-PS-2115	Context: header and footer	With the cursor in the field: Cut and Copy (off), Paste	-	In	EST-12 W096	The menu of a text field of GTK	differs	screen	B-127	The header is a field of the pane, so its menu is that of the field
+PS-2112	Header and footer	The field shows a thin outline under the pointer and on a click; the cursor enters the field on the page	-	In	EST-12 W096	Document pane > Document > Headers and Footers: Header and Footer fields	differs	screen	B-127	A click over the text puts the cursor in the header of the page; no outline shows under the pointer or around the field
+PS-2113	Header and footer	A new document has three fields in the header and three in the footer: left, centre, right	-	In	EST-12 W096	One field for the header and one for the footer	same	screen	-	A header and a footer have three fields, typed on the page (w096_a_click_in_a_header_picks_one_of_its_three_fields)
+PS-2114	Header and footer	With the cursor in a field, the floating button Insert Page Number, with four choices: 1; 1 of 2; Page 1; Page 1 of 2	-	In	EST-12 EST-27 W096	The codes {page} and {pages}, typed in the field	differs	screen	B-127	The group of the pane says which codes the fields take, and Insert > Page Number puts one; no button floats by the field
+PS-2115	Context: header and footer	With the cursor in the field: Cut and Copy (off), Paste	-	In	EST-12 W096	The menu of a text field of GTK	differs	screen	B-127	The menu of the text of a page shows, with the commands that serve there
 PS-2116	Context: page number field	With the field selected: Cut, Copy, Paste	-	In	EST-27 W066	Cut, Copy, Paste, and the section of the field: Number Format	same	test	-	The one context menu gains the format of the field at the cursor
 PS-2117	Context: page number field	Look Up, Translate, Speech and AutoFill	-	NA	-	-	n/a	rule	-	The rows of the context menu of the body text say why
-PS-2118	Context: footnote	With the cursor in the text of a note: Cut and Copy (off), Paste	-	In	EST-13 W099	The menu of a text field of GTK	differs	screen	B-127	The row of Insert > Footnote has it: the text of a note is typed in a field of the pane
+PS-2118	Context: footnote	With the cursor in the text of a note: Cut and Copy (off), Paste	-	In	EST-13 W099	The menu of a text field of GTK	differs	screen	B-127	The note is typed on the page, and the menu is that of the text of a page, with the commands that serve there
 PS-2119	Context: link	On a word with a link: Cut, Copy, Paste	-	In	EST-25 W102	Cut, Copy, Paste	same	screen	-	Seen on screen (b9-toc-ctx): the one context menu of Desk
 PS-2120	Context: link	On a word with a link: Edit Link	-	In	EST-25 W102	Context menu > Edit Link…	same	test	-	With Remove Link after it (B-169 AC-13)
 PS-2121	Context: tracked change	Accept Change; Reject Change	-	In	REV-06 W148	Context menu: Accept Change, Reject Change	same	test	-	A section of the one context menu
@@ -2181,7 +2181,7 @@ PS-2152	Menu state with a text box selected: Arrange	Lock (off)	Cmd-L	In	OBJ-32 
 PS-2153	Menu state with a text box selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2154	Menu state with a text box selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2155	Menu state with a text box selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2156	Menu state with a text box selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2156	Menu state with a text box selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2157	Menu state with a line selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2158	Menu state with a line selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2159	Menu state with a line selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -2211,7 +2211,7 @@ PS-2182	Menu state with a line selected: Arrange	Lock (off)	Cmd-L	In	OBJ-32 W125
 PS-2183	Menu state with a line selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2184	Menu state with a line selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2185	Menu state with a line selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2186	Menu state with a line selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2186	Menu state with a line selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2187	Menu state with an equation on the page selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2188	Menu state with an equation on the page selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2189	Menu state with an equation on the page selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -2241,7 +2241,7 @@ PS-2212	Menu state with an equation on the page selected: Arrange	Lock (on)	Cmd-
 PS-2213	Menu state with an equation on the page selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2214	Menu state with an equation on the page selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2215	Menu state with an equation on the page selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2216	Menu state with an equation on the page selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2216	Menu state with an equation on the page selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2217	Menu state with a whole table selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2218	Menu state with a whole table selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2219	Menu state with a whole table selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -2289,7 +2289,7 @@ PS-2260	Menu state with a whole table selected: Arrange	Lock (on)	Cmd-L	In	OBJ-3
 PS-2261	Menu state with a whole table selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2262	Menu state with a whole table selected: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2263	Menu state with a whole table selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2264	Menu state with a whole table selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2264	Menu state with a whole table selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2265	Menu state with a whole table selected: Edit	Undo Insert (on)	Cmd-Z	In	DOC-12 W016	Ctrl+Z; Search Commands > Edit names the change, as Undo Typing; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 17 December: the action undo follows the history and not the selection, and is on after the table is inserted. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-2266	Menu state with a whole table selected: Edit	Redo (off)	Shift-Cmd-Z	In	DOC-12 W016	Ctrl+Shift+Z or Ctrl+Y; Search Commands > Edit lists Redo with the name of the change; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 17 December: the action redo is off. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-2267	Menu state with a whole table selected: Edit	Cut (on)	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	screen	-	Seen on 17 December: the action cut is on
@@ -2544,9 +2544,9 @@ PS-2515	Menu state with nothing selected in a page layout document: Arrange	Lock
 PS-2516	Menu state with nothing selected in a page layout document: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2517	Menu state with nothing selected in a page layout document: Arrange	Group (off)	Option-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Group (Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2518	Menu state with nothing selected in a page layout document: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2519	Menu state with nothing selected in a page layout document: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
-PS-2520	Menu state with nothing selected in a page layout document: Arrange > Section Layouts	Move Objects to Section Layout (off)	-	In	EST-21 INT-05 W097 PXV-62	Search Commands > Move to Section Master	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2521	Menu state with nothing selected in a page layout document: Arrange > Section Layouts	Make Layout Objects Selectable (on)	-	In	EST-21 INT-05 W097	Search Commands > Make Master Objects Selectable	same	screen	-	Seen on 17 December: the action masters-selectable is on
+PS-2519	Menu state with nothing selected in a page layout document: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
+PS-2520	Menu state with nothing selected in a page layout document: Arrange > Section Layouts	Move Objects to Section Layout (off)	-	In	EST-21 INT-05 W097 PXV-62	Search Commands > Move Object to Section Layout	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
+PS-2521	Menu state with nothing selected in a page layout document: Arrange > Section Layouts	Make Layout Objects Selectable (on)	-	In	EST-21 INT-05 W097	Search Commands > Make Layout Objects Selectable	same	screen	-	Seen on 17 December: the action masters-selectable is on
 PS-2522	Equation on the page	Insert > Equation… with nothing selected makes the equation an object on the page (Stay on Page); with the pointer in the text it goes inline	-	In	PXV-22 W104	Insert > Equation… puts the equation in the line of the cursor; the Inline with Text switch of the Arrange tab takes it out	by decision	screen	-	Desk always has a cursor in the text, so the equation goes in its line, as in Pages with the pointer in the text (D-141)
 PS-2523	Equation on the page: pane	Tabs Style and Arrange	-	In	PXV-22 W104	Tabs Style and Arrange	same	test	-	B-124-equations AC-1
 PS-2524	Equation on the page: pane	Style: Size (11 pt, with arrows) and Color (a well and the colour wheel)	-	In	PXV-22 W104	Style: Size, in points, and Color	same	test	-	B-124-equations AC-2 to AC-5
@@ -2591,7 +2591,7 @@ PS-2562	Page layout: Document pane	Header and Footer Margins: Top 1.25 cm, Botto
 PS-2563	Page layout: Document pane	Hyphenate the document checkbox (unchecked); Show ligatures checkbox (checked)	-	In	TXT-09 FMT-09 W017	Hyphenate the Document and Use Ligatures switches	same	screen	-	Seen on screen (b10-z5-document-1-document)
 PS-2564	Page layout: Document pane	Mail Merge button	-	In	MAL-04 W105	Mail Merge group of the Document tab	same	screen	-	Seen on screen (b10-z5-document-1-document)
 PS-2565	Page layout: Document pane	Checking Document Body converts the document back to word processing at once, with no alert, and the tabs return	-	In	PXV-32 INT-02 W017	Document Body switch	same	test	-	-
-PS-2566	Toolbar: Add Page	In a word processing document: adds a blank page after the current page (the document went from 2 to 3 pages); Edit > Undo Add Page	-	In	GNM-12 EST-04 W090	Add Page button > Blank Page	differs	code	B-127	Blank Page breaks the page at the cursor, and its undo is Insert Break; Pages adds a page after the current one, and its undo is Add Page
+PS-2566	Toolbar: Add Page	In a word processing document: adds a blank page after the current page (the document went from 2 to 3 pages); Edit > Undo Add Page	-	In	GNM-12 EST-04 W090	Add Page button > Blank Page	same	test	-	A paragraph over two pages goes on after the empty one: D-284
 PS-2567	Toolbar: Add Page	In a page layout document with one page template: adds the page at once, after the selected page, with no list	-	In	PXV-20 GNM-12 W095	Add Page button: a menu with Blank Page, Page Templates…, Reapply Page Template and Edit Page Templates	differs	screen	B-127	Seen on screen (b10-z9-addpage): the button opens a menu, and a page from a template is added from the Page Templates dialog
 PS-2568	Toolbar: Add Page	In a page layout document with two page templates: the list of templates the button opens	-	In	PXV-20 GNM-12 W095	Page Templates dialog: a list of the templates, a Name field and Make Template	differs	screen	B-127	Read on the Mac on 17 December: the button opens the popover Add a Page, the same grid of thumbnails, and a click on one adds a page with that template and shows it. Seen on screen (b10-z9-addpage, b10-z6-templates): the button of Desk opens its menu, and Page Templates… a dialog with the names
 PS-2569	Sidebar: Page Thumbnails	The clicked page has a light highlight, and the other pages of its section a darker one	-	In	EST-17 GNM-12 W040	Sidebar > Pages: the page chosen has an outline, and its section a frame	moved	code	-	Code (thumbnails.rs, show_selection)
@@ -2780,7 +2780,7 @@ PS-2751	Menu state with a shape and a chart selected: Arrange	Lock (on)	Cmd-L	In
 PS-2752	Menu state with a shape and a chart selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2753	Menu state with a shape and a chart selected: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 17 December: the action group is on
 PS-2754	Menu state with a shape and a chart selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2755	Menu state with a shape and a chart selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2755	Menu state with a shape and a chart selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2756	Menu state with a table and a chart selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2757	Menu state with a table and a chart selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2758	Menu state with a table and a chart selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -2849,7 +2849,7 @@ PS-2820	Menu state with a table and a chart selected: Arrange	Lock (on)	Cmd-L	In
 PS-2821	Menu state with a table and a chart selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2822	Menu state with a table and a chart selected: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 17 December: the action group is on
 PS-2823	Menu state with a table and a chart selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2824	Menu state with a table and a chart selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2824	Menu state with a table and a chart selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2825	Menu state with a table and a chart selected: Arrange > Align Objects	Left (on)	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	screen	-	Seen on 17 December: the action align-objects is on
 PS-2826	Menu state with a table and a chart selected: Arrange > Align Objects	Center (on)	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	screen	-	Seen on 17 December: the action align-objects is on
 PS-2827	Menu state with a table and a chart selected: Arrange > Align Objects	Right (on)	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	screen	-	Seen on 17 December: the action align-objects is on
@@ -2943,7 +2943,7 @@ PS-2914	Menu state with a table, a chart and a shape selected: Arrange	Lock (on)
 PS-2915	Menu state with a table, a chart and a shape selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2916	Menu state with a table, a chart and a shape selected: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 17 December: the action group is on
 PS-2917	Menu state with a table, a chart and a shape selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2918	Menu state with a table, a chart and a shape selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2918	Menu state with a table, a chart and a shape selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2919	Menu state with a shape and an image gallery selected: Format	Font (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2920	Menu state with a shape and an image gallery selected: Format	Text (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
 PS-2921	Menu state with a shape and an image gallery selected: Format	Table (submenu, on)	-	In	-	-	by decision	rule	-	Desk has no menu bar (D-008): the items of the submenu have their own rows
@@ -2998,7 +2998,7 @@ PS-2969	Menu state with a shape and an image gallery selected: Arrange	Lock (on)
 PS-2970	Menu state with a shape and an image gallery selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-2971	Menu state with a shape and an image gallery selected: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 17 December: the action group is on
 PS-2972	Menu state with a shape and an image gallery selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-2973	Menu state with a shape and an image gallery selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-2973	Menu state with a shape and an image gallery selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-2974	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Undo Move (on)	Cmd-Z	In	DOC-12 W016	Ctrl+Z; Search Commands > Edit names the change, as Undo Typing; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on screen (b12-all-four-ctx): the context menu starts with Undo Move after the objects were moved. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-2975	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Redo (off)	Shift-Cmd-Z	In	DOC-12 W016	Ctrl+Shift+Z or Ctrl+Y; Search Commands > Edit lists Redo with the name of the change; the context menu has none, as mockup 66 draws (D-091, D-093)	by decision	test	-	Seen on 17 December: the action redo is off. Search Commands names the change (b248_search_commands_name_the_change_undo_takes_back)
 PS-2976	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Edit	Cut (on)	Cmd-X	In	TXT-04 W049	Context menu > Cut (Ctrl+X)	same	screen	-	Seen on 17 December: the action cut is on
@@ -3118,7 +3118,7 @@ PS-3089	Menu state with a table, a chart, a shape and an image gallery selected 
 PS-3090	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3091	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 17 December: the action group is on
 PS-3092	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-3093	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-3093	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-3094	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange > Align Objects	Left (on)	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	screen	-	Seen on 17 December: the action align-objects is on
 PS-3095	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange > Align Objects	Center (on)	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	screen	-	Seen on 17 December: the action align-objects is on
 PS-3096	Menu state with a table, a chart, a shape and an image gallery selected with Select All: Arrange > Align Objects	Right (on)	-	In	OBJ-26 W123	Search Commands > Align Objects: the same six	same	screen	-	Seen on 17 December: the action align-objects is on
@@ -3182,7 +3182,7 @@ PS-3153	Menu state with a shape and an image selected: Arrange	Lock (on)	Cmd-L	I
 PS-3154	Menu state with a shape and an image selected: Arrange	Unlock (off)	Option-Cmd-L	In	OBJ-32 W125 PXV-62	Search Commands > Unlock (Shift+Ctrl+Alt+L)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
 PS-3155	Menu state with a shape and an image selected: Arrange	Group (on)	Option-Cmd-G	In	OBJ-30 W125	Search Commands > Group (Ctrl+Alt+G)	same	screen	-	Seen on 17 December: the action group is on
 PS-3156	Menu state with a shape and an image selected: Arrange	Ungroup (off)	Option-Shift-Cmd-G	In	OBJ-30 W125 PXV-62	Search Commands > Ungroup (Shift+Ctrl+Alt+G)	same	test	-	The rule of the command turns it off as Pages does (B-168 AC-11, D-086)
-PS-3157	Menu state with a shape and an image selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move to Section Master, Make Master Objects Selectable	differs	screen	B-127	Desk keeps the names of Pages '09
+PS-3157	Menu state with a shape and an image selected: Arrange	Section Layouts (submenu, on)	-	In	EST-21 INT-05 W097	Search Commands > Move Object to Section Layout, Make Layout Objects Selectable	same	test	-	-
 PS-3158	Menu state with an image and a chart selected: Format > Chart	Chart Type (submenu, on)	-	In	GRF-04 W141	Chart tab > Chart Type, and Search Commands with other objects selected	same	test	-	window/charts.rs runs it in the window of each app (C5-chart-commands AC-10)
 PS-3159	Menu state with an image and a chart selected: Format > Chart	Show Chart Data Editor (off)	Shift-Cmd-D	In	GRF-03 GRF-05 W142	Chart tab > Chart Data	same	screen	-	Seen on screen (b12-image-chart): the pane shows the tabs of the image, so the controls of the chart are out of reach
 PS-3160	Menu state with an image and a chart selected: Format > Chart	Show Title (off)	-	In	GRF-07 W143	Chart tab > Title	same	screen	-	Seen on screen (b12-image-chart): the pane shows the tabs of the image, so the controls of the chart are out of reach

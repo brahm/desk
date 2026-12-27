@@ -3766,6 +3766,87 @@ fn t132_s063_text_typed_over_other_text_takes_its_look() {
     });
 }
 
+/// The text of each paragraph of the body.
+fn texts(editor: &TextEditor) -> Vec<String> {
+    editor
+        .document()
+        .body()
+        .iter()
+        .map(|p| p.text().to_string())
+        .collect()
+}
+
+/// A new note takes the cursor, and undoing it gives the cursor back to
+/// the body (PS-2083).
+#[test]
+fn b127_w099_a_new_note_takes_the_cursor() {
+    crate::with_gtk(|| {
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
+        editor.replace_selection("Typing", "Word");
+        editor.insert_note();
+        let Some(Story::Note(note)) = editor.story() else {
+            panic!("the cursor is not in the note");
+        };
+        editor.replace_selection("Typing", "Seen");
+        editor.leave_story(None);
+        let document = editor.document();
+        let paragraph = &document.notes().get(note).expect("the note").paragraphs[0];
+        assert_eq!(paragraph.text(), "\u{fffc} Seen");
+        assert_eq!(texts(&editor), ["Word\u{fffc}"]);
+        assert_eq!(editor.selection().focus.offset, "Word\u{fffc}".len());
+        editor.undo();
+        assert_eq!(editor.undo_name().as_deref(), Some("Insert Note"));
+        editor.undo();
+        assert_eq!(
+            (editor.story(), texts(&editor)),
+            (None, vec!["Word".to_owned()])
+        );
+    });
+}
+
+/// Add Page puts an empty page after the one of the cursor, and the text
+/// that went on to the next page goes on after it (PS-2566).
+#[test]
+fn b127_w090_add_page_puts_an_empty_page_after_the_one_of_the_cursor() {
+    crate::with_gtk(|| {
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
+        editor.replace_selection("Typing", "One");
+        pick(&editor, (0, 0), (0, 0));
+        editor.add_page();
+        assert_eq!(editor.undo_name().as_deref(), Some("Add Page"));
+        assert_eq!(
+            (texts(&editor), editor.page_count()),
+            (vec!["One".to_owned(), String::new()], 2)
+        );
+        assert_eq!(editor.cursor_page(), Some(1));
+        // Between two pages, each page stays as it was.
+        editor.replace_selection("Typing", "Three");
+        pick(&editor, (0, 1), (0, 1));
+        editor.add_page();
+        assert_eq!(
+            (texts(&editor), editor.page_count()),
+            (vec!["One".to_owned(), String::new(), "Three".to_owned()], 3)
+        );
+        assert_eq!(editor.cursor_page(), Some(1));
+
+        // A paragraph over two pages.
+        let editor = TextEditor::new(&DocumentView::new(), Document::new_word_processing());
+        let long = "word ".repeat(1500);
+        editor.replace_selection("Typing", &long);
+        let pages = editor.page_count();
+        assert!(pages > 1);
+        pick(&editor, (0, 0), (0, 0));
+        editor.add_page();
+        assert_eq!(editor.page_count(), pages + 1);
+        assert_eq!(editor.cursor_page(), Some(1));
+        let parts = texts(&editor);
+        assert_eq!((parts.len(), parts[1].as_str()), (3, ""));
+        assert_eq!(parts.concat(), long);
+        editor.undo();
+        assert_eq!(texts(&editor), [long]);
+    });
+}
+
 /// Text typed after the mark of a note, or over it, stands on the line.
 #[test]
 fn est_13_text_typed_beside_the_mark_of_a_note_is_not_raised() {

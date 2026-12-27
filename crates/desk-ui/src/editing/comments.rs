@@ -823,9 +823,8 @@ impl TextEditor {
     }
 
     /// Selects the text of the next comment after the selection, or of the
-    /// one before it, as Next Comment and Previous Comment do in Pages
-    /// 15.4, in the order of the pages. Gives the comment, none at the last
-    /// or the first.
+    /// one before it, in the order of the pages, as going through the text
+    /// by comments does. Gives the comment, none at the last or the first.
     pub fn go_to_comment(&self, forward: bool) -> Option<NodeId> {
         let place = {
             let state = self.state.borrow();
@@ -839,8 +838,8 @@ impl TextEditor {
     }
 
     /// Goes to the next comment or tracked change after the selection, or
-    /// the one before it, as the arrows of the bar of comments and
-    /// changes do (REV-02), and selects it.
+    /// the one before it, as Next Comment, Previous Comment and the arrows
+    /// of the bar of comments and changes do (REV-02), and selects it.
     pub fn go_to_review_item(&self, forward: bool) -> Option<ReviewItem> {
         let place = {
             let state = self.state.borrow();

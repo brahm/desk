@@ -728,6 +728,15 @@ impl Command {
         Self { needs, ..self }
     }
 
+    /// The command, with keys of its own, in a section of the dialog.
+    pub const fn keyed(self, keys: &'static [&'static str], section: Section) -> Self {
+        Self {
+            keys,
+            section,
+            ..self
+        }
+    }
+
     /// The command, on only when `when` holds (B-168 AC-10).
     pub const fn when(self, when: When) -> Self {
         Self {
@@ -1677,8 +1686,13 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.import-styles", n_("_Import Styles…")),
     Command::menu("win.thumbnails", n_("Page _Thumbnails")).needs(Pages),
     Command::menu("win.contents", n_("Table of C_ontents")).needs(Pages),
-    Command::menu("win.comments", n_("_Comments")).iwork(n_("Show Comments Pane")),
-    Command::menu("win.edit-page-templates", n_("Edit Page _Templates")).needs(Pages),
+    // Ctrl+Shift+T, the key of Pages, shows the styles (D-284).
+    Command::menu("win.comments", n_("_Comments"))
+        .iwork(n_("Show Comments Pane"))
+        .keyed(&["<Control><Shift><Alt>c"], Panes),
+    Command::menu("win.edit-page-templates", n_("Edit Page _Templates"))
+        .needs(Pages)
+        .keyed(&["<Control><Shift>e"], Container),
     // View ▸ Guides, as in iWork 16.0 (OBJ-28).
     Command::menu("win.show-guides", n_("Show _Guides")),
     Command::menu("win.show-template-guides", n_("Show Page _Template Guides")).needs(Words),
@@ -1741,7 +1755,8 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.update-toc", n_("Update Table of C_ontents")).needs(Pages),
     Command::menu("win.insert-bookmark", n_("_Bookmark"))
         .when(When::InText)
-        .needs(Pages),
+        .needs(Pages)
+        .keyed(&["<Control><Alt>b"], Text),
     Command::menu(
         "win.inspector-tab::bookmarks",
         n_("Manage Bookmark _Suggestions"),
@@ -2138,9 +2153,8 @@ pub const SHARED: &[Command] = &[
     .when(When::FillBefore),
     Command::menu("win.break-apart", n_("Break Apart")).when(When::Compound),
     Command::menu("win.save-to-my-shapes", n_("Save to My Shapes…")).when(When::OnlyShapes),
-    Command::menu("win.move-to-master", n_("Move to Section _Master"))
+    Command::menu("win.move-to-master", n_("Move Object to Section _Layout"))
         .needs(Words)
-        .iwork(n_("Move Object to Section Layout"))
         .when(When::Object),
     Command::menu("win.move-to-page", n_("Move to _Page")).needs(Words),
     Command::menu(
@@ -2150,10 +2164,9 @@ pub const SHARED: &[Command] = &[
     .needs(Words),
     Command::menu(
         "win.masters-selectable",
-        n_("Make Master _Objects Selectable"),
+        n_("Make Layout _Objects Selectable"),
     )
-    .needs(Words)
-    .iwork(n_("Make Layout Objects Selectable")),
+    .needs(Words),
     // Desk Writer gives Highlight its key.
     Command::menu("win.insert-highlight", n_("_Highlight")).when(When::Text),
     Command::menu("win.remove-comments", n_("_Remove Highlights and Comments")).when(When::Text),
@@ -2176,10 +2189,12 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.track-changes", n_("_Track Changes")).needs(Pages),
     Command::menu("win.accept-change", n_("Acc_ept Change"))
         .when(When::Change)
-        .needs(Pages),
+        .needs(Pages)
+        .keyed(&["<Control><Alt>a"], Container),
     Command::menu("win.reject-change", n_("Re_ject Change"))
         .when(When::Change)
-        .needs(Pages),
+        .needs(Pages)
+        .keyed(&["<Control><Alt>r"], Container),
     Command::menu("win.accept-all-changes", n_("_Accept All Changes")).needs(Pages),
     Command::menu("win.reject-all-changes", n_("_Reject All Changes")).needs(Pages),
     Command::menu("win.save-final", n_("_Save a Copy as Final…")).needs(Words),
@@ -2672,7 +2687,7 @@ pub fn problems(profile: &Profile) -> Vec<String> {
         }
         for key in command.keys {
             if parse(key).is_none() {
-                out.push(format!("{key} of {} is not a key", command.name));
+                out.push(format!("{key} of {} is not a key", command.title()));
             }
             // With Shift the keyboard sends another symbol, and GTK looks
             // for that one: such a key never comes (L-009).
@@ -2680,7 +2695,7 @@ pub fn problems(profile: &Profile) -> Vec<String> {
                 && never_comes(key)
                 && !SHIFTED.iter().any(|(_, a)| *a == action)
             {
-                out.push(format!("{key} of {} never comes", command.name));
+                out.push(format!("{key} of {} never comes", command.title()));
             }
         }
     }
@@ -2711,7 +2726,7 @@ pub fn problems(profile: &Profile) -> Vec<String> {
                     .iter()
                     .find(|c| kept(c).contains(&key) && !apart(c, command))
                 {
-                    let clash = format!("one key runs {} and {}", other.name, command.name);
+                    let clash = format!("one key runs {} and {}", other.title(), command.title());
                     if !out.contains(&clash) {
                         out.push(clash);
                     }
