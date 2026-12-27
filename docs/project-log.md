@@ -4350,6 +4350,49 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Select cells in several places of a table (B-122) (#665)
+
+##### What this changes
+
+Cells in several places of a table can be selected together, on a page, a sheet and a slide. Until now a selection was always one rectangle.
+
+- Ctrl and a click add a cell to those selected, or take it away. On a letter or a number of the bars they do it with the whole column or row.
+- Shift and a click, or Shift and an arrow, take the place clicked last further. The others stay selected.
+- What changes each cell changes all of them: the look of the text, the number format, the borders, links, comments, Clear, Unmerge Cells, the sizes of rows and columns, and Delete Row or Column.
+- Merge Cells, Split and Autofill are off while cells are in more than one place.
+- Copy keeps the place of each cell, with nothing in the cells between them.
+
+Autofill With the Arrows is now off for a whole column whose body is empty, as in Pages.
+
+##### Inventory rows and decisions
+
+- This is the last piece of part 5 of C4. T074 stays open for the other keys of cells, in part 9 of the same phase.
+- Fourteen rows of the three surveys have a new result. Most of them are commands that earlier parts built.
+- `docs/specs/B-122-rows-columns-bars.md` has the acceptance criterion AC-23.
+
+##### Decisions assumed
+
+- D-220: what the bars do with Ctrl, which place the keyboard and the commands of one range work on, and what Copy takes. The guides of iWork say only that Command and a click add or take away a cell.
+
+##### How it was tested
+
+- New tests press cells, letters and numbers with Ctrl and with Shift on a page, a sheet and a slide, with Undo and Redo. One takes a cell out of a range with merged cells.
+- Desk Tables was opened, and four cells in three places were selected with the mouse.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+- After the automatic review: a test clicks a place, another one and the first again, by the pointer, by command and through the object, and adds a row. It failed before.
+
+##### Risk of merging
+
+- Medium. Every command of cells reads the selection in a new way. With cells in one place it does what it did.
+
+##### Left undone
+
+- The reading of D-220 on the Mac.
+
+##### Records updated
+
+- The specification, the three surveys, the inventory and D-220.
+
 #### Hold the icons that the apps show (#664)
 
 ##### What this changes
