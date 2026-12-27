@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Make a new text box as wide as its text on sheets and slides (T132) (#647)
+
+##### What this changes
+
+- A new text box of a sheet or a slide is as wide as its longest line, and gets wider or narrower as its text changes. Its lines break at 500 points on a sheet and at the width of the slide on a slide.
+- The left side stays while the box changes, or the middle for centered text and the right for text aligned to the right.
+- A box of a slide that gets taller goes up and down. On a sheet it goes down, as before.
+- A handle, the Arrange tab or any other command that changes the width sets it. The box is then only as tall as its text.
+- A box with two columns or more keeps its width, and an indent can be as wide as the widest that the box may get.
+- ODF keeps this in `draw:auto-grow-width`, which LibreOffice has too.
+
+##### Inventory rows and decisions
+
+- T132. The criteria are AC-30 and AC-30a of `B-169-text-on-every-surface.md`.
+
+##### Decisions assumed
+
+- D-208 completes D-178 with what was read in the three apps on 25 December.
+
+##### How it was tested
+
+- A test types, deletes, undoes, aligns and sets the width of a new box on a sheet and on a slide. It checks that a box of a page keeps its size.
+- The tests of the files read and write the new attribute, and the tests of the workspace pass, with 40 random documents in each app.
+
+##### Risk of merging
+
+- Low. The boxes of files already saved keep the width that they have. Only new boxes follow their text, and boxes of other programs whose style says so.
+
+##### Left undone
+
+- Keynote moves a new box when its alignment changes, though not in every case seen. Desk leaves the box where it is (D-208).
+
+##### Records updated
+
+- The specification and the decisions.
+
 #### Follow what was read in Pages and Keynote on 25 December (B-310) (#646)
 
 ##### What this changes
