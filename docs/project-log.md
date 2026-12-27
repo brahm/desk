@@ -4350,6 +4350,56 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Give the Cell tab the options of each data format (B-122) (#666)
+
+##### What this changes
+
+The Cell tab has the options of each data format, as the approved mockups draw them, on a page, a sheet and a slide. Until now it had only the decimals and the separator of thousands.
+
+- Decimals starts at Auto, which shows as many as the number has, and goes up to 30.
+- Negative Numbers has the four looks of iWork, and Accounting Style puts the sign of the currency at the left edge.
+- Currency has the 153 currencies in use, with a search and that of the region first. One with the same sign as that of the region, as the yen in China, shows its code.
+- Fraction has nine accuracies. Numeral System is new in the menu, with its base, its places and two's complement.
+- Date & Time has 21 forms of the date and five of the time, in the order and the words of the document.
+- Duration shows the units it has, or those from a largest to a smallest one, down to milliseconds.
+- A change of one option changes that option alone in all the selected cells.
+
+A number whose cell becomes Text is kept as the text that showed. Text whose cell leaves that format is read again.
+
+The crate field-offset, which gtk4 needs, goes to 0.3.8. Its author withdrew every version before on 27 December, and the check of the dependencies refuses a withdrawn one. The new source was read against the old one.
+
+##### Inventory rows and decisions
+
+- This is the first piece of part 6 of C4. T085 and T087 are done. T084 waits for the formats in ODF files, the next pieces.
+- Thirty-nine rows of the three surveys have a new result.
+- `docs/specs/B-122-cell-formats.md` is new, with the acceptance criteria of the whole part.
+
+##### Decisions assumed
+
+- D-221: which 21 forms of the date there are, one list of currencies in place of the preference of '09, and how a duration is rounded. No guide says it.
+
+##### How it was tested
+
+- The tests of the engine write each option in several languages.
+- A test goes through every region and finds no two currencies with one sign.
+- The units of a duration of a Pages '09 file have a test, also with one unit. So do the decimals that Pages leaves automatic.
+- The tests of the pane choose each option on a page, a sheet and a slide, also with cells that differ.
+- Desk Tables was opened and its Cell tab compared with the mockups.
+- The tests of the workspace pass, and so do 40 random runs of each app.
+
+##### Risk of merging
+
+- Medium. The formats of the engine changed. Files made by older versions open the same, as the new fields have defaults.
+
+##### Left undone
+
+- LibreOffice does not show the formats of cells yet, as before this change. That is a later piece of the same part.
+- The reading of D-221 on the Mac.
+
+##### Records updated
+
+- The specification, the plan of C4, the three surveys, the inventory and D-221.
+
 #### Select cells in several places of a table (B-122) (#665)
 
 ##### What this changes

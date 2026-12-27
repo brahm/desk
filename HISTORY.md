@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Give the Cell tab the options of each data format (B-122) (#666)
 * Select cells in several places of a table (B-122) (#665)
 * Hold the icons that the apps show (#664)
 * Give a new spreadsheet the table of Numbers 16.0 (B-274) (#663)
