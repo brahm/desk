@@ -33,8 +33,8 @@ fn chart(name: &str) -> (Object, Chart) {
     all.remove(0)
 }
 
-const VIOLET: Rgba = Rgba::rgb(45, 0, 57);
-const BLUE: Rgba = Rgba::rgb(43, 105, 145);
+const VIOLET: Rgba = Rgba::rgb(60, 10, 74);
+const BLUE: Rgba = Rgba::rgb(54, 125, 162);
 
 #[test]
 fn grf_01_grf_02_each_type_of_a_pages_document_opens_with_its_data() {
@@ -121,7 +121,7 @@ fn grf_10_the_axes_of_a_chart_of_pages() {
     assert!(axis.gridlines && axis.minor_gridlines && axis.ticks);
     assert!(!axis.line, "the line on the left is off");
     assert_eq!(axis.tick_place, TickPlace::Outside);
-    assert_eq!(axis.grid.line.color, Rgba::rgb(170, 170, 170));
+    assert_eq!(axis.grid.line.color, Rgba::rgb(184, 184, 184));
     // The numbers have no mark of thousands: Pages prints 100, and a
     // thousand as 1000.
     let format = axis.number.format.as_ref();

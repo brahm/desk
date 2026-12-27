@@ -6,9 +6,11 @@ description = "Words in red, green and blue, and a whole paragraph in gray."
 font = "Liberation Sans"
 size = 14
 
+# The colors that Pages prints. The numbers of the document are for the curve of
+# the screens of older Macs (B-371).
 [[paragraphs]]
-runs = [{ text = "vermelho", color = "#cc0000" }, { text = " verde", color = "#008800" }, { text = " azul", color = "#0033cc" }]
+runs = [{ text = "vermelho", color = "#d81e00" }, { text = " verde", color = "#009600" }, { text = " azul", color = "#004dd6" }]
 
 [[paragraphs]]
 filler = 40
-color = "#666666"
+color = "#797979"
