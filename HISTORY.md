@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Close phases C2 and C3, the objects and the text of the three apps (#656)
 * Show the lists of slides in LibreOffice (S092) (#655)
 * Draw Inside Margin in the mockups of the Layout tab (D-213) (#654)
 * Give the text of a cell lists, spelling and readings (B-324) (#653)

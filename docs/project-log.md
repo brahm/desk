@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Close phases C2 and C3, the objects and the text of the three apps (#656)
+
+##### What this changes
+
+Phases C2 (the canvas and the objects) and C3 (the text and the comments) are closed.
+
+- Every row of the two phases is done, and nothing of their backlog is open.
+- The two went side by side and took 5 of their 34 days, from 23 to 27 December. The estimate goes from 182 to 153 days, with 100 left, and parity to the start of April 2027. The days of the next phases stay.
+- The plans of the two phases say how each ended, and which rows it left to later phases.
+
+##### Inventory rows and decisions
+
+- T154, S080 and S202 are done: links on text, cells and objects, and the direction, the phonetic guide, the emphasis and the vertical text.
+- T162, T177, S161 and S162 no longer ask for a second look. Their windows follow the approved mockups, and tests run them.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- `scripts/check-backlog.py` and `scripts/security.py check` pass for the two phases, with the checks of the records.
+- The audits of the code and of the security ran on 24 and 25 December, in pull requests of their own. The parts that entered after them had a review each, and no new audit.
+
+##### Risk of merging
+
+- None for the apps.
+
+##### Left undone
+
+- What a click on a link does in the slideshow is phase S4.
+- What vertical text needs beyond a box is phase X1 (B-100).
+- The maker has not confirmed yet the decisions that the two phases assumed. The list goes to them apart.
+
+##### Records updated
+
+- The inventory, the phases, the forecast, the roadmap and the two plans.
+
 #### Show the lists of slides in LibreOffice (S092) (#655)
 
 ##### What this changes
