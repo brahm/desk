@@ -103,7 +103,7 @@ fn fmt_01_bold_and_italic_pick_their_faces() {
     assert_eq!(runs.len(), 3);
     let fonts: Vec<_> = runs
         .iter()
-        .map(|r| (r.font.data.id(), r.font.index))
+        .map(|r| (r.font.file.data.id(), r.font.file.index))
         .collect();
     assert_ne!(fonts[0], fonts[1]);
     assert_ne!(fonts[0], fonts[2]);
@@ -129,7 +129,7 @@ fn fmt_01_bold_and_italic_pick_their_faces() {
         let fonts: Vec<_> = layout.lines[0]
             .runs
             .iter()
-            .map(|r| (r.font.data.id(), r.font.index))
+            .map(|r| (r.font.file.data.id(), r.font.file.index))
             .collect();
         assert_eq!(fonts.len(), 3);
         assert_ne!(fonts[0], fonts[1]);

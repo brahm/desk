@@ -5,9 +5,10 @@
 //! the leader drawn along it (FMT-15).
 
 use desk_model::{CharFormat, ParaFormat};
-use parley::{FontData, PositionedLayoutItem};
+use parley::PositionedLayoutItem;
 
 use crate::describing::{ClusterSpan, GlyphRuns};
+use crate::font::Font;
 use crate::input::ParagraphText;
 use crate::layout::{Glyph, GlyphRun};
 use crate::measured::{Cluster, char_glyph};
@@ -125,7 +126,7 @@ const MAX_LEADER_GLYPHS: usize = 10_000;
 /// tab, ending where the tab does.
 pub(crate) fn leader_run(
     place: TabPlace,
-    font: &FontData,
+    font: &Font,
     size: f32,
     index: u32,
     format: &CharFormat,

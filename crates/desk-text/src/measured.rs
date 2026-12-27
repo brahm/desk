@@ -10,8 +10,9 @@ use std::ops::Range;
 use desk_model::LINE_BREAK;
 use icu_segmenter::LineSegmenter;
 use icu_segmenter::options::LineBreakOptions;
-use parley::{FontData, Layout, PositionedLayoutItem};
+use parley::{Layout, PositionedLayoutItem};
 
+use crate::font::Font;
 use crate::input::{ObjectBox, ParagraphText};
 use crate::layout::{SOFT_HYPHEN, TextSystem};
 use crate::metrics::{RunBox, ScreenLine, run_box, screen_line};
@@ -33,7 +34,7 @@ pub(crate) struct Cluster {
 pub(crate) struct Measured<'a> {
     pub(crate) source: &'a str,
     /// The font of each run and its size.
-    pub(crate) runs: Vec<(FontData, f32)>,
+    pub(crate) runs: Vec<(Font, f32)>,
     /// The tracking of each run, in points after each of its letters.
     pub(crate) tracking: Vec<f32>,
     /// The box of each run, rounded as the line heights are.
@@ -59,7 +60,7 @@ pub(crate) struct Measured<'a> {
 /// The hyphen drawn at the end of a line, in its font, and its advance.
 #[derive(Clone)]
 pub(crate) struct Hyphen {
-    pub(crate) font: FontData,
+    pub(crate) font: Font,
     pub(crate) size: f32,
     pub(crate) glyph: u32,
     pub(crate) advance: f32,
@@ -73,7 +74,7 @@ impl<'a> Measured<'a> {
     ) -> Self {
         let source = text.text();
         layout.break_all_lines(None);
-        let mut runs: Vec<(FontData, f32)> = Vec::new();
+        let mut runs: Vec<(Font, f32)> = Vec::new();
         let mut brushes: Vec<u32> = Vec::new();
         let mut tracking: Vec<f32> = Vec::new();
         let mut boxes: Vec<RunBox> = Vec::new();
@@ -90,7 +91,7 @@ impl<'a> Measured<'a> {
             for item in line.items() {
                 if let PositionedLayoutItem::GlyphRun(glyph_run) = item {
                     let run = glyph_run.run();
-                    runs.push((run.font().clone(), run.font_size()));
+                    runs.push((Font::of(run), run.font_size()));
                     first.entry(run.index()).or_insert(brushes.len());
                     let format = (run.index(), glyph_run.style_index());
                     formatted.entry(format).or_insert(brushes.len());
@@ -344,18 +345,18 @@ impl<'a> Measured<'a> {
 }
 
 /// The hyphen glyph of a font and its advance at a size.
-fn hyphen_glyph(font: &FontData, size: f32) -> Option<(u32, f32)> {
+fn hyphen_glyph(font: &Font, size: f32) -> Option<(u32, f32)> {
     char_glyph(font, size, '-')
 }
 
 /// The glyph of a character in a font and its advance at a size.
-pub(crate) fn char_glyph(font: &FontData, size: f32, c: char) -> Option<(u32, f32)> {
+pub(crate) fn char_glyph(font: &Font, size: f32, c: char) -> Option<(u32, f32)> {
     use skrifa::MetadataProvider;
-    use skrifa::instance::{LocationRef, Size};
-    let font = skrifa::FontRef::from_index(font.data.as_ref(), font.index).ok()?;
+    use skrifa::instance::Size;
+    let (font, place) = font.read()?;
     let id = font.charmap().map(c)?;
     let advance = font
-        .glyph_metrics(Size::new(size), LocationRef::default())
+        .glyph_metrics(Size::new(size), &place)
         .advance_width(id)?;
     Some((id.to_u32(), advance))
 }

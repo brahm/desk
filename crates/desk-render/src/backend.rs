@@ -14,7 +14,7 @@ use cairo::{
     SvgSurface, SvgUnit,
 };
 use desk_model::{Metadata, Rgba};
-use desk_text::FontData;
+use desk_text::Font;
 
 use crate::display::{DisplayList, GlyphOutline, Item, LinkTarget, Paint, PathOp};
 use crate::tags::{Structure, Tagging};
@@ -69,7 +69,7 @@ impl From<std::io::Error> for RenderError {
 /// Paints display lists with Cairo, keeping the fonts it has opened.
 pub struct Painter {
     library: freetype::Library,
-    faces: HashMap<(u64, u32), FontFace>,
+    faces: HashMap<(u64, u32, String), FontFace>,
     /// The pictures decoded so far.
     pictures: Vec<(desk_model::Picture, cairo::ImageSurface)>,
     /// The pictures with their colors changed, by what changed them.
@@ -405,11 +405,14 @@ impl Painter {
         Some(smaller)
     }
 
-    fn face(&mut self, font: &FontData) -> Result<FontFace, RenderError> {
-        let key = (font.data.id(), font.index);
+    fn face(&mut self, font: &Font) -> Result<FontFace, RenderError> {
+        // A face for each weight of a variable font: a PDF has one font for
+        // each face.
+        let key = (font.file.data.id(), font.file.index, font.variations());
         if let Some(face) = self.faces.get(&key) {
             return Ok(face.clone());
         }
+        let font = &font.file;
         // Cairo keeps the FreeType face, and the face its copy of the font.
         let bytes = Rc::new(font.data.data().to_vec());
         let ft = self.library.new_memory_face(bytes, font.index as isize)?;
@@ -418,7 +421,10 @@ impl Painter {
         Ok(face)
     }
 
-    fn set_font(&mut self, cr: &Context, font: &FontData, size: f32) -> Result<(), RenderError> {
+    fn set_font(&mut self, cr: &Context, font: &Font, size: f32) -> Result<(), RenderError> {
+        let options = cr.font_options()?;
+        options.set_variations(Some(&font.variations()));
+        cr.set_font_options(&options);
         cr.set_font_face(&self.face(font)?);
         let size = f64::from(size);
         cr.set_font_matrix(Matrix::new(size, 0.0, 0.0, size, 0.0, 0.0));

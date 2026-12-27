@@ -8,11 +8,12 @@ use std::collections::HashMap;
 use std::ops::Range;
 
 use desk_model::{Alignment, CharFormat, LineStyle};
+use parley::PositionedLayoutItem;
 use parley::layout::BreakReason;
-use parley::{FontData, PositionedLayoutItem};
 
 use crate::annotations::{Annotation, MARK_SCALE, RUBY_SCALE, Reading, join_readings};
 use crate::breaking::Placed;
+use crate::font::Font;
 use crate::input::{FF, FFI, FFL, FI, FL, ParagraphText};
 use crate::justify::{LETTERS_READ_TOGETHER, letter_spread};
 use crate::layout::{Decoration, Glyph, GlyphRun, Line, SOFT_HYPHEN};
@@ -61,7 +62,7 @@ pub(crate) struct Drawn {
     pub(crate) marks: Vec<Annotation>,
     /// The tabs with a leader, with the font, the size and the format of
     /// each.
-    pub(crate) leaders: Vec<(TabPlace, FontData, f32, u32)>,
+    pub(crate) leaders: Vec<(TabPlace, Font, f32, u32)>,
     pub(crate) carets: Vec<(usize, f32)>,
     end_x: f32,
     pub(crate) descent: Option<f32>,
@@ -287,7 +288,8 @@ impl Describing<'_> {
         let run = glyph_run.run();
         let format_index = glyph_run.style().brush;
         let format = &text.formats()[format_index as usize];
-        let shift = script_shift(format, run.font_size(), run.font_metrics(), run.font()) - delta;
+        let shift =
+            script_shift(format, run.font_size(), run.font_metrics(), &Font::of(run)) - delta;
         let positioned: Vec<_> = glyph_run.positioned_glyphs().collect();
         let mut glyphs: Vec<Glyph> = Vec::with_capacity(positioned.len());
         let mut next_glyph = 0;
@@ -308,7 +310,7 @@ impl Describing<'_> {
             } else if let Some(tab) = moves.tabs.iter().find(|t| t.offset == span.range.start) {
                 drawn
                     .leaders
-                    .push((tab.place, run.font().clone(), run.font_size(), format_index));
+                    .push((tab.place, Font::of(run), run.font_size(), format_index));
             }
             next_glyph += count;
         }
@@ -418,7 +420,7 @@ impl Describing<'_> {
         let whole_words = moves.between > 0.0 && moves.between <= LETTERS_READ_TOGETHER;
         let (run_text, clusters) = run_text(source, spans, glyphs.len(), whole_words);
         drawn.runs.push(GlyphRun {
-            font: run.font().clone(),
+            font: Font::of(run),
             size: run.font_size(),
             format: format_index,
             color: format.color,
