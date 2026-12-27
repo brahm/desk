@@ -1135,13 +1135,34 @@ def draw_anchor(cr, x, y, w, h):
     cr.fill()
 
 
+def draw_link(cr, x, y, w, h):
+    """The badge of an object with a link, at its lower right corner."""
+    _shape(cr, x, y, w, h)
+    _handles(cr, x, y, w, h)
+    cx, cy = x + w - 14, y + h - 14
+    cr.set_source_rgb(1, 1, 1)
+    cr.arc(cx, cy, 9.5, 0, 2 * math.pi)
+    cr.fill()
+    cr.set_source_rgb(*ACCENT)
+    cr.arc(cx, cy, 8, 0, 2 * math.pi)
+    cr.fill()
+    cr.set_source_rgb(1, 1, 1)
+    cr.set_line_width(1.6)
+    cr.move_to(cx - 3, cy + 3)
+    cr.line_to(cx + 3, cy - 3)
+    cr.move_to(cx - 1.6, cy - 3)
+    cr.line_to(cx + 3, cy - 3)
+    cr.line_to(cx + 3, cy + 1.6)
+    cr.stroke()
+
+
 canvas.OBJECTS.update({
     'effects': draw_effects, 'line': draw_line, 'connection': draw_connection, 'locked': draw_locked,
     'movie': draw_movie, 'sound': draw_sound, 'equation': draw_equation, 'gallery': draw_gallery,
     'gallery-empty': draw_gallery_empty, 'group': draw_group, 'inside-group': draw_inside_group,
     'drawing': draw_drawing, 'model': draw_model, 'pictured': draw_pictured, 'mixed': draw_mixed,
     'mask': draw_mask, 'alpha': draw_alpha, 'points': draw_points, 'pen': draw_pen,
-    'thread': draw_thread, 'anchor': draw_anchor,
+    'thread': draw_thread, 'anchor': draw_anchor, 'link': draw_link,
 })
 
 

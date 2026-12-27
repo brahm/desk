@@ -193,7 +193,7 @@ In any document, an object moved to the section layout, such as a logo or a wate
 
 ### Bookmarks and links
 
-A bookmark names a place in the document. Add one with *Insert › Bookmark*; the *Bookmarks* tab lists them. *Insert › Link* turns the selected text or object into a link to a web page, an email address, a phone number, another document, a bookmark or, in a page layout document, a page.
+A bookmark names a place in the document. Add one with *Insert › Bookmark*; the *Bookmarks* tab lists them. *Insert › Link* turns the selected text or object into a link to a web page, an email address, a phone number, another document, a bookmark or, in a page layout document, a page. An object with a link shows a round arrow in its lower right corner. Click it to see or change the link, or to follow it.
 
 ## Reviewing and revising
 

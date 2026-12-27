@@ -26,7 +26,8 @@ fn takes_placeholder_click(object: &Object, selected: bool) -> bool {
 
 impl TextEditor {
     /// The pointer for a point of the area, by what a press there does,
-    /// as `press_object` decides it: the arrow over the arrows of a
+    /// as `press_object` decides it: the hand of links over the badge of an
+    /// object with a link; the arrow over the arrows of a
     /// gallery and the controls of a chart, which are buttons; the open
     /// hand over the handle that turns a 3D object and over the green
     /// controls of a shape; the resize pointer over a handle of a
@@ -38,6 +39,9 @@ impl TextEditor {
     /// only selects, locked or, in Screen View, not in the text. `None`
     /// off the objects, where the text and its links decide.
     pub(super) fn object_pointer(&self, x: f64, y: f64, turning: bool) -> Option<&'static str> {
+        if self.link_badge_at(x, y).is_some() {
+            return Some("pointer");
+        }
         let (page, px, py) = self.view.page_at(x, y)?;
         let (px, py) = (px as f32, py as f32);
         if self.gallery_step_at(page, px, py).is_some()

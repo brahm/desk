@@ -114,6 +114,8 @@ struct State {
     threads: Vec<ThreadMark>,
     /// Where the text of an object does not fit (OBJ-12).
     clipped: Vec<ClippedMark>,
+    /// The badges of the objects with a link (B-316).
+    link_badges: Vec<LinkBadge>,
 }
 
 /// The mark of a text box in the threads of the document, while a text box
@@ -137,6 +139,21 @@ pub struct ThreadMark {
     /// The color of the thread.
     pub color: desk_model::Rgba,
 }
+
+/// The badge of an object with a link: a round arrow inside its lower right
+/// corner (B-316).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct LinkBadge {
+    /// The page it is on.
+    pub page: usize,
+    /// The corner of the object, in points on the page.
+    pub corner: (f64, f64),
+    /// How far its center is from the corner, in pixels.
+    pub inward: (f64, f64),
+}
+
+/// The radius of the badge of a link with its white edge, in pixels.
+const LINK_RADIUS: f64 = 9.5;
 
 /// The radius of the dot of a pin, in pixels.
 const PIN_RADIUS: f64 = 5.0;
@@ -530,6 +547,7 @@ impl DocumentView {
             pins: Vec::new(),
             threads: Vec::new(),
             clipped: Vec::new(),
+            link_badges: Vec::new(),
             outlines: Vec::new(),
             fixed_guides: Vec::new(),
             template_guides: Vec::new(),
@@ -866,6 +884,23 @@ impl DocumentView {
         (state.threads, state.clipped) = (marks, clipped);
         drop(state);
         self.area.queue_draw();
+    }
+
+    /// Shows the badges of the objects with a link (B-316).
+    pub fn set_link_badges(&self, badges: Vec<LinkBadge>) {
+        if self.state.borrow().link_badges == badges {
+            return;
+        }
+        self.state.borrow_mut().link_badges = badges;
+        self.area.queue_draw();
+    }
+
+    /// Whether a point of the area is on a badge.
+    pub fn on_link_badge(&self, badge: &LinkBadge, x: f64, y: f64) -> bool {
+        let scale = self.scale();
+        let ((cx, cy), (dx, dy)) = (badge.corner, badge.inward);
+        self.to_area(badge.page, cx + dx / scale, cy + dy / scale)
+            .is_some_and(|(cx, cy)| (x - cx).hypot(y - cy) <= LINK_RADIUS)
     }
 
     /// Shows the outlines of the layout view, or none (INT-09).
@@ -2002,6 +2037,7 @@ fn draw_marks(
     draw_pins(cr, state, page, rect, scale);
     draw_threads(cr, state, page, rect, scale);
     draw_clipped(cr, state, page, rect, scale);
+    draw_link_badges(cr, state, page, rect, scale);
     draw_drag_label(cr, state, page, rect, scale);
     let Some(caret) = state.caret.filter(|c| c.page == page) else {
         return;
@@ -2149,6 +2185,39 @@ fn draw_threads(cr: &gtk::cairo::Context, state: &State, page: usize, rect: &Pag
                 cr.stroke().ok();
             }
         }
+    }
+    cr.restore().ok();
+}
+
+/// The badges of the objects with a link: an arrow in white on a circle of
+/// the accent color, with a white edge (B-316).
+fn draw_link_badges(
+    cr: &gtk::cairo::Context,
+    state: &State,
+    page: usize,
+    rect: &PageRect,
+    scale: f64,
+) {
+    cr.save().ok();
+    cr.set_line_width(1.6);
+    for badge in state.link_badges.iter().filter(|b| b.page == page) {
+        let x = rect.x + badge.corner.0 * scale + badge.inward.0;
+        let y = rect.y + badge.corner.1 * scale + badge.inward.1;
+        let circle = std::f64::consts::TAU;
+        cr.new_path();
+        cr.arc(x, y, LINK_RADIUS, 0.0, circle);
+        cr.set_source_rgb(1.0, 1.0, 1.0);
+        cr.fill().ok();
+        cr.arc(x, y, LINK_RADIUS - 1.5, 0.0, circle);
+        cr.set_source_rgb(0.21, 0.52, 0.89);
+        cr.fill().ok();
+        cr.set_source_rgb(1.0, 1.0, 1.0);
+        cr.move_to(x - 3.0, y + 3.0);
+        cr.line_to(x + 3.0, y - 3.0);
+        cr.move_to(x - 1.6, y - 3.0);
+        cr.line_to(x + 3.0, y - 3.0);
+        cr.line_to(x + 3.0, y + 1.6);
+        cr.stroke().ok();
     }
     cr.restore().ok();
 }

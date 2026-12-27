@@ -1776,6 +1776,67 @@ fn t154_s202_the_text_of_a_link_changes_on_every_surface() {
     });
 }
 
+/// T154, S202, NS-1734 (B-316): a round arrow inside the lower right corner
+/// of an object with a link opens the popover of the link.
+#[test]
+fn b316_the_badge_of_a_link_opens_its_popover() {
+    use gtk::prelude::{ActionMapExtManual, WidgetExt};
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            let opened = std::rc::Rc::new(std::cell::Cell::new(0));
+            let actions = gtk::gio::SimpleActionGroup::new();
+            let count = opened.clone();
+            actions.add_action_entries([gtk::gio::ActionEntry::builder("edit-link")
+                .activate(move |_, _, _| count.set(count.get() + 1))
+                .build()]);
+            editor
+                .view
+                .area()
+                .insert_action_group("win", Some(&actions));
+            let plain = shape(editor, NewShape::Star, (60.0, 60.0, 90.0, 90.0));
+            let id = shape(editor, NewShape::Rectangle, (200.0, 60.0, 160.0, 80.0));
+            let corner = spot(editor, id, 1.0, 1.0);
+            let badge = (corner.0 - 14.0, corner.1 - 14.0);
+            assert!(!editor.press_link_badge(badge.0, badge.1), "{surface}");
+            editor.set_link("https://a.org");
+            editor.select_objects(vec![plain]);
+            assert_eq!(
+                editor.object_pointer(badge.0, badge.1, false),
+                Some("pointer")
+            );
+            // Only on the circle: the corner beside it is the object's.
+            for (dx, dy) in [(12.0, 0.0), (0.0, -12.0), (9.0, 9.0)] {
+                let at = (badge.0 + dx, badge.1 + dy);
+                assert!(!editor.press_link_badge(at.0, at.1), "{surface}");
+            }
+            assert_eq!((opened.get(), editor.selected_objects()), (0, vec![plain]));
+            assert!(editor.press_link_badge(badge.0 + 6.0, badge.1), "{surface}");
+            assert_eq!((opened.get(), editor.selected_objects()), (1, vec![id]));
+            assert!(editor.has_link(), "{surface}");
+            // Also while a text is typed in, whose object it leaves.
+            let boxed = shape(editor, NewShape::TextBox, (60.0, 200.0, 160.0, 80.0));
+            editor.edit_text_box(boxed, 0, None);
+            editor.replace_selection("Typing", "Words");
+            assert!(editor.press_link_badge(badge.0, badge.1), "{surface}");
+            assert!(editor.story().is_none(), "{surface}");
+            assert_eq!((opened.get(), editor.selected_objects()), (2, vec![id]));
+            // It turns with its object, here to the lower left corner.
+            editor.set_object("Rotate", |object| object.rotation = 18_000);
+            assert!(!editor.press_link_badge(badge.0, badge.1), "{surface}");
+            let upper = spot(editor, id, 0.0, 0.0);
+            assert!(editor.press_link_badge(upper.0 + 14.0, upper.1 + 14.0));
+            editor.set_object("Rotate", |object| object.rotation = 0);
+            // Inside a group it is there, and selects its object alone.
+            editor.select_objects(vec![plain, id]);
+            editor.group_objects();
+            assert!(editor.press_link_badge(badge.0, badge.1), "{surface}");
+            assert_eq!(editor.selected_objects(), [id], "{surface}");
+            editor.set_link("");
+            assert!(!editor.press_link_badge(badge.0, badge.1), "{surface}");
+        });
+    });
+}
+
 /// Selects the cells of a table between two.
 pub(crate) fn select_cells(editor: &TextEditor, id: NodeId, from: (u32, u32), to: (u32, u32)) {
     editor.select_cell(id, from);

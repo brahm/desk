@@ -277,7 +277,7 @@ T147	numbers	Done	C3	SF-44	Text	4	0	0	0	reusable	Every row of the survey that ci
 T148	numbers	Started	C3	SF-44	Text	6	4	0	1	adjust	The app does not use it yet, so it takes the mark of its function. The formats and the update of the fields of date are B-127 (W7), Rotate to Horizontal is B-100 (X1), and the phonetic guide of a cell is B-326 (C4).	B-100 B-127 B-326	Languages: bidirectional, vertical, phonetic guide, CJK
 T149	numbers	Done	C3	SF-19	Documents	3	0	0	3	reusable	Every row of the survey that cites it was seen to work.	-	Formatting by spreadsheet language
 T153	numbers	Done	C2	SF-29	Canvas	6	0	1	0	review	Not run on screen: NS-0110 Equation….	-	Equations 🧩 (in '09)
-T154	numbers	Started	C3	SF-43	Text	20	2	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-316 B-317	Links on text and objects
+T154	numbers	Started	C3	SF-43	Text	21	1	0	0	adjust	The app does not use it yet, so it takes the mark of its function. Seven rows of Pages differ or are absent (B-127). The targets of each app are its extension.	B-127 B-317	Links on text and objects
 T155	numbers	Done	C2	SF-26	Canvas	14	0	1	0	review	Not run on screen: NS-0111 Choose….	-	Images 🌐💲 (in 15)
 T156	numbers	Done	C2	SF-26	Canvas	5	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Remove background 🤖 (in 15)
 T157	numbers	Done	C2	SF-26	Canvas	9	0	0	0	reusable	Every row of the survey that cites it was seen to work.	-	Image adjustments

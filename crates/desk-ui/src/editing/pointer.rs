@@ -81,7 +81,8 @@ impl TextEditor {
             }
             // A click on an object selects it, or on a handle of one
             // starts resizing it (OBJ-33).
-            if this.press_thread(x, y)
+            if (presses == 1 && this.press_link_badge(x, y))
+                || this.press_thread(x, y)
                 || this.press_object(presses, x, y, gesture.current_event_state())
             {
                 this.state.borrow_mut().drag_from = None;
@@ -379,7 +380,8 @@ impl TextEditor {
                 return false;
             }
             let (x, y) = (f64::from(x), f64::from(y));
-            if let Some(link) = this.cell_link_under(x, y) {
+            let badge = this.link_badge_at(x, y).map(|(.., link)| link);
+            if let Some(link) = badge.or_else(|| this.cell_link_under(x, y)) {
                 let state = this.state.borrow();
                 let words = super::links::link_words(Self::main_document(&state), &link);
                 tooltip.set_text(Some(&words));

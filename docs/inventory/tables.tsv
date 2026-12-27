@@ -154,7 +154,7 @@ T150	3.9 Text and styles	Dictation 🤖🌐	Only 15	15.4	D-001	Out: AI, online o
 T151	3.9 Text and styles	Predictive text 🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Predictive text
 T152	3.9 Text and styles	Translation 🌐🤖	Only 15	15.4	D-001	Out: AI, online or paid (D-004)	Out of scope	-	-	Translation
 T153	3.9 Text and styles	Equations 🧩 (in '09)	Different	15.4	D-001	In	Done	-	C2	LaTeX/MathML equations
-T154	3.9 Text and styles	Links on text and objects	Different	15.4	D-001	In	Started	-	C3	Links of Writer; phone and another sheet are missing
+T154	3.9 Text and styles	Links on text and objects	Different	15.4	D-001	In	Started	-	C3	Links of the text and of objects, with the badge of an object (D-204); links in part of the text of a cell come with C4 (B-317)
 T155	3.10 Objects: images, shapes, media	Images 🌐💲 (in 15)	Different	15.4	D-001	In	Done	-	C2	PNG, JPEG, SVG, HEIC and PDF, with the mask and Replace
 T156	3.10 Objects: images, shapes, media	Remove background 🤖 (in 15)	Different	15.4, plus what the '09 did	D-001, D-003	In	Done	-	C2	That of the 15 uses AI; the Instant Alpha of Writer holds
 T157	3.10 Objects: images, shapes, media	Image adjustments	Different	15.4	D-001	In	Done	-	C2	Adjust Image of Writer
