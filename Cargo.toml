@@ -89,6 +89,8 @@ lopdf = { version = "0.47.0", default-features = false }
 # them as TIFF.
 png = "0.18.1"
 tiff = { version = "0.11.3", default-features = false, features = ["deflate", "lzw"] }
+# The LZW of the TIFF textures of 3D models, as the crate `tiff` has it.
+weezl = "0.1.12"
 # The images of documents: JPEG as it came, GIF as PNG, and PDF drawn as
 # it is by Poppler, which comes with GNOME.
 gif = { version = "0.14.2", default-features = false, features = ["std"] }

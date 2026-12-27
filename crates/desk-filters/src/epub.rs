@@ -379,8 +379,12 @@ struct Book<'a> {
     chapter_of: HashMap<NodeId, usize>,
     bookmarks: HashMap<String, usize>,
     /// The id in the book of each bookmark, unique even where two names
-    /// make the same id, and the ids written.
+    /// make the same id, those ids, and the last number added to one of
+    /// them, for the whole book.
     bookmark_ids: HashMap<String, String>,
+    bookmarks_taken: HashSet<String>,
+    bookmark_number: usize,
+    /// The ids of bookmarks written.
     written_ids: HashSet<String>,
     /// Writing the text of a note, where a note mark has nowhere to go.
     in_note: bool,
@@ -418,6 +422,8 @@ impl<'a> Book<'a> {
             chapter_of: HashMap::new(),
             bookmarks: HashMap::new(),
             bookmark_ids: HashMap::new(),
+            bookmarks_taken: HashSet::new(),
+            bookmark_number: 1,
             written_ids: HashSet::new(),
             in_note: false,
             note_numbers: HashMap::new(),
@@ -1005,12 +1011,12 @@ impl<'a> Book<'a> {
             return id.clone();
         }
         let base = bookmark_id(name);
-        let taken: HashSet<&String> = self.bookmark_ids.values().collect();
         let mut id = base.clone();
-        let mut n = 2;
-        while taken.contains(&id) {
-            id = format!("{base}-{n}");
-            n += 1;
+        // The number only grows, so that thousands of names that make one
+        // id do not each try every number again, as in Word (S-018).
+        while !self.bookmarks_taken.insert(id.clone()) {
+            self.bookmark_number += 1;
+            id = format!("{base}-{}", self.bookmark_number);
         }
         self.bookmark_ids.insert(name.to_owned(), id.clone());
         id

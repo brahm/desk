@@ -62,24 +62,13 @@ fn read_zip<R: std::io::Read + std::io::Seek>(
     archive: &mut zip::ZipArchive<R>,
     mut left: u64,
 ) -> Result<PagesDocument, IworkError> {
-    if let Some(objects) = zip_archives(archive, false)? {
-        let names: Vec<String> = archive
-            .file_names()
-            .filter_map(|name| name.ok().map(|name| name.into_owned()))
-            .collect();
-        let mut document = iwa::pages::read_with(&objects, &|path| {
-            names.iter().any(|n| package::zip_name_is(n, path))
-        })?;
-        for name in document.file_paths() {
-            if let Some(file) = package::zip_file(archive, &name, &mut left) {
-                document.files.push((name, file));
-            }
-        }
-        return Ok(document);
-    }
-    let mut document = parse_pages(&package::zip_index(archive)?)?;
+    let entries = package::zip_entries(archive);
+    let mut document = match zip_archives(archive, false)? {
+        Some(objects) => iwa::pages::read_with(&objects, &|path| entries.contains_key(path))?,
+        None => parse_pages(&package::zip_index(archive)?)?,
+    };
     for name in document.file_paths() {
-        if let Some(file) = package::zip_file(archive, &name, &mut left) {
+        if let Some(file) = package::zip_file(archive, &entries, &name, &mut left) {
             document.files.push((name, file));
         }
     }
@@ -154,13 +143,9 @@ fn zip_archives<R: std::io::Read + std::io::Seek>(
         if nested {
             return Ok(None);
         }
-        let inner = names.iter().find(|n| {
-            *n == "Index.zip"
-                || n.split_once('/')
-                    .is_some_and(|(_, rest)| rest == "Index.zip")
-        });
         let mut left = MAX_INDEX;
-        return match inner.and_then(|name| package::zip_file(archive, name, &mut left)) {
+        let entries = package::zip_entries(archive);
+        return match package::zip_file(archive, &entries, "Index.zip", &mut left) {
             Some(bytes) => zip_archives(
                 &mut zip::ZipArchive::new(std::io::Cursor::new(bytes))?,
                 true,
