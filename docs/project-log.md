@@ -4350,6 +4350,44 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Show the badge of an object with a link (B-316) (#643)
+
+##### What this changes
+
+An object with a link shows a round arrow inside its lower right corner, on a page, on a sheet and on a slide. A click on it opens the popover of the link, as in iWork 16.0, with the address, Edit and Open Link.
+
+- The badge turns with the object, and an object inside a group has its own.
+- It hides while the object is dragged, and in Screen View. Print, PDF and the files do not have it.
+- With the pointer over it, a tooltip shows the whole address, as over a link of the text.
+- The approved picture is stored as writer/249.
+
+##### Inventory rows and decisions
+
+- D-204 records that the maker approved the picture on 25 December. B-316 is closed, the last open row of the backlog of phase C3.
+- T154 and S202 have the badge. Links in part of the text of a cell come with C4 (B-317).
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- A test presses the badge on a page, on a sheet and on a slide: on the circle and beside it, turned, inside a group, and while a text box is typed in.
+- The badge was seen in the three apps, at more than one zoom.
+- The unit and widget tests of the interface pass, and the interface tests of the three apps.
+
+##### Risk of merging
+
+- Low. A press on the badge comes before a press on the object, and no other press changes.
+
+##### Left undone
+
+- Nothing.
+
+##### Records updated
+
+- The specification, the mockups, the survey of Numbers, the inventory, the backlog, the decisions and the two manuals.
+
 #### Fill the cells beside a formula with its array (T107) (#642)
 
 ##### What this changes

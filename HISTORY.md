@@ -12,6 +12,7 @@ is on the [progress dashboard](https://brahm.github.io/desk/painel/).
 
 ## Changes since the last release
 
+* Show the badge of an object with a link (B-316) (#643)
 * Fill the cells beside a formula with its array (T107) (#642)
 * Give the formulas 302 of the functions of Numbers (T106) (#641)
 * Compute large tables whole, and write formulas that LibreOffice reads (#640)

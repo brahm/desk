@@ -20,6 +20,7 @@ gi.require_version('Adw', '1')
 from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
 import canvas
+import cells
 import kit
 import objects
 import panes
@@ -217,12 +218,20 @@ CONTEXT_MENUS = {
 }
 
 
+def menu_at(menu, x, y):
+    """Opens a menu beside a point of the window."""
+    def after(win):
+        pop = Gtk.PopoverMenu.new_from_model(menu_model(*menu))
+        texts._point(tag(pop, 'menu.open'), win, x, y)
+    return after
+
+
 def context_popover(kind, x, y):
     """Opens the context menu of the kind of thing under the pointer. The
     command register gives each kind its own menu (B-168); today one menu
     serves every selection."""
     def after(win):
-        menu = {'thread': objects.THREAD_MENU, 'corrected': texts.CONTEXT_MENU}.get(kind) or CONTEXT_MENUS[kind]
+        menu = {'thread': objects.THREAD_MENU, 'corrected': texts.CONTEXT_MENU, **cells.MENUS}.get(kind) or CONTEXT_MENUS[kind]
         pop = Gtk.PopoverMenu.new_from_model(menu_model(*menu))
         pop.set_parent(win.get_content())
         pop.set_has_arrow(False)
@@ -575,7 +584,7 @@ def app_pane(key, app, prefix=None):
              if key.endswith(end) and not (key == 'sound.arrange' and row[0] == 'Group')]
     locked = key == 'locked.arrange'
     groups = []
-    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key) or panes.PANES[key]):
+    for n, (title, flag, rows) in enumerate(objects.PANES.get(key) or texts.pane(key) or cells.pane(key) or panes.PANES[key]):
         if flag == 'header' or (flag == 'paged' and app != 'writer') or (flag == 'slides' and app != 'slides'):
             continue
         # every app locks an object, and only Desk Writer has the group of the wrap
@@ -592,6 +601,8 @@ def app_pane(key, app, prefix=None):
             if callable(row):
                 made = row()
                 built += made if isinstance(made, list) else [made]
+                continue
+            if 'tables' in row[3:] and app != 'tables':
                 continue
             made = _pane_rows(*row[:3])
             for r in made if 'off' in row[3:] else []:
@@ -707,13 +718,13 @@ def inspector_width(app, level, context):
 # ---------------------------------------------------------------- document
 
 
-def tables_formula_bar(editing=False):
+def tables_formula_bar(editing=False, text='=SUM(B2:E2)'):
     """The formula bar: the active cell and its content. The quick formulas
     are in the header bar, where Numbers 16.0 has them."""
     ref = menu_button(text='F2', tip='Active cell', cid='formula.cell',
                       menu=menu_model(['Go to cell…'], [{'title': 'Tables'}, 'Fixed expenses', 'Rates']))
     classes(ref, 'flat', 'numeric')
-    entry = Gtk.Entry(text='=SUM(B2:E2)', hexpand=True)
+    entry = Gtk.Entry(text=text, hexpand=True)
     classes(entry, 'formula-entry')
     kids = [ref, tag(entry, 'formula.field')]
     if editing:
@@ -724,12 +735,20 @@ def tables_formula_bar(editing=False):
     return tag(bar, 'formula.bar')
 
 
-def sheets_bar(narrow=False):
+def sheets_bar(narrow=False, result=None):
+    """The sheets, and the functions of the selected cells or, while a formula
+    is typed, its `result`."""
     switch = toggle_group([(n, n, None, None) for n in tables.SHEETS], 1, 'bottom.sheets', 'round',
                           'sheet-switch')
     kids = [icon_button('list-add', 'Add sheet', 'bottom.add'), switch, expand()]
     if not narrow:
-        kids.append(tables.calc_chips())
+        # In a narrow window the results scroll, so that the window can shrink.
+        kids.append(Gtk.ScrolledWindow(child=tables.calc_chips(values=result),
+                                       hscrollbar_policy=Gtk.PolicyType.EXTERNAL,
+                                       vscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_width=True))
+        if not result:
+            kids.append(menu_button(icon='view-more', tip='Choose the Functions', cid='calc.functions',
+                                    menu=menu_model(*cells.CALCULATIONS)))
     bottom = hbox(*kids, spacing=6)
     classes(bottom, 'toolbar', 'bottombar')
     return tag(bottom, 'bottom.bar')
@@ -784,7 +803,10 @@ def document_area(app, context, narrow=None, view=None, shows=None, mode=None):
         sel = context if context in ('text', 'shape', 'image') else 'text'
         return writer.doc_view(sel, rulers=not narrow, overlays=over)
     if app == 'tables':
-        return tables.sheet_view('chart' if context == 'chart' else 'range', overlays=over)
+        if mode == 'formula':
+            over.append(cells.formula_editor())
+        kind = {'chart': 'chart'}.get(context, mode if mode in ('bars', 'formula') else 'range')
+        return tables.sheet_view(kind, overlays=over)
     if view == 'light-table':
         table = Gtk.ScrolledWindow(child=canvas.light_table(12, 3, 196), vexpand=True, hexpand=True,
                                    hscrollbar_policy=Gtk.PolicyType.NEVER)
@@ -825,7 +847,7 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     width = min(inspector_width(app, level, context), 332) if narrow else inspector_width(app, level, context)
     old, shell.INSPECTOR_W = shell.INSPECTOR_W, width
     try:
-        pane = inspector(app, level, context, tab)
+        pane = cells.functions_pane() if mode_bar == 'formula' else inspector(app, level, context, tab)
     finally:
         shell.INSPECTOR_W = old
     body = shell.split(pane, doc, width, Gtk.PackType.END, collapsed=small,
@@ -839,11 +861,11 @@ def window(win, app, level=FORMAT, context=None, tab=None, mode=None, find=None,
     if find:
         tops.append(find_bar(replace=find == 'replace'))
     if app == 'tables':
-        tops.append(tables_formula_bar())
+        tops.append(tables_formula_bar(True, cells.FORMULA) if mode_bar == 'formula' else tables_formula_bar())
     for b in ([banner] if isinstance(banner, str) else (banner or [])):
         title, button, cid = BANNERS[b]
         tops.append(tag(Adw.Banner(title=title, button_label=button, revealed=True), cid))
-    bottom = [sheets_bar(bool(narrow))] if app == 'tables' else []
+    bottom = [sheets_bar(bool(narrow), cells.RESULT if mode_bar == 'formula' else None)] if app == 'tables' else []
     content = shell.toolbar_view(view_, top=tops, bottom=bottom)
     win.set_content(shell.split(sidebar(app, mode), content, shell.SIDEBAR_W, collapsed=bool(narrow),
                                 show=side_shown))
@@ -1373,6 +1395,42 @@ def _scenes():
                 settings_dialog(app, 'auto'), size=(1280, 1700))
             add(app, 415, 'menu-context-text', f'{nm} P · context menu of the text', w(app),
                 context_popover('corrected', 560, 110), size=(1280, 960))
+        # the tables of phase C4 (B-271): the panes are drawn in the three
+        # apps, and what is one for them in Desk Tables
+        if app == 'tables':
+            for n, slug, title, shows in cells.SCENES:
+                add(app, n, slug, f'{nm} P · {title}', cells.showing(shows, w(app, tab='cell')), tall=True)
+            rules = cells.showing('rules', w(app, tab='cell'))
+            for n, slug, title, build, after, size in (
+                    (510, 'menu-data-format', 'data formats', w(app, tab='cell'), menu_at(cells.DATA_FORMATS, 1190, 232),
+                     (1280, 960)),
+                    (511, 'popover-border-styles', 'border styles', w(app, tab='cell'), popup('insp.border-styles'),
+                     (1280, 1400)),
+                    (512, 'popover-rules', 'new highlighting rule', rules, popup('insp.rules'), (1280, 1700)),
+                    (513, 'menu-table-style', 'commands of a table style', w(app, tab='table'),
+                     popup('insp.table-style'), (1280, 720)),
+                    (514, 'dialog-custom-format-number', 'custom format of a number', w(app, tab='cell'),
+                     cells.custom_format('Number', True), (1280, 820)),
+                    (515, 'dialog-custom-format-date', 'custom format of a date', w(app, tab='cell'),
+                     cells.custom_format('Date & Time'), (1280, 820)),
+                    (516, 'dialog-custom-format-text', 'custom format of a text', w(app, tab='cell'),
+                     cells.custom_format('Text'), (1280, 820)),
+                    (517, 'menu-column', 'menu of a column', w(app, mode_bar='bars'),
+                     context_popover('column', 640, 160), (1280, 960)),
+                    (518, 'menu-row', 'menu of a row', w(app, mode_bar='bars'), context_popover('row', 226, 240),
+                     (1280, 960)),
+                    (519, 'menu-table', 'menu of a table', w(app, mode_bar='bars'), context_popover('table', 226, 160),
+                     (1280, 960)),
+                    (520, 'formula-editor', 'a formula being typed', w(app, mode_bar='formula'), None, (1280, 860)),
+                    (521, 'menu-calculations', 'functions of the bar at the foot', w(app),
+                     popup('calc.functions'), (1280, 720)),
+                    (523, 'menu-format-token', 'menu of a piece of a custom format', w(app, tab='cell'),
+                     cells.custom_format('Number', token=True), (1280, 820)),
+                    (524, 'menu-formula-token', 'menu of a reference in a formula', w(app, mode_bar='formula'),
+                     popup('editor.range'), (1280, 860))):
+                add(app, n, slug, f'{nm} P · {title}', build, after, size=size)
+        add(app, 522, 'table-bars', f'{nm} P · a table with its bars',
+            w(app, context='table', **({'mode_bar': 'bars'} if app == 'tables' else {'shows': 'table-bars'})))
         # narrower windows
         add(app, 90, 'narrow-640', f'{nm} P · 640 px', w(app, narrow='half'), size=(640, 720))
         add(app, 91, 'narrow-640-sidebar', f'{nm} P · 640 px, sidebar', w(app, narrow='half-side'),
