@@ -438,7 +438,7 @@ which other programs draw solid.
 
 - Feature: everything Desk keeps of a chart: its type, data, series,
   axes with their reference lines (W144), minor steps and the angle of
-  their labels (B-087), the look of its gridlines, tick marks, error bars and
+  their labels (B-087), the look of its gridlines, tick marks (also the minor ones), error bars and
   other lines, its background, its border and its shadows, the format of its numbers and the sums of
   its stacks (B-123), the shape of 3D bars (B-086), labels and styles
   (the GRF rows), the controls and the data set shown of an interactive

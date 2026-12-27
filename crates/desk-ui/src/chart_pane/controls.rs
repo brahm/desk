@@ -9,20 +9,21 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use desk_model::Fill;
-use desk_model::chart::Chart;
-use desk_model::table::Border;
+use desk_model::chart::{Chart, ChartLine, DEFAULT_SHADOW, NumberStyle};
+use desk_model::table::{Border, Format, Locale, Negative};
+use desk_model::{Fill, NodeId};
 
+use crate::cell_format_pane::{FormatRows, Formatted, free_number, show_free_number};
 use crate::editing::TextEditor;
 use crate::fill_rows::{FillRows, Kind};
 use crate::formatting::EditorOf;
 use crate::graphic_pane::BLUE;
-use crate::i18n::tr;
+use crate::i18n::{n_, tr};
 use crate::rows;
 use crate::table_lines::{Change, LineRows};
 
 /// What shows a chart in a row.
-type Show = Box<dyn Fn(&Chart)>;
+type Show = Rc<dyn Fn(&Chart)>;
 
 /// What a change does after it.
 type After = Box<dyn Fn(&TextEditor)>;
@@ -33,6 +34,49 @@ pub(super) struct Controls {
     updating: Cell<bool>,
     shows: RefCell<Vec<Show>>,
     after: RefCell<Option<After>>,
+    /// How the numbers of the rows are written.
+    locale: Rc<RefCell<Locale>>,
+    /// The chart that the rows show.
+    chart: Rc<Cell<Option<NodeId>>>,
+}
+
+/// A change of one of the rows of a line of a chart.
+#[derive(Clone, Copy)]
+pub(super) enum LineChange {
+    Line(Change),
+    Shadow(bool),
+}
+
+impl LineChange {
+    /// Changes a line and whether it shows. One that shows again looks as it
+    /// did.
+    pub(super) fn apply(self, on: &mut bool, line: &mut ChartLine) {
+        match self {
+            Self::Line(change) => {
+                let new = change.of(on.then_some(line.line), line.line);
+                *on = new.is_some();
+                line.line = new.unwrap_or(line.line);
+            }
+            Self::Shadow(on) => line.shadow = on.then_some(DEFAULT_SHADOW),
+        }
+    }
+}
+
+/// The places in the menu of formats of those that a label can have (NS-0463).
+const LABEL_FORMATS: [usize; 7] = [1, 2, 3, 4, 6, 8, 9];
+
+/// The format that the rows show for a label that has none of its own: in a
+/// spreadsheet that of its cells, elsewhere a number as it is.
+fn format_of(editor: &TextEditor, style: &NumberStyle) -> Format {
+    match &style.format {
+        Some(format) => format.clone(),
+        None if editor.document().sheets().is_some() => Format::Automatic,
+        None => Format::Number {
+            decimals: None,
+            thousands: true,
+            negative: Negative::Minus,
+        },
+    }
 }
 
 /// What a spin row takes: the least and the most, the step, and the unit with
@@ -50,6 +94,8 @@ impl Controls {
             updating: Cell::new(false),
             shows: RefCell::new(Vec::new()),
             after: RefCell::new(None),
+            locale: Rc::default(),
+            chart: Rc::default(),
         })
     }
 
@@ -61,14 +107,22 @@ impl Controls {
     /// Shows a chart in every row.
     pub(super) fn show(&self, chart: &Chart) {
         let was = self.updating.replace(true);
-        for show in self.shows.borrow().iter() {
+        if let Some(editor) = (self.editor)() {
+            self.locale.replace(editor.locale());
+            self.chart.set(editor.selected_objects().first().copied());
+        }
+        // A row can add others, which show the chart after it.
+        for i in 0.. {
+            let Some(show) = self.shows.borrow().get(i).cloned() else {
+                break;
+            };
             show(chart);
         }
         self.updating.set(was);
     }
 
     pub(super) fn on_show(&self, show: impl Fn(&Chart) + 'static) {
-        self.shows.borrow_mut().push(Box::new(show));
+        self.shows.borrow_mut().push(Rc::new(show));
     }
 
     /// What a row calls with its new value: a step of the history that changes
@@ -83,14 +137,45 @@ impl Controls {
             let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
                 return;
             };
-            let Some(editor) = (this.editor)() else {
-                return;
-            };
-            editor.change_chart(name, |chart| set(chart, value));
-            if let Some(after) = this.after.borrow().as_ref() {
-                after(&editor);
+            if let Some(editor) = (this.editor)() {
+                this.change(&editor, name, |chart| set(chart, value));
             }
         }
+    }
+
+    fn change(&self, editor: &TextEditor, name: &str, change: impl FnOnce(&mut Chart)) {
+        editor.change_chart(name, change);
+        if let Some(after) = self.after.borrow().as_ref() {
+            after(editor);
+        }
+    }
+
+    /// What a control calls that chooses what the rows show of the chart, and
+    /// does not change it.
+    pub(super) fn looks<T: 'static>(
+        self: &Rc<Self>,
+        choose: impl Fn(&Chart, T) + 'static,
+    ) -> impl Fn(T) + 'static {
+        let weak = Rc::downgrade(self);
+        move |value| {
+            let Some(this) = weak.upgrade().filter(|this| !this.updating.get()) else {
+                return;
+            };
+            if let Some(chart) = (this.editor)().and_then(|editor| editor.selected_chart()) {
+                choose(&chart, value);
+                this.show(&chart);
+            }
+        }
+    }
+
+    /// How the numbers of the rows are written, of the chart that shows.
+    pub(super) fn locale(&self) -> Rc<RefCell<Locale>> {
+        self.locale.clone()
+    }
+
+    /// The chart that the rows show.
+    pub(super) fn chart(&self) -> Rc<Cell<Option<NodeId>>> {
+        self.chart.clone()
     }
 
     /// A group, there for the charts that `has` says.
@@ -173,6 +258,141 @@ impl Controls {
             }
         });
         row
+    }
+
+    /// A number of any size, with the decimals it has.
+    pub(super) fn number(
+        self: &Rc<Self>,
+        title: &str,
+        name: &'static str,
+        get: impl Fn(&Chart) -> Option<f64> + 'static,
+        set: impl Fn(&mut Chart, f64) + 'static,
+    ) -> rows::SpinRow {
+        let row = free_number(&tr(title), None, &self.locale);
+        let change = self.changes(name, set);
+        row.connect_value_notify(move |row| change(row.value()));
+        let (shown, locale) = (row.clone(), self.locale.clone());
+        self.on_show(move |chart| {
+            let value = get(chart);
+            shown.set_visible(value.is_some());
+            if let Some(value) = value {
+                show_free_number(&shown, value, &locale.borrow());
+            }
+        });
+        row
+    }
+
+    /// A line of text.
+    pub(super) fn entry(
+        self: &Rc<Self>,
+        title: &str,
+        name: &'static str,
+        get: impl Fn(&Chart) -> Option<String> + 'static,
+        set: impl Fn(&mut Chart, String) + 'static,
+    ) -> rows::EntryRow {
+        let row = rows::EntryRow::builder().title(tr(title)).build();
+        let change = self.changes(name, set);
+        row.connect_apply(move |row| change(row.text().to_string()));
+        let shown = row.clone();
+        self.on_show(move |chart| {
+            let text = get(chart);
+            shown.set_visible(text.is_some());
+            if let Some(text) = text.filter(|text| *text != shown.text()) {
+                shown.set_text(&text);
+            }
+        });
+        row
+    }
+
+    /// The rows of how a label writes its numbers: their format, and the text
+    /// before and after them.
+    pub(super) fn numbers(
+        self: &Rc<Self>,
+        group: &rows::Group,
+        get: impl Fn(&Chart) -> Option<NumberStyle> + Clone + 'static,
+        style: impl Fn(&mut Chart) -> Option<&mut NumberStyle> + Clone + 'static,
+    ) {
+        const NAME: &str = n_("Number Format");
+        let (read, change, save) = (get.clone(), style.clone(), style.clone());
+        let weak = Rc::downgrade(self);
+        let formatted = Formatted {
+            formats: Box::new(move |editor| {
+                let chart = editor.selected_chart();
+                let style = chart.and_then(|chart| read(&chart));
+                style.iter().map(|own| format_of(editor, own)).collect()
+            }),
+            change: Box::new(move |editor, edit| {
+                let Some(this) = weak.upgrade() else { return };
+                this.change(editor, NAME, |chart| {
+                    let Some(style) = change(chart) else { return };
+                    let mut format = format_of(editor, style);
+                    edit(&mut format);
+                    style.format = (format != Format::Automatic).then_some(format);
+                });
+            }),
+            save: Rc::new(move |editor, index, format| {
+                editor.save_chart_format(index, format, |chart, format| {
+                    if let Some(style) = save(chart) {
+                        style.format = Some(format);
+                    }
+                });
+            }),
+            automatic: Box::new(|editor| {
+                let sheets = editor.document().sheets().is_some();
+                sheets.then(|| tr("Same as Source Data"))
+            }),
+            offered: LABEL_FORMATS.to_vec(),
+        };
+        let rows = FormatRows::of(self.editor.clone(), formatted, &tr("Format"), group);
+        let (editor, shown) = (self.editor.clone(), get.clone());
+        self.on_show(move |chart| match editor() {
+            Some(editor) if shown(chart).is_some() => rows.show(&editor),
+            _ => rows.hide(),
+        });
+        type Part = fn(&mut NumberStyle) -> &mut String;
+        let parts: [(&str, Part); 2] = [
+            (n_("Prefix"), |style| &mut style.prefix),
+            (n_("Suffix"), |style| &mut style.suffix),
+        ];
+        for (title, part) in parts {
+            let (get, style) = (get.clone(), style.clone());
+            group.add(&self.entry(
+                title,
+                NAME,
+                move |chart| get(chart).map(|mut own| std::mem::take(part(&mut own))),
+                move |chart, text| {
+                    if let Some(style) = style(chart) {
+                        *part(style) = text;
+                    }
+                },
+            ));
+        }
+    }
+
+    /// The rows of a line of a chart: its kind, its color and its width, and
+    /// whether it casts a shadow, named in this order.
+    pub(super) fn chart_line(
+        self: &Rc<Self>,
+        group: &rows::Group,
+        [style, color, width, shadow]: [&str; 4],
+        name: &'static str,
+        get: impl Fn(&Chart) -> Option<Option<ChartLine>> + Clone + 'static,
+        set: impl Fn(&mut Chart, LineChange) + Clone + 'static,
+    ) {
+        let (line, change) = (get.clone(), set.clone());
+        self.line(
+            group,
+            [style, color, width, n_("None")],
+            name,
+            move |chart| Some(line(chart)?.map(|line| line.line)),
+            move |chart, new| change(chart, LineChange::Line(new)),
+        );
+        group.add(&self.switch(
+            shadow,
+            name,
+            move |chart| Some(get(chart)??.shadow.is_some()),
+            move |chart, on| set(chart, LineChange::Shadow(on)),
+        ));
     }
 
     /// A few choices side by side, each with its name and what it does.

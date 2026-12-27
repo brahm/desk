@@ -263,9 +263,17 @@ impl ItemRows {
         }
     }
 
+    /// Has the rows go.
+    pub(super) fn hide(&self) {
+        self.add.set_visible(false);
+        rows::Row::show(&self.start, false);
+        self.last.set_visible(false);
+    }
+
     /// Shows the menu that the cells share. Cells with menus of their own
     /// show no items: a change would give them all the same.
     pub(super) fn show(self: &Rc<Self>, editor: &TextEditor, formats: &[Format]) {
+        self.last.set_visible(true);
         let choices = shared_choices(formats);
         self.updating.set(true);
         let shown = choices.is_some();
@@ -322,7 +330,7 @@ mod tests {
                 select_cells(editor, id, (1, 1), (1, 1));
                 editor.set_cell_format(editor.fitted_control(Format::PopUp(Arc::default())));
                 let of = editor.clone();
-                let pane = super::super::FormatRows::new(Rc::new(move || Some(of.clone())));
+                let pane = super::super::FormatRows::new(Rc::new(move || Some(of.clone()))).0;
                 let items = &pane.items;
                 pane.show(editor);
                 let names = || -> Vec<String> {

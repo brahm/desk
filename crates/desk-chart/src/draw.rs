@@ -9,10 +9,10 @@ use std::f32::consts::PI;
 use desk_table::{CellFill, Format, LineEnd, Locale, Negative, Num, Rgba, Shadow};
 
 use crate::model::{
-    AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW, DataSetName,
-    ErrorBars, ErrorDirection, LabelPosition, LeaderLines, Lighting, NumberStyle, PointPlace,
-    PointValue, RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol, TickPlace,
-    TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
+    AxisId, AxisSide, BarShape, Chart, ChartKind, ChartLine, ChartPart, DEFAULT_SHADOW,
+    DataSetName, ErrorBars, ErrorDirection, LabelPosition, LeaderLines, Lighting, NumberStyle,
+    PointPlace, PointValue, RadarStyle, Scale, SeriesFill, SeriesKind, SeriesStyle, Symbol,
+    TickPlace, TrendKind, Trendline, ValueAxis, ValueLabels, darker, lighter,
 };
 use crate::stats;
 
@@ -723,10 +723,37 @@ impl Ctx<'_> {
 
     /// A tick mark at a point of the edge of the plot, `out` of it.
     fn tick(&mut self, at: (f32, f32), out: (f32, f32), place: TickPlace) {
+        self.mark_edge(at, out, place, 3.0);
+    }
+
+    /// The tick marks of an axis of values, and those of its minor steps, which
+    /// are half as long. `place` gives the point of a value, if it has a mark,
+    /// and what is out of the plot there.
+    fn value_ticks(
+        &mut self,
+        axis: &ValueAxis,
+        range: &Range,
+        place: impl Fn(f64) -> Option<((f32, f32), (f32, f32))>,
+    ) {
+        let major = match axis.ticks {
+            true => range.ticks(),
+            false => Vec::new(),
+        };
+        let minor = axis
+            .minor_ticks
+            .then(|| minor_values(range, axis.minor_steps));
+        for (values, long) in [(major, 3.0), (minor.unwrap_or_default(), 1.5)] {
+            for (at, out) in values.into_iter().filter_map(&place) {
+                self.mark_edge(at, out, axis.tick_place, long);
+            }
+        }
+    }
+
+    fn mark_edge(&mut self, at: (f32, f32), out: (f32, f32), place: TickPlace, long: f32) {
         let (inside, outside) = match place {
-            TickPlace::Inside => (3.0, 0.0),
-            TickPlace::Centered => (1.5, 1.5),
-            TickPlace::Outside => (0.0, 3.0),
+            TickPlace::Inside => (long, 0.0),
+            TickPlace::Centered => (long / 2.0, long / 2.0),
+            TickPlace::Outside => (0.0, long),
         };
         self.line(
             (at.0 - out.0 * inside, at.1 - out.1 * inside),
@@ -1694,7 +1721,13 @@ fn axis_label_width(cx: &Ctx<'_>, axis: &ValueAxis, range: &Range, side: Side) -
         .iter()
         .map(|v| axis_text(cx, axis, *v))
         .collect();
-    label_room(cx, ChartPart::ValueAxis, &texts, axis.label_angle, side)
+    label_room(
+        cx,
+        ChartPart::ValueAxis,
+        &texts,
+        value_angle(cx, axis),
+        side,
+    )
 }
 
 /// The values between two ticks of an axis where its minor gridlines go,
@@ -1721,6 +1754,15 @@ enum Side {
 /// The angle labels are written at, in degrees from -90 to 90 (B-087).
 fn label_angle(angle: i16) -> f32 {
     f32::from(angle.clamp(-90, 90))
+}
+
+/// The angle of the labels of an axis of values, which are level in 3D.
+fn value_angle(cx: &Ctx<'_>, axis: &ValueAxis) -> i16 {
+    if cx.chart.three_d {
+        0
+    } else {
+        axis.label_angle
+    }
 }
 
 /// How much room labels of an axis take out from the plot, across the
@@ -1881,7 +1923,6 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     let values = series_values(chart);
     let on_y2 = |s: usize| chart.on_second_axis(s);
     let kind_of = |s: usize| chart.drawn_as(s);
-    let zero = !matches!(chart.kind, ChartKind::Line) || chart.value_axis.min.is_none();
     // The axes span the values of every data set (W141).
     let all = series_values(cx.full);
     // What is computed from the values of a large chart is of all of them.
@@ -1891,12 +1932,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     } else {
         (chart, &values)
     };
-    let (lo, hi) = axis_extent(cx.full, &all, |s| !on_y2(s));
-    let r1 = value_range(&chart.value_axis, lo, hi, zero);
-    let r2 = two_axes.then(|| {
-        let (lo, hi) = axis_extent(cx.full, &all, on_y2);
-        value_range(&chart.value_axis2, lo, hi, true)
-    });
+    let r1 = category_range(cx.full, &all, AxisId::Value);
+    let r2 = two_axes.then(|| category_range(cx.full, &all, AxisId::Second));
     // Room for the labels and titles of the axes.
     let (mut x0, mut y0, mut w, mut h) = area;
     let cat_labels: Vec<String> = (0..nc).map(|c| chart.category_name(c).to_owned()).collect();
@@ -2059,7 +2096,7 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 .iter()
                 .map(|v| axis_text(cx, &chart.value_axis, *v))
                 .collect();
-            let (part, angle) = (ChartPart::ValueAxis, chart.value_axis.label_angle);
+            let (part, angle) = (ChartPart::ValueAxis, value_angle(cx, &chart.value_axis));
             keep_turned_labels_in(cx, part, &texts, angle, area, &mut x0, &mut w);
         }
     } else {
@@ -2112,7 +2149,8 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         let Some(r) = r else { continue };
         let at_right = ri == 1 || to_right;
         let ticks = r.ticks();
-        if axis.minor_gridlines && ri == 0 {
+        // An axis of values in 3D has its labels and its gridlines alone.
+        if axis.minor_gridlines && ri == 0 && !chart.three_d {
             for m in minor_values(r, axis.minor_steps) {
                 let p = pos(r, m);
                 let (a, b) = if horizontal {
@@ -2138,16 +2176,6 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 let (a, b) = ((a.0 + d.0, a.1 + d.1), (b.0 + d.0, b.1 + d.1));
                 cx.grid_line(a, b, &axis.grid);
             }
-            if axis.ticks {
-                let (at, out) = if horizontal {
-                    ((p, y0 + h), (0.0, 1.0))
-                } else if !at_right {
-                    ((x0, p), (-1.0, 0.0))
-                } else {
-                    ((x0 + w + d.0, p), (1.0, 0.0))
-                };
-                cx.tick(at, out, axis.tick_place);
-            }
             if axis.labels && (i > 0 || axis.min_label) {
                 let text = axis_text(cx, axis, *t);
                 let (at, side) = if horizontal {
@@ -2157,10 +2185,23 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 } else {
                     ((x0 + w + d.0, p), Side::Right)
                 };
-                axis_label(cx, ChartPart::ValueAxis, at, side, text, axis.label_angle);
+                let angle = value_angle(cx, axis);
+                axis_label(cx, ChartPart::ValueAxis, at, side, text, angle);
             }
         }
-        if axis.line {
+        if !chart.three_d {
+            cx.value_ticks(axis, r, |v| {
+                let p = pos(r, v);
+                Some(if horizontal {
+                    ((p, y0 + h), (0.0, 1.0))
+                } else if at_right {
+                    ((x0 + w, p), (1.0, 0.0))
+                } else {
+                    ((x0, p), (-1.0, 0.0))
+                })
+            });
+        }
+        if axis.line && !chart.three_d {
             if horizontal {
                 cx.line((x0, y0 + h), (x0 + w, y0 + h), 0.75, AXIS_COLOR);
             } else if !at_right {
@@ -2721,19 +2762,68 @@ fn shown_values(
         .collect()
 }
 
-/// The values the value axis of a chart shows, which its reference lines
-/// are of (W144); the Inspector takes one of them as the value of a line
-/// made custom. Those of an interactive chart are of the data set it
-/// shows (W141).
-pub fn value_axis_values(chart: &Chart) -> Vec<f64> {
+/// The values that an axis of a chart shows, which its reference lines are of
+/// (W144); the Inspector takes one of them as the value of a line made custom.
+/// Those of an interactive chart are of the data set it shows (W141).
+pub fn axis_values(chart: &Chart, axis: AxisId) -> Vec<f64> {
     if let Some(c) = chart.shown_data_set() {
-        return value_axis_values(&chart.data_set(c));
+        return axis_values(&chart.data_set(c), axis);
     }
     if chart.kind.has_x_values() {
-        return chart_points(chart).iter().flatten().map(|p| p.1).collect();
+        let points = chart_points(chart);
+        let of = |p: &Point| if axis == AxisId::X { p.0 } else { p.1 };
+        return points.iter().flatten().map(of).collect();
     }
     let values = series_values(chart);
-    shown_values(chart, &values, |s| !chart.on_second_axis(s))
+    let second = axis == AxisId::Second;
+    shown_values(chart, &values, |s| chart.on_second_axis(s) == second)
+}
+
+/// The least and the greatest value that an axis of values goes to, computed or
+/// fixed; none for a chart without it.
+pub fn axis_limits(chart: &Chart, axis: AxisId) -> Option<(f64, f64)> {
+    if !chart.axes().contains(&axis) {
+        return None;
+    }
+    let values = chart.values_on(axis)?;
+    let range = if chart.kind.has_x_values() {
+        let of = |p: &Point| if axis == AxisId::X { p.0 } else { p.1 };
+        let points = chart_points(chart);
+        range_of(values, points.iter().flatten().map(of))
+    } else if chart.kind == ChartKind::Radar {
+        radar_range(chart)
+    } else {
+        category_range(chart, &series_values(chart), axis)
+    };
+    Some((range.min, range.max))
+}
+
+/// The range of an axis of the values of points or of spokes, which goes to
+/// zero.
+fn range_of(axis: &ValueAxis, values: impl Iterator<Item = f64>) -> Range {
+    let (lo, hi) = values.fold((f64::INFINITY, f64::NEG_INFINITY), |a, v| {
+        (a.0.min(v), a.1.max(v))
+    });
+    let (lo, hi) = if lo.is_finite() { (lo, hi) } else { (0.0, 1.0) };
+    value_range(axis, lo, hi, true)
+}
+
+fn radar_range(chart: &Chart) -> Range {
+    let values = (0..chart.series_count())
+        .flat_map(|s| (0..chart.category_count()).filter_map(move |c| chart.value(s, c)));
+    range_of(&chart.value_axis, values)
+}
+
+/// The range of the first or of the second axis of the values of a chart of
+/// categories, whose values are in `all`.
+fn category_range(chart: &Chart, all: &[Vec<Option<f64>>], axis: AxisId) -> Range {
+    let second = axis == AxisId::Second;
+    let (lo, hi) = axis_extent(chart, all, |s| chart.on_second_axis(s) == second);
+    if second {
+        return value_range(&chart.value_axis2, lo, hi, true);
+    }
+    let zero = chart.kind != ChartKind::Line || chart.value_axis.min.is_none();
+    value_range(&chart.value_axis, lo, hi, zero)
 }
 
 /// The reference lines of an axis across the plot (W144): dashed, from
@@ -3026,17 +3116,8 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     // The axes and the sizes of bubbles are of every data set (W141).
     let every = chart_points(cx.full);
     let all: Vec<&Point> = every.iter().flatten().collect();
-    let (xlo, xhi) = all.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |a, p| {
-        (a.0.min(p.0), a.1.max(p.0))
-    });
-    let (ylo, yhi) = all.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |a, p| {
-        (a.0.min(p.1), a.1.max(p.1))
-    });
-    let fin = |a: f64, b: f64| if a.is_finite() { (a, b) } else { (0.0, 1.0) };
-    let (xlo, xhi) = fin(xlo, xhi);
-    let (ylo, yhi) = fin(ylo, yhi);
-    let rx = value_range(&chart.x_axis, xlo, xhi, true);
-    let ry = value_range(&chart.value_axis, ylo, yhi, true);
+    let rx = range_of(&chart.x_axis, all.iter().map(|p| p.0));
+    let ry = range_of(&chart.value_axis, all.iter().map(|p| p.1));
     let (mut x0, y0, mut w, mut h) = area;
     let lw = axis_label_width(cx, &chart.value_axis, &ry, Side::Left);
     x0 += lw;
@@ -3112,12 +3193,11 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             cx.grid_line((px(v), y0), (px(v), y0 + h), &chart.x_axis.minor_grid);
         }
     }
+    cx.value_ticks(&chart.value_axis, &ry, |v| Some(((x0, py(v)), (-1.0, 0.0))));
+    cx.value_ticks(&chart.x_axis, &rx, |v| Some(((px(v), y0 + h), (0.0, 1.0))));
     for (i, t) in ry.ticks().into_iter().enumerate() {
         if chart.value_axis.gridlines {
             cx.grid_line((x0, py(t)), (x0 + w, py(t)), &chart.value_axis.grid);
-        }
-        if chart.value_axis.ticks {
-            cx.tick((x0, py(t)), (-1.0, 0.0), chart.value_axis.tick_place);
         }
         if chart.value_axis.labels && (i > 0 || chart.value_axis.min_label) {
             let text = axis_text(cx, &chart.value_axis, t);
@@ -3135,9 +3215,6 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     for (i, t) in rx.ticks().into_iter().enumerate() {
         if chart.x_axis.gridlines {
             cx.grid_line((px(t), y0), (px(t), y0 + h), &chart.x_axis.grid);
-        }
-        if chart.x_axis.ticks {
-            cx.tick((px(t), y0 + h), (0.0, 1.0), chart.x_axis.tick_place);
         }
         if chart.x_axis.labels && (i > 0 || chart.x_axis.min_label) {
             let text = axis_text(cx, &chart.x_axis, t);
@@ -3321,23 +3398,30 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
     if nc == 0 {
         return;
     }
-    let (lo, hi) = (0..ns)
-        .flat_map(|s| (0..nc).filter_map(move |c| chart.value(s, c)))
-        .fold((f64::INFINITY, f64::NEG_INFINITY), |a, v| {
-            (a.0.min(v), a.1.max(v))
-        });
-    let (lo, hi) = if lo.is_finite() { (lo, hi) } else { (0.0, 1.0) };
-    let range = value_range(&chart.value_axis, lo, hi, true);
+    let range = radar_range(chart);
     cx.background(area);
     let (x0, y0, w, h) = area;
-    let label_w = (0..nc)
+    let widest = (0..nc)
         .map(|c| cx.width_in(ChartPart::CategoryAxis, chart.category_name(c), size))
         .fold(0.0, f32::max);
+    // How wide and how tall a name is, written at the angle of the axis.
+    let deg = label_angle(chart.category_axis.label_angle);
+    let (across, along) = deg.to_radians().sin_cos();
+    let turned_size = |w: f32| {
+        let (across, along) = (across.abs(), along.abs());
+        (w * along + cs * across, w * across + cs * along)
+    };
+    let (label_w, label_h) = if deg == 0.0 {
+        (widest, cs * 1.6)
+    } else {
+        let (w, h) = turned_size(widest);
+        (w, h + cs * 0.6)
+    };
     // The radial lines can go past the edge of the grid by a tenth of the
     // radius, and the names of the categories are past them.
     let extended: f32 = if chart.radar.extend { 1.1 } else { 1.0 };
     let names_at = extended.max(1.0 + f32::from(chart.radar.label_distance) / 100.0);
-    let r = (w / 2.0 - label_w - 6.0).min(h / 2.0 - cs * 1.6) / names_at;
+    let r = (w / 2.0 - label_w - 6.0).min(h / 2.0 - label_h) / names_at;
     if r <= 4.0 {
         return;
     }
@@ -3351,32 +3435,43 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         (ccx + r * f * a.cos(), ccy + r * f * a.sin())
     };
     let axis = &chart.value_axis;
+    let grid_at = |f: f32| {
+        if chart.radar_circular || nc < 3 {
+            circle(ccx, ccy, r * f)
+        } else {
+            polygon(&(0..nc).map(|c| at(c, f)).collect::<Vec<_>>())
+        }
+    };
+    if axis.minor_gridlines {
+        for v in minor_values(&range, axis.minor_steps) {
+            let f = range.fraction(v).clamp(0.0, 1.0);
+            cx.ruled(grid_at(f), &axis.minor_grid, NO_ENDS);
+        }
+    }
+    // The tick marks go across the first spoke, whose left side is the outside.
+    let across_spoke = (angle(0).sin(), -angle(0).cos());
+    cx.value_ticks(axis, &range, |v| {
+        let f = range.fraction(v).clamp(0.0, 1.0);
+        (f > 0.0).then(|| (at(0, f), across_spoke))
+    });
     for (i, t) in range.ticks().iter().enumerate() {
         let f = range.fraction(*t).clamp(0.0, 1.0);
         if axis.gridlines && f > 0.0 {
-            let path = if chart.radar_circular || nc < 3 {
-                circle(ccx, ccy, r * f)
-            } else {
-                polygon(&(0..nc).map(|c| at(c, f)).collect::<Vec<_>>())
-            };
-            cx.ruled(path, &axis.grid, NO_ENDS);
-        }
-        if axis.ticks && f > 0.0 {
-            // Across the first spoke, whose left side is the outside.
-            let a = angle(0);
-            cx.tick(at(0, f), (a.sin(), -a.cos()), axis.tick_place);
+            cx.ruled(grid_at(f), &axis.grid, NO_ENDS);
         }
         if axis.labels && (i > 0 || axis.min_label) {
+            // A label turned starts at its place as a level one does.
             let (lx, ly) = at(0, f);
-            let text = axis_text(cx, axis, *t);
+            let (deg, text) = (label_angle(axis.label_angle), axis_text(cx, axis, *t));
+            let turn = deg.to_radians();
             cx.text_in(
                 ChartPart::ValueAxis,
-                lx + 3.0,
-                ly + vs * 0.35,
+                lx + 3.0 + vs * 0.35 * turn.sin(),
+                ly + vs * 0.35 * turn.cos(),
                 text,
                 size * 0.9,
                 Align::Start,
-                0.0,
+                deg,
                 false,
             );
         }
@@ -3402,6 +3497,22 @@ fn radar(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
         }
         if ca.labels && (c % every == 0 || (ca.last && c == nc - 1)) {
             let (lx, ly) = at(c, names_at);
+            if deg != 0.0 {
+                // The middle of a name turned is as far out as it takes.
+                let name = chart.category_name(c);
+                let (w, h) = turned_size(cx.width_in(ChartPart::CategoryAxis, name, size));
+                cx.text_in(
+                    ChartPart::CategoryAxis,
+                    lx + (4.0 + w / 2.0) * a.cos() + cs * 0.35 * across,
+                    ly + (4.0 + h / 2.0) * a.sin() + cs * 0.35 * along,
+                    name,
+                    size,
+                    Align::Middle,
+                    deg,
+                    false,
+                );
+                continue;
+            }
             let align = if a.cos() > 0.2 {
                 Align::Start
             } else if a.cos() < -0.2 {
@@ -4158,7 +4269,10 @@ mod tests {
             texts(&draw(&stacked, 300.0, 200.0, &rough_width, &comma()))
                 .contains(&"Top: 154".to_owned())
         );
-        assert_eq!(value_axis_values(&stacked), [72.0, 69.0, 123.0, 154.0]);
+        assert_eq!(
+            axis_values(&stacked, AxisId::Value),
+            [72.0, 69.0, 123.0, 154.0]
+        );
         // The caption of a line up near the right end goes on its left.
         let mut bars = Chart::new(ChartKind::Bar);
         bars.value_axis.max = Some(Num(96.0));
@@ -4346,7 +4460,7 @@ mod tests {
         // The reference lines of a data set are of its values.
         let mut chart = Chart::new(ChartKind::Column);
         chart.interactive = Some(Interactive::default());
-        assert_eq!(value_axis_values(&chart), [17.0, 55.0]);
+        assert_eq!(axis_values(&chart, AxisId::Value), [17.0, 55.0]);
     }
 
     #[test]
@@ -5892,6 +6006,135 @@ mod tests {
         // A pie has no hole for it.
         chart.kind = ChartKind::Pie;
         assert_eq!(find(&chart, "Year").1, over.1);
+    }
+
+    #[test]
+    fn t130_a_radar_turns_its_labels_and_has_minor_gridlines() {
+        // C5-chart-panes AC-16, AC-18. T130.
+        let mut chart = Chart::new(ChartKind::Radar);
+        chart.legend = false;
+        let first = chart.category_name(0).to_owned();
+        let angle_of = |chart: &Chart, text: &str| {
+            let d = draw(chart, 400.0, 300.0, &rough_width, &comma());
+            d.marks.iter().find_map(|mark| match mark {
+                Mark::Text {
+                    text: own,
+                    angle,
+                    y,
+                    ..
+                } if own == text => Some((*angle, *y)),
+                _ => None,
+            })
+        };
+        assert_eq!(angle_of(&chart, &first).unwrap().0, 0.0);
+        chart.category_axis.label_angle = 90;
+        chart.value_axis.label_angle = 45;
+        let (angle, y) = angle_of(&chart, &first).unwrap();
+        assert_eq!(angle, 90.0);
+        // The whole name stays in the chart, with its middle there.
+        let size = chart.text_of(ChartPart::CategoryAxis).size as f32 / 1000.0;
+        assert!(y >= rough_width(&first, size) / 2.0, "{y}");
+        let (_, most) = axis_limits(&chart, AxisId::Value).unwrap();
+        let top = chart.value_axis.number.write(most, &comma());
+        assert_eq!(angle_of(&chart, &top).unwrap().0, 45.0);
+        chart.value_axis.minor_gridlines = true;
+        chart.value_axis.minor_steps = 2;
+        chart.value_axis.minor_grid = look(RED);
+        let steps = value_range(&chart.value_axis, 0.0, most, true)
+            .ticks()
+            .len()
+            - 1;
+        assert_eq!(ruled(&chart, RED).len(), steps * 2);
+    }
+
+    #[test]
+    fn t121_an_axis_of_values_in_3d_has_labels_and_gridlines_alone() {
+        // C5-chart-panes AC-11, AC-13, AC-19. T121.
+        let mut chart = Chart::new(ChartKind::Column);
+        chart.three_d = true;
+        let plain = |chart: &Chart| draw(chart, 300.0, 200.0, &rough_width, &comma()).marks;
+        let before = plain(&chart);
+        let axis = &mut chart.value_axis;
+        (axis.line, axis.ticks, axis.minor_gridlines) = (true, true, true);
+        axis.label_angle = 45;
+        assert!(plain(&chart) == before);
+        chart.three_d = false;
+        let flat = plain(&chart);
+        chart.value_axis.line = false;
+        assert!(plain(&chart) != flat);
+    }
+
+    #[test]
+    fn t121_the_minor_tick_marks_are_half_as_long() {
+        // C5-chart-panes AC-19. T121.
+        let long = |chart: &Chart| -> Vec<f32> {
+            let d = draw(chart, 400.0, 300.0, &rough_width, &comma());
+            let ticks = d.marks.iter().filter_map(|mark| match mark {
+                Mark::Shape {
+                    path,
+                    stroke: Some((width, AXIS_COLOR, _)),
+                    ..
+                } if *width == 0.5 => Some(points(path)),
+                _ => None,
+            });
+            let long = |ends: Vec<(f32, f32)>| (ends[0].0 - ends[1].0).hypot(ends[0].1 - ends[1].1);
+            ticks.map(long).collect()
+        };
+        for kind in [
+            ChartKind::Column,
+            ChartKind::Bar,
+            ChartKind::Scatter,
+            ChartKind::Radar,
+        ] {
+            let mut chart = Chart::new(kind);
+            for axis in [&mut chart.value_axis, &mut chart.x_axis] {
+                axis.ticks = false;
+            }
+            (chart.category_axis.ticks, chart.category_axis.line) = (false, false);
+            assert!(long(&chart).is_empty(), "{kind:?}");
+            chart.value_axis.minor_ticks = true;
+            chart.value_axis.minor_steps = 3;
+            let (_, most) = axis_limits(&chart, AxisId::Value).unwrap();
+            let steps = value_range(&chart.value_axis, 0.0, most, true)
+                .ticks()
+                .len()
+                - 1;
+            let minor = long(&chart);
+            assert_eq!(minor.len(), steps * 3, "{kind:?}");
+            assert!(minor.iter().all(|long| (long - 1.5).abs() < 0.01));
+            chart.value_axis.ticks = true;
+            let whole = long(&chart)
+                .into_iter()
+                .filter(|long| (long - 3.0).abs() < 0.01);
+            assert!(whole.count() >= steps, "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn t121_the_ends_of_an_axis_are_known() {
+        // C5-chart-panes AC-12. T121.
+        let mut chart = Chart::new(ChartKind::Column);
+        assert_eq!(axis_limits(&chart, AxisId::Value), Some((0.0, 100.0)));
+        chart.value_axis.min = Some(Num(-20.0));
+        chart.value_axis.max = Some(Num(130.0));
+        assert_eq!(axis_limits(&chart, AxisId::Value), Some((-20.0, 130.0)));
+        for axis in [AxisId::Second, AxisId::X, AxisId::Category] {
+            assert_eq!(axis_limits(&chart, axis), None);
+        }
+        // Each kind of chart has the ends of the axes that it lists, and writes
+        // the last one at the end of the axis.
+        for kind in ChartKind::ALL {
+            let chart = Chart::new(kind);
+            for axis in chart.axes() {
+                let ends = axis_limits(&chart, *axis);
+                assert_eq!(ends.is_some(), *axis != AxisId::Category, "{kind:?}");
+                let Some((least, most)) = ends else { continue };
+                assert!(least < most, "{kind:?} {axis:?}");
+                let drawn = texts(&draw(&chart, 400.0, 300.0, &rough_width, &comma()));
+                let last = chart.values_on(*axis).unwrap().number.write(most, &comma());
+                assert!(drawn.contains(&last), "{kind:?} {axis:?}: {last}");
+            }
+        }
     }
 
     #[test]

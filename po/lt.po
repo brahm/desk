@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Desk\n"
 "Report-Msgid-Bugs-To: https://github.com/brahm/desk/issues\n"
-"POT-Creation-Date: 2026-12-26 23:09+0000\n"
+"POT-Creation-Date: 2026-12-26 23:49+0000\n"
 "PO-Revision-Date: 2026-12-01 06:00+0000\n"
 "Last-Translator: Claude (machine translation, to be reviewed)\n"
 "Language-Team: Lithuanian\n"
@@ -59,7 +59,7 @@ msgstr "Lapas"
 #: crates/desk-ui/src/editing/sheets.rs:65
 #: crates/desk-ui/src/editing/tables.rs:496
 #: crates/desk-ui/src/formatting.rs:503 crates/desk-ui/src/inspector.rs:126
-#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:147
+#: crates/desk-ui/src/mail_merge.rs:259 crates/desk-ui/src/table_pane.rs:148
 #: crates/desk-ui/src/window/header.rs:98 crates/desk-writer/src/main.rs:234
 msgid "Table"
 msgstr "Lentelė"
@@ -120,14 +120,16 @@ msgstr "Čia rodomos dokumento formulės su jų rezultatais."
 msgid "In “{sheet}”"
 msgstr "Lape „{sheet}“"
 
-#: crates/desk-tables/src/area.rs:501 crates/desk-ui/src/undo_names.rs:191
+#: crates/desk-tables/src/area.rs:501 crates/desk-ui/src/undo_names.rs:195
 msgid "Rename Sheet"
 msgstr "Pervardyti lapą"
 
 #: crates/desk-tables/src/area.rs:506 crates/desk-tables/src/inspector.rs:129
-#: crates/desk-ui/src/chart_pane.rs:509 crates/desk-ui/src/custom_format.rs:441
-#: crates/desk-ui/src/properties.rs:63 crates/desk-ui/src/styles_drawer.rs:589
-#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:127
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:334
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:713
+#: crates/desk-ui/src/custom_format.rs:446 crates/desk-ui/src/properties.rs:63
+#: crates/desk-ui/src/styles_drawer.rs:589
+#: crates/desk-ui/src/styles_drawer.rs:660 crates/desk-ui/src/table_pane.rs:128
 #: crates/desk-ui/src/window/format_actions.rs:532
 #: crates/desk-ui/src/window/objects.rs:516
 #: crates/desk-ui/src/window/rename.rs:41
@@ -137,8 +139,8 @@ msgstr "Pavadinimas"
 #: crates/desk-tables/src/area.rs:508 crates/desk-tables/src/area.rs:545
 #: crates/desk-ui/src/auto_numbers.rs:91
 #: crates/desk-ui/src/comments_page.rs:755
-#: crates/desk-ui/src/custom_format.rs:537
-#: crates/desk-ui/src/custom_format.rs:641
+#: crates/desk-ui/src/custom_format.rs:542
+#: crates/desk-ui/src/custom_format.rs:646
 #: crates/desk-ui/src/editing/links.rs:329
 #: crates/desk-ui/src/equation_editor.rs:122 crates/desk-ui/src/export.rs:560
 #: crates/desk-ui/src/export_dialog.rs:454
@@ -216,7 +218,7 @@ msgid "Accept"
 msgstr "Priimti"
 
 #: crates/desk-tables/src/bars.rs:270 crates/desk-tables/src/bars.rs:273
-#: crates/desk-ui/src/undo_names.rs:186
+#: crates/desk-ui/src/undo_names.rs:190
 msgid "Add Sheet"
 msgstr "Pridėti lapą"
 
@@ -228,8 +230,8 @@ msgstr "Lapai"
 msgid "{name} ({n} of {count})"
 msgstr "{name} ({n} iš {count})"
 
-#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:201
-#: crates/desk-ui/src/undo_names.rs:179
+#: crates/desk-tables/src/inspector.rs:94 crates/desk-ui/src/table_pane.rs:202
+#: crates/desk-ui/src/undo_names.rs:183
 msgid "Sort"
 msgstr "Rikiuoti"
 
@@ -246,6 +248,7 @@ msgid "Show only the rows that match rules."
 msgstr "Rodyti tik taisykles atitinkančias eilutes."
 
 #: crates/desk-tables/src/inspector.rs:104
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:555
 #: crates/desk-ui/src/export_dialog.rs:361
 #: crates/desk-ui/src/functions_pane.rs:110
 #: crates/desk-ui/src/shape_popover.rs:121
@@ -268,14 +271,14 @@ msgstr "Diagramos"
 
 #: crates/desk-tables/src/inspector.rs:145 crates/desk-ui/src/area.rs:65
 #: crates/desk-ui/src/export.rs:637 crates/desk-ui/src/export.rs:649
-#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:590
+#: crates/desk-ui/src/formatting.rs:329 crates/desk-ui/src/formatting.rs:560
 #: crates/desk-ui/src/inspector.rs:176 crates/desk-ui/src/links.rs:102
 #: crates/desk-ui/src/links_pane.rs:715 crates/desk-ui/src/shape_library.rs:702
 #: crates/desk-ui/src/writing_tools.rs:116
 msgid "Document"
 msgstr "Dokumentas"
 
-#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:603
+#: crates/desk-tables/src/inspector.rs:154 crates/desk-ui/src/formatting.rs:573
 msgid "Info"
 msgstr "Informacija"
 
@@ -445,7 +448,7 @@ msgstr "Perkelti _dešinėn"
 
 #: crates/desk-tables/src/main.rs:151 crates/desk-tables/src/main.rs:159
 #: crates/desk-ui/src/commands.rs:1379 crates/desk-ui/src/commands.rs:2281
-#: crates/desk-ui/src/custom_format.rs:642
+#: crates/desk-ui/src/custom_format.rs:647
 #: crates/desk-ui/src/record_dialog.rs:93
 #: crates/desk-ui/src/shape_popover.rs:718 crates/desk-ui/src/templates.rs:574
 #: crates/desk-ui/src/thumbnails.rs:789 crates/desk-ui/src/window.rs:3334
@@ -587,20 +590,23 @@ msgstr "Du_bliuoti"
 msgid "Sum"
 msgstr "Suma"
 
-#: crates/desk-tables/src/results.rs:26 crates/desk-ui/src/chart_pane.rs:82
-#: crates/desk-ui/src/chart_pane.rs:760
+#: crates/desk-tables/src/results.rs:26
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:32
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:610
 msgid "Average"
 msgstr "Vidurkis"
 
 #: crates/desk-tables/src/results.rs:27
-#: crates/desk-ui/src/cell_format_pane.rs:435
-#: crates/desk-ui/src/chart_pane.rs:84 crates/desk-ui/src/chart_pane.rs:427
+#: crates/desk-ui/src/cell_format_pane.rs:482
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:34
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:388
 msgid "Minimum"
 msgstr "Minimumas"
 
 #: crates/desk-tables/src/results.rs:28
-#: crates/desk-ui/src/cell_format_pane.rs:436
-#: crates/desk-ui/src/chart_pane.rs:85 crates/desk-ui/src/chart_pane.rs:429
+#: crates/desk-ui/src/cell_format_pane.rs:483
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:35
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:391
 msgid "Maximum"
 msgstr "Maksimumas"
 
@@ -617,7 +623,8 @@ msgstr "Skaičių kiekis"
 msgid "Count Blank"
 msgstr "Tuščių skaičius"
 
-#: crates/desk-tables/src/results.rs:32 crates/desk-ui/src/chart_pane.rs:83
+#: crates/desk-tables/src/results.rs:32
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:33
 msgid "Median"
 msgstr "Mediana"
 
@@ -635,7 +642,7 @@ msgctxt "calculation"
 msgid "Range"
 msgstr "Imties plotis"
 
-#: crates/desk-tables/src/results.rs:36 crates/desk-ui/src/chart_pane.rs:116
+#: crates/desk-tables/src/results.rs:36 crates/desk-ui/src/chart_pane.rs:89
 msgid "Standard Deviation"
 msgstr "Standartinis nuokrypis"
 
@@ -671,8 +678,8 @@ msgstr "Greitieji skaičiavimai"
 msgid "Choose the Functions"
 msgstr "Pasirinkti funkcijas"
 
-#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:352
-#: crates/desk-ui/src/formatting.rs:557 crates/desk-ui/src/inspector.rs:127
+#: crates/desk-tables/src/view.rs:67 crates/desk-ui/src/chart_pane.rs:246
+#: crates/desk-ui/src/formatting.rs:540 crates/desk-ui/src/inspector.rs:127
 #: crates/desk-ui/src/window/header.rs:99
 msgid "Chart"
 msgstr "Diagrama"
@@ -738,7 +745,7 @@ msgstr "Temperatūra"
 msgid "Tint"
 msgstr "Atspalvis"
 
-#: crates/desk-ui/src/adjust_dialog.rs:192 crates/desk-ui/src/undo_names.rs:215
+#: crates/desk-ui/src/adjust_dialog.rs:192 crates/desk-ui/src/undo_names.rs:219
 msgid "Auto Levels"
 msgstr "Automatiniai lygiai"
 
@@ -753,24 +760,24 @@ msgid "Adjustments"
 msgstr "Koregavimai"
 
 #: crates/desk-ui/src/adjust_dialog.rs:210
-#: crates/desk-ui/src/picture_pane.rs:110 crates/desk-ui/src/undo_names.rs:280
+#: crates/desk-ui/src/picture_pane.rs:110 crates/desk-ui/src/undo_names.rs:293
 msgid "Reset Image"
 msgstr "Atstatyti paveikslėlį"
 
 #: crates/desk-ui/src/adjust_dialog.rs:211
-#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:236
+#: crates/desk-ui/src/picture_pane.rs:108 crates/desk-ui/src/undo_names.rs:240
 msgid "Enhance"
 msgstr "Pagerinti"
 
-#: crates/desk-ui/src/adjust_dialog.rs:276 crates/desk-ui/src/undo_names.rs:214
+#: crates/desk-ui/src/adjust_dialog.rs:276 crates/desk-ui/src/undo_names.rs:218
 msgid "Adjust Image"
 msgstr "Koreguoti paveikslėlį"
 
-#: crates/desk-ui/src/arrange_pane.rs:43 crates/desk-ui/src/undo_names.rs:77
+#: crates/desk-ui/src/arrange_pane.rs:43 crates/desk-ui/src/undo_names.rs:81
 msgid "Move with Text"
 msgstr "Judėti su tekstu"
 
-#: crates/desk-ui/src/arrange_pane.rs:43 crates/desk-ui/src/undo_names.rs:78
+#: crates/desk-ui/src/arrange_pane.rs:43 crates/desk-ui/src/undo_names.rs:82
 msgid "Stay on Page"
 msgstr "Likti puslapyje"
 
@@ -890,7 +897,7 @@ msgid "On"
 msgstr "Įjungtas"
 
 #: crates/desk-ui/src/arrange_pane.rs:338 crates/desk-ui/src/fill_rows.rs:38
-#: crates/desk-ui/src/undo_names.rs:321
+#: crates/desk-ui/src/undo_names.rs:334
 msgid "Original Size"
 msgstr "Originalus dydis"
 
@@ -902,12 +909,12 @@ msgstr "Dydis, kokiu jis buvo sukurtas"
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:170
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:177
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:215
-#: crates/desk-ui/src/undo_names.rs:326
+#: crates/desk-ui/src/undo_names.rs:339
 msgid "Rotate"
 msgstr "Pasukti"
 
-#: crates/desk-ui/src/arrange_pane.rs:343 crates/desk-ui/src/chart_pane.rs:450
-#: crates/desk-ui/src/chart_pane.rs:481
+#: crates/desk-ui/src/arrange_pane.rs:343
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:235
 #: crates/desk-ui/src/chart_pane/shadow.rs:78 crates/desk-ui/src/effects.rs:398
 #: crates/desk-ui/src/fill_rows.rs:204 crates/desk-ui/src/graphic_pane.rs:228
 #: crates/desk-ui/src/shape_pane.rs:170
@@ -936,8 +943,9 @@ msgid "Moves with the text, as a character"
 msgstr "Juda kartu su tekstu, kaip simbolis"
 
 #: crates/desk-ui/src/arrange_pane.rs:371
-#: crates/desk-ui/src/cell_format_pane.rs:461
-#: crates/desk-ui/src/cell_format_pane.rs:820
+#: crates/desk-ui/src/cell_format_pane.rs:255
+#: crates/desk-ui/src/cell_format_pane.rs:508
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:485
 #: crates/desk-ui/src/format_pane.rs:50 crates/desk-ui/src/preferences.rs:1206
 #: crates/desk-ui/src/spelling_page.rs:371
 msgid "Automatic"
@@ -999,7 +1007,7 @@ msgstr "Papildomas tarpas"
 #: crates/desk-ui/src/document_controls.rs:155
 #: crates/desk-ui/src/format_pane.rs:205 crates/desk-ui/src/format_pane.rs:208
 #: crates/desk-ui/src/format_pane.rs:210 crates/desk-ui/src/format_pane.rs:214
-#: crates/desk-ui/src/style_looks.rs:49 crates/desk-ui/src/undo_names.rs:253
+#: crates/desk-ui/src/style_looks.rs:49 crates/desk-ui/src/undo_names.rs:266
 msgid "Link"
 msgstr "Saitas"
 
@@ -1011,11 +1019,11 @@ msgstr "Kur nuveda spustelėjimas ant objekto"
 msgid "Title and Caption"
 msgstr "Pavadinimas ir antraštė"
 
-#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:55
-#: crates/desk-ui/src/chart_pane.rs:327 crates/desk-ui/src/chart_pane.rs:1161
+#: crates/desk-ui/src/arrange_pane.rs:416 crates/desk-ui/src/chart_pane.rs:61
+#: crates/desk-ui/src/chart_pane.rs:221 crates/desk-ui/src/chart_pane.rs:774
 #: crates/desk-ui/src/gallery_pane.rs:62 crates/desk-ui/src/graphic_pane.rs:240
 #: crates/desk-ui/src/properties.rs:100 crates/desk-ui/src/style_looks.rs:29
-#: crates/desk-ui/src/table_pane.rs:130
+#: crates/desk-ui/src/table_pane.rs:131
 msgid "Title"
 msgstr "Pavadinimas"
 
@@ -1028,7 +1036,7 @@ msgstr "Apačioje"
 #: crates/desk-ui/src/arrange_pane.rs:417
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:71
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:73
-#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:328
+#: crates/desk-ui/src/graphic_pane.rs:241 crates/desk-ui/src/undo_names.rs:341
 msgid "Title Position"
 msgstr "Pavadinimo padėtis"
 
@@ -1039,14 +1047,14 @@ msgstr "Pavadinimo padėtis"
 msgid "Top"
 msgstr "Viršuje"
 
-#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:330
+#: crates/desk-ui/src/arrange_pane.rs:418 crates/desk-ui/src/chart_pane.rs:224
 #: crates/desk-ui/src/gallery_pane.rs:63 crates/desk-ui/src/graphic_pane.rs:242
-#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:132
+#: crates/desk-ui/src/style_looks.rs:35 crates/desk-ui/src/table_pane.rs:133
 msgid "Caption"
 msgstr "Paaiškinimas"
 
 #: crates/desk-ui/src/arrange_pane.rs:773
-#: crates/desk-ui/src/cell_format_pane.rs:438
+#: crates/desk-ui/src/cell_format_pane.rs:485
 #: crates/desk-ui/src/tab_stops.rs:285 crates/desk-ui/src/waveform.rs:56
 msgid "Position"
 msgstr "Padėtis"
@@ -1063,7 +1071,7 @@ msgstr "{page} iš {pages}"
 msgid "Page {page} of {pages}"
 msgstr "{page} puslapis iš {pages}"
 
-#: crates/desk-ui/src/auto_numbers.rs:51 crates/desk-ui/src/undo_names.rs:218
+#: crates/desk-ui/src/auto_numbers.rs:51 crates/desk-ui/src/undo_names.rs:222
 msgid "Auto Page Numbers"
 msgstr "Automatiniai puslapių numeriai"
 
@@ -1072,7 +1080,7 @@ msgid "Footer"
 msgstr "Puslapinė poraštė"
 
 #: crates/desk-ui/src/auto_numbers.rs:53 crates/desk-ui/src/headers_pane.rs:173
-#: crates/desk-ui/src/undo_names.rs:101
+#: crates/desk-ui/src/undo_names.rs:105
 msgid "Header"
 msgstr "Puslapinė antraštė"
 
@@ -1084,7 +1092,9 @@ msgstr "_Padėtis"
 msgid "_Alignment"
 msgstr "Ly_giuotė"
 
-#: crates/desk-ui/src/auto_numbers.rs:57 crates/desk-ui/src/formatting.rs:256
+#: crates/desk-ui/src/auto_numbers.rs:57
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:485
+#: crates/desk-ui/src/formatting.rs:256
 #: crates/desk-ui/src/paragraph_borders.rs:45
 #: crates/desk-ui/src/tab_stops.rs:41
 msgid "Left"
@@ -1099,7 +1109,8 @@ msgid "Center"
 msgstr "Centre"
 
 #: crates/desk-ui/src/auto_numbers.rs:59
-#: crates/desk-ui/src/cell_format_pane.rs:438
+#: crates/desk-ui/src/cell_format_pane.rs:485
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:485
 #: crates/desk-ui/src/fill_rows.rs:212 crates/desk-ui/src/formatting.rs:257
 #: crates/desk-ui/src/paragraph_borders.rs:46
 #: crates/desk-ui/src/tab_stops.rs:43
@@ -1107,10 +1118,12 @@ msgid "Right"
 msgstr "Dešinėje"
 
 #: crates/desk-ui/src/auto_numbers.rs:60
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:840
 msgid "Inside"
 msgstr "Vidinė pusė"
 
-#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:538
+#: crates/desk-ui/src/auto_numbers.rs:61 crates/desk-ui/src/chart_pane.rs:333
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:840
 msgid "Outside"
 msgstr "Išorinė pusė"
 
@@ -1158,13 +1171,13 @@ msgid "Star"
 msgstr "Žvaigždė"
 
 #: crates/desk-ui/src/bullet_pictures.rs:55
-#: crates/desk-ui/src/chart_pane.rs:552 crates/desk-ui/src/picture_pane.rs:89
+#: crates/desk-ui/src/chart_pane.rs:347 crates/desk-ui/src/picture_pane.rs:89
 #: crates/desk-ui/src/ready.rs:692
 msgid "Diamond"
 msgstr "Rombas"
 
 #: crates/desk-ui/src/bullet_pictures.rs:59
-#: crates/desk-ui/src/chart_pane.rs:549 crates/desk-ui/src/picture_pane.rs:87
+#: crates/desk-ui/src/chart_pane.rs:344 crates/desk-ui/src/picture_pane.rs:87
 msgid "Triangle"
 msgstr "Trikampis"
 
@@ -1227,7 +1240,7 @@ msgid "Red"
 msgstr "Raudona"
 
 #: crates/desk-ui/src/bullet_pictures.rs:113
-#: crates/desk-ui/src/chart_pane.rs:64
+#: crates/desk-ui/src/chart_pane.rs:70
 #: crates/desk-ui/src/object_styles_pane.rs:38
 msgid "Gray"
 msgstr "Pilki"
@@ -1286,7 +1299,7 @@ msgstr "Įterpti"
 #: crates/desk-ui/src/captured_pages.rs:51 crates/desk-ui/src/commands.rs:1794
 #: crates/desk-ui/src/page_templates.rs:69
 #: crates/desk-ui/src/page_templates.rs:73
-#: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:46
+#: crates/desk-ui/src/ready_fills.rs:279 crates/desk-ui/src/undo_names.rs:50
 #: crates/desk-ui/src/window.rs:6724
 msgid "Delete"
 msgstr "Ištrinti"
@@ -1306,14 +1319,14 @@ msgid "C_apture"
 msgstr "Už_fiksuoti"
 
 #: crates/desk-ui/src/cell_fill.rs:35
-#: crates/desk-ui/src/chart_pane/controls.rs:274
+#: crates/desk-ui/src/chart_pane/controls.rs:482
 #: crates/desk-ui/src/fill_rows.rs:83 crates/desk-ui/src/graphic_pane.rs:190
 #: crates/desk-ui/src/layout_pane.rs:337
 msgid "No Fill"
 msgstr "Be užpildo"
 
 #: crates/desk-ui/src/cell_fill.rs:36 crates/desk-ui/src/fill_rows.rs:190
-#: crates/desk-ui/src/undo_names.rs:94
+#: crates/desk-ui/src/undo_names.rs:98
 msgid "Fill"
 msgstr "Užpildas"
 
@@ -1323,14 +1336,15 @@ msgid "Number"
 msgstr "Skaičius"
 
 #: crates/desk-ui/src/cell_format_pane.rs:30
-#: crates/desk-ui/src/cell_format_pane.rs:407
+#: crates/desk-ui/src/cell_format_pane.rs:454
 #: crates/desk-ui/src/pattern_field.rs:87
 #: crates/desk-ui/src/pattern_field.rs:173
 msgid "Currency"
 msgstr "Valiuta"
 
 #: crates/desk-ui/src/cell_format_pane.rs:31
-#: crates/desk-ui/src/chart_pane.rs:115 crates/desk-ui/src/chart_pane.rs:434
+#: crates/desk-ui/src/chart_pane.rs:88
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:367
 msgid "Percentage"
 msgstr "Procentai"
 
@@ -1357,11 +1371,11 @@ msgstr "Mokslinis"
 #: crates/desk-ui/src/editing/threads.rs:573
 #: crates/desk-ui/src/editing/threads.rs:614 crates/desk-ui/src/fonts.rs:540
 #: crates/desk-ui/src/formatting.rs:410 crates/desk-ui/src/formatting.rs:521
-#: crates/desk-ui/src/formatting.rs:584 crates/desk-ui/src/functions_pane.rs:29
+#: crates/desk-ui/src/formatting.rs:554 crates/desk-ui/src/functions_pane.rs:29
 #: crates/desk-ui/src/inspector.rs:116 crates/desk-ui/src/outline_view.rs:491
 #: crates/desk-ui/src/page_templates_pane.rs:30
 #: crates/desk-ui/src/rules_pane.rs:54 crates/desk-ui/src/shortcuts.rs:17
-#: crates/desk-ui/src/undo_names.rs:183
+#: crates/desk-ui/src/undo_names.rs:187
 msgid "Text"
 msgstr "Tekstas"
 
@@ -1468,18 +1482,18 @@ msgstr "Sekundės"
 msgid "Milliseconds"
 msgstr "Milisekundės"
 
-#: crates/desk-ui/src/cell_format_pane.rs:290
+#: crates/desk-ui/src/cell_format_pane.rs:306
 msgid "Sample Text"
 msgstr "Pavyzdinis tekstas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:405
 #: crates/desk-ui/src/cell_format_pane.rs:433
-#: crates/desk-ui/src/undo_names.rs:40
+#: crates/desk-ui/src/cell_format_pane.rs:434
+#: crates/desk-ui/src/undo_names.rs:41
 msgid "Data Format"
 msgstr "Duomenų formatas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:415
-#: crates/desk-ui/src/chart_pane.rs:438 crates/desk-ui/src/pattern_field.rs:85
+#: crates/desk-ui/src/cell_format_pane.rs:462
+#: crates/desk-ui/src/pattern_field.rs:85
 #: crates/desk-ui/src/pattern_field.rs:160
 #: crates/desk-ui/src/pattern_field.rs:164
 #: crates/desk-ui/src/pattern_field.rs:166
@@ -1488,125 +1502,130 @@ msgstr "Duomenų formatas"
 msgid "Decimals"
 msgstr "Dešimtainės vietos"
 
-#: crates/desk-ui/src/cell_format_pane.rs:416
+#: crates/desk-ui/src/cell_format_pane.rs:463
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:441
 msgid "Auto"
 msgstr "Automatiškai"
 
-#: crates/desk-ui/src/cell_format_pane.rs:418
+#: crates/desk-ui/src/cell_format_pane.rs:465
 msgid "Edit Custom Format…"
 msgstr "Taisyti pasirinktinį formatą…"
 
-#: crates/desk-ui/src/cell_format_pane.rs:423
-#: crates/desk-ui/src/cell_format_pane.rs:427
-#: crates/desk-ui/src/cell_format_pane.rs:829
+#: crates/desk-ui/src/cell_format_pane.rs:470
+#: crates/desk-ui/src/cell_format_pane.rs:474
+#: crates/desk-ui/src/cell_format_pane.rs:920
 msgid "Create Custom Format…"
 msgstr "Kurti pasirinktinį formatą…"
 
-#: crates/desk-ui/src/cell_format_pane.rs:429
+#: crates/desk-ui/src/cell_format_pane.rs:476
 msgid "Custom Formats"
 msgstr "Savi formatai"
 
-#: crates/desk-ui/src/cell_format_pane.rs:437
+#: crates/desk-ui/src/cell_format_pane.rs:484
 msgid "Increment"
 msgstr "Žingsnis"
 
-#: crates/desk-ui/src/cell_format_pane.rs:438
-#: crates/desk-ui/src/chart_pane.rs:413
+#: crates/desk-ui/src/cell_format_pane.rs:485
+#: crates/desk-ui/src/chart_pane.rs:307
 #: crates/desk-ui/src/paragraph_borders.rs:44
 msgid "Below"
 msgstr "Po"
 
-#: crates/desk-ui/src/cell_format_pane.rs:439
+#: crates/desk-ui/src/cell_format_pane.rs:486
 msgid "Display As"
 msgstr "Rodyti kaip"
 
-#: crates/desk-ui/src/cell_format_pane.rs:443
-#: crates/desk-ui/src/cell_format_pane.rs:456
+#: crates/desk-ui/src/cell_format_pane.rs:490
+#: crates/desk-ui/src/cell_format_pane.rs:503
 msgid "Negative Numbers"
 msgstr "Neigiami skaičiai"
 
-#: crates/desk-ui/src/cell_format_pane.rs:447
+#: crates/desk-ui/src/cell_format_pane.rs:494
 msgid "Thousands Separator"
 msgstr "Tūkstančių skirtukas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:450
+#: crates/desk-ui/src/cell_format_pane.rs:497
 msgid "Accounting Style"
 msgstr "Apskaitos stilius"
 
-#: crates/desk-ui/src/cell_format_pane.rs:452
+#: crates/desk-ui/src/cell_format_pane.rs:499
 msgid "Accuracy"
 msgstr "Tikslumas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:453
+#: crates/desk-ui/src/cell_format_pane.rs:500
 msgid "Base"
 msgstr "Pagrindas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:454
+#: crates/desk-ui/src/cell_format_pane.rs:501
 msgctxt "numeral system"
 msgid "Places"
 msgstr "Skaitmenys"
 
-#: crates/desk-ui/src/cell_format_pane.rs:457
+#: crates/desk-ui/src/cell_format_pane.rs:504
 msgid "Minus Sign"
 msgstr "Minuso ženklas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:457
+#: crates/desk-ui/src/cell_format_pane.rs:504
 msgid "Two’s Complement"
 msgstr "Papildomasis kodas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:459
+#: crates/desk-ui/src/cell_format_pane.rs:506
 #: crates/desk-ui/src/rules_pane.rs:68
 msgid "Date"
 msgstr "Data"
 
-#: crates/desk-ui/src/cell_format_pane.rs:460
+#: crates/desk-ui/src/cell_format_pane.rs:507
 msgid "Time"
 msgstr "Laikas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:461
-#: crates/desk-ui/src/chart_pane.rs:86
+#: crates/desk-ui/src/cell_format_pane.rs:508
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:36
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:214
 msgid "Custom"
 msgstr "Pasirinktinis"
 
-#: crates/desk-ui/src/cell_format_pane.rs:461
+#: crates/desk-ui/src/cell_format_pane.rs:508
 #: crates/desk-ui/src/preferences.rs:1324
 msgid "Units"
 msgstr "Vienetai"
 
-#: crates/desk-ui/src/cell_format_pane.rs:462
+#: crates/desk-ui/src/cell_format_pane.rs:509
 msgid "Largest Unit"
 msgstr "Didžiausias vienetas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:463
+#: crates/desk-ui/src/cell_format_pane.rs:510
 msgid "Smallest Unit"
 msgstr "Mažiausias vienetas"
 
-#: crates/desk-ui/src/cell_format_pane.rs:464
+#: crates/desk-ui/src/cell_format_pane.rs:511
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:198
 #: crates/desk-ui/src/editing/object_looks.rs:156
 #: crates/desk-ui/src/editing/object_looks.rs:186
 #: crates/desk-ui/src/formatting.rs:365 crates/desk-ui/src/formatting.rs:372
 #: crates/desk-ui/src/formatting.rs:398 crates/desk-ui/src/formatting.rs:420
 #: crates/desk-ui/src/formatting.rs:446 crates/desk-ui/src/formatting.rs:456
-#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:580
+#: crates/desk-ui/src/formatting.rs:468 crates/desk-ui/src/formatting.rs:550
 #: crates/desk-ui/src/object_text_pane.rs:168
 #: crates/desk-ui/src/rules_pane.rs:849
 msgid "Style"
 msgstr "Stilius"
 
-#: crates/desk-ui/src/cell_format_pane.rs:466
+#: crates/desk-ui/src/cell_format_pane.rs:513
 msgid "Everything is kept as it is typed, numbers too"
 msgstr "Viskas lieka taip, kaip įvesta, ir skaičiai"
 
-#: crates/desk-ui/src/cell_format_pane.rs:468
+#: crates/desk-ui/src/cell_format_pane.rs:515
 msgid "Sample"
 msgstr "Pavyzdys"
 
-#: crates/desk-ui/src/cell_format_pane.rs:872
-#: crates/desk-ui/src/cell_format_pane.rs:884
-#: crates/desk-ui/src/chart_pane.rs:70 crates/desk-ui/src/chart_pane.rs:113
-#: crates/desk-ui/src/chart_pane.rs:413 crates/desk-ui/src/chart_pane.rs:547
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:321
+#: crates/desk-ui/src/cell_format_pane.rs:963
+#: crates/desk-ui/src/cell_format_pane.rs:975
+#: crates/desk-ui/src/chart_pane.rs:76 crates/desk-ui/src/chart_pane.rs:86
+#: crates/desk-ui/src/chart_pane.rs:307 crates/desk-ui/src/chart_pane.rs:342
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:524
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:840
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:322
+#: crates/desk-ui/src/chart_pane/controls.rs:372
 #: crates/desk-ui/src/color_popover.rs:167 crates/desk-ui/src/effects.rs:86
 #: crates/desk-ui/src/effects.rs:110 crates/desk-ui/src/export_dialog.rs:240
 #: crates/desk-ui/src/export_dialog.rs:392 crates/desk-ui/src/fonts.rs:220
@@ -1614,7 +1633,7 @@ msgstr "Pavyzdys"
 #: crates/desk-ui/src/format_pane.rs:177 crates/desk-ui/src/format_pane.rs:188
 #: crates/desk-ui/src/format_pane.rs:302 crates/desk-ui/src/format_pane.rs:338
 #: crates/desk-ui/src/format_pane.rs:344 crates/desk-ui/src/format_pane.rs:442
-#: crates/desk-ui/src/formatting.rs:1566 crates/desk-ui/src/graphic_pane.rs:192
+#: crates/desk-ui/src/formatting.rs:1536 crates/desk-ui/src/graphic_pane.rs:192
 #: crates/desk-ui/src/links_pane.rs:385 crates/desk-ui/src/mail_merge.rs:153
 #: crates/desk-ui/src/media_pane.rs:136
 #: crates/desk-ui/src/page_templates_pane.rs:29
@@ -1711,7 +1730,7 @@ msgstr "Pastraipos lūžis"
 msgid "Add Row"
 msgstr "Pridėti eilutę"
 
-#: crates/desk-ui/src/chart_data.rs:180 crates/desk-ui/src/undo_names.rs:48
+#: crates/desk-ui/src/chart_data.rs:180 crates/desk-ui/src/undo_names.rs:52
 msgid "Delete Row"
 msgstr "Ištrinti eilutę"
 
@@ -1719,7 +1738,7 @@ msgstr "Ištrinti eilutę"
 msgid "Add Column"
 msgstr "Pridėti stulpelį"
 
-#: crates/desk-ui/src/chart_data.rs:182 crates/desk-ui/src/undo_names.rs:47
+#: crates/desk-ui/src/chart_data.rs:182 crates/desk-ui/src/undo_names.rs:51
 msgid "Delete Column"
 msgstr "Ištrinti stulpelį"
 
@@ -1731,7 +1750,7 @@ msgstr "Sekos eilutėse"
 msgid "Series in Columns"
 msgstr "Sekos stulpeliuose"
 
-#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:337
+#: crates/desk-ui/src/chart_data.rs:217 crates/desk-ui/src/chart_pane.rs:231
 msgid "Share X Values"
 msgstr "Bendros X reikšmės"
 
@@ -1739,7 +1758,7 @@ msgstr "Bendros X reikšmės"
 msgid "Row"
 msgstr "Eilutė"
 
-#: crates/desk-ui/src/chart_data.rs:238 crates/desk-ui/src/chart_pane.rs:35
+#: crates/desk-ui/src/chart_data.rs:238 crates/desk-ui/src/chart_pane.rs:41
 #: crates/desk-ui/src/window/tables.rs:441
 #: crates/desk-ui/src/window/tables.rs:470
 msgid "Column"
@@ -1749,88 +1768,90 @@ msgstr "Stulpelis"
 msgid "Done"
 msgstr "Atlikta"
 
-#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:348
+#: crates/desk-ui/src/chart_data.rs:260 crates/desk-ui/src/chart_pane.rs:242
 msgid "Chart Data"
 msgstr "Diagramos duomenys"
 
-#: crates/desk-ui/src/chart_pane.rs:36 crates/desk-ui/src/window/tables.rs:442
+#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:442
 msgid "Stacked Column"
 msgstr "Sudėtiniai stulpeliai"
 
-#: crates/desk-ui/src/chart_pane.rs:37 crates/desk-ui/src/ready.rs:699
+#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/ready.rs:699
 #: crates/desk-ui/src/window/tables.rs:443
 #: crates/desk-ui/src/window/tables.rs:471
 msgid "Bar"
 msgstr "Juostos"
 
-#: crates/desk-ui/src/chart_pane.rs:38 crates/desk-ui/src/window/tables.rs:444
+#: crates/desk-ui/src/chart_pane.rs:44 crates/desk-ui/src/window/tables.rs:444
 msgid "Stacked Bar"
 msgstr "Sudėtinės juostos"
 
-#: crates/desk-ui/src/chart_pane.rs:39
+#: crates/desk-ui/src/chart_pane.rs:45
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:201
 #: crates/desk-ui/src/inspector.rs:119 crates/desk-ui/src/tab_stops.rs:53
 #: crates/desk-ui/src/window/tables.rs:445
 msgid "Line"
 msgstr "Linija"
 
-#: crates/desk-ui/src/chart_pane.rs:40
+#: crates/desk-ui/src/chart_pane.rs:46
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:200
 #: crates/desk-ui/src/window/tables.rs:446
 msgid "Area"
 msgstr "Plotinė"
 
-#: crates/desk-ui/src/chart_pane.rs:41 crates/desk-ui/src/window/tables.rs:447
+#: crates/desk-ui/src/chart_pane.rs:47 crates/desk-ui/src/window/tables.rs:447
 msgid "Stacked Area"
 msgstr "Sudėtinė plotinė"
 
-#: crates/desk-ui/src/chart_pane.rs:42 crates/desk-ui/src/window/tables.rs:448
+#: crates/desk-ui/src/chart_pane.rs:48 crates/desk-ui/src/window/tables.rs:448
 msgid "Pie"
 msgstr "Skritulinė"
 
-#: crates/desk-ui/src/chart_pane.rs:43 crates/desk-ui/src/window/tables.rs:449
+#: crates/desk-ui/src/chart_pane.rs:49 crates/desk-ui/src/window/tables.rs:449
 msgid "Donut"
 msgstr "Žiedinė"
 
-#: crates/desk-ui/src/chart_pane.rs:44 crates/desk-ui/src/window/tables.rs:450
+#: crates/desk-ui/src/chart_pane.rs:50 crates/desk-ui/src/window/tables.rs:450
 #: crates/desk-ui/src/window/tables.rs:472
 msgid "Scatter"
 msgstr "Taškinė"
 
-#: crates/desk-ui/src/chart_pane.rs:45 crates/desk-ui/src/window/tables.rs:451
+#: crates/desk-ui/src/chart_pane.rs:51 crates/desk-ui/src/window/tables.rs:451
 #: crates/desk-ui/src/window/tables.rs:473
 msgid "Bubble"
 msgstr "Burbulinė"
 
-#: crates/desk-ui/src/chart_pane.rs:46 crates/desk-ui/src/window/tables.rs:452
+#: crates/desk-ui/src/chart_pane.rs:52 crates/desk-ui/src/window/tables.rs:452
 msgid "Radar"
 msgstr "Radaro"
 
-#: crates/desk-ui/src/chart_pane.rs:47 crates/desk-ui/src/window/tables.rs:453
+#: crates/desk-ui/src/chart_pane.rs:53 crates/desk-ui/src/window/tables.rs:453
 msgid "Mixed"
 msgstr "Mišri"
 
-#: crates/desk-ui/src/chart_pane.rs:48 crates/desk-ui/src/window/tables.rs:454
+#: crates/desk-ui/src/chart_pane.rs:54 crates/desk-ui/src/window/tables.rs:454
 msgid "2-Axis"
 msgstr "Dvi ašys"
 
-#: crates/desk-ui/src/chart_pane.rs:54
+#: crates/desk-ui/src/chart_pane.rs:60
 msgid "Whole Chart"
 msgstr "Visa diagrama"
 
-#: crates/desk-ui/src/chart_pane.rs:56 crates/desk-ui/src/chart_pane.rs:331
+#: crates/desk-ui/src/chart_pane.rs:62 crates/desk-ui/src/chart_pane.rs:225
 msgid "Legend"
 msgstr "Legenda"
 
-#: crates/desk-ui/src/chart_pane.rs:57 crates/desk-ui/src/chart_pane.rs:454
+#: crates/desk-ui/src/chart_pane.rs:63
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:327
 msgid "Value Axis"
 msgstr "Reikšmių ašis"
 
-#: crates/desk-ui/src/chart_pane.rs:58 crates/desk-ui/src/chart_pane.rs:482
+#: crates/desk-ui/src/chart_pane.rs:64
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:326
 msgid "Category Axis"
 msgstr "Kategorijų ašis"
 
-#: crates/desk-ui/src/chart_pane.rs:62
+#: crates/desk-ui/src/chart_pane.rs:68
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:23
 #: crates/desk-ui/src/editing/object_looks.rs:212
 #: crates/desk-ui/src/editing/object_looks.rs:250
@@ -1838,93 +1859,80 @@ msgstr "Kategorijų ašis"
 msgid "Default"
 msgstr "Numatytasis"
 
-#: crates/desk-ui/src/chart_pane.rs:63
+#: crates/desk-ui/src/chart_pane.rs:69
 msgid "Pastel"
 msgstr "Pasteliniai"
 
-#: crates/desk-ui/src/chart_pane.rs:65 crates/desk-ui/src/ready_fills.rs:166
+#: crates/desk-ui/src/chart_pane.rs:71 crates/desk-ui/src/ready_fills.rs:166
 msgid "Gradients"
 msgstr "Perėjos"
 
-#: crates/desk-ui/src/chart_pane.rs:66
+#: crates/desk-ui/src/chart_pane.rs:72
 msgid "Textures"
 msgstr "Tekstūros"
 
-#: crates/desk-ui/src/chart_pane.rs:71 crates/desk-ui/src/chart_pane.rs:434
+#: crates/desk-ui/src/chart_pane.rs:77
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:365
 #: crates/desk-ui/src/fill_rows.rs:228
 msgid "Linear"
 msgstr "Tiesinė"
 
-#: crates/desk-ui/src/chart_pane.rs:72 crates/desk-ui/src/chart_pane.rs:434
+#: crates/desk-ui/src/chart_pane.rs:78
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:366
 msgid "Logarithmic"
 msgstr "Logaritminė"
 
-#: crates/desk-ui/src/chart_pane.rs:73
+#: crates/desk-ui/src/chart_pane.rs:79
 msgid "Polynomial"
 msgstr "Daugianario"
 
-#: crates/desk-ui/src/chart_pane.rs:74
+#: crates/desk-ui/src/chart_pane.rs:80
 msgid "Power"
 msgstr "Laipsninė"
 
-#: crates/desk-ui/src/chart_pane.rs:75
+#: crates/desk-ui/src/chart_pane.rs:81
 msgid "Exponential"
 msgstr "Eksponentinė"
 
-#: crates/desk-ui/src/chart_pane.rs:76
+#: crates/desk-ui/src/chart_pane.rs:82
 msgid "Moving Average"
 msgstr "Slankusis vidurkis"
 
-#: crates/desk-ui/src/chart_pane.rs:114
+#: crates/desk-ui/src/chart_pane.rs:87
 msgid "Fixed Value"
 msgstr "Fiksuota reikšmė"
 
-#: crates/desk-ui/src/chart_pane.rs:117
+#: crates/desk-ui/src/chart_pane.rs:90
 msgid "Standard Error"
 msgstr "Standartinė paklaida"
 
-#: crates/desk-ui/src/chart_pane.rs:286
-msgid "Value (X)"
-msgstr "Reikšmė (X)"
-
-#: crates/desk-ui/src/chart_pane.rs:286 crates/desk-ui/src/chart_pane.rs:288
-msgid "Value (Y)"
-msgstr "Reikšmė (Y)"
-
-#: crates/desk-ui/src/chart_pane.rs:287
-msgid "Value (Y1)"
-msgstr "Reikšmė (Y1)"
-
-#: crates/desk-ui/src/chart_pane.rs:287
-msgid "Value (Y2)"
-msgstr "Reikšmė (Y2)"
-
-#: crates/desk-ui/src/chart_pane.rs:325
+#: crates/desk-ui/src/chart_pane.rs:219
 msgid "Chart Type"
 msgstr "Diagramos tipas"
 
-#: crates/desk-ui/src/chart_pane.rs:326 crates/desk-ui/src/undo_names.rs:297
+#: crates/desk-ui/src/chart_pane.rs:220 crates/desk-ui/src/undo_names.rs:310
 #: crates/desk-ui/src/window/tables.rs:482
 msgid "3D"
 msgstr "3D"
 
-#: crates/desk-ui/src/chart_pane.rs:328
+#: crates/desk-ui/src/chart_pane.rs:222
 msgid "Title Text"
 msgstr "Pavadinimo tekstas"
 
-#: crates/desk-ui/src/chart_pane.rs:332
+#: crates/desk-ui/src/chart_pane.rs:226
 msgid "Chart Colors"
 msgstr "Diagramos spalvos"
 
-#: crates/desk-ui/src/chart_pane.rs:333
+#: crates/desk-ui/src/chart_pane.rs:227
 msgid "Values as Percentages"
 msgstr "Reikšmės procentais"
 
-#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/shape_pane.rs:138
+#: crates/desk-ui/src/chart_pane.rs:229 crates/desk-ui/src/shape_pane.rs:138
 msgid "Inner Radius"
 msgstr "Vidinis spindulys"
 
-#: crates/desk-ui/src/chart_pane.rs:336 crates/desk-ui/src/chart_pane.rs:339
+#: crates/desk-ui/src/chart_pane.rs:230 crates/desk-ui/src/chart_pane.rs:233
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:573
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:34
 #: crates/desk-ui/src/chart_pane/shadow.rs:84
 #: crates/desk-ui/src/drop_cap_pane.rs:96 crates/desk-ui/src/effects.rs:335
@@ -1936,46 +1944,46 @@ msgstr "Vidinis spindulys"
 msgid "Percent"
 msgstr "Procentai"
 
-#: crates/desk-ui/src/chart_pane.rs:338
+#: crates/desk-ui/src/chart_pane.rs:232
 msgid "Bubble Size"
 msgstr "Burbulų dydis"
 
-#: crates/desk-ui/src/chart_pane.rs:340
+#: crates/desk-ui/src/chart_pane.rs:234
 msgid "Size by Diameter"
 msgstr "Dydis pagal skersmenį"
 
-#: crates/desk-ui/src/chart_pane.rs:341
+#: crates/desk-ui/src/chart_pane.rs:235
 msgid "Show Negative Bubbles"
 msgstr "Rodyti neigiamus burbulus"
 
-#: crates/desk-ui/src/chart_pane.rs:343
+#: crates/desk-ui/src/chart_pane.rs:237
 msgid "Edit Data"
 msgstr "Taisyti duomenis"
 
-#: crates/desk-ui/src/chart_pane.rs:374
+#: crates/desk-ui/src/chart_pane.rs:268
 msgid "Text Of"
 msgstr "Tekstas:"
 
-#: crates/desk-ui/src/chart_pane.rs:382 crates/desk-ui/src/commands.rs:1182
+#: crates/desk-ui/src/chart_pane.rs:276 crates/desk-ui/src/commands.rs:1182
 #: crates/desk-ui/src/fonts.rs:209 crates/desk-ui/src/object_text_pane.rs:44
 #: crates/desk-ui/src/rules_pane.rs:125 crates/desk-ui/src/rules_pane.rs:439
 msgid "Bold"
 msgstr "Pusjuodis"
 
-#: crates/desk-ui/src/chart_pane.rs:383 crates/desk-ui/src/commands.rs:1185
+#: crates/desk-ui/src/chart_pane.rs:277 crates/desk-ui/src/commands.rs:1185
 #: crates/desk-ui/src/fonts.rs:204 crates/desk-ui/src/object_text_pane.rs:45
 #: crates/desk-ui/src/rules_pane.rs:124 crates/desk-ui/src/rules_pane.rs:440
 #: crates/desk-ui/src/style_looks.rs:48
 msgid "Italic"
 msgstr "Kursyvas"
 
-#: crates/desk-ui/src/chart_pane.rs:388
+#: crates/desk-ui/src/chart_pane.rs:282
 #: crates/desk-ui/src/object_text_pane.rs:136
 #: crates/desk-ui/src/preferences.rs:1668
 msgid "Font"
 msgstr "Šriftas"
 
-#: crates/desk-ui/src/chart_pane.rs:393 crates/desk-ui/src/chart_pane.rs:1097
+#: crates/desk-ui/src/chart_pane.rs:287 crates/desk-ui/src/chart_pane.rs:717
 #: crates/desk-ui/src/equation_pane.rs:37 crates/desk-ui/src/fonts.rs:457
 #: crates/desk-ui/src/fonts.rs:516 crates/desk-ui/src/lists_pane.rs:503
 #: crates/desk-ui/src/object_text_pane.rs:150
@@ -1983,7 +1991,7 @@ msgstr "Šriftas"
 msgid "Size"
 msgstr "Dydis"
 
-#: crates/desk-ui/src/chart_pane.rs:394
+#: crates/desk-ui/src/chart_pane.rs:288
 #: crates/desk-ui/src/chart_pane/shadow.rs:80
 #: crates/desk-ui/src/chart_pane/shadow.rs:82
 #: crates/desk-ui/src/drop_cap_pane.rs:82
@@ -2003,254 +2011,412 @@ msgstr "Dydis"
 msgid "Points"
 msgstr "Taškai"
 
-#: crates/desk-ui/src/chart_pane.rs:396
+#: crates/desk-ui/src/chart_pane.rs:290
 msgid "Use Chart Font"
 msgstr "Naudoti diagramos šriftą"
 
-#: crates/desk-ui/src/chart_pane.rs:399 crates/desk-ui/src/undo_names.rs:36
+#: crates/desk-ui/src/chart_pane.rs:293 crates/desk-ui/src/undo_names.rs:37
 msgid "Chart Font"
 msgstr "Diagramos šriftas"
 
-#: crates/desk-ui/src/chart_pane.rs:408 crates/desk-ui/src/chart_pane.rs:419
-#: crates/desk-ui/src/undo_names.rs:42
+#: crates/desk-ui/src/chart_pane.rs:302 crates/desk-ui/src/chart_pane.rs:313
+#: crates/desk-ui/src/undo_names.rs:44
 msgid "Interactive Chart"
 msgstr "Interaktyvi diagrama"
 
-#: crates/desk-ui/src/chart_pane.rs:410 crates/desk-ui/src/media_pane.rs:121
+#: crates/desk-ui/src/chart_pane.rs:304 crates/desk-ui/src/media_pane.rs:121
 msgid "Controls"
 msgstr "Valdikliai"
 
-#: crates/desk-ui/src/chart_pane.rs:411
+#: crates/desk-ui/src/chart_pane.rs:305
 msgid "Buttons Only"
 msgstr "Tik mygtukai"
 
-#: crates/desk-ui/src/chart_pane.rs:411
+#: crates/desk-ui/src/chart_pane.rs:305
 msgid "Slider and Buttons"
 msgstr "Slankiklis ir mygtukai"
 
-#: crates/desk-ui/src/chart_pane.rs:413
+#: crates/desk-ui/src/chart_pane.rs:307
 #: crates/desk-ui/src/paragraph_borders.rs:43
 msgid "Above"
 msgstr "Virš"
 
-#: crates/desk-ui/src/chart_pane.rs:413
+#: crates/desk-ui/src/chart_pane.rs:307
 msgid "Data Set Name"
 msgstr "Duomenų rinkinio pavadinimas"
 
-#: crates/desk-ui/src/chart_pane.rs:415 crates/desk-ui/src/undo_names.rs:41
+#: crates/desk-ui/src/chart_pane.rs:309 crates/desk-ui/src/undo_names.rs:42
 msgid "Data Set"
 msgstr "Duomenų rinkinys"
 
-#: crates/desk-ui/src/chart_pane.rs:426
-msgid "Fixed Minimum"
-msgstr "Fiksuotas minimumas"
+#: crates/desk-ui/src/chart_pane.rs:321 crates/desk-ui/src/chart_pane.rs:357
+#: crates/desk-ui/src/formatting.rs:542
+msgid "Series"
+msgstr "Sekos"
 
-#: crates/desk-ui/src/chart_pane.rs:428
-msgid "Fixed Maximum"
-msgstr "Fiksuotas maksimumas"
+#: crates/desk-ui/src/chart_pane.rs:329
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:456
+#: crates/desk-ui/src/undo_names.rs:256
+msgid "Value Labels"
+msgstr "Reikšmių etiketės"
 
-#: crates/desk-ui/src/chart_pane.rs:430
-msgid "Steps"
-msgstr "Žingsniai"
+#: crates/desk-ui/src/chart_pane.rs:331
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:484
+#: crates/desk-ui/src/undo_names.rs:328
+msgid "Label Position"
+msgstr "Etikečių padėtis"
 
-#: crates/desk-ui/src/chart_pane.rs:431
-msgid "0 for automatic"
-msgstr "0 – automatiškai"
+#: crates/desk-ui/src/chart_pane.rs:334
+msgid "Inside End"
+msgstr "Viduje, gale"
 
-#: crates/desk-ui/src/chart_pane.rs:433 crates/desk-ui/src/fill_rows.rs:199
-#: crates/desk-ui/src/pattern_field.rs:86
+#: crates/desk-ui/src/chart_pane.rs:335 crates/desk-ui/src/objects_pane.rs:56
+#: crates/desk-ui/src/table_pane.rs:56
+msgid "Middle"
+msgstr "Viduryje"
+
+#: crates/desk-ui/src/chart_pane.rs:336
+msgid "Inside Base"
+msgstr "Viduje, prie pagrindo"
+
+#: crates/desk-ui/src/chart_pane.rs:340
+msgid "Data Symbol"
+msgstr "Duomenų simbolis"
+
+#: crates/desk-ui/src/chart_pane.rs:343 crates/desk-ui/src/effects.rs:91
+#: crates/desk-ui/src/ready.rs:691
+msgid "Circle"
+msgstr "Apskritimas"
+
+#: crates/desk-ui/src/chart_pane.rs:345
+msgid "Inverted Triangle"
+msgstr "Apverstas trikampis"
+
+#: crates/desk-ui/src/chart_pane.rs:346 crates/desk-ui/src/ready.rs:695
+msgid "Square"
+msgstr "Kvadratas"
+
+#: crates/desk-ui/src/chart_pane.rs:350
+msgid "Trendline"
+msgstr "Tendencijos linija"
+
+#: crates/desk-ui/src/chart_pane.rs:351
+msgid "Order or Period"
+msgstr "Eilė arba periodas"
+
+#: crates/desk-ui/src/chart_pane.rs:352
+msgid "Show Equation"
+msgstr "Rodyti lygtį"
+
+#: crates/desk-ui/src/chart_pane.rs:353
+msgid "Show R²"
+msgstr "Rodyti R²"
+
+#: crates/desk-ui/src/chart_pane.rs:354
+msgid "Error Bars"
+msgstr "Paklaidų juostos"
+
+#: crates/desk-ui/src/chart_pane.rs:355
+msgid "Amount"
+msgstr "Dydis"
+
+#: crates/desk-ui/src/chart_pane.rs:383
+msgid "Copy Style"
+msgstr "Kopijuoti stilių"
+
+#: crates/desk-ui/src/chart_pane.rs:384 crates/desk-ui/src/undo_names.rs:170
+msgid "Paste Style"
+msgstr "Įdėti stilių"
+
+#: crates/desk-ui/src/chart_pane.rs:385 crates/desk-ui/src/table_styles.rs:222
+msgid "Create Style"
+msgstr "Kurti stilių"
+
+#: crates/desk-ui/src/chart_pane.rs:386
+msgid "Copy Chart Style"
+msgstr "Kopijuoti diagramos stilių"
+
+#: crates/desk-ui/src/chart_pane.rs:387 crates/desk-ui/src/undo_names.rs:68
+msgid "Paste Chart Style"
+msgstr "Įdėti diagramos stilių"
+
+#: crates/desk-ui/src/chart_pane.rs:388 crates/desk-ui/src/undo_names.rs:39
+msgid "Create Chart Style"
+msgstr "Kurti diagramos stilių"
+
+#: crates/desk-ui/src/chart_pane.rs:392 crates/desk-ui/src/chart_styles.rs:106
+msgid "Chart Styles"
+msgstr "Diagramų stiliai"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:23
+msgid "Left Vertical"
+msgstr "Vertikaliai kairėn"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:24
+msgid "Left Diagonal"
+msgstr "Įstrižai kairėn"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:25
+#: crates/desk-ui/src/object_text_pane.rs:237
+#: crates/desk-ui/src/table_pane.rs:216
+msgid "Horizontal"
+msgstr "Horizontaliai"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:26
+msgid "Right Diagonal"
+msgstr "Įstrižai dešinėn"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:27
+msgid "Right Vertical"
+msgstr "Vertikaliai dešinėn"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:42
+#: crates/desk-ui/src/undo_names.rs:47
+msgid "Reference Line"
+msgstr "Atskaitos linija"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:72
+msgid "Category"
+msgstr "Kategorija"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:73
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:698
+#: crates/desk-ui/src/custom_format.rs:334
+#: crates/desk-ui/src/editing/cell_controls.rs:74
+#: crates/desk-ui/src/rules_pane.rs:835
+msgid "Value"
+msgstr "Reikšmė"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:75
+msgid "Value (Y1)"
+msgstr "Reikšmė (Y1)"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:76
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:79
+msgid "Value (X)"
+msgstr "Reikšmė (X)"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:77
+msgid "Value (Y)"
+msgstr "Reikšmė (Y)"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:78
+msgid "Value (Y2)"
+msgstr "Reikšmė (Y2)"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:80
+msgid "Category (Y)"
+msgstr "Kategorija (Y)"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:81
+msgid "Category (X)"
+msgstr "Kategorija (X)"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:209
+#: crates/desk-ui/src/undo_names.rs:252
+msgid "Label Angle"
+msgstr "Etikečių kampas"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:238
+msgid "Angle"
+msgstr "Kampas"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:310
+#: crates/desk-ui/src/undo_names.rs:249
+msgid "Axis Name"
+msgstr "Ašies pavadinimas"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:315
+msgid "Axis Options"
+msgstr "Ašies parinktys"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:340
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:341
+#: crates/desk-ui/src/undo_names.rs:248
+msgid "Axis Line"
+msgstr "Ašies linija"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:346
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:347
+#: crates/desk-ui/src/undo_names.rs:254
+msgid "Series Names"
+msgstr "Sekų pavadinimai"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:361
+#: crates/desk-ui/src/undo_names.rs:250
+msgid "Axis Scale"
+msgstr "Ašies skalė"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:374
+#: crates/desk-ui/src/fill_rows.rs:199 crates/desk-ui/src/pattern_field.rs:86
 #: crates/desk-ui/src/pattern_field.rs:167
 #: crates/desk-ui/src/pattern_field.rs:170
 #: crates/desk-ui/src/pattern_field.rs:172
 msgid "Scale"
 msgstr "Mastelis"
 
-#: crates/desk-ui/src/chart_pane.rs:436 crates/desk-ui/src/chart_pane.rs:476
-#: crates/desk-ui/src/undo_names.rs:243
-msgid "Gridlines"
-msgstr "Tinklelio linijos"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:388
+msgid "Fixed Minimum"
+msgstr "Fiksuotas minimumas"
 
-#: crates/desk-ui/src/chart_pane.rs:437 crates/desk-ui/src/chart_pane.rs:534
-msgid "Value Labels"
-msgstr "Reikšmių etiketės"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:391
+msgid "Fixed Maximum"
+msgstr "Fiksuotas maksimumas"
 
-#: crates/desk-ui/src/chart_pane.rs:439
-msgid "-1 for automatic"
-msgstr "-1 – automatiškai"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:433
+msgid "Major Steps"
+msgstr "Pagrindiniai žingsniai"
 
-#: crates/desk-ui/src/chart_pane.rs:440 crates/desk-ui/src/chart_pane.rs:477
-msgid "Axis Title"
-msgstr "Ašies pavadinimas"
-
-#: crates/desk-ui/src/chart_pane.rs:442 crates/desk-ui/src/formatting.rs:571
-msgid "Axis"
-msgstr "Ašis"
-
-#: crates/desk-ui/src/chart_pane.rs:445 crates/desk-ui/src/chart_pane.rs:478
-msgid "Axis Line"
-msgstr "Ašies linija"
-
-#: crates/desk-ui/src/chart_pane.rs:446
-msgid "Show Minimum Value"
-msgstr "Rodyti mažiausią reikšmę"
-
-#: crates/desk-ui/src/chart_pane.rs:447
-msgid "Minor Gridlines"
-msgstr "Pagalbinės tinklelio linijos"
-
-#: crates/desk-ui/src/chart_pane.rs:448
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:444
 msgid "Minor Steps"
 msgstr "Pagalbiniai žingsniai"
 
-#: crates/desk-ui/src/chart_pane.rs:449 crates/desk-ui/src/chart_pane.rs:480
-msgid "Label Angle"
-msgstr "Etikečių kampas"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:472
+msgid "Show Minimum Value"
+msgstr "Rodyti mažiausią reikšmę"
 
-#: crates/desk-ui/src/chart_pane.rs:451 crates/desk-ui/src/chart_pane.rs:479
-msgid "Tick Marks"
-msgstr "Padalos"
-
-#: crates/desk-ui/src/chart_pane.rs:452
-msgid "Prefix"
-msgstr "Priešdėlis"
-
-#: crates/desk-ui/src/chart_pane.rs:453
-msgid "Suffix"
-msgstr "Priesaga"
-
-#: crates/desk-ui/src/chart_pane.rs:475
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:518
+#: crates/desk-ui/src/undo_names.rs:251
 msgid "Category Labels"
 msgstr "Kategorijų etiketės"
 
-#: crates/desk-ui/src/chart_pane.rs:493 crates/desk-ui/src/undo_names.rs:43
-msgid "Reference Line"
-msgstr "Atskaitos linija"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:525
+msgid "Auto-Fit"
+msgstr "Automatinis pritaikymas"
 
-#: crates/desk-ui/src/chart_pane.rs:504
-msgid "Remove Reference Line"
-msgstr "Šalinti atskaitos liniją"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:526
+#: crates/desk-ui/src/formatting.rs:1111
+msgid "Show All"
+msgstr "Rodyti viską"
 
-#: crates/desk-ui/src/chart_pane.rs:506 crates/desk-ui/src/custom_format.rs:142
-#: crates/desk-ui/src/object_text_pane.rs:144
-msgid "Type"
-msgstr "Tipas"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:527
+msgid "Custom Intervals"
+msgstr "Savi intervalai"
 
-#: crates/desk-ui/src/chart_pane.rs:507 crates/desk-ui/src/custom_format.rs:334
-#: crates/desk-ui/src/editing/cell_controls.rs:74
-#: crates/desk-ui/src/rules_pane.rs:835
-msgid "Value"
-msgstr "Reikšmė"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:547
+msgid "Show Every"
+msgstr "Rodyti kas"
 
-#: crates/desk-ui/src/chart_pane.rs:510
-msgid "Show Name"
-msgstr "Rodyti pavadinimą"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:558
+msgid "Show Last Category"
+msgstr "Rodyti paskutinę kategoriją"
 
-#: crates/desk-ui/src/chart_pane.rs:511
-msgid "Show Value"
-msgstr "Rodyti reikšmę"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:576
+msgid "Distance from Edge"
+msgstr "Atstumas nuo krašto"
 
-#: crates/desk-ui/src/chart_pane.rs:513
-msgid "Add Reference Line"
-msgstr "Pridėti atskaitos liniją"
-
-#: crates/desk-ui/src/chart_pane.rs:516
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:595
 msgid "Reference Lines"
 msgstr "Atskaitos linijos"
 
-#: crates/desk-ui/src/chart_pane.rs:526 crates/desk-ui/src/chart_pane.rs:562
-#: crates/desk-ui/src/formatting.rs:572
-msgid "Series"
-msgstr "Sekos"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:602
+msgid "Add Reference Line"
+msgstr "Pridėti atskaitos liniją"
 
-#: crates/desk-ui/src/chart_pane.rs:536 crates/desk-ui/src/undo_names.rs:315
-msgid "Label Position"
-msgstr "Etikečių padėtis"
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:633
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:637
+msgid "Delete Reference Line"
+msgstr "Ištrinti atskaitos liniją"
 
-#: crates/desk-ui/src/chart_pane.rs:539
-msgid "Inside End"
-msgstr "Viduje, gale"
-
-#: crates/desk-ui/src/chart_pane.rs:540 crates/desk-ui/src/objects_pane.rs:56
-#: crates/desk-ui/src/table_pane.rs:56
-msgid "Middle"
-msgstr "Viduryje"
-
-#: crates/desk-ui/src/chart_pane.rs:541
-msgid "Inside Base"
-msgstr "Viduje, prie pagrindo"
-
-#: crates/desk-ui/src/chart_pane.rs:545
-msgid "Data Symbol"
-msgstr "Duomenų simbolis"
-
-#: crates/desk-ui/src/chart_pane.rs:548 crates/desk-ui/src/effects.rs:91
-#: crates/desk-ui/src/ready.rs:691
-msgid "Circle"
-msgstr "Apskritimas"
-
-#: crates/desk-ui/src/chart_pane.rs:550
-msgid "Inverted Triangle"
-msgstr "Apverstas trikampis"
-
-#: crates/desk-ui/src/chart_pane.rs:551 crates/desk-ui/src/ready.rs:695
-msgid "Square"
-msgstr "Kvadratas"
-
-#: crates/desk-ui/src/chart_pane.rs:555
-msgid "Trendline"
-msgstr "Tendencijos linija"
-
-#: crates/desk-ui/src/chart_pane.rs:556
-msgid "Order or Period"
-msgstr "Eilė arba periodas"
-
-#: crates/desk-ui/src/chart_pane.rs:557
-msgid "Show Equation"
-msgstr "Rodyti lygtį"
-
-#: crates/desk-ui/src/chart_pane.rs:558
-msgid "Show R²"
-msgstr "Rodyti R²"
-
-#: crates/desk-ui/src/chart_pane.rs:559
-msgid "Error Bars"
-msgstr "Paklaidų juostos"
-
-#: crates/desk-ui/src/chart_pane.rs:560
-msgid "Amount"
-msgstr "Dydis"
-
-#: crates/desk-ui/src/chart_pane.rs:588
-msgid "Copy Style"
-msgstr "Kopijuoti stilių"
-
-#: crates/desk-ui/src/chart_pane.rs:589 crates/desk-ui/src/undo_names.rs:166
-msgid "Paste Style"
-msgstr "Įdėti stilių"
-
-#: crates/desk-ui/src/chart_pane.rs:590 crates/desk-ui/src/table_styles.rs:222
-msgid "Create Style"
-msgstr "Kurti stilių"
-
-#: crates/desk-ui/src/chart_pane.rs:591
-msgid "Copy Chart Style"
-msgstr "Kopijuoti diagramos stilių"
-
-#: crates/desk-ui/src/chart_pane.rs:592 crates/desk-ui/src/undo_names.rs:64
-msgid "Paste Chart Style"
-msgstr "Įdėti diagramos stilių"
-
-#: crates/desk-ui/src/chart_pane.rs:593 crates/desk-ui/src/undo_names.rs:38
-msgid "Create Chart Style"
-msgstr "Kurti diagramos stilių"
-
-#: crates/desk-ui/src/chart_pane.rs:597 crates/desk-ui/src/chart_styles.rs:106
-msgid "Chart Styles"
-msgstr "Diagramų stiliai"
-
-#: crates/desk-ui/src/chart_pane.rs:1592
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:658
 msgid "Line {number}"
 msgstr "{number} linija"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:675
+#: crates/desk-ui/src/lists_pane.rs:432
+msgid "Kind"
+msgstr "Rūšis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:725
+msgid "Show Name"
+msgstr "Rodyti pavadinimą"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:726
+msgid "Show Value"
+msgstr "Rodyti reikšmę"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:746
+#: crates/desk-ui/src/undo_names.rs:247
+msgid "Gridlines"
+msgstr "Tinklelio linijos"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:759
+msgid "Major Gridlines"
+msgstr "Pagrindinės tinklelio linijos"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:760
+msgid "Major Gridlines Color"
+msgstr "Pagrindinės tinklelio linijos: spalva"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:761
+msgid "Major Gridlines Width"
+msgstr "Pagrindinės tinklelio linijos: plotis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:762
+msgid "Major Gridlines Shadow"
+msgstr "Pagrindinės tinklelio linijos: šešėlis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:772
+msgid "Gridlines Color"
+msgstr "Tinklelio linijos: spalva"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:773
+msgid "Gridlines Width"
+msgstr "Tinklelio linijos: plotis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:774
+msgid "Gridlines Shadow"
+msgstr "Tinklelio linijos: šešėlis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:783
+msgid "Minor Gridlines"
+msgstr "Pagalbinės tinklelio linijos"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:784
+msgid "Minor Gridlines Color"
+msgstr "Pagalbinės tinklelio linijos: spalva"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:785
+msgid "Minor Gridlines Width"
+msgstr "Pagalbinės tinklelio linijos: plotis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:786
+msgid "Minor Gridlines Shadow"
+msgstr "Pagalbinės tinklelio linijos: šešėlis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:803
+#: crates/desk-ui/src/undo_names.rs:253
+msgid "Radial Lines"
+msgstr "Spindulinės linijos"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:812
+msgid "Radial Lines Color"
+msgstr "Spindulinės linijos: spalva"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:813
+msgid "Radial Lines Width"
+msgstr "Spindulinės linijos: plotis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:814
+msgid "Radial Lines Shadow"
+msgstr "Spindulinės linijos: šešėlis"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:826
+msgid "Extend Radial Lines"
+msgstr "Pratęsti spindulines linijas"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:835
+#: crates/desk-ui/src/undo_names.rs:255
+msgid "Tick Marks"
+msgstr "Padalos"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:840
+msgid "Centered"
+msgstr "Centre"
+
+#: crates/desk-ui/src/chart_pane/axis_tab.rs:855
+msgid "Minor Tick Marks"
+msgstr "Pagalbinės padalos"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:20
 msgid "Soft Light"
@@ -2288,13 +2454,14 @@ msgid "Border"
 msgstr "Kraštinė"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:90
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:323
-#: crates/desk-ui/src/undo_names.rs:221
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:324
+#: crates/desk-ui/src/undo_names.rs:225
 msgid "Borders"
 msgstr "Kraštinės"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:109
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:110
+#: crates/desk-ui/src/undo_names.rs:36
 msgid "3D Scene"
 msgstr "Trimatė scena"
 
@@ -2342,6 +2509,7 @@ msgstr "Laipsniai, žiūrint iš šono"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:185
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:186
+#: crates/desk-ui/src/undo_names.rs:45
 msgid "Radar Chart"
 msgstr "Radaro diagrama"
 
@@ -2373,6 +2541,7 @@ msgstr "Laipsniai, pagal laikrodžio rodyklę"
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:229
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:231
 #: crates/desk-ui/src/paragraph_borders.rs:149
+#: crates/desk-ui/src/undo_names.rs:46
 msgid "Rounded Corners"
 msgstr "Suapvalinti kampai"
 
@@ -2382,6 +2551,7 @@ msgstr "Tik išoriniai kampai"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:274
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:275
+#: crates/desk-ui/src/undo_names.rs:43
 msgid "Gaps"
 msgstr "Tarpai"
 
@@ -2406,36 +2576,61 @@ msgid "Background and Border"
 msgstr "Fonas ir kraštinė"
 
 #: crates/desk-ui/src/chart_pane/chart_tab.rs:311
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:312
 #: crates/desk-ui/src/undo_names.rs:24 crates/desk-ui/src/window.rs:759
 #: crates/desk-ui/src/window.rs:761 crates/desk-ui/src/window.rs:765
 msgid "Background"
 msgstr "Fonas"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:318
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:319
 msgid "Border Line"
 msgstr "Kraštinės linija"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:319
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:320
 #: crates/desk-ui/src/table_lines.rs:481
 msgid "Border Color"
 msgstr "Kraštinės spalva"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:320
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:321
 #: crates/desk-ui/src/drop_cap_pane.rs:86 crates/desk-ui/src/table_lines.rs:481
 msgid "Border Width"
 msgstr "Kraštinės plotis"
 
-#: crates/desk-ui/src/chart_pane/chart_tab.rs:331
+#: crates/desk-ui/src/chart_pane/chart_tab.rs:332
 #: crates/desk-ui/src/chart_pane/shadow.rs:73
 #: crates/desk-ui/src/chart_pane/shadow.rs:75 crates/desk-ui/src/fonts.rs:561
 #: crates/desk-ui/src/graphic_pane.rs:215
 #: crates/desk-ui/src/object_styles_pane.rs:49
-#: crates/desk-ui/src/undo_names.rs:284
+#: crates/desk-ui/src/undo_names.rs:297
 msgid "Shadow"
 msgstr "Šešėlis"
 
+#: crates/desk-ui/src/chart_pane/controls.rs:302
+#: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:332
+msgid "Number Format"
+msgstr "Numerio formatas"
+
+#: crates/desk-ui/src/chart_pane/controls.rs:329
+msgid "Same as Source Data"
+msgstr "Kaip šaltinio duomenys"
+
+#: crates/desk-ui/src/chart_pane/controls.rs:333
+#: crates/desk-ui/src/custom_format.rs:250
+#: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
+#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4675
+msgid "Format"
+msgstr "Formatas"
+
+#: crates/desk-ui/src/chart_pane/controls.rs:341
+msgid "Prefix"
+msgstr "Priešdėlis"
+
+#: crates/desk-ui/src/chart_pane/controls.rs:342
+msgid "Suffix"
+msgstr "Priesaga"
+
 #: crates/desk-ui/src/chart_pane/shadow.rs:74
-#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:310
+#: crates/desk-ui/src/commands.rs:1471 crates/desk-ui/src/undo_names.rs:323
 msgid "Group"
 msgstr "Grupuoti"
 
@@ -2573,7 +2768,7 @@ msgid "_Print…"
 msgstr "S_pausdinti…"
 
 #: crates/desk-ui/src/commands.rs:815 crates/desk-ui/src/commands.rs:1369
-#: crates/desk-ui/src/undo_names.rs:73
+#: crates/desk-ui/src/undo_names.rs:77
 msgid "Duplicate"
 msgstr "Dubliuoti"
 
@@ -2732,7 +2927,7 @@ msgid "Find & Replace"
 msgstr "Rasti ir pakeisti"
 
 #: crates/desk-ui/src/commands.rs:978 crates/desk-ui/src/find.rs:318
-#: crates/desk-ui/src/undo_names.rs:170
+#: crates/desk-ui/src/undo_names.rs:174
 msgid "Replace"
 msgstr "Pakeisti"
 
@@ -2825,7 +3020,7 @@ msgstr "Atšaukti"
 msgid "Redo"
 msgstr "Pakartoti"
 
-#: crates/desk-ui/src/commands.rs:1086 crates/desk-ui/src/undo_names.rs:231
+#: crates/desk-ui/src/commands.rs:1086 crates/desk-ui/src/undo_names.rs:235
 msgid "Cut"
 msgstr "Iškirpti"
 
@@ -2842,7 +3037,7 @@ msgstr "Kopijuoti"
 msgid "_Copy"
 msgstr "Kopi_juoti"
 
-#: crates/desk-ui/src/commands.rs:1092 crates/desk-ui/src/undo_names.rs:165
+#: crates/desk-ui/src/commands.rs:1092 crates/desk-ui/src/undo_names.rs:169
 msgid "Paste"
 msgstr "Įdėti"
 
@@ -2862,11 +3057,11 @@ msgstr "Įdėti ir pritaik_yti stilių"
 msgid "Paste _Formula Results"
 msgstr "Įdėti _formulių rezultatus"
 
-#: crates/desk-ui/src/commands.rs:1108 crates/desk-ui/src/undo_names.rs:58
+#: crates/desk-ui/src/commands.rs:1108 crates/desk-ui/src/undo_names.rs:62
 msgid "Insert Copied Rows"
 msgstr "Įterpti nukopijuotas eilutes"
 
-#: crates/desk-ui/src/commands.rs:1109 crates/desk-ui/src/undo_names.rs:59
+#: crates/desk-ui/src/commands.rs:1109 crates/desk-ui/src/undo_names.rs:63
 msgid "Insert Copied Columns"
 msgstr "Įterpti nukopijuotus stulpelius"
 
@@ -3046,7 +3241,7 @@ msgstr "Abipusė lygiuotė"
 msgid "Align a cell automatically"
 msgstr "Automatiškai lygiuoti langelį"
 
-#: crates/desk-ui/src/commands.rs:1308 crates/desk-ui/src/table_pane.rs:219
+#: crates/desk-ui/src/commands.rs:1308 crates/desk-ui/src/table_pane.rs:220
 msgid "Auto-Align Table Cell"
 msgstr "Automatinis lentelės langelio lygiavimas"
 
@@ -3182,7 +3377,7 @@ msgstr "Nukelti į _galą"
 msgid "_Group"
 msgstr "G_rupuoti"
 
-#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/undo_names.rs:329
+#: crates/desk-ui/src/commands.rs:1480 crates/desk-ui/src/undo_names.rs:342
 msgid "Ungroup"
 msgstr "Išgrupuoti"
 
@@ -3517,7 +3712,7 @@ msgid "_Blank Page"
 msgstr "Tušči_as puslapis"
 
 #: crates/desk-ui/src/commands.rs:1692 crates/desk-ui/src/page_templates.rs:57
-#: crates/desk-ui/src/undo_names.rs:79 crates/desk-ui/src/window/header.rs:268
+#: crates/desk-ui/src/undo_names.rs:83 crates/desk-ui/src/window/header.rs:268
 #: crates/desk-ui/src/window/header.rs:678
 msgid "Add Page"
 msgstr "Pridėti puslapį"
@@ -3650,7 +3845,7 @@ msgstr "Kam_pinė jungiamoji linija"
 msgid "Right Angle Connection Line"
 msgstr "Stačiakampė jungiamoji linija"
 
-#: crates/desk-ui/src/commands.rs:1761 crates/desk-ui/src/undo_names.rs:107
+#: crates/desk-ui/src/commands.rs:1761 crates/desk-ui/src/undo_names.rs:111
 msgid "Change Line Type"
 msgstr "Keisti linijos tipą"
 
@@ -3738,27 +3933,27 @@ msgstr "Apversti _vertikaliai"
 msgid "Make _Editable"
 msgstr "Leisti t_aisyti"
 
-#: crates/desk-ui/src/commands.rs:1791 crates/desk-ui/src/undo_names.rs:258
+#: crates/desk-ui/src/commands.rs:1791 crates/desk-ui/src/undo_names.rs:271
 msgid "Make Sharp Point"
 msgstr "Paversti aštriu tašku"
 
-#: crates/desk-ui/src/commands.rs:1792 crates/desk-ui/src/undo_names.rs:259
+#: crates/desk-ui/src/commands.rs:1792 crates/desk-ui/src/undo_names.rs:272
 msgid "Make Smooth Point"
 msgstr "Paversti glotniu tašku"
 
-#: crates/desk-ui/src/commands.rs:1793 crates/desk-ui/src/undo_names.rs:260
+#: crates/desk-ui/src/commands.rs:1793 crates/desk-ui/src/undo_names.rs:273
 msgid "Make Bézier Point"
 msgstr "Paversti Bezjė tašku"
 
-#: crates/desk-ui/src/commands.rs:1795 crates/desk-ui/src/undo_names.rs:261
+#: crates/desk-ui/src/commands.rs:1795 crates/desk-ui/src/undo_names.rs:274
 msgid "Join"
 msgstr "Sujungti"
 
-#: crates/desk-ui/src/commands.rs:1796 crates/desk-ui/src/undo_names.rs:262
+#: crates/desk-ui/src/commands.rs:1796 crates/desk-ui/src/undo_names.rs:275
 msgid "Divide Path"
 msgstr "Padalyti kontūrą"
 
-#: crates/desk-ui/src/commands.rs:1797 crates/desk-ui/src/undo_names.rs:263
+#: crates/desk-ui/src/commands.rs:1797 crates/desk-ui/src/undo_names.rs:276
 msgid "Close Path"
 msgstr "Uždaryti kontūrą"
 
@@ -3983,8 +4178,8 @@ msgstr "_Sujungti langelius"
 msgid "Unmerge the cells"
 msgstr "Atskirti langelius"
 
-#: crates/desk-ui/src/commands.rs:2074 crates/desk-ui/src/table_pane.rs:195
-#: crates/desk-ui/src/undo_names.rs:185
+#: crates/desk-ui/src/commands.rs:2074 crates/desk-ui/src/table_pane.rs:196
+#: crates/desk-ui/src/undo_names.rs:189
 msgid "Unmerge Cells"
 msgstr "Atskirti langelius"
 
@@ -4068,7 +4263,7 @@ msgstr "Užpildyti langelius iš ankstesnio stulpelio"
 msgid "Autofill from Column _Before"
 msgstr "Užpildyti iš ankstesnio _stulpelio"
 
-#: crates/desk-ui/src/commands.rs:2117 crates/desk-ui/src/undo_names.rs:134
+#: crates/desk-ui/src/commands.rs:2117 crates/desk-ui/src/undo_names.rs:138
 msgid "Break Apart"
 msgstr "Išskaidyti"
 
@@ -4366,15 +4561,15 @@ msgstr "_Ištrinti stilių"
 msgid "Copy Table Style"
 msgstr "Kopijuoti lentelės stilių"
 
-#: crates/desk-ui/src/commands.rs:2236 crates/desk-ui/src/undo_names.rs:65
+#: crates/desk-ui/src/commands.rs:2236 crates/desk-ui/src/undo_names.rs:69
 msgid "Paste Table Style"
 msgstr "Įdėti lentelės stilių"
 
-#: crates/desk-ui/src/commands.rs:2237 crates/desk-ui/src/undo_names.rs:39
+#: crates/desk-ui/src/commands.rs:2237 crates/desk-ui/src/undo_names.rs:40
 msgid "Create Table Style"
 msgstr "Kurti lentelės stilių"
 
-#: crates/desk-ui/src/commands.rs:2240 crates/desk-ui/src/undo_names.rs:82
+#: crates/desk-ui/src/commands.rs:2240 crates/desk-ui/src/undo_names.rs:86
 msgid "Reapply Table Style to Selection"
 msgstr "Žymėjimui vėl taikyti lentelės stilių"
 
@@ -4551,7 +4746,7 @@ msgstr "A_pgaubimas"
 #: crates/desk-ui/src/document_controls.rs:157
 #: crates/desk-ui/src/format_pane.rs:135 crates/desk-ui/src/format_pane.rs:164
 #: crates/desk-ui/src/more_pane.rs:123 crates/desk-ui/src/styles_drawer.rs:571
-#: crates/desk-ui/src/undo_names.rs:164
+#: crates/desk-ui/src/undo_names.rs:168
 msgid "Paragraph Style"
 msgstr "Pastraipos stilius"
 
@@ -4596,7 +4791,7 @@ msgid "_Mail Merge Field"
 msgstr "_Laiškų suliejimo laukas"
 
 #: crates/desk-ui/src/commands.rs:2335 crates/desk-ui/src/mail_merge.rs:255
-#: crates/desk-ui/src/undo_names.rs:167
+#: crates/desk-ui/src/undo_names.rs:171
 msgid "Populate With"
 msgstr "Užpildyti iš"
 
@@ -4631,7 +4826,7 @@ msgstr "Vakar, {time}"
 #: crates/desk-ui/src/document_controls.rs:154
 #: crates/desk-ui/src/editing/speech.rs:40
 #: crates/desk-ui/src/surface_comments.rs:251
-#: crates/desk-ui/src/undo_names.rs:230 crates/desk-ui/src/window/header.rs:119
+#: crates/desk-ui/src/undo_names.rs:234 crates/desk-ui/src/window/header.rs:119
 msgid "Comment"
 msgstr "Komentaras"
 
@@ -4687,21 +4882,21 @@ msgstr "Rodyti"
 msgid "New Comment"
 msgstr "Naujas komentaras"
 
-#: crates/desk-ui/src/comments_page.rs:592 crates/desk-ui/src/undo_names.rs:194
+#: crates/desk-ui/src/comments_page.rs:592 crates/desk-ui/src/undo_names.rs:198
 msgid "Edit Comment"
 msgstr "Taisyti komentarą"
 
 #: crates/desk-ui/src/comments_page.rs:593
 #: crates/desk-ui/src/surface_comments.rs:237
-#: crates/desk-ui/src/undo_names.rs:195
+#: crates/desk-ui/src/undo_names.rs:199
 msgid "Delete Comment"
 msgstr "Ištrinti komentarą"
 
-#: crates/desk-ui/src/comments_page.rs:648 crates/desk-ui/src/undo_names.rs:197
+#: crates/desk-ui/src/comments_page.rs:648 crates/desk-ui/src/undo_names.rs:201
 msgid "Edit Reply"
 msgstr "Taisyti atsakymą"
 
-#: crates/desk-ui/src/comments_page.rs:649 crates/desk-ui/src/undo_names.rs:200
+#: crates/desk-ui/src/comments_page.rs:649 crates/desk-ui/src/undo_names.rs:204
 msgid "Delete Reply"
 msgstr "Ištrinti atsakymą"
 
@@ -4738,7 +4933,7 @@ msgid "Highlight"
 msgstr "Spalvinimas"
 
 #: crates/desk-ui/src/contents_page.rs:100 crates/desk-ui/src/links_pane.rs:758
-#: crates/desk-ui/src/undo_names.rs:285 crates/desk-ui/src/window.rs:6115
+#: crates/desk-ui/src/undo_names.rs:298 crates/desk-ui/src/window.rs:6115
 msgid "Table of Contents"
 msgstr "Turinys"
 
@@ -4786,6 +4981,11 @@ msgstr "lygi"
 msgid "Include cell text in the format"
 msgstr "Įtraukti langelio tekstą į formatą"
 
+#: crates/desk-ui/src/custom_format.rs:142
+#: crates/desk-ui/src/object_text_pane.rs:144
+msgid "Type"
+msgstr "Tipas"
+
 #: crates/desk-ui/src/custom_format.rs:148
 msgid "When no rule holds"
 msgstr "Kai netinka jokia taisyklė"
@@ -4794,12 +4994,6 @@ msgstr "Kai netinka jokia taisyklė"
 #: crates/desk-ui/src/rules_pane.rs:487 crates/desk-ui/src/rules_pane.rs:490
 msgid "Add Rule"
 msgstr "Pridėti taisyklę"
-
-#: crates/desk-ui/src/custom_format.rs:250
-#: crates/desk-ui/src/format_pane.rs:259 crates/desk-ui/src/inspector.rs:172
-#: crates/desk-ui/src/notes_pane.rs:142 crates/desk-ui/src/window.rs:4675
-msgid "Format"
-msgstr "Formatas"
 
 #: crates/desk-ui/src/custom_format.rs:297
 msgid "Rule {n}"
@@ -4825,39 +5019,39 @@ msgstr "Taisyklės formatas"
 msgid "Custom Format {n}"
 msgstr "Pasirinktinis formatas {n}"
 
-#: crates/desk-ui/src/custom_format.rs:472
+#: crates/desk-ui/src/custom_format.rs:477
 msgid "Drag a piece to the format, or type in it"
 msgstr "Nuvilkite dalį į formatą arba rašykite jame"
 
-#: crates/desk-ui/src/custom_format.rs:533 crates/desk-ui/src/undo_names.rs:61
+#: crates/desk-ui/src/custom_format.rs:538 crates/desk-ui/src/undo_names.rs:65
 msgid "Edit Custom Format"
 msgstr "Taisyti pasirinktinį formatą"
 
-#: crates/desk-ui/src/custom_format.rs:535 crates/desk-ui/src/undo_names.rs:60
+#: crates/desk-ui/src/custom_format.rs:540 crates/desk-ui/src/undo_names.rs:64
 msgid "Create Custom Format"
 msgstr "Kurti pasirinktinį formatą"
 
-#: crates/desk-ui/src/custom_format.rs:568
+#: crates/desk-ui/src/custom_format.rs:573
 msgid "Custom Format"
 msgstr "Pasirinktinis formatas"
 
-#: crates/desk-ui/src/custom_format.rs:612
+#: crates/desk-ui/src/custom_format.rs:617
 msgid "Delete Format"
 msgstr "Ištrinti formatą"
 
-#: crates/desk-ui/src/custom_format.rs:619
+#: crates/desk-ui/src/custom_format.rs:624
 msgid "Move Up"
 msgstr "Perkelti aukštyn"
 
-#: crates/desk-ui/src/custom_format.rs:624
+#: crates/desk-ui/src/custom_format.rs:629
 msgid "Move Down"
 msgstr "Perkelti žemyn"
 
-#: crates/desk-ui/src/custom_format.rs:635
+#: crates/desk-ui/src/custom_format.rs:640
 msgid "Delete Format?"
 msgstr "Ištrinti formatą?"
 
-#: crates/desk-ui/src/custom_format.rs:637
+#: crates/desk-ui/src/custom_format.rs:642
 msgid "The cells that use “{name}” will take the Automatic format."
 msgstr "Langeliai, kuriuose naudojamas „{name}“, gaus automatinį formatą."
 
@@ -4930,13 +5124,13 @@ msgid "Page"
 msgstr "Puslapis"
 
 #: crates/desk-ui/src/document_controls.rs:152
-#: crates/desk-ui/src/formatting.rs:600 crates/desk-ui/src/layout_pane.rs:602
-#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:283
+#: crates/desk-ui/src/formatting.rs:570 crates/desk-ui/src/layout_pane.rs:602
+#: crates/desk-ui/src/links_pane.rs:716 crates/desk-ui/src/undo_names.rs:296
 msgid "Section"
 msgstr "Sekcija"
 
 #: crates/desk-ui/src/document_controls.rs:153
-#: crates/desk-ui/src/undo_names.rs:160
+#: crates/desk-ui/src/undo_names.rs:164
 msgid "Note"
 msgstr "Išnaša"
 
@@ -5077,7 +5271,7 @@ msgstr "Piešimo įrankiai"
 
 #: crates/desk-ui/src/drawing_bar.rs:77 crates/desk-ui/src/drawing_bar.rs:79
 #: crates/desk-ui/src/effects.rs:215 crates/desk-ui/src/effects.rs:225
-#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:740
+#: crates/desk-ui/src/equation_pane.rs:40 crates/desk-ui/src/fill_rows.rs:745
 #: crates/desk-ui/src/preferences.rs:1349
 msgid "Color"
 msgstr "Spalva"
@@ -5108,7 +5302,7 @@ msgstr "Taisa"
 msgid "Or double click the drawing"
 msgstr "Arba dukart spustelėkite piešinį"
 
-#: crates/desk-ui/src/drawing_pane.rs:41 crates/desk-ui/src/undo_names.rs:114
+#: crates/desk-ui/src/drawing_pane.rs:41 crates/desk-ui/src/undo_names.rs:118
 msgid "Animate Drawing"
 msgstr "Animuoti piešinį"
 
@@ -5145,7 +5339,7 @@ msgid "Stop"
 msgstr "Pabaiga"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:59
-#: crates/desk-ui/src/drop_cap_pane.rs:100 crates/desk-ui/src/undo_names.rs:71
+#: crates/desk-ui/src/drop_cap_pane.rs:100 crates/desk-ui/src/undo_names.rs:75
 msgid "Drop Cap"
 msgstr "Inicialas"
 
@@ -5160,7 +5354,7 @@ msgid "Lines"
 msgstr "Eilutės"
 
 #: crates/desk-ui/src/drop_cap_pane.rs:69 crates/desk-ui/src/effects.rs:368
-#: crates/desk-ui/src/formatting.rs:1148 crates/desk-ui/src/writing_tools.rs:74
+#: crates/desk-ui/src/formatting.rs:1118 crates/desk-ui/src/writing_tools.rs:74
 msgid "Characters"
 msgstr "Simboliai"
 
@@ -5224,7 +5418,7 @@ msgid "Save as New Style"
 msgstr "Įrašyti kaip naują stilių"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:287
-#: crates/desk-ui/src/undo_names.rs:72
+#: crates/desk-ui/src/undo_names.rs:76
 msgid "Drop Cap Style"
 msgstr "Inicialo stilius"
 
@@ -5238,7 +5432,7 @@ msgstr "Iš naujo apibrėžti stilių pagal žymėjimą"
 
 #: crates/desk-ui/src/drop_cap_styles.rs:307
 #: crates/desk-ui/src/styles_drawer.rs:708
-#: crates/desk-ui/src/styles_drawer.rs:725 crates/desk-ui/src/undo_names.rs:49
+#: crates/desk-ui/src/styles_drawer.rs:725 crates/desk-ui/src/undo_names.rs:53
 msgid "Delete Style"
 msgstr "Ištrinti stilių"
 
@@ -5284,7 +5478,7 @@ msgstr "{n} puslapis"
 #: crates/desk-ui/src/editing/comments.rs:1711
 #: crates/desk-ui/src/inspector.rs:118 crates/desk-ui/src/shape_library.rs:1256
 #: crates/desk-ui/src/shape_library.rs:1641
-#: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:177
+#: crates/desk-ui/src/shape_pane.rs:197 crates/desk-ui/src/undo_names.rs:181
 #: crates/desk-ui/src/window/header.rs:101
 #: crates/desk-ui/src/window/objects.rs:417
 msgid "Shape"
@@ -5432,7 +5626,7 @@ msgid "The formula cannot be computed."
 msgstr "Formulės apskaičiuoti negalima."
 
 #: crates/desk-ui/src/editing/gallery.rs:387
-#: crates/desk-ui/src/undo_names.rs:120
+#: crates/desk-ui/src/undo_names.rs:124
 msgid "Add Images"
 msgstr "Pridėti paveikslėlių"
 
@@ -5709,30 +5903,30 @@ msgstr "Sausas teptukas"
 msgid "Uneven Ink"
 msgstr "Netolygus rašalas"
 
-#: crates/desk-ui/src/effects.rs:334 crates/desk-ui/src/undo_names.rs:225
+#: crates/desk-ui/src/effects.rs:334 crates/desk-ui/src/undo_names.rs:229
 msgid "Character Spacing"
 msgstr "Tarpai tarp simbolių"
 
 #: crates/desk-ui/src/effects.rs:337 crates/desk-ui/src/fonts.rs:613
-#: crates/desk-ui/src/undo_names.rs:144
+#: crates/desk-ui/src/undo_names.rs:148
 msgid "Ligatures"
 msgstr "Ligatūros"
 
-#: crates/desk-ui/src/effects.rs:341 crates/desk-ui/src/undo_names.rs:219
+#: crates/desk-ui/src/effects.rs:341 crates/desk-ui/src/undo_names.rs:223
 msgid "Baseline"
 msgstr "Pagrindo linija"
 
-#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:220
+#: crates/desk-ui/src/effects.rs:345 crates/desk-ui/src/undo_names.rs:224
 msgid "Baseline Shift"
 msgstr "Pagrindo linijos poslinkis"
 
-#: crates/desk-ui/src/effects.rs:349 crates/desk-ui/src/undo_names.rs:223
+#: crates/desk-ui/src/effects.rs:349 crates/desk-ui/src/undo_names.rs:227
 msgid "Capitalization"
 msgstr "Raidžių dydis"
 
 #: crates/desk-ui/src/effects.rs:352
 #: crates/desk-ui/src/object_styles_pane.rs:44
-#: crates/desk-ui/src/table_lines.rs:285 crates/desk-ui/src/undo_names.rs:271
+#: crates/desk-ui/src/table_lines.rs:285 crates/desk-ui/src/undo_names.rs:284
 msgid "Outline"
 msgstr "Kontūras"
 
@@ -5748,21 +5942,21 @@ msgstr "Kontūro spalva"
 msgid "Outline Width"
 msgstr "Kontūro storis"
 
-#: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/undo_names.rs:224
+#: crates/desk-ui/src/effects.rs:364 crates/desk-ui/src/undo_names.rs:228
 msgid "Character Background"
 msgstr "Simbolių fonas"
 
 #: crates/desk-ui/src/effects.rs:377 crates/desk-ui/src/language_region.rs:289
-#: crates/desk-ui/src/spelling_page.rs:375 crates/desk-ui/src/undo_names.rs:143
+#: crates/desk-ui/src/spelling_page.rs:375 crates/desk-ui/src/undo_names.rs:147
 msgid "Language"
 msgstr "Kalba"
 
-#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/undo_names.rs:235
+#: crates/desk-ui/src/effects.rs:382 crates/desk-ui/src/undo_names.rs:239
 msgid "Emphasis Marks"
 msgstr "Pabrėžimo ženklai"
 
 #: crates/desk-ui/src/effects.rs:387 crates/desk-ui/src/effects.rs:408
-#: crates/desk-ui/src/undo_names.rs:287
+#: crates/desk-ui/src/undo_names.rs:300
 msgid "Text Shadow"
 msgstr "Teksto šešėlis"
 
@@ -5795,12 +5989,12 @@ msgid "{name} is written twice on the same base."
 msgstr "{name} parašytas du kartus prie to paties pagrindo."
 
 #: crates/desk-ui/src/equation_editor.rs:65
-#: crates/desk-ui/src/undo_names.rs:249
+#: crates/desk-ui/src/undo_names.rs:262
 msgid "Insert Equation"
 msgstr "Įterpti lygtį"
 
 #: crates/desk-ui/src/equation_editor.rs:67
-#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:308
+#: crates/desk-ui/src/equation_pane.rs:35 crates/desk-ui/src/undo_names.rs:321
 msgid "Edit Equation"
 msgstr "Taisyti lygtį"
 
@@ -6195,7 +6389,7 @@ msgstr "Paveikslėlis"
 msgid "Image Size"
 msgstr "Paveikslėlio dydis"
 
-#: crates/desk-ui/src/fill_rows.rs:201 crates/desk-ui/src/fill_rows.rs:742
+#: crates/desk-ui/src/fill_rows.rs:201 crates/desk-ui/src/fill_rows.rs:747
 #: crates/desk-ui/src/rules_pane.rs:873
 msgid "Fill Color"
 msgstr "Užpildo spalva"
@@ -6265,7 +6459,7 @@ msgstr "Vertikalusis centras"
 msgid "Saved Fills"
 msgstr "Įrašyti užpildai"
 
-#: crates/desk-ui/src/fill_rows.rs:622
+#: crates/desk-ui/src/fill_rows.rs:627
 msgid "Choose an Image to Fill With"
 msgstr "Pasirinkite paveikslėlį užpildui"
 
@@ -6287,7 +6481,7 @@ msgstr "Paskutinės paieškos"
 msgid "Find"
 msgstr "Rasti"
 
-#: crates/desk-ui/src/find.rs:214 crates/desk-ui/src/undo_names.rs:226
+#: crates/desk-ui/src/find.rs:214 crates/desk-ui/src/undo_names.rs:230
 msgid "Clear"
 msgstr "Išvalyti"
 
@@ -6529,12 +6723,12 @@ msgid "Collection"
 msgstr "Kolekcija"
 
 #: crates/desk-ui/src/fonts.rs:450 crates/desk-ui/src/fonts.rs:515
-#: crates/desk-ui/src/undo_names.rs:289
+#: crates/desk-ui/src/undo_names.rs:302
 msgid "Typeface"
 msgstr "Šrifto atmaina"
 
 #: crates/desk-ui/src/fonts.rs:462 crates/desk-ui/src/preferences.rs:1672
-#: crates/desk-ui/src/undo_names.rs:239
+#: crates/desk-ui/src/undo_names.rs:243
 msgid "Font Size"
 msgstr "Šrifto dydis"
 
@@ -6565,7 +6759,7 @@ msgstr "Perbraukimas"
 #: crates/desk-ui/src/object_text_pane.rs:180
 #: crates/desk-ui/src/object_text_pane.rs:181
 #: crates/desk-ui/src/object_text_pane.rs:183
-#: crates/desk-ui/src/rules_pane.rs:872 crates/desk-ui/src/undo_names.rs:286
+#: crates/desk-ui/src/rules_pane.rs:872 crates/desk-ui/src/undo_names.rs:299
 msgid "Text Color"
 msgstr "Teksto spalva"
 
@@ -6582,7 +6776,7 @@ msgid "Strikethrough Color"
 msgstr "Perbraukimo spalva"
 
 #: crates/desk-ui/src/fonts.rs:560 crates/desk-ui/src/paragraph_borders.rs:120
-#: crates/desk-ui/src/undo_names.rs:273
+#: crates/desk-ui/src/undo_names.rs:286
 msgid "Paragraph Background"
 msgstr "Pastraipos fonas"
 
@@ -6594,7 +6788,7 @@ msgstr "Laipsniai"
 msgid "Effects"
 msgstr "Efektai"
 
-#: crates/desk-ui/src/fonts.rs:617 crates/desk-ui/src/undo_names.rs:290
+#: crates/desk-ui/src/fonts.rs:617 crates/desk-ui/src/undo_names.rs:303
 msgid "Typography"
 msgstr "Tipografija"
 
@@ -6631,7 +6825,7 @@ msgid "Numbers"
 msgstr "Numeriai"
 
 #: crates/desk-ui/src/format_pane.rs:45 crates/desk-ui/src/lists_pane.rs:493
-#: crates/desk-ui/src/undo_names.rs:150
+#: crates/desk-ui/src/undo_names.rs:154
 msgid "Tiered Numbers"
 msgstr "Pakopiniai numeriai"
 
@@ -6739,7 +6933,7 @@ msgstr "Kelti žodžius"
 msgid "At the ends of lines, in the language of the text"
 msgstr "Eilučių galuose, teksto kalba"
 
-#: crates/desk-ui/src/formatting.rs:308 crates/desk-ui/src/undo_names.rs:102
+#: crates/desk-ui/src/formatting.rs:308 crates/desk-ui/src/undo_names.rs:106
 msgid "Hyphenation"
 msgstr "Žodžių kėlimas"
 
@@ -6759,7 +6953,7 @@ msgstr "Naudoti ligatūras"
 msgid "In the whole document"
 msgstr "Visame dokumente"
 
-#: crates/desk-ui/src/formatting.rs:320 crates/desk-ui/src/undo_names.rs:237
+#: crates/desk-ui/src/formatting.rs:320 crates/desk-ui/src/undo_names.rs:241
 msgid "Facing Pages"
 msgstr "Priešiniai puslapiai"
 
@@ -6767,7 +6961,7 @@ msgstr "Priešiniai puslapiai"
 msgid "Left and right pages swap their margins, as in a book"
 msgstr "Kairieji ir dešinieji puslapiai sukeičia paraštes, kaip knygoje"
 
-#: crates/desk-ui/src/formatting.rs:324 crates/desk-ui/src/undo_names.rs:307
+#: crates/desk-ui/src/formatting.rs:324 crates/desk-ui/src/undo_names.rs:320
 msgid "Document Body"
 msgstr "Dokumento tekstas"
 
@@ -6778,7 +6972,7 @@ msgstr ""
 "dokumentas"
 
 #: crates/desk-ui/src/formatting.rs:385 crates/desk-ui/src/layout_pane.rs:273
-#: crates/desk-ui/src/table_pane.rs:243 crates/desk-ui/src/undo_names.rs:251
+#: crates/desk-ui/src/table_pane.rs:244 crates/desk-ui/src/undo_names.rs:264
 msgid "Layout"
 msgstr "Maketas"
 
@@ -6801,33 +6995,33 @@ msgstr "Garsas"
 msgid "Gallery"
 msgstr "Galerija"
 
-#: crates/desk-ui/src/formatting.rs:602 crates/desk-ui/src/links_pane.rs:121
+#: crates/desk-ui/src/formatting.rs:541
+msgid "Axis"
+msgstr "Ašis"
+
+#: crates/desk-ui/src/formatting.rs:572 crates/desk-ui/src/links_pane.rs:121
 #: crates/desk-ui/src/links_pane.rs:301
 msgid "Bookmarks"
 msgstr "Žymelės"
 
-#: crates/desk-ui/src/formatting.rs:1139
+#: crates/desk-ui/src/formatting.rs:1109
 #: crates/desk-ui/src/writing_tools.rs:121
 msgid "Statistics"
 msgstr "Statistika"
 
-#: crates/desk-ui/src/formatting.rs:1141
-msgid "Show All"
-msgstr "Rodyti viską"
-
-#: crates/desk-ui/src/formatting.rs:1147 crates/desk-ui/src/writing_tools.rs:73
+#: crates/desk-ui/src/formatting.rs:1117 crates/desk-ui/src/writing_tools.rs:73
 msgid "Words"
 msgstr "Žodžiai"
 
-#: crates/desk-ui/src/formatting.rs:1149 crates/desk-ui/src/writing_tools.rs:79
+#: crates/desk-ui/src/formatting.rs:1119 crates/desk-ui/src/writing_tools.rs:79
 msgid "Paragraphs"
 msgstr "Pastraipos"
 
-#: crates/desk-ui/src/formatting.rs:1150 crates/desk-ui/src/writing_tools.rs:81
+#: crates/desk-ui/src/formatting.rs:1120 crates/desk-ui/src/writing_tools.rs:81
 msgid "Sections"
 msgstr "Sekcijos"
 
-#: crates/desk-ui/src/formatting.rs:1151 crates/desk-ui/src/writing_tools.rs:84
+#: crates/desk-ui/src/formatting.rs:1121 crates/desk-ui/src/writing_tools.rs:84
 msgid "Graphics"
 msgstr "Grafika"
 
@@ -6898,7 +7092,7 @@ msgid "Optional."
 msgstr "Nebūtina."
 
 #: crates/desk-ui/src/functions_pane.rs:456
-#: crates/desk-ui/src/notes_pane.rs:134 crates/desk-ui/src/undo_names.rs:161
+#: crates/desk-ui/src/notes_pane.rs:134 crates/desk-ui/src/undo_names.rs:165
 msgid "Notes"
 msgstr "Išnašos"
 
@@ -6928,7 +7122,7 @@ msgid "Remove the Chosen Images"
 msgstr "Pašalinti pasirinktus paveikslėlius"
 
 #: crates/desk-ui/src/gallery_pane.rs:96 crates/desk-ui/src/gallery_pane.rs:117
-#: crates/desk-ui/src/undo_names.rs:127
+#: crates/desk-ui/src/undo_names.rs:131
 msgid "Image Description"
 msgstr "Paveikslėlio aprašas"
 
@@ -7023,7 +7217,7 @@ msgstr "Šešėlio išlinkis"
 
 #: crates/desk-ui/src/graphic_pane.rs:236
 #: crates/desk-ui/src/object_styles_pane.rs:50
-#: crates/desk-ui/src/undo_names.rs:279
+#: crates/desk-ui/src/undo_names.rs:292
 msgid "Reflection"
 msgstr "Atspindys"
 
@@ -7079,7 +7273,7 @@ msgstr "Puslapinės poraštės paraštė"
 msgid "From the bottom of the paper"
 msgstr "Nuo popieriaus apačios"
 
-#: crates/desk-ui/src/headers_pane.rs:194 crates/desk-ui/src/undo_names.rs:247
+#: crates/desk-ui/src/headers_pane.rs:194 crates/desk-ui/src/undo_names.rs:260
 msgid "Headers and Footers"
 msgstr "Puslapinės antraštės ir poraštės"
 
@@ -7676,7 +7870,7 @@ msgid "Landscape"
 msgstr "Gulsčias"
 
 #: crates/desk-ui/src/layout_pane.rs:239 crates/desk-ui/src/objects_pane.rs:69
-#: crates/desk-ui/src/undo_names.rs:294
+#: crates/desk-ui/src/undo_names.rs:307
 msgid "Vertical Text"
 msgstr "Vertikalus tekstas"
 
@@ -7734,7 +7928,7 @@ msgid "Right Margin"
 msgstr "Dešinioji paraštė"
 
 #: crates/desk-ui/src/layout_pane.rs:283 crates/desk-ui/src/layout_pane.rs:653
-#: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:244
+#: crates/desk-ui/src/objects_pane.rs:55 crates/desk-ui/src/table_pane.rs:245
 msgid "Inside Margin"
 msgstr "Vidinė paraštė"
 
@@ -7918,7 +8112,7 @@ msgstr "Tiksliai"
 msgid "Between"
 msgstr "Tarp"
 
-#: crates/desk-ui/src/line_spacing.rs:106 crates/desk-ui/src/undo_names.rs:252
+#: crates/desk-ui/src/line_spacing.rs:106 crates/desk-ui/src/undo_names.rs:265
 msgid "Line Spacing"
 msgstr "Eilučių tarpai"
 
@@ -8173,16 +8367,12 @@ msgid "List Styles"
 msgstr "Sąrašų stiliai"
 
 #: crates/desk-ui/src/lists_pane.rs:427 crates/desk-ui/src/lists_pane.rs:428
-#: crates/desk-ui/src/styles_drawer.rs:576 crates/desk-ui/src/undo_names.rs:149
+#: crates/desk-ui/src/styles_drawer.rs:576 crates/desk-ui/src/undo_names.rs:153
 msgid "List Style"
 msgstr "Sąrašo stilius"
 
-#: crates/desk-ui/src/lists_pane.rs:432
-msgid "Kind"
-msgstr "Rūšis"
-
 #: crates/desk-ui/src/lists_pane.rs:440 crates/desk-ui/src/lists_pane.rs:456
-#: crates/desk-ui/src/style_looks.rs:38 crates/desk-ui/src/undo_names.rs:299
+#: crates/desk-ui/src/style_looks.rs:38 crates/desk-ui/src/undo_names.rs:312
 msgid "Bullet"
 msgstr "Ženklas"
 
@@ -8198,10 +8388,6 @@ msgstr "Pasirinkti paveikslėlį…"
 msgid "Ready Images"
 msgstr "Paruošti paveikslėliai"
 
-#: crates/desk-ui/src/lists_pane.rs:489 crates/desk-ui/src/undo_names.rs:319
-msgid "Number Format"
-msgstr "Numerio formatas"
-
 #: crates/desk-ui/src/lists_pane.rs:494
 msgid "As in 1.1 and 1.2"
 msgstr "Kaip 1.1 ir 1.2"
@@ -8214,7 +8400,7 @@ msgstr "Tęsti nuo ankstesnio"
 msgid "Start At"
 msgstr "Pradėti nuo"
 
-#: crates/desk-ui/src/lists_pane.rs:501 crates/desk-ui/src/undo_names.rs:314
+#: crates/desk-ui/src/lists_pane.rs:501 crates/desk-ui/src/undo_names.rs:327
 msgid "Label Color"
 msgstr "Žymens spalva"
 
@@ -8222,7 +8408,7 @@ msgstr "Žymens spalva"
 msgid "Scale with Text"
 msgstr "Keisti mastelį su tekstu"
 
-#: crates/desk-ui/src/lists_pane.rs:509 crates/desk-ui/src/undo_names.rs:298
+#: crates/desk-ui/src/lists_pane.rs:509 crates/desk-ui/src/undo_names.rs:311
 msgid "Align"
 msgstr "Lygiuotė"
 
@@ -8322,7 +8508,7 @@ msgstr "Kitas įrašas"
 msgid "Record"
 msgstr "Įrašas"
 
-#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:189
+#: crates/desk-ui/src/mail_merge.rs:304 crates/desk-ui/src/table_pane.rs:190
 msgid "Merge"
 msgstr "Sulieti"
 
@@ -8358,7 +8544,7 @@ msgstr "Tas pats pavadinimas"
 msgid "The document has no merge fields."
 msgstr "Dokumente nėra suliejimo laukų."
 
-#: crates/desk-ui/src/mail_merge.rs:671 crates/desk-ui/src/undo_names.rs:182
+#: crates/desk-ui/src/mail_merge.rs:671 crates/desk-ui/src/undo_names.rs:186
 msgid "Substitute Closest Match"
 msgstr "Pakeisti artimiausiu atitikmeniu"
 
@@ -8424,7 +8610,7 @@ msgstr "Prasukti pirmyn"
 msgid "Trim"
 msgstr "Trumpinti"
 
-#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:274
+#: crates/desk-ui/src/media_pane.rs:132 crates/desk-ui/src/undo_names.rs:287
 msgid "Poster Frame"
 msgstr "Plakato kadras"
 
@@ -8439,7 +8625,7 @@ msgstr "Kartoti"
 #: crates/desk-ui/src/media_pane.rs:142 crates/desk-ui/src/media_pane.rs:164
 #: crates/desk-ui/src/model_pane.rs:78 crates/desk-ui/src/model_pane.rs:80
 #: crates/desk-ui/src/picture_pane.rs:113
-#: crates/desk-ui/src/picture_pane.rs:145 crates/desk-ui/src/undo_names.rs:44
+#: crates/desk-ui/src/picture_pane.rs:145 crates/desk-ui/src/undo_names.rs:48
 msgid "Description"
 msgstr "Aprašas"
 
@@ -8447,12 +8633,12 @@ msgstr "Aprašas"
 msgid "Says what it shows or plays, for those who cannot see or hear it"
 msgstr "Nurodo, ką rodo ar groja, tiems, kurie nemato ar negirdi"
 
-#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:275
+#: crates/desk-ui/src/media_pane.rs:147 crates/desk-ui/src/undo_names.rs:288
 msgid "Volume"
 msgstr "Garsumas"
 
 #: crates/desk-ui/src/media_pane.rs:148 crates/desk-ui/src/record_dialog.rs:120
-#: crates/desk-ui/src/undo_names.rs:278
+#: crates/desk-ui/src/undo_names.rs:291
 msgid "Edit Recording"
 msgstr "Taisyti įrašą"
 
@@ -8460,7 +8646,7 @@ msgstr "Taisyti įrašą"
 msgid "Reduce"
 msgstr "Sutrumpinti"
 
-#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:277
+#: crates/desk-ui/src/media_pane.rs:150 crates/desk-ui/src/undo_names.rs:290
 msgid "Reduce Media"
 msgstr "Sutrumpinti mediją"
 
@@ -8545,7 +8731,7 @@ msgstr "Laipsniai apie ašį, nukreiptą į jus"
 msgid "Reset"
 msgstr "Atstatyti"
 
-#: crates/desk-ui/src/model_pane.rs:70 crates/desk-ui/src/undo_names.rs:119
+#: crates/desk-ui/src/model_pane.rs:70 crates/desk-ui/src/undo_names.rs:123
 msgid "Reset Rotation"
 msgstr "Atstatyti pasukimą"
 
@@ -8585,7 +8771,7 @@ msgstr "Vengti pavienių eilučių"
 msgid "Same Style"
 msgstr "Tas pats stilius"
 
-#: crates/desk-ui/src/more_pane.rs:113 crates/desk-ui/src/undo_names.rs:222
+#: crates/desk-ui/src/more_pane.rs:113 crates/desk-ui/src/undo_names.rs:226
 msgid "Pagination and Breaks"
 msgstr "Puslapiai ir lūžiai"
 
@@ -8791,7 +8977,7 @@ msgstr "numatytasis"
 
 #: crates/desk-ui/src/object_text_pane.rs:93 crates/desk-ui/src/ruler.rs:600
 #: crates/desk-ui/src/ruler.rs:615 crates/desk-ui/src/ruler.rs:643
-#: crates/desk-ui/src/undo_names.rs:312
+#: crates/desk-ui/src/undo_names.rs:325
 msgid "Indent"
 msgstr "Įtrauka"
 
@@ -8804,8 +8990,8 @@ msgid "The gradient stretches across the page"
 msgstr "Perėja išsitempia per visą puslapį"
 
 #: crates/desk-ui/src/object_text_pane.rs:220
-#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:214
-#: crates/desk-ui/src/undo_names.rs:216
+#: crates/desk-ui/src/tab_stops.rs:288 crates/desk-ui/src/table_pane.rs:215
+#: crates/desk-ui/src/undo_names.rs:220
 msgid "Alignment"
 msgstr "Lygiuotė"
 
@@ -8815,16 +9001,11 @@ msgstr "Lygiuotė"
 msgid "Right to Left"
 msgstr "Iš dešinės į kairę"
 
-#: crates/desk-ui/src/object_text_pane.rs:237
-#: crates/desk-ui/src/table_pane.rs:215
-msgid "Horizontal"
-msgstr "Horizontaliai"
-
 #: crates/desk-ui/src/object_text_pane.rs:405
 msgid "Type in the shape to format its text"
 msgstr "Rašykite formoje, kad formatuotumėte jos tekstą"
 
-#: crates/desk-ui/src/objects_pane.rs:59 crates/desk-ui/src/undo_names.rs:293
+#: crates/desk-ui/src/objects_pane.rs:59 crates/desk-ui/src/undo_names.rs:306
 msgid "Vertical Alignment"
 msgstr "Vertikalioji lygiuotė"
 
@@ -8907,7 +9088,7 @@ msgid "_Make Template"
 msgstr "_Kurti šabloną"
 
 #: crates/desk-ui/src/page_templates_pane.rs:31
-#: crates/desk-ui/src/undo_names.rs:265 crates/desk-ui/src/window/header.rs:97
+#: crates/desk-ui/src/undo_names.rs:278 crates/desk-ui/src/window/header.rs:97
 msgid "Media"
 msgstr "Medija"
 
@@ -8934,7 +9115,7 @@ msgid "Templates…"
 msgstr "Šablonai…"
 
 #: crates/desk-ui/src/page_templates_pane.rs:73
-#: crates/desk-ui/src/undo_names.rs:81
+#: crates/desk-ui/src/undo_names.rs:85
 msgid "Reapply Page Template"
 msgstr "Iš naujo taikyti puslapio šabloną"
 
@@ -8975,7 +9156,7 @@ msgid "Line Width"
 msgstr "Linijos storis"
 
 #: crates/desk-ui/src/paragraph_borders.rs:145
-#: crates/desk-ui/src/undo_names.rs:108
+#: crates/desk-ui/src/undo_names.rs:112
 msgid "Offset"
 msgstr "Poslinkis"
 
@@ -9256,7 +9437,7 @@ msgstr "Džujinas"
 
 #: crates/desk-ui/src/phonetic_popover.rs:52
 #: crates/desk-ui/src/phonetic_popover.rs:59
-#: crates/desk-ui/src/undo_names.rs:204
+#: crates/desk-ui/src/undo_names.rs:208
 msgid "Phonetic Guide"
 msgstr "Fonetinė transkripcija"
 
@@ -9265,7 +9446,7 @@ msgstr "Fonetinė transkripcija"
 msgid "Suggestions"
 msgstr "Pasiūlymai"
 
-#: crates/desk-ui/src/picture_pane.rs:80 crates/desk-ui/src/undo_names.rs:233
+#: crates/desk-ui/src/picture_pane.rs:80 crates/desk-ui/src/undo_names.rs:237
 msgid "Edit Mask"
 msgstr "Taisyti kaukę"
 
@@ -9309,7 +9490,7 @@ msgstr "Kita forma"
 msgid "Mask Shape"
 msgstr "Kaukės forma"
 
-#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:142
+#: crates/desk-ui/src/picture_pane.rs:104 crates/desk-ui/src/undo_names.rs:146
 msgid "Instant Alpha"
 msgstr "Greitoji alfa"
 
@@ -9326,7 +9507,7 @@ msgid "Says what the picture shows, for those who cannot see it"
 msgstr "Nurodo, ką rodo paveikslėlis, tiems, kurie jo nemato"
 
 #: crates/desk-ui/src/picture_pane.rs:118 crates/desk-ui/src/reduce.rs:554
-#: crates/desk-ui/src/undo_names.rs:276 crates/desk-ui/src/window.rs:2639
+#: crates/desk-ui/src/undo_names.rs:289 crates/desk-ui/src/window.rs:2639
 msgid "Reduce File Size"
 msgstr "Sumažinti failo dydį"
 
@@ -10413,7 +10594,7 @@ msgstr "Išvalyti visas taisykles"
 msgid "Rule Commands"
 msgstr "Taisyklių komandos"
 
-#: crates/desk-ui/src/rules_pane.rs:507 crates/desk-ui/src/undo_names.rs:300
+#: crates/desk-ui/src/rules_pane.rs:507 crates/desk-ui/src/undo_names.rs:313
 msgid "Conditional Highlighting"
 msgstr "Sąlyginis spalvinimas"
 
@@ -11292,14 +11473,14 @@ msgstr "Su mažosiomis raidėmis"
 msgid "Roman"
 msgstr "Romėniškas"
 
-#: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:181
+#: crates/desk-ui/src/styles_drawer.rs:123 crates/desk-ui/src/undo_names.rs:185
 #: crates/desk-ui/src/window.rs:6122
 msgid "Styles"
 msgstr "Stiliai"
 
 #: crates/desk-ui/src/styles_drawer.rs:193
 #: crates/desk-ui/src/styles_drawer.rs:196
-#: crates/desk-ui/src/styles_drawer.rs:623 crates/desk-ui/src/undo_names.rs:159
+#: crates/desk-ui/src/styles_drawer.rs:623 crates/desk-ui/src/undo_names.rs:163
 msgid "New Style"
 msgstr "Naujas stilius"
 
@@ -11313,7 +11494,7 @@ msgstr "Rodyti simbolių stilius"
 msgid "Show List Styles"
 msgstr "Rodyti sąrašų stilius"
 
-#: crates/desk-ui/src/styles_drawer.rs:409 crates/desk-ui/src/undo_names.rs:175
+#: crates/desk-ui/src/styles_drawer.rs:409 crates/desk-ui/src/undo_names.rs:179
 msgid "Clear Override"
 msgstr "Išvalyti pakeitimus"
 
@@ -11321,7 +11502,7 @@ msgstr "Išvalyti pakeitimus"
 msgid "Cannot Revert to the Style"
 msgstr "Nepavyksta grąžinti stiliaus"
 
-#: crates/desk-ui/src/styles_drawer.rs:476 crates/desk-ui/src/undo_names.rs:180
+#: crates/desk-ui/src/styles_drawer.rs:476 crates/desk-ui/src/undo_names.rs:184
 msgid "Style Shortcut"
 msgstr "Stiliaus spartusis klavišas"
 
@@ -11339,7 +11520,7 @@ msgstr "Stiliui reikia pavadinimo."
 msgid "Another style is already named “{name}”."
 msgstr "Kitas stilius jau pavadintas „{name}“."
 
-#: crates/desk-ui/src/styles_drawer.rs:555 crates/desk-ui/src/undo_names.rs:168
+#: crates/desk-ui/src/styles_drawer.rs:555 crates/desk-ui/src/undo_names.rs:172
 msgid "Redefine Style"
 msgstr "Iš naujo apibrėžti stilių"
 
@@ -11376,7 +11557,7 @@ msgid "Cannot Make the Style"
 msgstr "Nepavyksta sukurti stiliaus"
 
 #: crates/desk-ui/src/styles_drawer.rs:655
-#: crates/desk-ui/src/styles_drawer.rs:680 crates/desk-ui/src/undo_names.rs:169
+#: crates/desk-ui/src/styles_drawer.rs:680 crates/desk-ui/src/undo_names.rs:173
 #: crates/desk-ui/src/window/format_actions.rs:526
 #: crates/desk-ui/src/window/format_actions.rs:560
 msgid "Rename Style"
@@ -11417,7 +11598,7 @@ msgstr ""
 "Visas tekstas, kuriame naudojamas šis stilius, taip pat teksto laukuose ir "
 "formose, gaus pasirinktą stilių."
 
-#: crates/desk-ui/src/styles_drawer.rs:766 crates/desk-ui/src/undo_names.rs:174
+#: crates/desk-ui/src/styles_drawer.rs:766 crates/desk-ui/src/undo_names.rs:178
 msgid "Replace Style"
 msgstr "Pakeisti stilių"
 
@@ -11454,12 +11635,12 @@ msgid "In use"
 msgstr "Naudojamas"
 
 #: crates/desk-ui/src/surface_comments.rs:437
-#: crates/desk-ui/src/undo_names.rs:199
+#: crates/desk-ui/src/undo_names.rs:203
 msgid "Resize Comment"
 msgstr "Keisti komentaro dydį"
 
 #: crates/desk-ui/src/surface_comments.rs:439
-#: crates/desk-ui/src/undo_names.rs:198
+#: crates/desk-ui/src/undo_names.rs:202
 msgid "Move Comment"
 msgstr "Perkelti komentarą"
 
@@ -11536,11 +11717,11 @@ msgstr "Horizontaliosios vidinės kraštinės"
 msgid "Bottom Border"
 msgstr "Apatinė kraštinė"
 
-#: crates/desk-ui/src/table_lines.rs:282 crates/desk-ui/src/undo_names.rs:241
+#: crates/desk-ui/src/table_lines.rs:282 crates/desk-ui/src/undo_names.rs:245
 msgid "Table Font Size"
 msgstr "Lentelės šrifto dydis"
 
-#: crates/desk-ui/src/table_lines.rs:288 crates/desk-ui/src/undo_names.rs:53
+#: crates/desk-ui/src/table_lines.rs:288 crates/desk-ui/src/undo_names.rs:57
 msgid "Outline Table Title"
 msgstr "Apvesti lentelės pavadinimą kontūru"
 
@@ -11564,7 +11745,7 @@ msgstr "Horizontaliosios antraštinių stulpelių tinklelio linijos"
 msgid "Vertical Gridlines of the Footer Rows"
 msgstr "Vertikaliosios poraštinių eilučių tinklelio linijos"
 
-#: crates/desk-ui/src/table_lines.rs:298 crates/desk-ui/src/undo_names.rs:240
+#: crates/desk-ui/src/table_lines.rs:298 crates/desk-ui/src/undo_names.rs:244
 msgid "Alternating Row Color"
 msgstr "Kintamoji eilučių spalva"
 
@@ -11592,7 +11773,7 @@ msgstr "Be kraštinės"
 msgid "Border Styles"
 msgstr "Kraštinių stiliai"
 
-#: crates/desk-ui/src/table_lines.rs:612 crates/desk-ui/src/undo_names.rs:69
+#: crates/desk-ui/src/table_lines.rs:612 crates/desk-ui/src/undo_names.rs:73
 msgid "Table Style"
 msgstr "Lentelės stilius"
 
@@ -11600,108 +11781,108 @@ msgstr "Lentelės stilius"
 msgid "Default Style"
 msgstr "Numatytasis stilius"
 
-#: crates/desk-ui/src/table_pane.rs:133
+#: crates/desk-ui/src/table_pane.rs:134
 msgid "Header Rows"
 msgstr "Antraštinės eilutės"
 
-#: crates/desk-ui/src/table_pane.rs:134
+#: crates/desk-ui/src/table_pane.rs:135
 msgid "Header Columns"
 msgstr "Antraštiniai stulpeliai"
 
-#: crates/desk-ui/src/table_pane.rs:135
+#: crates/desk-ui/src/table_pane.rs:136
 msgid "Footer Rows"
 msgstr "Poraštinės eilutės"
 
-#: crates/desk-ui/src/table_pane.rs:136
+#: crates/desk-ui/src/table_pane.rs:137
 msgid "Repeat Header Rows on Each Page"
 msgstr "Kartoti antraštines eilutes kiekviename puslapyje"
 
-#: crates/desk-ui/src/table_pane.rs:137
+#: crates/desk-ui/src/table_pane.rs:138
 msgid "Return Moves to Next Cell"
 msgstr "Enter pereina į kitą langelį"
 
-#: crates/desk-ui/src/table_pane.rs:138
+#: crates/desk-ui/src/table_pane.rs:139
 msgid "Suggest Values of the Column"
 msgstr "Siūlyti stulpelio reikšmes"
 
-#: crates/desk-ui/src/table_pane.rs:140
+#: crates/desk-ui/src/table_pane.rs:141
 msgid "Tab in the Last Cell"
 msgstr "Tab paskutiniame langelyje"
 
-#: crates/desk-ui/src/table_pane.rs:142
+#: crates/desk-ui/src/table_pane.rs:143
 msgid "Adds a Row"
 msgstr "Prideda eilutę"
 
-#: crates/desk-ui/src/table_pane.rs:143
+#: crates/desk-ui/src/table_pane.rs:144
 msgid "Adds a Column"
 msgstr "Prideda stulpelį"
 
-#: crates/desk-ui/src/table_pane.rs:144
+#: crates/desk-ui/src/table_pane.rs:145
 msgid "Goes to the First Cell"
 msgstr "Pereina į pirmąjį langelį"
 
-#: crates/desk-ui/src/table_pane.rs:152
+#: crates/desk-ui/src/table_pane.rs:153
 msgid "Headers and Footer"
 msgstr "Antraštės ir poraštė"
 
-#: crates/desk-ui/src/table_pane.rs:154 crates/desk-ui/src/undo_names.rs:245
+#: crates/desk-ui/src/table_pane.rs:155 crates/desk-ui/src/undo_names.rs:258
 msgid "Freeze Header Columns"
 msgstr "Fiksuoti antraštinius stulpelius"
 
-#: crates/desk-ui/src/table_pane.rs:154 crates/desk-ui/src/undo_names.rs:244
+#: crates/desk-ui/src/table_pane.rs:155 crates/desk-ui/src/undo_names.rs:257
 msgid "Freeze Header Rows"
 msgstr "Fiksuoti antraštines eilutes"
 
-#: crates/desk-ui/src/table_pane.rs:162 crates/desk-ui/src/undo_names.rs:184
+#: crates/desk-ui/src/table_pane.rs:163 crates/desk-ui/src/undo_names.rs:188
 msgid "Typing"
 msgstr "Rašymas"
 
-#: crates/desk-ui/src/table_pane.rs:167
+#: crates/desk-ui/src/table_pane.rs:168
 msgid "Rows"
 msgstr "Eilutės"
 
-#: crates/desk-ui/src/table_pane.rs:171
+#: crates/desk-ui/src/table_pane.rs:172
 msgctxt "table"
 msgid "Columns"
 msgstr "Stulpeliai"
 
-#: crates/desk-ui/src/table_pane.rs:172
+#: crates/desk-ui/src/table_pane.rs:173
 msgid "Rows and Columns"
 msgstr "Eilutės ir stulpeliai"
 
-#: crates/desk-ui/src/table_pane.rs:178
+#: crates/desk-ui/src/table_pane.rs:179
 msgid "Fit"
 msgstr "Pritaikyti"
 
-#: crates/desk-ui/src/table_pane.rs:182 crates/desk-ui/src/undo_names.rs:228
+#: crates/desk-ui/src/table_pane.rs:183 crates/desk-ui/src/undo_names.rs:232
 msgid "Row Height"
 msgstr "Eilutės aukštis"
 
-#: crates/desk-ui/src/table_pane.rs:183 crates/desk-ui/src/undo_names.rs:227
+#: crates/desk-ui/src/table_pane.rs:184 crates/desk-ui/src/undo_names.rs:231
 msgid "Column Width"
 msgstr "Stulpelio plotis"
 
-#: crates/desk-ui/src/table_pane.rs:184
+#: crates/desk-ui/src/table_pane.rs:185
 msgid "Resize Rows to Fit Cell Contents"
 msgstr "Pritaikyti eilučių aukštį prie langelių turinio"
 
-#: crates/desk-ui/src/table_pane.rs:186
+#: crates/desk-ui/src/table_pane.rs:187
 msgid "Cells"
 msgstr "Langeliai"
 
-#: crates/desk-ui/src/table_pane.rs:190 crates/desk-ui/src/undo_names.rs:153
+#: crates/desk-ui/src/table_pane.rs:191 crates/desk-ui/src/undo_names.rs:157
 msgid "Merge Cells"
 msgstr "Sujungti langelius"
 
-#: crates/desk-ui/src/table_pane.rs:194
+#: crates/desk-ui/src/table_pane.rs:195
 msgid "Unmerge"
 msgstr "Atskirti"
 
-#: crates/desk-ui/src/table_pane.rs:209
+#: crates/desk-ui/src/table_pane.rs:210
 msgid "Wrap Text in Cell"
 msgstr "Laužyti tekstą langelyje"
 
-#: crates/desk-ui/src/table_pane.rs:238
+#: crates/desk-ui/src/table_pane.rs:239
 msgid "Vertical"
 msgstr "Vertikaliai"
 
@@ -11839,600 +12020,600 @@ msgstr "Pakeisti reikšmę"
 msgid "Convert Quotes"
 msgstr "Keisti kabutes"
 
-#: crates/desk-ui/src/undo_names.rs:37
+#: crates/desk-ui/src/undo_names.rs:38
 msgid "Chart Style"
 msgstr "Diagramos stilius"
 
-#: crates/desk-ui/src/undo_names.rs:45
+#: crates/desk-ui/src/undo_names.rs:49
 msgid "Optimize Media"
 msgstr "Optimizuoti mediją"
 
-#: crates/desk-ui/src/undo_names.rs:50
+#: crates/desk-ui/src/undo_names.rs:54
 msgid "Stop Skipping Slide"
 msgstr "Nebepraleisti skaidrės"
 
-#: crates/desk-ui/src/undo_names.rs:51
+#: crates/desk-ui/src/undo_names.rs:55
 msgid "Draw Shape"
 msgstr "Piešti formą"
 
-#: crates/desk-ui/src/undo_names.rs:52
+#: crates/desk-ui/src/undo_names.rs:56
 msgid "Layout Order"
 msgstr "Maketavimo tvarka"
 
-#: crates/desk-ui/src/undo_names.rs:54
+#: crates/desk-ui/src/undo_names.rs:58
 msgid "Move Cells"
 msgstr "Perkelti langelius"
 
-#: crates/desk-ui/src/undo_names.rs:55
+#: crates/desk-ui/src/undo_names.rs:59
 msgid "Move Column"
 msgstr "Perkelti stulpelį"
 
-#: crates/desk-ui/src/undo_names.rs:56
+#: crates/desk-ui/src/undo_names.rs:60
 msgid "Move Row"
 msgstr "Perkelti eilutę"
 
-#: crates/desk-ui/src/undo_names.rs:57
+#: crates/desk-ui/src/undo_names.rs:61
 msgid "Copy Cells"
 msgstr "Kopijuoti langelius"
 
-#: crates/desk-ui/src/undo_names.rs:62
+#: crates/desk-ui/src/undo_names.rs:66
 msgid "Move Custom Format"
 msgstr "Perkelti pasirinktinį formatą"
 
-#: crates/desk-ui/src/undo_names.rs:63
+#: crates/desk-ui/src/undo_names.rs:67
 msgid "Delete Custom Format"
 msgstr "Ištrinti pasirinktinį formatą"
 
-#: crates/desk-ui/src/undo_names.rs:66
+#: crates/desk-ui/src/undo_names.rs:70
 msgid "Remove from Thread"
 msgstr "Pašalinti iš gijos"
 
-#: crates/desk-ui/src/undo_names.rs:67
+#: crates/desk-ui/src/undo_names.rs:71
 msgid "Start Thread"
 msgstr "Pradėti giją"
 
-#: crates/desk-ui/src/undo_names.rs:68
+#: crates/desk-ui/src/undo_names.rs:72
 msgid "Table of Contents Range"
 msgstr "Turinio aprėptis"
 
-#: crates/desk-ui/src/undo_names.rs:70
+#: crates/desk-ui/src/undo_names.rs:74
 msgid "Table Title"
 msgstr "Lentelės pavadinimas"
 
-#: crates/desk-ui/src/undo_names.rs:74
+#: crates/desk-ui/src/undo_names.rs:78
 msgid "Capture Pages"
 msgstr "Užfiksuoti puslapius"
 
-#: crates/desk-ui/src/undo_names.rs:75
+#: crates/desk-ui/src/undo_names.rs:79
 msgid "Insert Pages"
 msgstr "Įterpti puslapius"
 
-#: crates/desk-ui/src/undo_names.rs:76
+#: crates/desk-ui/src/undo_names.rs:80
 msgid "Delete Captured Pages"
 msgstr "Ištrinti užfiksuotus puslapius"
 
-#: crates/desk-ui/src/undo_names.rs:80
+#: crates/desk-ui/src/undo_names.rs:84
 msgid "Change Page Template"
 msgstr "Keisti puslapio šabloną"
 
-#: crates/desk-ui/src/undo_names.rs:83
+#: crates/desk-ui/src/undo_names.rs:87
 msgid "Create Page Template"
 msgstr "Kurti puslapio šabloną"
 
-#: crates/desk-ui/src/undo_names.rs:84
+#: crates/desk-ui/src/undo_names.rs:88
 msgid "Delete Page Template"
 msgstr "Ištrinti puslapio šabloną"
 
-#: crates/desk-ui/src/undo_names.rs:85
+#: crates/desk-ui/src/undo_names.rs:89
 msgid "Define as Placeholder"
 msgstr "Apibrėžti kaip vietaženklį"
 
-#: crates/desk-ui/src/undo_names.rs:86
+#: crates/desk-ui/src/undo_names.rs:90
 msgid "Remove Placeholder"
 msgstr "Pašalinti vietaženklį"
 
-#: crates/desk-ui/src/undo_names.rs:87
+#: crates/desk-ui/src/undo_names.rs:91
 msgid "Placeholder Tag"
 msgstr "Vietaženklio gairė"
 
-#: crates/desk-ui/src/undo_names.rs:88
+#: crates/desk-ui/src/undo_names.rs:92
 msgid "Edit Chart Data"
 msgstr "Taisyti diagramos duomenis"
 
-#: crates/desk-ui/src/undo_names.rs:89
+#: crates/desk-ui/src/undo_names.rs:93
 msgid "Edit Note"
 msgstr "Taisyti išnašą"
 
-#: crates/desk-ui/src/undo_names.rs:90
+#: crates/desk-ui/src/undo_names.rs:94
 msgid "Edit Presenter Notes"
 msgstr "Taisyti pranešėjo pastabas"
 
-#: crates/desk-ui/src/undo_names.rs:91
+#: crates/desk-ui/src/undo_names.rs:95
 msgid "Edit Text"
 msgstr "Taisyti tekstą"
 
-#: crates/desk-ui/src/undo_names.rs:92
+#: crates/desk-ui/src/undo_names.rs:96
 msgid "Edit Text Box"
 msgstr "Taisyti teksto lauką"
 
-#: crates/desk-ui/src/undo_names.rs:93
+#: crates/desk-ui/src/undo_names.rs:97
 msgid "Field"
 msgstr "Laukas"
 
-#: crates/desk-ui/src/undo_names.rs:96
+#: crates/desk-ui/src/undo_names.rs:100
 msgid "Add Guide"
 msgstr "Pridėti gidą"
 
-#: crates/desk-ui/src/undo_names.rs:97
+#: crates/desk-ui/src/undo_names.rs:101
 msgid "Move Guide"
 msgstr "Perkelti gidą"
 
-#: crates/desk-ui/src/undo_names.rs:98
+#: crates/desk-ui/src/undo_names.rs:102
 msgid "Remove Guide"
 msgstr "Pašalinti gidą"
 
-#: crates/desk-ui/src/undo_names.rs:99
+#: crates/desk-ui/src/undo_names.rs:103
 msgid "Clear All Guides"
 msgstr "Išvalyti visus gidus"
 
-#: crates/desk-ui/src/undo_names.rs:100
+#: crates/desk-ui/src/undo_names.rs:104
 msgid "Paste Guides"
 msgstr "Įdėti gidus"
 
-#: crates/desk-ui/src/undo_names.rs:103 crates/desk-ui/src/window.rs:3698
+#: crates/desk-ui/src/undo_names.rs:107 crates/desk-ui/src/window.rs:3698
 #: crates/desk-ui/src/window.rs:3727 crates/desk-ui/src/window.rs:3846
 msgid "Import Styles"
 msgstr "Importuoti stilius"
 
-#: crates/desk-ui/src/undo_names.rs:104
+#: crates/desk-ui/src/undo_names.rs:108
 msgid "Insert Break"
 msgstr "Įterpti lūžį"
 
-#: crates/desk-ui/src/undo_names.rs:105
+#: crates/desk-ui/src/undo_names.rs:109
 msgid "Insert Chart"
 msgstr "Įterpti diagramą"
 
-#: crates/desk-ui/src/undo_names.rs:106
+#: crates/desk-ui/src/undo_names.rs:110
 msgid "Insert Connection Line"
 msgstr "Įterpti jungimo liniją"
 
-#: crates/desk-ui/src/undo_names.rs:109
+#: crates/desk-ui/src/undo_names.rs:113
 msgid "Insert Field"
 msgstr "Įterpti lauką"
 
-#: crates/desk-ui/src/undo_names.rs:110
+#: crates/desk-ui/src/undo_names.rs:114
 msgid "Insert Image"
 msgstr "Įterpti paveikslėlį"
 
-#: crates/desk-ui/src/undo_names.rs:112
+#: crates/desk-ui/src/undo_names.rs:116
 msgid "Draw"
 msgstr "Piešti"
 
-#: crates/desk-ui/src/undo_names.rs:113
+#: crates/desk-ui/src/undo_names.rs:117
 msgid "Erase"
 msgstr "Trinti"
 
-#: crates/desk-ui/src/undo_names.rs:116
+#: crates/desk-ui/src/undo_names.rs:120
 msgid "Insert Image Gallery"
 msgstr "Įterpti paveikslėlių galeriją"
 
-#: crates/desk-ui/src/undo_names.rs:117
+#: crates/desk-ui/src/undo_names.rs:121
 msgid "Insert 3D Object"
 msgstr "Įterpti trimatį objektą"
 
-#: crates/desk-ui/src/undo_names.rs:118
+#: crates/desk-ui/src/undo_names.rs:122
 msgid "Rotate 3D Object"
 msgstr "Pasukti trimatį objektą"
 
-#: crates/desk-ui/src/undo_names.rs:121
+#: crates/desk-ui/src/undo_names.rs:125
 msgid "Show Image"
 msgstr "Rodyti paveikslėlį"
 
-#: crates/desk-ui/src/undo_names.rs:122
+#: crates/desk-ui/src/undo_names.rs:126
 msgid "Move Image"
 msgstr "Perkelti paveikslėlį"
 
-#: crates/desk-ui/src/undo_names.rs:123
+#: crates/desk-ui/src/undo_names.rs:127
 msgid "Place Image"
 msgstr "Išdėstyti paveikslą"
 
-#: crates/desk-ui/src/undo_names.rs:124
+#: crates/desk-ui/src/undo_names.rs:128
 msgid "Remove Image"
 msgstr "Pašalinti paveikslėlį"
 
-#: crates/desk-ui/src/undo_names.rs:125
+#: crates/desk-ui/src/undo_names.rs:129
 msgid "Remove Images"
 msgstr "Pašalinti paveikslėlius"
 
-#: crates/desk-ui/src/undo_names.rs:126
+#: crates/desk-ui/src/undo_names.rs:130
 msgid "Remove Phonetic Guide"
 msgstr "Pašalinti fonetinę transkripciją"
 
-#: crates/desk-ui/src/undo_names.rs:128
+#: crates/desk-ui/src/undo_names.rs:132
 msgid "Caption for Each Image"
 msgstr "Kiekvieno paveikslėlio paaiškinimas"
 
-#: crates/desk-ui/src/undo_names.rs:130
+#: crates/desk-ui/src/undo_names.rs:134
 msgid "Unite"
 msgstr "Apjungti"
 
-#: crates/desk-ui/src/undo_names.rs:131
+#: crates/desk-ui/src/undo_names.rs:135
 msgid "Intersect"
 msgstr "Sankirta"
 
-#: crates/desk-ui/src/undo_names.rs:132
+#: crates/desk-ui/src/undo_names.rs:136
 msgid "Subtract"
 msgstr "Atimti"
 
-#: crates/desk-ui/src/undo_names.rs:133
+#: crates/desk-ui/src/undo_names.rs:137
 msgid "Exclude"
 msgstr "Išskirti"
 
-#: crates/desk-ui/src/undo_names.rs:135
+#: crates/desk-ui/src/undo_names.rs:139
 msgid "Insert Link"
 msgstr "Įterpti saitą"
 
-#: crates/desk-ui/src/undo_names.rs:136
+#: crates/desk-ui/src/undo_names.rs:140
 msgid "Insert Note"
 msgstr "Įterpti išnašą"
 
-#: crates/desk-ui/src/undo_names.rs:137
+#: crates/desk-ui/src/undo_names.rs:141
 msgid "Insert Shape"
 msgstr "Įterpti formą"
 
-#: crates/desk-ui/src/undo_names.rs:138
+#: crates/desk-ui/src/undo_names.rs:142
 msgid "Insert Table"
 msgstr "Įterpti lentelę"
 
-#: crates/desk-ui/src/undo_names.rs:139 crates/desk-ui/src/window/header.rs:104
+#: crates/desk-ui/src/undo_names.rs:143 crates/desk-ui/src/window/header.rs:104
 msgid "Insert Formula"
 msgstr "Įterpti formulę"
 
-#: crates/desk-ui/src/undo_names.rs:140
+#: crates/desk-ui/src/undo_names.rs:144
 msgid "Insert Table of Contents"
 msgstr "Įterpti turinį"
 
-#: crates/desk-ui/src/undo_names.rs:141
+#: crates/desk-ui/src/undo_names.rs:145
 msgid "Insert Text Box"
 msgstr "Įterpti teksto lauką"
 
-#: crates/desk-ui/src/undo_names.rs:145
+#: crates/desk-ui/src/undo_names.rs:149
 msgid "Links"
 msgstr "Saitai"
 
-#: crates/desk-ui/src/undo_names.rs:146
+#: crates/desk-ui/src/undo_names.rs:150
 msgid "List"
 msgstr "Sąrašas"
 
-#: crates/desk-ui/src/undo_names.rs:147
+#: crates/desk-ui/src/undo_names.rs:151
 msgid "List Level"
 msgstr "Sąrašo lygis"
 
-#: crates/desk-ui/src/undo_names.rs:148
+#: crates/desk-ui/src/undo_names.rs:152
 msgid "List Start"
 msgstr "Sąrašo pradžia"
 
-#: crates/desk-ui/src/undo_names.rs:151
+#: crates/desk-ui/src/undo_names.rs:155
 msgid "Make Lower Case"
 msgstr "Keisti į mažąsias raides"
 
-#: crates/desk-ui/src/undo_names.rs:152
+#: crates/desk-ui/src/undo_names.rs:156
 msgid "Make Upper Case"
 msgstr "Keisti į didžiąsias raides"
 
-#: crates/desk-ui/src/undo_names.rs:154
+#: crates/desk-ui/src/undo_names.rs:158
 msgid "Convert Table to Text"
 msgstr "Paversti lentelę tekstu"
 
-#: crates/desk-ui/src/undo_names.rs:155
+#: crates/desk-ui/src/undo_names.rs:159
 msgid "Convert Text to Table"
 msgstr "Paversti tekstą lentele"
 
-#: crates/desk-ui/src/undo_names.rs:156
+#: crates/desk-ui/src/undo_names.rs:160
 msgid "Split Cell"
 msgstr "Padalyti langelį"
 
-#: crates/desk-ui/src/undo_names.rs:157
+#: crates/desk-ui/src/undo_names.rs:161
 msgid "Move"
 msgstr "Perkelti"
 
-#: crates/desk-ui/src/undo_names.rs:158
+#: crates/desk-ui/src/undo_names.rs:162
 msgid "Move Topic"
 msgstr "Perkelti temą"
 
-#: crates/desk-ui/src/undo_names.rs:162
+#: crates/desk-ui/src/undo_names.rs:166
 msgid "Nudge"
 msgstr "Pastumti"
 
-#: crates/desk-ui/src/undo_names.rs:163
+#: crates/desk-ui/src/undo_names.rs:167
 msgid "Outline Level"
 msgstr "Struktūros lygis"
 
-#: crates/desk-ui/src/undo_names.rs:171
+#: crates/desk-ui/src/undo_names.rs:175
 msgid "Replace All"
 msgstr "Pakeisti visus"
 
-#: crates/desk-ui/src/undo_names.rs:172
+#: crates/desk-ui/src/undo_names.rs:176
 msgid "Replace File"
 msgstr "Pakeisti failą"
 
-#: crates/desk-ui/src/undo_names.rs:173
+#: crates/desk-ui/src/undo_names.rs:177
 msgid "Replace Font"
 msgstr "Pakeisti šriftą"
 
-#: crates/desk-ui/src/undo_names.rs:176
+#: crates/desk-ui/src/undo_names.rs:180
 msgid "Set as Default Text Box Appearance"
 msgstr "Nustatyti kaip numatytąją teksto lauko išvaizdą"
 
-#: crates/desk-ui/src/undo_names.rs:178
+#: crates/desk-ui/src/undo_names.rs:182
 msgid "Skip Slide"
 msgstr "Praleisti skaidrę"
 
-#: crates/desk-ui/src/undo_names.rs:187
+#: crates/desk-ui/src/undo_names.rs:191
 msgid "Change Table"
 msgstr "Keisti lentelę"
 
-#: crates/desk-ui/src/undo_names.rs:188
+#: crates/desk-ui/src/undo_names.rs:192
 msgid "Delete Sheet"
 msgstr "Ištrinti lapą"
 
-#: crates/desk-ui/src/undo_names.rs:189
+#: crates/desk-ui/src/undo_names.rs:193
 msgid "Duplicate Sheet"
 msgstr "Dubliuoti lapą"
 
-#: crates/desk-ui/src/undo_names.rs:190
+#: crates/desk-ui/src/undo_names.rs:194
 msgid "Move Sheet"
 msgstr "Perkelti lapą"
 
-#: crates/desk-ui/src/undo_names.rs:192
+#: crates/desk-ui/src/undo_names.rs:196
 msgid "Rename Table"
 msgstr "Pervardyti lentelę"
 
-#: crates/desk-ui/src/undo_names.rs:193
+#: crates/desk-ui/src/undo_names.rs:197
 msgid "Add Comment"
 msgstr "Pridėti komentarą"
 
-#: crates/desk-ui/src/undo_names.rs:196
+#: crates/desk-ui/src/undo_names.rs:200
 msgid "Add Reply"
 msgstr "Pridėti atsakymą"
 
-#: crates/desk-ui/src/undo_names.rs:202
+#: crates/desk-ui/src/undo_names.rs:206
 msgid "Track Changes"
 msgstr "Sekti keitimus"
 
-#: crates/desk-ui/src/undo_names.rs:203
+#: crates/desk-ui/src/undo_names.rs:207
 msgid "Pause Tracking"
 msgstr "Pristabdyti sekimą"
 
-#: crates/desk-ui/src/undo_names.rs:205
+#: crates/desk-ui/src/undo_names.rs:209
 msgid "Turn Off Tracking"
 msgstr "Išjungti sekimą"
 
-#: crates/desk-ui/src/undo_names.rs:206
+#: crates/desk-ui/src/undo_names.rs:210
 msgid "Accept Change"
 msgstr "Priimti keitimą"
 
-#: crates/desk-ui/src/undo_names.rs:207
+#: crates/desk-ui/src/undo_names.rs:211
 msgid "Reverse Column Order"
 msgstr "Apversti skilčių tvarką"
 
-#: crates/desk-ui/src/undo_names.rs:208
+#: crates/desk-ui/src/undo_names.rs:212
 msgid "Reject Change"
 msgstr "Atmesti keitimą"
 
-#: crates/desk-ui/src/undo_names.rs:209
+#: crates/desk-ui/src/undo_names.rs:213
 msgid "Accept Changes"
 msgstr "Priimti keitimus"
 
-#: crates/desk-ui/src/undo_names.rs:210
+#: crates/desk-ui/src/undo_names.rs:214
 msgid "Reject Changes"
 msgstr "Atmesti keitimus"
 
-#: crates/desk-ui/src/undo_names.rs:211
+#: crates/desk-ui/src/undo_names.rs:215
 msgid "Accept All Changes"
 msgstr "Priimti visus keitimus"
 
-#: crates/desk-ui/src/undo_names.rs:212
+#: crates/desk-ui/src/undo_names.rs:216
 msgid "Reject All Changes"
 msgstr "Atmesti visus keitimus"
 
-#: crates/desk-ui/src/undo_names.rs:217
+#: crates/desk-ui/src/undo_names.rs:221
 msgid "Author Color"
 msgstr "Autoriaus spalva"
 
-#: crates/desk-ui/src/undo_names.rs:229
+#: crates/desk-ui/src/undo_names.rs:233
 msgid "Table Size"
 msgstr "Lentelės dydis"
 
-#: crates/desk-ui/src/undo_names.rs:232
+#: crates/desk-ui/src/undo_names.rs:236
 msgid "Distribute"
 msgstr "Paskirstyti"
 
-#: crates/desk-ui/src/undo_names.rs:234
+#: crates/desk-ui/src/undo_names.rs:238
 msgid "Edit Page Templates"
 msgstr "Taisyti puslapių šablonus"
 
-#: crates/desk-ui/src/undo_names.rs:238
+#: crates/desk-ui/src/undo_names.rs:242
 msgid "Field Format"
 msgstr "Lauko formatas"
 
-#: crates/desk-ui/src/undo_names.rs:242
+#: crates/desk-ui/src/undo_names.rs:246
 msgid "Table Outline"
 msgstr "Lentelės kontūras"
 
-#: crates/desk-ui/src/undo_names.rs:246
+#: crates/desk-ui/src/undo_names.rs:259
 msgid "Header and Footer"
 msgstr "Puslapinė antraštė ir poraštė"
 
-#: crates/desk-ui/src/undo_names.rs:248
+#: crates/desk-ui/src/undo_names.rs:261
 msgid "Insert Bookmark"
 msgstr "Įterpti žymelę"
 
-#: crates/desk-ui/src/undo_names.rs:250
+#: crates/desk-ui/src/undo_names.rs:263
 msgid "Inset"
 msgstr "Įtrauka iš vidaus"
 
-#: crates/desk-ui/src/undo_names.rs:254
+#: crates/desk-ui/src/undo_names.rs:267
 msgid "Mail Merge Source"
 msgstr "Laiškų suliejimo šaltinis"
 
-#: crates/desk-ui/src/undo_names.rs:255
+#: crates/desk-ui/src/undo_names.rs:268
 msgid "Make Characters Full Width"
 msgstr "Paversti viso pločio simboliais"
 
-#: crates/desk-ui/src/undo_names.rs:256
+#: crates/desk-ui/src/undo_names.rs:269
 msgid "Make Characters Half Width"
 msgstr "Paversti pusės pločio simboliais"
 
-#: crates/desk-ui/src/undo_names.rs:257
+#: crates/desk-ui/src/undo_names.rs:270
 msgid "Make Editable"
 msgstr "Leisti taisyti"
 
-#: crates/desk-ui/src/undo_names.rs:264
+#: crates/desk-ui/src/undo_names.rs:277
 msgid "Mask with Shape"
 msgstr "Maskuoti forma"
 
-#: crates/desk-ui/src/undo_names.rs:266
+#: crates/desk-ui/src/undo_names.rs:279
 msgid "Merge Contact"
 msgstr "Sulieti kontaktą"
 
-#: crates/desk-ui/src/undo_names.rs:267
+#: crates/desk-ui/src/undo_names.rs:280
 msgid "Move to Page"
 msgstr "Perkelti į puslapį"
 
-#: crates/desk-ui/src/undo_names.rs:268
+#: crates/desk-ui/src/undo_names.rs:281
 msgid "Move to Section Master"
 msgstr "Perkelti į sekcijos ruošinį"
 
-#: crates/desk-ui/src/undo_names.rs:269
+#: crates/desk-ui/src/undo_names.rs:282
 msgid "Note Mark"
 msgstr "Išnašos ženklas"
 
-#: crates/desk-ui/src/undo_names.rs:270
+#: crates/desk-ui/src/undo_names.rs:283
 msgid "Note Text"
 msgstr "Išnašos tekstas"
 
-#: crates/desk-ui/src/undo_names.rs:272
+#: crates/desk-ui/src/undo_names.rs:285
 msgid "Page Setup"
 msgstr "Puslapio sąranka"
 
-#: crates/desk-ui/src/undo_names.rs:281
+#: crates/desk-ui/src/undo_names.rs:294
 msgid "Reset Mask"
 msgstr "Atstatyti kaukę"
 
-#: crates/desk-ui/src/undo_names.rs:282
+#: crates/desk-ui/src/undo_names.rs:295
 msgid "Restore Colors"
 msgstr "Atkurti spalvas"
 
-#: crates/desk-ui/src/undo_names.rs:288
+#: crates/desk-ui/src/undo_names.rs:301
 msgid "Text Wrap"
 msgstr "Teksto apgaubimas"
 
-#: crates/desk-ui/src/undo_names.rs:291
+#: crates/desk-ui/src/undo_names.rs:304
 msgid "Update Fields"
 msgstr "Atnaujinti laukus"
 
-#: crates/desk-ui/src/undo_names.rs:292
+#: crates/desk-ui/src/undo_names.rs:305
 msgid "Update Table of Contents"
 msgstr "Atnaujinti turinį"
 
-#: crates/desk-ui/src/undo_names.rs:295
+#: crates/desk-ui/src/undo_names.rs:308
 msgid "Wrap Text"
 msgstr "Teksto apgaubimas"
 
-#: crates/desk-ui/src/undo_names.rs:301
+#: crates/desk-ui/src/undo_names.rs:314
 msgid "Convert Formula to Text"
 msgstr "Paversti formulę tekstu"
 
-#: crates/desk-ui/src/undo_names.rs:302
+#: crates/desk-ui/src/undo_names.rs:315
 msgid "Convert to Page Layout"
 msgstr "Paversti puslapių maketu"
 
-#: crates/desk-ui/src/undo_names.rs:303
+#: crates/desk-ui/src/undo_names.rs:316
 msgid "Copy Pages"
 msgstr "Kopijuoti puslapius"
 
-#: crates/desk-ui/src/undo_names.rs:304
+#: crates/desk-ui/src/undo_names.rs:317
 msgid "Copy Sections"
 msgstr "Kopijuoti sekcijas"
 
-#: crates/desk-ui/src/undo_names.rs:305
+#: crates/desk-ui/src/undo_names.rs:318
 msgid "Define Default Style"
 msgstr "Apibrėžti numatytąjį stilių"
 
-#: crates/desk-ui/src/undo_names.rs:306
+#: crates/desk-ui/src/undo_names.rs:319
 msgid "Delete Page"
 msgstr "Ištrinti puslapį"
 
-#: crates/desk-ui/src/undo_names.rs:309
+#: crates/desk-ui/src/undo_names.rs:322
 msgid "Edit Points"
 msgstr "Taisyti taškus"
 
-#: crates/desk-ui/src/undo_names.rs:311
+#: crates/desk-ui/src/undo_names.rs:324
 msgid "Image Bullet"
 msgstr "Paveikslėlio ženklas"
 
-#: crates/desk-ui/src/undo_names.rs:313
+#: crates/desk-ui/src/undo_names.rs:326
 msgid "Insert Page"
 msgstr "Įterpti puslapį"
 
-#: crates/desk-ui/src/undo_names.rs:316
+#: crates/desk-ui/src/undo_names.rs:329
 msgid "Label Size"
 msgstr "Žymens dydis"
 
-#: crates/desk-ui/src/undo_names.rs:317
+#: crates/desk-ui/src/undo_names.rs:330
 msgid "Move Pages"
 msgstr "Perkelti puslapius"
 
-#: crates/desk-ui/src/undo_names.rs:318
+#: crates/desk-ui/src/undo_names.rs:331
 msgid "Move Sections"
 msgstr "Perkelti sekcijas"
 
-#: crates/desk-ui/src/undo_names.rs:320
+#: crates/desk-ui/src/undo_names.rs:333
 msgid "Object Style"
 msgstr "Objekto stilius"
 
-#: crates/desk-ui/src/undo_names.rs:322
+#: crates/desk-ui/src/undo_names.rs:335
 msgid "Paste Pages"
 msgstr "Įdėti puslapius"
 
-#: crates/desk-ui/src/undo_names.rs:323
+#: crates/desk-ui/src/undo_names.rs:336
 msgid "Paste Sections"
 msgstr "Įdėti sekcijas"
 
-#: crates/desk-ui/src/undo_names.rs:324
+#: crates/desk-ui/src/undo_names.rs:337
 msgid "Reapply Defaults"
 msgstr "Vėl taikyti numatytuosius"
 
-#: crates/desk-ui/src/undo_names.rs:325
+#: crates/desk-ui/src/undo_names.rs:338
 msgid "Reset Text and Object Handles"
 msgstr "Atstatyti teksto ir objektų rankenėles"
 
-#: crates/desk-ui/src/undo_names.rs:327
+#: crates/desk-ui/src/undo_names.rs:340
 msgid "Text Direction"
 msgstr "Teksto kryptis"
 
-#: crates/desk-ui/src/undo_names.rs:330
+#: crates/desk-ui/src/undo_names.rs:343
 msgid "Update Style"
 msgstr "Atnaujinti stilių"
 
 #. Translators: {action} is the name of the change, with its first
 #. letter made small; write {Action} instead to keep its capital,
 #. as German nouns do.
-#: crates/desk-ui/src/undo_names.rs:384
+#: crates/desk-ui/src/undo_names.rs:397
 msgid "_Undo {action}"
 msgstr "Atša_ukti: {action}"
 
-#: crates/desk-ui/src/undo_names.rs:385
+#: crates/desk-ui/src/undo_names.rs:398
 msgid "_Undo"
 msgstr "Atša_ukti"
 
 #. Translators: as for "_Undo {action}".
-#: crates/desk-ui/src/undo_names.rs:393
+#: crates/desk-ui/src/undo_names.rs:406
 msgid "_Redo {action}"
 msgstr "Pa_kartoti: {action}"
 
-#: crates/desk-ui/src/undo_names.rs:394
+#: crates/desk-ui/src/undo_names.rs:407
 msgid "_Redo"
 msgstr "Pa_kartoti"
 
@@ -13345,6 +13526,15 @@ msgid ""
 msgstr ""
 "Desk Writer atveria OpenDocument tekstus (.odt), Pages dokumentus (.pages) "
 "ir Word dokumentus (.docx)."
+
+#~ msgid "Steps"
+#~ msgstr "Žingsniai"
+
+#~ msgid "0 for automatic"
+#~ msgstr "0 – automatiškai"
+
+#~ msgid "-1 for automatic"
+#~ msgstr "-1 – automatiškai"
 
 #~ msgid "Circular Grid"
 #~ msgstr "Apskritas tinklelis"

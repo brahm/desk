@@ -3,111 +3,18 @@
 
 //! The Chart tab, on the three surfaces (C5-chart-panes).
 
-use std::rc::Rc;
-
 use adw::prelude::*;
 use desk_model::chart::{BarShape, Chart, ChartKind, Lighting, RadarStyle};
 use desk_model::table::{Border, Num, Rgba};
 use desk_model::{Fill, Length};
 
-use super::ChartGroups;
+use super::pane_test::{Pane, chart, choose, control, find, spin, switch, titles, toggle};
 use crate::editing::TextEditor;
 use crate::editing::surfaces_test::{changes, on_every_surface};
 
-/// The panes of a chart of a kind in an editor, changed as `set` says.
-fn panes(
-    editor: &TextEditor,
-    kind: ChartKind,
-    set: impl Fn(&mut Chart) + 'static,
-) -> Rc<ChartGroups> {
-    editor.insert_chart(kind);
-    // With no window to say how much of the page is in sight, it is tiny.
-    editor.set_object("Resize", |chart| {
-        (chart.frame.width, chart.frame.height) = (Length::from_pt(360.0), Length::from_pt(240.0));
-    });
-    editor.change_chart("Chart Type", set);
-    let of = editor.clone();
-    let panes = ChartGroups::new(Rc::new(move || Some(of.clone())));
-    panes.show(editor);
-    panes
-}
-
-fn descendants(widget: &gtk::Widget) -> Vec<gtk::Widget> {
-    let mut all = vec![widget.clone()];
-    let mut child = widget.first_child();
-    while let Some(c) = child {
-        child = c.next_sibling();
-        all.extend(descendants(&c));
-    }
-    all
-}
-
-/// What is in sight in the groups of what the kind of chart has.
-fn in_sight(panes: &ChartGroups) -> Vec<gtk::Widget> {
-    fn visible(widget: &gtk::Widget) -> Vec<gtk::Widget> {
-        if !widget.is_visible() && !widget.get_visible() {
-            return Vec::new();
-        }
-        let mut all = vec![widget.clone()];
-        let mut child = widget.first_child();
-        while let Some(c) = child {
-            child = c.next_sibling();
-            all.extend(visible(&c));
-        }
-        all
-    }
-    let groups = panes.kind_groups.iter().chain([&panes.chart]);
-    groups
-        .flat_map(|group| visible(group.widget().upcast_ref()))
-        .collect()
-}
-
-/// The titles of the rows in sight in the groups after Interactive Chart.
-fn titles(panes: &ChartGroups) -> Vec<String> {
-    let chart = panes.chart.widget().clone().upcast::<gtk::Widget>();
-    in_sight(panes)
-        .iter()
-        .filter(|widget| !widget.is_ancestor(&chart))
-        .filter_map(|widget| widget.downcast_ref::<adw::PreferencesRow>())
-        .map(|row| row.title().to_string())
-        .collect()
-}
-
-/// The row in sight with a title.
-fn find(panes: &ChartGroups, title: &str) -> Option<adw::ActionRow> {
-    in_sight(panes)
-        .into_iter()
-        .filter_map(|widget| widget.downcast::<adw::ActionRow>().ok())
-        .find(|row| row.title() == title)
-}
-
-/// The control of a type in the row with a title.
-fn control<T: IsA<gtk::Widget>>(panes: &ChartGroups, title: &str) -> T {
-    let row = find(panes, title).unwrap_or_else(|| panic!("no {title}: {:?}", titles(panes)));
-    let all = descendants(row.upcast_ref());
-    all.into_iter()
-        .find_map(|widget| widget.downcast::<T>().ok())
-        .unwrap()
-}
-
-fn switch(panes: &ChartGroups, title: &str, on: bool) {
-    control::<gtk::Switch>(panes, title).set_active(on);
-}
-
-fn spin(panes: &ChartGroups, title: &str, value: f64) {
-    control::<adw::SpinRow>(panes, title).set_value(value);
-}
-
-fn choose(panes: &ChartGroups, title: &str, at: u32) {
-    control::<gtk::DropDown>(panes, title).set_selected(at);
-}
-
-fn toggle(panes: &ChartGroups, title: &str, at: u32) {
-    control::<adw::ToggleGroup>(panes, title).set_active(at);
-}
-
-fn chart(editor: &TextEditor) -> Chart {
-    (*editor.selected_chart().unwrap()).clone()
+/// The Chart tab of a new chart of a kind.
+fn panes(editor: &TextEditor, kind: ChartKind, set: impl Fn(&mut Chart) + 'static) -> Pane {
+    Pane::new(editor, 0, kind, set)
 }
 
 /// C5-chart-panes AC-1, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9.
@@ -263,7 +170,7 @@ fn t129_s134_the_scene_of_a_chart_in_3d() {
             let panes = panes(editor, ChartKind::StackedColumn, |chart| {
                 chart.three_d = true;
             });
-            let steps: [fn(&ChartGroups); 5] = [
+            let steps: [fn(&Pane); 5] = [
                 |panes| spin(panes, "Depth", 200.0),
                 |panes| choose(panes, "Lighting Style", 6),
                 |panes| choose(panes, "Bar Shape", 1),
@@ -292,7 +199,7 @@ fn t130_the_grid_the_style_and_the_turn_of_a_radar() {
     crate::with_gtk(|| {
         on_every_surface(|editor, surface| {
             let panes = panes(editor, ChartKind::Radar, |_| {});
-            let steps: [fn(&ChartGroups); 3] = [
+            let steps: [fn(&Pane); 3] = [
                 |panes| toggle(panes, "Grid Shape", 1),
                 |panes| toggle(panes, "Style", 1),
                 |panes| spin(panes, "Rotation Angle", 45.0),
@@ -314,7 +221,7 @@ fn t130_the_corners_and_the_gaps_of_bars() {
     crate::with_gtk(|| {
         on_every_surface(|editor, surface| {
             let columns = panes(editor, ChartKind::Column, |_| {});
-            let steps: [fn(&ChartGroups); 4] = [
+            let steps: [fn(&Pane); 4] = [
                 |panes| control::<gtk::Scale>(panes, "Rounded Corners").set_value(20.0),
                 |panes| switch(panes, "Outer Corners Only", true),
                 |panes| spin(panes, "Between Columns", 25.0),

@@ -533,43 +533,13 @@ impl Inspector {
                 arrange(),
             ],
         );
-        let [
-            chart_styles,
-            chart_group,
-            chart_font,
-            interactive,
-            scene,
-            radar,
-            corners,
-            gaps,
-            background,
-            chart_shadow,
-            value_axis,
-            references,
-            category_axis,
-            series,
-        ] = chart.groups();
+        let [chart_tab, axis_tab, series_tab] = chart.tabs();
         contexts.insert(
             Context::Chart,
             vec![
-                Tab::new(
-                    "chart",
-                    n_("Chart"),
-                    &[
-                        chart_styles,
-                        chart_group,
-                        chart_font,
-                        interactive,
-                        scene,
-                        radar,
-                        corners,
-                        gaps,
-                        background,
-                        chart_shadow,
-                    ],
-                ),
-                Tab::new("axis", n_("Axis"), &[value_axis, references, category_axis]),
-                Tab::new("series", n_("Series"), &[series]),
+                Tab::new("chart", n_("Chart"), &chart_tab),
+                Tab::new("axis", n_("Axis"), &axis_tab),
+                Tab::new("series", n_("Series"), &series_tab),
                 arrange(),
             ],
         );

@@ -527,6 +527,19 @@ pub enum TickPlace {
     Outside,
 }
 
+/// An axis of a chart.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AxisId {
+    /// The axis of the values: of y, for a chart of points.
+    Value,
+    /// The second axis of the values of a 2-axis chart.
+    Second,
+    /// The axis of the values of x of a chart of points.
+    X,
+    /// The axis of the categories.
+    Category,
+}
+
 /// Which side of the plot of a chart in 3D the labels of its value axis are
 /// on (T121).
 #[derive(
@@ -1080,10 +1093,13 @@ pub struct ValueAxis {
     /// Where the tick marks are.
     #[serde(default)]
     pub tick_place: TickPlace,
+    /// Whether shorter tick marks show at the steps between the major ones.
+    #[serde(default)]
+    pub minor_ticks: bool,
     /// Which side of a chart in 3D its labels are on.
     #[serde(default)]
     pub side: AxisSide,
-    /// How many minor gridlines go between two major ones, as Minor
+    /// How many minor gridlines and tick marks go between two major ones, as Minor
     /// Steps of the Axis tab of Pages 15.4 (B-087), from 1 to 9. New in
     /// W5: files written before take 1, the line halfway they had.
     #[serde(default = "one_minor_step")]
@@ -1170,6 +1186,7 @@ impl Default for ValueAxis {
             grid: ChartLine::GRID,
             minor_grid: ChartLine::MINOR_GRID,
             tick_place: TickPlace::Outside,
+            minor_ticks: false,
             side: AxisSide::Automatic,
             minor_steps: 1,
             label_angle: 0,
@@ -2149,6 +2166,54 @@ impl Chart {
         &mut self.series[..count]
     }
 
+    /// Its axes, in the order that the Axis tab lists them.
+    pub fn axes(&self) -> &'static [AxisId] {
+        match self.kind {
+            ChartKind::Pie | ChartKind::Donut => &[],
+            ChartKind::Scatter | ChartKind::Bubble => &[AxisId::X, AxisId::Value],
+            ChartKind::TwoAxis => &[AxisId::Value, AxisId::Second, AxisId::Category],
+            _ => &[AxisId::Value, AxisId::Category],
+        }
+    }
+
+    /// An axis of values; none for that of the categories.
+    pub fn values_on(&self, axis: AxisId) -> Option<&ValueAxis> {
+        match axis {
+            AxisId::Value => Some(&self.value_axis),
+            AxisId::Second => Some(&self.value_axis2),
+            AxisId::X => Some(&self.x_axis),
+            AxisId::Category => None,
+        }
+    }
+
+    /// An axis of values, to change it.
+    pub fn values_on_mut(&mut self, axis: AxisId) -> Option<&mut ValueAxis> {
+        match axis {
+            AxisId::Value => Some(&mut self.value_axis),
+            AxisId::Second => Some(&mut self.value_axis2),
+            AxisId::X => Some(&mut self.x_axis),
+            AxisId::Category => None,
+        }
+    }
+
+    /// Whether reference lines can be added to it.
+    pub fn takes_reference_lines(&self) -> bool {
+        let across = !self.kind.is_round() && self.kind != ChartKind::Radar;
+        across && !self.kind.is_stacked() && self.kind != ChartKind::TwoAxis && !self.three_d
+    }
+
+    /// How each of its labels writes its numbers, to change them.
+    pub fn number_styles_mut(&mut self) -> impl Iterator<Item = &mut NumberStyle> {
+        [
+            &mut self.value_axis.number,
+            &mut self.value_axis2.number,
+            &mut self.x_axis.number,
+        ]
+        .into_iter()
+        .chain(self.summary.as_mut().map(|sums| &mut sums.number))
+        .chain(self.series.iter_mut().map(|s| &mut s.labels.number))
+    }
+
     /// What a series is drawn as.
     pub fn drawn_as(&self, s: usize) -> SeriesKind {
         match self.kind {
@@ -2577,6 +2642,7 @@ mod tests {
                 "minor_grid",
                 "radial",
                 "tick_place",
+                "minor_ticks",
                 "line_style",
                 "stroke_style",
                 "shadow_look",

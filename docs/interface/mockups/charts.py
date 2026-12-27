@@ -474,7 +474,9 @@ def format_rows(value='Same as Source Data', shown=True):
     """The format of the numbers of a label. Only the chart of a spreadsheet
     has cells whose format its labels can take."""
     own = 'Number' if value == 'Same as Source Data' else value
-    return [(*combo('Format', value), 'tables'), (*combo('Format', own), 'others'), *(NUMBER if shown else []),
+    # The format of the cells has its options there.
+    number = [(*row, 'others') for row in NUMBER] if value != own else NUMBER
+    return [(*combo('Format', value), 'tables'), (*combo('Format', own), 'others'), *(number if shown else []),
             *([('Prefix', [('entry', 'Prefix', '')], []), ('Suffix', [('entry', 'Suffix', '')], [])] if shown else [])]
 
 
@@ -501,14 +503,15 @@ def value_axis(axes=('Value (Y)', 'Category (X)'), at=0, deep=False, radar=False
     labels = [switch('Value Labels', True), *format_rows(), switch('Show Minimum Value', True)]
     labels += [combo('Label Position', 'Automatic')] if deep else [combo('Label Angle', 'Horizontal')]
     out = [segments(axes, at), ('Axis Options', '', options),
-           ('Axis Scale', '', [combo('Scale', 'Linear'), switch('Fixed Minimum'), spin('Minimum', '', 0),
+           ('Axis Scale', '', [*([] if radar else [combo('Scale', 'Linear')]), switch('Fixed Minimum'), spin('Minimum', '', 0),
                                switch('Fixed Maximum'), spin('Maximum', '', 3000), *steps]),
            ('Value Labels', '', labels)]
     if lines and not deep and not radar:
         out.append(('Reference Lines', '', [reference_row, lambda: button_row('Add Reference Line', 'list-add')]))
     grid = line_rows('Major Gridlines') + ([] if deep else line_rows('Minor Gridlines', 'None'))
     out.append(('Gridlines', '', grid))
-    return out + ([] if deep else [('Tick Marks', '', [combo('Tick Marks', 'None')])])
+    return out + ([] if deep else [('Tick Marks', '', [combo('Tick Marks', 'None'),
+                                                            switch('Minor Tick Marks')])])
 
 
 def category_axis():

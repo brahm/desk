@@ -412,6 +412,7 @@ fn b_352_other_programs_draw_the_axes_of_a_chart() {
     chart.value_axis.steps = Some(4);
     chart.value_axis.minor_gridlines = true;
     chart.value_axis.minor_steps = 1;
+    chart.value_axis.minor_ticks = true;
     chart.value_axis.number.prefix = "R$ ".into();
     chart.category_axis.ticks = true;
     chart.category_axis.tick_place = TickPlace::Inside;
@@ -425,6 +426,8 @@ fn b_352_other_programs_draw_the_axes_of_a_chart() {
             "chart:maximum=\"120\"",
             "chart:interval-major=\"30\"",
             "chart:interval-minor-divisor=\"2\"",
+            "chart:tick-marks-minor-inner=\"false\"",
+            "chart:tick-marks-minor-outer=\"true\"",
             "style:data-style-name=\"N1\"",
             &format!("chart:gap-width=\"{}\"", chart.set_gap),
         ],

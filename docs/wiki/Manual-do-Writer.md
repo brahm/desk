@@ -436,7 +436,7 @@ Gráficos a partir dos seus dados, em duas e três dimensões.
 O Desk Writer desenha gráficos de colunas, barras, linhas, áreas, pizza, rosca, dispersão, bolhas e radar, empilhados ou não, em 2D e 3D, e gráficos interativos que passam pelos seus dados com um controle deslizante. As abas do Inspetor definem o resto:
 
 - *Gráfico*: o estilo, o título, a legenda e as cores, o fundo, a borda e a sombra. As barras têm espaços e cantos arredondados, o radar tem a forma da grade, e um gráfico 3D tem a luz, a profundidade e o ângulo.
-- *Eixo*: a escala, as linhas de grade e as marcas, o formato dos números com prefixo e sufixo, e linhas de referência para a média, a mediana ou um valor.
+- *Eixo*: os botões do topo escolhem o eixo. Cada um tem o nome, a linha, a escala com o mínimo e o máximo, o formato e o ângulo dos rótulos, as linhas de grade e as marcas. *Adicionar linha de referência* marca a média, a mediana, o mínimo, o máximo ou um valor seu.
 - *Séries*: os rótulos dos valores, as barras de erro e as linhas de tendência de cada série.
 
 ## Mala direta
