@@ -11,9 +11,9 @@ use crate::objects::distance_to_segment;
 
 type Point = (f32, f32);
 
-/// A shape that shows a series, or a slice.
+/// A shape that shows a series, a slice, or a line that a click chooses.
 struct Drawn {
-    series: usize,
+    element: Element,
     /// Its sides, with its curves as short lines.
     sides: Vec<(Point, Point)>,
     /// Whether it is a surface, and not a line.
@@ -23,13 +23,13 @@ struct Drawn {
 }
 
 impl Drawn {
-    /// What a mark shows of a series, if it does and is in sight.
+    /// What a mark shows of a part, if it does and is in sight.
     fn of(mark: &Mark) -> Option<Self> {
         let Mark::Shape {
             path,
             fill,
             stroke,
-            element: Some(Element::Series(series)),
+            element: Some(element),
             ..
         } = mark
         else {
@@ -44,7 +44,7 @@ impl Drawn {
         let near = |(x, y): (f64, f64)| (x as f32, y as f32);
         let sides = desk_model::flattened(&path).into_iter();
         Some(Self {
-            series: *series,
+            element: *element,
             sides: sides.map(|(a, b)| (near(a), near(b))).collect(),
             filled: fill.is_some() || path.last() == Some(&PathOp::Close),
             half: half.unwrap_or_default(),
@@ -127,7 +127,7 @@ impl ChartLayout {
     }
 
     /// The part at a point of the frame: the one in front when others are
-    /// there too. The point can be as far as `reach` from a series.
+    /// there too. The point can be as far as `reach` from a series or a line.
     pub fn element_at(&self, x: f32, y: f32, reach: f32) -> Option<Element> {
         // The legend lies over the plot, and the labels over the series.
         let legend = self.drawing.legend.filter(|(left, top, w, h)| {
@@ -142,7 +142,7 @@ impl ChartLayout {
             let front = self.drawing.marks.iter().rev();
             let mut front = front.filter_map(Drawn::of);
             let drawn = front.find(|drawn| drawn.is_at((x, y), reach))?;
-            Some(Element::Series(drawn.series))
+            Some(drawn.element)
         })
     }
 
@@ -160,11 +160,11 @@ impl ChartLayout {
         own.map(|label| label.corners()).collect()
     }
 
-    /// The points around each shape that shows a series, or along its line,
-    /// and whether they go around.
-    pub fn outlines(&self, series: usize) -> Vec<(Vec<Point>, bool)> {
+    /// The points around each shape that shows a part, or along its line, and
+    /// whether they go around.
+    pub fn outlines(&self, element: Element) -> Vec<(Vec<Point>, bool)> {
         let own = self.drawing.marks.iter().filter_map(Drawn::of);
-        own.filter(|drawn| drawn.series == series)
+        own.filter(|drawn| drawn.element == element)
             .map(|drawn| {
                 let end = drawn.sides.last().filter(|_| !drawn.filled);
                 let points = drawn.sides.iter().map(|side| side.0);

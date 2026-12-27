@@ -96,12 +96,47 @@ impl Legend {
     }
 }
 
-/// What shows that the legend, the title or labels are chosen: a line around
-/// each, with a handle on each side.
+/// What shows that error bars, a trendline or a reference line are chosen: a
+/// round handle on each end, or a line along each where there are many.
+fn line_marks(page: usize, placed: &PlacedObject, element: Element) -> Vec<ObjectMark> {
+    let laid = placed.chart.iter();
+    let lines: Vec<_> = laid.flat_map(|laid| laid.outlines(element)).collect();
+    let handles = 2 * lines.len() <= MOST_HANDLES;
+    let mark = |(points, _): (Vec<(f32, f32)>, bool)| {
+        let on_page = |(x, y): (f32, f32)| {
+            let (x, y) = placed.to_page(x, y);
+            (f64::from(x), f64::from(y))
+        };
+        let points: Vec<_> = match handles {
+            true => points.first().into_iter().chain(points.last()).collect(),
+            false => points.iter().collect(),
+        };
+        let points = points.into_iter().map(|at| on_page(*at)).collect();
+        // The line shows its own color between its handles.
+        let (outline, handles) = match handles {
+            true => (Vec::new(), points),
+            false => (points, Vec::new()),
+        };
+        ObjectMark {
+            page,
+            outline,
+            handles,
+            round: true,
+            ..ObjectMark::default()
+        }
+    };
+    lines.into_iter().map(mark).collect()
+}
+
+/// What shows that a part other than a series is chosen: a line around the
+/// legend, the title or each label, with a handle on each side.
 pub(super) fn part_marks(page: usize, placed: &PlacedObject, element: Element) -> Vec<ObjectMark> {
     let Some(laid) = &placed.chart else {
         return Vec::new();
     };
+    if is_line(element) {
+        return line_marks(page, placed, element);
+    }
     let on_page = |(x, y): (f32, f32)| {
         let (x, y) = placed.to_page(x, y);
         (f64::from(x), f64::from(y))
@@ -125,6 +160,14 @@ pub(super) fn part_marks(page: usize, placed: &PlacedObject, element: Element) -
         }
     };
     boxes.into_iter().map(mark).collect()
+}
+
+/// Whether a part is error bars, a trendline or a reference line.
+fn is_line(element: Element) -> bool {
+    matches!(
+        element,
+        Element::ErrorBars(..) | Element::Trendline(_) | Element::Reference(..)
+    )
 }
 
 /// What a change to labels, or to a title, is called in the history.
@@ -202,6 +245,9 @@ impl TextEditor {
         let series = drawn_series(chart);
         parts.retain(|part| match part {
             Element::Series(s) => series.contains(s),
+            _ if is_line(*part) => {
+                (laid.as_ref()).is_some_and(|laid| !laid.outlines(*part).is_empty())
+            }
             _ => (laid.as_ref()).is_some_and(|laid| !laid.boxes(*part).is_empty()),
         });
     }
@@ -245,6 +291,11 @@ impl TextEditor {
                 format!("{}: {}", tr("Value Labels"), chart.series_name(*s))
             }
             Element::Text(part) => part_name(&chart, *part),
+            Element::ErrorBars(s, _) => {
+                format!("{}: {}", tr("Error Bars"), chart.series_name(*s))
+            }
+            Element::Trendline(s) => format!("{}: {}", tr("Trendline"), chart.series_name(*s)),
+            Element::Reference(axis, i) => part_name(&chart, ChartPart::Reference(*axis, *i)),
         };
         let said = match chosen.is_empty() {
             true => tr("Chart"),
@@ -265,8 +316,8 @@ impl TextEditor {
         one
     }
 
-    /// Takes away the title, the legend or the labels chosen. A series goes
-    /// with its data, and not with this. Whether a part is chosen.
+    /// Takes away the title, the legend, the labels or the lines chosen. A
+    /// series goes with its data, and not with this. Whether a part is chosen.
     pub(super) fn delete_element(&self) -> bool {
         match self.chosen_elements().first() {
             None => return false,
@@ -277,6 +328,16 @@ impl TextEditor {
             Some(Element::Text(part)) => {
                 let (name, part) = (change_name(*part), *part);
                 self.change_chart(name, |chart| take_away(chart, part));
+            }
+            Some(line) => {
+                let (name, line) = match line {
+                    Element::ErrorBars(..) => ("Error Bars", *line),
+                    Element::Trendline(_) => ("Trendline", *line),
+                    _ => ("Reference Line", *line),
+                };
+                // The next reference line would be chosen in its place.
+                self.choose_elements(&[]);
+                self.change_chart(name, |chart| chart.remove_line(line));
             }
         }
         self.selection_changed();

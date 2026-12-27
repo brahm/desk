@@ -22,6 +22,9 @@ mod controls;
 mod labels_tab;
 #[cfg(test)]
 mod labels_tab_test;
+mod line_tabs;
+#[cfg(test)]
+mod line_tabs_test;
 #[cfg(test)]
 mod lists_test;
 #[cfg(test)]
@@ -92,6 +95,8 @@ pub struct ChartGroups {
     /// The labels chosen, and their tab, made when some are.
     label: Label,
     labels: OnceCell<Vec<rows::Group>>,
+    line: line_tabs::Line,
+    lines: OnceCell<[rows::Group; 3]>,
     rows: Rc<Controls>,
     /// Chart Font of the Chart tab: the text of the whole chart or of one
     /// of its parts (GRF-08, B-013).
@@ -230,6 +235,8 @@ impl ChartGroups {
             parts: OnceCell::new(),
             label: Label::default(),
             labels: OnceCell::new(),
+            line: Rc::new(Cell::new(Element::Legend)),
+            lines: OnceCell::new(),
             rows: controls_of,
             interactive,
             controls,
@@ -257,8 +264,10 @@ impl ChartGroups {
     /// Has the rows show the part of the chart that is chosen.
     fn follow(&self, editor: &TextEditor) {
         self.chosen.follow(editor.chosen_series());
-        if let [Element::Text(part)] = editor.chosen_elements()[..] {
-            self.label.follow(part);
+        match editor.chosen_elements()[..] {
+            [Element::Text(part)] => self.label.follow(part),
+            [part] => self.line.set(part),
+            _ => {}
         }
     }
 
@@ -272,6 +281,9 @@ impl ChartGroups {
             [Element::Text(ChartPart::Title)] => return Some(Context::ChartTitle),
             [Element::Text(_)] => return Some(Context::ChartLabels),
             [Element::Legend] => return Some(Context::Legend),
+            [Element::ErrorBars(..)] => return Some(Context::ErrorBars),
+            [Element::Trendline(_)] => return Some(Context::Trendline),
+            [Element::Reference(..)] => return Some(Context::ReferenceLine),
             _ => {}
         }
         Some(match chart.kind {
@@ -332,6 +344,14 @@ impl ChartGroups {
     pub fn labels_tab(&self) -> Vec<&rows::Group> {
         let groups = || labels_tab::groups(&self.rows, &self.label);
         self.labels.get_or_init(groups).iter().collect()
+    }
+
+    /// The groups of the tab of error bars, and those of the tab of a trendline
+    /// or of a reference line.
+    pub fn line_tabs(&self) -> [Vec<&rows::Group>; 2] {
+        let groups = || line_tabs::groups(&self.rows, &self.line);
+        let [bars, stroke, shadow] = self.lines.get_or_init(groups);
+        [vec![bars, shadow], vec![stroke, shadow]]
     }
 
     /// Interactive Chart, of the interactive types (W141).

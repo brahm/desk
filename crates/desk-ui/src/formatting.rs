@@ -1045,6 +1045,28 @@ impl Inspector {
         chart.show(editor);
     }
 
+    /// Adds the tabs of the lines that a click on a chart chooses, once.
+    fn add_line_tabs(&self, editor: &TextEditor) {
+        if self.levels.has_context(Context::ErrorBars) {
+            return;
+        }
+        let chart = self.chart();
+        let [whole, ..] = chart.tabs();
+        let [bars, line] = chart.line_tabs();
+        for (context, name, groups) in [
+            (Context::ErrorBars, n_("Error Bars"), &bars),
+            (Context::Trendline, n_("Trendline"), &line),
+            (Context::ReferenceLine, n_("Reference Line"), &line),
+        ] {
+            let tabs = vec![
+                Tab::new("chart", n_("Chart"), &whole),
+                Tab::new("line", name, groups),
+            ];
+            self.levels.add_context(context, tabs);
+        }
+        chart.show(editor);
+    }
+
     /// Shows the formatting at the selection.
     pub fn show(&self, format: &Format) {
         *self.shown.borrow_mut() = Some(format.clone());
@@ -1080,6 +1102,9 @@ impl Inspector {
                     match tabs {
                         Some(Context::ChartTitle | Context::Legend) => self.add_part_tabs(&editor),
                         Some(Context::ChartLabels) => self.add_labels_tab(&editor),
+                        Some(Context::ErrorBars | Context::Trendline | Context::ReferenceLine) => {
+                            self.add_line_tabs(&editor)
+                        }
                         _ => {}
                     }
                 }
@@ -1518,6 +1543,64 @@ mod tests {
                     shows();
                     editor.select_objects(vec![id]);
                     assert_eq!(shows().0, whole, "{kind:?} on a {surface}");
+                }
+            });
+        });
+    }
+
+    /// C5-chart-panes AC-65. T124, T125.
+    #[test]
+    fn t124_t125_the_lines_of_a_chart_have_tabs_of_their_own() {
+        use desk_model::chart::{AxisId, ChartKind, ChartLine, Element, ErrorAmount, ErrorBars};
+        use desk_model::chart::{ReferenceKind, ReferenceLine, TrendKind, Trendline};
+        crate::with_gtk(|| {
+            crate::editing::surfaces_test::on_every_surface(|editor, surface| {
+                let held = editor.clone();
+                let inspector = Inspector::new(Rc::new(move || Some(held.clone())));
+                editor.insert_chart(ChartKind::Column);
+                // With no window to say how much is in sight, it is tiny.
+                editor.set_object("Resize", |chart| {
+                    chart.frame.width = desk_model::Length::from_pt(360.0);
+                    chart.frame.height = desk_model::Length::from_pt(240.0);
+                });
+                editor.change_chart("Lines", |chart| {
+                    chart.value_axis.reference_lines = vec![ReferenceLine {
+                        kind: ReferenceKind::Average,
+                        name: String::new(),
+                        show_name: false,
+                        show_value: false,
+                        line: ChartLine::REFERENCE,
+                        text: None,
+                    }];
+                    let style = &mut chart.styles_mut()[0];
+                    style.errors = Some(ErrorBars::new(ErrorAmount::Percent(
+                        desk_model::table::Num(20.0),
+                    )));
+                    style.trend = Some(Trendline::new(TrendKind::Linear));
+                });
+                for (part, groups) in [
+                    (Element::ErrorBars(0, false), ["Bar Style", "Shadow"]),
+                    (Element::Trendline(0), ["Stroke", "Shadow"]),
+                    (Element::Reference(AxisId::Value, 0), ["Stroke", "Shadow"]),
+                    (Element::ErrorBars(0, false), ["Bar Style", "Shadow"]),
+                ] {
+                    editor.choose_elements(&[part]);
+                    inspector.show(&editor.format());
+                    inspector.levels.show_tab("line");
+                    let (tabs, shown) = inspector.levels.tabs_shown();
+                    assert_eq!(tabs, ["chart", "line"], "{part:?} on a {surface}");
+                    assert_eq!(shown, "line", "{part:?} on a {surface}");
+                    // The group of the shadow goes from one tab to the other.
+                    let [bars, line] = inspector.chart().line_tabs();
+                    let own = if groups[0] == "Stroke" { line } else { bars };
+                    let names: Vec<_> = (own.iter().map(|group| group.widget()))
+                        .filter(|group| group.is_ancestor(inspector.widget()))
+                        .map(|group| group.title().to_string())
+                        .collect();
+                    assert_eq!(names, groups, "{part:?} on a {surface}");
+                    let (least, ..) = inspector.widget().measure(gtk::Orientation::Horizontal, -1);
+                    let width = inspector.levels.width();
+                    assert!(least <= width, "{part:?} needs {least} px of {width}");
                 }
             });
         });

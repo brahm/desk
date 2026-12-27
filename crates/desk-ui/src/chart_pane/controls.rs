@@ -469,7 +469,8 @@ impl Controls {
         let (line, change) = (get.clone(), set.clone());
         self.line(
             group,
-            [style, color, width, n_("None")],
+            [style, color, width],
+            Some(n_("None")),
             name,
             move |chart| Some(line(chart)?.map(|line| line.line)),
             move |chart, new| change(chart, LineChange::Line(new)),
@@ -557,7 +558,8 @@ impl Controls {
     pub(super) fn line(
         self: &Rc<Self>,
         group: &rows::Group,
-        [style, color, width, none]: [&str; 4],
+        [style, color, width]: [&str; 3],
+        none: Option<&str>,
         name: &'static str,
         get: impl Fn(&Chart) -> Option<Option<Border>> + 'static,
         set: impl Fn(&mut Chart, Change) + 'static,

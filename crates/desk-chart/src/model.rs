@@ -7,6 +7,7 @@
 use std::sync::Arc;
 
 use crate::cells::ChartCells;
+use crate::draw::Element;
 use desk_table::{
     Border, CellFill, Format, Gradient, GradientStop, HAlign, Length, LineEnd, LineStyle, Locale,
     Negative, Num, Picture, Rgba, Shadow,
@@ -536,7 +537,7 @@ impl ChartLine {
     /// Its error bars.
     pub const ERROR_BAR: Self = Self::new(750, Rgba::rgb(0x24, 0x1f, 0x31), LineStyle::Solid);
     /// Its reference lines.
-    pub const REFERENCE: Self = Self::new(1_000, Rgba::rgb(0x5e, 0x5c, 0x64), LineStyle::Dashed);
+    pub const REFERENCE: Self = Self::new(1_750, Rgba::rgb(0x5e, 0x5c, 0x64), LineStyle::Solid);
 }
 
 fn grid() -> ChartLine {
@@ -555,8 +556,9 @@ fn error_bar() -> ChartLine {
     ChartLine::ERROR_BAR
 }
 
+/// The reference lines of the files that say nothing of their look.
 fn reference() -> ChartLine {
-    ChartLine::REFERENCE
+    ChartLine::new(1_000, ChartLine::REFERENCE.line.color, LineStyle::Dashed)
 }
 
 /// Where the tick marks of an axis are (T121).
@@ -964,9 +966,21 @@ impl Trendline {
             show_r_squared: false,
             label: String::new(),
             color: None,
-            width: trend_width(),
-            style: trend_style(),
+            width: 2_000,
+            style: LineStyle::Solid,
             shadow: None,
+        }
+    }
+
+    /// Its line, for a series of a color.
+    pub(crate) fn line(&self, series: Rgba) -> ChartLine {
+        ChartLine {
+            line: Border {
+                width: self.width,
+                color: self.color.unwrap_or_else(|| darker(series)),
+                style: self.style,
+            },
+            shadow: self.shadow,
         }
     }
 }
@@ -2089,6 +2103,110 @@ impl Chart {
         self.own_text_places().flatten().for_each(read);
     }
 
+    /// The error bars that a part of the chart is.
+    pub fn error_bars(&self, part: Element) -> Option<ErrorBars> {
+        let Element::ErrorBars(s, along_x) = part else {
+            return None;
+        };
+        let style = self.style(s);
+        if along_x {
+            style.x_errors
+        } else {
+            style.errors
+        }
+    }
+
+    fn error_bars_mut(&mut self, s: usize, along_x: bool) -> Option<&mut Option<ErrorBars>> {
+        let style = self.styles_mut().get_mut(s)?;
+        Some(match along_x {
+            true => &mut style.x_errors,
+            false => &mut style.errors,
+        })
+    }
+
+    /// The line of the error bars, of the trendline or of the reference line
+    /// that a part of the chart is.
+    pub fn line_of(&self, part: Element) -> Option<ChartLine> {
+        match part {
+            Element::ErrorBars(..) => Some(self.error_bars(part)?.line),
+            Element::Trendline(s) => {
+                let style = self.style(s);
+                Some(style.trend.as_ref()?.line(style.color()))
+            }
+            Element::Reference(axis, i) => Some(self.values_on(axis)?.reference_lines.get(i)?.line),
+            Element::Series(_) | Element::Legend | Element::Text(_) => None,
+        }
+    }
+
+    /// Changes the line of the error bars, of the trendline or of the
+    /// reference line that a part of the chart is.
+    pub fn change_line_of(&mut self, part: Element, change: impl FnOnce(&mut ChartLine)) {
+        let Some(old) = self.line_of(part) else {
+            return;
+        };
+        let mut new = old;
+        change(&mut new);
+        match part {
+            Element::ErrorBars(s, along_x) => {
+                if let Some(Some(errors)) = self.error_bars_mut(s, along_x) {
+                    errors.line = new;
+                }
+            }
+            Element::Trendline(s) => {
+                let style = self.styles_mut().get_mut(s);
+                if let Some(trend) = style.and_then(|style| style.trend.as_mut()) {
+                    (trend.width, trend.style) = (new.line.width, new.line.style);
+                    trend.shadow = new.shadow;
+                    // It goes on with the color of its series until it gets one.
+                    if new.line.color != old.line.color {
+                        trend.color = Some(new.line.color);
+                    }
+                }
+            }
+            Element::Reference(axis, i) => {
+                let lines = self.values_on_mut(axis);
+                if let Some(line) = lines.and_then(|axis| axis.reference_lines.get_mut(i)) {
+                    line.line = new;
+                }
+            }
+            Element::Series(_) | Element::Legend | Element::Text(_) => {}
+        }
+    }
+
+    /// Changes what the error bars that are a part of the chart end in.
+    pub fn set_error_ends(&mut self, part: Element, ends: LineEnd) {
+        if let Element::ErrorBars(s, along_x) = part
+            && let Some(Some(errors)) = self.error_bars_mut(s, along_x)
+        {
+            errors.ends = ends;
+        }
+    }
+
+    /// Takes away the error bars, the trendline or the reference line that is a
+    /// part of the chart.
+    pub fn remove_line(&mut self, part: Element) {
+        match part {
+            Element::ErrorBars(s, along_x) => {
+                if let Some(errors) = self.error_bars_mut(s, along_x) {
+                    *errors = None;
+                }
+            }
+            Element::Trendline(s) => {
+                if let Some(style) = self.styles_mut().get_mut(s) {
+                    style.trend = None;
+                }
+            }
+            Element::Reference(axis, i) => {
+                let lines = self.values_on_mut(axis);
+                let lines = lines.map(|axis| &mut axis.reference_lines);
+                if let Some(lines) = lines.filter(|lines| i < lines.len()) {
+                    lines.remove(i);
+                }
+            }
+            Element::Series(_) | Element::Legend | Element::Text(_) => {}
+        }
+    }
+
     /// The text of a part: its own, or that of the chart (B-013).
     pub fn text_of(&self, part: ChartPart) -> &ChartText {
         let own = match part {
@@ -3033,13 +3151,18 @@ mod tests {
         let mut chart = Chart::new(ChartKind::Scatter);
         let look = &mut chart.series[0];
         look.errors = Some(ErrorBars::new(ErrorAmount::StandardError));
-        look.trend = Some(Trendline::new(TrendKind::Linear));
+        // As they were.
+        look.trend = Some(Trendline {
+            width: 1_000,
+            style: LineStyle::Dashed,
+            ..Trendline::new(TrendKind::Linear)
+        });
         chart.value_axis.reference_lines.push(ReferenceLine {
             kind: ReferenceKind::Median,
             name: "Middle".into(),
             show_name: true,
             show_value: true,
-            line: ChartLine::REFERENCE,
+            line: reference(),
             text: None,
         });
         let mut old = serde_json::to_value(&chart).unwrap();

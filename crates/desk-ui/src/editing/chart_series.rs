@@ -46,7 +46,7 @@ fn move_slices(chart: &mut Chart, slices: &[usize], out: f32) {
 
 /// The way out of a slice, as long as the radius of its pie.
 fn way_out(placed: &PlacedObject, slice: usize) -> Option<(f32, f32)> {
-    let outlines = placed.chart.as_ref()?.outlines(slice);
+    let outlines = placed.chart.as_ref()?.outlines(Element::Series(slice));
     // The top of the slice starts at its tip and goes along its arc.
     let (top, _) = outlines.iter().rev().find(|(_, filled)| *filled)?;
     let (tip, arc) = top.split_first()?;
@@ -84,7 +84,7 @@ pub(super) fn series_marks(
     });
     for s in series {
         if !bars(s) {
-            let outlines = laid.outlines(s).into_iter();
+            let outlines = laid.outlines(Element::Series(s)).into_iter();
             marks.extend(outlines.map(|(points, closed)| mark(points, closed)));
             continue;
         }
@@ -125,7 +125,7 @@ impl TextEditor {
 
     /// A press on a chart that chooses what is there at once: with Ctrl a
     /// series joins the ones chosen, or leaves them, and a double click
-    /// chooses a slice, the title or the legend. Whether it did.
+    /// chooses a slice, or a part that is no series. Whether it did.
     pub(super) fn press_chart_part(
         &self,
         id: NodeId,
@@ -145,7 +145,7 @@ impl TextEditor {
         if presses != 1 || !control || !series || self.selected_objects() != [id] {
             return false;
         }
-        // The title and the legend are chosen alone.
+        // The other parts are chosen alone.
         let mut chosen = self.chosen_elements();
         chosen.retain(|own| matches!(own, Element::Series(_)));
         match chosen.iter().position(|own| *own == part) {

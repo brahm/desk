@@ -248,3 +248,17 @@ history and shows at once, on a page, a sheet and a slide.
 - AC-63. They have the tabs Chart and Labels. Labels has the rows of the Axis, the Series or the
   Wedges tab about them, but the switch that hides them. Then come Font, Text Background and
   Shadow, that change these labels alone.
+
+## The lines chosen with a click
+
+- AC-64. A click on error bars, a trendline or a reference line of the selected chart chooses it,
+  and a double click chooses it at once (T124, T125). The error bars of a series are one part,
+  and those of its x values another. The words beside a trendline choose it too, and those of a
+  reference line are labels, as AC-62 says. Each line shows its own color, with a round handle
+  on each end, that pulls nothing. Escape goes back to the chart. Delete takes the line away, in
+  one step, and the chart is chosen again.
+- AC-65. Error bars have the tabs Chart and Error Bars, with Bar Style: Ends, and the kind, the
+  color and the width of the line. A trendline and a reference line have a Stroke in the tab
+  Trendline or Reference Line. All have the group Shadow. They change the line chosen alone. A
+  new trendline is a solid line of 2 points, and a new reference line one of 1.75 points. The
+  lines of older files keep their look.

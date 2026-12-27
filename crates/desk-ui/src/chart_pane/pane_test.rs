@@ -37,6 +37,10 @@ pub(super) const LEGEND_PLACE: usize = TITLE + 2;
 /// The place of the Labels tab.
 pub(super) const LABELS: usize = LEGEND_PLACE + 1;
 
+/// The places of the tab of error bars, and of that of the other lines.
+pub(super) const BARS: usize = LABELS + 1;
+pub(super) const LINE: usize = LABELS + 2;
+
 /// A tab of a new chart.
 pub(super) struct Pane {
     groups: Rc<ChartGroups>,
@@ -62,6 +66,7 @@ impl Pane {
         let of = editor.clone();
         let groups = ChartGroups::new(Rc::new(move || Some(of.clone())));
         match tab {
+            BARS | LINE => drop(groups.line_tabs()),
             LABELS => drop(groups.labels_tab()),
             TITLE.. => drop(groups.part_tabs()),
             _ => {}
@@ -121,6 +126,7 @@ impl Pane {
             FONT => vec![&self.groups.font_group],
             TITLE | LEGEND | LEGEND_PLACE => self.groups.part_tabs()[self.tab - TITLE].clone(),
             LABELS => self.groups.labels_tab(),
+            BARS | LINE => self.groups.line_tabs()[self.tab - BARS].clone(),
             tab => self.groups.tabs()[tab].clone(),
         };
         groups

@@ -197,6 +197,17 @@ def _knob(cr, x, y):
         cr.restore()
 
 
+def _handle(cr, x, y):
+    """A round handle, on an end of a line that is chosen."""
+    cr.new_path()
+    cr.set_source_rgb(1, 1, 1)
+    cr.arc(x, y, 4, 0, 2 * math.pi)
+    cr.fill_preserve()
+    cr.set_source_rgb(*ACCENT)
+    cr.set_line_width(1.5)
+    cr.stroke()
+
+
 def picture(kind='column', part=None, deep=False, moving=False, button=True, selected=True):
     """A chart on the page with its title, its axes and its legend, and what
     shows over it while it is selected."""
@@ -301,15 +312,13 @@ def _part(cr, part, x, y, w, h, px, py, pw, ph):
     elif part == 'errors':
         for c, v in enumerate(SERIES[0][1]):
             bx, by = px + c * step + step * 0.26, py + ph - v / TOP * ph
-            for tint, wide in ((ACCENT, 5), ((0.1, 0.1, 0.1), 1.4)):
-                cr.set_source_rgba(*tint, 0.45 if wide == 5 else 1)
-                cr.set_line_width(wide)
-                cr.move_to(bx, by - 13)
-                cr.line_to(bx, by + 13)
-                for end in (by - 13, by + 13):
-                    cr.move_to(bx - 5, end)
-                    cr.line_to(bx + 5, end)
-                cr.stroke()
+            cr.set_source_rgb(0.14, 0.12, 0.19)
+            cr.set_line_width(1.4)
+            cr.move_to(bx, by - 13)
+            cr.line_to(bx, by + 13)
+            cr.stroke()
+            for end in (by - 13, by + 13):
+                _handle(cr, bx, end)
     elif part in ('trend', 'reference'):
         a, b = ((py + ph * 0.42, py + ph * 0.42) if part == 'reference' else (py + ph * 0.72, py + ph * 0.55))
         cr.set_source_rgb(0.75, 0.11, 0.16)
@@ -319,14 +328,8 @@ def _part(cr, part, x, y, w, h, px, py, pw, ph):
         cr.stroke()
         if part == 'reference':
             _text(cr, px + pw - 74, a - 15, 'Average 1.4K', SANS, 8, color=(0.75, 0.11, 0.16))
-        for cx, cy in ((px, a), (px + pw, b)):
-            cr.new_path()
-            cr.set_source_rgb(1, 1, 1)
-            cr.arc(cx, cy, 4, 0, 2 * math.pi)
-            cr.fill_preserve()
-            cr.set_source_rgb(*ACCENT)
-            cr.set_line_width(1.5)
-            cr.stroke()
+        for at in ((px, a), (px + pw, b)):
+            _handle(cr, *at)
 
 
 # ------------------------------------------------------------------- panes
@@ -665,7 +668,7 @@ SHOWS = {
     'value-labels': scene(('chart', 'labels'), picture(part='labels'), labels=part_pane(
         ('Value Labels', '', [*format_rows(), combo('Position', 'Outside'), switch('Fit Automatically', True)]))),
     'errors': scene(('chart', 'error-bars'), picture(part='errors'), error_bars=lambda: [
-        ('Bar Style', '', [combo('Ends', 'Line'), *line_rows('Line', width=1)])]),
+        ('Bar Style', '', [combo('Ends', 'Crossbar'), *line_rows('Line', width=0.75, shaded=False)]), ('Shadow', '', shadow())]),
     'trend': scene(('chart', 'trendline'), picture(part='trend'), trendline=lambda: [
         ('Stroke', '', line_rows('Stroke', width=2, shaded=False)), ('Shadow', '', shadow('On'))]),
     'reference': scene(('chart', 'reference-line'), picture(part='reference'), reference_line=lambda: [

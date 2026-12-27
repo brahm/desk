@@ -149,9 +149,10 @@ pub(crate) struct LineRows {
 }
 
 impl LineRows {
-    pub(crate) fn new([style, color, width]: [&str; 3], none: &str) -> Self {
+    /// Rows with these names. A line that is always there has no `none`.
+    pub(crate) fn new([style, color, width]: [&str; 3], none: Option<&str>) -> Self {
         let names = STYLES.map(|(_, _, name)| tr(name));
-        let names: Vec<String> = names.into_iter().chain([tr(none)]).collect();
+        let names: Vec<String> = names.into_iter().chain(none.map(tr)).collect();
         let style = combo(&tr(style), &names);
         crate::ready::draw_patterns(&style, |i| STYLES.get(i as usize).map(|style| style.1));
         let (color_row, color, _) = color_row(&tr(color));
@@ -283,7 +284,7 @@ impl LookRows {
         font_size.set_unit(rows::Unit::Points, &tr("Points"));
         let outline = LineRows::new(
             [n_("Outline"), n_("Outline Color"), n_("Outline Width")],
-            n_("None"),
+            Some(n_("None")),
         );
         let outline_name = switch(n_("Outline Table Title"));
         let (across, down): (&[Line], &[Line]) = (&[Line::Across(1)], &[Line::Down(1)]);
@@ -479,7 +480,7 @@ impl BorderRows {
         sides_row.add_suffix(&grid);
         let line = LineRows::new(
             [n_("Border Style"), n_("Border Color"), n_("Border Width")],
-            n_("No Border"),
+            Some(n_("No Border")),
         );
         let (styles_button, styles) = crate::ready::popover_button(&tr("Border Styles"));
         line.style.add_suffix(&styles_button);

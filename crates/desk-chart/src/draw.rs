@@ -136,6 +136,12 @@ pub enum Element {
     Legend,
     /// The title of the chart, or the labels that are a part of it.
     Text(ChartPart),
+    /// The error bars of a series, and whether they are those of its x values.
+    ErrorBars(usize, bool),
+    /// The trendline of a series.
+    Trendline(usize),
+    /// The reference line of an axis with this place among them.
+    Reference(AxisId, usize),
 }
 
 /// What a click on part of a chart selects: a series, and a category of
@@ -708,7 +714,7 @@ impl Ctx<'_> {
                 opacity: 1.0,
                 shadow: look.shadow,
                 ends,
-                element: None,
+                element: self.element,
             });
         }
     }
@@ -901,8 +907,15 @@ impl Ctx<'_> {
     }
 
     /// An error bar between two points, but one that is left out where it
-    /// would cover another that goes the same way.
-    fn error_line(&mut self, errors: &ErrorBars, a: (f32, f32), b: (f32, f32), along_x: bool) {
+    /// would cover another that goes the same way. `of_x` says if it is of the
+    /// x value of the point.
+    fn error_line(
+        &mut self,
+        errors: &ErrorBars,
+        [a, b]: [(f32, f32); 2],
+        along_x: bool,
+        of_x: bool,
+    ) {
         // As far as the bars at its ends reach.
         let half = (errors.line.line.width as f32 / 1000.0 * 1.5).max(3.0);
         let frame = (
@@ -917,7 +930,12 @@ impl Ctx<'_> {
         }
         self.error_bars.push((along_x, frame));
         let path = vec![PathOp::Move(a.0, a.1), PathOp::Line(b.0, b.1)];
+        let around = self.element;
+        if let Some(Element::Series(s)) = around {
+            self.element = Some(Element::ErrorBars(s, of_x));
+        }
         self.ruled(path, &errors.line, (errors.ends, errors.ends));
+        self.element = around;
     }
 
     /// How wide text of a part is, in the size of that part (B-013).
@@ -2401,25 +2419,17 @@ fn cartesian(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 .zip(&whole_values[s])
                 .filter_map(|(x, v)| Some((f64::from(x), (*v)?)));
             let (xs, ys): (Vec<f64>, Vec<f64>) = pts.unzip();
-            trendline(
-                cx,
-                ChartPart::Series(s),
-                trend,
-                style,
-                &xs,
-                &ys,
-                &|x: f64, y: f64| {
-                    let c = kept
-                        .as_ref()
-                        .map_or(x - 1.0, |kept| place_among(kept, x - 1.0));
-                    let along = cat_w * (c as f32 + 0.5);
-                    if horizontal {
-                        (pos(r, y), y0 + along)
-                    } else {
-                        (x0 + along, pos(r, y))
-                    }
-                },
-            );
+            trendline(cx, s, trend, style, &xs, &ys, &|x: f64, y: f64| {
+                let c = kept
+                    .as_ref()
+                    .map_or(x - 1.0, |kept| place_among(kept, x - 1.0));
+                let along = cat_w * (c as f32 + 0.5);
+                if horizontal {
+                    (pos(r, y), y0 + along)
+                } else {
+                    (x0 + along, pos(r, y))
+                }
+            });
         };
     let mut labels: Vec<Label> = Vec::new();
     // The value labels of stacks as parts of a whole.
@@ -2916,7 +2926,9 @@ fn reference_lines(
             continue;
         }
         let (a, b) = ends(v);
+        cx.element = Some(Element::Reference(id, i));
         cx.grid_line(a, b, &line.line);
+        cx.element = None;
         let mut caption = Vec::new();
         if line.show_name && !line.name.is_empty() {
             caption.push(line.name.clone());
@@ -3020,20 +3032,19 @@ fn error_bar(
     } else {
         ((across, a), (across, b))
     };
-    cx.error_line(errors, a, b, horizontal);
+    cx.error_line(errors, [a, b], horizontal, false);
 }
 
 fn trendline(
     cx: &mut Ctx<'_>,
-    part: ChartPart,
+    s: usize,
     trend: &Trendline,
     style: &SeriesStyle,
     xs: &[f64],
     ys: &[f64],
     place: &dyn Fn(f64, f64) -> (f32, f32),
 ) {
-    let color = trend.color.unwrap_or_else(|| darker(style.color()));
-    let size = cx.size;
+    let (size, part) = (cx.size, ChartPart::Series(s));
     let mut caption = Vec::new();
     let points: Vec<(f32, f32)> = if let TrendKind::MovingAverage(p) = trend.kind {
         stats::moving_average(xs, ys, p)
@@ -3072,21 +3083,20 @@ fn trendline(
         let mut y = last.1 - size * 0.5;
         for line in caption {
             cx.text_in(part, last.0, y, line, size * 0.85, Align::End, 0.0, false);
-            // A click there does not choose the value labels.
+            // They are of the line, and not of the value labels.
             if let Some(Mark::Text { element, .. }) = cx.out.marks.last_mut() {
-                *element = None;
+                *element = Some(Element::Trendline(s));
             }
             y -= cx.scaled(part, size);
         }
     }
-    let width = trend.width as f32 / 1000.0;
-    cx.shape(
+    let around = cx.element.replace(Element::Trendline(s));
+    cx.ruled(
         polyline(&points, false),
-        None,
-        Some((width, color, trend.style.dashes(width))),
-        1.0,
-        trend.shadow,
+        &trend.line(style.color()),
+        NO_ENDS,
     );
+    cx.element = around;
 }
 
 /// A point of a scatter or a bubble chart: x, y, for a bubble the size,
@@ -3377,7 +3387,7 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
                 } else {
                     ((x, py(lo)), (x, py(hi)))
                 };
-                cx.error_line(errors, a, b, *along_x);
+                cx.error_line(errors, [a, b], *along_x, *along_x);
             }
             let mut own = style.labels.clone();
             let mut lines = Vec::new();
@@ -3409,15 +3419,9 @@ fn scatter(cx: &mut Ctx<'_>, area: (f32, f32, f32, f32)) {
             order.sort_by(|a, b| xs[*a].total_cmp(&xs[*b]));
             let xs: Vec<f64> = order.iter().map(|i| xs[*i]).collect();
             let ys: Vec<f64> = order.iter().map(|i| ys[*i]).collect();
-            trendline(
-                cx,
-                ChartPart::Series(plotted[p].y),
-                trend,
-                &style,
-                &xs,
-                &ys,
-                &|x, y| (px(x), py(y)),
-            );
+            trendline(cx, plotted[p].y, trend, &style, &xs, &ys, &|x, y| {
+                (px(x), py(y))
+            });
         }
     }
     // The reference lines of both axes, over the points (W144), of the
@@ -4225,17 +4229,12 @@ mod tests {
             .filter_map(|m| match m {
                 Mark::Shape {
                     path,
-                    fill: None,
-                    stroke: Some((_, color, dashes)),
+                    element: Some(Element::Reference(..)),
                     ..
-                } if *color == Rgba::rgb(0x5e, 0x5c, 0x64) && !dashes.is_empty() => {
-                    match path.as_slice() {
-                        [PathOp::Move(x0, y0), PathOp::Line(x1, y1)] => {
-                            Some(((*x0, *y0), (*x1, *y1)))
-                        }
-                        _ => None,
-                    }
-                }
+                } => match path.as_slice() {
+                    [PathOp::Move(x0, y0), PathOp::Line(x1, y1)] => Some(((*x0, *y0), (*x1, *y1))),
+                    _ => None,
+                },
                 _ => None,
             })
             .collect()
@@ -6593,6 +6592,79 @@ mod tests {
                 "{part:?}: {sizes:?}"
             );
         }
+    }
+
+    /// The lines that show a part, by their width.
+    fn lines_of(chart: &Chart, part: Element) -> Vec<f32> {
+        let marks = drawn(chart).into_iter();
+        marks
+            .filter_map(|mark| match mark {
+                Mark::Shape {
+                    element: Some(own),
+                    stroke: Some((width, ..)),
+                    ..
+                } => (own == part).then_some(width),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn t124_t125_each_line_over_the_series_is_a_part_of_its_own() {
+        // C5-chart-panes AC-64 and AC-65. T124, T125.
+        let errors = || Some(ErrorBars::new(ErrorAmount::Fixed(Num(1.0))));
+        let mut points = Chart::new(ChartKind::Scatter);
+        let s = points.point_series()[0].y;
+        let style = &mut points.styles_mut()[s];
+        (style.errors, style.x_errors) = (errors(), errors());
+        style.trend = Some(Trendline::new(TrendKind::Linear));
+        points.x_axis.reference_lines = vec![reference(ReferenceKind::Average, "Middle")];
+        let mut bars = Chart::new(ChartKind::Bar);
+        bars.styles_mut()[1].errors = errors();
+        bars.styles_mut()[1].trend = Some(Trendline::new(TrendKind::Linear));
+        bars.value_axis.reference_lines = vec![reference(ReferenceKind::Average, "Middle"); 2];
+        let of_points = [
+            Element::ErrorBars(s, false),
+            Element::ErrorBars(s, true),
+            Element::Trendline(s),
+            Element::Reference(AxisId::X, 0),
+        ];
+        let of_bars = [
+            Element::ErrorBars(1, false),
+            Element::Trendline(1),
+            Element::Reference(AxisId::Value, 1),
+        ];
+        for (chart, parts) in [(points, &of_points[..]), (bars, &of_bars)] {
+            for part in parts {
+                assert!(!lines_of(&chart, *part).is_empty(), "{part:?}");
+                // A change is of this line alone.
+                let mut wide = chart.clone();
+                wide.change_line_of(*part, |line| line.line.width = 7_000);
+                assert_eq!(wide.line_of(*part).unwrap().line.width, 7_000);
+                for own in parts {
+                    let widths = lines_of(&wide, *own);
+                    let same = widths.iter().all(|width| *width == 7.0);
+                    assert_eq!(same, own == part, "{part:?}: {own:?} {widths:?}");
+                }
+                let mut without = chart.clone();
+                without.remove_line(*part);
+                let left = parts.iter().filter(|own| without.line_of(**own).is_some());
+                assert_eq!(left.count(), parts.len() - 1, "{part:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn t124_a_trendline_has_the_color_of_its_series_until_it_gets_one() {
+        // C5-chart-panes AC-65. T124.
+        let mut chart = Chart::new(ChartKind::Line);
+        let part = Element::Trendline(0);
+        chart.styles_mut()[0].trend = Some(Trendline::new(TrendKind::Linear));
+        chart.change_line_of(part, |line| line.line.width = 3_000);
+        let own = |chart: &Chart| chart.style(0).trend.unwrap().color;
+        assert_eq!(own(&chart), None);
+        chart.change_line_of(part, |line| line.line.color = Rgba::BLACK);
+        assert_eq!(own(&chart), Some(Rgba::BLACK));
     }
 
     #[test]
