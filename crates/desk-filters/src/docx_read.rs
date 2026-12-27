@@ -46,6 +46,8 @@ use desk_ooxml as w;
 use crate::FilterError;
 use crate::log::{Content, ImportLog, Warning};
 use crate::numbers;
+use crate::office::units::color;
+use crate::office::{pictures, shapes, units};
 
 /// The most columns a table of Word gets: a span of millions would
 /// otherwise make as many cells in each row.
@@ -77,19 +79,6 @@ pub(crate) fn convert(word: &w::WordDocument) -> (odf::TextDocument, ImportLog) 
 /// A length of Word in twips, in points.
 fn twips(value: i64) -> odf::Length {
     odf::Length(value as f64 / 20.0)
-}
-
-/// A length of Word in EMU, in points.
-fn emu(value: i64) -> odf::Length {
-    odf::Length(value as f64 / 12_700.0)
-}
-
-fn color(rgb: w::Rgb) -> odf::Color {
-    odf::Color {
-        r: rgb.0,
-        g: rgb.1,
-        b: rgb.2,
-    }
 }
 
 /// The name shown of a style of Word: the names of its own styles are in
@@ -603,8 +592,8 @@ struct Converter<'a> {
     paragraph_names: HashMap<String, String>,
     /// The names in ODF of the character styles of Word, by identifier.
     text_names: HashMap<String, String>,
-    /// The paths of the pictures in the package, by their place.
-    pictures: HashMap<usize, String>,
+    /// The pictures put in the package.
+    pictures: pictures::Taken,
     /// The changes, by key, for the names of their regions.
     changes: Vec<ChangeKey>,
     /// The change of each region, by its identifier.
@@ -655,7 +644,7 @@ impl<'a> Converter<'a> {
             made: 0,
             paragraph_names: HashMap::new(),
             text_names: HashMap::new(),
-            pictures: HashMap::new(),
+            pictures: pictures::Taken::default(),
             changes: Vec::new(),
             regions: HashMap::new(),
             deletions: HashSet::new(),
@@ -1751,20 +1740,13 @@ impl<'a> Converter<'a> {
         });
     }
 
-    /// The path in the package of a picture, put there the first time.
-    fn picture(&mut self, index: usize) -> Option<String> {
-        if let Some(path) = self.pictures.get(&index) {
-            return Some(path.clone());
-        }
-        let media = self.word.media.get(index)?;
-        let path = format!("Pictures/word{}.{}", index + 1, media.extension);
-        self.out.pictures.push((path.clone(), media.data.clone()));
-        self.pictures.insert(index, path.clone());
-        Some(path)
-    }
-
+    /// A drawing of Word, a picture or a shape, as an object of ODF in the
+    /// text or beside it; one that Desk cannot read is logged.
     fn drawing(&mut self, pieces: &mut Pieces, drawing: &w::Drawing, link: Option<&str>) {
-        let (width, height) = (emu(drawing.size.0.max(1)), emu(drawing.size.1.max(1)));
+        let size = (
+            units::length(drawing.size.0.max(1)),
+            units::length(drawing.size.1.max(1)),
+        );
         let mut graphic = odf::GraphicProperties::default();
         let mut rotation = 0.0;
         let mut object = match &drawing.content {
@@ -1773,11 +1755,12 @@ impl<'a> Converter<'a> {
                     return;
                 };
                 // Pictures that Desk does not draw, as those of Windows.
-                if matches!(media.extension, "emf" | "wmf" | "bin") {
+                if !pictures::is_drawn(media) {
                     self.log.add(Warning::Content(Content::UnreadObjects), 1);
                     return;
                 }
-                let Some(href) = self.picture(*index) else {
+                let (taken, package) = (&mut self.pictures, &mut self.out.pictures);
+                let Some(href) = taken.path(&self.word.media, *index, package) else {
                     return;
                 };
                 odf::DrawObject::new(odf::DrawKind::Image {
@@ -1791,50 +1774,23 @@ impl<'a> Converter<'a> {
                 })
             }
             w::DrawingContent::Shape(shape) => {
-                let Some(object) = self.shape(shape, &mut graphic, (width, height)) else {
+                let Some((object, look)) = self.shape(shape, size) else {
                     return;
                 };
-                // Word turns clockwise, ODF the other way.
-                rotation = -(shape.rotation as f64 / 60_000.0).to_radians();
+                graphic = look;
+                rotation = shapes::rotation(shape);
                 object
             }
         };
         object.name = (!drawing.name.is_empty()).then(|| drawing.name.clone());
-        object.width = Some(width);
-        object.height = Some(height);
+        object.width = Some(size.0);
+        object.height = Some(size.1);
         object.link = link.map(str::to_owned);
-        // Turned about the corner and moved so that the center stays, as
-        // Word turns it about its center; a line by its ends.
-        let turn = |object: &mut odf::DrawObject, x: odf::Length, y: odf::Length| {
-            if let odf::DrawKind::Line { x1, y1, x2, y2 } = &mut object.kind {
-                let (cx, cy) = (width.0 / 2.0, height.0 / 2.0);
-                let (sin, cos) = (-rotation).sin_cos();
-                for (px, py) in [(x1, y1), (x2, y2)] {
-                    let (dx, dy) = (px.0 - cx, py.0 - cy);
-                    px.0 = x.0 + cx + dx * cos - dy * sin;
-                    py.0 = y.0 + cy + dx * sin + dy * cos;
-                }
-            } else if rotation != 0.0 {
-                let (w, h) = (width.0, height.0);
-                let (sin, cos) = rotation.sin_cos();
-                let (cx, cy) = (x.0 + w / 2.0, y.0 + h / 2.0);
-                let tx = cx - (w / 2.0 * cos + h / 2.0 * sin);
-                let ty = cy - (-w / 2.0 * sin + h / 2.0 * cos);
-                object.transform = Some(format!(
-                    "rotate ({rotation}) translate ({} {})",
-                    odf::Length(tx),
-                    odf::Length(ty)
-                ));
-            } else {
-                object.x = Some(x);
-                object.y = Some(y);
-            }
-        };
         match &drawing.placement {
             w::Placement::Inline => {
                 object.anchor = Some("as-char".to_owned());
                 if rotation != 0.0 || matches!(object.kind, odf::DrawKind::Line { .. }) {
-                    turn(&mut object, odf::Length(0.0), odf::Length(0.0));
+                    shapes::place(&mut object, size, rotation, Default::default());
                     object.x = None;
                     object.y = None;
                 }
@@ -1865,7 +1821,8 @@ impl<'a> Converter<'a> {
                 object.pin = (*from == w::AnchorFrom::Line)
                     .then(|| format!("{} 0pt", characters(pieces.current()) + 1));
                 object.anchor = Some(if page { "page" } else { "paragraph" }.to_owned());
-                turn(&mut object, emu(offset.0), emu(offset.1));
+                let at = (units::length(offset.0), units::length(offset.1));
+                shapes::place(&mut object, size, rotation, at);
                 object.z_index = Some(*order);
                 let (wrap, run_through) = match wrap {
                     w::WrapKind::Square => ("parallel", None),
@@ -1881,7 +1838,7 @@ impl<'a> Converter<'a> {
                 let graphic = odf::GraphicProperties {
                     wrap: Some(wrap.to_owned()),
                     run_through: run_through.map(str::to_owned),
-                    margin: Some(emu(*distance)),
+                    margin: Some(units::length(*distance)),
                     horizontal_pos: Some("from-left".to_owned()),
                     horizontal_rel: Some("page".to_owned()),
                     vertical_pos: Some("from-top".to_owned()),
@@ -1903,21 +1860,15 @@ impl<'a> Converter<'a> {
     }
 
     /// A shape or a text box of Word as a shape of ODF, with its fill,
-    /// outline and text (W170). A preset shape that Desk has no near one
-    /// for is a rectangle. A shape of a geometry of its own is left out
-    /// and logged; its text, if any, is kept in a text box.
+    /// outline and text (W170). A shape of a geometry of its own is left
+    /// out and logged; its text, if any, is kept in a text box.
     fn shape(
         &mut self,
         shape: &w::Shape,
-        graphic: &mut odf::GraphicProperties,
-        (width, height): (odf::Length, odf::Length),
-    ) -> Option<odf::DrawObject> {
-        let custom_geometry = shape.geometry.is_empty();
-        if custom_geometry {
+        size: (odf::Length, odf::Length),
+    ) -> Option<(odf::DrawObject, odf::GraphicProperties)> {
+        if shape.geometry.is_empty() {
             self.log.add(Warning::Content(Content::UnreadObjects), 1);
-            if shape.text.is_empty() {
-                return None;
-            }
         }
         // In a header or a footer, its styles go with theirs.
         let text = if shape.text.is_empty() {
@@ -1925,135 +1876,7 @@ impl<'a> Converter<'a> {
         } else {
             self.story(&shape.text, self.margin)
         };
-        let adjust = |name: &str| {
-            shape
-                .adjust
-                .iter()
-                .find(|(n, _)| n == name)
-                .map(|(_, v)| *v as f64)
-        };
-        let custom = |name: &str| odf::DrawKind::CustomShape {
-            shape: name.to_owned(),
-            view_box: None,
-            path: None,
-            desk_shape: None,
-        };
-        let (kind, text) = if shape.text_box || custom_geometry {
-            let paragraphs = if text.is_empty() {
-                vec![odf::Paragraph::default()]
-            } else {
-                text
-            };
-            (
-                odf::DrawKind::TextBox {
-                    paragraphs,
-                    chain_next: None,
-                    thread: false,
-                },
-                Vec::new(),
-            )
-        } else {
-            let kind = match shape.geometry.as_str() {
-                "rect" => odf::DrawKind::Rect {
-                    corner_radius: None,
-                },
-                // The corners of Word: by default a sixth of the shorter
-                // side.
-                "roundRect" => odf::DrawKind::Rect {
-                    corner_radius: Some(odf::Length(
-                        width.0.min(height.0)
-                            * adjust("adj").unwrap_or(16_667.0).clamp(0.0, 50_000.0)
-                            / 100_000.0,
-                    )),
-                },
-                "ellipse" => odf::DrawKind::Ellipse,
-                "line" | "straightConnector1" => {
-                    let rising = shape.flip_horizontal != shape.flip_vertical;
-                    let (y1, y2) = if rising {
-                        (height, odf::Length(0.0))
-                    } else {
-                        (odf::Length(0.0), height)
-                    };
-                    odf::DrawKind::Line {
-                        x1: odf::Length(0.0),
-                        y1,
-                        x2: width,
-                        y2,
-                    }
-                }
-                "triangle" => custom("isosceles-triangle"),
-                "rtTriangle" => custom("right-triangle"),
-                "diamond" => custom("diamond"),
-                "pentagon" | "hexagon" | "octagon" => custom(&shape.geometry),
-                // The inner radius of a star of Word, in parts of 50 000
-                // of the outer, as Desk keeps it in parts of 10 000.
-                "star4" | "star5" | "star6" | "star8" | "star12" | "star24" => {
-                    let points = &shape.geometry[4..];
-                    let default = match points {
-                        "4" => 12_500.0,
-                        "5" => 19_098.0,
-                        "6" => 28_868.0,
-                        _ => 37_500.0,
-                    };
-                    let inner = adjust("adj").unwrap_or(default).clamp(0.0, 50_000.0) / 5.0;
-                    odf::DrawKind::CustomShape {
-                        shape: shape.geometry.clone(),
-                        view_box: None,
-                        path: None,
-                        desk_shape: Some(format!("star {points} {}", inner.round())),
-                    }
-                }
-                "rightArrow" => custom("right-arrow"),
-                "leftRightArrow" => custom("left-right-arrow"),
-                "wedgeRectCallout" => custom("rectangular-callout"),
-                "wedgeRoundRectCallout" | "wedgeEllipseCallout" => {
-                    custom("round-rectangular-callout")
-                }
-                _ => odf::DrawKind::Rect {
-                    corner_radius: None,
-                },
-            };
-            (kind, text)
-        };
-        graphic.fill = Some(
-            if shape.fill.is_some() {
-                "solid"
-            } else {
-                "none"
-            }
-            .to_owned(),
-        );
-        graphic.fill_color = shape.fill.map(color);
-        match shape.line {
-            Some((rgb, width)) => {
-                graphic.stroke = Some("solid".to_owned());
-                graphic.stroke_color = Some(color(rgb));
-                graphic.stroke_width = Some(emu(width));
-            }
-            None => graphic.stroke = Some("none".to_owned()),
-        }
-        if !matches!(kind, odf::DrawKind::Line { .. }) {
-            // Desk has one inset for every side: that of Word on average.
-            let (l, t, r, b) = shape.insets;
-            graphic.padding = Some(emu((l + t + r + b) / 4));
-            graphic.textarea_vertical_align = Some(
-                match shape.anchor {
-                    w::TextAnchor::Top => "top",
-                    w::TextAnchor::Middle => "middle",
-                    w::TextAnchor::Bottom => "bottom",
-                }
-                .to_owned(),
-            );
-            graphic.writing_mode = shape.vertical.then_some(odf::WritingMode::TbRl);
-        }
-        if custom_geometry {
-            graphic.fill = Some("none".to_owned());
-            graphic.fill_color = None;
-            graphic.stroke = Some("none".to_owned());
-        }
-        let mut object = odf::DrawObject::new(kind);
-        object.text = text;
-        Some(object)
+        shapes::read(shape, text, size)
     }
 
     /// A table, in a paragraph of its own.
