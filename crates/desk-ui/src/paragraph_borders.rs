@@ -370,7 +370,7 @@ impl ParagraphBorders {
         self.color.set_rgba(&to_gdk(border.color));
         self.width.set_value(border.width.to_pt());
         self.offset.set_value(border.offset.to_pt());
-        self.rounded.set_active(border.radius() > 0.0);
+        self.rounded.set_active(border.is_round());
         self.show_rows();
         self.updating.set(updating);
     }
@@ -414,7 +414,7 @@ impl ParagraphBorders {
         self.width.set_different(differ(lines().map(|b| b.width)));
         self.offset.set_different(differ(lines().map(|b| b.offset)));
         self.rounded
-            .set_different(differ(lines().map(|b| b.radius() > 0.0)));
+            .set_different(differ(lines().map(|b| b.is_round())));
     }
 }
 

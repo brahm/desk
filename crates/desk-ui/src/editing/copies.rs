@@ -10,6 +10,7 @@
 //! IOP-28).
 
 use std::cell::RefCell;
+use std::cmp::Ordering;
 
 use desk_layout::PlacedObject;
 use desk_model::{Anchor, Edit, Length, ModelError, NodeId, Object, ObjectKind, Story};
@@ -357,6 +358,7 @@ impl TextEditor {
             })
             .flatten();
         let beside = self.copies_stay_beside();
+        let selected = self.selected_objects();
         self.leave_story(None);
         let page = match cursor {
             Some(_) => self.caret_page(),
@@ -364,12 +366,12 @@ impl TextEditor {
             None => self.view.current_page(),
         }
         .unwrap_or(copied.page);
-        // Copies that move with the text go in the middle of what is in
-        // sight, as in Pages 16.0, and those that stay on the page by where
-        // the objects are (D-171).
+        // Copies that move with the text go by the selected objects or in
+        // the middle of what is in sight, as in Pages 16.0, and those that
+        // stay on the page by where the objects are (D-171, D-206).
         let (page, dx, dy) = beside
             .is_none()
-            .then(|| self.way_to_middle(copied))
+            .then(|| self.way_in_sight(copied, &selected))
             .flatten()
             .unwrap_or((page, Length::ZERO, Length::ZERO));
         let there: Vec<Object> = (copied.objects.iter())
@@ -428,13 +430,22 @@ impl TextEditor {
         }
     }
 
-    /// The page in sight, and how far copied objects that all move with the
-    /// text are from the middle of what is in sight of it, across and down.
-    /// None for others, and in a document with no body text.
-    fn way_to_middle(&self, copied: &CopiedObjects) -> Option<(usize, Length, Length)> {
+    /// Where copied objects that all move with the text go: the page, and
+    /// how far they are from their place on it, across and down. With
+    /// objects selected they go beside those, and in the middle of what is
+    /// in sight otherwise. None for others, and in a document with no body
+    /// text.
+    fn way_in_sight(
+        &self,
+        copied: &CopiedObjects,
+        selected: &[NodeId],
+    ) -> Option<(usize, Length, Length)> {
         let moves = |o: &Object| o.anchor != Anchor::InText && copied.moving.contains(&o.id);
         if self.is_page_layout() || !copied.objects.iter().all(moves) {
             return None;
+        }
+        if let Some(way) = self.way_beside(copied, selected) {
+            return Some(way);
         }
         let page = self.view.current_page()?;
         let (left, top, right, bottom) = self.view.in_sight()?;
@@ -449,6 +460,37 @@ impl TextEditor {
             page,
             way(left, right, width, around.x, around.width),
             way(top, bottom, height, around.y, around.height),
+        ))
+    }
+
+    /// The way of copies to 10 points across and down from the selected
+    /// objects, on the first page in sight: no higher than what is in sight
+    /// of it, and no lower than its foot (D-206).
+    fn way_beside(
+        &self,
+        copied: &CopiedObjects,
+        selected: &[NodeId],
+    ) -> Option<(usize, Length, Length)> {
+        let state = self.state.borrow();
+        let places = selected.iter().filter_map(|&id| find(&state.layout, id));
+        let (from, left, top) = places
+            .map(|(page, placed)| (page, f64::from(placed.x), f64::from(placed.y)))
+            .reduce(|a, b| (a.0.min(b.0), a.1.min(b.1), a.2.min(b.2)))?;
+        let page = self.view.pages_in_sight().first().copied()?;
+        let (_, sight_top, _, sight_bottom) = self.view.in_sight_of(page)?;
+        let (_, foot) = self.view.page_size(page)?;
+        let around = desk_model::frame_of_group(&copied.objects)?;
+        let height = around.height.to_pt();
+        let down = match page.cmp(&from) {
+            Ordering::Equal => top + COPY_OFFSET,
+            Ordering::Greater => 0.0,
+            Ordering::Less => sight_bottom.min(foot) - height,
+        };
+        let down = down.max(sight_top).min(foot - height).max(0.0);
+        Some((
+            page,
+            Length::from_pt(left + COPY_OFFSET) - around.x,
+            Length::from_pt(down) - around.y,
         ))
     }
 
@@ -784,6 +826,8 @@ mod tests {
         Anchor, Document, Editor, Frame, Object, ObjectKind, Paragraph, Shape, Story, TextBox,
     };
 
+    use gtk::prelude::AdjustmentExt;
+
     use super::{CopiedObjects, TextEditor};
 
     #[test]
@@ -804,8 +848,36 @@ mod tests {
             let copied = editor.selected_on_page().unwrap();
             editor.duplicate_objects();
             assert!(matches!(anchor(), Anchor::Paragraph(..)));
-            // Pasted, it goes in the middle of what is in sight, and the next
-            // one beside it (AC-46 of docs/specs/B-124-arrange.md).
+            // Pasted, it goes beside the selected one (AC-46 of
+            // docs/specs/B-124-arrange.md), and no higher than what is in
+            // sight.
+            let beside = |of: (f64, f64, f64, f64), across: f64, down: f64| {
+                editor.paste_copied(&copied);
+                let (dx, dy) = (place().0 - of.0, place().1 - of.1);
+                assert!((dx - across).abs() < 0.01, "{dx}");
+                assert!((dy - down).abs() < 0.01, "{dy}");
+                editor.undo();
+            };
+            let selected = place();
+            beside(selected, 10.0, 10.0);
+            editor.select_objects(vec![shape]);
+            let sight = editor.view.widget().vadjustment();
+            let scroll = |to: f64| sight.configure(to, 0.0, 9_999.0, 1.0, 1.0, 300.0);
+            scroll(0.0);
+            let scale = editor.view.scale();
+            scroll((own.1 + own.3 / 2.0) * scale);
+            let top = editor.view.in_sight().unwrap().1;
+            assert!(top > own.1 + 10.0);
+            beside(own, 10.0, top - own.1);
+            // On the page that starts to show, and never past its foot.
+            let (_, foot) = editor.view.page_size(0).unwrap();
+            editor.select_objects(vec![shape]);
+            scroll((foot - 5.0) * scale);
+            beside(own, 10.0, foot - own.3 - own.1);
+            scroll(0.0);
+            // With nothing selected it goes in the middle of what is in
+            // sight, and the next one beside it.
+            editor.select_objects(Vec::new());
             editor.paste_copied(&copied);
             assert!(matches!(anchor(), Anchor::Paragraph(..)));
             let there = place();

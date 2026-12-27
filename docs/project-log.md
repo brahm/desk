@@ -4350,6 +4350,42 @@ paragraph, and objects on a second page.
 
 ### 2026-12-27
 
+#### Store the approved mockups of the tables (B-271) (#644)
+
+##### What this changes
+
+- The approved pictures of the tables are in `docs/mockups`: the tabs Table, Cell and Text in full, each data format, the highlighting rules, the custom formats, the bars of a table with their menus, and the formula editor with the Functions.
+- They are 24 new screens of Desk Tables and one in each other app. The 90 pictures that show the bar at the foot or the panes of a table are drawn again.
+- The scenes are in `docs/interface/mockups/cells.py`, with their words in Portuguese.
+- In a narrow window the results of the bar at the foot scroll. Before, they made the window wider than the screen.
+
+##### Inventory rows and decisions
+
+- B-271 is closed. B-297 now asks for the order of the new pictures.
+- D-205 records what the maker approved on 25 December, and the four things it changes in the pictures of 17 December.
+
+##### Decisions assumed
+
+- None.
+
+##### How it was tested
+
+- Every scene of the three apps was drawn again and compared with the stored picture, point by point. Only those of the tables changed.
+- `store.py --check` finds a row for each picture and a picture for each row.
+
+##### Risk of merging
+
+- None for the apps. No code of theirs changes.
+
+##### Left undone
+
+- The screens themselves are the next parts of phase C4 (B-122, B-137, B-297, B-236).
+- The pictures of the panes of the charts stay for phase C5 (B-272).
+
+##### Records updated
+
+- The decisions, the backlog, and the lists of screens and changes of the mockups.
+
 #### Show the badge of an object with a link (B-316) (#643)
 
 ##### What this changes

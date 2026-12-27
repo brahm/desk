@@ -558,8 +558,8 @@ fn best_fit(
     ];
     for (a, b) in pairs {
         let mut row = vec![a, b];
-        // The guide shows nothing in the places that are left.
-        row.resize(sets.len() + 1, Value::Text(String::new()));
+        // Numbers 16.0 shows an error in the places that are left (D-206).
+        row.resize(sets.len() + 1, Value::Error(ErrorKind::NotAvailable));
         row.truncate(sets.len() + 1);
         rows.push(row);
     }
@@ -1156,7 +1156,8 @@ pub(super) static ARRAYS: &[FunctionInfo] = &[
             rows.retain(|row| !row.is_empty());
             let cols = rows.iter().map(Vec::len).max().unwrap_or(0);
             let pad = match a.get(5) {
-                None | Some(Expr::Omitted) => Value::Text(String::new()),
+                // An error in Numbers 16.0 too (D-206).
+                None | Some(Expr::Omitted) => Value::Error(ErrorKind::NotAvailable),
                 Some(x) => e.scalar(x),
             };
             built(e, (rows.len(), cols), |r, c| {

@@ -26,8 +26,9 @@ The Style tab (mockup 10 of each app, and 403):
 - AC-3. The rows of Font are Family, Type, Size, Style, the fill of the
   letters, Saved Fills, Advanced Options and Character Style, in this order.
 - AC-4. Line Spacing has the kinds Lines, At Least, Exactly and Between, and
-  Spacing Between Lines has its measure, in lines or in points. A change of
-  the kind keeps the lines about where they are (D-180).
+  Spacing Between Lines has its measure, in lines or in points. The kinds
+  in points keep the points of each other, and Lines counts a line as 1.2
+  times the size of the font, in whole points (D-206).
 - AC-5. Indent has two buttons, which are the commands Decrease Indent and
   Increase Indent of Search Commands too. An item of a list goes one level
   out or in, with the items under it. Another paragraph moves by one default
@@ -64,7 +65,8 @@ The Layout tab (mockups writer/11 and writer/404, tables/25 and slides/12):
   one, and the background goes up to them. Text in a box, in a shape, in a
   header, in a caption and in a note has them as the body has.
 - AC-15. Rounded Corners is on with a border around only. It rounds the
-  corners of the line and of the background (D-181).
+  corners of the line and of the background, with a radius as large as the
+  offset of the border (D-206).
 - AC-16. A document keeps the sides and the corners, and so do the files of
   ODF. A file of Word keeps the sides.
 

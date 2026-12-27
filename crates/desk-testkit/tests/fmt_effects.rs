@@ -343,4 +343,18 @@ fn fmt_21_each_side_of_a_paragraph_has_its_line() {
         })
         .collect();
     assert_eq!(paths, [(4, true, false), (4, false, true)]);
+    // Their radius is the distance of the line, 5 points (D-206).
+    let line = round.iter().find_map(|item| match item {
+        Item::Path {
+            path,
+            stroke: Some(_),
+            ..
+        } => Some(path),
+        _ => None,
+    });
+    let desk_render::PathOp::Move(x, y) = line.unwrap()[0] else {
+        panic!("a path starts at the end of its first corner");
+    };
+    assert!((x - (left - 6.0)).abs() < 0.05, "{x} {left}");
+    assert!((y - (top + 1.0 + 5.0)).abs() < 0.55, "{y} {top}");
 }

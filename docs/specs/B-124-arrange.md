@@ -222,10 +222,13 @@ Stay on Page and Move with Text. What was read on the Mac on 24 December
   do not add it to other objects, nor other objects to it.
 - AC-45. The text goes under a sound that moves with it. Its row Wrap then
   says In Front of the Text and is off. Stay on Page turns the row on (D-171).
-- AC-46. A copy of an object that moves with the text is pasted in the middle
-  of what is in sight. Its pin is at the last line above it there. One that
-  stays on the page is pasted 10 points across and down from the object that
-  is there (D-171).
+- AC-46. A copy of an object that moves with the text is pasted by the
+  object selected, 10 points across and down from it. It goes on the first
+  page in sight, no higher than what is in sight and no lower than the
+  foot of the page. With nothing selected, it goes in the middle of what
+  is in sight. Its pin is at the last line above it there. One that stays
+  on the page goes 10 points across and down from the object that is there
+  (D-171, D-206).
 
 ## Out of this item
 

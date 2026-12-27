@@ -984,14 +984,17 @@ pub struct ParaBorder {
 }
 
 impl ParaBorder {
-    /// The radius of the rounded corners of the line, in points (D-181).
-    pub const RADIUS: f32 = 8.0;
+    /// Whether the corners show round: only those of lines that go all
+    /// around do.
+    pub fn is_round(&self) -> bool {
+        self.rounded && self.sides == BorderSides::AROUND
+    }
 
-    /// The radius of the corners: none when they are square, as those of
-    /// lines that do not go all around are.
+    /// The radius of the corners, in points: as far as the line is from the
+    /// text, as in Pages 16.0 (D-206), and none when they are square.
     pub fn radius(&self) -> f32 {
-        if self.rounded && self.sides == BorderSides::AROUND {
-            Self::RADIUS
+        if self.is_round() {
+            self.offset.to_pt() as f32
         } else {
             0.0
         }

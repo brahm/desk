@@ -78,20 +78,17 @@ fn measure(spacing: LineSpacing) -> f64 {
     }
 }
 
-/// The spacing of another kind that leaves the lines of text of a font size
-/// about where they are, in tenths of a line and in whole points.
+/// The spacing of another kind, as Pages 16.0 starts it (D-206): the kinds
+/// in points keep the points of each other, and lines of text of a font size
+/// become points and back, in tenths of a line and in whole points.
 fn converted(spacing: LineSpacing, kind: Kind, font_size: f64) -> LineSpacing {
-    let natural = (font_size * NATURAL).max(1.0);
-    let pitch = match spacing {
-        LineSpacing::Multiple { percent } => natural * f64::from(percent) / 100.0,
-        LineSpacing::AtLeast(points) => points.to_pt().max(natural),
-        LineSpacing::Exactly(points) => points.to_pt(),
-        LineSpacing::Between(points) => natural + points.to_pt(),
-    };
-    kind.spacing(match kind {
-        Kind::Lines => ((pitch / natural * 10.0).round() / 10.0).clamp(0.5, 10.0),
-        Kind::AtLeast | Kind::Exactly => pitch.round().max(1.0),
-        Kind::Between => (pitch - natural).round().max(1.0),
+    let natural = (font_size * NATURAL).round().max(1.0);
+    let measure = measure(spacing);
+    kind.spacing(match (Kind::of(spacing), kind) {
+        (Kind::Lines, Kind::Lines) => measure,
+        (Kind::Lines, _) => (measure * natural).round().max(1.0),
+        (_, Kind::Lines) => ((measure / natural * 10.0).round() / 10.0).clamp(0.5, 10.0),
+        _ => measure,
     })
 }
 
@@ -197,25 +194,37 @@ mod tests {
 
     /// B-125-text-panes AC-4.
     #[test]
-    fn fmt_14_another_kind_of_spacing_leaves_the_lines_where_they_are() {
+    fn fmt_14_another_kind_of_spacing_starts_from_the_one_before() {
         let points = Length::from_points;
-        // 1.5 lines of 10 points are 18 points, 6 of them between lines.
-        let lines = LineSpacing::Multiple { percent: 150 };
+        // As read in Pages 16.0 with text of 11 points: a line is 13 points.
+        let lines = |percent| LineSpacing::Multiple { percent };
+        let (one, thirteen) = (lines(100), points(13));
+        assert_eq!(
+            converted(one, Kind::AtLeast, 11.0),
+            LineSpacing::AtLeast(thirteen)
+        );
+        assert_eq!(
+            converted(LineSpacing::AtLeast(thirteen), Kind::Between, 11.0),
+            LineSpacing::Between(thirteen)
+        );
+        let thirty = LineSpacing::Exactly(points(30));
+        assert_eq!(converted(thirty, Kind::Lines, 11.0), lines(230));
+        assert_eq!(
+            converted(lines(230), Kind::AtLeast, 11.0),
+            LineSpacing::AtLeast(points(30))
+        );
+        // 1.5 lines of 10 points are 18 points.
+        let lines = lines(150);
         for (kind, spacing) in [
             (Kind::Lines, lines),
             (Kind::AtLeast, LineSpacing::AtLeast(points(18))),
             (Kind::Exactly, LineSpacing::Exactly(points(18))),
-            (Kind::Between, LineSpacing::Between(points(6))),
+            (Kind::Between, LineSpacing::Between(points(18))),
         ] {
             assert_eq!(converted(lines, kind, 10.0), spacing);
             assert_eq!(converted(spacing, Kind::Lines, 10.0), lines);
             assert_eq!(kind.spacing(measure(spacing)), spacing);
         }
-        // Lines with nothing between them still get a point (step 19k of W1).
-        assert_eq!(
-            converted(LineSpacing::SINGLE, Kind::Between, 10.0),
-            LineSpacing::Between(points(1))
-        );
     }
     /// B-125-text-panes AC-4 (T140, S088): the rows set each kind and its
     /// measure, on the text being edited and on that of a selected box.
@@ -260,7 +269,7 @@ mod tests {
                     rows.kind.set_selected(2);
                     assert_eq!(spacing(), LineSpacing::Exactly(points(24)));
                     rows.kind.set_selected(3);
-                    assert_eq!(spacing(), LineSpacing::Between(points(12)));
+                    assert_eq!(spacing(), LineSpacing::Between(points(24)));
                     rows.kind.set_selected(0);
                     assert_eq!(spacing(), LineSpacing::DOUBLE, "on a {surface}");
                 }
