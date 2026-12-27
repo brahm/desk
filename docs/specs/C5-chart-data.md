@@ -21,6 +21,8 @@ References in its place (T117).
   selected and scrolls into sight above the panel.
 - AC-2. The close button and Escape close it. It shows the data of the chart that is
   selected, and closes when none is, when the chart is locked or when it shows cells.
+  A chart from another program can have more data than a table holds. Edit Data is off
+  for it, and it keeps its data.
 - AC-3. The first row and the first column have the names, in bold. Empty rows and
   columns follow the data, and letters and numbers are around them. The names stay in
   sight.

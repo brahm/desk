@@ -18,7 +18,7 @@ use desk_model::{
 use desk_text::{Column, FieldValues, ParagraphText, TextSystem};
 
 use crate::pages::{PlacedLine, column_block};
-use crate::table_reuse::{Made, keep};
+use crate::table_reuse::{Made, OldRow, keep, keep_measured};
 
 /// A cell of a table, laid out.
 #[derive(Clone, Debug)]
@@ -202,6 +202,12 @@ impl TableLayout {
     pub fn col_x(&self, edge: usize) -> f32 {
         let x = self.cols.get(edge).copied().unwrap_or(0.0);
         if self.rtl { self.width() - x } else { x }
+    }
+
+    /// The values that it shows, for a large table, whose formulas take long
+    /// to compute again.
+    pub fn values(&self) -> Option<&Arc<Values>> {
+        self.made.as_ref().map(|made| &made.values)
     }
 
     /// The width of the table.
@@ -632,21 +638,29 @@ impl<'a> Cells<'a> {
         }
     }
 
-    /// The cells of a row as they were laid out before, when nothing that they
-    /// show changed.
-    fn keep(&self, row: u32, cells: &[Arc<CellLayout>]) -> Option<Vec<Waiting>> {
-        let kept = cells.iter().map(|cell| {
-            let rule = self.table.rule_style(self.values, row, cell.col);
-            let own = self.table.cell(row, cell.col);
-            // The objects in the lines are of the document.
-            if rule != cell.rule || !own.objects.is_empty() {
+    /// A cell as it was laid out in a row before, when nothing that it shows
+    /// changed but its fill.
+    fn keep(&self, made: &Made, row: u32, old: &OldRow, cell: &Arc<CellLayout>) -> Option<Waiting> {
+        let at = (row, cell.col);
+        let rule = self.table.rule_style(self.values, row, cell.col);
+        let own = self.table.cell(row, cell.col);
+        // The objects in the lines are of the document.
+        if rule != cell.rule || !own.objects.is_empty() {
+            return None;
+        }
+        if let Some(was) = old.changed {
+            // Text that does not wrap goes over the cell beside it when that
+            // one is empty.
+            let beside = (row, self.table.span(row, cell.col).col_end());
+            let alone = own.style.wrap || beside.1 >= self.table.cols();
+            let shows = made.shows_as(at, was, old.row);
+            if !shows || !(alone || made.shows_as(beside, was, old.row)) {
                 return None;
             }
-            let fill = rule.fill.map(CellFill::Color);
-            let fill = fill.or_else(|| self.table.cell_fill(row, cell.col));
-            Some(Waiting::Kept(cell.clone(), row, fill))
-        });
-        kept.collect()
+        }
+        let fill = rule.fill.map(CellFill::Color);
+        let fill = fill.or_else(|| self.table.cell_fill(row, cell.col));
+        Some(Waiting::Kept(cell.clone(), row, fill))
     }
 
     /// The row and the column of a cell, how many rows it takes, and the height
@@ -875,9 +889,13 @@ pub(crate) fn lay_out_typed(
     let reused = made.as_ref().and_then(Made::reused);
     let mut waiting = Vec::new();
     for r in 0..table.rows() {
-        let row = reused.as_ref().and_then(|reused| reused.row(r));
-        if let Some(kept) = row.and_then(|cells| look.keep(r, cells)) {
-            waiting.extend(kept);
+        let old = reused.as_ref().and_then(|reused| reused.row(r));
+        if let Some((made, old)) = made.as_ref().zip(old) {
+            for cell in old.cells {
+                let kept = look.keep(made, r, &old, cell);
+                waiting
+                    .push(kept.unwrap_or_else(|| Waiting::New(look.prepare(r, cell.col, system))));
+            }
             continue;
         }
         for c in 0..table.cols() {
@@ -995,7 +1013,9 @@ pub fn table_size(document: &Document, table: &Table, system: &mut TextSystem) -
             desk_model::table::now(),
             &FieldValues::default(),
         );
-        (layout.width(), layout.height())
+        let size = (layout.width(), layout.height());
+        keep_measured(layout);
+        size
     })
 }
 

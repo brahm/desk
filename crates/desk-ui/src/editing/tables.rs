@@ -1001,7 +1001,12 @@ impl TextEditor {
     pub(super) fn describe_table_or_chart(&self) {
         let cells = self.selected_cells().zip(self.table_areas(false));
         let text = if let Some((cells, (table, areas))) = cells {
-            let values = self.table_values(&table);
+            let laid = {
+                let state = self.state.borrow();
+                let placed = find(&state.layout, cells.id);
+                placed.and_then(|(_, placed)| placed.table.as_ref()?.values().cloned())
+            };
+            let values = laid.unwrap_or_else(|| self.table_values(&table));
             let (r, c) = cells.focus;
             let name = cell_name(r, c);
             let format = &table.cell(r, c).format;

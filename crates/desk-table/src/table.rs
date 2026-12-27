@@ -523,8 +523,8 @@ impl<T: CellText> Table<T> {
     }
 
     /// For each row, the row of `was`, the table before, that nothing changed
-    /// since. None when no row is, or when the columns, the look, the options
-    /// or the merged cells changed.
+    /// since. None when the columns, the look, the options or the merged cells
+    /// changed.
     pub fn rows_kept(&self, was: &Self) -> Option<Vec<Option<u32>>> {
         let merged = self.merges != was.merges;
         let looks = self.style != was.style || self.options != was.options;
@@ -543,7 +543,7 @@ impl<T: CellText> Table<T> {
                 *out = out.or_else(|| places.get(&Arc::as_ptr(row)).copied());
             }
         }
-        out.iter().any(Option::is_some).then_some(out)
+        Some(out)
     }
 
     /// Whether a row is one that nothing changed since this table and

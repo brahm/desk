@@ -82,6 +82,16 @@ impl Values {
             && warned(self, row).eq(warned(other, other_row))
     }
 
+    /// Whether a cell has the value, and links to the place, of one of other
+    /// values, in the same column.
+    pub fn same_cell(&self, (row, col): (u32, u32), other: &Self, other_row: u32) -> bool {
+        let (own, at) = ((row, col), (other_row, col));
+        self.get(row, col) == other.get(other_row, col)
+            && self.links.get(&own) == other.links.get(&at)
+            && self.formats.get(&own) == other.formats.get(&at)
+            && self.warned.contains(&own) == other.warned.contains(&at)
+    }
+
     /// The rows and columns of the cells that the formula of a cell fills;
     /// none for a formula that computes no array.
     pub fn array(&self, row: u32, col: u32) -> Option<(u32, u32)> {

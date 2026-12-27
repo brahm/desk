@@ -223,8 +223,10 @@ impl TextEditor {
                     into.sounds += count(media.is_sound());
                 }
                 ObjectKind::Table(_) => into.tables += 1,
-                ObjectKind::Chart(_) => {
+                ObjectKind::Chart(chart) => {
                     into.charts += 1;
+                    let large = chart.cells.is_none() && !desk_model::has_chart_grid(chart);
+                    into.large_charts += count(large);
                     into.chart_data += count(!o.locked);
                 }
                 ObjectKind::Equation(_) => into.equations += 1,

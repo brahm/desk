@@ -15,6 +15,7 @@ use desk_render::DisplayList;
 
 use super::TextEditor;
 use super::objects::{find, hit};
+use super::tables::fitting;
 use crate::frozen::FrozenTable;
 use crate::i18n::tr;
 use crate::reference_tabs::{ReferenceTabs, Samples, Side};
@@ -63,18 +64,20 @@ impl TextEditor {
         let (rows, columns) = NEW_TABLE;
         let made = self.change_document("Insert Table", |edit| {
             let id = edit.insert_table(sheet, &tr("Table"), rows, columns)?;
-            let styles = edit.document().table_styles().clone();
-            if let Some(mut object) = edit.document().objects().get(id).cloned()
-                && let ObjectKind::Table(table) = &mut object.kind
-            {
-                let table = std::sync::Arc::make_mut(table);
-                styles.dress(table, style);
-                if let Some(kind) = kind {
-                    table.set_kind(kind);
+            fitting(edit, id, |edit| {
+                let styles = edit.document().table_styles().clone();
+                if let Some(mut object) = edit.document().objects().get(id).cloned()
+                    && let ObjectKind::Table(table) = &mut object.kind
+                {
+                    let table = std::sync::Arc::make_mut(table);
+                    styles.dress(table, style);
+                    if let Some(kind) = kind {
+                        table.set_kind(kind);
+                    }
+                    edit.replace_object(object)?;
                 }
-                edit.replace_object(object)?;
-            }
-            Ok(id)
+                Ok(id)
+            })
         });
         if let Some(table) = made {
             self.select_cell(table, (0, 0));

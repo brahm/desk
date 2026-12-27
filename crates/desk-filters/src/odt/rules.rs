@@ -518,7 +518,7 @@ pub(super) fn export(
                     }
                     Some(odf::CellMap {
                         condition: written(&rule, placed, week_starts)?,
-                        style: look(out, &rule.style),
+                        style: look(&mut exporter.rule_looks, out, &rule.style),
                         base: Some((sheet.to_owned(), placed.row, placed.col)),
                     })
                 })
@@ -535,7 +535,14 @@ pub(super) fn export(
 
 /// The name of the common style with the look of a rule, made when no rule
 /// before has it.
-fn look(out: &mut Vec<odf::Style>, look: &RuleStyle) -> String {
+fn look(
+    made: &mut HashMap<RuleStyle, String>,
+    out: &mut Vec<odf::Style>,
+    look: &RuleStyle,
+) -> String {
+    if let Some(name) = made.get(look) {
+        return name.clone();
+    }
     let line = |on: Option<bool>| {
         on.map(|on| {
             if on {
@@ -560,14 +567,9 @@ fn look(out: &mut Vec<odf::Style>, look: &RuleStyle) -> String {
         },
         ..odf::Properties::default()
     };
-    let mut of_rules = out
-        .iter()
-        .filter(|style| style.family == odf::Family::TableCell);
-    if let Some(own) = of_rules.clone().find(|own| own.properties == properties) {
-        return own.name.clone();
-    }
-    let count = of_rules.by_ref().count() + 1;
+    let count = made.len() + 1;
     let name = format!("Highlight_20_{count}");
+    made.insert(look.clone(), name.clone());
     out.push(odf::Style {
         name: name.clone(),
         display_name: Some(format!("Highlight {count}")),

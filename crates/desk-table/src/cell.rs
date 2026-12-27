@@ -287,6 +287,23 @@ impl<T: CellText> Default for Cell<T> {
 }
 
 impl<T: CellText> Cell<T> {
+    /// Whether it shows as another cell with the same value, but for its fill
+    /// and what its rules do. No cell shows its formula.
+    pub fn shows_as(&self, other: &Self) -> bool {
+        let of = |cell: &Self| CellStyle {
+            fill: None,
+            ..cell.style.clone()
+        };
+        let same = match (&self.content, &other.content) {
+            (Content::Formula(_), Content::Formula(_)) => true,
+            (own, other) => own == other,
+        };
+        same && self.format == other.format
+            && self.link == other.link
+            && self.objects == other.objects
+            && of(self) == of(other)
+    }
+
     /// The cell moved `cols` columns and `rows` rows: the relative
     /// references of its formula and of its rules move along.
     pub(crate) fn move_references(&mut self, cols: i64, rows: i64) {

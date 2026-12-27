@@ -4,7 +4,8 @@
 //! The series and the slices of a chart chosen with a click, on a page, on a
 //! sheet and on a slide (GRF-15, C5-chart-panes AC-49 to AC-53).
 
-use desk_model::chart::{Chart, ChartKind, Element, SeriesKind};
+use desk_model::chart::{Chart, ChartData, ChartKind, Element, SeriesKind};
+use desk_model::table::Num;
 use desk_model::{Length, NodeId};
 use gtk::gdk::{Key, ModifierType};
 
@@ -12,6 +13,7 @@ use super::TextEditor;
 use super::chart_series::drawn_series;
 use super::objects::find;
 use super::surfaces_test::{last, on_every_surface};
+use crate::commands::{State, When};
 
 pub(super) const NONE: ModifierType = ModifierType::empty();
 const CONTROL: ModifierType = ModifierType::CONTROL_MASK;
@@ -216,6 +218,35 @@ fn t128_a_drag_pulls_the_chosen_slices_of_a_pie_out() {
             assert_eq!(moved, frame, "{surface}: the chart stays");
             editor.undo();
             assert_eq!(editor.document(), before, "{surface}: one step");
+        });
+    });
+}
+
+/// S-042: a chart of more points than a table has rows, as a file of another
+/// program can have, does not open the table of its data (GRF-03).
+#[test]
+fn b217_ac7_a_chart_of_too_many_points_does_not_open_its_data() {
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            put(editor, ChartKind::Line);
+            let holds = |when: When| {
+                let mut state = State::default();
+                editor.selected_object_state(&mut state);
+                when.holds(&state)
+            };
+            assert!(editor.edits_chart_data(), "{surface}");
+            assert!(holds(When::ChartTable), "{surface}");
+            editor.change_chart("Edit Data", |chart| {
+                chart.data = ChartData {
+                    rows: vec!["A".to_owned()],
+                    cols: vec![String::new(); 70_000],
+                    values: vec![vec![Some(Num(1.0)); 70_000]],
+                    formats: Vec::new(),
+                };
+            });
+            assert!(!editor.edits_chart_data(), "{surface}");
+            assert!(!holds(When::ChartTable), "{surface}");
+            assert!(holds(When::ChartData), "{surface}: its look may change");
         });
     });
 }

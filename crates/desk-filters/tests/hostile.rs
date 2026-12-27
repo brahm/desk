@@ -508,3 +508,51 @@ fn s033_a_page_with_many_links_pastes_in_linear_time() {
         "{many:?} against {few:?}"
     );
 }
+
+/// S-039: a table whose cells have a look each, of their own or of their
+/// rules, is saved in linear time: 20,000 looks took minutes.
+#[test]
+fn s039_a_table_of_many_looks_is_saved_in_time() {
+    use desk_model::table::{Condition, Content, Num, Operand, Rule, RuleKind, RuleStyle};
+    use desk_model::{Document, Editor, Fill, ObjectKind, Rgba, Table};
+    let save = |rows: u32, of_rules: bool| {
+        let mut editor = Editor::new(Document::new_spreadsheet("Sheet", "Table"));
+        let sheet = editor.document().sheets().unwrap()[0].id;
+        let mut object = editor.document().sheet_objects(sheet)[0].clone();
+        let mut table = Table::new(rows, 10);
+        for at in 0..rows * 10 {
+            let color = Rgba::rgb((at >> 8) as u8, at as u8, 0);
+            let (row, col) = (at / 10, at % 10);
+            table.set_content(row, col, Content::Number(Num(f64::from(at))));
+            let cell = table.cell_mut(row, col);
+            if of_rules {
+                let style = RuleStyle {
+                    fill: Some(color),
+                    ..RuleStyle::default()
+                };
+                let rule = Rule {
+                    kind: RuleKind::Number,
+                    condition: Condition::Greater(Operand::Number(Num(1.0))),
+                    style,
+                };
+                cell.rules = [rule].into();
+            } else {
+                cell.style.fill = Some(Fill::Color(color));
+            }
+        }
+        object.kind = ObjectKind::Table(table.into());
+        editor
+            .edit("Fill", |edit| edit.replace_object(object))
+            .unwrap();
+        let started = Instant::now();
+        desk_filters::write_ods_with_thumbnail(editor.document(), None).unwrap();
+        started.elapsed()
+    };
+    for of_rules in [false, true] {
+        let (few, many) = (save(300, of_rules), save(3000, of_rules));
+        assert!(
+            many < few * 30 + Duration::from_secs(1),
+            "{many:?} against {few:?}"
+        );
+    }
+}

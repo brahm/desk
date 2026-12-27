@@ -320,6 +320,24 @@ fn s086_t169_the_styles_of_objects_tables_and_charts() {
     });
 }
 
+/// T051: the frame of a new table is as wide as its columns, and of a
+/// checklist too, whose first column is narrow.
+#[test]
+fn t051_a_new_table_has_the_width_of_its_columns() {
+    use desk_model::table::TableKind;
+    crate::with_gtk(|| {
+        on_every_surface(|editor, surface| {
+            for kind in [TableKind::Headers, TableKind::Checklist] {
+                editor.insert_table_of(None, Some(kind));
+                let object = selected(editor);
+                let columns = editor.table_of(object.id).unwrap().total_width();
+                let wide = object.frame.width.to_pt() - f64::from(columns) / 1000.0;
+                assert!(wide.abs() < 0.01, "{kind:?} on a {surface}: {wide}");
+            }
+        });
+    });
+}
+
 /// NEST-01 to NEST-06, T068, S127, T007 (B-122-look-of-tables AC-26 to AC-31):
 /// the commands on the table styles.
 #[test]
