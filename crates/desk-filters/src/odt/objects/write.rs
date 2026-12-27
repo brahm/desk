@@ -619,21 +619,34 @@ impl<'a> Exporter<'a> {
             }
             ObjectKind::Chart(chart) => {
                 // Named by the object, apart from those of master pages.
-                let href = format!("./Object {}", object.id);
-                for (at, picture) in chart.pictures().enumerate() {
-                    let image = self.picture(picture);
-                    self.fill_images.push(odf::FillImage {
+                let folder = format!("Object {}", object.id);
+                let href = format!("./{folder}");
+                // Other programs find the pictures of a chart only in its
+                // folder.
+                let mut own = Vec::new();
+                let pictures: Vec<_> = chart
+                    .pictures()
+                    .map(|picture| {
+                        let extension = picture.format().extension();
+                        let data = picture.shared_data();
+                        crate::picture::put(&mut own, "Pictures/", extension, data)
+                    })
+                    .collect();
+                let in_package = |path: &str| format!("{folder}/{path}");
+                self.fill_images
+                    .extend((0..).zip(&pictures).map(|(at, path)| odf::FillImage {
                         name: chart_picture(&href, at),
-                        href: image,
-                    });
-                }
+                        href: in_package(path),
+                    }));
+                let own = own.into_iter();
+                (self.stories.pictures).extend(own.map(|(path, data)| (in_package(&path), data)));
                 let locale = self.stories.document.locale();
                 let now = desk_model::table::now();
                 let chart = &*self
                     .stories
                     .document
                     .chart_shown(object.id, chart, now, &locale);
-                let written = crate::odt::tables::export_chart(chart, w, h, &locale);
+                let written = crate::odt::tables::export_chart(chart, w, h, &locale, &pictures);
                 self.charts.push((href.clone(), written));
                 odf::DrawKind::Object {
                     href,

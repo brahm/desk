@@ -851,12 +851,14 @@ pub(super) fn import_table(source: &Source<'_>, odf_table: &odf::Table) -> Table
     table
 }
 
-/// A chart of the model as ODF.
+/// A chart of the model as ODF, with the path in its folder of each of its
+/// pictures.
 pub(crate) fn export_chart(
     chart: &Chart,
     width: f64,
     height: f64,
     locale: &Locale,
+    pictures: &[String],
 ) -> odf::ChartDocument {
     let class = match chart.kind {
         ChartKind::Column | ChartKind::StackedColumn | ChartKind::Bar | ChartKind::StackedBar => {
@@ -866,9 +868,8 @@ pub(crate) fn export_chart(
         ChartKind::Area | ChartKind::StackedArea => "area",
         ChartKind::Pie => "circle",
         ChartKind::Donut => "ring",
-        // A bubble chart goes to other programs as the scatter of its x
-        // and y values; desk:chart keeps the sizes (W141).
-        ChartKind::Scatter | ChartKind::Bubble => "scatter",
+        ChartKind::Scatter => "scatter",
+        ChartKind::Bubble => "bubble",
         ChartKind::Radar if chart.radar.style != RadarStyle::Line => "filled-radar",
         ChartKind::Radar => "radar",
         ChartKind::Mixed | ChartKind::TwoAxis => "bar",
@@ -916,6 +917,7 @@ pub(crate) fn export_chart(
                 name: chart.series_name(ps.y).to_owned(),
                 values: values(ps.y),
                 x_values: Some(values(ps.x)),
+                sizes: ps.size.map(values),
                 color: Some(odf_color(chart.style(ps.y).color())),
                 ..odf::ChartSeries::default()
             });
@@ -941,7 +943,8 @@ pub(crate) fn export_chart(
             });
         }
     }
-    let (looks, series) = super::chart_looks::export(chart, (width, height), locale, &written);
+    let (looks, series) =
+        super::chart_looks::export(chart, (width, height), locale, pictures, &written);
     out.looks = Some(looks);
     for (one, look) in out.series.iter_mut().zip(series) {
         one.look = Some(look);

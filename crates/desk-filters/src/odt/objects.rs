@@ -22,8 +22,8 @@ mod write;
 
 pub(super) use in_text::{import_story_inline_objects, inline_placeholder};
 pub(super) use looks::{
-    FRAME, chart_look, fill_picture, model_gradient, odf_advanced_gradient, odf_gradient,
-    percent_of_tile, tile, tile_size,
+    FRAME, chart_look, fill_picture, fill_with_image, image_mode, model_gradient,
+    odf_advanced_gradient, odf_gradient, percent_of_tile, tile, tile_size,
 };
 pub(super) use places::{import_pins, parse_moved_from, parse_pin};
 pub(super) use read::{import_master_objects, import_objects};

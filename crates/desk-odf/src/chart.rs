@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use crate::budget::{self, Cost};
 use crate::data_style::DataStyle;
-use crate::draw::{Gradient, StrokeDash};
+use crate::draw::{FillImage, Gradient, StrokeDash};
 use crate::error::OdfError;
 use crate::ns::{CHART, DESK, DRAW, OFFICE, STYLE, SVG, TABLE, TEXT};
 use crate::read::Reader;
@@ -21,6 +21,9 @@ use crate::xml::{Element, Writer, parse};
 
 /// The most series that a chart is read with, as many as a table has lines.
 const MAX_SERIES: usize = 65_535;
+
+/// The most pictures that the fills of a chart are read with.
+const MAX_IMAGES: usize = 1000;
 
 /// The media type of a chart object.
 pub const CHART_TYPE: &str = "application/vnd.oasis.opendocument.chart";
@@ -187,6 +190,9 @@ pub struct ChartLooks {
     pub dashes: Vec<StrokeDash>,
     /// The gradients of the fills.
     pub gradients: Vec<Gradient>,
+    /// The pictures of the fills, each with its path in the folder of the
+    /// chart.
+    pub fill_images: Vec<FillImage>,
 }
 
 /// A series of a chart.
@@ -220,11 +226,23 @@ pub struct SeriesLook {
     pub second_axis: bool,
     /// `chart:regression-curve`, and `chart:equation` in it.
     pub trend: Option<(Arc<ChartLook>, Option<TrendCaption>)>,
-    /// `chart:error-indicator`, along x or not.
-    pub errors: Vec<(bool, Arc<ChartLook>)>,
+    /// `chart:error-indicator`.
+    pub errors: Vec<ErrorLook>,
     /// `chart:data-point`: each of its points, in the place of
     /// [`ChartSeries::points`].
     pub points: Vec<Arc<ChartLook>>,
+}
+
+/// The error bars of a series.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ErrorLook {
+    /// Whether they go along x.
+    pub along_x: bool,
+    /// Their line, and how long they are.
+    pub look: Arc<ChartLook>,
+    /// How far they go up and down from each point, when cells say it
+    /// (`chart:error-upper-range` and `chart:error-lower-range`).
+    pub amounts: Option<[Vec<Option<f64>>; 2]>,
 }
 
 /// What a trendline says of itself.
@@ -349,6 +367,7 @@ fn collect_rows(e: &Element, rows: &mut Vec<Vec<Datum>>) {
                     Some("float" | "percentage" | "currency") => cell
                         .attr(OFFICE, "value")
                         .and_then(|v| v.trim().parse().ok())
+                        .filter(|v: &f64| v.is_finite())
                         .map_or(Datum::Empty, Datum::Number),
                     _ => {
                         let text: Vec<String> =
@@ -509,8 +528,18 @@ impl<'a> Looks<'a> {
         }
     }
 
+    /// The cells that say how long the error bars of a style are.
+    fn amounts(&self, errors: &Element, grid: &[Vec<Datum>]) -> Option<[Vec<Option<f64>>; 2]> {
+        let style = self.styles.get(errors.attr(CHART, "style-name")?)?;
+        let own = style.child(STYLE, "chart-properties")?;
+        let ends = ["error-upper-range", "error-lower-range"].map(|name| own.attr(CHART, name));
+        let read = |range| range_values(range, grid, usize::MAX, number_of);
+        let some = ends.iter().any(Option::is_some);
+        some.then(|| ends.map(|range| range.map(read).unwrap_or_default()))
+    }
+
     /// The look of a series, whose values are so many.
-    fn series(&self, series: &Element, values: usize) -> SeriesLook {
+    fn series(&self, series: &Element, values: usize, grid: &[Vec<Datum>]) -> SeriesLook {
         let trend = series.child(CHART, "regression-curve").map(|curve| {
             let caption = curve.child(CHART, "equation").map(|caption| TrendCaption {
                 equation: caption.attr(CHART, "display-equation") != Some("false"),
@@ -519,9 +548,11 @@ impl<'a> Looks<'a> {
             });
             (self.of(Some(curve)), caption)
         });
-        let errors = series.children_named(CHART, "error-indicator").map(|e| {
-            let along_x = e.attr(CHART, "dimension") == Some("x");
-            (along_x, self.of(Some(e)))
+        let errors = series.children_named(CHART, "error-indicator");
+        let errors = errors.take(2).map(|e| ErrorLook {
+            along_x: e.attr(CHART, "dimension") == Some("x"),
+            look: self.of(Some(e)),
+            amounts: self.amounts(e, grid),
         });
         // Each point, for as many as it is repeated.
         let mut points = Vec::new();
@@ -535,7 +566,7 @@ impl<'a> Looks<'a> {
             series: self.of(Some(series)),
             second_axis: series.attr(CHART, "attached-axis") == Some("secondary-y"),
             trend,
-            errors: errors.take(2).collect(),
+            errors: errors.collect(),
             points,
         }
     }
@@ -604,6 +635,10 @@ pub(crate) fn read_chart(
             looks.dashes.push(dash);
         } else if let Some(gradient) = crate::draw::gradient(e) {
             looks.gradients.push(gradient);
+        } else if let Some(image) = crate::draw::fill_image(e)
+            && looks.fill_images.len() < MAX_IMAGES
+        {
+            looks.fill_images.push(image);
         }
     }
     let Some(plot) = chart.child(CHART, "plot-area") else {
@@ -676,7 +711,7 @@ pub(crate) fn read_chart(
             Some(y) => (y, Some(values)),
             None => (values, None),
         };
-        let look = read.series(series, values.len());
+        let look = read.series(series, values.len(), &grid);
         // LibreOffice keeps the solid type on each series as well.
         out.cylinder |= look.series.property("chart:solid-type") == Some("cylinder");
         // The colors of the points, when one has its own.
@@ -755,6 +790,7 @@ fn root(w: &mut Writer, name: &'static str) {
         .attr("xmlns:draw", DRAW)
         .attr("xmlns:fo", crate::ns::FO)
         .attr("xmlns:svg", SVG)
+        .attr("xmlns:xlink", crate::ns::XLINK)
         .attr("xmlns:chart", CHART)
         .attr("xmlns:number", crate::ns::NUMBER)
         .attr("xmlns:desk", DESK)
@@ -888,11 +924,58 @@ fn write_axis(
     w.end();
 }
 
+/// Where the table of a chart has what a series shows, by column.
+struct Places {
+    x: Option<usize>,
+    sizes: Option<usize>,
+    values: usize,
+    /// How far its error bars go up and down, for each of them.
+    errors: Vec<Option<[usize; 2]>>,
+}
+
+/// A column of the table of a chart: its name and its values.
+type Column<'a> = (String, &'a [Option<f64>]);
+
+/// The columns of the table of a chart after that of the categories, and where
+/// the series have theirs.
+fn columns(chart: &ChartDocument) -> (Vec<Column<'_>>, Vec<Places>) {
+    let mut table: Vec<Column<'_>> = Vec::new();
+    let mut places = Vec::new();
+    for s in &chart.series {
+        let mut add = |what: &str, values| {
+            table.push((format!("{}{what}", s.name), values));
+            table.len()
+        };
+        places.push(Places {
+            x: s.x_values.as_ref().map(|x| add(" X", x)),
+            values: add("", &s.values),
+            sizes: s.sizes.as_ref().map(|sizes| add(" Size", sizes)),
+            errors: (s.look.iter().flat_map(|look| &look.errors))
+                .map(|errors| {
+                    let along = if errors.along_x { " X" } else { "" };
+                    let [up, down] = errors.amounts.as_ref()?;
+                    Some([
+                        add(&format!("{along} +"), up),
+                        add(&format!("{along} −"), down),
+                    ])
+                })
+                .collect(),
+        });
+    }
+    (table, places)
+}
+
 /// Writes the `content.xml` and `styles.xml` of a chart object.
 pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     let mut w = Writer::new();
     root(&mut w, "office:document-content");
     let looks = chart.looks.as_ref();
+    // The table: names in the first row, categories in the first column, and
+    // then what each series shows.
+    let (table, places) = columns(chart);
+    let rows = table.iter().map(|(_, values)| values.len()).max();
+    let rows = rows.unwrap_or(0).max(chart.categories.len());
+    let column = |col: usize| local_range((col, 1), (col, rows.max(1)));
     let fonts = fonts(chart);
     if !fonts.is_empty() {
         crate::write::font_faces(&mut w, &fonts);
@@ -938,7 +1021,7 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
             write_look(&mut w, &name, look);
         }
     }
-    for (i, series) in chart.series.iter().enumerate() {
+    for (i, (series, places)) in chart.series.iter().zip(&places).enumerate() {
         let name = format!("s{}", i + 1);
         if let Some(look) = &series.look {
             write_look(&mut w, &name, &look.series);
@@ -948,9 +1031,16 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
                     write_look(&mut w, &format!("{name}-equation"), &caption.look);
                 }
             }
-            for (along_x, errors) in &look.errors {
-                let along = if *along_x { "x" } else { "y" };
-                write_look(&mut w, &format!("{name}-errors-{along}"), errors);
+            for (errors, cells) in look.errors.iter().zip(&places.errors) {
+                let along = if errors.along_x { "x" } else { "y" };
+                let mut own = (*errors.look).clone();
+                if let Some([up, down]) = *cells {
+                    own.chart.extend([
+                        ("chart:error-upper-range", column(up)),
+                        ("chart:error-lower-range", column(down)),
+                    ]);
+                }
+                write_look(&mut w, &format!("{name}-errors-{along}"), &own);
             }
             for (at, point) in look.points.iter().enumerate() {
                 write_look(&mut w, &format!("{name}-{}", at + 1), point);
@@ -997,31 +1087,11 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         w.attr_opt("chart:style-name", looks.map(|_| "legend"));
         w.end();
     }
-    // The table: names in the first row, categories in the first column,
-    // and for each series its values along x, if it has them, and its
-    // values.
-    let rows = chart
-        .series
-        .iter()
-        .map(|s| s.values.len().max(s.x_values.as_ref().map_or(0, Vec::len)))
-        .max()
-        .unwrap_or(0)
-        .max(chart.categories.len());
-    let mut columns = Vec::new();
-    let mut col: usize = 1;
-    for s in &chart.series {
-        let x = s.x_values.as_ref().map(|_| {
-            col += 1;
-            col - 1
-        });
-        columns.push((x, col));
-        col += 1;
-    }
     w.start("chart:plot-area")
         .attr("chart:style-name", "pa")
         .attr(
             "table:cell-range-address",
-            &local_range((0, 0), (col.saturating_sub(1), rows)),
+            &local_range((0, 0), (table.len(), rows)),
         )
         .attr("chart:data-source-has-labels", "both");
     let categories =
@@ -1044,16 +1114,16 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         let names = ("y", "secondary-y", "y2");
         write_axis(&mut w, names, Some(axis), title.as_deref(), None);
     }
-    for (i, (s, (x, col))) in chart.series.iter().zip(&columns).enumerate() {
+    for (i, (s, places)) in chart.series.iter().zip(&places).enumerate() {
         w.start("chart:series")
             .attr("chart:style-name", &format!("s{}", i + 1))
             .attr(
                 "chart:values-cell-range-address",
-                &local_range((*col, 1), (*col, rows.max(1))),
+                &column(places.sizes.unwrap_or(places.values)),
             )
             .attr(
                 "chart:label-cell-address",
-                &local_range((*col, 0), (*col, 0)),
+                &local_range((places.values, 0), (places.values, 0)),
             );
         if let Some(class) = &s.class {
             w.attr("chart:class", &format!("chart:{class}"));
@@ -1062,12 +1132,11 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         if look.is_some_and(|look| look.second_axis) {
             w.attr("chart:attached-axis", "secondary-y");
         }
-        if let Some(x) = x {
+        // Those of a bubble chart are its values along y and then along x.
+        let y = places.sizes.map(|_| places.values);
+        for domain in y.into_iter().chain(places.x) {
             w.start("chart:domain")
-                .attr(
-                    "table:cell-range-address",
-                    &local_range((*x, 1), (*x, rows.max(1))),
-                )
+                .attr("table:cell-range-address", &column(domain))
                 .end();
         }
         let name = format!("s{}", i + 1);
@@ -1084,8 +1153,8 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
             }
             w.end();
         }
-        for (along_x, _) in look.iter().flat_map(|look| &look.errors) {
-            let along = if *along_x { "x" } else { "y" };
+        for errors in look.iter().flat_map(|look| &look.errors) {
+            let along = if errors.along_x { "x" } else { "y" };
             w.start("chart:error-indicator")
                 .attr("chart:style-name", &format!("{name}-errors-{along}"))
                 .attr("chart:dimension", along)
@@ -1110,18 +1179,15 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     w.start("table:table-column")
         .attr(
             "table:number-columns-repeated",
-            &col.saturating_sub(1).max(1).to_string(),
+            &table.len().max(1).to_string(),
         )
         .end();
     w.end();
     w.start("table:table-header-rows");
     w.start("table:table-row");
     text_cell(&mut w, "");
-    for (s, (x, _)) in chart.series.iter().zip(&columns) {
-        if x.is_some() {
-            text_cell(&mut w, &format!("{} X", s.name));
-        }
-        text_cell(&mut w, &s.name);
+    for (name, _) in &table {
+        text_cell(&mut w, name);
     }
     w.end();
     w.end();
@@ -1129,16 +1195,8 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
     for r in 0..rows {
         w.start("table:table-row");
         text_cell(&mut w, chart.categories.get(r).map_or("", String::as_str));
-        for (s, (x, _)) in chart.series.iter().zip(&columns) {
-            if x.is_some() {
-                number_cell(
-                    &mut w,
-                    s.x_values
-                        .as_ref()
-                        .and_then(|v| v.get(r).copied().flatten()),
-                );
-            }
-            number_cell(&mut w, s.values.get(r).copied().flatten());
+        for (_, values) in &table {
+            number_cell(&mut w, values.get(r).copied().flatten());
         }
         w.end();
     }
@@ -1155,6 +1213,9 @@ pub(crate) fn write_chart(chart: &ChartDocument) -> (String, String) {
         }
         for dash in &looks.dashes {
             crate::draw::write_stroke_dash(&mut w, dash);
+        }
+        for image in &looks.fill_images {
+            crate::draw::write_fill_image(&mut w, image);
         }
     }
     w.end();

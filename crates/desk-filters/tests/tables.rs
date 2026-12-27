@@ -354,12 +354,16 @@ fn w141_other_programs_read_donuts_radars_and_bubbles() {
     let (odf_chart, chart) = as_others_read(&chart_document(lines));
     assert_eq!(odf_chart.class, "radar");
     assert_eq!(chart.radar.style, RadarStyle::Line);
-    // A bubble goes as the scatter of its x and y values.
-    let (odf_chart, chart) = as_others_read(&chart_document(Chart::new(ChartKind::Bubble)));
-    assert_eq!(odf_chart.class, "scatter");
+    // A bubble has its x and its y values, and its sizes (B-354).
+    let bubble = Chart::new(ChartKind::Bubble);
+    let (odf_chart, chart) = as_others_read(&chart_document(bubble.clone()));
+    assert_eq!(odf_chart.class, "bubble");
     assert_eq!(odf_chart.series.len(), 1);
     assert_eq!(odf_chart.series[0].name, "Region 2");
-    assert_eq!(chart.kind, ChartKind::Scatter);
+    assert_eq!(chart.kind, ChartKind::Bubble);
+    let values = |chart: &Chart, s| (0..4).map(|c| chart.value(s, c)).collect::<Vec<_>>();
+    let [all, read] = [&bubble, &chart].map(|chart| [0, 1, 2].map(|s| values(chart, s)));
+    assert_eq!(read, all);
     // Shared x values go to each series.
     let mut shared = Chart::new(ChartKind::Scatter);
     shared.data.insert_row(2, "Region 3".into());
@@ -574,10 +578,6 @@ fn b_352_other_programs_draw_the_series_of_a_chart() {
 
     // ODF has one deviation, so that half of one goes as its length.
     second.errors = Some(ErrorBars::new(ErrorAmount::StandardDeviation(Num(0.5))));
-    // Amounts for each point have no place in the object yet (B-354).
-    chart.series[0].errors = Some(ErrorBars::new(ErrorAmount::Custom(
-        vec![(Num(1.0), Num(2.0))].into(),
-    )));
     chart.series[1] = second;
     let xml = chart_object("deviations", chart.clone());
     let errors = style_named(&xml, "s2-errors-y");
@@ -588,7 +588,6 @@ fn b_352_other_programs_draw_the_series_of_a_chart() {
     )[0]
     .0;
     has(errors, &[&format!("chart:error-upper-limit=\"{length}\"")]);
-    assert!(!xml.contains("s1-errors-y"));
 
     let mut line = Chart::new(ChartKind::Line);
     let mut style = SeriesStyle::nth(0);
@@ -710,6 +709,78 @@ fn b_355_the_axes_of_a_chart_of_another_program_are_read() {
     logarithmic.value_axis.scale = Scale::Logarithmic;
     let (_, read) = as_others_read(&chart_document(logarithmic));
     assert_eq!(read.value_axis.scale, Scale::Logarithmic);
+}
+
+/// B-354, T116, T124 AC-26, T126 AC-26: the amounts of error bars and the
+/// pictures of the fills go in the object of the chart, where other programs
+/// look for them.
+#[test]
+fn b_354_amounts_and_pictures_are_in_the_object_of_the_chart() {
+    use desk_model::{ImageFill, Picture};
+    let svg = |side: u16| {
+        let svg = format!(
+            r##"<svg xmlns="http://www.w3.org/2000/svg" width="{side}" height="{side}"><circle cx="8" cy="8" r="7" fill="#00aa{side}"/></svg>"##
+        );
+        Picture::from_svg(svg.into_bytes(), side.into(), side.into()).unwrap()
+    };
+    let (dots, waves) = (svg(16), svg(40));
+    let fill = |picture: &Picture, mode| CellFill::Image {
+        picture: picture.clone(),
+        mode,
+        tint: None,
+    };
+    let mut chart = Chart::new(ChartKind::Column);
+    let amounts = [(1.0, 2.0), (3.0, 0.5), (0.0, 4.0), (5.0, 6.0)];
+    let amounts = amounts.map(|(up, down)| (Num(up), Num(down)));
+    let mut first = SeriesStyle::nth(0);
+    first.fill = SeriesFill::Fill(fill(&dots, ImageFill::Stretch));
+    first.errors = Some(ErrorBars::new(ErrorAmount::Custom(amounts.into())));
+    let mut second = SeriesStyle::nth(1);
+    second.fill = SeriesFill::Fill(fill(&waves, ImageFill::Tile(50)));
+    chart.series = vec![first, second];
+    chart.background = Some(fill(&dots, ImageFill::ScaleToFill));
+    let bytes = write_odt(&chart_document(chart.clone())).unwrap();
+    let zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
+    let names = zip.file_names().map(|name| name.unwrap().into_owned());
+    let files: Vec<_> = names.filter(|name| name.contains("Pictures/")).collect();
+    assert_eq!(files.len(), 2, "each picture once: {files:?}");
+    assert!(files.iter().all(|name| name.starts_with("Object ")));
+    let xml = chart_object("amounts-and-pictures", chart.clone());
+    has(
+        style_named(&xml, "s1-errors-y"),
+        &[
+            "chart:error-category=\"cell-range\"",
+            "chart:error-upper-range=\"local-table.$C$2:.$C$5\"",
+            "chart:error-lower-range=\"local-table.$D$2:.$D$5\"",
+        ],
+    );
+    // Desk reads its own file, and the object alone as others do.
+    let own = chart_of(&read_odt(&bytes).unwrap());
+    let (_, read) = as_others_read(&chart_document(chart.clone()));
+    for read in [own, read] {
+        assert_eq!(read.background, chart.background);
+        for s in 0..2 {
+            assert_eq!(read.style(s).fill, chart.style(s).fill);
+        }
+        let errors = read
+            .style(0)
+            .errors
+            .as_ref()
+            .map(|errors| errors.amount.clone());
+        assert_eq!(errors, Some(ErrorAmount::Custom(amounts.into())));
+    }
+
+    // Those along x have cells too.
+    let mut points = Chart::new(ChartKind::Scatter);
+    let y = points.point_series()[0].y;
+    points.series = (0..=y).map(SeriesStyle::nth).collect();
+    points.series[y].x_errors = Some(ErrorBars::new(ErrorAmount::Custom(amounts.into())));
+    chart_object("amounts-along-x", points.clone());
+    let (_, read) = as_others_read(&chart_document(points));
+    let y = read.point_series()[0].y;
+    let errors = read.style(y).x_errors.clone();
+    let errors = errors.map(|errors| errors.amount);
+    assert_eq!(errors, Some(ErrorAmount::Custom(amounts.into())));
 }
 
 /// B-355, T122 AC-25, T124 AC-25, T126 AC-25: the series of a chart that another program kept.

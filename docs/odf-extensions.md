@@ -455,12 +455,16 @@ which other programs draw solid.
   programs draw it. A type without an equivalent goes as the nearest one, and an
   interactive chart as a static one with all its data sets.
 - Not in the fallback: shadows, reference lines, sums of stacks, the lights and the gaps of
-  a scene in 3D, rounded corners and leader lines. Error bars of amounts for each point,
-  the sizes of bubbles and pictures as fills come with B-354.
+  a scene in 3D, rounded corners and leader lines. A bubble shows its size by its area
+  there, and a mark with a picture has one color.
+- Fallback of the cells: the table of the object has columns for the sizes of the bubbles.
+  It also has them for the amounts that each point has of its own for its error bars, up and
+  down (B-354).
 - Pictures: those that fill the background and the series are the standard
   `draw:fill-image` elements `Chart_Object_N_0`, `Chart_Object_N_1` and so on, by
   the folder of the object and in the order of the JSON, which has no data of
-  theirs (B-123).
+  theirs (B-123). Their files are in `Object N/Pictures`, as LibreOffice finds the
+  pictures of a chart in its folder alone. In an older file they are in `Pictures`.
 - Numbers: the format of a number is `format`. Beside it are the decimals, the
   separator of thousands and the parentheses of before it, for an older Desk (B-123).
 - Cells: in a spreadsheet, `cells` names the cells that a chart shows, as formulas name

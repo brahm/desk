@@ -537,6 +537,45 @@ pub(in crate::odt) fn tile_size(
     (percent != 100).then(|| (side(picture.width()), side(picture.height())))
 }
 
+/// How a picture fills what has these graphic properties.
+pub(in crate::odt) fn image_mode(
+    g: &odf::GraphicProperties,
+    picture: &desk_model::Picture,
+) -> ImageFill {
+    match (g.fill_image_mode.as_deref(), g.repeat.as_deref()) {
+        (Some("scale-to-fill"), _) => ImageFill::ScaleToFill,
+        (Some("scale-to-fit"), _) => ImageFill::ScaleToFit,
+        (_, Some("no-repeat")) => ImageFill::OriginalSize,
+        (_, Some("stretch")) => ImageFill::Stretch,
+        // ODF repeats a picture unless it says otherwise.
+        _ => tile(picture, g.fill_image_width),
+    }
+}
+
+/// Gives graphic properties the picture of this name as their fill.
+pub(in crate::odt) fn fill_with_image(
+    g: &mut odf::GraphicProperties,
+    name: String,
+    picture: &desk_model::Picture,
+    mode: ImageFill,
+) {
+    g.fill = Some("bitmap".into());
+    g.fill_image_name = Some(name);
+    let (repeat, extension) = match mode {
+        ImageFill::ScaleToFill => ("stretch", Some("scale-to-fill")),
+        ImageFill::ScaleToFit => ("stretch", Some("scale-to-fit")),
+        ImageFill::Stretch => ("stretch", None),
+        ImageFill::OriginalSize => ("no-repeat", None),
+        ImageFill::Tile(_) => ("repeat", None),
+    };
+    g.repeat = Some(repeat.into());
+    g.fill_image_mode = extension.map(Into::into);
+    if let Some((width, height)) = tile_size(picture, mode) {
+        g.fill_image_width = Some(width);
+        g.fill_image_height = Some(height);
+    }
+}
+
 /// The look of an object or an object style from its graphic
 /// properties: its fill, line, reflection, picture frame, shadow and
 /// opacity.
@@ -562,14 +601,7 @@ pub(super) fn model_look(
         .filter(|_| g.fill.as_deref() == Some("bitmap"))
         .and_then(|name| fill_picture(source, name));
     if let Some(picture) = image {
-        let mode = match (g.fill_image_mode.as_deref(), g.repeat.as_deref()) {
-            (Some("scale-to-fill"), _) => ImageFill::ScaleToFill,
-            (Some("scale-to-fit"), _) => ImageFill::ScaleToFit,
-            (_, Some("no-repeat")) => ImageFill::OriginalSize,
-            (_, Some("stretch")) => ImageFill::Stretch,
-            // ODF repeats a picture unless it says otherwise.
-            _ => tile(&picture, g.fill_image_width),
-        };
+        let mode = image_mode(g, &picture);
         let tint = g.fill_tint.map(|color| {
             let mut tint = rgba(color);
             tint.a = (g.fill_tint_opacity.unwrap_or(100.0).clamp(0.0, 100.0) * 2.55).round() as u8;
@@ -719,22 +751,9 @@ impl Exporter<'_> {
                     g.fill_tint = Some(odf_color(tint));
                     g.fill_tint_opacity = Some((f64::from(tint.a) / 2.55 * 10.0).round() / 10.0);
                 }
-                g.fill = Some("bitmap".into());
                 let href = self.picture(picture);
-                g.fill_image_name = Some(self.fill_image(href));
-                let (repeat, extension) = match mode {
-                    ImageFill::ScaleToFill => ("stretch", Some("scale-to-fill")),
-                    ImageFill::ScaleToFit => ("stretch", Some("scale-to-fit")),
-                    ImageFill::Stretch => ("stretch", None),
-                    ImageFill::OriginalSize => ("no-repeat", None),
-                    ImageFill::Tile(_) => ("repeat", None),
-                };
-                g.repeat = Some(repeat.into());
-                g.fill_image_mode = extension.map(Into::into);
-                if let Some((width, height)) = tile_size(picture, *mode) {
-                    g.fill_image_width = Some(width);
-                    g.fill_image_height = Some(height);
-                }
+                let name = self.fill_image(href);
+                fill_with_image(&mut g, name, picture, *mode);
             }
             &Some(Fill::Color(color)) => {
                 g.fill = Some("solid".into());
