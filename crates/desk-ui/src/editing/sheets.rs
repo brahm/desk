@@ -15,7 +15,7 @@ use desk_render::DisplayList;
 use super::TextEditor;
 use super::objects::{find, hit};
 use crate::i18n::tr;
-use crate::reference_tabs::{COLUMN_TAB, ReferenceTabs};
+use crate::reference_tabs::{ReferenceTabs, Side};
 
 /// The rows and the columns of a new table on a sheet, those of a new
 /// table in Numbers (NTAB-05).
@@ -102,28 +102,28 @@ impl TextEditor {
         });
     }
 
-    /// The cells selected on a sheet, where their table shows its reference
-    /// tabs in the place of its handles.
-    pub(super) fn sheet_cells(&self) -> Option<super::tables::CellSelection> {
-        self.shown_cells().filter(|_| self.is_spreadsheet())
-    }
-
-    /// Shows the reference tabs of the table whose cells are selected on a
-    /// sheet, or takes them away (T058). The name of the table goes up to
-    /// leave them their room.
+    /// Shows the reference tabs of the table whose cells are selected, or
+    /// takes them away (T058). The name of the table goes up to leave them
+    /// their room.
     pub(super) fn show_reference_tabs(&self) {
-        if !self.is_spreadsheet() {
-            return;
-        }
-        let cells = self.sheet_cells();
+        let cells = self.shown_cells();
+        let typing = self.types_in_cell();
+        let raise = crate::reference_tabs::raise(self.view.scale()) as f32;
         let (tabs, pages) = {
             let mut state = self.state.borrow_mut();
-            let tabs = cells.and_then(|cells| reference_tabs(&state.layout, cells));
-            let raised = cells.map(|c| c.id).filter(|_| tabs.is_some());
+            let tabs = cells.and_then(|cells| reference_tabs(&state.layout, cells, typing));
+            let named = |id| {
+                find(&state.layout, id)
+                    .and_then(|(_, placed)| placed.table.as_ref().map(|t| !t.name.is_empty()))
+                    .unwrap_or_default()
+            };
+            let raised = cells
+                .filter(|cells| tabs.is_some() && named(cells.id))
+                .map(|cells| (cells.id, raise));
             let was = std::mem::replace(&mut state.raised_name, raised);
             let mut pages = Vec::new();
             if was != raised {
-                for id in [was, raised].into_iter().flatten() {
+                for (id, _) in [was, raised].into_iter().flatten() {
                     if let Some((page, _)) = find(&state.layout, id) {
                         pages.push((page, sheet_drawn(&state.layout, page, raised)));
                     }
@@ -140,15 +140,16 @@ impl TextEditor {
         self.view.set_reference_tabs(tabs);
     }
 
-    /// Answers a right click on a sheet: the cell under it is selected,
-    /// unless it is among those selected already. Whether it was on a cell
-    /// or on the reference tabs.
+    /// Answers a right click on the reference tabs, or on a cell of a sheet:
+    /// what is under it is selected, unless it is selected already. Whether
+    /// it was on one of them.
     pub(super) fn select_cell_at(&self, page: usize, x: f32, y: f32) -> bool {
+        if let Some(part) = self.bar_at(page, x, y) {
+            self.select_bar(part);
+            return true;
+        }
         if !self.is_spreadsheet() {
             return false;
-        }
-        if self.press_reference_tabs(page, x, y) {
-            return true;
         }
         let under = {
             let state = self.state.borrow();
@@ -171,20 +172,6 @@ impl TextEditor {
         if !inside {
             self.select_cell(id, cell);
         }
-        true
-    }
-
-    /// Answers a press on the reference tabs, which selects the table as an
-    /// object. Whether it took it.
-    pub(super) fn press_reference_tabs(&self, page: usize, x: f32, y: f32) -> bool {
-        let Some(cells) = self.sheet_cells() else {
-            return false;
-        };
-        if !self.view.on_reference_tabs(page, x.into(), y.into()) {
-            return false;
-        }
-        self.close_cell_editor(true);
-        self.select_objects(vec![cells.id]);
         true
     }
 
@@ -235,6 +222,7 @@ impl TextEditor {
 fn reference_tabs(
     layout: &DocumentLayout,
     cells: super::tables::CellSelection,
+    typing: bool,
 ) -> Option<ReferenceTabs> {
     let (page, placed) = find(layout, cells.id)?;
     let laid = placed.table.as_ref()?;
@@ -251,47 +239,41 @@ fn reference_tabs(
         .windows(2)
         .map(|edges| (top + f64::from(edges[0]), top + f64::from(edges[1])))
         .collect();
-    let around = |area: desk_model::table::Area| {
-        let (a, b) = (
-            columns.get(area.col as usize)?,
-            columns.get(area.col_end() as usize - 1)?,
-        );
-        let (first, last) = (
-            rows.get(area.row as usize)?,
-            rows.get(area.row_end() as usize - 1)?,
-        );
-        Some((a.0.min(b.0), first.0, a.1.max(b.1), last.1))
-    };
     let lit = cells.area(table);
-    let (range, start) = (
-        around(lit)?,
-        around(table.selection_area(cells.anchor, cells.anchor))?,
-    );
-    Some(ReferenceTabs {
+    let mut tabs = ReferenceTabs {
         page,
         columns,
         rows,
+        rtl: laid.rtl,
         lit,
-        range,
-        start,
-    })
+        range: Default::default(),
+        start: Default::default(),
+        typing,
+        hover: None,
+        side: Side::default(),
+        hint: None,
+    };
+    tabs.range = tabs.around(lit)?;
+    tabs.start = tabs.around(table.selection_area(cells.anchor, cells.anchor))?;
+    Some(tabs)
 }
 
 /// A sheet as it is drawn, with the name of the table `raised` above its
 /// reference tabs.
-fn sheet_drawn(layout: &DocumentLayout, page: usize, raised: Option<NodeId>) -> DisplayList {
+fn sheet_drawn(layout: &DocumentLayout, page: usize, raised: Option<(NodeId, f32)>) -> DisplayList {
     let mut sheet = layout.pages[page].clone();
     let object = sheet
         .objects
         .iter_mut()
-        .find(|placed| Some(placed.object.id) == raised);
-    if let Some(table) = object.and_then(|placed| placed.table.as_mut()) {
+        .find(|placed| raised.is_some_and(|(id, _)| placed.object.id == id));
+    let table = object.and_then(|placed| placed.table.as_mut());
+    if let Some((table, (_, by))) = table.zip(raised) {
         let table = std::sync::Arc::make_mut(table);
         for line in &mut table.name {
-            line.origin.1 -= COLUMN_TAB as f32;
+            line.origin.1 -= by;
         }
         if let Some(outline) = &mut table.name_outline {
-            outline.1 -= COLUMN_TAB as f32;
+            outline.1 -= by;
         }
     }
     DisplayList::from_page(layout, &sheet)

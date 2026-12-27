@@ -379,19 +379,18 @@ pub(super) fn constrained(dx: f32, dy: f32) -> (f32, f32) {
     (clean(x), clean(y))
 }
 
+/// A length as a drag tells it.
+pub(super) fn length_text(points: f32, units: Units) -> String {
+    let digits = units.digits() as usize;
+    let size = f64::from(points) / units.points();
+    format!("{size:.digits$} {}", units.symbol())
+}
+
 /// What a drag tells next to the pointer, as Pages shows it while the
 /// preference is on (OBJ-23): where the objects moved are, how big the
 /// object resized is, or how far the object is turned.
 pub(super) fn drag_text(kind: DragKind, preview: &[Placement], units: Units) -> Option<String> {
-    let length = |points: f32| {
-        let digits = units.digits() as usize;
-        format!(
-            "{:.*} {}",
-            digits,
-            f64::from(points) / units.points(),
-            units.symbol()
-        )
-    };
+    let length = |points| length_text(points, units);
     let first = preview.first()?;
     Some(match kind {
         DragKind::Move => {

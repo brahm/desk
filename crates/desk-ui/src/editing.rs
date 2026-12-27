@@ -39,6 +39,7 @@ pub(crate) use gallery::{
 };
 pub(crate) use model3d::HANDLE_RADIUS as MODEL_HANDLE_RADIUS;
 pub(crate) use shape_controls::CONTROL_RADIUS;
+pub use table_bars::BarMenu;
 #[cfg(test)]
 mod cells_look_test;
 mod connections;
@@ -101,6 +102,7 @@ mod stories;
 mod surface_comments;
 #[cfg(test)]
 pub(crate) mod surfaces_test;
+mod table_bars;
 mod table_commands;
 mod table_looks;
 mod tables;
@@ -333,8 +335,13 @@ struct State {
     guides: Vec<crate::view::Guide>,
     /// The cells selected in the selected table (TAB-05).
     cells: Option<CellSelection>,
-    /// The table whose name is drawn above its reference tabs (T058).
-    raised_name: Option<desk_model::NodeId>,
+    /// The table whose name is drawn above its reference tabs, and how far,
+    /// in points (T058).
+    raised_name: Option<(desk_model::NodeId, f32)>,
+    /// A drag of the bars of a table (B-122).
+    bar_drag: Option<table_bars::BarDrag>,
+    /// Opens the menu of a letter or a number at a point of the area.
+    on_bar_menu: Option<Rc<dyn Fn(f64, f64)>>,
     /// The field that edits the text of a cell.
     cell_editor: Option<tables::CellEditor>,
     /// How wide the text flows in Screen View, in points, and its Text
@@ -615,6 +622,8 @@ impl TextEditor {
                 guides: Vec::new(),
                 cells: None,
                 raised_name: None,
+                bar_drag: None,
+                on_bar_menu: None,
                 cell_editor: None,
                 screen: None,
                 attached: Attached {
@@ -641,8 +650,11 @@ impl TextEditor {
         // What shows over the objects keeps its size at every zoom.
         let weak = this.downgrade();
         view.connect_zoom_changed(move |_| {
-            if let Some(this) = weak.upgrade().filter(Self::has_selected_objects) {
+            let Some(this) = weak.upgrade() else { return };
+            if this.has_selected_objects() {
                 this.show_objects();
+            } else {
+                this.show_reference_tabs();
             }
         });
         view.access().set_places(Rc::new(this.downgrade()));

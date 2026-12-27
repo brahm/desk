@@ -18,7 +18,7 @@ use gtk::{gdk, glib};
 use crate::area::DocumentArea;
 use crate::geometry::{self, PIXELS_PER_POINT, PageRect};
 use crate::i18n::tr;
-use crate::reference_tabs::ReferenceTabs;
+use crate::reference_tabs::{self, Part, ReferenceTabs};
 use crate::text_nav::{CaretRect, Invisible, InvisibleMark, SpanRect};
 
 struct State {
@@ -764,18 +764,56 @@ impl DocumentView {
 
     /// Shows the reference tabs of a table over its page, with its selected
     /// cells as they draw them, or none (T058).
-    pub(crate) fn set_reference_tabs(&self, tabs: Option<ReferenceTabs>) {
-        self.state.borrow_mut().tabs = tabs;
+    pub(crate) fn set_reference_tabs(&self, mut tabs: Option<ReferenceTabs>) {
+        let mut state = self.state.borrow_mut();
+        // What the pointer does with them goes on.
+        if let (Some(tabs), Some(was)) = (&mut tabs, &state.tabs) {
+            (tabs.hover, tabs.side, tabs.hint) = (was.hover, was.side, was.hint);
+        }
+        state.tabs = tabs;
+        drop(state);
         self.area.queue_draw();
     }
 
-    /// Whether a point of a page is on the reference tabs.
-    pub(crate) fn on_reference_tabs(&self, page: usize, x: f64, y: f64) -> bool {
+    /// The part of the reference tabs under a point of a page (B-122).
+    pub(crate) fn bar_at(&self, page: usize, x: f64, y: f64) -> Option<Part> {
+        let scale = self.scale();
         let state = self.state.borrow();
-        state
-            .tabs
-            .as_ref()
-            .is_some_and(|tabs| tabs.page == page && tabs.contains(x, y))
+        let tabs = state.tabs.as_ref().filter(|tabs| tabs.page == page)?;
+        tabs.at(x, y, scale)
+    }
+
+    /// What `ask` finds in the reference tabs, if they show.
+    pub(crate) fn with_bars<R>(&self, ask: impl FnOnce(&ReferenceTabs) -> Option<R>) -> Option<R> {
+        self.state.borrow().tabs.as_ref().and_then(ask)
+    }
+
+    /// Shows the outline of what a drag of the reference tabs would leave,
+    /// or none.
+    pub(crate) fn set_bar_hint(&self, hint: Option<reference_tabs::Box>) {
+        if let Some(tabs) = &mut self.state.borrow_mut().tabs {
+            tabs.hint = hint;
+        }
+        self.area.queue_draw();
+    }
+
+    /// Lights the part of the reference tabs under a point of a page, and
+    /// takes the yellow dot to the side of the cells that is there.
+    pub(crate) fn hover_bars(&self, at: Option<(usize, f64, f64)>) {
+        let scale = self.scale();
+        let mut state = self.state.borrow_mut();
+        let Some(tabs) = &mut state.tabs else { return };
+        let at = at.filter(|(page, ..)| *page == tabs.page);
+        let was = (tabs.hover, tabs.side);
+        if let Some((_, x, y)) = at {
+            tabs.side = tabs.side_at(x, y, scale);
+        }
+        tabs.hover = at.and_then(|(_, x, y)| tabs.at(x, y, scale));
+        let changed = was != (tabs.hover, tabs.side);
+        drop(state);
+        if changed {
+            self.area.queue_draw();
+        }
     }
 
     /// Sets the color of the alignment guides, and of the guides fixed on

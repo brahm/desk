@@ -533,7 +533,8 @@ pub(super) mod tests {
 
     /// Presses a key as the keyboard of the document does.
     pub(in crate::editing) fn press(editor: &TextEditor, key: gdk::Key, held: gdk::ModifierType) {
-        let taken = editor.cell_text_key(key, held)
+        let taken = editor.bar_key(key)
+            || editor.cell_text_key(key, held)
             || editor.table_key(key, held)
             || editor.object_key(key, held)
             || editor.handle_key(key, held);
@@ -806,22 +807,15 @@ pub(super) mod tests {
             let before = height();
             write(editor, &"word ".repeat(40));
             assert!(height() > before);
-            // The cell has a frame of its own; on a sheet, that of the tabs.
-            let marks = editor.view.object_marks();
-            let framed = marks.last().map(|mark| mark.outline.clone());
+            // The tabs of the table frame the cell.
+            assert_eq!(editor.view.object_marks(), []);
             let around = {
                 let state = editor.state.borrow();
                 let cells = state.typed_cell().unwrap().cells();
                 let at = super::super::tables::cells_rect(&state.layout, cells).unwrap();
-                vec![
-                    (at.x0, at.y0),
-                    (at.x1, at.y0),
-                    (at.x1, at.y1),
-                    (at.x0, at.y1),
-                ]
+                (at.x0, at.y0, at.x1, at.y1)
             };
-            let on_page = !editor.is_spreadsheet();
-            assert_eq!(framed, on_page.then_some(around));
+            assert_eq!(editor.view.with_bars(|tabs| Some(tabs.range)), Some(around));
             let frame = editor.document().objects().get(id).unwrap().frame;
             let laid = {
                 let state = editor.state.borrow();
@@ -1056,9 +1050,8 @@ pub(super) mod tests {
             assert_eq!(editor.view.shown_selection(0).len(), 1);
             press(editor, gdk::Key::Return, CONTROL);
             editor.select_cell(id, (2, 2));
-            // The tabs of a sheet draw the cells themselves.
-            let drawn = usize::from(!editor.is_spreadsheet());
-            assert_eq!(editor.view.shown_selection(0).len(), drawn);
+            // The tabs of the table draw the cells themselves.
+            assert_eq!(editor.view.shown_selection(0), []);
         });
     }
 

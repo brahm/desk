@@ -1759,7 +1759,7 @@ pub const SHARED: &[Command] = &[
         Objects,
         Nothing,
     )
-    .label(n_("Delete Co_lumn"))
+    .label(n_("Delete Colum_n"))
     .when(When::Columns),
     Command::menu("win.table-fit-row", n_("Fit _Height to Content"))
         .iwork(n_("Resize Row to Fit Content"))
@@ -1770,10 +1770,10 @@ pub const SHARED: &[Command] = &[
     Command::menu("win.table-distribute-rows", n_("Distribute _Rows Evenly")).when(When::ManyRows),
     Command::menu(
         "win.table-distribute-columns",
-        n_("Distribute _Columns Evenly"),
+        n_("Distribute Colum_ns Evenly"),
     )
     .when(When::ManyColumns),
-    Command::menu("win.table-wrap", n_("Wrap _Text")).when(When::CellsLook),
+    Command::menu("win.table-wrap", n_("W_rap Text")).when(When::CellsLook),
     Command::menu("win.table-reverse", n_("Reverse Table _Direction")).when(When::Table),
     // Table > Select of iWork 16.0. The arrows are those of the spreadsheets
     // of GNOME, and Ctrl+Alt with them changes the workspace.
@@ -1921,6 +1921,15 @@ pub const SHARED: &[Command] = &[
     )
     .iwork(n_("Unmerge Cells"))
     .when(When::Unmerge),
+    Command::run(
+        "win.table-autofill",
+        n_("Autofill with the arrows"),
+        &["<Control>backslash"],
+        Objects,
+        Nothing,
+    )
+    .label(n_("Autofill _With the Arrows"))
+    .when(When::Cells),
     Command::menu("win.table-fill-right", n_("Autofill _Right")).when(When::FillRight),
     Command::menu("win.table-fill-left", n_("Autofill _Left")).when(When::FillLeft),
     Command::menu("win.table-fill-down", n_("Autofill _Down")).when(When::FillDown),

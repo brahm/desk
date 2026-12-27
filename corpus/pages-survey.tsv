@@ -565,12 +565,12 @@ PS-0536	Table > Cell (Desk only)	Wrap Text in Cell	-	In	TAB-20	Cell tab	moved	te
 PS-0537	Table > Cell (Desk only)	Comment	-	In	TAB-27	Cell tab	same	test	-	-
 PS-0538	Table > Text	As the text pane	-	In	TAB-17	A short Text tab	unchecked	none	B-133	The Text tab of the table was not compared control by control
 PS-0539	Table > Arrange	As the shape; with the table inline, Text Wrap shows Inline with Text and Position, Rotate, Align and Distribute are off	-	In	TAB-03	A new table goes in the line of the text. While it is there, Placement and Inline with Text can change, and Align, Distribute and Flip, X, Y and Rotate are off	same	test	-	B-124-arrange AC-43. Read again in Pages 16.0 on 24 December 2026
-PS-0540	Table: on the page	Round button at the top left corner (selects and moves the table)	-	In	TAB-02 TAB-07	-	absent	screen	B-122	Seen on the screen: a click on the table selects it as an object, with eight handles; there is no button
-PS-0541	Table: on the page	Bar of column letters and bar of row numbers	-	In	TAB-02 TAB-07	-	absent	screen	B-122	Seen on the screen: no bars, so no row or column can be selected, moved or given a menu from them
-PS-0542	Table: on the page	Round button at the top right (adds or removes columns by dragging)	-	In	TAB-10	Columns field of the Table tab	differs	screen	B-122	Seen on the screen: no button on the page
-PS-0543	Table: on the page	Round button at the bottom left (adds or removes rows by dragging)	-	In	TAB-10	Rows field of the Table tab	differs	screen	B-122	Seen on the screen: no button on the page
-PS-0544	Table: on the page	Three square handles to resize: right, bottom, bottom right	-	In	TAB-03	Eight handles of an object	differs	screen	B-122	Seen on the screen
-PS-0545	Table: on the page	Selected cell: outline with two round handles that extend the selection	-	In	TAB-07	The selected cell is tinted; Shift and the arrows extend the selection	differs	screen	B-122	Seen on the screen: no handles on the cell
+PS-0540	Table: on the page	Round button at the top left corner (selects and moves the table)	-	In	TAB-02 TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-7, AC-11 (D-215)
+PS-0541	Table: on the page	Bar of column letters and bar of row numbers	-	In	TAB-02 TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-7 to AC-9, AC-13 (D-215)
+PS-0542	Table: on the page	Round button at the top right (adds or removes columns by dragging)	-	In	TAB-10	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
+PS-0543	Table: on the page	Round button at the bottom left (adds or removes rows by dragging)	-	In	TAB-10	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-11 (D-215)
+PS-0544	Table: on the page	Three square handles to resize: right, bottom, bottom right	-	In	TAB-03	On the page, around the table	by decision	test	-	B-122-rows-columns-bars AC-7 (D-215). The table selected as an object has the eight handles of Desk, and one with cells selected has none, as mockup writer/522 draws it
+PS-0545	Table: on the page	Selected cell: outline with two round handles that extend the selection	-	In	TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-12 (D-215)
 PS-0546	Chart: tabs	Tabs Chart, Axis, Series, Arrange (2D column)	-	In	INT-13	Tabs Chart, Axis, Series, Arrange	same	test	-	-
 PS-0547	Chart: tabs	Pie and donut: tabs Chart, Wedges (Segments), Arrange	-	In	GRF-15	Pie: Chart, Axis (empty), Arrange; donut: Chart, Axis (empty), Series, Arrange	differs	screen	B-123	No Wedges tab: Desk has Values as Percentages and, on a donut, Inner Radius. Guide; not read on the Mac
 PS-0548	Chart: on the page	Edit Chart Data button below the selected chart	-	In	GRF-03 GRF-05	Chart tab > Chart Data > Edit Data	moved	test	-	No button on the page
@@ -965,15 +965,15 @@ PS-0936	Keys: Tables	Add a row below	Option-Down	In	TAB-10	Context menu of the c
 PS-0937	Keys: Tables	Add a column to the right	Option-Right	In	TAB-10	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 PS-0938	Keys: Tables	Add a column to the left	Option-Left	In	TAB-10	Context menu of the cells	same	test	-	B-122-rows-columns-bars AC-1 (D-214)
 PS-0939	Keys: Tables	Add a row at the end of the table	Option-Return	In	TAB-10	Tab in the last cell; Rows field of the Table tab	differs	code	B-122	Another key, by an option of the table
-PS-0940	Keys: Tables	Select a whole row or column	click the letter of the column or the number of the row	In	TAB-07	-	absent	screen	B-122	Seen on the screen: Desk has no bar of letters or numbers
+PS-0940	Keys: Tables	Select a whole row or column	click the letter of the column or the number of the row	In	TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 PS-0941	Keys: Tables	Select the rows of the selection	Option-Cmd-Return	In	TAB-07	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Alt+Enter (D-214)
 PS-0942	Keys: Tables	Select the columns of the selection	Ctrl-Cmd-Return	In	TAB-07	Search Commands	by decision	test	-	B-122-rows-columns-bars AC-2. Ctrl+Shift+Alt+Enter (D-214)
 PS-0943	Keys: Tables	Select more rows	Shift-Up or Shift-Down	In	TAB-07	Shift+Up or Shift+Down	same	test	-	Read in the code (table_key)
 PS-0944	Keys: Tables	Select more columns	Shift-Right or Shift-Left	In	TAB-07	Shift+Right or Shift+Left	same	test	-	Read in the code (table_key)
 PS-0945	Keys: Tables	Select more cells	Shift-click	In	TAB-07	Shift+click	same	code	-	Code: press_table selects the cells up to the one pressed with Shift (editing/tables.rs)
-PS-0946	Keys: Tables	Select only the body cells of the row or column	double click the letter or the number	In	TAB-07	-	absent	screen	B-122	Seen on the screen: Desk has no bar of letters or numbers
+PS-0946	Keys: Tables	Select only the body cells of the row or column	double click the letter or the number	In	TAB-07	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-8 (D-215)
 PS-0947	Keys: Tables	Go to the start of the next row	Tab in the last column	In	TAB-08	Tab	same	test	-	Read in the code (table_key)
-PS-0948	Keys: Tables	Cancel the reordering of rows or columns	Esc during the drag	In	TAB-03	-	unchecked	none	B-133	Not probed
+PS-0948	Keys: Tables	Cancel the reordering of rows or columns	Esc during the drag	In	TAB-03	On the page, around the table	same	test	-	B-122-rows-columns-bars AC-9 (D-215)
 PS-0949	Keys: Tables	Select the table from a cell	Cmd-Return	In	TAB-07	Esc	differs	code	B-122	Another key
 PS-0950	Keys: Tables	Select all the content of the table	Cmd-A with a cell selected	In	TAB-07	-	unchecked	none	B-133	Not probed
 PS-0951	Keys: Tables	Delete the table or the content of the cells	Delete	In	TAB-16	Delete or Backspace	same	presence	B-133	Read in the code (table_key, object_key)
@@ -1073,13 +1073,13 @@ PS-1044	Context: table cell	Cut, Copy, Paste, Paste and Match Style	-	In	TAB-26	
 PS-1045	Context: table cell	Clear All	-	In	TAB-16	Context menu > Clear	by decision	test	-	Named Clear, as mockup tables/66 names it (D-094); Search Commands finds Clear All too
 PS-1046	Context: table cell	Wrap Text	-	In	TAB-20	Cell tab > Wrap Text in Cell	moved	test	-	-
 PS-1047	Context: column bar	Sort Ascending, Sort Descending	-	In	TAB-15	Table tab > Sort (ascending only)	differs	code	B-122	Code (table_pane.rs): the button sorts ascending; Sort Descending has no control; there is no column bar
-PS-1048	Context: column bar	Add Column Before, Add Column After, Delete Column	-	In	TAB-10 TAB-11	-	absent	screen	B-122	Desk has no column bar
-PS-1049	Context: column bar	Resize the Width to Fit the Content	-	In	TAB-13	-	absent	screen	B-122	-
+PS-1048	Context: column bar	Add Column Before, Add Column After, Delete Column	-	In	TAB-10 TAB-11	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
+PS-1049	Context: column bar	Resize the Width to Fit the Content	-	In	TAB-13	Menu of the letter of the column	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1050	Context: column bar	Add Header Column Before, Add Header Column After (on a header column)	-	In	TAB-12	Table tab > Header Columns	differs	screen	B-122	By the count only
-PS-1051	Context: row bar	Add Row Above, Add Row Below, Delete Row	-	In	TAB-10 TAB-11	-	absent	screen	B-122	Desk has no row bar
-PS-1052	Context: row bar	Resize the Height to Fit the Content	-	In	TAB-13	-	absent	screen	B-122	-
+PS-1051	Context: row bar	Add Row Above, Add Row Below, Delete Row	-	In	TAB-10 TAB-11	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
+PS-1052	Context: row bar	Resize the Height to Fit the Content	-	In	TAB-13	Menu of the number of the row	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1053	Context: row bar	Show Table Title; Add Header Row Above, Add Header Row Below (on a header row)	-	In	PXV-15 TAB-12	Table tab > Title; Header Rows	differs	screen	B-122	By the switch and the count only
-PS-1054	Context: table	Distribute Rows Evenly, Distribute Columns Evenly	-	In	TAB-13	-	absent	screen	B-122	The actions exist; nothing reaches them
+PS-1054	Context: table	Distribute Rows Evenly, Distribute Columns Evenly	-	In	TAB-13	Menu of the round button of the table	same	test	-	B-122-rows-columns-bars AC-13 (D-215)
 PS-1055	Context: table	Bring to Front, Send to Back, Align Objects, Distribute Objects, Lock, Unlock	-	In	OBJ-24 OBJ-26 OBJ-32	Context menu of objects; Arrange tab	moved	test	-	-
 PS-1056	Context: equation	Edit Equation…	-	In	PXV-22	Edit Equation…	same	test	-	B-124-equations AC-7
 PS-1057	Context: equation	Cut, Copy, Paste	-	In	PXV-22	Cut, Copy, Paste	same	presence	B-133	-

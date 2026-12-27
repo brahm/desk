@@ -880,6 +880,7 @@ mod tests {
                 "win.table-fill-up",
                 "win.table-fill-from-above",
                 "win.table-fill-from-before",
+                "win.table-autofill",
                 "win.table-sort-ascending",
                 "win.table-sort-descending",
                 "win.show-highlighting-rules",

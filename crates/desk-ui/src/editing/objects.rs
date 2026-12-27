@@ -417,7 +417,7 @@ impl TextEditor {
     /// where a drag puts them.
     pub(super) fn show_objects(&self) {
         let scale = self.view.scale();
-        let cells = self.sheet_cells().is_some();
+        let cells = self.shown_cells().is_some();
         let (marks, mask, guides) = {
             let mut state = self.state.borrow_mut();
             let document = state.editor.document().clone();
@@ -447,16 +447,13 @@ impl TextEditor {
                         marks.push(mark(placement.page, &placement.placed(original)));
                     }
                 }
-                // The table of a sheet has its reference tabs.
+                // The table of the cells selected, or of the one typed
+                // in, has its reference tabs.
                 _ if cells => {}
                 _ => {
-                    let typed = state.typed_cell().map(|visit| visit.cells().id);
-                    for id in state.objects.iter().copied().chain(typed) {
+                    for id in state.objects.iter().copied() {
                         if let Some((page, placed)) = find(&state.layout, id) {
                             let mut marked = mark(page, &placed);
-                            if typed.is_some() {
-                                marked.handles.clear();
-                            }
                             // Its points show in place of its frame.
                             if edited.contains(&id) {
                                 marked.points = true;
@@ -500,23 +497,6 @@ impl TextEditor {
                             }
                             marks.push(marked);
                         }
-                    }
-                    // The cell whose text is being edited has a frame too.
-                    let cells = state.typed_cell().map(|visit| visit.cells());
-                    if let Some(at) =
-                        cells.and_then(|c| super::tables::cells_rect(&state.layout, c))
-                    {
-                        marks.push(ObjectMark {
-                            page: at.page,
-                            closed: true,
-                            outline: vec![
-                                (at.x0, at.y0),
-                                (at.x1, at.y0),
-                                (at.x1, at.y1),
-                                (at.x0, at.y1),
-                            ],
-                            ..ObjectMark::default()
-                        });
                     }
                     if state.connection_lines {
                         marks.extend(connection_marks(&document, &state.layout, &state.objects));

@@ -112,6 +112,21 @@ const COMMANDS: &[Command] = &[
         "win.show-highlighting-rules",
         n_("Show _Highlighting Rules…"),
     ),
+    // What the menus of the bars of a table have with a later phase, as
+    // mockups tables/517 to 519 draw them: off until then (D-094).
+    Command::menu("win.table-hide-row", n_("Hide Ro_w")),
+    Command::menu("win.table-hide-column", n_("_Hide Column")),
+    Command::menu("win.table-unhide-rows", n_("Unhide All Ro_ws")),
+    Command::menu("win.table-unhide-columns", n_("Un_hide All Columns")),
+    Command::menu("win.table-freeze-rows", n_("Free_ze Header Rows")),
+    Command::menu("win.table-freeze-columns", n_("Freeze Header Col_umns")),
+    Command::menu("win.table-sort-options", n_("Show Sort _Options")),
+    Command::menu("win.table-quick-filter", n_("_Quick Filter…")),
+    Command::menu("win.table-filter-options", n_("Show Filter Opt_ions")),
+    Command::menu("win.table-add-category", n_("Add Cate_gory")),
+    Command::menu("win.table-category-options", n_("Show Categor_y Options")),
+    Command::menu("win.table-group-row", n_("Create _Group for Row")),
+    Command::menu("win.table-pivot", n_("Create Pi_vot Table")),
     // TODO(B-237): the exports of T5.
     Command::menu("win.export-excel", n_("_Excel…")),
     Command::menu("win.export-csv", n_("_CSV…")),

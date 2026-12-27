@@ -39,3 +39,36 @@ draw them (D-205).
   NS-0143). Wrap Text says whether the cells wrap, and Reverse Table Direction
   turns the table (NS-0147, NS-0148).
 - AC-6. All of them are in Search Commands, in the three apps.
+
+### The bars, the buttons and the dots
+
+- AC-7. While cells are selected, a page, a sheet and a slide show the same
+  marks: the letters over the table, the numbers beside it, a round button at
+  each corner, and three dots on the selected cells. They take the place of
+  the eight handles of the object, and are as big at any zoom. The name of the
+  table goes up to give them room.
+- AC-8. A click on a letter or a number selects the column or the row. Shift
+  and a click take those between, and so does a drag from one that is not
+  selected. A double click selects the cells of the body alone (NS-1593).
+- AC-9. A drag of a selected letter or number moves what is selected, and a
+  line shows where it goes. Rows and columns stay in their part of the table:
+  header, body or footer. Formulas follow the cells they read. Escape stops
+  (NS-1594). What would cut merged cells stays where it is.
+- AC-10. A drag of the edge after a letter or under a number resizes its
+  column or row, and with it the others selected whole. A double click fits it
+  to what it holds. The size shows next to the pointer, by the preference of
+  Show size and position.
+- AC-11. The button at the top left selects the table and moves it. The one at
+  the top right adds columns, the one at the bottom left adds rows, and the
+  last adds both: a click adds one, and a drag as many as it goes over. A drag
+  back takes those that hold nothing. With Alt, the last one takes the others
+  too, down to one row and one column of the body (NS-1582).
+- AC-12. The white dots extend the selection. The yellow one goes to the side
+  of the cells under the pointer, and its drag fills the cells beside them
+  (NS-1110). Ctrl+\ does the same with the arrows: Enter fills and Escape
+  stops (NS-0137).
+- AC-13. A right click on a letter, a number or a button opens the menu of the
+  column, the row or the table, as mockups `tables/517-menu-column` to
+  `tables/519-menu-table` draw them. The arrow that shows by a letter or a
+  number under the pointer opens it too (NS-1105). An app has only the items
+  of its own commands, and one of a later phase shows off (D-094).

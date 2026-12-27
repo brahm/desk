@@ -33,5 +33,7 @@ mod value;
 
 pub use eval::{Computed, Context, MAX_TEXT, Memo, evaluate};
 pub use functions::{FUNCTIONS, FunctionInfo, function};
-pub use parse::{Axis, BinaryOp, CellRef, Expr, Formula, MAX_NESTING, ParseError, UnaryOp};
+pub use parse::{
+    Axis, BinaryOp, CellRef, Expr, Formula, MAX_NESTING, ParseError, Reorder, UnaryOp,
+};
 pub use value::{ErrorKind, Value, date_from_days, days_from_date};
