@@ -4,44 +4,44 @@
 //! The records of a spreadsheet of ODF as the source of a mail merge
 //! (MAL-05).
 
-use std::io::Write;
-
 use desk_contacts::{Records, SourceError, read_source};
-use desk_model::MergeSource;
+use desk_model::{MergeSource, MergeTable};
 
-fn spreadsheet() -> Vec<u8> {
-    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
-    let stored =
-        zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
-    zip.start_file("mimetype", stored).unwrap();
-    zip.write_all(b"application/vnd.oasis.opendocument.spreadsheet")
-        .unwrap();
-    zip.start_file("content.xml", stored).unwrap();
-    let row = |cells: &[&str]| {
-        let cells: String = cells
+fn table(name: &str, rows: &[&[&str]]) -> MergeTable {
+    MergeTable {
+        name: name.into(),
+        rows: rows
             .iter()
-            .map(|c| format!("<table:table-cell><text:p>{c}</text:p></table:table-cell>"))
-            .collect();
-        format!("<table:table-row>{cells}</table:table-row>")
-    };
-    let content = format!(
-        r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:spreadsheet><table:table table:name="Notes"/><table:table table:name="2026">{}{}{}</table:table><table:table table:name="2025">{}{}</table:table></office:spreadsheet></office:body></office:document-content>"#,
-        row(&["Empresa", "Cidade"]),
-        row(&["Desk", "Lisboa"]),
-        row(&["Brahm", "São Paulo"]),
-        row(&["Company"]),
-        row(&["Old"]),
-    );
-    zip.write_all(content.as_bytes()).unwrap();
-    zip.finish().unwrap().into_inner()
+            .map(|r| r.iter().map(|c| (*c).to_owned()).collect())
+            .collect(),
+        truncated: false,
+    }
 }
 
-fn read(table: Option<&str>) -> Result<Records, SourceError> {
+fn read(name: Option<&str>) -> Result<Records, SourceError> {
     let source = MergeSource::Spreadsheet {
         file: "/home/ana/Clients.ods".into(),
-        table: table.map(Into::into),
+        table: name.map(Into::into),
     };
-    read_source(&source, |_| Ok(std::io::Cursor::new(spreadsheet())))
+    read_source(
+        &source,
+        |_| Ok(&b"the bytes"[..]),
+        |bytes| {
+            assert_eq!(bytes, b"the bytes");
+            Ok(vec![
+                table("Notes", &[]),
+                table(
+                    "2026",
+                    &[
+                        &["Empresa", "Cidade"],
+                        &["Desk", "Lisboa"],
+                        &["Brahm", "São Paulo"],
+                    ],
+                ),
+                table("2025", &[&["Company"], &["Old"]]),
+            ])
+        },
+    )
 }
 
 #[test]
@@ -56,6 +56,25 @@ fn mal_05_a_table_of_a_spreadsheet_gives_the_records() {
     let records = read(Some("2025")).unwrap();
     assert_eq!(records.value(0, "Company"), Some("Old"));
     assert!(matches!(read(Some("2024")), Err(SourceError::NoTable(_))));
+}
+
+#[test]
+fn mal_05_flat_xml_is_given_in_utf_8_and_what_cannot_be_read_is_an_error() {
+    let source = MergeSource::Spreadsheet {
+        file: "/home/ana/Clients.fods".into(),
+        table: None,
+    };
+    // UTF-16, as a program of Windows may write it.
+    let utf_16: Vec<u8> = "\u{feff}<São/>"
+        .encode_utf16()
+        .flat_map(u16::to_le_bytes)
+        .collect();
+    let error = read_source(
+        &source,
+        |_| Ok(&utf_16[..]),
+        |bytes| Err(String::from_utf8(bytes.to_vec()).unwrap()),
+    );
+    assert!(matches!(error, Err(SourceError::Spreadsheet(xml)) if xml == "<São/>"));
 }
 
 #[test]

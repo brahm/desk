@@ -39,7 +39,7 @@ pub struct Sheet {
 }
 
 /// Reads the sheets of a spreadsheet (ODS) from the bytes of its package.
-pub fn read_ods(bytes: &[u8]) -> Result<Vec<Sheet>, OdfError> {
+pub fn read_package_sheets(bytes: &[u8]) -> Result<Vec<Sheet>, OdfError> {
     if crate::crypt::is_encrypted(bytes) {
         return Err(OdfError::Encrypted);
     }
@@ -101,7 +101,8 @@ impl Budget {
     }
 }
 
-/// Reads the sheets of the `content.xml` of a spreadsheet.
+/// Reads the sheets of the `content.xml` of a spreadsheet, or of one in flat
+/// XML.
 pub fn read_sheets(content: &str) -> Result<Vec<Sheet>, OdfError> {
     let root = crate::xml::parse(content)?;
     let Some(spreadsheet) = root
@@ -280,7 +281,7 @@ mod tests {
         let sheets = read_sheets(&content).unwrap();
         assert!(sheets[0].truncated);
         assert_eq!(sheets[0].rows.len(), MAX_SHEET_ROWS);
-        assert!(read_ods(b"not a zip").is_err());
+        assert!(read_package_sheets(b"not a zip").is_err());
     }
 }
 

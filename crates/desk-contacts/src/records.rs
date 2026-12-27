@@ -6,7 +6,7 @@
 
 use std::io::Read;
 
-use desk_model::MergeSource;
+use desk_model::{MergeSource, MergeTable};
 
 use crate::vcard;
 
@@ -19,7 +19,7 @@ pub enum SourceError {
     /// The file could not be read.
     Io(std::io::Error),
     /// The file is not a spreadsheet that can be read.
-    Spreadsheet(desk_odf::OdfError),
+    Spreadsheet(String),
     /// The spreadsheet has no table of the name.
     NoTable(String),
     /// The file is larger than [`MAX_SOURCE_BYTES`].
@@ -211,10 +211,13 @@ fn is_binary(bytes: &[u8]) -> bool {
 
 /// The records of a source, whose file `open` opens; the caller decides
 /// whether a file that the document names may be opened. At most
-/// [`MAX_SOURCE_BYTES`] of it are read.
+/// [`MAX_SOURCE_BYTES`] of it are read. `tables` reads those of a
+/// spreadsheet of ODF, of the bytes of its package or of its flat XML in
+/// UTF-8.
 pub fn read_source<R: Read>(
     source: &MergeSource,
     open: impl FnOnce(&str) -> std::io::Result<R>,
+    tables: impl FnOnce(&[u8]) -> Result<Vec<MergeTable>, String>,
 ) -> Result<Records, SourceError> {
     let (file, kind) = match source {
         MergeSource::Contacts { .. } => return Err(SourceError::Desktop),
@@ -242,12 +245,12 @@ pub fn read_source<R: Read>(
         None => Ok(Records::of_cards(&vcard::parse(&decode(&bytes)))),
         Some(Kind::Ods | Kind::FlatOds) => {
             let sheets = if kind == Some(Kind::FlatOds) {
-                desk_odf::read_sheets(&decode(&bytes))
+                tables(decode(&bytes).as_bytes())
             } else {
-                desk_odf::read_ods(&bytes)
+                tables(&bytes)
             }
             .map_err(SourceError::Spreadsheet)?;
-            let tables = sheets.iter().map(|s| s.name.clone()).collect();
+            let names = sheets.iter().map(|s| s.name.clone()).collect();
             let sheet = match table {
                 Some(name) => sheets
                     .iter()
@@ -258,14 +261,14 @@ pub fn read_source<R: Read>(
                     Some(sheet) => sheet,
                     None => {
                         return Ok(Records {
-                            tables,
+                            tables: names,
                             ..Records::default()
                         });
                     }
                 },
             };
             Ok(Records {
-                tables,
+                tables: names,
                 truncated: sheet.truncated,
                 ..Records::of_table(&sheet.rows)
             })
@@ -306,13 +309,19 @@ mod tests {
 
     #[test]
     fn mal_04_the_records_of_a_vcard_file_and_of_a_csv_file() {
+        // None of them asks for the tables of a spreadsheet.
+        let none = |_: &[u8]| -> Result<_, String> { unreachable!() };
         let source = MergeSource::VCard {
             file: "/x/cards.vcf".into(),
         };
-        let records = read_source(&source, |file| {
-            assert_eq!(file, "/x/cards.vcf");
-            Ok(&b"BEGIN:VCARD\nN:Lee;Bo\nEND:VCARD\nBEGIN:VCARD\nN:Souza;Ana\nEND:VCARD\n"[..])
-        })
+        let records = read_source(
+            &source,
+            |file| {
+                assert_eq!(file, "/x/cards.vcf");
+                Ok(&b"BEGIN:VCARD\nN:Lee;Bo\nEND:VCARD\nBEGIN:VCARD\nN:Souza;Ana\nEND:VCARD\n"[..])
+            },
+            none,
+        )
         .unwrap();
         assert_eq!(records.len(), 2);
         assert_eq!(records.value(1, "First Name"), Some("Ana"));
@@ -322,16 +331,28 @@ mod tests {
             table: None,
         };
         // Windows-1252, as an old spreadsheet exports it.
-        let records =
-            read_source(&source, |_| Ok(&b"Nome;Cidade\nJo\xe3o;Bras\xedlia\n"[..])).unwrap();
+        let records = read_source(
+            &source,
+            |_| Ok(&b"Nome;Cidade\nJo\xe3o;Bras\xedlia\n"[..]),
+            none,
+        )
+        .unwrap();
         assert_eq!(records.value(0, "Nome"), Some("João"));
         assert_eq!(records.value(0, "Cidade"), Some("Brasília"));
         assert!(matches!(
-            read_source(&MergeSource::Contacts { group: None }, |_| Ok(&b""[..])),
+            read_source(
+                &MergeSource::Contacts { group: None },
+                |_| Ok(&b""[..]),
+                none
+            ),
             Err(SourceError::Desktop)
         ));
         assert!(matches!(
-            read_source(&source, |_| Err::<&[u8], _>(std::io::Error::other("gone"))),
+            read_source(
+                &source,
+                |_| Err::<&[u8], _>(std::io::Error::other("gone")),
+                none
+            ),
             Err(SourceError::Io(_))
         ));
         // A workbook of another program is not read as text.
@@ -340,11 +361,11 @@ mod tests {
             table: None,
         };
         assert!(matches!(
-            read_source(&workbook, |_| Ok(&b"PK\x03\x04"[..])),
+            read_source(&workbook, |_| Ok(&b"PK\x03\x04"[..]), none),
             Err(SourceError::Unsupported)
         ));
         assert!(matches!(
-            read_source(&source, |_| Ok(&b"PK\x03\x04 zip"[..])),
+            read_source(&source, |_| Ok(&b"PK\x03\x04 zip"[..]), none),
             Err(SourceError::Unsupported)
         ));
         // Past the limit, the file is not read whole.
@@ -352,7 +373,7 @@ mod tests {
             file: "/x/large.vcf".into(),
         };
         assert!(matches!(
-            read_source(&large, |_| Ok(std::io::repeat(b'x'))),
+            read_source(&large, |_| Ok(std::io::repeat(b'x')), none),
             Err(SourceError::TooLarge)
         ));
     }

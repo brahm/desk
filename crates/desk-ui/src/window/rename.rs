@@ -260,6 +260,7 @@ mod tests {
             objects: None,
             word: None,
             epub: None,
+            merge_tables: None,
             template: None,
         };
         const PAGES: crate::Profile = crate::Profile {

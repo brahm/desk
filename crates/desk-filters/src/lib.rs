@@ -21,6 +21,7 @@ mod error;
 pub mod files;
 pub mod html;
 mod iwork;
+mod merge;
 mod numbers;
 pub mod odt;
 pub mod pages;
@@ -48,6 +49,7 @@ pub use docx_read::{read_docx, read_docx_logged};
 pub use epub::{EpubCover, EpubExtras, EpubLayout, EpubOptions, write_epub};
 pub use error::FilterError;
 pub use log::ImportLog;
+pub use merge::merge_tables;
 pub use odt::{
     read_odp, read_odp_logged, read_ods, read_ods_logged, read_odt, read_odt_logged,
     write_odp_with_thumbnail, write_ods_with_thumbnail, write_odt, write_odt_with_thumbnail,

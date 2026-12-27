@@ -9,6 +9,9 @@
 #   GPL-3.0-or-later.
 # - Only desk-ui and the apps may depend on GTK, so that the converter and
 #   the tests run without a display.
+# - A crate depends only on the Desk crates that the picture of
+#   docs/architecture.md leads it to, so that a new link between them is
+#   drawn there, and decided, first (B-212).
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -45,6 +48,48 @@ for dir in crates/*/; do
         status=1
     fi
 done
+
+cargo metadata --locked --no-deps --format-version 1 | python3 -c '
+import json, re, sys
+
+picture = open("docs/architecture.md", encoding="utf-8").read()
+picture = picture.split("an arrow means", 1)[1].split("```")[1]
+crates = dict(re.findall(r"^\s*(\w+)\[(desk-[\w-]+)", picture, re.M))
+links = {crate: set() for crate in crates.values()}
+for line in picture.splitlines():
+    if "-->" not in line:
+        continue
+    steps = [[crates[n.strip()] for n in s.split("&")] for s in line.split("-->")]
+    for users, used in zip(steps, steps[1:]):
+        for user in users:
+            links[user].update(used)
+
+
+def reach(crate):
+    found, left = set(), [crate]
+    while left:
+        for used in links[left.pop()] - found:
+            found.add(used)
+            left.append(used)
+    return found
+
+
+wrong = False
+for package in json.load(sys.stdin)["packages"]:
+    crate = package["name"]
+    if crate not in links:
+        print(f"error: {crate} is not in the picture of docs/architecture.md", file=sys.stderr)
+        wrong = True
+        continue
+    allowed = reach(crate)
+    for used in package["dependencies"]:
+        name = used["name"]
+        if name.startswith("desk-") and name not in allowed:
+            print(f"error: {crate} depends on {name}, and the picture of "
+                  "docs/architecture.md does not", file=sys.stderr)
+            wrong = True
+sys.exit(wrong)
+' || status=1
 
 if [[ $status -eq 0 ]]; then
     echo "Dependency rules hold for all crates."

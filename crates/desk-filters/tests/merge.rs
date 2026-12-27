@@ -4,7 +4,9 @@
 //! The merge fields of a mail merge and their source (W105), in ODT and
 //! from Pages '09.
 
-use desk_filters::{read_odt, read_pages_at, write_odt};
+use std::io::Write;
+
+use desk_filters::{merge_tables, read_odt, read_pages_at, write_odt};
 use desk_model::{CharAttrs, Document, Editor, FIELD_CHARACTER, Field, MergeSource};
 
 /// The fields of the body, in order.
@@ -184,4 +186,52 @@ fn mal_01_mal_07_the_merge_fields_of_pages_09_are_read() {
     // Saved again, they stay merge fields.
     let read = read_odt(&write_odt(&document).unwrap()).unwrap();
     assert_eq!(fields(&read), fields(&document));
+}
+
+/// A spreadsheet of three tables, in flat XML or as the content of a
+/// package.
+fn spreadsheet(root: &str) -> String {
+    let row = |cells: &[&str]| {
+        let cells: String = cells
+            .iter()
+            .map(|c| format!("<table:table-cell><text:p>{c}</text:p></table:table-cell>"))
+            .collect();
+        format!("<table:table-row>{cells}</table:table-row>")
+    };
+    format!(
+        r#"<office:{root} xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:spreadsheet><table:table table:name="Notes"/><table:table table:name="2026">{}{}</table:table></office:spreadsheet></office:body></office:{root}>"#,
+        row(&["Empresa", "Cidade"]),
+        row(&["Brahm", "São Paulo"]),
+    )
+}
+
+#[test]
+fn mal_05_the_tables_of_a_spreadsheet_for_a_mail_merge() {
+    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let stored =
+        zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+    zip.start_file("mimetype", stored).unwrap();
+    zip.write_all(b"application/vnd.oasis.opendocument.spreadsheet")
+        .unwrap();
+    zip.start_file("content.xml", stored).unwrap();
+    zip.write_all(spreadsheet("document-content").as_bytes())
+        .unwrap();
+    let package = zip.finish().unwrap().into_inner();
+    let tables = merge_tables(&package).unwrap();
+    assert_eq!(
+        tables.iter().map(|t| &t.name[..]).collect::<Vec<_>>(),
+        ["Notes", "2026"]
+    );
+    assert!(tables[0].rows.is_empty() && !tables[1].truncated);
+    assert_eq!(
+        tables[1].rows,
+        [["Empresa", "Cidade"], ["Brahm", "São Paulo"]]
+    );
+    // The same in flat XML.
+    assert_eq!(
+        merge_tables(spreadsheet("document").as_bytes()).unwrap(),
+        tables
+    );
+    assert!(merge_tables(b"PK, but no package").is_err());
+    assert!(merge_tables(b"no spreadsheet").is_err());
 }

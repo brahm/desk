@@ -83,7 +83,11 @@ pub fn read_records(source: &MergeSource) -> Result<Records, SourceError> {
         let cards = crate::desktop_contacts::in_group(cards.to_vec(), group.as_deref());
         return Ok(Records::of_cards(&cards));
     }
-    desk_contacts::read_source(source, |path| std::fs::File::open(path))
+    desk_contacts::read_source(
+        source,
+        |path| std::fs::File::open(path),
+        crate::merge_tables,
+    )
 }
 
 /// The datum that a field of a record shows: a recipient field takes
