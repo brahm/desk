@@ -1,107 +1,160 @@
 // SPDX-FileCopyrightText: 2026 Desk contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! The chart styles in view, as Pages 15 shows them (W080): small column
-//! charts drawn in the fills of each style, in the popover of the Chart
-//! button, where a click inserts a chart of that style, and in the Chart
-//! tab of the Format pane, where a click gives the style to the selected
-//! chart.
+//! The chart styles at the top of the Chart tab of the Format pane (W080,
+//! T127): the name of the style of the selected chart with its commands, and
+//! under it each style drawn as a chart of the same type, where a click gives
+//! the style to the chart.
 
-use desk_model::ChartStyle;
-use desk_model::chart::{SeriesFill, lighter};
-use desk_model::table::Rgba;
-use gtk::prelude::*;
+use std::rc::Rc;
+use std::sync::Arc;
 
-use crate::i18n::tr;
+use adw::prelude::*;
+use desk_model::{ChartStyle, Picture};
+use gtk::{gio, glib};
 
-/// The size of a picture of a style, in pixels.
-const WIDTH: i32 = 64;
-const HEIGHT: i32 = 46;
-/// The heights of its columns, in parts of the picture: one of each of
-/// the first four series.
-const COLUMNS: [f64; 4] = [0.55, 0.8, 0.4, 0.65];
+use crate::chart_types::ChartType;
+use crate::commands;
+use crate::editing::TextEditor;
+use crate::formatting::{EditorOf, labelled};
+use crate::i18n::{n_, tr};
+use crate::object_styles_pane::{Sampled, Samples, StylePicker, head, said_of, style_name};
+use crate::rows;
 
-fn rgb(c: Rgba) -> (f64, f64, f64) {
-    let part = |v: u8| f64::from(v) / 255.0;
-    (part(c.r), part(c.g), part(c.b))
+/// The size of a sample of a style, in pixels.
+const SIZE: (i32, i32) = (74, 46);
+
+/// A chart style, with the type of chart that its sample is.
+#[derive(Clone, PartialEq)]
+struct Sample {
+    style: ChartStyle,
+    of: ChartType,
 }
 
-/// Sets the paint of a column of a fill: its color, its gradient from the
-/// top, or the main color of its texture.
-fn paint(cr: &gtk::cairo::Context, fill: &SeriesFill, top: f64, bottom: f64) {
-    match fill {
-        SeriesFill::Color(c) => {
-            let (r, g, b) = rgb(*c);
-            cr.set_source_rgb(r, g, b);
-        }
-        SeriesFill::Gradient(from, to) => {
-            let gradient = gtk::cairo::LinearGradient::new(0.0, top, 0.0, bottom);
-            let (r, g, b) = rgb(*from);
-            gradient.add_color_stop_rgb(0.0, r, g, b);
-            let (r, g, b) = rgb(*to);
-            gradient.add_color_stop_rgb(1.0, r, g, b);
-            cr.set_source(&gradient).ok();
-        }
-        SeriesFill::Texture(t) => {
-            let (r, g, b) = rgb(lighter(t.base()));
-            cr.set_source_rgb(r, g, b);
-        }
-        // shortcut: only the first color of the fill shows, until a style can
-        // be made from a chart with one (B-123).
-        SeriesFill::Fill(fill) => {
-            let (r, g, b) = rgb(fill.one_color().unwrap_or(Rgba::WHITE));
-            cr.set_source_rgb(r, g, b);
-        }
+impl Sampled for Sample {
+    type Id = Arc<str>;
+
+    const DRAGGED: &'static str = "desk-chart-style:";
+    const MAKE: (&'static str, &'static str) = ("win.create-chart-style", n_("Create Style"));
+
+    fn id(&self) -> Self::Id {
+        self.style.name.clone()
+    }
+
+    fn button(&self) -> gtk::ToggleButton {
+        let name = style_name(&self.style.name);
+        let button = gtk::ToggleButton::builder()
+            .child(&self.of.picture(&self.style.look, SIZE))
+            .tooltip_text(&name)
+            .css_classes(["flat", "desk-fill"])
+            .build();
+        labelled(&button, &name);
+        button.set_action_name(Some("win.chart-style"));
+        button.set_action_target_value(Some(&self.style.name.to_variant()));
+        let target = self.style.name.to_variant();
+        crate::item_menu::connect(&button, move || one_style_menu(&target));
+        button
+    }
+
+    fn takes_image(&self) -> bool {
+        true
+    }
+
+    fn move_to(editor: &TextEditor, style: Self::Id, to: usize) {
+        editor.move_chart_style(&style, to);
+    }
+
+    fn from_image(editor: &TextEditor, like: Self::Id, picture: &Picture) -> bool {
+        editor.chart_style_from_image(&like, picture)
     }
 }
 
-/// A small column chart in the look of a style.
-pub fn picture(style: &ChartStyle) -> gtk::DrawingArea {
-    let area = gtk::DrawingArea::builder()
-        .content_width(WIDTH)
-        .content_height(HEIGHT)
-        .build();
-    let style = style.clone();
-    area.set_draw_func(move |_, cr, w, h| {
-        let (w, h) = (f64::from(w), f64::from(h));
-        cr.set_source_rgb(1.0, 1.0, 1.0);
-        cr.rectangle(0.0, 0.0, w, h);
-        cr.fill().ok();
-        let base = h - 6.0;
-        let slot = (w - 8.0) / COLUMNS.len() as f64;
-        for (n, part) in COLUMNS.iter().enumerate() {
-            let top = base - part * (base - 4.0);
-            let x = 4.0 + n as f64 * slot + slot * 0.15;
-            paint(cr, &style.fill(n), top, base);
-            cr.rectangle(x, top, slot * 0.7, base - top);
-            cr.fill().ok();
-        }
-        // The axis, in the color of the text.
-        let (r, g, b) = rgb(style.text.color);
-        cr.set_source_rgb(r, g, b);
-        cr.set_line_width(1.0);
-        cr.move_to(3.0, base + 0.5);
-        cr.line_to(w - 3.0, base + 0.5);
-        cr.stroke().ok();
-    });
-    area
+/// The commands on the style of the selected chart, as a menu.
+pub(crate) fn commands_menu() -> gio::Menu {
+    let menu = gio::Menu::new();
+    let copy = gio::Menu::new();
+    copy.append(Some(&tr("_Copy Style")), Some("win.copy-style"));
+    copy.append(Some(&tr("_Paste Style")), Some("win.paste-style"));
+    menu.append_section(None, &copy);
+    let look = gio::Menu::new();
+    look.append_item(&commands::item("win.apply-chart-style"));
+    look.append_item(&commands::item("win.redefine-chart-style"));
+    menu.append_section(None, &look);
+    let make = gio::Menu::new();
+    make.append(Some(&tr("Cr_eate Style…")), Some("win.create-chart-style"));
+    make.append_item(&commands::item("win.chart-style-from-image"));
+    menu.append_section(None, &make);
+    let manage = gio::Menu::new();
+    manage.append_item(&commands::item("win.delete-chart-style"));
+    menu.append_section(None, &manage);
+    menu
 }
 
-/// The chart styles of a document as a grid of pictures, the current one
-/// shown as chosen; `pick` runs with the place of the style that a click
-/// chooses.
-pub fn grid(
-    styles: &[ChartStyle],
-    current: Option<usize>,
-    pick: impl Fn(usize) + 'static,
-) -> gtk::FlowBox {
-    let items = styles
-        .iter()
-        .enumerate()
-        .map(|(n, s)| {
-            let name = tr("Chart Style {number}").replace("{number}", &(n + 1).to_string());
-            (picture(s).upcast(), name)
-        })
-        .collect();
-    crate::table_styles::pictures(&tr("Chart Styles"), items, 3, current, pick)
+/// The menu of the sample of a style: the commands on it, whichever style the
+/// chart has (NS-1729).
+fn one_style_menu(style: &glib::Variant) -> gio::Menu {
+    let menu = gio::Menu::new();
+    for (label, action) in [
+        (tr("_Apply Chart Style"), "apply"),
+        (tr("Re_define Style from Selection"), "redefine"),
+        (tr("Create Style from _Image…"), "image"),
+        (tr("De_lete Style"), "delete"),
+    ] {
+        let item = gio::MenuItem::new(Some(&label), None);
+        let action = format!("win.{action}-one-chart-style");
+        item.set_action_and_target_value(Some(&action), Some(style));
+        menu.append_item(&item);
+    }
+    menu
 }
+
+/// The group of chart styles at the top of the Chart tab of the Inspector.
+pub(crate) struct ChartStylesGroup {
+    group: rows::Group,
+    name: rows::ActionRow,
+    picker: Rc<StylePicker<Sample>>,
+}
+
+impl ChartStylesGroup {
+    pub(crate) fn new(editor: EditorOf) -> Self {
+        let (group, name, _) = head(&tr("Chart Styles"), &commands_menu());
+        let picker = StylePicker::new(editor, Samples::Pages(3));
+        group.widget().add(picker.widget());
+        Self {
+            group,
+            name,
+            picker,
+        }
+    }
+
+    pub(crate) fn group(&self) -> &rows::Group {
+        &self.group
+    }
+
+    /// Shows the styles of the document, with the name of that of the selected
+    /// chart. An asterisk says that the chart looks otherwise.
+    pub(crate) fn show(&self, editor: &TextEditor) {
+        let Some(chart) = editor.selected_chart() else {
+            return;
+        };
+        let of = ChartType::of(&chart);
+        let styles = editor.chart_styles().into_iter();
+        let samples: Vec<Sample> = styles.map(|style| Sample { style, of }).collect();
+        let current = editor.current_chart_style();
+        let name = current.as_ref().map(|(style, _)| style.name.clone());
+        self.picker.show(&samples, name);
+        let name = match current {
+            // New charts have the look of the first.
+            Some((style, modified)) => {
+                let first = samples.first().is_some_and(|own| own.style == style);
+                said_of(&style.name, modified, first)
+            }
+            None => tr("No style"),
+        };
+        self.name.set_title(&glib::markup_escape_text(&name));
+    }
+}
+
+#[cfg(test)]
+#[path = "chart_styles_test.rs"]
+mod tests;

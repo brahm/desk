@@ -29,7 +29,7 @@ use crate::rows;
 /// The names of the styles of the library, translated where Desk made
 /// them; a name the user gave stays as it is.
 pub fn style_name(name: &str) -> String {
-    const LIBRARY: [&str; 25] = [
+    const LIBRARY: [&str; 31] = [
         n_("Basic"),
         n_("Blue"),
         n_("Green"),
@@ -56,6 +56,13 @@ pub fn style_name(name: &str) -> String {
         n_("Light Orange"),
         n_("Light Red"),
         n_("Striped"),
+        // Those of charts.
+        n_("Purple"),
+        n_("Pastel"),
+        n_("Dark"),
+        n_("Gradients"),
+        n_("Dark Gradients"),
+        n_("Textures"),
     ];
     if LIBRARY.contains(&name) {
         tr(name)
@@ -100,7 +107,10 @@ pub(crate) trait Sampled: Clone + PartialEq + 'static {
     /// The action that makes a style of the selection, and what it is called.
     const MAKE: (&'static str, &'static str);
 
-    fn id(&self) -> StyleId;
+    /// What tells a style from the others.
+    type Id: Clone + PartialEq + 'static;
+
+    fn id(&self) -> Self::Id;
 
     /// The button of the style, drawn in its look, with its menu.
     fn button(&self) -> gtk::ToggleButton;
@@ -109,13 +119,15 @@ pub(crate) trait Sampled: Clone + PartialEq + 'static {
     fn takes_image(&self) -> bool;
 
     /// Moves the style to a place among the samples.
-    fn move_to(editor: &TextEditor, style: StyleId, to: usize);
+    fn move_to(editor: &TextEditor, style: Self::Id, to: usize);
 
     /// Makes a style like this with the colors of an image, if it has any.
-    fn from_image(editor: &TextEditor, like: StyleId, picture: &Picture) -> bool;
+    fn from_image(editor: &TextEditor, like: Self::Id, picture: &Picture) -> bool;
 }
 
 impl Sampled for ObjectStyle {
+    type Id = StyleId;
+
     const DRAGGED: &'static str = "desk-object-style:";
     const MAKE: (&'static str, &'static str) =
         ("win.new-object-style", n_("New Style from Selection"));
@@ -155,16 +167,16 @@ pub(crate) enum Samples {
 }
 
 /// The previews of the styles of the selected object's kind, or of the tables.
-pub struct StylePicker<S> {
+pub struct StylePicker<S: Sampled> {
     editor: EditorOf,
     samples: Samples,
     root: gtk::Box,
     pages: adw::Carousel,
     /// The styles shown, to make the previews again only when they change,
     /// and that of the object, whose page shows.
-    shown: RefCell<(Vec<S>, Option<StyleId>)>,
+    shown: RefCell<(Vec<S>, Option<S::Id>)>,
     /// The style just moved, whose sample keeps the focus.
-    moved: Cell<Option<StyleId>>,
+    moved: RefCell<Option<S::Id>>,
     page: Rc<PageToShow>,
 }
 
@@ -181,7 +193,7 @@ impl<S: Sampled> StylePicker<S> {
         let root = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .spacing(6)
-            .margin_top(6)
+            .margin_top(12)
             .build();
         root.append(&pages);
         root.append(&dots);
@@ -193,7 +205,7 @@ impl<S: Sampled> StylePicker<S> {
             root,
             pages,
             shown: RefCell::new((Vec::new(), None)),
-            moved: Cell::default(),
+            moved: RefCell::default(),
         })
     }
 
@@ -204,14 +216,14 @@ impl<S: Sampled> StylePicker<S> {
     /// Shows the styles of the kind of the selected object, at the page of
     /// its own style when that or the styles are others, or at that of a
     /// style just moved or made.
-    pub fn show(self: &Rc<Self>, styles: &[S], current: Option<StyleId>) {
+    pub fn show(self: &Rc<Self>, styles: &[S], current: Option<S::Id>) {
         let old = {
             let shown = self.shown.borrow();
             if shown.0 == styles && shown.1 == current {
                 return;
             }
             drop(shown);
-            self.shown.replace((styles.to_vec(), current))
+            self.shown.replace((styles.to_vec(), current.clone()))
         };
         if old.0 != styles {
             self.make_pages(styles);
@@ -221,7 +233,7 @@ impl<S: Sampled> StylePicker<S> {
             Some([made]) => Some(made.id()),
             _ => None,
         };
-        let style = moved.or(made).or(current);
+        let style = moved.clone().or(made).or(current);
         let place = styles.iter().position(|s| Some(s.id()) == style);
         let place = place.unwrap_or(0);
         let (page, columns) = match self.samples {
@@ -280,11 +292,12 @@ impl<S: Sampled> StylePicker<S> {
         for (key, step) in [("<Alt>Left", -1), ("<Alt>Right", 1)] {
             let weak = Rc::downgrade(self);
             let trigger = gtk::ShortcutTrigger::parse_string(key);
+            let own = id.clone();
             let action = gtk::CallbackAction::new(move |button, _| {
                 let back = button.direction() == gtk::TextDirection::Rtl;
                 let to = place.checked_add_signed(if back { -step } else { step });
                 if let (Some(this), Some(to)) = (weak.upgrade(), to) {
-                    this.move_style(id, to);
+                    this.move_style(own.clone(), to);
                 }
                 glib::Propagation::Stop
             });
@@ -335,7 +348,7 @@ impl<S: Sampled> StylePicker<S> {
                     .files()
                     .first()
                     .and_then(crate::bullet_pictures::document_picture_from_file);
-                picture.is_some_and(|picture| S::from_image(&editor, id, &picture))
+                picture.is_some_and(|picture| S::from_image(&editor, id.clone(), &picture))
             });
             button.add_controller(drop);
         }
@@ -343,10 +356,10 @@ impl<S: Sampled> StylePicker<S> {
     }
 
     /// Moves a style to a place among the samples.
-    fn move_style(&self, id: StyleId, to: usize) {
+    fn move_style(&self, id: S::Id, to: usize) {
         let other = self.shown.borrow().0.get(to).is_some_and(|s| s.id() != id);
         if other && let Some(editor) = (self.editor)() {
-            self.moved.set(Some(id));
+            self.moved.replace(Some(id.clone()));
             S::move_to(&editor, id, to);
         }
     }

@@ -523,22 +523,28 @@ fn sample() -> Document {
                 // The gray style deleted, and one of a gradient, a texture
                 // and bold text saved after the others (W080).
                 chart_styles: {
-                    use desk_model::chart::{ChartText, SeriesFill, Texture};
-                    let mut styles = desk_model::ChartStyle::library().to_vec();
+                    use desk_model::chart::{Chart, ChartKind, ChartLook, SeriesFill, Texture};
+                    let mut styles = desk_model::ChartStyle::library();
                     styles.remove(2);
+                    let mut chart = Chart::new(ChartKind::Column);
+                    chart.styles_mut()[0].fill = SeriesFill::Gradient(
+                        desk_model::table::Rgba::rgb(1, 2, 3),
+                        desk_model::table::Rgba::rgb(200, 100, 50),
+                    );
+                    chart.styles_mut()[1].fill = SeriesFill::Texture(Texture::Wood);
+                    chart.styles_mut()[1].shadow = true;
+                    // The picture of a style is in the file too (T127).
+                    chart.background = Some(desk_model::table::CellFill::Image {
+                        picture: desk_model::Picture::from_png(pixel_png()).unwrap(),
+                        mode: desk_model::ImageFill::Tile(100),
+                        tint: None,
+                    });
+                    chart.text.font = "Avenir Next".into();
+                    chart.text.bold = true;
+                    chart.corner_radius = 15;
                     styles.push(desk_model::ChartStyle {
-                        fills: vec![
-                            SeriesFill::Gradient(
-                                desk_model::table::Rgba::rgb(1, 2, 3),
-                                desk_model::table::Rgba::rgb(200, 100, 50),
-                            ),
-                            SeriesFill::Texture(Texture::Wood),
-                        ],
-                        text: ChartText {
-                            font: "Avenir Next".into(),
-                            bold: true,
-                            ..ChartText::default()
-                        },
+                        name: "Harvest".into(),
+                        look: ChartLook::of_shown(&chart),
                     });
                     styles
                 },
@@ -7859,4 +7865,32 @@ fn fmt_21_the_sides_with_a_line_are_kept() {
         let content = part_of(&bytes, "content.xml");
         assert_eq!(content.contains("desk:border-rounded"), border.rounded);
     }
+}
+
+/// T127, C5-chart-styles AC-8: the chart styles of a file from before they had
+/// names and more than fills and text, and lines that say none.
+#[test]
+fn t127_the_chart_styles_of_an_older_file_are_read() {
+    let written = write_odt(&Document::new_word_processing()).unwrap();
+    let mut source = desk_odf::read_odt(&written).unwrap();
+    assert!(source.text_settings.chart_styles.is_none());
+    let line = |line: &str| line.to_owned();
+    source.text_settings.chart_styles = Some(vec![
+        line(r#"{"fills":[{"Color":{"r":1,"g":2,"b":3,"a":255}}]}"#),
+        line(r#"{"fills":[]}"#),
+        line("{}"),
+        line(r#"{"name":"Harvest","fills":[{"Texture":"Wood"}]}"#),
+        line(r#"{"name":"Harvest","fills":[{"Texture":"Metal"}]}"#),
+    ]);
+    let document = import(&source).unwrap();
+    let names: Vec<&str> = (document.chart_styles().iter())
+        .map(|style| &*style.name)
+        .collect();
+    assert_eq!(names, ["Chart Style 1", "Harvest"]);
+    let fill = document.chart_styles()[0].look.fill(3);
+    let blue = desk_model::table::Rgba::rgb(1, 2, 3);
+    assert_eq!(*fill, desk_model::chart::SeriesFill::Color(blue));
+    source.text_settings.chart_styles = Some(vec![line("{}")]);
+    let document = import(&source).unwrap();
+    assert_eq!(document.chart_styles().len(), 12, "those of a new document");
 }

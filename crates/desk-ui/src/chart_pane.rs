@@ -57,6 +57,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use desk_model::chart::{Chart, ChartKind, ChartPart, DataSetName, Element};
 
+use crate::chart_styles::ChartStylesGroup;
 use crate::editing::TextEditor;
 use crate::formatting::EditorOf;
 use crate::i18n::{n_, tr};
@@ -70,14 +71,8 @@ pub(crate) use text_rows::part_name;
 
 /// The groups of the tabs of a selected chart.
 pub struct ChartGroups {
-    /// The chart styles in view, with Copy, Paste and Create (W080).
-    styles: rows::Group,
-    /// Where the pictures of the styles go.
-    style_holder: gtk::Box,
-    /// What the pictures show: the styles and the chosen one.
-    shown_styles: std::cell::RefCell<Option<(Vec<desk_model::ChartStyle>, Option<usize>)>>,
-    paste_style: gtk::Button,
-    editor: EditorOf,
+    /// The chart styles, with their commands (W080, T127).
+    styles: ChartStylesGroup,
     chart: rows::Group,
     /// What the kind of chart has, from the 3D scene down.
     kind_groups: [rows::Group; 7],
@@ -178,54 +173,12 @@ impl ChartGroups {
         interactive.add(&data_set_name);
         interactive.add(&data_set);
 
-        let style_holder = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        // One under the other, as the mockup of the pane draws them: side
-        // by side they made the Inspector wider than its 404 px (AC-17 of
-        // B-165).
-        let style_buttons = gtk::Box::builder()
-            .orientation(gtk::Orientation::Vertical)
-            .css_classes(["linked"])
-            .margin_top(6)
-            .build();
-        let style_button = |label: &str| {
-            let button = gtk::Button::with_label(&tr(label));
-            style_buttons.append(&button);
-            button
-        };
-        let copy_style = style_button(n_("Copy Style"));
-        let paste_style = style_button(n_("Paste Style"));
-        let create_style = style_button(n_("Create Style"));
-        copy_style.set_tooltip_text(Some(&tr("Copy Chart Style")));
-        paste_style.set_tooltip_text(Some(&tr("Paste Chart Style")));
-        create_style.set_tooltip_text(Some(&tr("Create Chart Style")));
-        let styles_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        styles_box.append(&style_holder);
-        styles_box.append(&style_buttons);
-        let styles = rows::Group::builder().title(tr("Chart Styles")).build();
-        styles.add(&styles_box);
-        for (button, run) in [
-            (&copy_style, TextEditor::copy_style as fn(&TextEditor)),
-            (&paste_style, TextEditor::paste_chart_style),
-            (&create_style, TextEditor::create_chart_style),
-        ] {
-            let editor = editor.clone();
-            button.connect_clicked(move |_| {
-                if let Some(editor) = editor() {
-                    run(&editor);
-                }
-            });
-        }
-
         let series = Series {
             controls: controls_of.clone(),
             chosen: Chosen::default(),
         };
         let this = Rc::new(Self {
-            styles,
-            style_holder,
-            shown_styles: std::cell::RefCell::new(None),
-            paste_style,
-            editor: editor.clone(),
+            styles: ChartStylesGroup::new(editor.clone()),
             chart,
             font_group: text_rows::chart_font(&controls_of),
             kind_groups: chart_tab::groups(&controls_of),
@@ -312,7 +265,7 @@ impl ChartGroups {
     /// tab.
     pub fn tabs(&self) -> [Vec<&rows::Group>; 5] {
         let first = [
-            &self.styles,
+            self.styles.group(),
             &self.chart,
             &self.font_group,
             &self.interactive,
@@ -460,28 +413,6 @@ impl ChartGroups {
         });
     }
 
-    /// The pictures of the chart styles, with the one the chart looks
-    /// like chosen; drawn again only when they change.
-    fn show_styles(&self, editor: &TextEditor) {
-        self.paste_style
-            .set_sensitive(editor.can_paste_chart_style());
-        let shown = (editor.chart_styles(), editor.current_chart_style());
-        if self.shown_styles.borrow().as_ref() == Some(&shown) {
-            return;
-        }
-        while let Some(child) = self.style_holder.first_child() {
-            self.style_holder.remove(&child);
-        }
-        let editor_of = self.editor.clone();
-        let grid = crate::chart_styles::grid(&shown.0, shown.1, move |style| {
-            if let Some(editor) = editor_of() {
-                editor.apply_chart_style(style);
-            }
-        });
-        self.style_holder.append(&grid);
-        *self.shown_styles.borrow_mut() = Some(shown);
-    }
-
     /// Shows the selected chart.
     pub fn show(&self, editor: &TextEditor) {
         let Some(chart) = editor.selected_chart() else {
@@ -494,7 +425,7 @@ impl ChartGroups {
         for group in self.tabs().into_iter().flatten() {
             group.set_sensitive(editable);
         }
-        self.show_styles(editor);
+        self.styles.show(editor);
         let set_switch = |row: &rows::SwitchRow, on: bool| {
             if row.is_active() != on {
                 row.set_active(on);

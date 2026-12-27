@@ -1822,6 +1822,26 @@ fn model_look(source: &Source<'_>, g: &odf::GraphicProperties) -> desk_model::Gr
     look
 }
 
+/// What a chart style at a place among the others has for the folder of a chart.
+fn style_folder(place: usize) -> String {
+    format!("Style {}", place + 1)
+}
+
+/// The look of a chart style of a file at a place among the others, with its
+/// pictures.
+pub(super) fn chart_look(
+    source: &Source<'_>,
+    place: usize,
+    look: desk_model::chart::Chart,
+) -> Option<desk_model::chart::ChartLook> {
+    let mut look = look;
+    look.read_pictures(|at| {
+        let image = source.fill_image(&chart_picture(&style_folder(place), at))?;
+        super::tables::picture_at(source, &image.href)
+    });
+    look.try_into().ok()
+}
+
 /// The name of a picture that fills a part of a chart, by the folder of the
 /// chart and the place of the picture in it (B-123).
 fn chart_picture(href: &str, at: usize) -> String {
@@ -4829,6 +4849,15 @@ pub(super) fn export_objects(exporter: &mut Exporter<'_>, out: &mut odf::TextDoc
         }
     }
     export_page_templates(exporter, out);
+    // The pictures that fill the parts of a chart style, whose place is the name
+    // of the folder that a chart has (T127).
+    for (place, style) in exporter.document.chart_styles().iter().enumerate() {
+        for (at, picture) in style.look.pictures().enumerate() {
+            let href = exporter.picture(picture);
+            let name = chart_picture(&style_folder(place), at);
+            exporter.fill_images.push(odf::FillImage { name, href });
+        }
+    }
     out.gradients = std::mem::take(&mut exporter.gradients);
     out.markers = std::mem::take(&mut exporter.markers);
     out.data_styles = std::mem::take(&mut exporter.data_styles);

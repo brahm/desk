@@ -9,10 +9,11 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
+use desk_model::chart::ChartLook;
 use desk_model::table::{Area, Border, BorderSet, TableStyle};
 use desk_model::{
-    CellStyle, ChartStyle, CopiedStyle, GraphicStyle, Length, Object, ObjectKind, ObjectStyleKind,
-    Position, Story, StyleId, Table, VerticalAlignment,
+    CellStyle, CopiedStyle, GraphicStyle, Length, Object, ObjectKind, ObjectStyleKind, Position,
+    Story, StyleId, Table, VerticalAlignment,
 };
 
 use super::TextEditor;
@@ -25,7 +26,8 @@ enum Copied {
     Cell(Box<CellLook>),
     /// With the name of the style that the table follows.
     Table(Box<TableStyle>, Option<Arc<str>>),
-    Chart(Box<ChartStyle>),
+    /// With the name of the style that the chart was given.
+    Chart(ChartLook, Option<String>),
 }
 
 thread_local! {
@@ -128,7 +130,8 @@ impl TextEditor {
                 .and_then(|start| state.editor.document().copy_style(start).ok())
                 .map(|style| Copied::Text(Box::new(style)))
         } else if let Some(chart) = self.selected_chart() {
-            Some(Copied::Chart(Box::new(ChartStyle::of(&chart))))
+            let look = ChartLook::of(&chart);
+            Some(Copied::Chart(look, chart.follows.clone()))
         } else if self.in_cells() {
             self.table_selection().map(|(table, area)| {
                 Copied::Cell(Box::new(CellLook::of(&table, (area.row, area.col))))
@@ -176,7 +179,7 @@ impl TextEditor {
             }
             Some(Copied::Cell(_)) => self.in_cells(),
             Some(Copied::Table(..)) => self.table_selection().is_some() && !self.in_cells(),
-            Some(Copied::Chart(_)) => self.selected_chart().is_some(),
+            Some(Copied::Chart(..)) => self.selected_chart().is_some(),
             Some(Copied::Object(_)) => self.any_selected(takes_object_look),
         })
     }
@@ -221,7 +224,7 @@ impl TextEditor {
                 });
             }
             Some(Copied::Table(..)) => self.paste_table_style(),
-            Some(Copied::Chart(_)) => self.paste_chart_style(),
+            Some(Copied::Chart(..)) => self.paste_chart_style(),
         }
     }
 
@@ -297,13 +300,16 @@ impl TextEditor {
 
     /// Whether the look of a chart was copied.
     pub fn can_paste_chart_style(&self) -> bool {
-        COPIED.with(|c| matches!(&*c.borrow(), Some(Copied::Chart(_))))
+        COPIED.with(|c| matches!(&*c.borrow(), Some(Copied::Chart(..))))
     }
 
     /// Gives the selected chart the look copied from another.
     pub fn paste_chart_style(&self) {
-        if let Some(Copied::Chart(style)) = COPIED.with(|c| c.borrow().clone()) {
-            self.change_chart("Paste Chart Style", |chart| style.apply_to(chart));
+        if let Some(Copied::Chart(look, style)) = COPIED.with(|c| c.borrow().clone()) {
+            self.change_chart("Paste Chart Style", |chart| {
+                look.apply_to(chart);
+                chart.follows = style;
+            });
         }
     }
 }

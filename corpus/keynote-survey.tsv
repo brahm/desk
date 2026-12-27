@@ -441,7 +441,7 @@ KS-0404	Format: table	Arrange: Back, Front, Backward, Forward; Align; Distribute
 KS-0405	Format: table	Lock of a table and the direction of a table for a language that runs from right to left	-	In	KGNM-08 KXVI-50 S128	added	C4	Arrange tab > Lock; Table tab > Right to Left	same	test	-	on every surface: t070_s128_a_table_is_named_reversed_and_locked
 KS-0406	Format: table	The formula editor of a cell and the Functions browser	-	In	KTAB-10 S126	mapped	C4	-	unchecked	none	B-161	Not opened in Keynote; they are those of Numbers (corpus/numbers-survey.tsv)
 KS-0407	Format: chart	The tabs Chart, Axis, Series and Arrange	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
-KS-0408	Format: chart	Chart: Chart Styles, six a page on two pages	-	In	KXVI-58 S133	added	C5	The Chart button opens Chart Style 1 to Chart Style 6	planned	rule	-	-
+KS-0408	Format: chart	Chart: Chart Styles, six a page on two pages	-	In	KXVI-58 S133	added	C5	Chart tab > Chart Styles	same	test	-	chart_styles_test.rs runs it on a page, a sheet and a slide (C5-chart-styles)
 KS-0409	Format: chart	Chart: Chart Options, with Title, Caption, Border and Legend	-	In	KGRF-03 KXVI-43 KXVI-57 S132 S108	added	C5	Chart tab > Chart: Title, Title Text, Caption and Legend	differs	test	B-123	A chart has no Border until C5
 KS-0410	Format: chart	Chart: Chart Font, with family, typeface, smaller and larger	-	In	KGRF-03 S132	mapped	C5	Chart tab > Chart Font: Text Of, Family, Type, Size, Style, Text Color	same	test	-	chart_pane/text_rows_test.rs runs it on a page, a sheet and a slide
 KS-0411	Format: chart	Chart: Chart Colors	-	In	KGRF-03 S133	mapped	C5	Chart tab > Chart Colors > Colors	same	test	-	chart_pane/colors_test.rs runs it on a page, a sheet and a slide
@@ -1011,7 +1011,7 @@ KS-0974	Guide: charts	Change the look of data series	-	In	KGRF-03 KXVI-55 S132	a
 KS-0975	Guide: charts	Add a legend, gridlines, and other markings	-	In	KGRF-03 KXVI-56 S132	added	C5	-	planned	rule	-	-
 KS-0976	Guide: charts	Change the look of chart text and labels	-	In	KGRF-03 S132	mapped	C5	-	planned	rule	-	-
 KS-0977	Guide: charts	Add a chart border and background	-	In	KXVI-57 S132	added	C5	Chart tab > Background and Border	same	test	-	chart_pane/chart_tab_test.rs runs it on a page, a sheet and a slide
-KS-0978	Guide: charts	Use chart styles	-	In	KXVI-58 S133	added	C5	-	planned	rule	-	-
+KS-0978	Guide: charts	Use chart styles	-	In	KXVI-58 S133	added	C5	Chart tab > Chart Styles, the menu of its first row and that of a sample	same	test	-	chart_styles_test.rs runs it on a page, a sheet and a slide (C5-chart-styles)
 KS-0979	Guide: animation	Animate objects onto and off a slide	-	In	KCMP-01 KXVI-61 S138	added	S3	-	planned	rule	-	-
 KS-0980	Guide: animation	Animate objects on a slide	-	In	KCMP-02 KCMP-03 KXVI-62 KXVI-63 S139	added	S3	-	planned	rule	-	-
 KS-0981	Guide: animation	Change build order and timing	-	In	KCMP-05 KCMP-06 KCMP-10 S140	mapped	S3	-	planned	rule	-	-

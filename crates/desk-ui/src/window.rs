@@ -43,6 +43,7 @@ use crate::{OpenError, Opener, Profile, Protection};
 
 #[cfg(test)]
 mod access_keys;
+mod charts;
 pub(crate) mod command_search;
 mod format_actions;
 mod header;
@@ -1977,6 +1978,7 @@ impl DocumentWindow {
             editor.cells_wrap().to_variant(),
         );
         self.show_table_style_states(&editor);
+        self.show_chart_style_states(&editor);
         for (action, rows) in tables::FREEZE_ACTIONS {
             formatting::set_state(
                 &self.actions,

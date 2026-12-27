@@ -156,6 +156,7 @@ impl DocumentWindow {
 
     pub(super) fn add_table_actions(self: &Rc<Self>) {
         self.add_table_style_actions();
+        self.add_chart_style_actions();
         let simple: [(&str, EditorAction); 46] = [
             ("paste-formula-results", TextEditor::paste_formula_results),
             ("insert-copied-rows", |e| e.insert_copied_cells(Axis::Rows)),

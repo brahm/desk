@@ -130,7 +130,11 @@ fn styled_objects(document: Document) -> Document {
                 })?;
             }
             edit.create_table_style(ids[3], "Prices {number}")?;
-            edit.create_chart_style(ids[4])?;
+            {
+                use desk_model::chart::{Chart, ChartKind, ChartLook};
+                let look = ChartLook::of(&Chart::new(ChartKind::Column));
+                edit.create_chart_style(ids[4], "Harvest", look)?;
+            }
             edit.set_title_below(ids[0], true)?;
             edit.apply_object_style(&ids[..1], style)?;
             edit.edit_story(Story::TextBox(ids[2]), |edit| {

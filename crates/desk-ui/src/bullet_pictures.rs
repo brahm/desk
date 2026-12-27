@@ -468,10 +468,34 @@ pub fn thumbnail(picture: &Picture, width: i32, height: i32) -> Option<gtk::gdk:
     gtk::gdk::Texture::from_bytes(&gtk::glib::Bytes::from_owned(png)).ok()
 }
 
-/// The color most seen in a picture, for a style made from an image
-/// (B-300). A color counts more than a gray, so that a photo on white paper
-/// gives its own.
+/// The color most seen in a picture, for a style made from an image (B-300).
 pub fn main_color(picture: &Picture) -> Option<Rgba> {
+    main_colors(picture, 1).pop()
+}
+
+/// The colors most seen in a picture, `most` of them that differ. A color
+/// counts more than a gray, so that a photo on white paper gives its own.
+pub fn main_colors(picture: &Picture, most: usize) -> Vec<Rgba> {
+    let mut seen = colors_seen(picture).unwrap_or_default();
+    seen.sort_unstable_by(|a, b| b.cmp(a));
+    let mut colors: Vec<Rgba> = Vec::new();
+    for (_, [red, green, blue, count]) in seen {
+        let [red, green, blue] = [red, green, blue].map(|sum| (sum / count) as u8);
+        let color = Rgba::rgb(red, green, blue);
+        let near = |own: &Rgba| {
+            let parts = [(own.r, red), (own.g, green), (own.b, blue)];
+            parts.iter().all(|(a, b)| a.abs_diff(*b) < 48)
+        };
+        if colors.len() < most && !colors.iter().any(near) {
+            colors.push(color);
+        }
+    }
+    colors
+}
+
+/// The weight of each color of a picture, of 16 levels a part, with the sums of
+/// the parts of its pixels and their count.
+fn colors_seen(picture: &Picture) -> Option<Vec<(u32, [u32; 4])>> {
     const SIDE: i32 = 64;
     let source = desk_render::picture_surface(picture)?;
     let mut small = cairo::ImageSurface::create(cairo::Format::ARgb32, SIDE, SIDE).ok()?;
@@ -487,8 +511,6 @@ pub fn main_color(picture: &Picture) -> Option<Rgba> {
         cr.source().set_filter(cairo::Filter::Nearest);
         cr.paint().ok()?;
     }
-    // The weight of each color of 16 levels a part, and the sum of its
-    // pixels.
     let mut seen: HashMap<[u32; 3], (u32, [u32; 4])> = HashMap::new();
     for pixel in small.data().ok()?.as_chunks::<4>().0 {
         let pixel = u32::from_ne_bytes(*pixel);
@@ -506,9 +528,7 @@ pub fn main_color(picture: &Picture) -> Option<Rgba> {
             *sum += part;
         }
     }
-    let (_, [red, green, blue, count]) = seen.into_values().max()?;
-    let [red, green, blue] = [red, green, blue].map(|sum| (sum / count) as u8);
-    Some(Rgba::rgb(red, green, blue))
+    Some(seen.into_values().collect())
 }
 
 #[cfg(test)]
@@ -553,6 +573,14 @@ mod tests {
         // One color alone, and nothing at all.
         assert_eq!(main_color(&svg(paper)), Some(Rgba::WHITE));
         assert_eq!(main_color(&svg("")), None);
+        // Of several, the ones most seen, and no two alike (NS-1729).
+        let near = "<rect width='45' height='30' fill='#28aa46'/>";
+        let blue = "<rect y='30' width='90' height='15' fill='#1c71d8'/>";
+        let all = svg(&format!("{paper}{green}{near}{blue}"));
+        let colors = main_colors(&all, 6);
+        assert_eq!(colors.len(), 3, "{colors:?}");
+        assert!(colors.contains(&Rgba::rgb(0x1c, 0x71, 0xd8)) && colors.contains(&Rgba::WHITE));
+        assert_eq!(main_colors(&all, 2).len(), 2);
     }
 
     #[test]

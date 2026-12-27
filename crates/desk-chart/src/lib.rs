@@ -10,6 +10,7 @@
 
 mod cells;
 mod draw;
+mod look;
 mod model;
 mod sample;
 mod stats;
@@ -19,6 +20,7 @@ pub use draw::{
     Align, Controls, Drawing, Element, Hit, Mark, Measure, PathOp, axis_limits, axis_values, draw,
     rough_width,
 };
+pub use look::ChartLook;
 pub use model::{
     AxisId, AxisSide, BarShape, CategoryAxis, Chart, ChartData, ChartKind, ChartLine, ChartPart,
     ChartText, ChartTitle, Collection, DEFAULT_SHADOW, DataLink, DataSetName, ErrorAmount,

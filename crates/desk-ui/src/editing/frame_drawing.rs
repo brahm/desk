@@ -244,7 +244,7 @@ mod tests {
                 let id = last(editor);
                 let chart = editor.chart_of(id).unwrap();
                 assert_eq!(ChartType::of(&chart), of, "on a {surface}");
-                assert!(editor.chart_styles()[1].fits(&chart), "on a {surface}");
+                assert!(editor.chart_styles()[1].look.fits(&chart), "on a {surface}");
                 let state = editor.state.borrow();
                 let (_, placed) = super::super::objects::find(&state.layout, id).unwrap();
                 let near = |a: f32, b: f32| (a - b).abs() < 1.5;

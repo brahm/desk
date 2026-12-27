@@ -72,7 +72,7 @@ the generator, their id starts with `proprio.`.
 | Toolbar item with an icon and a caption under it | Yes, 12 or 13 per window | No | Whether Libadwaita gains a button with a caption under it, or a toolbar of its own |
 | Page, sheet grid and slide (the document area) | Yes | Yes | They belong to Desk in any case |
 | Page and slide thumbnails | Yes | Yes | The same |
-| Table style and object style swatches in the Inspector | Yes | Yes | Whether a swatch gallery appears |
+| Table, object and chart style swatches in the Inspector | Yes | Yes | Whether a swatch gallery appears |
 | Instant calculation chips | Yes | Yes | Whether a chip widget appears |
 | Colors popover: the palette of the HIG, the colors of the document, the eyedropper, Custom… and None (`crate::color_popover`) | No | Yes | Whether Libadwaita gains a color popover or palette; GTK's own `GtkColorChooser` is deprecated |
 | Shape library popover: a search entry, a row of flat toggle buttons that scrolls to the sides, and a `GtkListView` with a title and rows of six shapes for each category, with a context menu on each shape (`crate::shape_popover`, W113) | No | Yes | Whether Libadwaita gains a searchable grid picker, such as an emoji or symbol chooser to reuse |

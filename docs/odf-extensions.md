@@ -1065,12 +1065,14 @@ ignore the item; Desk reads a document without it with the six styles.
 The chart styles of a document (W080) are not part of its content
 either, so Desk keeps them in the `ChartStyles` item of the
 `DeskTextSettings` set in `settings.xml`, written only when they are not
-the six of a new document. Each line is one style, in the order of the
-pictures, as a JSON object with `fills`, the fills of the series in
-order, and `text`, the font, size, color, bold and italic of the chart,
-written as `desk:chart` writes them. Other programs ignore the item; Desk
-reads a document without it, or with no line it can read, with the six
-styles.
+the twelve of a new document. Each line is one style, in the order of the
+pictures, as a JSON object with `name` and `look`. The look is a chart as
+`desk:chart` writes one, with no data, and only what a style gives is read
+from it (D-271). A chart has the name of its style as `follows` in
+`desk:chart`. A line of an older file has `fills`, the fills of the series,
+and `text`, the text of the chart, in place of the look. It has no name, and
+its place gives it one. Other programs ignore the item; Desk reads a document
+without it, or with no line it can read, with the twelve styles.
 
 #### Custom cell formats (settings, not an attribute)
 

@@ -218,6 +218,8 @@ pub fn new_tables(
 }
 
 impl Sampled for TableStyleEntry {
+    type Id = StyleId;
+
     const DRAGGED: &'static str = "desk-table-style:";
     const MAKE: (&'static str, &'static str) = ("win.create-table-style", n_("Create Style"));
 

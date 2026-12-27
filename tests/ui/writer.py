@@ -4533,9 +4533,12 @@ def tables_and_charts(work):
         check("the chart is saved as a chart of ODF (GRF-01)", True)
         # The Chart tab shows the chart styles, and Create Style keeps the
         # look of the chart after them, in the settings of the file (W080).
-        wait_for("the chart styles of the Chart tab", lambda: showing_named(app, "Chart Style 6"))
-        create = wait_for("the Create Style button", lambda: showing_named(app, "Create Style"))
-        Atspi.Action.do_action(create, 0)
+        wait_for("the chart styles of the Chart tab", lambda: showing_named(app, "Orange"))
+        wait_for("the style of the chart", lambda: showing_named(app, "Blue (default)"))
+        activate("create-chart-style")
+        wait_for("whose looks it takes", lambda: showing_named(app, "All Series Styles (6)"))
+        press("Return")
+        wait_for("the new style as that of the chart", lambda: showing_named(app, "Chart Style 1"))
         press("ctrl+s")
 
         def chart_style_saved():
@@ -4546,7 +4549,7 @@ def tables_and_charts(work):
                 return False
 
         wait_for("the new chart style in the saved file", chart_style_saved)
-        check("the Chart tab shows the chart styles and Create Style keeps one (W080)", True)
+        check("the Chart tab shows the chart styles and Create Style keeps one (W080, T127)", True)
         # Insert Equation writes LaTeX with a preview of it, and the equation
         # is saved as MathML with its LaTeX (W104, PXV-22). It is off while
         # the chart is selected, as in Pages (D-207), and goes on the page

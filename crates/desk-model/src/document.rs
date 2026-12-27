@@ -228,7 +228,7 @@ impl Default for TextSettings {
             bookmark_suggestions: None,
             guides: Vec::new(),
             drop_cap_styles: crate::DropCapStyle::library().to_vec(),
-            chart_styles: crate::ChartStyle::library().to_vec(),
+            chart_styles: crate::ChartStyle::library(),
             custom_formats: Vec::new(),
             author_colors: Vec::new(),
             tracking: Tracking::Off,

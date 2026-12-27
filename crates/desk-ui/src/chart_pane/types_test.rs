@@ -182,8 +182,8 @@ fn t116_s129_s133_the_chart_button_has_the_types_in_six_color_schemes() {
 fn t116_each_type_has_a_picture_of_its_own() {
     crate::with_gtk(|| {
         let area = gtk::DrawingArea::new();
-        let fills = desk_model::Document::new_word_processing().chart_styles()[0]
-            .fills
+        let look = desk_model::Document::new_word_processing().chart_styles()[0]
+            .look
             .clone();
         let mut drawn = Vec::new();
         let menu = menu();
@@ -196,7 +196,7 @@ fn t116_each_type_has_a_picture_of_its_own() {
                 let format = gtk::cairo::Format::ARgb32;
                 let mut surface = gtk::cairo::ImageSurface::create(format, 72, 46).unwrap();
                 let cr = gtk::cairo::Context::new(&surface).unwrap();
-                of.drawing(&fills)(&area, &cr, 72, 46);
+                of.drawing(&look)(&area, &cr, 72, 46);
                 drop(cr);
                 let bytes = surface.data().unwrap().to_vec();
                 assert!(bytes.iter().any(|byte| *byte != 0), "{of:?}");
